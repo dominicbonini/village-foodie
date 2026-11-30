@@ -397,7 +397,15 @@ async function main() {
     const r = spawnSync(process.execPath, [path.join(REPO, 'scripts/run-harnesses.cjs'), '--dry-run'], { cwd: REPO, encoding: 'utf8' })
     const outText = `${r.stdout}${r.stderr}`
     t('🔴 run-harnesses.cjs --dry-run: every listed harness passes the screen — enquiries-backend-1, inbox-1 and this one included', /✓ all \d+ listed files pass the screen/.test(outText) && !/REFUS/.test(outText), outText.split('\n').filter(l => /REFUS|✓ all/.test(l)))
-    t('…and the screen itself is unchanged since BASE', git('diff', '--name-only', BASE, '--', 'scripts/run-harnesses.cjs').trim() === '' && git('ls-files', '--others', '--exclude-standard', '--', 'scripts/run-harnesses.cjs').trim() === '')
+    // ⚠️ RE-PINNED (forecast-3, 30 November 2026; docs/forecast-3-report.md): the screen gained its only exemptions — three exact lines, by the
+    //    sha256 of their text, in compare-fix-2 and checker-prep-1 (a mention inside their own assertions) — so the sweep stops refusing itself.
+    //    With that one block taken back out (BASE's screen function put back), every byte must be BASE's.
+    const cur = read('scripts/run-harnesses.cjs'), baseText = git('show', `${BASE}:scripts/run-harnesses.cjs`)
+    const fnAt = x => x.indexOf('function screen(file, src) {'), fnEnd = x => x.indexOf('\n}\n', fnAt(x)) + 3
+    const a = cur.indexOf('// ── 🔴 A MENTION IS NOT A USE')
+    const undone = a > 0 ? cur.slice(0, a) + baseText.slice(fnAt(baseText), fnEnd(baseText)) + cur.slice(fnEnd(cur)) : cur
+    t('…and the screen is BASE\'s apart from forecast-3\'s named exemption (three exact lines, by hash)', undone === baseText && /SCREEN_EXEMPT_LINES/.test(cur.slice(a, fnEnd(cur)))
+      && git('ls-files', '--others', '--exclude-standard', '--', 'scripts/run-harnesses.cjs').trim() === '')
   }
 
   // ── 5 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────

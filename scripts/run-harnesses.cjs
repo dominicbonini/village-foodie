@@ -60,8 +60,23 @@ function badFetches(src) {
   }
   return out
 }
+// ── 🔴 A MENTION IS NOT A USE — THE ONLY EXEMPTIONS (forecast-3, 30 November 2026; docs/forecast-3-report.md) ───────────────────────────
+// Two harnesses PROVE that other files do not use a production client, and say so in their own assertions: a regex naming the words. The
+// substring screen cannot tell that from a use, so it refused them — and with them the WHOLE sweep. The exemption is the exact LINE, by the
+// sha256 of its trimmed text, per file: only those lines are taken out before screening. Any other occurrence still refuses the file, and a
+// listed line that is edited no longer matches its hash, so it is screened again. Adding a line here is a deliberate act, never a glob.
+//   compare-fix-2.cjs:288   the check that every importer connects through comparison-db.ts, with no createClient / service-role key / dotenv
+//   checker-prep-1.cjs:38   the check that the import step keeps its two REST secrets (it reads the workflow file as text)
+//   checker-prep-1.cjs:53   the check that the checker step keeps its REST store and gets no SUPABASE_DB_URL
+const SCREEN_EXEMPT_LINES = {
+  'compare-fix-2.cjs': ['2e4644cc1eeef40d405d220ad0996f326bb7ff760e40f7b36ae5e673fc2bf11e'],
+  'checker-prep-1.cjs': ['5bd59a01bd08d958fc42b8b3a2db1a032927583f97f94938c958d73af5945121', '998db4f527c8c1c3ca816c9b8da79f3584fb18e1f1edbe5f250768a8ca410bc2'],
+}
+const lineHash = l => require('crypto').createHash('sha256').update(l.trim()).digest('hex')
 function screen(file, src) {
-  const hits = BANNED.filter(b => b.test(src)).map(b => b.name).concat(badFetches(src))
+  const exempt = new Set(SCREEN_EXEMPT_LINES[path.basename(file)] || [])
+  const text = exempt.size ? src.split('\n').filter(l => !exempt.has(lineHash(l))).join('\n') : src
+  const hits = BANNED.filter(b => b.test(text)).map(b => b.name).concat(badFetches(text))
   return hits
 }
 
