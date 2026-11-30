@@ -271,7 +271,8 @@
         "revalidate-pages.cjs",
         "partners-add.cjs",
         "compare-db-proofs.cjs",
-        "forecast-1-proofs.cjs"
+        "forecast-1-proofs.cjs",
+        "forecast-2-proofs.cjs"
       ]
     },
     "operational_read_only": {
