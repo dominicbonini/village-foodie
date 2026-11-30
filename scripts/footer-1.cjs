@@ -9,6 +9,9 @@
 //   3 · the stylesheet: the phone block keeps its look (wrappers dissolved, headings visually hidden, About moved up, the nine-item
 //       row); the desktop block from 721px (grid areas, the pill, no z-index), the tablet block; only today's colours;
 //       cssAsBefore(today) === the stylesheet at FOOTER1~1
+//   3b · footer-1b (30 November 2026, docs/footer-1b-report.md): the 40px wordmark from 721px; from 900px four content-wide columns spread
+//       with space-between (equal gaps, Legal ending at the divider's end), the badges kept side by side; the tablet block's exact bounds
+//       and the 900px block its complement; cssBefore1b(today) === the stylesheet at FOOTER1B~1 (as footer-1 left it)
 //   4 · the component: the slots that keep React's ids; the badges' and Compare's rules unchanged
 // The phone footer's pixel identity and the desktop / tablet / RTL renders are proved in a browser, by hand (docs/footer-1-report.md §4–5).
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS harness, like every scripts/*.cjs */
@@ -89,7 +92,9 @@ const GLOBE = /<svg class="cc-globe"[^>]*>[\s\S]*?<\/svg>/g
   t('phone: painted "Features · Pricing · FAQ · About / Privacy · Terms · Contact · GB" — Legal 1, Contact 2, the menu 3', /\.foot-group:nth-child\(3\) > a \{ order: 1; \}/.test(phone) && /\.foot-group:nth-child\(2\) > a:last-child \{ order: 2; \}/.test(phone) && /\.foot-links > \.cc \{ order: 3; \}/.test(phone))
   t('phone: with FAQ and Compare (a fourth Product link) the menu takes a row of its own, as before', /\.foot-links:has\(> \.foot-group:first-child > a:nth-of-type\(4\)\) > \.cc \{ grid-column: 1 \/ -1; \}/.test(phone))
   const desk = (css.match(/@media not all and \(max-width:720px\)\{\n[\s\S]*?\n\}\n/) || [''])[0]
-  const tab = (css.match(/@media \(min-width:720\.01px\) and \(max-width:899\.99px\)\{\n[\s\S]*?\n\}\n/) || [''])[0]
+  // 🔁 footer-1b: the tablet block's bounds are exact in Chromium's 1/64px (720.015625 / 899.5; footer-1's 720.01 / 899.99 rounded to 720 / 900)
+  const tab = (css.match(/@media \(min-width:720\.015625px\) and \(max-width:899\.5px\)\{\n[\s\S]*?\n\}\n/) || [''])[0]
+  const wide = (css.match(/@media not all and \(max-width:899\.5px\)\{\n[\s\S]*?\n\}\n/) || [''])[0]
   t('desktop: from 721px exactly (`not all and (max-width:720px)`, the phone block\'s complement)', !!desk)
   t('desktop: one grid on .foot-wrap — "brand c1 c2 c3" / "apps c1 c2 c3" / "base base base base"; .foot-grid, .foot-right, .foot-links dissolve', /grid-template-areas: "brand c1 c2 c3" "apps c1 c2 c3" "base base base base"/.test(desk) && /\.hg-landing \.foot-grid, \.hg-landing \.foot-right, \.hg-landing \.foot-links \{ display: contents; \}/.test(desk) && /grid-template-columns: minmax\(0, 1\.5fr\) repeat\(3, minmax\(0, 1fr\)\)/.test(desk))
   t('desktop: labels wrap inside their column (min-width 0, break-word), never overflow', /\.foot-group \{ display: flex; flex-direction: column; align-items: flex-start; gap: \.75rem; min-width: 0; \}/.test(desk) && /\.foot-group > a \{[^}]*overflow-wrap: break-word/.test(desk) && /\.foot-h \{[^}]*overflow-wrap: break-word/.test(desk))
@@ -97,9 +102,19 @@ const GLOBE = /<svg class="cc-globe"[^>]*>[\s\S]*?<\/svg>/g
   t('desktop: the bottom line — © start, the Village Foodie line centred, the pill at the end (grid-area: base) — a 2rem pill, no z-index', /\.foot-base \{ grid-area: base; display: grid; grid-template-columns: minmax\(0, 1fr\) auto minmax\(5\.5rem, 1fr\);/.test(desk) && /\.foot-links > \.cc \{ grid-area: base; justify-self: end; align-self: start; margin-top: calc\(2\.4rem \+ 1\.4rem \+ 1px\); position: relative; \}/.test(desk) && !/z-index/.test(desk.replace(/\/\*[\s\S]*?\*\//g, '')))
   t('desktop: the pill — rounded, outlined, globe + code (the flag and chevron hidden); the globe hidden below 721px', /\.hg-landing footer \.cc-btn \{ height: 2rem; padding: 0 \.8rem; gap: \.4rem; border: 1px solid rgba\(255,255,255,\.18\); border-radius: 999px; \}/.test(desk) && /\.cc-btn \.cc-flag, \.hg-landing \.cc-btn \.cc-chev \{ display: none; \}/.test(desk) && /\n\.hg-landing \.cc-globe \{ display: none; \}\n@media not all and \(max-width:720px\)/.test(css))
   t('tablet (721–899px): the brand row above the three columns', /grid-template-areas: "brand brand brand" "apps apps apps" "c1 c2 c3" "base base base"/.test(tab))
-  const colours = [...(desk + tab).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/#[0-9A-Fa-f]{3,6}\b|rgba?\([^)]*\)/g)].map(m => m[0])
-  t(`only today's footer colours (${[...new Set(colours)].join(', ')}): #fff and the flags' rgba(255,255,255,.18) — no background`, colours.every(c => ['#fff', 'rgba(255,255,255,.18)'].includes(c)) && !/background/.test((desk + tab).replace(/\/\*[\s\S]*?\*\//g, '')))
-  t('cssAsBefore(today) === the stylesheet at FOOTER1~1, byte for byte (the change is exactly the named hunks)', FT1.cssAsBefore(css) === git('show', `${FT1.FOOTER1}~1:${CSS_FILE}`))
+  const colours = [...(desk + tab + wide).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/#[0-9A-Fa-f]{3,6}\b|rgba?\([^)]*\)/g)].map(m => m[0])
+  t(`only today's footer colours (${[...new Set(colours)].join(', ')}): #fff and the flags' rgba(255,255,255,.18) — no background`, colours.every(c => ['#fff', 'rgba(255,255,255,.18)'].includes(c)) && !/background/.test((desk + tab + wide).replace(/\/\*[\s\S]*?\*\//g, '')))
+  t('cssAsBefore(today) === the stylesheet at FOOTER1~1, byte for byte (footer-1b hunks first, then footer-1 hunks — the change is exactly the named hunks)', FT1.cssAsBefore(css) === git('show', `${FT1.FOOTER1}~1:${CSS_FILE}`))
+
+  head('3b · footer-1b: the 40px wordmark and balanced columns')
+  t('the wordmark is 40px tall from 721px, its width from its own proportions (desktop block only; the phone and the header untouched)', /\.hg-landing \.foot-brand \.foot-logo \{ height: 40px; width: auto; \}/.test(desk) && !/foot-logo \{[^}]*height/.test(phone) && !/\.nav-logo[^{]*\{[^}]*height: 40px/.test(desk))
+  t('the tablet block is exact (720.015625px–899.5px) and still the brand row above the three columns', !!tab && /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/.test(tab))
+  t('from 900px — the tablet block\'s complement (`not all and (max-width:899.5px)`), so every width gets one arrangement', !!wide)
+  t('from 900px: four content-wide columns spread by space-between — three equal gaps, the last column ending at the grid\'s end (the divider\'s and the pill\'s)', /\.hg-landing \.foot-wrap \{ grid-template-columns: repeat\(4, auto\); justify-content: space-between; \}/.test(wide) && /column-gap: 2rem/.test(desk))
+  t('from 900px the badges stay side by side (nowrap), so the first column is exactly their width', /\.hg-landing \.foot-apps \{ flex-wrap: nowrap; \}/.test(wide))
+  t('text stays start-aligned in each column (flex-start; no right / end alignment added)', /\.foot-group \{ display: flex; flex-direction: column; align-items: flex-start;/.test(desk) && !/text-align: (right|end)|justify-items/.test(wide))
+  t('cssBefore1b(today) === the stylesheet at FOOTER1B~1, byte for byte (footer-1b is exactly its hunks)', FT1.cssBefore1b(css) === git('show', `${FT1.FOOTER1B}~1:${CSS_FILE}`))
+  t('footer-1b changed only landing.css (CSS only: no markup, words, links, badges or picker)', git('show', '--name-only', '--format=', FT1.FOOTER1B).trim() === CSS_FILE)
 
   // ══ 4 ══
   head('4 · the component')

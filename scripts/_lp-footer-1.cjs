@@ -10,12 +10,17 @@
 //     React's generated ids are NOT touched: the footer keeps its child slots (LandingFooter.tsx), so they are the same as before.
 //   cssAsBefore(css) — landing.css with footer-1's change put back: each hunk of the commit FOOTER1's change to it, read from git,
 //     replaced EXACTLY by the text it replaced — throws when a hunk is not there.
+//     footer-1b (30 November 2026, docs/footer-1b-report.md; CSS only) is part of footer-1's change: its hunks (FOOTER1B — the 40px
+//     wordmark, the balanced columns from 900px, the tablet block's exact bounds) are put back FIRST, the newer, then footer-1's. So every
+//     harness that calls cssAsBefore (compare-ux-1, cwv-1, site-chrome-1) gets the stylesheet before both, with no re-pin of its own.
+//   cssBefore1b(css) — only footer-1b's hunks put back: the stylesheet as footer-1 left it.
 //   LANDED — footer-1 is in this tree (so a harness run on an older worktree leaves its input alone).
 const fs = require('fs'), path = require('path')
 const { execFileSync } = require('child_process')
 const REPO = path.resolve(__dirname, '..')
 const CSS_FILE = 'app/(public)/(site)/landing/landing.css'
 const FOOTER1 = 'ceb01114'   // the footer-1 code commit (its landing.css hunks)
+const FOOTER1B = '9a7826f8'  // footer-1b (CSS only): its landing.css hunks, put back before FOOTER1's
 const LANDED = /className="foot-group"/.test(fs.readFileSync(path.join(REPO, 'components/landing/LandingFooter.tsx'), 'utf8'))
 
 const A = '<a [^>]*>[^<]*</a>'
@@ -38,17 +43,23 @@ function asBefore(html) {
     .replace(GLOBE, '')
 }
 
-let HUNKS = null
-const hunks = () => HUNKS ?? (HUNKS = execFileSync('git', ['diff', '-U0', `${FOOTER1}~1`, FOOTER1, '--', CSS_FILE], { cwd: REPO, encoding: 'utf8' })
+const HUNKS = {}
+const hunks = commit => HUNKS[commit] ?? (HUNKS[commit] = execFileSync('git', ['diff', '-U0', `${commit}~1`, commit, '--', CSS_FILE], { cwd: REPO, encoding: 'utf8' })
   .split(/\n(?=@@ )/).slice(1).map(h => { const L = h.split('\n').slice(1).filter(l => l !== '\\ No newline at end of file'); return { before: L.filter(l => l.startsWith('-')).map(l => l.slice(1) + '\n').join(''), after: L.filter(l => l.startsWith('+')).map(l => l.slice(1) + '\n').join('') } }))
-function cssAsBefore(css) {
+function undo(css, commit) {
   let out = String(css)
-  if (!LANDED) return out
-  for (const h of hunks()) {
-    if (!out.includes(h.after)) throw new Error('_lp-footer-1 cssAsBefore: a hunk of ' + FOOTER1 + ' is not in the file: ' + h.after.slice(0, 80))
+  for (const h of hunks(commit)) {
+    if (!out.includes(h.after)) throw new Error('_lp-footer-1 cssAsBefore: a hunk of ' + commit + ' is not in the file: ' + h.after.slice(0, 80))
     out = out.replace(h.after, () => h.before)
   }
   return out
 }
+// footer-1b is in this tree when its 900px block is (a tree between the two commits has only footer-1's hunks to put back).
+const LANDED_1B = () => /\n@media not all and \(max-width:899\.5px\)\{\n/.test(fs.readFileSync(path.join(REPO, CSS_FILE), 'utf8'))
+function cssBefore1b(css) { return LANDED_1B() ? undo(css, FOOTER1B) : String(css) }
+function cssAsBefore(css) {
+  if (!LANDED) return String(css)
+  return undo(cssBefore1b(css), FOOTER1)
+}
 
-module.exports = { asBefore, cssAsBefore, LANDED, FOOTER1 }
+module.exports = { asBefore, cssAsBefore, cssBefore1b, LANDED, FOOTER1, FOOTER1B }
