@@ -8,12 +8,15 @@
 //     trigger a globe (<svg class="cc-globe">, shown from 721px only). Put back: the groups dissolved into the ONE row it was, in its old
 //     order — Features · Pricing · [FAQ] · [Compare] · Privacy · Terms · About · Contact — and the two classes and the globe removed.
 //     React's generated ids are NOT touched: the footer keeps its child slots (LandingFooter.tsx), so they are the same as before.
+//     footer-1c (30 November 2026, docs/footer-1c-report.md): the wordmark is wrapped in the link home (<a href="…" class="foot-home"
+//     aria-label="…">, the header logo's address and name) — taken off first, so the bare <img> is back where it was.
 //   cssAsBefore(css) — landing.css with footer-1's change put back: each hunk of the commit FOOTER1's change to it, read from git,
 //     replaced EXACTLY by the text it replaced — throws when a hunk is not there.
 //     footer-1b (30 November 2026, docs/footer-1b-report.md; CSS only) is part of footer-1's change: its hunks (FOOTER1B — the 40px
 //     wordmark, the balanced columns from 900px, the tablet block's exact bounds) are put back FIRST, the newer, then footer-1's. So every
 //     harness that calls cssAsBefore (compare-ux-1, cwv-1, site-chrome-1) gets the stylesheet before both, with no re-pin of its own.
-//   cssBefore1b(css) — only footer-1b's hunks put back: the stylesheet as footer-1 left it.
+//   cssBefore1b(css) — footer-1c's hunks (FOOTER1C, the link's one rule) then footer-1b's put back: the stylesheet as footer-1 left it.
+//   cssBefore1c(css) — only footer-1c's hunks put back: the stylesheet as footer-1b left it.
 //   LANDED — footer-1 is in this tree (so a harness run on an older worktree leaves its input alone).
 const fs = require('fs'), path = require('path')
 const { execFileSync } = require('child_process')
@@ -21,12 +24,14 @@ const REPO = path.resolve(__dirname, '..')
 const CSS_FILE = 'app/(public)/(site)/landing/landing.css'
 const FOOTER1 = 'ceb01114'   // the footer-1 code commit (its landing.css hunks)
 const FOOTER1B = '9a7826f8'  // footer-1b (CSS only): its landing.css hunks, put back before FOOTER1's
+const FOOTER1C = '9f7bb969'  // footer-1c (the logo's link home): its landing.css hunk, put back first of all
 const LANDED = /className="foot-group"/.test(fs.readFileSync(path.join(REPO, 'components/landing/LandingFooter.tsx'), 'utf8'))
 
 const A = '<a [^>]*>[^<]*</a>'
 const G = '<div class="foot-group"><h2 class="foot-h">[^<]*</h2>'
 const GROUPS = new RegExp(`${G}((?:${A})*)</div>${G}((?:${A})*)</div>${G}((?:${A})*)</div>`, 'g')
 const GLOBE = /<svg class="cc-globe"[^>]*>[\s\S]*?<\/svg>/g
+const HOME = /<div class="foot-brand"><a href="[^"]*" class="foot-home" aria-label="[^"]*">(<img [^>]*\/?>)<\/a>/g
 
 function asBefore(html) {
   html = String(html)
@@ -36,7 +41,11 @@ function asBefore(html) {
   if (!footers || groups !== footers) { const i = html.indexOf('<div class="foot-group">'); throw new Error(`_lp-footer-1 asBefore: ${footers} footer(s) but ${groups} set(s) of three groups: ${html.slice(i, i + 900)}`) }
   const brands = (html.match(/<div class="foot-brand">/g) || []).length
   if (brands !== footers) throw new Error(`_lp-footer-1 asBefore: ${brands} .foot-brand for ${footers} footer(s)`)
+  // footer-1c's link: present on every footer of a tree that has it (exactly one per footer), or on none (an older render)
+  const homes = (html.match(HOME) || []).length
+  if (homes && homes !== footers) throw new Error(`_lp-footer-1 asBefore: ${homes} logo link(s) for ${footers} footer(s)`)
   return html
+    .replace(HOME, '<div class="foot-brand">$1')
     .replace(/<div class="wrap foot-wrap">/g, '<div class="wrap">')
     .replace(/<div class="foot-brand">/g, '<div>')
     .replace(GROUPS, (all, product, company, legal) => product + legal + company)   // the old row: Product's links, Privacy, Terms, About, Contact
@@ -56,10 +65,12 @@ function undo(css, commit) {
 }
 // footer-1b is in this tree when its 900px block is (a tree between the two commits has only footer-1's hunks to put back).
 const LANDED_1B = () => /\n@media not all and \(max-width:899\.5px\)\{\n/.test(fs.readFileSync(path.join(REPO, CSS_FILE), 'utf8'))
-function cssBefore1b(css) { return LANDED_1B() ? undo(css, FOOTER1B) : String(css) }
+const LANDED_1C = () => /\n\.hg-landing \.foot-home \{ display: block; width: fit-content; text-decoration: none; \}\n/.test(fs.readFileSync(path.join(REPO, CSS_FILE), 'utf8'))
+function cssBefore1c(css) { return LANDED_1C() ? undo(css, FOOTER1C) : String(css) }
+function cssBefore1b(css) { const c = cssBefore1c(css); return LANDED_1B() ? undo(c, FOOTER1B) : c }
 function cssAsBefore(css) {
   if (!LANDED) return String(css)
   return undo(cssBefore1b(css), FOOTER1)
 }
 
-module.exports = { asBefore, cssAsBefore, cssBefore1b, LANDED, FOOTER1, FOOTER1B }
+module.exports = { asBefore, cssAsBefore, cssBefore1b, cssBefore1c, LANDED, FOOTER1, FOOTER1B, FOOTER1C }

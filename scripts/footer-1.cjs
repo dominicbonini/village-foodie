@@ -13,6 +13,9 @@
 //       with space-between (equal gaps, Legal ending at the divider's end), the badges kept side by side; the tablet block's exact bounds
 //       and the 900px block its complement; cssBefore1b(today) === the stylesheet at FOOTER1B~1 (as footer-1 left it)
 //   4 · the component: the slots that keep React's ids; the badges' and Compare's rules unchanged
+//   4b · footer-1c (30 November 2026, docs/footer-1c-report.md): the wordmark links home — on the real /uk, /de, /ae landings, the unlisted
+//       preview and /uk/features the footer link's href and accessible name are the header logo's; the link's one CSS rule;
+//       cssBefore1c(today) === the stylesheet at FOOTER1C~1
 // The phone footer's pixel identity and the desktop / tablet / RTL renders are proved in a browser, by hand (docs/footer-1-report.md §4–5).
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS harness, like every scripts/*.cjs */
 'use strict'
@@ -100,7 +103,7 @@ const GLOBE = /<svg class="cc-globe"[^>]*>[\s\S]*?<\/svg>/g
   t('desktop: labels wrap inside their column (min-width 0, break-word), never overflow', /\.foot-group \{ display: flex; flex-direction: column; align-items: flex-start; gap: \.75rem; min-width: 0; \}/.test(desk) && /\.foot-group > a \{[^}]*overflow-wrap: break-word/.test(desk) && /\.foot-h \{[^}]*overflow-wrap: break-word/.test(desk))
   t('desktop: the badges under the wordmark with 20px between (Apple\'s clear space is 10px)', /\.foot-apps \{ grid-area: apps; align-self: start; margin-top: 1\.25rem; \}/.test(desk) && /\.hg-landing \.foot-apps \{ display: flex; flex-wrap: wrap; gap: 1\.25rem; \}/.test(css))
   t('desktop: the bottom line — © start, the Village Foodie line centred, the pill at the end (grid-area: base) — a 2rem pill, no z-index', /\.foot-base \{ grid-area: base; display: grid; grid-template-columns: minmax\(0, 1fr\) auto minmax\(5\.5rem, 1fr\);/.test(desk) && /\.foot-links > \.cc \{ grid-area: base; justify-self: end; align-self: start; margin-top: calc\(2\.4rem \+ 1\.4rem \+ 1px\); position: relative; \}/.test(desk) && !/z-index/.test(desk.replace(/\/\*[\s\S]*?\*\//g, '')))
-  t('desktop: the pill — rounded, outlined, globe + code (the flag and chevron hidden); the globe hidden below 721px', /\.hg-landing footer \.cc-btn \{ height: 2rem; padding: 0 \.8rem; gap: \.4rem; border: 1px solid rgba\(255,255,255,\.18\); border-radius: 999px; \}/.test(desk) && /\.cc-btn \.cc-flag, \.hg-landing \.cc-btn \.cc-chev \{ display: none; \}/.test(desk) && /\n\.hg-landing \.cc-globe \{ display: none; \}\n@media not all and \(max-width:720px\)/.test(css))
+  t('desktop: the pill — rounded, outlined, globe + code (the flag and chevron hidden); the globe hidden below 721px', /\.hg-landing footer \.cc-btn \{ height: 2rem; padding: 0 \.8rem; gap: \.4rem; border: 1px solid rgba\(255,255,255,\.18\); border-radius: 999px; \}/.test(desk) && /\.cc-btn \.cc-flag, \.hg-landing \.cc-btn \.cc-chev \{ display: none; \}/.test(desk) && /\n\.hg-landing \.cc-globe \{ display: none; \}\n/.test(css) && css.indexOf('\n.hg-landing .cc-globe { display: none; }\n') < css.indexOf('\n@media not all and (max-width:720px){\n'))
   t('tablet (721–899px): the brand row above the three columns', /grid-template-areas: "brand brand brand" "apps apps apps" "c1 c2 c3" "base base base"/.test(tab))
   const colours = [...(desk + tab + wide).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/#[0-9A-Fa-f]{3,6}\b|rgba?\([^)]*\)/g)].map(m => m[0])
   t(`only today's footer colours (${[...new Set(colours)].join(', ')}): #fff and the flags' rgba(255,255,255,.18) — no background`, colours.every(c => ['#fff', 'rgba(255,255,255,.18)'].includes(c)) && !/background/.test((desk + tab + wide).replace(/\/\*[\s\S]*?\*\//g, '')))
@@ -123,6 +126,20 @@ const GLOBE = /<svg class="cc-globe"[^>]*>[\s\S]*?<\/svg>/g
   t('Compare\'s rule unchanged: live in the server HTML, admin through AdminOnly, absent otherwise', /comparison\.mode === 'live'\s*\? <a href=\{comparison\.href\} className="foot-compare" data-footer-comparison="live">\{comparison\.heading\}<\/a>\s*: <AdminOnly><a href=\{comparison\.href\} className="foot-compare" data-footer-comparison="admin">/.test(src))
   t('the badges: the one StoreBadges component, the same props as before (each only where its app is in the country\'s store)', src.includes('<StoreBadges className="foot-apps" linkClassName="foot-badge" countryCode={country?.current.code} locale={locale} apps={apps ?? { ios: false, android: false }} />'))
   t('the footer bar\'s colour is still HEADER_BG', /<footer className=\{HEADER_BG\}>/.test(src))
+
+  head('4b · footer-1c: the wordmark links home, exactly as the header logo does')
+  t('the component: the same rule as the header — href={landingHref || \'#\'}, aria-label = landingNav.homeLabel — around the same wordmark', /<a href=\{landingHref \|\| '#'\} className="foot-home" aria-label=\{tNav\('homeLabel'\)\}>\s*<HatchGrabWordmark variant="dark" className="block foot-logo" \/>\s*<\/a>/.test(src) && /const tNav = translatorFor\(locale, 'landingNav'\)/.test(src) && /<a href=\{landingHref \|\| '#'\} className="nav-logo" aria-label=\{t\('homeLabel'\)\}>/.test(read('components/landing/LandingNav.tsx')))
+  t('its one rule: a block as wide as the logo, no colour, underline or hover of its own', /\n\.hg-landing \.foot-home \{ display: block; width: fit-content; text-decoration: none; \}\n/.test(css) && !/\.foot-home[^{]*:hover/.test(css))
+  const SC = require('./_site-chrome-1-render.cjs').renderer(require('./_render-kit.cjs')({ cacheTag: 'footer-1-pages' }), REPO)
+  const linkOf = (html, cls) => { const m = new RegExp(`<a href="([^"]*)" class="${cls}" aria-label="([^"]*)">`).exec(html); return m ? { href: m[1], name: m[2] } : null }
+  for (const [label, render] of [['/uk', () => SC.PAGES.landing('uk')], ['/de', () => SC.PAGES.landing('de')], ['/ae', () => SC.PAGES.landing('ae')],
+    ['the unlisted preview (the landing module, no country segment)', () => SC.PAGES.landing(undefined)], ['/uk/features', () => SC.PAGES.features('uk')]]) {
+    const html = String(await render())
+    const nav = linkOf(html, 'nav-logo'), foot = linkOf((/<footer[\s\S]*<\/footer>/.exec(html) || [''])[0], 'foot-home')
+    t(`${label}: the footer logo links where the header logo does — "${foot?.href}", named "${foot?.name}"`, !!nav && !!foot && foot.href === nav.href && foot.name === nav.name, { nav, foot })
+  }
+  t('cssBefore1c(today) === the stylesheet at FOOTER1C~1, byte for byte (footer-1c is exactly its hunk)', FT1.cssBefore1c(css) === git('show', `${FT1.FOOTER1C}~1:${CSS_FILE}`))
+  t('footer-1c changed only the footer and its stylesheet', git('show', '--name-only', '--format=', FT1.FOOTER1C).trim().split('\n').sort().join() === [CSS_FILE, 'components/landing/LandingFooter.tsx'].sort().join())
 
   console.log(`\nfooter-1: ${pass} passed, ${fail} failed`)
   process.exit(fail ? 1 : 0)
