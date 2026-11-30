@@ -8,6 +8,9 @@
 //        note and a weather reading on it (ROW INSERTS ON TEST-KITCHEN ONLY — no order is inserted: an order insert would move the test
 //        truck's receipt counter and till chain); then marketOutlook() as owner and as staff for that market and one of test-kitchen's past
 //        markets with orders; the answers checked against plain SQL counts; ROLLBACK; fingerprints before and after identical.
+//   npx -y -p pg@8.13.1 node scripts/forecast-3-proofs.cjs --calibrate        (forecast-4)
+//        READ ONLY, as below: chooses the range's multiplier and small-sample factor on Gusto's history and the made-up one (equal weight),
+//        and writes docs/forecast-4/calibration.json — the choice, each dataset's own choice, and before / after per lead (figures only).
 //   npx -y -p pg@8.13.1 node scripts/forecast-3-proofs.cjs --backtest-gusto
 //        READ ONLY (a READ ONLY transaction): Pizzeria Gusto's past markets and their orders through loadHistory(), then backtest() —
 //        printing and saving ERROR FIGURES ONLY (per lead and level: n, MAE, MAPE, bias, in-range). No order, dish, venue, date or customer
@@ -24,6 +27,7 @@ const SQL_TXT = path.join(REPO, 'docs/forecast-3/sql.txt')
 const TEST = 'test-truck', GUSTO = ['pizzeria', 'gusto'].join('-')
 
 let URL_ = null, failed = 0
+const J = x => JSON.stringify(x)
 const say = (...a) => console.log(...a)
 const ok = (label, cond, detail) => { if (cond) say(`  ✓ ${label}`); else { failed++; say(`  🔴 ${label}${detail !== undefined ? `\n      ${JSON.stringify(detail).slice(0, 900)}` : ''}`) } }
 function die(msg) { console.error(`forecast-3-proofs: ${URL_ ? scrub(msg, URL_) : msg}`); process.exit(2) }
@@ -78,7 +82,8 @@ function pgDb(c, tag) {
 
 async function lib() {
   const kit = require('./_render-kit.cjs')({ cacheTag: 'forecast-3-proofs' })
-  return kit.bundle('forecast3-proofs-lib', ["export { marketOutlook, loadHistory, WEATHER_CREDIT } from '@/lib/forecast/outlook'", "export { backtest } from '@/lib/forecast/backtest'"].join('\n'))
+  return kit.bundle('forecast3-proofs-lib', ["export { marketOutlook, loadHistory, WEATHER_CREDIT } from '@/lib/forecast/outlook'", "export { backtest, calibrationRecords, calibrateRange, scoreRange } from '@/lib/forecast/backtest'",
+    "export * as MK from '@/lib/forecast/markets'", "export * as FC from '@/lib/forecast/forecast'"].join('\n'))
 }
 
 async function truckRow(c, tag, id) {
@@ -136,7 +141,8 @@ values ($1, $2, 'met_norway', 'day_before', 'manual', 'ok', 5.0, 6.0, 7.0, 0.2, 
       { up: { s: mUp.forecast.status, l: mUp.forecast.level, n: mUp.forecast.marketsUsed.count }, past: { s: mPast.forecast.status, l: mPast.forecast.level, n: mPast.forecast.marketsUsed.count } })
     say(`  forecast (test-kitchen, made-up market): status ${mUp.forecast.status}, level ${mUp.forecast.level}, markets used ${mUp.forecast.marketsUsed.count}, expected ${mUp.forecast.expected} (${mUp.forecast.low}–${mUp.forecast.high})`)
     const staff = await L.marketOutlook(db, { truck, tz: t.tz, role: 'staff', forecastAllowed: true, now: new Date() }, { eventIds: [up, pastM.id] })
-    ok('staff: the same prep, no forecast, no notes, no order notes', staff.ok && staff.markets.every(m => m.forecast === null && m.notes === null && m.prep.notes === null) && staff.markets.find(m => m.event.id === pastM.id).prep.units === mPast.prep.units)
+    // forecast-4 (Dominic, 30 Nov): staff get the prep with its notes and the market notes; only the forecast is withheld.
+    ok('staff: the same prep (with its notes) and the market notes; only the forecast withheld', staff.ok && J(staff.withheld) === J(['forecast']) && staff.markets.every(m => m.forecast === null && Array.isArray(m.notes) && Array.isArray(m.prep.notes)) && staff.markets.find(m => m.event.id === pastM.id).prep.units === mPast.prep.units && staff.markets.find(m => m.event.id === up).notes.length === 1)
     const nf = await L.marketOutlook(db, { truck, tz: t.tz, role: 'owner', forecastAllowed: true, now: new Date() }, { eventIds: ['00000000-0000-4000-8000-000000000000'] })
     ok('a market that isn\'t test-kitchen\'s → event_not_found', !nf.ok && nf.code === 'event_not_found')
     const nxt = await L.marketOutlook(db, { truck, tz: t.tz, role: 'owner', forecastAllowed: true, now: new Date() }, { days: 2 })
@@ -177,13 +183,57 @@ async function backtestGusto() {
   }
 }
 
+/** forecast-4: CALIBRATE THE RANGE on Gusto's past markets (READ ONLY, as --backtest-gusto) and the made-up history (scripts/_forecast-madeup.cjs),
+ *  each weighted equally; then the before (forecast-3's range) and after figures per dataset and lead. Error and width figures only. */
+async function calibrate() {
+  const L = await lib()
+  const c = await connect('calibrate')
+  let gusto
+  try {
+    await q(c, 'calibrate', 'begin read only')
+    const t = await truckRow(c, 'calibrate', GUSTO)
+    if (!t) die('no such truck')
+    gusto = (await L.loadHistory(pgDb(c, 'calibrate-read'), { id: t.id, preorder_open_rule: t.preorder_open_rule }, t.tz, new Date(), '2000-01-01', '2100-01-01')).history
+  } finally { try { await q(c, 'calibrate', 'rollback') } catch { /* */ } await c.end() }
+  const madeUp = require('./_forecast-madeup.cjs').madeUpHistory(L.MK, L.FC)
+  const leads = [72, 24, 3]
+  const records = [...L.calibrationRecords('gusto', gusto, leads), ...L.calibrationRecords('madeUp', madeUp, leads)]
+  const cal = L.calibrateRange(records)
+  const model = { multiplier: cal.multiplier, smallFactor: cal.smallFactor }
+  const table = {}
+  for (const [name, h] of [['gusto', gusto], ['madeUp', madeUp]]) {
+    const before = L.backtest(h, { leads, levels: ['auto'], range: 'forecast3' }), after = L.backtest(h, { leads, levels: ['auto'], range: model })
+    table[name] = leads.map(lead => { const b = before.find(r => r.lead === lead), a = after.find(r => r.lead === lead)
+      return { lead, n: a.n, before: { inRange: b.inRange, width: b.width, relWidth: b.relWidth }, after: { inRange: a.inRange, width: a.width, relWidth: a.relWidth }, mae: a.mae, wape: a.wape } })
+  }
+  const bySize = {}
+  for (const d of ['gusto', 'madeUp']) for (const big of [true, false]) {
+    const rs = records.filter(r => r.dataset === d && (r.markets >= 5) === big)
+    const s = L.scoreRange(rs, model)
+    bySize[`${d}_${big ? 'atLeast5' : 'under5'}`] = { n: s.n, inRange: s.inRange == null ? null : Math.round(s.inRange * 100), width: s.width == null ? null : Math.round(s.width * 10) / 10 }
+  }
+  const alternatives = {}
+  for (const [who, m] of Object.entries(cal.alone)) {
+    alternatives[who] = { model: m }
+    for (const d of ['gusto', 'madeUp']) for (const big of [true, false]) {
+      const sc = L.scoreRange(records.filter(r => r.dataset === d && (r.markets >= 5) === big), m)
+      alternatives[who][`${d}_${big ? 'atLeast5' : 'under5'}`] = { inRange: sc.inRange == null ? null : Math.round(sc.inRange * 100), width: sc.width == null ? null : Math.round(sc.width * 10) / 10 }
+    }
+  }
+  const out = { chosen: model, alternatives, target: cal.target, smallFactorUnconstrained: cal.smallFactorUnconstrained, alone: cal.alone, records: cal.records, byDatasetAndLead: table, bySampleSize: bySize }
+  fs.mkdirSync(path.join(REPO, 'docs/forecast-4'), { recursive: true })
+  fs.writeFileSync(path.join(REPO, 'docs/forecast-4/calibration.json'), JSON.stringify(out, null, 2) + '\n')
+  say(`\n  calibration (error and width figures only):\n${JSON.stringify(out, null, 2).split('\n').map(l => '    ' + l).join('\n')}`)
+  ok('a multiplier and a small-sample factor > 1 were chosen', model.multiplier > 0 && model.smallFactor > 1, model)
+}
+
 async function main() {
   const mode = process.argv[2]
-  if (!['--proof', '--backtest-gusto'].includes(mode)) die('usage: --proof | --backtest-gusto')
+  if (!['--proof', '--backtest-gusto', '--calibrate'].includes(mode)) die('usage: --proof | --backtest-gusto | --calibrate')
   URL_ = dbUrl()
   fs.mkdirSync(path.dirname(SQL_TXT), { recursive: true })
   fs.appendFileSync(SQL_TXT, `\n-- ════ scripts/forecast-3-proofs.cjs ${mode} — ${new Date().toISOString()} ════\n\n`)
-  if (mode === '--proof') await proof(); else await backtestGusto()
+  if (mode === '--proof') await proof(); else if (mode === '--calibrate') await calibrate(); else await backtestGusto()
   say(`\n${failed ? '🔴' : '✓'} forecast-3-proofs ${mode}: ${failed ? `${failed} failed` : 'all passed'}`)
   process.exit(failed ? 1 : 0)
 }

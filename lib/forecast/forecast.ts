@@ -9,8 +9,8 @@
 //   2. For each comparison market r: its total Tᵣ (units, and per dish) and its units ordered AHEAD by the same lead, Pᵣ(H) = units placed
 //      before startᵣ − H — counted only when r was open for orders by then (a late confirm has no pace to compare).
 //   3. Eᵣ = P_M(H) × Tᵣ / Pᵣ(H) when r was open and Pᵣ(H) ≥ 3, else Tᵣ. w = median(Pᵣ(H) / Tᵣ) over the open r (0 if none);
-//      E = w × median(Eᵣ) + (1 − w) × median(Tᵣ). The range: the 20th–80th percentile of the Eᵣ (with 3–5 markets the second lowest and
-//      second highest), widened to include E.
+//      E = w × median(Eᵣ) + (1 − w) × median(Tᵣ). The range: E ± a back-test-calibrated multiple of the markets' spread (see RangeModel;
+//      forecast-4), wider with fewer than 5 markets.
 //   4. Per dish: share = its units ÷ all units over the comparison markets (renamed dishes joined by id); expected = max(its ahead units now,
 //      E × share) — the same for low and high. Options the same way inside each dish.
 //   5. SOLD OUT: a dish that sold out at a comparison market has its Tᵣ raised by trading minutes ÷ minutes until it sold out, at most × 2,
@@ -32,7 +32,26 @@ export type HistMarket = {
   soldOut: Record<string, SoldOut>
 }
 export type TargetMarket = { id: string; date: string; weekday: number; place: string | null; startMs: number | null; lines: HistLine[] }
-export type ForecastOptions = { nowMs: number; minMarkets?: number; maxMarkets?: number; soldOutCap?: number; level?: Level }
+/** 🔴 THE RANGE (forecast-4, 30 November 2026; docs/forecast-4-report.md). Each comparison market's own blend Bᵣ = w × Eᵣ + (1 − w) × Tᵣ (the
+ *  point estimate's formula, market by market); its spread = the 20th–80th percentile width of the Bᵣ. The range is E ± multiplier × spread / 2,
+ *  × smallFactor when fewer than SMALL_SAMPLE comparison markets are used, never below the units already ordered ahead. The two numbers are
+ *  CHOSEN BY THE BACK-TEST (scripts/forecast-3-proofs.cjs --calibrate: Pizzeria Gusto read-only and the made-up history, weighted equally,
+ *  leads 72 / 24 / 3 h) so the final total falls inside about 75 % of the time — not set by hand. The point estimate is unchanged.
+ *  'forecast3' = forecast-3's range (the middle of the Eᵣ), kept only so the back-test can show before and after. */
+export type RangeModel = { multiplier: number; smallFactor: number } | 'forecast3'
+// Calibrated 30 Nov 2026 (docs/forecast-4/calibration.json): Gusto (123 back-tested forecasts) and the made-up history (51), minimax per dataset.
+// Each alone would choose 2.05 / 1.80 (Gusto) and 2.00 / 1.10 (made-up): the multiplier agrees; the small-sample factor is the compromise.
+export const RANGE_MULTIPLIER = 2.05, RANGE_SMALL_FACTOR = 1.15
+export const SMALL_SAMPLE = 5
+/** The calibrated range's bounds (unrounded): E ± multiplier × spread / 2 (× smallFactor under SMALL_SAMPLE markets), never below the units
+ *  already ordered ahead. Shared by forecastMarket and the back-test's calibration, so both use one rule. */
+export function rangeBounds(expected: number, spread: number, markets: number, aheadNow: number, model: { multiplier: number; smallFactor: number }): [number, number] {
+  const half = model.multiplier * spread / 2 * (markets < SMALL_SAMPLE ? model.smallFactor : 1)
+  const low = Math.max(aheadNow, expected - half)
+  return [low, Math.max(low, expected + half)]
+}
+export const RANGE_TARGET = 0.75
+export type ForecastOptions = { nowMs: number; minMarkets?: number; maxMarkets?: number; soldOutCap?: number; level?: Level; range?: RangeModel; raw?: boolean }
 
 export type ForecastWarning =
   | { code: 'names_not_matched'; names: number; units: number }
@@ -52,6 +71,10 @@ export type Forecast = {
   high: number | null
   /** How much of a market's units usually arrive ahead by this lead (the blend's weight). */
   usuallyAheadShare: number | null
+  /** The spread the range is built on (units; the 20th–80th percentile width of the markets' own blends). */
+  spread: number | null
+  /** Only with `raw: true` (the back-test's calibration): the unrounded estimate, spread and market count. */
+  raw?: { expected: number; spread: number; markets: number }
   marketsUsed: { count: number; dates: string[] }
   dishes: ForecastDish[]
   warnings: ForecastWarning[]
@@ -144,7 +167,7 @@ export function forecastMarket(target: TargetMarket, history: HistMarket[], opts
   const aheadBy = (key: string) => sumQty(aheadLines.filter(l => l.key === key))
   const empty = (status: Forecast['status'], level: Level | null = null): Forecast => ({
     status, level, hoursBefore: target.startMs == null ? null : round1(Math.max(0, (target.startMs - opts.nowMs) / 3_600_000)), aheadNow,
-    expected: null, low: null, high: null, usuallyAheadShare: null, marketsUsed: { count: 0, dates: [] }, dishes: [], warnings: [],
+    expected: null, low: null, high: null, usuallyAheadShare: null, spread: null, marketsUsed: { count: 0, dates: [] }, dishes: [], warnings: [],
   })
   if (target.startMs == null) return empty('no_start')
   const { level, markets } = comparisonMarkets(target, history, opts)
@@ -166,8 +189,16 @@ export function forecastMarket(target: TargetMarket, history: HistMarket[], opts
   })
   const w = (() => { const s = rows.filter(x => x.open && x.T > 0).map(x => Math.min(1, x.P / x.T)); return s.length ? median(s) : 0 })()
   const expected = w * median(rows.map(x => x.E)) + (1 - w) * median(rows.map(x => x.T))
-  let [low, high] = middleRange(rows.map(x => x.E))
-  low = Math.min(low, expected); high = Math.max(high, expected)
+  const blends = rows.map(x => w * x.E + (1 - w) * x.T).sort((a, b) => a - b)
+  const spread = blends.length >= 2 ? percentile(blends, 0.8) - percentile(blends, 0.2) : 0
+  const model = opts.range ?? { multiplier: RANGE_MULTIPLIER, smallFactor: RANGE_SMALL_FACTOR }
+  let low: number, high: number
+  if (model === 'forecast3') {
+    [low, high] = middleRange(rows.map(x => x.E))
+    low = Math.min(low, expected); high = Math.max(high, expected)
+  } else {
+    [low, high] = rangeBounds(expected, spread, rows.length, aheadNow, model)
+  }
   if (raised) warnings.push({ code: 'sold_out_raised', dishes: raised, guessed })
   if (noEnd) warnings.push({ code: 'sold_out_no_end', dishes: noEnd })
   if (late) warnings.push({ code: 'late_confirm', markets: late })
@@ -208,7 +239,8 @@ export function forecastMarket(target: TargetMarket, history: HistMarket[], opts
 
   return {
     status: 'ok', level, hoursBefore: round1(leadMs / 3_600_000), aheadNow,
-    expected: Math.round(expected), low: Math.round(low), high: Math.round(high), usuallyAheadShare: Math.round(w * 100) / 100,
+    expected: Math.round(expected), low: Math.round(low), high: Math.round(high), usuallyAheadShare: Math.round(w * 100) / 100, spread: round1(spread),
+    ...(opts.raw ? { raw: { expected, spread, markets: rows.length } } : {}),
     marketsUsed: { count: markets.length, dates: markets.map(m => m.date) }, dishes, warnings,
   }
 }

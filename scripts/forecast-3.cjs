@@ -168,8 +168,15 @@ function applyingDb(seed) {
   const hand = [10, 20, 30].map((T, i) => hm(`h${i}`, `2026-01-${String(9 + 7 * i).padStart(2, '0')}`, s0 + i * 7 * D, [line('id:a', T / 2, s0 + i * 7 * D - 30 * H), line('id:a', T / 2, s0 + i * 7 * D + H)]))
   const tStart = s0 + 21 * D
   const f1 = FC.forecastMarket({ id: 'm', date: '2026-01-30', weekday: 5, place: 'place:p1', startMs: tStart, lines: [line('id:a', 8, tStart - 40 * H)] }, hand, { nowMs: tStart - 24 * H })
-  t('BY HAND: Eᵣ = 8 × Tᵣ / Pᵣ = 16, 16, 16; w = median(Pᵣ/Tᵣ) = 0.5; E = 0.5 × 16 + 0.5 × median(10, 20, 30) = 18; range (3 markets: 2nd lowest / 2nd highest) = 16–16, widened to 18',
-    f1.status === 'ok' && f1.level === 'place' && f1.expected === 18 && f1.low === 16 && f1.high === 18 && f1.usuallyAheadShare === 0.5 && f1.aheadNow === 8 && f1.hoursBefore === 24, f1)
+  // ⚠️ RE-PINNED (forecast-4, 30 November 2026): the range is now calibrated (lib/forecast/forecast.ts RangeModel; docs/forecast-4-report.md).
+  t('BY HAND: Eᵣ = 8 × Tᵣ / Pᵣ = 16, 16, 16; w = median(Pᵣ/Tᵣ) = 0.5; E = 0.5 × 16 + 0.5 × median(10, 20, 30) = 18 (unchanged by forecast-4)',
+    f1.status === 'ok' && f1.level === 'place' && f1.expected === 18 && f1.usuallyAheadShare === 0.5 && f1.aheadNow === 8 && f1.hoursBefore === 24, f1)
+  t('BY HAND, THE RANGE (forecast-4): Bᵣ = 0.5 × 16 + 0.5 × Tᵣ = 13, 18, 23; spread = 20th–80th percentile width = 21 − 15 = 6; 3 markets (< 5) → half = 2.05 × 6 / 2 × 1.15 = 7.07; 18 ± 7.07 → 11–25 (never below the 8 ahead)',
+    f1.spread === 6 && f1.low === 11 && f1.high === 25 && FC.RANGE_MULTIPLIER === 2.05 && FC.RANGE_SMALL_FACTOR === 1.15, { spread: f1.spread, low: f1.low, high: f1.high })
+  const f1old = FC.forecastMarket({ id: 'm', date: '2026-01-30', weekday: 5, place: 'place:p1', startMs: tStart, lines: [line('id:a', 8, tStart - 40 * H)] }, hand, { nowMs: tStart - 24 * H, range: 'forecast3' })
+  t('forecast-3\'s range is kept only for the back-test\'s before / after: 16–16 widened to 18, the same point estimate', f1old.low === 16 && f1old.high === 18 && f1old.expected === 18)
+  const big = FC.rangeBounds(18, 6, 5, 8, { multiplier: 2.05, smallFactor: 1.15 }), small = FC.rangeBounds(18, 6, 4, 8, { multiplier: 2.05, smallFactor: 1.15 }), floor = FC.rangeBounds(18, 30, 8, 8, { multiplier: 2.05, smallFactor: 1.15 })
+  t('rangeBounds: fewer than 5 comparison markets → wider (× 1.15); the low never under the units already ordered ahead', small[1] - small[0] > big[1] - big[0] && Math.abs((small[1] - 18) / (big[1] - 18) - 1.15) < 1e-9 && floor[0] === 8, { big, small, floor })
   t('per dish: expected = max(ahead now, E × share); the markets used are counted with their dates only', f1.dishes[0].expected === 18 && f1.dishes[0].aheadNow === 8 && J(f1.marketsUsed) === J({ count: 3, dates: ['2026-01-23', '2026-01-16', '2026-01-09'] }))
   const fewer = FC.forecastMarket({ id: 'm', date: '2026-01-30', weekday: 5, place: 'place:p1', startMs: tStart, lines: [] }, hand.slice(0, 2), { nowMs: tStart - 24 * H })
   t('fewer than 3 comparison markets → "not enough history", prep only (no numbers)', fewer.status === 'not_enough_history' && fewer.expected === null && fewer.level === null)
@@ -178,7 +185,7 @@ function applyingDb(seed) {
   t('a private event is never a comparison market', FC.forecastMarket({ id: 'm', date: '2026-01-30', weekday: 5, place: 'place:p1', startMs: tStart, lines: [line('id:a', 8, tStart - 40 * H)] }, priv, { nowMs: tStart - 24 * H }).expected === 18)
   const late = hand.map((h, i) => (i === 2 ? { ...h, openedMs: h.startMs - 2 * H } : h))
   const fl = FC.forecastMarket({ id: 'm', date: '2026-01-30', weekday: 5, place: 'place:p1', startMs: tStart, lines: [line('id:a', 8, tStart - 40 * H)] }, late, { nowMs: tStart - 24 * H })
-  t('a LATE CONFIRM (opened 2 h before its start) has no pace at 24 h: its Eᵣ is its total (30), w = median(0.5, 0.5) of the other two; E = 0.5 × median(16, 16, 30) + 0.5 × 20 = 18; range 16–16 widened to 18; warned', fl.warnings.some(w => w.code === 'late_confirm' && w.markets === 1) && fl.expected === 18 && fl.usuallyAheadShare === 0.5 && fl.low === 16 && fl.high === 18, fl)
+  t('a LATE CONFIRM (opened 2 h before its start) has no pace at 24 h: its Eᵣ is its total (30), w = median(0.5, 0.5) of the other two; E = 0.5 × median(16, 16, 30) + 0.5 × 20 = 18; Bᵣ 13, 18, 30 → spread 10.2 → 8 (the ahead floor) – 30; warned', fl.warnings.some(w => w.code === 'late_confirm' && w.markets === 1) && fl.expected === 18 && fl.usuallyAheadShare === 0.5 && fl.spread === 10.2 && fl.low === 8 && fl.high === 30, fl)
   const so = hand.map((h, i) => (i === 0 ? { ...h, soldOut: { 'id:a': { atMs: h.startMs + 30 * 60_000 } } } : i === 1 ? { ...h, soldOut: { 'id:a': { atMs: null } } } : h))
   const fs1 = FC.forecastMarket({ id: 'm', date: '2026-01-30', weekday: 5, place: 'place:p1', startMs: tStart, lines: [] }, so, { nowMs: tStart - 24 * H })
   t('SOLD OUT: sold out 30 min into a 3 h market → × 6, capped at × 2 (10 → 20); without a logged time the last order is the guess (20 → 40 at 1 h in = × 3, capped × 2), marked; nothing ahead yet, so E = (1 − w) × median(20, 40, 30) with w = median(5/20, 10/40, 15/30) = 0.25 → 22.5 → 23',
@@ -202,39 +209,8 @@ function applyingDb(seed) {
 
   // ══ 5 ══
   head('5 · a made-up 20-market history and the back-test')
-  // 20 markets over Jan–Apr 2026 (17:00–20:00): Fridays at place A (~40 units), Tuesdays at place B (~25), five one-offs at C (~15); a
-  // renamed dish, a sold-out dish (logged), one with no logged time, a late confirm, a private event and an unmatched name.
-  let rnd = 7; const rand = () => (rnd = (rnd * 1103515245 + 12345) % 2147483648) / 2147483648
-  const dishes = [['Margherita', 0.4], ['Pepperoni', 0.3], ['Veggie', 0.2], ['Garlic bread', 0.1]]
-  const hist = []
-  const day = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
-  const plan = []
-  for (let i = 0; i < 8; i++) plan.push({ date: new Date(Date.UTC(2026, 0, 2 + 7 * i)), place: 'place:A', base: 40 })
-  for (let i = 0; i < 7; i++) plan.push({ date: new Date(Date.UTC(2026, 0, 6 + 7 * i)), place: 'place:B', base: 25 })
-  for (let i = 0; i < 5; i++) plan.push({ date: new Date(Date.UTC(2026, 0, 4 + 11 * i)), place: 'name:fair|', base: 15 })
-  plan.sort((a, b) => a.date - b.date)
-  plan.forEach((pm, i) => {
-    const date = day(pm.date.getUTCFullYear(), pm.date.getUTCMonth() + 1, pm.date.getUTCDate())
-    const start = Date.UTC(pm.date.getUTCFullYear(), pm.date.getUTCMonth(), pm.date.getUTCDate(), 17)
-    const total = Math.round(pm.base * (0.8 + 0.4 * rand()))
-    const ls = []
-    for (let u = 0; u < total; u++) {
-      const r = rand(); let acc = 0; let dish = dishes[0][0]
-      for (const [n, w] of dishes) { acc += w; if (r <= acc) { dish = n; break } }
-      if (dish === 'Pepperoni' && start < Date.UTC(2026, 1, 15)) dish = 'Pepperoni Classic'
-      if (i === 5 && u === 0) dish = 'Mystery special'
-      const ahead = rand() < 0.45
-      const placed = ahead ? start - (1 + rand() * 70) * H : start + rand() * 3 * H
-      const r2 = resolve(dish, placed)
-      ls.push(line(r2.key, 1, placed, rand() < 0.3 ? ['Extra cheese'] : [], r2.dish))
-    }
-    const extra = {}
-    if (i === 9) extra.soldOut = { [resolve('Margherita', start).key]: { atMs: start + 90 * 60_000 } }
-    if (i === 13) extra.soldOut = { [resolve('Veggie', start).key]: { atMs: null } }
-    if (i === 11) extra.openedMs = start - 2 * H
-    hist.push(hm(`M${i}`, date, start, ls, { place: pm.place, ...extra }))
-  })
-  hist.push(hm('PRIV', '2026-03-01', Date.UTC(2026, 2, 1, 17), [line('id:d1', 300, Date.UTC(2026, 2, 1, 10))], { isPrivate: true, place: 'place:A' }))
+  // The made-up history lives in scripts/_forecast-madeup.cjs (forecast-4): the calibration uses exactly the same markets.
+  const hist = require('./_forecast-madeup.cjs').madeUpHistory(MK, FC)
   t('the made-up history: 20 public markets (8 at A on Fridays, 7 at B on Tuesdays, 5 at C) + 1 private; a rename, two sold-outs (one guessed), a late confirm, an unmatched name',
     hist.length === 21 && hist.filter(h => h.place === 'place:A' && !h.isPrivate).length === 8 && hist.filter(h => h.place === 'place:B').length === 7 && hist.filter(h => h.place === 'name:fair|').length === 5)
   const last = hist.filter(h => !h.isPrivate).sort((a, b) => b.startMs - a.startMs)[0]
@@ -254,6 +230,22 @@ function applyingDb(seed) {
   const row = (lead, level) => bt.find(r => r.lead === lead && r.level === level)
   t('the back-test runs every lead and level; the forecast beats "ahead only" (what the prep alone shows) at 24 h and 3 h', bt.length === 20 && row(24, 'auto').n >= 15 && row(24, 'auto').mape < row(24, 'ahead_only').mape && row(3, 'auto').mape < row(3, 'ahead_only').mape, bt)
   t('the place level is the most accurate on this history (it was built with a place effect)', row(24, 'place').mape <= row(24, 'all').mape, { place: row(24, 'place'), all: row(24, 'all') })
+  // ── forecast-4: the range's calibration (docs/forecast-4/calibration.json, written by scripts/forecast-3-proofs.cjs --calibrate) ──
+  const CAL = JSON.parse(read('docs/forecast-4/calibration.json'))
+  t('forecast-4: the constants in lib/forecast/forecast.ts ARE the calibration\'s choice (multiplier 2.05, small-sample factor 1.15; target 75 %)',
+    FC.RANGE_MULTIPLIER === CAL.chosen.multiplier && FC.RANGE_SMALL_FACTOR === CAL.chosen.smallFactor && CAL.target === 0.75 && FC.RANGE_SMALL_FACTOR > 1, CAL.chosen)
+  const madeRecs = BT.calibrationRecords('madeUp', hist, [72, 24, 3])
+  const madeCal = BT.calibrateRange(madeRecs)
+  t('…the file is current: the made-up history\'s own choice, recomputed now, is the one recorded (2.00 / 1.10), from the same 27 + 24 forecasts',
+    madeCal.multiplier === CAL.alone.madeUp.multiplier && madeCal.smallFactor === CAL.alone.madeUp.smallFactor && madeCal.records.madeUp.large === CAL.records.madeUp.large && madeCal.records.madeUp.small === CAL.records.madeUp.small, { madeCal, rec: CAL.alone.madeUp })
+  const chosen = { multiplier: FC.RANGE_MULTIPLIER, smallFactor: FC.RANGE_SMALL_FACTOR }
+  const sz = big => BT.scoreRange(madeRecs.filter(r => (r.markets >= 5) === big), chosen)
+  t('…and its in-range under the chosen numbers is the recorded one (≥ 5 markets and < 5)', Math.round(sz(true).inRange * 100) === CAL.bySampleSize.madeUp_atLeast5.inRange && Math.round(sz(false).inRange * 100) === CAL.bySampleSize.madeUp_under5.inRange)
+  t('…Gusto and the made-up history agree on the multiplier on their own (2.05 / 2.00); the choice is minimax over both, so neither decides alone',
+    Math.abs(CAL.alone.gusto.multiplier - CAL.alone.madeUp.multiplier) <= 0.1 && CAL.chosen.multiplier >= Math.min(CAL.alone.gusto.multiplier, CAL.alone.madeUp.multiplier) && CAL.chosen.smallFactor >= Math.min(CAL.alone.gusto.smallFactor, CAL.alone.madeUp.smallFactor) && CAL.chosen.smallFactor <= Math.max(CAL.alone.gusto.smallFactor, CAL.alone.madeUp.smallFactor))
+  const btNow = BT.backtest(hist, { leads: [72, 24, 3], levels: ['auto'] }), btOld = BT.backtest(hist, { leads: [72, 24, 3], levels: ['auto'], range: 'forecast3' })
+  t('the made-up back-test now: in range about 75 % at every lead (65–90 %) where forecast-3\'s range caught 29–59 %; the point estimate (MAE) unchanged',
+    btNow.every(r => r.inRange >= 65 && r.inRange <= 90) && btNow.every((r, k) => r.mae === btOld[k].mae && r.n === btOld[k].n) && J(btNow.map(r => r.inRange)) === J(CAL.byDatasetAndLead.madeUp.map(r => r.after.inRange)), { now: btNow.map(r => [r.lead, r.inRange, r.width]), old: btOld.map(r => [r.lead, r.inRange, r.width]) })
 
   // ══ 6 ══
   head('6 · get_market_outlook through the REAL app/api/manage/route.ts')
@@ -303,12 +295,14 @@ function applyingDb(seed) {
   t('a manager: the same (forecast and notes)', mgr.status === 200 && mgr.body.markets[0].forecast?.status === 'ok' && mgr.body.markets[0].notes.length === 1)
   const sf = await call('staff', {})
   const s0m = sf.body?.markets?.[0]
-  t('STAFF: the prep and the weather — but no forecast, no market notes and no order or line notes (withheld says so); no customer text in the answer',
-    sf.status === 200 && s0m.prep.units === 3 && s0m.forecast === null && s0m.notes === null && s0m.prep.notes === null && J(sf.body.withheld) === J(['forecast', 'notes', 'order_notes']) && s0m.weather.readings.length === 1
-    && !/allergy|Call on arrival|School fair/.test(J(sf.body)), sf.body && { w: sf.body.withheld })
+  // ⚠️ RE-PINNED (forecast-4, Dominic 30 Nov): staff get the prep WITH the order notes, the weather and the market notes; only the forecast is withheld.
+  t('STAFF (forecast-4): the prep with the order and line notes, the weather and the market notes — only the forecast withheld (withheld: ["forecast"])',
+    sf.status === 200 && s0m.prep.units === 3 && s0m.forecast === null && J(s0m.prep.notes.map(n => n.note)) === J(['allergy: nuts', 'Call on arrival']) && s0m.notes.length === 1 && s0m.notes[0].body === 'School fair next door'
+    && J(sf.body.withheld) === J(['forecast']) && s0m.weather.readings.length === 1, sf.body && { w: sf.body.withheld })
+  t('…the same notes as list_event_notes gives staff (forecast-2), so the two agree', /'list_event_notes'/.test(read('app/api/manage/route.ts')) && !read('lib/forecast/event-notes.ts').includes("role === 'staff') return refusal(403, 'insufficient_permissions')\n  // list"))
   db = world(); globalThis.__harnessDb = db
   await call('staff', {})
-  t('staff: the forecast\'s history and the notes are never read', !db.reads.includes('forecast_change_log') && !db.reads.includes('menu_items_db') && !db.reads.includes('event_notes'), db.reads)
+  t('staff: the forecast\'s history is never read (the notes are)', !db.reads.includes('forecast_change_log') && !db.reads.includes('menu_items_db') && db.reads.includes('event_notes'), db.reads)
   // One at a time: kit.quietAsync silences the console per call, so overlapping calls would leave it silenced.
   const bad = []
   for (const pl of [{ eventIds: 'x' }, { eventIds: ['nope'] }, { days: 0 }, { days: 32 }, { days: 1.5 }, { eventIds: [EV.other] }, { eventIds: [EV.cancelled] }]) bad.push(await call('owner', pl))

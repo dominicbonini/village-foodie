@@ -2,11 +2,13 @@
 // get_market_outlook { eventIds?, days? } → { markets: [{ event, prep, forecast, weather, notes }] }. No screen yet.
 //   • Which markets: the ones named (the truck's own, not cancelled; at most 31), else the truck's upcoming markets (confirmed / open,
 //     running past midnight included) dated within `days` (1–31, default 7) of its today.
-//   • prep (lib/forecast/prep.ts): for everyone with access. Order and line notes only for owners and managers (Dominic, 29 Nov).
+//   • prep (lib/forecast/prep.ts): for everyone with access, ON EVERY PLAN, with the order and line notes (Dominic, 30 Nov — forecast-4;
+//     forecast-3 had withheld them from staff).
 //   • forecast (lib/forecast/forecast.ts): owners and managers, when the truck has 'forecasting' (lib/features.ts; no plan_features row =
-//     on). Otherwise null, and `withheld` says why.
+//     on) — the ONLY part that follows the key. Staff never get it: `withheld: ['forecast']`.
 //   • weather (event_weather, MET Norway) and notes (event_notes): returned with each market, NOT used in the arithmetic yet (Dominic,
-//     30 Nov). Notes are withheld from staff (their text); weather is shown to everyone, with MET's credit.
+//     30 Nov). Weather and market notes are shown to everyone with access, staff
+//     included (forecast-4 — the same as list_event_notes); weather carries MET's credit.
 // Refusals are errorsManage codes: a malformed request → event_id_required; a market that isn't the truck's (or is cancelled) →
 // event_not_found.
 import { buildPrep, type Prep } from './prep'
@@ -14,7 +16,7 @@ import { orderLines } from './lines'
 import { forecastMarket, dishResolver, type Forecast, type ForecastWarning, type HistLine, type HistMarket } from './forecast'
 import { placeKey, weekdayOf, marketStart, marketEnd, placedMs, openedForOrdersAt, isUpcomingMarket, isPastMarket, localDate, localMins,
   COUNTED_STATUSES, PENDING_STATUS, type MarketRow } from './markets'
-import { readMarkets, readOrders, readMenu, readRenames, readSoldOut, readWeather, readNotes, type ReadDb, type OrderRow, type WeatherRow, type NoteRow } from './history'
+import { readMarkets, readOrders, readMenu, readRenames, readSoldOut, readWeather, readNotes, type ReadDb, type OrderRow, type WeatherRow } from './history'
 import { addDaysYmd, clockMins } from '@/lib/time-utils'
 import { isPreorderDeadlinePassed } from '@/lib/preorder'
 
@@ -34,9 +36,9 @@ export type OutlookMarket = {
   prep: Prep
   forecast: Forecast | null
   weather: { credit: string; readings: OutlookWeather[] }
-  notes: { id: string; tag: string | null; body: string; language: string | null; authorRole: string | null; createdAt: string; updatedAt: string }[] | null
+  notes: { id: string; tag: string | null; body: string; language: string | null; authorRole: string | null; createdAt: string; updatedAt: string }[]
 }
-export type OutlookResult = { ok: true; markets: OutlookMarket[]; withheld: ('forecast' | 'notes' | 'order_notes')[]; forecastOff: boolean }
+export type OutlookResult = { ok: true; markets: OutlookMarket[]; withheld: 'forecast'[]; forecastOff: boolean }
 export type OutlookRefusal = { ok: false; status: number; code: 'event_id_required' | 'event_not_found' }
 
 const num = (v: unknown): number | null => (v == null || v === '' ? null : Number.isFinite(Number(v)) ? Number(v) : null)
@@ -105,13 +107,13 @@ export async function marketOutlook(db: ReadDb, ctx: OutlookCtx, input: Record<s
   }
   targets.sort((a, b) => a.event_date.localeCompare(b.event_date) || (clockMins(a.start_time) ?? 0) - (clockMins(b.start_time) ?? 0))
   const tIds = targets.map(m => m.id)
-  if (!tIds.length) return { ok: true, markets: [], withheld: staff ? ['forecast', 'notes', 'order_notes'] : [], forecastOff: !ctx.forecastAllowed }
+  if (!tIds.length) return { ok: true, markets: [], withheld: staff ? ['forecast'] : [], forecastOff: !ctx.forecastAllowed }
 
   // ── reads ──
   const [orders, weather, notes] = await Promise.all([
     readOrders(db, truck.id, tIds, [...COUNTED_STATUSES, PENDING_STATUS]),
     readWeather(db, truck.id, tIds),
-    staff ? Promise.resolve([] as NoteRow[]) : readNotes(db, truck.id, tIds),
+    readNotes(db, truck.id, tIds),
   ])
   const ordersBy = new Map<string, OrderRow[]>()
   for (const o of orders) ordersBy.set(o.event_id, [...(ordersBy.get(o.event_id) ?? []), o])
@@ -128,7 +130,7 @@ export async function marketOutlook(db: ReadDb, ctx: OutlookCtx, input: Record<s
   const markets: OutlookMarket[] = targets.map(m => {
     const startMs = marketStart(m, tz)
     const mine = ordersBy.get(m.id) ?? []
-    const prep = buildPrep(m, mine, { startMs, withNotes: !staff })
+    const prep = buildPrep(m, mine, { startMs, withNotes: true })
     let forecast: Forecast | null = null
     if (doForecast && resolve) {
       const counted = mine.filter(o => (COUNTED_STATUSES as readonly string[]).includes(o.status))
@@ -150,9 +152,9 @@ export async function marketOutlook(db: ReadDb, ctx: OutlookCtx, input: Record<s
       event: { id: m.id, date: m.event_date, start: hm(m.start_time), end: hm(m.end_time), status: m.status, venue: m.venue_name, isPrivate: !!m.is_private, place: placeKey(m) },
       prep, forecast,
       weather: { credit: WEATHER_CREDIT, readings },
-      notes: staff ? null : notes.filter(n => n.event_id === m.id).map(n => ({ id: n.id, tag: n.tag, body: n.body, language: n.language, authorRole: n.author_role, createdAt: n.created_at, updatedAt: n.updated_at })),
+      notes: notes.filter(n => n.event_id === m.id).map(n => ({ id: n.id, tag: n.tag, body: n.body, language: n.language, authorRole: n.author_role, createdAt: n.created_at, updatedAt: n.updated_at })),
     }
   })
-  const withheld: OutlookResult['withheld'] = staff ? ['forecast', 'notes', 'order_notes'] : []
+  const withheld: OutlookResult['withheld'] = staff ? ['forecast'] : []
   return { ok: true, markets, withheld, forecastOff: !ctx.forecastAllowed }
 }

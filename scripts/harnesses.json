@@ -299,6 +299,7 @@
     "shared_modules": {
       "$why": "Required BY the harnesses. They export helpers and assert nothing, so running them proves nothing.",
       "files": [
+        "_forecast-madeup.cjs",
         "_till-sealed-mirror.cjs",
         "till-verify.cjs",
         "_batch-reservation-sim.cjs",

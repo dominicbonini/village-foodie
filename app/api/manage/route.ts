@@ -3961,8 +3961,8 @@ export async function POST(req: NextRequest) {
 
   /* ── forecast-3: THE MARKET OUTLOOK (lib/forecast/outlook.ts; no screen yet) ─────────────────────────────────────────────────────────────
    * get_market_outlook { eventIds?, days? } → { markets: [{ event, prep, forecast, weather, notes }], withheld, forecastOff }. Everyone with
-   * access gets the prep and the weather; staff never get the forecast, the market notes or the orders' notes (`withheld`). The forecast
-   * follows the 'forecasting' key (no plan_features row = on); the prep does not. Read-only. */
+   * access gets the prep (with the orders' notes), the weather and the market notes, on every plan; staff never get the forecast
+   * (`withheld: ['forecast']` — forecast-4, Dominic 30 Nov). Only the forecast follows the 'forecasting' key (no plan_features row = on). Read-only. */
   if (action === 'get_market_outlook') {
     const { marketOutlook } = await import('@/lib/forecast/outlook')
     const forecastOff = !truckCan(truck, await getPlanCatalog(), 'forecasting')   // allowed or not; no words needed (the forecast is left out)
