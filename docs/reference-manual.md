@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V16.43
+HatchGrab Engineering Reference Manual · V16.44
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 16.43**
+**Version 16.44**
 
 November 2026
 
@@ -120,7 +120,13 @@ identical; a **pre-flight** before the migration runs and a **check** after it. 
 insert fail (its own exception block; on error it leaves the value NULL and logs a WARNING). Never run a proof against Pizzeria
 Gusto or any trading truck. A proof that can't be run is a stop: say so; don't apply the migration.
 
-# Open items (V16.43, 27 November 2026) — THE ONLY CURRENT LIST
+**⚠️ STANDING RULE — 🔴 NEVER HOLD A LOCK ON A LIVE TABLE DURING A TEST (V16.44).** DDL (a trigger, a column, a foreign key to a live
+table) takes a table lock that blocks every write to it — and `trucks` / `truck_events` are written on every order. Pre-flights that
+create DDL run on **copies** of the tables, or in a transaction that does nothing else and ends at once; timing tests run on copies only;
+every transaction sets `lock_timeout` (2 s) and `statement_timeout`; the real change is applied in one short step. forecast-1 and
+forecast-2 each held live table locks for 10–12 s while testing.
+
+# Open items (V16.44, 30 November 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -274,6 +280,8 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     **V16.43:** after the deploy, Vercel → Usage after a week — the comparison cache (compare-cache-1) should remove most per-visit cost.
     Optional: a Spend Management **notification-only** alert (never "pause production deployments"). Vercel Ignored Build Step for
     docs-only pushes is still open (a dashboard setting).
+    **V16.44:** the **Observability decision** from old item 56 is still open: Vercel's Observability Plus / Web Analytics / Speed Insights
+    cost about $0.13–0.31 a day; switch off whichever charges, unless used (basic Observability stays free, 3 days of history).
 36. **FAQ translations after 1 Dec:** run the translator until done; check /tz/faq, /ad/faq, the four new answers in fr-FR and
     es-MX, and /br …0002. Optional: raise the Anthropic monthly spend limit instead of waiting. (OBSERVED 23 Nov: /al, /mk, /ba
     and /lk/faq also answer 404; their locales have 14 FAQ translation rows each.)
@@ -307,9 +315,14 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
 43. **Decision: the till line** (held as suggested) — follows the till-software decision (item 47).
     *V16.41: the till module is built (observe mode, not deployed); the line stays held until till-pack-3 enforces and the
     attestation is signed.*
-44. 🔴 **Forecasting and a per-market prep summary** (how many of each product are pre-ordered for a market, ahead of time).
+44. ~~🔴 **Forecasting and a per-market prep summary** (how many of each product are pre-ordered for a market, ahead of time).
     **Promised to a French prospect "well before June 2027".** Today Reports' market picker shows only the last 30 days up to today
-    (`get_recent_events`), and Items is one line per item per order — no future-market totals exist.
+    (`get_recent_events`), and Items is one line per item per order — no future-market totals exist.~~
+    🔴 **Forecasting and the per-market prep summary — backend built (V16.44, §92), screens to come.** Promised to Le Poulpe à Pattes "well
+    before June 2027". Live now: the change log, weather and the notes table. For the next deploy: `get_market_outlook`, the notes actions.
+    **Left:** the screens (mockup first; the tier for `forecasting`); storing `item_id` / `option_id` / `bundle_id` on new order lines (an
+    order-path change, with the order-path proof rule); re-running the back-test as history grows; weather in the arithmetic once enough
+    markets exist; the few-market range factor is 1.80 (Dominic, 30 Nov, from Gusto's history); revisit as history grows.
 45. **Decision: a pre-order deadline typed in as a date and time per market** (today a rule: hours before the start, or a time on the
     market day, per item). Asked for by a French prospect.
 46. 🔴 **France e-reporting records — promised before 1 September 2027.** france-records-1 built the daily-totals file; ~~left: confirm
@@ -479,6 +492,21 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     when the table is wider than the screen).
 66. **After the deploy:** delete the branch france-vat-1 (it will be identical to `main`) and start one new branch from `main` for
     the next batch (Dominic: one branch, one localhost).
+67. **Three existing faults found by forecast-0** (order path / Reports, each needs a deploy):
+    - Reports' Items and top items leave out dishes inside formules (`get_report` reads `items` only);
+    - `event_item_stock` is keyed by dish name, so a rename leaves that market's stock row behind;
+    - walk-up orders that use up a dish's stock don't mark it sold out (only online orders run `enforceStockLimits`; the order guard still
+      blocks at the limit).
+68. **Forecasting follow-ups:**
+    - **Privacy for notes before any screen shows them:** account deletion doesn't clear `event_notes`; `author_user_id` has no foreign key;
+      the privacy policy doesn't mention notes; tell trucks not to name customers in notes; if AI reads notes later, widen the Anthropic line.
+    - **The old OpenWeather code** (`lib/weather/store.ts`, switched off) upserts on `event_id`, no longer unique: retire it or move it to
+      the new shape before anyone switches `weather_enabled` on.
+    - **Weather outside Europe:** the 06:00 / 18:00 UTC runs suit Europe; revisit for the Americas and New Zealand when a truck trades there.
+    - **`net._http_response` is 462 MB for about 1,079 rows** (not from forecasting; probably the 30-second heartbeat job storing large
+      answers): a read-only look, then a fix and a VACUUM.
+69. **Harness notes:** `till-pack-2` fails one check against `origin/main` (pre-existing); `event-types-render` flips on two font
+    measurements between sweeps (try a fresh `next build` before the next sweep).
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -730,6 +758,50 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V16.44 — 30 November 2026 — **FORECASTING: SOLD-OUTS, RENAMES, PAUSES AND WEATHER NOW RECORDED (LIVE, DATABASE ONLY); MARKET NOTES; THE PREP SUMMARY AND FORECAST BACKEND BUILT (FOR THE NEXT DEPLOY); A NEW RULE ON LOCKS**
+
+- **forecast-0** (read-only, 29 Nov): both features can be built by plain arithmetic on existing data. **A pre-order is judged by time**
+  (placed before the market's start), not by `source` — 163 of Gusto's truck-keyed orders came before the start and 210 of its online
+  orders after. Order lines store names, not ids; sold-out times were recorded nowhere; Gusto is the only real history (44 markets with
+  orders, at most 4 at one place). Three existing faults found (Open items, below).
+- **forecast-1** (29 Nov, migration `20261151`, `2e634e0a`; **live, no deploy**): `public.forecast_change_log` (RLS on, service role
+  only) and **16 AFTER triggers** recording sold-out and stock-limit changes (`event_item_stock`, `event_category_stock`,
+  `event_option_stock`, the four default columns), dish / option / deal renames, dish active flips, option deletions, and market / van
+  pauses. Each trigger runs only on a real change of a watched column, never blocks its write (own exception block → WARNING), and costs
+  about 0.1 ms per logged change; orders and unwatched writes cost a few µs. Proved on test-kitchen (rolled back), Gusto untouched.
+  ⚠️ The first timing run held the new triggers' table locks for about 10 s (Sunday night, no market).
+- **forecast-2** (30 Nov, migration `20261152`; **weather live, no deploy**; notes actions `7df60d62` for the deploy):
+  - **Weather from MET Norway** (Dominic accepted its Terms of Service himself, 30 Nov; free including commercial use, CC BY 4.0):
+    `event_weather` extended (provider `met_norway`, kind `day_before` / `market_day`, the market hours' temperature, precipitation, wind,
+    cloud, symbol and the raw hourly slice). **pg_cron + pg_net inside the database:** 18:00 UTC for tomorrow's markets, 06:00 UTC and at
+    each market's midpoint (checked every 15 min) for today's, a collect step every 5 min. Markets without coordinates are `no_location`
+    (34 % of past trading markets). Precipitation chance is always NULL (not in the compact endpoint). **Any screen showing it must credit
+    "Weather data from MET Norway (CC BY 4.0)".** First real fetch: MET 200, stored.
+  - **Market notes:** `public.event_notes` (soft delete, RLS service role only; tags weather / nearby_event / holiday / staffing / stock /
+    equipment / other; up to 1,000 characters). Manage actions add / update / delete (soft) / list, for the deploy. Owners and managers do
+    everything; **staff add, list, and edit or delete their own** (Dominic, 30 Nov).
+  - ⚠️ Its pre-flights held a SHARE ROW EXCLUSIVE lock on `trucks` and `truck_events` for up to about 12 s, so writes to them (every order
+    bumps `truck_events`) waited. No market was trading.
+- **forecast-3** (`0b79ad23`, sweep-runner fix `1634ffbe`; for the deploy): `lib/forecast/` — `lines.ts` (the one order-line expansion,
+  proved equal to the order path's `normaliseOrderLines` / `tallyItemCounts`, which were not moved), `markets.ts` (place key, start
+  instants, `ahead` / `atMarket`), `prep.ts`, `history.ts` (paged reads), `forecast.ts` (the arithmetic), `outlook.ts`, `backtest.ts`.
+  Manage action **`get_market_outlook { eventIds?, days? }` → `{ markets: [{ event, prep, forecast, weather, notes }], withheld,
+  forecastOff }`**. Feature key **`forecasting`** with no `plan_features` rows (tier decided with the screens). Harness forecast-3 49 / 0;
+  test-kitchen proof 9 / 9; the full sweep runs again (231 / 20, all pre-existing).
+- **forecast-4** (`cb1481f2`; for the deploy; Dominic's decisions 30 Nov): **staff get the prep with order notes, the weather and the
+  market notes; only the forecast is withheld from staff.** **The prep is on every plan; only the forecast follows `forecasting`.** The
+  range is calibrated from the back-test to catch the final total about 75 % of the time.
+- **The back-test** (Gusto read-only, error figures only; made-up history): a day ahead the forecast's WAPE is about 50 % against about
+  97–100 % for "ordered ahead so far"; the weekday level does best (about 37 %); after calibration the range catches 71–76 % on Gusto
+  (was 32–59 %) but is wide, about 1.3× the final total. Expected to tighten as sold-out times, weather and markets accumulate.
+- **Everything code is committed on batch-2, not pushed.** The logs and weather are already live.
+- **OBSERVED when applying (30 Nov, 12:28 UTC, read-only, section E):** `forecast_change_log` 0 rows; `event_weather` 1 row (met_norway,
+  day_before, ok — forecast-2's one real fetch); `event_notes` 0 rows; the weather jobs forecast-weather-collect `*/5 * * * *`,
+  forecast-weather-day-before `0 18 * * *`, forecast-weather-midpoint `*/15 * * * *`, forecast-weather-morning `0 6 * * *`; 0 `plan_features`
+  rows for `forecasting`; `0b79ad23`, `1634ffbe`, `7df60d62` and `cb1481f2` are all on batch-2. Matches the delta. ⚠️ **Differs:** forecast-2's
+  prompt dated Dominic's acceptance of MET Norway's terms **29 Nov**; the entry above says 30 Nov. Since the delta was written, forecast-5 set
+  the few-market range factor to **1.80** (Open item 44; `b24dc2cf`).
 
 ## V16.43 — 27 November 2026 — **COMPARISON PAGES CACHED 30 DAYS AND REFRESHED PER COUNTRY; A NEW PLAIN-ENGLISH GUIDE (OTHER LANGUAGES HIDDEN); THE 1,000-ROW CUT FIXED; HATCHES UP AND WHAT THE TRUCK IN GB; THE PRIVACY POLICY NAMES ANTHROPIC AND NAMECHEAP; THE INBOX'S DRAFTING KEY IN VERCEL**
 
@@ -40845,3 +40917,20 @@ Reports: `docs/enquiries-backend-1-report.md`, `docs/inbox-1-report.md`, `docs/i
 ---
 
 *End of manual. The version is stated once, in the header — deliberately not repeated here.*
+
+# 92. Forecasting and the prep summary (V16.44 — forecast-0 to forecast-4, 29–30 November 2026)
+
+- **Words:** in forecasting, an order is **`ahead`** if placed (`placed_at`, else `created_at`) before the market's start, and
+  **`atMarket`** at or after. "Pre-order" stays the per-dish deadline feature (`lib/preorder.ts`). Before 18 Aug 2026, "taken by the
+  truck" = `source = 'manual'` or no email.
+- **What counts:** confirmed, modified, cooking, ready, collected; pending shown separately; cancelled / rejected never; deal dishes count
+  with their slot's options. Private and unconfirmed markets are never history.
+- **The forecast:** comparison markets — same place (≥ 3), else same weekday (≥ 3), else all; the last 8; fewer than 3 = prep only
+  ("not enough history"). The estimate blends this market's ahead orders against the usual pace with the usual total; per-dish shares;
+  sold-out dishes raised up to ×2 (marked; a guess until `forecast_change_log` has the time); renames joined through the log; the range
+  calibrated to about 75 %, wider under 5 comparison markets. Weather and notes are returned, not used in the arithmetic yet.
+- **Who sees what:** owners and managers everything; staff the prep (with order notes), weather and market notes, never the forecast.
+  The prep is on every plan; the forecast follows `forecasting`.
+- **Recording (live):** `forecast_change_log` (16 triggers) and `event_weather` (MET Norway via pg_cron / pg_net). Weekly checks: the
+  read-only queries in forecast-1 §6 and forecast-2's report.
+- **Credit:** any screen showing weather says "Weather data from MET Norway (CC BY 4.0)".
