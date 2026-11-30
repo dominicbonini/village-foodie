@@ -16,7 +16,8 @@ import type { VisitorCountryMenu } from '@/lib/visitor-country-types'
 // country's; omitted = en-GB, which is today's text exactly).
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/landingFooter'
-import '@/lib/i18n/catalog/landingNav'   // footer-1c: the header logo's accessible name (landingNav.homeLabel), reused
+// footer-1c: the header logo's accessible name (landingNav.homeLabel), reused for the footer's logo link.
+import '@/lib/i18n/catalog/landingNav'
 
 // ⚠️ `landingHref` — see the long note in LandingNav.tsx for why this is a prop and not a hardcoded
 // path. Default '' keeps the bare fragment, which is the landing's own behaviour and is byte-identical.
