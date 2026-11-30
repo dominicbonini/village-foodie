@@ -35,13 +35,16 @@ export type TargetMarket = { id: string; date: string; weekday: number; place: s
 /** 🔴 THE RANGE (forecast-4, 30 November 2026; docs/forecast-4-report.md). Each comparison market's own blend Bᵣ = w × Eᵣ + (1 − w) × Tᵣ (the
  *  point estimate's formula, market by market); its spread = the 20th–80th percentile width of the Bᵣ. The range is E ± multiplier × spread / 2,
  *  × smallFactor when fewer than SMALL_SAMPLE comparison markets are used, never below the units already ordered ahead. The two numbers are
- *  CHOSEN BY THE BACK-TEST (scripts/forecast-3-proofs.cjs --calibrate: Pizzeria Gusto read-only and the made-up history, weighted equally,
- *  leads 72 / 24 / 3 h) so the final total falls inside about 75 % of the time — not set by hand. The point estimate is unchanged.
+ *  CHOSEN BY THE BACK-TEST (scripts/forecast-3-proofs.cjs --calibrate: Pizzeria Gusto read-only and the made-up history, leads 72 / 24 / 3 h)
+ *  so the final total falls inside about 75 % of the time — not set by hand: the multiplier by minimax over both histories, the few-market
+ *  factor by Gusto's history alone (forecast-5). The point estimate is unchanged.
  *  'forecast3' = forecast-3's range (the middle of the Eᵣ), kept only so the back-test can show before and after. */
 export type RangeModel = { multiplier: number; smallFactor: number } | 'forecast3'
 // Calibrated 30 Nov 2026 (docs/forecast-4/calibration.json): Gusto (123 back-tested forecasts) and the made-up history (51), minimax per dataset.
-// Each alone would choose 2.05 / 1.80 (Gusto) and 2.00 / 1.10 (made-up): the multiplier agrees; the small-sample factor is the compromise.
-export const RANGE_MULTIPLIER = 2.05, RANGE_SMALL_FACTOR = 1.15
+// Each alone would choose 2.05 / 1.80 (Gusto) and 2.00 / 1.10 (made-up): the multiplier agrees (2.05 kept). The few-market factor is 1.80 —
+// GUSTO'S OWN CHOICE (Dominic, 30 Nov, forecast-5: the real history decides it, not the made-up one; was the minimax 1.15).
+// Revisit as history grows.
+export const RANGE_MULTIPLIER = 2.05, RANGE_SMALL_FACTOR = 1.80
 export const SMALL_SAMPLE = 5
 /** The calibrated range's bounds (unrounded): E ± multiplier × spread / 2 (× smallFactor under SMALL_SAMPLE markets), never below the units
  *  already ordered ahead. Shared by forecastMarket and the back-test's calibration, so both use one rule. */

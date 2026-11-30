@@ -171,12 +171,14 @@ function applyingDb(seed) {
   // ⚠️ RE-PINNED (forecast-4, 30 November 2026): the range is now calibrated (lib/forecast/forecast.ts RangeModel; docs/forecast-4-report.md).
   t('BY HAND: Eᵣ = 8 × Tᵣ / Pᵣ = 16, 16, 16; w = median(Pᵣ/Tᵣ) = 0.5; E = 0.5 × 16 + 0.5 × median(10, 20, 30) = 18 (unchanged by forecast-4)',
     f1.status === 'ok' && f1.level === 'place' && f1.expected === 18 && f1.usuallyAheadShare === 0.5 && f1.aheadNow === 8 && f1.hoursBefore === 24, f1)
-  t('BY HAND, THE RANGE (forecast-4): Bᵣ = 0.5 × 16 + 0.5 × Tᵣ = 13, 18, 23; spread = 20th–80th percentile width = 21 − 15 = 6; 3 markets (< 5) → half = 2.05 × 6 / 2 × 1.15 = 7.07; 18 ± 7.07 → 11–25 (never below the 8 ahead)',
-    f1.spread === 6 && f1.low === 11 && f1.high === 25 && FC.RANGE_MULTIPLIER === 2.05 && FC.RANGE_SMALL_FACTOR === 1.15, { spread: f1.spread, low: f1.low, high: f1.high })
+  // ⚠️ RE-PINNED (forecast-5, 30 November 2026; Dominic): the few-market factor is 1.80 (Gusto's own choice), was 1.15.
+  t('BY HAND, THE RANGE (forecast-4; factor 1.80 since forecast-5): Bᵣ = 0.5 × 16 + 0.5 × Tᵣ = 13, 18, 23; spread = 20th–80th percentile width = 21 − 15 = 6; 3 markets (< 5) → half = 2.05 × 6 / 2 × 1.80 = 11.07; 18 ± 11.07 → 8 (the 8 already ahead) – 29',
+    f1.spread === 6 && f1.low === 8 && f1.high === 29 && FC.RANGE_MULTIPLIER === 2.05 && FC.RANGE_SMALL_FACTOR === 1.8, { spread: f1.spread, low: f1.low, high: f1.high })
   const f1old = FC.forecastMarket({ id: 'm', date: '2026-01-30', weekday: 5, place: 'place:p1', startMs: tStart, lines: [line('id:a', 8, tStart - 40 * H)] }, hand, { nowMs: tStart - 24 * H, range: 'forecast3' })
   t('forecast-3\'s range is kept only for the back-test\'s before / after: 16–16 widened to 18, the same point estimate', f1old.low === 16 && f1old.high === 18 && f1old.expected === 18)
-  const big = FC.rangeBounds(18, 6, 5, 8, { multiplier: 2.05, smallFactor: 1.15 }), small = FC.rangeBounds(18, 6, 4, 8, { multiplier: 2.05, smallFactor: 1.15 }), floor = FC.rangeBounds(18, 30, 8, 8, { multiplier: 2.05, smallFactor: 1.15 })
-  t('rangeBounds: fewer than 5 comparison markets → wider (× 1.15); the low never under the units already ordered ahead', small[1] - small[0] > big[1] - big[0] && Math.abs((small[1] - 18) / (big[1] - 18) - 1.15) < 1e-9 && floor[0] === 8, { big, small, floor })
+  const K = { multiplier: FC.RANGE_MULTIPLIER, smallFactor: FC.RANGE_SMALL_FACTOR }
+  const big = FC.rangeBounds(18, 6, 5, 2, K), small = FC.rangeBounds(18, 6, 4, 2, K), floor = FC.rangeBounds(18, 30, 8, 8, K)
+  t('rangeBounds: fewer than 5 comparison markets → wider (× 1.80, forecast-5); the low never under the units already ordered ahead', small[1] - small[0] > big[1] - big[0] && Math.abs((small[1] - 18) / (big[1] - 18) - 1.8) < 1e-9 && floor[0] === 8, { big, small, floor })
   t('per dish: expected = max(ahead now, E × share); the markets used are counted with their dates only', f1.dishes[0].expected === 18 && f1.dishes[0].aheadNow === 8 && J(f1.marketsUsed) === J({ count: 3, dates: ['2026-01-23', '2026-01-16', '2026-01-09'] }))
   const fewer = FC.forecastMarket({ id: 'm', date: '2026-01-30', weekday: 5, place: 'place:p1', startMs: tStart, lines: [] }, hand.slice(0, 2), { nowMs: tStart - 24 * H })
   t('fewer than 3 comparison markets → "not enough history", prep only (no numbers)', fewer.status === 'not_enough_history' && fewer.expected === null && fewer.level === null)
@@ -185,7 +187,7 @@ function applyingDb(seed) {
   t('a private event is never a comparison market', FC.forecastMarket({ id: 'm', date: '2026-01-30', weekday: 5, place: 'place:p1', startMs: tStart, lines: [line('id:a', 8, tStart - 40 * H)] }, priv, { nowMs: tStart - 24 * H }).expected === 18)
   const late = hand.map((h, i) => (i === 2 ? { ...h, openedMs: h.startMs - 2 * H } : h))
   const fl = FC.forecastMarket({ id: 'm', date: '2026-01-30', weekday: 5, place: 'place:p1', startMs: tStart, lines: [line('id:a', 8, tStart - 40 * H)] }, late, { nowMs: tStart - 24 * H })
-  t('a LATE CONFIRM (opened 2 h before its start) has no pace at 24 h: its Eᵣ is its total (30), w = median(0.5, 0.5) of the other two; E = 0.5 × median(16, 16, 30) + 0.5 × 20 = 18; Bᵣ 13, 18, 30 → spread 10.2 → 8 (the ahead floor) – 30; warned', fl.warnings.some(w => w.code === 'late_confirm' && w.markets === 1) && fl.expected === 18 && fl.usuallyAheadShare === 0.5 && fl.spread === 10.2 && fl.low === 8 && fl.high === 30, fl)
+  t('a LATE CONFIRM (opened 2 h before its start) has no pace at 24 h: its Eᵣ is its total (30), w = median(0.5, 0.5) of the other two; E = 0.5 × median(16, 16, 30) + 0.5 × 20 = 18; Bᵣ 13, 18, 30 → spread 10.2 → half 2.05 × 5.1 × 1.80 = 18.8 → 8 (the ahead floor) – 37; warned', fl.warnings.some(w => w.code === 'late_confirm' && w.markets === 1) && fl.expected === 18 && fl.usuallyAheadShare === 0.5 && fl.spread === 10.2 && fl.low === 8 && fl.high === 37, fl)
   const so = hand.map((h, i) => (i === 0 ? { ...h, soldOut: { 'id:a': { atMs: h.startMs + 30 * 60_000 } } } : i === 1 ? { ...h, soldOut: { 'id:a': { atMs: null } } } : h))
   const fs1 = FC.forecastMarket({ id: 'm', date: '2026-01-30', weekday: 5, place: 'place:p1', startMs: tStart, lines: [] }, so, { nowMs: tStart - 24 * H })
   t('SOLD OUT: sold out 30 min into a 3 h market → × 6, capped at × 2 (10 → 20); without a logged time the last order is the guess (20 → 40 at 1 h in = × 3, capped × 2), marked; nothing ahead yet, so E = (1 − w) × median(20, 40, 30) with w = median(5/20, 10/40, 15/30) = 0.25 → 22.5 → 23',
@@ -232,20 +234,26 @@ function applyingDb(seed) {
   t('the place level is the most accurate on this history (it was built with a place effect)', row(24, 'place').mape <= row(24, 'all').mape, { place: row(24, 'place'), all: row(24, 'all') })
   // ── forecast-4: the range's calibration (docs/forecast-4/calibration.json, written by scripts/forecast-3-proofs.cjs --calibrate) ──
   const CAL = JSON.parse(read('docs/forecast-4/calibration.json'))
-  t('forecast-4: the constants in lib/forecast/forecast.ts ARE the calibration\'s choice (multiplier 2.05, small-sample factor 1.15; target 75 %)',
-    FC.RANGE_MULTIPLIER === CAL.chosen.multiplier && FC.RANGE_SMALL_FACTOR === CAL.chosen.smallFactor && CAL.target === 0.75 && FC.RANGE_SMALL_FACTOR > 1, CAL.chosen)
+  t('the constants come from the calibration: the multiplier is its minimax choice (2.05, forecast-4); the few-market factor is GUSTO\'S OWN choice (1.80 — Dominic, forecast-5), not the minimax 1.15',
+    FC.RANGE_MULTIPLIER === CAL.chosen.multiplier && FC.RANGE_SMALL_FACTOR === CAL.alone.gusto.smallFactor && CAL.alone.gusto.smallFactor === 1.8 && CAL.chosen.smallFactor === 1.15 && CAL.target === 0.75, { chosen: CAL.chosen, gusto: CAL.alone.gusto })
   const madeRecs = BT.calibrationRecords('madeUp', hist, [72, 24, 3])
   const madeCal = BT.calibrateRange(madeRecs)
   t('…the file is current: the made-up history\'s own choice, recomputed now, is the one recorded (2.00 / 1.10), from the same 27 + 24 forecasts',
     madeCal.multiplier === CAL.alone.madeUp.multiplier && madeCal.smallFactor === CAL.alone.madeUp.smallFactor && madeCal.records.madeUp.large === CAL.records.madeUp.large && madeCal.records.madeUp.small === CAL.records.madeUp.small, { madeCal, rec: CAL.alone.madeUp })
-  const chosen = { multiplier: FC.RANGE_MULTIPLIER, smallFactor: FC.RANGE_SMALL_FACTOR }
-  const sz = big => BT.scoreRange(madeRecs.filter(r => (r.markets >= 5) === big), chosen)
-  t('…and its in-range under the chosen numbers is the recorded one (≥ 5 markets and < 5)', Math.round(sz(true).inRange * 100) === CAL.bySampleSize.madeUp_atLeast5.inRange && Math.round(sz(false).inRange * 100) === CAL.bySampleSize.madeUp_under5.inRange)
+  const CMP = JSON.parse(read('docs/forecast-5/range-compare.json'))   // forecast-5: written by scripts/forecast-3-proofs.cjs --range-compare
+  const sz = (big, m) => Math.round(BT.scoreRange(madeRecs.filter(r => (r.markets >= 5) === big), m).inRange * 100)
+  const f4m = { multiplier: 2.05, smallFactor: 1.15 }, f5m = { multiplier: FC.RANGE_MULTIPLIER, smallFactor: FC.RANGE_SMALL_FACTOR }
+  t('…and the made-up history\'s in-range under forecast-4\'s numbers is forecast-4\'s recorded one, and under today\'s the one forecast-5 recorded (≥ 5 markets and < 5)',
+    sz(true, f4m) === CAL.bySampleSize.madeUp_atLeast5.inRange && sz(false, f4m) === CAL.bySampleSize.madeUp_under5.inRange
+    && sz(true, f5m) === CMP.bySampleSize.madeUp_atLeast5.forecast5.inRange && sz(false, f5m) === CMP.bySampleSize.madeUp_under5.forecast5.inRange && J(CMP.constants) === J(f5m), { f4: [sz(true, f4m), sz(false, f4m)], f5: [sz(true, f5m), sz(false, f5m)] })
   t('…Gusto and the made-up history agree on the multiplier on their own (2.05 / 2.00); the choice is minimax over both, so neither decides alone',
     Math.abs(CAL.alone.gusto.multiplier - CAL.alone.madeUp.multiplier) <= 0.1 && CAL.chosen.multiplier >= Math.min(CAL.alone.gusto.multiplier, CAL.alone.madeUp.multiplier) && CAL.chosen.smallFactor >= Math.min(CAL.alone.gusto.smallFactor, CAL.alone.madeUp.smallFactor) && CAL.chosen.smallFactor <= Math.max(CAL.alone.gusto.smallFactor, CAL.alone.madeUp.smallFactor))
   const btNow = BT.backtest(hist, { leads: [72, 24, 3], levels: ['auto'] }), btOld = BT.backtest(hist, { leads: [72, 24, 3], levels: ['auto'], range: 'forecast3' })
-  t('the made-up back-test now: in range about 75 % at every lead (65–90 %) where forecast-3\'s range caught 29–59 %; the point estimate (MAE) unchanged',
-    btNow.every(r => r.inRange >= 65 && r.inRange <= 90) && btNow.every((r, k) => r.mae === btOld[k].mae && r.n === btOld[k].n) && J(btNow.map(r => r.inRange)) === J(CAL.byDatasetAndLead.madeUp.map(r => r.after.inRange)), { now: btNow.map(r => [r.lead, r.inRange, r.width]), old: btOld.map(r => [r.lead, r.inRange, r.width]) })
+  t('the made-up back-test now: in range 65–90 % at every lead where forecast-3\'s range caught 29–59 %; the point estimate (MAE) unchanged; the figures forecast-5 recorded',
+    btNow.every(r => r.inRange >= 65 && r.inRange <= 90) && btNow.every((r, k) => r.mae === btOld[k].mae && r.n === btOld[k].n)
+    && J(btNow.map(r => [r.inRange, r.width])) === J(CMP.byDatasetAndLead.madeUp.map(r => [r.forecast5.inRange, r.forecast5.width])), { now: btNow.map(r => [r.lead, r.inRange, r.width]), old: btOld.map(r => [r.lead, r.inRange, r.width]) })
+  t('…and on Gusto (recorded read-only by --range-compare): the factor 1.80 brings the few-market forecasts from 67 % to about 75 %, the point estimate unchanged',
+    CMP.bySampleSize.gusto_under5.forecast4.inRange === 67 && Math.abs(CMP.bySampleSize.gusto_under5.forecast5.inRange - 75) <= 5 && CMP.bySampleSize.gusto_atLeast5.forecast5.inRange === CMP.bySampleSize.gusto_atLeast5.forecast4.inRange, CMP.bySampleSize)
 
   // ══ 6 ══
   head('6 · get_market_outlook through the REAL app/api/manage/route.ts')

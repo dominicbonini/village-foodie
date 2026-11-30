@@ -8,6 +8,8 @@
 //        note and a weather reading on it (ROW INSERTS ON TEST-KITCHEN ONLY — no order is inserted: an order insert would move the test
 //        truck's receipt counter and till chain); then marketOutlook() as owner and as staff for that market and one of test-kitchen's past
 //        markets with orders; the answers checked against plain SQL counts; ROLLBACK; fingerprints before and after identical.
+//   npx -y -p pg@8.13.1 node scripts/forecast-3-proofs.cjs --range-compare    (forecast-5)
+//        READ ONLY: forecast-3's, forecast-4's and today's range per dataset and lead → docs/forecast-5/range-compare.json (figures only).
 //   npx -y -p pg@8.13.1 node scripts/forecast-3-proofs.cjs --calibrate        (forecast-4)
 //        READ ONLY, as below: chooses the range's multiplier and small-sample factor on Gusto's history and the made-up one (equal weight),
 //        and writes docs/forecast-4/calibration.json — the choice, each dataset's own choice, and before / after per lead (figures only).
@@ -111,8 +113,10 @@ async function proof() {
   const L = await lib()
   const before = await fingerprint('before')
   const c = await connect('proof')
+  let txnStart = 0, txnMs = null
   try {
     await q(c, 'proof', 'begin')
+    txnStart = Date.now()
     const t = await truckRow(c, 'proof', TEST)
     if (!t || t.slug !== 'test-kitchen' || t.is_customer !== false) die('refusing: test-truck is not test-kitchen, or is a customer')
     say(`  guard: ${t.id} (slug ${t.slug}, is_customer ${t.is_customer}, zone ${t.tz}) — test-kitchen only`)
@@ -147,10 +151,21 @@ values ($1, $2, 'met_norway', 'day_before', 'manual', 'ok', 5.0, 6.0, 7.0, 0.2, 
     ok('a market that isn\'t test-kitchen\'s → event_not_found', !nf.ok && nf.code === 'event_not_found')
     const nxt = await L.marketOutlook(db, { truck, tz: t.tz, role: 'owner', forecastAllowed: true, now: new Date() }, { days: 2 })
     ok('no ids: the upcoming markets within 2 days include the made-up one', nxt.ok && nxt.markets.some(m => m.event.id === up))
+    // forecast-5 — the manual's rule (V16.44, "Never hold a lock on a live table during a test"): no DDL, nothing that blocks anyone.
+    const locks = (await q(c, 'proof-locks', `select c.relname, l.mode from pg_locks l join pg_class c on c.oid = l.relation
+where l.pid = pg_backend_pid() and l.locktype = 'relation' and c.relkind in ('r', 'p') order by 1, 2`)).rows
+    say(`  this transaction's table locks: ${locks.map(l => `${l.relname} ${l.mode}`).join(', ')}`)
+    ok('LOCKS: only AccessShare / RowShare / RowExclusive on any table (they block no ordinary read or write); no Share, ShareRowExclusive, Exclusive or AccessExclusive',
+      locks.length > 0 && locks.every(l => ['AccessShareLock', 'RowShareLock', 'RowExclusiveLock'].includes(l.mode)), locks)
+    const waiting = (await q(c, 'proof-locks', `select count(*)::int as n from pg_stat_activity a where pg_backend_pid() = any(pg_blocking_pids(a.pid))`)).rows[0].n
+    ok('no other session is waiting on this transaction', waiting === 0, waiting)
+    txnMs = Date.now() - txnStart
   } finally {
     try { await q(c, 'proof', 'rollback') } catch (e) { say(`  (rollback: ${scrub(e.message, URL_)})`) }
     await c.end()
   }
+  say(`  the transaction lasted ${txnMs} ms (begin → the last check; then ROLLBACK)`)
+  ok('a short transaction (under 10 s)', txnMs != null && txnMs < 10_000, txnMs)
   const after = await fingerprint('after')
   ok('test-kitchen exactly as before (markets with md5, orders, notes, weather)', JSON.stringify(before) === JSON.stringify(after), { before, after })
 }
@@ -227,13 +242,50 @@ async function calibrate() {
   ok('a multiplier and a small-sample factor > 1 were chosen', model.multiplier > 0 && model.smallFactor > 1, model)
 }
 
+/** forecast-5: the few-market factor set to 1.80 (Dominic, 30 Nov: Gusto's history decides it). READ ONLY, as --calibrate: per dataset and lead
+ *  (72 / 24 / 3 h), in-range and width under forecast-3's range, forecast-4's (2.05 / 1.15) and today's constants; by sample size; and the
+ *  calibration recomputed, to show everything else is as forecast-4 left it. Figures only → docs/forecast-5/range-compare.json. */
+async function rangeCompare() {
+  const L = await lib()
+  const c = await connect('range-compare')
+  let gusto
+  try {
+    await q(c, 'range-compare', 'begin read only')
+    const t = await truckRow(c, 'range-compare', GUSTO)
+    if (!t) die('no such truck')
+    gusto = (await L.loadHistory(pgDb(c, 'range-compare-read'), { id: t.id, preorder_open_rule: t.preorder_open_rule }, t.tz, new Date(), '2000-01-01', '2100-01-01')).history
+  } finally { try { await q(c, 'range-compare', 'rollback') } catch { /* */ } await c.end() }
+  const madeUp = require('./_forecast-madeup.cjs').madeUpHistory(L.MK, L.FC)
+  const leads = [72, 24, 3]
+  const f4 = { multiplier: 2.05, smallFactor: 1.15 }, f5 = { multiplier: L.FC.RANGE_MULTIPLIER, smallFactor: L.FC.RANGE_SMALL_FACTOR }
+  const records = [...L.calibrationRecords('gusto', gusto, leads), ...L.calibrationRecords('madeUp', madeUp, leads)]
+  const cal = L.calibrateRange(records)
+  const byLead = {}, bySize = {}
+  for (const [name, h] of [['gusto', gusto], ['madeUp', madeUp]]) {
+    const run = range => L.backtest(h, { leads, levels: ['auto'], range })
+    const r3 = run('forecast3'), r4 = run(f4), r5 = run(f5)
+    byLead[name] = leads.map(lead => { const g = rs => { const r = rs.find(x => x.lead === lead); return { inRange: r.inRange, width: r.width, relWidth: r.relWidth } }
+      return { lead, n: r5.find(x => x.lead === lead).n, mae: r5.find(x => x.lead === lead).mae, forecast3: g(r3), forecast4: g(r4), forecast5: g(r5) } })
+    for (const big of [true, false]) {
+      const rs = records.filter(r => r.dataset === name && (r.markets >= 5) === big)
+      const sc = m => { const x = L.scoreRange(rs, m); return { inRange: x.inRange == null ? null : Math.round(x.inRange * 100), width: x.width == null ? null : Math.round(x.width * 10) / 10 } }
+      bySize[`${name}_${big ? 'atLeast5' : 'under5'}`] = { n: rs.length, forecast4: sc(f4), forecast5: sc(f5) }
+    }
+  }
+  const out = { constants: f5, recomputed: { minimax: { multiplier: cal.multiplier, smallFactor: cal.smallFactor }, alone: cal.alone, records: cal.records }, byDatasetAndLead: byLead, bySampleSize: bySize }
+  fs.mkdirSync(path.join(REPO, 'docs/forecast-5'), { recursive: true })
+  fs.writeFileSync(path.join(REPO, 'docs/forecast-5/range-compare.json'), JSON.stringify(out, null, 2) + '\n')
+  say(`\n  range compare (figures only):\n${JSON.stringify(out, null, 2).split('\n').map(l => '    ' + l).join('\n')}`)
+  ok('the constants: multiplier 2.05 (unchanged), factor 1.80 = Gusto\'s own choice, recomputed now', f5.multiplier === 2.05 && f5.smallFactor === 1.8 && cal.alone.gusto.smallFactor === 1.8 && cal.multiplier === 2.05, { f5, cal: out.recomputed })
+}
+
 async function main() {
   const mode = process.argv[2]
-  if (!['--proof', '--backtest-gusto', '--calibrate'].includes(mode)) die('usage: --proof | --backtest-gusto | --calibrate')
+  if (!['--proof', '--backtest-gusto', '--calibrate', '--range-compare'].includes(mode)) die('usage: --proof | --backtest-gusto | --calibrate | --range-compare')
   URL_ = dbUrl()
   fs.mkdirSync(path.dirname(SQL_TXT), { recursive: true })
   fs.appendFileSync(SQL_TXT, `\n-- ════ scripts/forecast-3-proofs.cjs ${mode} — ${new Date().toISOString()} ════\n\n`)
-  if (mode === '--proof') await proof(); else if (mode === '--calibrate') await calibrate(); else await backtestGusto()
+  if (mode === '--proof') await proof(); else if (mode === '--calibrate') await calibrate(); else if (mode === '--range-compare') await rangeCompare(); else await backtestGusto()
   say(`\n${failed ? '🔴' : '✓'} forecast-3-proofs ${mode}: ${failed ? `${failed} failed` : 'all passed'}`)
   process.exit(failed ? 1 : 0)
 }
