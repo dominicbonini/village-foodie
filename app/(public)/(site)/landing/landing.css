@@ -1150,6 +1150,9 @@ html:has(.hg-landing) { scroll-behavior: smooth; }
     grid-template-areas: "brand c1 c2 c3" "apps c1 c2 c3" "base base base base"; column-gap: 2rem; }
   .hg-landing .foot-grid, .hg-landing .foot-right, .hg-landing .foot-links { display: contents; }
   .hg-landing .foot-brand { grid-area: brand; }
+  /* footer-1b (30 November 2026, Dominic's review): the wordmark 40px tall from 721px (it was its 127×28 attributes), width from its own
+     proportions; the badges below keep their 40px. The header's wordmark is a different element and is not touched. */
+  .hg-landing .foot-brand .foot-logo { height: 40px; width: auto; }
   .hg-landing .foot-group:nth-child(1) { grid-area: c1; }
   .hg-landing .foot-group:nth-child(2) { grid-area: c2; }
   .hg-landing .foot-group:nth-child(3) { grid-area: c3; }
@@ -1167,10 +1170,28 @@ html:has(.hg-landing) { scroll-behavior: smooth; }
   .hg-landing .cc-globe { display: block; flex-shrink: 0; }
   .hg-landing .cc-btn .cc-flag, .hg-landing .cc-btn .cc-chev { display: none; }
 }
-@media (min-width:720.01px) and (max-width:899.99px){
+/* footer-1b: the tablet block's bounds are EXACT in Chromium's 1/64px units — footer-1's 720.01px / 899.99px were rounded to 720 / 900, so
+   this block also matched at exactly 720px (no effect there: the phone's groups are display: contents) and at 900px. 720.015625 = 720 + 1/64;
+   899.5 is exact too, and the wide block below is its complement, so every width gets one arrangement. 721–899px is unchanged. */
+@media (min-width:720.015625px) and (max-width:899.5px){
   .hg-landing .foot-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none;
     grid-template-areas: "brand brand brand" "apps apps apps" "c1 c2 c3" "base base base"; }
   .hg-landing .foot-group { margin-top: 2rem; }
+}
+/* footer-1b (30 November 2026, Dominic's review): BALANCED COLUMNS FROM 900px. footer-1's "1.5fr 1fr 1fr 1fr" gave each short column a
+   full share, so Product, Company and Legal bunched left with a wide gap on the right. Now every column is as wide as its content
+   (`auto`; the badges kept side by side — `nowrap`, as they always fit from 900px — so the first column is exactly their width and is
+   never squeezed below it) and `space-between` shares the free width out as three EQUAL gaps —
+   badges → Product = Product → Company = Company → Legal — with the first column at the start and the last at the end, so the Legal
+   column's longest line ends exactly at the divider's end and the pill's (the divider and the bottom line span the same grid).
+   Text stays start-aligned inside each column; RTL mirrors it (grid flow and `space-between` follow `dir`). 2rem stays the least gap.
+   When a language's words leave no free width (Armenian at 900px), the link columns give way and wrap between words, never the badges,
+   and every gap is the 2rem column gap. ⚠️ `auto` tracks never shrink below their min-content, so a word is never cut — every one fits
+   (docs/footer-1b-report.md). From 900px: `not all and (max-width:899.5px)`, the tablet block's exact complement; only the logo rule
+   reaches the tablet. */
+@media not all and (max-width:899.5px){
+  .hg-landing .foot-wrap { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  .hg-landing .foot-apps { flex-wrap: nowrap; }
 }
 
 /* ---------- MOBILE (≤720px) section-header alignment pass ---------- */
