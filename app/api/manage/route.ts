@@ -236,6 +236,8 @@ const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   // Social media › Places (Language Phase 1d Part 2): the usual-type pill and "A is really B" — their own refusals are
   // `errorsManage.sg_*` codes, and the shared token, access, staff and plan checks now carry codes for them too.
   'sg_place_usual_type', 'sg_merge_place',
+  // forecast-2: market notes (no screen yet) — their refusals are existing `errorsManage` codes (lib/forecast/event-notes.ts).
+  'add_event_note', 'update_event_note', 'delete_event_note', 'list_event_notes',
 ])
 
 // ── GET — fetch all management data ──────────────────────────
@@ -3939,6 +3941,21 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, into_id: patch.merged_into_id })
   }
 
+
+  /* ── forecast-2: MARKET NOTES (public.event_notes; no screen yet) ─────────────────────────────────────────────────────────────────────
+   * add_event_note { eventId, body, tag?, language? } · update_event_note { noteId, body?, tag?, language? } · delete_event_note { noteId }
+   * (soft) · list_event_notes { eventId?, from?, to? }. The owner and managers (and an admin) everything; staff add and list, and edit only
+   * their own notes; staff never delete. The rules and the refusals are lib/forecast/event-notes.ts's. */
+  if (action === 'add_event_note' || action === 'update_event_note' || action === 'delete_event_note' || action === 'list_event_notes') {
+    const notes = await import('@/lib/forecast/event-notes')
+    const actor = { truckId: truck.id as string, role: requestingUserRole, userId: requestingUserId, isAdmin: requestingIsAdmin, defaultLanguage: await truckLocale() }
+    const r = action === 'add_event_note' ? await notes.addEventNote(supabase, actor, body)
+      : action === 'update_event_note' ? await notes.updateEventNote(supabase, actor, body)
+      : action === 'delete_event_note' ? await notes.deleteEventNote(supabase, actor, body)
+      : await notes.listEventNotes(supabase, actor, body)
+    if (!r.ok) return 'code' in r ? await refuse(r.code, r.status) : NextResponse.json({ error: r.message }, { status: 500 })
+    return NextResponse.json(r)   // { ok: true, note } · { ok: true, id } · { ok: true, notes }
+  }
 
   return refuse('unknown_action', 400)
 }
