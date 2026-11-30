@@ -96,7 +96,9 @@ async function visit(page, { rows, ip = null, cookie = null, query = {}, build =
   if (m[page].clearPlanCatalogCache) m[page].clearPlanCatalogCache()
   globalThis.__mcReq = { headers: { host: 'www.hatchgrab.com', ...(ip ? { 'x-vercel-ip-country': ip } : {}) }, cookies: cookie ? { hg_country: cookie } : {} }
   try {
-    const html = await prerender(h(m[page].Page, { searchParams: Promise.resolve(query), params: Promise.resolve({}) }))
+    // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's desktop columns put back first, the newest change (scripts/_lp-footer-1.cjs asBefore —
+    // PRECISE: the three headed groups back to the one row, the pill's globe out; a page without them is left as it is; React's ids are unchanged).
+    const html = require('./_lp-footer-1.cjs').asBefore(await prerender(h(m[page].Page, { searchParams: Promise.resolve(query), params: Promise.resolve({}) })))   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (footer-1)
     // ⚠️ RE-PINNED (Language Phase 1e): the TEXT is read with React's empty `<!-- -->` text separators removed. textOf turns
     // each into a space ("£2,000 ." where a visitor reads "£2,000."), and they vanish where a JSX run became one message.
     // Only that 8-character comment is removed; the BEFORE snapshot was re-captured the same way at eb7ed44.

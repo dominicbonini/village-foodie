@@ -119,7 +119,9 @@ const OWN = (() => { try { return git('log', '--format=%H', '--grep=^cwv-1: the 
   // ⚠️ RE-PINNED (trial-column-1, 16 November 2026): its /features table rules (the price line's wrap, the narrow columns' breaks) put
   // back exactly FIRST (scripts/_lp-trial-column-1.cjs undoCode — unchanged if one is not there exactly once, so the check then fails).
   const TC1 = require('./_lp-trial-column-1.cjs')
-  const CSSt = (TC1.LANDED && TC1.undoCode('app/(public)/(site)/landing/landing.css', CSS)) || CSS
+  // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's footer rules put back exactly first, newest first (scripts/_lp-footer-1.cjs cssAsBefore).
+  const CSSf = require('./_lp-footer-1.cjs').cssAsBefore(CSS)
+  const CSSt = (TC1.LANDED && TC1.undoCode('app/(public)/(site)/landing/landing.css', CSSf)) || CSSf
   const CSSj = require('./_lp-world-countries-5.cjs').cssAsBefore(require('./_lp-jp-nav-1.cjs').cssAsBefore(CSSt))
   const CSS0 = UX1_COL.test(CSSj) ? CSSj.replace(UX1_ROW, '').replace(UX1_COL, () => footColBefore) : CSSj
   t('it is appended: every byte before it is the file as it was (compare-ux-1\'s two footer changes set aside)', !!footColBefore && CSS0.startsWith(cssBefore) && /^\n\/\* ── cwv-1[\s\S]*\*\/\n$/.test(CSS0.slice(cssBefore.length, CSS0.length - RULES.length)))

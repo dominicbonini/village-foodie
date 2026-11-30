@@ -210,8 +210,12 @@ const PLANS_NEW_VIEWS = /^billing\/billing\|(GB|US)\|plan\|/
 let BILL_BEFORE = null
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- CommonJS harness module (country-picker-1)
 const PICKER = require('./_lp-country-picker.cjs')
-const pickerPair = (b, a) => (PICKER.LANDED && typeof a === 'string' && PICKER.find(a)?.kind === 'new' && PICKER.find(b)?.kind === 'old' && PICKER.inLinkRow(a) && PICKER.sameCountries(b, a)
-  ? [PICKER.cut(b), PICKER.cut(a)] : [b, a])
+// ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's desktop columns put back first, the newest change (scripts/_lp-footer-1.cjs asBefore —
+// PRECISE: the three headed groups back to the one row, the pill's globe out; a page without them is left as it is; React's ids are unchanged).
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- CommonJS harness module (footer-1)
+const FT1 = require('./_lp-footer-1.cjs').asBefore
+const pickerPair = (b, a0) => { const a = typeof a0 === 'string' ? FT1(a0) : a0; return (PICKER.LANDED && typeof a === 'string' && PICKER.find(a)?.kind === 'new' && PICKER.find(b)?.kind === 'old' && PICKER.inLinkRow(a) && PICKER.sameCountries(b, a)
+  ? [PICKER.cut(b), PICKER.cut(a)] : [b, a]) }
 /** BEFORE value → { expected, touched, matches? } */
 function expect(id, before) {
   let v = JSON.parse(JSON.stringify(before)); const touched = []

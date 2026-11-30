@@ -259,7 +259,8 @@
     "compare-square-1.cjs",
     "deploy-prep-1.cjs",
     "forecast-2.cjs",
-    "forecast-3.cjs"
+    "forecast-3.cjs",
+    "footer-1.cjs"
   ],
   "excluded": {
     "$comment": "Every other scripts/*.cjs file, with the reason it is NOT in the list above. The runner checks this covers the directory.",
@@ -452,6 +453,7 @@
         "harness-tmp-clean.cjs",
         "_named-admin-speed-1.cjs",
         "_lp-trial-column-1.cjs",
+        "_lp-footer-1.cjs",
         "_named-partners-2.cjs"
       ]
     },

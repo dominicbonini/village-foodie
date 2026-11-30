@@ -49,7 +49,8 @@ async function views(tag, landingText, featuresText, gbApps = true) {
     // _lp-pricing-copy-1.cjs asBefore — the banner sentence and the Pay as you go fee line; scripts/pricing-copy-1.cjs proves them).
     // ⚠️ RE-PINNED (pricing-copy-4, 12 November 2026; docs/pricing-copy-4-report.md): a card country's wording taken back first (scripts/_lp-pricing-copy-4.cjs pc1After4 — the banner's card sentence and Pay as you go's asterisk; scripts/pricing-copy-4.cjs proves them), then pricing-copy-1's.
     // ⚠️ RE-PINNED (world-countries-5, 12 November 2026): the country list's markup put back first (scripts/_lp-world-countries-5.cjs pc1After4AsBefore → asBefore, then pc1After4).
-    out[`${cc}/landing`] = sha(once(SB1.strip(SG2.asBefore(JN.noBreak(require('./_lp-world-countries-5.cjs').pc1After4AsBefore(P.html, { GB: 'en-GB', US: 'en-US', BR: 'pt-BR', JP: 'ja-JP' }[cc])))), `<p>${landingText(cc)}</p>`, `${cc}/landing`)) + ':' + sha(JSON.stringify(P.meta))   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module
+    // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's desktop columns put back FIRST, the newest change (scripts/_lp-footer-1.cjs asBefore; PRECISE).
+    out[`${cc}/landing`] = sha(once(SB1.strip(SG2.asBefore(JN.noBreak(require('./_lp-world-countries-5.cjs').pc1After4AsBefore(require('./_lp-footer-1.cjs').asBefore(P.html), { GB: 'en-GB', US: 'en-US', BR: 'pt-BR', JP: 'ja-JP' }[cc])))), `<p>${landingText(cc)}</p>`, `${cc}/landing`)) + ':' + sha(JSON.stringify(P.meta))   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module
     cut[`${cc}/landing`] = P.html
   }
   for (const cc of ['GB', 'US']) {

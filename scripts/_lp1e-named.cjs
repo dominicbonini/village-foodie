@@ -244,7 +244,9 @@ const SEP = /<!-- -->/g
 // other byte still compares; the new block itself is proved by scripts/country-picker-1.cjs (and the screens harness).
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- CommonJS harness module (country-picker-1)
 const PICKER = require('./_lp-country-picker.cjs')
-const normalize = v => (typeof v === 'string' ? PICKER.cut(v.replace(SEP, '')) : v)
+// ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's desktop columns put back first, the newest change (scripts/_lp-footer-1.cjs asBefore —
+// PRECISE: the three headed groups back to the one row, the pill's globe out; a page without them is left as it is; React's ids are unchanged).
+const normalize = v => (typeof v === 'string' ? PICKER.cut(require('./_lp-footer-1.cjs').asBefore(v.replace(SEP, ''))) : v)   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (footer-1)
 
 // ══ ⚠️ RE-PINNED (plans-data-model, Stage A, 19 October 2026, docs/plans-data-model-report.md) ══════════════════════
 // Manage › Billing is ONE data-driven plan card above the frozen comparison table. STRUCTURAL, by the SAME proof Part 2

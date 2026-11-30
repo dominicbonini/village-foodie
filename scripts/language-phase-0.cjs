@@ -300,8 +300,11 @@ async function main() {
   // each, inside the footer, AFTER's the link row's last item, both listing the same countries with the same one current.
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- CommonJS harness module (country-picker-1)
   const PICKER = require('./_lp-country-picker.cjs')
-  const pickerBack = ([got, exp]) => (PICKER.LANDED && PICKER.find(got)?.kind === 'new' && PICKER.find(exp)?.kind === 'old' && PICKER.inLinkRow(got) && PICKER.sameCountries(exp, got)
-    ? [PICKER.cut(got), PICKER.cut(exp)] : [got, exp])
+  // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's desktop columns put back first, the newest change (scripts/_lp-footer-1.cjs asBefore —
+  // PRECISE: the three headed groups back to the one row, the pill's globe out; a page without them is left as it is; React's ids are unchanged).
+  const FT1 = require('./_lp-footer-1.cjs').asBefore   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (footer-1)
+  const pickerBack = ([got0, exp]) => { const got = FT1(got0); return (PICKER.LANDED && PICKER.find(got)?.kind === 'new' && PICKER.find(exp)?.kind === 'old' && PICKER.inLinkRow(got) && PICKER.sameCountries(exp, got)
+    ? [PICKER.cut(got), PICKER.cut(exp)] : [got, exp]) }
   const seoLanding = (cc, v) => SEO.must('copy-trust-line', SEO.trustLine)(SEO.must('seo-m5-s9-json-ld', x => SEO.jsonLdHtml(x, cc))(SEO.must('seo-m1-country-menu', x => SEO.countryMenu(x, { options: ['GB', 'US'] }))(seoFooter(v))))
 
   head('2 · keys separated from labels — every output byte-identical to BEFORE (GB and US), apart from Phase 1e’s named changes')
@@ -330,7 +333,7 @@ async function main() {
       // a plan with the feature off denies it, and an override `true` still wins over that plan.
       const badPlan = p.overrideOnly.filter(([, , , , planOff, planOffGrant]) => !(planOff === false && planOffGrant === true))
       t(`parity → Stage A2: with no override the plan's switch decides (off → denied); an override true wins over it (${p.overrideOnly.length} rows)`, p.overrideOnly.length > 20 && badPlan.length === 0, JSON.stringify(badPlan))
-    } else if (k === 'landingFooter') { const [g, e] = aboutBack(got.keys[k], sb1(seoFooter(TAGLINE.cut(before.keys[k])))); const d = diffJson(e, g); t(`${k} (+ seo-s7-badges-lazy${AP.LANDED ? ', about-page ABOUT-link' : ''}, tagline cut`, d === null, d) }   // ⚠️ RE-PINNED (seo-fixes, 20 October 2026; about-page, 22 October 2026; world-countries-1, tagline)
+    } else if (k === 'landingFooter') { const [g, e] = aboutBack(FT1(got.keys[k]), sb1(seoFooter(TAGLINE.cut(before.keys[k])))); const d = diffJson(e, g); t(`${k} (+ seo-s7-badges-lazy${AP.LANDED ? ', about-page ABOUT-link' : ''}, tagline cut`, d === null, d) }   // ⚠️ RE-PINNED (seo-fixes, 20 October 2026; about-page, 22 October 2026; world-countries-1, tagline)
     else { const d = diffJson(before.keys[k], got.keys[k]); t(k, d === null, d) }
   }
   for (const k of Object.keys(before.landing)) {

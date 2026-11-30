@@ -1,0 +1,114 @@
+#!/usr/bin/env node
+// scripts/footer-1.cjs — footer-1 (30 November 2026, docs/footer-1-report.md): the desktop footer in columns (Dominic's approved mockup).
+//   node scripts/footer-1.cjs        (swept; NO NETWORK, NO DATABASE — server renders through the render kit, files and git only)
+//   1 · the render: today's footer and the footer as it was before footer-1 (components/landing/LandingFooter.tsx at FOOTER1~1, bundled
+//       from git), rendered with the same props — every combination of FAQ / Compare (live, admin, none) / badges / country menu, in
+//       en-GB, de-DE and ar-AE — and scripts/_lp-footer-1.cjs asBefore(today) === before, byte for byte: the same links, hrefs, order
+//       in the HTML, badges, bottom line and React ids; today's three groups carry the page's language's headings
+//   2 · the words: landingFooter.columns.{product,company,legal} in en-GB and every language base, no regional override
+//   3 · the stylesheet: the phone block keeps its look (wrappers dissolved, headings visually hidden, About moved up, the nine-item
+//       row); the desktop block from 721px (grid areas, the pill, no z-index), the tablet block; only today's colours;
+//       cssAsBefore(today) === the stylesheet at FOOTER1~1
+//   4 · the component: the slots that keep React's ids; the badges' and Compare's rules unchanged
+// The phone footer's pixel identity and the desktop / tablet / RTL renders are proved in a browser, by hand (docs/footer-1-report.md §4–5).
+/* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS harness, like every scripts/*.cjs */
+'use strict'
+require('./_harness-tmp.cjs')
+const fs = require('fs')
+const path = require('path')
+const { execFileSync } = require('child_process')
+const REPO = path.resolve(__dirname, '..')
+const kit = require('./_render-kit.cjs')({ cacheTag: 'footer-1' })
+const FT1 = require('./_lp-footer-1.cjs')
+
+let pass = 0, fail = 0
+const t = (label, ok, detail) => { if (ok) { pass++; console.log('  ✓ ' + label) } else { fail++; console.log('  🔴 ' + label + (detail !== undefined ? `\n      ${typeof detail === 'string' ? detail.slice(0, 900) : JSON.stringify(detail).slice(0, 900)}` : '')) } }
+const head = s => console.log(`\n── ${s} ${'─'.repeat(Math.max(0, 100 - s.length))}`)
+const read = f => fs.readFileSync(path.join(REPO, f), 'utf8')
+const git = (...a) => execFileSync('git', a, { cwd: REPO, maxBuffer: 64e6 }).toString()
+const CSS_FILE = 'app/(public)/(site)/landing/landing.css'
+const GLOBE = /<svg class="cc-globe"[^>]*>[\s\S]*?<\/svg>/g
+
+;(async () => {
+  t('footer-1 is in this tree (scripts/_lp-footer-1.cjs LANDED) and FOOTER1 names a commit', FT1.LANDED && /^[0-9a-f]{8}$/.test(FT1.FOOTER1) && git('cat-file', '-t', FT1.FOOTER1).trim() === 'commit')
+
+  // ══ 1 ══
+  head('1 · the render: asBefore(today) === the footer before footer-1, for every combination')
+  const NOW = await kit.bundle('ft1-now', "export { LandingFooter } from '@/components/landing/LandingFooter'")
+  const OLD = await kit.bundle('ft1-old', git('show', `${FT1.FOOTER1}~1:components/landing/LandingFooter.tsx`))
+  const opt = (code, ownName, lang) => ({ code, name: ownName, shortName: ownName, ownName, lang, flag: null })
+  const menu = { current: opt('GB', 'United Kingdom', 'en-GB'), options: [opt('GB', 'United Kingdom', 'en-GB'), opt('DE', 'Deutschland', 'de-DE'), opt('AE', 'الإمارات', 'ar-AE')], remember: null }
+  const cmp = mode => ({ mode, href: '/uk/compare/food-truck-ordering-system', heading: 'Compare', link: 'Ordering system comparison' })
+  const combos = []
+  for (const locale of ['en-GB', 'de-DE', 'ar-AE'])
+    for (const faqHref of [undefined, '/uk/faq'])
+      for (const comparison of [undefined, cmp('live'), cmp('admin')])
+        for (const apps of [{ ios: true, android: true }, { ios: false, android: false }, { ios: true, android: false }])
+          for (const country of [menu, undefined])
+            combos.push({ landingHref: '/uk', featuresHref: '/uk/features', locale, faqHref, comparison, apps, country })
+  let same = 0
+  const bad = []
+  for (const p of combos) {
+    const now = kit.renderStatic(kit.h(NOW.LandingFooter, p)), old = kit.renderStatic(kit.h(OLD.LandingFooter, p))
+    let back
+    try { back = FT1.asBefore(now) } catch (e) { back = String(e.message) }
+    if (back === old.replace(GLOBE, '')) same++; else bad.push({ locale: p.locale, faq: !!p.faqHref, cmp: p.comparison?.mode, apps: p.apps, menu: !!p.country })
+  }
+  t(`${combos.length} combinations (3 languages × FAQ × Compare live / admin / none × badges × country menu): asBefore(today) is the old footer byte for byte (the globe aside — the old file renders today's CountryMenu)`, same === combos.length, bad.slice(0, 4))
+  const words = l => JSON.parse(read(`messages/${l}.json`)).landingFooter
+  for (const locale of ['en-GB', 'de-DE', 'ar-AE']) {
+    const html = kit.renderStatic(kit.h(NOW.LandingFooter, { landingHref: '/uk', locale, faqHref: '/uk/faq', comparison: cmp('live'), apps: { ios: true, android: true }, country: menu }))
+    const w = words(locale)
+    const heads = [...html.matchAll(/<h2 class="foot-h">([^<]*)<\/h2>/g)].map(m => m[1])
+    const groups = [...html.matchAll(/<div class="foot-group">([\s\S]*?)<\/div>/g)].map(m => [...m[1].matchAll(/<a href="([^"]*)"/g)].map(x => x[1]))
+    t(`${locale}: three groups headed "${heads.join(' · ')}" (landingFooter.columns), in order Product · Company · Legal`, heads.join('|') === [w.columns.product, w.columns.company, w.columns.legal].join('|'))
+    t(`${locale}: Product = Features, Pricing, FAQ, Compare; Company = About, Contact; Legal = Privacy, Terms`, groups.length === 3 && groups[0].length === 4 && groups[0][0] === '/features' && groups[0][1] === '/uk#pricing' && groups[0][2] === '/uk/faq' && groups[0][3] === '/uk/compare/food-truck-ordering-system'
+      && groups[1].length === 2 && groups[1][0] === '/about' && /^\/contact\?topic=/.test(groups[1][1]) && groups[2].length === 2 && /privacy$/.test(groups[2][0]) && /terms$/.test(groups[2][1]), groups)
+    t(`${locale}: the country menu is the links' last item (after the Legal group), the badges after the links, then the bottom line (© · the Village Foodie line)`, /<\/div><span class="cc cc-foot">[\s\S]*<\/span><\/div><div class="foot-apps/.test(html) && /<div class="foot-base"><span>[^<]*HatchGrab<\/span><span class="vf">/.test(html))
+    t(`${locale}: the trigger carries the globe (desktop) and still the flag, code and chevron (phone)`, /<button type="button" class="cc-btn"[^>]*><svg class="cc-globe"[\s\S]*?<\/svg><span class="cc-flag cc-flag-none" aria-hidden="true"><\/span><span class="cc-code">GB<\/span><svg class="cc-chev"/.test(html))
+  }
+
+  // ══ 2 ══
+  head('2 · the words')
+  const LOC = fs.readFileSync(path.join(REPO, 'lib/i18n/locales.ts'), 'utf8')
+  const BASES = (/export const LANGUAGE_BASES[^=]*=\s*\[([^\]]*)\]/.exec(LOC) || [, ''])[1].match(/'[a-z]{2,3}-[A-Z]{2}'/g).map(x => x.slice(1, -1))
+  const ALL = (/export const LOCALES = \[([^\]]*)\]/.exec(LOC) || [, ''])[1].match(/'[a-z]{2,3}-[A-Z]{2}'/g).map(x => x.slice(1, -1))
+  const missing = ['en-GB', ...BASES].filter(l => { const c = words(l).columns; return !c || !['product', 'company', 'legal'].every(k => typeof c[k] === 'string' && c[k].trim() && c[k].length <= 40) })
+  t(`landingFooter.columns.{product, company, legal} in en-GB and all ${BASES.length} language bases (non-empty, ≤ 40 characters)`, BASES.length >= 59 && !missing.length, missing)
+  const others = ALL.filter(l => l !== 'en-GB' && !BASES.includes(l)).filter(l => JSON.parse(read(`messages/${l}.json`)).landingFooter?.columns)
+  t('no regional variant or other English locale overrides them (each reads its base, or en-GB)', !others.length, others)
+  t('en-GB: "Product", "Company", "Legal"', JSON.stringify(words('en-GB').columns) === '{"product":"Product","company":"Company","legal":"Legal"}')
+  t('the generated per-namespace files carry them (messages/ns/<base>/landingFooter.json)', ['en-GB', ...BASES].every(l => JSON.stringify(JSON.parse(read(`messages/ns/${l}/landingFooter.json`)).columns) === JSON.stringify(words(l).columns)))
+
+  // ══ 3 ══
+  head('3 · the stylesheet')
+  const css = read(CSS_FILE)
+  const phone = (css.match(/@media\(max-width:720px\)\{\n  \.hg-landing \.foot-grid \{ flex-direction: column;[\s\S]*?\n\}\n/) || [''])[0]
+  t('phone: the groups dissolve (display: contents) and the headings are visually hidden, still read by a screen reader', /\.hg-landing \.foot-group \{ display: contents; \}/.test(phone) && /\.hg-landing \.foot-h \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset\(50%\); white-space: nowrap; \}/.test(phone) && !/\.foot-h \{[^}]*display: none/.test(phone))
+  t('phone: every link and the country menu a 44px cell, as before (four to a row, unchanged)', /\.hg-landing \.foot-group > a, \.hg-landing \.foot-links > \.cc \{ display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; line-height: 1\.2; overflow-wrap: anywhere; hyphens: auto; \}/.test(phone) && /\.foot-links \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\); gap: 0 8px;/.test(phone))
+  t('phone: painted "Features · Pricing · FAQ · About / Privacy · Terms · Contact · GB" — Legal 1, Contact 2, the menu 3', /\.foot-group:nth-child\(3\) > a \{ order: 1; \}/.test(phone) && /\.foot-group:nth-child\(2\) > a:last-child \{ order: 2; \}/.test(phone) && /\.foot-links > \.cc \{ order: 3; \}/.test(phone))
+  t('phone: with FAQ and Compare (a fourth Product link) the menu takes a row of its own, as before', /\.foot-links:has\(> \.foot-group:first-child > a:nth-of-type\(4\)\) > \.cc \{ grid-column: 1 \/ -1; \}/.test(phone))
+  const desk = (css.match(/@media not all and \(max-width:720px\)\{\n[\s\S]*?\n\}\n/) || [''])[0]
+  const tab = (css.match(/@media \(min-width:720\.01px\) and \(max-width:899\.99px\)\{\n[\s\S]*?\n\}\n/) || [''])[0]
+  t('desktop: from 721px exactly (`not all and (max-width:720px)`, the phone block\'s complement)', !!desk)
+  t('desktop: one grid on .foot-wrap — "brand c1 c2 c3" / "apps c1 c2 c3" / "base base base base"; .foot-grid, .foot-right, .foot-links dissolve', /grid-template-areas: "brand c1 c2 c3" "apps c1 c2 c3" "base base base base"/.test(desk) && /\.hg-landing \.foot-grid, \.hg-landing \.foot-right, \.hg-landing \.foot-links \{ display: contents; \}/.test(desk) && /grid-template-columns: minmax\(0, 1\.5fr\) repeat\(3, minmax\(0, 1fr\)\)/.test(desk))
+  t('desktop: labels wrap inside their column (min-width 0, break-word), never overflow', /\.foot-group \{ display: flex; flex-direction: column; align-items: flex-start; gap: \.75rem; min-width: 0; \}/.test(desk) && /\.foot-group > a \{[^}]*overflow-wrap: break-word/.test(desk) && /\.foot-h \{[^}]*overflow-wrap: break-word/.test(desk))
+  t('desktop: the badges under the wordmark with 20px between (Apple\'s clear space is 10px)', /\.foot-apps \{ grid-area: apps; align-self: start; margin-top: 1\.25rem; \}/.test(desk) && /\.hg-landing \.foot-apps \{ display: flex; flex-wrap: wrap; gap: 1\.25rem; \}/.test(css))
+  t('desktop: the bottom line — © start, the Village Foodie line centred, the pill at the end (grid-area: base) — a 2rem pill, no z-index', /\.foot-base \{ grid-area: base; display: grid; grid-template-columns: minmax\(0, 1fr\) auto minmax\(5\.5rem, 1fr\);/.test(desk) && /\.foot-links > \.cc \{ grid-area: base; justify-self: end; align-self: start; margin-top: calc\(2\.4rem \+ 1\.4rem \+ 1px\); position: relative; \}/.test(desk) && !/z-index/.test(desk.replace(/\/\*[\s\S]*?\*\//g, '')))
+  t('desktop: the pill — rounded, outlined, globe + code (the flag and chevron hidden); the globe hidden below 721px', /\.hg-landing footer \.cc-btn \{ height: 2rem; padding: 0 \.8rem; gap: \.4rem; border: 1px solid rgba\(255,255,255,\.18\); border-radius: 999px; \}/.test(desk) && /\.cc-btn \.cc-flag, \.hg-landing \.cc-btn \.cc-chev \{ display: none; \}/.test(desk) && /\n\.hg-landing \.cc-globe \{ display: none; \}\n@media not all and \(max-width:720px\)/.test(css))
+  t('tablet (721–899px): the brand row above the three columns', /grid-template-areas: "brand brand brand" "apps apps apps" "c1 c2 c3" "base base base"/.test(tab))
+  const colours = [...(desk + tab).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/#[0-9A-Fa-f]{3,6}\b|rgba?\([^)]*\)/g)].map(m => m[0])
+  t(`only today's footer colours (${[...new Set(colours)].join(', ')}): #fff and the flags' rgba(255,255,255,.18) — no background`, colours.every(c => ['#fff', 'rgba(255,255,255,.18)'].includes(c)) && !/background/.test((desk + tab).replace(/\/\*[\s\S]*?\*\//g, '')))
+  t('cssAsBefore(today) === the stylesheet at FOOTER1~1, byte for byte (the change is exactly the named hunks)', FT1.cssAsBefore(css) === git('show', `${FT1.FOOTER1}~1:${CSS_FILE}`))
+
+  // ══ 4 ══
+  head('4 · the component')
+  const src = read('components/landing/LandingFooter.tsx')
+  t('the slots that keep React\'s ids: .foot-grid\'s {null} before .foot-right; three {null} before the country menu (its seventh child)', /<\/div>\s*(?:\{\/\*[\s\S]*?\*\/\}\s*)?\{null\}\s*<div className="foot-right">/.test(src) && /\{null\}\{null\}\{null\}\s*(?:\{\/\*[\s\S]*?\*\/\}\s*)?\{country && <CountryMenu menu=\{country\} \/>\}/.test(src))
+  t('Compare\'s rule unchanged: live in the server HTML, admin through AdminOnly, absent otherwise', /comparison\.mode === 'live'\s*\? <a href=\{comparison\.href\} className="foot-compare" data-footer-comparison="live">\{comparison\.heading\}<\/a>\s*: <AdminOnly><a href=\{comparison\.href\} className="foot-compare" data-footer-comparison="admin">/.test(src))
+  t('the badges: the one StoreBadges component, the same props as before (each only where its app is in the country\'s store)', src.includes('<StoreBadges className="foot-apps" linkClassName="foot-badge" countryCode={country?.current.code} locale={locale} apps={apps ?? { ios: false, android: false }} />'))
+  t('the footer bar\'s colour is still HEADER_BG', /<footer className=\{HEADER_BG\}>/.test(src))
+
+  console.log(`\nfooter-1: ${pass} passed, ${fail} failed`)
+  process.exit(fail ? 1 : 0)
+})().catch(e => { console.error(e); process.exit(1) })

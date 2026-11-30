@@ -56,7 +56,10 @@ const dec = s => String(s).replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replac
 
   head('1 · the trigger — flag + code, the last item of the footer link row; no old dropdown; nothing in the nav')
   for (const [k, P] of Object.entries(pages)) {
-    const f = footOf(P.html)
+    // ⚠️ RE-PINNED (footer-1, 30 November 2026): the links are in three headed groups now and the trigger carries a globe (shown from
+    // 721px only); footer-1's change is put back exactly first (scripts/_lp-footer-1.cjs asBefore), so the phone's row is still checked:
+    // one trigger after the row's last link, flag + code + chevron. footer-1's pill is pinned by scripts/footer-1.cjs.
+    const f = footOf(require('./_lp-footer-1.cjs').asBefore(P.html))
     const row = (/<div class="foot-links">([\s\S]*?)<div class="cc-dlg/.exec(f) || [])[1] || ''
     const cc = live.find(r => SEG[r.countryCode] === k.split('/')[0]).countryCode
     t(`${k}: one trigger, after the row's last link, showing the flag and "${cc}" and a chevron`,

@@ -611,6 +611,9 @@ if (RENDER) {
         // left for SEO-menu to verify: AFTER's block and BEFORE's footer button block (<div class="cc cc-foot">) are each
         // verified (one, inside the footer; AFTER's in the link row) and cut whole. The new block is proved by
         // scripts/country-picker-1.cjs.
+        // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's desktop columns put back first, the newest change (scripts/_lp-footer-1.cjs asBefore —
+        // PRECISE: the three headed groups back to the one row, the pill's globe out; a page without them is left as it is; React's ids are unchanged).
+        a = require('./_lp-footer-1.cjs').asBefore(a)   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (footer-1)
         if (PICKER.LANDED) {
           if (PICKER.find(a)?.kind !== 'new' || PICKER.find(b)?.kind !== 'old' || !PICKER.inLinkRow(a)) return null
           a = PICKER.cut(a); b = PICKER.cut(b)

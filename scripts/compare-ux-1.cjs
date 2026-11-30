@@ -118,7 +118,10 @@ const get = (o, k) => k.split('.').reduce((a, p) => (a == null ? a : a[p]), o)
   t('admin: no link in the server HTML (AdminOnly shows it in an admin\'s browser); off: none', !/foot-compare/.test(lAdmin.replace(/<script\b[\s\S]*?<\/script>/g, '')) && !/foot-compare|data-footer-comparison/.test(lOff))
   const footer = read('components/landing/LandingFooter.tsx')
   t('the old column\'s slot is kept empty ({null}) so React\'s generated ids stay the same on every page', /\{null\}\s*\n\s*<div className="foot-right">/.test(footer))
-  const css = read('app/(public)/(site)/landing/landing.css')
+  // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's desktop columns changed the phone block's selectors (the links are in three
+  // groups now; the order and the nine-item rule count by position / :has) — put back exactly (scripts/_lp-footer-1.cjs cssAsBefore), so
+  // these rules are still checked as compare-ux-1 left them; footer-1's own are pinned by scripts/footer-1.cjs.
+  const css = require('./_lp-footer-1.cjs').cssAsBefore(read('app/(public)/(site)/landing/landing.css'))
   t('landing.css: no .foot-col rule; nine items put the country menu on its own row; the order rule is unchanged', !/\.foot-col[\s{.-]/.test(css.replace(/\/\*[\s\S]*?\*\//g, '')) && /\.hg-landing \.foot-links > \.cc:nth-child\(9\) \{ grid-column: 1 \/ -1; \}/.test(css) && /\.foot-links > :nth-last-child\(5\), \.hg-landing \.foot-links > :nth-last-child\(4\),\s*\n\s*\.hg-landing \.foot-links > :nth-last-child\(2\), \.hg-landing \.foot-links > :nth-last-child\(1\) \{ order: 1; \}/.test(css))
   const ccss = read('app/(public)/[country]/[section]/[slug]/comparison.css')
   t('comparison.css: the breadcrumb scrolls with the page (not the nav\'s sticky rule)', /\.hg-landing \.cmp-crumbs \{ position: static;/.test(ccss))

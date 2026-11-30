@@ -159,7 +159,11 @@ if (mode === 'capture' || mode === 'compare') {
 
   // ══ 4 ══
   head('4 · the phone footer (CSS only, ≤720px)')
-  const css = read('app/(public)/(site)/landing/landing.css'), cssBefore = git('show', `${BEFORE}:app/landing/landing.css`)
+  // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's change to the footer rules put back exactly FIRST, the newest (scripts/_lp-footer-1.cjs
+  // cssAsBefore — the phone block's selectors now reach the links inside three groups, and a desktop block from 721px was added). These
+  // checks then hold site-chrome-1's rules as it left them; footer-1's own are pinned by scripts/footer-1.cjs, which proves the phone
+  // footer pixel-identical to before at 360 / 390 / 430 / 720 (docs/footer-1-report.md).
+  const css = require('./_lp-footer-1.cjs').cssAsBefore(read('app/(public)/(site)/landing/landing.css')), cssBefore = git('show', `${BEFORE}:app/landing/landing.css`)
   const block = (css.match(/@media\(max-width:720px\)\{\n  \.hg-landing \.foot-grid \{ flex-direction: column;[\s\S]*?\n\}\n/) || [''])[0]
   t('four equal columns, centred, an 8px column gap and no row gap', /\.foot-links \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\); gap: 0 8px; justify-items: stretch; text-align: center; \}/.test(block))
   t('every item a 44px tap target, centred, wrapping inside its column (line-height 1.2), never overflowing and never an ellipsis', /\.foot-links > a, \.hg-landing \.foot-links > \.cc \{ display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; line-height: 1\.2; overflow-wrap: anywhere; hyphens: auto; \}/.test(block) && !/text-overflow/.test(block))
@@ -180,7 +184,10 @@ if (mode === 'capture' || mode === 'compare') {
   const FOOT_COL_BEFORE = /\/\* compare-de-1 \(24 October 2026\): the "Vergleich" column[\s\S]*?\.hg-landing \.foot-col a:hover \{ color: #fff; \}\n/
   const FOOT_COL_NOW = /\/\* compare-de-1's "Vergleich" column \(\.foot-col\) is gone: compare-ux-1[^\n]*\n/
   t('🔴 desktop unchanged: every rule outside the ≤720px blocks is byte-identical to before (apart from compare-ux-1\'s removal of the .foot-col column)', FOOT_COL_BEFORE.test(cssBefore) && outside(require('./_lp-world-countries-5.cjs').cssAsBefore(require('./_lp-jp-nav-1.cjs').cssAsBefore(TC1_CSS(css))).replace(FOOT_COL_NOW, '')) === outside(cssBefore.replace(FOOT_COL_BEFORE, '')))
-  const markupNow = read('components/landing/LandingFooter.tsx'), markupBefore = git('show', `${BEFORE}:components/landing/LandingFooter.tsx`)
+  // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1 rewrote the footer's markup on purpose (three headed groups; its slots kept, so React's
+  // ids are unchanged — scripts/footer-1.cjs compares them). This check now holds the footer as it was up to the commit before footer-1.
+  const FT1 = require('./_lp-footer-1.cjs')
+  const markupNow = FT1.LANDED ? git('show', `${FT1.FOOTER1}~1:components/landing/LandingFooter.tsx`) : read('components/landing/LandingFooter.tsx'), markupBefore = git('show', `${BEFORE}:components/landing/LandingFooter.tsx`)
   // ⚠️ RE-PINNED (compare-ux-1, 8 November 2026): compare-ux-1 moved the comparison link from its own column into the row (its old slot kept
   // as {null}, so React's ids are unchanged; scripts/compare-ux-1.cjs pins that). The footer is pinned to be what it was here up to the
   // commit before compare-ux-1 (c892cb3d), and every line compare-ux-1 changed to be about the comparison link.

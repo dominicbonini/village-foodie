@@ -106,7 +106,10 @@ function sharedChrome(html) {
   const problems = []
   if (!/<nav class="bg-slate-900"><div class="nav-in"><a href="[^"]+" class="nav-logo"/.test(html)) problems.push('AFTER: no shared nav (a linked nav-logo)')
   if (!/<div class="nav-r">/.test(html)) problems.push('AFTER: the nav has no right-hand group')
-  if (!/<footer class="bg-slate-900"><div class="wrap"><div class="foot-grid">/.test(html) || !/<div class="foot-links">/.test(html)) problems.push('AFTER: no shared footer (.foot-grid, .foot-links)')
+  // ⚠️ RE-PINNED (footer-1, 30 November 2026): the footer's .wrap gained `foot-wrap` (the desktop columns) — read through
+  // scripts/_lp-footer-1.cjs asBefore, so the same shared footer is still required.
+  const foot = require('./_lp-footer-1.cjs').asBefore(html)   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (footer-1)
+  if (!/<footer class="bg-slate-900"><div class="wrap"><div class="foot-grid">/.test(foot) || !/<div class="foot-links">/.test(foot)) problems.push('AFTER: no shared footer (.foot-grid, .foot-links)')
   return problems
 }
 /** HatchGrab's /contact: today's page with ITS chrome (everything up to the nav's end, and the footer onwards) replaced by BEFORE's —

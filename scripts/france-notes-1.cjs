@@ -336,7 +336,12 @@ const SUBMIT = (extra = {}) => ({ truckId: 'test-kitchen', ...CUSTOMER, slot: '1
       t(`${label}: the customer email and the truck's new-order email are byte-identical to START (${a.emails.length} email(s), with the notes in them)`, a.emails.length >= 1 && J(a.emails) === J(b.emails) && NOTE_RE.test(J(a.emails)), firstDiff(J(a.emails), J(b.emails)))
     }
     t('the order page\'s in-page confirmation reads the status API (so it is the API above, byte for byte)', /fetch\(`\/api\/orders\/\$\{/.test(read('app/(app)/trucks/[slug]/order/page.tsx')))
-    const changed = execFileSync('git', ['diff', '--name-only', START, '--', 'components', 'app/(app)', 'lib/email.ts', 'lib/printing', 'lib/order-charge-lines.ts', 'lib/receipt.ts'], { cwd: REPO, encoding: 'utf8' }).trim()
+    // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's own commit (the public footer, components/landing/) is set aside — the files
+    // changed from START up to the commit before it, and from it to the working tree; every other change is still caught.
+    const SCOPE = ['components', 'app/(app)', 'lib/email.ts', 'lib/printing', 'lib/order-charge-lines.ts', 'lib/receipt.ts']
+    const FT1 = require('./_lp-footer-1.cjs')   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (footer-1)
+    const names = (...range) => execFileSync('git', ['diff', '--name-only', ...range, '--', ...SCOPE], { cwd: REPO, encoding: 'utf8' }).trim().split('\n').filter(Boolean)
+    const changed = (FT1.LANDED ? [...new Set([...names(START, `${FT1.FOOTER1}~1`), ...names(FT1.FOOTER1)])] : names(START)).join('\n')
     t('no screen, email, ticket or CSV code changed since START (components/, every page, the email and ticket builders): only where the notes are stored', changed === '', changed)
   }
 

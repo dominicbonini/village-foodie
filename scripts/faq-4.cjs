@@ -48,7 +48,10 @@ const { noFaqLink } = require('./_lp-faq-4.cjs')
 const PC1_LOCALE = { uk: 'en-GB', us: 'en-US', de: 'de-DE', jp: 'ja-JP' }
 // ⚠️ RE-PINNED (pricing-copy-4, 12 November 2026; docs/pricing-copy-4-report.md): a card country's wording taken back first (scripts/_lp-pricing-copy-4.cjs pc1After4 — the banner's card sentence and Pay as you go's asterisk; scripts/pricing-copy-4.cjs proves them), then pricing-copy-1's.
 // ⚠️ RE-PINNED (world-countries-5, 12 November 2026): the country list's markup put back first (scripts/_lp-world-countries-5.cjs pc1After4AsBefore → asBefore, then pc1After4).
-const N = (h, seg) => SB1.strip(SG2.asBefore(noFaqLink(SCX(seg ? require('./_lp-world-countries-5.cjs').pc1After4AsBefore(h, PC1_LOCALE[seg]) : h))))   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module
+// ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's desktop columns put back FIRST, the newest change (scripts/_lp-footer-1.cjs asBefore —
+// the three headed groups back to the one row, the pill's globe out; React's ids are unchanged by footer-1, so nothing else moves).
+const FT1 = h => require('./_lp-footer-1.cjs').asBefore(h)   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module
+const N = (h, seg) => SB1.strip(SG2.asBefore(noFaqLink(SCX(seg ? require('./_lp-world-countries-5.cjs').pc1After4AsBefore(FT1(h), PC1_LOCALE[seg]) : FT1(h)))))   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module
 /** FAQ4_DUMP=<dir>: write each compared page (normalised) there, for a diff. */
 const dump = (key, h) => { if (process.env.FAQ4_DUMP) { fs.mkdirSync(process.env.FAQ4_DUMP, { recursive: true }); fs.writeFileSync(path.join(process.env.FAQ4_DUMP, key.replace(':', '-') + '.html'), String(h).replace(/></g, '>\n<')) } }
 
@@ -207,7 +210,7 @@ const navOf = html => (/<nav[\s\S]*?<\/nav>/.exec(String(html)) || [''])[0]
     // ⚠️ RE-PINNED (trial-column-1, 16 November 2026): the plan table's free-trial column taken back out FIRST (the latest change;
     // scripts/_lp-trial-column-1.cjs tableBack — PRECISE; scripts/trial-column-1.cjs proves the column).
     const tc1 = require('./_lp-trial-column-1.cjs')   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module
-    const html0 = tc1.LANDED ? tc1.tableBack(r.html) : r.html
+    const html0 = tc1.LANDED ? tc1.tableBack(FT1(r.html)) : FT1(r.html)   // ⚠️ RE-PINNED (footer-1): footer-1's columns put back first
     const pc2 = require('./_lp-pricing-copy-2.cjs').asBefore(require('./_lp-world-countries-5.cjs').asBefore(html0, { locale: seg === 'uk' ? 'en-GB' : 'de-DE' }), seg === 'uk' ? 'en-GB' : 'de-DE')   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module
     const asBefore = FL1.LANDED ? FL1.featuresRowsBack(noFaqLink(SCX(pc2)), seg === 'uk' ? 'en-GB' : 'de-DE') : noFaqLink(SCX(pc2))
     if (want) t(`/${seg}/features: byte-identical to a97c2a58 through the shared frame (MarketingFrame), apart from the footer FAQ link${FL1.LANDED ? ' and features-list-1\'s rows' : ''}${require('./_lp-trial-column-1.cjs').LANDED ? ' and trial-column-1\'s column' : ''}`, sha(asBefore) === want[`features:${seg}`]?.sha256, { now: sha(asBefore), head: want[`features:${seg}`] })
@@ -236,7 +239,10 @@ const navOf = html => (/<nav[\s\S]*?<\/nav>/.exec(String(html)) || [''])[0]
   t('/uk/features: the footer links /uk/faq (every marketing page through the frame)', fl.foot.includes('href="/uk/faq"') && /<a href="\/uk\/faq">FAQ<\/a>/.test(fl.foot))
   // 🔁 RE-PINNED (compare-ux-1, 8 November 2026): the same slot also carries the "Compare" link after FAQ where a comparison is live; with
   // none, each branch renders exactly what it did (Pricing and FAQ / Pricing alone), so React's ids are unchanged.
-  t('the link sits beside Features and Pricing, in Pricing\'s slot (React\'s ids after it unchanged)', /\{faqHref\s*\? \(compareLink\s*\? <><a href=\{`\$\{landingHref\}#pricing`\}>\{t\('pricing'\)\}<\/a><a href=\{faqHref\}>\{t\('faq'\)\}<\/a>\{compareLink\}<\/>\s*: <><a href=\{`\$\{landingHref\}#pricing`\}>\{t\('pricing'\)\}<\/a><a href=\{faqHref\}>\{t\('faq'\)\}<\/a><\/>\)\s*: \(compareLink \? <><a href=\{`\$\{landingHref\}#pricing`\}>\{t\('pricing'\)\}<\/a>\{compareLink\}<\/> : <a href=\{`\$\{landingHref\}#pricing`\}>\{t\('pricing'\)\}<\/a>\)\}/.test(read('components/landing/LandingFooter.tsx')))
+  // 🔁 RE-PINNED (footer-1, 30 November 2026): the links are in three headed groups now; FAQ sits in the Product group right after Pricing,
+  // before Compare. React's ids after it are kept by slots, not by sharing Pricing's: .foot-links keeps seven children (three groups, three
+  // {null}, the country menu seventh) and .foot-grid keeps its {null} — scripts/footer-1.cjs compares the ids with the commit before.
+  t('the link sits beside Features and Pricing (the Product group, after Pricing, before Compare); the country menu stays the seventh child (React\'s ids unchanged)', /<a href=\{`\$\{landingHref\}#pricing`\}>\{t\('pricing'\)\}<\/a>\s*\{faqHref && <a href=\{faqHref\}>\{t\('faq'\)\}<\/a>\}\s*\{compareLink\}\s*<\/div>/.test(read('components/landing/LandingFooter.tsx')) && /\{null\}\{null\}\{null\}\s*(?:\{\/\*[\s\S]*?\*\/\}\s*)?\{country && <CountryMenu menu=\{country\} \/>\}/.test(read('components/landing/LandingFooter.tsx')))
 
   head('7 · /faq routes like /features; /llms.txt; IndexNow')
   const codes = Object.keys(M.COUNTRY_PATH_SEGMENTS)
