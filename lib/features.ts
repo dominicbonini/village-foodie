@@ -44,6 +44,10 @@ export const FEATURES = [
   'private_events',
   // paperwork-1 (4 November 2026): Manage › Paperwork. No plan_features row = ON for every plan; switchable per plan or per truck.
   'paperwork',
+  // forecast-3 (30 November 2026): the market outlook's forecast (Manage action get_market_outlook; no screen yet). No plan_features
+  // row = ON for every plan — the tier is decided when screens are built (Dominic, 29–30 Nov). Only the FORECAST follows it; the prep
+  // summary does not.
+  'forecasting',
 ] as const
 
 export type Feature = (typeof FEATURES)[number]

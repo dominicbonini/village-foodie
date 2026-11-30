@@ -2,8 +2,8 @@
 // for the Manage actions add_event_note / update_event_note / delete_event_note / list_event_notes (app/api/manage/route.ts).
 // No screen yet. Server only: the table is service role only (RLS on, no policy).
 //
-// 🔴 WHO MAY DO WHAT (Dominic, forecast-2): the owner and managers (and an admin) everything; staff add and list, and edit only the
-//    notes they wrote themselves (author_user_id = their sign-in). Staff never delete, not even their own.
+// 🔴 WHO MAY DO WHAT (Dominic, forecast-2; delete changed by forecast-3, 30 Nov): the owner and managers (and an admin) everything;
+//    staff add and list, and edit and delete only the notes they wrote themselves (author_user_id = their sign-in).
 // Every note is the truck's own: a market of another truck, or a note of another truck, is "not found".
 // A delete is soft (deleted_at); a deleted note is never listed, edited or deleted again.
 // Refusals are existing errorsManage codes (no new wording to translate): a malformed request or a note that isn't there
@@ -68,7 +68,8 @@ export function checkLanguage(v: unknown, fallback: string): { ok: true; languag
 
 export const canEditNote = (a: NoteActor, n: { author_user_id: string | null }) =>
   a.role !== 'staff' || (a.userId != null && n.author_user_id === a.userId)
-export const canDeleteNote = (a: NoteActor) => a.role !== 'staff'
+/** forecast-3 (Dominic, 30 Nov): staff may soft-delete their OWN notes too; the owner and managers any note. */
+export const canDeleteNote = (a: NoteActor, n: { author_user_id: string | null }) => canEditNote(a, n)
 
 type Row = { id: string; event_id: string; author_user_id: string | null; author_role: string | null; tag: NoteTag | null; body: string; language: string | null; created_at: string; updated_at: string }
 const view = (a: NoteActor, r: Row, eventDate: string | null): EventNote => ({
@@ -121,11 +122,11 @@ export async function updateEventNote(db: SupabaseClient, a: NoteActor, input: R
   return { ok: true, note: view(a, data as Row, m.ok ? m.eventDate : null) }
 }
 
-/** delete_event_note { noteId } — soft (deleted_at). The owner and managers only. */
+/** delete_event_note { noteId } — soft (deleted_at). The owner and managers any note; staff only their own. */
 export async function deleteEventNote(db: SupabaseClient, a: NoteActor, input: Record<string, unknown>): Promise<{ ok: true; id: string } | NoteRefusal | NoteFailure> {
-  if (!canDeleteNote(a)) return refusal(403, 'insufficient_permissions')
   if (!isUuid(input.noteId)) return malformed()
   const n = await liveNote(db, a, input.noteId); if (!n.ok) return n
+  if (!canDeleteNote(a, n.row)) return refusal(403, 'insufficient_permissions')
   const at = new Date().toISOString()
   const { data, error } = await db.from('event_notes').update({ deleted_at: at, updated_at: at }).eq('id', input.noteId).eq('truck_id', a.truckId).is('deleted_at', null).select('id').maybeSingle()
   if (error) return failure(error.message)

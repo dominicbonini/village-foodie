@@ -238,6 +238,8 @@ const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   'sg_place_usual_type', 'sg_merge_place',
   // forecast-2: market notes (no screen yet) — their refusals are existing `errorsManage` codes (lib/forecast/event-notes.ts).
   'add_event_note', 'update_event_note', 'delete_event_note', 'list_event_notes',
+  // forecast-3: the market outlook (prep, forecast, weather, notes; no screen yet) — refusals are existing `errorsManage` codes.
+  'get_market_outlook',
 ])
 
 // ── GET — fetch all management data ──────────────────────────
@@ -3945,7 +3947,7 @@ export async function POST(req: NextRequest) {
   /* ── forecast-2: MARKET NOTES (public.event_notes; no screen yet) ─────────────────────────────────────────────────────────────────────
    * add_event_note { eventId, body, tag?, language? } · update_event_note { noteId, body?, tag?, language? } · delete_event_note { noteId }
    * (soft) · list_event_notes { eventId?, from?, to? }. The owner and managers (and an admin) everything; staff add and list, and edit only
-   * their own notes; staff never delete. The rules and the refusals are lib/forecast/event-notes.ts's. */
+   * their own notes (forecast-3: and delete only their own). The rules and the refusals are lib/forecast/event-notes.ts's. */
   if (action === 'add_event_note' || action === 'update_event_note' || action === 'delete_event_note' || action === 'list_event_notes') {
     const notes = await import('@/lib/forecast/event-notes')
     const actor = { truckId: truck.id as string, role: requestingUserRole, userId: requestingUserId, isAdmin: requestingIsAdmin, defaultLanguage: await truckLocale() }
@@ -3955,6 +3957,22 @@ export async function POST(req: NextRequest) {
       : await notes.listEventNotes(supabase, actor, body)
     if (!r.ok) return 'code' in r ? await refuse(r.code, r.status) : NextResponse.json({ error: r.message }, { status: 500 })
     return NextResponse.json(r)   // { ok: true, note } · { ok: true, id } · { ok: true, notes }
+  }
+
+  /* ── forecast-3: THE MARKET OUTLOOK (lib/forecast/outlook.ts; no screen yet) ─────────────────────────────────────────────────────────────
+   * get_market_outlook { eventIds?, days? } → { markets: [{ event, prep, forecast, weather, notes }], withheld, forecastOff }. Everyone with
+   * access gets the prep and the weather; staff never get the forecast, the market notes or the orders' notes (`withheld`). The forecast
+   * follows the 'forecasting' key (no plan_features row = on); the prep does not. Read-only. */
+  if (action === 'get_market_outlook') {
+    const { marketOutlook } = await import('@/lib/forecast/outlook')
+    const forecastOff = !truckCan(truck, await getPlanCatalog(), 'forecasting')   // allowed or not; no words needed (the forecast is left out)
+    try {
+      const r = await marketOutlook(supabase, { truck, tz: await truckTimeZone(truck), role: requestingUserRole, forecastAllowed: !forecastOff, now: new Date() }, body)
+      if (!r.ok) return await refuse(r.code, r.status)
+      return NextResponse.json(r)
+    } catch (e) {
+      return NextResponse.json({ error: e instanceof Error ? e.message : String(e) }, { status: 500 })
+    }
   }
 
   return refuse('unknown_action', 400)

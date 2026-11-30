@@ -155,7 +155,9 @@ const world = () => applyingDb({
   const mu = await upd(manager, { noteId: s2.note.id, tag: 'stock' }), ou = await upd(owner, { noteId: m1.note.id, body: 'School fête next door (big crowd).', language: 'en-GB' })
   t('the owner and a manager edit anyone\'s note (tag, body, language); updated_at moves; the author stays', mu.ok && mu.note.tag === 'stock' && mu.note.author_user_id === USERS.staff2 && ou.ok && ou.note.language === 'en-GB' && ou.note.updated_at > m1.note.updated_at, { mu, ou })
   t('an edit with nothing in it, or a bad value, is refused', refusedAs(await upd(owner, { noteId: o1.note.id }), 400, 'event_id_required') && refusedAs(await upd(owner, { noteId: o1.note.id, body: '' }), 400, 'event_id_required') && refusedAs(await upd(owner, { noteId: o1.note.id, body: 'x'.repeat(1001) }), 400, 'business_too_long'))
-  t('staff never delete — not even their own', refusedAs(await del(staff, { noteId: s1.note.id }), 403, 'insufficient_permissions') && db.T.event_notes.find(n => n.id === s1.note.id).deleted_at === null)
+  // ⚠️ RE-PINNED (forecast-3, 30 November 2026; Dominic's decision): staff may now soft-delete their OWN notes (canDeleteNote = canEditNote);
+  //    someone else's is still refused. forecast-3.cjs §7 proves the own-note delete; here the refusal, and the note left alive for the rest.
+  t('staff may not delete someone else\'s note (forecast-3: their own, yes — scripts/forecast-3.cjs §7)', refusedAs(await del(staff, { noteId: s2.note.id }), 403, 'insufficient_permissions') && db.T.event_notes.find(n => n.id === s2.note.id).deleted_at === null)
   const md = await del(manager, { noteId: s1.note.id })
   const row = db.T.event_notes.find(n => n.id === s1.note.id)
   t('a manager deletes: SOFT — the row stays, deleted_at set', md.ok && md.id === s1.note.id && row && row.deleted_at && db.T.event_notes.length === 6)
@@ -197,8 +199,8 @@ const world = () => applyingDb({
   as('staff', USERS.staff)
   const ru1 = await post({ action: 'update_event_note', noteId: ra.body.note.id, body: 'Queue all evening — 40 minutes at 7.' })
   const ru2 = await post({ action: 'update_event_note', noteId: rb.body.note.id, body: 'changed' })
-  const rd = await post({ action: 'delete_event_note', noteId: ra.body.note.id })
-  t('as staff: edit own → 200; edit the manager\'s → 403 { code insufficient_permissions, error "Insufficient permissions" }; delete own → 403', ru1.status === 200 && ru1.body.note.body.startsWith('Queue all evening — 40') && ru2.status === 403 && ru2.body?.code === 'insufficient_permissions' && ru2.body.error === 'Insufficient permissions' && rd.status === 403 && rd.body?.code === 'insufficient_permissions', { ru1, ru2, rd })
+  const rd = await post({ action: 'delete_event_note', noteId: rb.body.note.id })   // ⚠️ RE-PINNED (forecast-3): the manager's note, not their own
+  t('as staff: edit own → 200; edit the manager\'s → 403 { code insufficient_permissions, error "Insufficient permissions" }; delete the manager\'s → 403', ru1.status === 200 && ru1.body.note.body.startsWith('Queue all evening — 40') && ru2.status === 403 && ru2.body?.code === 'insufficient_permissions' && ru2.body.error === 'Insufficient permissions' && rd.status === 403 && rd.body?.code === 'insufficient_permissions', { ru1, ru2, rd })
   const rl = await post({ action: 'list_event_notes' })
   t('list_event_notes as staff: 200, both notes, can_edit only on their own', rl.status === 200 && rl.body.notes.length === 2 && rl.body.notes.find(n => n.id === ra.body.note.id).can_edit === true && rl.body.notes.find(n => n.id === rb.body.note.id).can_edit === false, rl)
   as('manager', USERS.manager)
@@ -219,7 +221,7 @@ const world = () => applyingDb({
   head('5 · nothing else changed')
   const route = read('app/api/manage/route.ts')
   t('the route: the four actions in MANAGE_TAB_ACTIONS (coded refusals) and one block that hands them to lib/forecast/event-notes.ts; not in the staff-blocked list',
-    /'add_event_note', 'update_event_note', 'delete_event_note', 'list_event_notes',\n\]\)/.test(route) && (route.match(/@\/lib\/forecast\/event-notes/g) || []).length === 1
+    /'add_event_note', 'update_event_note', 'delete_event_note', 'list_event_notes',\n/.test(route)   // ⚠️ RE-PINNED (forecast-3): get_market_outlook now follows it in the list && (route.match(/@\/lib\/forecast\/event-notes/g) || []).length === 1
     && !/staffBlockedActions = \[[\s\S]*?event_note[\s\S]*?\]/.test(route.slice(route.indexOf('const staffBlockedActions'), route.indexOf('if (staffBlockedActions.includes'))))
   // ⚠️ components/admin's discovery panels have an unrelated `event_notes` FIELD (a scraped event's notes, 7a9b8232): the check is
   //    for the new TABLE (from('event_notes')), the four actions and MET.

@@ -258,7 +258,8 @@
     "checker-prep-1.cjs",
     "compare-square-1.cjs",
     "deploy-prep-1.cjs",
-    "forecast-2.cjs"
+    "forecast-2.cjs",
+    "forecast-3.cjs"
   ],
   "excluded": {
     "$comment": "Every other scripts/*.cjs file, with the reason it is NOT in the list above. The runner checks this covers the directory.",
@@ -273,7 +274,8 @@
         "partners-add.cjs",
         "compare-db-proofs.cjs",
         "forecast-1-proofs.cjs",
-        "forecast-2-proofs.cjs"
+        "forecast-2-proofs.cjs",
+        "forecast-3-proofs.cjs"
       ]
     },
     "operational_read_only": {
