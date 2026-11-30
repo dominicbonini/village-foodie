@@ -16,6 +16,7 @@ import type { VisitorCountryMenu } from '@/lib/visitor-country-types'
 // country's; omitted = en-GB, which is today's text exactly).
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/landingFooter'
+import '@/lib/i18n/catalog/landingNav'   // footer-1c: the header logo's accessible name (landingNav.homeLabel), reused
 
 // ⚠️ `landingHref` — see the long note in LandingNav.tsx for why this is a prop and not a hardcoded
 // path. Default '' keeps the bare fragment, which is the landing's own behaviour and is byte-identical.
@@ -78,6 +79,7 @@ export interface FooterComparison { mode: 'live' | 'admin'; href: string; headin
 // as the links' last item (where the phone needs it) and is placed into the bottom line by `grid-area: base` — never moved in the DOM.
 export function LandingFooter({ landingHref = '', featuresHref = '/features', country, locale, comparison, apps, faqHref }: { landingHref?: string; featuresHref?: string; country?: VisitorCountryMenu; locale?: string; comparison?: FooterComparison; apps?: { ios: boolean; android: boolean }; faqHref?: string } = {}) {
   const t = translatorFor(locale, 'landingFooter')
+  const tNav = translatorFor(locale, 'landingNav')
   // compare-de-1 / compare-ux-1: 'live' → in the server HTML; 'admin' → in an admin's browser only (AdminOnly); absent → nothing.
   const compareLink = comparison
     ? (comparison.mode === 'live'
@@ -89,8 +91,15 @@ export function LandingFooter({ landingHref = '', featuresHref = '/features', co
     <div className="wrap foot-wrap">
       <div className="foot-grid">
         <div className="foot-brand">
-          {/* `foot-logo` is the phone's centring hook (landing.css): Tailwind's mx-auto is inert under `.hg-landing * { margin: 0 }`. */}
-          <HatchGrabWordmark variant="dark" className="block foot-logo" />
+          {/* `foot-logo` is the phone's centring hook (landing.css): Tailwind's mx-auto is inert under `.hg-landing * { margin: 0 }`.
+              footer-1c (30 November 2026, Dominic): the wordmark links home EXACTLY as the header's does (LandingNav.tsx's `.nav-logo`):
+              the same `landingHref || '#'` — the frame hands both the same address: the country's landing on every other page, and a bare
+              '#' on the landing itself (and the unlisted preview), which keeps the visitor on the page they are on — and the same accessible
+              name, landingNav.homeLabel ("HatchGrab home"), so a screen reader hears the link once, not the logo's alt as well.
+              `.foot-home` (landing.css) is display: block and only as wide as the logo, so nothing moves at any width. */}
+          <a href={landingHref || '#'} className="foot-home" aria-label={tNav('homeLabel')}>
+            <HatchGrabWordmark variant="dark" className="block foot-logo" />
+          </a>
         </div>
         {/* 🔴 EMPTY SLOTS THAT KEEP REACT'S GENERATED IDS (the country menu's useId: aria-controls, the box's and the region tabs' ids)
             EXACTLY AS BEFORE on every page. A useId follows the element tree's shape — each parent's child count and the child's index —

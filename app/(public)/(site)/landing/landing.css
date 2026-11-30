@@ -1145,6 +1145,10 @@ html:has(.hg-landing) { scroll-behavior: smooth; }
    ⚠️ APPLE'S CLEAR SPACE (a quarter of the 40px badge = 10px): 1.25rem (20px) between the wordmark and the badges and between two
    badges (.foot-apps' gap); the columns are 2rem away. */
 .hg-landing .cc-globe { display: none; }
+/* footer-1c (30 November 2026): the footer wordmark's link home (LandingFooter.tsx) — a block exactly as wide as the logo, at every width, so
+   nothing moves: on a phone the brand block still shrinks to the logo and is centred; from 721px it sits at the column's start. No colour,
+   underline or hover of its own; keyboard focus gets the site's ring (`.hg-landing :focus-visible`), as the header's logo does. */
+.hg-landing .foot-home { display: block; width: fit-content; text-decoration: none; }
 @media not all and (max-width:720px){
   .hg-landing .foot-wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr auto;
     grid-template-areas: "brand c1 c2 c3" "apps c1 c2 c3" "base base base base"; column-gap: 2rem; }
