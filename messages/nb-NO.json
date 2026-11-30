@@ -5912,6 +5912,11 @@
     "terms": "Vilkår",
     "contact": "Kontakt",
     "about": "Om oss",
+    "columns": {
+      "product": "Produkt",
+      "company": "Selskap",
+      "legal": "Juridisk"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "Fra folkene bak <b>Village Foodie</b>",
     "badges": {

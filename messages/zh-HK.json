@@ -5912,6 +5912,11 @@
     "terms": "條款",
     "contact": "聯絡我們",
     "about": "關於我們",
+    "columns": {
+      "product": "產品",
+      "company": "公司",
+      "legal": "法律資訊"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "由 <b>Village Foodie</b> 團隊打造",
     "badges": {

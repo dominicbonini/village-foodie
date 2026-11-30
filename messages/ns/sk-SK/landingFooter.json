@@ -6,6 +6,11 @@
   "terms": "Podmienky",
   "contact": "Kontakt",
   "about": "O nás",
+  "columns": {
+    "product": "Produkt",
+    "company": "Spoločnosť",
+    "legal": "Právne informácie"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "Od tvorcov <b>Village Foodie</b>",
   "badges": {

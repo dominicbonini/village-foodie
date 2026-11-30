@@ -6,6 +6,11 @@
   "terms": "תנאי שימוש",
   "contact": "יצירת קשר",
   "about": "אודות",
+  "columns": {
+    "product": "מוצר",
+    "company": "חברה",
+    "legal": "משפטי"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "מהאנשים שמאחורי <b>Village Foodie</b>",
   "badges": {

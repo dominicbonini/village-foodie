@@ -6,6 +6,11 @@
   "terms": "Шарттар",
   "contact": "Байланыс",
   "about": "Біз туралы",
+  "columns": {
+    "product": "Өнім",
+    "company": "Компания",
+    "legal": "Құқықтық ақпарат"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b> жобасының авторларынан",
   "badges": {

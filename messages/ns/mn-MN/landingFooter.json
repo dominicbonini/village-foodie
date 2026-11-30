@@ -6,6 +6,11 @@
   "terms": "Нөхцөл",
   "contact": "Холбоо барих",
   "about": "Бидний тухай",
+  "columns": {
+    "product": "Бүтээгдэхүүн",
+    "company": "Компани",
+    "legal": "Хууль эрх зүй"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b>-г бүтээсэн багаас",
   "badges": {

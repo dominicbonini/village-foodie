@@ -6,6 +6,11 @@
   "terms": "शर्तें",
   "contact": "संपर्क",
   "about": "हमारे बारे में",
+  "columns": {
+    "product": "प्रोडक्ट",
+    "company": "कंपनी",
+    "legal": "क़ानूनी"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b> बनाने वाली टीम की ओर से",
   "badges": {

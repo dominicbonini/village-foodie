@@ -5912,6 +5912,11 @@
     "terms": "የአገልግሎት ውሎች",
     "contact": "ያግኙን",
     "about": "ስለ እኛ",
+    "columns": {
+      "product": "ምርት",
+      "company": "ድርጅት",
+      "legal": "ሕጋዊ"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "ከ<b>Village Foodie</b> ፈጣሪዎች",
     "badges": {

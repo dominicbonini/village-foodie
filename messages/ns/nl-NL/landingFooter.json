@@ -6,6 +6,11 @@
   "terms": "Voorwaarden",
   "contact": "Contact",
   "about": "Over ons",
+  "columns": {
+    "product": "Product",
+    "company": "Bedrijf",
+    "legal": "Juridisch"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "Van de makers van <b>Village Foodie</b>",
   "badges": {

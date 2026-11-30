@@ -5912,6 +5912,11 @@
     "terms": "ข้อกำหนด",
     "contact": "ติดต่อ",
     "about": "เกี่ยวกับเรา",
+    "columns": {
+      "product": "ผลิตภัณฑ์",
+      "company": "บริษัท",
+      "legal": "ข้อกฎหมาย"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "จากทีมผู้สร้าง <b>Village Foodie</b>",
     "badges": {

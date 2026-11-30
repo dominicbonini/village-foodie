@@ -6,6 +6,11 @@
   "terms": "Mga Tuntunin",
   "contact": "Kontakin kami",
   "about": "Tungkol sa amin",
+  "columns": {
+    "product": "Produkto",
+    "company": "Kompanya",
+    "legal": "Legal"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "Mula sa mga gumawa ng <b>Village Foodie</b>",
   "badges": {

@@ -5912,6 +5912,11 @@
     "terms": "პირობები",
     "contact": "კონტაქტი",
     "about": "ჩვენ შესახებ",
+    "columns": {
+      "product": "პროდუქტი",
+      "company": "კომპანია",
+      "legal": "სამართლებრივი ინფორმაცია"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "<b>Village Foodie</b>-ს შემქმნელებისგან",
     "badges": {

@@ -6,6 +6,11 @@
   "terms": "Masharti",
   "contact": "Mawasiliano",
   "about": "Kuhusu sisi",
+  "columns": {
+    "product": "Bidhaa",
+    "company": "Kampuni",
+    "legal": "Kisheria"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "Kutoka kwa watu walio nyuma ya <b>Village Foodie</b>",
   "badges": {

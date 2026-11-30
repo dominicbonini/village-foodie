@@ -5912,6 +5912,11 @@
     "terms": "Tingimused",
     "contact": "Kontakt",
     "about": "Meist",
+    "columns": {
+      "product": "Toode",
+      "company": "Ettevõte",
+      "legal": "Õiguslik teave"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "<b>Village Foodie</b> loojatelt",
     "badges": {

@@ -6,6 +6,11 @@
   "terms": "Услови",
   "contact": "Контакт",
   "about": "За нас",
+  "columns": {
+    "product": "Производ",
+    "company": "Компанија",
+    "legal": "Правни информации"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "Од луѓето што стојат зад <b>Village Foodie</b>",
   "badges": {

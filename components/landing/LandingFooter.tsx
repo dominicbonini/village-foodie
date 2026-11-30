@@ -63,8 +63,22 @@ export interface FooterComparison { mode: 'live' | 'admin'; href: string; headin
 // the footer never claims an app it was not told about (35.ak-7). Kept SYNCHRONOUS so every renderer can still draw it.
 // faq-4 (2 November 2026): `faqHref` — the country's FAQ page, passed only where it has a question to show (lib/faq/public.ts
 // faqHrefFor); absent → no FAQ link.
+// ── 🔴 footer-1 (30 November 2026, Dominic's approved mockup; docs/footer-1-report.md) — THE DESKTOP FOOTER IN COLUMNS ───────────────
+// From 721px up (the footer's own breakpoint: landing.css's @media(max-width:720px) is the phone footer): the wordmark with the store
+// badges under it on the left; three headed columns — Product (Features, Pricing, FAQ, Compare), Company (About, Contact), Legal
+// (Privacy, Terms); a divider; then "© year HatchGrab" left, the Village Foodie line in the centre, the country picker right as a pill
+// (globe + code) that opens the same box. Tablets (721–899px) put the brand row above the three columns. Same colours as before.
+// 🔴 THE PHONE FOOTER (≤720px) IS UNCHANGED, PIXEL FOR PIXEL — proved at 360 / 390 / 430 / 720 against the commit before
+// (docs/footer-1-report.md §4). The markup keeps today's skeleton (.foot-grid → brand | .foot-right → .foot-links + badges, then
+// .foot-base) and the phone CSS dissolves the new column wrappers (`display: contents`) so the links are the same four-to-a-row grid
+// cells as before, About moved up by `order` as before. One server HTML serves every width, so the column wrappers, the headings
+// (visually hidden on a phone, still read by a screen reader) and the pill's globe are in the phone's HTML too.
+// ⚠️ DESKTOP PLACEMENT IS A CSS GRID ON .foot-wrap (landing.css): .foot-grid, .foot-right and .foot-links are `display: contents`
+// there, so the brand, the three columns, the country menu, the badges and .foot-base are its items. The country menu sits in the DOM
+// as the links' last item (where the phone needs it) and is placed into the bottom line by `grid-area: base` — never moved in the DOM.
 export function LandingFooter({ landingHref = '', featuresHref = '/features', country, locale, comparison, apps, faqHref }: { landingHref?: string; featuresHref?: string; country?: VisitorCountryMenu; locale?: string; comparison?: FooterComparison; apps?: { ios: boolean; android: boolean }; faqHref?: string } = {}) {
   const t = translatorFor(locale, 'landingFooter')
+  // compare-de-1 / compare-ux-1: 'live' → in the server HTML; 'admin' → in an admin's browser only (AdminOnly); absent → nothing.
   const compareLink = comparison
     ? (comparison.mode === 'live'
       ? <a href={comparison.href} className="foot-compare" data-footer-comparison="live">{comparison.heading}</a>
@@ -72,121 +86,50 @@ export function LandingFooter({ landingHref = '', featuresHref = '/features', co
     : null
   return (
   <footer className={HEADER_BG}>
-    <div className="wrap">
+    <div className="wrap foot-wrap">
       <div className="foot-grid">
-        <div>
-          {/* `block` (live at every width — the reset does not touch `display`) puts the wordmark on
-              its own line instead of an inline baseline.
-              `foot-logo` is the CENTRING HOOK, and it is a CSS class rather than a Tailwind utility on
-              purpose: `.hg-landing * { margin: 0 }` in landing.css ties Tailwind's `mx-auto` on
-              specificity and wins on source order, so `mx-auto` here was silently doing NOTHING. The
-              rule lives in landing.css's existing @media(max-width:720px) block — mobile only, same
-              breakpoint that collapses .foot-grid, same margin-inline:auto mechanism as .foot-tag.
-              ⚠️ Desktop is untouched: above 720px no rule matches, so the wordmark keeps margin:0 and
-              stays left in its space-between column. */}
+        <div className="foot-brand">
+          {/* `foot-logo` is the phone's centring hook (landing.css): Tailwind's mx-auto is inert under `.hg-landing * { margin: 0 }`. */}
           <HatchGrabWordmark variant="dark" className="block foot-logo" />
-          {/* world-countries-1 (31 October 2026): the footer slogan "Less time booking. More time cooking." under the wordmark is
-              removed, in every language (Dominic). */}
         </div>
-        {/* 🔴 THE RIGHT COLUMN — LINKS ON TOP, BADGE BENEATH THEM.
-            Moved here 2 September 2026 on request, and only AFTER the middle position was built and
-            measured: at 1280px the badge sat with 278.3px of empty footer on BOTH sides — more than
-            twice its own width — and read as floating rather than placed. Dominic, on seeing it:
-            "no that doesnt look right. move it. below the links on the right."
-            🟢 A COLUMN WRAPPER IS THE WHOLE MECHANISM. .foot-grid stays the same `space-between` row
-            with TWO children; this div is the second, stacking .foot-links and .foot-apps with
-            `align-items: flex-end` so the badge hangs under the links' right edge rather than drifting.
-            The brand block on the left is untouched and keeps its position.
-            ⚠️ MOBILE: @media(max-width:720px) turns .foot-grid into a centred column and switches this
-            wrapper to `align-items: center`, so the stack reads brand -> links -> badge, all centred. */}
-        {/* compare-ux-1: the old comparison column's SLOT, kept empty — removing it would shift React's generated ids (the country
-            menu's) on every page; a page without a live comparison stays byte-identical. The link is in .foot-links below. */}
+        {/* 🔴 EMPTY SLOTS THAT KEEP REACT'S GENERATED IDS (the country menu's useId: aria-controls, the box's and the region tabs' ids)
+            EXACTLY AS BEFORE on every page. A useId follows the element tree's shape — each parent's child count and the child's index —
+            so this {null} (compare-ux-1's old column slot) stays, and the three nulls below keep the country menu the SEVENTH child of
+            .foot-links, as it was when the row held seven items. They render nothing. Removing them renumbers every page's ids. */}
         {null}
         <div className="foot-right">
           <div className="foot-links">
-            {/* 🔴 FEATURES IS IN THE FOOTER AT EVERY WIDTH, which is what makes the header's 820px
-                floor acceptable: below that the link still exists, here. ⚠️ `.foot-links` is a wrapping
-                flex row, so a fifth item costs nothing — unlike the nav, which must not wrap. */}
-            <a href={featuresHref}>{t('features')}</a>
-            {/* faq-4: the FAQ page, beside Features and Pricing — only where this country's /faq has content. 🔴 ONE SLOT WITH PRICING: a
-                separate `{faqHref && …}` slot would move the country menu after it one position and change React's generated ids on EVERY
-                page (found by scripts/faq-4.cjs's HEAD comparison, as faq-3 found for the landing). */}
-            {/* compare-ux-1 (8 November 2026): "Compare" — the country's comparison page — is a link in this row after FAQ (it was a
-                separate "Compare / Ordering system comparison" column). 'live' → in the server HTML; 'admin' → in an admin's browser only
-                (AdminOnly); absent → nothing. 🔴 IN THE SAME SLOT as Pricing and FAQ, for the reason faq-4 gives: a slot of its own would
-                shift React's generated ids on every page, and a page without a live comparison must stay byte-identical. */}
-            {faqHref
-              ? (compareLink
-                ? <><a href={`${landingHref}#pricing`}>{t('pricing')}</a><a href={faqHref}>{t('faq')}</a>{compareLink}</>
-                : <><a href={`${landingHref}#pricing`}>{t('pricing')}</a><a href={faqHref}>{t('faq')}</a></>)
-              : (compareLink ? <><a href={`${landingHref}#pricing`}>{t('pricing')}</a>{compareLink}</> : <a href={`${landingHref}#pricing`}>{t('pricing')}</a>)}
-            {/* legal-languages-1 (1 November 2026): the documents in the page's language — /fr/privacy on a French page; the
-                English /privacy and /terms on an English one, exactly as before (lib/legal.ts legalPath). */}
-            <a href={legalPath('privacy', { country: country?.current.code, locale })}>{t('privacy')}</a>
-            <a href={legalPath('terms', { country: country?.current.code, locale })}>{t('terms')}</a>
-            {/* 🔴 WAS `href="#"` — a control that went nowhere, then /support, which was deleted on
-                20 August 2026. Now /contact, which serves HatchGrab chrome on this host and is the
-                Support URL given to App Store review.
-                ⚠️ `?topic=General%20Enquiry` IS THE TOPIC /support HARDCODED into its embed URL, and
-                it is the same parameter Village Foodie's own footer Contact link sends
-                (components/Footer.tsx). Carried across so this link opens the form where it always
-                did rather than on an empty topic. */}
-            {/* about-page (22 October 2026): the founder's page — HatchGrab only, like every page this footer is on. */}
-            <a href={ABOUT_PATH}>{t('about')}</a>
-            <a href={contactHref('general')}>{t('contact')}</a>
-            {/* country-picker-1 (23 October 2026): the country trigger — flag, code, chevron — INLINE as the row's last item, in
-                the links' muted colour; it opens the "Choose your country" box. It had its own row under the badges. */}
+            {/* PRODUCT — Features at every width (the header shows it only from 820px); FAQ only where the country's /faq has a question
+                (faq-4); Compare only where the country's comparison page is live, or for an admin (compare-ux-1). */}
+            <div className="foot-group">
+              <h2 className="foot-h">{t('columns.product')}</h2>
+              <a href={featuresHref}>{t('features')}</a>
+              <a href={`${landingHref}#pricing`}>{t('pricing')}</a>
+              {faqHref && <a href={faqHref}>{t('faq')}</a>}
+              {compareLink}
+            </div>
+            {/* COMPANY — the founder's page (about-page) and /contact, whose `?topic=` opens the form on General Enquiry. */}
+            <div className="foot-group">
+              <h2 className="foot-h">{t('columns.company')}</h2>
+              <a href={ABOUT_PATH}>{t('about')}</a>
+              <a href={contactHref('general')}>{t('contact')}</a>
+            </div>
+            {/* LEGAL — the documents in the page's language (legal-languages-1, lib/legal.ts legalPath). */}
+            <div className="foot-group">
+              <h2 className="foot-h">{t('columns.legal')}</h2>
+              <a href={legalPath('privacy', { country: country?.current.code, locale })}>{t('privacy')}</a>
+              <a href={legalPath('terms', { country: country?.current.code, locale })}>{t('terms')}</a>
+            </div>
+            {null}{null}{null}
+            {/* country-picker-1: the trigger — on a phone the row's last cell (flag, code, chevron); from 721px the bottom line's pill. */}
             {country && <CountryMenu menu={country} />}
           </div>
-            {/* ── 🔴 APP STORE BADGE ─────────────────────────────────────────────────────
-                IN THE BRAND COLUMN, UNDER THE TAGLINE — not in .foot-base and not in .foot-links.
-                Reasons, in order: (a) .foot-links is a TEXT row on a 1.4rem gap; a 40px image in it would
-                break that rhythm and could not be given Apple's required clear space; (b) .foot-base is the
-                legal strip (© line, Village Foodie credit) and a download control is not legal text;
-                (c) wordmark → tagline → badges is the conventional footer brand block, and it inherits the
-                existing mobile centring FOR FREE — @media(max-width:720px) already turns .foot-grid into a
-                centred column, so no new mobile rule is needed to centre this.
-                ⚠️ A PLAIN <img>, NOT next/image, DELIBERATELY. next/image will not optimise an SVG without
-                `dangerouslyAllowSVG`, and Apple forbids modifying the artwork — so the file is served
-                exactly as supplied and nothing in the pipeline touches it. */}
-            {/* ── 🔴 BOTH BADGES, FROM THE ONE COMPONENT — components/StoreBadges.tsx. ─────────────
-                This block used to be two hand-written <a><img> pairs. It is shared now because
-                Manage → Settings offers the same download, and the ORDER and the COLOUR are VENDOR
-                RULES rather than styling: Apple requires its badge first in the lineup and requires
-                the black variant the moment another platform's badge appears. A second copy of that
-                markup is a second place those rules can silently be got wrong.
-                🟢 THE LANDING'S OWN CSS STILL OWNS THE LAYOUT. `.foot-apps` (landing.css:542) sets the
-                flex row and the 1.25rem gap that satisfies Apple's clear-space rule for a pair, and
-                `:569` centres it below 760px — so on a phone the two sit side by side if they fit and
-                stack centred if they do not. `.foot-badge img` sets height:40px, width:auto.
-                ⚠️ The classes REPLACE the component's Tailwind defaults rather than adding to them, so
-                exactly one rule owns the gap. */}
-            {/* store-badges-1: each badge only where its app is in this country's store; neither → nothing (no .foot-apps, no gap). */}
-            <StoreBadges className="foot-apps" linkClassName="foot-badge" countryCode={country?.current.code} locale={locale} apps={apps ?? { ios: false, android: false }} />
+          {/* 🔴 THE STORE BADGES — components/StoreBadges.tsx, the vendors' own artwork untouched (35.aq-11): Apple's first, each only where
+              its app is in this country's store (store-badges-1), neither → nothing. Under the links on a phone; under the wordmark from
+              721px (grid-area: apps). `.foot-apps`' 1.25rem gap and the 1.25rem above it keep Apple's clear space (a quarter of 40px). */}
+          <StoreBadges className="foot-apps" linkClassName="foot-badge" countryCode={country?.current.code} locale={locale} apps={apps ?? { ios: false, android: false }} />
         </div>
       </div>
-      {/* 🔴 REVERSED ON 2 SEPTEMBER 2026, ON REQUEST — THE ORIGINAL REASONING IS KEPT BELOW ON PURPOSE.
-          Dominic: "the badge goes in the LANDING PAGE FOOTER... That block is about a feature; the footer
-          is where people look for a download. I am aware this reverses my own 18 August instruction
-          against app badges in the footer."
-          🟢 WHAT CHANGED IS THE PRECONDITION, NOT THE JUDGEMENT. The 18 August rule's stated reason was
-          "a badge [must] link to a LIVE listing and there is none yet". The iOS app is now live, so that
-          reason is spent and the badge above is legitimate.
-          🟢 UPDATED 5 September 2026 — THIS PARAGRAPH SAID "there is no Play badge yet: Android is in
-          review… and the page's copy must keep saying 'coming soon'". **Android is now published**, so
-          both halves are spent: the copy is present tense everywhere, and the Play slot above exists.
-          🟢 AND THE URL LANDED THE SAME DAY — `lib/app-badges.ts` carries the real listing, supplied by
-          Dominic, so BOTH badges now render. ⚠️ THE RULE ITSELF STILL BINDS AND IS WHY EACH BADGE IS
-          STILL GUARDED INDIVIDUALLY: a badge must link to a LIVE listing, so if either URL is ever
-          cleared that badge disappears rather than pointing at nothing.
-          ── THE ORIGINAL NOTE, LEFT INTACT AS THE RECORD ───────────────────────────────────────
-          THE APP LINE WAS REMOVED HERE — 18 August 2026, ON REQUEST. The footer no longer mentions
-          the iPhone/iPad apps at all. The rule it used to satisfy still binds anything that brings it
-          back: TEXT ONLY, NO APP STORE OR GOOGLE PLAY BADGE, NO LOGO, NO LINK — Apple's marketing
-          guidelines require a badge to link to a LIVE listing and there is none yet — and "COMING
-          SOON", NEVER "AVAILABLE".
-          ⚠️ NOTHING ELSE IN THE FOOTER MOVED. `.foot-base` is a `space-between` flex row with no
-          nth-child rule (landing.css:329), so the two remaining spans simply sit at the two ends. */}
       <div className="foot-base">
         <span>{t('copyright', { year: copyrightYear() })}</span>
         <span className="vf">{t.rich('credit', { b: c => <b>{c}</b> })}</span>

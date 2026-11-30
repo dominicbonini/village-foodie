@@ -6,6 +6,11 @@
   "terms": "Koşullar",
   "contact": "İletişim",
   "about": "Hakkımızda",
+  "columns": {
+    "product": "Ürün",
+    "company": "Şirket",
+    "legal": "Yasal"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b> ekibinden",
   "badges": {

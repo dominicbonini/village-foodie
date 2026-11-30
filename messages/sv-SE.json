@@ -5912,6 +5912,11 @@
     "terms": "Villkor",
     "contact": "Kontakt",
     "about": "Om oss",
+    "columns": {
+      "product": "Produkt",
+      "company": "Företag",
+      "legal": "Juridiskt"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "Från teamet bakom <b>Village Foodie</b>",
     "badges": {

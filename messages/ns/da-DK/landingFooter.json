@@ -6,6 +6,11 @@
   "terms": "Vilkår",
   "contact": "Kontakt",
   "about": "Om os",
+  "columns": {
+    "product": "Produkt",
+    "company": "Virksomhed",
+    "legal": "Juridisk"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "Fra folkene bag <b>Village Foodie</b>",
   "badges": {

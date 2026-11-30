@@ -6,6 +6,11 @@
   "terms": "Ketentuan",
   "contact": "Kontak",
   "about": "Tentang",
+  "columns": {
+    "product": "Produk",
+    "company": "Perusahaan",
+    "legal": "Legal"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "Dari tim di balik <b>Village Foodie</b>",
   "badges": {

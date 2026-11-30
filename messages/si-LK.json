@@ -5912,6 +5912,11 @@
     "terms": "නියමයන්",
     "contact": "සම්බන්ධ වන්න",
     "about": "අප ගැන",
+    "columns": {
+      "product": "නිෂ්පාදනය",
+      "company": "සමාගම",
+      "legal": "නීතිමය"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "<b>Village Foodie</b> පිටුපස සිටින අයගෙන්",
     "badges": {

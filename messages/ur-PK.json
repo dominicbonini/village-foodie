@@ -5800,6 +5800,11 @@
     "terms": "شرائط",
     "contact": "رابطہ",
     "about": "ہمارے بارے میں",
+    "columns": {
+      "product": "پروڈکٹ",
+      "company": "کمپنی",
+      "legal": "قانونی"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "<b>Village Foodie</b> بنانے والوں کی طرف سے",
     "badges": {

@@ -5912,6 +5912,11 @@
     "terms": "Feltételek",
     "contact": "Kapcsolat",
     "about": "Rólunk",
+    "columns": {
+      "product": "Termék",
+      "company": "Cég",
+      "legal": "Jogi információk"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "A <b>Village Foodie</b> készítőitől",
     "badges": {

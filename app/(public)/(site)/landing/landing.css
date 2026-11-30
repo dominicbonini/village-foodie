@@ -1108,14 +1108,69 @@ html:has(.hg-landing) { scroll-behavior: smooth; }
   .hg-landing .foot-grid { gap: .9rem; }
   .hg-landing .foot-right { gap: 1rem; align-self: stretch; }
   .hg-landing .foot-links { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 8px; justify-items: stretch; text-align: center; }
-  .hg-landing .foot-links > a, .hg-landing .foot-links > .cc { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
-  .hg-landing .foot-links > :nth-last-child(5), .hg-landing .foot-links > :nth-last-child(4),
-  .hg-landing .foot-links > :nth-last-child(2), .hg-landing .foot-links > :nth-last-child(1) { order: 1; }
-  /* compare-ux-1 (8 November 2026): where the comparison page is live, "Compare" sits after FAQ. The last five items are unchanged, so
-     the order rule above still holds: eight items (Compare without FAQ) are still four and four; NINE (FAQ and Compare) put the country
-     menu — the ninth, painted last — on a third row of its own, spanning it and centred. */
-  .hg-landing .foot-links > .cc:nth-child(9) { grid-column: 1 / -1; }
+  /* 🔴 footer-1 (30 November 2026): the desktop's column wrappers DISSOLVE here (`display: contents`), so every link is again a cell of
+     this four-column grid, exactly as before; the column headings are visually hidden (a screen reader still reads them). The DOM order is
+     now Features · Pricing · [FAQ] · [Compare] · About · Contact · Privacy · Terms · country, and `order` paints it as before:
+     "Features · Pricing · FAQ · About / Privacy · Terms · Contact · GB ⌄" (Privacy and Terms 1, Contact 2, the country menu 3).
+     Picked by position (the Legal column's links; the Company column's last), so the links' own markup is unchanged.
+     ⚠️ `order` moves the painting only: Tab meets About and Contact before Privacy and Terms. */
+  .hg-landing .foot-group { display: contents; }
+  .hg-landing .foot-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hg-landing .foot-group > a, .hg-landing .foot-links > .cc { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+  .hg-landing .foot-group:nth-child(3) > a { order: 1; }
+  .hg-landing .foot-group:nth-child(2) > a:last-child { order: 2; }
+  .hg-landing .foot-links > .cc { order: 3; }
+  /* compare-ux-1 (8 November 2026): where the comparison page is live, "Compare" sits after FAQ: eight items (Compare without FAQ) are
+     still four and four; NINE (FAQ and Compare) put the country menu on a third row of its own, spanning it and centred.
+     footer-1: counted by what is there — FAQ and Compare both present = a fourth link in the Product column — no longer by
+     `:nth-child(9)`, as the links are not siblings of the menu any more. */
+  .hg-landing .foot-links:has(> .foot-group:first-child > a:nth-of-type(4)) > .cc { grid-column: 1 / -1; }
   .hg-landing .foot-base { margin-top: 1.4rem; padding-top: .9rem; }
+}
+/* ── footer-1 (30 November 2026, Dominic's approved mockup; docs/footer-1-report.md) — THE DESKTOP FOOTER, FROM 721px UP ───────────────
+   `not all and (max-width:720px)` is the exact complement of the phone block above (no gap at a fractional width), so a width gets
+   one footer or the other, never both and never neither. Colours are today's: the bar (HEADER_BG), #fff, #C3CAD8, #7C8698 and the
+   divider's rgba(255,255,255,.12); the pill's outline is the flags' rgba(255,255,255,.18).
+   THE GRID IS ON .foot-wrap. .foot-grid, .foot-right and .foot-links are `display: contents` here, so their children are its items:
+     laptop (≥900px)   "brand c1 c2 c3" / "apps c1 c2 c3" / "base base base base" — the wordmark with the badges under it, three columns;
+     tablet (721–899)  "brand brand brand" / "apps apps apps" / "c1 c2 c3" / "base base base" — the brand row above the three columns.
+   Every column is minmax(0, …) and every label may wrap (break-word), so a long translation wraps and never overflows.
+   🔴 THE COUNTRY MENU stays in the DOM as the links' last item (the phone needs it there) and is laid into the bottom line by
+   `grid-area: base`, at its end: its margin-top is .foot-base's margin + padding + divider, and .foot-base's content box is the pill's
+   height (2rem), so the pill and the two lines of text share a centre. `position: relative` paints it (and takes clicks) above
+   .foot-base, which covers the same area and comes later in the DOM — without it the pill could not be clicked. 🔴 NO z-index: one
+   would make a stacking context and trap the box (fixed, z-index 200) under the sticky header (z-index 50). .foot-base's third
+   column is never narrower than the pill (5.5rem).
+   RTL (ar, he, ur): grid areas, `start` / `end` and flex all follow `dir`, so the whole footer mirrors with no rule of its own.
+   ⚠️ APPLE'S CLEAR SPACE (a quarter of the 40px badge = 10px): 1.25rem (20px) between the wordmark and the badges and between two
+   badges (.foot-apps' gap); the columns are 2rem away. */
+.hg-landing .cc-globe { display: none; }
+@media not all and (max-width:720px){
+  .hg-landing .foot-wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr auto;
+    grid-template-areas: "brand c1 c2 c3" "apps c1 c2 c3" "base base base base"; column-gap: 2rem; }
+  .hg-landing .foot-grid, .hg-landing .foot-right, .hg-landing .foot-links { display: contents; }
+  .hg-landing .foot-brand { grid-area: brand; }
+  .hg-landing .foot-group:nth-child(1) { grid-area: c1; }
+  .hg-landing .foot-group:nth-child(2) { grid-area: c2; }
+  .hg-landing .foot-group:nth-child(3) { grid-area: c3; }
+  .hg-landing .foot-group { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; min-width: 0; }
+  .hg-landing .foot-h { font-family: var(--body); font-size: .9rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: #fff; margin-bottom: .2rem; max-width: 100%; overflow-wrap: break-word; hyphens: auto; }
+  .hg-landing .foot-group > a { line-height: 1.35; max-width: 100%; overflow-wrap: break-word; hyphens: auto; }
+  .hg-landing .foot-apps { grid-area: apps; align-self: start; margin-top: 1.25rem; }
+  .hg-landing .foot-base { grid-area: base; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(5.5rem, 1fr); align-items: center; column-gap: 1.5rem;
+    min-height: calc(1.4rem + 1px + 2rem); }
+  .hg-landing .foot-base > :first-child { justify-self: start; }
+  .hg-landing .foot-base .vf { justify-self: center; text-align: center; }
+  .hg-landing .foot-links > .cc { grid-area: base; justify-self: end; align-self: start; margin-top: calc(2.4rem + 1.4rem + 1px); position: relative; }
+  /* `footer` in the selector: the country picker's own `.hg-landing .cc-btn` (padding 0, border 0) comes later in this file. */
+  .hg-landing footer .cc-btn { height: 2rem; padding: 0 .8rem; gap: .4rem; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; }
+  .hg-landing .cc-globe { display: block; flex-shrink: 0; }
+  .hg-landing .cc-btn .cc-flag, .hg-landing .cc-btn .cc-chev { display: none; }
+}
+@media (min-width:720.01px) and (max-width:899.99px){
+  .hg-landing .foot-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none;
+    grid-template-areas: "brand brand brand" "apps apps apps" "c1 c2 c3" "base base base"; }
+  .hg-landing .foot-group { margin-top: 2rem; }
 }
 
 /* ---------- MOBILE (≤720px) section-header alignment pass ---------- */

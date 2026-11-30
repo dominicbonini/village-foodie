@@ -5912,6 +5912,11 @@
     "terms": "Şərtlər",
     "contact": "Əlaqə",
     "about": "Haqqımızda",
+    "columns": {
+      "product": "Məhsul",
+      "company": "Şirkət",
+      "legal": "Hüquqi məlumat"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "<b>Village Foodie</b> komandasından",
     "badges": {

@@ -6,6 +6,11 @@
   "terms": "Sąlygos",
   "contact": "Kontaktai",
   "about": "Apie mus",
+  "columns": {
+    "product": "Produktas",
+    "company": "Įmonė",
+    "legal": "Teisinė informacija"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "Iš <b>Village Foodie</b> kūrėjų",
   "badges": {

@@ -6,6 +6,11 @@
   "terms": "Умови",
   "contact": "Контакти",
   "about": "Про нас",
+  "columns": {
+    "product": "Продукт",
+    "company": "Компанія",
+    "legal": "Правова інформація"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "Від команди <b>Village Foodie</b>",
   "badges": {

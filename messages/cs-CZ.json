@@ -5912,6 +5912,11 @@
     "terms": "Podmínky",
     "contact": "Kontakt",
     "about": "O nás",
+    "columns": {
+      "product": "Produkt",
+      "company": "Společnost",
+      "legal": "Právní informace"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "Od tvůrců <b>Village Foodie</b>",
     "badges": {

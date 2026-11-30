@@ -6,6 +6,11 @@
   "terms": "លក្ខខណ្ឌ",
   "contact": "ទំនាក់ទំនង",
   "about": "អំពីយើង",
+  "columns": {
+    "product": "ផលិតផល",
+    "company": "ក្រុមហ៊ុន",
+    "legal": "ផ្លូវច្បាប់"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "ពីក្រុមការងារដែលបង្កើត <b>Village Foodie</b>",
   "badges": {

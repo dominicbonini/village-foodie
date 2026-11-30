@@ -5912,6 +5912,11 @@
     "terms": "सर्तहरू",
     "contact": "सम्पर्क",
     "about": "हाम्रोबारे",
+    "columns": {
+      "product": "प्रोडक्ट",
+      "company": "कम्पनी",
+      "legal": "कानुनी"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "<b>Village Foodie</b> बनाउने टोलीबाट",
     "badges": {

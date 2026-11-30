@@ -5912,6 +5912,11 @@
     "terms": "Termeni",
     "contact": "Contact",
     "about": "Despre noi",
+    "columns": {
+      "product": "Produs",
+      "company": "Companie",
+      "legal": "Informații legale"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "De la creatorii <b>Village Foodie</b>",
     "badges": {

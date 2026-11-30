@@ -6,6 +6,11 @@
   "terms": "Kushtet",
   "contact": "Kontakti",
   "about": "Rreth nesh",
+  "columns": {
+    "product": "Produkti",
+    "company": "Kompania",
+    "legal": "Ligjore"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "Nga ekipi që qëndron pas <b>Village Foodie</b>",
   "badges": {

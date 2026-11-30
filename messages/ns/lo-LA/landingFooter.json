@@ -6,6 +6,11 @@
   "terms": "ເງື່ອນໄຂການໃຊ້ງານ",
   "contact": "ຕິດຕໍ່",
   "about": "ກ່ຽວກັບພວກເຮົາ",
+  "columns": {
+    "product": "ຜະລິດຕະພັນ",
+    "company": "ບໍລິສັດ",
+    "legal": "ກົດໝາຍ"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "ຈາກທີມງານຜູ້ສ້າງ <b>Village Foodie</b>",
   "badges": {

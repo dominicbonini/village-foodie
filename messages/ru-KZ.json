@@ -5912,6 +5912,11 @@
     "terms": "Условия",
     "contact": "Контакты",
     "about": "О нас",
+    "columns": {
+      "product": "Продукт",
+      "company": "Компания",
+      "legal": "Правовая информация"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "От создателей <b>Village Foodie</b>",
     "badges": {

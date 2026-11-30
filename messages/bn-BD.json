@@ -5912,6 +5912,11 @@
     "terms": "শর্তাবলি",
     "contact": "যোগাযোগ",
     "about": "আমাদের সম্পর্কে",
+    "columns": {
+      "product": "প্রোডাক্ট",
+      "company": "কোম্পানি",
+      "legal": "আইনি"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "<b>Village Foodie</b>-এর নির্মাতাদের কাছ থেকে",
     "badges": {

@@ -6,6 +6,11 @@
   "terms": "Skilmálar",
   "contact": "Hafa samband",
   "about": "Um okkur",
+  "columns": {
+    "product": "Varan",
+    "company": "Fyrirtækið",
+    "legal": "Lagalegt"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "Frá fólkinu á bak við <b>Village Foodie</b>",
   "badges": {

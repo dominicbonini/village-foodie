@@ -43,6 +43,11 @@ function keepCountry(code: string) {
 const Chevron = () => (
   <svg className="cc-chev" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
 )
+// footer-1 (30 November 2026): the desktop footer's pill is a globe + the code. The globe is always in the button; landing.css shows it
+// from 721px only, where it hides the flag and the chevron — a phone keeps flag + code + chevron exactly as before.
+const Globe = () => (
+  <svg className="cc-globe" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.3"><circle cx="8" cy="8" r="6.4" /><path d="M1.6 8h12.8M8 1.6c1.8 1.9 2.7 4 2.7 6.4S9.8 12.5 8 14.4M8 1.6C6.2 3.5 5.3 5.6 5.3 8s.9 4.5 2.7 6.4" /></g></svg>
+)
 const Tick = () => (
   <svg className="cc-tick" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 )
@@ -119,6 +124,7 @@ export function CountryMenu({ menu }: { menu: VisitorCountryMenu }) {
     <span className="cc cc-foot">
       <button ref={button} type="button" className="cc-btn" aria-haspopup="dialog" aria-expanded={open} aria-controls={dialogId}
         aria-label={t('country.button', { name: current.ownName })} onClick={() => { setRegion(home); setOpen(true) }}>
+        <Globe />
         <Flag src={current.flag} />
         <span className="cc-code">{current.code}</span>
         <Chevron />

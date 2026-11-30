@@ -5912,6 +5912,11 @@
     "terms": "Noteikumi",
     "contact": "Kontakti",
     "about": "Par mums",
+    "columns": {
+      "product": "Produkts",
+      "company": "Uzņēmums",
+      "legal": "Juridiskā informācija"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "No <b>Village Foodie</b> veidotājiem",
     "badges": {

@@ -5912,6 +5912,11 @@
     "terms": "Όροι",
     "contact": "Επικοινωνία",
     "about": "Σχετικά με εμάς",
+    "columns": {
+      "product": "Προϊόν",
+      "company": "Εταιρεία",
+      "legal": "Νομικά"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "Από τους δημιουργούς του <b>Village Foodie</b>",
     "badges": {

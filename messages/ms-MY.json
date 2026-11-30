@@ -5912,6 +5912,11 @@
     "terms": "Terma",
     "contact": "Hubungi kami",
     "about": "Tentang kami",
+    "columns": {
+      "product": "Produk",
+      "company": "Syarikat",
+      "legal": "Perundangan"
+    },
     "copyright": "© {year} HatchGrab",
     "credit": "Daripada pasukan di sebalik <b>Village Foodie</b>",
     "badges": {

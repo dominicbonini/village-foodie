@@ -6,6 +6,11 @@
   "terms": "Điều khoản",
   "contact": "Liên hệ",
   "about": "Giới thiệu",
+  "columns": {
+    "product": "Sản phẩm",
+    "company": "Công ty",
+    "legal": "Pháp lý"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "Từ đội ngũ đứng sau <b>Village Foodie</b>",
   "badges": {

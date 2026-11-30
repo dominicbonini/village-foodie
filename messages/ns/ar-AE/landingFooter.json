@@ -6,6 +6,11 @@
   "terms": "الشروط",
   "contact": "تواصل معنا",
   "about": "من نحن",
+  "columns": {
+    "product": "المنتج",
+    "company": "الشركة",
+    "legal": "قانوني"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "من فريق <b>Village Foodie</b>",
   "badges": {

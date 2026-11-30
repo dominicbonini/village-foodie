@@ -6,6 +6,11 @@
   "terms": "Termos",
   "contact": "Contato",
   "about": "Sobre",
+  "columns": {
+    "product": "Produto",
+    "company": "Empresa",
+    "legal": "Legal"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "Dos criadores do <b>Village Foodie</b>",
   "badges": {

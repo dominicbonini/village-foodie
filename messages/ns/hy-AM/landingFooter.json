@@ -6,6 +6,11 @@
   "terms": "Պայմաններ",
   "contact": "Կապ",
   "about": "Մեր մասին",
+  "columns": {
+    "product": "Արտադրանք",
+    "company": "Ընկերություն",
+    "legal": "Իրավական տեղեկատվություն"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b>-ի ստեղծողներից",
   "badges": {

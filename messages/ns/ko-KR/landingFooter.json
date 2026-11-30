@@ -6,6 +6,11 @@
   "terms": "이용약관",
   "contact": "문의",
   "about": "회사 소개",
+  "columns": {
+    "product": "제품",
+    "company": "회사",
+    "legal": "법적 고지"
+  },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b> 팀이 만들었습니다",
   "badges": {
