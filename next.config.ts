@@ -50,9 +50,6 @@ const nextConfig: NextConfig = {
    * renders app/global-not-found.tsx (today's 404 page exactly) instead of Next's bare default (docs/cwv-2-report.md §4). */
   experimental: {
     globalNotFound: true,
-    /* cwv-2: `next/root-params` — the country pages' 404 (app/(public)/[country]/not-found.tsx) reads its address's country without
-     * reading the request, so the pages stay built ahead. Read nowhere else. */
-    rootParams: true,
   },
   images: {
     remotePatterns: [
@@ -63,6 +60,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  /* next-upgrade-1 (1 December 2026, Dominic): `next dev` (16.3+) writes an AGENTS.md instruction block when it detects an AI coding agent —
+   * off: no extra instruction file in the repository. */
+  agentRules: false,
 };
 
 export default withNextIntl(nextConfig);

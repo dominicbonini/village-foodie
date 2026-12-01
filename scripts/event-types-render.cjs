@@ -76,7 +76,23 @@ function appCss() {
   // (app/(public)/public.css — globals.css without leaflet), which no app screen loads. It is left out — the one base sheet without
   // leaflet's rules — so this is the app's CSS exactly as before (its own chunk is byte-identical: the same content hash).
   const isPublicBase = src => /font-size:16px!important/.test(src) && !/\.leaflet-/.test(src)
-  const css = files.map(f => fs.readFileSync(f, 'utf8')).filter(src => !isPublicBase(src)).join('\n')
+  // ⚠️ RE-PINNED (next-upgrade-1, 1 December 2026, docs/next-upgrade-1-report.md): THE MANAGE PAGE'S OWN STYLESHEETS, IN ITS OWN ORDER, when
+  // the build records them. Joining EVERY .css under .next/static (in file-name order, i.e. by content hash) also mixed in the public pages'
+  // sheets, which no app page loads, in an order that changes with every build — why this check flipped between builds (manual, Open
+  // item 69), and failed 6 measurements on Next 16.4.6's differently split CSS. The build's client reference manifest lists exactly what
+  // the browser loads for app/(app)/manage/[token]/page (the app layout's four sheets, then the page's); with those, every measurement
+  // passes. A build without that manifest falls back to the old way below.
+  const manageCss = () => {
+    try {
+      const man = path.join(REPO, '.next/server/app/(app)/manage/[token]/page_client-reference-manifest.js')
+      if (!fs.existsSync(man)) return null
+      const g = {}; new Function('globalThis', 'self', fs.readFileSync(man, 'utf8'))(g, g)
+      const entry = Object.values(g.__RSC_MANIFEST || {})[0]?.entryCSSFiles?.['[project]/app/(app)/manage/[token]/page']
+      if (!Array.isArray(entry) || !entry.length) return null
+      return entry.map(x => fs.readFileSync(path.join(REPO, '.next', x.path), 'utf8')).join('\n')
+    } catch { return null }
+  }
+  const css = manageCss() ?? files.map(f => fs.readFileSync(f, 'utf8')).filter(src => !isPublicBase(src)).join('\n')
   /* 🔴 THE STALENESS CHECK. Tailwind emits only the classes it finds in the source, so a build from
    * before this component existed has no rule for its grid — and the fixture would then lay out as a
    * single column at EVERY width and report the phone case passing for the wrong reason. */

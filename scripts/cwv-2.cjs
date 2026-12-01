@@ -115,8 +115,13 @@ t('an address no route matches renders today\'s 404: the app\'s document (lang, 
 t('🔴 …WITHOUT Geist, the app\'s layout or the script fonts: Next adds this file\'s fonts to every route\'s preloads, so Geist here meant Geist on every public page',
   !/\(app\)\/layout|Geist|script-fonts/.test(gnf.replace(/^\/\/.*$/gm, '')))
 const NC = read('next.config.ts')
-t('next.config: experimental globalNotFound and rootParams on; inlineCss NOT on (it cannot be limited to public pages)',
-  /experimental: \{\s*globalNotFound: true,[\s\S]*?rootParams: true,\s*\}/.test(NC) && !/inlineCss/.test(NC.replace(/\/\*[\s\S]*?\*\//g, '')))
+// ⚠️ RE-PINNED (next-upgrade-1, 1 December 2026, docs/next-upgrade-1-report.md): from Next 16.3 `next/root-params` is on by default and
+// `experimental.rootParams` is gone from the config type (16.4.6 says "no longer needed"), so the key was removed (Dominic, 1 Dec). Root params
+// are ON either way: the key is set, or the installed Next is 16.3 or later and the key is absent. globalNotFound and inlineCss as before.
+const NEXT_V = JSON.parse(read('node_modules/next/package.json')).version.split('.').map(Number)
+const ROOT_PARAMS_DEFAULT = NEXT_V[0] > 16 || (NEXT_V[0] === 16 && NEXT_V[1] >= 3)
+t('next.config: experimental globalNotFound on, root params on (set, or by default from Next 16.3); inlineCss NOT on (it cannot be limited to public pages)',
+  /experimental: \{\s*globalNotFound: true,[\s\S]*?\}/.test(NC) && (/rootParams: true/.test(NC) || (ROOT_PARAMS_DEFAULT && !/rootParams/.test(NC.replace(/\/\*[\s\S]*?\*\//g, '')))) && !/inlineCss/.test(NC.replace(/\/\*[\s\S]*?\*\//g, '')))
 
 // ══ 2 ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 head('2 · the public layouts carry only what a public page needs (manual 35.ap-1)')
