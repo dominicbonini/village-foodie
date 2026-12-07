@@ -26,6 +26,14 @@ export interface ContactRow {
   id: string; created_at: string; topic: ContactTopic; name: string; email: string; business_name: string | null; message: string
   country: string | null; locale: string | null; page_path: string; ip_hash: string | null
   email_status: 'sent' | 'failed' | null; provider_message_id: string | null; email_attempts: number
+  /** demo-kitchen-4 (20261154): a question asked from the demo ("Questions?", lib/demo-question.ts) — the demo's context. Absent /
+   *  NULL for every contact-form message, whose row and email are exactly as before. */
+  demo?: DemoQuestionContext | null
+}
+/** What Dominic needs to know about the demo a question came from. No email and no token — a demo id and slug are neither. */
+export interface DemoQuestionContext {
+  demo_id: string | null; slug: string; truck_name: string | null; country: string | null; language: string | null
+  menu_items: number | null; created_at: string | null; expired: boolean
 }
 export interface ContactMail { to: string; replyTo: string; subject: string; text: string; html: string }
 export type SendResult = { ok: true; messageId: string | null } | { ok: false; error: string }
@@ -80,8 +88,24 @@ export const supportInbox = () => process.env.NEXT_PUBLIC_SUPPORT_EMAIL || HATCH
 
 export function contactMail(row: ContactRow, to: string = supportInbox()): ContactMail {
   const country = englishName('region', row.country), language = englishName('language', row.locale ? row.locale.split('-')[0] : null)
-  const subject = oneLine(`[HatchGrab contact] ${TOPIC_EN[row.topic]} — ${row.name} (${country}, ${language})`)
+  // demo-kitchen-4: a question from the demo says so first, and carries the demo's context. The subject keeps the
+  // "[HatchGrab contact]" prefix, so the enquiry intake still recognises the Brevo copy in hello@ (lib/enquiries/rules.ts).
+  const d = row.demo ?? null
+  const subject = d
+    ? oneLine(`[HatchGrab contact] Demo question — ${d.truck_name || 'a demo'} (${country}, ${language})`)
+    : oneLine(`[HatchGrab contact] ${TOPIC_EN[row.topic]} — ${row.name} (${country}, ${language})`)
+  const demoLines = d ? [
+    'FROM A DEMO — asked with "Questions?" in the HatchGrab demo.',
+    `Demo truck: ${d.truck_name || '—'}${d.expired ? ' (the demo had already ended)' : ''}`,
+    `Demo country: ${englishName('region', d.country)}${d.country ? ` (${d.country})` : ''}`,
+    `Demo language: ${englishName('language', d.language ? d.language.split('-')[0] : null)}${d.language ? ` (${d.language})` : ''}`,
+    `Menu items: ${d.menu_items ?? '—'}`,
+    `Demo built: ${d.created_at ? ukTime(d.created_at) : '—'}`,
+    `Demo: ${HATCHGRAB_ORIGIN}/try/${d.slug}${d.demo_id ? ` (${d.demo_id})` : ''}`,
+    '',
+  ] : []
   const text = [
+    ...demoLines,
     `Topic: ${TOPIC_EN[row.topic]}`,
     `Name: ${row.name}`,
     `Email: ${row.email}`,
@@ -180,8 +204,8 @@ export async function submitContact(raw: unknown, ip: string | null, deps: Conta
   return { status: 200, body: { ok: true } }
 }
 
-/** Send one saved row and record the outcome on it. */
-async function deliver(row: ContactRow, deps: Pick<ContactDeps, 'send' | 'update'>, log: NonNullable<ContactDeps['log']>): Promise<boolean> {
+/** Send one saved row and record the outcome on it. demo-kitchen-4: exported for lib/demo-question.ts (the same send). */
+export async function deliver(row: ContactRow, deps: Pick<ContactDeps, 'send' | 'update'>, log: NonNullable<ContactDeps['log']>): Promise<boolean> {
   const sent = await deps.send(contactMail(row))
   const attempts = row.email_attempts + 1
   const patch: Partial<ContactRow> = sent.ok

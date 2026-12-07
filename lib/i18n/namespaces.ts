@@ -26,7 +26,9 @@ export const NAMESPACES = {
     // screen is no longer mounted there).
     'dashboard', 'errorPage', 'orderCard', 'addOrder', 'paymentActions', 'kitchenModals', 'buzzer', 'dashboardBanners', 'userMenu',
     'orderLine', 'deals', 'menuBadges', 'printing', 'nativeShell', 'privateEvents', 'copyButton', 'kitchenCapacity', 'offlineProtection',
-    'serviceSettings', 'completionSettings', 'errorsKitchen', 'errorsManage', 'planPrompt', 'auth'],
+    'serviceSettings', 'completionSettings', 'errorsKitchen', 'errorsManage', 'planPrompt', 'auth',
+    // demo-kitchen-4 (7 December 2026): "Questions?" reuses the contact form's email label and field errors.
+    'contactPage'],
   // The status / manage page.
   confirmation: ['orderStatus', 'errorsCustomer'],
   // Language Phase 1b: the kitchen surfaces and every shared piece they render (scripts/messages-split.cjs walks each

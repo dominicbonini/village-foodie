@@ -26,6 +26,7 @@ export interface AdminDemoRow {
   email: string | null; marketingOptIn: boolean | null; country: string | null; truckName: string | null
   itemsFound: number; extraction: string | null
   followupSentAt: string | null   // demo-kitchen-2: demo_sessions.followup_sent_at
+  questions: number               // demo-kitchen-4: questions sent with "Questions?" (demo_events 'question_sent', admins not counted)
   files: { path: string; name: string; size: number | null }[]
   ordered: boolean; finishedWalkthrough: boolean; startedSignup: boolean; signedUp: boolean
 }
@@ -68,9 +69,11 @@ export async function GET(req: NextRequest) {
   const items = new Map<string, number>()
   for (const r of (itemsRes.data ?? []) as { truck_id: string }[]) items.set(r.truck_id, (items.get(r.truck_id) ?? 0) + 1)
   const steps = new Map<string, Set<string>>()
+  const questions = new Map<string, number>()
   for (const r of (eventsRes.data ?? []) as { demo_id: string; event: string }[]) {
     if (!steps.has(r.demo_id)) steps.set(r.demo_id, new Set())
     steps.get(r.demo_id)!.add(r.event)
+    if (r.event === 'question_sent') questions.set(r.demo_id, (questions.get(r.demo_id) ?? 0) + 1)
   }
   const files = await Promise.all(ids.map(id => listDemoMenuFiles(supabase, id)))
 
@@ -90,6 +93,7 @@ export async function GET(req: NextRequest) {
       itemsFound: items.get(id) ?? 0,
       extraction: (s.extraction_source as string | null) ?? null,
       followupSentAt: (s.followup_sent_at as string | null | undefined) ?? null,
+      questions: questions.get(id) ?? 0,
       files: files[i].map(f => ({ path: f.path, name: f.name, size: f.size })),
       ordered: has('order_placed'), finishedWalkthrough: has('ready_pressed'), startedSignup: has('signup_started'),
       signedUp: has('signup_done') || !!s.claimed_by_operator_id,

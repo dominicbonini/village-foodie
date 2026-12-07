@@ -7,7 +7,6 @@ import { isValidEmail } from '@/lib/contact-validation'
 import { isPlausiblePhone, phonePlaceholder, type PhoneCopy } from '@/lib/phone'
 import { phoneErrorMessage } from '@/lib/phone-message'
 import { isDemoIdentifier, displayTruckName } from '@/lib/demo'
-import { DemoModeBanner } from '@/components/DemoModeBanner'
 import { DemoGetStarted } from '@/components/DemoGetStarted'
 import { addDemoWalkOrder } from '@/lib/demo-board-build'
 import '@/lib/i18n/catalog/demoWalk'
@@ -2703,9 +2702,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       <Hdr slug={slug} truck={truck} scrolled={isScrolled} bannerRef={demoBannerRef} />
       {/* demo-2: the walkthrough's first step, named. */}
       {isDemo && (
-        // demo-kitchen-3: the step label — the shorter "Step 1 of 3 · Order like a customer" below 1024px (phones and the walkthrough's
-        // phone frame), the original from 1024px.
-        <div data-demo-step className="bg-slate-900 text-white text-center text-xs sm:text-sm font-bold px-4 py-2"><span className="lg:hidden">{tWalk('step1Short')}</span><span className="hidden lg:inline">{tWalk('step1')}</span></div>
+        // demo-kitchen-4 (7 December 2026, Dominic's wording): only what to do — "Place an order" — with no "Step 1 of 3", at every width.
+        <div data-demo-step className="bg-slate-900 text-white text-center text-xs sm:text-sm font-bold px-4 py-2">{tWalk('barOrder')}</div>
       )}
 
       {/* Time-not-set banner — a null-time event can't be ordered against (engine needs the times). Shown
@@ -2741,14 +2739,21 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       {isClosed && (
         <div ref={closedBannerRef} style={{ top: stickyTop }} className="sticky z-40 bg-slate-800 text-white px-4 py-3 shadow-md">
           <div className="max-w-lg mx-auto">
+            {/* demo-kitchen-4 (7 December 2026): a demo says only "This service has ended" and offers "Start a new service", which
+                reopens the walkthrough (/try/<slug> starts a fresh service on open) — in the whole window, so the laptop's phone frame
+                does not load the walkthrough inside itself. */}
+            {isDemo ? (<>
+              <p className="font-black text-sm" data-demo-ended>{tWalk('endedTitle')}</p>
+              <button type="button" onClick={() => { try { (window.top ?? window).location.href = `/try/${encodeURIComponent(slug)}` } catch { window.open(`/try/${encodeURIComponent(slug)}`, '_self') } }}
+                className="mt-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-black px-3 py-1.5 rounded-lg" data-demo-start-new>{tWalk('startNew')}</button>
+            </>) : (<>
             <p className="font-black text-sm">{tOrder('orderingHasClosed')}</p>
             <p className="text-xs text-slate-300 mt-0.5">
-              {isDemo
-                ? tOrder('closedDemo')
-                : eventEnded && !isEventClosed
+              {eventEnded && !isEventClosed
                 ? tOrder('closedEnded')
                 : tOrder('closedAt', { time: formatTime(event?.end_time || '', pageTs) })}
             </p>
+            </>)}
           </div>
         </div>
       )}
@@ -3941,11 +3946,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                 the order genuinely can't be placed without one. But nothing is ever sent — the demo-truck
                 guard in submit + dashboard/action blocks every send site. Say so plainly rather than
                 letting someone hesitate over handing us their address. */}
-            {isDemo && (
-              <p className="text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 rounded-xl px-3 py-2">
-                {tWalk('formNote')}
-              </p>
-            )}
+            {/* demo-kitchen-4 (7 December 2026): the demo's note about email ("This is a demo: nobody is charged…") is removed. */}
             <Fld label={tOrder('nameLabel')} required={!isDemo}><input type="text" value={name} onChange={e => setName(e.target.value)} placeholder={isDemo ? tWalk('namePlaceholder') : tOrder('namePlaceholder')} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" /></Fld>
             {/* demo-2: no email on a demo order — nothing is ever sent, so asking would be friction for nothing. */}
             {!isDemo && <Fld label={tOrder('emailLabel')} required note={tOrder('emailNote')}><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder={tOrder('emailPlaceholder')} className={`w-full border rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 bg-white ${emailError ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-orange-400'}`} />{emailError && <p className="text-red-500 text-xs mt-1">{tOrder('emailInvalid')}</p>}</Fld>}
@@ -4002,10 +4003,10 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                   then the choice, exactly as before, byte for byte. */}
               {/* demo-2: IN PLACE OF THE CARD STEP — a demo truck has no card payments, so the customer's payment is
                   described rather than taken: clearly marked, and nothing is charged. */}
+              {/* demo-kitchen-4 (7 December 2026): only "Customers pay here" — no title, no explanation. */}
               {isDemo && (
                 <div data-demo-payment className="mt-4 rounded-xl border-2 border-dashed border-orange-300 bg-orange-50 px-4 py-3">
-                  <p className="text-xs font-black uppercase tracking-wide text-orange-700">{tWalk('paymentTitle')}</p>
-                  <p className="text-sm text-slate-700 mt-1">{tWalk('paymentPanel')}</p>
+                  <p className="text-sm font-bold text-slate-700">{tWalk('paymentPanel')}</p>
                 </div>
               )}
               {checkout ? (<>
@@ -4780,17 +4781,19 @@ function Hdr({ slug, truck, scrolled, showBack = true, bannerRef }: { slug: stri
 
       </div>
     </header>
-    {/* Shared with the dashboard and the KDS — components/DemoModeBanner.tsx. Sticky under the 60px header
-        (this page isn't a flex shell), so it stays visible while scrolling a long menu. */}
+    {/* Sticky under the 60px header (this page isn't a flex shell), so it stays visible while scrolling a long menu. (It used the shared
+        components/DemoModeBanner.tsx from 1024px until demo-kitchen-4.) */}
     {/* demo-kitchen-3 (7 December 2026): from 1024px the full banner, as before; below it — phones, and the walkthrough's phone
         frame — ONE slim line (~28px): "Demo · nothing is charged", truncated if it must be, and "Start free →", never truncated, which
         opens sign-up as the banner's button does. Chosen by CSS alone (lg:), so it is right on the first paint. The wrapper carries the
         sticky position and the height the page measures (bannerRef), so the sticky menu bar below follows whichever one shows. */}
+    {/* demo-kitchen-4 (7 December 2026, Dominic's wording): the strip says only "Demo" on the left, "Start free →" on the right — and
+        it is the strip at EVERY width now: the full banner from 1024px said "Nothing is charged and no emails are sent", which the
+        demo no longer says anywhere. (In the walkthrough the order page only ever shows in the phone frame, under 1024px.) */}
     {isDemo && (
       <div ref={bannerRef} className="sticky top-[60px] z-40 shadow-sm" data-demo-strip>
-        <div className="hidden lg:block"><DemoModeBanner message={tDemo('walkBanner')} action={<DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} />} /></div>
-        <div className="lg:hidden flex items-center gap-2 h-7 px-3 bg-orange-50 border-b border-orange-200" data-demo-slim>
-          <p className="min-w-0 flex-1 truncate text-xs font-bold text-orange-700" data-demo-slim-text>{tDemo('slimBanner')}</p>
+        <div className="flex items-center gap-2 h-7 px-3 bg-orange-50 border-b border-orange-200" data-demo-slim>
+          <p className="min-w-0 flex-1 truncate text-xs font-bold text-orange-700" data-demo-slim-text>{tDemo('marker')}</p>
           <DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} setupLabel={tDemo('slimStart')}
             className="shrink-0 whitespace-nowrap bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-black leading-none px-2.5 py-1 rounded-full" />
         </div>

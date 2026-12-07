@@ -3994,9 +3994,10 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
   const demoEndedCard=demoServiceEnded&&!demoSettingUp?(
                 <div className="bg-white border-2 border-slate-300 rounded-2xl px-4 py-4 mb-4 shadow-sm text-center">
                   <p className="text-base font-black text-slate-900">{tDash('demo.endedTitle')}</p>
-                  <p className="text-sm text-slate-600 mt-1">
+                  {/* demo-kitchen-4: the walkthrough says only "This service has ended" and the button — not the longer explanation. */}
+                  {!inWalk&&<p className="text-sm text-slate-600 mt-1">
                     {tDash('demo.endedBody')}
-                  </p>
+                  </p>}
                   {/* ⚠️ WRAPPED, NOT PASSED DIRECTLY. `startNewService` now takes an options object, and
                       React would hand the click event straight into it — so the button would be sending a
                       MouseEvent where `claimFirstOpen` is read. The wrapper also guarantees the BUTTON
@@ -5094,8 +5095,9 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
             {pendingOrders.length===0&&confirmedOrders.length===0&&(
               <div className="text-center py-16">
                 <p className="text-4xl mb-3">{truck?.truck_emoji || '🍕'}</p>
-                <p className="text-slate-500 font-medium">{boardUnavailable?tDash('orders.emptyUnavailable'):orders.length===0?tDash('orders.emptyNone'):tDash('orders.emptyAllDone')}</p>
-                <p className="text-slate-300 text-xs mt-3">{tDash('orders.updated',{time:formatInstantClock(lastRefresh,dashTime,true)})}</p>
+                {/* demo-kitchen-4: before the visitor orders, the walkthrough says only "No orders yet" — no second line. */}
+                <p className="text-slate-500 font-medium" data-board-empty>{boardUnavailable?tDash('orders.emptyUnavailable'):orders.length===0?(inWalk&&walk?.noOrders?walk.noOrders:tDash('orders.emptyNone')):tDash('orders.emptyAllDone')}</p>
+                {!inWalk&&<p className="text-slate-300 text-xs mt-3">{tDash('orders.updated',{time:formatInstantClock(lastRefresh,dashTime,true)})}</p>}
               </div>
             )}
               </div>

@@ -4,7 +4,6 @@
     "tipAmount": "Monto de la propina",
     "menuChangedFallback": "La carta cambió. Revisa tu pedido antes de hacerlo.",
     "loadingMenu": "Cargando la carta…",
-    "closedDemo": "Este servicio de demostración terminó: se acabó el horario del evento, exactamente como pasaría con uno real. Vuelve a abrir tu panel de demostración y elige “Empezar un nuevo servicio” para preparar otro. Tu carta se queda como está.",
     "menu": "Carta",
     "cardHeldUntil": "El monto queda retenido en tu tarjeta, sin cobrarse, hasta que {withTruck, select, yes {{truck}} other {el food truck}} confirme tu pedido.",
     "collectionTimeTitle": "Hora de recojo",
@@ -146,8 +145,7 @@
     }
   },
   "demo": {
-    "welcomeIntro": "{sample, select, yes {Esta es una <b>carta de ejemplo</b> para que veas cómo funciona todo; sube la tuya cuando quieras para hacerla tuya.} other {Esta es tu propia carta, con tu imagen de marca, en un tablero real.}} Los pedidos que ya aparecen son ejemplos, para que veas un servicio con mucho movimiento.",
-    "walkBanner": "Demo · esta es tu carta, tal como la verán tus clientes. No se cobra nada y no se envía ningún correo."
+    "welcomeIntro": "{sample, select, yes {Esta es una <b>carta de ejemplo</b> para que veas cómo funciona todo; sube la tuya cuando quieras para hacerla tuya.} other {Esta es tu propia carta, con tu imagen de marca, en un tablero real.}} Los pedidos que ya aparecen son ejemplos, para que veas un servicio con mucho movimiento."
   },
   "paymentActions": {
     "paidCardMachine": "Pagado con tu POS{mixed, select, yes { — {amount}} other {}}",
@@ -724,17 +722,13 @@
     }
   },
   "demoLinkEmail": {
-    "intro": "Aquí tienes el enlace a la demo que creamos con tu carta. Haz un pedido como uno de tus clientes y mira cómo llega a tu pantalla de cocina (KDS). No hace falta iniciar sesión: solo tienes que tocarlo.",
+    "intro": "Aquí tienes el enlace a la demo que creamos con tu carta. Haz un pedido como uno de tus clientes y mira cómo llega a tu panel. No hace falta iniciar sesión: solo tienes que tocarlo.",
     "deletion": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, el {date}. Para conservar tu carta, toca “Empezar gratis y conservar mi carta” en la demo antes de que se elimine.",
     "deletionSoon": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, en 24 horas. Para conservar tu carta, toca “Empezar gratis y conservar mi carta” en la demo antes de que se elimine."
   },
   "demoWalk": {
-    "bubbleArrived": "El pedido que acabas de hacer llegó aquí al instante, con la hora de recojo. Toca Cocinar.",
-    "thatsIt": "Eso es HatchGrab: tus clientes piden desde el celular, tú lo ves aquí y ellos recogen sin hacer cola. Tu carta ya está configurada.",
     "startFree": "{months, plural, =0 {Empezar gratis y conservar mi carta} one {Empezar gratis durante # mes y conservar mi carta} many {Empezar gratis durante # de meses y conservar mi carta} other {Empezar gratis durante # meses y conservar mi carta}}",
-    "bandTitle": "Eso es HatchGrab. Tu carta ya está configurada.",
     "bandStart": "Empezar gratis y conservar mi carta",
-    "goneBody": "Las demos se eliminan después de un día. Puedes crear una nueva con tu carta en menos de un minuto.",
     "backToMenu": "Volver a la carta"
   },
   "paperwork": {

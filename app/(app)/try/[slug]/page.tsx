@@ -10,6 +10,7 @@
 // The whole experience lives in components/demo/DemoWalkthrough.tsx.
 import { DemoWalkthrough } from '@/components/demo/DemoWalkthrough'
 import { demoKitchenToken } from '@/lib/demo-kitchen-token'
+import { contactRenderToken } from '@/lib/contact-server'
 
 export default async function TryDemoPage({ params, searchParams }: {
   params: Promise<{ slug: string }>; searchParams: Promise<{ view?: string | string[] }>
@@ -18,5 +19,7 @@ export default async function TryDemoPage({ params, searchParams }: {
   const { view } = await searchParams
   const slug = decodeURIComponent(raw)
   const kitchenToken = view === 'kitchen' ? await demoKitchenToken(slug) : null
-  return <DemoWalkthrough slug={slug} kitchenToken={kitchenToken} />
+  // demo-kitchen-4: "Questions?" uses the contact form's bot check — the time this page was rendered, signed on the server
+  // (lib/contact-server contactRenderToken; no secret → unsigned, as the contact form's own page does).
+  return <DemoWalkthrough slug={slug} kitchenToken={kitchenToken} questionToken={contactRenderToken(new Date())} />
 }

@@ -21,6 +21,9 @@ export const DEMO_EVENTS = [
   // demo-kitchen-2 (7 December 2026): the founder's one follow-up email, sent by the hourly demo sweep
   // (app/api/cron/demo-cleanup, lib/demo-followup.ts). Migration 20261153_demo_kitchen_2.sql adds it to the table's CHECK.
   'followup_sent',
+  // demo-kitchen-4 (7 December 2026): a question sent with "Questions?" in the demo (lib/demo-question.ts). Migration
+  // 20261154_demo_kitchen_4.sql adds it to the table's CHECK.
+  'question_sent',
 ] as const
 export type DemoEvent = (typeof DEMO_EVENTS)[number]
 export type DemoSource = 'landing' | 'outreach'

@@ -1,7 +1,7 @@
 {
   "subject": "Jūsu HatchGrab demo — lūk, jūsu saite",
   "heading": "Jūsu demo versija ir gatava",
-  "intro": "Lūk, saite uz demo, ko izveidojām no jūsu ēdienkartes. Pasūtiet tajā kā viens no jūsu klientiem un vērojiet, kā pasūtījums pienāk jūsu virtuves ekrānā. Pieteikšanās nav vajadzīga — vienkārši pieskarieties saitei.",
+  "intro": "Lūk, saite uz demo, ko izveidojām no jūsu ēdienkartes. Pasūtiet tajā kā viens no jūsu klientiem un vērojiet, kā pasūtījums pienāk jūsu vadības panelī. Pieteikšanās nav vajadzīga — vienkārši pieskarieties saitei.",
   "button": "Atvērt manu demo",
   "deletion": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti šajā datumā: {date}. Lai saglabātu savu ēdienkarti, demo versijā pieskarieties “Sākt bez maksas, saglabāt ēdienkarti”, pirms tā tiek dzēsta.",
   "deletionSoon": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti pēc 24 stundām. Lai saglabātu savu ēdienkarti, demo versijā pieskarieties “Sākt bez maksas, saglabāt ēdienkarti”, pirms tā tiek dzēsta."

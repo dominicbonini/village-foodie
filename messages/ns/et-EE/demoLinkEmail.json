@@ -1,7 +1,7 @@
 {
   "subject": "Sinu HatchGrabi demo — siin on sinu link",
   "heading": "Sinu demo on valmis",
-  "intro": "Siin on link demole, mille sinu menüü põhjal tegime. Telli sealt nagu üks sinu klientidest ja vaata, kuidas tellimus sinu köögiekraanile jõuab. Sisselogimist pole vaja — lihtsalt puuduta linki.",
+  "intro": "Siin on link demole, mille sinu menüü põhjal tegime. Telli sealt nagu üks sinu klientidest ja vaata, kuidas tellimus sinu töölauale jõuab. Sisselogimist pole vaja — lihtsalt puuduta linki.",
   "button": "Ava minu demo",
   "deletion": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga kuupäeval {date}. Kui soovid oma menüü alles hoida, puuduta enne kustutamist demos „Alusta tasuta, hoia mu menüü alles“.",
   "deletionSoon": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga 24 tunni pärast. Kui soovid oma menüü alles hoida, puuduta enne kustutamist demos „Alusta tasuta, hoia mu menüü alles“."

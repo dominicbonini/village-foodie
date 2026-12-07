@@ -9,10 +9,11 @@
 //
 //   • ONLY THIS TAB'S ORDERS — the dashboard's `demoWalk` prop filters its board to the keys in lib/demo-board-build (normally one),
 //     adds an order placed from its own Add order tab, and refetches the moment another key appears;
-//   • THE GUIDE — "Step 2 of 3 · Your order just arrived", a bubble beside the visitor's own card's next button (Confirm when the order
-//     needs confirming, then Ready), found by the card's id and the button's own translated label, so it follows the real dashboard in
-//     every language; it never takes a tap (pointer-events: none) — the visitor presses the real button. After Ready the order stays on
-//     the board as Ready, and the walkthrough shows step 3;
+//   • THE GUIDE — demo-kitchen-4 (7 December 2026, Dominic's wording): ONE line, "Your order is here. Tap Ready to finish.", beside the
+//     visitor's own card's Ready button (demo orders are auto-accepted, so Ready is the only step — Dominic kept it so, 7 Dec). "Ready"
+//     is the button's own translated label, found by the card's id, so it follows the real dashboard in every language; no "Step 2 of
+//     3", no title. It never takes a tap (pointer-events: none) — the visitor presses the real button. After Ready the order stays on
+//     the board as Ready, and the walkthrough shows "That's it";
 //   • inline (phone, /try/<slug>?view=kitchen) it reports the statuses to the walkthrough directly; framed (laptop, /try/<slug>/dashboard
 //     inside the walkthrough's right-hand panel) it posts them to the parent page.
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -29,9 +30,9 @@ export type WalkStatus = { orderKey: string; status: string }
 const KEY_POLL_MS = 1500
 const BUBBLE_W = 300
 
-/** Which of the dashboard's buttons the guide points at for the newest order: Confirm, then Ready, then nothing (step 3). */
-export function guideTarget(status: string | null): 'confirm' | 'ready' | null {
-  if (status === 'pending') return 'confirm'
+/** The order's status → does the guide point at its Ready button? (demo-kitchen-4: Ready only — an unconfirmed order, which a demo
+ *  never has as demos are set up, gets no bubble rather than words that would not fit it.) */
+export function guideTarget(status: string | null): 'ready' | null {
   if (status === 'confirmed' || status === 'modified' || status === 'cooking') return 'ready'
   return null
 }
@@ -45,7 +46,6 @@ export function DemoBoard({ token, slug, mode, refreshSignal = 0, onStatuses }: 
   const [bump, setBump] = useState(0)
   const [statuses, setStatuses] = useState<WalkStatus[]>([])
   const [keys, setKeys] = useState<string[]>([])
-  const [first, setFirst] = useState<string | null>(null)   // the status the visitor first saw — the bubble's title shows only then
   const lastKeys = useRef('')
   const box = useRef<HTMLDivElement>(null)
 
@@ -68,11 +68,6 @@ export function DemoBoard({ token, slug, mode, refreshSignal = 0, onStatuses }: 
 
   const report = useCallback((orders: WalkStatus[]) => {
     setStatuses(orders)
-    // The first step the visitor sees carries the bubble's title ("Your order just arrived"); later steps do not.
-    const k = lastKeys.current.split(',').filter(Boolean)
-    const nw = [...k].reverse().map(x => orders.find(o => o.orderKey === x)).find(Boolean)
-    const tg = guideTarget(nw?.status ?? null)
-    if (tg) setFirst(f => f ?? tg)
     if (mode === 'frame') {
       try { window.parent.postMessage({ type: 'hg-demo-status', orders }, window.location.origin) } catch { /* the parent also polls */ }
     } else {
@@ -86,13 +81,13 @@ export function DemoBoard({ token, slug, mode, refreshSignal = 0, onStatuses }: 
     refreshSignal: bump + refreshSignal,
     onOrders: report,
     marker: tDemo('marker'),
-  }), [slug, bump, refreshSignal, report, tDemo])
+    noOrders: t('noOrders'),
+  }), [slug, bump, refreshSignal, report, tDemo, t])
 
   // The newest of this tab's orders that the board holds.
   const newest = [...keys].reverse().map(k => statuses.find(s => s.orderKey === k)).find(Boolean) ?? null
   const target = guideTarget(newest?.status ?? null)
-  const label = target === 'confirm' ? tCard('confirm') : target === 'ready' ? tCard('ready') : null
-  const body = target === 'confirm' ? t('boardArrived', { button: label ?? '' }) : t('boardReady', { button: label ?? '' })
+  const label = target === 'ready' ? tCard('ready') : null
 
   // The page reads its token from `params`, as Next hands it to every page: a resolved promise, made once per token (a new one each
   // render would suspend for ever).
@@ -103,15 +98,14 @@ export function DemoBoard({ token, slug, mode, refreshSignal = 0, onStatuses }: 
       <Suspense fallback={null}>
         <DashboardPage params={params} demoWalk={walk} />
       </Suspense>
-      {label && newest && <GuideBubble container={box} cardId={orderAnchorId(newest.orderKey, true)} buttonLabel={label} step={t('step2')}
-        title={target === first ? t('boardTitle') : null} body={body} />}
+      {label && newest && <GuideBubble container={box} cardId={orderAnchorId(newest.orderKey, true)} buttonLabel={label} body={t('boardGuide', { button: label })} />}
     </div>
   )
 }
 
 /** A speech bubble beside the button whose text carries `buttonLabel`, inside the card `cardId`; re-measured as the board moves. */
-function GuideBubble({ container, cardId, buttonLabel, step, title, body }: {
-  container: React.RefObject<HTMLDivElement | null>; cardId: string; buttonLabel: string; step: string; title: string | null; body: string
+function GuideBubble({ container, cardId, buttonLabel, body }: {
+  container: React.RefObject<HTMLDivElement | null>; cardId: string; buttonLabel: string; body: string
 }) {
   const bubble = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState<{ left: number; top: number; arrowX: number; below: boolean } | null>(null)
@@ -145,9 +139,7 @@ function GuideBubble({ container, cardId, buttonLabel, step, title, body }: {
     <div ref={bubble} data-speech-bubble aria-live="polite"
       className="fixed z-[60] pointer-events-none bg-white rounded-2xl px-4 py-3 shadow-[0_8px_30px_rgba(15,23,42,0.28)] ring-2 ring-orange-500"
       style={{ width: Math.min(BUBBLE_W, typeof window === 'undefined' ? BUBBLE_W : window.innerWidth - 24), left: pos?.left ?? -9999, top: pos?.top ?? -9999, visibility: pos ? 'visible' : 'hidden' }}>
-      <p className="text-[11px] font-black uppercase tracking-wide text-orange-600">{step}</p>
-      {title && <p className="text-base font-black text-slate-900 mt-0.5">{title}</p>}
-      <p className="text-sm text-slate-700 mt-1">{body}</p>
+      <p className="text-sm font-bold text-slate-900">{body}</p>
       {pos && <span aria-hidden className={`absolute w-4 h-4 bg-white rotate-45 ${pos.below ? '-top-2 border-l-2 border-t-2' : '-bottom-2 border-r-2 border-b-2'} border-orange-500`} style={{ left: pos.arrowX - 8 }} />}
     </div>
   )

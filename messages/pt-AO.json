@@ -4,7 +4,6 @@
     "menuChangedFallback": "O menu foi alterado. Verifique a sua encomenda antes de a fazer.",
     "loadingMenu": "A carregar o menu…",
     "timeNotSetBody": "O food truck ainda não definiu o horário do evento — contacte-o directamente. Poderá encomendar aqui assim que estiver definido.",
-    "closedDemo": "Este serviço de demonstração terminou — o período do evento chegou ao fim, tal como aconteceria num serviço real. Abra novamente o seu painel de demonstração e escolha «Iniciar um novo serviço» para preparar outro. O seu menu mantém-se igual.",
     "pausedClosingBody": "As encomendas online foram encerradas. Se precisar de entrar em contacto, contacte-os directamente.",
     "menu": "Menu",
     "selectTime": "Seleccione «O quanto antes» ou escolha uma hora",
@@ -234,8 +233,7 @@
   "demo": {
     "loopLands": "É exactamente assim que chega uma encomenda real",
     "welcomeIntro": "{sample, select, yes {Este é um <b>menu provisório</b> para ver como tudo funciona — carregue o seu quando quiser para o tornar seu.} other {Este é o seu próprio menu e imagem, num painel real.}} As encomendas que já lá estão são exemplos, para que veja um serviço movimentado.",
-    "asLive": "O fluxo de encomendas e da cozinha é exactamente igual ao real.",
-    "walkBanner": "Demonstração · este é o seu menu, tal como os seus clientes o vão ver. Nada é cobrado e não são enviados emails."
+    "asLive": "O fluxo de encomendas e da cozinha é exactamente igual ao real."
   },
   "paymentActions": {
     "paidCardMachine": "Pago no seu TPA{mixed, select, yes { — {amount}} other {}}",
@@ -1073,16 +1071,13 @@
     }
   },
   "demoLinkEmail": {
-    "intro": "Aqui está o link para a demonstração que criámos a partir do seu menu. Encomende como um dos seus clientes e depois veja a encomenda chegar ao ecrã da cozinha. Não precisa de iniciar sessão — basta tocar no link.",
+    "intro": "Aqui está o link para a demonstração que criámos a partir do seu menu. Encomende como um dos seus clientes e depois veja a encomenda chegar ao painel. Não precisa de iniciar sessão — basta tocar no link.",
     "deletion": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com o menu que carregou, a {date}. Para manter o seu menu, toque em «Começar grátis e manter o meu menu» na demonstração antes de ser eliminada.",
     "deletionSoon": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com o menu que carregou, ao fim de 24 horas. Para manter o seu menu, toque em «Começar grátis e manter o meu menu» na demonstração antes de ser eliminada."
   },
   "demoWalk": {
-    "thatsIt": "Isto é o HatchGrab: os clientes encomendam no telemóvel, vê a encomenda aqui e eles levantam-na sem ficar na fila. O seu menu já está configurado.",
     "startFree": "{months, plural, =0 {Começar grátis e manter o meu menu} one {Começar grátis durante # mês e manter o meu menu} many {Começar grátis durante # de meses e manter o meu menu} other {Começar grátis durante # meses e manter o meu menu}}",
-    "bandTitle": "Isto é o HatchGrab. O seu menu já está configurado.",
     "bandStart": "Começar grátis e manter o meu menu",
-    "goneBody": "As demonstrações são eliminadas ao fim de um dia. Pode criar uma nova a partir do seu menu em menos de um minuto.",
     "backToMenu": "Voltar ao menu"
   },
   "paperwork": {

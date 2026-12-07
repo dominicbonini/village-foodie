@@ -16,4 +16,6 @@ export interface DemoWalk {
   onOrders?: (orders: { orderKey: string; status: string }[]) => void
   /** The small "Demo" marker the dashboard shows in its own header in place of the demo banner. */
   marker?: string
+  /** demo-kitchen-4: the empty board's one line before the visitor orders ("No orders yet"), in place of the dashboard's own. */
+  noOrders?: string
 }

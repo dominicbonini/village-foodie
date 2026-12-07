@@ -1,7 +1,7 @@
 {
   "subject": "Ihre HatchGrab-Demo – hier ist Ihr Link",
   "heading": "Ihre Demo ist fertig",
-  "intro": "Hier ist der Link zu der Demo, die wir aus Ihrer Speisekarte erstellt haben. Bestellen Sie darüber wie einer Ihrer Kunden und sehen Sie dann zu, wie die Bestellung auf Ihrem Küchenmonitor eingeht. Keine Anmeldung nötig – einfach antippen.",
+  "intro": "Hier ist der Link zu der Demo, die wir aus Ihrer Speisekarte erstellt haben. Bestellen Sie darüber wie einer Ihrer Kunden und sehen Sie dann zu, wie die Bestellung auf Ihrem Dashboard eingeht. Keine Anmeldung nötig – einfach antippen.",
   "button": "Meine Demo öffnen",
   "deletion": "Das ist eine Demo, deshalb bewahren wir sie nicht auf: Wir löschen sie – und die Speisekarte, die Sie hochgeladen haben – am {date}. Wenn Sie Ihre Speisekarte behalten möchten, tippen Sie in der Demo auf „Kostenlos starten, Speisekarte behalten“, bevor sie gelöscht wird.",
   "deletionSoon": "Das ist eine Demo, deshalb bewahren wir sie nicht auf: Wir löschen sie – und die Speisekarte, die Sie hochgeladen haben – nach 24 Stunden. Wenn Sie Ihre Speisekarte behalten möchten, tippen Sie in der Demo auf „Kostenlos starten, Speisekarte behalten“, bevor sie gelöscht wird."

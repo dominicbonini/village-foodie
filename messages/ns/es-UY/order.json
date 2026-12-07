@@ -14,7 +14,6 @@
   "somethingWrong": "Algo ha fallado. Intentalo de nuevo.",
   "eventsRetryHint": "Esperá un momento y tocá para volver a intentarlo.",
   "timeNotSetBody": "El food truck aún no ha fijado la hora del evento: consultalo directamente con ellos. Podrás pedir aquí en cuanto la fijen.",
-  "closedDemo": "Este servicio de demostración terminó: se acabó el horario del evento, exactamente como pasaría con uno real. Volvé a abrir tu panel de demostración y elegí “Empezar un nuevo servicio” para preparar otro. Tu menú se queda como está.",
   "pausedClosingBody": "Los pedidos online se han cerrado. Si necesitás ponerte en contacto con ellos, hacelo directamente.",
   "pausedOfflineBody": "Tenemos un problema de conexión, pero podés seguir pidiendo en la ventanilla. ¡Volvé a mirar pronto!",
   "pausedBody": "Volvé a mirar en un rato o pedí en la ventanilla cuando llegues.",

@@ -21,7 +21,9 @@ const START = PAIRS.start
 // demo-kitchen-3 adds two gate forms: `onOrderKey` — AddOrderPanel's optional callback, passed ONLY by the dashboard's walkthrough mode
 // (`onOrderKey={walk?.addOrderKey}`, undefined for an operator) — and an edit that sits inside an existing `{isDemo && (` render block
 // (checked on the edit's own context, below).
-const GATE = /\bonOrderKey\b|tokenProp|routeToken|\binWalk\b|\bdemoWalk\b|DemoWalkKitchen|keepWalkOrders|\bwalk\b|isDemoVisitor|DEMO_VISITOR_ACTIONS|isDemoIdentifier\(truck\.id\)|isDemoTruck|byAdmin|isAdminRequest/
+// demo-kitchen-4 adds `{isDemo ? (<>` — the order page's closed banner splits into a demo branch ("This service has ended" + "Start a new
+// service") and the operator's branch, whose words and markup are the ones it had (the demo arm of its old ternary is all that left it).
+const GATE = /\{isDemo \? \(<>|\bonOrderKey\b|tokenProp|routeToken|\binWalk\b|\bdemoWalk\b|DemoWalkKitchen|keepWalkOrders|\bwalk\b|isDemoVisitor|DEMO_VISITOR_ACTIONS|isDemoIdentifier\(truck\.id\)|isDemoTruck|byAdmin|isAdminRequest/
 
 const lines = s => s.split('\n')
 function added(before, after) {
@@ -129,15 +131,25 @@ function atStart(file) {
 
 // demo-kitchen-3 (7 December 2026): the new words — the slim strip, the marker, the step label, the dashboard guide — and the link
 // email's new instruction, which must name that language's own "Start free, keep my menu" (demoWalk.bandStart) and no 14 days.
+/** demo-kitchen-4: the demo keys nothing uses any more — gone from every message file. */
+const DK4_RETIRED = ['demo.slimBanner', 'demo.walkBanner', 'order.closedDemo', 'order.demoFormNote', ...['step1', 'paymentTitle', 'step2', 'bubbleTitle', 'bubbleArrived',
+  'bubbleReady', 'step3', 'told', 'waitingTitle', 'waitingBody', 'startCooking', 'ready', 'readyForCollection', 'cooking', 'readyBadge', 'newBadge', 'orderNumber',
+  'collectAt', 'collectAsap', 'phoneReadyBody', 'bandTitle', 'goneBody', 'formNote', 'step1Short', 'boardTitle', 'boardArrived', 'boardReady'].map(k => `demoWalk.${k}`)]
+
 function dk3Missing(repo) {
   const src = fs.readFileSync(path.join(repo, 'lib/i18n/locales.ts'), 'utf8')
   const bases = ['en-GB', ...((/export const LANGUAGE_BASES[^=]*= \[([^\]]*)\]/.exec(src) || [])[1] || '').match(/'[^']+'/g).map(x => x.slice(1, -1))]
   const out = []
   for (const b of bases) {
     const m = JSON.parse(fs.readFileSync(path.join(repo, 'messages', `${b}.json`), 'utf8'))
-    const need = [['demo', 'slimBanner'], ['demo', 'slimStart'], ['demo', 'marker'], ['demoWalk', 'step1Short'], ['demoWalk', 'boardTitle'], ['demoWalk', 'boardArrived'], ['demoWalk', 'boardReady']]
+    // demo-kitchen-4 (7 December 2026): the scaled-back wording — the strip ("Demo" = demo.marker), the step labels, the guide's one
+    // line with the button's own label, "That's it", "Questions?" and its sheet, the ended / error words. The retired keys must be gone.
+    const need = [['demo', 'slimStart'], ['demo', 'marker'], ...['barOrder', 'barArrives', 'barReady', 'phoneLabel', 'kitchenLabel', 'paymentPanel', 'noOrders', 'boardGuide',
+      'thatsIt', 'questions', 'phoneReadyTitle', 'failed', 'askTitle', 'askPlaceholder', 'askSend', 'askReply', 'askSent', 'endedTitle', 'startNew', 'backToMenu'].map(k => ['demoWalk', k])]
     const miss = need.filter(([ns, k]) => typeof m[ns]?.[k] !== 'string' || !m[ns][k].trim()).map(([ns, k]) => `${ns}.${k}`)
-    if (!/\{button\}/.test(m.demoWalk?.boardArrived || '') || !/\{button\}/.test(m.demoWalk?.boardReady || '')) miss.push('{button}')
+    if (!/\{button\}/.test(m.demoWalk?.boardGuide || '')) miss.push('{button}')
+    for (const k of DK4_RETIRED) if (k.split('.').reduce((o, x) => (o == null ? o : o[x]), m) !== undefined) miss.push(`retired ${k}`)
+    if (/kitchen|KDS/i.test(m.demoLinkEmail?.intro || '') && b === 'en-GB') miss.push('demoLinkEmail.intro')
     const band = m.demoWalk?.bandStart || ''
     for (const k of ['deletion', 'deletionSoon']) {
       const v = m.demoLinkEmail?.[k] || ''
@@ -149,4 +161,4 @@ function dk3Missing(repo) {
   return out
 }
 
-module.exports = { START, undoAll, undoFile, undoAny, ALL_FILES, atStart, dk3Missing, manageAllowlist, TOKEN_ROUTES, GUARD_COUNT, bannerButtonMismatches, followupMissing }
+module.exports = { START, undoAll, undoFile, undoAny, ALL_FILES, atStart, dk3Missing, DK4_RETIRED, manageAllowlist, TOKEN_ROUTES, GUARD_COUNT, bannerButtonMismatches, followupMissing }

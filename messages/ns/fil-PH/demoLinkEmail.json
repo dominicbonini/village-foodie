@@ -1,7 +1,7 @@
 {
   "subject": "Ang HatchGrab demo mo — narito ang link mo",
   "heading": "Ready na ang demo mo",
-  "intro": "Narito ang link sa demo na ginawa namin mula sa menu mo. Mag-order dito na parang isa ka sa mga customer mo, tapos panoorin ang pagdating ng order sa iyong kitchen display (KDS). Walang login na kailangan — i-tap lang ito.",
+  "intro": "Narito ang link sa demo na ginawa namin mula sa menu mo. Mag-order dito na parang isa ka sa mga customer mo, tapos panoorin ang pagdating ng order sa iyong dashboard. Walang login na kailangan — i-tap lang ito.",
   "button": "Buksan ang demo ko",
   "deletion": "Demo ito, kaya hindi namin ito itatago: ide-delete namin ito, kasama ang menu na in-upload mo, sa {date}. Para mapanatili ang menu mo, i-tap ang “Magsimula nang libre, i-save ang menu ko” sa demo bago ito ma-delete.",
   "deletionSoon": "Demo ito, kaya hindi namin ito itatago: ide-delete namin ito, kasama ang menu na in-upload mo, pagkalipas ng 24 na oras. Para mapanatili ang menu mo, i-tap ang “Magsimula nang libre, i-save ang menu ko” sa demo bago ito ma-delete."

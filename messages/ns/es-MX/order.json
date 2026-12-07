@@ -7,7 +7,6 @@
   "busyNotice": "Estamos recibiendo muchos pedidos en este momento. Vuelve a tocar “Hacer pedido” en unos instantes. Tu pedido quedó guardado aquí.",
   "menuChangedFallback": "El menú cambió. Revisa tu pedido antes de hacerlo.",
   "loadingMenu": "Cargando el menú…",
-  "closedDemo": "Este servicio de demostración terminó: se acabó el horario del evento, exactamente como pasaría con uno real. Vuelve a abrir tu panel de demostración y elige “Empezar un nuevo servicio” para preparar otro. Tu menú se queda como está.",
   "mealDeals": "🎁 Combos",
   "addDeal": "Añadir combo",
   "addAnotherDeal": "+ Añadir otro combo",

@@ -22,6 +22,7 @@ interface DemoRow {
   files: { path: string; name: string; size: number | null }[]
   ordered: boolean; finishedWalkthrough: boolean; startedSignup: boolean; signedUp: boolean
   followupSentAt?: string | null   // demo-kitchen-2: the founder's follow-up email (null until sent; landing demos with an email only)
+  questions?: number               // demo-kitchen-4: questions sent with "Questions?" in the demo
 }
 interface Payload { from: string; to: string; source: Source; demos: DemoRow[]; funnel: Record<string, number>; funnelAvailable: boolean }
 
@@ -29,6 +30,7 @@ const FUNNEL: [string, string][] = [
   ['build_started', 'Build started'], ['build_ok', 'Built'], ['build_failed', 'Build failed'], ['sample_used', 'Sample used'],
   ['menu_viewed', 'Menu viewed'], ['order_placed', 'Ordered'], ['cooking_started', 'Started cooking'], ['ready_pressed', 'Pressed Ready'],
   ['signup_started', 'Started signup'], ['signup_done', 'Signed up'], ['followup_sent', 'Follow-up sent'],
+  ['question_sent', 'Questions sent'],   // demo-kitchen-4: demos with at least one question from "Questions?" (admins not counted)
 ]
 const ymd = (d: Date) => d.toISOString().slice(0, 10)
 // demo-kitchen-2: UK time, always, and the country by name — demo-kitchen-3 moved both into lib/admin-format, shared with Admin › Trucks.
@@ -92,7 +94,7 @@ export default function DemosTab() {
 
       {/* THE FUNNEL — demos reaching each step in the dates (each demo counted once per step). */}
       <div className="mb-5" data-demos-funnel>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-11 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2">
           {FUNNEL.map(([key, label]) => (
             <div key={key} className="bg-white border border-slate-200 rounded-xl px-3 py-2">
               <p className="text-[11px] font-bold text-slate-500 leading-tight">{label}</p>
@@ -116,7 +118,7 @@ export default function DemosTab() {
               <tr>
                 <th className="px-2 py-2">Created (UK)</th><th className="px-2 py-2">Country</th><th className="px-2 py-2">Source</th><th className="px-2 py-2 min-w-[10rem]">Email</th><th className="px-2 py-2">Tips</th>
                 <th className="px-2 py-2">Truck</th><th className="px-2 py-2 text-right">Items</th><th className="px-2 py-2">Menu file</th>
-                <th className="px-2 py-2">Ordered</th><th className="px-2 py-2">Walkthrough</th><th className="px-2 py-2">Signup started</th><th className="px-2 py-2">Signed up</th><th className="px-2 py-2">Follow-up</th><th className="px-2 py-2">Expires</th>
+                <th className="px-2 py-2">Ordered</th><th className="px-2 py-2">Walkthrough</th><th className="px-2 py-2">Signup started</th><th className="px-2 py-2">Signed up</th><th className="px-2 py-2">Follow-up</th><th className="px-2 py-2 text-right">Questions</th><th className="px-2 py-2">Expires</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -135,6 +137,7 @@ export default function DemosTab() {
                   <td className="px-2 py-2">{yes(d.startedSignup)}</td>
                   <td className="px-2 py-2">{yes(d.signedUp)}</td>
                   <td className="px-2 py-2 whitespace-nowrap">{d.followupSentAt ? whenShort(d.followupSentAt) : <span className="text-slate-400">—</span>}</td>
+                  <td className="px-2 py-2 text-right tabular-nums" data-demo-questions>{d.questions ?? 0}</td>
                   <td className="px-2 py-2 whitespace-nowrap">{d.expiresAt ? whenShort(d.expiresAt) : '—'}</td>
                 </tr>
               ))}
@@ -155,7 +158,7 @@ export default function DemosTab() {
               <p className="font-bold text-slate-900 mt-0.5">{d.truckName ?? (d.source === 'outreach' ? 'Outreach demo' : 'Landing demo')}</p>
               <p className="text-xs text-slate-600 break-all mt-0.5">{d.email ?? 'no email'} · tips {d.marketingOptIn ? 'yes' : 'no'} · {d.itemsFound} items</p>
               <div className="mt-1.5 text-xs">{files(d)}</div>
-              <p className="text-xs mt-1.5">Ordered {yes(d.ordered)} · Walkthrough {yes(d.finishedWalkthrough)} · Signup {yes(d.startedSignup)} · Signed up {yes(d.signedUp)} · Follow-up {yes(!!d.followupSentAt)}</p>
+              <p className="text-xs mt-1.5">Ordered {yes(d.ordered)} · Walkthrough {yes(d.finishedWalkthrough)} · Signup {yes(d.startedSignup)} · Signed up {yes(d.signedUp)} · Follow-up {yes(!!d.followupSentAt)} · Questions <span data-demo-questions>{d.questions ?? 0}</span></p>
               <p className="text-[11px] text-slate-500 mt-1">Expires {when(d.expiresAt)}</p>
             </div>
           ))}

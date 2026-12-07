@@ -5,7 +5,6 @@
   "paymentThrew": "Algo ha fallado al procesar el pago. No se te ha cobrado nada: inténtalo de nuevo o elige Paga al retirar.",
   "menuChangedFallback": "La carta cambió. Revisa tu pedido antes de hacerlo.",
   "loadingMenu": "Cargando la carta…",
-  "closedDemo": "Este servicio de demostración terminó: se acabó el horario del evento, exactamente como pasaría con uno real. Vuelve a abrir tu panel de demostración y elige “Empezar un nuevo servicio” para preparar otro. Tu carta se queda como está.",
   "menu": "Carta",
   "cardHeldUntil": "El monto queda retenido en tu tarjeta, sin cobrarse, hasta que {withTruck, select, yes {{truck}} other {el food truck}} confirme tu pedido.",
   "collectionTimeTitle": "Hora de retiro",

@@ -1,7 +1,7 @@
 {
   "subject": "Kynningin þín á HatchGrab — hér er tengillinn",
   "heading": "Kynningin þín er tilbúin",
-  "intro": "Hér er tengillinn á kynninguna sem við bjuggum til úr matseðlinum þínum. Pantaðu eins og viðskiptavinur og sjáðu svo pöntunina birtast á eldhússkjánum þínum. Engin innskráning — ýttu bara á tengilinn.",
+  "intro": "Hér er tengillinn á kynninguna sem við bjuggum til úr matseðlinum þínum. Pantaðu eins og viðskiptavinur og sjáðu svo pöntunina birtast í pantanayfirlitinu þínu. Engin innskráning — ýttu bara á tengilinn.",
   "button": "Opna kynninguna mína",
   "deletion": "Þetta er kynning, svo við geymum hana ekki: við eyðum henni og matseðlinum sem þú hlóðst upp {date}. Til að halda matseðlinum skaltu ýta á „Byrja frítt og halda matseðlinum“ í kynningunni áður en henni er eytt.",
   "deletionSoon": "Þetta er kynning, svo við geymum hana ekki: við eyðum henni og matseðlinum sem þú hlóðst upp eftir 24 klukkustundir. Til að halda matseðlinum skaltu ýta á „Byrja frítt og halda matseðlinum“ í kynningunni áður en henni er eytt."

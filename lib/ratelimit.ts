@@ -294,6 +294,16 @@ export const contactEmailRatelimit = new Ratelimit({
   prefix: 'hg_rl_contact_email',
 })
 
+// DEMO QUESTION tier — "Questions?" in the demo (demo-kitchen-4, 7 December 2026, lib/demo-question.ts). On top of the two contact
+// buckets above (the same ones the contact form spends), at most 5 questions an hour from ONE demo, keyed on its slug, so a demo
+// left open in a tab cannot fill the support inbox whichever addresses it rotates through. Fails OPEN, as the contact buckets do.
+export const demoQuestionRatelimit = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(5, '1 h'),
+  analytics: true,
+  prefix: 'hg_rl_demo_question',
+})
+
 // PAPERWORK tier — Manage › Paperwork's "Send to organiser" (paperwork-1, 4 November 2026). Keyed on the TRUCK (an
 // authenticated operator), like domainInstructionsRatelimit: the question is how much mail one truck may cause. 10 sends an
 // hour (each to at most 5 organisers, so at most 50 emails), rolling. The route fails CLOSED on an Upstash error: a send is

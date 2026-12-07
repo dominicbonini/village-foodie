@@ -6,7 +6,6 @@
     "paymentThrew": "Algo ha fallado al procesar el pago. No se te ha cobrado nada: inténtalo de nuevo o elige Paga al retirar.",
     "menuChangedFallback": "La carta cambió. Revisa tu pedido antes de hacerlo.",
     "loadingMenu": "Cargando la carta…",
-    "closedDemo": "Este servicio de demostración terminó: se acabó el horario del evento, exactamente como pasaría con uno real. Vuelve a abrir tu panel de demostración y elige “Empezar un nuevo servicio” para preparar otro. Tu carta se queda como está.",
     "menu": "Carta",
     "cardHeldUntil": "El monto queda retenido en tu tarjeta, sin cobrarse, hasta que {withTruck, select, yes {{truck}} other {el food truck}} confirme tu pedido.",
     "collectionTimeTitle": "Hora de retiro",
@@ -180,8 +179,7 @@
   },
   "demo": {
     "cashAndCollected": "Efectivo y retirado",
-    "welcomeIntro": "{sample, select, yes {Esta es una <b>carta de ejemplo</b> para que veas cómo funciona todo; sube la tuya cuando quieras para hacerla tuya.} other {Esta es tu propia carta, con tu imagen de marca, en un tablero real.}} Los pedidos que ya aparecen son ejemplos, para que veas un servicio con mucho movimiento.",
-    "walkBanner": "Demo · esta es tu carta, tal como la verán tus clientes. No se cobra nada y no se envía ningún correo."
+    "welcomeIntro": "{sample, select, yes {Esta es una <b>carta de ejemplo</b> para que veas cómo funciona todo; sube la tuya cuando quieras para hacerla tuya.} other {Esta es tu propia carta, con tu imagen de marca, en un tablero real.}} Los pedidos que ya aparecen son ejemplos, para que veas un servicio con mucho movimiento."
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Producto no disponible} not_collected {Pedido no retirado} wrong_or_missing_item {Producto equivocado o que falta} quality_issue {Problema de calidad} duplicate_payment {Pago duplicado} customer_cancelled {Cancelado por el cliente} other {Otro}}",
@@ -820,21 +818,13 @@
     }
   },
   "demoLinkEmail": {
-    "intro": "Aquí tienes el enlace a la demo que creamos con tu carta. Haz un pedido como uno de tus clientes y mira cómo llega a tu pantalla de cocina (KDS). No hace falta iniciar sesión: solo tienes que tocarlo.",
+    "intro": "Aquí tienes el enlace a la demo que creamos con tu carta. Haz un pedido como uno de tus clientes y mira cómo llega a tu panel. No hace falta iniciar sesión: solo tienes que tocarlo.",
     "deletion": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, el {date}. Para conservar tu carta, toca “Empezar gratis y conservar mi carta” en la demo antes de que se elimine.",
     "deletionSoon": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, en 24 horas. Para conservar tu carta, toca “Empezar gratis y conservar mi carta” en la demo antes de que se elimine."
   },
   "demoWalk": {
-    "paymentPanel": "Aquí tu cliente paga con tarjeta, Apple Pay o Google Pay, o elige pagar al retirar. En la demo no se cobra nada.",
-    "bubbleArrived": "El pedido que acabas de hacer llegó aquí al instante, con la hora de retiro. Toca Cocinar.",
-    "thatsIt": "Eso es HatchGrab: tus clientes piden desde el celular, tú lo ves aquí y ellos retiran sin hacer fila. Tu carta ya está configurada.",
     "startFree": "{months, plural, =0 {Empezar gratis y conservar mi carta} one {Empezar gratis durante # mes y conservar mi carta} many {Empezar gratis durante # de meses y conservar mi carta} other {Empezar gratis durante # meses y conservar mi carta}}",
-    "readyForCollection": "Listo para retirar",
-    "collectAt": "Retirar a las {time}",
-    "collectAsap": "Retirar cuanto antes",
-    "bandTitle": "Eso es HatchGrab. Tu carta ya está configurada.",
     "bandStart": "Empezar gratis y conservar mi carta",
-    "goneBody": "Las demos se eliminan después de un día. Puedes crear una nueva con tu carta en menos de un minuto.",
     "backToMenu": "Volver a la carta"
   },
   "paperwork": {

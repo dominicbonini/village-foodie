@@ -7,6 +7,10 @@
 // in the phone frame on the left, the dashboard framed on the right (/try/<slug>/dashboard). The guide follows the dashboard's own
 // buttons to Ready; the order then stays on the board as Ready and step 3 shows, unchanged.
 //
+// ⛔ demo-kitchen-4 (7 December 2026, docs/demo-kitchen-4-report.md): SCALED-BACK WORDING (Dominic approved it exactly) — only where
+// things are and what to tap. No "Step N of 3", no banner on the laptop, "That's it" after Ready, and "Questions?" (components/demo/
+// DemoQuestion.tsx) beside the next actions and on the "This demo has ended" page. The description of the steps below is demo-2's.
+//
 // THE THREE STEPS (as the approved "Demo walkthrough mockup" describes them — the mockup is a Claude artifact, not a repo
 // file, so this follows the brief's words):
 //   1 · order like one of your customers — the REAL demo order page (/trucks/<slug>/order), unchanged but for its demo
@@ -23,8 +27,8 @@
 // address, a link or an email. Its buttons are the real screen's (/api/dashboard/action), counted server-side there.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { DemoBoard, type WalkStatus } from '@/components/demo/DemoBoard'   // demo-kitchen-3: the real dashboard (was the kitchen screen)
-import { DemoModeBanner } from '@/components/DemoModeBanner'
 import { DemoGetStarted } from '@/components/DemoGetStarted'
+import { DemoQuestion } from '@/components/demo/DemoQuestion'   // demo-kitchen-4: "Questions?"
 import { useT, useTruckLocale } from '@/lib/i18n/use-t'
 import type { TimeSettings } from '@/lib/time-utils'
 import { demoWalkOrders, addDemoWalkOrder, clearDemoWalkOrders, demoEmailFor } from '@/lib/demo-board-build'
@@ -58,9 +62,9 @@ export function walkStep(order: WalkOrder | null): 1 | 2 | 3 | 4 {
   return 2
 }
 
-export function DemoWalkthrough({ slug, kitchenToken = null }: { slug: string; kitchenToken?: string | null }) {
+export function DemoWalkthrough({ slug, kitchenToken = null, questionToken = null }: { slug: string; kitchenToken?: string | null; questionToken?: string | null }) {
   const t = useT('demoWalk')
-  const tDemo = useT('demo')
+  const [asking, setAsking] = useState(false)   // demo-kitchen-4: the "Questions?" sheet / modal is open
   const wide = useSyncExternalStore(subscribeWide, readWide, () => false)
   const [view, setView] = useState<'order' | 'kitchen'>('order')
   const [phase, setPhase] = useState<Phase>('loading')
@@ -152,7 +156,11 @@ export function DemoWalkthrough({ slug, kitchenToken = null }: { slug: string; k
       className="w-full sm:w-auto bg-orange-600 hover:bg-orange-700 text-white font-black px-6 py-3 rounded-xl text-base shadow-sm"
     />
   )
-  const name = latest?.name || t('defaultName')
+  // demo-kitchen-4: "Questions?" — a link that opens the question sheet (phone) or modal (laptop).
+  const questionsLink = (className = 'text-slate-700 font-bold underline underline-offset-2') => (
+    <button type="button" onClick={() => setAsking(true)} className={className} data-questions-link>{t('questions')}</button>
+  )
+  const questionBox = asking ? <DemoQuestion slug={slug} renderToken={questionToken} variant={wide ? 'modal' : 'sheet'} onClose={() => setAsking(false)} /> : null
 
   if (phase === 'loading' || (phase === 'ready' && !wide && view === 'order')) {
     return <Centered><p className="text-slate-500 font-bold animate-pulse">{t('loading')}</p></Centered>
@@ -160,16 +168,17 @@ export function DemoWalkthrough({ slug, kitchenToken = null }: { slug: string; k
   if (phase === 'gone') {
     return (
       <Centered>
-        <div className="max-w-sm text-center">
+        <div className="max-w-sm text-center" data-demo-gone>
           <h1 className="text-xl font-black text-slate-900">{t('goneTitle')}</h1>
-          <p className="text-slate-600 text-sm mt-2">{t('goneBody')}</p>
           <a href="/" className="inline-block mt-5 bg-orange-600 hover:bg-orange-700 text-white font-black px-6 py-3 rounded-xl">{t('goneButton')}</a>
+          <div className="mt-4">{questionsLink()}</div>
         </div>
+        {questionBox}
       </Centered>
     )
   }
   if (phase === 'error' || !info) {
-    return <Centered><p className="text-slate-700 font-bold">{t('failed')}</p></Centered>
+    return <Centered><ErrorLine slug={slug} text={t('failed')} back={t('backToMenu')} /></Centered>
   }
 
   // ── LAPTOP: one page, phone on the left, the REAL kitchen screen on the right ─────────────────────────────
@@ -179,7 +188,7 @@ export function DemoWalkthrough({ slug, kitchenToken = null }: { slug: string; k
       <div className="min-h-dvh bg-slate-100 flex flex-col" data-walkthrough="wide">
         {/* site-chrome-1 (5 November 2026): the focused flows' logo-only header — the wordmark links home (inert in the app). */}
         <header className="bg-slate-900 px-4 py-3 shrink-0" data-flow-header><FlowLogo variant="header" /></header>
-        <DemoModeBanner message={tDemo('walkBanner')} />
+        {/* demo-kitchen-4: no demo banner here — the order page's strip says "Demo", the dashboard's header carries its marker. */}
         <StepBar step={step} labels={[t('barOrder'), t('barArrives'), t('barReady')]} />
         <div className="flex-1 w-full max-w-[1440px] mx-auto px-6 py-6 grid grid-cols-[400px_1fr] gap-8 items-start">
           <div>
@@ -190,7 +199,6 @@ export function DemoWalkthrough({ slug, kitchenToken = null }: { slug: string; k
                 <div className="absolute inset-0 bg-white flex flex-col items-center justify-center text-center px-6" data-phone-ready>
                   <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-3xl mb-4" aria-hidden>✓</div>
                   <p className="text-xl font-black text-slate-900">{t('phoneReadyTitle')}</p>
-                  <p className="text-slate-600 mt-1">{t('phoneReadyBody')}</p>
                 </div>
               )}
             </div>
@@ -206,15 +214,17 @@ export function DemoWalkthrough({ slug, kitchenToken = null }: { slug: string; k
         {step === 4 && (
           <div className="sticky bottom-0 z-10 bg-white border-t border-slate-200 shadow-[0_-8px_24px_rgba(15,23,42,0.08)]" data-walk-band>
             <div className="max-w-[1440px] mx-auto px-6 py-6 flex items-center justify-between gap-6">
-              <p className="text-xl font-black text-slate-900">{t('bandTitle')}</p>
-              <div className="flex items-center gap-4 shrink-0">
+              <p className="text-xl font-black text-slate-900">{t('thatsIt')}</p>
+              <div className="flex items-center gap-5 shrink-0">
                 {startFree('band')}
                 <button type="button" onClick={() => { if (latest) setSeenReady(latest.orderKey); setFrameKey(k => k + 1) }}
                   className="text-slate-700 font-bold underline underline-offset-2">{t('orderAgain')}</button>
+                {questionsLink()}
               </div>
             </div>
           </div>
         )}
+        {questionBox}
       </div>
     )
   }
@@ -226,18 +236,30 @@ export function DemoWalkthrough({ slug, kitchenToken = null }: { slug: string; k
       <div className="flex-1 min-h-0 relative bg-slate-50" data-kitchen>
         {kitchenToken
           ? <DemoBoard token={kitchenToken} slug={slug} mode="inline" onStatuses={setLive} />
-          : <Centered><p className="text-slate-700 font-bold">{t('failed')}</p></Centered>}
+          : <Centered><ErrorLine slug={slug} text={t('failed')} back={t('backToMenu')} /></Centered>}
       </div>
       {step === 4 && latest && (
         <div className="fixed inset-x-0 bottom-0 z-[70] bg-white rounded-t-3xl shadow-[0_-8px_30px_rgba(0,0,0,0.25)] px-5 pt-5"
-          style={{ paddingBottom: 'max(20px, env(safe-area-inset-bottom))' }} data-walk-sheet role="dialog" aria-label={t('step3')}>
-          <p className="text-xs font-black uppercase tracking-wide text-orange-600">{t('step3')}</p>
-          <p className="text-lg font-black text-slate-900 mt-1">{t('told', { name })}</p>
-          <p className="text-sm text-slate-600 mt-2">{t('thatsIt')}</p>
+          style={{ paddingBottom: 'max(20px, env(safe-area-inset-bottom))' }} data-walk-sheet role="dialog" aria-label={t('thatsIt')}>
+          <p className="text-xl font-black text-slate-900">{t('thatsIt')}</p>
           <div className="mt-4">{startFree('sheet')}</div>
-          <a href={`/trucks/${encodeURIComponent(slug)}/order`} className="block text-center mt-3 text-slate-700 font-bold underline underline-offset-2">{t('tryAnother')}</a>
+          <div className="mt-3 flex items-center justify-center gap-6">
+            <a href={`/trucks/${encodeURIComponent(slug)}/order`} className="text-slate-700 font-bold underline underline-offset-2">{t('tryAnother')}</a>
+            {questionsLink()}
+          </div>
         </div>
       )}
+      {questionBox}
+    </div>
+  )
+}
+
+/** demo-kitchen-4: "Something went wrong. Try again." and "Back to the menu" (the demo's order page). */
+function ErrorLine({ slug, text, back }: { slug: string; text: string; back: string }) {
+  return (
+    <div className="text-center" data-demo-error>
+      <p className="text-slate-700 font-bold">{text}</p>
+      <a href={`/trucks/${encodeURIComponent(slug)}/order`} target="_top" className="inline-block mt-3 text-slate-700 font-bold underline underline-offset-2">{back}</a>
     </div>
   )
 }

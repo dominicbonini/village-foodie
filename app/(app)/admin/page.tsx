@@ -380,7 +380,7 @@ export default function AdminPage() {
   const [cleanupRun, setCleanupRun] = useState<{
     run_at: string; ok: boolean; expired_deleted: number; orphans_deleted: number
     error: string | null; gap_mins: number | null; ageMins: number | null
-  } | null | 'unknown'>('unknown')
+  } | null | 'unknown' | 'unreadable'>('unknown')
 
 
   const showToast = (msg: string) => { setToast(msg); setTimeout(() => setToast(null), 3000) }
@@ -451,8 +451,11 @@ export default function AdminPage() {
       const mainP = fetch('/api/admin', { headers: h })
       const discP = fetch('/api/admin?section=discovery', { headers: h })
       // Best-effort: never let a missing cleanup log break the admin page. Applied whenever it lands.
+      // demo-kitchen-4 (7 December 2026): "never run" ONLY when the log answered and holds no run. A refused or failed request, or
+      // an answer without `lastRun`, is 'unreadable' — it used to fall through to null and read "never run", which is not what it knew.
       fetch('/api/admin?section=demo_cleanup', { headers: h })
-        .then(r => r.json()).then(d => setCleanupRun(d.lastRun ?? null)).catch(() => setCleanupRun(null))
+        .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then(d => setCleanupRun(d && !d.unreadable && 'lastRun' in d ? (d.lastRun ?? null) : 'unreadable')).catch(() => setCleanupRun('unreadable'))
       let res: Response
       try { res = await mainP }
       catch (e) {
@@ -1197,6 +1200,9 @@ export default function AdminPage() {
                   open — a health signal on a page nobody visits detects nothing. Red once the last run is
                   older than 3h (hourly schedule ⇒ two consecutive misses). */}
               {cleanupRun !== 'unknown' && (() => {
+                if (cleanupRun === 'unreadable') {
+                  return <span className="text-[11px] text-amber-700" title="The page could not read the demo-cleanup log just now — this says nothing about whether the job ran. Reload to try again." data-cleanup-status="unreadable">🧹 cleanup: status unavailable</span>
+                }
                 if (!cleanupRun) {
                   return <span className="text-[11px] text-slate-400" title="No demo-cleanup run recorded yet (migration applied?)">🧹 cleanup: never run</span>
                 }
@@ -1247,16 +1253,22 @@ export default function AdminPage() {
                     1024px laptop (content box 992px) it came out of the narrowest columns, not out of Name's flex: Name 11 → 10, Plan
                     5.5 → 5, the five tickbox columns 4 → 3.5 (a 16px checkbox), Dashboard and Manage 5 → 4.5 (one icon each). The sum
                     is 61.5rem (984px); `table-fixed` still spreads it over a wider container, so a monitor has no empty band. */}
+                {/* ⚠️ demo-kitchen-4 (7 December 2026): Created (UK) and Country are TWO columns with their own headings (Dominic). Each
+                    is 5.5rem and may wrap onto a second line at 1024px ("6 Dec 2026," / "19:15"; "United Kingdom" / "GB") — from 1280px
+                    `table-fixed`'s proportional spread gives both one line, so the laptop (1512) and a monitor (1920) look the same.
+                    The width came from Name 10 → 9, Plan 5 → 4.5 and the five tickbox columns 3.5 → 3.25 (a 16px checkbox). Sum
+                    61.25rem (980px): still the whole table on a 1024px laptop's 992px content box. */}
                 <colgroup>
-                  <col style={{ width: '10rem' }} />{/* Name — fixed base so it never collapses to 0 on mobile (table-fixed); flexes wider on desktop */}
-                  <col style={{ width: '8.5rem' }} />{/* demo-kitchen-3: Created (UK) / Country */}
+                  <col style={{ width: '9rem' }} />{/* Name — fixed base so it never collapses to 0 on mobile (table-fixed); flexes wider on desktop */}
+                  <col style={{ width: '5.5rem' }} />{/* demo-kitchen-4: Created (UK) */}
+                  <col style={{ width: '5.5rem' }} />{/* demo-kitchen-4: Country */}
                   <col style={{ width: '4rem' }} />{/* Active */}
-                  <col style={{ width: '5rem' }} />{/* Plan */}
-                  <col style={{ width: '3.5rem' }} />{/* VF · Map */}
-                  <col style={{ width: '3.5rem' }} />{/* VF · Ordering */}
-                  <col style={{ width: '3.5rem' }} />{/* HG · Map */}
-                  <col style={{ width: '3.5rem' }} />{/* HG · Ordering */}
-                  <col style={{ width: '3.5rem' }} />{/* Exclude? */}
+                  <col style={{ width: '4.5rem' }} />{/* Plan */}
+                  <col style={{ width: '3.25rem' }} />{/* VF · Map */}
+                  <col style={{ width: '3.25rem' }} />{/* VF · Ordering */}
+                  <col style={{ width: '3.25rem' }} />{/* HG · Map */}
+                  <col style={{ width: '3.25rem' }} />{/* HG · Ordering */}
+                  <col style={{ width: '3.25rem' }} />{/* Exclude? */}
                   <col style={{ width: '4.5rem' }} />{/* Dashboard */}
                   <col style={{ width: '4.5rem' }} />{/* Manage */}
                   <col style={{ width: '7.5rem' }} />{/* Actions — widened for "Create account" (was 5rem, sized for "Edit") */}
@@ -1266,8 +1278,10 @@ export default function AdminPage() {
                   {/* Row 1 — groups (sticky top-0). Site names span the two Map|Ordering sub-columns. */}
                   <tr>
                     <th rowSpan={2} className="sticky top-0 left-0 z-30 h-9 bg-slate-100 text-left font-bold px-3 align-middle">Name</th>
-                    {/* demo-kitchen-3: when the row was created (UK time) and its country — demos included, visible without scrolling. */}
-                    <th rowSpan={2} className="sticky top-0 z-20 h-9 bg-slate-100 text-left font-bold px-2 align-middle border-l border-slate-200 leading-tight normal-case">Created (UK)<span className="block font-medium text-slate-400">Country</span></th>
+                    {/* demo-kitchen-3: when the row was created (UK time) and its country — demos included, visible without scrolling.
+                        demo-kitchen-4: two columns, each with its own heading. */}
+                    <th rowSpan={2} className="sticky top-0 z-20 h-9 bg-slate-100 text-left font-bold px-2 align-middle border-l border-slate-200 leading-tight normal-case" data-th-created>Created (UK)</th>
+                    <th rowSpan={2} className="sticky top-0 z-20 h-9 bg-slate-100 text-left font-bold px-2 align-middle border-l border-slate-200 leading-tight normal-case" data-th-country>Country</th>
                     <th rowSpan={2} className="sticky top-0 z-20 h-9 bg-slate-100 text-center font-bold px-2 align-middle border-l border-slate-200">Active</th>
                     <th rowSpan={2} className="sticky top-0 z-20 h-9 bg-slate-100 text-left font-bold px-3 align-middle border-l border-slate-200">Plan</th>
                     <th colSpan={2} className="sticky top-0 z-20 h-9 bg-slate-100 text-center font-bold px-2 border-l border-slate-200">Village Foodie</th>
@@ -1359,16 +1373,13 @@ export default function AdminPage() {
                             </span>
                           )}
                         </td>
-                        {/* demo-kitchen-3: Created (UK time, as Admin › Demos writes it) over Country (name and code). */}
-                        <td className="px-2 py-2 border-l border-slate-100 text-xs leading-tight" data-truck-created-country>
+                        {/* demo-kitchen-3: Created (UK time, as Admin › Demos writes it) and Country (name and code).
+                            demo-kitchen-4: each in its own column; either may wrap onto a second line at 1024px, never cut. */}
+                        <td className="px-2 py-2 border-l border-slate-100 text-xs leading-tight text-slate-700" data-truck-created>{whenUK(isOp ? r.op.created_at : r.dt.created_at)}</td>
+                        <td className="px-2 py-2 border-l border-slate-100 text-xs leading-tight text-slate-700 break-words" data-truck-country>
                           {(() => {
-                            const created = isOp ? r.op.created_at : r.dt.created_at
                             const code = isOp ? r.op.country : r.dt.country
-                            const name = countryName(code)
-                            return (<>
-                              <span className="block text-slate-700 whitespace-nowrap" data-truck-created>{whenUK(created)}</span>
-                              <span className="block text-slate-500 truncate" data-truck-country title={name && code ? `${name} ${code}` : undefined}>{name ?? '—'}{code && <span className="ml-1 font-mono text-[10px] text-slate-400">{code.toUpperCase()}</span>}</span>
-                            </>)
+                            return (<>{countryName(code) ?? '—'}{code && <span className="ml-1 font-mono text-[10px] text-slate-400">{code.toUpperCase()}</span>}</>)
                           })()}
                         </td>
                         {/* Active — ON-AIR kill-switch (operator only). Confirm before taking a truck OFFLINE

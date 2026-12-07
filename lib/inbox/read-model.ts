@@ -24,6 +24,25 @@ const fail = (what: string, e: { message: string } | null) => { if (e) throw new
 export const readable = (t: unknown) => stripQuotedHistory(s(t), 200_000).trim() || s(t).trim()
 const OUT_DONE = ['sent', 'uncertain', 'sending']
 
+/** demo-kitchen-4: "Demo question · Pizza Gusto · Belgium BE · Dutch · 12 menu items · built 6 Dec 2026, 19:15" (UK time), or null
+ *  for a contact-form message. Read from contact_messages.demo (lib/demo-question.ts writes it). */
+export function demoLabel(v: unknown): string | null {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null
+  const d = v as Record<string, unknown>
+  const name = (t: 'region' | 'language', code: string) => { try { return new Intl.DisplayNames(['en-GB'], { type: t }).of(code) ?? code } catch { return code } }
+  const parts = ['Demo question']
+  if (s(d.truck_name).trim()) parts.push(s(d.truck_name).trim())
+  if (s(d.country)) parts.push(`${name('region', s(d.country))} ${s(d.country)}`)
+  if (s(d.language)) parts.push(name('language', s(d.language).split('-')[0]))
+  if (typeof d.menu_items === 'number') parts.push(`${d.menu_items} menu item${d.menu_items === 1 ? '' : 's'}`)
+  if (s(d.created_at)) {
+    const at = new Date(s(d.created_at))
+    if (!Number.isNaN(at.getTime())) parts.push(`built ${at.toLocaleString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}`)
+  }
+  if (d.expired === true) parts.push('demo already ended')
+  return parts.join(' · ')
+}
+
 export interface InboxSettings { aliases: string[]; replyFromAlias: boolean }
 export async function readInboxSettings(db: SupabaseClient): Promise<InboxSettings> {
   const { data, error } = await db.from('outreach_settings').select('key, value').in('key', [ALIASES_KEY, REPLY_FROM_ALIAS_KEY])
@@ -178,9 +197,14 @@ async function enquiries(db: SupabaseClient, now: Date, aliases: string[], onlyE
   const contactIds = enqs.map(e => s(e.contact_message_id)).filter(Boolean)
   const business = new Map<string, string>()
   if (contactIds.length) {
-    const { data: c, error: e3 } = await db.from('contact_messages').select('id, business_name').in('id', contactIds)
+    // demo-kitchen-4 (20261154): a question asked from the demo carries the demo's context — shown where the organisation goes.
+    const { data: c, error: e3 } = await db.from('contact_messages').select('id, business_name, demo').in('id', contactIds)
     fail('contact messages', e3)
-    for (const r of (c ?? []) as Row[]) if (s(r.business_name).trim()) business.set(s(r.id), s(r.business_name).trim())
+    for (const r of (c ?? []) as Row[]) {
+      const demo = demoLabel(r.demo)
+      if (demo) business.set(s(r.id), demo)
+      else if (s(r.business_name).trim()) business.set(s(r.id), s(r.business_name).trim())
+    }
   }
   const truckIds = [...new Set(enqs.map(e => s(e.truck_id)).filter(Boolean))]
   const truckName = new Map<string, string>()

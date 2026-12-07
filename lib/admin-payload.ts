@@ -101,10 +101,10 @@ export async function adminDiscovery(): Promise<{ discoveryTrucks: Record<string
 }
 
 /** section=demo_cleanup: the last demo-cleanup run, with its age computed on the server. Best effort: null, never a 500. */
-export async function adminDemoCleanup(): Promise<{ lastRun: Record<string, unknown> | null }> {
+export async function adminDemoCleanup(): Promise<{ lastRun: Record<string, unknown> | null; unreadable?: true }> {
   try {
     const supabase = await db()
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('demo_cleanup_log')
       .select('run_at, ok, expired_deleted, orphans_deleted, error, gap_mins')
       .order('run_at', { ascending: false })
@@ -112,9 +112,11 @@ export async function adminDemoCleanup(): Promise<{ lastRun: Record<string, unkn
       .maybeSingle()
     // Age computed HERE, not in the client's render: Date.now() during render is impure, and the server clock is the better
     // reference anyway.
+    // demo-kitchen-4 (7 December 2026): a read that FAILED is not "no run" — the page shows "status unavailable", not "never run".
+    if (error) return { lastRun: null, unreadable: true }
     const ageMins = data?.run_at ? Math.round((Date.now() - new Date(data.run_at as string).getTime()) / 60000) : null
     return { lastRun: data ? { ...data, ageMins } : null }
   } catch {
-    return { lastRun: null }
+    return { lastRun: null, unreadable: true }
   }
 }
