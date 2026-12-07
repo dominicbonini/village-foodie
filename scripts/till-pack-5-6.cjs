@@ -438,6 +438,10 @@ export { POST as archivePOST } from '@/app/api/till/archive/route'`)
     // ⚠️ RE-PINNED (demo-kitchen-3, 7 December 2026): its new demo / demoWalk keys and the link email's reworded instruction, set aside likewise.
     const drop = (ns, keys) => { if (o[ns]) { o = { ...o, [ns]: { ...o[ns] } }; for (const k of keys) delete o[ns][k] } }
     drop('demo', ['slimBanner', 'slimStart', 'marker']); drop('demoWalk', ['step1Short', 'boardTitle', 'boardArrived', 'boardReady']); drop('demoLinkEmail', ['deletion', 'deletionSoon'])
+    // ⚠️ RE-PINNED (demo-kitchen-4, 7 December 2026): Dominic's scaled-back demo wording rewrote the walkthrough's words (the whole demoWalk
+    // namespace), removed demo.walkBanner and order.closedDemo / demoFormNote, and reworded the link email's intro — set aside likewise.
+    if (o.demoWalk) { o = { ...o }; delete o.demoWalk }
+    drop('demo', ['walkBanner']); drop('order', ['closedDemo', 'demoFormNote']); drop('demoLinkEmail', ['intro'])
     return o
   }
   const msgOther = msgFiles.filter(f => { const now = noDk2(noCols(noFit(JSON.parse(read(f))))); const was = noDk2(noCols(noFit(JSON.parse(git('show', `${START}:${f}`))))); delete now.emailTillArchive; return J(now) !== J(was) })

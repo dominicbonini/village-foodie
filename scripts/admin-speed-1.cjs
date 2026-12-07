@@ -180,7 +180,8 @@ async function checks(code, quiet) {
   // ⚠️ RE-PINNED (demo-kitchen-3, 7 December 2026, docs/demo-kitchen-3-report.md): Admin › Trucks' new Created / Country column reads two more
   // discovery fields, created_at and country — still only what the page reads (the trucks read gains created_at likewise).
   t('section=discovery sends only the fields the page reads (the six, plus created_at and country for Admin › Trucks\' Created / Country)', /\.select\('id, name, hatchgrab_truck_id, show_on_vf, show_on_hg, excluded, created_at, country'\)/.test(lib)
-    && /data-truck-created>\{whenUK\(created\)\}/.test(fs.readFileSync(path.join(REPO, 'app/(app)/admin/page.tsx'), 'utf8')))
+    // demo-kitchen-4 (7 December 2026): Created and Country are two columns now — the same two fields, read in one cell each.
+    && /data-truck-created>\{whenUK\(isOp \? r\.op\.created_at : r\.dt\.created_at\)\}/.test(fs.readFileSync(path.join(REPO, 'app/(app)/admin/page.tsx'), 'utf8')))
   const page = fs.readFileSync(path.join(REPO, 'app/(app)/admin/page.tsx'), 'utf8')
   const load = page.slice(page.indexOf('  const load = async ('), page.indexOf('  const update = async (truckId'))
   t('🔴 the page no longer asks check_admin before loading', !/section=check_admin/.test(page))

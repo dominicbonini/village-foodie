@@ -669,7 +669,9 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
       /data-th-created>Created \(UK\)<\/th>/.test(adm) && /data-truck-created>\{whenUK\(isOp \? r\.op\.created_at : r\.dt\.created_at\)\}/.test(adm)
       && /TRUCK_COLUMNS = 'id,name,slug,country,timezone,created_at,/.test(pay) && /excluded, created_at, country'\)/.test(pay) && /timeZone: 'Europe\/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'/.test(fmt))
     const widths = [...(adm.slice(adm.indexOf('<colgroup>'), adm.indexOf('</colgroup>')).matchAll(/width: '([\d.]+)rem'/g))].map(m => Number(m[1]))
-    t('(D) …and the whole table still fits a 1024px laptop (sum ≤ 62rem = 992px, the content box there)', widths.length === 13 && widths.reduce((a, b) => a + b, 0) <= 62, JSON.stringify(widths))
+    // demo-kitchen-4: "fits a 1024px laptop" was wrong (the admin body's 32px padding leaves 958px there); the rule now is the sum Admin
+    // › Trucks was given — 62.75rem, the whole table from a ~1090px window, one line per date on the 1512 laptop (demo-2-screens measures it).
+    t('(D) …and the table\'s columns sum to 62.75rem at most (the whole table from a ~1090px window; Created 6.5rem and Country 6rem, one line each on the laptop)', widths.length === 13 && widths.reduce((a, b) => a + b, 0) <= 62.75 && widths[1] === 6.5 && widths[2] === 6, JSON.stringify(widths))
     const modal = read('components/admin/CreateDemoModal.tsx'), prov = read('app/api/admin/provision-demo/route.ts')
     t('(F) Create Demo and the admin demo panel offer /try/<slug>; no dashboard or kitchen-screen link and no dashboard token in the response; a demo row in Admin › Trucks opens /try/<slug>',
       /walkthrough: `\/try\/\$\{result\.slug\}`/.test(prov) && !/dashboard: `\/dashboard\/|kds: `\/dashboard\/|dashboard_token: result\.dashboardToken/.test(prov)

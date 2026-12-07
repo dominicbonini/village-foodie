@@ -1253,15 +1253,17 @@ export default function AdminPage() {
                     1024px laptop (content box 992px) it came out of the narrowest columns, not out of Name's flex: Name 11 → 10, Plan
                     5.5 → 5, the five tickbox columns 4 → 3.5 (a 16px checkbox), Dashboard and Manage 5 → 4.5 (one icon each). The sum
                     is 61.5rem (984px); `table-fixed` still spreads it over a wider container, so a monitor has no empty band. */}
-                {/* ⚠️ demo-kitchen-4 (7 December 2026): Created (UK) and Country are TWO columns with their own headings (Dominic). Each
-                    is 5.5rem and may wrap onto a second line at 1024px ("6 Dec 2026," / "19:15"; "United Kingdom" / "GB") — from 1280px
-                    `table-fixed`'s proportional spread gives both one line, so the laptop (1512) and a monitor (1920) look the same.
-                    The width came from Name 10 → 9, Plan 5 → 4.5 and the five tickbox columns 3.5 → 3.25 (a 16px checkbox). Sum
-                    61.25rem (980px): still the whole table on a 1024px laptop's 992px content box. */}
+                {/* ⚠️ demo-kitchen-4 (7 December 2026): Created (UK) and Country are TWO columns with their own headings (Dominic):
+                    6.5rem and 6rem, so on the 1512px laptop and a 1920px monitor every date ("6 Dec 2026, 19:15"; Safari "… at 19:15")
+                    and country ("Belgium BE") is on ONE line — the same layout on both, `table-fixed` spreading the rest. Narrower
+                    screens wrap them onto two lines rather than cutting them. Name 10 → 9, Plan 5 → 4.5, the five tickbox columns
+                    3.5 → 3.25 (a 16px checkbox). Sum 62.75rem (1004px): the whole table shows from a ~1090px window (the admin body has
+                    32px side padding and the box a scrollbar); below that the box scrolls sideways, as it did. ⚠️ demo-kitchen-3's
+                    note above said 1024px — that was wrong (it measured 992px of content; the body padding leaves 958px). */}
                 <colgroup>
                   <col style={{ width: '9rem' }} />{/* Name — fixed base so it never collapses to 0 on mobile (table-fixed); flexes wider on desktop */}
-                  <col style={{ width: '5.5rem' }} />{/* demo-kitchen-4: Created (UK) */}
-                  <col style={{ width: '5.5rem' }} />{/* demo-kitchen-4: Country */}
+                  <col style={{ width: '6.5rem' }} />{/* demo-kitchen-4: Created (UK) */}
+                  <col style={{ width: '6rem' }} />{/* demo-kitchen-4: Country */}
                   <col style={{ width: '4rem' }} />{/* Active */}
                   <col style={{ width: '4.5rem' }} />{/* Plan */}
                   <col style={{ width: '3.25rem' }} />{/* VF · Map */}
@@ -1374,7 +1376,7 @@ export default function AdminPage() {
                           )}
                         </td>
                         {/* demo-kitchen-3: Created (UK time, as Admin › Demos writes it) and Country (name and code).
-                            demo-kitchen-4: each in its own column; either may wrap onto a second line at 1024px, never cut. */}
+                            demo-kitchen-4: each in its own column; one line from the laptop up, wrapping (never cut) below. */}
                         <td className="px-2 py-2 border-l border-slate-100 text-xs leading-tight text-slate-700" data-truck-created>{whenUK(isOp ? r.op.created_at : r.dt.created_at)}</td>
                         <td className="px-2 py-2 border-l border-slate-100 text-xs leading-tight text-slate-700 break-words" data-truck-country>
                           {(() => {

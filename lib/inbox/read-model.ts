@@ -24,7 +24,7 @@ const fail = (what: string, e: { message: string } | null) => { if (e) throw new
 export const readable = (t: unknown) => stripQuotedHistory(s(t), 200_000).trim() || s(t).trim()
 const OUT_DONE = ['sent', 'uncertain', 'sending']
 
-/** demo-kitchen-4: "Demo question · Pizza Gusto · Belgium BE · Dutch · 12 menu items · built 6 Dec 2026, 19:15" (UK time), or null
+/** demo-kitchen-4: "Demo question · Frituur Bart · Belgium BE · Dutch · 12 menu items · built 6 Dec 2026, 19:15" (UK time), or null
  *  for a contact-form message. Read from contact_messages.demo (lib/demo-question.ts writes it). */
 export function demoLabel(v: unknown): string | null {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return null

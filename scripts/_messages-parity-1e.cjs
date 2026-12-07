@@ -391,6 +391,7 @@ const LEGAL_RE = /\bUK law\b|\blaw requires\b|\bby law\b|\blegally\b|\blegal(ly)
   for (const k of ['demoLinkEmail.deletion', 'demoLinkEmail.deletionSoon']) NEW_WORDING[k] = 'demo-kitchen-3: the link email\'s keep-your-menu instruction names "Start free, keep my menu" (Dominic, 7 Dec)'
 }
 
+
 module.exports = function area({ t, head }) {
   head(`Phase 1e · the HatchGrab marketing words that moved into messages/ — BEFORE (${BEFORE_REF}) against AFTER`)
   const F = W.catalogues('F'), A = W.catalogues('A')
@@ -478,7 +479,10 @@ module.exports = function area({ t, head }) {
     const isStageA = k => { const c = stageAChange(k); return !!c && c.before === diff[k].before && c.after === diff[k].after }
     // ⚠️ RE-PINNED (ireland-1, 20 October 2026): ireland-1's two tradeArea rewordings (W.isIE1 — exact before / after) are
     // not Phase 1e's; both must show exactly as recorded.
-    const unnamed = Object.keys(diff).filter(k => !isStageA(k) && !W.isIE1(diff[k]) && (!named[k] || named[k].before !== diff[k].before || named[k].after !== diff[k].after))
+    // ⚠️ RE-PINNED (demo-kitchen-4, 7 December 2026): the two order-page keys it REMOVED (DK4_REMOVED: order.closedDemo, order.demoFormNote)
+    // have no text left — named only while they are absent from messages/en-GB.json.
+    const DK4_REMOVED = ['order.closedDemo', 'order.demoFormNote']
+    const unnamed = Object.keys(diff).filter(k => !isStageA(k) && !W.isIE1(diff[k]) && !(DK4_REMOVED.includes(k) && diff[k].after == null) && (!named[k] || named[k].before !== diff[k].before || named[k].after !== diff[k].after))
     const ie1 = Object.keys(W.IE1_REWORDED)
     t(`ireland-1's tradeArea rewordings differ exactly as recorded (${ie1.length})`, ie1.every(k => W.isIE1(diff[k])), ie1.filter(k => !W.isIE1(diff[k])).join(', '))
     // ⚠️ RE-PINNED (pricing-pages, Stage B, 20 October 2026): a named key a plan stage REMOVED (W.LP2.stageA().removed — Stage B
