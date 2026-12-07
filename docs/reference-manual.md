@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V16.44
+HatchGrab Engineering Reference Manual · V16.45
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 16.44**
+**Version 16.45**
 
 November 2026
 
@@ -126,7 +126,7 @@ create DDL run on **copies** of the tables, or in a transaction that does nothin
 every transaction sets `lock_timeout` (2 s) and `statement_timeout`; the real change is applied in one short step. forecast-1 and
 forecast-2 each held live table locks for 10–12 s while testing.
 
-# Open items (V16.44, 30 November 2026) — THE ONLY CURRENT LIST
+# Open items (V16.45, 7 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -507,6 +507,18 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
       answers): a read-only look, then a fix and a VACUUM.
 69. **Harness notes:** `till-pack-2` fails one check against `origin/main` (pre-existing); `event-types-render` flips on two font
     measurements between sweeps (try a fresh `next build` before the next sweep).
+70. **The chalkboard section onto the landing** (when the designer's Figma arrives; Dominic, 7 Dec):
+    - 🔴 **Check the phone flip on a real iPhone** (headless WebKit draws no 3D).
+    - Move `CHALKBOARD_COPY` into the message files (a landing namespace), translated only for locales used by enabled countries.
+    - Pass `money` from the country's settings (`moneyFormatOf`); today only GB is known client-side.
+    - Load it with `next/dynamic` below the hero, inside `MarketingFrame`'s `DemoModalProvider` / `DemoModal`.
+    - Add `scripts/chalkboard-section-1-screens.cjs` to the sweep's by-hand list in `scripts/harnesses.json`.
+    - Optional: hand a photo dropped on the upload box into the pop-up (needs a demo-file edit; today the visitor picks it again).
+    - Commit the chalkboard files (left uncommitted by both workstreams).
+71. **The landing's font families:** the live landing already loads 3 (Archivo, Public Sans, Courier Prime) against §87.1's "≤ 2";
+    Caveat (late-loaded) is the one agreed exception. Settle the rest when the redesign is built.
+72. **The animated feature cards ("What it does")** — design on the canvas; build when the Figma arrives; Dominic to approve the two
+    WhatsApp replies ("Market Square, 5pm to 9pm. See you there!", "Churros or brownies, from £4.") first.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -758,6 +770,41 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V16.45 — 7 December 2026 — **THE "CHALKBOARD → ONLINE MENU" LANDING SECTION BUILT STANDALONE (NOT ON THE LANDING): ANIMATED ONCE ON SCROLL, ONE FLIPPING CARD ON PHONES, CAVEAT LOADED LATE, ORANGE BUTTONS 19 PX BOLD**
+
+- **Why:** a new section for the landing redesign — a photo of a truck's chalkboard turns into its online menu. **Background work
+  only** (Dominic, 7 Dec): it is built as standalone files now and will be fitted into the designer's new Figma when that arrives.
+  Nothing on the landing changed.
+- **The design (Dominic's decisions, 7 Dec, on the design canvas):**
+  - **Chalkboard:** brown wooden frame (`#8B5A2B`), solid black board, all writing pure white; title **"MENU"** (not "Our menu" —
+    a truck wouldn't write "Your menu" on its own board). No A-frame legs.
+  - **Menu card:** navy, title **"YOUR ONLINE MENU"**, button **"Place order"** (the order page's own words; not "Test Order Live" or
+    "Try ordering"); **no "READY" tag**.
+  - **Camera:** a classic black / grey camera with a yellow flash that bursts (rays + glow) — on the board's **top-left**, so the eye
+    reads camera → board → arrow → menu.
+  - **Upload:** directly under the subtitle ("…right here"), a dashed orange drop box with "Drag your chalkboard photo or click to
+    browse" + **"Choose Photo"**; on phones only a full-width "Choose Photo" button (no drag on phones).
+  - **Animation plays once**, when the section scrolls into view, and stops on the finished menu.
+- **chalkboard-section-1** (new files only; branch batch-2; uncommitted): `components/public/landing/ChalkboardToMenu.tsx`,
+  `chalkboard-to-menu.module.css`, `chalkboard-copy.ts`; preview `app/(app)/dev/chalkboard-section/page.tsx` (gated by
+  `app/(app)/dev/layout.tsx`); `scripts/chalkboard-section-1-screens.cjs`. All three buttons open the existing "Upload my menu" pop-up
+  through `<DemoCta>`; no demo file edited. CSS keyframes + `IntersectionObserver` only, no new dependency. Built while another session
+  ran in the same repo (new files only, no git, no `next dev`).
+- **chalkboard-section-2** (same files): Dominic's two decisions —
+  - **Caveat is an agreed exception to the font budget, loaded late:** applied only when the section is within 800 px of the viewport;
+    72.8 KB, one variable file; no layout shift.
+  - **Brand orange `#F26B1D` with white text (3.05:1) is kept, on condition every orange button's text is ≥ 19 px bold at every width**
+    (WCAG AA large text, 3:1).
+  - The 940–1199 px CSS `zoom` replaced by a compact row at real text sizes.
+- **Checks:** `tsc` 0 errors; lint clean; curl 200; screenshot script **server mode 120 / 0** (including the real pop-up from all three
+  buttons), standalone 112 / 0, Chromium + WebKit. **The phone flip still needs a real-iPhone check** (headless WebKit draws no 3D).
+- **Also designed, not built:** an animated "Built for food trucks, not restaurants" feature-card section (same canvas, artboard
+  "What it does – animated"): collection times (12:15 → 12:30 selected, 12:45 then crossed out), "[4] pizzas every [10] minutes" on
+  kitchen capacity, WhatsApp question → typing → reply (×2), and No signal (wifi → crossed out → "Ordering paused"), one card at a time;
+  layout with the two small cards stacked beside WhatsApp. The WhatsApp replies are draft wording awaiting Dominic's approval. Built
+  only when its Figma arrives.
+- **OBSERVED when applying (7 Dec, read-only, section E):** the chalkboard files exist and are uncommitted (`git status`: `?? app/(app)/dev/chalkboard-section/`, `?? components/public/landing/`, `?? docs/chalkboard-section-1/`, `?? scripts/chalkboard-section-1-screens.cjs`; none tracked); `chalkboard-to-menu.module.css` has no `zoom` rule (the word appears only in two comments); `ChalkboardToMenu.tsx` sets `rootMargin: CHALK_MARGIN` with `const CHALK_MARGIN = '800px 0px'`; nothing under `app/(public)` or `components/landing/` imports `ChalkboardToMenu` (only the dev preview and the script do). Matches the delta.
 
 ## V16.44 — 30 November 2026 — **FORECASTING: SOLD-OUTS, RENAMES, PAUSES AND WEATHER NOW RECORDED (LIVE, DATABASE ONLY); MARKET NOTES; THE PREP SUMMARY AND FORECAST BACKEND BUILT (FOR THE NEXT DEPLOY); A NEW RULE ON LOCKS**
 
@@ -24375,7 +24422,7 @@ of this manual).
   animation or carousel in the first screen** (a video starts on tap, with a light poster); the headline is **real text**, never an
   image; target **under 2.5 s LCP on Google's mobile test** (PageSpeed / Lighthouse mobile). A new top-level one-segment route or a
   new file directly in `public/` is added to `lib/top-level-routes.ts` (the router reads it to tell a country page from anything
-  else — cwv-2).
+  else — cwv-2). Exception (V16.45): Caveat for the chalkboard section, loaded only near the viewport (§87.1).
 - **35.aq-2 Real-visitor speed is PostHog web vitals on public pages only.** LCP, INP and CLS are captured only for a visit that
   STARTS on a public HatchGrab page (`lib/public-page.ts`); a `$web_vitals` event carrying any non-public measurement is dropped in
   `before_send`; every other route's `posthog.init` is byte-identical to before. **No Vercel Speed Insights.**
@@ -32066,6 +32113,35 @@ Recorded so they are not briefed again.
 - **Comparison pages are cached (V16.43, compare-cache-1):** 30 days, refreshed per country (`comparison-<CC>`) by the publish and by
   the Admin Countries, Billing and Pricing check saves; the admin preview through draft mode (`/api/compare/preview`); 404 on hosts other
   than hatchgrab.com. A new Admin screen that changes comparison data must call the same refresh.
+
+### The chalkboard → online menu section (V16.45, standalone, not on the landing)
+
+- **Files:** `components/public/landing/ChalkboardToMenu.tsx` (`ChalkboardToMenu({ country = 'GB', money? })`),
+  `chalkboard-to-menu.module.css` (the codebase's first CSS module), `chalkboard-copy.ts` (`CHALKBOARD_COPY`, English, pure).
+  Preview: `/dev/chalkboard-section` (dev only; "Replay" remounts it; `?below=1` adds a 2400 px spacer for below-the-fold checks).
+  Script: `scripts/chalkboard-section-1-screens.cjs` (server mode by default, `--standalone` without a server).
+- **Background work:** built ahead of the redesign; the designer's Figma decides the final look, and this is fitted into it.
+- **Copy (approved 7 Dec):** INSTANT 60-SECOND CONVERSION · "See your menu live before signing up for anything." · "Don't type dishes
+  one by one. Drop a photo of your trailer chalkboard or printed board right here." · "Drag your chalkboard photo or click to browse"
+  (desktop only) · "Choose Photo" · board "MENU" · card "YOUR ONLINE MENU" · "Place order". No "READY" tag. Seven sample dishes; the
+  board shows whole prices (£12), the card two decimals (£12.00), both through `lib/money-format.ts` `formatMajor`.
+- **Buttons:** "Choose Photo", a click or drop on the upload box, and "Place order" are each a `<DemoCta>` → the existing "Upload my
+  menu" pop-up (portaled to `body`). A dropped file is not passed on.
+- **Widths:** ≥ 1200 px the full row (board 400 × 460, arrow 120, card 460, gaps 56); 940–1199 px a compact row at real text sizes
+  (board 340 × 400, arrow 80, card 360, gaps 32, camera 104 × 80; card dishes ≥ 16 px); < 940 px **one card that flips** (front:
+  chalkboard, back: menu) — stacked, the menu would sit below the screen and visitors would miss it. **No CSS `zoom`** (it shrank the
+  button text below the contrast rule).
+- **Animation (plays once):** the server HTML is the final state (no-JS safe). On mount the section is "armed"; at ≥ 35 % visible it
+  goes once, the observer disconnects, end states hold. Desktop: camera in (0–0.5 s), flash burst + white board flash (0.8–1.5 s),
+  arrow (1.4 s), card (1.7 s), rows 0.12 s apart from 1.95 s, button after. Phone: camera in, flash, camera out, flip from 1.5 s for
+  0.8 s, rows from 2.35 s. Reduced motion: never armed, final state only (phone: menu side). On phones the face not showing is `inert`
+  + `aria-hidden` + `visibility: hidden` from the flip's midpoint.
+- **CSS module rule:** scope every rule under the module's root with at least two classes, or `.hg-landing`'s element rules (`*`, `h2`,
+  `section`) win inside the landing.
+- **Testing notes:** headless Playwright WebKit draws no 3D transforms (a flip can only be checked in a real Safari); an element
+  screenshot taller than the viewport draws compositor animations at the wrong moment (use viewport screenshots for timed frames); in
+  Next dev a stylesheet's `@font-face` `src` is relative to the stylesheet, not the page; Next's CSS-module class names contain the file
+  name, so `[class*="board"]` matches everything in `chalkboard-to-menu.module.css`.
 
 # 49. Deploy posture (current at V16.11; earlier postures below, each dated)
 
@@ -40080,6 +40156,15 @@ Sources: `docs/cwv-1-report.md`, `docs/partners-1-report.md`, `docs/compare-suit
   or loaded after; **≤ 2 font families / 3 font files**; no video, animation or carousel in the first screen (video starts on tap, light
   poster); the headline is real text; **under 2.5 s on Google's mobile test**. A new top-level one-segment route or `public/` file goes
   in `lib/top-level-routes.ts`.
+- **Caveat — agreed exception (Dominic, 7 Dec 2026), on condition it loads late:** the chalkboard section applies Caveat's class only
+  within 800 px of the viewport (`IntersectionObserver`, `rootMargin: '800px 0px'`, whatever the motion setting), so its one 72.8 KB
+  variable file (500 + 700, latin) is never in the first load. Before that, and always without JavaScript, the chalk is in the body
+  font at smaller sizes with fixed line heights and a fixed board, so the switch moves nothing. Proof: the script's section A (network
+  watch, heights before / after). The live landing already has 3 families (Open items).
+- **Orange buttons (Dominic, 7 Dec 2026):** brand orange `#F26B1D` with white text (3.05:1) stays, on condition every orange button's
+  text is **≥ 19 px and bold (700) at every width** (WCAG AA large text, 3:1), never scaled below that by `zoom` or a transform. The
+  script checks computed size, weight and the zoom / scale product at 390, 940, 1100 and 1440 px. (The older `--orange #EF8B2C` buttons,
+  2.50:1, are not covered by this decision.)
 
 ## 87.2 Admin › Partners (partners-1)
 
