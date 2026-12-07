@@ -40,5 +40,9 @@
   "failed": "See ei õnnestunud — palun proovi uuesti.",
   "backToMenu": "Tagasi menüüsse",
   "formNote": "See on demo: kelleltki ei võeta raha ja midagi ei saadeta, seega e-posti pole vaja sisestada.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "1. samm 3-st · Telli nagu klient",
+  "boardTitle": "Sinu tellimus jõudis just kohale",
+  "boardArrived": "See jõudis siia samal hetkel, kui see esitati, koos kättesaamise ajaga. Puuduta {button}.",
+  "boardReady": "Kui toit on valmis, puuduta {button}. Sinu klient saab sellest kohe teada."
 }

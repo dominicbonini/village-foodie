@@ -40,5 +40,9 @@
   "failed": "未能完成，請再試一次。",
   "backToMenu": "返回餐牌",
   "formNote": "這是示範：不會收取任何費用，也不會發送任何訊息，所以你無需提供電郵。",
-  "namePlaceholder": "阿明"
+  "namePlaceholder": "阿明",
+  "step1Short": "第 1 步（共 3 步）· 像客人一樣落單",
+  "boardTitle": "你的訂單剛剛送到",
+  "boardArrived": "訂單一落就即時送到這裏，並附有取餐時間。請按{button}。",
+  "boardReady": "食物準備好後，請按{button}。你的客人會即時收到通知。"
 }

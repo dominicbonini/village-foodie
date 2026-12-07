@@ -1578,7 +1578,10 @@
       "sub": "Prova juaj falas fillon kur regjistroheni."
     },
     "cashIcon": "💵",
-    "walkBanner": "Demo · kjo është menuja juaj, ashtu siç do ta shohin klientët tuaj. Nuk tërhiqet asnjë pagesë dhe nuk dërgohet asnjë email."
+    "walkBanner": "Demo · kjo është menuja juaj, ashtu siç do ta shohin klientët tuaj. Nuk tërhiqet asnjë pagesë dhe nuk dërgohet asnjë email.",
+    "slimBanner": "Demo · pa asnjë pagesë",
+    "slimStart": "Fillo falas →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Menuja e përdoruesit",
@@ -7206,8 +7209,8 @@
     "heading": "Demoja juaj është gati",
     "intro": "Ja lidhja për demon që ndërtuam nga menuja juaj. Porositni prej saj si një nga klientët tuaj, pastaj shikoni si mbërrin porosia në ekranin tuaj të kuzhinës (KDS). Nuk nevojitet hyrje — thjesht prekni lidhjen.",
     "button": "Hap demon time",
-    "deletion": "Kjo është një demo, ndaj nuk e mbajmë: do ta fshijmë, bashkë me menunë që ngarkuat, më {date}. Nëse e doni më gjatë, shtypni “Ruaj menunë time” në demo dhe do ta mbajmë për 14 ditë.",
-    "deletionSoon": "Kjo është një demo, ndaj nuk e mbajmë: do ta fshijmë, bashkë me menunë që ngarkuat, pas 24 orësh. Nëse e doni më gjatë, shtypni “Ruaj menunë time” në demo dhe do ta mbajmë për 14 ditë."
+    "deletion": "Kjo është një demo, ndaj nuk e mbajmë: do ta fshijmë, bashkë me menunë që ngarkuat, më {date}. Për ta mbajtur menunë tuaj, prekni “Fillo falas, ruaj menunë time” në demo para se të fshihet.",
+    "deletionSoon": "Kjo është një demo, ndaj nuk e mbajmë: do ta fshijmë, bashkë me menunë që ngarkuat, pas 24 orësh. Për ta mbajtur menunë tuaj, prekni “Fillo falas, ruaj menunë time” në demo para se të fshihet."
   },
   "demoFollowup": {
     "subject": "Faleminderit që provuat HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Nuk funksionoi — ju lutemi provoni sërish.",
     "backToMenu": "Kthehu te menuja",
     "formNote": "Kjo është një demo: askujt nuk i tërhiqet asnjë shumë dhe nuk dërgohet asgjë, ndaj nuk keni nevojë të jepni email.",
-    "namePlaceholder": "Andi"
+    "namePlaceholder": "Andi",
+    "step1Short": "Hapi 1 nga 3 · Porositni si klient",
+    "boardTitle": "Porosia juaj sapo mbërriti",
+    "boardArrived": "Mbërriti këtu sapo u bë, me orën e marrjes. Prekni {button}.",
+    "boardReady": "Kur ushqimi të jetë gati, prekni {button}. Klienti juaj njoftohet menjëherë."
   },
   "errorPage": {
     "notFoundTitle": "Faqja nuk u gjet",

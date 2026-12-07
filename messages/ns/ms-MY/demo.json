@@ -25,5 +25,8 @@
     "sub": "Percubaan percuma anda bermula apabila anda mencipta akaun."
   },
   "cashIcon": "💵",
-  "walkBanner": "Demo · ini menu anda, seperti yang akan dilihat oleh pelanggan anda. Tiada caj dikenakan dan tiada e-mel dihantar."
+  "walkBanner": "Demo · ini menu anda, seperti yang akan dilihat oleh pelanggan anda. Tiada caj dikenakan dan tiada e-mel dihantar.",
+  "slimBanner": "Demo · tiada caj dikenakan",
+  "slimStart": "Mula percuma →",
+  "marker": "Demo"
 }

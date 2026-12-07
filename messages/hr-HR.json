@@ -1578,7 +1578,10 @@
       "sub": "Besplatno probno razdoblje počinje kad izradite račun."
     },
     "cashIcon": "💶",
-    "walkBanner": "Demo · ovo je vaš jelovnik, onakav kakvim će ga vidjeti vaši kupci. Ništa se ne naplaćuje i ne šalju se e-poruke."
+    "walkBanner": "Demo · ovo je vaš jelovnik, onakav kakvim će ga vidjeti vaši kupci. Ništa se ne naplaćuje i ne šalju se e-poruke.",
+    "slimBanner": "Demo · ništa se ne naplaćuje",
+    "slimStart": "Počnite gratis →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Korisnički izbornik",
@@ -7206,8 +7209,8 @@
     "heading": "Vaš demo je spreman",
     "intro": "Evo poveznice na demo koji smo izradili od vašeg jelovnika. Naručite iz njega kao jedan od vaših kupaca, a zatim gledajte kako narudžba stiže na vaš kuhinjski zaslon. Prijava nije potrebna – samo je dodirnite.",
     "button": "Otvori moj demo",
-    "deletion": "Ovo je demo pa ga ne čuvamo: izbrisat ćemo ga, zajedno s jelovnikom koji ste učitali, dana {date}. Ako ga želite dulje, u demo verziji pritisnite „Spremi moj jelovnik” i čuvat ćemo ga 14 dana.",
-    "deletionSoon": "Ovo je demo pa ga ne čuvamo: izbrisat ćemo ga, zajedno s jelovnikom koji ste učitali, nakon 24 sata. Ako ga želite dulje, u demo verziji pritisnite „Spremi moj jelovnik” i čuvat ćemo ga 14 dana."
+    "deletion": "Ovo je demo pa ga ne čuvamo: izbrisat ćemo ga, zajedno s jelovnikom koji ste učitali, dana {date}. Ako želite zadržati jelovnik, prije brisanja u demo verziji pritisnite „Počnite besplatno, jelovnik ostaje”.",
+    "deletionSoon": "Ovo je demo pa ga ne čuvamo: izbrisat ćemo ga, zajedno s jelovnikom koji ste učitali, nakon 24 sata. Ako želite zadržati jelovnik, prije brisanja u demo verziji pritisnite „Počnite besplatno, jelovnik ostaje”."
   },
   "demoFollowup": {
     "subject": "Hvala što ste isprobali HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Nije uspjelo – pokušajte ponovno.",
     "backToMenu": "Natrag na jelovnik",
     "formNote": "Ovo je demo: nikome se ništa ne naplaćuje i ništa se ne šalje, pa ne morate unositi e-poštu.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Korak 1 od 3 · Naručite kao kupac",
+    "boardTitle": "Vaša narudžba upravo je stigla",
+    "boardArrived": "Stigla je ovamo u trenutku kad je poslana, s vremenom preuzimanja. Dodirnite „{button}”.",
+    "boardReady": "Kad je hrana gotova, dodirnite „{button}”. Vaš kupac odmah dobiva obavijest."
   },
   "errorPage": {
     "notFoundTitle": "Stranica nije pronađena",

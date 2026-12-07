@@ -1578,7 +1578,10 @@
       "sub": "Bezpłatny okres próbny zaczyna się, gdy zakładasz konto."
     },
     "cashIcon": "💵",
-    "walkBanner": "Demo · to twoje menu, tak jak zobaczą je twoi klienci. Nie pobieramy żadnych opłat i nie wysyłamy żadnych e-maili."
+    "walkBanner": "Demo · to twoje menu, tak jak zobaczą je twoi klienci. Nie pobieramy żadnych opłat i nie wysyłamy żadnych e-maili.",
+    "slimBanner": "Demo · bez żadnych opłat",
+    "slimStart": "Zacznij gratis →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Menu użytkownika",
@@ -7206,8 +7209,8 @@
     "heading": "Twoje demo jest gotowe",
     "intro": "Oto link do demo, które zbudowaliśmy z twojego menu. Zamów z niego jak jeden z twoich klientów, a potem zobacz, jak zamówienie wpada na twój ekran kuchenny. Bez logowania — wystarczy go dotknąć.",
     "button": "Otwórz moje demo",
-    "deletion": "To tylko demo, więc go nie zatrzymujemy: usuniemy je razem z przesłanym menu dnia {date}. Jeśli chcesz dłużej, naciśnij w demo „Zapisz moje menu”, a przechowamy je przez 14 dni.",
-    "deletionSoon": "To tylko demo, więc go nie zatrzymujemy: usuniemy je razem z przesłanym menu po 24 godzinach. Jeśli chcesz dłużej, naciśnij w demo „Zapisz moje menu”, a przechowamy je przez 14 dni."
+    "deletion": "To tylko demo, więc go nie zatrzymujemy: usuniemy je razem z przesłanym menu dnia {date}. Aby zachować swoje menu, naciśnij w demo „Zacznij za darmo, zachowaj moje menu”, zanim zostanie usunięte.",
+    "deletionSoon": "To tylko demo, więc go nie zatrzymujemy: usuniemy je razem z przesłanym menu po 24 godzinach. Aby zachować swoje menu, naciśnij w demo „Zacznij za darmo, zachowaj moje menu”, zanim zostanie usunięte."
   },
   "demoFollowup": {
     "subject": "Dziękuję za wypróbowanie HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Nie udało się — spróbuj ponownie.",
     "backToMenu": "Wróć do menu",
     "formNote": "To jest demo: nikt nie płaci i nic nie jest wysyłane, więc nie musisz podawać e-maila.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Krok 1 z 3 · Zamów jak klient",
+    "boardTitle": "Twoje zamówienie właśnie dotarło",
+    "boardArrived": "Pojawiło się tu w chwili złożenia, razem z godziną odbioru. Dotknij „{button}”.",
+    "boardReady": "Gdy jedzenie będzie gotowe, dotknij „{button}”. Twój klient od razu dostanie powiadomienie."
   },
   "errorPage": {
     "notFoundTitle": "Nie znaleziono strony",

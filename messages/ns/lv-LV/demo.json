@@ -25,5 +25,8 @@
     "sub": "Jūsu bezmaksas izmēģinājuma periods sākas, kad izveidojat kontu."
   },
   "cashIcon": "💶",
-  "walkBanner": "Demo · šī ir jūsu ēdienkarte tieši tāda, kādu to redzēs jūsu klienti. Nauda netiek iekasēta, un e-pasti netiek sūtīti."
+  "walkBanner": "Demo · šī ir jūsu ēdienkarte tieši tāda, kādu to redzēs jūsu klienti. Nauda netiek iekasēta, un e-pasti netiek sūtīti.",
+  "slimBanner": "Demo · nauda netiek iekasēta",
+  "slimStart": "Sākt bez maksas →",
+  "marker": "Demo"
 }

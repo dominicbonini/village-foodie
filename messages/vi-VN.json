@@ -1570,7 +1570,10 @@
       "sub": "Thời gian dùng thử miễn phí bắt đầu khi bạn đăng ký."
     },
     "cashIcon": "💵",
-    "walkBanner": "Demo · đây là thực đơn của bạn, đúng như khách hàng sẽ thấy. Không tính tiền và không gửi email nào."
+    "walkBanner": "Demo · đây là thực đơn của bạn, đúng như khách hàng sẽ thấy. Không tính tiền và không gửi email nào.",
+    "slimBanner": "Demo · không tính tiền",
+    "slimStart": "Bắt đầu miễn phí →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Menu người dùng",
@@ -7094,8 +7097,8 @@
     "heading": "Bản demo của bạn đã sẵn sàng",
     "intro": "Đây là link tới bản demo chúng tôi tạo từ thực đơn của bạn. Hãy đặt món như một khách hàng của bạn, rồi xem đơn hiện lên màn hình bếp. Không cần đăng nhập — chỉ cần chạm vào link.",
     "button": "Mở bản demo của tôi",
-    "deletion": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa vào ngày {date}. Nếu muốn giữ lâu hơn, hãy nhấn “Lưu thực đơn của tôi” trong bản demo, chúng tôi sẽ giữ trong 14 ngày.",
-    "deletionSoon": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa sau 24 giờ. Nếu muốn giữ lâu hơn, hãy nhấn “Lưu thực đơn của tôi” trong bản demo, chúng tôi sẽ giữ trong 14 ngày."
+    "deletion": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa vào ngày {date}. Để giữ thực đơn của bạn, hãy nhấn “Bắt đầu miễn phí, giữ thực đơn của tôi” trong bản demo trước khi bản demo bị xóa.",
+    "deletionSoon": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa sau 24 giờ. Để giữ thực đơn của bạn, hãy nhấn “Bắt đầu miễn phí, giữ thực đơn của tôi” trong bản demo trước khi bản demo bị xóa."
   },
   "demoFollowup": {
     "subject": "Cảm ơn bạn đã dùng thử HatchGrab",
@@ -7148,7 +7151,11 @@
     "failed": "Chưa được — vui lòng thử lại.",
     "backToMenu": "Quay lại thực đơn",
     "formNote": "Đây là bản demo: không ai bị trừ tiền và không có gì được gửi đi, nên bạn không cần nhập email.",
-    "namePlaceholder": "Minh"
+    "namePlaceholder": "Minh",
+    "step1Short": "Bước 1/3 · Đặt món như khách hàng",
+    "boardTitle": "Đơn của bạn vừa đến",
+    "boardArrived": "Đơn hiện lên đây ngay khi vừa đặt, kèm giờ nhận món. Chạm {button}.",
+    "boardReady": "Khi món đã xong, chạm {button}. Khách hàng của bạn sẽ được báo ngay."
   },
   "errorPage": {
     "notFoundTitle": "Không tìm thấy trang",

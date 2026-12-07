@@ -40,5 +40,9 @@
   "failed": "Þetta tókst ekki — reyndu aftur.",
   "backToMenu": "Aftur á matseðilinn",
   "formNote": "Þetta er kynning: ekkert er skuldfært og ekkert sent, svo þú þarft ekki að gefa upp netfang.",
-  "namePlaceholder": "Anna"
+  "namePlaceholder": "Anna",
+  "step1Short": "Skref 1 af 3 · Pantaðu eins og viðskiptavinur",
+  "boardTitle": "Pöntunin þín var að berast",
+  "boardArrived": "Hún birtist hér um leið og hún var gerð, með afhendingartímanum. Ýttu á {button}.",
+  "boardReady": "Þegar maturinn er tilbúinn ýtirðu á {button}. Viðskiptavinurinn fær strax að vita."
 }

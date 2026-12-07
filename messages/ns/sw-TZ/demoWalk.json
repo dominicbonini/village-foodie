@@ -40,5 +40,9 @@
   "failed": "Hiyo haikufanikiwa — tafadhali jaribu tena.",
   "backToMenu": "Rudi kwenye menyu",
   "formNote": "Haya ni majaribio: hakuna anayetozwa na hakuna kinachotumwa, kwa hiyo huhitaji kuweka barua pepe.",
-  "namePlaceholder": "Neema"
+  "namePlaceholder": "Neema",
+  "step1Short": "Hatua 1 kati ya 3 · Agiza kama mteja",
+  "boardTitle": "Oda yako imefika hivi punde",
+  "boardArrived": "Imefika hapa mara tu ilipowekwa, pamoja na muda wa kuchukua oda. Gusa {button}.",
+  "boardReady": "Chakula kikiwa tayari, gusa {button}. Mteja wako anaarifiwa mara moja."
 }

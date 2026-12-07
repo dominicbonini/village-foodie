@@ -40,5 +40,9 @@
   "failed": "Ni uspelo – poskusite znova.",
   "backToMenu": "Nazaj na jedilnik",
   "formNote": "To je predstavitev: nikomur se nič ne zaračuna in nič se ne pošlje, zato vam ni treba vpisati e-poštnega naslova.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Korak 1 od 3 · Naročite kot stranka",
+  "boardTitle": "Vaše naročilo je pravkar prispelo",
+  "boardArrived": "Sem je prispelo v trenutku, ko je bilo oddano, skupaj s časom prevzema. Tapnite {button}.",
+  "boardReady": "Ko je hrana pripravljena, tapnite {button}. Vaša stranka takoj dobi obvestilo."
 }

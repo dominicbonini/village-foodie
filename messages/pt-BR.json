@@ -1578,7 +1578,10 @@
       "sub": "Seu teste grátis começa quando você cria sua conta."
     },
     "cashIcon": "💵",
-    "walkBanner": "Demonstração · este é o seu cardápio, do jeito que seus clientes vão ver. Nada é cobrado e nenhum e-mail é enviado."
+    "walkBanner": "Demonstração · este é o seu cardápio, do jeito que seus clientes vão ver. Nada é cobrado e nenhum e-mail é enviado.",
+    "slimBanner": "Demonstração · nada é cobrado",
+    "slimStart": "Começar grátis →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Menu do usuário",
@@ -7178,8 +7181,8 @@
     "heading": "Sua demo está pronta",
     "intro": "Aqui está o link da demo que montamos com o seu cardápio. Faça um pedido como se fosse um cliente e veja o pedido chegar na sua tela da cozinha. Não precisa de login — é só tocar.",
     "button": "Abrir minha demo",
-    "deletion": "Como é uma demo, ela não fica salva: vamos excluí-la, junto com o cardápio que você enviou, em {date}. Se quiser mais tempo, toque em “Salvar meu cardápio” na demo e mantemos tudo por 14 dias.",
-    "deletionSoon": "Como é uma demo, ela não fica salva: vamos excluí-la, junto com o cardápio que você enviou, depois de 24 horas. Se quiser mais tempo, toque em “Salvar meu cardápio” na demo e mantemos tudo por 14 dias."
+    "deletion": "Como é uma demo, ela não fica salva: vamos excluí-la, junto com o cardápio que você enviou, em {date}. Para manter seu cardápio, toque em “Começar grátis e manter meu cardápio” na demo antes que ela seja excluída.",
+    "deletionSoon": "Como é uma demo, ela não fica salva: vamos excluí-la, junto com o cardápio que você enviou, depois de 24 horas. Para manter seu cardápio, toque em “Começar grátis e manter meu cardápio” na demo antes que ela seja excluída."
   },
   "demoFollowup": {
     "subject": "Obrigado por experimentar o HatchGrab",
@@ -7232,7 +7235,11 @@
     "failed": "Não deu certo — tente de novo.",
     "backToMenu": "Voltar ao cardápio",
     "formNote": "Isto é uma demo: ninguém é cobrado e nada é enviado, então você não precisa informar um e-mail.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Passo 1 de 3 · Peça como cliente",
+    "boardTitle": "Seu pedido acabou de chegar",
+    "boardArrived": "Ele chegou aqui no momento em que foi feito, com o horário de retirada. Toque em {button}.",
+    "boardReady": "Quando a comida estiver pronta, toque em {button}. O cliente é avisado na hora."
   },
   "planNames": {
     "payg": {

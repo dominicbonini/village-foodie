@@ -40,5 +40,9 @@
   "failed": "Det virkede ikke – prøv igen.",
   "backToMenu": "Tilbage til menukortet",
   "formNote": "Dette er en demo: Ingen bliver opkrævet, og intet bliver sendt, så du behøver ikke at angive en e-mail.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Trin 1 af 3 · Bestil som en kunde",
+  "boardTitle": "Din bestilling er lige kommet ind",
+  "boardArrived": "Den landede her, i samme øjeblik den blev afgivet – med afhentningstiden. Tryk på «{button}».",
+  "boardReady": "Når maden er klar, så tryk på «{button}». Din kunde får besked med det samme."
 }

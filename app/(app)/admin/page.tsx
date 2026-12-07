@@ -31,6 +31,7 @@ import TemplatesPanel from '@/components/admin/TemplatesPanel' // outreach messa
 import ScreenshotsPanel from '@/components/admin/ScreenshotsPanel' // the screenshot uploader, rendered as a tab
 import CountriesTab from '@/components/admin/CountriesTab'           // per-country prices, fees and formats
 import PricingCheckTab from '@/components/admin/PricingCheckTab'     // competitor prices vs ours, per country (admin only)
+import { whenUK, countryName } from '@/lib/admin-format'                  // demo-kitchen-3: Admin › Trucks' Created / Country
 import DemosTab from '@/components/admin/DemosTab'                   // demo-2: the demos, their menus and the funnel
 import FaqTab from '@/components/admin/FaqTab'                       // faq-1: the FAQ's sections, questions, check and notes
 import InboxTab from '@/components/admin/InboxTab'                   // inbox-1: every incoming email, read and answered side by side
@@ -38,6 +39,8 @@ import { OPEN_INBOX_EVENT, INBOX_COUNT_EVENT } from '@/lib/inbox/open'
 import { useSignupCountries } from '@/components/setup/WhereBasedStep'  // switched-on countries (create-truck)
 
 interface AdminTruck {
+  /** demo-kitchen-3: trucks.created_at — Admin › Trucks' Created column (UK time). */
+  created_at?: string | null
   id: string
   /** ISO country, from /api/admin's select — keys this truck's own country settings. */
   country?: string
@@ -88,6 +91,10 @@ interface AdminTruck {
 }
 
 interface DiscoveryTruck {
+  /** demo-kitchen-3: discovery_trucks.created_at — Admin › Trucks' Created column (UK time). */
+  created_at?: string | null
+  /** demo-kitchen-3: discovery_trucks.country — the Country column (now read by lib/admin-payload adminDiscovery). */
+  country?: string | null
   id: string
   name: string
   visibility: 'public' | 'hg_only' | 'hidden'
@@ -174,7 +181,7 @@ interface CreateTruckResponse {
 // ── Provision demo (TEMPORARY test scaffolding — see app/api/admin/provision-demo/route.ts) ──────────
 interface ProvisionDemoResponse {
   mode: 'first-run' | 're-provision'
-  truck: { id: string; slug: string; dashboard_token: string; van_id: string | null }
+  truck: { id: string; slug: string; van_id: string | null }   // demo-kitchen-3: the response no longer carries the dashboard token
   event: {
     id: string; event_date: string; start_time: string; end_time: string
     status: string | null; opened_at: string | null; van_id: string | null; slotsGenerated: number
@@ -184,7 +191,7 @@ interface ProvisionDemoResponse {
     | { kind: 'imported'; inserted: number; partial: boolean; shortfall: number; commit: CommitSummary }
     | { kind: 'template'; inserted: number; template: string; commit: CommitSummary }
     | { kind: 'failed'; reason: string; commit?: CommitSummary }
-  urls: { dashboard: string; order: string; kds: string }
+  urls: { walkthrough: string; order: string; public?: string }   // demo-kitchen-3: no dashboard / kds token links
   warnings: string[]
 }
 
@@ -1236,17 +1243,22 @@ export default function AdminPage() {
                     and out of Plan; Actions GAINED width because it now carries "Create account".
                     ⚠️ `table-fixed` scales these proportionally when the container is wider, so a large
                     monitor still fills the width and nothing looks cramped. */}
+                {/* ⚠️ demo-kitchen-3 (7 December 2026): a Created / Country column after Name (8.5rem). To keep the WHOLE table on a
+                    1024px laptop (content box 992px) it came out of the narrowest columns, not out of Name's flex: Name 11 → 10, Plan
+                    5.5 → 5, the five tickbox columns 4 → 3.5 (a 16px checkbox), Dashboard and Manage 5 → 4.5 (one icon each). The sum
+                    is 61.5rem (984px); `table-fixed` still spreads it over a wider container, so a monitor has no empty band. */}
                 <colgroup>
-                  <col style={{ width: '11rem' }} />{/* Name — fixed base so it never collapses to 0 on mobile (table-fixed); flexes wider on desktop */}
+                  <col style={{ width: '10rem' }} />{/* Name — fixed base so it never collapses to 0 on mobile (table-fixed); flexes wider on desktop */}
+                  <col style={{ width: '8.5rem' }} />{/* demo-kitchen-3: Created (UK) / Country */}
                   <col style={{ width: '4rem' }} />{/* Active */}
-                  <col style={{ width: '5.5rem' }} />{/* Plan */}
-                  <col style={{ width: '4rem' }} />{/* VF · Map */}
-                  <col style={{ width: '4rem' }} />{/* VF · Ordering */}
-                  <col style={{ width: '4rem' }} />{/* HG · Map */}
-                  <col style={{ width: '4rem' }} />{/* HG · Ordering */}
-                  <col style={{ width: '4rem' }} />{/* Exclude? */}
-                  <col style={{ width: '5rem' }} />{/* Dashboard */}
-                  <col style={{ width: '5rem' }} />{/* Manage */}
+                  <col style={{ width: '5rem' }} />{/* Plan */}
+                  <col style={{ width: '3.5rem' }} />{/* VF · Map */}
+                  <col style={{ width: '3.5rem' }} />{/* VF · Ordering */}
+                  <col style={{ width: '3.5rem' }} />{/* HG · Map */}
+                  <col style={{ width: '3.5rem' }} />{/* HG · Ordering */}
+                  <col style={{ width: '3.5rem' }} />{/* Exclude? */}
+                  <col style={{ width: '4.5rem' }} />{/* Dashboard */}
+                  <col style={{ width: '4.5rem' }} />{/* Manage */}
                   <col style={{ width: '7.5rem' }} />{/* Actions — widened for "Create account" (was 5rem, sized for "Edit") */}
                 </colgroup>
                 {/* z-20 + opaque bg on every sticky th → body tickboxes never bleed through the header. */}
@@ -1254,6 +1266,8 @@ export default function AdminPage() {
                   {/* Row 1 — groups (sticky top-0). Site names span the two Map|Ordering sub-columns. */}
                   <tr>
                     <th rowSpan={2} className="sticky top-0 left-0 z-30 h-9 bg-slate-100 text-left font-bold px-3 align-middle">Name</th>
+                    {/* demo-kitchen-3: when the row was created (UK time) and its country — demos included, visible without scrolling. */}
+                    <th rowSpan={2} className="sticky top-0 z-20 h-9 bg-slate-100 text-left font-bold px-2 align-middle border-l border-slate-200 leading-tight normal-case">Created (UK)<span className="block font-medium text-slate-400">Country</span></th>
                     <th rowSpan={2} className="sticky top-0 z-20 h-9 bg-slate-100 text-center font-bold px-2 align-middle border-l border-slate-200">Active</th>
                     <th rowSpan={2} className="sticky top-0 z-20 h-9 bg-slate-100 text-left font-bold px-3 align-middle border-l border-slate-200">Plan</th>
                     <th colSpan={2} className="sticky top-0 z-20 h-9 bg-slate-100 text-center font-bold px-2 border-l border-slate-200">Village Foodie</th>
@@ -1345,6 +1359,18 @@ export default function AdminPage() {
                             </span>
                           )}
                         </td>
+                        {/* demo-kitchen-3: Created (UK time, as Admin › Demos writes it) over Country (name and code). */}
+                        <td className="px-2 py-2 border-l border-slate-100 text-xs leading-tight" data-truck-created-country>
+                          {(() => {
+                            const created = isOp ? r.op.created_at : r.dt.created_at
+                            const code = isOp ? r.op.country : r.dt.country
+                            const name = countryName(code)
+                            return (<>
+                              <span className="block text-slate-700 whitespace-nowrap" data-truck-created>{whenUK(created)}</span>
+                              <span className="block text-slate-500 truncate" data-truck-country title={name && code ? `${name} ${code}` : undefined}>{name ?? '—'}{code && <span className="ml-1 font-mono text-[10px] text-slate-400">{code.toUpperCase()}</span>}</span>
+                            </>)
+                          })()}
+                        </td>
                         {/* Active — ON-AIR kill-switch (operator only). Confirm before taking a truck OFFLINE
                             (active=false blocks ordering + hides from the public map + removes from the app). */}
                         <td className="text-center px-2 py-2 border-l border-slate-100">
@@ -1395,7 +1421,8 @@ export default function AdminPage() {
                         </td>
                         {/* Dashboard — operator only */}
                         <td className="text-center px-2 py-2 border-l border-slate-100">
-                          {opNav ? linkBtn(`/dashboard/${r.op.dashboard_token}`, '🖥') : na}
+                          {/* demo-kitchen-3: a demo row opens the DEMO (/try/<slug>) — no dashboard token in a link admin can copy. */}
+                          {opNav ? (r.op.id.startsWith('demo-') && r.op.slug ? linkBtn(`/try/${r.op.slug}`, '🖥') : linkBtn(`/dashboard/${r.op.dashboard_token}`, '🖥')) : na}
                         </td>
                         {/* Manage — operator only (/manage/[dashboard_token]) */}
                         <td className="text-center px-2 py-2 border-l border-slate-100">
@@ -2146,9 +2173,9 @@ export default function AdminPage() {
                   <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Test it</label>
                   <div className="mt-1 flex flex-col gap-1.5">
                     {([
-                      ['Dashboard', demoResult.urls.dashboard],
+                      // demo-kitchen-3: the demo (/try/<slug>) and its order page — no dashboard / kitchen-screen links carrying the token.
+                      ['Demo', demoResult.urls.walkthrough],
                       ['Order page', demoResult.urls.order],
-                      ['Kitchen screen', demoResult.urls.kds],
                     ] as const).map(([label, href]) => (
                       <div key={label} className="flex items-center gap-2">
                         <span className="text-xs text-slate-500 w-24 shrink-0">{label}</span>

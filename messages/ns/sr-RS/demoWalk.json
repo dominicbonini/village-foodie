@@ -40,5 +40,9 @@
   "failed": "Nije uspelo — pokušajte ponovo.",
   "backToMenu": "Nazad na meni",
   "formNote": "Ovo je demo: nikome se ništa ne naplaćuje i ništa se ne šalje, pa ne morate da unosite adresu e-pošte.",
-  "namePlaceholder": "Marko"
+  "namePlaceholder": "Marko",
+  "step1Short": "Korak 1 od 3 · Poručite kao kupac",
+  "boardTitle": "Vaša porudžbina je upravo stigla",
+  "boardArrived": "Stigla je ovde istog trenutka kada je poslata, sa vremenom preuzimanja. Dodirnite {button}.",
+  "boardReady": "Kada je hrana gotova, dodirnite {button}. Vaš kupac odmah dobija obaveštenje."
 }

@@ -1570,7 +1570,10 @@
       "sub": "Magsisimula ang Free trial mo pag-sign up mo."
     },
     "cashIcon": "💵",
-    "walkBanner": "Demo · ito ang menu mo, gaya ng makikita ng customers mo. Walang sisingilin at walang ipapadalang email."
+    "walkBanner": "Demo · ito ang menu mo, gaya ng makikita ng customers mo. Walang sisingilin at walang ipapadalang email.",
+    "slimBanner": "Demo · walang bayad",
+    "slimStart": "Simulan nang libre →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Menu ng user",
@@ -7094,8 +7097,8 @@
     "heading": "Ready na ang demo mo",
     "intro": "Narito ang link sa demo na ginawa namin mula sa menu mo. Mag-order dito na parang isa ka sa mga customer mo, tapos panoorin ang pagdating ng order sa iyong kitchen display (KDS). Walang login na kailangan — i-tap lang ito.",
     "button": "Buksan ang demo ko",
-    "deletion": "Demo ito, kaya hindi namin ito itatago: ide-delete namin ito, kasama ang menu na in-upload mo, sa {date}. Kung gusto mo nang mas matagal, pindutin ang “I-save ang menu ko” sa demo at itatago namin ito nang 14 na araw.",
-    "deletionSoon": "Demo ito, kaya hindi namin ito itatago: ide-delete namin ito, kasama ang menu na in-upload mo, pagkalipas ng 24 na oras. Kung gusto mo nang mas matagal, pindutin ang “I-save ang menu ko” sa demo at itatago namin ito nang 14 na araw."
+    "deletion": "Demo ito, kaya hindi namin ito itatago: ide-delete namin ito, kasama ang menu na in-upload mo, sa {date}. Para mapanatili ang menu mo, i-tap ang “Magsimula nang libre, i-save ang menu ko” sa demo bago ito ma-delete.",
+    "deletionSoon": "Demo ito, kaya hindi namin ito itatago: ide-delete namin ito, kasama ang menu na in-upload mo, pagkalipas ng 24 na oras. Para mapanatili ang menu mo, i-tap ang “Magsimula nang libre, i-save ang menu ko” sa demo bago ito ma-delete."
   },
   "demoFollowup": {
     "subject": "Salamat sa pagsubok sa HatchGrab",
@@ -7148,7 +7151,11 @@
     "failed": "Hindi gumana iyan — pakisubukan ulit.",
     "backToMenu": "Bumalik sa menu",
     "formNote": "Demo ito: walang sisingilin at walang ipapadala, kaya hindi mo kailangang magbigay ng email.",
-    "namePlaceholder": "Mika"
+    "namePlaceholder": "Mika",
+    "step1Short": "Step 1 ng 3 · Mag-order na parang customer",
+    "boardTitle": "Kararating lang ng order mo",
+    "boardArrived": "Dumating ito dito sa sandaling i-place ito, kasama ang oras ng pick-up. I-tap ang {button}.",
+    "boardReady": "Kapag ready na ang pagkain, i-tap ang {button}. Sasabihan agad ang customer mo."
   },
   "errorPage": {
     "notFoundTitle": "Hindi mahanap ang page",

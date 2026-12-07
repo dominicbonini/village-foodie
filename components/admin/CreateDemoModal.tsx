@@ -117,7 +117,7 @@ export default function CreateDemoModal({ prospect, onClose, onCreated }: {
       }
       const r: CreateDemoResult = {
         publicRef: data.publicRef ?? null,
-        dashboard: data.urls?.dashboard ?? '',
+        dashboard: data.urls?.walkthrough ?? '',   // demo-kitchen-3: the walkthrough (/try/<slug>), never /dashboard/<token>
         order: data.urls?.order ?? '',
         counts: { categories: data.counts?.categories ?? 0, items: data.counts?.items ?? 0, orders: data.counts?.orders ?? 0 },
         logoStoragePath: data.truck?.logo_storage_path ?? null,
@@ -173,11 +173,12 @@ export default function CreateDemoModal({ prospect, onClose, onCreated }: {
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-amber-700">No readable link was minted — use the dashboard link below.</p>
+                <p className="text-sm text-amber-700">No readable link was minted — use the demo link below.</p>
               )}
               {dashboardUrl && (
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">Dashboard (open to set auto-accept, capacity…)</label>
+                  {/* demo-kitchen-3 (7 December 2026): the demo itself, /try/<slug> — no dashboard token anywhere admin can copy. */}
+                  <label className="block text-xs font-bold text-slate-600 mb-1">The demo (what they will see)</label>
                   <div className="flex gap-2">
                     <input readOnly value={dashboardUrl} onFocus={e => e.currentTarget.select()}
                       className="flex-1 text-sm border border-slate-200 rounded-lg px-3 py-2 bg-slate-50 font-mono" />

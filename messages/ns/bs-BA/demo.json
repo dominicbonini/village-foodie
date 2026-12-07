@@ -25,5 +25,8 @@
     "sub": "Vaš besplatni probni period počinje kada se registrujete."
   },
   "cashIcon": "💵",
-  "walkBanner": "Demo · ovo je vaš meni, onako kako će ga vidjeti vaši kupci. Ništa se ne naplaćuje i ne šalju se e-mailovi."
+  "walkBanner": "Demo · ovo je vaš meni, onako kako će ga vidjeti vaši kupci. Ništa se ne naplaćuje i ne šalju se e-mailovi.",
+  "slimBanner": "Demo · ništa se ne naplaćuje",
+  "slimStart": "Počni besplatno →",
+  "marker": "Demo"
 }

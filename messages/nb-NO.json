@@ -1578,7 +1578,10 @@
       "sub": "Den gratis prøveperioden starter når du oppretter kontoen."
     },
     "cashIcon": "💵",
-    "walkBanner": "Demo · dette er menyen din, slik kundene dine vil se den. Ingenting belastes, og ingen e-poster sendes."
+    "walkBanner": "Demo · dette er menyen din, slik kundene dine vil se den. Ingenting belastes, og ingen e-poster sendes.",
+    "slimBanner": "Demo · ingenting belastes",
+    "slimStart": "Start gratis →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Brukermeny",
@@ -7206,8 +7209,8 @@
     "heading": "Demoen din er klar",
     "intro": "Her er lenken til demoen vi lagde av menyen din. Bestill fra den som en av kundene dine, og se bestillingen komme inn på kjøkkenskjermen din. Ingen innlogging nødvendig – bare trykk på den.",
     "button": "Åpne demoen min",
-    "deletion": "Dette er en demo, så vi tar ikke vare på den: Vi sletter den, og menyen du lastet opp, den {date}. Vil du ha den lenger, trykker du på «Lagre menyen min» i demoen, så tar vi vare på den i 14 dager.",
-    "deletionSoon": "Dette er en demo, så vi tar ikke vare på den: Vi sletter den, og menyen du lastet opp, etter 24 timer. Vil du ha den lenger, trykker du på «Lagre menyen min» i demoen, så tar vi vare på den i 14 dager."
+    "deletion": "Dette er en demo, så vi tar ikke vare på den: Vi sletter den, og menyen du lastet opp, den {date}. Vil du beholde menyen din, trykker du på «Start gratis, behold menyen min» i demoen før den slettes.",
+    "deletionSoon": "Dette er en demo, så vi tar ikke vare på den: Vi sletter den, og menyen du lastet opp, etter 24 timer. Vil du beholde menyen din, trykker du på «Start gratis, behold menyen min» i demoen før den slettes."
   },
   "demoFollowup": {
     "subject": "Takk for at du prøvde HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Det fungerte ikke – prøv igjen.",
     "backToMenu": "Tilbake til menyen",
     "formNote": "Dette er en demo: Ingen belastes og ingenting sendes, så du trenger ikke å oppgi e-post.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Steg 1 av 3 · Bestill som en kunde",
+    "boardTitle": "Bestillingen din kom nettopp inn",
+    "boardArrived": "Den kom hit i det øyeblikket den ble lagt inn, med hentetiden. Trykk på «{button}».",
+    "boardReady": "Når maten er klar, trykker du på «{button}». Kunden din får beskjed med en gang."
   },
   "errorPage": {
     "notFoundTitle": "Fant ikke siden",

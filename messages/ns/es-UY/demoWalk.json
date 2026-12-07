@@ -12,5 +12,8 @@
   "collectAsap": "Retirar cuanto antes",
   "phoneReadyBody": "Retiralo en el food truck.",
   "goneBody": "Las demos se eliminan después de un día. Podés crear una nueva con tu menú en menos de un minuto.",
-  "failed": "No ha funcionado. Intentalo de nuevo."
+  "failed": "No ha funcionado. Intentalo de nuevo.",
+  "step1Short": "Paso 1 de 3 · Pedí como un cliente",
+  "boardArrived": "Llegó acá apenas se hizo, con su hora de recogida. Tocá {button}.",
+  "boardReady": "Cuando la comida esté lista, tocá {button}. Tu cliente recibe el aviso al momento."
 }

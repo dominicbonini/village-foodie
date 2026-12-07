@@ -25,5 +25,8 @@
     "sub": "Je gratis proefperiode begint zodra je je account aanmaakt."
   },
   "cashIcon": "💶",
-  "walkBanner": "Demo · dit is je menukaart, zoals je klanten hem zullen zien. Er wordt niets afgerekend en er worden geen e-mails verstuurd."
+  "walkBanner": "Demo · dit is je menukaart, zoals je klanten hem zullen zien. Er wordt niets afgerekend en er worden geen e-mails verstuurd.",
+  "slimBanner": "Demo · niets wordt afgerekend",
+  "slimStart": "Begin gratis →",
+  "marker": "Demo"
 }

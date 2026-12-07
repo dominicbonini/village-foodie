@@ -8,5 +8,7 @@
   "bandTitle": "Eso es HatchGrab. Tu menú ya está configurado.",
   "bandStart": "Empezar gratis y conservar mi menú",
   "goneBody": "Las demos se eliminan después de un día. Puedes crear una nueva con tu menú en menos de un minuto.",
-  "backToMenu": "Volver al menú"
+  "backToMenu": "Volver al menú",
+  "boardArrived": "Llegó aquí en cuanto se hizo, con su hora de recogida. Toca {button}.",
+  "boardReady": "Cuando la comida esté lista, toca {button}. Tu cliente recibe el aviso al momento."
 }

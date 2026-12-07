@@ -25,5 +25,8 @@
     "sub": "Ilmainen kokeilujaksosi alkaa, kun luot tilisi."
   },
   "cashIcon": "💶",
-  "walkBanner": "Demo · tämä on ruokalistasi sellaisena kuin asiakkaasi näkevät sen. Mitään ei veloiteta eikä sähköposteja lähetetä."
+  "walkBanner": "Demo · tämä on ruokalistasi sellaisena kuin asiakkaasi näkevät sen. Mitään ei veloiteta eikä sähköposteja lähetetä.",
+  "slimBanner": "Demo · mitään ei veloiteta",
+  "slimStart": "Aloita ilmaiseksi →",
+  "marker": "Demo"
 }

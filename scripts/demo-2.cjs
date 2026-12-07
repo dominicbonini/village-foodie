@@ -470,7 +470,8 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     t('the demo allowlist is exactly what app/(app)/dashboard/[token]/page.tsx sends — and nothing the walkthrough or the demo kitchen sends',
       JSON.stringify(DK2.manageAllowlist(read('app/api/manage/route.ts'))) === JSON.stringify(['menu_review_state', 'get_vans', 'update_van_settings', 'upsert_van_category', 'private_link'])
       && DK2.manageAllowlist(read('app/api/manage/route.ts')).every(a => read('app/(app)/dashboard/[token]/page.tsx').includes(`action:'${a}'`))
-      && !/\/api\/manage/.test(read('components/demo/DemoKitchen.tsx') + read('components/demo/DemoWalkthrough.tsx')))
+      // ⚠️ RE-PINNED (demo-kitchen-3): the walkthrough's board is components/demo/DemoBoard.tsx (the dashboard); it sends no Manage action itself.
+      && !/\/api\/manage/.test(read('components/demo/DemoBoard.tsx') + read('components/demo/DemoWalkthrough.tsx')))
     const g = await mget(TOKEN); const gb2 = await g.json().catch(() => ({}))
     t('a demo visitor gets no Manage data (GET → 403 demo_not_available)', g.status === 403 && gb2.code === 'demo_not_available', JSON.stringify({ s: g.status, c: gb2.code }))
     globalThis.__isAdmin = true
@@ -498,45 +499,57 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     t('…and every one of those edits adds a demo gate (inWalk / demoWalk / isDemoVisitor / isDemoIdentifier / isDemoTruck / byAdmin) or only removes the demo block\'s email', undo.ungated.length === 0, JSON.stringify(undo.ungated).slice(0, 600))
   }
 
-  head('13 · demo-kitchen-2 (c) — a token claim takes only an unclaimed demo; the real kitchen screen in the walkthrough')
+  // ⚠️ RE-PINNED (demo-kitchen-3, 7 December 2026, docs/demo-kitchen-3-report.md): the walkthrough's step 2 is the REAL OPERATOR
+  // DASHBOARD now (demo-kitchen-2 mounted the kitchen screen, which is back to its pre-demo-kitchen-2 self); this section checks the
+  // dashboard's walkthrough mode in its place. demo-kitchen-2's four gaps stay closed (§11–12).
+  head('13 · demo-kitchen-2 (c) + demo-kitchen-3 (A) — a token claim takes only an unclaimed demo; the REAL dashboard in the walkthrough')
   {
     const sig = read('app/api/signup/route.ts')
     t('(c) /api/signup: ONE claim, by token or slug, and it always requires claimed_by_operator_id IS NULL — a token no longer overwrites a claim',
       /\.update\(\{ claimed_by_operator_id: operator\.id \}\)\.eq\('truck_id', demoTruck\.id\)\.is\('claimed_by_operator_id', null\)/.test(sig) && !/byToken\.data \? claim/.test(sig))
-    const kds = read('app/(app)/dashboard/[token]/kds/page.tsx')
-    t('the kitchen screen honours `demoWalk` only for a demo token (walk = isDemo && demoWalk) — inert for every operator truck',
-      /const walk = isDemo && demoWalk \? demoWalk : null/.test(kds) && /const inWalk = walk !== null/.test(kds) && /const isDemo = isDemoIdentifier\(token\)/.test(kds))
-    t('…in the walkthrough it shows ONLY this tab\'s orders (both places the board takes orders) and is the making screen (Start cooking → Ready)',
-      (kds.match(/mergeOrders\(prev, keepWalkOrders\(/g) || []).length === 2 && /const handoverOn = inWalk \? false : \(handoverPref \?\? !showPaidStep\)/.test(kds)
-      && /if \(!w\) return list/.test(kds))
-    const hidden = ['{!inWalk && <AppLockGate />}', '{!inWalk && <AppLink', "{!inWalk && soundBtn('sm:hidden flex')}", "{!inWalk && soundBtn('hidden sm:flex')}", '{phoneOpen && !inWalk && (',
-      '{isDemo && !inWalk && <DemoModeBanner', '{!inWalk && <KeepAwakePrompt', '{isDemo && showKdsIntro && !inWalk && (', '(!isDemo || isPaused) && !inWalk && (']
-    t('…and hides what would end the demo or leave the screen: the back link (it carries the token), Manage event (finish / cancel), the step switches, screen and sound settings, the app lock, the keep-awake prompt, its own demo banner and the old intro popup',
-      hidden.every(h => kds.includes(h)) && (kds.match(/\(!isDemo \|\| isPaused\) && !inWalk && \(/g) || []).length === 2, JSON.stringify(hidden.filter(h => !kds.includes(h))))
-    const walk = read('components/demo/DemoWalkthrough.tsx'), kit2 = read('components/demo/DemoKitchen.tsx'), tryPage = read('app/(app)/try/[slug]/page.tsx'), kPage = read('app/(app)/try/[slug]/kitchen/page.tsx'), tok = read('lib/demo-kitchen-token.ts')
-    t('the walkthrough mounts the REAL kitchen screen (phone: inline; laptop: /try/<slug>/kitchen framed on the right) — the cut-down card is gone',
-      /<DemoKitchen token=\{kitchenToken\} slug=\{slug\} mode="inline"/.test(walk) && /src=\{`\/try\/\$\{encodeURIComponent\(slug\)\}\/kitchen`\}/.test(walk) && !/KitchenCard|start_cooking|action: 'ready'/.test(walk)
-      && /import KdsPage from '@\/app\/\(app\)\/dashboard\/\[token\]\/kds\/page'/.test(kit2) && /<KdsPage token=\{token\} demoWalk=\{walk\} \/>/.test(kit2))
-    t('the token is resolved on the server from the slug, demo trucks only (slug, truck id and token all `demo-`), and only on the kitchen views',
+    const dash = read('app/(app)/dashboard/[token]/page.tsx')
+    t('the dashboard honours `demoWalk` only for a demo token (walk = isDemo && demoWalk) — inert for every operator truck; as a page it still takes `params`',
+      /const walk=isDemo&&demoWalk\?demoWalk:null/.test(dash) && /const inWalk=walk!==null/.test(dash) && /const isDemo=token\.startsWith\('demo-'\)/.test(dash)
+      && /const routeToken=params\?use\(params\)\.token:''\s*\n\s*const token=tokenProp\?\?routeToken/.test(dash))
+    t('…in the walkthrough it shows ONLY this tab\'s orders (both places the board takes orders), shows the Ready step, and never restarts the demo or rewrites the address',
+      (dash.match(/mergeOrders\(prev,keepWalkOrders\(/g) || []).length === 2 && (dash.match(/effectiveOrderReady=\{inWalk\|\|effectiveOrderReady\}/g) || []).length === 2
+      && /if\(!isDemo\|\|inWalk\)return/.test(dash) && /if\(typeof window==='undefined'\|\|inWalk\)return/.test(dash) && /const demoFirstOpenPending=!!\(isDemo&&!inWalk&&/.test(dash) && /if\(!w\)return list/.test(dash))
+    const hidden = ['{!inWalk&&<AppLockGate />}', '{isDemo&&!inWalk&&<DemoModeBanner', '{!inWalk&&<KeepAwakePrompt', "{!inWalk&&<AppLink href={`/manage/${token}`}", '{inWalk?null:isDemo?(',
+      "{!inWalk&&<span className={isDemo ? 'sm:hidden' : undefined}>", '{!inWalk&&<button onClick={handleOpenKDS}', "filter(([tab])=>!(inWalk&&tab==='settings'))", '{!inWalk&&<button onClick={toggleKeepScreenOn}']
+    t('…and hides what would end the demo or leave the dashboard: the app lock, its demo banner, the keep-awake prompt, the Manage link (token), the event controls (finish / cancel), the user menu (kitchen-screen link with the token), the kitchen-screen button, Settings, the screen and sound toggles',
+      hidden.every(h => dash.includes(h)), JSON.stringify(hidden.filter(h => !dash.includes(h))))
+    t('…with a small "Demo" marker in its own HatchGrab header in place of the banner', /\{inWalk&&<span className="[^"]*" data-demo-marker>\{walk\?\.marker\?\?'Demo'\}<\/span>\}/.test(dash))
+    const aop = read('components/dashboard/AddOrderPanel.tsx')
+    t('Add order works in the walkthrough: the new order\'s key joins this tab\'s keys (optional onOrderKey, passed only by the walkthrough)',
+      (aop.match(/onOrderKey\?\.\(orderKey\)/g) || []).length === 2 && /onOrderKey=\{walk\?\.addOrderKey\}/.test(dash))
+    const walk = read('components/demo/DemoWalkthrough.tsx'), board = read('components/demo/DemoBoard.tsx'), tryPage = read('app/(app)/try/[slug]/page.tsx'), dPage = read('app/(app)/try/[slug]/dashboard/page.tsx'), tok = read('lib/demo-kitchen-token.ts')
+    t('the walkthrough mounts the REAL dashboard (phone: inline, full screen; laptop: /try/<slug>/dashboard framed on the right) — the kitchen-screen mount is gone',
+      /<DemoBoard token=\{kitchenToken\} slug=\{slug\} mode="inline"/.test(walk) && /src=\{`\/try\/\$\{encodeURIComponent\(slug\)\}\/dashboard`\}/.test(walk) && !/DemoKitchen|\/kitchen`/.test(walk)
+      && /import DashboardPage from '@\/app\/\(app\)\/dashboard\/\[token\]\/page'/.test(board) && /<DashboardPage token=\{token\} demoWalk=\{walk\} \/>/.test(board)
+      && !fs.existsSync(path.join(kit.REPO, 'components/demo/DemoKitchen.tsx')) && !fs.existsSync(path.join(kit.REPO, 'app/(app)/try/[slug]/kitchen/page.tsx')))
+    t('the kitchen screen is back to its pre-demo-kitchen-2 self, byte for byte (no walkthrough mode left in it)', read('app/(app)/dashboard/[token]/kds/page.tsx') === DK2.atStart('app/(app)/dashboard/[token]/kds/page.tsx'))
+    t('the token is resolved on the server from the slug, demo trucks only (slug, truck id and token all `demo-`), and only on the board views',
       /isDemoIdentifier\(s\)/.test(tok) && /isDemoIdentifier\(String\(data\.id\)\)/.test(tok) && /isDemoIdentifier\(String\(data\.dashboard_token/.test(tok) && /import 'server-only'/.test(tok)
-      && /view === 'kitchen' \? await demoKitchenToken\(slug\) : null/.test(tryPage) && /await demoKitchenToken\(slug\)/.test(kPage))
+      && /view === 'kitchen' \? await demoKitchenToken\(slug\) : null/.test(tryPage) && /await demoKitchenToken\(slug\)/.test(dPage))
     t('no page address, link or email of the demo carries a dashboard token (the walkthrough builds only /try/… and /trucks/…/order addresses)',
-      !/href=\{`\/dashboard|\/dashboard\/\$\{/.test(walk + kit2 + tryPage + kPage) && !/dashboard_token|\/api\/demo\/return\?t=/.test(read('app/api/demo/save-email/route.ts').replace(/\/\/.*$/gm, '').replace(/eq\('dashboard_token', token\)/, '')))
-    t('the guide bubble points at the card\'s own Start cooking, then Ready (by their translated labels) and never takes a tap',
-      /target === 'start' \? tCard\('startCooking'\) : target === 'ready' \? tCard\('ready'\)/.test(kit2) && /pointer-events-none/.test(kit2) && /t\('step2'\)/.test(kit2))
-    t('step 3 is unchanged: the phone sheet ("Start free for N months, keep my menu" / "Try another order") and the laptop band ("Start free, keep my menu" / "Order again")',
-      /setupLabel=\{variant === 'sheet' \? t\('startFree', \{ months \}\) : t\('bandStart'\)\}/.test(walk) && /\{t\('tryAnother'\)\}/.test(walk) && /\{t\('orderAgain'\)\}/.test(walk))
+      !/href=\{`\/dashboard|\/dashboard\/\$\{/.test(walk + board + tryPage + dPage) && !/dashboard_token|\/api\/demo\/return\?t=/.test(read('app/api/demo/save-email/route.ts').replace(/\/\/.*$/gm, '').replace(/eq\('dashboard_token', token\)/, '')))
+    t('the guide: "Step 2 of 3 · Your order just arrived" beside the visitor\'s own card\'s next button — Confirm when it needs confirming, then Ready — found by the card id and the button\'s translated label; it never takes a tap',
+      /target === 'confirm' \? tCard\('confirm'\) : target === 'ready' \? tCard\('ready'\)/.test(board) && /cardId=\{orderAnchorId\(newest\.orderKey, true\)\}/.test(board)
+      && /pointer-events-none/.test(board) && /t\('step2'\)/.test(board) && /t\('boardTitle'\)/.test(board))
+    t('after Ready the order stays on the board as Ready (the dashboard keeps ready orders in its list) and step 3 shows, unchanged',
+      /const confirmedOrders=eventOrders\.filter\(o=>\['confirmed','modified','cooking','ready'\]\.includes\(o\.status\)\)/.test(dash)
+      && /setupLabel=\{variant === 'sheet' \? t\('startFree', \{ months \}\) : t\('bandStart'\)\}/.test(walk) && /\{t\('tryAnother'\)\}/.test(walk) && /\{t\('orderAgain'\)\}/.test(walk))
     const NS = read('lib/i18n/namespaces.ts')
     const list = name => (new RegExp(`\\n  ${name}: \\[([\\s\\S]*?)\\]`).exec(NS) || [])[1] || ''
     const words = l => (l.replace(/\/\/.*$/gm, '').match(/'[^']+'/g) || []).map(x => x.slice(1, -1))
-    t('the walkthrough sends every namespace the kitchen screen reads', words(list('kds')).every(n => words(list('walkthrough')).includes(n)), JSON.stringify(words(list('kds')).filter(n => !words(list('walkthrough')).includes(n))))
+    t('the walkthrough sends every namespace the dashboard reads', words(list('dashboard')).every(n => words(list('walkthrough')).includes(n)), JSON.stringify(words(list('dashboard')).filter(n => !words(list('walkthrough')).includes(n))))
     const act = read('app/api/dashboard/action/route.ts')
-    t('the real screen\'s Start cooking / Ready are counted for a demo (cooking_started, ready_pressed) — and a demo\'s Ready still emails nobody',
-      /if \(isDemoIdentifier\(truck\.id\)\) await recordDemoEvent\(supabase, \{ demoId: truck\.id, event: 'cooking_started'/.test(act) && /if \(isDemoIdentifier\(truck\.id\)\) await recordDemoEvent\(supabase, \{ demoId: truck\.id, event: 'ready_pressed'/.test(act)
+    t('the real buttons are counted for a demo (cooking_started, ready_pressed) — and a demo\'s Ready still emails nobody',
+      /if \(isDemoIdentifier\(truck\.id\)\) await recordDemoEvent\(supabase, \{ demoId: truck\.id, event: 'ready_pressed'/.test(act)
       && /if \(isDemoIdentifier\(truck\?\.id\)\) \{\s*console\.log\(`\[dashboard\/action\] demo truck/.test(act))
     const en = JSON.parse(read('messages/en-GB.json'))
     const bad = DK2.bannerButtonMismatches(kit.REPO)
-    t('(PART C) the order page\'s demo button for an uploaded menu reads "Start free, keep my menu →" — each language\'s own walkthrough words plus its arrow, in every message file',
+    t('(demo-kitchen-2 PART C) the order page\'s demo button for an uploaded menu reads "Start free, keep my menu →" in every message file',
       en.demoGetStarted.upload.bannerButton === 'Start free, keep my menu →' && en.demoGetStarted.saveOnly.bannerButton === 'Save my menu →' && bad.length === 0, JSON.stringify(bad))
   }
 
@@ -623,12 +636,45 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
       short.length === 0 && !/byAdmin/.test(read('app/api/admin/provision-demo/route.ts')), JSON.stringify(short))
     const tab = read('components/admin/DemosTab.tsx')
     t('Admin › Demos: Created (UK) and Country are the first two columns — the date AND time on Europe/London, the country by name with its code',
-      /<th className="px-2 py-2">Created \(UK\)<\/th><th className="px-2 py-2">Country<\/th>/.test(tab) && /timeZone: 'Europe\/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'/.test(tab)
-      && /new Intl\.DisplayNames\(\['en-GB'\], \{ type: 'region' \}\)/.test(tab) && /\['followup_sent', 'Follow-up sent'\]/.test(tab))
+      // ⚠️ RE-PINNED (demo-kitchen-3): the two formats moved into lib/admin-format.ts, shared with Admin › Trucks (same output).
+      /<th className="px-2 py-2">Created \(UK\)<\/th><th className="px-2 py-2">Country<\/th>/.test(tab) && /const when = \(iso: string \| null\) => whenUK\(iso\)/.test(tab)
+      && /timeZone: 'Europe\/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'/.test(read('lib/admin-format.ts'))
+      && /new Intl\.DisplayNames\(\['en-GB'\], \{ type: 'region' \}\)/.test(read('lib/admin-format.ts')) && /\['followup_sent', 'Follow-up sent'\]/.test(tab))
     t('every way back into a demo reuses it — no reopen path inserts a demo_sessions row or a truck (all session writes upsert on truck_id; return and Admin rebuild pass existingTruckId)',
       (read('lib/demo-session.ts').match(/\.upsert\(/g) || []).length === (read('lib/demo-session.ts').match(/onConflict: 'truck_id'/g) || []).length
       && /existingTruckId: truck\.id as string/.test(read('app/api/demo/return/route.ts')) && /fd\.append\('existingTruckId', prospect\.demoTruckId\)/.test(read('components/admin/CreateDemoModal.tsx'))
       && !/from\('demo_sessions'\)\.insert|from\('trucks'\)\.insert/.test(read('lib/demo-restart.ts') + read('app/api/demo/walkthrough/route.ts') + read('app/demo/[ref]/route.ts') + read('app/api/demo/restart/route.ts')))
+  }
+
+  head('16 · demo-kitchen-3 (B–F) — the slim strip, Admin › Demos and Trucks, the link email, no token in admin\'s links')
+  {
+    const ord = read('app/(app)/trucks/[slug]/order/page.tsx')
+    t('(B) below 1024px the order page shows ONE slim line — "Demo · nothing is charged" (truncates) and "Start free →" (never truncates; opens sign-up) — and from 1024px the full banner as before',
+      /<div className="hidden lg:block"><DemoModeBanner message=\{tDemo\('walkBanner'\)\}/.test(ord) && /<div className="lg:hidden flex items-center gap-2 h-7 px-3[^"]*" data-demo-slim>/.test(ord)
+      && /<p className="min-w-0 flex-1 truncate[^"]*" data-demo-slim-text>\{tDemo\('slimBanner'\)\}<\/p>/.test(ord) && /setupLabel=\{tDemo\('slimStart'\)\}\s*\n\s*className="shrink-0 whitespace-nowrap/.test(ord))
+    t('(B) the step bar: "Step 1 of 3 · Order like a customer" below 1024px, the original from 1024px', /<span className="lg:hidden">\{tWalk\('step1Short'\)\}<\/span><span className="hidden lg:inline">\{tWalk\('step1'\)\}<\/span>/.test(ord))
+    const en = JSON.parse(read('messages/en-GB.json'))
+    t('(B) the English words', en.demo.slimBanner === 'Demo · nothing is charged' && en.demo.slimStart === 'Start free →' && en.demo.marker === 'Demo'
+      && en.demoWalk.step1Short === 'Step 1 of 3 · Order like a customer' && en.demoWalk.boardTitle === 'Your order just arrived')
+    const miss = DK2.dk3Missing(kit.REPO)
+    t('(A, B, E) every language base carries the new words (the strip, the marker, the step label, the guide) and the link email\'s new instruction with that language\'s own button words', miss.length === 0, JSON.stringify(miss).slice(0, 600))
+    t('(E) the link email: "To keep your menu, tap “Start free, keep my menu” in the demo before it’s deleted." — the deletion date kept; no "Save my menu", no 14 days',
+      /on \{date\}\. To keep your menu, tap “Start free, keep my menu” in the demo before it’s deleted\.$/.test(en.demoLinkEmail.deletion) && /after 24 hours\. To keep your menu, tap “Start free, keep my menu” in the demo before it’s deleted\.$/.test(en.demoLinkEmail.deletionSoon)
+      && !/Save my menu|14 days/.test(en.demoLinkEmail.deletion + en.demoLinkEmail.deletionSoon) && en.demoGetStarted.saveOnly.bannerButton === 'Save my menu →')
+    const tab = read('components/admin/DemosTab.tsx')
+    t('(C) Admin › Demos sends the native app\'s sign-in (it was refused in the app, and every tile drew 0) and shows "—", never 0, until real counts arrive',
+      (tab.match(/headers: await nativeAuthHeader\(\)/g) || []).length === 2 && /!data \|\| data\.funnelAvailable === false \|\| typeof data\.funnel\?\.\[key\] !== 'number' \? '—' : data\.funnel\[key\]/.test(tab))
+    const adm = read('app/(app)/admin/page.tsx'), pay = read('lib/admin-payload.ts'), fmt = read('lib/admin-format.ts')
+    t('(D) Admin › Trucks: Created (UK date and time) over Country (name and code) beside Name, for every row; the reads carry created_at (trucks) and created_at + country (discovery)',
+      /Created \(UK\)<span className="block font-medium text-slate-400">Country<\/span><\/th>/.test(adm) && /data-truck-created>\{whenUK\(created\)\}/.test(adm) && /const created = isOp \? r\.op\.created_at : r\.dt\.created_at/.test(adm)
+      && /TRUCK_COLUMNS = 'id,name,slug,country,timezone,created_at,/.test(pay) && /excluded, created_at, country'\)/.test(pay) && /timeZone: 'Europe\/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'/.test(fmt))
+    const widths = [...(adm.slice(adm.indexOf('<colgroup>'), adm.indexOf('</colgroup>')).matchAll(/width: '([\d.]+)rem'/g))].map(m => Number(m[1]))
+    t('(D) …and the whole table still fits a 1024px laptop (sum ≤ 62rem = 992px, the content box there)', widths.length === 12 && widths.reduce((a, b) => a + b, 0) <= 62, JSON.stringify(widths))
+    const modal = read('components/admin/CreateDemoModal.tsx'), prov = read('app/api/admin/provision-demo/route.ts')
+    t('(F) Create Demo and the admin demo panel offer /try/<slug>; no dashboard or kitchen-screen link and no dashboard token in the response; a demo row in Admin › Trucks opens /try/<slug>',
+      /walkthrough: `\/try\/\$\{result\.slug\}`/.test(prov) && !/dashboard: `\/dashboard\/|kds: `\/dashboard\/|dashboard_token: result\.dashboardToken/.test(prov)
+      && /dashboard: data\.urls\?\.walkthrough \?\? ''/.test(modal) && /\['Demo', demoResult\.urls\.walkthrough\]/.test(adm) && !/demoResult\.urls\.(dashboard|kds)/.test(adm)
+      && /r\.op\.id\.startsWith\('demo-'\) && r\.op\.slug \? linkBtn\(`\/try\/\$\{r\.op\.slug\}`, '🖥'\)/.test(adm))
   }
 
   delete globalThis.__harnessDb

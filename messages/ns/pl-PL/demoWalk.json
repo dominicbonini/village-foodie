@@ -40,5 +40,9 @@
   "failed": "Nie udało się — spróbuj ponownie.",
   "backToMenu": "Wróć do menu",
   "formNote": "To jest demo: nikt nie płaci i nic nie jest wysyłane, więc nie musisz podawać e-maila.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Krok 1 z 3 · Zamów jak klient",
+  "boardTitle": "Twoje zamówienie właśnie dotarło",
+  "boardArrived": "Pojawiło się tu w chwili złożenia, razem z godziną odbioru. Dotknij „{button}”.",
+  "boardReady": "Gdy jedzenie będzie gotowe, dotknij „{button}”. Twój klient od razu dostanie powiadomienie."
 }

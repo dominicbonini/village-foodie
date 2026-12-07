@@ -1578,7 +1578,10 @@
       "sub": "Vaš besplatni probni period počinje kada se registrujete."
     },
     "cashIcon": "💵",
-    "walkBanner": "Demo · ovo je vaš meni, onako kako će ga vidjeti vaši kupci. Ništa se ne naplaćuje i ne šalju se e-mailovi."
+    "walkBanner": "Demo · ovo je vaš meni, onako kako će ga vidjeti vaši kupci. Ništa se ne naplaćuje i ne šalju se e-mailovi.",
+    "slimBanner": "Demo · ništa se ne naplaćuje",
+    "slimStart": "Počni besplatno →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Korisnički meni",
@@ -7206,8 +7209,8 @@
     "heading": "Vaša demo verzija je spremna",
     "intro": "Evo linka za demo verziju koju smo napravili od vašeg menija. Naručite kao jedan od vaših kupaca, a zatim gledajte kako narudžba stiže na vaš kuhinjski ekran (KDS). Prijava nije potrebna — samo dodirnite link.",
     "button": "Otvori moju demo verziju",
-    "deletion": "Ovo je demo verzija, pa je ne čuvamo: nju i meni koji ste učitali izbrisat ćemo {date}. Ako je želite zadržati duže, pritisnite „Sačuvaj moj meni“ u demo verziji i čuvat ćemo je 14 dana.",
-    "deletionSoon": "Ovo je demo verzija, pa je ne čuvamo: nju i meni koji ste učitali izbrisat ćemo nakon 24 sata. Ako je želite zadržati duže, pritisnite „Sačuvaj moj meni“ u demo verziji i čuvat ćemo je 14 dana."
+    "deletion": "Ovo je demo verzija, pa je ne čuvamo: nju i meni koji ste učitali izbrisat ćemo {date}. Da biste zadržali svoj meni, prije brisanja dodirnite „Počni besplatno i zadrži moj meni“ u demo verziji.",
+    "deletionSoon": "Ovo je demo verzija, pa je ne čuvamo: nju i meni koji ste učitali izbrisat ćemo nakon 24 sata. Da biste zadržali svoj meni, prije brisanja dodirnite „Počni besplatno i zadrži moj meni“ u demo verziji."
   },
   "demoFollowup": {
     "subject": "Hvala što ste isprobali HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Nije uspjelo — pokušajte ponovo.",
     "backToMenu": "Nazad na meni",
     "formNote": "Ovo je demo verzija: ništa se ne naplaćuje i ništa se ne šalje, pa ne morate unositi e-mail.",
-    "namePlaceholder": "Amra"
+    "namePlaceholder": "Amra",
+    "step1Short": "Korak 1 od 3 · Naručite kao kupac",
+    "boardTitle": "Vaša narudžba je upravo stigla",
+    "boardArrived": "Stigla je ovdje čim je poslana, s vremenom preuzimanja. Dodirnite {button}.",
+    "boardReady": "Kada je hrana spremna, dodirnite {button}. Vaš kupac odmah dobija obavještenje."
   },
   "errorPage": {
     "notFoundTitle": "Stranica nije pronađena",

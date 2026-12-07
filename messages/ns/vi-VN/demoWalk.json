@@ -40,5 +40,9 @@
   "failed": "Chưa được — vui lòng thử lại.",
   "backToMenu": "Quay lại thực đơn",
   "formNote": "Đây là bản demo: không ai bị trừ tiền và không có gì được gửi đi, nên bạn không cần nhập email.",
-  "namePlaceholder": "Minh"
+  "namePlaceholder": "Minh",
+  "step1Short": "Bước 1/3 · Đặt món như khách hàng",
+  "boardTitle": "Đơn của bạn vừa đến",
+  "boardArrived": "Đơn hiện lên đây ngay khi vừa đặt, kèm giờ nhận món. Chạm {button}.",
+  "boardReady": "Khi món đã xong, chạm {button}. Khách hàng của bạn sẽ được báo ngay."
 }

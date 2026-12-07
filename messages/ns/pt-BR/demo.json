@@ -25,5 +25,8 @@
     "sub": "Seu teste grátis começa quando você cria sua conta."
   },
   "cashIcon": "💵",
-  "walkBanner": "Demonstração · este é o seu cardápio, do jeito que seus clientes vão ver. Nada é cobrado e nenhum e-mail é enviado."
+  "walkBanner": "Demonstração · este é o seu cardápio, do jeito que seus clientes vão ver. Nada é cobrado e nenhum e-mail é enviado.",
+  "slimBanner": "Demonstração · nada é cobrado",
+  "slimStart": "Começar grátis →",
+  "marker": "Demo"
 }

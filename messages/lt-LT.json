@@ -1578,7 +1578,10 @@
       "sub": "Nemokamas bandomasis laikotarpis prasideda, kai susikuriate paskyrą."
     },
     "cashIcon": "💶",
-    "walkBanner": "Demo · tai jūsų meniu, toks, kokį jį matys jūsų klientai. Pinigai nenuskaičiuojami ir el. laiškai nesiunčiami."
+    "walkBanner": "Demo · tai jūsų meniu, toks, kokį jį matys jūsų klientai. Pinigai nenuskaičiuojami ir el. laiškai nesiunčiami.",
+    "slimBanner": "Demo · pinigai nenuskaičiuojami",
+    "slimStart": "Pradėti nemokamai →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Naudotojo meniu",
@@ -7206,8 +7209,8 @@
     "heading": "Jūsų demonstracija paruošta",
     "intro": "Štai nuoroda į demonstraciją, kurią sukūrėme pagal jūsų meniu. Užsisakykite joje kaip vienas iš jūsų klientų ir stebėkite, kaip užsakymas atkeliauja į jūsų virtuvės ekraną. Prisijungti nereikia — tiesiog bakstelėkite nuorodą.",
     "button": "Atverti demonstraciją",
-    "deletion": "Tai demonstracija, todėl jos nesaugome: ją ir jūsų įkeltą meniu ištrinsime {date}. Jei norite ilgiau, demonstracijoje paspauskite „Išsaugoti meniu“ ir saugosime ją 14 dienų.",
-    "deletionSoon": "Tai demonstracija, todėl jos nesaugome: ją ir jūsų įkeltą meniu ištrinsime po 24 valandų. Jei norite ilgiau, demonstracijoje paspauskite „Išsaugoti meniu“ ir saugosime ją 14 dienų."
+    "deletion": "Tai demonstracija, todėl jos nesaugome: ją ir jūsų įkeltą meniu ištrinsime {date}. Norėdami išsaugoti savo meniu, demonstracijoje bakstelėkite „Pradėti nemokamai ir išsaugoti meniu“, kol ji dar neištrinta.",
+    "deletionSoon": "Tai demonstracija, todėl jos nesaugome: ją ir jūsų įkeltą meniu ištrinsime po 24 valandų. Norėdami išsaugoti savo meniu, demonstracijoje bakstelėkite „Pradėti nemokamai ir išsaugoti meniu“, kol ji dar neištrinta."
   },
   "demoFollowup": {
     "subject": "Ačiū, kad išbandėte HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Nepavyko — bandykite dar kartą.",
     "backToMenu": "Atgal į meniu",
     "formNote": "Tai demonstracija: niekam nenuskaičiuojami pinigai ir niekas nesiunčiama, todėl el. pašto nurodyti nereikia.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "1 žingsnis iš 3 · Užsisakykite kaip klientas",
+    "boardTitle": "Jūsų užsakymas ką tik atkeliavo",
+    "boardArrived": "Jis atkeliavo čia tą pačią akimirką, kai buvo pateiktas, kartu su atsiėmimo laiku. Bakstelėkite {button}.",
+    "boardReady": "Kai maistas paruoštas, bakstelėkite {button}. Jūsų klientui iškart pranešama."
   },
   "errorPage": {
     "notFoundTitle": "Puslapis nerastas",

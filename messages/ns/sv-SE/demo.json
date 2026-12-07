@@ -25,5 +25,8 @@
     "sub": "Din gratis provperiod börjar när du skapar ditt konto."
   },
   "cashIcon": "💵",
-  "walkBanner": "Demo · det här är din meny, så som dina kunder kommer att se den. Inget debiteras och inga mejl skickas."
+  "walkBanner": "Demo · det här är din meny, så som dina kunder kommer att se den. Inget debiteras och inga mejl skickas.",
+  "slimBanner": "Demo · inget debiteras",
+  "slimStart": "Börja gratis →",
+  "marker": "Demo"
 }

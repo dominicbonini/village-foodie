@@ -1,10 +1,11 @@
 'use client'
 // components/demo/DemoWalkthrough.tsx — demo-2 (30 October 2026, docs/demo-2-report.md): the guided demo.
 //
-// ⛔ demo-kitchen-2 (7 December 2026, docs/demo-kitchen-2-report.md): STEP 2 IS NOW THE REAL KITCHEN SCREEN (Dominic, 7 Dec)
-// — the KDS for the demo truck, showing only this tab's orders (components/demo/DemoKitchen.tsx), in place of the cut-down
-// card demo-2 drew. Phone: the screen itself at phone width (?view=kitchen). Laptop: the order page in the phone frame on the
-// left, the kitchen screen framed on the right (/try/<slug>/kitchen). The guide bubble and step 3 are unchanged.
+// ⛔ demo-kitchen-3 (7 December 2026, docs/demo-kitchen-3-report.md): STEP 2 IS THE REAL OPERATOR DASHBOARD (Dominic, 7 Dec, mockup
+// approved) for the demo truck, showing only this tab's orders (components/demo/DemoBoard.tsx) — demo-kitchen-2 mounted the kitchen
+// screen here. Phone: the dashboard full screen (?view=kitchen), its own header carrying a small "Demo" marker. Laptop: the order page
+// in the phone frame on the left, the dashboard framed on the right (/try/<slug>/dashboard). The guide follows the dashboard's own
+// buttons to Ready; the order then stays on the board as Ready and step 3 shows, unchanged.
 //
 // THE THREE STEPS (as the approved "Demo walkthrough mockup" describes them — the mockup is a Claude artifact, not a repo
 // file, so this follows the brief's words):
@@ -21,7 +22,7 @@
 // the kitchen screen runs on the demo's dashboard token, resolved on the server and handed down as a prop — never in an
 // address, a link or an email. Its buttons are the real screen's (/api/dashboard/action), counted server-side there.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { DemoKitchen, type WalkStatus } from '@/components/demo/DemoKitchen'
+import { DemoBoard, type WalkStatus } from '@/components/demo/DemoBoard'   // demo-kitchen-3: the real dashboard (was the kitchen screen)
 import { DemoModeBanner } from '@/components/DemoModeBanner'
 import { DemoGetStarted } from '@/components/DemoGetStarted'
 import { useT, useTruckLocale } from '@/lib/i18n/use-t'
@@ -196,9 +197,9 @@ export function DemoWalkthrough({ slug, kitchenToken = null }: { slug: string; k
           </div>
           <div className="min-w-0">
             <p className="text-xs font-black uppercase tracking-wide text-slate-500 mb-2">{t('kitchenLabel')}</p>
-            {/* demo-kitchen-2: the REAL kitchen screen, framed so it lays itself out at this panel's width like a tablet. */}
+            {/* demo-kitchen-3: the REAL dashboard, framed so it lays itself out at this panel's width. */}
             <div className="rounded-2xl border-[8px] border-slate-900 bg-slate-900 shadow-2xl overflow-hidden h-[760px]" data-kitchen>
-              <iframe ref={kitchenFrame} title={t('kitchenLabel')} src={`/try/${encodeURIComponent(slug)}/kitchen`} className="w-full h-full border-0 bg-white rounded-lg" />
+              <iframe ref={kitchenFrame} title={t('kitchenLabel')} src={`/try/${encodeURIComponent(slug)}/dashboard`} className="w-full h-full border-0 bg-white rounded-lg" />
             </div>
           </div>
         </div>
@@ -218,15 +219,13 @@ export function DemoWalkthrough({ slug, kitchenToken = null }: { slug: string; k
     )
   }
 
-  // ── PHONE: the REAL kitchen screen at phone width, the guide bubble on it, then the bottom sheet ───────────────
+  // ── PHONE: the REAL dashboard full screen, the guide bubble on it, then the bottom sheet ───────────────────────
+  // demo-kitchen-3: no separate header or demo banner — the dashboard's own header carries the HatchGrab mark and a small "Demo" marker.
   return (
     <div className="h-dvh bg-slate-900 flex flex-col overflow-hidden" data-walkthrough="phone">
-      {/* site-chrome-1 (5 November 2026): the focused flows' logo-only header — the wordmark links home (inert in the app). */}
-      <header className="bg-slate-900 px-4 py-3 shrink-0" data-flow-header><FlowLogo variant="header" /></header>
-      <DemoModeBanner />
       <div className="flex-1 min-h-0 relative bg-slate-50" data-kitchen>
         {kitchenToken
-          ? <DemoKitchen token={kitchenToken} slug={slug} mode="inline" onStatuses={setLive} />
+          ? <DemoBoard token={kitchenToken} slug={slug} mode="inline" onStatuses={setLive} />
           : <Centered><p className="text-slate-700 font-bold">{t('failed')}</p></Centered>}
       </div>
       {step === 4 && latest && (

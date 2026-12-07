@@ -25,5 +25,8 @@
     "sub": "Den gratis prøveperioden starter når du oppretter kontoen."
   },
   "cashIcon": "💵",
-  "walkBanner": "Demo · dette er menyen din, slik kundene dine vil se den. Ingenting belastes, og ingen e-poster sendes."
+  "walkBanner": "Demo · dette er menyen din, slik kundene dine vil se den. Ingenting belastes, og ingen e-poster sendes.",
+  "slimBanner": "Demo · ingenting belastes",
+  "slimStart": "Start gratis →",
+  "marker": "Demo"
 }

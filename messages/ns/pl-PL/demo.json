@@ -25,5 +25,8 @@
     "sub": "Bezpłatny okres próbny zaczyna się, gdy zakładasz konto."
   },
   "cashIcon": "💵",
-  "walkBanner": "Demo · to twoje menu, tak jak zobaczą je twoi klienci. Nie pobieramy żadnych opłat i nie wysyłamy żadnych e-maili."
+  "walkBanner": "Demo · to twoje menu, tak jak zobaczą je twoi klienci. Nie pobieramy żadnych opłat i nie wysyłamy żadnych e-maili.",
+  "slimBanner": "Demo · bez żadnych opłat",
+  "slimStart": "Zacznij gratis →",
+  "marker": "Demo"
 }

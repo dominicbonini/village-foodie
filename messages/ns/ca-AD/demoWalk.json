@@ -40,5 +40,9 @@
   "failed": "No ha funcionat. Torna-ho a provar.",
   "backToMenu": "Torna a la carta",
   "formNote": "Això és una demostració: no es cobra res a ningú i no s’envia res, així que no cal que hi posis cap correu electrònic.",
-  "namePlaceholder": "Laia"
+  "namePlaceholder": "Laia",
+  "step1Short": "Pas 1 de 3 · Fes la comanda com un client",
+  "boardTitle": "La teva comanda acaba d’arribar",
+  "boardArrived": "Ha arribat aquí en el moment de fer-la, amb l’hora de recollida. Toca {button}.",
+  "boardReady": "Quan el menjar estigui a punt, toca {button}. El teu client rep l’avís a l’instant."
 }

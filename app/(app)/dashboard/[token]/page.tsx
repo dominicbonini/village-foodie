@@ -35,6 +35,7 @@ import { ToastStack } from '@/components/ToastStack'
 /** "Village Hall — Wickhambrook", skip town if already in venue name */
 import { DealsModal } from '@/components/dashboard/DealsModal'
 import { AddOrderPanel } from '@/components/dashboard/AddOrderPanel'
+import type { DemoWalk } from '@/lib/demo-walk'   // demo-kitchen-3: the walkthrough's board (inert unless a demo token)
 import { resolvePaidStep } from '@/lib/payments/paid-step'
 /* ⛔ `ThisEventCard` AND `EventPricesSheet` ARE DELETED (5 October 2026) — see the tombstone where the
  * card was mounted, on the Settings tab. `DemoLockChip` is imported again because the two cards that
@@ -250,8 +251,13 @@ async function pruneStaleEventCache(tz: string): Promise<void> {
  *  longer than a restart + reload takes and far shorter than any real service. */
 const AUTO_RESTART_COOLDOWN_MS = 120_000
 
-export default function DashboardPage({params}:{params:Promise<{token:string}>}) {
-  const{token}=use(params)
+// demo-kitchen-3 (7 December 2026, docs/demo-kitchen-3-report.md): the demo walkthrough (/try/<slug>) mounts THIS page for a demo
+// truck, with the token resolved on the server and handed down as a prop (as /kds/<kds_token> mounts the kitchen screen), and
+// `demoWalk` — only the orders the visitor placed in their tab. 🔴 Both take effect ONLY for a demo token (`demo-`), so an operator's
+// dashboard is unchanged: as a page it receives `params` exactly as before.
+export default function DashboardPage({params,token:tokenProp,demoWalk}:{params?:Promise<{token:string}>;token?:string;demoWalk?:DemoWalk}) {
+  const routeToken=params?use(params).token:''
+  const token=tokenProp??routeToken
   // ── DEMO MODE ────────────────────────────────────────────────────────────────────────────────────────
   // The prospect demo runs on THIS page (one dashboard, one codebase — every future improvement lands in
   // the demo for free), so demo differences are conditional rendering, never a fork.
@@ -266,6 +272,18 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
   // A trucks.is_test-style column is forbidden (reference-manual §824).
   // Client-side from the route param → no fetch, no API change, correct on first paint.
   const isDemo=token.startsWith('demo-')
+  // demo-kitchen-3: the walkthrough's board — a demo token AND the walkthrough's prop. False for every operator truck.
+  const walk=isDemo&&demoWalk?demoWalk:null
+  const inWalk=walk!==null
+  const walkRef=useRef<DemoWalk|null>(walk)
+  useEffect(()=>{walkRef.current=walk},[walk])
+  /** demo-kitchen-3: only the orders THIS tab placed (normally one); the list unchanged when not in the walkthrough. */
+  const keepWalkOrders=useCallback((list:Order[]):Order[]=>{
+    const w=walkRef.current
+    if(!w)return list
+    const keys=new Set(w.orderKeys())
+    return list.filter(o=>keys.has(o.order_key))
+  },[])
   // ── CUSTOMER-URL BASE ────────────────────────────────────────────────────────────────────────────
   // DEMO uses the CURRENT ORIGIN so local testing stays local. Hardcoding NEXT_PUBLIC_HATCHGRAB_URL sent
   // a localhost tester to PRODUCTION, where the truck doesn't exist (and, pre-deploy, where /api/orders/
@@ -1352,7 +1370,7 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
       // operator is looking at. See lib/buzzer.ts.
       const incomingOrders=data.orders||[]
       for(const k of echoedBuzzerKeys(incomingOrders,peekPendingBuzzer)) delete pendingWritesRef.current[`buzzer:${k}`]
-      setOrders(prev=>applyPendingBuzzers(mergeOrders(prev,incomingOrders),peekPendingBuzzer))
+      setOrders(prev=>applyPendingBuzzers(mergeOrders(prev,keepWalkOrders(incomingOrders)),peekPendingBuzzer))
       setSlots(data.slots)
       setPausedUntil(applyPending('pausedUntil',data.truck?.paused_until||null))              // manual truck pause (dual-source)
       setVanPausedUntil(applyPending('vanPausedUntil',data.vanPausedUntil??null))              // manual van pause (dual-source)
@@ -1524,7 +1542,8 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
   // Clearing the selection (e.g. cancelling an event) DROPS the param rather than leaving a stale id in
   // a URL the operator might bookmark or send to someone.
   useEffect(()=>{
-    if(typeof window==='undefined')return
+    // demo-kitchen-3: never in the walkthrough — its address is /try/<slug> and stays that.
+    if(typeof window==='undefined'||inWalk)return
     const url=new URL(window.location.href)
     const before=url.search
     if(selectedEventId) url.searchParams.set('event',selectedEventId)
@@ -1535,7 +1554,7 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
     else url.searchParams.delete('tab')
     if(url.search===before)return   // nothing moved — do not touch history
     window.history.replaceState(null,'',url.toString())
-  },[selectedEventId,activeTab])
+  },[selectedEventId,activeTab,inWalk])
   useEffect(()=>{
     // Event-scoped offline-override read (anon SELECT is permitted; only the WRITE was RLS-blocked —
     // that now goes through the service-role action). Keyed on selectedEventId ONLY (was also
@@ -2079,7 +2098,7 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
       else setPinError(tDash('pin.failed'))
       return
     }
-    setPin(pinInput); setTruck(data.truck); setOrders(prev=>applyPendingBuzzers(mergeOrders(prev,data.orders||[]),peekPendingBuzzer)); setSlots(data.slots); setShowCookingStep(data.vanShowCookingStep??false); setEffectiveOrderReady(data.effectiveOrderReady??false)
+    setPin(pinInput); setTruck(data.truck); setOrders(prev=>applyPendingBuzzers(mergeOrders(prev,keepWalkOrders(data.orders||[])),peekPendingBuzzer)); setSlots(data.slots); setShowCookingStep(data.vanShowCookingStep??false); setEffectiveOrderReady(data.effectiveOrderReady??false)
     {const loadedId=selectedEventRef.current?.id; if(loadedId)setLoadedEventIds(p=>p.has(loadedId)?p:new Set(p).add(loadedId))} // EVENT-SWITCH GATE: mark loaded
     setAuthenticated(true); authenticatedRef.current=true; setRequiresPin(false)
     if(data.truck?.id){fetchMenu(data.truck.id,pinInput);fetchStock(pinInput,selectedEventRef.current?.id??null)}
@@ -3581,7 +3600,8 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
   // ⚠️ `!isAdmin` IS FOLDED INTO THE PREDICATE RATHER THAN CHECKED INSIDE THE EFFECT, so an admin simply
   // never has a pending first open and the effect falls straight through to T1 — no state write, and an
   // admin previewing a DEAD demo still gets the not-live restart they should get.
-  const demoFirstOpenPending=!!(isDemo&&!isAdmin&&demoSession&&demoSession.discovery_truck_id&&!demoSession.first_opened_at)
+  // demo-kitchen-3: never in the walkthrough — its own open (/api/demo/walkthrough) made the service live and claimed the first open.
+  const demoFirstOpenPending=!!(isDemo&&!inWalk&&!isAdmin&&demoSession&&demoSession.discovery_truck_id&&!demoSession.first_opened_at)
   // ── 🔴 WHILE A DEMO IS BEING SET UP, NOTHING OF THE OLD BOARD IS SHOWN (14 October 2026) ──────────────
   // OBSERVED (Dominic, Chrome): the first open showed "This service has ended", then the page refreshed onto
   // the new event — and the new board said "That's exactly how a real order lands". Both came from the OLD
@@ -3628,7 +3648,8 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
   // Both paths funnel through `startNewService`, whose `restartingRef` is a single synchronous latch —
   // so even if both conditions were somehow true at once, the second call returns immediately.
   useEffect(()=>{
-    if(!isDemo)return
+    // demo-kitchen-3: no automatic restart in the walkthrough — it would wipe the visitor's order (the walkthrough restarted already).
+    if(!isDemo||inWalk)return
     if(restartingRef.current)return
 
     // ── T2 — FIRST OPEN ───────────────────────────────────────────────────────────────────────────
@@ -3668,7 +3689,7 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
     autoRestartFiredRef.current=true
     void claimed
     void startNewServiceRef.current?.()
-  },[isDemo,demoFirstOpenPending,firstOpenChecked,isAdmin,demoServiceEnded,token])
+  },[isDemo,inWalk,demoFirstOpenPending,firstOpenChecked,isAdmin,demoServiceEnded,token])
 
   // ── 🔴 ANDROID HARDWARE BACK ───────────────────────────────────────────────────────────────────
   // ORDERED INNERMOST FIRST, and the ordering here is z-index, read off the overlays themselves. The
@@ -3891,6 +3912,16 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
   // Amount helpers for the render below: the menu in the TRUCK's format, an order in ITS own.
   const truckAmount=(major:number)=>formatMajorOrBare(major,truck?.money,'dashboard menu')
   const amountFor=(o:Order|null|undefined)=>(major:number)=>formatMajorOrBare(major,orderMoney(o,truck?.money),'dashboard order')
+  // ── demo-kitchen-3: THE WALKTHROUGH'S TWO HOOKS (inert unless `walk`, i.e. a demo token + the prop) ───────────────────────────
+  // 1 · the visitor's orders and statuses, so the walkthrough's guide moves on and its step 3 shows the moment a button lands;
+  // 2 · a refetch when the walkthrough says another order was placed (the board's own poll is slower than a demo wants).
+  const walkStatusKey=inWalk?orders.map(o=>`${o.order_key}:${o.status}`).join('|'):''
+  useEffect(()=>{
+    if(!walk?.onOrders)return
+    walk.onOrders(walkStatusKey?walkStatusKey.split('|').map(p=>{const i=p.lastIndexOf(':');return{orderKey:p.slice(0,i),status:p.slice(i+1)}}):[])
+  },[walk,walkStatusKey])
+  const walkRefresh=walk?.refreshSignal??0
+  useEffect(()=>{if(inWalk&&walkRefresh>0)void fetchAllRef.current()},[inWalk,walkRefresh])
   if(loading)return<div className="min-h-screen bg-slate-50 flex items-center justify-center"><p className="text-slate-400 animate-pulse font-medium">{tDash('gate.loading')}</p></div>
   // 🔴 NON-NAVIGATING INSIDE THE NATIVE SHELL (2.1 completeness, 14 August 2026) — SAME MECHANISM AS
   //    components/shared/AppHeader.tsx:86-115, deliberately not a second approach.
@@ -4163,7 +4194,7 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
       )}
       {/* App-lock overlay (per-device biometric/passcode) — covers the screen until unlocked. No-op on web
           / when off. Rendered first so it's on top. */}
-      <AppLockGate />
+      {!inWalk&&<AppLockGate />}
       {/* Package 3: first-launch per-device setup (default screen + van). App-only overlay — renders null
           on web and once this device is configured. */}
       {/* ── 🔴 THE BANNER STACK MOVED BELOW THE CHROME (see docs/status-strip-fix-report.md) ────────
@@ -4229,6 +4260,8 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
         subtitle={truck?.venue_name || undefined}
       >
         {pendingOrders.length>0&&<span className="bg-orange-500 text-white text-xs font-black px-2 py-0.5 rounded-full animate-pulse">{pendingOrders.length}</span>}
+        {/* demo-kitchen-3: in the walkthrough, a small "Demo" marker in the header in place of the demo banner. */}
+        {inWalk&&<span className="bg-orange-100 text-orange-700 text-[11px] font-black uppercase tracking-wide px-2 py-0.5 rounded-full" data-demo-marker>{walk?.marker??'Demo'}</span>}
         {/* Sound toggle — per-device new-order ding. Enabling is a user gesture → prime the audio so
             subsequent dings play (the autoplay-unlock moment). The handler is UNCHANGED.
             ── 🔴 GLYPH ONLY. THE WORDS AND THE TOGGLE TRACK ARE GONE, ON REQUEST. ────────────────────
@@ -4244,7 +4277,7 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
             name to say. `aria-pressed` carries the on/off state, and `title` puts the same words on hover
             for pointer users. Removing a visible label without replacing it is how a control becomes
             unreachable to a screen reader — the label moved, it was not deleted. */}
-        <button
+        {!inWalk&&<button
           type="button"
           onClick={()=>setSoundEnabled(v=>{const next=!v;if(next)primeAudio();return next})}
           aria-pressed={soundEnabled}
@@ -4253,16 +4286,16 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
           className="hidden sm:flex items-center text-base leading-none select-none"
         >
           <span aria-hidden>{soundEnabled ? '🔔' : '🔕'}</span>
-        </button>
+        </button>}
         {/* Screen toggle — desktop only (mobile → UserMenu). BINARY: green "Screen on" ONLY when the lock is
             actually HELD; grey "Screen off" otherwise. Failure is a toast on the tap, never a hedged label. */}
-        <button onClick={toggleKeepScreenOn} title={tDash('header.screenTitle',{state:screenHeld?'on':'off'})} className="hidden sm:flex items-center gap-2">
+        {!inWalk&&<button onClick={toggleKeepScreenOn} title={tDash('header.screenTitle',{state:screenHeld?'on':'off'})} className="hidden sm:flex items-center gap-2">
           <span className="text-xs font-medium text-slate-500 select-none">{tDash('header.screen',{state:screenHeld?'on':'off'})}</span>
           {/* CANONICAL toggle values — see the Sound toggle above. */}
           <div className={`relative w-11 h-6 rounded-full transition-colors duration-200 flex-shrink-0 ${screenHeld ? 'bg-green-500' : 'bg-slate-300'}`}>
             <div className={`absolute top-1 left-0 w-4 h-4 rounded-full bg-white shadow-sm transition-transform duration-200 ${screenHeld ? 'translate-x-6' : 'translate-x-1'}`} />
           </div>
-        </button>
+        </button>}
         {/* DEMO gating of the menu. Manage/Admin are whole consoles with no demo treatment, and Sign out is
             a dead end with no session behind it — all hidden. The order utilities ALL stay: opening your own
             order page, placing a test order and watching it land here and on the Kitchen screen is the demo's
@@ -4273,7 +4306,8 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
             Sign out are hidden in demo, so on desktop the dropdown held nothing but an empty identity row.
             An avatar that opens a blank panel reads as a broken profile setting, which a demo visitor has
             no business seeing at all. Mobile still needs it, so it's hidden by breakpoint, not removed. */}
-        <span className={isDemo ? 'sm:hidden' : undefined}>
+        {/* demo-kitchen-3: no user menu in the walkthrough — it carries the kitchen-screen link (with the token) and device settings. */}
+        {!inWalk&&<span className={isDemo ? 'sm:hidden' : undefined}>
         <UserMenu
           showIdentity={!isDemo}
           operatorName={currentUserName || currentUserFirstName || ''}
@@ -4293,7 +4327,7 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
           onShowQR={handleShowQR}
           onOpenKDS={handleOpenKDS}
         />
-        </span>
+        </span>}
       </AppHeader>
 
       {/* Tabs — bg-slate-900 must match HEADER_BG in lib/brand.ts.
@@ -4306,7 +4340,7 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
           <div className={"w-full min-[1400px]:max-w-5xl min-[1400px]:mx-auto flex items-center"}>
             {/* In DEMO the Settings tab keeps only ONE card (Kitchen capacity — see the tab body), so it is
                 relabelled to match what's actually in it. "Settings" on a single-card tab reads as broken. */}
-            {([['orders',(()=>{const c=activeEvent?pendingOrders.length:0;return tDash('tabs.orders',{n:c,count:String(c)})})()],['add',tDash('tabs.add')],['stock',tDash('tabs.stock')],['settings',tDash('tabs.settings')]] as [typeof activeTab,string][]).map(([tab,label])=>(
+            {([['orders',(()=>{const c=activeEvent?pendingOrders.length:0;return tDash('tabs.orders',{n:c,count:String(c)})})()],['add',tDash('tabs.add')],['stock',tDash('tabs.stock')],['settings',tDash('tabs.settings')]] as [typeof activeTab,string][]).filter(([tab])=>!(inWalk&&tab==='settings')).map(([tab,label])=>(
               <button key={tab} onClick={()=>setActiveTab(tab)} className={`px-4 py-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap ${activeTab===tab?'border-orange-500 text-white':'border-transparent text-slate-400 hover:text-white'}`}>{label}</button>
             ))}
             {/* Utility actions — desktop only. Desktop twins of the UserMenu items, so they must stay in
@@ -4338,10 +4372,10 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
                 {isDemo&&<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>}
                 {tDash('header.qrCode')}
               </button>
-              <button onClick={handleOpenKDS} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 hover:text-white transition-colors whitespace-nowrap">
+              {!inWalk&&<button onClick={handleOpenKDS} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 hover:text-white transition-colors whitespace-nowrap">
                 {tDash('header.kitchenScreen')}
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-              </button>
+              </button>}
             </div>
           </div>
         </div>
@@ -4417,7 +4451,8 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
                     actions render but are LOCKED: the chip sits beside the control, and clicking opens the
                     explainer instead of the real menu (which stays !isDemo-gated below as a backstop). The
                     handler enforcement lives in openEvent/openEventPicker, not here. */}
-                {isDemo?(
+                {/* demo-kitchen-3: no event controls at all in the walkthrough (finish / cancel would end the demo). */}
+                {inWalk?null:isDemo?(
                   // Padlock only — no chip. The explainer on click carries the "why"; a chip here too would
                   // double the message on a control they haven't engaged with yet.
                   <button onClick={()=>setShowDemoEventLock(true)}
@@ -4483,11 +4518,11 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
       {/* DEMO MODE — persistent app-shell strip, on EVERY tab. Deliberately calm rather than alarming:
           this is a prospect exploring the product, not an operator being warned. Moved below the chrome
           with the stack; its copy, condition and action are untouched. */}
-      {isDemo&&<DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoSession?.extraction_source??null} phone={truck?.phone??null} eventSlug={(truck as {slug?:string|null}|null)?.slug??null}/>}/>}
+      {isDemo&&!inWalk&&<DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoSession?.extraction_source??null} phone={truck?.phone??null} eventSlug={(truck as {slug?:string|null}|null)?.slug??null}/>}/>}
       {/* Keep-screen-on prompt — full-width bar in the app-shell (visible on the service screen, not
           buried). Shows only when the pref is on but the lock isn't held; the operator's first tap
           dismisses AND acquires it. Moved below the chrome with the stack; conditions untouched. */}
-      <KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={()=>{void applyKeepScreenOn(true)}} />
+      {!inWalk&&<KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={()=>{void applyKeepScreenOn(true)}} />}
 
       {/* ── 🔴 TEMPORARY — CARD PAYMENTS OFF. PERSISTENT BANNER. DELETE WITH THE SWITCH. ─────────────
           ⚠️ IT SITS OUTSIDE <main> ON PURPOSE, so it shows on EVERY tab and is not inside the scroll
@@ -4590,7 +4625,7 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
                   <p className="text-xs text-orange-700 mt-0.5">{tDash('orders.prepBannerBody')}</p>
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">
-                  <AppLink href={`/manage/${token}`} className="text-xs font-medium text-orange-700 underline">{tDash('orders.editCategories')}</AppLink>
+                  {!inWalk&&<AppLink href={`/manage/${token}`} className="text-xs font-medium text-orange-700 underline">{tDash('orders.editCategories')}</AppLink>}
                   <button onClick={()=>setShowPrepTimeBanner(false)} className="text-orange-400 hover:text-orange-600 text-lg leading-none">×</button>
                 </div>
               </div>
@@ -4935,13 +4970,13 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
             {pendingOrders.length>0&&(
               <div className="mb-4">
                 <p className="text-xs font-black text-slate-500 uppercase tracking-widest mb-2">{tDash('orders.newSection')}</p>
-                <div className="grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3">{pendingOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>
+                <div className="grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3">{pendingOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={inWalk||effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>
               </div>
             )}
             {confirmedOrders.length>0&&(
               <div className="mb-4">
                 <p className="text-xs font-black text-slate-500 uppercase tracking-widest mb-2">{tDash('orders.confirmedSection')}</p>
-                <div className="grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3">{confirmedOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>
+                <div className="grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3">{confirmedOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={inWalk||effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>
               </div>
             )}
             {otherOrders.length>0&&(
@@ -5125,6 +5160,7 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
             itemCategoryMap={itemCategoryMap}
             showToast={showToast}
             onOrderPlaced={(optimistic?:Order)=>{if(optimistic){setDeviceQueuedOrders(p=>[optimistic,...p])}else{fetchAll(undefined,false,true)}setActiveTab('orders')}}
+            onOrderKey={walk?.addOrderKey}
             onOpenEvent={openEvent}
             requestEventPickerOpen={pendingOpenEventPicker}
             onEventPickerOpened={()=>setPendingOpenEventPicker(false)}

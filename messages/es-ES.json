@@ -1578,7 +1578,10 @@
       "sub": "Tu prueba gratuita empieza cuando creas tu cuenta."
     },
     "cashIcon": "💶",
-    "walkBanner": "Demo · esta es tu carta, tal como la verán tus clientes. No se cobra nada y no se envía ningún correo."
+    "walkBanner": "Demo · esta es tu carta, tal como la verán tus clientes. No se cobra nada y no se envía ningún correo.",
+    "slimBanner": "Demo · no se cobra nada",
+    "slimStart": "Empezar gratis →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Menú de usuario",
@@ -7206,8 +7209,8 @@
     "heading": "Tu demo está lista",
     "intro": "Aquí tienes el enlace a la demo que hemos creado con tu carta. Haz un pedido como uno de tus clientes y mira cómo llega a tu pantalla de cocina (KDS). No hace falta iniciar sesión: solo tienes que tocarlo.",
     "button": "Abrir mi demo",
-    "deletion": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, el {date}. Si quieres más tiempo, pulsa “Guardar mi carta” en la demo y la guardaremos durante 14 días.",
-    "deletionSoon": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, pasadas 24 horas. Si quieres más tiempo, pulsa “Guardar mi carta” en la demo y la guardaremos durante 14 días."
+    "deletion": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, el {date}. Para conservar tu carta, pulsa “Empezar gratis y conservar mi carta” en la demo antes de que se elimine.",
+    "deletionSoon": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, pasadas 24 horas. Para conservar tu carta, pulsa “Empezar gratis y conservar mi carta” en la demo antes de que se elimine."
   },
   "demoFollowup": {
     "subject": "Gracias por probar HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "No ha funcionado. Inténtalo de nuevo.",
     "backToMenu": "Volver a la carta",
     "formNote": "Esto es una demo: no se cobra a nadie y no se envía nada, así que no hace falta que des un correo.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Paso 1 de 3 · Pide como un cliente",
+    "boardTitle": "Tu pedido acaba de llegar",
+    "boardArrived": "Ha llegado aquí en cuanto se hizo, con su hora de recogida. Pulsa {button}.",
+    "boardReady": "Cuando la comida esté lista, pulsa {button}. Tu cliente recibe el aviso al momento."
   },
   "errorPage": {
     "notFoundTitle": "Página no encontrada",

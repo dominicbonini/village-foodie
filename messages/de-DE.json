@@ -1578,7 +1578,10 @@
       "sub": "Ihre kostenlose Testphase beginnt, wenn Sie Ihr Konto erstellen."
     },
     "cashIcon": "💶",
-    "walkBanner": "Demo · Das ist Ihre Speisekarte, so wie Ihre Kunden sie sehen werden. Es wird nichts abgebucht und es werden keine E-Mails verschickt."
+    "walkBanner": "Demo · Das ist Ihre Speisekarte, so wie Ihre Kunden sie sehen werden. Es wird nichts abgebucht und es werden keine E-Mails verschickt.",
+    "slimBanner": "Demo · Nichts wird abgebucht",
+    "slimStart": "Gratis starten →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Benutzermenü",
@@ -7206,8 +7209,8 @@
     "heading": "Ihre Demo ist fertig",
     "intro": "Hier ist der Link zu der Demo, die wir aus Ihrer Speisekarte erstellt haben. Bestellen Sie darüber wie einer Ihrer Kunden und sehen Sie dann zu, wie die Bestellung auf Ihrem Küchenmonitor eingeht. Keine Anmeldung nötig – einfach antippen.",
     "button": "Meine Demo öffnen",
-    "deletion": "Das ist eine Demo, deshalb bewahren wir sie nicht auf: Wir löschen sie – und die Speisekarte, die Sie hochgeladen haben – am {date}. Wenn Sie mehr Zeit möchten, tippen Sie in der Demo auf „Speisekarte speichern“, dann bewahren wir sie 14 Tage lang auf.",
-    "deletionSoon": "Das ist eine Demo, deshalb bewahren wir sie nicht auf: Wir löschen sie – und die Speisekarte, die Sie hochgeladen haben – nach 24 Stunden. Wenn Sie mehr Zeit möchten, tippen Sie in der Demo auf „Speisekarte speichern“, dann bewahren wir sie 14 Tage lang auf."
+    "deletion": "Das ist eine Demo, deshalb bewahren wir sie nicht auf: Wir löschen sie – und die Speisekarte, die Sie hochgeladen haben – am {date}. Wenn Sie Ihre Speisekarte behalten möchten, tippen Sie in der Demo auf „Kostenlos starten, Speisekarte behalten“, bevor sie gelöscht wird.",
+    "deletionSoon": "Das ist eine Demo, deshalb bewahren wir sie nicht auf: Wir löschen sie – und die Speisekarte, die Sie hochgeladen haben – nach 24 Stunden. Wenn Sie Ihre Speisekarte behalten möchten, tippen Sie in der Demo auf „Kostenlos starten, Speisekarte behalten“, bevor sie gelöscht wird."
   },
   "demoFollowup": {
     "subject": "Danke, dass Sie HatchGrab ausprobiert haben",
@@ -7260,7 +7263,11 @@
     "failed": "Das hat nicht geklappt – bitte versuchen Sie es erneut.",
     "backToMenu": "Zurück zur Speisekarte",
     "formNote": "Das ist eine Demo: Niemandem wird etwas berechnet und nichts wird verschickt – Sie müssen also keine E-Mail-Adresse angeben.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Schritt 1 von 3 · Bestellen Sie wie ein Kunde",
+    "boardTitle": "Ihre Bestellung ist gerade eingegangen",
+    "boardArrived": "Sie ist hier eingegangen, sobald sie aufgegeben wurde – mit ihrer Abholzeit. Tippen Sie auf „{button}“.",
+    "boardReady": "Wenn das Essen fertig ist, tippen Sie auf „{button}“. Ihr Kunde wird sofort benachrichtigt."
   },
   "errorPage": {
     "notFoundTitle": "Seite nicht gefunden",

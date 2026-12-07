@@ -21,10 +21,12 @@ export const NAMESPACES = {
     'demoWalk'],
   // demo-2 (30 Oct 2026): the demo walkthrough (/try/<slug>) — the kitchen screen, the steps and the sign-up it opens.
   walkthrough: ['demoWalk', 'demo', 'demoGetStarted', 'cuisinePicker', 'whereBased', 'tradeArea', 'errorsOnboarding', 'address', 'whereYouTrade',
-    // demo-kitchen-2 (7 December 2026): the REAL kitchen screen now renders inside the walkthrough (/try/<slug>?view=kitchen and
-    // /try/<slug>/kitchen) — every namespace the `kds` surface sends, beyond the ones already above.
-    'kds', 'orderCard', 'paymentActions', 'kitchenModals', 'buzzer', 'dashboardBanners', 'nativeShell', 'offlineProtection', 'serviceSettings',
-    'errorsKitchen', 'errorsManage', 'planPrompt'],
+    // demo-kitchen-3 (7 December 2026): the REAL operator dashboard renders inside the walkthrough (/try/<slug>?view=kitchen and
+    // /try/<slug>/dashboard) — every namespace the `dashboard` surface sends, beyond the ones already above (demo-kitchen-2's kitchen
+    // screen is no longer mounted there).
+    'dashboard', 'errorPage', 'orderCard', 'addOrder', 'paymentActions', 'kitchenModals', 'buzzer', 'dashboardBanners', 'userMenu',
+    'orderLine', 'deals', 'menuBadges', 'printing', 'nativeShell', 'privateEvents', 'copyButton', 'kitchenCapacity', 'offlineProtection',
+    'serviceSettings', 'completionSettings', 'errorsKitchen', 'errorsManage', 'planPrompt', 'auth'],
   // The status / manage page.
   confirmation: ['orderStatus', 'errorsCustomer'],
   // Language Phase 1b: the kitchen surfaces and every shared piece they render (scripts/messages-split.cjs walks each

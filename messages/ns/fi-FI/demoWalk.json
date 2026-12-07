@@ -40,5 +40,9 @@
   "failed": "Se ei onnistunut – yritä uudelleen.",
   "backToMenu": "Takaisin ruokalistaan",
   "formNote": "Tämä on demo: keneltäkään ei veloiteta mitään eikä mitään lähetetä, joten sähköpostiosoitetta ei tarvita.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Vaihe 1/3 · Tilaa kuin asiakas",
+  "boardTitle": "Tilauksesi saapui juuri",
+  "boardArrived": "Se saapui tänne samalla hetkellä, kun se tehtiin, ja noutoaika näkyy siinä. Napauta {button}.",
+  "boardReady": "Kun ruoka on valmis, napauta {button}. Asiakkaasi saa tiedon heti."
 }

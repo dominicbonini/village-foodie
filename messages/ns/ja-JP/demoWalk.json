@@ -40,5 +40,9 @@
   "failed": "うまくいきませんでした。もう一度お試しください。",
   "backToMenu": "メニューに戻る",
   "formNote": "これはデモです。料金は発生せず、何も送信されないため、メールアドレスの入力は不要です。",
-  "namePlaceholder": "ゆうき"
+  "namePlaceholder": "ゆうき",
+  "step1Short": "ステップ1/3 · お客様として注文",
+  "boardTitle": "注文が届きました",
+  "boardArrived": "注文した瞬間に、受け取り時間と一緒にここに届きました。{button}をタップしてください。",
+  "boardReady": "料理ができたら{button}をタップ。すぐにお客様に通知されます。"
 }

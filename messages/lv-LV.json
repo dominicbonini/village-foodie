@@ -1578,7 +1578,10 @@
       "sub": "Jūsu bezmaksas izmēģinājuma periods sākas, kad izveidojat kontu."
     },
     "cashIcon": "💶",
-    "walkBanner": "Demo · šī ir jūsu ēdienkarte tieši tāda, kādu to redzēs jūsu klienti. Nauda netiek iekasēta, un e-pasti netiek sūtīti."
+    "walkBanner": "Demo · šī ir jūsu ēdienkarte tieši tāda, kādu to redzēs jūsu klienti. Nauda netiek iekasēta, un e-pasti netiek sūtīti.",
+    "slimBanner": "Demo · nauda netiek iekasēta",
+    "slimStart": "Sākt bez maksas →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Lietotāja izvēlne",
@@ -7206,8 +7209,8 @@
     "heading": "Jūsu demo versija ir gatava",
     "intro": "Lūk, saite uz demo, ko izveidojām no jūsu ēdienkartes. Pasūtiet tajā kā viens no jūsu klientiem un vērojiet, kā pasūtījums pienāk jūsu virtuves ekrānā. Pieteikšanās nav vajadzīga — vienkārši pieskarieties saitei.",
     "button": "Atvērt manu demo",
-    "deletion": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti šajā datumā: {date}. Ja vēlaties to saglabāt ilgāk, demo versijā nospiediet “Saglabāt manu ēdienkarti”, un mēs to glabāsim 14 dienas.",
-    "deletionSoon": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti pēc 24 stundām. Ja vēlaties to saglabāt ilgāk, demo versijā nospiediet “Saglabāt manu ēdienkarti”, un mēs to glabāsim 14 dienas."
+    "deletion": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti šajā datumā: {date}. Lai saglabātu savu ēdienkarti, demo versijā pieskarieties “Sākt bez maksas, saglabāt ēdienkarti”, pirms tā tiek dzēsta.",
+    "deletionSoon": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti pēc 24 stundām. Lai saglabātu savu ēdienkarti, demo versijā pieskarieties “Sākt bez maksas, saglabāt ēdienkarti”, pirms tā tiek dzēsta."
   },
   "demoFollowup": {
     "subject": "Paldies, ka izmēģinājāt HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Neizdevās — lūdzu, mēģiniet vēlreiz.",
     "backToMenu": "Atpakaļ uz ēdienkarti",
     "formNote": "Šī ir demo versija: nevienam netiek iekasēta nauda un nekas netiek nosūtīts, tāpēc e-pasts nav jānorāda.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "1. solis no 3 · Pasūtiet kā klients",
+    "boardTitle": "Jūsu pasūtījums tikko pienāca",
+    "boardArrived": "Tas pienāca šeit tajā pašā brīdī, kad tika veikts, kopā ar saņemšanas laiku. Pieskarieties {button}.",
+    "boardReady": "Kad ēdiens ir gatavs, pieskarieties {button}. Jūsu klients to uzzina uzreiz."
   },
   "errorPage": {
     "notFoundTitle": "Lapa nav atrasta",

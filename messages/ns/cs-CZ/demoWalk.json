@@ -40,5 +40,9 @@
   "failed": "Nepovedlo se — zkuste to prosím znovu.",
   "backToMenu": "Zpět na jídelní lístek",
   "formNote": "Tohle je ukázka: nikomu se nic neúčtuje a nic se neodesílá, takže nemusíte zadávat e-mail.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Krok 1 ze 3 · Objednejte si jako zákazník",
+  "boardTitle": "Vaše objednávka právě dorazila",
+  "boardArrived": "Dorazila sem ve chvíli, kdy byla odeslána, i s časem vyzvednutí. Klepněte na „{button}“.",
+  "boardReady": "Až bude jídlo hotové, klepněte na „{button}“. Váš zákazník hned dostane zprávu."
 }

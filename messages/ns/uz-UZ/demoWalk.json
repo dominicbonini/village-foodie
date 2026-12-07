@@ -40,5 +40,9 @@
   "failed": "Ishlamadi — qaytadan urinib koʻring.",
   "backToMenu": "Menyuga qaytish",
   "formNote": "Bu demo: hech kimdan pul yechilmaydi va hech narsa yuborilmaydi, shuning uchun e-pochtangizni koʻrsatishingiz shart emas.",
-  "namePlaceholder": "Aziz"
+  "namePlaceholder": "Aziz",
+  "step1Short": "1/3-qadam · Mijoz kabi buyurtma bering",
+  "boardTitle": "Buyurtmangiz hozirgina keldi",
+  "boardArrived": "U berilgan zahoti olib ketish vaqti bilan birga shu yerga keldi. {button} tugmasini bosing.",
+  "boardReady": "Taom tayyor boʻlgach, {button} tugmasini bosing. Mijozingizga darhol xabar beriladi."
 }

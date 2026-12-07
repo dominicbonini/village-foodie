@@ -25,5 +25,8 @@
     "sub": "Ihre kostenlose Testphase beginnt, wenn Sie Ihr Konto erstellen."
   },
   "cashIcon": "💶",
-  "walkBanner": "Demo · Das ist Ihre Speisekarte, so wie Ihre Kunden sie sehen werden. Es wird nichts abgebucht und es werden keine E-Mails verschickt."
+  "walkBanner": "Demo · Das ist Ihre Speisekarte, so wie Ihre Kunden sie sehen werden. Es wird nichts abgebucht und es werden keine E-Mails verschickt.",
+  "slimBanner": "Demo · Nichts wird abgebucht",
+  "slimStart": "Gratis starten →",
+  "marker": "Demo"
 }

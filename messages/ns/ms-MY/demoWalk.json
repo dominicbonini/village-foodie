@@ -40,5 +40,9 @@
   "failed": "Tidak berjaya — sila cuba lagi.",
   "backToMenu": "Kembali ke menu",
   "formNote": "Ini demo: tiada sesiapa dicaj dan tiada apa-apa dihantar, jadi anda tidak perlu memberikan e-mel.",
-  "namePlaceholder": "Aisyah"
+  "namePlaceholder": "Aisyah",
+  "step1Short": "Langkah 1 daripada 3 · Pesan seperti pelanggan",
+  "boardTitle": "Pesanan anda baru tiba",
+  "boardArrived": "Ia tiba di sini sebaik sahaja dibuat, bersama masa ambil. Ketik {button}.",
+  "boardReady": "Apabila makanan siap, ketik {button}. Pelanggan anda dimaklumkan dengan segera."
 }

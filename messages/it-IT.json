@@ -1578,7 +1578,10 @@
       "sub": "La tua prova gratuita inizia quando crei il tuo account."
     },
     "cashIcon": "💶",
-    "walkBanner": "Demo · questo è il tuo menu, come lo vedranno i tuoi clienti. Non viene addebitato nulla e non viene inviata nessuna email."
+    "walkBanner": "Demo · questo è il tuo menu, come lo vedranno i tuoi clienti. Non viene addebitato nulla e non viene inviata nessuna email.",
+    "slimBanner": "Demo · nessun addebito",
+    "slimStart": "Inizia gratis →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Menu utente",
@@ -7206,8 +7209,8 @@
     "heading": "La tua demo è pronta",
     "intro": "Ecco il link alla demo che abbiamo creato dal tuo menu. Ordina come uno dei tuoi clienti, poi guarda l’ordine arrivare sul tuo monitor cucina. Nessun accesso richiesto — basta toccarlo.",
     "button": "Apri la mia demo",
-    "deletion": "Questa è una demo, quindi non la conserviamo: la elimineremo, insieme al menu che hai caricato, il {date}. Se vuoi più tempo, premi «Salva il mio menu» nella demo e la conserveremo per 14 giorni.",
-    "deletionSoon": "Questa è una demo, quindi non la conserviamo: la elimineremo, insieme al menu che hai caricato, dopo 24 ore. Se vuoi più tempo, premi «Salva il mio menu» nella demo e la conserveremo per 14 giorni."
+    "deletion": "Questa è una demo, quindi non la conserviamo: la elimineremo, insieme al menu che hai caricato, il {date}. Per conservare il tuo menu, premi «Inizia gratis e conserva il mio menu» nella demo prima che venga eliminata.",
+    "deletionSoon": "Questa è una demo, quindi non la conserviamo: la elimineremo, insieme al menu che hai caricato, dopo 24 ore. Per conservare il tuo menu, premi «Inizia gratis e conserva il mio menu» nella demo prima che venga eliminata."
   },
   "demoFollowup": {
     "subject": "Grazie per aver provato HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Non ha funzionato — riprova.",
     "backToMenu": "Torna al menu",
     "formNote": "Questa è una demo: non viene addebitato nulla a nessuno e non viene inviato niente, quindi non serve indicare un’email.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Passo 1 di 3 · Ordina come un cliente",
+    "boardTitle": "Il tuo ordine è appena arrivato",
+    "boardArrived": "È arrivato qui nel momento in cui è stato fatto, con l’orario di ritiro. Tocca {button}.",
+    "boardReady": "Quando il cibo è pronto, tocca {button}. Il tuo cliente viene avvisato subito."
   },
   "errorPage": {
     "notFoundTitle": "Pagina non trovata",

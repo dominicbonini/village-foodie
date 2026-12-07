@@ -1578,7 +1578,10 @@
       "sub": "Din gratis provperiod börjar när du skapar ditt konto."
     },
     "cashIcon": "💵",
-    "walkBanner": "Demo · det här är din meny, så som dina kunder kommer att se den. Inget debiteras och inga mejl skickas."
+    "walkBanner": "Demo · det här är din meny, så som dina kunder kommer att se den. Inget debiteras och inga mejl skickas.",
+    "slimBanner": "Demo · inget debiteras",
+    "slimStart": "Börja gratis →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Användarmeny",
@@ -7206,8 +7209,8 @@
     "heading": "Din demo är klar",
     "intro": "Här är länken till demon vi byggde utifrån din meny. Beställ från den som en av dina kunder och se sedan beställningen komma in på din köksskärm. Ingen inloggning behövs – tryck bara på den.",
     "button": "Öppna min demo",
-    "deletion": "Det här är en demo, så vi sparar den inte: vi raderar den, och menyn du laddade upp, den {date}. Vill du ha mer tid trycker du på ”Spara min meny” i demon, så sparar vi den i 14 dagar.",
-    "deletionSoon": "Det här är en demo, så vi sparar den inte: vi raderar den, och menyn du laddade upp, efter 24 timmar. Vill du ha mer tid trycker du på ”Spara min meny” i demon, så sparar vi den i 14 dagar."
+    "deletion": "Det här är en demo, så vi sparar den inte: vi raderar den, och menyn du laddade upp, den {date}. Vill du behålla din meny trycker du på ”Börja gratis, behåll min meny” i demon innan den raderas.",
+    "deletionSoon": "Det här är en demo, så vi sparar den inte: vi raderar den, och menyn du laddade upp, efter 24 timmar. Vill du behålla din meny trycker du på ”Börja gratis, behåll min meny” i demon innan den raderas."
   },
   "demoFollowup": {
     "subject": "Tack för att du testade HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Det fungerade inte – försök igen.",
     "backToMenu": "Tillbaka till menyn",
     "formNote": "Det här är en demo: ingen debiteras och inget skickas, så du behöver inte ange någon e-postadress.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Steg 1 av 3 · Beställ som en kund",
+    "boardTitle": "Din beställning har just kommit in",
+    "boardArrived": "Den kom in här i samma stund som den lades, med upphämtningstiden. Tryck på ”{button}”.",
+    "boardReady": "När maten är klar trycker du på ”{button}”. Din kund får besked direkt."
   },
   "errorPage": {
     "notFoundTitle": "Sidan hittades inte",

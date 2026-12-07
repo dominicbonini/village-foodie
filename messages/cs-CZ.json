@@ -1578,7 +1578,10 @@
       "sub": "Bezplatné zkušební období začíná, když si vytvoříte účet."
     },
     "cashIcon": "💵",
-    "walkBanner": "Ukázka · toto je váš jídelní lístek tak, jak ho uvidí vaši zákazníci. Nic se neúčtuje a neposílají se žádné e-maily."
+    "walkBanner": "Ukázka · toto je váš jídelní lístek tak, jak ho uvidí vaši zákazníci. Nic se neúčtuje a neposílají se žádné e-maily.",
+    "slimBanner": "Ukázka · nic se neúčtuje",
+    "slimStart": "Začít zdarma →",
+    "marker": "Ukázka"
   },
   "userMenu": {
     "menuLabel": "Uživatelská nabídka",
@@ -7206,8 +7209,8 @@
     "heading": "Vaše demo je připravené",
     "intro": "Tady je odkaz na demo, které jsme vytvořili z vašeho jídelního lístku. Objednejte si z něj jako jeden z vašich zákazníků a pak sledujte, jak objednávka dorazí na vaši kuchyňskou obrazovku. Není potřeba se přihlašovat — stačí klepnout.",
     "button": "Otevřít moje demo",
-    "deletion": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek dne {date}. Pokud ho chcete mít déle, stiskněte v demu „Uložit jídelní lístek“ a uchováme ho 14 dní.",
-    "deletionSoon": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek po 24 hodinách. Pokud ho chcete mít déle, stiskněte v demu „Uložit jídelní lístek“ a uchováme ho 14 dní."
+    "deletion": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek dne {date}. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma, lístek zůstane“ dřív, než ho smažeme.",
+    "deletionSoon": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek po 24 hodinách. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma, lístek zůstane“ dřív, než ho smažeme."
   },
   "demoFollowup": {
     "subject": "Děkuji, že jste vyzkoušeli HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Nepovedlo se — zkuste to prosím znovu.",
     "backToMenu": "Zpět na jídelní lístek",
     "formNote": "Tohle je ukázka: nikomu se nic neúčtuje a nic se neodesílá, takže nemusíte zadávat e-mail.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Krok 1 ze 3 · Objednejte si jako zákazník",
+    "boardTitle": "Vaše objednávka právě dorazila",
+    "boardArrived": "Dorazila sem ve chvíli, kdy byla odeslána, i s časem vyzvednutí. Klepněte na „{button}“.",
+    "boardReady": "Až bude jídlo hotové, klepněte na „{button}“. Váš zákazník hned dostane zprávu."
   },
   "errorPage": {
     "notFoundTitle": "Stránka nenalezena",

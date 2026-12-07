@@ -1578,7 +1578,10 @@
       "sub": "Bezplatné skúšobné obdobie sa začína, keď si vytvoríte účet."
     },
     "cashIcon": "💶",
-    "walkBanner": "Ukážka · toto je váš jedálny lístok tak, ako ho uvidia vaši zákazníci. Nič sa neúčtuje a neodosielajú sa žiadne e-maily."
+    "walkBanner": "Ukážka · toto je váš jedálny lístok tak, ako ho uvidia vaši zákazníci. Nič sa neúčtuje a neodosielajú sa žiadne e-maily.",
+    "slimBanner": "Ukážka · nič sa neúčtuje",
+    "slimStart": "Začať zadarmo →",
+    "marker": "Ukážka"
   },
   "userMenu": {
     "menuLabel": "Ponuka používateľa",
@@ -7206,8 +7209,8 @@
     "heading": "Vaša ukážka je pripravená",
     "intro": "Tu je odkaz na ukážku, ktorú sme vytvorili z vášho jedálneho lístka. Objednajte si z nej ako jeden z vašich zákazníkov a potom sledujte, ako objednávka príde na vašu kuchynskú obrazovku. Netreba sa prihlasovať — stačí ťuknúť.",
     "button": "Otvoriť moju ukážku",
-    "deletion": "Je to len ukážka, takže ju neuchovávame: vymažeme ju aj nahratý jedálny lístok dňa {date}. Ak ju chcete mať dlhšie, stlačte v ukážke „Uložiť jedálny lístok“ a ponecháme ju 14 dní.",
-    "deletionSoon": "Je to len ukážka, takže ju neuchovávame: vymažeme ju aj nahratý jedálny lístok po 24 hodinách. Ak ju chcete mať dlhšie, stlačte v ukážke „Uložiť jedálny lístok“ a ponecháme ju 14 dní."
+    "deletion": "Je to len ukážka, takže ju neuchovávame: vymažeme ju aj nahratý jedálny lístok dňa {date}. Ak si chcete jedálny lístok ponechať, stlačte v ukážke „Začať zadarmo, lístok zostane“ skôr, než ju vymažeme.",
+    "deletionSoon": "Je to len ukážka, takže ju neuchovávame: vymažeme ju aj nahratý jedálny lístok po 24 hodinách. Ak si chcete jedálny lístok ponechať, stlačte v ukážke „Začať zadarmo, lístok zostane“ skôr, než ju vymažeme."
   },
   "demoFollowup": {
     "subject": "Ďakujem, že ste vyskúšali HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Nepodarilo sa — skúste to, prosím, znova.",
     "backToMenu": "Späť na jedálny lístok",
     "formNote": "Toto je ukážka: nikomu sa nič neúčtuje a nič sa neodosiela, takže nemusíte zadávať e-mail.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Krok 1 z 3 · Objednajte si ako zákazník",
+    "boardTitle": "Vaša objednávka práve prišla",
+    "boardArrived": "Prišla sem vo chvíli, keď bola zadaná, aj s časom vyzdvihnutia. Ťuknite na „{button}“.",
+    "boardReady": "Keď je jedlo hotové, ťuknite na „{button}“. Váš zákazník hneď dostane správu."
   },
   "errorPage": {
     "notFoundTitle": "Stránka sa nenašla",

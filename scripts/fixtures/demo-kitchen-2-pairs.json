@@ -1,119 +1,160 @@
 {
  "$comment": [
-  "demo-kitchen-2 (7 December 2026, docs/demo-kitchen-2-report.md): every change demo-kitchen-2 made to a file an OPERATOR truck also runs,",
-  "as [before, after] pairs generated from the diff against de650ec7 (the commit before demo-kitchen-2). scripts/demo-2.cjs §12 undoes them and",
-  "requires the file to come back BYTE FOR BYTE, and requires every `after` to add a demo gate — so a real truck's path is provably unchanged."
+  "demo-kitchen-2 + demo-kitchen-3 (7 December 2026; docs/demo-kitchen-2-report.md, docs/demo-kitchen-3-report.md): every change to a file an",
+  "OPERATOR truck also runs, as [before, after] pairs generated from the diff against de650ec7 (the commit before demo-kitchen-2). scripts/demo-2.cjs",
+  "§12 undoes them and requires the file to come back BYTE FOR BYTE, and requires every `after` to add a demo gate. (demo-kitchen-3 took the kitchen",
+  "screen back to de650ec7, so it is no longer here; the dashboard, the order page and the Add order panel are.)"
  ],
  "start": "de650ec7",
  "files": {
-  "app/(app)/dashboard/[token]/kds/page.tsx": [
+  "app/(app)/dashboard/[token]/page.tsx": [
    [
-    "import { isDemoIdentifier } from '@/lib/demo'\nimport { DemoModeBanner } from '@/components/DemoModeBanner'\n",
-    "import { isDemoIdentifier } from '@/lib/demo'\nimport type { DemoWalkKitchen } from '@/lib/demo-walk-kitchen'   // demo-kitchen-2: the walkthrough's kitchen (inert unless a demo)\nimport { DemoModeBanner } from '@/components/DemoModeBanner'\n"
+    "import { AddOrderPanel } from '@/components/dashboard/AddOrderPanel'\nimport { resolvePaidStep } from '@/lib/payments/paid-step'\n",
+    "import { AddOrderPanel } from '@/components/dashboard/AddOrderPanel'\nimport type { DemoWalk } from '@/lib/demo-walk'   // demo-kitchen-3: the walkthrough's board (inert unless a demo token)\nimport { resolvePaidStep } from '@/lib/payments/paid-step'\n"
    ],
    [
-    " */\ntype KdsPageProps = { token?: string; vanId?: string; vanName?: string }\n\n",
-    " */\n// demo-kitchen-2 (7 December 2026): `demoWalk` — the demo walkthrough (/try/<slug>) mounts THIS screen for a demo truck,\n// showing only the orders the visitor placed in their tab (components/demo/DemoKitchen.tsx). 🔴 It takes effect ONLY when\n// the token is a demo's (`isDemoIdentifier`), so for an operator truck the prop is inert and this screen is unchanged.\ntype KdsPageProps = { token?: string; vanId?: string; vanName?: string; demoWalk?: DemoWalkKitchen }\n\n"
+    "\nexport default function DashboardPage({params}:{params:Promise<{token:string}>}) {\n  const{token}=use(params)\n  // ── DEMO MODE ────────────────────────────────────────────────────────────────────────────────────────\n",
+    "\n// demo-kitchen-3 (7 December 2026, docs/demo-kitchen-3-report.md): the demo walkthrough (/try/<slug>) mounts THIS page for a demo\n// truck, with the token resolved on the server and handed down as a prop (as /kds/<kds_token> mounts the kitchen screen), and\n// `demoWalk` — only the orders the visitor placed in their tab. 🔴 Both take effect ONLY for a demo token (`demo-`), so an operator's\n// dashboard is unchanged: as a page it receives `params` exactly as before.\nexport default function DashboardPage({params,token:tokenProp,demoWalk}:{params?:Promise<{token:string}>;token?:string;demoWalk?:DemoWalk}) {\n  const routeToken=params?use(params).token:''\n  const token=tokenProp??routeToken\n  // ── DEMO MODE ────────────────────────────────────────────────────────────────────────────────────────\n"
    ],
    [
-    "\nexport default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: vanNameProp }: KdsPageProps = {}) {\n  // ⚠️ `useParams` is OPTIONAL-TYPED NOW. On /kds/<kds_token> it returns `{ kds_token }` and has no\n",
-    "\nexport default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: vanNameProp, demoWalk }: KdsPageProps = {}) {\n  // ⚠️ `useParams` is OPTIONAL-TYPED NOW. On /kds/<kds_token> it returns `{ kds_token }` and has no\n"
+    "  const isDemo=token.startsWith('demo-')\n  // ── CUSTOMER-URL BASE ────────────────────────────────────────────────────────────────────────────\n",
+    "  const isDemo=token.startsWith('demo-')\n  // demo-kitchen-3: the walkthrough's board — a demo token AND the walkthrough's prop. False for every operator truck.\n  const walk=isDemo&&demoWalk?demoWalk:null\n  const inWalk=walk!==null\n  const walkRef=useRef<DemoWalk|null>(walk)\n  useEffect(()=>{walkRef.current=walk},[walk])\n  /** demo-kitchen-3: only the orders THIS tab placed (normally one); the list unchanged when not in the walkthrough. */\n  const keepWalkOrders=useCallback((list:Order[]):Order[]=>{\n    const w=walkRef.current\n    if(!w)return list\n    const keys=new Set(w.orderKeys())\n    return list.filter(o=>keys.has(o.order_key))\n  },[])\n  // ── CUSTOMER-URL BASE ────────────────────────────────────────────────────────────────────────────\n"
    ],
    [
-    "  const isDemo = isDemoIdentifier(token)\n  // FIX 2 — one-time explainer the FIRST time a demo visitor opens the kitchen screen. A prospect arriving\n",
-    "  const isDemo = isDemoIdentifier(token)\n  // demo-kitchen-2: the walkthrough's kitchen — a demo token AND the walkthrough's prop. False for every operator truck.\n  const walk = isDemo && demoWalk ? demoWalk : null\n  const inWalk = walk !== null\n  // The walkthrough's order filter, read through a ref so the fetch callbacks always see the tab's current keys.\n  const walkRef = useRef<DemoWalkKitchen | null>(walk)\n  useEffect(() => { walkRef.current = walk }, [walk])\n  /** demo-kitchen-2: only the orders THIS tab placed (normally one); the list unchanged when not in the walkthrough. */\n  const keepWalkOrders = useCallback((list: Order[]): Order[] => {\n    const w = walkRef.current\n    if (!w) return list\n    const keys = new Set(w.orderKeys())\n    return list.filter(o => keys.has(o.order_key))\n  }, [])\n  // FIX 2 — one-time explainer the FIRST time a demo visitor opens the kitchen screen. A prospect arriving\n"
+    "  // truck, where the key isn't sent at all.\n  const[demoSession,setDemoSession]=useState<{extraction_source:string|null;email:string|null;expires_at:string|null;discovery_truck_id?:string|null;public_ref?:string|null;first_opened_at?:string|null}|null>(null)\n  // DEMO ONLY — BRANDED = an outreach demo built for a named prospect (demo_sessions.discovery_truck_id,\n",
+    "  // truck, where the key isn't sent at all.\n  const[demoSession,setDemoSession]=useState<{extraction_source:string|null;expires_at:string|null;discovery_truck_id?:string|null;public_ref?:string|null;first_opened_at?:string|null}|null>(null)\n  // DEMO ONLY — BRANDED = an outreach demo built for a named prospect (demo_sessions.discovery_truck_id,\n"
    ],
    [
-    "      for (const k of echoedBuzzerKeys(incomingOrders, peekPendingBuzzer)) delete pendingBuzzersRef.current[k]\n      setOrders(prev => applyPendingBuzzers(mergeOrders(prev, incomingOrders), peekPendingBuzzer))\n      // 🔴 THE LIVE EVENT COLUMN, GUARDED. `data.vanPausedUntil` is `truck_events.paused_until` — the\n",
-    "      for (const k of echoedBuzzerKeys(incomingOrders, peekPendingBuzzer)) delete pendingBuzzersRef.current[k]\n      setOrders(prev => applyPendingBuzzers(mergeOrders(prev, keepWalkOrders(incomingOrders)), peekPendingBuzzer))\n      // 🔴 THE LIVE EVENT COLUMN, GUARDED. `data.vanPausedUntil` is `truck_events.paused_until` — the\n"
+    "      for(const k of echoedBuzzerKeys(incomingOrders,peekPendingBuzzer)) delete pendingWritesRef.current[`buzzer:${k}`]\n      setOrders(prev=>applyPendingBuzzers(mergeOrders(prev,incomingOrders),peekPendingBuzzer))\n      setSlots(data.slots)\n",
+    "      for(const k of echoedBuzzerKeys(incomingOrders,peekPendingBuzzer)) delete pendingWritesRef.current[`buzzer:${k}`]\n      setOrders(prev=>applyPendingBuzzers(mergeOrders(prev,keepWalkOrders(incomingOrders)),peekPendingBuzzer))\n      setSlots(data.slots)\n"
    ],
    [
-    "    // Fix 3's filter applies here too — same reasoning, same expectation that it can never fire.\n    setOrders(prev => applyPendingBuzzers(mergeOrders(prev, (data.orders ?? []).filter((o: Order) => !requestedEventId || o.event_id === requestedEventId)), peekPendingBuzzer))\n    // The SECOND read path, and it had the identical defect. Same field, same guard — the guard is a\n",
-    "    // Fix 3's filter applies here too — same reasoning, same expectation that it can never fire.\n    setOrders(prev => applyPendingBuzzers(mergeOrders(prev, keepWalkOrders((data.orders ?? []).filter((o: Order) => !requestedEventId || o.event_id === requestedEventId))), peekPendingBuzzer))\n    // The SECOND read path, and it had the identical defect. Same field, same guard — the guard is a\n"
+    "  useEffect(()=>{\n    if(typeof window==='undefined')return\n    const url=new URL(window.location.href)\n",
+    "  useEffect(()=>{\n    // demo-kitchen-3: never in the walkthrough — its address is /try/<slug> and stays that.\n    if(typeof window==='undefined'||inWalk)return\n    const url=new URL(window.location.href)\n"
    ],
    [
-    "  // an existing device renders differently. See docs/kds-two-switches-build-report.md.\n  const handoverOn = handoverPref ?? !showPaidStep\n  const readyOn = readyPref ?? !handoverOn\n",
-    "  // an existing device renders differently. See docs/kds-two-switches-build-report.md.\n  // demo-kitchen-2: the walkthrough's kitchen is the MAKING screen — Start cooking → Ready — whatever this browser stored.\n  const handoverOn = inWalk ? false : (handoverPref ?? !showPaidStep)\n  const readyOn = readyPref ?? !handoverOn\n"
+    "    window.history.replaceState(null,'',url.toString())\n  },[selectedEventId,activeTab])\n  useEffect(()=>{\n",
+    "    window.history.replaceState(null,'',url.toString())\n  },[selectedEventId,activeTab,inWalk])\n  useEffect(()=>{\n"
    ],
    [
-    "\n  // (finishTimeOptions + ordersDueAfter moved into components/shared/EventFinishTimeModal as exported\n",
-    "\n  // ── demo-kitchen-2 (7 December 2026): THE WALKTHROUGH'S TWO HOOKS (inert unless `walk`, i.e. a demo token + the prop) ──\n  // 1 · the visitor's orders and statuses — overlay included, so the guide moves the moment a button is pressed;\n  // 2 · a refetch when the walkthrough says another order was placed (the 60-second poll is too slow for a demo).\n  const walkStatusKey = inWalk ? overlayedOrders.map(o => `${o.order_key}:${o.status}`).join('|') : ''\n  useEffect(() => {\n    if (!walk?.onOrders) return\n    walk.onOrders(walkStatusKey ? walkStatusKey.split('|').map(p => { const i = p.lastIndexOf(':'); return { orderKey: p.slice(0, i), status: p.slice(i + 1) } }) : [])\n  }, [walk, walkStatusKey])\n  const walkRefresh = walk?.refreshSignal ?? 0\n  useEffect(() => { if (inWalk && walkRefresh > 0) fetchAllRef.current() }, [inWalk, walkRefresh])\n\n  // (finishTimeOptions + ordersDueAfter moved into components/shared/EventFinishTimeModal as exported\n"
+    "    }\n    setPin(pinInput); setTruck(data.truck); setOrders(prev=>applyPendingBuzzers(mergeOrders(prev,data.orders||[]),peekPendingBuzzer)); setSlots(data.slots); setShowCookingStep(data.vanShowCookingStep??false); setEffectiveOrderReady(data.effectiveOrderReady??false)\n    {const loadedId=selectedEventRef.current?.id; if(loadedId)setLoadedEventIds(p=>p.has(loadedId)?p:new Set(p).add(loadedId))} // EVENT-SWITCH GATE: mark loaded\n",
+    "    }\n    setPin(pinInput); setTruck(data.truck); setOrders(prev=>applyPendingBuzzers(mergeOrders(prev,keepWalkOrders(data.orders||[])),peekPendingBuzzer)); setSlots(data.slots); setShowCookingStep(data.vanShowCookingStep??false); setEffectiveOrderReady(data.effectiveOrderReady??false)\n    {const loadedId=selectedEventRef.current?.id; if(loadedId)setLoadedEventIds(p=>p.has(loadedId)?p:new Set(p).add(loadedId))} // EVENT-SWITCH GATE: mark loaded\n"
    ],
    [
-    "      {/* App-lock overlay (per-device biometric/passcode) — no-op on web / when off. */}\n      <AppLockGate />\n\n",
-    "      {/* App-lock overlay (per-device biometric/passcode) — no-op on web / when off. */}\n      {!inWalk && <AppLockGate />}\n\n"
+    "  // admin previewing a DEAD demo still gets the not-live restart they should get.\n  const demoFirstOpenPending=!!(isDemo&&!isAdmin&&demoSession&&demoSession.discovery_truck_id&&!demoSession.first_opened_at)\n  // ── 🔴 WHILE A DEMO IS BEING SET UP, NOTHING OF THE OLD BOARD IS SHOWN (14 October 2026) ──────────────\n",
+    "  // admin previewing a DEAD demo still gets the not-live restart they should get.\n  // demo-kitchen-3: never in the walkthrough — its own open (/api/demo/walkthrough) made the service live and claimed the first open.\n  const demoFirstOpenPending=!!(isDemo&&!inWalk&&!isAdmin&&demoSession&&demoSession.discovery_truck_id&&!demoSession.first_opened_at)\n  // ── 🔴 WHILE A DEMO IS BEING SET UP, NOTHING OF THE OLD BOARD IS SHOWN (14 October 2026) ──────────────\n"
    ],
    [
-    "            ⚠️ POSITION, ICON AND VISIBLE TEXT ARE UNCHANGED — attributes only. */}\n        <AppLink\n          href={`/dashboard/${token}`}\n",
-    "            ⚠️ POSITION, ICON AND VISIBLE TEXT ARE UNCHANGED — attributes only. */}\n        {/* demo-kitchen-2: not in the walkthrough — it is a link carrying the token, and it leaves the kitchen screen. */}\n        {!inWalk && <AppLink\n          href={`/dashboard/${token}`}\n"
+    "  useEffect(()=>{\n    if(!isDemo)return\n    if(restartingRef.current)return\n",
+    "  useEffect(()=>{\n    // demo-kitchen-3: no automatic restart in the walkthrough — it would wipe the visitor's order (the walkthrough restarted already).\n    if(!isDemo||inWalk)return\n    if(restartingRef.current)return\n"
    ],
    [
-    "          <span className=\"hidden sm:inline\">{t('header.dashboard')}</span>\n        </AppLink>\n        {/* ── 🔴 FIX 2 — THE NAME IS THE ONLY THING ON THIS ROW ALLOWED TO GIVE WAY ────────────────\n",
-    "          <span className=\"hidden sm:inline\">{t('header.dashboard')}</span>\n        </AppLink>}\n        {/* ── 🔴 FIX 2 — THE NAME IS THE ONLY THING ON THIS ROW ALLOWED TO GIVE WAY ────────────────\n"
+    "    void startNewServiceRef.current?.()\n  },[isDemo,demoFirstOpenPending,firstOpenChecked,isAdmin,demoServiceEnded,token])\n\n",
+    "    void startNewServiceRef.current?.()\n  },[isDemo,inWalk,demoFirstOpenPending,firstOpenChecked,isAdmin,demoServiceEnded,token])\n\n"
    ],
    [
-    "            SAME markup either way — nothing was duplicated, so they cannot drift. */}\n        <div className=\"hidden sm:contents\">\n            <button\n",
-    "            SAME markup either way — nothing was duplicated, so they cannot drift. */}\n        {!inWalk && <div className=\"hidden sm:contents\">\n            <button\n"
+    "  const amountFor=(o:Order|null|undefined)=>(major:number)=>formatMajorOrBare(major,orderMoney(o,truck?.money),'dashboard order')\n  if(loading)return<div className=\"min-h-screen bg-slate-50 flex items-center justify-center\"><p className=\"text-slate-400 animate-pulse font-medium\">{tDash('gate.loading')}</p></div>\n",
+    "  const amountFor=(o:Order|null|undefined)=>(major:number)=>formatMajorOrBare(major,orderMoney(o,truck?.money),'dashboard order')\n  // ── demo-kitchen-3: THE WALKTHROUGH'S TWO HOOKS (inert unless `walk`, i.e. a demo token + the prop) ───────────────────────────\n  // 1 · the visitor's orders and statuses, so the walkthrough's guide moves on and its step 3 shows the moment a button lands;\n  // 2 · a refetch when the walkthrough says another order was placed (the board's own poll is slower than a demo wants).\n  const walkStatusKey=inWalk?orders.map(o=>`${o.order_key}:${o.status}`).join('|'):''\n  useEffect(()=>{\n    if(!walk?.onOrders)return\n    walk.onOrders(walkStatusKey?walkStatusKey.split('|').map(p=>{const i=p.lastIndexOf(':');return{orderKey:p.slice(0,i),status:p.slice(i+1)}}):[])\n  },[walk,walkStatusKey])\n  const walkRefresh=walk?.refreshSignal??0\n  useEffect(()=>{if(inWalk&&walkRefresh>0)void fetchAllRef.current()},[inWalk,walkRefresh])\n  if(loading)return<div className=\"min-h-screen bg-slate-50 flex items-center justify-center\"><p className=\"text-slate-400 animate-pulse font-medium\">{tDash('gate.loading')}</p></div>\n"
    ],
    [
-    "            </button>\n        </div>\n\n",
-    "            </button>\n        </div>}\n\n"
+    "          / when off. Rendered first so it's on top. */}\n      <AppLockGate />\n      {/* Package 3: first-launch per-device setup (default screen + van). App-only overlay — renders null\n",
+    "          / when off. Rendered first so it's on top. */}\n      {!inWalk&&<AppLockGate />}\n      {/* Package 3: first-launch per-device setup (default screen + van). App-only overlay — renders null\n"
    ],
    [
-    "            primes the audio, because enabling is the user gesture the browser requires. */}\n        {soundBtn('sm:hidden flex')}\n        {/* SCREEN — WORDS. 🔴 THIS IS THE CONTROL COMING BACK OUT OF A PANEL, AND IT IS A CORRECTION.\n",
-    "            primes the audio, because enabling is the user gesture the browser requires. */}\n        {!inWalk && soundBtn('sm:hidden flex')}\n        {/* SCREEN — WORDS. 🔴 THIS IS THE CONTROL COMING BACK OUT OF A PANEL, AND IT IS A CORRECTION.\n"
+    "        {pendingOrders.length>0&&<span className=\"bg-orange-500 text-white text-xs font-black px-2 py-0.5 rounded-full animate-pulse\">{pendingOrders.length}</span>}\n        {/* Sound toggle — per-device new-order ding. Enabling is a user gesture → prime the audio so\n",
+    "        {pendingOrders.length>0&&<span className=\"bg-orange-500 text-white text-xs font-black px-2 py-0.5 rounded-full animate-pulse\">{pendingOrders.length}</span>}\n        {/* demo-kitchen-3: in the walkthrough, a small \"Demo\" marker in the header in place of the demo banner. */}\n        {inWalk&&<span className=\"bg-orange-100 text-orange-700 text-[11px] font-black uppercase tracking-wide px-2 py-0.5 rounded-full\" data-demo-marker>{walk?.marker??'Demo'}</span>}\n        {/* Sound toggle — per-device new-order ding. Enabling is a user gesture → prime the audio so\n"
    ],
    [
-    "            argument and the words-only flag differ. The label is the wide-width label, verbatim. */}\n        <div className=\"sm:hidden shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'), true)}</div>\n        {/* SCREEN SETTINGS — everything that is NOT changed mid-service. See the panel below for what is\n",
-    "            argument and the words-only flag differ. The label is the wide-width label, verbatim. */}\n        {!inWalk && <div className=\"sm:hidden shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'), true)}</div>}\n        {/* SCREEN SETTINGS — everything that is NOT changed mid-service. See the panel below for what is\n"
+    "            unreachable to a screen reader — the label moved, it was not deleted. */}\n        <button\n          type=\"button\"\n",
+    "            unreachable to a screen reader — the label moved, it was not deleted. */}\n        {!inWalk&&<button\n          type=\"button\"\n"
    ],
    [
-    "            in it and why it is a sheet rather than an expanding row. */}\n        <button\n          type=\"button\"\n",
-    "            in it and why it is a sheet rather than an expanding row. */}\n        {!inWalk && <button\n          type=\"button\"\n"
+    "          <span aria-hidden>{soundEnabled ? '🔔' : '🔕'}</span>\n        </button>\n        {/* Screen toggle — desktop only (mobile → UserMenu). BINARY: green \"Screen on\" ONLY when the lock is\n",
+    "          <span aria-hidden>{soundEnabled ? '🔔' : '🔕'}</span>\n        </button>}\n        {/* Screen toggle — desktop only (mobile → UserMenu). BINARY: green \"Screen on\" ONLY when the lock is\n"
    ],
    [
-    "          <span aria-hidden className={`text-slate-400 transition-transform ${phoneOpen ? 'rotate-180' : ''}`}>▾</span>\n        </button>\n        {/* MANAGE EVENT — the same opener as the event bar's, which is `hidden sm:block` from the\n",
-    "          <span aria-hidden className={`text-slate-400 transition-transform ${phoneOpen ? 'rotate-180' : ''}`}>▾</span>\n        </button>}\n        {/* MANAGE EVENT — the same opener as the event bar's, which is `hidden sm:block` from the\n"
+    "            actually HELD; grey \"Screen off\" otherwise. Failure is a toast on the tap, never a hedged label. */}\n        <button onClick={toggleKeepScreenOn} title={tDash('header.screenTitle',{state:screenHeld?'on':'off'})} className=\"hidden sm:flex items-center gap-2\">\n          <span className=\"text-xs font-medium text-slate-500 select-none\">{tDash('header.screen',{state:screenHeld?'on':'off'})}</span>\n",
+    "            actually HELD; grey \"Screen off\" otherwise. Failure is a toast on the tap, never a hedged label. */}\n        {!inWalk&&<button onClick={toggleKeepScreenOn} title={tDash('header.screenTitle',{state:screenHeld?'on':'off'})} className=\"hidden sm:flex items-center gap-2\">\n          <span className=\"text-xs font-medium text-slate-500 select-none\">{tDash('header.screen',{state:screenHeld?'on':'off'})}</span>\n"
    ],
    [
-    "            menu, so the opener has to admit exactly the case the old button's gate admitted. */}\n        {activeEvent && (!isDemo || isPaused) && (\n          <button\n",
-    "            menu, so the opener has to admit exactly the case the old button's gate admitted. */}\n        {activeEvent && (!isDemo || isPaused) && !inWalk && (\n          <button\n"
+    "          </div>\n        </button>\n        {/* DEMO gating of the menu. Manage/Admin are whole consoles with no demo treatment, and Sign out is\n",
+    "          </div>\n        </button>}\n        {/* DEMO gating of the menu. Manage/Admin are whole consoles with no demo treatment, and Sign out is\n"
    ],
    [
-    "            panels differ, and a button that overstates its contents is how an operator learns to guess. */}\n        <button\n          onClick={() => setDeviceOpen(true)}\n",
-    "            panels differ, and a button that overstates its contents is how an operator learns to guess. */}\n        {!inWalk && <button\n          onClick={() => setDeviceOpen(true)}\n"
+    "            no business seeing at all. Mobile still needs it, so it's hidden by breakpoint, not removed. */}\n        <span className={isDemo ? 'sm:hidden' : undefined}>\n        <UserMenu\n",
+    "            no business seeing at all. Mobile still needs it, so it's hidden by breakpoint, not removed. */}\n        {/* demo-kitchen-3: no user menu in the walkthrough — it carries the kitchen-screen link (with the token) and device settings. */}\n        {!inWalk&&<span className={isDemo ? 'sm:hidden' : undefined}>\n        <UserMenu\n"
    ],
    [
-    "          {t('header.soundSettings')}\n        </button>\n\n",
-    "          {t('header.soundSettings')}\n        </button>}\n\n"
+    "        />\n        </span>\n      </AppHeader>\n",
+    "        />\n        </span>}\n      </AppHeader>\n"
    ],
    [
-    "            mount on the expanded line is a separate call to the same helper and is not touched either. */}\n        <div className=\"hidden sm:block shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'))}</div>\n\n",
-    "            mount on the expanded line is a separate call to the same helper and is not touched either. */}\n        {!inWalk && <div className=\"hidden sm:block shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'))}</div>}\n\n"
+    "                relabelled to match what's actually in it. \"Settings\" on a single-card tab reads as broken. */}\n            {([['orders',(()=>{const c=activeEvent?pendingOrders.length:0;return tDash('tabs.orders',{n:c,count:String(c)})})()],['add',tDash('tabs.add')],['stock',tDash('tabs.stock')],['settings',tDash('tabs.settings')]] as [typeof activeTab,string][]).map(([tab,label])=>(\n              <button key={tab} onClick={()=>setActiveTab(tab)} className={`px-4 py-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap ${activeTab===tab?'border-orange-500 text-white':'border-transparent text-slate-400 hover:text-white'}`}>{label}</button>\n",
+    "                relabelled to match what's actually in it. \"Settings\" on a single-card tab reads as broken. */}\n            {([['orders',(()=>{const c=activeEvent?pendingOrders.length:0;return tDash('tabs.orders',{n:c,count:String(c)})})()],['add',tDash('tabs.add')],['stock',tDash('tabs.stock')],['settings',tDash('tabs.settings')]] as [typeof activeTab,string][]).filter(([tab])=>!(inWalk&&tab==='settings')).map(([tab,label])=>(\n              <button key={tab} onClick={()=>setActiveTab(tab)} className={`px-4 py-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap ${activeTab===tab?'border-orange-500 text-white':'border-transparent text-slate-400 hover:text-white'}`}>{label}</button>\n"
    ],
    [
-    "            renders between them. */}\n        {soundBtn('hidden sm:flex')}\n\n",
-    "            renders between them. */}\n        {!inWalk && soundBtn('hidden sm:flex')}\n\n"
+    "              </button>\n              <button onClick={handleOpenKDS} className=\"flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 hover:text-white transition-colors whitespace-nowrap\">\n                {tDash('header.kitchenScreen')}\n",
+    "              </button>\n              {!inWalk&&<button onClick={handleOpenKDS} className=\"flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 hover:text-white transition-colors whitespace-nowrap\">\n                {tDash('header.kitchenScreen')}\n"
    ],
    [
-    "            control the same way. That pattern is what removed the need for badges on the row. */}\n        {phoneOpen && (\n          <div className=\"w-full sm:hidden flex flex-col gap-2 pt-1\">\n",
-    "            control the same way. That pattern is what removed the need for badges on the row. */}\n        {phoneOpen && !inWalk && (\n          <div className=\"w-full sm:hidden flex flex-col gap-2 pt-1\">\n"
+    "                <svg className=\"w-3.5 h-3.5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14\"/></svg>\n              </button>\n            </div>\n",
+    "                <svg className=\"w-3.5 h-3.5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14\"/></svg>\n              </button>}\n            </div>\n"
    ],
    [
-    "          directly under the header, where it was directly over it. */}\n      {isDemo && <DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} eventSlug={(truck as { slug?: string | null } | null)?.slug ?? null} />} />}\n\n",
-    "          directly under the header, where it was directly over it. */}\n      {isDemo && !inWalk && <DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} eventSlug={(truck as { slug?: string | null } | null)?.slug ?? null} />} />}\n\n"
+    "                    handler enforcement lives in openEvent/openEventPicker, not here. */}\n                {isDemo?(\n                  // Padlock only — no chip. The explainer on click carries the \"why\"; a chip here too would\n",
+    "                    handler enforcement lives in openEvent/openEventPicker, not here. */}\n                {/* demo-kitchen-3: no event controls at all in the walkthrough (finish / cancel would end the demo). */}\n                {inWalk?null:isDemo?(\n                  // Padlock only — no chip. The explainer on click carries the \"why\"; a chip here too would\n"
    ],
    [
-    "            only when the pref is on but the lock isn't held; the operator's first tap dismisses AND acquires it. */}\n        <KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={() => { void applyKeepScreenOn(true) }} />\n        {extraWaitMins > 0 && (\n",
-    "            only when the pref is on but the lock isn't held; the operator's first tap dismisses AND acquires it. */}\n        {!inWalk && <KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={() => { void applyKeepScreenOn(true) }} />}\n        {extraWaitMins > 0 && (\n"
+    "          with the stack; its copy, condition and action are untouched. */}\n      {isDemo&&<DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoSession?.extraction_source??null} phone={truck?.phone??null} eventSlug={(truck as {slug?:string|null}|null)?.slug??null}/>}/>}\n      {/* Keep-screen-on prompt — full-width bar in the app-shell (visible on the service screen, not\n",
+    "          with the stack; its copy, condition and action are untouched. */}\n      {isDemo&&!inWalk&&<DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoSession?.extraction_source??null} phone={truck?.phone??null} eventSlug={(truck as {slug?:string|null}|null)?.slug??null}/>}/>}\n      {/* Keep-screen-on prompt — full-width bar in the app-shell (visible on the service screen, not\n"
    ],
    [
-    "          {/* 🔴 `(!isDemo || isPaused)` — see the phone opener. A paused demo must reach Resume. */}\n          {(!isDemo || isPaused) && (\n            <button onClick={() => { setEventNoteInput(activeEvent.customer_note || ''); setShowEventMenu(true) }}\n",
-    "          {/* 🔴 `(!isDemo || isPaused)` — see the phone opener. A paused demo must reach Resume. */}\n          {(!isDemo || isPaused) && !inWalk && (\n            <button onClick={() => { setEventNoteInput(activeEvent.customer_note || ''); setShowEventMenu(true) }}\n"
+    "          dismisses AND acquires it. Moved below the chrome with the stack; conditions untouched. */}\n      <KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={()=>{void applyKeepScreenOn(true)}} />\n\n",
+    "          dismisses AND acquires it. Moved below the chrome with the stack; conditions untouched. */}\n      {!inWalk&&<KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={()=>{void applyKeepScreenOn(true)}} />}\n\n"
    ],
    [
-    "          it's short enough not to need the scroller; kept for consistency with the other demo modals. */}\n      {isDemo && showKdsIntro && (\n        <div className=\"fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-4\"\n",
-    "          it's short enough not to need the scroller; kept for consistency with the other demo modals. */}\n      {isDemo && showKdsIntro && !inWalk && (\n        <div className=\"fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-4\"\n"
+    "                <div className=\"flex items-center gap-2 flex-shrink-0\">\n                  <AppLink href={`/manage/${token}`} className=\"text-xs font-medium text-orange-700 underline\">{tDash('orders.editCategories')}</AppLink>\n                  <button onClick={()=>setShowPrepTimeBanner(false)} className=\"text-orange-400 hover:text-orange-600 text-lg leading-none\">×</button>\n",
+    "                <div className=\"flex items-center gap-2 flex-shrink-0\">\n                  {!inWalk&&<AppLink href={`/manage/${token}`} className=\"text-xs font-medium text-orange-700 underline\">{tDash('orders.editCategories')}</AppLink>}\n                  <button onClick={()=>setShowPrepTimeBanner(false)} className=\"text-orange-400 hover:text-orange-600 text-lg leading-none\">×</button>\n"
+   ],
+   [
+    "                <p className=\"text-xs font-black text-slate-500 uppercase tracking-widest mb-2\">{tDash('orders.newSection')}</p>\n                <div className=\"grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3\">{pendingOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>\n              </div>\n",
+    "                <p className=\"text-xs font-black text-slate-500 uppercase tracking-widest mb-2\">{tDash('orders.newSection')}</p>\n                <div className=\"grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3\">{pendingOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={inWalk||effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>\n              </div>\n"
+   ],
+   [
+    "                <p className=\"text-xs font-black text-slate-500 uppercase tracking-widest mb-2\">{tDash('orders.confirmedSection')}</p>\n                <div className=\"grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3\">{confirmedOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>\n              </div>\n",
+    "                <p className=\"text-xs font-black text-slate-500 uppercase tracking-widest mb-2\">{tDash('orders.confirmedSection')}</p>\n                <div className=\"grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3\">{confirmedOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={inWalk||effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>\n              </div>\n"
+   ],
+   [
+    "            onOrderPlaced={(optimistic?:Order)=>{if(optimistic){setDeviceQueuedOrders(p=>[optimistic,...p])}else{fetchAll(undefined,false,true)}setActiveTab('orders')}}\n            onOpenEvent={openEvent}\n",
+    "            onOrderPlaced={(optimistic?:Order)=>{if(optimistic){setDeviceQueuedOrders(p=>[optimistic,...p])}else{fetchAll(undefined,false,true)}setActiveTab('orders')}}\n            onOrderKey={walk?.addOrderKey}\n            onOpenEvent={openEvent}\n"
+   ]
+  ],
+  "app/(app)/trucks/[slug]/order/page.tsx": [
+   [
+    "      {isDemo && (\n        <div data-demo-step className=\"bg-slate-900 text-white text-center text-xs sm:text-sm font-bold px-4 py-2\">{tWalk('step1')}</div>\n      )}\n",
+    "      {isDemo && (\n        // demo-kitchen-3: the step label — the shorter \"Step 1 of 3 · Order like a customer\" below 1024px (phones and the walkthrough's\n        // phone frame), the original from 1024px.\n        <div data-demo-step className=\"bg-slate-900 text-white text-center text-xs sm:text-sm font-bold px-4 py-2\"><span className=\"lg:hidden\">{tWalk('step1Short')}</span><span className=\"hidden lg:inline\">{tWalk('step1')}</span></div>\n      )}\n"
+   ],
+   [
+    "        (this page isn't a flex shell), so it stays visible while scrolling a long menu. */}\n    {isDemo && <DemoModeBanner innerRef={bannerRef} className=\"sticky top-[60px] z-40 shadow-sm\" message={tDemo('walkBanner')} action={<DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} />} />}\n    </>\n",
+    "        (this page isn't a flex shell), so it stays visible while scrolling a long menu. */}\n    {/* demo-kitchen-3 (7 December 2026): from 1024px the full banner, as before; below it — phones, and the walkthrough's phone\n        frame — ONE slim line (~28px): \"Demo · nothing is charged\", truncated if it must be, and \"Start free →\", never truncated, which\n        opens sign-up as the banner's button does. Chosen by CSS alone (lg:), so it is right on the first paint. The wrapper carries the\n        sticky position and the height the page measures (bannerRef), so the sticky menu bar below follows whichever one shows. */}\n    {isDemo && (\n      <div ref={bannerRef} className=\"sticky top-[60px] z-40 shadow-sm\" data-demo-strip>\n        <div className=\"hidden lg:block\"><DemoModeBanner message={tDemo('walkBanner')} action={<DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} />} /></div>\n        <div className=\"lg:hidden flex items-center gap-2 h-7 px-3 bg-orange-50 border-b border-orange-200\" data-demo-slim>\n          <p className=\"min-w-0 flex-1 truncate text-xs font-bold text-orange-700\" data-demo-slim-text>{tDemo('slimBanner')}</p>\n          <DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} setupLabel={tDemo('slimStart')}\n            className=\"shrink-0 whitespace-nowrap bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-black leading-none px-2.5 py-1 rounded-full\" />\n        </div>\n      </div>\n    )}\n    </>\n"
+   ]
+  ],
+  "components/dashboard/AddOrderPanel.tsx": [
+   [
+    "  onOrderPlaced: (optimistic?: Order) => void\n  onOpenEvent?: (eventId: string) => void\n",
+    "  onOrderPlaced: (optimistic?: Order) => void\n  /** demo-kitchen-3 (7 December 2026): the new order's key, the moment it is placed — the demo walkthrough adds it to the\n   *  orders its board shows (lib/demo-walk). Optional; nothing else passes it, so an operator's panel is unchanged. */\n  onOrderKey?: (orderKey: string) => void\n  onOpenEvent?: (eventId: string) => void\n"
+   ],
+   [
+    "  categoryOrder, itemCategoryMap,\n  showToast, onOrderPlaced, onOpenEvent,\n  requestEventPickerOpen, onEventPickerOpened,\n",
+    "  categoryOrder, itemCategoryMap,\n  showToast, onOrderPlaced, onOrderKey, onOpenEvent,\n  requestEventPickerOpen, onEventPickerOpened,\n"
+   ],
+   [
+    "        } as unknown as Order\n        onOrderPlaced(optimistic)\n",
+    "        } as unknown as Order\n        onOrderKey?.(orderKey)   // demo-kitchen-3: the walkthrough's board shows this order too (inert unless passed)\n        onOrderPlaced(optimistic)\n"
+   ],
+   [
+    "      }\n      onOrderPlaced()\n",
+    "      }\n      onOrderKey?.(orderKey)   // demo-kitchen-3: the walkthrough's board shows this order too (inert unless passed)\n      onOrderPlaced()\n"
    ]
   ],
   "app/api/manage/route.ts": [
@@ -142,12 +183,6 @@
    [
     "          extraction_source: (session.extraction_source as string | null) ?? null,\n          email:             (session.email as string | null) ?? null,\n          expires_at:        (session.expires_at as string | null) ?? null,\n",
     "          extraction_source: (session.extraction_source as string | null) ?? null,\n          expires_at:        (session.expires_at as string | null) ?? null,\n"
-   ]
-  ],
-  "app/(app)/dashboard/[token]/page.tsx": [
-   [
-    "  // truck, where the key isn't sent at all.\n  const[demoSession,setDemoSession]=useState<{extraction_source:string|null;email:string|null;expires_at:string|null;discovery_truck_id?:string|null;public_ref?:string|null;first_opened_at?:string|null}|null>(null)\n  // DEMO ONLY — BRANDED = an outreach demo built for a named prospect (demo_sessions.discovery_truck_id,\n",
-    "  // truck, where the key isn't sent at all.\n  const[demoSession,setDemoSession]=useState<{extraction_source:string|null;expires_at:string|null;discovery_truck_id?:string|null;public_ref?:string|null;first_opened_at?:string|null}|null>(null)\n  // DEMO ONLY — BRANDED = an outreach demo built for a named prospect (demo_sessions.discovery_truck_id,\n"
    ]
   ],
   "app/api/dashboard/action/route.ts": [

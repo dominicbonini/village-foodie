@@ -1578,7 +1578,10 @@
       "sub": "Perioada de probă gratuită începe când vă creați contul."
     },
     "cashIcon": "💵",
-    "walkBanner": "Demo · acesta este meniul dumneavoastră, așa cum îl vor vedea clienții. Nu se încasează nimic și nu se trimit e-mailuri."
+    "walkBanner": "Demo · acesta este meniul dumneavoastră, așa cum îl vor vedea clienții. Nu se încasează nimic și nu se trimit e-mailuri.",
+    "slimBanner": "Demo · nu se încasează nimic",
+    "slimStart": "Start gratuit →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Meniu utilizator",
@@ -7206,8 +7209,8 @@
     "heading": "Demo-ul este gata",
     "intro": "Iată linkul către demo-ul pe care l-am construit din meniul dumneavoastră. Comandați din el ca unul dintre clienți, apoi urmăriți cum sosește comanda pe ecranul de bucătărie. Nu este nevoie de autentificare — doar atingeți linkul.",
     "button": "Deschideți demo-ul",
-    "deletion": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, pe {date}. Dacă doriți să-l păstrați mai mult, apăsați „Salvați meniul” în demo și îl vom păstra 14 zile.",
-    "deletionSoon": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, după 24 de ore. Dacă doriți să-l păstrați mai mult, apăsați „Salvați meniul” în demo și îl vom păstra 14 zile."
+    "deletion": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, pe {date}. Pentru a vă păstra meniul, apăsați „Începeți gratuit, păstrați meniul” în demo înainte să fie șters.",
+    "deletionSoon": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, după 24 de ore. Pentru a vă păstra meniul, apăsați „Începeți gratuit, păstrați meniul” în demo înainte să fie șters."
   },
   "demoFollowup": {
     "subject": "Vă mulțumesc că ați încercat HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Nu a funcționat — încercați din nou.",
     "backToMenu": "Înapoi la meniu",
     "formNote": "Acesta este un demo: nu se încasează nimic de la nimeni și nu se trimite nimic, așa că nu trebuie să introduceți o adresă de e-mail.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Pasul 1 din 3 · Comandați ca un client",
+    "boardTitle": "Comanda dumneavoastră tocmai a sosit",
+    "boardArrived": "A sosit aici în clipa în care a fost plasată, cu ora de ridicare. Atingeți {button}.",
+    "boardReady": "Când mâncarea este gata, atingeți {button}. Clientul este anunțat imediat."
   },
   "errorPage": {
     "notFoundTitle": "Pagina nu a fost găsită",

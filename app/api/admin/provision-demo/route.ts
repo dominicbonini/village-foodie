@@ -163,7 +163,6 @@ export async function POST(req: NextRequest) {
       truck: {
         id: result.truckId,
         slug: result.slug,
-        dashboard_token: result.dashboardToken,
         van_id: result.vanId,
         name,
         logo_storage_path: result.logoStoragePath,
@@ -189,10 +188,12 @@ export async function POST(req: NextRequest) {
         seededOrders: result.seededOrders,
       },
       menu: result.menu,
+      // 🔴 demo-kitchen-3 (7 December 2026): NO DASHBOARD TOKEN IN ANYTHING ADMIN CAN COPY. The demo's own link is the walkthrough,
+      // /try/<slug> (what the prospect sees); the dashboard and kitchen-screen links that carried the token are gone, and so is
+      // `truck.dashboard_token` above. Manage stays reachable from Admin › Trucks (a signed-in admin's tool, not a link to send).
       urls: {
-        dashboard: `/dashboard/${result.dashboardToken}`,
+        walkthrough: `/try/${result.slug}`,
         order: `/trucks/${result.slug}/order`,
-        kds: `/dashboard/${result.dashboardToken}/kds`,
         ...(result.publicRef ? { public: `/demo/${result.publicRef}` } : {}),
       },
       warnings: result.warnings,

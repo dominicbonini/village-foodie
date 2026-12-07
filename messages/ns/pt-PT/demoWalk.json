@@ -40,5 +40,9 @@
   "failed": "Não funcionou — tente novamente.",
   "backToMenu": "Voltar à ementa",
   "formNote": "Isto é uma demonstração: ninguém é cobrado e nada é enviado, por isso não precisa de indicar um email.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Passo 1 de 3 · Encomende como um cliente",
+  "boardTitle": "A sua encomenda acabou de chegar",
+  "boardArrived": "Chegou aqui no momento em que foi feita, com a hora de levantamento. Toque em {button}.",
+  "boardReady": "Quando a comida estiver pronta, toque em {button}. O seu cliente é avisado de imediato."
 }

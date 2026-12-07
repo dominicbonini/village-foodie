@@ -40,5 +40,9 @@
   "failed": "Cela n’a pas fonctionné — veuillez réessayer.",
   "backToMenu": "Retour à la carte",
   "formNote": "Ceci est une démo : personne n’est débité et rien n’est envoyé, vous n’avez donc pas besoin d’indiquer d’e-mail.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Étape 1 sur 3 · Commandez comme un client",
+  "boardTitle": "Votre commande vient d’arriver",
+  "boardArrived": "Elle est arrivée ici dès qu’elle a été passée, avec son heure de retrait. Appuyez sur {button}.",
+  "boardReady": "Quand le repas est prêt, appuyez sur {button}. Votre client est prévenu tout de suite."
 }

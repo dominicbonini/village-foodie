@@ -40,5 +40,9 @@
   "failed": "Ez nem sikerült — kérjük, próbálja újra.",
   "backToMenu": "Vissza az étlaphoz",
   "formNote": "Ez egy demó: senkit nem terhelünk, és semmit nem küldünk el, így e-mail-címet sem kell megadnia.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "1. lépés (3-ból) · Rendeljen vásárlóként",
+  "boardTitle": "Most érkezett meg a rendelése",
+  "boardArrived": "Abban a pillanatban ideérkezett, amikor leadta, az átvételi idővel együtt. Koppintson erre a gombra: „{button}”.",
+  "boardReady": "Ha elkészült az étel, koppintson erre a gombra: „{button}”. A vásárló azonnal értesítést kap."
 }

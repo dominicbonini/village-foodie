@@ -40,5 +40,9 @@
   "failed": "That didn’t work — please try again.",
   "backToMenu": "Back to the menu",
   "formNote": "This is a demo: nobody is charged and nothing is sent, so you don’t need to give an email.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Step 1 of 3 · Order like a customer",
+  "boardTitle": "Your order just arrived",
+  "boardArrived": "It arrived here the moment it was placed, with its collection time. Tap {button}.",
+  "boardReady": "When the food is ready, tap {button}. Your customer is told straight away."
 }

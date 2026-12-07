@@ -18,7 +18,10 @@ const PAIRS = JSON.parse(fs.readFileSync(path.join(REPO, 'scripts/fixtures/demo-
 const START = PAIRS.start
 
 // A demo gate: the kitchen screen's walkthrough switch, the demo-visitor guard, the demo prefix, or the admin flag on a count.
-const GATE = /\binWalk\b|\bdemoWalk\b|DemoWalkKitchen|keepWalkOrders|\bwalk\b|isDemoVisitor|DEMO_VISITOR_ACTIONS|isDemoIdentifier\(truck\.id\)|isDemoTruck|byAdmin|isAdminRequest/
+// demo-kitchen-3 adds two gate forms: `onOrderKey` — AddOrderPanel's optional callback, passed ONLY by the dashboard's walkthrough mode
+// (`onOrderKey={walk?.addOrderKey}`, undefined for an operator) — and an edit that sits inside an existing `{isDemo && (` render block
+// (checked on the edit's own context, below).
+const GATE = /\bonOrderKey\b|tokenProp|routeToken|\binWalk\b|\bdemoWalk\b|DemoWalkKitchen|keepWalkOrders|\bwalk\b|isDemoVisitor|DEMO_VISITOR_ACTIONS|isDemoIdentifier\(truck\.id\)|isDemoTruck|byAdmin|isAdminRequest/
 
 const lines = s => s.split('\n')
 function added(before, after) {
@@ -27,7 +30,9 @@ function added(before, after) {
   for (const l of lines(after)) { const i = pool.indexOf(l); if (i >= 0) pool.splice(i, 1); else out.push(l) }
   return { added: out, removed: pool }
 }
-const codeOnly = ls => ls.filter(l => l.trim() && !/^\s*(\/\/|\/?\*|\{\/\*)/.test(l))
+// Comments are not code: whole-line // and /* */ comments, and JSX / block comments that run over several added lines (demo-kitchen-3).
+const stripComments = ls => ls.join('\n').replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/\/\*[\s\S]*?\*\//g, '').split('\n')
+const codeOnly = ls => stripComments(ls).filter(l => l.trim() && !/^\s*(\/\/|\/?\*|\{\/\*)/.test(l))
 
 /** Undo every pair; compare with the file at START; report any edit that adds no demo gate. */
 function undoAll(read) {
@@ -42,7 +47,8 @@ function undoAll(read) {
       const d = added(before, after)
       const code = codeOnly(d.added)
       // A bare JSX closer (`</AppLink>}`) closes a `{!inWalk && …` opened by the edit just before it — the gate is on that line.
-      const gated = code.some(l => GATE.test(l)) || code.every(l => /^\s*import /.test(l)) || (code.length > 0 && code.every(l => /^\s*<\/[A-Za-z.]+>\}\s*$/.test(l)))
+      const inDemoBlock = /\{isDemo && \(\s*$/m.test(after)   // demo-kitchen-3: the edit is inside a demo-only render block
+      const gated = inDemoBlock || code.some(l => GATE.test(l)) || code.every(l => /^\s*import /.test(l)) || (code.length > 0 && code.every(l => /^\s*<\/[A-Za-z.]+>\}\s*$/.test(l)))
       // (d) the one REMOVAL: /api/dashboard's demo block loses `email` (and the dashboard's type with it) — nothing added but comments.
       const emailOnly = code.length === 0 || (codeOnly(d.removed).length > 0 && codeOnly(d.removed).every(l => /\bemail\b/.test(l)) && code.every(l => !/\bemail\b/.test(l)))
       if (!gated && !emailOnly) ungated.push(`${file}: ${code.slice(0, 2).join(' / ').trim().slice(0, 160)}`)
@@ -116,4 +122,31 @@ function undoAny(file, text) {
   return { text: out }
 }
 
-module.exports = { START, undoAll, undoFile, undoAny, ALL_FILES, manageAllowlist, TOKEN_ROUTES, GUARD_COUNT, bannerButtonMismatches, followupMissing }
+/** A file exactly as it was at START (de650ec7, the commit before demo-kitchen-2) — '' if it did not exist. */
+function atStart(file) {
+  try { return execFileSync('git', ['show', `${START}:${file}`], { cwd: REPO, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }) } catch { return '' }
+}
+
+// demo-kitchen-3 (7 December 2026): the new words — the slim strip, the marker, the step label, the dashboard guide — and the link
+// email's new instruction, which must name that language's own "Start free, keep my menu" (demoWalk.bandStart) and no 14 days.
+function dk3Missing(repo) {
+  const src = fs.readFileSync(path.join(repo, 'lib/i18n/locales.ts'), 'utf8')
+  const bases = ['en-GB', ...((/export const LANGUAGE_BASES[^=]*= \[([^\]]*)\]/.exec(src) || [])[1] || '').match(/'[^']+'/g).map(x => x.slice(1, -1))]
+  const out = []
+  for (const b of bases) {
+    const m = JSON.parse(fs.readFileSync(path.join(repo, 'messages', `${b}.json`), 'utf8'))
+    const need = [['demo', 'slimBanner'], ['demo', 'slimStart'], ['demo', 'marker'], ['demoWalk', 'step1Short'], ['demoWalk', 'boardTitle'], ['demoWalk', 'boardArrived'], ['demoWalk', 'boardReady']]
+    const miss = need.filter(([ns, k]) => typeof m[ns]?.[k] !== 'string' || !m[ns][k].trim()).map(([ns, k]) => `${ns}.${k}`)
+    if (!/\{button\}/.test(m.demoWalk?.boardArrived || '') || !/\{button\}/.test(m.demoWalk?.boardReady || '')) miss.push('{button}')
+    const band = m.demoWalk?.bandStart || ''
+    for (const k of ['deletion', 'deletionSoon']) {
+      const v = m.demoLinkEmail?.[k] || ''
+      if (!band || !v.includes(band) || /14/.test(v)) miss.push(`demoLinkEmail.${k}`)
+    }
+    if (!/\{date\}/.test(m.demoLinkEmail?.deletion || '')) miss.push('deletion {date}')
+    if (miss.length) out.push(`${b}: ${miss.join(', ')}`)
+  }
+  return out
+}
+
+module.exports = { START, undoAll, undoFile, undoAny, ALL_FILES, atStart, dk3Missing, manageAllowlist, TOKEN_ROUTES, GUARD_COUNT, bannerButtonMismatches, followupMissing }

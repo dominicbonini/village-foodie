@@ -40,5 +40,9 @@
   "failed": "Olmadı — lütfen tekrar deneyin.",
   "backToMenu": "Menüye dön",
   "formNote": "Bu bir demo: kimseden ücret alınmaz ve hiçbir şey gönderilmez, bu yüzden e-posta adresi vermeniz gerekmez.",
-  "namePlaceholder": "Deniz"
+  "namePlaceholder": "Deniz",
+  "step1Short": "Adım 1 / 3 · Müşteri gibi sipariş verin",
+  "boardTitle": "Siparişiniz az önce geldi",
+  "boardArrived": "Verildiği anda teslim alma saatiyle birlikte buraya geldi. {button} düğmesine dokunun.",
+  "boardReady": "Yemek hazır olduğunda {button} düğmesine dokunun. Müşterinize hemen haber verilir."
 }

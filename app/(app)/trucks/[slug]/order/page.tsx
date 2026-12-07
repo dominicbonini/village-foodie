@@ -2703,7 +2703,9 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       <Hdr slug={slug} truck={truck} scrolled={isScrolled} bannerRef={demoBannerRef} />
       {/* demo-2: the walkthrough's first step, named. */}
       {isDemo && (
-        <div data-demo-step className="bg-slate-900 text-white text-center text-xs sm:text-sm font-bold px-4 py-2">{tWalk('step1')}</div>
+        // demo-kitchen-3: the step label — the shorter "Step 1 of 3 · Order like a customer" below 1024px (phones and the walkthrough's
+        // phone frame), the original from 1024px.
+        <div data-demo-step className="bg-slate-900 text-white text-center text-xs sm:text-sm font-bold px-4 py-2"><span className="lg:hidden">{tWalk('step1Short')}</span><span className="hidden lg:inline">{tWalk('step1')}</span></div>
       )}
 
       {/* Time-not-set banner — a null-time event can't be ordered against (engine needs the times). Shown
@@ -4780,7 +4782,20 @@ function Hdr({ slug, truck, scrolled, showBack = true, bannerRef }: { slug: stri
     </header>
     {/* Shared with the dashboard and the KDS — components/DemoModeBanner.tsx. Sticky under the 60px header
         (this page isn't a flex shell), so it stays visible while scrolling a long menu. */}
-    {isDemo && <DemoModeBanner innerRef={bannerRef} className="sticky top-[60px] z-40 shadow-sm" message={tDemo('walkBanner')} action={<DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} />} />}
+    {/* demo-kitchen-3 (7 December 2026): from 1024px the full banner, as before; below it — phones, and the walkthrough's phone
+        frame — ONE slim line (~28px): "Demo · nothing is charged", truncated if it must be, and "Start free →", never truncated, which
+        opens sign-up as the banner's button does. Chosen by CSS alone (lg:), so it is right on the first paint. The wrapper carries the
+        sticky position and the height the page measures (bannerRef), so the sticky menu bar below follows whichever one shows. */}
+    {isDemo && (
+      <div ref={bannerRef} className="sticky top-[60px] z-40 shadow-sm" data-demo-strip>
+        <div className="hidden lg:block"><DemoModeBanner message={tDemo('walkBanner')} action={<DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} />} /></div>
+        <div className="lg:hidden flex items-center gap-2 h-7 px-3 bg-orange-50 border-b border-orange-200" data-demo-slim>
+          <p className="min-w-0 flex-1 truncate text-xs font-bold text-orange-700" data-demo-slim-text>{tDemo('slimBanner')}</p>
+          <DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} setupLabel={tDemo('slimStart')}
+            className="shrink-0 whitespace-nowrap bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-black leading-none px-2.5 py-1 rounded-full" />
+        </div>
+      </div>
+    )}
     </>
   )
 }

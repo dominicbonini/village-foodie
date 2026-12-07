@@ -40,5 +40,9 @@
   "failed": "Gagal — silakan coba lagi.",
   "backToMenu": "Kembali ke menu",
   "formNote": "Ini demo: tidak ada yang ditagih dan tidak ada yang dikirim, jadi Anda tidak perlu mengisi email.",
-  "namePlaceholder": "Rina"
+  "namePlaceholder": "Rina",
+  "step1Short": "Langkah 1 dari 3 · Pesan seperti pelanggan",
+  "boardTitle": "Pesanan Anda baru saja masuk",
+  "boardArrived": "Pesanan langsung masuk ke sini begitu dibuat, lengkap dengan waktu pengambilan. Ketuk {button}.",
+  "boardReady": "Saat makanan siap, ketuk {button}. Pelanggan Anda langsung diberi tahu."
 }

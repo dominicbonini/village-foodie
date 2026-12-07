@@ -40,5 +40,9 @@
   "failed": "Nepavyko — bandykite dar kartą.",
   "backToMenu": "Atgal į meniu",
   "formNote": "Tai demonstracija: niekam nenuskaičiuojami pinigai ir niekas nesiunčiama, todėl el. pašto nurodyti nereikia.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "1 žingsnis iš 3 · Užsisakykite kaip klientas",
+  "boardTitle": "Jūsų užsakymas ką tik atkeliavo",
+  "boardArrived": "Jis atkeliavo čia tą pačią akimirką, kai buvo pateiktas, kartu su atsiėmimo laiku. Bakstelėkite {button}.",
+  "boardReady": "Kai maistas paruoštas, bakstelėkite {button}. Jūsų klientui iškart pranešama."
 }

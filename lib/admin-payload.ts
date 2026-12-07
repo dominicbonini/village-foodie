@@ -27,7 +27,7 @@ export class AdminLoadError extends Error {
 /** Optional step timer (the report's measurement); the route passes none. */
 export type AdminStepTimer = (step: string, ms: number, note?: string) => void
 
-const TRUCK_COLUMNS = 'id,name,slug,country,timezone,dashboard_token,plan,trial_expires_at,feature_overrides,active,auto_accept,contact_email,onboarded_at,operator_id,lifetime_discount_pct,lifetime_discount_note,hide_pricing,plan_price_override_minor,plan_price_override_until,plan_price_override_note,show_on_vf,show_on_hg,order_link_vf,order_link_hg,is_customer,excluded,custom_domain,custom_domain_verified_at,custom_domain_confirmed_at,custom_domain_setup_state,custom_domain_setup_started_at,custom_domain_last_checked_at,custom_domain_last_ok_at,custom_domain_last_seen_value,partner_codes!trucks_referred_partner_code_id_fkey(code)'
+const TRUCK_COLUMNS = 'id,name,slug,country,timezone,created_at,dashboard_token,plan,trial_expires_at,feature_overrides,active,auto_accept,contact_email,onboarded_at,operator_id,lifetime_discount_pct,lifetime_discount_note,hide_pricing,plan_price_override_minor,plan_price_override_until,plan_price_override_note,show_on_vf,show_on_hg,order_link_vf,order_link_hg,is_customer,excluded,custom_domain,custom_domain_verified_at,custom_domain_confirmed_at,custom_domain_setup_state,custom_domain_setup_started_at,custom_domain_last_checked_at,custom_domain_last_ok_at,custom_domain_last_seen_value,partner_codes!trucks_referred_partner_code_id_fkey(code)'
 
 async function step<T>(time: AdminStepTimer | undefined, name: string, f: () => Promise<T>, note?: (v: T) => string): Promise<T> {
   if (!time) return f()
@@ -94,7 +94,8 @@ export async function adminDiscovery(): Promise<{ discoveryTrucks: Record<string
   const supabase = await db()
   const { data } = await supabase
     .from('discovery_trucks')
-    .select('id, name, hatchgrab_truck_id, show_on_vf, show_on_hg, excluded')
+    // demo-kitchen-3 (7 December 2026): created_at and country for Admin › Trucks' Created / Country column.
+    .select('id, name, hatchgrab_truck_id, show_on_vf, show_on_hg, excluded, created_at, country')
     .order('name')
   return { discoveryTrucks: data || [] }
 }

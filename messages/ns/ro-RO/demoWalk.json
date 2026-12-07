@@ -40,5 +40,9 @@
   "failed": "Nu a funcționat — încercați din nou.",
   "backToMenu": "Înapoi la meniu",
   "formNote": "Acesta este un demo: nu se încasează nimic de la nimeni și nu se trimite nimic, așa că nu trebuie să introduceți o adresă de e-mail.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Pasul 1 din 3 · Comandați ca un client",
+  "boardTitle": "Comanda dumneavoastră tocmai a sosit",
+  "boardArrived": "A sosit aici în clipa în care a fost plasată, cu ora de ridicare. Atingeți {button}.",
+  "boardReady": "Când mâncarea este gata, atingeți {button}. Clientul este anunțat imediat."
 }

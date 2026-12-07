@@ -381,6 +381,15 @@ const LEGAL_RE = /\bUK law\b|\blaw requires\b|\bby law\b|\blegally\b|\blegal(ly)
   for (const k of flatKeys(enGB.demoFollowup || {}, 'demoFollowup.')) NEW_WORDING[k] = 'demo-kitchen-2: the founder\'s follow-up email (demoFollowup, a new namespace)'
   NEW_WORDING['demoGetStarted.upload.bannerButton'] = 'demo-kitchen-2: the demo order page\'s button for an uploaded menu — the walkthrough\'s "Start free, keep my menu"'
 }
+// ⚠️ RE-PINNED (demo-kitchen-3, 7 December 2026, docs/demo-kitchen-3-report.md): the slim demo strip on phones (demo.slimBanner, demo.slimStart),
+// the dashboard's "Demo" marker (demo.marker), the short step label (demoWalk.step1Short), the dashboard guide (demoWalk.boardTitle /
+// boardArrived / boardReady) — new keys — and the link email's new keep-your-menu instruction (demoLinkEmail.deletion / deletionSoon:
+// demo-2's keys, so new wording against eb7ed44, not a rewording). All new wording; scripts/demo-2.cjs §13 and §16 prove where each is used.
+{
+  for (const k of ['demo.slimBanner', 'demo.slimStart', 'demo.marker', 'demoWalk.step1Short', 'demoWalk.boardTitle', 'demoWalk.boardArrived', 'demoWalk.boardReady'])
+    NEW_WORDING[k] = 'demo-kitchen-3: the slim demo strip, the dashboard marker and the dashboard guide (new keys)'
+  for (const k of ['demoLinkEmail.deletion', 'demoLinkEmail.deletionSoon']) NEW_WORDING[k] = 'demo-kitchen-3: the link email\'s keep-your-menu instruction names "Start free, keep my menu" (Dominic, 7 Dec)'
+}
 
 module.exports = function area({ t, head }) {
   head(`Phase 1e · the HatchGrab marketing words that moved into messages/ — BEFORE (${BEFORE_REF}) against AFTER`)

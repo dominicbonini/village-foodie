@@ -1578,7 +1578,10 @@
       "sub": "Your free trial starts when you sign up."
     },
     "cashIcon": "💷",
-    "walkBanner": "Demo · this is your menu, the way your customers will see it. Nothing is charged and no emails are sent."
+    "walkBanner": "Demo · this is your menu, the way your customers will see it. Nothing is charged and no emails are sent.",
+    "slimBanner": "Demo · nothing is charged",
+    "slimStart": "Start free →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "User menu",
@@ -7202,8 +7205,8 @@
     "heading": "Your demo is ready",
     "intro": "Here’s the link to the demo we built from your menu. Order from it like one of your customers, then watch the order arrive on your kitchen screen. No login needed — just tap it.",
     "button": "Open my demo",
-    "deletion": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, on {date}. If you’d like longer, press “Save my menu” in the demo and we’ll keep it for 14 days.",
-    "deletionSoon": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, after 24 hours. If you’d like longer, press “Save my menu” in the demo and we’ll keep it for 14 days."
+    "deletion": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, on {date}. To keep your menu, tap “Start free, keep my menu” in the demo before it’s deleted.",
+    "deletionSoon": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, after 24 hours. To keep your menu, tap “Start free, keep my menu” in the demo before it’s deleted."
   },
   "demoFollowup": {
     "subject": "Thanks for trying HatchGrab",
@@ -7256,7 +7259,11 @@
     "failed": "That didn’t work — please try again.",
     "backToMenu": "Back to the menu",
     "formNote": "This is a demo: nobody is charged and nothing is sent, so you don’t need to give an email.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Step 1 of 3 · Order like a customer",
+    "boardTitle": "Your order just arrived",
+    "boardArrived": "It arrived here the moment it was placed, with its collection time. Tap {button}.",
+    "boardReady": "When the food is ready, tap {button}. Your customer is told straight away."
   },
   "errorPage": {
     "notFoundTitle": "Page not found",

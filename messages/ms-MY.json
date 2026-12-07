@@ -1578,7 +1578,10 @@
       "sub": "Percubaan percuma anda bermula apabila anda mencipta akaun."
     },
     "cashIcon": "💵",
-    "walkBanner": "Demo · ini menu anda, seperti yang akan dilihat oleh pelanggan anda. Tiada caj dikenakan dan tiada e-mel dihantar."
+    "walkBanner": "Demo · ini menu anda, seperti yang akan dilihat oleh pelanggan anda. Tiada caj dikenakan dan tiada e-mel dihantar.",
+    "slimBanner": "Demo · tiada caj dikenakan",
+    "slimStart": "Mula percuma →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Menu pengguna",
@@ -7178,8 +7181,8 @@
     "heading": "Demo anda sudah sedia",
     "intro": "Ini pautan ke demo yang kami bina daripada menu anda. Buat pesanan seperti pelanggan anda, kemudian lihat pesanan itu tiba di skrin dapur anda. Tidak perlu log masuk — ketik sahaja.",
     "button": "Buka demo saya",
-    "deletion": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, pada {date}. Jika anda mahu lebih lama, tekan “Simpan menu saya” dalam demo dan kami akan menyimpannya selama 14 hari.",
-    "deletionSoon": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, selepas 24 jam. Jika anda mahu lebih lama, tekan “Simpan menu saya” dalam demo dan kami akan menyimpannya selama 14 hari."
+    "deletion": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, pada {date}. Untuk menyimpan menu anda, tekan “Mula percuma, simpan menu saya” dalam demo sebelum ia dipadam.",
+    "deletionSoon": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, selepas 24 jam. Untuk menyimpan menu anda, tekan “Mula percuma, simpan menu saya” dalam demo sebelum ia dipadam."
   },
   "demoFollowup": {
     "subject": "Terima kasih kerana mencuba HatchGrab",
@@ -7232,7 +7235,11 @@
     "failed": "Tidak berjaya — sila cuba lagi.",
     "backToMenu": "Kembali ke menu",
     "formNote": "Ini demo: tiada sesiapa dicaj dan tiada apa-apa dihantar, jadi anda tidak perlu memberikan e-mel.",
-    "namePlaceholder": "Aisyah"
+    "namePlaceholder": "Aisyah",
+    "step1Short": "Langkah 1 daripada 3 · Pesan seperti pelanggan",
+    "boardTitle": "Pesanan anda baru tiba",
+    "boardArrived": "Ia tiba di sini sebaik sahaja dibuat, bersama masa ambil. Ketik {button}.",
+    "boardReady": "Apabila makanan siap, ketik {button}. Pelanggan anda dimaklumkan dengan segera."
   },
   "planNames": {
     "payg": {

@@ -40,5 +40,9 @@
   "failed": "Det fungerade inte – försök igen.",
   "backToMenu": "Tillbaka till menyn",
   "formNote": "Det här är en demo: ingen debiteras och inget skickas, så du behöver inte ange någon e-postadress.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Steg 1 av 3 · Beställ som en kund",
+  "boardTitle": "Din beställning har just kommit in",
+  "boardArrived": "Den kom in här i samma stund som den lades, med upphämtningstiden. Tryck på ”{button}”.",
+  "boardReady": "När maten är klar trycker du på ”{button}”. Din kund får besked direkt."
 }

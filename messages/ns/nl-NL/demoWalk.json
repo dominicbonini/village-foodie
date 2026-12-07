@@ -40,5 +40,9 @@
   "failed": "Dat werkte niet — probeer het opnieuw.",
   "backToMenu": "Terug naar de menukaart",
   "formNote": "Dit is een demo: er wordt niemand iets afgerekend en er wordt niets verstuurd, dus je hoeft geen e-mailadres op te geven.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Stap 1 van 3 · Bestel zoals een klant",
+  "boardTitle": "Je bestelling is net binnengekomen",
+  "boardArrived": "Ze kwam hier binnen zodra ze werd geplaatst, met de afhaaltijd. Tik op {button}.",
+  "boardReady": "Is het eten klaar? Tik dan op {button}. Je klant krijgt direct bericht."
 }

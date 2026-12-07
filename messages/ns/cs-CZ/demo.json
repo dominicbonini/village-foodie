@@ -25,5 +25,8 @@
     "sub": "Bezplatné zkušební období začíná, když si vytvoříte účet."
   },
   "cashIcon": "💵",
-  "walkBanner": "Ukázka · toto je váš jídelní lístek tak, jak ho uvidí vaši zákazníci. Nic se neúčtuje a neposílají se žádné e-maily."
+  "walkBanner": "Ukázka · toto je váš jídelní lístek tak, jak ho uvidí vaši zákazníci. Nic se neúčtuje a neposílají se žádné e-maily.",
+  "slimBanner": "Ukázka · nic se neúčtuje",
+  "slimStart": "Začít zdarma →",
+  "marker": "Ukázka"
 }

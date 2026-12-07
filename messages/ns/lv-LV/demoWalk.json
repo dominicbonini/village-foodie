@@ -40,5 +40,9 @@
   "failed": "Neizdevās — lūdzu, mēģiniet vēlreiz.",
   "backToMenu": "Atpakaļ uz ēdienkarti",
   "formNote": "Šī ir demo versija: nevienam netiek iekasēta nauda un nekas netiek nosūtīts, tāpēc e-pasts nav jānorāda.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "1. solis no 3 · Pasūtiet kā klients",
+  "boardTitle": "Jūsu pasūtījums tikko pienāca",
+  "boardArrived": "Tas pienāca šeit tajā pašā brīdī, kad tika veikts, kopā ar saņemšanas laiku. Pieskarieties {button}.",
+  "boardReady": "Kad ēdiens ir gatavs, pieskarieties {button}. Jūsu klients to uzzina uzreiz."
 }

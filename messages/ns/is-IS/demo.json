@@ -25,5 +25,8 @@
     "sub": "Ókeypis prufan þín hefst þegar þú skráir þig."
   },
   "cashIcon": "💵",
-  "walkBanner": "Kynning · þetta er matseðillinn þinn eins og viðskiptavinir þínir sjá hann. Ekkert er skuldfært og enginn tölvupóstur er sendur."
+  "walkBanner": "Kynning · þetta er matseðillinn þinn eins og viðskiptavinir þínir sjá hann. Ekkert er skuldfært og enginn tölvupóstur er sendur.",
+  "slimBanner": "Kynning · ekkert er skuldfært",
+  "slimStart": "Byrja frítt →",
+  "marker": "Kynning"
 }

@@ -435,6 +435,9 @@ export { POST as archivePOST } from '@/app/api/till/archive/route'`)
   const noDk2 = o => {
     if (o.demoFollowup) { o = { ...o }; delete o.demoFollowup }
     if (o.demoGetStarted && o.demoGetStarted.upload) { o = { ...o, demoGetStarted: { ...o.demoGetStarted, upload: { ...o.demoGetStarted.upload } } }; delete o.demoGetStarted.upload.bannerButton }
+    // ⚠️ RE-PINNED (demo-kitchen-3, 7 December 2026): its new demo / demoWalk keys and the link email's reworded instruction, set aside likewise.
+    const drop = (ns, keys) => { if (o[ns]) { o = { ...o, [ns]: { ...o[ns] } }; for (const k of keys) delete o[ns][k] } }
+    drop('demo', ['slimBanner', 'slimStart', 'marker']); drop('demoWalk', ['step1Short', 'boardTitle', 'boardArrived', 'boardReady']); drop('demoLinkEmail', ['deletion', 'deletionSoon'])
     return o
   }
   const msgOther = msgFiles.filter(f => { const now = noDk2(noCols(noFit(JSON.parse(read(f))))); const was = noDk2(noCols(noFit(JSON.parse(git('show', `${START}:${f}`))))); delete now.emailTillArchive; return J(now) !== J(was) })

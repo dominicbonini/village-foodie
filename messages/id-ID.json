@@ -1578,7 +1578,10 @@
       "sub": "Masa coba gratis Anda dimulai saat Anda mendaftar."
     },
     "cashIcon": "💵",
-    "walkBanner": "Demo · ini menu Anda, seperti yang akan dilihat pelanggan. Tidak ada tagihan dan tidak ada email yang dikirim."
+    "walkBanner": "Demo · ini menu Anda, seperti yang akan dilihat pelanggan. Tidak ada tagihan dan tidak ada email yang dikirim.",
+    "slimBanner": "Demo · tidak ada tagihan",
+    "slimStart": "Mulai gratis →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Menu pengguna",
@@ -7206,8 +7209,8 @@
     "heading": "Demo Anda sudah siap",
     "intro": "Ini link demo yang kami buat dari menu Anda. Pesan lewat demo itu seperti pelanggan Anda, lalu lihat pesanan masuk ke layar dapur Anda. Tidak perlu login — cukup ketuk link-nya.",
     "button": "Buka demo saya",
-    "deletion": "Ini hanya demo, jadi tidak kami simpan: demo ini, beserta menu yang Anda unggah, akan kami hapus pada {date}. Jika ingin lebih lama, tekan “Simpan menu saya” di demo dan kami akan menyimpannya selama 14 hari.",
-    "deletionSoon": "Ini hanya demo, jadi tidak kami simpan: demo ini, beserta menu yang Anda unggah, akan kami hapus setelah 24 jam. Jika ingin lebih lama, tekan “Simpan menu saya” di demo dan kami akan menyimpannya selama 14 hari."
+    "deletion": "Ini hanya demo, jadi tidak kami simpan: demo ini, beserta menu yang Anda unggah, akan kami hapus pada {date}. Untuk menyimpan menu Anda, tekan “Mulai gratis, simpan menu saya” di demo sebelum demo dihapus.",
+    "deletionSoon": "Ini hanya demo, jadi tidak kami simpan: demo ini, beserta menu yang Anda unggah, akan kami hapus setelah 24 jam. Untuk menyimpan menu Anda, tekan “Mulai gratis, simpan menu saya” di demo sebelum demo dihapus."
   },
   "demoFollowup": {
     "subject": "Terima kasih sudah mencoba HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Gagal — silakan coba lagi.",
     "backToMenu": "Kembali ke menu",
     "formNote": "Ini demo: tidak ada yang ditagih dan tidak ada yang dikirim, jadi Anda tidak perlu mengisi email.",
-    "namePlaceholder": "Rina"
+    "namePlaceholder": "Rina",
+    "step1Short": "Langkah 1 dari 3 · Pesan seperti pelanggan",
+    "boardTitle": "Pesanan Anda baru saja masuk",
+    "boardArrived": "Pesanan langsung masuk ke sini begitu dibuat, lengkap dengan waktu pengambilan. Ketuk {button}.",
+    "boardReady": "Saat makanan siap, ketuk {button}. Pelanggan Anda langsung diberi tahu."
   },
   "errorPage": {
     "notFoundTitle": "Halaman tidak ditemukan",

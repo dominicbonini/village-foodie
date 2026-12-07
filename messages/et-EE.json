@@ -1578,7 +1578,10 @@
       "sub": "Sinu tasuta prooviperiood algab, kui lood konto."
     },
     "cashIcon": "💶",
-    "walkBanner": "Demo · see on sinu menüü just nii, nagu sinu kliendid seda näevad. Raha ei võeta ja e-kirju ei saadeta."
+    "walkBanner": "Demo · see on sinu menüü just nii, nagu sinu kliendid seda näevad. Raha ei võeta ja e-kirju ei saadeta.",
+    "slimBanner": "Demo · raha ei võeta",
+    "slimStart": "Alusta tasuta →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Kasutajamenüü",
@@ -7206,8 +7209,8 @@
     "heading": "Sinu demo on valmis",
     "intro": "Siin on link demole, mille sinu menüü põhjal tegime. Telli sealt nagu üks sinu klientidest ja vaata, kuidas tellimus sinu köögiekraanile jõuab. Sisselogimist pole vaja — lihtsalt puuduta linki.",
     "button": "Ava minu demo",
-    "deletion": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga kuupäeval {date}. Kui soovid seda kauem, vajuta demos „Salvesta mu menüü“ ja hoiame seda 14 päeva.",
-    "deletionSoon": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga 24 tunni pärast. Kui soovid seda kauem, vajuta demos „Salvesta mu menüü“ ja hoiame seda 14 päeva."
+    "deletion": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga kuupäeval {date}. Kui soovid oma menüü alles hoida, puuduta enne kustutamist demos „Alusta tasuta, hoia mu menüü alles“.",
+    "deletionSoon": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga 24 tunni pärast. Kui soovid oma menüü alles hoida, puuduta enne kustutamist demos „Alusta tasuta, hoia mu menüü alles“."
   },
   "demoFollowup": {
     "subject": "Aitäh, et proovisid HatchGrabi",
@@ -7260,7 +7263,11 @@
     "failed": "See ei õnnestunud — palun proovi uuesti.",
     "backToMenu": "Tagasi menüüsse",
     "formNote": "See on demo: kelleltki ei võeta raha ja midagi ei saadeta, seega e-posti pole vaja sisestada.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "1. samm 3-st · Telli nagu klient",
+    "boardTitle": "Sinu tellimus jõudis just kohale",
+    "boardArrived": "See jõudis siia samal hetkel, kui see esitati, koos kättesaamise ajaga. Puuduta {button}.",
+    "boardReady": "Kui toit on valmis, puuduta {button}. Sinu klient saab sellest kohe teada."
   },
   "errorPage": {
     "notFoundTitle": "Lehte ei leitud",

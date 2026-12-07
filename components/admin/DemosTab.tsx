@@ -10,6 +10,9 @@
 // on UK time (Europe/London, whatever the viewer's own clock), the country by NAME with its code beside it; and the
 // founder's follow-up email (sent time) with its funnel tile.
 import { useCallback, useEffect, useState } from 'react'
+// demo-kitchen-3 (7 December 2026): the native app's sign-in, as every other admin tab sends it (lib/native/session).
+import { nativeAuthHeader } from '@/lib/native/session'
+import { whenUK, whenUKShort, countryName } from '@/lib/admin-format'   // demo-kitchen-3: shared with Admin › Trucks
 
 type Source = 'all' | 'landing' | 'outreach'
 interface DemoRow {
@@ -28,13 +31,9 @@ const FUNNEL: [string, string][] = [
   ['signup_started', 'Started signup'], ['signup_done', 'Signed up'], ['followup_sent', 'Follow-up sent'],
 ]
 const ymd = (d: Date) => d.toISOString().slice(0, 10)
-// demo-kitchen-2: UK time, always — "6 Dec 2026, 19:15" — so a row reads the same on any admin's machine.
-const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—')
-// demo-kitchen-2: the follow-up's and the expiry's time without the year (both within 30 days of Created, which shows it): "7 Dec, 09:00", UK time.
-const whenShort = (iso: string) => new Date(iso).toLocaleString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
-// demo-kitchen-2: the country's English name from its ISO code ("BE" → "Belgium"); the code itself if the browser has no name.
-const regionNames = (() => { try { return new Intl.DisplayNames(['en-GB'], { type: 'region' }) } catch { return null } })()
-const countryName = (code: string | null) => { if (!code) return null; try { return regionNames?.of(code.toUpperCase()) ?? code } catch { return code } }
+// demo-kitchen-2: UK time, always, and the country by name — demo-kitchen-3 moved both into lib/admin-format, shared with Admin › Trucks.
+const when = (iso: string | null) => whenUK(iso)
+const whenShort = (iso: string) => whenUKShort(iso)
 const yes = (v: boolean) => (v ? <span className="text-green-700 font-bold">Yes</span> : <span className="text-slate-400">No</span>)
 
 export default function DemosTab() {
@@ -48,7 +47,9 @@ export default function DemosTab() {
   const load = useCallback(async () => {
     setLoading(true); setError(null)
     try {
-      const res = await fetch(`/api/admin/demos?from=${from}&to=${to}&source=${source}`, { cache: 'no-store' })
+      // 🔴 demo-kitchen-3: WITH the native app's Bearer. Without it the app (no cookie) was refused (404) by verifyAdmin, and the
+      // tiles, which drew `?? 0` while there was no answer, showed 0 everywhere. {} on the web, where the cookie signs in.
+      const res = await fetch(`/api/admin/demos?from=${from}&to=${to}&source=${source}`, { cache: 'no-store', headers: await nativeAuthHeader() })
       const body = await res.json().catch(() => null)
       if (!res.ok || !body?.demos) { setError(body?.error ?? 'Could not load the demos.'); return }
       setData(body as Payload)
@@ -57,7 +58,7 @@ export default function DemosTab() {
   useEffect(() => { void load() }, [load])
 
   const openFile = async (path: string, download: boolean) => {
-    const res = await fetch(`/api/admin/demos?file=${encodeURIComponent(path)}${download ? '&download=1' : ''}`, { cache: 'no-store' })
+    const res = await fetch(`/api/admin/demos?file=${encodeURIComponent(path)}${download ? '&download=1' : ''}`, { cache: 'no-store', headers: await nativeAuthHeader() })
     const body = await res.json().catch(() => null)
     if (body?.url) window.open(body.url, '_blank', 'noopener,noreferrer')
     else setError(body?.error ?? 'That file could not be opened.')
@@ -95,7 +96,8 @@ export default function DemosTab() {
           {FUNNEL.map(([key, label]) => (
             <div key={key} className="bg-white border border-slate-200 rounded-xl px-3 py-2">
               <p className="text-[11px] font-bold text-slate-500 leading-tight">{label}</p>
-              <p className="text-2xl font-black text-slate-900 tabular-nums">{data?.funnelAvailable === false ? '—' : (data?.funnel?.[key] ?? 0)}</p>
+              {/* demo-kitchen-3: '—' until real counts arrive (loading, refused or failed) — a 0 is only ever a counted 0. */}
+              <p className="text-2xl font-black text-slate-900 tabular-nums" data-funnel-tile={key}>{!data || data.funnelAvailable === false || typeof data.funnel?.[key] !== 'number' ? '—' : data.funnel[key]}</p>
             </div>
           ))}
         </div>

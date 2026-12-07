@@ -25,5 +25,8 @@
     "sub": "Tu prueba gratuita empieza cuando creas tu cuenta."
   },
   "cashIcon": "💶",
-  "walkBanner": "Demo · esta es tu carta, tal como la verán tus clientes. No se cobra nada y no se envía ningún correo."
+  "walkBanner": "Demo · esta es tu carta, tal como la verán tus clientes. No se cobra nada y no se envía ningún correo.",
+  "slimBanner": "Demo · no se cobra nada",
+  "slimStart": "Empezar gratis →",
+  "marker": "Demo"
 }

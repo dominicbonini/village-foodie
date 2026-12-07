@@ -1578,7 +1578,10 @@
       "sub": "Jaribio lako bila malipo linaanza unapojisajili."
     },
     "cashIcon": "💵",
-    "walkBanner": "Majaribio · hii ni menyu yako, jinsi wateja wako watakavyoiona. Hakuna kinachotozwa na hakuna barua pepe zinazotumwa."
+    "walkBanner": "Majaribio · hii ni menyu yako, jinsi wateja wako watakavyoiona. Hakuna kinachotozwa na hakuna barua pepe zinazotumwa.",
+    "slimBanner": "Majaribio · hakuna malipo",
+    "slimStart": "Anza bila malipo →",
+    "marker": "Majaribio"
   },
   "userMenu": {
     "menuLabel": "Menyu ya mtumiaji",
@@ -7206,8 +7209,8 @@
     "heading": "Majaribio yako yameandaliwa",
     "intro": "Hiki ndicho kiungo cha majaribio tuliyotengeneza kutoka kwenye menyu yako. Agiza kupitia kiungo hiki kama mmoja wa wateja wako, kisha uone oda ikifika kwenye skrini yako ya jikoni (KDS). Hakuna haja ya kuingia — kiguse tu.",
     "button": "Fungua majaribio yangu",
-    "deletion": "Haya ni majaribio, kwa hiyo hatuyahifadhi: tutayafuta, pamoja na menyu uliyopakia, tarehe {date}. Ukitaka muda zaidi, bonyeza “Hifadhi menyu yangu” kwenye majaribio na tutayahifadhi kwa siku 14.",
-    "deletionSoon": "Haya ni majaribio, kwa hiyo hatuyahifadhi: tutayafuta, pamoja na menyu uliyopakia, baada ya saa 24. Ukitaka muda zaidi, bonyeza “Hifadhi menyu yangu” kwenye majaribio na tutayahifadhi kwa siku 14."
+    "deletion": "Haya ni majaribio, kwa hiyo hatuyahifadhi: tutayafuta, pamoja na menyu uliyopakia, tarehe {date}. Ili kuhifadhi menyu yako, gusa “Anza bila malipo, hifadhi menyu yangu” kwenye majaribio kabla hayajafutwa.",
+    "deletionSoon": "Haya ni majaribio, kwa hiyo hatuyahifadhi: tutayafuta, pamoja na menyu uliyopakia, baada ya saa 24. Ili kuhifadhi menyu yako, gusa “Anza bila malipo, hifadhi menyu yangu” kwenye majaribio kabla hayajafutwa."
   },
   "demoFollowup": {
     "subject": "Asante kwa kujaribu HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Hiyo haikufanikiwa — tafadhali jaribu tena.",
     "backToMenu": "Rudi kwenye menyu",
     "formNote": "Haya ni majaribio: hakuna anayetozwa na hakuna kinachotumwa, kwa hiyo huhitaji kuweka barua pepe.",
-    "namePlaceholder": "Neema"
+    "namePlaceholder": "Neema",
+    "step1Short": "Hatua 1 kati ya 3 · Agiza kama mteja",
+    "boardTitle": "Oda yako imefika hivi punde",
+    "boardArrived": "Imefika hapa mara tu ilipowekwa, pamoja na muda wa kuchukua oda. Gusa {button}.",
+    "boardReady": "Chakula kikiwa tayari, gusa {button}. Mteja wako anaarifiwa mara moja."
   },
   "errorPage": {
     "notFoundTitle": "Ukurasa haukupatikana",

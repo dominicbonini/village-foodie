@@ -25,5 +25,8 @@
     "sub": "Votre essai gratuit commence à la création de votre compte."
   },
   "cashIcon": "💶",
-  "walkBanner": "Démo · voici votre carte, telle que vos clients la verront. Rien n’est débité et aucun e-mail n’est envoyé."
+  "walkBanner": "Démo · voici votre carte, telle que vos clients la verront. Rien n’est débité et aucun e-mail n’est envoyé.",
+  "slimBanner": "Démo · rien n’est débité",
+  "slimStart": "Essai gratuit →",
+  "marker": "Démo"
 }

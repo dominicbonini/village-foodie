@@ -40,5 +40,9 @@
   "failed": "Non ha funzionato — riprova.",
   "backToMenu": "Torna al menu",
   "formNote": "Questa è una demo: non viene addebitato nulla a nessuno e non viene inviato niente, quindi non serve indicare un’email.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Passo 1 di 3 · Ordina come un cliente",
+  "boardTitle": "Il tuo ordine è appena arrivato",
+  "boardArrived": "È arrivato qui nel momento in cui è stato fatto, con l’orario di ritiro. Tocca {button}.",
+  "boardReady": "Quando il cibo è pronto, tocca {button}. Il tuo cliente viene avvisato subito."
 }

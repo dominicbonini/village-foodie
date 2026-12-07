@@ -1,125 +1,195 @@
 {
  "$comment": [
-  "demo-kitchen-2 (7 December 2026): EVERY source edit demo-kitchen-2 committed (app/, components/, lib/, content/), as [now, before] pairs",
-  "generated from the diff against de650ec7 and checked to give it back byte for byte, plus the files it created (sha256 of their committed text).",
-  "Read by scripts/_dk2-named.cjs undoAny — the head of scripts/_moved-paths.cjs changedSince's newest-first chain."
+  "demo-kitchen-2 + demo-kitchen-3 (7 December 2026): EVERY source edit committed since de650ec7 (app/, components/, lib/, content/), as [now, before]",
+  "pairs checked to give it back byte for byte, plus the files they created (sha256 of their text). Read by scripts/_dk2-named.cjs undoAny — the head",
+  "of scripts/_moved-paths.cjs changedSince's newest-first chain."
  ],
  "start": "de650ec7",
  "files": {
-  "app/(app)/dashboard/[token]/kds/page.tsx": [
+  "app/(app)/admin/page.tsx": [
    [
-    "import { isDemoIdentifier } from '@/lib/demo'\nimport type { DemoWalkKitchen } from '@/lib/demo-walk-kitchen'   // demo-kitchen-2: the walkthrough's kitchen (inert unless a demo)\nimport { DemoModeBanner } from '@/components/DemoModeBanner'\n",
-    "import { isDemoIdentifier } from '@/lib/demo'\nimport { DemoModeBanner } from '@/components/DemoModeBanner'\n"
+    "import PricingCheckTab from '@/components/admin/PricingCheckTab'     // competitor prices vs ours, per country (admin only)\nimport { whenUK, countryName } from '@/lib/admin-format'                  // demo-kitchen-3: Admin › Trucks' Created / Country\nimport DemosTab from '@/components/admin/DemosTab'                   // demo-2: the demos, their menus and the funnel\n",
+    "import PricingCheckTab from '@/components/admin/PricingCheckTab'     // competitor prices vs ours, per country (admin only)\nimport DemosTab from '@/components/admin/DemosTab'                   // demo-2: the demos, their menus and the funnel\n"
    ],
    [
-    " */\n// demo-kitchen-2 (7 December 2026): `demoWalk` — the demo walkthrough (/try/<slug>) mounts THIS screen for a demo truck,\n// showing only the orders the visitor placed in their tab (components/demo/DemoKitchen.tsx). 🔴 It takes effect ONLY when\n// the token is a demo's (`isDemoIdentifier`), so for an operator truck the prop is inert and this screen is unchanged.\ntype KdsPageProps = { token?: string; vanId?: string; vanName?: string; demoWalk?: DemoWalkKitchen }\n\n",
-    " */\ntype KdsPageProps = { token?: string; vanId?: string; vanName?: string }\n\n"
+    "interface AdminTruck {\n  /** demo-kitchen-3: trucks.created_at — Admin › Trucks' Created column (UK time). */\n  created_at?: string | null\n  id: string\n",
+    "interface AdminTruck {\n  id: string\n"
    ],
    [
-    "\nexport default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: vanNameProp, demoWalk }: KdsPageProps = {}) {\n  // ⚠️ `useParams` is OPTIONAL-TYPED NOW. On /kds/<kds_token> it returns `{ kds_token }` and has no\n",
-    "\nexport default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: vanNameProp }: KdsPageProps = {}) {\n  // ⚠️ `useParams` is OPTIONAL-TYPED NOW. On /kds/<kds_token> it returns `{ kds_token }` and has no\n"
+    "interface DiscoveryTruck {\n  /** demo-kitchen-3: discovery_trucks.created_at — Admin › Trucks' Created column (UK time). */\n  created_at?: string | null\n  /** demo-kitchen-3: discovery_trucks.country — the Country column (now read by lib/admin-payload adminDiscovery). */\n  country?: string | null\n  id: string\n",
+    "interface DiscoveryTruck {\n  id: string\n"
    ],
    [
-    "  const isDemo = isDemoIdentifier(token)\n  // demo-kitchen-2: the walkthrough's kitchen — a demo token AND the walkthrough's prop. False for every operator truck.\n  const walk = isDemo && demoWalk ? demoWalk : null\n  const inWalk = walk !== null\n  // The walkthrough's order filter, read through a ref so the fetch callbacks always see the tab's current keys.\n  const walkRef = useRef<DemoWalkKitchen | null>(walk)\n  useEffect(() => { walkRef.current = walk }, [walk])\n  /** demo-kitchen-2: only the orders THIS tab placed (normally one); the list unchanged when not in the walkthrough. */\n  const keepWalkOrders = useCallback((list: Order[]): Order[] => {\n    const w = walkRef.current\n    if (!w) return list\n    const keys = new Set(w.orderKeys())\n    return list.filter(o => keys.has(o.order_key))\n  }, [])\n  // FIX 2 — one-time explainer the FIRST time a demo visitor opens the kitchen screen. A prospect arriving\n",
-    "  const isDemo = isDemoIdentifier(token)\n  // FIX 2 — one-time explainer the FIRST time a demo visitor opens the kitchen screen. A prospect arriving\n"
+    "  mode: 'first-run' | 're-provision'\n  truck: { id: string; slug: string; van_id: string | null }   // demo-kitchen-3: the response no longer carries the dashboard token\n  event: {\n",
+    "  mode: 'first-run' | 're-provision'\n  truck: { id: string; slug: string; dashboard_token: string; van_id: string | null }\n  event: {\n"
    ],
    [
-    "      for (const k of echoedBuzzerKeys(incomingOrders, peekPendingBuzzer)) delete pendingBuzzersRef.current[k]\n      setOrders(prev => applyPendingBuzzers(mergeOrders(prev, keepWalkOrders(incomingOrders)), peekPendingBuzzer))\n      // 🔴 THE LIVE EVENT COLUMN, GUARDED. `data.vanPausedUntil` is `truck_events.paused_until` — the\n",
-    "      for (const k of echoedBuzzerKeys(incomingOrders, peekPendingBuzzer)) delete pendingBuzzersRef.current[k]\n      setOrders(prev => applyPendingBuzzers(mergeOrders(prev, incomingOrders), peekPendingBuzzer))\n      // 🔴 THE LIVE EVENT COLUMN, GUARDED. `data.vanPausedUntil` is `truck_events.paused_until` — the\n"
+    "    | { kind: 'failed'; reason: string; commit?: CommitSummary }\n  urls: { walkthrough: string; order: string; public?: string }   // demo-kitchen-3: no dashboard / kds token links\n  warnings: string[]\n",
+    "    | { kind: 'failed'; reason: string; commit?: CommitSummary }\n  urls: { dashboard: string; order: string; kds: string }\n  warnings: string[]\n"
    ],
    [
-    "    // Fix 3's filter applies here too — same reasoning, same expectation that it can never fire.\n    setOrders(prev => applyPendingBuzzers(mergeOrders(prev, keepWalkOrders((data.orders ?? []).filter((o: Order) => !requestedEventId || o.event_id === requestedEventId))), peekPendingBuzzer))\n    // The SECOND read path, and it had the identical defect. Same field, same guard — the guard is a\n",
-    "    // Fix 3's filter applies here too — same reasoning, same expectation that it can never fire.\n    setOrders(prev => applyPendingBuzzers(mergeOrders(prev, (data.orders ?? []).filter((o: Order) => !requestedEventId || o.event_id === requestedEventId)), peekPendingBuzzer))\n    // The SECOND read path, and it had the identical defect. Same field, same guard — the guard is a\n"
+    "                    monitor still fills the width and nothing looks cramped. */}\n                {/* ⚠️ demo-kitchen-3 (7 December 2026): a Created / Country column after Name (8.5rem). To keep the WHOLE table on a\n                    1024px laptop (content box 992px) it came out of the narrowest columns, not out of Name's flex: Name 11 → 10, Plan\n                    5.5 → 5, the five tickbox columns 4 → 3.5 (a 16px checkbox), Dashboard and Manage 5 → 4.5 (one icon each). The sum\n                    is 61.5rem (984px); `table-fixed` still spreads it over a wider container, so a monitor has no empty band. */}\n                <colgroup>\n",
+    "                    monitor still fills the width and nothing looks cramped. */}\n                <colgroup>\n"
    ],
    [
-    "  // an existing device renders differently. See docs/kds-two-switches-build-report.md.\n  // demo-kitchen-2: the walkthrough's kitchen is the MAKING screen — Start cooking → Ready — whatever this browser stored.\n  const handoverOn = inWalk ? false : (handoverPref ?? !showPaidStep)\n  const readyOn = readyPref ?? !handoverOn\n",
-    "  // an existing device renders differently. See docs/kds-two-switches-build-report.md.\n  const handoverOn = handoverPref ?? !showPaidStep\n  const readyOn = readyPref ?? !handoverOn\n"
+    "                <colgroup>\n                  <col style={{ width: '10rem' }} />{/* Name — fixed base so it never collapses to 0 on mobile (table-fixed); flexes wider on desktop */}\n                  <col style={{ width: '8.5rem' }} />{/* demo-kitchen-3: Created (UK) / Country */}\n                  <col style={{ width: '4rem' }} />{/* Active */}\n",
+    "                <colgroup>\n                  <col style={{ width: '11rem' }} />{/* Name — fixed base so it never collapses to 0 on mobile (table-fixed); flexes wider on desktop */}\n                  <col style={{ width: '4rem' }} />{/* Active */}\n"
    ],
    [
-    "\n  // ── demo-kitchen-2 (7 December 2026): THE WALKTHROUGH'S TWO HOOKS (inert unless `walk`, i.e. a demo token + the prop) ──\n  // 1 · the visitor's orders and statuses — overlay included, so the guide moves the moment a button is pressed;\n  // 2 · a refetch when the walkthrough says another order was placed (the 60-second poll is too slow for a demo).\n  const walkStatusKey = inWalk ? overlayedOrders.map(o => `${o.order_key}:${o.status}`).join('|') : ''\n  useEffect(() => {\n    if (!walk?.onOrders) return\n    walk.onOrders(walkStatusKey ? walkStatusKey.split('|').map(p => { const i = p.lastIndexOf(':'); return { orderKey: p.slice(0, i), status: p.slice(i + 1) } }) : [])\n  }, [walk, walkStatusKey])\n  const walkRefresh = walk?.refreshSignal ?? 0\n  useEffect(() => { if (inWalk && walkRefresh > 0) fetchAllRef.current() }, [inWalk, walkRefresh])\n\n  // (finishTimeOptions + ordersDueAfter moved into components/shared/EventFinishTimeModal as exported\n",
-    "\n  // (finishTimeOptions + ordersDueAfter moved into components/shared/EventFinishTimeModal as exported\n"
+    "                  <col style={{ width: '4rem' }} />{/* Active */}\n                  <col style={{ width: '5rem' }} />{/* Plan */}\n                  <col style={{ width: '3.5rem' }} />{/* VF · Map */}\n                  <col style={{ width: '3.5rem' }} />{/* VF · Ordering */}\n                  <col style={{ width: '3.5rem' }} />{/* HG · Map */}\n                  <col style={{ width: '3.5rem' }} />{/* HG · Ordering */}\n                  <col style={{ width: '3.5rem' }} />{/* Exclude? */}\n                  <col style={{ width: '4.5rem' }} />{/* Dashboard */}\n                  <col style={{ width: '4.5rem' }} />{/* Manage */}\n                  <col style={{ width: '7.5rem' }} />{/* Actions — widened for \"Create account\" (was 5rem, sized for \"Edit\") */}\n",
+    "                  <col style={{ width: '4rem' }} />{/* Active */}\n                  <col style={{ width: '5.5rem' }} />{/* Plan */}\n                  <col style={{ width: '4rem' }} />{/* VF · Map */}\n                  <col style={{ width: '4rem' }} />{/* VF · Ordering */}\n                  <col style={{ width: '4rem' }} />{/* HG · Map */}\n                  <col style={{ width: '4rem' }} />{/* HG · Ordering */}\n                  <col style={{ width: '4rem' }} />{/* Exclude? */}\n                  <col style={{ width: '5rem' }} />{/* Dashboard */}\n                  <col style={{ width: '5rem' }} />{/* Manage */}\n                  <col style={{ width: '7.5rem' }} />{/* Actions — widened for \"Create account\" (was 5rem, sized for \"Edit\") */}\n"
    ],
    [
-    "      {/* App-lock overlay (per-device biometric/passcode) — no-op on web / when off. */}\n      {!inWalk && <AppLockGate />}\n\n",
-    "      {/* App-lock overlay (per-device biometric/passcode) — no-op on web / when off. */}\n      <AppLockGate />\n\n"
+    "                    <th rowSpan={2} className=\"sticky top-0 left-0 z-30 h-9 bg-slate-100 text-left font-bold px-3 align-middle\">Name</th>\n                    {/* demo-kitchen-3: when the row was created (UK time) and its country — demos included, visible without scrolling. */}\n                    <th rowSpan={2} className=\"sticky top-0 z-20 h-9 bg-slate-100 text-left font-bold px-2 align-middle border-l border-slate-200 leading-tight normal-case\">Created (UK)<span className=\"block font-medium text-slate-400\">Country</span></th>\n                    <th rowSpan={2} className=\"sticky top-0 z-20 h-9 bg-slate-100 text-center font-bold px-2 align-middle border-l border-slate-200\">Active</th>\n",
+    "                    <th rowSpan={2} className=\"sticky top-0 left-0 z-30 h-9 bg-slate-100 text-left font-bold px-3 align-middle\">Name</th>\n                    <th rowSpan={2} className=\"sticky top-0 z-20 h-9 bg-slate-100 text-center font-bold px-2 align-middle border-l border-slate-200\">Active</th>\n"
    ],
    [
-    "            ⚠️ POSITION, ICON AND VISIBLE TEXT ARE UNCHANGED — attributes only. */}\n        {/* demo-kitchen-2: not in the walkthrough — it is a link carrying the token, and it leaves the kitchen screen. */}\n        {!inWalk && <AppLink\n          href={`/dashboard/${token}`}\n",
-    "            ⚠️ POSITION, ICON AND VISIBLE TEXT ARE UNCHANGED — attributes only. */}\n        <AppLink\n          href={`/dashboard/${token}`}\n"
+    "                        </td>\n                        {/* demo-kitchen-3: Created (UK time, as Admin › Demos writes it) over Country (name and code). */}\n                        <td className=\"px-2 py-2 border-l border-slate-100 text-xs leading-tight\" data-truck-created-country>\n                          {(() => {\n                            const created = isOp ? r.op.created_at : r.dt.created_at\n                            const code = isOp ? r.op.country : r.dt.country\n                            const name = countryName(code)\n                            return (<>\n                              <span className=\"block text-slate-700 whitespace-nowrap\" data-truck-created>{whenUK(created)}</span>\n                              <span className=\"block text-slate-500 truncate\" data-truck-country title={name && code ? `${name} ${code}` : undefined}>{name ?? '—'}{code && <span className=\"ml-1 font-mono text-[10px] text-slate-400\">{code.toUpperCase()}</span>}</span>\n                            </>)\n                          })()}\n                        </td>\n                        {/* Active — ON-AIR kill-switch (operator only). Confirm before taking a truck OFFLINE\n",
+    "                        </td>\n                        {/* Active — ON-AIR kill-switch (operator only). Confirm before taking a truck OFFLINE\n"
    ],
    [
-    "          <span className=\"hidden sm:inline\">{t('header.dashboard')}</span>\n        </AppLink>}\n        {/* ── 🔴 FIX 2 — THE NAME IS THE ONLY THING ON THIS ROW ALLOWED TO GIVE WAY ────────────────\n",
-    "          <span className=\"hidden sm:inline\">{t('header.dashboard')}</span>\n        </AppLink>\n        {/* ── 🔴 FIX 2 — THE NAME IS THE ONLY THING ON THIS ROW ALLOWED TO GIVE WAY ────────────────\n"
+    "                        <td className=\"text-center px-2 py-2 border-l border-slate-100\">\n                          {/* demo-kitchen-3: a demo row opens the DEMO (/try/<slug>) — no dashboard token in a link admin can copy. */}\n                          {opNav ? (r.op.id.startsWith('demo-') && r.op.slug ? linkBtn(`/try/${r.op.slug}`, '🖥') : linkBtn(`/dashboard/${r.op.dashboard_token}`, '🖥')) : na}\n                        </td>\n",
+    "                        <td className=\"text-center px-2 py-2 border-l border-slate-100\">\n                          {opNav ? linkBtn(`/dashboard/${r.op.dashboard_token}`, '🖥') : na}\n                        </td>\n"
    ],
    [
-    "            SAME markup either way — nothing was duplicated, so they cannot drift. */}\n        {!inWalk && <div className=\"hidden sm:contents\">\n            <button\n",
-    "            SAME markup either way — nothing was duplicated, so they cannot drift. */}\n        <div className=\"hidden sm:contents\">\n            <button\n"
+    "                    {([\n                      // demo-kitchen-3: the demo (/try/<slug>) and its order page — no dashboard / kitchen-screen links carrying the token.\n                      ['Demo', demoResult.urls.walkthrough],\n                      ['Order page', demoResult.urls.order],\n",
+    "                    {([\n                      ['Dashboard', demoResult.urls.dashboard],\n                      ['Order page', demoResult.urls.order],\n"
    ],
    [
-    "            </button>\n        </div>}\n\n",
-    "            </button>\n        </div>\n\n"
-   ],
-   [
-    "            primes the audio, because enabling is the user gesture the browser requires. */}\n        {!inWalk && soundBtn('sm:hidden flex')}\n        {/* SCREEN — WORDS. 🔴 THIS IS THE CONTROL COMING BACK OUT OF A PANEL, AND IT IS A CORRECTION.\n",
-    "            primes the audio, because enabling is the user gesture the browser requires. */}\n        {soundBtn('sm:hidden flex')}\n        {/* SCREEN — WORDS. 🔴 THIS IS THE CONTROL COMING BACK OUT OF A PANEL, AND IT IS A CORRECTION.\n"
-   ],
-   [
-    "            argument and the words-only flag differ. The label is the wide-width label, verbatim. */}\n        {!inWalk && <div className=\"sm:hidden shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'), true)}</div>}\n        {/* SCREEN SETTINGS — everything that is NOT changed mid-service. See the panel below for what is\n",
-    "            argument and the words-only flag differ. The label is the wide-width label, verbatim. */}\n        <div className=\"sm:hidden shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'), true)}</div>\n        {/* SCREEN SETTINGS — everything that is NOT changed mid-service. See the panel below for what is\n"
-   ],
-   [
-    "            in it and why it is a sheet rather than an expanding row. */}\n        {!inWalk && <button\n          type=\"button\"\n",
-    "            in it and why it is a sheet rather than an expanding row. */}\n        <button\n          type=\"button\"\n"
-   ],
-   [
-    "          <span aria-hidden className={`text-slate-400 transition-transform ${phoneOpen ? 'rotate-180' : ''}`}>▾</span>\n        </button>}\n        {/* MANAGE EVENT — the same opener as the event bar's, which is `hidden sm:block` from the\n",
-    "          <span aria-hidden className={`text-slate-400 transition-transform ${phoneOpen ? 'rotate-180' : ''}`}>▾</span>\n        </button>\n        {/* MANAGE EVENT — the same opener as the event bar's, which is `hidden sm:block` from the\n"
-   ],
-   [
-    "            menu, so the opener has to admit exactly the case the old button's gate admitted. */}\n        {activeEvent && (!isDemo || isPaused) && !inWalk && (\n          <button\n",
-    "            menu, so the opener has to admit exactly the case the old button's gate admitted. */}\n        {activeEvent && (!isDemo || isPaused) && (\n          <button\n"
-   ],
-   [
-    "            panels differ, and a button that overstates its contents is how an operator learns to guess. */}\n        {!inWalk && <button\n          onClick={() => setDeviceOpen(true)}\n",
-    "            panels differ, and a button that overstates its contents is how an operator learns to guess. */}\n        <button\n          onClick={() => setDeviceOpen(true)}\n"
-   ],
-   [
-    "          {t('header.soundSettings')}\n        </button>}\n\n",
-    "          {t('header.soundSettings')}\n        </button>\n\n"
-   ],
-   [
-    "            mount on the expanded line is a separate call to the same helper and is not touched either. */}\n        {!inWalk && <div className=\"hidden sm:block shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'))}</div>}\n\n",
-    "            mount on the expanded line is a separate call to the same helper and is not touched either. */}\n        <div className=\"hidden sm:block shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'))}</div>\n\n"
-   ],
-   [
-    "            renders between them. */}\n        {!inWalk && soundBtn('hidden sm:flex')}\n\n",
-    "            renders between them. */}\n        {soundBtn('hidden sm:flex')}\n\n"
-   ],
-   [
-    "            control the same way. That pattern is what removed the need for badges on the row. */}\n        {phoneOpen && !inWalk && (\n          <div className=\"w-full sm:hidden flex flex-col gap-2 pt-1\">\n",
-    "            control the same way. That pattern is what removed the need for badges on the row. */}\n        {phoneOpen && (\n          <div className=\"w-full sm:hidden flex flex-col gap-2 pt-1\">\n"
-   ],
-   [
-    "          directly under the header, where it was directly over it. */}\n      {isDemo && !inWalk && <DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} eventSlug={(truck as { slug?: string | null } | null)?.slug ?? null} />} />}\n\n",
-    "          directly under the header, where it was directly over it. */}\n      {isDemo && <DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} eventSlug={(truck as { slug?: string | null } | null)?.slug ?? null} />} />}\n\n"
-   ],
-   [
-    "            only when the pref is on but the lock isn't held; the operator's first tap dismisses AND acquires it. */}\n        {!inWalk && <KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={() => { void applyKeepScreenOn(true) }} />}\n        {extraWaitMins > 0 && (\n",
-    "            only when the pref is on but the lock isn't held; the operator's first tap dismisses AND acquires it. */}\n        <KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={() => { void applyKeepScreenOn(true) }} />\n        {extraWaitMins > 0 && (\n"
-   ],
-   [
-    "          {/* 🔴 `(!isDemo || isPaused)` — see the phone opener. A paused demo must reach Resume. */}\n          {(!isDemo || isPaused) && !inWalk && (\n            <button onClick={() => { setEventNoteInput(activeEvent.customer_note || ''); setShowEventMenu(true) }}\n",
-    "          {/* 🔴 `(!isDemo || isPaused)` — see the phone opener. A paused demo must reach Resume. */}\n          {(!isDemo || isPaused) && (\n            <button onClick={() => { setEventNoteInput(activeEvent.customer_note || ''); setShowEventMenu(true) }}\n"
-   ],
-   [
-    "          it's short enough not to need the scroller; kept for consistency with the other demo modals. */}\n      {isDemo && showKdsIntro && !inWalk && (\n        <div className=\"fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-4\"\n",
-    "          it's short enough not to need the scroller; kept for consistency with the other demo modals. */}\n      {isDemo && showKdsIntro && (\n        <div className=\"fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-4\"\n"
+    "                      ['Order page', demoResult.urls.order],\n                    ] as const).map(([label, href]) => (\n",
+    "                      ['Order page', demoResult.urls.order],\n                      ['Kitchen screen', demoResult.urls.kds],\n                    ] as const).map(([label, href]) => (\n"
    ]
   ],
   "app/(app)/dashboard/[token]/page.tsx": [
    [
+    "import { AddOrderPanel } from '@/components/dashboard/AddOrderPanel'\nimport type { DemoWalk } from '@/lib/demo-walk'   // demo-kitchen-3: the walkthrough's board (inert unless a demo token)\nimport { resolvePaidStep } from '@/lib/payments/paid-step'\n",
+    "import { AddOrderPanel } from '@/components/dashboard/AddOrderPanel'\nimport { resolvePaidStep } from '@/lib/payments/paid-step'\n"
+   ],
+   [
+    "\n// demo-kitchen-3 (7 December 2026, docs/demo-kitchen-3-report.md): the demo walkthrough (/try/<slug>) mounts THIS page for a demo\n// truck, with the token resolved on the server and handed down as a prop (as /kds/<kds_token> mounts the kitchen screen), and\n// `demoWalk` — only the orders the visitor placed in their tab. 🔴 Both take effect ONLY for a demo token (`demo-`), so an operator's\n// dashboard is unchanged: as a page it receives `params` exactly as before.\nexport default function DashboardPage({params,token:tokenProp,demoWalk}:{params?:Promise<{token:string}>;token?:string;demoWalk?:DemoWalk}) {\n  const routeToken=params?use(params).token:''\n  const token=tokenProp??routeToken\n  // ── DEMO MODE ────────────────────────────────────────────────────────────────────────────────────────\n",
+    "\nexport default function DashboardPage({params}:{params:Promise<{token:string}>}) {\n  const{token}=use(params)\n  // ── DEMO MODE ────────────────────────────────────────────────────────────────────────────────────────\n"
+   ],
+   [
+    "  const isDemo=token.startsWith('demo-')\n  // demo-kitchen-3: the walkthrough's board — a demo token AND the walkthrough's prop. False for every operator truck.\n  const walk=isDemo&&demoWalk?demoWalk:null\n  const inWalk=walk!==null\n  const walkRef=useRef<DemoWalk|null>(walk)\n  useEffect(()=>{walkRef.current=walk},[walk])\n  /** demo-kitchen-3: only the orders THIS tab placed (normally one); the list unchanged when not in the walkthrough. */\n  const keepWalkOrders=useCallback((list:Order[]):Order[]=>{\n    const w=walkRef.current\n    if(!w)return list\n    const keys=new Set(w.orderKeys())\n    return list.filter(o=>keys.has(o.order_key))\n  },[])\n  // ── CUSTOMER-URL BASE ────────────────────────────────────────────────────────────────────────────\n",
+    "  const isDemo=token.startsWith('demo-')\n  // ── CUSTOMER-URL BASE ────────────────────────────────────────────────────────────────────────────\n"
+   ],
+   [
     "  // truck, where the key isn't sent at all.\n  const[demoSession,setDemoSession]=useState<{extraction_source:string|null;expires_at:string|null;discovery_truck_id?:string|null;public_ref?:string|null;first_opened_at?:string|null}|null>(null)\n  // DEMO ONLY — BRANDED = an outreach demo built for a named prospect (demo_sessions.discovery_truck_id,\n",
     "  // truck, where the key isn't sent at all.\n  const[demoSession,setDemoSession]=useState<{extraction_source:string|null;email:string|null;expires_at:string|null;discovery_truck_id?:string|null;public_ref?:string|null;first_opened_at?:string|null}|null>(null)\n  // DEMO ONLY — BRANDED = an outreach demo built for a named prospect (demo_sessions.discovery_truck_id,\n"
+   ],
+   [
+    "      for(const k of echoedBuzzerKeys(incomingOrders,peekPendingBuzzer)) delete pendingWritesRef.current[`buzzer:${k}`]\n      setOrders(prev=>applyPendingBuzzers(mergeOrders(prev,keepWalkOrders(incomingOrders)),peekPendingBuzzer))\n      setSlots(data.slots)\n",
+    "      for(const k of echoedBuzzerKeys(incomingOrders,peekPendingBuzzer)) delete pendingWritesRef.current[`buzzer:${k}`]\n      setOrders(prev=>applyPendingBuzzers(mergeOrders(prev,incomingOrders),peekPendingBuzzer))\n      setSlots(data.slots)\n"
+   ],
+   [
+    "  useEffect(()=>{\n    // demo-kitchen-3: never in the walkthrough — its address is /try/<slug> and stays that.\n    if(typeof window==='undefined'||inWalk)return\n    const url=new URL(window.location.href)\n",
+    "  useEffect(()=>{\n    if(typeof window==='undefined')return\n    const url=new URL(window.location.href)\n"
+   ],
+   [
+    "    window.history.replaceState(null,'',url.toString())\n  },[selectedEventId,activeTab,inWalk])\n  useEffect(()=>{\n",
+    "    window.history.replaceState(null,'',url.toString())\n  },[selectedEventId,activeTab])\n  useEffect(()=>{\n"
+   ],
+   [
+    "    }\n    setPin(pinInput); setTruck(data.truck); setOrders(prev=>applyPendingBuzzers(mergeOrders(prev,keepWalkOrders(data.orders||[])),peekPendingBuzzer)); setSlots(data.slots); setShowCookingStep(data.vanShowCookingStep??false); setEffectiveOrderReady(data.effectiveOrderReady??false)\n    {const loadedId=selectedEventRef.current?.id; if(loadedId)setLoadedEventIds(p=>p.has(loadedId)?p:new Set(p).add(loadedId))} // EVENT-SWITCH GATE: mark loaded\n",
+    "    }\n    setPin(pinInput); setTruck(data.truck); setOrders(prev=>applyPendingBuzzers(mergeOrders(prev,data.orders||[]),peekPendingBuzzer)); setSlots(data.slots); setShowCookingStep(data.vanShowCookingStep??false); setEffectiveOrderReady(data.effectiveOrderReady??false)\n    {const loadedId=selectedEventRef.current?.id; if(loadedId)setLoadedEventIds(p=>p.has(loadedId)?p:new Set(p).add(loadedId))} // EVENT-SWITCH GATE: mark loaded\n"
+   ],
+   [
+    "  // admin previewing a DEAD demo still gets the not-live restart they should get.\n  // demo-kitchen-3: never in the walkthrough — its own open (/api/demo/walkthrough) made the service live and claimed the first open.\n  const demoFirstOpenPending=!!(isDemo&&!inWalk&&!isAdmin&&demoSession&&demoSession.discovery_truck_id&&!demoSession.first_opened_at)\n  // ── 🔴 WHILE A DEMO IS BEING SET UP, NOTHING OF THE OLD BOARD IS SHOWN (14 October 2026) ──────────────\n",
+    "  // admin previewing a DEAD demo still gets the not-live restart they should get.\n  const demoFirstOpenPending=!!(isDemo&&!isAdmin&&demoSession&&demoSession.discovery_truck_id&&!demoSession.first_opened_at)\n  // ── 🔴 WHILE A DEMO IS BEING SET UP, NOTHING OF THE OLD BOARD IS SHOWN (14 October 2026) ──────────────\n"
+   ],
+   [
+    "  useEffect(()=>{\n    // demo-kitchen-3: no automatic restart in the walkthrough — it would wipe the visitor's order (the walkthrough restarted already).\n    if(!isDemo||inWalk)return\n    if(restartingRef.current)return\n",
+    "  useEffect(()=>{\n    if(!isDemo)return\n    if(restartingRef.current)return\n"
+   ],
+   [
+    "    void startNewServiceRef.current?.()\n  },[isDemo,inWalk,demoFirstOpenPending,firstOpenChecked,isAdmin,demoServiceEnded,token])\n\n",
+    "    void startNewServiceRef.current?.()\n  },[isDemo,demoFirstOpenPending,firstOpenChecked,isAdmin,demoServiceEnded,token])\n\n"
+   ],
+   [
+    "  const amountFor=(o:Order|null|undefined)=>(major:number)=>formatMajorOrBare(major,orderMoney(o,truck?.money),'dashboard order')\n  // ── demo-kitchen-3: THE WALKTHROUGH'S TWO HOOKS (inert unless `walk`, i.e. a demo token + the prop) ───────────────────────────\n  // 1 · the visitor's orders and statuses, so the walkthrough's guide moves on and its step 3 shows the moment a button lands;\n  // 2 · a refetch when the walkthrough says another order was placed (the board's own poll is slower than a demo wants).\n  const walkStatusKey=inWalk?orders.map(o=>`${o.order_key}:${o.status}`).join('|'):''\n  useEffect(()=>{\n    if(!walk?.onOrders)return\n    walk.onOrders(walkStatusKey?walkStatusKey.split('|').map(p=>{const i=p.lastIndexOf(':');return{orderKey:p.slice(0,i),status:p.slice(i+1)}}):[])\n  },[walk,walkStatusKey])\n  const walkRefresh=walk?.refreshSignal??0\n  useEffect(()=>{if(inWalk&&walkRefresh>0)void fetchAllRef.current()},[inWalk,walkRefresh])\n  if(loading)return<div className=\"min-h-screen bg-slate-50 flex items-center justify-center\"><p className=\"text-slate-400 animate-pulse font-medium\">{tDash('gate.loading')}</p></div>\n",
+    "  const amountFor=(o:Order|null|undefined)=>(major:number)=>formatMajorOrBare(major,orderMoney(o,truck?.money),'dashboard order')\n  if(loading)return<div className=\"min-h-screen bg-slate-50 flex items-center justify-center\"><p className=\"text-slate-400 animate-pulse font-medium\">{tDash('gate.loading')}</p></div>\n"
+   ],
+   [
+    "          / when off. Rendered first so it's on top. */}\n      {!inWalk&&<AppLockGate />}\n      {/* Package 3: first-launch per-device setup (default screen + van). App-only overlay — renders null\n",
+    "          / when off. Rendered first so it's on top. */}\n      <AppLockGate />\n      {/* Package 3: first-launch per-device setup (default screen + van). App-only overlay — renders null\n"
+   ],
+   [
+    "        {pendingOrders.length>0&&<span className=\"bg-orange-500 text-white text-xs font-black px-2 py-0.5 rounded-full animate-pulse\">{pendingOrders.length}</span>}\n        {/* demo-kitchen-3: in the walkthrough, a small \"Demo\" marker in the header in place of the demo banner. */}\n        {inWalk&&<span className=\"bg-orange-100 text-orange-700 text-[11px] font-black uppercase tracking-wide px-2 py-0.5 rounded-full\" data-demo-marker>{walk?.marker??'Demo'}</span>}\n        {/* Sound toggle — per-device new-order ding. Enabling is a user gesture → prime the audio so\n",
+    "        {pendingOrders.length>0&&<span className=\"bg-orange-500 text-white text-xs font-black px-2 py-0.5 rounded-full animate-pulse\">{pendingOrders.length}</span>}\n        {/* Sound toggle — per-device new-order ding. Enabling is a user gesture → prime the audio so\n"
+   ],
+   [
+    "            unreachable to a screen reader — the label moved, it was not deleted. */}\n        {!inWalk&&<button\n          type=\"button\"\n",
+    "            unreachable to a screen reader — the label moved, it was not deleted. */}\n        <button\n          type=\"button\"\n"
+   ],
+   [
+    "          <span aria-hidden>{soundEnabled ? '🔔' : '🔕'}</span>\n        </button>}\n        {/* Screen toggle — desktop only (mobile → UserMenu). BINARY: green \"Screen on\" ONLY when the lock is\n",
+    "          <span aria-hidden>{soundEnabled ? '🔔' : '🔕'}</span>\n        </button>\n        {/* Screen toggle — desktop only (mobile → UserMenu). BINARY: green \"Screen on\" ONLY when the lock is\n"
+   ],
+   [
+    "            actually HELD; grey \"Screen off\" otherwise. Failure is a toast on the tap, never a hedged label. */}\n        {!inWalk&&<button onClick={toggleKeepScreenOn} title={tDash('header.screenTitle',{state:screenHeld?'on':'off'})} className=\"hidden sm:flex items-center gap-2\">\n          <span className=\"text-xs font-medium text-slate-500 select-none\">{tDash('header.screen',{state:screenHeld?'on':'off'})}</span>\n",
+    "            actually HELD; grey \"Screen off\" otherwise. Failure is a toast on the tap, never a hedged label. */}\n        <button onClick={toggleKeepScreenOn} title={tDash('header.screenTitle',{state:screenHeld?'on':'off'})} className=\"hidden sm:flex items-center gap-2\">\n          <span className=\"text-xs font-medium text-slate-500 select-none\">{tDash('header.screen',{state:screenHeld?'on':'off'})}</span>\n"
+   ],
+   [
+    "          </div>\n        </button>}\n        {/* DEMO gating of the menu. Manage/Admin are whole consoles with no demo treatment, and Sign out is\n",
+    "          </div>\n        </button>\n        {/* DEMO gating of the menu. Manage/Admin are whole consoles with no demo treatment, and Sign out is\n"
+   ],
+   [
+    "            no business seeing at all. Mobile still needs it, so it's hidden by breakpoint, not removed. */}\n        {/* demo-kitchen-3: no user menu in the walkthrough — it carries the kitchen-screen link (with the token) and device settings. */}\n        {!inWalk&&<span className={isDemo ? 'sm:hidden' : undefined}>\n        <UserMenu\n",
+    "            no business seeing at all. Mobile still needs it, so it's hidden by breakpoint, not removed. */}\n        <span className={isDemo ? 'sm:hidden' : undefined}>\n        <UserMenu\n"
+   ],
+   [
+    "        />\n        </span>}\n      </AppHeader>\n",
+    "        />\n        </span>\n      </AppHeader>\n"
+   ],
+   [
+    "                relabelled to match what's actually in it. \"Settings\" on a single-card tab reads as broken. */}\n            {([['orders',(()=>{const c=activeEvent?pendingOrders.length:0;return tDash('tabs.orders',{n:c,count:String(c)})})()],['add',tDash('tabs.add')],['stock',tDash('tabs.stock')],['settings',tDash('tabs.settings')]] as [typeof activeTab,string][]).filter(([tab])=>!(inWalk&&tab==='settings')).map(([tab,label])=>(\n              <button key={tab} onClick={()=>setActiveTab(tab)} className={`px-4 py-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap ${activeTab===tab?'border-orange-500 text-white':'border-transparent text-slate-400 hover:text-white'}`}>{label}</button>\n",
+    "                relabelled to match what's actually in it. \"Settings\" on a single-card tab reads as broken. */}\n            {([['orders',(()=>{const c=activeEvent?pendingOrders.length:0;return tDash('tabs.orders',{n:c,count:String(c)})})()],['add',tDash('tabs.add')],['stock',tDash('tabs.stock')],['settings',tDash('tabs.settings')]] as [typeof activeTab,string][]).map(([tab,label])=>(\n              <button key={tab} onClick={()=>setActiveTab(tab)} className={`px-4 py-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap ${activeTab===tab?'border-orange-500 text-white':'border-transparent text-slate-400 hover:text-white'}`}>{label}</button>\n"
+   ],
+   [
+    "              </button>\n              {!inWalk&&<button onClick={handleOpenKDS} className=\"flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 hover:text-white transition-colors whitespace-nowrap\">\n                {tDash('header.kitchenScreen')}\n",
+    "              </button>\n              <button onClick={handleOpenKDS} className=\"flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 hover:text-white transition-colors whitespace-nowrap\">\n                {tDash('header.kitchenScreen')}\n"
+   ],
+   [
+    "                <svg className=\"w-3.5 h-3.5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14\"/></svg>\n              </button>}\n            </div>\n",
+    "                <svg className=\"w-3.5 h-3.5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14\"/></svg>\n              </button>\n            </div>\n"
+   ],
+   [
+    "                    handler enforcement lives in openEvent/openEventPicker, not here. */}\n                {/* demo-kitchen-3: no event controls at all in the walkthrough (finish / cancel would end the demo). */}\n                {inWalk?null:isDemo?(\n                  // Padlock only — no chip. The explainer on click carries the \"why\"; a chip here too would\n",
+    "                    handler enforcement lives in openEvent/openEventPicker, not here. */}\n                {isDemo?(\n                  // Padlock only — no chip. The explainer on click carries the \"why\"; a chip here too would\n"
+   ],
+   [
+    "          with the stack; its copy, condition and action are untouched. */}\n      {isDemo&&!inWalk&&<DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoSession?.extraction_source??null} phone={truck?.phone??null} eventSlug={(truck as {slug?:string|null}|null)?.slug??null}/>}/>}\n      {/* Keep-screen-on prompt — full-width bar in the app-shell (visible on the service screen, not\n",
+    "          with the stack; its copy, condition and action are untouched. */}\n      {isDemo&&<DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoSession?.extraction_source??null} phone={truck?.phone??null} eventSlug={(truck as {slug?:string|null}|null)?.slug??null}/>}/>}\n      {/* Keep-screen-on prompt — full-width bar in the app-shell (visible on the service screen, not\n"
+   ],
+   [
+    "          dismisses AND acquires it. Moved below the chrome with the stack; conditions untouched. */}\n      {!inWalk&&<KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={()=>{void applyKeepScreenOn(true)}} />}\n\n",
+    "          dismisses AND acquires it. Moved below the chrome with the stack; conditions untouched. */}\n      <KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={()=>{void applyKeepScreenOn(true)}} />\n\n"
+   ],
+   [
+    "                <div className=\"flex items-center gap-2 flex-shrink-0\">\n                  {!inWalk&&<AppLink href={`/manage/${token}`} className=\"text-xs font-medium text-orange-700 underline\">{tDash('orders.editCategories')}</AppLink>}\n                  <button onClick={()=>setShowPrepTimeBanner(false)} className=\"text-orange-400 hover:text-orange-600 text-lg leading-none\">×</button>\n",
+    "                <div className=\"flex items-center gap-2 flex-shrink-0\">\n                  <AppLink href={`/manage/${token}`} className=\"text-xs font-medium text-orange-700 underline\">{tDash('orders.editCategories')}</AppLink>\n                  <button onClick={()=>setShowPrepTimeBanner(false)} className=\"text-orange-400 hover:text-orange-600 text-lg leading-none\">×</button>\n"
+   ],
+   [
+    "                <p className=\"text-xs font-black text-slate-500 uppercase tracking-widest mb-2\">{tDash('orders.newSection')}</p>\n                <div className=\"grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3\">{pendingOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={inWalk||effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>\n              </div>\n",
+    "                <p className=\"text-xs font-black text-slate-500 uppercase tracking-widest mb-2\">{tDash('orders.newSection')}</p>\n                <div className=\"grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3\">{pendingOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>\n              </div>\n"
+   ],
+   [
+    "                <p className=\"text-xs font-black text-slate-500 uppercase tracking-widest mb-2\">{tDash('orders.confirmedSection')}</p>\n                <div className=\"grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3\">{confirmedOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={inWalk||effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>\n              </div>\n",
+    "                <p className=\"text-xs font-black text-slate-500 uppercase tracking-widest mb-2\">{tDash('orders.confirmedSection')}</p>\n                <div className=\"grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3\">{confirmedOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>\n              </div>\n"
+   ],
+   [
+    "            onOrderPlaced={(optimistic?:Order)=>{if(optimistic){setDeviceQueuedOrders(p=>[optimistic,...p])}else{fetchAll(undefined,false,true)}setActiveTab('orders')}}\n            onOrderKey={walk?.addOrderKey}\n            onOpenEvent={openEvent}\n",
+    "            onOrderPlaced={(optimistic?:Order)=>{if(optimistic){setDeviceQueuedOrders(p=>[optimistic,...p])}else{fetchAll(undefined,false,true)}setActiveTab('orders')}}\n            onOpenEvent={openEvent}\n"
+   ]
+  ],
+  "app/(app)/trucks/[slug]/order/page.tsx": [
+   [
+    "      {isDemo && (\n        // demo-kitchen-3: the step label — the shorter \"Step 1 of 3 · Order like a customer\" below 1024px (phones and the walkthrough's\n        // phone frame), the original from 1024px.\n        <div data-demo-step className=\"bg-slate-900 text-white text-center text-xs sm:text-sm font-bold px-4 py-2\"><span className=\"lg:hidden\">{tWalk('step1Short')}</span><span className=\"hidden lg:inline\">{tWalk('step1')}</span></div>\n      )}\n",
+    "      {isDemo && (\n        <div data-demo-step className=\"bg-slate-900 text-white text-center text-xs sm:text-sm font-bold px-4 py-2\">{tWalk('step1')}</div>\n      )}\n"
+   ],
+   [
+    "        (this page isn't a flex shell), so it stays visible while scrolling a long menu. */}\n    {/* demo-kitchen-3 (7 December 2026): from 1024px the full banner, as before; below it — phones, and the walkthrough's phone\n        frame — ONE slim line (~28px): \"Demo · nothing is charged\", truncated if it must be, and \"Start free →\", never truncated, which\n        opens sign-up as the banner's button does. Chosen by CSS alone (lg:), so it is right on the first paint. The wrapper carries the\n        sticky position and the height the page measures (bannerRef), so the sticky menu bar below follows whichever one shows. */}\n    {isDemo && (\n      <div ref={bannerRef} className=\"sticky top-[60px] z-40 shadow-sm\" data-demo-strip>\n        <div className=\"hidden lg:block\"><DemoModeBanner message={tDemo('walkBanner')} action={<DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} />} /></div>\n        <div className=\"lg:hidden flex items-center gap-2 h-7 px-3 bg-orange-50 border-b border-orange-200\" data-demo-slim>\n          <p className=\"min-w-0 flex-1 truncate text-xs font-bold text-orange-700\" data-demo-slim-text>{tDemo('slimBanner')}</p>\n          <DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} setupLabel={tDemo('slimStart')}\n            className=\"shrink-0 whitespace-nowrap bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-black leading-none px-2.5 py-1 rounded-full\" />\n        </div>\n      </div>\n    )}\n    </>\n",
+    "        (this page isn't a flex shell), so it stays visible while scrolling a long menu. */}\n    {isDemo && <DemoModeBanner innerRef={bannerRef} className=\"sticky top-[60px] z-40 shadow-sm\" message={tDemo('walkBanner')} action={<DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} />} />}\n    </>\n"
    ]
   ],
   "app/(app)/try/[slug]/page.tsx": [
@@ -128,7 +198,7 @@
     "'use client'\n// app/try/[slug]/page.tsx — demo-2 (30 October 2026, docs/demo-2-report.md): THE DEMO WALKTHROUGH.\n"
    ],
    [
-    "// Where a finished demo build lands, where the emailed link points and where an outreach link (/demo/<ref>) redirects.\n// 🔴 KEYED ON THE SLUG: the address never carries the dashboard token, and neither does any link or email.\n// ⛔ demo-kitchen-2 (7 December 2026, docs/demo-kitchen-2-report.md): the kitchen step is now the REAL kitchen screen, which\n// runs on the demo truck's dashboard token. On the phone's kitchen view (?view=kitchen) this server component resolves it\n// from the slug (lib/demo-kitchen-token — demo trucks only) and hands it down as a prop, as /kds/<kds_token> does; every\n// other view gets none (the laptop's kitchen is its own framed page, /try/<slug>/kitchen). Accepted by Dominic for demo\n// trucks only: the token then appears in the kitchen screen's API request URLs — never in this page's address.\n// The whole experience lives in components/demo/DemoWalkthrough.tsx.\n",
+    "// Where a finished demo build lands, where the emailed link points and where an outreach link (/demo/<ref>) redirects.\n// 🔴 KEYED ON THE SLUG: the address never carries the dashboard token, and neither does any link or email.\n// ⛔ demo-kitchen-2 / demo-kitchen-3 (7 December 2026): step 2 is the REAL operator dashboard (demo-kitchen-3; demo-kitchen-2 mounted\n// the kitchen screen), which runs on the demo truck's dashboard token. On the phone's board view (?view=kitchen — the name kept so\n// every link the order page already builds still works) this server component resolves it from the slug (lib/demo-kitchen-token —\n// demo trucks only) and hands it down as a prop, as /kds/<kds_token> does; every other view gets none (the laptop's board is its\n// own framed page, /try/<slug>/dashboard). Accepted by Dominic for demo trucks only: the token then appears in the dashboard's API\n// request URLs — never in this page's address.\n// The whole experience lives in components/demo/DemoWalkthrough.tsx.\n",
     "// Where a finished demo build lands, where the emailed link points and where an outreach link (/demo/<ref>) redirects.\n// 🔴 KEYED ON THE SLUG, NEVER THE DASHBOARD TOKEN: the slug is already public in the customer order page's address; the\n// token is the demo's full credential and never appears in this URL, in this page's state or in any analytics event.\n// The whole experience lives in components/demo/DemoWalkthrough.tsx.\n"
    ],
    [
@@ -144,6 +214,16 @@
     "\nexport default function TryDemoPage({ params }: { params: Promise<{ slug: string }> }) {\n  const { slug } = use(params)\n  return <DemoWalkthrough slug={decodeURIComponent(slug)} />\n}\n"
    ]
   ],
+  "app/(public)/(site)/landing/landing.css": [
+   [
+    ".hg-landing .vf { color: #C3CAD8; } .hg-landing .vf b { color: #fff; font-weight: 600; }\n/* ── 🔴 footer-mobile-1 (7 December 2026, Dominic's phone design) — THE PHONE FOOTER, UP TO 720px ────────────────────────────────────────\n   Layout only: the colours, the words, the markup and the logo are unchanged; from 721px nothing here applies (the desktop and tablet\n   footers below are untouched). Top to bottom: the wordmark at the start (the left; the right in Arabic, Hebrew and Urdu); the App Store\n   and Google Play badges on one row, Apple's first; the three headed columns side by side — Product, Company, Legal; the divider; the\n   copyright and the Village Foodie line as one centred line; the country pill (globe + code) centred under it.\n   THE GRID IS ON .foot-wrap, as on the desktop: .foot-grid, .foot-right and .foot-links are `display: contents`, so the brand, the badges,\n   the three .foot-group columns, .foot-base and the country menu are its items, placed by grid area. The country menu stays in the DOM as\n   the links' last item and is only PLACED under the bottom line (grid-area: cc) — the markup and React's generated ids are unchanged.\n   RTL: grid areas, `start` and flex all follow `dir`, so the footer mirrors with no rule of its own.\n   ⚠️ DOWN TO 320px: the columns are minmax(0, 1fr) and every heading and link may wrap (break-word, hyphens), so a long word wraps inside\n   its column and never overflows. The badges keep Apple's 40px minimum height and sit side by side wherever the pair fits; .foot-apps\n   keeps flex-wrap, so in the few languages whose pair is wider than the screen (Turkish, Hungarian, Finnish, Estonian below ~345px) the\n   second badge goes under the first rather than off the screen — docs/footer-mobile-1-report.md.\n   ⚠️ APPLE'S CLEAR SPACE (a quarter of the 40px badge = 10px): .75rem (12px) between the two badges; 1.5rem above them, 2.25rem below. */\n@media(max-width:720px){\n",
+    ".hg-landing .vf { color: #C3CAD8; } .hg-landing .vf b { color: #fff; font-weight: 600; }\n/* MOBILE: centre the whole footer — wordmark, tagline, links row and base row. Desktop stays as-is. */\n@media(max-width:720px){\n"
+   ],
+   [
+    "@media(max-width:720px){\n  .hg-landing footer { padding: 2.5rem 0 2rem; }\n  .hg-landing .foot-wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1rem;\n    grid-template-areas: \"brand brand brand\" \"apps apps apps\" \"c1 c2 c3\" \"base base base\" \"cc cc cc\"; }\n  .hg-landing .foot-grid, .hg-landing .foot-right, .hg-landing .foot-links { display: contents; }\n  .hg-landing .foot-brand { grid-area: brand; }\n  .hg-landing .foot-apps { grid-area: apps; margin-top: 1.5rem; gap: .75rem; }\n  .hg-landing .foot-group:nth-child(1) { grid-area: c1; }\n  .hg-landing .foot-group:nth-child(2) { grid-area: c2; }\n  .hg-landing .foot-group:nth-child(3) { grid-area: c3; }\n  .hg-landing .foot-group { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; margin-top: 2.25rem; }\n  /* the headings: the desktop's (bold, white) */\n  .hg-landing .foot-h { font-family: var(--body); font-size: .9rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: #fff; margin-bottom: .35rem; max-width: 100%; overflow-wrap: break-word; hyphens: auto; line-break: strict; }\n  /* each link a tap target ~29px tall, ~32px apart (WCAG 2.5.8's 24px). `line-break: strict` (headings too): Japanese never starts a line\n     with ー or a small kana (it broke プライバシ|ー at 320px); it changes nothing in a language without them. */\n  .hg-landing .foot-group > a { display: block; padding-block: .3rem; line-height: 1.35; max-width: 100%; overflow-wrap: break-word; hyphens: auto; line-break: strict; }\n  /* the bottom line: copyright · credit, one centred line (it wraps after the dot on a narrow screen). The dot is the divider's grey and is\n     not read aloud (the `/ \"\"` alt text; the line before is the fallback for a browser without it). */\n  .hg-landing .foot-base { grid-area: base; display: block; margin-top: 2.25rem; padding-top: 1.5rem; text-align: center; line-height: 1.5; text-wrap: balance; }\n  .hg-landing .foot-base .vf::before { content: \"\\00a0·\\0020\"; content: \"\\00a0·\\0020\" / \"\"; color: #7C8698; }\n  /* the country pill, centred under the bottom line: the desktop's pill (globe + code, the flags' outline), 2rem tall, its tap area 44px */\n  .hg-landing .foot-links > .cc { grid-area: cc; justify-self: center; margin-top: 1.25rem; }\n  .hg-landing footer .cc-btn { position: relative; height: 2rem; min-height: 0; padding: 0 .8rem; gap: .4rem; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; }\n  .hg-landing footer .cc-btn::after { content: \"\"; position: absolute; inset: -6px 0; }\n  .hg-landing footer .cc-globe { display: block; flex-shrink: 0; }\n  .hg-landing footer .cc-btn .cc-flag, .hg-landing footer .cc-btn .cc-chev { display: none; }\n}\n",
+    "@media(max-width:720px){\n  .hg-landing .foot-grid { flex-direction: column; align-items: center; text-align: center; }\n  /* Wordmark: SAME mechanism as .foot-tag directly above — margin-inline:auto — so the footer has one\n     centring approach, not two, and the logo lines up with the tagline beneath it.\n     🔴 THIS RULE EXISTS BECAUSE TAILWIND'S `mx-auto` CANNOT WIN HERE. `.hg-landing *` (line 67) sets\n     `margin: 0` at specificity (0,1,0) — identical to `.mx-auto` — and landing.css loads after Tailwind,\n     so the reset wins on source order and the utility is silently inert. Same trap documented in\n     components/landing/DemoUpload.tsx. `.hg-landing .foot-logo` is (0,2,0) and beats it, exactly as\n     `.foot-tag` does. Do not \"simplify\" this back to a utility class.\n     ⚠️ MOBILE ONLY — deliberately inside this max-width:720px block, the same breakpoint that collapses\n     .foot-grid to one column. Above 720px there is NO rule, so the wordmark keeps margin:0 from the reset\n     and stays left-aligned in its space-between column, exactly as it ships today. */\n  .hg-landing .foot-logo { margin-inline: auto; }\n  /* about-page follow-up (22 October 2026, Dominic): six links wrapped 5 + 1, leaving Contact alone on its row. Three\n     content-sized columns make it an even 3 + 3, each link centred in its column; a footer with three links (/contact's)\n     is still one centred row, exactly as before. */\n  .hg-landing .foot-links { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; justify-items: center; }\n  /* The right column centres its own children here, so the stack reads brand -> links -> badge down\n     the middle of the phone. Same one-line mechanism as .foot-links directly above. */\n  .hg-landing .foot-right { align-items: center; }\n  .hg-landing .foot-apps { justify-content: center; }\n  .hg-landing .foot-base { flex-direction: column; align-items: center; text-align: center; }\n  /* ── site-chrome-1 (5 November 2026, Dominic): THE PHONE FOOTER, TIGHTER — FOUR TO A ROW. CSS ONLY: the markup and its item\n     order are unchanged (React's generated ids depend on that order). Desktop (>720px) has none of these rules.\n     • Four equal columns, centred, an 8px column gap and no row gap; every item a 44px-tall tap target, its label centred\n       and allowed to wrap onto two lines inside its column (never overflowing, never cut short with an ellipsis).\n     • The reading order is \"Features · Pricing · FAQ · About / Privacy · Terms · Contact · GB ⌄\": About is moved up by\n       `order`, counted FROM THE END of the row — the last five items are always Privacy, Terms, About, Contact and the\n       country menu (LandingFooter.tsx), and FAQ may be absent at the front, so the items simply flow with no gap.\n       ⚠️ `order` moves the painting only: a screen reader and the Tab key still meet Privacy and Terms before About.\n     • Tighter spacing: the footer's padding, the gaps and the base row's margin. Apple's clear space round the badge\n       (a quarter of its 40px height = 10px) still holds on every side: 1rem above it (.foot-right's gap), 1.25rem between\n       two badges (.foot-apps), and the base row's 1.4rem margin below. */\n  .hg-landing footer { padding: 2rem 0 1.6rem; }\n  .hg-landing .foot-grid { gap: .9rem; }\n  .hg-landing .foot-right { gap: 1rem; align-self: stretch; }\n  .hg-landing .foot-links { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 8px; justify-items: stretch; text-align: center; }\n  /* 🔴 footer-1 (30 November 2026): the desktop's column wrappers DISSOLVE here (`display: contents`), so every link is again a cell of\n     this four-column grid, exactly as before; the column headings are visually hidden (a screen reader still reads them). The DOM order is\n     now Features · Pricing · [FAQ] · [Compare] · About · Contact · Privacy · Terms · country, and `order` paints it as before:\n     \"Features · Pricing · FAQ · About / Privacy · Terms · Contact · GB ⌄\" (Privacy and Terms 1, Contact 2, the country menu 3).\n     Picked by position (the Legal column's links; the Company column's last), so the links' own markup is unchanged.\n     ⚠️ `order` moves the painting only: Tab meets About and Contact before Privacy and Terms. */\n  .hg-landing .foot-group { display: contents; }\n  .hg-landing .foot-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n  .hg-landing .foot-group > a, .hg-landing .foot-links > .cc { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }\n  .hg-landing .foot-group:nth-child(3) > a { order: 1; }\n  .hg-landing .foot-group:nth-child(2) > a:last-child { order: 2; }\n  .hg-landing .foot-links > .cc { order: 3; }\n  /* compare-ux-1 (8 November 2026): where the comparison page is live, \"Compare\" sits after FAQ: eight items (Compare without FAQ) are\n     still four and four; NINE (FAQ and Compare) put the country menu on a third row of its own, spanning it and centred.\n     footer-1: counted by what is there — FAQ and Compare both present = a fourth link in the Product column — no longer by\n     `:nth-child(9)`, as the links are not siblings of the menu any more. */\n  .hg-landing .foot-links:has(> .foot-group:first-child > a:nth-of-type(4)) > .cc { grid-column: 1 / -1; }\n  .hg-landing .foot-base { margin-top: 1.4rem; padding-top: .9rem; }\n}\n"
+   ]
+  ],
   "app/api/admin/demos/route.ts": [
    [
     "  itemsFound: number; extraction: string | null\n  followupSentAt: string | null   // demo-kitchen-2: demo_sessions.followup_sent_at\n  files: { path: string; name: string; size: number | null }[]\n",
@@ -152,6 +232,24 @@
    [
     "      extraction: (s.extraction_source as string | null) ?? null,\n      followupSentAt: (s.followup_sent_at as string | null | undefined) ?? null,\n      files: files[i].map(f => ({ path: f.path, name: f.name, size: f.size })),\n",
     "      extraction: (s.extraction_source as string | null) ?? null,\n      files: files[i].map(f => ({ path: f.path, name: f.name, size: f.size })),\n"
+   ]
+  ],
+  "app/api/admin/provision-demo/route.ts": [
+   [
+    "        slug: result.slug,\n        van_id: result.vanId,\n",
+    "        slug: result.slug,\n        dashboard_token: result.dashboardToken,\n        van_id: result.vanId,\n"
+   ],
+   [
+    "      menu: result.menu,\n      // 🔴 demo-kitchen-3 (7 December 2026): NO DASHBOARD TOKEN IN ANYTHING ADMIN CAN COPY. The demo's own link is the walkthrough,\n      // /try/<slug> (what the prospect sees); the dashboard and kitchen-screen links that carried the token are gone, and so is\n      // `truck.dashboard_token` above. Manage stays reachable from Admin › Trucks (a signed-in admin's tool, not a link to send).\n      urls: {\n",
+    "      menu: result.menu,\n      urls: {\n"
+   ],
+   [
+    "      urls: {\n        walkthrough: `/try/${result.slug}`,\n        order: `/trucks/${result.slug}/order`,\n",
+    "      urls: {\n        dashboard: `/dashboard/${result.dashboardToken}`,\n        order: `/trucks/${result.slug}/order`,\n"
+   ],
+   [
+    "        order: `/trucks/${result.slug}/order`,\n        ...(result.publicRef ? { public: `/demo/${result.publicRef}` } : {}),\n",
+    "        order: `/trucks/${result.slug}/order`,\n        kds: `/dashboard/${result.dashboardToken}/kds`,\n        ...(result.publicRef ? { public: `/demo/${result.publicRef}` } : {}),\n"
    ]
   ],
   "app/api/cron/demo-cleanup/route.ts": [
@@ -428,10 +526,28 @@
     "  if (!truck) return refuse(DEFAULT_LOCALE, 'invalid_token', 401)\n  const locale = await localeForTruck(truck)\n"
    ]
   ],
+  "components/admin/CreateDemoModal.tsx": [
+   [
+    "        publicRef: data.publicRef ?? null,\n        dashboard: data.urls?.walkthrough ?? '',   // demo-kitchen-3: the walkthrough (/try/<slug>), never /dashboard/<token>\n        order: data.urls?.order ?? '',\n",
+    "        publicRef: data.publicRef ?? null,\n        dashboard: data.urls?.dashboard ?? '',\n        order: data.urls?.order ?? '',\n"
+   ],
+   [
+    "              ) : (\n                <p className=\"text-sm text-amber-700\">No readable link was minted — use the demo link below.</p>\n              )}\n",
+    "              ) : (\n                <p className=\"text-sm text-amber-700\">No readable link was minted — use the dashboard link below.</p>\n              )}\n"
+   ],
+   [
+    "                <div>\n                  {/* demo-kitchen-3 (7 December 2026): the demo itself, /try/<slug> — no dashboard token anywhere admin can copy. */}\n                  <label className=\"block text-xs font-bold text-slate-600 mb-1\">The demo (what they will see)</label>\n                  <div className=\"flex gap-2\">\n",
+    "                <div>\n                  <label className=\"block text-xs font-bold text-slate-600 mb-1\">Dashboard (open to set auto-accept, capacity…)</label>\n                  <div className=\"flex gap-2\">\n"
+   ]
+  ],
   "components/admin/DemosTab.tsx": [
    [
     "// Same layout rules as the other admin tabs: one width on a laptop and a monitor, tight, and a card list on a phone.\n// demo-kitchen-2 (7 December 2026): CREATED and COUNTRY come first, so both are visible without scrolling — the date AND time\n// on UK time (Europe/London, whatever the viewer's own clock), the country by NAME with its code beside it; and the\n// founder's follow-up email (sent time) with its funnel tile.\nimport { useCallback, useEffect, useState } from 'react'\n",
     "// Same layout rules as the other admin tabs: one width on a laptop and a monitor, tight, and a card list on a phone.\nimport { useCallback, useEffect, useState } from 'react'\n"
+   ],
+   [
+    "import { useCallback, useEffect, useState } from 'react'\n// demo-kitchen-3 (7 December 2026): the native app's sign-in, as every other admin tab sends it (lib/native/session).\nimport { nativeAuthHeader } from '@/lib/native/session'\nimport { whenUK, whenUKShort, countryName } from '@/lib/admin-format'   // demo-kitchen-3: shared with Admin › Trucks\n\n",
+    "import { useCallback, useEffect, useState } from 'react'\n\n"
    ],
    [
     "  ordered: boolean; finishedWalkthrough: boolean; startedSignup: boolean; signedUp: boolean\n  followupSentAt?: string | null   // demo-kitchen-2: the founder's follow-up email (null until sent; landing demos with an email only)\n}\n",
@@ -442,12 +558,24 @@
     "  ['menu_viewed', 'Menu viewed'], ['order_placed', 'Ordered'], ['cooking_started', 'Started cooking'], ['ready_pressed', 'Pressed Ready'],\n  ['signup_started', 'Started signup'], ['signup_done', 'Signed up'],\n]\n"
    ],
    [
-    "const ymd = (d: Date) => d.toISOString().slice(0, 10)\n// demo-kitchen-2: UK time, always — \"6 Dec 2026, 19:15\" — so a row reads the same on any admin's machine.\nconst when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—')\n// demo-kitchen-2: the follow-up's and the expiry's time without the year (both within 30 days of Created, which shows it): \"7 Dec, 09:00\", UK time.\nconst whenShort = (iso: string) => new Date(iso).toLocaleString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })\n// demo-kitchen-2: the country's English name from its ISO code (\"BE\" → \"Belgium\"); the code itself if the browser has no name.\nconst regionNames = (() => { try { return new Intl.DisplayNames(['en-GB'], { type: 'region' }) } catch { return null } })()\nconst countryName = (code: string | null) => { if (!code) return null; try { return regionNames?.of(code.toUpperCase()) ?? code } catch { return code } }\nconst yes = (v: boolean) => (v ? <span className=\"text-green-700 font-bold\">Yes</span> : <span className=\"text-slate-400\">No</span>)\n",
+    "const ymd = (d: Date) => d.toISOString().slice(0, 10)\n// demo-kitchen-2: UK time, always, and the country by name — demo-kitchen-3 moved both into lib/admin-format, shared with Admin › Trucks.\nconst when = (iso: string | null) => whenUK(iso)\nconst whenShort = (iso: string) => whenUKShort(iso)\nconst yes = (v: boolean) => (v ? <span className=\"text-green-700 font-bold\">Yes</span> : <span className=\"text-slate-400\">No</span>)\n",
     "const ymd = (d: Date) => d.toISOString().slice(0, 10)\nconst when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—')\nconst yes = (v: boolean) => (v ? <span className=\"text-green-700 font-bold\">Yes</span> : <span className=\"text-slate-400\">No</span>)\n"
+   ],
+   [
+    "    try {\n      // 🔴 demo-kitchen-3: WITH the native app's Bearer. Without it the app (no cookie) was refused (404) by verifyAdmin, and the\n      // tiles, which drew `?? 0` while there was no answer, showed 0 everywhere. {} on the web, where the cookie signs in.\n      const res = await fetch(`/api/admin/demos?from=${from}&to=${to}&source=${source}`, { cache: 'no-store', headers: await nativeAuthHeader() })\n      const body = await res.json().catch(() => null)\n",
+    "    try {\n      const res = await fetch(`/api/admin/demos?from=${from}&to=${to}&source=${source}`, { cache: 'no-store' })\n      const body = await res.json().catch(() => null)\n"
+   ],
+   [
+    "  const openFile = async (path: string, download: boolean) => {\n    const res = await fetch(`/api/admin/demos?file=${encodeURIComponent(path)}${download ? '&download=1' : ''}`, { cache: 'no-store', headers: await nativeAuthHeader() })\n    const body = await res.json().catch(() => null)\n",
+    "  const openFile = async (path: string, download: boolean) => {\n    const res = await fetch(`/api/admin/demos?file=${encodeURIComponent(path)}${download ? '&download=1' : ''}`, { cache: 'no-store' })\n    const body = await res.json().catch(() => null)\n"
    ],
    [
     "      <div className=\"mb-5\" data-demos-funnel>\n        <div className=\"grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-11 gap-2\">\n          {FUNNEL.map(([key, label]) => (\n",
     "      <div className=\"mb-5\" data-demos-funnel>\n        <div className=\"grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2\">\n          {FUNNEL.map(([key, label]) => (\n"
+   ],
+   [
+    "              <p className=\"text-[11px] font-bold text-slate-500 leading-tight\">{label}</p>\n              {/* demo-kitchen-3: '—' until real counts arrive (loading, refused or failed) — a 0 is only ever a counted 0. */}\n              <p className=\"text-2xl font-black text-slate-900 tabular-nums\" data-funnel-tile={key}>{!data || data.funnelAvailable === false || typeof data.funnel?.[key] !== 'number' ? '—' : data.funnel[key]}</p>\n            </div>\n",
+    "              <p className=\"text-[11px] font-bold text-slate-500 leading-tight\">{label}</p>\n              <p className=\"text-2xl font-black text-slate-900 tabular-nums\">{data?.funnelAvailable === false ? '—' : (data?.funnel?.[key] ?? 0)}</p>\n            </div>\n"
    ],
    [
     "              <tr>\n                <th className=\"px-2 py-2\">Created (UK)</th><th className=\"px-2 py-2\">Country</th><th className=\"px-2 py-2\">Source</th><th className=\"px-2 py-2 min-w-[10rem]\">Email</th><th className=\"px-2 py-2\">Tips</th>\n                <th className=\"px-2 py-2\">Truck</th><th className=\"px-2 py-2 text-right\">Items</th><th className=\"px-2 py-2\">Menu file</th>\n                <th className=\"px-2 py-2\">Ordered</th><th className=\"px-2 py-2\">Walkthrough</th><th className=\"px-2 py-2\">Signup started</th><th className=\"px-2 py-2\">Signed up</th><th className=\"px-2 py-2\">Follow-up</th><th className=\"px-2 py-2\">Expires</th>\n              </tr>\n",
@@ -470,9 +598,27 @@
     "              <div className=\"mt-1.5 text-xs\">{files(d)}</div>\n              <p className=\"text-xs mt-1.5\">Ordered {yes(d.ordered)} · Walkthrough {yes(d.finishedWalkthrough)} · Signup {yes(d.startedSignup)} · Signed up {yes(d.signedUp)}</p>\n              <p className=\"text-[11px] text-slate-500 mt-1\">Expires {when(d.expiresAt)}</p>\n"
    ]
   ],
+  "components/dashboard/AddOrderPanel.tsx": [
+   [
+    "  onOrderPlaced: (optimistic?: Order) => void\n  /** demo-kitchen-3 (7 December 2026): the new order's key, the moment it is placed — the demo walkthrough adds it to the\n   *  orders its board shows (lib/demo-walk). Optional; nothing else passes it, so an operator's panel is unchanged. */\n  onOrderKey?: (orderKey: string) => void\n  onOpenEvent?: (eventId: string) => void\n",
+    "  onOrderPlaced: (optimistic?: Order) => void\n  onOpenEvent?: (eventId: string) => void\n"
+   ],
+   [
+    "  categoryOrder, itemCategoryMap,\n  showToast, onOrderPlaced, onOrderKey, onOpenEvent,\n  requestEventPickerOpen, onEventPickerOpened,\n",
+    "  categoryOrder, itemCategoryMap,\n  showToast, onOrderPlaced, onOpenEvent,\n  requestEventPickerOpen, onEventPickerOpened,\n"
+   ],
+   [
+    "        } as unknown as Order\n        onOrderKey?.(orderKey)   // demo-kitchen-3: the walkthrough's board shows this order too (inert unless passed)\n        onOrderPlaced(optimistic)\n",
+    "        } as unknown as Order\n        onOrderPlaced(optimistic)\n"
+   ],
+   [
+    "      }\n      onOrderKey?.(orderKey)   // demo-kitchen-3: the walkthrough's board shows this order too (inert unless passed)\n      onOrderPlaced()\n",
+    "      }\n      onOrderPlaced()\n"
+   ]
+  ],
   "components/demo/DemoWalkthrough.tsx": [
    [
-    "// components/demo/DemoWalkthrough.tsx — demo-2 (30 October 2026, docs/demo-2-report.md): the guided demo.\n//\n// ⛔ demo-kitchen-2 (7 December 2026, docs/demo-kitchen-2-report.md): STEP 2 IS NOW THE REAL KITCHEN SCREEN (Dominic, 7 Dec)\n// — the KDS for the demo truck, showing only this tab's orders (components/demo/DemoKitchen.tsx), in place of the cut-down\n// card demo-2 drew. Phone: the screen itself at phone width (?view=kitchen). Laptop: the order page in the phone frame on the\n// left, the kitchen screen framed on the right (/try/<slug>/kitchen). The guide bubble and step 3 are unchanged.\n//\n",
+    "// components/demo/DemoWalkthrough.tsx — demo-2 (30 October 2026, docs/demo-2-report.md): the guided demo.\n//\n// ⛔ demo-kitchen-3 (7 December 2026, docs/demo-kitchen-3-report.md): STEP 2 IS THE REAL OPERATOR DASHBOARD (Dominic, 7 Dec, mockup\n// approved) for the demo truck, showing only this tab's orders (components/demo/DemoBoard.tsx) — demo-kitchen-2 mounted the kitchen\n// screen here. Phone: the dashboard full screen (?view=kitchen), its own header carrying a small \"Demo\" marker. Laptop: the order page\n// in the phone frame on the left, the dashboard framed on the right (/try/<slug>/dashboard). The guide follows the dashboard's own\n// buttons to Ready; the order then stays on the board as Ready and step 3 shows, unchanged.\n//\n",
     "// components/demo/DemoWalkthrough.tsx — demo-2 (30 October 2026, docs/demo-2-report.md): the guided demo.\n//\n"
    ],
    [
@@ -480,7 +626,7 @@
     "//\n// 🔴 A DEMO-ONLY SCOPED VIEW. No dashboard token anywhere: it talks to /api/demo/walkthrough by SLUG, and the kitchen\n// shows only the orders THIS browser placed (lib/demo-board-build), which the API re-checks belong to the demo truck.\n// The two buttons move only those orders, forward, and send nothing. Every step is counted server-side.\nimport { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'\n"
    ],
    [
-    "import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'\nimport { DemoKitchen, type WalkStatus } from '@/components/demo/DemoKitchen'\nimport { DemoModeBanner } from '@/components/DemoModeBanner'\n",
+    "import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'\nimport { DemoBoard, type WalkStatus } from '@/components/demo/DemoBoard'   // demo-kitchen-3: the real dashboard (was the kitchen screen)\nimport { DemoModeBanner } from '@/components/DemoModeBanner'\n",
     "import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'\nimport { DemoModeBanner } from '@/components/DemoModeBanner'\n"
    ],
    [
@@ -520,7 +666,7 @@
     "        <StepBar step={step} labels={[t('barOrder'), t('barArrives'), t('barReady')]} />\n        <div className=\"flex-1 w-full max-w-6xl mx-auto px-6 py-6 grid grid-cols-[400px_1fr] gap-8 items-start\">\n          <div>\n"
    ],
    [
-    "            <p className=\"text-xs font-black uppercase tracking-wide text-slate-500 mb-2\">{t('kitchenLabel')}</p>\n            {/* demo-kitchen-2: the REAL kitchen screen, framed so it lays itself out at this panel's width like a tablet. */}\n            <div className=\"rounded-2xl border-[8px] border-slate-900 bg-slate-900 shadow-2xl overflow-hidden h-[760px]\" data-kitchen>\n              <iframe ref={kitchenFrame} title={t('kitchenLabel')} src={`/try/${encodeURIComponent(slug)}/kitchen`} className=\"w-full h-full border-0 bg-white rounded-lg\" />\n            </div>\n",
+    "            <p className=\"text-xs font-black uppercase tracking-wide text-slate-500 mb-2\">{t('kitchenLabel')}</p>\n            {/* demo-kitchen-3: the REAL dashboard, framed so it lays itself out at this panel's width. */}\n            <div className=\"rounded-2xl border-[8px] border-slate-900 bg-slate-900 shadow-2xl overflow-hidden h-[760px]\" data-kitchen>\n              <iframe ref={kitchenFrame} title={t('kitchenLabel')} src={`/try/${encodeURIComponent(slug)}/dashboard`} className=\"w-full h-full border-0 bg-white rounded-lg\" />\n            </div>\n",
     "            <p className=\"text-xs font-black uppercase tracking-wide text-slate-500 mb-2\">{t('kitchenLabel')}</p>\n            <div className=\"rounded-2xl bg-slate-900 p-5 min-h-[360px]\" data-kitchen>\n              {orders.length === 0 ? (\n                <div className=\"h-[320px] flex flex-col items-center justify-center text-center px-6\" data-kitchen-empty>\n                  <p className=\"text-white text-lg font-black\">{t('waitingTitle')}</p>\n                  <p className=\"text-slate-400 text-sm mt-2 max-w-sm\">{t('waitingBody')}</p>\n                </div>\n              ) : (\n                <div className=\"grid grid-cols-1 xl:grid-cols-2 gap-4\">{orders.slice().reverse().map(o => card(o, 'panel'))}</div>\n              )}\n              {actionError && <p className=\"text-red-300 text-sm mt-3\">{t('failed')}</p>}\n            </div>\n"
    ],
    [
@@ -528,16 +674,12 @@
     "          <div className=\"sticky bottom-0 z-10 bg-white border-t border-slate-200 shadow-[0_-8px_24px_rgba(15,23,42,0.08)]\" data-walk-band>\n            <div className=\"max-w-6xl mx-auto px-6 py-6 flex items-center justify-between gap-6\">\n              <p className=\"text-xl font-black text-slate-900\">{t('bandTitle')}</p>\n"
    ],
    [
-    "\n  // ── PHONE: the REAL kitchen screen at phone width, the guide bubble on it, then the bottom sheet ───────────────\n  return (\n",
+    "\n  // ── PHONE: the REAL dashboard full screen, the guide bubble on it, then the bottom sheet ───────────────────────\n  // demo-kitchen-3: no separate header or demo banner — the dashboard's own header carries the HatchGrab mark and a small \"Demo\" marker.\n  return (\n",
     "\n  // ── PHONE: the kitchen screen, a speech bubble above the order, then the bottom sheet ──────────────\n  return (\n"
    ],
    [
-    "  return (\n    <div className=\"h-dvh bg-slate-900 flex flex-col overflow-hidden\" data-walkthrough=\"phone\">\n      {/* site-chrome-1 (5 November 2026): the focused flows' logo-only header — the wordmark links home (inert in the app). */}\n",
-    "  return (\n    <div className=\"min-h-dvh bg-slate-900 flex flex-col\" data-walkthrough=\"phone\">\n      {/* site-chrome-1 (5 November 2026): the focused flows' logo-only header — the wordmark links home (inert in the app). */}\n"
-   ],
-   [
-    "      <DemoModeBanner />\n      <div className=\"flex-1 min-h-0 relative bg-slate-50\" data-kitchen>\n        {kitchenToken\n          ? <DemoKitchen token={kitchenToken} slug={slug} mode=\"inline\" onStatuses={setLive} />\n          : <Centered><p className=\"text-slate-700 font-bold\">{t('failed')}</p></Centered>}\n      </div>\n",
-    "      <DemoModeBanner />\n      <div className=\"flex-1 px-4 py-5 pb-72\">\n        <p className=\"text-xs font-black uppercase tracking-wide text-slate-400 mb-3\">{t('kitchenLabel')}</p>\n        {!latest ? (\n          <div className=\"rounded-2xl border border-slate-700 px-5 py-10 text-center\" data-kitchen-empty>\n            <p className=\"text-white font-black\">{t('waitingTitle')}</p>\n            <p className=\"text-slate-400 text-sm mt-2\">{t('waitingBody')}</p>\n            <a href={`/trucks/${encodeURIComponent(slug)}/order`} className=\"inline-block mt-4 text-orange-400 font-bold underline\">{t('backToMenu')}</a>\n          </div>\n        ) : (\n          <>\n            {step < 4 && (\n              <SpeechBubble label={t('step2')} title={step === 2 ? t('bubbleTitle') : null} body={step === 2 ? t('bubbleArrived') : t('bubbleReady')} />\n            )}\n            {card(latest, 'phone')}\n            {actionError && <p className=\"text-red-300 text-sm mt-3\">{t('failed')}</p>}\n          </>\n        )}\n      </div>\n"
+    "  return (\n    <div className=\"h-dvh bg-slate-900 flex flex-col overflow-hidden\" data-walkthrough=\"phone\">\n      <div className=\"flex-1 min-h-0 relative bg-slate-50\" data-kitchen>\n        {kitchenToken\n          ? <DemoBoard token={kitchenToken} slug={slug} mode=\"inline\" onStatuses={setLive} />\n          : <Centered><p className=\"text-slate-700 font-bold\">{t('failed')}</p></Centered>}\n      </div>\n",
+    "  return (\n    <div className=\"min-h-dvh bg-slate-900 flex flex-col\" data-walkthrough=\"phone\">\n      {/* site-chrome-1 (5 November 2026): the focused flows' logo-only header — the wordmark links home (inert in the app). */}\n      <header className=\"bg-slate-900 px-4 py-3 shrink-0\" data-flow-header><FlowLogo variant=\"header\" /></header>\n      <DemoModeBanner />\n      <div className=\"flex-1 px-4 py-5 pb-72\">\n        <p className=\"text-xs font-black uppercase tracking-wide text-slate-400 mb-3\">{t('kitchenLabel')}</p>\n        {!latest ? (\n          <div className=\"rounded-2xl border border-slate-700 px-5 py-10 text-center\" data-kitchen-empty>\n            <p className=\"text-white font-black\">{t('waitingTitle')}</p>\n            <p className=\"text-slate-400 text-sm mt-2\">{t('waitingBody')}</p>\n            <a href={`/trucks/${encodeURIComponent(slug)}/order`} className=\"inline-block mt-4 text-orange-400 font-bold underline\">{t('backToMenu')}</a>\n          </div>\n        ) : (\n          <>\n            {step < 4 && (\n              <SpeechBubble label={t('step2')} title={step === 2 ? t('bubbleTitle') : null} body={step === 2 ? t('bubbleArrived') : t('bubbleReady')} />\n            )}\n            {card(latest, 'phone')}\n            {actionError && <p className=\"text-red-300 text-sm mt-3\">{t('failed')}</p>}\n          </>\n        )}\n      </div>\n"
    ],
    [
     "      {step === 4 && latest && (\n        <div className=\"fixed inset-x-0 bottom-0 z-[70] bg-white rounded-t-3xl shadow-[0_-8px_30px_rgba(0,0,0,0.25)] px-5 pt-5\"\n          style={{ paddingBottom: 'max(20px, env(safe-area-inset-bottom))' }} data-walk-sheet role=\"dialog\" aria-label={t('step3')}>\n",
@@ -546,6 +688,20 @@
    [
     "    </ol>\n  )\n}\n",
     "    </ol>\n  )\n}\n\nfunction SpeechBubble({ label, title, body }: { label: string; title: string | null; body: string }) {\n  return (\n    <div className=\"relative bg-white rounded-2xl px-4 py-3 mb-5 shadow-lg\" data-speech-bubble>\n      <p className=\"text-[11px] font-black uppercase tracking-wide text-orange-600\">{label}</p>\n      {title && <p className=\"text-base font-black text-slate-900 mt-0.5\">{title}</p>}\n      <p className=\"text-sm text-slate-700 mt-1\">{body}</p>\n      <span className=\"absolute left-8 -bottom-2 w-4 h-4 bg-white rotate-45\" aria-hidden />\n    </div>\n  )\n}\n\nexport function KitchenCard({ order, time, size, busy, onStart, onReady }: {\n  order: WalkOrder; time: TimeSettings | null; size: 'phone' | 'panel'; busy: boolean; onStart: () => void; onReady: () => void\n}) {\n  const t = useT('demoWalk')\n  const at = order.slot ? formatTime(order.slot, time) : null   // \"18:30\", never \"18:30:00\"\n  const status = order.status\n  const ready = status === 'ready' || status === 'collected'\n  const cooking = status === 'cooking'\n  return (\n    <div data-kitchen-card={status} className={`rounded-2xl bg-white overflow-hidden ${ready ? 'ring-4 ring-green-500' : cooking ? 'ring-4 ring-amber-400' : 'ring-4 ring-orange-500'}`}>\n      <div className={`px-4 py-2 flex items-center justify-between ${ready ? 'bg-green-600' : cooking ? 'bg-amber-500' : 'bg-orange-600'} text-white`}>\n        <span className=\"font-black\">{t('orderNumber', { number: order.number })}</span>\n        <span className=\"text-xs font-black uppercase tracking-wide\">{ready ? t('readyBadge') : cooking ? t('cooking') : t('newBadge')}</span>\n      </div>\n      <div className=\"px-4 py-3\">\n        <p className=\"text-lg font-black text-slate-900\">{order.name}</p>\n        <p className=\"text-sm font-bold text-slate-600\">{at ? t('collectAt', { time: at }) : t('collectAsap')}</p>\n        <ul className=\"mt-3 space-y-1\">\n          {order.items.map((i, k) => (\n            <li key={k} className=\"text-base text-slate-900\"><span className=\"font-black\">{i.quantity}×</span> {i.name}</li>\n          ))}\n          {order.deals.map((d, k) => <li key={`d${k}`} className=\"text-base text-slate-900\"><span className=\"font-black\">1×</span> {d.name}</li>)}\n        </ul>\n      </div>\n      {!ready && (\n        <div className=\"px-4 pb-4\">\n          <button type=\"button\" disabled={busy} onClick={cooking ? onReady : onStart} data-kitchen-action={cooking ? 'ready' : 'start'}\n            className={`w-full font-black rounded-xl text-white disabled:opacity-50 ${size === 'phone' ? 'py-4 text-lg' : 'py-3 text-base'} ${cooking ? 'bg-green-600 hover:bg-green-700' : 'bg-orange-600 hover:bg-orange-700'}`}>\n            {cooking ? (size === 'phone' ? t('ready') : t('readyForCollection')) : t('startCooking')}\n          </button>\n        </div>\n      )}\n    </div>\n  )\n}\n"
+   ]
+  ],
+  "components/landing/LandingFooter.tsx": [
+   [
+    "// (globe + code) that opens the same box. Tablets (721–899px) put the brand row above the three columns. Same colours as before.\n// ── footer-mobile-1 (7 December 2026, Dominic's phone design; docs/footer-mobile-1-report.md) — THE PHONE FOOTER (≤720px), CSS ONLY:\n// the wordmark at the start, the two badges on one row, the same three headed columns side by side, the divider, the copyright and the\n// Village Foodie line centred, the country pill (globe + code) centred under it — landing.css's max-width:720px footer block, a grid on\n// .foot-wrap like the desktop's. This markup did not change for it (one server HTML serves every width; React's ids are as before).\n// ⚠️ DESKTOP PLACEMENT IS A CSS GRID ON .foot-wrap (landing.css): .foot-grid, .foot-right and .foot-links are `display: contents`\n",
+    "// (globe + code) that opens the same box. Tablets (721–899px) put the brand row above the three columns. Same colours as before.\n// 🔴 THE PHONE FOOTER (≤720px) IS UNCHANGED, PIXEL FOR PIXEL — proved at 360 / 390 / 430 / 720 against the commit before\n// (docs/footer-1-report.md §4). The markup keeps today's skeleton (.foot-grid → brand | .foot-right → .foot-links + badges, then\n// .foot-base) and the phone CSS dissolves the new column wrappers (`display: contents`) so the links are the same four-to-a-row grid\n// cells as before, About moved up by `order` as before. One server HTML serves every width, so the column wrappers, the headings\n// (visually hidden on a phone, still read by a screen reader) and the pill's globe are in the phone's HTML too.\n// ⚠️ DESKTOP PLACEMENT IS A CSS GRID ON .foot-wrap (landing.css): .foot-grid, .foot-right and .foot-links are `display: contents`\n"
+   ],
+   [
+    "            {null}{null}{null}\n            {/* country-picker-1: the trigger — a pill (globe + code): centred under the bottom line on a phone, at its end from 721px. */}\n            {country && <CountryMenu menu={country} />}\n",
+    "            {null}{null}{null}\n            {/* country-picker-1: the trigger — on a phone the row's last cell (flag, code, chevron); from 721px the bottom line's pill. */}\n            {country && <CountryMenu menu={country} />}\n"
+   ],
+   [
+    "          {/* 🔴 THE STORE BADGES — components/StoreBadges.tsx, the vendors' own artwork untouched (35.aq-11): Apple's first, each only where\n              its app is in this country's store (store-badges-1), neither → nothing. Under the wordmark on a phone (one row) and from\n              721px (grid-area: apps). `.foot-apps`' gap (1.25rem; .75rem on a phone) and the space above it keep Apple's clear space (a quarter of 40px = 10px). */}\n          <StoreBadges className=\"foot-apps\" linkClassName=\"foot-badge\" countryCode={country?.current.code} locale={locale} apps={apps ?? { ios: false, android: false }} />\n",
+    "          {/* 🔴 THE STORE BADGES — components/StoreBadges.tsx, the vendors' own artwork untouched (35.aq-11): Apple's first, each only where\n              its app is in this country's store (store-badges-1), neither → nothing. Under the links on a phone; under the wordmark from\n              721px (grid-area: apps). `.foot-apps`' 1.25rem gap and the 1.25rem above it keep Apple's clear space (a quarter of 40px). */}\n          <StoreBadges className=\"foot-apps\" linkClassName=\"foot-badge\" countryCode={country?.current.code} locale={locale} apps={apps ?? { ios: false, android: false }} />\n"
    ]
   ],
   "content/legal/am-ET/privacy-policy.md": [
@@ -1098,6 +1254,16 @@
     "當你在 HatchGrab 網站上建立 Demo 時，本公司會請你提供電子郵件地址。本公司利用該地址寄送你的 Demo 連結，並可能就設定 HatchGrab 一事與你聯絡；本公司如此行事，係因跟進你所要求的 Demo 屬於本公司的正當利益。如你勾選「偶爾寄送 HatchGrab 的小技巧與最新消息給我」，本公司亦會基於你的同意，偶爾寄送小技巧與最新消息給你；你可隨時取消訂閱，且不勾選並不影響你的 Demo。\n\n"
    ]
   ],
+  "lib/admin-payload.ts": [
+   [
+    "\nconst TRUCK_COLUMNS = 'id,name,slug,country,timezone,created_at,dashboard_token,plan,trial_expires_at,feature_overrides,active,auto_accept,contact_email,onboarded_at,operator_id,lifetime_discount_pct,lifetime_discount_note,hide_pricing,plan_price_override_minor,plan_price_override_until,plan_price_override_note,show_on_vf,show_on_hg,order_link_vf,order_link_hg,is_customer,excluded,custom_domain,custom_domain_verified_at,custom_domain_confirmed_at,custom_domain_setup_state,custom_domain_setup_started_at,custom_domain_last_checked_at,custom_domain_last_ok_at,custom_domain_last_seen_value,partner_codes!trucks_referred_partner_code_id_fkey(code)'\n\n",
+    "\nconst TRUCK_COLUMNS = 'id,name,slug,country,timezone,dashboard_token,plan,trial_expires_at,feature_overrides,active,auto_accept,contact_email,onboarded_at,operator_id,lifetime_discount_pct,lifetime_discount_note,hide_pricing,plan_price_override_minor,plan_price_override_until,plan_price_override_note,show_on_vf,show_on_hg,order_link_vf,order_link_hg,is_customer,excluded,custom_domain,custom_domain_verified_at,custom_domain_confirmed_at,custom_domain_setup_state,custom_domain_setup_started_at,custom_domain_last_checked_at,custom_domain_last_ok_at,custom_domain_last_seen_value,partner_codes!trucks_referred_partner_code_id_fkey(code)'\n\n"
+   ],
+   [
+    "    .from('discovery_trucks')\n    // demo-kitchen-3 (7 December 2026): created_at and country for Admin › Trucks' Created / Country column.\n    .select('id, name, hatchgrab_truck_id, show_on_vf, show_on_hg, excluded, created_at, country')\n    .order('name')\n",
+    "    .from('discovery_trucks')\n    .select('id, name, hatchgrab_truck_id, show_on_vf, show_on_hg, excluded')\n    .order('name')\n"
+   ]
+  ],
   "lib/demo-events.ts": [
    [
     "  'order_placed', 'cooking_started', 'ready_pressed', 'signup_started', 'signup_done',\n  // demo-kitchen-2 (7 December 2026): the founder's one follow-up email, sent by the hourly demo sweep\n  // (app/api/cron/demo-cleanup, lib/demo-followup.ts). Migration 20261153_demo_kitchen_2.sql adds it to the table's CHECK.\n  'followup_sent',\n] as const\n",
@@ -1114,7 +1280,7 @@
   ],
   "lib/i18n/namespaces.ts": [
    [
-    "  // demo-2 (30 Oct 2026): the demo walkthrough (/try/<slug>) — the kitchen screen, the steps and the sign-up it opens.\n  walkthrough: ['demoWalk', 'demo', 'demoGetStarted', 'cuisinePicker', 'whereBased', 'tradeArea', 'errorsOnboarding', 'address', 'whereYouTrade',\n    // demo-kitchen-2 (7 December 2026): the REAL kitchen screen now renders inside the walkthrough (/try/<slug>?view=kitchen and\n    // /try/<slug>/kitchen) — every namespace the `kds` surface sends, beyond the ones already above.\n    'kds', 'orderCard', 'paymentActions', 'kitchenModals', 'buzzer', 'dashboardBanners', 'nativeShell', 'offlineProtection', 'serviceSettings',\n    'errorsKitchen', 'errorsManage', 'planPrompt'],\n  // The status / manage page.\n",
+    "  // demo-2 (30 Oct 2026): the demo walkthrough (/try/<slug>) — the kitchen screen, the steps and the sign-up it opens.\n  walkthrough: ['demoWalk', 'demo', 'demoGetStarted', 'cuisinePicker', 'whereBased', 'tradeArea', 'errorsOnboarding', 'address', 'whereYouTrade',\n    // demo-kitchen-3 (7 December 2026): the REAL operator dashboard renders inside the walkthrough (/try/<slug>?view=kitchen and\n    // /try/<slug>/dashboard) — every namespace the `dashboard` surface sends, beyond the ones already above (demo-kitchen-2's kitchen\n    // screen is no longer mounted there).\n    'dashboard', 'errorPage', 'orderCard', 'addOrder', 'paymentActions', 'kitchenModals', 'buzzer', 'dashboardBanners', 'userMenu',\n    'orderLine', 'deals', 'menuBadges', 'printing', 'nativeShell', 'privateEvents', 'copyButton', 'kitchenCapacity', 'offlineProtection',\n    'serviceSettings', 'completionSettings', 'errorsKitchen', 'errorsManage', 'planPrompt', 'auth'],\n  // The status / manage page.\n",
     "  // demo-2 (30 Oct 2026): the demo walkthrough (/try/<slug>) — the kitchen screen, the steps and the sign-up it opens.\n  walkthrough: ['demoWalk', 'demo', 'demoGetStarted', 'cuisinePicker', 'whereBased', 'tradeArea', 'errorsOnboarding', 'address', 'whereYouTrade'],\n  // The status / manage page.\n"
    ]
   ],
@@ -1134,12 +1300,13 @@
   ]
  },
  "created": {
-  "app/(app)/try/[slug]/kitchen/page.tsx": "7228e6acb3b2fce36251a93e18fecd21eeb959b7df053821ac7ea250cc175e9d",
-  "components/demo/DemoKitchen.tsx": "92514ca0e5721b4ad232b2a3f7af533c68091cfefe9d3a30a950f2dbb40f2623",
   "lib/demo-followup.ts": "2f5220a0f49a815f26a37f64f33c11a89bb7b825b1547a4dc1383339deda3cdb",
   "lib/demo-guard.ts": "064189504ee8103ae8a01645d4f537ef08009a2ff4c9c7b8861fe6fd79f8f6cb",
   "lib/demo-kitchen-token.ts": "e7bf3ee81df72c3322674e1364bde20b4ca3e0efbc3ac07f6914fb3df680ac25",
-  "lib/demo-walk-kitchen.ts": "7939e198d59ab4c79e50c5c96954bb765a7a6624c5ece8eccb83c989e9a75902",
-  "lib/i18n/catalog/demoFollowup.ts": "d7c9d7926c96fa60a1d3c78be91d192dea07a38db78509cae292602c3dc298bf"
+  "lib/demo-walk.ts": "f4520f0a017820c2236dc8dfe4cb40d965226b6d7edea58bbaae9b3acee2db36",
+  "lib/i18n/catalog/demoFollowup.ts": "d7c9d7926c96fa60a1d3c78be91d192dea07a38db78509cae292602c3dc298bf",
+  "app/(app)/try/[slug]/dashboard/page.tsx": "d77051c7ed1e42f92ccb95cafdc65f6c8bf82c1935e5c56f676fb37da3a2f571",
+  "components/demo/DemoBoard.tsx": "67d475552b913a73bf0620ab3a2f9316a6ca80130679dc7d4b31390f74d9c06a",
+  "lib/admin-format.ts": "30e6b6208595d9c2b8f44499debb38834b39a7c769f5ff924fa0bfbbfd12ff4a"
  }
 }

@@ -40,5 +40,9 @@
   "failed": "Hindi gumana iyan — pakisubukan ulit.",
   "backToMenu": "Bumalik sa menu",
   "formNote": "Demo ito: walang sisingilin at walang ipapadala, kaya hindi mo kailangang magbigay ng email.",
-  "namePlaceholder": "Mika"
+  "namePlaceholder": "Mika",
+  "step1Short": "Step 1 ng 3 · Mag-order na parang customer",
+  "boardTitle": "Kararating lang ng order mo",
+  "boardArrived": "Dumating ito dito sa sandaling i-place ito, kasama ang oras ng pick-up. I-tap ang {button}.",
+  "boardReady": "Kapag ready na ang pagkain, i-tap ang {button}. Sasabihan agad ang customer mo."
 }

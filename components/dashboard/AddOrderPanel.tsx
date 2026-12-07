@@ -147,6 +147,9 @@ interface AddOrderPanelProps {
   // Needed by the PAYMENT NOT RECORDED toast below, which must outlive the 3.5s default.
   showToast: (msg: string, type?: 'success' | 'error', opts?: { duration?: number }) => void
   onOrderPlaced: (optimistic?: Order) => void
+  /** demo-kitchen-3 (7 December 2026): the new order's key, the moment it is placed — the demo walkthrough adds it to the
+   *  orders its board shows (lib/demo-walk). Optional; nothing else passes it, so an operator's panel is unchanged. */
+  onOrderKey?: (orderKey: string) => void
   onOpenEvent?: (eventId: string) => void
   requestEventPickerOpen?: boolean
   onEventPickerOpened?: () => void
@@ -364,7 +367,7 @@ export function AddOrderPanel({
   offlineConsumedByItem = EMPTY_CONSUMED, offlineConsumedByCat = EMPTY_CONSUMED,
   orders, waitMinutes, token, pin, todayEvent,
   categoryOrder, itemCategoryMap,
-  showToast, onOrderPlaced, onOpenEvent,
+  showToast, onOrderPlaced, onOrderKey, onOpenEvent,
   requestEventPickerOpen, onEventPickerOpened,
   onEventChange, controlledEvent, events: eventsProp = null, orderCounts = null, onRequestApprove, createEvent = null,
   isOffline = false, offlineCapacity = null, isEventLoaded,
@@ -1675,6 +1678,7 @@ setItemModal({ item, modGroups, editCartKey })
           // so the card and a ticket printed before the round trip show the same currency the server will.
           currency: truck.currency ?? truck.money?.currency ?? null, country: truck.country ?? null,
         } as unknown as Order
+        onOrderKey?.(orderKey)   // demo-kitchen-3: the walkthrough's board shows this order too (inert unless passed)
         onOrderPlaced(optimistic)
         // Same value as the card, for the same reason: on route 2 this read "Order  saved" with a hole
         // where the number belongs.
@@ -1824,6 +1828,7 @@ setItemModal({ item, modGroups, editCartKey })
       if (manualEvent) {
         await fetchManualSlots(manualEvent.event_date, manualEvent.start_time, manualEvent.end_time)
       }
+      onOrderKey?.(orderKey)   // demo-kitchen-3: the walkthrough's board shows this order too (inert unless passed)
       onOrderPlaced()
     } catch (err: any) {
       showToast(err.message || t('failed'), 'error')

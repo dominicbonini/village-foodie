@@ -1578,7 +1578,10 @@
       "sub": "Din gratis prøveperiode starter, når du opretter din konto."
     },
     "cashIcon": "💵",
-    "walkBanner": "Demo · dette er dit menukort, sådan som dine kunder vil se det. Der trækkes ingen penge, og der sendes ingen e-mails."
+    "walkBanner": "Demo · dette er dit menukort, sådan som dine kunder vil se det. Der trækkes ingen penge, og der sendes ingen e-mails.",
+    "slimBanner": "Demo · der trækkes ingen penge",
+    "slimStart": "Start gratis →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Brugermenu",
@@ -7206,8 +7209,8 @@
     "heading": "Din demo er klar",
     "intro": "Her er linket til den demo, vi har bygget ud fra dit menukort. Bestil fra den som en af dine kunder, og se så bestillingen lande på din køkkenskærm. Intet login nødvendigt – tryk bare på linket.",
     "button": "Åbn min demo",
-    "deletion": "Dette er en demo, så vi gemmer den ikke: Vi sletter den og det menukort, du uploadede, den {date}. Vil du have mere tid, så tryk på «Gem mit menukort» i demoen, så gemmer vi det i 14 dage.",
-    "deletionSoon": "Dette er en demo, så vi gemmer den ikke: Vi sletter den og det menukort, du uploadede, efter 24 timer. Vil du have mere tid, så tryk på «Gem mit menukort» i demoen, så gemmer vi det i 14 dage."
+    "deletion": "Dette er en demo, så vi gemmer den ikke: Vi sletter den og det menukort, du uploadede, den {date}. Vil du beholde dit menukort, så tryk på «Start gratis, behold mit menukort» i demoen, før den slettes.",
+    "deletionSoon": "Dette er en demo, så vi gemmer den ikke: Vi sletter den og det menukort, du uploadede, efter 24 timer. Vil du beholde dit menukort, så tryk på «Start gratis, behold mit menukort» i demoen, før den slettes."
   },
   "demoFollowup": {
     "subject": "Tak, fordi du prøvede HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "Det virkede ikke – prøv igen.",
     "backToMenu": "Tilbage til menukortet",
     "formNote": "Dette er en demo: Ingen bliver opkrævet, og intet bliver sendt, så du behøver ikke at angive en e-mail.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Trin 1 af 3 · Bestil som en kunde",
+    "boardTitle": "Din bestilling er lige kommet ind",
+    "boardArrived": "Den landede her, i samme øjeblik den blev afgivet – med afhentningstiden. Tryk på «{button}».",
+    "boardReady": "Når maden er klar, så tryk på «{button}». Din kunde får besked med det samme."
   },
   "errorPage": {
     "notFoundTitle": "Siden blev ikke fundet",

@@ -1578,7 +1578,10 @@
       "sub": "Az ingyenes próbaidőszak a fiók létrehozásakor kezdődik."
     },
     "cashIcon": "💵",
-    "walkBanner": "Demó · ez az Ön étlapja, ahogyan a vásárlói látni fogják. Semmit nem terhelünk, és nem küldünk e-mailt."
+    "walkBanner": "Demó · ez az Ön étlapja, ahogyan a vásárlói látni fogják. Semmit nem terhelünk, és nem küldünk e-mailt.",
+    "slimBanner": "Demó · semmit nem terhelünk",
+    "slimStart": "Kezdje ingyen →",
+    "marker": "Demó"
   },
   "userMenu": {
     "menuLabel": "Felhasználói menü",
@@ -7206,8 +7209,8 @@
     "heading": "Elkészült a demója",
     "intro": "Itt a link a demóhoz, amelyet az Ön étlapjából készítettünk. Rendeljen róla úgy, mint az egyik vásárlója, aztán nézze, ahogy a rendelés megérkezik a konyhai kijelzőjére. Bejelentkezés nem kell — csak koppintson rá.",
     "button": "Demóm megnyitása",
-    "deletion": "Ez egy demó, ezért nem őrizzük meg: a feltöltött étlappal együtt töröljük, a törlés napja: {date}. Ha tovább szeretné megtartani, nyomja meg a demóban az „Étlapom mentése” gombot, és 14 napig megőrizzük.",
-    "deletionSoon": "Ez egy demó, ezért nem őrizzük meg: 24 óra elteltével töröljük, a feltöltött étlappal együtt. Ha tovább szeretné megtartani, nyomja meg a demóban az „Étlapom mentése” gombot, és 14 napig megőrizzük."
+    "deletion": "Ez egy demó, ezért nem őrizzük meg: a feltöltött étlappal együtt töröljük, a törlés napja: {date}. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban az „Ingyenes kezdés, az étlapom marad” gombot.",
+    "deletionSoon": "Ez egy demó, ezért nem őrizzük meg: 24 óra elteltével töröljük, a feltöltött étlappal együtt. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban az „Ingyenes kezdés, az étlapom marad” gombot."
   },
   "demoFollowup": {
     "subject": "Köszönöm, hogy kipróbálta a HatchGrabet",
@@ -7260,7 +7263,11 @@
     "failed": "Ez nem sikerült — kérjük, próbálja újra.",
     "backToMenu": "Vissza az étlaphoz",
     "formNote": "Ez egy demó: senkit nem terhelünk, és semmit nem küldünk el, így e-mail-címet sem kell megadnia.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "1. lépés (3-ból) · Rendeljen vásárlóként",
+    "boardTitle": "Most érkezett meg a rendelése",
+    "boardArrived": "Abban a pillanatban ideérkezett, amikor leadta, az átvételi idővel együtt. Koppintson erre a gombra: „{button}”.",
+    "boardReady": "Ha elkészült az étel, koppintson erre a gombra: „{button}”. A vásárló azonnal értesítést kap."
   },
   "errorPage": {
     "notFoundTitle": "Az oldal nem található",

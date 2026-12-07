@@ -40,5 +40,9 @@
   "failed": "처리하지 못했습니다. 다시 시도해 주세요.",
   "backToMenu": "메뉴로 돌아가기",
   "formNote": "데모이므로 결제되지 않고 아무것도 발송되지 않습니다. 이메일을 입력하지 않아도 됩니다.",
-  "namePlaceholder": "지민"
+  "namePlaceholder": "지민",
+  "step1Short": "1/3단계 · 손님처럼 주문해 보세요",
+  "boardTitle": "방금 주문이 들어왔습니다",
+  "boardArrived": "주문하는 순간 픽업 시간과 함께 바로 여기에 들어왔습니다. {button} 버튼을 누르세요.",
+  "boardReady": "음식이 준비되면 {button} 버튼을 누르세요. 손님에게 바로 알림이 갑니다."
 }

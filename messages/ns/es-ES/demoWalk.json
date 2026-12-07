@@ -40,5 +40,9 @@
   "failed": "No ha funcionado. Inténtalo de nuevo.",
   "backToMenu": "Volver a la carta",
   "formNote": "Esto es una demo: no se cobra a nadie y no se envía nada, así que no hace falta que des un correo.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Paso 1 de 3 · Pide como un cliente",
+  "boardTitle": "Tu pedido acaba de llegar",
+  "boardArrived": "Ha llegado aquí en cuanto se hizo, con su hora de recogida. Pulsa {button}.",
+  "boardReady": "Cuando la comida esté lista, pulsa {button}. Tu cliente recibe el aviso al momento."
 }

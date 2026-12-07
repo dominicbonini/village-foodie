@@ -1578,7 +1578,10 @@
       "sub": "Je gratis proefperiode begint zodra je je account aanmaakt."
     },
     "cashIcon": "💶",
-    "walkBanner": "Demo · dit is je menukaart, zoals je klanten hem zullen zien. Er wordt niets afgerekend en er worden geen e-mails verstuurd."
+    "walkBanner": "Demo · dit is je menukaart, zoals je klanten hem zullen zien. Er wordt niets afgerekend en er worden geen e-mails verstuurd.",
+    "slimBanner": "Demo · niets wordt afgerekend",
+    "slimStart": "Begin gratis →",
+    "marker": "Demo"
   },
   "userMenu": {
     "menuLabel": "Gebruikersmenu",
@@ -7206,8 +7209,8 @@
     "heading": "Je demo staat klaar",
     "intro": "Hier is de link naar de demo die we van je menukaart hebben gemaakt. Bestel zoals een van je klanten en kijk dan hoe de bestelling op je keukenscherm binnenkomt. Inloggen is niet nodig — tik er gewoon op.",
     "button": "Mijn demo openen",
-    "deletion": "Dit is een demo, dus we bewaren hem niet: we verwijderen hem, samen met de menukaart die je hebt geüpload, op {date}. Wil je hem langer houden? Tik dan in de demo op ‘Mijn menukaart opslaan’ en we bewaren hem 14 dagen.",
-    "deletionSoon": "Dit is een demo, dus we bewaren hem niet: we verwijderen hem, samen met de menukaart die je hebt geüpload, na 24 uur. Wil je hem langer houden? Tik dan in de demo op ‘Mijn menukaart opslaan’ en we bewaren hem 14 dagen."
+    "deletion": "Dit is een demo, dus we bewaren hem niet: we verwijderen hem, samen met de menukaart die je hebt geüpload, op {date}. Wil je je menukaart houden? Tik dan in de demo op ‘Begin gratis, behoud mijn menukaart’ voordat hij wordt verwijderd.",
+    "deletionSoon": "Dit is een demo, dus we bewaren hem niet: we verwijderen hem, samen met de menukaart die je hebt geüpload, na 24 uur. Wil je je menukaart houden? Tik dan in de demo op ‘Begin gratis, behoud mijn menukaart’ voordat hij wordt verwijderd."
   },
   "demoFollowup": {
     "subject": "Bedankt dat je HatchGrab hebt uitgeprobeerd",
@@ -7260,7 +7263,11 @@
     "failed": "Dat werkte niet — probeer het opnieuw.",
     "backToMenu": "Terug naar de menukaart",
     "formNote": "Dit is een demo: er wordt niemand iets afgerekend en er wordt niets verstuurd, dus je hoeft geen e-mailadres op te geven.",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Alex",
+    "step1Short": "Stap 1 van 3 · Bestel zoals een klant",
+    "boardTitle": "Je bestelling is net binnengekomen",
+    "boardArrived": "Ze kwam hier binnen zodra ze werd geplaatst, met de afhaaltijd. Tik op {button}.",
+    "boardReady": "Is het eten klaar? Tik dan op {button}. Je klant krijgt direct bericht."
   },
   "errorPage": {
     "notFoundTitle": "Pagina niet gevonden",

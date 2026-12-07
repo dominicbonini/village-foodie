@@ -21,7 +21,6 @@ import { StartEventDialog } from '@/components/shared/EventGateDialogs'   // eve
 import { ExtraWaitModal } from '@/components/shared/ExtraWaitModal'
 import { RejectOrderModal } from '@/components/shared/RejectOrderModal'
 import { isDemoIdentifier } from '@/lib/demo'
-import type { DemoWalkKitchen } from '@/lib/demo-walk-kitchen'   // demo-kitchen-2: the walkthrough's kitchen (inert unless a demo)
 import { DemoModeBanner } from '@/components/DemoModeBanner'
 import { DemoGetStarted } from '@/components/DemoGetStarted'
 import { useToasts } from '@/lib/useToasts'
@@ -94,12 +93,9 @@ type KdsView = 'window' | 'cook'
  * string, and the /kds route no longer has one. They are NOT credentials — they move to props only so
  * that route can supply them without a redirect.
  */
-// demo-kitchen-2 (7 December 2026): `demoWalk` — the demo walkthrough (/try/<slug>) mounts THIS screen for a demo truck,
-// showing only the orders the visitor placed in their tab (components/demo/DemoKitchen.tsx). 🔴 It takes effect ONLY when
-// the token is a demo's (`isDemoIdentifier`), so for an operator truck the prop is inert and this screen is unchanged.
-type KdsPageProps = { token?: string; vanId?: string; vanName?: string; demoWalk?: DemoWalkKitchen }
+type KdsPageProps = { token?: string; vanId?: string; vanName?: string }
 
-export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: vanNameProp, demoWalk }: KdsPageProps = {}) {
+export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: vanNameProp }: KdsPageProps = {}) {
   // ⚠️ `useParams` is OPTIONAL-TYPED NOW. On /kds/<kds_token> it returns `{ kds_token }` and has no
   // `token` key at all, so the prop is what carries it there. On the dashboard route it is the source.
   const routeParams = useParams<{ token?: string }>()
@@ -113,19 +109,6 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
   // The KDS is demo-ABLE rather than blocked: placing a customer order and watching the ticket land on the
   // kitchen screen is part of the loop we want a prospect to see. Only configuration is hidden below.
   const isDemo = isDemoIdentifier(token)
-  // demo-kitchen-2: the walkthrough's kitchen — a demo token AND the walkthrough's prop. False for every operator truck.
-  const walk = isDemo && demoWalk ? demoWalk : null
-  const inWalk = walk !== null
-  // The walkthrough's order filter, read through a ref so the fetch callbacks always see the tab's current keys.
-  const walkRef = useRef<DemoWalkKitchen | null>(walk)
-  useEffect(() => { walkRef.current = walk }, [walk])
-  /** demo-kitchen-2: only the orders THIS tab placed (normally one); the list unchanged when not in the walkthrough. */
-  const keepWalkOrders = useCallback((list: Order[]): Order[] => {
-    const w = walkRef.current
-    if (!w) return list
-    const keys = new Set(w.orderKeys())
-    return list.filter(o => keys.has(o.order_key))
-  }, [])
   // FIX 2 — one-time explainer the FIRST time a demo visitor opens the kitchen screen. A prospect arriving
   // here from the dashboard has no idea what a KDS is for; without a sentence of context it reads as "the
   // same orders again, differently". Remembered per token so it never nags. Lazy initialiser (not an
@@ -778,7 +761,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
         console.error(`[kds] ${rawOrders.length - incomingOrders.length} order(s) dropped by the event_id filter for ${requestedEventId} — Fixes 1 and 2 should have made this unreachable`)
       }
       for (const k of echoedBuzzerKeys(incomingOrders, peekPendingBuzzer)) delete pendingBuzzersRef.current[k]
-      setOrders(prev => applyPendingBuzzers(mergeOrders(prev, keepWalkOrders(incomingOrders)), peekPendingBuzzer))
+      setOrders(prev => applyPendingBuzzers(mergeOrders(prev, incomingOrders), peekPendingBuzzer))
       // 🔴 THE LIVE EVENT COLUMN, GUARDED. `data.vanPausedUntil` is `truck_events.paused_until` — the
       // value `set_paused` actually writes and the customer ordering gate actually reads. The old
       // `data.truck?.paused_until` is hardcoded `null` by the API, which is why the banner vanished
@@ -1602,7 +1585,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
     setShowCookingStep(data.vanShowCookingStep ?? false)
     setActiveVanCount(data.activeVanCount ?? null)
     // Fix 3's filter applies here too — same reasoning, same expectation that it can never fire.
-    setOrders(prev => applyPendingBuzzers(mergeOrders(prev, keepWalkOrders((data.orders ?? []).filter((o: Order) => !requestedEventId || o.event_id === requestedEventId))), peekPendingBuzzer))
+    setOrders(prev => applyPendingBuzzers(mergeOrders(prev, (data.orders ?? []).filter((o: Order) => !requestedEventId || o.event_id === requestedEventId)), peekPendingBuzzer))
     // The SECOND read path, and it had the identical defect. Same field, same guard — the guard is a
     // no-op here in practice (nothing can be pending before the PIN is accepted) but the two seeds must
     // not diverge; a field fixed in one place and not the other is how this class of bug survives.
@@ -1837,8 +1820,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
   // handover OFF here where HEAD gave it the window branch. That is the widening this change is for —
   // the stored preference now means something on every truck — and it is the only combination in which
   // an existing device renders differently. See docs/kds-two-switches-build-report.md.
-  // demo-kitchen-2: the walkthrough's kitchen is the MAKING screen — Start cooking → Ready — whatever this browser stored.
-  const handoverOn = inWalk ? false : (handoverPref ?? !showPaidStep)
+  const handoverOn = handoverPref ?? !showPaidStep
   const readyOn = readyPref ?? !handoverOn
   // `hidePayments` now means exactly "this screen does not do the handover step". Every existing
   // consumer — the cook-branch condition, partPaidRow, the money chips below — keeps its meaning,
@@ -1964,17 +1946,6 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
   // runs. This decides only whether an AMOUNT is printed.
   const hideAmounts = cardMode === 'cook'
 
-  // ── demo-kitchen-2 (7 December 2026): THE WALKTHROUGH'S TWO HOOKS (inert unless `walk`, i.e. a demo token + the prop) ──
-  // 1 · the visitor's orders and statuses — overlay included, so the guide moves the moment a button is pressed;
-  // 2 · a refetch when the walkthrough says another order was placed (the 60-second poll is too slow for a demo).
-  const walkStatusKey = inWalk ? overlayedOrders.map(o => `${o.order_key}:${o.status}`).join('|') : ''
-  useEffect(() => {
-    if (!walk?.onOrders) return
-    walk.onOrders(walkStatusKey ? walkStatusKey.split('|').map(p => { const i = p.lastIndexOf(':'); return { orderKey: p.slice(0, i), status: p.slice(i + 1) } }) : [])
-  }, [walk, walkStatusKey])
-  const walkRefresh = walk?.refreshSignal ?? 0
-  useEffect(() => { if (inWalk && walkRefresh > 0) fetchAllRef.current() }, [inWalk, walkRefresh])
-
   // (finishTimeOptions + ordersDueAfter moved into components/shared/EventFinishTimeModal as exported
   //  functions, so the dashboard's copy of this control cannot drift from this one. The modal takes the
   //  event and this screen's order list and derives both itself — see the modal below.)
@@ -2041,7 +2012,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
       <WebOfflineBanner />
 
       {/* App-lock overlay (per-device biometric/passcode) — no-op on web / when off. */}
-      {!inWalk && <AppLockGate />}
+      <AppLockGate />
 
       {/* ── Header ──────────────────────────────────────────────────────────────────────────────────
           🔴 THE SAFE-AREA INSET, AND IT IS THE SAME ONE AppHeader USES — NOT A SECOND MECHANISM.
@@ -2087,8 +2058,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
             visible text contained in the accessible name, and a voice-control user saying "Dashboard"
             must match. The `title` carries the longer wording for pointer users instead.
             ⚠️ POSITION, ICON AND VISIBLE TEXT ARE UNCHANGED — attributes only. */}
-        {/* demo-kitchen-2: not in the walkthrough — it is a link carrying the token, and it leaves the kitchen screen. */}
-        {!inWalk && <AppLink
+        <AppLink
           href={`/dashboard/${token}`}
           aria-label={t('header.dashboard')}
           title={t('header.backTitle')}
@@ -2096,7 +2066,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
         >
           <span aria-hidden>←</span>
           <span className="hidden sm:inline">{t('header.dashboard')}</span>
-        </AppLink>}
+        </AppLink>
         {/* ── 🔴 FIX 2 — THE NAME IS THE ONLY THING ON THIS ROW ALLOWED TO GIVE WAY ────────────────
             The collapsed row wrapped when a long truck+van name met three state badges, and collapsed is
             the state the operator is in all service. Every other item here is `shrink-0`: the badges are
@@ -2238,7 +2208,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
             breakpoint, which is exactly what "at wider widths nothing changes" forbids.
             ⚠️ Below `sm:` it is `display: none` and the opener below takes over. The two buttons are the
             SAME markup either way — nothing was duplicated, so they cannot drift. */}
-        {!inWalk && <div className="hidden sm:contents">
+        <div className="hidden sm:contents">
             <button
               onClick={() => { if (handoverOn) setReady(!readyOn) }}
               disabled={!handoverOn}
@@ -2282,7 +2252,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
                   rescinded for this switch deliberately, for exactly that reason. */}
               <span className="hidden sm:inline text-xs">{t('header.handover')}</span>
             </button>
-        </div>}
+        </div>
 
         {/* ── 🔴 PHONE WIDTH ONLY: ONE LABELLED CONTROL IN PLACE OF TWO BARE GLYPHS ─────────────────
             🔴 THE STATE IS ON THE BUTTON, NOT BEHIND IT. These two switches decide when a ticket
@@ -2313,17 +2283,17 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
             struck glyph fails to do. The accessible name says the state AND the action in words at both
             states, because the glyph is the only visible label. The handler is the original — enabling
             primes the audio, because enabling is the user gesture the browser requires. */}
-        {!inWalk && soundBtn('sm:hidden flex')}
+        {soundBtn('sm:hidden flex')}
         {/* SCREEN — WORDS. 🔴 THIS IS THE CONTROL COMING BACK OUT OF A PANEL, AND IT IS A CORRECTION.
             On web this is the ACQUISITION mechanism, not a display of one: Safari grants `wakeLock` only
             on a completed gesture and drops the lock on visibility loss, so re-acquiring must be one tap.
             Putting it behind `Screen & sound` last task made it three. `screenOnBtn` is the SAME function
             the `hidden sm:block` mount calls and `toggleKeepScreenOn` is untouched — only the label
             argument and the words-only flag differ. The label is the wide-width label, verbatim. */}
-        {!inWalk && <div className="sm:hidden shrink-0">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'), true)}</div>}
+        <div className="sm:hidden shrink-0">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'), true)}</div>
         {/* SCREEN SETTINGS — everything that is NOT changed mid-service. See the panel below for what is
             in it and why it is a sheet rather than an expanding row. */}
-        {!inWalk && <button
+        <button
           type="button"
           onClick={() => setPhoneOpen(v => !v)}
           aria-expanded={phoneOpen}
@@ -2333,7 +2303,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
           {/* ⚠️ A ROTATION, NOT A SECOND CHARACTER — U+25B4 would be a character class this file does not
               carry. `aria-expanded` above is what actually announces the state. */}
           <span aria-hidden className={`text-slate-400 transition-transform ${phoneOpen ? 'rotate-180' : ''}`}>▾</span>
-        </button>}
+        </button>
         {/* MANAGE EVENT — the same opener as the event bar's, which is `hidden sm:block` from the
             previous task, so it renders in exactly ONE place at any width. Same handler, same two state
             writes, same gate, same `aria-label` and `title`, same words.
@@ -2345,7 +2315,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
         {/* 🔴 `(!isDemo || isPaused)`, NOT `!isDemo` — THIS CARRIES THE ARM THE HEADER'S PAUSE BUTTON
             USED TO. With `Pause orders` off the header, a PAUSED DEMO reaches Resume only through this
             menu, so the opener has to admit exactly the case the old button's gate admitted. */}
-        {activeEvent && (!isDemo || isPaused) && !inWalk && (
+        {activeEvent && (!isDemo || isPaused) && (
           <button
             onClick={() => { setEventNoteInput(activeEvent.customer_note || ''); setShowEventMenu(true) }}
             aria-label={t('header.manageEvent')}
@@ -2397,13 +2367,13 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
             due-to-cook setting — sound detail. The phone's expander is `Screen settings` because there
             it really does hold the view and step controls too; the two names differ because the two
             panels differ, and a button that overstates its contents is how an operator learns to guess. */}
-        {!inWalk && <button
+        <button
           onClick={() => setDeviceOpen(true)}
           title={t('header.soundSettingsTitle')}
           className="hidden sm:flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors shrink-0"
         >
           {t('header.soundSettings')}
-        </button>}
+        </button>
 
         {/* ⚠️ `basis-0` SO IT CANNOT FORCE A WRAP. As a bare `flex-1` this spacer has an `auto` basis; on
             a wrapping row that lets it claim width and push the next chip onto a new line while space
@@ -2459,7 +2429,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
             handler, its `aria-pressed` and its classes are byte-identical, only its position moved.
             ⚠️ It keeps `hidden sm:block`, so the phone row is untouched; the phone's own `sm:hidden`
             mount on the expanded line is a separate call to the same helper and is not touched either. */}
-        {!inWalk && <div className="hidden sm:block shrink-0">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'))}</div>}
+        <div className="hidden sm:block shrink-0">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'))}</div>
 
         {/* ── "Open cook screen" REMOVED — IT BECAME A LINK THAT LIED. ──────────────────────────────
             🔴 It opened `?view=cook` in a second tab, and `?view=cook` is no longer read by anything:
@@ -2498,7 +2468,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
             mount, so the two can never drift. ⚠️ THE TWO ARE STILL ADJACENT — `Screen on` moved into the
             slot `Pause orders` vacated, a few lines up, so the pair simply swapped order. Nothing else
             renders between them. */}
-        {!inWalk && soundBtn('hidden sm:flex')}
+        {soundBtn('hidden sm:flex')}
 
         {/* ── 🔴 THE EXPANDED REGION — IN NORMAL FLOW, PUSHING THE BOARD DOWN ──────────────────────
             🔴 `w-full` INSIDE THE HEADER'S OWN `flex-wrap` ROW. It is an ordinary flex child claiming the
@@ -2516,7 +2486,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
             effect is immediate and the words earn nothing.
             🔴 STATE LIVES INSIDE THE CHIP — `Ready step On`, `Payment & handover Off`, and line 4's
             control the same way. That pattern is what removed the need for badges on the row. */}
-        {phoneOpen && !inWalk && (
+        {phoneOpen && (
           <div className="w-full sm:hidden flex flex-col gap-2 pt-1">
             {/* 🔴 TWO HEADINGS, ON INSTRUCTION, AND BETWEEN THEM THEY COVER THE WHOLE REGION. `View
                 settings` governs what follows until `Sound settings` — the two display segments AND the
@@ -2688,7 +2658,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
           orange identity strip wedged between two of those would break an ordering the operator is meant
           to be able to rely on. This is a persistent statement about the whole screen, so it sits
           directly under the header, where it was directly over it. */}
-      {isDemo && !inWalk && <DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} eventSlug={(truck as { slug?: string | null } | null)?.slug ?? null} />} />}
+      {isDemo && <DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} eventSlug={(truck as { slug?: string | null } | null)?.slug ?? null} />} />}
 
       {/* ── THE BANNER STACK — ONE CONTAINER, DIRECTLY UNDER THE HEADER ───────────────────────────
           🔴 THE WAKE-LOCK BAR USED TO RENDER HERE AND THE REST RENDERED FURTHER DOWN, so on a phone the
@@ -2761,7 +2731,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
         )}
         {/* Keep-screen-on prompt — full-width bar right under the header, unmissable on the cook screen. Shows
             only when the pref is on but the lock isn't held; the operator's first tap dismisses AND acquires it. */}
-        {!inWalk && <KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={() => { void applyKeepScreenOn(true) }} />}
+        <KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={() => { void applyKeepScreenOn(true) }} />
         {extraWaitMins > 0 && (
           <div className="bg-amber-500 text-white text-sm font-medium px-4 py-2.5 flex items-center justify-between flex-shrink-0">
             <span>{t('banner.extraWait', { mins: String(extraWaitMins) })}</span>
@@ -2869,7 +2839,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
               `sm:` and above it is untouched — a flex child is blockified, so `display:block` is what it
               already computed to, and the words, the border, the position and the gate are unchanged. */}
           {/* 🔴 `(!isDemo || isPaused)` — see the phone opener. A paused demo must reach Resume. */}
-          {(!isDemo || isPaused) && !inWalk && (
+          {(!isDemo || isPaused) && (
             <button onClick={() => { setEventNoteInput(activeEvent.customer_note || ''); setShowEventMenu(true) }}
               aria-label={t('header.manageEvent')}
               title={t('header.manageEventTitle')}
@@ -3249,7 +3219,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
 
       {/* FIX 2 — DEMO kitchen-screen explainer. Fixed-height flex shell per the reference manual, though
           it's short enough not to need the scroller; kept for consistency with the other demo modals. */}
-      {isDemo && showKdsIntro && !inWalk && (
+      {isDemo && showKdsIntro && (
         <div className="fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-4"
           onClick={dismissKdsIntro}>
           <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl p-6 flex flex-col gap-3"

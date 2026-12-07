@@ -25,5 +25,8 @@
     "sub": "Jaribio lako bila malipo linaanza unapojisajili."
   },
   "cashIcon": "💵",
-  "walkBanner": "Majaribio · hii ni menyu yako, jinsi wateja wako watakavyoiona. Hakuna kinachotozwa na hakuna barua pepe zinazotumwa."
+  "walkBanner": "Majaribio · hii ni menyu yako, jinsi wateja wako watakavyoiona. Hakuna kinachotozwa na hakuna barua pepe zinazotumwa.",
+  "slimBanner": "Majaribio · hakuna malipo",
+  "slimStart": "Anza bila malipo →",
+  "marker": "Majaribio"
 }

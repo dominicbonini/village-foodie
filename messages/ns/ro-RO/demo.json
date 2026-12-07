@@ -25,5 +25,8 @@
     "sub": "Perioada de probă gratuită începe când vă creați contul."
   },
   "cashIcon": "💵",
-  "walkBanner": "Demo · acesta este meniul dumneavoastră, așa cum îl vor vedea clienții. Nu se încasează nimic și nu se trimit e-mailuri."
+  "walkBanner": "Demo · acesta este meniul dumneavoastră, așa cum îl vor vedea clienții. Nu se încasează nimic și nu se trimit e-mailuri.",
+  "slimBanner": "Demo · nu se încasează nimic",
+  "slimStart": "Start gratuit →",
+  "marker": "Demo"
 }

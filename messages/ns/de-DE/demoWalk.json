@@ -40,5 +40,9 @@
   "failed": "Das hat nicht geklappt – bitte versuchen Sie es erneut.",
   "backToMenu": "Zurück zur Speisekarte",
   "formNote": "Das ist eine Demo: Niemandem wird etwas berechnet und nichts wird verschickt – Sie müssen also keine E-Mail-Adresse angeben.",
-  "namePlaceholder": "Alex"
+  "namePlaceholder": "Alex",
+  "step1Short": "Schritt 1 von 3 · Bestellen Sie wie ein Kunde",
+  "boardTitle": "Ihre Bestellung ist gerade eingegangen",
+  "boardArrived": "Sie ist hier eingegangen, sobald sie aufgegeben wurde – mit ihrer Abholzeit. Tippen Sie auf „{button}“.",
+  "boardReady": "Wenn das Essen fertig ist, tippen Sie auf „{button}“. Ihr Kunde wird sofort benachrichtigt."
 }

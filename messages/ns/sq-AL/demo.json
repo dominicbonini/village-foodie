@@ -25,5 +25,8 @@
     "sub": "Prova juaj falas fillon kur regjistroheni."
   },
   "cashIcon": "💵",
-  "walkBanner": "Demo · kjo është menuja juaj, ashtu siç do ta shohin klientët tuaj. Nuk tërhiqet asnjë pagesë dhe nuk dërgohet asnjë email."
+  "walkBanner": "Demo · kjo është menuja juaj, ashtu siç do ta shohin klientët tuaj. Nuk tërhiqet asnjë pagesë dhe nuk dërgohet asnjë email.",
+  "slimBanner": "Demo · pa asnjë pagesë",
+  "slimStart": "Fillo falas →",
+  "marker": "Demo"
 }

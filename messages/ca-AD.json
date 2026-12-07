@@ -1578,7 +1578,10 @@
       "sub": "La prova gratuïta comença quan et registres."
     },
     "cashIcon": "💶",
-    "walkBanner": "Demostració · aquesta és la teva carta, tal com la veuran els teus clients. No es cobra res i no s’envia cap correu electrònic."
+    "walkBanner": "Demostració · aquesta és la teva carta, tal com la veuran els teus clients. No es cobra res i no s’envia cap correu electrònic.",
+    "slimBanner": "Demostració · no es cobra res",
+    "slimStart": "Comença gratis →",
+    "marker": "Demostració"
   },
   "userMenu": {
     "menuLabel": "Menú d’usuari",
@@ -7206,8 +7209,8 @@
     "heading": "La teva demostració està a punt",
     "intro": "Aquí tens l’enllaç a la demostració que hem creat a partir de la teva carta. Fes-hi una comanda com si fossis un dels teus clients i mira com arriba a la teva pantalla de cuina. No cal iniciar la sessió: només has de tocar l’enllaç.",
     "button": "Obre la meva demostració",
-    "deletion": "Com que és una demostració, no la conservem: la suprimirem el {date}, juntament amb la carta que vas pujar. Si la vols més temps, prem «Desa la meva carta» a la demostració i la conservarem 14 dies.",
-    "deletionSoon": "Com que és una demostració, no la conservem: la suprimirem d’aquí a 24 hores, juntament amb la carta que vas pujar. Si la vols més temps, prem «Desa la meva carta» a la demostració i la conservarem 14 dies."
+    "deletion": "Com que és una demostració, no la conservem: la suprimirem el {date}, juntament amb la carta que vas pujar. Per conservar la teva carta, toca «Comença gratis i conserva la meva carta» a la demostració abans que se suprimeixi.",
+    "deletionSoon": "Com que és una demostració, no la conservem: la suprimirem d’aquí a 24 hores, juntament amb la carta que vas pujar. Per conservar la teva carta, toca «Comença gratis i conserva la meva carta» a la demostració abans que se suprimeixi."
   },
   "demoFollowup": {
     "subject": "Gràcies per provar HatchGrab",
@@ -7260,7 +7263,11 @@
     "failed": "No ha funcionat. Torna-ho a provar.",
     "backToMenu": "Torna a la carta",
     "formNote": "Això és una demostració: no es cobra res a ningú i no s’envia res, així que no cal que hi posis cap correu electrònic.",
-    "namePlaceholder": "Laia"
+    "namePlaceholder": "Laia",
+    "step1Short": "Pas 1 de 3 · Fes la comanda com un client",
+    "boardTitle": "La teva comanda acaba d’arribar",
+    "boardArrived": "Ha arribat aquí en el moment de fer-la, amb l’hora de recollida. Toca {button}.",
+    "boardReady": "Quan el menjar estigui a punt, toca {button}. El teu client rep l’avís a l’instant."
   },
   "errorPage": {
     "notFoundTitle": "No s’ha trobat la pàgina",
