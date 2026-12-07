@@ -342,9 +342,9 @@ const SUBMIT = (extra = {}) => ({ truckId: 'test-kitchen', ...CUSTOMER, slot: '1
     // version set aside only footer-1's first commit, so footer-1c's later edit to LandingFooter.tsx failed this check.)
     const SCOPE = ['components', 'app/(app)', 'lib/email.ts', 'lib/printing', 'lib/order-charge-lines.ts', 'lib/receipt.ts']
     const gitLines = (...a) => execFileSync('git', a, { cwd: REPO, encoding: 'utf8' }).trim().split('\n').filter(Boolean)
-    // ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026, docs/demo-kitchen-2-report.md): its commits (subject "demo-kitchen-2…": the demo
+    // ⚠️ RE-PINNED (demo-kitchen-2 and -3, 7 December 2026, docs/demo-kitchen-2-report.md, docs/demo-kitchen-3-report.md): their commits (subject "demo-kitchen-2…" / "demo-kitchen-3…": the demo
     // walkthrough's real kitchen screen, its gates, the demo email) are set aside the same way — git ORs the two --grep patterns.
-    const others = gitLines('log', '--format=', '--name-only', '--invert-grep', '--grep=^footer-1', '--grep=^demo-kitchen-2', `${START}..HEAD`, '--', ...SCOPE)
+    const others = gitLines('log', '--format=', '--name-only', '--invert-grep', '--grep=^footer-1', '--grep=^demo-kitchen-2', '--grep=^demo-kitchen-3', `${START}..HEAD`, '--', ...SCOPE)
     const uncommitted = gitLines('diff', '--name-only', 'HEAD', '--', ...SCOPE)
     const changed = [...new Set([...others, ...uncommitted])].sort().join('\n')
     t('no screen, email, ticket or CSV code changed since START (components/, every page, the email and ticket builders): only where the notes are stored', changed === '', changed)

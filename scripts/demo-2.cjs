@@ -510,7 +510,7 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     const dash = read('app/(app)/dashboard/[token]/page.tsx')
     t('the dashboard honours `demoWalk` only for a demo token (walk = isDemo && demoWalk) — inert for every operator truck; as a page it still takes `params`',
       /const walk=isDemo&&demoWalk\?demoWalk:null/.test(dash) && /const inWalk=walk!==null/.test(dash) && /const isDemo=token\.startsWith\('demo-'\)/.test(dash)
-      && /const routeToken=params\?use\(params\)\.token:''\s*\n\s*const token=tokenProp\?\?routeToken/.test(dash))
+      && /export default function DashboardPage\(\{params,demoWalk\}:\{params:Promise<\{token:string\}>;demoWalk\?:DemoWalk\}\) \{\s*\n\s*const\{token\}=use\(params\)/.test(dash))
     t('…in the walkthrough it shows ONLY this tab\'s orders (both places the board takes orders), shows the Ready step, and never restarts the demo or rewrites the address',
       (dash.match(/mergeOrders\(prev,keepWalkOrders\(/g) || []).length === 2 && (dash.match(/effectiveOrderReady=\{inWalk\|\|effectiveOrderReady\}/g) || []).length === 2
       && /if\(!isDemo\|\|inWalk\)return/.test(dash) && /if\(typeof window==='undefined'\|\|inWalk\)return/.test(dash) && /const demoFirstOpenPending=!!\(isDemo&&!inWalk&&/.test(dash) && /if\(!w\)return list/.test(dash))
@@ -525,7 +525,7 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     const walk = read('components/demo/DemoWalkthrough.tsx'), board = read('components/demo/DemoBoard.tsx'), tryPage = read('app/(app)/try/[slug]/page.tsx'), dPage = read('app/(app)/try/[slug]/dashboard/page.tsx'), tok = read('lib/demo-kitchen-token.ts')
     t('the walkthrough mounts the REAL dashboard (phone: inline, full screen; laptop: /try/<slug>/dashboard framed on the right) — the kitchen-screen mount is gone',
       /<DemoBoard token=\{kitchenToken\} slug=\{slug\} mode="inline"/.test(walk) && /src=\{`\/try\/\$\{encodeURIComponent\(slug\)\}\/dashboard`\}/.test(walk) && !/DemoKitchen|\/kitchen`/.test(walk)
-      && /import DashboardPage from '@\/app\/\(app\)\/dashboard\/\[token\]\/page'/.test(board) && /<DashboardPage token=\{token\} demoWalk=\{walk\} \/>/.test(board)
+      && /import DashboardPage from '@\/app\/\(app\)\/dashboard\/\[token\]\/page'/.test(board) && /<DashboardPage params=\{params\} demoWalk=\{walk\} \/>/.test(board) && /const params = useMemo\(\(\) => Promise\.resolve\(\{ token \}\), \[token\]\)/.test(board)
       && !fs.existsSync(path.join(kit.REPO, 'components/demo/DemoKitchen.tsx')) && !fs.existsSync(path.join(kit.REPO, 'app/(app)/try/[slug]/kitchen/page.tsx')))
     t('the kitchen screen is back to its pre-demo-kitchen-2 self, byte for byte (no walkthrough mode left in it)', read('app/(app)/dashboard/[token]/kds/page.tsx') === DK2.atStart('app/(app)/dashboard/[token]/kds/page.tsx'))
     t('the token is resolved on the server from the slug, demo trucks only (slug, truck id and token all `demo-`), and only on the board views',

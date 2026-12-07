@@ -177,7 +177,10 @@ async function checks(code, quiet) {
   const lib = fs.readFileSync(path.join(REPO, 'lib/admin-payload.ts'), 'utf8')
   const libCode = lib.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
   t('🔴 lib/admin-payload.ts: no loop with an await in it, and getCountrySettingsMany called exactly once', !/for\s*\([^)]*\)\s*\{[^}]*await/.test(libCode) && (libCode.match(/getCountrySettingsMany\(/g) || []).length === 1, (libCode.match(/getCountrySettingsMany\(/g) || []).length)
-  t('section=discovery sends only the six fields the page reads', /\.select\('id, name, hatchgrab_truck_id, show_on_vf, show_on_hg, excluded'\)/.test(lib))
+  // ⚠️ RE-PINNED (demo-kitchen-3, 7 December 2026, docs/demo-kitchen-3-report.md): Admin › Trucks' new Created / Country column reads two more
+  // discovery fields, created_at and country — still only what the page reads (the trucks read gains created_at likewise).
+  t('section=discovery sends only the fields the page reads (the six, plus created_at and country for Admin › Trucks\' Created / Country)', /\.select\('id, name, hatchgrab_truck_id, show_on_vf, show_on_hg, excluded, created_at, country'\)/.test(lib)
+    && /data-truck-created>\{whenUK\(created\)\}/.test(fs.readFileSync(path.join(REPO, 'app/(app)/admin/page.tsx'), 'utf8')))
   const page = fs.readFileSync(path.join(REPO, 'app/(app)/admin/page.tsx'), 'utf8')
   const load = page.slice(page.indexOf('  const load = async ('), page.indexOf('  const update = async (truckId'))
   t('🔴 the page no longer asks check_admin before loading', !/section=check_admin/.test(page))

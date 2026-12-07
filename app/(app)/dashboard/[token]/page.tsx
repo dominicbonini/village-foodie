@@ -252,12 +252,11 @@ async function pruneStaleEventCache(tz: string): Promise<void> {
 const AUTO_RESTART_COOLDOWN_MS = 120_000
 
 // demo-kitchen-3 (7 December 2026, docs/demo-kitchen-3-report.md): the demo walkthrough (/try/<slug>) mounts THIS page for a demo
-// truck, with the token resolved on the server and handed down as a prop (as /kds/<kds_token> mounts the kitchen screen), and
-// `demoWalk` — only the orders the visitor placed in their tab. 🔴 Both take effect ONLY for a demo token (`demo-`), so an operator's
-// dashboard is unchanged: as a page it receives `params` exactly as before.
-export default function DashboardPage({params,token:tokenProp,demoWalk}:{params?:Promise<{token:string}>;token?:string;demoWalk?:DemoWalk}) {
-  const routeToken=params?use(params).token:''
-  const token=tokenProp??routeToken
+// truck — `params` a resolved promise of the token the server looked up from the slug (as /kds/<kds_token> hands the kitchen screen
+// its token), and `demoWalk`: only the orders the visitor placed in their tab. 🔴 `demoWalk` takes effect ONLY for a demo token
+// (`demo-`), so an operator's dashboard is unchanged; as a page it receives `params` exactly as before.
+export default function DashboardPage({params,demoWalk}:{params:Promise<{token:string}>;demoWalk?:DemoWalk}) {
+  const{token}=use(params)
   // ── DEMO MODE ────────────────────────────────────────────────────────────────────────────────────────
   // The prospect demo runs on THIS page (one dashboard, one codebase — every future improvement lands in
   // the demo for free), so demo differences are conditional rendering, never a fork.

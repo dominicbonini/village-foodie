@@ -216,7 +216,9 @@ async function besideButton(k, label) {
     const browser = await pw[engine].launch()
     try {
       // ── 1 · the slim strip at 320 px in EVERY language: one line, ~28 px, the button never cut ──
-      {
+      // (HG_SKIP_320=1 skips it — ~120 page loads — for a re-run after a change that does not touch the order page; said in the output.)
+      if (process.env.HG_SKIP_320) console.log(`  · ${engine} 320: skipped (HG_SKIP_320)`)
+      else {
         const ctx = await browser.newContext({ viewport: { width: 320, height: 640 }, deviceScaleFactor: 1 })
         const bad = []
         for (const locale of LOCALES) {

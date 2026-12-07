@@ -94,10 +94,14 @@ export function DemoBoard({ token, slug, mode, refreshSignal = 0, onStatuses }: 
   const label = target === 'confirm' ? tCard('confirm') : target === 'ready' ? tCard('ready') : null
   const body = target === 'confirm' ? t('boardArrived', { button: label ?? '' }) : t('boardReady', { button: label ?? '' })
 
+  // The page reads its token from `params`, as Next hands it to every page: a resolved promise, made once per token (a new one each
+  // render would suspend for ever).
+  const params = useMemo(() => Promise.resolve({ token }), [token])
+
   return (
     <div ref={box} className="relative w-full h-full" data-demo-board={mode}>
       <Suspense fallback={null}>
-        <DashboardPage token={token} demoWalk={walk} />
+        <DashboardPage params={params} demoWalk={walk} />
       </Suspense>
       {label && newest && <GuideBubble container={box} cardId={orderAnchorId(newest.orderKey, true)} buttonLabel={label} step={t('step2')}
         title={target === first ? t('boardTitle') : null} body={body} />}
