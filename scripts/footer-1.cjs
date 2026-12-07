@@ -16,7 +16,13 @@
 //   4b · footer-1c (30 November 2026, docs/footer-1c-report.md): the wordmark links home — on the real /uk, /de, /ae landings, the unlisted
 //       preview and /uk/features the footer link's href and accessible name are the header logo's; the link's one CSS rule;
 //       cssBefore1c(today) === the stylesheet at FOOTER1C~1
-// The phone footer's pixel identity and the desktop / tablet / RTL renders are proved in a browser, by hand (docs/footer-1-report.md §4–5).
+//   5 · footer-mobile-1 (7 December 2026, docs/footer-mobile-1-report.md): the phone footer to Dominic's phone design, CSS only — the
+//       ≤720px block's grid (wordmark · badges on one row · three headed columns · divider · centred bottom line · centred pill), only
+//       today's colours; cssBeforeM1(today) === the stylesheet at FOOTERM1~1 (every byte outside the phone block, the desktop and tablet
+//       blocks included, unchanged); the component renders byte-identically to FOOTERM1~1's for every combination (comments only).
+//       ⚠️ Section 3's four phone checks describe the phone footer BEFORE footer-mobile-1 and read cssBeforeM1(today) since then.
+// The phone footer's pixel identity and the desktop / tablet / RTL renders are proved in a browser, by hand (docs/footer-1-report.md §4–5;
+// footer-mobile-1: docs/footer-mobile-1/shots.cjs).
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS harness, like every scripts/*.cjs */
 'use strict'
 require('./_harness-tmp.cjs')
@@ -89,7 +95,8 @@ const GLOBE = /<svg class="cc-globe"[^>]*>[\s\S]*?<\/svg>/g
   // ══ 3 ══
   head('3 · the stylesheet')
   const css = read(CSS_FILE)
-  const phone = (css.match(/@media\(max-width:720px\)\{\n  \.hg-landing \.foot-grid \{ flex-direction: column;[\s\S]*?\n\}\n/) || [''])[0]
+  // 🔁 footer-mobile-1 replaced this phone block: these four checks now read the stylesheet as it was before it (cssBeforeM1); §5 checks today's.
+  const phone = (FT1.cssBeforeM1(css).match(/@media\(max-width:720px\)\{\n  \.hg-landing \.foot-grid \{ flex-direction: column;[\s\S]*?\n\}\n/) || [''])[0]
   t('phone: the groups dissolve (display: contents) and the headings are visually hidden, still read by a screen reader', /\.hg-landing \.foot-group \{ display: contents; \}/.test(phone) && /\.hg-landing \.foot-h \{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset\(50%\); white-space: nowrap; \}/.test(phone) && !/\.foot-h \{[^}]*display: none/.test(phone))
   t('phone: every link and the country menu a 44px cell, as before (four to a row, unchanged)', /\.hg-landing \.foot-group > a, \.hg-landing \.foot-links > \.cc \{ display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; line-height: 1\.2; overflow-wrap: anywhere; hyphens: auto; \}/.test(phone) && /\.foot-links \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\); gap: 0 8px;/.test(phone))
   t('phone: painted "Features · Pricing · FAQ · About / Privacy · Terms · Contact · GB" — Legal 1, Contact 2, the menu 3', /\.foot-group:nth-child\(3\) > a \{ order: 1; \}/.test(phone) && /\.foot-group:nth-child\(2\) > a:last-child \{ order: 2; \}/.test(phone) && /\.foot-links > \.cc \{ order: 3; \}/.test(phone))
@@ -140,6 +147,38 @@ const GLOBE = /<svg class="cc-globe"[^>]*>[\s\S]*?<\/svg>/g
   }
   t('cssBefore1c(today) === the stylesheet at FOOTER1C~1, byte for byte (footer-1c is exactly its hunk)', FT1.cssBefore1c(css) === git('show', `${FT1.FOOTER1C}~1:${CSS_FILE}`))
   t('footer-1c changed only the footer and its stylesheet', git('show', '--name-only', '--format=', FT1.FOOTER1C).trim().split('\n').sort().join() === [CSS_FILE, 'components/landing/LandingFooter.tsx'].sort().join())
+
+  // ══ 5 ══
+  head('5 · footer-mobile-1: the phone footer to Dominic\'s phone design (CSS only)')
+  const m1 = (css.match(/\n@media\(max-width:720px\)\{\n  \.hg-landing footer \{ padding: 2\.5rem 0 2rem; \}[\s\S]*?\n\}\n/) || [''])[0]
+  const m1Rules = m1.replace(/\/\*[\s\S]*?\*\//g, '')
+  t('the phone block is there, up to 720px (the desktop block from 721px is its exact complement)', !!m1 && !!desk)
+  t('one grid on .foot-wrap: "brand brand brand" / "apps apps apps" / "c1 c2 c3" / "base base base" / "cc cc cc", three minmax(0, 1fr) columns; .foot-grid, .foot-right, .foot-links dissolve',
+    /\.hg-landing \.foot-wrap \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); column-gap: 1rem;\s*grid-template-areas: "brand brand brand" "apps apps apps" "c1 c2 c3" "base base base" "cc cc cc"; \}/.test(m1) && /\.hg-landing \.foot-grid, \.hg-landing \.foot-right, \.hg-landing \.foot-links \{ display: contents; \}/.test(m1))
+  t('the badges on one row under the wordmark: .foot-apps keeps its flex row and its flex-wrap (a pair wider than the screen wraps, never overflows); 12px between them (Apple: 10px)',
+    /\.hg-landing \.foot-apps \{ grid-area: apps; margin-top: 1\.5rem; gap: \.75rem; \}/.test(m1) && /\n\.hg-landing \.foot-apps \{ display: flex; flex-wrap: wrap; gap: 1\.25rem; \}\n/.test(css) && !/flex-direction: column|justify-content: center/.test((/\.foot-apps \{[^}]*\}/.exec(m1) || [''])[0]))
+  t('the three columns side by side — Product · Company · Legal in c1 · c2 · c3 — the headings visible (bold, white), every label wraps inside its column',
+    [1, 2, 3].every(n => m1.includes(`.hg-landing .foot-group:nth-child(${n}) { grid-area: c${n}; }`)) && /\.hg-landing \.foot-group \{ display: flex; flex-direction: column; align-items: flex-start; min-width: 0;/.test(m1)
+    && /\.hg-landing \.foot-h \{[^}]*font-weight: 600;[^}]*color: #fff;[^}]*overflow-wrap: break-word;[^}]*line-break: strict; \}/.test(m1) && !/\.foot-h \{[^}]*(position: absolute|clip-path|display: none)/.test(m1)
+    && /\.hg-landing \.foot-group > a \{[^}]*max-width: 100%; overflow-wrap: break-word; hyphens: auto; line-break: strict; \}/.test(m1))
+  t('no reordering on the phone any more (no `order`): the columns read in the DOM\'s order, as the Tab key meets them', !/\border:/.test(m1Rules))
+  t('the bottom line: one centred line, the copyright · the Village Foodie line (a CSS dot, not read aloud), above the divider\'s padding',
+    /\.hg-landing \.foot-base \{ grid-area: base; display: block; margin-top: 2\.25rem; padding-top: 1\.5rem; text-align: center;/.test(m1) && m1.includes('.hg-landing .foot-base .vf::before { content: "\\00a0·\\0020"; content: "\\00a0·\\0020" / ""; color: #7C8698; }'))
+  t('the country pill centred under it (grid-area: cc): the desktop\'s pill — globe + code, the flag and chevron hidden — 2rem tall with a 44px tap area',
+    /\.hg-landing \.foot-links > \.cc \{ grid-area: cc; justify-self: center; margin-top: 1\.25rem; \}/.test(m1) && /\.hg-landing footer \.cc-btn \{ position: relative; height: 2rem; min-height: 0; padding: 0 \.8rem; gap: \.4rem; border: 1px solid rgba\(255,255,255,\.18\); border-radius: 999px; \}/.test(m1)
+    && /\.hg-landing footer \.cc-btn::after \{ content: ""; position: absolute; inset: -6px 0; \}/.test(m1) && /\.hg-landing footer \.cc-globe \{ display: block;/.test(m1) && /\.hg-landing footer \.cc-btn \.cc-flag, \.hg-landing footer \.cc-btn \.cc-chev \{ display: none; \}/.test(m1))
+  t('the wordmark as it is: no size or centring rule on the phone (it sits at the start — the right in RTL)', !/foot-logo/.test(m1Rules) && !/foot-brand \{[^}]*(justify|text-align)/.test(m1Rules))
+  const m1Colours = [...m1Rules.matchAll(/#[0-9A-Fa-f]{3,6}\b|rgba?\([^)]*\)/g)].map(m => m[0])
+  t(`only today\'s footer colours (${[...new Set(m1Colours)].join(', ')}): #fff, the bottom line\'s #7C8698, the flags\' rgba(255,255,255,.18) — no background`, m1Colours.every(c => ['#fff', '#7C8698', 'rgba(255,255,255,.18)'].includes(c)) && !/background/.test(m1Rules))
+  t('cssBeforeM1(today) === the stylesheet at FOOTERM1~1, byte for byte — footer-mobile-1 is exactly its hunks, all inside the phone block', FT1.cssBeforeM1(css) === git('show', `${FT1.FOOTERM1}~1:${CSS_FILE}`))
+  const prevCss = git('show', `${FT1.FOOTERM1}~1:${CSS_FILE}`)
+  const blk = (c, re) => (c.match(re) || [''])[0]
+  const DESK = /@media not all and \(max-width:720px\)\{\n[\s\S]*?\n\}\n/, TAB = /@media \(min-width:720\.015625px\) and \(max-width:899\.5px\)\{\n[\s\S]*?\n\}\n/, WIDE = /@media not all and \(max-width:899\.5px\)\{\n[\s\S]*?\n\}\n/
+  t('the desktop (721px+), tablet and wide blocks are byte-identical to FOOTERM1~1\'s', [DESK, TAB, WIDE].every(re => blk(css, re) && blk(css, re) === blk(prevCss, re)))
+  t('footer-mobile-1 changed only landing.css and LandingFooter.tsx', git('show', '--name-only', '--format=', FT1.FOOTERM1).trim().split('\n').sort().join() === [CSS_FILE, 'components/landing/LandingFooter.tsx'].sort().join())
+  const PREV = await kit.bundle('ft1-prev-m1', git('show', `${FT1.FOOTERM1}~1:components/landing/LandingFooter.tsx`))
+  const diffM1 = combos.filter(p => kit.renderStatic(kit.h(NOW.LandingFooter, p)) !== kit.renderStatic(kit.h(PREV.LandingFooter, p)))
+  t(`the markup is unchanged: today\'s footer renders byte-identically to FOOTERM1~1\'s in all ${combos.length} combinations (LandingFooter.tsx: comments only)`, !diffM1.length, diffM1.slice(0, 3))
 
   console.log(`\nfooter-1: ${pass} passed, ${fail} failed`)
   process.exit(fail ? 1 : 0)

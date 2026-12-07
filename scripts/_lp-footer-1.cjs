@@ -17,6 +17,11 @@
 //     harness that calls cssAsBefore (compare-ux-1, cwv-1, site-chrome-1) gets the stylesheet before both, with no re-pin of its own.
 //   cssBefore1b(css) — footer-1c's hunks (FOOTER1C, the link's one rule) then footer-1b's put back: the stylesheet as footer-1 left it.
 //   cssBefore1c(css) — only footer-1c's hunks put back: the stylesheet as footer-1b left it.
+//   cssBeforeM1(css) — footer-mobile-1 (7 December 2026, docs/footer-mobile-1-report.md; CSS only): the phone footer to Dominic's phone
+//     design, its landing.css hunks (FOOTERM1 — the max-width:720px footer block rewritten) put back: the stylesheet as footer-1c left it.
+//     It is put back FIRST of all, the newest, by every function above — so cssAsBefore, cssBefore1b and cssBefore1c still return the
+//     stylesheet before footer-1 / footer-1b / footer-1c, and every harness that calls them needs no re-pin of its own. footer-mobile-1
+//     changed no markup (LandingFooter.tsx: comments only), so asBefore is unchanged.
 //   LANDED — footer-1 is in this tree (so a harness run on an older worktree leaves its input alone).
 const fs = require('fs'), path = require('path')
 const { execFileSync } = require('child_process')
@@ -24,7 +29,8 @@ const REPO = path.resolve(__dirname, '..')
 const CSS_FILE = 'app/(public)/(site)/landing/landing.css'
 const FOOTER1 = 'ceb01114'   // the footer-1 code commit (its landing.css hunks)
 const FOOTER1B = '9a7826f8'  // footer-1b (CSS only): its landing.css hunks, put back before FOOTER1's
-const FOOTER1C = '9f7bb969'  // footer-1c (the logo's link home): its landing.css hunk, put back first of all
+const FOOTER1C = '9f7bb969'  // footer-1c (the logo's link home): its landing.css hunk, put back after footer-mobile-1's
+const FOOTERM1 = 'c90edf5a'  // footer-mobile-1 (the phone footer, CSS only): its landing.css hunks, put back first of all
 const LANDED = /className="foot-group"/.test(fs.readFileSync(path.join(REPO, 'components/landing/LandingFooter.tsx'), 'utf8'))
 
 const A = '<a [^>]*>[^<]*</a>'
@@ -66,11 +72,14 @@ function undo(css, commit) {
 // footer-1b is in this tree when its 900px block is (a tree between the two commits has only footer-1's hunks to put back).
 const LANDED_1B = () => /\n@media not all and \(max-width:899\.5px\)\{\n/.test(fs.readFileSync(path.join(REPO, CSS_FILE), 'utf8'))
 const LANDED_1C = () => /\n\.hg-landing \.foot-home \{ display: block; width: fit-content; text-decoration: none; \}\n/.test(fs.readFileSync(path.join(REPO, CSS_FILE), 'utf8'))
-function cssBefore1c(css) { return LANDED_1C() ? undo(css, FOOTER1C) : String(css) }
+// footer-mobile-1 is in this tree when its phone block is.
+const LANDED_M1 = () => /\n\/\* ── 🔴 footer-mobile-1 \(7 December 2026, Dominic's phone design\)/.test(fs.readFileSync(path.join(REPO, CSS_FILE), 'utf8'))
+function cssBeforeM1(css) { return LANDED_M1() ? undo(css, FOOTERM1) : String(css) }
+function cssBefore1c(css) { const c = cssBeforeM1(css); return LANDED_1C() ? undo(c, FOOTER1C) : c }
 function cssBefore1b(css) { const c = cssBefore1c(css); return LANDED_1B() ? undo(c, FOOTER1B) : c }
 function cssAsBefore(css) {
   if (!LANDED) return String(css)
   return undo(cssBefore1b(css), FOOTER1)
 }
 
-module.exports = { asBefore, cssAsBefore, cssBefore1b, cssBefore1c, LANDED, FOOTER1, FOOTER1B, FOOTER1C }
+module.exports = { asBefore, cssAsBefore, cssBefore1b, cssBefore1c, cssBeforeM1, LANDED, FOOTER1, FOOTER1B, FOOTER1C, FOOTERM1 }
