@@ -233,5 +233,11 @@
     "after": "Use a rate from 0 to 30%.",
     "kind": "france-vat-1: the rate refusal's limit 20 % → 30 % (scripts/_lp1e-words.cjs FV1_REWORDED)",
     "why": "france-vat-1 (24 November 2026): the rate limit is now 30 % (Dominic, decision 2) — Ireland's 23 % and the 25–27 % countries fit (docs/france-vat-1-report.md)"
+  },
+  "demoGetStarted.upload.bannerButton": {
+    "before": "Save my menu →",
+    "after": "Start free, keep my menu →",
+    "kind": "demo-kitchen-2: the demo order page's button for an uploaded menu now reads the walkthrough's own words (demoWalk.bandStart + →)",
+    "why": "demo-kitchen-2 (7 December 2026): Dominic, 7 Dec — the button opens sign-up, so it says what the walkthrough says (docs/demo-kitchen-2-report.md §3)"
   }
 }

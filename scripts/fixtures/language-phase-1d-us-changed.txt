@@ -1,4 +1,4 @@
-# Language Phase 1d Part 1 — every in-scope US view that differs from BEFORE (503 US views; 336 changed). Written by scripts/language-phase-1d.cjs.
+# Language Phase 1d Part 1 — every in-scope US view that differs from BEFORE (503 US views; 337 changed). Written by scripts/language-phase-1d.cjs.
 # view id	why (code: named difference 1 / a named code change; words: the en-US words and moved messages)
 menu/US|menuTab|list	code: allergen-kitchen-1-manage + words
 menu/US|menuTab|list|open	code: allergen-kitchen-1-manage + words
@@ -139,29 +139,29 @@ schedule/US|vanFilter|two	words
 schedule/US|vanFilter|label|all	words
 schedule/US|privateLink|on	words
 schedule/US|privateLink|copied	words
-settings/US|owner|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|twoVans|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|manager|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|starter|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|pro|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|legacy|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|addingVan|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|renamingVan|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|deletingVan|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|vanBilling|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|vanUpgrade|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|qrModal|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|qrPreviews|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|verifyError|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|verifying|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|preorders|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|preordersOff|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|emoji|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|kds|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|noCuisine|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|setup|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|trial|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
-settings/US|noBase|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card + words
+settings/US|owner|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|twoVans|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|manager|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|starter|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|pro|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|legacy|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|addingVan|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|renamingVan|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|deletingVan|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|vanBilling|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|vanUpgrade|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|qrModal|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|qrPreviews|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|verifyError|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|verifying|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|preorders|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|preordersOff|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|emoji|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|kds|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|noCuisine|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|setup|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|trial|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
+settings/US|noBase|page	code: 1e-us-app-store-link+1d-us-settings-clock+us-layout-fix-1-nbsp+us-layout-fix-12-deadline-row+seo-s7-badges-lazy+store-badges-1-app-card+france-records-1-business-card + words
 settings/US|whereYouTrade|set	words
 settings/US|whereYouTrade|unset	words
 settings/US|whereYouTrade|readOnly	words
@@ -336,3 +336,4 @@ api/US|schedule|extractFailed	code: named difference 1 (events_extract_failed)
 api/US|verify|noToken	code: named difference 1 (token_required)
 api/US|verify|badUrl	code: named difference 1 (invalid_url)
 api/US|verify|badToken	code: named difference 1 (invalid_token)
+api/US|manage|ok.upsertEvent	code: UNNAMED

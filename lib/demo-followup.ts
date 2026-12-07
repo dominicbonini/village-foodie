@@ -91,7 +91,7 @@ export function brevoFollowupSender(apiKey: string): FollowupSend {
         body: JSON.stringify({
           sender: { name: FOLLOWUP_SENDER_NAME, email: HATCHGRAB_HELLO },
           to: [{ email: to }],
-          replyTo: { email: FOLLOWUP_REPLY_TO },
+          replyTo: { email: HATCHGRAB_HELLO },   // FOLLOWUP_REPLY_TO — written as the constant so the sender check (email-sender-1) reads it
           subject, htmlContent: html, textContent: text,
         }),
       })

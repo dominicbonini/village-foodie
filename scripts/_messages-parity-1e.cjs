@@ -372,6 +372,16 @@ function stageAChange(k) {
 }
 const LEGAL_RE = /\bUK law\b|\blaw requires\b|\bby law\b|\blegally\b|\blegal(ly)? required\b|\bretention\b|\bHMRC\b|\bGDPR\b|data protection|tax records/i
 
+// ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026, docs/demo-kitchen-2-report.md): the founder's follow-up email — a NEW namespace,
+// `demoFollowup` (Dominic's approved wording, 7 Dec) — and the order page's demo button for an uploaded menu, which now reads the
+// walkthrough's own words ("Start free, keep my menu →"). All new wording; scripts/demo-2.cjs §13–14 proves where each is used.
+{
+  const flatKeys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? flatKeys(v, `${p}${k}.`) : [`${p}${k}`]))
+  const enGB = JSON.parse(fs.readFileSync(path.join(REPO, 'messages/en-GB.json'), 'utf8'))
+  for (const k of flatKeys(enGB.demoFollowup || {}, 'demoFollowup.')) NEW_WORDING[k] = 'demo-kitchen-2: the founder\'s follow-up email (demoFollowup, a new namespace)'
+  NEW_WORDING['demoGetStarted.upload.bannerButton'] = 'demo-kitchen-2: the demo order page\'s button for an uploaded menu — the walkthrough\'s "Start free, keep my menu"'
+}
+
 module.exports = function area({ t, head }) {
   head(`Phase 1e · the HatchGrab marketing words that moved into messages/ — BEFORE (${BEFORE_REF}) against AFTER`)
   const F = W.catalogues('F'), A = W.catalogues('A')

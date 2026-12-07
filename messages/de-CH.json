@@ -324,5 +324,8 @@
     "itemRates": {
       "close": "Schliessen"
     }
+  },
+  "demoFollowup": {
+    "signoff": "Herzliche Grüsse"
   }
 }

@@ -1,4 +1,4 @@
-# Language Phase 1d Part 2 — every in-scope US view that differs from BEFORE (826471a) (846 US views; 557 changed). Written by scripts/language-phase-1d2.cjs.
+# Language Phase 1d Part 2 — every in-scope US view that differs from BEFORE (826471a) (846 US views; 570 changed). Written by scripts/language-phase-1d2.cjs.
 # view id	why (code: named difference 1 / a named code change; words: the en-US words and moved messages)
 shell/US|shell|loading	words
 shell/US|shell|invalidToken	code: pricing-b-first-load-line
@@ -156,13 +156,26 @@ payments/US|pay|keyMismatch|serverLive	words
 payments/US|pay|keyMismatch|serverTest	words
 payments/US|pay|keyMissing	words
 payments/US|pay|ready|managementOpen	words
-payments/US|charges|hatchgrab	words
+payments/US|charges|seed	code: france-vat-1-payments
+payments/US|charges|tipsOffNoRate	code: france-vat-1-payments
+payments/US|charges|capped|off	code: france-vat-1-payments
+payments/US|charges|capped|on	code: france-vat-1-payments
+payments/US|charges|pctOnly|on	code: france-vat-1-payments
+payments/US|charges|fixedOnly|on	code: france-vat-1-payments
+payments/US|charges|hatchgrab	code: france-vat-1-payments + words
+payments/US|charges|noFee	code: france-vat-1-payments
+payments/US|charges|error|rateDecimals	code: france-vat-1-payments
+payments/US|chargeErr|rateRange	code: france-vat-1-payments
+payments/US|charges|error|feeOverFixed	code: france-vat-1-payments
+payments/US|charges|error|apiNonError	code: france-vat-1-payments
 payments/US|taking|default	code: 1d2-us-taking-shared-words + words
 payments/US|taking|paidStepOff|onePress	code: 1d2-us-taking-shared-words + words
 payments/US|taking|derived|one	code: 1d2-us-taking-shared-words + words
 payments/US|taking|cashRow|on	code: 1d2-us-taking-shared-words + words
 payments/US|taking|cashRow|off	code: 1d2-us-taking-shared-words + words
 payments/US|page|ready	code: 1d2-us-taking-shared-words + words
+payments/US|copy|checkCharge|rateNotHere	code: france-vat-1-payments
+payments/US|copy|checkCharge|rateRange	code: france-vat-1-payments
 social/US|posts|create|error	words
 social/US|posts|create|ready	words
 social/US|posts|create|sept	words
@@ -355,9 +368,9 @@ api/US|manage|demo.domain_preflight	code: named difference 1 (demo_not_available
 api/US|manage|demo.domain_turn_off	code: named difference 1 (demo_not_available)
 api/US|manage|charges.manager	code: named difference 1 (charges_owner_only)
 api/US|manage|charges.admin	code: plans-a2-fixture-plan-unlimited
-api/US|manage|charges.rateNotHere	code: named difference 1 (charges_rate_not_here)
+api/US|manage|charges.rateNotHere	code: france-vat-1-payments
 api/US|manage|charges.rateDecimals	code: named difference 1 (charges_rate_decimals)
-api/US|manage|charges.rateRange	code: named difference 1 (charges_rate_range)
+api/US|manage|charges.rateRange	code: france-vat-1-payments
 api/US|manage|charges.tipsNotBool	code: named difference 1 (charges_choose_on_off)
 api/US|manage|charges.feeNotHere	code: named difference 1 (charges_fee_not_here)
 api/US|manage|charges.feeHatchgrab	code: named difference 1 (charges_fee_hatchgrab)

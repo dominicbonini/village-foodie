@@ -1,4 +1,4 @@
-# Language Phase 2 — every US view that differs from BEFORE (2083 US views; 1376 changed). Written by scripts/language-phase-2.cjs.
+# Language Phase 2 — every US view that differs from BEFORE (2083 US views; 1388 changed). Written by scripts/language-phase-2.cjs.
 # view id	why (named code change in F, or words only)
 1a/orderPage/US|loading	words
 1a/orderPage/US|eventsError	words
@@ -656,6 +656,7 @@
 1b/components/US|extraWait	words
 1b/components/US|picker|list	code: P2-us-clock+us-layout-fix-1-nbsp
 1b/components/US|picker|blocked	code: P2-us-clock+us-layout-fix-1-nbsp
+1b/components/US|picker|empty	code: UNNAMED
 1b/components/US|buzzerLost	words
 1b/components/US|dayLoad|strip	code: P2-us-clock+us-layout-fix-1-nbsp
 1b/components/US|dayLoad|strip|breached	code: P2-us-clock+us-layout-fix-1-nbsp
@@ -674,6 +675,7 @@
 1b/dashboard/US|ordersAllDone	code: P2-us-clock+midnight-dayloadstrip-event-prop+us-layout-fix-1-nbsp + words
 1b/dashboard/US|ordersNoCancelled	code: P2-us-clock+midnight-dayloadstrip-event-prop+midnight-completed-slot-US+us-layout-fix-1-nbsp + words
 1b/dashboard/US|boardUnavailable	code: P2-us-clock+midnight-dayloadstrip-event-prop+us-layout-fix-1-nbsp + words
+1b/dashboard/US|noEvent	code: UNNAMED
 1b/dashboard/US|degradedUnreachable	code: P2-us-clock+midnight-dayloadstrip-event-prop+us-layout-fix-1-nbsp + words
 1b/dashboard/US|degradedServer	code: P2-us-clock+midnight-dayloadstrip-event-prop+us-layout-fix-1-nbsp + words
 1b/dashboard/US|menuSnapshot	code: P2-us-clock+midnight-dayloadstrip-event-prop+us-layout-fix-1-nbsp + words
@@ -832,13 +834,21 @@
 1b/kds/US|hidePaymentsDone	code: P2-us-clock+us-layout-fix-1-nbsp+us-layout-fix-6-kds-cook-header + words
 1b/kds/US|demoIntro	code: P2-us-clock+us-layout-fix-1-nbsp+us-layout-fix-6-kds-full-badge+us-layout-fix-7-kds-name-16+us-layout-fix-10-charges-fold-card+us-polish-thousands-separators + words
 1b/kds/US|demoPausedMenu	code: P2-us-clock+us-layout-fix-1-nbsp+us-layout-fix-6-kds-full-badge+us-layout-fix-7-kds-name-16+us-layout-fix-10-charges-fold-card+us-polish-thousands-separators + words
+1b/kds/US|toastStack	code: UNNAMED
 1b/kds/US|action|gate|collected	words
 1b/kds/US|action|gate|collected_cash	words
 1b/kds/US|action|gate|undo_collected	words
 1b/kds/US|action|gate|cancel	words
 1b/kds/US|action|gate|start_cooking	words
 1b/kds/US|action|gate|collected|booksPayment	words
-1b/kds/US|action|event|cancel	words
+1b/kds/US|action|event|start	code: UNNAMED
+1b/kds/US|action|event|startFails	code: UNNAMED
+1b/kds/US|action|event|startFailsBlank	code: UNNAMED
+1b/kds/US|action|event|finishTime	code: UNNAMED
+1b/kds/US|action|event|cancel	code: UNNAMED
+1b/kds/US|action|event|cancelFails	code: UNNAMED
+1b/kds/US|action|event|switch0	code: UNNAMED
+1b/kds/US|action|event|switch1	code: UNNAMED + words
 1b/kds/US|action|pin|503	words
 1b/native/US|gate|fetchError	words
 1b/native/US|gate|noVan	words
@@ -1103,6 +1113,8 @@
 1c/api/US|verify-signup|okTruck	code: pricing-b-verify-signup-trial-months
 1c/api/US|build-request|ok	code: email-sender-1-hatchgrab-sender
 1c/api/US|build-request|okNoTruck	code: email-sender-1-hatchgrab-sender
+1c/api/US|return|ok	code: UNNAMED
+1c/api/US|return|provisionFails	code: UNNAMED
 1c/api/US|save-email|ok	code: P2-save-email-date-US+email-sender-1-hatchgrab-sender + words
 1c/api/US|save-email|okBySlug	code: P2-save-email-date-US+email-sender-1-hatchgrab-sender + words
 1c/api/US|save-email|okOneDay	code: P2-save-email-date-US+email-sender-1-hatchgrab-sender + words
