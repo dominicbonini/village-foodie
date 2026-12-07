@@ -70,11 +70,10 @@ export interface FooterComparison { mode: 'live' | 'admin'; href: string; headin
 // badges under it on the left; three headed columns — Product (Features, Pricing, FAQ, Compare), Company (About, Contact), Legal
 // (Privacy, Terms); a divider; then "© year HatchGrab" left, the Village Foodie line in the centre, the country picker right as a pill
 // (globe + code) that opens the same box. Tablets (721–899px) put the brand row above the three columns. Same colours as before.
-// 🔴 THE PHONE FOOTER (≤720px) IS UNCHANGED, PIXEL FOR PIXEL — proved at 360 / 390 / 430 / 720 against the commit before
-// (docs/footer-1-report.md §4). The markup keeps today's skeleton (.foot-grid → brand | .foot-right → .foot-links + badges, then
-// .foot-base) and the phone CSS dissolves the new column wrappers (`display: contents`) so the links are the same four-to-a-row grid
-// cells as before, About moved up by `order` as before. One server HTML serves every width, so the column wrappers, the headings
-// (visually hidden on a phone, still read by a screen reader) and the pill's globe are in the phone's HTML too.
+// ── footer-mobile-1 (7 December 2026, Dominic's phone design; docs/footer-mobile-1-report.md) — THE PHONE FOOTER (≤720px), CSS ONLY:
+// the wordmark at the start, the two badges on one row, the same three headed columns side by side, the divider, the copyright and the
+// Village Foodie line centred, the country pill (globe + code) centred under it — landing.css's max-width:720px footer block, a grid on
+// .foot-wrap like the desktop's. This markup did not change for it (one server HTML serves every width; React's ids are as before).
 // ⚠️ DESKTOP PLACEMENT IS A CSS GRID ON .foot-wrap (landing.css): .foot-grid, .foot-right and .foot-links are `display: contents`
 // there, so the brand, the three columns, the country menu, the badges and .foot-base are its items. The country menu sits in the DOM
 // as the links' last item (where the phone needs it) and is placed into the bottom line by `grid-area: base` — never moved in the DOM.
@@ -131,12 +130,12 @@ export function LandingFooter({ landingHref = '', featuresHref = '/features', co
               <a href={legalPath('terms', { country: country?.current.code, locale })}>{t('terms')}</a>
             </div>
             {null}{null}{null}
-            {/* country-picker-1: the trigger — on a phone the row's last cell (flag, code, chevron); from 721px the bottom line's pill. */}
+            {/* country-picker-1: the trigger — a pill (globe + code): centred under the bottom line on a phone, at its end from 721px. */}
             {country && <CountryMenu menu={country} />}
           </div>
           {/* 🔴 THE STORE BADGES — components/StoreBadges.tsx, the vendors' own artwork untouched (35.aq-11): Apple's first, each only where
-              its app is in this country's store (store-badges-1), neither → nothing. Under the links on a phone; under the wordmark from
-              721px (grid-area: apps). `.foot-apps`' 1.25rem gap and the 1.25rem above it keep Apple's clear space (a quarter of 40px). */}
+              its app is in this country's store (store-badges-1), neither → nothing. Under the wordmark on a phone (one row) and from
+              721px (grid-area: apps). `.foot-apps`' gap (1.25rem; .75rem on a phone) and the space above it keep Apple's clear space (a quarter of 40px = 10px). */}
           <StoreBadges className="foot-apps" linkClassName="foot-badge" countryCode={country?.current.code} locale={locale} apps={apps ?? { ios: false, android: false }} />
         </div>
       </div>

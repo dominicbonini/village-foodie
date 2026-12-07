@@ -1070,62 +1070,46 @@ html:has(.hg-landing) { scroll-behavior: smooth; }
 .hg-landing .foot-links a:hover { color: #fff; }
 .hg-landing .foot-base { margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; gap: .6rem; justify-content: space-between; color: #7C8698; font-size: .82rem; }
 .hg-landing .vf { color: #C3CAD8; } .hg-landing .vf b { color: #fff; font-weight: 600; }
-/* MOBILE: centre the whole footer — wordmark, tagline, links row and base row. Desktop stays as-is. */
+/* ── 🔴 footer-mobile-1 (7 December 2026, Dominic's phone design) — THE PHONE FOOTER, UP TO 720px ────────────────────────────────────────
+   Layout only: the colours, the words, the markup and the logo are unchanged; from 721px nothing here applies (the desktop and tablet
+   footers below are untouched). Top to bottom: the wordmark at the start (the left; the right in Arabic, Hebrew and Urdu); the App Store
+   and Google Play badges on one row, Apple's first; the three headed columns side by side — Product, Company, Legal; the divider; the
+   copyright and the Village Foodie line as one centred line; the country pill (globe + code) centred under it.
+   THE GRID IS ON .foot-wrap, as on the desktop: .foot-grid, .foot-right and .foot-links are `display: contents`, so the brand, the badges,
+   the three .foot-group columns, .foot-base and the country menu are its items, placed by grid area. The country menu stays in the DOM as
+   the links' last item and is only PLACED under the bottom line (grid-area: cc) — the markup and React's generated ids are unchanged.
+   RTL: grid areas, `start` and flex all follow `dir`, so the footer mirrors with no rule of its own.
+   ⚠️ DOWN TO 320px: the columns are minmax(0, 1fr) and every heading and link may wrap (break-word, hyphens), so a long word wraps inside
+   its column and never overflows. The badges keep Apple's 40px minimum height and sit side by side wherever the pair fits; .foot-apps
+   keeps flex-wrap, so in the few languages whose pair is wider than the screen (Turkish, Hungarian, Finnish, Estonian below ~345px) the
+   second badge goes under the first rather than off the screen — docs/footer-mobile-1-report.md.
+   ⚠️ APPLE'S CLEAR SPACE (a quarter of the 40px badge = 10px): .75rem (12px) between the two badges; 1.5rem above them, 2.25rem below. */
 @media(max-width:720px){
-  .hg-landing .foot-grid { flex-direction: column; align-items: center; text-align: center; }
-  /* Wordmark: SAME mechanism as .foot-tag directly above — margin-inline:auto — so the footer has one
-     centring approach, not two, and the logo lines up with the tagline beneath it.
-     🔴 THIS RULE EXISTS BECAUSE TAILWIND'S `mx-auto` CANNOT WIN HERE. `.hg-landing *` (line 67) sets
-     `margin: 0` at specificity (0,1,0) — identical to `.mx-auto` — and landing.css loads after Tailwind,
-     so the reset wins on source order and the utility is silently inert. Same trap documented in
-     components/landing/DemoUpload.tsx. `.hg-landing .foot-logo` is (0,2,0) and beats it, exactly as
-     `.foot-tag` does. Do not "simplify" this back to a utility class.
-     ⚠️ MOBILE ONLY — deliberately inside this max-width:720px block, the same breakpoint that collapses
-     .foot-grid to one column. Above 720px there is NO rule, so the wordmark keeps margin:0 from the reset
-     and stays left-aligned in its space-between column, exactly as it ships today. */
-  .hg-landing .foot-logo { margin-inline: auto; }
-  /* about-page follow-up (22 October 2026, Dominic): six links wrapped 5 + 1, leaving Contact alone on its row. Three
-     content-sized columns make it an even 3 + 3, each link centred in its column; a footer with three links (/contact's)
-     is still one centred row, exactly as before. */
-  .hg-landing .foot-links { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; justify-items: center; }
-  /* The right column centres its own children here, so the stack reads brand -> links -> badge down
-     the middle of the phone. Same one-line mechanism as .foot-links directly above. */
-  .hg-landing .foot-right { align-items: center; }
-  .hg-landing .foot-apps { justify-content: center; }
-  .hg-landing .foot-base { flex-direction: column; align-items: center; text-align: center; }
-  /* ── site-chrome-1 (5 November 2026, Dominic): THE PHONE FOOTER, TIGHTER — FOUR TO A ROW. CSS ONLY: the markup and its item
-     order are unchanged (React's generated ids depend on that order). Desktop (>720px) has none of these rules.
-     • Four equal columns, centred, an 8px column gap and no row gap; every item a 44px-tall tap target, its label centred
-       and allowed to wrap onto two lines inside its column (never overflowing, never cut short with an ellipsis).
-     • The reading order is "Features · Pricing · FAQ · About / Privacy · Terms · Contact · GB ⌄": About is moved up by
-       `order`, counted FROM THE END of the row — the last five items are always Privacy, Terms, About, Contact and the
-       country menu (LandingFooter.tsx), and FAQ may be absent at the front, so the items simply flow with no gap.
-       ⚠️ `order` moves the painting only: a screen reader and the Tab key still meet Privacy and Terms before About.
-     • Tighter spacing: the footer's padding, the gaps and the base row's margin. Apple's clear space round the badge
-       (a quarter of its 40px height = 10px) still holds on every side: 1rem above it (.foot-right's gap), 1.25rem between
-       two badges (.foot-apps), and the base row's 1.4rem margin below. */
-  .hg-landing footer { padding: 2rem 0 1.6rem; }
-  .hg-landing .foot-grid { gap: .9rem; }
-  .hg-landing .foot-right { gap: 1rem; align-self: stretch; }
-  .hg-landing .foot-links { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 8px; justify-items: stretch; text-align: center; }
-  /* 🔴 footer-1 (30 November 2026): the desktop's column wrappers DISSOLVE here (`display: contents`), so every link is again a cell of
-     this four-column grid, exactly as before; the column headings are visually hidden (a screen reader still reads them). The DOM order is
-     now Features · Pricing · [FAQ] · [Compare] · About · Contact · Privacy · Terms · country, and `order` paints it as before:
-     "Features · Pricing · FAQ · About / Privacy · Terms · Contact · GB ⌄" (Privacy and Terms 1, Contact 2, the country menu 3).
-     Picked by position (the Legal column's links; the Company column's last), so the links' own markup is unchanged.
-     ⚠️ `order` moves the painting only: Tab meets About and Contact before Privacy and Terms. */
-  .hg-landing .foot-group { display: contents; }
-  .hg-landing .foot-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .hg-landing .foot-group > a, .hg-landing .foot-links > .cc { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
-  .hg-landing .foot-group:nth-child(3) > a { order: 1; }
-  .hg-landing .foot-group:nth-child(2) > a:last-child { order: 2; }
-  .hg-landing .foot-links > .cc { order: 3; }
-  /* compare-ux-1 (8 November 2026): where the comparison page is live, "Compare" sits after FAQ: eight items (Compare without FAQ) are
-     still four and four; NINE (FAQ and Compare) put the country menu on a third row of its own, spanning it and centred.
-     footer-1: counted by what is there — FAQ and Compare both present = a fourth link in the Product column — no longer by
-     `:nth-child(9)`, as the links are not siblings of the menu any more. */
-  .hg-landing .foot-links:has(> .foot-group:first-child > a:nth-of-type(4)) > .cc { grid-column: 1 / -1; }
-  .hg-landing .foot-base { margin-top: 1.4rem; padding-top: .9rem; }
+  .hg-landing footer { padding: 2.5rem 0 2rem; }
+  .hg-landing .foot-wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1rem;
+    grid-template-areas: "brand brand brand" "apps apps apps" "c1 c2 c3" "base base base" "cc cc cc"; }
+  .hg-landing .foot-grid, .hg-landing .foot-right, .hg-landing .foot-links { display: contents; }
+  .hg-landing .foot-brand { grid-area: brand; }
+  .hg-landing .foot-apps { grid-area: apps; margin-top: 1.5rem; gap: .75rem; }
+  .hg-landing .foot-group:nth-child(1) { grid-area: c1; }
+  .hg-landing .foot-group:nth-child(2) { grid-area: c2; }
+  .hg-landing .foot-group:nth-child(3) { grid-area: c3; }
+  .hg-landing .foot-group { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; margin-top: 2.25rem; }
+  /* the headings: the desktop's (bold, white) */
+  .hg-landing .foot-h { font-family: var(--body); font-size: .9rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: #fff; margin-bottom: .35rem; max-width: 100%; overflow-wrap: break-word; hyphens: auto; line-break: strict; }
+  /* each link a tap target ~29px tall, ~32px apart (WCAG 2.5.8's 24px). `line-break: strict` (headings too): Japanese never starts a line
+     with ー or a small kana (it broke プライバシ|ー at 320px); it changes nothing in a language without them. */
+  .hg-landing .foot-group > a { display: block; padding-block: .3rem; line-height: 1.35; max-width: 100%; overflow-wrap: break-word; hyphens: auto; line-break: strict; }
+  /* the bottom line: copyright · credit, one centred line (it wraps after the dot on a narrow screen). The dot is the divider's grey and is
+     not read aloud (the `/ ""` alt text; the line before is the fallback for a browser without it). */
+  .hg-landing .foot-base { grid-area: base; display: block; margin-top: 2.25rem; padding-top: 1.5rem; text-align: center; line-height: 1.5; text-wrap: balance; }
+  .hg-landing .foot-base .vf::before { content: "\00a0·\0020"; content: "\00a0·\0020" / ""; color: #7C8698; }
+  /* the country pill, centred under the bottom line: the desktop's pill (globe + code, the flags' outline), 2rem tall, its tap area 44px */
+  .hg-landing .foot-links > .cc { grid-area: cc; justify-self: center; margin-top: 1.25rem; }
+  .hg-landing footer .cc-btn { position: relative; height: 2rem; min-height: 0; padding: 0 .8rem; gap: .4rem; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; }
+  .hg-landing footer .cc-btn::after { content: ""; position: absolute; inset: -6px 0; }
+  .hg-landing footer .cc-globe { display: block; flex-shrink: 0; }
+  .hg-landing footer .cc-btn .cc-flag, .hg-landing footer .cc-btn .cc-chev { display: none; }
 }
 /* ── footer-1 (30 November 2026, Dominic's approved mockup; docs/footer-1-report.md) — THE DESKTOP FOOTER, FROM 721px UP ───────────────
    `not all and (max-width:720px)` is the exact complement of the phone block above (no gap at a fractional width), so a width gets
