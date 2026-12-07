@@ -343,8 +343,9 @@ const SUBMIT = (extra = {}) => ({ truckId: 'test-kitchen', ...CUSTOMER, slot: '1
     const SCOPE = ['components', 'app/(app)', 'lib/email.ts', 'lib/printing', 'lib/order-charge-lines.ts', 'lib/receipt.ts']
     const gitLines = (...a) => execFileSync('git', a, { cwd: REPO, encoding: 'utf8' }).trim().split('\n').filter(Boolean)
     // ⚠️ RE-PINNED (demo-kitchen-2 and -3, 7 December 2026, docs/demo-kitchen-2-report.md, docs/demo-kitchen-3-report.md): their commits (subject "demo-kitchen-2…" / "demo-kitchen-3…": the demo
-    // walkthrough's real kitchen screen, its gates, the demo email) are set aside the same way — git ORs the two --grep patterns.
-    const others = gitLines('log', '--format=', '--name-only', '--invert-grep', '--grep=^footer-1', '--grep=^demo-kitchen-2', '--grep=^demo-kitchen-3', `${START}..HEAD`, '--', ...SCOPE)
+    // walkthrough's real kitchen screen, its gates, the demo email) are set aside the same way — git ORs the --grep patterns. So is
+    // footer-mobile-1 (7 December 2026, another workstream: the phone footer, CSS only) — its subject does not start "footer-1".
+    const others = gitLines('log', '--format=', '--name-only', '--invert-grep', '--grep=^footer-1', '--grep=^footer-mobile-1', '--grep=^demo-kitchen-2', '--grep=^demo-kitchen-3', `${START}..HEAD`, '--', ...SCOPE)
     const uncommitted = gitLines('diff', '--name-only', 'HEAD', '--', ...SCOPE)
     const changed = [...new Set([...others, ...uncommitted])].sort().join('\n')
     t('no screen, email, ticket or CSV code changed since START (components/, every page, the email and ticket builders): only where the notes are stored', changed === '', changed)
