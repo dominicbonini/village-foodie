@@ -14,6 +14,7 @@ import type { Actor } from '@/lib/allergen-audit'
 import { manageErrorBody } from '@/lib/i18n/manage-errors'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
 import { localeForTruck } from '@/lib/i18n/server-locale'
+import { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -30,6 +31,10 @@ export async function POST(req: NextRequest) {
     .single()
 
   if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })
+  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
+  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
+  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).
+  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })
 
   // ── CLEAR-BEFORE-RETRY (opt-in; default OFF so the operator path is byte-identical) ──────────────
   // commitMenu is neither transactional nor idempotent, so committing twice APPENDS — which is correct

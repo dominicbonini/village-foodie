@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Política de privacidad
 
 **Última actualización:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Puede bloquear o eliminar las cookies en la configuración de su navegador, aunq
 **Si prueba la demo de HatchGrab**
 
 Cuando crea una demo desde el sitio web de HatchGrab, le pedimos su dirección de correo electrónico. La utilizamos para enviarle un enlace a su demo y podemos ponernos en contacto con usted en relación con la puesta en marcha de HatchGrab; lo hacemos porque tenemos un interés legítimo en hacer el seguimiento de una demo que usted ha solicitado. Si marca «Quiero recibir de vez en cuando consejos y novedades de HatchGrab», también le enviaremos ocasionalmente consejos y novedades, sobre la base de su consentimiento; puede darse de baja en cualquier momento, y no marcar la casilla no afecta a su demo.
+
+Después de su demo, nuestro fundador puede enviarle un único correo electrónico para saber si tiene alguna duda.
 
 También conservamos la carta que usted sube (una foto, un PDF o un texto pegado) y la carta que extraemos de ella. La enviamos al servicio Gemini de Google para que pueda leer los platos y los precios, y la conservamos para poder comprobar si ha funcionado bien y ayudarle si después decide poner en marcha HatchGrab. Se almacena de forma privada; solo el personal de HatchGrab puede abrirla.
 

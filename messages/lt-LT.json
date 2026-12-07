@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Išsaugoti meniu →",
+      "bannerButton": "Pradėti nemokamai ir išsaugoti meniu →",
       "heading": "Nustatykite savo food truck",
       "sub": "Jūsų meniu bus perkeltas iškart.",
       "privacy": "Šiuos duomenis naudosime tik jūsų food truck nustatymui ir demo versijos nuorodai išsiųsti — žr. mūsų <link>privatumo politiką</link>."
@@ -7208,6 +7208,15 @@
     "button": "Atverti demonstraciją",
     "deletion": "Tai demonstracija, todėl jos nesaugome: ją ir jūsų įkeltą meniu ištrinsime {date}. Jei norite ilgiau, demonstracijoje paspauskite „Išsaugoti meniu“ ir saugosime ją 14 dienų.",
     "deletionSoon": "Tai demonstracija, todėl jos nesaugome: ją ir jūsų įkeltą meniu ištrinsime po 24 valandų. Jei norite ilgiau, demonstracijoje paspauskite „Išsaugoti meniu“ ir saugosime ją 14 dienų."
+  },
+  "demoFollowup": {
+    "subject": "Ačiū, kad išbandėte HatchGrab",
+    "greeting": "Sveiki,",
+    "intro": "Esu Dominic, HatchGrab įkūrėjas. Labai ačiū, kad išbandėte demonstraciją su savo meniu.",
+    "help": "Jei turite klausimų ar norėtumėte pagalbos nustatant savo food truck, tiesiog atsakykite į šį laišką. Atsakysiu jums asmeniškai ir visada mielai padėsiu.",
+    "signoff": "Geriausių linkėjimų,",
+    "role": "Įkūrėjas, HatchGrab",
+    "stop": "Atsakykite „stop“ ir daugiau jums nerašysiu."
   },
   "demoWalk": {
     "step1": "1 žingsnis iš 3 · Užsisakykite kaip vienas iš jūsų klientų",

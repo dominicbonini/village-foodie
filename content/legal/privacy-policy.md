@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** 27 November 2026
+**Last updated:** 7 December 2026
 
 This policy explains how HatchGrab Ltd ("we", "us", "our") collects and uses personal data across two connected services:
 
@@ -102,6 +102,8 @@ You can block or delete cookies in your browser settings, though parts of the si
 **If you try the HatchGrab demo**
 
 When you build a demo from the HatchGrab website, we ask for your email address. We use it to send you a link to your demo and may contact you about setting up HatchGrab; we do this because it is in our legitimate interest to follow up on a demo you asked for. If you tick "Send me occasional tips and news from HatchGrab", we will also send you occasional tips and news, based on your consent; you can unsubscribe at any time, and not ticking it does not affect your demo.
+
+After your demo, our founder may send you one email to ask if you have any questions.
 
 We also keep the menu you upload (a photo, PDF or pasted text) and the menu we read from it. We send it to Google's Gemini service so it can read the dishes and prices, and we keep it so we can check how well that worked and help you if you go on to set up HatchGrab. It is stored privately; only HatchGrab staff can open it.
 

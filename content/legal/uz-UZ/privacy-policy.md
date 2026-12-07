@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Maxfiylik siyosati
 
 **Oxirgi yangilanish:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Cookie fayllarini brauzer sozlamalarida bloklashingiz yoki oʻchirishingiz mumki
 **Agar siz HatchGrab demosini sinab koʻrsangiz**
 
 HatchGrab veb-saytida demo yaratganingizda, biz e-pochta manzilingizni soʻraymiz. Undan sizga demongiz havolasini yuborish uchun foydalanamiz va HatchGrab ni sozlash boʻyicha siz bilan bogʻlanishimiz mumkin; buni siz soʻragan demo yuzasidan aloqani davom ettirish bizning qonuniy manfaatimizga mos kelgani uchun qilamiz. Agar «HatchGrab jamoasidan vaqti-vaqti bilan maslahatlar va yangiliklar yuboring» katagiga belgi qoʻysangiz, roziligingiz asosida sizga vaqti-vaqti bilan maslahatlar va yangiliklar ham yuboramiz; istalgan vaqtda obunani bekor qilishingiz mumkin, belgi qoʻymaslik esa demongizga taʼsir qilmaydi.
+
+Demodan soʻng asoschimiz sizga savollaringiz bor-yoʻqligini soʻrash uchun bitta e-pochta xabari yuborishi mumkin.
 
 Shuningdek, siz yuklagan menyuni (rasm, PDF yoki joylashtirilgan matn) va biz undan oʻqigan menyuni saqlaymiz. Taomlar va narxlarni oʻqishi uchun uni Google Gemini xizmatiga yuboramiz va bu qanchalik yaxshi ishlaganini tekshirish hamda HatchGrab ni sozlashga oʻtsangiz sizga yordam berish uchun saqlaymiz. U maxfiy saqlanadi; uni faqat HatchGrab xodimlari ocha oladi.
 

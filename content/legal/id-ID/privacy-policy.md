@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Kebijakan Privasi
 
 **Terakhir diperbarui:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Anda dapat memblokir atau menghapus cookie melalui pengaturan browser Anda, mesk
 **Jika Anda mencoba demo HatchGrab**
 
 Saat Anda membuat demo dari situs web HatchGrab, kami meminta alamat email Anda. Kami menggunakannya untuk mengirimkan link ke demo Anda dan mungkin menghubungi Anda terkait penyiapan HatchGrab; kami melakukannya karena kami memiliki kepentingan yang sah untuk menindaklanjuti demo yang Anda minta. Jika Anda mencentang "Kirimi saya tips dan kabar dari HatchGrab sesekali", kami juga akan mengirimkan tips dan kabar sesekali kepada Anda, berdasarkan persetujuan Anda; Anda dapat berhenti berlangganan kapan saja, dan tidak mencentangnya tidak memengaruhi demo Anda.
+
+Setelah Anda mencoba demo, pendiri kami mungkin akan mengirimkan satu email kepada Anda untuk menanyakan apakah Anda memiliki pertanyaan.
 
 Kami juga menyimpan menu yang Anda unggah (foto, PDF, atau teks yang ditempel) dan menu yang kami baca darinya. Kami mengirimkannya ke layanan Gemini milik Google agar layanan tersebut dapat membaca hidangan dan harganya, dan kami menyimpannya agar kami dapat memeriksa seberapa baik hasilnya dan membantu Anda jika Anda kemudian menyiapkan HatchGrab. Menu tersebut disimpan secara privat; hanya staf HatchGrab yang dapat membukanya.
 

@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Dasar Privasi
 
 **Kemas kini terakhir:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Anda boleh menyekat atau memadam kuki dalam tetapan pelayar anda, walaupun sebah
 **Jika anda mencuba demo HatchGrab**
 
 Apabila anda membina demo dari laman web HatchGrab, kami meminta alamat e-mel anda. Kami menggunakannya untuk menghantar pautan ke demo anda dan mungkin menghubungi anda tentang penyediaan HatchGrab; kami berbuat demikian kerana ia adalah kepentingan sah kami untuk membuat susulan terhadap demo yang anda minta. Jika anda menandakan "Hantar tip dan berita daripada HatchGrab kepada saya sekali-sekala", kami juga akan menghantar tip dan berita kepada anda sekali-sekala, berdasarkan persetujuan anda; anda boleh berhenti melanggan pada bila-bila masa, dan tidak menandakannya tidak menjejaskan demo anda.
+
+Selepas demo anda, pengasas kami mungkin menghantar satu e-mel kepada anda untuk bertanya sama ada anda mempunyai sebarang soalan.
 
 Kami juga menyimpan menu yang anda muat naik (foto, PDF atau teks yang ditampal) dan menu yang kami baca daripadanya. Kami menghantarnya kepada perkhidmatan Gemini Google supaya ia dapat membaca hidangan dan harga, dan kami menyimpannya supaya kami dapat menyemak sejauh mana proses itu berjaya dan membantu anda jika anda seterusnya menyediakan HatchGrab. Ia disimpan secara peribadi; hanya kakitangan HatchGrab boleh membukanya.
 

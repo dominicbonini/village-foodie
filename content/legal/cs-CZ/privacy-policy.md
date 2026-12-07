@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Zásady ochrany osobních údajů
 
 **Poslední aktualizace:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Cookies můžete v nastavení prohlížeče zablokovat nebo smazat, ale pokud za
 **Pokud vyzkoušíte demo HatchGrab**
 
 Když si na webu HatchGrab vytvoříte demo, požádáme vás o e-mailovou adresu. Použijeme ji k zaslání odkazu na vaše demo a můžeme vás kontaktovat ohledně zřízení HatchGrab; činíme tak proto, že je v našem oprávněném zájmu navázat na demo, o které jste požádali. Pokud zaškrtnete „Občas mi posílejte tipy a novinky od HatchGrab“, budeme vám na základě vašeho souhlasu zasílat také občasné tipy a novinky; odběr můžete kdykoli zrušit a nezaškrtnutí nemá na vaše demo žádný vliv.
+
+Po vyzkoušení dema vám náš zakladatel může poslat jeden e-mail s dotazem, zda máte nějaké otázky.
 
 Uchováváme také jídelní lístek, který nahrajete (fotografii, PDF nebo vložený text), a jídelní lístek, který z něj načteme. Posíláme ho do služby Gemini od společnosti Google, aby mohla načíst jídla a ceny, a uchováváme ho, abychom mohli ověřit, jak dobře to fungovalo, a pomoci vám, pokud se rozhodnete HatchGrab zřídit. Je uložen soukromě; otevřít ho mohou pouze zaměstnanci HatchGrab.
 

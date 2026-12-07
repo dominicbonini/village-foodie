@@ -25,6 +25,7 @@ export interface AdminDemoRow {
   truckId: string; createdAt: string; expiresAt: string | null; source: DemoSource
   email: string | null; marketingOptIn: boolean | null; country: string | null; truckName: string | null
   itemsFound: number; extraction: string | null
+  followupSentAt: string | null   // demo-kitchen-2: demo_sessions.followup_sent_at
   files: { path: string; name: string; size: number | null }[]
   ordered: boolean; finishedWalkthrough: boolean; startedSignup: boolean; signedUp: boolean
 }
@@ -88,6 +89,7 @@ export async function GET(req: NextRequest) {
       truckName: name && !DEFAULT_NAME.test(name) ? name : null,
       itemsFound: items.get(id) ?? 0,
       extraction: (s.extraction_source as string | null) ?? null,
+      followupSentAt: (s.followup_sent_at as string | null | undefined) ?? null,
       files: files[i].map(f => ({ path: f.path, name: f.name, size: f.size })),
       ordered: has('order_placed'), finishedWalkthrough: has('ready_pressed'), startedSignup: has('signup_started'),
       signedUp: has('signup_done') || !!s.claimed_by_operator_id,

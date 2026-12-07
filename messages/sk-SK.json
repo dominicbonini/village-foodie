@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Uložiť jedálny lístok →",
+      "bannerButton": "Začať zadarmo, lístok zostane →",
       "heading": "Nastavte si food truck",
       "sub": "Váš jedálny lístok sa prenesie automaticky.",
       "privacy": "Údaje použijeme len na nastavenie vášho food trucku a odoslanie odkazu na ukážku — pozrite si naše <link>zásady ochrany súkromia</link>."
@@ -7208,6 +7208,15 @@
     "button": "Otvoriť moju ukážku",
     "deletion": "Je to len ukážka, takže ju neuchovávame: vymažeme ju aj nahratý jedálny lístok dňa {date}. Ak ju chcete mať dlhšie, stlačte v ukážke „Uložiť jedálny lístok“ a ponecháme ju 14 dní.",
     "deletionSoon": "Je to len ukážka, takže ju neuchovávame: vymažeme ju aj nahratý jedálny lístok po 24 hodinách. Ak ju chcete mať dlhšie, stlačte v ukážke „Uložiť jedálny lístok“ a ponecháme ju 14 dní."
+  },
+  "demoFollowup": {
+    "subject": "Ďakujem, že ste vyskúšali HatchGrab",
+    "greeting": "Dobrý deň,",
+    "intro": "Volám sa Dominic a som zakladateľ HatchGrab. Veľmi pekne ďakujem, že ste si vyskúšali ukážku so svojím jedálnym lístkom.",
+    "help": "Ak máte akékoľvek otázky alebo by ste chceli pomôcť s nastavením svojho food trucku, stačí odpovedať na tento e-mail. Ozvem sa vám osobne a vždy rád pomôžem.",
+    "signoff": "S pozdravom",
+    "role": "Zakladateľ, HatchGrab",
+    "stop": "Odpovedzte „stop“ a už vám nebudem písať."
   },
   "demoWalk": {
     "step1": "Krok 1 z 3 · Objednajte si ako jeden z vašich zákazníkov",

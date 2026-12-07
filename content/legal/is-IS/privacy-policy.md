@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Persónuverndarstefna
 
 **Síðast uppfært:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Við söfnum sjálfkrafa grunntæknilegum upplýsingum: IP-tölu, gerð vafra, g
 **Ef þú prófar sýnidæmi HatchGrab**
 
 Þegar þú býrð til sýnidæmi á vefsíðu HatchGrab biðjum við um netfangið þitt. Við notum það til að senda þér tengil á sýnidæmið þitt og kunnum að hafa samband við þig varðandi uppsetningu HatchGrab; það gerum við vegna þess að það eru lögmætir hagsmunir okkar að fylgja eftir sýnidæmi sem þú baðst um. Ef þú hakar við „Sendu mér stöku sinnum ábendingar og fréttir frá HatchGrab“ sendum við þér einnig stöku sinnum ábendingar og fréttir á grundvelli samþykkis þíns; þú getur afskráð þig hvenær sem er og það hefur engin áhrif á sýnidæmið þitt ef þú hakar ekki við.
+
+Eftir að þú hefur prófað sýnidæmið kann stofnandi okkar að senda þér einn tölvupóst til að spyrja hvort þú hafir einhverjar spurningar.
 
 Við geymum einnig matseðilinn sem þú hleður upp (mynd, PDF-skjal eða innlímdan texta) og matseðilinn sem við lesum úr honum. Við sendum hann til Gemini-þjónustu Google svo hún geti lesið réttina og verðin, og við geymum hann svo að við getum athugað hversu vel það tókst og aðstoðað þig ef þú setur HatchGrab upp í framhaldinu. Hann er geymdur með lokuðum aðgangi; aðeins starfsfólk HatchGrab getur opnað hann.
 

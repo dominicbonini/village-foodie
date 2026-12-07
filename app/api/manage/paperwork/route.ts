@@ -35,6 +35,7 @@ import {
   signedFileUrl, downloadName, saveDocument, deleteDocument, cancelPending, listShares, createShare, revokeShare, type DocRow,
 } from '@/lib/paperwork/store'
 import '@/lib/i18n/catalog/paperwork'
+import { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2
 
 export const dynamic = 'force-dynamic'
 /** A PDF read by the model takes ~10–30 s; the per-attempt timeout is 60 s (lib/paperwork/ai-read.ts). */
@@ -61,6 +62,10 @@ export async function POST(req: NextRequest) {
   const { data: truckRow } = await supabase.from('trucks').select('*').eq('dashboard_token', token).maybeSingle()
   if (!truckRow) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'invalid_token'), { status: 401 })
   const truck = truckRow as Truck
+  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
+  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
+  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).
+  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })
   let localeRead: Promise<AppLocale> | null = null
   const locale = () => (localeRead ??= localeForTruck(truck))
   const refuse = async (code: ManageErrorCode, status: number, params: ManageErrorParams = {}) => NextResponse.json(manageErrorBody(await locale(), code, params), { status })

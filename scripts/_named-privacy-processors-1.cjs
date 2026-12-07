@@ -15,6 +15,10 @@ const fs = require('fs'), path = require('path')
 const EDITS = require('./fixtures/privacy-processors-1-legal-edits.json')
 
 function undoCode(file, src) {
+  // ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026, docs/demo-kitchen-2-report.md): the newer round's legal edit (the demo section's
+  // follow-up line, the date 7 December 2026, TERMS_VERSION) is taken back FIRST — newest change first.
+  src = require('./_named-demo-kitchen-2.cjs').undoCode(file, src)
+  if (src === null) return null
   const pairs = EDITS[file]
   if (!pairs || typeof src !== 'string') return src
   let out = src
@@ -32,12 +36,15 @@ function asBefore(file, text) {
   return r
 }
 /** True on a tree with this round's legal change. */
-const LANDED = (() => { try { return /export const PRIVACY_UPDATED = '27 November 2026'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
+// ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026): this round's change is also there when a newer round has moved the date on (the shown
+// date, lastmod and TERMS_VERSION below are then the newest round's, which carries this round's rows too).
+const DK2 = require('./_named-demo-kitchen-2.cjs')
+const LANDED = DK2.LANDED || (() => { try { return /export const PRIVACY_UPDATED = '27 November 2026'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
 /** The sitemap's /privacy lastmod (English and every translated address carry the English date). */
-const LASTMOD = { privacy: ['2026-11-25T00:00:00.000Z', '2026-11-27T00:00:00.000Z'] }
+const LASTMOD = { privacy: ['2026-11-25T00:00:00.000Z', DK2.LANDED ? DK2.LASTMOD.privacy[1] : '2026-11-27T00:00:00.000Z'] }
 /** The shown date of /privacy (the English and every translation carry the English "Last updated"). */
-const PRIVACY_DATE = ['25 November 2026', '27 November 2026']
+const PRIVACY_DATE = ['25 November 2026', DK2.LANDED ? DK2.PRIVACY_DATE[1] : '27 November 2026']
 /** TERMS_VERSION, written at signup (operators.terms_version). */
-const TERMS_VERSION = ['2026-11-24', '2026-11-27']
+const TERMS_VERSION = ['2026-11-24', DK2.LANDED ? DK2.TERMS_VERSION[1] : '2026-11-27']
 
 module.exports = { EDITED_FILES: Object.keys(EDITS), undoCode, asBefore, LANDED, LASTMOD, PRIVACY_DATE, TERMS_VERSION }

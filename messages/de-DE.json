@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Speisekarte speichern →",
+      "bannerButton": "Kostenlos starten, Speisekarte behalten →",
       "heading": "Richten Sie Ihren Foodtruck ein",
       "sub": "Ihre Speisekarte wird direkt übernommen.",
       "privacy": "Wir verwenden diese Angaben nur, um Ihren Foodtruck einzurichten und Ihnen Ihren Demo-Link zu senden – siehe unsere <link>Datenschutzerklärung</link>."
@@ -7208,6 +7208,15 @@
     "button": "Meine Demo öffnen",
     "deletion": "Das ist eine Demo, deshalb bewahren wir sie nicht auf: Wir löschen sie – und die Speisekarte, die Sie hochgeladen haben – am {date}. Wenn Sie mehr Zeit möchten, tippen Sie in der Demo auf „Speisekarte speichern“, dann bewahren wir sie 14 Tage lang auf.",
     "deletionSoon": "Das ist eine Demo, deshalb bewahren wir sie nicht auf: Wir löschen sie – und die Speisekarte, die Sie hochgeladen haben – nach 24 Stunden. Wenn Sie mehr Zeit möchten, tippen Sie in der Demo auf „Speisekarte speichern“, dann bewahren wir sie 14 Tage lang auf."
+  },
+  "demoFollowup": {
+    "subject": "Danke, dass Sie HatchGrab ausprobiert haben",
+    "greeting": "Hallo,",
+    "intro": "Ich bin Dominic, der Gründer von HatchGrab. Vielen Dank, dass Sie die Demo mit Ihrer Speisekarte ausprobiert haben.",
+    "help": "Wenn Sie Fragen haben oder Unterstützung beim Einrichten Ihres Foodtrucks möchten, antworten Sie einfach auf diese E-Mail. Ich melde mich persönlich bei Ihnen und helfe Ihnen immer gern.",
+    "signoff": "Herzliche Grüße",
+    "role": "Gründer, HatchGrab",
+    "stop": "Antworten Sie mit „Stopp“, dann schreibe ich Ihnen nicht mehr."
   },
   "demoWalk": {
     "step1": "Schritt 1 von 3 · Bestellen Sie wie einer Ihrer Kunden",

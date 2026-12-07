@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Desa la meva carta →",
+      "bannerButton": "Comença gratis i conserva la meva carta →",
       "heading": "Configura el teu food truck",
       "sub": "La teva carta passa directament al compte.",
       "privacy": "Només ho farem servir per configurar el teu food truck i enviar-te l’enllaç de la demostració: consulta la nostra <link>política de privadesa</link>."
@@ -7208,6 +7208,15 @@
     "button": "Obre la meva demostració",
     "deletion": "Com que és una demostració, no la conservem: la suprimirem el {date}, juntament amb la carta que vas pujar. Si la vols més temps, prem «Desa la meva carta» a la demostració i la conservarem 14 dies.",
     "deletionSoon": "Com que és una demostració, no la conservem: la suprimirem d’aquí a 24 hores, juntament amb la carta que vas pujar. Si la vols més temps, prem «Desa la meva carta» a la demostració i la conservarem 14 dies."
+  },
+  "demoFollowup": {
+    "subject": "Gràcies per provar HatchGrab",
+    "greeting": "Hola,",
+    "intro": "Soc en Dominic, el fundador de HatchGrab. Moltes gràcies per provar la demostració amb la teva carta.",
+    "help": "Si tens cap pregunta o vols un cop de mà per configurar el teu food truck, només has de respondre aquest correu. Et respondré jo mateix i sempre t’ajudaré de gust.",
+    "signoff": "Salutacions cordials,",
+    "role": "Fundador, HatchGrab",
+    "stop": "Respon «prou» i no t’enviaré cap més correu."
   },
   "demoWalk": {
     "step1": "Pas 1 de 3 · Fes la comanda com un dels teus clients",

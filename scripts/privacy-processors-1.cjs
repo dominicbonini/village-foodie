@@ -29,8 +29,12 @@ t('section 6 has the two rows, in the table\'s format, at the end of the United 
     '| Anthropic (Claude) | Translating messages you send us and helping draft our replies | United States |',
     '| Namecheap | Our email mailboxes | United States |'].join('\n'), rows.slice(-3))
 t('the transfers sentence names both, in the approved words', en.includes('push notifications, which are delivered by Apple and Google in the United States; message translation and reply drafting, which use Anthropic in the United States; and our email mailboxes, which Namecheap hosts in the United States.'))
+// ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026): a newer round moved the date on (scripts/_named-demo-kitchen-2.cjs); this round's
+// date is read from the tree with that round taken back — and the newer round's own date is checked by scripts/demo-2.cjs §10.
+const DK2L = require('./_named-demo-kitchen-2.cjs')
+const enThisRound = DK2L.asBefore('content/legal/privacy-policy.md', en), legalThisRound = DK2L.asBefore('lib/legal.ts', read('lib/legal.ts'))
 t('"Last updated" is 27 November 2026, and lib/legal.ts mirrors it (PRIVACY_UPDATED) with TERMS_VERSION 2026-11-27',
-  /\*\*Last updated:\*\* 27 November 2026\n/.test(en) && /export const PRIVACY_UPDATED = '27 November 2026'/.test(read('lib/legal.ts')) && /export const TERMS_VERSION = '2026-11-27'/.test(read('lib/legal.ts')))
+  /\*\*Last updated:\*\* 27 November 2026\n/.test(enThisRound) && /export const PRIVACY_UPDATED = '27 November 2026'/.test(legalThisRound) && /export const TERMS_VERSION = '2026-11-27'/.test(legalThisRound))
 t('nothing else changed in the English policy or lib/legal.ts: the named edit gives the base back byte for byte',
   PP1.asBefore('content/legal/privacy-policy.md', en) === git('show', `${BASE}:content/legal/privacy-policy.md`) && PP1.asBefore('lib/legal.ts', read('lib/legal.ts')) === git('show', `${BASE}:lib/legal.ts`))
 

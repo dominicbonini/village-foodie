@@ -62,7 +62,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(onboardingErrorBody(DEFAULT_LOCALE, 'not_available'), { status: 403 })
   }
 
-  const lookup = supabase.from('trucks').select('id, dashboard_token, country, timezone')
+  // demo-kitchen-2: `slug`, not `dashboard_token` — the email's link is the walkthrough's public address (below).
+  const lookup = supabase.from('trucks').select('id, slug, country, timezone')
   const { data: truck } = token
     ? await lookup.eq('dashboard_token', token).single()
     : await lookup.eq('slug', slug).single()
@@ -85,11 +86,13 @@ export async function POST(req: NextRequest) {
   // the window stated in the email is derived from the date actually stored, never assumed to be 14 days.
   const daysLeft = Math.max(1, Math.round((new Date(saved.expiresAt).getTime() - Date.now()) / 86_400_000))
   const base = process.env.NEXT_PUBLIC_HATCHGRAB_URL ?? ''
-  // The return link goes through /api/demo/return, NOT straight to the dashboard: the event will be stale
-  // by the time they click it, so it has to re-provision first.
-  // Always the truck's OWN dashboard_token — the caller may have identified it by slug, and the return
-  // link has to carry the credential the /api/demo/return handler expects.
-  const returnUrl = `${base}/api/demo/return?t=${encodeURIComponent(truck.dashboard_token as string)}`
+  // 🔴 demo-kitchen-2 (7 December 2026): THE LINK IS THE WALKTHROUGH, NEVER THE DASHBOARD TOKEN. It used to be
+  // /api/demo/return?t=<dashboard_token> — and because this route also answers to the public SLUG, anyone holding a demo's
+  // order-page address could type their own email here and be sent the demo's credential. Now the email carries
+  // /try/<slug>, the address the demo link email (lib/demo-link-email.ts) already uses: opening it starts a fresh, empty
+  // service when the old one has ended (the walkthrough's T1), so it never lands on a dead board.
+  // Links already sent (/api/demo/return?t=…) keep working: that route now redirects to /try/<slug> too.
+  const returnUrl = `${base}/try/${encodeURIComponent(truck.slug as string)}`
   const t = translatorFor(locale, 'demoSaveEmail')
 
   const apiKey = process.env.BREVO_API_KEY

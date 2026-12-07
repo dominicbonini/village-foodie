@@ -27,6 +27,8 @@ import { resolveEmailPaymentState, resolveEmailPayment } from '@/lib/payments/em
 // Same resolver the CARD HELD chip reads, so the button and the guard cannot disagree.
 import { hasHeldAuthorisation } from '@/lib/payments/held-authorisation'
 import { isDemoIdentifier } from '@/lib/demo'
+import { recordDemoEvent } from '@/lib/demo-events'   // demo-kitchen-2: the walkthrough's kitchen steps
+import { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2
 // events-create-2: the order-ready seed for new events is in lib/events/create-event.ts (the draft insert here is gone)
 import { hasValidEventTimes } from '@/lib/time-utils'
 import {
@@ -575,6 +577,8 @@ export async function POST(req: NextRequest) {
       if (!body.defer_email) {
         await deliverReadyEmail(order, truck)
       }
+      // demo-kitchen-2: the demo funnel's "pressed Ready" — demo trucks only, admins not counted (no email: sendEmailUnlessDemo).
+      if (isDemoIdentifier(truck.id)) await recordDemoEvent(supabase, { demoId: truck.id, event: 'ready_pressed', byAdmin: await isAdminRequest(req) })
       return NextResponse.json({ success: true, status: 'ready' })
     }
 
@@ -606,6 +610,9 @@ export async function POST(req: NextRequest) {
     // ── COLLECTED ─────────────────────────────────────────────────────────────
     if (action === 'cooking') {
       await supabase.from('orders').update({ status: 'cooking' }).eq('order_key', orderKey).eq('truck_id', truck.id)
+      // demo-kitchen-2 (7 December 2026): the walkthrough's kitchen is this real screen now, so the demo funnel's step is
+      // counted here — demo trucks only (a signed-in admin's own presses are not counted; lib/demo-guard).
+      if (isDemoIdentifier(truck.id)) await recordDemoEvent(supabase, { demoId: truck.id, event: 'cooking_started', byAdmin: await isAdminRequest(req) })
       return NextResponse.json({ success: true, status: 'cooking' })
     }
 

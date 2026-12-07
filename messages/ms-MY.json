@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Simpan menu saya →",
+      "bannerButton": "Mula percuma, simpan menu saya →",
       "heading": "Sediakan trak anda",
       "sub": "Menu anda dibawa terus.",
       "privacy": "Kami hanya akan menggunakan ini untuk menyediakan trak anda dan menghantar pautan demo anda — lihat <link>dasar privasi</link> kami."
@@ -7180,6 +7180,15 @@
     "button": "Buka demo saya",
     "deletion": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, pada {date}. Jika anda mahu lebih lama, tekan “Simpan menu saya” dalam demo dan kami akan menyimpannya selama 14 hari.",
     "deletionSoon": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, selepas 24 jam. Jika anda mahu lebih lama, tekan “Simpan menu saya” dalam demo dan kami akan menyimpannya selama 14 hari."
+  },
+  "demoFollowup": {
+    "subject": "Terima kasih kerana mencuba HatchGrab",
+    "greeting": "Hai,",
+    "intro": "Saya Dominic, pengasas HatchGrab. Terima kasih banyak kerana mencuba demo dengan menu anda.",
+    "help": "Jika anda ada sebarang soalan, atau mahu bantuan untuk menyediakan trak anda, balas sahaja e-mel ini. Saya akan membalasnya sendiri dan sentiasa gembira untuk membantu.",
+    "signoff": "Salam mesra,",
+    "role": "Pengasas, HatchGrab",
+    "stop": "Balas “berhenti” dan saya tidak akan menghantar e-mel kepada anda lagi."
   },
   "demoWalk": {
     "step1": "Langkah 1 daripada 3 · Buat pesanan seperti pelanggan anda",

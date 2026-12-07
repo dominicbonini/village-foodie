@@ -65,6 +65,9 @@ import { logAllergenChanges, diffItemAllergens, tagJson, arrEq, type Actor } fro
 import { onlyListed } from '@/lib/allergen-kitchen'
 import type { AllergenSet } from '@/lib/allergens'   // allergen-kitchen-1: the kitchen list keeps only the country list's labels
 import { isDemoIdentifier, DEMO_PREFIX } from '@/lib/demo'
+import { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2: the demo allowlist (POST) and no Manage data (GET)
+/** demo-kitchen-2 (7 December 2026): the only Manage actions a demo VISITOR may send — what the demo dashboard uses. */
+const DEMO_VISITOR_ACTIONS: ReadonlySet<string> = new Set(['menu_review_state', 'get_vans', 'update_van_settings', 'upsert_van_category', 'private_link'])
 import { normaliseUrl } from '@/lib/url-normalise'
 import { checkSubdomain, suggestFromWebsite } from '@/lib/custom-domain/apex'
 import { checkCaa, detectDnsProvider, checkApexViaSoa } from '@/lib/custom-domain/dns'
@@ -255,6 +258,12 @@ export async function GET(req: NextRequest) {
   // session meant owner. Now the role is GRANTED by resolveTruckAccess or the request is refused.
   const access = await resolveTruckAccess(req, truck)
   if (!access.ok) return NextResponse.json(manageErrorBody(await localeForTruck(truck), access.code), { status: access.status })
+  // 🔴 demo-kitchen-2 (7 December 2026): A DEMO VISITOR GETS NO MANAGE DATA. A demo's token reaches the visitor's browser
+  // now that the walkthrough mounts the real kitchen screen, and nothing a visitor sees reads this (the demo dashboard and
+  // kitchen screen use /api/dashboard). A signed-in admin keeps it (lib/demo-guard). Operator trucks never reach this.
+  if (access.via === 'demo' && await isDemoVisitor(req, truck.id)) {
+    return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })
+  }
   const userRole = access.role
   const currentUserId = access.userId
   // The AUTHED session operator (account scope) — used to scope account-level data (pending email
@@ -615,6 +624,17 @@ export async function POST(req: NextRequest) {
   ]
   if (demoBlockedActions.includes(action) && access.via === 'demo') {
     return refuse('demo_not_available', 403)   // Language Phase 1d Part 2: a code, in the truck's language
+  }
+  // ── 🔴 demo-kitchen-2 (7 December 2026): THE DEMO ALLOWLIST ─────────────────────────────────────────────────────────────
+  // A demo's dashboard token now reaches the visitor's browser (the walkthrough mounts the real kitchen screen), so on a
+  // `demo-` truck reached by anyone but a signed-in admin, ONLY the actions the demo dashboard itself sends are allowed —
+  // everything else (team invites, settings, menu and schedule edits, WhatsApp, private events…) is refused. Checked
+  // against app/(app)/dashboard/[token]/page.tsx on 7 Dec: menu_review_state (the setup review check), get_vans,
+  // update_van_settings and upsert_van_category (the van's service settings), private_link (the private-event panel).
+  // The walkthrough and the demo kitchen screen send none. An admin keeps every action (outreach menus, previews); the
+  // domain block above still applies to everyone. Operator trucks never reach this (`via` is 'demo' only for `demo-` ids).
+  if (access.via === 'demo' && !DEMO_VISITOR_ACTIONS.has(action) && await isDemoVisitor(req, truck.id)) {
+    return refuse('demo_not_available', 403)
   }
 
   // ── demo-claim-2: THE CARRIED-OVER MENU'S REVIEW, FROM SAVED STATE ───────────────────────────────────────────

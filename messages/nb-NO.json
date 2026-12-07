@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Lagre menyen min →",
+      "bannerButton": "Start gratis, behold menyen min →",
       "heading": "Sett opp matbilen din",
       "sub": "Menyen din blir med rett over.",
       "privacy": "Vi bruker dette bare til å sette opp matbilen din og sende deg demolenken — se <link>personvernerklæringen</link> vår."
@@ -7208,6 +7208,15 @@
     "button": "Åpne demoen min",
     "deletion": "Dette er en demo, så vi tar ikke vare på den: Vi sletter den, og menyen du lastet opp, den {date}. Vil du ha den lenger, trykker du på «Lagre menyen min» i demoen, så tar vi vare på den i 14 dager.",
     "deletionSoon": "Dette er en demo, så vi tar ikke vare på den: Vi sletter den, og menyen du lastet opp, etter 24 timer. Vil du ha den lenger, trykker du på «Lagre menyen min» i demoen, så tar vi vare på den i 14 dager."
+  },
+  "demoFollowup": {
+    "subject": "Takk for at du prøvde HatchGrab",
+    "greeting": "Hei,",
+    "intro": "Jeg heter Dominic og er gründer av HatchGrab. Tusen takk for at du prøvde demoen med menyen din.",
+    "help": "Hvis du har spørsmål eller vil ha hjelp til å sette opp matbilen din, er det bare å svare på denne e-posten. Jeg svarer deg personlig og hjelper alltid gjerne.",
+    "signoff": "Vennlig hilsen",
+    "role": "Gründer, HatchGrab",
+    "stop": "Svar «stopp», så sender jeg deg ikke flere e-poster."
   },
   "demoWalk": {
     "step1": "Steg 1 av 3 · Bestill som en av kundene dine",

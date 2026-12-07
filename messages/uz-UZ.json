@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Menyumni saqlash →",
+      "bannerButton": "Bepul boshlash, menyuni saqlash →",
       "heading": "Fudtrakingizni sozlang",
       "sub": "Menyuingiz toʻgʻridan-toʻgʻri koʻchiriladi.",
       "privacy": "Bundan faqat fudtrakingizni sozlash va demo havolasini yuborish uchun foydalanamiz — batafsil: <link>maxfiylik siyosati</link>."
@@ -7208,6 +7208,15 @@
     "button": "Demoni ochish",
     "deletion": "Bu demo, shuning uchun biz uni saqlab qolmaymiz: {date} kuni uni ham, siz yuklagan menyuni ham oʻchirib tashlaymiz. Uzoqroq kerak boʻlsa, demoda “Menyumni saqlash” tugmasini bosing — uni 14 kun saqlaymiz.",
     "deletionSoon": "Bu demo, shuning uchun biz uni saqlab qolmaymiz: 24 soatdan keyin uni ham, siz yuklagan menyuni ham oʻchirib tashlaymiz. Uzoqroq kerak boʻlsa, demoda “Menyumni saqlash” tugmasini bosing — uni 14 kun saqlaymiz."
+  },
+  "demoFollowup": {
+    "subject": "HatchGrab xizmatini sinab koʻrganingiz uchun rahmat",
+    "greeting": "Assalomu alaykum!",
+    "intro": "Men Dominic, HatchGrab asoschisiman. Demoni oʻz menyungiz bilan sinab koʻrganingiz uchun katta rahmat.",
+    "help": "Savollaringiz boʻlsa yoki fudtrakingizni sozlashda yordam kerak boʻlsa, shu xatga javob yozing. Sizga shaxsan oʻzim javob beraman — yordam berishdan doim xursandman.",
+    "signoff": "Eng yaxshi tilaklar bilan,",
+    "role": "HatchGrab asoschisi",
+    "stop": "“stop” deb javob yozsangiz, sizga boshqa xat yubormayman."
   },
   "demoWalk": {
     "step1": "1/3-qadam · Mijozlaringizdan biri kabi buyurtma bering",

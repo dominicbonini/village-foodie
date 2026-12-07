@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Gizlilik Politikası
 
 **Son güncelleme:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Temel teknik verileri otomatik olarak toplarız: IP adresi, tarayıcı türü, c
 **HatchGrab demosunu denerseniz**
 
 HatchGrab web sitesinden bir demo oluşturduğunuzda e-posta adresinizi isteriz. Bu adresi size demonuzun bağlantısını göndermek için kullanırız ve HatchGrab’in kurulumu konusunda sizinle iletişime geçebiliriz; bunu, talep ettiğiniz bir demonun takibini yapmak meşru menfaatimiz olduğu için yaparız. “HatchGrab’den ara sıra ipuçları ve haberler gönderin” kutusunu işaretlerseniz, açık rızanıza dayanarak size ara sıra ipuçları ve haberler de göndeririz; istediğiniz zaman abonelikten çıkabilirsiniz ve kutuyu işaretlememeniz demonuzu etkilemez.
+
+Demonuzdan sonra kurucumuz, sorularınız olup olmadığını sormak için size tek bir e-posta gönderebilir.
 
 Yüklediğiniz menüyü (bir fotoğraf, PDF veya yapıştırılmış metin) ve bu menüden okuduğumuz içeriği de saklarız. Yemekleri ve fiyatları okuyabilmesi için menüyü Google’ın Gemini hizmetine göndeririz; bu işlemin ne kadar iyi çalıştığını kontrol edebilmek ve HatchGrab’i kurmaya karar verirseniz size yardımcı olabilmek için de saklarız. Menü gizli olarak saklanır; yalnızca HatchGrab çalışanları açabilir.
 

@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Salvesta mu menüü →",
+      "bannerButton": "Alusta tasuta, hoia mu menüü alles →",
       "heading": "Seadista oma toiduauto",
       "sub": "Sinu menüü tuleb otse kaasa.",
       "privacy": "Kasutame seda ainult sinu toiduauto seadistamiseks ja demolingi saatmiseks — vaata meie <link>privaatsuspoliitikat</link>."
@@ -7208,6 +7208,15 @@
     "button": "Ava minu demo",
     "deletion": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga kuupäeval {date}. Kui soovid seda kauem, vajuta demos „Salvesta mu menüü“ ja hoiame seda 14 päeva.",
     "deletionSoon": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga 24 tunni pärast. Kui soovid seda kauem, vajuta demos „Salvesta mu menüü“ ja hoiame seda 14 päeva."
+  },
+  "demoFollowup": {
+    "subject": "Aitäh, et proovisid HatchGrabi",
+    "greeting": "Tere!",
+    "intro": "Mina olen Dominic, HatchGrabi asutaja. Suur aitäh, et proovisid demot oma menüüga.",
+    "help": "Kui sul on küsimusi või soovid abi oma toiduauto seadistamisel, vasta lihtsalt sellele e-kirjale. Vastan sulle isiklikult ja aitan alati hea meelega.",
+    "signoff": "Parimate soovidega",
+    "role": "Asutaja, HatchGrab",
+    "stop": "Vasta „stopp“ ja ma ei saada sulle enam e-kirju."
   },
   "demoWalk": {
     "step1": "1. samm 3-st · Telli nagu üks sinu klientidest",

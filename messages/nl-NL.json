@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Mijn menukaart opslaan →",
+      "bannerButton": "Begin gratis, behoud mijn menukaart →",
       "heading": "Stel je foodtruck in",
       "sub": "Je menukaart gaat direct mee.",
       "privacy": "We gebruiken dit alleen om je foodtruck in te stellen en je demolink te sturen — zie ons <link>privacybeleid</link>."
@@ -7208,6 +7208,15 @@
     "button": "Mijn demo openen",
     "deletion": "Dit is een demo, dus we bewaren hem niet: we verwijderen hem, samen met de menukaart die je hebt geüpload, op {date}. Wil je hem langer houden? Tik dan in de demo op ‘Mijn menukaart opslaan’ en we bewaren hem 14 dagen.",
     "deletionSoon": "Dit is een demo, dus we bewaren hem niet: we verwijderen hem, samen met de menukaart die je hebt geüpload, na 24 uur. Wil je hem langer houden? Tik dan in de demo op ‘Mijn menukaart opslaan’ en we bewaren hem 14 dagen."
+  },
+  "demoFollowup": {
+    "subject": "Bedankt dat je HatchGrab hebt uitgeprobeerd",
+    "greeting": "Hoi,",
+    "intro": "Ik ben Dominic, de oprichter van HatchGrab. Heel erg bedankt dat je de demo met je menukaart hebt uitgeprobeerd.",
+    "help": "Heb je vragen of wil je hulp bij het instellen van je foodtruck? Beantwoord dan gewoon deze mail. Ik reageer persoonlijk en help je altijd graag.",
+    "signoff": "Hartelijke groet,",
+    "role": "Oprichter, HatchGrab",
+    "stop": "Antwoord ‘stop’ en ik mail je niet meer."
   },
   "demoWalk": {
     "step1": "Stap 1 van 3 · Bestel zoals een van je klanten",

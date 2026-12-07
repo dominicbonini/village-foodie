@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Spremi moj jelovnik →",
+      "bannerButton": "Počnite besplatno, jelovnik ostaje →",
       "heading": "Postavite svoj food truck",
       "sub": "Vaš se jelovnik izravno prenosi.",
       "privacy": "Ovo ćemo koristiti samo za postavljanje vašeg food trucka i slanje poveznice na demo – pogledajte naša <link>pravila privatnosti</link>."
@@ -7208,6 +7208,15 @@
     "button": "Otvori moj demo",
     "deletion": "Ovo je demo pa ga ne čuvamo: izbrisat ćemo ga, zajedno s jelovnikom koji ste učitali, dana {date}. Ako ga želite dulje, u demo verziji pritisnite „Spremi moj jelovnik” i čuvat ćemo ga 14 dana.",
     "deletionSoon": "Ovo je demo pa ga ne čuvamo: izbrisat ćemo ga, zajedno s jelovnikom koji ste učitali, nakon 24 sata. Ako ga želite dulje, u demo verziji pritisnite „Spremi moj jelovnik” i čuvat ćemo ga 14 dana."
+  },
+  "demoFollowup": {
+    "subject": "Hvala što ste isprobali HatchGrab",
+    "greeting": "Pozdrav,",
+    "intro": "Ja sam Dominic, osnivač tvrtke HatchGrab. Hvala vam puno što ste isprobali demo sa svojim jelovnikom.",
+    "help": "Ako imate pitanja ili trebate pomoć oko postavljanja svog food trucka, samo odgovorite na ovu poruku. Javit ću vam se osobno i uvijek vam rado pomažem.",
+    "signoff": "Srdačan pozdrav",
+    "role": "Osnivač, HatchGrab",
+    "stop": "Odgovorite „stop“ i više vam neću pisati."
   },
   "demoWalk": {
     "step1": "Korak 1 od 3 · Naručite kao jedan od vaših kupaca",

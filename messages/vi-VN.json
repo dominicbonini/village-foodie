@@ -2208,7 +2208,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Lưu thực đơn →",
+      "bannerButton": "Bắt đầu miễn phí, giữ thực đơn của tôi →",
       "heading": "Thiết lập xe của bạn",
       "sub": "Thực đơn của bạn được chuyển sang ngay.",
       "privacy": "Chúng tôi chỉ dùng thông tin này để thiết lập xe và gửi link bản demo cho bạn — xem <link>chính sách quyền riêng tư</link> của chúng tôi."
@@ -7096,6 +7096,15 @@
     "button": "Mở bản demo của tôi",
     "deletion": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa vào ngày {date}. Nếu muốn giữ lâu hơn, hãy nhấn “Lưu thực đơn của tôi” trong bản demo, chúng tôi sẽ giữ trong 14 ngày.",
     "deletionSoon": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa sau 24 giờ. Nếu muốn giữ lâu hơn, hãy nhấn “Lưu thực đơn của tôi” trong bản demo, chúng tôi sẽ giữ trong 14 ngày."
+  },
+  "demoFollowup": {
+    "subject": "Cảm ơn bạn đã dùng thử HatchGrab",
+    "greeting": "Chào bạn,",
+    "intro": "Tôi là Dominic, nhà sáng lập HatchGrab. Cảm ơn bạn rất nhiều vì đã dùng thử bản demo với thực đơn của mình.",
+    "help": "Nếu bạn có bất kỳ câu hỏi nào, hoặc cần giúp thiết lập xe food truck của mình, chỉ cần trả lời email này. Tôi sẽ trực tiếp phản hồi bạn và luôn sẵn lòng giúp đỡ.",
+    "signoff": "Thân mến,",
+    "role": "Nhà sáng lập HatchGrab",
+    "stop": "Nếu bạn trả lời “dừng”, tôi sẽ không gửi email cho bạn nữa."
   },
   "demoWalk": {
     "step1": "Bước 1/3 · Đặt món như một khách hàng của bạn",

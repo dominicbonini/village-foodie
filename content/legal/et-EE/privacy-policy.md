@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Privaatsuspoliitika
 
 **Viimati uuendatud:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Võite küpsised oma brauseri seadetes blokeerida või kustutada, kuid saidi osa
 **Kui proovite HatchGrabi demot**
 
 Kui koostate HatchGrabi veebisaidil demo, küsime teie e-posti aadressi. Kasutame seda, et saata teile link teie demole, ja võime võtta teiega ühendust HatchGrabi seadistamise asjus; teeme seda, sest meil on õigustatud huvi teie soovitud demo järel teiega ühendust võtta. Kui märgite valiku „Saada mulle aeg-ajalt HatchGrabi nõuandeid ja uudiseid“, saadame teile teie nõusoleku alusel ka aeg-ajalt nõuandeid ja uudiseid; võite nende tellimusest igal ajal loobuda ning valiku märkimata jätmine ei mõjuta teie demot.
+
+Pärast teie demot võib meie asutaja saata teile ühe e-kirja, et küsida, kas teil on küsimusi.
 
 Samuti säilitame teie üles laaditud menüü (foto, PDF või kleebitud tekst) ja menüü, mille me sellest välja loeme. Saadame selle Google’i teenusele Gemini, et see saaks välja lugeda toidud ja hinnad, ning säilitame seda, et saaksime kontrollida, kui hästi see õnnestus, ja aidata teid, kui otsustate HatchGrabi seadistada. Seda säilitatakse privaatselt; avada saavad seda ainult HatchGrabi töötajad.
 

@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Politica de confidențialitate
 
 **Ultima actualizare:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Puteți bloca sau șterge cookie-urile din setările browserului, deși unele p�
 **Dacă încercați demo-ul HatchGrab**
 
 Atunci când construiți un demo de pe site-ul HatchGrab, vă cerem adresa de e-mail. O utilizăm pentru a vă trimite un link către demo-ul dumneavoastră și vă putem contacta în legătură cu configurarea HatchGrab; facem acest lucru deoarece avem un interes legitim să dăm curs unui demo pe care l-ați solicitat. Dacă bifați „Trimiteți-mi din când în când sfaturi și noutăți de la HatchGrab”, vă vom trimite și sfaturi și noutăți ocazionale, pe baza consimțământului dumneavoastră; vă puteți dezabona în orice moment, iar faptul că nu bifați această opțiune nu afectează demo-ul dumneavoastră.
+
+După demo, fondatorul nostru vă poate trimite un singur e-mail pentru a afla dacă aveți întrebări.
 
 Păstrăm, de asemenea, meniul pe care îl încărcați (o fotografie, un PDF sau un text lipit) și meniul pe care îl citim din acesta. Îl trimitem serviciului Gemini al Google, pentru ca acesta să poată citi preparatele și prețurile, și îl păstrăm pentru a putea verifica cât de bine a funcționat acest lucru și pentru a vă ajuta dacă veți configura ulterior HatchGrab. Este stocat în mod privat; doar personalul HatchGrab îl poate deschide.
 

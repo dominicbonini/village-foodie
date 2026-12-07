@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Privatlivspolitik
 
 **Senest opdateret:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Du kan blokere eller slette cookies i dine browserindstillinger, men dele af web
 **Hvis du afprøver HatchGrab-demoen**
 
 Når du bygger en demo fra HatchGrabs websted, beder vi om din e-mailadresse. Vi bruger den til at sende dig et link til din demo og kan kontakte dig om opsætning af HatchGrab; det gør vi, fordi vi har en legitim interesse i at følge op på en demo, du har bedt om. Hvis du sætter kryds i "Send mig tips og nyheder fra HatchGrab en gang imellem", sender vi dig også tips og nyheder en gang imellem på grundlag af dit samtykke; du kan til enhver tid framelde dig, og hvis du ikke sætter kryds, påvirker det ikke din demo.
+
+Efter din demo kan vores stifter sende dig én e-mail for at høre, om du har spørgsmål.
 
 Vi gemmer også det menukort, du uploader (et foto, en PDF eller indsat tekst), og det menukort, vi læser ud af det. Vi sender det til Googles Gemini-tjeneste, så den kan læse retterne og priserne, og vi gemmer det, så vi kan kontrollere, hvor godt det fungerede, og hjælpe dig, hvis du går videre og opsætter HatchGrab. Det opbevares privat; kun HatchGrabs medarbejdere kan åbne det.
 

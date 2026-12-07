@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Vista matseðilinn minn →",
+      "bannerButton": "Byrja frítt og halda matseðlinum →",
       "heading": "Settu upp matarvagninn þinn",
       "sub": "Matseðillinn þinn fylgir beint með.",
       "privacy": "Við notum þetta eingöngu til að setja upp matarvagninn þinn og senda tengilinn á kynninguna — sjá <link>persónuverndarstefnuna</link> okkar."
@@ -7208,6 +7208,15 @@
     "button": "Opna kynninguna mína",
     "deletion": "Þetta er kynning, svo við geymum hana ekki: við eyðum henni og matseðlinum sem þú hlóðst upp {date}. Ef þú vilt hafa hana lengur skaltu ýta á „Vista matseðilinn minn“ í kynningunni og við geymum hana í 14 daga.",
     "deletionSoon": "Þetta er kynning, svo við geymum hana ekki: við eyðum henni og matseðlinum sem þú hlóðst upp eftir 24 klukkustundir. Ef þú vilt hafa hana lengur skaltu ýta á „Vista matseðilinn minn“ í kynningunni og við geymum hana í 14 daga."
+  },
+  "demoFollowup": {
+    "subject": "Takk fyrir að prófa HatchGrab",
+    "greeting": "Halló,",
+    "intro": "Ég heiti Dominic og er stofnandi HatchGrab. Kærar þakkir fyrir að prófa kynninguna með matseðlinum þínum.",
+    "help": "Ef þú hefur einhverjar spurningar eða vilt fá aðstoð við að setja upp matarvagninn þinn skaltu bara svara þessum pósti. Ég svara þér sjálfur og er alltaf boðinn og búinn að hjálpa.",
+    "signoff": "Bestu kveðjur,",
+    "role": "Stofnandi HatchGrab",
+    "stop": "Svaraðu „hætta“ og ég sendi þér ekki fleiri pósta."
   },
   "demoWalk": {
     "step1": "Skref 1 af 3 · Pantaðu eins og viðskiptavinur",

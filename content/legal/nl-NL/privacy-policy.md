@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Privacybeleid
 
 **Laatst bijgewerkt:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ U kunt cookies blokkeren of verwijderen in uw browserinstellingen, al kunnen del
 **Als u de HatchGrab-demo uitprobeert**
 
 Wanneer u via de website van HatchGrab een demo maakt, vragen wij om uw e-mailadres. Wij gebruiken dit om u een link naar uw demo te sturen en kunnen contact met u opnemen over het instellen van HatchGrab; wij doen dit omdat het in ons gerechtvaardigd belang is om op te volgen dat u om een demo hebt gevraagd. Als u "Stuur me af en toe tips en nieuws van HatchGrab" aanvinkt, sturen wij u op basis van uw toestemming ook af en toe tips en nieuws; u kunt zich op elk moment afmelden, en als u het vakje niet aanvinkt, heeft dat geen gevolgen voor uw demo.
+
+Na uw demo kan onze oprichter u één e-mail sturen om te horen of u nog vragen hebt.
 
 Wij bewaren ook het menu dat u uploadt (een foto, pdf of geplakte tekst) en het menu dat wij daaruit uitlezen. Wij sturen het naar de Gemini-dienst van Google, zodat die de gerechten en prijzen kan uitlezen, en wij bewaren het zodat wij kunnen nagaan hoe goed dat heeft gewerkt en u kunnen helpen als u vervolgens HatchGrab instelt. Het wordt privé opgeslagen; alleen medewerkers van HatchGrab kunnen het openen.
 

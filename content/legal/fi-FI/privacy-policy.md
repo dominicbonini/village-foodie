@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Tietosuojaseloste
 
 **Päivitetty viimeksi:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Voit estää tai poistaa evästeitä selaimesi asetuksista, mutta osa sivustosta
 **Jos kokeilet HatchGrabin esittelyä**
 
 Kun luot esittelyn HatchGrabin verkkosivustolla, pyydämme sähköpostiosoitettasi. Käytämme sitä lähettääksemme sinulle linkin esittelyysi, ja voimme ottaa sinuun yhteyttä HatchGrabin käyttöönotosta; teemme näin, koska meillä on oikeutettu etu seurata pyytämääsi esittelyä. Jos valitset kohdan ”Lähetä minulle silloin tällöin vinkkejä ja uutisia HatchGrabilta”, lähetämme sinulle myös silloin tällöin vinkkejä ja uutisia suostumuksesi perusteella; voit perua tilauksen milloin tahansa, eikä kohdan valitsematta jättäminen vaikuta esittelyysi.
+
+Esittelysi jälkeen perustajamme voi lähettää sinulle yhden sähköpostin kysyäkseen, onko sinulla kysyttävää.
 
 Säilytämme myös lataamasi ruokalistan (valokuvan, PDF-tiedoston tai liitetyn tekstin) ja siitä lukemamme ruokalistan. Lähetämme sen Googlen Gemini-palveluun, jotta se voi lukea ruokalajit ja hinnat, ja säilytämme sen voidaksemme tarkistaa, miten hyvin tämä onnistui, ja auttaaksemme sinua, jos päätät ottaa HatchGrabin käyttöön. Se tallennetaan yksityisesti; vain HatchGrabin henkilöstö voi avata sen.
 

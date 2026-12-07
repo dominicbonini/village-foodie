@@ -28,6 +28,7 @@ import { deleteDemoMenuFiles } from '@/lib/demo-menu-files'
 import { isDemoIdentifier, DEMO_PREFIX } from '@/lib/demo'
 import { HATCHGRAB_SENDER } from '@/lib/email-config'
 import { retryContactEmails, brevoSend, CONTACT_MAX_ATTEMPTS, CONTACT_RETRY_BATCH, type ContactRow } from '@/lib/contact-server'
+import { sendDueFollowups, brevoFollowupSender, type FollowupRun } from '@/lib/demo-followup'   // demo-kitchen-2
 
 const supabase = createClient(
   (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL)!,
@@ -205,6 +206,18 @@ async function run(): Promise<NextResponse> {
     console.error('[demo-cleanup] hard failure:', hardError)
   }
 
+  // ── 3. demo-kitchen-2 (7 December 2026): THE FOUNDER'S FOLLOW-UP EMAIL (lib/demo-followup.ts) ─────────────────────────
+  // Sent from THIS hourly run (no new cron), AFTER the sweeps so a demo deleted this hour is never written to. Its own
+  // try/catch: a follow-up problem never fails the cleanup (or its alert), and a cleanup problem does not stop it.
+  let followups: FollowupRun | null = null
+  try {
+    const apiKey = process.env.BREVO_API_KEY
+    followups = await sendDueFollowups(supabase, new Date(), apiKey ? brevoFollowupSender(apiKey) : null)
+    if (!apiKey) console.warn('[demo-cleanup] BREVO_API_KEY unset — no follow-up emails sent')
+  } catch (err) {
+    console.error('[demo-cleanup] follow-ups failed:', err instanceof Error ? err.message : err)
+  }
+
   const durationMs = Date.now() - startedAt
   const ok = !hardError && failures.length === 0
 
@@ -216,8 +229,12 @@ async function run(): Promise<NextResponse> {
       duration_ms: durationMs, gap_mins: gapMins,
     }
     // demo-2: with the files count — and, before 20261052 adds that column, without it rather than not at all.
-    const { error: logErr } = await supabase.from('demo_cleanup_log').insert({ ...row, files_deleted: filesDeleted })
-    if (logErr) await supabase.from('demo_cleanup_log').insert(row)
+    // demo-kitchen-2: with the follow-ups sent too (20261153), falling back the same way.
+    const { error: logErr } = await supabase.from('demo_cleanup_log').insert({ ...row, files_deleted: filesDeleted, followups_sent: followups?.sent ?? 0 })
+    if (logErr) {
+      const { error: logErr2 } = await supabase.from('demo_cleanup_log').insert({ ...row, files_deleted: filesDeleted })
+      if (logErr2) await supabase.from('demo_cleanup_log').insert(row)
+    }
   } catch (err) {
     // If even the log write fails the job is blind — say so loudly in the function logs, which is the one
     // channel left.
@@ -232,10 +249,10 @@ async function run(): Promise<NextResponse> {
       `<p>Ran successfully, but the previous successful run was <strong>${gapMins} minutes</strong> ago (expected hourly). The job may have been failing silently.</p>`)
   }
 
-  console.log(`[demo-cleanup] ok=${ok} expired=${expiredDeleted} orphans=${orphansDeleted} files=${filesDeleted} failures=${failures.length} gap=${gapMins ?? 'n/a'}m ${durationMs}ms`)
+  console.log(`[demo-cleanup] ok=${ok} expired=${expiredDeleted} orphans=${orphansDeleted} files=${filesDeleted} failures=${failures.length} gap=${gapMins ?? 'n/a'}m ${durationMs}ms followups=${followups ? `${followups.sent} sent/${followups.held} held/${followups.failed} failed` : 'n/a'}`)
 
   return NextResponse.json(
-    { ok, expiredDeleted, orphansDeleted, filesDeleted, failures, error: hardError, durationMs, gapMins },
+    { ok, expiredDeleted, orphansDeleted, filesDeleted, failures, error: hardError, durationMs, gapMins, followups },
     { status: ok ? 200 : 500 },
   )
 }

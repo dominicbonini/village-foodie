@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Spara min meny →",
+      "bannerButton": "Börja gratis, behåll min meny →",
       "heading": "Sätt upp din foodtruck",
       "sub": "Din meny följer med direkt.",
       "privacy": "Vi använder bara detta för att sätta upp din foodtruck och skicka länken till din demo — läs vår <link>integritetspolicy</link>."
@@ -7208,6 +7208,15 @@
     "button": "Öppna min demo",
     "deletion": "Det här är en demo, så vi sparar den inte: vi raderar den, och menyn du laddade upp, den {date}. Vill du ha mer tid trycker du på ”Spara min meny” i demon, så sparar vi den i 14 dagar.",
     "deletionSoon": "Det här är en demo, så vi sparar den inte: vi raderar den, och menyn du laddade upp, efter 24 timmar. Vill du ha mer tid trycker du på ”Spara min meny” i demon, så sparar vi den i 14 dagar."
+  },
+  "demoFollowup": {
+    "subject": "Tack för att du testade HatchGrab",
+    "greeting": "Hej!",
+    "intro": "Jag heter Dominic och är grundare av HatchGrab. Stort tack för att du testade demon med din meny.",
+    "help": "Om du har frågor eller vill ha hjälp att sätta upp din foodtruck är det bara att svara på det här mejlet. Jag svarar personligen och hjälper gärna till.",
+    "signoff": "Vänliga hälsningar",
+    "role": "Grundare, HatchGrab",
+    "stop": "Svara ”stopp” så mejlar jag dig inte igen."
   },
   "demoWalk": {
     "step1": "Steg 1 av 3 · Beställ som en av dina kunder",

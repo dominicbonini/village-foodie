@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Guardar a minha ementa →",
+      "bannerButton": "Começar grátis e manter a minha ementa →",
       "heading": "Configure o seu food truck",
       "sub": "A sua ementa passa diretamente.",
       "privacy": "Só usaremos isto para configurar o seu food truck e enviar a ligação da demonstração — consulte a nossa <link>política de privacidade</link>."
@@ -7208,6 +7208,15 @@
     "button": "Abrir a demonstração",
     "deletion": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com a ementa que carregou, a {date}. Se quiser mais tempo, toque em «Guardar a minha ementa» na demonstração e guardamo-la durante 14 dias.",
     "deletionSoon": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com a ementa que carregou, ao fim de 24 horas. Se quiser mais tempo, toque em «Guardar a minha ementa» na demonstração e guardamo-la durante 14 dias."
+  },
+  "demoFollowup": {
+    "subject": "Obrigado por experimentar o HatchGrab",
+    "greeting": "Olá,",
+    "intro": "Sou o Dominic, fundador do HatchGrab. Muito obrigado por ter experimentado a demonstração com a sua ementa.",
+    "help": "Se tiver alguma dúvida ou quiser uma ajuda para configurar o seu food truck, basta responder a este email. Respondo-lhe pessoalmente e terei sempre todo o gosto em ajudar.",
+    "signoff": "Com os melhores cumprimentos,",
+    "role": "Fundador, HatchGrab",
+    "stop": "Responda «stop» e não lhe volto a escrever."
   },
   "demoWalk": {
     "step1": "Passo 1 de 3 · Encomende como um dos seus clientes",

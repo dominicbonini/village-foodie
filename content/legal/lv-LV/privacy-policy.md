@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Privātuma politika
 
 **Pēdējoreiz atjaunināts:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Jūs varat bloķēt vai dzēst sīkdatnes savas pārlūkprogrammas iestatījumos
 **Ja izmēģināt HatchGrab demo**
 
 Kad jūs izveidojat demo HatchGrab tīmekļvietnē, mēs lūdzam jūsu e-pasta adresi. Mēs to izmantojam, lai nosūtītu jums saiti uz jūsu demo, un varam sazināties ar jums par HatchGrab iestatīšanu; mēs to darām, jo mūsu leģitīmajās interesēs ir sekot līdzi demo, ko jūs pieprasījāt. Ja atzīmējat „Laiku pa laikam sūtiet man HatchGrab padomus un jaunumus“, mēs, pamatojoties uz jūsu piekrišanu, laiku pa laikam sūtīsim jums arī padomus un jaunumus; jūs jebkurā laikā varat atteikties no to saņemšanas, un, ja to neatzīmējat, tas neietekmē jūsu demo.
+
+Pēc jūsu demo mūsu dibinātājs var jums nosūtīt vienu e-pastu, lai pajautātu, vai jums ir kādi jautājumi.
 
 Mēs glabājam arī ēdienkarti, ko augšupielādējat (fotogrāfiju, PDF vai ielīmētu tekstu), un ēdienkarti, ko no tās nolasām. Mēs to nosūtām Google pakalpojumam Gemini, lai tas varētu nolasīt ēdienus un cenas, un mēs to glabājam, lai varētu pārbaudīt, cik labi tas izdevās, un palīdzēt jums, ja turpināsiet iestatīt HatchGrab. Tā tiek glabāta privāti; to var atvērt tikai HatchGrab darbinieki.
 

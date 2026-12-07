@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Politika privatnosti
 
 **Poslednje ažuriranje:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Kolačiće možete blokirati ili izbrisati u podešavanjima pregledača, ali del
 **Ako isprobate HatchGrab demo**
 
 Kada napravite demo na veb-sajtu HatchGrab, tražimo vašu adresu e-pošte. Koristimo je da vam pošaljemo link do vašeg demoa i možemo vas kontaktirati u vezi sa podešavanjem HatchGrab-a; to činimo jer je u našem legitimnom interesu da se javimo povodom demoa koji ste zatražili. Ako označite „Šaljite mi povremeno savete i novosti od HatchGrab-a”, slaćemo vam i povremene savete i novosti, na osnovu vašeg pristanka; odjavu možete izvršiti u bilo kom trenutku, a ako polje ne označite, to ne utiče na vaš demo.
+
+Nakon vašeg demoa naš osnivač može da vam pošalje jednu poruku e-poštom kako bi vas pitao da li imate neka pitanja.
 
 Čuvamo i meni koji otpremite (fotografiju, PDF ili nalepljeni tekst) i meni koji iz njega pročitamo. Šaljemo ga Google-ovoj usluzi Gemini kako bi pročitala jela i cene, a čuvamo ga da bismo proverili koliko je to uspelo i pomogli vam ako nastavite sa podešavanjem HatchGrab-a. Čuva se privatno; mogu ga otvoriti samo zaposleni u HatchGrab-u.
 

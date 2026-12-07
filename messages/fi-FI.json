@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Tallenna ruokalistani →",
+      "bannerButton": "Aloita ilmaiseksi, säilytä ruokalistani →",
       "heading": "Ota ruokarekkasi käyttöön",
       "sub": "Ruokalistasi siirtyy suoraan mukaan.",
       "privacy": "Käytämme tätä vain ruokarekkasi käyttöönottoon ja demolinkin lähettämiseen — katso <link>tietosuojaseloste</link>."
@@ -7208,6 +7208,15 @@
     "button": "Avaa demoni",
     "deletion": "Tämä on demo, joten emme säilytä sitä: poistamme sen ja lataamasi ruokalistan {date}. Jos haluat lisää aikaa, paina demossa ”Tallenna ruokalistani”, niin säilytämme sen 14 päivää.",
     "deletionSoon": "Tämä on demo, joten emme säilytä sitä: poistamme sen ja lataamasi ruokalistan 24 tunnin kuluttua. Jos haluat lisää aikaa, paina demossa ”Tallenna ruokalistani”, niin säilytämme sen 14 päivää."
+  },
+  "demoFollowup": {
+    "subject": "Kiitos, että kokeilit HatchGrabia",
+    "greeting": "Hei,",
+    "intro": "Olen Dominic, HatchGrabin perustaja. Kiitos paljon, että kokeilit demoa omalla ruokalistallasi.",
+    "help": "Jos sinulla on kysyttävää tai haluat apua ruokarekkasi käyttöönotossa, vastaa vain tähän sähköpostiin. Vastaan sinulle henkilökohtaisesti, ja autan aina mielelläni.",
+    "signoff": "Parhain terveisin,",
+    "role": "Perustaja, HatchGrab",
+    "stop": "Vastaa ”lopeta”, niin en lähetä sinulle enää sähköpostia."
   },
   "demoWalk": {
     "step1": "Vaihe 1/3 · Tilaa kuin yksi asiakkaistasi",

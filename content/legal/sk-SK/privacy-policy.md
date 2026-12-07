@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Zásady ochrany osobných údajov
 
 **Naposledy aktualizované:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Cookies môžete zablokovať alebo vymazať v nastaveniach prehliadača, časti 
 **Ak vyskúšate ukážku HatchGrab**
 
 Keď si na webovej stránke HatchGrab vytvoríte ukážku, požiadame vás o vašu e-mailovú adresu. Použijeme ju na zaslanie odkazu na vašu ukážku a môžeme vás kontaktovať v súvislosti so zavedením HatchGrab; robíme tak preto, že je v našom oprávnenom záujme nadviazať na ukážku, o ktorú ste požiadali. Ak zaškrtnete „Posielajte mi občas tipy a novinky od HatchGrab“, budeme vám na základe vášho súhlasu posielať aj občasné tipy a novinky; odber môžete kedykoľvek zrušiť a ak políčko nezaškrtnete, na vašu ukážku to nemá vplyv.
+
+Po vyskúšaní ukážky vám náš zakladateľ môže poslať jeden e-mail, aby zistil, či máte nejaké otázky.
 
 Uchovávame aj jedálny lístok, ktorý nahráte (fotografiu, PDF alebo vložený text), a jedálny lístok, ktorý z neho načítame. Posielame ho službe Gemini od spoločnosti Google, aby z neho dokázala načítať jedlá a ceny, a uchovávame ho, aby sme mohli skontrolovať, ako dobre to fungovalo, a pomôcť vám, ak sa rozhodnete HatchGrab zaviesť. Je uložený neverejne; otvoriť ho môžu len zamestnanci HatchGrab.
 

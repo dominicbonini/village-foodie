@@ -21,6 +21,7 @@ import { signupRatelimit, signupEmailRatelimit } from '@/lib/ratelimit'
 import { sendSignupVerificationEmail, firstNameFrom } from '@/lib/email-signup'
 import { isDemoIdentifier } from '@/lib/demo'
 import { recordDemoEvent } from '@/lib/demo-events'
+import { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2: an admin's own steps are not counted
 // Language Phase 1c: a refusal of ours is `{ ok: false, error, …, code, params }` (lib/i18n/onboarding-errors.ts).
 // Signup asks for no country, so its words are en-GB. ⚠️ Supabase's own message (a refused createUser) is passed on
 // as it came, without a code.
@@ -207,6 +208,7 @@ export async function POST(req: NextRequest) {
   // it works from the slug the customer order page already shows — so "Start free" claims by slug. The truck's OWN id
   // must still be a demo, and a slug claim only takes a demo NOBODY has claimed yet (a slug is shared more widely than
   // a token: it is in the order page's address), so it can never move someone else's claimed menu to a new account.
+  // ⛔ demo-kitchen-2: a token claim now takes only an unclaimed demo too (below).
   if (demoToken && isDemoIdentifier(demoToken)) {
     const byToken = await supabase
       .from('trucks').select('id, name, country').eq('dashboard_token', demoToken).maybeSingle()
@@ -216,10 +218,14 @@ export async function POST(req: NextRequest) {
     if (demoTruck && isDemoIdentifier(String(demoTruck.id))) {
       demoTruckName = (demoTruck.name ?? '').trim() || null
       demoLocale = await localeForTruck(demoTruck)
-      const claim = supabase.from('demo_sessions')
-        .update({ claimed_by_operator_id: operator.id }).eq('truck_id', demoTruck.id)
-      await (byToken.data ? claim : claim.is('claimed_by_operator_id', null))
-      await recordDemoEvent(supabase, { demoId: String(demoTruck.id), event: 'signup_done' })
+      // 🔴 demo-kitchen-2 (7 December 2026): A TOKEN CLAIM FOLLOWS THE SLUG RULE — unclaimed demos only, never over an
+      // existing claim. A token used to overwrite one; since the walkthrough mounts the real kitchen screen, a demo's
+      // token reaches the visitor's browser, so it is no stronger than the slug and must not be able to move someone
+      // else's claimed demo (and with it the menu carry-over, lib/demo-menu-carry.ts) to a new account.
+      await supabase.from('demo_sessions')
+        .update({ claimed_by_operator_id: operator.id }).eq('truck_id', demoTruck.id).is('claimed_by_operator_id', null)
+      // demo-kitchen-2: a signed-in admin's own test sign-up is not counted (lib/demo-guard).
+      await recordDemoEvent(supabase, { demoId: String(demoTruck.id), event: 'signup_done', byAdmin: await isAdminRequest(req) })
     }
   }
 

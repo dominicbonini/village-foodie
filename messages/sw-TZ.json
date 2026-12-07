@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Hifadhi menyu yangu →",
+      "bannerButton": "Anza bila malipo, hifadhi menyu yangu →",
       "heading": "Andaa food truck yako",
       "sub": "Menyu yako inahamia moja kwa moja.",
       "privacy": "Tutatumia hii tu kuandaa food truck yako na kukutumia kiungo cha majaribio yako — soma <link>sera yetu ya faragha</link>."
@@ -7208,6 +7208,15 @@
     "button": "Fungua majaribio yangu",
     "deletion": "Haya ni majaribio, kwa hiyo hatuyahifadhi: tutayafuta, pamoja na menyu uliyopakia, tarehe {date}. Ukitaka muda zaidi, bonyeza “Hifadhi menyu yangu” kwenye majaribio na tutayahifadhi kwa siku 14.",
     "deletionSoon": "Haya ni majaribio, kwa hiyo hatuyahifadhi: tutayafuta, pamoja na menyu uliyopakia, baada ya saa 24. Ukitaka muda zaidi, bonyeza “Hifadhi menyu yangu” kwenye majaribio na tutayahifadhi kwa siku 14."
+  },
+  "demoFollowup": {
+    "subject": "Asante kwa kujaribu HatchGrab",
+    "greeting": "Habari,",
+    "intro": "Mimi ni Dominic, mwanzilishi wa HatchGrab. Asante sana kwa kutumia majaribio kwa menyu yako.",
+    "help": "Ukiwa na swali lolote, au ungependa msaada wa kuandaa food truck yako, jibu tu barua pepe hii. Nitakujibu mwenyewe, na huwa nafurahi kusaidia kila wakati.",
+    "signoff": "Kila la heri,",
+    "role": "Mwanzilishi, HatchGrab",
+    "stop": "Jibu “acha” na sitakutumia barua pepe tena."
   },
   "demoWalk": {
     "step1": "Hatua 1 kati ya 3 · Agiza kama mmoja wa wateja wako",

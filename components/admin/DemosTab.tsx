@@ -6,6 +6,9 @@
 // ordered, finished the walkthrough, started signup, signed up — plus when it expires. Above it, the funnel for the
 // chosen dates, counted from public.demo_events (which outlives the demos it counts). Filter by dates and source.
 // Same layout rules as the other admin tabs: one width on a laptop and a monitor, tight, and a card list on a phone.
+// demo-kitchen-2 (7 December 2026): CREATED and COUNTRY come first, so both are visible without scrolling — the date AND time
+// on UK time (Europe/London, whatever the viewer's own clock), the country by NAME with its code beside it; and the
+// founder's follow-up email (sent time) with its funnel tile.
 import { useCallback, useEffect, useState } from 'react'
 
 type Source = 'all' | 'landing' | 'outreach'
@@ -15,16 +18,23 @@ interface DemoRow {
   itemsFound: number; extraction: string | null
   files: { path: string; name: string; size: number | null }[]
   ordered: boolean; finishedWalkthrough: boolean; startedSignup: boolean; signedUp: boolean
+  followupSentAt?: string | null   // demo-kitchen-2: the founder's follow-up email (null until sent; landing demos with an email only)
 }
 interface Payload { from: string; to: string; source: Source; demos: DemoRow[]; funnel: Record<string, number>; funnelAvailable: boolean }
 
 const FUNNEL: [string, string][] = [
   ['build_started', 'Build started'], ['build_ok', 'Built'], ['build_failed', 'Build failed'], ['sample_used', 'Sample used'],
   ['menu_viewed', 'Menu viewed'], ['order_placed', 'Ordered'], ['cooking_started', 'Started cooking'], ['ready_pressed', 'Pressed Ready'],
-  ['signup_started', 'Started signup'], ['signup_done', 'Signed up'],
+  ['signup_started', 'Started signup'], ['signup_done', 'Signed up'], ['followup_sent', 'Follow-up sent'],
 ]
 const ymd = (d: Date) => d.toISOString().slice(0, 10)
-const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—')
+// demo-kitchen-2: UK time, always — "6 Dec 2026, 19:15" — so a row reads the same on any admin's machine.
+const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—')
+// demo-kitchen-2: the follow-up's and the expiry's time without the year (both within 30 days of Created, which shows it): "7 Dec, 09:00", UK time.
+const whenShort = (iso: string) => new Date(iso).toLocaleString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+// demo-kitchen-2: the country's English name from its ISO code ("BE" → "Belgium"); the code itself if the browser has no name.
+const regionNames = (() => { try { return new Intl.DisplayNames(['en-GB'], { type: 'region' }) } catch { return null } })()
+const countryName = (code: string | null) => { if (!code) return null; try { return regionNames?.of(code.toUpperCase()) ?? code } catch { return code } }
 const yes = (v: boolean) => (v ? <span className="text-green-700 font-bold">Yes</span> : <span className="text-slate-400">No</span>)
 
 export default function DemosTab() {
@@ -81,7 +91,7 @@ export default function DemosTab() {
 
       {/* THE FUNNEL — demos reaching each step in the dates (each demo counted once per step). */}
       <div className="mb-5" data-demos-funnel>
-        <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-11 gap-2">
           {FUNNEL.map(([key, label]) => (
             <div key={key} className="bg-white border border-slate-200 rounded-xl px-3 py-2">
               <p className="text-[11px] font-bold text-slate-500 leading-tight">{label}</p>
@@ -102,27 +112,28 @@ export default function DemosTab() {
           <table className="w-full text-sm">
             <thead className="bg-slate-50 text-left text-[11px] font-bold uppercase tracking-wide text-slate-500">
               <tr>
-                <th className="px-3 py-2">Created</th><th className="px-3 py-2">Source</th><th className="px-3 py-2">Email</th><th className="px-3 py-2">Tips</th>
-                <th className="px-3 py-2">Country</th><th className="px-3 py-2">Truck</th><th className="px-3 py-2 text-right">Items</th><th className="px-3 py-2">Menu file</th>
-                <th className="px-3 py-2">Ordered</th><th className="px-3 py-2">Walkthrough</th><th className="px-3 py-2">Signup started</th><th className="px-3 py-2">Signed up</th><th className="px-3 py-2">Expires</th>
+                <th className="px-2 py-2">Created (UK)</th><th className="px-2 py-2">Country</th><th className="px-2 py-2">Source</th><th className="px-2 py-2 min-w-[10rem]">Email</th><th className="px-2 py-2">Tips</th>
+                <th className="px-2 py-2">Truck</th><th className="px-2 py-2 text-right">Items</th><th className="px-2 py-2">Menu file</th>
+                <th className="px-2 py-2">Ordered</th><th className="px-2 py-2">Walkthrough</th><th className="px-2 py-2">Signup started</th><th className="px-2 py-2">Signed up</th><th className="px-2 py-2">Follow-up</th><th className="px-2 py-2">Expires</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {data.demos.map(d => (
                 <tr key={d.truckId} className="align-top" data-demo-row={d.source}>
-                  <td className="px-3 py-2 whitespace-nowrap">{when(d.createdAt)}</td>
-                  <td className="px-3 py-2">{d.source === 'outreach' ? 'Outreach' : 'Landing'}{d.extraction === 'template' && <span className="block text-[11px] text-slate-500">sample</span>}</td>
-                  <td className="px-3 py-2 break-all">{d.email ?? <span className="text-slate-400">—</span>}</td>
-                  <td className="px-3 py-2">{d.marketingOptIn === null ? '—' : yes(d.marketingOptIn)}</td>
-                  <td className="px-3 py-2 font-mono text-xs">{d.country ?? '—'}</td>
-                  <td className="px-3 py-2">{d.truckName ?? <span className="text-slate-400">—</span>}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{d.itemsFound}</td>
-                  <td className="px-3 py-2">{files(d)}</td>
-                  <td className="px-3 py-2">{yes(d.ordered)}</td>
-                  <td className="px-3 py-2">{yes(d.finishedWalkthrough)}</td>
-                  <td className="px-3 py-2">{yes(d.startedSignup)}</td>
-                  <td className="px-3 py-2">{yes(d.signedUp)}</td>
-                  <td className="px-3 py-2 whitespace-nowrap">{when(d.expiresAt)}</td>
+                  <td className="px-2 py-2 whitespace-nowrap" data-demo-created>{when(d.createdAt)}</td>
+                  <td className="px-2 py-2 whitespace-nowrap" data-demo-country>{countryName(d.country) ?? '—'}{d.country && <span className="ml-1 font-mono text-[11px] text-slate-400">{d.country}</span>}</td>
+                  <td className="px-2 py-2">{d.source === 'outreach' ? 'Outreach' : 'Landing'}{d.extraction === 'template' && <span className="block text-[11px] text-slate-500">sample</span>}</td>
+                  <td className="px-2 py-2 break-all">{d.email ?? <span className="text-slate-400">—</span>}</td>
+                  <td className="px-2 py-2">{d.marketingOptIn === null ? '—' : yes(d.marketingOptIn)}</td>
+                  <td className="px-2 py-2">{d.truckName ?? <span className="text-slate-400">—</span>}</td>
+                  <td className="px-2 py-2 text-right tabular-nums">{d.itemsFound}</td>
+                  <td className="px-2 py-2">{files(d)}</td>
+                  <td className="px-2 py-2">{yes(d.ordered)}</td>
+                  <td className="px-2 py-2">{yes(d.finishedWalkthrough)}</td>
+                  <td className="px-2 py-2">{yes(d.startedSignup)}</td>
+                  <td className="px-2 py-2">{yes(d.signedUp)}</td>
+                  <td className="px-2 py-2 whitespace-nowrap">{d.followupSentAt ? whenShort(d.followupSentAt) : <span className="text-slate-400">—</span>}</td>
+                  <td className="px-2 py-2 whitespace-nowrap">{d.expiresAt ? whenShort(d.expiresAt) : '—'}</td>
                 </tr>
               ))}
             </tbody>
@@ -136,12 +147,13 @@ export default function DemosTab() {
           {data.demos.map(d => (
             <div key={d.truckId} className="bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm" data-demo-card={d.source}>
               <div className="flex justify-between gap-2">
-                <span className="font-bold text-slate-900">{d.truckName ?? (d.source === 'outreach' ? 'Outreach demo' : 'Landing demo')}</span>
-                <span className="text-xs text-slate-500 whitespace-nowrap">{when(d.createdAt)}</span>
+                <span className="text-xs font-bold text-slate-700 whitespace-nowrap" data-demo-created>{when(d.createdAt)} <span className="font-normal text-slate-500">UK</span></span>
+                <span className="text-xs font-bold text-slate-700 text-right" data-demo-country>{countryName(d.country) ?? '—'}</span>
               </div>
-              <p className="text-xs text-slate-600 break-all mt-0.5">{d.email ?? 'no email'} · tips {d.marketingOptIn ? 'yes' : 'no'} · {d.country ?? '—'} · {d.itemsFound} items</p>
+              <p className="font-bold text-slate-900 mt-0.5">{d.truckName ?? (d.source === 'outreach' ? 'Outreach demo' : 'Landing demo')}</p>
+              <p className="text-xs text-slate-600 break-all mt-0.5">{d.email ?? 'no email'} · tips {d.marketingOptIn ? 'yes' : 'no'} · {d.itemsFound} items</p>
               <div className="mt-1.5 text-xs">{files(d)}</div>
-              <p className="text-xs mt-1.5">Ordered {yes(d.ordered)} · Walkthrough {yes(d.finishedWalkthrough)} · Signup {yes(d.startedSignup)} · Signed up {yes(d.signedUp)}</p>
+              <p className="text-xs mt-1.5">Ordered {yes(d.ordered)} · Walkthrough {yes(d.finishedWalkthrough)} · Signup {yes(d.startedSignup)} · Signed up {yes(d.signedUp)} · Follow-up {yes(!!d.followupSentAt)}</p>
               <p className="text-[11px] text-slate-500 mt-1">Expires {when(d.expiresAt)}</p>
             </div>
           ))}

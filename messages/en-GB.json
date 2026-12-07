@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Save my menu →",
+      "bannerButton": "Start free, keep my menu →",
       "heading": "Set up your truck",
       "sub": "Your menu carries straight over.",
       "privacy": "We’ll only use this to set up your truck and send your demo link — see our <link>privacy policy</link>."
@@ -7204,6 +7204,15 @@
     "button": "Open my demo",
     "deletion": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, on {date}. If you’d like longer, press “Save my menu” in the demo and we’ll keep it for 14 days.",
     "deletionSoon": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, after 24 hours. If you’d like longer, press “Save my menu” in the demo and we’ll keep it for 14 days."
+  },
+  "demoFollowup": {
+    "subject": "Thanks for trying HatchGrab",
+    "greeting": "Hi,",
+    "intro": "I'm Dominic, the founder of HatchGrab. Thanks so much for trying the demo with your menu.",
+    "help": "If you have any questions, or would like a hand setting up your truck, just reply to this email. I'll get back to you personally and I'm always happy to help.",
+    "signoff": "Best wishes,",
+    "role": "Founder, HatchGrab",
+    "stop": "Reply \"stop\" and I won't email you again."
   },
   "demoWalk": {
     "step1": "Step 1 of 3 · Order like one of your customers",

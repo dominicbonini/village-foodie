@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Política de privadesa
 
 **Última actualització:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Pots bloquejar o eliminar les galetes a la configuració del navegador, tot i qu
 **Si proves la demostració de HatchGrab**
 
 Quan crees una demostració des del lloc web de HatchGrab, et demanem l’adreça de correu electrònic. La utilitzem per enviar-te un enllaç a la teva demostració i és possible que ens posem en contacte amb tu per configurar HatchGrab; ho fem perquè tenim un interès legítim a fer el seguiment d’una demostració que has demanat. Si marques «Envia’m de tant en tant consells i novetats de HatchGrab», també t’enviarem de tant en tant consells i novetats, sobre la base del teu consentiment; et pots donar de baixa en qualsevol moment, i no marcar-ho no afecta la teva demostració.
+
+Després de la demostració, és possible que el nostre fundador t’enviï un correu electrònic per preguntar-te si tens cap pregunta.
 
 També conservem la carta que puges (una foto, un PDF o text enganxat) i la carta que n’extraiem. L’enviem al servei Gemini de Google perquè en pugui llegir els plats i els preus, i la conservem per poder comprovar si ha funcionat bé i ajudar-te si després configures HatchGrab. Es desa de manera privada; només el personal de HatchGrab la pot obrir.
 

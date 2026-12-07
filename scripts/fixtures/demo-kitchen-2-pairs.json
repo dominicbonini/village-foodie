@@ -1,0 +1,276 @@
+{
+ "$comment": [
+  "demo-kitchen-2 (7 December 2026, docs/demo-kitchen-2-report.md): every change demo-kitchen-2 made to a file an OPERATOR truck also runs,",
+  "as [before, after] pairs generated from the diff against de650ec7 (the commit before demo-kitchen-2). scripts/demo-2.cjs §12 undoes them and",
+  "requires the file to come back BYTE FOR BYTE, and requires every `after` to add a demo gate — so a real truck's path is provably unchanged."
+ ],
+ "start": "de650ec7",
+ "files": {
+  "app/(app)/dashboard/[token]/kds/page.tsx": [
+   [
+    "import { isDemoIdentifier } from '@/lib/demo'\nimport { DemoModeBanner } from '@/components/DemoModeBanner'\n",
+    "import { isDemoIdentifier } from '@/lib/demo'\nimport type { DemoWalkKitchen } from '@/lib/demo-walk-kitchen'   // demo-kitchen-2: the walkthrough's kitchen (inert unless a demo)\nimport { DemoModeBanner } from '@/components/DemoModeBanner'\n"
+   ],
+   [
+    " */\ntype KdsPageProps = { token?: string; vanId?: string; vanName?: string }\n\n",
+    " */\n// demo-kitchen-2 (7 December 2026): `demoWalk` — the demo walkthrough (/try/<slug>) mounts THIS screen for a demo truck,\n// showing only the orders the visitor placed in their tab (components/demo/DemoKitchen.tsx). 🔴 It takes effect ONLY when\n// the token is a demo's (`isDemoIdentifier`), so for an operator truck the prop is inert and this screen is unchanged.\ntype KdsPageProps = { token?: string; vanId?: string; vanName?: string; demoWalk?: DemoWalkKitchen }\n\n"
+   ],
+   [
+    "\nexport default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: vanNameProp }: KdsPageProps = {}) {\n  // ⚠️ `useParams` is OPTIONAL-TYPED NOW. On /kds/<kds_token> it returns `{ kds_token }` and has no\n",
+    "\nexport default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: vanNameProp, demoWalk }: KdsPageProps = {}) {\n  // ⚠️ `useParams` is OPTIONAL-TYPED NOW. On /kds/<kds_token> it returns `{ kds_token }` and has no\n"
+   ],
+   [
+    "  const isDemo = isDemoIdentifier(token)\n  // FIX 2 — one-time explainer the FIRST time a demo visitor opens the kitchen screen. A prospect arriving\n",
+    "  const isDemo = isDemoIdentifier(token)\n  // demo-kitchen-2: the walkthrough's kitchen — a demo token AND the walkthrough's prop. False for every operator truck.\n  const walk = isDemo && demoWalk ? demoWalk : null\n  const inWalk = walk !== null\n  // The walkthrough's order filter, read through a ref so the fetch callbacks always see the tab's current keys.\n  const walkRef = useRef<DemoWalkKitchen | null>(walk)\n  useEffect(() => { walkRef.current = walk }, [walk])\n  /** demo-kitchen-2: only the orders THIS tab placed (normally one); the list unchanged when not in the walkthrough. */\n  const keepWalkOrders = useCallback((list: Order[]): Order[] => {\n    const w = walkRef.current\n    if (!w) return list\n    const keys = new Set(w.orderKeys())\n    return list.filter(o => keys.has(o.order_key))\n  }, [])\n  // FIX 2 — one-time explainer the FIRST time a demo visitor opens the kitchen screen. A prospect arriving\n"
+   ],
+   [
+    "      for (const k of echoedBuzzerKeys(incomingOrders, peekPendingBuzzer)) delete pendingBuzzersRef.current[k]\n      setOrders(prev => applyPendingBuzzers(mergeOrders(prev, incomingOrders), peekPendingBuzzer))\n      // 🔴 THE LIVE EVENT COLUMN, GUARDED. `data.vanPausedUntil` is `truck_events.paused_until` — the\n",
+    "      for (const k of echoedBuzzerKeys(incomingOrders, peekPendingBuzzer)) delete pendingBuzzersRef.current[k]\n      setOrders(prev => applyPendingBuzzers(mergeOrders(prev, keepWalkOrders(incomingOrders)), peekPendingBuzzer))\n      // 🔴 THE LIVE EVENT COLUMN, GUARDED. `data.vanPausedUntil` is `truck_events.paused_until` — the\n"
+   ],
+   [
+    "    // Fix 3's filter applies here too — same reasoning, same expectation that it can never fire.\n    setOrders(prev => applyPendingBuzzers(mergeOrders(prev, (data.orders ?? []).filter((o: Order) => !requestedEventId || o.event_id === requestedEventId)), peekPendingBuzzer))\n    // The SECOND read path, and it had the identical defect. Same field, same guard — the guard is a\n",
+    "    // Fix 3's filter applies here too — same reasoning, same expectation that it can never fire.\n    setOrders(prev => applyPendingBuzzers(mergeOrders(prev, keepWalkOrders((data.orders ?? []).filter((o: Order) => !requestedEventId || o.event_id === requestedEventId))), peekPendingBuzzer))\n    // The SECOND read path, and it had the identical defect. Same field, same guard — the guard is a\n"
+   ],
+   [
+    "  // an existing device renders differently. See docs/kds-two-switches-build-report.md.\n  const handoverOn = handoverPref ?? !showPaidStep\n  const readyOn = readyPref ?? !handoverOn\n",
+    "  // an existing device renders differently. See docs/kds-two-switches-build-report.md.\n  // demo-kitchen-2: the walkthrough's kitchen is the MAKING screen — Start cooking → Ready — whatever this browser stored.\n  const handoverOn = inWalk ? false : (handoverPref ?? !showPaidStep)\n  const readyOn = readyPref ?? !handoverOn\n"
+   ],
+   [
+    "\n  // (finishTimeOptions + ordersDueAfter moved into components/shared/EventFinishTimeModal as exported\n",
+    "\n  // ── demo-kitchen-2 (7 December 2026): THE WALKTHROUGH'S TWO HOOKS (inert unless `walk`, i.e. a demo token + the prop) ──\n  // 1 · the visitor's orders and statuses — overlay included, so the guide moves the moment a button is pressed;\n  // 2 · a refetch when the walkthrough says another order was placed (the 60-second poll is too slow for a demo).\n  const walkStatusKey = inWalk ? overlayedOrders.map(o => `${o.order_key}:${o.status}`).join('|') : ''\n  useEffect(() => {\n    if (!walk?.onOrders) return\n    walk.onOrders(walkStatusKey ? walkStatusKey.split('|').map(p => { const i = p.lastIndexOf(':'); return { orderKey: p.slice(0, i), status: p.slice(i + 1) } }) : [])\n  }, [walk, walkStatusKey])\n  const walkRefresh = walk?.refreshSignal ?? 0\n  useEffect(() => { if (inWalk && walkRefresh > 0) fetchAllRef.current() }, [inWalk, walkRefresh])\n\n  // (finishTimeOptions + ordersDueAfter moved into components/shared/EventFinishTimeModal as exported\n"
+   ],
+   [
+    "      {/* App-lock overlay (per-device biometric/passcode) — no-op on web / when off. */}\n      <AppLockGate />\n\n",
+    "      {/* App-lock overlay (per-device biometric/passcode) — no-op on web / when off. */}\n      {!inWalk && <AppLockGate />}\n\n"
+   ],
+   [
+    "            ⚠️ POSITION, ICON AND VISIBLE TEXT ARE UNCHANGED — attributes only. */}\n        <AppLink\n          href={`/dashboard/${token}`}\n",
+    "            ⚠️ POSITION, ICON AND VISIBLE TEXT ARE UNCHANGED — attributes only. */}\n        {/* demo-kitchen-2: not in the walkthrough — it is a link carrying the token, and it leaves the kitchen screen. */}\n        {!inWalk && <AppLink\n          href={`/dashboard/${token}`}\n"
+   ],
+   [
+    "          <span className=\"hidden sm:inline\">{t('header.dashboard')}</span>\n        </AppLink>\n        {/* ── 🔴 FIX 2 — THE NAME IS THE ONLY THING ON THIS ROW ALLOWED TO GIVE WAY ────────────────\n",
+    "          <span className=\"hidden sm:inline\">{t('header.dashboard')}</span>\n        </AppLink>}\n        {/* ── 🔴 FIX 2 — THE NAME IS THE ONLY THING ON THIS ROW ALLOWED TO GIVE WAY ────────────────\n"
+   ],
+   [
+    "            SAME markup either way — nothing was duplicated, so they cannot drift. */}\n        <div className=\"hidden sm:contents\">\n            <button\n",
+    "            SAME markup either way — nothing was duplicated, so they cannot drift. */}\n        {!inWalk && <div className=\"hidden sm:contents\">\n            <button\n"
+   ],
+   [
+    "            </button>\n        </div>\n\n",
+    "            </button>\n        </div>}\n\n"
+   ],
+   [
+    "            primes the audio, because enabling is the user gesture the browser requires. */}\n        {soundBtn('sm:hidden flex')}\n        {/* SCREEN — WORDS. 🔴 THIS IS THE CONTROL COMING BACK OUT OF A PANEL, AND IT IS A CORRECTION.\n",
+    "            primes the audio, because enabling is the user gesture the browser requires. */}\n        {!inWalk && soundBtn('sm:hidden flex')}\n        {/* SCREEN — WORDS. 🔴 THIS IS THE CONTROL COMING BACK OUT OF A PANEL, AND IT IS A CORRECTION.\n"
+   ],
+   [
+    "            argument and the words-only flag differ. The label is the wide-width label, verbatim. */}\n        <div className=\"sm:hidden shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'), true)}</div>\n        {/* SCREEN SETTINGS — everything that is NOT changed mid-service. See the panel below for what is\n",
+    "            argument and the words-only flag differ. The label is the wide-width label, verbatim. */}\n        {!inWalk && <div className=\"sm:hidden shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'), true)}</div>}\n        {/* SCREEN SETTINGS — everything that is NOT changed mid-service. See the panel below for what is\n"
+   ],
+   [
+    "            in it and why it is a sheet rather than an expanding row. */}\n        <button\n          type=\"button\"\n",
+    "            in it and why it is a sheet rather than an expanding row. */}\n        {!inWalk && <button\n          type=\"button\"\n"
+   ],
+   [
+    "          <span aria-hidden className={`text-slate-400 transition-transform ${phoneOpen ? 'rotate-180' : ''}`}>▾</span>\n        </button>\n        {/* MANAGE EVENT — the same opener as the event bar's, which is `hidden sm:block` from the\n",
+    "          <span aria-hidden className={`text-slate-400 transition-transform ${phoneOpen ? 'rotate-180' : ''}`}>▾</span>\n        </button>}\n        {/* MANAGE EVENT — the same opener as the event bar's, which is `hidden sm:block` from the\n"
+   ],
+   [
+    "            menu, so the opener has to admit exactly the case the old button's gate admitted. */}\n        {activeEvent && (!isDemo || isPaused) && (\n          <button\n",
+    "            menu, so the opener has to admit exactly the case the old button's gate admitted. */}\n        {activeEvent && (!isDemo || isPaused) && !inWalk && (\n          <button\n"
+   ],
+   [
+    "            panels differ, and a button that overstates its contents is how an operator learns to guess. */}\n        <button\n          onClick={() => setDeviceOpen(true)}\n",
+    "            panels differ, and a button that overstates its contents is how an operator learns to guess. */}\n        {!inWalk && <button\n          onClick={() => setDeviceOpen(true)}\n"
+   ],
+   [
+    "          {t('header.soundSettings')}\n        </button>\n\n",
+    "          {t('header.soundSettings')}\n        </button>}\n\n"
+   ],
+   [
+    "            mount on the expanded line is a separate call to the same helper and is not touched either. */}\n        <div className=\"hidden sm:block shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'))}</div>\n\n",
+    "            mount on the expanded line is a separate call to the same helper and is not touched either. */}\n        {!inWalk && <div className=\"hidden sm:block shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'))}</div>}\n\n"
+   ],
+   [
+    "            renders between them. */}\n        {soundBtn('hidden sm:flex')}\n\n",
+    "            renders between them. */}\n        {!inWalk && soundBtn('hidden sm:flex')}\n\n"
+   ],
+   [
+    "            control the same way. That pattern is what removed the need for badges on the row. */}\n        {phoneOpen && (\n          <div className=\"w-full sm:hidden flex flex-col gap-2 pt-1\">\n",
+    "            control the same way. That pattern is what removed the need for badges on the row. */}\n        {phoneOpen && !inWalk && (\n          <div className=\"w-full sm:hidden flex flex-col gap-2 pt-1\">\n"
+   ],
+   [
+    "          directly under the header, where it was directly over it. */}\n      {isDemo && <DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} eventSlug={(truck as { slug?: string | null } | null)?.slug ?? null} />} />}\n\n",
+    "          directly under the header, where it was directly over it. */}\n      {isDemo && !inWalk && <DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} eventSlug={(truck as { slug?: string | null } | null)?.slug ?? null} />} />}\n\n"
+   ],
+   [
+    "            only when the pref is on but the lock isn't held; the operator's first tap dismisses AND acquires it. */}\n        <KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={() => { void applyKeepScreenOn(true) }} />\n        {extraWaitMins > 0 && (\n",
+    "            only when the pref is on but the lock isn't held; the operator's first tap dismisses AND acquires it. */}\n        {!inWalk && <KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={() => { void applyKeepScreenOn(true) }} />}\n        {extraWaitMins > 0 && (\n"
+   ],
+   [
+    "          {/* 🔴 `(!isDemo || isPaused)` — see the phone opener. A paused demo must reach Resume. */}\n          {(!isDemo || isPaused) && (\n            <button onClick={() => { setEventNoteInput(activeEvent.customer_note || ''); setShowEventMenu(true) }}\n",
+    "          {/* 🔴 `(!isDemo || isPaused)` — see the phone opener. A paused demo must reach Resume. */}\n          {(!isDemo || isPaused) && !inWalk && (\n            <button onClick={() => { setEventNoteInput(activeEvent.customer_note || ''); setShowEventMenu(true) }}\n"
+   ],
+   [
+    "          it's short enough not to need the scroller; kept for consistency with the other demo modals. */}\n      {isDemo && showKdsIntro && (\n        <div className=\"fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-4\"\n",
+    "          it's short enough not to need the scroller; kept for consistency with the other demo modals. */}\n      {isDemo && showKdsIntro && !inWalk && (\n        <div className=\"fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-4\"\n"
+   ]
+  ],
+  "app/api/manage/route.ts": [
+   [
+    "import { isDemoIdentifier, DEMO_PREFIX } from '@/lib/demo'\nimport { normaliseUrl } from '@/lib/url-normalise'\n",
+    "import { isDemoIdentifier, DEMO_PREFIX } from '@/lib/demo'\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2: the demo allowlist (POST) and no Manage data (GET)\n/** demo-kitchen-2 (7 December 2026): the only Manage actions a demo VISITOR may send — what the demo dashboard uses. */\nconst DEMO_VISITOR_ACTIONS: ReadonlySet<string> = new Set(['menu_review_state', 'get_vans', 'update_van_settings', 'upsert_van_category', 'private_link'])\nimport { normaliseUrl } from '@/lib/url-normalise'\n"
+   ],
+   [
+    "  if (!access.ok) return NextResponse.json(manageErrorBody(await localeForTruck(truck), access.code), { status: access.status })\n  const userRole = access.role\n",
+    "  if (!access.ok) return NextResponse.json(manageErrorBody(await localeForTruck(truck), access.code), { status: access.status })\n  // 🔴 demo-kitchen-2 (7 December 2026): A DEMO VISITOR GETS NO MANAGE DATA. A demo's token reaches the visitor's browser\n  // now that the walkthrough mounts the real kitchen screen, and nothing a visitor sees reads this (the demo dashboard and\n  // kitchen screen use /api/dashboard). A signed-in admin keeps it (lib/demo-guard). Operator trucks never reach this.\n  if (access.via === 'demo' && await isDemoVisitor(req, truck.id)) {\n    return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  }\n  const userRole = access.role\n"
+   ],
+   [
+    "    return refuse('demo_not_available', 403)   // Language Phase 1d Part 2: a code, in the truck's language\n  }\n",
+    "    return refuse('demo_not_available', 403)   // Language Phase 1d Part 2: a code, in the truck's language\n  }\n  // ── 🔴 demo-kitchen-2 (7 December 2026): THE DEMO ALLOWLIST ─────────────────────────────────────────────────────────────\n  // A demo's dashboard token now reaches the visitor's browser (the walkthrough mounts the real kitchen screen), so on a\n  // `demo-` truck reached by anyone but a signed-in admin, ONLY the actions the demo dashboard itself sends are allowed —\n  // everything else (team invites, settings, menu and schedule edits, WhatsApp, private events…) is refused. Checked\n  // against app/(app)/dashboard/[token]/page.tsx on 7 Dec: menu_review_state (the setup review check), get_vans,\n  // update_van_settings and upsert_van_category (the van's service settings), private_link (the private-event panel).\n  // The walkthrough and the demo kitchen screen send none. An admin keeps every action (outreach menus, previews); the\n  // domain block above still applies to everyone. Operator trucks never reach this (`via` is 'demo' only for `demo-` ids).\n  if (access.via === 'demo' && !DEMO_VISITOR_ACTIONS.has(action) && await isDemoVisitor(req, truck.id)) {\n    return refuse('demo_not_available', 403)\n  }\n"
+   ]
+  ],
+  "app/api/dashboard/route.ts": [
+   [
+    "  // claim as \"do nothing\" rather than \"restart\", so a missing column can never wipe a board.\n  let demo: { extraction_source: string | null; email: string | null; expires_at: string | null; discovery_truck_id: string | null; public_ref: string | null; first_opened_at: string | null } | null = null\n  if (isDemoIdentifier(truck.id)) {\n",
+    "  // claim as \"do nothing\" rather than \"restart\", so a missing column can never wipe a board.\n  // 🔴 demo-kitchen-2 (7 December 2026): NO `email`. The block used to carry demo_sessions.email (the visitor's Save-my-menu\n  // address); nothing read it, and since the walkthrough mounts the real kitchen screen this payload reaches the visitor's\n  // browser — and anyone else holding the demo's slug. The visitor's addresses stay server-side (lib/demo-session.ts).\n  let demo: { extraction_source: string | null; expires_at: string | null; discovery_truck_id: string | null; public_ref: string | null; first_opened_at: string | null } | null = null\n  if (isDemoIdentifier(truck.id)) {\n"
+   ],
+   [
+    "  if (isDemoIdentifier(truck.id)) {\n    demo = { extraction_source: null, email: null, expires_at: null, discovery_truck_id: null, public_ref: null, first_opened_at: null }\n    try {\n",
+    "  if (isDemoIdentifier(truck.id)) {\n    demo = { extraction_source: null, expires_at: null, discovery_truck_id: null, public_ref: null, first_opened_at: null }\n    try {\n"
+   ],
+   [
+    "          extraction_source: (session.extraction_source as string | null) ?? null,\n          email:             (session.email as string | null) ?? null,\n          expires_at:        (session.expires_at as string | null) ?? null,\n",
+    "          extraction_source: (session.extraction_source as string | null) ?? null,\n          expires_at:        (session.expires_at as string | null) ?? null,\n"
+   ]
+  ],
+  "app/(app)/dashboard/[token]/page.tsx": [
+   [
+    "  // truck, where the key isn't sent at all.\n  const[demoSession,setDemoSession]=useState<{extraction_source:string|null;email:string|null;expires_at:string|null;discovery_truck_id?:string|null;public_ref?:string|null;first_opened_at?:string|null}|null>(null)\n  // DEMO ONLY — BRANDED = an outreach demo built for a named prospect (demo_sessions.discovery_truck_id,\n",
+    "  // truck, where the key isn't sent at all.\n  const[demoSession,setDemoSession]=useState<{extraction_source:string|null;expires_at:string|null;discovery_truck_id?:string|null;public_ref?:string|null;first_opened_at?:string|null}|null>(null)\n  // DEMO ONLY — BRANDED = an outreach demo built for a named prospect (demo_sessions.discovery_truck_id,\n"
+   ]
+  ],
+  "app/api/dashboard/action/route.ts": [
+   [
+    "import { isDemoIdentifier } from '@/lib/demo'\n// events-create-2: the order-ready seed for new events is in lib/events/create-event.ts (the draft insert here is gone)\n",
+    "import { isDemoIdentifier } from '@/lib/demo'\nimport { recordDemoEvent } from '@/lib/demo-events'   // demo-kitchen-2: the walkthrough's kitchen steps\nimport { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2\n// events-create-2: the order-ready seed for new events is in lib/events/create-event.ts (the draft insert here is gone)\n"
+   ],
+   [
+    "      }\n      return NextResponse.json({ success: true, status: 'ready' })\n",
+    "      }\n      // demo-kitchen-2: the demo funnel's \"pressed Ready\" — demo trucks only, admins not counted (no email: sendEmailUnlessDemo).\n      if (isDemoIdentifier(truck.id)) await recordDemoEvent(supabase, { demoId: truck.id, event: 'ready_pressed', byAdmin: await isAdminRequest(req) })\n      return NextResponse.json({ success: true, status: 'ready' })\n"
+   ],
+   [
+    "      await supabase.from('orders').update({ status: 'cooking' }).eq('order_key', orderKey).eq('truck_id', truck.id)\n      return NextResponse.json({ success: true, status: 'cooking' })\n",
+    "      await supabase.from('orders').update({ status: 'cooking' }).eq('order_key', orderKey).eq('truck_id', truck.id)\n      // demo-kitchen-2 (7 December 2026): the walkthrough's kitchen is this real screen now, so the demo funnel's step is\n      // counted here — demo trucks only (a signed-in admin's own presses are not counted; lib/demo-guard).\n      if (isDemoIdentifier(truck.id)) await recordDemoEvent(supabase, { demoId: truck.id, event: 'cooking_started', byAdmin: await isAdminRequest(req) })\n      return NextResponse.json({ success: true, status: 'cooking' })\n"
+   ]
+  ],
+  "app/api/manage/process-menu/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n"
+   ],
+   [
+    "  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ]
+  ],
+  "app/api/manage/process-schedule/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n"
+   ],
+   [
+    "  }\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  }\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ]
+  ],
+  "app/api/manage/process-allergens/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n"
+   ],
+   [
+    "  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ]
+  ],
+  "app/api/manage/commit-menu/route.ts": [
+   [
+    "import { localeForTruck } from '@/lib/i18n/server-locale'\n\n",
+    "import { localeForTruck } from '@/lib/i18n/server-locale'\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n"
+   ],
+   [
+    "  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n\n",
+    "  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n\n"
+   ]
+  ],
+  "app/api/manage/whatsapp-preview/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n"
+   ],
+   [
+    "  }\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  }\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ]
+  ],
+  "app/api/manage/whatsapp-signup/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n"
+   ],
+   [
+    "  if (!truck) return fail(DEFAULT_LOCALE, 'unauthorised', 'invalid_token', 401)\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  if (!truck) return fail(DEFAULT_LOCALE, 'unauthorised', 'invalid_token', 401)\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ]
+  ],
+  "app/api/weekly-post/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n"
+   ],
+   [
+    "  if (!truck) return refuse(DEFAULT_LOCALE, 'invalid_token', 401)\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  if (!truck) return refuse(DEFAULT_LOCALE, 'invalid_token', 401)\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ],
+   [
+    "  if (!truck) return refuse(DEFAULT_LOCALE, 'invalid_token', 401)\n  const locale = await localeForTruck(truck)\n",
+    "  if (!truck) return refuse(DEFAULT_LOCALE, 'invalid_token', 401)\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  const locale = await localeForTruck(truck)\n"
+   ]
+  ],
+  "app/api/manage/paperwork/route.ts": [
+   [
+    "import '@/lib/i18n/catalog/paperwork'\n\n",
+    "import '@/lib/i18n/catalog/paperwork'\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n"
+   ],
+   [
+    "  const truck = truckRow as Truck\n  let localeRead: Promise<AppLocale> | null = null\n",
+    "  const truck = truckRow as Truck\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  let localeRead: Promise<AppLocale> | null = null\n"
+   ]
+  ],
+  "app/api/native/bind-device/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\nimport { manageErrorBody } from '@/lib/i18n/manage-errors'   // demo-kitchen-2: demo_not_available\n\n"
+   ],
+   [
+    "  if (!truck) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  if (!truck) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ],
+   [
+    "  if (!truck) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised', {}, { reason: 'unauthorised' satisfies BindDeviceReason }), { status: 401 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  if (!truck) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised', {}, { reason: 'unauthorised' satisfies BindDeviceReason }), { status: 401 })\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ]
+  ],
+  "app/api/orders/submit/route.ts": [
+   [
+    "import { recordDemoEvent } from '@/lib/demo-events'\nimport { customerErrorBody, type CustomerErrorCode, type CustomerErrorParams } from '@/lib/i18n/customer-errors'\n",
+    "import { recordDemoEvent } from '@/lib/demo-events'\nimport { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2: an admin's own steps are not counted\nimport { customerErrorBody, type CustomerErrorCode, type CustomerErrorParams } from '@/lib/i18n/customer-errors'\n"
+   ],
+   [
+    "    // demo-2: the demo funnel's \"order placed\" — server-side, by the demo's truck id (no email, no token).\n    if (isDemoTruck) await recordDemoEvent(supabase, { demoId: truck.id as string, event: 'order_placed' })\n\n",
+    "    // demo-2: the demo funnel's \"order placed\" — server-side, by the demo's truck id (no email, no token).\n    // demo-kitchen-2: not counted for a signed-in admin (asked only on a demo, so an operator's order costs nothing extra).\n    if (isDemoTruck) await recordDemoEvent(supabase, { demoId: truck.id as string, event: 'order_placed', byAdmin: await isAdminRequest(req) })\n\n"
+   ]
+  ]
+ }
+}

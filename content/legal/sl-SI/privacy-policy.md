@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Politika zasebnosti
 
 **Zadnja posodobitev:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Piškotke lahko v nastavitvah brskalnika blokirate ali izbrišete, vendar lahko 
 **Če preizkusite predstavitev HatchGrab**
 
 Ko na spletnem mestu HatchGrab pripravite predstavitev, vas prosimo za e-poštni naslov. Uporabimo ga, da vam pošljemo povezavo do vaše predstavitve, in lahko stopimo v stik z vami glede nastavitve HatchGrab; to počnemo, ker je v našem zakonitem interesu, da se odzovemo na predstavitev, ki ste jo zahtevali. Če označite „Občasno mi pošljite nasvete in novice HatchGrab“, vam bomo na podlagi vaše privolitve pošiljali tudi občasne nasvete in novice; od prejemanja se lahko kadar koli odjavite, če pa polja ne označite, to ne vpliva na vašo predstavitev.
+
+Po vaši predstavitvi vam lahko naš ustanovitelj pošlje eno e-poštno sporočilo, v katerem vas vpraša, ali imate kakšna vprašanja.
 
 Hranimo tudi jedilnik, ki ga naložite (fotografijo, PDF ali prilepljeno besedilo), in jedilnik, ki ga iz njega preberemo. Pošljemo ga Googlovi storitvi Gemini, da prebere jedi in cene, hranimo pa ga zato, da lahko preverimo, kako dobro je to delovalo, in vam pomagamo, če nato nastavite HatchGrab. Shranjen je zasebno; odpre ga lahko samo osebje HatchGrab.
 

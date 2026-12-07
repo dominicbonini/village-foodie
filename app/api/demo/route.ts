@@ -30,6 +30,7 @@ import { visitorCountryCodeOf } from '@/lib/visitor-country'
 import { isDemoEmail, recordDemoVisitorEmail } from '@/lib/demo-session'
 import { saveDemoMenuFiles } from '@/lib/demo-menu-files'
 import { recordDemoEvent } from '@/lib/demo-events'
+import { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2: an admin's own steps are not counted
 import { sendDemoLinkEmail } from '@/lib/demo-link-email'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { truckTimeSettings } from '@/lib/truck-time'
@@ -140,7 +141,9 @@ export async function POST(req: NextRequest) {
 
   // ── 4. Provision ──────────────────────────────────────────────────────────────────────────────────
   // The count of a started build has no demo yet — its truck is created inside provisionDemo — so it is filed unnamed.
-  await recordDemoEvent(supabase, { demoId: null, event: 'build_started', source: 'landing' })
+  // demo-kitchen-2 (7 December 2026): a signed-in admin's own landing builds are not counted (asked once, here).
+  const byAdmin = await isAdminRequest(req)
+  await recordDemoEvent(supabase, { demoId: null, event: 'build_started', source: 'landing', byAdmin })
   try {
     // 🔴 THE DEMO IS BUILT IN THE VISITOR'S COUNTRY (Language Phase 2) — the marketing pages' rule (?country → the
     // hg_country cookie → where the request comes from), switched-on countries only, else GB. While the US is
@@ -151,8 +154,8 @@ export async function POST(req: NextRequest) {
     // demo-2: whatever the outcome, the demo's session exists now — file the email, the menu and the counts on it.
     await recordDemoVisitorEmail(supabase, result.truckId, email, marketingOptIn)
     if (file || text) await saveDemoMenuFiles(supabase, result.truckId, { file, text })
-    if (template) await recordDemoEvent(supabase, { demoId: result.truckId, event: 'sample_used', source: 'landing' })
-    await recordDemoEvent(supabase, { demoId: result.truckId, event: result.menu.kind === 'failed' ? 'build_failed' : 'build_ok', source: 'landing' })
+    if (template) await recordDemoEvent(supabase, { demoId: result.truckId, event: 'sample_used', source: 'landing', byAdmin })
+    await recordDemoEvent(supabase, { demoId: result.truckId, event: result.menu.kind === 'failed' ? 'build_failed' : 'build_ok', source: 'landing', byAdmin })
 
     // The honest-failure path (§11) is NOT an error — it is the product working correctly. 200 with a
     // machine-readable outcome so the client can offer templates / retry / build-for-me.
@@ -195,7 +198,7 @@ export async function POST(req: NextRequest) {
       redirectTo: `/try/${encodeURIComponent(result.slug)}`,
     })
   } catch (err) {
-    await recordDemoEvent(supabase, { demoId: err instanceof ProvisionDemoError && err.truckId ? err.truckId : null, event: 'build_failed', source: 'landing' })
+    await recordDemoEvent(supabase, { demoId: err instanceof ProvisionDemoError && err.truckId ? err.truckId : null, event: 'build_failed', source: 'landing', byAdmin })
     if (err instanceof ProvisionDemoError) {
       console.error(`[demo] provisioning failed${err.truckId ? ` (truck ${err.truckId})` : ''}:`, err.message)
     } else {

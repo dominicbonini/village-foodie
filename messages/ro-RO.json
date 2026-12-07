@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Salvați meniul →",
+      "bannerButton": "Începeți gratuit, păstrați meniul →",
       "heading": "Configurați-vă food truck-ul",
       "sub": "Meniul se preia direct.",
       "privacy": "Vom folosi aceste date doar pentru a vă configura food truck-ul și a vă trimite linkul demo — consultați <link>politica de confidențialitate</link>."
@@ -7208,6 +7208,15 @@
     "button": "Deschideți demo-ul",
     "deletion": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, pe {date}. Dacă doriți să-l păstrați mai mult, apăsați „Salvați meniul” în demo și îl vom păstra 14 zile.",
     "deletionSoon": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, după 24 de ore. Dacă doriți să-l păstrați mai mult, apăsați „Salvați meniul” în demo și îl vom păstra 14 zile."
+  },
+  "demoFollowup": {
+    "subject": "Vă mulțumesc că ați încercat HatchGrab",
+    "greeting": "Bună ziua,",
+    "intro": "Sunt Dominic, fondatorul HatchGrab. Vă mulțumesc mult că ați încercat demo-ul cu meniul dumneavoastră.",
+    "help": "Dacă aveți întrebări sau doriți ajutor la configurarea food truck-ului, răspundeți pur și simplu la acest e-mail. Vă voi răspunde personal și vă ajut oricând cu plăcere.",
+    "signoff": "Toate cele bune,",
+    "role": "Fondator, HatchGrab",
+    "stop": "Răspundeți „stop” și nu vă mai trimit e-mailuri."
   },
   "demoWalk": {
     "step1": "Pasul 1 din 3 · Comandați ca unul dintre clienți",

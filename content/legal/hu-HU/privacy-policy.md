@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Adatvédelmi tájékoztató
 
 **Utolsó frissítés:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ A sütiket a böngésző beállításaiban letilthatja vagy törölheti, de ha a
 **Ha kipróbálja a HatchGrab demót**
 
 Amikor a HatchGrab weboldalán demót készít, elkérjük az e-mail-címét. Arra használjuk, hogy elküldjük Önnek a demójához vezető linket, és felvehetjük Önnel a kapcsolatot a HatchGrab beállításával kapcsolatban; ezt azért tesszük, mert jogos érdekünk, hogy nyomon kövessük az Ön által kért demót. Ha bejelöli az „Időnként tippeket és híreket kérek a HatchGrabtől” lehetőséget, hozzájárulása alapján időnként tippeket és híreket is küldünk Önnek; bármikor leiratkozhat, és ha nem jelöli be, az nem befolyásolja a demóját.
+
+A demó kipróbálása után alapítónk egyetlen e-mailt küldhet Önnek, hogy érdeklődjön, van-e kérdése.
 
 Megőrizzük az Ön által feltöltött étlapot (fényképet, PDF-et vagy beillesztett szöveget) és az abból általunk kiolvasott étlapot is. Elküldjük a Google Gemini szolgáltatásának, hogy kiolvassa az ételeket és az árakat, és megőrizzük, hogy ellenőrizni tudjuk, mennyire volt sikeres ez, és segíteni tudjunk Önnek, ha ezt követően beállítja a HatchGrabet. Nem nyilvánosan tároljuk; csak a HatchGrab munkatársai nyithatják meg.
 

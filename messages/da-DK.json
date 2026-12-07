@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Gem mit menukort →",
+      "bannerButton": "Start gratis, behold mit menukort →",
       "heading": "Sæt din foodtruck op",
       "sub": "Dit menukort følger direkte med.",
       "privacy": "Vi bruger det kun til at sætte din foodtruck op og sende dit demolink – se vores <link>privatlivspolitik</link>."
@@ -7208,6 +7208,15 @@
     "button": "Åbn min demo",
     "deletion": "Dette er en demo, så vi gemmer den ikke: Vi sletter den og det menukort, du uploadede, den {date}. Vil du have mere tid, så tryk på «Gem mit menukort» i demoen, så gemmer vi det i 14 dage.",
     "deletionSoon": "Dette er en demo, så vi gemmer den ikke: Vi sletter den og det menukort, du uploadede, efter 24 timer. Vil du have mere tid, så tryk på «Gem mit menukort» i demoen, så gemmer vi det i 14 dage."
+  },
+  "demoFollowup": {
+    "subject": "Tak, fordi du prøvede HatchGrab",
+    "greeting": "Hej,",
+    "intro": "Jeg hedder Dominic og er stifter af HatchGrab. Mange tak, fordi du prøvede demoen med dit menukort.",
+    "help": "Hvis du har spørgsmål eller gerne vil have en hånd med at sætte din foodtruck op, så svar bare på denne mail. Jeg svarer dig personligt og hjælper altid gerne.",
+    "signoff": "Bedste hilsner",
+    "role": "Stifter, HatchGrab",
+    "stop": "Svar »stop«, så skriver jeg ikke til dig igen."
   },
   "demoWalk": {
     "step1": "Trin 1 af 3 · Bestil som en af dine kunder",

@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # 隱私權政策
 
 **最後更新:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ HatchGrab Ltd 為一家在英格蘭及威爾斯（England and Wales）註冊的�
 **如你試用 HatchGrab Demo**
 
 當你在 HatchGrab 網站上建立 Demo 時，本公司會請你提供電子郵件地址。本公司利用該地址寄送你的 Demo 連結，並可能就設定 HatchGrab 一事與你聯絡；本公司如此行事，係因跟進你所要求的 Demo 屬於本公司的正當利益。如你勾選「偶爾寄送 HatchGrab 的小技巧與最新消息給我」，本公司亦會基於你的同意，偶爾寄送小技巧與最新消息給你；你可隨時取消訂閱，且不勾選並不影響你的 Demo。
+
+在你試用 Demo 後，本公司創辦人可能會寄一封電子郵件給你，詢問你是否有任何問題。
 
 本公司亦會保存你上傳的菜單（照片、PDF 或貼上的文字）以及本公司從中讀取的菜單內容。本公司會將其傳送至 Google 的 Gemini 服務，以讀取餐點及價格；本公司保存該等資料，以便檢視讀取成效，並在你進一步設定 HatchGrab 時提供協助。該等資料以非公開方式儲存；僅 HatchGrab 的員工可開啟。
 

@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Shrani moj jedilnik →",
+      "bannerButton": "Začnite brezplačno, jedilnik ostane →",
       "heading": "Nastavite svoj food truck",
       "sub": "Vaš jedilnik se prenese neposredno.",
       "privacy": "Te podatke bomo uporabili le za nastavitev vašega food trucka in pošiljanje povezave do demo različice — glejte našo <link>politiko zasebnosti</link>."
@@ -7208,6 +7208,15 @@
     "button": "Odpri predstavitev",
     "deletion": "To je samo predstavitev, zato je ne hranimo: izbrisali jo bomo skupaj z naloženim jedilnikom dne {date}. Če jo želite obdržati dlje, v predstavitvi pritisnite »Shrani moj jedilnik« in hranili jo bomo 14 dni.",
     "deletionSoon": "To je samo predstavitev, zato je ne hranimo: izbrisali jo bomo skupaj z naloženim jedilnikom po 24 urah. Če jo želite obdržati dlje, v predstavitvi pritisnite »Shrani moj jedilnik« in hranili jo bomo 14 dni."
+  },
+  "demoFollowup": {
+    "subject": "Hvala, ker ste preizkusili HatchGrab",
+    "greeting": "Pozdravljeni,",
+    "intro": "Sem Dominic, ustanovitelj HatchGrab. Najlepša hvala, ker ste preizkusili predstavitev s svojim jedilnikom.",
+    "help": "Če imate kakršna koli vprašanja ali bi želeli pomoč pri nastavitvi svojega food trucka, preprosto odgovorite na to e-poštno sporočilo. Odgovoril vam bom osebno in vedno z veseljem pomagam.",
+    "signoff": "Lep pozdrav,",
+    "role": "Ustanovitelj, HatchGrab",
+    "stop": "Odgovorite »stop« in ne bom vam več pisal."
   },
   "demoWalk": {
     "step1": "Korak 1 od 3 · Naročite kot ena od vaših strank",

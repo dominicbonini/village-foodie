@@ -42,7 +42,8 @@ function makeStorage() {
   })
   return { files, from }
 }
-const db = seed => { const pg = makeFakePg(seed); pg.storage = makeStorage(); globalThis.__harnessDb = pg; return pg }
+// demo-kitchen-2: `opts` passes the fake's unique keys (demo_sessions is unique on truck_id, which save-email's upsert needs).
+const db = (seed, opts) => { const pg = makeFakePg(seed, opts); pg.storage = makeStorage(); globalThis.__harnessDb = pg; return pg }
 const rows = (pg, tb) => pg.tables[tb] || []
 
 // fetch is a recorder: Brevo answers 201, anything else is a failure (nothing may leave the harness).
@@ -264,8 +265,12 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     const evSrc = read('lib/demo-events.ts')
     t('demo_events rows carry the demo id, step, source and time — no email, no token (and the migration agrees)', /demo_id: row\.demoId, event: row\.event, source/.test(evSrc)
       && !/email|token/.test((read('supabase/migrations/20261052_demo_2.sql').match(/create table if not exists public\.demo_events \(([\s\S]*?)\);/) || [])[1] || 'email'))
-    const walk = read('components/demo/DemoWalkthrough.tsx') + read('app/(app)/try/[slug]/page.tsx') + read('app/api/demo/walkthrough/route.ts')
-    t('the walkthrough (page, component, API) never reads or holds a dashboard token', !/dashboard_token|dashboardToken|\/dashboard\//.test(walk.replace(/\/\/.*$/gm, '')))
+    // ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026): the kitchen step is the REAL kitchen screen, which runs on the demo's token —
+    // resolved on the SERVER from the slug (lib/demo-kitchen-token) and handed down as a prop, as /kds/<kds_token> does. What stays
+    // true: the walkthrough's component and API never look a token up themselves, and no address or link they build carries one.
+    const walk = read('components/demo/DemoWalkthrough.tsx') + read('app/api/demo/walkthrough/route.ts')
+    t('the walkthrough\'s component and API never look up a dashboard token, and build no /dashboard/ address (the kitchen screen gets one as a prop, server-resolved)',
+      !/dashboard_token|dashboardToken|\/dashboard\//.test(walk.replace(/\/\/.*$/gm, '')) && /kitchenToken = null/.test(read('components/demo/DemoWalkthrough.tsx')))
     t('the landing modal goes to the redirect the route gives (/try/<slug>), which no longer names the dashboard', /redirectTo: `\/try\/\$\{encodeURIComponent\(result\.slug\)\}`/.test(read('app/api/demo/route.ts')) && !/redirectTo: `\/dashboard/.test(read('app/api/demo/route.ts')))
   }
 
@@ -306,7 +311,8 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     const pg = db({ demo_events: [] })
     await F.recordDemoEvent(pg, { demoId: 'pizzeria-gusto', event: 'order_placed', source: 'landing' })
     t('an operator truck\'s id is never recorded', rows(pg, 'demo_events').length === 0)
-    t('the ten steps, as the brief names them', JSON.stringify(F.DEMO_EVENTS) === JSON.stringify(['build_started', 'build_ok', 'build_failed', 'sample_used', 'menu_viewed', 'order_placed', 'cooking_started', 'ready_pressed', 'signup_started', 'signup_done']))
+    // ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026): an eleventh step, 'followup_sent' — the founder's one follow-up email.
+    t('the eleven steps: demo-2\'s ten, as its brief named them, plus followup_sent (demo-kitchen-2)', JSON.stringify(F.DEMO_EVENTS) === JSON.stringify(['build_started', 'build_ok', 'build_failed', 'sample_used', 'menu_viewed', 'order_placed', 'cooking_started', 'ready_pressed', 'signup_started', 'signup_done', 'followup_sent']))
     const f = F.demoFunnel([
       { demo_id: null, event: 'build_started', source: 'landing' }, { demo_id: null, event: 'build_started', source: 'landing' },
       { demo_id: 'demo-a', event: 'menu_viewed', source: 'landing' }, { demo_id: 'demo-a', event: 'menu_viewed', source: 'landing' },
@@ -318,7 +324,9 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     t('signup_done is written server-side when the account claims a demo', /event: 'signup_done'/.test(sig))
     const writers = { build_started: 'app/api/demo/route.ts', build_ok: 'app/api/demo/route.ts', build_failed: 'app/api/demo/route.ts', sample_used: 'app/api/demo/route.ts',
       menu_viewed: 'app/api/demo/walkthrough/route.ts', order_placed: 'app/api/orders/submit/route.ts', cooking_started: 'app/api/demo/walkthrough/route.ts',
-      ready_pressed: 'app/api/demo/walkthrough/route.ts', signup_started: 'app/api/demo/walkthrough/route.ts', signup_done: 'app/api/signup/route.ts' }
+      ready_pressed: 'app/api/demo/walkthrough/route.ts', signup_started: 'app/api/demo/walkthrough/route.ts', signup_done: 'app/api/signup/route.ts',
+      // demo-kitchen-2: the follow-up email's writer (the real kitchen screen's buttons also write cooking_started / ready_pressed: §13).
+      followup_sent: 'lib/demo-followup.ts' }
     t('every step has a server-side writer', Object.entries(writers).every(([e, f]) => read(f).includes(`'${e}'`)), JSON.stringify(Object.entries(writers).filter(([e, f]) => !read(f).includes(`'${e}'`))))
   }
 
@@ -332,7 +340,8 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     t('the wizard starts with that email, and signs up claiming the demo by its slug (so the menu carries over via ?import=demo)',
       /useState\(prefillEmail \?\? ''\)/.test(g) && /demo: token \|\| slug/.test(g) && /\?import=demo/.test(g))
     const sig = read('app/api/signup/route.ts')
-    t('/api/signup claims by token OR slug; a slug claim takes only an unclaimed demo', /\.eq\('slug', demoToken\)/.test(sig) && /claim\.is\('claimed_by_operator_id', null\)/.test(sig))
+    // ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026): a TOKEN claim now takes only an unclaimed demo too (§13 (c)).
+    t('/api/signup claims by token OR slug, and either takes only an unclaimed demo', /\.eq\('slug', demoToken\)/.test(sig) && /\.eq\('truck_id', demoTruck\.id\)\.is\('claimed_by_operator_id', null\)/.test(sig))
     // 8 — render the trigger with signup OFF (the production state) and ON.
     const off = await kit.bundle('d2-gs-off', "export { DemoGetStarted } from '@/components/DemoGetStarted'", { define: { 'process.env.NEXT_PUBLIC_SIGNUP_PUBLIC': '"false"' } })
     const on = await kit.bundle('d2-gs-on', "export { DemoGetStarted } from '@/components/DemoGetStarted'", { define: { 'process.env.NEXT_PUBLIC_SIGNUP_PUBLIC': '"true"' } })
@@ -387,6 +396,239 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     t('PostHog runs on the demo (/try/<slug>, the demo order page): its credential guard excludes neither — and the policy says so',
       !credRe.test('/try/demo-abc') && !credRe.test('/trucks/demo-abc/order') && credRe.test('/dashboard/x') && !/startsWith\('\/try|\/try\b/.test(prov.split('posthog.init(')[0])
       && pol.includes('It does run on the HatchGrab demo, which shows a sample kitchen screen.'))
+    // demo-kitchen-2 (7 December 2026): the founder's one follow-up email — the policy says it, and the code sends at most one, to
+    // landing demos that gave an email (lib/demo-followup.ts: followup_sent_at claimed before the send, outreach demos excluded).
+    const fu = read('lib/demo-followup.ts')
+    t('"After your demo, our founder may send you one email to ask if you have any questions." — ONE email (followup_sent_at, claimed before the send), only to a landing demo that gave an email',
+      pol.includes('After your demo, our founder may send you one email to ask if you have any questions.')
+      && /\.is\('followup_sent_at', null\)\.is\('discovery_truck_id', null\)\.is\('claimed_by_operator_id', null\)\s*\.not\('visitor_email', 'is', null\)/.test(fu)
+      && /update\(\{ followup_sent_at: stamp \}\)\s*\.eq\('truck_id', truckId\)\.is\('followup_sent_at', null\)/.test(fu))
+  }
+
+  // ══ demo-kitchen-2 (7 December 2026, docs/demo-kitchen-2-report.md) ═══════════════════════════════════════════════
+  const DK2 = require('./_dk2-named.cjs')
+  head('11 · demo-kitchen-2 (a) — Save my menu never emails the token; an old return link lands on /try/<slug>')
+  {
+    const S = await kit.bundle('dk2-save', "export { POST } from '@/app/api/demo/save-email/route'\nexport { NextRequest } from 'next/server'\nexport { clearCountrySettingsCache } from '@/lib/country-settings'")
+    const saveReq = body => new S.NextRequest('http://hatchgrab.localhost:3000/api/demo/save-email', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+    for (const [label, ident] of [['SLUG (anyone holding the order page\'s address)', { slug: 'demo-tacoman-slug' }], ['token', { token: TOKEN }]]) {
+      db({ ...demoSeed() }, { keys: { demo_sessions: [['truck_id']] } }); S.clearCountrySettingsCache?.()
+      sent.length = 0
+      const res = await kit.quietAsync(() => S.POST(saveReq({ ...ident, email: 'stranger@example.com' })))
+      const body = await res.json().catch(() => ({}))
+      const mail = sent.find(x => x.url.includes('api.brevo.com'))
+      t(`called by ${label}: the email links to /try/<slug> and nothing it sends or answers carries the dashboard token`,
+        res.status === 200 && !!mail && mail.body.htmlContent.includes('/try/demo-tacoman-slug') && !mail.body.htmlContent.includes('/api/demo/return')
+        && !JSON.stringify(mail.body).includes(TOKEN) && !JSON.stringify(body).includes(TOKEN), JSON.stringify({ status: res.status, body }))
+    }
+    const R2 = await kit.bundle('dk2-return', "export { GET } from '@/app/api/demo/return/route'\nexport { NextRequest } from 'next/server'", {
+      stubs: { '@/lib/provision-demo': `export async function provisionDemo() { globalThis.__reprovisioned = (globalThis.__reprovisioned || 0) + 1; return {} }`,
+        '@/lib/visitor-country': `export async function routedAddress() { return '/uk?demo=expired' }` },
+    })
+    const pgR = db({ trucks: [{ id: TRUCK, slug: 'demo-tacoman-slug', dashboard_token: TOKEN }], demo_sessions: [{ truck_id: TRUCK }] })
+    globalThis.__reprovisioned = 0
+    const back = await kit.quietAsync(() => R2.GET(new R2.NextRequest(`http://hatchgrab.localhost:3000/api/demo/return?t=${TOKEN}`)))
+    const loc = back.headers.get('location') || ''
+    t('a return link already sent (/api/demo/return?t=…) still works: the SAME demo, redirected to /try/<slug> — never /dashboard/<token>',
+      /\/try\/demo-tacoman-slug$/.test(loc) && !loc.includes(TOKEN) && globalThis.__reprovisioned === 1 && rows(pgR, 'trucks').length === 1 && rows(pgR, 'demo_sessions').length === 1, loc)
+  }
+
+  head('12 · demo-kitchen-2 (b)(d) — a demo visitor reaches only the demo\'s kitchen, orders and menu; operator trucks are unchanged')
+  {
+    const G = await kit.bundle('dk2-guard', "export { isDemoVisitor, isAdminRequest } from '@/lib/demo-guard'", {
+      stubs: { '@/lib/auth/admin': `export async function verifyAdmin() { if (globalThis.__adminThrows) throw new Error('no session'); return !!globalThis.__isAdmin }` },
+    })
+    globalThis.__isAdmin = false
+    const v1 = await G.isDemoVisitor(undefined, 'demo-abc'), r1 = await G.isDemoVisitor(undefined, 'pizzeria-gusto')
+    globalThis.__isAdmin = true
+    const v2 = await G.isDemoVisitor(undefined, 'demo-abc'), r2 = await G.isDemoVisitor(undefined, 'pizzeria-gusto')
+    globalThis.__isAdmin = false; globalThis.__adminThrows = true
+    const v3 = await G.isDemoVisitor(undefined, 'demo-abc'); globalThis.__adminThrows = false
+    t('isDemoVisitor: a demo reached by a non-admin → yes; by a signed-in admin → no; an operator truck → never (admin or not); an unreadable session → a visitor',
+      v1 === true && v2 === false && r1 === false && r2 === false && v3 === true, JSON.stringify({ v1, v2, r1, r2, v3 }))
+
+    const M = await kit.bundle('dk2-manage', "export { GET, POST } from '@/app/api/manage/route'\nexport { NextRequest } from 'next/server'\nexport { clearCountrySettingsCache } from '@/lib/country-settings'", {
+      stubs: { '@/lib/auth/admin': `export async function verifyAdmin() { return !!globalThis.__isAdmin }\nexport async function adminUser() { return null }`,
+        '@/lib/supabase/server': `export async function createSupabaseServerClient() { return { auth: { getUser: async () => ({ data: { user: null }, error: null }) } } }` },
+    })
+    const REAL = { id: 'real-truck-1', name: 'Real Truck', slug: 'real-truck-1', dashboard_token: 'real-token-0000000000000001', country: 'GB', operator_id: 'op-1', plan: 'trial', timezone: null }
+    const mpg = db({ ...demoSeed(), trucks: [...demoSeed().trucks, REAL], truck_users: [], operators: [] }); M.clearCountrySettingsCache?.()
+    const mpost = body => kit.quietAsync(() => M.POST(new M.NextRequest('http://hatchgrab.localhost:3000/api/manage', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })))
+    const mget = tok => kit.quietAsync(() => M.GET(new M.NextRequest(`http://hatchgrab.localhost:3000/api/manage?token=${tok}`)))
+    globalThis.__isAdmin = false; sent.length = 0
+    const inv = await mpost({ token: TOKEN, action: 'invite_team_member', email: 'victim@example.com', name: 'X', role: 'staff', vanIds: ['van-1'] })
+    const invBody = await inv.json().catch(() => ({}))
+    t('a demo token cannot invite a team member: 403 demo_not_available — no login made, no row, no email', inv.status === 403 && invBody.code === 'demo_not_available'
+      && rows(mpg, 'truck_users').length === 0 && !sent.some(x => x.url.includes('brevo')), JSON.stringify(invBody))
+    const blocked = []
+    for (const action of ['update_settings', 'update_truck', 'upsert_item', 'delete_item', 'disconnect_whatsapp', 'get_team', 'update_business_details', 'upsert_event'])
+      if ((await (await mpost({ token: TOKEN, action })).json().catch(() => ({}))).code !== 'demo_not_available') blocked.push(action)
+    t('…nor any other Manage action outside the demo dashboard\'s five (settings, menu, events, WhatsApp, team, business details)', blocked.length === 0, JSON.stringify(blocked))
+    const allowed = []
+    for (const action of ['get_vans', 'menu_review_state']) allowed.push([action, (await (await mpost({ token: TOKEN, action })).json().catch(() => ({}))).code ?? 'ok'])
+    t('the actions the demo dashboard sends still work for a demo visitor (get_vans, menu_review_state …)', allowed.every(([, c]) => c !== 'demo_not_available'), JSON.stringify(allowed))
+    t('the demo allowlist is exactly what app/(app)/dashboard/[token]/page.tsx sends — and nothing the walkthrough or the demo kitchen sends',
+      JSON.stringify(DK2.manageAllowlist(read('app/api/manage/route.ts'))) === JSON.stringify(['menu_review_state', 'get_vans', 'update_van_settings', 'upsert_van_category', 'private_link'])
+      && DK2.manageAllowlist(read('app/api/manage/route.ts')).every(a => read('app/(app)/dashboard/[token]/page.tsx').includes(`action:'${a}'`))
+      && !/\/api\/manage/.test(read('components/demo/DemoKitchen.tsx') + read('components/demo/DemoWalkthrough.tsx')))
+    const g = await mget(TOKEN); const gb2 = await g.json().catch(() => ({}))
+    t('a demo visitor gets no Manage data (GET → 403 demo_not_available)', g.status === 403 && gb2.code === 'demo_not_available', JSON.stringify({ s: g.status, c: gb2.code }))
+    globalThis.__isAdmin = true
+    const ad = await mpost({ token: TOKEN, action: 'get_team' }); const adB = await ad.json().catch(() => ({}))
+    t('a signed-in ADMIN keeps every Manage action on a demo (outreach menus, previews)', adB.code !== 'demo_not_available', JSON.stringify({ s: ad.status, c: adB.code }))
+    globalThis.__isAdmin = false
+    const ri = await mpost({ token: REAL.dashboard_token, action: 'invite_team_member', email: 'x@example.com', role: 'staff', vanIds: [] })
+    const rg = await mget(REAL.dashboard_token)
+    t('an OPERATOR truck\'s token with no sign-in is refused exactly as before (401 sign-in required) — the demo rules never apply to it',
+      ri.status === 401 && rg.status === 401 && (await ri.json().catch(() => ({}))).code !== 'demo_not_available', JSON.stringify({ ri: ri.status, rg: rg.status }))
+    // The token-only routes: every one refuses a demo visitor right after finding the truck; till/archive already refused every demo caller.
+    const routes = DK2.TOKEN_ROUTES
+    const missing = routes.filter(f => (read(f).match(/if \(await isDemoVisitor\(req, String\(truck\.id\)\)\) return NextResponse\.json\(manageErrorBody\(await localeForTruck\(truck\), 'demo_not_available'\), \{ status: 403 \}\)/g) || []).length !== DK2.GUARD_COUNT[f])
+    t(`the ${routes.length} token routes (AI menu/schedule/allergen reading, menu commit, WhatsApp ×2, weekly post, paperwork, native bind-device) refuse a demo visitor after the truck lookup`, missing.length === 0, JSON.stringify(missing))
+    t('till/archive already refused every demo caller (owner_only for via === \'demo\') — unchanged', /access\.via === 'demo'\) return NextResponse\.json\(\{ error: 'Only the truck owner can ask for an archive', code: 'owner_only' \}/.test(read('app/api/till/archive/route.ts')))
+    // (d) — the visitor's email is out of /api/dashboard's demo block.
+    const dash = read('app/api/dashboard/route.ts')
+    const block = dash.slice(dash.indexOf('let demo: {'), dash.indexOf('// ── ⚠️ TEMPORARY — CARD-PAYMENT READINESS'))
+    t('(d) /api/dashboard\'s demo block no longer carries `email` (demo_sessions.email stays server-side); its other fields are unchanged',
+      block.length > 100 && !/\bemail\b/.test(block.replace(/\/\/.*$/gm, '')) && /extraction_source: \(session\.extraction_source/.test(block) && /first_opened_at:\s+\(session\.first_opened_at/.test(block))
+    // ── 🔴 UNCHANGED FOR OPERATOR TRUCKS: every demo-kitchen-2 edit to a file a real truck runs, undone, gives de650ec7 back byte for byte,
+    //    and every one of those edits sits behind a demo gate (lib/demo-guard, isDemoIdentifier, the kitchen screen's `inWalk`).
+    const undo = DK2.undoAll(read)
+    t(`every demo-kitchen-2 edit to a shared file (${undo.files} files, ${undo.pairs} edits), undone, gives the file before demo-kitchen-2 back byte for byte`, undo.mismatch.length === 0, JSON.stringify(undo.mismatch))
+    t('…and every one of those edits adds a demo gate (inWalk / demoWalk / isDemoVisitor / isDemoIdentifier / isDemoTruck / byAdmin) or only removes the demo block\'s email', undo.ungated.length === 0, JSON.stringify(undo.ungated).slice(0, 600))
+  }
+
+  head('13 · demo-kitchen-2 (c) — a token claim takes only an unclaimed demo; the real kitchen screen in the walkthrough')
+  {
+    const sig = read('app/api/signup/route.ts')
+    t('(c) /api/signup: ONE claim, by token or slug, and it always requires claimed_by_operator_id IS NULL — a token no longer overwrites a claim',
+      /\.update\(\{ claimed_by_operator_id: operator\.id \}\)\.eq\('truck_id', demoTruck\.id\)\.is\('claimed_by_operator_id', null\)/.test(sig) && !/byToken\.data \? claim/.test(sig))
+    const kds = read('app/(app)/dashboard/[token]/kds/page.tsx')
+    t('the kitchen screen honours `demoWalk` only for a demo token (walk = isDemo && demoWalk) — inert for every operator truck',
+      /const walk = isDemo && demoWalk \? demoWalk : null/.test(kds) && /const inWalk = walk !== null/.test(kds) && /const isDemo = isDemoIdentifier\(token\)/.test(kds))
+    t('…in the walkthrough it shows ONLY this tab\'s orders (both places the board takes orders) and is the making screen (Start cooking → Ready)',
+      (kds.match(/mergeOrders\(prev, keepWalkOrders\(/g) || []).length === 2 && /const handoverOn = inWalk \? false : \(handoverPref \?\? !showPaidStep\)/.test(kds)
+      && /if \(!w\) return list/.test(kds))
+    const hidden = ['{!inWalk && <AppLockGate />}', '{!inWalk && <AppLink', "{!inWalk && soundBtn('sm:hidden flex')}", "{!inWalk && soundBtn('hidden sm:flex')}", '{phoneOpen && !inWalk && (',
+      '{isDemo && !inWalk && <DemoModeBanner', '{!inWalk && <KeepAwakePrompt', '{isDemo && showKdsIntro && !inWalk && (', '(!isDemo || isPaused) && !inWalk && (']
+    t('…and hides what would end the demo or leave the screen: the back link (it carries the token), Manage event (finish / cancel), the step switches, screen and sound settings, the app lock, the keep-awake prompt, its own demo banner and the old intro popup',
+      hidden.every(h => kds.includes(h)) && (kds.match(/\(!isDemo \|\| isPaused\) && !inWalk && \(/g) || []).length === 2, JSON.stringify(hidden.filter(h => !kds.includes(h))))
+    const walk = read('components/demo/DemoWalkthrough.tsx'), kit2 = read('components/demo/DemoKitchen.tsx'), tryPage = read('app/(app)/try/[slug]/page.tsx'), kPage = read('app/(app)/try/[slug]/kitchen/page.tsx'), tok = read('lib/demo-kitchen-token.ts')
+    t('the walkthrough mounts the REAL kitchen screen (phone: inline; laptop: /try/<slug>/kitchen framed on the right) — the cut-down card is gone',
+      /<DemoKitchen token=\{kitchenToken\} slug=\{slug\} mode="inline"/.test(walk) && /src=\{`\/try\/\$\{encodeURIComponent\(slug\)\}\/kitchen`\}/.test(walk) && !/KitchenCard|start_cooking|action: 'ready'/.test(walk)
+      && /import KdsPage from '@\/app\/\(app\)\/dashboard\/\[token\]\/kds\/page'/.test(kit2) && /<KdsPage token=\{token\} demoWalk=\{walk\} \/>/.test(kit2))
+    t('the token is resolved on the server from the slug, demo trucks only (slug, truck id and token all `demo-`), and only on the kitchen views',
+      /isDemoIdentifier\(s\)/.test(tok) && /isDemoIdentifier\(String\(data\.id\)\)/.test(tok) && /isDemoIdentifier\(String\(data\.dashboard_token/.test(tok) && /import 'server-only'/.test(tok)
+      && /view === 'kitchen' \? await demoKitchenToken\(slug\) : null/.test(tryPage) && /await demoKitchenToken\(slug\)/.test(kPage))
+    t('no page address, link or email of the demo carries a dashboard token (the walkthrough builds only /try/… and /trucks/…/order addresses)',
+      !/href=\{`\/dashboard|\/dashboard\/\$\{/.test(walk + kit2 + tryPage + kPage) && !/dashboard_token|\/api\/demo\/return\?t=/.test(read('app/api/demo/save-email/route.ts').replace(/\/\/.*$/gm, '').replace(/eq\('dashboard_token', token\)/, '')))
+    t('the guide bubble points at the card\'s own Start cooking, then Ready (by their translated labels) and never takes a tap',
+      /target === 'start' \? tCard\('startCooking'\) : target === 'ready' \? tCard\('ready'\)/.test(kit2) && /pointer-events-none/.test(kit2) && /t\('step2'\)/.test(kit2))
+    t('step 3 is unchanged: the phone sheet ("Start free for N months, keep my menu" / "Try another order") and the laptop band ("Start free, keep my menu" / "Order again")',
+      /setupLabel=\{variant === 'sheet' \? t\('startFree', \{ months \}\) : t\('bandStart'\)\}/.test(walk) && /\{t\('tryAnother'\)\}/.test(walk) && /\{t\('orderAgain'\)\}/.test(walk))
+    const NS = read('lib/i18n/namespaces.ts')
+    const list = name => (new RegExp(`\\n  ${name}: \\[([\\s\\S]*?)\\]`).exec(NS) || [])[1] || ''
+    const words = l => (l.replace(/\/\/.*$/gm, '').match(/'[^']+'/g) || []).map(x => x.slice(1, -1))
+    t('the walkthrough sends every namespace the kitchen screen reads', words(list('kds')).every(n => words(list('walkthrough')).includes(n)), JSON.stringify(words(list('kds')).filter(n => !words(list('walkthrough')).includes(n))))
+    const act = read('app/api/dashboard/action/route.ts')
+    t('the real screen\'s Start cooking / Ready are counted for a demo (cooking_started, ready_pressed) — and a demo\'s Ready still emails nobody',
+      /if \(isDemoIdentifier\(truck\.id\)\) await recordDemoEvent\(supabase, \{ demoId: truck\.id, event: 'cooking_started'/.test(act) && /if \(isDemoIdentifier\(truck\.id\)\) await recordDemoEvent\(supabase, \{ demoId: truck\.id, event: 'ready_pressed'/.test(act)
+      && /if \(isDemoIdentifier\(truck\?\.id\)\) \{\s*console\.log\(`\[dashboard\/action\] demo truck/.test(act))
+    const en = JSON.parse(read('messages/en-GB.json'))
+    const bad = DK2.bannerButtonMismatches(kit.REPO)
+    t('(PART C) the order page\'s demo button for an uploaded menu reads "Start free, keep my menu →" — each language\'s own walkthrough words plus its arrow, in every message file',
+      en.demoGetStarted.upload.bannerButton === 'Start free, keep my menu →' && en.demoGetStarted.saveOnly.bannerButton === 'Save my menu →' && bad.length === 0, JSON.stringify(bad))
+  }
+
+  head('14 · demo-kitchen-2 (D) — the founder\'s one follow-up email, from the hourly sweep')
+  {
+    const FU = await kit.bundle('dk2-followup', "export * from '@/lib/demo-followup'\nexport { clearCountrySettingsCache } from '@/lib/country-settings'", {
+      stubs: { '@/lib/auth/admin': `export async function verifyAdmin() { return false }` },
+    })
+    const at = (iso) => new Date(iso)
+    const NOWF = at('2026-12-07T12:00:00Z')   // 12:00 in London
+    const ago = mins => new Date(NOWF.getTime() - mins * 60_000).toISOString()
+    const mk = (id, over = {}) => ({ truck_id: id, visitor_email: `${id}@example.com`, discovery_truck_id: null, claimed_by_operator_id: null, followup_sent_at: null, created_at: ago(70), expires_at: '2026-12-08T12:00:00Z', ...over })
+    const trucks = ids => ids.map(([id, country, tz]) => ({ id, country, timezone: tz }))
+    const NL = { ...snake(SEEDS.gbFromSeed()), country_code: 'NL', locale: 'nl-NL', default_timezone: 'Europe/Amsterdam', enabled: true }
+    const seed = () => db({
+      country_settings: [...gb(), NL],
+      demo_sessions: [mk('demo-due'), mk('demo-young', { created_at: ago(30) }), mk('demo-old', { created_at: ago(25 * 60) }), mk('demo-claimed', { claimed_by_operator_id: 'op-1' }),
+        mk('demo-outreach', { discovery_truck_id: 'dt-1' }), mk('demo-noemail', { visitor_email: null }), mk('demo-sent', { followup_sent_at: ago(10) }), mk('demo-nomenu'),
+        mk('demo-night', {}), mk('demo-nl')],
+      trucks: trucks([['demo-due', 'GB', null], ['demo-young', 'GB', null], ['demo-old', 'GB', null], ['demo-claimed', 'GB', null], ['demo-outreach', 'GB', null], ['demo-noemail', 'GB', null],
+        ['demo-sent', 'GB', null], ['demo-nomenu', 'GB', null], ['demo-night', 'GB', 'Pacific/Auckland'], ['demo-nl', 'NL', null]]),
+      menu_items_db: ['demo-due', 'demo-young', 'demo-old', 'demo-claimed', 'demo-outreach', 'demo-noemail', 'demo-sent', 'demo-night', 'demo-nl'].map((id, i) => ({ id: `i${i}`, truck_id: id, is_active: true })),
+      demo_events: [],
+    })
+    const out = []
+    const rec = async msg => { out.push(msg); return 'sent' }
+    let pg = seed(); FU.clearCountrySettingsCache?.()
+    const run1 = await kit.quietAsync(() => FU.sendDueFollowups(pg, NOWF, rec))
+    const to = out.map(m => m.to).sort()
+    t('sends to a LANDING demo with an email, built an hour ago, unclaimed, with a menu — once each (here: the GB and NL demos)',
+      JSON.stringify(to) === JSON.stringify(['demo-due@example.com', 'demo-nl@example.com']) && run1.sent === 2, JSON.stringify({ to, run1 }))
+    t('…never: under an hour old, over 24 hours old, claimed by a sign-up, an outreach demo, no email, already sent, or no menu built',
+      !to.some(x => /young|old|claimed|outreach|noemail|sent|nomenu/.test(x)))
+    t('never between 21:00 and 08:00 on the demo truck\'s clock — Auckland at 01:00 is HELD, not sent (and not marked)', run1.held === 1 && !to.includes('demo-night@example.com')
+      && rows(pg, 'demo_sessions').find(r => r.truck_id === 'demo-night').followup_sent_at === null, JSON.stringify(run1))
+    t('marked as sent (followup_sent_at) and counted (followup_sent, landing)', rows(pg, 'demo_sessions').filter(r => ['demo-due', 'demo-nl'].includes(r.truck_id)).every(r => r.followup_sent_at === NOWF.toISOString())
+      && rows(pg, 'demo_events').filter(e => e.event === 'followup_sent' && e.source === 'landing').length === 2)
+    out.length = 0
+    const run2 = await kit.quietAsync(() => FU.sendDueFollowups(pg, at('2026-12-07T13:00:00Z'), rec))
+    t('the next hour\'s run sends nothing twice (only the demo that has now turned an hour old goes)', !out.some(m => /demo-(due|nl)@/.test(m.to)) && out.every(m => m.to === 'demo-young@example.com'), JSON.stringify({ run2, to: out.map(m => m.to) }))
+    const w = FU.inSendWindow
+    t('the window on the truck\'s own clock: 08:29 no, 08:30 yes, 20:59 yes, 21:00 no (London, in winter and in summer)',
+      !w(at('2026-12-07T08:29:00Z'), 'Europe/London') && w(at('2026-12-07T08:30:00Z'), 'Europe/London') && w(at('2026-12-07T20:59:00Z'), 'Europe/London') && !w(at('2026-12-07T21:00:00Z'), 'Europe/London')
+      && w(at('2026-07-07T07:30:00Z'), 'Europe/London') && !w(at('2026-07-07T07:29:00Z'), 'Europe/London'))
+    // A refused send is un-marked (the next hour retries); an unknown outcome stays marked (never a second copy).
+    pg = seed(); FU.clearCountrySettingsCache?.()
+    await kit.quietAsync(() => FU.sendDueFollowups(pg, NOWF, async m => (m.to.startsWith('demo-due') ? 'refused' : 'unknown')))
+    t('Brevo refusing a send → un-marked, retried next hour; an unknown outcome → left marked, never sent twice',
+      rows(pg, 'demo_sessions').find(r => r.truck_id === 'demo-due').followup_sent_at === null && rows(pg, 'demo_sessions').find(r => r.truck_id === 'demo-nl').followup_sent_at === NOWF.toISOString()
+      && !rows(pg, 'demo_events').some(e => e.event === 'followup_sent'))
+    t('with no sender (no Brevo key) nothing is claimed or sent', (await FU.sendDueFollowups(seed(), NOWF, null)).due === 0)
+    // The words and the sender.
+    const enW = FU.followupWords('en-GB'), nlW = FU.followupWords('nl-NL')
+    t('the approved English, word for word', enW.subject === 'Thanks for trying HatchGrab' && enW.greeting === 'Hi,'
+      && enW.intro === "I'm Dominic, the founder of HatchGrab. Thanks so much for trying the demo with your menu."
+      && enW.help === "If you have any questions, or would like a hand setting up your truck, just reply to this email. I'll get back to you personally and I'm always happy to help."
+      && enW.signoff === 'Best wishes,' && enW.role === 'Founder, HatchGrab' && enW.stop === `Reply "stop" and I won't email you again.`, JSON.stringify(enW))
+    t('in the demo\'s language (Dutch for a Dutch demo), in every language base', nlW.subject !== enW.subject && nlW.intro.includes('Dominic') && DK2.followupMissing(kit.REPO).length === 0, JSON.stringify(DK2.followupMissing(kit.REPO)))
+    const r = FU.renderFollowup(enW)
+    t('plain and personal: no banner, no image, no button, no link — the greeting, two paragraphs, the signature (Dominic, Founder, HatchGrab) and the stop line',
+      !/<img|<a |href=|<h\d|background:/.test(r.html) && r.html.includes('Best wishes,<br>Dominic<br>Founder, HatchGrab') && r.text.includes(`Reply "stop"`) && r.html.includes('Reply &quot;stop&quot;'))
+    sent.length = 0
+    await FU.brevoFollowupSender('k')({ to: 'hello@hatchgrab.com', ...r })
+    const m = sent.find(x => x.url.includes('api.brevo.com'))?.body
+    t('sent as "Dominic from HatchGrab" from the existing verified address, reply-to hello@hatchgrab.com', m && m.sender.name === 'Dominic from HatchGrab' && m.sender.email === 'hello@hatchgrab.com' && m.replyTo.email === 'hello@hatchgrab.com' && m.textContent && m.htmlContent, JSON.stringify(m && { sender: m.sender, replyTo: m.replyTo }))
+    const cron = read('app/api/cron/demo-cleanup/route.ts')
+    t('sent by the EXISTING hourly demo sweep (no new cron), after the deletions, in its own try/catch, and logged (followups_sent)',
+      /sendDueFollowups\(supabase, new Date\(\), apiKey \? brevoFollowupSender\(apiKey\) : null\)/.test(cron) && cron.indexOf('sendDueFollowups(') > cron.indexOf('ORPHAN SWEEP') && /followups_sent: followups\?\.sent \?\? 0/.test(cron)
+      && JSON.stringify(JSON.parse(read('vercel.json')).crons.filter(c => /demo/.test(c.path))) === JSON.stringify([{ path: '/api/cron/demo-cleanup', schedule: '0 * * * *' }]))
+    t('the migration: followup_sent_at, the funnel step and the log column — additive only', /add column if not exists followup_sent_at timestamptz/.test(read('supabase/migrations/20261153_demo_kitchen_2.sql'))
+      && /'followup_sent'/.test(read('supabase/migrations/20261153_demo_kitchen_2.sql')) && !/\b(update|delete from|truncate)\b/i.test(read('supabase/migrations/20261153_demo_kitchen_2.sql').replace(/--.*$/gm, '')))
+  }
+
+  head('15 · demo-kitchen-2 (E) — an admin\'s own steps are not counted; Admin › Demos shows the country and the UK date and time')
+  {
+    const F2 = await kit.bundle('dk2-events', "export { recordDemoEvent, DEMO_EVENTS } from '@/lib/demo-events'")
+    const pg = db({ demo_events: [] })
+    await F2.recordDemoEvent(pg, { demoId: 'demo-a', event: 'menu_viewed', source: 'landing', byAdmin: true })
+    await F2.recordDemoEvent(pg, { demoId: 'demo-a', event: 'menu_viewed', source: 'landing', byAdmin: false })
+    t('a step taken by a signed-in admin is not recorded; a visitor\'s is', rows(pg, 'demo_events').length === 1)
+    const callers = { 'app/api/demo/walkthrough/route.ts': 4, 'app/api/demo/route.ts': 4, 'app/api/orders/submit/route.ts': 1, 'app/api/signup/route.ts': 1, 'app/api/dashboard/action/route.ts': 2 }
+    const short = Object.entries(callers).filter(([f, n]) => (read(f).match(/recordDemoEvent\([^\n]*byAdmin/g) || []).length !== n)
+    t('every open and action passes byAdmin (walkthrough open / Start free, landing builds, orders, sign-up, the real kitchen screen\'s buttons) — outreach BUILD counts are kept (building a prospect\'s demo is the admin\'s act)',
+      short.length === 0 && !/byAdmin/.test(read('app/api/admin/provision-demo/route.ts')), JSON.stringify(short))
+    const tab = read('components/admin/DemosTab.tsx')
+    t('Admin › Demos: Created (UK) and Country are the first two columns — the date AND time on Europe/London, the country by name with its code',
+      /<th className="px-2 py-2">Created \(UK\)<\/th><th className="px-2 py-2">Country<\/th>/.test(tab) && /timeZone: 'Europe\/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'/.test(tab)
+      && /new Intl\.DisplayNames\(\['en-GB'\], \{ type: 'region' \}\)/.test(tab) && /\['followup_sent', 'Follow-up sent'\]/.test(tab))
+    t('every way back into a demo reuses it — no reopen path inserts a demo_sessions row or a truck (all session writes upsert on truck_id; return and Admin rebuild pass existingTruckId)',
+      (read('lib/demo-session.ts').match(/\.upsert\(/g) || []).length === (read('lib/demo-session.ts').match(/onConflict: 'truck_id'/g) || []).length
+      && /existingTruckId: truck\.id as string/.test(read('app/api/demo/return/route.ts')) && /fd\.append\('existingTruckId', prospect\.demoTruckId\)/.test(read('components/admin/CreateDemoModal.tsx'))
+      && !/from\('demo_sessions'\)\.insert|from\('trucks'\)\.insert/.test(read('lib/demo-restart.ts') + read('app/api/demo/walkthrough/route.ts') + read('app/demo/[ref]/route.ts') + read('app/api/demo/restart/route.ts')))
   }
 
   delete globalThis.__harnessDb

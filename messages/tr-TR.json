@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Menümü kaydet →",
+      "bannerButton": "Ücretsiz başla, menümü sakla →",
       "heading": "Food truck’ınızı kurun",
       "sub": "Menünüz doğrudan aktarılır.",
       "privacy": "Bunu yalnızca food truck’ınızı kurmak ve demo bağlantınızı göndermek için kullanırız — <link>gizlilik politikamıza</link> göz atın."
@@ -7208,6 +7208,15 @@
     "button": "Demomu aç",
     "deletion": "Bu bir demo, bu yüzden saklamıyoruz: demoyu ve yüklediğiniz menüyü {date} tarihinde sileceğiz. Daha uzun süre isterseniz demoda “Menümü kaydet” düğmesine basın, 14 gün boyunca saklayalım.",
     "deletionSoon": "Bu bir demo, bu yüzden saklamıyoruz: demoyu ve yüklediğiniz menüyü 24 saat sonra sileceğiz. Daha uzun süre isterseniz demoda “Menümü kaydet” düğmesine basın, 14 gün boyunca saklayalım."
+  },
+  "demoFollowup": {
+    "subject": "HatchGrab’i denediğiniz için teşekkürler",
+    "greeting": "Merhaba,",
+    "intro": "Ben Dominic, HatchGrab’in kurucusuyum. Demoyu kendi menünüzle denediğiniz için çok teşekkür ederim.",
+    "help": "Herhangi bir sorunuz olursa ya da food truck’ınızı kurarken yardım isterseniz bu e-postayı yanıtlamanız yeterli. Size bizzat dönüş yapacağım; yardımcı olmaktan her zaman memnuniyet duyarım.",
+    "signoff": "En iyi dileklerimle,",
+    "role": "Kurucu, HatchGrab",
+    "stop": "“iptal” yazıp yanıtlarsanız size bir daha e-posta göndermem."
   },
   "demoWalk": {
     "step1": "Adım 1 / 3 · Müşterilerinizden biri gibi sipariş verin",

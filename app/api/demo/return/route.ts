@@ -1,6 +1,7 @@
 // app/api/demo/return/route.ts
 // The return link from the saved-demo email (spec Stage 4).
 //
+// ⛔ demo-kitchen-2 (7 December 2026): it now redirects to /try/<slug>, not the dashboard (see GET below).
 // It CANNOT just point at /dashboard/<token>: by the time they click, the original event is in the past —
 // closed or simply over — so they'd land on a dead board where no order can be placed and conclude the product
 // doesn't work. So the link re-provisions first: a fresh event (now → next hour +2h) and a fresh slot grid, THEN
@@ -44,19 +45,22 @@ export async function GET(req: NextRequest) {
   if (!token || !isDemoIdentifier(token)) return await bounce(req, 'invalid')
 
   const { data: truck } = await supabase
-    .from('trucks').select('id, dashboard_token').eq('dashboard_token', token).single()
+    .from('trucks').select('id, slug').eq('dashboard_token', token).single()
 
   // Expired and swept, or never existed. Either way the honest outcome is "build a new one", not an error.
   if (!truck || !isDemoIdentifier(truck.id as string)) return await bounce(req, 'expired')
 
+  // 🔴 demo-kitchen-2 (7 December 2026): THE DESTINATION IS THE WALKTHROUGH, /try/<slug> — NEVER /dashboard/<token>.
+  // A dashboard token must not appear in a page address (Dominic, 7 Dec). Saved-demo emails sent before demo-kitchen-2
+  // carry this route's ?t=<token> link, so it keeps working — the SAME truck, the same slug, no new demo — and lands on
+  // the walkthrough like every other link a visitor holds. New emails link to /try/<slug> directly (save-email).
+  const tryUrl = new URL(`/try/${encodeURIComponent(truck.slug as string)}`, req.url)
   try {
-    const result = await provisionDemo(supabase, { existingTruckId: truck.id as string })
-    return NextResponse.redirect(new URL(`/dashboard/${result.dashboardToken}`, req.url))
+    await provisionDemo(supabase, { existingTruckId: truck.id as string })
   } catch (err) {
+    // The truck and its menu still exist — send them to the demo anyway: opening /try/<slug> starts a fresh service
+    // itself when the old one has ended (the walkthrough's T1), so a failed re-provision costs nothing visible.
     console.error('[demo/return] re-provision failed:', err)
-    // The truck and its menu still exist — send them to the dashboard anyway. A stale board is a poorer
-    // experience than a fresh one, but it is far better than bouncing someone away from the demo they
-    // deliberately came back to.
-    return NextResponse.redirect(new URL(`/dashboard/${token}`, req.url))
   }
+  return NextResponse.redirect(tryUrl)
 }

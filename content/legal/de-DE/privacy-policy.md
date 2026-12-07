@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Datenschutzerklärung
 
 **Zuletzt aktualisiert:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Sie können Cookies in Ihren Browsereinstellungen blockieren oder löschen; Teil
 **Wenn Sie die HatchGrab-Demo ausprobieren**
 
 Wenn Sie auf der HatchGrab-Website eine Demo erstellen, fragen wir nach Ihrer E-Mail-Adresse. Wir verwenden sie, um Ihnen einen Link zu Ihrer Demo zu senden, und können Sie wegen der Einrichtung von HatchGrab kontaktieren; das tun wir, weil es in unserem berechtigten Interesse liegt, bei einer von Ihnen angeforderten Demo nachzufassen. Wenn Sie „Senden Sie mir gelegentlich Tipps und Neuigkeiten von HatchGrab“ ankreuzen, senden wir Ihnen auf Grundlage Ihrer Einwilligung außerdem gelegentlich Tipps und Neuigkeiten; Sie können sich jederzeit abmelden, und wenn Sie das Kästchen nicht ankreuzen, hat das keine Auswirkung auf Ihre Demo.
+
+Nach Ihrer Demo sendet Ihnen unser Gründer möglicherweise eine einzige E-Mail, um sich zu erkundigen, ob Sie noch Fragen haben.
 
 Wir speichern außerdem die Speisekarte, die Sie hochladen (ein Foto, ein PDF oder eingefügter Text), und die Speisekarte, die wir daraus auslesen. Wir senden sie an den Gemini-Dienst von Google, damit dieser die Gerichte und Preise auslesen kann, und wir bewahren sie auf, um prüfen zu können, wie gut das funktioniert hat, und um Ihnen zu helfen, wenn Sie HatchGrab anschließend einrichten. Sie wird vertraulich gespeichert; nur HatchGrab-Mitarbeiter können sie öffnen.
 

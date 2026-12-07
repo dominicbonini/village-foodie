@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Enregistrer ma carte →",
+      "bannerButton": "Démarrer gratuitement, garder ma carte →",
       "heading": "Configurez votre food truck",
       "sub": "Votre carte est reprise telle quelle.",
       "privacy": "Nous n’utiliserons ces informations que pour configurer votre food truck et vous envoyer le lien de votre démo — consultez notre <link>politique de confidentialité</link>."
@@ -7208,6 +7208,15 @@
     "button": "Ouvrir ma démo",
     "deletion": "Ceci est une démo, nous ne la conservons donc pas : nous la supprimerons, ainsi que la carte que vous avez importée, le {date}. Pour la garder plus longtemps, appuyez sur « Enregistrer ma carte » dans la démo et nous la conserverons 14 jours.",
     "deletionSoon": "Ceci est une démo, nous ne la conservons donc pas : nous la supprimerons, ainsi que la carte que vous avez importée, au bout de 24 heures. Pour la garder plus longtemps, appuyez sur « Enregistrer ma carte » dans la démo et nous la conserverons 14 jours."
+  },
+  "demoFollowup": {
+    "subject": "Merci d’avoir essayé HatchGrab",
+    "greeting": "Bonjour,",
+    "intro": "Je suis Dominic, le fondateur de HatchGrab. Merci beaucoup d’avoir essayé la démo avec votre carte.",
+    "help": "Si vous avez des questions, ou si vous souhaitez un coup de main pour configurer votre food truck, répondez simplement à cet e-mail. Je vous répondrai moi-même, et je suis toujours ravi de vous aider.",
+    "signoff": "Bien à vous,",
+    "role": "Fondateur, HatchGrab",
+    "stop": "Répondez « stop » et je ne vous écrirai plus."
   },
   "demoWalk": {
     "step1": "Étape 1 sur 3 · Commandez comme l’un de vos clients",

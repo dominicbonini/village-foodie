@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Məxfilik siyasəti
 
 **Son yenilənmə:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Kukiləri brauzer ayarlarında bloklaya və ya silə bilərsiniz, lakin zəruri 
 **Əgər HatchGrab demosunu sınayırsınızsa**
 
 HatchGrab veb-saytında demo yaratdıqda e-poçt ünvanınızı soruşuruq. Ondan sizə demonuzun keçidini göndərmək üçün istifadə edirik və HatchGrab-ın qurulması ilə bağlı sizinlə əlaqə saxlaya bilərik; bunu istədiyiniz demo ilə bağlı əlaqəni davam etdirmək qanuni marağımıza uyğun olduğu üçün edirik. «Mənə HatchGrab-dan arabir məsləhətlər və xəbərlər göndərin» qutusunu işarələsəniz, razılığınız əsasında sizə vaxtaşırı məsləhətlər və xəbərlər də göndərəcəyik; istənilən vaxt abunəlikdən çıxa bilərsiniz, qutunu işarələməmək isə demonuza təsir etmir.
+
+Demodan sonra təsisçimiz suallarınızın olub-olmadığını soruşmaq üçün sizə bir e-poçt göndərə bilər.
 
 Həmçinin yüklədiyiniz menyunu (şəkil, PDF və ya yapışdırılmış mətn) və ondan oxuduğumuz menyunu saxlayırıq. Yeməkləri və qiymətləri oxuması üçün onu Google Gemini xidmətinə göndəririk və bunun nə dərəcədə yaxşı işlədiyini yoxlamaq, həmçinin HatchGrab-ı qurmağa keçsəniz sizə kömək etmək üçün saxlayırıq. O, məxfi saxlanılır; onu yalnız HatchGrab əməkdaşları aça bilər.
 

@@ -37,6 +37,7 @@ import { manageErrorBody, type ManageErrorCode, type ManageErrorParams } from '@
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
 import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)
+import { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2
 
 /** A refusal: the body this route always sent (`ok`, `kind`, `error`), then `code` and `params` last. */
 function refusal(locale: string, kind: string, code: ManageErrorCode, status: number, params: ManageErrorParams = {}, headers?: Record<string, string>) {
@@ -129,6 +130,10 @@ export async function POST(req: NextRequest) {
   if (!truck) {
     return refusal(DEFAULT_LOCALE, 'unauthorised', 'invalid_token', 401)
   }
+  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
+  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
+  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).
+  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })
   // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned
   // "signed-in team members only" rule would refuse; never refuses or delays while AUTH_MODE is 'log'.
   { const gate = await requireMember(req, supabase, truck, 'whatsapp_preview', { route: '/api/manage/whatsapp-preview', group: 'group1' }); if (gate.refuse) return gate.refuse }

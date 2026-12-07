@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Étlapom mentése →",
+      "bannerButton": "Ingyenes kezdés, az étlapom marad →",
       "heading": "Állítsa be a food truckját",
       "sub": "Az étlapja automatikusan átkerül.",
       "privacy": "Ezt csak a food truckja beállításához és a demólink elküldéséhez használjuk — lásd <link>adatvédelmi tájékoztatónkat</link>."
@@ -7208,6 +7208,15 @@
     "button": "Demóm megnyitása",
     "deletion": "Ez egy demó, ezért nem őrizzük meg: a feltöltött étlappal együtt töröljük, a törlés napja: {date}. Ha tovább szeretné megtartani, nyomja meg a demóban az „Étlapom mentése” gombot, és 14 napig megőrizzük.",
     "deletionSoon": "Ez egy demó, ezért nem őrizzük meg: 24 óra elteltével töröljük, a feltöltött étlappal együtt. Ha tovább szeretné megtartani, nyomja meg a demóban az „Étlapom mentése” gombot, és 14 napig megőrizzük."
+  },
+  "demoFollowup": {
+    "subject": "Köszönöm, hogy kipróbálta a HatchGrabet",
+    "greeting": "Üdvözlöm!",
+    "intro": "Dominic vagyok, a HatchGrab alapítója. Nagyon köszönöm, hogy kipróbálta a demót a saját étlapjával.",
+    "help": "Ha bármilyen kérdése van, vagy szívesen venne egy kis segítséget a food truckja beállításához, csak válaszoljon erre a levélre. Személyesen válaszolok, és mindig szívesen segítek.",
+    "signoff": "Szívélyes üdvözlettel",
+    "role": "Alapító, HatchGrab",
+    "stop": "Válaszoljon a „stop” szóval, és többet nem írok Önnek."
   },
   "demoWalk": {
     "step1": "1. lépés (3-ból) · Rendeljen úgy, mint az egyik vásárlója",

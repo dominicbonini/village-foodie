@@ -887,9 +887,12 @@ export async function GET(req: NextRequest) {
   // `first_opened_at` — the FIRST-OPEN restart's server-side latch (migration 20260914). Same select('*')
   // posture: an unapplied migration reads as undefined → null, and the client treats a null it cannot
   // claim as "do nothing" rather than "restart", so a missing column can never wipe a board.
-  let demo: { extraction_source: string | null; email: string | null; expires_at: string | null; discovery_truck_id: string | null; public_ref: string | null; first_opened_at: string | null } | null = null
+  // 🔴 demo-kitchen-2 (7 December 2026): NO `email`. The block used to carry demo_sessions.email (the visitor's Save-my-menu
+  // address); nothing read it, and since the walkthrough mounts the real kitchen screen this payload reaches the visitor's
+  // browser — and anyone else holding the demo's slug. The visitor's addresses stay server-side (lib/demo-session.ts).
+  let demo: { extraction_source: string | null; expires_at: string | null; discovery_truck_id: string | null; public_ref: string | null; first_opened_at: string | null } | null = null
   if (isDemoIdentifier(truck.id)) {
-    demo = { extraction_source: null, email: null, expires_at: null, discovery_truck_id: null, public_ref: null, first_opened_at: null }
+    demo = { extraction_source: null, expires_at: null, discovery_truck_id: null, public_ref: null, first_opened_at: null }
     try {
       const { data: session, error: sessionErr } = await supabase
         .from('demo_sessions').select('*').eq('truck_id', truck.id).maybeSingle()
@@ -902,7 +905,6 @@ export async function GET(req: NextRequest) {
       if (session) {
         demo = {
           extraction_source: (session.extraction_source as string | null) ?? null,
-          email:             (session.email as string | null) ?? null,
           expires_at:        (session.expires_at as string | null) ?? null,
           discovery_truck_id: (session.discovery_truck_id as string | null) ?? null,
           public_ref:        (session.public_ref as string | null) ?? null,

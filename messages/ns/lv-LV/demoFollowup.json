@@ -1,0 +1,9 @@
+{
+  "subject": "Paldies, ka izmēģinājāt HatchGrab",
+  "greeting": "Labdien!",
+  "intro": "Mani sauc Dominic, esmu HatchGrab dibinātājs. Liels paldies, ka izmēģinājāt demo ar savu ēdienkarti.",
+  "help": "Ja jums ir kādi jautājumi vai vēlaties palīdzību sava food truck iestatīšanā, vienkārši atbildiet uz šo e-pastu. Es jums atbildēšu personīgi un vienmēr labprāt palīdzēšu.",
+  "signoff": "Ar labākajiem novēlējumiem,",
+  "role": "Dibinātājs, HatchGrab",
+  "stop": "Atbildiet “stop”, un es jums vairs nerakstīšu."
+}

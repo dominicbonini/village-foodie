@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Sera ya Faragha
 
 **Ilisasishwa mwisho:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Unaweza kuzuia au kufuta vidakuzi kwenye mipangilio ya kivinjari chako, ingawa s
 **Ukitumia majaribio ya HatchGrab (demo)**
 
 Unapotengeneza majaribio kutoka kwenye tovuti ya HatchGrab, tunakuomba anwani yako ya barua pepe. Tunaitumia kukutumia kiungo cha majaribio yako na tunaweza kuwasiliana nawe kuhusu kuanza kutumia HatchGrab; tunafanya hivyo kwa sababu ni maslahi yetu halali kufuatilia majaribio uliyoomba. Ukiweka alama kwenye “Nitumie vidokezo na habari kutoka HatchGrab mara kwa mara”, tutakutumia pia vidokezo na habari mara kwa mara, kwa msingi wa ridhaa yako; unaweza kujiondoa wakati wowote, na kutoweka alama hakuathiri majaribio yako.
+
+Baada ya majaribio yako, mwanzilishi wetu anaweza kukutumia barua pepe moja kukuuliza kama una maswali yoyote.
 
 Tunahifadhi pia menyu unayopakia (picha, PDF au maandishi uliyobandika) na menyu tunayoisoma kutoka kwayo. Tunaituma kwa huduma ya Gemini ya Google ili iweze kusoma vyakula na bei, na tunaihifadhi ili tuweze kukagua jinsi hilo lilivyofanya kazi na kukusaidia ukiendelea kuanza kutumia HatchGrab. Inahifadhiwa kwa faragha; ni wafanyakazi wa HatchGrab pekee wanaoweza kuifungua.
 

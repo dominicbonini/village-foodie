@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Privatumo politika
 
 **Paskutinį kartą atnaujinta:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Slapukus galite blokuoti ar ištrinti savo naršyklės nustatymuose, tačiau už
 **Jei bandote HatchGrab demonstracinę versiją**
 
 Kai HatchGrab svetainėje kuriate demonstracinę versiją, paprašome jūsų el. pašto adreso. Jį naudojame tam, kad atsiųstume jums nuorodą į jūsų demonstracinę versiją, ir galime susisiekti su jumis dėl HatchGrab nustatymo; tai darome todėl, kad mūsų teisėtas interesas yra pratęsti bendravimą dėl demonstracinės versijos, kurios paprašėte. Jei pažymite „Kartkartėmis siųskite man HatchGrab patarimus ir naujienas“, taip pat retkarčiais siųsime jums patarimų ir naujienų, remdamiesi jūsų sutikimu; atsisakyti prenumeratos galite bet kada, o jei to nepažymėsite, tai neturės įtakos jūsų demonstracinei versijai.
+
+Išbandę demonstracinę versiją, galite gauti vieną mūsų įkūrėjo el. laišką, kuriame jis paklaus, ar turite klausimų.
 
 Taip pat saugome jūsų įkeltą meniu (nuotrauką, PDF ar įklijuotą tekstą) ir iš jo nuskaitytą meniu. Jį siunčiame Google Gemini paslaugai, kad ji nuskaitytų patiekalus ir kainas, o saugome tam, kad galėtume patikrinti, kaip tai pavyko, ir padėti jums, jei vėliau nuspręsite nustatyti HatchGrab. Jis saugomas privačiai; jį atidaryti gali tik HatchGrab darbuotojai.
 

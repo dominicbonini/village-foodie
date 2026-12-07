@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Politika e privatësisë
 
 **Përditësuar së fundi:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Mund t’i bllokoni ose t’i fshini cookies në cilësimet e shfletuesit, megji
 **Nëse provoni demon e HatchGrab**
 
 Kur krijoni një demo nga faqja e internetit e HatchGrab, ju kërkojmë adresën e email-it. E përdorim për t’ju dërguar një lidhje për demon tuaj dhe mund t’ju kontaktojmë për konfigurimin e HatchGrab; këtë e bëjmë sepse është në interesin tonë legjitim të ndjekim një demo që keni kërkuar. Nëse shënoni “Më dërgoni herë pas here këshilla dhe lajme nga HatchGrab”, do t’ju dërgojmë gjithashtu herë pas here këshilla dhe lajme, në bazë të pëlqimit tuaj; mund të çregjistroheni në çdo kohë, dhe nëse nuk e shënoni, kjo nuk ndikon në demon tuaj.
+
+Pas demos suaj, themeluesi ynë mund t’ju dërgojë një email për t’ju pyetur nëse keni ndonjë pyetje.
 
 Ne mbajmë gjithashtu menunë që ngarkoni (një foto, PDF ose tekst të ngjitur) dhe menunë që lexojmë prej saj. Ia dërgojmë shërbimit Gemini të Google që të lexojë pjatat dhe çmimet, dhe e mbajmë që të kontrollojmë sa mirë funksionoi kjo dhe t’ju ndihmojmë nëse vazhdoni ta konfiguroni HatchGrab. Ajo ruhet në mënyrë private; vetëm stafi i HatchGrab mund ta hapë.
 

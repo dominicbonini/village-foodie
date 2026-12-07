@@ -20,7 +20,11 @@ export const NAMESPACES = {
     // demo-2 (30 Oct 2026): the demo walkthrough's step label and payment panel on the order page.
     'demoWalk'],
   // demo-2 (30 Oct 2026): the demo walkthrough (/try/<slug>) — the kitchen screen, the steps and the sign-up it opens.
-  walkthrough: ['demoWalk', 'demo', 'demoGetStarted', 'cuisinePicker', 'whereBased', 'tradeArea', 'errorsOnboarding', 'address', 'whereYouTrade'],
+  walkthrough: ['demoWalk', 'demo', 'demoGetStarted', 'cuisinePicker', 'whereBased', 'tradeArea', 'errorsOnboarding', 'address', 'whereYouTrade',
+    // demo-kitchen-2 (7 December 2026): the REAL kitchen screen now renders inside the walkthrough (/try/<slug>?view=kitchen and
+    // /try/<slug>/kitchen) — every namespace the `kds` surface sends, beyond the ones already above.
+    'kds', 'orderCard', 'paymentActions', 'kitchenModals', 'buzzer', 'dashboardBanners', 'nativeShell', 'offlineProtection', 'serviceSettings',
+    'errorsKitchen', 'errorsManage', 'planPrompt'],
   // The status / manage page.
   confirmation: ['orderStatus', 'errorsCustomer'],
   // Language Phase 1b: the kitchen surfaces and every shared piece they render (scripts/messages-split.cjs walks each

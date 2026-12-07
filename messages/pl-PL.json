@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Zapisz moje menu →",
+      "bannerButton": "Zacznij za darmo, zachowaj moje menu →",
       "heading": "Skonfiguruj swój food truck",
       "sub": "Twoje menu przejdzie od razu.",
       "privacy": "Użyjemy tego tylko do skonfigurowania twojego food trucka i wysłania linku do wersji demo — zobacz naszą <link>politykę prywatności</link>."
@@ -7208,6 +7208,15 @@
     "button": "Otwórz moje demo",
     "deletion": "To tylko demo, więc go nie zatrzymujemy: usuniemy je razem z przesłanym menu dnia {date}. Jeśli chcesz dłużej, naciśnij w demo „Zapisz moje menu”, a przechowamy je przez 14 dni.",
     "deletionSoon": "To tylko demo, więc go nie zatrzymujemy: usuniemy je razem z przesłanym menu po 24 godzinach. Jeśli chcesz dłużej, naciśnij w demo „Zapisz moje menu”, a przechowamy je przez 14 dni."
+  },
+  "demoFollowup": {
+    "subject": "Dziękuję za wypróbowanie HatchGrab",
+    "greeting": "Cześć!",
+    "intro": "Jestem Dominic, założyciel HatchGrab. Bardzo dziękuję za wypróbowanie demo z twoim menu.",
+    "help": "Jeśli masz jakieś pytania albo potrzebujesz pomocy w skonfigurowaniu swojego food trucka, po prostu odpowiedz na tę wiadomość. Odpiszę osobiście i zawsze chętnie pomogę.",
+    "signoff": "Serdecznie pozdrawiam",
+    "role": "Założyciel, HatchGrab",
+    "stop": "Odpowiedz „stop”, a nie będę już do ciebie pisać."
   },
   "demoWalk": {
     "step1": "Krok 1 z 3 · Zamów jak jeden z twoich klientów",

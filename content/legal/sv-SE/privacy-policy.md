@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Integritetspolicy
 
 **Senast uppdaterad:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Du kan blockera eller radera cookies i webbläsarens inställningar, men delar a
 **Om du provar HatchGrabs demo**
 
 När du skapar en demo från HatchGrabs webbplats ber vi om din e-postadress. Vi använder den för att skicka dig en länk till din demo och kan komma att kontakta dig om att sätta upp HatchGrab; vi gör detta eftersom det ligger i vårt berättigade intresse att följa upp en demo som du har bett om. Om du kryssar i ”Skicka mig tips och nyheter från HatchGrab då och då” skickar vi dig också tips och nyheter då och då, på grundval av ditt samtycke; du kan när som helst avregistrera dig, och om du inte kryssar i rutan påverkar det inte din demo.
+
+Efter din demo kan vår grundare skicka ett enda e-postmeddelande till dig för att höra om du har några frågor.
 
 Vi sparar också den meny du laddar upp (ett foto, en PDF eller inklistrad text) och den meny vi läser ut ur den. Vi skickar den till Googles tjänst Gemini så att den kan läsa av rätterna och priserna, och vi sparar den så att vi kan kontrollera hur väl det fungerade och hjälpa dig om du sedan går vidare och sätter upp HatchGrab. Den lagras privat; endast HatchGrabs personal kan öppna den.
 

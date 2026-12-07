@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Personvernerklæring
 
 **Sist oppdatert:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Du kan blokkere eller slette informasjonskapsler i nettleserinnstillingene, men 
 **Hvis du prøver HatchGrab-demoen**
 
 Når du lager en demo fra HatchGrabs nettsted, ber vi om e-postadressen din. Vi bruker den til å sende deg en lenke til demoen din og kan kontakte deg om å sette opp HatchGrab; dette gjør vi fordi det er i vår berettigede interesse å følge opp en demo du har bedt om. Hvis du krysser av for «Send meg tips og nyheter fra HatchGrab av og til», sender vi deg også tips og nyheter av og til, basert på samtykket ditt; du kan når som helst melde deg av, og det påvirker ikke demoen din om du lar være å krysse av.
+
+Etter demoen din kan gründeren vår sende deg én e-post for å høre om du har noen spørsmål.
 
 Vi tar også vare på menyen du laster opp (et bilde, en PDF eller innlimt tekst) og menyen vi leser ut av den. Vi sender den til Googles tjeneste Gemini, slik at den kan lese rettene og prisene, og vi tar vare på den slik at vi kan kontrollere hvor godt det fungerte, og hjelpe deg hvis du går videre og setter opp HatchGrab. Den lagres privat; bare HatchGrabs ansatte kan åpne den.
 

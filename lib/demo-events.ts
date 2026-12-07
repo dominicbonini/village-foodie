@@ -18,6 +18,9 @@ import { isDemoIdentifier } from '@/lib/demo'
 export const DEMO_EVENTS = [
   'build_started', 'build_ok', 'build_failed', 'sample_used', 'menu_viewed',
   'order_placed', 'cooking_started', 'ready_pressed', 'signup_started', 'signup_done',
+  // demo-kitchen-2 (7 December 2026): the founder's one follow-up email, sent by the hourly demo sweep
+  // (app/api/cron/demo-cleanup, lib/demo-followup.ts). Migration 20261153_demo_kitchen_2.sql adds it to the table's CHECK.
+  'followup_sent',
 ] as const
 export type DemoEvent = (typeof DEMO_EVENTS)[number]
 export type DemoSource = 'landing' | 'outreach'
@@ -41,8 +44,13 @@ let warned = false
  */
 export async function recordDemoEvent(
   supabase: SupabaseClient,
-  row: { demoId: string | null; event: DemoEvent; source?: DemoSource | null; at?: Date },
+  row: { demoId: string | null; event: DemoEvent; source?: DemoSource | null; at?: Date; byAdmin?: boolean },
 ): Promise<void> {
+  // demo-kitchen-2 (7 December 2026): opens and actions by a signed-in admin are not counted, so Dominic's own checks
+  // never inflate the funnel. The caller decides (lib/demo-guard isAdminRequest) because only it holds the request.
+  // ⚠️ The OUTREACH build counts (app/api/admin/provision-demo) do not pass it: building a prospect's demo is always an
+  // admin's act, and it is the demo's creation, not a check of it.
+  if (row.byAdmin) return
   if (row.demoId !== null && !isDemoIdentifier(row.demoId)) return
   if (!isDemoEvent(row.event)) return
   try {

@@ -138,6 +138,7 @@ import { isUpcomingOrRunning, upcomingQueryFloor } from '@/lib/event-window'
 import { getNowMinsInTz } from '@/lib/time-utils'
 import { eventPostText, shortDate } from '@/lib/weekly-post/caption'
 import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)
+import { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2
 
 /** 🔴 THE RENDER IS THE SLOW PATH and it is ~40ms warm; 30s matches /api/manage and leaves room for a
  *  cold start that has to parse five font files. */
@@ -956,6 +957,10 @@ export async function GET(req: NextRequest) {
   if (!token) return refuse(DEFAULT_LOCALE, 'token_required', 401)
   const truck = await getTruck(token)
   if (!truck) return refuse(DEFAULT_LOCALE, 'invalid_token', 401)
+  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
+  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
+  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).
+  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })
   // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned
   // "signed-in team members only" rule would refuse; never refuses or delays while AUTH_MODE is 'log'.
   { const gate = await requireMember(req, supabase, truck, 'font_file', { route: '/api/weekly-post', group: 'read' }); if (gate.refuse) return gate.refuse }
@@ -1012,6 +1017,10 @@ export async function POST(req: NextRequest) {
   if (!token) return refuse(DEFAULT_LOCALE, 'token_required', 401)
   const truck = await getTruck(token)
   if (!truck) return refuse(DEFAULT_LOCALE, 'invalid_token', 401)
+  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
+  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
+  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).
+  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })
   const locale = await localeForTruck(truck)
   const blocked = await gated(truck, locale)
   if (blocked) return blocked

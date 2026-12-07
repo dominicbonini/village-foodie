@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Saglabāt manu ēdienkarti →",
+      "bannerButton": "Sākt bez maksas, saglabāt ēdienkarti →",
       "heading": "Iestatiet savu food truck",
       "sub": "Jūsu ēdienkarte tiks pārnesta uzreiz.",
       "privacy": "Mēs to izmantosim tikai, lai iestatītu jūsu food truck un nosūtītu demo saiti — skatiet mūsu <link>privātuma politiku</link>."
@@ -7208,6 +7208,15 @@
     "button": "Atvērt manu demo",
     "deletion": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti šajā datumā: {date}. Ja vēlaties to saglabāt ilgāk, demo versijā nospiediet “Saglabāt manu ēdienkarti”, un mēs to glabāsim 14 dienas.",
     "deletionSoon": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti pēc 24 stundām. Ja vēlaties to saglabāt ilgāk, demo versijā nospiediet “Saglabāt manu ēdienkarti”, un mēs to glabāsim 14 dienas."
+  },
+  "demoFollowup": {
+    "subject": "Paldies, ka izmēģinājāt HatchGrab",
+    "greeting": "Labdien!",
+    "intro": "Mani sauc Dominic, esmu HatchGrab dibinātājs. Liels paldies, ka izmēģinājāt demo ar savu ēdienkarti.",
+    "help": "Ja jums ir kādi jautājumi vai vēlaties palīdzību sava food truck iestatīšanā, vienkārši atbildiet uz šo e-pastu. Es jums atbildēšu personīgi un vienmēr labprāt palīdzēšu.",
+    "signoff": "Ar labākajiem novēlējumiem,",
+    "role": "Dibinātājs, HatchGrab",
+    "stop": "Atbildiet “stop”, un es jums vairs nerakstīšu."
   },
   "demoWalk": {
     "step1": "1. solis no 3 · Pasūtiet kā viens no jūsu klientiem",

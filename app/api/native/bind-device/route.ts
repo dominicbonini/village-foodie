@@ -12,6 +12,8 @@ import { kitchenErrorBody } from '@/lib/i18n/kitchen-errors'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
 import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)
+import { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2
+import { manageErrorBody } from '@/lib/i18n/manage-errors'   // demo-kitchen-2: demo_not_available
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -49,6 +51,10 @@ export async function GET(req: NextRequest) {
   const deviceId = url.searchParams.get('device_id')
   const truck = await truckFromToken(token)
   if (!truck) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })
+  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
+  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
+  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).
+  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })
   // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned
   // "signed-in team members only" rule would refuse; never refuses or delays while AUTH_MODE is 'log'.
   { const gate = await requireMember(req, supabaseAdmin, truck, 'device_binding', { route: '/api/native/bind-device', group: 'read' }); if (gate.refuse) return gate.refuse }
@@ -88,6 +94,10 @@ export async function POST(req: NextRequest) {
   }
   const truck = await truckFromToken(token ?? null)
   if (!truck) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised', {}, { reason: 'unauthorised' satisfies BindDeviceReason }), { status: 401 })
+  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
+  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
+  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).
+  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })
   // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned
   // "signed-in team members only" rule would refuse; never refuses or delays while AUTH_MODE is 'log'.
   { const gate = await requireMember(req, supabaseAdmin, truck, 'bind_device', { route: '/api/native/bind-device', group: 'group2' }); if (gate.refuse) return gate.refuse }

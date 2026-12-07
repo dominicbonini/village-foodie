@@ -975,7 +975,7 @@ export default function DashboardPage({params}:{params:Promise<{token:string}>})
   const[highlightOrderKey]=useState<string|null>(null)   // demo-2: nothing sets it since DemoLoopComplete was retired; kept so the cards keep their prop
   // DEMO ONLY — the server-side session block from /api/dashboard (see the route). Null for an operator
   // truck, where the key isn't sent at all.
-  const[demoSession,setDemoSession]=useState<{extraction_source:string|null;email:string|null;expires_at:string|null;discovery_truck_id?:string|null;public_ref?:string|null;first_opened_at?:string|null}|null>(null)
+  const[demoSession,setDemoSession]=useState<{extraction_source:string|null;expires_at:string|null;discovery_truck_id?:string|null;public_ref?:string|null;first_opened_at?:string|null}|null>(null)
   // DEMO ONLY — BRANDED = an outreach demo built for a named prospect (demo_sessions.discovery_truck_id,
   // migration 20260912). The server is the only authority: it is never inferred from the name or the logo.
   // Unbranded demos (every landing-page demo) read false here and render exactly as before.

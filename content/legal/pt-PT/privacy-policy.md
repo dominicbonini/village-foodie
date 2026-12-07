@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->
+<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
 # Política de Privacidade
 
 **Última atualização:** {{LAST_UPDATED}}
@@ -102,6 +102,8 @@ Pode bloquear ou apagar cookies nas definições do seu navegador, embora partes
 **Se experimentar a demonstração do HatchGrab**
 
 Quando cria uma demonstração a partir do website do HatchGrab, pedimos o seu endereço de email. Utilizamo-lo para lhe enviar um link para a sua demonstração e podemos contactá-lo sobre a configuração do HatchGrab; fazemo-lo porque é do nosso interesse legítimo dar seguimento a uma demonstração que pediu. Se assinalar «Enviem-me ocasionalmente dicas e novidades do HatchGrab», enviar-lhe-emos também, ocasionalmente, dicas e novidades, com base no seu consentimento; pode cancelar a subscrição a qualquer momento, e não assinalar essa opção não afeta a sua demonstração.
+
+Após a sua demonstração, o nosso fundador poderá enviar-lhe um único email a perguntar se tem alguma dúvida.
 
 Guardamos também a ementa que carregar (uma fotografia, um PDF ou texto colado) e a ementa que lemos a partir dela. Enviamo-la para o serviço Gemini da Google para que este possa ler os pratos e os preços, e guardamo-la para podermos verificar se isso funcionou bem e ajudá-lo caso venha a configurar o HatchGrab. É guardada de forma privada; só o pessoal do HatchGrab a pode abrir.
 

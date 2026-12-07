@@ -48,6 +48,7 @@ import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/manageWhatsApp'
 import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)
+import { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2
 
 // Node runtime: token-crypto uses node:crypto, which the edge runtime does not provide.
 export const runtime = 'nodejs'
@@ -144,6 +145,10 @@ export async function POST(req: NextRequest) {
     .eq('dashboard_token', token)
     .single()
   if (!truck) return fail(DEFAULT_LOCALE, 'unauthorised', 'invalid_token', 401)
+  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
+  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
+  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).
+  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })
   // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned
   // "signed-in team members only" rule would refuse; never refuses or delays while AUTH_MODE is 'log'.
   { const gate = await requireMember(req, supabase, truck, 'whatsapp_signup', { route: '/api/manage/whatsapp-signup', group: 'group1' }); if (gate.refuse) return gate.refuse }

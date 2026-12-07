@@ -430,7 +430,14 @@ export { POST as archivePOST } from '@/app/api/till/archive/route'`)
   // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1 later added landingFooter.columns (the desktop footer's three headings) to the
   // language bases — set aside here, on both sides, like compare-suits-fix-2's keys.
   const noCols = o => { if (o.landingFooter && o.landingFooter.columns) { o.landingFooter = { ...o.landingFooter }; delete o.landingFooter.columns } return o }
-  const msgOther = msgFiles.filter(f => { const now = noCols(noFit(JSON.parse(read(f)))); const was = noCols(noFit(JSON.parse(git('show', `${START}:${f}`)))); delete now.emailTillArchive; return J(now) !== J(was) })
+  // ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026): demo-kitchen-2 later added demoFollowup (the founder's follow-up email) to the language
+  // bases and changed demoGetStarted.upload.bannerButton ("Start free, keep my menu →") — set aside here, on both sides, like the two above.
+  const noDk2 = o => {
+    if (o.demoFollowup) { o = { ...o }; delete o.demoFollowup }
+    if (o.demoGetStarted && o.demoGetStarted.upload) { o = { ...o, demoGetStarted: { ...o.demoGetStarted, upload: { ...o.demoGetStarted.upload } } }; delete o.demoGetStarted.upload.bannerButton }
+    return o
+  }
+  const msgOther = msgFiles.filter(f => { const now = noDk2(noCols(noFit(JSON.parse(read(f))))); const was = noDk2(noCols(noFit(JSON.parse(git('show', `${START}:${f}`))))); delete now.emailTillArchive; return J(now) !== J(was) })
   t(`H7 · the ${msgFiles.length} message files gain exactly one namespace — emailTillArchive, the one new message — and nothing else`, msgFiles.length === 60 && msgOther.length === 0, msgOther)
   t('H8 · the email is the only new message: the archive mailer is the only new sender', mine.filter(f => /\.ts$/.test(f) && /api\.brevo\.com/.test(fs.existsSync(path.join(REPO, f)) ? read(f) : '')).every(f => f === 'lib/till/archive-mailer.ts'))
   t('H9 · the dependency: fflate, exact version, no native code', JSON.parse(read('package.json')).dependencies.fflate === '0.8.2')

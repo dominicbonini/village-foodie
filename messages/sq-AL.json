@@ -2216,7 +2216,7 @@
   },
   "demoGetStarted": {
     "upload": {
-      "bannerButton": "Ruaj menunë time →",
+      "bannerButton": "Fillo falas, ruaj menunë time →",
       "heading": "Konfiguroni food truck-un tuaj",
       "sub": "Menuja juaj kalon drejtpërdrejt.",
       "privacy": "Do ta përdorim vetëm për të konfiguruar food truck-un tuaj dhe për t’ju dërguar lidhjen e demos — shihni <link>politikën tonë të privatësisë</link>."
@@ -7208,6 +7208,15 @@
     "button": "Hap demon time",
     "deletion": "Kjo është një demo, ndaj nuk e mbajmë: do ta fshijmë, bashkë me menunë që ngarkuat, më {date}. Nëse e doni më gjatë, shtypni “Ruaj menunë time” në demo dhe do ta mbajmë për 14 ditë.",
     "deletionSoon": "Kjo është një demo, ndaj nuk e mbajmë: do ta fshijmë, bashkë me menunë që ngarkuat, pas 24 orësh. Nëse e doni më gjatë, shtypni “Ruaj menunë time” në demo dhe do ta mbajmë për 14 ditë."
+  },
+  "demoFollowup": {
+    "subject": "Faleminderit që provuat HatchGrab",
+    "greeting": "Përshëndetje,",
+    "intro": "Jam Dominic, themeluesi i HatchGrab. Ju faleminderit shumë që provuat demon me menunë tuaj.",
+    "help": "Nëse keni ndonjë pyetje ose doni ndihmë për të konfiguruar food truck-un tuaj, thjesht përgjigjuni këtij email-i. Do t’ju përgjigjem vetë dhe jam gjithmonë i lumtur t’ju ndihmoj.",
+    "signoff": "Gjithë të mirat,",
+    "role": "Themelues, HatchGrab",
+    "stop": "Përgjigjuni me “stop” dhe nuk do t’ju shkruaj më."
   },
   "demoWalk": {
     "step1": "Hapi 1 nga 3 · Porositni si një nga klientët tuaj",

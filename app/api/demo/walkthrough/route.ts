@@ -20,7 +20,7 @@ import { isDemoIdentifier } from '@/lib/demo'
 import { restartDemoService } from '@/lib/demo-restart'
 import { claimDemoFirstOpen } from '@/lib/demo-session'
 import { recordDemoEvent, isDemoEvent } from '@/lib/demo-events'
-import { verifyAdmin } from '@/lib/auth/admin'
+import { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2: one admin check per request (T2 and the counts)
 import { truckTimeZone, truckTimeSettings } from '@/lib/truck-time'
 import { instantOfLocal } from '@/lib/time-utils'
 import { rebuildProductionSlotUsage } from '@/lib/slot-bookings'
@@ -92,6 +92,10 @@ export async function POST(req: NextRequest) {
   const truck = await demoTruckOf(body.slug)
   if (!truck) return refuse(404, 'demo_not_found')
   const action = String(body.action ?? '')
+  // demo-kitchen-2 (7 December 2026): a signed-in admin's opens and button presses are not counted (lib/demo-guard), and —
+  // as before — an admin's preview never consumes an outreach demo's first open (T2). Never throws; any failure reads as
+  // "not an admin", which counts the step: the funnel errs towards counting a visitor, never towards losing one.
+  const byAdmin = await isAdminRequest(req)
 
   // ── open: make sure there is a live service, count the visit, and say what the page needs ──────────────────────
   if (action === 'open') {
@@ -106,9 +110,7 @@ export async function POST(req: NextRequest) {
       // preview never consumes it (verifyAdmin, server-side; fails open, as in /api/demo/restart).
       let firstOpen = false
       if (outreach && !(session as { first_opened_at?: string | null }).first_opened_at) {
-        let admin = false
-        try { admin = await verifyAdmin(req) } catch { admin = false }
-        if (!admin) firstOpen = (await claimDemoFirstOpen(supabase, truck.id)).claimed
+        if (!byAdmin) firstOpen = (await claimDemoFirstOpen(supabase, truck.id)).claimed
       }
       // T1 — no live service (ended, closed, or none) → a fresh, EMPTY one.
       if (firstOpen || !(await boardIsLive(truck, now))) {
@@ -119,7 +121,7 @@ export async function POST(req: NextRequest) {
       console.error(`[demo/walkthrough] could not make ${truck.id} live:`, err instanceof Error ? err.message : err)
       return refuse(500, 'new_service_failed')
     }
-    await recordDemoEvent(supabase, { demoId: truck.id, event: 'menu_viewed', source: outreach ? 'outreach' : 'landing' })
+    await recordDemoEvent(supabase, { demoId: truck.id, event: 'menu_viewed', source: outreach ? 'outreach' : 'landing', byAdmin })
     let trialMonths: number | null = null
     try { trialMonths = trialMonthsOf(signupDefaultPlan(await getPlanCatalog())) } catch { trialMonths = null }
     const time = await truckTimeSettings(truck).catch(() => null)
@@ -143,7 +145,7 @@ export async function POST(req: NextRequest) {
       if (!['pending', 'confirmed', 'modified'].includes(from)) return NextResponse.json({ ok: true, status: from })
       const { error } = await supabase.from('orders').update({ status: 'cooking' }).eq('truck_id', truck.id).eq('order_key', key)
       if (error) return refuse(500, 'update_failed')
-      await recordDemoEvent(supabase, { demoId: truck.id, event: 'cooking_started' })
+      await recordDemoEvent(supabase, { demoId: truck.id, event: 'cooking_started', byAdmin })
       return NextResponse.json({ ok: true, status: 'cooking' })
     }
     if (!['pending', 'confirmed', 'modified', 'cooking'].includes(from)) return NextResponse.json({ ok: true, status: from })
@@ -151,14 +153,14 @@ export async function POST(req: NextRequest) {
     if (error) return refuse(500, 'update_failed')
     // As the dashboard's Ready does: a ready order frees its kitchen-capacity slot. No email — this is a demo.
     if (order.event_date) await rebuildProductionSlotUsage(supabase, truck.id, String(order.event_date)).catch(() => undefined)
-    await recordDemoEvent(supabase, { demoId: truck.id, event: 'ready_pressed' })
+    await recordDemoEvent(supabase, { demoId: truck.id, event: 'ready_pressed', byAdmin })
     return NextResponse.json({ ok: true, status: 'ready' })
   }
 
   // ── a step with no request of its own (the visitor pressing "Start free") ──────────────────────────────────
   if (action === 'event') {
     if (body.event !== 'signup_started' || !isDemoEvent(body.event)) return refuse(400, 'unknown_event')
-    await recordDemoEvent(supabase, { demoId: truck.id, event: 'signup_started' })
+    await recordDemoEvent(supabase, { demoId: truck.id, event: 'signup_started', byAdmin })
     return NextResponse.json({ ok: true })
   }
 
