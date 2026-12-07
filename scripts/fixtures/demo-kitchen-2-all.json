@@ -1,0 +1,1145 @@
+{
+ "$comment": [
+  "demo-kitchen-2 (7 December 2026): EVERY source edit demo-kitchen-2 committed (app/, components/, lib/, content/), as [now, before] pairs",
+  "generated from the diff against de650ec7 and checked to give it back byte for byte, plus the files it created (sha256 of their committed text).",
+  "Read by scripts/_dk2-named.cjs undoAny — the head of scripts/_moved-paths.cjs changedSince's newest-first chain."
+ ],
+ "start": "de650ec7",
+ "files": {
+  "app/(app)/dashboard/[token]/kds/page.tsx": [
+   [
+    "import { isDemoIdentifier } from '@/lib/demo'\nimport type { DemoWalkKitchen } from '@/lib/demo-walk-kitchen'   // demo-kitchen-2: the walkthrough's kitchen (inert unless a demo)\nimport { DemoModeBanner } from '@/components/DemoModeBanner'\n",
+    "import { isDemoIdentifier } from '@/lib/demo'\nimport { DemoModeBanner } from '@/components/DemoModeBanner'\n"
+   ],
+   [
+    " */\n// demo-kitchen-2 (7 December 2026): `demoWalk` — the demo walkthrough (/try/<slug>) mounts THIS screen for a demo truck,\n// showing only the orders the visitor placed in their tab (components/demo/DemoKitchen.tsx). 🔴 It takes effect ONLY when\n// the token is a demo's (`isDemoIdentifier`), so for an operator truck the prop is inert and this screen is unchanged.\ntype KdsPageProps = { token?: string; vanId?: string; vanName?: string; demoWalk?: DemoWalkKitchen }\n\n",
+    " */\ntype KdsPageProps = { token?: string; vanId?: string; vanName?: string }\n\n"
+   ],
+   [
+    "\nexport default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: vanNameProp, demoWalk }: KdsPageProps = {}) {\n  // ⚠️ `useParams` is OPTIONAL-TYPED NOW. On /kds/<kds_token> it returns `{ kds_token }` and has no\n",
+    "\nexport default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: vanNameProp }: KdsPageProps = {}) {\n  // ⚠️ `useParams` is OPTIONAL-TYPED NOW. On /kds/<kds_token> it returns `{ kds_token }` and has no\n"
+   ],
+   [
+    "  const isDemo = isDemoIdentifier(token)\n  // demo-kitchen-2: the walkthrough's kitchen — a demo token AND the walkthrough's prop. False for every operator truck.\n  const walk = isDemo && demoWalk ? demoWalk : null\n  const inWalk = walk !== null\n  // The walkthrough's order filter, read through a ref so the fetch callbacks always see the tab's current keys.\n  const walkRef = useRef<DemoWalkKitchen | null>(walk)\n  useEffect(() => { walkRef.current = walk }, [walk])\n  /** demo-kitchen-2: only the orders THIS tab placed (normally one); the list unchanged when not in the walkthrough. */\n  const keepWalkOrders = useCallback((list: Order[]): Order[] => {\n    const w = walkRef.current\n    if (!w) return list\n    const keys = new Set(w.orderKeys())\n    return list.filter(o => keys.has(o.order_key))\n  }, [])\n  // FIX 2 — one-time explainer the FIRST time a demo visitor opens the kitchen screen. A prospect arriving\n",
+    "  const isDemo = isDemoIdentifier(token)\n  // FIX 2 — one-time explainer the FIRST time a demo visitor opens the kitchen screen. A prospect arriving\n"
+   ],
+   [
+    "      for (const k of echoedBuzzerKeys(incomingOrders, peekPendingBuzzer)) delete pendingBuzzersRef.current[k]\n      setOrders(prev => applyPendingBuzzers(mergeOrders(prev, keepWalkOrders(incomingOrders)), peekPendingBuzzer))\n      // 🔴 THE LIVE EVENT COLUMN, GUARDED. `data.vanPausedUntil` is `truck_events.paused_until` — the\n",
+    "      for (const k of echoedBuzzerKeys(incomingOrders, peekPendingBuzzer)) delete pendingBuzzersRef.current[k]\n      setOrders(prev => applyPendingBuzzers(mergeOrders(prev, incomingOrders), peekPendingBuzzer))\n      // 🔴 THE LIVE EVENT COLUMN, GUARDED. `data.vanPausedUntil` is `truck_events.paused_until` — the\n"
+   ],
+   [
+    "    // Fix 3's filter applies here too — same reasoning, same expectation that it can never fire.\n    setOrders(prev => applyPendingBuzzers(mergeOrders(prev, keepWalkOrders((data.orders ?? []).filter((o: Order) => !requestedEventId || o.event_id === requestedEventId))), peekPendingBuzzer))\n    // The SECOND read path, and it had the identical defect. Same field, same guard — the guard is a\n",
+    "    // Fix 3's filter applies here too — same reasoning, same expectation that it can never fire.\n    setOrders(prev => applyPendingBuzzers(mergeOrders(prev, (data.orders ?? []).filter((o: Order) => !requestedEventId || o.event_id === requestedEventId)), peekPendingBuzzer))\n    // The SECOND read path, and it had the identical defect. Same field, same guard — the guard is a\n"
+   ],
+   [
+    "  // an existing device renders differently. See docs/kds-two-switches-build-report.md.\n  // demo-kitchen-2: the walkthrough's kitchen is the MAKING screen — Start cooking → Ready — whatever this browser stored.\n  const handoverOn = inWalk ? false : (handoverPref ?? !showPaidStep)\n  const readyOn = readyPref ?? !handoverOn\n",
+    "  // an existing device renders differently. See docs/kds-two-switches-build-report.md.\n  const handoverOn = handoverPref ?? !showPaidStep\n  const readyOn = readyPref ?? !handoverOn\n"
+   ],
+   [
+    "\n  // ── demo-kitchen-2 (7 December 2026): THE WALKTHROUGH'S TWO HOOKS (inert unless `walk`, i.e. a demo token + the prop) ──\n  // 1 · the visitor's orders and statuses — overlay included, so the guide moves the moment a button is pressed;\n  // 2 · a refetch when the walkthrough says another order was placed (the 60-second poll is too slow for a demo).\n  const walkStatusKey = inWalk ? overlayedOrders.map(o => `${o.order_key}:${o.status}`).join('|') : ''\n  useEffect(() => {\n    if (!walk?.onOrders) return\n    walk.onOrders(walkStatusKey ? walkStatusKey.split('|').map(p => { const i = p.lastIndexOf(':'); return { orderKey: p.slice(0, i), status: p.slice(i + 1) } }) : [])\n  }, [walk, walkStatusKey])\n  const walkRefresh = walk?.refreshSignal ?? 0\n  useEffect(() => { if (inWalk && walkRefresh > 0) fetchAllRef.current() }, [inWalk, walkRefresh])\n\n  // (finishTimeOptions + ordersDueAfter moved into components/shared/EventFinishTimeModal as exported\n",
+    "\n  // (finishTimeOptions + ordersDueAfter moved into components/shared/EventFinishTimeModal as exported\n"
+   ],
+   [
+    "      {/* App-lock overlay (per-device biometric/passcode) — no-op on web / when off. */}\n      {!inWalk && <AppLockGate />}\n\n",
+    "      {/* App-lock overlay (per-device biometric/passcode) — no-op on web / when off. */}\n      <AppLockGate />\n\n"
+   ],
+   [
+    "            ⚠️ POSITION, ICON AND VISIBLE TEXT ARE UNCHANGED — attributes only. */}\n        {/* demo-kitchen-2: not in the walkthrough — it is a link carrying the token, and it leaves the kitchen screen. */}\n        {!inWalk && <AppLink\n          href={`/dashboard/${token}`}\n",
+    "            ⚠️ POSITION, ICON AND VISIBLE TEXT ARE UNCHANGED — attributes only. */}\n        <AppLink\n          href={`/dashboard/${token}`}\n"
+   ],
+   [
+    "          <span className=\"hidden sm:inline\">{t('header.dashboard')}</span>\n        </AppLink>}\n        {/* ── 🔴 FIX 2 — THE NAME IS THE ONLY THING ON THIS ROW ALLOWED TO GIVE WAY ────────────────\n",
+    "          <span className=\"hidden sm:inline\">{t('header.dashboard')}</span>\n        </AppLink>\n        {/* ── 🔴 FIX 2 — THE NAME IS THE ONLY THING ON THIS ROW ALLOWED TO GIVE WAY ────────────────\n"
+   ],
+   [
+    "            SAME markup either way — nothing was duplicated, so they cannot drift. */}\n        {!inWalk && <div className=\"hidden sm:contents\">\n            <button\n",
+    "            SAME markup either way — nothing was duplicated, so they cannot drift. */}\n        <div className=\"hidden sm:contents\">\n            <button\n"
+   ],
+   [
+    "            </button>\n        </div>}\n\n",
+    "            </button>\n        </div>\n\n"
+   ],
+   [
+    "            primes the audio, because enabling is the user gesture the browser requires. */}\n        {!inWalk && soundBtn('sm:hidden flex')}\n        {/* SCREEN — WORDS. 🔴 THIS IS THE CONTROL COMING BACK OUT OF A PANEL, AND IT IS A CORRECTION.\n",
+    "            primes the audio, because enabling is the user gesture the browser requires. */}\n        {soundBtn('sm:hidden flex')}\n        {/* SCREEN — WORDS. 🔴 THIS IS THE CONTROL COMING BACK OUT OF A PANEL, AND IT IS A CORRECTION.\n"
+   ],
+   [
+    "            argument and the words-only flag differ. The label is the wide-width label, verbatim. */}\n        {!inWalk && <div className=\"sm:hidden shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'), true)}</div>}\n        {/* SCREEN SETTINGS — everything that is NOT changed mid-service. See the panel below for what is\n",
+    "            argument and the words-only flag differ. The label is the wide-width label, verbatim. */}\n        <div className=\"sm:hidden shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'), true)}</div>\n        {/* SCREEN SETTINGS — everything that is NOT changed mid-service. See the panel below for what is\n"
+   ],
+   [
+    "            in it and why it is a sheet rather than an expanding row. */}\n        {!inWalk && <button\n          type=\"button\"\n",
+    "            in it and why it is a sheet rather than an expanding row. */}\n        <button\n          type=\"button\"\n"
+   ],
+   [
+    "          <span aria-hidden className={`text-slate-400 transition-transform ${phoneOpen ? 'rotate-180' : ''}`}>▾</span>\n        </button>}\n        {/* MANAGE EVENT — the same opener as the event bar's, which is `hidden sm:block` from the\n",
+    "          <span aria-hidden className={`text-slate-400 transition-transform ${phoneOpen ? 'rotate-180' : ''}`}>▾</span>\n        </button>\n        {/* MANAGE EVENT — the same opener as the event bar's, which is `hidden sm:block` from the\n"
+   ],
+   [
+    "            menu, so the opener has to admit exactly the case the old button's gate admitted. */}\n        {activeEvent && (!isDemo || isPaused) && !inWalk && (\n          <button\n",
+    "            menu, so the opener has to admit exactly the case the old button's gate admitted. */}\n        {activeEvent && (!isDemo || isPaused) && (\n          <button\n"
+   ],
+   [
+    "            panels differ, and a button that overstates its contents is how an operator learns to guess. */}\n        {!inWalk && <button\n          onClick={() => setDeviceOpen(true)}\n",
+    "            panels differ, and a button that overstates its contents is how an operator learns to guess. */}\n        <button\n          onClick={() => setDeviceOpen(true)}\n"
+   ],
+   [
+    "          {t('header.soundSettings')}\n        </button>}\n\n",
+    "          {t('header.soundSettings')}\n        </button>\n\n"
+   ],
+   [
+    "            mount on the expanded line is a separate call to the same helper and is not touched either. */}\n        {!inWalk && <div className=\"hidden sm:block shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'))}</div>}\n\n",
+    "            mount on the expanded line is a separate call to the same helper and is not touched either. */}\n        <div className=\"hidden sm:block shrink-0\">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'))}</div>\n\n"
+   ],
+   [
+    "            renders between them. */}\n        {!inWalk && soundBtn('hidden sm:flex')}\n\n",
+    "            renders between them. */}\n        {soundBtn('hidden sm:flex')}\n\n"
+   ],
+   [
+    "            control the same way. That pattern is what removed the need for badges on the row. */}\n        {phoneOpen && !inWalk && (\n          <div className=\"w-full sm:hidden flex flex-col gap-2 pt-1\">\n",
+    "            control the same way. That pattern is what removed the need for badges on the row. */}\n        {phoneOpen && (\n          <div className=\"w-full sm:hidden flex flex-col gap-2 pt-1\">\n"
+   ],
+   [
+    "          directly under the header, where it was directly over it. */}\n      {isDemo && !inWalk && <DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} eventSlug={(truck as { slug?: string | null } | null)?.slug ?? null} />} />}\n\n",
+    "          directly under the header, where it was directly over it. */}\n      {isDemo && <DemoModeBanner action={<DemoGetStarted token={token} isAdmin={isAdmin} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} eventSlug={(truck as { slug?: string | null } | null)?.slug ?? null} />} />}\n\n"
+   ],
+   [
+    "            only when the pref is on but the lock isn't held; the operator's first tap dismisses AND acquires it. */}\n        {!inWalk && <KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={() => { void applyKeepScreenOn(true) }} />}\n        {extraWaitMins > 0 && (\n",
+    "            only when the pref is on but the lock isn't held; the operator's first tap dismisses AND acquires it. */}\n        <KeepAwakePrompt keepScreenOn={keepScreenOn} wakeState={wakeState} onAcquire={() => { void applyKeepScreenOn(true) }} />\n        {extraWaitMins > 0 && (\n"
+   ],
+   [
+    "          {/* 🔴 `(!isDemo || isPaused)` — see the phone opener. A paused demo must reach Resume. */}\n          {(!isDemo || isPaused) && !inWalk && (\n            <button onClick={() => { setEventNoteInput(activeEvent.customer_note || ''); setShowEventMenu(true) }}\n",
+    "          {/* 🔴 `(!isDemo || isPaused)` — see the phone opener. A paused demo must reach Resume. */}\n          {(!isDemo || isPaused) && (\n            <button onClick={() => { setEventNoteInput(activeEvent.customer_note || ''); setShowEventMenu(true) }}\n"
+   ],
+   [
+    "          it's short enough not to need the scroller; kept for consistency with the other demo modals. */}\n      {isDemo && showKdsIntro && !inWalk && (\n        <div className=\"fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-4\"\n",
+    "          it's short enough not to need the scroller; kept for consistency with the other demo modals. */}\n      {isDemo && showKdsIntro && (\n        <div className=\"fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-4\"\n"
+   ]
+  ],
+  "app/(app)/dashboard/[token]/page.tsx": [
+   [
+    "  // truck, where the key isn't sent at all.\n  const[demoSession,setDemoSession]=useState<{extraction_source:string|null;expires_at:string|null;discovery_truck_id?:string|null;public_ref?:string|null;first_opened_at?:string|null}|null>(null)\n  // DEMO ONLY — BRANDED = an outreach demo built for a named prospect (demo_sessions.discovery_truck_id,\n",
+    "  // truck, where the key isn't sent at all.\n  const[demoSession,setDemoSession]=useState<{extraction_source:string|null;email:string|null;expires_at:string|null;discovery_truck_id?:string|null;public_ref?:string|null;first_opened_at?:string|null}|null>(null)\n  // DEMO ONLY — BRANDED = an outreach demo built for a named prospect (demo_sessions.discovery_truck_id,\n"
+   ]
+  ],
+  "app/(app)/try/[slug]/page.tsx": [
+   [
+    "// app/try/[slug]/page.tsx — demo-2 (30 October 2026, docs/demo-2-report.md): THE DEMO WALKTHROUGH.\n",
+    "'use client'\n// app/try/[slug]/page.tsx — demo-2 (30 October 2026, docs/demo-2-report.md): THE DEMO WALKTHROUGH.\n"
+   ],
+   [
+    "// Where a finished demo build lands, where the emailed link points and where an outreach link (/demo/<ref>) redirects.\n// 🔴 KEYED ON THE SLUG: the address never carries the dashboard token, and neither does any link or email.\n// ⛔ demo-kitchen-2 (7 December 2026, docs/demo-kitchen-2-report.md): the kitchen step is now the REAL kitchen screen, which\n// runs on the demo truck's dashboard token. On the phone's kitchen view (?view=kitchen) this server component resolves it\n// from the slug (lib/demo-kitchen-token — demo trucks only) and hands it down as a prop, as /kds/<kds_token> does; every\n// other view gets none (the laptop's kitchen is its own framed page, /try/<slug>/kitchen). Accepted by Dominic for demo\n// trucks only: the token then appears in the kitchen screen's API request URLs — never in this page's address.\n// The whole experience lives in components/demo/DemoWalkthrough.tsx.\n",
+    "// Where a finished demo build lands, where the emailed link points and where an outreach link (/demo/<ref>) redirects.\n// 🔴 KEYED ON THE SLUG, NEVER THE DASHBOARD TOKEN: the slug is already public in the customer order page's address; the\n// token is the demo's full credential and never appears in this URL, in this page's state or in any analytics event.\n// The whole experience lives in components/demo/DemoWalkthrough.tsx.\n"
+   ],
+   [
+    "// The whole experience lives in components/demo/DemoWalkthrough.tsx.\nimport { DemoWalkthrough } from '@/components/demo/DemoWalkthrough'\n",
+    "// The whole experience lives in components/demo/DemoWalkthrough.tsx.\nimport { use } from 'react'\nimport { DemoWalkthrough } from '@/components/demo/DemoWalkthrough'\n"
+   ],
+   [
+    "import { DemoWalkthrough } from '@/components/demo/DemoWalkthrough'\nimport { demoKitchenToken } from '@/lib/demo-kitchen-token'\n\n",
+    "import { DemoWalkthrough } from '@/components/demo/DemoWalkthrough'\n\n"
+   ],
+   [
+    "\nexport default async function TryDemoPage({ params, searchParams }: {\n  params: Promise<{ slug: string }>; searchParams: Promise<{ view?: string | string[] }>\n}) {\n  const { slug: raw } = await params\n  const { view } = await searchParams\n  const slug = decodeURIComponent(raw)\n  const kitchenToken = view === 'kitchen' ? await demoKitchenToken(slug) : null\n  return <DemoWalkthrough slug={slug} kitchenToken={kitchenToken} />\n}\n",
+    "\nexport default function TryDemoPage({ params }: { params: Promise<{ slug: string }> }) {\n  const { slug } = use(params)\n  return <DemoWalkthrough slug={decodeURIComponent(slug)} />\n}\n"
+   ]
+  ],
+  "app/api/admin/demos/route.ts": [
+   [
+    "  itemsFound: number; extraction: string | null\n  followupSentAt: string | null   // demo-kitchen-2: demo_sessions.followup_sent_at\n  files: { path: string; name: string; size: number | null }[]\n",
+    "  itemsFound: number; extraction: string | null\n  files: { path: string; name: string; size: number | null }[]\n"
+   ],
+   [
+    "      extraction: (s.extraction_source as string | null) ?? null,\n      followupSentAt: (s.followup_sent_at as string | null | undefined) ?? null,\n      files: files[i].map(f => ({ path: f.path, name: f.name, size: f.size })),\n",
+    "      extraction: (s.extraction_source as string | null) ?? null,\n      files: files[i].map(f => ({ path: f.path, name: f.name, size: f.size })),\n"
+   ]
+  ],
+  "app/api/cron/demo-cleanup/route.ts": [
+   [
+    "import { retryContactEmails, brevoSend, CONTACT_MAX_ATTEMPTS, CONTACT_RETRY_BATCH, type ContactRow } from '@/lib/contact-server'\nimport { sendDueFollowups, brevoFollowupSender, type FollowupRun } from '@/lib/demo-followup'   // demo-kitchen-2\n\n",
+    "import { retryContactEmails, brevoSend, CONTACT_MAX_ATTEMPTS, CONTACT_RETRY_BATCH, type ContactRow } from '@/lib/contact-server'\n\n"
+   ],
+   [
+    "\n  // ── 3. demo-kitchen-2 (7 December 2026): THE FOUNDER'S FOLLOW-UP EMAIL (lib/demo-followup.ts) ─────────────────────────\n  // Sent from THIS hourly run (no new cron), AFTER the sweeps so a demo deleted this hour is never written to. Its own\n  // try/catch: a follow-up problem never fails the cleanup (or its alert), and a cleanup problem does not stop it.\n  let followups: FollowupRun | null = null\n  try {\n    const apiKey = process.env.BREVO_API_KEY\n    followups = await sendDueFollowups(supabase, new Date(), apiKey ? brevoFollowupSender(apiKey) : null)\n    if (!apiKey) console.warn('[demo-cleanup] BREVO_API_KEY unset — no follow-up emails sent')\n  } catch (err) {\n    console.error('[demo-cleanup] follow-ups failed:', err instanceof Error ? err.message : err)\n  }\n\n  const durationMs = Date.now() - startedAt\n",
+    "\n  const durationMs = Date.now() - startedAt\n"
+   ],
+   [
+    "    // demo-2: with the files count — and, before 20261052 adds that column, without it rather than not at all.\n    // demo-kitchen-2: with the follow-ups sent too (20261153), falling back the same way.\n    const { error: logErr } = await supabase.from('demo_cleanup_log').insert({ ...row, files_deleted: filesDeleted, followups_sent: followups?.sent ?? 0 })\n    if (logErr) {\n      const { error: logErr2 } = await supabase.from('demo_cleanup_log').insert({ ...row, files_deleted: filesDeleted })\n      if (logErr2) await supabase.from('demo_cleanup_log').insert(row)\n    }\n  } catch (err) {\n",
+    "    // demo-2: with the files count — and, before 20261052 adds that column, without it rather than not at all.\n    const { error: logErr } = await supabase.from('demo_cleanup_log').insert({ ...row, files_deleted: filesDeleted })\n    if (logErr) await supabase.from('demo_cleanup_log').insert(row)\n  } catch (err) {\n"
+   ],
+   [
+    "\n  console.log(`[demo-cleanup] ok=${ok} expired=${expiredDeleted} orphans=${orphansDeleted} files=${filesDeleted} failures=${failures.length} gap=${gapMins ?? 'n/a'}m ${durationMs}ms followups=${followups ? `${followups.sent} sent/${followups.held} held/${followups.failed} failed` : 'n/a'}`)\n\n",
+    "\n  console.log(`[demo-cleanup] ok=${ok} expired=${expiredDeleted} orphans=${orphansDeleted} files=${filesDeleted} failures=${failures.length} gap=${gapMins ?? 'n/a'}m ${durationMs}ms`)\n\n"
+   ],
+   [
+    "  return NextResponse.json(\n    { ok, expiredDeleted, orphansDeleted, filesDeleted, failures, error: hardError, durationMs, gapMins, followups },\n    { status: ok ? 200 : 500 },\n",
+    "  return NextResponse.json(\n    { ok, expiredDeleted, orphansDeleted, filesDeleted, failures, error: hardError, durationMs, gapMins },\n    { status: ok ? 200 : 500 },\n"
+   ]
+  ],
+  "app/api/dashboard/action/route.ts": [
+   [
+    "import { isDemoIdentifier } from '@/lib/demo'\nimport { recordDemoEvent } from '@/lib/demo-events'   // demo-kitchen-2: the walkthrough's kitchen steps\nimport { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2\n// events-create-2: the order-ready seed for new events is in lib/events/create-event.ts (the draft insert here is gone)\n",
+    "import { isDemoIdentifier } from '@/lib/demo'\n// events-create-2: the order-ready seed for new events is in lib/events/create-event.ts (the draft insert here is gone)\n"
+   ],
+   [
+    "      }\n      // demo-kitchen-2: the demo funnel's \"pressed Ready\" — demo trucks only, admins not counted (no email: sendEmailUnlessDemo).\n      if (isDemoIdentifier(truck.id)) await recordDemoEvent(supabase, { demoId: truck.id, event: 'ready_pressed', byAdmin: await isAdminRequest(req) })\n      return NextResponse.json({ success: true, status: 'ready' })\n",
+    "      }\n      return NextResponse.json({ success: true, status: 'ready' })\n"
+   ],
+   [
+    "      await supabase.from('orders').update({ status: 'cooking' }).eq('order_key', orderKey).eq('truck_id', truck.id)\n      // demo-kitchen-2 (7 December 2026): the walkthrough's kitchen is this real screen now, so the demo funnel's step is\n      // counted here — demo trucks only (a signed-in admin's own presses are not counted; lib/demo-guard).\n      if (isDemoIdentifier(truck.id)) await recordDemoEvent(supabase, { demoId: truck.id, event: 'cooking_started', byAdmin: await isAdminRequest(req) })\n      return NextResponse.json({ success: true, status: 'cooking' })\n",
+    "      await supabase.from('orders').update({ status: 'cooking' }).eq('order_key', orderKey).eq('truck_id', truck.id)\n      return NextResponse.json({ success: true, status: 'cooking' })\n"
+   ]
+  ],
+  "app/api/dashboard/route.ts": [
+   [
+    "  // claim as \"do nothing\" rather than \"restart\", so a missing column can never wipe a board.\n  // 🔴 demo-kitchen-2 (7 December 2026): NO `email`. The block used to carry demo_sessions.email (the visitor's Save-my-menu\n  // address); nothing read it, and since the walkthrough mounts the real kitchen screen this payload reaches the visitor's\n  // browser — and anyone else holding the demo's slug. The visitor's addresses stay server-side (lib/demo-session.ts).\n  let demo: { extraction_source: string | null; expires_at: string | null; discovery_truck_id: string | null; public_ref: string | null; first_opened_at: string | null } | null = null\n  if (isDemoIdentifier(truck.id)) {\n",
+    "  // claim as \"do nothing\" rather than \"restart\", so a missing column can never wipe a board.\n  let demo: { extraction_source: string | null; email: string | null; expires_at: string | null; discovery_truck_id: string | null; public_ref: string | null; first_opened_at: string | null } | null = null\n  if (isDemoIdentifier(truck.id)) {\n"
+   ],
+   [
+    "  if (isDemoIdentifier(truck.id)) {\n    demo = { extraction_source: null, expires_at: null, discovery_truck_id: null, public_ref: null, first_opened_at: null }\n    try {\n",
+    "  if (isDemoIdentifier(truck.id)) {\n    demo = { extraction_source: null, email: null, expires_at: null, discovery_truck_id: null, public_ref: null, first_opened_at: null }\n    try {\n"
+   ],
+   [
+    "          extraction_source: (session.extraction_source as string | null) ?? null,\n          expires_at:        (session.expires_at as string | null) ?? null,\n",
+    "          extraction_source: (session.extraction_source as string | null) ?? null,\n          email:             (session.email as string | null) ?? null,\n          expires_at:        (session.expires_at as string | null) ?? null,\n"
+   ]
+  ],
+  "app/api/demo/return/route.ts": [
+   [
+    "//\n// ⛔ demo-kitchen-2 (7 December 2026): it now redirects to /try/<slug>, not the dashboard (see GET below).\n// It CANNOT just point at /dashboard/<token>: by the time they click, the original event is in the past —\n",
+    "//\n// It CANNOT just point at /dashboard/<token>: by the time they click, the original event is in the past —\n"
+   ],
+   [
+    "  const { data: truck } = await supabase\n    .from('trucks').select('id, slug').eq('dashboard_token', token).single()\n\n",
+    "  const { data: truck } = await supabase\n    .from('trucks').select('id, dashboard_token').eq('dashboard_token', token).single()\n\n"
+   ],
+   [
+    "\n  // 🔴 demo-kitchen-2 (7 December 2026): THE DESTINATION IS THE WALKTHROUGH, /try/<slug> — NEVER /dashboard/<token>.\n  // A dashboard token must not appear in a page address (Dominic, 7 Dec). Saved-demo emails sent before demo-kitchen-2\n  // carry this route's ?t=<token> link, so it keeps working — the SAME truck, the same slug, no new demo — and lands on\n  // the walkthrough like every other link a visitor holds. New emails link to /try/<slug> directly (save-email).\n  const tryUrl = new URL(`/try/${encodeURIComponent(truck.slug as string)}`, req.url)\n  try {\n",
+    "\n  try {\n"
+   ],
+   [
+    "  try {\n    await provisionDemo(supabase, { existingTruckId: truck.id as string })\n  } catch (err) {\n",
+    "  try {\n    const result = await provisionDemo(supabase, { existingTruckId: truck.id as string })\n    return NextResponse.redirect(new URL(`/dashboard/${result.dashboardToken}`, req.url))\n  } catch (err) {\n"
+   ],
+   [
+    "  } catch (err) {\n    // The truck and its menu still exist — send them to the demo anyway: opening /try/<slug> starts a fresh service\n    // itself when the old one has ended (the walkthrough's T1), so a failed re-provision costs nothing visible.\n    console.error('[demo/return] re-provision failed:', err)\n",
+    "  } catch (err) {\n    console.error('[demo/return] re-provision failed:', err)\n"
+   ],
+   [
+    "    console.error('[demo/return] re-provision failed:', err)\n  }\n",
+    "    console.error('[demo/return] re-provision failed:', err)\n    // The truck and its menu still exist — send them to the dashboard anyway. A stale board is a poorer\n    // experience than a fresh one, but it is far better than bouncing someone away from the demo they\n    // deliberately came back to.\n    return NextResponse.redirect(new URL(`/dashboard/${token}`, req.url))\n  }\n"
+   ],
+   [
+    "  }\n  return NextResponse.redirect(tryUrl)\n}\n",
+    "  }\n}\n"
+   ]
+  ],
+  "app/api/demo/route.ts": [
+   [
+    "import { recordDemoEvent } from '@/lib/demo-events'\nimport { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2: an admin's own steps are not counted\nimport { sendDemoLinkEmail } from '@/lib/demo-link-email'\n",
+    "import { recordDemoEvent } from '@/lib/demo-events'\nimport { sendDemoLinkEmail } from '@/lib/demo-link-email'\n"
+   ],
+   [
+    "  // The count of a started build has no demo yet — its truck is created inside provisionDemo — so it is filed unnamed.\n  // demo-kitchen-2 (7 December 2026): a signed-in admin's own landing builds are not counted (asked once, here).\n  const byAdmin = await isAdminRequest(req)\n  await recordDemoEvent(supabase, { demoId: null, event: 'build_started', source: 'landing', byAdmin })\n  try {\n",
+    "  // The count of a started build has no demo yet — its truck is created inside provisionDemo — so it is filed unnamed.\n  await recordDemoEvent(supabase, { demoId: null, event: 'build_started', source: 'landing' })\n  try {\n"
+   ],
+   [
+    "    if (file || text) await saveDemoMenuFiles(supabase, result.truckId, { file, text })\n    if (template) await recordDemoEvent(supabase, { demoId: result.truckId, event: 'sample_used', source: 'landing', byAdmin })\n    await recordDemoEvent(supabase, { demoId: result.truckId, event: result.menu.kind === 'failed' ? 'build_failed' : 'build_ok', source: 'landing', byAdmin })\n\n",
+    "    if (file || text) await saveDemoMenuFiles(supabase, result.truckId, { file, text })\n    if (template) await recordDemoEvent(supabase, { demoId: result.truckId, event: 'sample_used', source: 'landing' })\n    await recordDemoEvent(supabase, { demoId: result.truckId, event: result.menu.kind === 'failed' ? 'build_failed' : 'build_ok', source: 'landing' })\n\n"
+   ],
+   [
+    "  } catch (err) {\n    await recordDemoEvent(supabase, { demoId: err instanceof ProvisionDemoError && err.truckId ? err.truckId : null, event: 'build_failed', source: 'landing', byAdmin })\n    if (err instanceof ProvisionDemoError) {\n",
+    "  } catch (err) {\n    await recordDemoEvent(supabase, { demoId: err instanceof ProvisionDemoError && err.truckId ? err.truckId : null, event: 'build_failed', source: 'landing' })\n    if (err instanceof ProvisionDemoError) {\n"
+   ]
+  ],
+  "app/api/demo/save-email/route.ts": [
+   [
+    "\n  // demo-kitchen-2: `slug`, not `dashboard_token` — the email's link is the walkthrough's public address (below).\n  const lookup = supabase.from('trucks').select('id, slug, country, timezone')\n  const { data: truck } = token\n",
+    "\n  const lookup = supabase.from('trucks').select('id, dashboard_token, country, timezone')\n  const { data: truck } = token\n"
+   ],
+   [
+    "  const base = process.env.NEXT_PUBLIC_HATCHGRAB_URL ?? ''\n  // 🔴 demo-kitchen-2 (7 December 2026): THE LINK IS THE WALKTHROUGH, NEVER THE DASHBOARD TOKEN. It used to be\n  // /api/demo/return?t=<dashboard_token> — and because this route also answers to the public SLUG, anyone holding a demo's\n  // order-page address could type their own email here and be sent the demo's credential. Now the email carries\n  // /try/<slug>, the address the demo link email (lib/demo-link-email.ts) already uses: opening it starts a fresh, empty\n  // service when the old one has ended (the walkthrough's T1), so it never lands on a dead board.\n  // Links already sent (/api/demo/return?t=…) keep working: that route now redirects to /try/<slug> too.\n  const returnUrl = `${base}/try/${encodeURIComponent(truck.slug as string)}`\n  const t = translatorFor(locale, 'demoSaveEmail')\n",
+    "  const base = process.env.NEXT_PUBLIC_HATCHGRAB_URL ?? ''\n  // The return link goes through /api/demo/return, NOT straight to the dashboard: the event will be stale\n  // by the time they click it, so it has to re-provision first.\n  // Always the truck's OWN dashboard_token — the caller may have identified it by slug, and the return\n  // link has to carry the credential the /api/demo/return handler expects.\n  const returnUrl = `${base}/api/demo/return?t=${encodeURIComponent(truck.dashboard_token as string)}`\n  const t = translatorFor(locale, 'demoSaveEmail')\n"
+   ]
+  ],
+  "app/api/demo/walkthrough/route.ts": [
+   [
+    "import { recordDemoEvent, isDemoEvent } from '@/lib/demo-events'\nimport { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2: one admin check per request (T2 and the counts)\nimport { truckTimeZone, truckTimeSettings } from '@/lib/truck-time'\n",
+    "import { recordDemoEvent, isDemoEvent } from '@/lib/demo-events'\nimport { verifyAdmin } from '@/lib/auth/admin'\nimport { truckTimeZone, truckTimeSettings } from '@/lib/truck-time'\n"
+   ],
+   [
+    "  const action = String(body.action ?? '')\n  // demo-kitchen-2 (7 December 2026): a signed-in admin's opens and button presses are not counted (lib/demo-guard), and —\n  // as before — an admin's preview never consumes an outreach demo's first open (T2). Never throws; any failure reads as\n  // \"not an admin\", which counts the step: the funnel errs towards counting a visitor, never towards losing one.\n  const byAdmin = await isAdminRequest(req)\n\n",
+    "  const action = String(body.action ?? '')\n\n"
+   ],
+   [
+    "      if (outreach && !(session as { first_opened_at?: string | null }).first_opened_at) {\n        if (!byAdmin) firstOpen = (await claimDemoFirstOpen(supabase, truck.id)).claimed\n      }\n",
+    "      if (outreach && !(session as { first_opened_at?: string | null }).first_opened_at) {\n        let admin = false\n        try { admin = await verifyAdmin(req) } catch { admin = false }\n        if (!admin) firstOpen = (await claimDemoFirstOpen(supabase, truck.id)).claimed\n      }\n"
+   ],
+   [
+    "    }\n    await recordDemoEvent(supabase, { demoId: truck.id, event: 'menu_viewed', source: outreach ? 'outreach' : 'landing', byAdmin })\n    let trialMonths: number | null = null\n",
+    "    }\n    await recordDemoEvent(supabase, { demoId: truck.id, event: 'menu_viewed', source: outreach ? 'outreach' : 'landing' })\n    let trialMonths: number | null = null\n"
+   ],
+   [
+    "      if (error) return refuse(500, 'update_failed')\n      await recordDemoEvent(supabase, { demoId: truck.id, event: 'cooking_started', byAdmin })\n      return NextResponse.json({ ok: true, status: 'cooking' })\n",
+    "      if (error) return refuse(500, 'update_failed')\n      await recordDemoEvent(supabase, { demoId: truck.id, event: 'cooking_started' })\n      return NextResponse.json({ ok: true, status: 'cooking' })\n"
+   ],
+   [
+    "    if (order.event_date) await rebuildProductionSlotUsage(supabase, truck.id, String(order.event_date)).catch(() => undefined)\n    await recordDemoEvent(supabase, { demoId: truck.id, event: 'ready_pressed', byAdmin })\n    return NextResponse.json({ ok: true, status: 'ready' })\n",
+    "    if (order.event_date) await rebuildProductionSlotUsage(supabase, truck.id, String(order.event_date)).catch(() => undefined)\n    await recordDemoEvent(supabase, { demoId: truck.id, event: 'ready_pressed' })\n    return NextResponse.json({ ok: true, status: 'ready' })\n"
+   ],
+   [
+    "    if (body.event !== 'signup_started' || !isDemoEvent(body.event)) return refuse(400, 'unknown_event')\n    await recordDemoEvent(supabase, { demoId: truck.id, event: 'signup_started', byAdmin })\n    return NextResponse.json({ ok: true })\n",
+    "    if (body.event !== 'signup_started' || !isDemoEvent(body.event)) return refuse(400, 'unknown_event')\n    await recordDemoEvent(supabase, { demoId: truck.id, event: 'signup_started' })\n    return NextResponse.json({ ok: true })\n"
+   ]
+  ],
+  "app/api/manage/commit-menu/route.ts": [
+   [
+    "import { localeForTruck } from '@/lib/i18n/server-locale'\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n",
+    "import { localeForTruck } from '@/lib/i18n/server-locale'\n\n"
+   ],
+   [
+    "  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n\n",
+    "  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n\n"
+   ]
+  ],
+  "app/api/manage/paperwork/route.ts": [
+   [
+    "import '@/lib/i18n/catalog/paperwork'\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n",
+    "import '@/lib/i18n/catalog/paperwork'\n\n"
+   ],
+   [
+    "  const truck = truckRow as Truck\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  let localeRead: Promise<AppLocale> | null = null\n",
+    "  const truck = truckRow as Truck\n  let localeRead: Promise<AppLocale> | null = null\n"
+   ]
+  ],
+  "app/api/manage/process-allergens/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n"
+   ],
+   [
+    "  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ]
+  ],
+  "app/api/manage/process-menu/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n"
+   ],
+   [
+    "  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ]
+  ],
+  "app/api/manage/process-schedule/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n"
+   ],
+   [
+    "  }\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  }\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ]
+  ],
+  "app/api/manage/route.ts": [
+   [
+    "import { isDemoIdentifier, DEMO_PREFIX } from '@/lib/demo'\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2: the demo allowlist (POST) and no Manage data (GET)\n/** demo-kitchen-2 (7 December 2026): the only Manage actions a demo VISITOR may send — what the demo dashboard uses. */\nconst DEMO_VISITOR_ACTIONS: ReadonlySet<string> = new Set(['menu_review_state', 'get_vans', 'update_van_settings', 'upsert_van_category', 'private_link'])\nimport { normaliseUrl } from '@/lib/url-normalise'\n",
+    "import { isDemoIdentifier, DEMO_PREFIX } from '@/lib/demo'\nimport { normaliseUrl } from '@/lib/url-normalise'\n"
+   ],
+   [
+    "  if (!access.ok) return NextResponse.json(manageErrorBody(await localeForTruck(truck), access.code), { status: access.status })\n  // 🔴 demo-kitchen-2 (7 December 2026): A DEMO VISITOR GETS NO MANAGE DATA. A demo's token reaches the visitor's browser\n  // now that the walkthrough mounts the real kitchen screen, and nothing a visitor sees reads this (the demo dashboard and\n  // kitchen screen use /api/dashboard). A signed-in admin keeps it (lib/demo-guard). Operator trucks never reach this.\n  if (access.via === 'demo' && await isDemoVisitor(req, truck.id)) {\n    return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  }\n  const userRole = access.role\n",
+    "  if (!access.ok) return NextResponse.json(manageErrorBody(await localeForTruck(truck), access.code), { status: access.status })\n  const userRole = access.role\n"
+   ],
+   [
+    "    return refuse('demo_not_available', 403)   // Language Phase 1d Part 2: a code, in the truck's language\n  }\n  // ── 🔴 demo-kitchen-2 (7 December 2026): THE DEMO ALLOWLIST ─────────────────────────────────────────────────────────────\n  // A demo's dashboard token now reaches the visitor's browser (the walkthrough mounts the real kitchen screen), so on a\n  // `demo-` truck reached by anyone but a signed-in admin, ONLY the actions the demo dashboard itself sends are allowed —\n  // everything else (team invites, settings, menu and schedule edits, WhatsApp, private events…) is refused. Checked\n  // against app/(app)/dashboard/[token]/page.tsx on 7 Dec: menu_review_state (the setup review check), get_vans,\n  // update_van_settings and upsert_van_category (the van's service settings), private_link (the private-event panel).\n  // The walkthrough and the demo kitchen screen send none. An admin keeps every action (outreach menus, previews); the\n  // domain block above still applies to everyone. Operator trucks never reach this (`via` is 'demo' only for `demo-` ids).\n  if (access.via === 'demo' && !DEMO_VISITOR_ACTIONS.has(action) && await isDemoVisitor(req, truck.id)) {\n    return refuse('demo_not_available', 403)\n  }\n",
+    "    return refuse('demo_not_available', 403)   // Language Phase 1d Part 2: a code, in the truck's language\n  }\n"
+   ]
+  ],
+  "app/api/manage/whatsapp-preview/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n"
+   ],
+   [
+    "  }\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  }\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ]
+  ],
+  "app/api/manage/whatsapp-signup/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n"
+   ],
+   [
+    "  if (!truck) return fail(DEFAULT_LOCALE, 'unauthorised', 'invalid_token', 401)\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  if (!truck) return fail(DEFAULT_LOCALE, 'unauthorised', 'invalid_token', 401)\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ]
+  ],
+  "app/api/native/bind-device/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\nimport { manageErrorBody } from '@/lib/i18n/manage-errors'   // demo-kitchen-2: demo_not_available\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n"
+   ],
+   [
+    "  if (!truck) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  if (!truck) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ],
+   [
+    "  if (!truck) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised', {}, { reason: 'unauthorised' satisfies BindDeviceReason }), { status: 401 })\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  if (!truck) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised', {}, { reason: 'unauthorised' satisfies BindDeviceReason }), { status: 401 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ]
+  ],
+  "app/api/orders/submit/route.ts": [
+   [
+    "import { recordDemoEvent } from '@/lib/demo-events'\nimport { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2: an admin's own steps are not counted\nimport { customerErrorBody, type CustomerErrorCode, type CustomerErrorParams } from '@/lib/i18n/customer-errors'\n",
+    "import { recordDemoEvent } from '@/lib/demo-events'\nimport { customerErrorBody, type CustomerErrorCode, type CustomerErrorParams } from '@/lib/i18n/customer-errors'\n"
+   ],
+   [
+    "    // demo-2: the demo funnel's \"order placed\" — server-side, by the demo's truck id (no email, no token).\n    // demo-kitchen-2: not counted for a signed-in admin (asked only on a demo, so an operator's order costs nothing extra).\n    if (isDemoTruck) await recordDemoEvent(supabase, { demoId: truck.id as string, event: 'order_placed', byAdmin: await isAdminRequest(req) })\n\n",
+    "    // demo-2: the demo funnel's \"order placed\" — server-side, by the demo's truck id (no email, no token).\n    if (isDemoTruck) await recordDemoEvent(supabase, { demoId: truck.id as string, event: 'order_placed' })\n\n"
+   ]
+  ],
+  "app/api/signup/route.ts": [
+   [
+    "import { recordDemoEvent } from '@/lib/demo-events'\nimport { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2: an admin's own steps are not counted\n// Language Phase 1c: a refusal of ours is `{ ok: false, error, …, code, params }` (lib/i18n/onboarding-errors.ts).\n",
+    "import { recordDemoEvent } from '@/lib/demo-events'\n// Language Phase 1c: a refusal of ours is `{ ok: false, error, …, code, params }` (lib/i18n/onboarding-errors.ts).\n"
+   ],
+   [
+    "  // a token: it is in the order page's address), so it can never move someone else's claimed menu to a new account.\n  // ⛔ demo-kitchen-2: a token claim now takes only an unclaimed demo too (below).\n  if (demoToken && isDemoIdentifier(demoToken)) {\n",
+    "  // a token: it is in the order page's address), so it can never move someone else's claimed menu to a new account.\n  if (demoToken && isDemoIdentifier(demoToken)) {\n"
+   ],
+   [
+    "      demoLocale = await localeForTruck(demoTruck)\n      // 🔴 demo-kitchen-2 (7 December 2026): A TOKEN CLAIM FOLLOWS THE SLUG RULE — unclaimed demos only, never over an\n      // existing claim. A token used to overwrite one; since the walkthrough mounts the real kitchen screen, a demo's\n      // token reaches the visitor's browser, so it is no stronger than the slug and must not be able to move someone\n      // else's claimed demo (and with it the menu carry-over, lib/demo-menu-carry.ts) to a new account.\n      await supabase.from('demo_sessions')\n        .update({ claimed_by_operator_id: operator.id }).eq('truck_id', demoTruck.id).is('claimed_by_operator_id', null)\n      // demo-kitchen-2: a signed-in admin's own test sign-up is not counted (lib/demo-guard).\n      await recordDemoEvent(supabase, { demoId: String(demoTruck.id), event: 'signup_done', byAdmin: await isAdminRequest(req) })\n    }\n",
+    "      demoLocale = await localeForTruck(demoTruck)\n      const claim = supabase.from('demo_sessions')\n        .update({ claimed_by_operator_id: operator.id }).eq('truck_id', demoTruck.id)\n      await (byToken.data ? claim : claim.is('claimed_by_operator_id', null))\n      await recordDemoEvent(supabase, { demoId: String(demoTruck.id), event: 'signup_done' })\n    }\n"
+   ]
+  ],
+  "app/api/weekly-post/route.ts": [
+   [
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\nimport { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2\n\n",
+    "import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)\n\n"
+   ],
+   [
+    "  if (!truck) return refuse(DEFAULT_LOCALE, 'invalid_token', 401)\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n",
+    "  if (!truck) return refuse(DEFAULT_LOCALE, 'invalid_token', 401)\n  // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned\n"
+   ],
+   [
+    "  if (!truck) return refuse(DEFAULT_LOCALE, 'invalid_token', 401)\n  // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the\n  // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);\n  // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).\n  if (await isDemoVisitor(req, String(truck.id))) return NextResponse.json(manageErrorBody(await localeForTruck(truck), 'demo_not_available'), { status: 403 })\n  const locale = await localeForTruck(truck)\n",
+    "  if (!truck) return refuse(DEFAULT_LOCALE, 'invalid_token', 401)\n  const locale = await localeForTruck(truck)\n"
+   ]
+  ],
+  "components/admin/DemosTab.tsx": [
+   [
+    "// Same layout rules as the other admin tabs: one width on a laptop and a monitor, tight, and a card list on a phone.\n// demo-kitchen-2 (7 December 2026): CREATED and COUNTRY come first, so both are visible without scrolling — the date AND time\n// on UK time (Europe/London, whatever the viewer's own clock), the country by NAME with its code beside it; and the\n// founder's follow-up email (sent time) with its funnel tile.\nimport { useCallback, useEffect, useState } from 'react'\n",
+    "// Same layout rules as the other admin tabs: one width on a laptop and a monitor, tight, and a card list on a phone.\nimport { useCallback, useEffect, useState } from 'react'\n"
+   ],
+   [
+    "  ordered: boolean; finishedWalkthrough: boolean; startedSignup: boolean; signedUp: boolean\n  followupSentAt?: string | null   // demo-kitchen-2: the founder's follow-up email (null until sent; landing demos with an email only)\n}\n",
+    "  ordered: boolean; finishedWalkthrough: boolean; startedSignup: boolean; signedUp: boolean\n}\n"
+   ],
+   [
+    "  ['menu_viewed', 'Menu viewed'], ['order_placed', 'Ordered'], ['cooking_started', 'Started cooking'], ['ready_pressed', 'Pressed Ready'],\n  ['signup_started', 'Started signup'], ['signup_done', 'Signed up'], ['followup_sent', 'Follow-up sent'],\n]\n",
+    "  ['menu_viewed', 'Menu viewed'], ['order_placed', 'Ordered'], ['cooking_started', 'Started cooking'], ['ready_pressed', 'Pressed Ready'],\n  ['signup_started', 'Started signup'], ['signup_done', 'Signed up'],\n]\n"
+   ],
+   [
+    "const ymd = (d: Date) => d.toISOString().slice(0, 10)\n// demo-kitchen-2: UK time, always — \"6 Dec 2026, 19:15\" — so a row reads the same on any admin's machine.\nconst when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—')\n// demo-kitchen-2: the follow-up's and the expiry's time without the year (both within 30 days of Created, which shows it): \"7 Dec, 09:00\", UK time.\nconst whenShort = (iso: string) => new Date(iso).toLocaleString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })\n// demo-kitchen-2: the country's English name from its ISO code (\"BE\" → \"Belgium\"); the code itself if the browser has no name.\nconst regionNames = (() => { try { return new Intl.DisplayNames(['en-GB'], { type: 'region' }) } catch { return null } })()\nconst countryName = (code: string | null) => { if (!code) return null; try { return regionNames?.of(code.toUpperCase()) ?? code } catch { return code } }\nconst yes = (v: boolean) => (v ? <span className=\"text-green-700 font-bold\">Yes</span> : <span className=\"text-slate-400\">No</span>)\n",
+    "const ymd = (d: Date) => d.toISOString().slice(0, 10)\nconst when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—')\nconst yes = (v: boolean) => (v ? <span className=\"text-green-700 font-bold\">Yes</span> : <span className=\"text-slate-400\">No</span>)\n"
+   ],
+   [
+    "      <div className=\"mb-5\" data-demos-funnel>\n        <div className=\"grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-11 gap-2\">\n          {FUNNEL.map(([key, label]) => (\n",
+    "      <div className=\"mb-5\" data-demos-funnel>\n        <div className=\"grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2\">\n          {FUNNEL.map(([key, label]) => (\n"
+   ],
+   [
+    "              <tr>\n                <th className=\"px-2 py-2\">Created (UK)</th><th className=\"px-2 py-2\">Country</th><th className=\"px-2 py-2\">Source</th><th className=\"px-2 py-2 min-w-[10rem]\">Email</th><th className=\"px-2 py-2\">Tips</th>\n                <th className=\"px-2 py-2\">Truck</th><th className=\"px-2 py-2 text-right\">Items</th><th className=\"px-2 py-2\">Menu file</th>\n                <th className=\"px-2 py-2\">Ordered</th><th className=\"px-2 py-2\">Walkthrough</th><th className=\"px-2 py-2\">Signup started</th><th className=\"px-2 py-2\">Signed up</th><th className=\"px-2 py-2\">Follow-up</th><th className=\"px-2 py-2\">Expires</th>\n              </tr>\n",
+    "              <tr>\n                <th className=\"px-3 py-2\">Created</th><th className=\"px-3 py-2\">Source</th><th className=\"px-3 py-2\">Email</th><th className=\"px-3 py-2\">Tips</th>\n                <th className=\"px-3 py-2\">Country</th><th className=\"px-3 py-2\">Truck</th><th className=\"px-3 py-2 text-right\">Items</th><th className=\"px-3 py-2\">Menu file</th>\n                <th className=\"px-3 py-2\">Ordered</th><th className=\"px-3 py-2\">Walkthrough</th><th className=\"px-3 py-2\">Signup started</th><th className=\"px-3 py-2\">Signed up</th><th className=\"px-3 py-2\">Expires</th>\n              </tr>\n"
+   ],
+   [
+    "                <tr key={d.truckId} className=\"align-top\" data-demo-row={d.source}>\n                  <td className=\"px-2 py-2 whitespace-nowrap\" data-demo-created>{when(d.createdAt)}</td>\n                  <td className=\"px-2 py-2 whitespace-nowrap\" data-demo-country>{countryName(d.country) ?? '—'}{d.country && <span className=\"ml-1 font-mono text-[11px] text-slate-400\">{d.country}</span>}</td>\n                  <td className=\"px-2 py-2\">{d.source === 'outreach' ? 'Outreach' : 'Landing'}{d.extraction === 'template' && <span className=\"block text-[11px] text-slate-500\">sample</span>}</td>\n                  <td className=\"px-2 py-2 break-all\">{d.email ?? <span className=\"text-slate-400\">—</span>}</td>\n                  <td className=\"px-2 py-2\">{d.marketingOptIn === null ? '—' : yes(d.marketingOptIn)}</td>\n                  <td className=\"px-2 py-2\">{d.truckName ?? <span className=\"text-slate-400\">—</span>}</td>\n                  <td className=\"px-2 py-2 text-right tabular-nums\">{d.itemsFound}</td>\n                  <td className=\"px-2 py-2\">{files(d)}</td>\n                  <td className=\"px-2 py-2\">{yes(d.ordered)}</td>\n                  <td className=\"px-2 py-2\">{yes(d.finishedWalkthrough)}</td>\n                  <td className=\"px-2 py-2\">{yes(d.startedSignup)}</td>\n                  <td className=\"px-2 py-2\">{yes(d.signedUp)}</td>\n                  <td className=\"px-2 py-2 whitespace-nowrap\">{d.followupSentAt ? whenShort(d.followupSentAt) : <span className=\"text-slate-400\">—</span>}</td>\n                  <td className=\"px-2 py-2 whitespace-nowrap\">{d.expiresAt ? whenShort(d.expiresAt) : '—'}</td>\n                </tr>\n",
+    "                <tr key={d.truckId} className=\"align-top\" data-demo-row={d.source}>\n                  <td className=\"px-3 py-2 whitespace-nowrap\">{when(d.createdAt)}</td>\n                  <td className=\"px-3 py-2\">{d.source === 'outreach' ? 'Outreach' : 'Landing'}{d.extraction === 'template' && <span className=\"block text-[11px] text-slate-500\">sample</span>}</td>\n                  <td className=\"px-3 py-2 break-all\">{d.email ?? <span className=\"text-slate-400\">—</span>}</td>\n                  <td className=\"px-3 py-2\">{d.marketingOptIn === null ? '—' : yes(d.marketingOptIn)}</td>\n                  <td className=\"px-3 py-2 font-mono text-xs\">{d.country ?? '—'}</td>\n                  <td className=\"px-3 py-2\">{d.truckName ?? <span className=\"text-slate-400\">—</span>}</td>\n                  <td className=\"px-3 py-2 text-right tabular-nums\">{d.itemsFound}</td>\n                  <td className=\"px-3 py-2\">{files(d)}</td>\n                  <td className=\"px-3 py-2\">{yes(d.ordered)}</td>\n                  <td className=\"px-3 py-2\">{yes(d.finishedWalkthrough)}</td>\n                  <td className=\"px-3 py-2\">{yes(d.startedSignup)}</td>\n                  <td className=\"px-3 py-2\">{yes(d.signedUp)}</td>\n                  <td className=\"px-3 py-2 whitespace-nowrap\">{when(d.expiresAt)}</td>\n                </tr>\n"
+   ],
+   [
+    "              <div className=\"flex justify-between gap-2\">\n                <span className=\"text-xs font-bold text-slate-700 whitespace-nowrap\" data-demo-created>{when(d.createdAt)} <span className=\"font-normal text-slate-500\">UK</span></span>\n                <span className=\"text-xs font-bold text-slate-700 text-right\" data-demo-country>{countryName(d.country) ?? '—'}</span>\n              </div>\n",
+    "              <div className=\"flex justify-between gap-2\">\n                <span className=\"font-bold text-slate-900\">{d.truckName ?? (d.source === 'outreach' ? 'Outreach demo' : 'Landing demo')}</span>\n                <span className=\"text-xs text-slate-500 whitespace-nowrap\">{when(d.createdAt)}</span>\n              </div>\n"
+   ],
+   [
+    "              </div>\n              <p className=\"font-bold text-slate-900 mt-0.5\">{d.truckName ?? (d.source === 'outreach' ? 'Outreach demo' : 'Landing demo')}</p>\n              <p className=\"text-xs text-slate-600 break-all mt-0.5\">{d.email ?? 'no email'} · tips {d.marketingOptIn ? 'yes' : 'no'} · {d.itemsFound} items</p>\n              <div className=\"mt-1.5 text-xs\">{files(d)}</div>\n",
+    "              </div>\n              <p className=\"text-xs text-slate-600 break-all mt-0.5\">{d.email ?? 'no email'} · tips {d.marketingOptIn ? 'yes' : 'no'} · {d.country ?? '—'} · {d.itemsFound} items</p>\n              <div className=\"mt-1.5 text-xs\">{files(d)}</div>\n"
+   ],
+   [
+    "              <div className=\"mt-1.5 text-xs\">{files(d)}</div>\n              <p className=\"text-xs mt-1.5\">Ordered {yes(d.ordered)} · Walkthrough {yes(d.finishedWalkthrough)} · Signup {yes(d.startedSignup)} · Signed up {yes(d.signedUp)} · Follow-up {yes(!!d.followupSentAt)}</p>\n              <p className=\"text-[11px] text-slate-500 mt-1\">Expires {when(d.expiresAt)}</p>\n",
+    "              <div className=\"mt-1.5 text-xs\">{files(d)}</div>\n              <p className=\"text-xs mt-1.5\">Ordered {yes(d.ordered)} · Walkthrough {yes(d.finishedWalkthrough)} · Signup {yes(d.startedSignup)} · Signed up {yes(d.signedUp)}</p>\n              <p className=\"text-[11px] text-slate-500 mt-1\">Expires {when(d.expiresAt)}</p>\n"
+   ]
+  ],
+  "components/demo/DemoWalkthrough.tsx": [
+   [
+    "// components/demo/DemoWalkthrough.tsx — demo-2 (30 October 2026, docs/demo-2-report.md): the guided demo.\n//\n// ⛔ demo-kitchen-2 (7 December 2026, docs/demo-kitchen-2-report.md): STEP 2 IS NOW THE REAL KITCHEN SCREEN (Dominic, 7 Dec)\n// — the KDS for the demo truck, showing only this tab's orders (components/demo/DemoKitchen.tsx), in place of the cut-down\n// card demo-2 drew. Phone: the screen itself at phone width (?view=kitchen). Laptop: the order page in the phone frame on the\n// left, the kitchen screen framed on the right (/try/<slug>/kitchen). The guide bubble and step 3 are unchanged.\n//\n",
+    "// components/demo/DemoWalkthrough.tsx — demo-2 (30 October 2026, docs/demo-2-report.md): the guided demo.\n//\n"
+   ],
+   [
+    "//\n// 🔴 KEYED ON THE SLUG. This page talks to /api/demo/walkthrough by slug (the visitor's name for step 3, and the open/restart);\n// the kitchen screen runs on the demo's dashboard token, resolved on the server and handed down as a prop — never in an\n// address, a link or an email. Its buttons are the real screen's (/api/dashboard/action), counted server-side there.\nimport { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'\n",
+    "//\n// 🔴 A DEMO-ONLY SCOPED VIEW. No dashboard token anywhere: it talks to /api/demo/walkthrough by SLUG, and the kitchen\n// shows only the orders THIS browser placed (lib/demo-board-build), which the API re-checks belong to the demo truck.\n// The two buttons move only those orders, forward, and send nothing. Every step is counted server-side.\nimport { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'\n"
+   ],
+   [
+    "import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'\nimport { DemoKitchen, type WalkStatus } from '@/components/demo/DemoKitchen'\nimport { DemoModeBanner } from '@/components/DemoModeBanner'\n",
+    "import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'\nimport { DemoModeBanner } from '@/components/DemoModeBanner'\n"
+   ],
+   [
+    "import { useT, useTruckLocale } from '@/lib/i18n/use-t'\nimport type { TimeSettings } from '@/lib/time-utils'\nimport { demoWalkOrders, addDemoWalkOrder, clearDemoWalkOrders, demoEmailFor } from '@/lib/demo-board-build'\n",
+    "import { useT, useTruckLocale } from '@/lib/i18n/use-t'\nimport { formatTime, type TimeSettings } from '@/lib/time-utils'\nimport { demoWalkOrders, addDemoWalkOrder, clearDemoWalkOrders, demoEmailFor } from '@/lib/demo-board-build'\n"
+   ],
+   [
+    "\nexport function DemoWalkthrough({ slug, kitchenToken = null }: { slug: string; kitchenToken?: string | null }) {\n  const t = useT('demoWalk')\n",
+    "\nexport function DemoWalkthrough({ slug }: { slug: string }) {\n  const t = useT('demoWalk')\n"
+   ],
+   [
+    "  const [orders, setOrders] = useState<WalkOrder[]>([])\n  // demo-kitchen-2: the statuses the REAL kitchen screen reports (inline on the phone, posted by the framed one on a laptop) —\n  // they move the step on the moment a button is pressed; the 3-second read below is the fallback and carries the name.\n  const [live, setLive] = useState<WalkStatus[]>([])\n  const [frameKey, setFrameKey] = useState(0)\n",
+    "  const [orders, setOrders] = useState<WalkOrder[]>([])\n  const [busy, setBusy] = useState<string | null>(null)\n  const [actionError, setActionError] = useState(false)\n  const [frameKey, setFrameKey] = useState(0)\n"
+   ],
+   [
+    "  const opened = useRef(false)\n  const kitchenFrame = useRef<HTMLIFrameElement>(null)\n  useTruckLocale(info?.time?.locale ?? null)\n",
+    "  const opened = useRef(false)\n  useTruckLocale(info?.time?.locale ?? null)\n"
+   ],
+   [
+    "      if (e.origin !== window.location.origin) return\n      const d = e.data as { type?: string; orderKey?: string; orders?: WalkStatus[] } | null\n      if (d?.type === 'hg-demo-order' && typeof d.orderKey === 'string') {\n        addDemoWalkOrder(slug, d.orderKey); void refresh()\n        // demo-kitchen-2: tell the framed kitchen screen straight away (it also notices the key itself).\n        try { kitchenFrame.current?.contentWindow?.postMessage({ type: 'hg-demo-refresh' }, window.location.origin) } catch { /* it polls */ }\n      }\n      if (d?.type === 'hg-demo-status' && Array.isArray(d.orders)) setLive(d.orders)\n    }\n",
+    "      if (e.origin !== window.location.origin) return\n      const d = e.data as { type?: string; orderKey?: string } | null\n      if (d?.type === 'hg-demo-order' && typeof d.orderKey === 'string') { addDemoWalkOrder(slug, d.orderKey); void refresh() }\n    }\n"
+   ],
+   [
+    "\n  const latestRead = orders.length ? orders[orders.length - 1] : null\n  const liveStatus = latestRead ? live.find(o => o.orderKey === latestRead.orderKey)?.status : undefined\n  const latest = latestRead && liveStatus ? { ...latestRead, status: liveStatus } : latestRead\n  const step = walkStep(latest)\n",
+    "\n  const latest = orders.length ? orders[orders.length - 1] : null\n  const step = walkStep(latest)\n"
+   ],
+   [
+    "  const step = walkStep(latest)\n\n",
+    "  const step = walkStep(latest)\n\n  const act = async (order: WalkOrder, action: 'start_cooking' | 'ready') => {\n    setBusy(order.orderKey); setActionError(false)\n    try {\n      const res = await post({ action, orderKey: order.orderKey })\n      const data = await res.json().catch(() => null)\n      if (!res.ok || !data?.ok) { setActionError(true); return }\n      setOrders(list => list.map(o => (o.orderKey === order.orderKey ? { ...o, status: data.status } : o)))\n    } catch { setActionError(true) } finally { setBusy(null) }\n  }\n\n"
+   ],
+   [
+    "\n  // ── LAPTOP: one page, phone on the left, the REAL kitchen screen on the right ─────────────────────────────\n  if (wide) {\n",
+    "\n  const card = (o: WalkOrder, size: 'phone' | 'panel') => (\n    <KitchenCard key={o.orderKey} order={o} time={info.time} size={size} busy={busy === o.orderKey}\n      onStart={() => act(o, 'start_cooking')} onReady={() => act(o, 'ready')} />\n  )\n\n  // ── LAPTOP: one page, phone on the left, kitchen on the right ──────────────────────────────────────\n  if (wide) {\n"
+   ],
+   [
+    "        <StepBar step={step} labels={[t('barOrder'), t('barArrives'), t('barReady')]} />\n        <div className=\"flex-1 w-full max-w-[1440px] mx-auto px-6 py-6 grid grid-cols-[400px_1fr] gap-8 items-start\">\n          <div>\n",
+    "        <StepBar step={step} labels={[t('barOrder'), t('barArrives'), t('barReady')]} />\n        <div className=\"flex-1 w-full max-w-6xl mx-auto px-6 py-6 grid grid-cols-[400px_1fr] gap-8 items-start\">\n          <div>\n"
+   ],
+   [
+    "            <p className=\"text-xs font-black uppercase tracking-wide text-slate-500 mb-2\">{t('kitchenLabel')}</p>\n            {/* demo-kitchen-2: the REAL kitchen screen, framed so it lays itself out at this panel's width like a tablet. */}\n            <div className=\"rounded-2xl border-[8px] border-slate-900 bg-slate-900 shadow-2xl overflow-hidden h-[760px]\" data-kitchen>\n              <iframe ref={kitchenFrame} title={t('kitchenLabel')} src={`/try/${encodeURIComponent(slug)}/kitchen`} className=\"w-full h-full border-0 bg-white rounded-lg\" />\n            </div>\n",
+    "            <p className=\"text-xs font-black uppercase tracking-wide text-slate-500 mb-2\">{t('kitchenLabel')}</p>\n            <div className=\"rounded-2xl bg-slate-900 p-5 min-h-[360px]\" data-kitchen>\n              {orders.length === 0 ? (\n                <div className=\"h-[320px] flex flex-col items-center justify-center text-center px-6\" data-kitchen-empty>\n                  <p className=\"text-white text-lg font-black\">{t('waitingTitle')}</p>\n                  <p className=\"text-slate-400 text-sm mt-2 max-w-sm\">{t('waitingBody')}</p>\n                </div>\n              ) : (\n                <div className=\"grid grid-cols-1 xl:grid-cols-2 gap-4\">{orders.slice().reverse().map(o => card(o, 'panel'))}</div>\n              )}\n              {actionError && <p className=\"text-red-300 text-sm mt-3\">{t('failed')}</p>}\n            </div>\n"
+   ],
+   [
+    "          <div className=\"sticky bottom-0 z-10 bg-white border-t border-slate-200 shadow-[0_-8px_24px_rgba(15,23,42,0.08)]\" data-walk-band>\n            <div className=\"max-w-[1440px] mx-auto px-6 py-6 flex items-center justify-between gap-6\">\n              <p className=\"text-xl font-black text-slate-900\">{t('bandTitle')}</p>\n",
+    "          <div className=\"sticky bottom-0 z-10 bg-white border-t border-slate-200 shadow-[0_-8px_24px_rgba(15,23,42,0.08)]\" data-walk-band>\n            <div className=\"max-w-6xl mx-auto px-6 py-6 flex items-center justify-between gap-6\">\n              <p className=\"text-xl font-black text-slate-900\">{t('bandTitle')}</p>\n"
+   ],
+   [
+    "\n  // ── PHONE: the REAL kitchen screen at phone width, the guide bubble on it, then the bottom sheet ───────────────\n  return (\n",
+    "\n  // ── PHONE: the kitchen screen, a speech bubble above the order, then the bottom sheet ──────────────\n  return (\n"
+   ],
+   [
+    "  return (\n    <div className=\"h-dvh bg-slate-900 flex flex-col overflow-hidden\" data-walkthrough=\"phone\">\n      {/* site-chrome-1 (5 November 2026): the focused flows' logo-only header — the wordmark links home (inert in the app). */}\n",
+    "  return (\n    <div className=\"min-h-dvh bg-slate-900 flex flex-col\" data-walkthrough=\"phone\">\n      {/* site-chrome-1 (5 November 2026): the focused flows' logo-only header — the wordmark links home (inert in the app). */}\n"
+   ],
+   [
+    "      <DemoModeBanner />\n      <div className=\"flex-1 min-h-0 relative bg-slate-50\" data-kitchen>\n        {kitchenToken\n          ? <DemoKitchen token={kitchenToken} slug={slug} mode=\"inline\" onStatuses={setLive} />\n          : <Centered><p className=\"text-slate-700 font-bold\">{t('failed')}</p></Centered>}\n      </div>\n",
+    "      <DemoModeBanner />\n      <div className=\"flex-1 px-4 py-5 pb-72\">\n        <p className=\"text-xs font-black uppercase tracking-wide text-slate-400 mb-3\">{t('kitchenLabel')}</p>\n        {!latest ? (\n          <div className=\"rounded-2xl border border-slate-700 px-5 py-10 text-center\" data-kitchen-empty>\n            <p className=\"text-white font-black\">{t('waitingTitle')}</p>\n            <p className=\"text-slate-400 text-sm mt-2\">{t('waitingBody')}</p>\n            <a href={`/trucks/${encodeURIComponent(slug)}/order`} className=\"inline-block mt-4 text-orange-400 font-bold underline\">{t('backToMenu')}</a>\n          </div>\n        ) : (\n          <>\n            {step < 4 && (\n              <SpeechBubble label={t('step2')} title={step === 2 ? t('bubbleTitle') : null} body={step === 2 ? t('bubbleArrived') : t('bubbleReady')} />\n            )}\n            {card(latest, 'phone')}\n            {actionError && <p className=\"text-red-300 text-sm mt-3\">{t('failed')}</p>}\n          </>\n        )}\n      </div>\n"
+   ],
+   [
+    "      {step === 4 && latest && (\n        <div className=\"fixed inset-x-0 bottom-0 z-[70] bg-white rounded-t-3xl shadow-[0_-8px_30px_rgba(0,0,0,0.25)] px-5 pt-5\"\n          style={{ paddingBottom: 'max(20px, env(safe-area-inset-bottom))' }} data-walk-sheet role=\"dialog\" aria-label={t('step3')}>\n",
+    "      {step === 4 && latest && (\n        <div className=\"fixed inset-x-0 bottom-0 z-50 bg-white rounded-t-3xl shadow-[0_-8px_30px_rgba(0,0,0,0.25)] px-5 pt-5\"\n          style={{ paddingBottom: 'max(20px, env(safe-area-inset-bottom))' }} data-walk-sheet role=\"dialog\" aria-label={t('step3')}>\n"
+   ],
+   [
+    "    </ol>\n  )\n}\n",
+    "    </ol>\n  )\n}\n\nfunction SpeechBubble({ label, title, body }: { label: string; title: string | null; body: string }) {\n  return (\n    <div className=\"relative bg-white rounded-2xl px-4 py-3 mb-5 shadow-lg\" data-speech-bubble>\n      <p className=\"text-[11px] font-black uppercase tracking-wide text-orange-600\">{label}</p>\n      {title && <p className=\"text-base font-black text-slate-900 mt-0.5\">{title}</p>}\n      <p className=\"text-sm text-slate-700 mt-1\">{body}</p>\n      <span className=\"absolute left-8 -bottom-2 w-4 h-4 bg-white rotate-45\" aria-hidden />\n    </div>\n  )\n}\n\nexport function KitchenCard({ order, time, size, busy, onStart, onReady }: {\n  order: WalkOrder; time: TimeSettings | null; size: 'phone' | 'panel'; busy: boolean; onStart: () => void; onReady: () => void\n}) {\n  const t = useT('demoWalk')\n  const at = order.slot ? formatTime(order.slot, time) : null   // \"18:30\", never \"18:30:00\"\n  const status = order.status\n  const ready = status === 'ready' || status === 'collected'\n  const cooking = status === 'cooking'\n  return (\n    <div data-kitchen-card={status} className={`rounded-2xl bg-white overflow-hidden ${ready ? 'ring-4 ring-green-500' : cooking ? 'ring-4 ring-amber-400' : 'ring-4 ring-orange-500'}`}>\n      <div className={`px-4 py-2 flex items-center justify-between ${ready ? 'bg-green-600' : cooking ? 'bg-amber-500' : 'bg-orange-600'} text-white`}>\n        <span className=\"font-black\">{t('orderNumber', { number: order.number })}</span>\n        <span className=\"text-xs font-black uppercase tracking-wide\">{ready ? t('readyBadge') : cooking ? t('cooking') : t('newBadge')}</span>\n      </div>\n      <div className=\"px-4 py-3\">\n        <p className=\"text-lg font-black text-slate-900\">{order.name}</p>\n        <p className=\"text-sm font-bold text-slate-600\">{at ? t('collectAt', { time: at }) : t('collectAsap')}</p>\n        <ul className=\"mt-3 space-y-1\">\n          {order.items.map((i, k) => (\n            <li key={k} className=\"text-base text-slate-900\"><span className=\"font-black\">{i.quantity}×</span> {i.name}</li>\n          ))}\n          {order.deals.map((d, k) => <li key={`d${k}`} className=\"text-base text-slate-900\"><span className=\"font-black\">1×</span> {d.name}</li>)}\n        </ul>\n      </div>\n      {!ready && (\n        <div className=\"px-4 pb-4\">\n          <button type=\"button\" disabled={busy} onClick={cooking ? onReady : onStart} data-kitchen-action={cooking ? 'ready' : 'start'}\n            className={`w-full font-black rounded-xl text-white disabled:opacity-50 ${size === 'phone' ? 'py-4 text-lg' : 'py-3 text-base'} ${cooking ? 'bg-green-600 hover:bg-green-700' : 'bg-orange-600 hover:bg-orange-700'}`}>\n            {cooking ? (size === 'phone' ? t('ready') : t('readyForCollection')) : t('startCooking')}\n          </button>\n        </div>\n      )}\n    </div>\n  )\n}\n"
+   ]
+  ],
+  "content/legal/am-ET/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# የግላዊነት ፖሊሲ\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# የግላዊነት ፖሊሲ\n"
+   ],
+   [
+    "ከHatchGrab ድረ-ገጽ ዲሞ ሲሠሩ የኢሜይል አድራሻዎን እንጠይቃለን። የምንጠቀምበት የዲሞዎን ሊንክ ለመላክ ሲሆን፣ HatchGrabን ስለማዋቀርም ልናገኝዎ እንችላለን፤ ይህን የምናደርገው የጠየቁትን ዲሞ መከታተል ሕጋዊ ጥቅማችን ስለሆነ ነው። “ከHatchGrab አልፎ አልፎ ጠቃሚ ምክሮችንና ዜናዎችን ይላኩልኝ” የሚለውን ምልክት ካደረጉ፣ በፈቃድዎ ላይ ተመሥርተን አልፎ አልፎ ጠቃሚ ምክሮችንና ዜናዎችንም እንልክልዎታለን፤ በማንኛውም ጊዜ ምዝገባ ማቋረጥ ይችላሉ፤ ምልክት አለማድረግዎም ዲሞዎን አይነካም።\n\nዲሞውን ከሞከሩ በኋላ፣ ጥያቄ ካለዎት ለመጠየቅ መሥራቻችን አንድ ኢሜይል ሊልክልዎ ይችላል።\n\n",
+    "ከHatchGrab ድረ-ገጽ ዲሞ ሲሠሩ የኢሜይል አድራሻዎን እንጠይቃለን። የምንጠቀምበት የዲሞዎን ሊንክ ለመላክ ሲሆን፣ HatchGrabን ስለማዋቀርም ልናገኝዎ እንችላለን፤ ይህን የምናደርገው የጠየቁትን ዲሞ መከታተል ሕጋዊ ጥቅማችን ስለሆነ ነው። “ከHatchGrab አልፎ አልፎ ጠቃሚ ምክሮችንና ዜናዎችን ይላኩልኝ” የሚለውን ምልክት ካደረጉ፣ በፈቃድዎ ላይ ተመሥርተን አልፎ አልፎ ጠቃሚ ምክሮችንና ዜናዎችንም እንልክልዎታለን፤ በማንኛውም ጊዜ ምዝገባ ማቋረጥ ይችላሉ፤ ምልክት አለማድረግዎም ዲሞዎን አይነካም።\n\n"
+   ]
+  ],
+  "content/legal/ar-AE/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# سياسة الخصوصية\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# سياسة الخصوصية\n"
+   ],
+   [
+    "عندما تُنشئ نسخة تجريبية من الموقع الإلكتروني لـ HatchGrab، نطلب عنوان بريدك الإلكتروني. ونستخدمه لنرسل إليك رابطًا إلى نسختك التجريبية، وقد نتواصل معك بشأن إعداد HatchGrab؛ ونفعل ذلك لأن من مصلحتنا المشروعة متابعة نسخة تجريبية طلبتها. وإذا حددت خيار «أرسلوا لي نصائح وأخبارًا من HatchGrab من حين لآخر»، فسنرسل إليك أيضًا نصائح وأخبارًا من حين لآخر، استنادًا إلى موافقتك؛ ويمكنك إلغاء الاشتراك في أي وقت، وعدم تحديد هذا الخيار لا يؤثر في نسختك التجريبية.\n\nبعد تجربتك للنسخة التجريبية، قد يرسل إليك مؤسسنا رسالة بريد إلكتروني واحدة ليسألك إن كانت لديك أي أسئلة.\n\n",
+    "عندما تُنشئ نسخة تجريبية من الموقع الإلكتروني لـ HatchGrab، نطلب عنوان بريدك الإلكتروني. ونستخدمه لنرسل إليك رابطًا إلى نسختك التجريبية، وقد نتواصل معك بشأن إعداد HatchGrab؛ ونفعل ذلك لأن من مصلحتنا المشروعة متابعة نسخة تجريبية طلبتها. وإذا حددت خيار «أرسلوا لي نصائح وأخبارًا من HatchGrab من حين لآخر»، فسنرسل إليك أيضًا نصائح وأخبارًا من حين لآخر، استنادًا إلى موافقتك؛ ويمكنك إلغاء الاشتراك في أي وقت، وعدم تحديد هذا الخيار لا يؤثر في نسختك التجريبية.\n\n"
+   ]
+  ],
+  "content/legal/az-AZ/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Məxfilik siyasəti\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Məxfilik siyasəti\n"
+   ],
+   [
+    "HatchGrab veb-saytında demo yaratdıqda e-poçt ünvanınızı soruşuruq. Ondan sizə demonuzun keçidini göndərmək üçün istifadə edirik və HatchGrab-ın qurulması ilə bağlı sizinlə əlaqə saxlaya bilərik; bunu istədiyiniz demo ilə bağlı əlaqəni davam etdirmək qanuni marağımıza uyğun olduğu üçün edirik. «Mənə HatchGrab-dan arabir məsləhətlər və xəbərlər göndərin» qutusunu işarələsəniz, razılığınız əsasında sizə vaxtaşırı məsləhətlər və xəbərlər də göndərəcəyik; istənilən vaxt abunəlikdən çıxa bilərsiniz, qutunu işarələməmək isə demonuza təsir etmir.\n\nDemodan sonra təsisçimiz suallarınızın olub-olmadığını soruşmaq üçün sizə bir e-poçt göndərə bilər.\n\n",
+    "HatchGrab veb-saytında demo yaratdıqda e-poçt ünvanınızı soruşuruq. Ondan sizə demonuzun keçidini göndərmək üçün istifadə edirik və HatchGrab-ın qurulması ilə bağlı sizinlə əlaqə saxlaya bilərik; bunu istədiyiniz demo ilə bağlı əlaqəni davam etdirmək qanuni marağımıza uyğun olduğu üçün edirik. «Mənə HatchGrab-dan arabir məsləhətlər və xəbərlər göndərin» qutusunu işarələsəniz, razılığınız əsasında sizə vaxtaşırı məsləhətlər və xəbərlər də göndərəcəyik; istənilən vaxt abunəlikdən çıxa bilərsiniz, qutunu işarələməmək isə demonuza təsir etmir.\n\n"
+   ]
+  ],
+  "content/legal/bg-BG/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Политика за поверителност\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Политика за поверителност\n"
+   ],
+   [
+    "Когато създавате демо от уебсайта на HatchGrab, ние искаме Вашия имейл адрес. Използваме го, за да Ви изпратим линк към демото Ви, и може да се свържем с Вас относно настройването на HatchGrab; правим това, защото е в нашия легитимен интерес да проследим демо, което сте поискали. Ако отметнете „Изпращайте ми от време на време съвети и новини от HatchGrab“, ще Ви изпращаме и съвети и новини от време на време въз основа на Вашето съгласие; можете да се отпишете по всяко време, а ако не го отметнете, това не засяга демото Ви.\n\nСлед демото Ви нашият основател може да Ви изпрати един имейл, за да попита дали имате въпроси.\n\n",
+    "Когато създавате демо от уебсайта на HatchGrab, ние искаме Вашия имейл адрес. Използваме го, за да Ви изпратим линк към демото Ви, и може да се свържем с Вас относно настройването на HatchGrab; правим това, защото е в нашия легитимен интерес да проследим демо, което сте поискали. Ако отметнете „Изпращайте ми от време на време съвети и новини от HatchGrab“, ще Ви изпращаме и съвети и новини от време на време въз основа на Вашето съгласие; можете да се отпишете по всяко време, а ако не го отметнете, това не засяга демото Ви.\n\n"
+   ]
+  ],
+  "content/legal/bn-BD/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# প্রাইভেসি পলিসি\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# প্রাইভেসি পলিসি\n"
+   ],
+   [
+    "আপনি HatchGrab ওয়েবসাইট থেকে একটি ডেমো তৈরি করলে আমরা আপনার ইমেইল ঠিকানা চাই। আপনাকে আপনার ডেমোর লিংক পাঠাতে আমরা এটি ব্যবহার করি এবং HatchGrab সেটআপ করা নিয়ে আপনার সঙ্গে যোগাযোগ করতে পারি; আমরা এটি করি কারণ আপনার চাওয়া ডেমো নিয়ে পরে যোগাযোগ করা আমাদের বৈধ স্বার্থ। আপনি “HatchGrab থেকে মাঝে মাঝে টিপস ও খবর পাঠান”-এ টিক দিলে, আপনার সম্মতির ভিত্তিতে আমরা আপনাকে মাঝে মাঝে টিপস ও খবরও পাঠাব; আপনি যেকোনো সময় আনসাবস্ক্রাইব করতে পারেন, এবং টিক না দিলে আপনার ডেমোতে কোনো প্রভাব পড়ে না।\n\nআপনার ডেমোর পরে, আপনার কোনো প্রশ্ন আছে কি না জানতে আমাদের প্রতিষ্ঠাতা আপনাকে একটি ইমেইল পাঠাতে পারেন।\n\n",
+    "আপনি HatchGrab ওয়েবসাইট থেকে একটি ডেমো তৈরি করলে আমরা আপনার ইমেইল ঠিকানা চাই। আপনাকে আপনার ডেমোর লিংক পাঠাতে আমরা এটি ব্যবহার করি এবং HatchGrab সেটআপ করা নিয়ে আপনার সঙ্গে যোগাযোগ করতে পারি; আমরা এটি করি কারণ আপনার চাওয়া ডেমো নিয়ে পরে যোগাযোগ করা আমাদের বৈধ স্বার্থ। আপনি “HatchGrab থেকে মাঝে মাঝে টিপস ও খবর পাঠান”-এ টিক দিলে, আপনার সম্মতির ভিত্তিতে আমরা আপনাকে মাঝে মাঝে টিপস ও খবরও পাঠাব; আপনি যেকোনো সময় আনসাবস্ক্রাইব করতে পারেন, এবং টিক না দিলে আপনার ডেমোতে কোনো প্রভাব পড়ে না।\n\n"
+   ]
+  ],
+  "content/legal/bs-BA/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Politika privatnosti\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Politika privatnosti\n"
+   ],
+   [
+    "Kada napravite demo na web stranici HatchGraba, tražimo vašu adresu e-pošte. Koristimo je da vam pošaljemo link do vašeg demoa i možemo vas kontaktirati u vezi s postavljanjem HatchGraba; to činimo jer je u našem legitimnom interesu da se javimo u vezi s demoom koji ste zatražili. Ako označite „Šaljite mi povremeno savjete i novosti od HatchGraba“, slat ćemo vam i povremene savjete i novosti, na osnovu vašeg pristanka; odjaviti se možete u bilo kojem trenutku, a ako to ne označite, to ne utiče na vaš demo.\n\nNakon vašeg demoa naš osnivač vam može poslati jednu poruku e-poštom kako bi pitao imate li kakvih pitanja.\n\n",
+    "Kada napravite demo na web stranici HatchGraba, tražimo vašu adresu e-pošte. Koristimo je da vam pošaljemo link do vašeg demoa i možemo vas kontaktirati u vezi s postavljanjem HatchGraba; to činimo jer je u našem legitimnom interesu da se javimo u vezi s demoom koji ste zatražili. Ako označite „Šaljite mi povremeno savjete i novosti od HatchGraba“, slat ćemo vam i povremene savjete i novosti, na osnovu vašeg pristanka; odjaviti se možete u bilo kojem trenutku, a ako to ne označite, to ne utiče na vaš demo.\n\n"
+   ]
+  ],
+  "content/legal/ca-AD/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Política de privadesa\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Política de privadesa\n"
+   ],
+   [
+    "Quan crees una demostració des del lloc web de HatchGrab, et demanem l’adreça de correu electrònic. La utilitzem per enviar-te un enllaç a la teva demostració i és possible que ens posem en contacte amb tu per configurar HatchGrab; ho fem perquè tenim un interès legítim a fer el seguiment d’una demostració que has demanat. Si marques «Envia’m de tant en tant consells i novetats de HatchGrab», també t’enviarem de tant en tant consells i novetats, sobre la base del teu consentiment; et pots donar de baixa en qualsevol moment, i no marcar-ho no afecta la teva demostració.\n\nDesprés de la demostració, és possible que el nostre fundador t’enviï un correu electrònic per preguntar-te si tens cap pregunta.\n\n",
+    "Quan crees una demostració des del lloc web de HatchGrab, et demanem l’adreça de correu electrònic. La utilitzem per enviar-te un enllaç a la teva demostració i és possible que ens posem en contacte amb tu per configurar HatchGrab; ho fem perquè tenim un interès legítim a fer el seguiment d’una demostració que has demanat. Si marques «Envia’m de tant en tant consells i novetats de HatchGrab», també t’enviarem de tant en tant consells i novetats, sobre la base del teu consentiment; et pots donar de baixa en qualsevol moment, i no marcar-ho no afecta la teva demostració.\n\n"
+   ]
+  ],
+  "content/legal/cs-CZ/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Zásady ochrany osobních údajů\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Zásady ochrany osobních údajů\n"
+   ],
+   [
+    "Když si na webu HatchGrab vytvoříte demo, požádáme vás o e-mailovou adresu. Použijeme ji k zaslání odkazu na vaše demo a můžeme vás kontaktovat ohledně zřízení HatchGrab; činíme tak proto, že je v našem oprávněném zájmu navázat na demo, o které jste požádali. Pokud zaškrtnete „Občas mi posílejte tipy a novinky od HatchGrab“, budeme vám na základě vašeho souhlasu zasílat také občasné tipy a novinky; odběr můžete kdykoli zrušit a nezaškrtnutí nemá na vaše demo žádný vliv.\n\nPo vyzkoušení dema vám náš zakladatel může poslat jeden e-mail s dotazem, zda máte nějaké otázky.\n\n",
+    "Když si na webu HatchGrab vytvoříte demo, požádáme vás o e-mailovou adresu. Použijeme ji k zaslání odkazu na vaše demo a můžeme vás kontaktovat ohledně zřízení HatchGrab; činíme tak proto, že je v našem oprávněném zájmu navázat na demo, o které jste požádali. Pokud zaškrtnete „Občas mi posílejte tipy a novinky od HatchGrab“, budeme vám na základě vašeho souhlasu zasílat také občasné tipy a novinky; odběr můžete kdykoli zrušit a nezaškrtnutí nemá na vaše demo žádný vliv.\n\n"
+   ]
+  ],
+  "content/legal/da-DK/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Privatlivspolitik\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Privatlivspolitik\n"
+   ],
+   [
+    "Når du bygger en demo fra HatchGrabs websted, beder vi om din e-mailadresse. Vi bruger den til at sende dig et link til din demo og kan kontakte dig om opsætning af HatchGrab; det gør vi, fordi vi har en legitim interesse i at følge op på en demo, du har bedt om. Hvis du sætter kryds i \"Send mig tips og nyheder fra HatchGrab en gang imellem\", sender vi dig også tips og nyheder en gang imellem på grundlag af dit samtykke; du kan til enhver tid framelde dig, og hvis du ikke sætter kryds, påvirker det ikke din demo.\n\nEfter din demo kan vores stifter sende dig én e-mail for at høre, om du har spørgsmål.\n\n",
+    "Når du bygger en demo fra HatchGrabs websted, beder vi om din e-mailadresse. Vi bruger den til at sende dig et link til din demo og kan kontakte dig om opsætning af HatchGrab; det gør vi, fordi vi har en legitim interesse i at følge op på en demo, du har bedt om. Hvis du sætter kryds i \"Send mig tips og nyheder fra HatchGrab en gang imellem\", sender vi dig også tips og nyheder en gang imellem på grundlag af dit samtykke; du kan til enhver tid framelde dig, og hvis du ikke sætter kryds, påvirker det ikke din demo.\n\n"
+   ]
+  ],
+  "content/legal/de-DE/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Datenschutzerklärung\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Datenschutzerklärung\n"
+   ],
+   [
+    "Wenn Sie auf der HatchGrab-Website eine Demo erstellen, fragen wir nach Ihrer E-Mail-Adresse. Wir verwenden sie, um Ihnen einen Link zu Ihrer Demo zu senden, und können Sie wegen der Einrichtung von HatchGrab kontaktieren; das tun wir, weil es in unserem berechtigten Interesse liegt, bei einer von Ihnen angeforderten Demo nachzufassen. Wenn Sie „Senden Sie mir gelegentlich Tipps und Neuigkeiten von HatchGrab“ ankreuzen, senden wir Ihnen auf Grundlage Ihrer Einwilligung außerdem gelegentlich Tipps und Neuigkeiten; Sie können sich jederzeit abmelden, und wenn Sie das Kästchen nicht ankreuzen, hat das keine Auswirkung auf Ihre Demo.\n\nNach Ihrer Demo sendet Ihnen unser Gründer möglicherweise eine einzige E-Mail, um sich zu erkundigen, ob Sie noch Fragen haben.\n\n",
+    "Wenn Sie auf der HatchGrab-Website eine Demo erstellen, fragen wir nach Ihrer E-Mail-Adresse. Wir verwenden sie, um Ihnen einen Link zu Ihrer Demo zu senden, und können Sie wegen der Einrichtung von HatchGrab kontaktieren; das tun wir, weil es in unserem berechtigten Interesse liegt, bei einer von Ihnen angeforderten Demo nachzufassen. Wenn Sie „Senden Sie mir gelegentlich Tipps und Neuigkeiten von HatchGrab“ ankreuzen, senden wir Ihnen auf Grundlage Ihrer Einwilligung außerdem gelegentlich Tipps und Neuigkeiten; Sie können sich jederzeit abmelden, und wenn Sie das Kästchen nicht ankreuzen, hat das keine Auswirkung auf Ihre Demo.\n\n"
+   ]
+  ],
+  "content/legal/el-GR/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Πολιτική απορρήτου\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Πολιτική απορρήτου\n"
+   ],
+   [
+    "Όταν δημιουργείτε μια επίδειξη από τον ιστότοπο του HatchGrab, σας ζητάμε τη διεύθυνση email σας. Τη χρησιμοποιούμε για να σας στείλουμε έναν σύνδεσμο προς την επίδειξή σας και ενδέχεται να επικοινωνήσουμε μαζί σας σχετικά με τη ρύθμιση του HatchGrab· το κάνουμε αυτό επειδή έχουμε έννομο συμφέρον να συνεχίσουμε την επικοινωνία για μια επίδειξη που ζητήσατε. Αν επιλέξετε το «Στείλτε μου πού και πού συμβουλές και νέα από το HatchGrab», θα σας στέλνουμε επίσης πού και πού συμβουλές και νέα, με βάση τη συγκατάθεσή σας· μπορείτε να καταργήσετε την εγγραφή σας ανά πάσα στιγμή, και αν δεν το επιλέξετε, αυτό δεν επηρεάζει την επίδειξή σας.\n\nΜετά την επίδειξή σας, ο ιδρυτής μας ενδέχεται να σας στείλει ένα email για να σας ρωτήσει αν έχετε τυχόν ερωτήσεις.\n\n",
+    "Όταν δημιουργείτε μια επίδειξη από τον ιστότοπο του HatchGrab, σας ζητάμε τη διεύθυνση email σας. Τη χρησιμοποιούμε για να σας στείλουμε έναν σύνδεσμο προς την επίδειξή σας και ενδέχεται να επικοινωνήσουμε μαζί σας σχετικά με τη ρύθμιση του HatchGrab· το κάνουμε αυτό επειδή έχουμε έννομο συμφέρον να συνεχίσουμε την επικοινωνία για μια επίδειξη που ζητήσατε. Αν επιλέξετε το «Στείλτε μου πού και πού συμβουλές και νέα από το HatchGrab», θα σας στέλνουμε επίσης πού και πού συμβουλές και νέα, με βάση τη συγκατάθεσή σας· μπορείτε να καταργήσετε την εγγραφή σας ανά πάσα στιγμή, και αν δεν το επιλέξετε, αυτό δεν επηρεάζει την επίδειξή σας.\n\n"
+   ]
+  ],
+  "content/legal/es-ES/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Política de privacidad\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Política de privacidad\n"
+   ],
+   [
+    "Cuando crea una demo desde el sitio web de HatchGrab, le pedimos su dirección de correo electrónico. La utilizamos para enviarle un enlace a su demo y podemos ponernos en contacto con usted en relación con la puesta en marcha de HatchGrab; lo hacemos porque tenemos un interés legítimo en hacer el seguimiento de una demo que usted ha solicitado. Si marca «Quiero recibir de vez en cuando consejos y novedades de HatchGrab», también le enviaremos ocasionalmente consejos y novedades, sobre la base de su consentimiento; puede darse de baja en cualquier momento, y no marcar la casilla no afecta a su demo.\n\nDespués de su demo, nuestro fundador puede enviarle un único correo electrónico para saber si tiene alguna duda.\n\n",
+    "Cuando crea una demo desde el sitio web de HatchGrab, le pedimos su dirección de correo electrónico. La utilizamos para enviarle un enlace a su demo y podemos ponernos en contacto con usted en relación con la puesta en marcha de HatchGrab; lo hacemos porque tenemos un interés legítimo en hacer el seguimiento de una demo que usted ha solicitado. Si marca «Quiero recibir de vez en cuando consejos y novedades de HatchGrab», también le enviaremos ocasionalmente consejos y novedades, sobre la base de su consentimiento; puede darse de baja en cualquier momento, y no marcar la casilla no afecta a su demo.\n\n"
+   ]
+  ],
+  "content/legal/et-EE/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Privaatsuspoliitika\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Privaatsuspoliitika\n"
+   ],
+   [
+    "Kui koostate HatchGrabi veebisaidil demo, küsime teie e-posti aadressi. Kasutame seda, et saata teile link teie demole, ja võime võtta teiega ühendust HatchGrabi seadistamise asjus; teeme seda, sest meil on õigustatud huvi teie soovitud demo järel teiega ühendust võtta. Kui märgite valiku „Saada mulle aeg-ajalt HatchGrabi nõuandeid ja uudiseid“, saadame teile teie nõusoleku alusel ka aeg-ajalt nõuandeid ja uudiseid; võite nende tellimusest igal ajal loobuda ning valiku märkimata jätmine ei mõjuta teie demot.\n\nPärast teie demot võib meie asutaja saata teile ühe e-kirja, et küsida, kas teil on küsimusi.\n\n",
+    "Kui koostate HatchGrabi veebisaidil demo, küsime teie e-posti aadressi. Kasutame seda, et saata teile link teie demole, ja võime võtta teiega ühendust HatchGrabi seadistamise asjus; teeme seda, sest meil on õigustatud huvi teie soovitud demo järel teiega ühendust võtta. Kui märgite valiku „Saada mulle aeg-ajalt HatchGrabi nõuandeid ja uudiseid“, saadame teile teie nõusoleku alusel ka aeg-ajalt nõuandeid ja uudiseid; võite nende tellimusest igal ajal loobuda ning valiku märkimata jätmine ei mõjuta teie demot.\n\n"
+   ]
+  ],
+  "content/legal/fi-FI/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Tietosuojaseloste\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Tietosuojaseloste\n"
+   ],
+   [
+    "Kun luot esittelyn HatchGrabin verkkosivustolla, pyydämme sähköpostiosoitettasi. Käytämme sitä lähettääksemme sinulle linkin esittelyysi, ja voimme ottaa sinuun yhteyttä HatchGrabin käyttöönotosta; teemme näin, koska meillä on oikeutettu etu seurata pyytämääsi esittelyä. Jos valitset kohdan ”Lähetä minulle silloin tällöin vinkkejä ja uutisia HatchGrabilta”, lähetämme sinulle myös silloin tällöin vinkkejä ja uutisia suostumuksesi perusteella; voit perua tilauksen milloin tahansa, eikä kohdan valitsematta jättäminen vaikuta esittelyysi.\n\nEsittelysi jälkeen perustajamme voi lähettää sinulle yhden sähköpostin kysyäkseen, onko sinulla kysyttävää.\n\n",
+    "Kun luot esittelyn HatchGrabin verkkosivustolla, pyydämme sähköpostiosoitettasi. Käytämme sitä lähettääksemme sinulle linkin esittelyysi, ja voimme ottaa sinuun yhteyttä HatchGrabin käyttöönotosta; teemme näin, koska meillä on oikeutettu etu seurata pyytämääsi esittelyä. Jos valitset kohdan ”Lähetä minulle silloin tällöin vinkkejä ja uutisia HatchGrabilta”, lähetämme sinulle myös silloin tällöin vinkkejä ja uutisia suostumuksesi perusteella; voit perua tilauksen milloin tahansa, eikä kohdan valitsematta jättäminen vaikuta esittelyysi.\n\n"
+   ]
+  ],
+  "content/legal/fr-FR/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Politique de confidentialité\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Politique de confidentialité\n"
+   ],
+   [
+    "Lorsque vous créez une démo depuis le site web de HatchGrab, nous vous demandons votre adresse e-mail. Nous l’utilisons pour vous envoyer un lien vers votre démo et nous pouvons vous contacter au sujet de la mise en place de HatchGrab ; nous le faisons parce qu’il est dans notre intérêt légitime de donner suite à une démo que vous avez demandée. Si vous cochez « Envoyez-moi de temps en temps des conseils et des nouvelles de HatchGrab », nous vous enverrons également, de temps en temps, des conseils et des nouvelles, sur la base de votre consentement ; vous pouvez vous désabonner à tout moment, et ne pas cocher cette case n’a aucune incidence sur votre démo.\n\nAprès votre démo, notre fondateur peut vous envoyer un seul e-mail pour vous demander si vous avez des questions.\n\n",
+    "Lorsque vous créez une démo depuis le site web de HatchGrab, nous vous demandons votre adresse e-mail. Nous l’utilisons pour vous envoyer un lien vers votre démo et nous pouvons vous contacter au sujet de la mise en place de HatchGrab ; nous le faisons parce qu’il est dans notre intérêt légitime de donner suite à une démo que vous avez demandée. Si vous cochez « Envoyez-moi de temps en temps des conseils et des nouvelles de HatchGrab », nous vous enverrons également, de temps en temps, des conseils et des nouvelles, sur la base de votre consentement ; vous pouvez vous désabonner à tout moment, et ne pas cocher cette case n’a aucune incidence sur votre démo.\n\n"
+   ]
+  ],
+  "content/legal/he-IL/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# מדיניות פרטיות\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# מדיניות פרטיות\n"
+   ],
+   [
+    "כאשר אתם בונים דמו באתר HatchGrab, אנו מבקשים את כתובת הדוא״ל שלכם. אנו משתמשים בה כדי לשלוח לכם קישור לדמו, וייתכן שנפנה אליכם בנוגע להקמת HatchGrab; אנו עושים זאת משום שיש לנו אינטרס לגיטימי להמשיך את הקשר בעקבות דמו שביקשתם. אם תסמנו “שלחו לי מדי פעם טיפים וחדשות מ-HatchGrab”, נשלח לכם גם טיפים וחדשות מדי פעם, על בסיס הסכמתכם; תוכלו לבטל את המנוי בכל עת, ואי-סימון האפשרות אינו משפיע על הדמו שלכם.\n\nלאחר הדמו, ייתכן שהמייסד שלנו ישלח לכם הודעת דוא״ל אחת כדי לשאול אם יש לכם שאלות.\n\n",
+    "כאשר אתם בונים דמו באתר HatchGrab, אנו מבקשים את כתובת הדוא״ל שלכם. אנו משתמשים בה כדי לשלוח לכם קישור לדמו, וייתכן שנפנה אליכם בנוגע להקמת HatchGrab; אנו עושים זאת משום שיש לנו אינטרס לגיטימי להמשיך את הקשר בעקבות דמו שביקשתם. אם תסמנו “שלחו לי מדי פעם טיפים וחדשות מ-HatchGrab”, נשלח לכם גם טיפים וחדשות מדי פעם, על בסיס הסכמתכם; תוכלו לבטל את המנוי בכל עת, ואי-סימון האפשרות אינו משפיע על הדמו שלכם.\n\n"
+   ]
+  ],
+  "content/legal/hr-HR/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Pravila o privatnosti\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Pravila o privatnosti\n"
+   ],
+   [
+    "Kada izradite demo na web-stranici HatchGraba, tražimo vašu adresu e-pošte. Upotrebljavamo je kako bismo vam poslali poveznicu na vaš demo i možemo vam se javiti u vezi s postavljanjem HatchGraba; to činimo jer je u našem legitimnom interesu nastaviti komunikaciju o demu koji ste zatražili. Ako označite „Šaljite mi povremeno savjete i novosti tvrtke HatchGrab”, povremeno ćemo vam slati i savjete i novosti, na temelju vaše privole; od primanja se možete odjaviti u bilo kojem trenutku, a ako to ne označite, to ne utječe na vaš demo.\n\nNakon isprobavanja dema naš osnivač može vam poslati jednu poruku e-pošte kako bi provjerio imate li kakvih pitanja.\n\n",
+    "Kada izradite demo na web-stranici HatchGraba, tražimo vašu adresu e-pošte. Upotrebljavamo je kako bismo vam poslali poveznicu na vaš demo i možemo vam se javiti u vezi s postavljanjem HatchGraba; to činimo jer je u našem legitimnom interesu nastaviti komunikaciju o demu koji ste zatražili. Ako označite „Šaljite mi povremeno savjete i novosti tvrtke HatchGrab”, povremeno ćemo vam slati i savjete i novosti, na temelju vaše privole; od primanja se možete odjaviti u bilo kojem trenutku, a ako to ne označite, to ne utječe na vaš demo.\n\n"
+   ]
+  ],
+  "content/legal/hu-HU/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Adatvédelmi tájékoztató\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Adatvédelmi tájékoztató\n"
+   ],
+   [
+    "Amikor a HatchGrab weboldalán demót készít, elkérjük az e-mail-címét. Arra használjuk, hogy elküldjük Önnek a demójához vezető linket, és felvehetjük Önnel a kapcsolatot a HatchGrab beállításával kapcsolatban; ezt azért tesszük, mert jogos érdekünk, hogy nyomon kövessük az Ön által kért demót. Ha bejelöli az „Időnként tippeket és híreket kérek a HatchGrabtől” lehetőséget, hozzájárulása alapján időnként tippeket és híreket is küldünk Önnek; bármikor leiratkozhat, és ha nem jelöli be, az nem befolyásolja a demóját.\n\nA demó kipróbálása után alapítónk egyetlen e-mailt küldhet Önnek, hogy érdeklődjön, van-e kérdése.\n\n",
+    "Amikor a HatchGrab weboldalán demót készít, elkérjük az e-mail-címét. Arra használjuk, hogy elküldjük Önnek a demójához vezető linket, és felvehetjük Önnel a kapcsolatot a HatchGrab beállításával kapcsolatban; ezt azért tesszük, mert jogos érdekünk, hogy nyomon kövessük az Ön által kért demót. Ha bejelöli az „Időnként tippeket és híreket kérek a HatchGrabtől” lehetőséget, hozzájárulása alapján időnként tippeket és híreket is küldünk Önnek; bármikor leiratkozhat, és ha nem jelöli be, az nem befolyásolja a demóját.\n\n"
+   ]
+  ],
+  "content/legal/hy-AM/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Գաղտնիության քաղաքականություն\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Գաղտնիության քաղաքականություն\n"
+   ],
+   [
+    "Երբ HatchGrab-ի կայքից դեմո եք ստեղծում, մենք խնդրում ենք ձեր էլ. փոստի հասցեն։ Մենք այն օգտագործում ենք ձեզ ձեր դեմոյի հղումն ուղարկելու համար և կարող ենք կապվել ձեզ հետ HatchGrab-ը կարգավորելու վերաբերյալ. մենք դա անում ենք, քանի որ մեր իրավաչափ շահն է հետամուտ լինել ձեր խնդրած դեմոյին։ Եթե նշում եք «Ուղարկեք ինձ երբեմն խորհուրդներ և նորություններ HatchGrab-ից» վանդակը, մենք ձեր համաձայնության հիման վրա ձեզ կուղարկենք նաև երբեմն խորհուրդներ և նորություններ. դուք կարող եք ցանկացած պահի չեղարկել բաժանորդագրությունը, և վանդակը չնշելը չի ազդում ձեր դեմոյի վրա։\n\nԴեմոյից հետո մեր հիմնադիրը կարող է ձեզ ուղարկել մեկ նամակ՝ հարցնելու, թե արդյոք հարցեր ունեք։\n\n",
+    "Երբ HatchGrab-ի կայքից դեմո եք ստեղծում, մենք խնդրում ենք ձեր էլ. փոստի հասցեն։ Մենք այն օգտագործում ենք ձեզ ձեր դեմոյի հղումն ուղարկելու համար և կարող ենք կապվել ձեզ հետ HatchGrab-ը կարգավորելու վերաբերյալ. մենք դա անում ենք, քանի որ մեր իրավաչափ շահն է հետամուտ լինել ձեր խնդրած դեմոյին։ Եթե նշում եք «Ուղարկեք ինձ երբեմն խորհուրդներ և նորություններ HatchGrab-ից» վանդակը, մենք ձեր համաձայնության հիման վրա ձեզ կուղարկենք նաև երբեմն խորհուրդներ և նորություններ. դուք կարող եք ցանկացած պահի չեղարկել բաժանորդագրությունը, և վանդակը չնշելը չի ազդում ձեր դեմոյի վրա։\n\n"
+   ]
+  ],
+  "content/legal/id-ID/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Kebijakan Privasi\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Kebijakan Privasi\n"
+   ],
+   [
+    "Saat Anda membuat demo dari situs web HatchGrab, kami meminta alamat email Anda. Kami menggunakannya untuk mengirimkan link ke demo Anda dan mungkin menghubungi Anda terkait penyiapan HatchGrab; kami melakukannya karena kami memiliki kepentingan yang sah untuk menindaklanjuti demo yang Anda minta. Jika Anda mencentang \"Kirimi saya tips dan kabar dari HatchGrab sesekali\", kami juga akan mengirimkan tips dan kabar sesekali kepada Anda, berdasarkan persetujuan Anda; Anda dapat berhenti berlangganan kapan saja, dan tidak mencentangnya tidak memengaruhi demo Anda.\n\nSetelah Anda mencoba demo, pendiri kami mungkin akan mengirimkan satu email kepada Anda untuk menanyakan apakah Anda memiliki pertanyaan.\n\n",
+    "Saat Anda membuat demo dari situs web HatchGrab, kami meminta alamat email Anda. Kami menggunakannya untuk mengirimkan link ke demo Anda dan mungkin menghubungi Anda terkait penyiapan HatchGrab; kami melakukannya karena kami memiliki kepentingan yang sah untuk menindaklanjuti demo yang Anda minta. Jika Anda mencentang \"Kirimi saya tips dan kabar dari HatchGrab sesekali\", kami juga akan mengirimkan tips dan kabar sesekali kepada Anda, berdasarkan persetujuan Anda; Anda dapat berhenti berlangganan kapan saja, dan tidak mencentangnya tidak memengaruhi demo Anda.\n\n"
+   ]
+  ],
+  "content/legal/is-IS/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Persónuverndarstefna\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Persónuverndarstefna\n"
+   ],
+   [
+    "Þegar þú býrð til sýnidæmi á vefsíðu HatchGrab biðjum við um netfangið þitt. Við notum það til að senda þér tengil á sýnidæmið þitt og kunnum að hafa samband við þig varðandi uppsetningu HatchGrab; það gerum við vegna þess að það eru lögmætir hagsmunir okkar að fylgja eftir sýnidæmi sem þú baðst um. Ef þú hakar við „Sendu mér stöku sinnum ábendingar og fréttir frá HatchGrab“ sendum við þér einnig stöku sinnum ábendingar og fréttir á grundvelli samþykkis þíns; þú getur afskráð þig hvenær sem er og það hefur engin áhrif á sýnidæmið þitt ef þú hakar ekki við.\n\nEftir að þú hefur prófað sýnidæmið kann stofnandi okkar að senda þér einn tölvupóst til að spyrja hvort þú hafir einhverjar spurningar.\n\n",
+    "Þegar þú býrð til sýnidæmi á vefsíðu HatchGrab biðjum við um netfangið þitt. Við notum það til að senda þér tengil á sýnidæmið þitt og kunnum að hafa samband við þig varðandi uppsetningu HatchGrab; það gerum við vegna þess að það eru lögmætir hagsmunir okkar að fylgja eftir sýnidæmi sem þú baðst um. Ef þú hakar við „Sendu mér stöku sinnum ábendingar og fréttir frá HatchGrab“ sendum við þér einnig stöku sinnum ábendingar og fréttir á grundvelli samþykkis þíns; þú getur afskráð þig hvenær sem er og það hefur engin áhrif á sýnidæmið þitt ef þú hakar ekki við.\n\n"
+   ]
+  ],
+  "content/legal/it-IT/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Informativa sulla privacy\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Informativa sulla privacy\n"
+   ],
+   [
+    "Quando crea una demo dal sito web di HatchGrab, Le chiediamo il Suo indirizzo email. Lo utilizziamo per inviarLe un link alla Sua demo e potremmo contattarLa in merito alla configurazione di HatchGrab; lo facciamo perché è nostro legittimo interesse dare seguito a una demo da Lei richiesta. Se seleziona «Inviatemi ogni tanto consigli e novità di HatchGrab», Le invieremo anche, sulla base del Suo consenso, consigli e novità occasionali; può annullare l'iscrizione in qualsiasi momento, e il fatto di non selezionare la casella non incide sulla Sua demo.\n\nDopo la Sua demo, il nostro fondatore potrebbe inviarLe una sola email per chiederLe se ha domande.\n\n",
+    "Quando crea una demo dal sito web di HatchGrab, Le chiediamo il Suo indirizzo email. Lo utilizziamo per inviarLe un link alla Sua demo e potremmo contattarLa in merito alla configurazione di HatchGrab; lo facciamo perché è nostro legittimo interesse dare seguito a una demo da Lei richiesta. Se seleziona «Inviatemi ogni tanto consigli e novità di HatchGrab», Le invieremo anche, sulla base del Suo consenso, consigli e novità occasionali; può annullare l'iscrizione in qualsiasi momento, e il fatto di non selezionare la casella non incide sulla Sua demo.\n\n"
+   ]
+  ],
+  "content/legal/ja-JP/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# プライバシーポリシー\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# プライバシーポリシー\n"
+   ],
+   [
+    "HatchGrabのウェブサイトからデモを作成する際、当社はお客様のメールアドレスをお尋ねします。当社はこれを、お客様のデモへのリンクをお送りするために利用し、また、HatchGrabの導入についてお客様にご連絡することがあります。これは、お客様がご依頼になったデモについてフォローアップを行うことが当社の正当な利益にあたるためです。お客様が「HatchGrabからのお役立ち情報やお知らせをときどき受け取る」にチェックを入れた場合、当社はお客様の同意に基づき、お役立ち情報やお知らせもときどきお送りします。お客様はいつでも配信を停止することができ、チェックを入れなくてもデモには影響しません。\n\nデモのご利用後、当社の創業者からご質問の有無をお尋ねするメールを一通お送りすることがあります。\n\n",
+    "HatchGrabのウェブサイトからデモを作成する際、当社はお客様のメールアドレスをお尋ねします。当社はこれを、お客様のデモへのリンクをお送りするために利用し、また、HatchGrabの導入についてお客様にご連絡することがあります。これは、お客様がご依頼になったデモについてフォローアップを行うことが当社の正当な利益にあたるためです。お客様が「HatchGrabからのお役立ち情報やお知らせをときどき受け取る」にチェックを入れた場合、当社はお客様の同意に基づき、お役立ち情報やお知らせもときどきお送りします。お客様はいつでも配信を停止することができ、チェックを入れなくてもデモには影響しません。\n\n"
+   ]
+  ],
+  "content/legal/ka-GE/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# კონფიდენციალურობის პოლიტიკა\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# კონფიდენციალურობის პოლიტიკა\n"
+   ],
+   [
+    "როცა HatchGrab-ის ვებსაიტზე დემოს ქმნით, გთხოვთ ელფოსტის მისამართს. მას ვიყენებთ, რომ თქვენი დემოს ბმული გამოგიგზავნოთ, და შეიძლება დაგიკავშირდეთ HatchGrab-ის დაყენებასთან დაკავშირებით; ამას ვაკეთებთ, რადგან ჩვენი ლეგიტიმური ინტერესია, გავაგრძელოთ კომუნიკაცია თქვენ მიერ მოთხოვნილ დემოზე. თუ მონიშნავთ „გამომიგზავნეთ HatchGrab-ის პერიოდული რჩევები და სიახლეები“, თქვენი თანხმობის საფუძველზე ასევე გამოგიგზავნით პერიოდულ რჩევებსა და სიახლეებს; გამოწერის გაუქმება ნებისმიერ დროს შეგიძლიათ, ხოლო თუ ამას არ მონიშნავთ, ეს თქვენს დემოზე გავლენას არ ახდენს.\n\nდემოს შემდეგ ჩვენმა დამფუძნებელმა შეიძლება გამოგიგზავნოთ ერთი წერილი, რათა გკითხოთ, ხომ არ გაქვთ რაიმე კითხვა.\n\n",
+    "როცა HatchGrab-ის ვებსაიტზე დემოს ქმნით, გთხოვთ ელფოსტის მისამართს. მას ვიყენებთ, რომ თქვენი დემოს ბმული გამოგიგზავნოთ, და შეიძლება დაგიკავშირდეთ HatchGrab-ის დაყენებასთან დაკავშირებით; ამას ვაკეთებთ, რადგან ჩვენი ლეგიტიმური ინტერესია, გავაგრძელოთ კომუნიკაცია თქვენ მიერ მოთხოვნილ დემოზე. თუ მონიშნავთ „გამომიგზავნეთ HatchGrab-ის პერიოდული რჩევები და სიახლეები“, თქვენი თანხმობის საფუძველზე ასევე გამოგიგზავნით პერიოდულ რჩევებსა და სიახლეებს; გამოწერის გაუქმება ნებისმიერ დროს შეგიძლიათ, ხოლო თუ ამას არ მონიშნავთ, ეს თქვენს დემოზე გავლენას არ ახდენს.\n\n"
+   ]
+  ],
+  "content/legal/kk-KZ/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Құпиялылық саясаты\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Құпиялылық саясаты\n"
+   ],
+   [
+    "HatchGrab сайтында демо жасағанда, біз электрондық пошта мекенжайын сұраймыз. Біз оны сізге демо сілтемесін жіберу үшін пайдаланамыз және HatchGrab-ты баптау туралы сізбен байланысуымыз мүмкін; біз мұны сіз сұраған демо бойынша байланысты жалғастыру біздің заңды мүддемізде болғандықтан жасаймыз. Егер «Маған кейде HatchGrab кеңестері мен жаңалықтарын жіберіңіз» дегенді белгілесеңіз, біз сіздің келісіміңіз негізінде кейде кеңестер мен жаңалықтар да жіберіп отырамыз; кез келген уақытта жазылымнан бас тарта аласыз, ал бұл тармақты белгілемесеңіз, бұл демоңызға ешқандай әсер етпейді.\n\nДемоны байқап көргеннен кейін біздің негізін қалаушымыз сізге сұрақтарыңыз бар-жоғын білу үшін бір электрондық хат жіберуі мүмкін.\n\n",
+    "HatchGrab сайтында демо жасағанда, біз электрондық пошта мекенжайын сұраймыз. Біз оны сізге демо сілтемесін жіберу үшін пайдаланамыз және HatchGrab-ты баптау туралы сізбен байланысуымыз мүмкін; біз мұны сіз сұраған демо бойынша байланысты жалғастыру біздің заңды мүддемізде болғандықтан жасаймыз. Егер «Маған кейде HatchGrab кеңестері мен жаңалықтарын жіберіңіз» дегенді белгілесеңіз, біз сіздің келісіміңіз негізінде кейде кеңестер мен жаңалықтар да жіберіп отырамыз; кез келген уақытта жазылымнан бас тарта аласыз, ал бұл тармақты белгілемесеңіз, бұл демоңызға ешқандай әсер етпейді.\n\n"
+   ]
+  ],
+  "content/legal/km-KH/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# គោលការណ៍ឯកជនភាព\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# គោលការណ៍ឯកជនភាព\n"
+   ],
+   [
+    "នៅពេលអ្នកបង្កើតដេម៉ូពីគេហទំព័រ HatchGrab យើងសុំអាសយដ្ឋានអ៊ីមែលរបស់អ្នក។ យើងប្រើវាដើម្បីផ្ញើតំណទៅកាន់ដេម៉ូរបស់អ្នក ហើយអាចទាក់ទងអ្នកអំពីការរៀបចំ HatchGrab។ យើងធ្វើដូច្នេះដោយសារវាជាផលប្រយោជន៍ស្របច្បាប់របស់យើង ក្នុងការតាមដានដេម៉ូដែលអ្នកបានស្នើសុំ។ ប្រសិនបើអ្នកធីក “ផ្ញើគន្លឹះ និងព័ត៌មានពី HatchGrab មកខ្ញុំម្តងម្កាល” យើងក៏នឹងផ្ញើគន្លឹះ និងព័ត៌មានម្តងម្កាលមកអ្នកដែរ ដោយផ្អែកលើការយល់ព្រមរបស់អ្នក។ អ្នកអាចឈប់ជាវបានគ្រប់ពេល ហើយការមិនធីកវាមិនប៉ះពាល់ដល់ដេម៉ូរបស់អ្នកទេ។\n\nបន្ទាប់ពីដេម៉ូរបស់អ្នក ស្ថាបនិករបស់យើងអាចផ្ញើអ៊ីមែលមួយមកអ្នក ដើម្បីសួរថាតើអ្នកមានសំណួរអ្វីដែរឬទេ។\n\n",
+    "នៅពេលអ្នកបង្កើតដេម៉ូពីគេហទំព័រ HatchGrab យើងសុំអាសយដ្ឋានអ៊ីមែលរបស់អ្នក។ យើងប្រើវាដើម្បីផ្ញើតំណទៅកាន់ដេម៉ូរបស់អ្នក ហើយអាចទាក់ទងអ្នកអំពីការរៀបចំ HatchGrab។ យើងធ្វើដូច្នេះដោយសារវាជាផលប្រយោជន៍ស្របច្បាប់របស់យើង ក្នុងការតាមដានដេម៉ូដែលអ្នកបានស្នើសុំ។ ប្រសិនបើអ្នកធីក “ផ្ញើគន្លឹះ និងព័ត៌មានពី HatchGrab មកខ្ញុំម្តងម្កាល” យើងក៏នឹងផ្ញើគន្លឹះ និងព័ត៌មានម្តងម្កាលមកអ្នកដែរ ដោយផ្អែកលើការយល់ព្រមរបស់អ្នក។ អ្នកអាចឈប់ជាវបានគ្រប់ពេល ហើយការមិនធីកវាមិនប៉ះពាល់ដល់ដេម៉ូរបស់អ្នកទេ។\n\n"
+   ]
+  ],
+  "content/legal/ko-KR/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# 개인정보 처리방침\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# 개인정보 처리방침\n"
+   ],
+   [
+    "HatchGrab 웹사이트에서 데모를 만드실 때 당사는 귀하의 이메일 주소를 요청합니다. 당사는 이를 이용하여 귀하에게 데모 링크를 보내며, HatchGrab 설정과 관련하여 귀하에게 연락할 수 있습니다. 이는 귀하가 요청하신 데모에 대해 후속 연락을 하는 것이 당사의 정당한 이익에 해당하기 때문입니다. \"HatchGrab의 유용한 팁과 소식을 가끔 받겠습니다\"에 체크하시면, 귀하의 동의에 근거하여 가끔 팁과 소식도 보내 드립니다. 귀하는 언제든지 수신을 거부할 수 있으며, 체크하지 않으셔도 데모 이용에는 영향이 없습니다.\n\n데모 체험 후 당사 창업자가 궁금하신 점이 있는지 여쭤보기 위해 귀하에게 이메일을 한 통 보낼 수 있습니다.\n\n",
+    "HatchGrab 웹사이트에서 데모를 만드실 때 당사는 귀하의 이메일 주소를 요청합니다. 당사는 이를 이용하여 귀하에게 데모 링크를 보내며, HatchGrab 설정과 관련하여 귀하에게 연락할 수 있습니다. 이는 귀하가 요청하신 데모에 대해 후속 연락을 하는 것이 당사의 정당한 이익에 해당하기 때문입니다. \"HatchGrab의 유용한 팁과 소식을 가끔 받겠습니다\"에 체크하시면, 귀하의 동의에 근거하여 가끔 팁과 소식도 보내 드립니다. 귀하는 언제든지 수신을 거부할 수 있으며, 체크하지 않으셔도 데모 이용에는 영향이 없습니다.\n\n"
+   ]
+  ],
+  "content/legal/lo-LA/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ\n"
+   ],
+   [
+    "ເມື່ອທ່ານສ້າງເດໂມຈາກເວັບໄຊ HatchGrab ພວກເຮົາຈະຂໍທີ່ຢູ່ອີເມວຂອງທ່ານ. ພວກເຮົາໃຊ້ມັນເພື່ອສົ່ງລິ້ງເດໂມຂອງທ່ານໃຫ້ທ່ານ ແລະ ອາດຈະຕິດຕໍ່ທ່ານກ່ຽວກັບການຕັ້ງຄ່າ HatchGrab. ພວກເຮົາເຮັດແບບນີ້ ເພາະມັນເປັນຜົນປະໂຫຍດອັນຊອບທຳຂອງພວກເຮົາທີ່ຈະຕິດຕາມຜົນເດໂມທີ່ທ່ານໄດ້ຂໍ. ຖ້າທ່ານໝາຍຖືກ “ສົ່ງຄຳແນະນຳ ແລະ ຂ່າວສານຈາກ HatchGrab ໃຫ້ຂ້ອຍເປັນບາງຄັ້ງ” ພວກເຮົາຈະສົ່ງຄຳແນະນຳ ແລະ ຂ່າວສານໃຫ້ທ່ານເປັນບາງຄັ້ງນຳອີກ ໂດຍອີງໃສ່ຄວາມຍິນຍອມຂອງທ່ານ. ທ່ານສາມາດຍົກເລີກການຮັບໄດ້ທຸກເວລາ ແລະ ການບໍ່ໝາຍຖືກບໍ່ມີຜົນຕໍ່ເດໂມຂອງທ່ານ.\n\nຫຼັງຈາກທີ່ທ່ານລອງໃຊ້ເດໂມແລ້ວ ຜູ້ກໍ່ຕັ້ງຂອງພວກເຮົາອາດຈະສົ່ງອີເມວຫາທ່ານໜຶ່ງສະບັບ ເພື່ອຖາມວ່າທ່ານມີຄຳຖາມຫຍັງບໍ່.\n\n",
+    "ເມື່ອທ່ານສ້າງເດໂມຈາກເວັບໄຊ HatchGrab ພວກເຮົາຈະຂໍທີ່ຢູ່ອີເມວຂອງທ່ານ. ພວກເຮົາໃຊ້ມັນເພື່ອສົ່ງລິ້ງເດໂມຂອງທ່ານໃຫ້ທ່ານ ແລະ ອາດຈະຕິດຕໍ່ທ່ານກ່ຽວກັບການຕັ້ງຄ່າ HatchGrab. ພວກເຮົາເຮັດແບບນີ້ ເພາະມັນເປັນຜົນປະໂຫຍດອັນຊອບທຳຂອງພວກເຮົາທີ່ຈະຕິດຕາມຜົນເດໂມທີ່ທ່ານໄດ້ຂໍ. ຖ້າທ່ານໝາຍຖືກ “ສົ່ງຄຳແນະນຳ ແລະ ຂ່າວສານຈາກ HatchGrab ໃຫ້ຂ້ອຍເປັນບາງຄັ້ງ” ພວກເຮົາຈະສົ່ງຄຳແນະນຳ ແລະ ຂ່າວສານໃຫ້ທ່ານເປັນບາງຄັ້ງນຳອີກ ໂດຍອີງໃສ່ຄວາມຍິນຍອມຂອງທ່ານ. ທ່ານສາມາດຍົກເລີກການຮັບໄດ້ທຸກເວລາ ແລະ ການບໍ່ໝາຍຖືກບໍ່ມີຜົນຕໍ່ເດໂມຂອງທ່ານ.\n\n"
+   ]
+  ],
+  "content/legal/lt-LT/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Privatumo politika\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Privatumo politika\n"
+   ],
+   [
+    "Kai HatchGrab svetainėje kuriate demonstracinę versiją, paprašome jūsų el. pašto adreso. Jį naudojame tam, kad atsiųstume jums nuorodą į jūsų demonstracinę versiją, ir galime susisiekti su jumis dėl HatchGrab nustatymo; tai darome todėl, kad mūsų teisėtas interesas yra pratęsti bendravimą dėl demonstracinės versijos, kurios paprašėte. Jei pažymite „Kartkartėmis siųskite man HatchGrab patarimus ir naujienas“, taip pat retkarčiais siųsime jums patarimų ir naujienų, remdamiesi jūsų sutikimu; atsisakyti prenumeratos galite bet kada, o jei to nepažymėsite, tai neturės įtakos jūsų demonstracinei versijai.\n\nIšbandę demonstracinę versiją, galite gauti vieną mūsų įkūrėjo el. laišką, kuriame jis paklaus, ar turite klausimų.\n\n",
+    "Kai HatchGrab svetainėje kuriate demonstracinę versiją, paprašome jūsų el. pašto adreso. Jį naudojame tam, kad atsiųstume jums nuorodą į jūsų demonstracinę versiją, ir galime susisiekti su jumis dėl HatchGrab nustatymo; tai darome todėl, kad mūsų teisėtas interesas yra pratęsti bendravimą dėl demonstracinės versijos, kurios paprašėte. Jei pažymite „Kartkartėmis siųskite man HatchGrab patarimus ir naujienas“, taip pat retkarčiais siųsime jums patarimų ir naujienų, remdamiesi jūsų sutikimu; atsisakyti prenumeratos galite bet kada, o jei to nepažymėsite, tai neturės įtakos jūsų demonstracinei versijai.\n\n"
+   ]
+  ],
+  "content/legal/lv-LV/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Privātuma politika\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Privātuma politika\n"
+   ],
+   [
+    "Kad jūs izveidojat demo HatchGrab tīmekļvietnē, mēs lūdzam jūsu e-pasta adresi. Mēs to izmantojam, lai nosūtītu jums saiti uz jūsu demo, un varam sazināties ar jums par HatchGrab iestatīšanu; mēs to darām, jo mūsu leģitīmajās interesēs ir sekot līdzi demo, ko jūs pieprasījāt. Ja atzīmējat „Laiku pa laikam sūtiet man HatchGrab padomus un jaunumus“, mēs, pamatojoties uz jūsu piekrišanu, laiku pa laikam sūtīsim jums arī padomus un jaunumus; jūs jebkurā laikā varat atteikties no to saņemšanas, un, ja to neatzīmējat, tas neietekmē jūsu demo.\n\nPēc jūsu demo mūsu dibinātājs var jums nosūtīt vienu e-pastu, lai pajautātu, vai jums ir kādi jautājumi.\n\n",
+    "Kad jūs izveidojat demo HatchGrab tīmekļvietnē, mēs lūdzam jūsu e-pasta adresi. Mēs to izmantojam, lai nosūtītu jums saiti uz jūsu demo, un varam sazināties ar jums par HatchGrab iestatīšanu; mēs to darām, jo mūsu leģitīmajās interesēs ir sekot līdzi demo, ko jūs pieprasījāt. Ja atzīmējat „Laiku pa laikam sūtiet man HatchGrab padomus un jaunumus“, mēs, pamatojoties uz jūsu piekrišanu, laiku pa laikam sūtīsim jums arī padomus un jaunumus; jūs jebkurā laikā varat atteikties no to saņemšanas, un, ja to neatzīmējat, tas neietekmē jūsu demo.\n\n"
+   ]
+  ],
+  "content/legal/mk-MK/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Политика за приватност\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Политика за приватност\n"
+   ],
+   [
+    "Кога создавате демо верзија од веб-страницата на HatchGrab, ја бараме вашата адреса на е-пошта. Ја користиме за да ви испратиме линк до вашата демо верзија и може да стапиме во контакт со вас во врска со поставувањето на HatchGrab; го правиме тоа затоа што е наш легитимен интерес да продолжиме во врска со демо верзијата што сте ја побарале. Ако штиклирате „Испраќајте ми повремени совети и новости од HatchGrab“, ќе ви испраќаме и повремени совети и новости, врз основа на вашата согласност; можете да се откажете од претплатата во секое време, а ако не штиклирате, тоа не влијае на вашата демо верзија.\n\nОткако ќе ја пробате демо верзијата, нашиот основач може да ви испрати една е-порака за да ве праша дали имате прашања.\n\n",
+    "Кога создавате демо верзија од веб-страницата на HatchGrab, ја бараме вашата адреса на е-пошта. Ја користиме за да ви испратиме линк до вашата демо верзија и може да стапиме во контакт со вас во врска со поставувањето на HatchGrab; го правиме тоа затоа што е наш легитимен интерес да продолжиме во врска со демо верзијата што сте ја побарале. Ако штиклирате „Испраќајте ми повремени совети и новости од HatchGrab“, ќе ви испраќаме и повремени совети и новости, врз основа на вашата согласност; можете да се откажете од претплатата во секое време, а ако не штиклирате, тоа не влијае на вашата демо верзија.\n\n"
+   ]
+  ],
+  "content/legal/mn-MN/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Нууцлалын бодлого\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Нууцлалын бодлого\n"
+   ],
+   [
+    "Та HatchGrab-ийн вэбсайтаас демо үүсгэхэд бид таны имэйл хаягийг асууна. Бид үүнийг танд демоны холбоос илгээхэд ашиглах бөгөөд HatchGrab-ийг тохируулах талаар тантай холбогдож магадгүй; таны хүссэн демогийн дагуу эргэж холбогдох нь бидний хууль ёсны ашиг сонирхолд нийцдэг тул бид ингэдэг. Хэрэв та “HatchGrab-аас хааяа зөвлөгөө, мэдээ илгээх” гэснийг чагтлавал бид таны зөвшөөрөлд үндэслэн танд хааяа зөвлөгөө, мэдээ илгээнэ; та хүссэн үедээ бүртгэлээс гарах боломжтой бөгөөд чагтлахгүй байх нь таны демод нөлөөлөхгүй.\n\nДемо туршсаны дараа манай үүсгэн байгуулагч танд асуух зүйл байгаа эсэхийг асуухаар нэг имэйл илгээж магадгүй.\n\n",
+    "Та HatchGrab-ийн вэбсайтаас демо үүсгэхэд бид таны имэйл хаягийг асууна. Бид үүнийг танд демоны холбоос илгээхэд ашиглах бөгөөд HatchGrab-ийг тохируулах талаар тантай холбогдож магадгүй; таны хүссэн демогийн дагуу эргэж холбогдох нь бидний хууль ёсны ашиг сонирхолд нийцдэг тул бид ингэдэг. Хэрэв та “HatchGrab-аас хааяа зөвлөгөө, мэдээ илгээх” гэснийг чагтлавал бид таны зөвшөөрөлд үндэслэн танд хааяа зөвлөгөө, мэдээ илгээнэ; та хүссэн үедээ бүртгэлээс гарах боломжтой бөгөөд чагтлахгүй байх нь таны демод нөлөөлөхгүй.\n\n"
+   ]
+  ],
+  "content/legal/ms-MY/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Dasar Privasi\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Dasar Privasi\n"
+   ],
+   [
+    "Apabila anda membina demo dari laman web HatchGrab, kami meminta alamat e-mel anda. Kami menggunakannya untuk menghantar pautan ke demo anda dan mungkin menghubungi anda tentang penyediaan HatchGrab; kami berbuat demikian kerana ia adalah kepentingan sah kami untuk membuat susulan terhadap demo yang anda minta. Jika anda menandakan \"Hantar tip dan berita daripada HatchGrab kepada saya sekali-sekala\", kami juga akan menghantar tip dan berita kepada anda sekali-sekala, berdasarkan persetujuan anda; anda boleh berhenti melanggan pada bila-bila masa, dan tidak menandakannya tidak menjejaskan demo anda.\n\nSelepas demo anda, pengasas kami mungkin menghantar satu e-mel kepada anda untuk bertanya sama ada anda mempunyai sebarang soalan.\n\n",
+    "Apabila anda membina demo dari laman web HatchGrab, kami meminta alamat e-mel anda. Kami menggunakannya untuk menghantar pautan ke demo anda dan mungkin menghubungi anda tentang penyediaan HatchGrab; kami berbuat demikian kerana ia adalah kepentingan sah kami untuk membuat susulan terhadap demo yang anda minta. Jika anda menandakan \"Hantar tip dan berita daripada HatchGrab kepada saya sekali-sekala\", kami juga akan menghantar tip dan berita kepada anda sekali-sekala, berdasarkan persetujuan anda; anda boleh berhenti melanggan pada bila-bila masa, dan tidak menandakannya tidak menjejaskan demo anda.\n\n"
+   ]
+  ],
+  "content/legal/nb-NO/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Personvernerklæring\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Personvernerklæring\n"
+   ],
+   [
+    "Når du lager en demo fra HatchGrabs nettsted, ber vi om e-postadressen din. Vi bruker den til å sende deg en lenke til demoen din og kan kontakte deg om å sette opp HatchGrab; dette gjør vi fordi det er i vår berettigede interesse å følge opp en demo du har bedt om. Hvis du krysser av for «Send meg tips og nyheter fra HatchGrab av og til», sender vi deg også tips og nyheter av og til, basert på samtykket ditt; du kan når som helst melde deg av, og det påvirker ikke demoen din om du lar være å krysse av.\n\nEtter demoen din kan gründeren vår sende deg én e-post for å høre om du har noen spørsmål.\n\n",
+    "Når du lager en demo fra HatchGrabs nettsted, ber vi om e-postadressen din. Vi bruker den til å sende deg en lenke til demoen din og kan kontakte deg om å sette opp HatchGrab; dette gjør vi fordi det er i vår berettigede interesse å følge opp en demo du har bedt om. Hvis du krysser av for «Send meg tips og nyheter fra HatchGrab av og til», sender vi deg også tips og nyheter av og til, basert på samtykket ditt; du kan når som helst melde deg av, og det påvirker ikke demoen din om du lar være å krysse av.\n\n"
+   ]
+  ],
+  "content/legal/ne-NP/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# गोपनीयता नीति\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# गोपनीयता नीति\n"
+   ],
+   [
+    "तपाईंले HatchGrab वेबसाइटबाट डेमो बनाउँदा, हामी तपाईंको इमेल ठेगाना माग्छौँ। हामी यसलाई तपाईंको डेमोको लिङ्क पठाउन प्रयोग गर्छौँ र HatchGrab सेटअप गर्नेबारे तपाईंलाई सम्पर्क गर्न सक्छौँ; तपाईंले मागेको डेमोको फलोअप गर्नु हाम्रो वैध हितमा भएकाले हामी यसो गर्छौँ। तपाईंले “मलाई HatchGrab बाट कहिलेकाहीँ सुझाव र समाचार पठाउनुहोस्” मा टिक लगाउनुभयो भने, तपाईंको सहमतिका आधारमा हामी तपाईंलाई कहिलेकाहीँ सुझाव र समाचार पनि पठाउनेछौँ; तपाईं जुनसुकै बेला अनसब्स्क्राइब गर्न सक्नुहुन्छ, र टिक नलगाउँदा तपाईंको डेमोमा कुनै असर पर्दैन।\n\nतपाईंको डेमोपछि, तपाईंका कुनै प्रश्न छन् कि भनेर सोध्न हाम्रो संस्थापकले तपाईंलाई एउटा इमेल पठाउन सक्छन्।\n\n",
+    "तपाईंले HatchGrab वेबसाइटबाट डेमो बनाउँदा, हामी तपाईंको इमेल ठेगाना माग्छौँ। हामी यसलाई तपाईंको डेमोको लिङ्क पठाउन प्रयोग गर्छौँ र HatchGrab सेटअप गर्नेबारे तपाईंलाई सम्पर्क गर्न सक्छौँ; तपाईंले मागेको डेमोको फलोअप गर्नु हाम्रो वैध हितमा भएकाले हामी यसो गर्छौँ। तपाईंले “मलाई HatchGrab बाट कहिलेकाहीँ सुझाव र समाचार पठाउनुहोस्” मा टिक लगाउनुभयो भने, तपाईंको सहमतिका आधारमा हामी तपाईंलाई कहिलेकाहीँ सुझाव र समाचार पनि पठाउनेछौँ; तपाईं जुनसुकै बेला अनसब्स्क्राइब गर्न सक्नुहुन्छ, र टिक नलगाउँदा तपाईंको डेमोमा कुनै असर पर्दैन।\n\n"
+   ]
+  ],
+  "content/legal/nl-NL/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Privacybeleid\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Privacybeleid\n"
+   ],
+   [
+    "Wanneer u via de website van HatchGrab een demo maakt, vragen wij om uw e-mailadres. Wij gebruiken dit om u een link naar uw demo te sturen en kunnen contact met u opnemen over het instellen van HatchGrab; wij doen dit omdat het in ons gerechtvaardigd belang is om op te volgen dat u om een demo hebt gevraagd. Als u \"Stuur me af en toe tips en nieuws van HatchGrab\" aanvinkt, sturen wij u op basis van uw toestemming ook af en toe tips en nieuws; u kunt zich op elk moment afmelden, en als u het vakje niet aanvinkt, heeft dat geen gevolgen voor uw demo.\n\nNa uw demo kan onze oprichter u één e-mail sturen om te horen of u nog vragen hebt.\n\n",
+    "Wanneer u via de website van HatchGrab een demo maakt, vragen wij om uw e-mailadres. Wij gebruiken dit om u een link naar uw demo te sturen en kunnen contact met u opnemen over het instellen van HatchGrab; wij doen dit omdat het in ons gerechtvaardigd belang is om op te volgen dat u om een demo hebt gevraagd. Als u \"Stuur me af en toe tips en nieuws van HatchGrab\" aanvinkt, sturen wij u op basis van uw toestemming ook af en toe tips en nieuws; u kunt zich op elk moment afmelden, en als u het vakje niet aanvinkt, heeft dat geen gevolgen voor uw demo.\n\n"
+   ]
+  ],
+  "content/legal/pl-PL/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Polityka prywatności\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Polityka prywatności\n"
+   ],
+   [
+    "Gdy tworzą Państwo demo na stronie internetowej HatchGrab, prosimy o podanie adresu e-mail. Wykorzystujemy go, aby wysłać Państwu link do demo, i możemy kontaktować się z Państwem w sprawie uruchomienia HatchGrab; robimy to, ponieważ w naszym prawnie uzasadnionym interesie leży nawiązanie kontaktu w sprawie demo, o które Państwo poprosili. Jeśli zaznaczą Państwo opcję „Wysyłaj mi od czasu do czasu porady i nowości od HatchGrab”, będziemy również wysyłać Państwu od czasu do czasu porady i nowości na podstawie Państwa zgody; mogą Państwo w każdej chwili zrezygnować z ich otrzymywania, a niezaznaczenie tej opcji nie ma wpływu na Państwa demo.\n\nPo zakończeniu demo nasz założyciel może wysłać Państwu jedną wiadomość e-mail, aby dowiedzieć się, czy mają Państwo jakieś pytania.\n\n",
+    "Gdy tworzą Państwo demo na stronie internetowej HatchGrab, prosimy o podanie adresu e-mail. Wykorzystujemy go, aby wysłać Państwu link do demo, i możemy kontaktować się z Państwem w sprawie uruchomienia HatchGrab; robimy to, ponieważ w naszym prawnie uzasadnionym interesie leży nawiązanie kontaktu w sprawie demo, o które Państwo poprosili. Jeśli zaznaczą Państwo opcję „Wysyłaj mi od czasu do czasu porady i nowości od HatchGrab”, będziemy również wysyłać Państwu od czasu do czasu porady i nowości na podstawie Państwa zgody; mogą Państwo w każdej chwili zrezygnować z ich otrzymywania, a niezaznaczenie tej opcji nie ma wpływu na Państwa demo.\n\n"
+   ]
+  ],
+  "content/legal/privacy-policy.md": [
+   [
+    "\n**Last updated:** 7 December 2026\n\n",
+    "\n**Last updated:** 27 November 2026\n\n"
+   ],
+   [
+    "When you build a demo from the HatchGrab website, we ask for your email address. We use it to send you a link to your demo and may contact you about setting up HatchGrab; we do this because it is in our legitimate interest to follow up on a demo you asked for. If you tick \"Send me occasional tips and news from HatchGrab\", we will also send you occasional tips and news, based on your consent; you can unsubscribe at any time, and not ticking it does not affect your demo.\n\nAfter your demo, our founder may send you one email to ask if you have any questions.\n\n",
+    "When you build a demo from the HatchGrab website, we ask for your email address. We use it to send you a link to your demo and may contact you about setting up HatchGrab; we do this because it is in our legitimate interest to follow up on a demo you asked for. If you tick \"Send me occasional tips and news from HatchGrab\", we will also send you occasional tips and news, based on your consent; you can unsubscribe at any time, and not ticking it does not affect your demo.\n\n"
+   ]
+  ],
+  "content/legal/pt-BR/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Política de Privacidade\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Política de Privacidade\n"
+   ],
+   [
+    "Quando você cria uma demonstração no site do HatchGrab, pedimos o seu endereço de e-mail. Nós o utilizamos para enviar a você um link para a sua demonstração e podemos entrar em contato com você sobre a configuração do HatchGrab; fazemos isso porque é do nosso legítimo interesse dar seguimento a uma demonstração que você pediu. Se você marcar “Quero receber dicas e novidades do HatchGrab de vez em quando”, também enviaremos a você dicas e novidades ocasionais, com base no seu consentimento; você pode cancelar a inscrição a qualquer momento, e não marcar essa opção não afeta a sua demonstração.\n\nDepois da sua demonstração, nosso fundador poderá enviar a você um e-mail para perguntar se você tem alguma dúvida.\n\n",
+    "Quando você cria uma demonstração no site do HatchGrab, pedimos o seu endereço de e-mail. Nós o utilizamos para enviar a você um link para a sua demonstração e podemos entrar em contato com você sobre a configuração do HatchGrab; fazemos isso porque é do nosso legítimo interesse dar seguimento a uma demonstração que você pediu. Se você marcar “Quero receber dicas e novidades do HatchGrab de vez em quando”, também enviaremos a você dicas e novidades ocasionais, com base no seu consentimento; você pode cancelar a inscrição a qualquer momento, e não marcar essa opção não afeta a sua demonstração.\n\n"
+   ]
+  ],
+  "content/legal/pt-PT/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Política de Privacidade\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Política de Privacidade\n"
+   ],
+   [
+    "Quando cria uma demonstração a partir do website do HatchGrab, pedimos o seu endereço de email. Utilizamo-lo para lhe enviar um link para a sua demonstração e podemos contactá-lo sobre a configuração do HatchGrab; fazemo-lo porque é do nosso interesse legítimo dar seguimento a uma demonstração que pediu. Se assinalar «Enviem-me ocasionalmente dicas e novidades do HatchGrab», enviar-lhe-emos também, ocasionalmente, dicas e novidades, com base no seu consentimento; pode cancelar a subscrição a qualquer momento, e não assinalar essa opção não afeta a sua demonstração.\n\nApós a sua demonstração, o nosso fundador poderá enviar-lhe um único email a perguntar se tem alguma dúvida.\n\n",
+    "Quando cria uma demonstração a partir do website do HatchGrab, pedimos o seu endereço de email. Utilizamo-lo para lhe enviar um link para a sua demonstração e podemos contactá-lo sobre a configuração do HatchGrab; fazemo-lo porque é do nosso interesse legítimo dar seguimento a uma demonstração que pediu. Se assinalar «Enviem-me ocasionalmente dicas e novidades do HatchGrab», enviar-lhe-emos também, ocasionalmente, dicas e novidades, com base no seu consentimento; pode cancelar a subscrição a qualquer momento, e não assinalar essa opção não afeta a sua demonstração.\n\n"
+   ]
+  ],
+  "content/legal/ro-RO/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Politica de confidențialitate\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Politica de confidențialitate\n"
+   ],
+   [
+    "Atunci când construiți un demo de pe site-ul HatchGrab, vă cerem adresa de e-mail. O utilizăm pentru a vă trimite un link către demo-ul dumneavoastră și vă putem contacta în legătură cu configurarea HatchGrab; facem acest lucru deoarece avem un interes legitim să dăm curs unui demo pe care l-ați solicitat. Dacă bifați „Trimiteți-mi din când în când sfaturi și noutăți de la HatchGrab”, vă vom trimite și sfaturi și noutăți ocazionale, pe baza consimțământului dumneavoastră; vă puteți dezabona în orice moment, iar faptul că nu bifați această opțiune nu afectează demo-ul dumneavoastră.\n\nDupă demo, fondatorul nostru vă poate trimite un singur e-mail pentru a afla dacă aveți întrebări.\n\n",
+    "Atunci când construiți un demo de pe site-ul HatchGrab, vă cerem adresa de e-mail. O utilizăm pentru a vă trimite un link către demo-ul dumneavoastră și vă putem contacta în legătură cu configurarea HatchGrab; facem acest lucru deoarece avem un interes legitim să dăm curs unui demo pe care l-ați solicitat. Dacă bifați „Trimiteți-mi din când în când sfaturi și noutăți de la HatchGrab”, vă vom trimite și sfaturi și noutăți ocazionale, pe baza consimțământului dumneavoastră; vă puteți dezabona în orice moment, iar faptul că nu bifați această opțiune nu afectează demo-ul dumneavoastră.\n\n"
+   ]
+  ],
+  "content/legal/ru-KZ/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Политика конфиденциальности\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Политика конфиденциальности\n"
+   ],
+   [
+    "Когда Вы создаёте демо на сайте HatchGrab, мы просим указать адрес электронной почты. Мы используем его, чтобы отправить Вам ссылку на демо, и можем связаться с Вами по поводу настройки HatchGrab; мы делаем это, потому что в наших законных интересах продолжить общение по демо, которое Вы запросили. Если Вы отметите «Присылайте мне иногда советы и новости HatchGrab», мы также будем иногда присылать Вам советы и новости на основании Вашего согласия; Вы можете отписаться в любой момент, а если не отмечать этот пункт, это никак не повлияет на Ваше демо.\n\nПосле демо наш основатель может отправить Вам одно письмо, чтобы спросить, есть ли у Вас вопросы.\n\n",
+    "Когда Вы создаёте демо на сайте HatchGrab, мы просим указать адрес электронной почты. Мы используем его, чтобы отправить Вам ссылку на демо, и можем связаться с Вами по поводу настройки HatchGrab; мы делаем это, потому что в наших законных интересах продолжить общение по демо, которое Вы запросили. Если Вы отметите «Присылайте мне иногда советы и новости HatchGrab», мы также будем иногда присылать Вам советы и новости на основании Вашего согласия; Вы можете отписаться в любой момент, а если не отмечать этот пункт, это никак не повлияет на Ваше демо.\n\n"
+   ]
+  ],
+  "content/legal/si-LK/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# පෞද්ගලිකත්ව ප්‍රතිපත්තිය\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# පෞද්ගලිකත්ව ප්‍රතිපත්තිය\n"
+   ],
+   [
+    "ඔබ HatchGrab වෙබ් අඩවියෙන් ඩෙමෝවක් සාදන විට, අපි ඔබේ ඊමේල් ලිපිනය ඉල්ලමු. අපි එය භාවිත කරන්නේ ඔබේ ඩෙමෝවට සබැඳියක් ඔබට යැවීමට වන අතර, HatchGrab පිහිටුවීම ගැන අපි ඔබ හා සම්බන්ධ විය හැක; ඔබ ඉල්ලූ ඩෙමෝවක් පිළිබඳව පසු විපරම් කිරීම අපේ නීත්‍යනුකූල අවශ්‍යතාවක් වන නිසා අපි මෙය කරමු. ඔබ “HatchGrab වෙතින් කලින් කලට ඉඟි සහ පුවත් මට එවන්න” යන්න සලකුණු කළහොත්, ඔබේ කැමැත්ත මත, අපි ඔබට කලින් කලට ඉඟි සහ පුවත් ද එවන්නෙමු; ඔබට ඕනෑම වේලාවක දායකත්වයෙන් ඉවත් විය හැකි අතර, එය සලකුණු නොකිරීම ඔබේ ඩෙමෝවට බලපාන්නේ නැත.\n\nඔබේ ඩෙමෝවෙන් පසු, ඔබට කිසියම් ප්‍රශ්නයක් තිබේදැයි විමසීමට අපේ නිර්මාතෘ ඔබට එක් ඊමේල් පණිවිඩයක් එවිය හැක.\n\n",
+    "ඔබ HatchGrab වෙබ් අඩවියෙන් ඩෙමෝවක් සාදන විට, අපි ඔබේ ඊමේල් ලිපිනය ඉල්ලමු. අපි එය භාවිත කරන්නේ ඔබේ ඩෙමෝවට සබැඳියක් ඔබට යැවීමට වන අතර, HatchGrab පිහිටුවීම ගැන අපි ඔබ හා සම්බන්ධ විය හැක; ඔබ ඉල්ලූ ඩෙමෝවක් පිළිබඳව පසු විපරම් කිරීම අපේ නීත්‍යනුකූල අවශ්‍යතාවක් වන නිසා අපි මෙය කරමු. ඔබ “HatchGrab වෙතින් කලින් කලට ඉඟි සහ පුවත් මට එවන්න” යන්න සලකුණු කළහොත්, ඔබේ කැමැත්ත මත, අපි ඔබට කලින් කලට ඉඟි සහ පුවත් ද එවන්නෙමු; ඔබට ඕනෑම වේලාවක දායකත්වයෙන් ඉවත් විය හැකි අතර, එය සලකුණු නොකිරීම ඔබේ ඩෙමෝවට බලපාන්නේ නැත.\n\n"
+   ]
+  ],
+  "content/legal/sk-SK/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Zásady ochrany osobných údajov\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Zásady ochrany osobných údajov\n"
+   ],
+   [
+    "Keď si na webovej stránke HatchGrab vytvoríte ukážku, požiadame vás o vašu e-mailovú adresu. Použijeme ju na zaslanie odkazu na vašu ukážku a môžeme vás kontaktovať v súvislosti so zavedením HatchGrab; robíme tak preto, že je v našom oprávnenom záujme nadviazať na ukážku, o ktorú ste požiadali. Ak zaškrtnete „Posielajte mi občas tipy a novinky od HatchGrab“, budeme vám na základe vášho súhlasu posielať aj občasné tipy a novinky; odber môžete kedykoľvek zrušiť a ak políčko nezaškrtnete, na vašu ukážku to nemá vplyv.\n\nPo vyskúšaní ukážky vám náš zakladateľ môže poslať jeden e-mail, aby zistil, či máte nejaké otázky.\n\n",
+    "Keď si na webovej stránke HatchGrab vytvoríte ukážku, požiadame vás o vašu e-mailovú adresu. Použijeme ju na zaslanie odkazu na vašu ukážku a môžeme vás kontaktovať v súvislosti so zavedením HatchGrab; robíme tak preto, že je v našom oprávnenom záujme nadviazať na ukážku, o ktorú ste požiadali. Ak zaškrtnete „Posielajte mi občas tipy a novinky od HatchGrab“, budeme vám na základe vášho súhlasu posielať aj občasné tipy a novinky; odber môžete kedykoľvek zrušiť a ak políčko nezaškrtnete, na vašu ukážku to nemá vplyv.\n\n"
+   ]
+  ],
+  "content/legal/sl-SI/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Politika zasebnosti\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Politika zasebnosti\n"
+   ],
+   [
+    "Ko na spletnem mestu HatchGrab pripravite predstavitev, vas prosimo za e-poštni naslov. Uporabimo ga, da vam pošljemo povezavo do vaše predstavitve, in lahko stopimo v stik z vami glede nastavitve HatchGrab; to počnemo, ker je v našem zakonitem interesu, da se odzovemo na predstavitev, ki ste jo zahtevali. Če označite „Občasno mi pošljite nasvete in novice HatchGrab“, vam bomo na podlagi vaše privolitve pošiljali tudi občasne nasvete in novice; od prejemanja se lahko kadar koli odjavite, če pa polja ne označite, to ne vpliva na vašo predstavitev.\n\nPo vaši predstavitvi vam lahko naš ustanovitelj pošlje eno e-poštno sporočilo, v katerem vas vpraša, ali imate kakšna vprašanja.\n\n",
+    "Ko na spletnem mestu HatchGrab pripravite predstavitev, vas prosimo za e-poštni naslov. Uporabimo ga, da vam pošljemo povezavo do vaše predstavitve, in lahko stopimo v stik z vami glede nastavitve HatchGrab; to počnemo, ker je v našem zakonitem interesu, da se odzovemo na predstavitev, ki ste jo zahtevali. Če označite „Občasno mi pošljite nasvete in novice HatchGrab“, vam bomo na podlagi vaše privolitve pošiljali tudi občasne nasvete in novice; od prejemanja se lahko kadar koli odjavite, če pa polja ne označite, to ne vpliva na vašo predstavitev.\n\n"
+   ]
+  ],
+  "content/legal/sq-AL/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Politika e privatësisë\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Politika e privatësisë\n"
+   ],
+   [
+    "Kur krijoni një demo nga faqja e internetit e HatchGrab, ju kërkojmë adresën e email-it. E përdorim për t’ju dërguar një lidhje për demon tuaj dhe mund t’ju kontaktojmë për konfigurimin e HatchGrab; këtë e bëjmë sepse është në interesin tonë legjitim të ndjekim një demo që keni kërkuar. Nëse shënoni “Më dërgoni herë pas here këshilla dhe lajme nga HatchGrab”, do t’ju dërgojmë gjithashtu herë pas here këshilla dhe lajme, në bazë të pëlqimit tuaj; mund të çregjistroheni në çdo kohë, dhe nëse nuk e shënoni, kjo nuk ndikon në demon tuaj.\n\nPas demos suaj, themeluesi ynë mund t’ju dërgojë një email për t’ju pyetur nëse keni ndonjë pyetje.\n\n",
+    "Kur krijoni një demo nga faqja e internetit e HatchGrab, ju kërkojmë adresën e email-it. E përdorim për t’ju dërguar një lidhje për demon tuaj dhe mund t’ju kontaktojmë për konfigurimin e HatchGrab; këtë e bëjmë sepse është në interesin tonë legjitim të ndjekim një demo që keni kërkuar. Nëse shënoni “Më dërgoni herë pas here këshilla dhe lajme nga HatchGrab”, do t’ju dërgojmë gjithashtu herë pas here këshilla dhe lajme, në bazë të pëlqimit tuaj; mund të çregjistroheni në çdo kohë, dhe nëse nuk e shënoni, kjo nuk ndikon në demon tuaj.\n\n"
+   ]
+  ],
+  "content/legal/sr-RS/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Politika privatnosti\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Politika privatnosti\n"
+   ],
+   [
+    "Kada napravite demo na veb-sajtu HatchGrab, tražimo vašu adresu e-pošte. Koristimo je da vam pošaljemo link do vašeg demoa i možemo vas kontaktirati u vezi sa podešavanjem HatchGrab-a; to činimo jer je u našem legitimnom interesu da se javimo povodom demoa koji ste zatražili. Ako označite „Šaljite mi povremeno savete i novosti od HatchGrab-a”, slaćemo vam i povremene savete i novosti, na osnovu vašeg pristanka; odjavu možete izvršiti u bilo kom trenutku, a ako polje ne označite, to ne utiče na vaš demo.\n\nNakon vašeg demoa naš osnivač može da vam pošalje jednu poruku e-poštom kako bi vas pitao da li imate neka pitanja.\n\n",
+    "Kada napravite demo na veb-sajtu HatchGrab, tražimo vašu adresu e-pošte. Koristimo je da vam pošaljemo link do vašeg demoa i možemo vas kontaktirati u vezi sa podešavanjem HatchGrab-a; to činimo jer je u našem legitimnom interesu da se javimo povodom demoa koji ste zatražili. Ako označite „Šaljite mi povremeno savete i novosti od HatchGrab-a”, slaćemo vam i povremene savete i novosti, na osnovu vašeg pristanka; odjavu možete izvršiti u bilo kom trenutku, a ako polje ne označite, to ne utiče na vaš demo.\n\n"
+   ]
+  ],
+  "content/legal/sv-SE/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Integritetspolicy\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Integritetspolicy\n"
+   ],
+   [
+    "När du skapar en demo från HatchGrabs webbplats ber vi om din e-postadress. Vi använder den för att skicka dig en länk till din demo och kan komma att kontakta dig om att sätta upp HatchGrab; vi gör detta eftersom det ligger i vårt berättigade intresse att följa upp en demo som du har bett om. Om du kryssar i ”Skicka mig tips och nyheter från HatchGrab då och då” skickar vi dig också tips och nyheter då och då, på grundval av ditt samtycke; du kan när som helst avregistrera dig, och om du inte kryssar i rutan påverkar det inte din demo.\n\nEfter din demo kan vår grundare skicka ett enda e-postmeddelande till dig för att höra om du har några frågor.\n\n",
+    "När du skapar en demo från HatchGrabs webbplats ber vi om din e-postadress. Vi använder den för att skicka dig en länk till din demo och kan komma att kontakta dig om att sätta upp HatchGrab; vi gör detta eftersom det ligger i vårt berättigade intresse att följa upp en demo som du har bett om. Om du kryssar i ”Skicka mig tips och nyheter från HatchGrab då och då” skickar vi dig också tips och nyheter då och då, på grundval av ditt samtycke; du kan när som helst avregistrera dig, och om du inte kryssar i rutan påverkar det inte din demo.\n\n"
+   ]
+  ],
+  "content/legal/sw-TZ/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Sera ya Faragha\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Sera ya Faragha\n"
+   ],
+   [
+    "Unapotengeneza majaribio kutoka kwenye tovuti ya HatchGrab, tunakuomba anwani yako ya barua pepe. Tunaitumia kukutumia kiungo cha majaribio yako na tunaweza kuwasiliana nawe kuhusu kuanza kutumia HatchGrab; tunafanya hivyo kwa sababu ni maslahi yetu halali kufuatilia majaribio uliyoomba. Ukiweka alama kwenye “Nitumie vidokezo na habari kutoka HatchGrab mara kwa mara”, tutakutumia pia vidokezo na habari mara kwa mara, kwa msingi wa ridhaa yako; unaweza kujiondoa wakati wowote, na kutoweka alama hakuathiri majaribio yako.\n\nBaada ya majaribio yako, mwanzilishi wetu anaweza kukutumia barua pepe moja kukuuliza kama una maswali yoyote.\n\n",
+    "Unapotengeneza majaribio kutoka kwenye tovuti ya HatchGrab, tunakuomba anwani yako ya barua pepe. Tunaitumia kukutumia kiungo cha majaribio yako na tunaweza kuwasiliana nawe kuhusu kuanza kutumia HatchGrab; tunafanya hivyo kwa sababu ni maslahi yetu halali kufuatilia majaribio uliyoomba. Ukiweka alama kwenye “Nitumie vidokezo na habari kutoka HatchGrab mara kwa mara”, tutakutumia pia vidokezo na habari mara kwa mara, kwa msingi wa ridhaa yako; unaweza kujiondoa wakati wowote, na kutoweka alama hakuathiri majaribio yako.\n\n"
+   ]
+  ],
+  "content/legal/th-TH/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# นโยบายความเป็นส่วนตัว\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# นโยบายความเป็นส่วนตัว\n"
+   ],
+   [
+    "เมื่อท่านสร้างเดโมจากเว็บไซต์ HatchGrab เราจะขอที่อยู่อีเมลของท่าน เราใช้อีเมลนั้นเพื่อส่งลิงก์ไปยังเดโมของท่าน และอาจติดต่อท่านเกี่ยวกับการตั้งค่า HatchGrab โดยเราดำเนินการดังกล่าวเนื่องจากเป็นประโยชน์โดยชอบด้วยกฎหมายของเราในการติดตามผลเดโมที่ท่านได้ขอไว้ หากท่านทำเครื่องหมายที่ \"ส่งเคล็ดลับและข่าวสารจาก HatchGrab ให้ฉันเป็นครั้งคราว\" เราจะส่งเคล็ดลับและข่าวสารให้ท่านเป็นครั้งคราวด้วย โดยอาศัยความยินยอมของท่าน ท่านสามารถยกเลิกการรับได้ทุกเมื่อ และการไม่ทำเครื่องหมายดังกล่าวไม่มีผลต่อเดโมของท่าน\n\nหลังจากที่ท่านทดลองใช้เดโม ผู้ก่อตั้งของเราอาจส่งอีเมลถึงท่านหนึ่งฉบับเพื่อสอบถามว่าท่านมีคำถามใดหรือไม่\n\n",
+    "เมื่อท่านสร้างเดโมจากเว็บไซต์ HatchGrab เราจะขอที่อยู่อีเมลของท่าน เราใช้อีเมลนั้นเพื่อส่งลิงก์ไปยังเดโมของท่าน และอาจติดต่อท่านเกี่ยวกับการตั้งค่า HatchGrab โดยเราดำเนินการดังกล่าวเนื่องจากเป็นประโยชน์โดยชอบด้วยกฎหมายของเราในการติดตามผลเดโมที่ท่านได้ขอไว้ หากท่านทำเครื่องหมายที่ \"ส่งเคล็ดลับและข่าวสารจาก HatchGrab ให้ฉันเป็นครั้งคราว\" เราจะส่งเคล็ดลับและข่าวสารให้ท่านเป็นครั้งคราวด้วย โดยอาศัยความยินยอมของท่าน ท่านสามารถยกเลิกการรับได้ทุกเมื่อ และการไม่ทำเครื่องหมายดังกล่าวไม่มีผลต่อเดโมของท่าน\n\n"
+   ]
+  ],
+  "content/legal/tr-TR/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Gizlilik Politikası\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Gizlilik Politikası\n"
+   ],
+   [
+    "HatchGrab web sitesinden bir demo oluşturduğunuzda e-posta adresinizi isteriz. Bu adresi size demonuzun bağlantısını göndermek için kullanırız ve HatchGrab’in kurulumu konusunda sizinle iletişime geçebiliriz; bunu, talep ettiğiniz bir demonun takibini yapmak meşru menfaatimiz olduğu için yaparız. “HatchGrab’den ara sıra ipuçları ve haberler gönderin” kutusunu işaretlerseniz, açık rızanıza dayanarak size ara sıra ipuçları ve haberler de göndeririz; istediğiniz zaman abonelikten çıkabilirsiniz ve kutuyu işaretlememeniz demonuzu etkilemez.\n\nDemonuzdan sonra kurucumuz, sorularınız olup olmadığını sormak için size tek bir e-posta gönderebilir.\n\n",
+    "HatchGrab web sitesinden bir demo oluşturduğunuzda e-posta adresinizi isteriz. Bu adresi size demonuzun bağlantısını göndermek için kullanırız ve HatchGrab’in kurulumu konusunda sizinle iletişime geçebiliriz; bunu, talep ettiğiniz bir demonun takibini yapmak meşru menfaatimiz olduğu için yaparız. “HatchGrab’den ara sıra ipuçları ve haberler gönderin” kutusunu işaretlerseniz, açık rızanıza dayanarak size ara sıra ipuçları ve haberler de göndeririz; istediğiniz zaman abonelikten çıkabilirsiniz ve kutuyu işaretlememeniz demonuzu etkilemez.\n\n"
+   ]
+  ],
+  "content/legal/uk-UA/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Політика конфіденційності\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Політика конфіденційності\n"
+   ],
+   [
+    "Коли ви створюєте демо на сайті HatchGrab, ми просимо вказати адресу електронної пошти. Ми використовуємо її, щоб надіслати вам посилання на демо, і можемо зв’язатися з вами щодо налаштування HatchGrab; ми робимо це, бо в наших законних інтересах продовжити спілкування щодо демо, яке ви запросили. Якщо ви позначите «Надсилайте мені іноді поради та новини HatchGrab», ми також іноді надсилатимемо вам поради та новини на підставі вашої згоди; ви можете відписатися будь-коли, а якщо не позначати цей пункт, це ніяк не вплине на ваше демо.\n\nПісля демо наш засновник може надіслати вам один лист, щоб запитати, чи є у вас запитання.\n\n",
+    "Коли ви створюєте демо на сайті HatchGrab, ми просимо вказати адресу електронної пошти. Ми використовуємо її, щоб надіслати вам посилання на демо, і можемо зв’язатися з вами щодо налаштування HatchGrab; ми робимо це, бо в наших законних інтересах продовжити спілкування щодо демо, яке ви запросили. Якщо ви позначите «Надсилайте мені іноді поради та новини HatchGrab», ми також іноді надсилатимемо вам поради та новини на підставі вашої згоди; ви можете відписатися будь-коли, а якщо не позначати цей пункт, це ніяк не вплине на ваше демо.\n\n"
+   ]
+  ],
+  "content/legal/uz-UZ/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# Maxfiylik siyosati\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# Maxfiylik siyosati\n"
+   ],
+   [
+    "HatchGrab veb-saytida demo yaratganingizda, biz e-pochta manzilingizni soʻraymiz. Undan sizga demongiz havolasini yuborish uchun foydalanamiz va HatchGrab ni sozlash boʻyicha siz bilan bogʻlanishimiz mumkin; buni siz soʻragan demo yuzasidan aloqani davom ettirish bizning qonuniy manfaatimizga mos kelgani uchun qilamiz. Agar «HatchGrab jamoasidan vaqti-vaqti bilan maslahatlar va yangiliklar yuboring» katagiga belgi qoʻysangiz, roziligingiz asosida sizga vaqti-vaqti bilan maslahatlar va yangiliklar ham yuboramiz; istalgan vaqtda obunani bekor qilishingiz mumkin, belgi qoʻymaslik esa demongizga taʼsir qilmaydi.\n\nDemodan soʻng asoschimiz sizga savollaringiz bor-yoʻqligini soʻrash uchun bitta e-pochta xabari yuborishi mumkin.\n\n",
+    "HatchGrab veb-saytida demo yaratganingizda, biz e-pochta manzilingizni soʻraymiz. Undan sizga demongiz havolasini yuborish uchun foydalanamiz va HatchGrab ni sozlash boʻyicha siz bilan bogʻlanishimiz mumkin; buni siz soʻragan demo yuzasidan aloqani davom ettirish bizning qonuniy manfaatimizga mos kelgani uchun qilamiz. Agar «HatchGrab jamoasidan vaqti-vaqti bilan maslahatlar va yangiliklar yuboring» katagiga belgi qoʻysangiz, roziligingiz asosida sizga vaqti-vaqti bilan maslahatlar va yangiliklar ham yuboramiz; istalgan vaqtda obunani bekor qilishingiz mumkin, belgi qoʻymaslik esa demongizga taʼsir qilmaydi.\n\n"
+   ]
+  ],
+  "content/legal/zh-HK/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# 私隱政策\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# 私隱政策\n"
+   ],
+   [
+    "當閣下在 HatchGrab 網站建立示範時，本公司會要求閣下提供電郵地址。本公司使用該地址向閣下發送示範連結，並可能就設定 HatchGrab 一事聯絡閣下；本公司這樣做，是因為跟進閣下所要求的示範符合本公司的正當權益。如閣下剔選「間中寄給我 HatchGrab 的實用貼士和消息」，本公司亦會基於閣下的同意，不時向閣下發送貼士及消息；閣下可隨時取消訂閱，而不剔選該選項不會影響閣下的示範。\n\n閣下試用示範後，本公司的創辦人可能會向閣下發送一封電郵，詢問閣下是否有任何疑問。\n\n",
+    "當閣下在 HatchGrab 網站建立示範時，本公司會要求閣下提供電郵地址。本公司使用該地址向閣下發送示範連結，並可能就設定 HatchGrab 一事聯絡閣下；本公司這樣做，是因為跟進閣下所要求的示範符合本公司的正當權益。如閣下剔選「間中寄給我 HatchGrab 的實用貼士和消息」，本公司亦會基於閣下的同意，不時向閣下發送貼士及消息；閣下可隨時取消訂閱，而不剔選該選項不會影響閣下的示範。\n\n"
+   ]
+  ],
+  "content/legal/zh-TW/privacy-policy.md": [
+   [
+    "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n# 隱私權政策\n",
+    "<!-- translation-of: privacy-policy.md sha256:8f1ff8628c029c231cbdc9c6e75391008d82d9cedbd429823893038c95413fa9 -->\n# 隱私權政策\n"
+   ],
+   [
+    "當你在 HatchGrab 網站上建立 Demo 時，本公司會請你提供電子郵件地址。本公司利用該地址寄送你的 Demo 連結，並可能就設定 HatchGrab 一事與你聯絡；本公司如此行事，係因跟進你所要求的 Demo 屬於本公司的正當利益。如你勾選「偶爾寄送 HatchGrab 的小技巧與最新消息給我」，本公司亦會基於你的同意，偶爾寄送小技巧與最新消息給你；你可隨時取消訂閱，且不勾選並不影響你的 Demo。\n\n在你試用 Demo 後，本公司創辦人可能會寄一封電子郵件給你，詢問你是否有任何問題。\n\n",
+    "當你在 HatchGrab 網站上建立 Demo 時，本公司會請你提供電子郵件地址。本公司利用該地址寄送你的 Demo 連結，並可能就設定 HatchGrab 一事與你聯絡；本公司如此行事，係因跟進你所要求的 Demo 屬於本公司的正當利益。如你勾選「偶爾寄送 HatchGrab 的小技巧與最新消息給我」，本公司亦會基於你的同意，偶爾寄送小技巧與最新消息給你；你可隨時取消訂閱，且不勾選並不影響你的 Demo。\n\n"
+   ]
+  ],
+  "lib/demo-events.ts": [
+   [
+    "  'order_placed', 'cooking_started', 'ready_pressed', 'signup_started', 'signup_done',\n  // demo-kitchen-2 (7 December 2026): the founder's one follow-up email, sent by the hourly demo sweep\n  // (app/api/cron/demo-cleanup, lib/demo-followup.ts). Migration 20261153_demo_kitchen_2.sql adds it to the table's CHECK.\n  'followup_sent',\n] as const\n",
+    "  'order_placed', 'cooking_started', 'ready_pressed', 'signup_started', 'signup_done',\n] as const\n"
+   ],
+   [
+    "  supabase: SupabaseClient,\n  row: { demoId: string | null; event: DemoEvent; source?: DemoSource | null; at?: Date; byAdmin?: boolean },\n): Promise<void> {\n",
+    "  supabase: SupabaseClient,\n  row: { demoId: string | null; event: DemoEvent; source?: DemoSource | null; at?: Date },\n): Promise<void> {\n"
+   ],
+   [
+    "): Promise<void> {\n  // demo-kitchen-2 (7 December 2026): opens and actions by a signed-in admin are not counted, so Dominic's own checks\n  // never inflate the funnel. The caller decides (lib/demo-guard isAdminRequest) because only it holds the request.\n  // ⚠️ The OUTREACH build counts (app/api/admin/provision-demo) do not pass it: building a prospect's demo is always an\n  // admin's act, and it is the demo's creation, not a check of it.\n  if (row.byAdmin) return\n  if (row.demoId !== null && !isDemoIdentifier(row.demoId)) return\n",
+    "): Promise<void> {\n  if (row.demoId !== null && !isDemoIdentifier(row.demoId)) return\n"
+   ]
+  ],
+  "lib/i18n/namespaces.ts": [
+   [
+    "  // demo-2 (30 Oct 2026): the demo walkthrough (/try/<slug>) — the kitchen screen, the steps and the sign-up it opens.\n  walkthrough: ['demoWalk', 'demo', 'demoGetStarted', 'cuisinePicker', 'whereBased', 'tradeArea', 'errorsOnboarding', 'address', 'whereYouTrade',\n    // demo-kitchen-2 (7 December 2026): the REAL kitchen screen now renders inside the walkthrough (/try/<slug>?view=kitchen and\n    // /try/<slug>/kitchen) — every namespace the `kds` surface sends, beyond the ones already above.\n    'kds', 'orderCard', 'paymentActions', 'kitchenModals', 'buzzer', 'dashboardBanners', 'nativeShell', 'offlineProtection', 'serviceSettings',\n    'errorsKitchen', 'errorsManage', 'planPrompt'],\n  // The status / manage page.\n",
+    "  // demo-2 (30 Oct 2026): the demo walkthrough (/try/<slug>) — the kitchen screen, the steps and the sign-up it opens.\n  walkthrough: ['demoWalk', 'demo', 'demoGetStarted', 'cuisinePicker', 'whereBased', 'tradeArea', 'errorsOnboarding', 'address', 'whereYouTrade'],\n  // The status / manage page.\n"
+   ]
+  ],
+  "lib/legal.ts": [
+   [
+    " *  parsing the file. ⚠️ If you amend a document, change BOTH — the .md line is what a reader sees. */\nexport const PRIVACY_UPDATED = '7 December 2026'\nexport const TERMS_UPDATED = '19 November 2026'\n",
+    " *  parsing the file. ⚠️ If you amend a document, change BOTH — the .md line is what a reader sees. */\nexport const PRIVACY_UPDATED = '27 November 2026'\nexport const TERMS_UPDATED = '19 November 2026'\n"
+   ],
+   [
+    " *  (app/api/signup). 🔴 MOVE IT WITH THE DOCUMENTS: it names the Terms of Service, Privacy Policy and Country-specific\n *  terms dated above — the latest of them; 7 December 2026 since the Privacy Policy's demo section said the founder may send one\n *  follow-up email (demo-kitchen-2), 27 November 2026 before that, since the Privacy Policy's section 6 named Anthropic (Claude) and\n *  Namecheap (privacy-processors-1), 24 November 2026 before that, since the Privacy Policy became one policy for every country and the\n",
+    " *  (app/api/signup). 🔴 MOVE IT WITH THE DOCUMENTS: it names the Terms of Service, Privacy Policy and Country-specific\n *  terms dated above — the latest of them; 27 November 2026 since the Privacy Policy's section 6 named Anthropic (Claude) and\n *  Namecheap (privacy-processors-1), 24 November 2026 before that, since the Privacy Policy became one policy for every country and the\n"
+   ],
+   [
+    " *  to re-accept anything (checked 20 October 2026 — app, edge functions, database functions and triggers). */\nexport const TERMS_VERSION = '2026-12-07'\n\n",
+    " *  to re-accept anything (checked 20 October 2026 — app, edge functions, database functions and triggers). */\nexport const TERMS_VERSION = '2026-11-27'\n\n"
+   ]
+  ]
+ },
+ "created": {
+  "app/(app)/try/[slug]/kitchen/page.tsx": "7228e6acb3b2fce36251a93e18fecd21eeb959b7df053821ac7ea250cc175e9d",
+  "components/demo/DemoKitchen.tsx": "92514ca0e5721b4ad232b2a3f7af533c68091cfefe9d3a30a950f2dbb40f2623",
+  "lib/demo-followup.ts": "2f5220a0f49a815f26a37f64f33c11a89bb7b825b1547a4dc1383339deda3cdb",
+  "lib/demo-guard.ts": "064189504ee8103ae8a01645d4f537ef08009a2ff4c9c7b8861fe6fd79f8f6cb",
+  "lib/demo-kitchen-token.ts": "e7bf3ee81df72c3322674e1364bde20b4ca3e0efbc3ac07f6914fb3df680ac25",
+  "lib/demo-walk-kitchen.ts": "7939e198d59ab4c79e50c5c96954bb765a7a6624c5ece8eccb83c989e9a75902",
+  "lib/i18n/catalog/demoFollowup.ts": "d7c9d7926c96fa60a1d3c78be91d192dea07a38db78509cae292602c3dc298bf"
+ }
+}

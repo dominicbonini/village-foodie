@@ -44,6 +44,8 @@ function gbKeyDiff() {
     else if (k in AK1_REWORDED && d.before === AK1_REWORDED[k].before && d.after === AK1_REWORDED[k].after) d.kind = AK1_KIND
     // ⚠️ RE-PINNED (france-vat-1, 24 November 2026): the rate refusal's limit, 20 % → 30 %, marked only on an EXACT match.
     else if (k in FV1_REWORDED && d.before === FV1_REWORDED[k].before && d.after === FV1_REWORDED[k].after) d.kind = FV1_KIND
+    // ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026): the demo order page's button for an uploaded menu, marked only on an EXACT match.
+    else if (k in DK2_REWORDED && d.before === DK2_REWORDED[k].before && d.after === DK2_REWORDED[k].after) d.kind = DK2_KIND
   }
   return out
 }
@@ -69,6 +71,13 @@ const AK1_REWORDED = {
 const FV1_KIND = 'france-vat-1: the rate refusal\'s limit 20 % → 30 % (scripts/_lp1e-words.cjs FV1_REWORDED)'
 const FV1_REWORDED = {
   'errorsManage.charges_rate_range': { before: 'Use a rate from 0 to 20%.', after: 'Use a rate from 0 to 30%.' },
+}
+/* ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026, docs/demo-kitchen-2-report.md): the demo order page's button for an uploaded menu opens
+ * sign-up, so it now reads the walkthrough's own words in every locale (scripts/demo-2.cjs §13 holds them). Exempt ONLY on this exact
+ * before → after. */
+const DK2_KIND = 'demo-kitchen-2: the demo button for an uploaded menu reads "Start free, keep my menu" (scripts/_lp1e-words.cjs DK2_REWORDED)'
+const DK2_REWORDED = {
+  'demoGetStarted.upload.bannerButton': { before: 'Save my menu →', after: 'Start free, keep my menu →' },
 }
 const STAGE_A_REWORDED = 'plans-data-model Stage A: reworded (scripts/fixtures/plans-stage-a-messages.json)'
 const STAGE_A_REMOVED = 'plans-data-model Stage A: removed (scripts/fixtures/plans-stage-a-messages.json)'

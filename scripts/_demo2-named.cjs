@@ -25,6 +25,10 @@ const RULES = [
   { re: /^1d2\/smoke-dash\/(GB|US)\|demo/, why: 'the demo dashboard smoke view without DemoWelcome / DemoLoopComplete' },
   // /api/demo's SUCCESS answers: /try/<slug>, the slug and emailSent — no dashboard token.
   { re: /^1c\/api\/(GB|US)\|demo\|(imported|template|limiterDown)$/, why: '/api/demo answers with the walkthrough link (limiterDown: the limiter fails open, so the build succeeds)' },
+  // ⚠️ demo-kitchen-2 (7 December 2026, docs/demo-kitchen-2-report.md): Save my menu's email links to /try/<slug> (never the dashboard
+  // token), and an old return link (/api/demo/return?t=…) lands on /try/<slug> — proved in their new form by scripts/demo-2.cjs §11.
+  { re: /^1c\/api\/(GB|US)\|save-email\|/, why: 'demo-kitchen-2: the Save-my-menu email links to /try/<slug>, never the token' },
+  { re: /^1c\/api\/(GB|US)\|return\|/, why: 'demo-kitchen-2: the old return link lands on /try/<slug>, never /dashboard/<token>' },
 ]
 
 /** What demo-2 did to one view: { listed, retired, why } (both false when it did nothing). */

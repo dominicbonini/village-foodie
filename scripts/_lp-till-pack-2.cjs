@@ -24,6 +24,10 @@ const FILES = [...new Set(COMMITS.flatMap(c => git(['show', '--name-only', '--fo
 
 /** The file's text with exactly till-pack-2's committed edits taken back out (null: till-pack-2 created it). */
 function asBefore(f, cur) {
+  // ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026, scripts/_dk2-named.cjs undoFile): a newer round's edits to the same file (the dashboard
+  // action route's two demo funnel counts) are taken back FIRST — newest change first; an edit not there exactly once leaves the file as
+  // it is, and the reverse patch below then fails loudly as before.
+  if (typeof cur === 'string') cur = require('./_dk2-named.cjs').undoFile(f, cur) ?? cur
   const mine = COMMITS.filter(c => git(['show', '--name-only', '--format=', c]).split('\n').includes(f))
   if (!mine.length) return cur
   const first = mine[0], last = mine[mine.length - 1]

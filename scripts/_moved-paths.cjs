@@ -76,6 +76,7 @@ const PC4 = require('./_lp-pricing-copy-4.cjs')   // pricing-copy-4 (12 November
 const CAP1 = require('./_named-capacity-one-source-1.cjs')   // capacity-one-source-1 (13 November 2026): its dashboard-action edits, taken back exactly
 const AF2 = require('./_named-app-fixes-2.cjs')   // app-fixes-2 (15 November 2026): its recorded edits, taken back exactly BEFORE app-fixes-1's
 const AF1 = require('./_named-app-fixes-1.cjs')   // app-fixes-1 (14 November 2026): its proxy.ts edits (the in-app page rule), taken back exactly
+const DK2 = require('./_dk2-named.cjs')   // demo-kitchen-2: the newest round's undo (head of the chain below)
 function changedSince(rev, paths, { cwv2 = false } = {}) {
   const now = [...new Set(paths.map(nowPath))]
   const files = new Set([...tracked(['ls-files', '--', ...now]), ...tracked(['ls-tree', '-r', '--name-only', rev, '--', ...new Set(now.map(beforePath))]).map(nowPath)])
@@ -111,6 +112,11 @@ function changedSince(rev, paths, { cwv2 = false } = {}) {
     // edits (the undo pre-check, the delete-truck till refusal, daily-totals' Q3 dating and the shared loader, the cron entry) are taken back
     // exactly FIRST (scripts/_lp-till-pack-4.cjs asBefore; it throws if they are not there exactly), so till-pack-2's reverse patch then
     // meets the text it was made against.
+    // ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026; docs/demo-kitchen-2-report.md): against a revision from before demo-kitchen-2, its
+    // recorded edits (scripts/fixtures/demo-kitchen-2-all.json: the demo walkthrough's real kitchen screen, the demo gates, the follow-up
+    // email, the privacy line) are taken back exactly FIRST — newest change first — and a file it created reads as absent while exactly as
+    // committed (scripts/_dk2-named.cjs undoAny; null if an edit is not there exactly once, which leaves the file changed).
+    if (cur && DK2.ALL_FILES().includes(f) && show(rev, 'scripts/_dk2-named.cjs') === null) { const u = DK2.undoAny(f, Buffer.from(cur, 'latin1').toString('utf8')); if (u && u.absent) cur = null; else if (u) cur = Buffer.from(u.text, 'utf8').toString('latin1') }
     if (cur && TP4.LANDED && TP4.FILES.includes(f) && show(rev, 'lib/till/close.ts') === null) { const b = TP4.asBefore(f, Buffer.from(cur, 'latin1').toString('utf8')); cur = b === null ? null : Buffer.from(b, 'utf8').toString('latin1') }
     if (cur && TP2.LANDED && TP2.FILES.includes(f) && show(rev, 'lib/payments/reversals.ts') === null) { const b = TP2.asBefore(f, Buffer.from(cur, 'latin1').toString('utf8')); cur = b === null ? null : Buffer.from(b, 'utf8').toString('latin1') }
     if (cur && P2.CODE_FILES.includes(f) && show(rev, 'scripts/_named-partners-2.cjs') === null) { const u = P2.undoCode(f, Buffer.from(cur, 'latin1').toString('utf8')); if (u !== null) cur = Buffer.from(u, 'utf8').toString('latin1') }

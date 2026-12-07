@@ -99,4 +99,21 @@ function undoFile(file, text) {
   return out
 }
 
-module.exports = { START, undoAll, undoFile, manageAllowlist, TOKEN_ROUTES, GUARD_COUNT, bannerButtonMismatches, followupMissing }
+// ── undoAny: EVERY demo-kitchen-2 source edit (scripts/fixtures/demo-kitchen-2-all.json) — for scripts/_moved-paths.cjs changedSince,
+// whose chain takes each newer round's recorded edits back FIRST before comparing a file with an older revision. Returns
+// { text } with the edits taken back, { absent: true } for a file demo-kitchen-2 created that is exactly as committed, or null when an
+// edit is not there exactly once (the caller then leaves the file as it is, and its comparison fails loudly).
+let ALL = null
+const allEdits = () => (ALL ??= JSON.parse(fs.readFileSync(path.join(REPO, 'scripts/fixtures/demo-kitchen-2-all.json'), 'utf8')))
+const ALL_FILES = () => [...Object.keys(allEdits().files), ...Object.keys(allEdits().created)]
+function undoAny(file, text) {
+  const A = allEdits()
+  if (file in A.created) return require('crypto').createHash('sha256').update(text, 'utf8').digest('hex') === A.created[file] ? { absent: true } : null
+  const list = A.files[file]
+  if (!list) return { text }
+  let out = text
+  for (const [now, before] of list) { if (out.split(now).length !== 2) return null; out = out.replace(now, () => before) }
+  return { text: out }
+}
+
+module.exports = { START, undoAll, undoFile, undoAny, ALL_FILES, manageAllowlist, TOKEN_ROUTES, GUARD_COUNT, bannerButtonMismatches, followupMissing }
