@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V16.46
+HatchGrab Engineering Reference Manual · V16.47
 
 **HatchGrab**
 
@@ -6,9 +6,9 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 16.46**
+**Version 16.47**
 
-November 2026
+December 2026
 
 *This document defines the rules, conventions, and architecture decisions for the HatchGrab platform. It is the source of truth for any coding session and must be consulted before making structural changes.*
 
@@ -126,7 +126,14 @@ create DDL run on **copies** of the tables, or in a transaction that does nothin
 every transaction sets `lock_timeout` (2 s) and `statement_timeout`; the real change is applied in one short step. forecast-1 and
 forecast-2 each held live table locks for 10–12 s while testing.
 
-# Open items (V16.46, 7 December 2026) — THE ONLY CURRENT LIST
+**⚠️ STANDING RULE — 🔴 NEW LANDING SECTIONS LOAD IN TWO STEPS (V16.47).** A landing section ships as a **server component that renders its final
+state** (every word, drawing and style in the HTML), plus **one tiny client island** that, within 800 px of the viewport, switches
+on any extra font and `import()`s the section's animator. No animation code or decorative font may load with the first screen.
+Animations use transform / opacity / clip-path only, run once, and are skipped for reduced motion, Save-Data and 2G (Save-Data / 2G
+also skip the extra font). Sections take `locale`, `dir` and a typed `copy` object, use logical properties, mirror directional
+motion for RTL, and must wrap cleanly with +35 % text (`?pseudo=1`).
+
+# Open items (V16.47, 8 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -515,10 +522,16 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     - Add `scripts/chalkboard-section-1-screens.cjs` to the sweep's by-hand list in `scripts/harnesses.json`.
     - Optional: hand a photo dropped on the upload box into the pop-up (needs a demo-file edit; today the visitor picks it again).
     - Commit the chalkboard files (left uncommitted by both workstreams).
+    - Both landing sections are now server components with lazy animators (V16.47); when they go on the landing: pass `locale`, `dir`
+      and translated `copy`; decide the chalkboard's position (first-screen cost, V16.47); add `scripts/landing-sections-perf-1.cjs` and
+      `scripts/what-it-does-1-screens.cjs` to the by-hand list too; re-measure chunk sizes on a production build.
 71. **The landing's font families:** the live landing already loads 3 (Archivo, Public Sans, Courier Prime) against §87.1's "≤ 2";
     Caveat (late-loaded) is the one agreed exception. Settle the rest when the redesign is built.
-72. **The animated feature cards ("What it does")** — design on the canvas; build when the Figma arrives; Dominic to approve the two
-    WhatsApp replies ("Market Square, 5pm to 9pm. See you there!", "Churros or brownies, from £4.") first.
+72. **The animated feature cards ("What it does")** — design on the canvas; ~~build when the Figma arrives;~~ built standalone (V16.47,
+    what-it-does-1); restyle to the Figma, move `WHAT_IT_DOES_COPY` (with its screen-reader words) into the message files, and decide
+    the three contrast pairs below AA (orange "food trucks," 2.91:1 large; greyed 12:45 2.43:1; the sketch's orange dates 3.05:1).
+    Dominic to approve the ~~two WhatsApp replies ("Market Square, 5pm to 9pm. See you there!", "Churros or brownies, from £4.")~~
+    WhatsApp reply ("Market Square, 5pm to 9pm. See you there!"; the dessert exchange was removed) first.
 73. **The demo (demo-kitchen-2 / -3 / -4, all on `batch-2`, NOT deployed; §55 "The demo, rebuilt on the real dashboard"):**
     - 🔴 **Deploy `batch-2`** — demo-kitchen-2, -3 and -4 go out together. Migrations `20261153` and `20261154` are already run
       (additive). Nothing of the three is live until then: not the dashboard walkthrough, the follow-up email, "Questions?", or the
@@ -536,6 +549,18 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
 74. **Harness note — `scripts/fixtures/demo-kitchen-2-pairs.json` / `-all.json`:** regenerated from the diff `de650ec7` → the working
     tree; the generator is not in the repo (a session scratch script). Rebuild one (difflib hunks, each `after` unique, verified by
     undoing) if those files change again.
+75. **Build the live landing from `components/public/landing/landing-sections.ts`** and delete the dev-only copies in
+    `landing-current-sections.tsx` (ends the drift risk; until then any edit to the live landing's sections must be mirrored there, and
+    `scripts/landing-preview-1-screens.cjs` fails when they drift).
+76. **Test the landing preview on a real iPhone** over the local network (the board's turn and the flip are 3D; headless WebKit can't
+    draw them). If the phone loads the page but nothing moves, Next dev is blocking the phone's origin — add the Mac's address to
+    `allowedDevOrigins` (a dev-only config change; needs Dominic's OK).
+    - **OBSERVED 8 Dec (manual-v16-47):** the Mac's bare address (`http://192.168.50.104:3000/dev/landing-preview`) answers **404**
+      before Next's origin check matters: `proxy.ts` treats any host that `lib/custom-host.ts` `isOwnHost` does not know (an IP
+      included) as an operator's custom domain. A name that is an own HatchGrab host and resolves to the Mac works:
+      `http://hatchgrab.192.168.50.104.nip.io:3000/dev/landing-preview` (and `/uk`) answer 200, but the page never hydrates (nothing
+      moves) because Next 16 refuses the HMR websocket from that origin. The fix is `allowedDevOrigins: ['hatchgrab.192.168.50.104.nip.io']`
+      in `next.config.ts` plus a dev-server restart (Dominic's OK); adding the bare IP alone would not help.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -787,6 +812,47 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V16.47 — 8 December 2026 — **THE ANIMATED "BUILT FOR FOOD TRUCKS" CARDS BUILT STANDALONE; BOTH NEW LANDING SECTIONS NOW LOAD THEIR ANIMATION AND HANDWRITING ONLY ON APPROACH, READY FOR EVERY LANGUAGE AND RTL; THE CHALKBOARD CAMERA MOVED BESIDE THE BOARD; A DEV-ONLY FULL LANDING PREVIEW (ALL BACKGROUND WORK, NOTHING ON THE LIVE LANDING)**
+
+- **Why:** the landing redesign's animated sections are being built ahead of the designer's Figma, as **background work only**
+  (Dominic, 7–8 Dec). They will be restyled and fitted into the Figma when it arrives. The live landing is unchanged.
+- **The "Built for food trucks, not restaurants" cards — design decisions (Dominic, 7–8 Dec, on the canvas):**
+  - **Desktop layout 2-3-1** (as the designer's mockup): collection times · kitchen capacity / works on any device · Facebook &
+    Instagram posts (slightly wider, 1fr 1.25fr 1fr) · WhatsApp / No signal full width.
+  - **Collection times:** 12:15 selected → the selection moves to 12:30 → 12:45 greys out and is struck through (it filled up).
+  - **Kitchen capacity:** one line "[4] pizzas every [10] minutes"; the boxes start at "–" and roll like counters to 4, then 0 → 10.
+  - **Works on any device:** a laptop, tablet, phone and card machine in one ink colour, drawn as a hand sketch of a flat
+    device-mockup arrangement (laptop behind, tablet right, phone front, card machine left), popping in back to front.
+  - **Facebook & Instagram posts:** a sketched A4 post (ink, paper, orange; handwritten) whose dates, times and places write
+    themselves in, then it becomes a post on a sketched phone and a "Share to" panel ticks Facebook and Instagram. Shows **"Ready"
+    and ticks, never "Posted"** (the feature prepares posts; it doesn't post by itself). Facebook / Instagram are plain labelled
+    buttons; official logos are a Figma-stage decision.
+  - **WhatsApp:** one exchange only (“Where are you tonight?” → typing dots → "Market Square, 5pm to 9pm. See you there!");
+    "Messenger and Instagram coming soon" removed from the card text.
+  - **No signal:** the wifi draws in, a slash crosses it, then the "Ordering paused" pill pops in and its dot pulses.
+  - **One card at a time**, each once, when 35 % of that card is visible; cards in view together take turns in reading order.
+- **what-it-does-1** (new files; branch batch-2; uncommitted): `components/public/landing/WhatItDoes.tsx`, `what-it-does.module.css`,
+  `what-it-does-copy.ts`; preview `/dev/what-it-does`; script `scripts/what-it-does-1-screens.cjs`. Headings / text in the landing's
+  own fonts (Archivo / Public Sans), not the mockup's Plus Jakarta Sans. Caveat moved into one shared instance (`caveat-font.ts`).
+  Checks: server 61 / 0, standalone 57 / 0; the chalkboard's 120 / 0 unchanged.
+- **landing-sections-perf-1** (same files + new ones): both sections are now **server components** rendering the final state; one
+  tiny client island per section loads the animator (≈ 0.4 KB) and switches on Caveat only within 800 px of the viewport; client JS per
+  section ≈ 1 KB (chalkboard 2.8 → 1.0 KB, what-it-does 6.4 → 0.7 KB, gzipped); `content-visibility: auto`; CLS 0. Animations skipped
+  for reduced motion, Save-Data and 2G. Caveat now has latin, latin-ext, cyrillic and cyrillic-ext subsets (each visitor fetches only
+  what their text needs) and is never applied for scripts it can't draw (Greek, Japanese, Arabic, Urdu… — `handwriting.ts`). RTL
+  mirrors every directional animation; `?pseudo=1` (+35 % text) wraps cleanly from 320 px. **The chalkboard camera now sits beside the
+  board and the board turns towards it** (Dominic, 8 Dec). Checks: new script 100 / 0, chalkboard 132 / 0, what-it-does 61 / 0
+  (server), plus standalone runs.
+- **landing-preview-1:** **`/dev/landing-preview`** — the whole landing as the live page renders it (MarketingFrame, the country's
+  data, prices and language), sections from one ordered list with current / new variants, a dev-only toolbar (switch, hide, move,
+  country), state in the address. "All current" = the live `/uk` page **pixel for pixel** (0 different pixels per section, 1440 and
+  390, Chromium + WebKit); 44 checks passed. **Decisions (Dominic, 8 Dec):** Save-Data / 2G visitors also get no Caveat (system font,
+  no shift); the chalkboard's Place order stays 0.22 s after the last row (the approved mockup's timing).
+- **Still to decide:** where the chalkboard sits. Straight after the hero it is partly on the first screen, so its ≈ 1.3 KB animator
+  and Caveat (≈ 73 KB) load at once (not blocking the hero); lower down (e.g. after "How it works") the first load stays as light as
+  today. A design choice for the Figma.
+- **OBSERVED when applying (8 Dec, read-only, section E):** `git status` shows the landing-section code untracked — `?? components/public/landing/`, `?? app/(app)/dev/chalkboard-section/`, `?? app/(app)/dev/landing-preview/`, `?? app/(app)/dev/what-it-does/`, `?? scripts/landing-preview-1-screens.cjs`, `?? scripts/landing-sections-perf-1.cjs`, `?? scripts/what-it-does-1-screens.cjs`; `caveat-font.ts` has `subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext']` (500 + 700, swap, `preload: false`); no file under `app/(public)` or `components/landing` mentions `ChalkboardToMenu` or `WhatItDoes`; `app/(app)/dev/landing-preview/` exists (page.tsx, state.ts, LandingPreviewToolbar.tsx, DocumentLang.tsx). The chalkboard's timings, turn angles (−18° / −14°) and camera offsets (124 px, 170 px) match `chalkboard-to-menu.module.css`; its props also still include `country` and `money`. **One difference from the delta:** open item 76's phone advice — the bare LAN address is 404 (custom-host rule) before `allowedDevOrigins` matters; see item 76.
 
 ## V16.46 — 7 December 2026 — **THE DEMO REBUILT ON THE REAL OPERATOR DASHBOARD: THE TOKEN GAPS CLOSED, THE FOUNDER'S FOLLOW-UP EMAIL, DOMINIC'S SCALED-BACK WORDING, "QUESTIONS?" THROUGH THE CONTACT FORM'S BACKEND; ADMIN › DEMOS AND TRUCKS FIXED; THE CLEAN-UP DIAGNOSED (ALL ON `batch-2`, NOT DEPLOYED; MIGRATIONS 20261153 AND 20261154 RUN)**
 
@@ -32198,7 +32264,7 @@ Recorded so they are not briefed again.
 
 ### The chalkboard → online menu section (V16.45, standalone, not on the landing)
 
-- **Files:** `components/public/landing/ChalkboardToMenu.tsx` (`ChalkboardToMenu({ country = 'GB', money? })`),
+- **Files:** ⛔ *server component and props amended V16.47 (end of this subsection).* `components/public/landing/ChalkboardToMenu.tsx` (`ChalkboardToMenu({ country = 'GB', money? })`),
   `chalkboard-to-menu.module.css` (the codebase's first CSS module), `chalkboard-copy.ts` (`CHALKBOARD_COPY`, English, pure).
   Preview: `/dev/chalkboard-section` (dev only; "Replay" remounts it; `?below=1` adds a 2400 px spacer for below-the-fold checks).
   Script: `scripts/chalkboard-section-1-screens.cjs` (server mode by default, `--standalone` without a server).
@@ -32213,7 +32279,7 @@ Recorded so they are not briefed again.
   (board 340 × 400, arrow 80, card 360, gaps 32, camera 104 × 80; card dishes ≥ 16 px); < 940 px **one card that flips** (front:
   chalkboard, back: menu) — stacked, the menu would sit below the screen and visitors would miss it. **No CSS `zoom`** (it shrank the
   button text below the contrast rule).
-- **Animation (plays once):** the server HTML is the final state (no-JS safe). On mount the section is "armed"; at ≥ 35 % visible it
+- **Animation (plays once):** ⛔ *camera and timings amended V16.47 (end of this subsection).* The server HTML is the final state (no-JS safe). On mount the section is "armed"; at ≥ 35 % visible it
   goes once, the observer disconnects, end states hold. Desktop: camera in (0–0.5 s), flash burst + white board flash (0.8–1.5 s),
   arrow (1.4 s), card (1.7 s), rows 0.12 s apart from 1.95 s, button after. Phone: camera in, flash, camera out, flip from 1.5 s for
   0.8 s, rows from 2.35 s. Reduced motion: never armed, final state only (phone: menu side). On phones the face not showing is `inert`
@@ -32224,6 +32290,43 @@ Recorded so they are not briefed again.
   screenshot taller than the viewport draws compositor animations at the wrong moment (use viewport screenshots for timed frames); in
   Next dev a stylesheet's `@font-face` `src` is relative to the stylesheet, not the page; Next's CSS-module class names contain the file
   name, so `[class*="board"]` matches everything in `chalkboard-to-menu.module.css`.
+- **Amended V16.47 (landing-sections-perf-1, 8 Dec):**
+  - Now a **server component** (`ChalkboardToMenu.tsx`) with `ChalkboardIsland.tsx`, `chalkboard-animator.ts` and
+    `ChalkboardDropZone.tsx`; props `locale`, `dir`, `copy`, `id`.
+  - **Camera beside the board** (124 px out, 170 px down the 400 × 460 board, start side) sliding in; the board turns towards it
+    (rotateY −18° desktop / −14° phone face, from 0.35 s, held 25–70 %). Timings: burst 1.2 s, flash 1.25 s, arrow 2.1 s, card 2.4 s,
+    rows from 2.65 s, Place order 3.59 s (0.22 s after the last row — Dominic kept the mockup's timing). Phone: camera out 1.75 s, flip
+    2.1 s, rows from 2.95 s, Place order 3.89 s. At every desktop width the camera stays on screen (the row shifts first, then the camera
+    overlaps the frame). Long dish names wrap.
+
+### The animated feature cards — What it does (V16.47, standalone, not on the landing)
+
+- **Files:** `components/public/landing/WhatItDoes.tsx` (server), `WhatItDoesIsland.tsx`, `what-it-does-animator.ts` (the queue),
+  `what-it-does.module.css` (look in `--wid-*` variables for the Figma restyle), `what-it-does-copy.ts` (`WHAT_IT_DOES_COPY`, typed).
+  Preview `/dev/what-it-does` (Replay, `?below=1`, `?lang=`, `?dir=rtl`, `?pseudo=1`). Scripts `scripts/what-it-does-1-screens.cjs`,
+  `scripts/landing-sections-perf-1.cjs`.
+- **Design and copy:** as the V16.47 changelog entry (2-3-1 desktop; 760–1199 px two columns with social spanning; < 760 px one column
+  in reading order; one WhatsApp exchange; "Ready", never "Posted"; plain Facebook / Instagram buttons).
+- **Animation:** each card once at ≥ 35 % visible; a queue plays one card at a time in reading order (`CARD_MS` kept in step with the
+  CSS); server HTML = final state; armed after the animator loads; reduced motion / Save-Data / 2G never armed.
+- **Accessibility:** drawings aria-hidden except the devices (Laptop, Tablet, Phone, Card machine) and "Signal lost"; time pills
+  are text with visually hidden "selected" / "full"; counter digits aria-hidden with the number in hidden text.
+- **Contrast below AA, kept for now (decide with the Figma):** orange "food trucks," 2.91:1 (large); greyed 12:45 2.43:1 (an
+  "unavailable" depiction); the sketch's orange dates 3.05:1 (decorative).
+
+### The landing preview (dev only, V16.47)
+
+- `/dev/landing-preview` renders the whole landing as the live page does, sections from `components/public/landing/landing-sections.ts`
+  (id, label, `current` / `new` variants). Default: the live order, with ChalkboardToMenu straight after the hero and the new WhatItDoes
+  in place of the live "What it does". A floating dev toolbar switches each section current / new / hidden, moves sections and picks
+  the country; all state is in the address (`?country=xx&s=id:variant,…`). The "Hero" entry includes the trust strip.
+- The "current" sections are **dev-only copies** of the live page's JSX (`landing-current-sections.tsx`, from `page.tsx@b4ff9145`).
+  ⛔ Any edit to the live landing's sections must be mirrored there until the live page is built from the list;
+  `scripts/landing-preview-1-screens.cjs` (fidelity: "All current" = `/uk` pixel for pixel) fails when they drift.
+- Gated (`/dev`, notFound in production), noindex. It runs under the app layout (not PublicDocument), so its first-screen requests
+  are not identical to `/uk`; the page sets `lang` / `dir` after hydration. Countries via `resolveCountryAddress(segment, 'landing')`.
+  Russian is `?country=kg`, RTL `?country=ae`. The live `/uk` page answers only on `hatchgrab.localhost:3000`.
+- Future Figma sections are added as a `new` variant in the list and reviewed here before anything goes live.
 
 # 49. Deploy posture (current at V16.11; earlier postures below, each dated)
 
@@ -40326,6 +40429,12 @@ Sources: `docs/cwv-1-report.md`, `docs/partners-1-report.md`, `docs/compare-suit
   text is **≥ 19 px and bold (700) at every width** (WCAG AA large text, 3:1), never scaled below that by `zoom` or a transform. The
   script checks computed size, weight and the zoom / scale product at 390, 940, 1100 and 1440 px. (The older `--orange #EF8B2C` buttons,
   2.50:1, are not covered by this decision.)
+- **Caveat is one shared next/font instance** (`components/public/landing/caveat-font.ts`; 500 + 700; subsets latin, latin-ext,
+  cyrillic, cyrillic-ext; swap; not preloaded). Unicode-range means each visitor fetches only what their text needs (proven: en latin;
+  pl + latin-ext; ru cyrillic + latin). Never applied or fetched for scripts it can't draw (`handwriting.ts`). Applied only within
+  800 px of the viewport; **not at all for Save-Data / 2G** (Dominic, 8 Dec); reduced motion still gets it.
+- **First-screen cost of a section placed straight after the hero:** if it is within 800 px at load, its animator (≈ 1 KB) and Caveat
+  (≈ 73 KB) load immediately (never blocking the hero). Place animated sections with that in mind.
 
 ## 87.2 Admin › Partners (partners-1)
 
