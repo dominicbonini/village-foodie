@@ -401,6 +401,16 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
       pol.includes('After your demo, our founder may send you one email to ask if you have any questions.')
       && /\.is\('followup_sent_at', null\)\.is\('discovery_truck_id', null\)\.is\('claimed_by_operator_id', null\)\s*\.not\('visitor_email', 'is', null\)/.test(fu)
       && /update\(\{ followup_sent_at: stamp \}\)\s*\.eq\('truck_id', truckId\)\.is\('followup_sent_at', null\)/.test(fu))
+    // demo-privacy-1 (8 December 2026, docs/demo-privacy-1-report.md): "If you send us a question from the demo, we keep it and your email
+    // like any contact-form message." — directly after the demo-email deletion sentence. True of the code: the question is a
+    // contact_messages row (the contact form's table, lib/demo-question.ts → app/api/demo/question), deleted by the same 24-month rule
+    // (lib/order-retention.ts, no demo filter), and nothing that deletes a demo (the hourly sweep, deleteTruckCascade) deletes it.
+    const qRoute = read('app/api/demo/question/route.ts'), ret = read('lib/order-retention.ts'), cascade = read('lib/delete-truck.ts')
+    const qLine = 'If you send us a question from the demo, we keep it and your email like any contact-form message.'
+    t('"If you send us a question from the demo, we keep it and your email like any contact-form message." — right after the deletion sentence; a question is a contact_messages row, kept and deleted by the contact form\'s 24-month rule, and no demo deletion touches it',
+      pol.includes('or 14 days if you ask us to keep it. ' + qLine + ' If you sign up,') && /from\('contact_messages'\)\.insert\(row\)/.test(qRoute)
+      && /deleteOld\(supabase, 'contact_messages', retentionCutoff\(now, CONTACT_RETENTION_MONTHS\)/.test(ret)
+      && !/from\('contact_messages'\)\.delete/.test(sweep) && !/contact_messages/.test(cascade))
   }
 
   // ══ demo-kitchen-2 (7 December 2026, docs/demo-kitchen-2-report.md) ═══════════════════════════════════════════════

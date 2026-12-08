@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Polityka prywatności
 
 **Ostatnia aktualizacja:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Po zakończeniu demo nasz założyciel może wysłać Państwu jedną wiadomoś�
 
 Przechowujemy również przesłane przez Państwa menu (zdjęcie, plik PDF lub wklejony tekst) oraz menu, które z niego odczytaliśmy. Przesyłamy je do usługi Gemini firmy Google, aby mogła odczytać dania i ceny, i przechowujemy je, aby sprawdzić, jak dobrze to zadziałało, oraz pomóc Państwu, jeśli zdecydują się Państwo następnie uruchomić HatchGrab. Jest ono przechowywane w sposób niepubliczny; dostęp do niego mają wyłącznie pracownicy HatchGrab.
 
-Usuwamy podany przy demo adres e-mail, plik menu i samo demo, gdy demo wygaśnie: 24 godziny po jego utworzeniu albo po 14 dniach, jeśli poproszą Państwo o jego zachowanie. Jeśli zarejestrują się Państwo, Państwa menu zostaje przeniesione na Państwa konto i od tej chwili obowiązują zasady prywatności dotyczące konta; rekord demo przechowujemy przez maksymalnie 30 dni, aby menu mogło zostać przeniesione, a następnie go usuwamy.
+Usuwamy podany przy demo adres e-mail, plik menu i samo demo, gdy demo wygaśnie: 24 godziny po jego utworzeniu albo po 14 dniach, jeśli poproszą Państwo o jego zachowanie. Jeśli wyślą nam Państwo pytanie z demo, przechowujemy je wraz z Państwa adresem e-mail tak jak każdą wiadomość z formularza kontaktowego. Jeśli zarejestrują się Państwo, Państwa menu zostaje przeniesione na Państwa konto i od tej chwili obowiązują zasady prywatności dotyczące konta; rekord demo przechowujemy przez maksymalnie 30 dni, aby menu mogło zostać przeniesione, a następnie go usuwamy.
 
 Prowadzimy proste statystyki tego, jak daleko zachodzą poszczególne demo, np. „utworzono demo” lub „złożono zamówienie”. Nie zawierają one adresu e-mail, a po usunięciu Państwa demo nie można ich już powiązać z Państwem.
 

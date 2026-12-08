@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Dasar Privasi
 
 **Kemas kini terakhir:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Selepas demo anda, pengasas kami mungkin menghantar satu e-mel kepada anda untuk
 
 Kami juga menyimpan menu yang anda muat naik (foto, PDF atau teks yang ditampal) dan menu yang kami baca daripadanya. Kami menghantarnya kepada perkhidmatan Gemini Google supaya ia dapat membaca hidangan dan harga, dan kami menyimpannya supaya kami dapat menyemak sejauh mana proses itu berjaya dan membantu anda jika anda seterusnya menyediakan HatchGrab. Ia disimpan secara peribadi; hanya kakitangan HatchGrab boleh membukanya.
 
-Kami memadam e-mel demo anda, fail menu dan demo itu sendiri apabila demo tamat tempoh: 24 jam selepas anda membinanya, atau 14 hari jika anda meminta kami menyimpannya. Jika anda mendaftar, menu anda dipindahkan ke dalam akaun anda dan terma privasi akaun anda terpakai mulai saat itu; kami menyimpan rekod demo sehingga 30 hari supaya menu itu dapat dipindahkan, kemudian memadamnya.
+Kami memadam e-mel demo anda, fail menu dan demo itu sendiri apabila demo tamat tempoh: 24 jam selepas anda membinanya, atau 14 hari jika anda meminta kami menyimpannya. Jika anda menghantar soalan kepada kami daripada demo, kami menyimpannya bersama e-mel anda sama seperti mana-mana mesej melalui borang hubungan. Jika anda mendaftar, menu anda dipindahkan ke dalam akaun anda dan terma privasi akaun anda terpakai mulai saat itu; kami menyimpan rekod demo sehingga 30 hari supaya menu itu dapat dipindahkan, kemudian memadamnya.
 
 Kami menyimpan kiraan ringkas tentang sejauh mana demo berjalan, seperti "demo telah dibina" atau "pesanan telah dibuat". Kiraan ini tidak mengandungi alamat e-mel, dan setelah demo anda dipadam, kiraan ini tidak lagi boleh dikaitkan dengan anda.
 

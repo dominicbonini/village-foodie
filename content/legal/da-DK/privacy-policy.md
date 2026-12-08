@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Privatlivspolitik
 
 **Senest opdateret:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Efter din demo kan vores stifter sende dig én e-mail for at høre, om du har sp
 
 Vi gemmer også det menukort, du uploader (et foto, en PDF eller indsat tekst), og det menukort, vi læser ud af det. Vi sender det til Googles Gemini-tjeneste, så den kan læse retterne og priserne, og vi gemmer det, så vi kan kontrollere, hvor godt det fungerede, og hjælpe dig, hvis du går videre og opsætter HatchGrab. Det opbevares privat; kun HatchGrabs medarbejdere kan åbne det.
 
-Vi sletter din demo-e-mail, menukortfilen og selve demoen, når demoen udløber: 24 timer efter, at du har bygget den, eller 14 dage, hvis du beder os om at beholde den. Hvis du tilmelder dig, flyttes dit menukort over i din konto, og din kontos privatlivsvilkår gælder fra da af; vi beholder demoregistreringen i op til 30 dage, så menukortet kan flyttes over, og sletter den derefter.
+Vi sletter din demo-e-mail, menukortfilen og selve demoen, når demoen udløber: 24 timer efter, at du har bygget den, eller 14 dage, hvis du beder os om at beholde den. Hvis du sender os et spørgsmål fra demoen, gemmer vi det og din e-mail på samme måde som enhver besked via kontaktformularen. Hvis du tilmelder dig, flyttes dit menukort over i din konto, og din kontos privatlivsvilkår gælder fra da af; vi beholder demoregistreringen i op til 30 dage, så menukortet kan flyttes over, og sletter den derefter.
 
 Vi fører enkle optællinger af, hvor langt demoer kommer, såsom "en demo blev bygget" eller "en bestilling blev afgivet". De indeholder ingen e-mailadresse, og når din demo er slettet, kan de ikke længere knyttes til dig.
 

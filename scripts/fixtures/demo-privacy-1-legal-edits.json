@@ -1,0 +1,566 @@
+{
+ "content/legal/privacy-policy.md": [
+  [
+   "**Last updated:** 8 December 2026\n",
+   "**Last updated:** 7 December 2026\n"
+  ],
+  [
+   "We delete your demo email, the menu file and the demo itself when the demo expires: 24 hours after you build it, or 14 days if you ask us to keep it. If you send us a question from the demo, we keep it and your email like any contact-form message. If you sign up, your menu moves into your account and your account's privacy terms apply from then on; we keep the demo record for up to 30 days so the menu can move across, then delete it.\n",
+   "We delete your demo email, the menu file and the demo itself when the demo expires: 24 hours after you build it, or 14 days if you ask us to keep it. If you sign up, your menu moves into your account and your account's privacy terms apply from then on; we keep the demo record for up to 30 days so the menu can move across, then delete it.\n"
+  ]
+ ],
+ "lib/legal.ts": [
+  [
+   "export const PRIVACY_UPDATED = '8 December 2026'\n",
+   "export const PRIVACY_UPDATED = '7 December 2026'\n"
+  ],
+  [
+   " *  terms dated above — the latest of them; 8 December 2026 since the Privacy Policy's demo section said a question sent from the demo is\n *  kept, with the sender's email, like any contact-form message (demo-privacy-1), 7 December 2026 before that, since it said the founder may\n *  send one follow-up email (demo-kitchen-2), 27 November 2026 before that, since the Privacy Policy's section 6 named Anthropic (Claude) and\n",
+   " *  terms dated above — the latest of them; 7 December 2026 since the Privacy Policy's demo section said the founder may send one\n *  follow-up email (demo-kitchen-2), 27 November 2026 before that, since the Privacy Policy's section 6 named Anthropic (Claude) and\n"
+  ],
+  [
+   "export const TERMS_VERSION = '2026-12-08'\n",
+   "export const TERMS_VERSION = '2026-12-07'\n"
+  ]
+ ],
+ "content/legal/am-ET/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "ዲሞው ጊዜው ሲያልፍ የዲሞ ኢሜይልዎን፣ የሜኑ ፋይሉንና ዲሞውን ራሱን እንሰርዛለን፦ ይህም ዲሞውን ከሠሩ ከ24 ሰዓት በኋላ፣ ወይም እንድናቆይልዎ ከጠየቁ ከ14 ቀናት በኋላ ነው። ከዲሞው ጥያቄ ከላኩልን፣ ጥያቄዎንና ኢሜይልዎን እንደ ማንኛውም በመገኛ ቅጹ የተላከ መልዕክት እናስቀምጣለን። ከተመዘገቡ፣ ሜኑዎ ወደ አካውንትዎ ይዛወራል፤ ከዚያን ጊዜ ጀምሮ የአካውንትዎ የግላዊነት ውሎች ተፈጻሚ ይሆናሉ፤ ሜኑው እንዲዛወር የዲሞውን መዝገብ እስከ 30 ቀናት ድረስ አቆይተን ከዚያ እንሰርዘዋለን።\n",
+   "ዲሞው ጊዜው ሲያልፍ የዲሞ ኢሜይልዎን፣ የሜኑ ፋይሉንና ዲሞውን ራሱን እንሰርዛለን፦ ይህም ዲሞውን ከሠሩ ከ24 ሰዓት በኋላ፣ ወይም እንድናቆይልዎ ከጠየቁ ከ14 ቀናት በኋላ ነው። ከተመዘገቡ፣ ሜኑዎ ወደ አካውንትዎ ይዛወራል፤ ከዚያን ጊዜ ጀምሮ የአካውንትዎ የግላዊነት ውሎች ተፈጻሚ ይሆናሉ፤ ሜኑው እንዲዛወር የዲሞውን መዝገብ እስከ 30 ቀናት ድረስ አቆይተን ከዚያ እንሰርዘዋለን።\n"
+  ]
+ ],
+ "content/legal/ar-AE/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "ونحذف بريدك الإلكتروني الخاص بالنسخة التجريبية، وملف قائمة الطعام، والنسخة التجريبية نفسها عند انتهاء صلاحية النسخة التجريبية: بعد 24 ساعة من إنشائها، أو بعد 14 يومًا إذا طلبت منا الاحتفاظ بها. وإذا أرسلت إلينا سؤالًا من النسخة التجريبية، فإننا نحتفظ به وببريدك الإلكتروني كأي رسالة مُرسلة عبر نموذج التواصل. وإذا سجّلت، تنتقل قائمة طعامك إلى حسابك وتسري شروط الخصوصية الخاصة بحسابك منذ ذلك الحين؛ ونحتفظ بسجل النسخة التجريبية لمدة تصل إلى 30 يومًا حتى يمكن نقل قائمة الطعام، ثم نحذفه.\n",
+   "ونحذف بريدك الإلكتروني الخاص بالنسخة التجريبية، وملف قائمة الطعام، والنسخة التجريبية نفسها عند انتهاء صلاحية النسخة التجريبية: بعد 24 ساعة من إنشائها، أو بعد 14 يومًا إذا طلبت منا الاحتفاظ بها. وإذا سجّلت، تنتقل قائمة طعامك إلى حسابك وتسري شروط الخصوصية الخاصة بحسابك منذ ذلك الحين؛ ونحتفظ بسجل النسخة التجريبية لمدة تصل إلى 30 يومًا حتى يمكن نقل قائمة الطعام، ثم نحذفه.\n"
+  ]
+ ],
+ "content/legal/az-AZ/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Demonun müddəti bitdikdə demo e-poçtunuzu, menyu faylını və demonun özünü silirik: yaradıldıqdan 24 saat sonra və ya saxlamağımızı xahiş etsəniz, 14 gün sonra. Demodan bizə sual göndərsəniz, onu və e-poçt ünvanınızı əlaqə forması ilə göndərilən istənilən mesaj kimi saxlayırıq. Qeydiyyatdan keçsəniz, menyunuz hesabınıza köçür və həmin andan hesabınızın məxfilik şərtləri tətbiq olunur; menyunun köçməsi üçün demo qeydini 30 günə qədər saxlayırıq, sonra silirik.\n",
+   "Demonun müddəti bitdikdə demo e-poçtunuzu, menyu faylını və demonun özünü silirik: yaradıldıqdan 24 saat sonra və ya saxlamağımızı xahiş etsəniz, 14 gün sonra. Qeydiyyatdan keçsəniz, menyunuz hesabınıza köçür və həmin andan hesabınızın məxfilik şərtləri tətbiq olunur; menyunun köçməsi üçün demo qeydini 30 günə qədər saxlayırıq, sonra silirik.\n"
+  ]
+ ],
+ "content/legal/bg-BG/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Изтриваме имейла Ви за демото, файла с менюто и самото демо, когато демото изтече: 24 часа след като го създадете или 14 дни, ако ни помолите да го запазим. Ако ни изпратите въпрос от демото, го съхраняваме заедно с имейла Ви както всяко съобщение от формата за контакт. Ако се регистрирате, менюто Ви се прехвърля в акаунта Ви и оттогава нататък се прилагат условията за поверителност на акаунта Ви; пазим записа на демото до 30 дни, за да може менюто да бъде прехвърлено, след което го изтриваме.\n",
+   "Изтриваме имейла Ви за демото, файла с менюто и самото демо, когато демото изтече: 24 часа след като го създадете или 14 дни, ако ни помолите да го запазим. Ако се регистрирате, менюто Ви се прехвърля в акаунта Ви и оттогава нататък се прилагат условията за поверителност на акаунта Ви; пазим записа на демото до 30 дни, за да може менюто да бъде прехвърлено, след което го изтриваме.\n"
+  ]
+ ],
+ "content/legal/bn-BD/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "ডেমোর মেয়াদ শেষ হলে আমরা আপনার ডেমো ইমেইল, মেনু ফাইল এবং ডেমোটি নিজেই মুছে ফেলি: তৈরি করার 24 ঘণ্টা পরে, অথবা আপনি আমাদের তা রেখে দিতে বললে 14 দিন পরে। আপনি ডেমো থেকে আমাদের কোনো প্রশ্ন পাঠালে আমরা সেটি এবং আপনার ইমেইল যোগাযোগ ফর্মের যেকোনো মেসেজের মতোই রাখি। আপনি সাইন আপ করলে আপনার মেনু আপনার অ্যাকাউন্টে চলে যায় এবং তখন থেকে আপনার অ্যাকাউন্টের প্রাইভেসি শর্তাবলি প্রযোজ্য হয়; মেনুটি স্থানান্তর করার জন্য আমরা ডেমোর রেকর্ড সর্বোচ্চ 30 দিন রাখি, তারপর তা মুছে ফেলি।\n",
+   "ডেমোর মেয়াদ শেষ হলে আমরা আপনার ডেমো ইমেইল, মেনু ফাইল এবং ডেমোটি নিজেই মুছে ফেলি: তৈরি করার 24 ঘণ্টা পরে, অথবা আপনি আমাদের তা রেখে দিতে বললে 14 দিন পরে। আপনি সাইন আপ করলে আপনার মেনু আপনার অ্যাকাউন্টে চলে যায় এবং তখন থেকে আপনার অ্যাকাউন্টের প্রাইভেসি শর্তাবলি প্রযোজ্য হয়; মেনুটি স্থানান্তর করার জন্য আমরা ডেমোর রেকর্ড সর্বোচ্চ 30 দিন রাখি, তারপর তা মুছে ফেলি।\n"
+  ]
+ ],
+ "content/legal/bs-BA/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Vašu e-poštu za demo, datoteku menija i sam demo brišemo kada demo istekne: 24 sata nakon što ga napravite ili 14 dana ako zatražite da ga zadržimo. Ako nam pošaljete pitanje iz demoa, čuvamo ga zajedno s vašom e-poštom kao i svaku poruku iz kontakt-obrasca. Ako se registrujete, vaš meni prelazi na vaš račun i od tada vrijede uslovi privatnosti vašeg računa; zapis o demou čuvamo do 30 dana kako bi se meni mogao prenijeti, a zatim ga brišemo.\n",
+   "Vašu e-poštu za demo, datoteku menija i sam demo brišemo kada demo istekne: 24 sata nakon što ga napravite ili 14 dana ako zatražite da ga zadržimo. Ako se registrujete, vaš meni prelazi na vaš račun i od tada vrijede uslovi privatnosti vašeg računa; zapis o demou čuvamo do 30 dana kako bi se meni mogao prenijeti, a zatim ga brišemo.\n"
+  ]
+ ],
+ "content/legal/ca-AD/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Eliminem el correu electrònic de la demostració, el fitxer de la carta i la demostració mateixa quan la demostració caduca: 24 hores després de crear-la, o 14 dies si ens demanes que la conservem. Si ens envies una pregunta des de la demostració, la conservem juntament amb el teu correu electrònic com qualsevol missatge del formulari de contacte. Si et registres, la teva carta passa al teu compte i, a partir d’aleshores, s’hi apliquen les condicions de privadesa del compte; conservem el registre de la demostració fins a 30 dies perquè la carta s’hi pugui traspassar, i després l’eliminem.\n",
+   "Eliminem el correu electrònic de la demostració, el fitxer de la carta i la demostració mateixa quan la demostració caduca: 24 hores després de crear-la, o 14 dies si ens demanes que la conservem. Si et registres, la teva carta passa al teu compte i, a partir d’aleshores, s’hi apliquen les condicions de privadesa del compte; conservem el registre de la demostració fins a 30 dies perquè la carta s’hi pugui traspassar, i després l’eliminem.\n"
+  ]
+ ],
+ "content/legal/cs-CZ/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Váš e-mail k demu, soubor s jídelním lístkem i samotné demo smažeme, jakmile platnost dema vyprší: 24 hodin po jeho vytvoření, nebo po 14 dnech, pokud nás požádáte o jeho uchování. Pokud nám z dema pošlete dotaz, uchováme ho spolu s vaším e-mailem stejně jako jakoukoli zprávu z kontaktního formuláře. Pokud se zaregistrujete, váš jídelní lístek se přesune do vašeho účtu a od té doby se uplatní podmínky ochrany osobních údajů vašeho účtu; záznam dema uchováme po dobu až 30 dnů, aby se jídelní lístek mohl přesunout, a poté ho smažeme.\n",
+   "Váš e-mail k demu, soubor s jídelním lístkem i samotné demo smažeme, jakmile platnost dema vyprší: 24 hodin po jeho vytvoření, nebo po 14 dnech, pokud nás požádáte o jeho uchování. Pokud se zaregistrujete, váš jídelní lístek se přesune do vašeho účtu a od té doby se uplatní podmínky ochrany osobních údajů vašeho účtu; záznam dema uchováme po dobu až 30 dnů, aby se jídelní lístek mohl přesunout, a poté ho smažeme.\n"
+  ]
+ ],
+ "content/legal/da-DK/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Vi sletter din demo-e-mail, menukortfilen og selve demoen, når demoen udløber: 24 timer efter, at du har bygget den, eller 14 dage, hvis du beder os om at beholde den. Hvis du sender os et spørgsmål fra demoen, gemmer vi det og din e-mail på samme måde som enhver besked via kontaktformularen. Hvis du tilmelder dig, flyttes dit menukort over i din konto, og din kontos privatlivsvilkår gælder fra da af; vi beholder demoregistreringen i op til 30 dage, så menukortet kan flyttes over, og sletter den derefter.\n",
+   "Vi sletter din demo-e-mail, menukortfilen og selve demoen, når demoen udløber: 24 timer efter, at du har bygget den, eller 14 dage, hvis du beder os om at beholde den. Hvis du tilmelder dig, flyttes dit menukort over i din konto, og din kontos privatlivsvilkår gælder fra da af; vi beholder demoregistreringen i op til 30 dage, så menukortet kan flyttes over, og sletter den derefter.\n"
+  ]
+ ],
+ "content/legal/de-DE/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Wir löschen Ihre Demo-E-Mail-Adresse, die Speisekartendatei und die Demo selbst, wenn die Demo abläuft: 24 Stunden nach ihrer Erstellung oder nach 14 Tagen, wenn Sie uns bitten, sie aufzubewahren. Wenn Sie uns aus der Demo eine Frage senden, bewahren wir sie und Ihre E-Mail-Adresse wie jede Nachricht über das Kontaktformular auf. Wenn Sie sich registrieren, wird Ihre Speisekarte in Ihr Konto übernommen, und ab dann gelten die Datenschutzbestimmungen Ihres Kontos; den Demo-Datensatz bewahren wir bis zu 30 Tage lang auf, damit die Speisekarte übernommen werden kann, und löschen ihn dann.\n",
+   "Wir löschen Ihre Demo-E-Mail-Adresse, die Speisekartendatei und die Demo selbst, wenn die Demo abläuft: 24 Stunden nach ihrer Erstellung oder nach 14 Tagen, wenn Sie uns bitten, sie aufzubewahren. Wenn Sie sich registrieren, wird Ihre Speisekarte in Ihr Konto übernommen, und ab dann gelten die Datenschutzbestimmungen Ihres Kontos; den Demo-Datensatz bewahren wir bis zu 30 Tage lang auf, damit die Speisekarte übernommen werden kann, und löschen ihn dann.\n"
+  ]
+ ],
+ "content/legal/el-GR/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Διαγράφουμε το email της επίδειξής σας, το αρχείο του καταλόγου και την ίδια την επίδειξη όταν λήξει η επίδειξη: 24 ώρες μετά τη δημιουργία της ή 14 ημέρες αν μας ζητήσετε να τη διατηρήσουμε. Αν μας στείλετε μια ερώτηση από την επίδειξη, τη διατηρούμε μαζί με το email σας όπως κάθε μήνυμα της φόρμας επικοινωνίας. Αν εγγραφείτε, ο κατάλογός σας μεταφέρεται στον λογαριασμό σας και από εκεί και πέρα ισχύουν οι όροι απορρήτου του λογαριασμού σας· διατηρούμε την εγγραφή της επίδειξης για έως 30 ημέρες ώστε να μεταφερθεί ο κατάλογος και στη συνέχεια τη διαγράφουμε.\n",
+   "Διαγράφουμε το email της επίδειξής σας, το αρχείο του καταλόγου και την ίδια την επίδειξη όταν λήξει η επίδειξη: 24 ώρες μετά τη δημιουργία της ή 14 ημέρες αν μας ζητήσετε να τη διατηρήσουμε. Αν εγγραφείτε, ο κατάλογός σας μεταφέρεται στον λογαριασμό σας και από εκεί και πέρα ισχύουν οι όροι απορρήτου του λογαριασμού σας· διατηρούμε την εγγραφή της επίδειξης για έως 30 ημέρες ώστε να μεταφερθεί ο κατάλογος και στη συνέχεια τη διαγράφουμε.\n"
+  ]
+ ],
+ "content/legal/es-ES/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Suprimimos el correo electrónico de su demo, el archivo de la carta y la propia demo cuando la demo caduca: 24 horas después de crearla, o 14 días si nos pide que la conservemos. Si nos envía una pregunta desde la demo, la conservamos junto con su correo electrónico como cualquier mensaje del formulario de contacto. Si se registra, su carta pasa a su cuenta y a partir de ese momento se aplican las condiciones de privacidad de su cuenta; conservamos el registro de la demo durante un máximo de 30 días para que la carta pueda pasar, y después lo suprimimos.\n",
+   "Suprimimos el correo electrónico de su demo, el archivo de la carta y la propia demo cuando la demo caduca: 24 horas después de crearla, o 14 días si nos pide que la conservemos. Si se registra, su carta pasa a su cuenta y a partir de ese momento se aplican las condiciones de privacidad de su cuenta; conservamos el registro de la demo durante un máximo de 30 días para que la carta pueda pasar, y después lo suprimimos.\n"
+  ]
+ ],
+ "content/legal/et-EE/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Kustutame teie demo e-posti aadressi, menüüfaili ja demo enda, kui demo aegub: 24 tundi pärast selle koostamist või 14 päeva pärast, kui palute meil seda säilitada. Kui saadate meile demost küsimuse, säilitame selle ja teie e-posti aadressi nagu iga kontaktivormi kaudu saadetud sõnumi. Kui registreerute, viiakse teie menüü teie kontole ning sellest hetkest kehtivad teie konto privaatsustingimused; demo kirjet säilitame kuni 30 päeva, et menüü saaks üle viia, ja seejärel kustutame selle.\n",
+   "Kustutame teie demo e-posti aadressi, menüüfaili ja demo enda, kui demo aegub: 24 tundi pärast selle koostamist või 14 päeva pärast, kui palute meil seda säilitada. Kui registreerute, viiakse teie menüü teie kontole ning sellest hetkest kehtivad teie konto privaatsustingimused; demo kirjet säilitame kuni 30 päeva, et menüü saaks üle viia, ja seejärel kustutame selle.\n"
+  ]
+ ],
+ "content/legal/fi-FI/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Poistamme esittelyä varten antamasi sähköpostiosoitteen, ruokalistatiedoston ja itse esittelyn, kun esittely vanhenee: 24 tuntia sen luomisen jälkeen tai 14 päivän kuluttua, jos pyydät meitä säilyttämään sen. Jos lähetät meille kysymyksen esittelyn kautta, säilytämme sen ja sähköpostiosoitteesi samoin kuin minkä tahansa yhteydenottolomakkeella lähetetyn viestin. Jos rekisteröidyt, ruokalistasi siirtyy tiliisi, ja siitä lähtien sovelletaan tilisi tietosuojaehtoja; säilytämme esittelyn tietueen enintään 30 päivää, jotta ruokalista voidaan siirtää, ja poistamme sen sitten.\n",
+   "Poistamme esittelyä varten antamasi sähköpostiosoitteen, ruokalistatiedoston ja itse esittelyn, kun esittely vanhenee: 24 tuntia sen luomisen jälkeen tai 14 päivän kuluttua, jos pyydät meitä säilyttämään sen. Jos rekisteröidyt, ruokalistasi siirtyy tiliisi, ja siitä lähtien sovelletaan tilisi tietosuojaehtoja; säilytämme esittelyn tietueen enintään 30 päivää, jotta ruokalista voidaan siirtää, ja poistamme sen sitten.\n"
+  ]
+ ],
+ "content/legal/fr-FR/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Nous supprimons l’e-mail de votre démo, le fichier de la carte et la démo elle-même à l’expiration de la démo : 24 heures après sa création, ou 14 jours si vous nous demandez de la conserver. Si vous nous envoyez une question depuis la démo, nous la conservons, ainsi que votre e-mail, comme tout message envoyé via le formulaire de contact. Si vous vous inscrivez, votre carte est transférée dans votre compte et les conditions de confidentialité de votre compte s’appliquent dès lors ; nous conservons l’enregistrement de la démo pendant 30 jours au maximum afin que la carte puisse être transférée, puis nous le supprimons.\n",
+   "Nous supprimons l’e-mail de votre démo, le fichier de la carte et la démo elle-même à l’expiration de la démo : 24 heures après sa création, ou 14 jours si vous nous demandez de la conserver. Si vous vous inscrivez, votre carte est transférée dans votre compte et les conditions de confidentialité de votre compte s’appliquent dès lors ; nous conservons l’enregistrement de la démo pendant 30 jours au maximum afin que la carte puisse être transférée, puis nous le supprimons.\n"
+  ]
+ ],
+ "content/legal/he-IL/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "אנו מוחקים את כתובת הדוא״ל של הדמו, את קובץ התפריט ואת הדמו עצמו כאשר תוקף הדמו פג: 24 שעות לאחר שבניתם אותו, או 14 ימים אם תבקשו מאיתנו לשמור אותו. אם תשלחו לנו שאלה מתוך הדמו, אנו שומרים אותה ואת כתובת הדוא״ל שלכם כמו כל הודעה שנשלחת באמצעות טופס יצירת הקשר. אם תירשמו, התפריט שלכם עובר לחשבון שלכם, ותנאי הפרטיות של החשבון חלים מאותו שלב ואילך; אנו שומרים את רשומת הדמו עד 30 ימים כדי שניתן יהיה להעביר את התפריט, ולאחר מכן מוחקים אותה.\n",
+   "אנו מוחקים את כתובת הדוא״ל של הדמו, את קובץ התפריט ואת הדמו עצמו כאשר תוקף הדמו פג: 24 שעות לאחר שבניתם אותו, או 14 ימים אם תבקשו מאיתנו לשמור אותו. אם תירשמו, התפריט שלכם עובר לחשבון שלכם, ותנאי הפרטיות של החשבון חלים מאותו שלב ואילך; אנו שומרים את רשומת הדמו עד 30 ימים כדי שניתן יהיה להעביר את התפריט, ולאחר מכן מוחקים אותה.\n"
+  ]
+ ],
+ "content/legal/hr-HR/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Vašu e-poštu za demo, datoteku jelovnika i sam demo brišemo kada demo istekne: 24 sata nakon što ga izradite ili 14 dana ako zatražite da ga zadržimo. Ako nam iz dema pošaljete pitanje, čuvamo ga zajedno s vašom e-poštom kao i svaku poruku poslanu putem obrasca za kontakt. Ako se registrirate, vaš se jelovnik prenosi u vaš račun i od tada se primjenjuju uvjeti privatnosti vašeg računa; zapis o demu čuvamo do 30 dana kako bi se jelovnik mogao prenijeti, a zatim ga brišemo.\n",
+   "Vašu e-poštu za demo, datoteku jelovnika i sam demo brišemo kada demo istekne: 24 sata nakon što ga izradite ili 14 dana ako zatražite da ga zadržimo. Ako se registrirate, vaš se jelovnik prenosi u vaš račun i od tada se primjenjuju uvjeti privatnosti vašeg računa; zapis o demu čuvamo do 30 dana kako bi se jelovnik mogao prenijeti, a zatim ga brišemo.\n"
+  ]
+ ],
+ "content/legal/hu-HU/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "A demóhoz megadott e-mail-címét, az étlapfájlt és magát a demót a demó lejártakor töröljük: 24 órával a létrehozása után, vagy 14 nap elteltével, ha kéri, hogy őrizzük meg. Ha a demóból kérdést küld nekünk, azt és az e-mail-címét ugyanúgy megőrizzük, mint bármely, a kapcsolatfelvételi űrlapon küldött üzenetet. Ha regisztrál, az étlapja átkerül a fiókjába, és ettől kezdve a fiókjára vonatkozó adatvédelmi feltételek érvényesek; a demó adatait legfeljebb 30 napig megőrizzük, hogy az étlap átkerülhessen, majd töröljük.\n",
+   "A demóhoz megadott e-mail-címét, az étlapfájlt és magát a demót a demó lejártakor töröljük: 24 órával a létrehozása után, vagy 14 nap elteltével, ha kéri, hogy őrizzük meg. Ha regisztrál, az étlapja átkerül a fiókjába, és ettől kezdve a fiókjára vonatkozó adatvédelmi feltételek érvényesek; a demó adatait legfeljebb 30 napig megőrizzük, hogy az étlap átkerülhessen, majd töröljük.\n"
+  ]
+ ],
+ "content/legal/hy-AM/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Մենք ջնջում ենք ձեր դեմոյի էլ. փոստը, ճաշացանկի ֆայլը և բուն դեմոն, երբ դեմոյի ժամկետը լրանում է՝ այն ստեղծելուց 24 ժամ անց, կամ 14 օր անց, եթե խնդրեք մեզ պահել այն։ Եթե դեմոյից մեզ հարց եք ուղարկում, մենք այն և ձեր էլ. փոստը պահում ենք այնպես, ինչպես կապի ձևով ուղարկված ցանկացած հաղորդագրություն։ Եթե գրանցվում եք, ձեր ճաշացանկը տեղափոխվում է ձեր հաշիվ, և այդ պահից կիրառվում են ձեր հաշվի գաղտնիության պայմանները. մենք դեմոյի գրառումը պահում ենք մինչև 30 օր, որպեսզի ճաշացանկը կարողանա տեղափոխվել, ապա ջնջում ենք այն։\n",
+   "Մենք ջնջում ենք ձեր դեմոյի էլ. փոստը, ճաշացանկի ֆայլը և բուն դեմոն, երբ դեմոյի ժամկետը լրանում է՝ այն ստեղծելուց 24 ժամ անց, կամ 14 օր անց, եթե խնդրեք մեզ պահել այն։ Եթե գրանցվում եք, ձեր ճաշացանկը տեղափոխվում է ձեր հաշիվ, և այդ պահից կիրառվում են ձեր հաշվի գաղտնիության պայմանները. մենք դեմոյի գրառումը պահում ենք մինչև 30 օր, որպեսզի ճաշացանկը կարողանա տեղափոխվել, ապա ջնջում ենք այն։\n"
+  ]
+ ],
+ "content/legal/id-ID/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Kami menghapus email demo Anda, file menu, dan demo itu sendiri saat demo berakhir: 24 jam setelah Anda membuatnya, atau 14 hari jika Anda meminta kami menyimpannya. Jika Anda mengirimkan pertanyaan kepada kami dari demo, kami menyimpannya beserta email Anda sama seperti pesan apa pun yang dikirim melalui formulir kontak. Jika Anda mendaftar, menu Anda dipindahkan ke akun Anda dan ketentuan privasi akun Anda berlaku sejak saat itu; kami menyimpan catatan demo hingga 30 hari agar menu dapat dipindahkan, lalu menghapusnya.\n",
+   "Kami menghapus email demo Anda, file menu, dan demo itu sendiri saat demo berakhir: 24 jam setelah Anda membuatnya, atau 14 hari jika Anda meminta kami menyimpannya. Jika Anda mendaftar, menu Anda dipindahkan ke akun Anda dan ketentuan privasi akun Anda berlaku sejak saat itu; kami menyimpan catatan demo hingga 30 hari agar menu dapat dipindahkan, lalu menghapusnya.\n"
+  ]
+ ],
+ "content/legal/is-IS/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Við eyðum netfanginu sem þú gafst upp fyrir sýnidæmið, matseðilsskránni og sýnidæminu sjálfu þegar sýnidæmið rennur út: 24 klukkustundum eftir að þú býrð það til, eða eftir 14 daga ef þú biður okkur um að geyma það. Ef þú sendir okkur spurningu úr sýnidæminu geymum við hana og netfangið þitt eins og hver önnur skilaboð sem berast í gegnum samskiptaformið. Ef þú skráir þig flyst matseðillinn þinn yfir í aðganginn þinn og persónuverndarskilmálar aðgangsins gilda upp frá því; við geymum færslu sýnidæmisins í allt að 30 daga svo hægt sé að flytja matseðilinn yfir og eyðum henni síðan.\n",
+   "Við eyðum netfanginu sem þú gafst upp fyrir sýnidæmið, matseðilsskránni og sýnidæminu sjálfu þegar sýnidæmið rennur út: 24 klukkustundum eftir að þú býrð það til, eða eftir 14 daga ef þú biður okkur um að geyma það. Ef þú skráir þig flyst matseðillinn þinn yfir í aðganginn þinn og persónuverndarskilmálar aðgangsins gilda upp frá því; við geymum færslu sýnidæmisins í allt að 30 daga svo hægt sé að flytja matseðilinn yfir og eyðum henni síðan.\n"
+  ]
+ ],
+ "content/legal/it-IT/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Cancelliamo la Sua email della demo, il file del menu e la demo stessa alla scadenza della demo: 24 ore dopo la sua creazione, oppure 14 giorni se ci chiede di conservarla. Se ci invia una domanda dalla demo, la conserviamo insieme alla Sua email come qualsiasi messaggio inviato tramite il modulo di contatto. Se si registra, il Suo menu viene trasferito nel Suo account e da quel momento si applicano le condizioni sulla privacy del Suo account; conserviamo il record della demo per un massimo di 30 giorni affinché il menu possa essere trasferito, dopodiché lo cancelliamo.\n",
+   "Cancelliamo la Sua email della demo, il file del menu e la demo stessa alla scadenza della demo: 24 ore dopo la sua creazione, oppure 14 giorni se ci chiede di conservarla. Se si registra, il Suo menu viene trasferito nel Suo account e da quel momento si applicano le condizioni sulla privacy del Suo account; conserviamo il record della demo per un massimo di 30 giorni affinché il menu possa essere trasferito, dopodiché lo cancelliamo.\n"
+  ]
+ ],
+ "content/legal/ja-JP/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "デモの有効期限が切れた時点で、当社はお客様のデモ用メールアドレス、メニューファイルおよびデモそのものを削除します。有効期限は、作成から24時間後、または保管をご依頼いただいた場合は14日後です。デモからご質問をお送りいただいた場合、当社はそのご質問とお客様のメールアドレスを、お問い合わせフォームからのメッセージと同様に保管します。お客様が登録された場合、お客様のメニューはお客様のアカウントに移行してそれ以降はお客様のアカウントのプライバシーに関する条件が適用され、当社はメニューを移行できるよう最長30日間デモの記録を保管した後、これを削除します。\n",
+   "デモの有効期限が切れた時点で、当社はお客様のデモ用メールアドレス、メニューファイルおよびデモそのものを削除します。有効期限は、作成から24時間後、または保管をご依頼いただいた場合は14日後です。お客様が登録された場合、お客様のメニューはお客様のアカウントに移行してそれ以降はお客様のアカウントのプライバシーに関する条件が適用され、当社はメニューを移行できるよう最長30日間デモの記録を保管した後、これを削除します。\n"
+  ]
+ ],
+ "content/legal/ka-GE/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "დემოს ელფოსტას, მენიუს ფაილს და თავად დემოს ვშლით, როცა დემოს ვადა იწურება: მისი შექმნიდან 24 საათის შემდეგ, ან 14 დღის შემდეგ, თუ გვთხოვთ მის შენახვას. თუ დემოდან შეკითხვას გვიგზავნით, მას და თქვენს ელფოსტას ისევე ვინახავთ, როგორც საკონტაქტო ფორმით გამოგზავნილ ნებისმიერ შეტყობინებას. თუ დარეგისტრირდებით, თქვენი მენიუ თქვენს ანგარიშში გადავა და იმ მომენტიდან თქვენი ანგარიშის კონფიდენციალურობის პირობები მოქმედებს; დემოს ჩანაწერს 30 დღემდე ვინახავთ, რომ მენიუ გადავიდეს, შემდეგ კი ვშლით.\n",
+   "დემოს ელფოსტას, მენიუს ფაილს და თავად დემოს ვშლით, როცა დემოს ვადა იწურება: მისი შექმნიდან 24 საათის შემდეგ, ან 14 დღის შემდეგ, თუ გვთხოვთ მის შენახვას. თუ დარეგისტრირდებით, თქვენი მენიუ თქვენს ანგარიშში გადავა და იმ მომენტიდან თქვენი ანგარიშის კონფიდენციალურობის პირობები მოქმედებს; დემოს ჩანაწერს 30 დღემდე ვინახავთ, რომ მენიუ გადავიდეს, შემდეგ კი ვშლით.\n"
+  ]
+ ],
+ "content/legal/kk-KZ/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Демо мерзімі аяқталғанда біз электрондық пошта мекенжайын, мәзір файлын және демоның өзін жоямыз: жасалғаннан кейін 24 сағаттан соң немесе оны сақтауды сұрасаңыз, 14 күннен соң. Демодан бізге сұрақ жіберсеңіз, оны және электрондық пошта мекенжайыңызды байланыс формасы арқылы жіберілген кез келген хабарлама сияқты сақтаймыз. Тіркелсеңіз, мәзіріңіз аккаунтыңызға көшеді, және сол сәттен бастап аккаунттың құпиялылық шарттары қолданылады; мәзірді көшіру мүмкін болуы үшін біз демо жазбасын 30 күнге дейін сақтаймыз, содан кейін оны жоямыз.\n",
+   "Демо мерзімі аяқталғанда біз электрондық пошта мекенжайын, мәзір файлын және демоның өзін жоямыз: жасалғаннан кейін 24 сағаттан соң немесе оны сақтауды сұрасаңыз, 14 күннен соң. Тіркелсеңіз, мәзіріңіз аккаунтыңызға көшеді, және сол сәттен бастап аккаунттың құпиялылық шарттары қолданылады; мәзірді көшіру мүмкін болуы үшін біз демо жазбасын 30 күнге дейін сақтаймыз, содан кейін оны жоямыз.\n"
+  ]
+ ],
+ "content/legal/km-KH/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "យើងលុបអ៊ីមែលដេម៉ូ ឯកសារម៉ឺនុយ និងដេម៉ូខ្លួនឯងរបស់អ្នក នៅពេលដេម៉ូផុតកំណត់៖ 24 ម៉ោងបន្ទាប់ពីអ្នកបង្កើតវា ឬ 14 ថ្ងៃ ប្រសិនបើអ្នកស្នើឲ្យយើងរក្សាវាទុក។ ប្រសិនបើអ្នកផ្ញើសំណួរមកយើងពីដេម៉ូ យើងរក្សាវា និងអ៊ីមែលរបស់អ្នក ដូចសារណាមួយដែលផ្ញើតាមរយៈទម្រង់ទំនាក់ទំនងដែរ។ ប្រសិនបើអ្នកចុះឈ្មោះ ម៉ឺនុយរបស់អ្នកនឹងផ្លាស់ទីចូលទៅក្នុងគណនីរបស់អ្នក ហើយលក្ខខណ្ឌឯកជនភាពនៃគណនីរបស់អ្នកអនុវត្តចាប់ពីពេលនោះតទៅ។ យើងរក្សាកំណត់ត្រាដេម៉ូរហូតដល់ 30 ថ្ងៃ ដើម្បីឲ្យម៉ឺនុយអាចផ្លាស់ទីបាន បន្ទាប់មកលុបវាចោល។\n",
+   "យើងលុបអ៊ីមែលដេម៉ូ ឯកសារម៉ឺនុយ និងដេម៉ូខ្លួនឯងរបស់អ្នក នៅពេលដេម៉ូផុតកំណត់៖ 24 ម៉ោងបន្ទាប់ពីអ្នកបង្កើតវា ឬ 14 ថ្ងៃ ប្រសិនបើអ្នកស្នើឲ្យយើងរក្សាវាទុក។ ប្រសិនបើអ្នកចុះឈ្មោះ ម៉ឺនុយរបស់អ្នកនឹងផ្លាស់ទីចូលទៅក្នុងគណនីរបស់អ្នក ហើយលក្ខខណ្ឌឯកជនភាពនៃគណនីរបស់អ្នកអនុវត្តចាប់ពីពេលនោះតទៅ។ យើងរក្សាកំណត់ត្រាដេម៉ូរហូតដល់ 30 ថ្ងៃ ដើម្បីឲ្យម៉ឺនុយអាចផ្លាស់ទីបាន បន្ទាប់មកលុបវាចោល។\n"
+  ]
+ ],
+ "content/legal/ko-KR/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "당사는 데모가 만료되면 귀하의 데모 이메일, 메뉴 파일 및 데모 자체를 삭제합니다. 데모는 생성 후 24시간이 지나면 만료되며, 보관을 요청하시면 14일 후에 만료됩니다. 데모에서 질문을 보내시면, 당사는 그 질문과 귀하의 이메일을 문의 양식을 통해 받은 다른 메시지와 동일하게 보관합니다. 가입하시는 경우 귀하의 메뉴는 귀하의 계정으로 옮겨지고 그때부터 계정의 개인정보 관련 조건이 적용됩니다. 당사는 메뉴를 옮길 수 있도록 데모 기록을 최대 30일간 보관한 후 삭제합니다.\n",
+   "당사는 데모가 만료되면 귀하의 데모 이메일, 메뉴 파일 및 데모 자체를 삭제합니다. 데모는 생성 후 24시간이 지나면 만료되며, 보관을 요청하시면 14일 후에 만료됩니다. 가입하시는 경우 귀하의 메뉴는 귀하의 계정으로 옮겨지고 그때부터 계정의 개인정보 관련 조건이 적용됩니다. 당사는 메뉴를 옮길 수 있도록 데모 기록을 최대 30일간 보관한 후 삭제합니다.\n"
+  ]
+ ],
+ "content/legal/lo-LA/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "ພວກເຮົາລຶບອີເມວເດໂມ, ໄຟລ໌ເມນູ ແລະ ເດໂມເອງ ເມື່ອເດໂມໝົດອາຍຸ: 24 ຊົ່ວໂມງຫຼັງຈາກທີ່ທ່ານສ້າງມັນ ຫຼື 14 ມື້ ຖ້າທ່ານຂໍໃຫ້ພວກເຮົາເກັບມັນໄວ້. ຖ້າທ່ານສົ່ງຄຳຖາມຫາພວກເຮົາຈາກເດໂມ ພວກເຮົາເກັບຄຳຖາມນັ້ນ ແລະ ອີເມວຂອງທ່ານໄວ້ຄືກັນກັບຂໍ້ຄວາມໃດໆທີ່ສົ່ງຜ່ານແບບຟອມຕິດຕໍ່. ຖ້າທ່ານລົງທະບຽນ ເມນູຂອງທ່ານຈະຍ້າຍເຂົ້າໄປໃນບັນຊີຂອງທ່ານ ແລະ ເງື່ອນໄຂຄວາມເປັນສ່ວນຕົວຂອງບັນຊີຂອງທ່ານຈະນຳໃຊ້ນັບແຕ່ນັ້ນເປັນຕົ້ນໄປ. ພວກເຮົາເກັບບັນທຶກເດໂມໄວ້ບໍ່ເກີນ 30 ມື້ ເພື່ອໃຫ້ເມນູຍ້າຍຂ້າມໄປໄດ້ ແລ້ວຈຶ່ງລຶບມັນ.\n",
+   "ພວກເຮົາລຶບອີເມວເດໂມ, ໄຟລ໌ເມນູ ແລະ ເດໂມເອງ ເມື່ອເດໂມໝົດອາຍຸ: 24 ຊົ່ວໂມງຫຼັງຈາກທີ່ທ່ານສ້າງມັນ ຫຼື 14 ມື້ ຖ້າທ່ານຂໍໃຫ້ພວກເຮົາເກັບມັນໄວ້. ຖ້າທ່ານລົງທະບຽນ ເມນູຂອງທ່ານຈະຍ້າຍເຂົ້າໄປໃນບັນຊີຂອງທ່ານ ແລະ ເງື່ອນໄຂຄວາມເປັນສ່ວນຕົວຂອງບັນຊີຂອງທ່ານຈະນຳໃຊ້ນັບແຕ່ນັ້ນເປັນຕົ້ນໄປ. ພວກເຮົາເກັບບັນທຶກເດໂມໄວ້ບໍ່ເກີນ 30 ມື້ ເພື່ອໃຫ້ເມນູຍ້າຍຂ້າມໄປໄດ້ ແລ້ວຈຶ່ງລຶບມັນ.\n"
+  ]
+ ],
+ "content/legal/lt-LT/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Jūsų demonstracinės versijos el. pašto adresą, meniu failą ir pačią demonstracinę versiją ištriname, kai baigiasi demonstracinės versijos galiojimas: praėjus 24 valandoms nuo jos sukūrimo arba po 14 dienų, jei paprašote ją išsaugoti. Jei iš demonstracinės versijos atsiunčiate mums klausimą, jį ir jūsų el. pašto adresą saugome taip pat, kaip bet kurią per kontaktinę formą atsiųstą žinutę. Jei užsiregistruojate, jūsų meniu perkeliamas į jūsų paskyrą ir nuo tada taikomos jūsų paskyros privatumo sąlygos; demonstracinės versijos įrašą saugome iki 30 dienų, kad meniu galėtų būti perkeltas, o tada jį ištriname.\n",
+   "Jūsų demonstracinės versijos el. pašto adresą, meniu failą ir pačią demonstracinę versiją ištriname, kai baigiasi demonstracinės versijos galiojimas: praėjus 24 valandoms nuo jos sukūrimo arba po 14 dienų, jei paprašote ją išsaugoti. Jei užsiregistruojate, jūsų meniu perkeliamas į jūsų paskyrą ir nuo tada taikomos jūsų paskyros privatumo sąlygos; demonstracinės versijos įrašą saugome iki 30 dienų, kad meniu galėtų būti perkeltas, o tada jį ištriname.\n"
+  ]
+ ],
+ "content/legal/lv-LV/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Mēs dzēšam jūsu demo e-pasta adresi, ēdienkartes failu un pašu demo, kad demo derīguma termiņš beidzas: 24 stundas pēc tā izveides vai 14 dienas, ja lūdzat mums to saglabāt. Ja jūs nosūtāt mums jautājumu no demo, mēs to un jūsu e-pasta adresi glabājam tāpat kā jebkuru ziņu, kas nosūtīta, izmantojot saziņas veidlapu. Ja reģistrējaties, jūsu ēdienkarte tiek pārcelta uz jūsu kontu un no tā brīža piemēro jūsu konta privātuma noteikumus; demo ierakstu mēs glabājam līdz 30 dienām, lai ēdienkarti varētu pārcelt, un pēc tam to dzēšam.\n",
+   "Mēs dzēšam jūsu demo e-pasta adresi, ēdienkartes failu un pašu demo, kad demo derīguma termiņš beidzas: 24 stundas pēc tā izveides vai 14 dienas, ja lūdzat mums to saglabāt. Ja reģistrējaties, jūsu ēdienkarte tiek pārcelta uz jūsu kontu un no tā brīža piemēro jūsu konta privātuma noteikumus; demo ierakstu mēs glabājam līdz 30 dienām, lai ēdienkarti varētu pārcelt, un pēc tam to dzēšam.\n"
+  ]
+ ],
+ "content/legal/mk-MK/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Ја бришеме вашата е-пошта за демо верзијата, датотеката со менито и самата демо верзија кога ќе истече демо верзијата: 24 часа откако ќе ја создадете или 14 дена ако побарате да ја задржиме. Ако ни испратите прашање од демо верзијата, го чуваме заедно со вашата е-пошта како секоја порака од формуларот за контакт. Ако се регистрирате, вашето мени преминува во вашата сметка и оттогаш натаму важат условите за приватност на вашата сметка; записот за демо верзијата го чуваме до 30 дена за менито да може да се префрли, а потоа го бришеме.\n",
+   "Ја бришеме вашата е-пошта за демо верзијата, датотеката со менито и самата демо верзија кога ќе истече демо верзијата: 24 часа откако ќе ја создадете или 14 дена ако побарате да ја задржиме. Ако се регистрирате, вашето мени преминува во вашата сметка и оттогаш натаму важат условите за приватност на вашата сметка; записот за демо верзијата го чуваме до 30 дена за менито да може да се префрли, а потоа го бришеме.\n"
+  ]
+ ],
+ "content/legal/mn-MN/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Демоны хугацаа дуусахад бид таны демоны имэйл, цэсийн файл болон демог өөрийг нь устгана: үүсгэснээс хойш 24 цагийн дараа, эсвэл хадгалахыг хүссэн бол 14 хоногийн дараа. Хэрэв та демогоос бидэнд асуулт илгээвэл бид түүнийг болон таны имэйлийг холбоо барих маягтаар ирсэн бусад мессежийн адил хадгална. Хэрэв та бүртгүүлбэл таны цэс бүртгэл рүү тань шилжих бөгөөд тэр үеэс эхлэн таны бүртгэлийн нууцлалын нөхцөл үйлчилнэ; цэсийг шилжүүлэх боломжтой байлгахын тулд бид демоны бичлэгийг 30 хүртэл хоног хадгалж, дараа нь устгана.\n",
+   "Демоны хугацаа дуусахад бид таны демоны имэйл, цэсийн файл болон демог өөрийг нь устгана: үүсгэснээс хойш 24 цагийн дараа, эсвэл хадгалахыг хүссэн бол 14 хоногийн дараа. Хэрэв та бүртгүүлбэл таны цэс бүртгэл рүү тань шилжих бөгөөд тэр үеэс эхлэн таны бүртгэлийн нууцлалын нөхцөл үйлчилнэ; цэсийг шилжүүлэх боломжтой байлгахын тулд бид демоны бичлэгийг 30 хүртэл хоног хадгалж, дараа нь устгана.\n"
+  ]
+ ],
+ "content/legal/ms-MY/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Kami memadam e-mel demo anda, fail menu dan demo itu sendiri apabila demo tamat tempoh: 24 jam selepas anda membinanya, atau 14 hari jika anda meminta kami menyimpannya. Jika anda menghantar soalan kepada kami daripada demo, kami menyimpannya bersama e-mel anda sama seperti mana-mana mesej melalui borang hubungan. Jika anda mendaftar, menu anda dipindahkan ke dalam akaun anda dan terma privasi akaun anda terpakai mulai saat itu; kami menyimpan rekod demo sehingga 30 hari supaya menu itu dapat dipindahkan, kemudian memadamnya.\n",
+   "Kami memadam e-mel demo anda, fail menu dan demo itu sendiri apabila demo tamat tempoh: 24 jam selepas anda membinanya, atau 14 hari jika anda meminta kami menyimpannya. Jika anda mendaftar, menu anda dipindahkan ke dalam akaun anda dan terma privasi akaun anda terpakai mulai saat itu; kami menyimpan rekod demo sehingga 30 hari supaya menu itu dapat dipindahkan, kemudian memadamnya.\n"
+  ]
+ ],
+ "content/legal/nb-NO/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Vi sletter demo-e-postadressen din, menyfilen og selve demoen når demoen utløper: 24 timer etter at du har laget den, eller 14 dager hvis du ber oss om å ta vare på den. Hvis du sender oss et spørsmål fra demoen, oppbevarer vi det og e-postadressen din på samme måte som alle andre meldinger via kontaktskjemaet. Hvis du registrerer deg, flyttes menyen din over til kontoen din, og personvernvilkårene for kontoen din gjelder fra da av; vi tar vare på demooppføringen i opptil 30 dager slik at menyen kan flyttes over, og deretter sletter vi den.\n",
+   "Vi sletter demo-e-postadressen din, menyfilen og selve demoen når demoen utløper: 24 timer etter at du har laget den, eller 14 dager hvis du ber oss om å ta vare på den. Hvis du registrerer deg, flyttes menyen din over til kontoen din, og personvernvilkårene for kontoen din gjelder fra da av; vi tar vare på demooppføringen i opptil 30 dager slik at menyen kan flyttes over, og deretter sletter vi den.\n"
+  ]
+ ],
+ "content/legal/ne-NP/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "डेमोको म्याद सकिँदा हामी तपाईंको डेमो इमेल, मेनुको फाइल र डेमो आफैँ मेटाउँछौँ: तपाईंले डेमो बनाएको 24 घण्टापछि, वा तपाईंले राखिदिन भन्नुभयो भने 14 दिनपछि। तपाईंले डेमोबाट हामीलाई प्रश्न पठाउनुभयो भने, हामी त्यो प्रश्न र तपाईंको इमेल सम्पर्क फारममार्फत आएका जुनसुकै सन्देशजस्तै राख्छौँ। तपाईंले साइन अप गर्नुभयो भने, तपाईंको मेनु तपाईंको खातामा सर्छ र त्यसपछि तपाईंको खाताका गोपनीयता सर्तहरू लागू हुन्छन्; मेनु सार्न सकियोस् भनेर हामी डेमोको रेकर्ड बढीमा 30 दिनसम्म राख्छौँ, त्यसपछि मेटाउँछौँ।\n",
+   "डेमोको म्याद सकिँदा हामी तपाईंको डेमो इमेल, मेनुको फाइल र डेमो आफैँ मेटाउँछौँ: तपाईंले डेमो बनाएको 24 घण्टापछि, वा तपाईंले राखिदिन भन्नुभयो भने 14 दिनपछि। तपाईंले साइन अप गर्नुभयो भने, तपाईंको मेनु तपाईंको खातामा सर्छ र त्यसपछि तपाईंको खाताका गोपनीयता सर्तहरू लागू हुन्छन्; मेनु सार्न सकियोस् भनेर हामी डेमोको रेकर्ड बढीमा 30 दिनसम्म राख्छौँ, त्यसपछि मेटाउँछौँ।\n"
+  ]
+ ],
+ "content/legal/nl-NL/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Wij verwijderen uw demo-e-mailadres, het menubestand en de demo zelf wanneer de demo verloopt: 24 uur nadat u hem hebt gemaakt, of 14 dagen als u ons vraagt hem te bewaren. Als u ons vanuit de demo een vraag stuurt, bewaren wij die en uw e-mailadres zoals elk bericht via het contactformulier. Als u zich aanmeldt, wordt uw menu naar uw account overgezet en zijn vanaf dat moment de privacyvoorwaarden van uw account van toepassing; wij bewaren het demorecord maximaal 30 dagen, zodat het menu kan worden overgezet, en verwijderen het daarna.\n",
+   "Wij verwijderen uw demo-e-mailadres, het menubestand en de demo zelf wanneer de demo verloopt: 24 uur nadat u hem hebt gemaakt, of 14 dagen als u ons vraagt hem te bewaren. Als u zich aanmeldt, wordt uw menu naar uw account overgezet en zijn vanaf dat moment de privacyvoorwaarden van uw account van toepassing; wij bewaren het demorecord maximaal 30 dagen, zodat het menu kan worden overgezet, en verwijderen het daarna.\n"
+  ]
+ ],
+ "content/legal/pl-PL/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Usuwamy podany przy demo adres e-mail, plik menu i samo demo, gdy demo wygaśnie: 24 godziny po jego utworzeniu albo po 14 dniach, jeśli poproszą Państwo o jego zachowanie. Jeśli wyślą nam Państwo pytanie z demo, przechowujemy je wraz z Państwa adresem e-mail tak jak każdą wiadomość z formularza kontaktowego. Jeśli zarejestrują się Państwo, Państwa menu zostaje przeniesione na Państwa konto i od tej chwili obowiązują zasady prywatności dotyczące konta; rekord demo przechowujemy przez maksymalnie 30 dni, aby menu mogło zostać przeniesione, a następnie go usuwamy.\n",
+   "Usuwamy podany przy demo adres e-mail, plik menu i samo demo, gdy demo wygaśnie: 24 godziny po jego utworzeniu albo po 14 dniach, jeśli poproszą Państwo o jego zachowanie. Jeśli zarejestrują się Państwo, Państwa menu zostaje przeniesione na Państwa konto i od tej chwili obowiązują zasady prywatności dotyczące konta; rekord demo przechowujemy przez maksymalnie 30 dni, aby menu mogło zostać przeniesione, a następnie go usuwamy.\n"
+  ]
+ ],
+ "content/legal/pt-BR/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Excluímos o e-mail da sua demonstração, o arquivo do cardápio e a própria demonstração quando a demonstração expira: 24 horas depois de você criá-la, ou 14 dias se você pedir que a mantenhamos. Se você nos enviar uma pergunta pela demonstração, guardamos a pergunta e o seu e-mail como qualquer mensagem do formulário de contato. Se você se cadastrar, o seu cardápio é transferido para a sua conta e os termos de privacidade da sua conta se aplicam a partir de então; mantemos o registro da demonstração por até 30 dias para que o cardápio possa ser transferido e, depois, o excluímos.\n",
+   "Excluímos o e-mail da sua demonstração, o arquivo do cardápio e a própria demonstração quando a demonstração expira: 24 horas depois de você criá-la, ou 14 dias se você pedir que a mantenhamos. Se você se cadastrar, o seu cardápio é transferido para a sua conta e os termos de privacidade da sua conta se aplicam a partir de então; mantemos o registro da demonstração por até 30 dias para que o cardápio possa ser transferido e, depois, o excluímos.\n"
+  ]
+ ],
+ "content/legal/pt-PT/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Apagamos o seu email da demonstração, o ficheiro da ementa e a própria demonstração quando a demonstração expira: 24 horas depois de a criar, ou 14 dias se nos pedir que a guardemos. Se nos enviar uma pergunta a partir da demonstração, guardamo-la, juntamente com o seu email, como qualquer mensagem do formulário de contacto. Se se registar, a sua ementa passa para a sua conta e, a partir desse momento, aplicam-se os termos de privacidade da sua conta; guardamos o registo da demonstração durante um máximo de 30 dias para que a ementa possa passar, e depois apagamo-lo.\n",
+   "Apagamos o seu email da demonstração, o ficheiro da ementa e a própria demonstração quando a demonstração expira: 24 horas depois de a criar, ou 14 dias se nos pedir que a guardemos. Se se registar, a sua ementa passa para a sua conta e, a partir desse momento, aplicam-se os termos de privacidade da sua conta; guardamos o registo da demonstração durante um máximo de 30 dias para que a ementa possa passar, e depois apagamo-lo.\n"
+  ]
+ ],
+ "content/legal/ro-RO/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Ștergem adresa de e-mail folosită pentru demo, fișierul meniului și demo-ul propriu-zis la expirarea demo-ului: la 24 de ore după ce îl construiți sau la 14 zile, dacă ne cereți să îl păstrăm. Dacă ne trimiteți o întrebare din demo, o păstrăm, împreună cu adresa dumneavoastră de e-mail, ca pe orice mesaj trimis prin formularul de contact. Dacă vă înregistrați, meniul dumneavoastră este mutat în contul dumneavoastră, iar de atunci încolo se aplică termenii de confidențialitate ai contului dumneavoastră; păstrăm înregistrarea demo-ului timp de până la 30 de zile, pentru ca meniul să poată fi mutat, apoi o ștergem.\n",
+   "Ștergem adresa de e-mail folosită pentru demo, fișierul meniului și demo-ul propriu-zis la expirarea demo-ului: la 24 de ore după ce îl construiți sau la 14 zile, dacă ne cereți să îl păstrăm. Dacă vă înregistrați, meniul dumneavoastră este mutat în contul dumneavoastră, iar de atunci încolo se aplică termenii de confidențialitate ai contului dumneavoastră; păstrăm înregistrarea demo-ului timp de până la 30 de zile, pentru ca meniul să poată fi mutat, apoi o ștergem.\n"
+  ]
+ ],
+ "content/legal/ru-KZ/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Мы удаляем адрес электронной почты, файл меню и само демо, когда срок демо истекает: через 24 часа после создания или через 14 дней, если Вы попросили его сохранить. Если Вы отправляете нам вопрос из демо, мы храним его и Ваш адрес электронной почты так же, как любое сообщение, отправленное через контактную форму. Если Вы зарегистрируетесь, Ваше меню перейдёт в Ваш аккаунт, и с этого момента будут действовать условия конфиденциальности аккаунта; мы храним запись о демо до 30 дней, чтобы меню можно было перенести, а затем удаляем её.\n",
+   "Мы удаляем адрес электронной почты, файл меню и само демо, когда срок демо истекает: через 24 часа после создания или через 14 дней, если Вы попросили его сохранить. Если Вы зарегистрируетесь, Ваше меню перейдёт в Ваш аккаунт, и с этого момента будут действовать условия конфиденциальности аккаунта; мы храним запись о демо до 30 дней, чтобы меню можно было перенести, а затем удаляем её.\n"
+  ]
+ ],
+ "content/legal/si-LK/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "ඩෙමෝව කල් ඉකුත් වූ විට අපි ඔබේ ඩෙමෝ ඊමේල් ලිපිනය, මෙනු ගොනුව සහ ඩෙමෝව මකා දමමු: ඔබ එය සෑදීමෙන් පැය 24කට පසු, නැතහොත් එය තබා ගන්නා ලෙස ඔබ අපෙන් ඉල්ලුවහොත් දින 14කට පසු. ඔබ ඩෙමෝවෙන් අපට ප්‍රශ්නයක් එවන්නේ නම්, අපි එය සහ ඔබේ ඊමේල් ලිපිනය සම්බන්ධතා පෝරමය හරහා එවන ඕනෑම පණිවිඩයක් මෙන් තබා ගනිමු. ඔබ ලියාපදිංචි වුවහොත්, ඔබේ මෙනුව ඔබේ ගිණුමට ගෙන යන අතර එතැන් සිට ඔබේ ගිණුමේ පෞද්ගලිකත්ව නියමයන් අදාළ වේ; මෙනුව ගෙන යාමට හැකි වන පරිදි අපි ඩෙමෝ වාර්තාව දින 30ක් දක්වා තබාගෙන, ඉන්පසු එය මකා දමමු.\n",
+   "ඩෙමෝව කල් ඉකුත් වූ විට අපි ඔබේ ඩෙමෝ ඊමේල් ලිපිනය, මෙනු ගොනුව සහ ඩෙමෝව මකා දමමු: ඔබ එය සෑදීමෙන් පැය 24කට පසු, නැතහොත් එය තබා ගන්නා ලෙස ඔබ අපෙන් ඉල්ලුවහොත් දින 14කට පසු. ඔබ ලියාපදිංචි වුවහොත්, ඔබේ මෙනුව ඔබේ ගිණුමට ගෙන යන අතර එතැන් සිට ඔබේ ගිණුමේ පෞද්ගලිකත්ව නියමයන් අදාළ වේ; මෙනුව ගෙන යාමට හැකි වන පරිදි අපි ඩෙමෝ වාර්තාව දින 30ක් දක්වා තබාගෙන, ඉන්පසු එය මකා දමමු.\n"
+  ]
+ ],
+ "content/legal/sk-SK/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Váš e-mail k ukážke, súbor s jedálnym lístkom aj samotnú ukážku vymažeme, keď platnosť ukážky uplynie: 24 hodín po jej vytvorení alebo 14 dní, ak nás požiadate, aby sme ju ponechali. Ak nám z ukážky pošlete otázku, uchovávame ju spolu s vaším e-mailom ako každú správu z kontaktného formulára. Ak sa zaregistrujete, váš jedálny lístok sa presunie do vášho účtu a odvtedy sa uplatňujú podmienky ochrany súkromia vášho účtu; záznam o ukážke uchovávame najviac 30 dní, aby sa jedálny lístok mohol presunúť, a potom ho vymažeme.\n",
+   "Váš e-mail k ukážke, súbor s jedálnym lístkom aj samotnú ukážku vymažeme, keď platnosť ukážky uplynie: 24 hodín po jej vytvorení alebo 14 dní, ak nás požiadate, aby sme ju ponechali. Ak sa zaregistrujete, váš jedálny lístok sa presunie do vášho účtu a odvtedy sa uplatňujú podmienky ochrany súkromia vášho účtu; záznam o ukážke uchovávame najviac 30 dní, aby sa jedálny lístok mohol presunúť, a potom ho vymažeme.\n"
+  ]
+ ],
+ "content/legal/sl-SI/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Vaš e-poštni naslov za predstavitev, datoteko z jedilnikom in samo predstavitev izbrišemo, ko predstavitev poteče: 24 ur po tem, ko jo pripravite, ali po 14 dneh, če nas prosite, da jo ohranimo. Če nam iz predstavitve pošljete vprašanje, ga skupaj z vašim e-poštnim naslovom hranimo enako kot vsako sporočilo iz kontaktnega obrazca. Če se registrirate, se vaš jedilnik prenese v vaš račun in od takrat naprej veljajo pogoji zasebnosti vašega računa; zapis o predstavitvi hranimo do 30 dni, da se lahko jedilnik prenese, nato ga izbrišemo.\n",
+   "Vaš e-poštni naslov za predstavitev, datoteko z jedilnikom in samo predstavitev izbrišemo, ko predstavitev poteče: 24 ur po tem, ko jo pripravite, ali po 14 dneh, če nas prosite, da jo ohranimo. Če se registrirate, se vaš jedilnik prenese v vaš račun in od takrat naprej veljajo pogoji zasebnosti vašega računa; zapis o predstavitvi hranimo do 30 dni, da se lahko jedilnik prenese, nato ga izbrišemo.\n"
+  ]
+ ],
+ "content/legal/sq-AL/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Ne e fshijmë email-in e demos, skedarin e menusë dhe vetë demon kur demoja skadon: 24 orë pasi e krijoni, ose 14 ditë nëse na kërkoni ta mbajmë. Nëse na dërgoni një pyetje nga demoja, e mbajmë atë dhe email-in tuaj si çdo mesazh të formularit të kontaktit. Nëse regjistroheni, menuja juaj kalon në llogarinë tuaj dhe që nga ai moment zbatohen kushtet e privatësisë së llogarisë suaj; e mbajmë regjistrimin e demos deri në 30 ditë që menuja të mund të kalojë, pastaj e fshijmë.\n",
+   "Ne e fshijmë email-in e demos, skedarin e menusë dhe vetë demon kur demoja skadon: 24 orë pasi e krijoni, ose 14 ditë nëse na kërkoni ta mbajmë. Nëse regjistroheni, menuja juaj kalon në llogarinë tuaj dhe që nga ai moment zbatohen kushtet e privatësisë së llogarisë suaj; e mbajmë regjistrimin e demos deri në 30 ditë që menuja të mund të kalojë, pastaj e fshijmë.\n"
+  ]
+ ],
+ "content/legal/sr-RS/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Vašu adresu e-pošte za demo, datoteku menija i sam demo brišemo kada demo istekne: 24 sata nakon što ga napravite, ili 14 dana ako zatražite da ga zadržimo. Ako nam iz demoa pošaljete pitanje, čuvamo ga zajedno sa vašom adresom e-pošte kao svaku poruku iz kontakt formulara. Ako se registrujete, vaš meni se prenosi u vaš nalog i od tada se primenjuju uslovi privatnosti vašeg naloga; zapis o demou čuvamo do 30 dana kako bi se meni mogao preneti, a zatim ga brišemo.\n",
+   "Vašu adresu e-pošte za demo, datoteku menija i sam demo brišemo kada demo istekne: 24 sata nakon što ga napravite, ili 14 dana ako zatražite da ga zadržimo. Ako se registrujete, vaš meni se prenosi u vaš nalog i od tada se primenjuju uslovi privatnosti vašeg naloga; zapis o demou čuvamo do 30 dana kako bi se meni mogao preneti, a zatim ga brišemo.\n"
+  ]
+ ],
+ "content/legal/sv-SE/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Vi raderar din e-postadress för demon, menyfilen och själva demon när demon löper ut: 24 timmar efter att du har skapat den, eller 14 dagar om du ber oss att spara den. Om du skickar en fråga till oss från demon sparar vi den och din e-postadress på samma sätt som alla meddelanden via kontaktformuläret. Om du registrerar dig flyttas din meny in i ditt konto, och ditt kontos integritetsvillkor gäller från och med då; vi sparar demouppgifterna i upp till 30 dagar så att menyn kan flyttas in, och raderar dem sedan.\n",
+   "Vi raderar din e-postadress för demon, menyfilen och själva demon när demon löper ut: 24 timmar efter att du har skapat den, eller 14 dagar om du ber oss att spara den. Om du registrerar dig flyttas din meny in i ditt konto, och ditt kontos integritetsvillkor gäller från och med då; vi sparar demouppgifterna i upp till 30 dagar så att menyn kan flyttas in, och raderar dem sedan.\n"
+  ]
+ ],
+ "content/legal/sw-TZ/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Tunafuta barua pepe yako ya majaribio, faili la menyu na majaribio yenyewe muda wa majaribio unapoisha: saa 24 baada ya kuyatengeneza, au siku 14 ukiomba tuyahifadhi. Ukitutumia swali kutoka kwenye majaribio, tunalihifadhi pamoja na barua pepe yako kama ujumbe wowote wa fomu ya mawasiliano. Ukijisajili, menyu yako inahamia kwenye akaunti yako na masharti ya faragha ya akaunti yako yanatumika kuanzia hapo; tunahifadhi rekodi ya majaribio kwa hadi siku 30 ili menyu iweze kuhamishwa, kisha tunaifuta.\n",
+   "Tunafuta barua pepe yako ya majaribio, faili la menyu na majaribio yenyewe muda wa majaribio unapoisha: saa 24 baada ya kuyatengeneza, au siku 14 ukiomba tuyahifadhi. Ukijisajili, menyu yako inahamia kwenye akaunti yako na masharti ya faragha ya akaunti yako yanatumika kuanzia hapo; tunahifadhi rekodi ya majaribio kwa hadi siku 30 ili menyu iweze kuhamishwa, kisha tunaifuta.\n"
+  ]
+ ],
+ "content/legal/th-TH/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "เราจะลบอีเมลที่ใช้กับเดโม ไฟล์เมนู และตัวเดโมเมื่อเดโมหมดอายุ ซึ่งคือ 24 ชั่วโมงหลังจากที่ท่านสร้างเดโม หรือ 14 วันหากท่านขอให้เราเก็บไว้ หากท่านส่งคำถามถึงเราจากเดโม เราจะเก็บคำถามนั้นและอีเมลของท่านไว้เช่นเดียวกับข้อความที่ส่งผ่านแบบฟอร์มติดต่อ หากท่านสมัครใช้งาน เมนูของท่านจะย้ายเข้าสู่บัญชีของท่าน และข้อกำหนดด้านความเป็นส่วนตัวสำหรับบัญชีของท่านจะใช้บังคับนับแต่นั้นเป็นต้นไป โดยเราจะเก็บบันทึกเดโมไว้ไม่เกิน 30 วันเพื่อให้สามารถย้ายเมนูได้ แล้วจึงลบบันทึกนั้น\n",
+   "เราจะลบอีเมลที่ใช้กับเดโม ไฟล์เมนู และตัวเดโมเมื่อเดโมหมดอายุ ซึ่งคือ 24 ชั่วโมงหลังจากที่ท่านสร้างเดโม หรือ 14 วันหากท่านขอให้เราเก็บไว้ หากท่านสมัครใช้งาน เมนูของท่านจะย้ายเข้าสู่บัญชีของท่าน และข้อกำหนดด้านความเป็นส่วนตัวสำหรับบัญชีของท่านจะใช้บังคับนับแต่นั้นเป็นต้นไป โดยเราจะเก็บบันทึกเดโมไว้ไม่เกิน 30 วันเพื่อให้สามารถย้ายเมนูได้ แล้วจึงลบบันทึกนั้น\n"
+  ]
+ ],
+ "content/legal/tr-TR/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Demo e-postanızı, menü dosyasını ve demonun kendisini, demonun süresi dolduğunda sileriz: demoyu oluşturmanızdan 24 saat sonra veya saklamamızı isterseniz 14 gün sonra. Demodan bize bir soru gönderirseniz, bu soruyu ve e-posta adresinizi iletişim formu aracılığıyla gönderilen her mesaj gibi saklarız. Kaydolursanız menünüz hesabınıza aktarılır ve o andan itibaren hesabınıza ilişkin gizlilik koşulları geçerli olur; menünün aktarılabilmesi için demo kaydını en fazla 30 gün saklar, ardından sileriz.\n",
+   "Demo e-postanızı, menü dosyasını ve demonun kendisini, demonun süresi dolduğunda sileriz: demoyu oluşturmanızdan 24 saat sonra veya saklamamızı isterseniz 14 gün sonra. Kaydolursanız menünüz hesabınıza aktarılır ve o andan itibaren hesabınıza ilişkin gizlilik koşulları geçerli olur; menünün aktarılabilmesi için demo kaydını en fazla 30 gün saklar, ardından sileriz.\n"
+  ]
+ ],
+ "content/legal/uk-UA/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Ми видаляємо адресу електронної пошти, файл меню та саме демо, коли спливає строк демо: через 24 години після створення або через 14 днів, якщо ви попросили його зберегти. Якщо ви надсилаєте нам запитання з демо, ми зберігаємо його та вашу адресу електронної пошти так само, як будь-яке повідомлення з контактної форми. Якщо ви зареєструєтеся, ваше меню перейде до вашого облікового запису, і відтоді діятимуть умови конфіденційності облікового запису; ми зберігаємо запис про демо до 30 днів, щоб меню можна було перенести, а потім видаляємо його.\n",
+   "Ми видаляємо адресу електронної пошти, файл меню та саме демо, коли спливає строк демо: через 24 години після створення або через 14 днів, якщо ви попросили його зберегти. Якщо ви зареєструєтеся, ваше меню перейде до вашого облікового запису, і відтоді діятимуть умови конфіденційності облікового запису; ми зберігаємо запис про демо до 30 днів, щоб меню можна було перенести, а потім видаляємо його.\n"
+  ]
+ ],
+ "content/legal/uz-UZ/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Demo muddati tugaganda demo e-pochtangizni, menyu faylini va demoning oʻzini oʻchiramiz: u yaratilganidan 24 soat oʻtib yoki saqlab qolishimizni soʻrasangiz, 14 kundan keyin. Agar demodan bizga savol yuborsangiz, uni va e-pochtangizni aloqa shakli orqali yuborilgan har qanday xabar kabi saqlaymiz. Agar roʻyxatdan oʻtsangiz, menyungiz hisobingizga koʻchadi va shu paytdan boshlab hisobingizning maxfiylik shartlari amal qiladi; menyu koʻchishi uchun demo yozuvini 30 kungacha saqlaymiz, soʻng uni oʻchiramiz.\n",
+   "Demo muddati tugaganda demo e-pochtangizni, menyu faylini va demoning oʻzini oʻchiramiz: u yaratilganidan 24 soat oʻtib yoki saqlab qolishimizni soʻrasangiz, 14 kundan keyin. Agar roʻyxatdan oʻtsangiz, menyungiz hisobingizga koʻchadi va shu paytdan boshlab hisobingizning maxfiylik shartlari amal qiladi; menyu koʻchishi uchun demo yozuvini 30 kungacha saqlaymiz, soʻng uni oʻchiramiz.\n"
+  ]
+ ],
+ "content/legal/zh-HK/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "本公司會在示範到期時刪除閣下的示範電郵、餐牌檔案及示範本身：即閣下建立示範後 24 小時，或（如閣下要求本公司保留）14 日。如閣下透過示範向本公司傳送問題，本公司會如同處理任何經聯絡表格傳送的訊息一樣，保存該問題及閣下的電郵。如閣下註冊，閣下的餐牌會轉移至閣下的帳戶，自此適用閣下帳戶的私隱條款；本公司會保留示範紀錄最多 30 日以便轉移餐牌，然後將其刪除。\n",
+   "本公司會在示範到期時刪除閣下的示範電郵、餐牌檔案及示範本身：即閣下建立示範後 24 小時，或（如閣下要求本公司保留）14 日。如閣下註冊，閣下的餐牌會轉移至閣下的帳戶，自此適用閣下帳戶的私隱條款；本公司會保留示範紀錄最多 30 日以便轉移餐牌，然後將其刪除。\n"
+  ]
+ ],
+ "content/legal/zh-TW/privacy-policy.md": [
+  [
+   "<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->\n",
+   "<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->\n"
+  ],
+  [
+   "Demo 到期時，本公司會刪除你的 Demo 電子郵件地址、菜單檔案及 Demo 本身：即建立後 24 小時，或如你要求本公司保留，則為 14 天。如你從 Demo 傳送問題給本公司，本公司會比照透過聯絡表單傳送的任何訊息，保存該問題及你的電子郵件地址。如你註冊，你的菜單將移入你的帳號，自此適用你帳號的隱私權條款；本公司會將 Demo 紀錄保存最多 30 天，以便移轉菜單，其後即予刪除。\n",
+   "Demo 到期時，本公司會刪除你的 Demo 電子郵件地址、菜單檔案及 Demo 本身：即建立後 24 小時，或如你要求本公司保留，則為 14 天。如你註冊，你的菜單將移入你的帳號，自此適用你帳號的隱私權條款；本公司會將 Demo 紀錄保存最多 30 天，以便移轉菜單，其後即予刪除。\n"
+  ]
+ ]
+}

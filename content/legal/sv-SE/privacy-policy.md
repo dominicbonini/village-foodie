@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Integritetspolicy
 
 **Senast uppdaterad:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Efter din demo kan vår grundare skicka ett enda e-postmeddelande till dig för 
 
 Vi sparar också den meny du laddar upp (ett foto, en PDF eller inklistrad text) och den meny vi läser ut ur den. Vi skickar den till Googles tjänst Gemini så att den kan läsa av rätterna och priserna, och vi sparar den så att vi kan kontrollera hur väl det fungerade och hjälpa dig om du sedan går vidare och sätter upp HatchGrab. Den lagras privat; endast HatchGrabs personal kan öppna den.
 
-Vi raderar din e-postadress för demon, menyfilen och själva demon när demon löper ut: 24 timmar efter att du har skapat den, eller 14 dagar om du ber oss att spara den. Om du registrerar dig flyttas din meny in i ditt konto, och ditt kontos integritetsvillkor gäller från och med då; vi sparar demouppgifterna i upp till 30 dagar så att menyn kan flyttas in, och raderar dem sedan.
+Vi raderar din e-postadress för demon, menyfilen och själva demon när demon löper ut: 24 timmar efter att du har skapat den, eller 14 dagar om du ber oss att spara den. Om du skickar en fråga till oss från demon sparar vi den och din e-postadress på samma sätt som alla meddelanden via kontaktformuläret. Om du registrerar dig flyttas din meny in i ditt konto, och ditt kontos integritetsvillkor gäller från och med då; vi sparar demouppgifterna i upp till 30 dagar så att menyn kan flyttas in, och raderar dem sedan.
 
 Vi sparar enkla räkningar av hur långt demor kommer, till exempel ”en demo skapades” eller ”en beställning gjordes”. De innehåller ingen e-postadress, och när din demo har raderats kan de inte längre kopplas till dig.
 

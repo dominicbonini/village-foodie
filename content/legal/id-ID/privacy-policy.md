@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Kebijakan Privasi
 
 **Terakhir diperbarui:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Setelah Anda mencoba demo, pendiri kami mungkin akan mengirimkan satu email kepa
 
 Kami juga menyimpan menu yang Anda unggah (foto, PDF, atau teks yang ditempel) dan menu yang kami baca darinya. Kami mengirimkannya ke layanan Gemini milik Google agar layanan tersebut dapat membaca hidangan dan harganya, dan kami menyimpannya agar kami dapat memeriksa seberapa baik hasilnya dan membantu Anda jika Anda kemudian menyiapkan HatchGrab. Menu tersebut disimpan secara privat; hanya staf HatchGrab yang dapat membukanya.
 
-Kami menghapus email demo Anda, file menu, dan demo itu sendiri saat demo berakhir: 24 jam setelah Anda membuatnya, atau 14 hari jika Anda meminta kami menyimpannya. Jika Anda mendaftar, menu Anda dipindahkan ke akun Anda dan ketentuan privasi akun Anda berlaku sejak saat itu; kami menyimpan catatan demo hingga 30 hari agar menu dapat dipindahkan, lalu menghapusnya.
+Kami menghapus email demo Anda, file menu, dan demo itu sendiri saat demo berakhir: 24 jam setelah Anda membuatnya, atau 14 hari jika Anda meminta kami menyimpannya. Jika Anda mengirimkan pertanyaan kepada kami dari demo, kami menyimpannya beserta email Anda sama seperti pesan apa pun yang dikirim melalui formulir kontak. Jika Anda mendaftar, menu Anda dipindahkan ke akun Anda dan ketentuan privasi akun Anda berlaku sejak saat itu; kami menyimpan catatan demo hingga 30 hari agar menu dapat dipindahkan, lalu menghapusnya.
 
 Kami menyimpan hitungan sederhana tentang sejauh mana demo digunakan, seperti "sebuah demo telah dibuat" atau "sebuah pesanan telah dibuat". Hitungan ini tidak memuat alamat email, dan setelah demo Anda dihapus, hitungan tersebut tidak dapat lagi dikaitkan dengan Anda.
 

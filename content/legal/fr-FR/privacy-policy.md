@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Politique de confidentialité
 
 **Dernière mise à jour :** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Après votre démo, notre fondateur peut vous envoyer un seul e-mail pour vous d
 
 Nous conservons également la carte que vous téléversez (une photo, un PDF ou un texte collé) ainsi que la carte que nous en extrayons. Nous l’envoyons au service Gemini de Google afin qu’il puisse lire les plats et les prix, et nous la conservons afin de vérifier la qualité de ce résultat et de vous aider si vous décidez ensuite de mettre en place HatchGrab. Elle est stockée de manière privée ; seul le personnel de HatchGrab peut l’ouvrir.
 
-Nous supprimons l’e-mail de votre démo, le fichier de la carte et la démo elle-même à l’expiration de la démo : 24 heures après sa création, ou 14 jours si vous nous demandez de la conserver. Si vous vous inscrivez, votre carte est transférée dans votre compte et les conditions de confidentialité de votre compte s’appliquent dès lors ; nous conservons l’enregistrement de la démo pendant 30 jours au maximum afin que la carte puisse être transférée, puis nous le supprimons.
+Nous supprimons l’e-mail de votre démo, le fichier de la carte et la démo elle-même à l’expiration de la démo : 24 heures après sa création, ou 14 jours si vous nous demandez de la conserver. Si vous nous envoyez une question depuis la démo, nous la conservons, ainsi que votre e-mail, comme tout message envoyé via le formulaire de contact. Si vous vous inscrivez, votre carte est transférée dans votre compte et les conditions de confidentialité de votre compte s’appliquent dès lors ; nous conservons l’enregistrement de la démo pendant 30 jours au maximum afin que la carte puisse être transférée, puis nous le supprimons.
 
 Nous conservons des décomptes simples de l’avancement des démos, tels que « une démo a été créée » ou « une commande a été passée ». Ils ne contiennent aucune adresse e-mail et, une fois votre démo supprimée, ils ne peuvent plus être rattachés à vous.
 

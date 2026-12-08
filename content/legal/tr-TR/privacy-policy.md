@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Gizlilik Politikası
 
 **Son güncelleme:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Demonuzdan sonra kurucumuz, sorularınız olup olmadığını sormak için size 
 
 Yüklediğiniz menüyü (bir fotoğraf, PDF veya yapıştırılmış metin) ve bu menüden okuduğumuz içeriği de saklarız. Yemekleri ve fiyatları okuyabilmesi için menüyü Google’ın Gemini hizmetine göndeririz; bu işlemin ne kadar iyi çalıştığını kontrol edebilmek ve HatchGrab’i kurmaya karar verirseniz size yardımcı olabilmek için de saklarız. Menü gizli olarak saklanır; yalnızca HatchGrab çalışanları açabilir.
 
-Demo e-postanızı, menü dosyasını ve demonun kendisini, demonun süresi dolduğunda sileriz: demoyu oluşturmanızdan 24 saat sonra veya saklamamızı isterseniz 14 gün sonra. Kaydolursanız menünüz hesabınıza aktarılır ve o andan itibaren hesabınıza ilişkin gizlilik koşulları geçerli olur; menünün aktarılabilmesi için demo kaydını en fazla 30 gün saklar, ardından sileriz.
+Demo e-postanızı, menü dosyasını ve demonun kendisini, demonun süresi dolduğunda sileriz: demoyu oluşturmanızdan 24 saat sonra veya saklamamızı isterseniz 14 gün sonra. Demodan bize bir soru gönderirseniz, bu soruyu ve e-posta adresinizi iletişim formu aracılığıyla gönderilen her mesaj gibi saklarız. Kaydolursanız menünüz hesabınıza aktarılır ve o andan itibaren hesabınıza ilişkin gizlilik koşulları geçerli olur; menünün aktarılabilmesi için demo kaydını en fazla 30 gün saklar, ardından sileriz.
 
 Demoların ne kadar ilerlediğine ilişkin, “bir demo oluşturuldu” veya “bir sipariş verildi” gibi basit sayımlar tutarız. Bu sayımlar hiçbir e-posta adresi içermez ve demonuz silindikten sonra artık sizinle ilişkilendirilemez.
 

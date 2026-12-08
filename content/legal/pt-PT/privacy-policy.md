@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Política de Privacidade
 
 **Última atualização:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Após a sua demonstração, o nosso fundador poderá enviar-lhe um único email 
 
 Guardamos também a ementa que carregar (uma fotografia, um PDF ou texto colado) e a ementa que lemos a partir dela. Enviamo-la para o serviço Gemini da Google para que este possa ler os pratos e os preços, e guardamo-la para podermos verificar se isso funcionou bem e ajudá-lo caso venha a configurar o HatchGrab. É guardada de forma privada; só o pessoal do HatchGrab a pode abrir.
 
-Apagamos o seu email da demonstração, o ficheiro da ementa e a própria demonstração quando a demonstração expira: 24 horas depois de a criar, ou 14 dias se nos pedir que a guardemos. Se se registar, a sua ementa passa para a sua conta e, a partir desse momento, aplicam-se os termos de privacidade da sua conta; guardamos o registo da demonstração durante um máximo de 30 dias para que a ementa possa passar, e depois apagamo-lo.
+Apagamos o seu email da demonstração, o ficheiro da ementa e a própria demonstração quando a demonstração expira: 24 horas depois de a criar, ou 14 dias se nos pedir que a guardemos. Se nos enviar uma pergunta a partir da demonstração, guardamo-la, juntamente com o seu email, como qualquer mensagem do formulário de contacto. Se se registar, a sua ementa passa para a sua conta e, a partir desse momento, aplicam-se os termos de privacidade da sua conta; guardamos o registo da demonstração durante um máximo de 30 dias para que a ementa possa passar, e depois apagamo-lo.
 
 Mantemos contagens simples de até onde chegam as demonstrações, como «foi criada uma demonstração» ou «foi feita uma encomenda». Não contêm nenhum endereço de email e, depois de a sua demonstração ser apagada, deixam de poder ser associadas a si.
 

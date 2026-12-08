@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Privatumo politika
 
 **Paskutinį kartą atnaujinta:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Išbandę demonstracinę versiją, galite gauti vieną mūsų įkūrėjo el. lai
 
 Taip pat saugome jūsų įkeltą meniu (nuotrauką, PDF ar įklijuotą tekstą) ir iš jo nuskaitytą meniu. Jį siunčiame Google Gemini paslaugai, kad ji nuskaitytų patiekalus ir kainas, o saugome tam, kad galėtume patikrinti, kaip tai pavyko, ir padėti jums, jei vėliau nuspręsite nustatyti HatchGrab. Jis saugomas privačiai; jį atidaryti gali tik HatchGrab darbuotojai.
 
-Jūsų demonstracinės versijos el. pašto adresą, meniu failą ir pačią demonstracinę versiją ištriname, kai baigiasi demonstracinės versijos galiojimas: praėjus 24 valandoms nuo jos sukūrimo arba po 14 dienų, jei paprašote ją išsaugoti. Jei užsiregistruojate, jūsų meniu perkeliamas į jūsų paskyrą ir nuo tada taikomos jūsų paskyros privatumo sąlygos; demonstracinės versijos įrašą saugome iki 30 dienų, kad meniu galėtų būti perkeltas, o tada jį ištriname.
+Jūsų demonstracinės versijos el. pašto adresą, meniu failą ir pačią demonstracinę versiją ištriname, kai baigiasi demonstracinės versijos galiojimas: praėjus 24 valandoms nuo jos sukūrimo arba po 14 dienų, jei paprašote ją išsaugoti. Jei iš demonstracinės versijos atsiunčiate mums klausimą, jį ir jūsų el. pašto adresą saugome taip pat, kaip bet kurią per kontaktinę formą atsiųstą žinutę. Jei užsiregistruojate, jūsų meniu perkeliamas į jūsų paskyrą ir nuo tada taikomos jūsų paskyros privatumo sąlygos; demonstracinės versijos įrašą saugome iki 30 dienų, kad meniu galėtų būti perkeltas, o tada jį ištriname.
 
 Saugome paprastus skaičiavimus, kaip toli pažengia demonstracinės versijos, pavyzdžiui, „sukurta demonstracinė versija“ arba „pateiktas užsakymas“. Juose nėra el. pašto adreso, o ištrynus jūsų demonstracinę versiją jų nebegalima susieti su jumis.
 

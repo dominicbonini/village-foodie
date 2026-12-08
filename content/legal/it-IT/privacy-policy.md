@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Informativa sulla privacy
 
 **Ultimo aggiornamento:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Dopo la Sua demo, il nostro fondatore potrebbe inviarLe una sola email per chied
 
 Conserviamo inoltre il menu che carica (una foto, un PDF o un testo incollato) e il menu che ne ricaviamo. Lo inviamo al servizio Gemini di Google affinché possa leggerne i piatti e i prezzi, e lo conserviamo per poter verificare la qualità del risultato e aiutarLa qualora decida poi di configurare HatchGrab. È conservato in forma riservata; solo il personale di HatchGrab può aprirlo.
 
-Cancelliamo la Sua email della demo, il file del menu e la demo stessa alla scadenza della demo: 24 ore dopo la sua creazione, oppure 14 giorni se ci chiede di conservarla. Se si registra, il Suo menu viene trasferito nel Suo account e da quel momento si applicano le condizioni sulla privacy del Suo account; conserviamo il record della demo per un massimo di 30 giorni affinché il menu possa essere trasferito, dopodiché lo cancelliamo.
+Cancelliamo la Sua email della demo, il file del menu e la demo stessa alla scadenza della demo: 24 ore dopo la sua creazione, oppure 14 giorni se ci chiede di conservarla. Se ci invia una domanda dalla demo, la conserviamo insieme alla Sua email come qualsiasi messaggio inviato tramite il modulo di contatto. Se si registra, il Suo menu viene trasferito nel Suo account e da quel momento si applicano le condizioni sulla privacy del Suo account; conserviamo il record della demo per un massimo di 30 giorni affinché il menu possa essere trasferito, dopodiché lo cancelliamo.
 
 Conserviamo conteggi semplici dei progressi delle demo, come «è stata creata una demo» o «è stato effettuato un ordine». Non contengono alcun indirizzo email e, una volta cancellata la Sua demo, non possono più essere collegati a Lei.
 

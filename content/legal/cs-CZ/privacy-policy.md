@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Zásady ochrany osobních údajů
 
 **Poslední aktualizace:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Po vyzkoušení dema vám náš zakladatel může poslat jeden e-mail s dotazem,
 
 Uchováváme také jídelní lístek, který nahrajete (fotografii, PDF nebo vložený text), a jídelní lístek, který z něj načteme. Posíláme ho do služby Gemini od společnosti Google, aby mohla načíst jídla a ceny, a uchováváme ho, abychom mohli ověřit, jak dobře to fungovalo, a pomoci vám, pokud se rozhodnete HatchGrab zřídit. Je uložen soukromě; otevřít ho mohou pouze zaměstnanci HatchGrab.
 
-Váš e-mail k demu, soubor s jídelním lístkem i samotné demo smažeme, jakmile platnost dema vyprší: 24 hodin po jeho vytvoření, nebo po 14 dnech, pokud nás požádáte o jeho uchování. Pokud se zaregistrujete, váš jídelní lístek se přesune do vašeho účtu a od té doby se uplatní podmínky ochrany osobních údajů vašeho účtu; záznam dema uchováme po dobu až 30 dnů, aby se jídelní lístek mohl přesunout, a poté ho smažeme.
+Váš e-mail k demu, soubor s jídelním lístkem i samotné demo smažeme, jakmile platnost dema vyprší: 24 hodin po jeho vytvoření, nebo po 14 dnech, pokud nás požádáte o jeho uchování. Pokud nám z dema pošlete dotaz, uchováme ho spolu s vaším e-mailem stejně jako jakoukoli zprávu z kontaktního formuláře. Pokud se zaregistrujete, váš jídelní lístek se přesune do vašeho účtu a od té doby se uplatní podmínky ochrany osobních údajů vašeho účtu; záznam dema uchováme po dobu až 30 dnů, aby se jídelní lístek mohl přesunout, a poté ho smažeme.
 
 Uchováváme jednoduché počty toho, jak daleko se dema dostanou, například „demo bylo vytvořeno“ nebo „byla zadána objednávka“. Neobsahují žádnou e-mailovou adresu a po smazání vašeho dema je již nelze s vámi spojit.
 

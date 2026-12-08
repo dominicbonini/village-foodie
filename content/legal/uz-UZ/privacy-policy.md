@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Maxfiylik siyosati
 
 **Oxirgi yangilanish:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Demodan soʻng asoschimiz sizga savollaringiz bor-yoʻqligini soʻrash uchun bit
 
 Shuningdek, siz yuklagan menyuni (rasm, PDF yoki joylashtirilgan matn) va biz undan oʻqigan menyuni saqlaymiz. Taomlar va narxlarni oʻqishi uchun uni Google Gemini xizmatiga yuboramiz va bu qanchalik yaxshi ishlaganini tekshirish hamda HatchGrab ni sozlashga oʻtsangiz sizga yordam berish uchun saqlaymiz. U maxfiy saqlanadi; uni faqat HatchGrab xodimlari ocha oladi.
 
-Demo muddati tugaganda demo e-pochtangizni, menyu faylini va demoning oʻzini oʻchiramiz: u yaratilganidan 24 soat oʻtib yoki saqlab qolishimizni soʻrasangiz, 14 kundan keyin. Agar roʻyxatdan oʻtsangiz, menyungiz hisobingizga koʻchadi va shu paytdan boshlab hisobingizning maxfiylik shartlari amal qiladi; menyu koʻchishi uchun demo yozuvini 30 kungacha saqlaymiz, soʻng uni oʻchiramiz.
+Demo muddati tugaganda demo e-pochtangizni, menyu faylini va demoning oʻzini oʻchiramiz: u yaratilganidan 24 soat oʻtib yoki saqlab qolishimizni soʻrasangiz, 14 kundan keyin. Agar demodan bizga savol yuborsangiz, uni va e-pochtangizni aloqa shakli orqali yuborilgan har qanday xabar kabi saqlaymiz. Agar roʻyxatdan oʻtsangiz, menyungiz hisobingizga koʻchadi va shu paytdan boshlab hisobingizning maxfiylik shartlari amal qiladi; menyu koʻchishi uchun demo yozuvini 30 kungacha saqlaymiz, soʻng uni oʻchiramiz.
 
 Demolar qay darajagacha yetib borishi haqida oddiy hisoblarni saqlaymiz, masalan «demo yaratildi» yoki «buyurtma berildi». Ularda e-pochta manzili boʻlmaydi va demongiz oʻchirilgach, ularni endi siz bilan bogʻlab boʻlmaydi.
 

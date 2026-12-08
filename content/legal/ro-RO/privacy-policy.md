@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Politica de confidențialitate
 
 **Ultima actualizare:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ După demo, fondatorul nostru vă poate trimite un singur e-mail pentru a afla d
 
 Păstrăm, de asemenea, meniul pe care îl încărcați (o fotografie, un PDF sau un text lipit) și meniul pe care îl citim din acesta. Îl trimitem serviciului Gemini al Google, pentru ca acesta să poată citi preparatele și prețurile, și îl păstrăm pentru a putea verifica cât de bine a funcționat acest lucru și pentru a vă ajuta dacă veți configura ulterior HatchGrab. Este stocat în mod privat; doar personalul HatchGrab îl poate deschide.
 
-Ștergem adresa de e-mail folosită pentru demo, fișierul meniului și demo-ul propriu-zis la expirarea demo-ului: la 24 de ore după ce îl construiți sau la 14 zile, dacă ne cereți să îl păstrăm. Dacă vă înregistrați, meniul dumneavoastră este mutat în contul dumneavoastră, iar de atunci încolo se aplică termenii de confidențialitate ai contului dumneavoastră; păstrăm înregistrarea demo-ului timp de până la 30 de zile, pentru ca meniul să poată fi mutat, apoi o ștergem.
+Ștergem adresa de e-mail folosită pentru demo, fișierul meniului și demo-ul propriu-zis la expirarea demo-ului: la 24 de ore după ce îl construiți sau la 14 zile, dacă ne cereți să îl păstrăm. Dacă ne trimiteți o întrebare din demo, o păstrăm, împreună cu adresa dumneavoastră de e-mail, ca pe orice mesaj trimis prin formularul de contact. Dacă vă înregistrați, meniul dumneavoastră este mutat în contul dumneavoastră, iar de atunci încolo se aplică termenii de confidențialitate ai contului dumneavoastră; păstrăm înregistrarea demo-ului timp de până la 30 de zile, pentru ca meniul să poată fi mutat, apoi o ștergem.
 
 Păstrăm numărători simple privind cât de departe ajung demo-urile, cum ar fi „a fost construit un demo” sau „a fost plasată o comandă”. Acestea nu conțin nicio adresă de e-mail și, odată ce demo-ul dumneavoastră este șters, nu mai pot fi asociate cu dumneavoastră.
 

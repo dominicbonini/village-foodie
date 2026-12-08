@@ -125,7 +125,11 @@ if (process.argv[2] === 'capture') {
     // notes, the transfer sentence, section 8 — and the re-stamp) are set aside by name: a line not in the file at ec16f022 is france-privacy-1's
     // (scripts/france-privacy-1.cjs §C proves the file is ec16f022 plus exactly those parts).
     const FP1 = require('./_named-france-privacy-1.cjs')
-    const changed = tr.split('\n').slice(1).filter(x => !old.includes(x) && !P1.isTranslationParagraph(tr, x) && !FP1.isNewLine(l, 'privacy-policy.md', x))
+    // ⚠️ RE-PINNED (demo-privacy-1, 8 December 2026, docs/demo-privacy-1-report.md): its sentence sits INSIDE the paragraph tidy-1 rewrote
+    // (after the demo-email deletion sentence), so that line is counted with demo-privacy-1's edit taken back exactly (newest change first;
+    // scripts/_named-demo-privacy-1.cjs). The drift check still reads the file as it is today.
+    const trCount = require('./_named-demo-privacy-1.cjs').asBefore(`content/legal/${l}/privacy-policy.md`, tr)
+    const changed = trCount.split('\n').slice(1).filter(x => !old.includes(x) && !P1.isTranslationParagraph(trCount, x) && !FP1.isNewLine(l, 'privacy-policy.md', x))
     t(`${l}: re-stamped, the drift check clean; exactly the demo section's two paragraphs changed (the 30 days kept)`, L.compare('privacy-policy.md', tr).length === 0 && changed.length === 2 && changed.some(x => /\b30\b/.test(x)), changed.map(x => x.slice(0, 80)))
   }
   t('demo-2\'s drift check reads the merged sentence (still tied to CLAIM_GRACE_DAYS = 30)', read('scripts/demo-2.cjs').includes("we keep the demo record for up to 30 days so the menu can move across, then delete it."))

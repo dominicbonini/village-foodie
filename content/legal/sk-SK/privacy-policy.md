@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Zásady ochrany osobných údajov
 
 **Naposledy aktualizované:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Po vyskúšaní ukážky vám náš zakladateľ môže poslať jeden e-mail, aby
 
 Uchovávame aj jedálny lístok, ktorý nahráte (fotografiu, PDF alebo vložený text), a jedálny lístok, ktorý z neho načítame. Posielame ho službe Gemini od spoločnosti Google, aby z neho dokázala načítať jedlá a ceny, a uchovávame ho, aby sme mohli skontrolovať, ako dobre to fungovalo, a pomôcť vám, ak sa rozhodnete HatchGrab zaviesť. Je uložený neverejne; otvoriť ho môžu len zamestnanci HatchGrab.
 
-Váš e-mail k ukážke, súbor s jedálnym lístkom aj samotnú ukážku vymažeme, keď platnosť ukážky uplynie: 24 hodín po jej vytvorení alebo 14 dní, ak nás požiadate, aby sme ju ponechali. Ak sa zaregistrujete, váš jedálny lístok sa presunie do vášho účtu a odvtedy sa uplatňujú podmienky ochrany súkromia vášho účtu; záznam o ukážke uchovávame najviac 30 dní, aby sa jedálny lístok mohol presunúť, a potom ho vymažeme.
+Váš e-mail k ukážke, súbor s jedálnym lístkom aj samotnú ukážku vymažeme, keď platnosť ukážky uplynie: 24 hodín po jej vytvorení alebo 14 dní, ak nás požiadate, aby sme ju ponechali. Ak nám z ukážky pošlete otázku, uchovávame ju spolu s vaším e-mailom ako každú správu z kontaktného formulára. Ak sa zaregistrujete, váš jedálny lístok sa presunie do vášho účtu a odvtedy sa uplatňujú podmienky ochrany súkromia vášho účtu; záznam o ukážke uchovávame najviac 30 dní, aby sa jedálny lístok mohol presunúť, a potom ho vymažeme.
 
 Uchovávame jednoduché počty toho, ako ďaleko sa ukážky dostanú, napríklad „bola vytvorená ukážka“ alebo „bola zadaná objednávka“. Neobsahujú žiadnu e-mailovú adresu a po vymazaní vašej ukážky ich už nemožno spojiť s vami.
 

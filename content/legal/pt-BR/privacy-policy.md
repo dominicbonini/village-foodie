@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Política de Privacidade
 
 **Última atualização:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Depois da sua demonstração, nosso fundador poderá enviar a você um e-mail pa
 
 Também guardamos o cardápio que você envia (uma foto, um PDF ou um texto colado) e o cardápio que extraímos dele. Nós o enviamos ao serviço Gemini do Google para que ele possa ler os pratos e os preços, e o guardamos para podermos verificar se isso funcionou bem e ajudar você caso decida configurar o HatchGrab. Ele é armazenado de forma privada; somente a equipe do HatchGrab pode abri-lo.
 
-Excluímos o e-mail da sua demonstração, o arquivo do cardápio e a própria demonstração quando a demonstração expira: 24 horas depois de você criá-la, ou 14 dias se você pedir que a mantenhamos. Se você se cadastrar, o seu cardápio é transferido para a sua conta e os termos de privacidade da sua conta se aplicam a partir de então; mantemos o registro da demonstração por até 30 dias para que o cardápio possa ser transferido e, depois, o excluímos.
+Excluímos o e-mail da sua demonstração, o arquivo do cardápio e a própria demonstração quando a demonstração expira: 24 horas depois de você criá-la, ou 14 dias se você pedir que a mantenhamos. Se você nos enviar uma pergunta pela demonstração, guardamos a pergunta e o seu e-mail como qualquer mensagem do formulário de contato. Se você se cadastrar, o seu cardápio é transferido para a sua conta e os termos de privacidade da sua conta se aplicam a partir de então; mantemos o registro da demonstração por até 30 dias para que o cardápio possa ser transferido e, depois, o excluímos.
 
 Mantemos contagens simples de até onde as demonstrações avançam, como “uma demonstração foi criada” ou “um pedido foi feito”. Elas não contêm nenhum endereço de e-mail e, depois que a sua demonstração é excluída, não podem mais ser associadas a você.
 

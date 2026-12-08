@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Politika privatnosti
 
 **Posljednje ažuriranje:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Nakon vašeg demoa naš osnivač vam može poslati jednu poruku e-poštom kako b
 
 Čuvamo i meni koji učitate (fotografiju, PDF ili zalijepljeni tekst) i meni koji iz njega pročitamo. Šaljemo ga Googleovoj usluzi Gemini kako bi pročitala jela i cijene, a čuvamo ga da bismo provjerili koliko je to dobro uspjelo i da bismo vam pomogli ako zatim postavite HatchGrab. Čuva se privatno; mogu ga otvoriti samo zaposleni u HatchGrabu.
 
-Vašu e-poštu za demo, datoteku menija i sam demo brišemo kada demo istekne: 24 sata nakon što ga napravite ili 14 dana ako zatražite da ga zadržimo. Ako se registrujete, vaš meni prelazi na vaš račun i od tada vrijede uslovi privatnosti vašeg računa; zapis o demou čuvamo do 30 dana kako bi se meni mogao prenijeti, a zatim ga brišemo.
+Vašu e-poštu za demo, datoteku menija i sam demo brišemo kada demo istekne: 24 sata nakon što ga napravite ili 14 dana ako zatražite da ga zadržimo. Ako nam pošaljete pitanje iz demoa, čuvamo ga zajedno s vašom e-poštom kao i svaku poruku iz kontakt-obrasca. Ako se registrujete, vaš meni prelazi na vaš račun i od tada vrijede uslovi privatnosti vašeg računa; zapis o demou čuvamo do 30 dana kako bi se meni mogao prenijeti, a zatim ga brišemo.
 
 Vodimo jednostavne brojeve o tome dokle demoi stignu, poput „napravljen je demo“ ili „napravljena je narudžba“. Oni ne sadrže adresu e-pošte, a kada se vaš demo izbriše, više se ne mogu povezati s vama.
 

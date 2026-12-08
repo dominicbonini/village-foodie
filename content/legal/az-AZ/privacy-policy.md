@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Məxfilik siyasəti
 
 **Son yenilənmə:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Demodan sonra təsisçimiz suallarınızın olub-olmadığını soruşmaq üçü
 
 Həmçinin yüklədiyiniz menyunu (şəkil, PDF və ya yapışdırılmış mətn) və ondan oxuduğumuz menyunu saxlayırıq. Yeməkləri və qiymətləri oxuması üçün onu Google Gemini xidmətinə göndəririk və bunun nə dərəcədə yaxşı işlədiyini yoxlamaq, həmçinin HatchGrab-ı qurmağa keçsəniz sizə kömək etmək üçün saxlayırıq. O, məxfi saxlanılır; onu yalnız HatchGrab əməkdaşları aça bilər.
 
-Demonun müddəti bitdikdə demo e-poçtunuzu, menyu faylını və demonun özünü silirik: yaradıldıqdan 24 saat sonra və ya saxlamağımızı xahiş etsəniz, 14 gün sonra. Qeydiyyatdan keçsəniz, menyunuz hesabınıza köçür və həmin andan hesabınızın məxfilik şərtləri tətbiq olunur; menyunun köçməsi üçün demo qeydini 30 günə qədər saxlayırıq, sonra silirik.
+Demonun müddəti bitdikdə demo e-poçtunuzu, menyu faylını və demonun özünü silirik: yaradıldıqdan 24 saat sonra və ya saxlamağımızı xahiş etsəniz, 14 gün sonra. Demodan bizə sual göndərsəniz, onu və e-poçt ünvanınızı əlaqə forması ilə göndərilən istənilən mesaj kimi saxlayırıq. Qeydiyyatdan keçsəniz, menyunuz hesabınıza köçür və həmin andan hesabınızın məxfilik şərtləri tətbiq olunur; menyunun köçməsi üçün demo qeydini 30 günə qədər saxlayırıq, sonra silirik.
 
 Demoların hansı mərhələyə çatdığına dair sadə saylar saxlayırıq, məsələn «demo yaradıldı» və ya «sifariş verildi». Onlarda e-poçt ünvanı yoxdur və demonuz silindikdən sonra onları artıq sizinlə əlaqələndirmək mümkün deyil.
 

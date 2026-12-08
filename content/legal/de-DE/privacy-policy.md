@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Datenschutzerklärung
 
 **Zuletzt aktualisiert:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Nach Ihrer Demo sendet Ihnen unser Gründer möglicherweise eine einzige E-Mail,
 
 Wir speichern außerdem die Speisekarte, die Sie hochladen (ein Foto, ein PDF oder eingefügter Text), und die Speisekarte, die wir daraus auslesen. Wir senden sie an den Gemini-Dienst von Google, damit dieser die Gerichte und Preise auslesen kann, und wir bewahren sie auf, um prüfen zu können, wie gut das funktioniert hat, und um Ihnen zu helfen, wenn Sie HatchGrab anschließend einrichten. Sie wird vertraulich gespeichert; nur HatchGrab-Mitarbeiter können sie öffnen.
 
-Wir löschen Ihre Demo-E-Mail-Adresse, die Speisekartendatei und die Demo selbst, wenn die Demo abläuft: 24 Stunden nach ihrer Erstellung oder nach 14 Tagen, wenn Sie uns bitten, sie aufzubewahren. Wenn Sie sich registrieren, wird Ihre Speisekarte in Ihr Konto übernommen, und ab dann gelten die Datenschutzbestimmungen Ihres Kontos; den Demo-Datensatz bewahren wir bis zu 30 Tage lang auf, damit die Speisekarte übernommen werden kann, und löschen ihn dann.
+Wir löschen Ihre Demo-E-Mail-Adresse, die Speisekartendatei und die Demo selbst, wenn die Demo abläuft: 24 Stunden nach ihrer Erstellung oder nach 14 Tagen, wenn Sie uns bitten, sie aufzubewahren. Wenn Sie uns aus der Demo eine Frage senden, bewahren wir sie und Ihre E-Mail-Adresse wie jede Nachricht über das Kontaktformular auf. Wenn Sie sich registrieren, wird Ihre Speisekarte in Ihr Konto übernommen, und ab dann gelten die Datenschutzbestimmungen Ihres Kontos; den Demo-Datensatz bewahren wir bis zu 30 Tage lang auf, damit die Speisekarte übernommen werden kann, und löschen ihn dann.
 
 Wir führen einfache Zählungen darüber, wie weit Demos kommen, etwa „eine Demo wurde erstellt“ oder „eine Bestellung wurde aufgegeben“. Sie enthalten keine E-Mail-Adresse und können, sobald Ihre Demo gelöscht ist, nicht mehr mit Ihnen in Verbindung gebracht werden.
 

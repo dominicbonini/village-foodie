@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Tietosuojaseloste
 
 **Päivitetty viimeksi:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Esittelysi jälkeen perustajamme voi lähettää sinulle yhden sähköpostin kys
 
 Säilytämme myös lataamasi ruokalistan (valokuvan, PDF-tiedoston tai liitetyn tekstin) ja siitä lukemamme ruokalistan. Lähetämme sen Googlen Gemini-palveluun, jotta se voi lukea ruokalajit ja hinnat, ja säilytämme sen voidaksemme tarkistaa, miten hyvin tämä onnistui, ja auttaaksemme sinua, jos päätät ottaa HatchGrabin käyttöön. Se tallennetaan yksityisesti; vain HatchGrabin henkilöstö voi avata sen.
 
-Poistamme esittelyä varten antamasi sähköpostiosoitteen, ruokalistatiedoston ja itse esittelyn, kun esittely vanhenee: 24 tuntia sen luomisen jälkeen tai 14 päivän kuluttua, jos pyydät meitä säilyttämään sen. Jos rekisteröidyt, ruokalistasi siirtyy tiliisi, ja siitä lähtien sovelletaan tilisi tietosuojaehtoja; säilytämme esittelyn tietueen enintään 30 päivää, jotta ruokalista voidaan siirtää, ja poistamme sen sitten.
+Poistamme esittelyä varten antamasi sähköpostiosoitteen, ruokalistatiedoston ja itse esittelyn, kun esittely vanhenee: 24 tuntia sen luomisen jälkeen tai 14 päivän kuluttua, jos pyydät meitä säilyttämään sen. Jos lähetät meille kysymyksen esittelyn kautta, säilytämme sen ja sähköpostiosoitteesi samoin kuin minkä tahansa yhteydenottolomakkeella lähetetyn viestin. Jos rekisteröidyt, ruokalistasi siirtyy tiliisi, ja siitä lähtien sovelletaan tilisi tietosuojaehtoja; säilytämme esittelyn tietueen enintään 30 päivää, jotta ruokalista voidaan siirtää, ja poistamme sen sitten.
 
 Säilytämme yksinkertaisia laskureita siitä, kuinka pitkälle esittelyissä edetään, kuten ”esittely luotiin” tai ”tilaus tehtiin”. Ne eivät sisällä sähköpostiosoitetta, eikä niitä voida enää yhdistää sinuun sen jälkeen, kun esittelysi on poistettu.
 

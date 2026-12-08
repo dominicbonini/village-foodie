@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Política de privadesa
 
 **Última actualització:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Després de la demostració, és possible que el nostre fundador t’enviï un c
 
 També conservem la carta que puges (una foto, un PDF o text enganxat) i la carta que n’extraiem. L’enviem al servei Gemini de Google perquè en pugui llegir els plats i els preus, i la conservem per poder comprovar si ha funcionat bé i ajudar-te si després configures HatchGrab. Es desa de manera privada; només el personal de HatchGrab la pot obrir.
 
-Eliminem el correu electrònic de la demostració, el fitxer de la carta i la demostració mateixa quan la demostració caduca: 24 hores després de crear-la, o 14 dies si ens demanes que la conservem. Si et registres, la teva carta passa al teu compte i, a partir d’aleshores, s’hi apliquen les condicions de privadesa del compte; conservem el registre de la demostració fins a 30 dies perquè la carta s’hi pugui traspassar, i després l’eliminem.
+Eliminem el correu electrònic de la demostració, el fitxer de la carta i la demostració mateixa quan la demostració caduca: 24 hores després de crear-la, o 14 dies si ens demanes que la conservem. Si ens envies una pregunta des de la demostració, la conservem juntament amb el teu correu electrònic com qualsevol missatge del formulari de contacte. Si et registres, la teva carta passa al teu compte i, a partir d’aleshores, s’hi apliquen les condicions de privadesa del compte; conservem el registre de la demostració fins a 30 dies perquè la carta s’hi pugui traspassar, i després l’eliminem.
 
 Conservem recomptes simples de fins on arriben les demostracions, com ara «s’ha creat una demostració» o «s’ha fet una comanda». No contenen cap adreça de correu electrònic i, un cop eliminada la teva demostració, ja no es poden vincular amb tu.
 

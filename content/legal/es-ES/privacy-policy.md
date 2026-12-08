@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Política de privacidad
 
 **Última actualización:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Después de su demo, nuestro fundador puede enviarle un único correo electróni
 
 También conservamos la carta que usted sube (una foto, un PDF o un texto pegado) y la carta que extraemos de ella. La enviamos al servicio Gemini de Google para que pueda leer los platos y los precios, y la conservamos para poder comprobar si ha funcionado bien y ayudarle si después decide poner en marcha HatchGrab. Se almacena de forma privada; solo el personal de HatchGrab puede abrirla.
 
-Suprimimos el correo electrónico de su demo, el archivo de la carta y la propia demo cuando la demo caduca: 24 horas después de crearla, o 14 días si nos pide que la conservemos. Si se registra, su carta pasa a su cuenta y a partir de ese momento se aplican las condiciones de privacidad de su cuenta; conservamos el registro de la demo durante un máximo de 30 días para que la carta pueda pasar, y después lo suprimimos.
+Suprimimos el correo electrónico de su demo, el archivo de la carta y la propia demo cuando la demo caduca: 24 horas después de crearla, o 14 días si nos pide que la conservemos. Si nos envía una pregunta desde la demo, la conservamos junto con su correo electrónico como cualquier mensaje del formulario de contacto. Si se registra, su carta pasa a su cuenta y a partir de ese momento se aplican las condiciones de privacidad de su cuenta; conservamos el registro de la demo durante un máximo de 30 días para que la carta pueda pasar, y después lo suprimimos.
 
 Conservamos recuentos sencillos de hasta dónde llegan las demos, como «se ha creado una demo» o «se ha hecho un pedido». No contienen ninguna dirección de correo electrónico y, una vez suprimida su demo, ya no pueden vincularse a usted.
 

@@ -16,6 +16,10 @@ const fs = require('fs'), path = require('path')
 const EDITS = require('./fixtures/demo-kitchen-2-legal-edits.json')
 
 function undoCode(file, src) {
+  // ⚠️ RE-PINNED (demo-privacy-1, 8 December 2026, docs/demo-privacy-1-report.md): the newer round's legal edit (the demo section's
+  // question sentence, the date 8 December 2026, TERMS_VERSION) is taken back FIRST — newest change first.
+  src = require('./_named-demo-privacy-1.cjs').undoCode(file, src)
+  if (src === null) return null
   const pairs = EDITS[file]
   if (!pairs || typeof src !== 'string') return src
   let out = src
@@ -33,13 +37,16 @@ function asBefore(file, text) {
   return r
 }
 /** True on a tree with this round's legal change. */
-const LANDED = (() => { try { return /export const PRIVACY_UPDATED = '7 December 2026'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
+// ⚠️ RE-PINNED (demo-privacy-1, 8 December 2026): this round's change is also there when a newer round has moved the date on (the shown
+// date, lastmod and TERMS_VERSION below are then the newest round's, which carries this round's line too).
+const DP1 = require('./_named-demo-privacy-1.cjs')
+const LANDED = DP1.LANDED || (() => { try { return /export const PRIVACY_UPDATED = '7 December 2026'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
 /** The sitemap's /privacy lastmod (English and every translated address carry the English date). */
-const LASTMOD = { privacy: ['2026-11-27T00:00:00.000Z', '2026-12-07T00:00:00.000Z'] }
+const LASTMOD = { privacy: ['2026-11-27T00:00:00.000Z', DP1.LANDED ? DP1.LASTMOD.privacy[1] : '2026-12-07T00:00:00.000Z'] }
 /** The shown date of /privacy (the English and every translation carry the English "Last updated"). */
-const PRIVACY_DATE = ['27 November 2026', '7 December 2026']
+const PRIVACY_DATE = ['27 November 2026', DP1.LANDED ? DP1.PRIVACY_DATE[1] : '7 December 2026']
 /** TERMS_VERSION, written at signup (operators.terms_version). */
-const TERMS_VERSION = ['2026-11-27', '2026-12-07']
+const TERMS_VERSION = ['2026-11-27', DP1.LANDED ? DP1.TERMS_VERSION[1] : '2026-12-07']
 /** The new line, English. */
 const LINE = 'After your demo, our founder may send you one email to ask if you have any questions.'
 

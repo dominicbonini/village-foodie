@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Persónuverndarstefna
 
 **Síðast uppfært:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Eftir að þú hefur prófað sýnidæmið kann stofnandi okkar að senda þér 
 
 Við geymum einnig matseðilinn sem þú hleður upp (mynd, PDF-skjal eða innlímdan texta) og matseðilinn sem við lesum úr honum. Við sendum hann til Gemini-þjónustu Google svo hún geti lesið réttina og verðin, og við geymum hann svo að við getum athugað hversu vel það tókst og aðstoðað þig ef þú setur HatchGrab upp í framhaldinu. Hann er geymdur með lokuðum aðgangi; aðeins starfsfólk HatchGrab getur opnað hann.
 
-Við eyðum netfanginu sem þú gafst upp fyrir sýnidæmið, matseðilsskránni og sýnidæminu sjálfu þegar sýnidæmið rennur út: 24 klukkustundum eftir að þú býrð það til, eða eftir 14 daga ef þú biður okkur um að geyma það. Ef þú skráir þig flyst matseðillinn þinn yfir í aðganginn þinn og persónuverndarskilmálar aðgangsins gilda upp frá því; við geymum færslu sýnidæmisins í allt að 30 daga svo hægt sé að flytja matseðilinn yfir og eyðum henni síðan.
+Við eyðum netfanginu sem þú gafst upp fyrir sýnidæmið, matseðilsskránni og sýnidæminu sjálfu þegar sýnidæmið rennur út: 24 klukkustundum eftir að þú býrð það til, eða eftir 14 daga ef þú biður okkur um að geyma það. Ef þú sendir okkur spurningu úr sýnidæminu geymum við hana og netfangið þitt eins og hver önnur skilaboð sem berast í gegnum samskiptaformið. Ef þú skráir þig flyst matseðillinn þinn yfir í aðganginn þinn og persónuverndarskilmálar aðgangsins gilda upp frá því; við geymum færslu sýnidæmisins í allt að 30 daga svo hægt sé að flytja matseðilinn yfir og eyðum henni síðan.
 
 Við höldum einfaldar talningar á því hversu langt sýnidæmi komast, svo sem „sýnidæmi var búið til“ eða „pöntun var lögð inn“. Þær innihalda ekkert netfang og eftir að sýnidæminu þínu hefur verið eytt er ekki lengur hægt að tengja þær við þig.
 

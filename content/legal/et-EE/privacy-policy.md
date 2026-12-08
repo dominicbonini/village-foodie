@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Privaatsuspoliitika
 
 **Viimati uuendatud:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Pärast teie demot võib meie asutaja saata teile ühe e-kirja, et küsida, kas 
 
 Samuti säilitame teie üles laaditud menüü (foto, PDF või kleebitud tekst) ja menüü, mille me sellest välja loeme. Saadame selle Google’i teenusele Gemini, et see saaks välja lugeda toidud ja hinnad, ning säilitame seda, et saaksime kontrollida, kui hästi see õnnestus, ja aidata teid, kui otsustate HatchGrabi seadistada. Seda säilitatakse privaatselt; avada saavad seda ainult HatchGrabi töötajad.
 
-Kustutame teie demo e-posti aadressi, menüüfaili ja demo enda, kui demo aegub: 24 tundi pärast selle koostamist või 14 päeva pärast, kui palute meil seda säilitada. Kui registreerute, viiakse teie menüü teie kontole ning sellest hetkest kehtivad teie konto privaatsustingimused; demo kirjet säilitame kuni 30 päeva, et menüü saaks üle viia, ja seejärel kustutame selle.
+Kustutame teie demo e-posti aadressi, menüüfaili ja demo enda, kui demo aegub: 24 tundi pärast selle koostamist või 14 päeva pärast, kui palute meil seda säilitada. Kui saadate meile demost küsimuse, säilitame selle ja teie e-posti aadressi nagu iga kontaktivormi kaudu saadetud sõnumi. Kui registreerute, viiakse teie menüü teie kontole ning sellest hetkest kehtivad teie konto privaatsustingimused; demo kirjet säilitame kuni 30 päeva, et menüü saaks üle viia, ja seejärel kustutame selle.
 
 Säilitame lihtsat statistikat selle kohta, kui kaugele demodega jõutakse, näiteks „demo koostati“ või „tellimus esitati“. See ei sisalda e-posti aadressi ja pärast teie demo kustutamist ei saa seda enam teiega seostada.
 

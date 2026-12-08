@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:a9ec7d4445436b50f65717201f312b675a2223e8cc03b6d4cb58dee624e05cda -->
+<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
 # Politika zasebnosti
 
 **Zadnja posodobitev:** {{LAST_UPDATED}}
@@ -107,7 +107,7 @@ Po vaši predstavitvi vam lahko naš ustanovitelj pošlje eno e-poštno sporoči
 
 Hranimo tudi jedilnik, ki ga naložite (fotografijo, PDF ali prilepljeno besedilo), in jedilnik, ki ga iz njega preberemo. Pošljemo ga Googlovi storitvi Gemini, da prebere jedi in cene, hranimo pa ga zato, da lahko preverimo, kako dobro je to delovalo, in vam pomagamo, če nato nastavite HatchGrab. Shranjen je zasebno; odpre ga lahko samo osebje HatchGrab.
 
-Vaš e-poštni naslov za predstavitev, datoteko z jedilnikom in samo predstavitev izbrišemo, ko predstavitev poteče: 24 ur po tem, ko jo pripravite, ali po 14 dneh, če nas prosite, da jo ohranimo. Če se registrirate, se vaš jedilnik prenese v vaš račun in od takrat naprej veljajo pogoji zasebnosti vašega računa; zapis o predstavitvi hranimo do 30 dni, da se lahko jedilnik prenese, nato ga izbrišemo.
+Vaš e-poštni naslov za predstavitev, datoteko z jedilnikom in samo predstavitev izbrišemo, ko predstavitev poteče: 24 ur po tem, ko jo pripravite, ali po 14 dneh, če nas prosite, da jo ohranimo. Če nam iz predstavitve pošljete vprašanje, ga skupaj z vašim e-poštnim naslovom hranimo enako kot vsako sporočilo iz kontaktnega obrazca. Če se registrirate, se vaš jedilnik prenese v vaš račun in od takrat naprej veljajo pogoji zasebnosti vašega računa; zapis o predstavitvi hranimo do 30 dni, da se lahko jedilnik prenese, nato ga izbrišemo.
 
 Hranimo preprosta števila o tem, kako daleč pridejo predstavitve, na primer „predstavitev je bila pripravljena“ ali „naročilo je bilo oddano“. Ne vsebujejo e-poštnega naslova in ko je vaša predstavitev izbrisana, jih ni več mogoče povezati z vami.
 
