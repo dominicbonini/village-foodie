@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V16.45
+HatchGrab Engineering Reference Manual · V16.46
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 16.45**
+**Version 16.46**
 
 November 2026
 
@@ -126,7 +126,7 @@ create DDL run on **copies** of the tables, or in a transaction that does nothin
 every transaction sets `lock_timeout` (2 s) and `statement_timeout`; the real change is applied in one short step. forecast-1 and
 forecast-2 each held live table locks for 10–12 s while testing.
 
-# Open items (V16.45, 7 December 2026) — THE ONLY CURRENT LIST
+# Open items (V16.46, 7 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -519,6 +519,23 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     Caveat (late-loaded) is the one agreed exception. Settle the rest when the redesign is built.
 72. **The animated feature cards ("What it does")** — design on the canvas; build when the Figma arrives; Dominic to approve the two
     WhatsApp replies ("Market Square, 5pm to 9pm. See you there!", "Churros or brownies, from £4.") first.
+73. **The demo (demo-kitchen-2 / -3 / -4, all on `batch-2`, NOT deployed; §55 "The demo, rebuilt on the real dashboard"):**
+    - 🔴 **Deploy `batch-2`** — demo-kitchen-2, -3 and -4 go out together. Migrations `20261153` and `20261154` are already run
+      (additive). Nothing of the three is live until then: not the dashboard walkthrough, the follow-up email, "Questions?", or the
+      Admin › Demos / Trucks fixes.
+    - 🔴 **Admin › Inbox does not show contact-form messages or demo questions** while `enquiries_intake_enabled` is false (it is,
+      since 23 Nov), and its drafts need a Claude login on Vercel (§90, enquiries-backend-1 decision 1). Both reach the support
+      inbox by email. Dominic's call.
+    - **Privacy:** the contact-form paragraph covers a demo question; the demo paragraph's "we delete your demo email… when the
+      demo expires" could be read against a question's 24-month copy. A one-line policy change if Dominic wants it explicit.
+    - **"I'll reply by email"** is gender-neutral in hi-IN, ur-PK, sl-SI and th-TH (no first-person gendered form chosen).
+    - **Approve** the screenshots and email previews in `docs/demo-kitchen-4/`; delete the "[TEST]" demo-question email in the
+      support inbox (its row was deleted, 7 Dec).
+    - **Kept as built (Dominic, 7 Dec):** demo orders are Ready only (auto-accept); the Manage button stays on demo rows in
+      Admin › Trucks (it carries the token, behind the admin sign-in).
+74. **Harness note — `scripts/fixtures/demo-kitchen-2-pairs.json` / `-all.json`:** regenerated from the diff `de650ec7` → the working
+    tree; the generator is not in the repo (a session scratch script). Rebuild one (difflib hunks, each `after` unique, verified by
+    undoing) if those files change again.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -770,6 +787,67 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V16.46 — 7 December 2026 — **THE DEMO REBUILT ON THE REAL OPERATOR DASHBOARD: THE TOKEN GAPS CLOSED, THE FOUNDER'S FOLLOW-UP EMAIL, DOMINIC'S SCALED-BACK WORDING, "QUESTIONS?" THROUGH THE CONTACT FORM'S BACKEND; ADMIN › DEMOS AND TRUCKS FIXED; THE CLEAN-UP DIAGNOSED (ALL ON `batch-2`, NOT DEPLOYED; MIGRATIONS 20261153 AND 20261154 RUN)**
+
+- **Why:** Dominic reviewed the demo (demo-review-1) and wanted it to show HatchGrab as it really is: a visitor orders from their own
+  menu and watches it land on the real screen. The work ran as five briefs on 7 Dec; reports `docs/demo-review-1-report.md`,
+  `docs/demo-kitchen-1-report.md` … `docs/demo-kitchen-4-report.md`. The resulting design is §55 "The demo, rebuilt on the real
+  dashboard".
+- **demo-kitchen-1 STOPPED at its Step 1 (security).** A demo's dashboard token was an owner in Manage, and the slug led to the
+  token. Dominic chose option 2: show the real screens, but close the gaps first.
+- **demo-kitchen-2** (`bdb25636` … `98eecf06`; migration `20261153` run):
+  - **The four token gaps closed** (`lib/demo-guard`):
+    - a demo visitor reaches a 5-action Manage allowlist only;
+    - the token-only routes refuse a demo visitor;
+    - a token claim (`/api/signup`) takes only an unclaimed demo;
+    - `/api/dashboard`'s demo block no longer returns the visitor's email.
+  - The walkthrough showed the real kitchen screen (superseded by -3).
+  - The demo button reads "Start free, keep my menu →".
+  - **The founder's one follow-up email**, from the hourly demo sweep (`lib/demo-followup.ts`; `demo_sessions.followup_sent_at`,
+    funnel event `followup_sent`, `demo_cleanup_log.followups_sent`).
+  - Admin › Demos in UK time with country names; an admin's own steps are not counted (`byAdmin`).
+- **demo-kitchen-3** (`954b92a2`, `9fb60475`, `447b2b84`):
+  - **step 2 is the REAL operator dashboard**, mounted with the token resolved on the server from the slug (`DemoBoard`, the
+    dashboard's `demoWalk` prop, inert unless the token is a demo's); the kitchen-screen mount removed, `kds/page.tsx` byte for
+    byte as at `de650ec7`;
+  - the slim strip on phones;
+  - **Admin › Demos showed 0 on every tile in the app:** its two requests carried no `nativeAuthHeader()`, so the app was refused
+    and the tiles drew `?? 0`. Fixed; tiles show "—" until real counts arrive;
+  - Admin › Trucks gained Created (UK) / Country;
+  - the link email's keep-your-menu instruction;
+  - admin's demo links are `/try/<slug>` (no token in anything admin can copy).
+- **demo-kitchen-4** (`0b16db1d`, `50c07352`, `e2957dbb`, `7c1e2ed2`, `449a5ad0`, `5d8319aa`; migration `20261154` run):
+  - **Dominic's scaled-back wording**, approved exactly: only where things are and what to tap (§55). 27 `demoWalk` keys,
+    `demo.slimBanner` / `walkBanner` and `order.closedDemo` / `demoFormNote` removed from every message file; every live language
+    translated.
+  - **"Questions?"** — a sheet / modal posting to `/api/demo/question` (`lib/demo-question.ts`): the contact form's backend
+    reused (§48 "HatchGrab's own contact form"). The email field is pre-filled only from this tab's `sessionStorage`, never
+    served. Saved to `contact_messages` with the demo's context in the new `demo` column, emailed to the support inbox Reply-To the
+    visitor, counted as `question_sent` (not for an admin), plus a per-demo cap of 5 an hour.
+  - Admin › Trucks: Created (UK) and Country as **two** columns (6.5 / 6 rem, one line each on the 1512 laptop and a 1920
+    monitor; the table whole from ~1090 px). ⛔ demo-kitchen-3's "fits a 1024 px laptop" was wrong — the admin body's 32 px
+    padding leaves 958 px there.
+  - **Part D — the hourly clean-up is healthy in production:**
+    - 3,201 runs, all ok, since 27 Jul;
+    - the 6 Dec Belgian demo expired 19:15 UTC and was deleted by the 20:00:32 run;
+    - main's `vercel.json` cron is `0 * * * *`, and vercel-cost-1 never touched it;
+    - the route accepts `Bearer $CRON_SECRET`.
+  - **What Dominic saw ("still listed at ~21:40", "cleanup: never run") was demo-kitchen-3's own screenshot:** a 16:30 data export,
+    with the clean-up request faked as "no run". The live Admin page read the log successfully at every open (Supabase API log).
+  - The label now says "never run" only when the log answered with no run, and **"cleanup: status unavailable"** for a failed or
+    refused read (`adminDemoCleanup` flags it).
+- **One test question** was sent through the real route (a made-up demo slug, Reply-To an example.com address): saved, emailed by
+  Brevo to the support inbox. Its row was then deleted by id (Dominic's instruction). The email stays in the inbox.
+- **Checks:** `scripts/demo-2.cjs` 160/0; `scripts/demo-2-screens.cjs` 54/0 (WebKit and Chromium, the 320 px strip in all 60
+  languages); `tsc` 0; ESLint counts unchanged. **Full sweep (252): the 19 baseline failures with no new failing check** (language-phase-2 418 → 404); the five others fixed or explained — europe-languages-1 (de-CH "ss"), france-notes-1 (set aside), outreach-legal-footer (a stall; passes alone), till-pack-4 I7 / till-pack-5-6 H6 (the chalkboard files left untracked by V16.45's workstream).
+- **Other workstreams on `batch-2` the same day:** footer-mobile-1 (`c90edf5a`, `4a4f8276`) and the chalkboard section (V16.45;
+  its files untracked) — not touched; `france-notes-1` sets their commits aside.
+- **OBSERVED when applying (7 Dec, read-only):**
+  - the demo-kitchen commits above are on `batch-2` and not on `main`;
+  - `contact_messages.demo` (jsonb, nullable) and `question_sent` in `demo_events_event_check` exist, and 0 rows carry a demo;
+  - `enquiries_intake_enabled` is false;
+  - one demo truck exists (`Demo Kitchen (mk65q6)`, FR).
 
 ## V16.45 — 7 December 2026 — **THE "CHALKBOARD → ONLINE MENU" LANDING SECTION BUILT STANDALONE (NOT ON THE LANDING): ANIMATED ONCE ON SCROLL, ONE FLIPPING CARD ON PHONES, CAVEAT LOADED LATE, ORANGE BUTTONS 19 PX BOLD**
 
@@ -32010,6 +32088,10 @@ Recorded so they are not briefed again.
   pages (`tally: false` on the HatchGrab host). Village Foodie's truck page is unchanged. OBSERVED 3 Nov: no `tally.so`
   on hatchgrab.com's truck and contact pages.
 - **Harnesses:** `contact-1.cjs` (191), `contact-1-screens.cjs` (19, browser), `tidy-1.cjs`.
+- **V16.46 — demo questions use this backend** (demo-kitchen-4, `lib/demo-question.ts`): the same trap, render time, validation,
+  limits, save-first, Brevo email and retry, with the demo's context in `contact_messages.demo` (`20261154`; NULL for every form
+  message) and a per-demo cap. `contactMail` adds "FROM A DEMO" lines only when `demo` is set; a form message's email is unchanged.
+  §55 "The demo, rebuilt on the real dashboard".
 
 ### App badges and the app flags (V16.10 — store-badges-1, 2 November 2026; tidy-2, 3 November 2026)
 
@@ -33679,6 +33761,9 @@ on purpose:** it **never** deletes the operator's just-created truck, and record
 *The landing demo and the outreach demo share this flow. Detail in `docs/demo-2-report.md`, `docs/demo-2b-report.md`,
 `docs/demo-2c-report.md`.*
 
+⛔ *V16.46: the walkthrough's words, step 2 (now the REAL dashboard, not a kitchen view), the guide and Admin › Demos' tiles changed —
+see "The demo, rebuilt on the real dashboard" at the end of this section. The bullets below are kept as the V16.9 record.*
+
 - **Decisions (stated, 30 Oct):**
   - "keep it simple" — no "busy Saturday" scenario;
   - on a phone, show the order screen, then after ordering the kitchen screen "with a popup or whatever best experience
@@ -33734,6 +33819,82 @@ on purpose:** it **never** deletes the operator's just-created truck, and record
   columns, `files_deleted`, `demo_events` (0 rows) and the bucket are all present.
 - **Harnesses:** `scripts/demo-2.cjs` (69, including §9 G11 and §10 the privacy drift check); `scripts/demo-2-screens.cjs`
   (34, WebKit and Chromium at 390 and 1512; needs the dev server).
+
+## The demo, rebuilt on the real dashboard (V16.46 — demo-kitchen-2, -3, -4, 7 December 2026; on `batch-2`, not deployed)
+
+*Supersedes the walkthrough's words, step 2 and Admin › Demos' tiles in the subsection above; email first, the menus kept,
+retention, the signup carry-over and G11 stand. Detail in `docs/demo-kitchen-2-report.md`, `-3-report.md`, `-4-report.md`.*
+
+- **The token boundary (Dominic, option 2, 7 Dec):**
+  - The demo's dashboard token is resolved **on the server from the slug** (`lib/demo-kitchen-token`, demo trucks only — slug, id
+    and token all `demo-`).
+  - It is handed to the real `DashboardPage` as a prop. **Never in a page address, a link or an email**; it appears only in the
+    dashboard's API request URLs (accepted for demo trucks).
+  - What a demo token can do is cut down by `lib/demo-guard`:
+    - `isDemoVisitor`;
+    - a 5-action Manage allowlist (`DEMO_VISITOR_ACTIONS`);
+    - guards on the token-only routes;
+    - the token claim takes only an unclaimed demo;
+    - no visitor email from `/api/dashboard`.
+- **The walkthrough (`/try/<slug>`):**
+  - **Phone:** the order page, then `/try/<slug>?view=kitchen`, the real dashboard full screen (`components/demo/DemoBoard.tsx`,
+    inline).
+  - **Laptop:** the order page in a phone frame on the left, the real dashboard framed on the right (`/try/<slug>/dashboard`).
+  - **Walkthrough mode** — the dashboard's `demoWalk` prop, honoured only for a demo token (`walk = isDemo && demoWalk`):
+    - only this tab's orders show (keys in `sessionStorage`, `lib/demo-board-build`); Add order adds its key (`onOrderKey`);
+    - the Ready step is forced on;
+    - no auto-restart, no address rewriting;
+    - hidden: the app lock, its demo banner, the keep-awake prompt, the Manage link, the event controls, the user menu, the
+      kitchen-screen button, Settings, the sound / screen toggles;
+    - a small "Demo" marker in its header.
+  - **Ready only:** demos are auto-accept, so orders arrive confirmed (kept, Dominic, 7 Dec).
+- **The words (Dominic, 7 Dec, approved exactly — "only say where things are and what to tap"):**
+  - **order page:** the strip "Demo" · "Start free →" (one line, ~28 px, at every width; the button never truncates); the step bar
+    "Place an order"; the payment panel "Customers pay here"; no email note; the name "Alex";
+  - **laptop:** no banner; "Place an order · See it on your dashboard · Mark it ready"; "Customer’s phone" / "Your dashboard";
+    before ordering the dashboard says only "No orders yet";
+  - **the guide:** one line beside the card's own Ready button, "Your order is here. Tap {Ready} to finish." (the button's
+    translated label, `orderCard.ready`); never takes a tap;
+  - **after Ready:**
+    - phone sheet: "That’s it" · "Start free for 3 months, keep my menu" · "Try another order" · "Questions?";
+    - laptop: the customer phone shows "Order ready", and the band "That’s it" · "Start free, keep my menu" · "Order again" ·
+      "Questions?";
+  - **if something goes wrong:**
+    - "Setting up your demo…";
+    - "Something went wrong. Try again." with "Back to the menu";
+    - "This demo has ended" · "Build a new demo" · "Questions?";
+    - "This service has ended" · "Start a new service" (the order page's button reopens `/try/<slug>` in the whole window).
+  - **Never in the demo:** "Step N of 3", "nothing is charged / no emails are sent", "Alex has just been told…", "That’s HatchGrab…",
+    "Collect it at the truck". `scripts/demo-2.cjs` §17 fails if any key comes back.
+- **"Questions?"** (`components/demo/DemoQuestion.tsx` → `POST /api/demo/question` → `lib/demo-question.ts`):
+  - **the contact form's backend, reused:**
+    - trap field + signed render time (rendered by `/try/<slug>`);
+    - `validateContact`;
+    - its two limits plus `demoQuestionRatelimit` (5 an hour per demo);
+    - saved first to `contact_messages` (topic `question`, page `/try/<slug>`, `demo` = the context);
+    - then the same Brevo email Reply-To the visitor, subject `[HatchGrab contact] Demo question — …`, starting "FROM A DEMO";
+    - the same hourly retry.
+  - **The email field is pre-filled only from this tab's `sessionStorage`** (`demoEmailFor`, written by the build form) — never
+    served by slug or token; empty on another device.
+  - **The context** (no email, no token): demo id and slug, truck name, country, the visitor's language, active menu items, when it
+    was built, whether it had expired. Admin › Inbox shows it as the organisation (`lib/inbox/read-model` `demoLabel`) — once the
+    intake is on (§90).
+  - **Counted:** `question_sent`, for a demo that still exists, never for a signed-in admin.
+- **Admin › Demos:**
+  - with the app's sign-in;
+  - "—" until counts arrive;
+  - UK time, country names;
+  - **twelve tiles** (the ten, plus `followup_sent` and `question_sent`) and a Questions column.
+- **Admin › Trucks:**
+  - Created (UK) and Country as two columns;
+  - demo rows' Dashboard button opens `/try/<slug>` (Manage kept);
+  - the clean-up label says "status unavailable" for a failed read.
+- **The founder's follow-up email** is sent by the hourly sweep, once per landing demo with an email (`followup_sent_at` set
+  before the send).
+- **Migrations:** `20261153_demo_kitchen_2.sql`, `20261154_demo_kitchen_4.sql` — run by Claude via `scripts/db-migrate.cjs`, 7 Dec.
+- **Harnesses:**
+  - `scripts/demo-2.cjs` (160; §11–17, with the undo proof — `scripts/_dk2-named.cjs`, `scripts/fixtures/demo-kitchen-2-*.json`);
+  - `scripts/demo-2-screens.cjs` (54; needs the dev server; `HG_DK3_DATA` = a read-only export, `HG_SKIP_320`).
 
 # 56. Demo restart triggers — T1 (not live) and T2 (first open) (V13.1 — 14 September 2026)
 
@@ -40931,6 +41092,10 @@ Reports: `docs/enquiries-backend-1-report.md`, `docs/inbox-1-report.md`, `docs/i
 - **From:** prospects and partners — dominic@; enquiries — hello@ (`accountForInboxReply`), or the alias they wrote to once
   `enquiries_reply_from_alias` is true; a linked truck's mail to dominic@ — dominic@ (`lib/inbox/aliases.ts`). A form enquiry's
   reply subject is "HatchGrab — ENQ-0002".
+
+- **V16.46:** a question asked from the demo ("Questions?", demo-kitchen-4) is a `contact_messages` row like any form message, so
+  it becomes an enquiry through the same intake; the read model shows its demo context as the organisation (`demoLabel`). While
+  the switch is off, it reaches the support inbox by email only.
 
 ## 90.6 Retention and harnesses
 
