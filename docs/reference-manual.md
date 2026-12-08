@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V16.47
+HatchGrab Engineering Reference Manual · V16.48
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 16.47**
+**Version 16.48**
 
 December 2026
 
@@ -131,9 +131,9 @@ state** (every word, drawing and style in the HTML), plus **one tiny client isla
 on any extra font and `import()`s the section's animator. No animation code or decorative font may load with the first screen.
 Animations use transform / opacity / clip-path only, run once, and are skipped for reduced motion, Save-Data and 2G (Save-Data / 2G
 also skip the extra font). Sections take `locale`, `dir` and a typed `copy` object, use logical properties, mirror directional
-motion for RTL, and must wrap cleanly with +35 % text (`?pseudo=1`).
+motion for RTL, and must wrap cleanly with +35 % text (`?pseudo=1`). Animated units play only when properly in view (≥ 90 % visible, or ≥ 85 % of a short viewport, held 150 ms) and **one at a time on screen** through the page's coordinator (`playInTurn`), in reading order; a unit that leaves the screen never blocks the next. Each plays **once per visit** (no replay on re-entry). A state's start styles must hold through the playing state until the animation that changes them begins — a `forwards`-fill animation does not cover the time before its delay. *(Appended V16.48.)*
 
-# Open items (V16.47, 8 December 2026) — THE ONLY CURRENT LIST
+# Open items (V16.48, 8 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -525,13 +525,19 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     - Both landing sections are now server components with lazy animators (V16.47); when they go on the landing: pass `locale`, `dir`
       and translated `copy`; decide the chalkboard's position (first-screen cost, V16.47); add `scripts/landing-sections-perf-1.cjs` and
       `scripts/what-it-does-1-screens.cjs` to the by-hand list too; re-measure chunk sizes on a production build.
+    - (V16.48) Add `scripts/landing-sections-timing-1.cjs`, `landing-sections-design-2.cjs`, `landing-sections-sequence-1.cjs`,
+      `landing-sections-polish-1.cjs` and `landing-sections-polish-2.cjs` to the by-hand list; re-measure first-load JavaScript on a
+      production build (the islands now carry the play rule and coordinator).
 71. **The landing's font families:** the live landing already loads 3 (Archivo, Public Sans, Courier Prime) against §87.1's "≤ 2";
     Caveat (late-loaded) is the one agreed exception. Settle the rest when the redesign is built.
 72. **The animated feature cards ("What it does")** — design on the canvas; ~~build when the Figma arrives;~~ built standalone (V16.47,
     what-it-does-1); restyle to the Figma, move `WHAT_IT_DOES_COPY` (with its screen-reader words) into the message files, and decide
     the three contrast pairs below AA (orange "food trucks," 2.91:1 large; greyed 12:45 2.43:1; the sketch's orange dates 3.05:1).
     Dominic to approve the ~~two WhatsApp replies ("Market Square, 5pm to 9pm. See you there!", "Churros or brownies, from £4.")~~
-    WhatsApp reply ("Market Square, 5pm to 9pm. See you there!"; the dessert exchange was removed) first.
+    WhatsApp reply ("Market Square, 5pm to 9pm. See you there!"; the dessert exchange was removed) first. (V16.48: no sizes or timings in
+    this item were superseded — the current ones are in §48.) Also: official Facebook / Instagram logos — a Figma-stage decision under
+    Meta's brand rules (terms accepted at download, no word beside the 'f', 16 px minimum, clear space); and 12-hour times ('12:15 PM')
+    would not fit the slot row at 320 px with the 13 px floor — decide at translation.
 73. **The demo (demo-kitchen-2 / -3 / -4, all on `batch-2`, NOT deployed; §55 "The demo, rebuilt on the real dashboard"):**
     - 🔴 **Deploy `batch-2`** — demo-kitchen-2, -3 and -4 go out together. Migrations `20261153` and `20261154` are already run
       (additive). Nothing of the three is live until then: not the dashboard walkthrough, the follow-up email, "Questions?", or the
@@ -553,14 +559,19 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     `landing-current-sections.tsx` (ends the drift risk; until then any edit to the live landing's sections must be mirrored there, and
     `scripts/landing-preview-1-screens.cjs` fails when they drift).
 76. **Test the landing preview on a real iPhone** over the local network (the board's turn and the flip are 3D; headless WebKit can't
-    draw them). If the phone loads the page but nothing moves, Next dev is blocking the phone's origin — add the Mac's address to
-    `allowedDevOrigins` (a dev-only config change; needs Dominic's OK).
+    draw them). ~~If the phone loads the page but nothing moves, Next dev is blocking the phone's origin — add the Mac's address to
+    `allowedDevOrigins` (a dev-only config change; needs Dominic's OK).~~ The dev-origin setting is in place (V16.48:
+    `allowedDevOrigins: ['hatchgrab.192.168.50.104.nip.io']`, Dominic's OK, 8 Dec); the 3D board turn and flip still need Dominic's
+    real-iPhone check.
     - **OBSERVED 8 Dec (manual-v16-47):** the Mac's bare address (`http://192.168.50.104:3000/dev/landing-preview`) answers **404**
       before Next's origin check matters: `proxy.ts` treats any host that `lib/custom-host.ts` `isOwnHost` does not know (an IP
       included) as an operator's custom domain. A name that is an own HatchGrab host and resolves to the Mac works:
       `http://hatchgrab.192.168.50.104.nip.io:3000/dev/landing-preview` (and `/uk`) answer 200, but the page never hydrates (nothing
       moves) because Next 16 refuses the HMR websocket from that origin. The fix is `allowedDevOrigins: ['hatchgrab.192.168.50.104.nip.io']`
       in `next.config.ts` plus a dev-server restart (Dominic's OK); adding the bare IP alone would not help.
+77. **The hero redesign** (phone + tablet only, from the Figma) — decide static vs a one-time animation after load (phone order → tablet),
+    built from real screen markup (translatable, no video), the first paint finished, reduced motion / Save-Data static, the real pizza
+    photo compressed (≈ 30–50 KB, modern format). (V16.48)
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -812,6 +823,42 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V16.48 — 8 December 2026 — **THE LANDING ANIMATIONS PLAY ONE AT A TIME, EACH WHEN PROPERLY IN VIEW AND ONCE PER VISIT; A SMALLER CHALKBOARD (BOARD = MENU CARD, SIX DISHES, "YOUR MENU", A PAUSE BEFORE THE CAMERA); THE FEATURE CARDS REFINED (SMALLER SLOTS THAT POP IN, MATCHING BOXES, ICONS PER BREAKPOINT, WHATSAPP TEXT FIRST); PHONE TESTING OVER THE LOCAL NETWORK (ALL BACKGROUND WORK, NOTHING ON THE LIVE LANDING)**
+
+- **Why:** Dominic tested the two standalone sections on his iPhone through `/dev/landing-preview` (8 Dec) and asked for: animations
+  that start when you reach them (not after cards above you), one at a time on screen, a smaller chalkboard, and several design fixes.
+- **Play rule (landing-sections-timing-1 → sequence-1):** each animated unit (the chalkboard stage; each feature card) is ready when
+  properly in view — ≥ 90 % visible, or filling ≥ 85 % of a short viewport, held 150 ms, measured on the visual viewport. One page-level
+  coordinator (`section-motion.ts` `playInTurn`) plays **one unit at a time on screen**, in reading order (left to right, top to
+  bottom): a ready unit starts when nothing is playing or the playing unit is under 10 % visible; a unit leaving the screen mid-play
+  finishes silently. The earlier page-wide queue, the 35 % rule and the 0.6 s / 0.8 s staggers are gone. **Each unit plays once per
+  visit and does not replay on re-entry** (best practice; Dominic, 8 Dec).
+- **Chalkboard (design-2, sequence-1):** board and menu card the **same size**, much smaller — 320 × 380 desktop, 300 × 356 at
+  940–1199 px, a 280 × 370 flip card on phones (40 px above). **Six dishes:** Classic Burger £12, Loaded Fries £8, Taco Trio £10, Corn
+  Dog £6, Churro Bites £6, Onion Rings £5 ("Monster Burger" renamed; Chips & Dip removed). Card title **"YOUR MENU"**. A **0.8 s pause**
+  before the camera; every later step +0.8 s (Place order 4.27 s desktop / 4.57 s phone, 0.22 s after the last row).
+- **Feature cards (design-2, polish-1, polish-2):**
+  - **Time slots** 34 px tall, 15 px / 500, 14 px padding, 10 px radius, 8 px gaps — always one row, shrinking where needed in Dominic's
+    order (gaps and padding, then height, then text, never below 13 px; the card's padding 16 px below 360 px). They **start hidden and
+    pop in one by one** (0.5 s each at 0 / 0.45 / 0.9 / 1.35 s): 12:15 appears already selected, **12:45 already full** (greyed,
+    struck), 12:30 and 13:00 plain; at **2.4 s** the highlight moves to 12:30 with a small bounce. Card length 2.85 s.
+  - **One "slot size"** for the slots, the **capacity boxes** (64.8 × 34 on desktop; the counters roll one inner height per step), the
+    capacity words and **"Ordering paused"** — the same size at every width (Dominic).
+  - **Devices** pop in more slowly (0.6 s each, 0.5 s apart). **Social posts** 3.4 s; **No signal** 2.92 s (two pulses).
+  - **Icons** above the title at ≥ 760 px (No signal beside); beside the title in a 44 px tile below 760 px.
+  - **WhatsApp:** the paragraph first, then the bubbles. Card titles never hyphenate ("auto-replies" kept whole).
+  - **Share buttons stay text-only.** Official Facebook / Instagram logos need Meta's terms accepted at download, no word beside the
+    "f", a 16 px minimum and clear space — a Figma-stage decision (Dominic, 8 Dec).
+  - `CARD_MS = [2850, 2400, 2100, 3400, 1950, 2920]` (times, capacity, devices, social, WhatsApp, no signal).
+- **Phone testing (dev only):** `next.config.ts` `allowedDevOrigins: ['hatchgrab.192.168.50.104.nip.io', '*.nip.io']` so the iPhone
+  can run the dev pages; a bare IP address 404s (the app treats it as an operator's custom domain), so phones use
+  `http://hatchgrab.<mac-ip>.nip.io:3000/dev/landing-preview`.
+- **Checks (final runs):** polish-2 32 / 0, polish-1 46 / 0, sequence-1 18 / 0, design-2 104 / 0, timing-1 36 / 0, what-it-does-1
+  61 / 0, chalkboard-section-1 132 / 0, landing-sections-perf-1 100 / 0, landing-preview-1 44 / 0; CLS 0; Chromium + WebKit.
+- **Also discussed, not built:** the hero redesign (phone + tablet only) may get a one-time animation after load — the customer orders a
+  Margherita on the phone and the order appears on the tablet — decided when the Figma hero arrives.
+- **OBSERVED when applying (8 Dec, read-only, section E):** `section-motion.ts` exports `playInTurn` (line 172); `PLAY_STAGGER_MS` is gone and `whenInFullView` survives only in one history comment (line 121) — not code; `allowedDevOrigins` is present in `next.config.ts`; the landing-section code is untracked (`?? components/public/landing/`, `?? app/(app)/dev/chalkboard-section/`, `landing-preview/`, `what-it-does/`) and nothing under `app/(public)` or `components/landing` imports it. **Three differences from the delta, recorded as reality:** (1) `allowedDevOrigins` lists only `'hatchgrab.192.168.50.104.nip.io'`, not also `'*.nip.io'` (a phone on another address needs the entry updated); (2) `grep "Monster\|Crunchy\|ONLINE MENU"` matches two lines — a history comment in `chalkboard-copy.ts` (lines 47–48: "The Monster Burger" → "Classic Burger"…, was "YOUR ONLINE MENU") — no rendered text contains them; (3) the 16 px padding below 360 px is the **times card's** only (the other cards keep 24 px). `docs/dev-phone-origin-report.md` does not exist.
 
 ## V16.47 — 8 December 2026 — **THE ANIMATED "BUILT FOR FOOD TRUCKS" CARDS BUILT STANDALONE; BOTH NEW LANDING SECTIONS NOW LOAD THEIR ANIMATION AND HANDWRITING ONLY ON APPROACH, READY FOR EVERY LANGUAGE AND RTL; THE CHALKBOARD CAMERA MOVED BESIDE THE BOARD; A DEV-ONLY FULL LANDING PREVIEW (ALL BACKGROUND WORK, NOTHING ON THE LIVE LANDING)**
 
@@ -32262,53 +32309,82 @@ Recorded so they are not briefed again.
   the Admin Countries, Billing and Pricing check saves; the admin preview through draft mode (`/api/compare/preview`); 404 on hosts other
   than hatchgrab.com. A new Admin screen that changes comparison data must call the same refresh.
 
-### The chalkboard → online menu section (V16.45, standalone, not on the landing)
+### The chalkboard → online menu section (V16.45, standalone, not on the landing — current as of V16.48)
 
-- **Files:** ⛔ *server component and props amended V16.47 (end of this subsection).* `components/public/landing/ChalkboardToMenu.tsx` (`ChalkboardToMenu({ country = 'GB', money? })`),
-  `chalkboard-to-menu.module.css` (the codebase's first CSS module), `chalkboard-copy.ts` (`CHALKBOARD_COPY`, English, pure).
-  Preview: `/dev/chalkboard-section` (dev only; "Replay" remounts it; `?below=1` adds a 2400 px spacer for below-the-fold checks).
-  Script: `scripts/chalkboard-section-1-screens.cjs` (server mode by default, `--standalone` without a server).
+- **Files:** `components/public/landing/ChalkboardToMenu.tsx` — a **server component**
+  (`ChalkboardToMenu({ country = 'GB', money?, locale, dir, copy, id })`) with `ChalkboardIsland.tsx` (the only always-loaded script),
+  `chalkboard-animator.ts` (its own chunk), `ChalkboardDropZone.tsx`; `chalkboard-to-menu.module.css` (the codebase's first CSS module);
+  `chalkboard-copy.ts` (`CHALKBOARD_COPY`, English, pure). Preview `/dev/chalkboard-section` (dev only; "Replay" remounts it; `?below=1`
+  adds a 2400 px spacer). Scripts: `scripts/chalkboard-section-1-screens.cjs`, plus the landing-sections scripts (Open items 70).
 - **Background work:** built ahead of the redesign; the designer's Figma decides the final look, and this is fitted into it.
-- **Copy (approved 7 Dec):** INSTANT 60-SECOND CONVERSION · "See your menu live before signing up for anything." · "Don't type dishes
-  one by one. Drop a photo of your trailer chalkboard or printed board right here." · "Drag your chalkboard photo or click to browse"
-  (desktop only) · "Choose Photo" · board "MENU" · card "YOUR ONLINE MENU" · "Place order". No "READY" tag. Seven sample dishes; the
-  board shows whole prices (£12), the card two decimals (£12.00), both through `lib/money-format.ts` `formatMajor`.
+- **Copy:** INSTANT 60-SECOND CONVERSION · "See your menu live before signing up for anything." · "Don't type dishes one by one. Drop a
+  photo of your trailer chalkboard or printed board right here." · "Drag your chalkboard photo or click to browse" (desktop only) ·
+  "Choose Photo" · board "MENU" (Caveat 700) · card **"YOUR MENU"** (V16.48) · "Place order". No "READY" tag. **Six dishes** (V16.48),
+  the same on both faces: Classic Burger £12, Loaded Fries £8, Taco Trio £10, Corn Dog £6, Churro Bites £6, Onion Rings £5. The board
+  shows whole prices (£12), the card two decimals (£12.00), both through `lib/money-format.ts` `formatMajor`.
 - **Buttons:** "Choose Photo", a click or drop on the upload box, and "Place order" are each a `<DemoCta>` → the existing "Upload my
-  menu" pop-up (portaled to `body`). A dropped file is not passed on.
-- **Widths:** ≥ 1200 px the full row (board 400 × 460, arrow 120, card 460, gaps 56); 940–1199 px a compact row at real text sizes
-  (board 340 × 400, arrow 80, card 360, gaps 32, camera 104 × 80; card dishes ≥ 16 px); < 940 px **one card that flips** (front:
-  chalkboard, back: menu) — stacked, the menu would sit below the screen and visitors would miss it. **No CSS `zoom`** (it shrank the
-  button text below the contrast rule).
-- **Animation (plays once):** ⛔ *camera and timings amended V16.47 (end of this subsection).* The server HTML is the final state (no-JS safe). On mount the section is "armed"; at ≥ 35 % visible it
-  goes once, the observer disconnects, end states hold. Desktop: camera in (0–0.5 s), flash burst + white board flash (0.8–1.5 s),
-  arrow (1.4 s), card (1.7 s), rows 0.12 s apart from 1.95 s, button after. Phone: camera in, flash, camera out, flip from 1.5 s for
-  0.8 s, rows from 2.35 s. Reduced motion: never armed, final state only (phone: menu side). On phones the face not showing is `inert`
-  + `aria-hidden` + `visibility: hidden` from the flip's midpoint.
+  menu" pop-up (portaled to `body`). A dropped file is not passed on. Every orange button 19 px bold at every width.
+- **Sizes (V16.48 — the board and the menu card the same size):**
+  - **≥ 1200 px:** board = card **320 × 380**. Board frame 13 px, padding 20/22, MENU 38 px, underline 130 px, dishes Caveat 25 px on
+    30 px lines 4 px apart (the body-font fallback 20 px on the same lines). Card padding 22 px, radius 20 px, title 16 px + 4 px, six
+    36 px rows (16 px dishes) 7 px apart, Place order 46 px at the card's bottom. Arrow 90 × 44, gaps 48 px; the board at the end of a
+    360 px slot (a 866 px row). Camera **104 × 80 at −100 / 150 px** from the board. Shadows 0 18px 36px.
+  - **940–1199 px:** the same design × 0.9375 — 300 × 356, frame 12, MENU 36, dishes 23/28 (fallback 18), card padding 20, rows 34 px
+    6 px apart (dishes still 16 px), arrow 84 × 41, gaps 44, camera 97.5 × 75 at −94 / 141. The row shifts, then the camera overlaps the
+    frame, so the camera stays on screen at every width (at 940 px it fits as it is).
+  - **< 940 px:** **one flip card 280 × 370**, 40 px below Choose Photo (22 px below the subtitle): front the chalkboard, back the menu.
+    Frame 14, board 18/22, MENU 36, underline 120, dishes 24/29 3 px apart (fallback 19), card padding 18, rows 36 px 6 px apart,
+    Place order 46 px 4 px below the rows. Camera **72 × 55 at −10 / −36 px**. The whole card fits an iPhone 14's visible 390 × 664.
+  - **No CSS `zoom`** (it shrank the button text below the contrast rule). Caveat's arrival changes no size (fixed line heights).
+- **Animation (once per visit):** the server HTML is the final state (no-JS safe). Within 800 px the island switches Caveat on and loads
+  the animator, which arms the section ("armed"). It plays ("go") when the **stage** (`[data-stage]`: board + arrow + card on a
+  desktop, the flip card on phones) has its turn in the page's coordinator (`playInTurn`: properly in view, nothing else playing on
+  screen — §48 "The animated feature cards"). A **0.8 s pause**, then:
+  - desktop and compact: camera in 0.8–1.3 s · the board turns to it (rotateY −18°, 1.15 s for 1.6 s, held 25–70 %) · burst 2.0 s ·
+    flash 2.05 s · arrow 2.9 s · card 3.2 s · rows from 3.45 s 0.12 s apart · **Place order 4.27 s** (0.22 s after the last row) — ends
+    4.62 s;
+  - phone: camera in 0.8 s · the face turns (−14°, 1.15 s for 1.4 s) · burst 2.0 s · flash 2.05 s · camera out 2.55 s · the flip
+    2.9–3.7 s · rows from 3.75 s · **Place order 4.57 s** — ends 4.92 s. The face not showing is `inert` + `aria-hidden` + `visibility:
+    hidden`, swapped at the flip's midpoint (3.3 s).
+  - Reduced motion, Save-Data, 2G: never armed, the final state (phone: the menu side); Save-Data / 2G also keep the body font.
 - **CSS module rule:** scope every rule under the module's root with at least two classes, or `.hg-landing`'s element rules (`*`, `h2`,
   `section`) win inside the landing.
 - **Testing notes:** headless Playwright WebKit draws no 3D transforms (a flip can only be checked in a real Safari); an element
   screenshot taller than the viewport draws compositor animations at the wrong moment (use viewport screenshots for timed frames); in
   Next dev a stylesheet's `@font-face` `src` is relative to the stylesheet, not the page; Next's CSS-module class names contain the file
-  name, so `[class*="board"]` matches everything in `chalkboard-to-menu.module.css`.
-- **Amended V16.47 (landing-sections-perf-1, 8 Dec):**
-  - Now a **server component** (`ChalkboardToMenu.tsx`) with `ChalkboardIsland.tsx`, `chalkboard-animator.ts` and
-    `ChalkboardDropZone.tsx`; props `locale`, `dir`, `copy`, `id`.
-  - **Camera beside the board** (124 px out, 170 px down the 400 × 460 board, start side) sliding in; the board turns towards it
-    (rotateY −18° desktop / −14° phone face, from 0.35 s, held 25–70 %). Timings: burst 1.2 s, flash 1.25 s, arrow 2.1 s, card 2.4 s,
-    rows from 2.65 s, Place order 3.59 s (0.22 s after the last row — Dominic kept the mockup's timing). Phone: camera out 1.75 s, flip
-    2.1 s, rows from 2.95 s, Place order 3.89 s. At every desktop width the camera stays on screen (the row shifts first, then the camera
-    overlaps the frame). Long dish names wrap.
+  name, so `[class*="board"]` matches everything in `chalkboard-to-menu.module.css`; `landing.css` scrolls smoothly, so timing checks
+  force `scroll-behavior: auto`.
 
-### The animated feature cards — What it does (V16.47, standalone, not on the landing)
+### The animated feature cards — What it does (V16.47, standalone, not on the landing — current as of V16.48)
 
-- **Files:** `components/public/landing/WhatItDoes.tsx` (server), `WhatItDoesIsland.tsx`, `what-it-does-animator.ts` (the queue),
+- **Files:** `components/public/landing/WhatItDoes.tsx` (server), `WhatItDoesIsland.tsx`, `what-it-does-animator.ts` (arms the cards,
+  hands them to the coordinator), `section-motion.ts` (the play rule and the coordinator, shared with the chalkboard),
   `what-it-does.module.css` (look in `--wid-*` variables for the Figma restyle), `what-it-does-copy.ts` (`WHAT_IT_DOES_COPY`, typed).
-  Preview `/dev/what-it-does` (Replay, `?below=1`, `?lang=`, `?dir=rtl`, `?pseudo=1`). Scripts `scripts/what-it-does-1-screens.cjs`,
-  `scripts/landing-sections-perf-1.cjs`.
-- **Design and copy:** as the V16.47 changelog entry (2-3-1 desktop; 760–1199 px two columns with social spanning; < 760 px one column
-  in reading order; one WhatsApp exchange; "Ready", never "Posted"; plain Facebook / Instagram buttons).
-- **Animation:** each card once at ≥ 35 % visible; a queue plays one card at a time in reading order (`CARD_MS` kept in step with the
-  CSS); server HTML = final state; armed after the animator loads; reduced motion / Save-Data / 2G never armed.
+  Preview `/dev/what-it-does` (`?below=1`, `?lang=`, `?dir=rtl`, `?pseudo=1` — the pseudo-locale leaves numbers and times unchanged).
+- **Design and copy:** 2-3-1 desktop; 760–1199 px two columns with social spanning; < 760 px one column in reading order; one WhatsApp
+  exchange; "Ready", never "Posted". **Icons** above the title at ≥ 760 px (No signal beside); beside the title in a 44 px tile below
+  760 px. **WhatsApp:** the paragraph first, then the bubbles. **Card titles never hyphenate** (`hyphens: manual`; a word joiner keeps
+  "auto-replies" whole). **Share buttons text-only** ("Facebook", "Instagram") — official logos are a Figma-stage decision (Open items 72).
+- **The slot size** — one set of values for the time slots, the capacity boxes and words, and "Ordering paused": 34 px tall, 15 px /
+  500, 14 px side padding, 10 px radius, 8 px gaps, a 1.5 px #E5E7EB border. The four slots are always one row; where they don't fit,
+  they shrink in Dominic's order — gaps 8 → 6 px and padding 14 → 10 px, then height 34 → 32 px, then the text (never below 13 px); the
+  times card's side padding is 16 px below 360 px — and everything using the slot size shrinks with them. The cards' grid is the size
+  container (`wid`) that works the values out once from the times card's width. The capacity boxes are the 12:15 slot's width (64.8 × 34
+  on desktop, from a hidden copy of its text); the counters roll one inner height per step and nothing moves.
+- **Animation — one at a time on screen, once per visit:** each card is armed when the animator loads; a card is **ready** when
+  properly in view (≥ 90 % visible, or filling ≥ 85 % of a short viewport, held 150 ms, on the visual viewport). The page's coordinator
+  (`playInTurn`) starts a ready unit when nothing is playing or the unit playing is under 10 % visible; several ready go in reading
+  order (rows top to bottom, left to right), each when the one before ends or leaves the screen; a unit leaving mid-play finishes
+  silently; a waiting unit that leaves drops out until it is ready again. Units carry `data-seq` (waiting / playing / done). No replay
+  on re-entry. (It replaced the V16.47 queue and the 35 % rule, and the 0.6 s / 0.8 s staggers in between.)
+  - **Times (2.85 s):** the slots start hidden and pop in one by one (0.5 s each at 0 / 0.45 / 0.9 / 1.35 s): 12:15 already selected,
+    12:30 plain, **12:45 already full** (greyed, struck), 13:00 plain; at **2.4 s** the highlight moves (12:15 plain, 12:30 selected
+    with a small bounce). A state's start styles hold through "go" until the animation that changes them begins (a `forwards` fill does
+    not cover the time before its delay — the V16.48 flash fix).
+  - **Capacity 2.4 s** (the boxes roll to 4, then 10) · **devices 2.1 s** (0.6 s each, 0.5 s apart) · **social 3.4 s** · **WhatsApp
+    1.95 s** · **no signal 2.92 s** (the dot pulses twice).
+  - `CARD_MS = [2850, 2400, 2100, 3400, 1950, 2920]` — kept in step with the CSS; each card gets `data-done` at its end.
+  - Server HTML = final state; reduced motion / Save-Data / 2G never armed.
 - **Accessibility:** drawings aria-hidden except the devices (Laptop, Tablet, Phone, Card machine) and "Signal lost"; time pills
   are text with visually hidden "selected" / "full"; counter digits aria-hidden with the number in hidden text.
 - **Contrast below AA, kept for now (decide with the Figma):** orange "food trucks," 2.91:1 (large); greyed 12:45 2.43:1 (an
@@ -32327,6 +32403,10 @@ Recorded so they are not briefed again.
   are not identical to `/uk`; the page sets `lang` / `dir` after hydration. Countries via `resolveCountryAddress(segment, 'landing')`.
   Russian is `?country=kg`, RTL `?country=ae`. The live `/uk` page answers only on `hatchgrab.localhost:3000`.
 - Future Figma sections are added as a `new` variant in the list and reviewed here before anything goes live.
+- **Testing on a phone (V16.48):** `allowedDevOrigins` in `next.config.ts` (dev only) allows `hatchgrab.192.168.50.104.nip.io` — the
+  Mac's current Wi-Fi address (OBSERVED: the delta said `*.nip.io`; only this one name is listed). Open
+  `http://hatchgrab.<mac-ip>.nip.io:3000/dev/landing-preview` on the same Wi-Fi. A bare IP 404s (custom-domain routing). The Mac's IP
+  can change after a router restart; the entry then needs the new address (saving `next.config.ts` restarts the dev server).
 
 # 49. Deploy posture (current at V16.11; earlier postures below, each dated)
 
