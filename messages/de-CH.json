@@ -327,5 +327,8 @@
   },
   "demoFollowup": {
     "signoff": "Herzliche Grüsse"
+  },
+  "demoWalk": {
+    "boardGuide": "Ihre Bestellung ist da. Tippen Sie zum Abschliessen auf {button}."
   }
 }

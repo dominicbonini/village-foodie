@@ -345,7 +345,9 @@ const SUBMIT = (extra = {}) => ({ truckId: 'test-kitchen', ...CUSTOMER, slot: '1
     // ⚠️ RE-PINNED (demo-kitchen-2 and -3, 7 December 2026, docs/demo-kitchen-2-report.md, docs/demo-kitchen-3-report.md): their commits (subject "demo-kitchen-2…" / "demo-kitchen-3…": the demo
     // walkthrough's real kitchen screen, its gates, the demo email) are set aside the same way — git ORs the --grep patterns. So is
     // footer-mobile-1 (7 December 2026, another workstream: the phone footer, CSS only) — its subject does not start "footer-1".
-    const others = gitLines('log', '--format=', '--name-only', '--invert-grep', '--grep=^footer-1', '--grep=^footer-mobile-1', '--grep=^demo-kitchen-2', '--grep=^demo-kitchen-3', `${START}..HEAD`, '--', ...SCOPE)
+    // ⚠️ RE-PINNED (demo-kitchen-4, 7 December 2026, docs/demo-kitchen-4-report.md): its commits ("demo-kitchen-4…": the demo's scaled-back
+    // wording, "Questions?", Admin › Trucks' two columns) are set aside likewise.
+    const others = gitLines('log', '--format=', '--name-only', '--invert-grep', '--grep=^footer-1', '--grep=^footer-mobile-1', '--grep=^demo-kitchen-2', '--grep=^demo-kitchen-3', '--grep=^demo-kitchen-4', `${START}..HEAD`, '--', ...SCOPE)
     const uncommitted = gitLines('diff', '--name-only', 'HEAD', '--', ...SCOPE)
     const changed = [...new Set([...others, ...uncommitted])].sort().join('\n')
     t('no screen, email, ticket or CSV code changed since START (components/, every page, the email and ticket builders): only where the notes are stored', changed === '', changed)
