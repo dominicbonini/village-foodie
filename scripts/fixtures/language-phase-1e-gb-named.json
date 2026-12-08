@@ -239,5 +239,17 @@
     "after": "Start free, keep my menu →",
     "kind": "demo-kitchen-2: the demo order page's button for an uploaded menu now reads the walkthrough's own words (demoWalk.bandStart + →)",
     "why": "demo-kitchen-2 (7 December 2026): Dominic, 7 Dec — the button opens sign-up, so it says what the walkthrough says (docs/demo-kitchen-2-report.md §3)"
+  },
+  "order.closedDemo": {
+    "before": "This demo service has ended — that’s the event window running out, exactly as a real one would. Open your demo dashboard again and choose \"Start a new service\" to set up a fresh one. Your menu stays as it is.",
+    "after": null,
+    "kind": "eb7ed44 key deleted",
+    "why": "demo-kitchen-4 (7 December 2026): Dominic’s scaled-back demo wording — a demo whose service ended says only “This service has ended” (demoWalk.endedTitle) with “Start a new service”; the unused demo note (“nothing is sent”) removed (docs/demo-kitchen-4-report.md)"
+  },
+  "order.demoFormNote": {
+    "before": "This is a real form, so it needs an email to place the order — but nothing is sent. No confirmation, no messages, nothing leaves the system.",
+    "after": null,
+    "kind": "eb7ed44 key deleted",
+    "why": "demo-kitchen-4 (7 December 2026): Dominic’s scaled-back demo wording — a demo whose service ended says only “This service has ended” (demoWalk.endedTitle) with “Start a new service”; the unused demo note (“nothing is sent”) removed (docs/demo-kitchen-4-report.md)"
   }
 }
