@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V16.48
+HatchGrab Engineering Reference Manual · V16.49
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 16.48**
+**Version 16.49**
 
 December 2026
 
@@ -131,9 +131,9 @@ state** (every word, drawing and style in the HTML), plus **one tiny client isla
 on any extra font and `import()`s the section's animator. No animation code or decorative font may load with the first screen.
 Animations use transform / opacity / clip-path only, run once, and are skipped for reduced motion, Save-Data and 2G (Save-Data / 2G
 also skip the extra font). Sections take `locale`, `dir` and a typed `copy` object, use logical properties, mirror directional
-motion for RTL, and must wrap cleanly with +35 % text (`?pseudo=1`). Animated units play only when properly in view (≥ 90 % visible, or ≥ 85 % of a short viewport, held 150 ms) and **one at a time on screen** through the page's coordinator (`playInTurn`), in reading order; a unit that leaves the screen never blocks the next. Each plays **once per visit** (no replay on re-entry). A state's start styles must hold through the playing state until the animation that changes them begins — a `forwards`-fill animation does not cover the time before its delay. *(Appended V16.48.)*
+motion for RTL, and must wrap cleanly with +35 % text (`?pseudo=1`). Animated units play only when properly in view (≥ 90 % visible, or ≥ 85 % of a short viewport, held 150 ms) and **one at a time on screen** through the page's coordinator (`playInTurn`), in reading order; a unit that leaves the screen never blocks the next. Each plays **once per visit** (no replay on re-entry). A state's start styles must hold through the playing state until the animation that changes them begins — a `forwards`-fill animation does not cover the time before its delay. *(Appended V16.48.)* The hero is the exception to the in-view rule: it is ready only when its whole device drawing has been ≥ 99 % visible for 400 ms (the 85 % rule if the drawing is taller than the viewport), and it is the coordinator's first, priority unit. *(Appended V16.49.)*
 
-# Open items (V16.48, 8 December 2026) — THE ONLY CURRENT LIST
+# Open items (V16.49, 9 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -528,16 +528,21 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     - (V16.48) Add `scripts/landing-sections-timing-1.cjs`, `landing-sections-design-2.cjs`, `landing-sections-sequence-1.cjs`,
       `landing-sections-polish-1.cjs` and `landing-sections-polish-2.cjs` to the by-hand list; re-measure first-load JavaScript on a
       production build (the islands now carry the play rule and coordinator).
+    - (V16.49) Add `scripts/landing-hero-4-screens.cjs` to the by-hand list; `landing-hero-1-screens.cjs`, `landing-hero-2-screens.cjs`
+      and `landing-hero-3-screens.cjs` are **superseded** (kept as records of their rounds — they encode the v1 / v2 / v3 layouts and
+      fail on the current hero; not for the sweep).
 71. **The landing's font families:** the live landing already loads 3 (Archivo, Public Sans, Courier Prime) against §87.1's "≤ 2";
     Caveat (late-loaded) is the one agreed exception. Settle the rest when the redesign is built.
 72. **The animated feature cards ("What it does")** — design on the canvas; ~~build when the Figma arrives;~~ built standalone (V16.47,
     what-it-does-1); restyle to the Figma, move `WHAT_IT_DOES_COPY` (with its screen-reader words) into the message files, and decide
-    the three contrast pairs below AA (orange "food trucks," 2.91:1 large; greyed 12:45 2.43:1; the sketch's orange dates 3.05:1).
+    the three contrast pairs below AA (orange "food trucks," 2.91:1 large; greyed ~~12:45~~ 17:45 2.43:1; the sketch's orange dates 3.05:1).
     Dominic to approve the ~~two WhatsApp replies ("Market Square, 5pm to 9pm. See you there!", "Churros or brownies, from £4.")~~
     WhatsApp reply ("Market Square, 5pm to 9pm. See you there!"; the dessert exchange was removed) first. (V16.48: no sizes or timings in
     this item were superseded — the current ones are in §48.) Also: official Facebook / Instagram logos — a Figma-stage decision under
-    Meta's brand rules (terms accepted at download, no word beside the 'f', 16 px minimum, clear space); and 12-hour times ('12:15 PM')
-    would not fit the slot row at 320 px with the 13 px floor — decide at translation.
+    Meta's brand rules (terms accepted at download, no word beside the 'f', 16 px minimum, clear space); and 12-hour times (~~'12:15 PM'~~ '5:15 PM')
+    would not fit the slot row at 320 px with the 13 px floor — decide at translation. (V16.49: the sample data is now 17:15 / 17:30 /
+    17:45 (full) / 18:00 and the truck "Bella Pizza" — ~~12:15 / 12:30 / 12:45 / 13:00~~, ~~"Luca's Pizza"~~ — the page's shared Market
+    Square 5pm–9pm.)
 73. **The demo (demo-kitchen-2 / -3 / -4, all on `batch-2`, NOT deployed; §55 "The demo, rebuilt on the real dashboard"):**
     - 🔴 **Deploy `batch-2`** — demo-kitchen-2, -3 and -4 go out together. Migrations `20261153` and `20261154` are already run
       (additive). Nothing of the three is live until then: not the dashboard walkthrough, the follow-up email, "Questions?", or the
@@ -569,9 +574,15 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
       `http://hatchgrab.192.168.50.104.nip.io:3000/dev/landing-preview` (and `/uk`) answer 200, but the page never hydrates (nothing
       moves) because Next 16 refuses the HMR websocket from that origin. The fix is `allowedDevOrigins: ['hatchgrab.192.168.50.104.nip.io']`
       in `next.config.ts` plus a dev-server restart (Dominic's OK); adding the bare IP alone would not help.
-77. **The hero redesign** (phone + tablet only, from the Figma) — decide static vs a one-time animation after load (phone order → tablet),
-    built from real screen markup (translatable, no video), the first paint finished, reduced motion / Save-Data static, the real pizza
-    photo compressed (≈ 30–50 KB, modern format). (V16.48)
+77. **The new header + hero** (V16.49) — built standalone; when it goes on the landing: (a) move `hero-copy.ts` words into the message
+    files and add keys for 'Help' and the menu button 'Menu'; (b) carry over the live hero's JSON-LD (the new hero has none); (c) fit to
+    the designer's Figma (tokens `--hh-*`, `--hero-*`, `--hd-*`); (d) re-measure the island's JS on a production build (≈ 2 KB gz
+    estimated); (e) the shorter Figma wording 'Cancel anytime' vs the live key — raise with the designer.
+78. **Contrast pairs deferred to the Figma stage** (V16.49; with item 72's three) — the header's "Try free" (15 px bold) and the hero's
+    "Upload my menu →" (18 px bold), white on #F26B1D (3.05:1), below the 19 px-bold rule.
+79. **"See your menu live" → phone-camera version** (V16.49) — replace the board-turn / flip animation with a phone photographing the
+    chalkboard and showing the menu (canvas mockup, 9 Dec); approve the words "Reading your menu…" and the reworded paragraph; then
+    build (background only).
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -823,6 +834,59 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V16.49 — 9 December 2026 — **THE NEW LANDING HEADER AND THE ANIMATED HERO (A CUSTOMER ORDERS ON A PHONE, THE ORDER LANDS ON THE TRUCK'S TABLET) BUILT STANDALONE: REAL DASHBOARD WORDS, REAL FOOD PHOTOS, A SEPARATE PHONE-SIZE DRAWING, PLAYS ONCE WHEN THE DEVICES ARE FULLY IN VIEW; "BELLA PIZZA" AND THE 5PM–9PM MARKET USED ACROSS THE PAGE (ALL BACKGROUND WORK, NOTHING ON THE LIVE LANDING)**
+
+- **Why:** the designer's final hero shows only a tablet and a phone. Dominic chose a one-time animation that demonstrates the product
+  (customer orders → kitchen sees it), built from real screen markup, not a video. Figma files are still to come; every size is a token.
+- **Header (`LandingHeader`, server, no script):** the real wordmark (`public/logos/hatchgrab-wordmark.svg`, 168 px desktop / 128 px
+  phones); nav Features · Pricing · Help (no "How it works", no "Testimonials"); "Log in" (outlined) → `/login`; "Try free" (orange) →
+  the demo pop-up (`<DemoCta>`, key `pricing.card.tryFree`). Phones: wordmark, Try free and a no-JavaScript `<details>` menu (Features,
+  Pricing, Help, Log in). Sticky like the live header. "Help" → the country's FAQ (`faqHrefFor`) or `/contact`.
+- **Hero text (`HeroOrderDemo`, server):** three pills, the H1 (`landing.hero.title`, "food trucks." orange), subtitle, "Upload my menu →"
+  (demo pop-up), the 60-second note with a clock icon, the trust strip (desktop) / a white trust card (phones; "Cancel anytime, no
+  contract" — the live key, Dominic 9 Dec). New English words in `hero-copy.ts` (pills, subtitle, both device screens).
+- **The drawing (final, v4):**
+  - **Desktop** 952 × 480 design px scaled by `--u`. Tablet 810 × 407: the real dashboard top bar (logo; "Orders (5)" → "(6)", + Add
+    order, Menu & Stock, Settings — `dashboard.tabs.*`), the count boxes New 0 → 1 / Confirmed 5 / Done 8 (`dashboard.orders.stat*`),
+    one list sorted by time running the full screen width **behind the phone** (columns 16 / 120 / 290 / 470 / 620: time, name, dish,
+    price, status; real statuses `orderCard.status`): 17:15 Sarah Mullins Ready, 17:30 James Carter Cooking, 17:45 Emma Wilson,
+    18:00 Tom Davis, 18:15 Lisa Brown Confirmed.
+  - **Phone** 217 × 440: "Order from Bella Pizza" (`order.orderFrom`), "Today · 17:00 – 21:00 · ● Live · Market Square"; SIDES Garlic
+    bread; PIZZAS Pepperoni, Veggie, Special (Ham and mushroom), Four cheese, Margherita, with real photos (46 px); the dish screen:
+    photo, £8.50, "Collection time", single slots 17:15 / 17:30 / 17:45 (`formatSlot`, so "5:30 PM" in 12-hour countries), "Place
+    order · £8.50" → "Order placed ✓".
+  - **Below 760 px** a second drawing, 520 × 440: tablet 520 × 364 (realistic ratio) at y 38, the phone at x 245 so a strip of tablet
+    with both right-hand corners shows beyond it (on the left in RTL); all four tabs, the price column, rows 32 apart.
+  - One `role="img"` with a translated label; everything inside `aria-hidden`; RTL mirrors every horizontal move.
+- **Animation (7.6 s, transform / opacity / clip-path only):** menu scrolls 78 px (0.4–1.7 s) → tap Margherita, dish screen slides in
+  (2.15–2.6) → tap 17:30 (3.0) → tap Place order (3.85), "Order placed ✓" (4.05–6.15) → a ticket "17:30 · 1 × Margherita" flies to the
+  tablet (4.25–5.0) → rows below 17:30 slide down, "17:30 Ben Hughes 1 × Margherita £8.50 New" (white on #C2410C) lands third with an
+  orange tint fading 5.4–7.6, New 0 → 1, Orders (5) → (6). The card grows via clip-path; space is reserved (CLS 0).
+- **Loading and play:** server-rendered START frame (menu list); the H1 stays the LCP element; no new fonts. `HeroIsland` imports the
+  animator after load + idle; the hero is ready when the **whole device drawing has been ≥ 99 % visible for 400 ms** (taller than the
+  viewport: the coordinator's 85 % rule). It is the coordinator's **first, priority unit** (`playInTurn(…, { priority, ready, holdMs })`),
+  once per visit, never blocking when off screen. Reduced motion / Save-Data / 2G: the END frame, no animator fetched. Without
+  JavaScript: the start frame. At 390 × 900 the phone drawing ends just below the fold, so it starts after a small scroll.
+- **Photos:** six Unsplash-licence photos (margherita-1 Inna Gurina, pepperoni-2 and special-1 David Foodphototasty, four-cheese-1 Artem
+  Mihailov, veggie-2 Zayed Ahmed Zadu, garlic-bread-2 Rodrigo Rodrigues | WOLF Λ R T), cut out as circles on one dark background
+  (#2B211B) for consistency; `public/landing/hero/` (thumbs 160 px shown 46 px; dish photo 330 × 210 shown 165 × 105) via `next/image`;
+  credits in `hero-photo-credits.ts` (not shown on the page). Fetched by Cursor from `images.unsplash.com` (the download endpoint is
+  behind a bot check).
+- **Consistency across the page (Dominic, 8 Dec):** the market is **Market Square, 5pm–9pm** everywhere (the WhatsApp reply, the phone,
+  the slots, the tablet); the truck is **Bella Pizza** everywhere (the social-post card was "Luca's Pizza"). The feature cards' slots
+  are now 17:15 / 17:30 / 17:45 (full) / 18:00, animation unchanged.
+- **Accepted simplifications (Dominic, 9 Dec):** the dish screen combines photo, collection time and "Place order" (the product does
+  these at checkout); one time-sorted list instead of the real sections ("New — action needed" removed on purpose); a one-line event
+  line with "Today". Everything shown is something the product really does.
+- **Dev:** `/dev/hero-section` (header + hero alone, Replay, `?country=`, `?pseudo=1`); `/dev/landing-preview` defaults to "New header +
+  hero" (hides the live header while chosen); `landing-sections-timing-1.cjs` pins `?s=hero:current,…`.
+- **Checks:** `scripts/landing-hero-4-screens.cjs` 63 / 0 (current); hero-3's script 72 / 14 (its 14 encode the v3 layout — superseded,
+  kept as a record; hero-1/2 scripts likewise superseded); timing-1 36 / 36; the other landing scripts pass; the live landing unchanged
+  pixel for pixel; `tsc` 0.
+- **Also designed, not built:** the "See your menu live" section redrawn as a phone photographing the chalkboard (camera view, flash,
+  "Reading your menu…" scan, the eight-dish menu slides up) beside the real board — mockup approved in principle, build prompt to follow.
+ - **OBSERVED when applying (9 Dec, read-only, section E):** matches — `components/public/landing/` holds `HeroIsland.tsx`, `HeroOrderDemo.tsx`, `LandingHeader.tsx` (+ `landing-header.module.css`, `landing-header-copy.ts`), `hero-animator.ts`, `hero-copy.ts`, `hero-photo-credits.ts`, `hero.module.css`; `public/landing/hero/` has 7 images (six thumbs + `detail-margherita.jpg`; their dark background samples #2A211A, i.e. #2B211B after JPEG); no "Luca" under `components/public/landing`, "Bella Pizza" in `hero-copy.ts`, `what-it-does-copy.ts`, `HeroOrderDemo.tsx` and a `hero.module.css` comment; `section-motion.ts` has `priority` and `holdMs` (`PlayInTurnOptions`, line 127); nothing under `app/(public)` or `components/landing` imports `HeroOrderDemo` or `LandingHeader`; `git status` shows `?? components/public/landing/`, `?? public/landing/` and ` M next.config.ts` (all left uncommitted). **Differs from the entry, as found:** (1) the photos were fetched from `images.unsplash.com` by a web-fetch agent in a Claude Code session (`docs/hero-photos-2-report.md`), not by Cursor; (2) the drawing's `role="img"` label is not yet translated — it is `devicesLabel`, an English string in `hero-copy.ts` like the hero's other new words; (3) the clock icon is the phone layout's only — on desktop the 60-second note is two plain lines beside the button; (4) Open items had no separate "contrast pairs deferred to the Figma stage" list — the two new pairs went in as a new item 78 (pointing to item 72's three), and the phone-camera item is 79.
 
 ## V16.48 — 8 December 2026 — **THE LANDING ANIMATIONS PLAY ONE AT A TIME, EACH WHEN PROPERLY IN VIEW AND ONCE PER VISIT; A SMALLER CHALKBOARD (BOARD = MENU CARD, SIX DISHES, "YOUR MENU", A PAUSE BEFORE THE CAMERA); THE FEATURE CARDS REFINED (SMALLER SLOTS THAT POP IN, MATCHING BOXES, ICONS PER BREAKPOINT, WHATSAPP TEXT FIRST); PHONE TESTING OVER THE LOCAL NETWORK (ALL BACKGROUND WORK, NOTHING ON THE LIVE LANDING)**
 
@@ -32355,21 +32419,66 @@ Recorded so they are not briefed again.
   name, so `[class*="board"]` matches everything in `chalkboard-to-menu.module.css`; `landing.css` scrolls smoothly, so timing checks
   force `scroll-behavior: auto`.
 
-### The animated feature cards — What it does (V16.47, standalone, not on the landing — current as of V16.48)
+### The new header and the animated hero (V16.49, standalone, not on the landing)
+
+- **Files:** `components/public/landing/LandingHeader.tsx` (+ `landing-header.module.css`, `landing-header-copy.ts`), `HeroOrderDemo.tsx`
+  (server), `HeroIsland.tsx`, `hero-animator.ts`, `hero.module.css`, `hero-copy.ts`, `hero-photo-credits.ts`; images in
+  `public/landing/hero/`; dev page `/dev/hero-section` (header + hero alone, Replay, `?country=`, `?pseudo=1`).
+- **Header (server, no script):** the real wordmark (`public/logos/hatchgrab-wordmark.svg`, 168 px desktop / 128 px phones); nav
+  Features · Pricing · Help (Help → the country's FAQ via `faqHrefFor`, else `/contact`); "Log in" (outlined) → `/login`; "Try free"
+  (orange, `pricing.card.tryFree`) → the demo pop-up (`<DemoCta>`). Phones: wordmark, Try free and a no-JavaScript `<details>` menu
+  (Features, Pricing, Help, Log in). Sticky like the live header.
+- **Hero text:** three pills, the H1 (`landing.hero.title`, "food trucks." orange — the LCP element), subtitle, "Upload my menu →" (demo
+  pop-up), the 60-second note (beside the button on desktop; under it with a clock icon on phones), the trust strip (desktop) / a white
+  trust card on phones ("Cancel anytime, no contract" — the live key, Dominic 9 Dec). New English words in `hero-copy.ts`.
+- **The two drawings** (one DOM; every coordinate a `--hd-*` token, design px × `--u`):
+  - **Desktop, 952 × 480.** Tablet 810 × 407: the real dashboard top bar (logo; "Orders (5)" → "(6)", + Add order, Menu & Stock,
+    Settings — `dashboard.tabs.*`, the count split out of the key's own brackets); count boxes New 0 → 1 / Confirmed 5 / Done 8
+    (`dashboard.orders.stat*`); one list sorted by time running the screen's full width **behind the phone**, columns 16 / 120 / 290 /
+    470 / 620 (time, name, dish, price, status; `orderCard.status`): 17:15 Sarah Mullins Ready, 17:30 James Carter Cooking, 17:45 Emma
+    Wilson, 18:00 Tom Davis, 18:15 Lisa Brown Confirmed. Phone 217 × 440 at x 735.
+  - **Below 760 px, 520 × 440.** Tablet 520 × 364 at y 38; the phone at x 245, so a 58 px strip of tablet with both right-hand corners
+    shows beyond it (on the left in RTL); all four tabs, the price column, rows 32 apart.
+  - **The phone:** "Order from Bella Pizza" (`order.orderFrom`), "Today · 17:00 – 21:00 · ● Live · Market Square"; SIDES Garlic bread;
+    PIZZAS Pepperoni, Veggie, Special (Ham and mushroom), Four cheese, Margherita, with real photos (46 px). The dish screen: photo,
+    £8.50, "Collection time", single slots 17:15 / 17:30 / 17:45, "Place order · £8.50" → "Order placed ✓". Every time goes through
+    `formatSlot` with the country's settings (`heroTimeOf`), so "5:30 PM" in 12-hour countries.
+  - One `role="img"` (its label `devicesLabel` in `hero-copy.ts`, English until the words move to the message files); everything inside
+    `aria-hidden`; RTL mirrors every horizontal move.
+- **Timeline (7.6 s, transform / opacity / clip-path only):** menu scrolls 78 px (0.4–1.7 s) → tap Margherita, the dish screen slides in
+  (2.15–2.6) → tap 17:30 (3.0) → tap Place order (3.85), "Order placed ✓" (4.05–6.15) → the ticket "17:30 · 1 × Margherita" flies to the
+  tablet (4.25–5.0) and lands on its row → the rows below slide down one row; "17:30 Ben Hughes 1 × Margherita £8.50 New" (white on
+  #C2410C) lands third, its orange tint fading 5.4–7.6; New 0 → 1, Orders (5) → (6). The card grows via clip-path; space reserved (CLS 0).
+- **Play rule:** server-rendered START frame (the menu list); `HeroIsland` imports the animator after load + idle; ready when the whole
+  device drawing has been ≥ 99 % visible for 400 ms (taller than the viewport: the coordinator's 85 % rule); the coordinator's first,
+  priority unit (`playInTurn(…, { priority, ready, holdMs })`); once per visit; never blocks when off screen. At 390 × 900 the phone
+  drawing ends just below the fold, so it starts after a small scroll. **Reduced motion / Save-Data / 2G:** the END frame (dish screen,
+  17:30, Ben Hughes's New row, New 1, Orders (6)); no animator fetched. Without JavaScript: the start frame.
+- **Photos:** six Unsplash-licence photos (margherita-1 Inna Gurina, pepperoni-2 and special-1 David Foodphototasty, four-cheese-1 Artem
+  Mihailov, veggie-2 Zayed Ahmed Zadu, garlic-bread-2 Rodrigo Rodrigues | WOLF Λ R T), cut out as circles on one dark background
+  (#2B211B); thumbs 160 px shown 46 px, the dish photo 330 × 210 shown 165 × 105, via `next/image`; credits in `hero-photo-credits.ts`
+  (not shown on the page).
+- **Accepted simplifications (Dominic, 9 Dec):** the dish screen combines photo, collection time and "Place order" (the product does
+  these at checkout); one time-sorted list instead of the real sections; a one-line event line with "Today".
+- **Shared sample data across the page (Dominic, 8 Dec):** the truck is **Bella Pizza** and the market **Market Square, 5pm–9pm**
+  everywhere (the WhatsApp reply, the phone, the slots, the tablet).
+- **Checks:** `scripts/landing-hero-4-screens.cjs` (current; the hero-1/2/3 scripts are superseded records).
+
+### The animated feature cards — What it does (V16.47, standalone, not on the landing — current as of V16.48; sample data V16.49)
 
 - **Files:** `components/public/landing/WhatItDoes.tsx` (server), `WhatItDoesIsland.tsx`, `what-it-does-animator.ts` (arms the cards,
   hands them to the coordinator), `section-motion.ts` (the play rule and the coordinator, shared with the chalkboard),
   `what-it-does.module.css` (look in `--wid-*` variables for the Figma restyle), `what-it-does-copy.ts` (`WHAT_IT_DOES_COPY`, typed).
   Preview `/dev/what-it-does` (`?below=1`, `?lang=`, `?dir=rtl`, `?pseudo=1` — the pseudo-locale leaves numbers and times unchanged).
 - **Design and copy:** 2-3-1 desktop; 760–1199 px two columns with social spanning; < 760 px one column in reading order; one WhatsApp
-  exchange; "Ready", never "Posted". **Icons** above the title at ≥ 760 px (No signal beside); beside the title in a 44 px tile below
+  exchange; "Ready", never "Posted". The social-post card's truck is **"Bella Pizza"** (V16.49; was "Luca's Pizza"). **Icons** above the title at ≥ 760 px (No signal beside); beside the title in a 44 px tile below
   760 px. **WhatsApp:** the paragraph first, then the bubbles. **Card titles never hyphenate** (`hyphens: manual`; a word joiner keeps
   "auto-replies" whole). **Share buttons text-only** ("Facebook", "Instagram") — official logos are a Figma-stage decision (Open items 72).
 - **The slot size** — one set of values for the time slots, the capacity boxes and words, and "Ordering paused": 34 px tall, 15 px /
   500, 14 px side padding, 10 px radius, 8 px gaps, a 1.5 px #E5E7EB border. The four slots are always one row; where they don't fit,
   they shrink in Dominic's order — gaps 8 → 6 px and padding 14 → 10 px, then height 34 → 32 px, then the text (never below 13 px); the
   times card's side padding is 16 px below 360 px — and everything using the slot size shrinks with them. The cards' grid is the size
-  container (`wid`) that works the values out once from the times card's width. The capacity boxes are the 12:15 slot's width (64.8 × 34
+  container (`wid`) that works the values out once from the times card's width. The capacity boxes are the 17:15 slot's width (64.8 × 34
   on desktop, from a hidden copy of its text); the counters roll one inner height per step and nothing moves.
 - **Animation — one at a time on screen, once per visit:** each card is armed when the animator loads; a card is **ready** when
   properly in view (≥ 90 % visible, or filling ≥ 85 % of a short viewport, held 150 ms, on the visual viewport). The page's coordinator
@@ -32377,8 +32486,8 @@ Recorded so they are not briefed again.
   order (rows top to bottom, left to right), each when the one before ends or leaves the screen; a unit leaving mid-play finishes
   silently; a waiting unit that leaves drops out until it is ready again. Units carry `data-seq` (waiting / playing / done). No replay
   on re-entry. (It replaced the V16.47 queue and the 35 % rule, and the 0.6 s / 0.8 s staggers in between.)
-  - **Times (2.85 s):** the slots start hidden and pop in one by one (0.5 s each at 0 / 0.45 / 0.9 / 1.35 s): 12:15 already selected,
-    12:30 plain, **12:45 already full** (greyed, struck), 13:00 plain; at **2.4 s** the highlight moves (12:15 plain, 12:30 selected
+  - **Times (2.85 s):** the slots start hidden and pop in one by one (0.5 s each at 0 / 0.45 / 0.9 / 1.35 s): 17:15 already selected,
+    17:30 plain, **17:45 already full** (greyed, struck), 18:00 plain; at **2.4 s** the highlight moves (17:15 plain, 17:30 selected
     with a small bounce). A state's start styles hold through "go" until the animation that changes them begins (a `forwards` fill does
     not cover the time before its delay — the V16.48 flash fix).
   - **Capacity 2.4 s** (the boxes roll to 4, then 10) · **devices 2.1 s** (0.6 s each, 0.5 s apart) · **social 3.4 s** · **WhatsApp
@@ -32387,7 +32496,7 @@ Recorded so they are not briefed again.
   - Server HTML = final state; reduced motion / Save-Data / 2G never armed.
 - **Accessibility:** drawings aria-hidden except the devices (Laptop, Tablet, Phone, Card machine) and "Signal lost"; time pills
   are text with visually hidden "selected" / "full"; counter digits aria-hidden with the number in hidden text.
-- **Contrast below AA, kept for now (decide with the Figma):** orange "food trucks," 2.91:1 (large); greyed 12:45 2.43:1 (an
+- **Contrast below AA, kept for now (decide with the Figma):** orange "food trucks," 2.91:1 (large); greyed 17:45 2.43:1 (an
   "unavailable" depiction); the sketch's orange dates 3.05:1 (decorative).
 
 ### The landing preview (dev only, V16.47)
@@ -32403,6 +32512,9 @@ Recorded so they are not briefed again.
   are not identical to `/uk`; the page sets `lang` / `dir` after hydration. Countries via `resolveCountryAddress(segment, 'landing')`.
   Russian is `?country=kg`, RTL `?country=ae`. The live `/uk` page answers only on `hatchgrab.localhost:3000`.
 - Future Figma sections are added as a `new` variant in the list and reviewed here before anything goes live.
+- **The hero row (V16.49)** offers current / **New header + hero** (default) / hidden; the new choice hides the live header
+  (MarketingFrame's nav) and shows `LandingHeader` in its place. Scripts that need the live hero pin `?s=hero:current,…`
+  (`landing-sections-timing-1.cjs` does).
 - **Testing on a phone (V16.48):** `allowedDevOrigins` in `next.config.ts` (dev only) allows `hatchgrab.192.168.50.104.nip.io` — the
   Mac's current Wi-Fi address (OBSERVED: the delta said `*.nip.io`; only this one name is listed). Open
   `http://hatchgrab.<mac-ip>.nip.io:3000/dev/landing-preview` on the same Wi-Fi. A bare IP 404s (custom-domain routing). The Mac's IP
