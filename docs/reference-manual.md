@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V16.49
+HatchGrab Engineering Reference Manual · V16.50
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 16.49**
+**Version 16.50**
 
 December 2026
 
@@ -131,9 +131,9 @@ state** (every word, drawing and style in the HTML), plus **one tiny client isla
 on any extra font and `import()`s the section's animator. No animation code or decorative font may load with the first screen.
 Animations use transform / opacity / clip-path only, run once, and are skipped for reduced motion, Save-Data and 2G (Save-Data / 2G
 also skip the extra font). Sections take `locale`, `dir` and a typed `copy` object, use logical properties, mirror directional
-motion for RTL, and must wrap cleanly with +35 % text (`?pseudo=1`). Animated units play only when properly in view (≥ 90 % visible, or ≥ 85 % of a short viewport, held 150 ms) and **one at a time on screen** through the page's coordinator (`playInTurn`), in reading order; a unit that leaves the screen never blocks the next. Each plays **once per visit** (no replay on re-entry). A state's start styles must hold through the playing state until the animation that changes them begins — a `forwards`-fill animation does not cover the time before its delay. *(Appended V16.48.)* The hero is the exception to the in-view rule: it is ready only when its whole device drawing has been ≥ 99 % visible for 400 ms (the 85 % rule if the drawing is taller than the viewport), and it is the coordinator's first, priority unit. *(Appended V16.49.)*
+motion for RTL, and must wrap cleanly with +35 % text (`?pseudo=1`). Animated units play only when properly in view (≥ 90 % visible, or ≥ 85 % of a short viewport, held 150 ms) and **one at a time on screen** through the page's coordinator (`playInTurn`), in reading order; a unit that leaves the screen never blocks the next. Each plays **once per visit** (no replay on re-entry). A state's start styles must hold through the playing state until the animation that changes them begins — a `forwards`-fill animation does not cover the time before its delay. *(Appended V16.48.)* The hero is the exception to the in-view rule: it is ready only when its whole device drawing has been ≥ 99 % visible for 400 ms (the 85 % rule if the drawing is taller than the viewport), and it is the coordinator's first, priority unit. *(Appended V16.49.)* New-landing text never hyphenates (hyphens: none); every "→" in new-landing links mirrors in RTL; live message keys are never changed for the new landing — new keys are added instead; new marketing-page looks go behind the dev-only new-look switch, never onto live pages directly. *(Appended V16.50.)*
 
-# Open items (V16.49, 9 December 2026) — THE ONLY CURRENT LIST
+# Open items (V16.50, 10 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -515,12 +515,17 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
 69. **Harness notes:** `till-pack-2` fails one check against `origin/main` (pre-existing); `event-types-render` flips on two font
     measurements between sweeps (try a fresh `next build` before the next sweep).
 70. **The chalkboard section onto the landing** (when the designer's Figma arrives; Dominic, 7 Dec):
-    - 🔴 **Check the phone flip on a real iPhone** (headless WebKit draws no 3D).
-    - Move `CHALKBOARD_COPY` into the message files (a landing namespace), translated only for locales used by enabled countries.
+    - ~~🔴 **Check the phone flip on a real iPhone** (headless WebKit draws no 3D).~~ ⛔ V16.50: obsolete — the flip and every 3D
+      transform are gone (landing-capture-1, the phone-camera version); the general phone check is item 76.
+    - ~~Move `CHALKBOARD_COPY` into the message files (a landing namespace), translated only for locales used by enabled countries.~~
+      ⛔ V16.50: done — `landingNew.chalkboard.*`, translated into all 114 locales (landing-i18n-1).
     - Pass `money` from the country's settings (`moneyFormatOf`); today only GB is known client-side.
     - Load it with `next/dynamic` below the hero, inside `MarketingFrame`'s `DemoModalProvider` / `DemoModal`.
-    - Add `scripts/chalkboard-section-1-screens.cjs` to the sweep's by-hand list in `scripts/harnesses.json`.
-    - Optional: hand a photo dropped on the upload box into the pop-up (needs a demo-file edit; today the visitor picks it again).
+    - ~~Add `scripts/chalkboard-section-1-screens.cjs` to the sweep's by-hand list in `scripts/harnesses.json`.~~ ⛔ V16.50:
+      superseded (see the V16.50 bullet below).
+    - ~~Optional: hand a photo dropped on the upload box into the pop-up (needs a demo-file edit; today the visitor picks it again).~~
+      ⛔ V16.50: done for the new landing — a photo or PDF dropped on the drop bar opens the new pop-up with that file chosen
+      (landing-page-5).
     - Commit the chalkboard files (left uncommitted by both workstreams).
     - Both landing sections are now server components with lazy animators (V16.47); when they go on the landing: pass `locale`, `dir`
       and translated `copy`; decide the chalkboard's position (first-screen cost, V16.47); add `scripts/landing-sections-perf-1.cjs` and
@@ -531,18 +536,40 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     - (V16.49) Add `scripts/landing-hero-4-screens.cjs` to the by-hand list; `landing-hero-1-screens.cjs`, `landing-hero-2-screens.cjs`
       and `landing-hero-3-screens.cjs` are **superseded** (kept as records of their rounds — they encode the v1 / v2 / v3 layouts and
       fail on the current hero; not for the sweep).
+    - **(V16.50) The by-hand list for the new landing and the new look, as of 10 Dec** — **current:** `landing-page-10-screens.cjs`
+      (233 / 0; needs `I18N1_BASELINE=<landing-i18n-1 baseline folder>`), `landing-i18n-2-check.cjs` (223 / 0 when run; its static part
+      now has 2 intended failures after landing-page-10 — the English "More" copy it pinned and the quote key equal to English in
+      “ ” languages), `site-look-2-screens.cjs` (266 / 0), `landing-page-9-screens.cjs` (138 / 0), `landing-page-6-screens.cjs`
+      (67 / 0), `landing-page-5-screens.cjs` (114 / 0), `landing-page-4-screens.cjs` (42 / 0), `landing-page-3-screens.cjs` (33 / 0),
+      `landing-page-2-screens.cjs` (77 / 0), `landing-capture-1-screens.cjs` (52 / 0, expectations updated by landing-page-6 / -8),
+      `landing-preview-1-screens.cjs` (44 / 0), `landing-hero-4-screens.cjs` (63 / 0), `what-it-does-1-screens.cjs` (61 / 0),
+      `landing-sections-polish-1.cjs` (46 / 0), `landing-sections-polish-2.cjs` (32 / 0). Figures are each script's last recorded run
+      in its own round; none was re-run for this manual. **Superseded (records of their rounds, not for the sweep):**
+      `landing-hero-1/2/3-screens.cjs`; `chalkboard-section-1-screens.cjs`, `landing-sections-design-2.cjs` (the turn / flip / card
+      chalkboard), and the chalkboard parts of `landing-sections-perf-1.cjs`, `landing-sections-timing-1.cjs` and
+      `landing-sections-sequence-1.cjs` (they stop on the old chalkboard; their What-it-does checks live on in what-it-does-1 and
+      polish-1/2); `landing-ordering-1-screens.cjs` (expects the removed ordering eyebrow and "Explore how online ordering works →");
+      the heading checks of `landing-page-7-screens.cjs` and `landing-page-8-screens.cjs` (they expect "And there's more"); the
+      switch-ON Features checks of `site-look-1-screens.cjs` (the 🎁 note, navy #16314F, two-line names); `landing-i18n-1-check.cjs`
+      (216 / 228 at its round; landing-i18n-2's check replaces it).
 71. **The landing's font families:** the live landing already loads 3 (Archivo, Public Sans, Courier Prime) against §87.1's "≤ 2";
     Caveat (late-loaded) is the one agreed exception. Settle the rest when the redesign is built.
 72. **The animated feature cards ("What it does")** — design on the canvas; ~~build when the Figma arrives;~~ built standalone (V16.47,
-    what-it-does-1); restyle to the Figma, move `WHAT_IT_DOES_COPY` (with its screen-reader words) into the message files, and decide
-    the three contrast pairs below AA (orange "food trucks," 2.91:1 large; greyed ~~12:45~~ 17:45 2.43:1; the sketch's orange dates 3.05:1).
+    what-it-does-1); restyle to the Figma, ~~move `WHAT_IT_DOES_COPY` (with its screen-reader words) into the message files,~~ (⛔ V16.50:
+    done — `landingNew.does.*` plus the live tile keys, landing-i18n-1) and decide
+    the three contrast pairs below AA (~~orange "food trucks," 2.91:1 large;~~ orange "ordering" / "customers." 2.91:1 large — since
+    landing-ordering-1's swap the section's heading is "Make ordering simple for your customers." and "food trucks," moved to the white
+    ordering section, where it passes at 3.05:1; greyed ~~12:45~~ 17:45 2.43:1; the sketch's orange dates 3.05:1).
     Dominic to approve the ~~two WhatsApp replies ("Market Square, 5pm to 9pm. See you there!", "Churros or brownies, from £4.")~~
     WhatsApp reply ("Market Square, 5pm to 9pm. See you there!"; the dessert exchange was removed) first. (V16.48: no sizes or timings in
     this item were superseded — the current ones are in §48.) Also: official Facebook / Instagram logos — a Figma-stage decision under
     Meta's brand rules (terms accepted at download, no word beside the 'f', 16 px minimum, clear space); and 12-hour times (~~'12:15 PM'~~ '5:15 PM')
     would not fit the slot row at 320 px with the 13 px floor — decide at translation. (V16.49: the sample data is now 17:15 / 17:30 /
     17:45 (full) / 18:00 and the truck "Bella Pizza" — ~~12:15 / 12:30 / 12:45 / 13:00~~, ~~"Luca's Pizza"~~ — the page's shared Market
-    Square 5pm–9pm.)
+    Square 5pm–9pm.) (V16.50: the card order is now **Set your kitchen capacity** first — with the soft tint — then **Customers choose
+    collection times** (landing-page-10; each card keeps its `data-card` number and timing); the cards are compact (landing-page-2);
+    ~~"Explore how online ordering works →"~~ removed (landing-page-8); the translation round kept the cards' 24-hour 17:15 sample
+    times, so the 12-hour question is still open.)
 73. **The demo (demo-kitchen-2 / -3 / -4, all on `batch-2`, NOT deployed; §55 "The demo, rebuilt on the real dashboard"):**
     - 🔴 **Deploy `batch-2`** — demo-kitchen-2, -3 and -4 go out together. Migrations `20261153` and `20261154` are already run
       (additive). Nothing of the three is live until then: not the dashboard walkthrough, the follow-up email, "Questions?", or the
@@ -563,26 +590,78 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
 75. **Build the live landing from `components/public/landing/landing-sections.ts`** and delete the dev-only copies in
     `landing-current-sections.tsx` (ends the drift risk; until then any edit to the live landing's sections must be mirrored there, and
     `scripts/landing-preview-1-screens.cjs` fails when they drift).
-76. **Test the landing preview on a real iPhone** over the local network (the board's turn and the flip are 3D; headless WebKit can't
-    draw them). ~~If the phone loads the page but nothing moves, Next dev is blocking the phone's origin — add the Mac's address to
+    **GO-LIVE CHECKLIST for the new landing and the new look (V16.50):**
+    - (a) **Turning the new look on needs a code change** — the switch is stripped from production builds (`NODE_ENV !== 'production'`
+      dynamic imports in `MarketingFrame.tsx` and the Features page). Decide whether the new look becomes the default or a production
+      flag.
+    - (b) **Delete the OLD pricing section in the same step,** so only one copy of the pricing rules exists. `LandingPricing.tsx` copies
+      `components/pricing/PricingSection.tsx`'s rules — keep the two in step until then.
+    - (c) **Section backgrounds are fixed per section, not auto-alternating** (pricing has one cream switch, fixed `cream: true` since the
+      testimonial shows everywhere on the new landing). Check neighbours by eye whenever a section is added or removed.
+    - (d) **Carry over the live hero's JSON-LD** (the new hero has none; item 77).
+    - (e) **Retire the pricing heading's "Start free. Upgrade when you need to." fallback** (shown only if a catalogue has no trial).
+    - (f) **Remove the now-unread keys:** `landingNew.ordering.photoAlt` and `landingNew.features.trialNote` (landing-i18n-2). The
+      reports list no other unread key; landing-page-10 leaves one unused CSS token, `--tm-grey` in `testimonial.module.css`.
+    - (g) **Nadia & Bogdan's OK** for their names, logo and quote, shown translated in every country on the new landing, and for the
+      award wording ("Mobile Pizzeria of the Year", "Regional winner").
+    - (h) **Confirm a readable third-party business name in a photo is not a problem:** "Sammich" on the ordering photo's truck (also its
+      handwritten menus and a New Balance logo on a trainer; landing-page-9 §2).
+    - (i) **Brand decision:** move the logo and the whole brand to #F26B1D (apps, other pages), or keep the amber #EF8B2C only inside the
+      logo.
+    - (j) **OBSERVED V16.50 — the upload pop-up's privacy line is still the short one.** The V16.50 delta records Dominic's answer **1B**
+      (keep "…and may contact you about setting up HatchGrab"), but the code shows "We'll email you your demo link." + "Privacy policy"
+      (`landingNew.upload.emailNote`, landing-page-5's 1A as built). To apply 1B: a new key (the live `demoUpload.emailNote` has the full
+      sentence with its own link markup), translated in every locale.
+76. **Test the landing preview on a real iPhone** over the local network ~~(the board's turn and the flip are 3D; headless WebKit can't
+    draw them)~~. **V16.50: re-scoped** — the 3D board turn and flip are gone (landing-capture-1); this is now a general phone check of
+    the whole new landing at `http://hatchgrab.192.168.50.104.nip.io:3000/dev/landing-preview`: the hero and "See your menu live"
+    playing when fully in view, the More row's swipe and dots, the upload pop-up, the footer; and the Features page with the switch ON
+    (`/uk/features?look=new` on the same host). ~~If the phone loads the page but nothing moves, Next dev is blocking the phone's origin — add the Mac's address to
     `allowedDevOrigins` (a dev-only config change; needs Dominic's OK).~~ The dev-origin setting is in place (V16.48:
-    `allowedDevOrigins: ['hatchgrab.192.168.50.104.nip.io']`, Dominic's OK, 8 Dec); the 3D board turn and flip still need Dominic's
-    real-iPhone check.
+    `allowedDevOrigins: ['hatchgrab.192.168.50.104.nip.io']`, Dominic's OK, 8 Dec); ~~the 3D board turn and flip still need Dominic's
+    real-iPhone check.~~
     - **OBSERVED 8 Dec (manual-v16-47):** the Mac's bare address (`http://192.168.50.104:3000/dev/landing-preview`) answers **404**
       before Next's origin check matters: `proxy.ts` treats any host that `lib/custom-host.ts` `isOwnHost` does not know (an IP
       included) as an operator's custom domain. A name that is an own HatchGrab host and resolves to the Mac works:
       `http://hatchgrab.192.168.50.104.nip.io:3000/dev/landing-preview` (and `/uk`) answer 200, but the page never hydrates (nothing
       moves) because Next 16 refuses the HMR websocket from that origin. The fix is `allowedDevOrigins: ['hatchgrab.192.168.50.104.nip.io']`
       in `next.config.ts` plus a dev-server restart (Dominic's OK); adding the bare IP alone would not help.
-77. **The new header + hero** (V16.49) — built standalone; when it goes on the landing: (a) move `hero-copy.ts` words into the message
-    files and add keys for 'Help' and the menu button 'Menu'; (b) carry over the live hero's JSON-LD (the new hero has none); (c) fit to
+77. **The new header + hero** (V16.49) — built standalone; when it goes on the landing: (a) ~~move `hero-copy.ts` words into the message
+    files and add keys for 'Help' and the menu button 'Menu';~~ ⛔ V16.50: done (`landingNew.hero.*`, `header.help`, `header.menu`;
+    landing-i18n-1); (b) carry over the live hero's JSON-LD (the new hero has none); (c) fit to
     the designer's Figma (tokens `--hh-*`, `--hero-*`, `--hd-*`); (d) re-measure the island's JS on a production build (≈ 2 KB gz
     estimated); (e) the shorter Figma wording 'Cancel anytime' vs the live key — raise with the designer.
 78. **Contrast pairs deferred to the Figma stage** (V16.49; with item 72's three) — the header's "Try free" (15 px bold) and the hero's
     "Upload my menu →" (18 px bold), white on #F26B1D (3.05:1), below the 19 px-bold rule.
-79. **"See your menu live" → phone-camera version** (V16.49) — replace the board-turn / flip animation with a phone photographing the
+    **V16.50 — every pair the new-landing reports measured** (#F26B1D is 2.91:1 on the cream #FFF9F3, 3.05:1 on white; normal text needs
+    4.5:1, large text — 24 px, or 19 px bold — 3:1):
+    - **Eyebrows (13 px bold):** "INSTANT 60-SECOND CONVERSION", "WHAT IT DOES" and pricing's eyebrow on cream, 2.91:1; "EVERYTHING ELSE
+      YOU NEED" on the white More band, 3.05:1 (not measured in landing-page-10; the white-band figure). ~~"ORDER AHEAD, COLLECT WITH
+      EASE"~~ removed (landing-page-8).
+    - **Orange heading words (46 / 32 px) on cream:** What it does' "ordering" / "customers." 2.91:1 (large, needs 3) — item 72.
+    - **Links:** "See every feature →" 2.91:1 (19 px bold, needs 3); "Send us a message" 3.05:1 (15 px bold); More's "Explore all
+      features →" 3.05:1 on white (passes at 19 px bold; fails at 16 px bold on phones). ~~"Explore how online ordering works →"~~ and
+      ~~"click to browse"~~ removed.
+    - **Pricing:** the bands' "→ Pay as you go / Pro / Unlimited" 3.05:1 (17 px bold); the fee lines in orange on the white cards
+      3.05:1 (16 px; on the navy Pro card 5.12:1, passes).
+    - **Testimonial:** the award pill, white on #F26B1D, 3.05:1 — passes at 19 px bold (desktop), fails at 16 px bold (phones).
+    - **Hero:** the pills 2.75:1 (14 px); the "New" box's 0 → 1 3.05:1 (15 px); the tablet's "Cooking" pill 2.67:1 (10 px, in the
+      drawing); "Try free" / "Upload my menu →" as above.
+    - **Drawings:** "Add" 3.05:1 (the phone's menu); What it does' selected slot 3.05:1 (15 px); the sketch's dates 3.05:1 (14 px).
+    - **Pass, for the record:** the hero's "FOOD TRUCKS." / "food trucks." 3.05:1 (large); "own menu" and the ordering heading's "food
+      trucks," 3.05:1 (large, white bands); "Getting going" on the navy 5.12:1.
+    - **The agreed approach:** one slightly darker orange for **small orange text only**; large text, buttons and fills keep #F26B1D.
+79. ~~**"See your menu live" → phone-camera version** (V16.49) — replace the board-turn / flip animation with a phone photographing the
     chalkboard and showing the menu (canvas mockup, 9 Dec); approve the words "Reading your menu…" and the reworded paragraph; then
-    build (background only).
+    build (background only).~~ ⛔ **V16.50: closed — built** (landing-capture-1, landing-page-6 at 85 %, landing-page-8's pill drop bar;
+    the paragraph is now "Don't type dishes one by one. Drop a photo of your menu right here."; §48).
+80. **Font-load layout shift on the new landing** (V16.50) — a small CLS while web fonts swap in, mostly Arabic (0.09 at 1440 / 0.07 at
+    390 in landing-page-10; 0.08 / 0.12 in landing-i18n-1, from the hero H1 when Noto Sans Arabic arrives); under 0.01 in he, pl, th,
+    tr, zh. CLS is 0 once fonts have loaded. The live `/ae` landing already has a bigger one (0.205 at 390). The fix (font `size-adjust`
+    / metric overrides or preloading the script font) changes live font loading too, so it needs Dominic's OK as its own change.
+81. **Fit every new section to the designer's Figma when it arrives** (V16.50) — header, hero, feature strip, ordering, See your menu
+    live, What it does, More, Getting going, testimonial, pricing, closing panel, footer, the upload pop-up and the Features phone rows.
+    All sizes are tokens (`--hh-*`, `--hero-*`, `--hd-*`, `--cap-*`, `--wid-*`, `--fs-*`, `--ord-*`, `--hg-orange` / `--hg-navy`, …).
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -834,6 +913,137 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V16.50 — 10 December 2026 — **THE NEW LANDING COMPLETED STANDALONE: PHONE-CAMERA "SEE YOUR MENU LIVE", FEATURE STRIP, ORDERING SECTION, GETTING GOING, PRICING, TESTIMONIAL (EVERY COUNTRY), "MORE THAN JUST ONLINE ORDERING", A SIMPLER UPLOAD POP-UP, THE CLOSING PANEL, A NEW FOOTER AND THE LOGO IN THE LANDING'S ORANGE; A DEV-ONLY "NEW LOOK" SWITCH FOR THE PUBLIC PAGES' HEADER, FOOTER AND COLOURS; THE FEATURES PAGE TIDIED FOR PHONES; EVERYTHING TRANSLATED INTO ALL LOCALES (ALL BACKGROUND WORK, NOTHING LIVE CHANGES)**
+
+- **Why:** Dominic built out the rest of the redesign on 9–10 Dec, section by section in `/dev/landing-preview`, ahead of the
+  designer's Figma (every size is a token). Sources: landing-capture-1, landing-ordering-1, landing-page-2 … -10, site-look-1, -2,
+  landing-i18n-1, -2. Only the final state is recorded; many rounds were superseded the same day. Nothing is committed or live: the
+  landing code, `public/landing/`, `public/logos/hatchgrab-wordmark-landing*.svg`, `next.config.ts`, the message files and the two
+  edited live files (`MarketingFrame.tsx`, the Features page, both dev-gated) stay uncommitted.
+- **Page order (the code, `landing-sections.ts`; `/dev/landing-preview` default):** new header · hero · feature strip · ordering
+  ("Built for food trucks, not restaurants." + photo) · What it does · More than just online ordering · Getting going (navy) ·
+  **See your menu live** (phone camera) · testimonial · pricing · closing panel · new footer. **No FAQ section** — the live landing has
+  none to place (landing-page-2). Bands from the ordering section on (fixed per section, not automatic): ordering white, What it does
+  cream, More white, Getting going navy, See your menu live cream, testimonial white, pricing cream, closing white.
+- **"See your menu live" (landing-capture-1, -6, -8; ordering-1):** the real chalkboard (brown frame, "MENU" in Caveat; eight dishes —
+  Classic Burger £12, Loaded Fries £8, Taco Trio £10, Corn Dog £6, Halloumi Wrap £9, Onion Rings £5, Churro Bites £6, Milkshake £5, via
+  `formatMajor`) with a phone tilted −3° over its frame that photographs it: camera view ("PHOTO", shutter), focus corners (1.6 s),
+  tap 2.15 s, flash on the phone **and** the board 2.3 s, "Reading your menu…" + orange scan 2.65–3.8 s, then "Your menu" slides up
+  (eight rows, £12.00 …, "Add", then "Place order" 5.2 s); ends 5.55 s. 2D only — no 3D transform remains. Plays once per visit when
+  the whole visual has been ≥ 99 % in view for 400 ms; reduced motion / Save-Data / 2G show the END state. Desktop: the visual on the
+  text's **left** (start side), at **85 %** of its first size (510 × 476 at 1440); phones: text (centred), "Choose Photo", then the
+  visual (297.5 × 310.25 at 390). Paragraph "Don't type dishes one by one. Drop a photo of your menu right here." Laptop drop bar
+  (≥ 940 px): a **pill** (76 px, radius 38, ≤ 560 px wide) with the camera, "Drag your menu photo here" and an orange "Choose Photo" —
+  the pill or a click opens the new pop-up, a dropped photo / PDF opens it with that file chosen. **Superseded:** the board turn, the
+  separate camera and star flash, the arrow, the side card, the phone flip, and their scripts `chalkboard-section-1-screens.cjs`,
+  `landing-sections-design-2.cjs` and the chalkboard parts of `landing-sections-perf-1` / `-timing-1` / `-sequence-1.cjs`.
+- **Feature strip (landing-ordering-1, landing-page-2, -3, -4, -9, -10):** Works on any device · Paid straight to you · Set up in
+  minutes · No signal? Keep serving (the last without its full stop; two headings are live keys). Orange circles 64 / 54 px; headings
+  **Public Sans 600, 22 / 18 px**; short lines 17 px (desktop only). Phones: 2 × 2, headings only, on the hero's cream. From 1024 px
+  the row is 1320 px wide with a `clamp(40px, 4.6vw, 72px)` gap (circle centres ≈ 335 px apart at 1440).
+- **Ordering section:** "Built for **food trucks,** not restaurants." + "Most ordering systems assume a fixed address, reliable wifi and
+  the same hours every week." (no eyebrow since landing-page-8); the photo is Kyle Nieber's "Sammich" queue (Unsplash Licence, not
+  Unsplash+; credits in `ordering-photo.ts`, not shown), cropped 1600 × 1320, `public/landing/ordering/ordering-sammich-queue.jpg`,
+  lazy, 4 : 3.3, 16 px radius. The old yellow "Sambal" truck photo (Ari Gardinier) is deleted. Alt "Customers queuing at a food truck's
+  serving window" — new key `landingNew.ordering.queuePhotoAlt` (landing-i18n-2). Georgian heading 29 px below 360 px.
+- **What it does:** heading "Make **ordering** simple for your **customers.**" + subtitle (the words swapped with the ordering section
+  in landing-ordering-1; the "Explore…" link removed in landing-page-8); cards compact (padding 28 / 20 px, landing-page-2); order now
+  **Set your kitchen capacity** first (with the soft tint), then **Customers choose collection times** (landing-page-10; each card
+  keeps its `data-card` number, animation and timing; the coordinator plays them in screen order); sample data Bella Pizza, Market
+  Square 5pm–9pm, slots 17:15 / 17:30 / 17:45 (full) / 18:00.
+- **More than just online ordering (landing-page-7, -8, site-look-1, landing-page-10):** eyebrow "EVERYTHING ELSE YOU NEED"; heading
+  "**More than** just online ordering." ("More than" orange); line "Stock, events, staff and paperwork, all in one place."; eight cards
+  — Stock control · Meal deals & add-ons · Festival prices & private events · Ticket printing · Staff logins · Profit & reports ·
+  Schedule imported for you · Certificates & reminders (final wording, landing-page-10); "Explore all features →" → the country's
+  `/features`. White band, cream cards (#FFF9F3), lucide icons on a soft orange tile. Desktop 4 × 2, 760–1023 px two columns, phones
+  one compact sideways row (cards 250 px, ≈ 118 px tall, snap, trailing fade) with eight dots (`MoreBuiltInDots.tsx`). No "Coming soon"
+  line. **No hyphenation anywhere on the new landing** (`landing-brand.css`); every "→" mirrors in RTL.
+- **Getting going (landing-page-2):** a full-width navy band; every string is the live How-it-works key (`landing.steps.*`); three
+  steps with large outlined orange numbers, columns on desktop, stacked on phones.
+- **Pricing (landing-page-2, -3, -8, -10):** cards from the live plan data per country (currency, names, prices, fee sentences in
+  orange, bullets, coming-soon chips, single-plan layout); Pro navy and raised with "Most trucks"; every "Try free" opens the new
+  pop-up; "See every feature →" under the cards; the "Which plan is cheapest for me?" and "Switching from another platform?" boxes
+  (words centred). Heading **"Try everything free for 3 months. Then pick the plan that fits."** — new key `landingNew.pricing.title`
+  (plural on `{months}` from `offerTrialMonths(catalog)`, the same setting as the Features trial note); it falls back to the live
+  "Start free. Upgrade when you need to." only if a catalogue has no trial. Line under it "No card needed to start." (new key
+  `landingNew.pricing.noCard`). `LandingPricing.tsx` **copies** the live `PricingSection.tsx` rules — Open items 75 (b).
+- **Testimonial (landing-page-3, -4, landing-i18n-1, landing-page-10):** a white band, centred: the Pizzeria Gusto logo (88 × 64, the
+  live 76.8 × 56 + 14.6 %, lazy), the orange award pill "MOBILE PIZZERIA OF THE YEAR" with "Regional winner" below, the quote (24 /
+  19 px, regular, upright) in the language's own quotation marks (new key `landingNew.testimonial.quoted`, CLDR primary marks; French
+  « » with no-break spaces), the byline **"Nadia & Bogdan — owners"** (the live key's dash kept) and "Pizzeria Gusto" under it in navy,
+  regular weight. Shown in **every** country on the new landing; the live landing stays GB-only (its gate untouched).
+- **Closing panel (landing-page-2, -3, -5):** white; "Try it with your **own menu**", "See your menu working in under 60 seconds. No
+  signup. No card.", "Upload my menu →" (new pop-up), the three live trust items, "Got a question? **Send us a message**" →
+  `/contact?topic=General%20Enquiry` (the footer's Contact; one form, in the page's language). On plain `localhost:3000` `/contact`
+  shows Village Foodie's page — the brand follows the host; expected.
+- **Upload pop-up (landing-page-5; new landing only, `UploadPopup.tsx`, opened by `<LandingCta>`, mounted by `UploadPopupHost` inside
+  the frame's language boundary):** "Upload your menu", one line, the **Photo or PDF | Paste text** switch, "Choose Photo" (photo
+  mode) or a paste box, "Your email", the sample-menu line kept ("Haven't got a menu photo to hand? See sample menu"), "Build my
+  demo →", the privacy line; no marketing tick box (`marketing=false` still sent); the request is the live pop-up's, field for field.
+  **The privacy line as built is the short "We'll email you your demo link." + "Privacy policy"** — the delta records Dominic's 1B
+  (keep "…and may contact you about setting up HatchGrab"), not yet applied (Open items 75 (j)). The live landing keeps the live pop-up.
+- **Hero tweaks (landing-capture-1, -5):** the 17:45 slot full in both drawings; the trust card one white row on laptops (as phones;
+  free line over the ticks on tablets); the 60-second note centred on phones.
+- **Header / footer / logo (landing-page-4):** `public/logos/hatchgrab-wordmark-landing.svg` and `-landing-white.svg` (the original
+  artwork with #EF8B2C → #F26B1D), used only in the new header, the hero's tablet and the new footer; the six original logo files'
+  SHA-256 unchanged. The header's links sit at the page's centre (three columns, equal outer columns). New `LandingFooter`
+  (`components/public/landing/`, a copy of the live one, which is not edited): desktop identical but the logo; phones (< 760 px) the
+  wordmark centred (32 px), the store badges side by side in the centre 12 px apart, Product / Company / Legal at the start / centre /
+  end (a wrapping row since landing-i18n-2, so long words never scroll the page), the base and the country pill centred.
+- **Colours (landing-page-2, site-look-2; Dominic 1A):** one orange `--hg-orange` **#F26B1D** and one navy `--hg-navy` **#0F2440** on
+  the new landing (`landing-brand.css`, class `hg-brand`); body greys #4B5563 / #6B7280 / #9CA3AF. The project's brand amber #EF8B2C
+  (the logo's "GRAB", the live site, the apps) is unchanged — Open items 75 (i).
+- **New-look switch (site-look-1, -2, landing-page-10):** dev-only cookie `hg-look=new` — the "Dev · new look" pill, `?look=new|old`,
+  and auto-on from `/dev/landing-preview` (`SiteLookAutoOn`). A cookie belongs to one host: on a non-HatchGrab host (`localhost:3000`,
+  a bare IP) the preview's own page links now go to the same page on `hatchgrab.localhost:3000` / `hatchgrab.<IP>.nip.io` with
+  `?look=new`, which sets the cookie there (landing-page-10). With it ON, the public marketing pages — /features, /faq, /compare, the
+  comparison pages, /about, /contact, /terms, /privacy, /country-terms and the countries' legal pages — get the new header, footer
+  and logo, the landing's orange / navy and the neutral greys in their bodies; OFF = pixel-identical. Stripped from production builds
+  (dynamic import under `NODE_ENV !== 'production'`). Never applies to the landing itself, the kitchen screen, dashboard, Manage,
+  admin, customer ordering / truck / schedule pages, the demo, the apps, emails, `LegalChrome` pages or Village Foodie.
+- **Features page (switch ON; `FeaturesPlanTable.tsx` + `FeaturesCompactRows.tsx`):** no Free trial column at any width; the note
+  "Your {months}-month free trial includes everything." above the table (no 🎁; `landingNew.features.trialLine`). Phones (< 760 px):
+  the sticky plan header (per month · Pay as you go · Pro · Unlimited; **58 px** columns, 50 px at 320); one compact row per feature
+  with a + / − (a real `<button>`, `aria-expanded`), descriptions on tap; "Coming soon" pills (the outline dropped for long words
+  below 360 px); the hint "Tap a feature to see what it does."; the phone-only name "Messenger & Instagram replies" in every language
+  (Spanish "Messenger e Instagram"). The shared `PlanTable` (also Manage › Billing) is not edited. Desktop: the live table without the
+  trial column, checked at 1440 / 1280 (landing-page-10).
+- **Translations (landing-i18n-1, -2, landing-page-10):** every new-landing / new-look string is a key in the new namespace
+  **`landingNew` — 109 keys** (102 + 3 + 4), resolved in **114 / 114** locales (59 full language bases + sparse regional overrides;
+  back-translations in `docs/i18n/back/`; `split-messages.cjs`; `translation-check.cjs`). **Live keys changed: 0** (fingerprints).
+  Keys added rather than changing an existing value: 12 groups beside close live keys (landing-i18n-1); `queuePhotoAlt`,
+  `trialLine` (beside landingNew keys now unread) and `phoneRow.messenger_instagram_replies` (beside the live long name) in
+  landing-i18n-2; `more.eyebrow`, `pricing.title`, `pricing.noCard`, `testimonial.quoted` in landing-page-10 (six `landingNew.more.*`
+  values were reworded in place — new-landing keys, not live ones). 320 px fixes: the
+  footer (Russian, French, Georgian, Armenian), the pricing band (Russian), the plan line (Japanese), the Georgian ordering heading
+  (29 px below 360 px). Sample data stays sample: English post dates, Bella Pizza, the customers' names, 24-hour times.
+- **Checks (final run of each round):** landing-page-10 **233 / 0** · landing-i18n-2 **223 / 0** · site-look-2 **266 / 0** · site-look-1
+  210 / 0 · landing-page-9 138 / 0 · landing-page-8 74 / 0 · landing-page-7 69 / 0 · landing-page-6 67 / 0 · landing-page-5 114 / 0 ·
+  landing-page-4 42 / 0 · landing-page-3 33 / 0 · landing-page-2 77 / 0 · landing-ordering-1 49 / 0 · landing-capture-1 52 / 0 ·
+  landing-preview-1 44 / 0 · hero-4 63 / 0; every round: the live landing 0 differing pixels, live pages pixel-identical with the
+  switch OFF, CLS 0 once fonts have loaded (Arabic's font-swap shift, Open items 80), `tsc` 0 wherever a round ran it. **Superseded on purpose:**
+  hero-1/2/3; chalkboard-section-1, landing-sections-design-2 and the chalkboard parts of perf-1 / timing-1 / sequence-1;
+  landing-ordering-1 (the removed eyebrow and link); the landing-page-7/8 heading checks; site-look-1's switch-ON Features checks;
+  landing-i18n-1's check (216 / 228; replaced by landing-i18n-2's) — Open items 70.
+ - **OBSERVED when applying (10 Dec, read-only, section E):** matches — `hg-look` is in `site-look.ts`, `site-look-chrome.tsx` (`hg-look-new`),
+  `site-look.css` and a `MarketingFrame.tsx` comment; the production guard is `MarketingFrame.tsx:70` (`const dev = process.env.NODE_ENV
+  !== 'production'`) and `app/(public)/(site)/features/page.tsx:167` (the `features-look` dynamic import under the same test);
+  `public/logos/` holds `hatchgrab-wordmark-landing.svg` and `-landing-white.svg` (untracked), and the six original logo files' SHA-256
+  equal the six in `docs/landing-page-4/checks.json` (no diff against HEAD); "Luca", "built in." and "Start free. Upgrade" appear under
+  `components/public/landing` only once, a `LandingPricing.tsx:100` comment naming the fallback (which reads the live
+  `landing.pricing.title`); the landing code is uncommitted (`?? components/public/landing/`, `?? public/landing/`, ` M next.config.ts`,
+  ` M components/landing/MarketingFrame.tsx`, ` M app/(public)/(site)/features/page.tsx`) and nothing under `app/(public)` imports
+  `landing-sections`, `HeroOrderDemo`, `LandingPricing` or `MoreBuiltIn`; `messages/en-GB.json` has 109 `landingNew` leaf keys.
+  **Differs from the delta (reality recorded):** (1) the page order — "See your menu live" sits after Getting going (`landing-sections.ts`,
+  landing-page-7 / landing-i18n-1), not after the ordering section, and there is no FAQ section; (2) the byline is the live "Nadia &
+  Bogdan — owners", not ", owners" (landing-page-3 kept the live key); (3) the pop-up's privacy line is the short one — Dominic's 1B is
+  not applied in the code (Open items 75 (j)); (4) the cookie itself does not reach both hosts — the preview's links on a non-HatchGrab
+  host go to the HatchGrab dev host with `?look=new`, which sets it there; (5) "Send us a message" opens one contact form (in the page's
+  language), not one per country; (6) the Features phone columns are 58 px (50 px at 320) in the code, as the delta says, though
+  site-look-1's report recorded 62 / 52 and no report records the change; (7) "See your menu live" text centred on phones is in the
+  code (below 940 px) but in no report; (8) the delta has no section D. The hero's "food trucks." passes contrast (3.05:1, large), so it
+  is recorded under item 78 as a pass.
 
 ## V16.49 — 9 December 2026 — **THE NEW LANDING HEADER AND THE ANIMATED HERO (A CUSTOMER ORDERS ON A PHONE, THE ORDER LANDS ON THE TRUCK'S TABLET) BUILT STANDALONE: REAL DASHBOARD WORDS, REAL FOOD PHOTOS, A SEPARATE PHONE-SIZE DRAWING, PLAYS ONCE WHEN THE DEVICES ARE FULLY IN VIEW; "BELLA PIZZA" AND THE 5PM–9PM MARKET USED ACROSS THE PAGE (ALL BACKGROUND WORK, NOTHING ON THE LIVE LANDING)**
 
@@ -32373,64 +32583,68 @@ Recorded so they are not briefed again.
   the Admin Countries, Billing and Pricing check saves; the admin preview through draft mode (`/api/compare/preview`); 404 on hosts other
   than hatchgrab.com. A new Admin screen that changes comparison data must call the same refresh.
 
-### The chalkboard → online menu section (V16.45, standalone, not on the landing — current as of V16.48)
+### "See your menu live" — the phone camera over the chalkboard (V16.45 section; phone-camera version V16.50, standalone, not on the landing)
+
+*(V16.50 replaces this subsection's V16.45–V16.48 figures: the board turn, the separate camera, the arrow, the side menu card and the
+phone flip are gone, with every 3D transform.)*
 
 - **Files:** `components/public/landing/ChalkboardToMenu.tsx` — a **server component**
   (`ChalkboardToMenu({ country = 'GB', money?, locale, dir, copy, id })`) with `ChalkboardIsland.tsx` (the only always-loaded script),
-  `chalkboard-animator.ts` (its own chunk), `ChalkboardDropZone.tsx`; `chalkboard-to-menu.module.css` (the codebase's first CSS module);
-  `chalkboard-copy.ts` (`CHALKBOARD_COPY`, English, pure). Preview `/dev/chalkboard-section` (dev only; "Replay" remounts it; `?below=1`
-  adds a 2400 px spacer). Scripts: `scripts/chalkboard-section-1-screens.cjs`, plus the landing-sections scripts (Open items 70).
-- **Background work:** built ahead of the redesign; the designer's Figma decides the final look, and this is fitted into it.
-- **Copy:** INSTANT 60-SECOND CONVERSION · "See your menu live before signing up for anything." · "Don't type dishes one by one. Drop a
-  photo of your trailer chalkboard or printed board right here." · "Drag your chalkboard photo or click to browse" (desktop only) ·
-  "Choose Photo" · board "MENU" (Caveat 700) · card **"YOUR MENU"** (V16.48) · "Place order". No "READY" tag. **Six dishes** (V16.48),
-  the same on both faces: Classic Burger £12, Loaded Fries £8, Taco Trio £10, Corn Dog £6, Churro Bites £6, Onion Rings £5. The board
-  shows whole prices (£12), the card two decimals (£12.00), both through `lib/money-format.ts` `formatMajor`.
-- **Buttons:** "Choose Photo", a click or drop on the upload box, and "Place order" are each a `<DemoCta>` → the existing "Upload my
-  menu" pop-up (portaled to `body`). A dropped file is not passed on. Every orange button 19 px bold at every width.
-- **Sizes (V16.48 — the board and the menu card the same size):**
-  - **≥ 1200 px:** board = card **320 × 380**. Board frame 13 px, padding 20/22, MENU 38 px, underline 130 px, dishes Caveat 25 px on
-    30 px lines 4 px apart (the body-font fallback 20 px on the same lines). Card padding 22 px, radius 20 px, title 16 px + 4 px, six
-    36 px rows (16 px dishes) 7 px apart, Place order 46 px at the card's bottom. Arrow 90 × 44, gaps 48 px; the board at the end of a
-    360 px slot (a 866 px row). Camera **104 × 80 at −100 / 150 px** from the board. Shadows 0 18px 36px.
-  - **940–1199 px:** the same design × 0.9375 — 300 × 356, frame 12, MENU 36, dishes 23/28 (fallback 18), card padding 20, rows 34 px
-    6 px apart (dishes still 16 px), arrow 84 × 41, gaps 44, camera 97.5 × 75 at −94 / 141. The row shifts, then the camera overlaps the
-    frame, so the camera stays on screen at every width (at 940 px it fits as it is).
-  - **< 940 px:** **one flip card 280 × 370**, 40 px below Choose Photo (22 px below the subtitle): front the chalkboard, back the menu.
-    Frame 14, board 18/22, MENU 36, underline 120, dishes 24/29 3 px apart (fallback 19), card padding 18, rows 36 px 6 px apart,
-    Place order 46 px 4 px below the rows. Camera **72 × 55 at −10 / −36 px**. The whole card fits an iPhone 14's visible 390 × 664.
-  - **No CSS `zoom`** (it shrank the button text below the contrast rule). Caveat's arrival changes no size (fixed line heights).
-- **Animation (once per visit):** the server HTML is the final state (no-JS safe). Within 800 px the island switches Caveat on and loads
-  the animator, which arms the section ("armed"). It plays ("go") when the **stage** (`[data-stage]`: board + arrow + card on a
-  desktop, the flip card on phones) has its turn in the page's coordinator (`playInTurn`: properly in view, nothing else playing on
-  screen — §48 "The animated feature cards"). A **0.8 s pause**, then:
-  - desktop and compact: camera in 0.8–1.3 s · the board turns to it (rotateY −18°, 1.15 s for 1.6 s, held 25–70 %) · burst 2.0 s ·
-    flash 2.05 s · arrow 2.9 s · card 3.2 s · rows from 3.45 s 0.12 s apart · **Place order 4.27 s** (0.22 s after the last row) — ends
-    4.62 s;
-  - phone: camera in 0.8 s · the face turns (−14°, 1.15 s for 1.4 s) · burst 2.0 s · flash 2.05 s · camera out 2.55 s · the flip
-    2.9–3.7 s · rows from 3.75 s · **Place order 4.57 s** — ends 4.92 s. The face not showing is `inert` + `aria-hidden` + `visibility:
-    hidden`, swapped at the flip's midpoint (3.3 s).
-  - Reduced motion, Save-Data, 2G: never armed, the final state (phone: the menu side); Save-Data / 2G also keep the body font.
+  `chalkboard-animator.ts` (its own chunk), `ChalkboardDropZone.tsx` (the laptop drop bar); `chalkboard-to-menu.module.css` (tokens
+  `--cap-*`, incl. `--cap-visual-scale: 0.85`); `chalkboard-copy.ts` (`chalkboardCopyFor(locale)`, words from `landingNew.chalkboard.*`
+  and `landingNew.choosePhoto`). Preview `/dev/chalkboard-section` (`?dir=rtl`, `?pseudo=1`, `?below=1`) and the landing preview.
+  Check: `scripts/landing-capture-1-screens.cjs` (with landing-page-6 / -8's expectation updates); landing-page-6's script for the 85 %.
+- **Copy:** INSTANT 60-SECOND CONVERSION (orange eyebrow) · "See your menu live before signing up for anything." · "Don't type dishes
+  one by one. Drop a photo of your menu right here." · desktop drop bar "Drag your menu photo here" + "Choose Photo" · phones "Choose
+  Photo" (19 px bold, full width up to 480 px). The board "MENU" (Caveat 700); the phone "PHOTO", "Reading your menu…", "Your menu",
+  "Add", "Place order"; the visual's `role="img"` label `chalkboard.cameraLabel`. **Eight dishes:** Classic Burger £12, Loaded Fries £8,
+  Taco Trio £10, Corn Dog £6, Halloumi Wrap £9, Onion Rings £5, Churro Bites £6, Milkshake £5 — the board shows whole prices, the
+  phone two decimals, both via `lib/money-format.ts` `formatMajor`.
+- **Layout:**
+  - **≥ 940 px:** the visual on the text's **left** (the start side; right in RTL), the text column 520 px. The visual is one drawing
+    600 × 560 design px (board at 0, 70 × 1.95; the phone at x 322 × 1.05, tilted −3°, over the board's end-side frame, every price
+    clear of it) shown at **85 %**: 510 × 476 at 1440, centred in its column.
+  - **< 940 px:** text (centred), "Choose Photo", then the visual — 350 × 365 design px (board × 1.1, phone × 0.7 at x 176) at 85 %:
+    297.5 × 310.25 at 390, 374 × 390 at 768.
+  - `contain-intrinsic-size` 684 px desktop / 730 px phones (CLS 0).
+- **The drop bar (≥ 940 px):** a white **pill** — 76 px tall, radius 38 px, up to 560 px (520 in its column at 1440), a solid 1.5 px
+  border, 28 px start padding — with the camera, "Drag your menu photo here" (bold navy) and the orange "Choose Photo" pill at the
+  end. The pill or a click anywhere opens the new upload pop-up; a dropped photo / PDF opens it with that file chosen, any other file
+  opens it empty. No "or click to browse".
+- **The phone's timeline (5.55 s; transform / opacity / filter only):** 0.1–0.9 the phone rises 70 px from 4°, already on the camera
+  (the board in the viewfinder, "PHOTO", shutter, gallery, switch-camera icon) · 0.8–2.2 hand-held drift (2D rotate −3° → −1°) · 1.6
+  yellow focus corners lock · 2.15 tap, 2.25 press · 2.3 white flash on the phone **and** the real board · 2.45 the photo in the
+  gallery · 2.6 the viewfinder dims, 2.65 "Reading your menu…", 2.7–3.8 the orange scan line · 3.9–4.45 "Your menu" slides up, rows
+  from 4.3 s 0.1 s apart, "Place order" 5.2 s · ends 5.55 s. The phone's "Place order" is part of the drawing, not a button.
+- **Play rule:** server END state (the menu on the phone; no-JS safe); the island switches Caveat on and imports the animator within
+  800 px; the visual plays **once per visit** through the coordinator when the **whole visual has been ≥ 99 % in view for 400 ms**
+  (taller than the viewport: the 85 % rule). Reduced motion / Save-Data / 2G: the END state, no animator. RTL: the phone on the board's
+  left, tilted the other way. The hero holds others back only while ≥ 10 % on screen **and** its devices are not scrolled past
+  (`section-motion.ts` option `blocks`, `HeroIsland.tsx` `heroBlocks`; landing-capture-1).
 - **CSS module rule:** scope every rule under the module's root with at least two classes, or `.hg-landing`'s element rules (`*`, `h2`,
-  `section`) win inside the landing.
-- **Testing notes:** headless Playwright WebKit draws no 3D transforms (a flip can only be checked in a real Safari); an element
-  screenshot taller than the viewport draws compositor animations at the wrong moment (use viewport screenshots for timed frames); in
-  Next dev a stylesheet's `@font-face` `src` is relative to the stylesheet, not the page; Next's CSS-module class names contain the file
-  name, so `[class*="board"]` matches everything in `chalkboard-to-menu.module.css`; `landing.css` scrolls smoothly, so timing checks
-  force `scroll-behavior: auto`.
+  `section`) win inside the landing. A class with no rule is not emitted (`screenFlash` needs its own rule).
+- **Testing notes:** Chromium reports a 1.5 px border as 1 px at DPR 1; an element screenshot taller than the viewport draws
+  compositor animations at the wrong moment (use viewport screenshots for timed frames); in Next dev a stylesheet's `@font-face` `src`
+  is relative to the stylesheet; Next's CSS-module class names contain the file name, so `[class*="menu"]` matches everything in
+  `chalkboard-to-menu.module.css` (use exact module classes); `landing.css` scrolls smoothly, so timing checks force
+  `scroll-behavior: auto`.
 
-### The new header and the animated hero (V16.49, standalone, not on the landing)
+### The new header and the animated hero (V16.49, standalone, not on the landing — updated V16.50)
 
 - **Files:** `components/public/landing/LandingHeader.tsx` (+ `landing-header.module.css`, `landing-header-copy.ts`), `HeroOrderDemo.tsx`
   (server), `HeroIsland.tsx`, `hero-animator.ts`, `hero.module.css`, `hero-copy.ts`, `hero-photo-credits.ts`; images in
   `public/landing/hero/`; dev page `/dev/hero-section` (header + hero alone, Replay, `?country=`, `?pseudo=1`).
-- **Header (server, no script):** the real wordmark (`public/logos/hatchgrab-wordmark.svg`, 168 px desktop / 128 px phones); nav
-  Features · Pricing · Help (Help → the country's FAQ via `faqHrefFor`, else `/contact`); "Log in" (outlined) → `/login`; "Try free"
-  (orange, `pricing.card.tryFree`) → the demo pop-up (`<DemoCta>`). Phones: wordmark, Try free and a no-JavaScript `<details>` menu
-  (Features, Pricing, Help, Log in). Sticky like the live header.
+- **Header (server, no script):** the wordmark in the landing's orange (`public/logos/hatchgrab-wordmark-landing.svg` since V16.50,
+  168 px desktop / 128 px phones); nav Features · Pricing · Help (Help → the country's FAQ via `faqHrefFor`, else
+  `/contact?topic=General%20Enquiry` since V16.50), **centred on the page** (three columns with equal outer columns, V16.50); "Log in"
+  (outlined) → `/login`; "Try free" (orange, `pricing.card.tryFree`) → the new upload pop-up (`<LandingCta>`, V16.50; was the live demo
+  pop-up). Phones: wordmark, Try free (may wrap to two balanced lines) and a no-JavaScript `<details>` menu (Features, Pricing, Help,
+  Log in). Sticky like the live header.
 - **Hero text:** three pills, the H1 (`landing.hero.title`, "food trucks." orange — the LCP element), subtitle, "Upload my menu →" (demo
-  pop-up), the 60-second note (beside the button on desktop; under it with a clock icon on phones), the trust strip (desktop) / a white
-  trust card on phones ("Cancel anytime, no contract" — the live key, Dominic 9 Dec). New English words in `hero-copy.ts`.
+  pop-up), the 60-second note (beside the button on desktop; under it, centred, with a clock icon on phones), and the trust items as
+  **one white card at every width** (V16.50: one row on laptops ≥ 1024 px; the free line over the two ticks on tablets; on phones the
+  free line centred, two lines allowed, the ticks centred below; "Cancel anytime, no contract" — the live key, Dominic 9 Dec). The new
+  words are `landingNew.hero.*` (V16.50; `heroCopyFor(locale)` in `hero-copy.ts`).
 - **The two drawings** (one DOM; every coordinate a `--hd-*` token, design px × `--u`):
   - **Desktop, 952 × 480.** Tablet 810 × 407: the real dashboard top bar (logo; "Orders (5)" → "(6)", + Add order, Menu & Stock,
     Settings — `dashboard.tabs.*`, the count split out of the key's own brackets); count boxes New 0 → 1 / Confirmed 5 / Done 8
@@ -32441,10 +32655,11 @@ Recorded so they are not briefed again.
     shows beyond it (on the left in RTL); all four tabs, the price column, rows 32 apart.
   - **The phone:** "Order from Bella Pizza" (`order.orderFrom`), "Today · 17:00 – 21:00 · ● Live · Market Square"; SIDES Garlic bread;
     PIZZAS Pepperoni, Veggie, Special (Ham and mushroom), Four cheese, Margherita, with real photos (46 px). The dish screen: photo,
-    £8.50, "Collection time", single slots 17:15 / 17:30 / 17:45, "Place order · £8.50" → "Order placed ✓". Every time goes through
+    £8.50, "Collection time", single slots 17:15 / 17:30 / 17:45 (**full from the start**, V16.50 — #F9FAFB, #9CA3AF text, struck,
+    as the feature cards' full slot), "Place order · £8.50" → "Order placed ✓". Every time goes through
     `formatSlot` with the country's settings (`heroTimeOf`), so "5:30 PM" in 12-hour countries.
-  - One `role="img"` (its label `devicesLabel` in `hero-copy.ts`, English until the words move to the message files); everything inside
-    `aria-hidden`; RTL mirrors every horizontal move.
+  - One `role="img"` (its label `landingNew.hero.devicesLabel`, translated since V16.50); everything inside `aria-hidden`; RTL mirrors
+    every horizontal move.
 - **Timeline (7.6 s, transform / opacity / clip-path only):** menu scrolls 78 px (0.4–1.7 s) → tap Margherita, the dish screen slides in
   (2.15–2.6) → tap 17:30 (3.0) → tap Place order (3.85), "Order placed ✓" (4.05–6.15) → the ticket "17:30 · 1 × Margherita" flies to the
   tablet (4.25–5.0) and lands on its row → the rows below slide down one row; "17:30 Ben Hughes 1 × Margherita £8.50 New" (white on
@@ -32464,12 +32679,20 @@ Recorded so they are not briefed again.
   everywhere (the WhatsApp reply, the phone, the slots, the tablet).
 - **Checks:** `scripts/landing-hero-4-screens.cjs` (current; the hero-1/2/3 scripts are superseded records).
 
-### The animated feature cards — What it does (V16.47, standalone, not on the landing — current as of V16.48; sample data V16.49)
+### The animated feature cards — What it does (V16.47, standalone, not on the landing — current as of V16.48; sample data V16.49; order, heading and compact cards V16.50)
 
 - **Files:** `components/public/landing/WhatItDoes.tsx` (server), `WhatItDoesIsland.tsx`, `what-it-does-animator.ts` (arms the cards,
   hands them to the coordinator), `section-motion.ts` (the play rule and the coordinator, shared with the chalkboard),
-  `what-it-does.module.css` (look in `--wid-*` variables for the Figma restyle), `what-it-does-copy.ts` (`WHAT_IT_DOES_COPY`, typed).
-  Preview `/dev/what-it-does` (`?below=1`, `?lang=`, `?dir=rtl`, `?pseudo=1` — the pseudo-locale leaves numbers and times unchanged).
+  `what-it-does.module.css` (look in `--wid-*` variables for the Figma restyle), `what-it-does-copy.ts` (`whatItDoesCopyFor(locale)`:
+  the live tile keys plus `landingNew.does.*`, V16.50). Preview `/dev/what-it-does` (`?below=1`, `?lang=`, `?dir=rtl`, `?pseudo=1` — the
+  pseudo-locale leaves numbers and times unchanged).
+- **V16.50:** the eyebrow "WHAT IT DOES" (13 / 12 px, #F26B1D), the heading "Make **ordering** simple for your **customers.**" (46 / 32 px)
+  and the "Give customers the freedom…" subtitle (19 / 16 px) — swapped in from the ordering section (landing-ordering-1); no link
+  (~~"Explore how online ordering works →"~~, landing-page-8). **Card order: "Set your kitchen capacity" first, with the soft tinted
+  background, then "Customers choose collection times"** (landing-page-10; 1440 left / right, 768 the two-column grid, phones stacked).
+  Each card keeps its internal `data-card` number, so `CARD_MS` and the keyframes below still index times = 0, capacity = 1; the
+  coordinator orders by screen position, so capacity now plays first. **Compact cards** (landing-page-2): padding 28 px (20 px phones),
+  icon box 48 px, icon → title 16 px, title → text 8 px, text → visual 16 px, the grid's top margin 48 px; no fixed heights.
 - **Design and copy:** 2-3-1 desktop; 760–1199 px two columns with social spanning; < 760 px one column in reading order; one WhatsApp
   exchange; "Ready", never "Posted". The social-post card's truck is **"Bella Pizza"** (V16.49; was "Luca's Pizza"). **Icons** above the title at ≥ 760 px (No signal beside); beside the title in a 44 px tile below
   760 px. **WhatsApp:** the paragraph first, then the bubbles. **Card titles never hyphenate** (`hyphens: manual`; a word joiner keeps
@@ -32496,14 +32719,223 @@ Recorded so they are not briefed again.
   - Server HTML = final state; reduced motion / Save-Data / 2G never armed.
 - **Accessibility:** drawings aria-hidden except the devices (Laptop, Tablet, Phone, Card machine) and "Signal lost"; time pills
   are text with visually hidden "selected" / "full"; counter digits aria-hidden with the number in hidden text.
-- **Contrast below AA, kept for now (decide with the Figma):** orange "food trucks," 2.91:1 (large); greyed 17:45 2.43:1 (an
-  "unavailable" depiction); the sketch's orange dates 3.05:1 (decorative).
+- **Contrast below AA, kept for now (decide with the Figma):** ~~orange "food trucks," 2.91:1 (large)~~ orange "ordering" /
+  "customers." 2.91:1 (large, V16.50); greyed 17:45 2.43:1 (an "unavailable" depiction); the sketch's orange dates 3.05:1 (decorative);
+  the selected slot 3.05:1 (15 px). All in Open items 78.
+
+### The rest of the new landing (V16.50, standalone, not on the landing)
+
+Built 9–10 Dec 2026 in `/dev/landing-preview` (landing-ordering-1, landing-page-2 … -10, landing-i18n-1, -2). All server components in
+`components/public/landing/` (the More dots are the one extra island); every word from `landingNew.*` or a live key; every size a token
+for the Figma (Open items 81). Rules for every new section:
+- **Type scale (landing-ordering-1):** the hero H1 is the only display size; section titles 46 / 32 px, item titles 22 / 18 px, body
+  19 / 16 px, eyebrows 13 / 12 px orange capitals with 0.12em spacing (stored in sentence case, capitalised by CSS). Exceptions as
+  built: the strip's lines 17 px, the More cards (16 / 14.5 px titles, 14 / 12.5 px lines), pricing's figures and small print, the
+  hero's pills / note / trust items, the drawings' scaled text.
+- **One orange, one navy (landing-page-2, Dominic 1A):** class `hg-brand` on every new section's root; `landing-brand.css` sets
+  `--hg-orange` #F26B1D and `--hg-navy` #0F2440 (the live landing never loads it). Kept on purpose: the hero's "New" pill #C2410C,
+  washes and tints, the amber "Ordering paused" dot, the camera's yellow focus corners, the board's brown frame, near-black greys,
+  device bezels, the "Confirmed" indigo. The wordmark asset's own #EF8B2C / #16314F is the brand's (Open items 75 (i)).
+- **No hyphenation (landing-page-8):** `hyphens: none` and `overflow-wrap` / `word-break: normal` with `!important` in
+  `landing-brand.css`, reaching everything with `hg-brand` and the new footer (`data-new-footer`); a word that does not fit moves
+  whole. Line breaks at a real hyphen in a word ("Online-|Bestellung") are allowed.
+- **RTL arrows:** English-copy arrows are drawn "←" on RTL pages (`arrowFor`, `MoreBuiltIn.tsx`); translated keys carry their own.
+- **Backgrounds are fixed per section** (no automatic alternation); pricing is fixed cream. Check neighbours by eye when sections
+  change (Open items 75 (c)).
+
+**Feature strip** (`FeatureStrip.tsx`, `feature-strip.module.css`, `feature-strip-copy.ts`): directly under the hero. Works on any device
+(live `landing.does.devicesTitle`) — "Phone, tablet, laptop or card machine" · Paid straight to you — "Card payments go to your own
+account" (a wallet) · Set up in minutes — "Snap your menu and start taking orders" (the camera) · No signal? Keep serving (live
+`landing.does.offlineTitle` with its last full stop dropped) — "Ordering pauses automatically". Orange circles with white icons, 64 px
+desktop / 54 px phones. Headings **Public Sans 600**, 22 / 18 px, line-height 1.3, normal spacing (landing-page-9, Dominic 1A / 2B);
+lines 17 px grey. Desktop one row of four — from 1024 px the list is 1320 px wide with `--fs-gap: clamp(40px, 4.6vw, 72px)` (circle
+centres ≈ 335 px apart at 1440, ≈ 325 at 1280; landing-page-10); phones (< 760 px) 2 × 2, headings only (regular weight before
+landing-page-9, now 600), on the hero's cream with no band or borders, rows 18 px apart. Screen-reader list label "What HatchGrab does".
+"Card payments go to your own account" holds in card and non-card countries (the truck's own Stripe account or its own reader).
+
+**Ordering section** (`OrderingSection.tsx`, `ordering.module.css`, `ordering-copy.ts`, `ordering-photo.ts`, `accent-text.tsx`): a white
+band; the heading "Built for **food trucks,** not restaurants." (`landingNew.ordering.heading`, an `<o>` accent rendered by
+`accent-text.tsx` so `?pseudo=1` works) and the live `landing.does.lede` ("Most ordering systems assume a fixed address, reliable wifi
+and the same hours every week."); no eyebrow (landing-page-8). Desktop two columns, text at the start and the photo at the end; phones
+text then the photo full width. The photo: Kyle Nieber (@kylenieber), "A group of people standing outside of a food truck", Richmond VA,
+8 May 2023, Unsplash Licence (not Unsplash+; checked 9 Dec), cropped 1600 × 1320 from y 572 (the "Sammich" sign, the "ORDER HERE!"
+window, all six people), `public/landing/ordering/ordering-sammich-queue.jpg`, `next/image` lazy (not preloaded; fetched early, inside
+the browser's lazy distance), 4 : 3.3, 16 px radius, `object-fit: cover`; credits in `ORDERING_PHOTO`, not shown. Alt
+`landingNew.ordering.queuePhotoAlt` ("Customers queuing at a food truck's serving window"; US English "lining up", es-MX "haciendo
+fila"). Below 360 px Georgian's heading is 29 px (`:lang(ka)`, `--ord-h2`), so "რესტორნებისთვის." (275 px) fits the 280 px column.
+
+**More than just online ordering** (`MoreBuiltIn.tsx`, `MoreBuiltInDots.tsx`, `more-built-in.module.css`, `more-built-in-copy.ts`): a white
+band after What it does. Eyebrow "EVERYTHING ELSE YOU NEED" (`more.eyebrow`); heading "**More than** just online ordering." ("More
+than" orange); line "Stock, events, staff and paperwork, all in one place."; "Explore all features →" (→ the country's `/features`,
+"←" in RTL). The eight cards (lucide icons Package, Tag, Lock, Printer, Users, TrendingUp, CalendarCheck, ShieldCheck, aria-hidden):
+- Stock control — "Set a count. Once a dish sells out, customers can't order it."
+- Meal deals & add-ons — "Bundle dishes and offer extras at checkout."
+- Festival prices & private events — "Set your own prices for festivals. Give private events their own order link and QR code."
+- Ticket printing — "Print orders to your own Bluetooth or wired printer."
+- Staff logins (live `comparison.features.staff.label`) — "Everyone gets their own login. Every screen stays in sync."
+- Profit & reports — "See what you made at each pitch. Reports ready for your accountant."
+- Schedule imported for you — "Dates on your website? We find and import them, so you don't type them twice. You just approve."
+- Certificates & reminders — "Keep your certificates in one place. Get reminders before they expire, and send them to festival
+  organisers in one tap." (en-US "organizers")
+
+Every card matches a live /features row (landing-page-7 §1). Cards cream #FFF9F3, no border, a very soft navy shadow, 40 × 40 orange
+tile. **≥ 1024 px:** heading and line at the start, the link at the end level with the line, a 4 × 2 grid with 18 px gaps, each row one
+height. **760–1023 px:** two columns. **< 760 px:** one sideways row — cards 250 px, 10 px gaps, 14 px radius and padding, a 34 px tile
+beside the title (14.5 px bold navy) and line (12.5 px), all ≈ 118 px tall (the tallest), snap per card, no scrollbar, 20 px start
+padding, a 36 px white trailing fade (`pointer-events: none`), then eight position dots (decorative; the server HTML lights the first;
+the island follows the scroll) and the link. The row is one Tab stop named by the heading; arrow keys move one card (7 presses to the
+last); screen readers hear a list of eight. No "Coming soon" line (Dominic).
+
+**Getting going** (`GettingGoing.tsx`, `getting-going.module.css`): a full-width navy band; the orange eyebrow, heading and line, three
+steps (Build your menu · Add your schedule · Share your link), each under a thin line with a short orange rule and a large outlined
+orange number (120 / 44 px, decorative); three columns on desktop, stacked with the number beside the text on phones. Every string is
+the live `landing.steps.*` key; the live "How it works" stays as the preview's "current" choice. "Getting going" on navy is 5.12:1.
+
+**Testimonial** (`TestimonialNew.tsx`, `testimonial.module.css`): a white band, everything centred, the logo above the text at every
+width: the Pizzeria Gusto logo (`public/gusto-logo.png`, `next/image`, lazy, alt "Pizzeria Gusto", **88 × 64** — the live 76.8 × 56
++ 14.6 %); the orange pill "MOBILE PIZZERIA OF THE YEAR" (white bold capitals, 19 / 16 px) with "Regional winner" (navy bold) below; the
+quote (navy, 24 / 19 px, regular, `font-style: normal`, the live blockquote cap lifted) wrapped by `landingNew.testimonial.quoted` in
+the language's CLDR primary marks (“ ” English and most; „ “ German and others; „ ” Polish, Hungarian, Romanian, Serbian, Bosnian;
+« » Italian, Russian, Greek and others; « » with U+00A0 French; ” “ Arabic, Urdu; ” ” Finnish, Swedish, Hebrew; ‘ ’ Dutch; 「 」
+Japanese, Chinese — landing-page-10 §2.4); "Nadia & Bogdan — owners" (bold navy) and "Pizzeria Gusto" on its own line under it (navy,
+regular). The live keys `landing.testimonial.*`, word for word (the live quote's straight apostrophe in "Everything's" kept). No stat
+box, no brown. **Shown in every country on the new landing** (landing-i18n-1); the live landing's `showTestimonial = s.countryCode ===
+'GB'` is untouched. The dev-only `?testimonial=1` (landing-page-3) still exists but is no longer needed.
+
+**Pricing** (`LandingPricing.tsx`, `landing-pricing.module.css`): the eyebrow, the heading **"Try everything free for 3 months. Then pick
+the plan that fits."** (`landingNew.pricing.title`, a plural on `{months}` from `offerTrialMonths(catalog)`; falls back to the live
+`landing.pricing.title` "Start free. Upgrade when you need to." only when a catalogue has no trial), and the line "No card needed to
+start." (`landingNew.pricing.noCard`, 19 / 16 px grey, centred; it replaced the trial banner's title). Three cards from the live data
+(`lib/plan-offer.ts`, the country settings, the `pricing` / `planPrompt` / `landing` messages): per-country currency, names, prices
+(52 / 40 px), fee sentences in orange, bullets, coming-soon chips, the single-plan layout and the monthly-billing note; Pro navy and
+raised (≥ 1000 px) with the orange "Most trucks" badge (`pricing.card.mostTrucks`) and an orange button; the others white with outlined
+"Try free" — every "Try free" opens the new pop-up. "See every feature →" once under the cards (→ `/features`). Below: "Which plan is
+cheapest for me?" (bands split at the arrow, the amount at the start and "→ plan" at the end; the plan name may wrap on phones) and
+"Switching from another platform?" with "Compare what you're paying" (→ the compare page) — white boxes, words centred at every width,
+side by side from 1000 px. The card-fee footnote in card countries only. Words in scripts without spaces are not wrapped in no-wrap
+spans (landing-i18n-2). ⛔ It **copies** `components/pricing/PricingSection.tsx`'s rules (the markup differs) — keep them in step
+until the old section is deleted (Open items 75 (b)).
+
+**Closing panel** (`ClosingPanel.tsx`, `closing.module.css`, `closing-copy.ts`): white (the design's cream-to-peach glow removed), the same
+on phones. "Try it with your **own menu**" (46 / 32 px), "See your menu working in under 60 seconds. No signup. No card.", the big orange
+"Upload my menu →" (live `landing.hero.cta`, the new pop-up), the three live trust items with icons (the free months only where offered;
+"First 3 months completely free, everything unlocked" centred within its item), and "Got a question? **Send us a message**" →
+`/contact?topic=General%20Enquiry` (`contactHref('general')`, the footer's Contact). `/contact` picks its brand by host: Village Foodie
+on `localhost:3000`, "Support | HatchGrab" on `hatchgrab.localhost:3000`, the phone address and hatchgrab.com.
+
+**The upload pop-up** (`UploadPopup.tsx`, `upload-popup.module.css`, `upload-popup-copy.ts`, `upload-popup-store.ts`, `UploadPopupHost.tsx`,
+`LandingCta.tsx`): the new landing's own; every "Try free" / "Upload my menu" in the new header, hero, See your menu live, pricing and
+closing panel opens it (`<LandingCta>`); `UploadPopupHost` mounts it **inside the frame's language boundary**. Top to bottom: "Upload
+your menu", "See it as an ordering page in under 60 seconds."; the **Photo or PDF | Paste text** switch (photo first); photo mode a
+solid-bordered area with the camera, the orange "Choose Photo" and "or drag it here · Image or PDF" (phones "Image or PDF"), a dropped
+file accepted, the chosen name with a ✓; paste mode one box "Paste your menu here — dishes and prices"; "Your email" (required);
+"Haven't got a menu photo to hand? **See sample menu**" (kept, Dominic; with no valid email it focuses the field and shows the email
+message); "Build my demo →" (disabled until a file or text and a valid email); "We'll email you your demo link." + "Privacy policy"
+(as built — Dominic's 1B, the fuller line, is Open items 75 (j)). Removed: the intro paragraph, the tips-and-news tick box, "Nothing is
+published — only you can see it." The request is the live pop-up's (POST `/api/demo`, multipart: `email, marketing=false` plus `file`,
+`text` or `template=pizza` — only the chosen mode's input), with the live limits, progress steps, 60 s / 75 s messages, failure screen
+and errors. The live landing and the preview's "current" sections keep the live pop-up (`DemoUpload.tsx`, unchanged).
+
+**The new footer and the landing logo** (`LandingFooter.tsx`, `footer.module.css`; `public/logos/hatchgrab-wordmark-landing.svg`,
+`-landing-white.svg`): the logos are the original artwork with #EF8B2C → #F26B1D (navy #16314F kept; white version for the dark
+footer), used **only** in the new header, the hero's tablet drawing and the new footer; the favicon, app icons and the six original
+logo files are unchanged (SHA-256 in `docs/landing-page-4/checks.json`). The footer is a copy of the live `components/landing/LandingFooter.tsx`
+(not edited): desktop identical to the live one but the logo (0 differing pixels elsewhere); **phones (< 760 px;** the stylesheet
+repeats the live 721–759 px rules) the wordmark centred at 32 px; the App Store / Google Play badges side by side in the centre, 12 px
+apart, 40 px tall at their own ratios (`StoreBadges`, artwork untouched); Product / Company / Legal at the start / centre / end as a
+wrapping flex row (landing-i18n-2: a column moves to the next line instead of scrolling the page — Russian, French, Georgian,
+Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill centred; RTL mirrors the columns.
+
+### The "new look" switch for the marketing pages (V16.50 — site-look-1, -2, landing-page-10; dev only, OFF in production)
+
+- **What it is:** a development-only cookie, `hg-look=new`, default OFF. **Turn it on** with the "Dev · new look: ON / OFF" pill
+  (top-left of every marketing page, under the header; `SiteLookToggle.tsx`, marked `data-dev-toolbar`), `?look=new` / `?look=old` on
+  any marketing page, or by opening `/dev/landing-preview` (its new header and footer carry `SiteLookAutoOn`). `?pseudo=1` / `?pseudo=0`
+  pseudo-localises the new pieces while it is on.
+- **A cookie belongs to one host.** The marketing pages exist only on the HatchGrab host (`hatchgrab.localhost:3000`, the phone's
+  `hatchgrab.<IP>.nip.io`); `localhost:3000/uk/features` is a 404. Since landing-page-10, on a non-HatchGrab host `SiteLookAutoOn`
+  sends a normal click on the preview's own page links to the same page on the HatchGrab dev host with `?look=new` (`localhost:3000` →
+  `hatchgrab.localhost:3000`, a bare IP → `hatchgrab.<IP>.nip.io`; `hatchGrabDevHost`), and the toggle turns that into the host's
+  cookie. It returns before doing anything in production.
+- **Files:** `site-look.ts` (reads the cookie), `site-look-names.ts`, `site-look-chrome.tsx` (the new header + footer, chrome class
+  `hg-look-new`), `site-look.css`, `SiteLookToggle.tsx`, `SiteLookAutoOn.tsx`, `features-look.tsx`, `FeaturesPlanTable.tsx`,
+  `FeaturesCompactRows.tsx`, `features-table.module.css`, `features-table-copy.ts`; edited live files `components/landing/MarketingFrame.tsx`
+  and `app/(public)/(site)/features/page.tsx`.
+- **Production stripping:** both live files reach the switch only through `process.env.NODE_ENV !== 'production'` and a dynamic
+  import, which a production build removes — no cookie is read, the built-ahead country pages and 30-day cached comparison pages read no
+  request, and the new header, footer, table and CSS are not in the build. Turning the look on for real is a code change (Open items
+  75 (a)).
+- **Scope (switch ON):** every page drawn through `MarketingFrame` — /features (`/uk`, `/ae`, `/de` …), /faq, /compare, the comparison
+  pages, /about, /contact (HatchGrab host), /terms, /privacy, /country-terms and the countries' legal pages. There is no separate
+  pricing page. **Never:** the landing itself (live and preview have their own choices), the kitchen screen, dashboard, Manage, admin,
+  customer ordering / truck / schedule pages, the demo, the apps, emails, the in-app / non-HatchGrab legal pages (`LegalChrome`),
+  Village Foodie.
+- **What it changes:** the new header (`LandingHeader`, 60 px on phones, so sticky offsets use 60 px) and new footer replace the live
+  ones, fed the same links, with the new upload pop-up mounted; in the bodies (`site-look.css`, every rule scoped by `hg-look-new` or
+  `body:has(.hg-look-new)`): `--orange` #EF8B2C → #F26B1D, `--head` #16314F → #0F2440, hover / wash / line tokens re-made (#D55E1A,
+  #0B1A2E, #FEF0E8, #FACAAD), the greys `--ink` #4B5563, `--ink-soft` #6B7280, `--ink-faint` #9CA3AF, `--hero-grey` #4B5563, plus
+  literal overrides (the comparison page's links, columns and badges; /compare's inline `color:#EF8B2C` in both its server and
+  browser-rewritten forms). Left on purpose: creams, /compare's slate greys, the contact form's error #C2410C and greens, the
+  comparison's red "no", the admin-only strip, photos and the store badges. No shared stylesheet is edited (`landing.css`,
+  `plan-table.css`, `comparison.css`, `faq.css`, `contact-form.css`, `CostComparison.tsx` keep their bytes).
+- **Switch OFF:** every marketing page pixel-identical to before (site-look-1 / -2, landing-i18n-2, landing-page-10: 0 differing
+  pixels; in development only the dev pill and React's internal ids differ).
+
+### The Features page with the new look (V16.50 — site-look-1, -2, landing-i18n-2, landing-page-10; switch ON only)
+
+- `FeaturesPlanTable.tsx` (server) + `FeaturesCompactRows.tsx` (client, opens rows); the same plan data, rules and messages as the
+  live table. The shared `PlanTable` (also Manage › Billing) is **not** edited; `slashBreaks` / `amountBreaks` are copied from it; the
+  live `plan-table.css`, `PlanTableHeadHeight` and `StickyTableHead.tsx` are reused read-only.
+- **Every width:** no Free trial column; a small cream note above the table, "Your {months}-month free trial includes everything."
+  (`landingNew.features.trialLine`, no 🎁; months from the plan data; 18 px below the lede on phones, 42 px on desktop).
+- **Below 760 px — compact rows:** the plan header sticky under the site header ("per month" small and grey; Pay as you go · Pro ·
+  Unlimited with the country's prices in **58 px columns**, `clamp(50px, 14.9vw, 58px)` so 50 px at 320; a 2 px navy rule). One row per
+  feature: a real `<button>` (`aria-expanded`, `aria-controls`; Enter / Space) with a 16 px #6B7280 **+** in a 24 × 24 box at the start
+  that turns **−** when open (its upright bar scales away in 150 ms; none under reduced motion), the name 14.5 px semi-bold navy never
+  hyphenated, and ✓ / — / "Coming soon" centred under each plan; tapping shows the description in a cream panel (several may be open).
+  "Coming soon" pills: two lines, fully rounded, at most their column less 6 px; a language's own short "Soon" where it is shorter than
+  a long word; long-word pills (German "Demnächst", Dutch "Binnenkort", …) at 8 px and **without an outline below 360 px**. "What you pay"
+  stays three plain rows. Section labels pinned under the plan header. The hint "Tap a feature to see what it does." at the end. The
+  phone-only name **"Messenger & Instagram replies"** (`landingNew.features.phoneRow.messenger_instagram_replies`) in every language —
+  Spanish "Messenger e Instagram" (Dominic B) — two lines at 390 in de, fr, es, pt-BR, ja, ar, he, th and English; bg, ca, cs, el, fi,
+  hy, kk, mk, nl, pl, ro, sk take three, as their live long names do.
+- **760 px and up:** the live table with descriptions, minus the trial column, the note above (checked at 1440 / 1280 in
+  landing-page-10: new header and footer, three plan columns, no #EF8B2C anywhere).
+
+### The new landing's words — `landingNew` (V16.50 — landing-i18n-1, -2, landing-page-10)
+
+- **109 keys** in the `landingNew` namespace (102 landing-i18n-1 + 3 landing-i18n-2 + 4 landing-page-10), resolved in **114 / 114**
+  locales; en-GB and the 59 language bases carry every key, regional files only their differences (English: Pickup / card reader /
+  EFTPOS …; Spanish voseo in es-AR / -UY / -PY; es-MX's own words). Each copy file builds its words with `…CopyFor(locale)`
+  (`heroCopyFor`, `chalkboardCopyFor`, `whatItDoesCopyFor`, `moreBuiltInCopyFor`, `orderingCopyFor`, `closingCopyFor`,
+  `featureStripOwnCopyFor`, `featuresTableCopyFor`, `landingHeaderCopyFor`, the pop-up's copy); the English constants equal the en-GB
+  output.
+- **Route:** en-GB → the 59 bases → sparse regional overrides → back-translations in `docs/i18n/back/<locale>.json` →
+  `scripts/translation-check.cjs` per locale → `scripts/split-messages.cjs` (writes `messages/ns/<locale>/landingNew.json` and
+  `lib/i18n/catalog/landingNew.ts`). **The dev server caches each language's words** (`lib/i18n/registry.ts`: a loader never replaces
+  words already there) — restart it before checking non-English pages.
+- **Live keys are never changed** (0 in all three rounds, by fingerprint); a near-miss gets a new key beside it (e.g.
+  `ordering.heading` beside `landing.does.title`, `upload.emailNote` beside `demoUpload.emailNote`, `features.soon` beside
+  `planTable.cell.comingSoon`). Unread now: `ordering.photoAlt`, `features.trialNote` (Open items 75 (f)).
+- **Sample data stays sample:** "Bella Pizza", the customers' names, "Market Square", English post dates in English locales, 24-hour
+  card and hero times, £ hero prices; dish names localised (it "Diavola", de "Pepperoni-Salami"; ham → turkey in ar, chicken in South
+  Asian languages, chicken ham in ms). Excused English: "Pizzeria Gusto", "Facebook", "Instagram", dev labels, photo credits.
+- **320 px:** a sweep of all 217 country addresses (landing-i18n-2) found 33 pages scrolling sideways from four causes — the footer
+  (Russian, French, Georgian, Armenian), the pricing band (Russian), the plan line (Japanese) and the Georgian ordering heading — all
+  fixed (the last at 29 px below 360 px, landing-page-10). Checks: `scripts/landing-i18n-2-check.cjs` (`--static`, `--live`, or all)
+  and `scripts/landing-page-10-screens.cjs`.
 
 ### The landing preview (dev only, V16.47)
 
 - `/dev/landing-preview` renders the whole landing as the live page does, sections from `components/public/landing/landing-sections.ts`
-  (id, label, `current` / `new` variants). Default: the live order, with ChalkboardToMenu straight after the hero and the new WhatItDoes
-  in place of the live "What it does". A floating dev toolbar switches each section current / new / hidden, moves sections and picks
+  (id, label, `current` / `new` variants). ~~Default: the live order, with ChalkboardToMenu straight after the hero and the new WhatItDoes
+  in place of the live "What it does".~~ **Default (V16.50): every section's new variant, in Dominic's order** — hero (new header +
+  hero) · feature strip · ordering ("Make ordering simple" row) · What it does · More ("And there's more built in" row) · Getting going ·
+  chalkboard (See your menu live) · testimonial · pricing · closing panel · footer; rows with a live counterpart offer current / new /
+  hidden, the new-only rows new / hidden (the row labels are older than the sections' final names). `?pseudo=1` pseudo-localises the
+  new sections (landing-page-2); `landing-preview-1-screens.cjs`'s "all current" list adds `strip:hidden,ordering:hidden` and
+  `footer:current`. Open it at `http://hatchgrab.localhost:3000/dev/landing-preview` to see the HatchGrab contact page and to carry the
+  new-look switch to the marketing pages (on `localhost:3000` the links hop to that host, §48 'The "new look" switch for the marketing pages'). A floating dev toolbar switches each section current / new / hidden, moves sections and picks
   the country; all state is in the address (`?country=xx&s=id:variant,…`). The "Hero" entry includes the trust strip.
 - The "current" sections are **dev-only copies** of the live page's JSX (`landing-current-sections.tsx`, from `page.tsx@b4ff9145`).
   ⛔ Any edit to the live landing's sections must be mirrored there until the live page is built from the list;
