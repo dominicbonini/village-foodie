@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V16.50
+HatchGrab Engineering Reference Manual · V16.51
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 16.50**
+**Version 16.51**
 
 December 2026
 
@@ -131,9 +131,9 @@ state** (every word, drawing and style in the HTML), plus **one tiny client isla
 on any extra font and `import()`s the section's animator. No animation code or decorative font may load with the first screen.
 Animations use transform / opacity / clip-path only, run once, and are skipped for reduced motion, Save-Data and 2G (Save-Data / 2G
 also skip the extra font). Sections take `locale`, `dir` and a typed `copy` object, use logical properties, mirror directional
-motion for RTL, and must wrap cleanly with +35 % text (`?pseudo=1`). Animated units play only when properly in view (≥ 90 % visible, or ≥ 85 % of a short viewport, held 150 ms) and **one at a time on screen** through the page's coordinator (`playInTurn`), in reading order; a unit that leaves the screen never blocks the next. Each plays **once per visit** (no replay on re-entry). A state's start styles must hold through the playing state until the animation that changes them begins — a `forwards`-fill animation does not cover the time before its delay. *(Appended V16.48.)* The hero is the exception to the in-view rule: it is ready only when its whole device drawing has been ≥ 99 % visible for 400 ms (the 85 % rule if the drawing is taller than the viewport), and it is the coordinator's first, priority unit. *(Appended V16.49.)* New-landing text never hyphenates (hyphens: none); every "→" in new-landing links mirrors in RTL; live message keys are never changed for the new landing — new keys are added instead; new marketing-page looks go behind the dev-only new-look switch, never onto live pages directly. *(Appended V16.50.)*
+motion for RTL, and must wrap cleanly with +35 % text (`?pseudo=1`). Animated units play only when properly in view (≥ 90 % visible, or ≥ 85 % of a short viewport, held 150 ms) and **one at a time on screen** through the page's coordinator (`playInTurn`), in reading order; a unit that leaves the screen never blocks the next. Each plays **once per visit** (no replay on re-entry). A state's start styles must hold through the playing state until the animation that changes them begins — a `forwards`-fill animation does not cover the time before its delay. *(Appended V16.48.)* The hero is the exception to the in-view rule: it is ready only when its whole device drawing has been ≥ 99 % visible for 400 ms (the 85 % rule if the drawing is taller than the viewport), and it is the coordinator's first, priority unit. *(Appended V16.49.)* New-landing text never hyphenates (hyphens: none); every "→" in new-landing links mirrors in RTL; live message keys are never changed for the new landing — new keys are added instead; new marketing-page looks go behind the dev-only new-look switch, never onto live pages directly. *(Appended V16.50.)* New-landing check scripts are updated in the same round as any deliberate design change they check, so a failing check always means a real problem; tiny timing-only measurements are given a stated tolerance rather than left failing. *(Appended V16.51.)*
 
-# Open items (V16.50, 10 December 2026) — THE ONLY CURRENT LIST
+# Open items (V16.51, 11 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -552,6 +552,23 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
       the heading checks of `landing-page-7-screens.cjs` and `landing-page-8-screens.cjs` (they expect "And there's more"); the
       switch-ON Features checks of `site-look-1-screens.cjs` (the 🎁 note, navy #16314F, two-line names); `landing-i18n-1-check.cjs`
       (216 / 228 at its round; landing-i18n-2's check replaces it).
+    - **(V16.51) The by-hand list, as of 10–11 Dec** — landing-checks-refresh brought `landing-page-2` … `-12-screens.cjs` up to date
+      (each failure traced: a later, intended change → expectation updated; anything the page really does → left and reported), and
+      landing-page-13 updated lp2 / 9 / 11 / 12 for its own changes. **Added to the current list, with their last recorded results:**
+      `landing-page-11-screens.cjs` (182 / 182), `landing-page-12-screens.cjs` (run 1 172 / 176 — the 4 were the check's own RTL
+      mistake, fixed; 216 / 216 in landing-checks-refresh; **212 / 212** after landing-page-13 changed its browser part to the four fixed
+      items), `landing-page-13-screens.cjs` (**411 / 411**; `I18N1_BASELINE=… OUT=…`), `i18n-dev-reload-check.cjs` (part (a), offline:
+      **34 / 34**; part (b) `--live` — **no recorded result**: it waited on a dev-server restart and no run of it is recorded in any
+      report). **Updated results** (landing-checks-refresh, confirmed by landing-page-13's re-runs): lp3 33, lp4 48, lp5 115, lp6 67,
+      lp7 77, lp8 74, lp9 138, lp10 233 — all / 0. **lp7 and lp8 are current again** (their More words are now read from
+      `messages/en-GB.json`, so the V16.50 "heading checks superseded" note above no longer applies). **lp2:** everything passes except
+      its Chromium 390 CLS check, which measures an intermittent 0.0000285 hero shift (77 ✓ · 1 ✗ in 3 runs, 78 ✓ in the 4th; passed 2
+      of 5 runs in all; three runs outside the script measured none) — a page measurement, not a stale expectation. A follow-up to treat
+      anything below 0.001 as timing noise has been written but not yet run (per the V16.51 delta; no source report records it —
+      manual-v16-51 Flags). **`OUT=<folder>`** is now honoured by lp2–9 as well (they no longer overwrite `docs/landing-page-N/`; lp6
+      and lp8 read their `baseline-before.json` from their own docs folder whatever `OUT` is). Points carried: More's phone cards are
+      134.75 px in English (cap raised to 136, 153 pseudo-localised); lp6's +6 px below 940 px is inferred (Choose Photo under the
+      animation), not documented; lp4 / lp5's git-diff guards leave out the frame and the Features page until those are committed.
 71. **The landing's font families:** the live landing already loads 3 (Archivo, Public Sans, Courier Prime) against §87.1's "≤ 2";
     Caveat (late-loaded) is the one agreed exception. Settle the rest when the redesign is built.
 72. **The animated feature cards ("What it does")** — design on the canvas; ~~build when the Figma arrives;~~ built standalone (V16.47,
@@ -559,7 +576,7 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     done — `landingNew.does.*` plus the live tile keys, landing-i18n-1) and decide
     the three contrast pairs below AA (~~orange "food trucks," 2.91:1 large;~~ orange "ordering" / "customers." 2.91:1 large — since
     landing-ordering-1's swap the section's heading is "Make ordering simple for your customers." and "food trucks," moved to the white
-    ordering section, where it passes at 3.05:1; greyed ~~12:45~~ 17:45 2.43:1; the sketch's orange dates 3.05:1).
+    ordering section, where it passes at 3.05:1 — ⛔ V16.51: that band is cream since landing-page-11, so 2.91:1, item 78; greyed ~~12:45~~ 17:45 2.43:1; the sketch's orange dates 3.05:1).
     Dominic to approve the ~~two WhatsApp replies ("Market Square, 5pm to 9pm. See you there!", "Churros or brownies, from £4.")~~
     WhatsApp reply ("Market Square, 5pm to 9pm. See you there!"; the dessert exchange was removed) first. (V16.48: no sizes or timings in
     this item were superseded — the current ones are in §48.) Also: official Facebook / Instagram logos — a Figma-stage decision under
@@ -596,12 +613,16 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
       flag.
     - (b) **Delete the OLD pricing section in the same step,** so only one copy of the pricing rules exists. `LandingPricing.tsx` copies
       `components/pricing/PricingSection.tsx`'s rules — keep the two in step until then.
-    - (c) **Section backgrounds are fixed per section, not auto-alternating** (pricing has one cream switch, fixed `cream: true` since the
-      testimonial shows everywhere on the new landing). Check neighbours by eye whenever a section is added or removed.
+    - (c) **Section backgrounds are fixed per section, not auto-alternating** ~~(pricing has one cream switch, fixed `cream: true` since the
+      testimonial shows everywhere on the new landing)~~ (V16.51: the switch is gone — landing-page-11 removed the `cream` prop and class;
+      pricing is plain cream; the final table is in §48). Check neighbours by eye whenever a section is added or removed.
     - (d) **Carry over the live hero's JSON-LD** (the new hero has none; item 77).
     - (e) **Retire the pricing heading's "Start free. Upgrade when you need to." fallback** (shown only if a catalogue has no trial).
-    - (f) **Remove the now-unread keys:** `landingNew.ordering.photoAlt` and `landingNew.features.trialNote` (landing-i18n-2). The
-      reports list no other unread key; landing-page-10 leaves one unused CSS token, `--tm-grey` in `testimonial.module.css`.
+    - (f) **Remove the now-unread keys:** `landingNew.ordering.photoAlt` and `landingNew.features.trialNote` (landing-i18n-2);
+      **(V16.51)** the strip's `landingNew.strip.paidTitle` / `paidLine`, `setupTitle` / `setupLine` (unread since landing-page-12) and
+      `setupFastTitle` / `setupFastLine`, `paidUpfrontTitle` / `paidUpfrontLine`, `orderAheadTitle` / `orderAheadLine` (unread since
+      landing-page-13) — in en-GB, the 59 bases and the regional files that carry them. landing-page-10 leaves one unused CSS token,
+      `--tm-grey` in `testimonial.module.css`.
     - (g) **Nadia & Bogdan's OK** for their names, logo and quote, shown translated in every country on the new landing, and for the
       award wording ("Mobile Pizzeria of the Year", "Regional winner").
     - (h) **Confirm a readable third-party business name in a photo is not a problem:** "Sammich" on the ordering photo's truck (also its
@@ -611,7 +632,10 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     - (j) **OBSERVED V16.50 — the upload pop-up's privacy line is still the short one.** The V16.50 delta records Dominic's answer **1B**
       (keep "…and may contact you about setting up HatchGrab"), but the code shows "We'll email you your demo link." + "Privacy policy"
       (`landingNew.upload.emailNote`, landing-page-5's 1A as built). To apply 1B: a new key (the live `demoUpload.emailNote` has the full
-      sentence with its own link markup), translated in every locale.
+      sentence with its own link markup), translated in every locale. **Still open at V16.51.**
+    - (k) **(V16.51) When automatic social posting ships,** change the line under "Automate your social media" (`landingNew.strip.socialLine`,
+      today "Ready to post, every week or day") to say the posts go out by themselves (e.g. "Posts go out on their own, every week or
+      day") in every locale. The heading is kept on purpose because automatic posting is planned (Dominic).
 76. **Test the landing preview on a real iPhone** over the local network ~~(the board's turn and the flip are 3D; headless WebKit can't
     draw them)~~. **V16.50: re-scoped** — the 3D board turn and flip are gone (landing-capture-1); this is now a general phone check of
     the whole new landing at `http://hatchgrab.192.168.50.104.nip.io:3000/dev/landing-preview`: the hero and "See your menu live"
@@ -651,6 +675,16 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     - **Pass, for the record:** the hero's "FOOD TRUCKS." / "food trucks." 3.05:1 (large); "own menu" and the ordering heading's "food
       trucks," 3.05:1 (large, white bands); "Getting going" on the navy 5.12:1.
     - **The agreed approach:** one slightly darker orange for **small orange text only**; large text, buttons and fills keep #F26B1D.
+    - **(V16.51 — backgrounds settled, landing-page-11 / -12 / -13):** most bands are now cream, so the orange reads **2.91:1** on the
+      cream bands (strip, ordering, What it does, More on desktop, See your menu live, pricing): the new eyebrow "MADE FOR LIFE ON THE
+      ROAD" (13 / 12 px, needs 4.5); the ordering heading's "food trucks," (46 / 32 px, 3.05 on its old white band → 2.91, now **below
+      the large-text 3:1**); More's eyebrow and "Explore all features →" on desktop (at 19 px bold the link no longer meets 3:1) — and
+      **3.05:1** on the white bands: More on phones ("EVERYTHING ELSE YOU NEED", "Explore all features →") and the closing panel, white
+      again since landing-page-12 ("own menu" — large, passes 3:1 again — and "Send us a message"). **The closing panel's 15 px "Send
+      us a message" link still needs the darker orange**; the two large orange headings on cream would need it too (or the darker
+      orange used for orange words on cream; landing-page-11 §3). Pass, for the
+      record: the strip's lines #5D6472 on cream **5.95:1**, its headings #14171F **17.2:1**; the footer's bottom line #8792A4 on
+      #0F2440 4.96:1, its white 15.59:1, link grey #C3CAD8 9.48:1, orange 5.12:1 (landing-page-11).
 79. ~~**"See your menu live" → phone-camera version** (V16.49) — replace the board-turn / flip animation with a phone photographing the
     chalkboard and showing the menu (canvas mockup, 9 Dec); approve the words "Reading your menu…" and the reworded paragraph; then
     build (background only).~~ ⛔ **V16.50: closed — built** (landing-capture-1, landing-page-6 at 85 %, landing-page-8's pill drop bar;
@@ -662,6 +696,21 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
 81. **Fit every new section to the designer's Figma when it arrives** (V16.50) — header, hero, feature strip, ordering, See your menu
     live, What it does, More, Getting going, testimonial, pricing, closing panel, footer, the upload pop-up and the Features phone rows.
     All sizes are tokens (`--hh-*`, `--hero-*`, `--hd-*`, `--cap-*`, `--wid-*`, `--fs-*`, `--ord-*`, `--hg-orange` / `--hg-navy`, …).
+    **(V16.51) Started:** landing-page-13 matched the feature strip, Getting going's numbers and the arcs to the Figma (§48). **Figma
+    observations to settle with the designer:**
+    - Its navy is **#16314F** — tried on the landing and reverted at Dominic's word; the landing keeps **#0F2440**.
+    - Its strip orange reads **#FF6B11** and Getting going's numbers use the amber **#EF8B2C** (the logo's); the landing keeps
+      **#F26B1D** everywhere — the Figma is inconsistent with itself. (No source report measured these; OBSERVED by manual-v16-51,
+      read-only pixel counts of `~/Downloads/landing-design-refs/`: `figma-feature-strip.png` #FF6B11 41,557 px and #FF6A10 37,958 px;
+      `figma-getting-going.png` #EF8B2C 13,109 px and its navy band #16314F.)
+    - Its step digits are a heavier geometric face than Archivo; ours are drawn in Archivo 700 (digit ≈ 104 px against the Figma's
+      ≈ 117).
+    - Its Getting going arc is larger and crosses step 1's text; ours is lower and flatter ("never over text" wins).
+    - The strip's sizes were matched **by eye** from the export (24 / 16 px, 70 px circles, ≈ 330 px between centres) — confirm against
+      the Figma file's own values.
+82. **The live FAQ's setup answer** (V16.51) says only "Upload a photo of your menu and see it working in under 60 seconds…" — the new
+    landing's Getting going title now says "about 15 minutes" (live `landing.steps.title`). Dominic will add "Most trucks are set up in
+    about 15 minutes." to that answer **himself in the FAQ admin** (database content, live — not a code or message change).
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -913,6 +962,103 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V16.51 — 11 December 2026 — **THE NEW LANDING BROUGHT CLOSER TO THE FIGMA: THE DESIGNER'S FOUR FEATURE-STRIP ITEMS IN FIGMA STYLING, OUTLINED STEP NUMBERS AND DECORATIVE ARCS, "MADE FOR LIFE ON THE ROAD", SETTLED SECTION BACKGROUNDS; NEW TRANSLATION KEYS NOW SHOW IN DEV WITHOUT A RESTART; ALL LANDING CHECK SCRIPTS BROUGHT UP TO DATE (BACKGROUND WORK, NOTHING LIVE CHANGES)**
+
+- **Why:** on 10 Dec Dominic brought the standalone new landing closer to the designer's Figma screenshots and settled its backgrounds;
+  two tooling rounds removed the dev-server restart for new translation keys and refreshed every landing check script. Sources:
+  landing-page-11, landing-page-12 (with its §8 follow-ups), landing-page-13 (with its §9 follow-up), i18n-dev-reload,
+  landing-checks-refresh, and Dominic's decisions in the planning chat (10–11 Dec). Only the final state is recorded — the strip, the
+  navy, the closing panel and More each changed more than once. Nothing is committed or live: the landing code, the i18n code, the
+  message files, `docs/i18n/back/`, the scripts and the screenshots stay uncommitted.
+- **Feature strip, final (landing-page-13):** the designer's four, the same in every country — **Works on any device** — "Phone,
+  tablet, laptop or card machine" · **Automate your social media** — "Ready to post, every week or day" · **WhatsApp auto-replies** —
+  "Answers while you're on the road" · **No signal? Keep serving** — "Ordering pauses automatically"; no full stops on the lines. Figma
+  styling in our existing fonts: circles 64 → **70 px**, icons 28 → 30 px; headings 22 px / 600 navy → **24 px / 400 #14171F**,
+  line-height 1.2, 22 px below the circle; lines 17 px #6B7280 → **16 px / 1.45 / 400 #5D6472**, centred, 12 px below the heading,
+  max 236 px (the second item 264 px, so its line stays on one line as in the Figma); the gap from 1024 px clamp(40px, 4.6vw, 72px) →
+  **clamp(32px, 3.05vw, 44px)** (circle centres ≈ 329 px apart at 1440; Figma ≈ 330). Phones: 2 × 2 equal halves, headings only,
+  **17 px / 400 #14171F**. Contrast on cream: headings 17.2:1, lines 5.95:1. At 1440 English breaks as the Figma; de / fr 2 / 2 / 2 / 2
+  lines, ar 2 / 1 / 1 / 1.
+  - **Dominic's reasons:** generic claims (setup speed, "paid upfront") blend in with every competitor; WhatsApp replies and social
+    posts are concrete things HatchGrab does. "Automate your social media" is kept on purpose — automatic posting is planned (today the
+    posts are made ready to post, and the line says so; Open items 75 (k)).
+  - **Superseded the same day:** landing-page-12's "15-minute setup" (lightning bolt), "Paid upfront" (wallet) and, in the 160 of 210
+    enabled countries without online card payments, "Orders before you open" (clock), chosen by `offersOnlineCardPayments()`. The strip
+    no longer takes a `payments` parameter and `landing-sections.ts` no longer calls the function; the function is untouched.
+- **Getting going (landing-page-13):** large outlined step numbers — 144 px Archivo 700, transparent fill, a 1.5 px #F26B1D stroke
+  (digit ≈ 104 px; phones 56 px, 1.25 px); a 1 px rgba(255,255,255,.2) rule with a 64 × 3 px orange segment above each step (phones
+  40 px; at the right in RTL; Western digits kept); the numbers readable by screen readers (`aria-hidden` removed, `role="list"` on the
+  `<ol>`); a thin white arc at the bottom start kept clear of text. Its title already says "about 15 minutes" (live
+  `landing.steps.title`).
+- **Decorative arcs (landing-page-13; new `decor-arcs.tsx` / `decor-arcs.module.css`):** aria-hidden, `pointer-events: none`, under
+  the content, clipped to their section, mirrored in RTL, never over text (121 points per path sampled in six locales at four widths).
+  Getting going: white 12 %. Card arcs: orange 14 %, **in More on desktop and tablet (≥ 760 px)** — Dominic moved them there because on
+  the all-cream page they stopped abruptly at What it does' edge — and **behind What it does' cards on phones**.
+- **"Make ordering simple for your customers."** (What it does' heading): at most 14em (644 px) from 760 px, balanced — two lines at
+  1440 and 1024 (also in de and fr; Arabic fits one line at 543 px).
+- **Ordering section (landing-page-11):** a new eyebrow **"MADE FOR LIFE ON THE ROAD"** (`landingNew.ordering.eyebrow`, stored in
+  sentence case, 13 / 12 px). Translations avoid repeating the heading's verb: de "Fürs Leben unterwegs", fr "Pour la vie sur la
+  route", ar "لحياة التنقّل على الطريق".
+- **More:** card title **"Automatic schedule import"** (`landingNew.more.importsTitle`, changed in place — a new-landing key only;
+  landing-page-11); creamy glows (#FDEBDD radial to 55 %) on "Stock control" (top-left) and "Certificates & reminders" (bottom-right),
+  mirrored in RTL.
+- **Section backgrounds, final (landing-page-11 as changed by landing-page-12 §8):** header, hero, strip, ordering and What it does
+  cream; More a cream band with white cards on desktop and tablet, **a white band with cream cards on phones**; Getting going navy; See
+  your menu live cream; testimonial white; pricing cream (its GB cream / white switch removed); closing panel **white**; footer navy.
+  Gaps between the same-coloured sections: strip › ordering 168 / 88 → **112 / 64**; ordering › What it does 192 / 104 → **96 / 52**;
+  What it does › More 204 / 120 → **112 / 64** on desktop / tablet (88 at 768), with More's phone top padding back to **64** once its
+  white band returned; pricing › closing back to the 9 Dec spacing (pricing bottom **104** / phones **64**, panel top **120** / phones
+  **64**) once the panel was white again. The table is in §48.
+- **Footer navy:** the new footer uses Getting going's navy, `--hg-navy` **#0F2440** (was the live #0F172A; bottom line #8792A4,
+  4.96:1; landing-page-11). Dominic tried the Figma's **#16314F** across the new landing in landing-page-13 and chose to keep #0F2440;
+  everything was reverted.
+- **Phone tweaks (landing-page-12 §8):** "Choose Photo" sits under the chalkboard animation on phones (28 px below, full width up to
+  480 px); "Which plan is cheapest for me?" tighter on phones — **273 → 221 px** at 390 (de 296 → 244, 320 px 317 → 265; desktop still
+  298 px).
+- **The setup-time wording (landing-page-12):** the interim "15-minute setup" was checked against the page — Getting going already says
+  about 15 minutes; the 60-second lines (the closing panel, the menu-photo eyebrow "INSTANT 60-SECOND CONVERSION", the upload pop-up)
+  describe the menu preview and stay. The live FAQ's "How long does it take to set up?" answer mentions only 60 seconds — Open items 82.
+- **Operator dashboard header:** stays #0F172A — out of scope (Dominic: no changes to kitchen screens, dashboard, Manage).
+- **Translations (live keys never changed):** landing-page-11 — 1 new key (`ordering.eyebrow`) and the `more.importsTitle` rewording,
+  en-GB + the 59 bases (regional files inherit): `landingNew` 110 keys. landing-page-12 — 6 strip keys, en-GB + 59 bases + 7 regional
+  overrides (es-AR, es-PY, es-UY, es-CL, es-PE, es-MX, pt-AO): 116. landing-page-13 — 3 keys (`strip.socialTitle`, `socialLine`,
+  `whatsappLine`) + the es-AR / -PY / -UY voseo "Automatizá tus redes sociales": **119** (OBSERVED count in `messages/en-GB.json`;
+  the report gives no total). Back-translations in `docs/i18n/back/`; `translation-check` 54 / 59 bases exit 0 in landing-page-11 and
+  -12 (fil-PH, hi-IN, ta-LK, ur-PK, vi-VN fail only on 88 receipt / dashboard keys missing before). **Unread keys left behind:**
+  `strip.paidTitle` / `paidLine`, `setupTitle` / `setupLine` (since landing-page-12), `setupFast*`, `paidUpfront*`, `orderAhead*`
+  (since landing-page-13) — Open items 75 (f).
+- **Dev translations without a restart (i18n-dev-reload, §77.13):** the cause was two loaders (`registry.ts`, `messages.ts`) and three
+  module-level caches that never looked at the disk again, so a non-English key stayed on its first copy until a restart. Now, in
+  development only, the server reads `messages/<locale>.json` from disk on each request (new `lib/i18n/dev-files.ts`, 90 lines;
+  dev-only blocks in `lib/i18n/registry.ts` (4) and `lib/i18n/messages.ts` (2) between `i18n-dev-reload:dev-start` / `-end` markers,
+  67 lines added), compiling each message with the same icu-minify precompile the bundle uses (check **a6**). Production byte for byte
+  unchanged — `scripts/i18n-dev-reload-check.cjs` part (a), **34 checks**, all pass (a3: registry 7,471 bytes, messages 3,518, identical
+  to HEAD). Two temporary faults on localhost while it was built, both fixed: raw `{…}` placeholders for a few minutes, then a **500** on
+  `/dev/landing-preview?country=de` (null-prototype plural objects; fixed by a JSON round-trip). Part (b) `--live` has no recorded
+  result. landing-checks-refresh and landing-page-13 confirm de / fr / ar new words showed on refresh with no restart. Client-component
+  words from the bundle, a brand-new namespace and the commit-time sweep still need `split-messages`.
+- **Checks:** landing-checks-refresh brought all 11 landing scripts up to date — lp2 57 ✓ · 20 ✗ → 77 ✓ · 1 ✗ (78 ✓ in the 4th run);
+  lp3 31 · 2 → 33; lp4 37 · 5 → 48; lp5 113 · 1 → 115; lp6 could not start → 63 · 4 → 67; lp7 54 · 15 → 77; lp8 could not start →
+  60 · 14 → 74; lp9 131 · 7 → 138; lp10 233 → 233; lp11 181 · 1 → 182; lp12 216 → 216 — and `OUT=` is now honoured by lp2–lp9.
+  landing-page-12's own run 1 was 172 / 176 (the 4 an RTL check bug, fixed). landing-page-13: **411 / 411**; after it, lp3 33, lp4 48,
+  lp5 115, lp6 67, lp7 77, lp8 74, lp9 138, lp10 233, lp11 182, lp12 212 (its browser part now expects the four fixed items) — all
+  passing; lp2 everything except one intermittent **0.0000285** hero layout shift at 390 (Chromium; passed 2 of 5 runs). The live
+  `/uk`, `/de`, `/ae` stayed pixel-identical in every round.
+- **OBSERVED when applying (11 Dec, read-only, section E):** `grep -n "hg-navy" components/public/landing/landing-brand.css` → line 13
+  `--hg-navy: #0F2440;` ✓; `components/public/landing/` holds `decor-arcs.tsx` and `decor-arcs.module.css` ✓; `i18n-dev-reload:dev-start`
+  at `lib/i18n/registry.ts` lines 25, 66, 165, 192 and `lib/i18n/messages.ts` lines 17, 60, and `lib/i18n/dev-files.ts` exists ✓;
+  `messages/en-GB.json` has `"socialTitle": "Automate your social media"` ✓; `git status` shows `?? components/public/landing/`,
+  `?? lib/i18n/dev-files.ts`, `?? lib/i18n/catalog/landingNew.ts`, ` M lib/i18n/registry.ts`, ` M lib/i18n/messages.ts` (uncommitted),
+  and under `app/(public)` only the Features page reaches the landing folder, through a `NODE_ENV !== 'production'` dynamic import of
+  `features-look` — nothing there renders the new sections ✓. **Differs from the delta, as found:** (1) `grep -rn
+  "offersOnlineCardPayments" components/public/landing` is **not empty** — it matches `LandingPricing.tsx` (lines 9, 18, 69) and
+  `FeaturesPlanTable.tsx` (15, 73, 75, 76), live-rule callers inside the landing folder, plus a history comment in
+  `feature-strip-copy.ts` (27); the strip itself (`FeatureStrip.tsx`, `landing-sections.ts`) does not call it, which is what the entry
+  records; (2) `landingNew` holds **119** keys (counted in `messages/en-GB.json`; no report states the total); (3) the Figma colours in
+  Open items 81 (#FF6B11, #EF8B2C, #16314F) are in no source report — checked by read-only pixel counts of
+  `~/Downloads/landing-design-refs/` and they match; (4) the lp2 "below 0.001 is timing noise" follow-up is in no source report and
+  `scripts/landing-page-2-screens.cjs` has no such tolerance yet — recorded as "written, not yet run"; (5) no section D in the delta.
 
 ## V16.50 — 10 December 2026 — **THE NEW LANDING COMPLETED STANDALONE: PHONE-CAMERA "SEE YOUR MENU LIVE", FEATURE STRIP, ORDERING SECTION, GETTING GOING, PRICING, TESTIMONIAL (EVERY COUNTRY), "MORE THAN JUST ONLINE ORDERING", A SIMPLER UPLOAD POP-UP, THE CLOSING PANEL, A NEW FOOTER AND THE LOGO IN THE LANDING'S ORANGE; A DEV-ONLY "NEW LOOK" SWITCH FOR THE PUBLIC PAGES' HEADER, FOOTER AND COLOURS; THE FEATURES PAGE TIDIED FOR PHONES; EVERYTHING TRANSLATED INTO ALL LOCALES (ALL BACKGROUND WORK, NOTHING LIVE CHANGES)**
 
@@ -32604,8 +32750,10 @@ phone flip are gone, with every 3D transform.)*
   - **≥ 940 px:** the visual on the text's **left** (the start side; right in RTL), the text column 520 px. The visual is one drawing
     600 × 560 design px (board at 0, 70 × 1.95; the phone at x 322 × 1.05, tilted −3°, over the board's end-side frame, every price
     clear of it) shown at **85 %**: 510 × 476 at 1440, centred in its column.
-  - **< 940 px:** text (centred), "Choose Photo", then the visual — 350 × 365 design px (board × 1.1, phone × 0.7 at x 176) at 85 %:
-    297.5 × 310.25 at 390, 374 × 390 at 768.
+  - **< 940 px:** text (centred), ~~"Choose Photo",~~ then the visual — 350 × 365 design px (board × 1.1, phone × 0.7 at x 176) at 85 %:
+    297.5 × 310.25 at 390, 374 × 390 at 768 — **then "Choose Photo"** (V16.51, landing-page-12 §8: moved under the animation in
+    `ChalkboardToMenu.tsx`, 28 px below it, full width up to 480 px; desktop unchanged, the button hidden there). The section is 6 px
+    taller than landing-page-6 measured at 768 and 390 (inferred from this move; landing-checks-refresh).
   - `contain-intrinsic-size` 684 px desktop / 730 px phones (CLS 0).
 - **The drop bar (≥ 940 px):** a white **pill** — 76 px tall, radius 38 px, up to 560 px (520 in its column at 1440), a solid 1.5 px
   border, 28 px start padding — with the camera, "Drag your menu photo here" (bold navy) and the orange "Choose Photo" pill at the
@@ -32679,7 +32827,7 @@ phone flip are gone, with every 3D transform.)*
   everywhere (the WhatsApp reply, the phone, the slots, the tablet).
 - **Checks:** `scripts/landing-hero-4-screens.cjs` (current; the hero-1/2/3 scripts are superseded records).
 
-### The animated feature cards — What it does (V16.47, standalone, not on the landing — current as of V16.48; sample data V16.49; order, heading and compact cards V16.50)
+### The animated feature cards — What it does (V16.47, standalone, not on the landing — current as of V16.48; sample data V16.49; order, heading and compact cards V16.50; two-line heading and arcs on phones V16.51)
 
 - **Files:** `components/public/landing/WhatItDoes.tsx` (server), `WhatItDoesIsland.tsx`, `what-it-does-animator.ts` (arms the cards,
   hands them to the coordinator), `section-motion.ts` (the play rule and the coordinator, shared with the chalkboard),
@@ -32693,6 +32841,11 @@ phone flip are gone, with every 3D transform.)*
   Each card keeps its internal `data-card` number, so `CARD_MS` and the keyframes below still index times = 0, capacity = 1; the
   coordinator orders by screen position, so capacity now plays first. **Compact cards** (landing-page-2): padding 28 px (20 px phones),
   icon box 48 px, icon → title 16 px, title → text 8 px, text → visual 16 px, the grid's top margin 48 px; no fixed heights.
+- **V16.51:** from 760 px up the heading is at most **14em** wide (644 px at 46 px) with balanced wrapping, so it reads "Make ordering
+  simple / for your customers." on **two lines** at 1440 and 1024; de and fr also take two lines; Arabic (543 px) fits on one; phones
+  unchanged (landing-page-13). **On phones (< 760 px) the decorative card arcs sit behind these cards** (on desktop they are in More —
+  "Decorative arcs" below). The band is cream; its padding is clamp(24–40 px) at the top and clamp(40–56 px) at the bottom
+  (landing-page-11's gaps).
 - **Design and copy:** 2-3-1 desktop; 760–1199 px two columns with social spanning; < 760 px one column in reading order; one WhatsApp
   exchange; "Ready", never "Posted". The social-post card's truck is **"Bella Pizza"** (V16.49; was "Luca's Pizza"). **Icons** above the title at ≥ 760 px (No signal beside); beside the title in a 44 px tile below
   760 px. **WhatsApp:** the paragraph first, then the bubbles. **Card titles never hyphenate** (`hyphens: manual`; a word joiner keeps
@@ -32723,14 +32876,16 @@ phone flip are gone, with every 3D transform.)*
   "customers." 2.91:1 (large, V16.50); greyed 17:45 2.43:1 (an "unavailable" depiction); the sketch's orange dates 3.05:1 (decorative);
   the selected slot 3.05:1 (15 px). All in Open items 78.
 
-### The rest of the new landing (V16.50, standalone, not on the landing)
+### The rest of the new landing (V16.50, standalone, not on the landing; brought closer to the Figma V16.51)
 
-Built 9–10 Dec 2026 in `/dev/landing-preview` (landing-ordering-1, landing-page-2 … -10, landing-i18n-1, -2). All server components in
+Built 9–10 Dec 2026 in `/dev/landing-preview` (landing-ordering-1, landing-page-2 … -10, landing-i18n-1, -2; V16.51: landing-page-11,
+-12, -13 — the Figma's feature strip, outlined step numbers and arcs, settled backgrounds). All server components in
 `components/public/landing/` (the More dots are the one extra island); every word from `landingNew.*` or a live key; every size a token
 for the Figma (Open items 81). Rules for every new section:
 - **Type scale (landing-ordering-1):** the hero H1 is the only display size; section titles 46 / 32 px, item titles 22 / 18 px, body
   19 / 16 px, eyebrows 13 / 12 px orange capitals with 0.12em spacing (stored in sentence case, capitalised by CSS). Exceptions as
-  built: the strip's lines 17 px, the More cards (16 / 14.5 px titles, 14 / 12.5 px lines), pricing's figures and small print, the
+  built: the strip (V16.51: headings 24 px / 400 desktop, 17 px / 400 phones; lines 16 px — the Figma's sizes), the More cards
+  (16 / 14.5 px titles, 14 / 12.5 px lines), pricing's figures and small print, Getting going's outlined numbers, the
   hero's pills / note / trust items, the drawings' scaled text.
 - **One orange, one navy (landing-page-2, Dominic 1A):** class `hg-brand` on every new section's root; `landing-brand.css` sets
   `--hg-orange` #F26B1D and `--hg-navy` #0F2440 (the live landing never loads it). Kept on purpose: the hero's "New" pill #C2410C,
@@ -32740,23 +32895,74 @@ for the Figma (Open items 81). Rules for every new section:
   `landing-brand.css`, reaching everything with `hg-brand` and the new footer (`data-new-footer`); a word that does not fit moves
   whole. Line breaks at a real hyphen in a word ("Online-|Bestellung") are allowed.
 - **RTL arrows:** English-copy arrows are drawn "←" on RTL pages (`arrowFor`, `MoreBuiltIn.tsx`); translated keys carry their own.
-- **Backgrounds are fixed per section** (no automatic alternation); pricing is fixed cream. Check neighbours by eye when sections
-  change (Open items 75 (c)).
+- **Backgrounds are fixed per section, neighbours checked by eye** (no automatic alternation; Open items 75 (c)) — whenever a section is
+  added, removed or moved, look at each pair of neighbours. **The final table (V16.51 — landing-page-11, with landing-page-12 §8's
+  phone More and white closing panel):**
 
-**Feature strip** (`FeatureStrip.tsx`, `feature-strip.module.css`, `feature-strip-copy.ts`): directly under the hero. Works on any device
-(live `landing.does.devicesTitle`) — "Phone, tablet, laptop or card machine" · Paid straight to you — "Card payments go to your own
-account" (a wallet) · Set up in minutes — "Snap your menu and start taking orders" (the camera) · No signal? Keep serving (live
-`landing.does.offlineTitle` with its last full stop dropped) — "Ordering pauses automatically". Orange circles with white icons, 64 px
-desktop / 54 px phones. Headings **Public Sans 600**, 22 / 18 px, line-height 1.3, normal spacing (landing-page-9, Dominic 1A / 2B);
-lines 17 px grey. Desktop one row of four — from 1024 px the list is 1320 px wide with `--fs-gap: clamp(40px, 4.6vw, 72px)` (circle
-centres ≈ 335 px apart at 1440, ≈ 325 at 1280; landing-page-10); phones (< 760 px) 2 × 2, headings only (regular weight before
-landing-page-9, now 600), on the hero's cream with no band or borders, rows 18 px apart. Screen-reader list label "What HatchGrab does".
-"Card payments go to your own account" holds in card and non-card countries (the truck's own Stripe account or its own reader).
+  | Section | Background | Gap above it (desktop / phones) |
+  |---|---|---|
+  | Header | cream at 90 % (`rgba(255,249,243,0.9)`) | — |
+  | Hero | cream, its own peach glow at the top | — |
+  | Feature strip | cream | — |
+  | Ordering ("MADE FOR LIFE ON THE ROAD") | **cream** (was white) | **112 / 64** (was 168 / 88): its top padding 96 → 40 px (phones 48 → 24) |
+  | What it does | cream | **96 / 52** (was 192 / 104): ordering's bottom 112 → 56 (phones 56 → 28); What it does' top clamp(48–80) → clamp(24–40) |
+  | More ("EVERYTHING ELSE YOU NEED") | **cream with white cards** on desktop and tablet; **white with cream cards** on phones | **112 / 64** (88 at 768; was 204 / 120, 144 at 768): What it does' bottom clamp(56–100) → clamp(40–56); More's top 104 → 56 (tablet 88 → 48); phones' top **64** (landing-page-11's 24, put back in landing-page-12 once a band edge returned) |
+  | Getting going | navy #0F2440 | — |
+  | See your menu live | cream | — |
+  | Testimonial | white | — |
+  | Pricing | cream — **the cream / white switch is gone** (landing-page-11 removed the `cream` prop from `LandingPricing.tsx` and `landing-sections.ts` and the `.cream` class) | — |
+  | Closing panel | **white**, desktop and phones (landing-page-11's cream reverted in landing-page-12) | **224 / 128**, the 9 Dec values: pricing's bottom **104** (phones **64**), the panel's top **120** (phones **64**) — landing-page-11's halving to 112 / 64 was undone with the band edge |
+  | Footer | navy #0F2440 | — |
 
-**Ordering section** (`OrderingSection.tsx`, `ordering.module.css`, `ordering-copy.ts`, `ordering-photo.ts`, `accent-text.tsx`): a white
-band; the heading "Built for **food trucks,** not restaurants." (`landingNew.ordering.heading`, an `<o>` accent rendered by
-`accent-text.tsx` so `?pseudo=1` works) and the live `landing.does.lede` ("Most ordering systems assume a fixed address, reliable wifi
-and the same hours every week."); no eyebrow (landing-page-8). Desktop two columns, text at the start and the photo at the end; phones
+  Inner cards on the cream are listed in landing-page-11 §2.4 (none changed). The operator dashboard header stays #0F172A
+  (`HEADER_BG` in `lib/brand.ts`, untouched).
+
+**Feature strip** (`FeatureStrip.tsx`, `feature-strip.module.css`, `feature-strip-copy.ts`; **final at V16.51**, landing-page-13): directly
+under the hero, on its cream with no band or borders. **The designer's four items, the same in every country:**
+
+| # | Heading | Icon | Line (desktop only) |
+|---|---|---|---|
+| 1 | Works on any device (live `landing.does.devicesTitle`) | phone handset with an arrow (the Figma's) | "Phone, tablet, laptop or card machine" (`strip.devicesLine`; en-NG's own "…or POS terminal") |
+| 2 | **Automate your social media** (`strip.socialTitle`, new) | share | "Ready to post, every week or day" (`strip.socialLine`, new) |
+| 3 | **WhatsApp auto-replies** (live `landing.does.whatsappTitle`) | WhatsApp-style chat bubble | "Answers while you're on the road" (`strip.whatsappLine`, new) |
+| 4 | No signal? Keep serving (live `landing.does.offlineTitle`, its full stop dropped) | wi-fi off | "Ordering pauses automatically" (`strip.offlineLine`) |
+
+**Why these four (Dominic):** generic claims ("set up in minutes", "paid upfront") blend in with every competitor; WhatsApp replies and
+social posts are concrete things a truck sees HatchGrab do. "Automate your social media" is kept on purpose because automatic posting is
+planned — when it ships, the line under it changes (Open items 75 (k)).
+
+**The Figma styling** (desktop; measured from the 1440 × 2 export, the rest matched by eye — Open items 81):
+
+| What | Now | Before |
+|---|---|---|
+| Circle / icon | **70 px / 30 px** (orange, white icon) | 64 / 28 |
+| Heading | **Public Sans 24 px / 400, #14171F**, line-height 1.2 | 22 px / 600 navy |
+| Circle → heading | **22 px** margin (≈ 29 px to the cap top) | 16 |
+| Line | **16 px / 1.45 / 400, #5D6472**, centred, **no full stops**; 1.5× smaller than the heading | 17 px #6B7280 |
+| Heading → line | **12 px** (≈ 25 px baseline to cap) | 8 |
+| Line width | **max 236 px**; the second item **264 px** (so "Ready to post, every week or day", 243.7 px, stays on one line while "Answers while you're on the road", 244.5 px, breaks — the Figma's second text box is wider) | the column |
+| Column gap ≥ 1024 px | **clamp(32px, 3.05vw, 44px)** — circle centres ≈ 329 px apart at 1440 (Figma ≈ 330) | clamp(40px, 4.6vw, 72px), ≈ 335 |
+
+Line breaks at 1440 in English as in the Figma: "Automate your social / media" and the devices and WhatsApp lines on two lines, "Ready
+to post…" and "Ordering pauses automatically" on one; at 1024 (≈ 220 px columns) every English line takes two. de and fr 2 / 2 / 2 / 2
+lines, ar 2 / 1 / 1 / 1, at both widths. Contrast on the cream: headings 17.2:1, lines 5.95:1. **Phones (< 760 px):** 2 × 2 in **two
+equal halves** (`repeat(2, minmax(0, 1fr))`, 16 px apart, each icon and heading centred in its half — landing-page-12), headings only
+at **17 px / 400 #14171F**, line-height 1.3; circle 54 px, icon 24 px; "No signal? Keep serving" wraps to two lines (≈ 167 px per half
+at 390). Screen-reader list label "What HatchGrab does". Side-by-side shots: `docs/landing-page-13-shots/` (8 PNGs).
+
+**Superseded the same day, recorded briefly:** landing-page-12 had made the items "15-minute setup" (lightning bolt) and, by country,
+"Paid upfront" (wallet; 50 of the 210 enabled countries) or "Orders before you open" (clock; 160) through `offersOnlineCardPayments()`;
+landing-page-11 / earlier: "Paid straight to you" (wallet) and "Set up in minutes" (camera). The strip no longer takes a `payments`
+parameter and `landing-sections.ts` no longer imports or calls `offersOnlineCardPayments()` — the function is untouched and still used
+by pricing and the Features table. Their keys are unread (Open items 75 (f)).
+
+**Ordering section** (`OrderingSection.tsx`, `ordering.module.css`, `ordering-copy.ts`, `ordering-photo.ts`, `accent-text.tsx`): a
+~~white~~ **cream** band (V16.51, landing-page-11); the eyebrow **"MADE FOR LIFE ON THE ROAD"** (V16.51, `landingNew.ordering.eyebrow`,
+stored "Made for life on the road", CSS capitals, orange, 0.12em, 13 / 12 px, the heading 14 / 12 px below it; ~~no eyebrow
+(landing-page-8)~~ — de "Fürs Leben unterwegs", fr "Pour la vie sur la route", ar "لحياة التنقّل على الطريق"; English keeps the
+wording because the heading below says "Built for"); the heading "Built for **food trucks,** not restaurants."
+(`landingNew.ordering.heading`, an `<o>` accent rendered by `accent-text.tsx` so `?pseudo=1` works) and the live `landing.does.lede`
+("Most ordering systems assume a fixed address, reliable wifi and the same hours every week."). Desktop two columns, text at the start and the photo at the end; phones
 text then the photo full width. The photo: Kyle Nieber (@kylenieber), "A group of people standing outside of a food truck", Richmond VA,
 8 May 2023, Unsplash Licence (not Unsplash+; checked 9 Dec), cropped 1600 × 1320 from y 572 (the "Sammich" sign, the "ORDER HERE!"
 window, all six people), `public/landing/ordering/ordering-sammich-queue.jpg`, `next/image` lazy (not preloaded; fetched early, inside
@@ -32764,8 +32970,11 @@ the browser's lazy distance), 4 : 3.3, 16 px radius, `object-fit: cover`; credit
 `landingNew.ordering.queuePhotoAlt` ("Customers queuing at a food truck's serving window"; US English "lining up", es-MX "haciendo
 fila"). Below 360 px Georgian's heading is 29 px (`:lang(ka)`, `--ord-h2`), so "რესტორნებისთვის." (275 px) fits the 280 px column.
 
-**More than just online ordering** (`MoreBuiltIn.tsx`, `MoreBuiltInDots.tsx`, `more-built-in.module.css`, `more-built-in-copy.ts`): a white
-band after What it does. Eyebrow "EVERYTHING ELSE YOU NEED" (`more.eyebrow`); heading "**More than** just online ordering." ("More
+**More than just online ordering** (`MoreBuiltIn.tsx`, `MoreBuiltInDots.tsx`, `more-built-in.module.css`, `more-built-in-copy.ts`): after
+What it does — **V16.51: a cream band with white cards on desktop and tablet** (landing-page-11), **a white band with cream cards on
+phones** (landing-page-12 §8; the swipe row's edge fade white), shadows kept; ~~a white band~~. **On desktop and tablet (≥ 760 px) the
+decorative card arcs sit in this band** (they had stopped abruptly at the cream-to-cream edge with What it does; "Decorative arcs"
+below). Eyebrow "EVERYTHING ELSE YOU NEED" (`more.eyebrow`); heading "**More than** just online ordering." ("More
 than" orange); line "Stock, events, staff and paperwork, all in one place."; "Explore all features →" (→ the country's `/features`,
 "←" in RTL). The eight cards (lucide icons Package, Tag, Lock, Printer, Users, TrendingUp, CalendarCheck, ShieldCheck, aria-hidden):
 - Stock control — "Set a count. Once a dish sells out, customers can't order it."
@@ -32774,22 +32983,34 @@ than" orange); line "Stock, events, staff and paperwork, all in one place."; "Ex
 - Ticket printing — "Print orders to your own Bluetooth or wired printer."
 - Staff logins (live `comparison.features.staff.label`) — "Everyone gets their own login. Every screen stays in sync."
 - Profit & reports — "See what you made at each pitch. Reports ready for your accountant."
-- Schedule imported for you — "Dates on your website? We find and import them, so you don't type them twice. You just approve."
+- ~~Schedule imported for you~~ **Automatic schedule import** (V16.51, `more.importsTitle` changed in place — a new-landing key, not a
+  live one; translations reuse landing-i18n-1's wording; one line at 1440, two at 390 / 320) — "Dates on your website? We find and import
+  them, so you don't type them twice. You just approve."
 - Certificates & reminders — "Keep your certificates in one place. Get reminders before they expire, and send them to festival
   organisers in one tap." (en-US "organizers")
 
-Every card matches a live /features row (landing-page-7 §1). Cards cream #FFF9F3, no border, a very soft navy shadow, 40 × 40 orange
-tile. **≥ 1024 px:** heading and line at the start, the link at the end level with the line, a 4 × 2 grid with 18 px gaps, each row one
+Every card matches a live /features row (landing-page-7 §1). Cards ~~cream #FFF9F3~~ white on desktop / cream #FFF9F3 on phones
+(V16.51), no border, a very soft navy shadow, 40 × 40 orange tile. **Two glows (V16.51, landing-page-11):** "Stock control" (first card)
+has What it does' capacity tint — a radial #FDEBDD from the top-left fading to transparent at 55 % — and "Certificates & reminders"
+(last) the same from the bottom-right; mirrored in RTL (`.tinted` / `.tintedEnd`); on desktop they sit at opposite corners of the grid,
+on phones on the first and last swipe cards. **≥ 1024 px:** heading and line at the start, the link at the end level with the line, a 4 × 2 grid with 18 px gaps, each row one
 height. **760–1023 px:** two columns. **< 760 px:** one sideways row — cards 250 px, 10 px gaps, 14 px radius and padding, a 34 px tile
 beside the title (14.5 px bold navy) and line (12.5 px), all ≈ 118 px tall (the tallest), snap per card, no scrollbar, 20 px start
 padding, a 36 px white trailing fade (`pointer-events: none`), then eight position dots (decorative; the server HTML lights the first;
 the island follows the scroll) and the link. The row is one Tab stop named by the heading; arrow keys move one card (7 presses to the
 last); screen readers hear a list of eight. No "Coming soon" line (Dominic).
 
-**Getting going** (`GettingGoing.tsx`, `getting-going.module.css`): a full-width navy band; the orange eyebrow, heading and line, three
-steps (Build your menu · Add your schedule · Share your link), each under a thin line with a short orange rule and a large outlined
-orange number (120 / 44 px, decorative); three columns on desktop, stacked with the number beside the text on phones. Every string is
-the live `landing.steps.*` key; the live "How it works" stays as the preview's "current" choice. "Getting going" on navy is 5.12:1.
+**Getting going** (`GettingGoing.tsx`, `getting-going.module.css`): a full-width navy band (#0F2440); the orange eyebrow, heading and
+line, three steps (Build your menu · Add your schedule · Share your link); three columns on desktop, stacked with the number beside the
+text on phones. Every string is the live `landing.steps.*` key — the title already says "Get set up and start taking orders in **about
+15 minutes**." (`landing.steps.title`); the live "How it works" stays as the preview's "current" choice. "Getting going" on navy is
+5.12:1. **Step numbers, V16.51 (landing-page-13, the Figma's outlined numerals):** 144 px Archivo 700, transparent fill, a 1.5 px
+#F26B1D `-webkit-text-stroke` (digit ≈ 104 px tall; the Figma's ≈ 117, a heavier face — Open items 81); ≈ 34 px under the rule
+(padding-top 24 → 14 px), ≈ 29 px above the step title (its margin 24 → 0); the rule a 1 px rgba(255,255,255,.2) line across the
+column with a **64 × 3 px** orange segment at its inline start (was 72; Figma ≈ 65). Phones: 56 px, 1.25 px outline, a 52 px column, a
+40 px segment. Western digits in Arabic, the segment at the right. **Readable:** the step text does not say its number, so the number
+is no longer `aria-hidden`; the `<ol>` has `role="list"` (WebKit drops list semantics when markers are hidden). ~~(120 / 44 px,
+decorative)~~. A white arc sits at the band's bottom start ("Decorative arcs" below).
 
 **Testimonial** (`TestimonialNew.tsx`, `testimonial.module.css`): a white band, everything centred, the logo above the text at every
 width: the Pizzeria Gusto logo (`public/gusto-logo.png`, `next/image`, lazy, alt "Pizzeria Gusto", **88 × 64** — the live 76.8 × 56
@@ -32817,7 +33038,9 @@ spans (landing-i18n-2). ⛔ It **copies** `components/pricing/PricingSection.tsx
 until the old section is deleted (Open items 75 (b)).
 
 **Closing panel** (`ClosingPanel.tsx`, `closing.module.css`, `closing-copy.ts`): white (the design's cream-to-peach glow removed), the same
-on phones. "Try it with your **own menu**" (46 / 32 px), "See your menu working in under 60 seconds. No signup. No card.", the big orange
+on phones — V16.51: landing-page-11 made it cream, landing-page-12 §8 put it back to **white (#FFFFFF)** with the 9 Dec spacing
+restored (pricing's bottom padding 104 px, phones 64; the panel's top 120 px, phones 64); "own menu" and "Send us a message" are 3.05:1
+again (Open items 78). "Try it with your **own menu**" (46 / 32 px), "See your menu working in under 60 seconds. No signup. No card.", the big orange
 "Upload my menu →" (live `landing.hero.cta`, the new pop-up), the three live trust items with icons (the free months only where offered;
 "First 3 months completely free, everything unlocked" centred within its item), and "Got a question? **Send us a message**" →
 `/contact?topic=General%20Enquiry` (`contactHref('general')`, the footer's Contact). `/contact` picks its brand by host: Village Foodie
@@ -32837,7 +33060,11 @@ published — only you can see it." The request is the live pop-up's (POST `/api
 and errors. The live landing and the preview's "current" sections keep the live pop-up (`DemoUpload.tsx`, unchanged).
 
 **The new footer and the landing logo** (`LandingFooter.tsx`, `footer.module.css`; `public/logos/hatchgrab-wordmark-landing.svg`,
-`-landing-white.svg`): the logos are the original artwork with #EF8B2C → #F26B1D (navy #16314F kept; white version for the dark
+`-landing-white.svg`). **V16.51 — the footer's navy is #0F2440**, Getting going's (landing-page-11; was the live #0F172A), its bottom
+line #8792A4 (4.96:1); white 15.59:1, link grey #C3CAD8 9.48:1, orange 5.12:1. The Figma's navy **#16314F** was tried on the whole new
+landing in landing-page-13 (footer bottom line #939EAF) and **reverted** at Dominic's word ("change back to the other blue"); only
+comments in `landing-brand.css`, `footer.module.css` and `getting-going.module.css` record the try. The live footer and the operator
+dashboard header (#0F172A, `HEADER_BG`) are untouched. The logos are the original artwork with #EF8B2C → #F26B1D (navy #16314F kept; white version for the dark
 footer), used **only** in the new header, the hero's tablet drawing and the new footer; the favicon, app icons and the six original
 logo files are unchanged (SHA-256 in `docs/landing-page-4/checks.json`). The footer is a copy of the live `components/landing/LandingFooter.tsx`
 (not edited): desktop identical to the live one but the logo (0 differing pixels elsewhere); **phones (< 760 px;** the stylesheet
@@ -32845,6 +33072,23 @@ repeats the live 721–759 px rules) the wordmark centred at 32 px; the App Stor
 apart, 40 px tall at their own ratios (`StoreBadges`, artwork untouched); Product / Company / Legal at the start / centre / end as a
 wrapping flex row (landing-i18n-2: a column moves to the next line instead of scrolling the page — Russian, French, Georgian,
 Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill centred; RTL mirrors the columns.
+
+### Decorative arcs (V16.51 — landing-page-13, standalone, not on the landing)
+
+- **Files:** `components/public/landing/decor-arcs.tsx` + `decor-arcs.module.css` (new). Thin arcs from the Figma, drawn as SVG.
+- **Every arc layer** is `aria-hidden` and `pointer-events: none`; covers its section (`position: absolute; inset: 0; overflow:
+  hidden`) **under** the content (layer z-index 0, content 1, the section `position: relative; isolation: isolate`); out of the flow
+  (no layout shift); anchored to the inline start / end and mirrored with `scaleX(-1)` in RTL; marked `data-decor-arcs` (check scripts
+  leave it out of padding and "outside the section" measurements).
+- **Getting going:** one white arc at 12 % opacity, 1.5 px, at the bottom start — desktop a circle r 370 px at most 110 px tall, inside
+  the band's 120 px bottom padding wherever step text can be; phones r 225 px, at most 55 px inside the 64 px padding. The Figma's arc
+  is larger and crosses step 1's text; **"never over text" wins**, so ours is lower and flatter (Open items 81).
+- **Card arcs:** a double arc at the bottom start and one at the bottom end, orange at 14 %, 1.5 px, r 520 / 510 and 580 / 570 (≈ 256–
+  277 px tall at the edges). **≥ 760 px: in More** (Dominic: on the all-cream page they had stopped abruptly at What it does' edge);
+  **< 760 px: behind the What it does cards** (More is a white band with its link at the bottom there). They pass behind the opaque
+  white cards and never over visible text.
+- **Checked:** every visible arc path sampled at 121 points — no point inside a text box not on an opaque card, in en / ng / de / fr /
+  ar / eg at 1440 / 1024 / 390 / 320 (`scripts/landing-page-13-screens.cjs`).
 
 ### The "new look" switch for the marketing pages (V16.50 — site-look-1, -2, landing-page-10; dev only, OFF in production)
 
@@ -32902,21 +33146,33 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
 - **760 px and up:** the live table with descriptions, minus the trial column, the note above (checked at 1440 / 1280 in
   landing-page-10: new header and footer, three plan columns, no #EF8B2C anywhere).
 
-### The new landing's words — `landingNew` (V16.50 — landing-i18n-1, -2, landing-page-10)
+### The new landing's words — `landingNew` (V16.50 — landing-i18n-1, -2, landing-page-10; V16.51 — landing-page-11, -12, -13)
 
-- **109 keys** in the `landingNew` namespace (102 landing-i18n-1 + 3 landing-i18n-2 + 4 landing-page-10), resolved in **114 / 114**
-  locales; en-GB and the 59 language bases carry every key, regional files only their differences (English: Pickup / card reader /
+- ~~**109 keys**~~ **119 keys at V16.51** (OBSERVED in `messages/en-GB.json`) in the `landingNew` namespace (102 landing-i18n-1 + 3
+  landing-i18n-2 + 4 landing-page-10 = 109 at V16.50; + 1 landing-page-11 `ordering.eyebrow` = 110; + 6 landing-page-12 strip keys =
+  116; + 3 landing-page-13 `strip.socialTitle` / `socialLine` / `whatsappLine` = 119; landing-page-11 also changed `more.importsTitle`
+  in place), resolved in **114 / 114** locales; en-GB and the 59 language bases carry every key, regional files only their differences (English: Pickup / card reader /
   EFTPOS …; Spanish voseo in es-AR / -UY / -PY; es-MX's own words). Each copy file builds its words with `…CopyFor(locale)`
   (`heroCopyFor`, `chalkboardCopyFor`, `whatItDoesCopyFor`, `moreBuiltInCopyFor`, `orderingCopyFor`, `closingCopyFor`,
   `featureStripOwnCopyFor`, `featuresTableCopyFor`, `landingHeaderCopyFor`, the pop-up's copy); the English constants equal the en-GB
   output.
 - **Route:** en-GB → the 59 bases → sparse regional overrides → back-translations in `docs/i18n/back/<locale>.json` →
   `scripts/translation-check.cjs` per locale → `scripts/split-messages.cjs` (writes `messages/ns/<locale>/landingNew.json` and
-  `lib/i18n/catalog/landingNew.ts`). **The dev server caches each language's words** (`lib/i18n/registry.ts`: a loader never replaces
-  words already there) — restart it before checking non-English pages.
+  `lib/i18n/catalog/landingNew.ts`). ~~**The dev server caches each language's words** (`lib/i18n/registry.ts`: a loader never replaces
+  words already there) — restart it before checking non-English pages.~~ ⛔ V16.51: no restart — since i18n-dev-reload the dev server
+  reads `messages/<locale>.json` from disk on each request (§77.13); landing-checks-refresh and landing-page-13 saw the German, French
+  and Arabic words on refresh (0 "skipped — waiting for restart").
+- **V16.51 rounds:** landing-page-11 — `ordering.eyebrow` and the `more.importsTitle` rewording in en-GB and the 59 bases (regional
+  files inherit); translation-check 54 / 59 bases exit 0 (fil-PH, hi-IN, ta-LK, ur-PK, vi-VN fail only on the 88 receipt / dashboard
+  keys already missing before). landing-page-12 — the 6 strip keys in en-GB, the 59 bases and **7 regional files** (es-AR, es-PY,
+  es-UY, es-CL, es-PE, es-MX, pt-AO), back-translations for the same; translation-check the same 54 / 59. landing-page-13 — the 3 new
+  strip keys in English and the 59 bases by hand (register matched to each language's strip lines, "WhatsApp" kept, no full stops),
+  voseo `socialTitle` "Automatizá tus redes sociales" in es-AR / -PY / -UY, `split-messages` re-run (63 namespace files); all 114
+  locales resolve them, no non-English locale keeps the English, live keys outside `landingNew` unchanged.
 - **Live keys are never changed** (0 in all three rounds, by fingerprint); a near-miss gets a new key beside it (e.g.
   `ordering.heading` beside `landing.does.title`, `upload.emailNote` beside `demoUpload.emailNote`, `features.soon` beside
-  `planTable.cell.comingSoon`). Unread now: `ordering.photoAlt`, `features.trialNote` (Open items 75 (f)).
+  `planTable.cell.comingSoon`). Unread now: `ordering.photoAlt`, `features.trialNote`; V16.51 the strip's `paidTitle` / `paidLine`,
+  `setupTitle` / `setupLine`, `setupFast*`, `paidUpfront*`, `orderAhead*` (Open items 75 (f)).
 - **Sample data stays sample:** "Bella Pizza", the customers' names, "Market Square", English post dates in English locales, 24-hour
   card and hero times, £ hero prices; dish names localised (it "Diavola", de "Pepperoni-Salami"; ham → turkey in ar, chicken in South
   Asian languages, chicken ham in ms). Excused English: "Pizzeria Gusto", "Facebook", "Instagram", dev labels, photo credits.
@@ -38339,7 +38595,8 @@ revisit when a non-English language is added.
   - `messages/en-US.json` holds **only** the keys whose US wording differs. It is deep-merged over en-GB per namespace, and an array counts as a leaf. ⛔ *V16.3: so are `messages/en-IE.json` (6 keys), `en-AU.json` (107) and `en-NZ.json` (22), OBSERVED 21 Oct (§82.4).*
 - **The catalogue split is generated:**
   - `scripts/split-messages.cjs` writes `messages/ns/<locale>/<ns>.json` and `lib/i18n/catalog/<ns>.ts`. Each catalog file calls ~~`registerNamespace(ns, base, { 'en-US': enUS })`~~ ⛔ Corrected V16.3 — `registerNamespace(ns, base, { 'en-US': enUS, 'en-IE': enIE, 'en-AU': enAU, 'en-NZ': enNZ })`, listing only the locales that override that namespace (the split is sparse: a namespace file is written only where something is overridden).
-  - Both are marked "generated — do not edit". The script runs from `predev` and `prebuild`.
+  - Both are marked "generated — do not edit". The script runs from `predev` and `prebuild`. *(V16.51: in development, server-rendered
+    words no longer wait for it or for a restart — §77.13.)*
   - ~~Every locale is imported **statically**.~~ ⛔ Corrected V16.4 — every **English** locale is imported statically; a language base
     (fr-FR) is loaded only for its own visitors (`registerLanguage` / `ensureLanguage`, languages-1; §83.8). Per-locale lazy loading was built in Phase 1e and reverted the same day: it saved about 1.5 KB gz and made a US truck's Manage fetch 37 chunks (DECIDED 16 Oct).
 - **Client code:**
@@ -38436,6 +38693,59 @@ revisit when a non-English language is added.
 - **Harnesses:** `legal-languages-1.cjs` (220), `legal-languages-1-audit.cjs` (28/28), `legal-languages-1-screens.cjs`
   (20, WebKit 390: Latin, Greek, Cyrillic, CJK, Arabic), `legal-languages-1-payments.cjs` (3, by hand: the sweep's screen
   refuses any file naming the payment provider).
+
+## 77.13 New keys in development — no restart (i18n-dev-reload, V16.51 — 10 December 2026; not committed, not deployed)
+
+- **The old cause:** two loaders and three caches, all module state in the running server, none looking at the disk again.
+  `lib/i18n/registry.ts` (what `translatorFor`, `messagesOf`, `languageWords` / page seeds read — the whole new landing, emails,
+  tickets): `wordsOf()` ran a language's loader once and **stored the words over the loader**; on a hot reload the re-run catalog
+  module's `registerLanguage` **refused to replace** words already there; `MERGED` kept every merge. `lib/i18n/messages.ts`
+  (`messagesFor`: next-intl's `getRequestConfig`, `getTranslations`): en-GB a static import, every other file a loader that `fileOf()`
+  ran once and stored over itself, `CACHE` kept every merge. So an English key sometimes showed after a hot reload (a re-run
+  `registerNamespace` does replace the English base and clear `MERGED`), but a German, French or Arabic key stayed on its first copy
+  until the process restarted — and `predev` re-ran `split-messages` on that restart.
+- **What dev reads from disk now:** when `process.env.NODE_ENV !== 'production'`, on the server, both loaders read the **authored**
+  files `messages/<locale>.json` on each request. **`lib/i18n/dev-files.ts`** (new, 90 lines; the only file that touches the disk):
+  `devMessageFile()` (re-parses only when the file's mtime or size changes, otherwise returns the same object — nothing re-merged while
+  unchanged; a file caught mid-write keeps its last good words), `devNamespaceFile(locale, ns)` (one namespace of an authored file —
+  exactly what `split-messages` writes, so no split is needed), `devFileReading`. It compiles every message with the same
+  `icu-minify/compile` that `next.config.ts`'s `experimental.messages.precompile: true` applies to the bundle (loaded from
+  `node_modules` at run time), drops objects holding no message as next-intl does, and passes the result through JSON once (icu-minify's
+  plural objects have null prototypes, which React refuses to pass to client components). It imports nothing: `node:fs` / `node:path`
+  come from `process.getBuiltinModule` at run time; if they or the compiler can't load, the reader switches itself off and the server
+  loads as before. `registry.ts`: `namespaceMessages()` hands over to `devNamespaceMessages()` and `wordsOf()` returns the file's words
+  without storing them; `messages.ts`: `messagesFor()` hands over to `devMessagesFor()`. The kitchen screen, dashboard and Manage read
+  through the same loaders, so in development their words come from disk too (nothing else in them changed).
+- **So, in development:** edit `messages/<locale>.json` and refresh — every server-rendered word (the new landing, every
+  `translatorFor` / `getTranslations` / page seed, every language) shows with **no restart and no split**. Cost: one `stat` per authored
+  file per lookup; a changed en-GB (≈ 6,200 messages) recompiles in a fraction of a second.
+- **What still needs `node scripts/split-messages.cjs`:**
+  - **Words client components render in the browser** — English words read by `useT` in a client component, and a language's namespace
+    the page did not seed and loads on demand — come from the generated `messages/ns/…` JSON inside the bundle. Run the split, then
+    refresh (Turbopack hot-reloads the JSON; still no restart).
+  - **A brand-new namespace** (a new top-level key) — the split writes its new catalog module, and code must import it.
+  - **The commit-time sweep** — the generated files are committed, so the split (and `split-messages --check`) still runs before a
+    commit. `predev` / `prebuild` still run it.
+- **Production unchanged:** every dev addition sits between `/* i18n-dev-reload:dev-start */ … /* i18n-dev-reload:dev-end */` markers —
+  4 blocks in `registry.ts`, 2 in `messages.ts` (67 lines added, 0 removed or changed) — and each is a declaration or opens with the
+  literal `process.env.NODE_ENV !== 'production'` test, which Next inlines at build so the branch is dropped; `dev-files.ts` returns at
+  its first line in production and in the browser. Production keeps the same path, caches (`MERGED`, `CACHE`, the loader-to-words swap)
+  and makes no extra file reads.
+- **Guarded by `scripts/i18n-dev-reload-check.cjs`** — part (a), offline (read-only `git show` + esbuild), **34 checks, all pass**: a1
+  the files minus the marked blocks equal HEAD; a2 each block is declarations only or opens with the `NODE_ENV` test; a3 production
+  bundles of both loaders **byte-identical** to HEAD (registry 7,471 bytes, messages 3,518), no fs, no `dev-files`; a4 runtime —
+  production ignores an edited file and calls `process.getBuiltinModule` 0 times, development shows an edited German value, a new
+  German key and a new English key on the next call with no split; a5 the old cause reproduced on HEAD's registry; **a6** `next.config.ts`
+  still precompiles and the dev reader's tree for en-GB (6,221 messages, 3,908 compiled nodes), en-US, de-DE, fr-FR, ar-SA, ja-JP equals
+  next-intl's own loader output leaf for leaf and prototype for prototype — **if precompile is ever switched off, a6 fails until the
+  reader is changed to match.** Part (b) `--live` (a key removed and re-added in en-GB, a probe key in de-DE, every edit undone as a
+  one-key change, `split-messages --check` after) has **no recorded result** (Open items 70). In practice landing-checks-refresh and
+  landing-page-13 saw German, French and Arabic words on refresh with no restart.
+- **Two temporary faults on localhost while it was built** (the running server hot-reloads `lib/i18n/*`): the first version read raw
+  JSON, so for a few minutes a placeholder or plural read through the dev path could show unformatted (`{count}`); the second compiled
+  but kept the null-prototype plural objects, so for a few minutes `/dev/landing-preview?country=de` returned **500** ("Only plain
+  objects … can be passed to Client Components … null prototypes are not supported"). Fixed by the JSON round-trip; a6 now compares
+  prototypes, so a repeat fails the check rather than a page.
 
 # 78. Outreach — instant Send, refusals, template formatting and the screenshot match (V15.9 — 15 October 2026)
 
