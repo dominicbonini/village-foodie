@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V16.51
+HatchGrab Engineering Reference Manual · V16.52
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 16.51**
+**Version 16.52**
 
 December 2026
 
@@ -131,9 +131,9 @@ state** (every word, drawing and style in the HTML), plus **one tiny client isla
 on any extra font and `import()`s the section's animator. No animation code or decorative font may load with the first screen.
 Animations use transform / opacity / clip-path only, run once, and are skipped for reduced motion, Save-Data and 2G (Save-Data / 2G
 also skip the extra font). Sections take `locale`, `dir` and a typed `copy` object, use logical properties, mirror directional
-motion for RTL, and must wrap cleanly with +35 % text (`?pseudo=1`). Animated units play only when properly in view (≥ 90 % visible, or ≥ 85 % of a short viewport, held 150 ms) and **one at a time on screen** through the page's coordinator (`playInTurn`), in reading order; a unit that leaves the screen never blocks the next. Each plays **once per visit** (no replay on re-entry). A state's start styles must hold through the playing state until the animation that changes them begins — a `forwards`-fill animation does not cover the time before its delay. *(Appended V16.48.)* The hero is the exception to the in-view rule: it is ready only when its whole device drawing has been ≥ 99 % visible for 400 ms (the 85 % rule if the drawing is taller than the viewport), and it is the coordinator's first, priority unit. *(Appended V16.49.)* New-landing text never hyphenates (hyphens: none); every "→" in new-landing links mirrors in RTL; live message keys are never changed for the new landing — new keys are added instead; new marketing-page looks go behind the dev-only new-look switch, never onto live pages directly. *(Appended V16.50.)* New-landing check scripts are updated in the same round as any deliberate design change they check, so a failing check always means a real problem; tiny timing-only measurements are given a stated tolerance rather than left failing. *(Appended V16.51.)*
+motion for RTL, and must wrap cleanly with +35 % text (`?pseudo=1`). Animated units play only when properly in view (≥ 90 % visible, or ≥ 85 % of a short viewport, held 150 ms) and **one at a time on screen** through the page's coordinator (`playInTurn`), in reading order; a unit that leaves the screen never blocks the next. Each plays **once per visit** (no replay on re-entry). A state's start styles must hold through the playing state until the animation that changes them begins — a `forwards`-fill animation does not cover the time before its delay. *(Appended V16.48.)* The hero is the exception to the in-view rule: it is ready only when its whole device drawing has been ≥ 99 % visible for 400 ms (the 85 % rule if the drawing is taller than the viewport), and it is the coordinator's first, priority unit. *(Appended V16.49.)* New-landing text never hyphenates (hyphens: none); every "→" in new-landing links mirrors in RTL; live message keys are never changed for the new landing — new keys are added instead; new marketing-page looks go behind the dev-only new-look switch, never onto live pages directly. *(Appended V16.50.)* New-landing check scripts are updated in the same round as any deliberate design change they check, so a failing check always means a real problem; tiny timing-only measurements are given a stated tolerance rather than left failing. *(Appended V16.51.)* The new landing's sample data (prices, currency format, customer names, times, the sample truck "Forno Lupo") comes from one per-country source, `components/public/landing/sample-data.ts`; no section hard-codes a £ amount, an English customer name or a 24-hour collection time, and every sample price is the UK base × the generated price level × the rate (`sample-price-levels.ts`, never edited by hand — overrides live in `scripts/landing-local-1-levels.cjs`). *(Appended V16.52.)*
 
-# Open items (V16.51, 11 December 2026) — THE ONLY CURRENT LIST
+# Open items (V16.52, 14 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -569,6 +569,15 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
       and lp8 read their `baseline-before.json` from their own docs folder whatever `OUT` is). Points carried: More's phone cards are
       134.75 px in English (cap raised to 136, 153 pseudo-localised); lp6's +6 px below 940 px is inferred (Choose Photo under the
       animation), not documented; lp4 / lp5's git-diff guards leave out the frame and the Features page until those are committed.
+    - **(V16.52) Added to the current list:** `landing-local-1-screens.cjs` — the per-country sample data, every landing country at
+      390 and 1512 in Chromium plus the nine screenshot countries in WebKit: **4,781 / 0** (landing-local-1b; 4,343 / 0 at
+      landing-local-1); `docs/landing-local-1/checks.json` holds every result; a partial run (`ONLY=…`) merges into it. **Last recorded
+      runs in landing-local-1 / -1b:** `landing-hero-4-screens.cjs` **63 / 0** (its names now the initials, and "Forno Lupo");
+      `landing-page-14-screens.cjs` **422 / 0** (run into a scratch folder; landing-page-14 itself is not yet in this manual —
+      manual-v16-52 Flags); `landing-i18n-2-check.cjs --static` **10 / 14** — the 4 failures predate landing-local-1 (two
+      INVALID_MESSAGE probe errors, a missing landing-i18n-1 baseline folder, the What it does / Ordering English snapshot changed by
+      landing-page-10): **refresh it** (V16.47 rule). `landing-hero-3-screens.cjs` and `landing-i18n-1-check.cjs` had "Bella Pizza"
+      renamed but stay superseded and stale (old names, £ figures); not run.
 71. **The landing's font families:** the live landing already loads 3 (Archivo, Public Sans, Courier Prime) against §87.1's "≤ 2";
     Caveat (late-loaded) is the one agreed exception. Settle the rest when the redesign is built.
 72. **The animated feature cards ("What it does")** — design on the canvas; ~~build when the Figma arrives;~~ built standalone (V16.47,
@@ -586,7 +595,10 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     Square 5pm–9pm.) (V16.50: the card order is now **Set your kitchen capacity** first — with the soft tint — then **Customers choose
     collection times** (landing-page-10; each card keeps its `data-card` number and timing); the cards are compact (landing-page-2);
     ~~"Explore how online ordering works →"~~ removed (landing-page-8); the translation round kept the cards' 24-hour 17:15 sample
-    times, so the 12-hour question is still open.)
+    times, so the 12-hour question is still open.) (V16.52: the sample truck is **"Forno Lupo"** — ~~"Bella Pizza"~~, Dominic Q1 B,
+    landing-local-1b — and the time pills now go through `formatSlot`, so a 12-hour country shows "5:15 PM". landing-local-1's
+    overflow checks cover the hero and the chalkboard only, not What it does, so the 320 px fit of 12-hour pills is **still
+    unmeasured**.)
 73. **The demo (demo-kitchen-2 / -3 / -4, all on `batch-2`, NOT deployed; §55 "The demo, rebuilt on the real dashboard"):**
     - 🔴 **Deploy `batch-2`** — demo-kitchen-2, -3 and -4 go out together. Migrations `20261153` and `20261154` are already run
       (additive). Nothing of the three is live until then: not the dashboard walkthrough, the follow-up email, "Questions?", or the
@@ -601,6 +613,12 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
       support inbox (its row was deleted, 7 Dec).
     - **Kept as built (Dominic, 7 Dec):** demo orders are Ready only (auto-accept); the Manage button stays on demo rows in
       Admin › Trucks (it carries the token, behind the admin sign-in).
+    - **(V16.52) demo-v3-1 and demo-v3-2 are on `batch-2` too** (§55 "The demo, v3"), uncommitted except migration `20261155`
+      (`94cb3b58`, run on the live database, additive). They go out in the same deploy. Until then the live demo is still the
+      pre-demo-kitchen one: email first, 24-hour life, the old pop-ups. **The read-only check of `20261155` is still owed** (item 90).
+    - **(V16.52) Privacy:** the Privacy Policy's demo paragraph was rewritten for demo-v3-1 (Last updated 14 December 2026; English and
+      the 54 used bases): no email needed; an email given in the demo is used to send the link and may be used to follow up; demos
+      kept 7 days, or 14 if kept. The "24-month copy of a question" point above still stands.
 74. **Harness note — `scripts/fixtures/demo-kitchen-2-pairs.json` / `-all.json`:** regenerated from the diff `de650ec7` → the working
     tree; the generator is not in the repo (a session scratch script). Rebuild one (difflib hunks, each `after` unique, verified by
     undoing) if those files change again.
@@ -632,7 +650,9 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     - (j) **OBSERVED V16.50 — the upload pop-up's privacy line is still the short one.** The V16.50 delta records Dominic's answer **1B**
       (keep "…and may contact you about setting up HatchGrab"), but the code shows "We'll email you your demo link." + "Privacy policy"
       (`landingNew.upload.emailNote`, landing-page-5's 1A as built). To apply 1B: a new key (the live `demoUpload.emailNote` has the full
-      sentence with its own link markup), translated in every locale. **Still open at V16.51.**
+      sentence with its own link markup), translated in every locale. **Still open at V16.51.** ⛔ **V16.52: moot** — demo-v3-1
+      (Dominic, 14 Dec) took the email field and the tips tick box out of both upload pop-ups; the line under the button is now just
+      "Privacy policy", and `landingNew.upload.emailNote` was removed from every message file (`landingNew` 118 keys, OBSERVED).
     - (k) **(V16.51) When automatic social posting ships,** change the line under "Automate your social media" (`landingNew.strip.socialLine`,
       today "Ready to post, every week or day") to say the posts go out by themselves (e.g. "Posts go out on their own, every week or
       day") in every locale. The heading is kept on purpose because automatic posting is planned (Dominic).
@@ -711,6 +731,75 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
 82. **The live FAQ's setup answer** (V16.51) says only "Upload a photo of your menu and see it working in under 60 seconds…" — the new
     landing's Getting going title now says "about 15 minutes" (live `landing.steps.title`). Dominic will add "Most trucks are set up in
     about 15 minutes." to that answer **himself in the FAQ admin** (database content, live — not a code or message change).
+    ⛔ **V16.52: superseded by item 83** — faq-email-1 (Dominic, Q2 A, 14 Dec): **both** "How long does it take to set up?" rows (…0006
+    for card-payment countries, …1006 for pay-at-truck countries) get "Most trucks are ready to take orders in about 15 minutes." in the
+    one guarded FAQ migration.
+
+**Added V16.52 (the demo v3, the event shown once, the FAQ email, sample data per country, operator accounts):**
+83. 🔴 **The FAQ migration — waits for Dominic's deploy** (faq-email-1 §10; Q1 A, Q2 A). The deployed code does not know `{email}`:
+    changed earlier, the live check would hide the question in every country within the hour. **After Dominic says the code is
+    deployed:** one guarded migration, committed alone and run with `db-migrate.cjs`, each statement guarded on the row's current
+    text and changing exactly one row, in one transaction:
+    - `fa000002-0000-4000-8000-000000000027` "What help can I get if something goes wrong?": `hello@hatchgrab.com` → `{email}`, nothing else;
+    - `d9d5ce32-0acd-48f9-9474-9cf40653fbb5` "How do I get started?": publish it (status `published`, `published_at` now; guarded on
+      its exact English and `show_in` `all`);
+    - `fa…0006` and `fa…1006` "How long does it take to set up?": "Most trucks are ready to take orders in about 15 minutes."
+    **Then, after the hourly translation (:25):** the FAQ check, the public pages (`FAQ_EMAIL_PAGES=1 node
+    scripts/faq-email-1-screens.cjs`: /uk /es /mx /fr /de /br /tr, their FAQPage JSON-LD, /llms.txt, the `b-faq-*.png` screenshots).
+    The 57 translation rows of …0027 still hold the literal address until retranslated.
+84. **`/api/admin/create-operator` should save the email trimmed and lowercased** — a one-line fix, **not done** (Dominic: later,
+    separately). Today it stores the email as typed (OBSERVED: `email` passed straight to `auth.admin.createUser` and `operators`), so a
+    capital letter breaks "Forgot password" (it looks up `email.toLowerCase().trim()` and silently finds no one) and the change-email
+    "already taken" check. Pizza Pasta Mondo On Tour hit it on 14 Dec (fixed in data by `20261156`). Optional, same route: the operator's
+    display name is `email.split('@')[0]` with its capital ("Pizzapastamondoontour1").
+85. **Admin "Create account" makes a truck but no login.** It should create the owner's login too, or clearly prompt for the second
+    step (Admin › the truck › Edit › "+ Create operator account"). Until then a truck made in Admin has `operator_id` NULL and nobody
+    can sign in; Manage › Team shows the contact email in the owner row (`ownerEmail || truck.contact_email`), which looks like a
+    login but isn't (mondo-account-1). Mockup first.
+86. **The Manage link's name part is cut mid-word** (e.g. "pizza-pasta-mondo-on-tou-…"): `lib/provision-truck.ts`
+    `dashboard_token = suffixed.slice(0, 24) + '-' + 12 hex` (OBSERVED, line 367). Cosmetic; decide later.
+87. **Add order: choose the layout automatically by item count** (planned; the cut-off is not decided).
+88. **Menu import: several pages with duplicate detection, and the Manage import's second page not loading** (planned; a mockup next).
+89. **The seven switched-off countries were not checked for landing-local-1** — mx, ke, gh, ph, bb, ci, vn redirect to /uk, so the
+    preview can't load them. Their prices are in landing-local-1 §4 and pass the static checks; run `landing-local-1-screens.cjs` with
+    `ONLY=` for each when it is switched on (Mexico is a main market).
+90. 🔴 **The read-only check of migration `20261155`** (demo-v3-1 §9, demo-v3-2 §5): the Supabase connector would not connect in either
+    round; `db-migrate.cjs` has no query mode by design. When it connects: `demo_sessions` has `device` (with
+    `demo_sessions_device_check`: null or 'phone' / 'laptop'), `companion_order_key`, `companion_after_key` (text, nullable), and
+    `demo_events_event_check` lists `email_given` among its 13 values. The SQL is in demo-v3-2 §5.
+91. **Event bar follow-ups (event-once-1 / -2), all cosmetic, Dominic's call:**
+    - on a 320 px phone the dashboard bar has 93 px for its line, so tomorrow's event reads "Tomorrow · …" with the date cut (later
+      days fit) — showing just "Tomorrow" on phones is a one-word change;
+    - a long venue truncates on the phone bar and the times run off the end (as the old phone line did; the bar is now the only place
+      they appear);
+    - at 390 px a long private name truncates in the Manage event heading ("Sarah & Tom's wedding — Pr…");
+    - the kitchen bar has never shown a custom event type's label;
+    - **dev only:** a fresh browser with no truck saved shows "Can't take orders on this device right now" (React's dev double-mount
+      aborts the first read); production unaffected;
+    - unread message keys kept (live): `dashboard.orders.eventFinishedAt`, `kds.banner.recentlyClosed`, `kds.banner.mismatchBodyAt`,
+      `kds.banner.today`, `kds.banner.onDate`, `addOrder.futureEventSelected`, `addOrder.change`, `addOrder.today`, `addOrder.tomorrow`.
+92. **FAQ `{email}` follow-ups (faq-email-1 §9):**
+    - an alias change shows on pages served from the marketing shared cache only after the next FAQ, country or plan write (or a cache
+      refresh) — the cache has no time limit and the Inbox settings don't refresh it;
+    - the address is plain text, not a `mailto:` link (FAQ answers are plain text everywhere);
+    - the contact page, the emails' Reply-To and the terms still say hello@; `countryEmail` is the one function to call if they should
+      follow the rule;
+    - aliases no country reads: kumusta@ (fil), namaste@ (hi; India's pages are en-GB), xinchao@ (vi);
+    - the older FAQ harnesses have stale pins from the landing and pricing work (faq-1 181 / 27, faq-2 162 / 11, faq-3 189 / 9,
+      faq-4 105 / 6; their FAQ sections pass) — for item 12's tidy-up.
+93. **Demo v3 follow-ups (demo-v3-1 / -2):**
+    - the laptop's two frames are 760 px tall, so an iPad in landscape scrolls a little to show their bottom (left alone);
+    - ran and failing, not caused by demo-v3-1 (for item 12's tidy-up): messages-parity (43 `landingNew.*` keys), canada-2, tidy-1,
+      reviews-weather-1, legal-follow-ups, event-types, legal-languages-1 and france-privacy-1 (the landing's CSS modules don't
+      bundle), till-pack-5-6 E2 / E3 / H6 / H8, landing-i18n-1 / -2;
+    - demo-v3-1's own 320 px contact sheets and the 320 rows of `docs/demo-v3-1/evidence.json` were overwritten by demo-v3-2's runs
+      (untracked; they now show the V16.52 banner);
+    - `scripts/fixtures/demo-v3-1-pairs.json` now carries four layers (v32, eo2, v31, eo1, undone newest first); **any later edit to
+      the dashboard, the kitchen screen or the order page needs its own layer** or demo-2 §12 / §13 fail.
+94. **landing-local-1 notes:** Germany, France and Spain show identical prices because the research CSV gives all three exactly $16.73
+    a meal (a quirk of the data, harmless); 99 levels are World Bank estimates (±57 %) and 34 countries with no figure take a currency
+    or regional median — refine when the research is refreshed (re-run `scripts/landing-local-1-levels.cjs`; the four overrides are
+    kept).
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -962,6 +1051,100 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V16.52 — 14 December 2026 — **THE DEMO REBUILT TO THE APPROVED MOCKUPS ("YOUR SCREEN", A SECOND ORDER, NO PAYMENT WORDING, THE EMAIL AT THE END, 7-DAY DEMOS, "START FREE →" IN EVERY LANGUAGE); THE EVENT SHOWN ONCE PER SCREEN, WITH ITS DAY IN THE BAR AND A PRIVATE EVENT'S NAME IN THE KITCHEN BAR AND MANAGE EVENT; THE FAQ ANSWER BOX FIXED AND A COUNTRY-AWARE {email}; THE NEW LANDING'S SAMPLE PRICES, NAMES AND TIMES PER COUNTRY AND THE TRUCK "FORNO LUPO"; ONE OPERATOR'S EMAIL LOWERCASED (ALL CODE ON `batch-2`, NOT DEPLOYED; MIGRATIONS 20261155 AND 20261156 RUN)**
+
+- **Why:** on 14 Dec Dominic approved demo mockups, set the rule that the event bar is the only place the event appears, found the
+  FAQ answer box blank while editing, asked for the new landing's sample data to fit every country, and found a new truck's owner
+  unable to sign in. Sources: event-once-1, event-once-2, demo-v3-1, demo-v3-2, faq-email-1, landing-local-1 with its follow-up
+  landing-local-1b, mondo-account-1, mondo-account-2, and Dominic's decisions in those rounds (event-once-2 B day first; demo-v3-2
+  Q1 A only the 18; faq-email-1 Q1 A and Q2 A; landing-local-1 Q1 B "Forno Lupo" and Q2 B the four overrides). Only the final state
+  is recorded — the banner and the sample truck changed within the day. **Nothing deployed.** Committed: migration `20261155`
+  (`94cb3b58`) and migration `20261156` (`002c55a9`), each alone; every code, message, legal, script and screenshot change stays
+  uncommitted on `batch-2`.
+- **The demo, v3 (demo-v3-1; §55 "The demo, v3"):**
+  - **Phone:** the order page has a 44 px banner "Demo · Customer view" + Start free, and no step bar, no "Order from …" heading, no
+    "Customers pay here" panel, no payment lines or choice; "Your screen" shows only the order cards (dashboard mode `walkCards`;
+    `OrderCard`'s new `walk` prop, Ready only); after Ready a bottom sheet: "Your ordering system is ready" · Start free – 3 months
+    free (`trialMonths`) · "No card needed" · "Email me the link" · "Try another order" · "Questions?".
+  - **Laptop (from 1024 px; B1 measured and kept: frame 390, dashboard 528, cards 2 × 242):** a top bar with logo, DEMO and Start free
+    – 3 months free →; no step bar; only Orders and + Add order; "Waiting for your first order"; after Ready "Order ready" and the band.
+  - **The second order "Sam"** (`lib/demo-companion.ts`): ~4 s after the visitor's first order, with a fading orange outline; demo
+    trucks only (slug and id both checked); once per run (claimed before placing, `companion_after_key` / `companion_order_key`);
+    through the real pipeline; never emails, never counted.
+  - **The email moves to the end:** both upload pop-ups lose the email field and the tips tick box (only "Privacy policy" under the
+    button; Open items 75 (j) moot); "Email me the link" saves `visitor_email` / `email_given_at`, records `email_given`, sends the link
+    email, does not lengthen the demo; new limits 3 a day per address, 5 an hour per demo; the founder's follow-up ~1 hour after
+    `email_given_at`.
+  - **Device** ('phone' / 'laptop', first open, never for an admin); **Admin › Demos** gains the "Emails given" tile and the Device and
+    Email given columns.
+  - **Demos live 7 days** (`RETENTION_NO_EMAIL_HOURS` 24 → 168); new link-email lines (`deletionOn` / `deletionWeek`); **the Privacy
+    Policy** (Last updated 14 December 2026, English + 54 used bases; `PRIVACY_UPDATED`, `TERMS_VERSION` '2026-12-14'): no email
+    needed, the email given in the demo used for the link and a follow-up, 7 / 14 days.
+  - **Words:** 10 new keys (`demoWalk.*`, `demoLinkEmail.deletionOn` / `deletionWeek`) in every message file; 14 retired keys
+    removed (`V31_RETIRED`).
+  - **Migration `20261155_demo_v3_1.sql`** (run by Claude, additive): `demo_sessions.device` + its check, `companion_order_key`,
+    `companion_after_key`, `email_given` in `demo_events_event_check`. **The connector check is still owed** (Open items 90).
+- **The banner keeps "Start free →" (demo-v3-2, Dominic, 14 Dec):** demo-v3-1 had fitted 320 px by shortening 35 languages — the label
+  in all 35, and the **button** to "Free →" in 18. Now the button is the language's own "Start free →" (the =0 arm of
+  `startFreeMonths` + the arrow) everywhere, and in those 18 (bg, ca, el, fi, fil, hy, ka, lt, lv, mk, ru, sk, sl, sr, sw, ta, uk, vi)
+  the label is just the marker (`lib/demo-banner.ts`, by language). The brief said "35"; Dominic chose **only the 18** (the other 17
+  only ever had their label shortened). One line at 320 px in all 60 language bases in WebKit and Chromium; widest button Tamil 224 px;
+  no smaller type needed.
+- **The event shown once (event-once-1; dashboard and kitchen screen, every truck):** Add order's phone 📍 line gone; the 640 px+ card
+  is now Start / Restart event + Change event with the notes (new key `addOrder.futureEventNote`); "Event finished" alone; the kitchen
+  Start event button directly under the kitchen bar; the "Orders not loaded" banner without the venue; **A5:** the panel follows the
+  dashboard's selection, "no event" included (it had offered a later event while the bar said "Approve an event"); the **kitchen bar
+  shows a private event's name, not its venue**. The new check caught 76 duplicates on the old code.
+- **The day in the bar and private names in Manage event (event-once-2):** `eventDateLabel(…, 'bar')` — "Today · 14 Dec" /
+  "Tomorrow · 15 Dec" / "Sat 19 Dec" — on the 640 px+ date line, and on phones **before** the venue for any day but today (Dominic B;
+  after the venue it was cut off on every phone); bar heights identical (88 / 88); the Manage event pop-up heads a private event
+  "🔒 {name} — Private event" with no venue. No new message keys.
+- **The FAQ (faq-email-1; §82.12):** the answer box was an opaque white textarea over its mirror (Tailwind's stylesheet order beat the
+  `className` order) — fixed by splitting shape (`frame`) from colour; paste is plain text (`plainPaste`). **`{email}`**: the country's
+  address — its language's alias when on the live `mail_aliases` list, else hello@ (`lib/contact-address.ts`; 110 hello@, 30 bonjour@,
+  19 hola@, 9 marhaba@, 8 ola@ …; table in §82.12). **The row changes wait for Dominic's deploy** (Open items 83): …0027 → `{email}`,
+  publish "How do I get started?", both "How long does it take to set up?" rows → "Most trucks are ready to take orders in about 15
+  minutes." (supersedes Open items 82).
+- **Sample data per country on the new landing (landing-local-1, -1b; §48):** one source (`sample-data.ts`); prices = the UK base ×
+  a generated price level (meal costs + rates; `sample-price-levels.ts`) with hand overrides JP 0.6, BR 0.5, AE 0.75, IN 0.2; names per
+  language (first name + initial); times through `formatSlot` (What it does' pills too); a fit step (`text-fit.ts`) so translated dish
+  names and wider prices never cut; the sample truck **"Forno Lupo"** in place of "Bella Pizza" (a real food truck's name in Canberra).
+  The live landing untouched.
+- **Operator accounts (mondo-account-1, -2; the account section):** a truck created in Admin has no login until the second step,
+  "+ Create operator account"; Manage › Team shows the contact email when there is no owner. `create-operator` stores emails as typed,
+  so a capital breaks "Forgot password": Pizza Pasta Mondo On Tour's `operators.email` and `trucks.contact_email` were lowercased by
+  migration `20261156` (guarded, two rows; `auth.users` already lowercase). The one-line route fix is not done (Open items 84).
+- **Checks:** demo-2 **190 / 0**; demo-2-screens **64 / 0** (WebKit + Chromium, the 320 px sweep of 60 bases included);
+  landing-page-5-screens 113 / 0 (demo-v3-1); event-once-1-screens **668 / 0** (event-once-2; full suite 1,573 / 9, all 9 passing on
+  re-run, one script timing fault fixed); faq-email-1-screens 63 / 0 (part B4 waits for the migration), faq-email-1-b 25 / 0;
+  landing-local-1-screens **4,781 / 0**; landing-hero-4 63 / 0; landing-page-14 422 / 0; landing-i18n-2 static 10 / 14 (4 stale, not
+  from these rounds); TypeScript clean in every round. demo-2's layered undo now has layers v32, eo2, v31, eo1 — `eo2` registers
+  event-once-2's edits, which had left §12 / §13 failing until demo-v3-2.
+- **Open items:** 70 (landing-local-1-screens current; lp14, i18n-2, hero-3, i18n-1 notes), 72 (Forno Lupo; 12-hour pills still
+  unmeasured at 320), 73 (demo v3 on `batch-2`; privacy rewritten), 75 (j) moot, 82 superseded; **83–94 added** (the FAQ migration;
+  create-operator lowercase; Admin's second step; the Manage link's cut name; Add order layout by item count; multi-page menu import
+  and the Manage import's second page; the seven switched-off countries; the `20261155` check; event-bar, FAQ, demo and sample-data
+  follow-ups).
+- **OBSERVED when applying (14 Dec, read-only):** `lib/demo-banner.ts` lists exactly bg ca el fi fil hy ka lt lv mk ru sk sl sr sw ta
+  uk vi ✓; `lib/demo-session.ts:14` `RETENTION_NO_EMAIL_HOURS = 168` ✓; `lib/demo-companion.ts:74` refuses unless id and slug are both
+  `demo-` ✓; `scripts/_dk2-named.cjs:29` `LAYERS = ['v32', 'eo2', 'v31', 'eo1']` ✓; `messages/en-GB.json` has the eight `demoWalk`
+  keys ("Start free →" for `bannerStart`), `demoLinkEmail.deletionOn` and no `deletion`, and `addOrder.futureEventNote` ✓;
+  `DemosTab.tsx` has the "Emails given" tile and Device ✓; `lib/legal.ts` `PRIVACY_UPDATED` '14 December 2026', `TERMS_VERSION`
+  '2026-12-14' ✓; `lib/event-display.ts` `'bar'` (61) and `eventIsToday` (81) ✓; `EventActionsModal.tsx` imports
+  `privateDisplayName` and takes `is_private` / `private_name` ✓; `id="kds-event-bar"` (kitchen 2786), `data-bar-phone-day` (kitchen
+  2807, dashboard 4425) ✓; `FaqTab.tsx` `frame` (97) ✓; `lib/contact-address.ts` / `-server.ts` exist and `live-values.ts` resolves
+  `'email'` (116) and lists it in `TOKEN_HELP` (135) ✓; `sample-data.ts`, `sample-price-levels.ts` (JP 0.6, "the data gave 0.295"),
+  `text-fit.ts` exist and the generator has `OVERRIDES` ✓; "Forno Lupo" in `hero-copy.ts` and `what-it-does-copy.ts`, no "Bella" in
+  `components/public/landing/` ✓; `create-operator` passes `email` as typed ✓; Manage › Team `ownerEmail || truck.contact_email`
+  (16210) ✓; forgot-password `.eq('email', email.toLowerCase().trim())` ✓; Admin's "Create account" / "Create truck" modal posts to
+  `/api/admin/create-truck` and "+ Create operator account" (1872) to `create-operator` ✓; `20261155` at `94cb3b58`, `20261156` at
+  `002c55a9` ✓; the round's code is uncommitted (` M` / `??`) ✓. **Differs from the reports, as found:** (1) both upload pop-ups still
+  hold an email box on their **failure screen** (the existing "or we'll build it for you" request) — the build form has none, as
+  demo-v3-1 says; (2) `landingNew` holds **118** keys (V16.51's 119 less `upload.emailNote`; no report states a count); (3) the
+  Manage link's cut name (Open items 86) is explained by `provision-truck.ts:367` `suffixed.slice(0, 24)` — "pizza-pasta-mondo-on-tour"
+  is 25 characters; (4) Open items 86–88 come from Dominic's brief, not from a source report; (5) the `20261155` read-only check was not
+  run (no database access this round either); (6) landing-page-14 (11 Dec) is in no manual version and not a source here.
 
 ## V16.51 — 11 December 2026 — **THE NEW LANDING BROUGHT CLOSER TO THE FIGMA: THE DESIGNER'S FOUR FEATURE-STRIP ITEMS IN FIGMA STYLING, OUTLINED STEP NUMBERS AND DECORATIVE ARCS, "MADE FOR LIFE ON THE ROAD", SETTLED SECTION BACKGROUNDS; NEW TRANSLATION KEYS NOW SHOW IN DEV WITHOUT A RESTART; ALL LANDING CHECK SCRIPTS BROUGHT UP TO DATE (BACKGROUND WORK, NOTHING LIVE CHANGES)**
 
@@ -13119,6 +13302,27 @@ Tapping an item adds it immediately at base price — no popup. Tapping the same
 ### Event bar and in-panel event box (V5)
 
 The active event is in the sticky event bar below the tabs. The Add Order panel keeps its own event box ONLY while the event is not yet live (it carries the Start Event action). Once open, the in-panel box is hidden and the sticky bar is the single source. Event selection is bi-directional via controlledEvent / onEventChange.
+⛔ **V16.52:** the in-panel box no longer repeats the event — it is a row of buttons with no orange box — and the dashboard's selection is the panel's source of truth, "no event" included. See the next subsection.
+
+### The event is shown once per screen (V16.52 — event-once-1, event-once-2, 14 December 2026; on `batch-2`, not deployed)
+
+**The rule (Dominic, 14 Dec):** when the event bar shows the event, its venue, date and times appear nowhere else on that screen — the dashboard (Orders and + Add order) and the kitchen screen, for every truck. Detail in `docs/event-once-1-report.md` and `docs/event-once-2-report.md`.
+
+- **What was removed or changed (event-once-1):**
+  - **Add order on phones (< 640 px):** the "📍 venue · times" line under the bar is gone (it also printed a private event's venue). With no event selected, the "No event selected / Select event" box stays. Changing event on a phone: Manage event ▾ → Change event.
+  - **Add order from 640 px:** the orange event card is now a **row of buttons** — **Start / Restart event** (full width) beside **Change event** (`kitchenModals.actions.changeEvent`, the menu's own words; was "Change"), or Change event alone — with the three notes underneath (future event, today not open, event ended). The future note is "Future event selected. Orders will appear on the order screen when the event opens." (**new key** `addOrder.futureEventNote`, en-GB + the 59 bases, pt-AO its own spelling; OBSERVED in `messages/en-GB.json`).
+  - **The finished banners** (Orders tab and kitchen screen) read just "Event finished" (was "Event finished · Market Square ended at 17:30").
+  - **The kitchen screen's Start event** is just the button, **directly under the kitchen event bar** (it used to sit above the bar, in a bordered box with the venue and day).
+  - **The kitchen's "Orders not loaded" banner** no longer names the venue ("…rather than the wrong orders. Pick the event again, or reload.").
+  - The kitchen bar has `id="kds-event-bar"` (the dashboard's is `#dashboard-event-bar`), for the checks.
+- **A5 — the panel follows the dashboard's selection (event-once-1):** the panel used to pick its own default (`pickDefaultApprovedEvent`) and ignored "no event" from the dashboard, so with only an unapproved event today and an approved one later, the bar said "Approve an event to take orders" while the panel offered the later event with Start event. Now the dashboard's selection (`pickDashboardDefaultEvent`) is the source of truth, **including "no event"**; the basket is kept; the panel's own default runs only when no parent controls it (never on the dashboard); a pick the dashboard refuses (offline, an event never loaded on this device) springs back to the bar's event. Automatic selection is otherwise unchanged.
+- **Private events (event-once-1 / -2):** the **kitchen bar** now shows "🔒 {name} — Private event · times", or "🔒 Private event · times" with no name — the dashboard bar's rule since 5 Oct, the same formatter and words (`privateEvents.publicName`); it used to show the venue. The **Manage event pop-up** (`components/shared/EventActionsModal.tsx`, shared by both screens) now heads a private event "🔒 Sarah & Tom's wedding — Private event" (or "🔒 Private event"), via `privateDisplayName`, and renders the venue nowhere; a public event keeps "Market Square — Royston". Both screens pass `is_private` / `private_name` to it. The line under the heading (date and times) is unchanged. The kitchen bar still never shows a custom type's label.
+- **The day label (event-once-2):** `lib/event-display.ts` `eventDateLabel(…, 'bar')` — "Today · 14 Dec", "Tomorrow · 15 Dec", "Sat 19 Dec" (US "Today · Dec 14", "Sat, Dec 19"); short month, no ordinals, "Sep" not "Sept"; "today" is the truck's clock; other languages from the existing date formatting and `relativeDayWords` (fr "Aujourd'hui · 14 déc.", de "Heute · 14. Dez", ar "اليوم · 14 ديسمبر"). `eventIsToday` is the bars' today test. **No new message keys.**
+  - **From 640 px:** the bar's date line uses it ("📅 Tomorrow · 15 Dec"; was "📅 Tomorrow 15th December").
+  - **Phones, "B — day first" (Dominic, 14 Dec):** for an event that is not today the day starts the bar's single line — "Sat 19 Dec · 📍 Market Square — Royston · 17:00–21:00" — in one `sm:hidden` span (`data-bar-phone-day`; OBSERVED, dashboard and kitchen pages); the line truncates as before, so the venue gives way. Today's events and the demo: no span. (Placing the day after the venue cut it off on every phone: the title has 93 px at 320 and 163 at 390 on the dashboard, 190 / 260 on the kitchen screen.)
+  - **Bar heights unchanged:** 88 of 88 measurements identical before and after (dashboard 43 px below 640 / 55 px above; kitchen 37 / 55; demo 43).
+- **Not changed on purpose:** the event picker's list; the ASAP ready line for a future-day order in Add order ("Ready Sat 19 Dec …", the order's time, not the event); automatic selection; the demo (its event is always live; + Add order on a phone just loses the 📍 line).
+- **Check:** `scripts/event-once-1-screens.cjs` (needs the dev server; every `/api` call answered by fixtures for "Test Kitchen (event-once-1)", no database): fails whenever an event's venue, town, time range, date or private name appears outside the bar; event-once-2 added `tomorrow` / `longvenue`, 320 px, the day label, the phone day, the Manage event heading and the bar heights (`before-heights.json`), and `OUT=` / `VIEWS=`. Last runs: event-once-2's **668 / 0**; the full suite 1,573 / 9 (8 a WebKit timing fault in the script, fixed; 1 page-load timeout; all passed on re-run). On the old code it caught 76 duplicates. Follow-ups in Open items 91.
 
 ### Auto-event selection on dashboard load (V5)
 
@@ -14837,6 +15041,28 @@ not treat as an error — and **returns `ok: true`**. INFERRED from the absence 
 
 ⚠️ **`operators.name` is written as `email.split('@')[0]`**, so `info@tikkatonic.com` produces the
 operator name `info`. `first_name` / `last_name` stay null on this path.
+
+### Admin "Create account" makes a truck, not a login — the second step (V16.52 — mondo-account-1, -2, 14 December 2026)
+
+- **Two steps in Admin, and the first gives nobody a sign-in.** Admin's "Create account" (the row action on an unlinked discovery row,
+  whose modal is titled "Create account") and "Create truck" both go to `/api/admin/create-truck` → `provisionTruck`: a truck with a
+  Manage link and `operator_id` NULL. **The owner's login is a second, separate step:** Admin › the truck › Edit › **"+ Create operator
+  account"** (modal "Create account — {truck}") → `/api/admin/create-operator`, which creates the confirmed sign-in account with a
+  temporary password the owner must change, the `operators` row, links it as the truck's owner and sends the welcome email. Its modal
+  pre-fills the email from the truck's contact email. (OBSERVED in `app/(app)/admin/page.tsx`.)
+- **Manage › Team looks like a login when there is none:** with no owner, the owner row falls back to the contact email
+  (`app/(app)/manage/[token]/page.tsx`, `ownerEmail || truck.contact_email`), so changing Settings › Contact details changes what Team
+  shows — no login email changes. A login email changes only through the account's own change-email flow (`/api/auth/change-email`, then
+  `/verify-email`).
+- **Emails must be lowercase.** `create-operator` still saves the email exactly as typed (OBSERVED; the rule below). Supabase lowercases
+  `auth.users` itself, so signing in works, but "Forgot password" (`/api/auth/forgot-password`, `.eq('email', typed.toLowerCase().trim())`)
+  silently finds no one and the change-email "already taken" check misses it. **Precedent (14 Dec):** Pizza Pasta Mondo On Tour's
+  account was created from a capitalised pre-fill; `operators.email` and `trucks.contact_email` were lowercased by migration
+  `20261156_mondo_account_2.sql` (committed alone, `002c55a9`; run with `db-migrate.cjs --approved-by-dominic`; guarded on both rows'
+  exact values, no other operator holding the address, exactly one row each; `auth.users` was already lowercase and untouched). After it,
+  the forgot-password lookup finds the operator for either spelling. Until the route is fixed (Open items 84), **type the address in
+  lowercase in the modal**. Making the first step create the login, or prompt for the second, is Open items 85; the Manage link's cut
+  name part is Open items 86.
 
 ### 🔴 THE ADMIN PATH LEAVES FIVE THINGS THE WIZARD WOULD HAVE SET
 
@@ -18364,6 +18590,8 @@ blast-radius purposes.
 > `.toLowerCase().trim()` and, on no match, returns `{ ok: true }` to prevent enumeration — so a
 > mixed-case operator email produces an account whose **password reset fails and reports success**. All
 > existing operator emails are lowercase; do not be the first exception.
+> ⛔ **V16.52: still true of the route (OBSERVED 14 Dec), and the first exception happened** — Pizza Pasta Mondo On Tour, 14 Dec,
+> fixed in data by `20261156`. The one-line route fix is Open items 84; §"Admin "Create account" makes a truck, not a login".
 - **Every Cursor report must state its filename as the LAST SENTENCE of the chat reply.** Tightens the report rule above: the two-line summary is read first, and the filename has to be the thing left on screen when it is.
 
 ## Audit before build
@@ -32745,7 +32973,11 @@ phone flip are gone, with every 3D transform.)*
   Photo" (19 px bold, full width up to 480 px). The board "MENU" (Caveat 700); the phone "PHOTO", "Reading your menu…", "Your menu",
   "Add", "Place order"; the visual's `role="img"` label `chalkboard.cameraLabel`. **Eight dishes:** Classic Burger £12, Loaded Fries £8,
   Taco Trio £10, Corn Dog £6, Halloumi Wrap £9, Onion Rings £5, Churro Bites £6, Milkshake £5 — the board shows whole prices, the
-  phone two decimals, both via `lib/money-format.ts` `formatMajor`.
+  phone two decimals, both via `lib/money-format.ts` `formatMajor`. ⛔ **V16.52 (landing-local-1):** those are now the **UK** prices
+  only; every other country shows its own (the UK figures × its price level × the rate, rounded to local price points; e.g. Türkiye
+  ₺350 burger, Japan ¥1,500), chalked in whole units everywhere. Before, the GB figures were formatted in the page's currency (₺12,
+  ¥12). `chalkboardCopyFor(locale, sample)`; each dish carries its board and card price — "Sample data per country" below. The board
+  rows, phone rows and "Confirm order" now shrink to fit (`text-fit.ts`).
 - **Layout:**
   - **≥ 940 px:** the visual on the text's **left** (the start side; right in RTL), the text column 520 px. The visual is one drawing
     600 × 560 design px (board at 0, 70 × 1.95; the phone at x 322 × 1.05, tilted −3°, over the board's end-side frame, every price
@@ -32798,14 +33030,21 @@ phone flip are gone, with every 3D transform.)*
     Settings — `dashboard.tabs.*`, the count split out of the key's own brackets); count boxes New 0 → 1 / Confirmed 5 / Done 8
     (`dashboard.orders.stat*`); one list sorted by time running the screen's full width **behind the phone**, columns 16 / 120 / 290 /
     470 / 620 (time, name, dish, price, status; `orderCard.status`): 17:15 Sarah Mullins Ready, 17:30 James Carter Cooking, 17:45 Emma
-    Wilson, 18:00 Tom Davis, 18:15 Lisa Brown Confirmed. Phone 217 × 440 at x 735.
+    Wilson, 18:00 Tom Davis, 18:15 Lisa Brown Confirmed. Phone 217 × 440 at x 735. ⛔ **V16.52 (landing-local-1):** the names are a
+    per-language list of first name + initial (UK: Sarah M., James C., Emma W., Tom D., Lisa B., Ben H.; US Jessica R. …; Japan 佐藤様 …)
+    and every price is the country's sample price — "Sample data per country" below.
   - **Below 760 px, 520 × 440.** Tablet 520 × 364 at y 38; the phone at x 245, so a 58 px strip of tablet with both right-hand corners
     shows beyond it (on the left in RTL); all four tabs, the price column, rows 32 apart.
-  - **The phone:** "Order from Bella Pizza" (`order.orderFrom`), "Today · 17:00 – 21:00 · ● Live · Market Square"; SIDES Garlic bread;
+  - **The phone:** "Order from ~~Bella Pizza~~ **Forno Lupo**" (`order.orderFrom`; V16.52, Dominic Q1 B), "Today · 17:00 – 21:00 · ● Live · Market Square"; SIDES Garlic bread;
     PIZZAS Pepperoni, Veggie, Special (Ham and mushroom), Four cheese, Margherita, with real photos (46 px). The dish screen: photo,
     £8.50, "Collection time", single slots 17:15 / 17:30 / 17:45 (**full from the start**, V16.50 — #F9FAFB, #9CA3AF text, struck,
     as the feature cards' full slot), "Place order · £8.50" → "Order placed ✓". Every time goes through
     `formatSlot` with the country's settings (`heroTimeOf`), so "5:30 PM" in 12-hour countries.
+  - **V16.52 (landing-local-1):** the phone's menu prices, the dish screen's price and "Place order · price" are the country's
+    sample prices; the menu names, the "Order from …" title and "Place order · price" shrink to fit (`text-fit.ts`, down to 64–72 %),
+    and in 65 countries (mostly long legal button wordings) "Place order" drops its " · price" (the price is shown just above). Swahili
+    "Mkate wa kitunguu saumu" takes two lines in place of its description. The 9:41 status bar and "5G" are kept (the iPhone
+    convention).
   - One `role="img"` (its label `landingNew.hero.devicesLabel`, translated since V16.50); everything inside `aria-hidden`; RTL mirrors
     every horizontal move.
 - **Timeline (7.6 s, transform / opacity / clip-path only):** menu scrolls 78 px (0.4–1.7 s) → tap Margherita, the dish screen slides in
@@ -32823,8 +33062,9 @@ phone flip are gone, with every 3D transform.)*
   (not shown on the page).
 - **Accepted simplifications (Dominic, 9 Dec):** the dish screen combines photo, collection time and "Place order" (the product does
   these at checkout); one time-sorted list instead of the real sections; a one-line event line with "Today".
-- **Shared sample data across the page (Dominic, 8 Dec):** the truck is **Bella Pizza** and the market **Market Square, 5pm–9pm**
-  everywhere (the WhatsApp reply, the phone, the slots, the tablet).
+- **Shared sample data across the page (Dominic, 8 Dec):** the truck is ~~**Bella Pizza**~~ **Forno Lupo** (V16.52, Dominic Q1 B:
+  the exact name belongs to a real food truck in Canberra and a regional franchise in France) and the market **Market Square,
+  5pm–9pm** everywhere (the WhatsApp reply, the phone, the slots, the tablet).
 - **Checks:** `scripts/landing-hero-4-screens.cjs` (current; the hero-1/2/3 scripts are superseded records).
 
 ### The animated feature cards — What it does (V16.47, standalone, not on the landing — current as of V16.48; sample data V16.49; order, heading and compact cards V16.50; two-line heading and arcs on phones V16.51)
@@ -32847,7 +33087,9 @@ phone flip are gone, with every 3D transform.)*
   "Decorative arcs" below). The band is cream; its padding is clamp(24–40 px) at the top and clamp(40–56 px) at the bottom
   (landing-page-11's gaps).
 - **Design and copy:** 2-3-1 desktop; 760–1199 px two columns with social spanning; < 760 px one column in reading order; one WhatsApp
-  exchange; "Ready", never "Posted". The social-post card's truck is **"Bella Pizza"** (V16.49; was "Luca's Pizza"). **Icons** above the title at ≥ 760 px (No signal beside); beside the title in a 44 px tile below
+  exchange; "Ready", never "Posted". The social-post card's truck is ~~**"Bella Pizza"** (V16.49; was "Luca's Pizza")~~ **"Forno Lupo"** (V16.52). **V16.52
+  (landing-local-1):** the time pills go through `formatSlot` (5:15 PM in the US; they were 24-hour everywhere) and month-first English
+  countries get `Intl` dates in the social post. **Icons** above the title at ≥ 760 px (No signal beside); beside the title in a 44 px tile below
   760 px. **WhatsApp:** the paragraph first, then the bubbles. **Card titles never hyphenate** (`hyphens: manual`; a word joiner keeps
   "auto-replies" whole). **Share buttons text-only** ("Facebook", "Instagram") — official logos are a Figma-stage decision (Open items 72).
 - **The slot size** — one set of values for the time slots, the capacity boxes and words, and "Ordering paused": 34 px tall, 15 px /
@@ -33051,7 +33293,10 @@ on `localhost:3000`, "Support | HatchGrab" on `hatchgrab.localhost:3000`, the ph
 closing panel opens it (`<LandingCta>`); `UploadPopupHost` mounts it **inside the frame's language boundary**. Top to bottom: "Upload
 your menu", "See it as an ordering page in under 60 seconds."; the **Photo or PDF | Paste text** switch (photo first); photo mode a
 solid-bordered area with the camera, the orange "Choose Photo" and "or drag it here · Image or PDF" (phones "Image or PDF"), a dropped
-file accepted, the chosen name with a ✓; paste mode one box "Paste your menu here — dishes and prices"; "Your email" (required);
+file accepted, the chosen name with a ✓; paste mode one box "Paste your menu here — dishes and prices"; ⛔ *V16.52 (demo-v3-1,
+Dominic 14 Dec): the email field, its messages and the email part of the request are gone — "Build my demo" and "See sample menu" need
+only a menu, and the line under the button is just "Privacy policy"; Open items 75 (j) is moot; §55 "The demo, v3". As built at
+V16.50:* "Your email" (required);
 "Haven't got a menu photo to hand? **See sample menu**" (kept, Dominic; with no valid email it focuses the field and shows the email
 message); "Build my demo →" (disabled until a file or text and a valid email); "We'll email you your demo link." + "Privacy policy"
 (as built — Dominic's 1B, the fuller line, is Open items 75 (j)). Removed: the intro paragraph, the tips-and-news tick box, "Nothing is
@@ -33148,7 +33393,8 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
 
 ### The new landing's words — `landingNew` (V16.50 — landing-i18n-1, -2, landing-page-10; V16.51 — landing-page-11, -12, -13)
 
-- ~~**109 keys**~~ **119 keys at V16.51** (OBSERVED in `messages/en-GB.json`) in the `landingNew` namespace (102 landing-i18n-1 + 3
+- ~~**109 keys**~~ ~~**119 keys at V16.51**~~ **118 keys at V16.52** (OBSERVED in `messages/en-GB.json`; demo-v3-1 removed
+  `upload.emailNote`) in the `landingNew` namespace (102 landing-i18n-1 + 3
   landing-i18n-2 + 4 landing-page-10 = 109 at V16.50; + 1 landing-page-11 `ordering.eyebrow` = 110; + 6 landing-page-12 strip keys =
   116; + 3 landing-page-13 `strip.socialTitle` / `socialLine` / `whatsappLine` = 119; landing-page-11 also changed `more.importsTitle`
   in place), resolved in **114 / 114** locales; en-GB and the 59 language bases carry every key, regional files only their differences (English: Pickup / card reader /
@@ -33173,13 +33419,69 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
   `ordering.heading` beside `landing.does.title`, `upload.emailNote` beside `demoUpload.emailNote`, `features.soon` beside
   `planTable.cell.comingSoon`). Unread now: `ordering.photoAlt`, `features.trialNote`; V16.51 the strip's `paidTitle` / `paidLine`,
   `setupTitle` / `setupLine`, `setupFast*`, `paidUpfront*`, `orderAhead*` (Open items 75 (f)).
-- **Sample data stays sample:** "Bella Pizza", the customers' names, "Market Square", English post dates in English locales, 24-hour
-  card and hero times, £ hero prices; dish names localised (it "Diavola", de "Pepperoni-Salami"; ham → turkey in ar, chicken in South
+- **Sample data stays sample:** ~~"Bella Pizza", the customers' names,~~ "Market Square", ~~English post dates in English locales, 24-hour
+  card and hero times, £ hero prices;~~ (⛔ V16.52: the truck is "Forno Lupo" and the names, prices, times and the US post dates are
+  per country — "Sample data per country"; none of them is in a message file) dish names localised (it "Diavola", de "Pepperoni-Salami"; ham → turkey in ar, chicken in South
   Asian languages, chicken ham in ms). Excused English: "Pizzeria Gusto", "Facebook", "Instagram", dev labels, photo credits.
 - **320 px:** a sweep of all 217 country addresses (landing-i18n-2) found 33 pages scrolling sideways from four causes — the footer
   (Russian, French, Georgian, Armenian), the pricing band (Russian), the plan line (Japanese) and the Georgian ordering heading — all
   fixed (the last at 29 px below 360 px, landing-page-10). Checks: `scripts/landing-i18n-2-check.cjs` (`--static`, `--live`, or all)
   and `scripts/landing-page-10-screens.cjs`.
+
+### Sample data per country (V16.52 — landing-local-1, landing-local-1b, 14 December 2026; standalone, not on the landing)
+
+*Detail, with the full 217-country price table and every name list, in `docs/landing-local-1-report.md` (§3, §4) and
+`docs/landing-local-1b-report.md`. The live landing is untouched (landing-hero-4's /uk pixel compare matches).*
+
+- **One source:** `components/public/landing/sample-data.ts` — `BASE_GBP`, `niceRound`, `landingSampleFor(country, locale, money)`
+  (prices, a money formatter, a board formatter, names) and the name lists. It feeds the hero and "See your menu live";
+  `landing-sections.ts` / `landing-new-sections.tsx` build the sample from the page's country, locale and money format;
+  `heroCopyFor(locale, sample)` and `chalkboardCopyFor(locale, sample)` take it (the default is GB, so English output changes only in
+  the names). A Turkish page shows ₺250 margherita, ₺350 burger and "Ayşe K."; a US page $11.00, "Jessica R." and 5:15 PM; no £ and no
+  English name outside UK-language pages.
+- **The UK base menu (`BASE_GBP`):** hero garlic bread 4.50, pepperoni 9.50, veggie 9.00, special 10.50, four cheese 9.50, margherita
+  8.50; board burger 12, fries 8, tacos 10, corn dog 6, wrap 9, onion rings 5, churros 6, milkshake 5. The UK keeps these exactly.
+- **Price levels:** level = `meal_usd`(country) ÷ `meal_usd`(GB, $21.33) from `docs/world-countries-4/countries.csv` (Numbeo, read 11 Nov
+  2026; World Bank estimates where Numbeo was blocked), × the rate per £1 from `docs/world-countries-5/fx-gbp.json` (12 Nov 2026),
+  rounded to a local price point (two figures, the second 0 or 5 from 2 up: 9.27 → 9.50, 352 → 350, 1,234 → 1,200). 84 countries
+  Numbeo, 99 World Bank, 34 with no figure take the median of their currency, else their region. Totals use the rounded unit price
+  (2 × margherita is always exactly twice the shown price). Whole-number currencies drop ".00" ("₺350"); the chalkboard is whole units
+  everywhere; the page's own money format (symbol side, decimal comma, the currency's decimals).
+  - **Generator:** `scripts/landing-local-1-levels.cjs` → `components/public/landing/sample-price-levels.ts` (generated, **never edited
+    by hand**; levels, currencies and rates for all 217 landing countries; exits 1 if any lacks a level or rate). Re-run it when the
+    research or the rates are refreshed.
+  - **Overrides (Dominic, Q2 B, 14 Dec)** — where food trucks charge well above the "inexpensive meal" the data measures, in an
+    `OVERRIDES` map in the generator (kept across re-runs; each generated row's comment keeps what the data gave; OBSERVED: "JP: 0.6
+    … the data gave 0.295"): **JP 0.6** (0.295) — margherita ¥1,100, burger ¥1,500; **BR 0.5** (0.294) — R$ 30 / R$ 45; **AE 0.75**
+    (0.447) — 30 / 45 AED; **IN 0.2** (0.0999) — ₹210 / ₹300. The other 213 rows are unchanged.
+  - Germany, France and Spain share one figure (the CSV gives each $16.73) — margherita 8,00 €, burger 11 € (Open items 94).
+- **Names:** six per list, first name + surname initial, three women and three men alternating, chosen to read as nobody in
+  particular; by the page's locale, else its language, else English; one list per page for every section. Japanese surname + 様,
+  Chinese surname + 小姐 / 先生, Korean the masked 김*연 form order apps use. Neighbouring countries share lists (Caribbean English, the
+  Central American / Andean / River Plate Spanish lists, Lusophone Africa, Maghreb French).
+- **Times:** every slot through the country's clock (`formatSlot`): US 5:15 PM, UAE 5:15 م, Japan 17:15. What it does' time pills were
+  the one place that ignored it; fixed.
+- **The sample truck: "Forno Lupo"** ("Wolf's Oven"; Dominic Q1 B, 14 Dec) in the hero phone (`hero-copy.ts`) and What it does'
+  social post (`what-it-does-copy.ts`), Latin script on every page (an LTR island in RTL); not in any message file. ⛔ *"Bella Pizza"
+  is gone from every landing component and check script, comments included (OBSERVED: no "Bella" in `components/public/landing/`) —
+  a real "Bella Pizza" food truck trades in Canberra and a regional franchise in France; "bela" is "trouble" in Turkish.* One pizza
+  truck everywhere; the chalkboard has no truck name (it is the visitor's own menu).
+- **The fit** (`components/public/landing/text-fit.ts`; run by `HeroIsland.tsx` and `ChalkboardIsland.tsx` whatever the motion
+  setting): long dish names, full-width Japanese names, long legal order-button wordings and wider prices were being cut with "…". Dish
+  names stay as translated, so each piece shrinks in 0.02 steps to a floor, with fixed line heights so nothing moves (CSS
+  `--menu-fit`, `--title-fit`, `--add-fit`, `--board-fit`, `--order-fit`, default 1): hero menu rows down to 70 % (115 countries),
+  "Order from Forno Lupo" 64 % (40), "Place order · price" 72 % (81), board rows 66 % (109), chalkboard phone rows 66 % (127),
+  "Confirm order" 66 % (68) (landing-local-1's figures; after the overrides JP's smallest is 74 % / 76 %, BR 84 % / 76 %). Fallbacks:
+  " · price" dropped in 65 countries; one two-line name (Swahili garlic bread). Without JavaScript: the design size and "…".
+  landing-hero-4's layout-shift check still reads 0.
+- **Not changed:** dish names; the 9:41 status bars and "5G"; every message file; the live landing.
+- **Check:** `scripts/landing-local-1-screens.cjs` — static (every country has a level, currency and rate; prices positive; six
+  distinct initial-only names per list) and a sweep of every country at 390 and 1512 (Chromium, reduced motion) failing on a £ outside
+  pound countries (GBP, GIP, FKP, SHP), an English sample name on a non-English-list page, names or prices that differ from the sample,
+  a wrong 2 × total (digits in any script), any overflow or unwanted wrap in the hero or chalkboard, sideways scroll, and (1b) a truck
+  that isn't "Forno Lupo" or any "Bella"; the nine screenshot countries (uk, us, tr, de, fr, br, jp, ae, nl) also in WebKit. **4,781 /
+  0** (landing-local-1b). Not served: mx, ke, gh, ph, bb, ci, vn (switched off, redirected to /uk; Open items 89). Screenshots: 72 in
+  `docs/landing-local-1/` (`<country>-<width>-<engine>-<hero|chalkboard>.png`).
 
 ### The landing preview (dev only, V16.47)
 
@@ -34746,6 +35048,9 @@ on purpose:** it **never** deletes the operator's just-created truck, and record
 
 ⛔ *V16.46: the walkthrough's words, step 2 (now the REAL dashboard, not a kitchen view), the guide and Admin › Demos' tiles changed —
 see "The demo, rebuilt on the real dashboard" at the end of this section. The bullets below are kept as the V16.9 record.*
+⛔ *V16.52 (demo-v3-1): "Email first" and the 24-hour retention below are superseded. The upload pop-ups ask for no email, and the
+visitor gives one at the end ("Email me the link"). A demo without "Save my menu" lives 7 days (`RETENTION_NO_EMAIL_HOURS` 168). See
+"The demo, v3".*
 
 - **Decisions (stated, 30 Oct):**
   - "keep it simple" — no "busy Saturday" scenario;
@@ -34807,6 +35112,12 @@ see "The demo, rebuilt on the real dashboard" at the end of this section. The bu
 
 *Supersedes the walkthrough's words, step 2 and Admin › Demos' tiles in the subsection above; email first, the menus kept,
 retention, the signup carry-over and G11 stand. Detail in `docs/demo-kitchen-2-report.md`, `-3-report.md`, `-4-report.md`.*
+
+⛔ *V16.52: demo-v3 (next subsection) changed this flow again. Superseded below: the order page's strip, step bar and payment panel
+("Customers pay here"); the phone's step 2, which is now "Your screen" (the order cards only, no full dashboard); the laptop's step bar
+and its "No orders yet"; the guide bubble; the after-Ready texts ("That's it", "keep my menu"); email first (the email now comes at the
+end); the 24-hour life (now 7 days); twelve tiles (now thirteen, plus the Device and Email given columns). The token boundary,
+"Questions?", Admin › Trucks, the founder's follow-up (now keyed on `email_given_at`) and Ready-only stand.*
 
 - **The token boundary (Dominic, option 2, 7 Dec):**
   - The demo's dashboard token is resolved **on the server from the slug** (`lib/demo-kitchen-token`, demo trucks only — slug, id
@@ -34878,6 +35189,112 @@ retention, the signup carry-over and G11 stand. Detail in `docs/demo-kitchen-2-r
 - **Harnesses:**
   - `scripts/demo-2.cjs` (160; §11–17, with the undo proof — `scripts/_dk2-named.cjs`, `scripts/fixtures/demo-kitchen-2-*.json`);
   - `scripts/demo-2-screens.cjs` (54; needs the dev server; `HG_DK3_DATA` = a read-only export, `HG_SKIP_320`).
+
+## The demo, v3 — "Your screen", the second order, the email at the end (V16.52 — demo-v3-1, demo-v3-2, 14 December 2026; on `batch-2`, not deployed)
+
+*Built to Dominic's approved mockups of 14 Dec. Supersedes the parts of the two subsections above that their ⛔ notes list. Detail in
+`docs/demo-v3-1-report.md` and `docs/demo-v3-2-report.md`. Every edit to an operator file sits behind a demo gate (`isDemo` /
+`isDemoIdentifier`, `walk` / `walkCards`, a `.demo-walk-*` class, or import-only); a real truck's order page, dashboard and card are
+unchanged (demo-2 §12's layered undo, below).*
+
+- **Phone (below 1024 px):**
+  - **The order page (customer view):** a 44 px banner (`h-11`), centred — the label and the Start free button (`DemoGetStarted`,
+    `text-sm`, 30 px tall). **Removed:** the "Place an order" step bar, the "Order from {truck}" heading (on a demo with no logo its
+    empty block also gives back the top padding, so the menu starts under the banner), the "Customers pay here" panel, every payment
+    line and the pay-by-card / pay-at-truck choice. The name is the grey "Alex" placeholder; no email field.
+  - **"Your screen":** the same banner, then **only the order cards** — the dashboard's walkthrough mode `walkCards` hides the
+    header, tabs, event bar, counters / Prep, day strip and section headings; no guide bubble. The card is the real `OrderCard` with a
+    new optional `walk` prop (`'ready-only'` hides Edit / Cancel; after Ready the green Ready state with no Cash / Card & collected);
+    for every operator truck `walk` is undefined.
+  - **After Ready — the bottom sheet:** "Your ordering system is ready" · **[Start free – 3 months free]** (months from `trialMonths`,
+    `demoWalk.startFreeMonths`; =0 gives "Start free"; opens sign-up) · "No card needed" · "Email me the link" with a box and Send ·
+    "Try another order" · "Questions?".
+- **Laptop / tablet (1024 px and up; B1 kept at 1024):** a top bar with the HatchGrab logo, the "DEMO" pill and **Start free – 3
+  months free →**; no step bar; "Customer's phone" / "Your dashboard"; no banner inside the phone frame. The dashboard in walkthrough
+  mode shows only **Orders** and **+ Add order** (Menu & Stock, Settings, the QR code, the Order link and the kitchen-screen link
+  hidden), real Edit / Cancel / Ready, no guide bubble, "Waiting for your first order" when empty. After Ready the phone frame shows
+  "Order ready" and the band slides up: "Your ordering system is ready" · Start free – 3 months free (with "No card needed") ·
+  "Order again" · "Email me the link" · "Questions?". **Measured at 1024:** phone frame 390 px, dashboard 528 px, order cards two per
+  row at 242 px (1512 / 1920: 944 px, three at 296 px); 1023 px gets the phone flow. The frames are 760 px tall (an iPad in landscape
+  scrolls a little; Open items 93).
+- **The banner's words (demo-v3-2, Dominic, 14 Dec):** "Demo · Customer view" (order page) and "Demo · Your screen", with the
+  language's own **"Start free →"** (`demoWalk.bannerStart`, a new key beside the live button key) **in every language**. In **18
+  languages the label is just the marker** — bg, ca, el, fi, fil, hy, ka, lt, lv, mk, ru, sk, sl, sr, sw, ta, uk, vi
+  (`lib/demo-banner.ts` `DEMO_BANNER_MARKER_ONLY` / `demoBannerLabel`, matched by language, so a regional locale follows its base;
+  code, not messages, because a value without `{view}` would break the placeholder checks). The other 17 languages demo-v3-1 shortened
+  keep their shortened labels (e.g. de "Demo · Kundensicht", es "Demo · Cliente") and their normal buttons. ⛔ *demo-v3-1's 18
+  "Free →" buttons ("Zadarmo →", "Ilmaiseksi →" …) are gone (Dominic, 14 Dec: the button keeps "Start free"; shorten the label
+  instead).* **One line at 320 px in all 60 language bases, WebKit and Chromium, button never cut**; the widest button is Tamil
+  "இலவசமாகத் தொடங்கவும் →" (207 px WebKit / 224 px Chromium; the room is 284 px for label and button together). No language needed
+  smaller type. After editing these messages, run `node scripts/split-messages.cjs` — the demo's words reach the browser through the
+  `messages/ns` split files (i18n-dev-reload covers server-rendered words only).
+- **The second order ("Sam"; `lib/demo-companion.ts`, `/api/demo/walkthrough` action `companion`):**
+  - About 4 s after the visitor's first order shows (measured 4.0 s), it slides in under theirs with an orange outline
+    (`.demo-walk-flash`) that fades after about 3 s; reduced motion: no slide, no outline.
+  - **Demo trucks only, checked twice:** the route resolves only `demo-` slugs, and `makeCompanionOrder` refuses unless both the truck
+    id and the slug are `demo-` identifiers (OBSERVED, `lib/demo-companion.ts` line 74).
+  - **Once per run:** `demo_sessions.companion_after_key` / `companion_order_key`, claimed by a conditional update **before** the order
+    is placed; the same ask returns the same Sam order; a refused submit releases the claim; also remembered in this tab
+    (`hg_demo_walk_companion_<slug>`), so a reload never takes Sam's order for the visitor's own.
+  - **Through the real pipeline, in-process:** the real menu, slots and submit handlers; auto-accepted; customer "Sam", no email.
+    The dish: the first available, in-stock dish with no required options, in menu order. The time: the next valid slot after theirs;
+    none, no second order.
+  - **Never emails anyone and never counted:** `order_placed` skips it (an in-process marker no browser request can imitate),
+    `cooking_started` / `ready_pressed` skip it (`isCompanionOrder`), so no Admin › Demos figure includes it.
+  - "Try another order" / "Order again" / "Start a new service" clear it from this tab; the next run makes a fresh one. The visitor's
+    own earlier orders stay.
+- **The email moves to the end:**
+  - **Both upload pop-ups** (the live `DemoModalBody.tsx` and the new landing's `UploadPopup.tsx`) lose the email field and the "Send
+    me occasional tips" tick box; the line under the button is just "Privacy policy"; "Build my demo" and "See sample menu" need only a
+    menu. (OBSERVED: each still has an email box on its **failure screen** — the existing "or we'll build it for you" request, not the
+    build form.) A build from a pop-up opened before the change can still carry an email: a valid one is stored and the link sent; the
+    old tips value is ignored.
+  - **The server** (`app/api/demo/route.ts`): a build no longer needs `visitor_email`. The 5-an-hour build limit was always per IP.
+  - **"Email me the link"** (`/api/demo/walkthrough` action `email`): validated by `isDemoEmail`; saves `visitor_email` /
+    `email_given_at`; records `email_given`; sends the existing link email (`lib/demo-link-email`); keeps the address in this tab for the
+    Start free prefill and "Questions?"; shows "✓ Sent". It does **not** lengthen the demo's life. **Two new limits:** 3 a day per
+    address (keyed on its sha256) and 5 an hour per demo; both fail open, off on localhost.
+  - **The founder's follow-up:** about 1 hour after `email_given_at` (was: after the build), business hours, only demos with an email,
+    once per demo.
+- **Device:** `demo_sessions.device` 'phone' / 'laptop' — the layout the walkthrough was **first** opened in; written once, never for a
+  signed-in admin.
+- **Retention: 7 days** (`RETENTION_NO_EMAIL_HOURS` 24 → **168**, OBSERVED); with "Save my menu" 14 days, outreach 30, claimed-demo
+  grace 30 (unchanged). The link email's new lines say "after 7 days" / "on {date}" and name "Start free" (`demoLinkEmail.deletionOn` /
+  `deletionWeek`, new keys in place of `deletion` / `deletionSoon`).
+- **The Privacy Policy** (Last updated **14 December 2026**; `lib/legal.ts` `PRIVACY_UPDATED` '14 December 2026', `TERMS_VERSION`
+  '2026-12-14', OBSERVED): section 5's demo paragraph — "You can try the demo without giving us your email address. If you give us your
+  email address in the demo, we use it to send you a link to your demo and may contact you about setting up HatchGrab; we do this
+  because it is in our legitimate interest to follow up on a demo you asked for."; deletion "7 days after you build it, or 14 days if
+  you ask us to keep it"; section 7 "Demo data: 7 days, or 14 days if you ask us to keep your demo". The tips sentence is gone. English
+  and the 54 used bases (source stamp `e17a209a…`); the 5 unused bases untouched. Harness `scripts/_named-demo-v3-1.cjs` +
+  `scripts/fixtures/demo-v3-1-legal-edits.json` (56 files, 221 pairs), chained by `_named-demo-privacy-1.cjs`.
+- **Admin › Demos:** a new **"Emails given"** tile (13 tiles) and the **Device** and **Email given** columns, also on the phone cards.
+  Admin can tell Sam's order apart through `demo_sessions.companion_order_key`.
+- **Wording:** new keys `demoWalk.customerView`, `yourScreen`, `systemReady`, `startFreeMonths`, `emailLink`, `waitingFirst`,
+  `linkSent`, `bannerStart`, `demoLinkEmail.deletionOn` / `deletionWeek`, in every message file (voseo in es-AR / -PY / -UY;
+  regional email lines for es-CL / -MX / -PE and pt-AO). Reused: `landing.trust.noCard`, `landingNew.upload.privacy`, `demo.marker`.
+  **Retired** from every message and back-translation file (demo-2 §17 `V31_RETIRED` fails if any return): `demoWalk.paymentPanel`,
+  `barOrder`, `barArrives`, `barReady`, `boardGuide`, `thatsIt`, `noOrders`, `startFree`, `bandStart`; `demoLinkEmail.deletion` /
+  `deletionSoon`; `demoUpload.emailNote` / `marketing`; `landingNew.upload.emailNote`.
+- **Migration `20261155_demo_v3_1.sql`** (committed alone, `94cb3b58`; run by Claude with `db-migrate.cjs`, "applied — one transaction,
+  no error"): `demo_sessions.device` with `demo_sessions_device_check` (null or 'phone' / 'laptop'), `companion_order_key`,
+  `companion_after_key` (nullable text), and `email_given` added to `demo_events_event_check` (13 values). Additive. **The read-only
+  check through the Supabase connector is still owed** (Open items 90).
+- **Harnesses:**
+  - `scripts/demo-2.cjs` — **190 / 0** (demo-v3-2). demo-v3-1 rewrote §1, §3b, §6, §7, §10, §12–§17 and added §19 (Sam, refusal,
+    once per run, claim release, never counted, the email action, the limits, device, follow-up, Admin, the migration, 7 days);
+    demo-v3-2 re-pinned §11 / §16 to `demoBannerLabel(...)` and added two checks (the 18-language list and both banners using it; every
+    message file's `bannerStart` = its own =0 "Start free" plus its arrow, ← in ar-AE, he-IL and ur-PK).
+  - **The layered undo** (`scripts/_dk2-named.cjs`, `scripts/fixtures/demo-v3-1-pairs.json`): `LAYERS = ['v32', 'eo2', 'v31', 'eo1']`
+    (OBSERVED), undone newest first, then demo-kitchen-2's 70, back to `de650ec7` byte for byte. `eo2` registers event-once-2's 8
+    dashboard / kitchen-screen edits (generated, not hand-written), which had left §12 / §13 failing before demo-v3-2. A later edit to
+    those files needs its own layer (Open items 93).
+  - `scripts/demo-2-screens.cjs` — **64 / 0** (32 per engine; fixture data only): the 320 px sweep of all 60 language bases
+    (`webkit-banner-320-all-languages.png`, `chromium-banner-320-all-languages.png`, `evidence-320.json`) plus the phone 390, 1023 and
+    laptop 1024 / 1512 / 1920 shots. Options `HG_ENGINES`, `HG_SKIP_320`, `HG_ONLY_320`, `HG_SKIP_POPUPS`; **it writes to
+    `docs/demo-v3-1/` unless `OUT=` is set** (demo-v3-2's evidence is in `docs/demo-v3-2/`).
+  - `scripts/landing-page-5-screens.cjs` re-pinned for the pop-ups without email (113 / 0); `scripts/till-pack-5-6.cjs` H7 sets the
+    new keys aside.
 
 # 56. Demo restart triggers — T1 (not live) and T2 (first open) (V13.1 — 14 September 2026)
 
@@ -37538,6 +37955,8 @@ is what every public surface filters on.
 🔴 **A PRIVATE EVENT'S TITLE IN THE DARK EVENT BAR IS ITS NAME, NEVER ITS VENUE.**
 `🔒 Sarah & Tom's wedding — Private event · 11:00–14:00`, with "Private event" in purple; with no name
 set, `🔒 Private event · 11:00–14:00`. The date line underneath is unchanged.
+⛔ **V16.52:** the kitchen screen's bar and the Manage event pop-up now follow the same rule (event-once-1, -2), and the date line
+uses the bar's day label ("📅 Today · 14 Dec") — §"The event is shown once per screen".
 
 ⛔ **THE VENUE AND THE TOWN ARE NOT RENDERED AT ALL in that arm** — not greyed, not in a `title`
 attribute. That bar is on every tab of the dashboard, in a van, in public, and a private event's
@@ -39823,6 +40242,8 @@ language):
 - `{plansWith.<feature>}` (the offered plans with that feature on; no row means on).
 - `{apps.sentence}` and `{apps.offline}` (both app flags on → the apps phrases; else nothing / the web-only phrase).
 - `{payAtTruck}` still resolves, but is banned in answers (below).
+- **`{email}` (V16.52, faq-email-1):** the country's email address — its language's alias where we have one, else
+  hello@hatchgrab.com (`countryEmail`, below). By the **country**, not the page's words; in Admin's list of live values (`TOKEN_HELP`).
 - Money comes from the same calls as each country's pricing cards (proved for GB, US, IE, DE, JP, BR and SG).
 
 **The per-country check** (`lib/faq/check.ts` `checkItem`; runs in the browser and in the route before publishing and
@@ -39933,6 +40354,54 @@ before saving a published question):
 - **State (23 Nov):** the Anthropic workspace spend limit is reached until 1 Dec 00:00 UTC, so the four new answers are untranslated
   outside English and some country FAQ pages answer 404 (`app/(public)/[country]/faq/page.tsx`: a country whose FAQ shows nothing →
   404). OBSERVED: /ad, /tz, /al, /mk, /ba and /lk/faq are 404; their locales have 14 `faq_translations` rows each. Open item 36.
+
+**V16.52 — the answer box fix and `{email}` (faq-email-1, 14 Dec; code on `batch-2`, not deployed; the row changes wait for the
+deploy):**
+- **The answer box showed nothing while editing** — in every browser, for typed and pasted text alike (the caret was the only thing
+  visible; the text "appeared" on blur because the resting box is a different element). **Cause:** `TokenField` is a transparent
+  textarea over a mirror `div` that paints the text and colours the `{tokens}`. Both got the whole box class string (`bg-white
+  text-slate-900`) and the textarea added `bg-transparent text-transparent` — but Tailwind orders utilities by its stylesheet, not by
+  `className`, and `.bg-white` / `.text-transparent` come later, so the textarea was **an opaque white sheet with invisible text**.
+  **Fix (`components/admin/FaqTab.tsx`):** the shared shape is `frame` (width, border width, radius, padding, font, line height,
+  wrapping; OBSERVED line 97); the mirror adds `bg-white text-slate-900`, the textarea only `border-slate-200 bg-transparent
+  text-transparent caret-slate-900 …` — no conflicting pair, with a comment saying why it must stay so. **Paste inserts plain text**
+  (`plainPaste`: CRLF / CR → `\n`, no-break and narrow no-break spaces → spaces, zero-width characters removed; curly quotes, dashes and
+  accents kept; through `insertText`, so ⌘Z works). The single-plan answer uses the same field; the question box and My notes paint
+  their own text. Check: `scripts/faq-email-1-screens.cjs` part A, 38 checks, WebKit and Chromium.
+- **One source for the country's address** (`lib/contact-address.ts` `countryEmail`; the list read by `lib/contact-address-server.ts`
+  `readMailAliases`): (1) the country's language, the first part of `country_settings.locale` (es-MX → es, fil-PH → fil); (2) that
+  language's alias in `lib/inbox/aliases.ts` `ALIAS_LANGUAGE`; (3) **only if it is in `outreach_settings` `'mail_aliases'`**; (4) else
+  hello@. Every alias is delivered into hello@ (inbox-1). admin@, billing@, privacy@, support@ and tester@ have no language, so never
+  chosen. Before this, nothing on the site picked an address by country.
+- **The address table** (210 switched-on countries of 211, the live alias list of 36 addresses, 14 Dec; full list in
+  `docs/faq-email-1/address-table.md`):
+
+  | Address | Countries |
+  |---|---|
+  | hello@ (110) | every English-language country (en-* locales), and every language with no alias: am, az, bn, bs, ca, da, hy, is, ka, kk, km, lo, mk, mn, ms, nb, ne, nl, si, sk, sl, sq, uk, uz (e.g. Netherlands, Belgium, Denmark, Norway, Slovakia, Slovenia, Ukraine, Kazakhstan, Malaysia, Andorra) |
+  | bonjour@ (30) | France and the francophone countries and territories, incl. Algeria and Morocco (fr-MA), Luxembourg, Monaco, Senegal, Tunisia |
+  | hola@ (19) | Spain and the Spanish-speaking Americas and Equatorial Guinea (Mexico switched off; Puerto Rico, es-MX, shows the same) |
+  | marhaba@ (9) | UAE, Bahrain, Egypt, Jordan, Kuwait, Mauritania, Oman, Qatar, Saudi Arabia |
+  | ola@ (8) | Brazil, Portugal, Angola, Cape Verde, Guinea-Bissau, Mozambique, São Tomé & Príncipe, Timor-Leste |
+  | hallo@ (4) | Germany, Austria, Switzerland, Liechtenstein |
+  | ciao@, nihao@ (3 each) | Italy, San Marino, Vatican City · Hong Kong, Macao, Taiwan |
+  | buna@, hej@, yassou@, zdravo@ (2 each) | Romania, Moldova · Sweden, Åland · Greece, Cyprus · Serbia, Montenegro |
+  | one country each | ahoj@ CZ · annyeong@ KR · bok@ HR · czesc@ PL · halo@ ID · hei@ FI · jambo@ TZ · konnichiwa@ JP · labas@ LT · merhaba@ TR · privet@ KG (ru-KZ) · sawasdee@ TH · shalom@ IL · sveiki@ LV · szia@ HU · tere@ EE · zdravei@ BG |
+
+  To change a country's address, change data only (add an alias to the list, and to `ALIAS_LANGUAGE` for a new language, or change
+  the country's locale). Unread aliases: kumusta@, namaste@ (India's pages are en-GB), xinchao@.
+- **Wiring:** `lib/faq/live-values.ts` (`{email}`, `FaqWorld.aliases`, `TOKEN_HELP`); Admin's world (`lib/admin/faq-store.ts`) reads
+  the aliases and **a failed read fails the load**; the public world (`lib/faq/public.ts`) logs a failed read and gives hello@
+  everywhere, but the shared-cache path (`computeFaqPage`) **throws**, so a wrong address is never cached. The page, its FAQPage JSON-LD
+  and /llms.txt (the UK FAQ, so hello@) all render the resolved text. The check passes in every switched-on country (`{email}` always
+  has a value); the translator treats it like any token. Check: `scripts/faq-email-1-b.cjs` (read-only, 25 checks over the real
+  world). `scripts/_render-kit.cjs` gained a loader line (`.module.css` → empty) so the older FAQ harnesses can bundle again.
+- **Rows with a literal address:** exactly one — …0027 "What help can I get if something goes wrong?" (published; and its 57
+  translation rows). **The pending FAQ migration** (Dominic Q1 A, Q2 A; Open items 83), written and run only after Dominic says the code
+  is deployed, because the deployed code doesn't know `{email}` (the live check would hide the question everywhere within the hour):
+  …0027 `hello@hatchgrab.com` → `{email}`; publish d9d5ce32 "How do I get started?" (draft, help section, position 5; its English
+  already matches Dominic's text); both "How long does it take to set up?" rows (…0006 card-payment countries, …1006 pay-at-truck)
+  → "Most trucks are ready to take orders in about 15 minutes." Then the page checks after the hourly translation.
 
 **The question list as Dominic left it** (OBSERVED 3 Nov):
 - faq-1b seeded 26 agreed questions (2 Nov, reviewed with ChatGPT) in 5 sections (5 · 4 · 9 · 4 · 4).

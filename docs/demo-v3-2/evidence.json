@@ -1,0 +1,50 @@
+{
+ "webkit-1024-widths": {
+  "phone": 390,
+  "dashboard": 528
+ },
+ "webkit-1024-cards": [
+  242,
+  242
+ ],
+ "webkit-1512-widths": {
+  "phone": 390,
+  "dashboard": 944
+ },
+ "webkit-1512-cards": [
+  296,
+  296
+ ],
+ "webkit-1920-widths": {
+  "phone": 390,
+  "dashboard": 944
+ },
+ "webkit-1920-cards": [
+  296,
+  296
+ ],
+ "chromium-1024-widths": {
+  "phone": 390,
+  "dashboard": 528
+ },
+ "chromium-1024-cards": [
+  242,
+  242
+ ],
+ "chromium-1512-widths": {
+  "phone": 390,
+  "dashboard": 944
+ },
+ "chromium-1512-cards": [
+  296,
+  296
+ ],
+ "chromium-1920-widths": {
+  "phone": 390,
+  "dashboard": 944
+ },
+ "chromium-1920-cards": [
+  296,
+  296
+ ]
+}

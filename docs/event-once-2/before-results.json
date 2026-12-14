@@ -1,0 +1,22 @@
+{
+ "pass": 440,
+ "fail": 16,
+ "fails": [
+  "before chromium longvenue orders 320: the bar shows the event",
+  "before chromium longvenue kds 320: the bar shows the event",
+  "before chromium longvenue orders 390: the bar shows the event",
+  "before chromium longvenue kds 390: the bar shows the event",
+  "before chromium longvenue orders 820: the bar shows the event",
+  "before chromium longvenue kds 820: the bar shows the event",
+  "before chromium longvenue orders 1512: the bar shows the event",
+  "before chromium longvenue kds 1512: the bar shows the event",
+  "before webkit longvenue orders 320: the bar shows the event",
+  "before webkit longvenue kds 320: the bar shows the event",
+  "before webkit longvenue orders 390: the bar shows the event",
+  "before webkit longvenue kds 390: the bar shows the event",
+  "before webkit longvenue orders 820: the bar shows the event",
+  "before webkit longvenue kds 820: the bar shows the event",
+  "before webkit longvenue orders 1512: the bar shows the event",
+  "before webkit longvenue kds 1512: the bar shows the event"
+ ]
+}

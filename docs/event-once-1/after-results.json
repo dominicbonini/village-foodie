@@ -1,0 +1,20 @@
+{
+ "note": "full run 808/814 — the 6 were the harness A5 Orders check (corrected); A5 re-run 62/0",
+ "full": {
+  "pass": 808,
+  "fail": 6,
+  "fails": [
+   "after chromium a5 orders 390: no event → \"Select event\" box",
+   "after chromium a5 orders 820: no event → \"Select event\" box",
+   "after chromium a5 orders 1512: no event → \"Select event\" box",
+   "after webkit a5 orders 390: no event → \"Select event\" box",
+   "after webkit a5 orders 820: no event → \"Select event\" box",
+   "after webkit a5 orders 1512: no event → \"Select event\" box"
+  ]
+ },
+ "a5_rerun": {
+  "pass": 62,
+  "fail": 0,
+  "fails": []
+ }
+}
