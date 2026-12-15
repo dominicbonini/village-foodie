@@ -120,7 +120,9 @@ head(`2 · every plan × every Feature (${FEATURES.length} features)`)
 // argument (override → plan switch → allowed). Every plan has every feature EXCEPT what public.plan_features switches off
 // — Pay as you go's three (scripts/plan-features-config.cjs §1–2 proves the switches; this keeps the override half).
 // ⚠️ RE-PINNED (pricing-pages, Stage B, 20 October 2026): + event_types — 20261026_pricing_pages.sql switches it off for payg.
-const PAYG_OFF = ['event_types', 'instagram_messenger_replies', 'schedule_graphics', 'whatsapp_replies']
+// ⚠️ RE-PINNED (plan-features-1, Dominic, 15 December 2026): + branded_qr_code and ticket_printing — 20261160_plan_features_1.sql
+// switches them off for payg (Pro and Unlimited only).
+const PAYG_OFF = ['branded_qr_code', 'event_types', 'instagram_messenger_replies', 'schedule_graphics', 'ticket_printing', 'whatsapp_replies']
 t('canAccess takes (feature, overrides, the plan switch) — no plan key, no end date', F.canAccess.length === 3 && !/\bplan\b|expires/i.test(F.canAccess.toString().split('{')[0]))
 for (const plan of P.plansInOrder(CATALOG)) {
   const truck = { plan: plan.key, trial_expires_at: null, feature_overrides: {} }
@@ -209,7 +211,7 @@ t('past end date: effective plan is the expiry fallback, payg, marked ended', du
 // ⚠️ RE-PINNED (plan-features-config, Stage A2, 20 October 2026): an ended plan resolves to payg WITH payg's switches (Dominic's A2 rule, which
 // replaces Stage A's "keeps every feature"); Pay at Hatch is allowed on payg (its flag is true) and is now ENFORCED.
 const denied = FEATURES.filter(f => !P.truckCan(past, CATALOG, f, NOW)).sort()
-t('past end date: payg\'s switches apply — refused exactly its four (Stage B: + event_types)', JSON.stringify(denied) === JSON.stringify(PAYG_OFF), denied.join(', '))
+t('past end date: payg\'s switches apply — refused exactly its six (Stage B: + event_types; plan-features-1: + branded_qr_code, ticket_printing)', JSON.stringify(denied) === JSON.stringify(PAYG_OFF), denied.join(', '))
 t('past end date: Pay at Hatch allowed (payg allows it)', P.payAtHatchOn(past, CATALOG, NOW))
 const submit = code(read('app/api/orders/submit/route.ts'))
 // ⚠️ RE-PINNED (billing-1, 10 November 2026): the plan's rule is now ANDed with billing's gate (true while billing is off).
@@ -692,6 +694,9 @@ if (RENDER) {
       // ⚠️ RE-PINNED (gsc-index-2, 9 November 2026): the HatchGrab sitemap's legal hreflang cluster taken back exactly first
       // (scripts/_lp-gsc-index-2.cjs sitemapBack, PRECISE), so SEO-sitemap below still compares every other byte.
       if (/^sitemap\|/.test(k) && !/villagefoodie/.test(k)) A[area][k] = require('./_lp-gsc-index-2.cjs').sitemapBack(A[area][k])   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (gsc-index-2)
+      // ⚠️ RE-PINNED (brand-logo-2, 15 December 2026): brand-logo-2's named change put back on AFTER first of all, the newest (scripts/_lp-brand-logo-2.cjs
+      // asBefore — the wordmark files' "-landing", the icons' / share card's / e-mail logo's ?v=4; PRECISE, html and metadata alike).
+      A[area][k] = require('./_lp-brand-logo-2.cjs').asBefore(A[area][k])   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (brand-logo-2)
       const sf = seoFixes(k)
       if (!sf) { N[k] = [A[area][k], B[area][k]]; continue }
       const r = sf[1](A[area][k], B[area][k])

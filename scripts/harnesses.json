@@ -260,7 +260,10 @@
     "deploy-prep-1.cjs",
     "forecast-2.cjs",
     "forecast-3.cjs",
-    "footer-1.cjs"
+    "footer-1.cjs",
+    "brand-register.cjs",
+    "emails-i18n-1.cjs",
+    "partner-code-admin-1.cjs"
   ],
   "excluded": {
     "$comment": "Every other scripts/*.cjs file, with the reason it is NOT in the list above. The runner checks this covers the directory.",
@@ -446,6 +449,7 @@
         "_world-countries-5-rows.cjs",
         "_lp-gsc-index-2.cjs",
         "_lp-email-sender-1.cjs",
+        "_emails-i18n-scan.cjs",
         "_lp-demo-claim-2.cjs",
         "_disk-guard.cjs",
         "_harness-tmp.cjs",
@@ -454,7 +458,7 @@
         "_named-admin-speed-1.cjs",
         "_lp-trial-column-1.cjs",
         "_lp-footer-1.cjs",
-        "_named-partners-2.cjs", "_dk2-named.cjs", "_named-demo-kitchen-2.cjs", "_named-demo-privacy-1.cjs"
+        "_named-partners-2.cjs", "_dk2-named.cjs", "_named-demo-kitchen-2.cjs", "_named-demo-privacy-1.cjs", "_named-demo-v3-1.cjs"
       ]
     },
     "fixture_generators": {
@@ -547,7 +551,7 @@
         "compare-ux-1-shots.cjs",
         "compare-ux-1-footer-shots.cjs",
         "jp-nav-1-shots.cjs",
-        "meta-sdk-1-live.cjs"
+        "meta-sdk-1-live.cjs", "brand-logo-2-screens.cjs", "brand-logo-2-docs.cjs", "emails-i18n-1-screens.cjs", "partner-code-admin-1-screens.cjs"
       ]
     },
     "names_payment_provider": {

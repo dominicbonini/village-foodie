@@ -27,18 +27,22 @@ const code = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, 
 
 // ── §1 THE PATHS ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const ENDPOINT = 'api.brevo.com/v3/smtp/email'
-const tracked = execFileSync('git', ['ls-files', 'app', 'lib', 'components', 'supabase/functions', 'scripts/run-scraper.js', 'scripts/competitor-check'], { cwd: REPO, encoding: 'utf8' })
+// ⚠️ RE-PINNED (emails-i18n-1, 15 December 2026): new files count before they are committed (--others), and create-operator's
+// welcome email moved to lib/operator-welcome.ts (it posts there; the route calls lib/operator-welcome-server.ts).
+const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', 'app', 'lib', 'components', 'supabase/functions', 'scripts/run-scraper.js', 'scripts/competitor-check'], { cwd: REPO, encoding: 'utf8' })
   .split('\n').filter(f => /\.(ts|tsx|js|mjs|cjs)$/.test(f) && fs.existsSync(path.join(REPO, f)))
 const PATHS = tracked.filter(f => read(f).includes(ENDPOINT))
 // The inventory (docs/email-sender-1-report.md §1): the files that post to Brevo themselves. lib/email.ts carries every order,
 // operator-copy and admin-alert email that goes through sendConfirmationEmail / notifyCustomer.
 const INVENTORY = [
-  'app/api/account/request-deletion/route.ts', 'app/api/admin/create-operator/route.ts', 'app/api/auth/change-email/route.ts',
+  'app/api/account/request-deletion/route.ts', 'lib/operator-welcome.ts', 'app/api/auth/change-email/route.ts',
   'app/api/auth/forgot-password/route.ts', 'app/api/auth/resend-verification/route.ts', 'app/api/cron/account-deletion-due/route.ts',
   'app/api/cron/demo-cleanup/route.ts', 'app/api/demo/build-request/route.ts', 'app/api/demo/save-email/route.ts', 'app/api/manage/route.ts',
   'lib/contact-server.ts', 'lib/demo-link-email.ts', 'lib/email-signup.ts', 'lib/email.ts', 'lib/paperwork/email.ts', 'lib/reviews/email.ts',
-  'scripts/run-scraper.js',
+  // ⚠️ RE-PINNED (emails-i18n-1c, 15 December 2026): scripts/run-scraper.js left the list — its one email ("No upcoming events") is now
+  // sent by app/api/scraper/empty-schedule-email through lib/email.ts sendConfirmationEmail (sender 'HatchGrab' → hello@, as before).
 ]
+t('§1 the scraper posts to Brevo no more (emails-i18n-1c): it asks the app', !PATHS.includes('scripts/run-scraper.js') && read('scripts/run-scraper.js').includes('/api/scraper/empty-schedule-email'))
 console.log(`\n── §1 the Brevo send paths: ${PATHS.length} files ──`)
 t('§1 every inventoried send path is found by its endpoint', INVENTORY.every(f => PATHS.includes(f)), INVENTORY.filter(f => !PATHS.includes(f)).join(', '))
 const extra = PATHS.filter(f => !INVENTORY.includes(f))

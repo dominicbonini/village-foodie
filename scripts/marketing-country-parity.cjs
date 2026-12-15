@@ -98,7 +98,8 @@ async function visit(page, { rows, ip = null, cookie = null, query = {}, build =
   try {
     // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's desktop columns put back first, the newest change (scripts/_lp-footer-1.cjs asBefore —
     // PRECISE: the three headed groups back to the one row, the pill's globe out; a page without them is left as it is; React's ids are unchanged).
-    const html = require('./_lp-footer-1.cjs').asBefore(await prerender(h(m[page].Page, { searchParams: Promise.resolve(query), params: Promise.resolve({}) })))   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (footer-1)
+    // ⚠️ RE-PINNED (brand-logo-2, 15 December 2026): the logo files and cache versions put back FIRST, the newest change (scripts/_lp-brand-logo-2.cjs).
+    const html = require('./_lp-footer-1.cjs').asBefore(require('./_lp-brand-logo-2.cjs').asBefore(await prerender(h(m[page].Page, { searchParams: Promise.resolve(query), params: Promise.resolve({}) }))))   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness modules (footer-1, brand-logo-2)
     // ⚠️ RE-PINNED (Language Phase 1e): the TEXT is read with React's empty `<!-- -->` text separators removed. textOf turns
     // each into a space ("£2,000 ." where a visitor reads "£2,000."), and they vanish where a JSX run became one message.
     // Only that 8-character comment is removed; the BEFORE snapshot was re-captured the same way at eb7ed44.
@@ -183,7 +184,7 @@ const offerB = (cc = 'GB', cat = CATALOG()) => cat.plans.filter(p => p.isPublic 
 const FOOTNOTE_GB_B = /\* Plus \w+’s card processing on online card orders \(currently 1\.5% \+ 20p in the UK\), paid to \w+, not HatchGrab\. Walk-up orders use your own card reader — HatchGrab charges 0%\./
 const tableHeadB = () => offerB().map(({ p, r }) => `${p.name} ${poundsB(r.monthlyMinor)} / month`).join(' ') + ' What you pay '
 /** The named regions' new content, asserted (UK, GB prices from the seed). */
-function stageBChecks(views, pdf) {
+function stageBChecks(views, pdf, PO) {
   const n = trialMonthsB()
   const L = regionB('landing', views.landing.text), F = regionB('features', views.features.text)
   ok(L.startsWith(`Your first ${n} months are completely free — every feature unlocked.`), 'B-landing · the banner leads with the trial months', L.slice(0, 120))
@@ -199,7 +200,9 @@ function stageBChecks(views, pdf) {
   if (FR.LANDED) {
     const W = FR.wordSet('en-GB')
     ok(F.startsWith(`${W.eyebrow} Everything to run your service, on every plan.`), 'B-features · the eyebrow, then the new h1 (features-page-restore)', F.slice(0, 80))
-    { let i = 0; const miss = FR.tableIds().filter(id => { const j = F.indexOf(W.detail[id], i); if (j < 0) return true; i = j; return false })
+    // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): "table order" is the RENDERED order (rows by availability, the standing rule).
+    const renderedIds = PO.tableGroups({ catalog: CATALOG(), plans: PO.tableColumns(CATALOG(), 'GB') }).flatMap(g => g.rows.map(r => r.id))
+    { let i = 0; const miss = renderedIds.filter(id => { const j = F.indexOf(W.detail[id], i); if (j < 0) return true; i = j; return false })
       ok(miss.length === 0, 'B-features · every capability row\'s description, in table order (features-page-restore)', miss.join(', ')) }
   } else ok(F.startsWith('Everything to run your service, on every plan.'), 'B-features · the new h1', F.slice(0, 80))
   // ⚠️ RE-PINNED (landing-mobile-tidy, 21 October 2026, Dominic): the trial callout is removed from /features.
@@ -391,7 +394,8 @@ async function compare() {
   // ⚠️ RE-PINNED (pricing-pages, Stage B, 20 October 2026): the PDF is rewritten (B-pdf) — asserted by name, not compared.
   if (STAGE_B) {
     console.log('1b. Stage B — the named regions, asserted (landing #pricing, /features main, /compare months-free, the PDF)')
-    stageBChecks(viewsB, pdfGB)
+    // plan-features-1: the rendered table order comes from the real tableGroups (bundled here, where await is allowed).
+    stageBChecks(viewsB, pdfGB, FR.LANDED ? await kit.bundle('mcp-po', "export { tableGroups, tableColumns } from '@/lib/plan-offer'", { stubs: STUBS }) : null)
     if (COMPARE_TIDY) tidyChecks(viewsB)   // ⚠️ RE-PINNED (compare-tidy, 20 October 2026): the named /compare tidy, asserted
   } else ok(pdfGB.text === BEFORE.pdf.text && JSON.stringify(pdfGB.attrs) === JSON.stringify(BEFORE.pdf.attrs), 'plans PDF (GB) identical', firstDiff(pdfGB.text, BEFORE.pdf.text))
   const route = read('app/(public)/(site)/landing/features-pdf/route.ts')

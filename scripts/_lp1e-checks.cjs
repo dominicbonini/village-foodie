@@ -92,6 +92,9 @@ async function run(ctx) {
       if (typeof f === 'string' && N.normalize(n.expected) === N.normalize(f)) {
         named++; for (const e of [...n.touched, 'html-text-separators']) claimed.get(e).push(id); continue
       }
+      // ⚠️ RE-PINNED (brand-logo-2, 15 December 2026): a METADATA view (an object) with brand-logo-2's named change put back on both sides
+      // (scripts/_lp1e-named.cjs normalize → scripts/_lp-brand-logo-2.cjs: the icons' and the share card's ?v=4). Every other value compared.
+      if (typeof f !== 'string' && same(N.normalize(n.expected), N.normalize(f))) { named++; for (const e of n.touched) claimed.get(e).push(id); continue }
       if (listUS) { listed.push({ id, touched: n.touched, diff: firstDiff(n.expected, f) }); continue }
       t(`${cc} · ${id}: F === BEFORE${n.touched.length ? ` + ${n.touched.join(' + ')}` : ''}`, false, `expected (BEFORE${n.touched.length ? ' + named' : ''}) vs F ${firstDiff(n.expected, f)}`)
     }

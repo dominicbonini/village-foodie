@@ -14,8 +14,11 @@
 'use strict'
 const fs = require('fs'), path = require('path')
 const EDITS = require('./fixtures/demo-privacy-1-legal-edits.json')
+// demo-v3-1 (14 December 2026) changed the same files after this round: taken back first, newest change first.
+const V31 = require('./_named-demo-v3-1.cjs')
 
 function undoCode(file, src) {
+  src = V31.undoCode(file, src)
   const pairs = EDITS[file]
   if (!pairs || typeof src !== 'string') return src
   let out = src
@@ -33,14 +36,14 @@ function asBefore(file, text) {
   return r
 }
 /** True on a tree with this round's legal change. */
-const LANDED = (() => { try { return /export const PRIVACY_UPDATED = '8 December 2026'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
+const LANDED = V31.LANDED || (() => { try { return /export const PRIVACY_UPDATED = '8 December 2026'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
 /** The sitemap's /privacy lastmod (English and every translated address carry the English date). */
-const LASTMOD = { privacy: ['2026-12-07T00:00:00.000Z', '2026-12-08T00:00:00.000Z'] }
+const LASTMOD = { privacy: ['2026-12-07T00:00:00.000Z', V31.LANDED ? V31.LASTMOD.privacy[1] : '2026-12-08T00:00:00.000Z'] }
 /** The shown date of /privacy (the English and every translation carry the English "Last updated"). */
-const PRIVACY_DATE = ['7 December 2026', '8 December 2026']
+const PRIVACY_DATE = ['7 December 2026', V31.LANDED ? V31.PRIVACY_DATE[1] : '8 December 2026']
 /** TERMS_VERSION, written at signup (operators.terms_version). */
-const TERMS_VERSION = ['2026-12-07', '2026-12-08']
+const TERMS_VERSION = ['2026-12-07', V31.LANDED ? V31.TERMS_VERSION[1] : '2026-12-08']
 /** The new sentence, English. */
 const LINE = 'If you send us a question from the demo, we keep it and your email like any contact-form message.'
 
-module.exports = { EDITED_FILES: Object.keys(EDITS), undoCode, asBefore, LANDED, LASTMOD, PRIVACY_DATE, TERMS_VERSION, LINE }
+module.exports = { EDITED_FILES: [...new Set([...Object.keys(EDITS), ...V31.EDITED_FILES])], undoCode, asBefore, LANDED, LASTMOD, PRIVACY_DATE, TERMS_VERSION, LINE }

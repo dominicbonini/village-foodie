@@ -442,6 +442,9 @@ export { POST as archivePOST } from '@/app/api/till/archive/route'`)
     // namespace), removed demo.walkBanner and order.closedDemo / demoFormNote, and reworded the link email's intro — set aside likewise.
     if (o.demoWalk) { o = { ...o }; delete o.demoWalk }
     drop('demo', ['walkBanner']); drop('order', ['closedDemo', 'demoFormNote']); drop('demoLinkEmail', ['intro'])
+    // ⚠️ RE-PINNED (demo-v3-1, 14 December 2026): the link email's 7-day lines (new keys deletionOn / deletionWeek) and the upload pop-up's
+    // removed email note and tips box — set aside likewise.
+    drop('demoLinkEmail', ['deletionOn', 'deletionWeek']); drop('demoUpload', ['emailNote', 'marketing'])
     return o
   }
   const msgOther = msgFiles.filter(f => { const now = noDk2(noCols(noFit(JSON.parse(read(f))))); const was = noDk2(noCols(noFit(JSON.parse(git('show', `${START}:${f}`))))); delete now.emailTillArchive; return J(now) !== J(was) })

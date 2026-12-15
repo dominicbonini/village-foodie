@@ -134,11 +134,13 @@ const cardBefore = () => {
 
     for (const [label, slug] of [['Gusto-shaped (operator truck + linked discovery row)', 'pizzeria-gusto'], ['Pizza Kitchen-shaped, by its discovery name', 'pizza-kitchen'], ['Pizza Kitchen-shaped, by its hidden operator slug', 'test-kitchen'],
       ['GB public truck with no discovery row', 'fenland-fryer'], ['hidden GB truck with no discovery row', 'hidden-bites'], ['US public truck with no discovery row', 'test-kitchen-us']]) {
-      const vf = [await page('A', HOSTS.vf, slug), await page('B', HOSTS.vf, slug)]
+      // ⚠️ RE-PINNED (brand-logo-2, 15 December 2026): A (this tree): the page's hidden HatchGrab wordmark file put back first, the
+      // newest change (scripts/_lp-brand-logo-2.cjs asBefore; PRECISE — every other byte is still compared).
+      const vf = [require('./_lp-brand-logo-2.cjs').asBefore(await page('A', HOSTS.vf, slug)), await page('B', HOSTS.vf, slug)]
       t(`Village Foodie host, ${label}: byte-identical to BEFORE`, vf[0] === vf[1], textOf(vf[0]).slice(0, 300))
     }
     for (const [label, slug] of [['Gusto-shaped', 'pizzeria-gusto'], ['Pizza Kitchen-shaped (discovery name)', 'pizza-kitchen'], ['Pizza Kitchen-shaped (hidden operator slug)', 'test-kitchen'], ['hidden GB truck with no discovery row', 'hidden-bites']]) {
-      const a = await page('A', HOSTS.hg, slug)
+      const a = require('./_lp-brand-logo-2.cjs').asBefore(await page('A', HOSTS.hg, slug))   // ⚠️ RE-PINNED (brand-logo-2): A is this tree — its named change put back
       // ⚠️ RE-PINNED (tidy-1, 3 November 2026): on the HatchGrab host the truck page loads no Tally (its script, and on a UK truck the
       // weekly-schedule button and the newsletter block) — BEFORE through scripts/_lp-tidy-1.cjs hgTruck (PRECISE; it throws if a piece is
       // not there). Village Foodie's host, above, is still compared byte for byte.

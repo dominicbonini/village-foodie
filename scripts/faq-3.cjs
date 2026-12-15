@@ -18,6 +18,9 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS script, like every scripts/*.cjs */
 'use strict'
 require('./_harness-tmp.cjs') // tmp-cleanup-1: temp goes under $TMPDIR/hatchgrab-harness/ and is removed on exit ("Disk space")
+// ⚠️ RE-PINNED (brand-logo-2, 15 December 2026): the logo files, the cache versions and the share card's ?v=4 put back FIRST, the newest
+// change, on every page and its metadata (scripts/_lp-brand-logo-2.cjs; PRECISE — every other byte is still compared).
+const BL2 = require('./_lp-brand-logo-2.cjs').asBefore
 const fs = require('fs')
 const path = require('path')
 const crypto = require('crypto')
@@ -68,7 +71,7 @@ async function identitySet() {
     // ⚠️ RE-PINNED (pricing-copy-4, 12 November 2026; docs/pricing-copy-4-report.md): a card country's wording taken back first (scripts/_lp-pricing-copy-4.cjs pc1After4 — the banner's card sentence and Pay as you go's asterisk; scripts/pricing-copy-4.cjs proves them), then pricing-copy-1's.
     // ⚠️ RE-PINNED (world-countries-5, 12 November 2026): the country list's markup put back first (scripts/_lp-world-countries-5.cjs pc1After4AsBefore → asBefore, then pc1After4).
     // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's desktop columns put back FIRST, the newest change (scripts/_lp-footer-1.cjs asBefore; PRECISE).
-    out[`landing:${seg}:no-faq`] = { html: sha(SB1.strip(SG2.asBefore(SCX(require('./_lp-world-countries-5.cjs').pc1After4AsBefore(require('./_lp-footer-1.cjs').asBefore(r.html), { uk: 'en-GB', us: 'en-US', ie: 'en-IE', de: 'de-DE', fr: 'fr-FR', jp: 'ja-JP', ae: 'ar-AE', br: 'pt-BR' }[seg]))))), meta: sha(JSON.stringify(r.meta)), redirectedTo: r.redirectedTo }   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module
+    out[`landing:${seg}:no-faq`] = { html: sha(SB1.strip(SG2.asBefore(SCX(require('./_lp-world-countries-5.cjs').pc1After4AsBefore(require('./_lp-footer-1.cjs').asBefore(BL2(r.html)), { uk: 'en-GB', us: 'en-US', ie: 'en-IE', de: 'de-DE', fr: 'fr-FR', jp: 'ja-JP', ae: 'ar-AE', br: 'pt-BR' }[seg]))))), meta: sha(JSON.stringify(BL2(r.meta))), redirectedTo: r.redirectedTo }   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module
   }
   Object.assign(wf.tables, FAQ())   // the renderer's own tables object — every request after this holds the FAQ rows
   for (const seg of ['de', 'fr', 'br', 'jp']) {
@@ -78,7 +81,7 @@ async function identitySet() {
     // ⚠️ RE-PINNED (pricing-copy-4, 12 November 2026; docs/pricing-copy-4-report.md): a card country's wording taken back first (scripts/_lp-pricing-copy-4.cjs pc1After4 — the banner's card sentence and Pay as you go's asterisk; scripts/pricing-copy-4.cjs proves them), then pricing-copy-1's.
     // ⚠️ RE-PINNED (world-countries-5, 12 November 2026): the country list's markup put back first (scripts/_lp-world-countries-5.cjs pc1After4AsBefore → asBefore, then pc1After4).
     // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's desktop columns put back FIRST, the newest change (scripts/_lp-footer-1.cjs asBefore; PRECISE).
-    out[`landing:${seg}`] = { html: sha(SB1.strip(SG2.asBefore(SCX(require('./_lp-world-countries-5.cjs').pc1After4AsBefore(require('./_lp-footer-1.cjs').asBefore(r.html), { uk: 'en-GB', us: 'en-US', ie: 'en-IE', de: 'de-DE', fr: 'fr-FR', jp: 'ja-JP', ae: 'ar-AE', br: 'pt-BR' }[seg]))))), meta: sha(JSON.stringify(r.meta)), redirectedTo: r.redirectedTo }   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module
+    out[`landing:${seg}`] = { html: sha(SB1.strip(SG2.asBefore(SCX(require('./_lp-world-countries-5.cjs').pc1After4AsBefore(require('./_lp-footer-1.cjs').asBefore(BL2(r.html)), { uk: 'en-GB', us: 'en-US', ie: 'en-IE', de: 'de-DE', fr: 'fr-FR', jp: 'ja-JP', ae: 'ar-AE', br: 'pt-BR' }[seg]))))), meta: sha(JSON.stringify(BL2(r.meta))), redirectedTo: r.redirectedTo }   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module
   }
   // Comparison pages over compare-de-1's renderer: every visibility and view, the till players, the app flags, the twins, with the
   // FAQ rows in the database too.
@@ -95,7 +98,7 @@ async function identitySet() {
   }
   for (const [k, o] of Object.entries(pages)) {
     const r = await kit.quietAsync(() => cmp.page({ ...o, tables: { ...faqT, ...(o.tables || {}) } }))
-    out[`comparison:${k}`] = { html: sha(SB1.strip(SG2.asBefore(SCX(r.html)))), meta: sha(JSON.stringify(r.meta)), notFound: r.notFound, empty: !r.html }
+    out[`comparison:${k}`] = { html: sha(SB1.strip(SG2.asBefore(SCX(BL2(r.html))))), meta: sha(JSON.stringify(BL2(r.meta))), notFound: r.notFound, empty: !r.html }
   }
   for (const f of ['md', 'json']) {
     const r = await kit.quietAsync(() => cmp.twin(f, { status: 'live', tables: faqT }))
@@ -109,7 +112,7 @@ async function identitySet() {
     const meta = await cmp.M.generateMetadata(args)
     return { meta, html: await cmp.ctx.prerender(kit.h(cmp.M.default, args)) }
   }))
-  out['comparison:gb:live'] = { html: sha(SB1.strip(noFaqLink(SCX(gb.html)))), meta: sha(JSON.stringify(gb.meta)) }
+  out['comparison:gb:live'] = { html: sha(SB1.strip(noFaqLink(SCX(BL2(gb.html))))), meta: sha(JSON.stringify(BL2(gb.meta))) }
   return out
 }
 

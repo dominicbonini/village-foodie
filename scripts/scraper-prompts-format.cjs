@@ -66,7 +66,13 @@ const DATE_LINE = 'Map day names to exact dates based on today.'
     /Eircode/.test(P('ie', 'dmy')) && /never a UK postcode/.test(P('ie', 'dmy')) && /suburb it is in \(not the council\)/.test(P('au', 'dmy')) && /town or city it is in \(not the suburb\)/.test(P('nz', 'dmy')) && /province or territory/.test(P('ca', 'dmy')))
   const sc = read('scripts/run-scraper.js')
   t('the scraper still sends on exactly town → village, postcode, state → region (no suburb is read from Pass B)', sc.includes('village: e.town || null,') && sc.includes('postcode: e.postcode || null,') && sc.includes('...(e.state ? { region: e.state } : {}),') && !/e\.suburb/.test(sc))
-  t('scripts/run-scraper.js is untouched (7fcd4fc9)', sc === execFileSync('git', ['show', '7fcd4fc9:scripts/run-scraper.js'], { cwd: REPO, encoding: 'utf8' }))
+  // ⚠️ RE-PINNED (emails-i18n-1c, 15 December 2026, docs/emails-i18n-1c-report.md): the "No upcoming events" email moved into the app —
+  // checkEmptySchedule now asks app/api/scraper/empty-schedule-email instead of writing and sending it, and the provider key line it
+  // alone used is gone. Those two are taken out of BOTH files and everything else must still be byte-identical to 7fcd4fc9.
+  const namedOut = src => { const a = src.indexOf('async function checkEmptySchedule('), b = src.indexOf('async function pruneScraperRunLog(')
+    return (a > 0 && b > a ? src.slice(0, a) + src.slice(b) : src).replace('const BREVO_API_KEY = process.env.BREVO_API_KEY;\n', '') }
+  const pinned = execFileSync('git', ['show', '7fcd4fc9:scripts/run-scraper.js'], { cwd: REPO, encoding: 'utf8' })
+  t('scripts/run-scraper.js is untouched (7fcd4fc9) apart from the named difference (emails-i18n-1c: the empty-schedule email)', namedOut(sc) === namedOut(pinned) && sc !== pinned)
 
   // ── 4 · the month-first line ──
   console.log('\n── 4 · the month-first line follows the date order')

@@ -99,8 +99,9 @@ const withFourth = () => {
     t(`${cc}: Unlimited unchanged — 6900, NULL (unlimited), 0`, (p => p.monthlyMinor === 6900 && p.includedOnlineMinor === null && p.feeBps === 0)(price(CATALOG, 'unlimited', cc)))
   }
   t('the trial is 3 months', CATALOG.plans.find(p => p.key === 'trial').trialMonths === 3)
-  t('payg: event_types switched OFF (with WhatsApp, social media, Messenger & Instagram); no private_events row anywhere',
-    JSON.stringify(CATALOG.features.filter(f => f.planKey === 'payg').map(f => f.feature).sort()) === JSON.stringify(['event_types', 'instagram_messenger_replies', 'schedule_graphics', 'whatsapp_replies'])
+  // ⚠️ RE-PINNED (plan-features-1, Dominic, 15 December 2026): + branded_qr_code and ticket_printing (20261160_plan_features_1.sql).
+  t('payg: event_types switched OFF (with WhatsApp, social media, Messenger & Instagram; plan-features-1: + branded QR codes, ticket printing); no private_events row anywhere',
+    JSON.stringify(CATALOG.features.filter(f => f.planKey === 'payg').map(f => f.feature).sort()) === JSON.stringify(['branded_qr_code', 'event_types', 'instagram_messenger_replies', 'schedule_graphics', 'ticket_printing', 'whatsapp_replies'])
     && !CATALOG.features.some(f => f.feature === 'private_events'))
   t('exactly one highlighted plan: Pro', JSON.stringify(CATALOG.plans.filter(p => p.isHighlighted).map(p => p.key)) === '["pro"]')
   t('subtitles: payg / pro / unlimited', ['payg:Seasonal & part-time traders', 'pro:Trucks taking regular pre-orders', 'unlimited:Busy trucks & festivals'].every(s => { const [k, v] = s.split(':'); return CATALOG.plans.find(p => p.key === k).subtitle === v }))
@@ -143,8 +144,11 @@ const withFourth = () => {
   t('fee sentence by SHAPE — payg: "0.99%* on online orders only. Walk-up orders are always free."', pt.includes('0.99%* on online orders only. Walk-up orders are always free.'))
   t('pro: "First £4,000 of online orders included each month, then 0.99%*. Walk-up orders are always free."', pt.includes('First £4,000 of online orders included each month, then 0.99%*. Walk-up orders are always free.'), pt.match(/First.{0,140}/))
   t('unlimited: "No HatchGrab fees on online orders, however busy you get. One predictable monthly cost."', pt.includes('No HatchGrab fees on online orders, however busy you get. One predictable monthly cost.'))
-  t('first card: "Everything to run a service" + the 7 bullets + "See every feature →" to /features (no multi-staff logins)',
-    inOrder(pt, ['Everything to run a service', 'Walk-up orders & kitchen screen', 'Online ordering', 'Pre-orders & collection times', 'Kitchen capacity management', 'Private events', 'Kitchen ticket printing', 'iPhone, iPad and Android kitchen app', 'See every feature →'])
+  // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): Pay as you go no longer has ticket printing, so its card drops that bullet
+  // (BASE_CARD_BULLETS shows a bullet only while the first plan has its feature) — 6 bullets; Pro's card adds it.
+  t('first card: "Everything to run a service" + the 6 bullets + "See every feature →" to /features (no multi-staff logins; no ticket printing since plan-features-1)',
+    inOrder(pt, ['Everything to run a service', 'Walk-up orders & kitchen screen', 'Online ordering', 'Pre-orders & collection times', 'Kitchen capacity management', 'Private events', 'iPhone, iPad and Android kitchen app', 'See every feature →'])
+    && !pt.slice(pt.indexOf('Everything to run a service'), pt.indexOf('See every feature →')).includes('Kitchen ticket printing')
     && !/staff|login/i.test(pt) && /<p class="plan-more"><a href="\/uk\/features">/.test(pricingHtml))
   // Dominic, 20 October 2026: no Messenger & Instagram sub-line and no "£4,000 … with no HatchGrab fee" bullet on the Pro
   // card (the fee line under the price already says it); the social media bullet names Facebook and Instagram.
@@ -222,7 +226,10 @@ const withFourth = () => {
   {
     const msgs = JSON.parse(fs.readFileSync(path.join(REPO, 'messages/en-GB.json'), 'utf8')).featuresPage
     const usMsgs = JSON.parse(fs.readFileSync(path.join(REPO, 'messages/en-US.json'), 'utf8')).featuresPage
-    const FT = (await ctx.bundle('pp-ft', "export { FEATURE_TABLE } from '@/lib/feature-table'")).FEATURE_TABLE
+    // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): "table order" is the RENDERED order — rows by availability (lib/plan-offer.ts
+    // byAvailability through tableGroups), the standing rule; FEATURE_TABLE's hand order is kept inside each tier.
+    const PO = await ctx.bundle('pp-po', "export { tableGroups, tableColumns } from '@/lib/plan-offer'")
+    const FT = PO.tableGroups({ catalog: CATALOG, plans: PO.tableColumns(CATALOG, 'GB') }).flatMap(g => g.rows)
     t('restore: the old eyebrow "Compare" above the one h1', /<section class="band features-page"><div class="wrap"><p class="eyebrow">Compare<\/p><h1>Everything to run your service, on every plan\.<\/h1>/.test(featGB) && count(featGB, '<h1') === 1)
     const descs = [...tbl.matchAll(/<span class="pt-desc">(.*?)<\/span>/g)].map(m => text(m[1]))
     // ⚠️ RE-PINNED (features-list-1, 4 November 2026, docs/features-list-1-report.md): 34 rows — "Advanced reporting" off, and

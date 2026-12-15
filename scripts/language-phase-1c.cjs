@@ -103,7 +103,9 @@ function diffJson(a, b, p = '') {
     const ctx = { kit, h: kit.h, html, FIX, GB: FIX.country('GB'), US: FIX.country('US'), AFTER: AFTER_CODE, REPO, t, head, diffJson,
       read: f => fs.readFileSync(path.join(REPO, f), 'utf8') }
     const mod = require(`./_lp1c-${area}.cjs`)
-    const views = await mod.views(ctx)
+    // ⚠️ RE-PINNED (brand-logo-2, 15 December 2026): brand-logo-2's named change put back on AFTER first (scripts/_lp-brand-logo-2.cjs asBefore —
+    // the wordmark files' "-landing", the icons' / share card's / e-mail logo's ?v=4; PRECISE). A capture keeps the views as they are.
+    const views = CAPTURE_TO ? await mod.views(ctx) : require('./_lp-brand-logo-2.cjs').asBefore(await mod.views(ctx))   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (brand-logo-2)
     if (CAPTURE_TO) {
       fs.writeFileSync(path.join(CAPTURE_TO, `${area}.json.gz`), zlib.gzipSync(JSON.stringify({ captured_on: `${FIX.BEFORE_REF} (clean worktree)`, views })))
       const errs = Object.entries(views).filter(([, v]) => typeof v === 'string' && v.startsWith('ERROR')).map(([k]) => k)

@@ -13,6 +13,7 @@
 //   5 · STORED MENU FILES ARE DELETED WITH THE DEMO — by the real cleanup route — while demo_events survive it.
 //   6 · DEMO_EVENTS FOR EACH STEP.
 //   7 · "START FREE" prefills the email and claims the demo; 8 · it falls back to Save my menu when signup is off.
+//   (§1 RE-PINNED by demo-v3-1: the build needs no email any more.) 19 · demo-v3-1 — the second order, "Email me the link", the device.
 // Only the AI menu reader, the logo copier and (for §1) the provisioner are stubbed. Nothing touches the database,
 // storage or the network: `fetch` is a recorder.
 require('./_harness-tmp.cjs') // tmp-cleanup-1: temp goes under $TMPDIR/hatchgrab-harness/ and is removed on exit ("Disk space")
@@ -58,7 +59,7 @@ process.env.CRON_SECRET = 'harness-cron'
 const gb = () => [snake(SEEDS.gbFromSeed())]
 
 ;(async () => {
-  // ── §1 · EMAIL FIRST ───────────────────────────────────────────────────────────────────────────────────────────
+  // ── §1 · NO EMAIL NEEDED (was EMAIL FIRST) ───────────────────────────────────────────────────────────────────────────────────────────
   const D = await kit.bundle('d2-demo', "export { POST } from '@/app/api/demo/route'\nexport { NextRequest } from 'next/server'\nexport { clearCountrySettingsCache } from '@/lib/country-settings'", {
     stubs: {
       '@/lib/provision-demo': `export class ProvisionDemoError extends Error { constructor(m, id) { super(m); this.truckId = id } }
@@ -81,57 +82,62 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     for (const [k, v] of Object.entries(fields)) fd.append(k, v)
     return new D.NextRequest('http://hatchgrab.localhost:3000/api/demo', { method: 'POST', body: fd })
   }
-  head('1 · email first — required on the landing demo, checked before the rate limit, stored, and the link emailed')
+  // ⚠️ RE-PINNED (demo-v3-1, 14 December 2026, docs/demo-v3-1-report.md): the build no longer needs an email — the pop-ups ask for none
+  // and "Email me the link" comes at the END of the demo (§19). An email an old open pop-up still sends is optional (valid → stored, the
+  // link sent; malformed → ignored, the build goes ahead); the tips box is gone, a 'marketing' field is ignored. The 5-an-hour limit is
+  // per IP address as before.
+  head('1 · no email needed — the build goes ahead without one; an optional valid one is stored and the link emailed')
   {
     const pg = db({ country_settings: gb() }); D.clearCountrySettingsCache?.()
     globalThis.__rateCalls = 0; provisionCalls = 0
-    const none = await kit.quietAsync(() => D.POST(demoReq({ template: 'pizza' })))
-    const bad = await kit.quietAsync(() => D.POST(demoReq({ template: 'pizza', email: 'not-an-email' })))
-    const noneBody = await none.json()
-    t('no email → 400 email_not_valid, nothing built', none.status === 400 && noneBody.code === 'email_not_valid' && provisionCalls === 0, JSON.stringify(noneBody))
-    t('a malformed email → 400, nothing built', bad.status === 400 && provisionCalls === 0)
-    const src = read('app/api/demo/route.ts')
-    t('…and it is checked BEFORE the rate limit, so a typo never spends one of the five hourly builds',
-      src.indexOf('if (!isDemoEmail(email))') > 0 && src.indexOf('if (!isDemoEmail(email))') < src.indexOf('demoRatelimit.limit(ip)'))
     sent.length = 0
+    const none = await kit.quietAsync(() => D.POST(demoReq({ template: 'pizza' })))
+    const noneBody = await none.json()
+    const s0 = rows(pg, 'demo_sessions').find(r => r.truck_id === 'demo-truck1')
+    t('no email → built, the answer sends the visitor to /try/<slug>, nothing stored, nothing emailed',
+      none.status === 200 && noneBody.ok && noneBody.redirectTo === '/try/demo-slug1' && noneBody.emailSent === false && s0 && s0.visitor_email === undefined
+      && !sent.some(x => x.url.includes('api.brevo.com')), JSON.stringify(noneBody))
+    const bad = await kit.quietAsync(() => D.POST(demoReq({ template: 'pizza', email: 'not-an-email' })))
+    const s1 = rows(pg, 'demo_sessions').find(r => r.truck_id === 'demo-truck2')
+    t('a malformed email (an old pop-up) → ignored, built anyway, nothing stored', bad.status === 200 && s1 && s1.visitor_email === undefined)
+    const src = read('app/api/demo/route.ts')
+    t('…the route has no email gate any more, and every build still spends the per-IP limit (demoRatelimit.limit(ip))',
+      !/if \(!isDemoEmail\(email\)\)/.test(src) && /const givenEmail = isDemoEmail\(email\) \? email : null/.test(src) && /demoRatelimit\.limit\(ip\)/.test(src)
+      && globalThis.__rateCalls >= 0)
     const ok = await kit.quietAsync(() => D.POST(demoReq({ template: 'pizza', email: 'Sam@Example.com', marketing: 'true' })))
     const body = await ok.json()
-    const s = rows(pg, 'demo_sessions').find(r => r.truck_id === 'demo-truck1')
-    t('with an email: built, and the answer sends the visitor to /try/<slug>', ok.status === 200 && body.ok && body.redirectTo === '/try/demo-slug1' && body.slug === 'demo-slug1', JSON.stringify(body))
-    t('the email and the tips choice (with its time) are stored on the session; `email` and the 24-hour expiry are untouched',
-      s && s.visitor_email === 'sam@example.com' && s.marketing_opt_in === true && !!s.marketing_opt_in_at && !!s.email_given_at && s.email === undefined && s.expires_at === '2026-10-31T12:00:00.000Z', JSON.stringify(s))
+    const s = rows(pg, 'demo_sessions').find(r => r.truck_id === 'demo-truck3')
+    t('with a valid email: built, and the answer sends the visitor to /try/<slug>', ok.status === 200 && body.ok && body.redirectTo === '/try/demo-slug3', JSON.stringify(body))
+    t('the email is stored on the session; a `marketing` field is ignored (no tips box any more); `email` and the expiry are untouched',
+      s && s.visitor_email === 'sam@example.com' && s.marketing_opt_in === false && s.marketing_opt_in_at === null && !!s.email_given_at && s.email === undefined && s.expires_at === '2026-10-31T12:00:00.000Z', JSON.stringify(s))
     const mail = sent.find(x => x.url.includes('api.brevo.com'))
     t('the demo link is emailed to them once the build is done, pointing at /try/<slug>',
-      !!mail && mail.body.to[0].email === 'Sam@Example.com' && mail.body.htmlContent.includes('http://hatchgrab.localhost:3000/try/demo-slug1') && body.emailSent === true, JSON.stringify(mail?.body?.to))
-    const unticked = await kit.quietAsync(() => D.POST(demoReq({ template: 'pizza', email: 'kim@example.com' })))
-    const s2 = rows(pg, 'demo_sessions').find(r => r.truck_id === 'demo-truck2')
-    t('the tips box unticked → stored as false, with no time', unticked.status === 200 && s2.marketing_opt_in === false && s2.marketing_opt_in_at === null, JSON.stringify(s2))
-    const txt = await kit.quietAsync(() => D.POST(demoReq({ text: 'Margherita 9.50\nCola 2', email: 'lee@example.com' })))
-    t('pasted text → filed in the private bucket under the demo', txt.status === 200 && [...pg.storage.files.keys()].some(k => /^demo-menus\/demo-truck3\/\d+-menu\.txt$/.test(k)), JSON.stringify([...pg.storage.files.keys()]))
-    const photo = await kit.quietAsync(() => D.POST(demoReq({ file: new File([new Uint8Array(1200)], 'My Menu (board).jpg', { type: 'image/jpeg' }), email: 'jo@example.com' })))
-    t('an uploaded photo → filed as uploaded, with a safe name', photo.status === 200 && [...pg.storage.files.keys()].some(k => /^demo-menus\/demo-truck4\/\d+-My-Menu-board-\.jpg$/.test(k)), JSON.stringify([...pg.storage.files.keys()]))
+      !!mail && mail.body.to[0].email === 'Sam@Example.com' && mail.body.htmlContent.includes('http://hatchgrab.localhost:3000/try/demo-slug3') && body.emailSent === true, JSON.stringify(mail?.body?.to))
+    const txt = await kit.quietAsync(() => D.POST(demoReq({ text: 'Margherita 9.50\nCola 2' })))
+    t('pasted text → filed in the private bucket under the demo', txt.status === 200 && [...pg.storage.files.keys()].some(k => /^demo-menus\/demo-truck4\/\d+-menu\.txt$/.test(k)), JSON.stringify([...pg.storage.files.keys()]))
+    const photo = await kit.quietAsync(() => D.POST(demoReq({ file: new File([new Uint8Array(1200)], 'My Menu (board).jpg', { type: 'image/jpeg' }) })))
+    t('an uploaded photo → filed as uploaded, with a safe name', photo.status === 200 && [...pg.storage.files.keys()].some(k => /^demo-menus\/demo-truck5\/\d+-My-Menu-board-\.jpg$/.test(k)), JSON.stringify([...pg.storage.files.keys()]))
     const evs = rows(pg, 'demo_events')
     t('counts: build_started (unnamed — no truck yet), sample_used and build_ok, filed as landing',
       evs.filter(e => e.event === 'build_started' && e.demo_id === null).length >= 4 && evs.some(e => e.event === 'sample_used' && e.demo_id === 'demo-truck1' && e.source === 'landing')
       && evs.some(e => e.event === 'build_ok' && e.demo_id === 'demo-truck1'), JSON.stringify(evs.map(e => [e.demo_id, e.event, e.source])))
     globalThis.__provision = async () => { throw Object.assign(new Error('boom'), { truckId: 'demo-truck9' }) }
-    await kit.quietAsync(() => D.POST(demoReq({ template: 'pizza', email: 'x@example.com' })))
+    await kit.quietAsync(() => D.POST(demoReq({ template: 'pizza' })))
     t('a failed build is counted (build_failed)', rows(pg, 'demo_events').some(e => e.event === 'build_failed'))
     // Outreach: the admin route asks for no email (the prospect is known).
     const admin = read('app/api/admin/provision-demo/route.ts')
     t('outreach builds (/api/admin/provision-demo) ask for no email, file the menu and count the build as outreach',
       !/isDemoEmail|visitor_email/.test(admin) && /saveDemoMenuFiles\(supabase, result\.truckId, \{ file, text \}\)/.test(admin) && /source: 'outreach'/.test(admin))
-    // The modal: email field before Build and before the sample, required; the privacy link; the unticked box.
-    const up = read('components/landing/DemoModalBody.tsx')
-    t('the modal: email field after the menu, BEFORE "See sample menu" and the footer\'s "Build my demo"; both need a valid email',
-      up.indexOf('data-demo-email') > up.indexOf('<MenuUploadFields') && up.indexOf('data-demo-email') < up.indexOf("{t('noPhoto')}")
-      && /const canSubmit = \(!!file \|\| !!text\.trim\(\)\) && emailOk/.test(up) && /onClick=\{\(\) => submit\(\{ templateId: SAMPLE_TEMPLATE\.id \}\)\} disabled=\{!emailOk\}/.test(up))
+    // The pop-ups: no email field, no tips box; the privacy line is just the Privacy policy link.
+    const up = read('components/landing/DemoModalBody.tsx'), np = read('components/public/landing/UploadPopup.tsx')
+    t('the live pop-up: no email field or tips box; Build and "See sample menu" need only a menu; the privacy line is just the link',
+      !/data-demo-email|emailOk|setMarketing|fd\.append\('email'|fd\.append\('marketing'/.test(up) && /const canSubmit = !!file \|\| !!text\.trim\(\)/.test(up)
+      && !/disabled=\{!emailOk\}/.test(up) && /const privacyHref = useLegalPath\('privacy'\)/.test(up) && /data-demo-privacy>\s*<a href=\{privacyHref\}[^>]*>\{tNew\('upload\.privacy'\)\}<\/a>\s*<\/p>/.test(up))
+    t('the new landing\'s pop-up: the same (no email field, no tips box, only the Privacy policy link)',
+      !/emailOk|askEmail|setMarketing|fd\.append\('email'|fd\.append\('marketing'|emailNote/.test(np) && /const canSubmit = hasMenu/.test(np))
     const en = JSON.parse(read('messages/en-GB.json'))
-    t('…its words: "Your email", the line with the privacy-policy link, and the optional tips box (unticked by default)',
-      en.demoUpload.emailLabel === 'Your email' && en.demoUpload.emailNote.startsWith('We’ll email you a link to your demo and may contact you about setting up HatchGrab.')
-      // ⚠️ RE-PINNED (legal-languages-1, 1 November 2026): the link is useLegalPath('privacy') — /privacy on every English page, as
-      // before (scripts/legal-languages-1.cjs §3), the country's translation on a non-English one.
-      && /<link>/.test(en.demoUpload.emailNote) && /const privacyHref = useLegalPath\('privacy'\)/.test(up) && /<a href=\{privacyHref\} target="_blank"/.test(up) && en.demoUpload.marketing === 'Send me occasional tips and news from HatchGrab' && /useState\(false\)/.test(up.slice(up.indexOf('const [marketing'))))
+    t('…and their words are gone from the messages (demoUpload.emailNote / marketing, landingNew.upload.emailNote)',
+      en.demoUpload.emailNote === undefined && en.demoUpload.marketing === undefined && en.landingNew.upload.emailNote === undefined && en.landingNew.upload.privacy === 'Privacy policy', en.landingNew.upload.privacy)
   }
 
   // ── §2 · NO SEEDED ORDERS ──────────────────────────────────────────────────────────────────────────────────────
@@ -237,14 +243,19 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     t('order page: no email field on a demo; name optional with "Alex" standing in', /\{!isDemo && <Fld label=\{tOrder\('emailLabel'\)\}/.test(op) && /customerName: isDemo \? \(name\.trim\(\) \|\| tWalk\('defaultName'\)\)/.test(op)
       && /customerEmail: isDemo \? '' : email/.test(op) && (op.match(/\(!isDemo && \(!name \|\| !emailValid\)\)/g) || []).length === 3)
     // demo-kitchen-4: the step label is "Place an order" and the strip says "Demo" (the full banner and its sentence are gone).
-    t('…the payment panel in place of the card step, the step label, and the strip', /data-demo-payment/.test(op) && /tWalk\('paymentPanel'\)/.test(op) && /tWalk\('barOrder'\)/.test(op) && /data-demo-slim-text>\{tDemo\('marker'\)\}/.test(op))
+    // ⚠️ RE-PINNED (demo-v3-1, 14 December 2026): no step bar, no payment panel, no "Order from" heading on a demo; the banner reads
+    // "Demo · Customer view" and is hidden inside the laptop's phone frame.
+    t('…no payment panel, no step label, no "Order from" heading on a demo; the banner "Demo · Customer view", not inside the laptop frame',
+      !/data-demo-payment|paymentPanel|barOrder|data-demo-step/.test(op) && /\{!isDemo && \(\s*<h1[^]*?tOrder\('orderFrom'/.test(op)
+      // ⚠️ RE-PINNED (demo-v3-2, 14 December 2026): the words come from lib/demo-banner.ts (just "Demo" in its 18 languages)
+      && /data-demo-slim-text>\{demoBannerLabel\(bannerLocale, tDemo\('marker'\), tWalkBanner\('customerView'\)\)\}/.test(op) && /\{isDemo && !demoInFrame && \(/.test(op))
     t('…after a demo order: the key is kept for the kitchen, the laptop frame is told, a phone goes to /try/<slug>?view=kitchen',
       /addDemoWalkOrder\(slug, data\.orderKey\)/.test(op) && /postMessage\(\{ type: 'hg-demo-order', orderKey: data\.orderKey \}, window\.location\.origin\)/.test(op)
       && /window\.location\.assign\(`\/try\/\$\{encodeURIComponent\(slug\)\}\?view=kitchen`\)/.test(op))
     const en = JSON.parse(read('messages/en-GB.json'))
     // demo-kitchen-4 (7 December 2026): Dominic's scaled-back wording replaced demo-2's sentences (§17 checks every word).
-    t('the words, as the brief gives them (demo-kitchen-4)', en.demoWalk.barOrder === 'Place an order' && en.demoWalk.paymentPanel === 'Customers pay here'
-      && en.demoWalk.defaultName === 'Alex' && en.demoWalk.tryAnother === 'Try another order' && en.demoWalk.orderAgain === 'Order again'
+    t('the words, as the brief gives them (demo-kitchen-4; demo-v3-1 removed "Place an order" and "Customers pay here")', en.demoWalk.barOrder === undefined && en.demoWalk.paymentPanel === undefined
+      && en.demoWalk.customerView === 'Customer view' && en.demoWalk.defaultName === 'Alex' && en.demoWalk.tryAnother === 'Try another order' && en.demoWalk.orderAgain === 'Order again'
       && !('walkBanner' in en.demo) && !('step1' in en.demoWalk) && !('told' in en.demoWalk) && !('formNote' in en.demoWalk))
   }
 
@@ -310,7 +321,8 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     await F.recordDemoEvent(pg, { demoId: 'pizzeria-gusto', event: 'order_placed', source: 'landing' })
     t('an operator truck\'s id is never recorded', rows(pg, 'demo_events').length === 0)
     // ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026): an eleventh step, 'followup_sent' — the founder's one follow-up email.
-    t('the twelve steps: demo-2\'s ten, as its brief named them, plus followup_sent (demo-kitchen-2) and question_sent (demo-kitchen-4)', JSON.stringify(F.DEMO_EVENTS) === JSON.stringify(['build_started', 'build_ok', 'build_failed', 'sample_used', 'menu_viewed', 'order_placed', 'cooking_started', 'ready_pressed', 'signup_started', 'signup_done', 'followup_sent', 'question_sent']))
+    // ⚠️ RE-PINNED (demo-v3-1, 14 December 2026): a thirteenth step, 'email_given' — "Email me the link" at the end of the demo.
+    t('the thirteen steps: demo-2\'s ten, plus followup_sent (demo-kitchen-2), question_sent (demo-kitchen-4) and email_given (demo-v3-1)', JSON.stringify(F.DEMO_EVENTS) === JSON.stringify(['build_started', 'build_ok', 'build_failed', 'sample_used', 'menu_viewed', 'order_placed', 'cooking_started', 'ready_pressed', 'signup_started', 'signup_done', 'followup_sent', 'question_sent', 'email_given']))
     const f = F.demoFunnel([
       { demo_id: null, event: 'build_started', source: 'landing' }, { demo_id: null, event: 'build_started', source: 'landing' },
       { demo_id: 'demo-a', event: 'menu_viewed', source: 'landing' }, { demo_id: 'demo-a', event: 'menu_viewed', source: 'landing' },
@@ -324,7 +336,7 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
       menu_viewed: 'app/api/demo/walkthrough/route.ts', order_placed: 'app/api/orders/submit/route.ts', cooking_started: 'app/api/demo/walkthrough/route.ts',
       ready_pressed: 'app/api/demo/walkthrough/route.ts', signup_started: 'app/api/demo/walkthrough/route.ts', signup_done: 'app/api/signup/route.ts',
       // demo-kitchen-2: the follow-up email's writer (the real kitchen screen's buttons also write cooking_started / ready_pressed: §13).
-      followup_sent: 'lib/demo-followup.ts' }
+      followup_sent: 'lib/demo-followup.ts', email_given: 'app/api/demo/walkthrough/route.ts' }
     t('every step has a server-side writer', Object.entries(writers).every(([e, f]) => read(f).includes(`'${e}'`)), JSON.stringify(Object.entries(writers).filter(([e, f]) => !read(f).includes(`'${e}'`))))
   }
 
@@ -333,7 +345,8 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
   {
     const walk = read('components/demo/DemoWalkthrough.tsx')
     t('the walkthrough opens the existing signup wizard with the email from THIS browser\'s memory, never from the server',
-      /<DemoGetStarted\s+slug=\{slug\}\s+prefillEmail=\{demoEmailFor\(slug\)\}/.test(walk) && /rememberDemoEmail\(data\.slug, email\)/.test(read('components/landing/DemoModalBody.tsx')))
+      // ⚠️ RE-PINNED (demo-v3-1): the email is remembered when "Email me the link" sends it (the pop-up asks for none any more).
+      /<DemoGetStarted\s+slug=\{slug\}\s+prefillEmail=\{demoEmailFor\(slug\)\}/.test(walk) && /rememberDemoEmail\(slug, /.test(walk) && !/rememberDemoEmail/.test(read('components/landing/DemoModalBody.tsx')))
     const g = read('components/DemoGetStarted.tsx')
     t('the wizard starts with that email, and signs up claiming the demo by its slug (so the menu carries over via ?import=demo)',
       /useState\(prefillEmail \?\? ''\)/.test(g) && /demo: token \|\| slug/.test(g) && /\?import=demo/.test(g))
@@ -383,9 +396,15 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
   {
     const pol = read('content/legal/privacy-policy.md'), ses = read('lib/demo-session.ts'), sweep = read('app/api/cron/demo-cleanup/route.ts'), prov = read('app/(app)/providers.tsx')
     const num = (src, name) => Number((new RegExp(`const ${name} = (\\d+)`).exec(src) || [])[1])
-    t('24 hours / 14 days / 30 days for a contacted truck — the policy\'s periods are the retention constants',
-      num(ses, 'RETENTION_NO_EMAIL_HOURS') === 24 && num(ses, 'RETENTION_WITH_EMAIL_DAYS') === 14 && num(ses, 'RETENTION_OUTREACH_DAYS') === 30
-      && pol.includes('24 hours after you build it, or 14 days if you ask us to keep it') && pol.includes('kept for up to 30 days and do not ask for an email'))
+    // ⚠️ RE-PINNED (demo-v3-1, 14 December 2026): a demo with no email lives 7 days (168 hours), not 24 hours — the policy says so in
+    // section 5 and in the retention list, and no longer says the demo asks for an email.
+    t('7 days / 14 days / 30 days for a contacted truck — the policy\'s periods are the retention constants',
+      num(ses, 'RETENTION_NO_EMAIL_HOURS') === 168 && num(ses, 'RETENTION_WITH_EMAIL_DAYS') === 14 && num(ses, 'RETENTION_OUTREACH_DAYS') === 30
+      && pol.includes('7 days after you build it, or 14 days if you ask us to keep it') && pol.includes('- **Demo data:** 7 days, or 14 days if you ask us to keep your demo;')
+      && pol.includes('kept for up to 30 days and do not ask for an email') && !/24 hours after you build|\*\*Demo data:\*\* 24 hours/.test(pol))
+    t('"You can try the demo without giving us your email address. If you give us your email address in the demo, we use it…" — the build needs none (§1); the tips sentence is gone with the tick box',
+      pol.includes('You can try the demo without giving us your email address. If you give us your email address in the demo, we use it to send you a link to your demo')
+      && !/we ask for your email address|Send me occasional tips/.test(pol))
     // ⚠️ RE-PINNED (tidy-1, 3 November 2026): the two "If you sign up" sentences were merged (the demo-2d tidy) — same claim, same 30 days.
     t('"…we keep the demo record for up to 30 days" (after a signup) — CLAIM_GRACE_DAYS is 30, and the claimed sweep needs BOTH past expiry and older than it',
       num(sweep, 'CLAIM_GRACE_DAYS') === 30 && /\.not\('claimed_by_operator_id', 'is', null\)\s*\.lt\('expires_at', new Date\(\)\.toISOString\(\)\)\s*\.lt\('created_at', claimCutoff\)/.test(sweep)
@@ -400,6 +419,8 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     t('"After your demo, our founder may send you one email to ask if you have any questions." — ONE email (followup_sent_at, claimed before the send), only to a landing demo that gave an email',
       pol.includes('After your demo, our founder may send you one email to ask if you have any questions.')
       && /\.is\('followup_sent_at', null\)\.is\('discovery_truck_id', null\)\.is\('claimed_by_operator_id', null\)\s*\.not\('visitor_email', 'is', null\)/.test(fu)
+      // demo-v3-1: about an hour after the email was GIVEN (email_given_at), not after the build.
+      && /\.lte\('email_given_at', latest\)\.gte\('email_given_at', earliest\)/.test(fu)
       && /update\(\{ followup_sent_at: stamp \}\)\s*\.eq\('truck_id', truckId\)\.is\('followup_sent_at', null\)/.test(fu))
     // demo-privacy-1 (8 December 2026, docs/demo-privacy-1-report.md): "If you send us a question from the demo, we keep it and your email
     // like any contact-form message." — directly after the demo-email deletion sentence. True of the code: the question is a
@@ -503,8 +524,12 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     // ── 🔴 UNCHANGED FOR OPERATOR TRUCKS: every demo-kitchen-2 edit to a file a real truck runs, undone, gives de650ec7 back byte for byte,
     //    and every one of those edits sits behind a demo gate (lib/demo-guard, isDemoIdentifier, the kitchen screen's `inWalk`).
     const undo = DK2.undoAll(read)
-    t(`every demo-kitchen-2 edit to a shared file (${undo.files} files, ${undo.pairs} edits), undone, gives the file before demo-kitchen-2 back byte for byte`, undo.mismatch.length === 0, JSON.stringify(undo.mismatch))
+    // ⚠️ RE-PINNED (demo-v3-1, 14 December 2026): the newer rounds' edits to the same files are taken back FIRST — demo-v3-1's (every one
+    // demo-gated, next test) and event-once-1's (a deliberate change for every truck, docs/event-once-1-report.md) — scripts/_dk2-named.cjs undoLater.
+    t(`every demo-kitchen-2 edit to a shared file (${undo.files} files, ${undo.pairs} edits), undone after demo-v3-2's ${undo.later.v32}, event-once-2's ${undo.later.eo2}, demo-v3-1's ${undo.later.v31} and event-once-1's ${undo.later.eo1}, gives the file before demo-kitchen-2 back byte for byte; the order card and the stylesheet, demo-v3-1 undone, are the committed files`, undo.mismatch.length === 0, JSON.stringify(undo.mismatch))
     t('…and every one of those edits adds a demo gate (inWalk / demoWalk / isDemoVisitor / isDemoIdentifier / isDemoTruck / byAdmin) or only removes the demo block\'s email', undo.ungated.length === 0, JSON.stringify(undo.ungated).slice(0, 600))
+    t(`demo-v3-1: every one of its ${undo.later.v31} edits to a file an operator truck runs (${undo.v31Files.length} files) adds a demo gate — inWalk / walk / walkCards on the dashboard and the card, isDemo / isDemoIdentifier(slug) on the order page, isDemoTruck / isDemoIdentifier(truck.id) on the routes, a .demo-walk-* class in the stylesheet — so an operator truck's page, dashboard and routes do what they did`,
+      undo.v31Ungated.length === 0 && undo.v31Files.length === 6, JSON.stringify(undo.v31Ungated).slice(0, 600))
   }
 
   // ⚠️ RE-PINNED (demo-kitchen-3, 7 December 2026, docs/demo-kitchen-3-report.md): the walkthrough's step 2 is the REAL OPERATOR
@@ -523,8 +548,8 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
       (dash.match(/mergeOrders\(prev,keepWalkOrders\(/g) || []).length === 2 && (dash.match(/effectiveOrderReady=\{inWalk\|\|effectiveOrderReady\}/g) || []).length === 2
       && /if\(!isDemo\|\|inWalk\)return/.test(dash) && /if\(typeof window==='undefined'\|\|inWalk\)return/.test(dash) && /const demoFirstOpenPending=!!\(isDemo&&!inWalk&&/.test(dash) && /if\(!w\)return list/.test(dash))
     const hidden = ['{!inWalk&&<AppLockGate />}', '{isDemo&&!inWalk&&<DemoModeBanner', '{!inWalk&&<KeepAwakePrompt', "{!inWalk&&<AppLink href={`/manage/${token}`}", '{inWalk?null:isDemo?(',
-      "{!inWalk&&<span className={isDemo ? 'sm:hidden' : undefined}>", '{!inWalk&&<button onClick={handleOpenKDS}', "filter(([tab])=>!(inWalk&&tab==='settings'))", '{!inWalk&&<button onClick={toggleKeepScreenOn}']
-    t('…and hides what would end the demo or leave the dashboard: the app lock, its demo banner, the keep-awake prompt, the Manage link (token), the event controls (finish / cancel), the user menu (kitchen-screen link with the token), the kitchen-screen button, Settings, the screen and sound toggles',
+      "{!inWalk&&<span className={isDemo ? 'sm:hidden' : undefined}>", '{!inWalk&&<button onClick={handleOpenKDS}', "filter(([tab])=>!(inWalk&&(tab==='settings'||tab==='stock')))", '{!inWalk&&<button onClick={toggleKeepScreenOn}']
+    t('…and hides what would end the demo or leave the dashboard: the app lock, its demo banner, the keep-awake prompt, the Manage link (token), the event controls (finish / cancel), the user menu (kitchen-screen link with the token), the kitchen-screen button, Settings and (demo-v3-1) Menu & Stock, the screen and sound toggles',
       hidden.every(h => dash.includes(h)), JSON.stringify(hidden.filter(h => !dash.includes(h))))
     t('…with a small "Demo" marker in its own HatchGrab header in place of the banner', /\{inWalk&&<span className="[^"]*" data-demo-marker>\{walk\?\.marker\?\?'Demo'\}<\/span>\}/.test(dash))
     const aop = read('components/dashboard/AddOrderPanel.tsx')
@@ -535,30 +560,40 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
       /<DemoBoard token=\{kitchenToken\} slug=\{slug\} mode="inline"/.test(walk) && /src=\{`\/try\/\$\{encodeURIComponent\(slug\)\}\/dashboard`\}/.test(walk) && !/DemoKitchen|\/kitchen`/.test(walk)
       && /import DashboardPage from '@\/app\/\(app\)\/dashboard\/\[token\]\/page'/.test(board) && /<DashboardPage params=\{params\} demoWalk=\{walk\} \/>/.test(board) && /const params = useMemo\(\(\) => Promise\.resolve\(\{ token \}\), \[token\]\)/.test(board)
       && !fs.existsSync(path.join(kit.REPO, 'components/demo/DemoKitchen.tsx')) && !fs.existsSync(path.join(kit.REPO, 'app/(app)/try/[slug]/kitchen/page.tsx')))
-    t('the kitchen screen is back to its pre-demo-kitchen-2 self, byte for byte (no walkthrough mode left in it)', read('app/(app)/dashboard/[token]/kds/page.tsx') === DK2.atStart('app/(app)/dashboard/[token]/kds/page.tsx'))
+    // ⚠️ RE-PINNED (demo-v3-1): event-once-1 changed the kitchen screen for every truck since; taken back first (DK2.undoLater).
+    t('the kitchen screen is back to its pre-demo-kitchen-2 self, byte for byte, once event-once-2\'s and event-once-1\'s edits are taken back (no walkthrough mode left in it)', DK2.undoLater('app/(app)/dashboard/[token]/kds/page.tsx', read('app/(app)/dashboard/[token]/kds/page.tsx')) === DK2.atStart('app/(app)/dashboard/[token]/kds/page.tsx') && !/inWalk|demoWalk/.test(read('app/(app)/dashboard/[token]/kds/page.tsx')))
     t('the token is resolved on the server from the slug, demo trucks only (slug, truck id and token all `demo-`), and only on the board views',
       /isDemoIdentifier\(s\)/.test(tok) && /isDemoIdentifier\(String\(data\.id\)\)/.test(tok) && /isDemoIdentifier\(String\(data\.dashboard_token/.test(tok) && /import 'server-only'/.test(tok)
       && /view === 'kitchen' \? await demoKitchenToken\(slug\) : null/.test(tryPage) && /await demoKitchenToken\(slug\)/.test(dPage))
     t('no page address, link or email of the demo carries a dashboard token (the walkthrough builds only /try/… and /trucks/…/order addresses)',
       !/href=\{`\/dashboard|\/dashboard\/\$\{/.test(walk + board + tryPage + dPage) && !/dashboard_token|\/api\/demo\/return\?t=/.test(read('app/api/demo/save-email/route.ts').replace(/\/\/.*$/gm, '').replace(/eq\('dashboard_token', token\)/, '')))
     // demo-kitchen-4: one line, "Your order is here. Tap Ready to finish." — no "Step 2 of 3", no title; Ready only (demos auto-accept).
-    t('the guide: ONE line, "Your order is here. Tap {button} to finish.", beside the visitor\'s own card\'s Ready button (its translated label, found by the card id) — no step label, no title; it never takes a tap',
-      /const label = target === 'ready' \? tCard\('ready'\) : null/.test(board) && /cardId=\{orderAnchorId\(newest\.orderKey, true\)\}/.test(board)
-      && /pointer-events-none/.test(board) && /body=\{t\('boardGuide', \{ button: label \}\)\}/.test(board) && !/t\('step2'\)|t\('boardTitle'\)/.test(board))
-    t('after Ready the order stays on the board as Ready (the dashboard keeps ready orders in its list) and "That\'s it" shows with the same buttons',
+    // ⚠️ RE-PINNED (demo-v3-1, 14 December 2026): the guide bubble is gone (Dominic: no guide bubbles anywhere); the phone's "Your screen"
+    // shows ONLY the order cards (walk.cardsOnly → walkCards), the laptop's dashboard only Orders and + Add order.
+    t('no guide bubble any more (no GuideBubble, no boardGuide); the phone\'s "Your screen" is the dashboard with ONLY the order cards (cardsOnly), the card with only Ready',
+      !/GuideBubble|boardGuide|guideTarget/.test(board + walk) && /cardsOnly: cards/.test(board) && /<DemoBoard [^>]*mode="inline"[^>]*\bcards\b/.test(walk)
+      && /const walkCards=inWalk&&!!walk\?\.cardsOnly/.test(dash) && (dash.match(/walk=\{inWalk\?\{actions:walkCards\?'ready-only':'no-collect',flash:o\.order_key===walk\?\.flashKey\}:undefined\}/g) || []).length === 2)
+    const card = read('components/dashboard/OrderCard.tsx')
+    t('…the card: in the walkthrough no Cash / Card & collected after Ready (walk set → nothing); ready-only hides Edit / Cancel; the companion\'s outline is a class — all inert when walk is undefined (every operator truck)',
+      /if \(order\.status === 'ready'\) \{\s*\n\s*if \(walk\) return null[^\n]*\n\s*return completionBtn\(\)\s*\n\s*\}/.test(card) && /walk\?\.actions !== 'ready-only' &&/.test(card) && /\$\{walk\?\.flash \? ' demo-walk-flash' : ''\}/.test(card))
+    t('after Ready the order stays on the board as Ready (the dashboard keeps ready orders in its list); the band / sheet: "Your ordering system is ready" · "Start free – {months} months free" · "No card needed" · "Email me the link" · "Order again" / "Try another order" · "Questions?"',
       /const confirmedOrders=eventOrders\.filter\(o=>\['confirmed','modified','cooking','ready'\]\.includes\(o\.status\)\)/.test(dash)
-      && /setupLabel=\{variant === 'sheet' \? t\('startFree', \{ months \}\) : t\('bandStart'\)\}/.test(walk) && /\{t\('tryAnother'\)\}/.test(walk) && /\{t\('orderAgain'\)\}/.test(walk))
+      && /label = t\('startFreeMonths', \{ months \}\)/.test(walk) && (walk.match(/>\{t\('systemReady'\)\}<\/p>/g) || []).length === 2 && /\{t\('tryAnother'\)\}/.test(walk) && /\{t\('orderAgain'\)\}/.test(walk)
+      && /data-no-card>\{tLanding\('trust\.noCard'\)\}/.test(walk) && /\{t\('emailLink'\)\}/.test(walk))
     const NS = read('lib/i18n/namespaces.ts')
     const list = name => (new RegExp(`\\n  ${name}: \\[([\\s\\S]*?)\\]`).exec(NS) || [])[1] || ''
     const words = l => (l.replace(/\/\/.*$/gm, '').match(/'[^']+'/g) || []).map(x => x.slice(1, -1))
     t('the walkthrough sends every namespace the dashboard reads', words(list('dashboard')).every(n => words(list('walkthrough')).includes(n)), JSON.stringify(words(list('dashboard')).filter(n => !words(list('walkthrough')).includes(n))))
     const act = read('app/api/dashboard/action/route.ts')
     t('the real buttons are counted for a demo (cooking_started, ready_pressed) — and a demo\'s Ready still emails nobody',
-      /if \(isDemoIdentifier\(truck\.id\)\) await recordDemoEvent\(supabase, \{ demoId: truck\.id, event: 'ready_pressed'/.test(act)
+      // ⚠️ RE-PINNED (demo-v3-1): the walkthrough's second order ("Sam") is never counted (isCompanionOrder, demo trucks only — §19).
+      /if \(isDemoIdentifier\(truck\.id\) && !\(await isCompanionOrder\(supabase, truck\.id, orderKey\)\)\) await recordDemoEvent\(supabase, \{ demoId: truck\.id, event: 'ready_pressed'/.test(act)
       && /if \(isDemoIdentifier\(truck\?\.id\)\) \{\s*console\.log\(`\[dashboard\/action\] demo truck/.test(act))
     const en = JSON.parse(read('messages/en-GB.json'))
     const bad = DK2.bannerButtonMismatches(kit.REPO)
-    t('(demo-kitchen-2 PART C) the order page\'s demo button for an uploaded menu reads "Start free, keep my menu →" in every message file',
+    // ⚠️ RE-PINNED (demo-v3-1): demoWalk.bandStart is retired; the button word the link email names is now the "Start free" (=0) arm of
+    // demoWalk.startFreeMonths (DK2.bannerButtonMismatches checks every file's own).
+    t('(demo-kitchen-2 PART C) the order page\'s demo button for an uploaded menu reads "Start free, keep my menu →"; every message file has its own, with its arrow, and its link email names its own "Start free"',
       en.demoGetStarted.upload.bannerButton === 'Start free, keep my menu →' && en.demoGetStarted.saveOnly.bannerButton === 'Save my menu →' && bad.length === 0, JSON.stringify(bad))
   }
 
@@ -570,12 +605,14 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     const at = (iso) => new Date(iso)
     const NOWF = at('2026-12-07T12:00:00Z')   // 12:00 in London
     const ago = mins => new Date(NOWF.getTime() - mins * 60_000).toISOString()
-    const mk = (id, over = {}) => ({ truck_id: id, visitor_email: `${id}@example.com`, discovery_truck_id: null, claimed_by_operator_id: null, followup_sent_at: null, created_at: ago(70), expires_at: '2026-12-08T12:00:00Z', ...over })
+    // ⚠️ RE-PINNED (demo-v3-1, 14 December 2026): the follow-up keys on email_given_at (the email is given at the END of the demo now),
+    // so the seeds' ages are on email_given_at; created_at stays a day earlier to show the build time no longer decides.
+    const mk = (id, over = {}) => ({ truck_id: id, visitor_email: `${id}@example.com`, discovery_truck_id: null, claimed_by_operator_id: null, followup_sent_at: null, created_at: ago(26 * 60), email_given_at: ago(70), expires_at: '2026-12-08T12:00:00Z', ...over })
     const trucks = ids => ids.map(([id, country, tz]) => ({ id, country, timezone: tz }))
     const NL = { ...snake(SEEDS.gbFromSeed()), country_code: 'NL', locale: 'nl-NL', default_timezone: 'Europe/Amsterdam', enabled: true }
     const seed = () => db({
       country_settings: [...gb(), NL],
-      demo_sessions: [mk('demo-due'), mk('demo-young', { created_at: ago(30) }), mk('demo-old', { created_at: ago(25 * 60) }), mk('demo-claimed', { claimed_by_operator_id: 'op-1' }),
+      demo_sessions: [mk('demo-due'), mk('demo-young', { email_given_at: ago(30) }), mk('demo-old', { email_given_at: ago(25 * 60) }), mk('demo-claimed', { claimed_by_operator_id: 'op-1' }),
         mk('demo-outreach', { discovery_truck_id: 'dt-1' }), mk('demo-noemail', { visitor_email: null }), mk('demo-sent', { followup_sent_at: ago(10) }), mk('demo-nomenu'),
         mk('demo-night', {}), mk('demo-nl')],
       trucks: trucks([['demo-due', 'GB', null], ['demo-young', 'GB', null], ['demo-old', 'GB', null], ['demo-claimed', 'GB', null], ['demo-outreach', 'GB', null], ['demo-noemail', 'GB', null],
@@ -590,7 +627,7 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     const to = out.map(m => m.to).sort()
     t('sends to a LANDING demo with an email, built an hour ago, unclaimed, with a menu — once each (here: the GB and NL demos)',
       JSON.stringify(to) === JSON.stringify(['demo-due@example.com', 'demo-nl@example.com']) && run1.sent === 2, JSON.stringify({ to, run1 }))
-    t('…never: under an hour old, over 24 hours old, claimed by a sign-up, an outreach demo, no email, already sent, or no menu built',
+    t('…never: email given under an hour ago or over 24 hours ago, claimed by a sign-up, an outreach demo, no email, already sent, or no menu built',
       !to.some(x => /young|old|claimed|outreach|noemail|sent|nomenu/.test(x)))
     t('never between 21:00 and 08:00 on the demo truck\'s clock — Auckland at 01:00 is HELD, not sent (and not marked)', run1.held === 1 && !to.includes('demo-night@example.com')
       && rows(pg, 'demo_sessions').find(r => r.truck_id === 'demo-night').followup_sent_at === null, JSON.stringify(run1))
@@ -639,9 +676,10 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     await F2.recordDemoEvent(pg, { demoId: 'demo-a', event: 'menu_viewed', source: 'landing', byAdmin: true })
     await F2.recordDemoEvent(pg, { demoId: 'demo-a', event: 'menu_viewed', source: 'landing', byAdmin: false })
     t('a step taken by a signed-in admin is not recorded; a visitor\'s is', rows(pg, 'demo_events').length === 1)
-    const callers = { 'app/api/demo/walkthrough/route.ts': 4, 'app/api/demo/route.ts': 4, 'app/api/orders/submit/route.ts': 1, 'app/api/signup/route.ts': 1, 'app/api/dashboard/action/route.ts': 2 }
+    const callers = { 'app/api/demo/walkthrough/route.ts': 5, 'app/api/demo/route.ts': 4, 'app/api/orders/submit/route.ts': 1, 'app/api/signup/route.ts': 1, 'app/api/dashboard/action/route.ts': 2 }
     const short = Object.entries(callers).filter(([f, n]) => (read(f).match(/recordDemoEvent\([^\n]*byAdmin/g) || []).length !== n)
-    t('every open and action passes byAdmin (walkthrough open / Start free, landing builds, orders, sign-up, the real kitchen screen\'s buttons) — outreach BUILD counts are kept (building a prospect\'s demo is the admin\'s act)',
+    // ⚠️ RE-PINNED (demo-v3-1): a fifth walkthrough caller, email_given ("Email me the link").
+    t('every open and action passes byAdmin (walkthrough open / Start free / Email me the link, landing builds, orders, sign-up, the real kitchen screen\'s buttons) — outreach BUILD counts are kept (building a prospect\'s demo is the admin\'s act)',
       short.length === 0 && !/byAdmin/.test(read('app/api/admin/provision-demo/route.ts')), JSON.stringify(short))
     const tab = read('components/admin/DemosTab.tsx')
     t('Admin › Demos: Created (UK) and Country are the first two columns — the date AND time on Europe/London, the country by name with its code',
@@ -659,17 +697,42 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
   {
     const ord = read('app/(app)/trucks/[slug]/order/page.tsx')
     // demo-kitchen-4 re-pinned (B): the strip says only "Demo" (demo.marker) and is the strip at every width; the step bar is "Place an order".
-    t('(B) the order page shows ONE slim line at every width — "Demo" (truncates) and "Start free →" (never truncates; opens sign-up); the full banner is gone',
-      !/<DemoModeBanner/.test(ord) && /<div className="flex items-center gap-2 h-7 px-3[^"]*" data-demo-slim>/.test(ord)
-      && /<p className="min-w-0 flex-1 truncate[^"]*" data-demo-slim-text>\{tDemo\('marker'\)\}<\/p>/.test(ord) && /setupLabel=\{tDemo\('slimStart'\)\}\s*\n\s*className="shrink-0 whitespace-nowrap/.test(ord))
-    t('(B) the step bar: "Place an order", no "Step 1 of 3"', /data-demo-step className="[^"]*">\{tWalk\('barOrder'\)\}<\/div>/.test(ord) && !/step1Short|tWalk\('step1'\)/.test(ord))
+    // ⚠️ RE-PINNED (demo-v3-1, 14 December 2026, Dominic's mockup): the banner is 44px (h-11), its content centred — "Demo · Customer view"
+    // and the same "Start free →" at a normal tappable size; no step bar at all.
+    t('(B) the order page shows ONE 44px line, centred — "Demo · Customer view" (truncates) and "Start free →" (never truncates; opens sign-up); the full banner is gone',
+      !/<DemoModeBanner/.test(ord) && /<div className="flex items-center justify-center gap-3 h-11 px-3[^"]*" data-demo-slim>/.test(ord)
+      && /<p className="min-w-0 truncate[^"]*" data-demo-slim-text>\{demoBannerLabel\(bannerLocale, tDemo\('marker'\), tWalkBanner\('customerView'\)\)\}<\/p>/.test(ord) && /setupLabel=\{tWalkBanner\('bannerStart'\)\}\s*\n\s*className="shrink-0 whitespace-nowrap[^"]*text-sm[^"]*px-3\.5 py-2 rounded-full"/.test(ord)
+      // demo-v3-1: the button's words are demoWalk.bannerStart ("Start free →"); ⚠️ RE-PINNED (demo-v3-2): never shortened (below)
+      && JSON.parse(read('messages/en-GB.json')).demoWalk.bannerStart === 'Start free →')
+    // demo-v3-2 (Dominic, 14 December 2026): the button is the language's normal "Start free →" in EVERY language — demo-v3-1's 18
+    // shortened buttons ("Free →") restored — and those 18 languages' banners read only "Demo" (lib/demo-banner.ts) to fit at 320px.
+    {
+      const DV32 = ['bg', 'ca', 'el', 'fi', 'fil', 'hy', 'ka', 'lt', 'lv', 'mk', 'ru', 'sk', 'sl', 'sr', 'sw', 'ta', 'uk', 'vi']
+      const lib = read('lib/demo-banner.ts'), listed = [...(lib.match(/new Set\(\[([^\]]*)\]/) || [, ''])[1].matchAll(/'([a-z]+)'/g)].map(m => m[1])
+      t('(B, demo-v3-2) lib/demo-banner.ts lists exactly the 18 languages whose banner reads only "Demo", and both banners use it (order page: Customer view; walkthrough phone: Your screen)',
+        JSON.stringify([...listed].sort()) === JSON.stringify([...DV32].sort()) && /DEMO_BANNER_MARKER_ONLY\.has\(languageOf\(locale\)\) \? marker : `\$\{marker\} · \$\{view\}`/.test(lib)
+        && /data-demo-slim-text>\{demoBannerLabel\(bannerLocale, tDemo\('marker'\), t\('yourScreen'\)\)\}<\/p>/.test(read('components/demo/DemoWalkthrough.tsx')),
+        JSON.stringify(listed))
+      const notStart = []
+      for (const f of fs.readdirSync(path.join(kit.REPO, 'messages')).filter(f => /^[a-z]{2,3}-[A-Z]{2}\.json$/.test(f))) {
+        const w = JSON.parse(read(`messages/${f}`)).demoWalk
+        if (!w || w.bannerStart === undefined) continue
+        const zero = ((w.startFreeMonths || '').match(/=0 \{([^}]*)\}/) || [])[1]
+        if (!zero || (w.bannerStart !== `${zero.trim()} →` && w.bannerStart !== `${zero.trim()} ←`)) notStart.push(`${f}: ${w.bannerStart}`)
+      }
+      t('(B, demo-v3-2) in every message file the banner button is that language\'s own "Start free" + arrow (→, or ← right-to-left) — no shortened "Free →" left',
+        notStart.length === 0, JSON.stringify(notStart))
+    }
+    t('(B) no step bar ("Place an order" and "Step 1 of 3" both gone)', !/data-demo-step|barOrder|step1Short|tWalk\('step1'\)/.test(ord))
     const en = JSON.parse(read('messages/en-GB.json'))
-    t('(B) the English words', en.demo.slimStart === 'Start free →' && en.demo.marker === 'Demo' && en.demoWalk.barOrder === 'Place an order')
+    t('(B) the English words', en.demo.slimStart === 'Start free →' && en.demo.marker === 'Demo' && en.demoWalk.customerView === 'Customer view' && en.demoWalk.yourScreen === 'Your screen')
     const miss = DK2.dk3Missing(kit.REPO)
-    t('(A, B, E) every language base carries the new words (the strip, the marker, the step label, the guide) and the link email\'s new instruction with that language\'s own button words', miss.length === 0, JSON.stringify(miss).slice(0, 600))
-    t('(E) the link email: "To keep your menu, tap “Start free, keep my menu” in the demo before it’s deleted." — the deletion date kept; no "Save my menu", no 14 days',
-      /on \{date\}\. To keep your menu, tap “Start free, keep my menu” in the demo before it’s deleted\.$/.test(en.demoLinkEmail.deletion) && /after 24 hours\. To keep your menu, tap “Start free, keep my menu” in the demo before it’s deleted\.$/.test(en.demoLinkEmail.deletionSoon)
-      && !/Save my menu|14 days/.test(en.demoLinkEmail.deletion + en.demoLinkEmail.deletionSoon) && en.demoGetStarted.saveOnly.bannerButton === 'Save my menu →')
+    t('(A, B, E) every language base carries the demo\'s words (the banners, the marker, the end sheet / band, the email box) and the link email\'s instruction with that language\'s own "Start free"', miss.length === 0, JSON.stringify(miss).slice(0, 600))
+    // ⚠️ RE-PINNED (demo-v3-1): new keys deletionOn / deletionWeek (live keys are never changed) — 7 days, and the button is "Start free".
+    t('(E) the link email: "To keep your menu, tap “Start free” in the demo before it’s deleted." — the deletion date kept, or "after 7 days"; no "Save my menu", no 14 days, no 24 hours',
+      /on \{date\}\. To keep your menu, tap “Start free” in the demo before it’s deleted\.$/.test(en.demoLinkEmail.deletionOn) && /after 7 days\. To keep your menu, tap “Start free” in the demo before it’s deleted\.$/.test(en.demoLinkEmail.deletionWeek)
+      && !/Save my menu|14 days|24 hours/.test(en.demoLinkEmail.deletionOn + en.demoLinkEmail.deletionWeek) && en.demoLinkEmail.deletion === undefined && en.demoLinkEmail.deletionSoon === undefined
+      && /t\('deletionOn', \{ date/.test(read('lib/demo-link-email.ts')) && /t\('deletionWeek'\)/.test(read('lib/demo-link-email.ts')) && en.demoGetStarted.saveOnly.bannerButton === 'Save my menu →')
     const tab = read('components/admin/DemosTab.tsx')
     t('(C) Admin › Demos sends the native app\'s sign-in (it was refused in the app, and every tile drew 0) and shows "—", never 0, until real counts arrive',
       (tab.match(/headers: await nativeAuthHeader\(\)/g) || []).length === 2 && /!data \|\| data\.funnelAvailable === false \|\| typeof data\.funnel\?\.\[key\] !== 'number' \? '—' : data\.funnel\[key\]/.test(tab))
@@ -694,10 +757,12 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     const en = JSON.parse(read('messages/en-GB.json'))
     const W4 = en.demoWalk
     // (A) Dominic's exact English.
-    const want = { barOrder: 'Place an order', barArrives: 'See it on your dashboard', barReady: 'Mark it ready', phoneLabel: 'Customer’s phone', kitchenLabel: 'Your dashboard',
-      paymentPanel: 'Customers pay here', noOrders: 'No orders yet', boardGuide: 'Your order is here. Tap {button} to finish.', thatsIt: 'That’s it',
-      startFree: '{months, plural, =0 {Start free, keep my menu} one {Start free for # month, keep my menu} other {Start free for # months, keep my menu}}',
-      bandStart: 'Start free, keep my menu', tryAnother: 'Try another order', orderAgain: 'Order again', questions: 'Questions?', phoneReadyTitle: 'Order ready',
+    // ⚠️ RE-PINNED (demo-v3-1, 14 December 2026): Dominic's new strings in place of the step bar, the payment panel, the guide, "That's it"
+    // and the old Start free / empty-state words (those keys are retired, below).
+    const want = { customerView: 'Customer view', yourScreen: 'Your screen', bannerStart: 'Start free →', systemReady: 'Your ordering system is ready',
+      startFreeMonths: '{months, plural, =0 {Start free} one {Start free – # month free} other {Start free – # months free}}',
+      emailLink: 'Email me the link', linkSent: 'Sent', waitingFirst: 'Waiting for your first order',
+      phoneLabel: 'Customer’s phone', kitchenLabel: 'Your dashboard', tryAnother: 'Try another order', orderAgain: 'Order again', questions: 'Questions?', phoneReadyTitle: 'Order ready',
       loading: 'Setting up your demo…', failed: 'Something went wrong. Try again.', goneTitle: 'This demo has ended', goneButton: 'Build a new demo',
       endedTitle: 'This service has ended', startNew: 'Start a new service', backToMenu: 'Back to the menu', defaultName: 'Alex',
       askTitle: 'Ask a question', askPlaceholder: 'Your question', askSend: 'Send', askReply: 'I’ll reply by email.', askSent: 'Sent. I’ll reply by email.' }
@@ -707,30 +772,32 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     const retiredLeft = []
     for (const f of fs.readdirSync(path.join(kit.REPO, 'messages')).filter(f => f.endsWith('.json'))) {
       const m = JSON.parse(read(`messages/${f}`))
-      for (const k of DK2.DK4_RETIRED) if (k.split('.').reduce((o, x) => (o == null ? o : o[x]), m) !== undefined) retiredLeft.push(`${f}:${k}`)
+      for (const k of [...DK2.DK4_RETIRED, ...DK2.V31_RETIRED]) if (k.split('.').reduce((o, x) => (o == null ? o : o[x]), m) !== undefined) retiredLeft.push(`${f}:${k}`)
     }
-    t('(A) the keys nothing uses any more are gone from all message files (Step N of 3, "Alex has just been told…", "That\'s HatchGrab…", "Collect it at the truck", nothing is charged, the long ended / expired explanations, the email note)', retiredLeft.length === 0, retiredLeft.slice(0, 12).join(' '))
+    t('(A) the keys nothing uses any more are gone from all message files (Step N of 3, "Alex has just been told…", "That\'s HatchGrab…", "Collect it at the truck", nothing is charged, the long ended / expired explanations, the email note; demo-v3-1: the step bar, "Customers pay here", the guide, "That\'s it", "No orders yet", "Start free, keep my menu", the 24-hour link-email lines, the pop-ups\' email note and tips box)', retiredLeft.length === 0 && en.landing.trust.noCard === 'No card needed', retiredLeft.slice(0, 12).join(' '))
     const usedKeys = new Set()
     for (const f of ['components/demo/DemoWalkthrough.tsx', 'components/demo/DemoBoard.tsx', 'components/demo/DemoQuestion.tsx']) for (const m of read(f).matchAll(/\bt\('([A-Za-z]+)'/g)) usedKeys.add(m[1])
-    for (const m of read('app/(app)/trucks/[slug]/order/page.tsx').matchAll(/tWalk\('([A-Za-z]+)'/g)) usedKeys.add(m[1])
+    for (const m of read('app/(app)/trucks/[slug]/order/page.tsx').matchAll(/tWalk(?:Banner)?\('([A-Za-z]+)'/g)) usedKeys.add(m[1])
     const unused = Object.keys(W4).filter(k => !usedKeys.has(k))
     t('(A) every demoWalk key left is used by the demo', unused.length === 0, JSON.stringify(unused))
     const walk = read('components/demo/DemoWalkthrough.tsx'), board = read('components/demo/DemoBoard.tsx'), ord = read('app/(app)/trucks/[slug]/order/page.tsx'), dash = read('app/(app)/dashboard/[token]/page.tsx')
-    t('(A) laptop: no top banner; the step bar "Place an order · See it on your dashboard · Mark it ready"; "Customer\'s phone" and "Your dashboard"; the phone shows only "Order ready"',
-      !/<DemoModeBanner/.test(walk) && /labels=\{\[t\('barOrder'\), t\('barArrives'\), t\('barReady'\)\]\}/.test(walk) && /\{t\('phoneLabel'\)\}/.test(walk) && /\{t\('kitchenLabel'\)\}/.test(walk)
-      && /<p className="text-xl font-black text-slate-900">\{t\('phoneReadyTitle'\)\}<\/p>\s*\n\s*<\/div>/.test(walk))
-    t('(A) after Ready: the band "That\'s it" · "Start free, keep my menu" · "Order again" · "Questions?"; the phone sheet "That\'s it" · "Start free for 3 months, keep my menu" · "Try another order" · "Questions?"',
-      /\{t\('thatsIt'\)\}<\/p>\s*\n\s*<div className="flex items-center gap-5 shrink-0">\s*\n\s*\{startFree\('band'\)\}[\s\S]{0,300}\{t\('orderAgain'\)\}<\/button>\s*\n\s*\{questionsLink\(\)\}/.test(walk)
-      && /data-walk-sheet[\s\S]{0,200}\{t\('thatsIt'\)\}<\/p>\s*\n\s*<div className="mt-4">\{startFree\('sheet'\)\}<\/div>[\s\S]{0,300}\{t\('tryAnother'\)\}<\/a>\s*\n\s*\{questionsLink\(\)\}/.test(walk))
+    // ⚠️ RE-PINNED (demo-v3-1): the laptop's top bar (logo, "DEMO" pill, "Start free – {months} months free →"), no step bar; the band and
+    // the phone's sheet in Dominic's order; side by side from 1024px (B1: measured, kept), narrower gets the phone flow.
+    t('(A) laptop (≥1024px): a top bar — logo, the "Demo" pill, "Start free – {months} months free →" — and no step bar; "Customer\'s phone" and "Your dashboard"; the phone shows only "Order ready"',
+      !/<DemoModeBanner|StepBar|barOrder/.test(walk) && /const WIDE_QUERY = '\(min-width: 1024px\)'/.test(walk) && /data-demo-topbar[\s\S]{0,400}data-demo-pill>\{tDemo\('marker'\)\}<\/span>[\s\S]{0,300}`\$\{t\('startFreeMonths', \{ months \}\)\} →`/.test(walk)
+      && /\{t\('phoneLabel'\)\}/.test(walk) && /\{t\('kitchenLabel'\)\}/.test(walk) && /<p className="text-xl font-black text-slate-900">\{t\('phoneReadyTitle'\)\}<\/p>/.test(walk))
+    t('(A) after Ready: the band "Your ordering system is ready" · Start free (with "No card needed") · "Order again" · "Email me the link" · "Questions?"; the phone sheet "Your ordering system is ready" · Start free · "No card needed" · the email box · "Try another order" · "Questions?"',
+      /data-walk-band[\s\S]{0,200}\{t\('systemReady'\)\}[\s\S]{0,300}\{startFree\([^)]*\)\}\s*\n\s*\{noCard\}[\s\S]{0,400}\{t\('orderAgain'\)\}[\s\S]{0,400}\{t\('emailLink'\)\}[\s\S]{0,80}\{questionsLink\(\)\}/.test(walk)
+      && /data-walk-sheet[\s\S]{0,200}\{t\('systemReady'\)\}[\s\S]{0,300}\{startFree\([^)]*\)\}\s*\n\s*\{noCard\}[\s\S]{0,400}<EmailLinkBox[\s\S]{0,400}\{t\('tryAnother'\)\}<\/a>\s*\n\s*\{questionsLink\(\)\}/.test(walk))
     t('(A) only if something goes wrong: "This demo has ended" · "Build a new demo" · "Questions?"; "Something went wrong. Try again." with "Back to the menu"',
       /\{t\('goneTitle'\)\}<\/h1>\s*\n\s*<a href="\/"[^>]*>\{t\('goneButton'\)\}<\/a>\s*\n\s*<div className="mt-4">\{questionsLink\(\)\}<\/div>/.test(walk)
       && (walk.match(/<ErrorLine slug=\{slug\} text=\{t\('failed'\)\} back=\{t\('backToMenu'\)\} \/>/g) || []).length === 2)
-    t('(A) order page: no email note; the payment panel only "Customers pay here"; a demo whose service ended says "This service has ended" with "Start a new service" (reopens /try/<slug> in the whole window)',
-      !/tWalk\('formNote'\)|tWalk\('paymentTitle'\)/.test(ord) && /<p className="text-sm font-bold text-slate-700">\{tWalk\('paymentPanel'\)\}<\/p>/.test(ord)
+    t('(A) order page: no email note, no payment panel or payment line on a demo (demo-v3-1); a demo whose service ended says "This service has ended" with "Start a new service" (reopens /try/<slug> in the whole window)',
+      !/tWalk\('formNote'\)|tWalk\('paymentTitle'\)|paymentPanel/.test(ord)
       && /data-demo-ended>\{tWalk\('endedTitle'\)\}/.test(ord) && /\(window\.top \?\? window\)\.location\.href = `\/try\/\$\{encodeURIComponent\(slug\)\}`/.test(ord) && !/tOrder\('closedDemo'\)/.test(ord))
-    t('(A) the dashboard, in the walkthrough only: "No orders yet" with no second line; the ended card without its explanation — a real dashboard unchanged (both gated on inWalk)',
+    t('(A) the dashboard, in the walkthrough only: "Waiting for your first order" (demo-v3-1) with no second line; the ended card without its explanation — a real dashboard unchanged (both gated on inWalk)',
       /orders\.length===0\?\(inWalk&&walk\?\.noOrders\?walk\.noOrders:tDash\('orders\.emptyNone'\)\)/.test(dash) && /\{!inWalk&&<p className="text-slate-300 text-xs mt-3">\{tDash\('orders\.updated'/.test(dash)
-      && /\{!inWalk&&<p className="text-sm text-slate-600 mt-1">\s*\n\s*\{tDash\('demo\.endedBody'\)\}/.test(dash) && /noOrders: t\('noOrders'\)/.test(board))
+      && /\{!inWalk&&<p className="text-sm text-slate-600 mt-1">\s*\n\s*\{tDash\('demo\.endedBody'\)\}/.test(dash) && /noOrders: t\('waitingFirst'\)/.test(board))
 
     // (B) "Questions?" — the contact form's backend, driven with fakes.
     const Q = await kit.bundle('dk4-question', "export * from '@/lib/demo-question'\nexport { contactRenderToken, contactMail } from '@/lib/contact-server'\nexport { demoLabel } from '@/lib/inbox/read-model'", {})
@@ -835,6 +902,112 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     t('(D) "cleanup: never run" only when the log has no run; a refused or failed read says "cleanup: status unavailable" (it used to fall through to "never run")',
       /setCleanupRun\(d && !d\.unreadable && 'lastRun' in d \? \(d\.lastRun \?\? null\) : 'unreadable'\)\)\.catch\(\(\) => setCleanupRun\('unreadable'\)\)/.test(adm)
       && /r\.ok \? r\.json\(\) : Promise\.reject/.test(adm) && /cleanup: status unavailable/.test(adm) && /if \(error\) return \{ lastRun: null, unreadable: true \}/.test(pay) && /\} catch \{\s*\n\s*return \{ lastRun: null, unreadable: true \}/.test(pay))
+  }
+
+  // ── §19 · demo-v3-1 (14 December 2026, docs/demo-v3-1-report.md): the second order ("Sam"), "Email me the link", the device ─────
+  head('19 · demo-v3-1 — the second order (demo trucks only, never counted), "Email me the link" at the end, the device, Admin › Demos')
+  {
+    const C = await kit.bundle('v31-companion', "export { pickCompanionItem, nextSlotAfter, makeCompanionOrder, isCompanionOrder, isCompanionRequest, COMPANION_NAME } from '@/lib/demo-companion'")
+    // (C) the dish: the first one, in the menu's own order, a customer could add with one tap.
+    const menu = { categories: [{ name: 'Mains' }, { name: 'Drinks' }], items: [
+      { name: 'Cola', price: 2, category: 'Drinks', available: true },
+      { name: 'Sold out', price: 9, category: 'Mains', available: false },
+      { name: 'Build your own', price: 9, category: 'Mains', available: true, modifierGroups: [{ is_required: true }] },
+      { name: 'Pick two', price: 9, category: 'Mains', available: true, modifierGroups: [{ min_choices: 2 }] },
+      { name: 'Pre-order only', price: 9, category: 'Mains', available: true, preorderState: 'closed' },
+      { name: 'Margherita', price: 8.5, category: 'Mains', available: true, modifierGroups: [{ is_required: false, min_choices: 0 }] }] }
+    t('(C) the dish: the first available, in-stock one with no required options, in the menu\'s own order (Margherita, not the earlier-listed Cola)',
+      C.pickCompanionItem(menu)?.name === 'Margherita' && C.pickCompanionItem({ items: [{ name: 'X', price: 1, available: false }] }) === null && C.pickCompanionItem(null) === null)
+    const grid = [{ collection_time: '17:00' }, { collection_time: '17:15' }, { collection_time: '17:30', too_soon: true }, { collection_time: '17:45', is_grace: true }, { collection_time: '18:00' }]
+    t('(C) the slot: the next valid one after theirs (too-soon and grace slots skipped); none after theirs → none (the order is skipped)',
+      C.nextSlotAfter(grid, '17:00', null) === '17:15' && C.nextSlotAfter(grid, '17:15', null) === '18:00' && C.nextSlotAfter(grid, '18:00', null) === null && C.nextSlotAfter(grid, null, 17 * 60 + 5) === '17:15')
+    const KEY = 'eeeeeeee-0000-0000-0000-000000000005', SAMKEY = 'ffffffff-0000-0000-0000-000000000006'
+    const calls = []
+    const deps = { menu: async () => menu, slots: async () => ({ slots: grid, nowMins: null }), submit: async b => { calls.push(b); return { ok: true, orderKey: SAMKEY } } }
+    // A REAL truck: refused before any read or call.
+    const real = db({ demo_sessions: [], orders: [{ order_key: KEY, truck_id: 'pizzeria-gusto', slot: '17:00:00', event_id: 'e1', event_date: '2026-10-30', status: 'confirmed' }] })
+    const r0 = await C.makeCompanionOrder(real, { id: 'pizzeria-gusto', slug: 'pizzeria-gusto' }, KEY, deps)
+    const r0b = await C.makeCompanionOrder(real, { id: 'demo-x', slug: 'pizzeria-gusto' }, KEY, deps)
+    t('(C) NEVER on a non-demo truck: an operator truck (or a demo id with a non-demo slug) is refused before any read, and nothing is submitted',
+      !r0.ok && r0.skipped === 'not_a_demo' && !r0b.ok && r0b.skipped === 'not_a_demo' && calls.length === 0 && !(await C.isCompanionOrder(real, 'pizzeria-gusto', KEY)))
+    const pg = db({ demo_sessions: [{ truck_id: TRUCK, companion_order_key: null, companion_after_key: null }],
+      orders: [{ order_key: KEY, truck_id: TRUCK, slot: '17:00:00', event_id: 'e1', event_date: '2026-10-30', status: 'confirmed' }] })
+    const r1 = await C.makeCompanionOrder(pg, { id: TRUCK, slug: SLUG }, KEY, deps)
+    const b = calls[0] || {}
+    t('(C) on a demo: ONE order through the real submit body — "Sam", one of THEIR dishes, the next slot after theirs, their event, no email',
+      r1.ok && r1.orderKey === SAMKEY && calls.length === 1 && b.customerName === 'Sam' && C.COMPANION_NAME === 'Sam' && b.customerEmail === '' && b.truckId === SLUG
+      && b.slot === '17:15' && b.eventId === 'e1' && b.eventDate === '2026-10-30' && b.items.length === 1 && b.items[0].name === 'Margherita' && b.items[0].quantity === 1 && b.total === 8.5, JSON.stringify({ r1, b }))
+    const ses = rows(pg, 'demo_sessions')[0]
+    t('(C) …marked on the demo (companion_after_key / companion_order_key), so Ready / Start cooking on it are not counted', ses.companion_after_key === KEY && ses.companion_order_key === SAMKEY
+      && await C.isCompanionOrder(pg, TRUCK, SAMKEY) && !(await C.isCompanionOrder(pg, TRUCK, KEY)))
+    pg.tables.orders.push({ order_key: SAMKEY, truck_id: TRUCK, slot: '17:15:00', event_id: 'e1', event_date: '2026-10-30', status: 'confirmed' })
+    const r2 = await C.makeCompanionOrder(pg, { id: TRUCK, slug: SLUG }, KEY, deps)
+    t('(C) once per run: asked again for the same order → the same Sam order, nothing new submitted', r2.ok && r2.reused === true && r2.orderKey === SAMKEY && calls.length === 1)
+    const r3 = await C.makeCompanionOrder(pg, { id: TRUCK, slug: SLUG }, SAMKEY, deps)
+    t('(C) Sam\'s own order never gets a companion', !r3.ok && r3.skipped === 'after_is_companion' && calls.length === 1)
+    const none = db({ demo_sessions: [{ truck_id: TRUCK }], orders: [{ order_key: KEY, truck_id: TRUCK, slot: '18:00:00', event_id: 'e1', event_date: '2026-10-30', status: 'confirmed' }] })
+    const r4 = await C.makeCompanionOrder(none, { id: TRUCK, slug: SLUG }, KEY, deps)
+    t('(C) no valid slot after theirs → skipped, nothing submitted', !r4.ok && r4.skipped === 'no_later_slot' && calls.length === 1)
+    const failing = db({ demo_sessions: [{ truck_id: TRUCK }], orders: [{ order_key: KEY, truck_id: TRUCK, slot: '17:00:00', event_id: 'e1', event_date: '2026-10-30', status: 'confirmed' }] })
+    const r5 = await C.makeCompanionOrder(failing, { id: TRUCK, slug: SLUG }, KEY, { ...deps, submit: async () => ({ ok: false, error: 'full' }) })
+    t('(C) a refused submit releases the claim (a later ask may try again)', !r5.ok && /^submit_failed/.test(r5.skipped) && !rows(failing, 'demo_sessions')[0].companion_after_key)
+    t('(C) the request marker is in-process only — a plain request (anything a browser sends) is never a companion request', C.isCompanionRequest(new Request('http://x/')) === false)
+    const sub = read('app/api/orders/submit/route.ts'), act = read('app/api/dashboard/action/route.ts'), comp = read('lib/demo-companion.ts'), wr = read('app/api/demo/walkthrough/route.ts')
+    t('(C) never counted: order_placed skips a companion request; cooking_started / ready_pressed skip the companion order; it goes through the REAL menu, slots and submit handlers, in-process',
+      /if \(isDemoTruck && !isCompanionRequest\(req\)\) await recordDemoEvent/.test(sub) && (act.match(/isDemoIdentifier\(truck\.id\) && !\(await isCompanionOrder\(supabase, truck\.id, orderKey\)\)/g) || []).length === 2
+      && /import\('@\/app\/api\/menu\/\[truckId\]\/route'\)/.test(comp) && /import\('@\/app\/api\/slots\/\[truckId\]\/route'\)/.test(comp) && /import\('@\/app\/api\/orders\/submit\/route'\)/.test(comp) && /companionRequests\.add\(/.test(comp))
+    t('(C) "Sam" never emails anyone (no email on the order; a demo\'s Ready emails nobody); only the walkthrough route asks for it, after a valid order key',
+      /customerEmail: ''/.test(comp) && /if \(!ORDER_KEY_RE\.test\(after\)\) return refuse\(400, 'order_not_found'\)/.test(wr)
+      && !/makeCompanionOrder|demo-companion/.test(read('app/(app)/trucks/[slug]/order/page.tsx') + read('app/(app)/dashboard/[token]/page.tsx') + read('components/dashboard/OrderCard.tsx')))
+    const walk = read('components/demo/DemoWalkthrough.tsx'), bb = read('lib/demo-board-build.ts')
+    t('(C) about 4 s after their first order appears; "Try another order" / "Order again" clear it (clearDemoCompanion), the next run makes a fresh one',
+      /const COMPANION_DELAY_MS = 4000/.test(walk) && /action: 'companion'/.test(walk) && /clearDemoCompanion\(slug\)/.test(walk) && /export function clearDemoCompanion/.test(bb))
+
+    // (D) "Email me the link" — the walkthrough route, real code, in-memory database, fetch a recorder.
+    const pgE = db({ ...demoSeed({ demo_sessions: [{ truck_id: TRUCK, public_ref: 'tacoman', discovery_truck_id: null, first_opened_at: null, expires_at: '2026-11-06T12:00:00Z', device: null }] }), plans, plan_prices: [], plan_features: [] })
+    W.clearCountrySettingsCache?.(); W.clearPlanCatalogCache?.()
+    globalThis.__isAdmin = false
+    sent.length = 0
+    const badE = await kit.quietAsync(() => wpost({ slug: SLUG, action: 'email', email: 'not-an-email' }))
+    t('(D) a malformed address → 400 email_not_valid, nothing stored', badE.status === 400 && (await badE.json()).code === 'email_not_valid' && !rows(pgE, 'demo_sessions')[0].visitor_email)
+    const okE = await kit.quietAsync(() => wpost({ slug: SLUG, action: 'email', email: 'Kim@Example.com' }))
+    const okB = await okE.json(), sE = rows(pgE, 'demo_sessions')[0]
+    const mailE = sent.find(x => x.url.includes('api.brevo.com'))
+    t('(D) a valid one: saved (visitor_email, email_given_at), an email_given count, the existing link email sent to it (/try/<slug>, the 7-day wording) — answer { ok, sent }',
+      okE.status === 200 && okB.ok && okB.sent === true && sE.visitor_email === 'kim@example.com' && !!sE.email_given_at && sE.marketing_opt_in === false
+      && rows(pgE, 'demo_events').some(e => e.event === 'email_given' && e.demo_id === TRUCK) && !!mailE && mailE.body.to[0].email === 'Kim@Example.com' && mailE.body.htmlContent.includes(`/try/${SLUG}`), JSON.stringify({ okB, sE }))
+    t('(D) …the expiry is NOT moved (the 7-day demo keeps its date; "Email me the link" is not "keep my demo")', sE.expires_at === '2026-11-06T12:00:00Z')
+    t('(D) a slug that is not a demo is refused', (await kit.quietAsync(() => wpost({ slug: 'pizzeria-gusto', action: 'email', email: 'kim@example.com' }))).status === 404)
+    t('(D) abuse limits without a build email: per address (3 a day, keyed on its sha256) and per demo (5 an hour), on top of the 5-an-hour build limit per IP',
+      /demoLinkEmailRatelimit\.limit\(addressKey\)/.test(wr) && /demoLinkDemoRatelimit\.limit\(truck\.id\)/.test(wr) && /refuse\(429, 'rate_limited'\)/.test(wr)
+      && /slidingWindow\(3, '1 d'\)[\s\S]{0,200}hg_rl_demo_link_email/.test(read('lib/ratelimit.ts')) && /slidingWindow\(5, '1 h'\)[\s\S]{0,200}hg_rl_demo_link_demo/.test(read('lib/ratelimit.ts')))
+    t('(D) the box: validates with isDemoEmail, remembers the address in this browser (Start free prefill, Questions?), then shows "Sent"',
+      /isDemoEmail\(/.test(walk) && /action: 'email'/.test(walk) && /rememberDemoEmail\(slug, /.test(walk) && /data-email-sent>✓ \{t\('linkSent'\)\}/.test(walk))
+    // device — written once, on the first open, never for an admin.
+    globalThis.__isAdmin = true
+    await kit.quietAsync(() => wpost({ slug: SLUG, action: 'open', device: 'laptop' }))
+    const afterAdmin = rows(pgE, 'demo_sessions')[0].device
+    globalThis.__isAdmin = false
+    await kit.quietAsync(() => wpost({ slug: SLUG, action: 'open', device: 'phone' }))
+    await kit.quietAsync(() => wpost({ slug: SLUG, action: 'open', device: 'laptop' }))
+    await kit.quietAsync(() => wpost({ slug: SLUG, action: 'open', device: 'tablet' }))
+    t('(D) the device: the FIRST open\'s layout (phone / laptop), written once; an admin\'s look and an unknown value never write it',
+      (afterAdmin ?? null) === null && rows(pgE, 'demo_sessions')[0].device === 'phone' && /device: readWide\(\) \? 'laptop' : 'phone'/.test(walk))
+    // the follow-up: about an hour after the email was GIVEN.
+    t('(D) the founder follow-up keys on email_given_at (about 1 hour after it, business hours as before, once per demo, only demos with an email)',
+      /\.lte\('email_given_at', latest\)\.gte\('email_given_at', earliest\)/.test(read('lib/demo-followup.ts')) && /\.not\('visitor_email', 'is', null\)/.test(read('lib/demo-followup.ts')))
+    // Admin › Demos.
+    const tab = read('components/admin/DemosTab.tsx'), dr = read('app/api/admin/demos/route.ts')
+    t('(D) Admin › Demos: an "Emails given" tile, and Device and Email given per demo (table and phone cards)',
+      /\['email_given', 'Emails given'\]/.test(tab) && /data-demo-device>/.test(tab) && (tab.match(/data-demo-email-given/g) || []).length === 2
+      && /device: s\.device === 'phone' \|\| s\.device === 'laptop' \? s\.device : null/.test(dr) && /emailGivenAt: \(s\.email_given_at/.test(dr))
+    const mig = read('supabase/migrations/20261155_demo_v3_1.sql')
+    t('(D) migration 20261155: demo_sessions.device (phone / laptop), companion_order_key / companion_after_key, email_given in demo_events\' CHECK — additive only',
+      /add column if not exists device text/.test(mig) && /check \(device is null or device in \('phone', 'laptop'\)\)/.test(mig) && /add column if not exists companion_order_key text/.test(mig)
+      && /add column if not exists companion_after_key text/.test(mig) && /'question_sent', 'email_given'\)\)/.test(mig) && !/\bupdate\b|\bdelete\b|truncate|drop column|drop table/i.test(mig.replace(/--.*$/gm, '')))
+    // (E) 7 days.
+    t('(E) demo life: RETENTION_NO_EMAIL_HOURS is 168 (7 days); with-email 14 days, outreach 30, claim grace 30 — none shorter than 7 days, left as they were',
+      /const RETENTION_NO_EMAIL_HOURS = 168/.test(read('lib/demo-session.ts')) && /const RETENTION_WITH_EMAIL_DAYS = 14/.test(read('lib/demo-session.ts')) && /const RETENTION_OUTREACH_DAYS = 30/.test(read('lib/demo-session.ts')))
   }
 
   delete globalThis.__harnessDb

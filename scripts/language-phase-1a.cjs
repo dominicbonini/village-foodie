@@ -659,6 +659,9 @@ async function main() {
     console.log(`captured → ${CAPTURE}`)
     return
   }
+  // ⚠️ RE-PINNED (brand-logo-2, 15 December 2026): brand-logo-2's named change put back on AFTER first of all, the newest — the wordmark
+  // files' "-landing", the icons' / share card's / e-mail logo's ?v=4 (scripts/_lp-brand-logo-2.cjs asBefore; PRECISE).
+  for (const sec of Object.keys(got)) got[sec] = require('./_lp-brand-logo-2.cjs').asBefore(got[sec])   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (brand-logo-2)
   const before = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(REPO, BEFORE_FILE)))).views
   const PHASE2_LISTED = {}, phase2Named = {}
   // demo-2 (30 October 2026): the demo views it changed on purpose (scripts/_demo2-named.cjs), proved in scripts/demo-2.cjs.

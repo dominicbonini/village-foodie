@@ -287,7 +287,9 @@ const DISCOVERY = ['parts/footer|US|html', 'parts/truck|US|html']
     console.log(`captured AFTER in ${((Date.now() - t0) / 1000).toFixed(1)}s`)
     for (const l of logs.join('\n').split('\n').filter(l => /render errors/.test(l))) console.log(`  ⚠️ ${l}`)
   }
-  const BEFORE = load(BEFORE_DIR), AFTER = load(RUN)
+  // ⚠️ RE-PINNED (brand-logo-2, 15 December 2026): brand-logo-2's named change put back on AFTER first of all, the newest — the wordmark
+  // files' "-landing", the icons' / share card's / e-mail logo's ?v=4 (scripts/_lp-brand-logo-2.cjs asBefore; PRECISE).
+  const BEFORE = load(BEFORE_DIR), AFTER = require('./_lp-brand-logo-2.cjs').asBefore(load(RUN))   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (brand-logo-2)
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
   const firstDiff = (x, y) => {
     const a = typeof x === 'string' ? x : JSON.stringify(x), b = typeof y === 'string' ? y : JSON.stringify(y)

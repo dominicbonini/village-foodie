@@ -457,6 +457,11 @@ async function after(ctx) {
     'app/api/auth/forgot-password/route.ts': ['Reset your password', 'Reset password', 'safely ignore', 'expires in 1 hour'],
     'app/api/demo/save-email/route.ts': ['Your demo is saved', 'Open my demo', 'fresh day', 'delete it and the menu'],
     'app/api/account/request-deletion/route.ts': ['We have received a request', 'Online ordering has stopped', 'cannot be cancelled', 'anonymous accounting', 'scheduled for deletion'],
+    // ⚠️ RE-PINNED (emails-i18n-1, 15 December 2026): the five templates above (and the team invite) moved, byte for byte, into
+    // lib/account-emails.ts — the routes call it — so the same sentences are looked for there too.
+    'lib/account-emails.ts': ['Verify your email address', 'Verify email address', 'Click below to verify', 'Reset your password', 'Reset password', 'safely ignore',
+      'expires in 1 hour', 'Your demo is saved', 'Open my demo', 'fresh day', 'We have received a request', 'Online ordering has stopped', 'cannot be cancelled',
+      'anonymous accounting', 'scheduled for deletion', 'invited to join', 'Set your password'],
   }
   for (const [f, words] of Object.entries(EMAILS)) {
     const src = strip(read(f))

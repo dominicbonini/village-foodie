@@ -391,6 +391,22 @@ const LEGAL_RE = /\bUK law\b|\blaw requires\b|\bby law\b|\blegally\b|\blegal(ly)
   for (const k of ['demoLinkEmail.deletion', 'demoLinkEmail.deletionSoon']) NEW_WORDING[k] = 'demo-kitchen-3: the link email\'s keep-your-menu instruction names "Start free, keep my menu" (Dominic, 7 Dec)'
 }
 
+// emails-i18n-1 (15 December 2026, docs/emails-i18n-1-report.md): the operator welcome email — Dominic's approved wording, moved out of
+// app/api/admin/create-operator/route.ts into a new namespace (emailOperatorWelcome). New wording (the old inline email is gone).
+{
+  const flatKeys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? flatKeys(v, `${p}${k}.`) : [`${p}${k}`]))
+  const enGB = JSON.parse(fs.readFileSync(path.join(REPO, 'messages/en-GB.json'), 'utf8'))
+  for (const k of flatKeys(enGB.emailOperatorWelcome || {}, 'emailOperatorWelcome.')) NEW_WORDING[k] = 'emails-i18n-1: the operator welcome email (Dominic\'s approved wording; a new namespace)'
+}
+
+// emails-i18n-1c (15 December 2026, docs/emails-i18n-1c-report.md): the scraper's "No upcoming events" email, moved out of
+// scripts/run-scraper.js (outside the app/components/lib source this phase reads) into emailOperator.emptySchedule so it is
+// sent in the truck's language. Same English sentences; the two ways now quote the schedule tab's own button labels.
+{
+  const enGB = JSON.parse(fs.readFileSync(path.join(REPO, 'messages/en-GB.json'), 'utf8'))
+  for (const k of Object.keys(enGB.emailOperator?.emptySchedule || {})) NEW_WORDING[`emailOperator.emptySchedule.${k}`] = 'emails-i18n-1c: the scraper\'s "No upcoming events" email moved from scripts/run-scraper.js (Dominic, 15 Dec: every operator email in their language)'
+}
+
 module.exports = function area({ t, head }) {
   head(`Phase 1e · the HatchGrab marketing words that moved into messages/ — BEFORE (${BEFORE_REF}) against AFTER`)
   const F = W.catalogues('F'), A = W.catalogues('A')

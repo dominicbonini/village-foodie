@@ -158,7 +158,7 @@ export const redirect = (to) => { const e = new Error('redirect'); e.redirectTo 
       stdin: { contents: entry, resolveDir: REPO, loader: 'tsx' },
       bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic', target: 'node20',
       logLevel: 'silent', alias: { '@': REPO },
-      loader: { '.css': 'empty', '.svg': 'text', '.png': 'empty', '.jpg': 'empty' },
+      loader: { '.css': 'empty', '.module.css': 'empty', '.svg': 'text', '.png': 'empty', '.jpg': 'empty' },   // faq-email-1: CSS modules (the new landing) too
       external: ['react', 'react-dom', 'react/jsx-runtime', 'next', 'next/*', 'puppeteer-core', '@sparticuz/chromium'],
       define: { 'process.env.NODE_ENV': '"development"', 'process.env.NEXT_PUBLIC_PRICING_PUBLISHED': '"true"', ...define },
       plugins: [plugin],

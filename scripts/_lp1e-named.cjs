@@ -246,7 +246,11 @@ const SEP = /<!-- -->/g
 const PICKER = require('./_lp-country-picker.cjs')
 // ⚠️ RE-PINNED (footer-1, 30 November 2026): footer-1's desktop columns put back first, the newest change (scripts/_lp-footer-1.cjs asBefore —
 // PRECISE: the three headed groups back to the one row, the pill's globe out; a page without them is left as it is; React's ids are unchanged).
-const normalize = v => (typeof v === 'string' ? PICKER.cut(require('./_lp-footer-1.cjs').asBefore(v.replace(SEP, ''))) : v)   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (footer-1)
+// ⚠️ RE-PINNED (brand-logo-2, 15 December 2026): brand-logo-2's named change put back FIRST of all, the newest (scripts/_lp-brand-logo-2.cjs
+// asBefore — the wordmark files' "-landing", the icons' ?v=4, the share card's and e-mail logo's ?v=4; PRECISE). On a metadata view (an
+// object) too: its icons and og:image. A no-op on an older side, which names none of them.
+const BL2 = require('./_lp-brand-logo-2.cjs')   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (brand-logo-2)
+const normalize = v => (typeof v === 'string' ? PICKER.cut(require('./_lp-footer-1.cjs').asBefore(BL2.asBefore(v).replace(SEP, ''))) : BL2.asBefore(v))   // eslint-disable-line @typescript-eslint/no-require-imports -- CommonJS harness module (footer-1)
 
 // ══ ⚠️ RE-PINNED (plans-data-model, Stage A, 19 October 2026, docs/plans-data-model-report.md) ══════════════════════
 // Manage › Billing is ONE data-driven plan card above the frozen comparison table. STRUCTURAL, by the SAME proof Part 2

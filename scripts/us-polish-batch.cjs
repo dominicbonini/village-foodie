@@ -1,4 +1,5 @@
 // scripts/us-polish-batch.cjs — the US polish batch (docs/us-polish-batch-report.md), proved on FIXTURES (the in-memory
+// ⚠️ RE-PINNED (brand-logo-2, 15 December 2026): the HatchGrab share card's URL carries the cache version (?v=4, lib/brand.ts versioned()).
 // database of scripts/_fake-pg.cjs; nothing live, nothing sent). BEFORE is the same module with the changed files
 // swapped for their source at 8a5c4b5a (the commit this batch started from), bundled side by side, so "byte-identical"
 // compares real outputs of both codes.
@@ -116,11 +117,11 @@ const J = x => JSON.stringify(x)
       && g.after['og:title'] === 'Pizzeria Gusto Schedule' && g.after.description === 'Check out where Pizzeria Gusto is pitching up next! 🚚', g.after)
     t('HatchGrab, signed-up GB truck: BEFORE "Food Truck | Village Foodie | HatchGrab" and the site root; AFTER "Fenland Fryer | HatchGrab", its own URL, the HatchGrab card (1200x630) — no logo, so the default',
       n.before.title === 'Food Truck | Village Foodie | HatchGrab' && n.before['og:url'] === 'https://www.hatchgrab.com/'
-      && n.after.title === 'Fenland Fryer | HatchGrab' && n.after['og:url'] === 'https://www.hatchgrab.com/trucks/fenland-fryer' && n.after['og:image'] === 'https://www.hatchgrab.com/logos/hatchgrab-share-card.png' && n.after['og:image:size'] === '1200x630' && n.after['twitter:card'] === 'summary_large_image', { before: n.before, after: n.after })
+      && n.after.title === 'Fenland Fryer | HatchGrab' && n.after['og:url'] === 'https://www.hatchgrab.com/trucks/fenland-fryer' && n.after['og:image'] === 'https://www.hatchgrab.com/logos/hatchgrab-share-card.png?v=4' && n.after['og:image:size'] === '1200x630' && n.after['twitter:card'] === 'summary_large_image', { before: n.before, after: n.after })
     t('HatchGrab, US truck: in US English ("popping up", en_US), its own COVER (wide, the large card)',
       u.after.title === 'Pizza Kitchen US | HatchGrab' && u.after.description === 'Check out where Pizza Kitchen US is popping up next! 🚚' && u.after['og:locale'] === 'en_US'
       && u.after['og:image'] === 'http://127.0.0.1:9/storage/v1/object/public/truck-media/test-truck-us/cover.jpg' && u.after['twitter:card'] === 'summary_large_image', u.after)
-    t('HatchGrab, a hidden truck: nothing about it — "Food truck | HatchGrab" and the root\'s HatchGrab card and words', hid.after.title === 'Food truck | HatchGrab' && hid.after['og:site_name'] === 'HatchGrab' && hid.after['og:image'] === 'https://www.hatchgrab.com/logos/hatchgrab-share-card.png' && !J(hid.after).includes('Hidden Bites'), hid.after)
+    t('HatchGrab, a hidden truck: nothing about it — "Food truck | HatchGrab" and the root\'s HatchGrab card and words', hid.after.title === 'Food truck | HatchGrab' && hid.after['og:site_name'] === 'HatchGrab' && hid.after['og:image'] === 'https://www.hatchgrab.com/logos/hatchgrab-share-card.png?v=4' && !J(hid.after).includes('Hidden Bites'), hid.after)
     const pk = row('pizza-kitchen', 'page')
     t('HatchGrab, Pizza Kitchen-shaped (no public HatchGrab row; its discovery row is public there): from the discovery row, its own logo at www.hatchgrab.com/logos', pk.after.title === 'Pizza Kitchen | HatchGrab' && pk.after['og:image'] === 'https://www.hatchgrab.com/logos/bbpizza.jpg', pk.after)
     const go = row('pizzeria-gusto', 'order'), uo = row('test-kitchen-us', 'order'), ho = row('hidden-bites', 'order')

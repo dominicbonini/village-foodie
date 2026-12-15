@@ -71,9 +71,10 @@ if (process.argv[2] === 'capture') {
   // ══ 1 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
   head('1 · the truck page on hatchgrab.com: no Tally, no Village Foodie popup; Village Foodie byte-identical')
   const V = await truckViews(ctx)
+  const BL2 = require('./_lp-brand-logo-2.cjs')   // ⚠️ RE-PINNED (brand-logo-2, 15 December 2026): its named change put back before the hash (PRECISE)
   const want = fs.existsSync(IDENTITY) ? JSON.parse(fs.readFileSync(IDENTITY, 'utf8')) : null
   t('scripts/fixtures/tidy-1-identity.json exists (captured at HEAD)', !!want)
-  if (want) for (const k of ['truck:vf:GB', 'truck:vf:US']) t(`${k}: byte-identical to ${want.commit}`, sha(V[k]) === want.pages[k]?.html, { now: sha(V[k]), head: want.pages[k] })
+  if (want) for (const k of ['truck:vf:GB', 'truck:vf:US']) t(`${k}: byte-identical to ${want.commit}${BL2.LANDED ? ' (+ brand-logo-2: the logo files and ?v=4 put back)' : ''}`, sha(BL2.asBefore(V[k])) === want.pages[k]?.html, { now: sha(BL2.asBefore(V[k])), head: want.pages[k] })
   t('Village Foodie\'s UK truck page still loads Tally and offers the newsletter (its own popup, unchanged)', /tally\.so\/widgets\/embed\.js/.test(V['truck:vf:GB']))
   for (const cc of ['GB', 'US']) t(`hatchgrab.com /trucks/<slug> (${cc}): no tally.so anywhere`, !!V[`truck:hg:${cc}`] && !/tally/i.test(V[`truck:hg:${cc}`]))
   const vfWords = JSON.parse(read('messages/en-GB.json')).siteFooter

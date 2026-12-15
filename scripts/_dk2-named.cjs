@@ -8,6 +8,15 @@
 //   • TOKEN_ROUTES/GUARD_COUNT — the token-only routes that refuse a demo visitor, and how many guards each carries.
 //   • bannerButtonMismatches   — PART C: demoGetStarted.upload.bannerButton must be the file's own demoWalk.bandStart + its arrow.
 //   • followupMissing          — PART D: every language base carries the seven follow-up words.
+//   • undoLater(file, text)    — demo-v3-1 (14 December 2026): the NEWER rounds' edits to the same shared files, taken back first
+//                                (scripts/fixtures/demo-v3-1-pairs.json): demo-v3-1's own (layer v31, every one demo-gated, checked by
+//                                undoAll with V31_GATE) and event-once-1's (layer eo1 — a deliberate change to the operator dashboard,
+//                                Add order and the kitchen screen, docs/event-once-1-report.md; reported, not gate-checked).
+//                                demo-v3-2 (14 December 2026) adds two newer layers, undone first: v32 — its own edit to the order page's
+//                                banner (the label from lib/demo-banner.ts; inside the demo-only banner block, plus its import and one
+//                                locale hook) — and eo2 — event-once-2's dashboard / kitchen-screen edits ("day first" on phones, the date
+//                                line), a deliberate change for every truck (docs/event-once-2-report.md) that no fixture had recorded, so
+//                                demo-2 §12 / §13 failed after it. Both reported, not gate-checked, like eo1.
 'use strict'
 const fs = require('fs')
 const path = require('path')
@@ -16,6 +25,21 @@ const { execFileSync } = require('child_process')
 const REPO = path.resolve(__dirname, '..')
 const PAIRS = JSON.parse(fs.readFileSync(path.join(REPO, 'scripts/fixtures/demo-kitchen-2-pairs.json'), 'utf8'))
 const START = PAIRS.start
+const LATER = JSON.parse(fs.readFileSync(path.join(REPO, 'scripts/fixtures/demo-v3-1-pairs.json'), 'utf8'))
+const LAYERS = ['v32', 'eo2', 'v31', 'eo1']   // newest first (demo-v3-2 added v32 and eo2)
+/** The newer rounds' edits taken back (newest first). IDEMPOTENT: an edit whose `after` is there once is put back, one not there is
+ *  left alone (a tree from before that round), one there more than once → null. */
+function undoLater(file, text, only) {
+  let out = text
+  for (const layer of only ? [only] : LAYERS) {
+    for (const [before, after] of LATER[layer][file] || []) {
+      const n = out.split(after).length - 1
+      if (n === 1) { out = out.replace(after, () => before); continue }
+      if (n > 1) return null
+    }
+  }
+  return out
+}
 
 // A demo gate: the kitchen screen's walkthrough switch, the demo-visitor guard, the demo prefix, or the admin flag on a count.
 // demo-kitchen-3 adds two gate forms: `onOrderKey` — AddOrderPanel's optional callback, passed ONLY by the dashboard's walkthrough mode
@@ -23,6 +47,10 @@ const START = PAIRS.start
 // (checked on the edit's own context, below).
 // demo-kitchen-4 adds `{isDemo ? (<>` — the order page's closed banner splits into a demo branch ("This service has ended" + "Start a new
 // service") and the operator's branch, whose words and markup are the ones it had (the demo arm of its old ternary is all that left it).
+// demo-v3-1 (14 December 2026) adds: `walkCards` (the dashboard's phone "Your screen", = inWalk && walk.cardsOnly), `{isDemo && …` /
+// `{!isDemo && …` on the order page (isDemo = isDemoIdentifier(slug)), isDemoIdentifier(slug) itself, and a lone `)}` / `</p>)}`
+// closing a block the same edit's gate opened.
+const V31_GATE = /\bwalkCards\b|\{!?isDemo &&|isDemoIdentifier\(slug\)/
 const GATE = /\{isDemo \? \(<>|\bonOrderKey\b|tokenProp|routeToken|\binWalk\b|\bdemoWalk\b|DemoWalkKitchen|keepWalkOrders|\bwalk\b|isDemoVisitor|DEMO_VISITOR_ACTIONS|isDemoIdentifier\(truck\.id\)|isDemoTruck|byAdmin|isAdminRequest/
 
 const lines = s => s.split('\n')
@@ -38,10 +66,29 @@ const codeOnly = ls => stripComments(ls).filter(l => l.trim() && !/^\s*(\/\/|\/?
 
 /** Undo every pair; compare with the file at START; report any edit that adds no demo gate. */
 function undoAll(read) {
-  const mismatch = [], ungated = []
+  const mismatch = [], ungated = [], later = { v31: 0, eo1: 0, eo2: 0, v32: 0 }, v31Ungated = []
   let pairs = 0
+  const gatedEdit = (before, after, extra) => {
+    const d = added(before, after)
+    const code = codeOnly(d.added)
+    const inDemoBlock = /\{isDemo && \(\s*$/m.test(after)
+    return inDemoBlock || code.some(l => GATE.test(l) || (extra && extra.test(l))) || code.every(l => /^\s*import /.test(l))
+      || (code.length > 0 && code.every(l => /^\s*(<\/[A-Za-z.]+>)?\)?\}\s*$/.test(l)))
+  }
+  // demo-v3-1: its edits to the operator files that are not in demo-kitchen-2's list (the order card, the global stylesheet) — undone,
+  // each must be the committed file (HEAD); its edits to demo-kitchen-2's files are undone inside the loop below.
+  for (const file of Object.keys(LATER.v31)) {
+    for (const [before, after] of LATER.v31[file]) { later.v31++; if (!gatedEdit(before, after, V31_GATE)) v31Ungated.push(`${file}: ${codeOnly(added(before, after).added).slice(0, 2).join(' / ').trim().slice(0, 160)}`) }
+    if (file in PAIRS.files) continue
+    const back = undoLater(file, read(file))
+    let head = ''
+    try { head = execFileSync('git', ['show', `HEAD:${file}`], { cwd: REPO, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }) } catch { mismatch.push(`${file}: cannot read HEAD`); continue }
+    if (back !== head) mismatch.push(`${file}: demo-v3-1 undone, it is not the committed file`)
+  }
+  for (const layer of ['eo1', 'eo2', 'v32']) for (const f of Object.keys(LATER[layer] || {})) later[layer] += LATER[layer][f].length
   for (const [file, list] of Object.entries(PAIRS.files)) {
-    let text = read(file)
+    let text = undoLater(file, read(file))
+    if (text === null) { mismatch.push(`${file}: a newer round's edit is there more than once`); continue }
     for (const [before, after] of list) {
       pairs++
       if (text.split(after).length !== 2) { mismatch.push(`${file}: an edit is no longer found exactly once`); continue }
@@ -59,7 +106,7 @@ function undoAll(read) {
     try { start = execFileSync('git', ['show', `${START}:${file}`], { cwd: REPO, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }) } catch { mismatch.push(`${file}: cannot read ${START}`); continue }
     if (text !== start) mismatch.push(`${file}: undone, it is not the file at ${START}`)
   }
-  return { files: Object.keys(PAIRS.files).length, pairs, mismatch, ungated }
+  return { files: Object.keys(PAIRS.files).length, pairs, mismatch, ungated, later, v31Ungated, v31Files: Object.keys(LATER.v31) }
 }
 
 function manageAllowlist(src) {
@@ -72,13 +119,18 @@ const TOKEN_ROUTES = ['app/api/manage/process-menu/route.ts', 'app/api/manage/pr
   'app/api/manage/paperwork/route.ts', 'app/api/native/bind-device/route.ts']
 const GUARD_COUNT = Object.fromEntries(TOKEN_ROUTES.map(f => [f, /weekly-post|bind-device/.test(f) ? 2 : 1]))
 
+// ⚠️ RE-PINNED (demo-v3-1, 14 December 2026): demoWalk.bandStart ("Start free, keep my menu", the band's button) is retired — the band
+// and sheet say "Start free – {months} months free" now. What stays: the order page's upload button keeps its words and arrow in every
+// file that has it, and the link email names the file's OWN "Start free" — the =0 arm of demoWalk.startFreeMonths.
+/** The "Start free" words of a message file: the =0 arm of demoWalk.startFreeMonths. */
+const startFreeWords = m => ((/=0 \{([^}]*)\}/.exec(m.demoWalk?.startFreeMonths || '') || [])[1] || '').trim()
 function bannerButtonMismatches(repo) {
   const out = []
   for (const f of fs.readdirSync(path.join(repo, 'messages')).filter(n => n.endsWith('.json'))) {
     const m = JSON.parse(fs.readFileSync(path.join(repo, 'messages', f), 'utf8'))
-    const up = m.demoGetStarted?.upload?.bannerButton, bs = m.demoWalk?.bandStart
-    if (!up && !bs) continue
-    if (!up || !bs || !(up === `${bs} →` || up === `${bs} ←`)) out.push(`${f}: ${up} ≠ ${bs} + arrow`)
+    const up = m.demoGetStarted?.upload?.bannerButton
+    if (up !== undefined && !/[→←]$/.test(up.trim())) out.push(`${f}: ${up} has no arrow`)
+    if (m.demoWalk?.bandStart !== undefined) out.push(`${f}: retired demoWalk.bandStart still there`)
   }
   return out
 }
@@ -102,7 +154,8 @@ function followupMissing(repo) {
 function undoFile(file, text) {
   const list = PAIRS.files[file]
   if (!list) return text
-  let out = text
+  let out = undoLater(file, text)
+  if (out === null) return null
   for (const [before, after] of list) { if (out.split(after).length !== 2) return null; out = out.replace(after, () => before) }
   return out
 }
@@ -119,7 +172,8 @@ function undoAny(file, text) {
   if (file in A.created) return require('crypto').createHash('sha256').update(text, 'utf8').digest('hex') === A.created[file] ? { absent: true } : null
   const list = A.files[file]
   if (!list) return { text }
-  let out = text
+  let out = undoLater(file, text)
+  if (out === null) return null
   for (const [now, before] of list) { if (out.split(now).length !== 2) return null; out = out.replace(now, () => before) }
   return { text: out }
 }
@@ -136,6 +190,9 @@ const DK4_RETIRED = ['demo.slimBanner', 'demo.walkBanner', 'order.closedDemo', '
   'bubbleReady', 'step3', 'told', 'waitingTitle', 'waitingBody', 'startCooking', 'ready', 'readyForCollection', 'cooking', 'readyBadge', 'newBadge', 'orderNumber',
   'collectAt', 'collectAsap', 'phoneReadyBody', 'bandTitle', 'goneBody', 'formNote', 'step1Short', 'boardTitle', 'boardArrived', 'boardReady'].map(k => `demoWalk.${k}`)]
 
+/** demo-v3-1 (14 December 2026): the keys its rebuild retired — gone from every message file. */
+const V31_RETIRED = [...['paymentPanel', 'barOrder', 'barArrives', 'barReady', 'boardGuide', 'thatsIt', 'noOrders', 'startFree', 'bandStart'].map(k => `demoWalk.${k}`),
+  'demoLinkEmail.deletion', 'demoLinkEmail.deletionSoon', 'demoUpload.emailNote', 'demoUpload.marketing', 'landingNew.upload.emailNote']
 function dk3Missing(repo) {
   const src = fs.readFileSync(path.join(repo, 'lib/i18n/locales.ts'), 'utf8')
   const bases = ['en-GB', ...((/export const LANGUAGE_BASES[^=]*= \[([^\]]*)\]/.exec(src) || [])[1] || '').match(/'[^']+'/g).map(x => x.slice(1, -1))]
@@ -144,21 +201,24 @@ function dk3Missing(repo) {
     const m = JSON.parse(fs.readFileSync(path.join(repo, 'messages', `${b}.json`), 'utf8'))
     // demo-kitchen-4 (7 December 2026): the scaled-back wording — the strip ("Demo" = demo.marker), the step labels, the guide's one
     // line with the button's own label, "That's it", "Questions?" and its sheet, the ended / error words. The retired keys must be gone.
-    const need = [['demo', 'slimStart'], ['demo', 'marker'], ...['barOrder', 'barArrives', 'barReady', 'phoneLabel', 'kitchenLabel', 'paymentPanel', 'noOrders', 'boardGuide',
-      'thatsIt', 'questions', 'phoneReadyTitle', 'failed', 'askTitle', 'askPlaceholder', 'askSend', 'askReply', 'askSent', 'endedTitle', 'startNew', 'backToMenu'].map(k => ['demoWalk', k])]
+    // ⚠️ RE-PINNED (demo-v3-1): the banners' "Customer view" / "Your screen", the end sheet / band, the email box and the empty state in
+    // place of the step bar, the payment panel, the guide and "That's it".
+    const need = [['demo', 'slimStart'], ['demo', 'marker'], ...['customerView', 'yourScreen', 'bannerStart', 'systemReady', 'startFreeMonths', 'emailLink', 'linkSent', 'waitingFirst',
+      'phoneLabel', 'kitchenLabel', 'questions', 'phoneReadyTitle', 'failed', 'askTitle', 'askPlaceholder', 'askSend', 'askReply', 'askSent', 'endedTitle', 'startNew', 'backToMenu'].map(k => ['demoWalk', k])]
     const miss = need.filter(([ns, k]) => typeof m[ns]?.[k] !== 'string' || !m[ns][k].trim()).map(([ns, k]) => `${ns}.${k}`)
-    if (!/\{button\}/.test(m.demoWalk?.boardGuide || '')) miss.push('{button}')
-    for (const k of DK4_RETIRED) if (k.split('.').reduce((o, x) => (o == null ? o : o[x]), m) !== undefined) miss.push(`retired ${k}`)
+    if (!/=0 \{/.test(m.demoWalk?.startFreeMonths || '') || !/\{months, plural,/.test(m.demoWalk?.startFreeMonths || '')) miss.push('startFreeMonths =0')
+    for (const k of [...DK4_RETIRED, ...V31_RETIRED]) if (k.split('.').reduce((o, x) => (o == null ? o : o[x]), m) !== undefined) miss.push(`retired ${k}`)
     if (/kitchen|KDS/i.test(m.demoLinkEmail?.intro || '') && b === 'en-GB') miss.push('demoLinkEmail.intro')
-    const band = m.demoWalk?.bandStart || ''
-    for (const k of ['deletion', 'deletionSoon']) {
+    const band = startFreeWords(m)
+    for (const k of ['deletionOn', 'deletionWeek']) {
       const v = m.demoLinkEmail?.[k] || ''
-      if (!band || !v.includes(band) || /14/.test(v)) miss.push(`demoLinkEmail.${k}`)
+      if (!band || !v.includes(band) || /14|24/.test(v)) miss.push(`demoLinkEmail.${k}`)
     }
-    if (!/\{date\}/.test(m.demoLinkEmail?.deletion || '')) miss.push('deletion {date}')
+    if (!/\{date\}/.test(m.demoLinkEmail?.deletionOn || '')) miss.push('deletionOn {date}')
+    if (!/7/.test(m.demoLinkEmail?.deletionWeek || '') && !/\{/.test(m.demoLinkEmail?.deletionWeek || '')) miss.push('deletionWeek 7')
     if (miss.length) out.push(`${b}: ${miss.join(', ')}`)
   }
   return out
 }
 
-module.exports = { START, undoAll, undoFile, undoAny, ALL_FILES, atStart, dk3Missing, DK4_RETIRED, manageAllowlist, TOKEN_ROUTES, GUARD_COUNT, bannerButtonMismatches, followupMissing }
+module.exports = { START, undoLater, V31_GATE, undoAll, undoFile, undoAny, ALL_FILES, atStart, dk3Missing, DK4_RETIRED, V31_RETIRED, startFreeWords, manageAllowlist, TOKEN_ROUTES, GUARD_COUNT, bannerButtonMismatches, followupMissing }
