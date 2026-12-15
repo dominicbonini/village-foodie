@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V16.52
+HatchGrab Engineering Reference Manual · V16.53
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 16.52**
+**Version 16.53**
 
 December 2026
 
@@ -133,10 +133,34 @@ Animations use transform / opacity / clip-path only, run once, and are skipped f
 also skip the extra font). Sections take `locale`, `dir` and a typed `copy` object, use logical properties, mirror directional
 motion for RTL, and must wrap cleanly with +35 % text (`?pseudo=1`). Animated units play only when properly in view (≥ 90 % visible, or ≥ 85 % of a short viewport, held 150 ms) and **one at a time on screen** through the page's coordinator (`playInTurn`), in reading order; a unit that leaves the screen never blocks the next. Each plays **once per visit** (no replay on re-entry). A state's start styles must hold through the playing state until the animation that changes them begins — a `forwards`-fill animation does not cover the time before its delay. *(Appended V16.48.)* The hero is the exception to the in-view rule: it is ready only when its whole device drawing has been ≥ 99 % visible for 400 ms (the 85 % rule if the drawing is taller than the viewport), and it is the coordinator's first, priority unit. *(Appended V16.49.)* New-landing text never hyphenates (hyphens: none); every "→" in new-landing links mirrors in RTL; live message keys are never changed for the new landing — new keys are added instead; new marketing-page looks go behind the dev-only new-look switch, never onto live pages directly. *(Appended V16.50.)* New-landing check scripts are updated in the same round as any deliberate design change they check, so a failing check always means a real problem; tiny timing-only measurements are given a stated tolerance rather than left failing. *(Appended V16.51.)* The new landing's sample data (prices, currency format, customer names, times, the sample truck "Forno Lupo") comes from one per-country source, `components/public/landing/sample-data.ts`; no section hard-codes a £ amount, an English customer name or a 24-hour collection time, and every sample price is the UK base × the generated price level × the rate (`sample-price-levels.ts`, never edited by hand — overrides live in `scripts/landing-local-1-levels.cjs`). *(Appended V16.52.)*
 
-# Open items (V16.52, 14 December 2026) — THE ONLY CURRENT LIST
+**⚠️ STANDING RULE — PLAN FEATURE LISTS ARE ORDERED BY AVAILABILITY (V16.53; Dominic, 15 Dec 2026).** Every list of plan features (the plan
+table on desktop and its phone rows, the compact table, the plans PDF, the pricing cards' bullets, the Features page, the comparison
+pages, the enquiry answer pack, any in-app plan list) is ordered, **within each section**, by availability: features on **every plan**
+first, then the features only on higher plans grouped together at the bottom (**Pro and Unlimited**, then **Unlimited only**), then a
+comparison "No", then **"Coming soon" last**; inside a tier the hand order (`lib/feature-table.ts`) is kept. The order is **worked out
+from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` `byAvailability` / `availabilityTier` (comparison pages:
+`lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
+follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
+
+# Open items (V16.53, 15 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
+
+**🔴 AFTER DOMINIC DEPLOYS batch-2 (V16.53) — in this order:**
+1. **Run migration `20261160`** (plan features: printing and branded QR off for Pay as you go; the comparison "tickets" row reads the
+   plan and keeps its note). Commit-alone rule already met (committed with V16.53, not run); `scripts/db-migrate.cjs`; then the
+   read-only check in its header (6 `payg` rows, tickets = `plan:ticket_printing;note`). Real Thai Food loses branded QR at that moment
+   (by design; §81.9).
+2. **Run `20261161`** (test trucks: test-truck-2 → Pay as you go, test-truck-3 → Pro, tt3 → a trial that ended yesterday;
+   `--approved-by-dominic`), **then plan-features-1's live tests and screenshots** (docs/plan-features-1b-report.md §4 — first download
+   tt3's branded code while it is still Demo, for the scan-after-downgrade test), **then `20261162`** (restore all three exactly, with its
+   self-check). **Test trucks only** — never App Tester or a real truck. Report: plan-features-1c.
+3. **Tell the faq-email-1 workstream it is deployed**, so it runs its FAQ data change (Open items 83).
+4. **Press "Resend welcome email" for Pizza Pasta Mondo On Tour** in Admin (Admin › the truck › Operator account; emails-i18n-1 §4).
+5. **Switch `EMPTY_SCHEDULE_EMAIL=on`** on the app — only once Dominic approves the English test copy sent 15 Dec (§18c).
+6. **Create partner codes** (Admin › Partners; there are 0 live), then attach by hand where needed (partner-code-admin-1 §4).
+7. **Re-authorise the Supabase connector and do the owed read-only check of migration `20261155`** (Open items 90).
 
 **Releases (in this order):**
 1. ~~🔴 **Deploy the website BEFORE releasing either app 1.1** (Dominic's order, 16 Nov). 22 local commits aren't pushed
@@ -625,7 +649,8 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
 75. **Build the live landing from `components/public/landing/landing-sections.ts`** and delete the dev-only copies in
     `landing-current-sections.tsx` (ends the drift risk; until then any edit to the live landing's sections must be mirrored there, and
     `scripts/landing-preview-1-screens.cjs` fails when they drift).
-    **GO-LIVE CHECKLIST for the new landing and the new look (V16.50):**
+    **GO-LIVE CHECKLIST for the new landing and the new look (V16.50):** ⛔ **V16.53 (Dominic, 15 Dec):** go-live is planned for
+    **later this week, after the big feature now being built**; (g) and (h) are resolved; **(a), (b), (d), (e) and (f) stay open**.
     - (a) **Turning the new look on needs a code change** — the switch is stripped from production builds (`NODE_ENV !== 'production'`
       dynamic imports in `MarketingFrame.tsx` and the Features page). Decide whether the new look becomes the default or a production
       flag.
@@ -641,12 +666,16 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
       `setupFastTitle` / `setupFastLine`, `paidUpfrontTitle` / `paidUpfrontLine`, `orderAheadTitle` / `orderAheadLine` (unread since
       landing-page-13) — in en-GB, the 59 bases and the regional files that carry them. landing-page-10 leaves one unused CSS token,
       `--tm-grey` in `testimonial.module.css`.
-    - (g) **Nadia & Bogdan's OK** for their names, logo and quote, shown translated in every country on the new landing, and for the
-      award wording ("Mobile Pizzeria of the Year", "Regional winner").
-    - (h) **Confirm a readable third-party business name in a photo is not a problem:** "Sammich" on the ordering photo's truck (also its
-      handwritten menus and a New Balance logo on a trainer; landing-page-9 §2).
+    - ~~(g) **Nadia & Bogdan's OK** for their names, logo and quote, shown translated in every country on the new landing, and for the
+      award wording ("Mobile Pizzeria of the Year", "Regional winner").~~ ✅ **RESOLVED V16.53 (Dominic, 15 Dec):** Nadia and Bogdan
+      approved the testimonial — names, logo, quote and award wording — long ago.
+    - ~~(h) **Confirm a readable third-party business name in a photo is not a problem:** "Sammich" on the ordering photo's truck (also its
+      handwritten menus and a New Balance logo on a trainer; landing-page-9 §2).~~ ✅ **RESOLVED V16.53 (Dominic, 15 Dec):** the
+      ordering photo is fine as it is, "Sammich" and the New Balance logo included; no change.
     - (i) **Brand decision:** move the logo and the whole brand to #F26B1D (apps, other pages), or keep the amber #EF8B2C only inside the
-      logo.
+      logo. ⛔ **V16.53:** the logo itself is now #F26B1D everywhere from `lib/brand.ts` (brand-logo-2, §38) and **every email uses the
+      logo orange** (`HATCHGRAB_LOGO_ORANGE_HEX`, §18b); **the wider colour decision (#EF8B2C as a UI accent elsewhere — landing.css
+      `--orange`, CostComparison, InboxTab, the plans PDF) is still deferred.**
     - (j) **OBSERVED V16.50 — the upload pop-up's privacy line is still the short one.** The V16.50 delta records Dominic's answer **1B**
       (keep "…and may contact you about setting up HatchGrab"), but the code shows "We'll email you your demo link." + "Privacy policy"
       (`landingNew.upload.emailNote`, landing-page-5's 1A as built). To apply 1B: a new key (the live `demoUpload.emailNote` has the full
@@ -747,26 +776,35 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     **Then, after the hourly translation (:25):** the FAQ check, the public pages (`FAQ_EMAIL_PAGES=1 node
     scripts/faq-email-1-screens.cjs`: /uk /es /mx /fr /de /br /tr, their FAQPage JSON-LD, /llms.txt, the `b-faq-*.png` screenshots).
     The 57 translation rows of …0027 still hold the literal address until retranslated.
-84. **`/api/admin/create-operator` should save the email trimmed and lowercased** — a one-line fix, **not done** (Dominic: later,
+84. ~~**`/api/admin/create-operator` should save the email trimmed and lowercased** — a one-line fix, **not done** (Dominic: later,
     separately). Today it stores the email as typed (OBSERVED: `email` passed straight to `auth.admin.createUser` and `operators`), so a
     capital letter breaks "Forgot password" (it looks up `email.toLowerCase().trim()` and silently finds no one) and the change-email
     "already taken" check. Pizza Pasta Mondo On Tour hit it on 14 Dec (fixed in data by `20261156`). Optional, same route: the operator's
-    display name is `email.split('@')[0]` with its capital ("Pizzapastamondoontour1").
+    display name is `email.split('@')[0]` with its capital ("Pizzapastamondoontour1").~~
+    ✅ **Done V16.53 (emails-i18n-1):** create-operator saves `email.trim().toLowerCase()` and refuses an empty value or one without "@"
+    (OBSERVED, route line 34); the Admin pop-up pre-fills the same way.
 85. **Admin "Create account" makes a truck but no login.** It should create the owner's login too, or clearly prompt for the second
     step (Admin › the truck › Edit › "+ Create operator account"). Until then a truck made in Admin has `operator_id` NULL and nobody
     can sign in; Manage › Team shows the contact email in the owner row (`ownerEmail || truck.contact_email`), which looks like a
-    login but isn't (mondo-account-1). Mockup first.
+    login but isn't (mondo-account-1). Mockup first. **V16.53 (Dominic):** at the least, "Create account" should **prompt the
+    "+ Create operator account" step** straight after making the truck.
 86. **The Manage link's name part is cut mid-word** (e.g. "pizza-pasta-mondo-on-tou-…"): `lib/provision-truck.ts`
-    `dashboard_token = suffixed.slice(0, 24) + '-' + 12 hex` (OBSERVED, line 367). Cosmetic; decide later.
-87. **Add order: choose the layout automatically by item count** (planned; the cut-off is not decided).
-88. **Menu import: several pages with duplicate detection, and the Manage import's second page not loading** (planned; a mockup next).
+    `dashboard_token = suffixed.slice(0, 24) + '-' + 12 hex` (OBSERVED, line 367). Cosmetic; decide later. **V16.53 (Dominic):** the
+    name part is cut short (e.g. "on-tou"); any fix may lengthen or trim the name at a word, but **the random part must stay**.
+87. **Add order: choose the layout automatically by item count** — one page or split (planned; the cut-off is not decided; **12 items
+    suggested**, V16.53).
+88. ~~**Menu import: several pages with duplicate detection, and the Manage import's second page not loading** (planned; a mockup next).~~
+    ✅ **Built V16.53 (menu-import-pages-1, §93; not deployed):** up to 3 pages, duplicates left out, close names labelled, the
+    second-import 413 fixed. **Left:** the hand tests after the deploy (menu-import-pages-1 §10) and Vercel's logs for the 413.
 89. **The seven switched-off countries were not checked for landing-local-1** — mx, ke, gh, ph, bb, ci, vn redirect to /uk, so the
     preview can't load them. Their prices are in landing-local-1 §4 and pass the static checks; run `landing-local-1-screens.cjs` with
-    `ONLY=` for each when it is switched on (Mexico is a main market).
+    `ONLY=` for each when it is switched on (Mexico is a main market). **Still open at V16.53** — mx, ke, gh, ph, bb, ci, vn not yet
+    checked for landing localisation.
 90. 🔴 **The read-only check of migration `20261155`** (demo-v3-1 §9, demo-v3-2 §5): the Supabase connector would not connect in either
     round; `db-migrate.cjs` has no query mode by design. When it connects: `demo_sessions` has `device` (with
     `demo_sessions_device_check`: null or 'phone' / 'laptop'), `companion_order_key`, `companion_after_key` (text, nullable), and
-    `demo_events_event_check` lists `email_given` among its 13 values. The SQL is in demo-v3-2 §5.
+    `demo_events_event_check` lists `email_given` among its 13 values. The SQL is in demo-v3-2 §5. **Still owed at V16.53** — re-authorise
+    the Supabase connector first (step 7 of "AFTER DOMINIC DEPLOYS batch-2").
 91. **Event bar follow-ups (event-once-1 / -2), all cosmetic, Dominic's call:**
     - on a 320 px phone the dashboard bar has 93 px for its line, so tomorrow's event reads "Tomorrow · …" with the date cut (later
       days fit) — showing just "Tomorrow" on phones is a one-word change;
@@ -800,6 +838,31 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     a meal (a quirk of the data, harmless); 99 levels are World Bank estimates (±57 %) and 34 countries with no figure take a currency
     or regional median — refine when the research is refreshed (re-run `scripts/landing-local-1-levels.cjs`; the four overrides are
     kept).
+
+**Added V16.53 (plan features, emails, the logo, menu pages, partner codes, delivery):**
+95. **Partner-code tracking test — once signups and billing are on:** a real signup with a code (redemption, offer applied), an Admin
+    attach to another truck, a change and a removal; check Admin › Partners' ledger, "(Admin, date)", the uses ("1 of 1 uses") and the
+    commission on a paid invoice (`lib/partner-commission.ts`, year 1 / year 2 from the truck's `created_at`). An Admin attach never
+    counts toward max uses (partner-code-admin-1 §3).
+96. **Offline-protection heartbeat — an optional saving (not requested yet):** send it only while an event is live and pause it when
+    the screen is hidden. Mockup / measurement first; offline order protection stays on every plan.
+97. **Delivery** (asked for by Pizza Pasta Mondo On Tour) — **being designed in a separate workstream; mockups come first, nothing is
+    built.** The comparison row `delivery` stays "No, collection only" until it ships.
+98. **plan-features-1's live tests and screenshots** — step 2 of "AFTER DOMINIC DEPLOYS batch-2": Pay as you go, Pro, trial and
+    just-ended-trial test trucks; printing (the Printing card in a Capacitor-stubbed page; real printing needs a device) and branded QR
+    on each; a branded code printed before the downgrade scanned after it; pricing / features / plan table (desktop + phone rows) for
+    GB, US, DE, BR at 390 and 1512 in English and one other language; screenshots in `docs/plan-features-1/`.
+99. **Comparison "from Pro" in a one-plan country:** `ourAnswer` (`lib/comparison-features.ts`) names the first of `publicPlans`, not
+    of the plans offered in the page's country — a Mexico page would say "from Pro" for a plan switch although Mexico offers only
+    Unlimited (older; now also the tickets row). Fix: pass the country's offered plans.
+100. **15 December follow-ups (small, Dominic's call):**
+    - the generated `capacitor.config.json` files still say `#EF8B2C` until `npx cap sync` at the next app build (brand-logo-2 §9);
+    - the "new events found" operator email (`app/api/inbound-schedule`) has no logo (emails-i18n-1c §4);
+    - the sign-up verification link has no `?lang` (the welcome after it is localised; emails-i18n-1 §8);
+    - menu import can't add a new option to an existing dish ("Coca Cola Zero" under "Coca Cola"), and an unreadable PDF counts as one
+      page (menu-import-pages-1 §7);
+    - `scripts/_lp-site-chrome-1.cjs` and `landing-page-4-screens.cjs` still pin the deleted `hatchgrab-wordmark(-white).svg` as their
+      "before" state (harness pins, not product code).
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -916,6 +979,17 @@ live, but customer links only reach the phone's browser on Android after the dep
 **Proof:** `scripts/partners-2.cjs` (swept); `scripts/partners-2-import.cjs` (the import, from `docs/partners-2/verification.json`); `scripts/partners-2-screens.cjs`.
 
 **Re-pins:** `scripts/_named-partners-2.cjs` holds the exact undo of partners-2's edits (proxy, signup route and page, demo, admin row) and the code field's structural proof, for the byte-identity harnesses.
+
+
+**Admin › Trucks › Edit › Partner code (V16.53 — partner-code-admin-1, 15 December 2026).** A truck's partner code can be attached,
+changed or removed in Admin (`components/admin/TruckPartnerCode.tsx`, `app/api/admin/truck-partner-code`, `lib/partner-code-admin(-server).ts`);
+the box saves on its own and refuses a stale read. The one path is **`admin_set_truck_partner_code`** (migration `20261159`, `2ff66485`,
+**run 15 Dec with `--approved-by-dominic`**; service role only): it locks the truck, sets `trucks.referred_partner_code_id` and logs
+the change in **`truck_partner_code_changes`** in one transaction; the `trucks_referred_code_immutable` trigger lets a set code change
+only while that function runs. **Attribution only:** no deal applied, no redemption, **never counted toward max uses** (uses =
+`partner_code_redemptions`, signup only). Expired, used-up and switched-off codes can be attached (amber badges). The Partners
+ledger marks admin-attached trucks "(Admin, date)". **Live: 0 partner codes** — create one first (after the deploy). Tracking test:
+Open items 95. Checks: `scripts/partner-code-admin-1.cjs` (41), `-screens.cjs` (36).
 
 # Events: approved only, duplicates and Create event now (V16.33)
 
@@ -1051,6 +1125,130 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V16.53 — 15 December 2026 — **KITCHEN TICKET PRINTING AND BRANDED QR CODES ON PRO AND UNLIMITED ONLY, AND EVERY PLAN FEATURE LIST ORDERED BY AVAILABILITY (A STANDING RULE); EVERY EMAIL IN THE READER'S LANGUAGE, THE OPERATOR WELCOME EMAIL WITH ITS SEND LOG, ONE EMAIL ORANGE, AND THE "NO UPCOMING EVENTS" EMAIL MOVED INTO THE APP (SWITCHED OFF); THE LOGO IN #F26B1D FROM ONE SOURCE; UP TO 3 MENU PAGES WITH DUPLICATES LEFT OUT AND THE SECOND-IMPORT 413 FIXED; A TRUCK'S PARTNER CODE IN ADMIN (ALL CODE ON `batch-2`, NOT DEPLOYED; MIGRATIONS 20261157, 20261158, 20261159 RUN; 20261160–20261162 WRITTEN, NOT RUN)**
+
+- **Why:** on 15 Dec Dominic asked for:
+  - menus of several pages, after a second page would not import;
+  - every email in its reader's language, with his welcome email for Admin-made accounts;
+  - the new logo everywhere from one place;
+  - a way to attach a partner code in Admin;
+  - printing and branded QR moved to the paid tiers, with feature lists ordered by availability.
+
+  **Sources:** menu-import-pages-1; brand-logo-2; emails-i18n-1, -1b, -1c, -1d, -1e and -1f; partner-code-admin-1; plan-features-1 and -1b. Dominic's answers in those rounds are in each bullet. His decisions of 15 Dec are in the manual-v16-53 brief.
+
+  demo-v3-2 and landing-local-1b were already fully in V16.52. There is no brand-logo-1 report.
+
+  **Nothing deployed.** Committed and run, each alone:
+  - `20261157` (`f2e5878d`, the test demo's two event rows);
+  - `20261158` (`1decb509`, `operator_welcome_emails`);
+  - `20261159` (`2ff66485`, the partner-code log and function; run with `--approved-by-dominic`).
+
+  **Written, committed with this round, NOT run:** `20261160`, `20261161` and `20261162` ("AFTER DOMINIC DEPLOYS batch-2").
+- **🔴 STANDING RULE — plan feature lists are ordered by availability (Dominic, 15 Dec; the rule at the top of this manual and
+  §81.9).** Within each section:
+  1. features on every plan;
+  2. features on fewer plans (today Pro and Unlimited);
+  3. Unlimited only;
+  4. a "No" (comparison pages);
+  5. "Coming soon" last.
+
+  The hand order is kept within a tier. The order is worked out from the plan data at render time by one helper, `lib/plan-offer.ts` `byAvailability` / `availabilityTier`; comparison pages use `lib/comparison.ts` `comparisonAvailability`. It drives:
+  - the plan table (desktop and phone rows) and the new look's compact table;
+  - the plans PDF;
+  - the pricing cards' bullets and the one-plan card's extras;
+  - the /features lede;
+  - the enquiry answer pack;
+  - the comparison pages.
+
+  `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks the rule or a renderer sorts by itself. Any new feature must follow it.
+- **Ticket printing and branded QR codes: Pro and Unlimited only (plan-features-1, -1b; §81.9).**
+  - **The data:** migration `20261160` (two `payg` rows off; data, not code).
+  - **Who keeps them:**
+    - the free trial keeps every feature;
+    - Demo and Tester keep both (Dominic, Q2);
+    - a trial that ends falls to Pay as you go and loses both, except in Mexico (Unlimited);
+    - private events and offline order protection stay on every plan.
+  - **Losing them:**
+    - **printing** stops quietly: the watcher doesn't start, and the Printing card shows the plan prompt;
+    - **a printed branded code keeps working:** the same ordering-page URL, only the logo goes; a stored `branded` shows as Standard; the private-event QR is now gated too;
+    - **new line:** `manageSettings.qr.planLockedNote` ("Codes you've already printed keep working — they open the same ordering page."), in 61 files.
+  - **The upgrade line names the plans that have each feature, from the data** (`plansWithFeature`; one plan → that plan).
+  - **The comparison row "Printed kitchen tickets"** now reads the plan **and keeps "printer not supplied"**: `plan:ticket_printing;note`, the new `note` part (§86.18), `comparison.cell.fromPlanNote` in 60 files. It reads "Yes, from Pro; in the iPad and Android app; printer not supplied".
+  - **Real trucks affected:**
+    - Real Thai Food (Pay as you go, branded with a logo) as soon as `20261160` runs;
+    - from their trial ends: Pizzeria Gusto, Tikka Tonic (31 Dec 2026), Mike (2 Feb), LE ROI DU CHURRASCO (9 Feb) and Pizza Pasta Mondo On Tour (14 Mar 2027).
+    - No truck has an override.
+- **Every email in the reader's language (emails-i18n-1, -1b, -1c; §18b):**
+  - 23 user emails are listed, with how each picks its language. Arabic, Hebrew and Urdu read right to left (`lib/email-layout.ts` `withEmailDirection`).
+  - Sign-up verification and the welcome now use the sign-up page's language.
+  - **The Admin welcome email** is Dominic's wording: `emailOperatorWelcome`, 14 keys.
+    - Line 3 names the country's stores.
+    - Reply-To is the country's `{email}` address.
+    - create-operator saves the email trimmed and lowercased (closes Open items 84).
+    - Every attempt is logged in `operator_welcome_emails` (`20261158`).
+    - Admin offers "Resend welcome email" and "Resend with a new temporary password".
+  - **1b:**
+    - the resend line is "Forgot your temporary password? Use "Forgot your password?" on the login page.";
+    - customer order emails and the demo follow-up stay logo-free;
+    - **every email button and accent is the logo orange #F26B1D (`HATCHGRAB_LOGO_ORANGE_HEX`)**.
+  - **1c:** the amber warning panels are kept (Dominic).
+- **The "No upcoming events" email (emails-i18n-1c–1f; §18c):**
+  - **Moved** out of the scraper into `app/api/scraper/empty-schedule-email` and translated (`emailOperator.emptySchedule`, 9 keys).
+  - **Off until `EMPTY_SCHEDULE_EMAIL=on`**: it had never been sent, because the scraper had no Brevo key.
+  - **Who:** trucks with an account only, never discovery trucks; at most once every 14 days per truck.
+  - **Active trucks only:** refused when inactive or paused by billing ("cancelled" = paused by billing, Dominic). An ended trial on Pay as you go counts (1f). Demo and Tester stay excluded (Dominic agreed).
+  - **Wording:** "Add event — add your dates one at a time".
+  - **Test copy:** one English copy for Test Kitchen (slug `test-kitchen`, "Pizza Kitchen") was sent to dominic@hatchgrab.com for his approval. No stamp was written.
+- **The logo in #F26B1D from one source (brand-logo-2; §38):**
+  - Every logo and icon path comes from `lib/brand.ts`. Every place is listed in `docs/brand-register.md`.
+  - `scripts/brand-register.cjs` fails if a new place names a path, the register goes stale, or the old orange comes back.
+  - Rasters regenerated at the same sizes; `?v=4`.
+  - iOS and Android source images updated for the next app build.
+  - The old wordmark SVGs are deleted; the new `hatchgrab-wordmark-landing(-white).svg` are committed with this round.
+  - **The wider colour decision (#EF8B2C elsewhere) is still deferred:** Open items 75 (i).
+- **Menu import: up to 3 pages (menu-import-pages-1; §93):**
+  - **Where:** both landing pop-ups, Manage › Import menu, and Admin's demo build.
+  - **The 413:** a second photo over Vercel's 4.5 MB failed silently. Photos are now shrunk in the browser, the whole upload is capped at 4.2 MB, and every failure shows a message.
+  - **Duplicates:** dishes already on the menu are left out; a changed price is offered with "Update price"; a close name gets "Similar to {name} on your menu" and is never merged (Dominic Q2). The line reads "1 page" / "{n} pages" (Q1).
+  - **The test demo:** deleted (Q3; `20261157`).
+- **A truck's partner code in Admin (partner-code-admin-1; Partner programme):**
+  - **Where:** Admin › Trucks › Edit › Partner code: attach, change or remove, each logged (`truck_partner_code_changes`).
+  - **How:** the one path is `admin_set_truck_partner_code` (`20261159`, run, approved).
+  - **What it does:** attribution only. No deal is applied and no use is counted.
+  - **Live:** 0 partner codes; create one first.
+- **Delivery** (asked for by Pizza Pasta Mondo On Tour) is being designed in a separate workstream. Mockups come first; nothing is built (Open items 97).
+- **Open items:**
+  - **The new "AFTER DOMINIC DEPLOYS batch-2" checklist.**
+  - **75:**
+    - (g) and (h) resolved;
+    - (i) emails done, the rest deferred;
+    - go-live planned later this week, after the big feature now being built;
+    - (a), (b), (d), (e) and (f) still open.
+  - **Struck:**
+    - 84 (done by emails-i18n-1);
+    - 88 (built; hand tests after the deploy).
+  - **Updated:** 85, 86, 87 (12 items suggested), 89 and 90.
+  - **Added:** 95–100 (partner-code tracking test, the offline-protection heartbeat, delivery, the plan-features tests, the comparison "from Pro" in one-plan countries, 15 Dec follow-ups).
+- **OBSERVED when applying (code and git only; no SQL in this pass). These match the reports:**
+  - `lib/brand.ts`: `HATCHGRAB_LOGO_ORANGE_HEX = '#F26B1D'`, `HATCHGRAB_ORANGE_HEX = '#EF8B2C'`, `BRAND_ASSET_VERSION = '4'`;
+  - `capacitor.config.ts` `iconColor` from lib/brand; `docs/brand-register.md` and the harness entry;
+  - `MAX_MENU_PAGES = 3`, `MENU_UPLOAD_TOTAL_BYTES = 4_200_000`, the seven `lib/menu-match.ts` exports, and "1 page" / "Similar to {name} on your menu";
+  - create-operator's `email.trim().toLowerCase()` (route line 34);
+  - `emailOperatorWelcome` 14 keys, `emailOperator.emptySchedule` 9 keys, the welcome route and status component;
+  - the route's `EMPTY_SCHEDULE_EMAIL !== 'on'` switch, the scraper posting to it and stamping only on `sent`;
+  - `EmptyScheduleRefusal` = inactive / not_on_a_plan / billing_paused;
+  - the partner-code files, the Edit mount, "(Admin, date)";
+  - `byAvailability` / `availabilityTier` / `comparisonAvailability` / `plansWithFeature`, the `note` part, tickets = `plan:ticket_printing;note`;
+  - Manage's `features.can('branded_qr_code')` on the private-event QR and `canBrand`, the dashboard's `canPrint: canPrintTickets`;
+  - the migrations at their commits (`20261155` `94cb3b58`, `20261157` `f2e5878d`, `20261158` `1decb509`, `20261159` `2ff66485`);
+  - `lib/provision-truck.ts:367` `slice(0, 24)`.
+
+  **Different from the reports, recorded as found:**
+  1. The generated `android/…/assets/capacitor.config.json` and `ios/App/App/capacitor.config.json` still read `"iconColor": "#EF8B2C"`. brand-logo-2 says `npx cap sync` refreshes them at the next app build.
+  2. emails-i18n-1d calls Test Kitchen "test-truck"; its slug is `test-kitchen` (display name "Pizza Kitchen").
+
+  **NOT CONFIRMED (no SQL in this pass):** the live state after `20261157`–`20261159` (each report's own read-only check is the evidence), the `operator_welcome_emails` row count, and the real-truck plan and trial table (as read 15 Dec by plan-features-1).
 
 ## V16.52 — 14 December 2026 — **THE DEMO REBUILT TO THE APPROVED MOCKUPS ("YOUR SCREEN", A SECOND ORDER, NO PAYMENT WORDING, THE EMAIL AT THE END, 7-DAY DEMOS, "START FREE →" IN EVERY LANGUAGE); THE EVENT SHOWN ONCE PER SCREEN, WITH ITS DAY IN THE BAR AND A PRIVATE EVENT'S NAME IN THE KITCHEN BAR AND MANAGE EVENT; THE FAQ ANSWER BOX FIXED AND A COUNTRY-AWARE {email}; THE NEW LANDING'S SAMPLE PRICES, NAMES AND TIMES PER COUNTRY AND THE TRUCK "FORNO LUPO"; ONE OPERATOR'S EMAIL LOWERCASED (ALL CODE ON `batch-2`, NOT DEPLOYED; MIGRATIONS 20261155 AND 20261156 RUN)**
 
@@ -12312,7 +12510,8 @@ is below. Report: `docs/loyalty-1-report.md`.
 
 ## Branded QR code (~~Pro+~~) — V4
 
-⛔ **Corrected V16.2:** branded QR is on **every** plan (`branded_qr_code` has no `plan_features` row). trucks.qr_code_style column ('standard'|'branded' default 'standard') controls whether the public QR composites the truck logo into the centre (error-correction level H). ~~The Pro feature row in lib/plan-features.ts is "Branded QR code".~~ The row is `branded_qr_code` in `lib/feature-table.ts`.
+⛔ **Corrected V16.53:** branded QR is on **Pro and Unlimited only** (and the trial, Demo, Tester) once migration `20261160` runs — a
+`payg` row switches it off; a printed code keeps working (§81.9). ~~⛔ **Corrected V16.2:** branded QR is on **every** plan (`branded_qr_code` has no `plan_features` row).~~ trucks.qr_code_style column ('standard'|'branded' default 'standard') controls whether the public QR composites the truck logo into the centre (error-correction level H). ~~The Pro feature row in lib/plan-features.ts is "Branded QR code".~~ The row is `branded_qr_code` in `lib/feature-table.ts`.
 
 ## No premium badges on customer surfaces
 
@@ -16872,6 +17071,51 @@ told to pay again.
 ⚠️ **NEITHER PAGE POLLS.** A customer holding either open when the operator rejects sees nothing change,
 and the manage page's Cancel button stays live and would then fail against the server's allow-list.
 **Unfixed; recorded.**
+
+## 18b. Every email in the reader's language (V16.53 — emails-i18n-1, -1b, -1c, 15 December 2026)
+
+- **Every email a customer, operator, team member or demo visitor reads is in their language**; Arabic, Hebrew and Urdu read right to
+  left (`lib/email-layout.ts`: `withEmailDirection` in every user email; `emailShell` / `emailLogo` where named). The audit
+  (emails-i18n-1 §2) lists 23 user emails and how each picks its language. Two gaps closed: sign-up verification and the self-serve
+  welcome (were en-GB for every non-demo signup) now use the **sign-up page's language** (checked against `LOCALES`), else the demo's,
+  else the operator's country; the Admin create-operator email (English-only inline HTML) is now Dominic's wording in every language.
+  Admin-only emails stay English (§2b of that report). Six formerly inline route templates live in `lib/account-emails.ts`.
+- **The operator welcome email** (`lib/operator-welcome.ts`, `-server.ts`; `emailOperatorWelcome`, 14 keys; subject "Your HatchGrab
+  account is ready"): Log in → `/login` (`?lang=` when not English); line 3 names the App Store / Google Play from the truck's
+  country flags (dropped with neither); **Reply-To is the country's `{email}` address** (`countryEmail` + `readMailAliases`, else
+  hello@; the sender stays hello@). **create-operator saves `email.trim().toLowerCase()`** and refuses an empty value or one without
+  "@" (OBSERVED route line 34) — closes Open items 84. **Every attempt is logged** in `public.operator_welcome_emails` (migration
+  `20261158`, `1decb509`, run): kind created / resend / resend_new_password, status sent / failed, provider id or error (addresses
+  replaced by [address]), locale, who — no address, password or text stored. Admin shows "✓ Welcome email sent" / "⚠️ Welcome email
+  failed" and, on the truck's Operator account panel (`components/admin/WelcomeEmailStatus.tsx`, `app/api/admin/welcome-email`),
+  **"Resend welcome email"** (no password; "Forgot your temporary password? Use "Forgot your password?" on the login page.") and
+  **"Resend with a new temporary password"** (confirm; `must_change_password`; shown once with Copy).
+- **One email orange (1b; Dominic):** every email button and accent is the logo orange **#F26B1D, `HATCHGRAB_LOGO_ORANGE_HEX`** from
+  lib/brand (no template types a colour; `emailOrangeTint(pct)` for pale panels). `HATCHGRAB_ORANGE_HEX` (#EF8B2C) is no longer used
+  by any email (the plans PDF still uses it). **The amber warning panels stay** (Tailwind amber, for legibility; 1c, Dominic).
+  Customer order emails and the demo follow-up stay **logo-free** (1b Q2). White on #F26B1D is 3.05:1 (recorded; brand decision).
+- **Checks:** `scripts/emails-i18n-1.cjs` (510 / 0 at 1f; includes the hard-coded-English check), `scripts/emails-i18n-1-screens.cjs`.
+
+## 18c. The "No upcoming events" email (V16.53 — emails-i18n-1c, -1d, -1e, -1f, 15 December 2026)
+
+- **Moved into the app and translated:** the scraper (`scripts/run-scraper.js` `checkEmptySchedule`) still decides **when** — a
+  schedule page, automatic scraping (`scraper_preference` auto / both), nothing found, no future events, not in the last 14 days — and
+  POSTs `{ secret, truckId }` (the existing `INBOUND_SCHEDULE_SECRET`) to `app/api/scraper/empty-schedule-email`; the route builds it
+  (`lib/empty-schedule-email.ts`, `emailOperator.emptySchedule`, 9 keys, every language) in the truck's country language
+  (`localeForTruck`) and sends it from hello@. The scraper stamps `scraper_last_empty_notify_at` only when the route answers
+  `sent: true`.
+- **🔴 OFF until `EMPTY_SCHEDULE_EMAIL=on`** on the app: it had **never been sent** (the scrape workflows never passed a Brevo key;
+  no truck has ever been stamped), so moving it must not switch it on silently. Off → `{ sent: false, reason: 'switched off' }`, no
+  stamp. **Dominic switches it on after the deploy, once he approves the English test copy** (sent 15 Dec to dominic@hatchgrab.com for
+  Test Kitchen — slug `test-kitchen`, "Pizza Kitchen"; no stamp; subject "No upcoming events showing for Pizza Kitchen").
+- **Who:** only trucks with an account (the HatchGrab pass reads `trucks`); **never discovery trucks**; the operator's account email;
+  one per truck. **At most once every 14 days per truck**, counted from an actual send; it stops as soon as the truck has a future
+  event.
+- **Active trucks only** (`lib/empty-schedule-eligibility.ts`, asked after the switch and before sending; fails closed if plan or
+  billing can't be read): refused when **inactive** (`active` / `is_active` false) or **paused by billing** ("cancelled" = paused by
+  billing, Dominic 1f), or **not on a plan** (Demo, Tester, an unknown or switched-off plan — **Dominic agreed they stay excluded**).
+  **An ended trial on Pay as you go counts as active** (1f; 1e's "plan ended" refusal removed).
+- **Words (1e):** the manual way reads "**Add event** — add your dates one at a time" (64 files).
 
 ## 18a. Order numbering — the two-id architecture (V6.3)
 
@@ -28608,7 +28852,7 @@ both hosts.** §27, §46.
 
 | Token | Value | Where |
 |---|---|---|
-| Logo orange | **`#EF8B2C`** | `landing.css --orange`. The Gemini render measures `#ED8B28` — the same colour within photographic noise |
+| Logo orange | **`#EF8B2C`** ⛔ *V16.53: the logo is now **`#F26B1D`** (`HATCHGRAB_LOGO_ORANGE_HEX`, below); #EF8B2C stays a UI accent* | `landing.css --orange`. The Gemini render measures `#ED8B28` — the same colour within photographic noise |
 | Logo navy | **`#16314F`** | `landing.css --head`, the light-background HATCH |
 | Dark background | **`#0F172A`** | slate-900, `HEADER_BG` in `lib/brand.ts` |
 | App action orange | **`#EA580C`** | Tailwind `orange-600`, 228 uses |
@@ -28620,6 +28864,22 @@ both hosts.** §27, §46.
 - recolouring the logo to `#EA580C` was rendered and rejected on taste
 
 A logo colour distinct from a UI action colour is normal. What has no precedent is the same logo in two different oranges by location — **do not do that.**
+
+## The logo in #F26B1D, from one source (V16.53 — brand-logo-2, 15 December 2026)
+
+- **The logo orange is now #F26B1D** (the landing's; was #EF8B2C), navy #16314F and the shape unchanged — on the site, emails, the
+  plans PDF, the share card, the favicon and web icons, and the iOS / Android source images (for the next app build; nothing built
+  or submitted). ⛔ *Supersedes the Colours table's "Logo orange #EF8B2C" for the logo itself.*
+- **One source:** `lib/brand.ts` is the only file allowed to name a logo or icon path (`HATCHGRAB_WORDMARK_SVG` →
+  `/logos/hatchgrab-wordmark-landing.svg`, `HATCHGRAB_WORDMARK_WHITE_SVG`, the PNGs, share card, favicon, icons;
+  `BRAND_ASSET_VERSION = '4'`, `versioned()`, `brandAssetUrl()`, `hatchgrabShareCard()`; `HATCHGRAB_LOGO_ORANGE_HEX = '#F26B1D'`).
+  Every place is in **`docs/brand-register.md`**; **`scripts/brand-register.cjs`** (registered) fails on a new hard-coded path, a stale
+  register line or the old orange. `components/brand/HatchGrabWordmark.tsx` replaced seven hard-coded `<img>` logos (same sizes).
+  Emails use `HATCHGRAB_LOGO_URL = brandAssetUrl(HATCHGRAB_LOGO_PNG)`; `capacitor.config.ts` `iconColor` from lib/brand.
+- **Files:** the old `hatchgrab-wordmark(-white).svg` are deleted; the new `hatchgrab-wordmark-landing(-white).svg` are committed with
+  V16.53 (they must ship with the code). Rasters regenerated at the same sizes (0 % old orange); `?v=4` on emails, og:image and icons.
+- **Still deferred (Open items 75 (i)):** the wider decision — `HATCHGRAB_ORANGE_HEX` #EF8B2C stays a UI accent (landing.css
+  `--orange`, CostComparison, InboxTab, the plans PDF); emails already use #F26B1D only (§18b).
 
 ## The icon
 
@@ -39694,7 +39954,8 @@ switched on; the 29 European rows are switched off (§83.1).
   allowed. `canAccess(feature, overrides, planAllows)` requires the plan switch argument, so tsc finds every call
   site. One function; the old `hasFeature`/`canAccess` split is gone.
 - **Refusals:** a plan-off feature → server `feature_not_on_plan` naming the first public active plan (sort_order)
-  that has it ("… are included on Pro."); the UI shows one `PlanPrompt` (old FeatureGate styling, "Upgrade →" to
+  that has it ("… are included on Pro."; ⛔ *V16.53: the prompt's first line now names every plan offered in the country that has the
+  feature, from the data — §81.9*); the UI shows one `PlanPrompt` (old FeatureGate styling, "Upgrade →" to
   Billing; text only on iOS). An override-off feature → `feature_switched_off` / "switched off for your truck".
 - **Pay at Hatch:** `pay_at_hatch_allowed = false` hides it from customers (`/api/menu` `pay_at_hatch_on`) and
   refuses it at submit (`pay_at_hatch_unavailable`, before any booking or money path). True on every plan today.
@@ -39818,6 +40079,58 @@ switched on; the 29 European rows are switched off (§83.1).
 - **Harness:** `features-list-1.cjs` (16). Its `capture` / `compare` modes prove the landing pages and every byte of
   /features outside these rows identical to the commit before.
 - OBSERVED live, 5 Nov: `/uk/features` shows the three rows and no Advanced reporting.
+
+## 81.9 Printing and branded QR on Pro and Unlimited; the feature order (V16.53 — plan-features-1, -1b, 15 December 2026)
+
+- **The decision (Dominic, 15 Dec):** `ticket_printing` and `branded_qr_code` are on **Pro and Unlimited only** — not Pay as you go,
+  not the trial-end fallback. The **free trial keeps every feature**; **Demo and Tester keep both** (Q2); **private events and offline
+  order protection stay on every plan**. Data, not code: migration **`20261160_plan_features_1.sql`** inserts `('payg',
+  'ticket_printing', false)` and `('payg', 'branded_qr_code', false)` (upsert, self-checked: exactly those two rows, no other plan has a
+  row for them) — **written and committed with V16.53, NOT RUN; it runs right after Dominic deploys batch-2** (Q1: running it first
+  would change the live site under the old code).
+- **Resolution (unchanged order):** override → the effective plan's switch → allowed. A trial that ends resolves to the country's
+  trial-end plan: Pay as you go (loses both) everywhere except Mexico (Unlimited, keeps both).
+- **Where they are checked (web code; the iPad and Android apps load it from www.hatchgrab.com/app, so no app release is needed):**
+  the dashboard print watcher (`canPrint: canPrintTickets` = `features.can('ticket_printing')`; `usePrinting` runs only when
+  `isNativeApp() && canPrint && enabled && ready && guardOk`), the Printing settings card (`PlanPrompt` when blocked by plan), the
+  dashboard's fullscreen QR, Manage › QR code (cards, enlarged view, download) and — **new** — the private-event QR's logo. No API
+  route checks either; the KDS uses neither.
+- **When a truck loses them:**
+  - **Printing stops quietly** — the watcher doesn't start, nothing errors during service; the card shows "Kitchen ticket printing is
+    included on Pro and Unlimited." with the existing "Upgrade →" (hidden on iOS). Pairing stays on the device; printing resumes on an
+    upgrade.
+  - **A printed branded code never breaks** — branded and standard encode the same ordering-page URL (`generateQRWithLogo`); only the
+    logo overlay goes. `trucks.qr_code_style` is left as stored; Manage shows Standard selected and downloads the plain code; the
+    branded card is locked with `manageSettings.qr.planLockedNote` ("Codes you've already printed keep working — they open the same
+    ordering page.", 61 files) and the plan prompt. Blocked by an override → the old "switched off for your truck" words.
+- **The upgrade line names the plans that have each feature, from the data** (`lib/plans.ts` `plansWithFeature` → `promptPlan(…, f)`
+  → `PlanPromptPlan.plansWith`, on both the server `plan_blocks` and the catalogue path): "… is included on Pro and Unlimited." in
+  the page's language (`Intl.ListFormat`); one plan → that plan; no list (an older payload) → the upgrade plan. Every feature Pay as
+  you go lacks today (event types, Instagram/Messenger replies, schedule graphics, WhatsApp replies, printing, branded QR) is on
+  exactly Pro and Unlimited, so today every prompt reads the same — from the data. ⛔ *Supersedes §81.3's "naming the first public
+  active plan" for the prompt's first line; the second line and the link still name the upgrade plan.*
+- **The order (the standing rule at the top of this manual):** `availabilityTier(item, catalog, plans)` = how many of the shown plans
+  lack the item's feature(s) (a comparison "No" = all of them; Coming soon = all + 1); `byAvailability` is a stable sort by tier.
+  `tableGroups({ cards, catalog, plans })` drives `PlanTable` (/features, Manage › Billing; desktop and phone rows),
+  `FeaturesPlanTable` (the new look) and `lib/plans-pdf.ts`; `addedFeatureBullets`, `singlePlanExtras` (which also no longer repeats a
+  base bullet — Mexico listed printing twice) and `upgradeSummary` order the cards and the /features lede;
+  `lib/enquiries/answer-pack-server.ts` per group; comparison pages per group (§86.18). **GB today:** Run your service → Kitchen ticket
+  printing moves to the bottom, before Tap to Pay / Customer display (Coming soon); Online orders → … Schedule import, **Branded QR
+  code, Custom event types & pricing** (hand order inside the tier — Dominic: fine); Marketing unchanged. Without `20261160`'s rows the
+  rendered order is exactly the hand order.
+- **Website:** pricing cards (Pay as you go loses the "printing" base bullet; Pro adds "Branded QR codes" and "Kitchen ticket
+  printing"), the plan tables, the /features lede, the FAQ's `{plansWith.F}` and the comparison pages follow the data; `/llms.txt`
+  and no message names either feature's plan.
+- **Real trucks (read 15 Dec):** Real Thai Food (Pay as you go, branded with a logo) loses both when `20261160` runs; Pizzeria Gusto
+  and Tikka Tonic from 1 Jan 2027, Mike from 3 Feb, LE ROI DU CHURRASCO from 10 Feb, Pizza Pasta Mondo On Tour from 15 Mar 2027
+  (their trial ends → Pay as you go); Village Spice (trial, no end) unchanged. No truck has an override for either; printer pairing is
+  device-local, so who prints can't be read from the database.
+- **Tests (after the deploy):** `20261161` / `20261162` (test trucks, approved Q3), Open items 98.
+- **Checks:** `scripts/plan-features-1.cjs` 85 / 0 (data, access incl. a one-plan country, the order on every list for GB / US / MX
+  incl. comparison, a synthetic Unlimited-only move, every surface through the helper, `PlanPrompt` rendered in production mode,
+  the screens, the new keys; mutations caught); re-pinned with named differences: plan-feature-order (41), printing-gating,
+  pricing-check-1 (84), pricing-pages, plans-data-model, plan-features-config, marketing-country-parity, compare-de-1.
+  `scripts/_plans-catalog-fixture.cjs` applies `20261160`'s rows (`PLANS_FIXTURE_SKIP_PF1=1` = the state before).
 
 # 82. Countries beyond GB and US, currencies and AI search (V16.3 — 20–21 October 2026)
 
@@ -41789,6 +42102,23 @@ Harrow; terms dated 7 Oct 2026; built by former food-truck operators (UK only; n
 
 **Harness:** `import-and-cs-fix.cjs` (33). It also covers the FAQ check's ordinary words (§82.12).
 
+## 86.18 HatchGrab's own answer keeps a note beside a plan; the rows by availability (V16.53 — plan-features-1, -1b)
+
+- **The `note` part** (`lib/comparison-features.ts`; Dominic: keep "printer not supplied"): with a plan switch, `plan:<f>;note`
+  keeps the row's own note (`comparison.features.<key>.ours`) beside the plan answer — "Yes, from Pro; in the iPad and Android app;
+  printer not supplied" where some offered plans lack it, the note alone ("Yes, in the iPad and Android app; printer not supplied")
+  where every plan has it. `OurAnswer.note` `{ kind: 'plans', plans, message: true }`; rendered through the new
+  `comparison.cell.fromPlanNote` ("from {plan}; {note}" — each of the 60 files builds it from its own "from {plan}" words and the
+  separator its tickets note uses; back-translations in docs/i18n/back); Admin › Pricing check shows the same in English.
+  `sourceProblem` accepts it.
+- **"Printed kitchen tickets" (`tickets`):** `fixed:yes:note` → **`plan:ticket_printing;note`** (data/comparison-features/features.json
+  and migration `20261160`, guarded on the live value). The only typed (`fixed:`) row about printing is gone; `qr` is "Table / QR
+  ordering at seats" (table numbers), not branded codes.
+- **Order:** each group's rows go by availability from their source (`comparisonAvailability`): builtin / fixed yes or partly /
+  prices / country values / app flags = every plan; `plan:` by the plans that have it; `fixed:no` = a "No" tier; `soon` last. Visible
+  change (GB): Kitchen — tickets moves to the bottom; Marketing — Discovery listing (every plan) above WhatsApp and social posts.
+- ⚠️ **Older, not fixed:** "from <plan>" names the first of `publicPlans`, not of the country's offered plans (Open items 99).
+
 # 87. Speed, Admin › Partners, comparison pages that publish themselves in every language, and store badges (V16.14 — 5–8 November 2026)
 
 Sources: `docs/cwv-1-report.md`, `docs/partners-1-report.md`, `docs/compare-suits-1-report.md`, `docs/compare-recheck-1-report.md`,
@@ -42696,3 +43026,26 @@ Reports: `docs/enquiries-backend-1-report.md`, `docs/inbox-1-report.md`, `docs/i
 - **Recording (live):** `forecast_change_log` (16 triggers) and `event_weather` (MET Norway via pg_cron / pg_net). Weekly checks: the
   read-only queries in forecast-1 §6 and forecast-2's report.
 - **Credit:** any screen showing weather says "Weather data from MET Norway (CC BY 4.0)".
+
+# 93. Menu import: up to three pages, duplicates left out (V16.53 — menu-import-pages-1, 15 December 2026)
+
+- **Up to 3 pages** (`MAX_MENU_PAGES = 3`; a PDF counts its pages, an unreadable one counts as 1) in both landing upload pop-ups,
+  Manage › Import menu (and so /setup and the signup wizard, which hand off to it) and Admin's demo build: page cards with ×, a dashed
+  "+ Add page" card, the line "1 page" / "{n} pages" (Dominic Q1). All pages go to the AI in **one** extraction (gemini-2.5-flash,
+  inline parts); categories matched to the truck's; a dish on two pages added once (`lib/menu-match.ts`).
+- **The second-import bug:** a 4.8 MB photo was over Vercel's 4.5 MB request limit → a plain-text 413 → Manage dropped back to the
+  upload step silently. Fixed: photos over 1.5 MB are shrunk in the browser (`shrinkMenuImage`: ≤ 2400 px JPEG q0.85, then 2000 / 0.8,
+  1600 / 0.75, EXIF kept); the whole upload is capped at **4.2 MB** (`MENU_UPLOAD_TOTAL_BYTES`, client and server,
+  `lib/menu-pages-server.ts`); every failure is shown (too big / no connection / "Up to 3 pages" / the route's message).
+  *Not confirmed against production logs* (Vercel › Logs, `/api/manage/process-menu`, 413).
+- **Duplicates:** dishes already on the menu are unticked, greyed, "Already on your menu" (count line with Show / Hide); a changed
+  price shows "· new price …" with an unticked "Update price" (`commit-menu` `priceUpdates`, guarded); never a second copy, never a
+  silent price change. **A close name is only labelled** — "Similar to {name} on your menu" (`dishCloseness` / `findSimilarDish`),
+  ticked, never merged (Dominic Q2).
+- **Demos:** each page stored as `<stamp>-page-<n>-<name>`; Admin › Trucks › a demo row › "Menu files"; deleting a demo removes every
+  page; the signup carry-over takes the merged menu. The test demo was deleted (Q3; migration `20261157`, `f2e5878d`, run — its two
+  `demo_events` rows).
+- **Limits left as they are:** a new option of an existing dish can't be added by an import; a doubled variant name ("Chips Chips &
+  Cheese") is older (Open items 100).
+- **Checks:** `scripts/menu-import-pages-1.cjs`, `scripts/menu-import-pages-1-live.cjs`; hand tests after the deploy:
+  menu-import-pages-1 §10.
