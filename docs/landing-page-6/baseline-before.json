@@ -1,0 +1,119 @@
+{
+ "note": "landing-page-6: the chalkboard section measured on /dev/landing-preview before the 85% change (9 Dec 2026), reduced motion, final state",
+ "sizes": {
+  "chromium 1440": {
+   "section": 768,
+   "visual": {
+    "w": 600,
+    "h": 560
+   },
+   "text": {
+    "w": 520,
+    "left": 805
+   },
+   "board": {
+    "w": 351,
+    "h": 465.95
+   },
+   "phone": {
+    "w": 290.17,
+    "h": 548.5
+   }
+  },
+  "chromium 768": {
+   "section": 810.81,
+   "visual": {
+    "w": 440,
+    "h": 458.84
+   },
+   "text": {
+    "w": 600,
+    "left": 84
+   },
+   "board": {
+    "w": 248.91,
+    "h": 330.39
+   },
+   "phone": {
+    "w": 243.19,
+    "h": 459.7
+   }
+  },
+  "chromium 390": {
+   "section": 776.16,
+   "visual": {
+    "w": 350,
+    "h": 365
+   },
+   "text": {
+    "w": 350,
+    "left": 20
+   },
+   "board": {
+    "w": 198,
+    "h": 262.75
+   },
+   "phone": {
+    "w": 193.44,
+    "h": 365.67
+   }
+  },
+  "webkit 1440": {
+   "section": 768,
+   "visual": {
+    "w": 600,
+    "h": 560
+   },
+   "text": {
+    "w": 520,
+    "left": 805
+   },
+   "board": {
+    "w": 351,
+    "h": 465.83
+   },
+   "phone": {
+    "w": 290.17,
+    "h": 548.5
+   }
+  },
+  "webkit 768": {
+   "section": 810.81,
+   "visual": {
+    "w": 440,
+    "h": 458.84
+   },
+   "text": {
+    "w": 600,
+    "left": 84
+   },
+   "board": {
+    "w": 248.91,
+    "h": 330.38
+   },
+   "phone": {
+    "w": 243.19,
+    "h": 459.7
+   }
+  },
+  "webkit 390": {
+   "section": 776.16,
+   "visual": {
+    "w": 350,
+    "h": 365
+   },
+   "text": {
+    "w": 350,
+    "left": 20
+   },
+   "board": {
+    "w": 198,
+    "h": 262.75
+   },
+   "phone": {
+    "w": 193.44,
+    "h": 365.67
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+npm notice run village-foodie@0.1.0 npx
+npm notice run 'node' scripts/forecast-2-proofs.cjs --real-fetch 76f9f1e6-9105-4352-9d72-6cb87c04d2d9
+SQL [real-fetch]>
+set statement_timeout = '10s'
+SQL [real-fetch]>
+set lock_timeout = '2s'
+SQL [real-fetch]>
+select e.id, e.truck_id, e.status, to_char(e.event_date, 'YYYY-MM-DD') as event_date, (e.event_date >= (now() at time zone 'UTC')::date) as upcoming,
+  exists (select 1 from public.event_weather w where w.event_id = e.id and w.kind = 'day_before' and w.run_slot = 'manual') as already
+from public.truck_events e where e.id = $1
+-- params ["76f9f1e6-9105-4352-9d72-6cb87c04d2d9"]
+  the market: truck pizzeria-gusto, 2026-12-02, confirmed
+SQL [real-fetch]>
+select public.forecast_weather_request('day_before', 'manual', p_event_id := $1) as r
+-- params ["76f9f1e6-9105-4352-9d72-6cb87c04d2d9"]
+  → {"kind":"day_before","slot":"manual","capped":0,"copied":0,"markets":1,"requests":1,"no_location":0,"already_read":0}
+  ✓ one request sent for that market
+SQL [real-fetch]>
+select public.forecast_weather_collect() as r
+  collect → {"settled":1,"waiting":0,"no_response":0}
+SQL [real-fetch]>
+select kind, run_slot, status, http_status, round(lat, 2) as lat_2dp, round(lng, 2) as lng_2dp, window_start, window_end,
+  temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max, wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution,
+  jsonb_array_length(hours) as hours_n, hours -> 0 -> 'time' as first_hour, hours -> 0 -> 'data' -> 'instant' -> 'details' as first_hour_instant,
+  request_id, requested_at, fetched_at, expires_at, last_modified, error
+from public.event_weather where event_id = $1 and kind = 'day_before' and run_slot = 'manual'
+-- params ["76f9f1e6-9105-4352-9d72-6cb87c04d2d9"]
+  the stored row (coordinates to 2 decimals):
+    {
+      "kind": "day_before",
+      "run_slot": "manual",
+      "status": "ok",
+      "http_status": 200,
+      "lat_2dp": "52.09",
+      "lng_2dp": "0.49",
+      "window_start": "2026-12-02T17:00:00.000Z",
+      "window_end": "2026-12-02T20:00:00.000Z",
+      "temp_min_c": "8.2",
+      "temp_max_c": "8.8",
+      "temp_mean_c": "8.5",
+      "precip_mm": "0.5",
+      "precip_chance_max": null,
+      "wind_ms_max": "5.4",
+      "wind_kph_max": "19.4",
+      "cloud_pct_mean": "88.3",
+      "symbol_code": "cloudy",
+      "resolution": "hour",
+      "hours_n": 3,
+      "first_hour": "2026-12-02T17:00:00Z",
+      "first_hour_instant": {
+        "wind_speed": 5,
+        "air_temperature": 8.8,
+        "relative_humidity": 96.4,
+        "cloud_area_fraction": 100,
+        "wind_from_direction": 21,
+        "air_pressure_at_sea_level": 1024.4
+      },
+      "request_id": "387584",
+      "requested_at": "2026-11-30T09:51:17.067Z",
+      "fetched_at": "2026-11-30T09:51:17.078Z",
+      "expires_at": "2026-11-30T10:22:43.000Z",
+      "last_modified": "Mon, 30 Nov 2026 09:51:17 GMT",
+      "error": null
+    }
+SQL [real-fetch]>
+select status_code, content_type, timed_out, error_msg, length(content) as body_chars,
+  (select jsonb_object_agg(key, value) from jsonb_each(headers) where lower(key) in ('expires', 'last-modified', 'content-type', 'server', 'age')) as some_headers
+from net._http_response where created >= $2::timestamptz - interval '1 minute' and id = $1
+-- params ["387584","2026-11-30T09:51:17.067Z"]
+  MET's answer (pg_net): {"status_code":200,"content_type":"application/json","timed_out":false,"error_msg":null,"body_chars":39072,"some_headers":{"Age":"0","Server":"nginx/1.28.3","Expires":"Mon, 30 Nov 2026 10:22:43 GMT","Content-Type":"application/json","Last-Modified":"Mon, 30 Nov 2026 09:51:17 GMT"}}
+  ✓ MET answered 200 and the reading is stored
+
+✓ forecast-2-proofs --real-fetch: all passed

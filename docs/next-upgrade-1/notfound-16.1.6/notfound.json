@@ -1,0 +1,67 @@
+{
+ "/de/does-not-exist": {
+  "status": 404,
+  "lang": "en",
+  "dir": null,
+  "title": "HatchGrab",
+  "text": "🔍 Page not found We couldn’t find that page. It may have moved, or the address may be mistyped. Go to the home page"
+ },
+ "/ae/does-not-exist": {
+  "status": 404,
+  "lang": "en",
+  "dir": null,
+  "title": "HatchGrab",
+  "text": "🔍 Page not found We couldn’t find that page. It may have moved, or the address may be mistyped. Go to the home page"
+ },
+ "/uk/does-not-exist": {
+  "status": 404,
+  "lang": "en",
+  "dir": null,
+  "title": "HatchGrab",
+  "text": "🔍 Page not found We couldn’t find that page. It may have moved, or the address may be mistyped. Go to the home page"
+ },
+ "/de/features/nothing": {
+  "status": 404,
+  "dir": null,
+  "title": "HatchGrab",
+  "text": "🔍 Seite nicht gefunden Wir konnten diese Seite nicht finden. Vielleicht wurde sie verschoben, oder die Adresse ist falsch geschrieben. Zur Startseite"
+ },
+ "/ae/features/nothing": {
+  "status": 404,
+  "dir": null,
+  "title": "HatchGrab",
+  "text": "🔍 الصفحة غير موجودة لم نتمكن من العثور على هذه الصفحة. ربما نُقلت، أو ربما كُتب العنوان بشكل خاطئ. الانتقال إلى الصفحة الرئيسية"
+ },
+ "/fr/features/nothing": {
+  "status": 404,
+  "dir": null,
+  "title": "HatchGrab",
+  "text": "🔍 Page introuvable Nous n’avons pas trouvé cette page. Elle a peut-être été déplacée, ou l’adresse est mal saisie. Aller à la page d’accueil"
+ },
+ "/uk/features/nothing": {
+  "status": 404,
+  "dir": null,
+  "title": "HatchGrab",
+  "text": "🔍 Page not found We couldn’t find that page. It may have moved, or the address may be mistyped. Go to the home page"
+ },
+ "/de/vergleich/nothing": {
+  "status": 404,
+  "dir": null,
+  "title": "HatchGrab",
+  "text": "🔍 Seite nicht gefunden Wir konnten diese Seite nicht finden. Vielleicht wurde sie verschoben, oder die Adresse ist falsch geschrieben. Zur Startseite"
+ },
+ "/zz/does-not-exist": {
+  "status": 404,
+  "lang": "en",
+  "dir": null,
+  "title": "HatchGrab",
+  "text": "🔍 Page not found We couldn’t find that page. It may have moved, or the address may be mistyped. Go to the home page"
+ },
+ "/no-such-page": {
+  "status": 404,
+  "lang": "en",
+  "dir": null,
+  "title": "HatchGrab",
+  "text": "🔍 Page not found We couldn’t find that page. It may have moved, or the address may be mistyped. Go to the home page"
+ }
+}

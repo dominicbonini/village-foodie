@@ -1,0 +1,1611 @@
+{
+ "base": "http://localhost:3000",
+ "live": "http://hatchgrab.localhost:3000/uk",
+ "results": {
+  "server": [
+   {
+    "name": "/dev/chalkboard-section → 200",
+    "ok": true
+   },
+   {
+    "name": "the server HTML is the END state with the new parts (eight dishes £12 … on the board, £12.00 … on the phone, Add, Place order, PHOTO, Reading your menu…, the drop line, Choose Photo); none of the old ones",
+    "ok": true,
+    "detail": {
+     "missing": [],
+     "stale": []
+    }
+   },
+   {
+    "name": "/dev/chalkboard-section?dir=rtl → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/chalkboard-section?pseudo=1 → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/chalkboard-section?below=1 → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/hero-section → 200",
+    "ok": true
+   },
+   {
+    "name": "the stylesheet has no 3D transform (none)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "desktop: the visual at the start (left), the text at the end (Dominic, 9 Dec); the drop bar one line, 76px, 1.5px solid #F2C4A5, a 38px pill (landing-page-8), white (landing-page-5); the visual 510 × 476 (ratio 1.071); 8 dishes, every price clear of the phone (true); the phone tilted -3°; no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "visualLeftOfText": true,
+     "stacked": false,
+     "visual": [
+      510,
+      476
+     ],
+     "ratio": 1.071,
+     "dishes": 8,
+     "pricesClear": true,
+     "tilt": -3,
+     "drop": {
+      "h": 76,
+      "border": "1px solid rgb(242, 196, 165)",
+      "radius": "38px",
+      "bg": "rgb(255, 255, 255)",
+      "lines": 1
+     },
+     "phoneBtn": null
+    }
+   },
+   {
+    "name": "the section plays once the visual is fully in view (data-phase \"go\")",
+    "ok": true
+   },
+   {
+    "name": "frames: 0.5s the phone rising (opacity 0.95, 3.4px low); 2.35s the flash on the phone (0.59) and the board (0.59), focus locked; 3.2s \"Reading your menu…\", the scan line (101.7px down), the viewfinder dimmed (brightness(0.6)), the photo in the gallery; 6s the menu page up, 8 rows and Place order shown",
+    "ok": true,
+    "detail": {
+     "6": {
+      "phase": "go",
+      "phone": 1,
+      "phoneY": 0,
+      "screenFlash": 0,
+      "boardFlash": 0,
+      "focus": 1,
+      "thumb": 1,
+      "reading": 1,
+      "scan": 0,
+      "scanY": 241,
+      "dim": "brightness(0.6)",
+      "menuY": 0,
+      "menuH": 434,
+      "rows": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "order": 1
+     },
+     "0.5": {
+      "phase": "go",
+      "phone": 0.95,
+      "phoneY": 3.4,
+      "screenFlash": 0,
+      "boardFlash": 0,
+      "focus": 0,
+      "thumb": 0,
+      "reading": 0,
+      "scan": 0,
+      "scanY": 0,
+      "dim": "brightness(1)",
+      "menuY": 433.8,
+      "menuH": 434,
+      "rows": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "order": 0
+     },
+     "2.35": {
+      "phase": "go",
+      "phone": 1,
+      "phoneY": 0,
+      "screenFlash": 0.59,
+      "boardFlash": 0.59,
+      "focus": 1,
+      "thumb": 0,
+      "reading": 0,
+      "scan": 0,
+      "scanY": 0,
+      "dim": "brightness(1)",
+      "menuY": 433.8,
+      "menuH": 434,
+      "rows": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "order": 0
+     },
+     "3.2": {
+      "phase": "go",
+      "phone": 1,
+      "phoneY": 0,
+      "screenFlash": 0,
+      "boardFlash": 0,
+      "focus": 1,
+      "thumb": 1,
+      "reading": 1,
+      "scan": 1,
+      "scanY": 101.7,
+      "dim": "brightness(0.6)",
+      "menuY": 433.8,
+      "menuH": 434,
+      "rows": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "order": 0
+     }
+    }
+   },
+   {
+    "name": "reduced motion: the END state (phase \"final\", the menu page up, every row and Place order shown, the phone at rest) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "final",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 0,
+     "thumb": 1,
+     "reading": 0,
+     "scan": 0,
+     "scanY": 0,
+     "dim": "none",
+     "menuY": 0,
+     "menuH": 434,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling to the section and playing it (phase \"go\", Caveat on: 1)",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": [],
+     "phase": "go",
+     "chalk": "1"
+    }
+   },
+   {
+    "name": "hero: the 17:45 slot is full (17:45: background rgb(249, 250, 251), text rgb(156, 163, 175), border rgb(243, 244, 246), line-through)",
+    "ok": true,
+    "detail": {
+     "text": "17:4517:45",
+     "bg": "rgb(249, 250, 251)",
+     "color": "rgb(156, 163, 175)",
+     "border": "rgb(243, 244, 246)",
+     "strike": "line-through"
+    }
+   }
+  ],
+  "chromium 768": [
+   {
+    "name": "phones: stacked, Choose Photo, no drop zone; the visual 374 × 390 (ratio 0.959); 8 dishes, every price clear of the phone (true); the phone tilted -3°; no sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "sw": 768,
+     "visualLeftOfText": false,
+     "stacked": true,
+     "visual": [
+      374,
+      390
+     ],
+     "ratio": 0.959,
+     "dishes": 8,
+     "pricesClear": true,
+     "tilt": -3,
+     "drop": null,
+     "phoneBtn": "Choose Photo"
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "phones: stacked, Choose Photo, no drop zone; the visual 298 × 310 (ratio 0.959); 8 dishes, every price clear of the phone (true); the phone tilted -3°; no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "visualLeftOfText": false,
+     "stacked": true,
+     "visual": [
+      298,
+      310
+     ],
+     "ratio": 0.959,
+     "dishes": 8,
+     "pricesClear": true,
+     "tilt": -3,
+     "drop": null,
+     "phoneBtn": "Choose Photo"
+    }
+   },
+   {
+    "name": "the section plays once the visual is fully in view (data-phase \"go\")",
+    "ok": true
+   },
+   {
+    "name": "frames: 0.5s the phone rising (opacity 0.95, 2.2px low); 2.35s the flash on the phone (0.59) and the board (0.59), focus locked; 3.2s \"Reading your menu…\", the scan line (67.8px down), the viewfinder dimmed (brightness(0.6)), the photo in the gallery; 6s the menu page up, 8 rows and Place order shown",
+    "ok": true,
+    "detail": {
+     "6": {
+      "phase": "go",
+      "phone": 1,
+      "phoneY": 0,
+      "screenFlash": 0,
+      "boardFlash": 0,
+      "focus": 1,
+      "thumb": 1,
+      "reading": 1,
+      "scan": 0,
+      "scanY": 160.7,
+      "dim": "brightness(0.6)",
+      "menuY": 0,
+      "menuH": 289,
+      "rows": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "order": 1
+     },
+     "0.5": {
+      "phase": "go",
+      "phone": 0.95,
+      "phoneY": 2.2,
+      "screenFlash": 0,
+      "boardFlash": 0,
+      "focus": 0,
+      "thumb": 0,
+      "reading": 0,
+      "scan": 0,
+      "scanY": 0,
+      "dim": "brightness(1)",
+      "menuY": 289.2,
+      "menuH": 289,
+      "rows": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "order": 0
+     },
+     "2.35": {
+      "phase": "go",
+      "phone": 1,
+      "phoneY": 0,
+      "screenFlash": 0.59,
+      "boardFlash": 0.59,
+      "focus": 1,
+      "thumb": 0,
+      "reading": 0,
+      "scan": 0,
+      "scanY": 0,
+      "dim": "brightness(1)",
+      "menuY": 289.2,
+      "menuH": 289,
+      "rows": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "order": 0
+     },
+     "3.2": {
+      "phase": "go",
+      "phone": 1,
+      "phoneY": 0,
+      "screenFlash": 0,
+      "boardFlash": 0,
+      "focus": 1,
+      "thumb": 1,
+      "reading": 1,
+      "scan": 1,
+      "scanY": 67.8,
+      "dim": "brightness(0.6)",
+      "menuY": 289.2,
+      "menuH": 289,
+      "rows": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "order": 0
+     }
+    }
+   },
+   {
+    "name": "reduced motion: the END state (phase \"final\", the menu page up, every row and Place order shown, the phone at rest) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "final",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 0,
+     "thumb": 1,
+     "reading": 0,
+     "scan": 0,
+     "scanY": 0,
+     "dim": "none",
+     "menuY": 0,
+     "menuH": 289,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling to the section and playing it (phase \"go\", Caveat on: 1)",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": [],
+     "phase": "go",
+     "chalk": "1"
+    }
+   },
+   {
+    "name": "hero: the 17:45 slot is full (17:45: background rgb(249, 250, 251), text rgb(156, 163, 175), border rgb(243, 244, 246), line-through)",
+    "ok": true,
+    "detail": {
+     "text": "17:4517:45",
+     "bg": "rgb(249, 250, 251)",
+     "color": "rgb(156, 163, 175)",
+     "border": "rgb(243, 244, 246)",
+     "strike": "line-through"
+    }
+   }
+  ],
+  "chromium 1440×700": [
+   {
+    "name": "50% of the visual in view for 1.5s: \"armed\"; a 150ms pass through full view: \"armed\"; fully in view: plays 407ms later (the 400ms hold)",
+    "ok": true,
+    "detail": {
+     "part": {
+      "phase": "armed",
+      "shown": 0.5
+     },
+     "quick": "armed",
+     "lag": 407
+    }
+   }
+  ],
+  "chromium network": [
+   {
+    "name": "?below=1: at load no Caveat file (0) and no animator (0); within 800px both arrive (Caveat 1, animator 1)",
+    "ok": true,
+    "detail": {
+     "atLoad": {
+      "caveat": 0,
+      "animator": 0
+     },
+     "near800": {
+      "caveat": 1,
+      "animator": 1
+     },
+     "faces": 8
+    }
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "RTL: the phone on the board's left (true), the visual at the start (right) and the text on its left (true); no sideways scroll (1440); nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneLeftOfBoard": true,
+     "textLeftOfVisual": true,
+     "sw": 1440,
+     "outside": []
+    }
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "RTL: the phone on the board's left (true); no sideways scroll (390); nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneLeftOfBoard": true,
+     "textLeftOfVisual": false,
+     "sw": 390,
+     "outside": []
+    }
+   }
+  ],
+  "chromium pseudo 1440": [
+   {
+    "name": "pseudo-localised: no sideways scroll (1440), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneLeftOfBoard": false,
+     "textLeftOfVisual": false,
+     "sw": 1440,
+     "outside": []
+    }
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "pseudo-localised: no sideways scroll (390), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneLeftOfBoard": false,
+     "textLeftOfVisual": false,
+     "sw": 390,
+     "outside": []
+    }
+   }
+  ],
+  "chromium preview 1440": [
+   {
+    "name": "/dev/landing-preview: the phone-camera section is there (8 dishes, the phone) and plays when fully in view (true); no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "has": true,
+     "went": true,
+     "sw": 1440
+    }
+   }
+  ],
+  "chromium preview 768": [
+   {
+    "name": "/dev/landing-preview: the phone-camera section is there (8 dishes, the phone) and plays when fully in view (true); no sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "has": true,
+     "went": true,
+     "sw": 768
+    }
+   }
+  ],
+  "chromium preview 390": [
+   {
+    "name": "/dev/landing-preview: the phone-camera section is there (8 dishes, the phone) and plays when fully in view (true); no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "has": true,
+     "went": true,
+     "sw": 390
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "desktop: the visual at the start (left), the text at the end (Dominic, 9 Dec); the drop bar one line, 76px, 1.5px solid #F2C4A5, a 38px pill (landing-page-8), white (landing-page-5); the visual 510 × 476 (ratio 1.071); 8 dishes, every price clear of the phone (true); the phone tilted -3°; no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "visualLeftOfText": true,
+     "stacked": false,
+     "visual": [
+      510,
+      476
+     ],
+     "ratio": 1.071,
+     "dishes": 8,
+     "pricesClear": true,
+     "tilt": -3,
+     "drop": {
+      "h": 76,
+      "border": "1px solid rgb(242, 196, 165)",
+      "radius": "38px",
+      "bg": "rgb(255, 255, 255)",
+      "lines": 1
+     },
+     "phoneBtn": null
+    }
+   },
+   {
+    "name": "the section plays once the visual is fully in view (data-phase \"go\")",
+    "ok": true
+   },
+   {
+    "name": "frames: 0.5s the phone rising (opacity 0.95, 3.4px low); 2.35s the flash on the phone (0.59) and the board (0.59), focus locked; 3.2s \"Reading your menu…\", the scan line (101.7px down), the viewfinder dimmed (brightness(0.6)), the photo in the gallery; 6s the menu page up, 8 rows and Place order shown",
+    "ok": true,
+    "detail": {
+     "6": {
+      "phase": "go",
+      "phone": 1,
+      "phoneY": 0,
+      "screenFlash": 0,
+      "boardFlash": 0,
+      "focus": 1,
+      "thumb": 1,
+      "reading": 1,
+      "scan": 0,
+      "scanY": 241,
+      "dim": "brightness(0.6)",
+      "menuY": 0,
+      "menuH": 434,
+      "rows": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "order": 1
+     },
+     "0.5": {
+      "phase": "go",
+      "phone": 0.95,
+      "phoneY": 3.4,
+      "screenFlash": 0,
+      "boardFlash": 0,
+      "focus": 0,
+      "thumb": 0,
+      "reading": 0,
+      "scan": 0,
+      "scanY": 0,
+      "dim": "brightness(1)",
+      "menuY": 433.8,
+      "menuH": 434,
+      "rows": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "order": 0
+     },
+     "2.35": {
+      "phase": "go",
+      "phone": 1,
+      "phoneY": 0,
+      "screenFlash": 0.59,
+      "boardFlash": 0.59,
+      "focus": 1,
+      "thumb": 0,
+      "reading": 0,
+      "scan": 0,
+      "scanY": 0,
+      "dim": "brightness(1)",
+      "menuY": 433.8,
+      "menuH": 434,
+      "rows": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "order": 0
+     },
+     "3.2": {
+      "phase": "go",
+      "phone": 1,
+      "phoneY": 0,
+      "screenFlash": 0,
+      "boardFlash": 0,
+      "focus": 1,
+      "thumb": 1,
+      "reading": 1,
+      "scan": 1,
+      "scanY": 101.7,
+      "dim": "brightness(0.6)",
+      "menuY": 433.8,
+      "menuH": 434,
+      "rows": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "order": 0
+     }
+    }
+   },
+   {
+    "name": "reduced motion: the END state (phase \"final\", the menu page up, every row and Place order shown, the phone at rest) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "final",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 0,
+     "thumb": 1,
+     "reading": 0,
+     "scan": 0,
+     "scanY": 0,
+     "dim": "none",
+     "menuY": 0,
+     "menuH": 434,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1
+    }
+   },
+   {
+    "name": "hero: the 17:45 slot is full (17:45: background rgb(249, 250, 251), text rgb(156, 163, 175), border rgb(243, 244, 246), line-through)",
+    "ok": true,
+    "detail": {
+     "text": "17:4517:45",
+     "bg": "rgb(249, 250, 251)",
+     "color": "rgb(156, 163, 175)",
+     "border": "rgb(243, 244, 246)",
+     "strike": "line-through"
+    }
+   }
+  ],
+  "webkit 768": [
+   {
+    "name": "phones: stacked, Choose Photo, no drop zone; the visual 374 × 390 (ratio 0.959); 8 dishes, every price clear of the phone (true); the phone tilted -3°; no sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "sw": 768,
+     "visualLeftOfText": false,
+     "stacked": true,
+     "visual": [
+      374,
+      390
+     ],
+     "ratio": 0.959,
+     "dishes": 8,
+     "pricesClear": true,
+     "tilt": -3,
+     "drop": null,
+     "phoneBtn": "Choose Photo"
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "phones: stacked, Choose Photo, no drop zone; the visual 298 × 310 (ratio 0.959); 8 dishes, every price clear of the phone (true); the phone tilted -3°; no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "visualLeftOfText": false,
+     "stacked": true,
+     "visual": [
+      298,
+      310
+     ],
+     "ratio": 0.959,
+     "dishes": 8,
+     "pricesClear": true,
+     "tilt": -3,
+     "drop": null,
+     "phoneBtn": "Choose Photo"
+    }
+   },
+   {
+    "name": "the section plays once the visual is fully in view (data-phase \"go\")",
+    "ok": true
+   },
+   {
+    "name": "frames: 0.5s the phone rising (opacity 0.95, 2.2px low); 2.35s the flash on the phone (0.59) and the board (0.59), focus locked; 3.2s \"Reading your menu…\", the scan line (67.8px down), the viewfinder dimmed (brightness(0.6)), the photo in the gallery; 6s the menu page up, 8 rows and Place order shown",
+    "ok": true,
+    "detail": {
+     "6": {
+      "phase": "go",
+      "phone": 1,
+      "phoneY": 0,
+      "screenFlash": 0,
+      "boardFlash": 0,
+      "focus": 1,
+      "thumb": 1,
+      "reading": 1,
+      "scan": 0,
+      "scanY": 160.6,
+      "dim": "brightness(0.6)",
+      "menuY": 0,
+      "menuH": 289,
+      "rows": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "order": 1
+     },
+     "0.5": {
+      "phase": "go",
+      "phone": 0.95,
+      "phoneY": 2.2,
+      "screenFlash": 0,
+      "boardFlash": 0,
+      "focus": 0,
+      "thumb": 0,
+      "reading": 0,
+      "scan": 0,
+      "scanY": 0,
+      "dim": "brightness(1)",
+      "menuY": 289.2,
+      "menuH": 289,
+      "rows": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "order": 0
+     },
+     "2.35": {
+      "phase": "go",
+      "phone": 1,
+      "phoneY": 0,
+      "screenFlash": 0.59,
+      "boardFlash": 0.59,
+      "focus": 1,
+      "thumb": 0,
+      "reading": 0,
+      "scan": 0,
+      "scanY": 0,
+      "dim": "brightness(1)",
+      "menuY": 289.2,
+      "menuH": 289,
+      "rows": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "order": 0
+     },
+     "3.2": {
+      "phase": "go",
+      "phone": 1,
+      "phoneY": 0,
+      "screenFlash": 0,
+      "boardFlash": 0,
+      "focus": 1,
+      "thumb": 1,
+      "reading": 1,
+      "scan": 1,
+      "scanY": 67.8,
+      "dim": "brightness(0.6)",
+      "menuY": 289.2,
+      "menuH": 289,
+      "rows": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "order": 0
+     }
+    }
+   },
+   {
+    "name": "reduced motion: the END state (phase \"final\", the menu page up, every row and Place order shown, the phone at rest) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "final",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 0,
+     "thumb": 1,
+     "reading": 0,
+     "scan": 0,
+     "scanY": 0,
+     "dim": "none",
+     "menuY": 0,
+     "menuH": 289,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1
+    }
+   },
+   {
+    "name": "hero: the 17:45 slot is full (17:45: background rgb(249, 250, 251), text rgb(156, 163, 175), border rgb(243, 244, 246), line-through)",
+    "ok": true,
+    "detail": {
+     "text": "17:4517:45",
+     "bg": "rgb(249, 250, 251)",
+     "color": "rgb(156, 163, 175)",
+     "border": "rgb(243, 244, 246)",
+     "strike": "line-through"
+    }
+   }
+  ],
+  "webkit 1440×700": [
+   {
+    "name": "50% of the visual in view for 1.5s: \"armed\"; a 150ms pass through full view: \"armed\"; fully in view: plays 408ms later (the 400ms hold)",
+    "ok": true,
+    "detail": {
+     "part": {
+      "phase": "armed",
+      "shown": 0.5
+     },
+     "quick": "armed",
+     "lag": 408
+    }
+   }
+  ],
+  "webkit network": [
+   {
+    "name": "?below=1: at load no Caveat file (0) and no animator (0); within 800px both arrive (Caveat 1, animator 1)",
+    "ok": true,
+    "detail": {
+     "atLoad": {
+      "caveat": 0,
+      "animator": 0
+     },
+     "near800": {
+      "caveat": 1,
+      "animator": 1
+     },
+     "faces": 8
+    }
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "RTL: the phone on the board's left (true), the visual at the start (right) and the text on its left (true); no sideways scroll (1440); nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneLeftOfBoard": true,
+     "textLeftOfVisual": true,
+     "sw": 1440,
+     "outside": []
+    }
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "RTL: the phone on the board's left (true); no sideways scroll (390); nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneLeftOfBoard": true,
+     "textLeftOfVisual": false,
+     "sw": 390,
+     "outside": []
+    }
+   }
+  ],
+  "webkit pseudo 1440": [
+   {
+    "name": "pseudo-localised: no sideways scroll (1440), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneLeftOfBoard": false,
+     "textLeftOfVisual": false,
+     "sw": 1440,
+     "outside": []
+    }
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "pseudo-localised: no sideways scroll (390), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneLeftOfBoard": false,
+     "textLeftOfVisual": false,
+     "sw": 390,
+     "outside": []
+    }
+   }
+  ],
+  "webkit preview 1440": [
+   {
+    "name": "/dev/landing-preview: the phone-camera section is there (8 dishes, the phone) and plays when fully in view (true); no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "has": true,
+     "went": true,
+     "sw": 1440
+    }
+   }
+  ],
+  "webkit preview 768": [
+   {
+    "name": "/dev/landing-preview: the phone-camera section is there (8 dishes, the phone) and plays when fully in view (true); no sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "has": true,
+     "went": true,
+     "sw": 768
+    }
+   }
+  ],
+  "webkit preview 390": [
+   {
+    "name": "/dev/landing-preview: the phone-camera section is there (8 dishes, the phone) and plays when fully in view (true); no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "has": true,
+     "went": true,
+     "sw": 390
+    }
+   }
+  ],
+  "live": [
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 1440: the same size as before (1440 × 4760) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 390: the same size as before (390 × 6886) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium 1440": {
+   "layout": {
+    "sw": 1440,
+    "visualLeftOfText": true,
+    "stacked": false,
+    "visual": [
+     510,
+     476
+    ],
+    "ratio": 1.071,
+    "dishes": 8,
+    "pricesClear": true,
+    "tilt": -3,
+    "drop": {
+     "h": 76,
+     "border": "1px solid rgb(242, 196, 165)",
+     "radius": "38px",
+     "bg": "rgb(255, 255, 255)",
+     "lines": 1
+    },
+    "phoneBtn": null
+   },
+   "frames": {
+    "6": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 1,
+     "thumb": 1,
+     "reading": 1,
+     "scan": 0,
+     "scanY": 241,
+     "dim": "brightness(0.6)",
+     "menuY": 0,
+     "menuH": 434,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1
+    },
+    "0.5": {
+     "phase": "go",
+     "phone": 0.95,
+     "phoneY": 3.4,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 0,
+     "thumb": 0,
+     "reading": 0,
+     "scan": 0,
+     "scanY": 0,
+     "dim": "brightness(1)",
+     "menuY": 433.8,
+     "menuH": 434,
+     "rows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "order": 0
+    },
+    "2.35": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0.59,
+     "boardFlash": 0.59,
+     "focus": 1,
+     "thumb": 0,
+     "reading": 0,
+     "scan": 0,
+     "scanY": 0,
+     "dim": "brightness(1)",
+     "menuY": 433.8,
+     "menuH": 434,
+     "rows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "order": 0
+    },
+    "3.2": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 1,
+     "thumb": 1,
+     "reading": 1,
+     "scan": 1,
+     "scanY": 101.7,
+     "dim": "brightness(0.6)",
+     "menuY": 433.8,
+     "menuH": 434,
+     "rows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "order": 0
+    }
+   }
+  },
+  "chromium 768": {
+   "layout": {
+    "sw": 768,
+    "visualLeftOfText": false,
+    "stacked": true,
+    "visual": [
+     374,
+     390
+    ],
+    "ratio": 0.959,
+    "dishes": 8,
+    "pricesClear": true,
+    "tilt": -3,
+    "drop": null,
+    "phoneBtn": "Choose Photo"
+   }
+  },
+  "chromium 390": {
+   "layout": {
+    "sw": 390,
+    "visualLeftOfText": false,
+    "stacked": true,
+    "visual": [
+     298,
+     310
+    ],
+    "ratio": 0.959,
+    "dishes": 8,
+    "pricesClear": true,
+    "tilt": -3,
+    "drop": null,
+    "phoneBtn": "Choose Photo"
+   },
+   "frames": {
+    "6": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 1,
+     "thumb": 1,
+     "reading": 1,
+     "scan": 0,
+     "scanY": 160.7,
+     "dim": "brightness(0.6)",
+     "menuY": 0,
+     "menuH": 289,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1
+    },
+    "0.5": {
+     "phase": "go",
+     "phone": 0.95,
+     "phoneY": 2.2,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 0,
+     "thumb": 0,
+     "reading": 0,
+     "scan": 0,
+     "scanY": 0,
+     "dim": "brightness(1)",
+     "menuY": 289.2,
+     "menuH": 289,
+     "rows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "order": 0
+    },
+    "2.35": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0.59,
+     "boardFlash": 0.59,
+     "focus": 1,
+     "thumb": 0,
+     "reading": 0,
+     "scan": 0,
+     "scanY": 0,
+     "dim": "brightness(1)",
+     "menuY": 289.2,
+     "menuH": 289,
+     "rows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "order": 0
+    },
+    "3.2": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 1,
+     "thumb": 1,
+     "reading": 1,
+     "scan": 1,
+     "scanY": 67.8,
+     "dim": "brightness(0.6)",
+     "menuY": 289.2,
+     "menuH": 289,
+     "rows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "order": 0
+    }
+   }
+  },
+  "webkit 1440": {
+   "layout": {
+    "sw": 1440,
+    "visualLeftOfText": true,
+    "stacked": false,
+    "visual": [
+     510,
+     476
+    ],
+    "ratio": 1.071,
+    "dishes": 8,
+    "pricesClear": true,
+    "tilt": -3,
+    "drop": {
+     "h": 76,
+     "border": "1px solid rgb(242, 196, 165)",
+     "radius": "38px",
+     "bg": "rgb(255, 255, 255)",
+     "lines": 1
+    },
+    "phoneBtn": null
+   },
+   "frames": {
+    "6": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 1,
+     "thumb": 1,
+     "reading": 1,
+     "scan": 0,
+     "scanY": 241,
+     "dim": "brightness(0.6)",
+     "menuY": 0,
+     "menuH": 434,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1
+    },
+    "0.5": {
+     "phase": "go",
+     "phone": 0.95,
+     "phoneY": 3.4,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 0,
+     "thumb": 0,
+     "reading": 0,
+     "scan": 0,
+     "scanY": 0,
+     "dim": "brightness(1)",
+     "menuY": 433.8,
+     "menuH": 434,
+     "rows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "order": 0
+    },
+    "2.35": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0.59,
+     "boardFlash": 0.59,
+     "focus": 1,
+     "thumb": 0,
+     "reading": 0,
+     "scan": 0,
+     "scanY": 0,
+     "dim": "brightness(1)",
+     "menuY": 433.8,
+     "menuH": 434,
+     "rows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "order": 0
+    },
+    "3.2": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 1,
+     "thumb": 1,
+     "reading": 1,
+     "scan": 1,
+     "scanY": 101.7,
+     "dim": "brightness(0.6)",
+     "menuY": 433.8,
+     "menuH": 434,
+     "rows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "order": 0
+    }
+   }
+  },
+  "webkit 768": {
+   "layout": {
+    "sw": 768,
+    "visualLeftOfText": false,
+    "stacked": true,
+    "visual": [
+     374,
+     390
+    ],
+    "ratio": 0.959,
+    "dishes": 8,
+    "pricesClear": true,
+    "tilt": -3,
+    "drop": null,
+    "phoneBtn": "Choose Photo"
+   }
+  },
+  "webkit 390": {
+   "layout": {
+    "sw": 390,
+    "visualLeftOfText": false,
+    "stacked": true,
+    "visual": [
+     298,
+     310
+    ],
+    "ratio": 0.959,
+    "dishes": 8,
+    "pricesClear": true,
+    "tilt": -3,
+    "drop": null,
+    "phoneBtn": "Choose Photo"
+   },
+   "frames": {
+    "6": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 1,
+     "thumb": 1,
+     "reading": 1,
+     "scan": 0,
+     "scanY": 160.6,
+     "dim": "brightness(0.6)",
+     "menuY": 0,
+     "menuH": 289,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1
+    },
+    "0.5": {
+     "phase": "go",
+     "phone": 0.95,
+     "phoneY": 2.2,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 0,
+     "thumb": 0,
+     "reading": 0,
+     "scan": 0,
+     "scanY": 0,
+     "dim": "brightness(1)",
+     "menuY": 289.2,
+     "menuH": 289,
+     "rows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "order": 0
+    },
+    "2.35": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0.59,
+     "boardFlash": 0.59,
+     "focus": 1,
+     "thumb": 0,
+     "reading": 0,
+     "scan": 0,
+     "scanY": 0,
+     "dim": "brightness(1)",
+     "menuY": 289.2,
+     "menuH": 289,
+     "rows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "order": 0
+    },
+    "3.2": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "screenFlash": 0,
+     "boardFlash": 0,
+     "focus": 1,
+     "thumb": 1,
+     "reading": 1,
+     "scan": 1,
+     "scanY": 67.8,
+     "dim": "brightness(0.6)",
+     "menuY": 289.2,
+     "menuH": 289,
+     "rows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "order": 0
+    }
+   }
+  }
+ }
+}

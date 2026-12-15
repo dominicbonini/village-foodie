@@ -1,0 +1,1235 @@
+{
+ "base": "http://localhost:3000",
+ "live": "http://hatchgrab.localhost:3000/uk",
+ "results": {
+  "files": [
+   {
+    "name": "public/logos/hatchgrab-wordmark.svg unchanged (7540967babac…)",
+    "ok": true,
+    "detail": {
+     "now": "7540967babac74748cac35617fa0b01dd438e92ea29e3e6d9a7c4fbeb08ed3db",
+     "sum": "7540967babac74748cac35617fa0b01dd438e92ea29e3e6d9a7c4fbeb08ed3db"
+    }
+   },
+   {
+    "name": "public/logos/hatchgrab-wordmark-white.svg unchanged (7da8a6359f11…)",
+    "ok": true,
+    "detail": {
+     "now": "7da8a6359f112006658599ee322c46636c17ddf79e0a23f58ccb8cd5071f5733",
+     "sum": "7da8a6359f112006658599ee322c46636c17ddf79e0a23f58ccb8cd5071f5733"
+    }
+   },
+   {
+    "name": "public/logos/hatchgrab-logo-white.png unchanged (88d6652f269f…)",
+    "ok": true,
+    "detail": {
+     "now": "88d6652f269f26bc2fe01a0971a12f19e6e96ed6e70ae20b7805371631bb433b",
+     "sum": "88d6652f269f26bc2fe01a0971a12f19e6e96ed6e70ae20b7805371631bb433b"
+    }
+   },
+   {
+    "name": "public/logos/hatchgrab-logo-white@1x.png unchanged (1b40af3dfd82…)",
+    "ok": true,
+    "detail": {
+     "now": "1b40af3dfd82c90bdb9f14c12801b858e2947bb5914175017d7f40489c35f298",
+     "sum": "1b40af3dfd82c90bdb9f14c12801b858e2947bb5914175017d7f40489c35f298"
+    }
+   },
+   {
+    "name": "public/logos/hatchgrab-logo.png unchanged (5e09c74b558b…)",
+    "ok": true,
+    "detail": {
+     "now": "5e09c74b558b189fa238f49587de5c2375921df528ce92d5255e9e0f224cc7aa",
+     "sum": "5e09c74b558b189fa238f49587de5c2375921df528ce92d5255e9e0f224cc7aa"
+    }
+   },
+   {
+    "name": "public/logos/hatchgrab-logo@1x.png unchanged (200e87ff7da5…)",
+    "ok": true,
+    "detail": {
+     "now": "200e87ff7da5c8de0b59cb1a273037c0cbb7198f60ec0fbc488cf3c8166119cd",
+     "sum": "200e87ff7da5c8de0b59cb1a273037c0cbb7198f60ec0fbc488cf3c8166119cd"
+    }
+   },
+   {
+    "name": "hatchgrab-wordmark-landing.svg: fills #16314F, #F26B1D; the same artwork as the original with only the orange changed",
+    "ok": true,
+    "detail": [
+     "#16314F",
+     "#F26B1D"
+    ]
+   },
+   {
+    "name": "hatchgrab-wordmark-landing-white.svg: fills #F26B1D, #FFFFFF; the same artwork as the original with only the orange changed",
+    "ok": true,
+    "detail": [
+     "#F26B1D",
+     "#FFFFFF"
+    ]
+   },
+   {
+    "name": "the live footer, the frame and the original wordmarks are unchanged against HEAD (git diff)",
+    "ok": true
+   }
+  ],
+  "server": [
+   {
+    "name": "/dev/landing-preview → 200",
+    "ok": true
+   },
+   {
+    "name": "the new logo files in the new header (true), the hero's tablet (true) and the new footer (true)",
+    "ok": true,
+    "detail": {
+     "header": true,
+     "hero": true,
+     "footer": true
+    }
+   },
+   {
+    "name": "/dev/landing-preview?country=ae → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?pseudo=1 → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?s=footer:current → 200",
+    "ok": true
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "the new footer shown, the live one hidden (new:block, live:none); no sideways scroll (1440)",
+    "ok": true,
+    "detail": [
+     "new:block",
+     "live:none"
+    ]
+   },
+   {
+    "name": "the header's Features · Pricing · Help centred (720.0 vs the page's 720)",
+    "ok": true,
+    "detail": {
+     "centre": 719.9921875,
+     "page": 720
+    }
+   },
+   {
+    "name": "desktop: the new footer is the live footer (1440 × 326 vs 1440 × 326): 0 differing pixels outside the wordmark (1651 inside it — its orange)",
+    "ok": true,
+    "detail": {
+     "diff": 0,
+     "inLogo": 1651
+    }
+   },
+   {
+    "name": "CLS 0.0000 loading and scrolling the preview",
+    "ok": true,
+    "detail": 0
+   }
+  ],
+  "chromium 768": [
+   {
+    "name": "the new footer shown, the live one hidden (new:block, live:none); no sideways scroll (768)",
+    "ok": true,
+    "detail": [
+     "new:block",
+     "live:none"
+    ]
+   },
+   {
+    "name": "the header's Features · Pricing · Help centred (384.0 vs the page's 384)",
+    "ok": true,
+    "detail": {
+     "centre": 383.9921875,
+     "page": 384
+    }
+   },
+   {
+    "name": "desktop: the new footer is the live footer (768 × 458 vs 768 × 458): 0 differing pixels outside the wordmark (1651 inside it — its orange)",
+    "ok": true,
+    "detail": {
+     "diff": 0,
+     "inLogo": 1651
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "the new footer shown, the live one hidden (new:block, live:none); no sideways scroll (390)",
+    "ok": true,
+    "detail": [
+     "new:block",
+     "live:none"
+    ]
+   },
+   {
+    "name": "phone: the logo centred (-0.0px off), 32px tall; the badges side by side in the centre (-0.0px off, 12px apart), each 40px tall at its own ratio (2.991=3, 3.371=3.375); Product at the start (0.0), Company's centre 0.0px from the page centre, Legal's right edge 0.0px from the content edge; the bottom line and the pill centred",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "sw": 390,
+     "content": {
+      "left": 20,
+      "right": 370
+     },
+     "centre": 195,
+     "logoCentre": 194.9921875,
+     "logoH": 32,
+     "badgePairCentre": 194.9921875,
+     "badgeGap": 12,
+     "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+     "groups": [
+      {
+       "left": 20,
+       "right": 80.609375,
+       "centre": 50.3046875,
+       "align": "start"
+      },
+      {
+       "left": 163.078125,
+       "right": 226.921875,
+       "centre": 195,
+       "align": "center"
+      },
+      {
+       "left": 321.15625,
+       "right": 370,
+       "centre": 345.578125,
+       "align": "end"
+      }
+     ],
+     "badges": [
+      {
+       "cell": 119.7,
+       "w": 119.66,
+       "h": 40,
+       "ratio": 2.991,
+       "natural": 3
+      },
+      {
+       "cell": 134.9,
+       "w": 134.86,
+       "h": 40,
+       "ratio": 3.371,
+       "natural": 3.375
+      }
+     ],
+     "baseCentre": 195,
+     "baseAlign": "center",
+     "ccCentre": 194.9921875,
+     "live": [
+      "new:block",
+      "live:none"
+     ]
+    }
+   },
+   {
+    "name": "CLS 0.0000 loading and scrolling the preview",
+    "ok": true,
+    "detail": 0
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "RTL (rtl): the columns mirror — Product at the right edge (0.0), Company centred, Legal at the left edge (0.0); no sideways scroll (390); nothing outside the footer (0)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "sw": 390,
+     "content": {
+      "left": 20,
+      "right": 370
+     },
+     "centre": 195,
+     "logoCentre": 195.0078125,
+     "logoH": 32,
+     "badgePairCentre": 195.0078125,
+     "badgeGap": 12,
+     "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+     "groups": [
+      {
+       "left": 285.171875,
+       "right": 370,
+       "centre": 327.5859375,
+       "align": "start"
+      },
+      {
+       "left": 162.140625,
+       "right": 227.875,
+       "centre": 195.0078125,
+       "align": "center"
+      },
+      {
+       "left": 20,
+       "right": 82.1875,
+       "centre": 51.09375,
+       "align": "end"
+      }
+     ],
+     "badges": [
+      {
+       "cell": 119.7,
+       "w": 119.66,
+       "h": 40,
+       "ratio": 2.991,
+       "natural": 3
+      },
+      {
+       "cell": 134.9,
+       "w": 134.86,
+       "h": 40,
+       "ratio": 3.371,
+       "natural": 3.375
+      }
+     ],
+     "baseCentre": 195,
+     "baseAlign": "center",
+     "ccCentre": 195.0078125,
+     "live": [
+      "new:block",
+      "live:none"
+     ]
+    }
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "RTL (rtl): no sideways scroll (1440); nothing outside the footer (0)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "sw": 1440,
+     "content": {
+      "left": 190,
+      "right": 1250
+     },
+     "centre": 720,
+     "logoCentre": 1159.046875,
+     "logoH": 40,
+     "badgePairCentre": 1112.7421875,
+     "badgeGap": 20,
+     "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+     "groups": [
+      {
+       "left": 699.75,
+       "right": 784.578125,
+       "centre": 742.1640625,
+       "align": "start"
+      },
+      {
+       "left": 443.109375,
+       "right": 508.84375,
+       "centre": 475.9765625,
+       "align": "start"
+      },
+      {
+       "left": 190.015625,
+       "right": 252.203125,
+       "centre": 221.109375,
+       "align": "start"
+      }
+     ],
+     "badges": [
+      {
+       "cell": 119.7,
+       "w": 119.66,
+       "h": 40,
+       "ratio": 2.991,
+       "natural": 3
+      },
+      {
+       "cell": 134.9,
+       "w": 134.86,
+       "h": 40,
+       "ratio": 3.371,
+       "natural": 3.375
+      }
+     ],
+     "baseCentre": 720.0078125,
+     "baseAlign": "start",
+     "ccCentre": 223.0546875,
+     "live": [
+      "new:block",
+      "live:none"
+     ]
+    }
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "pseudo: no sideways scroll (390); nothing outside the footer (0)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "sw": 390,
+     "content": {
+      "left": 20,
+      "right": 370
+     },
+     "centre": 195,
+     "logoCentre": 194.9921875,
+     "logoH": 32,
+     "badgePairCentre": 194.9921875,
+     "badgeGap": 12,
+     "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+     "groups": [
+      {
+       "left": 20,
+       "right": 80.609375,
+       "centre": 50.3046875,
+       "align": "start"
+      },
+      {
+       "left": 163.078125,
+       "right": 226.921875,
+       "centre": 195,
+       "align": "center"
+      },
+      {
+       "left": 321.15625,
+       "right": 370,
+       "centre": 345.578125,
+       "align": "end"
+      }
+     ],
+     "badges": [
+      {
+       "cell": 119.7,
+       "w": 119.66,
+       "h": 40,
+       "ratio": 2.991,
+       "natural": 3
+      },
+      {
+       "cell": 134.9,
+       "w": 134.86,
+       "h": 40,
+       "ratio": 3.371,
+       "natural": 3.375
+      }
+     ],
+     "baseCentre": 195,
+     "baseAlign": "center",
+     "ccCentre": 194.9921875,
+     "live": [
+      "new:block",
+      "live:none"
+     ]
+    }
+   }
+  ],
+  "chromium pseudo 1440": [
+   {
+    "name": "pseudo: no sideways scroll (1440); nothing outside the footer (0)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "sw": 1440,
+     "content": {
+      "left": 190,
+      "right": 1250
+     },
+     "centre": 720,
+     "logoCentre": 280.953125,
+     "logoH": 40,
+     "badgePairCentre": 327.2578125,
+     "badgeGap": 20,
+     "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+     "groups": [
+      {
+       "left": 668.578125,
+       "right": 729.1875,
+       "centre": 698.8828125,
+       "align": "start"
+      },
+      {
+       "left": 933.25,
+       "right": 997.09375,
+       "centre": 965.171875,
+       "align": "start"
+      },
+      {
+       "left": 1201.15625,
+       "right": 1250,
+       "centre": 1225.578125,
+       "align": "start"
+      }
+     ],
+     "badges": [
+      {
+       "cell": 119.7,
+       "w": 119.66,
+       "h": 40,
+       "ratio": 2.991,
+       "natural": 3
+      },
+      {
+       "cell": 134.9,
+       "w": 134.86,
+       "h": 40,
+       "ratio": 3.371,
+       "natural": 3.375
+      }
+     ],
+     "baseCentre": 720,
+     "baseAlign": "start",
+     "ccCentre": 1216.4609375,
+     "live": [
+      "new:block",
+      "live:none"
+     ]
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "the new footer shown, the live one hidden (new:block, live:none); no sideways scroll (1440)",
+    "ok": true,
+    "detail": [
+     "new:block",
+     "live:none"
+    ]
+   },
+   {
+    "name": "the header's Features · Pricing · Help centred (720.0 vs the page's 720)",
+    "ok": true,
+    "detail": {
+     "centre": 719.9921875,
+     "page": 720
+    }
+   },
+   {
+    "name": "desktop: the new footer is the live footer (1440 × 326 vs 1440 × 326): 0 differing pixels outside the wordmark (1688 inside it — its orange)",
+    "ok": true,
+    "detail": {
+     "diff": 0,
+     "inLogo": 1688
+    }
+   }
+  ],
+  "webkit 768": [
+   {
+    "name": "the new footer shown, the live one hidden (new:block, live:none); no sideways scroll (768)",
+    "ok": true,
+    "detail": [
+     "new:block",
+     "live:none"
+    ]
+   },
+   {
+    "name": "the header's Features · Pricing · Help centred (384.0 vs the page's 384)",
+    "ok": true,
+    "detail": {
+     "centre": 383.9921875,
+     "page": 384
+    }
+   },
+   {
+    "name": "desktop: the new footer is the live footer (768 × 457 vs 768 × 457): 0 differing pixels outside the wordmark (1688 inside it — its orange)",
+    "ok": true,
+    "detail": {
+     "diff": 0,
+     "inLogo": 1688
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "the new footer shown, the live one hidden (new:block, live:none); no sideways scroll (390)",
+    "ok": true,
+    "detail": [
+     "new:block",
+     "live:none"
+    ]
+   },
+   {
+    "name": "phone: the logo centred (-0.0px off), 32px tall; the badges side by side in the centre (-0.0px off, 12px apart), each 40px tall at its own ratio (2.991=3, 3.371=3.375); Product at the start (0.0), Company's centre 0.0px from the page centre, Legal's right edge 0.0px from the content edge; the bottom line and the pill centred",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "sw": 390,
+     "content": {
+      "left": 20,
+      "right": 370
+     },
+     "centre": 195,
+     "logoCentre": 194.9921875,
+     "logoH": 32,
+     "badgePairCentre": 194.9921875,
+     "badgeGap": 12,
+     "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+     "groups": [
+      {
+       "left": 20,
+       "right": 80.609375,
+       "centre": 50.3046875,
+       "align": "start"
+      },
+      {
+       "left": 163.078125,
+       "right": 226.921875,
+       "centre": 195,
+       "align": "center"
+      },
+      {
+       "left": 321.15625,
+       "right": 370,
+       "centre": 345.578125,
+       "align": "end"
+      }
+     ],
+     "badges": [
+      {
+       "cell": 119.7,
+       "w": 119.66,
+       "h": 40,
+       "ratio": 2.991,
+       "natural": 3
+      },
+      {
+       "cell": 134.9,
+       "w": 134.86,
+       "h": 40,
+       "ratio": 3.371,
+       "natural": 3.375
+      }
+     ],
+     "baseCentre": 195,
+     "baseAlign": "center",
+     "ccCentre": 194.9921875,
+     "live": [
+      "new:block",
+      "live:none"
+     ]
+    }
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "RTL (rtl): the columns mirror — Product at the right edge (0.0), Company centred, Legal at the left edge (0.0); no sideways scroll (390); nothing outside the footer (0)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "sw": 390,
+     "content": {
+      "left": 20,
+      "right": 370
+     },
+     "centre": 195,
+     "logoCentre": 195.0078125,
+     "logoH": 32,
+     "badgePairCentre": 195.0078125,
+     "badgeGap": 12,
+     "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+     "groups": [
+      {
+       "left": 285.171875,
+       "right": 370,
+       "centre": 327.5859375,
+       "align": "start"
+      },
+      {
+       "left": 162.140625,
+       "right": 227.875,
+       "centre": 195.0078125,
+       "align": "center"
+      },
+      {
+       "left": 20,
+       "right": 82.1875,
+       "centre": 51.09375,
+       "align": "end"
+      }
+     ],
+     "badges": [
+      {
+       "cell": 119.7,
+       "w": 119.66,
+       "h": 40,
+       "ratio": 2.991,
+       "natural": 3
+      },
+      {
+       "cell": 134.9,
+       "w": 134.86,
+       "h": 40,
+       "ratio": 3.371,
+       "natural": 3.375
+      }
+     ],
+     "baseCentre": 195,
+     "baseAlign": "center",
+     "ccCentre": 195.0078125,
+     "live": [
+      "new:block",
+      "live:none"
+     ]
+    }
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "RTL (rtl): no sideways scroll (1440); nothing outside the footer (0)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "sw": 1440,
+     "content": {
+      "left": 190,
+      "right": 1250
+     },
+     "centre": 720,
+     "logoCentre": 1159.046875,
+     "logoH": 40,
+     "badgePairCentre": 1112.7421875,
+     "badgeGap": 20,
+     "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+     "groups": [
+      {
+       "left": 699.75,
+       "right": 784.578125,
+       "centre": 742.1640625,
+       "align": "start"
+      },
+      {
+       "left": 443.109375,
+       "right": 508.84375,
+       "centre": 475.9765625,
+       "align": "start"
+      },
+      {
+       "left": 190.015625,
+       "right": 252.203125,
+       "centre": 221.109375,
+       "align": "start"
+      }
+     ],
+     "badges": [
+      {
+       "cell": 119.7,
+       "w": 119.66,
+       "h": 40,
+       "ratio": 2.991,
+       "natural": 3
+      },
+      {
+       "cell": 134.9,
+       "w": 134.86,
+       "h": 40,
+       "ratio": 3.371,
+       "natural": 3.375
+      }
+     ],
+     "baseCentre": 720.0078125,
+     "baseAlign": "start",
+     "ccCentre": 223.0546875,
+     "live": [
+      "new:block",
+      "live:none"
+     ]
+    }
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "pseudo: no sideways scroll (390); nothing outside the footer (0)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "sw": 390,
+     "content": {
+      "left": 20,
+      "right": 370
+     },
+     "centre": 195,
+     "logoCentre": 194.9921875,
+     "logoH": 32,
+     "badgePairCentre": 194.9921875,
+     "badgeGap": 12,
+     "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+     "groups": [
+      {
+       "left": 20,
+       "right": 80.609375,
+       "centre": 50.3046875,
+       "align": "start"
+      },
+      {
+       "left": 163.078125,
+       "right": 226.921875,
+       "centre": 195,
+       "align": "center"
+      },
+      {
+       "left": 321.15625,
+       "right": 370,
+       "centre": 345.578125,
+       "align": "end"
+      }
+     ],
+     "badges": [
+      {
+       "cell": 119.7,
+       "w": 119.66,
+       "h": 40,
+       "ratio": 2.991,
+       "natural": 3
+      },
+      {
+       "cell": 134.9,
+       "w": 134.86,
+       "h": 40,
+       "ratio": 3.371,
+       "natural": 3.375
+      }
+     ],
+     "baseCentre": 195,
+     "baseAlign": "center",
+     "ccCentre": 194.9921875,
+     "live": [
+      "new:block",
+      "live:none"
+     ]
+    }
+   }
+  ],
+  "webkit pseudo 1440": [
+   {
+    "name": "pseudo: no sideways scroll (1440); nothing outside the footer (0)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "sw": 1440,
+     "content": {
+      "left": 190,
+      "right": 1250
+     },
+     "centre": 720,
+     "logoCentre": 280.953125,
+     "logoH": 40,
+     "badgePairCentre": 327.2578125,
+     "badgeGap": 20,
+     "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+     "groups": [
+      {
+       "left": 668.578125,
+       "right": 729.1875,
+       "centre": 698.8828125,
+       "align": "start"
+      },
+      {
+       "left": 933.25,
+       "right": 997.09375,
+       "centre": 965.171875,
+       "align": "start"
+      },
+      {
+       "left": 1201.15625,
+       "right": 1250,
+       "centre": 1225.578125,
+       "align": "start"
+      }
+     ],
+     "badges": [
+      {
+       "cell": 119.7,
+       "w": 119.66,
+       "h": 40,
+       "ratio": 2.991,
+       "natural": 3
+      },
+      {
+       "cell": 134.9,
+       "w": 134.86,
+       "h": 40,
+       "ratio": 3.371,
+       "natural": 3.375
+      }
+     ],
+     "baseCentre": 720,
+     "baseAlign": "start",
+     "ccCentre": 1216.4609375,
+     "live": [
+      "new:block",
+      "live:none"
+     ]
+    }
+   }
+  ],
+  "live": [
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 1440 (its footer included): the same size as before (1440 × 4760) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 390 (its footer included): the same size as before (390 × 6886) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium 1440": {
+   "footer": {
+    "dir": "ltr",
+    "sw": 1440,
+    "content": {
+     "left": 190,
+     "right": 1250
+    },
+    "centre": 720,
+    "logoCentre": 280.953125,
+    "logoH": 40,
+    "badgePairCentre": 327.2578125,
+    "badgeGap": 20,
+    "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+    "groups": [
+     {
+      "left": 668.578125,
+      "right": 729.1875,
+      "centre": 698.8828125,
+      "align": "start"
+     },
+     {
+      "left": 933.25,
+      "right": 997.09375,
+      "centre": 965.171875,
+      "align": "start"
+     },
+     {
+      "left": 1201.15625,
+      "right": 1250,
+      "centre": 1225.578125,
+      "align": "start"
+     }
+    ],
+    "badges": [
+     {
+      "cell": 119.7,
+      "w": 119.66,
+      "h": 40,
+      "ratio": 2.991,
+      "natural": 3
+     },
+     {
+      "cell": 134.9,
+      "w": 134.86,
+      "h": 40,
+      "ratio": 3.371,
+      "natural": 3.375
+     }
+    ],
+    "baseCentre": 720,
+    "baseAlign": "start",
+    "ccCentre": 1216.4609375,
+    "live": [
+     "new:block",
+     "live:none"
+    ]
+   }
+  },
+  "chromium 768": {
+   "footer": {
+    "dir": "ltr",
+    "sw": 768,
+    "content": {
+     "left": 30.72,
+     "right": 737.28
+    },
+    "centre": 384,
+    "logoCentre": 121.671875,
+    "logoH": 40,
+    "badgePairCentre": 168.21875,
+    "badgeGap": 20,
+    "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+    "groups": [
+     {
+      "left": 30.71875,
+      "right": 91.328125,
+      "centre": 61.0234375,
+      "align": "start"
+     },
+     {
+      "left": 276.90625,
+      "right": 340.75,
+      "centre": 308.828125,
+      "align": "start"
+     },
+     {
+      "left": 523.09375,
+      "right": 571.9375,
+      "centre": 547.515625,
+      "align": "start"
+     }
+    ],
+    "badges": [
+     {
+      "cell": 120,
+      "w": 120,
+      "h": 40,
+      "ratio": 3,
+      "natural": 3
+     },
+     {
+      "cell": 135,
+      "w": 135,
+      "h": 40,
+      "ratio": 3.375,
+      "natural": 3.375
+     }
+    ],
+    "baseCentre": 384,
+    "baseAlign": "start",
+    "ccCentre": 703.7421875,
+    "live": [
+     "new:block",
+     "live:none"
+    ]
+   }
+  },
+  "chromium 390": {
+   "footer": {
+    "dir": "ltr",
+    "sw": 390,
+    "content": {
+     "left": 20,
+     "right": 370
+    },
+    "centre": 195,
+    "logoCentre": 194.9921875,
+    "logoH": 32,
+    "badgePairCentre": 194.9921875,
+    "badgeGap": 12,
+    "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+    "groups": [
+     {
+      "left": 20,
+      "right": 80.609375,
+      "centre": 50.3046875,
+      "align": "start"
+     },
+     {
+      "left": 163.078125,
+      "right": 226.921875,
+      "centre": 195,
+      "align": "center"
+     },
+     {
+      "left": 321.15625,
+      "right": 370,
+      "centre": 345.578125,
+      "align": "end"
+     }
+    ],
+    "badges": [
+     {
+      "cell": 119.7,
+      "w": 119.66,
+      "h": 40,
+      "ratio": 2.991,
+      "natural": 3
+     },
+     {
+      "cell": 134.9,
+      "w": 134.86,
+      "h": 40,
+      "ratio": 3.371,
+      "natural": 3.375
+     }
+    ],
+    "baseCentre": 195,
+    "baseAlign": "center",
+    "ccCentre": 194.9921875,
+    "live": [
+     "new:block",
+     "live:none"
+    ]
+   }
+  },
+  "webkit 1440": {
+   "footer": {
+    "dir": "ltr",
+    "sw": 1440,
+    "content": {
+     "left": 190,
+     "right": 1250
+    },
+    "centre": 720,
+    "logoCentre": 280.953125,
+    "logoH": 40,
+    "badgePairCentre": 327.2578125,
+    "badgeGap": 20,
+    "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+    "groups": [
+     {
+      "left": 668.578125,
+      "right": 729.1875,
+      "centre": 698.8828125,
+      "align": "start"
+     },
+     {
+      "left": 933.25,
+      "right": 997.09375,
+      "centre": 965.171875,
+      "align": "start"
+     },
+     {
+      "left": 1201.15625,
+      "right": 1250,
+      "centre": 1225.578125,
+      "align": "start"
+     }
+    ],
+    "badges": [
+     {
+      "cell": 119.7,
+      "w": 119.66,
+      "h": 40,
+      "ratio": 2.991,
+      "natural": 3
+     },
+     {
+      "cell": 134.9,
+      "w": 134.86,
+      "h": 40,
+      "ratio": 3.371,
+      "natural": 3.375
+     }
+    ],
+    "baseCentre": 720,
+    "baseAlign": "start",
+    "ccCentre": 1216.4609375,
+    "live": [
+     "new:block",
+     "live:none"
+    ]
+   }
+  },
+  "webkit 768": {
+   "footer": {
+    "dir": "ltr",
+    "sw": 768,
+    "content": {
+     "left": 30.719999,
+     "right": 737.280001
+    },
+    "centre": 384,
+    "logoCentre": 121.671875,
+    "logoH": 40,
+    "badgePairCentre": 167.9765625,
+    "badgeGap": 20,
+    "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+    "groups": [
+     {
+      "left": 30.71875,
+      "right": 91.328125,
+      "centre": 61.0234375,
+      "align": "start"
+     },
+     {
+      "left": 276.90625,
+      "right": 340.75,
+      "centre": 308.828125,
+      "align": "start"
+     },
+     {
+      "left": 523.09375,
+      "right": 571.9375,
+      "centre": 547.515625,
+      "align": "start"
+     }
+    ],
+    "badges": [
+     {
+      "cell": 119.7,
+      "w": 119.66,
+      "h": 40,
+      "ratio": 2.991,
+      "natural": 3
+     },
+     {
+      "cell": 134.9,
+      "w": 134.86,
+      "h": 40,
+      "ratio": 3.371,
+      "natural": 3.375
+     }
+    ],
+    "baseCentre": 384,
+    "baseAlign": "start",
+    "ccCentre": 703.7421875,
+    "live": [
+     "new:block",
+     "live:none"
+    ]
+   }
+  },
+  "webkit 390": {
+   "footer": {
+    "dir": "ltr",
+    "sw": 390,
+    "content": {
+     "left": 20,
+     "right": 370
+    },
+    "centre": 195,
+    "logoCentre": 194.9921875,
+    "logoH": 32,
+    "badgePairCentre": 194.9921875,
+    "badgeGap": 12,
+    "logoSrc": "/logos/hatchgrab-wordmark-landing-white.svg",
+    "groups": [
+     {
+      "left": 20,
+      "right": 80.609375,
+      "centre": 50.3046875,
+      "align": "start"
+     },
+     {
+      "left": 163.078125,
+      "right": 226.921875,
+      "centre": 195,
+      "align": "center"
+     },
+     {
+      "left": 321.15625,
+      "right": 370,
+      "centre": 345.578125,
+      "align": "end"
+     }
+    ],
+    "badges": [
+     {
+      "cell": 119.7,
+      "w": 119.66,
+      "h": 40,
+      "ratio": 2.991,
+      "natural": 3
+     },
+     {
+      "cell": 134.9,
+      "w": 134.86,
+      "h": 40,
+      "ratio": 3.371,
+      "natural": 3.375
+     }
+    ],
+    "baseCentre": 195,
+    "baseAlign": "center",
+    "ccCentre": 194.9921875,
+    "live": [
+     "new:block",
+     "live:none"
+    ]
+   }
+  }
+ }
+}

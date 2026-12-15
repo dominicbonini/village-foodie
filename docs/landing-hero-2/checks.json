@@ -1,0 +1,1189 @@
+{
+ "base": "http://localhost:3000",
+ "live": "http://hatchgrab.localhost:3000/uk",
+ "results": {
+  "server": [
+   {
+    "name": "/dev/hero-section → 200",
+    "ok": true
+   },
+   {
+    "name": "the server HTML is the START frame: no data-phase; the menu, the orders (with totals), the summary boxes, \"Taking orders\", the dish screen and the H1 are real markup; the drawing is one role=\"img\"",
+    "ok": true
+   },
+   {
+    "name": "thumbnails load eagerly; the hidden dish photo eagerly at low priority",
+    "ok": true
+   },
+   {
+    "name": "/dev/hero-section?country=ae → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/hero-section?pseudo=1 → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?s=hero:new → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview → 200",
+    "ok": true
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "no sideways scroll (1440); the drawing 952 × 480 (ratio 1.983); header nav + Log in; three summary boxes (3); every status pill fully visible, clear of the phone (card ends 974, phone starts 979): true",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "group": [
+      952,
+      480
+     ],
+     "ratio": 1.983,
+     "nav": true,
+     "login": true,
+     "menu": false,
+     "focusable": 0,
+     "pillsClear": true,
+     "boxes": 3,
+     "cardRight": 974,
+     "phoneLeft": 979,
+     "links": [
+      "Features→/uk/features",
+      "Pricing→#pricing",
+      "Help→/uk/faq"
+     ]
+    }
+   },
+   {
+    "name": "the hero plays by itself after load (data-phase \"go\")",
+    "ok": true
+   },
+   {
+    "name": "frames: 0s the menu; 4.6s the dish screen, 12:30 selected, \"Added ✓\", the ticket flying (1), rows not yet moved; 8s the new row, rows moved one row (40px), Upcoming 6, Orders today 15, \"Add to basket\" again",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "dishSliding": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "added": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "count6": 0,
+      "orders15": 0,
+      "rowsShifted": 0
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "dishSliding": false,
+      "slotSel": [
+       0,
+       1
+      ],
+      "added": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "count6": 1,
+      "orders15": 1,
+      "rowsShifted": 40
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "dishSliding": false,
+      "slotSel": [
+       0,
+       1
+      ],
+      "added": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "count6": 0,
+      "orders15": 0,
+      "rowsShifted": 0
+     }
+    }
+   },
+   {
+    "name": "reduced motion: the END frame (dish screen, 12:30 selected, the new row, Upcoming 6, Orders today 15) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -78,
+     "dishIn": true,
+     "dishSliding": false,
+     "slotSel": [
+      0,
+      1
+     ],
+     "added": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "count6": 1,
+     "orders15": 1,
+     "rowsShifted": 40
+    }
+   },
+   {
+    "name": "Save-Data: the END frame (dish screen, 12:30 selected, the new row, Upcoming 6, Orders today 15) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -78,
+     "dishIn": true,
+     "dishSliding": false,
+     "slotSel": [
+      0,
+      1
+     ],
+     "added": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "count6": 1,
+     "orders15": 1,
+     "rowsShifted": 40
+    }
+   },
+   {
+    "name": "the LCP element is the H1 (H1); CLS 0.0000 loading and playing; the hero's height 1159 → 1159",
+    "ok": true,
+    "detail": {
+     "lcp": [
+      {
+       "tag": "H1",
+       "cls": "hero-module__y7MSYa__title",
+       "size": 125398,
+       "t": 168
+      }
+     ],
+     "cls": 0,
+     "height": 1159
+    }
+   }
+  ],
+  "chromium 768": [
+   {
+    "name": "no sideways scroll (768); the drawing 720 × 363 (ratio 1.983); header nav + Log in; three summary boxes (3); every status pill fully visible, clear of the phone (card ends 576, phone starts 580): true",
+    "ok": true,
+    "detail": {
+     "sw": 768,
+     "group": [
+      720,
+      363
+     ],
+     "ratio": 1.983,
+     "nav": true,
+     "login": true,
+     "menu": false,
+     "focusable": 0,
+     "pillsClear": true,
+     "boxes": 3,
+     "cardRight": 576,
+     "phoneLeft": 580,
+     "links": [
+      "Features→/uk/features",
+      "Pricing→#pricing",
+      "Help→/uk/faq"
+     ]
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "no sideways scroll (390); the drawing 350 × 176 (ratio 1.983); header menu button; three summary boxes (3); every status pill fully visible, clear of the phone (card ends 289, phone starts 290): true",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "group": [
+      350,
+      176
+     ],
+     "ratio": 1.983,
+     "nav": false,
+     "login": false,
+     "menu": true,
+     "focusable": 0,
+     "pillsClear": true,
+     "boxes": 3,
+     "cardRight": 289,
+     "phoneLeft": 290,
+     "links": [
+      "Features→/uk/features",
+      "Pricing→#pricing",
+      "Help→/uk/faq"
+     ]
+    }
+   },
+   {
+    "name": "the phone menu opens with the header's links (Features, Pricing, Help, Log in)",
+    "ok": true,
+    "detail": [
+     "Features",
+     "Pricing",
+     "Help",
+     "Log in"
+    ]
+   },
+   {
+    "name": "the hero plays by itself after load (data-phase \"go\")",
+    "ok": true
+   },
+   {
+    "name": "frames: 0s the menu; 4.6s the dish screen, 12:30 selected, \"Added ✓\", the ticket flying (1), rows not yet moved; 8s the new row, rows moved one row (14.7px), Upcoming 6, Orders today 15, \"Add to basket\" again",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "dishSliding": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "added": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "count6": 0,
+      "orders15": 0,
+      "rowsShifted": 0
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -28.7,
+      "dishIn": true,
+      "dishSliding": false,
+      "slotSel": [
+       0,
+       1
+      ],
+      "added": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "count6": 1,
+      "orders15": 1,
+      "rowsShifted": 14.7
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -28.7,
+      "dishIn": true,
+      "dishSliding": false,
+      "slotSel": [
+       0,
+       1
+      ],
+      "added": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "count6": 0,
+      "orders15": 0,
+      "rowsShifted": 0
+     }
+    }
+   },
+   {
+    "name": "the LCP element is the H1 (H1); CLS 0.0000 loading and playing; the hero's height 676 → 676",
+    "ok": true,
+    "detail": {
+     "lcp": [
+      {
+       "tag": "H1",
+       "cls": "hero-module__y7MSYa__title",
+       "size": 34544,
+       "t": 152
+      }
+     ],
+     "cls": 0,
+     "height": 676
+    }
+   }
+  ],
+  "chromium 1440×700": [
+   {
+    "name": "on load the devices are partly below the fold (6% visible): the animator fetched after the load event (308ms ≥ 237ms) but the hero has NOT started (\"start\")",
+    "ok": true,
+    "detail": {
+     "phase": "start",
+     "shown": 0.06,
+     "animator": [
+      308
+     ],
+     "load": 237
+    }
+   },
+   {
+    "name": "150ms in full view and away again: still \"start\"; scrolled fully into view, the hero starts 407ms later (400ms hold + a frame)",
+    "ok": true,
+    "detail": {
+     "quick": "start",
+     "lag": 407
+    }
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "RTL: dir rtl, the phone on the left of the tablet (true), no sideways scroll (1440), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneOnLeft": true,
+     "sw": 1440,
+     "outside": [],
+     "headerH": 72,
+     "h1": "نظام الطلبات المصمَّم خصيصًا لعربات الطع"
+    }
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "RTL: dir rtl, the phone on the left of the tablet (true), no sideways scroll (390), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneOnLeft": true,
+     "sw": 390,
+     "outside": [],
+     "headerH": 60,
+     "h1": "نظام الطلبات المصمَّم خصيصًا لعربات الطع"
+    }
+   }
+  ],
+  "chromium pseudo 1440": [
+   {
+    "name": "pseudo-localised: no sideways scroll (1440), nothing outside the section, the header still 72px",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneOnLeft": false,
+     "sw": 1440,
+     "outside": [],
+     "headerH": 72,
+     "h1": "[Ţĥé öŕðéŕîñĝ šýšţéɱ ƀûîļţ ƒöŕ  ···· ···"
+    }
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "pseudo-localised: no sideways scroll (390), nothing outside the section, the header still 60px",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneOnLeft": false,
+     "sw": 390,
+     "outside": [],
+     "headerH": 60,
+     "h1": "[Ţĥé öŕðéŕîñĝ šýšţéɱ ƀûîļţ ƒöŕ  ···· ···"
+    }
+   }
+  ],
+  "chromium preview": [
+   {
+    "name": "\"New header + hero\" (the default): the live header hidden (none), the new one shown; the hero plays first and the chalkboard (on screen too) starts 7602ms later (≥ the hero's 7.6s)",
+    "ok": true,
+    "detail": {
+     "liveHeader": "none",
+     "newHeader": true,
+     "heroGo": 1213.7000000029802,
+     "chalkGo": 8815.40000000596,
+     "gap": 7602
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "no sideways scroll (1440); the drawing 952 × 480 (ratio 1.983); header nav + Log in; three summary boxes (3); every status pill fully visible, clear of the phone (card ends 974, phone starts 979): true",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "group": [
+      952,
+      480
+     ],
+     "ratio": 1.983,
+     "nav": true,
+     "login": true,
+     "menu": false,
+     "focusable": 0,
+     "pillsClear": true,
+     "boxes": 3,
+     "cardRight": 974,
+     "phoneLeft": 979,
+     "links": [
+      "Features→/uk/features",
+      "Pricing→#pricing",
+      "Help→/uk/faq"
+     ]
+    }
+   },
+   {
+    "name": "the hero plays by itself after load (data-phase \"go\")",
+    "ok": true
+   },
+   {
+    "name": "frames: 0s the menu; 4.6s the dish screen, 12:30 selected, \"Added ✓\", the ticket flying (1), rows not yet moved; 8s the new row, rows moved one row (40px), Upcoming 6, Orders today 15, \"Add to basket\" again",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "dishSliding": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "added": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "count6": 0,
+      "orders15": 0,
+      "rowsShifted": 0
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "dishSliding": false,
+      "slotSel": [
+       0,
+       1
+      ],
+      "added": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "count6": 1,
+      "orders15": 1,
+      "rowsShifted": 40
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "dishSliding": false,
+      "slotSel": [
+       0,
+       1
+      ],
+      "added": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "count6": 0,
+      "orders15": 0,
+      "rowsShifted": 0
+     }
+    }
+   },
+   {
+    "name": "reduced motion: the END frame (dish screen, 12:30 selected, the new row, Upcoming 6, Orders today 15) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -78,
+     "dishIn": true,
+     "dishSliding": false,
+     "slotSel": [
+      0,
+      1
+     ],
+     "added": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "count6": 1,
+     "orders15": 1,
+     "rowsShifted": 40
+    }
+   },
+   {
+    "name": "Save-Data: the END frame (dish screen, 12:30 selected, the new row, Upcoming 6, Orders today 15) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -78,
+     "dishIn": true,
+     "dishSliding": false,
+     "slotSel": [
+      0,
+      1
+     ],
+     "added": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "count6": 1,
+     "orders15": 1,
+     "rowsShifted": 40
+    }
+   }
+  ],
+  "webkit 768": [
+   {
+    "name": "no sideways scroll (768); the drawing 720 × 363 (ratio 1.983); header nav + Log in; three summary boxes (3); every status pill fully visible, clear of the phone (card ends 576, phone starts 580): true",
+    "ok": true,
+    "detail": {
+     "sw": 768,
+     "group": [
+      720,
+      363
+     ],
+     "ratio": 1.983,
+     "nav": true,
+     "login": true,
+     "menu": false,
+     "focusable": 0,
+     "pillsClear": true,
+     "boxes": 3,
+     "cardRight": 576,
+     "phoneLeft": 580,
+     "links": [
+      "Features→/uk/features",
+      "Pricing→#pricing",
+      "Help→/uk/faq"
+     ]
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "no sideways scroll (390); the drawing 350 × 176 (ratio 1.983); header menu button; three summary boxes (3); every status pill fully visible, clear of the phone (card ends 289, phone starts 290): true",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "group": [
+      350,
+      176
+     ],
+     "ratio": 1.983,
+     "nav": false,
+     "login": false,
+     "menu": true,
+     "focusable": 0,
+     "pillsClear": true,
+     "boxes": 3,
+     "cardRight": 289,
+     "phoneLeft": 290,
+     "links": [
+      "Features→/uk/features",
+      "Pricing→#pricing",
+      "Help→/uk/faq"
+     ]
+    }
+   },
+   {
+    "name": "the phone menu opens with the header's links (Features, Pricing, Help, Log in)",
+    "ok": true,
+    "detail": [
+     "Features",
+     "Pricing",
+     "Help",
+     "Log in"
+    ]
+   },
+   {
+    "name": "the hero plays by itself after load (data-phase \"go\")",
+    "ok": true
+   },
+   {
+    "name": "frames: 0s the menu; 4.6s the dish screen, 12:30 selected, \"Added ✓\", the ticket flying (1), rows not yet moved; 8s the new row, rows moved one row (14.7px), Upcoming 6, Orders today 15, \"Add to basket\" again",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "dishSliding": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "added": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "count6": 0,
+      "orders15": 0,
+      "rowsShifted": 0
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -28.7,
+      "dishIn": true,
+      "dishSliding": false,
+      "slotSel": [
+       0,
+       1
+      ],
+      "added": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "count6": 1,
+      "orders15": 1,
+      "rowsShifted": 14.7
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -28.7,
+      "dishIn": true,
+      "dishSliding": false,
+      "slotSel": [
+       0,
+       1
+      ],
+      "added": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "count6": 0,
+      "orders15": 0,
+      "rowsShifted": 0
+     }
+    }
+   }
+  ],
+  "webkit 1440×700": [
+   {
+    "name": "on load the devices are partly below the fold (6% visible): the animator fetched after the load event (707ms ≥ 398ms) but the hero has NOT started (\"start\")",
+    "ok": true,
+    "detail": {
+     "phase": "start",
+     "shown": 0.06,
+     "animator": [
+      707
+     ],
+     "load": 398
+    }
+   },
+   {
+    "name": "150ms in full view and away again: still \"start\"; scrolled fully into view, the hero starts 407ms later (400ms hold + a frame)",
+    "ok": true,
+    "detail": {
+     "quick": "start",
+     "lag": 407
+    }
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "RTL: dir rtl, the phone on the left of the tablet (true), no sideways scroll (1440), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneOnLeft": true,
+     "sw": 1440,
+     "outside": [],
+     "headerH": 72,
+     "h1": "نظام الطلبات المصمَّم خصيصًا لعربات الطع"
+    }
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "RTL: dir rtl, the phone on the left of the tablet (true), no sideways scroll (390), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneOnLeft": true,
+     "sw": 390,
+     "outside": [],
+     "headerH": 60,
+     "h1": "نظام الطلبات المصمَّم خصيصًا لعربات الطع"
+    }
+   }
+  ],
+  "webkit pseudo 1440": [
+   {
+    "name": "pseudo-localised: no sideways scroll (1440), nothing outside the section, the header still 72px",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneOnLeft": false,
+     "sw": 1440,
+     "outside": [],
+     "headerH": 72,
+     "h1": "[Ţĥé öŕðéŕîñĝ šýšţéɱ ƀûîļţ ƒöŕ  ···· ···"
+    }
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "pseudo-localised: no sideways scroll (390), nothing outside the section, the header still 60px",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneOnLeft": false,
+     "sw": 390,
+     "outside": [],
+     "headerH": 60,
+     "h1": "[Ţĥé öŕðéŕîñĝ šýšţéɱ ƀûîļţ ƒöŕ  ···· ···"
+    }
+   }
+  ],
+  "webkit preview": [
+   {
+    "name": "\"New header + hero\" (the default): the live header hidden (none), the new one shown; the hero plays first and the chalkboard (on screen too) starts 7603ms later (≥ the hero's 7.6s)",
+    "ok": true,
+    "detail": {
+     "liveHeader": "none",
+     "newHeader": true,
+     "heroGo": 1603,
+     "chalkGo": 9206,
+     "gap": 7603
+    }
+   }
+  ],
+  "js": [
+   {
+    "name": "the animator is its own chunk (1008 B gz)",
+    "ok": true
+   }
+  ],
+  "live": [
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 1440: the same size as before (1440 × 4760 vs 1440 × 4760) and 0 visibly different pixels (0 differing at all)",
+    "ok": true,
+    "detail": {
+     "diff": 0,
+     "visible": 0
+    }
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 390: the same size as before (390 × 6886 vs 390 × 6886) and 0 visibly different pixels (0 differing at all)",
+    "ok": true,
+    "detail": {
+     "diff": 0,
+     "visible": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium 1440": {
+   "layout": {
+    "sw": 1440,
+    "group": [
+     952,
+     480
+    ],
+    "ratio": 1.983,
+    "nav": true,
+    "login": true,
+    "menu": false,
+    "focusable": 0,
+    "pillsClear": true,
+    "boxes": 3,
+    "cardRight": 974,
+    "phoneLeft": 979,
+    "links": [
+     "Features→/uk/features",
+     "Pricing→#pricing",
+     "Help→/uk/faq"
+    ]
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "dishSliding": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "added": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "count6": 0,
+     "orders15": 0,
+     "rowsShifted": 0
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "dishSliding": false,
+     "slotSel": [
+      0,
+      1
+     ],
+     "added": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "count6": 1,
+     "orders15": 1,
+     "rowsShifted": 40
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "dishSliding": false,
+     "slotSel": [
+      0,
+      1
+     ],
+     "added": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "count6": 0,
+     "orders15": 0,
+     "rowsShifted": 0
+    }
+   },
+   "lcp/cls": {
+    "lcp": [
+     {
+      "tag": "H1",
+      "cls": "hero-module__y7MSYa__title",
+      "size": 125398,
+      "t": 168
+     }
+    ],
+    "cls": 0,
+    "height": 1159
+   }
+  },
+  "chromium 768": {
+   "layout": {
+    "sw": 768,
+    "group": [
+     720,
+     363
+    ],
+    "ratio": 1.983,
+    "nav": true,
+    "login": true,
+    "menu": false,
+    "focusable": 0,
+    "pillsClear": true,
+    "boxes": 3,
+    "cardRight": 576,
+    "phoneLeft": 580,
+    "links": [
+     "Features→/uk/features",
+     "Pricing→#pricing",
+     "Help→/uk/faq"
+    ]
+   }
+  },
+  "chromium 390": {
+   "layout": {
+    "sw": 390,
+    "group": [
+     350,
+     176
+    ],
+    "ratio": 1.983,
+    "nav": false,
+    "login": false,
+    "menu": true,
+    "focusable": 0,
+    "pillsClear": true,
+    "boxes": 3,
+    "cardRight": 289,
+    "phoneLeft": 290,
+    "links": [
+     "Features→/uk/features",
+     "Pricing→#pricing",
+     "Help→/uk/faq"
+    ]
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "dishSliding": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "added": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "count6": 0,
+     "orders15": 0,
+     "rowsShifted": 0
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -28.7,
+     "dishIn": true,
+     "dishSliding": false,
+     "slotSel": [
+      0,
+      1
+     ],
+     "added": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "count6": 1,
+     "orders15": 1,
+     "rowsShifted": 14.7
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -28.7,
+     "dishIn": true,
+     "dishSliding": false,
+     "slotSel": [
+      0,
+      1
+     ],
+     "added": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "count6": 0,
+     "orders15": 0,
+     "rowsShifted": 0
+    }
+   },
+   "lcp/cls": {
+    "lcp": [
+     {
+      "tag": "H1",
+      "cls": "hero-module__y7MSYa__title",
+      "size": 34544,
+      "t": 152
+     }
+    ],
+    "cls": 0,
+    "height": 676
+   }
+  },
+  "chromium 1440×700": {
+   "play rule": {
+    "atLoad": {
+     "phase": "start",
+     "shown": 0.06,
+     "animator": [
+      308
+     ],
+     "load": 237
+    },
+    "quick": "start",
+    "startsAfterMs": 407
+   }
+  },
+  "webkit 1440": {
+   "layout": {
+    "sw": 1440,
+    "group": [
+     952,
+     480
+    ],
+    "ratio": 1.983,
+    "nav": true,
+    "login": true,
+    "menu": false,
+    "focusable": 0,
+    "pillsClear": true,
+    "boxes": 3,
+    "cardRight": 974,
+    "phoneLeft": 979,
+    "links": [
+     "Features→/uk/features",
+     "Pricing→#pricing",
+     "Help→/uk/faq"
+    ]
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "dishSliding": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "added": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "count6": 0,
+     "orders15": 0,
+     "rowsShifted": 0
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "dishSliding": false,
+     "slotSel": [
+      0,
+      1
+     ],
+     "added": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "count6": 1,
+     "orders15": 1,
+     "rowsShifted": 40
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "dishSliding": false,
+     "slotSel": [
+      0,
+      1
+     ],
+     "added": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "count6": 0,
+     "orders15": 0,
+     "rowsShifted": 0
+    }
+   }
+  },
+  "webkit 768": {
+   "layout": {
+    "sw": 768,
+    "group": [
+     720,
+     363
+    ],
+    "ratio": 1.983,
+    "nav": true,
+    "login": true,
+    "menu": false,
+    "focusable": 0,
+    "pillsClear": true,
+    "boxes": 3,
+    "cardRight": 576,
+    "phoneLeft": 580,
+    "links": [
+     "Features→/uk/features",
+     "Pricing→#pricing",
+     "Help→/uk/faq"
+    ]
+   }
+  },
+  "webkit 390": {
+   "layout": {
+    "sw": 390,
+    "group": [
+     350,
+     176
+    ],
+    "ratio": 1.983,
+    "nav": false,
+    "login": false,
+    "menu": true,
+    "focusable": 0,
+    "pillsClear": true,
+    "boxes": 3,
+    "cardRight": 289,
+    "phoneLeft": 290,
+    "links": [
+     "Features→/uk/features",
+     "Pricing→#pricing",
+     "Help→/uk/faq"
+    ]
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "dishSliding": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "added": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "count6": 0,
+     "orders15": 0,
+     "rowsShifted": 0
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -28.7,
+     "dishIn": true,
+     "dishSliding": false,
+     "slotSel": [
+      0,
+      1
+     ],
+     "added": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "count6": 1,
+     "orders15": 1,
+     "rowsShifted": 14.7
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -28.7,
+     "dishIn": true,
+     "dishSliding": false,
+     "slotSel": [
+      0,
+      1
+     ],
+     "added": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "count6": 0,
+     "orders15": 0,
+     "rowsShifted": 0
+    }
+   }
+  },
+  "webkit 1440×700": {
+   "play rule": {
+    "atLoad": {
+     "phase": "start",
+     "shown": 0.06,
+     "animator": [
+      707
+     ],
+     "load": 398
+    },
+    "quick": "start",
+    "startsAfterMs": 407
+   }
+  },
+  "js": {
+   "sizes": {
+    "island": [
+     {
+      "file": "_1l0of2fv2k91_._.js",
+      "gz": 16026,
+      "raw": 140905,
+      "island": true,
+      "animator": false
+     },
+     {
+      "file": "components_public_landing_hero-animator_ts_05_kh10m-rkk7._.js",
+      "gz": 1008,
+      "raw": 1733,
+      "island": true,
+      "animator": true
+     }
+    ],
+    "animator": [
+     {
+      "file": "components_public_landing_hero-animator_ts_05_kh10m-rkk7._.js",
+      "gz": 1008,
+      "raw": 1733,
+      "island": true,
+      "animator": true
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,1121 @@
+{
+ "base": "http://localhost:3000",
+ "live": "http://hatchgrab.localhost:3000/uk",
+ "results": {
+  "chromium 1440": [
+   {
+    "name": "the visual 510 × 476 = 85% × 85% of before (600 × 560)",
+    "ok": true,
+    "detail": {
+     "vw": 85,
+     "vh": 85
+    }
+   },
+   {
+    "name": "the board 85% / 84.99% and the phone 85% / 85% of before — the same factor as the visual; the phone's tilt -3° (−3°)",
+    "ok": true,
+    "detail": {
+     "board": 85,
+     "boardH": 84.99,
+     "phone": 85,
+     "phoneH": 85
+    }
+   },
+   {
+    "name": "the board and phone overlap 24.65px = 4.83% of the visual's width (unchanged share ⇒ scaled with it)",
+    "ok": true,
+    "detail": {
+     "ov": 24.649999999999977
+    }
+   },
+   {
+    "name": "the visual centred in its column (grid; off by 0px)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "the text column unchanged: 520px wide at 805 (before 520 at 805)",
+    "ok": true,
+    "detail": {
+     "now": {
+      "w": 520,
+      "left": 805
+     },
+     "before": {
+      "w": 520,
+      "left": 805
+     }
+    }
+   },
+   {
+    "name": "the section 768 → 684px: 84px shorter, the visual's lost height 84px",
+    "ok": true,
+    "detail": {
+     "shorter": 84,
+     "lost": 84
+    }
+   },
+   {
+    "name": "nothing overflows: no sideways scroll (1440), nothing outside the section (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "CLS 0.0000 scrolling down the preview to the section and playing it (phase \"go\")",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": [],
+     "phase": "go"
+    }
+   }
+  ],
+  "chromium 768": [
+   {
+    "name": "the visual 374 × 390.02 = 85% × 85% of before (440 × 458.84)",
+    "ok": true,
+    "detail": {
+     "vw": 85,
+     "vh": 85
+    }
+   },
+   {
+    "name": "the board 84.99% / 85.02% and the phone 85% / 85% of before — the same factor as the visual; the phone's tilt -3° (−3°)",
+    "ok": true,
+    "detail": {
+     "board": 84.99,
+     "boardH": 85.02,
+     "phone": 85,
+     "phoneH": 85
+    }
+   },
+   {
+    "name": "the board and phone overlap 23.5px = 6.28% of the visual's width (unchanged share ⇒ scaled with it)",
+    "ok": true,
+    "detail": {
+     "ov": 23.5
+    }
+   },
+   {
+    "name": "the visual centred in its column (flex; off by 0px)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "the text column unchanged: 600px wide at 84 (before 600 at 84)",
+    "ok": true,
+    "detail": {
+     "now": {
+      "w": 600,
+      "left": 84
+     },
+     "before": {
+      "w": 600,
+      "left": 84
+     }
+    }
+   },
+   {
+    "name": "the section 810.81 → 741.98px: 68.83px shorter, the visual's lost height 68.82px",
+    "ok": true,
+    "detail": {
+     "shorter": 68.82999999999993,
+     "lost": 68.82
+    }
+   },
+   {
+    "name": "nothing overflows: no sideways scroll (768), nothing outside the section (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "CLS 0.0000 scrolling down the preview to the section and playing it (phase \"go\")",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": [],
+     "phase": "go"
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "the visual 297.5 × 310.25 = 85% × 85% of before (350 × 365)",
+    "ok": true,
+    "detail": {
+     "vw": 85,
+     "vh": 85
+    }
+   },
+   {
+    "name": "the board 85% / 84.99% and the phone 85% / 85% of before — the same factor as the visual; the phone's tilt -3° (−3°)",
+    "ok": true,
+    "detail": {
+     "board": 85,
+     "boardH": 84.99,
+     "phone": 85,
+     "phoneH": 85
+    }
+   },
+   {
+    "name": "the board and phone overlap 18.71px = 6.29% of the visual's width (unchanged share ⇒ scaled with it)",
+    "ok": true,
+    "detail": {
+     "ov": 18.710000000000008
+    }
+   },
+   {
+    "name": "the visual centred in its column (flex; off by 0px)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "the text column unchanged: 350px wide at 20 (before 350 at 20)",
+    "ok": true,
+    "detail": {
+     "now": {
+      "w": 350,
+      "left": 20
+     },
+     "before": {
+      "w": 350,
+      "left": 20
+     }
+    }
+   },
+   {
+    "name": "the section 776.16 → 721.41px: 54.75px shorter, the visual's lost height 54.75px",
+    "ok": true,
+    "detail": {
+     "shorter": 54.75,
+     "lost": 54.75
+    }
+   },
+   {
+    "name": "nothing overflows: no sideways scroll (390), nothing outside the section (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "CLS 0.0000 scrolling down the preview to the section and playing it (phase \"go\")",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": [],
+     "phase": "go"
+    }
+   }
+  ],
+  "chromium 1440×700": [
+   {
+    "name": "50% of the visual in view for 1.5s: \"armed\"; fully in view: plays 408ms later (the 400ms hold)",
+    "ok": true,
+    "detail": {
+     "part": {
+      "phase": "armed",
+      "shown": 0.5
+     },
+     "lag": 408
+    }
+   },
+   {
+    "name": "played end to end (timeline 5550ms): the menu page up (0), 8 rows shown, Place order (1), the phone at rest (1, 0px)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "menuY": 0,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1,
+     "end": 5550
+    }
+   }
+  ],
+  "chromium 768×1100": [
+   {
+    "name": "50% of the visual in view for 1.5s: \"armed\"; fully in view: plays 411ms later (the 400ms hold)",
+    "ok": true,
+    "detail": {
+     "part": {
+      "phase": "armed",
+      "shown": 0.5
+     },
+     "lag": 411
+    }
+   },
+   {
+    "name": "played end to end (timeline 5550ms): the menu page up (0), 8 rows shown, Place order (1), the phone at rest (1, 0px)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "menuY": 0,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1,
+     "end": 5550
+    }
+   }
+  ],
+  "chromium 390×900": [
+   {
+    "name": "50% of the visual in view for 1.5s: \"armed\"; fully in view: plays 408ms later (the 400ms hold)",
+    "ok": true,
+    "detail": {
+     "part": {
+      "phase": "armed",
+      "shown": 0.5
+     },
+     "lag": 408
+    }
+   },
+   {
+    "name": "played end to end (timeline 5550ms): the menu page up (0), 8 rows shown, Place order (1), the phone at rest (1, 0px)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "menuY": 0,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1,
+     "end": 5550
+    }
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "RTL (rtl): mirrored (true); the visual 85% of before, centred (0px); no sideways scroll (1440), nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "section": 684,
+     "visual": {
+      "w": 510,
+      "h": 476,
+      "l": 770,
+      "r": 1280
+     },
+     "text": {
+      "w": 520,
+      "left": 115
+     },
+     "board": {
+      "w": 298.34,
+      "h": 396.02,
+      "l": 981.66,
+      "r": 1280
+     },
+     "phone": {
+      "w": 246.64,
+      "h": 466.23,
+      "l": 759.67,
+      "r": 1006.31
+     },
+     "tilt": 3,
+     "centreOff": 0,
+     "display": "grid",
+     "dir": "rtl",
+     "sw": 1440,
+     "outside": []
+    }
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "RTL (rtl): mirrored (true); the visual 85% of before, centred (0px); no sideways scroll (390), nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "section": 721.41,
+     "visual": {
+      "w": 297.5,
+      "h": 310.25,
+      "l": 46.25,
+      "r": 343.75
+     },
+     "text": {
+      "w": 350,
+      "left": 20
+     },
+     "board": {
+      "w": 168.3,
+      "h": 223.31,
+      "l": 175.45,
+      "r": 343.75
+     },
+     "phone": {
+      "w": 164.43,
+      "h": 310.81,
+      "l": 29.73,
+      "r": 194.16
+     },
+     "tilt": 3,
+     "centreOff": 0,
+     "display": "flex",
+     "dir": "rtl",
+     "sw": 390,
+     "outside": []
+    }
+   }
+  ],
+  "chromium pseudo 1440": [
+   {
+    "name": "pseudo-localised: the visual 85% of before, centred (0px); no sideways scroll (1440), nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "section": 684,
+     "visual": {
+      "w": 510,
+      "h": 476,
+      "l": 160,
+      "r": 670
+     },
+     "text": {
+      "w": 520,
+      "left": 805
+     },
+     "board": {
+      "w": 298.34,
+      "h": 396.02,
+      "l": 160,
+      "r": 458.34
+     },
+     "phone": {
+      "w": 246.64,
+      "h": 466.23,
+      "l": 433.69,
+      "r": 680.33
+     },
+     "tilt": -3,
+     "centreOff": 0,
+     "display": "grid",
+     "dir": "ltr",
+     "sw": 1440,
+     "outside": []
+    }
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "pseudo-localised: the visual 85% of before, centred (0px); no sideways scroll (390), nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "section": 721.41,
+     "visual": {
+      "w": 297.5,
+      "h": 310.25,
+      "l": 46.25,
+      "r": 343.75
+     },
+     "text": {
+      "w": 350,
+      "left": 20
+     },
+     "board": {
+      "w": 168.3,
+      "h": 223.31,
+      "l": 46.25,
+      "r": 214.55
+     },
+     "phone": {
+      "w": 164.43,
+      "h": 310.81,
+      "l": 195.84,
+      "r": 360.27
+     },
+     "tilt": -3,
+     "centreOff": 0,
+     "display": "flex",
+     "dir": "ltr",
+     "sw": 390,
+     "outside": []
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "the visual 510 × 476 = 85% × 85% of before (600 × 560)",
+    "ok": true,
+    "detail": {
+     "vw": 85,
+     "vh": 85
+    }
+   },
+   {
+    "name": "the board 85% / 85.01% and the phone 85% / 85% of before — the same factor as the visual; the phone's tilt -3° (−3°)",
+    "ok": true,
+    "detail": {
+     "board": 85,
+     "boardH": 85.01,
+     "phone": 85,
+     "phoneH": 85
+    }
+   },
+   {
+    "name": "the board and phone overlap 24.65px = 4.83% of the visual's width (unchanged share ⇒ scaled with it)",
+    "ok": true,
+    "detail": {
+     "ov": 24.649999999999977
+    }
+   },
+   {
+    "name": "the visual centred in its column (grid; off by 0px)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "the text column unchanged: 520px wide at 805 (before 520 at 805)",
+    "ok": true,
+    "detail": {
+     "now": {
+      "w": 520,
+      "left": 805
+     },
+     "before": {
+      "w": 520,
+      "left": 805
+     }
+    }
+   },
+   {
+    "name": "the section 768 → 684px: 84px shorter, the visual's lost height 84px",
+    "ok": true,
+    "detail": {
+     "shorter": 84,
+     "lost": 84
+    }
+   },
+   {
+    "name": "nothing overflows: no sideways scroll (1440), nothing outside the section (0)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "webkit 768": [
+   {
+    "name": "the visual 374 × 390.02 = 85% × 85% of before (440 × 458.84)",
+    "ok": true,
+    "detail": {
+     "vw": 85,
+     "vh": 85
+    }
+   },
+   {
+    "name": "the board 84.99% / 84.98% and the phone 85% / 85% of before — the same factor as the visual; the phone's tilt -3° (−3°)",
+    "ok": true,
+    "detail": {
+     "board": 84.99,
+     "boardH": 84.98,
+     "phone": 85,
+     "phoneH": 85
+    }
+   },
+   {
+    "name": "the board and phone overlap 23.5px = 6.28% of the visual's width (unchanged share ⇒ scaled with it)",
+    "ok": true,
+    "detail": {
+     "ov": 23.5
+    }
+   },
+   {
+    "name": "the visual centred in its column (flex; off by 0px)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "the text column unchanged: 600px wide at 84 (before 600 at 84)",
+    "ok": true,
+    "detail": {
+     "now": {
+      "w": 600,
+      "left": 84
+     },
+     "before": {
+      "w": 600,
+      "left": 84
+     }
+    }
+   },
+   {
+    "name": "the section 810.81 → 741.98px: 68.83px shorter, the visual's lost height 68.82px",
+    "ok": true,
+    "detail": {
+     "shorter": 68.82999999999993,
+     "lost": 68.82
+    }
+   },
+   {
+    "name": "nothing overflows: no sideways scroll (768), nothing outside the section (0)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "the visual 297.5 × 310.25 = 85% × 85% of before (350 × 365)",
+    "ok": true,
+    "detail": {
+     "vw": 85,
+     "vh": 85
+    }
+   },
+   {
+    "name": "the board 85% / 84.99% and the phone 85% / 85% of before — the same factor as the visual; the phone's tilt -3° (−3°)",
+    "ok": true,
+    "detail": {
+     "board": 85,
+     "boardH": 84.99,
+     "phone": 85,
+     "phoneH": 85
+    }
+   },
+   {
+    "name": "the board and phone overlap 18.71px = 6.29% of the visual's width (unchanged share ⇒ scaled with it)",
+    "ok": true,
+    "detail": {
+     "ov": 18.710000000000008
+    }
+   },
+   {
+    "name": "the visual centred in its column (flex; off by 0px)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "the text column unchanged: 350px wide at 20 (before 350 at 20)",
+    "ok": true,
+    "detail": {
+     "now": {
+      "w": 350,
+      "left": 20
+     },
+     "before": {
+      "w": 350,
+      "left": 20
+     }
+    }
+   },
+   {
+    "name": "the section 776.16 → 721.41px: 54.75px shorter, the visual's lost height 54.75px",
+    "ok": true,
+    "detail": {
+     "shorter": 54.75,
+     "lost": 54.75
+    }
+   },
+   {
+    "name": "nothing overflows: no sideways scroll (390), nothing outside the section (0)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "webkit 1440×700": [
+   {
+    "name": "50% of the visual in view for 1.5s: \"armed\"; fully in view: plays 407ms later (the 400ms hold)",
+    "ok": true,
+    "detail": {
+     "part": {
+      "phase": "armed",
+      "shown": 0.5
+     },
+     "lag": 407
+    }
+   },
+   {
+    "name": "played end to end (timeline 5550ms): the menu page up (0), 8 rows shown, Place order (1), the phone at rest (1, 0px)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "menuY": 0,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1,
+     "end": 5550
+    }
+   }
+  ],
+  "webkit 768×1100": [
+   {
+    "name": "50% of the visual in view for 1.5s: \"armed\"; fully in view: plays 408ms later (the 400ms hold)",
+    "ok": true,
+    "detail": {
+     "part": {
+      "phase": "armed",
+      "shown": 0.5
+     },
+     "lag": 408
+    }
+   },
+   {
+    "name": "played end to end (timeline 5550ms): the menu page up (0), 8 rows shown, Place order (1), the phone at rest (1, 0px)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "menuY": 0,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1,
+     "end": 5550
+    }
+   }
+  ],
+  "webkit 390×900": [
+   {
+    "name": "50% of the visual in view for 1.5s: \"armed\"; fully in view: plays 407ms later (the 400ms hold)",
+    "ok": true,
+    "detail": {
+     "part": {
+      "phase": "armed",
+      "shown": 0.5
+     },
+     "lag": 407
+    }
+   },
+   {
+    "name": "played end to end (timeline 5550ms): the menu page up (0), 8 rows shown, Place order (1), the phone at rest (1, 0px)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "phone": 1,
+     "phoneY": 0,
+     "menuY": 0,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "order": 1,
+     "end": 5550
+    }
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "RTL (rtl): mirrored (true); the visual 85% of before, centred (0px); no sideways scroll (1440), nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "section": 684,
+     "visual": {
+      "w": 510,
+      "h": 476,
+      "l": 770,
+      "r": 1280
+     },
+     "text": {
+      "w": 520,
+      "left": 115
+     },
+     "board": {
+      "w": 298.34,
+      "h": 396.02,
+      "l": 981.66,
+      "r": 1280
+     },
+     "phone": {
+      "w": 246.64,
+      "h": 466.23,
+      "l": 759.67,
+      "r": 1006.31
+     },
+     "tilt": 3,
+     "centreOff": 0,
+     "display": "grid",
+     "dir": "rtl",
+     "sw": 1440,
+     "outside": []
+    }
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "RTL (rtl): mirrored (true); the visual 85% of before, centred (0px); no sideways scroll (390), nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "section": 721.41,
+     "visual": {
+      "w": 297.5,
+      "h": 310.25,
+      "l": 46.25,
+      "r": 343.75
+     },
+     "text": {
+      "w": 350,
+      "left": 20
+     },
+     "board": {
+      "w": 168.3,
+      "h": 223.3,
+      "l": 175.45,
+      "r": 343.75
+     },
+     "phone": {
+      "w": 164.43,
+      "h": 310.81,
+      "l": 29.73,
+      "r": 194.16
+     },
+     "tilt": 3,
+     "centreOff": 0,
+     "display": "flex",
+     "dir": "rtl",
+     "sw": 390,
+     "outside": []
+    }
+   }
+  ],
+  "webkit pseudo 1440": [
+   {
+    "name": "pseudo-localised: the visual 85% of before, centred (0px); no sideways scroll (1440), nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "section": 684,
+     "visual": {
+      "w": 510,
+      "h": 476,
+      "l": 160,
+      "r": 670
+     },
+     "text": {
+      "w": 520,
+      "left": 805
+     },
+     "board": {
+      "w": 298.34,
+      "h": 396.02,
+      "l": 160,
+      "r": 458.34
+     },
+     "phone": {
+      "w": 246.64,
+      "h": 466.23,
+      "l": 433.69,
+      "r": 680.33
+     },
+     "tilt": -3,
+     "centreOff": 0,
+     "display": "grid",
+     "dir": "ltr",
+     "sw": 1440,
+     "outside": []
+    }
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "pseudo-localised: the visual 85% of before, centred (0px); no sideways scroll (390), nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "section": 721.41,
+     "visual": {
+      "w": 297.5,
+      "h": 310.25,
+      "l": 46.25,
+      "r": 343.75
+     },
+     "text": {
+      "w": 350,
+      "left": 20
+     },
+     "board": {
+      "w": 168.3,
+      "h": 223.31,
+      "l": 46.25,
+      "r": 214.55
+     },
+     "phone": {
+      "w": 164.43,
+      "h": 310.81,
+      "l": 195.84,
+      "r": 360.27
+     },
+     "tilt": -3,
+     "centreOff": 0,
+     "display": "flex",
+     "dir": "ltr",
+     "sw": 390,
+     "outside": []
+    }
+   }
+  ],
+  "live": [
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 1440: the same size as before (1440 × 4760) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 390: the same size as before (390 × 6886) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium 1440": {
+   "after": {
+    "section": 684,
+    "visual": {
+     "w": 510,
+     "h": 476,
+     "l": 160,
+     "r": 670
+    },
+    "text": {
+     "w": 520,
+     "left": 805
+    },
+    "board": {
+     "w": 298.34,
+     "h": 396.02,
+     "l": 160,
+     "r": 458.34
+    },
+    "phone": {
+     "w": 246.64,
+     "h": 466.23,
+     "l": 433.69,
+     "r": 680.33
+    },
+    "tilt": -3,
+    "centreOff": 0,
+    "display": "grid",
+    "dir": "ltr",
+    "sw": 1440,
+    "outside": []
+   },
+   "overlapShare": 4.83,
+   "timelineMs": 5550
+  },
+  "chromium 768": {
+   "after": {
+    "section": 741.98,
+    "visual": {
+     "w": 374,
+     "h": 390.02,
+     "l": 197,
+     "r": 571
+    },
+    "text": {
+     "w": 600,
+     "left": 84
+    },
+    "board": {
+     "w": 211.56,
+     "h": 280.91,
+     "l": 197,
+     "r": 408.56
+    },
+    "phone": {
+     "w": 206.71,
+     "h": 390.73,
+     "l": 385.06,
+     "r": 591.77
+    },
+    "tilt": -3,
+    "centreOff": 0,
+    "display": "flex",
+    "dir": "ltr",
+    "sw": 768,
+    "outside": []
+   },
+   "overlapShare": 6.28,
+   "timelineMs": 5550
+  },
+  "chromium 390": {
+   "after": {
+    "section": 721.41,
+    "visual": {
+     "w": 297.5,
+     "h": 310.25,
+     "l": 46.25,
+     "r": 343.75
+    },
+    "text": {
+     "w": 350,
+     "left": 20
+    },
+    "board": {
+     "w": 168.3,
+     "h": 223.31,
+     "l": 46.25,
+     "r": 214.55
+    },
+    "phone": {
+     "w": 164.43,
+     "h": 310.81,
+     "l": 195.84,
+     "r": 360.27
+    },
+    "tilt": -3,
+    "centreOff": 0,
+    "display": "flex",
+    "dir": "ltr",
+    "sw": 390,
+    "outside": []
+   },
+   "overlapShare": 6.29,
+   "timelineMs": 5550
+  },
+  "webkit 1440": {
+   "after": {
+    "section": 684,
+    "visual": {
+     "w": 510,
+     "h": 476,
+     "l": 160,
+     "r": 670
+    },
+    "text": {
+     "w": 520,
+     "left": 805
+    },
+    "board": {
+     "w": 298.34,
+     "h": 396.02,
+     "l": 160,
+     "r": 458.34
+    },
+    "phone": {
+     "w": 246.64,
+     "h": 466.23,
+     "l": 433.69,
+     "r": 680.33
+    },
+    "tilt": -3,
+    "centreOff": 0,
+    "display": "grid",
+    "dir": "ltr",
+    "sw": 1440,
+    "outside": []
+   },
+   "overlapShare": 4.83,
+   "timelineMs": 5550
+  },
+  "webkit 768": {
+   "after": {
+    "section": 741.98,
+    "visual": {
+     "w": 374,
+     "h": 390.02,
+     "l": 197,
+     "r": 571
+    },
+    "text": {
+     "w": 600,
+     "left": 84
+    },
+    "board": {
+     "w": 211.56,
+     "h": 280.77,
+     "l": 197,
+     "r": 408.56
+    },
+    "phone": {
+     "w": 206.71,
+     "h": 390.73,
+     "l": 385.06,
+     "r": 591.77
+    },
+    "tilt": -3,
+    "centreOff": 0,
+    "display": "flex",
+    "dir": "ltr",
+    "sw": 768,
+    "outside": []
+   },
+   "overlapShare": 6.28,
+   "timelineMs": 5550
+  },
+  "webkit 390": {
+   "after": {
+    "section": 721.41,
+    "visual": {
+     "w": 297.5,
+     "h": 310.25,
+     "l": 46.25,
+     "r": 343.75
+    },
+    "text": {
+     "w": 350,
+     "left": 20
+    },
+    "board": {
+     "w": 168.3,
+     "h": 223.31,
+     "l": 46.25,
+     "r": 214.55
+    },
+    "phone": {
+     "w": 164.43,
+     "h": 310.81,
+     "l": 195.84,
+     "r": 360.27
+    },
+    "tilt": -3,
+    "centreOff": 0,
+    "display": "flex",
+    "dir": "ltr",
+    "sw": 390,
+    "outside": []
+   },
+   "overlapShare": 6.29,
+   "timelineMs": 5550
+  }
+ }
+}

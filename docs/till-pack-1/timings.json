@@ -1,18 +1,18 @@
 {
  "n": 40,
- "measured": "2026-11-25T13:36:52.820Z",
+ "measured": "2026-11-25T20:55:17.399Z",
  "ms_per_write": {
-  "insert_accepted_off": 0.797,
-  "insert_accepted_on": 7.418,
-  "insert_pending_off": 0.548,
-  "insert_pending_on": 0.481,
-  "accept_off": 0.309,
-  "accept_on": 4.543,
-  "payment_off": 0.385,
-  "payment_on": 2.527,
-  "kitchen_move_off": 0.283,
-  "kitchen_move_on": 0.958,
-  "edit_sealed_off": 0.69,
-  "edit_sealed_on": 9.142
+  "insert_accepted_off": 0.812,
+  "insert_accepted_on": 6.102,
+  "insert_pending_off": 0.487,
+  "insert_pending_on": 0.511,
+  "accept_off": 0.276,
+  "accept_on": 4.098,
+  "payment_off": 0.386,
+  "payment_on": 2.652,
+  "kitchen_move_off": 0.321,
+  "kitchen_move_on": 1.022,
+  "edit_sealed_off": 0.761,
+  "edit_sealed_on": 9.355
  }
 }

@@ -1,0 +1,1212 @@
+{
+ "mode": "http://localhost:3000",
+ "results": {
+  "registry": [
+   {
+    "name": "every one of the 58 language bases in LOCALES is classified once (Caveat: 39; not: 19)",
+    "ok": true,
+    "detail": {
+     "missing": [],
+     "both": []
+    }
+   },
+   {
+    "name": "no handwriting entry names a base LOCALES does not have",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "server": [
+   {
+    "name": "chalkboard answers 200",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "chalkboard?lang=pl answers 200",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "chalkboard?lang=ru answers 200",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "chalkboard?lang=el answers 200",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "chalkboard?lang=ja answers 200",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "chalkboard?lang=ur&dir=rtl answers 200",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "chalkboard?pseudo=1 answers 200",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "what-it-does answers 200",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "what-it-does?lang=pl answers 200",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "what-it-does?lang=ru answers 200",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "what-it-does?lang=el answers 200",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "what-it-does?lang=ja answers 200",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "what-it-does?lang=ur&dir=rtl answers 200",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "what-it-does?pseudo=1 answers 200",
+    "ok": true,
+    "detail": 200
+   }
+  ],
+  "chromium": [
+   {
+    "name": "chalkboard (?below=1): at load no animator chunk and no Caveat file (33 scripts, 1287.8 KB gzipped — dev build)",
+    "ok": true,
+    "detail": {
+     "animator": [],
+     "loaderStubs": [],
+     "caveat": 0,
+     "jsGzKB": 1287.8,
+     "scripts": 33
+    }
+   },
+   {
+    "name": "chalkboard: within 800px — the animator chunk requested (components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js 1.71 KB gz) and Caveat (1 file)",
+    "ok": true,
+    "detail": {
+     "anim": [
+      {
+       "phase": "approach",
+       "file": "components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js",
+       "gz": 1747,
+       "animator": true,
+       "stub": false
+      }
+     ],
+     "cav": [
+      {
+       "phase": "approach",
+       "url": "http://localhost:3000/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+      }
+     ]
+    }
+   },
+   {
+    "name": "what-it-does (?below=1): at load no animator chunk and no Caveat file (30 scripts, 1185.3 KB gzipped — dev build)",
+    "ok": true,
+    "detail": {
+     "animator": [],
+     "loaderStubs": [
+      "components_public_landing_what-it-does-animator_ts_0a2ox7qzo-23o._.js 339 B gz"
+     ],
+     "caveat": 0,
+     "jsGzKB": 1185.3,
+     "scripts": 30
+    }
+   },
+   {
+    "name": "what-it-does: within 800px — the animator chunk requested (components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js 1.59 KB gz) and Caveat (1 file)",
+    "ok": true,
+    "detail": {
+     "anim": [
+      {
+       "phase": "approach",
+       "file": "components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js",
+       "gz": 1627,
+       "animator": true,
+       "stub": false
+      }
+     ],
+     "cav": [
+      {
+       "phase": "approach",
+       "url": "http://localhost:3000/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+      }
+     ]
+    }
+   },
+   {
+    "name": "chalkboard ?lang=en-GB: Caveat subset files fetched = [latin] (expected [latin]); data-hand=\"caveat\"",
+    "ok": true,
+    "detail": {
+     "got": [
+      "latin"
+     ],
+     "hand": "caveat"
+    }
+   },
+   {
+    "name": "what-it-does ?lang=en-GB: Caveat subset files fetched = [latin] (expected [latin]); data-hand=\"caveat\"",
+    "ok": true,
+    "detail": {
+     "got": [
+      "latin"
+     ],
+     "hand": "caveat"
+    }
+   },
+   {
+    "name": "chalkboard ?lang=pl: Caveat subset files fetched = [latin, latin-ext] (expected [latin, latin-ext]); data-hand=\"caveat\"",
+    "ok": true,
+    "detail": {
+     "got": [
+      "latin",
+      "latin-ext"
+     ],
+     "hand": "caveat"
+    }
+   },
+   {
+    "name": "what-it-does ?lang=pl: Caveat subset files fetched = [latin, latin-ext] (expected [latin, latin-ext]); data-hand=\"caveat\"",
+    "ok": true,
+    "detail": {
+     "got": [
+      "latin",
+      "latin-ext"
+     ],
+     "hand": "caveat"
+    }
+   },
+   {
+    "name": "chalkboard ?lang=ru: Caveat subset files fetched = [cyrillic, latin] (expected [cyrillic, latin]); data-hand=\"caveat\"",
+    "ok": true,
+    "detail": {
+     "got": [
+      "cyrillic",
+      "latin"
+     ],
+     "hand": "caveat"
+    }
+   },
+   {
+    "name": "what-it-does ?lang=ru: Caveat subset files fetched = [cyrillic, latin] (expected [cyrillic, latin]); data-hand=\"caveat\"",
+    "ok": true,
+    "detail": {
+     "got": [
+      "cyrillic",
+      "latin"
+     ],
+     "hand": "caveat"
+    }
+   },
+   {
+    "name": "chalkboard ?lang=el: Caveat subset files fetched = [none] (expected [none]); data-hand=\"none\"",
+    "ok": true,
+    "detail": {
+     "got": [],
+     "hand": "none"
+    }
+   },
+   {
+    "name": "what-it-does ?lang=el: Caveat subset files fetched = [none] (expected [none]); data-hand=\"none\"",
+    "ok": true,
+    "detail": {
+     "got": [],
+     "hand": "none"
+    }
+   },
+   {
+    "name": "chalkboard ?lang=ja: Caveat subset files fetched = [none] (expected [none]); data-hand=\"none\"",
+    "ok": true,
+    "detail": {
+     "got": [],
+     "hand": "none"
+    }
+   },
+   {
+    "name": "what-it-does ?lang=ja: Caveat subset files fetched = [none] (expected [none]); data-hand=\"none\"",
+    "ok": true,
+    "detail": {
+     "got": [],
+     "hand": "none"
+    }
+   },
+   {
+    "name": "chalkboard ?lang=ur&dir=rtl: Caveat subset files fetched = [none] (expected [none]); data-hand=\"none\"",
+    "ok": true,
+    "detail": {
+     "got": [],
+     "hand": "none"
+    }
+   },
+   {
+    "name": "what-it-does ?lang=ur&dir=rtl: Caveat subset files fetched = [none] (expected [none]); data-hand=\"none\"",
+    "ok": true,
+    "detail": {
+     "got": [],
+     "hand": "none"
+    }
+   },
+   {
+    "name": "chalkboard with Save-Data: never armed, no animator chunk requested, the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": "final",
+      "cards": []
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "what-it-does with Save-Data: never armed, no animator chunk requested, the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": null,
+      "cards": [
+       "final",
+       "final",
+       "final",
+       "final",
+       "final",
+       "final"
+      ]
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "chalkboard with 2G: never armed, no animator chunk requested, the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": "final",
+      "cards": []
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "what-it-does with 2G: never armed, no animator chunk requested, the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": null,
+      "cards": [
+       "final",
+       "final",
+       "final",
+       "final",
+       "final",
+       "final"
+      ]
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "chalkboard with reduced motion: never armed, no animator chunk requested, the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": "final",
+      "cards": []
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "what-it-does with reduced motion: never armed, no animator chunk requested, the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": null,
+      "cards": [
+       "final",
+       "final",
+       "final",
+       "final",
+       "final",
+       "final"
+      ]
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "chalkboard at 1440: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "what-it-does at 1440: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "chalkboard at 390: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "what-it-does at 390: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "chalkboard RTL at 1440: mirrored (dir rtl, camOnRight true, cardLeftOfBoard true, arrowScale -1 1, arrowShown true, camInView true)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "camOnRight": true,
+     "cardLeftOfBoard": true,
+     "arrowScale": "-1 1",
+     "arrowShown": true,
+     "camInView": true
+    }
+   },
+   {
+    "name": "what-it-does RTL at 1440: mirrored (dir rtl, phoneLeftOfPost true, arrowScale -1 1, timesRightOfCapacity true, oneColumn false)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneLeftOfPost": true,
+     "arrowScale": "-1 1",
+     "timesRightOfCapacity": true,
+     "oneColumn": false
+    }
+   },
+   {
+    "name": "chalkboard RTL at 390: mirrored (dir rtl, camOnRight true, cardLeftOfBoard false, arrowScale -1 1, arrowShown false, camInView true)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "camOnRight": true,
+     "cardLeftOfBoard": false,
+     "arrowScale": "-1 1",
+     "arrowShown": false,
+     "camInView": true
+    }
+   },
+   {
+    "name": "what-it-does RTL at 390: mirrored (dir rtl, phoneLeftOfPost true, arrowScale -1 1, timesRightOfCapacity false, oneColumn true)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneLeftOfPost": true,
+     "arrowScale": "-1 1",
+     "timesRightOfCapacity": false,
+     "oneColumn": true
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 320: no sideways scroll (320), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 320,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 320: no sideways scroll (320), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 320,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 390: no sideways scroll (390), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 390: no sideways scroll (390), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 760: no sideways scroll (760), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 760,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 760: no sideways scroll (760), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 760,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 940: no sideways scroll (940), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 940,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 940: no sideways scroll (940), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 940,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 1200: no sideways scroll (1200), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1200,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 1200: no sideways scroll (1200), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1200,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 1440: no sideways scroll (1440), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 1440: no sideways scroll (1440), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   }
+  ],
+  "webkit": [
+   {
+    "name": "chalkboard (?below=1): at load no animator chunk and no Caveat file (33 scripts, 1287.8 KB gzipped — dev build)",
+    "ok": true,
+    "detail": {
+     "animator": [],
+     "loaderStubs": [],
+     "caveat": 0,
+     "jsGzKB": 1287.8,
+     "scripts": 33
+    }
+   },
+   {
+    "name": "chalkboard: within 800px — the animator chunk requested (components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js 1.71 KB gz) and Caveat (1 file)",
+    "ok": true,
+    "detail": {
+     "anim": [
+      {
+       "phase": "approach",
+       "file": "components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js",
+       "gz": 1747,
+       "animator": true,
+       "stub": false
+      }
+     ],
+     "cav": [
+      {
+       "phase": "approach",
+       "url": "http://localhost:3000/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+      }
+     ]
+    }
+   },
+   {
+    "name": "what-it-does (?below=1): at load no animator chunk and no Caveat file (30 scripts, 1185.3 KB gzipped — dev build)",
+    "ok": true,
+    "detail": {
+     "animator": [],
+     "loaderStubs": [
+      "components_public_landing_what-it-does-animator_ts_0a2ox7qzo-23o._.js 339 B gz"
+     ],
+     "caveat": 0,
+     "jsGzKB": 1185.3,
+     "scripts": 30
+    }
+   },
+   {
+    "name": "what-it-does: within 800px — the animator chunk requested (components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js 1.59 KB gz) and Caveat (1 file)",
+    "ok": true,
+    "detail": {
+     "anim": [
+      {
+       "phase": "approach",
+       "file": "components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js",
+       "gz": 1627,
+       "animator": true,
+       "stub": false
+      }
+     ],
+     "cav": [
+      {
+       "phase": "approach",
+       "url": "http://localhost:3000/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+      }
+     ]
+    }
+   },
+   {
+    "name": "chalkboard ?lang=en-GB: Caveat subset files fetched = [latin] (expected [latin]); data-hand=\"caveat\"",
+    "ok": true,
+    "detail": {
+     "got": [
+      "latin"
+     ],
+     "hand": "caveat"
+    }
+   },
+   {
+    "name": "what-it-does ?lang=en-GB: Caveat subset files fetched = [latin] (expected [latin]); data-hand=\"caveat\"",
+    "ok": true,
+    "detail": {
+     "got": [
+      "latin"
+     ],
+     "hand": "caveat"
+    }
+   },
+   {
+    "name": "chalkboard ?lang=pl: Caveat subset files fetched = [latin, latin-ext] (expected [latin, latin-ext]); data-hand=\"caveat\"",
+    "ok": true,
+    "detail": {
+     "got": [
+      "latin",
+      "latin-ext"
+     ],
+     "hand": "caveat"
+    }
+   },
+   {
+    "name": "what-it-does ?lang=pl: Caveat subset files fetched = [latin, latin-ext] (expected [latin, latin-ext]); data-hand=\"caveat\"",
+    "ok": true,
+    "detail": {
+     "got": [
+      "latin",
+      "latin-ext"
+     ],
+     "hand": "caveat"
+    }
+   },
+   {
+    "name": "chalkboard ?lang=ru: Caveat subset files fetched = [cyrillic, latin] (expected [cyrillic, latin]); data-hand=\"caveat\"",
+    "ok": true,
+    "detail": {
+     "got": [
+      "cyrillic",
+      "latin"
+     ],
+     "hand": "caveat"
+    }
+   },
+   {
+    "name": "what-it-does ?lang=ru: Caveat subset files fetched = [cyrillic, latin] (expected [cyrillic, latin]); data-hand=\"caveat\"",
+    "ok": true,
+    "detail": {
+     "got": [
+      "cyrillic",
+      "latin"
+     ],
+     "hand": "caveat"
+    }
+   },
+   {
+    "name": "chalkboard ?lang=el: Caveat subset files fetched = [none] (expected [none]); data-hand=\"none\"",
+    "ok": true,
+    "detail": {
+     "got": [],
+     "hand": "none"
+    }
+   },
+   {
+    "name": "what-it-does ?lang=el: Caveat subset files fetched = [none] (expected [none]); data-hand=\"none\"",
+    "ok": true,
+    "detail": {
+     "got": [],
+     "hand": "none"
+    }
+   },
+   {
+    "name": "chalkboard ?lang=ja: Caveat subset files fetched = [none] (expected [none]); data-hand=\"none\"",
+    "ok": true,
+    "detail": {
+     "got": [],
+     "hand": "none"
+    }
+   },
+   {
+    "name": "what-it-does ?lang=ja: Caveat subset files fetched = [none] (expected [none]); data-hand=\"none\"",
+    "ok": true,
+    "detail": {
+     "got": [],
+     "hand": "none"
+    }
+   },
+   {
+    "name": "chalkboard ?lang=ur&dir=rtl: Caveat subset files fetched = [none] (expected [none]); data-hand=\"none\"",
+    "ok": true,
+    "detail": {
+     "got": [],
+     "hand": "none"
+    }
+   },
+   {
+    "name": "what-it-does ?lang=ur&dir=rtl: Caveat subset files fetched = [none] (expected [none]); data-hand=\"none\"",
+    "ok": true,
+    "detail": {
+     "got": [],
+     "hand": "none"
+    }
+   },
+   {
+    "name": "chalkboard with Save-Data: never armed, no animator chunk requested, the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": "final",
+      "cards": []
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "what-it-does with Save-Data: never armed, no animator chunk requested, the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": null,
+      "cards": [
+       "final",
+       "final",
+       "final",
+       "final",
+       "final",
+       "final"
+      ]
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "chalkboard with 2G: never armed, no animator chunk requested, the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": "final",
+      "cards": []
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "what-it-does with 2G: never armed, no animator chunk requested, the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": null,
+      "cards": [
+       "final",
+       "final",
+       "final",
+       "final",
+       "final",
+       "final"
+      ]
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "chalkboard with reduced motion: never armed, no animator chunk requested, the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": "final",
+      "cards": []
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "what-it-does with reduced motion: never armed, no animator chunk requested, the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": null,
+      "cards": [
+       "final",
+       "final",
+       "final",
+       "final",
+       "final",
+       "final"
+      ]
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "chalkboard at 1440: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "what-it-does at 1440: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "chalkboard at 390: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "what-it-does at 390: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "chalkboard RTL at 1440: mirrored (dir rtl, camOnRight true, cardLeftOfBoard true, arrowScale -1 1, arrowShown true, camInView true)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "camOnRight": true,
+     "cardLeftOfBoard": true,
+     "arrowScale": "-1 1",
+     "arrowShown": true,
+     "camInView": true
+    }
+   },
+   {
+    "name": "what-it-does RTL at 1440: mirrored (dir rtl, phoneLeftOfPost true, arrowScale -1 1, timesRightOfCapacity true, oneColumn false)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneLeftOfPost": true,
+     "arrowScale": "-1 1",
+     "timesRightOfCapacity": true,
+     "oneColumn": false
+    }
+   },
+   {
+    "name": "chalkboard RTL at 390: mirrored (dir rtl, camOnRight true, cardLeftOfBoard false, arrowScale -1 1, arrowShown false, camInView true)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "camOnRight": true,
+     "cardLeftOfBoard": false,
+     "arrowScale": "-1 1",
+     "arrowShown": false,
+     "camInView": true
+    }
+   },
+   {
+    "name": "what-it-does RTL at 390: mirrored (dir rtl, phoneLeftOfPost true, arrowScale -1 1, timesRightOfCapacity false, oneColumn true)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneLeftOfPost": true,
+     "arrowScale": "-1 1",
+     "timesRightOfCapacity": false,
+     "oneColumn": true
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 320: no sideways scroll (320), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 320,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 320: no sideways scroll (320), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 320,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 390: no sideways scroll (390), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 390: no sideways scroll (390), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 760: no sideways scroll (760), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 760,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 760: no sideways scroll (760), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 760,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 940: no sideways scroll (940), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 940,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 940: no sideways scroll (940), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 940,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 1200: no sideways scroll (1200), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1200,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 1200: no sideways scroll (1200), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1200,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 1440: no sideways scroll (1440), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 1440: no sideways scroll (1440), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium": {
+   "network chalkboard": {
+    "atLoad": {
+     "animator": [],
+     "loaderStubs": [],
+     "caveat": 0,
+     "jsGzKB": 1287.8,
+     "scripts": 33
+    },
+    "animatorOnApproach": [
+     {
+      "file": "components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js",
+      "gzKB": 1.71
+     }
+    ],
+    "caveatOnApproach": [
+     "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+    ]
+   },
+   "network what-it-does": {
+    "atLoad": {
+     "animator": [],
+     "loaderStubs": [
+      "components_public_landing_what-it-does-animator_ts_0a2ox7qzo-23o._.js 339 B gz"
+     ],
+     "caveat": 0,
+     "jsGzKB": 1185.3,
+     "scripts": 30
+    },
+    "animatorOnApproach": [
+     {
+      "file": "components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js",
+      "gzKB": 1.59
+     }
+    ],
+    "caveatOnApproach": [
+     "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+    ]
+   },
+   "subsets chalkboard en-GB": [
+    "latin"
+   ],
+   "subsets what-it-does en-GB": [
+    "latin"
+   ],
+   "subsets chalkboard pl": [
+    "latin",
+    "latin-ext"
+   ],
+   "subsets what-it-does pl": [
+    "latin",
+    "latin-ext"
+   ],
+   "subsets chalkboard ru": [
+    "cyrillic",
+    "latin"
+   ],
+   "subsets what-it-does ru": [
+    "cyrillic",
+    "latin"
+   ],
+   "subsets chalkboard el": [],
+   "subsets what-it-does el": [],
+   "subsets chalkboard ja": [],
+   "subsets what-it-does ja": [],
+   "subsets chalkboard ur": [],
+   "subsets what-it-does ur": [],
+   "cls chalkboard 1440": 0,
+   "cls what-it-does 1440": 0,
+   "cls chalkboard 390": 0,
+   "cls what-it-does 390": 0
+  },
+  "webkit": {
+   "network chalkboard": {
+    "atLoad": {
+     "animator": [],
+     "loaderStubs": [],
+     "caveat": 0,
+     "jsGzKB": 1287.8,
+     "scripts": 33
+    },
+    "animatorOnApproach": [
+     {
+      "file": "components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js",
+      "gzKB": 1.71
+     }
+    ],
+    "caveatOnApproach": [
+     "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+    ]
+   },
+   "network what-it-does": {
+    "atLoad": {
+     "animator": [],
+     "loaderStubs": [
+      "components_public_landing_what-it-does-animator_ts_0a2ox7qzo-23o._.js 339 B gz"
+     ],
+     "caveat": 0,
+     "jsGzKB": 1185.3,
+     "scripts": 30
+    },
+    "animatorOnApproach": [
+     {
+      "file": "components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js",
+      "gzKB": 1.59
+     }
+    ],
+    "caveatOnApproach": [
+     "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+    ]
+   },
+   "subsets chalkboard en-GB": [
+    "latin"
+   ],
+   "subsets what-it-does en-GB": [
+    "latin"
+   ],
+   "subsets chalkboard pl": [
+    "latin",
+    "latin-ext"
+   ],
+   "subsets what-it-does pl": [
+    "latin",
+    "latin-ext"
+   ],
+   "subsets chalkboard ru": [
+    "cyrillic",
+    "latin"
+   ],
+   "subsets what-it-does ru": [
+    "cyrillic",
+    "latin"
+   ],
+   "subsets chalkboard el": [],
+   "subsets what-it-does el": [],
+   "subsets chalkboard ja": [],
+   "subsets what-it-does ja": [],
+   "subsets chalkboard ur": [],
+   "subsets what-it-does ur": [],
+   "cls chalkboard 1440": 0,
+   "cls what-it-does 1440": 0,
+   "cls chalkboard 390": 0,
+   "cls what-it-does 390": 0
+  }
+ }
+}

@@ -1,0 +1,3286 @@
+{
+ "base": "http://localhost:3000",
+ "hg": "http://hatchgrab.localhost:3000",
+ "live": "http://hatchgrab.localhost:3000/uk",
+ "results": {
+  "files": [
+   {
+    "name": "the live pop-up (components/landing/DemoUpload.tsx, DemoModalBody.tsx), components/menu, the frame, app/(public), app/api/demo and the messages are unchanged against HEAD (git diff)",
+    "ok": true
+   },
+   {
+    "name": "the new sections use <LandingCta> (the new pop-up), not <DemoCta>",
+    "ok": true
+   }
+  ],
+  "server": [
+   {
+    "name": "http://localhost:3000/dev/landing-preview → 200",
+    "ok": true
+   },
+   {
+    "name": "http://localhost:3000/dev/landing-preview?country=ae → 200",
+    "ok": true
+   },
+   {
+    "name": "http://localhost:3000/dev/landing-preview?pseudo=1 → 200",
+    "ok": true
+   },
+   {
+    "name": "http://localhost:3000/dev/hero-section → 200",
+    "ok": true
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/dev/landing-preview → 200",
+    "ok": true
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/uk → 200",
+    "ok": true
+   }
+  ],
+  "links": [
+   {
+    "name": "\"Got a question? Send us a message\" → /contact?topic=General%20Enquiry (the HatchGrab footer's Contact: /contact?topic=General%20Enquiry)",
+    "ok": true,
+    "detail": {
+     "where": "closing",
+     "text": "Send us a message",
+     "href": "/contact?topic=General%20Enquiry"
+    }
+   },
+   {
+    "name": "every link in the new header, sections and footer leads to a HatchGrab page (13 addresses checked, plus 210 country-picker links): 0 Village Foodie / broken",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/contact?topic=General%20Enquiry on a HatchGrab address: \"Support | HatchGrab\"",
+    "ok": true
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "the trust card: white (rgb(255, 255, 255)), 16px rounded, 1px solid, centred on the page (0.0px off), \"🎁 First 3 months…\" bold (700), the ticks orange",
+    "ok": true,
+    "detail": {
+     "w": 811.34375,
+     "content": 811.34375,
+     "left": 314.328125,
+     "right": 314.328125,
+     "bg": "rgb(255, 255, 255)",
+     "radius": "16px",
+     "border": "1px solid",
+     "freeText": "🎁 First 3 months completely free, everything unlocked",
+     "freeWeight": "700",
+     "tickTexts": [
+      "✓ No card needed",
+      "✓ Cancel anytime, no contract"
+     ],
+     "tickColours": [
+      "rgb(242, 107, 29)",
+      "rgb(242, 107, 29)"
+     ],
+     "tickTextColour": "rgb(107, 114, 128)",
+     "rows": [
+      {
+       "n": 3,
+       "off": 0
+      }
+     ],
+     "freeLines": [
+      -181
+     ],
+     "sw": 1440
+    }
+   },
+   {
+    "name": "laptop: all three on one row (3 item(s)), the card sized to it (811.3 vs 811.3)",
+    "ok": true,
+    "detail": {
+     "w": 811.34375,
+     "content": 811.34375,
+     "left": 314.328125,
+     "right": 314.328125,
+     "bg": "rgb(255, 255, 255)",
+     "radius": "16px",
+     "border": "1px solid",
+     "freeText": "🎁 First 3 months completely free, everything unlocked",
+     "freeWeight": "700",
+     "tickTexts": [
+      "✓ No card needed",
+      "✓ Cancel anytime, no contract"
+     ],
+     "tickColours": [
+      "rgb(242, 107, 29)",
+      "rgb(242, 107, 29)"
+     ],
+     "tickTextColour": "rgb(107, 114, 128)",
+     "rows": [
+      {
+       "n": 3,
+       "off": 0
+      }
+     ],
+     "freeLines": [
+      -181
+     ],
+     "sw": 1440
+    }
+   },
+   {
+    "name": "no sideways scroll (1440)",
+    "ok": true
+   },
+   {
+    "name": "the drop bar: 520 × 76.0px, rgb(255, 255, 255), 1px solid; the camera, \"Drag your menu photo here\" (700, navy), the orange pill \"Choose Photo\" (the phone button's words: \"Choose Photo\") 13px from the end",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "w": 520,
+     "h": 76,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1px solid",
+     "radius": "16px",
+     "lead": "Drag your menu photo here",
+     "leadWeight": "700",
+     "leadColour": "rgb(15, 36, 64)",
+     "icon": true,
+     "iconLeft": 21,
+     "btnText": "Choose Photo",
+     "btnBg": "rgb(242, 107, 29)",
+     "btnRadius": true,
+     "btnEndGap": 13,
+     "phoneBtnText": "Choose Photo",
+     "phoneBtnShown": false,
+     "sw": 1440
+    }
+   },
+   {
+    "name": "its \"Choose Photo\" button opens the new \"Upload your menu\" pop-up (\"Upload your menu\", Photo mode: Photo or PDF:true), no file picker (true), not the live pop-up",
+    "ok": true
+   },
+   {
+    "name": "a click elsewhere on the bar opens the new \"Upload your menu\" pop-up (\"Upload your menu\", Photo mode: Photo or PDF:true), no file picker (true), not the live pop-up",
+    "ok": true
+   },
+   {
+    "name": "a image/png dropped on the bar opens the new pop-up on it (\"✓ menu.png\")",
+    "ok": true,
+    "detail": "✓ menu.png"
+   },
+   {
+    "name": "a text/plain dropped on the bar opens the new pop-up empty (the live accept rule: an image or a .pdf; file shown: none)",
+    "ok": true,
+    "detail": null
+   },
+   {
+    "name": "every visible \"Try free\" / \"Upload my menu\" opens the new pop-up and never the live one (header:\"Try free\", hero:\"Upload my menu →\", chalkboard:\"Choose Photo\", pricing:\"Try free\", pricing:\"Try free\", pricing:\"Try free\", closing:\"Upload my menu →\")",
+    "ok": true,
+    "detail": [
+     {
+      "i": 0,
+      "text": "Try free",
+      "where": "header",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 1,
+      "text": "Upload my menu →",
+      "where": "hero",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 2,
+      "text": "Choose Photo",
+      "where": "chalkboard",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 4,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 5,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 6,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 7,
+      "text": "Upload my menu →",
+      "where": "closing",
+      "visible": true,
+      "np": true,
+      "live": false
+     }
+    ]
+   },
+   {
+    "name": "the pop-up: \"Upload your menu\", \"See it as an ordering page in under 60 seconds.\", the switch (Photo or PDF:true | Paste text:false), the area (camera, \"Choose Photo\", \"or drag it here · Image or PDF\"), \"Your email\" (required), \"Build my demo →\", \"We’ll email you your demo link. Privacy policy\" → /privacy",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "title": "Upload your menu",
+     "lead": "See it as an ordering page in under 60 seconds.",
+     "modes": [
+      "Photo or PDF:true",
+      "Paste text:false"
+     ],
+     "area": true,
+     "camera": true,
+     "choose": "Choose Photo",
+     "chooseBg": "rgb(242, 107, 29)",
+     "areaBorder": "1px solid",
+     "hint": "or drag it here · Image or PDF",
+     "fileName": null,
+     "paste": null,
+     "emailLabel": "Your email",
+     "emailRequired": true,
+     "build": "Build my demo →",
+     "buildDisabled": true,
+     "buildBg": "rgb(242, 107, 29)",
+     "note": "We’ll email you your demo link. Privacy policy",
+     "privacy": "/privacy",
+     "checkbox": 0,
+     "sample": "Haven’t got a menu photo to hand? See sample menu",
+     "text": "Upload your menu\n×\n\nSee it as an ordering page in under 60 seconds.\n\nPhoto or PDF\nPaste text\nChoose Photo\n\nor drag it here · Image or PDF\n\nYour email\n\nHaven’t got a menu photo to hand? See sample menu\n\nBuild my demo →\n\nWe’ll email you your demo link. Privacy policy",
+     "outside": [],
+     "cardW": 460,
+     "cardFits": true,
+     "closeSide": "right",
+     "liveModal": false,
+     "sw": 1440
+    }
+   },
+   {
+    "name": "removed: the intro, the tick box, \"Nothing is published…\" (0 found); kept (Dominic): \"Haven’t got a menu photo to hand? See sample menu\"",
+    "ok": true
+   },
+   {
+    "name": "the card fits the screen (460px wide); nothing outside it (0); no sideways scroll (1440)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "\"Build my demo →\" only with a menu and a valid email: empty:off, email only:off, photo + bad email:off, photo + email:on, paste mode, no text + email:off, spaces + email:off, text + email:on, text + bad email:off; a bad email says \"Please enter a valid email address.\"",
+    "ok": true,
+    "detail": [
+     "empty:off",
+     "email only:off",
+     "photo + bad email:off",
+     "photo + email:on",
+     "paste mode, no text + email:off",
+     "spaces + email:off",
+     "text + email:on",
+     "text + bad email:off"
+    ]
+   },
+   {
+    "name": "Paste mode: one text box, \"Paste your menu here — dishes and prices\"",
+    "ok": true
+   },
+   {
+    "name": "\"See sample menu\" with no email sends nothing (2 requests so far), focuses the email field (upload-popup-email) and says \"Please enter a valid email address.\"",
+    "ok": true,
+    "detail": {
+     "focus": "upload-popup-email",
+     "invalid": "true",
+     "msg": "Please enter a valid email address."
+    }
+   },
+   {
+    "name": "the requests: POST /api/demo [email, marketing, text]; POST /api/demo [email, marketing, file]; POST /api/demo [email, marketing, template]; the refusal reads \"Something went wrong. Please try again.\"",
+    "ok": true,
+    "detail": [
+     {
+      "url": "http://localhost:3000/api/demo",
+      "method": "POST",
+      "type": "multipart/form-data; boundary=----WebKitFormBoundaryy76ri7ByMW5BYIFV",
+      "parts": {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "text": "Margherita 8.50\r\nPepperoni 9.50"
+      }
+     },
+     {
+      "url": "http://localhost:3000/api/demo",
+      "method": "POST",
+      "type": "multipart/form-data; boundary=----WebKitFormBoundary1m19EbdPgG49rXv1",
+      "parts": {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "file": {
+        "filename": "gusto-logo.png",
+        "type": "image/png",
+        "bytes": 0
+       }
+      }
+     },
+     {
+      "url": "http://localhost:3000/api/demo",
+      "method": "POST",
+      "type": "multipart/form-data; boundary=----WebKitFormBoundarya9BoOfNQKJXxpA4Y",
+      "parts": {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "template": "pizza"
+      }
+     }
+    ]
+   },
+   {
+    "name": "CLS 0.0000 loading and scrolling the preview",
+    "ok": true,
+    "detail": 0
+   }
+  ],
+  "chromium 768": [
+   {
+    "name": "the trust card: white (rgb(255, 255, 255)), 16px rounded, 1px solid, centred on the page (0.0px off), \"🎁 First 3 months…\" bold (700), the ticks orange",
+    "ok": true,
+    "detail": {
+     "w": 720,
+     "content": 1082.078125,
+     "left": 24,
+     "right": 24,
+     "bg": "rgb(255, 255, 255)",
+     "radius": "16px",
+     "border": "1px solid",
+     "freeText": "🎁 First 3 months completely free, everything unlocked",
+     "freeWeight": "700",
+     "tickTexts": [
+      "✓ No card needed",
+      "✓ Cancel anytime, no contract"
+     ],
+     "tickColours": [
+      "rgb(242, 107, 29)",
+      "rgb(242, 107, 29)"
+     ],
+     "tickTextColour": "rgb(107, 114, 128)",
+     "rows": [
+      {
+       "n": 1,
+       "off": 0
+      },
+      {
+       "n": 2,
+       "off": 0
+      }
+     ],
+     "freeLines": [
+      0
+     ],
+     "sw": 768
+    }
+   },
+   {
+    "name": "tablet (760–1023): too narrow for one row — \"🎁 First 3 months…\" on its own line, the two ticks together below (1 / 2 items per row), each row centred (0 / 0px off)",
+    "ok": true,
+    "detail": {
+     "w": 720,
+     "content": 1082.078125,
+     "left": 24,
+     "right": 24,
+     "bg": "rgb(255, 255, 255)",
+     "radius": "16px",
+     "border": "1px solid",
+     "freeText": "🎁 First 3 months completely free, everything unlocked",
+     "freeWeight": "700",
+     "tickTexts": [
+      "✓ No card needed",
+      "✓ Cancel anytime, no contract"
+     ],
+     "tickColours": [
+      "rgb(242, 107, 29)",
+      "rgb(242, 107, 29)"
+     ],
+     "tickTextColour": "rgb(107, 114, 128)",
+     "rows": [
+      {
+       "n": 1,
+       "off": 0
+      },
+      {
+       "n": 2,
+       "off": 0
+      }
+     ],
+     "freeLines": [
+      0
+     ],
+     "sw": 768
+    }
+   },
+   {
+    "name": "no sideways scroll (768)",
+    "ok": true
+   },
+   {
+    "name": "phones / tablets (< 940px): the bar hidden (true), the \"Choose Photo\" button shown (true)",
+    "ok": true
+   },
+   {
+    "name": "every visible \"Try free\" / \"Upload my menu\" opens the new pop-up and never the live one (header:\"Try free\", hero:\"Upload my menu →\", chalkboard:\"Choose Photo\", pricing:\"Try free\", pricing:\"Try free\", pricing:\"Try free\", closing:\"Upload my menu →\")",
+    "ok": true,
+    "detail": [
+     {
+      "i": 0,
+      "text": "Try free",
+      "where": "header",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 1,
+      "text": "Upload my menu →",
+      "where": "hero",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 3,
+      "text": "Choose Photo",
+      "where": "chalkboard",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 4,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 5,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 6,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 7,
+      "text": "Upload my menu →",
+      "where": "closing",
+      "visible": true,
+      "np": true,
+      "live": false
+     }
+    ]
+   },
+   {
+    "name": "the pop-up: \"Upload your menu\", \"See it as an ordering page in under 60 seconds.\", the switch (Photo or PDF:true | Paste text:false), the area (camera, \"Choose Photo\", \"or drag it here · Image or PDF\"), \"Your email\" (required), \"Build my demo →\", \"We’ll email you your demo link. Privacy policy\" → /privacy",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "title": "Upload your menu",
+     "lead": "See it as an ordering page in under 60 seconds.",
+     "modes": [
+      "Photo or PDF:true",
+      "Paste text:false"
+     ],
+     "area": true,
+     "camera": true,
+     "choose": "Choose Photo",
+     "chooseBg": "rgb(242, 107, 29)",
+     "areaBorder": "1px solid",
+     "hint": "or drag it here · Image or PDF",
+     "fileName": null,
+     "paste": null,
+     "emailLabel": "Your email",
+     "emailRequired": true,
+     "build": "Build my demo →",
+     "buildDisabled": true,
+     "buildBg": "rgb(242, 107, 29)",
+     "note": "We’ll email you your demo link. Privacy policy",
+     "privacy": "/privacy",
+     "checkbox": 0,
+     "sample": "Haven’t got a menu photo to hand? See sample menu",
+     "text": "Upload your menu\n×\n\nSee it as an ordering page in under 60 seconds.\n\nPhoto or PDF\nPaste text\nChoose Photo\n\nor drag it here · Image or PDF\n\nYour email\n\nHaven’t got a menu photo to hand? See sample menu\n\nBuild my demo →\n\nWe’ll email you your demo link. Privacy policy",
+     "outside": [],
+     "cardW": 460,
+     "cardFits": true,
+     "closeSide": "right",
+     "liveModal": false,
+     "sw": 768
+    }
+   },
+   {
+    "name": "removed: the intro, the tick box, \"Nothing is published…\" (0 found); kept (Dominic): \"Haven’t got a menu photo to hand? See sample menu\"",
+    "ok": true
+   },
+   {
+    "name": "the card fits the screen (460px wide); nothing outside it (0); no sideways scroll (768)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "\"Build my demo →\" only with a menu and a valid email: empty:off, email only:off, photo + bad email:off, photo + email:on, paste mode, no text + email:off, spaces + email:off, text + email:on, text + bad email:off; a bad email says \"Please enter a valid email address.\"",
+    "ok": true,
+    "detail": [
+     "empty:off",
+     "email only:off",
+     "photo + bad email:off",
+     "photo + email:on",
+     "paste mode, no text + email:off",
+     "spaces + email:off",
+     "text + email:on",
+     "text + bad email:off"
+    ]
+   },
+   {
+    "name": "Paste mode: one text box, \"Paste your menu here — dishes and prices\"",
+    "ok": true
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "the trust card: white (rgb(255, 255, 255)), 16px rounded, 1px solid, centred on the page (0.0px off), \"🎁 First 3 months…\" bold (700), the ticks orange",
+    "ok": true,
+    "detail": {
+     "w": 350,
+     "content": 677.75,
+     "left": 20,
+     "right": 20,
+     "bg": "rgb(255, 255, 255)",
+     "radius": "16px",
+     "border": "1px solid",
+     "freeText": "🎁 First 3 months completely free, everything unlocked",
+     "freeWeight": "700",
+     "tickTexts": [
+      "✓ No card needed",
+      "✓ Cancel anytime, no contract"
+     ],
+     "tickColours": [
+      "rgb(242, 107, 29)",
+      "rgb(242, 107, 29)"
+     ],
+     "tickTextColour": "rgb(107, 114, 128)",
+     "rows": [
+      {
+       "n": 1,
+       "off": 0
+      },
+      {
+       "n": 2,
+       "off": 0
+      }
+     ],
+     "freeLines": [
+      0,
+      0
+     ],
+     "sw": 390
+    }
+   },
+   {
+    "name": "phone: \"🎁 First 3 months…\" on 2 centred line(s) (0 / 0px off), the two ticks on one row below it, centred (0px off)",
+    "ok": true,
+    "detail": {
+     "w": 350,
+     "content": 677.75,
+     "left": 20,
+     "right": 20,
+     "bg": "rgb(255, 255, 255)",
+     "radius": "16px",
+     "border": "1px solid",
+     "freeText": "🎁 First 3 months completely free, everything unlocked",
+     "freeWeight": "700",
+     "tickTexts": [
+      "✓ No card needed",
+      "✓ Cancel anytime, no contract"
+     ],
+     "tickColours": [
+      "rgb(242, 107, 29)",
+      "rgb(242, 107, 29)"
+     ],
+     "tickTextColour": "rgb(107, 114, 128)",
+     "rows": [
+      {
+       "n": 1,
+       "off": 0
+      },
+      {
+       "n": 2,
+       "off": 0
+      }
+     ],
+     "freeLines": [
+      0,
+      0
+     ],
+     "sw": 390
+    }
+   },
+   {
+    "name": "the note under the button centred (0 / 0px off the page centre), the clock shown (true)",
+    "ok": true,
+    "detail": {
+     "align": "center",
+     "icon": true,
+     "lines": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "name": "no sideways scroll (390)",
+    "ok": true
+   },
+   {
+    "name": "phones / tablets (< 940px): the bar hidden (true), the \"Choose Photo\" button shown (true)",
+    "ok": true
+   },
+   {
+    "name": "every visible \"Try free\" / \"Upload my menu\" opens the new pop-up and never the live one (header:\"Try free\", hero:\"Upload my menu →\", chalkboard:\"Choose Photo\", pricing:\"Try free\", pricing:\"Try free\", pricing:\"Try free\", closing:\"Upload my menu →\")",
+    "ok": true,
+    "detail": [
+     {
+      "i": 0,
+      "text": "Try free",
+      "where": "header",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 1,
+      "text": "Upload my menu →",
+      "where": "hero",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 3,
+      "text": "Choose Photo",
+      "where": "chalkboard",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 4,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 5,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 6,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 7,
+      "text": "Upload my menu →",
+      "where": "closing",
+      "visible": true,
+      "np": true,
+      "live": false
+     }
+    ]
+   },
+   {
+    "name": "the pop-up: \"Upload your menu\", \"See it as an ordering page in under 60 seconds.\", the switch (Photo or PDF:true | Paste text:false), the area (camera, \"Choose Photo\", \"Image or PDF\"), \"Your email\" (required), \"Build my demo →\", \"We’ll email you your demo link. Privacy policy\" → /privacy",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "title": "Upload your menu",
+     "lead": "See it as an ordering page in under 60 seconds.",
+     "modes": [
+      "Photo or PDF:true",
+      "Paste text:false"
+     ],
+     "area": true,
+     "camera": true,
+     "choose": "Choose Photo",
+     "chooseBg": "rgb(242, 107, 29)",
+     "areaBorder": "1px solid",
+     "hint": "Image or PDF",
+     "fileName": null,
+     "paste": null,
+     "emailLabel": "Your email",
+     "emailRequired": true,
+     "build": "Build my demo →",
+     "buildDisabled": true,
+     "buildBg": "rgb(242, 107, 29)",
+     "note": "We’ll email you your demo link. Privacy policy",
+     "privacy": "/privacy",
+     "checkbox": 0,
+     "sample": "Haven’t got a menu photo to hand? See sample menu",
+     "text": "Upload your menu\n×\n\nSee it as an ordering page in under 60 seconds.\n\nPhoto or PDF\nPaste text\nChoose Photo\n\nImage or PDF\n\nYour email\n\nHaven’t got a menu photo to hand? See sample menu\n\nBuild my demo →\n\nWe’ll email you your demo link. Privacy policy",
+     "outside": [],
+     "cardW": 366,
+     "cardFits": true,
+     "closeSide": "right",
+     "liveModal": false,
+     "sw": 390
+    }
+   },
+   {
+    "name": "removed: the intro, the tick box, \"Nothing is published…\" (0 found); kept (Dominic): \"Haven’t got a menu photo to hand? See sample menu\"",
+    "ok": true
+   },
+   {
+    "name": "the card fits the screen (366px wide); nothing outside it (0); no sideways scroll (390)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "\"Build my demo →\" only with a menu and a valid email: empty:off, email only:off, photo + bad email:off, photo + email:on, paste mode, no text + email:off, spaces + email:off, text + email:on, text + bad email:off; a bad email says \"Please enter a valid email address.\"",
+    "ok": true,
+    "detail": [
+     "empty:off",
+     "email only:off",
+     "photo + bad email:off",
+     "photo + email:on",
+     "paste mode, no text + email:off",
+     "spaces + email:off",
+     "text + email:on",
+     "text + bad email:off"
+    ]
+   },
+   {
+    "name": "Paste mode: one text box, \"Paste your menu here — dishes and prices\"",
+    "ok": true
+   },
+   {
+    "name": "CLS 0.0000 loading and scrolling the preview",
+    "ok": true,
+    "detail": 0
+   }
+  ],
+  "chromium payload": [
+   {
+    "name": "the same request as the live pop-up, field for field — text: {\"email\":\"owner@example.com\",\"marketing\":\"false\",\"text\":\"Margherita 8.50\\r\\nPepperoni 9.50\"}; photo: {\"email\":\"owner@example.com\",\"marketing\":\"false\",\"file\":\"file:gusto-logo.png:image/png:0\"}; sample: {\"email\":\"owner@example.com\",\"marketing\":\"false\",\"template\":\"pizza\"}",
+    "ok": true,
+    "detail": {
+     "live": [
+      {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "text": "Margherita 8.50\r\nPepperoni 9.50"
+      },
+      {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "file": "file:gusto-logo.png:image/png:0"
+      },
+      {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "template": "pizza"
+      }
+     ],
+     "mine": [
+      {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "text": "Margherita 8.50\r\nPepperoni 9.50"
+      },
+      {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "file": "file:gusto-logo.png:image/png:0"
+      },
+      {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "template": "pizza"
+      }
+     ]
+    }
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "right to left (rtl; the × on the left, the pill at the bar's left end (13px)); the trust card inside (true, centred 0.0px), the bar's contents inside (true); the pop-up fits (true), nothing outside it (0); no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "dir": "rtl",
+      "title": "رفع قائمة طعامك",
+      "lead": "See it as an ordering page in under 60 seconds.",
+      "modes": [
+       "Photo or PDF:true",
+       "Paste text:false"
+      ],
+      "area": true,
+      "camera": true,
+      "choose": "Choose Photo",
+      "chooseBg": "rgb(242, 107, 29)",
+      "areaBorder": "1px solid",
+      "hint": "or drag it here · صورة أو PDF",
+      "fileName": null,
+      "paste": null,
+      "emailLabel": "بريدك الإلكتروني",
+      "emailRequired": true,
+      "build": "إنشاء نسختي التجريبية ←",
+      "buildDisabled": true,
+      "buildBg": "rgb(242, 107, 29)",
+      "note": "We’ll email you your demo link. Privacy policy",
+      "privacy": "/ae/privacy",
+      "checkbox": 0,
+      "sample": "ليست لديك صورة لقائمة طعامك الآن؟ عرض قائمة الطعام النموذجية",
+      "outside": [],
+      "cardW": 460,
+      "cardFits": true,
+      "closeSide": "left",
+      "liveModal": false,
+      "sw": 1440
+     },
+     "t": {
+      "w": 676.65625,
+      "content": 676.65625,
+      "left": 381.671875,
+      "right": 381.671875,
+      "bg": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "border": "1px solid",
+      "freeText": "🎁 أول 3 أشهر مجانًا بالكامل، مع جميع الميزات",
+      "freeWeight": "700",
+      "tickTexts": [
+       "✓ لا حاجة إلى بطاقة",
+       "✓ إلغاء في أي وقت، بدون عقد"
+      ],
+      "tickColours": [
+       "rgb(242, 107, 29)",
+       "rgb(242, 107, 29)"
+      ],
+      "tickTextColour": "rgb(107, 114, 128)",
+      "rows": [
+       {
+        "n": 3,
+        "off": 0
+       }
+      ],
+      "freeLines": [
+       162.5
+      ],
+      "sw": 1440
+     },
+     "bar": {
+      "shown": true,
+      "w": 520,
+      "h": 76,
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px solid",
+      "radius": "16px",
+      "lead": "Drag your menu photo here",
+      "leadWeight": "700",
+      "leadColour": "rgb(15, 36, 64)",
+      "icon": true,
+      "iconLeft": 477,
+      "btnText": "Choose Photo",
+      "btnBg": "rgb(242, 107, 29)",
+      "btnRadius": true,
+      "btnEndGap": 13,
+      "phoneBtnText": "Choose Photo",
+      "phoneBtnShown": false,
+      "sw": 1440
+     }
+    }
+   },
+   {
+    "name": "the reused live keys in Arabic: \"رفع قائمة طعامك\", \"بريدك الإلكتروني\", \"إنشاء نسختي التجريبية ←\"",
+    "ok": true,
+    "detail": {
+     "title": "رفع قائمة طعامك",
+     "email": "بريدك الإلكتروني",
+     "build": "إنشاء نسختي التجريبية ←"
+    }
+   },
+   {
+    "name": "Paste mode fits too (nothing outside: 0)",
+    "ok": true
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "right to left (rtl; the × on the left); the trust card inside (true, centred 0.0px); the pop-up fits (true), nothing outside it (0); no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "dir": "rtl",
+      "title": "رفع قائمة طعامك",
+      "lead": "See it as an ordering page in under 60 seconds.",
+      "modes": [
+       "Photo or PDF:true",
+       "Paste text:false"
+      ],
+      "area": true,
+      "camera": true,
+      "choose": "Choose Photo",
+      "chooseBg": "rgb(242, 107, 29)",
+      "areaBorder": "1px solid",
+      "hint": "صورة أو PDF",
+      "fileName": null,
+      "paste": null,
+      "emailLabel": "بريدك الإلكتروني",
+      "emailRequired": true,
+      "build": "إنشاء نسختي التجريبية ←",
+      "buildDisabled": true,
+      "buildBg": "rgb(242, 107, 29)",
+      "note": "We’ll email you your demo link. Privacy policy",
+      "privacy": "/ae/privacy",
+      "checkbox": 0,
+      "sample": "ليست لديك صورة لقائمة طعامك الآن؟ عرض قائمة الطعام النموذجية",
+      "outside": [],
+      "cardW": 366,
+      "cardFits": true,
+      "closeSide": "left",
+      "liveModal": false,
+      "sw": 390
+     },
+     "t": {
+      "w": 350,
+      "content": 643.328125,
+      "left": 20,
+      "right": 20,
+      "bg": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "border": "1px solid",
+      "freeText": "🎁 أول 3 أشهر مجانًا بالكامل، مع جميع الميزات",
+      "freeWeight": "700",
+      "tickTexts": [
+       "✓ لا حاجة إلى بطاقة",
+       "✓ إلغاء في أي وقت، بدون عقد"
+      ],
+      "tickColours": [
+       "rgb(242, 107, 29)",
+       "rgb(242, 107, 29)"
+      ],
+      "tickTextColour": "rgb(107, 114, 128)",
+      "rows": [
+       {
+        "n": 1,
+        "off": 0
+       },
+       {
+        "n": 2,
+        "off": 0
+       }
+      ],
+      "freeLines": [
+       0
+      ],
+      "sw": 390
+     },
+     "bar": {
+      "shown": false,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px solid",
+      "radius": "16px",
+      "lead": "Drag your menu photo here",
+      "leadWeight": "700",
+      "leadColour": "rgb(15, 36, 64)",
+      "icon": true,
+      "iconLeft": 0,
+      "btnText": "Choose Photo",
+      "btnBg": "rgb(242, 107, 29)",
+      "btnRadius": true,
+      "btnEndGap": 0,
+      "phoneBtnText": "Choose Photo",
+      "phoneBtnShown": true,
+      "sw": 390
+     }
+    }
+   },
+   {
+    "name": "the reused live keys in Arabic: \"رفع قائمة طعامك\", \"بريدك الإلكتروني\", \"إنشاء نسختي التجريبية ←\"",
+    "ok": true,
+    "detail": {
+     "title": "رفع قائمة طعامك",
+     "email": "بريدك الإلكتروني",
+     "build": "إنشاء نسختي التجريبية ←"
+    }
+   },
+   {
+    "name": "Paste mode fits too (nothing outside: 0)",
+    "ok": true
+   }
+  ],
+  "chromium pseudo 1440": [
+   {
+    "name": "the trust card inside (true, centred -0.0px), the bar's contents inside (true); the pop-up fits (true), nothing outside it (0); no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "dir": "ltr",
+      "title": "[Ûþļöåð ýöûŕ ɱéñû ····]",
+      "lead": "[Šéé îţ åš åñ öŕðéŕîñĝ þåĝé îñ ûñðéŕ 60 šéçöñðš. ···· ···· ····]",
+      "modes": [
+       "[Þĥöţö öŕ ÞÐƑ ··]:true",
+       "[Þåšţé ţéẋţ ··]:false"
+      ],
+      "area": true,
+      "camera": true,
+      "choose": "[Çĥööšé Þĥöţö ··]",
+      "chooseBg": "rgb(242, 107, 29)",
+      "areaBorder": "1px solid",
+      "hint": "[öŕ ðŕåĝ îţ ĥéŕé ···] · [Îɱåĝé öŕ ÞÐƑ ··]",
+      "fileName": null,
+      "paste": null,
+      "emailLabel": "[Ýöûŕ éɱåîļ ··]",
+      "emailRequired": true,
+      "build": "[Ɓûîļð ɱý ðéɱö → ···]",
+      "buildDisabled": true,
+      "buildBg": "rgb(242, 107, 29)",
+      "note": "[Ŵé’ļļ éɱåîļ ýöû ýöûŕ ðéɱö ļîñķ. ···· ····] [Þŕîṽåçý þöļîçý ···]",
+      "privacy": "/privacy",
+      "checkbox": 0,
+      "sample": "[Ĥåṽéñ’ţ ĝöţ å ɱéñû þĥöţö ţö ĥåñð? ···· ····] [Šéé šåɱþļé ɱéñû ···]",
+      "outside": [],
+      "cardW": 460,
+      "cardFits": true,
+      "closeSide": "right",
+      "liveModal": false,
+      "sw": 1440
+     },
+     "t": {
+      "w": 953.484375,
+      "content": 953.484375,
+      "left": 243.25,
+      "right": 243.265625,
+      "bg": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "border": "1px solid",
+      "freeText": "🎁 [Ƒîŕšţ 3 ɱöñţĥš çöɱþļéţéļý ƒŕéé, éṽéŕýţĥîñĝ ûñļöçķéð ···· ···· ···· ·]",
+      "freeWeight": "700",
+      "tickTexts": [
+       "✓ [Ñö çåŕð ñééðéð ···]",
+       "✓ [Çåñçéļ åñýţîɱé, ñö çöñţŕåçţ ···· ··]"
+      ],
+      "tickColours": [
+       "rgb(242, 107, 29)",
+       "rgb(242, 107, 29)"
+      ],
+      "tickTextColour": "rgb(107, 114, 128)",
+      "rows": [
+       {
+        "n": 3,
+        "off": 0
+       }
+      ],
+      "freeLines": [
+       -210.9
+      ],
+      "sw": 1440
+     },
+     "bar": {
+      "shown": true,
+      "w": 520,
+      "h": 76,
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px solid",
+      "radius": "16px",
+      "lead": "[Ðŕåĝ ýöûŕ ɱéñû þĥöţö ĥéŕé ···· ··]",
+      "leadWeight": "700",
+      "leadColour": "rgb(15, 36, 64)",
+      "icon": true,
+      "iconLeft": 21,
+      "btnText": "[Çĥööšé Þĥöţö ··]",
+      "btnBg": "rgb(242, 107, 29)",
+      "btnRadius": true,
+      "btnEndGap": 13,
+      "phoneBtnText": "[Çĥööšé Þĥöţö ··]",
+      "phoneBtnShown": false,
+      "sw": 1440
+     }
+    }
+   },
+   {
+    "name": "Paste mode fits too (nothing outside: 0)",
+    "ok": true
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "the trust card inside (true, centred 0.0px); the pop-up fits (true), nothing outside it (0); no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "dir": "ltr",
+      "title": "[Ûþļöåð ýöûŕ ɱéñû ····]",
+      "lead": "[Šéé îţ åš åñ öŕðéŕîñĝ þåĝé îñ ûñðéŕ 60 šéçöñðš. ···· ···· ····]",
+      "modes": [
+       "[Þĥöţö öŕ ÞÐƑ ··]:true",
+       "[Þåšţé ţéẋţ ··]:false"
+      ],
+      "area": true,
+      "camera": true,
+      "choose": "[Çĥööšé Þĥöţö ··]",
+      "chooseBg": "rgb(242, 107, 29)",
+      "areaBorder": "1px solid",
+      "hint": "[Îɱåĝé öŕ ÞÐƑ ··]",
+      "fileName": null,
+      "paste": null,
+      "emailLabel": "[Ýöûŕ éɱåîļ ··]",
+      "emailRequired": true,
+      "build": "[Ɓûîļð ɱý ðéɱö → ···]",
+      "buildDisabled": true,
+      "buildBg": "rgb(242, 107, 29)",
+      "note": "[Ŵé’ļļ éɱåîļ ýöû ýöûŕ ðéɱö ļîñķ. ···· ····] [Þŕîṽåçý þöļîçý ···]",
+      "privacy": "/privacy",
+      "checkbox": 0,
+      "sample": "[Ĥåṽéñ’ţ ĝöţ å ɱéñû þĥöţö ţö ĥåñð? ···· ····] [Šéé šåɱþļé ɱéñû ···]",
+      "outside": [],
+      "cardW": 366,
+      "cardFits": true,
+      "closeSide": "right",
+      "liveModal": false,
+      "sw": 390
+     },
+     "t": {
+      "w": 350,
+      "content": 733.28125,
+      "left": 20,
+      "right": 20,
+      "bg": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "border": "1px solid",
+      "freeText": "🎁 [Ƒîŕšţ 3 ɱöñţĥš çöɱþļéţéļý ƒŕéé, éṽéŕýţĥîñĝ ûñļöçķéð ···· ···· ···· ·]",
+      "freeWeight": "700",
+      "tickTexts": [
+       "✓ [Ñö çåŕð ñééðéð ···]",
+       "✓ [Çåñçéļ åñýţîɱé, ñö çöñţŕåçţ ···· ··]"
+      ],
+      "tickColours": [
+       "rgb(242, 107, 29)",
+       "rgb(242, 107, 29)"
+      ],
+      "tickTextColour": "rgb(107, 114, 128)",
+      "rows": [
+       {
+        "n": 1,
+        "off": 0
+       },
+       {
+        "n": 1,
+        "off": 0
+       },
+       {
+        "n": 1,
+        "off": 0
+       }
+      ],
+      "freeLines": [
+       0,
+       0
+      ],
+      "sw": 390
+     },
+     "bar": {
+      "shown": false,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px solid",
+      "radius": "16px",
+      "lead": "[Ðŕåĝ ýöûŕ ɱéñû þĥöţö ĥéŕé ···· ··]",
+      "leadWeight": "700",
+      "leadColour": "rgb(15, 36, 64)",
+      "icon": true,
+      "iconLeft": 0,
+      "btnText": "[Çĥööšé Þĥöţö ··]",
+      "btnBg": "rgb(242, 107, 29)",
+      "btnRadius": true,
+      "btnEndGap": 0,
+      "phoneBtnText": "[Çĥööšé Þĥöţö ··]",
+      "phoneBtnShown": true,
+      "sw": 390
+     }
+    }
+   },
+   {
+    "name": "Paste mode fits too (nothing outside: 0)",
+    "ok": true
+   }
+  ],
+  "chromium hero-section": [
+   {
+    "name": "/dev/hero-section: \"Try free\" opens the new pop-up (\"Upload your menu\"), not the live one",
+    "ok": true
+   }
+  ],
+  "chromium live pop-up": [
+   {
+    "name": "the live landing's pop-up is the live one, every part kept (6/6, the tick box 1); the new pop-up absent",
+    "ok": true
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "the trust card: white (rgb(255, 255, 255)), 16px rounded, 1px solid, centred on the page (0.0px off), \"🎁 First 3 months…\" bold (700), the ticks orange",
+    "ok": true,
+    "detail": {
+     "w": 813.90625,
+     "content": 813.90625,
+     "left": 313.046875,
+     "right": 313.046875,
+     "bg": "rgb(255, 255, 255)",
+     "radius": "16px",
+     "border": "1px solid",
+     "freeText": "🎁 First 3 months completely free, everything unlocked",
+     "freeWeight": "700",
+     "tickTexts": [
+      "✓ No card needed",
+      "✓ Cancel anytime, no contract"
+     ],
+     "tickColours": [
+      "rgb(242, 107, 29)",
+      "rgb(242, 107, 29)"
+     ],
+     "tickTextColour": "rgb(107, 114, 128)",
+     "rows": [
+      {
+       "n": 3,
+       "off": 0
+      }
+     ],
+     "freeLines": [
+      -181.2
+     ],
+     "sw": 1440
+    }
+   },
+   {
+    "name": "laptop: all three on one row (3 item(s)), the card sized to it (813.9 vs 813.9)",
+    "ok": true,
+    "detail": {
+     "w": 813.90625,
+     "content": 813.90625,
+     "left": 313.046875,
+     "right": 313.046875,
+     "bg": "rgb(255, 255, 255)",
+     "radius": "16px",
+     "border": "1px solid",
+     "freeText": "🎁 First 3 months completely free, everything unlocked",
+     "freeWeight": "700",
+     "tickTexts": [
+      "✓ No card needed",
+      "✓ Cancel anytime, no contract"
+     ],
+     "tickColours": [
+      "rgb(242, 107, 29)",
+      "rgb(242, 107, 29)"
+     ],
+     "tickTextColour": "rgb(107, 114, 128)",
+     "rows": [
+      {
+       "n": 3,
+       "off": 0
+      }
+     ],
+     "freeLines": [
+      -181.2
+     ],
+     "sw": 1440
+    }
+   },
+   {
+    "name": "no sideways scroll (1440)",
+    "ok": true
+   },
+   {
+    "name": "the drop bar: 520 × 77.0px, rgb(255, 255, 255), 1.5px solid; the camera, \"Drag your menu photo here\" (700, navy), the orange pill \"Choose Photo\" (the phone button's words: \"Choose Photo\") 14px from the end",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "w": 520,
+     "h": 77,
+     "bg": "rgb(255, 255, 255)",
+     "border": "1.5px solid",
+     "radius": "16px",
+     "lead": "Drag your menu photo here",
+     "leadWeight": "700",
+     "leadColour": "rgb(15, 36, 64)",
+     "icon": true,
+     "iconLeft": 21.5,
+     "btnText": "Choose Photo",
+     "btnBg": "rgb(242, 107, 29)",
+     "btnRadius": true,
+     "btnEndGap": 13.5,
+     "phoneBtnText": "Choose Photo",
+     "phoneBtnShown": false,
+     "sw": 1440
+    }
+   },
+   {
+    "name": "its \"Choose Photo\" button opens the new \"Upload your menu\" pop-up (\"Upload your menu\", Photo mode: Photo or PDF:true), no file picker (true), not the live pop-up",
+    "ok": true
+   },
+   {
+    "name": "a click elsewhere on the bar opens the new \"Upload your menu\" pop-up (\"Upload your menu\", Photo mode: Photo or PDF:true), no file picker (true), not the live pop-up",
+    "ok": true
+   },
+   {
+    "name": "a image/png dropped on the bar opens the new pop-up on it (\"✓ menu.png\")",
+    "ok": true,
+    "detail": "✓ menu.png"
+   },
+   {
+    "name": "a text/plain dropped on the bar opens the new pop-up empty (the live accept rule: an image or a .pdf; file shown: none)",
+    "ok": true,
+    "detail": null
+   },
+   {
+    "name": "every visible \"Try free\" / \"Upload my menu\" opens the new pop-up and never the live one (header:\"Try free\", hero:\"Upload my menu →\", chalkboard:\"Choose Photo\", pricing:\"Try free\", pricing:\"Try free\", pricing:\"Try free\", closing:\"Upload my menu →\")",
+    "ok": true,
+    "detail": [
+     {
+      "i": 0,
+      "text": "Try free",
+      "where": "header",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 1,
+      "text": "Upload my menu →",
+      "where": "hero",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 2,
+      "text": "Choose Photo",
+      "where": "chalkboard",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 4,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 5,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 6,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 7,
+      "text": "Upload my menu →",
+      "where": "closing",
+      "visible": true,
+      "np": true,
+      "live": false
+     }
+    ]
+   },
+   {
+    "name": "the pop-up: \"Upload your menu\", \"See it as an ordering page in under 60 seconds.\", the switch (Photo or PDF:true | Paste text:false), the area (camera, \"Choose Photo\", \"or drag it here · Image or PDF\"), \"Your email\" (required), \"Build my demo →\", \"We’ll email you your demo link. Privacy policy\" → /privacy",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "title": "Upload your menu",
+     "lead": "See it as an ordering page in under 60 seconds.",
+     "modes": [
+      "Photo or PDF:true",
+      "Paste text:false"
+     ],
+     "area": true,
+     "camera": true,
+     "choose": "Choose Photo",
+     "chooseBg": "rgb(242, 107, 29)",
+     "areaBorder": "1.5px solid",
+     "hint": "or drag it here · Image or PDF",
+     "fileName": null,
+     "paste": null,
+     "emailLabel": "Your email",
+     "emailRequired": true,
+     "build": "Build my demo →",
+     "buildDisabled": true,
+     "buildBg": "rgb(242, 107, 29)",
+     "note": "We’ll email you your demo link. Privacy policy",
+     "privacy": "/privacy",
+     "checkbox": 0,
+     "sample": "Haven’t got a menu photo to hand? See sample menu",
+     "text": "Upload your menu\n×\n\nSee it as an ordering page in under 60 seconds.\n\nPhoto or PDF\nPaste text\nChoose Photo\n\nor drag it here · Image or PDF\n\nYour email\n\nHaven’t got a menu photo to hand? See sample menu\n\nBuild my demo →\n\nWe’ll email you your demo link. Privacy policy",
+     "outside": [],
+     "cardW": 460,
+     "cardFits": true,
+     "closeSide": "right",
+     "liveModal": false,
+     "sw": 1440
+    }
+   },
+   {
+    "name": "removed: the intro, the tick box, \"Nothing is published…\" (0 found); kept (Dominic): \"Haven’t got a menu photo to hand? See sample menu\"",
+    "ok": true
+   },
+   {
+    "name": "the card fits the screen (460px wide); nothing outside it (0); no sideways scroll (1440)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "\"Build my demo →\" only with a menu and a valid email: empty:off, email only:off, photo + bad email:off, photo + email:on, paste mode, no text + email:off, spaces + email:off, text + email:on, text + bad email:off; a bad email says \"Please enter a valid email address.\"",
+    "ok": true,
+    "detail": [
+     "empty:off",
+     "email only:off",
+     "photo + bad email:off",
+     "photo + email:on",
+     "paste mode, no text + email:off",
+     "spaces + email:off",
+     "text + email:on",
+     "text + bad email:off"
+    ]
+   },
+   {
+    "name": "Paste mode: one text box, \"Paste your menu here — dishes and prices\"",
+    "ok": true
+   },
+   {
+    "name": "\"See sample menu\" with no email sends nothing (2 requests so far), focuses the email field (upload-popup-email) and says \"Please enter a valid email address.\"",
+    "ok": true,
+    "detail": {
+     "focus": "upload-popup-email",
+     "invalid": "true",
+     "msg": "Please enter a valid email address."
+    }
+   },
+   {
+    "name": "the requests: POST /api/demo [email, marketing, text]; POST /api/demo [email, marketing, file]; POST /api/demo [email, marketing, template]; the refusal reads \"Something went wrong. Please try again.\"",
+    "ok": true,
+    "detail": [
+     {
+      "url": "http://localhost:3000/api/demo",
+      "method": "POST",
+      "type": "multipart/form-data; boundary=----WebKitFormBoundarykh9aANBlTdbOcfgt",
+      "parts": {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "text": "Margherita 8.50\r\nPepperoni 9.50"
+      }
+     },
+     {
+      "url": "http://localhost:3000/api/demo",
+      "method": "POST",
+      "type": "multipart/form-data; boundary=----WebKitFormBoundaryE5HnP1i7zuhdDxkC",
+      "parts": {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "file": {
+        "filename": "gusto-logo.png",
+        "type": "image/png",
+        "bytes": 0
+       }
+      }
+     },
+     {
+      "url": "http://localhost:3000/api/demo",
+      "method": "POST",
+      "type": "multipart/form-data; boundary=----WebKitFormBoundaryUOMYbmyQinEqPGdK",
+      "parts": {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "template": "pizza"
+      }
+     }
+    ]
+   }
+  ],
+  "webkit 768": [
+   {
+    "name": "the trust card: white (rgb(255, 255, 255)), 16px rounded, 1px solid, centred on the page (0.0px off), \"🎁 First 3 months…\" bold (700), the ticks orange",
+    "ok": true,
+    "detail": {
+     "w": 720,
+     "content": 1082.421875,
+     "left": 24,
+     "right": 24,
+     "bg": "rgb(255, 255, 255)",
+     "radius": "16px",
+     "border": "1px solid",
+     "freeText": "🎁 First 3 months completely free, everything unlocked",
+     "freeWeight": "700",
+     "tickTexts": [
+      "✓ No card needed",
+      "✓ Cancel anytime, no contract"
+     ],
+     "tickColours": [
+      "rgb(242, 107, 29)",
+      "rgb(242, 107, 29)"
+     ],
+     "tickTextColour": "rgb(107, 114, 128)",
+     "rows": [
+      {
+       "n": 1,
+       "off": 0
+      },
+      {
+       "n": 2,
+       "off": 0
+      }
+     ],
+     "freeLines": [
+      0
+     ],
+     "sw": 768
+    }
+   },
+   {
+    "name": "tablet (760–1023): too narrow for one row — \"🎁 First 3 months…\" on its own line, the two ticks together below (1 / 2 items per row), each row centred (0 / 0px off)",
+    "ok": true,
+    "detail": {
+     "w": 720,
+     "content": 1082.421875,
+     "left": 24,
+     "right": 24,
+     "bg": "rgb(255, 255, 255)",
+     "radius": "16px",
+     "border": "1px solid",
+     "freeText": "🎁 First 3 months completely free, everything unlocked",
+     "freeWeight": "700",
+     "tickTexts": [
+      "✓ No card needed",
+      "✓ Cancel anytime, no contract"
+     ],
+     "tickColours": [
+      "rgb(242, 107, 29)",
+      "rgb(242, 107, 29)"
+     ],
+     "tickTextColour": "rgb(107, 114, 128)",
+     "rows": [
+      {
+       "n": 1,
+       "off": 0
+      },
+      {
+       "n": 2,
+       "off": 0
+      }
+     ],
+     "freeLines": [
+      0
+     ],
+     "sw": 768
+    }
+   },
+   {
+    "name": "no sideways scroll (768)",
+    "ok": true
+   },
+   {
+    "name": "phones / tablets (< 940px): the bar hidden (true), the \"Choose Photo\" button shown (true)",
+    "ok": true
+   },
+   {
+    "name": "every visible \"Try free\" / \"Upload my menu\" opens the new pop-up and never the live one (header:\"Try free\", hero:\"Upload my menu →\", chalkboard:\"Choose Photo\", pricing:\"Try free\", pricing:\"Try free\", pricing:\"Try free\", closing:\"Upload my menu →\")",
+    "ok": true,
+    "detail": [
+     {
+      "i": 0,
+      "text": "Try free",
+      "where": "header",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 1,
+      "text": "Upload my menu →",
+      "where": "hero",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 3,
+      "text": "Choose Photo",
+      "where": "chalkboard",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 4,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 5,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 6,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 7,
+      "text": "Upload my menu →",
+      "where": "closing",
+      "visible": true,
+      "np": true,
+      "live": false
+     }
+    ]
+   },
+   {
+    "name": "the pop-up: \"Upload your menu\", \"See it as an ordering page in under 60 seconds.\", the switch (Photo or PDF:true | Paste text:false), the area (camera, \"Choose Photo\", \"or drag it here · Image or PDF\"), \"Your email\" (required), \"Build my demo →\", \"We’ll email you your demo link. Privacy policy\" → /privacy",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "title": "Upload your menu",
+     "lead": "See it as an ordering page in under 60 seconds.",
+     "modes": [
+      "Photo or PDF:true",
+      "Paste text:false"
+     ],
+     "area": true,
+     "camera": true,
+     "choose": "Choose Photo",
+     "chooseBg": "rgb(242, 107, 29)",
+     "areaBorder": "1.5px solid",
+     "hint": "or drag it here · Image or PDF",
+     "fileName": null,
+     "paste": null,
+     "emailLabel": "Your email",
+     "emailRequired": true,
+     "build": "Build my demo →",
+     "buildDisabled": true,
+     "buildBg": "rgb(242, 107, 29)",
+     "note": "We’ll email you your demo link. Privacy policy",
+     "privacy": "/privacy",
+     "checkbox": 0,
+     "sample": "Haven’t got a menu photo to hand? See sample menu",
+     "text": "Upload your menu\n×\n\nSee it as an ordering page in under 60 seconds.\n\nPhoto or PDF\nPaste text\nChoose Photo\n\nor drag it here · Image or PDF\n\nYour email\n\nHaven’t got a menu photo to hand? See sample menu\n\nBuild my demo →\n\nWe’ll email you your demo link. Privacy policy",
+     "outside": [],
+     "cardW": 460,
+     "cardFits": true,
+     "closeSide": "right",
+     "liveModal": false,
+     "sw": 768
+    }
+   },
+   {
+    "name": "removed: the intro, the tick box, \"Nothing is published…\" (0 found); kept (Dominic): \"Haven’t got a menu photo to hand? See sample menu\"",
+    "ok": true
+   },
+   {
+    "name": "the card fits the screen (460px wide); nothing outside it (0); no sideways scroll (768)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "\"Build my demo →\" only with a menu and a valid email: empty:off, email only:off, photo + bad email:off, photo + email:on, paste mode, no text + email:off, spaces + email:off, text + email:on, text + bad email:off; a bad email says \"Please enter a valid email address.\"",
+    "ok": true,
+    "detail": [
+     "empty:off",
+     "email only:off",
+     "photo + bad email:off",
+     "photo + email:on",
+     "paste mode, no text + email:off",
+     "spaces + email:off",
+     "text + email:on",
+     "text + bad email:off"
+    ]
+   },
+   {
+    "name": "Paste mode: one text box, \"Paste your menu here — dishes and prices\"",
+    "ok": true
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "the trust card: white (rgb(255, 255, 255)), 16px rounded, 1px solid, centred on the page (0.0px off), \"🎁 First 3 months…\" bold (700), the ticks orange",
+    "ok": true,
+    "detail": {
+     "w": 350,
+     "content": 678.09375,
+     "left": 20,
+     "right": 20,
+     "bg": "rgb(255, 255, 255)",
+     "radius": "16px",
+     "border": "1px solid",
+     "freeText": "🎁 First 3 months completely free, everything unlocked",
+     "freeWeight": "700",
+     "tickTexts": [
+      "✓ No card needed",
+      "✓ Cancel anytime, no contract"
+     ],
+     "tickColours": [
+      "rgb(242, 107, 29)",
+      "rgb(242, 107, 29)"
+     ],
+     "tickTextColour": "rgb(107, 114, 128)",
+     "rows": [
+      {
+       "n": 1,
+       "off": 0
+      },
+      {
+       "n": 2,
+       "off": 0
+      }
+     ],
+     "freeLines": [
+      0,
+      0
+     ],
+     "sw": 390
+    }
+   },
+   {
+    "name": "phone: \"🎁 First 3 months…\" on 2 centred line(s) (0 / 0px off), the two ticks on one row below it, centred (0px off)",
+    "ok": true,
+    "detail": {
+     "w": 350,
+     "content": 678.09375,
+     "left": 20,
+     "right": 20,
+     "bg": "rgb(255, 255, 255)",
+     "radius": "16px",
+     "border": "1px solid",
+     "freeText": "🎁 First 3 months completely free, everything unlocked",
+     "freeWeight": "700",
+     "tickTexts": [
+      "✓ No card needed",
+      "✓ Cancel anytime, no contract"
+     ],
+     "tickColours": [
+      "rgb(242, 107, 29)",
+      "rgb(242, 107, 29)"
+     ],
+     "tickTextColour": "rgb(107, 114, 128)",
+     "rows": [
+      {
+       "n": 1,
+       "off": 0
+      },
+      {
+       "n": 2,
+       "off": 0
+      }
+     ],
+     "freeLines": [
+      0,
+      0
+     ],
+     "sw": 390
+    }
+   },
+   {
+    "name": "the note under the button centred (0 / 0px off the page centre), the clock shown (true)",
+    "ok": true,
+    "detail": {
+     "align": "center",
+     "icon": true,
+     "lines": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "name": "no sideways scroll (390)",
+    "ok": true
+   },
+   {
+    "name": "phones / tablets (< 940px): the bar hidden (true), the \"Choose Photo\" button shown (true)",
+    "ok": true
+   },
+   {
+    "name": "every visible \"Try free\" / \"Upload my menu\" opens the new pop-up and never the live one (header:\"Try free\", hero:\"Upload my menu →\", chalkboard:\"Choose Photo\", pricing:\"Try free\", pricing:\"Try free\", pricing:\"Try free\", closing:\"Upload my menu →\")",
+    "ok": true,
+    "detail": [
+     {
+      "i": 0,
+      "text": "Try free",
+      "where": "header",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 1,
+      "text": "Upload my menu →",
+      "where": "hero",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 3,
+      "text": "Choose Photo",
+      "where": "chalkboard",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 4,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 5,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 6,
+      "text": "Try free",
+      "where": "pricing",
+      "visible": true,
+      "np": true,
+      "live": false
+     },
+     {
+      "i": 7,
+      "text": "Upload my menu →",
+      "where": "closing",
+      "visible": true,
+      "np": true,
+      "live": false
+     }
+    ]
+   },
+   {
+    "name": "the pop-up: \"Upload your menu\", \"See it as an ordering page in under 60 seconds.\", the switch (Photo or PDF:true | Paste text:false), the area (camera, \"Choose Photo\", \"Image or PDF\"), \"Your email\" (required), \"Build my demo →\", \"We’ll email you your demo link. Privacy policy\" → /privacy",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "title": "Upload your menu",
+     "lead": "See it as an ordering page in under 60 seconds.",
+     "modes": [
+      "Photo or PDF:true",
+      "Paste text:false"
+     ],
+     "area": true,
+     "camera": true,
+     "choose": "Choose Photo",
+     "chooseBg": "rgb(242, 107, 29)",
+     "areaBorder": "1.5px solid",
+     "hint": "Image or PDF",
+     "fileName": null,
+     "paste": null,
+     "emailLabel": "Your email",
+     "emailRequired": true,
+     "build": "Build my demo →",
+     "buildDisabled": true,
+     "buildBg": "rgb(242, 107, 29)",
+     "note": "We’ll email you your demo link. Privacy policy",
+     "privacy": "/privacy",
+     "checkbox": 0,
+     "sample": "Haven’t got a menu photo to hand? See sample menu",
+     "text": "Upload your menu\n×\n\nSee it as an ordering page in under 60 seconds.\n\nPhoto or PDF\nPaste text\nChoose Photo\n\nImage or PDF\n\nYour email\n\nHaven’t got a menu photo to hand? See sample menu\n\nBuild my demo →\n\nWe’ll email you your demo link. Privacy policy",
+     "outside": [],
+     "cardW": 366,
+     "cardFits": true,
+     "closeSide": "right",
+     "liveModal": false,
+     "sw": 390
+    }
+   },
+   {
+    "name": "removed: the intro, the tick box, \"Nothing is published…\" (0 found); kept (Dominic): \"Haven’t got a menu photo to hand? See sample menu\"",
+    "ok": true
+   },
+   {
+    "name": "the card fits the screen (366px wide); nothing outside it (0); no sideways scroll (390)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "\"Build my demo →\" only with a menu and a valid email: empty:off, email only:off, photo + bad email:off, photo + email:on, paste mode, no text + email:off, spaces + email:off, text + email:on, text + bad email:off; a bad email says \"Please enter a valid email address.\"",
+    "ok": true,
+    "detail": [
+     "empty:off",
+     "email only:off",
+     "photo + bad email:off",
+     "photo + email:on",
+     "paste mode, no text + email:off",
+     "spaces + email:off",
+     "text + email:on",
+     "text + bad email:off"
+    ]
+   },
+   {
+    "name": "Paste mode: one text box, \"Paste your menu here — dishes and prices\"",
+    "ok": true
+   }
+  ],
+  "webkit payload": [
+   {
+    "name": "the same request as the live pop-up, field for field — text: {\"email\":\"owner@example.com\",\"marketing\":\"false\",\"text\":\"Margherita 8.50\\r\\nPepperoni 9.50\"}; photo: {\"email\":\"owner@example.com\",\"marketing\":\"false\",\"file\":\"file:gusto-logo.png:image/png:0\"}; sample: {\"email\":\"owner@example.com\",\"marketing\":\"false\",\"template\":\"pizza\"}",
+    "ok": true,
+    "detail": {
+     "live": [
+      {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "text": "Margherita 8.50\r\nPepperoni 9.50"
+      },
+      {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "file": "file:gusto-logo.png:image/png:0"
+      },
+      {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "template": "pizza"
+      }
+     ],
+     "mine": [
+      {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "text": "Margherita 8.50\r\nPepperoni 9.50"
+      },
+      {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "file": "file:gusto-logo.png:image/png:0"
+      },
+      {
+       "email": "owner@example.com",
+       "marketing": "false",
+       "template": "pizza"
+      }
+     ]
+    }
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "right to left (rtl; the × on the left, the pill at the bar's left end (13px)); the trust card inside (true, centred 0.0px), the bar's contents inside (true); the pop-up fits (true), nothing outside it (0); no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "dir": "rtl",
+      "title": "رفع قائمة طعامك",
+      "lead": "See it as an ordering page in under 60 seconds.",
+      "modes": [
+       "Photo or PDF:true",
+       "Paste text:false"
+      ],
+      "area": true,
+      "camera": true,
+      "choose": "Choose Photo",
+      "chooseBg": "rgb(242, 107, 29)",
+      "areaBorder": "1px solid",
+      "hint": "or drag it here · صورة أو PDF",
+      "fileName": null,
+      "paste": null,
+      "emailLabel": "بريدك الإلكتروني",
+      "emailRequired": true,
+      "build": "إنشاء نسختي التجريبية ←",
+      "buildDisabled": true,
+      "buildBg": "rgb(242, 107, 29)",
+      "note": "We’ll email you your demo link. Privacy policy",
+      "privacy": "/ae/privacy",
+      "checkbox": 0,
+      "sample": "ليست لديك صورة لقائمة طعامك الآن؟ عرض قائمة الطعام النموذجية",
+      "outside": [],
+      "cardW": 460,
+      "cardFits": true,
+      "closeSide": "left",
+      "liveModal": false,
+      "sw": 1440
+     },
+     "t": {
+      "w": 678.59375,
+      "content": 678.59375,
+      "left": 380.703125,
+      "right": 380.703125,
+      "bg": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "border": "1px solid",
+      "freeText": "🎁 أول 3 أشهر مجانًا بالكامل، مع جميع الميزات",
+      "freeWeight": "700",
+      "tickTexts": [
+       "✓ لا حاجة إلى بطاقة",
+       "✓ إلغاء في أي وقت، بدون عقد"
+      ],
+      "tickColours": [
+       "rgb(242, 107, 29)",
+       "rgb(242, 107, 29)"
+      ],
+      "tickTextColour": "rgb(107, 114, 128)",
+      "rows": [
+       {
+        "n": 3,
+        "off": 0
+       }
+      ],
+      "freeLines": [
+       162.5
+      ],
+      "sw": 1440
+     },
+     "bar": {
+      "shown": true,
+      "w": 520,
+      "h": 76,
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px solid",
+      "radius": "16px",
+      "lead": "Drag your menu photo here",
+      "leadWeight": "700",
+      "leadColour": "rgb(15, 36, 64)",
+      "icon": true,
+      "iconLeft": 477,
+      "btnText": "Choose Photo",
+      "btnBg": "rgb(242, 107, 29)",
+      "btnRadius": true,
+      "btnEndGap": 13,
+      "phoneBtnText": "Choose Photo",
+      "phoneBtnShown": false,
+      "sw": 1440
+     }
+    }
+   },
+   {
+    "name": "the reused live keys in Arabic: \"رفع قائمة طعامك\", \"بريدك الإلكتروني\", \"إنشاء نسختي التجريبية ←\"",
+    "ok": true,
+    "detail": {
+     "title": "رفع قائمة طعامك",
+     "email": "بريدك الإلكتروني",
+     "build": "إنشاء نسختي التجريبية ←"
+    }
+   },
+   {
+    "name": "Paste mode fits too (nothing outside: 0)",
+    "ok": true
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "right to left (rtl; the × on the left); the trust card inside (true, centred 0.0px); the pop-up fits (true), nothing outside it (0); no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "dir": "rtl",
+      "title": "رفع قائمة طعامك",
+      "lead": "See it as an ordering page in under 60 seconds.",
+      "modes": [
+       "Photo or PDF:true",
+       "Paste text:false"
+      ],
+      "area": true,
+      "camera": true,
+      "choose": "Choose Photo",
+      "chooseBg": "rgb(242, 107, 29)",
+      "areaBorder": "1px solid",
+      "hint": "صورة أو PDF",
+      "fileName": null,
+      "paste": null,
+      "emailLabel": "بريدك الإلكتروني",
+      "emailRequired": true,
+      "build": "إنشاء نسختي التجريبية ←",
+      "buildDisabled": true,
+      "buildBg": "rgb(242, 107, 29)",
+      "note": "We’ll email you your demo link. Privacy policy",
+      "privacy": "/ae/privacy",
+      "checkbox": 0,
+      "sample": "ليست لديك صورة لقائمة طعامك الآن؟ عرض قائمة الطعام النموذجية",
+      "outside": [],
+      "cardW": 366,
+      "cardFits": true,
+      "closeSide": "left",
+      "liveModal": false,
+      "sw": 390
+     },
+     "t": {
+      "w": 350,
+      "content": 643.328125,
+      "left": 20,
+      "right": 20,
+      "bg": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "border": "1px solid",
+      "freeText": "🎁 أول 3 أشهر مجانًا بالكامل، مع جميع الميزات",
+      "freeWeight": "700",
+      "tickTexts": [
+       "✓ لا حاجة إلى بطاقة",
+       "✓ إلغاء في أي وقت، بدون عقد"
+      ],
+      "tickColours": [
+       "rgb(242, 107, 29)",
+       "rgb(242, 107, 29)"
+      ],
+      "tickTextColour": "rgb(107, 114, 128)",
+      "rows": [
+       {
+        "n": 1,
+        "off": 0
+       },
+       {
+        "n": 2,
+        "off": 0
+       }
+      ],
+      "freeLines": [
+       0
+      ],
+      "sw": 390
+     },
+     "bar": {
+      "shown": false,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px solid",
+      "radius": "16px",
+      "lead": "Drag your menu photo here",
+      "leadWeight": "700",
+      "leadColour": "rgb(15, 36, 64)",
+      "icon": true,
+      "iconLeft": 0,
+      "btnText": "Choose Photo",
+      "btnBg": "rgb(242, 107, 29)",
+      "btnRadius": true,
+      "btnEndGap": 0,
+      "phoneBtnText": "Choose Photo",
+      "phoneBtnShown": true,
+      "sw": 390
+     }
+    }
+   },
+   {
+    "name": "the reused live keys in Arabic: \"رفع قائمة طعامك\", \"بريدك الإلكتروني\", \"إنشاء نسختي التجريبية ←\"",
+    "ok": true,
+    "detail": {
+     "title": "رفع قائمة طعامك",
+     "email": "بريدك الإلكتروني",
+     "build": "إنشاء نسختي التجريبية ←"
+    }
+   },
+   {
+    "name": "Paste mode fits too (nothing outside: 0)",
+    "ok": true
+   }
+  ],
+  "webkit pseudo 1440": [
+   {
+    "name": "the trust card inside (true, centred -0.0px), the bar's contents inside (true); the pop-up fits (true), nothing outside it (0); no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "dir": "ltr",
+      "title": "[Ûþļöåð ýöûŕ ɱéñû ····]",
+      "lead": "[Šéé îţ åš åñ öŕðéŕîñĝ þåĝé îñ ûñðéŕ 60 šéçöñðš. ···· ···· ····]",
+      "modes": [
+       "[Þĥöţö öŕ ÞÐƑ ··]:true",
+       "[Þåšţé ţéẋţ ··]:false"
+      ],
+      "area": true,
+      "camera": true,
+      "choose": "[Çĥööšé Þĥöţö ··]",
+      "chooseBg": "rgb(242, 107, 29)",
+      "areaBorder": "1px solid",
+      "hint": "[öŕ ðŕåĝ îţ ĥéŕé ···] · [Îɱåĝé öŕ ÞÐƑ ··]",
+      "fileName": null,
+      "paste": null,
+      "emailLabel": "[Ýöûŕ éɱåîļ ··]",
+      "emailRequired": true,
+      "build": "[Ɓûîļð ɱý ðéɱö → ···]",
+      "buildDisabled": true,
+      "buildBg": "rgb(242, 107, 29)",
+      "note": "[Ŵé’ļļ éɱåîļ ýöû ýöûŕ ðéɱö ļîñķ. ···· ····] [Þŕîṽåçý þöļîçý ···]",
+      "privacy": "/privacy",
+      "checkbox": 0,
+      "sample": "[Ĥåṽéñ’ţ ĝöţ å ɱéñû þĥöţö ţö ĥåñð? ···· ····] [Šéé šåɱþļé ɱéñû ···]",
+      "outside": [],
+      "cardW": 460,
+      "cardFits": true,
+      "closeSide": "right",
+      "liveModal": false,
+      "sw": 1440
+     },
+     "t": {
+      "w": 958.703125,
+      "content": 958.703125,
+      "left": 240.640625,
+      "right": 240.65625,
+      "bg": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "border": "1px solid",
+      "freeText": "🎁 [Ƒîŕšţ 3 ɱöñţĥš çöɱþļéţéļý ƒŕéé, éṽéŕýţĥîñĝ ûñļöçķéð ···· ···· ···· ·]",
+      "freeWeight": "700",
+      "tickTexts": [
+       "✓ [Ñö çåŕð ñééðéð ···]",
+       "✓ [Çåñçéļ åñýţîɱé, ñö çöñţŕåçţ ···· ··]"
+      ],
+      "tickColours": [
+       "rgb(242, 107, 29)",
+       "rgb(242, 107, 29)"
+      ],
+      "tickTextColour": "rgb(107, 114, 128)",
+      "rows": [
+       {
+        "n": 3,
+        "off": 0
+       }
+      ],
+      "freeLines": [
+       -211.1
+      ],
+      "sw": 1440
+     },
+     "bar": {
+      "shown": true,
+      "w": 520,
+      "h": 76,
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px solid",
+      "radius": "16px",
+      "lead": "[Ðŕåĝ ýöûŕ ɱéñû þĥöţö ĥéŕé ···· ··]",
+      "leadWeight": "700",
+      "leadColour": "rgb(15, 36, 64)",
+      "icon": true,
+      "iconLeft": 21,
+      "btnText": "[Çĥööšé Þĥöţö ··]",
+      "btnBg": "rgb(242, 107, 29)",
+      "btnRadius": true,
+      "btnEndGap": 13,
+      "phoneBtnText": "[Çĥööšé Þĥöţö ··]",
+      "phoneBtnShown": false,
+      "sw": 1440
+     }
+    }
+   },
+   {
+    "name": "Paste mode fits too (nothing outside: 0)",
+    "ok": true
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "the trust card inside (true, centred 0.0px); the pop-up fits (true), nothing outside it (0); no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "dir": "ltr",
+      "title": "[Ûþļöåð ýöûŕ ɱéñû ····]",
+      "lead": "[Šéé îţ åš åñ öŕðéŕîñĝ þåĝé îñ ûñðéŕ 60 šéçöñðš. ···· ···· ····]",
+      "modes": [
+       "[Þĥöţö öŕ ÞÐƑ ··]:true",
+       "[Þåšţé ţéẋţ ··]:false"
+      ],
+      "area": true,
+      "camera": true,
+      "choose": "[Çĥööšé Þĥöţö ··]",
+      "chooseBg": "rgb(242, 107, 29)",
+      "areaBorder": "1px solid",
+      "hint": "[Îɱåĝé öŕ ÞÐƑ ··]",
+      "fileName": null,
+      "paste": null,
+      "emailLabel": "[Ýöûŕ éɱåîļ ··]",
+      "emailRequired": true,
+      "build": "[Ɓûîļð ɱý ðéɱö → ···]",
+      "buildDisabled": true,
+      "buildBg": "rgb(242, 107, 29)",
+      "note": "[Ŵé’ļļ éɱåîļ ýöû ýöûŕ ðéɱö ļîñķ. ···· ····] [Þŕîṽåçý þöļîçý ···]",
+      "privacy": "/privacy",
+      "checkbox": 0,
+      "sample": "[Ĥåṽéñ’ţ ĝöţ å ɱéñû þĥöţö ţö ĥåñð? ···· ····] [Šéé šåɱþļé ɱéñû ···]",
+      "outside": [],
+      "cardW": 366,
+      "cardFits": true,
+      "closeSide": "right",
+      "liveModal": false,
+      "sw": 390
+     },
+     "t": {
+      "w": 350,
+      "content": 733.625,
+      "left": 20,
+      "right": 20,
+      "bg": "rgb(255, 255, 255)",
+      "radius": "16px",
+      "border": "1px solid",
+      "freeText": "🎁 [Ƒîŕšţ 3 ɱöñţĥš çöɱþļéţéļý ƒŕéé, éṽéŕýţĥîñĝ ûñļöçķéð ···· ···· ···· ·]",
+      "freeWeight": "700",
+      "tickTexts": [
+       "✓ [Ñö çåŕð ñééðéð ···]",
+       "✓ [Çåñçéļ åñýţîɱé, ñö çöñţŕåçţ ···· ··]"
+      ],
+      "tickColours": [
+       "rgb(242, 107, 29)",
+       "rgb(242, 107, 29)"
+      ],
+      "tickTextColour": "rgb(107, 114, 128)",
+      "rows": [
+       {
+        "n": 1,
+        "off": 0
+       },
+       {
+        "n": 1,
+        "off": 0
+       },
+       {
+        "n": 1,
+        "off": 0
+       }
+      ],
+      "freeLines": [
+       0,
+       0
+      ],
+      "sw": 390
+     },
+     "bar": {
+      "shown": false,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(255, 255, 255)",
+      "border": "1px solid",
+      "radius": "16px",
+      "lead": "[Ðŕåĝ ýöûŕ ɱéñû þĥöţö ĥéŕé ···· ··]",
+      "leadWeight": "700",
+      "leadColour": "rgb(15, 36, 64)",
+      "icon": true,
+      "iconLeft": 0,
+      "btnText": "[Çĥööšé Þĥöţö ··]",
+      "btnBg": "rgb(242, 107, 29)",
+      "btnRadius": true,
+      "btnEndGap": 0,
+      "phoneBtnText": "[Çĥööšé Þĥöţö ··]",
+      "phoneBtnShown": true,
+      "sw": 390
+     }
+    }
+   },
+   {
+    "name": "Paste mode fits too (nothing outside: 0)",
+    "ok": true
+   }
+  ],
+  "webkit live pop-up": [
+   {
+    "name": "the live landing's pop-up is the live one, every part kept (6/6, the tick box 1); the new pop-up absent",
+    "ok": true
+   }
+  ],
+  "live": [
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 1440: the same size as before (1440 × 4760) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 390: the same size as before (390 × 6886) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "links": {
+   "own": [
+    {
+     "where": "footer",
+     "text": "",
+     "href": "#"
+    },
+    {
+     "where": "footer",
+     "text": "Features",
+     "href": "/uk/features",
+     "page": "200 Plans &amp; features compared — HatchGrab UK"
+    },
+    {
+     "where": "footer",
+     "text": "Pricing",
+     "href": "#pricing"
+    },
+    {
+     "where": "footer",
+     "text": "FAQ",
+     "href": "/uk/faq",
+     "page": "200 Frequently asked questions | HatchGrab"
+    },
+    {
+     "where": "header",
+     "text": "Log in",
+     "href": "/login",
+     "page": "200 HatchGrab"
+    },
+    {
+     "where": "pricing",
+     "text": "Compare what you’re paying",
+     "href": "/uk/compare",
+     "page": "200 Cost calculator — HatchGrab UK"
+    },
+    {
+     "where": "footer",
+     "text": "Contact",
+     "href": "/contact?topic=General%20Enquiry",
+     "page": "200 Support | HatchGrab"
+    },
+    {
+     "where": "footer",
+     "text": "Compare",
+     "href": "/uk/comparison/food-truck-ordering-system",
+     "page": "200 Food truck ordering systems compared 2026: features &amp; prices"
+    },
+    {
+     "where": "footer",
+     "text": "About",
+     "href": "/about",
+     "page": "200 About — HatchGrab"
+    },
+    {
+     "where": "footer",
+     "text": "Privacy",
+     "href": "/privacy",
+     "page": "200 Privacy Policy — HatchGrab"
+    },
+    {
+     "where": "footer",
+     "text": "Terms",
+     "href": "/terms",
+     "page": "200 Terms of Service — HatchGrab"
+    },
+    {
+     "where": "footer",
+     "text": "",
+     "href": "https://apps.apple.com/gb/app/hatchgrab/id6803543106"
+    },
+    {
+     "where": "footer",
+     "text": "",
+     "href": "https://play.google.com/store/apps/details?id=com.hatchgrab.app"
+    }
+   ],
+   "countryPicker": 210
+  },
+  "chromium 1440": {
+   "trust": {
+    "w": 811.34375,
+    "content": 811.34375,
+    "left": 314.328125,
+    "right": 314.328125,
+    "bg": "rgb(255, 255, 255)",
+    "radius": "16px",
+    "border": "1px solid",
+    "freeText": "🎁 First 3 months completely free, everything unlocked",
+    "freeWeight": "700",
+    "tickTexts": [
+     "✓ No card needed",
+     "✓ Cancel anytime, no contract"
+    ],
+    "tickColours": [
+     "rgb(242, 107, 29)",
+     "rgb(242, 107, 29)"
+    ],
+    "tickTextColour": "rgb(107, 114, 128)",
+    "rows": [
+     {
+      "n": 3,
+      "off": 0
+     }
+    ],
+    "freeLines": [
+     -181
+    ],
+    "sw": 1440
+   },
+   "bar": {
+    "shown": true,
+    "w": 520,
+    "h": 76,
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px solid",
+    "radius": "16px",
+    "lead": "Drag your menu photo here",
+    "leadWeight": "700",
+    "leadColour": "rgb(15, 36, 64)",
+    "icon": true,
+    "iconLeft": 21,
+    "btnText": "Choose Photo",
+    "btnBg": "rgb(242, 107, 29)",
+    "btnRadius": true,
+    "btnEndGap": 13,
+    "phoneBtnText": "Choose Photo",
+    "phoneBtnShown": false,
+    "sw": 1440
+   },
+   "popup": {
+    "dir": "ltr",
+    "title": "Upload your menu",
+    "lead": "See it as an ordering page in under 60 seconds.",
+    "modes": [
+     "Photo or PDF:true",
+     "Paste text:false"
+    ],
+    "area": true,
+    "camera": true,
+    "choose": "Choose Photo",
+    "chooseBg": "rgb(242, 107, 29)",
+    "areaBorder": "1px solid",
+    "hint": "or drag it here · Image or PDF",
+    "fileName": null,
+    "paste": null,
+    "emailLabel": "Your email",
+    "emailRequired": true,
+    "build": "Build my demo →",
+    "buildDisabled": true,
+    "buildBg": "rgb(242, 107, 29)",
+    "note": "We’ll email you your demo link. Privacy policy",
+    "privacy": "/privacy",
+    "checkbox": 0,
+    "sample": "Haven’t got a menu photo to hand? See sample menu",
+    "outside": [],
+    "cardW": 460,
+    "cardFits": true,
+    "closeSide": "right",
+    "liveModal": false,
+    "sw": 1440
+   },
+   "requests": [
+    {
+     "url": "http://localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundaryy76ri7ByMW5BYIFV",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "text": "Margherita 8.50\r\nPepperoni 9.50"
+     }
+    },
+    {
+     "url": "http://localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundary1m19EbdPgG49rXv1",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "file": {
+       "filename": "gusto-logo.png",
+       "type": "image/png",
+       "bytes": 0
+      }
+     }
+    },
+    {
+     "url": "http://localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundarya9BoOfNQKJXxpA4Y",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "template": "pizza"
+     }
+    }
+   ]
+  },
+  "newRequests": {
+   "chromium": [
+    {
+     "url": "http://localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundaryy76ri7ByMW5BYIFV",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "text": "Margherita 8.50\r\nPepperoni 9.50"
+     }
+    },
+    {
+     "url": "http://localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundary1m19EbdPgG49rXv1",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "file": {
+       "filename": "gusto-logo.png",
+       "type": "image/png",
+       "bytes": 0
+      }
+     }
+    },
+    {
+     "url": "http://localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundarya9BoOfNQKJXxpA4Y",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "template": "pizza"
+     }
+    }
+   ],
+   "webkit": [
+    {
+     "url": "http://localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundarykh9aANBlTdbOcfgt",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "text": "Margherita 8.50\r\nPepperoni 9.50"
+     }
+    },
+    {
+     "url": "http://localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundaryE5HnP1i7zuhdDxkC",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "file": {
+       "filename": "gusto-logo.png",
+       "type": "image/png",
+       "bytes": 0
+      }
+     }
+    },
+    {
+     "url": "http://localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundaryUOMYbmyQinEqPGdK",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "template": "pizza"
+     }
+    }
+   ]
+  },
+  "chromium 768": {
+   "trust": {
+    "w": 720,
+    "content": 1082.078125,
+    "left": 24,
+    "right": 24,
+    "bg": "rgb(255, 255, 255)",
+    "radius": "16px",
+    "border": "1px solid",
+    "freeText": "🎁 First 3 months completely free, everything unlocked",
+    "freeWeight": "700",
+    "tickTexts": [
+     "✓ No card needed",
+     "✓ Cancel anytime, no contract"
+    ],
+    "tickColours": [
+     "rgb(242, 107, 29)",
+     "rgb(242, 107, 29)"
+    ],
+    "tickTextColour": "rgb(107, 114, 128)",
+    "rows": [
+     {
+      "n": 1,
+      "off": 0
+     },
+     {
+      "n": 2,
+      "off": 0
+     }
+    ],
+    "freeLines": [
+     0
+    ],
+    "sw": 768
+   },
+   "bar": {
+    "shown": false,
+    "w": 0,
+    "h": 0,
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px solid",
+    "radius": "16px",
+    "lead": "Drag your menu photo here",
+    "leadWeight": "700",
+    "leadColour": "rgb(15, 36, 64)",
+    "icon": true,
+    "iconLeft": 0,
+    "btnText": "Choose Photo",
+    "btnBg": "rgb(242, 107, 29)",
+    "btnRadius": true,
+    "btnEndGap": 0,
+    "phoneBtnText": "Choose Photo",
+    "phoneBtnShown": true,
+    "sw": 768
+   },
+   "popup": {
+    "dir": "ltr",
+    "title": "Upload your menu",
+    "lead": "See it as an ordering page in under 60 seconds.",
+    "modes": [
+     "Photo or PDF:true",
+     "Paste text:false"
+    ],
+    "area": true,
+    "camera": true,
+    "choose": "Choose Photo",
+    "chooseBg": "rgb(242, 107, 29)",
+    "areaBorder": "1px solid",
+    "hint": "or drag it here · Image or PDF",
+    "fileName": null,
+    "paste": null,
+    "emailLabel": "Your email",
+    "emailRequired": true,
+    "build": "Build my demo →",
+    "buildDisabled": true,
+    "buildBg": "rgb(242, 107, 29)",
+    "note": "We’ll email you your demo link. Privacy policy",
+    "privacy": "/privacy",
+    "checkbox": 0,
+    "sample": "Haven’t got a menu photo to hand? See sample menu",
+    "outside": [],
+    "cardW": 460,
+    "cardFits": true,
+    "closeSide": "right",
+    "liveModal": false,
+    "sw": 768
+   }
+  },
+  "chromium 390": {
+   "trust": {
+    "w": 350,
+    "content": 677.75,
+    "left": 20,
+    "right": 20,
+    "bg": "rgb(255, 255, 255)",
+    "radius": "16px",
+    "border": "1px solid",
+    "freeText": "🎁 First 3 months completely free, everything unlocked",
+    "freeWeight": "700",
+    "tickTexts": [
+     "✓ No card needed",
+     "✓ Cancel anytime, no contract"
+    ],
+    "tickColours": [
+     "rgb(242, 107, 29)",
+     "rgb(242, 107, 29)"
+    ],
+    "tickTextColour": "rgb(107, 114, 128)",
+    "rows": [
+     {
+      "n": 1,
+      "off": 0
+     },
+     {
+      "n": 2,
+      "off": 0
+     }
+    ],
+    "freeLines": [
+     0,
+     0
+    ],
+    "sw": 390
+   },
+   "bar": {
+    "shown": false,
+    "w": 0,
+    "h": 0,
+    "bg": "rgb(255, 255, 255)",
+    "border": "1px solid",
+    "radius": "16px",
+    "lead": "Drag your menu photo here",
+    "leadWeight": "700",
+    "leadColour": "rgb(15, 36, 64)",
+    "icon": true,
+    "iconLeft": 0,
+    "btnText": "Choose Photo",
+    "btnBg": "rgb(242, 107, 29)",
+    "btnRadius": true,
+    "btnEndGap": 0,
+    "phoneBtnText": "Choose Photo",
+    "phoneBtnShown": true,
+    "sw": 390
+   },
+   "popup": {
+    "dir": "ltr",
+    "title": "Upload your menu",
+    "lead": "See it as an ordering page in under 60 seconds.",
+    "modes": [
+     "Photo or PDF:true",
+     "Paste text:false"
+    ],
+    "area": true,
+    "camera": true,
+    "choose": "Choose Photo",
+    "chooseBg": "rgb(242, 107, 29)",
+    "areaBorder": "1px solid",
+    "hint": "Image or PDF",
+    "fileName": null,
+    "paste": null,
+    "emailLabel": "Your email",
+    "emailRequired": true,
+    "build": "Build my demo →",
+    "buildDisabled": true,
+    "buildBg": "rgb(242, 107, 29)",
+    "note": "We’ll email you your demo link. Privacy policy",
+    "privacy": "/privacy",
+    "checkbox": 0,
+    "sample": "Haven’t got a menu photo to hand? See sample menu",
+    "outside": [],
+    "cardW": 366,
+    "cardFits": true,
+    "closeSide": "right",
+    "liveModal": false,
+    "sw": 390
+   }
+  },
+  "liveRequests": {
+   "chromium": [
+    {
+     "url": "http://hatchgrab.localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundary4J9L5nEB6iV2sAnY",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "text": "Margherita 8.50\r\nPepperoni 9.50"
+     }
+    },
+    {
+     "url": "http://hatchgrab.localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundaryHZy9mYCpeAXFWIje",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "file": {
+       "filename": "gusto-logo.png",
+       "type": "image/png",
+       "bytes": 0
+      }
+     }
+    },
+    {
+     "url": "http://hatchgrab.localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundaryERws14UynrilRTXT",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "template": "pizza"
+     }
+    }
+   ],
+   "webkit": [
+    {
+     "url": "http://hatchgrab.localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundaryCfJDA94sDdyz6DAw",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "text": "Margherita 8.50\r\nPepperoni 9.50"
+     }
+    },
+    {
+     "url": "http://hatchgrab.localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundarylTDhJOJ63CxQruPu",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "file": {
+       "filename": "gusto-logo.png",
+       "type": "image/png",
+       "bytes": 0
+      }
+     }
+    },
+    {
+     "url": "http://hatchgrab.localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundaryF7RIjoDOM3nJGyJI",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "template": "pizza"
+     }
+    }
+   ]
+  },
+  "webkit 1440": {
+   "trust": {
+    "w": 813.90625,
+    "content": 813.90625,
+    "left": 313.046875,
+    "right": 313.046875,
+    "bg": "rgb(255, 255, 255)",
+    "radius": "16px",
+    "border": "1px solid",
+    "freeText": "🎁 First 3 months completely free, everything unlocked",
+    "freeWeight": "700",
+    "tickTexts": [
+     "✓ No card needed",
+     "✓ Cancel anytime, no contract"
+    ],
+    "tickColours": [
+     "rgb(242, 107, 29)",
+     "rgb(242, 107, 29)"
+    ],
+    "tickTextColour": "rgb(107, 114, 128)",
+    "rows": [
+     {
+      "n": 3,
+      "off": 0
+     }
+    ],
+    "freeLines": [
+     -181.2
+    ],
+    "sw": 1440
+   },
+   "bar": {
+    "shown": true,
+    "w": 520,
+    "h": 77,
+    "bg": "rgb(255, 255, 255)",
+    "border": "1.5px solid",
+    "radius": "16px",
+    "lead": "Drag your menu photo here",
+    "leadWeight": "700",
+    "leadColour": "rgb(15, 36, 64)",
+    "icon": true,
+    "iconLeft": 21.5,
+    "btnText": "Choose Photo",
+    "btnBg": "rgb(242, 107, 29)",
+    "btnRadius": true,
+    "btnEndGap": 13.5,
+    "phoneBtnText": "Choose Photo",
+    "phoneBtnShown": false,
+    "sw": 1440
+   },
+   "popup": {
+    "dir": "ltr",
+    "title": "Upload your menu",
+    "lead": "See it as an ordering page in under 60 seconds.",
+    "modes": [
+     "Photo or PDF:true",
+     "Paste text:false"
+    ],
+    "area": true,
+    "camera": true,
+    "choose": "Choose Photo",
+    "chooseBg": "rgb(242, 107, 29)",
+    "areaBorder": "1.5px solid",
+    "hint": "or drag it here · Image or PDF",
+    "fileName": null,
+    "paste": null,
+    "emailLabel": "Your email",
+    "emailRequired": true,
+    "build": "Build my demo →",
+    "buildDisabled": true,
+    "buildBg": "rgb(242, 107, 29)",
+    "note": "We’ll email you your demo link. Privacy policy",
+    "privacy": "/privacy",
+    "checkbox": 0,
+    "sample": "Haven’t got a menu photo to hand? See sample menu",
+    "outside": [],
+    "cardW": 460,
+    "cardFits": true,
+    "closeSide": "right",
+    "liveModal": false,
+    "sw": 1440
+   },
+   "requests": [
+    {
+     "url": "http://localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundarykh9aANBlTdbOcfgt",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "text": "Margherita 8.50\r\nPepperoni 9.50"
+     }
+    },
+    {
+     "url": "http://localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundaryE5HnP1i7zuhdDxkC",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "file": {
+       "filename": "gusto-logo.png",
+       "type": "image/png",
+       "bytes": 0
+      }
+     }
+    },
+    {
+     "url": "http://localhost:3000/api/demo",
+     "method": "POST",
+     "type": "multipart/form-data; boundary=----WebKitFormBoundaryUOMYbmyQinEqPGdK",
+     "parts": {
+      "email": "owner@example.com",
+      "marketing": "false",
+      "template": "pizza"
+     }
+    }
+   ]
+  },
+  "webkit 768": {
+   "trust": {
+    "w": 720,
+    "content": 1082.421875,
+    "left": 24,
+    "right": 24,
+    "bg": "rgb(255, 255, 255)",
+    "radius": "16px",
+    "border": "1px solid",
+    "freeText": "🎁 First 3 months completely free, everything unlocked",
+    "freeWeight": "700",
+    "tickTexts": [
+     "✓ No card needed",
+     "✓ Cancel anytime, no contract"
+    ],
+    "tickColours": [
+     "rgb(242, 107, 29)",
+     "rgb(242, 107, 29)"
+    ],
+    "tickTextColour": "rgb(107, 114, 128)",
+    "rows": [
+     {
+      "n": 1,
+      "off": 0
+     },
+     {
+      "n": 2,
+      "off": 0
+     }
+    ],
+    "freeLines": [
+     0
+    ],
+    "sw": 768
+   },
+   "bar": {
+    "shown": false,
+    "w": 0,
+    "h": 0,
+    "bg": "rgb(255, 255, 255)",
+    "border": "1.5px solid",
+    "radius": "16px",
+    "lead": "Drag your menu photo here",
+    "leadWeight": "700",
+    "leadColour": "rgb(15, 36, 64)",
+    "icon": true,
+    "iconLeft": 0,
+    "btnText": "Choose Photo",
+    "btnBg": "rgb(242, 107, 29)",
+    "btnRadius": true,
+    "btnEndGap": 0,
+    "phoneBtnText": "Choose Photo",
+    "phoneBtnShown": true,
+    "sw": 768
+   },
+   "popup": {
+    "dir": "ltr",
+    "title": "Upload your menu",
+    "lead": "See it as an ordering page in under 60 seconds.",
+    "modes": [
+     "Photo or PDF:true",
+     "Paste text:false"
+    ],
+    "area": true,
+    "camera": true,
+    "choose": "Choose Photo",
+    "chooseBg": "rgb(242, 107, 29)",
+    "areaBorder": "1.5px solid",
+    "hint": "or drag it here · Image or PDF",
+    "fileName": null,
+    "paste": null,
+    "emailLabel": "Your email",
+    "emailRequired": true,
+    "build": "Build my demo →",
+    "buildDisabled": true,
+    "buildBg": "rgb(242, 107, 29)",
+    "note": "We’ll email you your demo link. Privacy policy",
+    "privacy": "/privacy",
+    "checkbox": 0,
+    "sample": "Haven’t got a menu photo to hand? See sample menu",
+    "outside": [],
+    "cardW": 460,
+    "cardFits": true,
+    "closeSide": "right",
+    "liveModal": false,
+    "sw": 768
+   }
+  },
+  "webkit 390": {
+   "trust": {
+    "w": 350,
+    "content": 678.09375,
+    "left": 20,
+    "right": 20,
+    "bg": "rgb(255, 255, 255)",
+    "radius": "16px",
+    "border": "1px solid",
+    "freeText": "🎁 First 3 months completely free, everything unlocked",
+    "freeWeight": "700",
+    "tickTexts": [
+     "✓ No card needed",
+     "✓ Cancel anytime, no contract"
+    ],
+    "tickColours": [
+     "rgb(242, 107, 29)",
+     "rgb(242, 107, 29)"
+    ],
+    "tickTextColour": "rgb(107, 114, 128)",
+    "rows": [
+     {
+      "n": 1,
+      "off": 0
+     },
+     {
+      "n": 2,
+      "off": 0
+     }
+    ],
+    "freeLines": [
+     0,
+     0
+    ],
+    "sw": 390
+   },
+   "bar": {
+    "shown": false,
+    "w": 0,
+    "h": 0,
+    "bg": "rgb(255, 255, 255)",
+    "border": "1.5px solid",
+    "radius": "16px",
+    "lead": "Drag your menu photo here",
+    "leadWeight": "700",
+    "leadColour": "rgb(15, 36, 64)",
+    "icon": true,
+    "iconLeft": 0,
+    "btnText": "Choose Photo",
+    "btnBg": "rgb(242, 107, 29)",
+    "btnRadius": true,
+    "btnEndGap": 0,
+    "phoneBtnText": "Choose Photo",
+    "phoneBtnShown": true,
+    "sw": 390
+   },
+   "popup": {
+    "dir": "ltr",
+    "title": "Upload your menu",
+    "lead": "See it as an ordering page in under 60 seconds.",
+    "modes": [
+     "Photo or PDF:true",
+     "Paste text:false"
+    ],
+    "area": true,
+    "camera": true,
+    "choose": "Choose Photo",
+    "chooseBg": "rgb(242, 107, 29)",
+    "areaBorder": "1.5px solid",
+    "hint": "Image or PDF",
+    "fileName": null,
+    "paste": null,
+    "emailLabel": "Your email",
+    "emailRequired": true,
+    "build": "Build my demo →",
+    "buildDisabled": true,
+    "buildBg": "rgb(242, 107, 29)",
+    "note": "We’ll email you your demo link. Privacy policy",
+    "privacy": "/privacy",
+    "checkbox": 0,
+    "sample": "Haven’t got a menu photo to hand? See sample menu",
+    "outside": [],
+    "cardW": 366,
+    "cardFits": true,
+    "closeSide": "right",
+    "liveModal": false,
+    "sw": 390
+   }
+  }
+ }
+}

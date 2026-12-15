@@ -1,0 +1,1447 @@
+{
+ "base": "http://localhost:3000",
+ "live": "http://hatchgrab.localhost:3000/uk",
+ "results": {
+  "server": [
+   {
+    "name": "/dev/landing-preview → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?pseudo=1 → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?country=ae&testimonial=1 → 200",
+    "ok": true
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "a white band (rgb(255, 255, 255)) between cream sections (chalkboard rgb(255, 249, 243) / pricing rgb(255, 249, 243)); no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "prevBg": "rgb(255, 249, 243)",
+     "nextBg": "rgb(255, 249, 243)",
+     "prev": "chalkboard",
+     "next": "pricing",
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "logoStart": false,
+     "centredV": false,
+     "above": true,
+     "centredH": true,
+     "words": {
+      "award": "Mobile Pizzeria of the Year",
+      "scope": "Regional winner",
+      "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+      "byline": "Nadia & Bogdan — owners",
+      "business": "Pizzeria Gusto"
+     },
+     "pill": {
+      "bg": "rgb(242, 107, 29)",
+      "color": "rgb(255, 255, 255)",
+      "weight": "700",
+      "transform": "uppercase",
+      "size": "19px"
+     },
+     "scopeBelow": true,
+     "pillAsByline": true,
+     "businessBelow": true,
+     "scopeStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "700"
+     },
+     "quoteStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "400",
+      "style": "normal",
+      "size": "24px"
+     },
+     "orange": "#f26b1d",
+     "navy": "#0f2440",
+     "strays": []
+    }
+   },
+   {
+    "name": "the logo 88 × 64 (live 76.8 × 56: +14.6%, ≤ 15%), alt \"Pizzeria Gusto\", lazy; centred above the text (true, true) — Dominic, 9 Dec 2026: everything centred, the logo above, on every width",
+    "ok": true,
+    "detail": {
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "live": {
+      "w": 76.8,
+      "h": 56
+     },
+     "desk": true
+    }
+   },
+   {
+    "name": "CLS 0.0000 loading and scrolling the preview",
+    "ok": true,
+    "detail": 0
+   }
+  ],
+  "chromium words": [
+   {
+    "name": "the live testimonial's words, exactly (award, scope, quote, byline, business)",
+    "ok": true,
+    "detail": {
+     "wd": {
+      "award": "Mobile Pizzeria of the Year",
+      "scope": "Regional winner",
+      "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+      "byline": "Nadia & Bogdan — owners",
+      "business": "Pizzeria Gusto"
+     },
+     "WORDS": {
+      "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+      "award": "Mobile Pizzeria of the Year",
+      "awardScope": "Regional winner",
+      "business": "Pizzeria Gusto",
+      "byline": "Nadia & Bogdan — owners"
+     }
+    }
+   }
+  ],
+  "chromium style": [
+   {
+    "name": "pill: rgb(255, 255, 255) bold (700) uppercase 19px (the owners' size: true) on rgb(242, 107, 29), \"Regional winner\" below it (true); \"Regional winner\" rgb(15, 36, 64) 700; the quote 24px 400 normal rgb(15, 36, 64); no brown or other orange (0)",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "prevBg": "rgb(255, 249, 243)",
+     "nextBg": "rgb(255, 249, 243)",
+     "prev": "chalkboard",
+     "next": "pricing",
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "logoStart": false,
+     "centredV": false,
+     "above": true,
+     "centredH": true,
+     "words": {
+      "award": "Mobile Pizzeria of the Year",
+      "scope": "Regional winner",
+      "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+      "byline": "Nadia & Bogdan — owners",
+      "business": "Pizzeria Gusto"
+     },
+     "pill": {
+      "bg": "rgb(242, 107, 29)",
+      "color": "rgb(255, 255, 255)",
+      "weight": "700",
+      "transform": "uppercase",
+      "size": "19px"
+     },
+     "scopeBelow": true,
+     "pillAsByline": true,
+     "businessBelow": true,
+     "scopeStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "700"
+     },
+     "quoteStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "400",
+      "style": "normal",
+      "size": "24px"
+     },
+     "orange": "#f26b1d",
+     "navy": "#0f2440",
+     "strays": []
+    }
+   }
+  ],
+  "chromium 768": [
+   {
+    "name": "a white band (rgb(255, 255, 255)) between cream sections (chalkboard rgb(255, 249, 243) / pricing rgb(255, 249, 243)); no sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "sw": 768,
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "prevBg": "rgb(255, 249, 243)",
+     "nextBg": "rgb(255, 249, 243)",
+     "prev": "chalkboard",
+     "next": "pricing",
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "logoStart": false,
+     "centredV": false,
+     "above": true,
+     "centredH": true,
+     "words": {
+      "award": "Mobile Pizzeria of the Year",
+      "scope": "Regional winner",
+      "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+      "byline": "Nadia & Bogdan — owners",
+      "business": "Pizzeria Gusto"
+     },
+     "pill": {
+      "bg": "rgb(242, 107, 29)",
+      "color": "rgb(255, 255, 255)",
+      "weight": "700",
+      "transform": "uppercase",
+      "size": "19px"
+     },
+     "scopeBelow": true,
+     "pillAsByline": true,
+     "businessBelow": true,
+     "scopeStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "700"
+     },
+     "quoteStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "400",
+      "style": "normal",
+      "size": "24px"
+     },
+     "orange": "#f26b1d",
+     "navy": "#0f2440",
+     "strays": []
+    }
+   },
+   {
+    "name": "the logo 88 × 64 (live 76.8 × 56: +14.6%, ≤ 15%), alt \"Pizzeria Gusto\", lazy; centred above the text (true, true) — Dominic, 9 Dec 2026: everything centred, the logo above, on every width",
+    "ok": true,
+    "detail": {
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "live": {
+      "w": 76.8,
+      "h": 56
+     },
+     "desk": true
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "a white band (rgb(255, 255, 255)) between cream sections (chalkboard rgb(255, 249, 243) / pricing rgb(255, 249, 243)); no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "prevBg": "rgb(255, 249, 243)",
+     "nextBg": "rgb(255, 249, 243)",
+     "prev": "chalkboard",
+     "next": "pricing",
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "logoStart": false,
+     "centredV": false,
+     "above": true,
+     "centredH": true,
+     "words": {
+      "award": "Mobile Pizzeria of the Year",
+      "scope": "Regional winner",
+      "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+      "byline": "Nadia & Bogdan — owners",
+      "business": "Pizzeria Gusto"
+     },
+     "pill": {
+      "bg": "rgb(242, 107, 29)",
+      "color": "rgb(255, 255, 255)",
+      "weight": "700",
+      "transform": "uppercase",
+      "size": "16px"
+     },
+     "scopeBelow": true,
+     "pillAsByline": true,
+     "businessBelow": true,
+     "scopeStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "700"
+     },
+     "quoteStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "400",
+      "style": "normal",
+      "size": "19px"
+     },
+     "orange": "#f26b1d",
+     "navy": "#0f2440",
+     "strays": []
+    }
+   },
+   {
+    "name": "the logo 88 × 64 (live 76.8 × 56: +14.6%, ≤ 15%), alt \"Pizzeria Gusto\", lazy; centred above the text (true, true) — Dominic, 9 Dec 2026: everything centred, the logo above, on every width",
+    "ok": true,
+    "detail": {
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "live": {
+      "w": 76.8,
+      "h": 56
+     },
+     "desk": false
+    }
+   },
+   {
+    "name": "CLS 0.0000 loading and scrolling the preview",
+    "ok": true,
+    "detail": 0
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "RTL (dir rtl): the logo centred above the text (true, true); no sideways scroll (1440); nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 1440,
+      "dir": "rtl",
+      "bg": "rgb(255, 255, 255)",
+      "prevBg": "rgb(255, 249, 243)",
+      "nextBg": "rgb(255, 249, 243)",
+      "prev": "chalkboard",
+      "next": "pricing",
+      "logo": {
+       "w": 88,
+       "h": 64,
+       "alt": "Pizzeria Gusto",
+       "loading": "lazy"
+      },
+      "logoStart": false,
+      "centredV": false,
+      "above": true,
+      "centredH": true,
+      "words": {
+       "award": "أفضل مطعم بيتزا متنقل لهذا العام",
+       "scope": "الفائز على المستوى الإقليمي",
+       "quote": "جعلت HatchGrab الطلبات أسهل بكثير. كل شيء منظّم، ويمكننا تتبّع المخزون ومعرفة عدد البيتزا المتبقية للبيع بالضبط — وفترات الاستلام رائعة في الأحياء المزدحمة.",
+       "byline": "نادية وبوغدان — المالكان",
+       "business": "Pizzeria Gusto"
+      },
+      "pill": {
+       "bg": "rgb(242, 107, 29)",
+       "color": "rgb(255, 255, 255)",
+       "weight": "700",
+       "transform": "uppercase",
+       "size": "19px"
+      },
+      "scopeBelow": true,
+      "pillAsByline": true,
+      "businessBelow": true,
+      "scopeStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "700"
+      },
+      "quoteStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "400",
+       "style": "normal",
+       "size": "24px"
+      },
+      "orange": "#f26b1d",
+      "navy": "#0f2440",
+      "strays": []
+     },
+     "outside": []
+    }
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "RTL (dir rtl): the logo centred above the text (true, true); no sideways scroll (390); nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 390,
+      "dir": "rtl",
+      "bg": "rgb(255, 255, 255)",
+      "prevBg": "rgb(255, 249, 243)",
+      "nextBg": "rgb(255, 249, 243)",
+      "prev": "chalkboard",
+      "next": "pricing",
+      "logo": {
+       "w": 88,
+       "h": 64,
+       "alt": "Pizzeria Gusto",
+       "loading": "lazy"
+      },
+      "logoStart": false,
+      "centredV": false,
+      "above": true,
+      "centredH": true,
+      "words": {
+       "award": "أفضل مطعم بيتزا متنقل لهذا العام",
+       "scope": "الفائز على المستوى الإقليمي",
+       "quote": "جعلت HatchGrab الطلبات أسهل بكثير. كل شيء منظّم، ويمكننا تتبّع المخزون ومعرفة عدد البيتزا المتبقية للبيع بالضبط — وفترات الاستلام رائعة في الأحياء المزدحمة.",
+       "byline": "نادية وبوغدان — المالكان",
+       "business": "Pizzeria Gusto"
+      },
+      "pill": {
+       "bg": "rgb(242, 107, 29)",
+       "color": "rgb(255, 255, 255)",
+       "weight": "700",
+       "transform": "uppercase",
+       "size": "16px"
+      },
+      "scopeBelow": true,
+      "pillAsByline": true,
+      "businessBelow": true,
+      "scopeStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "700"
+      },
+      "quoteStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "400",
+       "style": "normal",
+       "size": "19px"
+      },
+      "orange": "#f26b1d",
+      "navy": "#0f2440",
+      "strays": []
+     },
+     "outside": []
+    }
+   }
+  ],
+  "chromium pseudo 1440": [
+   {
+    "name": "pseudo: no sideways scroll (1440); nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 1440,
+      "dir": "ltr",
+      "bg": "rgb(255, 255, 255)",
+      "prevBg": "rgb(255, 249, 243)",
+      "nextBg": "rgb(255, 249, 243)",
+      "prev": "chalkboard",
+      "next": "pricing",
+      "logo": {
+       "w": 88,
+       "h": 64,
+       "alt": "Pizzeria Gusto",
+       "loading": "lazy"
+      },
+      "logoStart": false,
+      "centredV": false,
+      "above": true,
+      "centredH": true,
+      "words": {
+       "award": "[Ṁöƀîļé Þîžžéŕîå öƒ ţĥé Ýéåŕ ···· ··]",
+       "scope": "[Ŕéĝîöñåļ ŵîññéŕ ···]",
+       "quote": "[ĤåţçĥĜŕåƀ ĥåš ɱåðé öŕðéŕîñĝ šö ɱûçĥ éåšîéŕ. Éṽéŕýţĥîñĝ'š öŕĝåñîšéð, ŵé çåñ ţŕåçķ šţöçķ åñð ķñöŵ éẋåçţļý ĥöŵ ɱåñý þîžžåš ŵé ĥåṽé ļéƒţ ţö šéļļ — åñð ţĥé ţîɱé šļöţš åŕé ƒåñţåšţîç ƒöŕ ƀûšý ṽîļļåĝéš. ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ·]",
+       "byline": "[Ñåðîå & Ɓöĝðåñ — öŵñéŕš ···· ·]",
+       "business": "[Þîžžéŕîå Ĝûšţö ···]"
+      },
+      "pill": {
+       "bg": "rgb(242, 107, 29)",
+       "color": "rgb(255, 255, 255)",
+       "weight": "700",
+       "transform": "uppercase",
+       "size": "19px"
+      },
+      "scopeBelow": true,
+      "pillAsByline": true,
+      "businessBelow": true,
+      "scopeStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "700"
+      },
+      "quoteStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "400",
+       "style": "normal",
+       "size": "24px"
+      },
+      "orange": "#f26b1d",
+      "navy": "#0f2440",
+      "strays": []
+     },
+     "outside": []
+    }
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "pseudo: no sideways scroll (390); nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 390,
+      "dir": "ltr",
+      "bg": "rgb(255, 255, 255)",
+      "prevBg": "rgb(255, 249, 243)",
+      "nextBg": "rgb(255, 249, 243)",
+      "prev": "chalkboard",
+      "next": "pricing",
+      "logo": {
+       "w": 88,
+       "h": 64,
+       "alt": "Pizzeria Gusto",
+       "loading": "lazy"
+      },
+      "logoStart": false,
+      "centredV": false,
+      "above": true,
+      "centredH": true,
+      "words": {
+       "award": "[Ṁöƀîļé Þîžžéŕîå öƒ ţĥé Ýéåŕ ···· ··]",
+       "scope": "[Ŕéĝîöñåļ ŵîññéŕ ···]",
+       "quote": "[ĤåţçĥĜŕåƀ ĥåš ɱåðé öŕðéŕîñĝ šö ɱûçĥ éåšîéŕ. Éṽéŕýţĥîñĝ'š öŕĝåñîšéð, ŵé çåñ ţŕåçķ šţöçķ åñð ķñöŵ éẋåçţļý ĥöŵ ɱåñý þîžžåš ŵé ĥåṽé ļéƒţ ţö šéļļ — åñð ţĥé ţîɱé šļöţš åŕé ƒåñţåšţîç ƒöŕ ƀûšý ṽîļļåĝéš. ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ·]",
+       "byline": "[Ñåðîå & Ɓöĝðåñ — öŵñéŕš ···· ·]",
+       "business": "[Þîžžéŕîå Ĝûšţö ···]"
+      },
+      "pill": {
+       "bg": "rgb(242, 107, 29)",
+       "color": "rgb(255, 255, 255)",
+       "weight": "700",
+       "transform": "uppercase",
+       "size": "16px"
+      },
+      "scopeBelow": true,
+      "pillAsByline": true,
+      "businessBelow": true,
+      "scopeStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "700"
+      },
+      "quoteStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "400",
+       "style": "normal",
+       "size": "19px"
+      },
+      "orange": "#f26b1d",
+      "navy": "#0f2440",
+      "strays": []
+     },
+     "outside": []
+    }
+   }
+  ],
+  "chromium lazy": [
+   {
+    "name": "the logo: requested at load 0, near the section 1",
+    "ok": true,
+    "detail": {
+     "atLoad": 0,
+     "after": 1
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "a white band (rgb(255, 255, 255)) between cream sections (chalkboard rgb(255, 249, 243) / pricing rgb(255, 249, 243)); no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "prevBg": "rgb(255, 249, 243)",
+     "nextBg": "rgb(255, 249, 243)",
+     "prev": "chalkboard",
+     "next": "pricing",
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "logoStart": false,
+     "centredV": false,
+     "above": true,
+     "centredH": true,
+     "words": {
+      "award": "Mobile Pizzeria of the Year",
+      "scope": "Regional winner",
+      "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+      "byline": "Nadia & Bogdan — owners",
+      "business": "Pizzeria Gusto"
+     },
+     "pill": {
+      "bg": "rgb(242, 107, 29)",
+      "color": "rgb(255, 255, 255)",
+      "weight": "700",
+      "transform": "uppercase",
+      "size": "19px"
+     },
+     "scopeBelow": true,
+     "pillAsByline": true,
+     "businessBelow": true,
+     "scopeStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "700"
+     },
+     "quoteStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "400",
+      "style": "normal",
+      "size": "24px"
+     },
+     "orange": "#f26b1d",
+     "navy": "#0f2440",
+     "strays": []
+    }
+   },
+   {
+    "name": "the logo 88 × 64 (live 76.8 × 56: +14.6%, ≤ 15%), alt \"Pizzeria Gusto\", lazy; centred above the text (true, true) — Dominic, 9 Dec 2026: everything centred, the logo above, on every width",
+    "ok": true,
+    "detail": {
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "live": {
+      "w": 76.8,
+      "h": 56
+     },
+     "desk": true
+    }
+   }
+  ],
+  "webkit words": [
+   {
+    "name": "the live testimonial's words, exactly (award, scope, quote, byline, business)",
+    "ok": true,
+    "detail": {
+     "wd": {
+      "award": "Mobile Pizzeria of the Year",
+      "scope": "Regional winner",
+      "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+      "byline": "Nadia & Bogdan — owners",
+      "business": "Pizzeria Gusto"
+     },
+     "WORDS": {
+      "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+      "award": "Mobile Pizzeria of the Year",
+      "awardScope": "Regional winner",
+      "business": "Pizzeria Gusto",
+      "byline": "Nadia & Bogdan — owners"
+     }
+    }
+   }
+  ],
+  "webkit style": [
+   {
+    "name": "pill: rgb(255, 255, 255) bold (700) uppercase 19px (the owners' size: true) on rgb(242, 107, 29), \"Regional winner\" below it (true); \"Regional winner\" rgb(15, 36, 64) 700; the quote 24px 400 normal rgb(15, 36, 64); no brown or other orange (0)",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "prevBg": "rgb(255, 249, 243)",
+     "nextBg": "rgb(255, 249, 243)",
+     "prev": "chalkboard",
+     "next": "pricing",
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "logoStart": false,
+     "centredV": false,
+     "above": true,
+     "centredH": true,
+     "words": {
+      "award": "Mobile Pizzeria of the Year",
+      "scope": "Regional winner",
+      "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+      "byline": "Nadia & Bogdan — owners",
+      "business": "Pizzeria Gusto"
+     },
+     "pill": {
+      "bg": "rgb(242, 107, 29)",
+      "color": "rgb(255, 255, 255)",
+      "weight": "700",
+      "transform": "uppercase",
+      "size": "19px"
+     },
+     "scopeBelow": true,
+     "pillAsByline": true,
+     "businessBelow": true,
+     "scopeStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "700"
+     },
+     "quoteStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "400",
+      "style": "normal",
+      "size": "24px"
+     },
+     "orange": "#f26b1d",
+     "navy": "#0f2440",
+     "strays": []
+    }
+   }
+  ],
+  "webkit 768": [
+   {
+    "name": "a white band (rgb(255, 255, 255)) between cream sections (chalkboard rgb(255, 249, 243) / pricing rgb(255, 249, 243)); no sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "sw": 768,
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "prevBg": "rgb(255, 249, 243)",
+     "nextBg": "rgb(255, 249, 243)",
+     "prev": "chalkboard",
+     "next": "pricing",
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "logoStart": false,
+     "centredV": false,
+     "above": true,
+     "centredH": true,
+     "words": {
+      "award": "Mobile Pizzeria of the Year",
+      "scope": "Regional winner",
+      "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+      "byline": "Nadia & Bogdan — owners",
+      "business": "Pizzeria Gusto"
+     },
+     "pill": {
+      "bg": "rgb(242, 107, 29)",
+      "color": "rgb(255, 255, 255)",
+      "weight": "700",
+      "transform": "uppercase",
+      "size": "19px"
+     },
+     "scopeBelow": true,
+     "pillAsByline": true,
+     "businessBelow": true,
+     "scopeStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "700"
+     },
+     "quoteStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "400",
+      "style": "normal",
+      "size": "24px"
+     },
+     "orange": "#f26b1d",
+     "navy": "#0f2440",
+     "strays": []
+    }
+   },
+   {
+    "name": "the logo 88 × 64 (live 76.8 × 56: +14.6%, ≤ 15%), alt \"Pizzeria Gusto\", lazy; centred above the text (true, true) — Dominic, 9 Dec 2026: everything centred, the logo above, on every width",
+    "ok": true,
+    "detail": {
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "live": {
+      "w": 76.8,
+      "h": 56
+     },
+     "desk": true
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "a white band (rgb(255, 255, 255)) between cream sections (chalkboard rgb(255, 249, 243) / pricing rgb(255, 249, 243)); no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "prevBg": "rgb(255, 249, 243)",
+     "nextBg": "rgb(255, 249, 243)",
+     "prev": "chalkboard",
+     "next": "pricing",
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "logoStart": false,
+     "centredV": false,
+     "above": true,
+     "centredH": true,
+     "words": {
+      "award": "Mobile Pizzeria of the Year",
+      "scope": "Regional winner",
+      "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+      "byline": "Nadia & Bogdan — owners",
+      "business": "Pizzeria Gusto"
+     },
+     "pill": {
+      "bg": "rgb(242, 107, 29)",
+      "color": "rgb(255, 255, 255)",
+      "weight": "700",
+      "transform": "uppercase",
+      "size": "16px"
+     },
+     "scopeBelow": true,
+     "pillAsByline": true,
+     "businessBelow": true,
+     "scopeStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "700"
+     },
+     "quoteStyle": {
+      "color": "rgb(15, 36, 64)",
+      "weight": "400",
+      "style": "normal",
+      "size": "19px"
+     },
+     "orange": "#f26b1d",
+     "navy": "#0f2440",
+     "strays": []
+    }
+   },
+   {
+    "name": "the logo 88 × 64 (live 76.8 × 56: +14.6%, ≤ 15%), alt \"Pizzeria Gusto\", lazy; centred above the text (true, true) — Dominic, 9 Dec 2026: everything centred, the logo above, on every width",
+    "ok": true,
+    "detail": {
+     "logo": {
+      "w": 88,
+      "h": 64,
+      "alt": "Pizzeria Gusto",
+      "loading": "lazy"
+     },
+     "live": {
+      "w": 76.8,
+      "h": 56
+     },
+     "desk": false
+    }
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "RTL (dir rtl): the logo centred above the text (true, true); no sideways scroll (1440); nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 1440,
+      "dir": "rtl",
+      "bg": "rgb(255, 255, 255)",
+      "prevBg": "rgb(255, 249, 243)",
+      "nextBg": "rgb(255, 249, 243)",
+      "prev": "chalkboard",
+      "next": "pricing",
+      "logo": {
+       "w": 88,
+       "h": 64,
+       "alt": "Pizzeria Gusto",
+       "loading": "lazy"
+      },
+      "logoStart": false,
+      "centredV": false,
+      "above": true,
+      "centredH": true,
+      "words": {
+       "award": "أفضل مطعم بيتزا متنقل لهذا العام",
+       "scope": "الفائز على المستوى الإقليمي",
+       "quote": "جعلت HatchGrab الطلبات أسهل بكثير. كل شيء منظّم، ويمكننا تتبّع المخزون ومعرفة عدد البيتزا المتبقية للبيع بالضبط — وفترات الاستلام رائعة في الأحياء المزدحمة.",
+       "byline": "نادية وبوغدان — المالكان",
+       "business": "Pizzeria Gusto"
+      },
+      "pill": {
+       "bg": "rgb(242, 107, 29)",
+       "color": "rgb(255, 255, 255)",
+       "weight": "700",
+       "transform": "uppercase",
+       "size": "19px"
+      },
+      "scopeBelow": true,
+      "pillAsByline": true,
+      "businessBelow": true,
+      "scopeStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "700"
+      },
+      "quoteStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "400",
+       "style": "normal",
+       "size": "24px"
+      },
+      "orange": "#f26b1d",
+      "navy": "#0f2440",
+      "strays": []
+     },
+     "outside": []
+    }
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "RTL (dir rtl): the logo centred above the text (true, true); no sideways scroll (390); nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 390,
+      "dir": "rtl",
+      "bg": "rgb(255, 255, 255)",
+      "prevBg": "rgb(255, 249, 243)",
+      "nextBg": "rgb(255, 249, 243)",
+      "prev": "chalkboard",
+      "next": "pricing",
+      "logo": {
+       "w": 88,
+       "h": 64,
+       "alt": "Pizzeria Gusto",
+       "loading": "lazy"
+      },
+      "logoStart": false,
+      "centredV": false,
+      "above": true,
+      "centredH": true,
+      "words": {
+       "award": "أفضل مطعم بيتزا متنقل لهذا العام",
+       "scope": "الفائز على المستوى الإقليمي",
+       "quote": "جعلت HatchGrab الطلبات أسهل بكثير. كل شيء منظّم، ويمكننا تتبّع المخزون ومعرفة عدد البيتزا المتبقية للبيع بالضبط — وفترات الاستلام رائعة في الأحياء المزدحمة.",
+       "byline": "نادية وبوغدان — المالكان",
+       "business": "Pizzeria Gusto"
+      },
+      "pill": {
+       "bg": "rgb(242, 107, 29)",
+       "color": "rgb(255, 255, 255)",
+       "weight": "700",
+       "transform": "uppercase",
+       "size": "16px"
+      },
+      "scopeBelow": true,
+      "pillAsByline": true,
+      "businessBelow": true,
+      "scopeStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "700"
+      },
+      "quoteStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "400",
+       "style": "normal",
+       "size": "19px"
+      },
+      "orange": "#f26b1d",
+      "navy": "#0f2440",
+      "strays": []
+     },
+     "outside": []
+    }
+   }
+  ],
+  "webkit pseudo 1440": [
+   {
+    "name": "pseudo: no sideways scroll (1440); nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 1440,
+      "dir": "ltr",
+      "bg": "rgb(255, 255, 255)",
+      "prevBg": "rgb(255, 249, 243)",
+      "nextBg": "rgb(255, 249, 243)",
+      "prev": "chalkboard",
+      "next": "pricing",
+      "logo": {
+       "w": 88,
+       "h": 64,
+       "alt": "Pizzeria Gusto",
+       "loading": "lazy"
+      },
+      "logoStart": false,
+      "centredV": false,
+      "above": true,
+      "centredH": true,
+      "words": {
+       "award": "[Ṁöƀîļé Þîžžéŕîå öƒ ţĥé Ýéåŕ ···· ··]",
+       "scope": "[Ŕéĝîöñåļ ŵîññéŕ ···]",
+       "quote": "[ĤåţçĥĜŕåƀ ĥåš ɱåðé öŕðéŕîñĝ šö ɱûçĥ éåšîéŕ. Éṽéŕýţĥîñĝ'š öŕĝåñîšéð, ŵé çåñ ţŕåçķ šţöçķ åñð ķñöŵ éẋåçţļý ĥöŵ ɱåñý þîžžåš ŵé ĥåṽé ļéƒţ ţö šéļļ — åñð ţĥé ţîɱé šļöţš åŕé ƒåñţåšţîç ƒöŕ ƀûšý ṽîļļåĝéš. ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ·]",
+       "byline": "[Ñåðîå & Ɓöĝðåñ — öŵñéŕš ···· ·]",
+       "business": "[Þîžžéŕîå Ĝûšţö ···]"
+      },
+      "pill": {
+       "bg": "rgb(242, 107, 29)",
+       "color": "rgb(255, 255, 255)",
+       "weight": "700",
+       "transform": "uppercase",
+       "size": "19px"
+      },
+      "scopeBelow": true,
+      "pillAsByline": true,
+      "businessBelow": true,
+      "scopeStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "700"
+      },
+      "quoteStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "400",
+       "style": "normal",
+       "size": "24px"
+      },
+      "orange": "#f26b1d",
+      "navy": "#0f2440",
+      "strays": []
+     },
+     "outside": []
+    }
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "pseudo: no sideways scroll (390); nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 390,
+      "dir": "ltr",
+      "bg": "rgb(255, 255, 255)",
+      "prevBg": "rgb(255, 249, 243)",
+      "nextBg": "rgb(255, 249, 243)",
+      "prev": "chalkboard",
+      "next": "pricing",
+      "logo": {
+       "w": 88,
+       "h": 64,
+       "alt": "Pizzeria Gusto",
+       "loading": "lazy"
+      },
+      "logoStart": false,
+      "centredV": false,
+      "above": true,
+      "centredH": true,
+      "words": {
+       "award": "[Ṁöƀîļé Þîžžéŕîå öƒ ţĥé Ýéåŕ ···· ··]",
+       "scope": "[Ŕéĝîöñåļ ŵîññéŕ ···]",
+       "quote": "[ĤåţçĥĜŕåƀ ĥåš ɱåðé öŕðéŕîñĝ šö ɱûçĥ éåšîéŕ. Éṽéŕýţĥîñĝ'š öŕĝåñîšéð, ŵé çåñ ţŕåçķ šţöçķ åñð ķñöŵ éẋåçţļý ĥöŵ ɱåñý þîžžåš ŵé ĥåṽé ļéƒţ ţö šéļļ — åñð ţĥé ţîɱé šļöţš åŕé ƒåñţåšţîç ƒöŕ ƀûšý ṽîļļåĝéš. ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ···· ·]",
+       "byline": "[Ñåðîå & Ɓöĝðåñ — öŵñéŕš ···· ·]",
+       "business": "[Þîžžéŕîå Ĝûšţö ···]"
+      },
+      "pill": {
+       "bg": "rgb(242, 107, 29)",
+       "color": "rgb(255, 255, 255)",
+       "weight": "700",
+       "transform": "uppercase",
+       "size": "16px"
+      },
+      "scopeBelow": true,
+      "pillAsByline": true,
+      "businessBelow": true,
+      "scopeStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "700"
+      },
+      "quoteStyle": {
+       "color": "rgb(15, 36, 64)",
+       "weight": "400",
+       "style": "normal",
+       "size": "19px"
+      },
+      "orange": "#f26b1d",
+      "navy": "#0f2440",
+      "strays": []
+     },
+     "outside": []
+    }
+   }
+  ],
+  "webkit lazy": [
+   {
+    "name": "the logo: requested at load 0, near the section 1",
+    "ok": true,
+    "detail": {
+     "atLoad": 0,
+     "after": 1
+    }
+   }
+  ],
+  "live": [
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 1440: the same size as before (1440 × 4760) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 390: the same size as before (390 × 6886) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "live": {
+   "logo": {
+    "390": {
+     "w": 76.8,
+     "h": 56
+    },
+    "768": {
+     "w": 76.8,
+     "h": 56
+    },
+    "1440": {
+     "w": 76.8,
+     "h": 56
+    }
+   }
+  },
+  "chromium 1440": {
+   "testimonial": {
+    "sw": 1440,
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "prevBg": "rgb(255, 249, 243)",
+    "nextBg": "rgb(255, 249, 243)",
+    "prev": "chalkboard",
+    "next": "pricing",
+    "logo": {
+     "w": 88,
+     "h": 64,
+     "alt": "Pizzeria Gusto",
+     "loading": "lazy"
+    },
+    "logoStart": false,
+    "centredV": false,
+    "above": true,
+    "centredH": true,
+    "words": {
+     "award": "Mobile Pizzeria of the Year",
+     "scope": "Regional winner",
+     "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+     "byline": "Nadia & Bogdan — owners",
+     "business": "Pizzeria Gusto"
+    },
+    "pill": {
+     "bg": "rgb(242, 107, 29)",
+     "color": "rgb(255, 255, 255)",
+     "weight": "700",
+     "transform": "uppercase",
+     "size": "19px"
+    },
+    "scopeBelow": true,
+    "pillAsByline": true,
+    "businessBelow": true,
+    "scopeStyle": {
+     "color": "rgb(15, 36, 64)",
+     "weight": "700"
+    },
+    "quoteStyle": {
+     "color": "rgb(15, 36, 64)",
+     "weight": "400",
+     "style": "normal",
+     "size": "24px"
+    },
+    "orange": "#f26b1d",
+    "navy": "#0f2440",
+    "strays": []
+   }
+  },
+  "chromium 768": {
+   "testimonial": {
+    "sw": 768,
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "prevBg": "rgb(255, 249, 243)",
+    "nextBg": "rgb(255, 249, 243)",
+    "prev": "chalkboard",
+    "next": "pricing",
+    "logo": {
+     "w": 88,
+     "h": 64,
+     "alt": "Pizzeria Gusto",
+     "loading": "lazy"
+    },
+    "logoStart": false,
+    "centredV": false,
+    "above": true,
+    "centredH": true,
+    "words": {
+     "award": "Mobile Pizzeria of the Year",
+     "scope": "Regional winner",
+     "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+     "byline": "Nadia & Bogdan — owners",
+     "business": "Pizzeria Gusto"
+    },
+    "pill": {
+     "bg": "rgb(242, 107, 29)",
+     "color": "rgb(255, 255, 255)",
+     "weight": "700",
+     "transform": "uppercase",
+     "size": "19px"
+    },
+    "scopeBelow": true,
+    "pillAsByline": true,
+    "businessBelow": true,
+    "scopeStyle": {
+     "color": "rgb(15, 36, 64)",
+     "weight": "700"
+    },
+    "quoteStyle": {
+     "color": "rgb(15, 36, 64)",
+     "weight": "400",
+     "style": "normal",
+     "size": "24px"
+    },
+    "orange": "#f26b1d",
+    "navy": "#0f2440",
+    "strays": []
+   }
+  },
+  "chromium 390": {
+   "testimonial": {
+    "sw": 390,
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "prevBg": "rgb(255, 249, 243)",
+    "nextBg": "rgb(255, 249, 243)",
+    "prev": "chalkboard",
+    "next": "pricing",
+    "logo": {
+     "w": 88,
+     "h": 64,
+     "alt": "Pizzeria Gusto",
+     "loading": "lazy"
+    },
+    "logoStart": false,
+    "centredV": false,
+    "above": true,
+    "centredH": true,
+    "words": {
+     "award": "Mobile Pizzeria of the Year",
+     "scope": "Regional winner",
+     "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+     "byline": "Nadia & Bogdan — owners",
+     "business": "Pizzeria Gusto"
+    },
+    "pill": {
+     "bg": "rgb(242, 107, 29)",
+     "color": "rgb(255, 255, 255)",
+     "weight": "700",
+     "transform": "uppercase",
+     "size": "16px"
+    },
+    "scopeBelow": true,
+    "pillAsByline": true,
+    "businessBelow": true,
+    "scopeStyle": {
+     "color": "rgb(15, 36, 64)",
+     "weight": "700"
+    },
+    "quoteStyle": {
+     "color": "rgb(15, 36, 64)",
+     "weight": "400",
+     "style": "normal",
+     "size": "19px"
+    },
+    "orange": "#f26b1d",
+    "navy": "#0f2440",
+    "strays": []
+   }
+  },
+  "contrast": {
+   "pill": {
+    "ratio": 3.05,
+    "size": "19px",
+    "weight": "700"
+   }
+  },
+  "webkit 1440": {
+   "testimonial": {
+    "sw": 1440,
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "prevBg": "rgb(255, 249, 243)",
+    "nextBg": "rgb(255, 249, 243)",
+    "prev": "chalkboard",
+    "next": "pricing",
+    "logo": {
+     "w": 88,
+     "h": 64,
+     "alt": "Pizzeria Gusto",
+     "loading": "lazy"
+    },
+    "logoStart": false,
+    "centredV": false,
+    "above": true,
+    "centredH": true,
+    "words": {
+     "award": "Mobile Pizzeria of the Year",
+     "scope": "Regional winner",
+     "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+     "byline": "Nadia & Bogdan — owners",
+     "business": "Pizzeria Gusto"
+    },
+    "pill": {
+     "bg": "rgb(242, 107, 29)",
+     "color": "rgb(255, 255, 255)",
+     "weight": "700",
+     "transform": "uppercase",
+     "size": "19px"
+    },
+    "scopeBelow": true,
+    "pillAsByline": true,
+    "businessBelow": true,
+    "scopeStyle": {
+     "color": "rgb(15, 36, 64)",
+     "weight": "700"
+    },
+    "quoteStyle": {
+     "color": "rgb(15, 36, 64)",
+     "weight": "400",
+     "style": "normal",
+     "size": "24px"
+    },
+    "orange": "#f26b1d",
+    "navy": "#0f2440",
+    "strays": []
+   }
+  },
+  "webkit 768": {
+   "testimonial": {
+    "sw": 768,
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "prevBg": "rgb(255, 249, 243)",
+    "nextBg": "rgb(255, 249, 243)",
+    "prev": "chalkboard",
+    "next": "pricing",
+    "logo": {
+     "w": 88,
+     "h": 64,
+     "alt": "Pizzeria Gusto",
+     "loading": "lazy"
+    },
+    "logoStart": false,
+    "centredV": false,
+    "above": true,
+    "centredH": true,
+    "words": {
+     "award": "Mobile Pizzeria of the Year",
+     "scope": "Regional winner",
+     "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+     "byline": "Nadia & Bogdan — owners",
+     "business": "Pizzeria Gusto"
+    },
+    "pill": {
+     "bg": "rgb(242, 107, 29)",
+     "color": "rgb(255, 255, 255)",
+     "weight": "700",
+     "transform": "uppercase",
+     "size": "19px"
+    },
+    "scopeBelow": true,
+    "pillAsByline": true,
+    "businessBelow": true,
+    "scopeStyle": {
+     "color": "rgb(15, 36, 64)",
+     "weight": "700"
+    },
+    "quoteStyle": {
+     "color": "rgb(15, 36, 64)",
+     "weight": "400",
+     "style": "normal",
+     "size": "24px"
+    },
+    "orange": "#f26b1d",
+    "navy": "#0f2440",
+    "strays": []
+   }
+  },
+  "webkit 390": {
+   "testimonial": {
+    "sw": 390,
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "prevBg": "rgb(255, 249, 243)",
+    "nextBg": "rgb(255, 249, 243)",
+    "prev": "chalkboard",
+    "next": "pricing",
+    "logo": {
+     "w": 88,
+     "h": 64,
+     "alt": "Pizzeria Gusto",
+     "loading": "lazy"
+    },
+    "logoStart": false,
+    "centredV": false,
+    "above": true,
+    "centredH": true,
+    "words": {
+     "award": "Mobile Pizzeria of the Year",
+     "scope": "Regional winner",
+     "quote": "HatchGrab has made ordering so much easier. Everything's organised, we can track stock and know exactly how many pizzas we have left to sell — and the time slots are fantastic for busy villages.",
+     "byline": "Nadia & Bogdan — owners",
+     "business": "Pizzeria Gusto"
+    },
+    "pill": {
+     "bg": "rgb(242, 107, 29)",
+     "color": "rgb(255, 255, 255)",
+     "weight": "700",
+     "transform": "uppercase",
+     "size": "16px"
+    },
+    "scopeBelow": true,
+    "pillAsByline": true,
+    "businessBelow": true,
+    "scopeStyle": {
+     "color": "rgb(15, 36, 64)",
+     "weight": "700"
+    },
+    "quoteStyle": {
+     "color": "rgb(15, 36, 64)",
+     "weight": "400",
+     "style": "normal",
+     "size": "19px"
+    },
+    "orange": "#f26b1d",
+    "navy": "#0f2440",
+    "strays": []
+   }
+  }
+ }
+}

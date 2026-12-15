@@ -1,0 +1,1605 @@
+{
+ "base": "http://localhost:3000",
+ "results": {
+  "chromium 390": [
+   {
+    "name": "jump to the social card (rule {\"tall\":false,\"shown\":1,\"meets\":true}): it starts 169ms after the jump (≥ 150ms hold, ≤ 300ms); the cards above it (times, capacity, devices) never played",
+    "ok": true,
+    "detail": {
+     "armed": true,
+     "j": {
+      "t": 1935.4000000059605,
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      }
+     },
+     "latency": 169,
+     "rowLatency": 169,
+     "before": [],
+     "after0": 0,
+     "above": [
+      0,
+      1,
+      2
+     ],
+     "st": [
+      "armed",
+      "armed",
+      "armed",
+      "go",
+      "armed",
+      "armed"
+     ]
+    }
+   },
+   {
+    "name": "the social card finishes within 3.5s: its last keyframe ends at 3400ms (10 animations), none still running at 3.5s, data-done at 3401ms",
+    "ok": true,
+    "detail": {
+     "timing": {
+      "n": 10,
+      "endMs": 3400
+     },
+     "running": 0,
+     "done": 3400.7000000029802
+    }
+   },
+   {
+    "name": "scrolling back up, the skipped cards play in full view (devices played, capacity played, times played; now times go, capacity go, devices go)",
+    "ok": true,
+    "detail": {
+     "back": [
+      {
+       "card": "devices",
+       "rule": {
+        "tall": false,
+        "shown": 1,
+        "meets": true
+       },
+       "played": true
+      },
+      {
+       "card": "capacity",
+       "rule": {
+        "tall": false,
+        "shown": 1,
+        "meets": true
+       },
+       "played": true
+      },
+      {
+       "card": "times",
+       "rule": {
+        "tall": false,
+        "shown": 1,
+        "meets": true
+       },
+       "played": true
+      }
+     ],
+     "after": [
+      "go",
+      "go",
+      "go",
+      "go",
+      "armed",
+      "armed"
+     ]
+    }
+   },
+   {
+    "name": "a fast flick past No signal (in full view 62ms, rule met there, then away) does not start it: armed",
+    "ok": true,
+    "detail": {
+     "inViewMs": 62,
+     "rule": {
+      "tall": false,
+      "shown": 1,
+      "meets": true
+     },
+     "after": {
+      "tall": false,
+      "shown": 0,
+      "meets": false
+     }
+    }
+   },
+   {
+    "name": "then in full view it plays (156ms after the scroll) and finishes within 3.0s: last keyframe 2920ms, the dot pulses 2×, none running at 3.0s, data-done at 2922ms",
+    "ok": true,
+    "detail": {
+     "s": {
+      "t": 3182.7999999970198,
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      }
+     },
+     "timing": {
+      "n": 7,
+      "endMs": 2920,
+      "pulses": [
+       2
+      ]
+     },
+     "running": 0,
+     "done": 2921.8999999910593
+    }
+   },
+   {
+    "name": "the chalkboard: armed on approach; at 80% of its stage visible (700ms) still \"armed\"; at 95% it starts 157ms later (≤ 300ms)",
+    "ok": true,
+    "detail": {
+     "armed": true,
+     "a80": {
+      "t": 1677.4000000059605,
+      "rule": {
+       "tall": false,
+       "shown": 0.801,
+       "meets": false
+      }
+     },
+     "phase80": "armed",
+     "a95": {
+      "t": 2382.7000000029802,
+      "rule": {
+       "tall": false,
+       "shown": 0.95,
+       "meets": true
+      }
+     },
+     "latency": 157
+    }
+   },
+   {
+    "name": "the phone chalkboard's computed sizes are the mockup's (stage 280 × 370, MENU 36px/700, dishes 24/29px gap 3, rows 36px, Place order 46px 19px/700, camera 72 × 55 at -10/-36)",
+    "ok": true,
+    "detail": {
+     "got": {
+      "stage": [
+       280,
+       370
+      ],
+      "stageMarginTop": 40,
+      "buttonSlotMarginTop": 22,
+      "framePadding": 14,
+      "boardPadding": [
+       18,
+       22
+      ],
+      "menu": {
+       "size": 36,
+       "weight": 700,
+       "caveat": true
+      },
+      "underline": 120,
+      "dishes": {
+       "size": 24,
+       "lineHeight": 29,
+       "gap": 3,
+       "caveat": true
+      },
+      "card": {
+       "padding": 18,
+       "gap": 6,
+       "headMarginBottom": 4,
+       "rowH": 36,
+       "rowFont": 16
+      },
+      "order": {
+       "h": 46,
+       "size": 19,
+       "weight": 700
+      },
+      "camera": {
+       "w": 72,
+       "h": 55,
+       "left": -10,
+       "top": -36
+      },
+      "chooseW": 350,
+      "stack": 709,
+      "visible": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      },
+      "vh": 664
+     },
+     "want": {
+      "stage": [
+       280,
+       370
+      ],
+      "stageMarginTop": 40,
+      "buttonSlotMarginTop": 22,
+      "framePadding": 14,
+      "boardPadding": [
+       18,
+       22
+      ],
+      "menu": {
+       "size": 36,
+       "weight": 700,
+       "caveat": true
+      },
+      "underline": 120,
+      "dishes": {
+       "size": 24,
+       "lineHeight": 29,
+       "gap": 3,
+       "caveat": true
+      },
+      "card": {
+       "padding": 18,
+       "gap": 6,
+       "headMarginBottom": 4,
+       "rowH": 36,
+       "rowFont": 16
+      },
+      "order": {
+       "h": 46,
+       "size": 19,
+       "weight": 700
+      },
+      "camera": {
+       "w": 72,
+       "h": 55,
+       "left": -10,
+       "top": -36
+      }
+     }
+    }
+   },
+   {
+    "name": "the whole 280 × 370 flip card fits the 390 × 664 viewport and is fully visible centred ({\"tall\":false,\"shown\":1,\"meets\":true}); measurement: eyebrow to the bottom of the card 709px",
+    "ok": true,
+    "detail": {
+     "stage": [
+      280,
+      370
+     ],
+     "stageMarginTop": 40,
+     "buttonSlotMarginTop": 22,
+     "framePadding": 14,
+     "boardPadding": [
+      18,
+      22
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 120,
+     "dishes": {
+      "size": 24,
+      "lineHeight": 29,
+      "gap": 3,
+      "caveat": true
+     },
+     "card": {
+      "padding": 18,
+      "gap": 6,
+      "headMarginBottom": 4,
+      "rowH": 36,
+      "rowFont": 16
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700
+     },
+     "camera": {
+      "w": 72,
+      "h": 55,
+      "left": -10,
+      "top": -36
+     },
+     "chooseW": 350,
+     "stack": 709,
+     "visible": {
+      "tall": false,
+      "shown": 1,
+      "meets": true
+     },
+     "vh": 664
+    }
+   },
+   {
+    "name": "Caveat arriving moves nothing in the phone chalkboard (body font → Caveat: stage, frame, MENU, all 6 dish lines, the card — positions and heights)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "chalk": "0",
+      "stage": [
+       0,
+       370
+      ],
+      "frame": [
+       0,
+       370
+      ],
+      "title": [
+       61,
+       36
+      ],
+      "dishes": [
+       [
+        120,
+        29
+       ],
+       [
+        152,
+        29
+       ],
+       [
+        184,
+        29
+       ],
+       [
+        216,
+        29
+       ],
+       [
+        248,
+        29
+       ],
+       [
+        280,
+        29
+       ]
+      ],
+      "card": [
+       0,
+       370
+      ]
+     },
+     "after": {
+      "chalk": "1",
+      "stage": [
+       0,
+       370
+      ],
+      "frame": [
+       0,
+       370
+      ],
+      "title": [
+       61,
+       36
+      ],
+      "dishes": [
+       [
+        120,
+        29
+       ],
+       [
+        152,
+        29
+       ],
+       [
+        184,
+        29
+       ],
+       [
+        216,
+        29
+       ],
+       [
+        248,
+        29
+       ],
+       [
+        280,
+        29
+       ]
+      ],
+      "card": [
+       0,
+       370
+      ]
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling the whole preview top to bottom and back (the animations playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "jump to the social card (rule {\"tall\":false,\"shown\":1,\"meets\":true}): its row starts 156ms after the jump (devices first) and social 2103ms after that (devices' 2100ms + ≤ 100) (≥ 150ms hold, ≤ 300ms); the cards above it (times, capacity) never played",
+    "ok": true,
+    "detail": {
+     "armed": true,
+     "j": {
+      "t": 1673.9000000059605,
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      }
+     },
+     "latency": 2259,
+     "rowLatency": 156,
+     "before": [
+      2
+     ],
+     "after0": 2103,
+     "above": [
+      0,
+      1
+     ],
+     "st": [
+      "armed",
+      "armed",
+      "go",
+      "go",
+      "armed",
+      "armed"
+     ]
+    }
+   },
+   {
+    "name": "the social card finishes within 3.5s: its last keyframe ends at 3400ms (10 animations), none still running at 3.5s, data-done at 3401ms",
+    "ok": true,
+    "detail": {
+     "timing": {
+      "n": 10,
+      "endMs": 3400
+     },
+     "running": 0,
+     "done": 3401.2000000029802
+    }
+   },
+   {
+    "name": "scrolling back up, the skipped cards play in full view (capacity played; now times go, capacity go)",
+    "ok": true,
+    "detail": {
+     "back": [
+      {
+       "card": "capacity",
+       "rule": {
+        "tall": false,
+        "shown": 1,
+        "meets": true
+       },
+       "played": true
+      }
+     ],
+     "after": [
+      "go",
+      "go",
+      "go",
+      "go",
+      "go",
+      "armed"
+     ]
+    }
+   },
+   {
+    "name": "a fast flick past No signal (in full view 62ms, rule met there, then away) does not start it: armed",
+    "ok": true,
+    "detail": {
+     "inViewMs": 62,
+     "rule": {
+      "tall": false,
+      "shown": 1,
+      "meets": true
+     },
+     "after": {
+      "tall": false,
+      "shown": 0,
+      "meets": false
+     }
+    }
+   },
+   {
+    "name": "then in full view it plays (156ms after the scroll) and finishes within 3.0s: last keyframe 2920ms, the dot pulses 2×, none running at 3.0s, data-done at 2922ms",
+    "ok": true,
+    "detail": {
+     "s": {
+      "t": 2776.4000000059605,
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      }
+     },
+     "timing": {
+      "n": 7,
+      "endMs": 2920,
+      "pulses": [
+       2
+      ]
+     },
+     "running": 0,
+     "done": 2921.7999999970198
+    }
+   },
+   {
+    "name": "the middle row one at a time: devices, then social 2ms after devices ended, then WhatsApp 2ms after social ended (≤ 100), devices 171ms after the scroll; row 1 untouched (armed, armed)",
+    "ok": true,
+    "detail": {
+     "t": [
+      1907.7999999970198,
+      4009.6000000089407,
+      7411.600000008941
+     ],
+     "gaps": [
+      2,
+      2
+     ],
+     "st": [
+      "armed",
+      "armed",
+      "go",
+      "go",
+      "go",
+      "armed"
+     ]
+    }
+   },
+   {
+    "name": "the chalkboard: armed on approach; at 80% of its stage visible (700ms) still \"armed\"; at 95% it starts 155ms later (≤ 300ms)",
+    "ok": true,
+    "detail": {
+     "armed": true,
+     "a80": {
+      "t": 2016.4000000059605,
+      "rule": {
+       "tall": false,
+       "shown": 0.8,
+       "meets": false
+      }
+     },
+     "phase80": "armed",
+     "a95": {
+      "t": 2719.5,
+      "rule": {
+       "tall": false,
+       "shown": 0.95,
+       "meets": true
+      }
+     },
+     "latency": 155
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling the whole preview top to bottom and back (the animations playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "jump to the social card (rule {\"tall\":false,\"shown\":1,\"meets\":true}): it starts 163ms after the jump (≥ 150ms hold, ≤ 300ms); the cards above it (times, capacity, devices) never played",
+    "ok": true,
+    "detail": {
+     "armed": true,
+     "j": {
+      "t": 2473,
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      }
+     },
+     "latency": 163,
+     "rowLatency": 163,
+     "before": [],
+     "after0": 0,
+     "above": [
+      0,
+      1,
+      2
+     ],
+     "st": [
+      "armed",
+      "armed",
+      "armed",
+      "go",
+      "armed",
+      "armed"
+     ]
+    }
+   },
+   {
+    "name": "the social card finishes within 3.5s: its last keyframe ends at 3400ms (10 animations), none still running at 3.5s, data-done at 3400ms",
+    "ok": true,
+    "detail": {
+     "timing": {
+      "n": 10,
+      "endMs": 3400
+     },
+     "running": 0,
+     "done": 3400
+    }
+   },
+   {
+    "name": "scrolling back up, the skipped cards play in full view (devices played, capacity played, times played; now times go, capacity go, devices go)",
+    "ok": true,
+    "detail": {
+     "back": [
+      {
+       "card": "devices",
+       "rule": {
+        "tall": false,
+        "shown": 1,
+        "meets": true
+       },
+       "played": true
+      },
+      {
+       "card": "capacity",
+       "rule": {
+        "tall": false,
+        "shown": 1,
+        "meets": true
+       },
+       "played": true
+      },
+      {
+       "card": "times",
+       "rule": {
+        "tall": false,
+        "shown": 1,
+        "meets": true
+       },
+       "played": true
+      }
+     ],
+     "after": [
+      "go",
+      "go",
+      "go",
+      "go",
+      "armed",
+      "armed"
+     ]
+    }
+   },
+   {
+    "name": "a fast flick past No signal (in full view 60ms, rule met there, then away) does not start it: armed",
+    "ok": true,
+    "detail": {
+     "inViewMs": 60,
+     "rule": {
+      "tall": false,
+      "shown": 1,
+      "meets": true
+     },
+     "after": {
+      "tall": false,
+      "shown": 0,
+      "meets": false
+     }
+    }
+   },
+   {
+    "name": "then in full view it plays (157ms after the scroll) and finishes within 3.0s: last keyframe 2920ms, the dot pulses 2×, none running at 3.0s, data-done at 2921ms",
+    "ok": true,
+    "detail": {
+     "s": {
+      "t": 2922,
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      }
+     },
+     "timing": {
+      "n": 7,
+      "endMs": 2920,
+      "pulses": [
+       2
+      ]
+     },
+     "running": 0,
+     "done": 2921
+    }
+   },
+   {
+    "name": "the chalkboard: armed on approach; at 80% of its stage visible (700ms) still \"armed\"; at 95% it starts 265ms later (≤ 300ms)",
+    "ok": true,
+    "detail": {
+     "armed": true,
+     "a80": {
+      "t": 2005,
+      "rule": {
+       "tall": false,
+       "shown": 0.799,
+       "meets": false
+      }
+     },
+     "phase80": "armed",
+     "a95": {
+      "t": 2710,
+      "rule": {
+       "tall": false,
+       "shown": 0.948,
+       "meets": true
+      }
+     },
+     "latency": 265
+    }
+   },
+   {
+    "name": "the phone chalkboard's computed sizes are the mockup's (stage 280 × 370, MENU 36px/700, dishes 24/29px gap 3, rows 36px, Place order 46px 19px/700, camera 72 × 55 at -10/-36)",
+    "ok": true,
+    "detail": {
+     "got": {
+      "stage": [
+       280,
+       370
+      ],
+      "stageMarginTop": 40,
+      "buttonSlotMarginTop": 22,
+      "framePadding": 14,
+      "boardPadding": [
+       18,
+       22
+      ],
+      "menu": {
+       "size": 36,
+       "weight": 700,
+       "caveat": true
+      },
+      "underline": 120,
+      "dishes": {
+       "size": 24,
+       "lineHeight": 29,
+       "gap": 3,
+       "caveat": true
+      },
+      "card": {
+       "padding": 18,
+       "gap": 6,
+       "headMarginBottom": 4,
+       "rowH": 36,
+       "rowFont": 16
+      },
+      "order": {
+       "h": 46,
+       "size": 19,
+       "weight": 700
+      },
+      "camera": {
+       "w": 72,
+       "h": 55,
+       "left": -10,
+       "top": -36
+      },
+      "chooseW": 350,
+      "stack": 709,
+      "visible": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      },
+      "vh": 664
+     },
+     "want": {
+      "stage": [
+       280,
+       370
+      ],
+      "stageMarginTop": 40,
+      "buttonSlotMarginTop": 22,
+      "framePadding": 14,
+      "boardPadding": [
+       18,
+       22
+      ],
+      "menu": {
+       "size": 36,
+       "weight": 700,
+       "caveat": true
+      },
+      "underline": 120,
+      "dishes": {
+       "size": 24,
+       "lineHeight": 29,
+       "gap": 3,
+       "caveat": true
+      },
+      "card": {
+       "padding": 18,
+       "gap": 6,
+       "headMarginBottom": 4,
+       "rowH": 36,
+       "rowFont": 16
+      },
+      "order": {
+       "h": 46,
+       "size": 19,
+       "weight": 700
+      },
+      "camera": {
+       "w": 72,
+       "h": 55,
+       "left": -10,
+       "top": -36
+      }
+     }
+    }
+   },
+   {
+    "name": "the whole 280 × 370 flip card fits the 390 × 664 viewport and is fully visible centred ({\"tall\":false,\"shown\":1,\"meets\":true}); measurement: eyebrow to the bottom of the card 709px",
+    "ok": true,
+    "detail": {
+     "stage": [
+      280,
+      370
+     ],
+     "stageMarginTop": 40,
+     "buttonSlotMarginTop": 22,
+     "framePadding": 14,
+     "boardPadding": [
+      18,
+      22
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 120,
+     "dishes": {
+      "size": 24,
+      "lineHeight": 29,
+      "gap": 3,
+      "caveat": true
+     },
+     "card": {
+      "padding": 18,
+      "gap": 6,
+      "headMarginBottom": 4,
+      "rowH": 36,
+      "rowFont": 16
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700
+     },
+     "camera": {
+      "w": 72,
+      "h": 55,
+      "left": -10,
+      "top": -36
+     },
+     "chooseW": 350,
+     "stack": 709,
+     "visible": {
+      "tall": false,
+      "shown": 1,
+      "meets": true
+     },
+     "vh": 664
+    }
+   },
+   {
+    "name": "Caveat arriving moves nothing in the phone chalkboard (body font → Caveat: stage, frame, MENU, all 6 dish lines, the card — positions and heights)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "chalk": "0",
+      "stage": [
+       0,
+       370
+      ],
+      "frame": [
+       0,
+       370
+      ],
+      "title": [
+       61,
+       36
+      ],
+      "dishes": [
+       [
+        120,
+        29
+       ],
+       [
+        152,
+        29
+       ],
+       [
+        184,
+        29
+       ],
+       [
+        216,
+        29
+       ],
+       [
+        248,
+        29
+       ],
+       [
+        280,
+        29
+       ]
+      ],
+      "card": [
+       0,
+       370
+      ]
+     },
+     "after": {
+      "chalk": "1",
+      "stage": [
+       0,
+       370
+      ],
+      "frame": [
+       0,
+       370
+      ],
+      "title": [
+       61,
+       36
+      ],
+      "dishes": [
+       [
+        120,
+        29
+       ],
+       [
+        152,
+        29
+       ],
+       [
+        184,
+        29
+       ],
+       [
+        216,
+        29
+       ],
+       [
+        248,
+        29
+       ],
+       [
+        280,
+        29
+       ]
+      ],
+      "card": [
+       0,
+       370
+      ]
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling the whole preview top to bottom and back (the animations playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "jump to the social card (rule {\"tall\":false,\"shown\":1,\"meets\":true}): its row starts 163ms after the jump (devices first) and social 2101ms after that (devices' 2100ms + ≤ 100) (≥ 150ms hold, ≤ 300ms); the cards above it (times, capacity) never played",
+    "ok": true,
+    "detail": {
+     "armed": true,
+     "j": {
+      "t": 1822,
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      }
+     },
+     "latency": 2264,
+     "rowLatency": 163,
+     "before": [
+      2
+     ],
+     "after0": 2101,
+     "above": [
+      0,
+      1
+     ],
+     "st": [
+      "armed",
+      "armed",
+      "go",
+      "go",
+      "armed",
+      "armed"
+     ]
+    }
+   },
+   {
+    "name": "the social card finishes within 3.5s: its last keyframe ends at 3400ms (10 animations), none still running at 3.5s, data-done at 3400ms",
+    "ok": true,
+    "detail": {
+     "timing": {
+      "n": 10,
+      "endMs": 3400
+     },
+     "running": 0,
+     "done": 3400
+    }
+   },
+   {
+    "name": "scrolling back up, the skipped cards play in full view (capacity played; now times go, capacity go)",
+    "ok": true,
+    "detail": {
+     "back": [
+      {
+       "card": "capacity",
+       "rule": {
+        "tall": false,
+        "shown": 1,
+        "meets": true
+       },
+       "played": true
+      }
+     ],
+     "after": [
+      "go",
+      "go",
+      "go",
+      "go",
+      "go",
+      "armed"
+     ]
+    }
+   },
+   {
+    "name": "a fast flick past No signal (in full view 61ms, rule met there, then away) does not start it: armed",
+    "ok": true,
+    "detail": {
+     "inViewMs": 61,
+     "rule": {
+      "tall": false,
+      "shown": 1,
+      "meets": true
+     },
+     "after": {
+      "tall": false,
+      "shown": 0,
+      "meets": false
+     }
+    }
+   },
+   {
+    "name": "then in full view it plays (158ms after the scroll) and finishes within 3.0s: last keyframe 2920ms, the dot pulses 2×, none running at 3.0s, data-done at 2921ms",
+    "ok": true,
+    "detail": {
+     "s": {
+      "t": 3217,
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      }
+     },
+     "timing": {
+      "n": 7,
+      "endMs": 2920,
+      "pulses": [
+       2
+      ]
+     },
+     "running": 0,
+     "done": 2921
+    }
+   },
+   {
+    "name": "the middle row one at a time: devices, then social 0ms after devices ended, then WhatsApp 1ms after social ended (≤ 100), devices 168ms after the scroll; row 1 untouched (armed, armed)",
+    "ok": true,
+    "detail": {
+     "t": [
+      2475,
+      4575,
+      7976
+     ],
+     "gaps": [
+      0,
+      1
+     ],
+     "st": [
+      "armed",
+      "armed",
+      "go",
+      "go",
+      "go",
+      "armed"
+     ]
+    }
+   },
+   {
+    "name": "the chalkboard: armed on approach; at 80% of its stage visible (700ms) still \"armed\"; at 95% it starts 157ms later (≤ 300ms)",
+    "ok": true,
+    "detail": {
+     "armed": true,
+     "a80": {
+      "t": 2302,
+      "rule": {
+       "tall": false,
+       "shown": 0.798,
+       "meets": false
+      }
+     },
+     "phase80": "armed",
+     "a95": {
+      "t": 3008,
+      "rule": {
+       "tall": false,
+       "shown": 0.948,
+       "meets": true
+      }
+     },
+     "latency": 157
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling the whole preview top to bottom and back (the animations playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium 390": {
+   "jump": {
+    "latencyMs": 169,
+    "rowLatencyMs": 169,
+    "socialAfterRowStartMs": 0,
+    "rule": {
+     "tall": false,
+     "shown": 1,
+     "meets": true
+    },
+    "above": [
+     "times",
+     "capacity",
+     "devices"
+    ],
+    "social": {
+     "n": 10,
+     "endMs": 3400,
+     "doneMs": 3401
+    },
+    "back": [
+     {
+      "card": "devices",
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      },
+      "played": true
+     },
+     {
+      "card": "capacity",
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      },
+      "played": true
+     },
+     {
+      "card": "times",
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      },
+      "played": true
+     }
+    ]
+   },
+   "flick": {
+    "inViewMs": 62,
+    "rule": {
+     "tall": false,
+     "shown": 1,
+     "meets": true
+    },
+    "after": {
+     "tall": false,
+     "shown": 0,
+     "meets": false
+    },
+    "state": "armed",
+    "noSignal": {
+     "n": 7,
+     "endMs": 2920,
+     "pulses": [
+      2
+     ],
+     "doneMs": 2922
+    }
+   },
+   "chalkboard": {
+    "at80": {
+     "tall": false,
+     "shown": 0.801,
+     "meets": false
+    },
+    "phaseAt80": "armed",
+    "at95": {
+     "tall": false,
+     "shown": 0.95,
+     "meets": true
+    },
+    "latencyMs": 157
+   },
+   "phone sizes": {
+    "stage": [
+     280,
+     370
+    ],
+    "stageMarginTop": 40,
+    "buttonSlotMarginTop": 22,
+    "framePadding": 14,
+    "boardPadding": [
+     18,
+     22
+    ],
+    "menu": {
+     "size": 36,
+     "weight": 700,
+     "caveat": true
+    },
+    "underline": 120,
+    "dishes": {
+     "size": 24,
+     "lineHeight": 29,
+     "gap": 3,
+     "caveat": true
+    },
+    "card": {
+     "padding": 18,
+     "gap": 6,
+     "headMarginBottom": 4,
+     "rowH": 36,
+     "rowFont": 16
+    },
+    "order": {
+     "h": 46,
+     "size": 19,
+     "weight": 700
+    },
+    "camera": {
+     "w": 72,
+     "h": 55,
+     "left": -10,
+     "top": -36
+    },
+    "chooseW": 350,
+    "stack": 709,
+    "visible": {
+     "tall": false,
+     "shown": 1,
+     "meets": true
+    },
+    "vh": 664
+   },
+   "cls": 0
+  },
+  "chromium 1440": {
+   "jump": {
+    "latencyMs": 2259,
+    "rowLatencyMs": 156,
+    "socialAfterRowStartMs": 2103,
+    "rule": {
+     "tall": false,
+     "shown": 1,
+     "meets": true
+    },
+    "above": [
+     "times",
+     "capacity"
+    ],
+    "social": {
+     "n": 10,
+     "endMs": 3400,
+     "doneMs": 3401
+    },
+    "back": [
+     {
+      "card": "capacity",
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      },
+      "played": true
+     }
+    ]
+   },
+   "flick": {
+    "inViewMs": 62,
+    "rule": {
+     "tall": false,
+     "shown": 1,
+     "meets": true
+    },
+    "after": {
+     "tall": false,
+     "shown": 0,
+     "meets": false
+    },
+    "state": "armed",
+    "noSignal": {
+     "n": 7,
+     "endMs": 2920,
+     "pulses": [
+      2
+     ],
+     "doneMs": 2922
+    }
+   },
+   "sequence": {
+    "afterEndedMs": [
+     2,
+     2
+    ],
+    "firstAfterScrollMs": 171
+   },
+   "chalkboard": {
+    "at80": {
+     "tall": false,
+     "shown": 0.8,
+     "meets": false
+    },
+    "phaseAt80": "armed",
+    "at95": {
+     "tall": false,
+     "shown": 0.95,
+     "meets": true
+    },
+    "latencyMs": 155
+   },
+   "cls": 0
+  },
+  "webkit 390": {
+   "jump": {
+    "latencyMs": 163,
+    "rowLatencyMs": 163,
+    "socialAfterRowStartMs": 0,
+    "rule": {
+     "tall": false,
+     "shown": 1,
+     "meets": true
+    },
+    "above": [
+     "times",
+     "capacity",
+     "devices"
+    ],
+    "social": {
+     "n": 10,
+     "endMs": 3400,
+     "doneMs": 3400
+    },
+    "back": [
+     {
+      "card": "devices",
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      },
+      "played": true
+     },
+     {
+      "card": "capacity",
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      },
+      "played": true
+     },
+     {
+      "card": "times",
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      },
+      "played": true
+     }
+    ]
+   },
+   "flick": {
+    "inViewMs": 60,
+    "rule": {
+     "tall": false,
+     "shown": 1,
+     "meets": true
+    },
+    "after": {
+     "tall": false,
+     "shown": 0,
+     "meets": false
+    },
+    "state": "armed",
+    "noSignal": {
+     "n": 7,
+     "endMs": 2920,
+     "pulses": [
+      2
+     ],
+     "doneMs": 2921
+    }
+   },
+   "chalkboard": {
+    "at80": {
+     "tall": false,
+     "shown": 0.799,
+     "meets": false
+    },
+    "phaseAt80": "armed",
+    "at95": {
+     "tall": false,
+     "shown": 0.948,
+     "meets": true
+    },
+    "latencyMs": 265
+   },
+   "phone sizes": {
+    "stage": [
+     280,
+     370
+    ],
+    "stageMarginTop": 40,
+    "buttonSlotMarginTop": 22,
+    "framePadding": 14,
+    "boardPadding": [
+     18,
+     22
+    ],
+    "menu": {
+     "size": 36,
+     "weight": 700,
+     "caveat": true
+    },
+    "underline": 120,
+    "dishes": {
+     "size": 24,
+     "lineHeight": 29,
+     "gap": 3,
+     "caveat": true
+    },
+    "card": {
+     "padding": 18,
+     "gap": 6,
+     "headMarginBottom": 4,
+     "rowH": 36,
+     "rowFont": 16
+    },
+    "order": {
+     "h": 46,
+     "size": 19,
+     "weight": 700
+    },
+    "camera": {
+     "w": 72,
+     "h": 55,
+     "left": -10,
+     "top": -36
+    },
+    "chooseW": 350,
+    "stack": 709,
+    "visible": {
+     "tall": false,
+     "shown": 1,
+     "meets": true
+    },
+    "vh": 664
+   },
+   "cls": 0
+  },
+  "webkit 1440": {
+   "jump": {
+    "latencyMs": 2264,
+    "rowLatencyMs": 163,
+    "socialAfterRowStartMs": 2101,
+    "rule": {
+     "tall": false,
+     "shown": 1,
+     "meets": true
+    },
+    "above": [
+     "times",
+     "capacity"
+    ],
+    "social": {
+     "n": 10,
+     "endMs": 3400,
+     "doneMs": 3400
+    },
+    "back": [
+     {
+      "card": "capacity",
+      "rule": {
+       "tall": false,
+       "shown": 1,
+       "meets": true
+      },
+      "played": true
+     }
+    ]
+   },
+   "flick": {
+    "inViewMs": 61,
+    "rule": {
+     "tall": false,
+     "shown": 1,
+     "meets": true
+    },
+    "after": {
+     "tall": false,
+     "shown": 0,
+     "meets": false
+    },
+    "state": "armed",
+    "noSignal": {
+     "n": 7,
+     "endMs": 2920,
+     "pulses": [
+      2
+     ],
+     "doneMs": 2921
+    }
+   },
+   "sequence": {
+    "afterEndedMs": [
+     0,
+     1
+    ],
+    "firstAfterScrollMs": 168
+   },
+   "chalkboard": {
+    "at80": {
+     "tall": false,
+     "shown": 0.798,
+     "meets": false
+    },
+    "phaseAt80": "armed",
+    "at95": {
+     "tall": false,
+     "shown": 0.948,
+     "meets": true
+    },
+    "latencyMs": 157
+   },
+   "cls": 0
+  }
+ }
+}

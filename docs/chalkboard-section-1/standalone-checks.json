@@ -1,0 +1,2642 @@
+{
+ "mode": "standalone",
+ "results": {
+  "chromium": [
+   {
+    "name": "1440: loaded with the section 1451px below the fold — chalk off, the Caveat file NOT requested (2 other font file(s) were)",
+    "ok": true,
+    "detail": {
+     "chalk": "0",
+     "caveatRequests": 0,
+     "fontsRequested": 2,
+     "heights": {
+      "section": 1159.77,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     }
+    }
+   },
+   {
+    "name": "1440: within 800px of the viewport (600px below it) — chalk on, the Caveat file requested and loaded",
+    "ok": true,
+    "detail": {
+     "chalk": "1",
+     "caveatRequests": [
+      {
+       "url": "https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2",
+       "at": 2552
+      }
+     ],
+     "heights": {
+      "section": 1159.77,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "1440: no height change when Caveat arrives (frame, board, scene)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "section": 1159.77,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     },
+     "after": {
+      "section": 1159.77,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     }
+    }
+   },
+   {
+    "name": "1100: loaded with the section 1451px below the fold — chalk off, the Caveat file NOT requested (2 other font file(s) were)",
+    "ok": true,
+    "detail": {
+     "chalk": "0",
+     "caveatRequests": 0,
+     "fontsRequested": 2,
+     "heights": {
+      "section": 1097.27,
+      "frame": 400,
+      "board": 368,
+      "scene": 474.5
+     }
+    }
+   },
+   {
+    "name": "1100: within 800px of the viewport (600px below it) — chalk on, the Caveat file requested and loaded",
+    "ok": true,
+    "detail": {
+     "chalk": "1",
+     "caveatRequests": [
+      {
+       "url": "https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2",
+       "at": 2521
+      }
+     ],
+     "heights": {
+      "section": 1097.27,
+      "frame": 400,
+      "board": 368,
+      "scene": 474.5
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "1100: no height change when Caveat arrives (frame, board, scene)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "section": 1097.27,
+      "frame": 400,
+      "board": 368,
+      "scene": 474.5
+     },
+     "after": {
+      "section": 1097.27,
+      "frame": 400,
+      "board": 368,
+      "scene": 474.5
+     }
+    }
+   },
+   {
+    "name": "390: loaded with the section 1551px below the fold — chalk off, the Caveat file NOT requested (2 other font file(s) were)",
+    "ok": true,
+    "detail": {
+     "chalk": "0",
+     "caveatRequests": 0,
+     "fontsRequested": 2,
+     "heights": {
+      "section": 965,
+      "frame": 512,
+      "board": 484,
+      "scene": 512
+     }
+    }
+   },
+   {
+    "name": "390: within 800px of the viewport (600px below it) — chalk on, the Caveat file requested and loaded",
+    "ok": true,
+    "detail": {
+     "chalk": "1",
+     "caveatRequests": [
+      {
+       "url": "https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2",
+       "at": 2507
+      }
+     ],
+     "heights": {
+      "section": 965.33,
+      "frame": 512,
+      "board": 484,
+      "scene": 512
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "390: no height change when Caveat arrives (frame, board, scene)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "section": 965,
+      "frame": 512,
+      "board": 484,
+      "scene": 512
+     },
+     "after": {
+      "section": 965.33,
+      "frame": 512,
+      "board": 484,
+      "scene": 512
+     }
+    }
+   },
+   {
+    "name": "1440 reduced motion: loaded with the section 1451px below the fold — chalk off, the Caveat file NOT requested (2 other font file(s) were)",
+    "ok": true,
+    "detail": {
+     "chalk": "0",
+     "caveatRequests": 0,
+     "fontsRequested": 2,
+     "heights": {
+      "section": 1159.77,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     }
+    }
+   },
+   {
+    "name": "1440 reduced motion: within 800px of the viewport (600px below it) — chalk on, the Caveat file requested and loaded",
+    "ok": true,
+    "detail": {
+     "chalk": "1",
+     "caveatRequests": [
+      {
+       "url": "https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2",
+       "at": 2311
+      }
+     ],
+     "heights": {
+      "section": 1159.77,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "1440 reduced motion: no height change when Caveat arrives (frame, board, scene)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "section": 1159.77,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     },
+     "after": {
+      "section": 1159.77,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     }
+    }
+   },
+   {
+    "name": "1920: nothing scrolls sideways (scrollWidth 1920)",
+    "ok": true,
+    "detail": 1920
+   },
+   {
+    "name": "1920: board, arrow and card don't overlap; the camera is on screen (312–440px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 1920,
+     "sw": 1920,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 312,
+      "right": 440
+     },
+     "frame": {
+      "w": 400,
+      "h": 460
+     },
+     "card": {
+      "w": 460
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 17,
+     "boardFont": 28,
+     "menuFont": 46
+    }
+   },
+   {
+    "name": "1920: every chalk line and card line on one line; card dishes ≥ 16px (17px); board 400×460, dishes 28px, MENU 46px",
+    "ok": true,
+    "detail": {
+     "vw": 1920,
+     "sw": 1920,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 312,
+      "right": 440
+     },
+     "frame": {
+      "w": 400,
+      "h": 460
+     },
+     "card": {
+      "w": 460
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 17,
+     "boardFont": 28,
+     "menuFont": 46
+    }
+   },
+   {
+    "name": "1440: nothing scrolls sideways (scrollWidth 1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "1440: board, arrow and card don't overlap; the camera is on screen (72–200px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 1440,
+     "sw": 1440,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 72,
+      "right": 200
+     },
+     "frame": {
+      "w": 400,
+      "h": 460
+     },
+     "card": {
+      "w": 460
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 17,
+     "boardFont": 28,
+     "menuFont": 46
+    }
+   },
+   {
+    "name": "1440: every chalk line and card line on one line; card dishes ≥ 16px (17px); board 400×460, dishes 28px, MENU 46px",
+    "ok": true,
+    "detail": {
+     "vw": 1440,
+     "sw": 1440,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 72,
+      "right": 200
+     },
+     "frame": {
+      "w": 400,
+      "h": 460
+     },
+     "card": {
+      "w": 460
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 17,
+     "boardFont": 28,
+     "menuFont": 46
+    }
+   },
+   {
+    "name": "1440: every orange button \"Choose Photo\" 19px/700, \"Place order\" 19px/700 — ≥ 19px, 700, no zoom or scale",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Choose Photo",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     },
+     {
+      "text": "Place order",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     }
+    ]
+   },
+   {
+    "name": "1440 reduced motion: static (never armed)",
+    "ok": true,
+    "detail": "final"
+   },
+   {
+    "name": "1440 final: all 14 dish rows, the card, both buttons, the camera and the arrow visible; the upload text shown",
+    "ok": true,
+    "detail": {
+     "phase": "final",
+     "chalk": "1",
+     "sideways": false,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "buttons": [
+      {
+       "text": "Choose Photo",
+       "opacity": 1,
+       "w": 208.734375
+      },
+      {
+       "text": "Place order",
+       "opacity": 1,
+       "w": 400
+      }
+     ],
+     "flipper": "none",
+     "camera": {
+      "opacity": 1,
+      "display": "block"
+     },
+     "card": {
+      "opacity": 1,
+      "display": "flex"
+     },
+     "inert": [
+      "chalkboard_to_menu_uploadIcon",
+      "chalkboard_to_menu_btnIcon",
+      "chalkboard_to_menu_underline",
+      "chalkboard_to_menu_flash",
+      "chalkboard_to_menu_arrow"
+     ],
+     "boardVis": "visible",
+     "menuVis": "visible",
+     "uploadText": {
+      "opacity": 1,
+      "display": "block"
+     },
+     "arrow": {
+      "opacity": 1,
+      "display": "block"
+     }
+    }
+   },
+   {
+    "name": "1440: no face is inert on a desktop (both are read)",
+    "ok": true,
+    "detail": [
+     "chalkboard_to_menu_uploadIcon",
+     "chalkboard_to_menu_btnIcon",
+     "chalkboard_to_menu_underline",
+     "chalkboard_to_menu_flash",
+     "chalkboard_to_menu_arrow"
+    ]
+   },
+   {
+    "name": "1440: Choose Photo opens the stand-in pop-up, portaled to body",
+    "ok": true,
+    "detail": {
+     "opened": true,
+     "inBody": true
+    }
+   },
+   {
+    "name": "1440: a click on the upload box (its text) opens the stand-in pop-up, portaled to body",
+    "ok": true,
+    "detail": {
+     "opened": true,
+     "inBody": true
+    }
+   },
+   {
+    "name": "1440: Place order opens the stand-in pop-up, portaled to body",
+    "ok": true,
+    "detail": {
+     "opened": true,
+     "inBody": true
+    }
+   },
+   {
+    "name": "1200: nothing scrolls sideways (scrollWidth 1200)",
+    "ok": true,
+    "detail": 1200
+   },
+   {
+    "name": "1200: board, arrow and card don't overlap; the camera is on screen (8–136px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 1200,
+     "sw": 1200,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 136
+     },
+     "frame": {
+      "w": 400,
+      "h": 460
+     },
+     "card": {
+      "w": 460
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 17,
+     "boardFont": 28,
+     "menuFont": 46
+    }
+   },
+   {
+    "name": "1200: every chalk line and card line on one line; card dishes ≥ 16px (17px); board 400×460, dishes 28px, MENU 46px",
+    "ok": true,
+    "detail": {
+     "vw": 1200,
+     "sw": 1200,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 136
+     },
+     "frame": {
+      "w": 400,
+      "h": 460
+     },
+     "card": {
+      "w": 460
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 17,
+     "boardFont": 28,
+     "menuFont": 46
+    }
+   },
+   {
+    "name": "1199: nothing scrolls sideways (scrollWidth 1199)",
+    "ok": true,
+    "detail": 1199
+   },
+   {
+    "name": "1199: board, arrow and card don't overlap; the camera is on screen (72.1–180.9px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 1199,
+     "sw": 1199,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 72.1,
+      "right": 180.9
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "1199: every chalk line and card line on one line; card dishes ≥ 16px (16px); board 340×400, dishes 24px, MENU 40px",
+    "ok": true,
+    "detail": {
+     "vw": 1199,
+     "sw": 1199,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 72.1,
+      "right": 180.9
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "1100: nothing scrolls sideways (scrollWidth 1100)",
+    "ok": true,
+    "detail": 1100
+   },
+   {
+    "name": "1100: board, arrow and card don't overlap; the camera is on screen (22.6–131.4px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 1100,
+     "sw": 1100,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 22.6,
+      "right": 131.4
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "1100: every chalk line and card line on one line; card dishes ≥ 16px (16px); board 340×400, dishes 24px, MENU 40px",
+    "ok": true,
+    "detail": {
+     "vw": 1100,
+     "sw": 1100,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 22.6,
+      "right": 131.4
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "1100: every orange button \"Choose Photo\" 19px/700, \"Place order\" 19px/700 — ≥ 19px, 700, no zoom or scale",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Choose Photo",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     },
+     {
+      "text": "Place order",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     }
+    ]
+   },
+   {
+    "name": "1000: nothing scrolls sideways (scrollWidth 1000)",
+    "ok": true,
+    "detail": 1000
+   },
+   {
+    "name": "1000: board, arrow and card don't overlap; the camera is on screen (8–116.8px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 1000,
+     "sw": 1000,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 116.8
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "1000: every chalk line and card line on one line; card dishes ≥ 16px (16px); board 340×400, dishes 24px, MENU 40px",
+    "ok": true,
+    "detail": {
+     "vw": 1000,
+     "sw": 1000,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 116.8
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "940: nothing scrolls sideways (scrollWidth 940)",
+    "ok": true,
+    "detail": 940
+   },
+   {
+    "name": "940: board, arrow and card don't overlap; the camera is on screen (8–116.8px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 940,
+     "sw": 940,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 116.8
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "940: every chalk line and card line on one line; card dishes ≥ 16px (16px); board 340×400, dishes 24px, MENU 40px",
+    "ok": true,
+    "detail": {
+     "vw": 940,
+     "sw": 940,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 116.8
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "940: every orange button \"Choose Photo\" 19px/700, \"Place order\" 19px/700 — ≥ 19px, 700, no zoom or scale",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Choose Photo",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     },
+     {
+      "text": "Place order",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     }
+    ]
+   },
+   {
+    "name": "390: nothing scrolls sideways (scrollWidth 390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "390: card dishes ≥ 16px (16px), one line each",
+    "ok": true,
+    "detail": {
+     "vw": 390,
+     "sw": 390,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": true,
+      "cameraCard": true,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 92
+     },
+     "frame": {
+      "w": 350,
+      "h": 512
+     },
+     "card": {
+      "w": 350
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 28,
+     "menuFont": 42
+    }
+   },
+   {
+    "name": "390: every orange button \"Choose Photo\" 19px/700, \"Place order\" 19px/700 — ≥ 19px, 700, no zoom or scale",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Choose Photo",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     },
+     {
+      "text": "Place order",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     }
+    ]
+   },
+   {
+    "name": "390 reduced motion: static",
+    "ok": true,
+    "detail": "final"
+   },
+   {
+    "name": "390 final: turned to the menu side (rotateY 180°), camera hidden, no upload text, no arrow, a full-width Choose Photo",
+    "ok": true,
+    "detail": {
+     "phase": "final",
+     "chalk": "1",
+     "sideways": false,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "buttons": [
+      {
+       "text": "Choose Photo",
+       "opacity": 1,
+       "w": 350
+      },
+      {
+       "text": "Place order",
+       "opacity": 1,
+       "w": 306
+      }
+     ],
+     "flipper": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+     "camera": {
+      "opacity": 0,
+      "display": "block"
+     },
+     "card": {
+      "opacity": 1,
+      "display": "flex"
+     },
+     "inert": [
+      "chalkboard_to_menu_uploadIcon",
+      "chalkboard_to_menu_btnIcon",
+      "chalkboard_to_menu_underline",
+      "chalkboard_to_menu_flash",
+      "chalkboard_to_menu_arrow"
+     ],
+     "boardVis": "hidden",
+     "menuVis": "visible",
+     "uploadText": {
+      "opacity": 1,
+      "display": "none"
+     },
+     "arrow": {
+      "opacity": 1,
+      "display": "none"
+     }
+    }
+   },
+   {
+    "name": "390 final: the chalkboard face is hidden (visibility: hidden — also from screen readers and the tab order); the menu face is shown and not inert",
+    "ok": true,
+    "detail": {
+     "boardVis": "hidden",
+     "menuVis": "visible",
+     "inert": [
+      "chalkboard_to_menu_uploadIcon",
+      "chalkboard_to_menu_btnIcon",
+      "chalkboard_to_menu_underline",
+      "chalkboard_to_menu_flash",
+      "chalkboard_to_menu_arrow"
+     ]
+    }
+   },
+   {
+    "name": "320: nothing scrolls sideways (scrollWidth 320)",
+    "ok": true,
+    "detail": 320
+   },
+   {
+    "name": "320: card dishes ≥ 16px (16px), one line each",
+    "ok": true,
+    "detail": {
+     "vw": 320,
+     "sw": 320,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": true,
+      "cameraCard": true,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 92
+     },
+     "frame": {
+      "w": 280,
+      "h": 512
+     },
+     "card": {
+      "w": 280
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 23.04,
+     "menuFont": 42
+    }
+   },
+   {
+    "name": "1440 motion: still \"final\" while far below (no animator yet)",
+    "ok": true,
+    "detail": "final"
+   },
+   {
+    "name": "1440 motion: armed on approach, out of sight (the animator arrived)",
+    "ok": true,
+    "detail": "armed"
+   },
+   {
+    "name": "1440 at ~0.45s: the camera arriving at the board's start side, about mid-height",
+    "ok": true,
+    "detail": {
+     "op": 0.983003,
+     "camRight": 199,
+     "camLeft": 71,
+     "boardLeft": 198,
+     "camMid": 609,
+     "boardTop": 388,
+     "boardBottom": 852
+    }
+   },
+   {
+    "name": "1440 at ~1.0s: the board is turned towards the camera (rotateY, cos 0.951 — 18° is 0.951)",
+    "ok": true,
+    "detail": 0.951057
+   },
+   {
+    "name": "1440 at ~1.5s: the burst and the board flash are showing, the card not yet",
+    "ok": true,
+    "detail": {
+     "burst": 1,
+     "flash": 0.460477,
+     "card": 0
+    }
+   },
+   {
+    "name": "1440 at ~2.75s: the card has risen in, the board back flat",
+    "ok": true,
+    "detail": {
+     "cardOp": 0.924287
+    }
+   },
+   {
+    "name": "1440 after the animation: the final state (every row, the card, the camera, the arrow visible)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "chalk": "1",
+     "sideways": false,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "buttons": [
+      {
+       "text": "Choose Photo",
+       "opacity": 1,
+       "w": 208.734375
+      },
+      {
+       "text": "Place order",
+       "opacity": 1,
+       "w": 400
+      }
+     ],
+     "flipper": "none",
+     "camera": {
+      "opacity": 1,
+      "display": "block"
+     },
+     "card": {
+      "opacity": 1,
+      "display": "flex"
+     },
+     "inert": [
+      "chalkboard_to_menu_uploadIcon",
+      "chalkboard_to_menu_btnIcon",
+      "chalkboard_to_menu_underline",
+      "chalkboard_to_menu_flash",
+      "chalkboard_to_menu_arrow"
+     ],
+     "boardVis": "visible",
+     "menuVis": "visible",
+     "uploadText": {
+      "opacity": 1,
+      "display": "block"
+     },
+     "arrow": {
+      "opacity": 1,
+      "display": "block"
+     }
+    }
+   },
+   {
+    "name": "390 motion: still \"final\" while far below",
+    "ok": true,
+    "detail": "final"
+   },
+   {
+    "name": "390 motion: armed on approach, on the chalkboard side",
+    "ok": true,
+    "detail": "armed"
+   },
+   {
+    "name": "390 at ~1.0s: the front face is turned towards the camera (cos 0.970 — 14° is 0.970)",
+    "ok": true,
+    "detail": "matrix3d(0.970296, 0, 0.241922, 0, 0, 1, 0, 0, -0.241922, 0, 0.970296, 0, 0, 0, 0, 1)"
+   },
+   {
+    "name": "390 at ~2.5s: the card is mid-flip (turned well away from both sides: |cos θ| < 0.9)",
+    "ok": true,
+    "detail": "matrix3d(0.000467176, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0.000467176, 0, 0, 0, 0, 1)"
+   },
+   {
+    "name": "390 after the animation: on the menu side, camera gone, every row visible, the chalkboard face hidden and inert",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "chalk": "1",
+     "sideways": false,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "buttons": [
+      {
+       "text": "Choose Photo",
+       "opacity": 1,
+       "w": 350
+      },
+      {
+       "text": "Place order",
+       "opacity": 1,
+       "w": 306
+      }
+     ],
+     "flipper": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+     "camera": {
+      "opacity": 0,
+      "display": "block"
+     },
+     "card": {
+      "opacity": 1,
+      "display": "flex"
+     },
+     "inert": [
+      "chalkboard_to_menu_uploadIcon",
+      "chalkboard_to_menu_btnIcon",
+      "chalkboard_to_menu_face chalkboard_to_menu_boardFace",
+      "chalkboard_to_menu_underline",
+      "chalkboard_to_menu_flash",
+      "chalkboard_to_menu_arrow"
+     ],
+     "boardVis": "hidden",
+     "menuVis": "visible",
+     "uploadText": {
+      "opacity": 1,
+      "display": "none"
+     },
+     "arrow": {
+      "opacity": 1,
+      "display": "none"
+     }
+    }
+   }
+  ],
+  "webkit": [
+   {
+    "name": "1440: loaded with the section 1449px below the fold — chalk off, the Caveat file NOT requested (2 other font file(s) were)",
+    "ok": true,
+    "detail": {
+     "chalk": "0",
+     "caveatRequests": 0,
+     "fontsRequested": 2,
+     "heights": {
+      "section": 1160,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     }
+    }
+   },
+   {
+    "name": "1440: within 800px of the viewport (600px below it) — chalk on, the Caveat file requested and loaded",
+    "ok": true,
+    "detail": {
+     "chalk": "1",
+     "caveatRequests": [
+      {
+       "url": "https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2",
+       "at": 2928
+      }
+     ],
+     "heights": {
+      "section": 1160,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "1440: no height change when Caveat arrives (frame, board, scene)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "section": 1160,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     },
+     "after": {
+      "section": 1160,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     }
+    }
+   },
+   {
+    "name": "1100: loaded with the section 1449px below the fold — chalk off, the Caveat file NOT requested (2 other font file(s) were)",
+    "ok": true,
+    "detail": {
+     "chalk": "0",
+     "caveatRequests": 0,
+     "fontsRequested": 2,
+     "heights": {
+      "section": 1097,
+      "frame": 400,
+      "board": 368,
+      "scene": 474.5
+     }
+    }
+   },
+   {
+    "name": "1100: within 800px of the viewport (600px below it) — chalk on, the Caveat file requested and loaded",
+    "ok": true,
+    "detail": {
+     "chalk": "1",
+     "caveatRequests": [
+      {
+       "url": "https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2",
+       "at": 2467
+      }
+     ],
+     "heights": {
+      "section": 1097,
+      "frame": 400,
+      "board": 368,
+      "scene": 474.5
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "1100: no height change when Caveat arrives (frame, board, scene)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "section": 1097,
+      "frame": 400,
+      "board": 368,
+      "scene": 474.5
+     },
+     "after": {
+      "section": 1097,
+      "frame": 400,
+      "board": 368,
+      "scene": 474.5
+     }
+    }
+   },
+   {
+    "name": "390: loaded with the section 1549px below the fold — chalk off, the Caveat file NOT requested (2 other font file(s) were)",
+    "ok": true,
+    "detail": {
+     "chalk": "0",
+     "caveatRequests": 0,
+     "fontsRequested": 2,
+     "heights": {
+      "section": 965,
+      "frame": 512,
+      "board": 484,
+      "scene": 512
+     }
+    }
+   },
+   {
+    "name": "390: within 800px of the viewport (600px below it) — chalk on, the Caveat file requested and loaded",
+    "ok": true,
+    "detail": {
+     "chalk": "1",
+     "caveatRequests": [
+      {
+       "url": "https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2",
+       "at": 2552
+      }
+     ],
+     "heights": {
+      "section": 965,
+      "frame": 512,
+      "board": 484,
+      "scene": 512
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "390: no height change when Caveat arrives (frame, board, scene)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "section": 965,
+      "frame": 512,
+      "board": 484,
+      "scene": 512
+     },
+     "after": {
+      "section": 965,
+      "frame": 512,
+      "board": 484,
+      "scene": 512
+     }
+    }
+   },
+   {
+    "name": "1440 reduced motion: loaded with the section 1449px below the fold — chalk off, the Caveat file NOT requested (2 other font file(s) were)",
+    "ok": true,
+    "detail": {
+     "chalk": "0",
+     "caveatRequests": 0,
+     "fontsRequested": 2,
+     "heights": {
+      "section": 1160,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     }
+    }
+   },
+   {
+    "name": "1440 reduced motion: within 800px of the viewport (600px below it) — chalk on, the Caveat file requested and loaded",
+    "ok": true,
+    "detail": {
+     "chalk": "1",
+     "caveatRequests": [
+      {
+       "url": "https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2",
+       "at": 2366
+      }
+     ],
+     "heights": {
+      "section": 1160,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "1440 reduced motion: no height change when Caveat arrives (frame, board, scene)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "section": 1160,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     },
+     "after": {
+      "section": 1160,
+      "frame": 460,
+      "board": 428,
+      "scene": 537
+     }
+    }
+   },
+   {
+    "name": "1920: nothing scrolls sideways (scrollWidth 1920)",
+    "ok": true,
+    "detail": 1920
+   },
+   {
+    "name": "1920: board, arrow and card don't overlap; the camera is on screen (312–440px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 1920,
+     "sw": 1920,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 312,
+      "right": 440
+     },
+     "frame": {
+      "w": 400,
+      "h": 460
+     },
+     "card": {
+      "w": 460
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 17,
+     "boardFont": 28,
+     "menuFont": 46
+    }
+   },
+   {
+    "name": "1920: every chalk line and card line on one line; card dishes ≥ 16px (17px); board 400×460, dishes 28px, MENU 46px",
+    "ok": true,
+    "detail": {
+     "vw": 1920,
+     "sw": 1920,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 312,
+      "right": 440
+     },
+     "frame": {
+      "w": 400,
+      "h": 460
+     },
+     "card": {
+      "w": 460
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 17,
+     "boardFont": 28,
+     "menuFont": 46
+    }
+   },
+   {
+    "name": "1440: nothing scrolls sideways (scrollWidth 1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "1440: board, arrow and card don't overlap; the camera is on screen (72–200px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 1440,
+     "sw": 1440,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 72,
+      "right": 200
+     },
+     "frame": {
+      "w": 400,
+      "h": 460
+     },
+     "card": {
+      "w": 460
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 17,
+     "boardFont": 28,
+     "menuFont": 46
+    }
+   },
+   {
+    "name": "1440: every chalk line and card line on one line; card dishes ≥ 16px (17px); board 400×460, dishes 28px, MENU 46px",
+    "ok": true,
+    "detail": {
+     "vw": 1440,
+     "sw": 1440,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 72,
+      "right": 200
+     },
+     "frame": {
+      "w": 400,
+      "h": 460
+     },
+     "card": {
+      "w": 460
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 17,
+     "boardFont": 28,
+     "menuFont": 46
+    }
+   },
+   {
+    "name": "1440: every orange button \"Choose Photo\" 19px/700, \"Place order\" 19px/700 — ≥ 19px, 700, no zoom or scale",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Choose Photo",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     },
+     {
+      "text": "Place order",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     }
+    ]
+   },
+   {
+    "name": "1440 reduced motion: static (never armed)",
+    "ok": true,
+    "detail": "final"
+   },
+   {
+    "name": "1440 final: all 14 dish rows, the card, both buttons, the camera and the arrow visible; the upload text shown",
+    "ok": true,
+    "detail": {
+     "phase": "final",
+     "chalk": "1",
+     "sideways": false,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "buttons": [
+      {
+       "text": "Choose Photo",
+       "opacity": 1,
+       "w": 208.75
+      },
+      {
+       "text": "Place order",
+       "opacity": 1,
+       "w": 400
+      }
+     ],
+     "flipper": "none",
+     "camera": {
+      "opacity": 1,
+      "display": "block"
+     },
+     "card": {
+      "opacity": 1,
+      "display": "flex"
+     },
+     "inert": [
+      "chalkboard_to_menu_uploadIcon",
+      "chalkboard_to_menu_btnIcon",
+      "chalkboard_to_menu_underline",
+      "chalkboard_to_menu_flash",
+      "chalkboard_to_menu_arrow"
+     ],
+     "boardVis": "visible",
+     "menuVis": "visible",
+     "uploadText": {
+      "opacity": 1,
+      "display": "block"
+     },
+     "arrow": {
+      "opacity": 1,
+      "display": "block"
+     }
+    }
+   },
+   {
+    "name": "1440: no face is inert on a desktop (both are read)",
+    "ok": true,
+    "detail": [
+     "chalkboard_to_menu_uploadIcon",
+     "chalkboard_to_menu_btnIcon",
+     "chalkboard_to_menu_underline",
+     "chalkboard_to_menu_flash",
+     "chalkboard_to_menu_arrow"
+    ]
+   },
+   {
+    "name": "1440: Choose Photo opens the stand-in pop-up, portaled to body",
+    "ok": true,
+    "detail": {
+     "opened": true,
+     "inBody": true
+    }
+   },
+   {
+    "name": "1440: a click on the upload box (its text) opens the stand-in pop-up, portaled to body",
+    "ok": true,
+    "detail": {
+     "opened": true,
+     "inBody": true
+    }
+   },
+   {
+    "name": "1440: Place order opens the stand-in pop-up, portaled to body",
+    "ok": true,
+    "detail": {
+     "opened": true,
+     "inBody": true
+    }
+   },
+   {
+    "name": "1200: nothing scrolls sideways (scrollWidth 1200)",
+    "ok": true,
+    "detail": 1200
+   },
+   {
+    "name": "1200: board, arrow and card don't overlap; the camera is on screen (8–136px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 1200,
+     "sw": 1200,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 136
+     },
+     "frame": {
+      "w": 400,
+      "h": 460
+     },
+     "card": {
+      "w": 460
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 17,
+     "boardFont": 28,
+     "menuFont": 46
+    }
+   },
+   {
+    "name": "1200: every chalk line and card line on one line; card dishes ≥ 16px (17px); board 400×460, dishes 28px, MENU 46px",
+    "ok": true,
+    "detail": {
+     "vw": 1200,
+     "sw": 1200,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 136
+     },
+     "frame": {
+      "w": 400,
+      "h": 460
+     },
+     "card": {
+      "w": 460
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 17,
+     "boardFont": 28,
+     "menuFont": 46
+    }
+   },
+   {
+    "name": "1199: nothing scrolls sideways (scrollWidth 1199)",
+    "ok": true,
+    "detail": 1199
+   },
+   {
+    "name": "1199: board, arrow and card don't overlap; the camera is on screen (72.1–180.9px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 1199,
+     "sw": 1199,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 72.1,
+      "right": 180.9
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "1199: every chalk line and card line on one line; card dishes ≥ 16px (16px); board 340×400, dishes 24px, MENU 40px",
+    "ok": true,
+    "detail": {
+     "vw": 1199,
+     "sw": 1199,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 72.1,
+      "right": 180.9
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "1100: nothing scrolls sideways (scrollWidth 1100)",
+    "ok": true,
+    "detail": 1100
+   },
+   {
+    "name": "1100: board, arrow and card don't overlap; the camera is on screen (22.6–131.4px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 1100,
+     "sw": 1100,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 22.6,
+      "right": 131.4
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "1100: every chalk line and card line on one line; card dishes ≥ 16px (16px); board 340×400, dishes 24px, MENU 40px",
+    "ok": true,
+    "detail": {
+     "vw": 1100,
+     "sw": 1100,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 22.6,
+      "right": 131.4
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "1100: every orange button \"Choose Photo\" 19px/700, \"Place order\" 19px/700 — ≥ 19px, 700, no zoom or scale",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Choose Photo",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     },
+     {
+      "text": "Place order",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     }
+    ]
+   },
+   {
+    "name": "1000: nothing scrolls sideways (scrollWidth 1000)",
+    "ok": true,
+    "detail": 1000
+   },
+   {
+    "name": "1000: board, arrow and card don't overlap; the camera is on screen (8–116.8px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 1000,
+     "sw": 1000,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 116.8
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "1000: every chalk line and card line on one line; card dishes ≥ 16px (16px); board 340×400, dishes 24px, MENU 40px",
+    "ok": true,
+    "detail": {
+     "vw": 1000,
+     "sw": 1000,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 116.8
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "940: nothing scrolls sideways (scrollWidth 940)",
+    "ok": true,
+    "detail": 940
+   },
+   {
+    "name": "940: board, arrow and card don't overlap; the camera is on screen (8–116.8px) and clear of the card and arrow",
+    "ok": true,
+    "detail": {
+     "vw": 940,
+     "sw": 940,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 116.8
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "940: every chalk line and card line on one line; card dishes ≥ 16px (16px); board 340×400, dishes 24px, MENU 40px",
+    "ok": true,
+    "detail": {
+     "vw": 940,
+     "sw": 940,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": false,
+      "cameraCard": false,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 116.8
+     },
+     "frame": {
+      "w": 340,
+      "h": 400
+     },
+     "card": {
+      "w": 360
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 24,
+     "menuFont": 40
+    }
+   },
+   {
+    "name": "940: every orange button \"Choose Photo\" 19px/700, \"Place order\" 19px/700 — ≥ 19px, 700, no zoom or scale",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Choose Photo",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     },
+     {
+      "text": "Place order",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     }
+    ]
+   },
+   {
+    "name": "390: nothing scrolls sideways (scrollWidth 390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "390: card dishes ≥ 16px (16px), one line each",
+    "ok": true,
+    "detail": {
+     "vw": 390,
+     "sw": 390,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": true,
+      "cameraCard": true,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 92
+     },
+     "frame": {
+      "w": 350,
+      "h": 512
+     },
+     "card": {
+      "w": 350
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 28,
+     "menuFont": 42
+    }
+   },
+   {
+    "name": "390: every orange button \"Choose Photo\" 19px/700, \"Place order\" 19px/700 — ≥ 19px, 700, no zoom or scale",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Choose Photo",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     },
+     {
+      "text": "Place order",
+      "fontSize": 19,
+      "weight": 700,
+      "zoom": 1,
+      "scale": 1
+     }
+    ]
+   },
+   {
+    "name": "390 reduced motion: static",
+    "ok": true,
+    "detail": "final"
+   },
+   {
+    "name": "390 final: turned to the menu side (rotateY 180°), camera hidden, no upload text, no arrow, a full-width Choose Photo",
+    "ok": true,
+    "detail": {
+     "phase": "final",
+     "chalk": "1",
+     "sideways": false,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "buttons": [
+      {
+       "text": "Choose Photo",
+       "opacity": 1,
+       "w": 350
+      },
+      {
+       "text": "Place order",
+       "opacity": 1,
+       "w": 306
+      }
+     ],
+     "flipper": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+     "camera": {
+      "opacity": 0,
+      "display": "block"
+     },
+     "card": {
+      "opacity": 1,
+      "display": "flex"
+     },
+     "inert": [
+      "chalkboard_to_menu_uploadIcon",
+      "chalkboard_to_menu_btnIcon",
+      "chalkboard_to_menu_underline",
+      "chalkboard_to_menu_flash",
+      "chalkboard_to_menu_arrow"
+     ],
+     "boardVis": "hidden",
+     "menuVis": "visible",
+     "uploadText": {
+      "opacity": 1,
+      "display": "none"
+     },
+     "arrow": {
+      "opacity": 1,
+      "display": "none"
+     }
+    }
+   },
+   {
+    "name": "390 final: the chalkboard face is hidden (visibility: hidden — also from screen readers and the tab order); the menu face is shown and not inert",
+    "ok": true,
+    "detail": {
+     "boardVis": "hidden",
+     "menuVis": "visible",
+     "inert": [
+      "chalkboard_to_menu_uploadIcon",
+      "chalkboard_to_menu_btnIcon",
+      "chalkboard_to_menu_underline",
+      "chalkboard_to_menu_flash",
+      "chalkboard_to_menu_arrow"
+     ]
+    }
+   },
+   {
+    "name": "320: nothing scrolls sideways (scrollWidth 320)",
+    "ok": true,
+    "detail": 320
+   },
+   {
+    "name": "320: card dishes ≥ 16px (16px), one line each",
+    "ok": true,
+    "detail": {
+     "vw": 320,
+     "sw": 320,
+     "overlaps": {
+      "boardArrow": false,
+      "arrowCard": false,
+      "boardCard": true,
+      "cameraCard": true,
+      "cameraArrow": false
+     },
+     "camera": {
+      "left": 8,
+      "right": 92
+     },
+     "frame": {
+      "w": 280,
+      "h": 512
+     },
+     "card": {
+      "w": 280
+     },
+     "chalkOneLine": true,
+     "cardOneLine": true,
+     "cardMinFont": 16,
+     "boardFont": 23.040001,
+     "menuFont": 42
+    }
+   },
+   {
+    "name": "1440 motion: still \"final\" while far below (no animator yet)",
+    "ok": true,
+    "detail": "final"
+   },
+   {
+    "name": "1440 motion: armed on approach, out of sight (the animator arrived)",
+    "ok": true,
+    "detail": "armed"
+   },
+   {
+    "name": "1440 at ~0.45s: the camera arriving at the board's start side, about mid-height",
+    "ok": true,
+    "detail": {
+     "op": 0.994802,
+     "camRight": 200,
+     "camLeft": 72,
+     "boardLeft": 199,
+     "camMid": 608,
+     "boardTop": 386,
+     "boardBottom": 852
+    }
+   },
+   {
+    "name": "1440 at ~1.0s: the board is turned towards the camera (rotateY, cos 0.951 — 18° is 0.951)",
+    "ok": true,
+    "detail": 0.951057
+   },
+   {
+    "name": "1440 at ~1.5s: the burst and the board flash are showing, the card not yet",
+    "ok": true,
+    "detail": {
+     "burst": 1,
+     "flash": 0.400691,
+     "card": 0
+    }
+   },
+   {
+    "name": "1440 at ~2.75s: the card has risen in, the board back flat",
+    "ok": true,
+    "detail": {
+     "cardOp": 0.952148
+    }
+   },
+   {
+    "name": "1440 after the animation: the final state (every row, the card, the camera, the arrow visible)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "chalk": "1",
+     "sideways": false,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "buttons": [
+      {
+       "text": "Choose Photo",
+       "opacity": 1,
+       "w": 208.75
+      },
+      {
+       "text": "Place order",
+       "opacity": 1,
+       "w": 400
+      }
+     ],
+     "flipper": "none",
+     "camera": {
+      "opacity": 1,
+      "display": "block"
+     },
+     "card": {
+      "opacity": 1,
+      "display": "flex"
+     },
+     "inert": [
+      "chalkboard_to_menu_uploadIcon",
+      "chalkboard_to_menu_btnIcon",
+      "chalkboard_to_menu_underline",
+      "chalkboard_to_menu_flash",
+      "chalkboard_to_menu_arrow"
+     ],
+     "boardVis": "visible",
+     "menuVis": "visible",
+     "uploadText": {
+      "opacity": 1,
+      "display": "block"
+     },
+     "arrow": {
+      "opacity": 1,
+      "display": "block"
+     }
+    }
+   },
+   {
+    "name": "390 motion: still \"final\" while far below",
+    "ok": true,
+    "detail": "final"
+   },
+   {
+    "name": "390 motion: armed on approach, on the chalkboard side",
+    "ok": true,
+    "detail": "armed"
+   },
+   {
+    "name": "390 at ~1.0s: the front face is turned towards the camera (cos 0.970 — 14° is 0.970)",
+    "ok": true,
+    "detail": "matrix3d(0.970296, 0, 0.241922, 0, 0, 1, 0, 0, -0.241922, 0, 0.970296, 0, 0, 0, 0, 1)"
+   },
+   {
+    "name": "390 at ~2.5s: the card is mid-flip (turned well away from both sides: |cos θ| < 0.9)",
+    "ok": true,
+    "detail": "matrix3d(-0.148121, 0, -0.988969, 0, 0, 1, 0, 0, 0.988969, 0, -0.148121, 0, 0, 0, 0, 1)"
+   },
+   {
+    "name": "390 after the animation: on the menu side, camera gone, every row visible, the chalkboard face hidden and inert",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "chalk": "1",
+     "sideways": false,
+     "rows": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "buttons": [
+      {
+       "text": "Choose Photo",
+       "opacity": 1,
+       "w": 350
+      },
+      {
+       "text": "Place order",
+       "opacity": 1,
+       "w": 306
+      }
+     ],
+     "flipper": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+     "camera": {
+      "opacity": 0,
+      "display": "block"
+     },
+     "card": {
+      "opacity": 1,
+      "display": "flex"
+     },
+     "inert": [
+      "chalkboard_to_menu_uploadIcon",
+      "chalkboard_to_menu_btnIcon",
+      "chalkboard_to_menu_face chalkboard_to_menu_boardFace",
+      "chalkboard_to_menu_underline",
+      "chalkboard_to_menu_flash",
+      "chalkboard_to_menu_arrow"
+     ],
+     "boardVis": "hidden",
+     "menuVis": "visible",
+     "uploadText": {
+      "opacity": 1,
+      "display": "none"
+     },
+     "arrow": {
+      "opacity": 1,
+      "display": "none"
+     }
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium": {
+   "font 1440": {
+    "belowFoldAtLoad": 1451,
+    "otherFontFilesAtLoad": 2,
+    "caveatRequestsBeforeScroll": 0,
+    "scrolledAtMs": 2325,
+    "caveatRequested": [
+     {
+      "at": 2552,
+      "file": "Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2"
+     }
+    ],
+    "heightsBefore": {
+     "section": 1159.77,
+     "frame": 460,
+     "board": 428,
+     "scene": 537
+    },
+    "heightsAfter": {
+     "section": 1159.77,
+     "frame": 460,
+     "board": 428,
+     "scene": 537
+    }
+   },
+   "font 1100": {
+    "belowFoldAtLoad": 1451,
+    "otherFontFilesAtLoad": 2,
+    "caveatRequestsBeforeScroll": 0,
+    "scrolledAtMs": 2304,
+    "caveatRequested": [
+     {
+      "at": 2521,
+      "file": "Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2"
+     }
+    ],
+    "heightsBefore": {
+     "section": 1097.27,
+     "frame": 400,
+     "board": 368,
+     "scene": 474.5
+    },
+    "heightsAfter": {
+     "section": 1097.27,
+     "frame": 400,
+     "board": 368,
+     "scene": 474.5
+    }
+   },
+   "font 390": {
+    "belowFoldAtLoad": 1551,
+    "otherFontFilesAtLoad": 2,
+    "caveatRequestsBeforeScroll": 0,
+    "scrolledAtMs": 2242,
+    "caveatRequested": [
+     {
+      "at": 2507,
+      "file": "Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2"
+     }
+    ],
+    "heightsBefore": {
+     "section": 965,
+     "frame": 512,
+     "board": 484,
+     "scene": 512
+    },
+    "heightsAfter": {
+     "section": 965.33,
+     "frame": 512,
+     "board": 484,
+     "scene": 512
+    }
+   },
+   "font 1440 reduced motion": {
+    "belowFoldAtLoad": 1451,
+    "otherFontFilesAtLoad": 2,
+    "caveatRequestsBeforeScroll": 0,
+    "scrolledAtMs": 2295,
+    "caveatRequested": [
+     {
+      "at": 2311,
+      "file": "Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2"
+     }
+    ],
+    "heightsBefore": {
+     "section": 1159.77,
+     "frame": 460,
+     "board": 428,
+     "scene": 537
+    },
+    "heightsAfter": {
+     "section": 1159.77,
+     "frame": 460,
+     "board": 428,
+     "scene": 537
+    }
+   }
+  },
+  "webkit": {
+   "font 1440": {
+    "belowFoldAtLoad": 1449,
+    "otherFontFilesAtLoad": 2,
+    "caveatRequestsBeforeScroll": 0,
+    "scrolledAtMs": 2813,
+    "caveatRequested": [
+     {
+      "at": 2928,
+      "file": "Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2"
+     }
+    ],
+    "heightsBefore": {
+     "section": 1160,
+     "frame": 460,
+     "board": 428,
+     "scene": 537
+    },
+    "heightsAfter": {
+     "section": 1160,
+     "frame": 460,
+     "board": 428,
+     "scene": 537
+    }
+   },
+   "font 1100": {
+    "belowFoldAtLoad": 1449,
+    "otherFontFilesAtLoad": 2,
+    "caveatRequestsBeforeScroll": 0,
+    "scrolledAtMs": 2348,
+    "caveatRequested": [
+     {
+      "at": 2467,
+      "file": "Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2"
+     }
+    ],
+    "heightsBefore": {
+     "section": 1097,
+     "frame": 400,
+     "board": 368,
+     "scene": 474.5
+    },
+    "heightsAfter": {
+     "section": 1097,
+     "frame": 400,
+     "board": 368,
+     "scene": 474.5
+    }
+   },
+   "font 390": {
+    "belowFoldAtLoad": 1549,
+    "otherFontFilesAtLoad": 2,
+    "caveatRequestsBeforeScroll": 0,
+    "scrolledAtMs": 2442,
+    "caveatRequested": [
+     {
+      "at": 2552,
+      "file": "Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2"
+     }
+    ],
+    "heightsBefore": {
+     "section": 965,
+     "frame": 512,
+     "board": 484,
+     "scene": 512
+    },
+    "heightsAfter": {
+     "section": 965,
+     "frame": 512,
+     "board": 484,
+     "scene": 512
+    }
+   },
+   "font 1440 reduced motion": {
+    "belowFoldAtLoad": 1449,
+    "otherFontFilesAtLoad": 2,
+    "caveatRequestsBeforeScroll": 0,
+    "scrolledAtMs": 2355,
+    "caveatRequested": [
+     {
+      "at": 2366,
+      "file": "Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2"
+     }
+    ],
+    "heightsBefore": {
+     "section": 1160,
+     "frame": 460,
+     "board": 428,
+     "scene": 537
+    },
+    "heightsAfter": {
+     "section": 1160,
+     "frame": 460,
+     "board": 428,
+     "scene": 537
+    }
+   }
+  }
+ },
+ "font": {
+  "latinFaces": [
+   {
+    "weight": "500",
+    "file": "Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2"
+   },
+   {
+    "weight": "700",
+    "file": "Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2"
+   }
+  ],
+  "distinctFiles": 1,
+  "bytes": 74572,
+  "kb": 72.8
+ }
+}

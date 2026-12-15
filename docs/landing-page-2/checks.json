@@ -1,0 +1,1398 @@
+{
+ "base": "http://localhost:3000",
+ "live": "http://hatchgrab.localhost:3000/uk",
+ "results": {
+  "server": [
+   {
+    "name": "/dev/landing-preview → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?pseudo=1 → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?country=us → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?country=fr → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?country=ae → 200",
+    "ok": true
+   }
+  ],
+  "chromium order": [
+   {
+    "name": "the sections: hero → feature-strip → ordering → what-it-does → getting-going → chalkboard → testimonial → pricing → closing",
+    "ok": true,
+    "detail": [
+     "hero",
+     "feature-strip",
+     "ordering",
+     "what-it-does",
+     "getting-going",
+     "chalkboard",
+     "testimonial",
+     "pricing",
+     "closing"
+    ]
+   }
+  ],
+  "chromium colours": [
+   {
+    "name": "backgrounds alternate (GB, with the testimonial): hero:cream · feature-strip:cream · ordering:white · what-it-does:cream · getting-going:rgb(15, 36, 64) · chalkboard:cream · testimonial:white · pricing:cream · closing:white",
+    "ok": true,
+    "detail": [
+     "hero:cream",
+     "feature-strip:cream",
+     "ordering:white",
+     "what-it-does:cream",
+     "getting-going:rgb(15, 36, 64)",
+     "chalkboard:cream",
+     "testimonial:white",
+     "pricing:cream",
+     "closing:white"
+    ]
+   },
+   {
+    "name": "us (no testimonial): the 60-second section rgb(255, 249, 243), then pricing rgb(255, 255, 255)",
+    "ok": true,
+    "detail": [
+     "rgb(255, 249, 243)",
+     "rgb(255, 255, 255)",
+     false
+    ]
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "feature strip: Works on any device · Paid straight to you · Set up in minutes · No signal? Keep serving; lines 17px",
+    "ok": true,
+    "detail": {
+     "headings": [
+      "Works on any device",
+      "Paid straight to you",
+      "Set up in minutes",
+      "No signal? Keep serving"
+     ],
+     "line": "17px"
+    }
+   },
+   {
+    "name": "\"What it does\" cards: padding 28px (28px)",
+    "ok": true,
+    "detail": "28px"
+   },
+   {
+    "name": "Getting going: navy band (rgb(15, 36, 64)), 3 steps in columns (true)",
+    "ok": true,
+    "detail": {
+     "bg": "rgb(15, 36, 64)",
+     "steps": 3,
+     "sameTop": true,
+     "numberBeside": false
+    }
+   },
+   {
+    "name": "pricing: 3 cards (£0 / £29 / £69), badge \"Most trucks\", the highlighted card rgb(15, 36, 64), raised (true); \"See every feature →\" once, outside the cards (→ /uk/features); 3 \"Try free\"; the two cards below side by side (true)",
+    "ok": true,
+    "detail": {
+     "cards": 3,
+     "badge": "Most trucks",
+     "heroBg": "rgb(15, 36, 64)",
+     "raised": true,
+     "moreOutside": true,
+     "moreHref": "/uk/features",
+     "pairSide": true,
+     "amounts": [
+      "£0",
+      "£29",
+      "£69"
+     ],
+     "tryFree": 3
+    }
+   },
+   {
+    "name": "closing panel: \"Try it with your own menu\" (orange \"own menu\"), button \"Upload my menu →\", 3 trust items, the question → /contact?topic=General%20Enquiry",
+    "ok": true,
+    "detail": {
+     "heading": "Try it with your own menu",
+     "accent": "own menu",
+     "button": "Upload my menu →",
+     "trust": 3,
+     "link": "/contact?topic=General%20Enquiry",
+     "bg": "none"
+    }
+   },
+   {
+    "name": "one orange (#f26b1d) and one navy (#0f2440) in every new section: 0 other orange / navy values (the hero's \"New\" pill excepted)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "type scale: section titles 46px, item titles 22px; eyebrows 13px rgb(242, 107, 29)",
+    "ok": true,
+    "detail": {
+     "ORANGE": "#f26b1d",
+     "NAVY": "#0f2440",
+     "strays": [],
+     "strayCount": 0,
+     "h2": [
+      "46px"
+     ],
+     "h3": [
+      "22px"
+     ],
+     "eyebrows": [
+      "13px rgb(242, 107, 29)"
+     ]
+    }
+   },
+   {
+    "name": "the LCP element is the hero's H1 (H1); CLS 0.0000 loading and scrolling the whole preview",
+    "ok": true,
+    "detail": {
+     "lcp": "H1",
+     "cls": 0
+    }
+   }
+  ],
+  "chromium 768": [
+   {
+    "name": "no sideways scroll (768)",
+    "ok": true,
+    "detail": 768
+   },
+   {
+    "name": "feature strip: Works on any device · Paid straight to you · Set up in minutes · No signal? Keep serving; lines 17px",
+    "ok": true,
+    "detail": {
+     "headings": [
+      "Works on any device",
+      "Paid straight to you",
+      "Set up in minutes",
+      "No signal? Keep serving"
+     ],
+     "line": "17px"
+    }
+   },
+   {
+    "name": "\"What it does\" cards: padding 28px (28px)",
+    "ok": true,
+    "detail": "28px"
+   },
+   {
+    "name": "Getting going: navy band (rgb(15, 36, 64)), 3 steps in columns (true)",
+    "ok": true,
+    "detail": {
+     "bg": "rgb(15, 36, 64)",
+     "steps": 3,
+     "sameTop": true,
+     "numberBeside": false
+    }
+   },
+   {
+    "name": "pricing: 3 cards (£0 / £29 / £69), badge \"Most trucks\", the highlighted card rgb(15, 36, 64); \"See every feature →\" once, outside the cards (→ /uk/features); 3 \"Try free\"; the two cards below stacked",
+    "ok": true,
+    "detail": {
+     "cards": 3,
+     "badge": "Most trucks",
+     "heroBg": "rgb(15, 36, 64)",
+     "raised": false,
+     "moreOutside": true,
+     "moreHref": "/uk/features",
+     "pairSide": false,
+     "amounts": [
+      "£0",
+      "£29",
+      "£69"
+     ],
+     "tryFree": 3
+    }
+   },
+   {
+    "name": "closing panel: \"Try it with your own menu\" (orange \"own menu\"), button \"Upload my menu →\", 3 trust items, the question → /contact?topic=General%20Enquiry",
+    "ok": true,
+    "detail": {
+     "heading": "Try it with your own menu",
+     "accent": "own menu",
+     "button": "Upload my menu →",
+     "trust": 3,
+     "link": "/contact?topic=General%20Enquiry",
+     "bg": "none"
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "feature strip: Works on any device · Paid straight to you · Set up in minutes · No signal? Keep serving; lines hidden",
+    "ok": true,
+    "detail": {
+     "headings": [
+      "Works on any device",
+      "Paid straight to you",
+      "Set up in minutes",
+      "No signal? Keep serving"
+     ],
+     "line": "hidden"
+    }
+   },
+   {
+    "name": "\"What it does\" cards: padding 20px (20px)",
+    "ok": true,
+    "detail": "20px"
+   },
+   {
+    "name": "Getting going: navy band (rgb(15, 36, 64)), 3 steps stacked, the number beside the text (true)",
+    "ok": true,
+    "detail": {
+     "bg": "rgb(15, 36, 64)",
+     "steps": 3,
+     "sameTop": false,
+     "numberBeside": true
+    }
+   },
+   {
+    "name": "pricing: 3 cards (£0 / £29 / £69), badge \"Most trucks\", the highlighted card rgb(15, 36, 64); \"See every feature →\" once, outside the cards (→ /uk/features); 3 \"Try free\"; the two cards below stacked",
+    "ok": true,
+    "detail": {
+     "cards": 3,
+     "badge": "Most trucks",
+     "heroBg": "rgb(15, 36, 64)",
+     "raised": false,
+     "moreOutside": true,
+     "moreHref": "/uk/features",
+     "pairSide": false,
+     "amounts": [
+      "£0",
+      "£29",
+      "£69"
+     ],
+     "tryFree": 3
+    }
+   },
+   {
+    "name": "closing panel: \"Try it with your own menu\" (orange \"own menu\"), button \"Upload my menu →\", 3 trust items, the question → /contact?topic=General%20Enquiry",
+    "ok": true,
+    "detail": {
+     "heading": "Try it with your own menu",
+     "accent": "own menu",
+     "button": "Upload my menu →",
+     "trust": 3,
+     "link": "/contact?topic=General%20Enquiry",
+     "bg": "none"
+    }
+   },
+   {
+    "name": "one orange (#f26b1d) and one navy (#0f2440) in every new section: 0 other orange / navy values (the hero's \"New\" pill excepted)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "type scale: section titles 32px, item titles 18px; eyebrows 12px rgb(242, 107, 29)",
+    "ok": true,
+    "detail": {
+     "ORANGE": "#f26b1d",
+     "NAVY": "#0f2440",
+     "strays": [],
+     "strayCount": 0,
+     "h2": [
+      "32px"
+     ],
+     "h3": [
+      "18px"
+     ],
+     "eyebrows": [
+      "12px rgb(242, 107, 29)"
+     ]
+    }
+   },
+   {
+    "name": "closing panel: the phone uses the desktop background",
+    "ok": true,
+    "detail": {
+     "phone": "none",
+     "desktop": "none"
+    }
+   },
+   {
+    "name": "the LCP element is the hero's H1 (H1); CLS 0.0000 loading and scrolling the whole preview",
+    "ok": true,
+    "detail": {
+     "lcp": "H1",
+     "cls": 0
+    }
+   }
+  ],
+  "chromium currency": [
+   {
+    "name": "uk: pricing amounts £0 / £29 / £69 in £",
+    "ok": true,
+    "detail": [
+     "£0",
+     "£29",
+     "£69"
+    ]
+   },
+   {
+    "name": "us: pricing amounts $0 / $29 / $69 in $",
+    "ok": true,
+    "detail": [
+     "$0",
+     "$29",
+     "$69"
+    ]
+   },
+   {
+    "name": "fr: pricing amounts 0 € / 29 € / 69 € in €",
+    "ok": true,
+    "detail": [
+     "0 €",
+     "29 €",
+     "69 €"
+    ]
+   }
+  ],
+  "chromium pop-up": [
+   {
+    "name": "pricing's \"Try free\" opens the new landing's pop-up (the header's): true",
+    "ok": true
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "no sideways scroll (1440); nothing outside the new sections (0)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "no sideways scroll (390); nothing outside the new sections (0)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "chromium pseudo 1440": [
+   {
+    "name": "no sideways scroll (1440); nothing outside the new sections (0)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "no sideways scroll (390); nothing outside the new sections (0)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "webkit order": [
+   {
+    "name": "the sections: hero → feature-strip → ordering → what-it-does → getting-going → chalkboard → testimonial → pricing → closing",
+    "ok": true,
+    "detail": [
+     "hero",
+     "feature-strip",
+     "ordering",
+     "what-it-does",
+     "getting-going",
+     "chalkboard",
+     "testimonial",
+     "pricing",
+     "closing"
+    ]
+   }
+  ],
+  "webkit colours": [
+   {
+    "name": "backgrounds alternate (GB, with the testimonial): hero:cream · feature-strip:cream · ordering:white · what-it-does:cream · getting-going:rgb(15, 36, 64) · chalkboard:cream · testimonial:white · pricing:cream · closing:white",
+    "ok": true,
+    "detail": [
+     "hero:cream",
+     "feature-strip:cream",
+     "ordering:white",
+     "what-it-does:cream",
+     "getting-going:rgb(15, 36, 64)",
+     "chalkboard:cream",
+     "testimonial:white",
+     "pricing:cream",
+     "closing:white"
+    ]
+   },
+   {
+    "name": "us (no testimonial): the 60-second section rgb(255, 249, 243), then pricing rgb(255, 255, 255)",
+    "ok": true,
+    "detail": [
+     "rgb(255, 249, 243)",
+     "rgb(255, 255, 255)",
+     false
+    ]
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "feature strip: Works on any device · Paid straight to you · Set up in minutes · No signal? Keep serving; lines 17px",
+    "ok": true,
+    "detail": {
+     "headings": [
+      "Works on any device",
+      "Paid straight to you",
+      "Set up in minutes",
+      "No signal? Keep serving"
+     ],
+     "line": "17px"
+    }
+   },
+   {
+    "name": "\"What it does\" cards: padding 28px (28px)",
+    "ok": true,
+    "detail": "28px"
+   },
+   {
+    "name": "Getting going: navy band (rgb(15, 36, 64)), 3 steps in columns (true)",
+    "ok": true,
+    "detail": {
+     "bg": "rgb(15, 36, 64)",
+     "steps": 3,
+     "sameTop": true,
+     "numberBeside": false
+    }
+   },
+   {
+    "name": "pricing: 3 cards (£0 / £29 / £69), badge \"Most trucks\", the highlighted card rgb(15, 36, 64), raised (true); \"See every feature →\" once, outside the cards (→ /uk/features); 3 \"Try free\"; the two cards below side by side (true)",
+    "ok": true,
+    "detail": {
+     "cards": 3,
+     "badge": "Most trucks",
+     "heroBg": "rgb(15, 36, 64)",
+     "raised": true,
+     "moreOutside": true,
+     "moreHref": "/uk/features",
+     "pairSide": true,
+     "amounts": [
+      "£0",
+      "£29",
+      "£69"
+     ],
+     "tryFree": 3
+    }
+   },
+   {
+    "name": "closing panel: \"Try it with your own menu\" (orange \"own menu\"), button \"Upload my menu →\", 3 trust items, the question → /contact?topic=General%20Enquiry",
+    "ok": true,
+    "detail": {
+     "heading": "Try it with your own menu",
+     "accent": "own menu",
+     "button": "Upload my menu →",
+     "trust": 3,
+     "link": "/contact?topic=General%20Enquiry",
+     "bg": "none"
+    }
+   },
+   {
+    "name": "one orange (#f26b1d) and one navy (#0f2440) in every new section: 0 other orange / navy values (the hero's \"New\" pill excepted)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "type scale: section titles 46px, item titles 22px; eyebrows 13px rgb(242, 107, 29)",
+    "ok": true,
+    "detail": {
+     "ORANGE": "#f26b1d",
+     "NAVY": "#0f2440",
+     "strays": [],
+     "strayCount": 0,
+     "h2": [
+      "46px"
+     ],
+     "h3": [
+      "22px"
+     ],
+     "eyebrows": [
+      "13px rgb(242, 107, 29)"
+     ]
+    }
+   }
+  ],
+  "webkit 768": [
+   {
+    "name": "no sideways scroll (768)",
+    "ok": true,
+    "detail": 768
+   },
+   {
+    "name": "feature strip: Works on any device · Paid straight to you · Set up in minutes · No signal? Keep serving; lines 17px",
+    "ok": true,
+    "detail": {
+     "headings": [
+      "Works on any device",
+      "Paid straight to you",
+      "Set up in minutes",
+      "No signal? Keep serving"
+     ],
+     "line": "17px"
+    }
+   },
+   {
+    "name": "\"What it does\" cards: padding 28px (28px)",
+    "ok": true,
+    "detail": "28px"
+   },
+   {
+    "name": "Getting going: navy band (rgb(15, 36, 64)), 3 steps in columns (true)",
+    "ok": true,
+    "detail": {
+     "bg": "rgb(15, 36, 64)",
+     "steps": 3,
+     "sameTop": true,
+     "numberBeside": false
+    }
+   },
+   {
+    "name": "pricing: 3 cards (£0 / £29 / £69), badge \"Most trucks\", the highlighted card rgb(15, 36, 64); \"See every feature →\" once, outside the cards (→ /uk/features); 3 \"Try free\"; the two cards below stacked",
+    "ok": true,
+    "detail": {
+     "cards": 3,
+     "badge": "Most trucks",
+     "heroBg": "rgb(15, 36, 64)",
+     "raised": false,
+     "moreOutside": true,
+     "moreHref": "/uk/features",
+     "pairSide": false,
+     "amounts": [
+      "£0",
+      "£29",
+      "£69"
+     ],
+     "tryFree": 3
+    }
+   },
+   {
+    "name": "closing panel: \"Try it with your own menu\" (orange \"own menu\"), button \"Upload my menu →\", 3 trust items, the question → /contact?topic=General%20Enquiry",
+    "ok": true,
+    "detail": {
+     "heading": "Try it with your own menu",
+     "accent": "own menu",
+     "button": "Upload my menu →",
+     "trust": 3,
+     "link": "/contact?topic=General%20Enquiry",
+     "bg": "none"
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "feature strip: Works on any device · Paid straight to you · Set up in minutes · No signal? Keep serving; lines hidden",
+    "ok": true,
+    "detail": {
+     "headings": [
+      "Works on any device",
+      "Paid straight to you",
+      "Set up in minutes",
+      "No signal? Keep serving"
+     ],
+     "line": "hidden"
+    }
+   },
+   {
+    "name": "\"What it does\" cards: padding 20px (20px)",
+    "ok": true,
+    "detail": "20px"
+   },
+   {
+    "name": "Getting going: navy band (rgb(15, 36, 64)), 3 steps stacked, the number beside the text (true)",
+    "ok": true,
+    "detail": {
+     "bg": "rgb(15, 36, 64)",
+     "steps": 3,
+     "sameTop": false,
+     "numberBeside": true
+    }
+   },
+   {
+    "name": "pricing: 3 cards (£0 / £29 / £69), badge \"Most trucks\", the highlighted card rgb(15, 36, 64); \"See every feature →\" once, outside the cards (→ /uk/features); 3 \"Try free\"; the two cards below stacked",
+    "ok": true,
+    "detail": {
+     "cards": 3,
+     "badge": "Most trucks",
+     "heroBg": "rgb(15, 36, 64)",
+     "raised": false,
+     "moreOutside": true,
+     "moreHref": "/uk/features",
+     "pairSide": false,
+     "amounts": [
+      "£0",
+      "£29",
+      "£69"
+     ],
+     "tryFree": 3
+    }
+   },
+   {
+    "name": "closing panel: \"Try it with your own menu\" (orange \"own menu\"), button \"Upload my menu →\", 3 trust items, the question → /contact?topic=General%20Enquiry",
+    "ok": true,
+    "detail": {
+     "heading": "Try it with your own menu",
+     "accent": "own menu",
+     "button": "Upload my menu →",
+     "trust": 3,
+     "link": "/contact?topic=General%20Enquiry",
+     "bg": "none"
+    }
+   },
+   {
+    "name": "one orange (#f26b1d) and one navy (#0f2440) in every new section: 0 other orange / navy values (the hero's \"New\" pill excepted)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "type scale: section titles 32px, item titles 18px; eyebrows 12px rgb(242, 107, 29)",
+    "ok": true,
+    "detail": {
+     "ORANGE": "#f26b1d",
+     "NAVY": "#0f2440",
+     "strays": [],
+     "strayCount": 0,
+     "h2": [
+      "32px"
+     ],
+     "h3": [
+      "18px"
+     ],
+     "eyebrows": [
+      "12px rgb(242, 107, 29)"
+     ]
+    }
+   },
+   {
+    "name": "closing panel: the phone uses the desktop background",
+    "ok": true,
+    "detail": {
+     "phone": "none",
+     "desktop": "none"
+    }
+   }
+  ],
+  "webkit currency": [
+   {
+    "name": "uk: pricing amounts £0 / £29 / £69 in £",
+    "ok": true,
+    "detail": [
+     "£0",
+     "£29",
+     "£69"
+    ]
+   },
+   {
+    "name": "us: pricing amounts $0 / $29 / $69 in $",
+    "ok": true,
+    "detail": [
+     "$0",
+     "$29",
+     "$69"
+    ]
+   },
+   {
+    "name": "fr: pricing amounts 0 € / 29 € / 69 € in €",
+    "ok": true,
+    "detail": [
+     "0 €",
+     "29 €",
+     "69 €"
+    ]
+   }
+  ],
+  "webkit pop-up": [
+   {
+    "name": "pricing's \"Try free\" opens the new landing's pop-up (the header's): true",
+    "ok": true
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "no sideways scroll (1440); nothing outside the new sections (0)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "no sideways scroll (390); nothing outside the new sections (0)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "webkit pseudo 1440": [
+   {
+    "name": "no sideways scroll (1440); nothing outside the new sections (0)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "no sideways scroll (390); nothing outside the new sections (0)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "live": [
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 1440: the same size as before (1440 × 4760) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 390: the same size as before (390 × 6886) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium 1440": {
+   "layout": {
+    "sw": 1440,
+    "strip": {
+     "headings": [
+      "Works on any device",
+      "Paid straight to you",
+      "Set up in minutes",
+      "No signal? Keep serving"
+     ],
+     "line": "17px"
+    },
+    "widPad": "28px",
+    "gg": {
+     "bg": "rgb(15, 36, 64)",
+     "steps": 3,
+     "sameTop": true,
+     "numberBeside": false
+    },
+    "pr": {
+     "cards": 3,
+     "badge": "Most trucks",
+     "heroBg": "rgb(15, 36, 64)",
+     "raised": true,
+     "moreOutside": true,
+     "moreHref": "/uk/features",
+     "pairSide": true,
+     "amounts": [
+      "£0",
+      "£29",
+      "£69"
+     ],
+     "tryFree": 3
+    },
+    "cl": {
+     "heading": "Try it with your own menu",
+     "accent": "own menu",
+     "button": "Upload my menu →",
+     "trust": 3,
+     "link": "/contact?topic=General%20Enquiry",
+     "bg": "none"
+    }
+   },
+   "colour/type": {
+    "ORANGE": "#f26b1d",
+    "NAVY": "#0f2440",
+    "strays": [],
+    "strayCount": 0,
+    "h2": [
+     "46px"
+    ],
+    "h3": [
+     "22px"
+    ],
+    "eyebrows": [
+     "13px rgb(242, 107, 29)"
+    ]
+   }
+  },
+  "contrast": {
+   "pairs": [
+    {
+     "text": "hero: \"Online ordering\"",
+     "size": "14px 600",
+     "bg": "rgb(255, 241, 230)",
+     "ratio": 2.75,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "hero: \"Collection slots\"",
+     "size": "14px 600",
+     "bg": "rgb(255, 241, 230)",
+     "ratio": 2.75,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "hero: \"Kitchen control\"",
+     "size": "14px 600",
+     "bg": "rgb(255, 241, 230)",
+     "ratio": 2.75,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "hero: \"food trucks.\"",
+     "size": "80px 800",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 3,
+     "passes": true
+    },
+    {
+     "text": "hero: \"✓\"",
+     "size": "14px 400",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "hero: \"0\"",
+     "size": "15px 800",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "hero: \"1\"",
+     "size": "15px 800",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "hero: \"Cooking\"",
+     "size": "10px 600",
+     "bg": "rgb(255, 237, 224)",
+     "ratio": 2.67,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "ordering: \"ORDER AHEAD, COLLECT WITH EASE\"",
+     "size": "13px 700",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "ordering: \"food trucks,\"",
+     "size": "46px 800",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 3,
+     "passes": true
+    },
+    {
+     "text": "what-it-does: \"What it does\"",
+     "size": "13px 700",
+     "bg": "rgb(255, 249, 243)",
+     "ratio": 2.91,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "what-it-does: \"ordering\"",
+     "size": "46px 800",
+     "bg": "rgb(255, 249, 243)",
+     "ratio": 2.91,
+     "needs": 3,
+     "passes": false
+    },
+    {
+     "text": "what-it-does: \"customers\"",
+     "size": "46px 800",
+     "bg": "rgb(255, 249, 243)",
+     "ratio": 2.91,
+     "needs": 3,
+     "passes": false
+    },
+    {
+     "text": "what-it-does: \".\"",
+     "size": "46px 800",
+     "bg": "rgb(255, 249, 243)",
+     "ratio": 2.91,
+     "needs": 3,
+     "passes": false
+    },
+    {
+     "text": "what-it-does: \"Explore how online ordering wo\"",
+     "size": "19px 700",
+     "bg": "rgb(255, 249, 243)",
+     "ratio": 2.91,
+     "needs": 3,
+     "passes": false
+    },
+    {
+     "text": "what-it-does: \"17:30 (selected)\"",
+     "size": "15px 500",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "what-it-does: \"(selected)\"",
+     "size": "15px 500",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "what-it-does: \"Tue 8 Dec\"",
+     "size": "14.4102px 700",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "what-it-does: \"Thu 10 Dec\"",
+     "size": "14.4102px 700",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "what-it-does: \"Sat 12 Dec\"",
+     "size": "14.4102px 700",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "getting-going: \"Getting going\"",
+     "size": "13px 700",
+     "bg": "rgb(15, 36, 64)",
+     "ratio": 5.12,
+     "needs": 4.5,
+     "passes": true
+    },
+    {
+     "text": "chalkboard: \"INSTANT 60-SECOND CONVERSION\"",
+     "size": "13px 700",
+     "bg": "rgb(255, 249, 243)",
+     "ratio": 2.91,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "chalkboard: \"Add\"",
+     "size": "11.025px 700",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "pricing: \"Pricing\"",
+     "size": "13px 700",
+     "bg": "rgb(255, 249, 243)",
+     "ratio": 2.91,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "pricing: \"0.99%* on online orders only. \"",
+     "size": "16px 500",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "pricing: \"0.99%*\"",
+     "size": "16px 700",
+     "bg": "rgb(15, 36, 64)",
+     "ratio": 5.12,
+     "needs": 4.5,
+     "passes": true
+    },
+    {
+     "text": "pricing: \"First £4,000 of online orders \"",
+     "size": "16px 500",
+     "bg": "rgb(15, 36, 64)",
+     "ratio": 5.12,
+     "needs": 4.5,
+     "passes": true
+    },
+    {
+     "text": "pricing: \"£4,000\"",
+     "size": "16px 700",
+     "bg": "rgb(15, 36, 64)",
+     "ratio": 5.12,
+     "needs": 4.5,
+     "passes": true
+    },
+    {
+     "text": "pricing: \"No HatchGrab fees on online or\"",
+     "size": "16px 500",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "pricing: \"No HatchGrab fees\"",
+     "size": "16px 700",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "pricing: \"See every feature →\"",
+     "size": "19px 700",
+     "bg": "rgb(255, 249, 243)",
+     "ratio": 2.91,
+     "needs": 3,
+     "passes": false
+    },
+    {
+     "text": "pricing: \"→ Pay as you go\"",
+     "size": "17px 700",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "pricing: \"→ Pro\"",
+     "size": "17px 700",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "pricing: \"→ Unlimited\"",
+     "size": "17px 700",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "text": "closing: \"own menu\"",
+     "size": "46px 800",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 3,
+     "passes": true
+    },
+    {
+     "text": "closing: \"Send us a message\"",
+     "size": "15px 700",
+     "bg": "rgb(255, 255, 255)",
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    }
+   ]
+  },
+  "chromium 768": {
+   "layout": {
+    "sw": 768,
+    "strip": {
+     "headings": [
+      "Works on any device",
+      "Paid straight to you",
+      "Set up in minutes",
+      "No signal? Keep serving"
+     ],
+     "line": "17px"
+    },
+    "widPad": "28px",
+    "gg": {
+     "bg": "rgb(15, 36, 64)",
+     "steps": 3,
+     "sameTop": true,
+     "numberBeside": false
+    },
+    "pr": {
+     "cards": 3,
+     "badge": "Most trucks",
+     "heroBg": "rgb(15, 36, 64)",
+     "raised": false,
+     "moreOutside": true,
+     "moreHref": "/uk/features",
+     "pairSide": false,
+     "amounts": [
+      "£0",
+      "£29",
+      "£69"
+     ],
+     "tryFree": 3
+    },
+    "cl": {
+     "heading": "Try it with your own menu",
+     "accent": "own menu",
+     "button": "Upload my menu →",
+     "trust": 3,
+     "link": "/contact?topic=General%20Enquiry",
+     "bg": "none"
+    }
+   }
+  },
+  "chromium 390": {
+   "layout": {
+    "sw": 390,
+    "strip": {
+     "headings": [
+      "Works on any device",
+      "Paid straight to you",
+      "Set up in minutes",
+      "No signal? Keep serving"
+     ],
+     "line": "hidden"
+    },
+    "widPad": "20px",
+    "gg": {
+     "bg": "rgb(15, 36, 64)",
+     "steps": 3,
+     "sameTop": false,
+     "numberBeside": true
+    },
+    "pr": {
+     "cards": 3,
+     "badge": "Most trucks",
+     "heroBg": "rgb(15, 36, 64)",
+     "raised": false,
+     "moreOutside": true,
+     "moreHref": "/uk/features",
+     "pairSide": false,
+     "amounts": [
+      "£0",
+      "£29",
+      "£69"
+     ],
+     "tryFree": 3
+    },
+    "cl": {
+     "heading": "Try it with your own menu",
+     "accent": "own menu",
+     "button": "Upload my menu →",
+     "trust": 3,
+     "link": "/contact?topic=General%20Enquiry",
+     "bg": "none"
+    }
+   },
+   "colour/type": {
+    "ORANGE": "#f26b1d",
+    "NAVY": "#0f2440",
+    "strays": [],
+    "strayCount": 0,
+    "h2": [
+     "32px"
+    ],
+    "h3": [
+     "18px"
+    ],
+    "eyebrows": [
+     "12px rgb(242, 107, 29)"
+    ]
+   }
+  },
+  "webkit 1440": {
+   "layout": {
+    "sw": 1440,
+    "strip": {
+     "headings": [
+      "Works on any device",
+      "Paid straight to you",
+      "Set up in minutes",
+      "No signal? Keep serving"
+     ],
+     "line": "17px"
+    },
+    "widPad": "28px",
+    "gg": {
+     "bg": "rgb(15, 36, 64)",
+     "steps": 3,
+     "sameTop": true,
+     "numberBeside": false
+    },
+    "pr": {
+     "cards": 3,
+     "badge": "Most trucks",
+     "heroBg": "rgb(15, 36, 64)",
+     "raised": true,
+     "moreOutside": true,
+     "moreHref": "/uk/features",
+     "pairSide": true,
+     "amounts": [
+      "£0",
+      "£29",
+      "£69"
+     ],
+     "tryFree": 3
+    },
+    "cl": {
+     "heading": "Try it with your own menu",
+     "accent": "own menu",
+     "button": "Upload my menu →",
+     "trust": 3,
+     "link": "/contact?topic=General%20Enquiry",
+     "bg": "none"
+    }
+   },
+   "colour/type": {
+    "ORANGE": "#f26b1d",
+    "NAVY": "#0f2440",
+    "strays": [],
+    "strayCount": 0,
+    "h2": [
+     "46px"
+    ],
+    "h3": [
+     "22px"
+    ],
+    "eyebrows": [
+     "13px rgb(242, 107, 29)"
+    ]
+   }
+  },
+  "webkit 768": {
+   "layout": {
+    "sw": 768,
+    "strip": {
+     "headings": [
+      "Works on any device",
+      "Paid straight to you",
+      "Set up in minutes",
+      "No signal? Keep serving"
+     ],
+     "line": "17px"
+    },
+    "widPad": "28px",
+    "gg": {
+     "bg": "rgb(15, 36, 64)",
+     "steps": 3,
+     "sameTop": true,
+     "numberBeside": false
+    },
+    "pr": {
+     "cards": 3,
+     "badge": "Most trucks",
+     "heroBg": "rgb(15, 36, 64)",
+     "raised": false,
+     "moreOutside": true,
+     "moreHref": "/uk/features",
+     "pairSide": false,
+     "amounts": [
+      "£0",
+      "£29",
+      "£69"
+     ],
+     "tryFree": 3
+    },
+    "cl": {
+     "heading": "Try it with your own menu",
+     "accent": "own menu",
+     "button": "Upload my menu →",
+     "trust": 3,
+     "link": "/contact?topic=General%20Enquiry",
+     "bg": "none"
+    }
+   }
+  },
+  "webkit 390": {
+   "layout": {
+    "sw": 390,
+    "strip": {
+     "headings": [
+      "Works on any device",
+      "Paid straight to you",
+      "Set up in minutes",
+      "No signal? Keep serving"
+     ],
+     "line": "hidden"
+    },
+    "widPad": "20px",
+    "gg": {
+     "bg": "rgb(15, 36, 64)",
+     "steps": 3,
+     "sameTop": false,
+     "numberBeside": true
+    },
+    "pr": {
+     "cards": 3,
+     "badge": "Most trucks",
+     "heroBg": "rgb(15, 36, 64)",
+     "raised": false,
+     "moreOutside": true,
+     "moreHref": "/uk/features",
+     "pairSide": false,
+     "amounts": [
+      "£0",
+      "£29",
+      "£69"
+     ],
+     "tryFree": 3
+    },
+    "cl": {
+     "heading": "Try it with your own menu",
+     "accent": "own menu",
+     "button": "Upload my menu →",
+     "trust": 3,
+     "link": "/contact?topic=General%20Enquiry",
+     "bg": "none"
+    }
+   },
+   "colour/type": {
+    "ORANGE": "#f26b1d",
+    "NAVY": "#0f2440",
+    "strays": [],
+    "strayCount": 0,
+    "h2": [
+     "32px"
+    ],
+    "h3": [
+     "18px"
+    ],
+    "eyebrows": [
+     "12px rgb(242, 107, 29)"
+    ]
+   }
+  }
+ }
+}

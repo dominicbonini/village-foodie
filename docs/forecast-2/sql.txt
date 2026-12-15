@@ -1,0 +1,2265 @@
+-- docs/forecast-2/sql.txt — every SQL statement forecast-2 ran (30 November 2026), in order.
+-- Part 1: the read-only checks, run through the Supabase MCP (role supabase_read_only_user).
+
+-- [check] extensions
+select extname, extversion, n.nspname as schema
+from pg_extension e join pg_namespace n on n.oid = e.extnamespace
+where extname in ('pg_cron','pg_net','http')
+order by 1;
+
+select name, default_version, installed_version
+from pg_available_extensions
+where name in ('pg_cron','pg_net','http')
+order by 1;
+
+-- [check] existing cron jobs and pg_net's functions
+select jobid, jobname, schedule, active, left(command, 160) as command from cron.job order by jobid;
+
+select n.nspname, p.proname, pg_get_function_identity_arguments(p.oid) as args
+from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'net' order by 2;
+
+-- [check] event_weather's columns (and event_notes: none yet)
+select table_name, column_name, data_type, is_nullable, column_default
+from information_schema.columns
+where table_schema='public' and table_name in ('event_weather','event_notes')
+order by table_name, ordinal_position;
+
+-- [check] every latitude / longitude column
+select table_name, column_name, data_type
+from information_schema.columns
+where table_schema='public' and (column_name ilike '%lat%' or column_name ilike '%lng%' or column_name ilike '%lon%')
+order by 1,2;
+
+-- [check] event_weather / weather_hourly constraints, rows, RLS, grants, triggers, indexes
+select c.conrelid::regclass as tbl, c.conname, c.contype, pg_get_constraintdef(c.oid) as def
+from pg_constraint c where c.conrelid in ('public.event_weather'::regclass, 'public.weather_hourly'::regclass)
+order by 1,2;
+
+select 'event_weather' t, count(*) from public.event_weather
+union all select 'weather_hourly', count(*) from public.weather_hourly;
+
+select c.relname, c.relrowsecurity, (select count(*) from pg_policy p where p.polrelid=c.oid) as policies,
+  (select string_agg(grantee||':'||privilege_type, ', ' order by grantee, privilege_type) from information_schema.role_table_grants g where g.table_schema='public' and g.table_name=c.relname and grantee in ('anon','authenticated','PUBLIC','service_role')) as grants,
+  (select string_agg(tgname, ', ') from pg_trigger t where t.tgrelid=c.oid and not t.tgisinternal) as triggers,
+  (select string_agg(indexdef, ' | ') from pg_indexes i where i.schemaname='public' and i.tablename=c.relname) as indexes
+from pg_class c join pg_namespace n on n.oid=c.relnamespace
+where n.nspname='public' and c.relname in ('event_weather','weather_hourly','forecast_change_log');
+
+select column_name, data_type, is_nullable, column_default from information_schema.columns
+where table_schema='public' and table_name='weather_hourly' order by ordinal_position;
+
+-- [check] truck_events: triggers; upcoming markets and where their coordinates come from
+select tgname, pg_get_triggerdef(t.oid) as def
+from pg_trigger t where t.tgrelid='public.truck_events'::regclass and not t.tgisinternal order by 1;
+
+select e.status, count(*) as n,
+  count(*) filter (where e.latitude is not null and e.longitude is not null) as own_coords,
+  count(*) filter (where (e.latitude is null or e.longitude is null) and v.latitude is not null and v.longitude is not null) as venue_coords,
+  count(*) filter (where coalesce(e.latitude, v.latitude) is null or coalesce(e.longitude, v.longitude) is null) as none
+from public.truck_events e
+left join public.venues v on v.id = e.venue_id
+where e.event_date >= current_date
+group by e.status order by 1;
+
+select coalesce(nullif(t.timezone,''), cs.default_timezone) as tz, t.country, t.is_customer, count(*) as markets
+from public.truck_events e join public.trucks t on t.id = e.truck_id
+left join public.country_settings cs on cs.country_code = t.country
+where e.event_date >= current_date and e.status <> 'cancelled'
+group by 1,2,3 order by 4 desc;
+
+select e.truck_id, t.is_customer, e.status, e.event_date, e.start_time, e.end_time,
+  round(e.latitude::numeric, 2) as lat2, round(e.longitude::numeric, 2) as lng2, e.venue_id is not null as has_venue
+from public.truck_events e join public.trucks t on t.id = e.truck_id
+where e.event_date >= current_date order by e.event_date, e.start_time;
+
+select column_name, data_type, is_nullable from information_schema.columns
+where table_schema='public' and table_name='truck_events' order by ordinal_position;
+
+select table_name, column_name, data_type from information_schema.columns
+where table_schema='public' and ((table_name='truck_places') or (table_name='trucks' and column_name in ('id','is_active','active','is_customer','timezone','country')))
+order by table_name, ordinal_position;
+
+select column_name, data_type from information_schema.columns
+where table_schema='net' and table_name in ('_http_response','http_request_queue') order by table_name, ordinal_position;
+
+select name, setting from pg_settings where name like 'pg_net.%' or name like 'cron.%' order by 1;
+
+select (e.event_date >= current_date) as upcoming, count(*) as markets,
+  count(*) filter (where e.latitude is not null and e.longitude is not null) as own,
+  count(*) filter (where not (e.latitude is not null and e.longitude is not null) and v.latitude is not null and v.longitude is not null) as via_venue,
+  count(*) filter (where not (e.latitude is not null and e.longitude is not null) and not (v.latitude is not null and v.longitude is not null) and pv.latitude is not null and pv.longitude is not null) as via_place,
+  count(*) filter (where coalesce(e.latitude, v.latitude, pv.latitude) is null) as none
+from public.truck_events e
+left join public.venues v on v.id = e.venue_id
+left join public.truck_places p on p.id = e.truck_place_id
+left join public.venues pv on pv.id = p.venue_id
+where e.status in ('confirmed','open','closed')
+group by 1 order by 1;
+
+select now() as now_utc, 'Sun, 30 Nov 2026 21:37:12 GMT'::timestamptz as http_date_parsed,
+  has_table_privilege('net._http_response', 'INSERT') as can_insert_resp,
+  has_table_privilege('net.http_request_queue', 'SELECT') as can_read_queue, current_user;
+
+select current_setting('server_version') as pg, current_setting('TimeZone') as session_tz;
+
+select column_name, column_default from information_schema.columns
+where table_schema='public' and table_name='truck_events' and is_nullable='NO' order by ordinal_position;
+
+select c.conname, pg_get_constraintdef(c.oid) from pg_constraint c where c.conrelid='public.truck_events'::regclass and c.contype='c';
+
+select tgname, tgrelid::regclass from pg_trigger t where t.tgrelid in ('public.trucks'::regclass) and not tgisinternal;
+
+-- Part 2: scripts/forecast-2-proofs.cjs and scripts/db-migrate.cjs (role postgres), appended as they run.
+
+-- ════ scripts/forecast-2-proofs.cjs --preflight — 2026-11-30T09:49:35.096Z ════
+
+-- [guard]
+set statement_timeout = '10s';
+
+-- [guard]
+set lock_timeout = '2s';
+
+-- [guard]
+select id, slug, is_customer, coalesce(nullif(timezone, ''), (select default_timezone from public.country_settings where country_code = t.country)) as tz
+from public.trucks t where id = $1
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+set statement_timeout = '10s';
+
+-- [fingerprint-before]
+set lock_timeout = '2s';
+
+-- [fingerprint-before]
+begin;
+
+-- [fingerprint-before]
+set transaction read only;
+
+-- [fingerprint-before]
+select
+  (select count(*) from public.truck_events where truck_id = $1)::int as tk_markets,
+  (select md5(coalesce(string_agg(e::text, '|' order by e.id), '')) from public.truck_events e where e.truck_id = $1) as tk_markets_md5,
+  (select count(*) from public.event_weather)::int as weather_rows,
+  (select md5(coalesce(string_agg(w::text, '|' order by w.event_id, w.updated_at), '')) from public.event_weather w) as weather_md5,
+  to_regclass('public.event_notes') is not null as notes_table,
+  (select count(*) from cron.job where jobname like 'forecast-weather-%')::int as cron_jobs,
+  (select count(*) from net.http_request_queue where url like '%api.met.no%')::int as met_queued
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+rollback;
+
+-- [preflight]
+set statement_timeout = '10s';
+
+-- [preflight]
+set lock_timeout = '2s';
+
+-- [preflight]
+begin;
+
+-- [migration]
+alter table public.event_weather drop constraint event_weather_pkey;
+alter table public.event_weather
+  add column id             bigint generated always as identity,
+  add column kind           text,
+  add column run_slot       text,
+  add column temp_mean_c    numeric(5,1),
+  add column precip_mm      numeric(6,1),
+  add column wind_ms_max    numeric(5,1),
+  add column cloud_pct_mean numeric(5,1),
+  add column symbol_code    text,
+  add column request_id     bigint,
+  add column requested_at   timestamptz,
+  add column http_status    smallint,
+  add column expires_at     timestamptz,
+  add column last_modified  text,
+  add column error          text;
+alter table public.event_weather add constraint event_weather_pkey primary key (id);
+alter table public.event_weather alter column lat type numeric(8,4), alter column lng type numeric(8,4);
+alter table public.event_weather drop constraint event_weather_status_check;
+alter table public.event_weather add constraint event_weather_status_check
+  check (status in ('ok', 'stale', 'unavailable', 'no_location', 'too_far', 'pending', 'failed'));
+alter table public.event_weather add constraint event_weather_kind_check check (kind is null or kind in ('day_before', 'market_day'));
+alter table public.event_weather add constraint event_weather_run_slot_check
+  check (run_slot is null or run_slot in ('evening', 'morning', 'midpoint', 'manual'));
+alter table public.event_weather add constraint event_weather_met_reading_check
+  check (provider is distinct from 'met_norway' or (kind is not null and run_slot is not null));
+create unique index event_weather_event_kind_slot on public.event_weather (event_id, kind, run_slot);
+create index event_weather_pending on public.event_weather (request_id) where status = 'pending';
+comment on table public.event_weather is
+  'reviews-weather-1, extended by forecast-2: one row per weather reading of a market (kind + run_slot); MET Norway (provider met_norway). Service role only.';
+
+
+create or replace function public.forecast_valid_tz(p_tz text) returns boolean
+language plpgsql stable set search_path = '' as $fn$
+begin
+  if p_tz is null or btrim(p_tz) = '' then return false; end if;
+  perform now() at time zone p_tz;
+  return true;
+exception when others then return false;
+end $fn$;
+
+
+create or replace function public.forecast_weather_copy(p_target bigint, p_source bigint, p_note text) returns void
+language plpgsql security definer set search_path = '' as $fn$
+begin
+  update public.event_weather t set
+    status = 'ok', resolution = s.resolution, temp_min_c = s.temp_min_c, temp_max_c = s.temp_max_c, temp_mean_c = s.temp_mean_c,
+    precip_mm = s.precip_mm, precip_chance_max = s.precip_chance_max, wind_ms_max = s.wind_ms_max, wind_kph_max = s.wind_kph_max,
+    cloud_pct_mean = s.cloud_pct_mean, symbol_code = s.symbol_code, hours = s.hours, fetched_at = s.fetched_at,
+    expires_at = s.expires_at, last_modified = s.last_modified, http_status = s.http_status, error = p_note, updated_at = now()
+  from public.event_weather s
+  where t.id = p_target and s.id = p_source;
+end $fn$;
+
+
+create or replace function public.forecast_weather_earlier(p_id bigint) returns bigint
+language sql stable security definer set search_path = '' as $fn$
+  select p.id from public.event_weather c
+  join public.event_weather p on p.event_id = c.event_id and p.id <> c.id and p.provider = 'met_norway' and p.status = 'ok'
+   and p.lat = c.lat and p.lng = c.lng and p.window_start = c.window_start and p.window_end = c.window_end
+  where c.id = p_id
+  order by p.fetched_at desc nulls last, p.id desc
+  limit 1
+$fn$;
+
+create or replace function public.forecast_weather_request(
+  p_kind text, p_slot text, p_event_id uuid default null, p_truck_id text default null, p_max_requests integer default 50)
+returns jsonb language plpgsql security definer set search_path = '' as $fn$
+declare
+  v_now      timestamptz := now();
+  v_ua       constant text := 'HatchGrab/1.0 https://hatchgrab.com hello@hatchgrab.com';
+  v_url      constant text := 'https://api.met.no/weatherapi/locationforecast/2.0/compact';
+  v_day_cap  constant integer := 200;
+  v_left     integer;
+  v_ids      bigint[];
+  v_todo     bigint[];
+  v_ims      text;
+  v_req      bigint;
+  v_src      bigint;
+  g          record;
+  i          bigint;
+  c_markets  integer := 0; c_written integer := 0; c_no_loc integer := 0;
+  c_requests integer := 0; c_reused integer := 0; c_capped integer := 0;
+begin
+  if p_kind is null or p_kind not in ('day_before', 'market_day') or p_slot is null or p_slot not in ('evening', 'morning', 'midpoint', 'manual')
+     or (p_slot = 'manual' and p_event_id is null) then
+    raise warning 'forecast_weather_request: bad arguments (kind %, slot %)', p_kind, p_slot;
+    return jsonb_build_object('error', 'bad arguments');
+  end if;
+  begin
+    select v_day_cap - count(distinct w.request_id) into v_left from public.event_weather w
+     where w.provider = 'met_norway' and w.request_id is not null and w.requested_at >= date_trunc('day', v_now, 'UTC');
+    v_left := greatest(0, least(v_left, coalesce(p_max_requests, 50)));
+
+    with t as (
+      select tr.id as truck_id,
+             case when public.forecast_valid_tz(tr.timezone) then tr.timezone
+                  when public.forecast_valid_tz(cs.default_timezone) then cs.default_timezone
+                  else 'Europe/London' end as tz
+      from public.trucks tr left join public.country_settings cs on cs.country_code = tr.country
+      where tr.id not like 'demo-%' and tr.is_active is not false and tr.active is not false
+        and (p_truck_id is null or tr.id = p_truck_id)
+        and tr.id in (select e.truck_id from public.truck_events e
+                      where (p_event_id is null or e.id = p_event_id)
+                        and (p_slot = 'manual' or e.event_date between (v_now at time zone 'UTC')::date - 2 and (v_now at time zone 'UTC')::date + 2))
+    ), m as (
+      select e.id as event_id, e.truck_id, t.tz, e.event_date,
+             case when e.latitude is not null and e.longitude is not null then e.latitude
+                  when v.latitude is not null and v.longitude is not null then v.latitude
+                  when pv.latitude is not null and pv.longitude is not null then pv.latitude end as lat,
+             case when e.latitude is not null and e.longitude is not null then e.longitude
+                  when v.latitude is not null and v.longitude is not null then v.longitude
+                  when pv.latitude is not null and pv.longitude is not null then pv.longitude end as lng,
+             ((e.event_date + coalesce(e.start_time, time '10:00')) at time zone t.tz) as ws,
+             ((e.event_date + coalesce(e.end_time, time '16:00')) at time zone t.tz) as we0
+      from public.truck_events e
+      join t on t.truck_id = e.truck_id
+      left join public.venues v on v.id = e.venue_id
+      left join public.truck_places tp on tp.id = e.truck_place_id
+      left join public.venues pv on pv.id = tp.venue_id
+      where (p_event_id is null or e.id = p_event_id)
+        and (p_slot = 'manual' or (e.status in ('confirmed', 'open')
+             and e.event_date between (v_now at time zone 'UTC')::date - 2 and (v_now at time zone 'UTC')::date + 2))
+    ), w as (
+      select m.*, case when m.we0 <= m.ws then m.we0 + interval '1 day' else m.we0 end as we,
+             case when m.lat between -90 and 90 and m.lng between -180 and 180 then round(m.lat::numeric, 4) end as lat4,
+             case when m.lat between -90 and 90 and m.lng between -180 and 180 then round(m.lng::numeric, 4) end as lng4
+      from m
+    ), pick as (
+      select w.* from w
+      where case p_slot
+              when 'evening'  then w.event_date = (v_now at time zone w.tz)::date + 1
+              when 'morning'  then w.event_date = (v_now at time zone w.tz)::date and w.we > v_now
+              when 'midpoint' then w.ws + (w.we - w.ws) / 2 <= v_now and w.ws + (w.we - w.ws) / 2 > v_now - interval '30 minutes'
+              else true end
+    ), ins as (
+      insert into public.event_weather (event_id, truck_id, provider, kind, run_slot, status, lat, lng, window_start, window_end,
+                                        hours, requested_at, updated_at)
+      select p.event_id, p.truck_id, 'met_norway', p_kind, p_slot, case when p.lat4 is null then 'no_location' else 'pending' end,
+             p.lat4, p.lng4, p.ws, p.we, '[]'::jsonb, v_now, v_now
+      from pick p
+      on conflict (event_id, kind, run_slot) do nothing
+      returning id, status
+    )
+    select (select count(*) from pick), count(ins.id), count(*) filter (where ins.status = 'no_location'),
+           array_agg(ins.id) filter (where ins.status = 'pending')
+      into c_markets, c_written, c_no_loc, v_ids
+      from ins;
+
+    for g in
+      select w.lat, w.lng, array_agg(w.id order by w.id) as ids
+      from public.event_weather w where w.id = any(coalesce(v_ids, '{}'::bigint[])) group by w.lat, w.lng
+    loop
+      
+      foreach i in array g.ids loop
+        v_src := public.forecast_weather_earlier(i);
+        if v_src is not null and (select s.expires_at > v_now from public.event_weather s where s.id = v_src) then
+          perform public.forecast_weather_copy(i, v_src, 'copied from reading ' || v_src || ' (its Expires not reached)');
+          c_reused := c_reused + 1;
+        end if;
+      end loop;
+      select array_agg(w.id order by w.id) into v_todo from public.event_weather w where w.id = any(g.ids) and w.status = 'pending';
+      continue when v_todo is null;
+      if v_left <= 0 then
+        update public.event_weather set status = 'failed', error = 'not fetched: the request cap was reached', updated_at = v_now
+         where id = any(v_todo);
+        c_capped := c_capped + cardinality(v_todo);
+        continue;
+      end if;
+      
+      
+      select case when count(*) = cardinality(v_todo) and count(distinct s.last_modified) = 1 then min(s.last_modified) end
+        into v_ims
+        from unnest(v_todo) as u(id)
+        join public.event_weather s on s.id = public.forecast_weather_earlier(u.id)
+       where s.last_modified is not null;
+      v_req := net.http_get(
+        url := v_url,
+        params := jsonb_build_object('lat', g.lat::text, 'lon', g.lng::text),
+        headers := jsonb_build_object('User-Agent', v_ua)
+                   || case when v_ims is null then '{}'::jsonb else jsonb_build_object('If-Modified-Since', v_ims) end,
+        timeout_milliseconds := 20000);
+      update public.event_weather set request_id = v_req, updated_at = v_now where id = any(v_todo);
+      c_requests := c_requests + 1;
+      v_left := v_left - 1;
+    end loop;
+
+    return jsonb_build_object('kind', p_kind, 'slot', p_slot, 'markets', c_markets, 'already_read', c_markets - c_written,
+      'no_location', c_no_loc, 'requests', c_requests, 'copied', c_reused, 'capped', c_capped);
+  exception when others then
+    raise warning 'forecast_weather_request: nothing requested (% %)', sqlstate, left(sqlerrm, 200);
+    return jsonb_build_object('error', sqlstate, 'message', left(sqlerrm, 200));
+  end;
+end $fn$;
+
+
+create or replace function public.forecast_weather_apply(
+  p_request_id bigint, p_status integer, p_headers jsonb, p_content text, p_error text, p_received_at timestamptz)
+returns integer language plpgsql security definer set search_path = '' as $fn$
+declare
+  v_exp   timestamptz;
+  v_lm    text;
+  v_body  jsonb;
+  v_ts    jsonb;
+  v_src   bigint;
+  v_n     integer := 0;
+  v_k     integer;
+  r       record;
+  a       record;
+begin
+  select h.value into v_lm from jsonb_each_text(coalesce(p_headers, '{}'::jsonb)) h where lower(h.key) = 'last-modified' limit 1;
+  begin
+    select h.value::timestamptz into v_exp from jsonb_each_text(coalesce(p_headers, '{}'::jsonb)) h where lower(h.key) = 'expires' limit 1;
+  exception when others then v_exp := null;
+  end;
+
+  if p_error is not null or p_status is null then
+    update public.event_weather set status = 'failed', http_status = p_status, error = left(coalesce(p_error, 'no HTTP status'), 300),
+           fetched_at = p_received_at, updated_at = now()
+     where request_id = p_request_id and status = 'pending';
+    get diagnostics v_n = row_count; return v_n;
+  end if;
+
+  if p_status = 304 then
+    for r in select w.id from public.event_weather w where w.request_id = p_request_id and w.status = 'pending' loop
+      v_src := public.forecast_weather_earlier(r.id);
+      if v_src is null then
+        update public.event_weather set status = 'failed', http_status = 304, error = 'HTTP 304 but no earlier reading to keep',
+               fetched_at = p_received_at, updated_at = now() where id = r.id;
+      else
+        perform public.forecast_weather_copy(r.id, v_src, 'HTTP 304: reading ' || v_src || ' still stands');
+        update public.event_weather set http_status = 304, fetched_at = p_received_at, expires_at = coalesce(v_exp, expires_at),
+               last_modified = coalesce(v_lm, last_modified) where id = r.id;
+      end if;
+      v_n := v_n + 1;
+    end loop;
+    return v_n;
+  end if;
+
+  if p_status not in (200, 203) then
+    update public.event_weather set status = 'failed', http_status = p_status, error = 'HTTP ' || p_status,
+           fetched_at = p_received_at, updated_at = now()
+     where request_id = p_request_id and status = 'pending';
+    get diagnostics v_n = row_count; return v_n;
+  end if;
+
+  begin
+    v_body := p_content::jsonb;
+  exception when others then v_body := null;
+  end;
+  v_ts := v_body -> 'properties' -> 'timeseries';
+  if v_ts is null or jsonb_typeof(v_ts) <> 'array' then
+    update public.event_weather set status = 'failed', http_status = p_status, error = 'HTTP ' || p_status || ' but no timeseries in the body',
+           fetched_at = p_received_at, updated_at = now()
+     where request_id = p_request_id and status = 'pending';
+    get diagnostics v_n = row_count; return v_n;
+  end if;
+
+  for r in select w.id, w.window_start, w.window_end from public.event_weather w where w.request_id = p_request_id and w.status = 'pending' loop
+    with s as (
+      select e, (e ->> 'time')::timestamptz as t from jsonb_array_elements(v_ts) e
+      where (e ->> 'time')::timestamptz >= date_trunc('hour', r.window_start, 'UTC') and (e ->> 'time')::timestamptz < r.window_end
+    )
+    select jsonb_agg(s.e order by s.t) as slice,
+           count(*) filter (where s.e -> 'data' ? 'next_1_hours') as hourly,
+           min((s.e #>> '{data,instant,details,air_temperature}')::numeric) as tmin,
+           max((s.e #>> '{data,instant,details,air_temperature}')::numeric) as tmax,
+           avg((s.e #>> '{data,instant,details,air_temperature}')::numeric) as tmean,
+           sum((s.e #>> '{data,next_1_hours,details,precipitation_amount}')::numeric) as precip,
+           max((s.e #>> '{data,next_1_hours,details,probability_of_precipitation}')::numeric) as chance,
+           max((s.e #>> '{data,instant,details,wind_speed}')::numeric) as wind,
+           avg((s.e #>> '{data,instant,details,cloud_area_fraction}')::numeric) as cloud,
+           max(s.e #>> '{data,next_1_hours,summary,symbol_code}')
+             filter (where s.t = date_trunc('hour', r.window_start + (r.window_end - r.window_start) / 2, 'UTC')) as symbol
+      into a from s;
+    v_k := ceil(extract(epoch from (r.window_end - date_trunc('hour', r.window_start, 'UTC'))) / 3600)::integer;
+    update public.event_weather set
+      status = case when v_k > 0 and a.hourly = v_k then 'ok' else 'unavailable' end,
+      resolution = case when v_k > 0 and a.hourly = v_k then 'hour' end,
+      temp_min_c = round(a.tmin, 1), temp_max_c = round(a.tmax, 1), temp_mean_c = round(a.tmean, 1),
+      precip_mm = round(a.precip, 1), precip_chance_max = round(a.chance)::smallint,
+      wind_ms_max = round(a.wind, 1), wind_kph_max = round(a.wind * 3.6, 1), cloud_pct_mean = round(a.cloud, 1),
+      symbol_code = a.symbol, hours = coalesce(a.slice, '[]'::jsonb),
+      http_status = p_status, expires_at = v_exp, last_modified = v_lm, fetched_at = p_received_at,
+      error = case when v_k > 0 and a.hourly = v_k then case when p_status = 203 then 'HTTP 203 (MET: product deprecated)' end
+                   else 'only ' || coalesce(a.hourly, 0) || ' of ' || v_k || ' hours in the hourly forecast' end,
+      updated_at = now()
+    where id = r.id;
+    v_n := v_n + 1;
+  end loop;
+  return v_n;
+exception when others then
+  raise warning 'forecast_weather_apply: request % not settled (% %)', p_request_id, sqlstate, left(sqlerrm, 200);
+  begin
+    update public.event_weather set status = 'failed', error = left('apply error: ' || sqlerrm, 300), updated_at = now()
+     where request_id = p_request_id and status = 'pending';
+  exception when others then null;
+  end;
+  return 0;
+end $fn$;
+
+create or replace function public.forecast_weather_collect() returns jsonb
+language plpgsql security definer set search_path = '' as $fn$
+declare
+  r record; resp record;
+  c_settled integer := 0; c_waiting integer := 0; c_lost integer := 0; v_n integer;
+begin
+  for r in
+    select w.request_id, min(w.requested_at) as at from public.event_weather w
+    where w.status = 'pending' and w.provider = 'met_norway' group by w.request_id
+  loop
+    begin
+      if r.request_id is null then
+        update public.event_weather set status = 'failed', error = 'never requested', updated_at = now()
+         where status = 'pending' and provider = 'met_norway' and request_id is null and requested_at < now() - interval '10 minutes';
+        continue;
+      end if;
+      select x.status_code, x.headers, x.content, x.timed_out, x.error_msg, x.created into resp
+        from net._http_response x where x.id = r.request_id;
+      if not found then
+        if r.at < now() - interval '30 minutes' then
+          update public.event_weather set status = 'failed', error = 'no response within 30 minutes', updated_at = now()
+           where request_id = r.request_id and status = 'pending';
+          get diagnostics v_n = row_count; c_lost := c_lost + v_n;
+        else
+          c_waiting := c_waiting + 1;
+        end if;
+        continue;
+      end if;
+      c_settled := c_settled + public.forecast_weather_apply(r.request_id, resp.status_code, resp.headers, resp.content,
+        case when resp.timed_out then 'timed out' when resp.error_msg is not null then left(resp.error_msg, 300) end, resp.created);
+    exception when others then
+      raise warning 'forecast_weather_collect: request % not settled (% %)', r.request_id, sqlstate, left(sqlerrm, 200);
+      begin
+        update public.event_weather set status = 'failed', error = left('collect error: ' || sqlerrm, 300), updated_at = now()
+         where request_id = r.request_id and status = 'pending';
+      exception when others then null;
+      end;
+    end;
+  end loop;
+  return jsonb_build_object('settled', c_settled, 'waiting', c_waiting, 'no_response', c_lost);
+exception when others then
+  raise warning 'forecast_weather_collect: stopped (% %)', sqlstate, left(sqlerrm, 200);
+  return jsonb_build_object('error', sqlstate);
+end $fn$;
+
+revoke all on function public.forecast_valid_tz(text) from public, anon, authenticated;
+revoke all on function public.forecast_weather_copy(bigint, bigint, text) from public, anon, authenticated;
+revoke all on function public.forecast_weather_earlier(bigint) from public, anon, authenticated;
+revoke all on function public.forecast_weather_request(text, text, uuid, text, integer) from public, anon, authenticated;
+revoke all on function public.forecast_weather_apply(bigint, integer, jsonb, text, text, timestamptz) from public, anon, authenticated;
+revoke all on function public.forecast_weather_collect() from public, anon, authenticated;
+
+select cron.schedule('forecast-weather-day-before', '0 18 * * *', $$select public.forecast_weather_request('day_before', 'evening')$$);
+select cron.schedule('forecast-weather-morning', '0 6 * * *', $$select public.forecast_weather_request('market_day', 'morning')$$);
+select cron.schedule('forecast-weather-midpoint', '*/15 * * * *', $$select public.forecast_weather_request('market_day', 'midpoint')$$);
+select cron.schedule('forecast-weather-collect', '*/5 * * * *', $$select public.forecast_weather_collect()$$);
+
+
+create table public.event_notes (
+  id              uuid primary key default gen_random_uuid(),
+  truck_id        text not null references public.trucks(id) on delete cascade,
+  event_id        uuid not null references public.truck_events(id) on delete cascade,
+  author_user_id  uuid,
+  author_role     text check (author_role is null or author_role in ('owner', 'manager', 'staff', 'admin')),
+  tag             text check (tag is null or tag in ('weather', 'nearby_event', 'holiday', 'staffing', 'stock', 'equipment', 'other')),
+  body            text not null check (char_length(btrim(body)) between 1 and 1000),
+  language        text check (language is null or language ~ '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'),
+  created_at      timestamptz not null default now(),
+  updated_at      timestamptz not null default now(),
+  deleted_at      timestamptz
+);
+create index event_notes_truck_event on public.event_notes (truck_id, event_id);
+alter table public.event_notes enable row level security;
+revoke all on public.event_notes from public, anon, authenticated;
+comment on table public.event_notes is
+  'forecast-2: notes on a market (weather, a nearby event, a holiday…). Soft delete (deleted_at). Service role only; written by app/api/manage.';
+
+-- [migration]
+select jobname, schedule, command from cron.job where jobname like 'forecast-weather-%' order by jobname;
+
+-- [setup]
+select extract(hour from now() at time zone 'Europe/London')::int as h;
+
+-- [setup]
+insert into public.truck_events (truck_id, venue_name, event_date, start_time, end_time, status, latitude, longitude)
+select $1, x.venue, x.d, x.s, x.e, 'confirmed', x.lat, x.lng from (values
+  ('forecast-2 proof A',  (now() at time zone 'Europe/London')::date + 1, time '17:00', time '20:00', 50.1234567::numeric, -1.2345678::numeric),
+  ('forecast-2 proof A2', (now() at time zone 'Europe/London')::date + 1, time '12:00', time '14:00', 50.12345::numeric,   -1.23456::numeric),
+  ('forecast-2 proof C',  (now() at time zone 'Europe/London')::date + 1, time '12:00', time '15:00', null::numeric,       null::numeric),
+  ('forecast-2 proof B',  (now() at time zone 'Europe/London')::date, date_trunc('minute', (now() at time zone 'Europe/London') - interval '60 minutes')::time,
+                          date_trunc('minute', (now() at time zone 'Europe/London') + interval '180 minutes')::time, 50.2::numeric, -1.3::numeric),
+  ('forecast-2 proof D',  (now() at time zone 'Europe/London')::date, date_trunc('minute', (now() at time zone 'Europe/London') - interval '70 minutes')::time,
+                          date_trunc('minute', (now() at time zone 'Europe/London') + interval '50 minutes')::time, 50.3::numeric, -1.4::numeric)
+) as x(venue, d, s, e, lat, lng)
+returning id, venue_name
+-- params ["test-truck"];
+
+-- [evening]
+select public.forecast_weather_request('day_before', 'evening', p_truck_id := $1) as r
+-- params ["test-truck"];
+
+-- [evening]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["4c60427f-b439-4a02-a16a-340a83373a9d","day_before","evening"];
+
+-- [evening]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["83931c6b-d74c-4203-a9c7-11005acec114","day_before","evening"];
+
+-- [evening]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["fdcbcc86-1814-4649-9124-1135f968bd24","day_before","evening"];
+
+-- [evening]
+select id, method, url, headers, timeout_milliseconds from net.http_request_queue where id = any($1::bigint[]) order by id
+-- params [["387565"]];
+
+-- [evening-again]
+select public.forecast_weather_request('day_before', 'evening', p_truck_id := $1) as r
+-- params ["test-truck"];
+
+-- [morning]
+select public.forecast_weather_request('market_day', 'morning', p_truck_id := $1) as r
+-- params ["test-truck"];
+
+-- [morning]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["a2f3a266-c4db-49c7-98d6-d7804636b4d5","market_day","morning"];
+
+-- [morning]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["4f2946ad-3909-49e1-9956-70155c15a29e","market_day","morning"];
+
+-- [midpoint]
+select public.forecast_weather_request('market_day', 'midpoint', p_truck_id := $1) as r
+-- params ["test-truck"];
+
+-- [midpoint]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["4f2946ad-3909-49e1-9956-70155c15a29e","market_day","midpoint"];
+
+-- [apply-200]
+select public.forecast_weather_apply($1, 200, $2::jsonb, $3, null, now()) as n
+-- params ["387565","{\"Content-Type\":\"application/json\",\"Expires\":\"Mon, 30 Nov 2026 10:49:36 GMT\",\"Last-Modified\":\"Mon, 30 Nov 2026 09:29:36 GMT\"}","<26301 characters: a canned MET body>"];
+
+-- [apply-200]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["4c60427f-b439-4a02-a16a-340a83373a9d","day_before","evening"];
+
+-- [apply-200]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["83931c6b-d74c-4203-a9c7-11005acec114","day_before","evening"];
+
+-- [apply-500]
+select public.forecast_weather_apply($1, 500, '{}'::jsonb, 'Internal Server Error', null, now()) as n
+-- params ["387566"];
+
+-- [apply-500]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["a2f3a266-c4db-49c7-98d6-d7804636b4d5","market_day","morning"];
+
+-- [apply-bad-json]
+select public.forecast_weather_apply($1, 200, '{}'::jsonb, '<html>not json</html>', null, now()) as n
+-- params ["387567"];
+
+-- [apply-bad-json]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["4f2946ad-3909-49e1-9956-70155c15a29e","market_day","morning"];
+
+-- [apply-timeout]
+select public.forecast_weather_apply(-1, null, null, null, 'timed out', now()) as n;
+
+-- [no-response]
+update public.event_weather set requested_at = now() - interval '31 minutes' where id = $1
+-- params ["9"];
+
+-- [collect]
+select public.forecast_weather_collect() as r;
+
+-- [preflight]
+rollback;
+
+
+-- ════ scripts/forecast-2-proofs.cjs --preflight — 2026-11-30T09:50:22.656Z ════
+
+-- [guard]
+set statement_timeout = '10s';
+
+-- [guard]
+set lock_timeout = '2s';
+
+-- [guard]
+select id, slug, is_customer, coalesce(nullif(timezone, ''), (select default_timezone from public.country_settings where country_code = t.country)) as tz
+from public.trucks t where id = $1
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+set statement_timeout = '10s';
+
+-- [fingerprint-before]
+set lock_timeout = '2s';
+
+-- [fingerprint-before]
+begin;
+
+-- [fingerprint-before]
+set transaction read only;
+
+-- [fingerprint-before]
+select
+  (select count(*) from public.truck_events where truck_id = $1)::int as tk_markets,
+  (select md5(coalesce(string_agg(e::text, '|' order by e.id), '')) from public.truck_events e where e.truck_id = $1) as tk_markets_md5,
+  (select count(*) from public.event_weather)::int as weather_rows,
+  (select md5(coalesce(string_agg(w::text, '|' order by w.event_id, w.updated_at), '')) from public.event_weather w) as weather_md5,
+  to_regclass('public.event_notes') is not null as notes_table,
+  (select count(*) from cron.job where jobname like 'forecast-weather-%')::int as cron_jobs,
+  (select count(*) from net.http_request_queue where url like '%api.met.no%')::int as met_queued
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+rollback;
+
+-- [preflight]
+set statement_timeout = '10s';
+
+-- [preflight]
+set lock_timeout = '2s';
+
+-- [preflight]
+begin;
+
+-- [migration]
+alter table public.event_weather drop constraint event_weather_pkey;
+alter table public.event_weather
+  add column id             bigint generated always as identity,
+  add column kind           text,
+  add column run_slot       text,
+  add column temp_mean_c    numeric(5,1),
+  add column precip_mm      numeric(6,1),
+  add column wind_ms_max    numeric(5,1),
+  add column cloud_pct_mean numeric(5,1),
+  add column symbol_code    text,
+  add column request_id     bigint,
+  add column requested_at   timestamptz,
+  add column http_status    smallint,
+  add column expires_at     timestamptz,
+  add column last_modified  text,
+  add column error          text;
+alter table public.event_weather add constraint event_weather_pkey primary key (id);
+alter table public.event_weather alter column lat type numeric(8,4), alter column lng type numeric(8,4);
+alter table public.event_weather drop constraint event_weather_status_check;
+alter table public.event_weather add constraint event_weather_status_check
+  check (status in ('ok', 'stale', 'unavailable', 'no_location', 'too_far', 'pending', 'failed'));
+alter table public.event_weather add constraint event_weather_kind_check check (kind is null or kind in ('day_before', 'market_day'));
+alter table public.event_weather add constraint event_weather_run_slot_check
+  check (run_slot is null or run_slot in ('evening', 'morning', 'midpoint', 'manual'));
+alter table public.event_weather add constraint event_weather_met_reading_check
+  check (provider is distinct from 'met_norway' or (kind is not null and run_slot is not null));
+create unique index event_weather_event_kind_slot on public.event_weather (event_id, kind, run_slot);
+create index event_weather_pending on public.event_weather (request_id) where status = 'pending';
+comment on table public.event_weather is
+  'reviews-weather-1, extended by forecast-2: one row per weather reading of a market (kind + run_slot); MET Norway (provider met_norway). Service role only.';
+
+
+create or replace function public.forecast_valid_tz(p_tz text) returns boolean
+language plpgsql stable set search_path = '' as $fn$
+begin
+  if p_tz is null or btrim(p_tz) = '' then return false; end if;
+  perform now() at time zone p_tz;
+  return true;
+exception when others then return false;
+end $fn$;
+
+
+create or replace function public.forecast_weather_copy(p_target bigint, p_source bigint, p_note text) returns void
+language plpgsql security definer set search_path = '' as $fn$
+begin
+  update public.event_weather t set
+    status = 'ok', resolution = s.resolution, temp_min_c = s.temp_min_c, temp_max_c = s.temp_max_c, temp_mean_c = s.temp_mean_c,
+    precip_mm = s.precip_mm, precip_chance_max = s.precip_chance_max, wind_ms_max = s.wind_ms_max, wind_kph_max = s.wind_kph_max,
+    cloud_pct_mean = s.cloud_pct_mean, symbol_code = s.symbol_code, hours = s.hours, fetched_at = s.fetched_at,
+    expires_at = s.expires_at, last_modified = s.last_modified, http_status = s.http_status, error = p_note, updated_at = now()
+  from public.event_weather s
+  where t.id = p_target and s.id = p_source;
+end $fn$;
+
+
+create or replace function public.forecast_weather_earlier(p_id bigint) returns bigint
+language sql stable security definer set search_path = '' as $fn$
+  select p.id from public.event_weather c
+  join public.event_weather p on p.event_id = c.event_id and p.id <> c.id and p.provider = 'met_norway' and p.status = 'ok'
+   and p.lat = c.lat and p.lng = c.lng and p.window_start = c.window_start and p.window_end = c.window_end
+  where c.id = p_id
+  order by p.fetched_at desc nulls last, p.id desc
+  limit 1
+$fn$;
+
+create or replace function public.forecast_weather_request(
+  p_kind text, p_slot text, p_event_id uuid default null, p_truck_id text default null, p_max_requests integer default 50)
+returns jsonb language plpgsql security definer set search_path = '' as $fn$
+declare
+  v_now      timestamptz := now();
+  v_ua       constant text := 'HatchGrab/1.0 https://hatchgrab.com hello@hatchgrab.com';
+  v_url      constant text := 'https://api.met.no/weatherapi/locationforecast/2.0/compact';
+  v_day_cap  constant integer := 200;
+  v_left     integer;
+  v_ids      bigint[];
+  v_todo     bigint[];
+  v_ims      text;
+  v_req      bigint;
+  v_src      bigint;
+  g          record;
+  i          bigint;
+  c_markets  integer := 0; c_written integer := 0; c_no_loc integer := 0;
+  c_requests integer := 0; c_reused integer := 0; c_capped integer := 0;
+begin
+  if p_kind is null or p_kind not in ('day_before', 'market_day') or p_slot is null or p_slot not in ('evening', 'morning', 'midpoint', 'manual')
+     or (p_slot = 'manual' and p_event_id is null) then
+    raise warning 'forecast_weather_request: bad arguments (kind %, slot %)', p_kind, p_slot;
+    return jsonb_build_object('error', 'bad arguments');
+  end if;
+  begin
+    select v_day_cap - count(distinct w.request_id) into v_left from public.event_weather w
+     where w.provider = 'met_norway' and w.request_id is not null and w.requested_at >= date_trunc('day', v_now, 'UTC');
+    v_left := greatest(0, least(v_left, coalesce(p_max_requests, 50)));
+
+    with t as (
+      select tr.id as truck_id,
+             case when public.forecast_valid_tz(tr.timezone) then tr.timezone
+                  when public.forecast_valid_tz(cs.default_timezone) then cs.default_timezone
+                  else 'Europe/London' end as tz
+      from public.trucks tr left join public.country_settings cs on cs.country_code = tr.country
+      where tr.id not like 'demo-%' and tr.is_active is not false and tr.active is not false
+        and (p_truck_id is null or tr.id = p_truck_id)
+        and tr.id in (select e.truck_id from public.truck_events e
+                      where (p_event_id is null or e.id = p_event_id)
+                        and (p_slot = 'manual' or e.event_date between (v_now at time zone 'UTC')::date - 2 and (v_now at time zone 'UTC')::date + 2))
+    ), m as (
+      select e.id as event_id, e.truck_id, t.tz, e.event_date,
+             case when e.latitude is not null and e.longitude is not null then e.latitude
+                  when v.latitude is not null and v.longitude is not null then v.latitude
+                  when pv.latitude is not null and pv.longitude is not null then pv.latitude end as lat,
+             case when e.latitude is not null and e.longitude is not null then e.longitude
+                  when v.latitude is not null and v.longitude is not null then v.longitude
+                  when pv.latitude is not null and pv.longitude is not null then pv.longitude end as lng,
+             ((e.event_date + coalesce(e.start_time, time '10:00')) at time zone t.tz) as ws,
+             ((e.event_date + coalesce(e.end_time, time '16:00')) at time zone t.tz) as we0
+      from public.truck_events e
+      join t on t.truck_id = e.truck_id
+      left join public.venues v on v.id = e.venue_id
+      left join public.truck_places tp on tp.id = e.truck_place_id
+      left join public.venues pv on pv.id = tp.venue_id
+      where (p_event_id is null or e.id = p_event_id)
+        and (p_slot = 'manual' or (e.status in ('confirmed', 'open')
+             and e.event_date between (v_now at time zone 'UTC')::date - 2 and (v_now at time zone 'UTC')::date + 2))
+    ), w as (
+      select m.*, case when m.we0 <= m.ws then m.we0 + interval '1 day' else m.we0 end as we,
+             case when m.lat between -90 and 90 and m.lng between -180 and 180 then round(m.lat::numeric, 4) end as lat4,
+             case when m.lat between -90 and 90 and m.lng between -180 and 180 then round(m.lng::numeric, 4) end as lng4
+      from m
+    ), pick as (
+      select w.* from w
+      where case p_slot
+              when 'evening'  then w.event_date = (v_now at time zone w.tz)::date + 1
+              when 'morning'  then w.event_date = (v_now at time zone w.tz)::date and w.we > v_now
+              when 'midpoint' then w.ws + (w.we - w.ws) / 2 <= v_now and w.ws + (w.we - w.ws) / 2 > v_now - interval '30 minutes'
+              else true end
+    ), ins as (
+      insert into public.event_weather (event_id, truck_id, provider, kind, run_slot, status, lat, lng, window_start, window_end,
+                                        hours, requested_at, updated_at)
+      select p.event_id, p.truck_id, 'met_norway', p_kind, p_slot, case when p.lat4 is null then 'no_location' else 'pending' end,
+             p.lat4, p.lng4, p.ws, p.we, '[]'::jsonb, v_now, v_now
+      from pick p
+      on conflict (event_id, kind, run_slot) do nothing
+      returning id, status
+    )
+    select (select count(*) from pick), count(ins.id), count(*) filter (where ins.status = 'no_location'),
+           array_agg(ins.id) filter (where ins.status = 'pending')
+      into c_markets, c_written, c_no_loc, v_ids
+      from ins;
+
+    for g in
+      select w.lat, w.lng, array_agg(w.id order by w.id) as ids
+      from public.event_weather w where w.id = any(coalesce(v_ids, '{}'::bigint[])) group by w.lat, w.lng
+    loop
+      
+      foreach i in array g.ids loop
+        v_src := public.forecast_weather_earlier(i);
+        if v_src is not null and (select s.expires_at > v_now from public.event_weather s where s.id = v_src) then
+          perform public.forecast_weather_copy(i, v_src, 'copied from reading ' || v_src || ' (its Expires not reached)');
+          c_reused := c_reused + 1;
+        end if;
+      end loop;
+      select array_agg(w.id order by w.id) into v_todo from public.event_weather w where w.id = any(g.ids) and w.status = 'pending';
+      continue when v_todo is null;
+      if v_left <= 0 then
+        update public.event_weather set status = 'failed', error = 'not fetched: the request cap was reached', updated_at = v_now
+         where id = any(v_todo);
+        c_capped := c_capped + cardinality(v_todo);
+        continue;
+      end if;
+      
+      
+      select case when count(*) = cardinality(v_todo) and count(distinct s.last_modified) = 1 then min(s.last_modified) end
+        into v_ims
+        from unnest(v_todo) as u(id)
+        join public.event_weather s on s.id = public.forecast_weather_earlier(u.id)
+       where s.last_modified is not null;
+      v_req := net.http_get(
+        url := v_url,
+        params := jsonb_build_object('lat', g.lat::text, 'lon', g.lng::text),
+        headers := jsonb_build_object('User-Agent', v_ua)
+                   || case when v_ims is null then '{}'::jsonb else jsonb_build_object('If-Modified-Since', v_ims) end,
+        timeout_milliseconds := 20000);
+      update public.event_weather set request_id = v_req, updated_at = v_now where id = any(v_todo);
+      c_requests := c_requests + 1;
+      v_left := v_left - 1;
+    end loop;
+
+    return jsonb_build_object('kind', p_kind, 'slot', p_slot, 'markets', c_markets, 'already_read', c_markets - c_written,
+      'no_location', c_no_loc, 'requests', c_requests, 'copied', c_reused, 'capped', c_capped);
+  exception when others then
+    raise warning 'forecast_weather_request: nothing requested (% %)', sqlstate, left(sqlerrm, 200);
+    return jsonb_build_object('error', sqlstate, 'message', left(sqlerrm, 200));
+  end;
+end $fn$;
+
+
+create or replace function public.forecast_weather_apply(
+  p_request_id bigint, p_status integer, p_headers jsonb, p_content text, p_error text, p_received_at timestamptz)
+returns integer language plpgsql security definer set search_path = '' as $fn$
+declare
+  v_exp   timestamptz;
+  v_lm    text;
+  v_body  jsonb;
+  v_ts    jsonb;
+  v_src   bigint;
+  v_n     integer := 0;
+  v_k     integer;
+  r       record;
+  a       record;
+begin
+  select h.value into v_lm from jsonb_each_text(coalesce(p_headers, '{}'::jsonb)) h where lower(h.key) = 'last-modified' limit 1;
+  begin
+    select h.value::timestamptz into v_exp from jsonb_each_text(coalesce(p_headers, '{}'::jsonb)) h where lower(h.key) = 'expires' limit 1;
+  exception when others then v_exp := null;
+  end;
+
+  if p_error is not null or p_status is null then
+    update public.event_weather set status = 'failed', http_status = p_status, error = left(coalesce(p_error, 'no HTTP status'), 300),
+           fetched_at = p_received_at, updated_at = now()
+     where request_id = p_request_id and status = 'pending';
+    get diagnostics v_n = row_count; return v_n;
+  end if;
+
+  if p_status = 304 then
+    for r in select w.id from public.event_weather w where w.request_id = p_request_id and w.status = 'pending' loop
+      v_src := public.forecast_weather_earlier(r.id);
+      if v_src is null then
+        update public.event_weather set status = 'failed', http_status = 304, error = 'HTTP 304 but no earlier reading to keep',
+               fetched_at = p_received_at, updated_at = now() where id = r.id;
+      else
+        perform public.forecast_weather_copy(r.id, v_src, 'HTTP 304: reading ' || v_src || ' still stands');
+        update public.event_weather set http_status = 304, fetched_at = p_received_at, expires_at = coalesce(v_exp, expires_at),
+               last_modified = coalesce(v_lm, last_modified) where id = r.id;
+      end if;
+      v_n := v_n + 1;
+    end loop;
+    return v_n;
+  end if;
+
+  if p_status not in (200, 203) then
+    update public.event_weather set status = 'failed', http_status = p_status, error = 'HTTP ' || p_status,
+           fetched_at = p_received_at, updated_at = now()
+     where request_id = p_request_id and status = 'pending';
+    get diagnostics v_n = row_count; return v_n;
+  end if;
+
+  begin
+    v_body := p_content::jsonb;
+  exception when others then v_body := null;
+  end;
+  v_ts := v_body -> 'properties' -> 'timeseries';
+  if v_ts is null or jsonb_typeof(v_ts) <> 'array' then
+    update public.event_weather set status = 'failed', http_status = p_status, error = 'HTTP ' || p_status || ' but no timeseries in the body',
+           fetched_at = p_received_at, updated_at = now()
+     where request_id = p_request_id and status = 'pending';
+    get diagnostics v_n = row_count; return v_n;
+  end if;
+
+  for r in select w.id, w.window_start, w.window_end from public.event_weather w where w.request_id = p_request_id and w.status = 'pending' loop
+    with s as (
+      select e, (e ->> 'time')::timestamptz as t from jsonb_array_elements(v_ts) e
+      where (e ->> 'time')::timestamptz >= date_trunc('hour', r.window_start, 'UTC') and (e ->> 'time')::timestamptz < r.window_end
+    )
+    select jsonb_agg(s.e order by s.t) as slice,
+           count(*) filter (where s.e -> 'data' ? 'next_1_hours') as hourly,
+           min((s.e #>> '{data,instant,details,air_temperature}')::numeric) as tmin,
+           max((s.e #>> '{data,instant,details,air_temperature}')::numeric) as tmax,
+           avg((s.e #>> '{data,instant,details,air_temperature}')::numeric) as tmean,
+           sum((s.e #>> '{data,next_1_hours,details,precipitation_amount}')::numeric) as precip,
+           max((s.e #>> '{data,next_1_hours,details,probability_of_precipitation}')::numeric) as chance,
+           max((s.e #>> '{data,instant,details,wind_speed}')::numeric) as wind,
+           avg((s.e #>> '{data,instant,details,cloud_area_fraction}')::numeric) as cloud,
+           max(s.e #>> '{data,next_1_hours,summary,symbol_code}')
+             filter (where s.t = date_trunc('hour', r.window_start + (r.window_end - r.window_start) / 2, 'UTC')) as symbol
+      into a from s;
+    v_k := ceil(extract(epoch from (r.window_end - date_trunc('hour', r.window_start, 'UTC'))) / 3600)::integer;
+    update public.event_weather set
+      status = case when v_k > 0 and a.hourly = v_k then 'ok' else 'unavailable' end,
+      resolution = case when v_k > 0 and a.hourly = v_k then 'hour' end,
+      temp_min_c = round(a.tmin, 1), temp_max_c = round(a.tmax, 1), temp_mean_c = round(a.tmean, 1),
+      precip_mm = round(a.precip, 1), precip_chance_max = round(a.chance)::smallint,
+      wind_ms_max = round(a.wind, 1), wind_kph_max = round(a.wind * 3.6, 1), cloud_pct_mean = round(a.cloud, 1),
+      symbol_code = a.symbol, hours = coalesce(a.slice, '[]'::jsonb),
+      http_status = p_status, expires_at = v_exp, last_modified = v_lm, fetched_at = p_received_at,
+      error = case when v_k > 0 and a.hourly = v_k then case when p_status = 203 then 'HTTP 203 (MET: product deprecated)' end
+                   else 'only ' || coalesce(a.hourly, 0) || ' of ' || v_k || ' hours in the hourly forecast' end,
+      updated_at = now()
+    where id = r.id;
+    v_n := v_n + 1;
+  end loop;
+  return v_n;
+exception when others then
+  raise warning 'forecast_weather_apply: request % not settled (% %)', p_request_id, sqlstate, left(sqlerrm, 200);
+  begin
+    update public.event_weather set status = 'failed', error = left('apply error: ' || sqlerrm, 300), updated_at = now()
+     where request_id = p_request_id and status = 'pending';
+  exception when others then null;
+  end;
+  return 0;
+end $fn$;
+
+create or replace function public.forecast_weather_collect() returns jsonb
+language plpgsql security definer set search_path = '' as $fn$
+declare
+  r record; resp record;
+  c_settled integer := 0; c_waiting integer := 0; c_lost integer := 0; v_n integer;
+begin
+  for r in
+    select w.request_id, min(w.requested_at) as at from public.event_weather w
+    where w.status = 'pending' and w.provider = 'met_norway' group by w.request_id
+  loop
+    begin
+      if r.request_id is null then
+        update public.event_weather set status = 'failed', error = 'never requested', updated_at = now()
+         where status = 'pending' and provider = 'met_norway' and request_id is null and requested_at < now() - interval '10 minutes';
+        continue;
+      end if;
+      select x.status_code, x.headers, x.content, x.timed_out, x.error_msg, x.created into resp
+        from net._http_response x
+       where x.created >= r.at - interval '1 minute' and x.id = r.request_id;   
+      if not found then
+        if r.at < now() - interval '30 minutes' then
+          update public.event_weather set status = 'failed', error = 'no response within 30 minutes', updated_at = now()
+           where request_id = r.request_id and status = 'pending';
+          get diagnostics v_n = row_count; c_lost := c_lost + v_n;
+        else
+          c_waiting := c_waiting + 1;
+        end if;
+        continue;
+      end if;
+      c_settled := c_settled + public.forecast_weather_apply(r.request_id, resp.status_code, resp.headers, resp.content,
+        case when resp.timed_out then 'timed out' when resp.error_msg is not null then left(resp.error_msg, 300) end, resp.created);
+    exception when others then
+      raise warning 'forecast_weather_collect: request % not settled (% %)', r.request_id, sqlstate, left(sqlerrm, 200);
+      begin
+        update public.event_weather set status = 'failed', error = left('collect error: ' || sqlerrm, 300), updated_at = now()
+         where request_id = r.request_id and status = 'pending';
+      exception when others then null;
+      end;
+    end;
+  end loop;
+  return jsonb_build_object('settled', c_settled, 'waiting', c_waiting, 'no_response', c_lost);
+exception when others then
+  raise warning 'forecast_weather_collect: stopped (% %)', sqlstate, left(sqlerrm, 200);
+  return jsonb_build_object('error', sqlstate);
+end $fn$;
+
+revoke all on function public.forecast_valid_tz(text) from public, anon, authenticated;
+revoke all on function public.forecast_weather_copy(bigint, bigint, text) from public, anon, authenticated;
+revoke all on function public.forecast_weather_earlier(bigint) from public, anon, authenticated;
+revoke all on function public.forecast_weather_request(text, text, uuid, text, integer) from public, anon, authenticated;
+revoke all on function public.forecast_weather_apply(bigint, integer, jsonb, text, text, timestamptz) from public, anon, authenticated;
+revoke all on function public.forecast_weather_collect() from public, anon, authenticated;
+
+select cron.schedule('forecast-weather-day-before', '0 18 * * *', $$select public.forecast_weather_request('day_before', 'evening')$$);
+select cron.schedule('forecast-weather-morning', '0 6 * * *', $$select public.forecast_weather_request('market_day', 'morning')$$);
+select cron.schedule('forecast-weather-midpoint', '*/15 * * * *', $$select public.forecast_weather_request('market_day', 'midpoint')$$);
+select cron.schedule('forecast-weather-collect', '*/5 * * * *', $$select public.forecast_weather_collect()$$);
+
+
+create table public.event_notes (
+  id              uuid primary key default gen_random_uuid(),
+  truck_id        text not null references public.trucks(id) on delete cascade,
+  event_id        uuid not null references public.truck_events(id) on delete cascade,
+  author_user_id  uuid,
+  author_role     text check (author_role is null or author_role in ('owner', 'manager', 'staff', 'admin')),
+  tag             text check (tag is null or tag in ('weather', 'nearby_event', 'holiday', 'staffing', 'stock', 'equipment', 'other')),
+  body            text not null check (char_length(btrim(body)) between 1 and 1000),
+  language        text check (language is null or language ~ '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'),
+  created_at      timestamptz not null default now(),
+  updated_at      timestamptz not null default now(),
+  deleted_at      timestamptz
+);
+create index event_notes_truck_event on public.event_notes (truck_id, event_id);
+alter table public.event_notes enable row level security;
+revoke all on public.event_notes from public, anon, authenticated;
+comment on table public.event_notes is
+  'forecast-2: notes on a market (weather, a nearby event, a holiday…). Soft delete (deleted_at). Service role only; written by app/api/manage.';
+
+-- [migration]
+select jobname, schedule, command from cron.job where jobname like 'forecast-weather-%' order by jobname;
+
+-- [setup]
+select extract(hour from now() at time zone 'Europe/London')::int as h;
+
+-- [setup]
+insert into public.truck_events (truck_id, venue_name, event_date, start_time, end_time, status, latitude, longitude)
+select $1, x.venue, x.d, x.s, x.e, 'confirmed', x.lat, x.lng from (values
+  ('forecast-2 proof A',  (now() at time zone 'Europe/London')::date + 1, time '17:00', time '20:00', 50.1234567::numeric, -1.2345678::numeric),
+  ('forecast-2 proof A2', (now() at time zone 'Europe/London')::date + 1, time '12:00', time '14:00', 50.12345::numeric,   -1.23456::numeric),
+  ('forecast-2 proof C',  (now() at time zone 'Europe/London')::date + 1, time '12:00', time '15:00', null::numeric,       null::numeric),
+  ('forecast-2 proof B',  (now() at time zone 'Europe/London')::date, date_trunc('minute', (now() at time zone 'Europe/London') - interval '60 minutes')::time,
+                          date_trunc('minute', (now() at time zone 'Europe/London') + interval '180 minutes')::time, 50.2::numeric, -1.3::numeric),
+  ('forecast-2 proof D',  (now() at time zone 'Europe/London')::date, date_trunc('minute', (now() at time zone 'Europe/London') - interval '70 minutes')::time,
+                          date_trunc('minute', (now() at time zone 'Europe/London') + interval '50 minutes')::time, 50.3::numeric, -1.4::numeric)
+) as x(venue, d, s, e, lat, lng)
+returning id, venue_name
+-- params ["test-truck"];
+
+-- [evening]
+select public.forecast_weather_request('day_before', 'evening', p_truck_id := $1) as r
+-- params ["test-truck"];
+
+-- [evening]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["bafd631a-8d49-47ac-bf6b-b52f45c7e482","day_before","evening"];
+
+-- [evening]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["3115b346-e153-4c87-b498-43818c1ab247","day_before","evening"];
+
+-- [evening]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["0bc7fe52-4e18-49af-b9a2-cc2374f45d5a","day_before","evening"];
+
+-- [evening]
+select id, method, url, headers, timeout_milliseconds from net.http_request_queue where id = any($1::bigint[]) order by id
+-- params [["387571"]];
+
+-- [evening-again]
+select public.forecast_weather_request('day_before', 'evening', p_truck_id := $1) as r
+-- params ["test-truck"];
+
+-- [morning]
+select public.forecast_weather_request('market_day', 'morning', p_truck_id := $1) as r
+-- params ["test-truck"];
+
+-- [morning]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["5ed560c7-ac3b-48c5-899c-f9ed41b36e68","market_day","morning"];
+
+-- [morning]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["9d96548c-b310-41ec-b80b-920bedd090a8","market_day","morning"];
+
+-- [midpoint]
+select public.forecast_weather_request('market_day', 'midpoint', p_truck_id := $1) as r
+-- params ["test-truck"];
+
+-- [midpoint]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["9d96548c-b310-41ec-b80b-920bedd090a8","market_day","midpoint"];
+
+-- [apply-200]
+select public.forecast_weather_apply($1, 200, $2::jsonb, $3, null, now()) as n
+-- params ["387571","{\"Content-Type\":\"application/json\",\"Expires\":\"Mon, 30 Nov 2026 10:50:24 GMT\",\"Last-Modified\":\"Mon, 30 Nov 2026 09:30:24 GMT\"}","<26301 characters: a canned MET body>"];
+
+-- [apply-200]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["bafd631a-8d49-47ac-bf6b-b52f45c7e482","day_before","evening"];
+
+-- [apply-200]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["3115b346-e153-4c87-b498-43818c1ab247","day_before","evening"];
+
+-- [apply-500]
+select public.forecast_weather_apply($1, 500, '{}'::jsonb, 'Internal Server Error', null, now()) as n
+-- params ["387572"];
+
+-- [apply-500]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["5ed560c7-ac3b-48c5-899c-f9ed41b36e68","market_day","morning"];
+
+-- [apply-bad-json]
+select public.forecast_weather_apply($1, 200, '{}'::jsonb, '<html>not json</html>', null, now()) as n
+-- params ["387573"];
+
+-- [apply-bad-json]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["9d96548c-b310-41ec-b80b-920bedd090a8","market_day","morning"];
+
+-- [apply-timeout]
+select public.forecast_weather_apply(-1, null, null, null, 'timed out', now()) as n;
+
+-- [no-response]
+update public.event_weather set requested_at = now() - interval '31 minutes' where id = $1
+-- params ["9"];
+
+-- [collect]
+select public.forecast_weather_collect() as r;
+
+-- [collect]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["9d96548c-b310-41ec-b80b-920bedd090a8","market_day","midpoint"];
+
+-- [expires]
+select public.forecast_weather_request('market_day', 'manual', p_event_id := $1, p_truck_id := $2) as r
+-- params ["bafd631a-8d49-47ac-bf6b-b52f45c7e482","test-truck"];
+
+-- [expires]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["bafd631a-8d49-47ac-bf6b-b52f45c7e482","market_day","manual"];
+
+-- [ims]
+update public.event_weather set expires_at = now() - interval '1 minute' where event_id = $1
+-- params ["bafd631a-8d49-47ac-bf6b-b52f45c7e482"];
+
+-- [ims]
+select public.forecast_weather_request('day_before', 'manual', p_event_id := $1, p_truck_id := $2) as r
+-- params ["bafd631a-8d49-47ac-bf6b-b52f45c7e482","test-truck"];
+
+-- [ims]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["bafd631a-8d49-47ac-bf6b-b52f45c7e482","day_before","manual"];
+
+-- [ims]
+select id, method, url, headers, timeout_milliseconds from net.http_request_queue where id = any($1::bigint[]) order by id
+-- params [["387576"]];
+
+-- [savepoint]
+savepoint fake_response;
+
+-- [304]
+insert into net._http_response (id, status_code, content_type, headers, content, timed_out, error_msg, created)
+values ($1, 304, null, $2::jsonb, '', false, null, now())
+-- params ["387576","{\"Expires\":\"Mon, 30 Nov 2026 10:50:24 GMT\"}"];
+
+-- [304]
+select public.forecast_weather_collect() as r;
+
+-- [304]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["bafd631a-8d49-47ac-bf6b-b52f45c7e482","day_before","manual"];
+
+-- [304]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["bafd631a-8d49-47ac-bf6b-b52f45c7e482","day_before","evening"];
+
+-- [cap]
+update public.event_weather set expires_at = now() - interval '1 minute' where event_id = $1
+-- params ["3115b346-e153-4c87-b498-43818c1ab247"];
+
+-- [cap]
+select public.forecast_weather_request('market_day', 'manual', p_event_id := $1, p_truck_id := $2, p_max_requests := 0) as r
+-- params ["3115b346-e153-4c87-b498-43818c1ab247","test-truck"];
+
+-- [cap]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["3115b346-e153-4c87-b498-43818c1ab247","market_day","manual"];
+
+-- [bad-args]
+select public.forecast_weather_request('tomorrow', 'evening') as r;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, author_role, tag, body, language) values ($1, $2, 'owner', 'weather', 'Proof note: rain forecast, took fewer bases.', 'en-GB')
+-- params ["test-truck","bafd631a-8d49-47ac-bf6b-b52f45c7e482"];
+
+-- [notes]
+savepoint bad_note;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, body) values ($1, $2, repeat('x', 1001))
+-- params ["test-truck","bafd631a-8d49-47ac-bf6b-b52f45c7e482"];
+
+-- [notes]
+rollback to savepoint bad_note;
+
+-- [notes]
+savepoint bad_note;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, body) values ($1, $2, '   ')
+-- params ["test-truck","bafd631a-8d49-47ac-bf6b-b52f45c7e482"];
+
+-- [notes]
+rollback to savepoint bad_note;
+
+-- [notes]
+savepoint bad_note;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, tag, body) values ($1, $2, 'rain', 'x')
+-- params ["test-truck","bafd631a-8d49-47ac-bf6b-b52f45c7e482"];
+
+-- [notes]
+rollback to savepoint bad_note;
+
+-- [notes]
+savepoint bad_note;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, author_role, body) values ($1, $2, 'customer', 'x')
+-- params ["test-truck","bafd631a-8d49-47ac-bf6b-b52f45c7e482"];
+
+-- [notes]
+rollback to savepoint bad_note;
+
+-- [notes]
+savepoint bad_note;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, language, body) values ($1, $2, 'English', 'x')
+-- params ["test-truck","bafd631a-8d49-47ac-bf6b-b52f45c7e482"];
+
+-- [notes]
+rollback to savepoint bad_note;
+
+-- [notes]
+savepoint bad_note;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, body) values ($1, null, 'x')
+-- params ["test-truck"];
+
+-- [notes]
+rollback to savepoint bad_note;
+
+-- [notes]
+select truck_id, author_role, tag, body, language, deleted_at from public.event_notes where event_id = $1
+-- params ["bafd631a-8d49-47ac-bf6b-b52f45c7e482"];
+
+-- [rows]
+select e.venue_name, w.kind, w.run_slot, w.status, w.http_status, w.lat, w.lng, w.temp_min_c, w.temp_mean_c, w.temp_max_c, w.precip_mm,
+  w.wind_ms_max, w.wind_kph_max, w.cloud_pct_mean, w.symbol_code, jsonb_array_length(w.hours) as hours_n, w.error
+from public.event_weather w join public.truck_events e on e.id = w.event_id
+where w.event_id = any($1::uuid[]) order by e.venue_name, w.id
+-- params [["bafd631a-8d49-47ac-bf6b-b52f45c7e482","3115b346-e153-4c87-b498-43818c1ab247","0bc7fe52-4e18-49af-b9a2-cc2374f45d5a","5ed560c7-ac3b-48c5-899c-f9ed41b36e68","9d96548c-b310-41ec-b80b-920bedd090a8"]];
+
+-- [preflight]
+rollback;
+
+-- [fingerprint-after]
+set statement_timeout = '10s';
+
+-- [fingerprint-after]
+set lock_timeout = '2s';
+
+-- [fingerprint-after]
+begin;
+
+-- [fingerprint-after]
+set transaction read only;
+
+-- [fingerprint-after]
+select
+  (select count(*) from public.truck_events where truck_id = $1)::int as tk_markets,
+  (select md5(coalesce(string_agg(e::text, '|' order by e.id), '')) from public.truck_events e where e.truck_id = $1) as tk_markets_md5,
+  (select count(*) from public.event_weather)::int as weather_rows,
+  (select md5(coalesce(string_agg(w::text, '|' order by w.event_id, w.updated_at), '')) from public.event_weather w) as weather_md5,
+  to_regclass('public.event_notes') is not null as notes_table,
+  (select count(*) from cron.job where jobname like 'forecast-weather-%')::int as cron_jobs,
+  (select count(*) from net.http_request_queue where url like '%api.met.no%')::int as met_queued
+-- params ["test-truck"];
+
+-- [fingerprint-after]
+rollback;
+
+-- [after]
+set statement_timeout = '10s';
+
+-- [after]
+set lock_timeout = '2s';
+
+-- [after]
+begin;
+
+-- [after]
+set transaction read only;
+
+-- [after]
+select (select count(*) from net.http_request_queue where id = any($1::bigint[]))::int as queued,
+  (select count(*) from net._http_response where created >= now() - interval '2 hours' and id = any($1::bigint[]))::int as answered
+-- params [[387571,387572,387573,387574,387576]];
+
+-- [after]
+rollback;
+
+
+-- ════ scripts/db-migrate.cjs supabase/migrations/20261152_forecast_2.sql — 2026-11-30T09:50:46Z — the file as applied (commit c3897edf) ════
+
+-- supabase/migrations/20261152_forecast_2.sql — forecast-2 (30 November 2026, docs/forecast-2-report.md; Dominic accepted MET Norway's
+-- Terms of Service himself, 29 Nov). DATABASE ONLY, LIVE ONCE APPLIED (the database is shared): no ordering, stock or screen changes.
+--
+-- PART A — WEATHER FOR EVERY MARKET, FROM MET NORWAY, INSIDE THE DATABASE (pg_cron + pg_net):
+--   • public.event_weather (reviews-weather-1, 0 rows) is EXTENDED, not duplicated: a row per reading — kind ('day_before' /
+--     'market_day') and run_slot ('evening' 18:00 UTC / 'morning' 06:00 UTC / 'midpoint' / 'manual'), one per market, kind and slot
+--     (unique). For the market's hours: temperature min / max / mean, precipitation total (mm) and its chance when MET gives one (the
+--     compact product doesn't: NULL), wind max (m/s and km/h), cloud cover mean, MET's symbol code at the middle hour; provider
+--     'met_norway' is the source; `hours` holds MET's raw hourly entries for the market's hours.
+--   • public.forecast_weather_request(kind, slot, …) picks the markets (confirmed / open, active non-demo trucks, the truck's own zone),
+--     writes 'no_location' rows for markets without coordinates (counted, never fetched) and 'pending' rows for the rest, and sends ONE
+--     pg_net GET per place (4 decimals) — so never more than one request per market per run — with an identifying User-Agent; a
+--     market whose own earlier reading hasn't expired (Expires) is copied instead of fetched; If-Modified-Since is sent when the
+--     earlier readings allow a 304 to be used. At most 200 requests a day (UTC) and 50 a run.
+--   • public.forecast_weather_collect() — pg_net is asynchronous: every 5 minutes it reads net._http_response for the pending
+--     readings and settles them through public.forecast_weather_apply(); a failure (HTTP error, timeout, bad JSON, no response in
+--     30 minutes) marks the reading 'failed' with its reason and raises only a WARNING. Nothing here ever raises.
+--   • pg_cron: forecast-weather-day-before (0 18 * * *), forecast-weather-morning (0 6 * * *), forecast-weather-midpoint
+--     (*/15 * * * *), forecast-weather-collect (*/5 * * * *). cron.timezone is GMT.
+--   ⚠️ The old OpenWeather code (lib/weather/store.ts, switched off by platform_switches.weather_enabled = false) upserts
+--     on event_id, which is no longer unique: it must not be switched on as it is (docs/forecast-2-report.md).
+--
+-- PART B — MARKET NOTES: public.event_notes (RLS on, no policy, nothing granted to anon / authenticated: service role only).
+--   The Manage actions add_event_note / update_event_note / delete_event_note / list_event_notes come with the next deploy.
+set lock_timeout = '3s';
+begin;
+
+-- ══ PART A ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+alter table public.event_weather drop constraint event_weather_pkey;
+alter table public.event_weather
+  add column id             bigint generated always as identity,
+  add column kind           text,
+  add column run_slot       text,
+  add column temp_mean_c    numeric(5,1),
+  add column precip_mm      numeric(6,1),
+  add column wind_ms_max    numeric(5,1),
+  add column cloud_pct_mean numeric(5,1),
+  add column symbol_code    text,
+  add column request_id     bigint,
+  add column requested_at   timestamptz,
+  add column http_status    smallint,
+  add column expires_at     timestamptz,
+  add column last_modified  text,
+  add column error          text;
+alter table public.event_weather add constraint event_weather_pkey primary key (id);
+alter table public.event_weather alter column lat type numeric(8,4), alter column lng type numeric(8,4);
+alter table public.event_weather drop constraint event_weather_status_check;
+alter table public.event_weather add constraint event_weather_status_check
+  check (status in ('ok', 'stale', 'unavailable', 'no_location', 'too_far', 'pending', 'failed'));
+alter table public.event_weather add constraint event_weather_kind_check check (kind is null or kind in ('day_before', 'market_day'));
+alter table public.event_weather add constraint event_weather_run_slot_check
+  check (run_slot is null or run_slot in ('evening', 'morning', 'midpoint', 'manual'));
+alter table public.event_weather add constraint event_weather_met_reading_check
+  check (provider is distinct from 'met_norway' or (kind is not null and run_slot is not null));
+create unique index event_weather_event_kind_slot on public.event_weather (event_id, kind, run_slot);
+create index event_weather_pending on public.event_weather (request_id) where status = 'pending';
+comment on table public.event_weather is
+  'reviews-weather-1, extended by forecast-2: one row per weather reading of a market (kind + run_slot); MET Norway (provider met_norway). Service role only.';
+
+-- A zone name Postgres knows (an unknown one would make `at time zone` raise).
+create or replace function public.forecast_valid_tz(p_tz text) returns boolean
+language plpgsql stable set search_path = '' as $fn$
+begin
+  if p_tz is null or btrim(p_tz) = '' then return false; end if;
+  perform now() at time zone p_tz;
+  return true;
+exception when others then return false;
+end $fn$;
+
+-- Copy a reading's numbers onto another reading of the same market, place and hours (Expires not reached, or HTTP 304).
+create or replace function public.forecast_weather_copy(p_target bigint, p_source bigint, p_note text) returns void
+language plpgsql security definer set search_path = '' as $fn$
+begin
+  update public.event_weather t set
+    status = 'ok', resolution = s.resolution, temp_min_c = s.temp_min_c, temp_max_c = s.temp_max_c, temp_mean_c = s.temp_mean_c,
+    precip_mm = s.precip_mm, precip_chance_max = s.precip_chance_max, wind_ms_max = s.wind_ms_max, wind_kph_max = s.wind_kph_max,
+    cloud_pct_mean = s.cloud_pct_mean, symbol_code = s.symbol_code, hours = s.hours, fetched_at = s.fetched_at,
+    expires_at = s.expires_at, last_modified = s.last_modified, http_status = s.http_status, error = p_note, updated_at = now()
+  from public.event_weather s
+  where t.id = p_target and s.id = p_source;
+end $fn$;
+
+-- The latest OK MET reading of the same market, at the same place and hours, other than this one.
+create or replace function public.forecast_weather_earlier(p_id bigint) returns bigint
+language sql stable security definer set search_path = '' as $fn$
+  select p.id from public.event_weather c
+  join public.event_weather p on p.event_id = c.event_id and p.id <> c.id and p.provider = 'met_norway' and p.status = 'ok'
+   and p.lat = c.lat and p.lng = c.lng and p.window_start = c.window_start and p.window_end = c.window_end
+  where c.id = p_id
+  order by p.fetched_at desc nulls last, p.id desc
+  limit 1
+$fn$;
+
+create or replace function public.forecast_weather_request(
+  p_kind text, p_slot text, p_event_id uuid default null, p_truck_id text default null, p_max_requests integer default 50)
+returns jsonb language plpgsql security definer set search_path = '' as $fn$
+declare
+  v_now      timestamptz := now();
+  v_ua       constant text := 'HatchGrab/1.0 https://hatchgrab.com hello@hatchgrab.com';
+  v_url      constant text := 'https://api.met.no/weatherapi/locationforecast/2.0/compact';
+  v_day_cap  constant integer := 200;
+  v_left     integer;
+  v_ids      bigint[];
+  v_todo     bigint[];
+  v_ims      text;
+  v_req      bigint;
+  v_src      bigint;
+  g          record;
+  i          bigint;
+  c_markets  integer := 0; c_written integer := 0; c_no_loc integer := 0;
+  c_requests integer := 0; c_reused integer := 0; c_capped integer := 0;
+begin
+  if p_kind is null or p_kind not in ('day_before', 'market_day') or p_slot is null or p_slot not in ('evening', 'morning', 'midpoint', 'manual')
+     or (p_slot = 'manual' and p_event_id is null) then
+    raise warning 'forecast_weather_request: bad arguments (kind %, slot %)', p_kind, p_slot;
+    return jsonb_build_object('error', 'bad arguments');
+  end if;
+  begin
+    select v_day_cap - count(distinct w.request_id) into v_left from public.event_weather w
+     where w.provider = 'met_norway' and w.request_id is not null and w.requested_at >= date_trunc('day', v_now, 'UTC');
+    v_left := greatest(0, least(v_left, coalesce(p_max_requests, 50)));
+
+    with t as (
+      select tr.id as truck_id,
+             case when public.forecast_valid_tz(tr.timezone) then tr.timezone
+                  when public.forecast_valid_tz(cs.default_timezone) then cs.default_timezone
+                  else 'Europe/London' end as tz
+      from public.trucks tr left join public.country_settings cs on cs.country_code = tr.country
+      where tr.id not like 'demo-%' and tr.is_active is not false and tr.active is not false
+        and (p_truck_id is null or tr.id = p_truck_id)
+        and tr.id in (select e.truck_id from public.truck_events e
+                      where (p_event_id is null or e.id = p_event_id)
+                        and (p_slot = 'manual' or e.event_date between (v_now at time zone 'UTC')::date - 2 and (v_now at time zone 'UTC')::date + 2))
+    ), m as (
+      select e.id as event_id, e.truck_id, t.tz, e.event_date,
+             case when e.latitude is not null and e.longitude is not null then e.latitude
+                  when v.latitude is not null and v.longitude is not null then v.latitude
+                  when pv.latitude is not null and pv.longitude is not null then pv.latitude end as lat,
+             case when e.latitude is not null and e.longitude is not null then e.longitude
+                  when v.latitude is not null and v.longitude is not null then v.longitude
+                  when pv.latitude is not null and pv.longitude is not null then pv.longitude end as lng,
+             ((e.event_date + coalesce(e.start_time, time '10:00')) at time zone t.tz) as ws,
+             ((e.event_date + coalesce(e.end_time, time '16:00')) at time zone t.tz) as we0
+      from public.truck_events e
+      join t on t.truck_id = e.truck_id
+      left join public.venues v on v.id = e.venue_id
+      left join public.truck_places tp on tp.id = e.truck_place_id
+      left join public.venues pv on pv.id = tp.venue_id
+      where (p_event_id is null or e.id = p_event_id)
+        and (p_slot = 'manual' or (e.status in ('confirmed', 'open')
+             and e.event_date between (v_now at time zone 'UTC')::date - 2 and (v_now at time zone 'UTC')::date + 2))
+    ), w as (
+      select m.*, case when m.we0 <= m.ws then m.we0 + interval '1 day' else m.we0 end as we,
+             case when m.lat between -90 and 90 and m.lng between -180 and 180 then round(m.lat::numeric, 4) end as lat4,
+             case when m.lat between -90 and 90 and m.lng between -180 and 180 then round(m.lng::numeric, 4) end as lng4
+      from m
+    ), pick as (
+      select w.* from w
+      where case p_slot
+              when 'evening'  then w.event_date = (v_now at time zone w.tz)::date + 1
+              when 'morning'  then w.event_date = (v_now at time zone w.tz)::date and w.we > v_now
+              when 'midpoint' then w.ws + (w.we - w.ws) / 2 <= v_now and w.ws + (w.we - w.ws) / 2 > v_now - interval '30 minutes'
+              else true end
+    ), ins as (
+      insert into public.event_weather (event_id, truck_id, provider, kind, run_slot, status, lat, lng, window_start, window_end,
+                                        hours, requested_at, updated_at)
+      select p.event_id, p.truck_id, 'met_norway', p_kind, p_slot, case when p.lat4 is null then 'no_location' else 'pending' end,
+             p.lat4, p.lng4, p.ws, p.we, '[]'::jsonb, v_now, v_now
+      from pick p
+      on conflict (event_id, kind, run_slot) do nothing
+      returning id, status
+    )
+    select (select count(*) from pick), count(ins.id), count(*) filter (where ins.status = 'no_location'),
+           array_agg(ins.id) filter (where ins.status = 'pending')
+      into c_markets, c_written, c_no_loc, v_ids
+      from ins;
+
+    for g in
+      select w.lat, w.lng, array_agg(w.id order by w.id) as ids
+      from public.event_weather w where w.id = any(coalesce(v_ids, '{}'::bigint[])) group by w.lat, w.lng
+    loop
+      -- Expires: a market whose own earlier reading (same place, same hours) hasn't expired is copied, not fetched.
+      foreach i in array g.ids loop
+        v_src := public.forecast_weather_earlier(i);
+        if v_src is not null and (select s.expires_at > v_now from public.event_weather s where s.id = v_src) then
+          perform public.forecast_weather_copy(i, v_src, 'copied from reading ' || v_src || ' (its Expires not reached)');
+          c_reused := c_reused + 1;
+        end if;
+      end loop;
+      select array_agg(w.id order by w.id) into v_todo from public.event_weather w where w.id = any(g.ids) and w.status = 'pending';
+      continue when v_todo is null;
+      if v_left <= 0 then
+        update public.event_weather set status = 'failed', error = 'not fetched: the request cap was reached', updated_at = v_now
+         where id = any(v_todo);
+        c_capped := c_capped + cardinality(v_todo);
+        continue;
+      end if;
+      -- If-Modified-Since: only when every market here has an earlier OK reading of the same hours with one Last-Modified,
+      -- so a 304 can be answered from those readings.
+      select case when count(*) = cardinality(v_todo) and count(distinct s.last_modified) = 1 then min(s.last_modified) end
+        into v_ims
+        from unnest(v_todo) as u(id)
+        join public.event_weather s on s.id = public.forecast_weather_earlier(u.id)
+       where s.last_modified is not null;
+      v_req := net.http_get(
+        url := v_url,
+        params := jsonb_build_object('lat', g.lat::text, 'lon', g.lng::text),
+        headers := jsonb_build_object('User-Agent', v_ua)
+                   || case when v_ims is null then '{}'::jsonb else jsonb_build_object('If-Modified-Since', v_ims) end,
+        timeout_milliseconds := 20000);
+      update public.event_weather set request_id = v_req, updated_at = v_now where id = any(v_todo);
+      c_requests := c_requests + 1;
+      v_left := v_left - 1;
+    end loop;
+
+    return jsonb_build_object('kind', p_kind, 'slot', p_slot, 'markets', c_markets, 'already_read', c_markets - c_written,
+      'no_location', c_no_loc, 'requests', c_requests, 'copied', c_reused, 'capped', c_capped);
+  exception when others then
+    raise warning 'forecast_weather_request: nothing requested (% %)', sqlstate, left(sqlerrm, 200);
+    return jsonb_build_object('error', sqlstate, 'message', left(sqlerrm, 200));
+  end;
+end $fn$;
+
+-- Settle the pending readings of one pg_net request from its response. Returns how many readings it settled. Never raises.
+create or replace function public.forecast_weather_apply(
+  p_request_id bigint, p_status integer, p_headers jsonb, p_content text, p_error text, p_received_at timestamptz)
+returns integer language plpgsql security definer set search_path = '' as $fn$
+declare
+  v_exp   timestamptz;
+  v_lm    text;
+  v_body  jsonb;
+  v_ts    jsonb;
+  v_src   bigint;
+  v_n     integer := 0;
+  v_k     integer;
+  r       record;
+  a       record;
+begin
+  select h.value into v_lm from jsonb_each_text(coalesce(p_headers, '{}'::jsonb)) h where lower(h.key) = 'last-modified' limit 1;
+  begin
+    select h.value::timestamptz into v_exp from jsonb_each_text(coalesce(p_headers, '{}'::jsonb)) h where lower(h.key) = 'expires' limit 1;
+  exception when others then v_exp := null;
+  end;
+
+  if p_error is not null or p_status is null then
+    update public.event_weather set status = 'failed', http_status = p_status, error = left(coalesce(p_error, 'no HTTP status'), 300),
+           fetched_at = p_received_at, updated_at = now()
+     where request_id = p_request_id and status = 'pending';
+    get diagnostics v_n = row_count; return v_n;
+  end if;
+
+  if p_status = 304 then
+    for r in select w.id from public.event_weather w where w.request_id = p_request_id and w.status = 'pending' loop
+      v_src := public.forecast_weather_earlier(r.id);
+      if v_src is null then
+        update public.event_weather set status = 'failed', http_status = 304, error = 'HTTP 304 but no earlier reading to keep',
+               fetched_at = p_received_at, updated_at = now() where id = r.id;
+      else
+        perform public.forecast_weather_copy(r.id, v_src, 'HTTP 304: reading ' || v_src || ' still stands');
+        update public.event_weather set http_status = 304, fetched_at = p_received_at, expires_at = coalesce(v_exp, expires_at),
+               last_modified = coalesce(v_lm, last_modified) where id = r.id;
+      end if;
+      v_n := v_n + 1;
+    end loop;
+    return v_n;
+  end if;
+
+  if p_status not in (200, 203) then
+    update public.event_weather set status = 'failed', http_status = p_status, error = 'HTTP ' || p_status,
+           fetched_at = p_received_at, updated_at = now()
+     where request_id = p_request_id and status = 'pending';
+    get diagnostics v_n = row_count; return v_n;
+  end if;
+
+  begin
+    v_body := p_content::jsonb;
+  exception when others then v_body := null;
+  end;
+  v_ts := v_body -> 'properties' -> 'timeseries';
+  if v_ts is null or jsonb_typeof(v_ts) <> 'array' then
+    update public.event_weather set status = 'failed', http_status = p_status, error = 'HTTP ' || p_status || ' but no timeseries in the body',
+           fetched_at = p_received_at, updated_at = now()
+     where request_id = p_request_id and status = 'pending';
+    get diagnostics v_n = row_count; return v_n;
+  end if;
+
+  for r in select w.id, w.window_start, w.window_end from public.event_weather w where w.request_id = p_request_id and w.status = 'pending' loop
+    with s as (
+      select e, (e ->> 'time')::timestamptz as t from jsonb_array_elements(v_ts) e
+      where (e ->> 'time')::timestamptz >= date_trunc('hour', r.window_start, 'UTC') and (e ->> 'time')::timestamptz < r.window_end
+    )
+    select jsonb_agg(s.e order by s.t) as slice,
+           count(*) filter (where s.e -> 'data' ? 'next_1_hours') as hourly,
+           min((s.e #>> '{data,instant,details,air_temperature}')::numeric) as tmin,
+           max((s.e #>> '{data,instant,details,air_temperature}')::numeric) as tmax,
+           avg((s.e #>> '{data,instant,details,air_temperature}')::numeric) as tmean,
+           sum((s.e #>> '{data,next_1_hours,details,precipitation_amount}')::numeric) as precip,
+           max((s.e #>> '{data,next_1_hours,details,probability_of_precipitation}')::numeric) as chance,
+           max((s.e #>> '{data,instant,details,wind_speed}')::numeric) as wind,
+           avg((s.e #>> '{data,instant,details,cloud_area_fraction}')::numeric) as cloud,
+           max(s.e #>> '{data,next_1_hours,summary,symbol_code}')
+             filter (where s.t = date_trunc('hour', r.window_start + (r.window_end - r.window_start) / 2, 'UTC')) as symbol
+      into a from s;
+    v_k := ceil(extract(epoch from (r.window_end - date_trunc('hour', r.window_start, 'UTC'))) / 3600)::integer;
+    update public.event_weather set
+      status = case when v_k > 0 and a.hourly = v_k then 'ok' else 'unavailable' end,
+      resolution = case when v_k > 0 and a.hourly = v_k then 'hour' end,
+      temp_min_c = round(a.tmin, 1), temp_max_c = round(a.tmax, 1), temp_mean_c = round(a.tmean, 1),
+      precip_mm = round(a.precip, 1), precip_chance_max = round(a.chance)::smallint,
+      wind_ms_max = round(a.wind, 1), wind_kph_max = round(a.wind * 3.6, 1), cloud_pct_mean = round(a.cloud, 1),
+      symbol_code = a.symbol, hours = coalesce(a.slice, '[]'::jsonb),
+      http_status = p_status, expires_at = v_exp, last_modified = v_lm, fetched_at = p_received_at,
+      error = case when v_k > 0 and a.hourly = v_k then case when p_status = 203 then 'HTTP 203 (MET: product deprecated)' end
+                   else 'only ' || coalesce(a.hourly, 0) || ' of ' || v_k || ' hours in the hourly forecast' end,
+      updated_at = now()
+    where id = r.id;
+    v_n := v_n + 1;
+  end loop;
+  return v_n;
+exception when others then
+  raise warning 'forecast_weather_apply: request % not settled (% %)', p_request_id, sqlstate, left(sqlerrm, 200);
+  begin
+    update public.event_weather set status = 'failed', error = left('apply error: ' || sqlerrm, 300), updated_at = now()
+     where request_id = p_request_id and status = 'pending';
+  exception when others then null;
+  end;
+  return 0;
+end $fn$;
+
+create or replace function public.forecast_weather_collect() returns jsonb
+language plpgsql security definer set search_path = '' as $fn$
+declare
+  r record; resp record;
+  c_settled integer := 0; c_waiting integer := 0; c_lost integer := 0; v_n integer;
+begin
+  for r in
+    select w.request_id, min(w.requested_at) as at from public.event_weather w
+    where w.status = 'pending' and w.provider = 'met_norway' group by w.request_id
+  loop
+    begin
+      if r.request_id is null then
+        update public.event_weather set status = 'failed', error = 'never requested', updated_at = now()
+         where status = 'pending' and provider = 'met_norway' and request_id is null and requested_at < now() - interval '10 minutes';
+        continue;
+      end if;
+      select x.status_code, x.headers, x.content, x.timed_out, x.error_msg, x.created into resp
+        from net._http_response x
+       where x.created >= r.at - interval '1 minute' and x.id = r.request_id;   -- net._http_response has no index on id: bound by created
+      if not found then
+        if r.at < now() - interval '30 minutes' then
+          update public.event_weather set status = 'failed', error = 'no response within 30 minutes', updated_at = now()
+           where request_id = r.request_id and status = 'pending';
+          get diagnostics v_n = row_count; c_lost := c_lost + v_n;
+        else
+          c_waiting := c_waiting + 1;
+        end if;
+        continue;
+      end if;
+      c_settled := c_settled + public.forecast_weather_apply(r.request_id, resp.status_code, resp.headers, resp.content,
+        case when resp.timed_out then 'timed out' when resp.error_msg is not null then left(resp.error_msg, 300) end, resp.created);
+    exception when others then
+      raise warning 'forecast_weather_collect: request % not settled (% %)', r.request_id, sqlstate, left(sqlerrm, 200);
+      begin
+        update public.event_weather set status = 'failed', error = left('collect error: ' || sqlerrm, 300), updated_at = now()
+         where request_id = r.request_id and status = 'pending';
+      exception when others then null;
+      end;
+    end;
+  end loop;
+  return jsonb_build_object('settled', c_settled, 'waiting', c_waiting, 'no_response', c_lost);
+exception when others then
+  raise warning 'forecast_weather_collect: stopped (% %)', sqlstate, left(sqlerrm, 200);
+  return jsonb_build_object('error', sqlstate);
+end $fn$;
+
+revoke all on function public.forecast_valid_tz(text) from public, anon, authenticated;
+revoke all on function public.forecast_weather_copy(bigint, bigint, text) from public, anon, authenticated;
+revoke all on function public.forecast_weather_earlier(bigint) from public, anon, authenticated;
+revoke all on function public.forecast_weather_request(text, text, uuid, text, integer) from public, anon, authenticated;
+revoke all on function public.forecast_weather_apply(bigint, integer, jsonb, text, text, timestamptz) from public, anon, authenticated;
+revoke all on function public.forecast_weather_collect() from public, anon, authenticated;
+
+select cron.schedule('forecast-weather-day-before', '0 18 * * *', $$select public.forecast_weather_request('day_before', 'evening')$$);
+select cron.schedule('forecast-weather-morning', '0 6 * * *', $$select public.forecast_weather_request('market_day', 'morning')$$);
+select cron.schedule('forecast-weather-midpoint', '*/15 * * * *', $$select public.forecast_weather_request('market_day', 'midpoint')$$);
+select cron.schedule('forecast-weather-collect', '*/5 * * * *', $$select public.forecast_weather_collect()$$);
+
+-- ══ PART B ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+create table public.event_notes (
+  id              uuid primary key default gen_random_uuid(),
+  truck_id        text not null references public.trucks(id) on delete cascade,
+  event_id        uuid not null references public.truck_events(id) on delete cascade,
+  author_user_id  uuid,
+  author_role     text check (author_role is null or author_role in ('owner', 'manager', 'staff', 'admin')),
+  tag             text check (tag is null or tag in ('weather', 'nearby_event', 'holiday', 'staffing', 'stock', 'equipment', 'other')),
+  body            text not null check (char_length(btrim(body)) between 1 and 1000),
+  language        text check (language is null or language ~ '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'),
+  created_at      timestamptz not null default now(),
+  updated_at      timestamptz not null default now(),
+  deleted_at      timestamptz
+);
+create index event_notes_truck_event on public.event_notes (truck_id, event_id);
+alter table public.event_notes enable row level security;
+revoke all on public.event_notes from public, anon, authenticated;
+comment on table public.event_notes is
+  'forecast-2: notes on a market (weather, a nearby event, a holiday…). Soft delete (deleted_at). Service role only; written by app/api/manage.';
+
+commit;
+notify pgrst, 'reload schema';
+
+-- ════ scripts/forecast-2-proofs.cjs --check — 2026-11-30T09:51:05.829Z ════
+
+-- [guard]
+set statement_timeout = '10s';
+
+-- [guard]
+set lock_timeout = '2s';
+
+-- [guard]
+select id, slug, is_customer, coalesce(nullif(timezone, ''), (select default_timezone from public.country_settings where country_code = t.country)) as tz
+from public.trucks t where id = $1
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+set statement_timeout = '10s';
+
+-- [fingerprint-before]
+set lock_timeout = '2s';
+
+-- [fingerprint-before]
+begin;
+
+-- [fingerprint-before]
+set transaction read only;
+
+-- [fingerprint-before]
+select
+  (select count(*) from public.truck_events where truck_id = $1)::int as tk_markets,
+  (select md5(coalesce(string_agg(e::text, '|' order by e.id), '')) from public.truck_events e where e.truck_id = $1) as tk_markets_md5,
+  (select count(*) from public.event_weather)::int as weather_rows,
+  (select md5(coalesce(string_agg(w::text, '|' order by w.event_id, w.updated_at), '')) from public.event_weather w) as weather_md5,
+  to_regclass('public.event_notes') is not null as notes_table,
+  (select count(*) from cron.job where jobname like 'forecast-weather-%')::int as cron_jobs,
+  (select count(*) from net.http_request_queue where url like '%api.met.no%')::int as met_queued
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+select count(*)::int as n, md5(coalesce(string_agg(n::text, '|' order by n.id), '')) as m from public.event_notes n;
+
+-- [fingerprint-before]
+rollback;
+
+-- [check]
+set statement_timeout = '10s';
+
+-- [check]
+set lock_timeout = '2s';
+
+-- [check]
+begin;
+
+-- [setup]
+select extract(hour from now() at time zone 'Europe/London')::int as h;
+
+-- [setup]
+insert into public.truck_events (truck_id, venue_name, event_date, start_time, end_time, status, latitude, longitude)
+select $1, x.venue, x.d, x.s, x.e, 'confirmed', x.lat, x.lng from (values
+  ('forecast-2 proof A',  (now() at time zone 'Europe/London')::date + 1, time '17:00', time '20:00', 50.1234567::numeric, -1.2345678::numeric),
+  ('forecast-2 proof A2', (now() at time zone 'Europe/London')::date + 1, time '12:00', time '14:00', 50.12345::numeric,   -1.23456::numeric),
+  ('forecast-2 proof C',  (now() at time zone 'Europe/London')::date + 1, time '12:00', time '15:00', null::numeric,       null::numeric),
+  ('forecast-2 proof B',  (now() at time zone 'Europe/London')::date, date_trunc('minute', (now() at time zone 'Europe/London') - interval '60 minutes')::time,
+                          date_trunc('minute', (now() at time zone 'Europe/London') + interval '180 minutes')::time, 50.2::numeric, -1.3::numeric),
+  ('forecast-2 proof D',  (now() at time zone 'Europe/London')::date, date_trunc('minute', (now() at time zone 'Europe/London') - interval '70 minutes')::time,
+                          date_trunc('minute', (now() at time zone 'Europe/London') + interval '50 minutes')::time, 50.3::numeric, -1.4::numeric)
+) as x(venue, d, s, e, lat, lng)
+returning id, venue_name
+-- params ["test-truck"];
+
+-- [evening]
+select public.forecast_weather_request('day_before', 'evening', p_truck_id := $1) as r
+-- params ["test-truck"];
+
+-- [evening]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["01b10b70-36b3-42bf-85a8-1e8715edfca6","day_before","evening"];
+
+-- [evening]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["4f22d514-d65c-4f98-ae94-2eb5832b3a8f","day_before","evening"];
+
+-- [evening]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["8e278126-037d-4535-8884-7fb6c31f0b05","day_before","evening"];
+
+-- [evening]
+select id, method, url, headers, timeout_milliseconds from net.http_request_queue where id = any($1::bigint[]) order by id
+-- params [["387579"]];
+
+-- [evening-again]
+select public.forecast_weather_request('day_before', 'evening', p_truck_id := $1) as r
+-- params ["test-truck"];
+
+-- [morning]
+select public.forecast_weather_request('market_day', 'morning', p_truck_id := $1) as r
+-- params ["test-truck"];
+
+-- [morning]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["124a1240-c033-497e-8f96-53585cb27a77","market_day","morning"];
+
+-- [morning]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["b880d828-6d51-4af8-9c55-d75c47887f1d","market_day","morning"];
+
+-- [midpoint]
+select public.forecast_weather_request('market_day', 'midpoint', p_truck_id := $1) as r
+-- params ["test-truck"];
+
+-- [midpoint]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["b880d828-6d51-4af8-9c55-d75c47887f1d","market_day","midpoint"];
+
+-- [apply-200]
+select public.forecast_weather_apply($1, 200, $2::jsonb, $3, null, now()) as n
+-- params ["387579","{\"Content-Type\":\"application/json\",\"Expires\":\"Mon, 30 Nov 2026 10:51:06 GMT\",\"Last-Modified\":\"Mon, 30 Nov 2026 09:31:06 GMT\"}","<26301 characters: a canned MET body>"];
+
+-- [apply-200]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["01b10b70-36b3-42bf-85a8-1e8715edfca6","day_before","evening"];
+
+-- [apply-200]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["4f22d514-d65c-4f98-ae94-2eb5832b3a8f","day_before","evening"];
+
+-- [apply-500]
+select public.forecast_weather_apply($1, 500, '{}'::jsonb, 'Internal Server Error', null, now()) as n
+-- params ["387580"];
+
+-- [apply-500]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["124a1240-c033-497e-8f96-53585cb27a77","market_day","morning"];
+
+-- [apply-bad-json]
+select public.forecast_weather_apply($1, 200, '{}'::jsonb, '<html>not json</html>', null, now()) as n
+-- params ["387581"];
+
+-- [apply-bad-json]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["b880d828-6d51-4af8-9c55-d75c47887f1d","market_day","morning"];
+
+-- [apply-timeout]
+select public.forecast_weather_apply(-1, null, null, null, 'timed out', now()) as n;
+
+-- [no-response]
+update public.event_weather set requested_at = now() - interval '31 minutes' where id = $1
+-- params ["9"];
+
+-- [collect]
+select public.forecast_weather_collect() as r;
+
+-- [collect]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["b880d828-6d51-4af8-9c55-d75c47887f1d","market_day","midpoint"];
+
+-- [expires]
+select public.forecast_weather_request('market_day', 'manual', p_event_id := $1, p_truck_id := $2) as r
+-- params ["01b10b70-36b3-42bf-85a8-1e8715edfca6","test-truck"];
+
+-- [expires]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["01b10b70-36b3-42bf-85a8-1e8715edfca6","market_day","manual"];
+
+-- [ims]
+update public.event_weather set expires_at = now() - interval '1 minute' where event_id = $1
+-- params ["01b10b70-36b3-42bf-85a8-1e8715edfca6"];
+
+-- [ims]
+select public.forecast_weather_request('day_before', 'manual', p_event_id := $1, p_truck_id := $2) as r
+-- params ["01b10b70-36b3-42bf-85a8-1e8715edfca6","test-truck"];
+
+-- [ims]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["01b10b70-36b3-42bf-85a8-1e8715edfca6","day_before","manual"];
+
+-- [ims]
+select id, method, url, headers, timeout_milliseconds from net.http_request_queue where id = any($1::bigint[]) order by id
+-- params [["387583"]];
+
+-- [savepoint]
+savepoint fake_response;
+
+-- [304]
+insert into net._http_response (id, status_code, content_type, headers, content, timed_out, error_msg, created)
+values ($1, 304, null, $2::jsonb, '', false, null, now())
+-- params ["387583","{\"Expires\":\"Mon, 30 Nov 2026 10:51:07 GMT\"}"];
+
+-- [304]
+select public.forecast_weather_collect() as r;
+
+-- [304]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["01b10b70-36b3-42bf-85a8-1e8715edfca6","day_before","manual"];
+
+-- [304]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["01b10b70-36b3-42bf-85a8-1e8715edfca6","day_before","evening"];
+
+-- [cap]
+update public.event_weather set expires_at = now() - interval '1 minute' where event_id = $1
+-- params ["4f22d514-d65c-4f98-ae94-2eb5832b3a8f"];
+
+-- [cap]
+select public.forecast_weather_request('market_day', 'manual', p_event_id := $1, p_truck_id := $2, p_max_requests := 0) as r
+-- params ["4f22d514-d65c-4f98-ae94-2eb5832b3a8f","test-truck"];
+
+-- [cap]
+select id, kind, run_slot, status, http_status, lat, lng, window_start, window_end, temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max,
+  wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution, jsonb_array_length(hours) as hours_n, request_id, fetched_at, expires_at, last_modified, error from public.event_weather where event_id = $1 and kind = $2 and run_slot = $3
+-- params ["4f22d514-d65c-4f98-ae94-2eb5832b3a8f","market_day","manual"];
+
+-- [bad-args]
+select public.forecast_weather_request('tomorrow', 'evening') as r;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, author_role, tag, body, language) values ($1, $2, 'owner', 'weather', 'Proof note: rain forecast, took fewer bases.', 'en-GB')
+-- params ["test-truck","01b10b70-36b3-42bf-85a8-1e8715edfca6"];
+
+-- [notes]
+savepoint bad_note;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, body) values ($1, $2, repeat('x', 1001))
+-- params ["test-truck","01b10b70-36b3-42bf-85a8-1e8715edfca6"];
+
+-- [notes]
+rollback to savepoint bad_note;
+
+-- [notes]
+savepoint bad_note;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, body) values ($1, $2, '   ')
+-- params ["test-truck","01b10b70-36b3-42bf-85a8-1e8715edfca6"];
+
+-- [notes]
+rollback to savepoint bad_note;
+
+-- [notes]
+savepoint bad_note;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, tag, body) values ($1, $2, 'rain', 'x')
+-- params ["test-truck","01b10b70-36b3-42bf-85a8-1e8715edfca6"];
+
+-- [notes]
+rollback to savepoint bad_note;
+
+-- [notes]
+savepoint bad_note;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, author_role, body) values ($1, $2, 'customer', 'x')
+-- params ["test-truck","01b10b70-36b3-42bf-85a8-1e8715edfca6"];
+
+-- [notes]
+rollback to savepoint bad_note;
+
+-- [notes]
+savepoint bad_note;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, language, body) values ($1, $2, 'English', 'x')
+-- params ["test-truck","01b10b70-36b3-42bf-85a8-1e8715edfca6"];
+
+-- [notes]
+rollback to savepoint bad_note;
+
+-- [notes]
+savepoint bad_note;
+
+-- [notes]
+insert into public.event_notes (truck_id, event_id, body) values ($1, null, 'x')
+-- params ["test-truck"];
+
+-- [notes]
+rollback to savepoint bad_note;
+
+-- [notes]
+select truck_id, author_role, tag, body, language, deleted_at from public.event_notes where event_id = $1
+-- params ["01b10b70-36b3-42bf-85a8-1e8715edfca6"];
+
+-- [rows]
+select e.venue_name, w.kind, w.run_slot, w.status, w.http_status, w.lat, w.lng, w.temp_min_c, w.temp_mean_c, w.temp_max_c, w.precip_mm,
+  w.wind_ms_max, w.wind_kph_max, w.cloud_pct_mean, w.symbol_code, jsonb_array_length(w.hours) as hours_n, w.error
+from public.event_weather w join public.truck_events e on e.id = w.event_id
+where w.event_id = any($1::uuid[]) order by e.venue_name, w.id
+-- params [["01b10b70-36b3-42bf-85a8-1e8715edfca6","4f22d514-d65c-4f98-ae94-2eb5832b3a8f","8e278126-037d-4535-8884-7fb6c31f0b05","124a1240-c033-497e-8f96-53585cb27a77","b880d828-6d51-4af8-9c55-d75c47887f1d"]];
+
+-- [check]
+rollback;
+
+-- [fingerprint-after]
+set statement_timeout = '10s';
+
+-- [fingerprint-after]
+set lock_timeout = '2s';
+
+-- [fingerprint-after]
+begin;
+
+-- [fingerprint-after]
+set transaction read only;
+
+-- [fingerprint-after]
+select
+  (select count(*) from public.truck_events where truck_id = $1)::int as tk_markets,
+  (select md5(coalesce(string_agg(e::text, '|' order by e.id), '')) from public.truck_events e where e.truck_id = $1) as tk_markets_md5,
+  (select count(*) from public.event_weather)::int as weather_rows,
+  (select md5(coalesce(string_agg(w::text, '|' order by w.event_id, w.updated_at), '')) from public.event_weather w) as weather_md5,
+  to_regclass('public.event_notes') is not null as notes_table,
+  (select count(*) from cron.job where jobname like 'forecast-weather-%')::int as cron_jobs,
+  (select count(*) from net.http_request_queue where url like '%api.met.no%')::int as met_queued
+-- params ["test-truck"];
+
+-- [fingerprint-after]
+select count(*)::int as n, md5(coalesce(string_agg(n::text, '|' order by n.id), '')) as m from public.event_notes n;
+
+-- [fingerprint-after]
+rollback;
+
+-- [after]
+set statement_timeout = '10s';
+
+-- [after]
+set lock_timeout = '2s';
+
+-- [after]
+begin;
+
+-- [after]
+set transaction read only;
+
+-- [after]
+select (select count(*) from net.http_request_queue where id = any($1::bigint[]))::int as queued,
+  (select count(*) from net._http_response where created >= now() - interval '2 hours' and id = any($1::bigint[]))::int as answered
+-- params [[387579,387580,387581,387582,387583]];
+
+-- [after]
+rollback;
+
+
+-- ════ scripts/forecast-2-proofs.cjs --real-fetch — 2026-11-30T09:51:16.844Z ════
+
+-- [real-fetch]
+set statement_timeout = '10s';
+
+-- [real-fetch]
+set lock_timeout = '2s';
+
+-- [real-fetch]
+select e.id, e.truck_id, e.status, to_char(e.event_date, 'YYYY-MM-DD') as event_date, (e.event_date >= (now() at time zone 'UTC')::date) as upcoming,
+  exists (select 1 from public.event_weather w where w.event_id = e.id and w.kind = 'day_before' and w.run_slot = 'manual') as already
+from public.truck_events e where e.id = $1
+-- params ["76f9f1e6-9105-4352-9d72-6cb87c04d2d9"];
+
+-- [real-fetch]
+select public.forecast_weather_request('day_before', 'manual', p_event_id := $1) as r
+-- params ["76f9f1e6-9105-4352-9d72-6cb87c04d2d9"];
+
+-- [real-fetch]
+select public.forecast_weather_collect() as r;
+
+-- [real-fetch]
+select kind, run_slot, status, http_status, round(lat, 2) as lat_2dp, round(lng, 2) as lng_2dp, window_start, window_end,
+  temp_min_c, temp_max_c, temp_mean_c, precip_mm, precip_chance_max, wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, resolution,
+  jsonb_array_length(hours) as hours_n, hours -> 0 -> 'time' as first_hour, hours -> 0 -> 'data' -> 'instant' -> 'details' as first_hour_instant,
+  request_id, requested_at, fetched_at, expires_at, last_modified, error
+from public.event_weather where event_id = $1 and kind = 'day_before' and run_slot = 'manual'
+-- params ["76f9f1e6-9105-4352-9d72-6cb87c04d2d9"];
+
+-- [real-fetch]
+select status_code, content_type, timed_out, error_msg, length(content) as body_chars,
+  (select jsonb_object_agg(key, value) from jsonb_each(headers) where lower(key) in ('expires', 'last-modified', 'content-type', 'server', 'age')) as some_headers
+from net._http_response where created >= $2::timestamptz - interval '1 minute' and id = $1
+-- params ["387584","2026-11-30T09:51:17.067Z"];
+
+
+-- ════ Part 3: after the apply — read-only, through the Supabase MCP (role supabase_read_only_user) ════
+
+-- [pre-flight run 1 stopped by a statement timeout in forecast_weather_collect(): nothing left behind?]
+select to_regclass('public.event_notes') as notes_table,
+  (select count(*) from cron.job where jobname like 'forecast-weather-%') as forecast_jobs,
+  (select count(*) from public.event_weather) as weather_rows,
+  (select count(*) from net.http_request_queue where url like '%api.met.no%') as met_queued,
+  pg_size_pretty(pg_total_relation_size('net._http_response')) as resp_size,
+  (select reltuples::bigint from pg_class where oid = 'net._http_response'::regclass) as resp_rows_est,
+  (select string_agg(indexdef, ' | ') from pg_indexes where schemaname = 'net' and tablename = '_http_response') as resp_indexes;
+
+explain select x.status_code from net._http_response x
+where x.created >= now() - interval '31 minutes' and x.id = 123;
+
+-- [verify the applied objects]
+select
+  (select count(*) from public.event_weather) as weather_rows,
+  (select relrowsecurity from pg_class where oid='public.event_notes'::regclass) as notes_rls,
+  (select count(*) from pg_policy where polrelid='public.event_notes'::regclass) as notes_policies,
+  (select count(*) from information_schema.role_table_grants where table_schema='public' and table_name in ('event_notes','event_weather') and grantee in ('anon','authenticated','PUBLIC')) as public_grants,
+  (select count(*) from public.event_notes) as notes_rows,
+  (select string_agg(p.proname || ':' || p.prosecdef || ':' || coalesce(array_to_string(p.proconfig, ','), ''), ' | ' order by p.proname)
+     from pg_proc p where p.pronamespace='public'::regnamespace and (p.proname like 'forecast_weather%' or p.proname = 'forecast_valid_tz')) as functions,
+  (select string_agg(r.routine_name || '→' || r.grantee, ', ') from information_schema.role_routine_grants r where r.routine_schema='public' and r.routine_name like 'forecast_%' and r.grantee in ('anon','authenticated','PUBLIC')) as fn_public_grants;
+
+select jobid, jobname, schedule, command, active, username from cron.job where jobname like 'forecast-weather-%' order by jobname;
+
+select c.conname, pg_get_constraintdef(c.oid) as def from pg_constraint c where c.conrelid in ('public.event_weather'::regclass, 'public.event_notes'::regclass) order by c.conrelid::regclass::text, 1;
+
+select tablename, indexdef from pg_indexes where schemaname='public' and tablename in ('event_weather','event_notes') order by 1,2;
+
+-- [the real fetch's market: the soonest upcoming confirmed / open one]
+select id, truck_id, event_date, status from public.truck_events
+where status in ('confirmed','open') and event_date >= current_date order by event_date, start_time limit 1;
+
+-- [the live jobs' first runs, and the stored rows (coordinates to 2 decimals)]
+select j.jobname, d.status, d.return_message, d.start_time
+from cron.job_run_details d join cron.job j on j.jobid = d.jobid
+where j.jobname like 'forecast-weather-%' order by d.start_time desc limit 10;
+
+select truck_id, kind, run_slot, status, http_status, round(lat, 2) as lat_2dp, round(lng, 2) as lng_2dp, temp_min_c, temp_mean_c, temp_max_c, precip_mm, wind_ms_max, cloud_pct_mean, symbol_code, jsonb_array_length(hours) as hours_n, fetched_at, error
+from public.event_weather order by id;
+
+-- [the weekly query for Dominic — tried today]
+with m as (
+  select e.id from public.truck_events e
+  where e.status in ('confirmed', 'open', 'closed') and e.truck_id not like 'demo-%'
+    and e.event_date between current_date - 7 and current_date - 1
+)
+select r.kind, r.run_slot,
+  count(distinct m.id) as markets,
+  count(distinct w.event_id) filter (where w.status = 'ok') as got_weather,
+  count(distinct w.event_id) filter (where w.status = 'no_location') as no_coordinates,
+  count(distinct w.event_id) filter (where w.status in ('failed', 'unavailable', 'pending')) as failed,
+  count(distinct m.id) - count(distinct w.event_id) as not_tried
+from m
+cross join (values ('day_before', 'evening'), ('market_day', 'morning'), ('market_day', 'midpoint')) as r(kind, run_slot)
+left join public.event_weather w on w.event_id = m.id and w.kind = r.kind and w.run_slot = r.run_slot and w.provider = 'met_norway'
+group by r.kind, r.run_slot order by 1, 2;
+
+select requested_at::date as day, count(distinct request_id) as requests_to_met,
+  count(*) filter (where status = 'ok') as ok, count(*) filter (where status = 'failed') as failed,
+  count(*) filter (where status = 'no_location') as no_coordinates
+from public.event_weather
+where provider = 'met_norway' and requested_at >= now() - interval '7 days'
+group by 1 order by 1;
+
+-- [the live jobs since the apply]
+select j.jobname, count(*) as runs, count(*) filter (where d.status = 'succeeded') as succeeded, max(d.start_time) as last_run
+from cron.job_run_details d join cron.job j on j.jobid = d.jobid
+where j.jobname like 'forecast-weather-%' group by j.jobname order by 1;

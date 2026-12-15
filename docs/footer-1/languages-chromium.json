@@ -1,0 +1,7922 @@
+[
+ {
+  "loc": "en-GB",
+  "seg": "uk",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Company",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "en-GB",
+  "seg": "uk",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Company",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "en-GB",
+  "seg": "uk",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Company",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "en-GB",
+  "seg": "uk",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Company",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "en-GB",
+  "seg": "uk",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Company",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "en-GB",
+  "seg": "uk",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Company",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "en-GB",
+  "seg": "uk",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Company",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "en-GB",
+  "seg": "uk",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Company",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fr-FR",
+  "seg": "fr",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produit",
+   "Entreprise",
+   "Légal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fr-FR",
+  "seg": "fr",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produit",
+   "Entreprise",
+   "Légal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fr-FR",
+  "seg": "fr",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produit",
+   "Entreprise",
+   "Légal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fr-FR",
+  "seg": "fr",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produit",
+   "Entreprise",
+   "Légal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fr-FR",
+  "seg": "fr",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produit",
+   "Entreprise",
+   "Légal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fr-FR",
+  "seg": "fr",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produit",
+   "Entreprise",
+   "Légal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fr-FR",
+  "seg": "fr",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produit",
+   "Entreprise",
+   "Légal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fr-FR",
+  "seg": "fr",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produit",
+   "Entreprise",
+   "Légal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "de-DE",
+  "seg": "de",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "de-DE",
+  "seg": "de",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "de-DE",
+  "seg": "de",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "de-DE",
+  "seg": "de",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "de-DE",
+  "seg": "de",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "de-DE",
+  "seg": "de",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "de-DE",
+  "seg": "de",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "de-DE",
+  "seg": "de",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Unternehmen",
+   "Rechtliches"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "es-ES",
+  "seg": "es",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Producto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "es-ES",
+  "seg": "es",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Producto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "es-ES",
+  "seg": "es",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Producto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "es-ES",
+  "seg": "es",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Producto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "es-ES",
+  "seg": "es",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Producto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "es-ES",
+  "seg": "es",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Producto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "es-ES",
+  "seg": "es",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Producto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "es-ES",
+  "seg": "es",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Producto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "it-IT",
+  "seg": "it",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Prodotto",
+   "Azienda",
+   "Note legali"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "it-IT",
+  "seg": "it",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Prodotto",
+   "Azienda",
+   "Note legali"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "it-IT",
+  "seg": "it",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Prodotto",
+   "Azienda",
+   "Note legali"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "it-IT",
+  "seg": "it",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Prodotto",
+   "Azienda",
+   "Note legali"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "it-IT",
+  "seg": "it",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Prodotto",
+   "Azienda",
+   "Note legali"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "it-IT",
+  "seg": "it",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Prodotto",
+   "Azienda",
+   "Note legali"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "it-IT",
+  "seg": "it",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Prodotto",
+   "Azienda",
+   "Note legali"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "it-IT",
+  "seg": "it",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Prodotto",
+   "Azienda",
+   "Note legali"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-PT",
+  "seg": "pt",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-PT",
+  "seg": "pt",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-PT",
+  "seg": "pt",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-PT",
+  "seg": "pt",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-PT",
+  "seg": "pt",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-PT",
+  "seg": "pt",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-PT",
+  "seg": "pt",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-PT",
+  "seg": "pt",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nl-NL",
+  "seg": "nl",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Bedrijf",
+   "Juridisch"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nl-NL",
+  "seg": "nl",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Bedrijf",
+   "Juridisch"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nl-NL",
+  "seg": "nl",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Bedrijf",
+   "Juridisch"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nl-NL",
+  "seg": "nl",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Bedrijf",
+   "Juridisch"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nl-NL",
+  "seg": "nl",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Bedrijf",
+   "Juridisch"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nl-NL",
+  "seg": "nl",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Bedrijf",
+   "Juridisch"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nl-NL",
+  "seg": "nl",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Bedrijf",
+   "Juridisch"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nl-NL",
+  "seg": "nl",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Product",
+   "Bedrijf",
+   "Juridisch"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sv-SE",
+  "seg": "se",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Företag",
+   "Juridiskt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sv-SE",
+  "seg": "se",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Företag",
+   "Juridiskt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sv-SE",
+  "seg": "se",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Företag",
+   "Juridiskt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sv-SE",
+  "seg": "se",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Företag",
+   "Juridiskt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sv-SE",
+  "seg": "se",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Företag",
+   "Juridiskt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sv-SE",
+  "seg": "se",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Företag",
+   "Juridiskt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sv-SE",
+  "seg": "se",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Företag",
+   "Juridiskt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sv-SE",
+  "seg": "se",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Företag",
+   "Juridiskt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "da-DK",
+  "seg": "dk",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Virksomhed",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "da-DK",
+  "seg": "dk",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Virksomhed",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "da-DK",
+  "seg": "dk",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Virksomhed",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "da-DK",
+  "seg": "dk",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Virksomhed",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "da-DK",
+  "seg": "dk",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Virksomhed",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "da-DK",
+  "seg": "dk",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Virksomhed",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "da-DK",
+  "seg": "dk",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Virksomhed",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "da-DK",
+  "seg": "dk",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Virksomhed",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nb-NO",
+  "seg": "no",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Selskap",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nb-NO",
+  "seg": "no",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Selskap",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nb-NO",
+  "seg": "no",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Selskap",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nb-NO",
+  "seg": "no",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Selskap",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nb-NO",
+  "seg": "no",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Selskap",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nb-NO",
+  "seg": "no",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Selskap",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nb-NO",
+  "seg": "no",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Selskap",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "nb-NO",
+  "seg": "no",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Selskap",
+   "Juridisk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pl-PL",
+  "seg": "pl",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Firma",
+   "Informacje prawne"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pl-PL",
+  "seg": "pl",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Firma",
+   "Informacje prawne"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pl-PL",
+  "seg": "pl",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Firma",
+   "Informacje prawne"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pl-PL",
+  "seg": "pl",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Firma",
+   "Informacje prawne"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pl-PL",
+  "seg": "pl",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Firma",
+   "Informacje prawne"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pl-PL",
+  "seg": "pl",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Firma",
+   "Informacje prawne"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pl-PL",
+  "seg": "pl",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Firma",
+   "Informacje prawne"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pl-PL",
+  "seg": "pl",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Firma",
+   "Informacje prawne"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "cs-CZ",
+  "seg": "cz",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Společnost",
+   "Právní informace"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "cs-CZ",
+  "seg": "cz",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Společnost",
+   "Právní informace"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "cs-CZ",
+  "seg": "cz",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Společnost",
+   "Právní informace"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "cs-CZ",
+  "seg": "cz",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Společnost",
+   "Právní informace"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "cs-CZ",
+  "seg": "cz",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Společnost",
+   "Právní informace"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "cs-CZ",
+  "seg": "cz",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Společnost",
+   "Právní informace"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "cs-CZ",
+  "seg": "cz",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Společnost",
+   "Právní informace"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "cs-CZ",
+  "seg": "cz",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Společnost",
+   "Právní informace"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hu-HU",
+  "seg": "hu",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Termék",
+   "Cég",
+   "Jogi információk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hu-HU",
+  "seg": "hu",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Termék",
+   "Cég",
+   "Jogi információk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hu-HU",
+  "seg": "hu",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Termék",
+   "Cég",
+   "Jogi információk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hu-HU",
+  "seg": "hu",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Termék",
+   "Cég",
+   "Jogi információk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hu-HU",
+  "seg": "hu",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Termék",
+   "Cég",
+   "Jogi információk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hu-HU",
+  "seg": "hu",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Termék",
+   "Cég",
+   "Jogi információk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hu-HU",
+  "seg": "hu",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Termék",
+   "Cég",
+   "Jogi információk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hu-HU",
+  "seg": "hu",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Termék",
+   "Cég",
+   "Jogi információk"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sk-SK",
+  "seg": "sk",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Spoločnosť",
+   "Právne informácie"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sk-SK",
+  "seg": "sk",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Spoločnosť",
+   "Právne informácie"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sk-SK",
+  "seg": "sk",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Spoločnosť",
+   "Právne informácie"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sk-SK",
+  "seg": "sk",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Spoločnosť",
+   "Právne informácie"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sk-SK",
+  "seg": "sk",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Spoločnosť",
+   "Právne informácie"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sk-SK",
+  "seg": "sk",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Spoločnosť",
+   "Právne informácie"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sk-SK",
+  "seg": "sk",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Spoločnosť",
+   "Právne informácie"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sk-SK",
+  "seg": "sk",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produkt",
+   "Spoločnosť",
+   "Právne informácie"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ro-RO",
+  "seg": "ro",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produs",
+   "Companie",
+   "Informații legale"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ro-RO",
+  "seg": "ro",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produs",
+   "Companie",
+   "Informații legale"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ro-RO",
+  "seg": "ro",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produs",
+   "Companie",
+   "Informații legale"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ro-RO",
+  "seg": "ro",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produs",
+   "Companie",
+   "Informații legale"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ro-RO",
+  "seg": "ro",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produs",
+   "Companie",
+   "Informații legale"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ro-RO",
+  "seg": "ro",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produs",
+   "Companie",
+   "Informații legale"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ro-RO",
+  "seg": "ro",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produs",
+   "Companie",
+   "Informații legale"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ro-RO",
+  "seg": "ro",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produs",
+   "Companie",
+   "Informații legale"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hr-HR",
+  "seg": "hr",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Tvrtka",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hr-HR",
+  "seg": "hr",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Tvrtka",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hr-HR",
+  "seg": "hr",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Tvrtka",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hr-HR",
+  "seg": "hr",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Tvrtka",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hr-HR",
+  "seg": "hr",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Tvrtka",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hr-HR",
+  "seg": "hr",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Tvrtka",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hr-HR",
+  "seg": "hr",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Tvrtka",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hr-HR",
+  "seg": "hr",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Tvrtka",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sl-SI",
+  "seg": "si",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Izdelek",
+   "Podjetje",
+   "Pravno"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sl-SI",
+  "seg": "si",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Izdelek",
+   "Podjetje",
+   "Pravno"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sl-SI",
+  "seg": "si",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Izdelek",
+   "Podjetje",
+   "Pravno"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sl-SI",
+  "seg": "si",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Izdelek",
+   "Podjetje",
+   "Pravno"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sl-SI",
+  "seg": "si",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Izdelek",
+   "Podjetje",
+   "Pravno"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sl-SI",
+  "seg": "si",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Izdelek",
+   "Podjetje",
+   "Pravno"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sl-SI",
+  "seg": "si",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Izdelek",
+   "Podjetje",
+   "Pravno"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sl-SI",
+  "seg": "si",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Izdelek",
+   "Podjetje",
+   "Pravno"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fi-FI",
+  "seg": "fi",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Tuote",
+   "Yritys",
+   "Lakiasiat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fi-FI",
+  "seg": "fi",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Tuote",
+   "Yritys",
+   "Lakiasiat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fi-FI",
+  "seg": "fi",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Tuote",
+   "Yritys",
+   "Lakiasiat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fi-FI",
+  "seg": "fi",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Tuote",
+   "Yritys",
+   "Lakiasiat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fi-FI",
+  "seg": "fi",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Tuote",
+   "Yritys",
+   "Lakiasiat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fi-FI",
+  "seg": "fi",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Tuote",
+   "Yritys",
+   "Lakiasiat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fi-FI",
+  "seg": "fi",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Tuote",
+   "Yritys",
+   "Lakiasiat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "fi-FI",
+  "seg": "fi",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Tuote",
+   "Yritys",
+   "Lakiasiat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "et-EE",
+  "seg": "ee",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Toode",
+   "Ettevõte",
+   "Õiguslik teave"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "et-EE",
+  "seg": "ee",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Toode",
+   "Ettevõte",
+   "Õiguslik teave"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "et-EE",
+  "seg": "ee",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Toode",
+   "Ettevõte",
+   "Õiguslik teave"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "et-EE",
+  "seg": "ee",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Toode",
+   "Ettevõte",
+   "Õiguslik teave"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "et-EE",
+  "seg": "ee",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Toode",
+   "Ettevõte",
+   "Õiguslik teave"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "et-EE",
+  "seg": "ee",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Toode",
+   "Ettevõte",
+   "Õiguslik teave"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "et-EE",
+  "seg": "ee",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Toode",
+   "Ettevõte",
+   "Õiguslik teave"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "et-EE",
+  "seg": "ee",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Toode",
+   "Ettevõte",
+   "Õiguslik teave"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lv-LV",
+  "seg": "lv",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produkts",
+   "Uzņēmums",
+   "Juridiskā informācija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lv-LV",
+  "seg": "lv",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produkts",
+   "Uzņēmums",
+   "Juridiskā informācija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lv-LV",
+  "seg": "lv",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produkts",
+   "Uzņēmums",
+   "Juridiskā informācija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lv-LV",
+  "seg": "lv",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produkts",
+   "Uzņēmums",
+   "Juridiskā informācija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lv-LV",
+  "seg": "lv",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produkts",
+   "Uzņēmums",
+   "Juridiskā informācija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lv-LV",
+  "seg": "lv",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produkts",
+   "Uzņēmums",
+   "Juridiskā informācija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lv-LV",
+  "seg": "lv",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produkts",
+   "Uzņēmums",
+   "Juridiskā informācija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lv-LV",
+  "seg": "lv",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produkts",
+   "Uzņēmums",
+   "Juridiskā informācija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lt-LT",
+  "seg": "lt",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produktas",
+   "Įmonė",
+   "Teisinė informacija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lt-LT",
+  "seg": "lt",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produktas",
+   "Įmonė",
+   "Teisinė informacija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lt-LT",
+  "seg": "lt",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produktas",
+   "Įmonė",
+   "Teisinė informacija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lt-LT",
+  "seg": "lt",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produktas",
+   "Įmonė",
+   "Teisinė informacija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lt-LT",
+  "seg": "lt",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produktas",
+   "Įmonė",
+   "Teisinė informacija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lt-LT",
+  "seg": "lt",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produktas",
+   "Įmonė",
+   "Teisinė informacija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lt-LT",
+  "seg": "lt",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produktas",
+   "Įmonė",
+   "Teisinė informacija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lt-LT",
+  "seg": "lt",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produktas",
+   "Įmonė",
+   "Teisinė informacija"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "el-GR",
+  "seg": "gr",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Προϊόν",
+   "Εταιρεία",
+   "Νομικά"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "el-GR",
+  "seg": "gr",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Προϊόν",
+   "Εταιρεία",
+   "Νομικά"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "el-GR",
+  "seg": "gr",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Προϊόν",
+   "Εταιρεία",
+   "Νομικά"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "el-GR",
+  "seg": "gr",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Προϊόν",
+   "Εταιρεία",
+   "Νομικά"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "el-GR",
+  "seg": "gr",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Προϊόν",
+   "Εταιρεία",
+   "Νομικά"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "el-GR",
+  "seg": "gr",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Προϊόν",
+   "Εταιρεία",
+   "Νομικά"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "el-GR",
+  "seg": "gr",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Προϊόν",
+   "Εταιρεία",
+   "Νομικά"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "el-GR",
+  "seg": "gr",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Προϊόν",
+   "Εταιρεία",
+   "Νομικά"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bg-BG",
+  "seg": "bg",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правна информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bg-BG",
+  "seg": "bg",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правна информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bg-BG",
+  "seg": "bg",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правна информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bg-BG",
+  "seg": "bg",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правна информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bg-BG",
+  "seg": "bg",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правна информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bg-BG",
+  "seg": "bg",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правна информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bg-BG",
+  "seg": "bg",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правна информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bg-BG",
+  "seg": "bg",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правна информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-BR",
+  "seg": "br",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-BR",
+  "seg": "br",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-BR",
+  "seg": "br",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-BR",
+  "seg": "br",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-BR",
+  "seg": "br",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-BR",
+  "seg": "br",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-BR",
+  "seg": "br",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "pt-BR",
+  "seg": "br",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produto",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ms-MY",
+  "seg": "my",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Syarikat",
+   "Perundangan"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ms-MY",
+  "seg": "my",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Syarikat",
+   "Perundangan"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ms-MY",
+  "seg": "my",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Syarikat",
+   "Perundangan"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ms-MY",
+  "seg": "my",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Syarikat",
+   "Perundangan"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ms-MY",
+  "seg": "my",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Syarikat",
+   "Perundangan"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ms-MY",
+  "seg": "my",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Syarikat",
+   "Perundangan"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ms-MY",
+  "seg": "my",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Syarikat",
+   "Perundangan"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ms-MY",
+  "seg": "my",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Syarikat",
+   "Perundangan"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ja-JP",
+  "seg": "jp",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "製品",
+   "会社情報",
+   "法的情報"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ja-JP",
+  "seg": "jp",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "製品",
+   "会社情報",
+   "法的情報"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ja-JP",
+  "seg": "jp",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "製品",
+   "会社情報",
+   "法的情報"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ja-JP",
+  "seg": "jp",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "製品",
+   "会社情報",
+   "法的情報"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ja-JP",
+  "seg": "jp",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "製品",
+   "会社情報",
+   "法的情報"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ja-JP",
+  "seg": "jp",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "製品",
+   "会社情報",
+   "法的情報"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ja-JP",
+  "seg": "jp",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "製品",
+   "会社情報",
+   "法的情報"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ja-JP",
+  "seg": "jp",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "製品",
+   "会社情報",
+   "法的情報"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-HK",
+  "seg": "hk",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-HK",
+  "seg": "hk",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-HK",
+  "seg": "hk",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-HK",
+  "seg": "hk",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-HK",
+  "seg": "hk",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-HK",
+  "seg": "hk",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-HK",
+  "seg": "hk",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-HK",
+  "seg": "hk",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "th-TH",
+  "seg": "th",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "ผลิตภัณฑ์",
+   "บริษัท",
+   "ข้อกฎหมาย"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "th-TH",
+  "seg": "th",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "ผลิตภัณฑ์",
+   "บริษัท",
+   "ข้อกฎหมาย"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "th-TH",
+  "seg": "th",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "ผลิตภัณฑ์",
+   "บริษัท",
+   "ข้อกฎหมาย"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "th-TH",
+  "seg": "th",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "ผลิตภัณฑ์",
+   "บริษัท",
+   "ข้อกฎหมาย"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "th-TH",
+  "seg": "th",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "ผลิตภัณฑ์",
+   "บริษัท",
+   "ข้อกฎหมาย"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "th-TH",
+  "seg": "th",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "ผลิตภัณฑ์",
+   "บริษัท",
+   "ข้อกฎหมาย"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "th-TH",
+  "seg": "th",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "ผลิตภัณฑ์",
+   "บริษัท",
+   "ข้อกฎหมาย"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "th-TH",
+  "seg": "th",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "ผลิตภัณฑ์",
+   "บริษัท",
+   "ข้อกฎหมาย"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ar-AE",
+  "seg": "ae",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "المنتج",
+   "الشركة",
+   "قانوني"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "rtl"
+ },
+ {
+  "loc": "ar-AE",
+  "seg": "ae",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "المنتج",
+   "الشركة",
+   "قانوني"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "rtl"
+ },
+ {
+  "loc": "ar-AE",
+  "seg": "ae",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "المنتج",
+   "الشركة",
+   "قانوني"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "rtl"
+ },
+ {
+  "loc": "ar-AE",
+  "seg": "ae",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "المنتج",
+   "الشركة",
+   "قانوني"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "rtl"
+ },
+ {
+  "loc": "ar-AE",
+  "seg": "ae",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "المنتج",
+   "الشركة",
+   "قانوني"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "rtl"
+ },
+ {
+  "loc": "ar-AE",
+  "seg": "ae",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "المنتج",
+   "الشركة",
+   "قانوني"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "rtl"
+ },
+ {
+  "loc": "ar-AE",
+  "seg": "ae",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "المنتج",
+   "الشركة",
+   "قانوني"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "rtl"
+ },
+ {
+  "loc": "ar-AE",
+  "seg": "ae",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "المنتج",
+   "الشركة",
+   "قانوني"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "rtl"
+ },
+ {
+  "loc": "id-ID",
+  "seg": "id",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Perusahaan",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "id-ID",
+  "seg": "id",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Perusahaan",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "id-ID",
+  "seg": "id",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Perusahaan",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "id-ID",
+  "seg": "id",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Perusahaan",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "id-ID",
+  "seg": "id",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Perusahaan",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "id-ID",
+  "seg": "id",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Perusahaan",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "id-ID",
+  "seg": "id",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Perusahaan",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "id-ID",
+  "seg": "id",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produk",
+   "Perusahaan",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "is-IS",
+  "seg": "is",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Varan",
+   "Fyrirtækið",
+   "Lagalegt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "is-IS",
+  "seg": "is",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Varan",
+   "Fyrirtækið",
+   "Lagalegt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "is-IS",
+  "seg": "is",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Varan",
+   "Fyrirtækið",
+   "Lagalegt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "is-IS",
+  "seg": "is",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Varan",
+   "Fyrirtækið",
+   "Lagalegt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "is-IS",
+  "seg": "is",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Varan",
+   "Fyrirtækið",
+   "Lagalegt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "is-IS",
+  "seg": "is",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Varan",
+   "Fyrirtækið",
+   "Lagalegt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "is-IS",
+  "seg": "is",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Varan",
+   "Fyrirtækið",
+   "Lagalegt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "is-IS",
+  "seg": "is",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Varan",
+   "Fyrirtækið",
+   "Lagalegt"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sr-RS",
+  "seg": "rs",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sr-RS",
+  "seg": "rs",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sr-RS",
+  "seg": "rs",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sr-RS",
+  "seg": "rs",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sr-RS",
+  "seg": "rs",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sr-RS",
+  "seg": "rs",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sr-RS",
+  "seg": "rs",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sr-RS",
+  "seg": "rs",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "tr-TR",
+  "seg": "tr",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Ürün",
+   "Şirket",
+   "Yasal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "tr-TR",
+  "seg": "tr",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Ürün",
+   "Şirket",
+   "Yasal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "tr-TR",
+  "seg": "tr",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Ürün",
+   "Şirket",
+   "Yasal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "tr-TR",
+  "seg": "tr",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Ürün",
+   "Şirket",
+   "Yasal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "tr-TR",
+  "seg": "tr",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Ürün",
+   "Şirket",
+   "Yasal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "tr-TR",
+  "seg": "tr",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Ürün",
+   "Şirket",
+   "Yasal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "tr-TR",
+  "seg": "tr",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Ürün",
+   "Şirket",
+   "Yasal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "tr-TR",
+  "seg": "tr",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Ürün",
+   "Şirket",
+   "Yasal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ko-KR",
+  "seg": "kr",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "제품",
+   "회사",
+   "법적 고지"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ko-KR",
+  "seg": "kr",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "제품",
+   "회사",
+   "법적 고지"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ko-KR",
+  "seg": "kr",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "제품",
+   "회사",
+   "법적 고지"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ko-KR",
+  "seg": "kr",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "제품",
+   "회사",
+   "법적 고지"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ko-KR",
+  "seg": "kr",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "제품",
+   "회사",
+   "법적 고지"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ko-KR",
+  "seg": "kr",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "제품",
+   "회사",
+   "법적 고지"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ko-KR",
+  "seg": "kr",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "제품",
+   "회사",
+   "법적 고지"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ko-KR",
+  "seg": "kr",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "제품",
+   "회사",
+   "법적 고지"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-TW",
+  "seg": "tw",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-TW",
+  "seg": "tw",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-TW",
+  "seg": "tw",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-TW",
+  "seg": "tw",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-TW",
+  "seg": "tw",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-TW",
+  "seg": "tw",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-TW",
+  "seg": "tw",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "zh-TW",
+  "seg": "tw",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "產品",
+   "公司",
+   "法律資訊"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "he-IL",
+  "seg": "il",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "מוצר",
+   "חברה",
+   "משפטי"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "rtl"
+ },
+ {
+  "loc": "he-IL",
+  "seg": "il",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "מוצר",
+   "חברה",
+   "משפטי"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "rtl"
+ },
+ {
+  "loc": "he-IL",
+  "seg": "il",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "מוצר",
+   "חברה",
+   "משפטי"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "rtl"
+ },
+ {
+  "loc": "he-IL",
+  "seg": "il",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "מוצר",
+   "חברה",
+   "משפטי"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "rtl"
+ },
+ {
+  "loc": "he-IL",
+  "seg": "il",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "מוצר",
+   "חברה",
+   "משפטי"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "rtl"
+ },
+ {
+  "loc": "he-IL",
+  "seg": "il",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "מוצר",
+   "חברה",
+   "משפטי"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "rtl"
+ },
+ {
+  "loc": "he-IL",
+  "seg": "il",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "מוצר",
+   "חברה",
+   "משפטי"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "rtl"
+ },
+ {
+  "loc": "he-IL",
+  "seg": "il",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "מוצר",
+   "חברה",
+   "משפטי"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "rtl"
+ },
+ {
+  "loc": "ru-KZ",
+  "seg": "kg",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правовая информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ru-KZ",
+  "seg": "kg",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правовая информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ru-KZ",
+  "seg": "kg",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правовая информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ru-KZ",
+  "seg": "kg",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правовая информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ru-KZ",
+  "seg": "kg",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правовая информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ru-KZ",
+  "seg": "kg",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правовая информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ru-KZ",
+  "seg": "kg",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правовая информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ru-KZ",
+  "seg": "kg",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компания",
+   "Правовая информация"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uk-UA",
+  "seg": "ua",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компанія",
+   "Правова інформація"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uk-UA",
+  "seg": "ua",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компанія",
+   "Правова інформація"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uk-UA",
+  "seg": "ua",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компанія",
+   "Правова інформація"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uk-UA",
+  "seg": "ua",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компанія",
+   "Правова інформація"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uk-UA",
+  "seg": "ua",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компанія",
+   "Правова інформація"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uk-UA",
+  "seg": "ua",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компанія",
+   "Правова інформація"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uk-UA",
+  "seg": "ua",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компанія",
+   "Правова інформація"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uk-UA",
+  "seg": "ua",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Продукт",
+   "Компанія",
+   "Правова інформація"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "kk-KZ",
+  "seg": "kz",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Өнім",
+   "Компания",
+   "Құқықтық ақпарат"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "kk-KZ",
+  "seg": "kz",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Өнім",
+   "Компания",
+   "Құқықтық ақпарат"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "kk-KZ",
+  "seg": "kz",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Өнім",
+   "Компания",
+   "Құқықтық ақпарат"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "kk-KZ",
+  "seg": "kz",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Өнім",
+   "Компания",
+   "Құқықтық ақпарат"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "kk-KZ",
+  "seg": "kz",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Өнім",
+   "Компания",
+   "Құқықтық ақпарат"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "kk-KZ",
+  "seg": "kz",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Өнім",
+   "Компания",
+   "Құқықтық ақпарат"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "kk-KZ",
+  "seg": "kz",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Өнім",
+   "Компания",
+   "Құқықтық ақпарат"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "kk-KZ",
+  "seg": "kz",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Өнім",
+   "Компания",
+   "Құқықтық ақпарат"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uz-UZ",
+  "seg": "uz",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Mahsulot",
+   "Kompaniya",
+   "Huquqiy maʼlumot"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uz-UZ",
+  "seg": "uz",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Mahsulot",
+   "Kompaniya",
+   "Huquqiy maʼlumot"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uz-UZ",
+  "seg": "uz",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Mahsulot",
+   "Kompaniya",
+   "Huquqiy maʼlumot"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uz-UZ",
+  "seg": "uz",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Mahsulot",
+   "Kompaniya",
+   "Huquqiy maʼlumot"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uz-UZ",
+  "seg": "uz",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Mahsulot",
+   "Kompaniya",
+   "Huquqiy maʼlumot"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uz-UZ",
+  "seg": "uz",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Mahsulot",
+   "Kompaniya",
+   "Huquqiy maʼlumot"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uz-UZ",
+  "seg": "uz",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Mahsulot",
+   "Kompaniya",
+   "Huquqiy maʼlumot"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "uz-UZ",
+  "seg": "uz",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Mahsulot",
+   "Kompaniya",
+   "Huquqiy maʼlumot"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "az-AZ",
+  "seg": "az",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Məhsul",
+   "Şirkət",
+   "Hüquqi məlumat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "az-AZ",
+  "seg": "az",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Məhsul",
+   "Şirkət",
+   "Hüquqi məlumat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "az-AZ",
+  "seg": "az",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Məhsul",
+   "Şirkət",
+   "Hüquqi məlumat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "az-AZ",
+  "seg": "az",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Məhsul",
+   "Şirkət",
+   "Hüquqi məlumat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "az-AZ",
+  "seg": "az",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Məhsul",
+   "Şirkət",
+   "Hüquqi məlumat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "az-AZ",
+  "seg": "az",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Məhsul",
+   "Şirkət",
+   "Hüquqi məlumat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "az-AZ",
+  "seg": "az",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Məhsul",
+   "Şirkət",
+   "Hüquqi məlumat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "az-AZ",
+  "seg": "az",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Məhsul",
+   "Şirkət",
+   "Hüquqi məlumat"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ka-GE",
+  "seg": "ge",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "პროდუქტი",
+   "კომპანია",
+   "სამართლებრივი ინფორმაცია"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ka-GE",
+  "seg": "ge",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "პროდუქტი",
+   "კომპანია",
+   "სამართლებრივი ინფორმაცია"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ka-GE",
+  "seg": "ge",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "პროდუქტი",
+   "კომპანია",
+   "სამართლებრივი ინფორმაცია"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ka-GE",
+  "seg": "ge",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "პროდუქტი",
+   "კომპანია",
+   "სამართლებრივი ინფორმაცია"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ka-GE",
+  "seg": "ge",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "პროდუქტი",
+   "კომპანია",
+   "სამართლებრივი ინფორმაცია"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ka-GE",
+  "seg": "ge",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "პროდუქტი",
+   "კომპანია",
+   "სამართლებრივი ინფორმაცია"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ka-GE",
+  "seg": "ge",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "პროდუქტი",
+   "კომპანია",
+   "სამართლებრივი ინფორმაცია"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ka-GE",
+  "seg": "ge",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "პროდუქტი",
+   "კომპანია",
+   "სამართლებრივი ინფორმაცია"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hy-AM",
+  "seg": "am",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Արտադրանք",
+   "Ընկերություն",
+   "Իրավական տեղեկատվություն"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hy-AM",
+  "seg": "am",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Արտադրանք",
+   "Ընկերություն",
+   "Իրավական տեղեկատվություն"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hy-AM",
+  "seg": "am",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Արտադրանք",
+   "Ընկերություն",
+   "Իրավական տեղեկատվություն"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hy-AM",
+  "seg": "am",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Արտադրանք",
+   "Ընկերություն",
+   "Իրավական տեղեկատվություն"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hy-AM",
+  "seg": "am",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Արտադրանք",
+   "Ընկերություն",
+   "Իրավական տեղեկատվություն"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hy-AM",
+  "seg": "am",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Արտադրանք",
+   "Ընկերություն",
+   "Իրավական տեղեկատվություն"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hy-AM",
+  "seg": "am",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Արտադրանք",
+   "Ընկերություն",
+   "Իրավական տեղեկատվություն"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "hy-AM",
+  "seg": "am",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Արտադրանք",
+   "Ընկերություն",
+   "Իրավական տեղեկատվություն"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mn-MN",
+  "seg": "mn",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Бүтээгдэхүүн",
+   "Компани",
+   "Хууль эрх зүй"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mn-MN",
+  "seg": "mn",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Бүтээгдэхүүн",
+   "Компани",
+   "Хууль эрх зүй"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mn-MN",
+  "seg": "mn",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Бүтээгдэхүүн",
+   "Компани",
+   "Хууль эрх зүй"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mn-MN",
+  "seg": "mn",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Бүтээгдэхүүн",
+   "Компани",
+   "Хууль эрх зүй"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mn-MN",
+  "seg": "mn",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Бүтээгдэхүүн",
+   "Компани",
+   "Хууль эрх зүй"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mn-MN",
+  "seg": "mn",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Бүтээгдэхүүн",
+   "Компани",
+   "Хууль эрх зүй"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mn-MN",
+  "seg": "mn",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Бүтээгдэхүүн",
+   "Компани",
+   "Хууль эрх зүй"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mn-MN",
+  "seg": "mn",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Бүтээгдэхүүн",
+   "Компани",
+   "Хууль эрх зүй"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bn-BD",
+  "seg": "bd",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "প্রোডাক্ট",
+   "কোম্পানি",
+   "আইনি"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bn-BD",
+  "seg": "bd",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "প্রোডাক্ট",
+   "কোম্পানি",
+   "আইনি"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bn-BD",
+  "seg": "bd",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "প্রোডাক্ট",
+   "কোম্পানি",
+   "আইনি"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bn-BD",
+  "seg": "bd",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "প্রোডাক্ট",
+   "কোম্পানি",
+   "আইনি"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bn-BD",
+  "seg": "bd",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "প্রোডাক্ট",
+   "কোম্পানি",
+   "আইনি"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bn-BD",
+  "seg": "bd",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "প্রোডাক্ট",
+   "কোম্পানি",
+   "আইনি"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bn-BD",
+  "seg": "bd",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "প্রোডাক্ট",
+   "কোম্পানি",
+   "আইনি"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bn-BD",
+  "seg": "bd",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "প্রোডাক্ট",
+   "কোম্পানি",
+   "আইনি"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ne-NP",
+  "seg": "np",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "प्रोडक्ट",
+   "कम्पनी",
+   "कानुनी"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ne-NP",
+  "seg": "np",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "प्रोडक्ट",
+   "कम्पनी",
+   "कानुनी"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ne-NP",
+  "seg": "np",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "प्रोडक्ट",
+   "कम्पनी",
+   "कानुनी"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ne-NP",
+  "seg": "np",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "प्रोडक्ट",
+   "कम्पनी",
+   "कानुनी"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ne-NP",
+  "seg": "np",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "प्रोडक्ट",
+   "कम्पनी",
+   "कानुनी"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ne-NP",
+  "seg": "np",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "प्रोडक्ट",
+   "कम्पनी",
+   "कानुनी"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ne-NP",
+  "seg": "np",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "प्रोडक्ट",
+   "कम्पनी",
+   "कानुनी"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ne-NP",
+  "seg": "np",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "प्रोडक्ट",
+   "कम्पनी",
+   "कानुनी"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sq-AL",
+  "seg": "al",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Produkti",
+   "Kompania",
+   "Ligjore"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sq-AL",
+  "seg": "al",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Produkti",
+   "Kompania",
+   "Ligjore"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sq-AL",
+  "seg": "al",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Produkti",
+   "Kompania",
+   "Ligjore"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sq-AL",
+  "seg": "al",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Produkti",
+   "Kompania",
+   "Ligjore"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sq-AL",
+  "seg": "al",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Produkti",
+   "Kompania",
+   "Ligjore"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sq-AL",
+  "seg": "al",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Produkti",
+   "Kompania",
+   "Ligjore"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sq-AL",
+  "seg": "al",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Produkti",
+   "Kompania",
+   "Ligjore"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sq-AL",
+  "seg": "al",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Produkti",
+   "Kompania",
+   "Ligjore"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bs-BA",
+  "seg": "ba",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bs-BA",
+  "seg": "ba",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bs-BA",
+  "seg": "ba",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bs-BA",
+  "seg": "ba",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bs-BA",
+  "seg": "ba",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bs-BA",
+  "seg": "ba",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bs-BA",
+  "seg": "ba",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "bs-BA",
+  "seg": "ba",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Proizvod",
+   "Kompanija",
+   "Pravne informacije"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mk-MK",
+  "seg": "mk",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Производ",
+   "Компанија",
+   "Правни информации"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mk-MK",
+  "seg": "mk",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Производ",
+   "Компанија",
+   "Правни информации"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mk-MK",
+  "seg": "mk",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Производ",
+   "Компанија",
+   "Правни информации"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mk-MK",
+  "seg": "mk",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Производ",
+   "Компанија",
+   "Правни информации"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mk-MK",
+  "seg": "mk",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Производ",
+   "Компанија",
+   "Правни информации"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mk-MK",
+  "seg": "mk",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Производ",
+   "Компанија",
+   "Правни информации"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mk-MK",
+  "seg": "mk",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Производ",
+   "Компанија",
+   "Правни информации"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "mk-MK",
+  "seg": "mk",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Производ",
+   "Компанија",
+   "Правни информации"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ca-AD",
+  "seg": "ad",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Producte",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ca-AD",
+  "seg": "ad",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Producte",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ca-AD",
+  "seg": "ad",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Producte",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ca-AD",
+  "seg": "ad",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Producte",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ca-AD",
+  "seg": "ad",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Producte",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ca-AD",
+  "seg": "ad",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Producte",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ca-AD",
+  "seg": "ad",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Producte",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "ca-AD",
+  "seg": "ad",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Producte",
+   "Empresa",
+   "Legal"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sw-TZ",
+  "seg": "tz",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "Bidhaa",
+   "Kampuni",
+   "Kisheria"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sw-TZ",
+  "seg": "tz",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "Bidhaa",
+   "Kampuni",
+   "Kisheria"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sw-TZ",
+  "seg": "tz",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "Bidhaa",
+   "Kampuni",
+   "Kisheria"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sw-TZ",
+  "seg": "tz",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "Bidhaa",
+   "Kampuni",
+   "Kisheria"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sw-TZ",
+  "seg": "tz",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "Bidhaa",
+   "Kampuni",
+   "Kisheria"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sw-TZ",
+  "seg": "tz",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "Bidhaa",
+   "Kampuni",
+   "Kisheria"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sw-TZ",
+  "seg": "tz",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "Bidhaa",
+   "Kampuni",
+   "Kisheria"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "sw-TZ",
+  "seg": "tz",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "Bidhaa",
+   "Kampuni",
+   "Kisheria"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "si-LK",
+  "seg": "lk",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "නිෂ්පාදනය",
+   "සමාගම",
+   "නීතිමය"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "si-LK",
+  "seg": "lk",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "නිෂ්පාදනය",
+   "සමාගම",
+   "නීතිමය"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "si-LK",
+  "seg": "lk",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "නිෂ්පාදනය",
+   "සමාගම",
+   "නීතිමය"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "si-LK",
+  "seg": "lk",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "නිෂ්පාදනය",
+   "සමාගම",
+   "නීතිමය"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "si-LK",
+  "seg": "lk",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "නිෂ්පාදනය",
+   "සමාගම",
+   "නීතිමය"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "si-LK",
+  "seg": "lk",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "නිෂ්පාදනය",
+   "සමාගම",
+   "නීතිමය"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "si-LK",
+  "seg": "lk",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "නිෂ්පාදනය",
+   "සමාගම",
+   "නීතිමය"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "si-LK",
+  "seg": "lk",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "නිෂ්පාදනය",
+   "සමාගම",
+   "නීතිමය"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "km-KH",
+  "seg": "kh",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "ផលិតផល",
+   "ក្រុមហ៊ុន",
+   "ផ្លូវច្បាប់"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "km-KH",
+  "seg": "kh",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "ផលិតផល",
+   "ក្រុមហ៊ុន",
+   "ផ្លូវច្បាប់"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "km-KH",
+  "seg": "kh",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "ផលិតផល",
+   "ក្រុមហ៊ុន",
+   "ផ្លូវច្បាប់"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "km-KH",
+  "seg": "kh",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "ផលិតផល",
+   "ក្រុមហ៊ុន",
+   "ផ្លូវច្បាប់"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "km-KH",
+  "seg": "kh",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "ផលិតផល",
+   "ក្រុមហ៊ុន",
+   "ផ្លូវច្បាប់"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "km-KH",
+  "seg": "kh",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "ផលិតផល",
+   "ក្រុមហ៊ុន",
+   "ផ្លូវច្បាប់"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "km-KH",
+  "seg": "kh",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "ផលិតផល",
+   "ក្រុមហ៊ុន",
+   "ផ្លូវច្បាប់"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "km-KH",
+  "seg": "kh",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "ផលិតផល",
+   "ក្រុមហ៊ុន",
+   "ផ្លូវច្បាប់"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lo-LA",
+  "seg": "la",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "ຜະລິດຕະພັນ",
+   "ບໍລິສັດ",
+   "ກົດໝາຍ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lo-LA",
+  "seg": "la",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "ຜະລິດຕະພັນ",
+   "ບໍລິສັດ",
+   "ກົດໝາຍ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lo-LA",
+  "seg": "la",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "ຜະລິດຕະພັນ",
+   "ບໍລິສັດ",
+   "ກົດໝາຍ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lo-LA",
+  "seg": "la",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "ຜະລິດຕະພັນ",
+   "ບໍລິສັດ",
+   "ກົດໝາຍ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lo-LA",
+  "seg": "la",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "ຜະລິດຕະພັນ",
+   "ບໍລິສັດ",
+   "ກົດໝາຍ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lo-LA",
+  "seg": "la",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "ຜະລິດຕະພັນ",
+   "ບໍລິສັດ",
+   "ກົດໝາຍ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lo-LA",
+  "seg": "la",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "ຜະລິດຕະພັນ",
+   "ບໍລິສັດ",
+   "ກົດໝາຍ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "lo-LA",
+  "seg": "la",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "ຜະລິດຕະພັນ",
+   "ບໍລິສັດ",
+   "ກົດໝາຍ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ },
+ {
+  "loc": "am-ET",
+  "seg": "et",
+  "w": 721,
+  "ok": true,
+  "heads": [
+   "ምርት",
+   "ድርጅት",
+   "ሕጋዊ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 721,
+  "vw": 721,
+  "dir": "ltr"
+ },
+ {
+  "loc": "am-ET",
+  "seg": "et",
+  "w": 768,
+  "ok": true,
+  "heads": [
+   "ምርት",
+   "ድርጅት",
+   "ሕጋዊ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 768,
+  "vw": 768,
+  "dir": "ltr"
+ },
+ {
+  "loc": "am-ET",
+  "seg": "et",
+  "w": 820,
+  "ok": true,
+  "heads": [
+   "ምርት",
+   "ድርጅት",
+   "ሕጋዊ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 820,
+  "vw": 820,
+  "dir": "ltr"
+ },
+ {
+  "loc": "am-ET",
+  "seg": "et",
+  "w": 899,
+  "ok": true,
+  "heads": [
+   "ምርት",
+   "ድርጅት",
+   "ሕጋዊ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 899,
+  "vw": 899,
+  "dir": "ltr"
+ },
+ {
+  "loc": "am-ET",
+  "seg": "et",
+  "w": 900,
+  "ok": true,
+  "heads": [
+   "ምርት",
+   "ድርጅት",
+   "ሕጋዊ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 900,
+  "vw": 900,
+  "dir": "ltr"
+ },
+ {
+  "loc": "am-ET",
+  "seg": "et",
+  "w": 1024,
+  "ok": true,
+  "heads": [
+   "ምርት",
+   "ድርጅት",
+   "ሕጋዊ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1024,
+  "vw": 1024,
+  "dir": "ltr"
+ },
+ {
+  "loc": "am-ET",
+  "seg": "et",
+  "w": 1280,
+  "ok": true,
+  "heads": [
+   "ምርት",
+   "ድርጅት",
+   "ሕጋዊ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1280,
+  "vw": 1280,
+  "dir": "ltr"
+ },
+ {
+  "loc": "am-ET",
+  "seg": "et",
+  "w": 1440,
+  "ok": true,
+  "heads": [
+   "ምርት",
+   "ድርጅት",
+   "ሕጋዊ"
+  ],
+  "oneRow": true,
+  "over": [],
+  "pillHitsCredit": false,
+  "pillInBase": true,
+  "pageSW": 1440,
+  "vw": 1440,
+  "dir": "ltr"
+ }
+]

@@ -1,0 +1,652 @@
+{
+ "mode": "standalone",
+ "results": {
+  "registry": [
+   {
+    "name": "every one of the 58 language bases in LOCALES is classified once (Caveat: 39; not: 19)",
+    "ok": true,
+    "detail": {
+     "missing": [],
+     "both": []
+    }
+   },
+   {
+    "name": "no handwriting entry names a base LOCALES does not have",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "chromium": [
+   {
+    "name": "chalkboard with Save-Data: never armed, (animator inlined in standalone), the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": "final",
+      "cards": []
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "what-it-does with Save-Data: never armed, (animator inlined in standalone), the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": null,
+      "cards": [
+       "final",
+       "final",
+       "final",
+       "final",
+       "final",
+       "final"
+      ]
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "chalkboard with 2G: never armed, (animator inlined in standalone), the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": "final",
+      "cards": []
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "what-it-does with 2G: never armed, (animator inlined in standalone), the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": null,
+      "cards": [
+       "final",
+       "final",
+       "final",
+       "final",
+       "final",
+       "final"
+      ]
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "chalkboard with reduced motion: never armed, (animator inlined in standalone), the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": "final",
+      "cards": []
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "what-it-does with reduced motion: never armed, (animator inlined in standalone), the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": null,
+      "cards": [
+       "final",
+       "final",
+       "final",
+       "final",
+       "final",
+       "final"
+      ]
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "chalkboard at 1440: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "what-it-does at 1440: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "chalkboard at 390: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "what-it-does at 390: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "chalkboard RTL at 1440: mirrored (dir rtl, camOnRight true, cardLeftOfBoard true, arrowScale -1 1, arrowShown true, camInView true)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "camOnRight": true,
+     "cardLeftOfBoard": true,
+     "arrowScale": "-1 1",
+     "arrowShown": true,
+     "camInView": true
+    }
+   },
+   {
+    "name": "what-it-does RTL at 1440: mirrored (dir rtl, phoneLeftOfPost true, arrowScale -1 1, timesRightOfCapacity true, oneColumn false)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneLeftOfPost": true,
+     "arrowScale": "-1 1",
+     "timesRightOfCapacity": true,
+     "oneColumn": false
+    }
+   },
+   {
+    "name": "chalkboard RTL at 390: mirrored (dir rtl, camOnRight true, cardLeftOfBoard false, arrowScale -1 1, arrowShown false, camInView true)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "camOnRight": true,
+     "cardLeftOfBoard": false,
+     "arrowScale": "-1 1",
+     "arrowShown": false,
+     "camInView": true
+    }
+   },
+   {
+    "name": "what-it-does RTL at 390: mirrored (dir rtl, phoneLeftOfPost true, arrowScale -1 1, timesRightOfCapacity false, oneColumn true)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneLeftOfPost": true,
+     "arrowScale": "-1 1",
+     "timesRightOfCapacity": false,
+     "oneColumn": true
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 320: no sideways scroll (320), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 320,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 320: no sideways scroll (320), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 320,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 390: no sideways scroll (390), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 390: no sideways scroll (390), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 760: no sideways scroll (760), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 760,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 760: no sideways scroll (760), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 760,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 940: no sideways scroll (940), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 940,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 940: no sideways scroll (940), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 940,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 1200: no sideways scroll (1200), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1200,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 1200: no sideways scroll (1200), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1200,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 1440: no sideways scroll (1440), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 1440: no sideways scroll (1440), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   }
+  ],
+  "webkit": [
+   {
+    "name": "chalkboard with Save-Data: never armed, (animator inlined in standalone), the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": "final",
+      "cards": []
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "what-it-does with Save-Data: never armed, (animator inlined in standalone), the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": null,
+      "cards": [
+       "final",
+       "final",
+       "final",
+       "final",
+       "final",
+       "final"
+      ]
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "chalkboard with 2G: never armed, (animator inlined in standalone), the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": "final",
+      "cards": []
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "what-it-does with 2G: never armed, (animator inlined in standalone), the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": null,
+      "cards": [
+       "final",
+       "final",
+       "final",
+       "final",
+       "final",
+       "final"
+      ]
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "chalkboard with reduced motion: never armed, (animator inlined in standalone), the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": "final",
+      "cards": []
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "what-it-does with reduced motion: never armed, (animator inlined in standalone), the final state shown",
+    "ok": true,
+    "detail": {
+     "st": {
+      "phase": null,
+      "cards": [
+       "final",
+       "final",
+       "final",
+       "final",
+       "final",
+       "final"
+      ]
+     },
+     "scripts": [],
+     "vis": true
+    }
+   },
+   {
+    "name": "chalkboard at 1440: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "what-it-does at 1440: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "chalkboard at 390: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "what-it-does at 390: CLS 0.0000 while scrolling through it (content-visibility on, the animation playing)",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "chalkboard RTL at 1440: mirrored (dir rtl, camOnRight true, cardLeftOfBoard true, arrowScale -1 1, arrowShown true, camInView true)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "camOnRight": true,
+     "cardLeftOfBoard": true,
+     "arrowScale": "-1 1",
+     "arrowShown": true,
+     "camInView": true
+    }
+   },
+   {
+    "name": "what-it-does RTL at 1440: mirrored (dir rtl, phoneLeftOfPost true, arrowScale -1 1, timesRightOfCapacity true, oneColumn false)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneLeftOfPost": true,
+     "arrowScale": "-1 1",
+     "timesRightOfCapacity": true,
+     "oneColumn": false
+    }
+   },
+   {
+    "name": "chalkboard RTL at 390: mirrored (dir rtl, camOnRight true, cardLeftOfBoard false, arrowScale -1 1, arrowShown false, camInView true)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "camOnRight": true,
+     "cardLeftOfBoard": false,
+     "arrowScale": "-1 1",
+     "arrowShown": false,
+     "camInView": true
+    }
+   },
+   {
+    "name": "what-it-does RTL at 390: mirrored (dir rtl, phoneLeftOfPost true, arrowScale -1 1, timesRightOfCapacity false, oneColumn true)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneLeftOfPost": true,
+     "arrowScale": "-1 1",
+     "timesRightOfCapacity": false,
+     "oneColumn": true
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 320: no sideways scroll (320), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 320,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 320: no sideways scroll (320), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 320,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 390: no sideways scroll (390), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 390: no sideways scroll (390), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 760: no sideways scroll (760), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 760,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 760: no sideways scroll (760), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 760,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 940: no sideways scroll (940), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 940,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 940: no sideways scroll (940), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 940,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 1200: no sideways scroll (1200), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1200,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 1200: no sideways scroll (1200), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1200,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "chalkboard pseudo-localised at 1440: no sideways scroll (1440), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   },
+   {
+    "name": "what-it-does pseudo-localised at 1440: no sideways scroll (1440), no text overflowing its box, nothing outside the section, nothing overlapping",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "overflow": [],
+     "outside": [],
+     "cut": [],
+     "overlap": false
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium": {
+   "cls chalkboard 1440": 0,
+   "cls what-it-does 1440": 0,
+   "cls chalkboard 390": 0,
+   "cls what-it-does 390": 0
+  },
+  "webkit": {
+   "cls chalkboard 1440": 0,
+   "cls what-it-does 1440": 0,
+   "cls chalkboard 390": 0,
+   "cls what-it-does 390": 0
+  }
+ }
+}

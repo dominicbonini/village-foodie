@@ -1,0 +1,3234 @@
+{
+ "uk-320-chromium": {
+  "dir": "ltr",
+  "lang": "en-GB",
+  "vw": 320,
+  "pageScrollWidth": 320,
+  "footerH": 493,
+  "content": {
+   "left": 20,
+   "right": 300
+  },
+  "logo": {
+   "x": 20,
+   "y": 40,
+   "w": 127,
+   "h": 27.92,
+   "r": 147,
+   "b": 67.92
+  },
+  "badges": [
+   {
+    "label": "Download HatchGrab on the App Store",
+    "x": 20,
+    "y": 91.92,
+    "w": 119.66,
+    "h": 40,
+    "r": 139.66,
+    "b": 131.92
+   },
+   {
+    "label": "Get HatchGrab on Google Play",
+    "x": 151.66,
+    "y": 91.92,
+    "w": 134.86,
+    "h": 40,
+    "r": 286.52,
+    "b": 131.92
+   }
+  ],
+  "groups": [
+   {
+    "box": {
+     "x": 20,
+     "y": 167.92,
+     "w": 82.66,
+     "h": 140.44,
+     "r": 102.66,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 20,
+     "y": 167.92,
+     "w": 53.8,
+     "h": 18.72,
+     "r": 73.8,
+     "b": 186.64
+    },
+    "headingText": "Product",
+    "links": [
+     {
+      "text": "Features",
+      "x": 20,
+      "y": 192.23,
+      "w": 58.95,
+      "h": 29.03,
+      "r": 78.95,
+      "b": 221.27,
+      "sw": 59,
+      "cw": 59
+     },
+     {
+      "text": "Pricing",
+      "x": 20,
+      "y": 221.27,
+      "w": 47.02,
+      "h": 29.03,
+      "r": 67.02,
+      "b": 250.3,
+      "sw": 47,
+      "cw": 47
+     },
+     {
+      "text": "FAQ",
+      "x": 20,
+      "y": 250.3,
+      "w": 28.11,
+      "h": 29.03,
+      "r": 48.11,
+      "b": 279.33,
+      "sw": 28,
+      "cw": 28
+     },
+     {
+      "text": "Compare",
+      "x": 20,
+      "y": 279.33,
+      "w": 60.61,
+      "h": 29.03,
+      "r": 80.61,
+      "b": 308.36,
+      "sw": 61,
+      "cw": 61
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 118.66,
+     "y": 167.92,
+     "w": 82.67,
+     "h": 140.44,
+     "r": 201.33,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 118.66,
+     "y": 167.92,
+     "w": 63.84,
+     "h": 18.72,
+     "r": 182.5,
+     "b": 186.64
+    },
+    "headingText": "Company",
+    "links": [
+     {
+      "text": "About",
+      "x": 118.66,
+      "y": 192.23,
+      "w": 40.91,
+      "h": 29.03,
+      "r": 159.56,
+      "b": 221.27,
+      "sw": 41,
+      "cw": 41
+     },
+     {
+      "text": "Contact",
+      "x": 118.66,
+      "y": 221.27,
+      "w": 52.66,
+      "h": 29.03,
+      "r": 171.31,
+      "b": 250.3,
+      "sw": 53,
+      "cw": 53
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 217.33,
+     "y": 167.92,
+     "w": 82.66,
+     "h": 140.44,
+     "r": 299.98,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 217.33,
+     "y": 167.92,
+     "w": 37.7,
+     "h": 18.72,
+     "r": 255.03,
+     "b": 186.64
+    },
+    "headingText": "Legal",
+    "links": [
+     {
+      "text": "Privacy",
+      "x": 217.33,
+      "y": 192.23,
+      "w": 48.84,
+      "h": 29.03,
+      "r": 266.17,
+      "b": 221.27,
+      "sw": 49,
+      "cw": 49
+     },
+     {
+      "text": "Terms",
+      "x": 217.33,
+      "y": 221.27,
+      "w": 41,
+      "h": 29.03,
+      "r": 258.33,
+      "b": 250.3,
+      "sw": 41,
+      "cw": 41
+     }
+    ]
+   }
+  ],
+  "base": {
+   "x": 20,
+   "y": 344.36,
+   "w": 279.98,
+   "h": 64.38,
+   "r": 299.98,
+   "b": 408.73
+  },
+  "copyright": {
+   "x": 70.38,
+   "y": 371.36,
+   "w": 115.03,
+   "h": 15,
+   "r": 185.41,
+   "b": 386.36
+  },
+  "credit": {
+   "x": 71.3,
+   "y": 371.36,
+   "w": 178.3,
+   "h": 34.69,
+   "r": 249.59,
+   "b": 406.05
+  },
+  "baseText": "© 2026 HatchGrabFrom the people behind Village Foodie",
+  "divider": "1px",
+  "pill": {
+   "x": 126.45,
+   "y": 428.73,
+   "w": 67.08,
+   "h": 32,
+   "r": 193.53,
+   "b": 460.73,
+   "globe": true,
+   "flag": false,
+   "text": "GB"
+  },
+  "outside": [],
+  "colours": {
+   "link": "rgb(195, 202, 216)",
+   "heading": "rgb(255, 255, 255)",
+   "base": "rgb(124, 134, 152)",
+   "credit": "rgb(195, 202, 216)",
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  "checks": {
+   "noSidewaysScroll": true,
+   "nothingOutside": true,
+   "badgesOneRow": true,
+   "appStoreAtStart": true,
+   "logoAtStart": true,
+   "columnsSideBySide": true,
+   "columnsMirrored": true,
+   "noLinkOverflow": true,
+   "headingsVisible": true,
+   "order": true,
+   "copyrightCentred": true,
+   "pillCentred": true,
+   "pillGlobe": true
+  }
+ },
+ "uk-375-chromium": {
+  "dir": "ltr",
+  "lang": "en-GB",
+  "vw": 375,
+  "pageScrollWidth": 375,
+  "footerH": 493,
+  "content": {
+   "left": 20,
+   "right": 355
+  },
+  "logo": {
+   "x": 20,
+   "y": 40,
+   "w": 127,
+   "h": 27.92,
+   "r": 147,
+   "b": 67.92
+  },
+  "badges": [
+   {
+    "label": "Download HatchGrab on the App Store",
+    "x": 20,
+    "y": 91.92,
+    "w": 119.66,
+    "h": 40,
+    "r": 139.66,
+    "b": 131.92
+   },
+   {
+    "label": "Get HatchGrab on Google Play",
+    "x": 151.66,
+    "y": 91.92,
+    "w": 134.86,
+    "h": 40,
+    "r": 286.52,
+    "b": 131.92
+   }
+  ],
+  "groups": [
+   {
+    "box": {
+     "x": 20,
+     "y": 167.92,
+     "w": 101,
+     "h": 140.44,
+     "r": 121,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 20,
+     "y": 167.92,
+     "w": 53.8,
+     "h": 18.72,
+     "r": 73.8,
+     "b": 186.64
+    },
+    "headingText": "Product",
+    "links": [
+     {
+      "text": "Features",
+      "x": 20,
+      "y": 192.23,
+      "w": 58.95,
+      "h": 29.03,
+      "r": 78.95,
+      "b": 221.27,
+      "sw": 59,
+      "cw": 59
+     },
+     {
+      "text": "Pricing",
+      "x": 20,
+      "y": 221.27,
+      "w": 47.02,
+      "h": 29.03,
+      "r": 67.02,
+      "b": 250.3,
+      "sw": 47,
+      "cw": 47
+     },
+     {
+      "text": "FAQ",
+      "x": 20,
+      "y": 250.3,
+      "w": 28.11,
+      "h": 29.03,
+      "r": 48.11,
+      "b": 279.33,
+      "sw": 28,
+      "cw": 28
+     },
+     {
+      "text": "Compare",
+      "x": 20,
+      "y": 279.33,
+      "w": 60.61,
+      "h": 29.03,
+      "r": 80.61,
+      "b": 308.36,
+      "sw": 61,
+      "cw": 61
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 137,
+     "y": 167.92,
+     "w": 101,
+     "h": 140.44,
+     "r": 238,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 137,
+     "y": 167.92,
+     "w": 63.84,
+     "h": 18.72,
+     "r": 200.84,
+     "b": 186.64
+    },
+    "headingText": "Company",
+    "links": [
+     {
+      "text": "About",
+      "x": 137,
+      "y": 192.23,
+      "w": 40.91,
+      "h": 29.03,
+      "r": 177.91,
+      "b": 221.27,
+      "sw": 41,
+      "cw": 41
+     },
+     {
+      "text": "Contact",
+      "x": 137,
+      "y": 221.27,
+      "w": 52.66,
+      "h": 29.03,
+      "r": 189.66,
+      "b": 250.3,
+      "sw": 53,
+      "cw": 53
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 254,
+     "y": 167.92,
+     "w": 101,
+     "h": 140.44,
+     "r": 355,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 254,
+     "y": 167.92,
+     "w": 37.7,
+     "h": 18.72,
+     "r": 291.7,
+     "b": 186.64
+    },
+    "headingText": "Legal",
+    "links": [
+     {
+      "text": "Privacy",
+      "x": 254,
+      "y": 192.23,
+      "w": 48.84,
+      "h": 29.03,
+      "r": 302.84,
+      "b": 221.27,
+      "sw": 49,
+      "cw": 49
+     },
+     {
+      "text": "Terms",
+      "x": 254,
+      "y": 221.27,
+      "w": 41,
+      "h": 29.03,
+      "r": 295,
+      "b": 250.3,
+      "sw": 41,
+      "cw": 41
+     }
+    ]
+   }
+  ],
+  "base": {
+   "x": 20,
+   "y": 344.36,
+   "w": 335,
+   "h": 64.38,
+   "r": 355,
+   "b": 408.73
+  },
+  "copyright": {
+   "x": 97.89,
+   "y": 371.36,
+   "w": 115.03,
+   "h": 15,
+   "r": 212.92,
+   "b": 386.36
+  },
+  "credit": {
+   "x": 98.81,
+   "y": 371.36,
+   "w": 178.3,
+   "h": 34.69,
+   "r": 277.11,
+   "b": 406.05
+  },
+  "baseText": "© 2026 HatchGrabFrom the people behind Village Foodie",
+  "divider": "1px",
+  "pill": {
+   "x": 153.95,
+   "y": 428.73,
+   "w": 67.08,
+   "h": 32,
+   "r": 221.03,
+   "b": 460.73,
+   "globe": true,
+   "flag": false,
+   "text": "GB"
+  },
+  "outside": [],
+  "colours": {
+   "link": "rgb(195, 202, 216)",
+   "heading": "rgb(255, 255, 255)",
+   "base": "rgb(124, 134, 152)",
+   "credit": "rgb(195, 202, 216)",
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  "checks": {
+   "noSidewaysScroll": true,
+   "nothingOutside": true,
+   "badgesOneRow": true,
+   "appStoreAtStart": true,
+   "logoAtStart": true,
+   "columnsSideBySide": true,
+   "columnsMirrored": true,
+   "noLinkOverflow": true,
+   "headingsVisible": true,
+   "order": true,
+   "copyrightCentred": true,
+   "pillCentred": true,
+   "pillGlobe": true
+  }
+ },
+ "uk-390-chromium": {
+  "dir": "ltr",
+  "lang": "en-GB",
+  "vw": 390,
+  "pageScrollWidth": 390,
+  "footerH": 493,
+  "content": {
+   "left": 20,
+   "right": 370
+  },
+  "logo": {
+   "x": 20,
+   "y": 40,
+   "w": 127,
+   "h": 27.92,
+   "r": 147,
+   "b": 67.92
+  },
+  "badges": [
+   {
+    "label": "Download HatchGrab on the App Store",
+    "x": 20,
+    "y": 91.92,
+    "w": 119.66,
+    "h": 40,
+    "r": 139.66,
+    "b": 131.92
+   },
+   {
+    "label": "Get HatchGrab on Google Play",
+    "x": 151.66,
+    "y": 91.92,
+    "w": 134.86,
+    "h": 40,
+    "r": 286.52,
+    "b": 131.92
+   }
+  ],
+  "groups": [
+   {
+    "box": {
+     "x": 20,
+     "y": 167.92,
+     "w": 106,
+     "h": 140.44,
+     "r": 126,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 20,
+     "y": 167.92,
+     "w": 53.8,
+     "h": 18.72,
+     "r": 73.8,
+     "b": 186.64
+    },
+    "headingText": "Product",
+    "links": [
+     {
+      "text": "Features",
+      "x": 20,
+      "y": 192.23,
+      "w": 58.95,
+      "h": 29.03,
+      "r": 78.95,
+      "b": 221.27,
+      "sw": 59,
+      "cw": 59
+     },
+     {
+      "text": "Pricing",
+      "x": 20,
+      "y": 221.27,
+      "w": 47.02,
+      "h": 29.03,
+      "r": 67.02,
+      "b": 250.3,
+      "sw": 47,
+      "cw": 47
+     },
+     {
+      "text": "FAQ",
+      "x": 20,
+      "y": 250.3,
+      "w": 28.11,
+      "h": 29.03,
+      "r": 48.11,
+      "b": 279.33,
+      "sw": 28,
+      "cw": 28
+     },
+     {
+      "text": "Compare",
+      "x": 20,
+      "y": 279.33,
+      "w": 60.61,
+      "h": 29.03,
+      "r": 80.61,
+      "b": 308.36,
+      "sw": 61,
+      "cw": 61
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 142,
+     "y": 167.92,
+     "w": 106,
+     "h": 140.44,
+     "r": 248,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 142,
+     "y": 167.92,
+     "w": 63.84,
+     "h": 18.72,
+     "r": 205.84,
+     "b": 186.64
+    },
+    "headingText": "Company",
+    "links": [
+     {
+      "text": "About",
+      "x": 142,
+      "y": 192.23,
+      "w": 40.91,
+      "h": 29.03,
+      "r": 182.91,
+      "b": 221.27,
+      "sw": 41,
+      "cw": 41
+     },
+     {
+      "text": "Contact",
+      "x": 142,
+      "y": 221.27,
+      "w": 52.66,
+      "h": 29.03,
+      "r": 194.66,
+      "b": 250.3,
+      "sw": 53,
+      "cw": 53
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 264,
+     "y": 167.92,
+     "w": 106,
+     "h": 140.44,
+     "r": 370,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 264,
+     "y": 167.92,
+     "w": 37.7,
+     "h": 18.72,
+     "r": 301.7,
+     "b": 186.64
+    },
+    "headingText": "Legal",
+    "links": [
+     {
+      "text": "Privacy",
+      "x": 264,
+      "y": 192.23,
+      "w": 48.84,
+      "h": 29.03,
+      "r": 312.84,
+      "b": 221.27,
+      "sw": 49,
+      "cw": 49
+     },
+     {
+      "text": "Terms",
+      "x": 264,
+      "y": 221.27,
+      "w": 41,
+      "h": 29.03,
+      "r": 305,
+      "b": 250.3,
+      "sw": 41,
+      "cw": 41
+     }
+    ]
+   }
+  ],
+  "base": {
+   "x": 20,
+   "y": 344.36,
+   "w": 350,
+   "h": 64.38,
+   "r": 370,
+   "b": 408.73
+  },
+  "copyright": {
+   "x": 105.39,
+   "y": 371.36,
+   "w": 115.03,
+   "h": 15,
+   "r": 220.42,
+   "b": 386.36
+  },
+  "credit": {
+   "x": 106.31,
+   "y": 371.36,
+   "w": 178.3,
+   "h": 34.69,
+   "r": 284.61,
+   "b": 406.05
+  },
+  "baseText": "© 2026 HatchGrabFrom the people behind Village Foodie",
+  "divider": "1px",
+  "pill": {
+   "x": 161.45,
+   "y": 428.73,
+   "w": 67.08,
+   "h": 32,
+   "r": 228.53,
+   "b": 460.73,
+   "globe": true,
+   "flag": false,
+   "text": "GB"
+  },
+  "outside": [],
+  "colours": {
+   "link": "rgb(195, 202, 216)",
+   "heading": "rgb(255, 255, 255)",
+   "base": "rgb(124, 134, 152)",
+   "credit": "rgb(195, 202, 216)",
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  "checks": {
+   "noSidewaysScroll": true,
+   "nothingOutside": true,
+   "badgesOneRow": true,
+   "appStoreAtStart": true,
+   "logoAtStart": true,
+   "columnsSideBySide": true,
+   "columnsMirrored": true,
+   "noLinkOverflow": true,
+   "headingsVisible": true,
+   "order": true,
+   "copyrightCentred": true,
+   "pillCentred": true,
+   "pillGlobe": true
+  }
+ },
+ "de-320-chromium": {
+  "dir": "ltr",
+  "lang": "de-DE",
+  "vw": 320,
+  "pageScrollWidth": 320,
+  "footerH": 512,
+  "content": {
+   "left": 20,
+   "right": 300
+  },
+  "logo": {
+   "x": 20,
+   "y": 40,
+   "w": 127,
+   "h": 27.92,
+   "r": 147,
+   "b": 67.92
+  },
+  "badges": [
+   {
+    "label": "HatchGrab im App Store laden",
+    "x": 20,
+    "y": 91.92,
+    "w": 119.66,
+    "h": 40,
+    "r": 139.66,
+    "b": 131.92
+   },
+   {
+    "label": "HatchGrab bei Google Play herunterladen",
+    "x": 151.66,
+    "y": 91.92,
+    "w": 134.86,
+    "h": 40,
+    "r": 286.52,
+    "b": 131.92
+   }
+  ],
+  "groups": [
+   {
+    "box": {
+     "x": 20,
+     "y": 167.92,
+     "w": 82.66,
+     "h": 159.88,
+     "r": 102.66,
+     "b": 327.8
+    },
+    "heading": {
+     "x": 20,
+     "y": 167.92,
+     "w": 54.44,
+     "h": 18.72,
+     "r": 74.44,
+     "b": 186.64
+    },
+    "headingText": "Produkt",
+    "links": [
+     {
+      "text": "Funktionen",
+      "x": 20,
+      "y": 192.23,
+      "w": 75.14,
+      "h": 29.03,
+      "r": 95.14,
+      "b": 221.27,
+      "sw": 75,
+      "cw": 75
+     },
+     {
+      "text": "Preise",
+      "x": 20,
+      "y": 221.27,
+      "w": 41.84,
+      "h": 29.03,
+      "r": 61.84,
+      "b": 250.3,
+      "sw": 42,
+      "cw": 42
+     },
+     {
+      "text": "Häufige Fragen",
+      "x": 20,
+      "y": 250.3,
+      "w": 82.66,
+      "h": 48.47,
+      "r": 102.66,
+      "b": 298.77,
+      "sw": 83,
+      "cw": 83
+     },
+     {
+      "text": "Vergleich",
+      "x": 20,
+      "y": 298.77,
+      "w": 63.3,
+      "h": 29.03,
+      "r": 83.3,
+      "b": 327.8,
+      "sw": 63,
+      "cw": 63
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 118.66,
+     "y": 167.92,
+     "w": 82.67,
+     "h": 159.88,
+     "r": 201.33,
+     "b": 327.8
+    },
+    "heading": {
+     "x": 118.66,
+     "y": 167.92,
+     "w": 82.67,
+     "h": 37.44,
+     "r": 201.33,
+     "b": 205.36
+    },
+    "headingText": "Unternehmen",
+    "links": [
+     {
+      "text": "Über uns",
+      "x": 118.66,
+      "y": 210.95,
+      "w": 59.95,
+      "h": 29.03,
+      "r": 178.61,
+      "b": 239.98,
+      "sw": 60,
+      "cw": 60
+     },
+     {
+      "text": "Kontakt",
+      "x": 118.66,
+      "y": 239.98,
+      "w": 52.56,
+      "h": 29.03,
+      "r": 171.22,
+      "b": 269.02,
+      "sw": 53,
+      "cw": 53
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 217.33,
+     "y": 167.92,
+     "w": 82.66,
+     "h": 159.88,
+     "r": 299.98,
+     "b": 327.8
+    },
+    "heading": {
+     "x": 217.33,
+     "y": 167.92,
+     "w": 79.7,
+     "h": 18.72,
+     "r": 297.03,
+     "b": 186.64
+    },
+    "headingText": "Rechtliches",
+    "links": [
+     {
+      "text": "Datenschutz",
+      "x": 217.33,
+      "y": 192.23,
+      "w": 82.66,
+      "h": 48.47,
+      "r": 299.98,
+      "b": 240.7,
+      "sw": 83,
+      "cw": 83
+     },
+     {
+      "text": "AGB",
+      "x": 217.33,
+      "y": 240.7,
+      "w": 29.94,
+      "h": 29.03,
+      "r": 247.27,
+      "b": 269.73,
+      "sw": 30,
+      "cw": 30
+     }
+    ]
+   }
+  ],
+  "base": {
+   "x": 20,
+   "y": 363.8,
+   "w": 279.98,
+   "h": 64.38,
+   "r": 299.98,
+   "b": 428.17
+  },
+  "copyright": {
+   "x": 73.44,
+   "y": 390.8,
+   "w": 115.03,
+   "h": 15,
+   "r": 188.47,
+   "b": 405.8
+  },
+  "credit": {
+   "x": 75.34,
+   "y": 390.8,
+   "w": 171.19,
+   "h": 34.69,
+   "r": 246.53,
+   "b": 425.48
+  },
+  "baseText": "© 2026 HatchGrabVon den Machern von Village Foodie",
+  "divider": "1px",
+  "pill": {
+   "x": 127.03,
+   "y": 448.17,
+   "w": 65.91,
+   "h": 32,
+   "r": 192.94,
+   "b": 480.17,
+   "globe": true,
+   "flag": false,
+   "text": "DE"
+  },
+  "outside": [],
+  "colours": {
+   "link": "rgb(195, 202, 216)",
+   "heading": "rgb(255, 255, 255)",
+   "base": "rgb(124, 134, 152)",
+   "credit": "rgb(195, 202, 216)",
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  "checks": {
+   "noSidewaysScroll": true,
+   "nothingOutside": true,
+   "badgesOneRow": true,
+   "appStoreAtStart": true,
+   "logoAtStart": true,
+   "columnsSideBySide": true,
+   "columnsMirrored": true,
+   "noLinkOverflow": true,
+   "headingsVisible": true,
+   "order": true,
+   "copyrightCentred": true,
+   "pillCentred": true,
+   "pillGlobe": true
+  }
+ },
+ "de-375-chromium": {
+  "dir": "ltr",
+  "lang": "de-DE",
+  "vw": 375,
+  "pageScrollWidth": 375,
+  "footerH": 512,
+  "content": {
+   "left": 20,
+   "right": 355
+  },
+  "logo": {
+   "x": 20,
+   "y": 40,
+   "w": 127,
+   "h": 27.92,
+   "r": 147,
+   "b": 67.92
+  },
+  "badges": [
+   {
+    "label": "HatchGrab im App Store laden",
+    "x": 20,
+    "y": 91.92,
+    "w": 119.66,
+    "h": 40,
+    "r": 139.66,
+    "b": 131.92
+   },
+   {
+    "label": "HatchGrab bei Google Play herunterladen",
+    "x": 151.66,
+    "y": 91.92,
+    "w": 134.86,
+    "h": 40,
+    "r": 286.52,
+    "b": 131.92
+   }
+  ],
+  "groups": [
+   {
+    "box": {
+     "x": 20,
+     "y": 167.92,
+     "w": 101,
+     "h": 159.88,
+     "r": 121,
+     "b": 327.8
+    },
+    "heading": {
+     "x": 20,
+     "y": 167.92,
+     "w": 54.44,
+     "h": 18.72,
+     "r": 74.44,
+     "b": 186.64
+    },
+    "headingText": "Produkt",
+    "links": [
+     {
+      "text": "Funktionen",
+      "x": 20,
+      "y": 192.23,
+      "w": 75.14,
+      "h": 29.03,
+      "r": 95.14,
+      "b": 221.27,
+      "sw": 75,
+      "cw": 75
+     },
+     {
+      "text": "Preise",
+      "x": 20,
+      "y": 221.27,
+      "w": 41.84,
+      "h": 29.03,
+      "r": 61.84,
+      "b": 250.3,
+      "sw": 42,
+      "cw": 42
+     },
+     {
+      "text": "Häufige Fragen",
+      "x": 20,
+      "y": 250.3,
+      "w": 101,
+      "h": 48.47,
+      "r": 121,
+      "b": 298.77,
+      "sw": 101,
+      "cw": 101
+     },
+     {
+      "text": "Vergleich",
+      "x": 20,
+      "y": 298.77,
+      "w": 63.3,
+      "h": 29.03,
+      "r": 83.3,
+      "b": 327.8,
+      "sw": 63,
+      "cw": 63
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 137,
+     "y": 167.92,
+     "w": 101,
+     "h": 159.88,
+     "r": 238,
+     "b": 327.8
+    },
+    "heading": {
+     "x": 137,
+     "y": 167.92,
+     "w": 92.52,
+     "h": 18.72,
+     "r": 229.52,
+     "b": 186.64
+    },
+    "headingText": "Unternehmen",
+    "links": [
+     {
+      "text": "Über uns",
+      "x": 137,
+      "y": 192.23,
+      "w": 59.95,
+      "h": 29.03,
+      "r": 196.95,
+      "b": 221.27,
+      "sw": 60,
+      "cw": 60
+     },
+     {
+      "text": "Kontakt",
+      "x": 137,
+      "y": 221.27,
+      "w": 52.56,
+      "h": 29.03,
+      "r": 189.56,
+      "b": 250.3,
+      "sw": 53,
+      "cw": 53
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 254,
+     "y": 167.92,
+     "w": 101,
+     "h": 159.88,
+     "r": 355,
+     "b": 327.8
+    },
+    "heading": {
+     "x": 254,
+     "y": 167.92,
+     "w": 79.7,
+     "h": 18.72,
+     "r": 333.7,
+     "b": 186.64
+    },
+    "headingText": "Rechtliches",
+    "links": [
+     {
+      "text": "Datenschutz",
+      "x": 254,
+      "y": 192.23,
+      "w": 83.63,
+      "h": 29.03,
+      "r": 337.63,
+      "b": 221.27,
+      "sw": 84,
+      "cw": 84
+     },
+     {
+      "text": "AGB",
+      "x": 254,
+      "y": 221.27,
+      "w": 29.94,
+      "h": 29.03,
+      "r": 283.94,
+      "b": 250.3,
+      "sw": 30,
+      "cw": 30
+     }
+    ]
+   }
+  ],
+  "base": {
+   "x": 20,
+   "y": 363.8,
+   "w": 335,
+   "h": 64.38,
+   "r": 355,
+   "b": 428.17
+  },
+  "copyright": {
+   "x": 100.95,
+   "y": 390.8,
+   "w": 115.03,
+   "h": 15,
+   "r": 215.98,
+   "b": 405.8
+  },
+  "credit": {
+   "x": 102.84,
+   "y": 390.8,
+   "w": 171.2,
+   "h": 34.69,
+   "r": 274.05,
+   "b": 425.48
+  },
+  "baseText": "© 2026 HatchGrabVon den Machern von Village Foodie",
+  "divider": "1px",
+  "pill": {
+   "x": 154.55,
+   "y": 448.17,
+   "w": 65.91,
+   "h": 32,
+   "r": 220.45,
+   "b": 480.17,
+   "globe": true,
+   "flag": false,
+   "text": "DE"
+  },
+  "outside": [],
+  "colours": {
+   "link": "rgb(195, 202, 216)",
+   "heading": "rgb(255, 255, 255)",
+   "base": "rgb(124, 134, 152)",
+   "credit": "rgb(195, 202, 216)",
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  "checks": {
+   "noSidewaysScroll": true,
+   "nothingOutside": true,
+   "badgesOneRow": true,
+   "appStoreAtStart": true,
+   "logoAtStart": true,
+   "columnsSideBySide": true,
+   "columnsMirrored": true,
+   "noLinkOverflow": true,
+   "headingsVisible": true,
+   "order": true,
+   "copyrightCentred": true,
+   "pillCentred": true,
+   "pillGlobe": true
+  }
+ },
+ "de-390-chromium": {
+  "dir": "ltr",
+  "lang": "de-DE",
+  "vw": 390,
+  "pageScrollWidth": 390,
+  "footerH": 473,
+  "content": {
+   "left": 20,
+   "right": 370
+  },
+  "logo": {
+   "x": 20,
+   "y": 40,
+   "w": 127,
+   "h": 27.92,
+   "r": 147,
+   "b": 67.92
+  },
+  "badges": [
+   {
+    "label": "HatchGrab im App Store laden",
+    "x": 20,
+    "y": 91.92,
+    "w": 119.66,
+    "h": 40,
+    "r": 139.66,
+    "b": 131.92
+   },
+   {
+    "label": "HatchGrab bei Google Play herunterladen",
+    "x": 151.66,
+    "y": 91.92,
+    "w": 134.86,
+    "h": 40,
+    "r": 286.52,
+    "b": 131.92
+   }
+  ],
+  "groups": [
+   {
+    "box": {
+     "x": 20,
+     "y": 167.92,
+     "w": 106,
+     "h": 140.44,
+     "r": 126,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 20,
+     "y": 167.92,
+     "w": 54.44,
+     "h": 18.72,
+     "r": 74.44,
+     "b": 186.64
+    },
+    "headingText": "Produkt",
+    "links": [
+     {
+      "text": "Funktionen",
+      "x": 20,
+      "y": 192.23,
+      "w": 75.14,
+      "h": 29.03,
+      "r": 95.14,
+      "b": 221.27,
+      "sw": 75,
+      "cw": 75
+     },
+     {
+      "text": "Preise",
+      "x": 20,
+      "y": 221.27,
+      "w": 41.84,
+      "h": 29.03,
+      "r": 61.84,
+      "b": 250.3,
+      "sw": 42,
+      "cw": 42
+     },
+     {
+      "text": "Häufige Fragen",
+      "x": 20,
+      "y": 250.3,
+      "w": 103.91,
+      "h": 29.03,
+      "r": 123.91,
+      "b": 279.33,
+      "sw": 104,
+      "cw": 104
+     },
+     {
+      "text": "Vergleich",
+      "x": 20,
+      "y": 279.33,
+      "w": 63.3,
+      "h": 29.03,
+      "r": 83.3,
+      "b": 308.36,
+      "sw": 63,
+      "cw": 63
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 142,
+     "y": 167.92,
+     "w": 106,
+     "h": 140.44,
+     "r": 248,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 142,
+     "y": 167.92,
+     "w": 92.52,
+     "h": 18.72,
+     "r": 234.52,
+     "b": 186.64
+    },
+    "headingText": "Unternehmen",
+    "links": [
+     {
+      "text": "Über uns",
+      "x": 142,
+      "y": 192.23,
+      "w": 59.95,
+      "h": 29.03,
+      "r": 201.95,
+      "b": 221.27,
+      "sw": 60,
+      "cw": 60
+     },
+     {
+      "text": "Kontakt",
+      "x": 142,
+      "y": 221.27,
+      "w": 52.56,
+      "h": 29.03,
+      "r": 194.56,
+      "b": 250.3,
+      "sw": 53,
+      "cw": 53
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 264,
+     "y": 167.92,
+     "w": 106,
+     "h": 140.44,
+     "r": 370,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 264,
+     "y": 167.92,
+     "w": 79.7,
+     "h": 18.72,
+     "r": 343.7,
+     "b": 186.64
+    },
+    "headingText": "Rechtliches",
+    "links": [
+     {
+      "text": "Datenschutz",
+      "x": 264,
+      "y": 192.23,
+      "w": 83.63,
+      "h": 29.03,
+      "r": 347.63,
+      "b": 221.27,
+      "sw": 84,
+      "cw": 84
+     },
+     {
+      "text": "AGB",
+      "x": 264,
+      "y": 221.27,
+      "w": 29.94,
+      "h": 29.03,
+      "r": 293.94,
+      "b": 250.3,
+      "sw": 30,
+      "cw": 30
+     }
+    ]
+   }
+  ],
+  "base": {
+   "x": 20,
+   "y": 344.36,
+   "w": 350,
+   "h": 44.69,
+   "r": 370,
+   "b": 389.05
+  },
+  "copyright": {
+   "x": 22.2,
+   "y": 371.36,
+   "w": 115.03,
+   "h": 15,
+   "r": 137.23,
+   "b": 386.36
+  },
+  "credit": {
+   "x": 137.23,
+   "y": 371.36,
+   "w": 230.55,
+   "h": 15,
+   "r": 367.78,
+   "b": 386.36
+  },
+  "baseText": "© 2026 HatchGrabVon den Machern von Village Foodie",
+  "divider": "1px",
+  "pill": {
+   "x": 162.05,
+   "y": 409.05,
+   "w": 65.91,
+   "h": 32,
+   "r": 227.95,
+   "b": 441.05,
+   "globe": true,
+   "flag": false,
+   "text": "DE"
+  },
+  "outside": [],
+  "colours": {
+   "link": "rgb(195, 202, 216)",
+   "heading": "rgb(255, 255, 255)",
+   "base": "rgb(124, 134, 152)",
+   "credit": "rgb(195, 202, 216)",
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  "checks": {
+   "noSidewaysScroll": true,
+   "nothingOutside": true,
+   "badgesOneRow": true,
+   "appStoreAtStart": true,
+   "logoAtStart": true,
+   "columnsSideBySide": true,
+   "columnsMirrored": true,
+   "noLinkOverflow": true,
+   "headingsVisible": true,
+   "order": true,
+   "copyrightCentred": true,
+   "pillCentred": true,
+   "pillGlobe": true
+  }
+ },
+ "ae-320-chromium": {
+  "dir": "rtl",
+  "lang": "ar-AE",
+  "vw": 320,
+  "pageScrollWidth": 320,
+  "footerH": 463,
+  "content": {
+   "left": 20,
+   "right": 300
+  },
+  "logo": {
+   "x": 173,
+   "y": 40,
+   "w": 127,
+   "h": 27.92,
+   "r": 300,
+   "b": 67.92
+  },
+  "badges": [
+   {
+    "label": "نزّل HatchGrab من App Store",
+    "x": 180.34,
+    "y": 91.92,
+    "w": 119.66,
+    "h": 40,
+    "r": 300,
+    "b": 131.92
+   },
+   {
+    "label": "احصل على HatchGrab من Google Play",
+    "x": 33.48,
+    "y": 91.92,
+    "w": 134.86,
+    "h": 40,
+    "r": 168.34,
+    "b": 131.92
+   }
+  ],
+  "groups": [
+   {
+    "box": {
+     "x": 217.34,
+     "y": 167.92,
+     "w": 82.66,
+     "h": 130.84,
+     "r": 300,
+     "b": 298.77
+    },
+    "heading": {
+     "x": 262.28,
+     "y": 167.92,
+     "w": 37.72,
+     "h": 18.72,
+     "r": 300,
+     "b": 186.64
+    },
+    "headingText": "المنتج",
+    "links": [
+     {
+      "text": "المزايا",
+      "x": 267.23,
+      "y": 192.23,
+      "w": 32.77,
+      "h": 29.03,
+      "r": 300,
+      "b": 221.27,
+      "sw": 33,
+      "cw": 33
+     },
+     {
+      "text": "الأسعار",
+      "x": 259.92,
+      "y": 221.27,
+      "w": 40.08,
+      "h": 29.03,
+      "r": 300,
+      "b": 250.3,
+      "sw": 40,
+      "cw": 40
+     },
+     {
+      "text": "الأسئلة الشائعة",
+      "x": 217.34,
+      "y": 250.3,
+      "w": 82.66,
+      "h": 48.47,
+      "r": 300,
+      "b": 298.77,
+      "sw": 83,
+      "cw": 83
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 118.67,
+     "y": 167.92,
+     "w": 82.67,
+     "h": 130.84,
+     "r": 201.34,
+     "b": 298.77
+    },
+    "heading": {
+     "x": 160.22,
+     "y": 167.92,
+     "w": 41.13,
+     "h": 18.72,
+     "r": 201.34,
+     "b": 186.64
+    },
+    "headingText": "الشركة",
+    "links": [
+     {
+      "text": "من نحن",
+      "x": 156.2,
+      "y": 192.23,
+      "w": 45.14,
+      "h": 29.03,
+      "r": 201.34,
+      "b": 221.27,
+      "sw": 45,
+      "cw": 45
+     },
+     {
+      "text": "تواصل معنا",
+      "x": 135.61,
+      "y": 221.27,
+      "w": 65.73,
+      "h": 29.03,
+      "r": 201.34,
+      "b": 250.3,
+      "sw": 66,
+      "cw": 66
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 20.02,
+     "y": 167.92,
+     "w": 82.66,
+     "h": 130.84,
+     "r": 102.67,
+     "b": 298.77
+    },
+    "heading": {
+     "x": 64.23,
+     "y": 167.92,
+     "w": 38.44,
+     "h": 18.72,
+     "r": 102.67,
+     "b": 186.64
+    },
+    "headingText": "قانوني",
+    "links": [
+     {
+      "text": "الخصوصية",
+      "x": 40.48,
+      "y": 192.23,
+      "w": 62.19,
+      "h": 29.03,
+      "r": 102.67,
+      "b": 221.27,
+      "sw": 62,
+      "cw": 62
+     },
+     {
+      "text": "الشروط",
+      "x": 59.77,
+      "y": 221.27,
+      "w": 42.91,
+      "h": 29.03,
+      "r": 102.67,
+      "b": 250.3,
+      "sw": 43,
+      "cw": 43
+     }
+    ]
+   }
+  ],
+  "base": {
+   "x": 20.02,
+   "y": 334.77,
+   "w": 279.98,
+   "h": 44.69,
+   "r": 300,
+   "b": 379.45
+  },
+  "copyright": {
+   "x": 175.17,
+   "y": 361.77,
+   "w": 115.05,
+   "h": 15,
+   "r": 290.22,
+   "b": 376.77
+  },
+  "credit": {
+   "x": 29.78,
+   "y": 361.77,
+   "w": 145.39,
+   "h": 15,
+   "r": 175.17,
+   "b": 376.77
+  },
+  "baseText": "© 2026 HatchGrabمن فريق Village Foodie",
+  "divider": "1px",
+  "pill": {
+   "x": 126.97,
+   "y": 399.45,
+   "w": 66.08,
+   "h": 32,
+   "r": 193.05,
+   "b": 431.45,
+   "globe": true,
+   "flag": false,
+   "text": "AE"
+  },
+  "outside": [],
+  "colours": {
+   "link": "rgb(195, 202, 216)",
+   "heading": "rgb(255, 255, 255)",
+   "base": "rgb(124, 134, 152)",
+   "credit": "rgb(195, 202, 216)",
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  "checks": {
+   "noSidewaysScroll": true,
+   "nothingOutside": true,
+   "badgesOneRow": true,
+   "appStoreAtStart": true,
+   "logoAtStart": true,
+   "columnsSideBySide": true,
+   "columnsMirrored": true,
+   "noLinkOverflow": true,
+   "headingsVisible": true,
+   "order": true,
+   "copyrightCentred": true,
+   "pillCentred": true,
+   "pillGlobe": true
+  }
+ },
+ "ae-375-chromium": {
+  "dir": "rtl",
+  "lang": "ar-AE",
+  "vw": 375,
+  "pageScrollWidth": 375,
+  "footerH": 444,
+  "content": {
+   "left": 20,
+   "right": 355
+  },
+  "logo": {
+   "x": 228,
+   "y": 40,
+   "w": 127,
+   "h": 27.92,
+   "r": 355,
+   "b": 67.92
+  },
+  "badges": [
+   {
+    "label": "نزّل HatchGrab من App Store",
+    "x": 235.34,
+    "y": 91.92,
+    "w": 119.66,
+    "h": 40,
+    "r": 355,
+    "b": 131.92
+   },
+   {
+    "label": "احصل على HatchGrab من Google Play",
+    "x": 88.48,
+    "y": 91.92,
+    "w": 134.86,
+    "h": 40,
+    "r": 223.34,
+    "b": 131.92
+   }
+  ],
+  "groups": [
+   {
+    "box": {
+     "x": 254,
+     "y": 167.92,
+     "w": 101,
+     "h": 111.41,
+     "r": 355,
+     "b": 279.33
+    },
+    "heading": {
+     "x": 317.28,
+     "y": 167.92,
+     "w": 37.72,
+     "h": 18.72,
+     "r": 355,
+     "b": 186.64
+    },
+    "headingText": "المنتج",
+    "links": [
+     {
+      "text": "المزايا",
+      "x": 322.23,
+      "y": 192.23,
+      "w": 32.77,
+      "h": 29.03,
+      "r": 355,
+      "b": 221.27,
+      "sw": 33,
+      "cw": 33
+     },
+     {
+      "text": "الأسعار",
+      "x": 314.92,
+      "y": 221.27,
+      "w": 40.08,
+      "h": 29.03,
+      "r": 355,
+      "b": 250.3,
+      "sw": 40,
+      "cw": 40
+     },
+     {
+      "text": "الأسئلة الشائعة",
+      "x": 270.17,
+      "y": 250.3,
+      "w": 84.83,
+      "h": 29.03,
+      "r": 355,
+      "b": 279.33,
+      "sw": 85,
+      "cw": 85
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 137,
+     "y": 167.92,
+     "w": 101,
+     "h": 111.41,
+     "r": 238,
+     "b": 279.33
+    },
+    "heading": {
+     "x": 196.88,
+     "y": 167.92,
+     "w": 41.13,
+     "h": 18.72,
+     "r": 238,
+     "b": 186.64
+    },
+    "headingText": "الشركة",
+    "links": [
+     {
+      "text": "من نحن",
+      "x": 192.86,
+      "y": 192.23,
+      "w": 45.14,
+      "h": 29.03,
+      "r": 238,
+      "b": 221.27,
+      "sw": 45,
+      "cw": 45
+     },
+     {
+      "text": "تواصل معنا",
+      "x": 172.27,
+      "y": 221.27,
+      "w": 65.73,
+      "h": 29.03,
+      "r": 238,
+      "b": 250.3,
+      "sw": 66,
+      "cw": 66
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 20,
+     "y": 167.92,
+     "w": 101,
+     "h": 111.41,
+     "r": 121,
+     "b": 279.33
+    },
+    "heading": {
+     "x": 82.56,
+     "y": 167.92,
+     "w": 38.44,
+     "h": 18.72,
+     "r": 121,
+     "b": 186.64
+    },
+    "headingText": "قانوني",
+    "links": [
+     {
+      "text": "الخصوصية",
+      "x": 58.81,
+      "y": 192.23,
+      "w": 62.19,
+      "h": 29.03,
+      "r": 121,
+      "b": 221.27,
+      "sw": 62,
+      "cw": 62
+     },
+     {
+      "text": "الشروط",
+      "x": 78.09,
+      "y": 221.27,
+      "w": 42.91,
+      "h": 29.03,
+      "r": 121,
+      "b": 250.3,
+      "sw": 43,
+      "cw": 43
+     }
+    ]
+   }
+  ],
+  "base": {
+   "x": 20,
+   "y": 315.33,
+   "w": 335,
+   "h": 44.69,
+   "r": 355,
+   "b": 360.02
+  },
+  "copyright": {
+   "x": 202.67,
+   "y": 342.33,
+   "w": 115.05,
+   "h": 15,
+   "r": 317.72,
+   "b": 357.33
+  },
+  "credit": {
+   "x": 57.28,
+   "y": 342.33,
+   "w": 145.39,
+   "h": 15,
+   "r": 202.67,
+   "b": 357.33
+  },
+  "baseText": "© 2026 HatchGrabمن فريق Village Foodie",
+  "divider": "1px",
+  "pill": {
+   "x": 154.47,
+   "y": 380.02,
+   "w": 66.08,
+   "h": 32,
+   "r": 220.55,
+   "b": 412.02,
+   "globe": true,
+   "flag": false,
+   "text": "AE"
+  },
+  "outside": [],
+  "colours": {
+   "link": "rgb(195, 202, 216)",
+   "heading": "rgb(255, 255, 255)",
+   "base": "rgb(124, 134, 152)",
+   "credit": "rgb(195, 202, 216)",
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  "checks": {
+   "noSidewaysScroll": true,
+   "nothingOutside": true,
+   "badgesOneRow": true,
+   "appStoreAtStart": true,
+   "logoAtStart": true,
+   "columnsSideBySide": true,
+   "columnsMirrored": true,
+   "noLinkOverflow": true,
+   "headingsVisible": true,
+   "order": true,
+   "copyrightCentred": true,
+   "pillCentred": true,
+   "pillGlobe": true
+  }
+ },
+ "ae-390-chromium": {
+  "dir": "rtl",
+  "lang": "ar-AE",
+  "vw": 390,
+  "pageScrollWidth": 390,
+  "footerH": 444,
+  "content": {
+   "left": 20,
+   "right": 370
+  },
+  "logo": {
+   "x": 243,
+   "y": 40,
+   "w": 127,
+   "h": 27.92,
+   "r": 370,
+   "b": 67.92
+  },
+  "badges": [
+   {
+    "label": "نزّل HatchGrab من App Store",
+    "x": 250.34,
+    "y": 91.92,
+    "w": 119.66,
+    "h": 40,
+    "r": 370,
+    "b": 131.92
+   },
+   {
+    "label": "احصل على HatchGrab من Google Play",
+    "x": 103.48,
+    "y": 91.92,
+    "w": 134.86,
+    "h": 40,
+    "r": 238.34,
+    "b": 131.92
+   }
+  ],
+  "groups": [
+   {
+    "box": {
+     "x": 264,
+     "y": 167.92,
+     "w": 106,
+     "h": 111.41,
+     "r": 370,
+     "b": 279.33
+    },
+    "heading": {
+     "x": 332.28,
+     "y": 167.92,
+     "w": 37.72,
+     "h": 18.72,
+     "r": 370,
+     "b": 186.64
+    },
+    "headingText": "المنتج",
+    "links": [
+     {
+      "text": "المزايا",
+      "x": 337.23,
+      "y": 192.23,
+      "w": 32.77,
+      "h": 29.03,
+      "r": 370,
+      "b": 221.27,
+      "sw": 33,
+      "cw": 33
+     },
+     {
+      "text": "الأسعار",
+      "x": 329.92,
+      "y": 221.27,
+      "w": 40.08,
+      "h": 29.03,
+      "r": 370,
+      "b": 250.3,
+      "sw": 40,
+      "cw": 40
+     },
+     {
+      "text": "الأسئلة الشائعة",
+      "x": 285.17,
+      "y": 250.3,
+      "w": 84.83,
+      "h": 29.03,
+      "r": 370,
+      "b": 279.33,
+      "sw": 85,
+      "cw": 85
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 142,
+     "y": 167.92,
+     "w": 106,
+     "h": 111.41,
+     "r": 248,
+     "b": 279.33
+    },
+    "heading": {
+     "x": 206.88,
+     "y": 167.92,
+     "w": 41.13,
+     "h": 18.72,
+     "r": 248,
+     "b": 186.64
+    },
+    "headingText": "الشركة",
+    "links": [
+     {
+      "text": "من نحن",
+      "x": 202.86,
+      "y": 192.23,
+      "w": 45.14,
+      "h": 29.03,
+      "r": 248,
+      "b": 221.27,
+      "sw": 45,
+      "cw": 45
+     },
+     {
+      "text": "تواصل معنا",
+      "x": 182.27,
+      "y": 221.27,
+      "w": 65.73,
+      "h": 29.03,
+      "r": 248,
+      "b": 250.3,
+      "sw": 66,
+      "cw": 66
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 20,
+     "y": 167.92,
+     "w": 106,
+     "h": 111.41,
+     "r": 126,
+     "b": 279.33
+    },
+    "heading": {
+     "x": 87.56,
+     "y": 167.92,
+     "w": 38.44,
+     "h": 18.72,
+     "r": 126,
+     "b": 186.64
+    },
+    "headingText": "قانوني",
+    "links": [
+     {
+      "text": "الخصوصية",
+      "x": 63.81,
+      "y": 192.23,
+      "w": 62.19,
+      "h": 29.03,
+      "r": 126,
+      "b": 221.27,
+      "sw": 62,
+      "cw": 62
+     },
+     {
+      "text": "الشروط",
+      "x": 83.09,
+      "y": 221.27,
+      "w": 42.91,
+      "h": 29.03,
+      "r": 126,
+      "b": 250.3,
+      "sw": 43,
+      "cw": 43
+     }
+    ]
+   }
+  ],
+  "base": {
+   "x": 20,
+   "y": 315.33,
+   "w": 350,
+   "h": 44.69,
+   "r": 370,
+   "b": 360.02
+  },
+  "copyright": {
+   "x": 210.17,
+   "y": 342.33,
+   "w": 115.05,
+   "h": 15,
+   "r": 325.22,
+   "b": 357.33
+  },
+  "credit": {
+   "x": 64.78,
+   "y": 342.33,
+   "w": 145.39,
+   "h": 15,
+   "r": 210.17,
+   "b": 357.33
+  },
+  "baseText": "© 2026 HatchGrabمن فريق Village Foodie",
+  "divider": "1px",
+  "pill": {
+   "x": 161.97,
+   "y": 380.02,
+   "w": 66.08,
+   "h": 32,
+   "r": 228.05,
+   "b": 412.02,
+   "globe": true,
+   "flag": false,
+   "text": "AE"
+  },
+  "outside": [],
+  "colours": {
+   "link": "rgb(195, 202, 216)",
+   "heading": "rgb(255, 255, 255)",
+   "base": "rgb(124, 134, 152)",
+   "credit": "rgb(195, 202, 216)",
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  "checks": {
+   "noSidewaysScroll": true,
+   "nothingOutside": true,
+   "badgesOneRow": true,
+   "appStoreAtStart": true,
+   "logoAtStart": true,
+   "columnsSideBySide": true,
+   "columnsMirrored": true,
+   "noLinkOverflow": true,
+   "headingsVisible": true,
+   "order": true,
+   "copyrightCentred": true,
+   "pillCentred": true,
+   "pillGlobe": true
+  }
+ },
+ "jp-320-chromium": {
+  "dir": "ltr",
+  "lang": "ja-JP",
+  "vw": 320,
+  "pageScrollWidth": 320,
+  "footerH": 512,
+  "content": {
+   "left": 20,
+   "right": 300
+  },
+  "logo": {
+   "x": 20,
+   "y": 40,
+   "w": 127,
+   "h": 27.92,
+   "r": 147,
+   "b": 67.92
+  },
+  "badges": [
+   {
+    "label": "App StoreでHatchGrabをダウンロード",
+    "x": 20,
+    "y": 91.92,
+    "w": 108.84,
+    "h": 40,
+    "r": 128.84,
+    "b": 131.92
+   },
+   {
+    "label": "Google PlayでHatchGrabを入手",
+    "x": 140.84,
+    "y": 91.92,
+    "w": 134.98,
+    "h": 40,
+    "r": 275.83,
+    "b": 131.92
+   }
+  ],
+  "groups": [
+   {
+    "box": {
+     "x": 20,
+     "y": 167.92,
+     "w": 82.66,
+     "h": 159.88,
+     "r": 102.66,
+     "b": 327.8
+    },
+    "heading": {
+     "x": 20,
+     "y": 167.92,
+     "w": 28.81,
+     "h": 18.72,
+     "r": 48.81,
+     "b": 186.64
+    },
+    "headingText": "製品",
+    "links": [
+     {
+      "text": "機能",
+      "x": 20,
+      "y": 192.23,
+      "w": 28.81,
+      "h": 29.03,
+      "r": 48.81,
+      "b": 221.27,
+      "sw": 29,
+      "cw": 29
+     },
+     {
+      "text": "料金",
+      "x": 20,
+      "y": 221.27,
+      "w": 28.81,
+      "h": 29.03,
+      "r": 48.81,
+      "b": 250.3,
+      "sw": 29,
+      "cw": 29
+     },
+     {
+      "text": "よくある質問",
+      "x": 20,
+      "y": 250.3,
+      "w": 82.66,
+      "h": 48.47,
+      "r": 102.66,
+      "b": 298.77,
+      "sw": 83,
+      "cw": 83
+     },
+     {
+      "text": "比較",
+      "x": 20,
+      "y": 298.77,
+      "w": 28.81,
+      "h": 29.03,
+      "r": 48.81,
+      "b": 327.8,
+      "sw": 29,
+      "cw": 29
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 118.66,
+     "y": 167.92,
+     "w": 82.67,
+     "h": 159.88,
+     "r": 201.33,
+     "b": 327.8
+    },
+    "heading": {
+     "x": 118.66,
+     "y": 167.92,
+     "w": 57.61,
+     "h": 18.72,
+     "r": 176.27,
+     "b": 186.64
+    },
+    "headingText": "会社情報",
+    "links": [
+     {
+      "text": "会社概要",
+      "x": 118.66,
+      "y": 192.23,
+      "w": 57.61,
+      "h": 29.03,
+      "r": 176.27,
+      "b": 221.27,
+      "sw": 58,
+      "cw": 58
+     },
+     {
+      "text": "お問い合わせ",
+      "x": 118.66,
+      "y": 221.27,
+      "w": 82.67,
+      "h": 48.47,
+      "r": 201.33,
+      "b": 269.73,
+      "sw": 83,
+      "cw": 83
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 217.33,
+     "y": 167.92,
+     "w": 82.66,
+     "h": 159.88,
+     "r": 299.98,
+     "b": 327.8
+    },
+    "heading": {
+     "x": 217.33,
+     "y": 167.92,
+     "w": 57.61,
+     "h": 18.72,
+     "r": 274.94,
+     "b": 186.64
+    },
+    "headingText": "法的情報",
+    "links": [
+     {
+      "text": "プライバシー",
+      "x": 217.33,
+      "y": 192.23,
+      "w": 82.66,
+      "h": 48.47,
+      "r": 299.98,
+      "b": 240.7,
+      "sw": 83,
+      "cw": 83
+     },
+     {
+      "text": "利用規約",
+      "x": 217.33,
+      "y": 240.7,
+      "w": 57.61,
+      "h": 29.03,
+      "r": 274.94,
+      "b": 269.73,
+      "sw": 58,
+      "cw": 58
+     }
+    ]
+   }
+  ],
+  "base": {
+   "x": 20,
+   "y": 363.8,
+   "w": 279.98,
+   "h": 64.38,
+   "r": 299.98,
+   "b": 428.17
+  },
+  "copyright": {
+   "x": 76.11,
+   "y": 390.8,
+   "w": 115.03,
+   "h": 15,
+   "r": 191.14,
+   "b": 405.8
+  },
+  "credit": {
+   "x": 60.89,
+   "y": 390.8,
+   "w": 198.2,
+   "h": 34.69,
+   "r": 259.09,
+   "b": 425.48
+  },
+  "baseText": "© 2026 HatchGrabVillage Foodieのチームが運営しています",
+  "divider": "1px",
+  "pill": {
+   "x": 128.95,
+   "y": 448.17,
+   "w": 62.06,
+   "h": 32,
+   "r": 191.02,
+   "b": 480.17,
+   "globe": true,
+   "flag": false,
+   "text": "JP"
+  },
+  "outside": [],
+  "colours": {
+   "link": "rgb(195, 202, 216)",
+   "heading": "rgb(255, 255, 255)",
+   "base": "rgb(124, 134, 152)",
+   "credit": "rgb(195, 202, 216)",
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  "checks": {
+   "noSidewaysScroll": true,
+   "nothingOutside": true,
+   "badgesOneRow": true,
+   "appStoreAtStart": true,
+   "logoAtStart": true,
+   "columnsSideBySide": true,
+   "columnsMirrored": true,
+   "noLinkOverflow": true,
+   "headingsVisible": true,
+   "order": true,
+   "copyrightCentred": true,
+   "pillCentred": true,
+   "pillGlobe": true
+  }
+ },
+ "jp-375-chromium": {
+  "dir": "ltr",
+  "lang": "ja-JP",
+  "vw": 375,
+  "pageScrollWidth": 375,
+  "footerH": 493,
+  "content": {
+   "left": 20,
+   "right": 355
+  },
+  "logo": {
+   "x": 20,
+   "y": 40,
+   "w": 127,
+   "h": 27.92,
+   "r": 147,
+   "b": 67.92
+  },
+  "badges": [
+   {
+    "label": "App StoreでHatchGrabをダウンロード",
+    "x": 20,
+    "y": 91.92,
+    "w": 108.84,
+    "h": 40,
+    "r": 128.84,
+    "b": 131.92
+   },
+   {
+    "label": "Google PlayでHatchGrabを入手",
+    "x": 140.84,
+    "y": 91.92,
+    "w": 134.98,
+    "h": 40,
+    "r": 275.83,
+    "b": 131.92
+   }
+  ],
+  "groups": [
+   {
+    "box": {
+     "x": 20,
+     "y": 167.92,
+     "w": 101,
+     "h": 140.44,
+     "r": 121,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 20,
+     "y": 167.92,
+     "w": 28.81,
+     "h": 18.72,
+     "r": 48.81,
+     "b": 186.64
+    },
+    "headingText": "製品",
+    "links": [
+     {
+      "text": "機能",
+      "x": 20,
+      "y": 192.23,
+      "w": 28.81,
+      "h": 29.03,
+      "r": 48.81,
+      "b": 221.27,
+      "sw": 29,
+      "cw": 29
+     },
+     {
+      "text": "料金",
+      "x": 20,
+      "y": 221.27,
+      "w": 28.81,
+      "h": 29.03,
+      "r": 48.81,
+      "b": 250.3,
+      "sw": 29,
+      "cw": 29
+     },
+     {
+      "text": "よくある質問",
+      "x": 20,
+      "y": 250.3,
+      "w": 86.41,
+      "h": 29.03,
+      "r": 106.41,
+      "b": 279.33,
+      "sw": 86,
+      "cw": 86
+     },
+     {
+      "text": "比較",
+      "x": 20,
+      "y": 279.33,
+      "w": 28.81,
+      "h": 29.03,
+      "r": 48.81,
+      "b": 308.36,
+      "sw": 29,
+      "cw": 29
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 137,
+     "y": 167.92,
+     "w": 101,
+     "h": 140.44,
+     "r": 238,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 137,
+     "y": 167.92,
+     "w": 57.61,
+     "h": 18.72,
+     "r": 194.61,
+     "b": 186.64
+    },
+    "headingText": "会社情報",
+    "links": [
+     {
+      "text": "会社概要",
+      "x": 137,
+      "y": 192.23,
+      "w": 57.61,
+      "h": 29.03,
+      "r": 194.61,
+      "b": 221.27,
+      "sw": 58,
+      "cw": 58
+     },
+     {
+      "text": "お問い合わせ",
+      "x": 137,
+      "y": 221.27,
+      "w": 86.41,
+      "h": 29.03,
+      "r": 223.41,
+      "b": 250.3,
+      "sw": 86,
+      "cw": 86
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 254,
+     "y": 167.92,
+     "w": 101,
+     "h": 140.44,
+     "r": 355,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 254,
+     "y": 167.92,
+     "w": 57.61,
+     "h": 18.72,
+     "r": 311.61,
+     "b": 186.64
+    },
+    "headingText": "法的情報",
+    "links": [
+     {
+      "text": "プライバシー",
+      "x": 254,
+      "y": 192.23,
+      "w": 86.13,
+      "h": 29.03,
+      "r": 340.13,
+      "b": 221.27,
+      "sw": 86,
+      "cw": 86
+     },
+     {
+      "text": "利用規約",
+      "x": 254,
+      "y": 221.27,
+      "w": 57.61,
+      "h": 29.03,
+      "r": 311.61,
+      "b": 250.3,
+      "sw": 58,
+      "cw": 58
+     }
+    ]
+   }
+  ],
+  "base": {
+   "x": 20,
+   "y": 344.36,
+   "w": 335,
+   "h": 64.38,
+   "r": 355,
+   "b": 408.73
+  },
+  "copyright": {
+   "x": 103.61,
+   "y": 371.36,
+   "w": 115.03,
+   "h": 15,
+   "r": 218.64,
+   "b": 386.36
+  },
+  "credit": {
+   "x": 88.39,
+   "y": 371.36,
+   "w": 198.2,
+   "h": 34.69,
+   "r": 286.59,
+   "b": 406.05
+  },
+  "baseText": "© 2026 HatchGrabVillage Foodieのチームが運営しています",
+  "divider": "1px",
+  "pill": {
+   "x": 156.47,
+   "y": 428.73,
+   "w": 62.06,
+   "h": 32,
+   "r": 218.53,
+   "b": 460.73,
+   "globe": true,
+   "flag": false,
+   "text": "JP"
+  },
+  "outside": [],
+  "colours": {
+   "link": "rgb(195, 202, 216)",
+   "heading": "rgb(255, 255, 255)",
+   "base": "rgb(124, 134, 152)",
+   "credit": "rgb(195, 202, 216)",
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  "checks": {
+   "noSidewaysScroll": true,
+   "nothingOutside": true,
+   "badgesOneRow": true,
+   "appStoreAtStart": true,
+   "logoAtStart": true,
+   "columnsSideBySide": true,
+   "columnsMirrored": true,
+   "noLinkOverflow": true,
+   "headingsVisible": true,
+   "order": true,
+   "copyrightCentred": true,
+   "pillCentred": true,
+   "pillGlobe": true
+  }
+ },
+ "jp-390-chromium": {
+  "dir": "ltr",
+  "lang": "ja-JP",
+  "vw": 390,
+  "pageScrollWidth": 390,
+  "footerH": 493,
+  "content": {
+   "left": 20,
+   "right": 370
+  },
+  "logo": {
+   "x": 20,
+   "y": 40,
+   "w": 127,
+   "h": 27.92,
+   "r": 147,
+   "b": 67.92
+  },
+  "badges": [
+   {
+    "label": "App StoreでHatchGrabをダウンロード",
+    "x": 20,
+    "y": 91.92,
+    "w": 108.84,
+    "h": 40,
+    "r": 128.84,
+    "b": 131.92
+   },
+   {
+    "label": "Google PlayでHatchGrabを入手",
+    "x": 140.84,
+    "y": 91.92,
+    "w": 134.98,
+    "h": 40,
+    "r": 275.83,
+    "b": 131.92
+   }
+  ],
+  "groups": [
+   {
+    "box": {
+     "x": 20,
+     "y": 167.92,
+     "w": 106,
+     "h": 140.44,
+     "r": 126,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 20,
+     "y": 167.92,
+     "w": 28.81,
+     "h": 18.72,
+     "r": 48.81,
+     "b": 186.64
+    },
+    "headingText": "製品",
+    "links": [
+     {
+      "text": "機能",
+      "x": 20,
+      "y": 192.23,
+      "w": 28.81,
+      "h": 29.03,
+      "r": 48.81,
+      "b": 221.27,
+      "sw": 29,
+      "cw": 29
+     },
+     {
+      "text": "料金",
+      "x": 20,
+      "y": 221.27,
+      "w": 28.81,
+      "h": 29.03,
+      "r": 48.81,
+      "b": 250.3,
+      "sw": 29,
+      "cw": 29
+     },
+     {
+      "text": "よくある質問",
+      "x": 20,
+      "y": 250.3,
+      "w": 86.41,
+      "h": 29.03,
+      "r": 106.41,
+      "b": 279.33,
+      "sw": 86,
+      "cw": 86
+     },
+     {
+      "text": "比較",
+      "x": 20,
+      "y": 279.33,
+      "w": 28.81,
+      "h": 29.03,
+      "r": 48.81,
+      "b": 308.36,
+      "sw": 29,
+      "cw": 29
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 142,
+     "y": 167.92,
+     "w": 106,
+     "h": 140.44,
+     "r": 248,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 142,
+     "y": 167.92,
+     "w": 57.61,
+     "h": 18.72,
+     "r": 199.61,
+     "b": 186.64
+    },
+    "headingText": "会社情報",
+    "links": [
+     {
+      "text": "会社概要",
+      "x": 142,
+      "y": 192.23,
+      "w": 57.61,
+      "h": 29.03,
+      "r": 199.61,
+      "b": 221.27,
+      "sw": 58,
+      "cw": 58
+     },
+     {
+      "text": "お問い合わせ",
+      "x": 142,
+      "y": 221.27,
+      "w": 86.41,
+      "h": 29.03,
+      "r": 228.41,
+      "b": 250.3,
+      "sw": 86,
+      "cw": 86
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 264,
+     "y": 167.92,
+     "w": 106,
+     "h": 140.44,
+     "r": 370,
+     "b": 308.36
+    },
+    "heading": {
+     "x": 264,
+     "y": 167.92,
+     "w": 57.61,
+     "h": 18.72,
+     "r": 321.61,
+     "b": 186.64
+    },
+    "headingText": "法的情報",
+    "links": [
+     {
+      "text": "プライバシー",
+      "x": 264,
+      "y": 192.23,
+      "w": 86.13,
+      "h": 29.03,
+      "r": 350.13,
+      "b": 221.27,
+      "sw": 86,
+      "cw": 86
+     },
+     {
+      "text": "利用規約",
+      "x": 264,
+      "y": 221.27,
+      "w": 57.61,
+      "h": 29.03,
+      "r": 321.61,
+      "b": 250.3,
+      "sw": 58,
+      "cw": 58
+     }
+    ]
+   }
+  ],
+  "base": {
+   "x": 20,
+   "y": 344.36,
+   "w": 350,
+   "h": 64.38,
+   "r": 370,
+   "b": 408.73
+  },
+  "copyright": {
+   "x": 111.11,
+   "y": 371.36,
+   "w": 115.03,
+   "h": 15,
+   "r": 226.14,
+   "b": 386.36
+  },
+  "credit": {
+   "x": 95.89,
+   "y": 371.36,
+   "w": 198.2,
+   "h": 34.69,
+   "r": 294.09,
+   "b": 406.05
+  },
+  "baseText": "© 2026 HatchGrabVillage Foodieのチームが運営しています",
+  "divider": "1px",
+  "pill": {
+   "x": 163.97,
+   "y": 428.73,
+   "w": 62.06,
+   "h": 32,
+   "r": 226.03,
+   "b": 460.73,
+   "globe": true,
+   "flag": false,
+   "text": "JP"
+  },
+  "outside": [],
+  "colours": {
+   "link": "rgb(195, 202, 216)",
+   "heading": "rgb(255, 255, 255)",
+   "base": "rgb(124, 134, 152)",
+   "credit": "rgb(195, 202, 216)",
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  "checks": {
+   "noSidewaysScroll": true,
+   "nothingOutside": true,
+   "badgesOneRow": true,
+   "appStoreAtStart": true,
+   "logoAtStart": true,
+   "columnsSideBySide": true,
+   "columnsMirrored": true,
+   "noLinkOverflow": true,
+   "headingsVisible": true,
+   "order": true,
+   "copyrightCentred": true,
+   "pillCentred": true,
+   "pillGlobe": true
+  }
+ },
+ "uk-1512-chromium": {
+  "dir": "ltr",
+  "lang": "en-GB",
+  "vw": 1512,
+  "pageScrollWidth": 1512,
+  "footerH": 325,
+  "content": {
+   "left": 226,
+   "right": 1286
+  },
+  "logo": {
+   "x": 226,
+   "y": 48,
+   "w": 181.91,
+   "h": 40,
+   "r": 407.91,
+   "b": 88
+  },
+  "badges": [
+   {
+    "label": "Download HatchGrab on the App Store",
+    "x": 226,
+    "y": 108,
+    "w": 119.66,
+    "h": 40,
+    "r": 345.66,
+    "b": 148
+   },
+   {
+    "label": "Get HatchGrab on Google Play",
+    "x": 365.66,
+    "y": 108,
+    "w": 134.86,
+    "h": 40,
+    "r": 500.52,
+    "b": 148
+   }
+  ],
+  "groups": [
+   {
+    "box": {
+     "x": 704.58,
+     "y": 48,
+     "w": 60.61,
+     "h": 147.66,
+     "r": 765.19,
+     "b": 195.66
+    },
+    "heading": {
+     "x": 704.58,
+     "y": 48,
+     "w": 53.8,
+     "h": 18.72,
+     "r": 758.38,
+     "b": 66.72
+    },
+    "headingText": "Product",
+    "links": [
+     {
+      "text": "Features",
+      "x": 704.58,
+      "y": 81.91,
+      "w": 58.95,
+      "h": 19.44,
+      "r": 763.53,
+      "b": 101.34,
+      "sw": 59,
+      "cw": 59
+     },
+     {
+      "text": "Pricing",
+      "x": 704.58,
+      "y": 113.34,
+      "w": 47.02,
+      "h": 19.44,
+      "r": 751.59,
+      "b": 132.78,
+      "sw": 47,
+      "cw": 47
+     },
+     {
+      "text": "FAQ",
+      "x": 704.58,
+      "y": 144.78,
+      "w": 28.11,
+      "h": 19.44,
+      "r": 732.69,
+      "b": 164.22,
+      "sw": 28,
+      "cw": 28
+     },
+     {
+      "text": "Compare",
+      "x": 704.58,
+      "y": 176.22,
+      "w": 60.61,
+      "h": 19.44,
+      "r": 765.19,
+      "b": 195.66,
+      "sw": 61,
+      "cw": 61
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 969.25,
+     "y": 48,
+     "w": 63.84,
+     "h": 147.66,
+     "r": 1033.09,
+     "b": 195.66
+    },
+    "heading": {
+     "x": 969.25,
+     "y": 48,
+     "w": 63.84,
+     "h": 18.72,
+     "r": 1033.09,
+     "b": 66.72
+    },
+    "headingText": "Company",
+    "links": [
+     {
+      "text": "About",
+      "x": 969.25,
+      "y": 81.91,
+      "w": 40.91,
+      "h": 19.44,
+      "r": 1010.16,
+      "b": 101.34,
+      "sw": 41,
+      "cw": 41
+     },
+     {
+      "text": "Contact",
+      "x": 969.25,
+      "y": 113.34,
+      "w": 52.66,
+      "h": 19.44,
+      "r": 1021.91,
+      "b": 132.78,
+      "sw": 53,
+      "cw": 53
+     }
+    ]
+   },
+   {
+    "box": {
+     "x": 1237.16,
+     "y": 48,
+     "w": 48.84,
+     "h": 147.66,
+     "r": 1286,
+     "b": 195.66
+    },
+    "heading": {
+     "x": 1237.16,
+     "y": 48,
+     "w": 37.7,
+     "h": 18.72,
+     "r": 1274.86,
+     "b": 66.72
+    },
+    "headingText": "Legal",
+    "links": [
+     {
+      "text": "Privacy",
+      "x": 1237.16,
+      "y": 81.91,
+      "w": 48.84,
+      "h": 19.44,
+      "r": 1286,
+      "b": 101.34,
+      "sw": 49,
+      "cw": 49
+     },
+     {
+      "text": "Terms",
+      "x": 1237.16,
+      "y": 113.34,
+      "w": 41,
+      "h": 19.44,
+      "r": 1278.16,
+      "b": 132.78,
+      "sw": 41,
+      "cw": 41
+     }
+    ]
+   }
+  ],
+  "base": {
+   "x": 226,
+   "y": 234.05,
+   "w": 1060,
+   "h": 55.41,
+   "r": 1286,
+   "b": 289.45
+  },
+  "copyright": {
+   "x": 226,
+   "y": 263.27,
+   "w": 115.03,
+   "h": 20.34,
+   "r": 341.03,
+   "b": 283.61
+  },
+  "credit": {
+   "x": 638.33,
+   "y": 263.27,
+   "w": 235.34,
+   "h": 20.34,
+   "r": 873.67,
+   "b": 283.61
+  },
+  "baseText": "© 2026 HatchGrab From the people behind Village Foodie",
+  "divider": "1px",
+  "pill": {
+   "x": 1218.92,
+   "y": 257.45,
+   "w": 67.08,
+   "h": 32,
+   "r": 1286,
+   "b": 289.45,
+   "globe": true,
+   "flag": false,
+   "text": "GB"
+  },
+  "outside": [],
+  "colours": {
+   "link": "rgb(195, 202, 216)",
+   "heading": "rgb(255, 255, 255)",
+   "base": "rgb(124, 134, 152)",
+   "credit": "rgb(195, 202, 216)",
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  "checks": {
+   "noSidewaysScroll": true,
+   "nothingOutside": true
+  }
+ }
+}

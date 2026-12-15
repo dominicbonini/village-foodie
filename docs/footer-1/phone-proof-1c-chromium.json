@@ -1,0 +1,522 @@
+[
+ {
+  "name": "_uk-360",
+  "size": "360x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_uk-390",
+  "size": "390x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_uk-430",
+  "size": "430x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_uk-720",
+  "size": "720x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_de-360",
+  "size": "360x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Produkt",
+   "h2:Unternehmen",
+   "h2:Rechtliches"
+  ]
+ },
+ {
+  "name": "_de-390",
+  "size": "390x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Produkt",
+   "h2:Unternehmen",
+   "h2:Rechtliches"
+  ]
+ },
+ {
+  "name": "_de-430",
+  "size": "430x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Produkt",
+   "h2:Unternehmen",
+   "h2:Rechtliches"
+  ]
+ },
+ {
+  "name": "_de-720",
+  "size": "720x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Produkt",
+   "h2:Unternehmen",
+   "h2:Rechtliches"
+  ]
+ },
+ {
+  "name": "_fr-360",
+  "size": "360x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Produit",
+   "h2:Entreprise",
+   "h2:Légal"
+  ]
+ },
+ {
+  "name": "_fr-390",
+  "size": "390x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Produit",
+   "h2:Entreprise",
+   "h2:Légal"
+  ]
+ },
+ {
+  "name": "_fr-430",
+  "size": "430x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Produit",
+   "h2:Entreprise",
+   "h2:Légal"
+  ]
+ },
+ {
+  "name": "_fr-720",
+  "size": "720x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Produit",
+   "h2:Entreprise",
+   "h2:Légal"
+  ]
+ },
+ {
+  "name": "_ae-360",
+  "size": "360x331",
+  "pixelsDifferent": 0,
+  "boxesCompared": 15,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:المنتج",
+   "h2:الشركة",
+   "h2:قانوني"
+  ]
+ },
+ {
+  "name": "_ae-390",
+  "size": "390x331",
+  "pixelsDifferent": 0,
+  "boxesCompared": 15,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:المنتج",
+   "h2:الشركة",
+   "h2:قانوني"
+  ]
+ },
+ {
+  "name": "_ae-430",
+  "size": "430x331",
+  "pixelsDifferent": 0,
+  "boxesCompared": 15,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:المنتج",
+   "h2:الشركة",
+   "h2:قانوني"
+  ]
+ },
+ {
+  "name": "_ae-720",
+  "size": "720x331",
+  "pixelsDifferent": 0,
+  "boxesCompared": 15,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:المنتج",
+   "h2:الشركة",
+   "h2:قانوني"
+  ]
+ },
+ {
+  "name": "_kr-360",
+  "size": "360x331",
+  "pixelsDifferent": 0,
+  "boxesCompared": 15,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:제품",
+   "h2:회사",
+   "h2:법적 고지"
+  ]
+ },
+ {
+  "name": "_kr-390",
+  "size": "390x331",
+  "pixelsDifferent": 0,
+  "boxesCompared": 15,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:제품",
+   "h2:회사",
+   "h2:법적 고지"
+  ]
+ },
+ {
+  "name": "_kr-430",
+  "size": "430x331",
+  "pixelsDifferent": 0,
+  "boxesCompared": 15,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:제품",
+   "h2:회사",
+   "h2:법적 고지"
+  ]
+ },
+ {
+  "name": "_kr-720",
+  "size": "720x331",
+  "pixelsDifferent": 0,
+  "boxesCompared": 15,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:제품",
+   "h2:회사",
+   "h2:법적 고지"
+  ]
+ },
+ {
+  "name": "_il-360",
+  "size": "360x331",
+  "pixelsDifferent": 0,
+  "boxesCompared": 15,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:מוצר",
+   "h2:חברה",
+   "h2:משפטי"
+  ]
+ },
+ {
+  "name": "_il-390",
+  "size": "390x331",
+  "pixelsDifferent": 0,
+  "boxesCompared": 15,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:מוצר",
+   "h2:חברה",
+   "h2:משפטי"
+  ]
+ },
+ {
+  "name": "_il-430",
+  "size": "430x331",
+  "pixelsDifferent": 0,
+  "boxesCompared": 15,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:מוצר",
+   "h2:חברה",
+   "h2:משפטי"
+  ]
+ },
+ {
+  "name": "_il-720",
+  "size": "720x331",
+  "pixelsDifferent": 0,
+  "boxesCompared": 15,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:מוצר",
+   "h2:חברה",
+   "h2:משפטי"
+  ]
+ },
+ {
+  "name": "_uk_features-360",
+  "size": "360x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_uk_features-390",
+  "size": "390x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_uk_features-430",
+  "size": "430x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_uk_features-720",
+  "size": "720x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_about-360",
+  "size": "360x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_about-390",
+  "size": "390x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_about-430",
+  "size": "430x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_about-720",
+  "size": "720x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_contact-360",
+  "size": "360x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_contact-390",
+  "size": "390x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_contact-430",
+  "size": "430x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_contact-720",
+  "size": "720x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_privacy-360",
+  "size": "360x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_privacy-390",
+  "size": "390x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_privacy-430",
+  "size": "430x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ },
+ {
+  "name": "_privacy-720",
+  "size": "720x375",
+  "pixelsDifferent": 0,
+  "boxesCompared": 16,
+  "moved": [],
+  "extraVisible": [],
+  "newTiny": [
+   "h2:Product",
+   "h2:Company",
+   "h2:Legal"
+  ]
+ }
+]

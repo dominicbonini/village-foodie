@@ -1,0 +1,3 @@
+db-migrate: supabase/migrations/20261151_forecast_1.sql · sha256 58e9cf2ab59f32aa · committed at 2e634e0a
+db-migrate: supabase/migrations/20261151_forecast_1.sql applied — one transaction, no error
+db-migrate: revalidate: https://www.hatchgrab.com refreshed marketing-countries, marketing-plans, marketing-faq (migration supabase/migrations/20261151_forecast_1.sql).

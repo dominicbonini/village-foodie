@@ -1,0 +1,1325 @@
+{
+ "base": "http://localhost:3000",
+ "live": "http://hatchgrab.localhost:3000/uk",
+ "ref": "more",
+ "results": {
+  "server": [
+   {
+    "name": "http://localhost:3000/dev/landing-preview → 200; the ordering <img> is next/image of /landing/ordering/ordering-sammich-queue.jpg",
+    "ok": true,
+    "detail": "<img alt=\"A yellow food truck with its menu on display\" loading=\"lazy\" width=\"1600\" height=\"1320\" decoding=\"async\" data-nimg=\"1\" class=\"ordering-module__OpF6mW__photo\" style=\"color:transparent\" sizes="
+   },
+   {
+    "name": "the <img> has width=\"1600\" height=\"1320\" loading=\"lazy\", no fetchpriority=\"high\", alt \"A yellow food truck with its menu on display\" (the existing key)",
+    "ok": true,
+    "detail": "<img alt=\"A yellow food truck with its menu on display\" loading=\"lazy\" width=\"1600\" height=\"1320\" decoding=\"async\" data-nimg=\"1\" class=\"ordering-module__OpF6mW__photo\" style=\"color:transparent\" sizes=\"(max-width: 759.98px) calc(100vw - 40px), (max-width: 1199.98px) 46vw, 560px\" srcSet=\"/_next/image?"
+   },
+   {
+    "name": "the old file's name is nowhere in the preview's HTML",
+    "ok": true
+   }
+  ],
+  "files": [
+   {
+    "name": "/landing/ordering/ordering-sammich-queue.jpg → 200, 1600 × 1320, 786 KB (natural width ≥ 1200)",
+    "ok": true
+   },
+   {
+    "name": "/landing/ordering/ordering-food-truck.jpg no longer served (404)",
+    "ok": true
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (\"Public Sans\"): \"Public Sans\"",
+    "ok": true,
+    "detail": [
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 20–22px: 22px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: 17px grey (block 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "A yellow food truck with its menu on display",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 540.0 × 445.5 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (445.5)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 559 × 461 (next/image's desktop candidate at 1×), alt \"A yellow food truck with its menu on display\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "C · CLS 0.0000 loading and scrolling past the strip and the ordering section",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium 768": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (\"Public Sans\"): \"Public Sans\"",
+    "ok": true,
+    "detail": [
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 20–22px: 22px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: 17px grey (block 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "A yellow food truck with its menu on display",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 340.0 × 280.5 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (280.5)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 353 × 291 (next/image's desktop candidate at 1×), alt \"A yellow food truck with its menu on display\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 768 ≤ 768)",
+    "ok": true
+   },
+   {
+    "name": "C · CLS 0.0000 loading and scrolling past the strip and the ordering section",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (\"Public Sans\"): \"Public Sans\"",
+    "ok": true,
+    "detail": [
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 18–18px: 18px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: hidden on phones (none 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "A yellow food truck with its menu on display",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 350.0 × 288.8 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (288.8)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 350 × 288 (next/image's phone candidate at 1×), alt \"A yellow food truck with its menu on display\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "C · CLS 0.0000 loading and scrolling past the strip and the ordering section",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (\"Public Sans\"): \"Public Sans\"",
+    "ok": true,
+    "detail": [
+     "\"Public Sans\", \"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\", \"Public Sans Fallback\", system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 20–22px: 22px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: 17px grey (block 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "عربة طعام صفراء تعرض قائمة طعامها",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 540.0 × 445.5 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (445.5)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 559 × 461 (next/image's desktop candidate at 1×), alt \"عربة طعام صفراء تعرض قائمة طعامها\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 1440 ≤ 1440)",
+    "ok": true
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (\"Public Sans\"): \"Public Sans\"",
+    "ok": true,
+    "detail": [
+     "\"Public Sans\", \"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Noto Sans Arabic\", \"Noto Sans Arabic Fallback\", \"Public Sans Fallback\", system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 18–18px: 18px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: hidden on phones (none 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "عربة طعام صفراء تعرض قائمة طعامها",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 350.0 × 288.8 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (288.8)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 350 × 288 (next/image's phone candidate at 1×), alt \"عربة طعام صفراء تعرض قائمة طعامها\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 390 ≤ 390)",
+    "ok": true
+   }
+  ],
+  "chromium pseudo 1440": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (\"Public Sans\"): \"Public Sans\"",
+    "ok": true,
+    "detail": [
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 20–22px: 22px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: 17px grey (block 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "[Å ýéļļöŵ ƒööð ţŕûçķ ŵîţĥ îţš ɱéñû öñ ðîšþļåý ···· ···· ···]",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 540.0 × 445.5 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (445.5)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 559 × 461 (next/image's desktop candidate at 1×), alt \"[Å ýéļļöŵ ƒööð ţŕûçķ ŵîţĥ îţš ɱéñû öñ ðîšþļåý ···· ···· ···]\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 1440 ≤ 1440)",
+    "ok": true
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (\"Public Sans\"): \"Public Sans\"",
+    "ok": true,
+    "detail": [
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif",
+     "\"Public Sans\", \"Public Sans Fallback\", system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 18–18px: 18px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: hidden on phones (none 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "[Å ýéļļöŵ ƒööð ţŕûçķ ŵîţĥ îţš ɱéñû öñ ðîšþļåý ···· ···· ···]",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 350.0 × 288.8 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (288.8)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 350 × 288 (next/image's phone candidate at 1×), alt \"[Å ýéļļöŵ ƒööð ţŕûçķ ŵîţĥ îţš ɱéñû öñ ðîšþļåý ···· ···· ···]\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 390 ≤ 390)",
+    "ok": true
+   }
+  ],
+  "chromium 1440 @2x": [
+   {
+    "name": "B · on a 2× screen the browser loads /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=1200&q=75: the file is 1200 × 990 (≥ 1200 wide; naturalWidth reports 560 CSS px)",
+    "ok": true,
+    "detail": {
+     "nw": 560,
+     "nh": 462,
+     "cur": "http://localhost:3000/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=1200&q=75",
+     "dim": {
+      "h": 990,
+      "w": 1200
+     }
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (Public Sans): Public Sans",
+    "ok": true,
+    "detail": [
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 20–22px: 22px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: 17px grey (block 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "A yellow food truck with its menu on display",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 540.0 × 445.5 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (445.5)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 559 × 461 (next/image's desktop candidate at 1×), alt \"A yellow food truck with its menu on display\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 1440 ≤ 1440)",
+    "ok": true
+   }
+  ],
+  "webkit 768": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (Public Sans): Public Sans",
+    "ok": true,
+    "detail": [
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 20–22px: 22px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: 17px grey (block 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "A yellow food truck with its menu on display",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 340.0 × 280.5 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (280.5)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 353 × 291 (next/image's desktop candidate at 1×), alt \"A yellow food truck with its menu on display\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 768 ≤ 768)",
+    "ok": true
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (Public Sans): Public Sans",
+    "ok": true,
+    "detail": [
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 18–18px: 18px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: hidden on phones (none 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "A yellow food truck with its menu on display",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 350.0 × 288.8 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (288.8)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 350 × 288 (next/image's phone candidate at 1×), alt \"A yellow food truck with its menu on display\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 390 ≤ 390)",
+    "ok": true
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (Public Sans): Public Sans",
+    "ok": true,
+    "detail": [
+     "Public Sans, Noto Sans Arabic, Noto Sans Arabic Fallback, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Noto Sans Arabic, Noto Sans Arabic Fallback, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Noto Sans Arabic, Noto Sans Arabic Fallback, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Noto Sans Arabic, Noto Sans Arabic Fallback, Public Sans Fallback, system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 20–22px: 22px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: 17px grey (block 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "عربة طعام صفراء تعرض قائمة طعامها",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 540.0 × 445.5 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (445.5)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 559 × 461 (next/image's desktop candidate at 1×), alt \"عربة طعام صفراء تعرض قائمة طعامها\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 1440 ≤ 1440)",
+    "ok": true
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (Public Sans): Public Sans",
+    "ok": true,
+    "detail": [
+     "Public Sans, Noto Sans Arabic, Noto Sans Arabic Fallback, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Noto Sans Arabic, Noto Sans Arabic Fallback, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Noto Sans Arabic, Noto Sans Arabic Fallback, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Noto Sans Arabic, Noto Sans Arabic Fallback, Public Sans Fallback, system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 18–18px: 18px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: hidden on phones (none 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "عربة طعام صفراء تعرض قائمة طعامها",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 350.0 × 288.8 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (288.8)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 350 × 288 (next/image's phone candidate at 1×), alt \"عربة طعام صفراء تعرض قائمة طعامها\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 390 ≤ 390)",
+    "ok": true
+   }
+  ],
+  "webkit pseudo 1440": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (Public Sans): Public Sans",
+    "ok": true,
+    "detail": [
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 20–22px: 22px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: 17px grey (block 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "[Å ýéļļöŵ ƒööð ţŕûçķ ŵîţĥ îţš ɱéñû öñ ðîšþļåý ···· ···· ···]",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 540.0 × 445.5 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (445.5)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 559 × 461 (next/image's desktop candidate at 1×), alt \"[Å ýéļļöŵ ƒööð ţŕûçķ ŵîţĥ îţš ɱéñû öñ ðîšþļåý ···· ···· ···]\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 1440 ≤ 1440)",
+    "ok": true
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "A · strip headings' font-family = the \"More than just online ordering\" card titles' (Public Sans): Public Sans",
+    "ok": true,
+    "detail": [
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif",
+     "Public Sans, Public Sans Fallback, system-ui, sans-serif"
+    ]
+   },
+   {
+    "name": "A · weight 500–600: 600 / 600 / 600 / 600",
+    "ok": true
+   },
+   {
+    "name": "A · letter-spacing normal: normal",
+    "ok": true
+   },
+   {
+    "name": "A · size 18–18px: 18px; line-height 1.30 (1.25–1.35)",
+    "ok": true
+   },
+   {
+    "name": "A · the short lines unchanged: hidden on phones (none 17px rgb(107, 114, 128))",
+    "ok": true
+   },
+   {
+    "name": "B · the photo is the new file, loading=\"lazy\", not preloaded, no high priority (current /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=)",
+    "ok": true,
+    "detail": {
+     "p": {
+      "src": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=3840&q=75",
+      "loading": "lazy",
+      "fetchpriority": null,
+      "alt": "[Å ýéļļöŵ ƒööð ţŕûçķ ŵîţĥ îţš ɱéñû öñ ðîšþļåý ···· ···· ···]",
+      "w": "1600",
+      "h": "1320",
+      "fit": "cover"
+     },
+     "preload": false
+    }
+   },
+   {
+    "name": "B · box 350.0 × 288.8 (4 : 3.3 → ratio 1.2121), radius 16px, object-fit cover; the same height before the image arrived (288.8)",
+    "ok": true
+   },
+   {
+    "name": "B · loaded: natural 350 × 288 (next/image's phone candidate at 1×), alt \"[Å ýéļļöŵ ƒööð ţŕûçķ ŵîţĥ îţš ɱéñû öñ ðîšþļåý ···· ···· ···]\"",
+    "ok": true
+   },
+   {
+    "name": "C · no sideways scroll (scrollWidth 390 ≤ 390)",
+    "ok": true
+   }
+  ],
+  "webkit 1440 @2x": [
+   {
+    "name": "B · on a 2× screen the browser loads /_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=1200&q=75: the file is 1200 × 990 (≥ 1200 wide; naturalWidth reports 560 CSS px)",
+    "ok": true,
+    "detail": {
+     "nw": 560,
+     "nh": 462,
+     "cur": "http://localhost:3000/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=1200&q=75",
+     "dim": {
+      "h": 990,
+      "w": 1200
+     }
+    }
+   }
+  ],
+  "live": [
+   {
+    "name": "D · http://hatchgrab.localhost:3000/uk at 1440: the same size as before (1440 × 4760) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   },
+   {
+    "name": "D · http://hatchgrab.localhost:3000/uk at 390: the same size as before (390 × 6886) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "srcs": {
+   "chromium 1440": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=640&q=75",
+   "chromium 768": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=384&q=75",
+   "chromium 390": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=384&q=75",
+   "chromium rtl 1440": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=640&q=75",
+   "chromium rtl 390": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=384&q=75",
+   "chromium pseudo 1440": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=640&q=75",
+   "chromium pseudo 390": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=384&q=75",
+   "webkit 1440": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=640&q=75",
+   "webkit 768": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=384&q=75",
+   "webkit 390": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=384&q=75",
+   "webkit rtl 1440": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=640&q=75",
+   "webkit rtl 390": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=384&q=75",
+   "webkit pseudo 1440": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=640&q=75",
+   "webkit pseudo 390": "/_next/image?url=%2Flanding%2Fordering%2Fordering-sammich-queue.jpg&w=384&q=75"
+  },
+  "headings": {
+   "list": [
+    {
+     "section": "hero",
+     "tag": "H1",
+     "cls": "y7MSYa__title",
+     "text": "The ordering system built for food trucks.",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "80px"
+    },
+    {
+     "section": "hero",
+     "tag": "P",
+     "cls": "y7MSYa__subtitle",
+     "text": "Let customers order ahead, choose collection",
+     "family": "Public Sans",
+     "weight": "400",
+     "size": "19px"
+    },
+    {
+     "section": "hero",
+     "tag": "DIV",
+     "cls": "y7MSYa__menuTitle",
+     "text": "Order from Bella Pizza",
+     "family": "Public Sans",
+     "weight": "800",
+     "size": "12.5px"
+    },
+    {
+     "section": "feature-strip",
+     "tag": "H3",
+     "cls": "Musqia__heading",
+     "text": "Works on any device",
+     "family": "Public Sans",
+     "weight": "600",
+     "size": "22px"
+    },
+    {
+     "section": "ordering",
+     "tag": "H2",
+     "cls": "OpF6mW__heading",
+     "text": "Built for food trucks, not restaurants.",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "46px"
+    },
+    {
+     "section": "what-it-does",
+     "tag": "H2",
+     "cls": "muqHLa__heading",
+     "text": "Make ordering simple for your customers.",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "46px"
+    },
+    {
+     "section": "what-it-does",
+     "tag": "P",
+     "cls": "muqHLa__subtitle",
+     "text": "Give customers the freedom to browse your me",
+     "family": "Public Sans",
+     "weight": "400",
+     "size": "19px"
+    },
+    {
+     "section": "what-it-does",
+     "tag": "H3",
+     "cls": "muqHLa__h3",
+     "text": "Customers choose collection times",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "22px"
+    },
+    {
+     "section": "what-it-does",
+     "tag": "DIV",
+     "cls": "muqHLa__postTitle",
+     "text": "Bella Pizza",
+     "family": "Caveat",
+     "weight": "700",
+     "size": "22.753px"
+    },
+    {
+     "section": "what-it-does",
+     "tag": "DIV",
+     "cls": "muqHLa__screenHead",
+     "text": "Bella Pizza",
+     "family": "Public Sans",
+     "weight": "400",
+     "size": "16px"
+    },
+    {
+     "section": "more-built-in",
+     "tag": "H2",
+     "cls": "c2ymSa__heading",
+     "text": "More than just online ordering.",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "46px"
+    },
+    {
+     "section": "more-built-in",
+     "tag": "H3",
+     "cls": "c2ymSa__title",
+     "text": "Stock control",
+     "family": "Public Sans",
+     "weight": "700",
+     "size": "16px"
+    },
+    {
+     "section": "getting-going",
+     "tag": "H2",
+     "cls": "mWB00a__heading",
+     "text": "Get set up and start taking orders in about ",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "46px"
+    },
+    {
+     "section": "getting-going",
+     "tag": "H3",
+     "cls": "mWB00a__stepTitle",
+     "text": "Build your menu",
+     "family": "Archivo",
+     "weight": "700",
+     "size": "22px"
+    },
+    {
+     "section": "chalkboard",
+     "tag": "H2",
+     "cls": "8OEc1W__heading",
+     "text": "See your menu live before signing up for any",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "46px"
+    },
+    {
+     "section": "chalkboard",
+     "tag": "P",
+     "cls": "8OEc1W__subtitle",
+     "text": "Don't type dishes one by one. Drop a photo o",
+     "family": "Public Sans",
+     "weight": "400",
+     "size": "19px"
+    },
+    {
+     "section": "chalkboard",
+     "tag": "P",
+     "cls": "8OEc1W__boardTitle",
+     "text": "MENU",
+     "family": "Public Sans",
+     "weight": "700",
+     "size": "33.15px"
+    },
+    {
+     "section": "chalkboard",
+     "tag": "DIV",
+     "cls": "8OEc1W__menuTitle",
+     "text": "Your menu",
+     "family": "Public Sans",
+     "weight": "800",
+     "size": "15.1725px"
+    },
+    {
+     "section": "pricing",
+     "tag": "H2",
+     "cls": "OFT1Ka__heading",
+     "text": "Start free. Upgrade when you need to.",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "46px"
+    },
+    {
+     "section": "pricing",
+     "tag": "DIV",
+     "cls": "OFT1Ka__name",
+     "text": "Pay as you go",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "22px"
+    },
+    {
+     "section": "pricing",
+     "tag": "P",
+     "cls": "OFT1Ka__cheapTitle",
+     "text": "Which plan is cheapest for me?",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "22px"
+    },
+    {
+     "section": "pricing",
+     "tag": "P",
+     "cls": "OFT1Ka__switchHead",
+     "text": "Switching from another platform?",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "22px"
+    },
+    {
+     "section": "closing",
+     "tag": "H2",
+     "cls": "eAq7Fa__heading",
+     "text": "Try it with your own menu",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "46px"
+    }
+   ],
+   "list390": [
+    {
+     "section": "hero",
+     "tag": "H1",
+     "cls": "y7MSYa__title",
+     "text": "The ordering system built for food trucks.",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "40px"
+    },
+    {
+     "section": "hero",
+     "tag": "P",
+     "cls": "y7MSYa__subtitle",
+     "text": "Let customers order ahead, choose collection",
+     "family": "Public Sans",
+     "weight": "400",
+     "size": "16px"
+    },
+    {
+     "section": "hero",
+     "tag": "DIV",
+     "cls": "y7MSYa__menuTitle",
+     "text": "Order from Bella Pizza",
+     "family": "Public Sans",
+     "weight": "800",
+     "size": "8.41346px"
+    },
+    {
+     "section": "feature-strip",
+     "tag": "H3",
+     "cls": "Musqia__heading",
+     "text": "Works on any device",
+     "family": "Public Sans",
+     "weight": "600",
+     "size": "18px"
+    },
+    {
+     "section": "ordering",
+     "tag": "H2",
+     "cls": "OpF6mW__heading",
+     "text": "Built for food trucks, not restaurants.",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "32px"
+    },
+    {
+     "section": "what-it-does",
+     "tag": "H2",
+     "cls": "muqHLa__heading",
+     "text": "Make ordering simple for your customers.",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "32px"
+    },
+    {
+     "section": "what-it-does",
+     "tag": "P",
+     "cls": "muqHLa__subtitle",
+     "text": "Give customers the freedom to browse your me",
+     "family": "Public Sans",
+     "weight": "400",
+     "size": "16px"
+    },
+    {
+     "section": "what-it-does",
+     "tag": "H3",
+     "cls": "muqHLa__h3",
+     "text": "Customers choose collection times",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "18px"
+    },
+    {
+     "section": "what-it-does",
+     "tag": "DIV",
+     "cls": "muqHLa__postTitle",
+     "text": "Bella Pizza",
+     "family": "Public Sans",
+     "weight": "700",
+     "size": "12.2422px"
+    },
+    {
+     "section": "what-it-does",
+     "tag": "DIV",
+     "cls": "muqHLa__screenHead",
+     "text": "Bella Pizza",
+     "family": "Public Sans",
+     "weight": "400",
+     "size": "16px"
+    },
+    {
+     "section": "more-built-in",
+     "tag": "H2",
+     "cls": "c2ymSa__heading",
+     "text": "More than just online ordering.",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "32px"
+    },
+    {
+     "section": "more-built-in",
+     "tag": "H3",
+     "cls": "c2ymSa__title",
+     "text": "Stock control",
+     "family": "Public Sans",
+     "weight": "700",
+     "size": "14.5px"
+    },
+    {
+     "section": "getting-going",
+     "tag": "H2",
+     "cls": "mWB00a__heading",
+     "text": "Get set up and start taking orders in about ",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "32px"
+    },
+    {
+     "section": "getting-going",
+     "tag": "H3",
+     "cls": "mWB00a__stepTitle",
+     "text": "Build your menu",
+     "family": "Archivo",
+     "weight": "700",
+     "size": "18px"
+    },
+    {
+     "section": "chalkboard",
+     "tag": "H2",
+     "cls": "8OEc1W__heading",
+     "text": "See your menu live before signing up for any",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "32px"
+    },
+    {
+     "section": "chalkboard",
+     "tag": "P",
+     "cls": "8OEc1W__subtitle",
+     "text": "Don't type dishes one by one. Drop a photo o",
+     "family": "Public Sans",
+     "weight": "400",
+     "size": "16px"
+    },
+    {
+     "section": "chalkboard",
+     "tag": "P",
+     "cls": "8OEc1W__boardTitle",
+     "text": "MENU",
+     "family": "Public Sans",
+     "weight": "700",
+     "size": "18.7px"
+    },
+    {
+     "section": "chalkboard",
+     "tag": "DIV",
+     "cls": "8OEc1W__menuTitle",
+     "text": "Your menu",
+     "family": "Public Sans",
+     "weight": "800",
+     "size": "10.115px"
+    },
+    {
+     "section": "pricing",
+     "tag": "H2",
+     "cls": "OFT1Ka__heading",
+     "text": "Start free. Upgrade when you need to.",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "32px"
+    },
+    {
+     "section": "pricing",
+     "tag": "DIV",
+     "cls": "OFT1Ka__name",
+     "text": "Pay as you go",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "22px"
+    },
+    {
+     "section": "pricing",
+     "tag": "P",
+     "cls": "OFT1Ka__cheapTitle",
+     "text": "Which plan is cheapest for me?",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "18px"
+    },
+    {
+     "section": "pricing",
+     "tag": "P",
+     "cls": "OFT1Ka__switchHead",
+     "text": "Switching from another platform?",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "18px"
+    },
+    {
+     "section": "closing",
+     "tag": "H2",
+     "cls": "eAq7Fa__heading",
+     "text": "Try it with your own menu",
+     "family": "Archivo",
+     "weight": "800",
+     "size": "32px"
+    }
+   ]
+  }
+ }
+}

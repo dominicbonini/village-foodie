@@ -1,0 +1,5596 @@
+{
+ "base": "http://localhost:3000",
+ "live": "http://hatchgrab.localhost:3000/uk",
+ "results": {
+  "server": [
+   {
+    "name": "GET /dev/landing-preview 200; the section is in the HTML with every word (20/20) and no \"Coming soon\" line (none of its words)",
+    "ok": true,
+    "detail": {
+     "missing": [],
+     "left": []
+    }
+   },
+   {
+    "name": "the section sits between \"what-it-does\" and \"getting-going\" (order: hero › feature-strip › ordering › what-it-does › more-built-in › getting-going › chalkboard › testimonial › pricing › closing)",
+    "ok": true,
+    "detail": [
+     "hero",
+     "feature-strip",
+     "ordering",
+     "what-it-does",
+     "more-built-in",
+     "getting-going",
+     "chalkboard",
+     "testimonial",
+     "pricing",
+     "closing"
+    ]
+   },
+   {
+    "name": "the live landing (http://hatchgrab.localhost:3000/uk) 200 does not have the section",
+    "ok": true
+   }
+  ],
+  "chromium bands": [
+   {
+    "name": "white (rgb(255, 255, 255)) between what-it-does (rgb(255, 249, 243)) and getting-going (rgb(15, 36, 64)); from the feature strip to the closing panel no two neighbours alike (GB): none",
+    "ok": true,
+    "detail": [
+     [
+      "hero",
+      "rgba(0, 0, 0, 0)"
+     ],
+     [
+      "feature-strip",
+      "rgb(255, 249, 243)"
+     ],
+     [
+      "ordering",
+      "rgb(255, 255, 255)"
+     ],
+     [
+      "what-it-does",
+      "rgb(255, 249, 243)"
+     ],
+     [
+      "more-built-in",
+      "rgb(255, 255, 255)"
+     ],
+     [
+      "getting-going",
+      "rgb(15, 36, 64)"
+     ],
+     [
+      "chalkboard",
+      "rgb(255, 249, 243)"
+     ],
+     [
+      "testimonial",
+      "rgb(255, 255, 255)"
+     ],
+     [
+      "pricing",
+      "rgb(255, 249, 243)"
+     ],
+     [
+      "closing",
+      "rgb(255, 255, 255)"
+     ]
+    ]
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "4 columns (302.5px 302.5px 302.5px 302.5px), gaps 18px / 18px, 2 rows of 4/4 cards, each row one height (162.8 / 162.8px)",
+    "ok": true,
+    "detail": [
+     {
+      "n": 4,
+      "hs": [
+       162.8,
+       162.8,
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 4,
+      "hs": [
+       162.8,
+       162.8,
+       162.8,
+       162.8
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cards: rgb(255, 249, 243), radius 16px, padding 20px 20px, border 0px solid, shadow true; tile 40×40 r11px orange icon; title 16px 700 navy; line 14px",
+    "ok": true,
+    "detail": {
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     }
+    }
+   },
+   {
+    "name": "heading 46px (\"more\" rgb(242, 107, 29)), line 19px; the eight titles in order (Stock control · Meal deals & add-ons · Private events & custom pricing · Ticket printing · Staff logins · Profit & reports · Automatic schedule imports · Certificates & reminders)",
+    "ok": true,
+    "detail": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ]
+   },
+   {
+    "name": "\"Explore all features →\" top-right (its right 1352 = the cards' 1352; above the cards: 264.7 ≤ 312.7) → /uk/features (the header's Features: /uk/features)",
+    "ok": true,
+    "detail": {
+     "href": "/uk/features",
+     "left": 1149.69,
+     "right": 1352,
+     "top": 240.02,
+     "bottom": 264.7
+    }
+   },
+   {
+    "name": "dots hidden (true); no sideways scroll (1440), nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "sw": 1440,
+     "iw": 1440,
+     "heading": {
+      "size": "46px",
+      "left": 88,
+      "right": 1117.69,
+      "top": 173.59,
+      "align": "start"
+     },
+     "accent": {
+      "text": "more",
+      "color": "rgb(242, 107, 29)"
+     },
+     "line": "19px",
+     "list": {
+      "display": "grid",
+      "cols": "302.5px 302.5px 302.5px 302.5px",
+      "gap": "18px",
+      "rowGap": "18px",
+      "left": 88,
+      "right": 1352,
+      "top": 312.7,
+      "bottom": 656.3,
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 1264,
+      "clientW": 1264
+     },
+     "cards": [
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 312.7
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 312.7
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 312.7
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 312.7
+      },
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 493.5
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 493.5
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 493.5
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 493.5
+      }
+     ],
+     "rows": [
+      {
+       "n": 4,
+       "hs": [
+        162.8,
+        162.8,
+        162.8,
+        162.8
+       ]
+      },
+      {
+       "n": 4,
+       "hs": [
+        162.8,
+        162.8,
+        162.8,
+        162.8
+       ]
+      }
+     ],
+     "texts": [
+      "Stock control",
+      "Meal deals & add-ons",
+      "Private events & custom pricing",
+      "Ticket printing",
+      "Staff logins",
+      "Profit & reports",
+      "Automatic schedule imports",
+      "Certificates & reminders"
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     },
+     "link": {
+      "href": "/uk/features",
+      "left": 1149.69,
+      "right": 1352,
+      "top": 240.02,
+      "bottom": 264.7
+     },
+     "headerFeatures": "/uk/features",
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true",
+      "on": 0
+     },
+     "outside": []
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling down the preview to and past the section",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium 900": [
+   {
+    "name": "2 columns (417px 417px), gaps 18px / 18px, 4 rows of 2/2/2/2 cards, each row one height (141.8 / 162.8 / 162.8 / 162.8px)",
+    "ok": true,
+    "detail": [
+     {
+      "n": 2,
+      "hs": [
+       141.8,
+       141.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cards: rgb(255, 249, 243), radius 16px, padding 20px 20px, border 0px solid, shadow true; tile 40×40 r11px orange icon; title 16px 700 navy; line 14px",
+    "ok": true,
+    "detail": {
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     }
+    }
+   },
+   {
+    "name": "heading 46px (\"more\" rgb(242, 107, 29)), line 19px; the eight titles in order (Stock control · Meal deals & add-ons · Private events & custom pricing · Ticket printing · Staff logins · Profit & reports · Automatic schedule imports · Certificates & reminders)",
+    "ok": true,
+    "detail": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ]
+   },
+   {
+    "name": "\"Explore all features →\" top-right (its right 876 = the cards' 876; above the cards: 249.22 ≤ 297.22) → /uk/features (the header's Features: /uk/features)",
+    "ok": true,
+    "detail": {
+     "href": "/uk/features",
+     "left": 673.69,
+     "right": 876,
+     "top": 224.53,
+     "bottom": 249.22
+    }
+   },
+   {
+    "name": "dots hidden (true); no sideways scroll (900), nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "sw": 900,
+     "iw": 900,
+     "heading": {
+      "size": "46px",
+      "left": 24,
+      "right": 641.69,
+      "top": 158.11,
+      "align": "start"
+     },
+     "accent": {
+      "text": "more",
+      "color": "rgb(242, 107, 29)"
+     },
+     "line": "19px",
+     "list": {
+      "display": "grid",
+      "cols": "417px 417px",
+      "gap": "18px",
+      "rowGap": "18px",
+      "left": 24,
+      "right": 876,
+      "top": 297.22,
+      "bottom": 981.41,
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 852,
+      "clientW": 852
+     },
+     "cards": [
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 141.8,
+       "top": 297.22
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 141.8,
+       "top": 297.22
+      },
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 162.8,
+       "top": 457.02
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 162.8,
+       "top": 457.02
+      },
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 162.8,
+       "top": 637.81
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 162.8,
+       "top": 637.81
+      },
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 162.8,
+       "top": 818.61
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 162.8,
+       "top": 818.61
+      }
+     ],
+     "rows": [
+      {
+       "n": 2,
+       "hs": [
+        141.8,
+        141.8
+       ]
+      },
+      {
+       "n": 2,
+       "hs": [
+        162.8,
+        162.8
+       ]
+      },
+      {
+       "n": 2,
+       "hs": [
+        162.8,
+        162.8
+       ]
+      },
+      {
+       "n": 2,
+       "hs": [
+        162.8,
+        162.8
+       ]
+      }
+     ],
+     "texts": [
+      "Stock control",
+      "Meal deals & add-ons",
+      "Private events & custom pricing",
+      "Ticket printing",
+      "Staff logins",
+      "Profit & reports",
+      "Automatic schedule imports",
+      "Certificates & reminders"
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     },
+     "link": {
+      "href": "/uk/features",
+      "left": 673.69,
+      "right": 876,
+      "top": 224.53,
+      "bottom": 249.22
+     },
+     "headerFeatures": "/uk/features",
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true",
+      "on": 0
+     },
+     "outside": []
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling down the preview to and past the section",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium 768": [
+   {
+    "name": "2 columns (351px 351px), gaps 18px / 18px, 4 rows of 2/2/2/2 cards, each row one height (141.8 / 162.8 / 162.8 / 162.8px)",
+    "ok": true,
+    "detail": [
+     {
+      "n": 2,
+      "hs": [
+       141.8,
+       141.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cards: rgb(255, 249, 243), radius 16px, padding 20px 20px, border 0px solid, shadow true; tile 40×40 r11px orange icon; title 16px 700 navy; line 14px",
+    "ok": true,
+    "detail": {
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     }
+    }
+   },
+   {
+    "name": "heading 46px (\"more\" rgb(242, 107, 29)), line 19px; the eight titles in order (Stock control · Meal deals & add-ons · Private events & custom pricing · Ticket printing · Staff logins · Profit & reports · Automatic schedule imports · Certificates & reminders)",
+    "ok": true,
+    "detail": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ]
+   },
+   {
+    "name": "\"Explore all features →\" top-right (its right 744 = the cards' 744; above the cards: 249.22 ≤ 297.22) → /uk/features (the header's Features: /uk/features)",
+    "ok": true,
+    "detail": {
+     "href": "/uk/features",
+     "left": 541.69,
+     "right": 744,
+     "top": 224.53,
+     "bottom": 249.22
+    }
+   },
+   {
+    "name": "dots hidden (true); no sideways scroll (768), nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "sw": 768,
+     "iw": 768,
+     "heading": {
+      "size": "46px",
+      "left": 24,
+      "right": 509.69,
+      "top": 158.11,
+      "align": "start"
+     },
+     "accent": {
+      "text": "more",
+      "color": "rgb(242, 107, 29)"
+     },
+     "line": "19px",
+     "list": {
+      "display": "grid",
+      "cols": "351px 351px",
+      "gap": "18px",
+      "rowGap": "18px",
+      "left": 24,
+      "right": 744,
+      "top": 297.22,
+      "bottom": 981.41,
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 720,
+      "clientW": 720
+     },
+     "cards": [
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 141.8,
+       "top": 297.22
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 141.8,
+       "top": 297.22
+      },
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 162.8,
+       "top": 457.02
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 162.8,
+       "top": 457.02
+      },
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 162.8,
+       "top": 637.81
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 162.8,
+       "top": 637.81
+      },
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 162.8,
+       "top": 818.61
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 162.8,
+       "top": 818.61
+      }
+     ],
+     "rows": [
+      {
+       "n": 2,
+       "hs": [
+        141.8,
+        141.8
+       ]
+      },
+      {
+       "n": 2,
+       "hs": [
+        162.8,
+        162.8
+       ]
+      },
+      {
+       "n": 2,
+       "hs": [
+        162.8,
+        162.8
+       ]
+      },
+      {
+       "n": 2,
+       "hs": [
+        162.8,
+        162.8
+       ]
+      }
+     ],
+     "texts": [
+      "Stock control",
+      "Meal deals & add-ons",
+      "Private events & custom pricing",
+      "Ticket printing",
+      "Staff logins",
+      "Profit & reports",
+      "Automatic schedule imports",
+      "Certificates & reminders"
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     },
+     "link": {
+      "href": "/uk/features",
+      "left": 541.69,
+      "right": 744,
+      "top": 224.53,
+      "bottom": 249.22
+     },
+     "headerFeatures": "/uk/features",
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true",
+      "on": 0
+     },
+     "outside": []
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling down the preview to and past the section",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "one sideways row: cards 250px, gap 10px, snap \"x mandatory\", scrollbar 0px; the first card lined up with the heading (true); the second cut off at the right (280–530); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "list": {
+      "display": "flex",
+      "cols": "repeat(4, minmax(0px, 1fr))",
+      "gap": "10px",
+      "rowGap": "10px",
+      "left": 0,
+      "right": 390,
+      "top": 253.16,
+      "bottom": 387.03,
+      "overflowX": "auto",
+      "snap": "x mandatory",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 2130,
+      "clientW": 390
+     },
+     "cards": [
+      {
+       "l": 20,
+       "r": 270,
+       "w": 250,
+       "h": 117.88,
+       "top": 257.16
+      },
+      {
+       "l": 280,
+       "r": 530,
+       "w": 250,
+       "h": 117.88,
+       "top": 257.16
+      }
+     ],
+     "heading": {
+      "size": "32px",
+      "left": 20,
+      "right": 370,
+      "top": 133.97,
+      "align": "start"
+     },
+     "outside": []
+    }
+   },
+   {
+    "name": "8 dots, aria-hidden \"true\", the first lit (0); the link under the cards (417.03 > 387.03) → /uk/features",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    }
+   },
+   {
+    "name": "scrolled to the end (scrollLeft 1740): the last card wholly in view (100–350), the last dot lit (7)",
+    "ok": true,
+    "detail": {
+     "x": 1740,
+     "last": [
+      100,
+      350
+     ],
+     "box": [
+      0,
+      390
+     ],
+     "on": 7
+    }
+   },
+   {
+    "name": "the keyboard: Tab after the heading lands on the row (labelled by more-heading); the arrow key scrolls it to the last card (true, scrollLeft 1740, 7 presses)",
+    "ok": true,
+    "detail": {
+     "focused": "more-heading",
+     "kb": {
+      "inView": true,
+      "x": 1740
+     }
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling down the preview to and past the section",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "one sideways row: cards 250px, gap 10px, snap \"x mandatory\", scrollbar 0px; the first card lined up with the heading (true); the second cut off at the left (-140–110); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "list": {
+      "display": "flex",
+      "cols": "repeat(4, minmax(0px, 1fr))",
+      "gap": "10px",
+      "rowGap": "10px",
+      "left": 0,
+      "right": 390,
+      "top": 253.27,
+      "bottom": 387.14,
+      "overflowX": "auto",
+      "snap": "x mandatory",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 2130,
+      "clientW": 390
+     },
+     "cards": [
+      {
+       "l": 120,
+       "r": 370,
+       "w": 250,
+       "h": 117.88,
+       "top": 257.27
+      },
+      {
+       "l": -140,
+       "r": 110,
+       "w": 250,
+       "h": 117.88,
+       "top": 257.27
+      }
+     ],
+     "heading": {
+      "size": "32px",
+      "left": 20,
+      "right": 370,
+      "top": 134.08,
+      "align": "start"
+     },
+     "outside": []
+    }
+   },
+   {
+    "name": "8 dots, aria-hidden \"true\", the first lit (0); the link under the cards (417.14 > 387.14) → /ae/features",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    }
+   },
+   {
+    "name": "scrolled to the end (scrollLeft -1740): the last card wholly in view (40–290), the last dot lit (7)",
+    "ok": true,
+    "detail": {
+     "x": -1740,
+     "last": [
+      40,
+      290
+     ],
+     "box": [
+      0,
+      390
+     ],
+     "on": 7
+    }
+   },
+   {
+    "name": "the keyboard: Tab after the heading lands on the row (labelled by more-heading); the arrow key scrolls it to the last card (true, scrollLeft -1740, 7 presses)",
+    "ok": true,
+    "detail": {
+     "focused": "more-heading",
+     "kb": {
+      "inView": true,
+      "x": -1740
+     }
+    }
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "one sideways row: cards 250px, gap 10px, snap \"x mandatory\", scrollbar 0px; the first card lined up with the heading (true); the second cut off at the right (280–530); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "list": {
+      "display": "flex",
+      "cols": "repeat(4, minmax(0px, 1fr))",
+      "gap": "10px",
+      "rowGap": "10px",
+      "left": 0,
+      "right": 390,
+      "top": 252.92,
+      "bottom": 386.8,
+      "overflowX": "auto",
+      "snap": "x mandatory",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 2130,
+      "clientW": 390
+     },
+     "cards": [
+      {
+       "l": 20,
+       "r": 270,
+       "w": 250,
+       "h": 117.88,
+       "top": 256.92
+      },
+      {
+       "l": 280,
+       "r": 530,
+       "w": 250,
+       "h": 117.88,
+       "top": 256.92
+      }
+     ],
+     "heading": {
+      "size": "32px",
+      "left": 20,
+      "right": 370,
+      "top": 133.73,
+      "align": "start"
+     },
+     "outside": []
+    }
+   },
+   {
+    "name": "8 dots, aria-hidden \"true\", the first lit (0); the link under the cards (416.8 > 386.8) → /uk/features",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    }
+   },
+   {
+    "name": "scrolled to the end (scrollLeft 1740): the last card wholly in view (100–350), the last dot lit (7)",
+    "ok": true,
+    "detail": {
+     "x": 1740,
+     "last": [
+      100,
+      350
+     ],
+     "box": [
+      0,
+      390
+     ],
+     "on": 7
+    }
+   },
+   {
+    "name": "the keyboard: Tab after the heading lands on the row (labelled by more-heading); the arrow key scrolls it to the last card (true, scrollLeft 1740, 7 presses)",
+    "ok": true,
+    "detail": {
+     "focused": "more-heading",
+     "kb": {
+      "inView": true,
+      "x": 1740
+     }
+    }
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "RTL: the link on the left, the heading on the right, the first card at the right (true); 4 columns, rows one height (162.8/162.8/162.8/162.8 · 162.8/162.8/162.8/162.8); no sideways scroll (1440), nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "bg": "rgb(255, 255, 255)",
+     "sw": 1440,
+     "iw": 1440,
+     "heading": {
+      "size": "46px",
+      "left": 325.58,
+      "right": 1352,
+      "top": 173.59,
+      "align": "start"
+     },
+     "accent": {
+      "text": "more",
+      "color": "rgb(242, 107, 29)"
+     },
+     "line": "19px",
+     "list": {
+      "display": "grid",
+      "cols": "302.5px 302.5px 302.5px 302.5px",
+      "gap": "18px",
+      "rowGap": "18px",
+      "left": 88,
+      "right": 1352,
+      "top": 312.7,
+      "bottom": 656.3,
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 1264,
+      "clientW": 1264
+     },
+     "cards": [
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 312.7
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 312.7
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 312.7
+      },
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 312.7
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 493.5
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 493.5
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 493.5
+      },
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 493.5
+      }
+     ],
+     "rows": [
+      {
+       "n": 4,
+       "hs": [
+        162.8,
+        162.8,
+        162.8,
+        162.8
+       ]
+      },
+      {
+       "n": 4,
+       "hs": [
+        162.8,
+        162.8,
+        162.8,
+        162.8
+       ]
+      }
+     ],
+     "texts": [
+      "Stock control",
+      "Meal deals & add-ons",
+      "Private events & custom pricing",
+      "Ticket printing",
+      "حسابات دخول للموظفين",
+      "Profit & reports",
+      "Automatic schedule imports",
+      "Certificates & reminders"
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     },
+     "link": {
+      "href": "/ae/features",
+      "left": 88,
+      "right": 293.58,
+      "top": 240.02,
+      "bottom": 264.7
+     },
+     "headerFeatures": "/ae/features",
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true",
+      "on": 0
+     },
+     "outside": []
+    }
+   }
+  ],
+  "chromium pseudo 1440": [
+   {
+    "name": "pseudo-localised: 4 columns, rows one height (204.59/204.59/204.59/204.59 · 183.8/183.8/183.8/183.8); no sideways scroll (1440), nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "sw": 1440,
+     "iw": 1440,
+     "heading": {
+      "size": "46px",
+      "left": 88,
+      "right": 1067.2,
+      "top": 173.97,
+      "align": "start"
+     },
+     "accent": {
+      "text": "[ɱöŕé ··]",
+      "color": "rgb(242, 107, 29)"
+     },
+     "line": "19px",
+     "list": {
+      "display": "grid",
+      "cols": "302.5px 302.5px 302.5px 302.5px",
+      "gap": "18px",
+      "rowGap": "18px",
+      "left": 88,
+      "right": 1352,
+      "top": 313.08,
+      "bottom": 719.47,
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 1264,
+      "clientW": 1264
+     },
+     "cards": [
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 204.59,
+       "top": 313.08
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 204.59,
+       "top": 313.08
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 204.59,
+       "top": 313.08
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 204.59,
+       "top": 313.08
+      },
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 183.8,
+       "top": 535.67
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 183.8,
+       "top": 535.67
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 183.8,
+       "top": 535.67
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 183.8,
+       "top": 535.67
+      }
+     ],
+     "rows": [
+      {
+       "n": 4,
+       "hs": [
+        204.59,
+        204.59,
+        204.59,
+        204.59
+       ]
+      },
+      {
+       "n": 4,
+       "hs": [
+        183.8,
+        183.8,
+        183.8,
+        183.8
+       ]
+      }
+     ],
+     "texts": [
+      "[Šţöçķ çöñţŕöļ ···]",
+      "[Ṁéåļ ðéåļš & åðð-öñš ····]",
+      "[Þŕîṽåţé éṽéñţš & çûšţöɱ þŕîçîñĝ ···· ····]",
+      "[Ţîçķéţ þŕîñţîñĝ ···]",
+      "[Šţåƒƒ ļöĝîñš ··]",
+      "[Þŕöƒîţ & ŕéþöŕţš ····]",
+      "[Åûţöɱåţîç šçĥéðûļé îɱþöŕţš ···· ··]",
+      "[Çéŕţîƒîçåţéš & ŕéɱîñðéŕš ···· ·]"
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     },
+     "link": {
+      "href": "/uk/features",
+      "left": 1099.2,
+      "right": 1352,
+      "top": 240.39,
+      "bottom": 265.08
+     },
+     "headerFeatures": "/uk/features",
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true",
+      "on": 0
+     },
+     "outside": []
+    }
+   }
+  ],
+  "webkit bands": [
+   {
+    "name": "white (rgb(255, 255, 255)) between what-it-does (rgb(255, 249, 243)) and getting-going (rgb(15, 36, 64)); from the feature strip to the closing panel no two neighbours alike (GB): none",
+    "ok": true,
+    "detail": [
+     [
+      "hero",
+      "rgba(0, 0, 0, 0)"
+     ],
+     [
+      "feature-strip",
+      "rgb(255, 249, 243)"
+     ],
+     [
+      "ordering",
+      "rgb(255, 255, 255)"
+     ],
+     [
+      "what-it-does",
+      "rgb(255, 249, 243)"
+     ],
+     [
+      "more-built-in",
+      "rgb(255, 255, 255)"
+     ],
+     [
+      "getting-going",
+      "rgb(15, 36, 64)"
+     ],
+     [
+      "chalkboard",
+      "rgb(255, 249, 243)"
+     ],
+     [
+      "testimonial",
+      "rgb(255, 255, 255)"
+     ],
+     [
+      "pricing",
+      "rgb(255, 249, 243)"
+     ],
+     [
+      "closing",
+      "rgb(255, 255, 255)"
+     ]
+    ]
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "4 columns (302.5px 302.5px 302.5px 302.5px), gaps 18px / 18px, 2 rows of 4/4 cards, each row one height (162.8 / 162.8px)",
+    "ok": true,
+    "detail": [
+     {
+      "n": 4,
+      "hs": [
+       162.8,
+       162.8,
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 4,
+      "hs": [
+       162.8,
+       162.8,
+       162.8,
+       162.8
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cards: rgb(255, 249, 243), radius 16px, padding 20px 20px, border 0px solid, shadow true; tile 40×40 r11px orange icon; title 16px 700 navy; line 14px",
+    "ok": true,
+    "detail": {
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     }
+    }
+   },
+   {
+    "name": "heading 46px (\"more\" rgb(242, 107, 29)), line 19px; the eight titles in order (Stock control · Meal deals & add-ons · Private events & custom pricing · Ticket printing · Staff logins · Profit & reports · Automatic schedule imports · Certificates & reminders)",
+    "ok": true,
+    "detail": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ]
+   },
+   {
+    "name": "\"Explore all features →\" top-right (its right 1352 = the cards' 1352; above the cards: -72.89 ≤ -24.89) → /uk/features (the header's Features: /uk/features)",
+    "ok": true,
+    "detail": {
+     "href": "/uk/features",
+     "left": 1149.69,
+     "right": 1352,
+     "top": -97.58,
+     "bottom": -72.89
+    }
+   },
+   {
+    "name": "dots hidden (true); no sideways scroll (1440), nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "sw": 1440,
+     "iw": 1440,
+     "heading": {
+      "size": "46px",
+      "left": 88,
+      "right": 1117.69,
+      "top": -164,
+      "align": "start"
+     },
+     "accent": {
+      "text": "more",
+      "color": "rgb(242, 107, 29)"
+     },
+     "line": "19px",
+     "list": {
+      "display": "grid",
+      "cols": "302.5px 302.5px 302.5px 302.5px",
+      "gap": "18px",
+      "rowGap": "18px",
+      "left": 88,
+      "right": 1352,
+      "top": -24.89,
+      "bottom": 318.7,
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 1264,
+      "clientW": 1264
+     },
+     "cards": [
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": -24.89
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 162.8,
+       "top": -24.89
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": -24.89
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 162.8,
+       "top": -24.89
+      },
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 155.91
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 155.91
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 155.91
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 155.91
+      }
+     ],
+     "rows": [
+      {
+       "n": 4,
+       "hs": [
+        162.8,
+        162.8,
+        162.8,
+        162.8
+       ]
+      },
+      {
+       "n": 4,
+       "hs": [
+        162.8,
+        162.8,
+        162.8,
+        162.8
+       ]
+      }
+     ],
+     "texts": [
+      "Stock control",
+      "Meal deals & add-ons",
+      "Private events & custom pricing",
+      "Ticket printing",
+      "Staff logins",
+      "Profit & reports",
+      "Automatic schedule imports",
+      "Certificates & reminders"
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     },
+     "link": {
+      "href": "/uk/features",
+      "left": 1149.69,
+      "right": 1352,
+      "top": -97.58,
+      "bottom": -72.89
+     },
+     "headerFeatures": "/uk/features",
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true",
+      "on": 0
+     },
+     "outside": []
+    }
+   }
+  ],
+  "webkit 900": [
+   {
+    "name": "2 columns (417px 417px), gaps 18px / 18px, 4 rows of 2/2/2/2 cards, each row one height (141.8 / 162.8 / 162.8 / 162.8px)",
+    "ok": true,
+    "detail": [
+     {
+      "n": 2,
+      "hs": [
+       141.8,
+       141.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cards: rgb(255, 249, 243), radius 16px, padding 20px 20px, border 0px solid, shadow true; tile 40×40 r11px orange icon; title 16px 700 navy; line 14px",
+    "ok": true,
+    "detail": {
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     }
+    }
+   },
+   {
+    "name": "heading 46px (\"more\" rgb(242, 107, 29)), line 19px; the eight titles in order (Stock control · Meal deals & add-ons · Private events & custom pricing · Ticket printing · Staff logins · Profit & reports · Automatic schedule imports · Certificates & reminders)",
+    "ok": true,
+    "detail": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ]
+   },
+   {
+    "name": "\"Explore all features →\" top-right (its right 876 = the cards' 876; above the cards: -17.81 ≤ 30.19) → /uk/features (the header's Features: /uk/features)",
+    "ok": true,
+    "detail": {
+     "href": "/uk/features",
+     "left": 673.69,
+     "right": 876,
+     "top": -42.5,
+     "bottom": -17.81
+    }
+   },
+   {
+    "name": "dots hidden (true); no sideways scroll (900), nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "sw": 900,
+     "iw": 900,
+     "heading": {
+      "size": "46px",
+      "left": 24,
+      "right": 641.69,
+      "top": -108.92,
+      "align": "start"
+     },
+     "accent": {
+      "text": "more",
+      "color": "rgb(242, 107, 29)"
+     },
+     "line": "19px",
+     "list": {
+      "display": "grid",
+      "cols": "417px 417px",
+      "gap": "18px",
+      "rowGap": "18px",
+      "left": 24,
+      "right": 876,
+      "top": 30.19,
+      "bottom": 714.38,
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 852,
+      "clientW": 852
+     },
+     "cards": [
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 141.8,
+       "top": 30.19
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 141.8,
+       "top": 30.19
+      },
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 162.8,
+       "top": 189.98
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 162.8,
+       "top": 189.98
+      },
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 162.8,
+       "top": 370.78
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 162.8,
+       "top": 370.78
+      },
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 162.8,
+       "top": 551.58
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 162.8,
+       "top": 551.58
+      }
+     ],
+     "rows": [
+      {
+       "n": 2,
+       "hs": [
+        141.8,
+        141.8
+       ]
+      },
+      {
+       "n": 2,
+       "hs": [
+        162.8,
+        162.8
+       ]
+      },
+      {
+       "n": 2,
+       "hs": [
+        162.8,
+        162.8
+       ]
+      },
+      {
+       "n": 2,
+       "hs": [
+        162.8,
+        162.8
+       ]
+      }
+     ],
+     "texts": [
+      "Stock control",
+      "Meal deals & add-ons",
+      "Private events & custom pricing",
+      "Ticket printing",
+      "Staff logins",
+      "Profit & reports",
+      "Automatic schedule imports",
+      "Certificates & reminders"
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     },
+     "link": {
+      "href": "/uk/features",
+      "left": 673.69,
+      "right": 876,
+      "top": -42.5,
+      "bottom": -17.81
+     },
+     "headerFeatures": "/uk/features",
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true",
+      "on": 0
+     },
+     "outside": []
+    }
+   }
+  ],
+  "webkit 768": [
+   {
+    "name": "2 columns (351px 351px), gaps 18px / 18px, 4 rows of 2/2/2/2 cards, each row one height (141.8 / 162.8 / 162.8 / 162.8px)",
+    "ok": true,
+    "detail": [
+     {
+      "n": 2,
+      "hs": [
+       141.8,
+       141.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cards: rgb(255, 249, 243), radius 16px, padding 20px 20px, border 0px solid, shadow true; tile 40×40 r11px orange icon; title 16px 700 navy; line 14px",
+    "ok": true,
+    "detail": {
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     }
+    }
+   },
+   {
+    "name": "heading 46px (\"more\" rgb(242, 107, 29)), line 19px; the eight titles in order (Stock control · Meal deals & add-ons · Private events & custom pricing · Ticket printing · Staff logins · Profit & reports · Automatic schedule imports · Certificates & reminders)",
+    "ok": true,
+    "detail": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ]
+   },
+   {
+    "name": "\"Explore all features →\" top-right (its right 744 = the cards' 744; above the cards: 93.63 ≤ 141.63) → /uk/features (the header's Features: /uk/features)",
+    "ok": true,
+    "detail": {
+     "href": "/uk/features",
+     "left": 541.69,
+     "right": 744,
+     "top": 68.94,
+     "bottom": 93.63
+    }
+   },
+   {
+    "name": "dots hidden (true); no sideways scroll (768), nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "sw": 768,
+     "iw": 768,
+     "heading": {
+      "size": "46px",
+      "left": 24,
+      "right": 509.69,
+      "top": 2.52,
+      "align": "start"
+     },
+     "accent": {
+      "text": "more",
+      "color": "rgb(242, 107, 29)"
+     },
+     "line": "19px",
+     "list": {
+      "display": "grid",
+      "cols": "351px 351px",
+      "gap": "18px",
+      "rowGap": "18px",
+      "left": 24,
+      "right": 744,
+      "top": 141.63,
+      "bottom": 825.81,
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 720,
+      "clientW": 720
+     },
+     "cards": [
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 141.8,
+       "top": 141.63
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 141.8,
+       "top": 141.63
+      },
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 162.8,
+       "top": 301.42
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 162.8,
+       "top": 301.42
+      },
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 162.8,
+       "top": 482.22
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 162.8,
+       "top": 482.22
+      },
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 162.8,
+       "top": 663.02
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 162.8,
+       "top": 663.02
+      }
+     ],
+     "rows": [
+      {
+       "n": 2,
+       "hs": [
+        141.8,
+        141.8
+       ]
+      },
+      {
+       "n": 2,
+       "hs": [
+        162.8,
+        162.8
+       ]
+      },
+      {
+       "n": 2,
+       "hs": [
+        162.8,
+        162.8
+       ]
+      },
+      {
+       "n": 2,
+       "hs": [
+        162.8,
+        162.8
+       ]
+      }
+     ],
+     "texts": [
+      "Stock control",
+      "Meal deals & add-ons",
+      "Private events & custom pricing",
+      "Ticket printing",
+      "Staff logins",
+      "Profit & reports",
+      "Automatic schedule imports",
+      "Certificates & reminders"
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     },
+     "link": {
+      "href": "/uk/features",
+      "left": 541.69,
+      "right": 744,
+      "top": 68.94,
+      "bottom": 93.63
+     },
+     "headerFeatures": "/uk/features",
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true",
+      "on": 0
+     },
+     "outside": []
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "one sideways row: cards 250px, gap 10px, snap \"x mandatory\", scrollbar 0px; the first card lined up with the heading (true); the second cut off at the right (280–530); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "list": {
+      "display": "flex",
+      "cols": "repeat(4, minmax(0px, 1fr))",
+      "gap": "10px",
+      "rowGap": "10px",
+      "left": 0,
+      "right": 390,
+      "top": -526.84,
+      "bottom": -392.97,
+      "overflowX": "auto",
+      "snap": "x mandatory",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 2130,
+      "clientW": 390
+     },
+     "cards": [
+      {
+       "l": 20,
+       "r": 270,
+       "w": 250,
+       "h": 117.88,
+       "top": -522.84
+      },
+      {
+       "l": 280,
+       "r": 530,
+       "w": 250,
+       "h": 117.88,
+       "top": -522.84
+      }
+     ],
+     "heading": {
+      "size": "32px",
+      "left": 20,
+      "right": 370,
+      "top": -646.03,
+      "align": "start"
+     },
+     "outside": []
+    }
+   },
+   {
+    "name": "8 dots, aria-hidden \"true\", the first lit (0); the link under the cards (-362.97 > -392.97) → /uk/features",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    }
+   },
+   {
+    "name": "scrolled to the end (scrollLeft 1740): the last card wholly in view (100–350), the last dot lit (7)",
+    "ok": true,
+    "detail": {
+     "x": 1740,
+     "last": [
+      100,
+      350
+     ],
+     "box": [
+      0,
+      390
+     ],
+     "on": 7
+    }
+   },
+   {
+    "name": "the keyboard: Tab after the heading lands on the row (labelled by more-heading); the arrow key scrolls it to the last card (true, scrollLeft 1740, 7 presses)",
+    "ok": true,
+    "detail": {
+     "focused": "more-heading",
+     "kb": {
+      "inView": true,
+      "x": 1740
+     }
+    }
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "one sideways row: cards 250px, gap 10px, snap \"x mandatory\", scrollbar 0px; the first card lined up with the heading (true); the second cut off at the left (-140–110); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "list": {
+      "display": "flex",
+      "cols": "repeat(4, minmax(0px, 1fr))",
+      "gap": "10px",
+      "rowGap": "10px",
+      "left": 0,
+      "right": 390,
+      "top": -526.73,
+      "bottom": -392.86,
+      "overflowX": "auto",
+      "snap": "x mandatory",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 2130,
+      "clientW": 390
+     },
+     "cards": [
+      {
+       "l": 120,
+       "r": 370,
+       "w": 250,
+       "h": 117.88,
+       "top": -522.73
+      },
+      {
+       "l": -140,
+       "r": 110,
+       "w": 250,
+       "h": 117.88,
+       "top": -522.73
+      }
+     ],
+     "heading": {
+      "size": "32px",
+      "left": 20,
+      "right": 370,
+      "top": -645.92,
+      "align": "start"
+     },
+     "outside": []
+    }
+   },
+   {
+    "name": "8 dots, aria-hidden \"true\", the first lit (0); the link under the cards (-362.86 > -392.86) → /ae/features",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    }
+   },
+   {
+    "name": "scrolled to the end (scrollLeft -1740): the last card wholly in view (40–290), the last dot lit (7)",
+    "ok": true,
+    "detail": {
+     "x": -1740,
+     "last": [
+      40,
+      290
+     ],
+     "box": [
+      0,
+      390
+     ],
+     "on": 7
+    }
+   },
+   {
+    "name": "the keyboard: Tab after the heading lands on the row (labelled by more-heading); the arrow key scrolls it to the last card (true, scrollLeft -1740, 7 presses)",
+    "ok": true,
+    "detail": {
+     "focused": "more-heading",
+     "kb": {
+      "inView": true,
+      "x": -1740
+     }
+    }
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "one sideways row: cards 250px, gap 10px, snap \"x mandatory\", scrollbar 0px; the first card lined up with the heading (true); the second cut off at the right (280–530); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "list": {
+      "display": "flex",
+      "cols": "repeat(4, minmax(0px, 1fr))",
+      "gap": "10px",
+      "rowGap": "10px",
+      "left": 0,
+      "right": 390,
+      "top": -235.89,
+      "bottom": -102.02,
+      "overflowX": "auto",
+      "snap": "x mandatory",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 2130,
+      "clientW": 390
+     },
+     "cards": [
+      {
+       "l": 20,
+       "r": 270,
+       "w": 250,
+       "h": 117.88,
+       "top": -231.89
+      },
+      {
+       "l": 280,
+       "r": 530,
+       "w": 250,
+       "h": 117.88,
+       "top": -231.89
+      }
+     ],
+     "heading": {
+      "size": "32px",
+      "left": 20,
+      "right": 370,
+      "top": -390.27,
+      "align": "start"
+     },
+     "outside": []
+    }
+   },
+   {
+    "name": "8 dots, aria-hidden \"true\", the first lit (0); the link under the cards (-72.02 > -102.02) → /uk/features",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    }
+   },
+   {
+    "name": "scrolled to the end (scrollLeft 1740): the last card wholly in view (100–350), the last dot lit (7)",
+    "ok": true,
+    "detail": {
+     "x": 1740,
+     "last": [
+      100,
+      350
+     ],
+     "box": [
+      0,
+      390
+     ],
+     "on": 7
+    }
+   },
+   {
+    "name": "the keyboard: Tab after the heading lands on the row (labelled by more-heading); the arrow key scrolls it to the last card (true, scrollLeft 1740, 7 presses)",
+    "ok": true,
+    "detail": {
+     "focused": "more-heading",
+     "kb": {
+      "inView": true,
+      "x": 1740
+     }
+    }
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "RTL: the link on the left, the heading on the right, the first card at the right (true); 4 columns, rows one height (162.8/162.8/162.8/162.8 · 162.8/162.8/162.8/162.8); no sideways scroll (1440), nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "bg": "rgb(255, 255, 255)",
+     "sw": 1440,
+     "iw": 1440,
+     "heading": {
+      "size": "46px",
+      "left": 325.44,
+      "right": 1352,
+      "top": -164,
+      "align": "start"
+     },
+     "accent": {
+      "text": "more",
+      "color": "rgb(242, 107, 29)"
+     },
+     "line": "19px",
+     "list": {
+      "display": "grid",
+      "cols": "302.5px 302.5px 302.5px 302.5px",
+      "gap": "18px",
+      "rowGap": "18px",
+      "left": 88,
+      "right": 1352,
+      "top": -24.89,
+      "bottom": 318.7,
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 1264,
+      "clientW": 1264
+     },
+     "cards": [
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 162.8,
+       "top": -24.89
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": -24.89
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 162.8,
+       "top": -24.89
+      },
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": -24.89
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 155.91
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 155.91
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 155.91
+      },
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 162.8,
+       "top": 155.91
+      }
+     ],
+     "rows": [
+      {
+       "n": 4,
+       "hs": [
+        162.8,
+        162.8,
+        162.8,
+        162.8
+       ]
+      },
+      {
+       "n": 4,
+       "hs": [
+        162.8,
+        162.8,
+        162.8,
+        162.8
+       ]
+      }
+     ],
+     "texts": [
+      "Stock control",
+      "Meal deals & add-ons",
+      "Private events & custom pricing",
+      "Ticket printing",
+      "حسابات دخول للموظفين",
+      "Profit & reports",
+      "Automatic schedule imports",
+      "Certificates & reminders"
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     },
+     "link": {
+      "href": "/ae/features",
+      "left": 88,
+      "right": 293.44,
+      "top": -97.58,
+      "bottom": -72.89
+     },
+     "headerFeatures": "/ae/features",
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true",
+      "on": 0
+     },
+     "outside": []
+    }
+   }
+  ],
+  "webkit pseudo 1440": [
+   {
+    "name": "pseudo-localised: 4 columns, rows one height (204.59/204.59/204.59/204.59 · 183.8/183.8/183.8/183.8); no sideways scroll (1440), nothing outside (0)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "bg": "rgb(255, 255, 255)",
+     "sw": 1440,
+     "iw": 1440,
+     "heading": {
+      "size": "46px",
+      "left": 88,
+      "right": 1066.08,
+      "top": -25.63,
+      "align": "start"
+     },
+     "accent": {
+      "text": "[ɱöŕé ··]",
+      "color": "rgb(242, 107, 29)"
+     },
+     "line": "19px",
+     "list": {
+      "display": "grid",
+      "cols": "302.5px 302.5px 302.5px 302.5px",
+      "gap": "18px",
+      "rowGap": "18px",
+      "left": 88,
+      "right": 1352,
+      "top": 113.48,
+      "bottom": 519.88,
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "tabIndex": 0,
+      "scrollW": 1264,
+      "clientW": 1264
+     },
+     "cards": [
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 204.59,
+       "top": 113.48
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 204.59,
+       "top": 113.48
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 204.59,
+       "top": 113.48
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 204.59,
+       "top": 113.48
+      },
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 183.8,
+       "top": 336.08
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 183.8,
+       "top": 336.08
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 183.8,
+       "top": 336.08
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 183.8,
+       "top": 336.08
+      }
+     ],
+     "rows": [
+      {
+       "n": 4,
+       "hs": [
+        204.59,
+        204.59,
+        204.59,
+        204.59
+       ]
+      },
+      {
+       "n": 4,
+       "hs": [
+        183.8,
+        183.8,
+        183.8,
+        183.8
+       ]
+      }
+     ],
+     "texts": [
+      "[Šţöçķ çöñţŕöļ ···]",
+      "[Ṁéåļ ðéåļš & åðð-öñš ····]",
+      "[Þŕîṽåţé éṽéñţš & çûšţöɱ þŕîçîñĝ ···· ····]",
+      "[Ţîçķéţ þŕîñţîñĝ ···]",
+      "[Šţåƒƒ ļöĝîñš ··]",
+      "[Þŕöƒîţ & ŕéþöŕţš ····]",
+      "[Åûţöɱåţîç šçĥéðûļé îɱþöŕţš ···· ··]",
+      "[Çéŕţîƒîçåţéš & ŕéɱîñðéŕš ···· ·]"
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "border": "0px solid",
+      "shadow": true,
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "radius": "11px",
+      "color": "rgb(242, 107, 29)",
+      "icon": true
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)"
+     },
+     "text": {
+      "size": "14px"
+     },
+     "link": {
+      "href": "/uk/features",
+      "left": 1098.08,
+      "right": 1352,
+      "top": 40.8,
+      "bottom": 65.48
+     },
+     "headerFeatures": "/uk/features",
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true",
+      "on": 0
+     },
+     "outside": []
+    }
+   }
+  ],
+  "live": [
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 1440: the same size as before (1440 × 4760) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 390: the same size as before (390 × 6886) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium bands": {
+   "GB": [
+    [
+     "hero",
+     "rgba(0, 0, 0, 0)"
+    ],
+    [
+     "feature-strip",
+     "rgb(255, 249, 243)"
+    ],
+    [
+     "ordering",
+     "rgb(255, 255, 255)"
+    ],
+    [
+     "what-it-does",
+     "rgb(255, 249, 243)"
+    ],
+    [
+     "more-built-in",
+     "rgb(255, 255, 255)"
+    ],
+    [
+     "getting-going",
+     "rgb(15, 36, 64)"
+    ],
+    [
+     "chalkboard",
+     "rgb(255, 249, 243)"
+    ],
+    [
+     "testimonial",
+     "rgb(255, 255, 255)"
+    ],
+    [
+     "pricing",
+     "rgb(255, 249, 243)"
+    ],
+    [
+     "closing",
+     "rgb(255, 255, 255)"
+    ]
+   ]
+  },
+  "chromium 1440": {
+   "layout": {
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 1440,
+    "iw": 1440,
+    "heading": {
+     "size": "46px",
+     "left": 88,
+     "right": 1117.69,
+     "top": 173.59,
+     "align": "start"
+    },
+    "accent": {
+     "text": "more",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "19px",
+    "list": {
+     "display": "grid",
+     "cols": "302.5px 302.5px 302.5px 302.5px",
+     "gap": "18px",
+     "rowGap": "18px",
+     "left": 88,
+     "right": 1352,
+     "top": 312.7,
+     "bottom": 656.3,
+     "overflowX": "visible",
+     "snap": "none",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 1264,
+     "clientW": 1264
+    },
+    "cards": [
+     {
+      "l": 88,
+      "r": 390.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 312.7
+     },
+     {
+      "l": 408.5,
+      "r": 711,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 312.7
+     },
+     {
+      "l": 729,
+      "r": 1031.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 312.7
+     },
+     {
+      "l": 1049.5,
+      "r": 1352,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 312.7
+     },
+     {
+      "l": 88,
+      "r": 390.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 493.5
+     },
+     {
+      "l": 408.5,
+      "r": 711,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 493.5
+     },
+     {
+      "l": 729,
+      "r": 1031.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 493.5
+     },
+     {
+      "l": 1049.5,
+      "r": 1352,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 493.5
+     }
+    ],
+    "rows": [
+     {
+      "n": 4,
+      "hs": [
+       162.8,
+       162.8,
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 4,
+      "hs": [
+       162.8,
+       162.8,
+       162.8,
+       162.8
+      ]
+     }
+    ],
+    "texts": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "16px",
+     "pad": "20px 20px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "none"
+    },
+    "tile": {
+     "w": 40,
+     "h": 40,
+     "radius": "11px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "16px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "14px"
+    },
+    "link": {
+     "href": "/uk/features",
+     "left": 1149.69,
+     "right": 1352,
+     "top": 240.02,
+     "bottom": 264.7
+    },
+    "headerFeatures": "/uk/features",
+    "dots": {
+     "shown": false,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   }
+  },
+  "chromium 900": {
+   "layout": {
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 900,
+    "iw": 900,
+    "heading": {
+     "size": "46px",
+     "left": 24,
+     "right": 641.69,
+     "top": 158.11,
+     "align": "start"
+    },
+    "accent": {
+     "text": "more",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "19px",
+    "list": {
+     "display": "grid",
+     "cols": "417px 417px",
+     "gap": "18px",
+     "rowGap": "18px",
+     "left": 24,
+     "right": 876,
+     "top": 297.22,
+     "bottom": 981.41,
+     "overflowX": "visible",
+     "snap": "none",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 852,
+     "clientW": 852
+    },
+    "cards": [
+     {
+      "l": 24,
+      "r": 441,
+      "w": 417,
+      "h": 141.8,
+      "top": 297.22
+     },
+     {
+      "l": 459,
+      "r": 876,
+      "w": 417,
+      "h": 141.8,
+      "top": 297.22
+     },
+     {
+      "l": 24,
+      "r": 441,
+      "w": 417,
+      "h": 162.8,
+      "top": 457.02
+     },
+     {
+      "l": 459,
+      "r": 876,
+      "w": 417,
+      "h": 162.8,
+      "top": 457.02
+     },
+     {
+      "l": 24,
+      "r": 441,
+      "w": 417,
+      "h": 162.8,
+      "top": 637.81
+     },
+     {
+      "l": 459,
+      "r": 876,
+      "w": 417,
+      "h": 162.8,
+      "top": 637.81
+     },
+     {
+      "l": 24,
+      "r": 441,
+      "w": 417,
+      "h": 162.8,
+      "top": 818.61
+     },
+     {
+      "l": 459,
+      "r": 876,
+      "w": 417,
+      "h": 162.8,
+      "top": 818.61
+     }
+    ],
+    "rows": [
+     {
+      "n": 2,
+      "hs": [
+       141.8,
+       141.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     }
+    ],
+    "texts": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "16px",
+     "pad": "20px 20px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "none"
+    },
+    "tile": {
+     "w": 40,
+     "h": 40,
+     "radius": "11px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "16px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "14px"
+    },
+    "link": {
+     "href": "/uk/features",
+     "left": 673.69,
+     "right": 876,
+     "top": 224.53,
+     "bottom": 249.22
+    },
+    "headerFeatures": "/uk/features",
+    "dots": {
+     "shown": false,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   }
+  },
+  "chromium 768": {
+   "layout": {
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 768,
+    "iw": 768,
+    "heading": {
+     "size": "46px",
+     "left": 24,
+     "right": 509.69,
+     "top": 158.11,
+     "align": "start"
+    },
+    "accent": {
+     "text": "more",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "19px",
+    "list": {
+     "display": "grid",
+     "cols": "351px 351px",
+     "gap": "18px",
+     "rowGap": "18px",
+     "left": 24,
+     "right": 744,
+     "top": 297.22,
+     "bottom": 981.41,
+     "overflowX": "visible",
+     "snap": "none",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 720,
+     "clientW": 720
+    },
+    "cards": [
+     {
+      "l": 24,
+      "r": 375,
+      "w": 351,
+      "h": 141.8,
+      "top": 297.22
+     },
+     {
+      "l": 393,
+      "r": 744,
+      "w": 351,
+      "h": 141.8,
+      "top": 297.22
+     },
+     {
+      "l": 24,
+      "r": 375,
+      "w": 351,
+      "h": 162.8,
+      "top": 457.02
+     },
+     {
+      "l": 393,
+      "r": 744,
+      "w": 351,
+      "h": 162.8,
+      "top": 457.02
+     },
+     {
+      "l": 24,
+      "r": 375,
+      "w": 351,
+      "h": 162.8,
+      "top": 637.81
+     },
+     {
+      "l": 393,
+      "r": 744,
+      "w": 351,
+      "h": 162.8,
+      "top": 637.81
+     },
+     {
+      "l": 24,
+      "r": 375,
+      "w": 351,
+      "h": 162.8,
+      "top": 818.61
+     },
+     {
+      "l": 393,
+      "r": 744,
+      "w": 351,
+      "h": 162.8,
+      "top": 818.61
+     }
+    ],
+    "rows": [
+     {
+      "n": 2,
+      "hs": [
+       141.8,
+       141.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     }
+    ],
+    "texts": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "16px",
+     "pad": "20px 20px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "none"
+    },
+    "tile": {
+     "w": 40,
+     "h": 40,
+     "radius": "11px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "16px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "14px"
+    },
+    "link": {
+     "href": "/uk/features",
+     "left": 541.69,
+     "right": 744,
+     "top": 224.53,
+     "bottom": 249.22
+    },
+    "headerFeatures": "/uk/features",
+    "dots": {
+     "shown": false,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   }
+  },
+  "chromium 390": {
+   "layout": {
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 390,
+    "iw": 390,
+    "heading": {
+     "size": "32px",
+     "left": 20,
+     "right": 370,
+     "top": 133.97,
+     "align": "start"
+    },
+    "accent": {
+     "text": "more",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "16px",
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "rowGap": "10px",
+     "left": 0,
+     "right": 390,
+     "top": 253.16,
+     "bottom": 387.03,
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 2130,
+     "clientW": 390
+    },
+    "cards": [
+     {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.16
+     },
+     {
+      "l": 280,
+      "r": 530,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.16
+     },
+     {
+      "l": 540,
+      "r": 790,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.16
+     },
+     {
+      "l": 800,
+      "r": 1050,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.16
+     },
+     {
+      "l": 1060,
+      "r": 1310,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.16
+     },
+     {
+      "l": 1320,
+      "r": 1570,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.16
+     },
+     {
+      "l": 1580,
+      "r": 1830,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.16
+     },
+     {
+      "l": 1840,
+      "r": 2090,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.16
+     }
+    ],
+    "rows": [
+     {
+      "n": 8,
+      "hs": [
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88
+      ]
+     }
+    ],
+    "texts": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "radius": "10px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "link": {
+     "href": "/uk/features",
+     "left": 20,
+     "right": 190.36,
+     "top": 417.03,
+     "bottom": 437.83
+    },
+    "headerFeatures": "/uk/features",
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   },
+   "keyPresses": 7
+  },
+  "chromium rtl 390": {
+   "layout": {
+    "dir": "rtl",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 390,
+    "iw": 390,
+    "heading": {
+     "size": "32px",
+     "left": 20,
+     "right": 370,
+     "top": 134.08,
+     "align": "start"
+    },
+    "accent": {
+     "text": "more",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "16px",
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "rowGap": "10px",
+     "left": 0,
+     "right": 390,
+     "top": 253.27,
+     "bottom": 387.14,
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 2130,
+     "clientW": 390
+    },
+    "cards": [
+     {
+      "l": 120,
+      "r": 370,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.27
+     },
+     {
+      "l": -140,
+      "r": 110,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.27
+     },
+     {
+      "l": -400,
+      "r": -150,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.27
+     },
+     {
+      "l": -660,
+      "r": -410,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.27
+     },
+     {
+      "l": -920,
+      "r": -670,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.27
+     },
+     {
+      "l": -1180,
+      "r": -930,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.27
+     },
+     {
+      "l": -1440,
+      "r": -1190,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.27
+     },
+     {
+      "l": -1700,
+      "r": -1450,
+      "w": 250,
+      "h": 117.88,
+      "top": 257.27
+     }
+    ],
+    "rows": [
+     {
+      "n": 8,
+      "hs": [
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88
+      ]
+     }
+    ],
+    "texts": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "حسابات دخول للموظفين",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "radius": "10px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "link": {
+     "href": "/ae/features",
+     "left": 196.88,
+     "right": 370,
+     "top": 417.14,
+     "bottom": 437.94
+    },
+    "headerFeatures": "/ae/features",
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   },
+   "keyPresses": 7
+  },
+  "chromium pseudo 390": {
+   "layout": {
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 390,
+    "iw": 390,
+    "heading": {
+     "size": "32px",
+     "left": 20,
+     "right": 370,
+     "top": 133.73,
+     "align": "start"
+    },
+    "accent": {
+     "text": "[ɱöŕé ··]",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "16px",
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "rowGap": "10px",
+     "left": 0,
+     "right": 390,
+     "top": 252.92,
+     "bottom": 386.8,
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 2130,
+     "clientW": 390
+    },
+    "cards": [
+     {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88,
+      "top": 256.92
+     },
+     {
+      "l": 280,
+      "r": 530,
+      "w": 250,
+      "h": 117.88,
+      "top": 256.92
+     },
+     {
+      "l": 540,
+      "r": 790,
+      "w": 250,
+      "h": 117.88,
+      "top": 256.92
+     },
+     {
+      "l": 800,
+      "r": 1050,
+      "w": 250,
+      "h": 117.88,
+      "top": 256.92
+     },
+     {
+      "l": 1060,
+      "r": 1310,
+      "w": 250,
+      "h": 117.88,
+      "top": 256.92
+     },
+     {
+      "l": 1320,
+      "r": 1570,
+      "w": 250,
+      "h": 117.88,
+      "top": 256.92
+     },
+     {
+      "l": 1580,
+      "r": 1830,
+      "w": 250,
+      "h": 117.88,
+      "top": 256.92
+     },
+     {
+      "l": 1840,
+      "r": 2090,
+      "w": 250,
+      "h": 117.88,
+      "top": 256.92
+     }
+    ],
+    "rows": [
+     {
+      "n": 8,
+      "hs": [
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88
+      ]
+     }
+    ],
+    "texts": [
+     "[Šţöçķ çöñţŕöļ ···]",
+     "[Ṁéåļ ðéåļš & åðð-öñš ····]",
+     "[Þŕîṽåţé éṽéñţš & çûšţöɱ þŕîçîñĝ ···· ····]",
+     "[Ţîçķéţ þŕîñţîñĝ ···]",
+     "[Šţåƒƒ ļöĝîñš ··]",
+     "[Þŕöƒîţ & ŕéþöŕţš ····]",
+     "[Åûţöɱåţîç šçĥéðûļé îɱþöŕţš ···· ··]",
+     "[Çéŕţîƒîçåţéš & ŕéɱîñðéŕš ···· ·]"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "radius": "10px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "link": {
+     "href": "/uk/features",
+     "left": 20,
+     "right": 232.88,
+     "top": 416.8,
+     "bottom": 437.59
+    },
+    "headerFeatures": "/uk/features",
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   },
+   "keyPresses": 7
+  },
+  "chromium rtl 1440": {
+   "layout": {
+    "dir": "rtl",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 1440,
+    "iw": 1440,
+    "heading": {
+     "size": "46px",
+     "left": 325.58,
+     "right": 1352,
+     "top": 173.59,
+     "align": "start"
+    },
+    "accent": {
+     "text": "more",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "19px",
+    "list": {
+     "display": "grid",
+     "cols": "302.5px 302.5px 302.5px 302.5px",
+     "gap": "18px",
+     "rowGap": "18px",
+     "left": 88,
+     "right": 1352,
+     "top": 312.7,
+     "bottom": 656.3,
+     "overflowX": "visible",
+     "snap": "none",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 1264,
+     "clientW": 1264
+    },
+    "cards": [
+     {
+      "l": 1049.5,
+      "r": 1352,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 312.7
+     },
+     {
+      "l": 729,
+      "r": 1031.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 312.7
+     },
+     {
+      "l": 408.5,
+      "r": 711,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 312.7
+     },
+     {
+      "l": 88,
+      "r": 390.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 312.7
+     },
+     {
+      "l": 1049.5,
+      "r": 1352,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 493.5
+     },
+     {
+      "l": 729,
+      "r": 1031.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 493.5
+     },
+     {
+      "l": 408.5,
+      "r": 711,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 493.5
+     },
+     {
+      "l": 88,
+      "r": 390.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 493.5
+     }
+    ],
+    "rows": [
+     {
+      "n": 4,
+      "hs": [
+       162.8,
+       162.8,
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 4,
+      "hs": [
+       162.8,
+       162.8,
+       162.8,
+       162.8
+      ]
+     }
+    ],
+    "texts": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "حسابات دخول للموظفين",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "16px",
+     "pad": "20px 20px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "none"
+    },
+    "tile": {
+     "w": 40,
+     "h": 40,
+     "radius": "11px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "16px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "14px"
+    },
+    "link": {
+     "href": "/ae/features",
+     "left": 88,
+     "right": 293.58,
+     "top": 240.02,
+     "bottom": 264.7
+    },
+    "headerFeatures": "/ae/features",
+    "dots": {
+     "shown": false,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   }
+  },
+  "chromium pseudo 1440": {
+   "layout": {
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 1440,
+    "iw": 1440,
+    "heading": {
+     "size": "46px",
+     "left": 88,
+     "right": 1067.2,
+     "top": 173.97,
+     "align": "start"
+    },
+    "accent": {
+     "text": "[ɱöŕé ··]",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "19px",
+    "list": {
+     "display": "grid",
+     "cols": "302.5px 302.5px 302.5px 302.5px",
+     "gap": "18px",
+     "rowGap": "18px",
+     "left": 88,
+     "right": 1352,
+     "top": 313.08,
+     "bottom": 719.47,
+     "overflowX": "visible",
+     "snap": "none",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 1264,
+     "clientW": 1264
+    },
+    "cards": [
+     {
+      "l": 88,
+      "r": 390.5,
+      "w": 302.5,
+      "h": 204.59,
+      "top": 313.08
+     },
+     {
+      "l": 408.5,
+      "r": 711,
+      "w": 302.5,
+      "h": 204.59,
+      "top": 313.08
+     },
+     {
+      "l": 729,
+      "r": 1031.5,
+      "w": 302.5,
+      "h": 204.59,
+      "top": 313.08
+     },
+     {
+      "l": 1049.5,
+      "r": 1352,
+      "w": 302.5,
+      "h": 204.59,
+      "top": 313.08
+     },
+     {
+      "l": 88,
+      "r": 390.5,
+      "w": 302.5,
+      "h": 183.8,
+      "top": 535.67
+     },
+     {
+      "l": 408.5,
+      "r": 711,
+      "w": 302.5,
+      "h": 183.8,
+      "top": 535.67
+     },
+     {
+      "l": 729,
+      "r": 1031.5,
+      "w": 302.5,
+      "h": 183.8,
+      "top": 535.67
+     },
+     {
+      "l": 1049.5,
+      "r": 1352,
+      "w": 302.5,
+      "h": 183.8,
+      "top": 535.67
+     }
+    ],
+    "rows": [
+     {
+      "n": 4,
+      "hs": [
+       204.59,
+       204.59,
+       204.59,
+       204.59
+      ]
+     },
+     {
+      "n": 4,
+      "hs": [
+       183.8,
+       183.8,
+       183.8,
+       183.8
+      ]
+     }
+    ],
+    "texts": [
+     "[Šţöçķ çöñţŕöļ ···]",
+     "[Ṁéåļ ðéåļš & åðð-öñš ····]",
+     "[Þŕîṽåţé éṽéñţš & çûšţöɱ þŕîçîñĝ ···· ····]",
+     "[Ţîçķéţ þŕîñţîñĝ ···]",
+     "[Šţåƒƒ ļöĝîñš ··]",
+     "[Þŕöƒîţ & ŕéþöŕţš ····]",
+     "[Åûţöɱåţîç šçĥéðûļé îɱþöŕţš ···· ··]",
+     "[Çéŕţîƒîçåţéš & ŕéɱîñðéŕš ···· ·]"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "16px",
+     "pad": "20px 20px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "none"
+    },
+    "tile": {
+     "w": 40,
+     "h": 40,
+     "radius": "11px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "16px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "14px"
+    },
+    "link": {
+     "href": "/uk/features",
+     "left": 1099.2,
+     "right": 1352,
+     "top": 240.39,
+     "bottom": 265.08
+    },
+    "headerFeatures": "/uk/features",
+    "dots": {
+     "shown": false,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   }
+  },
+  "webkit bands": {
+   "GB": [
+    [
+     "hero",
+     "rgba(0, 0, 0, 0)"
+    ],
+    [
+     "feature-strip",
+     "rgb(255, 249, 243)"
+    ],
+    [
+     "ordering",
+     "rgb(255, 255, 255)"
+    ],
+    [
+     "what-it-does",
+     "rgb(255, 249, 243)"
+    ],
+    [
+     "more-built-in",
+     "rgb(255, 255, 255)"
+    ],
+    [
+     "getting-going",
+     "rgb(15, 36, 64)"
+    ],
+    [
+     "chalkboard",
+     "rgb(255, 249, 243)"
+    ],
+    [
+     "testimonial",
+     "rgb(255, 255, 255)"
+    ],
+    [
+     "pricing",
+     "rgb(255, 249, 243)"
+    ],
+    [
+     "closing",
+     "rgb(255, 255, 255)"
+    ]
+   ]
+  },
+  "webkit 1440": {
+   "layout": {
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 1440,
+    "iw": 1440,
+    "heading": {
+     "size": "46px",
+     "left": 88,
+     "right": 1117.69,
+     "top": -164,
+     "align": "start"
+    },
+    "accent": {
+     "text": "more",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "19px",
+    "list": {
+     "display": "grid",
+     "cols": "302.5px 302.5px 302.5px 302.5px",
+     "gap": "18px",
+     "rowGap": "18px",
+     "left": 88,
+     "right": 1352,
+     "top": -24.89,
+     "bottom": 318.7,
+     "overflowX": "visible",
+     "snap": "none",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 1264,
+     "clientW": 1264
+    },
+    "cards": [
+     {
+      "l": 88,
+      "r": 390.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": -24.89
+     },
+     {
+      "l": 408.5,
+      "r": 711,
+      "w": 302.5,
+      "h": 162.8,
+      "top": -24.89
+     },
+     {
+      "l": 729,
+      "r": 1031.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": -24.89
+     },
+     {
+      "l": 1049.5,
+      "r": 1352,
+      "w": 302.5,
+      "h": 162.8,
+      "top": -24.89
+     },
+     {
+      "l": 88,
+      "r": 390.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 155.91
+     },
+     {
+      "l": 408.5,
+      "r": 711,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 155.91
+     },
+     {
+      "l": 729,
+      "r": 1031.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 155.91
+     },
+     {
+      "l": 1049.5,
+      "r": 1352,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 155.91
+     }
+    ],
+    "rows": [
+     {
+      "n": 4,
+      "hs": [
+       162.8,
+       162.8,
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 4,
+      "hs": [
+       162.8,
+       162.8,
+       162.8,
+       162.8
+      ]
+     }
+    ],
+    "texts": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "16px",
+     "pad": "20px 20px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "none"
+    },
+    "tile": {
+     "w": 40,
+     "h": 40,
+     "radius": "11px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "16px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "14px"
+    },
+    "link": {
+     "href": "/uk/features",
+     "left": 1149.69,
+     "right": 1352,
+     "top": -97.58,
+     "bottom": -72.89
+    },
+    "headerFeatures": "/uk/features",
+    "dots": {
+     "shown": false,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   }
+  },
+  "webkit 900": {
+   "layout": {
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 900,
+    "iw": 900,
+    "heading": {
+     "size": "46px",
+     "left": 24,
+     "right": 641.69,
+     "top": -108.92,
+     "align": "start"
+    },
+    "accent": {
+     "text": "more",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "19px",
+    "list": {
+     "display": "grid",
+     "cols": "417px 417px",
+     "gap": "18px",
+     "rowGap": "18px",
+     "left": 24,
+     "right": 876,
+     "top": 30.19,
+     "bottom": 714.38,
+     "overflowX": "visible",
+     "snap": "none",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 852,
+     "clientW": 852
+    },
+    "cards": [
+     {
+      "l": 24,
+      "r": 441,
+      "w": 417,
+      "h": 141.8,
+      "top": 30.19
+     },
+     {
+      "l": 459,
+      "r": 876,
+      "w": 417,
+      "h": 141.8,
+      "top": 30.19
+     },
+     {
+      "l": 24,
+      "r": 441,
+      "w": 417,
+      "h": 162.8,
+      "top": 189.98
+     },
+     {
+      "l": 459,
+      "r": 876,
+      "w": 417,
+      "h": 162.8,
+      "top": 189.98
+     },
+     {
+      "l": 24,
+      "r": 441,
+      "w": 417,
+      "h": 162.8,
+      "top": 370.78
+     },
+     {
+      "l": 459,
+      "r": 876,
+      "w": 417,
+      "h": 162.8,
+      "top": 370.78
+     },
+     {
+      "l": 24,
+      "r": 441,
+      "w": 417,
+      "h": 162.8,
+      "top": 551.58
+     },
+     {
+      "l": 459,
+      "r": 876,
+      "w": 417,
+      "h": 162.8,
+      "top": 551.58
+     }
+    ],
+    "rows": [
+     {
+      "n": 2,
+      "hs": [
+       141.8,
+       141.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     }
+    ],
+    "texts": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "16px",
+     "pad": "20px 20px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "none"
+    },
+    "tile": {
+     "w": 40,
+     "h": 40,
+     "radius": "11px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "16px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "14px"
+    },
+    "link": {
+     "href": "/uk/features",
+     "left": 673.69,
+     "right": 876,
+     "top": -42.5,
+     "bottom": -17.81
+    },
+    "headerFeatures": "/uk/features",
+    "dots": {
+     "shown": false,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   }
+  },
+  "webkit 768": {
+   "layout": {
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 768,
+    "iw": 768,
+    "heading": {
+     "size": "46px",
+     "left": 24,
+     "right": 509.69,
+     "top": 2.52,
+     "align": "start"
+    },
+    "accent": {
+     "text": "more",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "19px",
+    "list": {
+     "display": "grid",
+     "cols": "351px 351px",
+     "gap": "18px",
+     "rowGap": "18px",
+     "left": 24,
+     "right": 744,
+     "top": 141.63,
+     "bottom": 825.81,
+     "overflowX": "visible",
+     "snap": "none",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 720,
+     "clientW": 720
+    },
+    "cards": [
+     {
+      "l": 24,
+      "r": 375,
+      "w": 351,
+      "h": 141.8,
+      "top": 141.63
+     },
+     {
+      "l": 393,
+      "r": 744,
+      "w": 351,
+      "h": 141.8,
+      "top": 141.63
+     },
+     {
+      "l": 24,
+      "r": 375,
+      "w": 351,
+      "h": 162.8,
+      "top": 301.42
+     },
+     {
+      "l": 393,
+      "r": 744,
+      "w": 351,
+      "h": 162.8,
+      "top": 301.42
+     },
+     {
+      "l": 24,
+      "r": 375,
+      "w": 351,
+      "h": 162.8,
+      "top": 482.22
+     },
+     {
+      "l": 393,
+      "r": 744,
+      "w": 351,
+      "h": 162.8,
+      "top": 482.22
+     },
+     {
+      "l": 24,
+      "r": 375,
+      "w": 351,
+      "h": 162.8,
+      "top": 663.02
+     },
+     {
+      "l": 393,
+      "r": 744,
+      "w": 351,
+      "h": 162.8,
+      "top": 663.02
+     }
+    ],
+    "rows": [
+     {
+      "n": 2,
+      "hs": [
+       141.8,
+       141.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 2,
+      "hs": [
+       162.8,
+       162.8
+      ]
+     }
+    ],
+    "texts": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "16px",
+     "pad": "20px 20px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "none"
+    },
+    "tile": {
+     "w": 40,
+     "h": 40,
+     "radius": "11px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "16px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "14px"
+    },
+    "link": {
+     "href": "/uk/features",
+     "left": 541.69,
+     "right": 744,
+     "top": 68.94,
+     "bottom": 93.63
+    },
+    "headerFeatures": "/uk/features",
+    "dots": {
+     "shown": false,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   }
+  },
+  "webkit 390": {
+   "layout": {
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 390,
+    "iw": 390,
+    "heading": {
+     "size": "32px",
+     "left": 20,
+     "right": 370,
+     "top": -646.03,
+     "align": "start"
+    },
+    "accent": {
+     "text": "more",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "16px",
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "rowGap": "10px",
+     "left": 0,
+     "right": 390,
+     "top": -526.84,
+     "bottom": -392.97,
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 2130,
+     "clientW": 390
+    },
+    "cards": [
+     {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.84
+     },
+     {
+      "l": 280,
+      "r": 530,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.84
+     },
+     {
+      "l": 540,
+      "r": 790,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.84
+     },
+     {
+      "l": 800,
+      "r": 1050,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.84
+     },
+     {
+      "l": 1060,
+      "r": 1310,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.84
+     },
+     {
+      "l": 1320,
+      "r": 1570,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.84
+     },
+     {
+      "l": 1580,
+      "r": 1830,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.84
+     },
+     {
+      "l": 1840,
+      "r": 2090,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.84
+     }
+    ],
+    "rows": [
+     {
+      "n": 8,
+      "hs": [
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88
+      ]
+     }
+    ],
+    "texts": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "Staff logins",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "radius": "10px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "link": {
+     "href": "/uk/features",
+     "left": 20,
+     "right": 190.38,
+     "top": -362.97,
+     "bottom": -342.17
+    },
+    "headerFeatures": "/uk/features",
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   },
+   "keyPresses": 7
+  },
+  "webkit rtl 390": {
+   "layout": {
+    "dir": "rtl",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 390,
+    "iw": 390,
+    "heading": {
+     "size": "32px",
+     "left": 20,
+     "right": 370,
+     "top": -645.92,
+     "align": "start"
+    },
+    "accent": {
+     "text": "more",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "16px",
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "rowGap": "10px",
+     "left": 0,
+     "right": 390,
+     "top": -526.73,
+     "bottom": -392.86,
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 2130,
+     "clientW": 390
+    },
+    "cards": [
+     {
+      "l": 120,
+      "r": 370,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.73
+     },
+     {
+      "l": -140,
+      "r": 110,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.73
+     },
+     {
+      "l": -400,
+      "r": -150,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.73
+     },
+     {
+      "l": -660,
+      "r": -410,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.73
+     },
+     {
+      "l": -920,
+      "r": -670,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.73
+     },
+     {
+      "l": -1180,
+      "r": -930,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.73
+     },
+     {
+      "l": -1440,
+      "r": -1190,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.73
+     },
+     {
+      "l": -1700,
+      "r": -1450,
+      "w": 250,
+      "h": 117.88,
+      "top": -522.73
+     }
+    ],
+    "rows": [
+     {
+      "n": 8,
+      "hs": [
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88
+      ]
+     }
+    ],
+    "texts": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "حسابات دخول للموظفين",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "radius": "10px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "link": {
+     "href": "/ae/features",
+     "left": 197,
+     "right": 370,
+     "top": -362.86,
+     "bottom": -342.06
+    },
+    "headerFeatures": "/ae/features",
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   },
+   "keyPresses": 7
+  },
+  "webkit pseudo 390": {
+   "layout": {
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 390,
+    "iw": 390,
+    "heading": {
+     "size": "32px",
+     "left": 20,
+     "right": 370,
+     "top": -390.27,
+     "align": "start"
+    },
+    "accent": {
+     "text": "[ɱöŕé ··]",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "16px",
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "rowGap": "10px",
+     "left": 0,
+     "right": 390,
+     "top": -235.89,
+     "bottom": -102.02,
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 2130,
+     "clientW": 390
+    },
+    "cards": [
+     {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88,
+      "top": -231.89
+     },
+     {
+      "l": 280,
+      "r": 530,
+      "w": 250,
+      "h": 117.88,
+      "top": -231.89
+     },
+     {
+      "l": 540,
+      "r": 790,
+      "w": 250,
+      "h": 117.88,
+      "top": -231.89
+     },
+     {
+      "l": 800,
+      "r": 1050,
+      "w": 250,
+      "h": 117.88,
+      "top": -231.89
+     },
+     {
+      "l": 1060,
+      "r": 1310,
+      "w": 250,
+      "h": 117.88,
+      "top": -231.89
+     },
+     {
+      "l": 1320,
+      "r": 1570,
+      "w": 250,
+      "h": 117.88,
+      "top": -231.89
+     },
+     {
+      "l": 1580,
+      "r": 1830,
+      "w": 250,
+      "h": 117.88,
+      "top": -231.89
+     },
+     {
+      "l": 1840,
+      "r": 2090,
+      "w": 250,
+      "h": 117.88,
+      "top": -231.89
+     }
+    ],
+    "rows": [
+     {
+      "n": 8,
+      "hs": [
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88,
+       117.88
+      ]
+     }
+    ],
+    "texts": [
+     "[Šţöçķ çöñţŕöļ ···]",
+     "[Ṁéåļ ðéåļš & åðð-öñš ····]",
+     "[Þŕîṽåţé éṽéñţš & çûšţöɱ þŕîçîñĝ ···· ····]",
+     "[Ţîçķéţ þŕîñţîñĝ ···]",
+     "[Šţåƒƒ ļöĝîñš ··]",
+     "[Þŕöƒîţ & ŕéþöŕţš ····]",
+     "[Åûţöɱåţîç šçĥéðûļé îɱþöŕţš ···· ··]",
+     "[Çéŕţîƒîçåţéš & ŕéɱîñðéŕš ···· ·]"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "radius": "10px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "link": {
+     "href": "/uk/features",
+     "left": 20,
+     "right": 233.83,
+     "top": -72.02,
+     "bottom": -51.22
+    },
+    "headerFeatures": "/uk/features",
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   },
+   "keyPresses": 7
+  },
+  "webkit rtl 1440": {
+   "layout": {
+    "dir": "rtl",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 1440,
+    "iw": 1440,
+    "heading": {
+     "size": "46px",
+     "left": 325.44,
+     "right": 1352,
+     "top": -164,
+     "align": "start"
+    },
+    "accent": {
+     "text": "more",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "19px",
+    "list": {
+     "display": "grid",
+     "cols": "302.5px 302.5px 302.5px 302.5px",
+     "gap": "18px",
+     "rowGap": "18px",
+     "left": 88,
+     "right": 1352,
+     "top": -24.89,
+     "bottom": 318.7,
+     "overflowX": "visible",
+     "snap": "none",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 1264,
+     "clientW": 1264
+    },
+    "cards": [
+     {
+      "l": 1049.5,
+      "r": 1352,
+      "w": 302.5,
+      "h": 162.8,
+      "top": -24.89
+     },
+     {
+      "l": 729,
+      "r": 1031.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": -24.89
+     },
+     {
+      "l": 408.5,
+      "r": 711,
+      "w": 302.5,
+      "h": 162.8,
+      "top": -24.89
+     },
+     {
+      "l": 88,
+      "r": 390.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": -24.89
+     },
+     {
+      "l": 1049.5,
+      "r": 1352,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 155.91
+     },
+     {
+      "l": 729,
+      "r": 1031.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 155.91
+     },
+     {
+      "l": 408.5,
+      "r": 711,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 155.91
+     },
+     {
+      "l": 88,
+      "r": 390.5,
+      "w": 302.5,
+      "h": 162.8,
+      "top": 155.91
+     }
+    ],
+    "rows": [
+     {
+      "n": 4,
+      "hs": [
+       162.8,
+       162.8,
+       162.8,
+       162.8
+      ]
+     },
+     {
+      "n": 4,
+      "hs": [
+       162.8,
+       162.8,
+       162.8,
+       162.8
+      ]
+     }
+    ],
+    "texts": [
+     "Stock control",
+     "Meal deals & add-ons",
+     "Private events & custom pricing",
+     "Ticket printing",
+     "حسابات دخول للموظفين",
+     "Profit & reports",
+     "Automatic schedule imports",
+     "Certificates & reminders"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "16px",
+     "pad": "20px 20px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "none"
+    },
+    "tile": {
+     "w": 40,
+     "h": 40,
+     "radius": "11px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "16px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "14px"
+    },
+    "link": {
+     "href": "/ae/features",
+     "left": 88,
+     "right": 293.44,
+     "top": -97.58,
+     "bottom": -72.89
+    },
+    "headerFeatures": "/ae/features",
+    "dots": {
+     "shown": false,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   }
+  },
+  "webkit pseudo 1440": {
+   "layout": {
+    "dir": "ltr",
+    "bg": "rgb(255, 255, 255)",
+    "sw": 1440,
+    "iw": 1440,
+    "heading": {
+     "size": "46px",
+     "left": 88,
+     "right": 1066.08,
+     "top": -25.63,
+     "align": "start"
+    },
+    "accent": {
+     "text": "[ɱöŕé ··]",
+     "color": "rgb(242, 107, 29)"
+    },
+    "line": "19px",
+    "list": {
+     "display": "grid",
+     "cols": "302.5px 302.5px 302.5px 302.5px",
+     "gap": "18px",
+     "rowGap": "18px",
+     "left": 88,
+     "right": 1352,
+     "top": 113.48,
+     "bottom": 519.88,
+     "overflowX": "visible",
+     "snap": "none",
+     "scrollbar": 0,
+     "tabIndex": 0,
+     "scrollW": 1264,
+     "clientW": 1264
+    },
+    "cards": [
+     {
+      "l": 88,
+      "r": 390.5,
+      "w": 302.5,
+      "h": 204.59,
+      "top": 113.48
+     },
+     {
+      "l": 408.5,
+      "r": 711,
+      "w": 302.5,
+      "h": 204.59,
+      "top": 113.48
+     },
+     {
+      "l": 729,
+      "r": 1031.5,
+      "w": 302.5,
+      "h": 204.59,
+      "top": 113.48
+     },
+     {
+      "l": 1049.5,
+      "r": 1352,
+      "w": 302.5,
+      "h": 204.59,
+      "top": 113.48
+     },
+     {
+      "l": 88,
+      "r": 390.5,
+      "w": 302.5,
+      "h": 183.8,
+      "top": 336.08
+     },
+     {
+      "l": 408.5,
+      "r": 711,
+      "w": 302.5,
+      "h": 183.8,
+      "top": 336.08
+     },
+     {
+      "l": 729,
+      "r": 1031.5,
+      "w": 302.5,
+      "h": 183.8,
+      "top": 336.08
+     },
+     {
+      "l": 1049.5,
+      "r": 1352,
+      "w": 302.5,
+      "h": 183.8,
+      "top": 336.08
+     }
+    ],
+    "rows": [
+     {
+      "n": 4,
+      "hs": [
+       204.59,
+       204.59,
+       204.59,
+       204.59
+      ]
+     },
+     {
+      "n": 4,
+      "hs": [
+       183.8,
+       183.8,
+       183.8,
+       183.8
+      ]
+     }
+    ],
+    "texts": [
+     "[Šţöçķ çöñţŕöļ ···]",
+     "[Ṁéåļ ðéåļš & åðð-öñš ····]",
+     "[Þŕîṽåţé éṽéñţš & çûšţöɱ þŕîçîñĝ ···· ····]",
+     "[Ţîçķéţ þŕîñţîñĝ ···]",
+     "[Šţåƒƒ ļöĝîñš ··]",
+     "[Þŕöƒîţ & ŕéþöŕţš ····]",
+     "[Åûţöɱåţîç šçĥéðûļé îɱþöŕţš ···· ··]",
+     "[Çéŕţîƒîçåţéš & ŕéɱîñðéŕš ···· ·]"
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "16px",
+     "pad": "20px 20px",
+     "border": "0px solid",
+     "shadow": true,
+     "snap": "none"
+    },
+    "tile": {
+     "w": 40,
+     "h": 40,
+     "radius": "11px",
+     "color": "rgb(242, 107, 29)",
+     "icon": true
+    },
+    "title": {
+     "size": "16px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)"
+    },
+    "text": {
+     "size": "14px"
+    },
+    "link": {
+     "href": "/uk/features",
+     "left": 1098.08,
+     "right": 1352,
+     "top": 40.8,
+     "bottom": 65.48
+    },
+    "headerFeatures": "/uk/features",
+    "dots": {
+     "shown": false,
+     "n": 8,
+     "hidden": "true",
+     "on": 0
+    },
+    "outside": []
+   }
+  }
+ }
+}

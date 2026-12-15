@@ -1,0 +1,2487 @@
+{
+ "base": "http://localhost:3000",
+ "results": {
+  "chromium 320": [
+   {
+    "name": "capacity boxes = a time slot: 52.17 × 32, 52.17 × 32 vs 52.17 × 32; border 1px solid rgb(229, 231, 235), radius 10px, font 13 500 (slot 13 500)",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 32,
+      "w": 52.17,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     },
+     "boxes": [
+      {
+       "h": 32,
+       "w": 52.17,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13 500"
+      },
+      {
+       "h": 32,
+       "w": 52.17,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13 500"
+      }
+     ],
+     "paused": {
+      "h": 32,
+      "w": 139.48,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     },
+     "words": [
+      13,
+      13
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "\"Ordering paused\" = a slot's height, border, radius and font (32px, 10px, 13 500)",
+    "ok": true,
+    "detail": {
+     "paused": {
+      "h": 32,
+      "w": 139.48,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     },
+     "slot": {
+      "h": 32,
+      "w": 52.17,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     }
+    }
+   },
+   {
+    "name": "capacity words at the slot text size (13, 13px = 13), the slot gap between them (6px = 6px); the counters show 4 and 10",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 32,
+      "w": 52.17,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     },
+     "boxes": [
+      {
+       "h": 32,
+       "w": 52.17,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13 500"
+      },
+      {
+       "h": 32,
+       "w": 52.17,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13 500"
+      }
+     ],
+     "paused": {
+      "h": 32,
+      "w": 139.48,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     },
+     "words": [
+      13,
+      13
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   }
+  ],
+  "chromium 360": [
+   {
+    "name": "capacity boxes = a time slot: 56.81 × 34, 56.81 × 34 vs 56.81 × 34; border 1px solid rgb(229, 231, 235), radius 10px, font 15 500 (slot 15 500)",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 155.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "\"Ordering paused\" = a slot's height, border, radius and font (34px, 10px, 15 500)",
+    "ok": true,
+    "detail": {
+     "paused": {
+      "h": 34,
+      "w": 155.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "slot": {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    }
+   },
+   {
+    "name": "capacity words at the slot text size (15, 15px = 15), the slot gap between them (6px = 6px); the counters show 4 and 10",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 155.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "capacity boxes = a time slot: 56.81 × 34, 56.81 × 34 vs 56.81 × 34; border 1px solid rgb(229, 231, 235), radius 10px, font 15 500 (slot 15 500)",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 155.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "\"Ordering paused\" = a slot's height, border, radius and font (34px, 10px, 15 500)",
+    "ok": true,
+    "detail": {
+     "paused": {
+      "h": 34,
+      "w": 155.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "slot": {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    }
+   },
+   {
+    "name": "capacity words at the slot text size (15, 15px = 15), the slot gap between them (6px = 6px); the counters show 4 and 10",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 155.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "the capacity line doesn't move while the digits roll (boxes and words: same place and size before, mid-roll and after); layout shift during it 0.0000",
+    "ok": true,
+    "detail": {
+     "before": [
+      [
+       52.1,
+       527.3,
+       56.8,
+       34
+      ],
+      [
+       114.9,
+       534.6,
+       85.5,
+       19.5
+      ],
+      [
+       206.4,
+       527.3,
+       56.8,
+       34
+      ],
+      [
+       269.3,
+       534.6,
+       56.4,
+       19.5
+      ]
+     ],
+     "mid": [
+      [
+       52.1,
+       527.3,
+       56.8,
+       34
+      ],
+      [
+       114.9,
+       534.6,
+       85.5,
+       19.5
+      ],
+      [
+       206.4,
+       527.3,
+       56.8,
+       34
+      ],
+      [
+       269.3,
+       534.6,
+       56.4,
+       19.5
+      ]
+     ],
+     "after": [
+      [
+       52.1,
+       527.3,
+       56.8,
+       34
+      ],
+      [
+       114.9,
+       534.6,
+       85.5,
+       19.5
+      ],
+      [
+       206.4,
+       527.3,
+       56.8,
+       34
+      ],
+      [
+       269.3,
+       534.6,
+       56.4,
+       19.5
+      ]
+     ],
+     "cls": {
+      "supported": true,
+      "value": 0
+     }
+    }
+   }
+  ],
+  "chromium 760": [
+   {
+    "name": "capacity boxes = a time slot: 53.77 × 32, 53.77 × 32 vs 53.77 × 32; border 1px solid rgb(229, 231, 235), radius 10px, font 13.69 500 (slot 13.69 500)",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 32,
+      "w": 53.77,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     },
+     "boxes": [
+      {
+       "h": 32,
+       "w": 53.77,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13.69 500"
+      },
+      {
+       "h": 32,
+       "w": 53.77,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13.69 500"
+      }
+     ],
+     "paused": {
+      "h": 32,
+      "w": 144.86,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     },
+     "words": [
+      13.69,
+      13.69
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "\"Ordering paused\" = a slot's height, border, radius and font (32px, 10px, 13.69 500)",
+    "ok": true,
+    "detail": {
+     "paused": {
+      "h": 32,
+      "w": 144.86,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     },
+     "slot": {
+      "h": 32,
+      "w": 53.77,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     }
+    }
+   },
+   {
+    "name": "capacity words at the slot text size (13.69, 13.69px = 13.69), the slot gap between them (6px = 6px); the counters show 4 and 10",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 32,
+      "w": 53.77,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     },
+     "boxes": [
+      {
+       "h": 32,
+       "w": 53.77,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13.69 500"
+      },
+      {
+       "h": 32,
+       "w": 53.77,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13.69 500"
+      }
+     ],
+     "paused": {
+      "h": 32,
+      "w": 144.86,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     },
+     "words": [
+      13.69,
+      13.69
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   }
+  ],
+  "chromium 1200": [
+   {
+    "name": "capacity boxes = a time slot: 64.81 × 34, 64.81 × 34 vs 64.81 × 34; border 1px solid rgb(229, 231, 235), radius 10px, font 15 500 (slot 15 500)",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 165.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 8,
+     "lineGap": 8,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "\"Ordering paused\" = a slot's height, border, radius and font (34px, 10px, 15 500)",
+    "ok": true,
+    "detail": {
+     "paused": {
+      "h": 34,
+      "w": 165.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "slot": {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    }
+   },
+   {
+    "name": "capacity words at the slot text size (15, 15px = 15), the slot gap between them (8px = 8px); the counters show 4 and 10",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 165.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 8,
+     "lineGap": 8,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "capacity boxes = a time slot: 64.81 × 34, 64.81 × 34 vs 64.81 × 34; border 1px solid rgb(229, 231, 235), radius 10px, font 15 500 (slot 15 500)",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 165.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 8,
+     "lineGap": 8,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "\"Ordering paused\" = a slot's height, border, radius and font (34px, 10px, 15 500)",
+    "ok": true,
+    "detail": {
+     "paused": {
+      "h": 34,
+      "w": 165.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "slot": {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    }
+   },
+   {
+    "name": "capacity words at the slot text size (15, 15px = 15), the slot gap between them (8px = 8px); the counters show 4 and 10",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 165.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 8,
+     "lineGap": 8,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "slots pop in at 0 / 450 / 900 / 1350ms, 500ms each; 12:45 already struck, no grey or strike step (true); then deselect@2400, select@2400; the card's last keyframe ends at 2850ms (CARD_MS 2850)",
+    "ok": true,
+    "detail": {
+     "pop": [
+      [
+       0,
+       500
+      ],
+      [
+       450,
+       500
+      ],
+      [
+       900,
+       500
+      ],
+      [
+       1350,
+       500
+      ]
+     ],
+     "others": [
+      [
+       "deselect@2400"
+      ],
+      [
+       "select@2400"
+      ],
+      [],
+      []
+     ],
+     "struck": true,
+     "end": 2850
+    }
+   },
+   {
+    "name": "final state unchanged (all four shown, 12:30 selected, 12:45 full); data-done 2852ms after the start (2850)",
+    "ok": true,
+    "detail": {
+     "go": {
+      "0": 1682.800000011921,
+      "1": 4535.4000000059605
+     },
+     "done": {
+      "0": 4534.600000008941
+     },
+     "final": {
+      "shown": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "selected": true,
+      "full": true
+     }
+    }
+   },
+   {
+    "name": "row 1 one at a time: capacity starts 3ms after times ended (≤ 100)",
+    "ok": true,
+    "detail": {
+     "go": {
+      "0": 1682.800000011921,
+      "1": 4535.4000000059605
+     },
+     "done": {
+      "0": 4534.600000008941
+     },
+     "final": {
+      "shown": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "selected": true,
+      "full": true
+     }
+    }
+   },
+   {
+    "name": "the capacity line doesn't move while the digits roll (boxes and words: same place and size before, mid-roll and after); layout shift during it 0.0000",
+    "ok": true,
+    "detail": {
+     "before": [
+      [
+       773,
+       592.8,
+       64.8,
+       34
+      ],
+      [
+       845.8,
+       600.1,
+       85.5,
+       19.5
+      ],
+      [
+       939.3,
+       592.8,
+       64.8,
+       34
+      ],
+      [
+       1012.2,
+       600.1,
+       56.4,
+       19.5
+      ]
+     ],
+     "mid": [
+      [
+       773,
+       592.8,
+       64.8,
+       34
+      ],
+      [
+       845.8,
+       600.1,
+       85.5,
+       19.5
+      ],
+      [
+       939.3,
+       592.8,
+       64.8,
+       34
+      ],
+      [
+       1012.2,
+       600.1,
+       56.4,
+       19.5
+      ]
+     ],
+     "after": [
+      [
+       773,
+       592.8,
+       64.8,
+       34
+      ],
+      [
+       845.8,
+       600.1,
+       85.5,
+       19.5
+      ],
+      [
+       939.3,
+       592.8,
+       64.8,
+       34
+      ],
+      [
+       1012.2,
+       600.1,
+       56.4,
+       19.5
+      ]
+     ],
+     "cls": {
+      "supported": true,
+      "value": 0
+     }
+    }
+   }
+  ],
+  "webkit 320": [
+   {
+    "name": "capacity boxes = a time slot: 52.17 × 32, 52.17 × 32 vs 52.17 × 32; border 1px solid rgb(229, 231, 235), radius 10px, font 13 500 (slot 13 500)",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 32,
+      "w": 52.17,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     },
+     "boxes": [
+      {
+       "h": 32,
+       "w": 52.17,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13 500"
+      },
+      {
+       "h": 32,
+       "w": 52.17,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13 500"
+      }
+     ],
+     "paused": {
+      "h": 32,
+      "w": 139.48,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     },
+     "words": [
+      13,
+      13
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "\"Ordering paused\" = a slot's height, border, radius and font (32px, 10px, 13 500)",
+    "ok": true,
+    "detail": {
+     "paused": {
+      "h": 32,
+      "w": 139.48,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     },
+     "slot": {
+      "h": 32,
+      "w": 52.17,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     }
+    }
+   },
+   {
+    "name": "capacity words at the slot text size (13, 13px = 13), the slot gap between them (6px = 6px); the counters show 4 and 10",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 32,
+      "w": 52.17,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     },
+     "boxes": [
+      {
+       "h": 32,
+       "w": 52.17,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13 500"
+      },
+      {
+       "h": 32,
+       "w": 52.17,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13 500"
+      }
+     ],
+     "paused": {
+      "h": 32,
+      "w": 139.48,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     },
+     "words": [
+      13,
+      13
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   }
+  ],
+  "webkit 360": [
+   {
+    "name": "capacity boxes = a time slot: 56.81 × 34, 56.81 × 34 vs 56.81 × 34; border 1px solid rgb(229, 231, 235), radius 10px, font 15 500 (slot 15 500)",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 155.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "\"Ordering paused\" = a slot's height, border, radius and font (34px, 10px, 15 500)",
+    "ok": true,
+    "detail": {
+     "paused": {
+      "h": 34,
+      "w": 155.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "slot": {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    }
+   },
+   {
+    "name": "capacity words at the slot text size (15, 15px = 15), the slot gap between them (6px = 6px); the counters show 4 and 10",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 155.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "capacity boxes = a time slot: 56.81 × 34, 56.81 × 34 vs 56.81 × 34; border 1px solid rgb(229, 231, 235), radius 10px, font 15 500 (slot 15 500)",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 155.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "\"Ordering paused\" = a slot's height, border, radius and font (34px, 10px, 15 500)",
+    "ok": true,
+    "detail": {
+     "paused": {
+      "h": 34,
+      "w": 155.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "slot": {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    }
+   },
+   {
+    "name": "capacity words at the slot text size (15, 15px = 15), the slot gap between them (6px = 6px); the counters show 4 and 10",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 56.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 155.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "the capacity line doesn't move while the digits roll (boxes and words: same place and size before, mid-roll and after); layout shift during it 0.0000",
+    "ok": true,
+    "detail": {
+     "before": [
+      [
+       52.1,
+       528.3,
+       56.8,
+       34
+      ],
+      [
+       114.9,
+       535.6,
+       85.7,
+       19.5
+      ],
+      [
+       206.6,
+       528.3,
+       56.8,
+       34
+      ],
+      [
+       269.4,
+       535.6,
+       56.4,
+       19.5
+      ]
+     ],
+     "mid": [
+      [
+       52.1,
+       528.3,
+       56.8,
+       34
+      ],
+      [
+       114.9,
+       535.6,
+       85.7,
+       19.5
+      ],
+      [
+       206.6,
+       528.3,
+       56.8,
+       34
+      ],
+      [
+       269.4,
+       535.6,
+       56.4,
+       19.5
+      ]
+     ],
+     "after": [
+      [
+       52.1,
+       528.3,
+       56.8,
+       34
+      ],
+      [
+       114.9,
+       535.6,
+       85.7,
+       19.5
+      ],
+      [
+       206.6,
+       528.3,
+       56.8,
+       34
+      ],
+      [
+       269.4,
+       535.6,
+       56.4,
+       19.5
+      ]
+     ],
+     "cls": {
+      "supported": true,
+      "value": 0
+     }
+    }
+   }
+  ],
+  "webkit 760": [
+   {
+    "name": "capacity boxes = a time slot: 53.78 × 32, 53.78 × 32 vs 53.78 × 32; border 1px solid rgb(229, 231, 235), radius 10px, font 13.69 500 (slot 13.69 500)",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 32,
+      "w": 53.78,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     },
+     "boxes": [
+      {
+       "h": 32,
+       "w": 53.78,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13.69 500"
+      },
+      {
+       "h": 32,
+       "w": 53.78,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13.69 500"
+      }
+     ],
+     "paused": {
+      "h": 32,
+      "w": 144.89,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     },
+     "words": [
+      13.69,
+      13.69
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "\"Ordering paused\" = a slot's height, border, radius and font (32px, 10px, 13.69 500)",
+    "ok": true,
+    "detail": {
+     "paused": {
+      "h": 32,
+      "w": 144.89,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     },
+     "slot": {
+      "h": 32,
+      "w": 53.78,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     }
+    }
+   },
+   {
+    "name": "capacity words at the slot text size (13.69, 13.69px = 13.69), the slot gap between them (6px = 6px); the counters show 4 and 10",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 32,
+      "w": 53.78,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     },
+     "boxes": [
+      {
+       "h": 32,
+       "w": 53.78,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13.69 500"
+      },
+      {
+       "h": 32,
+       "w": 53.78,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "13.69 500"
+      }
+     ],
+     "paused": {
+      "h": 32,
+      "w": 144.89,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     },
+     "words": [
+      13.69,
+      13.69
+     ],
+     "slotGap": 6,
+     "lineGap": 6,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   }
+  ],
+  "webkit 1200": [
+   {
+    "name": "capacity boxes = a time slot: 64.81 × 34, 64.81 × 34 vs 64.81 × 34; border 1px solid rgb(229, 231, 235), radius 10px, font 15 500 (slot 15 500)",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 165.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 8,
+     "lineGap": 8,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "\"Ordering paused\" = a slot's height, border, radius and font (34px, 10px, 15 500)",
+    "ok": true,
+    "detail": {
+     "paused": {
+      "h": 34,
+      "w": 165.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "slot": {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    }
+   },
+   {
+    "name": "capacity words at the slot text size (15, 15px = 15), the slot gap between them (8px = 8px); the counters show 4 and 10",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 165.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 8,
+     "lineGap": 8,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "capacity boxes = a time slot: 64.81 × 34, 64.81 × 34 vs 64.81 × 34; border 1px solid rgb(229, 231, 235), radius 10px, font 15 500 (slot 15 500)",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 165.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 8,
+     "lineGap": 8,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "\"Ordering paused\" = a slot's height, border, radius and font (34px, 10px, 15 500)",
+    "ok": true,
+    "detail": {
+     "paused": {
+      "h": 34,
+      "w": 165.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "slot": {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    }
+   },
+   {
+    "name": "capacity words at the slot text size (15, 15px = 15), the slot gap between them (8px = 8px); the counters show 4 and 10",
+    "ok": true,
+    "detail": {
+     "slot": {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "boxes": [
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      },
+      {
+       "h": 34,
+       "w": 64.81,
+       "border": "1px solid rgb(229, 231, 235)",
+       "radius": "10px",
+       "font": "15 500"
+      }
+     ],
+     "paused": {
+      "h": 34,
+      "w": 165.09,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     "words": [
+      15,
+      15
+     ],
+     "slotGap": 8,
+     "lineGap": 8,
+     "digits": [
+      "4",
+      "10"
+     ]
+    }
+   },
+   {
+    "name": "slots pop in at 0 / 450 / 900 / 1350ms, 500ms each; 12:45 already struck, no grey or strike step (true); then deselect@2400, select@2400; the card's last keyframe ends at 2850ms (CARD_MS 2850)",
+    "ok": true,
+    "detail": {
+     "pop": [
+      [
+       0,
+       500
+      ],
+      [
+       450,
+       500
+      ],
+      [
+       900,
+       500
+      ],
+      [
+       1350,
+       500
+      ]
+     ],
+     "others": [
+      [
+       "deselect@2400"
+      ],
+      [
+       "select@2400"
+      ],
+      [],
+      []
+     ],
+     "struck": true,
+     "end": 2850
+    }
+   },
+   {
+    "name": "final state unchanged (all four shown, 12:30 selected, 12:45 full); data-done 2851ms after the start (2850)",
+    "ok": true,
+    "detail": {
+     "go": {
+      "0": 2051,
+      "1": 4902
+     },
+     "done": {
+      "0": 4902
+     },
+     "final": {
+      "shown": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "selected": true,
+      "full": true
+     }
+    }
+   },
+   {
+    "name": "row 1 one at a time: capacity starts 1ms after times ended (≤ 100)",
+    "ok": true,
+    "detail": {
+     "go": {
+      "0": 2051,
+      "1": 4902
+     },
+     "done": {
+      "0": 4902
+     },
+     "final": {
+      "shown": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "selected": true,
+      "full": true
+     }
+    }
+   },
+   {
+    "name": "the capacity line doesn't move while the digits roll (boxes and words: same place and size before, mid-roll and after); layout shift during it 0.0000",
+    "ok": true,
+    "detail": {
+     "before": [
+      [
+       773,
+       592.8,
+       64.8,
+       34
+      ],
+      [
+       845.8,
+       600.1,
+       85.7,
+       19.5
+      ],
+      [
+       939.5,
+       592.8,
+       64.8,
+       34
+      ],
+      [
+       1012.3,
+       600.1,
+       56.4,
+       19.5
+      ]
+     ],
+     "mid": [
+      [
+       773,
+       592.8,
+       64.8,
+       34
+      ],
+      [
+       845.8,
+       600.1,
+       85.7,
+       19.5
+      ],
+      [
+       939.5,
+       592.8,
+       64.8,
+       34
+      ],
+      [
+       1012.3,
+       600.1,
+       56.4,
+       19.5
+      ]
+     ],
+     "after": [
+      [
+       773,
+       592.8,
+       64.8,
+       34
+      ],
+      [
+       845.8,
+       600.1,
+       85.7,
+       19.5
+      ],
+      [
+       939.5,
+       592.8,
+       64.8,
+       34
+      ],
+      [
+       1012.3,
+       600.1,
+       56.4,
+       19.5
+      ]
+     ],
+     "cls": {
+      "supported": true,
+      "value": 0
+     }
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium 320": {
+   "sizes": {
+    "slot": {
+     "h": 32,
+     "w": 52.17,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "13 500"
+    },
+    "boxes": [
+     {
+      "h": 32,
+      "w": 52.17,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     },
+     {
+      "h": 32,
+      "w": 52.17,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     }
+    ],
+    "paused": {
+     "h": 32,
+     "w": 139.48,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "13 500"
+    },
+    "words": [
+     13,
+     13
+    ],
+    "slotGap": 6,
+    "lineGap": 6,
+    "digits": [
+     "4",
+     "10"
+    ]
+   }
+  },
+  "chromium 360": {
+   "sizes": {
+    "slot": {
+     "h": 34,
+     "w": 56.81,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "boxes": [
+     {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    ],
+    "paused": {
+     "h": 34,
+     "w": 155.09,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "words": [
+     15,
+     15
+    ],
+    "slotGap": 6,
+    "lineGap": 6,
+    "digits": [
+     "4",
+     "10"
+    ]
+   }
+  },
+  "chromium 390": {
+   "sizes": {
+    "slot": {
+     "h": 34,
+     "w": 56.81,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "boxes": [
+     {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    ],
+    "paused": {
+     "h": 34,
+     "w": 155.09,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "words": [
+     15,
+     15
+    ],
+    "slotGap": 6,
+    "lineGap": 6,
+    "digits": [
+     "4",
+     "10"
+    ]
+   }
+  },
+  "chromium 760": {
+   "sizes": {
+    "slot": {
+     "h": 32,
+     "w": 53.77,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "13.69 500"
+    },
+    "boxes": [
+     {
+      "h": 32,
+      "w": 53.77,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     },
+     {
+      "h": 32,
+      "w": 53.77,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     }
+    ],
+    "paused": {
+     "h": 32,
+     "w": 144.86,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "13.69 500"
+    },
+    "words": [
+     13.69,
+     13.69
+    ],
+    "slotGap": 6,
+    "lineGap": 6,
+    "digits": [
+     "4",
+     "10"
+    ]
+   }
+  },
+  "chromium 1200": {
+   "sizes": {
+    "slot": {
+     "h": 34,
+     "w": 64.81,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "boxes": [
+     {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    ],
+    "paused": {
+     "h": 34,
+     "w": 165.09,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "words": [
+     15,
+     15
+    ],
+    "slotGap": 8,
+    "lineGap": 8,
+    "digits": [
+     "4",
+     "10"
+    ]
+   }
+  },
+  "chromium 1440": {
+   "sizes": {
+    "slot": {
+     "h": 34,
+     "w": 64.81,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "boxes": [
+     {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    ],
+    "paused": {
+     "h": 34,
+     "w": 165.09,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "words": [
+     15,
+     15
+    ],
+    "slotGap": 8,
+    "lineGap": 8,
+    "digits": [
+     "4",
+     "10"
+    ]
+   },
+   "times": {
+    "pop": [
+     [
+      0,
+      500
+     ],
+     [
+      450,
+      500
+     ],
+     [
+      900,
+      500
+     ],
+     [
+      1350,
+      500
+     ]
+    ],
+    "others": [
+     [
+      "deselect@2400"
+     ],
+     [
+      "select@2400"
+     ],
+     [],
+     []
+    ],
+    "struck": true,
+    "end": 2850,
+    "doneAfterMs": 2852,
+    "capacityAfterTimesEndedMs": 3
+   }
+  },
+  "webkit 320": {
+   "sizes": {
+    "slot": {
+     "h": 32,
+     "w": 52.17,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "13 500"
+    },
+    "boxes": [
+     {
+      "h": 32,
+      "w": 52.17,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     },
+     {
+      "h": 32,
+      "w": 52.17,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13 500"
+     }
+    ],
+    "paused": {
+     "h": 32,
+     "w": 139.48,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "13 500"
+    },
+    "words": [
+     13,
+     13
+    ],
+    "slotGap": 6,
+    "lineGap": 6,
+    "digits": [
+     "4",
+     "10"
+    ]
+   }
+  },
+  "webkit 360": {
+   "sizes": {
+    "slot": {
+     "h": 34,
+     "w": 56.81,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "boxes": [
+     {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    ],
+    "paused": {
+     "h": 34,
+     "w": 155.09,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "words": [
+     15,
+     15
+    ],
+    "slotGap": 6,
+    "lineGap": 6,
+    "digits": [
+     "4",
+     "10"
+    ]
+   }
+  },
+  "webkit 390": {
+   "sizes": {
+    "slot": {
+     "h": 34,
+     "w": 56.81,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "boxes": [
+     {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     {
+      "h": 34,
+      "w": 56.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    ],
+    "paused": {
+     "h": 34,
+     "w": 155.09,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "words": [
+     15,
+     15
+    ],
+    "slotGap": 6,
+    "lineGap": 6,
+    "digits": [
+     "4",
+     "10"
+    ]
+   }
+  },
+  "webkit 760": {
+   "sizes": {
+    "slot": {
+     "h": 32,
+     "w": 53.78,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "13.69 500"
+    },
+    "boxes": [
+     {
+      "h": 32,
+      "w": 53.78,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     },
+     {
+      "h": 32,
+      "w": 53.78,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "13.69 500"
+     }
+    ],
+    "paused": {
+     "h": 32,
+     "w": 144.89,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "13.69 500"
+    },
+    "words": [
+     13.69,
+     13.69
+    ],
+    "slotGap": 6,
+    "lineGap": 6,
+    "digits": [
+     "4",
+     "10"
+    ]
+   }
+  },
+  "webkit 1200": {
+   "sizes": {
+    "slot": {
+     "h": 34,
+     "w": 64.81,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "boxes": [
+     {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    ],
+    "paused": {
+     "h": 34,
+     "w": 165.09,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "words": [
+     15,
+     15
+    ],
+    "slotGap": 8,
+    "lineGap": 8,
+    "digits": [
+     "4",
+     "10"
+    ]
+   }
+  },
+  "webkit 1440": {
+   "sizes": {
+    "slot": {
+     "h": 34,
+     "w": 64.81,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "boxes": [
+     {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     },
+     {
+      "h": 34,
+      "w": 64.81,
+      "border": "1px solid rgb(229, 231, 235)",
+      "radius": "10px",
+      "font": "15 500"
+     }
+    ],
+    "paused": {
+     "h": 34,
+     "w": 165.09,
+     "border": "1px solid rgb(229, 231, 235)",
+     "radius": "10px",
+     "font": "15 500"
+    },
+    "words": [
+     15,
+     15
+    ],
+    "slotGap": 8,
+    "lineGap": 8,
+    "digits": [
+     "4",
+     "10"
+    ]
+   },
+   "times": {
+    "pop": [
+     [
+      0,
+      500
+     ],
+     [
+      450,
+      500
+     ],
+     [
+      900,
+      500
+     ],
+     [
+      1350,
+      500
+     ]
+    ],
+    "others": [
+     [
+      "deselect@2400"
+     ],
+     [
+      "select@2400"
+     ],
+     [],
+     []
+    ],
+    "struck": true,
+    "end": 2850,
+    "doneAfterMs": 2851,
+    "capacityAfterTimesEndedMs": 1
+   }
+  }
+ }
+}

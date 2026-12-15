@@ -1,0 +1,2885 @@
+{
+ "base": "http://localhost:3000",
+ "live": "http://hatchgrab.localhost:3000/uk",
+ "results": {
+  "server": [
+   {
+    "name": "/dev/hero-section → 200",
+    "ok": true
+   },
+   {
+    "name": "the server HTML is the v3 START frame: no data-phase; the top bar's tabs, the count boxes, the rows (totals, statuses), \"Order from Bella Pizza\", \"● Live\", the slots and \"Place order · £8.50\" are real markup; v2's sidebar words gone; one role=\"img\"",
+    "ok": true,
+    "detail": {
+     "missing": [],
+     "stale": []
+    }
+   },
+   {
+    "name": "thumbnails load eagerly; the hidden dish photo eagerly at low priority",
+    "ok": true
+   },
+   {
+    "name": "/dev/hero-section?country=ae → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/hero-section?country=us → 200",
+    "ok": true
+   },
+   {
+    "name": "?country=us: every time through formatSlot in 12-hour form (rows \"5:15 PM\", the ticket \"5:30 PM · …\", the event hours \"5:00 PM – 9:00 PM\", the slots)",
+    "ok": true,
+    "detail": {
+     "missing": []
+    }
+   },
+   {
+    "name": "/dev/hero-section?pseudo=1 → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?s=hero:new → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/what-it-does → 200",
+    "ok": true
+   },
+   {
+    "name": "the what-it-does section: Bella Pizza, slots 17:15 / 17:30 / 17:45 / 18:00, no \"Luca\", no 12:xx",
+    "ok": true,
+    "detail": {
+     "missing": []
+    }
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "desktop drawing 952 × 480 (ratio 1.983); tabs Orders (56) | + Add order | Menu & Stock | Settings; boxes New01 | Confirmed5 | Done8; 5 columns (steps 104/170/180/150); rows 40 apart; phone at x 735; every pill clear of the phone (card ends 1024, phone starts 979): true",
+    "ok": false,
+    "detail": {
+     "sw": 1440,
+     "group": [
+      952,
+      480
+     ],
+     "ratio": 1.983,
+     "nav": true,
+     "login": true,
+     "menu": false,
+     "focusable": 0,
+     "pillsClear": true,
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "boxes": [
+      "New01",
+      "Confirmed5",
+      "Done8"
+     ],
+     "cols": 5,
+     "steps": [
+      104,
+      170,
+      180,
+      150
+     ],
+     "rowGap": 40,
+     "tabletCentred": false,
+     "phoneX": 735,
+     "cardRight": 1024,
+     "phoneLeft": 979,
+     "noteIcon": false,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "dashed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gift": false,
+      "tick": "rgb(107, 114, 128)"
+     }
+    }
+   },
+   {
+    "name": "text block: the note beside the button (no icon), the dashed trust strip",
+    "ok": true,
+    "detail": {
+     "noteIcon": false,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "dashed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gift": false,
+      "tick": "rgb(107, 114, 128)"
+     }
+    }
+   },
+   {
+    "name": "no sideways scroll (1440); header nav + Log in",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "group": [
+      952,
+      480
+     ],
+     "ratio": 1.983,
+     "nav": true,
+     "login": true,
+     "menu": false,
+     "focusable": 0,
+     "pillsClear": true,
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "boxes": [
+      "New01",
+      "Confirmed5",
+      "Done8"
+     ],
+     "cols": 5,
+     "steps": [
+      104,
+      170,
+      180,
+      150
+     ],
+     "rowGap": 40,
+     "tabletCentred": false,
+     "phoneX": 735,
+     "cardRight": 1024,
+     "phoneLeft": 979,
+     "noteIcon": false,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "dashed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gift": false,
+      "tick": "rgb(107, 114, 128)"
+     }
+    }
+   },
+   {
+    "name": "the hero plays by itself after load (data-phase \"go\")",
+    "ok": true
+   },
+   {
+    "name": "frames: 0s the menu, 17:15 selected, Orders 5, New 0; 4.6s the dish screen, 17:30 selected, \"Order placed ✓\", the ticket flying (1); 8s Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown — the third \"New\", rows moved one row (40px = 40 design px), Orders 6, New 1, \"Place order\" again",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "orders6": 1,
+      "new1": 1,
+      "rowsShifted": 40,
+      "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "New",
+      "ticketOnRow": true
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "4.85": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 9.5,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     }
+    }
+   },
+   {
+    "name": "the ticket lands on the new order's row (at 4.85s, the end of its flight: true)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 9.5,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "reduced motion: the v3 END frame (dish screen, 17:30 selected, Ben Hughes's New row third, Orders 6, New 1) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 40,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "Save-Data: the v3 END frame (dish screen, 17:30 selected, Ben Hughes's New row third, Orders 6, New 1) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 40,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "2G: the v3 END frame (dish screen, 17:30 selected, Ben Hughes's New row third, Orders 6, New 1) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 40,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "the LCP element is the H1 (H1); CLS 0.0000 loading and playing; the hero's height 1159 → 1159",
+    "ok": true,
+    "detail": {
+     "lcp": [
+      {
+       "tag": "H1",
+       "cls": "hero-module__y7MSYa__title",
+       "size": 125398,
+       "t": 176
+      }
+     ],
+     "cls": 0,
+     "height": 1159
+    }
+   }
+  ],
+  "chromium 768": [
+   {
+    "name": "desktop drawing 720 × 363 (ratio 1.983); tabs Orders (56) | + Add order | Menu & Stock | Settings; boxes New01 | Confirmed5 | Done8; 5 columns (steps 78/129/136/113); rows 40 apart; phone at x 735; every pill clear of the phone (card ends 614, phone starts 580): true",
+    "ok": false,
+    "detail": {
+     "sw": 768,
+     "group": [
+      720,
+      363
+     ],
+     "ratio": 1.983,
+     "nav": true,
+     "login": true,
+     "menu": false,
+     "focusable": 0,
+     "pillsClear": true,
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "boxes": [
+      "New01",
+      "Confirmed5",
+      "Done8"
+     ],
+     "cols": 5,
+     "steps": [
+      78,
+      129,
+      136,
+      113
+     ],
+     "rowGap": 40,
+     "tabletCentred": false,
+     "phoneX": 735,
+     "cardRight": 614,
+     "phoneLeft": 580,
+     "noteIcon": false,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "dashed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gift": false,
+      "tick": "rgb(107, 114, 128)"
+     }
+    }
+   },
+   {
+    "name": "text block: the note beside the button (no icon), the dashed trust strip",
+    "ok": true,
+    "detail": {
+     "noteIcon": false,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "dashed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gift": false,
+      "tick": "rgb(107, 114, 128)"
+     }
+    }
+   },
+   {
+    "name": "no sideways scroll (768); header nav + Log in",
+    "ok": true,
+    "detail": {
+     "sw": 768,
+     "group": [
+      720,
+      363
+     ],
+     "ratio": 1.983,
+     "nav": true,
+     "login": true,
+     "menu": false,
+     "focusable": 0,
+     "pillsClear": true,
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "boxes": [
+      "New01",
+      "Confirmed5",
+      "Done8"
+     ],
+     "cols": 5,
+     "steps": [
+      78,
+      129,
+      136,
+      113
+     ],
+     "rowGap": 40,
+     "tabletCentred": false,
+     "phoneX": 735,
+     "cardRight": 614,
+     "phoneLeft": 580,
+     "noteIcon": false,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "dashed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gift": false,
+      "tick": "rgb(107, 114, 128)"
+     }
+    }
+   },
+   {
+    "name": "the hero plays by itself after load (data-phase \"go\")",
+    "ok": true
+   },
+   {
+    "name": "frames: 0s the menu, 17:15 selected, Orders 5, New 0; 4.6s the dish screen, 17:30 selected, \"Order placed ✓\", the ticket flying (1); 8s Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown — the third \"New\", rows moved one row (30.3px = 40 design px), Orders 6, New 1, \"Place order\" again",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -59,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "orders6": 1,
+      "new1": 1,
+      "rowsShifted": 30.3,
+      "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "New",
+      "ticketOnRow": true
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -59,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "4.85": {
+      "phase": "go",
+      "menuY": -59,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 7.2,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     }
+    }
+   },
+   {
+    "name": "the ticket lands on the new order's row (at 4.85s, the end of its flight: true)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 7.2,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "compact drawing 350 × 296 (ratio 1.182); tabs Orders (56) | + Add order | Menu & Stock | Settings; boxes New01 | Confirmed5 | Done8; 5 columns (steps 28/66/94/60); rows 36.1 apart; phone at x 276.5; tablet centred true; every pill clear of the phone (card ends 350, phone starts 185): false",
+    "ok": false,
+    "detail": {
+     "sw": 390,
+     "group": [
+      350,
+      296
+     ],
+     "ratio": 1.182,
+     "nav": false,
+     "login": false,
+     "menu": true,
+     "focusable": 0,
+     "pillsClear": false,
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "boxes": [
+      "New01",
+      "Confirmed5",
+      "Done8"
+     ],
+     "cols": 5,
+     "steps": [
+      28,
+      66,
+      94,
+      60
+     ],
+     "rowGap": 36.1,
+     "tabletCentred": true,
+     "phoneX": 276.5,
+     "cardRight": 350,
+     "phoneLeft": 185,
+     "noteIcon": true,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "solid",
+      "bg": "rgb(255, 255, 255)",
+      "gift": true,
+      "tick": "rgb(242, 107, 29)"
+     }
+    }
+   },
+   {
+    "name": "text block: clock icon + the whole note (\"Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.\"); the white trust card with 🎁 and orange ticks",
+    "ok": true,
+    "detail": {
+     "noteIcon": true,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "solid",
+      "bg": "rgb(255, 255, 255)",
+      "gift": true,
+      "tick": "rgb(242, 107, 29)"
+     }
+    }
+   },
+   {
+    "name": "no sideways scroll (390); header menu button",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "group": [
+      350,
+      296
+     ],
+     "ratio": 1.182,
+     "nav": false,
+     "login": false,
+     "menu": true,
+     "focusable": 0,
+     "pillsClear": false,
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "boxes": [
+      "New01",
+      "Confirmed5",
+      "Done8"
+     ],
+     "cols": 5,
+     "steps": [
+      28,
+      66,
+      94,
+      60
+     ],
+     "rowGap": 36.1,
+     "tabletCentred": true,
+     "phoneX": 276.5,
+     "cardRight": 350,
+     "phoneLeft": 185,
+     "noteIcon": true,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "solid",
+      "bg": "rgb(255, 255, 255)",
+      "gift": true,
+      "tick": "rgb(242, 107, 29)"
+     }
+    }
+   },
+   {
+    "name": "the hero plays by itself after load (data-phase \"go\")",
+    "ok": false
+   },
+   {
+    "name": "frames: 0s the menu, 17:15 selected, Orders 5, New 0; 4.6s the dish screen, 17:30 selected, \"Order placed ✓\", the ticket flying (0); 8s Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown — the third \"Confirmed\", rows moved one row (0px = 32 design px), Orders 6, New 1, \"Place order\" again",
+    "ok": false,
+    "detail": {
+     "0": {
+      "phase": "start",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     },
+     "8": {
+      "phase": "start",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     },
+     "4.6": {
+      "phase": "start",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     },
+     "4.85": {
+      "phase": "start",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     }
+    }
+   },
+   {
+    "name": "the ticket lands on the new order's row (at 4.85s, the end of its flight: true)",
+    "ok": false,
+    "detail": {
+     "phase": "start",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "reduced motion: the v3 END frame (dish screen, 17:30 selected, Ben Hughes's New row third, Orders 6, New 1) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 21.5,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "Save-Data: the v3 END frame (dish screen, 17:30 selected, Ben Hughes's New row third, Orders 6, New 1) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 21.5,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "2G: the v3 END frame (dish screen, 17:30 selected, Ben Hughes's New row third, Orders 6, New 1) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 21.5,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "the LCP element is the H1 (H1); CLS 0.0000 loading and playing; the hero's height 911 → 911",
+    "ok": true,
+    "detail": {
+     "lcp": [
+      {
+       "tag": "H1",
+       "cls": "hero-module__y7MSYa__title",
+       "size": 34544,
+       "t": 172
+      }
+     ],
+     "cls": 0,
+     "height": 911
+    }
+   }
+  ],
+  "chromium 1440×700": [
+   {
+    "name": "on load the devices are partly below the fold (6% visible): the animator fetched after the load event (289ms ≥ 225ms) but the hero has NOT started (\"start\")",
+    "ok": true,
+    "detail": {
+     "phase": "start",
+     "shown": 0.06,
+     "animator": [
+      289
+     ],
+     "load": 225
+    }
+   },
+   {
+    "name": "150ms in full view and away again: still \"start\"; scrolled fully into view, the hero starts 408ms later (400ms hold + a frame)",
+    "ok": true,
+    "detail": {
+     "quick": "start",
+     "lag": 408
+    }
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "RTL: dir rtl, the phone on the left of the tablet (true), no sideways scroll (1440), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneOnLeft": true,
+     "sw": 1440,
+     "outside": [],
+     "headerH": 72,
+     "h1": "نظام الطلبات المصمَّم خصيصًا لعربات الطع",
+     "times": [
+      "5:15 م",
+      "5:30 م",
+      "5:45 م",
+      "6:00 م",
+      "6:15 م",
+      "5:30 م"
+     ],
+     "placeClear": true
+    }
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "RTL: dir rtl, the phone on the left of the tablet (false), no sideways scroll (390), nothing outside the section",
+    "ok": false,
+    "detail": {
+     "dir": "rtl",
+     "phoneOnLeft": false,
+     "sw": 390,
+     "outside": [],
+     "headerH": 60,
+     "h1": "نظام الطلبات المصمَّم خصيصًا لعربات الطع",
+     "times": [
+      "5:15 م",
+      "5:30 م",
+      "5:45 م",
+      "6:00 م",
+      "6:15 م",
+      "5:30 م"
+     ],
+     "placeClear": true
+    }
+   }
+  ],
+  "chromium pseudo 1440": [
+   {
+    "name": "pseudo-localised: no sideways scroll (1440), nothing outside the section, the header still 72px, the times unchanged (17:15)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneOnLeft": false,
+     "sw": 1440,
+     "outside": [],
+     "headerH": 72,
+     "h1": "[Ţĥé öŕðéŕîñĝ šýšţéɱ ƀûîļţ ƒöŕ  ···· ···",
+     "times": [
+      "17:15",
+      "17:30",
+      "17:45",
+      "18:00",
+      "18:15",
+      "17:30"
+     ],
+     "placeClear": true
+    }
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "pseudo-localised: no sideways scroll (390), nothing outside the section, the header still 60px, the times unchanged (17:15)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneOnLeft": false,
+     "sw": 390,
+     "outside": [],
+     "headerH": 60,
+     "h1": "[Ţĥé öŕðéŕîñĝ šýšţéɱ ƀûîļţ ƒöŕ  ···· ···",
+     "times": [
+      "17:15",
+      "17:30",
+      "17:45",
+      "18:00",
+      "18:15",
+      "17:30"
+     ],
+     "placeClear": true
+    }
+   }
+  ],
+  "chromium us 1440": [
+   {
+    "name": "12-hour (us): rows \"5:15 PM, 5:30 PM, 5:45 PM, 6:00 PM, 6:15 PM, 5:30 PM\", the event line clear of the menu (true), no sideways scroll (1440), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneOnLeft": false,
+     "sw": 1440,
+     "outside": [],
+     "headerH": 72,
+     "h1": "The ordering system built for food truck",
+     "times": [
+      "5:15 PM",
+      "5:30 PM",
+      "5:45 PM",
+      "6:00 PM",
+      "6:15 PM",
+      "5:30 PM"
+     ],
+     "placeClear": true
+    }
+   }
+  ],
+  "chromium us 390": [
+   {
+    "name": "12-hour (us): rows \"5:15 PM, 5:30 PM, 5:45 PM, 6:00 PM, 6:15 PM, 5:30 PM\", the event line clear of the menu (true), no sideways scroll (390), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneOnLeft": false,
+     "sw": 390,
+     "outside": [],
+     "headerH": 60,
+     "h1": "The ordering system built for food truck",
+     "times": [
+      "5:15 PM",
+      "5:30 PM",
+      "5:45 PM",
+      "6:00 PM",
+      "6:15 PM",
+      "5:30 PM"
+     ],
+     "placeClear": true
+    }
+   }
+  ],
+  "chromium preview 1440": [
+   {
+    "name": "\"New header + hero\" (the default): the live header hidden (none), the new one shown; the hero plays first and the chalkboard starts 7602ms later (≥ the hero's 7.6s); no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "liveHeader": "none",
+     "newHeader": true,
+     "heroGo": 1256.6000000089407,
+     "chalkGo": 8858.70000000298,
+     "gap": 7602,
+     "sw": 1440
+    }
+   }
+  ],
+  "chromium preview 768": [
+   {
+    "name": "\"New header + hero\" (the default): the live header hidden (none), the new one shown; the hero plays first and the chalkboard starts 7601ms later (≥ the hero's 7.6s); no sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "liveHeader": "none",
+     "newHeader": true,
+     "heroGo": 1360.5,
+     "chalkGo": 8961.5,
+     "gap": 7601,
+     "sw": 768
+    }
+   }
+  ],
+  "chromium preview 390": [
+   {
+    "name": "\"New header + hero\" (the default): the live header hidden (none), the new one shown; the hero plays first and the chalkboard starts 7601ms later (≥ the hero's 7.6s); no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "liveHeader": "none",
+     "newHeader": true,
+     "heroGo": 1240,
+     "chalkGo": 8841.29999999702,
+     "gap": 7601,
+     "sw": 390
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "desktop drawing 952 × 480 (ratio 1.983); tabs Orders (56) | + Add order | Menu & Stock | Settings; boxes New01 | Confirmed5 | Done8; 5 columns (steps 104/170/180/150); rows 40 apart; phone at x 735; every pill clear of the phone (card ends 1024, phone starts 979): true",
+    "ok": false,
+    "detail": {
+     "sw": 1440,
+     "group": [
+      952,
+      480
+     ],
+     "ratio": 1.983,
+     "nav": true,
+     "login": true,
+     "menu": false,
+     "focusable": 0,
+     "pillsClear": true,
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "boxes": [
+      "New01",
+      "Confirmed5",
+      "Done8"
+     ],
+     "cols": 5,
+     "steps": [
+      104,
+      170,
+      180,
+      150
+     ],
+     "rowGap": 40,
+     "tabletCentred": false,
+     "phoneX": 735,
+     "cardRight": 1024,
+     "phoneLeft": 979,
+     "noteIcon": false,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "dashed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gift": false,
+      "tick": "rgb(107, 114, 128)"
+     }
+    }
+   },
+   {
+    "name": "text block: the note beside the button (no icon), the dashed trust strip",
+    "ok": true,
+    "detail": {
+     "noteIcon": false,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "dashed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gift": false,
+      "tick": "rgb(107, 114, 128)"
+     }
+    }
+   },
+   {
+    "name": "no sideways scroll (1440); header nav + Log in",
+    "ok": true,
+    "detail": {
+     "sw": 1440,
+     "group": [
+      952,
+      480
+     ],
+     "ratio": 1.983,
+     "nav": true,
+     "login": true,
+     "menu": false,
+     "focusable": 0,
+     "pillsClear": true,
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "boxes": [
+      "New01",
+      "Confirmed5",
+      "Done8"
+     ],
+     "cols": 5,
+     "steps": [
+      104,
+      170,
+      180,
+      150
+     ],
+     "rowGap": 40,
+     "tabletCentred": false,
+     "phoneX": 735,
+     "cardRight": 1024,
+     "phoneLeft": 979,
+     "noteIcon": false,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "dashed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gift": false,
+      "tick": "rgb(107, 114, 128)"
+     }
+    }
+   },
+   {
+    "name": "the hero plays by itself after load (data-phase \"go\")",
+    "ok": true
+   },
+   {
+    "name": "frames: 0s the menu, 17:15 selected, Orders 5, New 0; 4.6s the dish screen, 17:30 selected, \"Order placed ✓\", the ticket flying (1); 8s Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown — the third \"New\", rows moved one row (40px = 40 design px), Orders 6, New 1, \"Place order\" again",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "orders6": 1,
+      "new1": 1,
+      "rowsShifted": 40,
+      "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "New",
+      "ticketOnRow": true
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "4.85": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 9.5,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     }
+    }
+   },
+   {
+    "name": "the ticket lands on the new order's row (at 4.85s, the end of its flight: true)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 9.5,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "reduced motion: the v3 END frame (dish screen, 17:30 selected, Ben Hughes's New row third, Orders 6, New 1) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 40,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "Save-Data: the v3 END frame (dish screen, 17:30 selected, Ben Hughes's New row third, Orders 6, New 1) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 40,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "2G: the v3 END frame (dish screen, 17:30 selected, Ben Hughes's New row third, Orders 6, New 1) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 40,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   }
+  ],
+  "webkit 768": [
+   {
+    "name": "desktop drawing 720 × 363 (ratio 1.983); tabs Orders (56) | + Add order | Menu & Stock | Settings; boxes New01 | Confirmed5 | Done8; 5 columns (steps 78/129/136/113); rows 40 apart; phone at x 735; every pill clear of the phone (card ends 614, phone starts 580): true",
+    "ok": false,
+    "detail": {
+     "sw": 768,
+     "group": [
+      720,
+      363
+     ],
+     "ratio": 1.983,
+     "nav": true,
+     "login": true,
+     "menu": false,
+     "focusable": 0,
+     "pillsClear": true,
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "boxes": [
+      "New01",
+      "Confirmed5",
+      "Done8"
+     ],
+     "cols": 5,
+     "steps": [
+      78,
+      129,
+      136,
+      113
+     ],
+     "rowGap": 40,
+     "tabletCentred": false,
+     "phoneX": 735,
+     "cardRight": 614,
+     "phoneLeft": 580,
+     "noteIcon": false,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "dashed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gift": false,
+      "tick": "rgb(107, 114, 128)"
+     }
+    }
+   },
+   {
+    "name": "text block: the note beside the button (no icon), the dashed trust strip",
+    "ok": true,
+    "detail": {
+     "noteIcon": false,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "dashed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gift": false,
+      "tick": "rgb(107, 114, 128)"
+     }
+    }
+   },
+   {
+    "name": "no sideways scroll (768); header nav + Log in",
+    "ok": true,
+    "detail": {
+     "sw": 768,
+     "group": [
+      720,
+      363
+     ],
+     "ratio": 1.983,
+     "nav": true,
+     "login": true,
+     "menu": false,
+     "focusable": 0,
+     "pillsClear": true,
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "boxes": [
+      "New01",
+      "Confirmed5",
+      "Done8"
+     ],
+     "cols": 5,
+     "steps": [
+      78,
+      129,
+      136,
+      113
+     ],
+     "rowGap": 40,
+     "tabletCentred": false,
+     "phoneX": 735,
+     "cardRight": 614,
+     "phoneLeft": 580,
+     "noteIcon": false,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "dashed",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gift": false,
+      "tick": "rgb(107, 114, 128)"
+     }
+    }
+   },
+   {
+    "name": "the hero plays by itself after load (data-phase \"go\")",
+    "ok": true
+   },
+   {
+    "name": "frames: 0s the menu, 17:15 selected, Orders 5, New 0; 4.6s the dish screen, 17:30 selected, \"Order placed ✓\", the ticket flying (1); 8s Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown — the third \"New\", rows moved one row (30.3px = 40 design px), Orders 6, New 1, \"Place order\" again",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -59,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "orders6": 1,
+      "new1": 1,
+      "rowsShifted": 30.3,
+      "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "New",
+      "ticketOnRow": true
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -59,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "4.85": {
+      "phase": "go",
+      "menuY": -59,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 7.2,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     }
+    }
+   },
+   {
+    "name": "the ticket lands on the new order's row (at 4.85s, the end of its flight: true)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 7.2,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "compact drawing 350 × 296 (ratio 1.182); tabs Orders (56) | + Add order | Menu & Stock | Settings; boxes New01 | Confirmed5 | Done8; 5 columns (steps 28/66/94/60); rows 36.1 apart; phone at x 276.5; tablet centred true; every pill clear of the phone (card ends 350, phone starts 185): false",
+    "ok": false,
+    "detail": {
+     "sw": 390,
+     "group": [
+      350,
+      296
+     ],
+     "ratio": 1.182,
+     "nav": false,
+     "login": false,
+     "menu": true,
+     "focusable": 0,
+     "pillsClear": false,
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "boxes": [
+      "New01",
+      "Confirmed5",
+      "Done8"
+     ],
+     "cols": 5,
+     "steps": [
+      28,
+      66,
+      94,
+      60
+     ],
+     "rowGap": 36.1,
+     "tabletCentred": true,
+     "phoneX": 276.5,
+     "cardRight": 350,
+     "phoneLeft": 185,
+     "noteIcon": true,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "solid",
+      "bg": "rgb(255, 255, 255)",
+      "gift": true,
+      "tick": "rgb(242, 107, 29)"
+     }
+    }
+   },
+   {
+    "name": "text block: clock icon + the whole note (\"Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.\"); the white trust card with 🎁 and orange ticks",
+    "ok": true,
+    "detail": {
+     "noteIcon": true,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "solid",
+      "bg": "rgb(255, 255, 255)",
+      "gift": true,
+      "tick": "rgb(242, 107, 29)"
+     }
+    }
+   },
+   {
+    "name": "no sideways scroll (390); header menu button",
+    "ok": true,
+    "detail": {
+     "sw": 390,
+     "group": [
+      350,
+      296
+     ],
+     "ratio": 1.182,
+     "nav": false,
+     "login": false,
+     "menu": true,
+     "focusable": 0,
+     "pillsClear": false,
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "boxes": [
+      "New01",
+      "Confirmed5",
+      "Done8"
+     ],
+     "cols": 5,
+     "steps": [
+      28,
+      66,
+      94,
+      60
+     ],
+     "rowGap": 36.1,
+     "tabletCentred": true,
+     "phoneX": 276.5,
+     "cardRight": 350,
+     "phoneLeft": 185,
+     "noteIcon": true,
+     "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+     "trust": {
+      "border": "solid",
+      "bg": "rgb(255, 255, 255)",
+      "gift": true,
+      "tick": "rgb(242, 107, 29)"
+     }
+    }
+   },
+   {
+    "name": "the hero plays by itself after load (data-phase \"go\")",
+    "ok": false
+   },
+   {
+    "name": "frames: 0s the menu, 17:15 selected, Orders 5, New 0; 4.6s the dish screen, 17:30 selected, \"Order placed ✓\", the ticket flying (0); 8s Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown — the third \"Confirmed\", rows moved one row (0px = 32 design px), Orders 6, New 1, \"Place order\" again",
+    "ok": false,
+    "detail": {
+     "0": {
+      "phase": "start",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     },
+     "8": {
+      "phase": "start",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     },
+     "4.6": {
+      "phase": "start",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     },
+     "4.85": {
+      "phase": "start",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     }
+    }
+   },
+   {
+    "name": "the ticket lands on the new order's row (at 4.85s, the end of its flight: true)",
+    "ok": false,
+    "detail": {
+     "phase": "start",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "reduced motion: the v3 END frame (dish screen, 17:30 selected, Ben Hughes's New row third, Orders 6, New 1) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 21.5,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "Save-Data: the v3 END frame (dish screen, 17:30 selected, Ben Hughes's New row third, Orders 6, New 1) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 21.5,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "2G: the v3 END frame (dish screen, 17:30 selected, Ben Hughes's New row third, Orders 6, New 1) and no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 21.5,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   }
+  ],
+  "webkit 1440×700": [
+   {
+    "name": "on load the devices are partly below the fold (6% visible): the animator fetched after the load event (576ms ≥ 280ms) but the hero has NOT started (\"start\")",
+    "ok": true,
+    "detail": {
+     "phase": "start",
+     "shown": 0.06,
+     "animator": [
+      576
+     ],
+     "load": 280
+    }
+   },
+   {
+    "name": "150ms in full view and away again: still \"start\"; scrolled fully into view, the hero starts 408ms later (400ms hold + a frame)",
+    "ok": true,
+    "detail": {
+     "quick": "start",
+     "lag": 408
+    }
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "RTL: dir rtl, the phone on the left of the tablet (true), no sideways scroll (1440), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "phoneOnLeft": true,
+     "sw": 1440,
+     "outside": [],
+     "headerH": 72,
+     "h1": "نظام الطلبات المصمَّم خصيصًا لعربات الطع",
+     "times": [
+      "5:15 م",
+      "5:30 م",
+      "5:45 م",
+      "6:00 م",
+      "6:15 م",
+      "5:30 م"
+     ],
+     "placeClear": true
+    }
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "RTL: dir rtl, the phone on the left of the tablet (false), no sideways scroll (390), nothing outside the section",
+    "ok": false,
+    "detail": {
+     "dir": "rtl",
+     "phoneOnLeft": false,
+     "sw": 390,
+     "outside": [],
+     "headerH": 60,
+     "h1": "نظام الطلبات المصمَّم خصيصًا لعربات الطع",
+     "times": [
+      "5:15 م",
+      "5:30 م",
+      "5:45 م",
+      "6:00 م",
+      "6:15 م",
+      "5:30 م"
+     ],
+     "placeClear": true
+    }
+   }
+  ],
+  "webkit pseudo 1440": [
+   {
+    "name": "pseudo-localised: no sideways scroll (1440), nothing outside the section, the header still 72px, the times unchanged (17:15)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneOnLeft": false,
+     "sw": 1440,
+     "outside": [],
+     "headerH": 72,
+     "h1": "[Ţĥé öŕðéŕîñĝ šýšţéɱ ƀûîļţ ƒöŕ  ···· ···",
+     "times": [
+      "17:15",
+      "17:30",
+      "17:45",
+      "18:00",
+      "18:15",
+      "17:30"
+     ],
+     "placeClear": true
+    }
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "pseudo-localised: no sideways scroll (390), nothing outside the section, the header still 60px, the times unchanged (17:15)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneOnLeft": false,
+     "sw": 390,
+     "outside": [],
+     "headerH": 60,
+     "h1": "[Ţĥé öŕðéŕîñĝ šýšţéɱ ƀûîļţ ƒöŕ  ···· ···",
+     "times": [
+      "17:15",
+      "17:30",
+      "17:45",
+      "18:00",
+      "18:15",
+      "17:30"
+     ],
+     "placeClear": true
+    }
+   }
+  ],
+  "webkit us 1440": [
+   {
+    "name": "12-hour (us): rows \"5:15 PM, 5:30 PM, 5:45 PM, 6:00 PM, 6:15 PM, 5:30 PM\", the event line clear of the menu (true), no sideways scroll (1440), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneOnLeft": false,
+     "sw": 1440,
+     "outside": [],
+     "headerH": 72,
+     "h1": "The ordering system built for food truck",
+     "times": [
+      "5:15 PM",
+      "5:30 PM",
+      "5:45 PM",
+      "6:00 PM",
+      "6:15 PM",
+      "5:30 PM"
+     ],
+     "placeClear": true
+    }
+   }
+  ],
+  "webkit us 390": [
+   {
+    "name": "12-hour (us): rows \"5:15 PM, 5:30 PM, 5:45 PM, 6:00 PM, 6:15 PM, 5:30 PM\", the event line clear of the menu (true), no sideways scroll (390), nothing outside the section",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "phoneOnLeft": false,
+     "sw": 390,
+     "outside": [],
+     "headerH": 60,
+     "h1": "The ordering system built for food truck",
+     "times": [
+      "5:15 PM",
+      "5:30 PM",
+      "5:45 PM",
+      "6:00 PM",
+      "6:15 PM",
+      "5:30 PM"
+     ],
+     "placeClear": true
+    }
+   }
+  ],
+  "webkit preview 1440": [
+   {
+    "name": "\"New header + hero\" (the default): the live header hidden (none), the new one shown; the hero plays first and the chalkboard starts 7601ms later (≥ the hero's 7.6s); no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "liveHeader": "none",
+     "newHeader": true,
+     "heroGo": 3034,
+     "chalkGo": 10635,
+     "gap": 7601,
+     "sw": 1440
+    }
+   }
+  ],
+  "webkit preview 768": [
+   {
+    "name": "\"New header + hero\" (the default): the live header hidden (none), the new one shown; the hero plays first and the chalkboard starts 7601ms later (≥ the hero's 7.6s); no sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "liveHeader": "none",
+     "newHeader": true,
+     "heroGo": 1612,
+     "chalkGo": 9213,
+     "gap": 7601,
+     "sw": 768
+    }
+   }
+  ],
+  "webkit preview 390": [
+   {
+    "name": "\"New header + hero\" (the default): the live header hidden (none), the new one shown; the hero plays first and the chalkboard starts 7602ms later (≥ the hero's 7.6s); no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "liveHeader": "none",
+     "newHeader": true,
+     "heroGo": 1542,
+     "chalkGo": 9144,
+     "gap": 7602,
+     "sw": 390
+    }
+   }
+  ],
+  "js": [
+   {
+    "name": "the animator is its own chunk (1063 B gz); no message catalogue reaches the browser for the hero (server component)",
+    "ok": true
+   }
+  ],
+  "live": [
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 1440: the same size as before (1440 × 4760 vs 1440 × 4760) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0,
+     "visible": 0
+    }
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 390: the same size as before (390 × 6886 vs 390 × 6886) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0,
+     "visible": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium 1440": {
+   "layout": {
+    "sw": 1440,
+    "group": [
+     952,
+     480
+    ],
+    "ratio": 1.983,
+    "nav": true,
+    "login": true,
+    "menu": false,
+    "focusable": 0,
+    "pillsClear": true,
+    "tabs": [
+     "Orders (56)",
+     "+ Add order",
+     "Menu & Stock",
+     "Settings"
+    ],
+    "boxes": [
+     "New01",
+     "Confirmed5",
+     "Done8"
+    ],
+    "cols": 5,
+    "steps": [
+     104,
+     170,
+     180,
+     150
+    ],
+    "rowGap": 40,
+    "tabletCentred": false,
+    "phoneX": 735,
+    "cardRight": 1024,
+    "phoneLeft": 979,
+    "noteIcon": false,
+    "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+    "trust": {
+     "border": "dashed",
+     "bg": "rgba(0, 0, 0, 0)",
+     "gift": false,
+     "tick": "rgb(107, 114, 128)"
+    }
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 40,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "4.85": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 9.5,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   },
+   "lcp/cls": {
+    "lcp": [
+     {
+      "tag": "H1",
+      "cls": "hero-module__y7MSYa__title",
+      "size": 125398,
+      "t": 176
+     }
+    ],
+    "cls": 0,
+    "height": 1159
+   }
+  },
+  "chromium 768": {
+   "layout": {
+    "sw": 768,
+    "group": [
+     720,
+     363
+    ],
+    "ratio": 1.983,
+    "nav": true,
+    "login": true,
+    "menu": false,
+    "focusable": 0,
+    "pillsClear": true,
+    "tabs": [
+     "Orders (56)",
+     "+ Add order",
+     "Menu & Stock",
+     "Settings"
+    ],
+    "boxes": [
+     "New01",
+     "Confirmed5",
+     "Done8"
+    ],
+    "cols": 5,
+    "steps": [
+     78,
+     129,
+     136,
+     113
+    ],
+    "rowGap": 40,
+    "tabletCentred": false,
+    "phoneX": 735,
+    "cardRight": 614,
+    "phoneLeft": 580,
+    "noteIcon": false,
+    "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+    "trust": {
+     "border": "dashed",
+     "bg": "rgba(0, 0, 0, 0)",
+     "gift": false,
+     "tick": "rgb(107, 114, 128)"
+    }
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 30.3,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "4.85": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 7.2,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  },
+  "chromium 390": {
+   "layout": {
+    "sw": 390,
+    "group": [
+     350,
+     296
+    ],
+    "ratio": 1.182,
+    "nav": false,
+    "login": false,
+    "menu": true,
+    "focusable": 0,
+    "pillsClear": false,
+    "tabs": [
+     "Orders (56)",
+     "+ Add order",
+     "Menu & Stock",
+     "Settings"
+    ],
+    "boxes": [
+     "New01",
+     "Confirmed5",
+     "Done8"
+    ],
+    "cols": 5,
+    "steps": [
+     28,
+     66,
+     94,
+     60
+    ],
+    "rowGap": 36.1,
+    "tabletCentred": true,
+    "phoneX": 276.5,
+    "cardRight": 350,
+    "phoneLeft": 185,
+    "noteIcon": true,
+    "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+    "trust": {
+     "border": "solid",
+     "bg": "rgb(255, 255, 255)",
+     "gift": true,
+     "tick": "rgb(242, 107, 29)"
+    }
+   },
+   "frames": {
+    "0": {
+     "phase": "start",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    },
+    "8": {
+     "phase": "start",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    },
+    "4.6": {
+     "phase": "start",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    },
+    "4.85": {
+     "phase": "start",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   },
+   "lcp/cls": {
+    "lcp": [
+     {
+      "tag": "H1",
+      "cls": "hero-module__y7MSYa__title",
+      "size": 34544,
+      "t": 172
+     }
+    ],
+    "cls": 0,
+    "height": 911
+   }
+  },
+  "chromium 1440×700": {
+   "play rule": {
+    "atLoad": {
+     "phase": "start",
+     "shown": 0.06,
+     "animator": [
+      289
+     ],
+     "load": 225
+    },
+    "quick": "start",
+    "startsAfterMs": 408
+   }
+  },
+  "webkit 1440": {
+   "layout": {
+    "sw": 1440,
+    "group": [
+     952,
+     480
+    ],
+    "ratio": 1.983,
+    "nav": true,
+    "login": true,
+    "menu": false,
+    "focusable": 0,
+    "pillsClear": true,
+    "tabs": [
+     "Orders (56)",
+     "+ Add order",
+     "Menu & Stock",
+     "Settings"
+    ],
+    "boxes": [
+     "New01",
+     "Confirmed5",
+     "Done8"
+    ],
+    "cols": 5,
+    "steps": [
+     104,
+     170,
+     180,
+     150
+    ],
+    "rowGap": 40,
+    "tabletCentred": false,
+    "phoneX": 735,
+    "cardRight": 1024,
+    "phoneLeft": 979,
+    "noteIcon": false,
+    "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+    "trust": {
+     "border": "dashed",
+     "bg": "rgba(0, 0, 0, 0)",
+     "gift": false,
+     "tick": "rgb(107, 114, 128)"
+    }
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 40,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "4.85": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 9.5,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  },
+  "webkit 768": {
+   "layout": {
+    "sw": 768,
+    "group": [
+     720,
+     363
+    ],
+    "ratio": 1.983,
+    "nav": true,
+    "login": true,
+    "menu": false,
+    "focusable": 0,
+    "pillsClear": true,
+    "tabs": [
+     "Orders (56)",
+     "+ Add order",
+     "Menu & Stock",
+     "Settings"
+    ],
+    "boxes": [
+     "New01",
+     "Confirmed5",
+     "Done8"
+    ],
+    "cols": 5,
+    "steps": [
+     78,
+     129,
+     136,
+     113
+    ],
+    "rowGap": 40,
+    "tabletCentred": false,
+    "phoneX": 735,
+    "cardRight": 614,
+    "phoneLeft": 580,
+    "noteIcon": false,
+    "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+    "trust": {
+     "border": "dashed",
+     "bg": "rgba(0, 0, 0, 0)",
+     "gift": false,
+     "tick": "rgb(107, 114, 128)"
+    }
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 30.3,
+     "order": "Sarah Mullins / James Carter / Ben Hughes / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "4.85": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 7.2,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  },
+  "webkit 390": {
+   "layout": {
+    "sw": 390,
+    "group": [
+     350,
+     296
+    ],
+    "ratio": 1.182,
+    "nav": false,
+    "login": false,
+    "menu": true,
+    "focusable": 0,
+    "pillsClear": false,
+    "tabs": [
+     "Orders (56)",
+     "+ Add order",
+     "Menu & Stock",
+     "Settings"
+    ],
+    "boxes": [
+     "New01",
+     "Confirmed5",
+     "Done8"
+    ],
+    "cols": 5,
+    "steps": [
+     28,
+     66,
+     94,
+     60
+    ],
+    "rowGap": 36.1,
+    "tabletCentred": true,
+    "phoneX": 276.5,
+    "cardRight": 350,
+    "phoneLeft": 185,
+    "noteIcon": true,
+    "note": "Upload a photo of your menu and see it working in under 60 seconds. No signup. No card.",
+    "trust": {
+     "border": "solid",
+     "bg": "rgb(255, 255, 255)",
+     "gift": true,
+     "tick": "rgb(242, 107, 29)"
+    }
+   },
+   "frames": {
+    "0": {
+     "phase": "start",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    },
+    "8": {
+     "phase": "start",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    },
+    "4.6": {
+     "phase": "start",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    },
+    "4.85": {
+     "phase": "start",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah Mullins / James Carter / Emma Wilson / Tom Davis / Lisa Brown",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  },
+  "webkit 1440×700": {
+   "play rule": {
+    "atLoad": {
+     "phase": "start",
+     "shown": 0.06,
+     "animator": [
+      576
+     ],
+     "load": 280
+    },
+    "quick": "start",
+    "startsAfterMs": 408
+   }
+  },
+  "js": {
+   "sizes": {
+    "island": [
+     {
+      "file": "_1l0of2fv2k91_._.js",
+      "gz": 16026,
+      "raw": 140905,
+      "island": true,
+      "animator": false
+     },
+     {
+      "file": "components_public_landing_hero-animator_ts_05_kh10m-rkk7._.js",
+      "gz": 1063,
+      "raw": 1845,
+      "island": true,
+      "animator": true
+     }
+    ],
+    "animator": [
+     {
+      "file": "components_public_landing_hero-animator_ts_05_kh10m-rkk7._.js",
+      "gz": 1063,
+      "raw": 1845,
+      "island": true,
+      "animator": true
+     }
+    ]
+   }
+  }
+ }
+}

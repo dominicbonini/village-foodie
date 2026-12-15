@@ -1,0 +1,688 @@
+
+-- ════ scripts/forecast-3-proofs.cjs --proof — 2026-11-30T10:51:48.024Z ════
+
+-- [fingerprint-before]
+set statement_timeout = '10s';
+
+-- [fingerprint-before]
+set lock_timeout = '2s';
+
+-- [fingerprint-before]
+begin read only;
+
+-- [fingerprint-before]
+select
+  (select count(*) from public.truck_events where truck_id = $1)::int as markets,
+  (select md5(coalesce(string_agg(e::text, '|' order by e.id), '')) from public.truck_events e where e.truck_id = $1) as markets_md5,
+  (select count(*) from public.orders where truck_id = $1)::int as orders,
+  (select count(*) from public.event_notes where truck_id = $1)::int as notes,
+  (select count(*) from public.event_weather where truck_id = $1)::int as weather
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+rollback;
+
+-- [proof]
+set statement_timeout = '10s';
+
+-- [proof]
+set lock_timeout = '2s';
+
+-- [proof]
+begin;
+
+-- [proof]
+select t.id, t.slug, t.is_customer, t.preorder_open_rule, t.preorders_enabled, t.preorder_deadline_type, t.preorder_deadline_value, t.preorder_past_action,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["test-truck"];
+
+-- [proof]
+select e.id, e.truck_place_id, e.venue_id, e.venue_name, e.postcode,
+  (select count(*) from public.orders o where o.event_id = e.id and o.status in ('confirmed','modified','cooking','ready','collected'))::int as counted,
+  (select count(*) from public.orders o where o.event_id = e.id and o.status = 'pending')::int as pending
+from public.truck_events e where e.truck_id = $1 and e.status in ('confirmed','open','closed') and e.event_date < (now() at time zone $2)::date
+order by counted desc, e.event_date desc limit 1
+-- params ["test-truck","Europe/London"];
+
+-- [proof]
+insert into public.truck_events (truck_id, venue_name, postcode, venue_id, truck_place_id, event_date, start_time, end_time, status, confirmed_at)
+values ($1, $2, $3, $4, $5, (now() at time zone $6)::date + 1, '17:00', '20:00', 'confirmed', now() - interval '2 days') returning id
+-- params ["test-truck","Bures Music Festival","",null,null,"Europe/London"];
+
+-- [proof]
+insert into public.event_notes (truck_id, event_id, author_role, tag, body, language) values ($1, $2, 'owner', 'other', 'forecast-3 proof note', 'en-GB')
+-- params ["test-truck","5294b010-8c60-4df9-9b50-4371d40fa7ba"];
+
+-- [proof]
+insert into public.event_weather (event_id, truck_id, provider, kind, run_slot, status, temp_min_c, temp_mean_c, temp_max_c, precip_mm, wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, hours, fetched_at)
+values ($1, $2, 'met_norway', 'day_before', 'manual', 'ok', 5.0, 6.0, 7.0, 0.2, 3.0, 10.8, 50.0, 'cloudy', '[]', now())
+-- params ["5294b010-8c60-4df9-9b50-4371d40fa7ba","test-truck"];
+
+-- [proof-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and id = any($2) order by id asc limit 1000 offset 0
+-- params ["test-truck",["5294b010-8c60-4df9-9b50-4371d40fa7ba","2ac3d17d-9e38-4619-b88b-bac25bc858cc"]];
+
+-- [proof-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["test-truck",["2ac3d17d-9e38-4619-b88b-bac25bc858cc","5294b010-8c60-4df9-9b50-4371d40fa7ba"],["confirmed","modified","cooking","ready","collected","pending"]];
+
+-- [proof-read]
+select event_id, kind, run_slot, status, fetched_at, window_start, window_end, temp_min_c, temp_mean_c, temp_max_c, precip_mm, precip_chance_max, wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code from public.event_weather where truck_id = $1 and provider = $2 and event_id = any($3) order by fetched_at asc, event_id asc limit 1000 offset 0
+-- params ["test-truck","met_norway",["2ac3d17d-9e38-4619-b88b-bac25bc858cc","5294b010-8c60-4df9-9b50-4371d40fa7ba"]];
+
+-- [proof-read]
+select id, event_id, tag, body, language, author_role, created_at, updated_at from public.event_notes where truck_id = $1 and event_id = any($2) and deleted_at is null order by created_at asc, id asc limit 1000 offset 0
+-- params ["test-truck",["2ac3d17d-9e38-4619-b88b-bac25bc858cc","5294b010-8c60-4df9-9b50-4371d40fa7ba"]];
+
+-- [proof-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["test-truck","2025-07-15","2026-12-01"];
+
+-- [proof-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["test-truck",["4aa601c8-c3cb-4b7a-b978-bbcfeeadef6c","0088fafd-faa4-43e8-a8dd-968a2c39cf53","8aec60ce-4b79-4e07-a45b-71bb502800c1","bc0e9485-227b-46ff-a2e2-2016be3e1510","7a4fcadb-f8a6-4d99-a910-ec28016f0c0b","0258c7a2-7ed2-4a45-86ee-d90440211d19","d72619fb-3ee6-4804-a00a-6d8eb8aa8455","edd2ca08-e1e3-4aca-abb9-51a009988ca8","e4919c3d-d1e6-4f35-97d3-7d17b626b19d","a42bd4fc-006a-4fe7-b126-39d06f9413b4","f7ec8829-480c-46ef-9830-0fdddd73be56","b3cf9ab1-2353-40e7-ab38-6933fb57e056","db9871ad-655b-4e2a-b0a1-0265ec7e2303","88e9b499-be60-4221-9a75-f6e9c845b42b","74087274-0de2-43e2-b68c-4eeebebc741a",;
+
+-- [proof-read]
+select id, name, is_active from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["test-truck"];
+
+-- [proof-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["test-truck","dish_rename"];
+
+-- [proof-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["test-truck","dish_stock",["4aa601c8-c3cb-4b7a-b978-bbcfeeadef6c","0088fafd-faa4-43e8-a8dd-968a2c39cf53","8aec60ce-4b79-4e07-a45b-71bb502800c1","bc0e9485-227b-46ff-a2e2-2016be3e1510","7a4fcadb-f8a6-4d99-a910-ec28016f0c0b","0258c7a2-7ed2-4a45-86ee-d90440211d19","d72619fb-3ee6-4804-a00a-6d8eb8aa8455","edd2ca08-e1e3-4aca-abb9-51a009988ca8","e4919c3d-d1e6-4f35-97d3-7d17b626b19d","a42bd4fc-006a-4fe7-b126-39d06f9413b4","f7ec8829-480c-46ef-9830-0fdddd73be56","b3cf9ab1-2353-40e7-ab38-6933fb57e056","db9871ad-655b-4e2a-b0a1-0265ec7e2303","88e9b499-be60-4221-9a75-f6e9c845b42b","74087274-0de2-43e2-b68c-4;
+
+-- [proof-read]
+select event_id, item_name, available from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["test-truck",["4aa601c8-c3cb-4b7a-b978-bbcfeeadef6c","0088fafd-faa4-43e8-a8dd-968a2c39cf53","8aec60ce-4b79-4e07-a45b-71bb502800c1","bc0e9485-227b-46ff-a2e2-2016be3e1510","7a4fcadb-f8a6-4d99-a910-ec28016f0c0b","0258c7a2-7ed2-4a45-86ee-d90440211d19","d72619fb-3ee6-4804-a00a-6d8eb8aa8455","edd2ca08-e1e3-4aca-abb9-51a009988ca8","e4919c3d-d1e6-4f35-97d3-7d17b626b19d","a42bd4fc-006a-4fe7-b126-39d06f9413b4","f7ec8829-480c-46ef-9830-0fdddd73be56","b3cf9ab1-2353-40e7-ab38-6933fb57e056","db9871ad-655b-4e2a-b0a1-0265ec7e2303","88e9b499-be60-4221-9a75-f6e9c845b42b","74087274-0de2-43e2-b68c-4eeebebc741a",;
+
+-- [proof-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and id = any($2) order by id asc limit 1000 offset 0
+-- params ["test-truck",["5294b010-8c60-4df9-9b50-4371d40fa7ba","2ac3d17d-9e38-4619-b88b-bac25bc858cc"]];
+
+-- [proof-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["test-truck",["2ac3d17d-9e38-4619-b88b-bac25bc858cc","5294b010-8c60-4df9-9b50-4371d40fa7ba"],["confirmed","modified","cooking","ready","collected","pending"]];
+
+-- [proof-read]
+select event_id, kind, run_slot, status, fetched_at, window_start, window_end, temp_min_c, temp_mean_c, temp_max_c, precip_mm, precip_chance_max, wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code from public.event_weather where truck_id = $1 and provider = $2 and event_id = any($3) order by fetched_at asc, event_id asc limit 1000 offset 0
+-- params ["test-truck","met_norway",["2ac3d17d-9e38-4619-b88b-bac25bc858cc","5294b010-8c60-4df9-9b50-4371d40fa7ba"]];
+
+-- [proof-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and id = any($2) order by id asc limit 1000 offset 0
+-- params ["test-truck",["00000000-0000-4000-8000-000000000000"]];
+
+-- [proof-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["test-truck","2026-11-29","2026-12-02"];
+
+-- [proof-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["test-truck",["5294b010-8c60-4df9-9b50-4371d40fa7ba"],["confirmed","modified","cooking","ready","collected","pending"]];
+
+-- [proof-read]
+select event_id, kind, run_slot, status, fetched_at, window_start, window_end, temp_min_c, temp_mean_c, temp_max_c, precip_mm, precip_chance_max, wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code from public.event_weather where truck_id = $1 and provider = $2 and event_id = any($3) order by fetched_at asc, event_id asc limit 1000 offset 0
+-- params ["test-truck","met_norway",["5294b010-8c60-4df9-9b50-4371d40fa7ba"]];
+
+-- [proof-read]
+select id, event_id, tag, body, language, author_role, created_at, updated_at from public.event_notes where truck_id = $1 and event_id = any($2) and deleted_at is null order by created_at asc, id asc limit 1000 offset 0
+-- params ["test-truck",["5294b010-8c60-4df9-9b50-4371d40fa7ba"]];
+
+-- [proof-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["test-truck","2025-10-27","2026-12-01"];
+
+-- [proof-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["test-truck",["4aa601c8-c3cb-4b7a-b978-bbcfeeadef6c","0088fafd-faa4-43e8-a8dd-968a2c39cf53","8aec60ce-4b79-4e07-a45b-71bb502800c1","bc0e9485-227b-46ff-a2e2-2016be3e1510","7a4fcadb-f8a6-4d99-a910-ec28016f0c0b","0258c7a2-7ed2-4a45-86ee-d90440211d19","d72619fb-3ee6-4804-a00a-6d8eb8aa8455","edd2ca08-e1e3-4aca-abb9-51a009988ca8","e4919c3d-d1e6-4f35-97d3-7d17b626b19d","a42bd4fc-006a-4fe7-b126-39d06f9413b4","f7ec8829-480c-46ef-9830-0fdddd73be56","b3cf9ab1-2353-40e7-ab38-6933fb57e056","db9871ad-655b-4e2a-b0a1-0265ec7e2303","88e9b499-be60-4221-9a75-f6e9c845b42b","74087274-0de2-43e2-b68c-4eeebebc741a",;
+
+-- [proof-read]
+select id, name, is_active from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["test-truck"];
+
+-- [proof-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["test-truck","dish_rename"];
+
+-- [proof-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["test-truck","dish_stock",["4aa601c8-c3cb-4b7a-b978-bbcfeeadef6c","0088fafd-faa4-43e8-a8dd-968a2c39cf53","8aec60ce-4b79-4e07-a45b-71bb502800c1","bc0e9485-227b-46ff-a2e2-2016be3e1510","7a4fcadb-f8a6-4d99-a910-ec28016f0c0b","0258c7a2-7ed2-4a45-86ee-d90440211d19","d72619fb-3ee6-4804-a00a-6d8eb8aa8455","edd2ca08-e1e3-4aca-abb9-51a009988ca8","e4919c3d-d1e6-4f35-97d3-7d17b626b19d","a42bd4fc-006a-4fe7-b126-39d06f9413b4","f7ec8829-480c-46ef-9830-0fdddd73be56","b3cf9ab1-2353-40e7-ab38-6933fb57e056","db9871ad-655b-4e2a-b0a1-0265ec7e2303","88e9b499-be60-4221-9a75-f6e9c845b42b","74087274-0de2-43e2-b68c-4;
+
+-- [proof-read]
+select event_id, item_name, available from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["test-truck",["4aa601c8-c3cb-4b7a-b978-bbcfeeadef6c","0088fafd-faa4-43e8-a8dd-968a2c39cf53","8aec60ce-4b79-4e07-a45b-71bb502800c1","bc0e9485-227b-46ff-a2e2-2016be3e1510","7a4fcadb-f8a6-4d99-a910-ec28016f0c0b","0258c7a2-7ed2-4a45-86ee-d90440211d19","d72619fb-3ee6-4804-a00a-6d8eb8aa8455","edd2ca08-e1e3-4aca-abb9-51a009988ca8","e4919c3d-d1e6-4f35-97d3-7d17b626b19d","a42bd4fc-006a-4fe7-b126-39d06f9413b4","f7ec8829-480c-46ef-9830-0fdddd73be56","b3cf9ab1-2353-40e7-ab38-6933fb57e056","db9871ad-655b-4e2a-b0a1-0265ec7e2303","88e9b499-be60-4221-9a75-f6e9c845b42b","74087274-0de2-43e2-b68c-4eeebebc741a",;
+
+-- [proof]
+rollback;
+
+-- [fingerprint-after]
+set statement_timeout = '10s';
+
+-- [fingerprint-after]
+set lock_timeout = '2s';
+
+-- [fingerprint-after]
+begin read only;
+
+-- [fingerprint-after]
+select
+  (select count(*) from public.truck_events where truck_id = $1)::int as markets,
+  (select md5(coalesce(string_agg(e::text, '|' order by e.id), '')) from public.truck_events e where e.truck_id = $1) as markets_md5,
+  (select count(*) from public.orders where truck_id = $1)::int as orders,
+  (select count(*) from public.event_notes where truck_id = $1)::int as notes,
+  (select count(*) from public.event_weather where truck_id = $1)::int as weather
+-- params ["test-truck"];
+
+-- [fingerprint-after]
+rollback;
+
+
+-- ════ scripts/forecast-3-proofs.cjs --backtest-gusto — 2026-11-30T10:51:53.858Z ════
+
+-- [gusto]
+set statement_timeout = '10s';
+
+-- [gusto]
+set lock_timeout = '2s';
+
+-- [gusto]
+begin read only;
+
+-- [gusto]
+select t.id, t.slug, t.is_customer, t.preorder_open_rule, t.preorders_enabled, t.preorder_deadline_type, t.preorder_deadline_value, t.preorder_past_action,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["pizzeria-gusto"];
+
+-- [gusto-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["pizzeria-gusto","2000-01-01","2100-01-01"];
+
+-- [gusto-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [gusto-read]
+select id, name, is_active from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["pizzeria-gusto"];
+
+-- [gusto-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_rename"];
+
+-- [gusto-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_stock",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8f;
+
+-- [gusto-read]
+select event_id, item_name, available from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [gusto]
+rollback;
+
+
+-- ════ scripts/forecast-3-proofs.cjs --backtest-gusto — 2026-11-30T10:52:09.966Z ════
+
+-- [gusto]
+set statement_timeout = '10s';
+
+-- [gusto]
+set lock_timeout = '2s';
+
+-- [gusto]
+begin read only;
+
+-- [gusto]
+select t.id, t.slug, t.is_customer, t.preorder_open_rule, t.preorders_enabled, t.preorder_deadline_type, t.preorder_deadline_value, t.preorder_past_action,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["pizzeria-gusto"];
+
+-- [gusto-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["pizzeria-gusto","2000-01-01","2100-01-01"];
+
+-- [gusto-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [gusto-read]
+select id, name, is_active from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["pizzeria-gusto"];
+
+-- [gusto-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_rename"];
+
+-- [gusto-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_stock",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8f;
+
+-- [gusto-read]
+select event_id, item_name, available from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [gusto]
+rollback;
+
+
+-- ════ scripts/forecast-3-proofs.cjs --calibrate — 2026-11-30T12:01:21.855Z ════
+
+-- [calibrate]
+set statement_timeout = '10s';
+
+-- [calibrate]
+set lock_timeout = '2s';
+
+-- [calibrate]
+begin read only;
+
+-- [calibrate]
+select t.id, t.slug, t.is_customer, t.preorder_open_rule, t.preorders_enabled, t.preorder_deadline_type, t.preorder_deadline_value, t.preorder_past_action,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["pizzeria-gusto"];
+
+-- [calibrate-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["pizzeria-gusto","2000-01-01","2100-01-01"];
+
+-- [calibrate-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [calibrate-read]
+select id, name, is_active from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["pizzeria-gusto"];
+
+-- [calibrate-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_rename"];
+
+-- [calibrate-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_stock",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8f;
+
+-- [calibrate-read]
+select event_id, item_name, available from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [calibrate]
+rollback;
+
+
+-- ════ scripts/forecast-3-proofs.cjs --calibrate — 2026-11-30T12:01:46.502Z ════
+
+-- [calibrate]
+set statement_timeout = '10s';
+
+-- [calibrate]
+set lock_timeout = '2s';
+
+-- [calibrate]
+begin read only;
+
+-- [calibrate]
+select t.id, t.slug, t.is_customer, t.preorder_open_rule, t.preorders_enabled, t.preorder_deadline_type, t.preorder_deadline_value, t.preorder_past_action,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["pizzeria-gusto"];
+
+-- [calibrate-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["pizzeria-gusto","2000-01-01","2100-01-01"];
+
+-- [calibrate-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [calibrate-read]
+select id, name, is_active from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["pizzeria-gusto"];
+
+-- [calibrate-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_rename"];
+
+-- [calibrate-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_stock",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8f;
+
+-- [calibrate-read]
+select event_id, item_name, available from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [calibrate]
+rollback;
+
+
+-- ════ scripts/forecast-3-proofs.cjs --calibrate — 2026-11-30T12:02:03.322Z ════
+
+-- [calibrate]
+set statement_timeout = '10s';
+
+-- [calibrate]
+set lock_timeout = '2s';
+
+-- [calibrate]
+begin read only;
+
+-- [calibrate]
+select t.id, t.slug, t.is_customer, t.preorder_open_rule, t.preorders_enabled, t.preorder_deadline_type, t.preorder_deadline_value, t.preorder_past_action,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["pizzeria-gusto"];
+
+-- [calibrate-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["pizzeria-gusto","2000-01-01","2100-01-01"];
+
+-- [calibrate-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [calibrate-read]
+select id, name, is_active from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["pizzeria-gusto"];
+
+-- [calibrate-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_rename"];
+
+-- [calibrate-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_stock",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8f;
+
+-- [calibrate-read]
+select event_id, item_name, available from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [calibrate]
+rollback;
+
+
+-- ════ scripts/forecast-3-proofs.cjs --backtest-gusto — 2026-11-30T12:03:27.193Z ════
+
+-- [gusto]
+set statement_timeout = '10s';
+
+-- [gusto]
+set lock_timeout = '2s';
+
+-- [gusto]
+begin read only;
+
+-- [gusto]
+select t.id, t.slug, t.is_customer, t.preorder_open_rule, t.preorders_enabled, t.preorder_deadline_type, t.preorder_deadline_value, t.preorder_past_action,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["pizzeria-gusto"];
+
+-- [gusto-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["pizzeria-gusto","2000-01-01","2100-01-01"];
+
+-- [gusto-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [gusto-read]
+select id, name, is_active from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["pizzeria-gusto"];
+
+-- [gusto-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_rename"];
+
+-- [gusto-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_stock",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8f;
+
+-- [gusto-read]
+select event_id, item_name, available from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [gusto]
+rollback;
+
+
+-- ════ scripts/forecast-3-proofs.cjs --range-compare — 2026-11-30T12:30:03.815Z ════
+
+-- [range-compare]
+set statement_timeout = '10s';
+
+-- [range-compare]
+set lock_timeout = '2s';
+
+-- [range-compare]
+begin read only;
+
+-- [range-compare]
+select t.id, t.slug, t.is_customer, t.preorder_open_rule, t.preorders_enabled, t.preorder_deadline_type, t.preorder_deadline_value, t.preorder_past_action,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["pizzeria-gusto"];
+
+-- [range-compare-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["pizzeria-gusto","2000-01-01","2100-01-01"];
+
+-- [range-compare-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [range-compare-read]
+select id, name, is_active from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["pizzeria-gusto"];
+
+-- [range-compare-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_rename"];
+
+-- [range-compare-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_stock",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8f;
+
+-- [range-compare-read]
+select event_id, item_name, available from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b23-b72d-4da7-9f04-60817d5c1f9a","461cf4f8-06e9-4910-996d-0ecbea9e0538","4608e8df-68cb-4210-a546-9864a835fc2f","729e1fd8-f77c-4ebb-a669-0aeb9572dae2","2e120920-8816-49b3-9242-5e78a0c5a801","190b716d-45e2-4a5a-b58a-943374e95fc7","07f77017-6447-4789-b5d0-510a18c8b5ea","4db278d8-0cb3-4718-8fe0-aef25d94df;
+
+-- [range-compare]
+rollback;
+
+
+-- ════ scripts/forecast-3-proofs.cjs --proof — 2026-11-30T12:30:12.078Z ════
+
+-- [fingerprint-before]
+set statement_timeout = '10s';
+
+-- [fingerprint-before]
+set lock_timeout = '2s';
+
+-- [fingerprint-before]
+begin read only;
+
+-- [fingerprint-before]
+select
+  (select count(*) from public.truck_events where truck_id = $1)::int as markets,
+  (select md5(coalesce(string_agg(e::text, '|' order by e.id), '')) from public.truck_events e where e.truck_id = $1) as markets_md5,
+  (select count(*) from public.orders where truck_id = $1)::int as orders,
+  (select count(*) from public.event_notes where truck_id = $1)::int as notes,
+  (select count(*) from public.event_weather where truck_id = $1)::int as weather
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+rollback;
+
+-- [proof]
+set statement_timeout = '10s';
+
+-- [proof]
+set lock_timeout = '2s';
+
+-- [proof]
+begin;
+
+-- [proof]
+select t.id, t.slug, t.is_customer, t.preorder_open_rule, t.preorders_enabled, t.preorder_deadline_type, t.preorder_deadline_value, t.preorder_past_action,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["test-truck"];
+
+-- [proof]
+select e.id, e.truck_place_id, e.venue_id, e.venue_name, e.postcode,
+  (select count(*) from public.orders o where o.event_id = e.id and o.status in ('confirmed','modified','cooking','ready','collected'))::int as counted,
+  (select count(*) from public.orders o where o.event_id = e.id and o.status = 'pending')::int as pending
+from public.truck_events e where e.truck_id = $1 and e.status in ('confirmed','open','closed') and e.event_date < (now() at time zone $2)::date
+order by counted desc, e.event_date desc limit 1
+-- params ["test-truck","Europe/London"];
+
+-- [proof]
+insert into public.truck_events (truck_id, venue_name, postcode, venue_id, truck_place_id, event_date, start_time, end_time, status, confirmed_at)
+values ($1, $2, $3, $4, $5, (now() at time zone $6)::date + 1, '17:00', '20:00', 'confirmed', now() - interval '2 days') returning id
+-- params ["test-truck","Bures Music Festival","",null,null,"Europe/London"];
+
+-- [proof]
+insert into public.event_notes (truck_id, event_id, author_role, tag, body, language) values ($1, $2, 'owner', 'other', 'forecast-3 proof note', 'en-GB')
+-- params ["test-truck","370a4e00-2c94-47a1-bd3a-5d5472281652"];
+
+-- [proof]
+insert into public.event_weather (event_id, truck_id, provider, kind, run_slot, status, temp_min_c, temp_mean_c, temp_max_c, precip_mm, wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, hours, fetched_at)
+values ($1, $2, 'met_norway', 'day_before', 'manual', 'ok', 5.0, 6.0, 7.0, 0.2, 3.0, 10.8, 50.0, 'cloudy', '[]', now())
+-- params ["370a4e00-2c94-47a1-bd3a-5d5472281652","test-truck"];
+
+-- [proof-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and id = any($2) order by id asc limit 1000 offset 0
+-- params ["test-truck",["370a4e00-2c94-47a1-bd3a-5d5472281652","2ac3d17d-9e38-4619-b88b-bac25bc858cc"]];
+
+-- [proof-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["test-truck",["2ac3d17d-9e38-4619-b88b-bac25bc858cc","370a4e00-2c94-47a1-bd3a-5d5472281652"],["confirmed","modified","cooking","ready","collected","pending"]];
+
+-- [proof-read]
+select event_id, kind, run_slot, status, fetched_at, window_start, window_end, temp_min_c, temp_mean_c, temp_max_c, precip_mm, precip_chance_max, wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code from public.event_weather where truck_id = $1 and provider = $2 and event_id = any($3) order by fetched_at asc, event_id asc limit 1000 offset 0
+-- params ["test-truck","met_norway",["2ac3d17d-9e38-4619-b88b-bac25bc858cc","370a4e00-2c94-47a1-bd3a-5d5472281652"]];
+
+-- [proof-read]
+select id, event_id, tag, body, language, author_role, created_at, updated_at from public.event_notes where truck_id = $1 and event_id = any($2) and deleted_at is null order by created_at asc, id asc limit 1000 offset 0
+-- params ["test-truck",["2ac3d17d-9e38-4619-b88b-bac25bc858cc","370a4e00-2c94-47a1-bd3a-5d5472281652"]];
+
+-- [proof-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["test-truck","2025-07-15","2026-12-01"];
+
+-- [proof-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["test-truck",["4aa601c8-c3cb-4b7a-b978-bbcfeeadef6c","0088fafd-faa4-43e8-a8dd-968a2c39cf53","8aec60ce-4b79-4e07-a45b-71bb502800c1","bc0e9485-227b-46ff-a2e2-2016be3e1510","7a4fcadb-f8a6-4d99-a910-ec28016f0c0b","0258c7a2-7ed2-4a45-86ee-d90440211d19","d72619fb-3ee6-4804-a00a-6d8eb8aa8455","edd2ca08-e1e3-4aca-abb9-51a009988ca8","e4919c3d-d1e6-4f35-97d3-7d17b626b19d","a42bd4fc-006a-4fe7-b126-39d06f9413b4","f7ec8829-480c-46ef-9830-0fdddd73be56","b3cf9ab1-2353-40e7-ab38-6933fb57e056","db9871ad-655b-4e2a-b0a1-0265ec7e2303","88e9b499-be60-4221-9a75-f6e9c845b42b","74087274-0de2-43e2-b68c-4eeebebc741a",;
+
+-- [proof-read]
+select id, name, is_active from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["test-truck"];
+
+-- [proof-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["test-truck","dish_rename"];
+
+-- [proof-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["test-truck","dish_stock",["4aa601c8-c3cb-4b7a-b978-bbcfeeadef6c","0088fafd-faa4-43e8-a8dd-968a2c39cf53","8aec60ce-4b79-4e07-a45b-71bb502800c1","bc0e9485-227b-46ff-a2e2-2016be3e1510","7a4fcadb-f8a6-4d99-a910-ec28016f0c0b","0258c7a2-7ed2-4a45-86ee-d90440211d19","d72619fb-3ee6-4804-a00a-6d8eb8aa8455","edd2ca08-e1e3-4aca-abb9-51a009988ca8","e4919c3d-d1e6-4f35-97d3-7d17b626b19d","a42bd4fc-006a-4fe7-b126-39d06f9413b4","f7ec8829-480c-46ef-9830-0fdddd73be56","b3cf9ab1-2353-40e7-ab38-6933fb57e056","db9871ad-655b-4e2a-b0a1-0265ec7e2303","88e9b499-be60-4221-9a75-f6e9c845b42b","74087274-0de2-43e2-b68c-4;
+
+-- [proof-read]
+select event_id, item_name, available from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["test-truck",["4aa601c8-c3cb-4b7a-b978-bbcfeeadef6c","0088fafd-faa4-43e8-a8dd-968a2c39cf53","8aec60ce-4b79-4e07-a45b-71bb502800c1","bc0e9485-227b-46ff-a2e2-2016be3e1510","7a4fcadb-f8a6-4d99-a910-ec28016f0c0b","0258c7a2-7ed2-4a45-86ee-d90440211d19","d72619fb-3ee6-4804-a00a-6d8eb8aa8455","edd2ca08-e1e3-4aca-abb9-51a009988ca8","e4919c3d-d1e6-4f35-97d3-7d17b626b19d","a42bd4fc-006a-4fe7-b126-39d06f9413b4","f7ec8829-480c-46ef-9830-0fdddd73be56","b3cf9ab1-2353-40e7-ab38-6933fb57e056","db9871ad-655b-4e2a-b0a1-0265ec7e2303","88e9b499-be60-4221-9a75-f6e9c845b42b","74087274-0de2-43e2-b68c-4eeebebc741a",;
+
+-- [proof-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and id = any($2) order by id asc limit 1000 offset 0
+-- params ["test-truck",["370a4e00-2c94-47a1-bd3a-5d5472281652","2ac3d17d-9e38-4619-b88b-bac25bc858cc"]];
+
+-- [proof-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["test-truck",["2ac3d17d-9e38-4619-b88b-bac25bc858cc","370a4e00-2c94-47a1-bd3a-5d5472281652"],["confirmed","modified","cooking","ready","collected","pending"]];
+
+-- [proof-read]
+select event_id, kind, run_slot, status, fetched_at, window_start, window_end, temp_min_c, temp_mean_c, temp_max_c, precip_mm, precip_chance_max, wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code from public.event_weather where truck_id = $1 and provider = $2 and event_id = any($3) order by fetched_at asc, event_id asc limit 1000 offset 0
+-- params ["test-truck","met_norway",["2ac3d17d-9e38-4619-b88b-bac25bc858cc","370a4e00-2c94-47a1-bd3a-5d5472281652"]];
+
+-- [proof-read]
+select id, event_id, tag, body, language, author_role, created_at, updated_at from public.event_notes where truck_id = $1 and event_id = any($2) and deleted_at is null order by created_at asc, id asc limit 1000 offset 0
+-- params ["test-truck",["2ac3d17d-9e38-4619-b88b-bac25bc858cc","370a4e00-2c94-47a1-bd3a-5d5472281652"]];
+
+-- [proof-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and id = any($2) order by id asc limit 1000 offset 0
+-- params ["test-truck",["00000000-0000-4000-8000-000000000000"]];
+
+-- [proof-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["test-truck","2026-11-29","2026-12-02"];
+
+-- [proof-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["test-truck",["370a4e00-2c94-47a1-bd3a-5d5472281652"],["confirmed","modified","cooking","ready","collected","pending"]];
+
+-- [proof-read]
+select event_id, kind, run_slot, status, fetched_at, window_start, window_end, temp_min_c, temp_mean_c, temp_max_c, precip_mm, precip_chance_max, wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code from public.event_weather where truck_id = $1 and provider = $2 and event_id = any($3) order by fetched_at asc, event_id asc limit 1000 offset 0
+-- params ["test-truck","met_norway",["370a4e00-2c94-47a1-bd3a-5d5472281652"]];
+
+-- [proof-read]
+select id, event_id, tag, body, language, author_role, created_at, updated_at from public.event_notes where truck_id = $1 and event_id = any($2) and deleted_at is null order by created_at asc, id asc limit 1000 offset 0
+-- params ["test-truck",["370a4e00-2c94-47a1-bd3a-5d5472281652"]];
+
+-- [proof-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["test-truck","2025-10-27","2026-12-01"];
+
+-- [proof-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["test-truck",["4aa601c8-c3cb-4b7a-b978-bbcfeeadef6c","0088fafd-faa4-43e8-a8dd-968a2c39cf53","8aec60ce-4b79-4e07-a45b-71bb502800c1","bc0e9485-227b-46ff-a2e2-2016be3e1510","7a4fcadb-f8a6-4d99-a910-ec28016f0c0b","0258c7a2-7ed2-4a45-86ee-d90440211d19","d72619fb-3ee6-4804-a00a-6d8eb8aa8455","edd2ca08-e1e3-4aca-abb9-51a009988ca8","e4919c3d-d1e6-4f35-97d3-7d17b626b19d","a42bd4fc-006a-4fe7-b126-39d06f9413b4","f7ec8829-480c-46ef-9830-0fdddd73be56","b3cf9ab1-2353-40e7-ab38-6933fb57e056","db9871ad-655b-4e2a-b0a1-0265ec7e2303","88e9b499-be60-4221-9a75-f6e9c845b42b","74087274-0de2-43e2-b68c-4eeebebc741a",;
+
+-- [proof-read]
+select id, name, is_active from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["test-truck"];
+
+-- [proof-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["test-truck","dish_rename"];
+
+-- [proof-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["test-truck","dish_stock",["4aa601c8-c3cb-4b7a-b978-bbcfeeadef6c","0088fafd-faa4-43e8-a8dd-968a2c39cf53","8aec60ce-4b79-4e07-a45b-71bb502800c1","bc0e9485-227b-46ff-a2e2-2016be3e1510","7a4fcadb-f8a6-4d99-a910-ec28016f0c0b","0258c7a2-7ed2-4a45-86ee-d90440211d19","d72619fb-3ee6-4804-a00a-6d8eb8aa8455","edd2ca08-e1e3-4aca-abb9-51a009988ca8","e4919c3d-d1e6-4f35-97d3-7d17b626b19d","a42bd4fc-006a-4fe7-b126-39d06f9413b4","f7ec8829-480c-46ef-9830-0fdddd73be56","b3cf9ab1-2353-40e7-ab38-6933fb57e056","db9871ad-655b-4e2a-b0a1-0265ec7e2303","88e9b499-be60-4221-9a75-f6e9c845b42b","74087274-0de2-43e2-b68c-4;
+
+-- [proof-read]
+select event_id, item_name, available from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["test-truck",["4aa601c8-c3cb-4b7a-b978-bbcfeeadef6c","0088fafd-faa4-43e8-a8dd-968a2c39cf53","8aec60ce-4b79-4e07-a45b-71bb502800c1","bc0e9485-227b-46ff-a2e2-2016be3e1510","7a4fcadb-f8a6-4d99-a910-ec28016f0c0b","0258c7a2-7ed2-4a45-86ee-d90440211d19","d72619fb-3ee6-4804-a00a-6d8eb8aa8455","edd2ca08-e1e3-4aca-abb9-51a009988ca8","e4919c3d-d1e6-4f35-97d3-7d17b626b19d","a42bd4fc-006a-4fe7-b126-39d06f9413b4","f7ec8829-480c-46ef-9830-0fdddd73be56","b3cf9ab1-2353-40e7-ab38-6933fb57e056","db9871ad-655b-4e2a-b0a1-0265ec7e2303","88e9b499-be60-4221-9a75-f6e9c845b42b","74087274-0de2-43e2-b68c-4eeebebc741a",;
+
+-- [proof-locks]
+select c.relname, l.mode from pg_locks l join pg_class c on c.oid = l.relation
+where l.pid = pg_backend_pid() and l.locktype = 'relation' and c.relkind in ('r', 'p') order by 1, 2;
+
+-- [proof-locks]
+select count(*)::int as n from pg_stat_activity a where pg_backend_pid() = any(pg_blocking_pids(a.pid));
+
+-- [proof]
+rollback;
+
+-- [fingerprint-after]
+set statement_timeout = '10s';
+
+-- [fingerprint-after]
+set lock_timeout = '2s';
+
+-- [fingerprint-after]
+begin read only;
+
+-- [fingerprint-after]
+select
+  (select count(*) from public.truck_events where truck_id = $1)::int as markets,
+  (select md5(coalesce(string_agg(e::text, '|' order by e.id), '')) from public.truck_events e where e.truck_id = $1) as markets_md5,
+  (select count(*) from public.orders where truck_id = $1)::int as orders,
+  (select count(*) from public.event_notes where truck_id = $1)::int as notes,
+  (select count(*) from public.event_weather where truck_id = $1)::int as weather
+-- params ["test-truck"];
+
+-- [fingerprint-after]
+rollback;
+

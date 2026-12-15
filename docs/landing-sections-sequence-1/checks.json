@@ -1,0 +1,629 @@
+{
+ "base": "http://localhost:3000",
+ "results": {
+  "chromium 1440": [
+   {
+    "name": "row 1: times, then capacity 2ms after times ended (≤ 100)",
+    "ok": true,
+    "detail": {
+     "t": [
+      2014.4000000059605,
+      4866.100000008941,
+      7269.600000008941,
+      9373.300000011921,
+      12775,
+      null
+     ],
+     "row1": 2
+    }
+   },
+   {
+    "name": "row 2: devices, then social 4ms after devices ended, then WhatsApp 2ms after social ended (≤ 100)",
+    "ok": true,
+    "detail": {
+     "t": [
+      2014.4000000059605,
+      4866.100000008941,
+      7269.600000008941,
+      9373.300000011921,
+      12775,
+      null
+     ],
+     "row2": [
+      4,
+      2
+     ]
+    }
+   },
+   {
+    "name": "never two playing at once while both on screen (0 clashes at 6 starts)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the chalkboard starts 166ms after the scroll; the camera starts 0.8s after that (800ms), invisible during the pause (opacity 0 at 0.4s); every later step +0.8s (turn 1150, arrow 2900, card 3200, rows from 3450, Place order 4270)",
+    "ok": true,
+    "detail": {
+     "delays": {
+      "camIn": 800,
+      "camOut": null,
+      "turn": 1150,
+      "burst": 2000,
+      "flash": 2050,
+      "arrow": 2900,
+      "card": 3200,
+      "flip": null,
+      "rows": [
+       3450,
+       3570,
+       3690,
+       3810,
+       3930,
+       4050
+      ],
+      "order": 4270
+     },
+     "want": {
+      "camIn": 800,
+      "camOut": null,
+      "turn": 1150,
+      "burst": 2000,
+      "flash": 2050,
+      "arrow": 2900,
+      "card": 3200,
+      "flip": null,
+      "rows": [
+       3450,
+       3570,
+       3690,
+       3810,
+       3930,
+       4050
+      ],
+      "order": 4270
+     },
+     "camAt400": 0
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "two cards on screen (times above capacity): the lower starts 2ms after the upper ended (≤ 100); no clash (0)",
+    "ok": true,
+    "detail": {
+     "tu": 1963.7999999970198,
+     "tl": 4816.100000008941,
+     "wait": 2,
+     "clash": []
+    }
+   },
+   {
+    "name": "the lower card waits (\"waiting\") while the upper plays; scrolling the upper off screen (4.9% left, lower 100%) starts the lower 10ms later (≤ 150)",
+    "ok": true,
+    "detail": {
+     "waiting": "waiting",
+     "away": {
+      "t": 2333.7999999970198,
+      "upper": 0.049,
+      "lower": 1
+     },
+     "lag": 10
+    }
+   },
+   {
+    "name": "a ready card scrolled away before its turn drops out (while away: armed, seq null) and plays when it comes back into view (157ms later, ≤ 300)",
+    "ok": true,
+    "detail": {
+     "whileAway": {
+      "state": "armed",
+      "seq": null
+     },
+     "lag": 157
+    }
+   },
+   {
+    "name": "the chalkboard starts 163ms after the scroll; the camera starts 0.8s after that (800ms), invisible during the pause (opacity 0 at 0.4s); every later step +0.8s (camera out 2550, turn 1150, flip 2900, rows from 3750, Place order 4570)",
+    "ok": true,
+    "detail": {
+     "delays": {
+      "camIn": 800,
+      "camOut": 2550,
+      "turn": 1150,
+      "burst": 2000,
+      "flash": 2050,
+      "arrow": null,
+      "card": null,
+      "flip": 2900,
+      "rows": [
+       3750,
+       3870,
+       3990,
+       4110,
+       4230,
+       4350
+      ],
+      "order": 4570
+     },
+     "want": {
+      "camIn": 800,
+      "camOut": 2550,
+      "turn": 1150,
+      "burst": 2000,
+      "flash": 2050,
+      "arrow": null,
+      "card": null,
+      "flip": 2900,
+      "rows": [
+       3750,
+       3870,
+       3990,
+       4110,
+       4230,
+       4350
+      ],
+      "order": 4570
+     },
+     "camAt400": 0
+    }
+   }
+  ],
+  "chromium 1100": [
+   {
+    "name": "the chalkboard starts 170ms after the scroll; the camera starts 0.8s after that (800ms), invisible during the pause (opacity 0 at 0.4s); every later step +0.8s (turn 1150, arrow 2900, card 3200, rows from 3450, Place order 4270)",
+    "ok": true,
+    "detail": {
+     "delays": {
+      "camIn": 800,
+      "camOut": null,
+      "turn": 1150,
+      "burst": 2000,
+      "flash": 2050,
+      "arrow": 2900,
+      "card": 3200,
+      "flip": null,
+      "rows": [
+       3450,
+       3570,
+       3690,
+       3810,
+       3930,
+       4050
+      ],
+      "order": 4270
+     },
+     "want": {
+      "camIn": 800,
+      "camOut": null,
+      "turn": 1150,
+      "burst": 2000,
+      "flash": 2050,
+      "arrow": 2900,
+      "card": 3200,
+      "flip": null,
+      "rows": [
+       3450,
+       3570,
+       3690,
+       3810,
+       3930,
+       4050
+      ],
+      "order": 4270
+     },
+     "camAt400": 0
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "row 1: times, then capacity 3ms after times ended (≤ 100)",
+    "ok": true,
+    "detail": {
+     "t": [
+      2433,
+      5286,
+      7687,
+      9789,
+      13192,
+      null
+     ],
+     "row1": 3
+    }
+   },
+   {
+    "name": "row 2: devices, then social 2ms after devices ended, then WhatsApp 3ms after social ended (≤ 100)",
+    "ok": true,
+    "detail": {
+     "t": [
+      2433,
+      5286,
+      7687,
+      9789,
+      13192,
+      null
+     ],
+     "row2": [
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "name": "never two playing at once while both on screen (0 clashes at 6 starts)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the chalkboard starts 159ms after the scroll; the camera starts 0.8s after that (800ms), invisible during the pause (opacity 0 at 0.4s); every later step +0.8s (turn 1150, arrow 2900, card 3200, rows from 3450, Place order 4270)",
+    "ok": true,
+    "detail": {
+     "delays": {
+      "camIn": 800,
+      "camOut": null,
+      "turn": 1150,
+      "burst": 2000,
+      "flash": 2050,
+      "arrow": 2900,
+      "card": 3200,
+      "flip": null,
+      "rows": [
+       3450,
+       3570,
+       3690,
+       3810,
+       3930,
+       4050
+      ],
+      "order": 4270
+     },
+     "want": {
+      "camIn": 800,
+      "camOut": null,
+      "turn": 1150,
+      "burst": 2000,
+      "flash": 2050,
+      "arrow": 2900,
+      "card": 3200,
+      "flip": null,
+      "rows": [
+       3450,
+       3570,
+       3690,
+       3810,
+       3930,
+       4050
+      ],
+      "order": 4270
+     },
+     "camAt400": 0
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "two cards on screen (times above capacity): the lower starts 4ms after the upper ended (≤ 100); no clash (0)",
+    "ok": true,
+    "detail": {
+     "tu": 2084,
+     "tl": 4938,
+     "wait": 4,
+     "clash": []
+    }
+   },
+   {
+    "name": "the lower card waits (\"waiting\") while the upper plays; scrolling the upper off screen (5.3% left, lower 100%) starts the lower 2ms later (≤ 150)",
+    "ok": true,
+    "detail": {
+     "waiting": "waiting",
+     "away": {
+      "t": 2865,
+      "upper": 0.053,
+      "lower": 1
+     },
+     "lag": 2
+    }
+   },
+   {
+    "name": "a ready card scrolled away before its turn drops out (while away: armed, seq null) and plays when it comes back into view (155ms later, ≤ 300)",
+    "ok": true,
+    "detail": {
+     "whileAway": {
+      "state": "armed",
+      "seq": null
+     },
+     "lag": 155
+    }
+   },
+   {
+    "name": "the chalkboard starts 163ms after the scroll; the camera starts 0.8s after that (800ms), invisible during the pause (opacity 0 at 0.4s); every later step +0.8s (camera out 2550, turn 1150, flip 2900, rows from 3750, Place order 4570)",
+    "ok": true,
+    "detail": {
+     "delays": {
+      "camIn": 800,
+      "camOut": 2550,
+      "turn": 1150,
+      "burst": 2000,
+      "flash": 2050,
+      "arrow": null,
+      "card": null,
+      "flip": 2900,
+      "rows": [
+       3750,
+       3870,
+       3990,
+       4110,
+       4230,
+       4350
+      ],
+      "order": 4570
+     },
+     "want": {
+      "camIn": 800,
+      "camOut": 2550,
+      "turn": 1150,
+      "burst": 2000,
+      "flash": 2050,
+      "arrow": null,
+      "card": null,
+      "flip": 2900,
+      "rows": [
+       3750,
+       3870,
+       3990,
+       4110,
+       4230,
+       4350
+      ],
+      "order": 4570
+     },
+     "camAt400": 0
+    }
+   }
+  ],
+  "webkit 1100": [
+   {
+    "name": "the chalkboard starts 162ms after the scroll; the camera starts 0.8s after that (800ms), invisible during the pause (opacity 0 at 0.4s); every later step +0.8s (turn 1150, arrow 2900, card 3200, rows from 3450, Place order 4270)",
+    "ok": true,
+    "detail": {
+     "delays": {
+      "camIn": 800,
+      "camOut": null,
+      "turn": 1150,
+      "burst": 2000,
+      "flash": 2050,
+      "arrow": 2900,
+      "card": 3200,
+      "flip": null,
+      "rows": [
+       3450,
+       3570,
+       3690,
+       3810,
+       3930,
+       4050
+      ],
+      "order": 4270
+     },
+     "want": {
+      "camIn": 800,
+      "camOut": null,
+      "turn": 1150,
+      "burst": 2000,
+      "flash": 2050,
+      "arrow": 2900,
+      "card": 3200,
+      "flip": null,
+      "rows": [
+       3450,
+       3570,
+       3690,
+       3810,
+       3930,
+       4050
+      ],
+      "order": 4270
+     },
+     "camAt400": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium 1440": {
+   "rows": {
+    "startsMs": {
+     "times": 2014,
+     "capacity": 4866,
+     "devices": 7270,
+     "social": 9373,
+     "whatsapp": 12775
+    },
+    "row1AfterEndMs": 2,
+    "row2AfterEndMs": [
+     4,
+     2
+    ],
+    "clash": []
+   },
+   "chalkboard delays": {
+    "camIn": 800,
+    "camOut": null,
+    "turn": 1150,
+    "burst": 2000,
+    "flash": 2050,
+    "arrow": 2900,
+    "card": 3200,
+    "flip": null,
+    "rows": [
+     3450,
+     3570,
+     3690,
+     3810,
+     3930,
+     4050
+    ],
+    "order": 4270
+   }
+  },
+  "chromium 390": {
+   "pair": {
+    "upper": "times",
+    "lower": "capacity",
+    "lowerAfterUpperEndedMs": 2
+   },
+   "upper off screen": {
+    "lowerStartsAfterMs": 10,
+    "away": {
+     "t": 2333.7999999970198,
+     "upper": 0.049,
+     "lower": 1
+    }
+   },
+   "back into view": {
+    "whileAway": {
+     "state": "armed",
+     "seq": null
+    },
+    "startsAfterMs": 157
+   },
+   "chalkboard delays": {
+    "camIn": 800,
+    "camOut": 2550,
+    "turn": 1150,
+    "burst": 2000,
+    "flash": 2050,
+    "arrow": null,
+    "card": null,
+    "flip": 2900,
+    "rows": [
+     3750,
+     3870,
+     3990,
+     4110,
+     4230,
+     4350
+    ],
+    "order": 4570
+   }
+  },
+  "chromium 1100": {
+   "chalkboard delays": {
+    "camIn": 800,
+    "camOut": null,
+    "turn": 1150,
+    "burst": 2000,
+    "flash": 2050,
+    "arrow": 2900,
+    "card": 3200,
+    "flip": null,
+    "rows": [
+     3450,
+     3570,
+     3690,
+     3810,
+     3930,
+     4050
+    ],
+    "order": 4270
+   }
+  },
+  "webkit 1440": {
+   "rows": {
+    "startsMs": {
+     "times": 2433,
+     "capacity": 5286,
+     "devices": 7687,
+     "social": 9789,
+     "whatsapp": 13192
+    },
+    "row1AfterEndMs": 3,
+    "row2AfterEndMs": [
+     2,
+     3
+    ],
+    "clash": []
+   },
+   "chalkboard delays": {
+    "camIn": 800,
+    "camOut": null,
+    "turn": 1150,
+    "burst": 2000,
+    "flash": 2050,
+    "arrow": 2900,
+    "card": 3200,
+    "flip": null,
+    "rows": [
+     3450,
+     3570,
+     3690,
+     3810,
+     3930,
+     4050
+    ],
+    "order": 4270
+   }
+  },
+  "webkit 390": {
+   "pair": {
+    "upper": "times",
+    "lower": "capacity",
+    "lowerAfterUpperEndedMs": 4
+   },
+   "upper off screen": {
+    "lowerStartsAfterMs": 2,
+    "away": {
+     "t": 2865,
+     "upper": 0.053,
+     "lower": 1
+    }
+   },
+   "back into view": {
+    "whileAway": {
+     "state": "armed",
+     "seq": null
+    },
+    "startsAfterMs": 155
+   },
+   "chalkboard delays": {
+    "camIn": 800,
+    "camOut": 2550,
+    "turn": 1150,
+    "burst": 2000,
+    "flash": 2050,
+    "arrow": null,
+    "card": null,
+    "flip": 2900,
+    "rows": [
+     3750,
+     3870,
+     3990,
+     4110,
+     4230,
+     4350
+    ],
+    "order": 4570
+   }
+  },
+  "webkit 1100": {
+   "chalkboard delays": {
+    "camIn": 800,
+    "camOut": null,
+    "turn": 1150,
+    "burst": 2000,
+    "flash": 2050,
+    "arrow": 2900,
+    "card": 3200,
+    "flip": null,
+    "rows": [
+     3450,
+     3570,
+     3690,
+     3810,
+     3930,
+     4050
+    ],
+    "order": 4270
+   }
+  }
+ }
+}

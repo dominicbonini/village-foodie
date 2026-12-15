@@ -1,0 +1,5618 @@
+{
+ "base": "http://localhost:3000",
+ "live": "http://hatchgrab.localhost:3000/uk",
+ "results": {
+  "server": [
+   {
+    "name": "the new heading \"And there's more.\" (\"more\" orange), line and the schedule card \"Automatic schedule imports\" (Dominic's later note); nothing old (none)",
+    "ok": true,
+    "detail": {
+     "missing": [],
+     "stale": []
+    }
+   },
+   {
+    "name": "removed: the ordering eyebrow and What it does' link (both gone); pricing's \"Your first 3 months are completely free — every feature unlocked.\" a plain line, no box (true); \"Send us a message\" → /contact?topic=General%20Enquiry = the footer's Contact (/contact?topic=General%20Enquiry)",
+    "ok": true,
+    "detail": {
+     "gone": [],
+     "lede": "Your first 3 months are completely free — every feature unlocked.",
+     "send": "/contact?topic=General%20Enquiry",
+     "foot": "/contact?topic=General%20Enquiry"
+    }
+   },
+   {
+    "name": "RTL (?country=ae): the new landing's English link points the reading direction: Explore all features ← (What it does' link is removed)",
+    "ok": true,
+    "detail": [
+     "Explore all features ←"
+    ]
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "\"And there’s more.\" / \"Everything else a busy truck needs, in one place.\"; 4 columns, gap 18px; cards rgb(255, 249, 243), r16px, padding 20px 20px; tile 40px above the title (16px); one height per row; no dots (true)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "sw": 1440,
+     "heading": "And there’s more.",
+     "line": "Everything else a busy truck needs, in one place.",
+     "headingLeft": 88,
+     "headingRight": 1117.69,
+     "list": {
+      "display": "grid",
+      "cols": "302.5px 302.5px 302.5px 302.5px",
+      "gap": "18px",
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "left": 88,
+      "right": 1352,
+      "bottom": 656.3
+     },
+     "cards": [
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 162.8
+      }
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "l": 108,
+      "r": 148,
+      "top": 20
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 108,
+      "r": 370.5,
+      "top": 74
+     },
+     "text": {
+      "size": "14px"
+     },
+     "fade": {
+      "content": "none",
+      "w": null,
+      "pe": "auto",
+      "bg": "none",
+      "left": "auto",
+      "right": "auto",
+      "railL": 88,
+      "railR": 1352
+     },
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true"
+     },
+     "swipe": false,
+     "link": {
+      "text": "Explore all features →",
+      "top": 240.02
+     },
+     "whatLink": null
+    }
+   },
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   },
+   {
+    "name": "the drop bar: radius 38px = half its 76px height (a pill, like the 50px Choose Photo pill, 999px); start padding 28px (the camera 29px from the edge)",
+    "ok": true,
+    "detail": {
+     "h": 76,
+     "radius": 38,
+     "radiusEnd": 38,
+     "padStart": "28px",
+     "iconGap": 29,
+     "btnRadius": "999px",
+     "btnH": 50
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling down the preview to and past the section",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium 900": [
+   {
+    "name": "\"And there’s more.\" / \"Everything else a busy truck needs, in one place.\"; 2 columns, gap 18px; cards rgb(255, 249, 243), r16px, padding 20px 20px; tile 40px above the title (16px); one height per row; no dots (true)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "sw": 900,
+     "heading": "And there’s more.",
+     "line": "Everything else a busy truck needs, in one place.",
+     "headingLeft": 24,
+     "headingRight": 641.69,
+     "list": {
+      "display": "grid",
+      "cols": "417px 417px",
+      "gap": "18px",
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "left": 24,
+      "right": 876,
+      "bottom": 981.41
+     },
+     "cards": [
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 141.8
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 141.8
+      },
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 162.8
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 162.8
+      },
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 162.8
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 162.8
+      },
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 162.8
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 162.8
+      }
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "l": 44,
+      "r": 84,
+      "top": 20
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 44,
+      "r": 421,
+      "top": 74
+     },
+     "text": {
+      "size": "14px"
+     },
+     "fade": {
+      "content": "none",
+      "w": null,
+      "pe": "auto",
+      "bg": "none",
+      "left": "auto",
+      "right": "auto",
+      "railL": 24,
+      "railR": 876
+     },
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true"
+     },
+     "swipe": false,
+     "link": {
+      "text": "Explore all features →",
+      "top": 224.53
+     },
+     "whatLink": null
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling down the preview to and past the section",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium 768": [
+   {
+    "name": "\"And there’s more.\" / \"Everything else a busy truck needs, in one place.\"; 2 columns, gap 18px; cards rgb(255, 249, 243), r16px, padding 20px 20px; tile 40px above the title (16px); one height per row; no dots (true)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "sw": 768,
+     "heading": "And there’s more.",
+     "line": "Everything else a busy truck needs, in one place.",
+     "headingLeft": 24,
+     "headingRight": 509.69,
+     "list": {
+      "display": "grid",
+      "cols": "351px 351px",
+      "gap": "18px",
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "left": 24,
+      "right": 744,
+      "bottom": 981.41
+     },
+     "cards": [
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 141.8
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 141.8
+      },
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 162.8
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 162.8
+      },
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 162.8
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 162.8
+      },
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 162.8
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 162.8
+      }
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "l": 44,
+      "r": 84,
+      "top": 20
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 44,
+      "r": 355,
+      "top": 74
+     },
+     "text": {
+      "size": "14px"
+     },
+     "fade": {
+      "content": "none",
+      "w": null,
+      "pe": "auto",
+      "bg": "none",
+      "left": "auto",
+      "right": "auto",
+      "railL": 24,
+      "railR": 744
+     },
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true"
+     },
+     "swipe": false,
+     "link": {
+      "text": "Explore all features →",
+      "top": 224.53
+     },
+     "whatLink": null
+    }
+   },
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling down the preview to and past the section",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "compact cards: 250px, gap 10px, rgb(255, 249, 243), r14px, padding 14px 14px; the 34px tile at the start beside the title (true; title 14.5px 700, line 12.5px); all 117.88px high (≤ 120: true)",
+    "ok": true,
+    "detail": {
+     "c0": {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88
+     },
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "14px",
+      "pad": "14px 14px",
+      "snap": "start"
+     },
+     "tile": {
+      "w": 34,
+      "h": 34,
+      "l": 34,
+      "r": 68,
+      "top": 14
+     },
+     "title": {
+      "size": "14.5px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 78,
+      "r": 256,
+      "top": 14
+     },
+     "hs": [
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88
+     ]
+    }
+   },
+   {
+    "name": "one row (snap \"x mandatory\", scrollbar 0px): the first card lined up with the heading (true), the second partly visible (280–530); the trailing fade 36px, pointer-events none, at the right (true); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "354px",
+     "right": "0px",
+     "railL": 0,
+     "railR": 390
+    }
+   },
+   {
+    "name": "under the cards: 8 dots (aria-hidden \"true\"), no \"Swipe for more\" (true), then \"Explore all features →\"",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    }
+   },
+   {
+    "name": "scrolling reaches the last card (true); the keyboard too: Tab lands on the row (true), 7 arrow presses (true)",
+    "ok": true,
+    "detail": {
+     "scrolled": true,
+     "focused": true,
+     "presses": 7,
+     "kb": true
+    }
+   },
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling down the preview to and past the section",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium 320": [
+   {
+    "name": "compact cards: 250px, gap 10px, rgb(255, 249, 243), r14px, padding 14px 14px; the 34px tile at the start beside the title (true; title 14.5px 700, line 12.5px); all 117.88px high (≤ 120: true)",
+    "ok": true,
+    "detail": {
+     "c0": {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88
+     },
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "14px",
+      "pad": "14px 14px",
+      "snap": "start"
+     },
+     "tile": {
+      "w": 34,
+      "h": 34,
+      "l": 34,
+      "r": 68,
+      "top": 14
+     },
+     "title": {
+      "size": "14.5px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 78,
+      "r": 256,
+      "top": 14
+     },
+     "hs": [
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88
+     ]
+    }
+   },
+   {
+    "name": "one row (snap \"x mandatory\", scrollbar 0px): the first card lined up with the heading (true), the second partly visible (280–530); the trailing fade 36px, pointer-events none, at the right (true); no page sideways scroll (320)",
+    "ok": true,
+    "detail": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "284px",
+     "right": "0px",
+     "railL": 0,
+     "railR": 320
+    }
+   },
+   {
+    "name": "under the cards: 8 dots (aria-hidden \"true\"), no \"Swipe for more\" (true), then \"Explore all features →\"",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    }
+   },
+   {
+    "name": "scrolling reaches the last card (true); the keyboard too: Tab lands on the row (true), 7 arrow presses (true)",
+    "ok": true,
+    "detail": {
+     "scrolled": true,
+     "focused": true,
+     "presses": 7,
+     "kb": true
+    }
+   },
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (320)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   },
+   {
+    "name": "CLS 0.0000 scrolling down the preview to and past the section",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "compact cards: 250px, gap 10px, rgb(255, 249, 243), r14px, padding 14px 14px; the 34px tile at the start beside the title (true; title 14.5px 700, line 12.5px); all 117.88px high (≤ 120: true)",
+    "ok": true,
+    "detail": {
+     "c0": {
+      "l": 120,
+      "r": 370,
+      "w": 250,
+      "h": 117.88
+     },
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "14px",
+      "pad": "14px 14px",
+      "snap": "start"
+     },
+     "tile": {
+      "w": 34,
+      "h": 34,
+      "l": 322,
+      "r": 356,
+      "top": 14
+     },
+     "title": {
+      "size": "14.5px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 134,
+      "r": 312,
+      "top": 14
+     },
+     "hs": [
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88
+     ]
+    }
+   },
+   {
+    "name": "one row (snap \"x mandatory\", scrollbar 0px): the first card lined up with the heading (true), the second partly visible (-140–110); the trailing fade 36px, pointer-events none, at the left (true); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to left, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "0px",
+     "right": "354px",
+     "railL": 0,
+     "railR": 390
+    }
+   },
+   {
+    "name": "under the cards: 8 dots (aria-hidden \"true\"), no \"Swipe for more\" (true), then \"Explore all features ←\"",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    }
+   },
+   {
+    "name": "scrolling reaches the last card (true); the keyboard too: Tab lands on the row (true), 7 arrow presses (true)",
+    "ok": true,
+    "detail": {
+     "scrolled": true,
+     "focused": true,
+     "presses": 7,
+     "kb": true
+    }
+   },
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "compact cards: 250px, gap 10px, rgb(255, 249, 243), r14px, padding 14px 14px; the 34px tile at the start beside the title (true; title 14.5px 700, line 12.5px); all 117.88px high (≤ 120: true)",
+    "ok": true,
+    "detail": {
+     "c0": {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88
+     },
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "14px",
+      "pad": "14px 14px",
+      "snap": "start"
+     },
+     "tile": {
+      "w": 34,
+      "h": 34,
+      "l": 34,
+      "r": 68,
+      "top": 14
+     },
+     "title": {
+      "size": "14.5px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 78,
+      "r": 256,
+      "top": 14
+     },
+     "hs": [
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88
+     ]
+    }
+   },
+   {
+    "name": "one row (snap \"x mandatory\", scrollbar 0px): the first card lined up with the heading (true), the second partly visible (280–530); the trailing fade 36px, pointer-events none, at the right (true); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "354px",
+     "right": "0px",
+     "railL": 0,
+     "railR": 390
+    }
+   },
+   {
+    "name": "under the cards: 8 dots (aria-hidden \"true\"), no \"Swipe for more\" (true), then \"[Éẋþļöŕé åļļ ƒéåţûŕéš → ···· ·]\"",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    }
+   },
+   {
+    "name": "scrolling reaches the last card (true); the keyboard too: Tab lands on the row (true), 7 arrow presses (true)",
+    "ok": true,
+    "detail": {
+     "scrolled": true,
+     "focused": true,
+     "presses": 7,
+     "kb": true
+    }
+   },
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   }
+  ],
+  "chromium pseudo 1440": [
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   }
+  ],
+  "chromium pricing 1440": [
+   {
+    "name": "\"Your first 3 months are completely free — every feature unlocked.\" plain text (19px 400, background rgba(0, 0, 0, 0), border 0px), centred under the heading (0px); the \"which plan\" and \"switching\" boxes' words centred (0/0 · 0/0/0)",
+    "ok": true,
+    "detail": {
+     "lede": {
+      "text": "Your first 3 months are completely free — every feature unlocked.",
+      "size": "19px",
+      "weight": "400",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "align": "center",
+      "off": 0
+     },
+     "cheap": {
+      "align": "center",
+      "off": [
+       0,
+       0
+      ]
+     },
+     "switch": {
+      "align": "center",
+      "off": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  "chromium pricing 1024": [
+   {
+    "name": "\"Your first 3 months are completely free — every feature unlocked.\" plain text (19px 400, background rgba(0, 0, 0, 0), border 0px), centred under the heading (0px); the \"which plan\" and \"switching\" boxes' words centred (0/0 · 0/0/0)",
+    "ok": true,
+    "detail": {
+     "lede": {
+      "text": "Your first 3 months are completely free — every feature unlocked.",
+      "size": "19px",
+      "weight": "400",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "align": "center",
+      "off": 0
+     },
+     "cheap": {
+      "align": "center",
+      "off": [
+       0,
+       0
+      ]
+     },
+     "switch": {
+      "align": "center",
+      "off": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  "chromium pricing 390": [
+   {
+    "name": "\"Your first 3 months are completely free — every feature unlocked.\" plain text (16px 400, background rgba(0, 0, 0, 0), border 0px), centred under the heading (0px); the \"which plan\" and \"switching\" boxes' words centred (0/0 · 0/0/0)",
+    "ok": true,
+    "detail": {
+     "lede": {
+      "text": "Your first 3 months are completely free — every feature unlocked.",
+      "size": "16px",
+      "weight": "400",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "align": "center",
+      "off": 0
+     },
+     "cheap": {
+      "align": "center",
+      "off": [
+       0,
+       0
+      ]
+     },
+     "switch": {
+      "align": "center",
+      "off": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  "chromium 1024": [
+   {
+    "name": "the drop bar: radius 38px = half its 76px height (a pill, like the 50px Choose Photo pill, 999px); start padding 28px (the camera 29px from the edge)",
+    "ok": true,
+    "detail": {
+     "h": 76,
+     "radius": 38,
+     "radiusEnd": 38,
+     "padStart": "28px",
+     "iconGap": 29,
+     "btnRadius": "999px",
+     "btnH": 50
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "\"And there’s more.\" / \"Everything else a busy truck needs, in one place.\"; 4 columns, gap 18px; cards rgb(255, 249, 243), r16px, padding 20px 20px; tile 40px above the title (16px); one height per row; no dots (true)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "sw": 1440,
+     "heading": "And there’s more.",
+     "line": "Everything else a busy truck needs, in one place.",
+     "headingLeft": 88,
+     "headingRight": 1117.69,
+     "list": {
+      "display": "grid",
+      "cols": "302.5px 302.5px 302.5px 302.5px",
+      "gap": "18px",
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "left": 88,
+      "right": 1352,
+      "bottom": 318.7
+     },
+     "cards": [
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 88,
+       "r": 390.5,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 408.5,
+       "r": 711,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 729,
+       "r": 1031.5,
+       "w": 302.5,
+       "h": 162.8
+      },
+      {
+       "l": 1049.5,
+       "r": 1352,
+       "w": 302.5,
+       "h": 162.8
+      }
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "l": 108,
+      "r": 148,
+      "top": 20
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 108,
+      "r": 370.5,
+      "top": 74
+     },
+     "text": {
+      "size": "14px"
+     },
+     "fade": {
+      "content": "none",
+      "w": null,
+      "pe": "auto",
+      "bg": "none",
+      "left": "auto",
+      "right": "auto",
+      "railL": 88,
+      "railR": 1352
+     },
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true"
+     },
+     "swipe": false,
+     "link": {
+      "text": "Explore all features →",
+      "top": -97.58
+     },
+     "whatLink": null
+    }
+   },
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   },
+   {
+    "name": "the drop bar: radius 38px = half its 76px height (a pill, like the 50px Choose Photo pill, 999px); start padding 28px (the camera 29px from the edge)",
+    "ok": true,
+    "detail": {
+     "h": 76,
+     "radius": 38,
+     "radiusEnd": 38,
+     "padStart": "28px",
+     "iconGap": 29,
+     "btnRadius": "999px",
+     "btnH": 50
+    }
+   }
+  ],
+  "webkit 900": [
+   {
+    "name": "\"And there’s more.\" / \"Everything else a busy truck needs, in one place.\"; 2 columns, gap 18px; cards rgb(255, 249, 243), r16px, padding 20px 20px; tile 40px above the title (16px); one height per row; no dots (true)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "sw": 900,
+     "heading": "And there’s more.",
+     "line": "Everything else a busy truck needs, in one place.",
+     "headingLeft": 24,
+     "headingRight": 641.69,
+     "list": {
+      "display": "grid",
+      "cols": "417px 417px",
+      "gap": "18px",
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "left": 24,
+      "right": 876,
+      "bottom": 714.38
+     },
+     "cards": [
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 141.8
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 141.8
+      },
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 162.8
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 162.8
+      },
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 162.8
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 162.8
+      },
+      {
+       "l": 24,
+       "r": 441,
+       "w": 417,
+       "h": 162.8
+      },
+      {
+       "l": 459,
+       "r": 876,
+       "w": 417,
+       "h": 162.8
+      }
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "l": 44,
+      "r": 84,
+      "top": 20
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 44,
+      "r": 421,
+      "top": 74
+     },
+     "text": {
+      "size": "14px"
+     },
+     "fade": {
+      "content": "none",
+      "w": null,
+      "pe": "auto",
+      "bg": "none",
+      "left": "auto",
+      "right": "auto",
+      "railL": 24,
+      "railR": 876
+     },
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true"
+     },
+     "swipe": false,
+     "link": {
+      "text": "Explore all features →",
+      "top": -42.5
+     },
+     "whatLink": null
+    }
+   }
+  ],
+  "webkit 768": [
+   {
+    "name": "\"And there’s more.\" / \"Everything else a busy truck needs, in one place.\"; 2 columns, gap 18px; cards rgb(255, 249, 243), r16px, padding 20px 20px; tile 40px above the title (16px); one height per row; no dots (true)",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "sw": 768,
+     "heading": "And there’s more.",
+     "line": "Everything else a busy truck needs, in one place.",
+     "headingLeft": 24,
+     "headingRight": 509.69,
+     "list": {
+      "display": "grid",
+      "cols": "351px 351px",
+      "gap": "18px",
+      "overflowX": "visible",
+      "snap": "none",
+      "scrollbar": 0,
+      "left": 24,
+      "right": 744,
+      "bottom": 825.81
+     },
+     "cards": [
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 141.8
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 141.8
+      },
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 162.8
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 162.8
+      },
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 162.8
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 162.8
+      },
+      {
+       "l": 24,
+       "r": 375,
+       "w": 351,
+       "h": 162.8
+      },
+      {
+       "l": 393,
+       "r": 744,
+       "w": 351,
+       "h": 162.8
+      }
+     ],
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "16px",
+      "pad": "20px 20px",
+      "snap": "none"
+     },
+     "tile": {
+      "w": 40,
+      "h": 40,
+      "l": 44,
+      "r": 84,
+      "top": 20
+     },
+     "title": {
+      "size": "16px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 44,
+      "r": 355,
+      "top": 74
+     },
+     "text": {
+      "size": "14px"
+     },
+     "fade": {
+      "content": "none",
+      "w": null,
+      "pe": "auto",
+      "bg": "none",
+      "left": "auto",
+      "right": "auto",
+      "railL": 24,
+      "railR": 744
+     },
+     "dots": {
+      "shown": false,
+      "n": 8,
+      "hidden": "true"
+     },
+     "swipe": false,
+     "link": {
+      "text": "Explore all features →",
+      "top": 68.94
+     },
+     "whatLink": null
+    }
+   },
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "compact cards: 250px, gap 10px, rgb(255, 249, 243), r14px, padding 14px 14px; the 34px tile at the start beside the title (true; title 14.5px 700, line 12.5px); all 117.88px high (≤ 120: true)",
+    "ok": true,
+    "detail": {
+     "c0": {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88
+     },
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "14px",
+      "pad": "14px 14px",
+      "snap": "start"
+     },
+     "tile": {
+      "w": 34,
+      "h": 34,
+      "l": 34,
+      "r": 68,
+      "top": 14
+     },
+     "title": {
+      "size": "14.5px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 78,
+      "r": 256,
+      "top": 14
+     },
+     "hs": [
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88
+     ]
+    }
+   },
+   {
+    "name": "one row (snap \"x mandatory\", scrollbar 0px): the first card lined up with the heading (true), the second partly visible (280–530); the trailing fade 36px, pointer-events none, at the right (true); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "354px",
+     "right": "0px",
+     "railL": 0,
+     "railR": 390
+    }
+   },
+   {
+    "name": "under the cards: 8 dots (aria-hidden \"true\"), no \"Swipe for more\" (true), then \"Explore all features →\"",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    }
+   },
+   {
+    "name": "scrolling reaches the last card (true); the keyboard too: Tab lands on the row (true), 7 arrow presses (true)",
+    "ok": true,
+    "detail": {
+     "scrolled": true,
+     "focused": true,
+     "presses": 7,
+     "kb": true
+    }
+   },
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   }
+  ],
+  "webkit 320": [
+   {
+    "name": "compact cards: 250px, gap 10px, rgb(255, 249, 243), r14px, padding 14px 14px; the 34px tile at the start beside the title (true; title 14.5px 700, line 12.5px); all 117.88px high (≤ 120: true)",
+    "ok": true,
+    "detail": {
+     "c0": {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88
+     },
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "14px",
+      "pad": "14px 14px",
+      "snap": "start"
+     },
+     "tile": {
+      "w": 34,
+      "h": 34,
+      "l": 34,
+      "r": 68,
+      "top": 14
+     },
+     "title": {
+      "size": "14.5px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 78,
+      "r": 256,
+      "top": 14
+     },
+     "hs": [
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88
+     ]
+    }
+   },
+   {
+    "name": "one row (snap \"x mandatory\", scrollbar 0px): the first card lined up with the heading (true), the second partly visible (280–530); the trailing fade 36px, pointer-events none, at the right (true); no page sideways scroll (320)",
+    "ok": true,
+    "detail": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "284px",
+     "right": "0px",
+     "railL": 0,
+     "railR": 320
+    }
+   },
+   {
+    "name": "under the cards: 8 dots (aria-hidden \"true\"), no \"Swipe for more\" (true), then \"Explore all features →\"",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    }
+   },
+   {
+    "name": "scrolling reaches the last card (true); the keyboard too: Tab lands on the row (true), 7 arrow presses (true)",
+    "ok": true,
+    "detail": {
+     "scrolled": true,
+     "focused": true,
+     "presses": 7,
+     "kb": true
+    }
+   },
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (320)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "compact cards: 250px, gap 10px, rgb(255, 249, 243), r14px, padding 14px 14px; the 34px tile at the start beside the title (true; title 14.5px 700, line 12.5px); all 117.88px high (≤ 120: true)",
+    "ok": true,
+    "detail": {
+     "c0": {
+      "l": 120,
+      "r": 370,
+      "w": 250,
+      "h": 117.88
+     },
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "14px",
+      "pad": "14px 14px",
+      "snap": "start"
+     },
+     "tile": {
+      "w": 34,
+      "h": 34,
+      "l": 322,
+      "r": 356,
+      "top": 14
+     },
+     "title": {
+      "size": "14.5px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 134,
+      "r": 312,
+      "top": 14
+     },
+     "hs": [
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88
+     ]
+    }
+   },
+   {
+    "name": "one row (snap \"x mandatory\", scrollbar 0px): the first card lined up with the heading (true), the second partly visible (-140–110); the trailing fade 36px, pointer-events none, at the left (true); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to left, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "0px",
+     "right": "354px",
+     "railL": 0,
+     "railR": 390
+    }
+   },
+   {
+    "name": "under the cards: 8 dots (aria-hidden \"true\"), no \"Swipe for more\" (true), then \"Explore all features ←\"",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    }
+   },
+   {
+    "name": "scrolling reaches the last card (true); the keyboard too: Tab lands on the row (true), 7 arrow presses (true)",
+    "ok": true,
+    "detail": {
+     "scrolled": true,
+     "focused": true,
+     "presses": 7,
+     "kb": true
+    }
+   },
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "compact cards: 250px, gap 10px, rgb(255, 249, 243), r14px, padding 14px 14px; the 34px tile at the start beside the title (true; title 14.5px 700, line 12.5px); all 117.88px high (≤ 120: true)",
+    "ok": true,
+    "detail": {
+     "c0": {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88
+     },
+     "card": {
+      "bg": "rgb(255, 249, 243)",
+      "radius": "14px",
+      "pad": "14px 14px",
+      "snap": "start"
+     },
+     "tile": {
+      "w": 34,
+      "h": 34,
+      "l": 34,
+      "r": 68,
+      "top": 14
+     },
+     "title": {
+      "size": "14.5px",
+      "weight": "700",
+      "color": "rgb(15, 36, 64)",
+      "l": 78,
+      "r": 256,
+      "top": 14
+     },
+     "hs": [
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88,
+      117.88
+     ]
+    }
+   },
+   {
+    "name": "one row (snap \"x mandatory\", scrollbar 0px): the first card lined up with the heading (true), the second partly visible (280–530); the trailing fade 36px, pointer-events none, at the right (true); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "354px",
+     "right": "0px",
+     "railL": 0,
+     "railR": 390
+    }
+   },
+   {
+    "name": "under the cards: 8 dots (aria-hidden \"true\"), no \"Swipe for more\" (true), then \"[Éẋþļöŕé åļļ ƒéåţûŕéš → ···· ·]\"",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    }
+   },
+   {
+    "name": "scrolling reaches the last card (true); the keyboard too: Tab lands on the row (true), 7 arrow presses (true)",
+    "ok": true,
+    "detail": {
+     "scrolled": true,
+     "focused": true,
+     "presses": 7,
+     "kb": true
+    }
+   },
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   }
+  ],
+  "webkit pseudo 1440": [
+   {
+    "name": "no word split across two lines in 10 areas + the upload pop-up (none); hyphens \"none\" everywhere (0 not); nothing sticks out (0); no page sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "splits": [],
+     "hyph": [],
+     "outside": []
+    }
+   }
+  ],
+  "webkit pricing 1440": [
+   {
+    "name": "\"Your first 3 months are completely free — every feature unlocked.\" plain text (19px 400, background rgba(0, 0, 0, 0), border 0px), centred under the heading (0px); the \"which plan\" and \"switching\" boxes' words centred (0/0 · 0/0/0)",
+    "ok": true,
+    "detail": {
+     "lede": {
+      "text": "Your first 3 months are completely free — every feature unlocked.",
+      "size": "19px",
+      "weight": "400",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "align": "center",
+      "off": 0
+     },
+     "cheap": {
+      "align": "center",
+      "off": [
+       0,
+       0
+      ]
+     },
+     "switch": {
+      "align": "center",
+      "off": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  "webkit pricing 1024": [
+   {
+    "name": "\"Your first 3 months are completely free — every feature unlocked.\" plain text (19px 400, background rgba(0, 0, 0, 0), border 0px), centred under the heading (0px); the \"which plan\" and \"switching\" boxes' words centred (0/0 · 0/0/0)",
+    "ok": true,
+    "detail": {
+     "lede": {
+      "text": "Your first 3 months are completely free — every feature unlocked.",
+      "size": "19px",
+      "weight": "400",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "align": "center",
+      "off": 0
+     },
+     "cheap": {
+      "align": "center",
+      "off": [
+       0,
+       0
+      ]
+     },
+     "switch": {
+      "align": "center",
+      "off": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  "webkit pricing 390": [
+   {
+    "name": "\"Your first 3 months are completely free — every feature unlocked.\" plain text (16px 400, background rgba(0, 0, 0, 0), border 0px), centred under the heading (0px); the \"which plan\" and \"switching\" boxes' words centred (0/0 · 0/0/0)",
+    "ok": true,
+    "detail": {
+     "lede": {
+      "text": "Your first 3 months are completely free — every feature unlocked.",
+      "size": "16px",
+      "weight": "400",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "align": "center",
+      "off": 0
+     },
+     "cheap": {
+      "align": "center",
+      "off": [
+       0,
+       0
+      ]
+     },
+     "switch": {
+      "align": "center",
+      "off": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  "webkit 1024": [
+   {
+    "name": "the drop bar: radius 38px = half its 76px height (a pill, like the 50px Choose Photo pill, 999px); start padding 28px (the camera 29px from the edge)",
+    "ok": true,
+    "detail": {
+     "h": 76,
+     "radius": 38,
+     "radiusEnd": 38,
+     "padStart": "28px",
+     "iconGap": 29,
+     "btnRadius": "999px",
+     "btnH": 50
+    }
+   }
+  ],
+  "live": [
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 1440: the same size as before (1440 × 4760) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 390: the same size as before (390 × 6886) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium 390": {
+   "more": {
+    "dir": "ltr",
+    "sw": 390,
+    "heading": "And there’s more.",
+    "line": "Everything else a busy truck needs, in one place.",
+    "headingLeft": 20,
+    "headingRight": 370,
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "left": 0,
+     "right": 390,
+     "bottom": 387.03
+    },
+    "cards": [
+     {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 280,
+      "r": 530,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 540,
+      "r": 790,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 800,
+      "r": 1050,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1060,
+      "r": 1310,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1320,
+      "r": 1570,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1580,
+      "r": 1830,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1840,
+      "r": 2090,
+      "w": 250,
+      "h": 117.88
+     }
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "l": 34,
+     "r": 68,
+     "top": 14
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)",
+     "l": 78,
+     "r": 256,
+     "top": 14
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "fade": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "354px",
+     "right": "0px",
+     "railL": 0,
+     "railR": 390
+    },
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    },
+    "swipe": false,
+    "link": {
+     "text": "Explore all features →",
+     "top": 417.03
+    },
+    "whatLink": null
+   },
+   "titles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 3
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Staff logins",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 3
+    },
+    {
+     "area": "getting-going",
+     "text": "Build your menu",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Add your schedule",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Share your link",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 2
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 2
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ],
+   "newlyWrapping": [],
+   "multiLineTitles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 3
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 3
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 2
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 2
+    }
+   ]
+  },
+  "chromium 320": {
+   "more": {
+    "dir": "ltr",
+    "sw": 320,
+    "heading": "And there’s more.",
+    "line": "Everything else a busy truck needs, in one place.",
+    "headingLeft": 20,
+    "headingRight": 300,
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "left": 0,
+     "right": 320,
+     "bottom": 386.83
+    },
+    "cards": [
+     {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 280,
+      "r": 530,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 540,
+      "r": 790,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 800,
+      "r": 1050,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1060,
+      "r": 1310,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1320,
+      "r": 1570,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1580,
+      "r": 1830,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1840,
+      "r": 2090,
+      "w": 250,
+      "h": 117.88
+     }
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "l": 34,
+     "r": 68,
+     "top": 14
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)",
+     "l": 78,
+     "r": 256,
+     "top": 14
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "fade": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "284px",
+     "right": "0px",
+     "railL": 0,
+     "railR": 320
+    },
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    },
+    "swipe": false,
+    "link": {
+     "text": "Explore all features →",
+     "top": 416.83
+    },
+    "whatLink": null
+   },
+   "titles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 3
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Staff logins",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 4
+    },
+    {
+     "area": "getting-going",
+     "text": "Build your menu",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Add your schedule",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Share your link",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 3
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 2
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ],
+   "newlyWrapping": [],
+   "multiLineTitles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 3
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 4
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 3
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 2
+    }
+   ]
+  },
+  "chromium rtl 390": {
+   "more": {
+    "dir": "rtl",
+    "sw": 390,
+    "heading": "And there’s more.",
+    "line": "Everything else a busy truck needs, in one place.",
+    "headingLeft": 20,
+    "headingRight": 370,
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "left": 0,
+     "right": 390,
+     "bottom": 387.14
+    },
+    "cards": [
+     {
+      "l": 120,
+      "r": 370,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -140,
+      "r": 110,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -400,
+      "r": -150,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -660,
+      "r": -410,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -920,
+      "r": -670,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -1180,
+      "r": -930,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -1440,
+      "r": -1190,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -1700,
+      "r": -1450,
+      "w": 250,
+      "h": 117.88
+     }
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "l": 322,
+     "r": 356,
+     "top": 14
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)",
+     "l": 134,
+     "r": 312,
+     "top": 14
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "fade": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to left, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "0px",
+     "right": "354px",
+     "railL": 0,
+     "railR": 390
+    },
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    },
+    "swipe": false,
+    "link": {
+     "text": "Explore all features ←",
+     "top": 417.14
+    },
+    "whatLink": null
+   },
+   "titles": [
+    {
+     "area": "hero",
+     "text": "نظام الطلبات المصمَّم خصيصًا لعربات الطعام.",
+     "lines": 3
+    },
+    {
+     "area": "feature-strip",
+     "text": "يعمل على أي جهاز",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "لا توجد إشارة؟ واصل الخدمة",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "حسابات دخول للموظفين",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "أكمِل الإعداد وابدأ استقبال الطلبات خلال نحو 15 دقيقة.",
+     "lines": 3
+    },
+    {
+     "area": "getting-going",
+     "text": "أنشئ قائمة الطعام",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "أضف جدول المواقع",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "شارك رابطك",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "ابدأ مجانًا. وقم بالترقية عند الحاجة.",
+     "lines": 2
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 2
+    },
+    {
+     "area": "footer",
+     "text": "المنتج",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "الشركة",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "قانوني",
+     "lines": 1
+    }
+   ]
+  },
+  "chromium pseudo 390": {
+   "more": {
+    "dir": "ltr",
+    "sw": 390,
+    "heading": "[Åñð ţĥéŕé’š  ··][ɱöŕé ··].",
+    "line": "[Éṽéŕýţĥîñĝ éļšé å ƀûšý ţŕûçķ ñééðš, îñ öñé þļåçé. ···· ···· ····]",
+    "headingLeft": 20,
+    "headingRight": 370,
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "left": 0,
+     "right": 390,
+     "bottom": 386.8
+    },
+    "cards": [
+     {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 280,
+      "r": 530,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 540,
+      "r": 790,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 800,
+      "r": 1050,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1060,
+      "r": 1310,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1320,
+      "r": 1570,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1580,
+      "r": 1830,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1840,
+      "r": 2090,
+      "w": 250,
+      "h": 117.88
+     }
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "l": 34,
+     "r": 68,
+     "top": 14
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)",
+     "l": 78,
+     "r": 256,
+     "top": 14
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "fade": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "354px",
+     "right": "0px",
+     "railL": 0,
+     "railR": 390
+    },
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    },
+    "swipe": false,
+    "link": {
+     "text": "[Éẋþļöŕé åļļ ƒéåţûŕéš → ···· ·]",
+     "top": 416.8
+    },
+    "whatLink": null
+   },
+   "titles": [
+    {
+     "area": "hero",
+     "text": "[Ţĥé öŕðéŕîñĝ šýšţéɱ ƀûîļţ ƒöŕ  ···· ····][ƒööð ţŕûçķš. ··]",
+     "lines": 3
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Ŵöŕķš öñ åñý ðéṽîçé ····]",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Þåîð šţŕåîĝĥţ ţö ýöû ····]",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Šéţ ûþ îñ ɱîñûţéš ····]",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Ñö šîĝñåļ? Ķééþ šéŕṽîñĝ ···· ·]",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "[Ɓûîļţ ƒöŕ  ··][ƒööð ţŕûçķš, ··][ ñöţ ŕéšţåûŕåñţš. ····]",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Ṁåķé  ··][öŕðéŕîñĝ ··][ šîɱþļé ƒöŕ ýöûŕ  ····][çûšţöɱéŕš ··",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Çûšţöɱéŕš çĥööšé çöļļéçţîöñ ţîɱéš ···· ····]",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Šéţ ýöûŕ ķîţçĥéñ çåþåçîţý ···· ··]",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Ŵöŕķš öñ åñý ðéṽîçé ····]",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Åûţöɱåţé ýöûŕ Ƒåçéƀööķ & Îñšţåĝŕåɱ þöšţš ···· ···· ··]",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[ŴĥåţšÅþþ åûţö-⁠ŕéþļîéš ···· ·]",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Ñö šîĝñåļ? Ķééþ šéŕṽîñĝ. ···· ·]",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Åñð ţĥéŕé’š  ··][ɱöŕé ··].",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Šţöçķ çöñţŕöļ ···]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Ṁéåļ ðéåļš & åðð-öñš ····]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Þŕîṽåţé éṽéñţš & çûšţöɱ þŕîçîñĝ ···· ····]",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Ţîçķéţ þŕîñţîñĝ ···]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Šţåƒƒ ļöĝîñš ··]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Þŕöƒîţ & ŕéþöŕţš ····]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Åûţöɱåţîç šçĥéðûļé îɱþöŕţš ···· ··]",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Çéŕţîƒîçåţéš & ŕéɱîñðéŕš ···· ·]",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "[Ĝéţ šéţ ûþ åñð šţåŕţ ţåķîñĝ öŕðéŕš îñ åƀöûţ 15 ɱîñûţéš. ···",
+     "lines": 3
+    },
+    {
+     "area": "getting-going",
+     "text": "[Ɓûîļð ýöûŕ ɱéñû ···]",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "[Åðð ýöûŕ šçĥéðûļé ····]",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "[Šĥåŕé ýöûŕ ļîñķ ···]",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "[Šéé ýöûŕ ɱéñû ļîṽé ƀéƒöŕé šîĝñîñĝ ûþ ƒöŕ åñýţĥîñĝ. ···· ···",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 2
+    },
+    {
+     "area": "closing",
+     "text": "[Ţŕý îţ ŵîţĥ ýöûŕ  ····][öŵñ ɱéñû ··]",
+     "lines": 2
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ]
+  },
+  "chromium 768": {
+   "titles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Staff logins",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "Build your menu",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Add your schedule",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Share your link",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 2
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 2
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ],
+   "newlyWrapping": [],
+   "multiLineTitles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 2
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 2
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 2
+    }
+   ]
+  },
+  "chromium 1440": {
+   "titles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 1
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Staff logins",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "Build your menu",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Add your schedule",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Share your link",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 1
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ],
+   "newlyWrapping": [],
+   "multiLineTitles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 2
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    }
+   ]
+  },
+  "chromium rtl 1440": {
+   "titles": [
+    {
+     "area": "hero",
+     "text": "نظام الطلبات المصمَّم خصيصًا لعربات الطعام.",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "يعمل على أي جهاز",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "لا توجد إشارة؟ واصل الخدمة",
+     "lines": 1
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "حسابات دخول للموظفين",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "أكمِل الإعداد وابدأ استقبال الطلبات خلال نحو 15 دقيقة.",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "أنشئ قائمة الطعام",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "أضف جدول المواقع",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "شارك رابطك",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "ابدأ مجانًا. وقم بالترقية عند الحاجة.",
+     "lines": 1
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "المنتج",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "الشركة",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "قانوني",
+     "lines": 1
+    }
+   ]
+  },
+  "chromium pseudo 1440": {
+   "titles": [
+    {
+     "area": "hero",
+     "text": "[Ţĥé öŕðéŕîñĝ šýšţéɱ ƀûîļţ ƒöŕ  ···· ····][ƒööð ţŕûçķš. ··]",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Ŵöŕķš öñ åñý ðéṽîçé ····]",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Þåîð šţŕåîĝĥţ ţö ýöû ····]",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Šéţ ûþ îñ ɱîñûţéš ····]",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Ñö šîĝñåļ? Ķééþ šéŕṽîñĝ ···· ·]",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "[Ɓûîļţ ƒöŕ  ··][ƒööð ţŕûçķš, ··][ ñöţ ŕéšţåûŕåñţš. ····]",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Ṁåķé  ··][öŕðéŕîñĝ ··][ šîɱþļé ƒöŕ ýöûŕ  ····][çûšţöɱéŕš ··",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Çûšţöɱéŕš çĥööšé çöļļéçţîöñ ţîɱéš ···· ····]",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Šéţ ýöûŕ ķîţçĥéñ çåþåçîţý ···· ··]",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Ŵöŕķš öñ åñý ðéṽîçé ····]",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Åûţöɱåţé ýöûŕ Ƒåçéƀööķ & Îñšţåĝŕåɱ þöšţš ···· ···· ··]",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[ŴĥåţšÅþþ åûţö-⁠ŕéþļîéš ···· ·]",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Ñö šîĝñåļ? Ķééþ šéŕṽîñĝ. ···· ·]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Åñð ţĥéŕé’š  ··][ɱöŕé ··].",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Šţöçķ çöñţŕöļ ···]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Ṁéåļ ðéåļš & åðð-öñš ····]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Þŕîṽåţé éṽéñţš & çûšţöɱ þŕîçîñĝ ···· ····]",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Ţîçķéţ þŕîñţîñĝ ···]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Šţåƒƒ ļöĝîñš ··]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Þŕöƒîţ & ŕéþöŕţš ····]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Åûţöɱåţîç šçĥéðûļé îɱþöŕţš ···· ··]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Çéŕţîƒîçåţéš & ŕéɱîñðéŕš ···· ·]",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "[Ĝéţ šéţ ûþ åñð šţåŕţ ţåķîñĝ öŕðéŕš îñ åƀöûţ 15 ɱîñûţéš. ···",
+     "lines": 3
+    },
+    {
+     "area": "getting-going",
+     "text": "[Ɓûîļð ýöûŕ ɱéñû ···]",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "[Åðð ýöûŕ šçĥéðûļé ····]",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "[Šĥåŕé ýöûŕ ļîñķ ···]",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "[Šéé ýöûŕ ɱéñû ļîṽé ƀéƒöŕé šîĝñîñĝ ûþ ƒöŕ åñýţĥîñĝ. ···· ···",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 1
+    },
+    {
+     "area": "closing",
+     "text": "[Ţŕý îţ ŵîţĥ ýöûŕ  ····][öŵñ ɱéñû ··]",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ]
+  },
+  "webkit 390": {
+   "more": {
+    "dir": "ltr",
+    "sw": 390,
+    "heading": "And there’s more.",
+    "line": "Everything else a busy truck needs, in one place.",
+    "headingLeft": 20,
+    "headingRight": 370,
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "left": 0,
+     "right": 390,
+     "bottom": -392.97
+    },
+    "cards": [
+     {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 280,
+      "r": 530,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 540,
+      "r": 790,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 800,
+      "r": 1050,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1060,
+      "r": 1310,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1320,
+      "r": 1570,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1580,
+      "r": 1830,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1840,
+      "r": 2090,
+      "w": 250,
+      "h": 117.88
+     }
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "l": 34,
+     "r": 68,
+     "top": 14
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)",
+     "l": 78,
+     "r": 256,
+     "top": 14
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "fade": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "354px",
+     "right": "0px",
+     "railL": 0,
+     "railR": 390
+    },
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    },
+    "swipe": false,
+    "link": {
+     "text": "Explore all features →",
+     "top": -362.97
+    },
+    "whatLink": null
+   },
+   "titles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 3
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Staff logins",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 3
+    },
+    {
+     "area": "getting-going",
+     "text": "Build your menu",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Add your schedule",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Share your link",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 2
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 2
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ]
+  },
+  "webkit 320": {
+   "more": {
+    "dir": "ltr",
+    "sw": 320,
+    "heading": "And there’s more.",
+    "line": "Everything else a busy truck needs, in one place.",
+    "headingLeft": 20,
+    "headingRight": 300,
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "left": 0,
+     "right": 320,
+     "bottom": -160.17
+    },
+    "cards": [
+     {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 280,
+      "r": 530,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 540,
+      "r": 790,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 800,
+      "r": 1050,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1060,
+      "r": 1310,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1320,
+      "r": 1570,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1580,
+      "r": 1830,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1840,
+      "r": 2090,
+      "w": 250,
+      "h": 117.88
+     }
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "l": 34,
+     "r": 68,
+     "top": 14
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)",
+     "l": 78,
+     "r": 256,
+     "top": 14
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "fade": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "284px",
+     "right": "0px",
+     "railL": 0,
+     "railR": 320
+    },
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    },
+    "swipe": false,
+    "link": {
+     "text": "Explore all features →",
+     "top": -130.17
+    },
+    "whatLink": null
+   },
+   "titles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 3
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Staff logins",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 4
+    },
+    {
+     "area": "getting-going",
+     "text": "Build your menu",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Add your schedule",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Share your link",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 3
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 2
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ]
+  },
+  "webkit rtl 390": {
+   "more": {
+    "dir": "rtl",
+    "sw": 390,
+    "heading": "And there’s more.",
+    "line": "Everything else a busy truck needs, in one place.",
+    "headingLeft": 20,
+    "headingRight": 370,
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "left": 0,
+     "right": 390,
+     "bottom": -392.86
+    },
+    "cards": [
+     {
+      "l": 120,
+      "r": 370,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -140,
+      "r": 110,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -400,
+      "r": -150,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -660,
+      "r": -410,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -920,
+      "r": -670,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -1180,
+      "r": -930,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -1440,
+      "r": -1190,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": -1700,
+      "r": -1450,
+      "w": 250,
+      "h": 117.88
+     }
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "l": 322,
+     "r": 356,
+     "top": 14
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)",
+     "l": 134,
+     "r": 312,
+     "top": 14
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "fade": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to left, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "0px",
+     "right": "354px",
+     "railL": 0,
+     "railR": 390
+    },
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    },
+    "swipe": false,
+    "link": {
+     "text": "Explore all features ←",
+     "top": -362.86
+    },
+    "whatLink": null
+   },
+   "titles": [
+    {
+     "area": "hero",
+     "text": "نظام الطلبات المصمَّم خصيصًا لعربات الطعام.",
+     "lines": 3
+    },
+    {
+     "area": "feature-strip",
+     "text": "يعمل على أي جهاز",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "لا توجد إشارة؟ واصل الخدمة",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "حسابات دخول للموظفين",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "أكمِل الإعداد وابدأ استقبال الطلبات خلال نحو 15 دقيقة.",
+     "lines": 3
+    },
+    {
+     "area": "getting-going",
+     "text": "أنشئ قائمة الطعام",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "أضف جدول المواقع",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "شارك رابطك",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "ابدأ مجانًا. وقم بالترقية عند الحاجة.",
+     "lines": 2
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 2
+    },
+    {
+     "area": "footer",
+     "text": "المنتج",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "الشركة",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "قانوني",
+     "lines": 1
+    }
+   ]
+  },
+  "webkit pseudo 390": {
+   "more": {
+    "dir": "ltr",
+    "sw": 390,
+    "heading": "[Åñð ţĥéŕé’š  ··][ɱöŕé ··].",
+    "line": "[Éṽéŕýţĥîñĝ éļšé å ƀûšý ţŕûçķ ñééðš, îñ öñé þļåçé. ···· ···· ····]",
+    "headingLeft": 20,
+    "headingRight": 370,
+    "list": {
+     "display": "flex",
+     "cols": "repeat(4, minmax(0px, 1fr))",
+     "gap": "10px",
+     "overflowX": "auto",
+     "snap": "x mandatory",
+     "scrollbar": 0,
+     "left": 0,
+     "right": 390,
+     "bottom": -102.02
+    },
+    "cards": [
+     {
+      "l": 20,
+      "r": 270,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 280,
+      "r": 530,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 540,
+      "r": 790,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 800,
+      "r": 1050,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1060,
+      "r": 1310,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1320,
+      "r": 1570,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1580,
+      "r": 1830,
+      "w": 250,
+      "h": 117.88
+     },
+     {
+      "l": 1840,
+      "r": 2090,
+      "w": 250,
+      "h": 117.88
+     }
+    ],
+    "card": {
+     "bg": "rgb(255, 249, 243)",
+     "radius": "14px",
+     "pad": "14px 14px",
+     "snap": "start"
+    },
+    "tile": {
+     "w": 34,
+     "h": 34,
+     "l": 34,
+     "r": 68,
+     "top": 14
+    },
+    "title": {
+     "size": "14.5px",
+     "weight": "700",
+     "color": "rgb(15, 36, 64)",
+     "l": 78,
+     "r": 256,
+     "top": 14
+    },
+    "text": {
+     "size": "12.5px"
+    },
+    "fade": {
+     "content": "\"\"",
+     "w": 36,
+     "pe": "none",
+     "bg": "linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255))",
+     "left": "354px",
+     "right": "0px",
+     "railL": 0,
+     "railR": 390
+    },
+    "dots": {
+     "shown": true,
+     "n": 8,
+     "hidden": "true"
+    },
+    "swipe": false,
+    "link": {
+     "text": "[Éẋþļöŕé åļļ ƒéåţûŕéš → ···· ·]",
+     "top": -72.02
+    },
+    "whatLink": null
+   },
+   "titles": [
+    {
+     "area": "hero",
+     "text": "[Ţĥé öŕðéŕîñĝ šýšţéɱ ƀûîļţ ƒöŕ  ···· ····][ƒööð ţŕûçķš. ··]",
+     "lines": 3
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Ŵöŕķš öñ åñý ðéṽîçé ····]",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Þåîð šţŕåîĝĥţ ţö ýöû ····]",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Šéţ ûþ îñ ɱîñûţéš ····]",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Ñö šîĝñåļ? Ķééþ šéŕṽîñĝ ···· ·]",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "[Ɓûîļţ ƒöŕ  ··][ƒööð ţŕûçķš, ··][ ñöţ ŕéšţåûŕåñţš. ····]",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Ṁåķé  ··][öŕðéŕîñĝ ··][ šîɱþļé ƒöŕ ýöûŕ  ····][çûšţöɱéŕš ··",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Çûšţöɱéŕš çĥööšé çöļļéçţîöñ ţîɱéš ···· ····]",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Šéţ ýöûŕ ķîţçĥéñ çåþåçîţý ···· ··]",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Ŵöŕķš öñ åñý ðéṽîçé ····]",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Åûţöɱåţé ýöûŕ Ƒåçéƀööķ & Îñšţåĝŕåɱ þöšţš ···· ···· ··]",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[ŴĥåţšÅþþ åûţö-⁠ŕéþļîéš ···· ·]",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Ñö šîĝñåļ? Ķééþ šéŕṽîñĝ. ···· ·]",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Åñð ţĥéŕé’š  ··][ɱöŕé ··].",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Šţöçķ çöñţŕöļ ···]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Ṁéåļ ðéåļš & åðð-öñš ····]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Þŕîṽåţé éṽéñţš & çûšţöɱ þŕîçîñĝ ···· ····]",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Ţîçķéţ þŕîñţîñĝ ···]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Šţåƒƒ ļöĝîñš ··]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Þŕöƒîţ & ŕéþöŕţš ····]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Åûţöɱåţîç šçĥéðûļé îɱþöŕţš ···· ··]",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Çéŕţîƒîçåţéš & ŕéɱîñðéŕš ···· ·]",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "[Ĝéţ šéţ ûþ åñð šţåŕţ ţåķîñĝ öŕðéŕš îñ åƀöûţ 15 ɱîñûţéš. ···",
+     "lines": 3
+    },
+    {
+     "area": "getting-going",
+     "text": "[Ɓûîļð ýöûŕ ɱéñû ···]",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "[Åðð ýöûŕ šçĥéðûļé ····]",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "[Šĥåŕé ýöûŕ ļîñķ ···]",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "[Šéé ýöûŕ ɱéñû ļîṽé ƀéƒöŕé šîĝñîñĝ ûþ ƒöŕ åñýţĥîñĝ. ···· ···",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 2
+    },
+    {
+     "area": "closing",
+     "text": "[Ţŕý îţ ŵîţĥ ýöûŕ  ····][öŵñ ɱéñû ··]",
+     "lines": 2
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ]
+  },
+  "webkit 768": {
+   "titles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Staff logins",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "Build your menu",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Add your schedule",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Share your link",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 2
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 2
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ]
+  },
+  "webkit 1440": {
+   "titles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 1
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Staff logins",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "Build your menu",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Add your schedule",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Share your link",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 1
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ]
+  },
+  "webkit rtl 1440": {
+   "titles": [
+    {
+     "area": "hero",
+     "text": "نظام الطلبات المصمَّم خصيصًا لعربات الطعام.",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "يعمل على أي جهاز",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "لا توجد إشارة؟ واصل الخدمة",
+     "lines": 1
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "حسابات دخول للموظفين",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule imports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "أكمِل الإعداد وابدأ استقبال الطلبات خلال نحو 15 دقيقة.",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "أنشئ قائمة الطعام",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "أضف جدول المواقع",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "شارك رابطك",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "ابدأ مجانًا. وقم بالترقية عند الحاجة.",
+     "lines": 1
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "المنتج",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "الشركة",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "قانوني",
+     "lines": 1
+    }
+   ]
+  },
+  "webkit pseudo 1440": {
+   "titles": [
+    {
+     "area": "hero",
+     "text": "[Ţĥé öŕðéŕîñĝ šýšţéɱ ƀûîļţ ƒöŕ  ···· ····][ƒööð ţŕûçķš. ··]",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Ŵöŕķš öñ åñý ðéṽîçé ····]",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Þåîð šţŕåîĝĥţ ţö ýöû ····]",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Šéţ ûþ îñ ɱîñûţéš ····]",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "[Ñö šîĝñåļ? Ķééþ šéŕṽîñĝ ···· ·]",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "[Ɓûîļţ ƒöŕ  ··][ƒööð ţŕûçķš, ··][ ñöţ ŕéšţåûŕåñţš. ····]",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Ṁåķé  ··][öŕðéŕîñĝ ··][ šîɱþļé ƒöŕ ýöûŕ  ····][çûšţöɱéŕš ··",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Çûšţöɱéŕš çĥööšé çöļļéçţîöñ ţîɱéš ···· ····]",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Šéţ ýöûŕ ķîţçĥéñ çåþåçîţý ···· ··]",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Ŵöŕķš öñ åñý ðéṽîçé ····]",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Åûţöɱåţé ýöûŕ Ƒåçéƀööķ & Îñšţåĝŕåɱ þöšţš ···· ···· ··]",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "[ŴĥåţšÅþþ åûţö-⁠ŕéþļîéš ···· ·]",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "[Ñö šîĝñåļ? Ķééþ šéŕṽîñĝ. ···· ·]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Åñð ţĥéŕé’š  ··][ɱöŕé ··].",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Šţöçķ çöñţŕöļ ···]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Ṁéåļ ðéåļš & åðð-öñš ····]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Þŕîṽåţé éṽéñţš & çûšţöɱ þŕîçîñĝ ···· ····]",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Ţîçķéţ þŕîñţîñĝ ···]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Šţåƒƒ ļöĝîñš ··]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Þŕöƒîţ & ŕéþöŕţš ····]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Åûţöɱåţîç šçĥéðûļé îɱþöŕţš ···· ··]",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "[Çéŕţîƒîçåţéš & ŕéɱîñðéŕš ···· ·]",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "[Ĝéţ šéţ ûþ åñð šţåŕţ ţåķîñĝ öŕðéŕš îñ åƀöûţ 15 ɱîñûţéš. ···",
+     "lines": 3
+    },
+    {
+     "area": "getting-going",
+     "text": "[Ɓûîļð ýöûŕ ɱéñû ···]",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "[Åðð ýöûŕ šçĥéðûļé ····]",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "[Šĥåŕé ýöûŕ ļîñķ ···]",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "[Šéé ýöûŕ ɱéñû ļîṽé ƀéƒöŕé šîĝñîñĝ ûþ ƒöŕ åñýţĥîñĝ. ···· ···",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 1
+    },
+    {
+     "area": "closing",
+     "text": "[Ţŕý îţ ŵîţĥ ýöûŕ  ····][öŵñ ɱéñû ··]",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ]
+  }
+ }
+}

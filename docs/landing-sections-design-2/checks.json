@@ -1,0 +1,5559 @@
+{
+ "base": "http://localhost:3000",
+ "results": {
+  "chromium 1440": [
+   {
+    "name": "six dishes on both faces (Classic Burger, Loaded Fries, Taco Trio, Corn Dog, Churro Bites, Onion Rings), card titled \"YOUR MENU\", no Monster / Crunchy / ONLINE / Chips (0), no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "board": [
+      320,
+      380
+     ],
+     "card": [
+      320,
+      380
+     ],
+     "framePadding": 13,
+     "boardPadding": [
+      20,
+      22
+     ],
+     "menu": {
+      "size": 38,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 130,
+     "dishes": {
+      "size": 25,
+      "lineHeight": 30,
+      "gap": 4
+     },
+     "cardBox": {
+      "padding": 22,
+      "radius": 20,
+      "title": 16,
+      "rowH": 36,
+      "rowFont": 16,
+      "gap": 7
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 22
+     },
+     "arrow": [
+      90,
+      44
+     ],
+     "gaps": [
+      48,
+      48
+     ],
+     "camera": {
+      "w": 104,
+      "h": 80,
+      "left": -100,
+      "top": 150,
+      "onScreen": true
+     },
+     "shadows": [
+      true,
+      true
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 1440,
+     "minCardFont": 16
+    }
+   },
+   {
+    "name": "desktop sizes are the mockup's: board 320 × 380 = card 320 × 380, MENU 38px, dishes 25/30, rows 36px, Place order 46px 19px/700 22px from the bottom, arrow 90,44, gaps 48,48, camera 104 × 80 at -100/150",
+    "ok": true,
+    "detail": {
+     "got": {
+      "board": [
+       320,
+       380
+      ],
+      "card": [
+       320,
+       380
+      ],
+      "framePadding": 13,
+      "boardPadding": [
+       20,
+       22
+      ],
+      "menu": {
+       "size": 38,
+       "weight": 700,
+       "caveat": true
+      },
+      "underline": 130,
+      "dishes": {
+       "size": 25,
+       "lineHeight": 30,
+       "gap": 4
+      },
+      "cardBox": {
+       "padding": 22,
+       "radius": 20,
+       "title": 16,
+       "rowH": 36,
+       "rowFont": 16,
+       "gap": 7
+      },
+      "order": {
+       "h": 46,
+       "size": 19,
+       "weight": 700,
+       "bottomGap": 22
+      },
+      "arrow": [
+       90,
+       44
+      ],
+      "gaps": [
+       48,
+       48
+      ],
+      "camera": {
+       "w": 104,
+       "h": 80,
+       "left": -100,
+       "top": 150,
+       "onScreen": true
+      },
+      "shadows": [
+       true,
+       true
+      ],
+      "boardDishes": [
+       "Classic Burger",
+       "Loaded Fries",
+       "Taco Trio",
+       "Corn Dog",
+       "Churro Bites",
+       "Onion Rings"
+      ],
+      "cardDishes": [
+       "Classic Burger",
+       "Loaded Fries",
+       "Taco Trio",
+       "Corn Dog",
+       "Churro Bites",
+       "Onion Rings"
+      ],
+      "cardTitle": "YOUR MENU",
+      "banned": [],
+      "sw": 1440,
+      "minCardFont": 16
+     },
+     "want": {
+      "board": [
+       320,
+       380
+      ],
+      "card": [
+       320,
+       380
+      ],
+      "framePadding": 13,
+      "boardPadding": [
+       20,
+       22
+      ],
+      "menu": {
+       "size": 38,
+       "weight": 700,
+       "caveat": true
+      },
+      "underline": 130,
+      "dishes": {
+       "size": 25,
+       "lineHeight": 30,
+       "gap": 4
+      },
+      "cardBox": {
+       "padding": 22,
+       "radius": 20,
+       "title": 16,
+       "rowH": 36,
+       "rowFont": 16,
+       "gap": 7
+      },
+      "order": {
+       "h": 46,
+       "size": 19,
+       "weight": 700,
+       "bottomGap": 22
+      },
+      "arrow": [
+       90,
+       44
+      ],
+      "gaps": [
+       48,
+       48
+      ],
+      "camera": {
+       "w": 104,
+       "h": 80,
+       "left": -100,
+       "top": 150,
+       "onScreen": true
+      },
+      "shadows": [
+       true,
+       true
+      ]
+     }
+    }
+   },
+   {
+    "name": "rows start 3450, 3570, 3690, 3810, 3930, 4050ms (from 3.45s, 0.12s apart); Place order 4270ms — 220ms after the last row (220)",
+    "ok": true,
+    "detail": {
+     "d": {
+      "rows": [
+       3450,
+       3570,
+       3690,
+       3810,
+       3930,
+       4050
+      ],
+      "order": 4270
+     },
+     "want": [
+      3450,
+      3570,
+      3690,
+      3810,
+      3930,
+      4050
+     ]
+    }
+   },
+   {
+    "name": "Caveat arriving moves nothing on the board (frame, MENU, all six lines, the card — positions and heights)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "chalk": "0",
+      "frame": [
+       0,
+       380
+      ],
+      "title": [
+       58.5,
+       38
+      ],
+      "lines": [
+       [
+        121.5,
+        30
+       ],
+       [
+        155.5,
+        30
+       ],
+       [
+        189.5,
+        30
+       ],
+       [
+        223.5,
+        30
+       ],
+       [
+        257.5,
+        30
+       ],
+       [
+        291.5,
+        30
+       ]
+      ],
+      "card": [
+       0,
+       380
+      ]
+     },
+     "after": {
+      "chalk": "1",
+      "frame": [
+       0,
+       380
+      ],
+      "title": [
+       58.5,
+       38
+      ],
+      "lines": [
+       [
+        121.5,
+        30
+       ],
+       [
+        155.5,
+        30
+       ],
+       [
+        189.5,
+        30
+       ],
+       [
+        223.5,
+        30
+       ],
+       [
+        257.5,
+        30
+       ],
+       [
+        291.5,
+        30
+       ]
+      ],
+      "card": [
+       0,
+       380
+      ]
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "time slots on one row (293 of 527px), 15.0px text (≥ 13), 34px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 527,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons above the title (No signal beside): above/56, above/56, above/56, above/56, above/56, beside/64; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 18.5px, 0 logo(s); \"Instagram\" shown 18.5px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     }
+    ]
+   },
+   {
+    "name": "the slots start hidden (0, 0, 0, 0), pop in in order (delays 0, 450, 900, 1350ms, 0.5s each — the 18:14 mockup; at ~80ms 0.26, 0, 0, 0); 12:45 pops in already greyed and struck (true) with no grey or strike step; 12:15 → 12:30 at 2.4s (pillIn@0+deselect@2400 · pillIn@450+select@2400 · pillIn@900 · )",
+    "ok": true,
+    "detail": {
+     "armed": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "delays": [
+      0,
+      450,
+      900,
+      1350
+     ],
+     "early": [
+      0.26,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      [
+       "pillIn@0",
+       "deselect@2400"
+      ],
+      [
+       "pillIn@450",
+       "select@2400"
+      ],
+      [
+       "pillIn@900"
+      ],
+      []
+     ],
+     "struckAtPopIn": true
+    }
+   },
+   {
+    "name": "the final state is unchanged: all four slots shown, 12:30 selected, 12:45 greyed and struck",
+    "ok": true,
+    "detail": {
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "selected": true,
+     "full": true,
+     "strike": 1
+    }
+   },
+   {
+    "name": "row 1 one at a time, left to right: capacity starts 1ms after times ended (≤ 100; times lasts 2.85s)",
+    "ok": true,
+    "detail": {
+     "0": 1566.8999999910593,
+     "1": 4417.899999991059
+    }
+   }
+  ],
+  "chromium 1100": [
+   {
+    "name": "six dishes on both faces (Classic Burger, Loaded Fries, Taco Trio, Corn Dog, Churro Bites, Onion Rings), card titled \"YOUR MENU\", no Monster / Crunchy / ONLINE / Chips (0), no sideways scroll (1100)",
+    "ok": true,
+    "detail": {
+     "board": [
+      300,
+      356
+     ],
+     "card": [
+      300,
+      356
+     ],
+     "framePadding": 12,
+     "boardPadding": [
+      19,
+      21
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 122,
+     "dishes": {
+      "size": 23,
+      "lineHeight": 28,
+      "gap": 4
+     },
+     "cardBox": {
+      "padding": 20,
+      "radius": 20,
+      "title": 16,
+      "rowH": 34,
+      "rowFont": 16,
+      "gap": 6
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 20
+     },
+     "arrow": [
+      84,
+      41
+     ],
+     "gaps": [
+      44,
+      44
+     ],
+     "camera": {
+      "w": 97.5,
+      "h": 75,
+      "left": -94,
+      "top": 141,
+      "onScreen": true
+     },
+     "shadows": [
+      true,
+      true
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 1100,
+     "minCardFont": 16
+    }
+   },
+   {
+    "name": "compact row: board 300 × 356 = card 300 × 356, card dishes 16px (≥ 16), Place order 19px/700, camera on screen (-94/141 from the board)",
+    "ok": true,
+    "detail": {
+     "board": [
+      300,
+      356
+     ],
+     "card": [
+      300,
+      356
+     ],
+     "framePadding": 12,
+     "boardPadding": [
+      19,
+      21
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 122,
+     "dishes": {
+      "size": 23,
+      "lineHeight": 28,
+      "gap": 4
+     },
+     "cardBox": {
+      "padding": 20,
+      "radius": 20,
+      "title": 16,
+      "rowH": 34,
+      "rowFont": 16,
+      "gap": 6
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 20
+     },
+     "arrow": [
+      84,
+      41
+     ],
+     "gaps": [
+      44,
+      44
+     ],
+     "camera": {
+      "w": 97.5,
+      "h": 75,
+      "left": -94,
+      "top": 141,
+      "onScreen": true
+     },
+     "shadows": [
+      true,
+      true
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 1100,
+     "minCardFont": 16
+    }
+   },
+   {
+    "name": "Caveat arriving moves nothing on the board (frame, MENU, all six lines, the card — positions and heights)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "chalk": "0",
+      "frame": [
+       0,
+       356
+      ],
+      "title": [
+       54,
+       36
+      ],
+      "lines": [
+       [
+        114,
+        28
+       ],
+       [
+        146,
+        28
+       ],
+       [
+        178,
+        28
+       ],
+       [
+        210,
+        28
+       ],
+       [
+        242,
+        28
+       ],
+       [
+        274,
+        28
+       ]
+      ],
+      "card": [
+       0,
+       356
+      ]
+     },
+     "after": {
+      "chalk": "1",
+      "frame": [
+       0,
+       356
+      ],
+      "title": [
+       54,
+       36
+      ],
+      "lines": [
+       [
+        114,
+        28
+       ],
+       [
+        146,
+        28
+       ],
+       [
+        178,
+        28
+       ],
+       [
+        210,
+        28
+       ],
+       [
+        242,
+        28
+       ],
+       [
+        274,
+        28
+       ]
+      ],
+      "card": [
+       0,
+       356
+      ]
+     },
+     "loaded": true
+    }
+   }
+  ],
+  "chromium 940": [
+   {
+    "name": "six dishes on both faces (Classic Burger, Loaded Fries, Taco Trio, Corn Dog, Churro Bites, Onion Rings), card titled \"YOUR MENU\", no Monster / Crunchy / ONLINE / Chips (0), no sideways scroll (940)",
+    "ok": true,
+    "detail": {
+     "board": [
+      300,
+      356
+     ],
+     "card": [
+      300,
+      356
+     ],
+     "framePadding": 12,
+     "boardPadding": [
+      19,
+      21
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 122,
+     "dishes": {
+      "size": 23,
+      "lineHeight": 28,
+      "gap": 4
+     },
+     "cardBox": {
+      "padding": 20,
+      "radius": 20,
+      "title": 16,
+      "rowH": 34,
+      "rowFont": 16,
+      "gap": 6
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 20
+     },
+     "arrow": [
+      84,
+      41
+     ],
+     "gaps": [
+      44,
+      44
+     ],
+     "camera": {
+      "w": 97.5,
+      "h": 75,
+      "left": -94,
+      "top": 141,
+      "onScreen": true
+     },
+     "shadows": [
+      true,
+      true
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 940,
+     "minCardFont": 16
+    }
+   },
+   {
+    "name": "compact row: board 300 × 356 = card 300 × 356, card dishes 16px (≥ 16), Place order 19px/700, camera on screen (-94/141 from the board)",
+    "ok": true,
+    "detail": {
+     "board": [
+      300,
+      356
+     ],
+     "card": [
+      300,
+      356
+     ],
+     "framePadding": 12,
+     "boardPadding": [
+      19,
+      21
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 122,
+     "dishes": {
+      "size": 23,
+      "lineHeight": 28,
+      "gap": 4
+     },
+     "cardBox": {
+      "padding": 20,
+      "radius": 20,
+      "title": 16,
+      "rowH": 34,
+      "rowFont": 16,
+      "gap": 6
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 20
+     },
+     "arrow": [
+      84,
+      41
+     ],
+     "gaps": [
+      44,
+      44
+     ],
+     "camera": {
+      "w": 97.5,
+      "h": 75,
+      "left": -94,
+      "top": 141,
+      "onScreen": true
+     },
+     "shadows": [
+      true,
+      true
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 940,
+     "minCardFont": 16
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "six dishes on both faces (Classic Burger, Loaded Fries, Taco Trio, Corn Dog, Churro Bites, Onion Rings), card titled \"YOUR MENU\", no Monster / Crunchy / ONLINE / Chips (0), no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "board": [
+      280,
+      370
+     ],
+     "card": [
+      280,
+      370
+     ],
+     "framePadding": 14,
+     "boardPadding": [
+      18,
+      22
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 120,
+     "dishes": {
+      "size": 24,
+      "lineHeight": 29,
+      "gap": 3
+     },
+     "cardBox": {
+      "padding": 18,
+      "radius": 20,
+      "title": 16,
+      "rowH": 36,
+      "rowFont": 16,
+      "gap": 6
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 20
+     },
+     "arrow": null,
+     "gaps": null,
+     "camera": {
+      "w": 72,
+      "h": 55,
+      "left": -10,
+      "top": -36,
+      "onScreen": true
+     },
+     "shadows": [
+      false,
+      false
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 390,
+     "minCardFont": 16
+    }
+   },
+   {
+    "name": "phone flip stage 280 × 370, 40px above it (mockup: 280 × 370, 40px); rows 36px, Place order 46px 19px/700",
+    "ok": true,
+    "detail": {
+     "st": {
+      "w": 280,
+      "h": 370,
+      "mt": 40
+     },
+     "m": {
+      "board": [
+       280,
+       370
+      ],
+      "card": [
+       280,
+       370
+      ],
+      "framePadding": 14,
+      "boardPadding": [
+       18,
+       22
+      ],
+      "menu": {
+       "size": 36,
+       "weight": 700,
+       "caveat": true
+      },
+      "underline": 120,
+      "dishes": {
+       "size": 24,
+       "lineHeight": 29,
+       "gap": 3
+      },
+      "cardBox": {
+       "padding": 18,
+       "radius": 20,
+       "title": 16,
+       "rowH": 36,
+       "rowFont": 16,
+       "gap": 6
+      },
+      "order": {
+       "h": 46,
+       "size": 19,
+       "weight": 700,
+       "bottomGap": 20
+      },
+      "arrow": null,
+      "gaps": null,
+      "camera": {
+       "w": 72,
+       "h": 55,
+       "left": -10,
+       "top": -36,
+       "onScreen": true
+      },
+      "shadows": [
+       false,
+       false
+      ],
+      "boardDishes": [
+       "Classic Burger",
+       "Loaded Fries",
+       "Taco Trio",
+       "Corn Dog",
+       "Churro Bites",
+       "Onion Rings"
+      ],
+      "cardDishes": [
+       "Classic Burger",
+       "Loaded Fries",
+       "Taco Trio",
+       "Corn Dog",
+       "Churro Bites",
+       "Onion Rings"
+      ],
+      "cardTitle": "YOUR MENU",
+      "banned": [],
+      "sw": 390,
+      "minCardFont": 16
+     }
+    }
+   },
+   {
+    "name": "rows start 3750, 3870, 3990, 4110, 4230, 4350ms (from 3.75s, 0.12s apart); Place order 4570ms — 220ms after the last row (220)",
+    "ok": true,
+    "detail": {
+     "d": {
+      "rows": [
+       3750,
+       3870,
+       3990,
+       4110,
+       4230,
+       4350
+      ],
+      "order": 4570
+     },
+     "want": [
+      3750,
+      3870,
+      3990,
+      4110,
+      4230,
+      4350
+     ]
+    }
+   },
+   {
+    "name": "time slots on one row (255 of 287px), 15.0px text (≥ 13), 34px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 255,
+     "room": 287,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons beside the title in 44px tiles: beside/44, beside/44, beside/44, beside/44, beside/44, beside/44; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "Ordering paused (34px) and the capacity boxes (34px) as tall as a time slot (34px)",
+    "ok": true,
+    "detail": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    }
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 14.1px, 0 logo(s); \"Instagram\" shown 14.1px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 14.1,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 14.1,
+      "logos": 0
+     }
+    ]
+   }
+  ],
+  "chromium 320": [
+   {
+    "name": "six dishes on both faces (Classic Burger, Loaded Fries, Taco Trio, Corn Dog, Churro Bites, Onion Rings), card titled \"YOUR MENU\", no Monster / Crunchy / ONLINE / Chips (0), no sideways scroll (320)",
+    "ok": true,
+    "detail": {
+     "board": [
+      280,
+      370
+     ],
+     "card": [
+      280,
+      370
+     ],
+     "framePadding": 14,
+     "boardPadding": [
+      18,
+      22
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 120,
+     "dishes": {
+      "size": 24,
+      "lineHeight": 29,
+      "gap": 3
+     },
+     "cardBox": {
+      "padding": 18,
+      "radius": 20,
+      "title": 16,
+      "rowH": 36,
+      "rowFont": 16,
+      "gap": 6
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 20
+     },
+     "arrow": null,
+     "gaps": null,
+     "camera": {
+      "w": 72,
+      "h": 55,
+      "left": -10,
+      "top": -36,
+      "onScreen": true
+     },
+     "shadows": [
+      false,
+      false
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 320,
+     "minCardFont": 16
+    }
+   },
+   {
+    "name": "phone flip stage 280 × 370, 40px above it (mockup: 280 × 370, 40px); rows 36px, Place order 46px 19px/700",
+    "ok": true,
+    "detail": {
+     "st": {
+      "w": 280,
+      "h": 370,
+      "mt": 40
+     },
+     "m": {
+      "board": [
+       280,
+       370
+      ],
+      "card": [
+       280,
+       370
+      ],
+      "framePadding": 14,
+      "boardPadding": [
+       18,
+       22
+      ],
+      "menu": {
+       "size": 36,
+       "weight": 700,
+       "caveat": true
+      },
+      "underline": 120,
+      "dishes": {
+       "size": 24,
+       "lineHeight": 29,
+       "gap": 3
+      },
+      "cardBox": {
+       "padding": 18,
+       "radius": 20,
+       "title": 16,
+       "rowH": 36,
+       "rowFont": 16,
+       "gap": 6
+      },
+      "order": {
+       "h": 46,
+       "size": 19,
+       "weight": 700,
+       "bottomGap": 20
+      },
+      "arrow": null,
+      "gaps": null,
+      "camera": {
+       "w": 72,
+       "h": 55,
+       "left": -10,
+       "top": -36,
+       "onScreen": true
+      },
+      "shadows": [
+       false,
+       false
+      ],
+      "boardDishes": [
+       "Classic Burger",
+       "Loaded Fries",
+       "Taco Trio",
+       "Corn Dog",
+       "Churro Bites",
+       "Onion Rings"
+      ],
+      "cardDishes": [
+       "Classic Burger",
+       "Loaded Fries",
+       "Taco Trio",
+       "Corn Dog",
+       "Churro Bites",
+       "Onion Rings"
+      ],
+      "cardTitle": "YOUR MENU",
+      "banned": [],
+      "sw": 320,
+      "minCardFont": 16
+     }
+    }
+   },
+   {
+    "name": "time slots on one row (235 of 243px), 13.0px text (≥ 13), 32px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 13,
+     "h": 32,
+     "width": 235,
+     "room": 243,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons beside the title in 44px tiles: beside/44, beside/44, beside/44, beside/44, beside/44, beside/44; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "Ordering paused (32px) and the capacity boxes (32px) as tall as a time slot (32px)",
+    "ok": true,
+    "detail": {
+     "slot": 32,
+     "paused": 32,
+     "box": 32
+    }
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 11.1px, 0 logo(s); \"Instagram\" shown 11.1px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 11.1,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 11.1,
+      "logos": 0
+     }
+    ]
+   }
+  ],
+  "chromium 360": [
+   {
+    "name": "time slots on one row (255 of 261px), 15.0px text (≥ 13), 34px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 255,
+     "room": 261,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons beside the title in 44px tiles: beside/44, beside/44, beside/44, beside/44, beside/44, beside/44; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "Ordering paused (34px) and the capacity boxes (34px) as tall as a time slot (34px)",
+    "ok": true,
+    "detail": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    }
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 12.8px, 0 logo(s); \"Instagram\" shown 12.8px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 12.8,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 12.8,
+      "logos": 0
+     }
+    ]
+   }
+  ],
+  "chromium 759": [
+   {
+    "name": "time slots on one row (293 of 605px), 15.0px text (≥ 13), 34px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 605,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons beside the title in 44px tiles: beside/44, beside/44, beside/44, beside/44, beside/44, beside/44; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "Ordering paused (34px) and the capacity boxes (34px) as tall as a time slot (34px)",
+    "ok": true,
+    "detail": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    }
+   }
+  ],
+  "chromium 760": [
+   {
+    "name": "time slots on one row (242 of 250px), 13.7px text (≥ 13), 32px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 13.6926,
+     "h": 32,
+     "width": 242,
+     "room": 250,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons above the title (No signal beside): above/56, above/56, above/56, above/56, above/56, beside/64; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 29px, 0 logo(s); \"Instagram\" shown 29px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 29,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 29,
+      "logos": 0
+     }
+    ]
+   }
+  ],
+  "chromium 1200": [
+   {
+    "name": "time slots on one row (293 of 424px), 15.0px text (≥ 13), 34px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 424,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons above the title (No signal beside): above/56, above/56, above/56, above/56, above/56, beside/64; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 14.6px, 0 logo(s); \"Instagram\" shown 14.6px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 14.6,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 14.6,
+      "logos": 0
+     }
+    ]
+   }
+  ],
+  "chromium 1920": [
+   {
+    "name": "time slots on one row (293 of 527px), 15.0px text (≥ 13), 34px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 527,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons above the title (No signal beside): above/56, above/56, above/56, above/56, above/56, beside/64; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 18.5px, 0 logo(s); \"Instagram\" shown 18.5px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     }
+    ]
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "six dishes on both faces (Classic Burger, Loaded Fries, Taco Trio, Corn Dog, Churro Bites, Onion Rings), card titled \"YOUR MENU\", no Monster / Crunchy / ONLINE / Chips (0), no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "board": [
+      320,
+      380
+     ],
+     "card": [
+      320,
+      380
+     ],
+     "framePadding": 13,
+     "boardPadding": [
+      20,
+      22
+     ],
+     "menu": {
+      "size": 38,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 130,
+     "dishes": {
+      "size": 25,
+      "lineHeight": 30,
+      "gap": 4
+     },
+     "cardBox": {
+      "padding": 22,
+      "radius": 20,
+      "title": 16,
+      "rowH": 36,
+      "rowFont": 16,
+      "gap": 7
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 22
+     },
+     "arrow": [
+      90,
+      44
+     ],
+     "gaps": [
+      48,
+      48
+     ],
+     "camera": {
+      "w": 104,
+      "h": 80,
+      "left": -100,
+      "top": 150,
+      "onScreen": true
+     },
+     "shadows": [
+      true,
+      true
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 1440,
+     "minCardFont": 16
+    }
+   },
+   {
+    "name": "desktop sizes are the mockup's: board 320 × 380 = card 320 × 380, MENU 38px, dishes 25/30, rows 36px, Place order 46px 19px/700 22px from the bottom, arrow 90,44, gaps 48,48, camera 104 × 80 at -100/150",
+    "ok": true,
+    "detail": {
+     "got": {
+      "board": [
+       320,
+       380
+      ],
+      "card": [
+       320,
+       380
+      ],
+      "framePadding": 13,
+      "boardPadding": [
+       20,
+       22
+      ],
+      "menu": {
+       "size": 38,
+       "weight": 700,
+       "caveat": true
+      },
+      "underline": 130,
+      "dishes": {
+       "size": 25,
+       "lineHeight": 30,
+       "gap": 4
+      },
+      "cardBox": {
+       "padding": 22,
+       "radius": 20,
+       "title": 16,
+       "rowH": 36,
+       "rowFont": 16,
+       "gap": 7
+      },
+      "order": {
+       "h": 46,
+       "size": 19,
+       "weight": 700,
+       "bottomGap": 22
+      },
+      "arrow": [
+       90,
+       44
+      ],
+      "gaps": [
+       48,
+       48
+      ],
+      "camera": {
+       "w": 104,
+       "h": 80,
+       "left": -100,
+       "top": 150,
+       "onScreen": true
+      },
+      "shadows": [
+       true,
+       true
+      ],
+      "boardDishes": [
+       "Classic Burger",
+       "Loaded Fries",
+       "Taco Trio",
+       "Corn Dog",
+       "Churro Bites",
+       "Onion Rings"
+      ],
+      "cardDishes": [
+       "Classic Burger",
+       "Loaded Fries",
+       "Taco Trio",
+       "Corn Dog",
+       "Churro Bites",
+       "Onion Rings"
+      ],
+      "cardTitle": "YOUR MENU",
+      "banned": [],
+      "sw": 1440,
+      "minCardFont": 16
+     },
+     "want": {
+      "board": [
+       320,
+       380
+      ],
+      "card": [
+       320,
+       380
+      ],
+      "framePadding": 13,
+      "boardPadding": [
+       20,
+       22
+      ],
+      "menu": {
+       "size": 38,
+       "weight": 700,
+       "caveat": true
+      },
+      "underline": 130,
+      "dishes": {
+       "size": 25,
+       "lineHeight": 30,
+       "gap": 4
+      },
+      "cardBox": {
+       "padding": 22,
+       "radius": 20,
+       "title": 16,
+       "rowH": 36,
+       "rowFont": 16,
+       "gap": 7
+      },
+      "order": {
+       "h": 46,
+       "size": 19,
+       "weight": 700,
+       "bottomGap": 22
+      },
+      "arrow": [
+       90,
+       44
+      ],
+      "gaps": [
+       48,
+       48
+      ],
+      "camera": {
+       "w": 104,
+       "h": 80,
+       "left": -100,
+       "top": 150,
+       "onScreen": true
+      },
+      "shadows": [
+       true,
+       true
+      ]
+     }
+    }
+   },
+   {
+    "name": "rows start 3450, 3570, 3690, 3810, 3930, 4050ms (from 3.45s, 0.12s apart); Place order 4270ms — 220ms after the last row (220)",
+    "ok": true,
+    "detail": {
+     "d": {
+      "rows": [
+       3450,
+       3570,
+       3690,
+       3810,
+       3930,
+       4050
+      ],
+      "order": 4270
+     },
+     "want": [
+      3450,
+      3570,
+      3690,
+      3810,
+      3930,
+      4050
+     ]
+    }
+   },
+   {
+    "name": "Caveat arriving moves nothing on the board (frame, MENU, all six lines, the card — positions and heights)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "chalk": "0",
+      "frame": [
+       0,
+       380
+      ],
+      "title": [
+       58.5,
+       38
+      ],
+      "lines": [
+       [
+        121.5,
+        30
+       ],
+       [
+        155.5,
+        30
+       ],
+       [
+        189.5,
+        30
+       ],
+       [
+        223.5,
+        30
+       ],
+       [
+        257.5,
+        30
+       ],
+       [
+        291.5,
+        30
+       ]
+      ],
+      "card": [
+       0,
+       380
+      ]
+     },
+     "after": {
+      "chalk": "1",
+      "frame": [
+       0,
+       380
+      ],
+      "title": [
+       58.5,
+       38
+      ],
+      "lines": [
+       [
+        121.5,
+        30
+       ],
+       [
+        155.5,
+        30
+       ],
+       [
+        189.5,
+        30
+       ],
+       [
+        223.5,
+        30
+       ],
+       [
+        257.5,
+        30
+       ],
+       [
+        291.5,
+        30
+       ]
+      ],
+      "card": [
+       0,
+       380
+      ]
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "time slots on one row (293 of 527px), 15.0px text (≥ 13), 34px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 527,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons above the title (No signal beside): above/56, above/56, above/56, above/56, above/56, beside/64; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 18.5px, 0 logo(s); \"Instagram\" shown 18.5px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     }
+    ]
+   },
+   {
+    "name": "the slots start hidden (0, 0, 0, 0), pop in in order (delays 0, 450, 900, 1350ms, 0.5s each — the 18:14 mockup; at ~80ms 0.28, 0, 0, 0); 12:45 pops in already greyed and struck (true) with no grey or strike step; 12:15 → 12:30 at 2.4s (pillIn@0+deselect@2400 · pillIn@450+select@2400 · pillIn@900 · )",
+    "ok": true,
+    "detail": {
+     "armed": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "delays": [
+      0,
+      450,
+      900,
+      1350
+     ],
+     "early": [
+      0.28,
+      0,
+      0,
+      0
+     ],
+     "steps": [
+      [
+       "pillIn@0",
+       "deselect@2400"
+      ],
+      [
+       "pillIn@450",
+       "select@2400"
+      ],
+      [
+       "pillIn@900"
+      ],
+      []
+     ],
+     "struckAtPopIn": true
+    }
+   },
+   {
+    "name": "the final state is unchanged: all four slots shown, 12:30 selected, 12:45 greyed and struck",
+    "ok": true,
+    "detail": {
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "selected": true,
+     "full": true,
+     "strike": 1
+    }
+   },
+   {
+    "name": "row 1 one at a time, left to right: capacity starts 1ms after times ended (≤ 100; times lasts 2.85s)",
+    "ok": true,
+    "detail": {
+     "0": 1562,
+     "1": 4413
+    }
+   }
+  ],
+  "webkit 1100": [
+   {
+    "name": "six dishes on both faces (Classic Burger, Loaded Fries, Taco Trio, Corn Dog, Churro Bites, Onion Rings), card titled \"YOUR MENU\", no Monster / Crunchy / ONLINE / Chips (0), no sideways scroll (1100)",
+    "ok": true,
+    "detail": {
+     "board": [
+      300,
+      356
+     ],
+     "card": [
+      300,
+      356
+     ],
+     "framePadding": 12,
+     "boardPadding": [
+      19,
+      21
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 122,
+     "dishes": {
+      "size": 23,
+      "lineHeight": 28,
+      "gap": 4
+     },
+     "cardBox": {
+      "padding": 20,
+      "radius": 20,
+      "title": 16,
+      "rowH": 34,
+      "rowFont": 16,
+      "gap": 6
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 20
+     },
+     "arrow": [
+      84,
+      41
+     ],
+     "gaps": [
+      44,
+      44
+     ],
+     "camera": {
+      "w": 97.5,
+      "h": 75,
+      "left": -94,
+      "top": 141,
+      "onScreen": true
+     },
+     "shadows": [
+      true,
+      true
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 1100,
+     "minCardFont": 16
+    }
+   },
+   {
+    "name": "compact row: board 300 × 356 = card 300 × 356, card dishes 16px (≥ 16), Place order 19px/700, camera on screen (-94/141 from the board)",
+    "ok": true,
+    "detail": {
+     "board": [
+      300,
+      356
+     ],
+     "card": [
+      300,
+      356
+     ],
+     "framePadding": 12,
+     "boardPadding": [
+      19,
+      21
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 122,
+     "dishes": {
+      "size": 23,
+      "lineHeight": 28,
+      "gap": 4
+     },
+     "cardBox": {
+      "padding": 20,
+      "radius": 20,
+      "title": 16,
+      "rowH": 34,
+      "rowFont": 16,
+      "gap": 6
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 20
+     },
+     "arrow": [
+      84,
+      41
+     ],
+     "gaps": [
+      44,
+      44
+     ],
+     "camera": {
+      "w": 97.5,
+      "h": 75,
+      "left": -94,
+      "top": 141,
+      "onScreen": true
+     },
+     "shadows": [
+      true,
+      true
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 1100,
+     "minCardFont": 16
+    }
+   },
+   {
+    "name": "Caveat arriving moves nothing on the board (frame, MENU, all six lines, the card — positions and heights)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "chalk": "0",
+      "frame": [
+       0,
+       356
+      ],
+      "title": [
+       54,
+       36
+      ],
+      "lines": [
+       [
+        114,
+        28
+       ],
+       [
+        146,
+        28
+       ],
+       [
+        178,
+        28
+       ],
+       [
+        210,
+        28
+       ],
+       [
+        242,
+        28
+       ],
+       [
+        274,
+        28
+       ]
+      ],
+      "card": [
+       0,
+       356
+      ]
+     },
+     "after": {
+      "chalk": "1",
+      "frame": [
+       0,
+       356
+      ],
+      "title": [
+       54,
+       36
+      ],
+      "lines": [
+       [
+        114,
+        28
+       ],
+       [
+        146,
+        28
+       ],
+       [
+        178,
+        28
+       ],
+       [
+        210,
+        28
+       ],
+       [
+        242,
+        28
+       ],
+       [
+        274,
+        28
+       ]
+      ],
+      "card": [
+       0,
+       356
+      ]
+     },
+     "loaded": true
+    }
+   }
+  ],
+  "webkit 940": [
+   {
+    "name": "six dishes on both faces (Classic Burger, Loaded Fries, Taco Trio, Corn Dog, Churro Bites, Onion Rings), card titled \"YOUR MENU\", no Monster / Crunchy / ONLINE / Chips (0), no sideways scroll (940)",
+    "ok": true,
+    "detail": {
+     "board": [
+      300,
+      356
+     ],
+     "card": [
+      300,
+      356
+     ],
+     "framePadding": 12,
+     "boardPadding": [
+      19,
+      21
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 122,
+     "dishes": {
+      "size": 23,
+      "lineHeight": 28,
+      "gap": 4
+     },
+     "cardBox": {
+      "padding": 20,
+      "radius": 20,
+      "title": 16,
+      "rowH": 34,
+      "rowFont": 16,
+      "gap": 6
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 20
+     },
+     "arrow": [
+      84,
+      41
+     ],
+     "gaps": [
+      44,
+      44
+     ],
+     "camera": {
+      "w": 97.5,
+      "h": 75,
+      "left": -94,
+      "top": 141,
+      "onScreen": true
+     },
+     "shadows": [
+      true,
+      true
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 940,
+     "minCardFont": 16
+    }
+   },
+   {
+    "name": "compact row: board 300 × 356 = card 300 × 356, card dishes 16px (≥ 16), Place order 19px/700, camera on screen (-94/141 from the board)",
+    "ok": true,
+    "detail": {
+     "board": [
+      300,
+      356
+     ],
+     "card": [
+      300,
+      356
+     ],
+     "framePadding": 12,
+     "boardPadding": [
+      19,
+      21
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 122,
+     "dishes": {
+      "size": 23,
+      "lineHeight": 28,
+      "gap": 4
+     },
+     "cardBox": {
+      "padding": 20,
+      "radius": 20,
+      "title": 16,
+      "rowH": 34,
+      "rowFont": 16,
+      "gap": 6
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 20
+     },
+     "arrow": [
+      84,
+      41
+     ],
+     "gaps": [
+      44,
+      44
+     ],
+     "camera": {
+      "w": 97.5,
+      "h": 75,
+      "left": -94,
+      "top": 141,
+      "onScreen": true
+     },
+     "shadows": [
+      true,
+      true
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 940,
+     "minCardFont": 16
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "six dishes on both faces (Classic Burger, Loaded Fries, Taco Trio, Corn Dog, Churro Bites, Onion Rings), card titled \"YOUR MENU\", no Monster / Crunchy / ONLINE / Chips (0), no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "board": [
+      280,
+      370
+     ],
+     "card": [
+      280,
+      370
+     ],
+     "framePadding": 14,
+     "boardPadding": [
+      18,
+      22
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 120,
+     "dishes": {
+      "size": 24,
+      "lineHeight": 29,
+      "gap": 3
+     },
+     "cardBox": {
+      "padding": 18,
+      "radius": 20,
+      "title": 16,
+      "rowH": 36,
+      "rowFont": 16,
+      "gap": 6
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 20
+     },
+     "arrow": null,
+     "gaps": null,
+     "camera": {
+      "w": 72,
+      "h": 55,
+      "left": -10,
+      "top": -36,
+      "onScreen": true
+     },
+     "shadows": [
+      false,
+      false
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 390,
+     "minCardFont": 16
+    }
+   },
+   {
+    "name": "phone flip stage 280 × 370, 40px above it (mockup: 280 × 370, 40px); rows 36px, Place order 46px 19px/700",
+    "ok": true,
+    "detail": {
+     "st": {
+      "w": 280,
+      "h": 370,
+      "mt": 40
+     },
+     "m": {
+      "board": [
+       280,
+       370
+      ],
+      "card": [
+       280,
+       370
+      ],
+      "framePadding": 14,
+      "boardPadding": [
+       18,
+       22
+      ],
+      "menu": {
+       "size": 36,
+       "weight": 700,
+       "caveat": true
+      },
+      "underline": 120,
+      "dishes": {
+       "size": 24,
+       "lineHeight": 29,
+       "gap": 3
+      },
+      "cardBox": {
+       "padding": 18,
+       "radius": 20,
+       "title": 16,
+       "rowH": 36,
+       "rowFont": 16,
+       "gap": 6
+      },
+      "order": {
+       "h": 46,
+       "size": 19,
+       "weight": 700,
+       "bottomGap": 20
+      },
+      "arrow": null,
+      "gaps": null,
+      "camera": {
+       "w": 72,
+       "h": 55,
+       "left": -10,
+       "top": -36,
+       "onScreen": true
+      },
+      "shadows": [
+       false,
+       false
+      ],
+      "boardDishes": [
+       "Classic Burger",
+       "Loaded Fries",
+       "Taco Trio",
+       "Corn Dog",
+       "Churro Bites",
+       "Onion Rings"
+      ],
+      "cardDishes": [
+       "Classic Burger",
+       "Loaded Fries",
+       "Taco Trio",
+       "Corn Dog",
+       "Churro Bites",
+       "Onion Rings"
+      ],
+      "cardTitle": "YOUR MENU",
+      "banned": [],
+      "sw": 390,
+      "minCardFont": 16
+     }
+    }
+   },
+   {
+    "name": "rows start 3750, 3870, 3990, 4110, 4230, 4350ms (from 3.75s, 0.12s apart); Place order 4570ms — 220ms after the last row (220)",
+    "ok": true,
+    "detail": {
+     "d": {
+      "rows": [
+       3750,
+       3870,
+       3990,
+       4110,
+       4230,
+       4350
+      ],
+      "order": 4570
+     },
+     "want": [
+      3750,
+      3870,
+      3990,
+      4110,
+      4230,
+      4350
+     ]
+    }
+   },
+   {
+    "name": "time slots on one row (255 of 287px), 15.0px text (≥ 13), 34px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 255,
+     "room": 287,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons beside the title in 44px tiles: beside/44, beside/44, beside/44, beside/44, beside/44, beside/44; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "Ordering paused (34px) and the capacity boxes (34px) as tall as a time slot (34px)",
+    "ok": true,
+    "detail": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    }
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 14.1px, 0 logo(s); \"Instagram\" shown 14.1px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 14.1,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 14.1,
+      "logos": 0
+     }
+    ]
+   }
+  ],
+  "webkit 320": [
+   {
+    "name": "six dishes on both faces (Classic Burger, Loaded Fries, Taco Trio, Corn Dog, Churro Bites, Onion Rings), card titled \"YOUR MENU\", no Monster / Crunchy / ONLINE / Chips (0), no sideways scroll (320)",
+    "ok": true,
+    "detail": {
+     "board": [
+      280,
+      370
+     ],
+     "card": [
+      280,
+      370
+     ],
+     "framePadding": 14,
+     "boardPadding": [
+      18,
+      22
+     ],
+     "menu": {
+      "size": 36,
+      "weight": 700,
+      "caveat": true
+     },
+     "underline": 120,
+     "dishes": {
+      "size": 24,
+      "lineHeight": 29,
+      "gap": 3
+     },
+     "cardBox": {
+      "padding": 18,
+      "radius": 20,
+      "title": 16,
+      "rowH": 36,
+      "rowFont": 16,
+      "gap": 6
+     },
+     "order": {
+      "h": 46,
+      "size": 19,
+      "weight": 700,
+      "bottomGap": 20
+     },
+     "arrow": null,
+     "gaps": null,
+     "camera": {
+      "w": 72,
+      "h": 55,
+      "left": -10,
+      "top": -36,
+      "onScreen": true
+     },
+     "shadows": [
+      false,
+      false
+     ],
+     "boardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardDishes": [
+      "Classic Burger",
+      "Loaded Fries",
+      "Taco Trio",
+      "Corn Dog",
+      "Churro Bites",
+      "Onion Rings"
+     ],
+     "cardTitle": "YOUR MENU",
+     "banned": [],
+     "sw": 320,
+     "minCardFont": 16
+    }
+   },
+   {
+    "name": "phone flip stage 280 × 370, 40px above it (mockup: 280 × 370, 40px); rows 36px, Place order 46px 19px/700",
+    "ok": true,
+    "detail": {
+     "st": {
+      "w": 280,
+      "h": 370,
+      "mt": 40
+     },
+     "m": {
+      "board": [
+       280,
+       370
+      ],
+      "card": [
+       280,
+       370
+      ],
+      "framePadding": 14,
+      "boardPadding": [
+       18,
+       22
+      ],
+      "menu": {
+       "size": 36,
+       "weight": 700,
+       "caveat": true
+      },
+      "underline": 120,
+      "dishes": {
+       "size": 24,
+       "lineHeight": 29,
+       "gap": 3
+      },
+      "cardBox": {
+       "padding": 18,
+       "radius": 20,
+       "title": 16,
+       "rowH": 36,
+       "rowFont": 16,
+       "gap": 6
+      },
+      "order": {
+       "h": 46,
+       "size": 19,
+       "weight": 700,
+       "bottomGap": 20
+      },
+      "arrow": null,
+      "gaps": null,
+      "camera": {
+       "w": 72,
+       "h": 55,
+       "left": -10,
+       "top": -36,
+       "onScreen": true
+      },
+      "shadows": [
+       false,
+       false
+      ],
+      "boardDishes": [
+       "Classic Burger",
+       "Loaded Fries",
+       "Taco Trio",
+       "Corn Dog",
+       "Churro Bites",
+       "Onion Rings"
+      ],
+      "cardDishes": [
+       "Classic Burger",
+       "Loaded Fries",
+       "Taco Trio",
+       "Corn Dog",
+       "Churro Bites",
+       "Onion Rings"
+      ],
+      "cardTitle": "YOUR MENU",
+      "banned": [],
+      "sw": 320,
+      "minCardFont": 16
+     }
+    }
+   },
+   {
+    "name": "time slots on one row (235 of 243px), 13.0px text (≥ 13), 32px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 13,
+     "h": 32,
+     "width": 235,
+     "room": 243,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons beside the title in 44px tiles: beside/44, beside/44, beside/44, beside/44, beside/44, beside/44; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "Ordering paused (32px) and the capacity boxes (32px) as tall as a time slot (32px)",
+    "ok": true,
+    "detail": {
+     "slot": 32,
+     "paused": 32,
+     "box": 32
+    }
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 11.1px, 0 logo(s); \"Instagram\" shown 11.1px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 11.1,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 11.1,
+      "logos": 0
+     }
+    ]
+   }
+  ],
+  "webkit 360": [
+   {
+    "name": "time slots on one row (255 of 261px), 15.0px text (≥ 13), 34px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 255,
+     "room": 261,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons beside the title in 44px tiles: beside/44, beside/44, beside/44, beside/44, beside/44, beside/44; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "Ordering paused (34px) and the capacity boxes (34px) as tall as a time slot (34px)",
+    "ok": true,
+    "detail": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    }
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 12.8px, 0 logo(s); \"Instagram\" shown 12.8px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 12.8,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 12.8,
+      "logos": 0
+     }
+    ]
+   }
+  ],
+  "webkit 759": [
+   {
+    "name": "time slots on one row (293 of 605px), 15.0px text (≥ 13), 34px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 605,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons beside the title in 44px tiles: beside/44, beside/44, beside/44, beside/44, beside/44, beside/44; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "Ordering paused (34px) and the capacity boxes (34px) as tall as a time slot (34px)",
+    "ok": true,
+    "detail": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    }
+   }
+  ],
+  "webkit 760": [
+   {
+    "name": "time slots on one row (242 of 250px), 13.7px text (≥ 13), 32px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 13.692602,
+     "h": 32,
+     "width": 242,
+     "room": 250,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons above the title (No signal beside): above/56, above/56, above/56, above/56, above/56, beside/64; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 29px, 0 logo(s); \"Instagram\" shown 29px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 29,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 29,
+      "logos": 0
+     }
+    ]
+   }
+  ],
+  "webkit 1200": [
+   {
+    "name": "time slots on one row (293 of 424px), 15.0px text (≥ 13), 34px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 424,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons above the title (No signal beside): above/56, above/56, above/56, above/56, above/56, beside/64; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 14.6px, 0 logo(s); \"Instagram\" shown 14.6px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 14.6,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 14.6,
+      "logos": 0
+     }
+    ]
+   }
+  ],
+  "webkit 1920": [
+   {
+    "name": "time slots on one row (293 of 527px), 15.0px text (≥ 13), 34px tall, no wrap, all four shown",
+    "ok": true,
+    "detail": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 527,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "icons above the title (No signal beside): above/56, above/56, above/56, above/56, above/56, beside/64; WhatsApp paragraph above the bubbles: true",
+    "ok": true,
+    "detail": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ]
+   },
+   {
+    "name": "card titles keep every word whole (no hyphenation)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "share buttons fully visible in the final state, text only: \"Facebook\" shown 18.5px, 0 logo(s); \"Instagram\" shown 18.5px, 0 logo(s)",
+    "ok": true,
+    "detail": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     }
+    ]
+   }
+  ]
+ },
+ "evidence": {
+  "chromium 1440": {
+   "chalkboard": {
+    "board": [
+     320,
+     380
+    ],
+    "card": [
+     320,
+     380
+    ],
+    "framePadding": 13,
+    "boardPadding": [
+     20,
+     22
+    ],
+    "menu": {
+     "size": 38,
+     "weight": 700,
+     "caveat": true
+    },
+    "underline": 130,
+    "dishes": {
+     "size": 25,
+     "lineHeight": 30,
+     "gap": 4
+    },
+    "cardBox": {
+     "padding": 22,
+     "radius": 20,
+     "title": 16,
+     "rowH": 36,
+     "rowFont": 16,
+     "gap": 7
+    },
+    "order": {
+     "h": 46,
+     "size": 19,
+     "weight": 700,
+     "bottomGap": 22
+    },
+    "arrow": [
+     90,
+     44
+    ],
+    "gaps": [
+     48,
+     48
+    ],
+    "camera": {
+     "w": 104,
+     "h": 80,
+     "left": -100,
+     "top": 150,
+     "onScreen": true
+    },
+    "shadows": [
+     true,
+     true
+    ],
+    "boardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardTitle": "YOUR MENU",
+    "banned": [],
+    "sw": 1440,
+    "minCardFont": 16
+   },
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 527,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    },
+    "splitWords": []
+   },
+   "slots sequence": {
+    "armed": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "delays": [
+     0,
+     450,
+     900,
+     1350
+    ],
+    "early": [
+     0.26,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     [
+      "pillIn@0",
+      "deselect@2400"
+     ],
+     [
+      "pillIn@450",
+      "select@2400"
+     ],
+     [
+      "pillIn@900"
+     ],
+     []
+    ],
+    "final": {
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "selected": true,
+     "full": true,
+     "strike": 1
+    },
+    "row1GapMs": 2851
+   }
+  },
+  "chromium 1100": {
+   "chalkboard": {
+    "board": [
+     300,
+     356
+    ],
+    "card": [
+     300,
+     356
+    ],
+    "framePadding": 12,
+    "boardPadding": [
+     19,
+     21
+    ],
+    "menu": {
+     "size": 36,
+     "weight": 700,
+     "caveat": true
+    },
+    "underline": 122,
+    "dishes": {
+     "size": 23,
+     "lineHeight": 28,
+     "gap": 4
+    },
+    "cardBox": {
+     "padding": 20,
+     "radius": 20,
+     "title": 16,
+     "rowH": 34,
+     "rowFont": 16,
+     "gap": 6
+    },
+    "order": {
+     "h": 46,
+     "size": 19,
+     "weight": 700,
+     "bottomGap": 20
+    },
+    "arrow": [
+     84,
+     41
+    ],
+    "gaps": [
+     44,
+     44
+    ],
+    "camera": {
+     "w": 97.5,
+     "h": 75,
+     "left": -94,
+     "top": 141,
+     "onScreen": true
+    },
+    "shadows": [
+     true,
+     true
+    ],
+    "boardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardTitle": "YOUR MENU",
+    "banned": [],
+    "sw": 1100,
+    "minCardFont": 16
+   }
+  },
+  "chromium 940": {
+   "chalkboard": {
+    "board": [
+     300,
+     356
+    ],
+    "card": [
+     300,
+     356
+    ],
+    "framePadding": 12,
+    "boardPadding": [
+     19,
+     21
+    ],
+    "menu": {
+     "size": 36,
+     "weight": 700,
+     "caveat": true
+    },
+    "underline": 122,
+    "dishes": {
+     "size": 23,
+     "lineHeight": 28,
+     "gap": 4
+    },
+    "cardBox": {
+     "padding": 20,
+     "radius": 20,
+     "title": 16,
+     "rowH": 34,
+     "rowFont": 16,
+     "gap": 6
+    },
+    "order": {
+     "h": 46,
+     "size": 19,
+     "weight": 700,
+     "bottomGap": 20
+    },
+    "arrow": [
+     84,
+     41
+    ],
+    "gaps": [
+     44,
+     44
+    ],
+    "camera": {
+     "w": 97.5,
+     "h": 75,
+     "left": -94,
+     "top": 141,
+     "onScreen": true
+    },
+    "shadows": [
+     true,
+     true
+    ],
+    "boardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardTitle": "YOUR MENU",
+    "banned": [],
+    "sw": 940,
+    "minCardFont": 16
+   }
+  },
+  "chromium 390": {
+   "chalkboard": {
+    "board": [
+     280,
+     370
+    ],
+    "card": [
+     280,
+     370
+    ],
+    "framePadding": 14,
+    "boardPadding": [
+     18,
+     22
+    ],
+    "menu": {
+     "size": 36,
+     "weight": 700,
+     "caveat": true
+    },
+    "underline": 120,
+    "dishes": {
+     "size": 24,
+     "lineHeight": 29,
+     "gap": 3
+    },
+    "cardBox": {
+     "padding": 18,
+     "radius": 20,
+     "title": 16,
+     "rowH": 36,
+     "rowFont": 16,
+     "gap": 6
+    },
+    "order": {
+     "h": 46,
+     "size": 19,
+     "weight": 700,
+     "bottomGap": 20
+    },
+    "arrow": null,
+    "gaps": null,
+    "camera": {
+     "w": 72,
+     "h": 55,
+     "left": -10,
+     "top": -36,
+     "onScreen": true
+    },
+    "shadows": [
+     false,
+     false
+    ],
+    "boardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardTitle": "YOUR MENU",
+    "banned": [],
+    "sw": 390,
+    "minCardFont": 16
+   },
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 255,
+     "room": 287,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 14.1,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 14.1,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    },
+    "splitWords": []
+   }
+  },
+  "chromium 320": {
+   "chalkboard": {
+    "board": [
+     280,
+     370
+    ],
+    "card": [
+     280,
+     370
+    ],
+    "framePadding": 14,
+    "boardPadding": [
+     18,
+     22
+    ],
+    "menu": {
+     "size": 36,
+     "weight": 700,
+     "caveat": true
+    },
+    "underline": 120,
+    "dishes": {
+     "size": 24,
+     "lineHeight": 29,
+     "gap": 3
+    },
+    "cardBox": {
+     "padding": 18,
+     "radius": 20,
+     "title": 16,
+     "rowH": 36,
+     "rowFont": 16,
+     "gap": 6
+    },
+    "order": {
+     "h": 46,
+     "size": 19,
+     "weight": 700,
+     "bottomGap": 20
+    },
+    "arrow": null,
+    "gaps": null,
+    "camera": {
+     "w": 72,
+     "h": 55,
+     "left": -10,
+     "top": -36,
+     "onScreen": true
+    },
+    "shadows": [
+     false,
+     false
+    ],
+    "boardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardTitle": "YOUR MENU",
+    "banned": [],
+    "sw": 320,
+    "minCardFont": 16
+   },
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 13,
+     "h": 32,
+     "width": 235,
+     "room": 243,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 11.1,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 11.1,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 32,
+     "paused": 32,
+     "box": 32
+    },
+    "splitWords": []
+   }
+  },
+  "chromium 360": {
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 255,
+     "room": 261,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 12.8,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 12.8,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    },
+    "splitWords": []
+   }
+  },
+  "chromium 759": {
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 605,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 29.7,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 29.7,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    },
+    "splitWords": []
+   }
+  },
+  "chromium 760": {
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 13.6926,
+     "h": 32,
+     "width": 242,
+     "room": 250,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 29,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 29,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 32,
+     "paused": 32,
+     "box": 32
+    },
+    "splitWords": []
+   }
+  },
+  "chromium 1200": {
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 424,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 14.6,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 14.6,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    },
+    "splitWords": []
+   }
+  },
+  "chromium 1920": {
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 527,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    },
+    "splitWords": []
+   }
+  },
+  "webkit 1440": {
+   "chalkboard": {
+    "board": [
+     320,
+     380
+    ],
+    "card": [
+     320,
+     380
+    ],
+    "framePadding": 13,
+    "boardPadding": [
+     20,
+     22
+    ],
+    "menu": {
+     "size": 38,
+     "weight": 700,
+     "caveat": true
+    },
+    "underline": 130,
+    "dishes": {
+     "size": 25,
+     "lineHeight": 30,
+     "gap": 4
+    },
+    "cardBox": {
+     "padding": 22,
+     "radius": 20,
+     "title": 16,
+     "rowH": 36,
+     "rowFont": 16,
+     "gap": 7
+    },
+    "order": {
+     "h": 46,
+     "size": 19,
+     "weight": 700,
+     "bottomGap": 22
+    },
+    "arrow": [
+     90,
+     44
+    ],
+    "gaps": [
+     48,
+     48
+    ],
+    "camera": {
+     "w": 104,
+     "h": 80,
+     "left": -100,
+     "top": 150,
+     "onScreen": true
+    },
+    "shadows": [
+     true,
+     true
+    ],
+    "boardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardTitle": "YOUR MENU",
+    "banned": [],
+    "sw": 1440,
+    "minCardFont": 16
+   },
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 527,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    },
+    "splitWords": []
+   },
+   "slots sequence": {
+    "armed": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "delays": [
+     0,
+     450,
+     900,
+     1350
+    ],
+    "early": [
+     0.28,
+     0,
+     0,
+     0
+    ],
+    "steps": [
+     [
+      "pillIn@0",
+      "deselect@2400"
+     ],
+     [
+      "pillIn@450",
+      "select@2400"
+     ],
+     [
+      "pillIn@900"
+     ],
+     []
+    ],
+    "final": {
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "selected": true,
+     "full": true,
+     "strike": 1
+    },
+    "row1GapMs": 2851
+   }
+  },
+  "webkit 1100": {
+   "chalkboard": {
+    "board": [
+     300,
+     356
+    ],
+    "card": [
+     300,
+     356
+    ],
+    "framePadding": 12,
+    "boardPadding": [
+     19,
+     21
+    ],
+    "menu": {
+     "size": 36,
+     "weight": 700,
+     "caveat": true
+    },
+    "underline": 122,
+    "dishes": {
+     "size": 23,
+     "lineHeight": 28,
+     "gap": 4
+    },
+    "cardBox": {
+     "padding": 20,
+     "radius": 20,
+     "title": 16,
+     "rowH": 34,
+     "rowFont": 16,
+     "gap": 6
+    },
+    "order": {
+     "h": 46,
+     "size": 19,
+     "weight": 700,
+     "bottomGap": 20
+    },
+    "arrow": [
+     84,
+     41
+    ],
+    "gaps": [
+     44,
+     44
+    ],
+    "camera": {
+     "w": 97.5,
+     "h": 75,
+     "left": -94,
+     "top": 141,
+     "onScreen": true
+    },
+    "shadows": [
+     true,
+     true
+    ],
+    "boardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardTitle": "YOUR MENU",
+    "banned": [],
+    "sw": 1100,
+    "minCardFont": 16
+   }
+  },
+  "webkit 940": {
+   "chalkboard": {
+    "board": [
+     300,
+     356
+    ],
+    "card": [
+     300,
+     356
+    ],
+    "framePadding": 12,
+    "boardPadding": [
+     19,
+     21
+    ],
+    "menu": {
+     "size": 36,
+     "weight": 700,
+     "caveat": true
+    },
+    "underline": 122,
+    "dishes": {
+     "size": 23,
+     "lineHeight": 28,
+     "gap": 4
+    },
+    "cardBox": {
+     "padding": 20,
+     "radius": 20,
+     "title": 16,
+     "rowH": 34,
+     "rowFont": 16,
+     "gap": 6
+    },
+    "order": {
+     "h": 46,
+     "size": 19,
+     "weight": 700,
+     "bottomGap": 20
+    },
+    "arrow": [
+     84,
+     41
+    ],
+    "gaps": [
+     44,
+     44
+    ],
+    "camera": {
+     "w": 97.5,
+     "h": 75,
+     "left": -94,
+     "top": 141,
+     "onScreen": true
+    },
+    "shadows": [
+     true,
+     true
+    ],
+    "boardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardTitle": "YOUR MENU",
+    "banned": [],
+    "sw": 940,
+    "minCardFont": 16
+   }
+  },
+  "webkit 390": {
+   "chalkboard": {
+    "board": [
+     280,
+     370
+    ],
+    "card": [
+     280,
+     370
+    ],
+    "framePadding": 14,
+    "boardPadding": [
+     18,
+     22
+    ],
+    "menu": {
+     "size": 36,
+     "weight": 700,
+     "caveat": true
+    },
+    "underline": 120,
+    "dishes": {
+     "size": 24,
+     "lineHeight": 29,
+     "gap": 3
+    },
+    "cardBox": {
+     "padding": 18,
+     "radius": 20,
+     "title": 16,
+     "rowH": 36,
+     "rowFont": 16,
+     "gap": 6
+    },
+    "order": {
+     "h": 46,
+     "size": 19,
+     "weight": 700,
+     "bottomGap": 20
+    },
+    "arrow": null,
+    "gaps": null,
+    "camera": {
+     "w": 72,
+     "h": 55,
+     "left": -10,
+     "top": -36,
+     "onScreen": true
+    },
+    "shadows": [
+     false,
+     false
+    ],
+    "boardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardTitle": "YOUR MENU",
+    "banned": [],
+    "sw": 390,
+    "minCardFont": 16
+   },
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 255,
+     "room": 287,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 14.1,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 14.1,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    },
+    "splitWords": []
+   }
+  },
+  "webkit 320": {
+   "chalkboard": {
+    "board": [
+     280,
+     370
+    ],
+    "card": [
+     280,
+     370
+    ],
+    "framePadding": 14,
+    "boardPadding": [
+     18,
+     22
+    ],
+    "menu": {
+     "size": 36,
+     "weight": 700,
+     "caveat": true
+    },
+    "underline": 120,
+    "dishes": {
+     "size": 24,
+     "lineHeight": 29,
+     "gap": 3
+    },
+    "cardBox": {
+     "padding": 18,
+     "radius": 20,
+     "title": 16,
+     "rowH": 36,
+     "rowFont": 16,
+     "gap": 6
+    },
+    "order": {
+     "h": 46,
+     "size": 19,
+     "weight": 700,
+     "bottomGap": 20
+    },
+    "arrow": null,
+    "gaps": null,
+    "camera": {
+     "w": 72,
+     "h": 55,
+     "left": -10,
+     "top": -36,
+     "onScreen": true
+    },
+    "shadows": [
+     false,
+     false
+    ],
+    "boardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardDishes": [
+     "Classic Burger",
+     "Loaded Fries",
+     "Taco Trio",
+     "Corn Dog",
+     "Churro Bites",
+     "Onion Rings"
+    ],
+    "cardTitle": "YOUR MENU",
+    "banned": [],
+    "sw": 320,
+    "minCardFont": 16
+   },
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 13,
+     "h": 32,
+     "width": 235,
+     "room": 243,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 11.1,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 11.1,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 32,
+     "paused": 32,
+     "box": 32
+    },
+    "splitWords": []
+   }
+  },
+  "webkit 360": {
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 255,
+     "room": 261,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 12.8,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 12.8,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    },
+    "splitWords": []
+   }
+  },
+  "webkit 759": {
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 605,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     },
+     {
+      "pos": "beside",
+      "tile": 44
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 29.7,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 29.7,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    },
+    "splitWords": []
+   }
+  },
+  "webkit 760": {
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 13.692602,
+     "h": 32,
+     "width": 242,
+     "room": 250,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 29,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 29,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 32,
+     "paused": 32,
+     "box": 32
+    },
+    "splitWords": []
+   }
+  },
+  "webkit 1200": {
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 424,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 14.6,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 14.6,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    },
+    "splitWords": []
+   }
+  },
+  "webkit 1920": {
+   "what it does": {
+    "slots": {
+     "oneRow": true,
+     "fits": true,
+     "font": 15,
+     "h": 34,
+     "width": 293,
+     "room": 527,
+     "wrap": "nowrap",
+     "shown": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "icons": [
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "above",
+      "tile": 56
+     },
+     {
+      "pos": "beside",
+      "tile": 64
+     }
+    ],
+    "whatsappTextFirst": true,
+    "nets": [
+     {
+      "text": "Facebook",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     },
+     {
+      "text": "Instagram",
+      "inside": true,
+      "cut": false,
+      "h": 18.5,
+      "logos": 0
+     }
+    ],
+    "heights": {
+     "slot": 34,
+     "paused": 34,
+     "box": 34
+    },
+    "splitWords": []
+   }
+  }
+ }
+}

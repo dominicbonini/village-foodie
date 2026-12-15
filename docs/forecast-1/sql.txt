@@ -1,0 +1,2699 @@
+-- forecast-1 — every SQL statement run for this prompt (29 November 2026), in order.
+-- Part 1: read-only statements run through the Supabase MCP (before the pre-flight).
+-- Part 2 onward: appended by scripts/forecast-1-proofs.cjs (every transaction ends in ROLLBACK) and by db-migrate.cjs's run.
+
+-- [MCP, read-only] existing triggers on the watched tables (result: none)
+select c.relname, t.tgname, pg_get_triggerdef(t.oid) from pg_trigger t join pg_class c on c.oid=t.tgrelid where not t.tgisinternal and c.relnamespace='public'::regnamespace and c.relname in ('event_item_stock','event_category_stock','event_option_stock','menu_items_db','menu_categories','modifier_options','bundles_db','truck_events','truck_vans','modifier_groups') order by 1,2;
+
+-- [MCP, read-only] test-kitchen's fixture rows (counts) and whether the log already exists
+select 'events' k, count(*)::text v from truck_events where truck_id='test-truck'
+union all select 'event_latest', (select id::text||' '||event_date||' '||status from truck_events where truck_id='test-truck' order by event_date desc limit 1)
+union all select 'items_active', count(*)::text from menu_items_db where truck_id='test-truck' and is_active
+union all select 'cats', count(*)::text from menu_categories where truck_id='test-truck'
+union all select 'groups', count(*)::text from modifier_groups where truck_id='test-truck'
+union all select 'options', count(*)::text from modifier_options o join modifier_groups g on g.id=o.group_id where g.truck_id='test-truck'
+union all select 'bundles', count(*)::text from bundles_db where truck_id='test-truck'
+union all select 'vans', count(*)::text from truck_vans where truck_id='test-truck'
+union all select 'eis', count(*)::text from event_item_stock where truck_id='test-truck'
+union all select 'ecs', count(*)::text from event_category_stock where truck_id='test-truck'
+union all select 'eos', count(*)::text from event_option_stock where truck_id='test-truck'
+union all select 'is_customer', is_customer::text from trucks where id='test-truck'
+union all select 'log_table_exists', (to_regclass('public.forecast_change_log') is not null)::text;
+
+-- [MCP, read-only] indexes on the tables the trigger looks up
+select tablename, indexdef from pg_indexes where schemaname='public' and tablename in ('menu_items_db','menu_categories','modifier_options','modifier_groups','event_item_stock','event_category_stock','event_option_stock') order by 1;
+
+-- [MCP, read-only] NOT NULL columns of the tables the proofs insert into
+select table_name, column_name, data_type, column_default from information_schema.columns where table_schema='public' and table_name in ('bundles_db','modifier_groups','modifier_options','event_option_stock','event_item_stock','event_category_stock') and is_nullable='NO' order by 1, ordinal_position;
+
+-- [MCP, read-only] the order path's write to truck_events
+select p.proname, pg_get_functiondef(p.oid) from pg_proc p where p.pronamespace='public'::regnamespace and p.proname='increment_event_order_counter';
+
+-- [MCP, read-only] Pizzeria Gusto's fingerprint BEFORE (21:24 UTC) — counts and md5 of its rows in every watched table
+select
+  (select count(*) from public.event_item_stock where truck_id = 'pizzeria-gusto')::int as eis,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.item_name), '')) from public.event_item_stock t where t.truck_id = 'pizzeria-gusto') as eis_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.category), '')) from public.event_category_stock t where t.truck_id = 'pizzeria-gusto') as ecs_md5,
+  (select count(*) from public.event_option_stock where truck_id = 'pizzeria-gusto')::int as eos,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_items_db t where t.truck_id = 'pizzeria-gusto') as items_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_categories t where t.truck_id = 'pizzeria-gusto') as cats_md5,
+  (select md5(coalesce(string_agg(o::text, '|' order by o.id), '')) from public.modifier_options o join public.modifier_groups g on g.id = o.group_id where g.truck_id = 'pizzeria-gusto') as options_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.bundles_db t where t.truck_id = 'pizzeria-gusto') as bundles_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_events t where t.truck_id = 'pizzeria-gusto') as events_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_vans t where t.truck_id = 'pizzeria-gusto') as vans_md5,
+  now() as read_at;
+select md5(coalesce(string_agg((to_jsonb(t) - 'last_heartbeat_at')::text, '|' order by t.id), '')) as vans_md5_without_heartbeat from public.truck_vans t where t.truck_id = 'pizzeria-gusto';
+
+
+-- ════ scripts/forecast-1-proofs.cjs --preflight — 2026-11-29T21:24:59.609Z ════
+
+-- [guard]
+set statement_timeout = '10s';
+
+-- [guard]
+set lock_timeout = '2s';
+
+-- [guard]
+select id, slug, is_customer from public.trucks where id = $1
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+set statement_timeout = '10s';
+
+-- [fingerprint-before]
+set lock_timeout = '2s';
+
+-- [fingerprint-before]
+begin;
+
+-- [fingerprint-before]
+set transaction read only;
+
+-- [fingerprint-before]
+select
+  (select count(*) from public.event_item_stock where truck_id = $1)::int as eis,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.item_name), '')) from public.event_item_stock t where t.truck_id = $1) as eis_md5,
+  (select count(*) from public.event_category_stock where truck_id = $1)::int as ecs,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.category), '')) from public.event_category_stock t where t.truck_id = $1) as ecs_md5,
+  (select count(*) from public.event_option_stock where truck_id = $1)::int as eos,
+  (select count(*) from public.menu_items_db where truck_id = $1)::int as items,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_items_db t where t.truck_id = $1) as items_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_categories t where t.truck_id = $1) as cats_md5,
+  (select count(*) from public.modifier_groups where truck_id = $1)::int as groups,
+  (select count(*) from public.modifier_options o join public.modifier_groups g on g.id = o.group_id where g.truck_id = $1)::int as options,
+  (select count(*) from public.bundles_db where truck_id = $1)::int as bundles,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_events t where t.truck_id = $1) as events_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_vans t where t.truck_id = $1) as vans_md5,
+  to_regclass('public.forecast_change_log') is not null as log_exists
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+rollback;
+
+-- [preflight]
+set statement_timeout = '10s';
+
+-- [preflight]
+set lock_timeout = '2s';
+
+-- [preflight]
+begin;
+
+-- [fixture]
+select event_id, item_name from public.event_item_stock where truck_id = $1 order by event_id, item_name limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select event_id, category from public.event_category_stock where truck_id = $1 order by event_id, category limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select id, name from public.menu_items_db where truck_id = $1 and is_active order by name limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select m.name from public.menu_items_db m where m.truck_id = $1 and m.is_active
+    and not exists (select 1 from public.event_item_stock s where s.event_id = $2 and s.item_name = m.name) order by m.name limit 2
+-- params ["test-truck","02f3cc81-b97d-4481-ae06-6dec6a2c2e4c"];
+
+-- [fixture]
+select id, name from public.menu_categories where truck_id = $1 order by sort_order, id limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select id from public.truck_vans where truck_id = $1 order by created_at, id limit 1
+-- params ["test-truck"];
+
+-- [timing-without the triggers]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update public.event_item_stock set available = not available where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style'; end loop;
+  raise notice 'TIMING % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing-without the triggers]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update public.event_item_stock set no_item_cap = not no_item_cap where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style'; end loop;
+  raise notice 'TIMING % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing-without the triggers]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop perform public.increment_event_order_counter('02f3cc81-b97d-4481-ae06-6dec6a2c2e4c'); end loop;
+  raise notice 'TIMING % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing-without the triggers]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update public.event_item_stock set available = not available where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style'; end loop;
+  raise notice 'TIMING % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing-without the triggers]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update public.event_item_stock set no_item_cap = not no_item_cap where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style'; end loop;
+  raise notice 'TIMING % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing-without the triggers]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop perform public.increment_event_order_counter('02f3cc81-b97d-4481-ae06-6dec6a2c2e4c'); end loop;
+  raise notice 'TIMING % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [migration]
+create table public.forecast_change_log (
+  id          bigint generated always as identity primary key,
+  truck_id    text,
+  event_id    uuid,
+  kind        text not null check (kind in ('dish_stock', 'category_stock', 'option_stock', 'dish_default', 'category_default',
+                'option_default', 'dish_rename', 'dish_active', 'option_rename', 'option_delete', 'deal_rename', 'market_pause', 'van_pause')),
+  ref_id      uuid,
+  ref_name    text,
+  old_value   jsonb,
+  new_value   jsonb,
+  changed_at  timestamptz not null default now()
+);
+comment on table public.forecast_change_log is 'forecast-1 (29 Nov 2026): what changed and when, for the forecast — per-market sold-outs and stock limits, menu default limits, renames, switch-offs, option deletions, pauses. Written only by public.forecast_log_change(); truck_id is NULL only for an option deleted together with its group.';
+create index forecast_change_log_truck_event_at on public.forecast_change_log (truck_id, event_id, changed_at);
+alter table public.forecast_change_log enable row level security;
+revoke all on public.forecast_change_log from public, anon, authenticated;
+revoke all on sequence public.forecast_change_log_id_seq from public, anon, authenticated;
+
+create function public.forecast_log_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  o jsonb;
+  n jsonb;
+  r jsonb;
+  v_truck text;
+  v_event uuid;
+  v_ref uuid;
+  v_name text;
+begin
+  begin
+    if tg_op in ('UPDATE', 'DELETE') then o := to_jsonb(old); end if;
+    if tg_op in ('INSERT', 'UPDATE') then n := to_jsonb(new); end if;
+    r := coalesce(n, o);
+    v_truck := r ->> 'truck_id';
+
+    if tg_table_name in ('event_item_stock', 'event_category_stock', 'event_option_stock') then
+      v_event := (r ->> 'event_id')::uuid;
+      if tg_table_name = 'event_item_stock' then
+        v_name := r ->> 'item_name';
+        select m.id into v_ref from public.menu_items_db m
+         where m.truck_id = v_truck and m.name = v_name order by m.is_active desc nulls last limit 1;
+      elsif tg_table_name = 'event_category_stock' then
+        v_name := r ->> 'category';
+        select c.id into v_ref from public.menu_categories c
+         where c.truck_id = v_truck and lower(c.name) = lower(v_name) order by c.is_active desc nulls last limit 1;
+      else
+        v_ref := (r ->> 'option_id')::uuid;
+        select mo.name into v_name from public.modifier_options mo where mo.id = v_ref;
+      end if;
+      insert into public.forecast_change_log (truck_id, event_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, v_event,
+              case tg_table_name when 'event_item_stock' then 'dish_stock' when 'event_category_stock' then 'category_stock' else 'option_stock' end,
+              v_ref, v_name,
+              case when o is not null then jsonb_build_object('available', o -> 'available', 'stock_count', o -> 'stock_count') end,
+              case when n is not null then jsonb_build_object('available', n -> 'available', 'stock_count', n -> 'stock_count') end);
+
+    elsif tg_table_name = 'menu_items_db' then
+      v_ref := (r ->> 'id')::uuid;
+      if (o -> 'default_stock') is distinct from (n -> 'default_stock') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_default', v_ref, n ->> 'name', o -> 'default_stock', n -> 'default_stock');
+      end if;
+      if (o -> 'name') is distinct from (n -> 'name') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_rename', v_ref, n ->> 'name', o -> 'name', n -> 'name');
+      end if;
+      if (o -> 'is_active') is distinct from (n -> 'is_active') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_active', v_ref, n ->> 'name', o -> 'is_active', n -> 'is_active');
+      end if;
+
+    elsif tg_table_name = 'menu_categories' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'category_default', (r ->> 'id')::uuid, r ->> 'name', o -> 'default_stock', n -> 'default_stock');
+
+    elsif tg_table_name = 'modifier_options' then
+      v_ref := (r ->> 'id')::uuid;
+      select g.truck_id into v_truck from public.modifier_groups g where g.id = (r ->> 'group_id')::uuid;
+      if tg_op = 'DELETE' then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'option_delete', v_ref, o ->> 'name',
+                jsonb_build_object('name', o -> 'name', 'group_id', o -> 'group_id', 'available', o -> 'available', 'stock_count', o -> 'stock_count'), null);
+      else
+        if (o -> 'available') is distinct from (n -> 'available') or (o -> 'stock_count') is distinct from (n -> 'stock_count') then
+          insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+          values (v_truck, 'option_default', v_ref, n ->> 'name',
+                  jsonb_build_object('available', o -> 'available', 'stock_count', o -> 'stock_count'),
+                  jsonb_build_object('available', n -> 'available', 'stock_count', n -> 'stock_count'));
+        end if;
+        if (o -> 'name') is distinct from (n -> 'name') then
+          insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+          values (v_truck, 'option_rename', v_ref, n ->> 'name', o -> 'name', n -> 'name');
+        end if;
+      end if;
+
+    elsif tg_table_name = 'bundles_db' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'deal_rename', (r ->> 'id')::uuid, n ->> 'name', o -> 'name', n -> 'name');
+
+    elsif tg_table_name = 'truck_events' then
+      insert into public.forecast_change_log (truck_id, event_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, (r ->> 'id')::uuid, 'market_pause', (r ->> 'van_id')::uuid, r ->> 'venue_name',
+              jsonb_build_object('paused_until', o -> 'paused_until', 'online_paused_until', o -> 'online_paused_until'),
+              jsonb_build_object('paused_until', n -> 'paused_until', 'online_paused_until', n -> 'online_paused_until'));
+
+    elsif tg_table_name = 'truck_vans' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'van_pause', (r ->> 'id')::uuid, r ->> 'name',
+              jsonb_build_object('paused_until', o -> 'paused_until', 'online_paused_until', o -> 'online_paused_until'),
+              jsonb_build_object('paused_until', n -> 'paused_until', 'online_paused_until', n -> 'online_paused_until'));
+    end if;
+  exception when others then
+    
+    raise warning 'forecast_log_change: not logged (% % on %: % %)', tg_when, tg_op, tg_table_name, sqlstate, left(sqlerrm, 200);
+  end;
+  return null;
+end;
+$$;
+comment on function public.forecast_log_change() is 'forecast-1: AFTER row trigger for public.forecast_change_log. Never fails the write: on any error it raises a WARNING and returns.';
+revoke all on function public.forecast_log_change() from public, anon, authenticated;
+
+
+create trigger forecast_log_ins after insert on public.event_item_stock for each row
+  when (new.available is false or new.stock_count is not null) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of available, stock_count on public.event_item_stock for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count) execute function public.forecast_log_change();
+create trigger forecast_log_del after delete on public.event_item_stock for each row
+  when (old.available is false or old.stock_count is not null) execute function public.forecast_log_change();
+
+create trigger forecast_log_ins after insert on public.event_category_stock for each row
+  when (new.available is false or new.stock_count is not null) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of available, stock_count on public.event_category_stock for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count) execute function public.forecast_log_change();
+create trigger forecast_log_del after delete on public.event_category_stock for each row
+  when (old.available is false or old.stock_count is not null) execute function public.forecast_log_change();
+
+create trigger forecast_log_ins after insert on public.event_option_stock for each row
+  when (new.available is not null or new.stock_count is not null) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of available, stock_count on public.event_option_stock for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count) execute function public.forecast_log_change();
+create trigger forecast_log_del after delete on public.event_option_stock for each row
+  when (old.available is not null or old.stock_count is not null) execute function public.forecast_log_change();
+
+
+create trigger forecast_log_upd after update of default_stock, name, is_active on public.menu_items_db for each row
+  when (old.default_stock is distinct from new.default_stock or old.name is distinct from new.name or old.is_active is distinct from new.is_active)
+  execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of default_stock on public.menu_categories for each row
+  when (old.default_stock is distinct from new.default_stock) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of available, stock_count, name on public.modifier_options for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count or old.name is distinct from new.name)
+  execute function public.forecast_log_change();
+create trigger forecast_log_del after delete on public.modifier_options for each row execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of name on public.bundles_db for each row
+  when (old.name is distinct from new.name) execute function public.forecast_log_change();
+
+
+create trigger forecast_log_upd after update of paused_until, online_paused_until on public.truck_events for each row
+  when (old.paused_until is distinct from new.paused_until or old.online_paused_until is distinct from new.online_paused_until)
+  execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of paused_until, online_paused_until on public.truck_vans for each row
+  when (old.paused_until is distinct from new.paused_until or old.online_paused_until is distinct from new.online_paused_until)
+  execute function public.forecast_log_change();
+
+-- [check]
+select count(*)::int as n from public.forecast_change_log;
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_stock update (available)]
+update public.event_item_stock set available = not available where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style';
+
+-- [dish_stock update (available)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["0"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_stock update (stock_count)]
+update public.event_item_stock set stock_count = coalesce(stock_count, 0) + 7 where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style';
+
+-- [dish_stock update (stock_count)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["1"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_stock insert (sold out)]
+insert into public.event_item_stock (truck_id, event_id, item_name, available, stock_count) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'Buscaiola', false, null);
+
+-- [dish_stock insert (sold out)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["2"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_stock insert that says nothing (available true, no limit)]
+insert into public.event_item_stock (truck_id, event_id, item_name, available, stock_count) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'Campagnola', true, null);
+
+-- [dish_stock insert that says nothing (available true, no limit)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["3"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_stock delete (the sold-out row)]
+delete from public.event_item_stock where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Buscaiola';
+
+-- [dish_stock delete (the sold-out row)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["3"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_stock delete that says nothing]
+delete from public.event_item_stock where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Campagnola';
+
+-- [dish_stock delete that says nothing]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["4"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [category_stock update]
+update public.event_category_stock set stock_count = coalesce(stock_count, 0) + 3, available = not available where event_id = '23e396db-e90b-4a1b-9558-dabeefe99455' and category = 'Starters';
+
+-- [category_stock update]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["4"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [category_stock insert + delete]
+insert into public.event_category_stock (truck_id, event_id, category, available) values ('test-truck', '23e396db-e90b-4a1b-9558-dabeefe99455', 'forecast-1 proof category', false);
+delete from public.event_category_stock where event_id = '23e396db-e90b-4a1b-9558-dabeefe99455' and category = 'forecast-1 proof category';
+
+-- [category_stock insert + delete]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["5"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option setup]
+insert into public.modifier_groups (truck_id, name) values ('test-truck', 'forecast-1 proof group') returning id;
+
+-- [option setup]
+insert into public.modifier_options (group_id, name, price_adjustment) values ('5c9196e3-3d1e-40f4-8911-0f4739ea9665', 'forecast-1 proof option', 0.5) returning id;
+
+-- [option setup]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["7"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_stock insert (sold out at this market)]
+insert into public.event_option_stock (truck_id, event_id, option_id, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'c823fb23-eea5-4abd-ba9c-c5ea4f69d1b3', false);
+
+-- [option_stock insert (sold out at this market)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["7"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_stock update (stock_count)]
+update public.event_option_stock set stock_count = 3 where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and option_id = 'c823fb23-eea5-4abd-ba9c-c5ea4f69d1b3';
+
+-- [option_stock update (stock_count)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["8"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_stock delete]
+delete from public.event_option_stock where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and option_id = 'c823fb23-eea5-4abd-ba9c-c5ea4f69d1b3';
+
+-- [option_stock delete]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["9"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_stock insert that says nothing (follow the menu)]
+insert into public.event_option_stock (truck_id, event_id, option_id) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'c823fb23-eea5-4abd-ba9c-c5ea4f69d1b3');
+delete from public.event_option_stock where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and option_id = 'c823fb23-eea5-4abd-ba9c-c5ea4f69d1b3';
+
+-- [option_stock insert that says nothing (follow the menu)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["10"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_default]
+update public.menu_items_db set default_stock = coalesce(default_stock, 0) + 5 where id = 'a6239d76-c87d-43dc-8e75-7529bbae805c';
+
+-- [dish_default]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["10"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_rename]
+update public.menu_items_db set name = name || ' (forecast-1 proof)' where id = 'a6239d76-c87d-43dc-8e75-7529bbae805c';
+
+-- [dish_rename]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["11"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_active]
+update public.menu_items_db set is_active = false where id = 'a6239d76-c87d-43dc-8e75-7529bbae805c';
+
+-- [dish_active]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["12"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [one update changing all three (Menu's upsert_item writes every column)]
+update public.menu_items_db set name = 'Buscaiola', default_stock = null, is_active = true, updated_at = now() where id = 'a6239d76-c87d-43dc-8e75-7529bbae805c';
+
+-- [one update changing all three (Menu's upsert_item writes every column)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["13"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [category_default]
+update public.menu_categories set default_stock = coalesce(default_stock, 0) + 4 where id = '0662c2a3-73c6-4101-a132-a6a06d301de7';
+
+-- [category_default]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["16"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_default]
+update public.modifier_options set available = false, stock_count = 4 where id = 'c823fb23-eea5-4abd-ba9c-c5ea4f69d1b3';
+
+-- [option_default]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["17"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_rename]
+update public.modifier_options set name = 'forecast-1 proof option, renamed' where id = 'c823fb23-eea5-4abd-ba9c-c5ea4f69d1b3';
+
+-- [option_rename]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["18"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_delete]
+delete from public.modifier_options where id = 'c823fb23-eea5-4abd-ba9c-c5ea4f69d1b3';
+
+-- [option_delete]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["19"];
+
+-- [option setup]
+insert into public.modifier_options (group_id, name) values ('5c9196e3-3d1e-40f4-8911-0f4739ea9665', 'forecast-1 proof option 2') returning id;
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_delete through its group's deletion (cascade)]
+delete from public.modifier_groups where id = '5c9196e3-3d1e-40f4-8911-0f4739ea9665';
+
+-- [option_delete through its group's deletion (cascade)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["20"];
+
+-- [deal setup]
+insert into public.bundles_db (truck_id, name, bundle_price) values ('test-truck', 'forecast-1 proof deal', 9.5) returning id;
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [deal_rename]
+update public.bundles_db set name = 'forecast-1 proof deal, renamed' where id = '86bbf8b1-7cce-46cb-a475-88c530cb45d7';
+
+-- [deal_rename]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["21"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [market_pause (paused_until)]
+update public.truck_events set paused_until = now() + interval '15 minutes' where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [market_pause (paused_until)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["22"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [market_pause (online_paused_until)]
+update public.truck_events set online_paused_until = now() + interval '10 minutes' where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [market_pause (online_paused_until)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["23"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [van_pause]
+update public.truck_vans set paused_until = now() + interval '5 minutes', online_paused_until = now() + interval '5 minutes' where id = '8e38901e-113f-42fc-ac60-11cf1360212b';
+
+-- [van_pause]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["24"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [menu item: upsert_item-shaped update, same name / limit / switch, new description]
+update public.menu_items_db set name = name, default_stock = default_stock, is_active = is_active, description = coalesce(description, '') || '', price = price, updated_at = now() where id = 'a6239d76-c87d-43dc-8e75-7529bbae805c';
+
+-- [menu item: upsert_item-shaped update, same name / limit / switch, new description]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish stock: same values, plus the unwatched no_item_cap]
+update public.event_item_stock set available = available, stock_count = stock_count, no_item_cap = not no_item_cap where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style';
+
+-- [dish stock: same values, plus the unwatched no_item_cap]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish stock: the dashboard's upsert (set_item_availability) with the value it already has]
+insert into public.event_item_stock as s (truck_id, event_id, item_name, available)
+  select truck_id, event_id, item_name, available from public.event_item_stock where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style'
+  on conflict (event_id, item_name) do update set truck_id = excluded.truck_id, available = excluded.available;
+
+-- [dish stock: the dashboard's upsert (set_item_availability) with the value it already has]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [the order path: increment_event_order_counter on the market]
+select public.increment_event_order_counter('02f3cc81-b97d-4481-ae06-6dec6a2c2e4c');
+
+-- [the order path: increment_event_order_counter on the market]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [market: notes and updated_at]
+update public.truck_events set notes = notes, updated_at = now() where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [market: notes and updated_at]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [van: the heartbeat]
+update public.truck_vans set last_heartbeat_at = now() where id = '8e38901e-113f-42fc-ac60-11cf1360212b';
+
+-- [van: the heartbeat]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [category: sort order]
+update public.menu_categories set sort_order = sort_order where id = '0662c2a3-73c6-4101-a132-a6a06d301de7';
+
+-- [category: sort order]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [deal: price]
+update public.bundles_db set bundle_price = 10 where id = '86bbf8b1-7cce-46cb-a475-88c530cb45d7';
+
+-- [deal: price]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [enforce setup]
+update public.event_item_stock set available = true where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style';
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [enforce]
+set local role service_role;
+
+-- [enforce: markUnavailable, existing row]
+update public.event_item_stock set available = false where truck_id = 'test-truck' and event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style';
+
+-- [enforce: markUnavailable, new row]
+insert into public.event_item_stock (truck_id, event_id, item_name, available, stock_count) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'Buscaiola', false, null);
+
+-- [enforce]
+reset role;
+
+-- [enforce]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["26"];
+
+-- [failure]
+alter table public.forecast_change_log rename to forecast_change_log_away;
+
+-- [failure: stock write]
+update public.event_item_stock set available = not available where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style' returning available;
+
+-- [failure: menu write]
+update public.menu_items_db set name = name || ' (failure proof)' where id = 'a6239d76-c87d-43dc-8e75-7529bbae805c' returning name;
+
+-- [failure]
+alter table public.forecast_change_log_away rename to forecast_change_log;
+
+-- [timing-with the triggers]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update public.event_item_stock set available = not available where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style'; end loop;
+  raise notice 'TIMING % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing-with the triggers]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update public.event_item_stock set no_item_cap = not no_item_cap where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style'; end loop;
+  raise notice 'TIMING % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing-with the triggers]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop perform public.increment_event_order_counter('02f3cc81-b97d-4481-ae06-6dec6a2c2e4c'); end loop;
+  raise notice 'TIMING % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing-with the triggers]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update public.event_item_stock set available = not available where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style'; end loop;
+  raise notice 'TIMING % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing-with the triggers]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update public.event_item_stock set no_item_cap = not no_item_cap where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style'; end loop;
+  raise notice 'TIMING % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing-with the triggers]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop perform public.increment_event_order_counter('02f3cc81-b97d-4481-ae06-6dec6a2c2e4c'); end loop;
+  raise notice 'TIMING % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [preflight]
+rollback;
+
+-- [fingerprint-after]
+set statement_timeout = '10s';
+
+-- [fingerprint-after]
+set lock_timeout = '2s';
+
+-- [fingerprint-after]
+begin;
+
+-- [fingerprint-after]
+set transaction read only;
+
+-- [fingerprint-after]
+select
+  (select count(*) from public.event_item_stock where truck_id = $1)::int as eis,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.item_name), '')) from public.event_item_stock t where t.truck_id = $1) as eis_md5,
+  (select count(*) from public.event_category_stock where truck_id = $1)::int as ecs,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.category), '')) from public.event_category_stock t where t.truck_id = $1) as ecs_md5,
+  (select count(*) from public.event_option_stock where truck_id = $1)::int as eos,
+  (select count(*) from public.menu_items_db where truck_id = $1)::int as items,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_items_db t where t.truck_id = $1) as items_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_categories t where t.truck_id = $1) as cats_md5,
+  (select count(*) from public.modifier_groups where truck_id = $1)::int as groups,
+  (select count(*) from public.modifier_options o join public.modifier_groups g on g.id = o.group_id where g.truck_id = $1)::int as options,
+  (select count(*) from public.bundles_db where truck_id = $1)::int as bundles,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_events t where t.truck_id = $1) as events_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_vans t where t.truck_id = $1) as vans_md5,
+  to_regclass('public.forecast_change_log') is not null as log_exists
+-- params ["test-truck"];
+
+-- [fingerprint-after]
+rollback;
+
+
+-- ════ scripts/forecast-1-proofs.cjs --timing — 2026-11-29T21:26:07.232Z ════
+
+-- [guard]
+set statement_timeout = '10s';
+
+-- [guard]
+set lock_timeout = '2s';
+
+-- [guard]
+select id, slug, is_customer from public.trucks where id = $1
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+set statement_timeout = '10s';
+
+-- [fingerprint-before]
+set lock_timeout = '2s';
+
+-- [fingerprint-before]
+begin;
+
+-- [fingerprint-before]
+set transaction read only;
+
+-- [fingerprint-before]
+select
+  (select count(*) from public.event_item_stock where truck_id = $1)::int as eis,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.item_name), '')) from public.event_item_stock t where t.truck_id = $1) as eis_md5,
+  (select count(*) from public.event_category_stock where truck_id = $1)::int as ecs,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.category), '')) from public.event_category_stock t where t.truck_id = $1) as ecs_md5,
+  (select count(*) from public.event_option_stock where truck_id = $1)::int as eos,
+  (select count(*) from public.menu_items_db where truck_id = $1)::int as items,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_items_db t where t.truck_id = $1) as items_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_categories t where t.truck_id = $1) as cats_md5,
+  (select count(*) from public.modifier_groups where truck_id = $1)::int as groups,
+  (select count(*) from public.modifier_options o join public.modifier_groups g on g.id = o.group_id where g.truck_id = $1)::int as options,
+  (select count(*) from public.bundles_db where truck_id = $1)::int as bundles,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_events t where t.truck_id = $1) as events_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_vans t where t.truck_id = $1) as vans_md5,
+  to_regclass('public.forecast_change_log') is not null as log_exists
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+rollback;
+
+-- [timing]
+set statement_timeout = '10s';
+
+-- [timing]
+set lock_timeout = '2s';
+
+-- [timing]
+begin;
+
+-- [fixture]
+select event_id, item_name from public.event_item_stock where truck_id = $1 order by event_id, item_name limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select event_id, category from public.event_category_stock where truck_id = $1 order by event_id, category limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select id, name from public.menu_items_db where truck_id = $1 and is_active order by name limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select m.name from public.menu_items_db m where m.truck_id = $1 and m.is_active
+    and not exists (select 1 from public.event_item_stock s where s.event_id = $2 and s.item_name = m.name) order by m.name limit 2
+-- params ["test-truck","02f3cc81-b97d-4481-ae06-6dec6a2c2e4c"];
+
+-- [fixture]
+select id, name from public.menu_categories where truck_id = $1 order by sort_order, id limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select id from public.truck_vans where truck_id = $1 order by created_at, id limit 1
+-- params ["test-truck"];
+
+-- [timing]
+select to_regclass('public.forecast_change_log') is null as fresh;
+
+-- [timing: the log table and the function only]
+create table public.forecast_change_log (
+  id          bigint generated always as identity primary key,
+  truck_id    text,
+  event_id    uuid,
+  kind        text not null check (kind in ('dish_stock', 'category_stock', 'option_stock', 'dish_default', 'category_default',
+                'option_default', 'dish_rename', 'dish_active', 'option_rename', 'option_delete', 'deal_rename', 'market_pause', 'van_pause')),
+  ref_id      uuid,
+  ref_name    text,
+  old_value   jsonb,
+  new_value   jsonb,
+  changed_at  timestamptz not null default now()
+);
+comment on table public.forecast_change_log is 'forecast-1 (29 Nov 2026): what changed and when, for the forecast — per-market sold-outs and stock limits, menu default limits, renames, switch-offs, option deletions, pauses. Written only by public.forecast_log_change(); truck_id is NULL only for an option deleted together with its group.';
+create index forecast_change_log_truck_event_at on public.forecast_change_log (truck_id, event_id, changed_at);
+alter table public.forecast_change_log enable row level security;
+revoke all on public.forecast_change_log from public, anon, authenticated;
+revoke all on sequence public.forecast_change_log_id_seq from public, anon, authenticated;
+
+create function public.forecast_log_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  o jsonb;
+  n jsonb;
+  r jsonb;
+  v_truck text;
+  v_event uuid;
+  v_ref uuid;
+  v_name text;
+begin
+  begin
+    if tg_op in ('UPDATE', 'DELETE') then o := to_jsonb(old); end if;
+    if tg_op in ('INSERT', 'UPDATE') then n := to_jsonb(new); end if;
+    r := coalesce(n, o);
+    v_truck := r ->> 'truck_id';
+
+    if tg_table_name in ('event_item_stock', 'event_category_stock', 'event_option_stock') then
+      v_event := (r ->> 'event_id')::uuid;
+      if tg_table_name = 'event_item_stock' then
+        v_name := r ->> 'item_name';
+        select m.id into v_ref from public.menu_items_db m
+         where m.truck_id = v_truck and m.name = v_name order by m.is_active desc nulls last limit 1;
+      elsif tg_table_name = 'event_category_stock' then
+        v_name := r ->> 'category';
+        select c.id into v_ref from public.menu_categories c
+         where c.truck_id = v_truck and lower(c.name) = lower(v_name) order by c.is_active desc nulls last limit 1;
+      else
+        v_ref := (r ->> 'option_id')::uuid;
+        select mo.name into v_name from public.modifier_options mo where mo.id = v_ref;
+      end if;
+      insert into public.forecast_change_log (truck_id, event_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, v_event,
+              case tg_table_name when 'event_item_stock' then 'dish_stock' when 'event_category_stock' then 'category_stock' else 'option_stock' end,
+              v_ref, v_name,
+              case when o is not null then jsonb_build_object('available', o -> 'available', 'stock_count', o -> 'stock_count') end,
+              case when n is not null then jsonb_build_object('available', n -> 'available', 'stock_count', n -> 'stock_count') end);
+
+    elsif tg_table_name = 'menu_items_db' then
+      v_ref := (r ->> 'id')::uuid;
+      if (o -> 'default_stock') is distinct from (n -> 'default_stock') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_default', v_ref, n ->> 'name', o -> 'default_stock', n -> 'default_stock');
+      end if;
+      if (o -> 'name') is distinct from (n -> 'name') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_rename', v_ref, n ->> 'name', o -> 'name', n -> 'name');
+      end if;
+      if (o -> 'is_active') is distinct from (n -> 'is_active') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_active', v_ref, n ->> 'name', o -> 'is_active', n -> 'is_active');
+      end if;
+
+    elsif tg_table_name = 'menu_categories' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'category_default', (r ->> 'id')::uuid, r ->> 'name', o -> 'default_stock', n -> 'default_stock');
+
+    elsif tg_table_name = 'modifier_options' then
+      v_ref := (r ->> 'id')::uuid;
+      select g.truck_id into v_truck from public.modifier_groups g where g.id = (r ->> 'group_id')::uuid;
+      if tg_op = 'DELETE' then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'option_delete', v_ref, o ->> 'name',
+                jsonb_build_object('name', o -> 'name', 'group_id', o -> 'group_id', 'available', o -> 'available', 'stock_count', o -> 'stock_count'), null);
+      else
+        if (o -> 'available') is distinct from (n -> 'available') or (o -> 'stock_count') is distinct from (n -> 'stock_count') then
+          insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+          values (v_truck, 'option_default', v_ref, n ->> 'name',
+                  jsonb_build_object('available', o -> 'available', 'stock_count', o -> 'stock_count'),
+                  jsonb_build_object('available', n -> 'available', 'stock_count', n -> 'stock_count'));
+        end if;
+        if (o -> 'name') is distinct from (n -> 'name') then
+          insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+          values (v_truck, 'option_rename', v_ref, n ->> 'name', o -> 'name', n -> 'name');
+        end if;
+      end if;
+
+    elsif tg_table_name = 'bundles_db' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'deal_rename', (r ->> 'id')::uuid, n ->> 'name', o -> 'name', n -> 'name');
+
+    elsif tg_table_name = 'truck_events' then
+      insert into public.forecast_change_log (truck_id, event_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, (r ->> 'id')::uuid, 'market_pause', (r ->> 'van_id')::uuid, r ->> 'venue_name',
+              jsonb_build_object('paused_until', o -> 'paused_until', 'online_paused_until', o -> 'online_paused_until'),
+              jsonb_build_object('paused_until', n -> 'paused_until', 'online_paused_until', n -> 'online_paused_until'));
+
+    elsif tg_table_name = 'truck_vans' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'van_pause', (r ->> 'id')::uuid, r ->> 'name',
+              jsonb_build_object('paused_until', o -> 'paused_until', 'online_paused_until', o -> 'online_paused_until'),
+              jsonb_build_object('paused_until', n -> 'paused_until', 'online_paused_until', n -> 'online_paused_until'));
+    end if;
+  exception when others then
+    
+    raise warning 'forecast_log_change: not logged (% % on %: % %)', tg_when, tg_op, tg_table_name, sqlstate, left(sqlerrm, 200);
+  end;
+  return null;
+end;
+$$;
+comment on function public.forecast_log_change() is 'forecast-1: AFTER row trigger for public.forecast_change_log. Never fails the write: on any error it raises a WARNING and returns.';
+revoke all on function public.forecast_log_change() from public, anon, authenticated;
+
+
+-- ════ scripts/forecast-1-proofs.cjs --timing — 2026-11-29T21:26:14.113Z ════
+
+-- [guard]
+set statement_timeout = '10s';
+
+-- [guard]
+set lock_timeout = '2s';
+
+-- [guard]
+select id, slug, is_customer from public.trucks where id = $1
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+set statement_timeout = '10s';
+
+-- [fingerprint-before]
+set lock_timeout = '2s';
+
+-- [fingerprint-before]
+begin;
+
+-- [fingerprint-before]
+set transaction read only;
+
+-- [fingerprint-before]
+select
+  (select count(*) from public.event_item_stock where truck_id = $1)::int as eis,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.item_name), '')) from public.event_item_stock t where t.truck_id = $1) as eis_md5,
+  (select count(*) from public.event_category_stock where truck_id = $1)::int as ecs,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.category), '')) from public.event_category_stock t where t.truck_id = $1) as ecs_md5,
+  (select count(*) from public.event_option_stock where truck_id = $1)::int as eos,
+  (select count(*) from public.menu_items_db where truck_id = $1)::int as items,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_items_db t where t.truck_id = $1) as items_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_categories t where t.truck_id = $1) as cats_md5,
+  (select count(*) from public.modifier_groups where truck_id = $1)::int as groups,
+  (select count(*) from public.modifier_options o join public.modifier_groups g on g.id = o.group_id where g.truck_id = $1)::int as options,
+  (select count(*) from public.bundles_db where truck_id = $1)::int as bundles,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_events t where t.truck_id = $1) as events_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_vans t where t.truck_id = $1) as vans_md5,
+  to_regclass('public.forecast_change_log') is not null as log_exists
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+rollback;
+
+-- [timing]
+set statement_timeout = '10s';
+
+-- [timing]
+set lock_timeout = '2s';
+
+-- [timing]
+begin;
+
+-- [fixture]
+select event_id, item_name from public.event_item_stock where truck_id = $1 order by event_id, item_name limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select event_id, category from public.event_category_stock where truck_id = $1 order by event_id, category limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select id, name from public.menu_items_db where truck_id = $1 and is_active order by name limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select m.name from public.menu_items_db m where m.truck_id = $1 and m.is_active
+    and not exists (select 1 from public.event_item_stock s where s.event_id = $2 and s.item_name = m.name) order by m.name limit 2
+-- params ["test-truck","02f3cc81-b97d-4481-ae06-6dec6a2c2e4c"];
+
+-- [fixture]
+select id, name from public.menu_categories where truck_id = $1 order by sort_order, id limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select id from public.truck_vans where truck_id = $1 order by created_at, id limit 1
+-- params ["test-truck"];
+
+-- [timing]
+select to_regclass('public.forecast_change_log') is null as fresh;
+
+-- [timing: the log table and the function only]
+create table public.forecast_change_log (
+  id          bigint generated always as identity primary key,
+  truck_id    text,
+  event_id    uuid,
+  kind        text not null check (kind in ('dish_stock', 'category_stock', 'option_stock', 'dish_default', 'category_default',
+                'option_default', 'dish_rename', 'dish_active', 'option_rename', 'option_delete', 'deal_rename', 'market_pause', 'van_pause')),
+  ref_id      uuid,
+  ref_name    text,
+  old_value   jsonb,
+  new_value   jsonb,
+  changed_at  timestamptz not null default now()
+);
+comment on table public.forecast_change_log is 'forecast-1 (29 Nov 2026): what changed and when, for the forecast — per-market sold-outs and stock limits, menu default limits, renames, switch-offs, option deletions, pauses. Written only by public.forecast_log_change(); truck_id is NULL only for an option deleted together with its group.';
+create index forecast_change_log_truck_event_at on public.forecast_change_log (truck_id, event_id, changed_at);
+alter table public.forecast_change_log enable row level security;
+revoke all on public.forecast_change_log from public, anon, authenticated;
+revoke all on sequence public.forecast_change_log_id_seq from public, anon, authenticated;
+
+create function public.forecast_log_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  o jsonb;
+  n jsonb;
+  r jsonb;
+  v_truck text;
+  v_event uuid;
+  v_ref uuid;
+  v_name text;
+begin
+  begin
+    if tg_op in ('UPDATE', 'DELETE') then o := to_jsonb(old); end if;
+    if tg_op in ('INSERT', 'UPDATE') then n := to_jsonb(new); end if;
+    r := coalesce(n, o);
+    v_truck := r ->> 'truck_id';
+
+    if tg_table_name in ('event_item_stock', 'event_category_stock', 'event_option_stock') then
+      v_event := (r ->> 'event_id')::uuid;
+      if tg_table_name = 'event_item_stock' then
+        v_name := r ->> 'item_name';
+        select m.id into v_ref from public.menu_items_db m
+         where m.truck_id = v_truck and m.name = v_name order by m.is_active desc nulls last limit 1;
+      elsif tg_table_name = 'event_category_stock' then
+        v_name := r ->> 'category';
+        select c.id into v_ref from public.menu_categories c
+         where c.truck_id = v_truck and lower(c.name) = lower(v_name) order by c.is_active desc nulls last limit 1;
+      else
+        v_ref := (r ->> 'option_id')::uuid;
+        select mo.name into v_name from public.modifier_options mo where mo.id = v_ref;
+      end if;
+      insert into public.forecast_change_log (truck_id, event_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, v_event,
+              case tg_table_name when 'event_item_stock' then 'dish_stock' when 'event_category_stock' then 'category_stock' else 'option_stock' end,
+              v_ref, v_name,
+              case when o is not null then jsonb_build_object('available', o -> 'available', 'stock_count', o -> 'stock_count') end,
+              case when n is not null then jsonb_build_object('available', n -> 'available', 'stock_count', n -> 'stock_count') end);
+
+    elsif tg_table_name = 'menu_items_db' then
+      v_ref := (r ->> 'id')::uuid;
+      if (o -> 'default_stock') is distinct from (n -> 'default_stock') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_default', v_ref, n ->> 'name', o -> 'default_stock', n -> 'default_stock');
+      end if;
+      if (o -> 'name') is distinct from (n -> 'name') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_rename', v_ref, n ->> 'name', o -> 'name', n -> 'name');
+      end if;
+      if (o -> 'is_active') is distinct from (n -> 'is_active') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_active', v_ref, n ->> 'name', o -> 'is_active', n -> 'is_active');
+      end if;
+
+    elsif tg_table_name = 'menu_categories' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'category_default', (r ->> 'id')::uuid, r ->> 'name', o -> 'default_stock', n -> 'default_stock');
+
+    elsif tg_table_name = 'modifier_options' then
+      v_ref := (r ->> 'id')::uuid;
+      select g.truck_id into v_truck from public.modifier_groups g where g.id = (r ->> 'group_id')::uuid;
+      if tg_op = 'DELETE' then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'option_delete', v_ref, o ->> 'name',
+                jsonb_build_object('name', o -> 'name', 'group_id', o -> 'group_id', 'available', o -> 'available', 'stock_count', o -> 'stock_count'), null);
+      else
+        if (o -> 'available') is distinct from (n -> 'available') or (o -> 'stock_count') is distinct from (n -> 'stock_count') then
+          insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+          values (v_truck, 'option_default', v_ref, n ->> 'name',
+                  jsonb_build_object('available', o -> 'available', 'stock_count', o -> 'stock_count'),
+                  jsonb_build_object('available', n -> 'available', 'stock_count', n -> 'stock_count'));
+        end if;
+        if (o -> 'name') is distinct from (n -> 'name') then
+          insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+          values (v_truck, 'option_rename', v_ref, n ->> 'name', o -> 'name', n -> 'name');
+        end if;
+      end if;
+
+    elsif tg_table_name = 'bundles_db' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'deal_rename', (r ->> 'id')::uuid, n ->> 'name', o -> 'name', n -> 'name');
+
+    elsif tg_table_name = 'truck_events' then
+      insert into public.forecast_change_log (truck_id, event_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, (r ->> 'id')::uuid, 'market_pause', (r ->> 'van_id')::uuid, r ->> 'venue_name',
+              jsonb_build_object('paused_until', o -> 'paused_until', 'online_paused_until', o -> 'online_paused_until'),
+              jsonb_build_object('paused_until', n -> 'paused_until', 'online_paused_until', n -> 'online_paused_until'));
+
+    elsif tg_table_name = 'truck_vans' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'van_pause', (r ->> 'id')::uuid, r ->> 'name',
+              jsonb_build_object('paused_until', o -> 'paused_until', 'online_paused_until', o -> 'online_paused_until'),
+              jsonb_build_object('paused_until', n -> 'paused_until', 'online_paused_until', n -> 'online_paused_until'));
+    end if;
+  exception when others then
+    
+    raise warning 'forecast_log_change: not logged (% % on %: % %)', tg_when, tg_op, tg_table_name, sqlstate, left(sqlerrm, 200);
+  end;
+  return null;
+end;
+$$;
+comment on function public.forecast_log_change() is 'forecast-1: AFTER row trigger for public.forecast_change_log. Never fails the write: on any error it raises a WARNING and returns.';
+revoke all on function public.forecast_log_change() from public, anon, authenticated;
+
+-- [timing]
+create temp table event_item_stock (like public.event_item_stock including defaults);
+
+-- [timing]
+create temp table truck_events (like public.truck_events including defaults);
+
+-- [timing]
+insert into pg_temp.truck_events select * from public.truck_events where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r1-without-stock_watched', true);
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set available = not available where item_name = 'r1-without-stock_watched'; end loop;
+  raise notice 'TIMING r1-without-stock_watched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r1-without-stock_unwatched', true);
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set no_item_cap = not no_item_cap where item_name = 'r1-without-stock_unwatched'; end loop;
+  raise notice 'TIMING r1-without-stock_unwatched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+delete from pg_temp.truck_events; insert into pg_temp.truck_events select * from public.truck_events where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.truck_events set order_counter = order_counter + 1 where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c'; end loop;
+  raise notice 'TIMING r1-without-order_counter % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+create trigger forecast_log_upd after update of available, stock_count on pg_temp.event_item_stock for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of paused_until, online_paused_until on pg_temp.truck_events for each row
+  when (old.paused_until is distinct from new.paused_until or old.online_paused_until is distinct from new.online_paused_until) execute function public.forecast_log_change();
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r1-with-stock_watched', true);
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set available = not available where item_name = 'r1-with-stock_watched'; end loop;
+  raise notice 'TIMING r1-with-stock_watched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r1-with-stock_unwatched', true);
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set no_item_cap = not no_item_cap where item_name = 'r1-with-stock_unwatched'; end loop;
+  raise notice 'TIMING r1-with-stock_unwatched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+delete from pg_temp.truck_events; insert into pg_temp.truck_events select * from public.truck_events where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.truck_events set order_counter = order_counter + 1 where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c'; end loop;
+  raise notice 'TIMING r1-with-order_counter % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+drop trigger forecast_log_upd on pg_temp.event_item_stock; drop trigger forecast_log_upd on pg_temp.truck_events;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r2-without-stock_watched', true);
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set available = not available where item_name = 'r2-without-stock_watched'; end loop;
+  raise notice 'TIMING r2-without-stock_watched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r2-without-stock_unwatched', true);
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set no_item_cap = not no_item_cap where item_name = 'r2-without-stock_unwatched'; end loop;
+  raise notice 'TIMING r2-without-stock_unwatched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+delete from pg_temp.truck_events; insert into pg_temp.truck_events select * from public.truck_events where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.truck_events set order_counter = order_counter + 1 where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c'; end loop;
+  raise notice 'TIMING r2-without-order_counter % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+create trigger forecast_log_upd after update of available, stock_count on pg_temp.event_item_stock for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of paused_until, online_paused_until on pg_temp.truck_events for each row
+  when (old.paused_until is distinct from new.paused_until or old.online_paused_until is distinct from new.online_paused_until) execute function public.forecast_log_change();
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r2-with-stock_watched', true);
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set available = not available where item_name = 'r2-with-stock_watched'; end loop;
+  raise notice 'TIMING r2-with-stock_watched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r2-with-stock_unwatched', true);
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set no_item_cap = not no_item_cap where item_name = 'r2-with-stock_unwatched'; end loop;
+  raise notice 'TIMING r2-with-stock_unwatched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+delete from pg_temp.truck_events; insert into pg_temp.truck_events select * from public.truck_events where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.truck_events set order_counter = order_counter + 1 where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c'; end loop;
+  raise notice 'TIMING r2-with-order_counter % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+drop trigger forecast_log_upd on pg_temp.event_item_stock; drop trigger forecast_log_upd on pg_temp.truck_events;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r3-without-stock_watched', true);
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set available = not available where item_name = 'r3-without-stock_watched'; end loop;
+  raise notice 'TIMING r3-without-stock_watched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r3-without-stock_unwatched', true);
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set no_item_cap = not no_item_cap where item_name = 'r3-without-stock_unwatched'; end loop;
+  raise notice 'TIMING r3-without-stock_unwatched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+delete from pg_temp.truck_events; insert into pg_temp.truck_events select * from public.truck_events where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.truck_events set order_counter = order_counter + 1 where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c'; end loop;
+  raise notice 'TIMING r3-without-order_counter % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+create trigger forecast_log_upd after update of available, stock_count on pg_temp.event_item_stock for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of paused_until, online_paused_until on pg_temp.truck_events for each row
+  when (old.paused_until is distinct from new.paused_until or old.online_paused_until is distinct from new.online_paused_until) execute function public.forecast_log_change();
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r3-with-stock_watched', true);
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set available = not available where item_name = 'r3-with-stock_watched'; end loop;
+  raise notice 'TIMING r3-with-stock_watched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r3-with-stock_unwatched', true);
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set no_item_cap = not no_item_cap where item_name = 'r3-with-stock_unwatched'; end loop;
+  raise notice 'TIMING r3-with-stock_unwatched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+delete from pg_temp.truck_events; insert into pg_temp.truck_events select * from public.truck_events where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.truck_events set order_counter = order_counter + 1 where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c'; end loop;
+  raise notice 'TIMING r3-with-order_counter % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+drop trigger forecast_log_upd on pg_temp.event_item_stock; drop trigger forecast_log_upd on pg_temp.truck_events;
+
+-- [timing]
+select kind, count(*)::int as n from public.forecast_change_log group by kind;
+
+-- [timing]
+rollback;
+
+-- [fingerprint-after]
+set statement_timeout = '10s';
+
+-- [fingerprint-after]
+set lock_timeout = '2s';
+
+-- [fingerprint-after]
+begin;
+
+-- [fingerprint-after]
+set transaction read only;
+
+-- [fingerprint-after]
+select
+  (select count(*) from public.event_item_stock where truck_id = $1)::int as eis,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.item_name), '')) from public.event_item_stock t where t.truck_id = $1) as eis_md5,
+  (select count(*) from public.event_category_stock where truck_id = $1)::int as ecs,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.category), '')) from public.event_category_stock t where t.truck_id = $1) as ecs_md5,
+  (select count(*) from public.event_option_stock where truck_id = $1)::int as eos,
+  (select count(*) from public.menu_items_db where truck_id = $1)::int as items,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_items_db t where t.truck_id = $1) as items_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_categories t where t.truck_id = $1) as cats_md5,
+  (select count(*) from public.modifier_groups where truck_id = $1)::int as groups,
+  (select count(*) from public.modifier_options o join public.modifier_groups g on g.id = o.group_id where g.truck_id = $1)::int as options,
+  (select count(*) from public.bundles_db where truck_id = $1)::int as bundles,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_events t where t.truck_id = $1) as events_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_vans t where t.truck_id = $1) as vans_md5,
+  to_regclass('public.forecast_change_log') is not null as log_exists
+-- params ["test-truck"];
+
+-- [fingerprint-after]
+rollback;
+
+
+-- ════ scripts/forecast-1-proofs.cjs --timing — 2026-11-29T21:27:08.663Z ════
+
+-- [guard]
+set statement_timeout = '10s';
+
+-- [guard]
+set lock_timeout = '2s';
+
+-- [guard]
+select id, slug, is_customer from public.trucks where id = $1
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+set statement_timeout = '10s';
+
+-- [fingerprint-before]
+set lock_timeout = '2s';
+
+-- [fingerprint-before]
+begin;
+
+-- [fingerprint-before]
+set transaction read only;
+
+-- [fingerprint-before]
+select
+  (select count(*) from public.event_item_stock where truck_id = $1)::int as eis,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.item_name), '')) from public.event_item_stock t where t.truck_id = $1) as eis_md5,
+  (select count(*) from public.event_category_stock where truck_id = $1)::int as ecs,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.category), '')) from public.event_category_stock t where t.truck_id = $1) as ecs_md5,
+  (select count(*) from public.event_option_stock where truck_id = $1)::int as eos,
+  (select count(*) from public.menu_items_db where truck_id = $1)::int as items,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_items_db t where t.truck_id = $1) as items_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_categories t where t.truck_id = $1) as cats_md5,
+  (select count(*) from public.modifier_groups where truck_id = $1)::int as groups,
+  (select count(*) from public.modifier_options o join public.modifier_groups g on g.id = o.group_id where g.truck_id = $1)::int as options,
+  (select count(*) from public.bundles_db where truck_id = $1)::int as bundles,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_events t where t.truck_id = $1) as events_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_vans t where t.truck_id = $1) as vans_md5,
+  to_regclass('public.forecast_change_log') is not null as log_exists
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+rollback;
+
+-- [timing]
+set statement_timeout = '10s';
+
+-- [timing]
+set lock_timeout = '2s';
+
+-- [timing]
+begin;
+
+-- [fixture]
+select event_id, item_name from public.event_item_stock where truck_id = $1 order by event_id, item_name limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select event_id, category from public.event_category_stock where truck_id = $1 order by event_id, category limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select id, name from public.menu_items_db where truck_id = $1 and is_active order by name limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select m.name from public.menu_items_db m where m.truck_id = $1 and m.is_active
+    and not exists (select 1 from public.event_item_stock s where s.event_id = $2 and s.item_name = m.name) order by m.name limit 2
+-- params ["test-truck","02f3cc81-b97d-4481-ae06-6dec6a2c2e4c"];
+
+-- [fixture]
+select id, name from public.menu_categories where truck_id = $1 order by sort_order, id limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select id from public.truck_vans where truck_id = $1 order by created_at, id limit 1
+-- params ["test-truck"];
+
+-- [timing]
+select to_regclass('public.forecast_change_log') is null as fresh;
+
+-- [timing: the log table and the function only]
+create table public.forecast_change_log (
+  id          bigint generated always as identity primary key,
+  truck_id    text,
+  event_id    uuid,
+  kind        text not null check (kind in ('dish_stock', 'category_stock', 'option_stock', 'dish_default', 'category_default',
+                'option_default', 'dish_rename', 'dish_active', 'option_rename', 'option_delete', 'deal_rename', 'market_pause', 'van_pause')),
+  ref_id      uuid,
+  ref_name    text,
+  old_value   jsonb,
+  new_value   jsonb,
+  changed_at  timestamptz not null default now()
+);
+comment on table public.forecast_change_log is 'forecast-1 (29 Nov 2026): what changed and when, for the forecast — per-market sold-outs and stock limits, menu default limits, renames, switch-offs, option deletions, pauses. Written only by public.forecast_log_change(); truck_id is NULL only for an option deleted together with its group.';
+create index forecast_change_log_truck_event_at on public.forecast_change_log (truck_id, event_id, changed_at);
+alter table public.forecast_change_log enable row level security;
+revoke all on public.forecast_change_log from public, anon, authenticated;
+revoke all on sequence public.forecast_change_log_id_seq from public, anon, authenticated;
+
+create function public.forecast_log_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  o jsonb;
+  n jsonb;
+  r jsonb;
+  v_truck text;
+  v_event uuid;
+  v_ref uuid;
+  v_name text;
+begin
+  begin
+    if tg_op in ('UPDATE', 'DELETE') then o := to_jsonb(old); end if;
+    if tg_op in ('INSERT', 'UPDATE') then n := to_jsonb(new); end if;
+    r := coalesce(n, o);
+    v_truck := r ->> 'truck_id';
+
+    if tg_table_name in ('event_item_stock', 'event_category_stock', 'event_option_stock') then
+      v_event := (r ->> 'event_id')::uuid;
+      if tg_table_name = 'event_item_stock' then
+        v_name := r ->> 'item_name';
+        select m.id into v_ref from public.menu_items_db m
+         where m.truck_id = v_truck and m.name = v_name order by m.is_active desc nulls last limit 1;
+      elsif tg_table_name = 'event_category_stock' then
+        v_name := r ->> 'category';
+        select c.id into v_ref from public.menu_categories c
+         where c.truck_id = v_truck and lower(c.name) = lower(v_name) order by c.is_active desc nulls last limit 1;
+      else
+        v_ref := (r ->> 'option_id')::uuid;
+        select mo.name into v_name from public.modifier_options mo where mo.id = v_ref;
+      end if;
+      insert into public.forecast_change_log (truck_id, event_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, v_event,
+              case tg_table_name when 'event_item_stock' then 'dish_stock' when 'event_category_stock' then 'category_stock' else 'option_stock' end,
+              v_ref, v_name,
+              case when o is not null then jsonb_build_object('available', o -> 'available', 'stock_count', o -> 'stock_count') end,
+              case when n is not null then jsonb_build_object('available', n -> 'available', 'stock_count', n -> 'stock_count') end);
+
+    elsif tg_table_name = 'menu_items_db' then
+      v_ref := (r ->> 'id')::uuid;
+      if (o -> 'default_stock') is distinct from (n -> 'default_stock') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_default', v_ref, n ->> 'name', o -> 'default_stock', n -> 'default_stock');
+      end if;
+      if (o -> 'name') is distinct from (n -> 'name') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_rename', v_ref, n ->> 'name', o -> 'name', n -> 'name');
+      end if;
+      if (o -> 'is_active') is distinct from (n -> 'is_active') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_active', v_ref, n ->> 'name', o -> 'is_active', n -> 'is_active');
+      end if;
+
+    elsif tg_table_name = 'menu_categories' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'category_default', (r ->> 'id')::uuid, r ->> 'name', o -> 'default_stock', n -> 'default_stock');
+
+    elsif tg_table_name = 'modifier_options' then
+      v_ref := (r ->> 'id')::uuid;
+      select g.truck_id into v_truck from public.modifier_groups g where g.id = (r ->> 'group_id')::uuid;
+      if tg_op = 'DELETE' then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'option_delete', v_ref, o ->> 'name',
+                jsonb_build_object('name', o -> 'name', 'group_id', o -> 'group_id', 'available', o -> 'available', 'stock_count', o -> 'stock_count'), null);
+      else
+        if (o -> 'available') is distinct from (n -> 'available') or (o -> 'stock_count') is distinct from (n -> 'stock_count') then
+          insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+          values (v_truck, 'option_default', v_ref, n ->> 'name',
+                  jsonb_build_object('available', o -> 'available', 'stock_count', o -> 'stock_count'),
+                  jsonb_build_object('available', n -> 'available', 'stock_count', n -> 'stock_count'));
+        end if;
+        if (o -> 'name') is distinct from (n -> 'name') then
+          insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+          values (v_truck, 'option_rename', v_ref, n ->> 'name', o -> 'name', n -> 'name');
+        end if;
+      end if;
+
+    elsif tg_table_name = 'bundles_db' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'deal_rename', (r ->> 'id')::uuid, n ->> 'name', o -> 'name', n -> 'name');
+
+    elsif tg_table_name = 'truck_events' then
+      insert into public.forecast_change_log (truck_id, event_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, (r ->> 'id')::uuid, 'market_pause', (r ->> 'van_id')::uuid, r ->> 'venue_name',
+              jsonb_build_object('paused_until', o -> 'paused_until', 'online_paused_until', o -> 'online_paused_until'),
+              jsonb_build_object('paused_until', n -> 'paused_until', 'online_paused_until', n -> 'online_paused_until'));
+
+    elsif tg_table_name = 'truck_vans' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'van_pause', (r ->> 'id')::uuid, r ->> 'name',
+              jsonb_build_object('paused_until', o -> 'paused_until', 'online_paused_until', o -> 'online_paused_until'),
+              jsonb_build_object('paused_until', n -> 'paused_until', 'online_paused_until', n -> 'online_paused_until'));
+    end if;
+  exception when others then
+    
+    raise warning 'forecast_log_change: not logged (% % on %: % %)', tg_when, tg_op, tg_table_name, sqlstate, left(sqlerrm, 200);
+  end;
+  return null;
+end;
+$$;
+comment on function public.forecast_log_change() is 'forecast-1: AFTER row trigger for public.forecast_change_log. Never fails the write: on any error it raises a WARNING and returns.';
+revoke all on function public.forecast_log_change() from public, anon, authenticated;
+
+-- [timing]
+create temp table event_item_stock (like public.event_item_stock including all);
+
+-- [timing]
+create temp table truck_events (like public.truck_events including defaults);
+
+-- [timing]
+create index on pg_temp.truck_events (id);
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available)
+  select 'test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r1-without-stock_watched' || '-' || g, true from generate_series(1, 2000) g;
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set available = not available where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'r1-without-stock_watched' || '-' || i; end loop;
+  raise notice 'TIMING r1-without-stock_watched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available)
+  select 'test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r1-without-stock_unwatched' || '-' || g, true from generate_series(1, 2000) g;
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set no_item_cap = not no_item_cap where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'r1-without-stock_unwatched' || '-' || i; end loop;
+  raise notice 'TIMING r1-without-stock_unwatched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.truck_events select e.* from public.truck_events e, generate_series(1, 2000) where e.id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+update pg_temp.truck_events set id = gen_random_uuid(), venue_name = 'r1-without-order_counter' where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; ids uuid[]; begin
+  select array_agg(id) into ids from pg_temp.truck_events where venue_name = 'r1-without-order_counter';
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.truck_events set order_counter = order_counter + 1 where id = ids[i]; end loop;
+  raise notice 'TIMING r1-without-order_counter % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+create trigger forecast_log_upd after update of available, stock_count on pg_temp.event_item_stock for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of paused_until, online_paused_until on pg_temp.truck_events for each row
+  when (old.paused_until is distinct from new.paused_until or old.online_paused_until is distinct from new.online_paused_until) execute function public.forecast_log_change();
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available)
+  select 'test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r1-with-stock_watched' || '-' || g, true from generate_series(1, 2000) g;
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set available = not available where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'r1-with-stock_watched' || '-' || i; end loop;
+  raise notice 'TIMING r1-with-stock_watched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available)
+  select 'test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r1-with-stock_unwatched' || '-' || g, true from generate_series(1, 2000) g;
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set no_item_cap = not no_item_cap where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'r1-with-stock_unwatched' || '-' || i; end loop;
+  raise notice 'TIMING r1-with-stock_unwatched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.truck_events select e.* from public.truck_events e, generate_series(1, 2000) where e.id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+update pg_temp.truck_events set id = gen_random_uuid(), venue_name = 'r1-with-order_counter' where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; ids uuid[]; begin
+  select array_agg(id) into ids from pg_temp.truck_events where venue_name = 'r1-with-order_counter';
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.truck_events set order_counter = order_counter + 1 where id = ids[i]; end loop;
+  raise notice 'TIMING r1-with-order_counter % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+drop trigger forecast_log_upd on pg_temp.event_item_stock; drop trigger forecast_log_upd on pg_temp.truck_events;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available)
+  select 'test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r2-without-stock_watched' || '-' || g, true from generate_series(1, 2000) g;
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set available = not available where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'r2-without-stock_watched' || '-' || i; end loop;
+  raise notice 'TIMING r2-without-stock_watched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available)
+  select 'test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r2-without-stock_unwatched' || '-' || g, true from generate_series(1, 2000) g;
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set no_item_cap = not no_item_cap where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'r2-without-stock_unwatched' || '-' || i; end loop;
+  raise notice 'TIMING r2-without-stock_unwatched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.truck_events select e.* from public.truck_events e, generate_series(1, 2000) where e.id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+update pg_temp.truck_events set id = gen_random_uuid(), venue_name = 'r2-without-order_counter' where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; ids uuid[]; begin
+  select array_agg(id) into ids from pg_temp.truck_events where venue_name = 'r2-without-order_counter';
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.truck_events set order_counter = order_counter + 1 where id = ids[i]; end loop;
+  raise notice 'TIMING r2-without-order_counter % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+create trigger forecast_log_upd after update of available, stock_count on pg_temp.event_item_stock for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of paused_until, online_paused_until on pg_temp.truck_events for each row
+  when (old.paused_until is distinct from new.paused_until or old.online_paused_until is distinct from new.online_paused_until) execute function public.forecast_log_change();
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available)
+  select 'test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r2-with-stock_watched' || '-' || g, true from generate_series(1, 2000) g;
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set available = not available where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'r2-with-stock_watched' || '-' || i; end loop;
+  raise notice 'TIMING r2-with-stock_watched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available)
+  select 'test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r2-with-stock_unwatched' || '-' || g, true from generate_series(1, 2000) g;
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set no_item_cap = not no_item_cap where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'r2-with-stock_unwatched' || '-' || i; end loop;
+  raise notice 'TIMING r2-with-stock_unwatched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.truck_events select e.* from public.truck_events e, generate_series(1, 2000) where e.id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+update pg_temp.truck_events set id = gen_random_uuid(), venue_name = 'r2-with-order_counter' where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; ids uuid[]; begin
+  select array_agg(id) into ids from pg_temp.truck_events where venue_name = 'r2-with-order_counter';
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.truck_events set order_counter = order_counter + 1 where id = ids[i]; end loop;
+  raise notice 'TIMING r2-with-order_counter % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+drop trigger forecast_log_upd on pg_temp.event_item_stock; drop trigger forecast_log_upd on pg_temp.truck_events;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available)
+  select 'test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r3-without-stock_watched' || '-' || g, true from generate_series(1, 2000) g;
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set available = not available where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'r3-without-stock_watched' || '-' || i; end loop;
+  raise notice 'TIMING r3-without-stock_watched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available)
+  select 'test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r3-without-stock_unwatched' || '-' || g, true from generate_series(1, 2000) g;
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set no_item_cap = not no_item_cap where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'r3-without-stock_unwatched' || '-' || i; end loop;
+  raise notice 'TIMING r3-without-stock_unwatched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.truck_events select e.* from public.truck_events e, generate_series(1, 2000) where e.id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+update pg_temp.truck_events set id = gen_random_uuid(), venue_name = 'r3-without-order_counter' where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; ids uuid[]; begin
+  select array_agg(id) into ids from pg_temp.truck_events where venue_name = 'r3-without-order_counter';
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.truck_events set order_counter = order_counter + 1 where id = ids[i]; end loop;
+  raise notice 'TIMING r3-without-order_counter % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+create trigger forecast_log_upd after update of available, stock_count on pg_temp.event_item_stock for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of paused_until, online_paused_until on pg_temp.truck_events for each row
+  when (old.paused_until is distinct from new.paused_until or old.online_paused_until is distinct from new.online_paused_until) execute function public.forecast_log_change();
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available)
+  select 'test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r3-with-stock_watched' || '-' || g, true from generate_series(1, 2000) g;
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set available = not available where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'r3-with-stock_watched' || '-' || i; end loop;
+  raise notice 'TIMING r3-with-stock_watched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.event_item_stock (truck_id, event_id, item_name, available)
+  select 'test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'r3-with-stock_unwatched' || '-' || g, true from generate_series(1, 2000) g;
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; begin
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.event_item_stock set no_item_cap = not no_item_cap where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'r3-with-stock_unwatched' || '-' || i; end loop;
+  raise notice 'TIMING r3-with-stock_unwatched % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+insert into pg_temp.truck_events select e.* from public.truck_events e, generate_series(1, 2000) where e.id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+update pg_temp.truck_events set id = gen_random_uuid(), venue_name = 'r3-with-order_counter' where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [timing]
+do $t$ declare t0 timestamptz; i int; ids uuid[]; begin
+  select array_agg(id) into ids from pg_temp.truck_events where venue_name = 'r3-with-order_counter';
+  t0 := clock_timestamp();
+  for i in 1..2000 loop update pg_temp.truck_events set order_counter = order_counter + 1 where id = ids[i]; end loop;
+  raise notice 'TIMING r3-with-order_counter % ms', round((extract(epoch from clock_timestamp() - t0) * 1000)::numeric, 1);
+end $t$;
+
+-- [timing]
+drop trigger forecast_log_upd on pg_temp.event_item_stock; drop trigger forecast_log_upd on pg_temp.truck_events;
+
+-- [timing]
+select kind, count(*)::int as n from public.forecast_change_log group by kind;
+
+-- [timing]
+rollback;
+
+-- [fingerprint-after]
+set statement_timeout = '10s';
+
+-- [fingerprint-after]
+set lock_timeout = '2s';
+
+-- [fingerprint-after]
+begin;
+
+-- [fingerprint-after]
+set transaction read only;
+
+-- [fingerprint-after]
+select
+  (select count(*) from public.event_item_stock where truck_id = $1)::int as eis,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.item_name), '')) from public.event_item_stock t where t.truck_id = $1) as eis_md5,
+  (select count(*) from public.event_category_stock where truck_id = $1)::int as ecs,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.category), '')) from public.event_category_stock t where t.truck_id = $1) as ecs_md5,
+  (select count(*) from public.event_option_stock where truck_id = $1)::int as eos,
+  (select count(*) from public.menu_items_db where truck_id = $1)::int as items,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_items_db t where t.truck_id = $1) as items_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_categories t where t.truck_id = $1) as cats_md5,
+  (select count(*) from public.modifier_groups where truck_id = $1)::int as groups,
+  (select count(*) from public.modifier_options o join public.modifier_groups g on g.id = o.group_id where g.truck_id = $1)::int as options,
+  (select count(*) from public.bundles_db where truck_id = $1)::int as bundles,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_events t where t.truck_id = $1) as events_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_vans t where t.truck_id = $1) as vans_md5,
+  to_regclass('public.forecast_change_log') is not null as log_exists
+-- params ["test-truck"];
+
+-- [fingerprint-after]
+rollback;
+
+
+-- ════ scripts/forecast-1-proofs.cjs --check — 2026-11-29T21:28:06.254Z ════
+
+-- [guard]
+set statement_timeout = '10s';
+
+-- [guard]
+set lock_timeout = '2s';
+
+-- [guard]
+select id, slug, is_customer from public.trucks where id = $1
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+set statement_timeout = '10s';
+
+-- [fingerprint-before]
+set lock_timeout = '2s';
+
+-- [fingerprint-before]
+begin;
+
+-- [fingerprint-before]
+set transaction read only;
+
+-- [fingerprint-before]
+select
+  (select count(*) from public.event_item_stock where truck_id = $1)::int as eis,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.item_name), '')) from public.event_item_stock t where t.truck_id = $1) as eis_md5,
+  (select count(*) from public.event_category_stock where truck_id = $1)::int as ecs,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.category), '')) from public.event_category_stock t where t.truck_id = $1) as ecs_md5,
+  (select count(*) from public.event_option_stock where truck_id = $1)::int as eos,
+  (select count(*) from public.menu_items_db where truck_id = $1)::int as items,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_items_db t where t.truck_id = $1) as items_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_categories t where t.truck_id = $1) as cats_md5,
+  (select count(*) from public.modifier_groups where truck_id = $1)::int as groups,
+  (select count(*) from public.modifier_options o join public.modifier_groups g on g.id = o.group_id where g.truck_id = $1)::int as options,
+  (select count(*) from public.bundles_db where truck_id = $1)::int as bundles,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_events t where t.truck_id = $1) as events_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_vans t where t.truck_id = $1) as vans_md5,
+  to_regclass('public.forecast_change_log') is not null as log_exists
+-- params ["test-truck"];
+
+-- [fingerprint-before]
+select count(*)::int as n from public.forecast_change_log;
+
+-- [fingerprint-before]
+rollback;
+
+-- [check]
+set statement_timeout = '10s';
+
+-- [check]
+set lock_timeout = '2s';
+
+-- [check]
+begin;
+
+-- [fixture]
+select event_id, item_name from public.event_item_stock where truck_id = $1 order by event_id, item_name limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select event_id, category from public.event_category_stock where truck_id = $1 order by event_id, category limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select id, name from public.menu_items_db where truck_id = $1 and is_active order by name limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select m.name from public.menu_items_db m where m.truck_id = $1 and m.is_active
+    and not exists (select 1 from public.event_item_stock s where s.event_id = $2 and s.item_name = m.name) order by m.name limit 2
+-- params ["test-truck","02f3cc81-b97d-4481-ae06-6dec6a2c2e4c"];
+
+-- [fixture]
+select id, name from public.menu_categories where truck_id = $1 order by sort_order, id limit 1
+-- params ["test-truck"];
+
+-- [fixture]
+select id from public.truck_vans where truck_id = $1 order by created_at, id limit 1
+-- params ["test-truck"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_stock update (available)]
+update public.event_item_stock set available = not available where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style';
+
+-- [dish_stock update (available)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["0"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_stock update (stock_count)]
+update public.event_item_stock set stock_count = coalesce(stock_count, 0) + 7 where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style';
+
+-- [dish_stock update (stock_count)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["1"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_stock insert (sold out)]
+insert into public.event_item_stock (truck_id, event_id, item_name, available, stock_count) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'Buscaiola', false, null);
+
+-- [dish_stock insert (sold out)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["2"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_stock insert that says nothing (available true, no limit)]
+insert into public.event_item_stock (truck_id, event_id, item_name, available, stock_count) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'Campagnola', true, null);
+
+-- [dish_stock insert that says nothing (available true, no limit)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["3"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_stock delete (the sold-out row)]
+delete from public.event_item_stock where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Buscaiola';
+
+-- [dish_stock delete (the sold-out row)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["3"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_stock delete that says nothing]
+delete from public.event_item_stock where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Campagnola';
+
+-- [dish_stock delete that says nothing]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["4"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [category_stock update]
+update public.event_category_stock set stock_count = coalesce(stock_count, 0) + 3, available = not available where event_id = '23e396db-e90b-4a1b-9558-dabeefe99455' and category = 'Starters';
+
+-- [category_stock update]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["4"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [category_stock insert + delete]
+insert into public.event_category_stock (truck_id, event_id, category, available) values ('test-truck', '23e396db-e90b-4a1b-9558-dabeefe99455', 'forecast-1 proof category', false);
+delete from public.event_category_stock where event_id = '23e396db-e90b-4a1b-9558-dabeefe99455' and category = 'forecast-1 proof category';
+
+-- [category_stock insert + delete]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["5"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option setup]
+insert into public.modifier_groups (truck_id, name) values ('test-truck', 'forecast-1 proof group') returning id;
+
+-- [option setup]
+insert into public.modifier_options (group_id, name, price_adjustment) values ('ad166873-c0ad-47b8-8702-e3f4f49b196a', 'forecast-1 proof option', 0.5) returning id;
+
+-- [option setup]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["7"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_stock insert (sold out at this market)]
+insert into public.event_option_stock (truck_id, event_id, option_id, available) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', '9842a697-d0bf-446d-8b86-ca8eb12fa6ae', false);
+
+-- [option_stock insert (sold out at this market)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["7"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_stock update (stock_count)]
+update public.event_option_stock set stock_count = 3 where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and option_id = '9842a697-d0bf-446d-8b86-ca8eb12fa6ae';
+
+-- [option_stock update (stock_count)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["8"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_stock delete]
+delete from public.event_option_stock where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and option_id = '9842a697-d0bf-446d-8b86-ca8eb12fa6ae';
+
+-- [option_stock delete]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["9"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_stock insert that says nothing (follow the menu)]
+insert into public.event_option_stock (truck_id, event_id, option_id) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', '9842a697-d0bf-446d-8b86-ca8eb12fa6ae');
+delete from public.event_option_stock where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and option_id = '9842a697-d0bf-446d-8b86-ca8eb12fa6ae';
+
+-- [option_stock insert that says nothing (follow the menu)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["10"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_default]
+update public.menu_items_db set default_stock = coalesce(default_stock, 0) + 5 where id = 'a6239d76-c87d-43dc-8e75-7529bbae805c';
+
+-- [dish_default]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["10"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_rename]
+update public.menu_items_db set name = name || ' (forecast-1 proof)' where id = 'a6239d76-c87d-43dc-8e75-7529bbae805c';
+
+-- [dish_rename]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["11"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish_active]
+update public.menu_items_db set is_active = false where id = 'a6239d76-c87d-43dc-8e75-7529bbae805c';
+
+-- [dish_active]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["12"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [one update changing all three (Menu's upsert_item writes every column)]
+update public.menu_items_db set name = 'Buscaiola', default_stock = null, is_active = true, updated_at = now() where id = 'a6239d76-c87d-43dc-8e75-7529bbae805c';
+
+-- [one update changing all three (Menu's upsert_item writes every column)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["13"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [category_default]
+update public.menu_categories set default_stock = coalesce(default_stock, 0) + 4 where id = '0662c2a3-73c6-4101-a132-a6a06d301de7';
+
+-- [category_default]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["16"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_default]
+update public.modifier_options set available = false, stock_count = 4 where id = '9842a697-d0bf-446d-8b86-ca8eb12fa6ae';
+
+-- [option_default]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["17"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_rename]
+update public.modifier_options set name = 'forecast-1 proof option, renamed' where id = '9842a697-d0bf-446d-8b86-ca8eb12fa6ae';
+
+-- [option_rename]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["18"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_delete]
+delete from public.modifier_options where id = '9842a697-d0bf-446d-8b86-ca8eb12fa6ae';
+
+-- [option_delete]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["19"];
+
+-- [option setup]
+insert into public.modifier_options (group_id, name) values ('ad166873-c0ad-47b8-8702-e3f4f49b196a', 'forecast-1 proof option 2') returning id;
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [option_delete through its group's deletion (cascade)]
+delete from public.modifier_groups where id = 'ad166873-c0ad-47b8-8702-e3f4f49b196a';
+
+-- [option_delete through its group's deletion (cascade)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["20"];
+
+-- [deal setup]
+insert into public.bundles_db (truck_id, name, bundle_price) values ('test-truck', 'forecast-1 proof deal', 9.5) returning id;
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [deal_rename]
+update public.bundles_db set name = 'forecast-1 proof deal, renamed' where id = '9a29099c-5178-4077-ab48-b154f76fe30f';
+
+-- [deal_rename]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["21"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [market_pause (paused_until)]
+update public.truck_events set paused_until = now() + interval '15 minutes' where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [market_pause (paused_until)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["22"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [market_pause (online_paused_until)]
+update public.truck_events set online_paused_until = now() + interval '10 minutes' where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [market_pause (online_paused_until)]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["23"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [van_pause]
+update public.truck_vans set paused_until = now() + interval '5 minutes', online_paused_until = now() + interval '5 minutes' where id = '8e38901e-113f-42fc-ac60-11cf1360212b';
+
+-- [van_pause]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["24"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [menu item: upsert_item-shaped update, same name / limit / switch, new description]
+update public.menu_items_db set name = name, default_stock = default_stock, is_active = is_active, description = coalesce(description, '') || '', price = price, updated_at = now() where id = 'a6239d76-c87d-43dc-8e75-7529bbae805c';
+
+-- [menu item: upsert_item-shaped update, same name / limit / switch, new description]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish stock: same values, plus the unwatched no_item_cap]
+update public.event_item_stock set available = available, stock_count = stock_count, no_item_cap = not no_item_cap where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style';
+
+-- [dish stock: same values, plus the unwatched no_item_cap]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [dish stock: the dashboard's upsert (set_item_availability) with the value it already has]
+insert into public.event_item_stock as s (truck_id, event_id, item_name, available)
+  select truck_id, event_id, item_name, available from public.event_item_stock where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style'
+  on conflict (event_id, item_name) do update set truck_id = excluded.truck_id, available = excluded.available;
+
+-- [dish stock: the dashboard's upsert (set_item_availability) with the value it already has]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [the order path: increment_event_order_counter on the market]
+select public.increment_event_order_counter('02f3cc81-b97d-4481-ae06-6dec6a2c2e4c');
+
+-- [the order path: increment_event_order_counter on the market]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [market: notes and updated_at]
+update public.truck_events set notes = notes, updated_at = now() where id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c';
+
+-- [market: notes and updated_at]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [van: the heartbeat]
+update public.truck_vans set last_heartbeat_at = now() where id = '8e38901e-113f-42fc-ac60-11cf1360212b';
+
+-- [van: the heartbeat]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [category: sort order]
+update public.menu_categories set sort_order = sort_order where id = '0662c2a3-73c6-4101-a132-a6a06d301de7';
+
+-- [category: sort order]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [deal: price]
+update public.bundles_db set bundle_price = 10 where id = '9a29099c-5178-4077-ab48-b154f76fe30f';
+
+-- [deal: price]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["25"];
+
+-- [enforce setup]
+update public.event_item_stock set available = true where event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style';
+
+-- [mark]
+select coalesce(max(id), 0)::bigint as m from public.forecast_change_log;
+
+-- [enforce]
+set local role service_role;
+
+-- [enforce: markUnavailable, existing row]
+update public.event_item_stock set available = false where truck_id = 'test-truck' and event_id = '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c' and item_name = 'Chicken wings Thai style';
+
+-- [enforce: markUnavailable, new row]
+insert into public.event_item_stock (truck_id, event_id, item_name, available, stock_count) values ('test-truck', '02f3cc81-b97d-4481-ae06-6dec6a2c2e4c', 'Buscaiola', false, null);
+
+-- [enforce]
+reset role;
+
+-- [enforce]
+select kind, truck_id, event_id, ref_id, ref_name, old_value, new_value from public.forecast_change_log where id > $1 order by id
+-- params ["26"];
+
+-- [check]
+rollback;
+
+-- [fingerprint-after]
+set statement_timeout = '10s';
+
+-- [fingerprint-after]
+set lock_timeout = '2s';
+
+-- [fingerprint-after]
+begin;
+
+-- [fingerprint-after]
+set transaction read only;
+
+-- [fingerprint-after]
+select
+  (select count(*) from public.event_item_stock where truck_id = $1)::int as eis,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.item_name), '')) from public.event_item_stock t where t.truck_id = $1) as eis_md5,
+  (select count(*) from public.event_category_stock where truck_id = $1)::int as ecs,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.category), '')) from public.event_category_stock t where t.truck_id = $1) as ecs_md5,
+  (select count(*) from public.event_option_stock where truck_id = $1)::int as eos,
+  (select count(*) from public.menu_items_db where truck_id = $1)::int as items,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_items_db t where t.truck_id = $1) as items_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_categories t where t.truck_id = $1) as cats_md5,
+  (select count(*) from public.modifier_groups where truck_id = $1)::int as groups,
+  (select count(*) from public.modifier_options o join public.modifier_groups g on g.id = o.group_id where g.truck_id = $1)::int as options,
+  (select count(*) from public.bundles_db where truck_id = $1)::int as bundles,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_events t where t.truck_id = $1) as events_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_vans t where t.truck_id = $1) as vans_md5,
+  to_regclass('public.forecast_change_log') is not null as log_exists
+-- params ["test-truck"];
+
+-- [fingerprint-after]
+select count(*)::int as n from public.forecast_change_log;
+
+-- [fingerprint-after]
+rollback;
+
+
+-- ════ APPLIED: npx -y -p pg@8.13.1 node scripts/db-migrate.cjs supabase/migrations/20261151_forecast_1.sql (sha256 58e9cf2ab59f32aa, commit 2e634e0a) — the whole file, as sent ════
+
+-- 20261151_forecast_1.sql — forecast-1 (Dominic approved, 29 November 2026; docs/forecast-1-report.md, docs/forecast-0-report.md §5 and §9)
+--
+-- START RECORDING what the forecast will need and nothing records today: sold-outs and stock limits per market, the menu's
+-- default limits, dish / option / deal renames (old order lines carry names only), dish switch-offs, option deletions, and
+-- market / van pauses. DATABASE ONLY: no code reads or writes the log yet; it is live the moment this runs (the database is shared).
+--
+-- 🔴 A TRIGGER HERE NEVER MAKES ITS TABLE'S WRITE FAIL, AND NEVER RUNS FOR A WRITE THAT CHANGES NOTHING IT WATCHES.
+--   • Every trigger is AFTER … FOR EACH ROW with a WHEN clause (and UPDATE OF <the watched columns>), so a write that does not
+--     change a watched value never calls the function at all. ⚠️ The order path's own write to truck_events (the per-market order
+--     counter, `increment_event_order_counter`) does not name the pause columns, so it never fires anything.
+--   • The function's whole body is inside its own exception block: on ANY error (the log missing, a lookup failing, a check
+--     failing) it raises a WARNING and returns; the logging is undone, the write goes ahead.
+--   • SECURITY DEFINER with an empty search_path (every name qualified), so the log is written whichever role made the change.
+-- WHAT COUNTS AS A CHANGE on the three per-market stock tables: a row that says nothing (dish / category: available true and no
+-- stock_count; option: both NULL, i.e. "follow the menu") is the same as no row, so its insert or delete logs nothing. An update
+-- logs when `available` or `stock_count` changes. old_value / new_value are {"available", "stock_count"} (NULL for an insert's old
+-- or a delete's new).
+-- The log: RLS on, no policy, nothing granted to anon / authenticated (service role and the SQL editor only).
+-- Undo: docs/forecast-1-report.md, "Undo (only if Dominic asks)".
+
+set lock_timeout = '3s';
+
+begin;
+
+create table public.forecast_change_log (
+  id          bigint generated always as identity primary key,
+  truck_id    text,
+  event_id    uuid,
+  kind        text not null check (kind in ('dish_stock', 'category_stock', 'option_stock', 'dish_default', 'category_default',
+                'option_default', 'dish_rename', 'dish_active', 'option_rename', 'option_delete', 'deal_rename', 'market_pause', 'van_pause')),
+  ref_id      uuid,
+  ref_name    text,
+  old_value   jsonb,
+  new_value   jsonb,
+  changed_at  timestamptz not null default now()
+);
+comment on table public.forecast_change_log is 'forecast-1 (29 Nov 2026): what changed and when, for the forecast — per-market sold-outs and stock limits, menu default limits, renames, switch-offs, option deletions, pauses. Written only by public.forecast_log_change(); truck_id is NULL only for an option deleted together with its group.';
+create index forecast_change_log_truck_event_at on public.forecast_change_log (truck_id, event_id, changed_at);
+alter table public.forecast_change_log enable row level security;
+revoke all on public.forecast_change_log from public, anon, authenticated;
+revoke all on sequence public.forecast_change_log_id_seq from public, anon, authenticated;
+
+create function public.forecast_log_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  o jsonb;
+  n jsonb;
+  r jsonb;
+  v_truck text;
+  v_event uuid;
+  v_ref uuid;
+  v_name text;
+begin
+  begin
+    if tg_op in ('UPDATE', 'DELETE') then o := to_jsonb(old); end if;
+    if tg_op in ('INSERT', 'UPDATE') then n := to_jsonb(new); end if;
+    r := coalesce(n, o);
+    v_truck := r ->> 'truck_id';
+
+    if tg_table_name in ('event_item_stock', 'event_category_stock', 'event_option_stock') then
+      v_event := (r ->> 'event_id')::uuid;
+      if tg_table_name = 'event_item_stock' then
+        v_name := r ->> 'item_name';
+        select m.id into v_ref from public.menu_items_db m
+         where m.truck_id = v_truck and m.name = v_name order by m.is_active desc nulls last limit 1;
+      elsif tg_table_name = 'event_category_stock' then
+        v_name := r ->> 'category';
+        select c.id into v_ref from public.menu_categories c
+         where c.truck_id = v_truck and lower(c.name) = lower(v_name) order by c.is_active desc nulls last limit 1;
+      else
+        v_ref := (r ->> 'option_id')::uuid;
+        select mo.name into v_name from public.modifier_options mo where mo.id = v_ref;
+      end if;
+      insert into public.forecast_change_log (truck_id, event_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, v_event,
+              case tg_table_name when 'event_item_stock' then 'dish_stock' when 'event_category_stock' then 'category_stock' else 'option_stock' end,
+              v_ref, v_name,
+              case when o is not null then jsonb_build_object('available', o -> 'available', 'stock_count', o -> 'stock_count') end,
+              case when n is not null then jsonb_build_object('available', n -> 'available', 'stock_count', n -> 'stock_count') end);
+
+    elsif tg_table_name = 'menu_items_db' then
+      v_ref := (r ->> 'id')::uuid;
+      if (o -> 'default_stock') is distinct from (n -> 'default_stock') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_default', v_ref, n ->> 'name', o -> 'default_stock', n -> 'default_stock');
+      end if;
+      if (o -> 'name') is distinct from (n -> 'name') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_rename', v_ref, n ->> 'name', o -> 'name', n -> 'name');
+      end if;
+      if (o -> 'is_active') is distinct from (n -> 'is_active') then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'dish_active', v_ref, n ->> 'name', o -> 'is_active', n -> 'is_active');
+      end if;
+
+    elsif tg_table_name = 'menu_categories' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'category_default', (r ->> 'id')::uuid, r ->> 'name', o -> 'default_stock', n -> 'default_stock');
+
+    elsif tg_table_name = 'modifier_options' then
+      v_ref := (r ->> 'id')::uuid;
+      select g.truck_id into v_truck from public.modifier_groups g where g.id = (r ->> 'group_id')::uuid;
+      if tg_op = 'DELETE' then
+        insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+        values (v_truck, 'option_delete', v_ref, o ->> 'name',
+                jsonb_build_object('name', o -> 'name', 'group_id', o -> 'group_id', 'available', o -> 'available', 'stock_count', o -> 'stock_count'), null);
+      else
+        if (o -> 'available') is distinct from (n -> 'available') or (o -> 'stock_count') is distinct from (n -> 'stock_count') then
+          insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+          values (v_truck, 'option_default', v_ref, n ->> 'name',
+                  jsonb_build_object('available', o -> 'available', 'stock_count', o -> 'stock_count'),
+                  jsonb_build_object('available', n -> 'available', 'stock_count', n -> 'stock_count'));
+        end if;
+        if (o -> 'name') is distinct from (n -> 'name') then
+          insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+          values (v_truck, 'option_rename', v_ref, n ->> 'name', o -> 'name', n -> 'name');
+        end if;
+      end if;
+
+    elsif tg_table_name = 'bundles_db' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'deal_rename', (r ->> 'id')::uuid, n ->> 'name', o -> 'name', n -> 'name');
+
+    elsif tg_table_name = 'truck_events' then
+      insert into public.forecast_change_log (truck_id, event_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, (r ->> 'id')::uuid, 'market_pause', (r ->> 'van_id')::uuid, r ->> 'venue_name',
+              jsonb_build_object('paused_until', o -> 'paused_until', 'online_paused_until', o -> 'online_paused_until'),
+              jsonb_build_object('paused_until', n -> 'paused_until', 'online_paused_until', n -> 'online_paused_until'));
+
+    elsif tg_table_name = 'truck_vans' then
+      insert into public.forecast_change_log (truck_id, kind, ref_id, ref_name, old_value, new_value)
+      values (v_truck, 'van_pause', (r ->> 'id')::uuid, r ->> 'name',
+              jsonb_build_object('paused_until', o -> 'paused_until', 'online_paused_until', o -> 'online_paused_until'),
+              jsonb_build_object('paused_until', n -> 'paused_until', 'online_paused_until', n -> 'online_paused_until'));
+    end if;
+  exception when others then
+    -- 🔴 NEVER FAIL THE WRITE. Whatever this block logged is undone with it; the row change itself stands.
+    raise warning 'forecast_log_change: not logged (% % on %: % %)', tg_when, tg_op, tg_table_name, sqlstate, left(sqlerrm, 200);
+  end;
+  return null;
+end;
+$$;
+comment on function public.forecast_log_change() is 'forecast-1: AFTER row trigger for public.forecast_change_log. Never fails the write: on any error it raises a WARNING and returns.';
+revoke all on function public.forecast_log_change() from public, anon, authenticated;
+
+-- The three per-market stock tables: insert, update and delete.
+create trigger forecast_log_ins after insert on public.event_item_stock for each row
+  when (new.available is false or new.stock_count is not null) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of available, stock_count on public.event_item_stock for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count) execute function public.forecast_log_change();
+create trigger forecast_log_del after delete on public.event_item_stock for each row
+  when (old.available is false or old.stock_count is not null) execute function public.forecast_log_change();
+
+create trigger forecast_log_ins after insert on public.event_category_stock for each row
+  when (new.available is false or new.stock_count is not null) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of available, stock_count on public.event_category_stock for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count) execute function public.forecast_log_change();
+create trigger forecast_log_del after delete on public.event_category_stock for each row
+  when (old.available is false or old.stock_count is not null) execute function public.forecast_log_change();
+
+create trigger forecast_log_ins after insert on public.event_option_stock for each row
+  when (new.available is not null or new.stock_count is not null) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of available, stock_count on public.event_option_stock for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count) execute function public.forecast_log_change();
+create trigger forecast_log_del after delete on public.event_option_stock for each row
+  when (old.available is not null or old.stock_count is not null) execute function public.forecast_log_change();
+
+-- The menu.
+create trigger forecast_log_upd after update of default_stock, name, is_active on public.menu_items_db for each row
+  when (old.default_stock is distinct from new.default_stock or old.name is distinct from new.name or old.is_active is distinct from new.is_active)
+  execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of default_stock on public.menu_categories for each row
+  when (old.default_stock is distinct from new.default_stock) execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of available, stock_count, name on public.modifier_options for each row
+  when (old.available is distinct from new.available or old.stock_count is distinct from new.stock_count or old.name is distinct from new.name)
+  execute function public.forecast_log_change();
+create trigger forecast_log_del after delete on public.modifier_options for each row execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of name on public.bundles_db for each row
+  when (old.name is distinct from new.name) execute function public.forecast_log_change();
+
+-- Pauses.
+create trigger forecast_log_upd after update of paused_until, online_paused_until on public.truck_events for each row
+  when (old.paused_until is distinct from new.paused_until or old.online_paused_until is distinct from new.online_paused_until)
+  execute function public.forecast_log_change();
+create trigger forecast_log_upd after update of paused_until, online_paused_until on public.truck_vans for each row
+  when (old.paused_until is distinct from new.paused_until or old.online_paused_until is distinct from new.online_paused_until)
+  execute function public.forecast_log_change();
+
+commit;
+
+notify pgrst, 'reload schema';
+
+-- ════ [MCP, read-only] after applying: the objects, the grants, the triggers, the log empty ════
+select 'table' k, (to_regclass('public.forecast_change_log') is not null)::text v
+union all select 'rls_enabled', relrowsecurity::text from pg_class where oid = 'public.forecast_change_log'::regclass
+union all select 'policies', count(*)::text from pg_policies where schemaname='public' and tablename='forecast_change_log'
+union all select 'grants_anon_authenticated', coalesce(string_agg(grantee||':'||privilege_type, ', '), 'none') from information_schema.role_table_grants where table_schema='public' and table_name='forecast_change_log' and grantee in ('anon','authenticated','PUBLIC')
+union all select 'index', indexdef from pg_indexes where schemaname='public' and tablename='forecast_change_log'
+union all select 'function', p.proname||' security_definer='||p.prosecdef||' config='||coalesce(array_to_string(p.proconfig, ','), '') from pg_proc p where p.pronamespace='public'::regnamespace and p.proname='forecast_log_change'
+union all select 'function_execute_anon_authenticated', coalesce(string_agg(grantee, ', '), 'none') from information_schema.routine_privileges where routine_schema='public' and routine_name='forecast_log_change' and grantee in ('anon','authenticated','PUBLIC')
+union all select 'triggers', count(*)::text from pg_trigger t where not t.tgisinternal and t.tgname like 'forecast_log_%' and t.tgenabled = 'O'
+union all select 'trigger', c.relname||'.'||t.tgname from pg_trigger t join pg_class c on c.oid=t.tgrelid where not t.tgisinternal and t.tgname like 'forecast_log_%'
+union all select 'log_rows', count(*)::text from public.forecast_change_log
+order by 1, 2;
+
+-- [MCP, read-only] Pizzeria Gusto's fingerprint AFTER (21:28 UTC) — identical to BEFORE
+select
+  (select count(*) from public.event_item_stock where truck_id = 'pizzeria-gusto')::int as eis,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.item_name), '')) from public.event_item_stock t where t.truck_id = 'pizzeria-gusto') as eis_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.event_id, t.category), '')) from public.event_category_stock t where t.truck_id = 'pizzeria-gusto') as ecs_md5,
+  (select count(*) from public.event_option_stock where truck_id = 'pizzeria-gusto')::int as eos,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_items_db t where t.truck_id = 'pizzeria-gusto') as items_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.menu_categories t where t.truck_id = 'pizzeria-gusto') as cats_md5,
+  (select md5(coalesce(string_agg(o::text, '|' order by o.id), '')) from public.modifier_options o join public.modifier_groups g on g.id = o.group_id where g.truck_id = 'pizzeria-gusto') as options_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.bundles_db t where t.truck_id = 'pizzeria-gusto') as bundles_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_events t where t.truck_id = 'pizzeria-gusto') as events_md5,
+  (select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) from public.truck_vans t where t.truck_id = 'pizzeria-gusto') as vans_md5,
+  (select md5(coalesce(string_agg((to_jsonb(t) - 'last_heartbeat_at')::text, '|' order by t.id), '')) from public.truck_vans t where t.truck_id = 'pizzeria-gusto') as vans_md5_without_heartbeat,
+  (select count(*) from public.forecast_change_log where truck_id = 'pizzeria-gusto')::int as gusto_log_rows,
+  now() as read_at;
+
+-- [MCP, read-only] after scripts/forecast-1-proofs.cjs --check (rolled back): the log still empty
+select count(*) as log_rows, max(id) as max_id from public.forecast_change_log;
+
+-- ════ FOR DOMINIC, IN A WEEK (read-only; counts by truck and kind only) ════
+select truck_id, kind, count(*) as changes
+from public.forecast_change_log
+group by truck_id, kind
+order by truck_id nulls last, kind;

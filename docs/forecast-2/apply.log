@@ -1,0 +1,5 @@
+npm notice run village-foodie@0.1.0 npx
+npm notice run 'node' scripts/db-migrate.cjs supabase/migrations/20261152_forecast_2.sql
+db-migrate: supabase/migrations/20261152_forecast_2.sql · sha256 de0a2e3d091851d7 · committed at c3897edf
+db-migrate: supabase/migrations/20261152_forecast_2.sql applied — one transaction, no error
+db-migrate: revalidate: https://www.hatchgrab.com refreshed marketing-countries, marketing-plans, marketing-faq (migration supabase/migrations/20261152_forecast_2.sql).

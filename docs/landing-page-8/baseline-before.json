@@ -1,0 +1,679 @@
+{
+ "note": "landing-page-8: titles (line counts) and split words on /dev/landing-preview, Chromium, BEFORE the no-hyphenation change (9 Dec 2026)",
+ "sizes": {
+  "320": {
+   "titles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 3
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more built in.",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Staff logins",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule import",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 4
+    },
+    {
+     "area": "getting-going",
+     "text": "Build your menu",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Add your schedule",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Share your link",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 3
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 2
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ],
+   "splits": [
+    {
+     "area": "more-built-in",
+     "word": "custom",
+     "soft": false,
+     "in": "Private events & custom pricing"
+    }
+   ]
+  },
+  "390": {
+   "titles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 3
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more built in.",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Staff logins",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule import",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 3
+    },
+    {
+     "area": "getting-going",
+     "text": "Build your menu",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Add your schedule",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Share your link",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 2
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 2
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ],
+   "splits": [
+    {
+     "area": "more-built-in",
+     "word": "custom",
+     "soft": false,
+     "in": "Private events & custom pricing"
+    }
+   ]
+  },
+  "768": {
+   "titles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 2
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 3
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more built in.",
+     "lines": 2
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Staff logins",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule import",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "Build your menu",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Add your schedule",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Share your link",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 2
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 2
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ],
+   "splits": []
+  },
+  "1440": {
+   "titles": [
+    {
+     "area": "hero",
+     "text": "The ordering system built for food trucks.",
+     "lines": 2
+    },
+    {
+     "area": "feature-strip",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Paid straight to you",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "Set up in minutes",
+     "lines": 1
+    },
+    {
+     "area": "feature-strip",
+     "text": "No signal? Keep serving",
+     "lines": 1
+    },
+    {
+     "area": "ordering",
+     "text": "Built for food trucks, not restaurants.",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "Make ordering simple for your customers.",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Customers choose collection times",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Set your kitchen capacity",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Works on any device",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "Automate your Facebook & Instagram posts",
+     "lines": 2
+    },
+    {
+     "area": "what-it-does",
+     "text": "WhatsApp auto-⁠replies",
+     "lines": 1
+    },
+    {
+     "area": "what-it-does",
+     "text": "No signal? Keep serving.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "And there’s more built in.",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Stock control",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Meal deals & add-ons",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Private events & custom pricing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Ticket printing",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Staff logins",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Profit & reports",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Automatic schedule import",
+     "lines": 1
+    },
+    {
+     "area": "more-built-in",
+     "text": "Certificates & reminders",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Get set up and start taking orders in about 15 minutes.",
+     "lines": 2
+    },
+    {
+     "area": "getting-going",
+     "text": "Build your menu",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Add your schedule",
+     "lines": 1
+    },
+    {
+     "area": "getting-going",
+     "text": "Share your link",
+     "lines": 1
+    },
+    {
+     "area": "chalkboard",
+     "text": "See your menu live before signing up for anything.",
+     "lines": 3
+    },
+    {
+     "area": "pricing",
+     "text": "Start free. Upgrade when you need to.",
+     "lines": 1
+    },
+    {
+     "area": "closing",
+     "text": "Try it with your own menu",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Product",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Company",
+     "lines": 1
+    },
+    {
+     "area": "footer",
+     "text": "Legal",
+     "lines": 1
+    }
+   ],
+   "splits": []
+  }
+ }
+}

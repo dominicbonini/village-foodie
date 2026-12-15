@@ -1,0 +1,1547 @@
+{
+ "mode": "http://localhost:3000/dev/what-it-does",
+ "results": {
+  "html": [
+   {
+    "name": "the server HTML: six cards, every one data-state=\"final\" (final, final, final, final, final, final); the social sketch's chalk off",
+    "ok": true,
+    "detail": [
+     "final",
+     "final",
+     "final",
+     "final",
+     "final",
+     "final"
+    ]
+   }
+  ],
+  "chromium": [
+   {
+    "name": "JavaScript off: every card \"final\" and every final part visible (12:30 selected, 12:45 struck, 4 and 10, devices, post written + shared, both bubbles, the slashed signal, the pill)",
+    "ok": true,
+    "detail": {
+     "st": [
+      "final",
+      "final",
+      "final",
+      "final",
+      "final",
+      "final"
+     ],
+     "f": {
+      "slots": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "selected": true,
+      "full": true,
+      "rolls": [
+       -124,
+       -341
+      ],
+      "rowH": 31,
+      "devices": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "social": {
+       "fills": [
+        1,
+        1,
+        1
+       ],
+       "arrow": 1,
+       "shot": 1,
+       "sheetY": 0,
+       "ticks": [
+        1,
+        1
+       ]
+      },
+      "chat": {
+       "question": 1,
+       "dots": 0,
+       "reply": 1
+      },
+      "signal": {
+       "arcs": [
+        1,
+        1,
+        1
+       ],
+       "wifi": 0.35,
+       "slash": 1,
+       "paused": 1
+      }
+     }
+    }
+   },
+   {
+    "name": "1920: nothing scrolls sideways (scrollWidth 1920)",
+    "ok": true,
+    "detail": 1920
+   },
+   {
+    "name": "1440: nothing scrolls sideways (scrollWidth 1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "1440 reduced motion: never armed, every card in its final state",
+    "ok": true,
+    "detail": {
+     "st": [
+      "final",
+      "final",
+      "final",
+      "final",
+      "final",
+      "final"
+     ],
+     "f": {
+      "slots": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "selected": true,
+      "full": true,
+      "rolls": [
+       -124,
+       -341
+      ],
+      "rowH": 31,
+      "devices": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "social": {
+       "fills": [
+        1,
+        1,
+        1
+       ],
+       "arrow": 1,
+       "shot": 1,
+       "sheetY": 0,
+       "ticks": [
+        1,
+        1
+       ]
+      },
+      "chat": {
+       "question": 1,
+       "dots": 0,
+       "reply": 1
+      },
+      "signal": {
+       "arcs": [
+        1,
+        1,
+        1
+       ],
+       "wifi": 0.35,
+       "slash": 1,
+       "paused": 1
+      }
+     }
+    }
+   },
+   {
+    "name": "1200: nothing scrolls sideways (scrollWidth 1200)",
+    "ok": true,
+    "detail": 1200
+   },
+   {
+    "name": "1199: nothing scrolls sideways (scrollWidth 1199)",
+    "ok": true,
+    "detail": 1199
+   },
+   {
+    "name": "1100: nothing scrolls sideways (scrollWidth 1100)",
+    "ok": true,
+    "detail": 1100
+   },
+   {
+    "name": "940: nothing scrolls sideways (scrollWidth 940)",
+    "ok": true,
+    "detail": 940
+   },
+   {
+    "name": "760: nothing scrolls sideways (scrollWidth 760)",
+    "ok": true,
+    "detail": 760
+   },
+   {
+    "name": "390: nothing scrolls sideways (scrollWidth 390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "390 reduced motion: never armed, every card in its final state",
+    "ok": true,
+    "detail": {
+     "st": [
+      "final",
+      "final",
+      "final",
+      "final",
+      "final",
+      "final"
+     ],
+     "f": {
+      "slots": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "selected": true,
+      "full": true,
+      "rolls": [
+       -124,
+       -341
+      ],
+      "rowH": 31,
+      "devices": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "social": {
+       "fills": [
+        1,
+        1,
+        1
+       ],
+       "arrow": 1,
+       "shot": 1,
+       "sheetY": 0,
+       "ticks": [
+        1,
+        1
+       ]
+      },
+      "chat": {
+       "question": 1,
+       "dots": 0,
+       "reply": 1
+      },
+      "signal": {
+       "arcs": [
+        1,
+        1,
+        1
+       ],
+       "wifi": 0.35,
+       "slash": 1,
+       "paused": 1
+      }
+     }
+    }
+   },
+   {
+    "name": "320: nothing scrolls sideways (scrollWidth 320)",
+    "ok": true,
+    "detail": 320
+   },
+   {
+    "name": "times: \"final\" while the section is far below (final), armed at ~20% visible (armed), still armed at 60% (armed), plays fully in view",
+    "ok": true,
+    "detail": {
+     "armed": "final",
+     "at20": "armed",
+     "at60": "armed",
+     "played": true
+    }
+   },
+   {
+    "name": "capacity: \"final\" while the section is far below (final), armed at ~20% visible (armed), still armed at 60% (armed), plays fully in view",
+    "ok": true,
+    "detail": {
+     "armed": "final",
+     "at20": "armed",
+     "at60": "armed",
+     "played": true
+    }
+   },
+   {
+    "name": "devices: \"final\" while the section is far below (final), armed at ~20% visible (armed), still armed at 60% (armed), plays fully in view",
+    "ok": true,
+    "detail": {
+     "armed": "final",
+     "at20": "armed",
+     "at60": "armed",
+     "played": true
+    }
+   },
+   {
+    "name": "social: \"final\" while the section is far below (final), armed at ~20% visible (armed), still armed at 60% (armed), plays fully in view",
+    "ok": true,
+    "detail": {
+     "armed": "final",
+     "at20": "armed",
+     "at60": "armed",
+     "played": true
+    }
+   },
+   {
+    "name": "whatsapp: \"final\" while the section is far below (final), armed at ~20% visible (armed), still armed at 60% (armed), plays fully in view",
+    "ok": true,
+    "detail": {
+     "armed": "final",
+     "at20": "armed",
+     "at60": "armed",
+     "played": true
+    }
+   },
+   {
+    "name": "noSignal: \"final\" while the section is far below (final), armed at ~20% visible (armed), still armed at 60% (armed), plays fully in view",
+    "ok": true,
+    "detail": {
+     "armed": "final",
+     "at20": "armed",
+     "at60": "armed",
+     "played": true
+    }
+   },
+   {
+    "name": "all six cards played once, in reading order (times → capacity → devices → social → whatsapp → noSignal)",
+    "ok": true,
+    "detail": {
+     "order": [
+      {
+       "i": 0,
+       "t": 1439.6000000089407
+      },
+      {
+       "i": 1,
+       "t": 4291.4000000059605
+      },
+      {
+       "i": 2,
+       "t": 6693.100000008941
+      },
+      {
+       "i": 3,
+       "t": 8794.90000000596
+      },
+      {
+       "i": 4,
+       "t": 12196.90000000596
+      },
+      {
+       "i": 5,
+       "t": 14148.20000000298
+      }
+     ],
+     "log": [
+      {
+       "card": 0,
+       "state": "armed",
+       "t": 1275.4000000059605
+      },
+      {
+       "card": 1,
+       "state": "armed",
+       "t": 1275.4000000059605
+      },
+      {
+       "card": 2,
+       "state": "armed",
+       "t": 1275.4000000059605
+      },
+      {
+       "card": 3,
+       "state": "armed",
+       "t": 1275.4000000059605
+      },
+      {
+       "card": 4,
+       "state": "armed",
+       "t": 1275.4000000059605
+      },
+      {
+       "card": 5,
+       "state": "armed",
+       "t": 1275.4000000059605
+      },
+      {
+       "card": 0,
+       "state": "go",
+       "t": 1439.6000000089407
+      },
+      {
+       "card": 0,
+       "state": "done",
+       "t": 4291.100000008941
+      },
+      {
+       "card": 1,
+       "state": "go",
+       "t": 4291.4000000059605
+      },
+      {
+       "card": 1,
+       "state": "done",
+       "t": 6692.600000008941
+      },
+      {
+       "card": 2,
+       "state": "go",
+       "t": 6693.100000008941
+      },
+      {
+       "card": 2,
+       "state": "done",
+       "t": 8794.40000000596
+      },
+      {
+       "card": 3,
+       "state": "go",
+       "t": 8794.90000000596
+      },
+      {
+       "card": 3,
+       "state": "done",
+       "t": 12196.40000000596
+      },
+      {
+       "card": 4,
+       "state": "go",
+       "t": 12196.90000000596
+      },
+      {
+       "card": 4,
+       "state": "done",
+       "t": 14147.90000000596
+      },
+      {
+       "card": 5,
+       "state": "go",
+       "t": 14148.20000000298
+      },
+      {
+       "card": 5,
+       "state": "done",
+       "t": 17068.40000000596
+      }
+     ]
+    }
+   },
+   {
+    "name": "cards in view together play one at a time in reading order, each ≤ 100ms after the one before ends (times→capacity +2ms, devices→social +2ms, social→whatsapp +2ms)",
+    "ok": true,
+    "detail": [
+     {
+      "after": "times",
+      "card": "capacity",
+      "gapMs": 2852,
+      "afterItEndedMs": 2
+     },
+     {
+      "after": "devices",
+      "card": "social",
+      "gapMs": 2102,
+      "afterItEndedMs": 2
+     },
+     {
+      "after": "social",
+      "card": "whatsapp",
+      "gapMs": 3402,
+      "afterItEndedMs": 2
+     }
+    ]
+   },
+   {
+    "name": "each card's end (data-done) comes CARD_MS after its start (times 2852, capacity 2401, devices 2101, social 3402, whatsapp 1951, noSignal 2920)",
+    "ok": true,
+    "detail": [
+     {
+      "card": "times",
+      "doneAfterMs": 2852,
+      "mustBe": 2850
+     },
+     {
+      "card": "capacity",
+      "doneAfterMs": 2401,
+      "mustBe": 2400
+     },
+     {
+      "card": "devices",
+      "doneAfterMs": 2101,
+      "mustBe": 2100
+     },
+     {
+      "card": "social",
+      "doneAfterMs": 3402,
+      "mustBe": 3400
+     },
+     {
+      "card": "whatsapp",
+      "doneAfterMs": 1951,
+      "mustBe": 1950
+     },
+     {
+      "card": "noSignal",
+      "doneAfterMs": 2920,
+      "mustBe": 2920
+     }
+    ]
+   },
+   {
+    "name": "after they have played: every card is in its final state (the same as the no-JS / reduced-motion state)",
+    "ok": true,
+    "detail": {
+     "slots": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "selected": true,
+     "full": true,
+     "rolls": [
+      -124,
+      -341
+     ],
+     "rowH": 31,
+     "devices": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "social": {
+      "fills": [
+       1,
+       1,
+       1
+      ],
+      "arrow": 1,
+      "shot": 1,
+      "sheetY": 1.00653e-14,
+      "ticks": [
+       1,
+       1
+      ]
+     },
+     "chat": {
+      "question": 1,
+      "dots": 0,
+      "reply": 1
+     },
+     "signal": {
+      "arcs": [
+       1,
+       1,
+       1
+      ],
+      "wifi": 0.35,
+      "slash": 1,
+      "paused": 1
+     }
+    }
+   },
+   {
+    "name": "1440: the page's @font-face names the Caveat file(s)",
+    "ok": true,
+    "detail": [
+     "http://localhost:3000/_next/static/media/0bd866694792eeb1-s.2rv_b6cm3-gtx.woff2",
+     "http://localhost:3000/_next/static/media/fdb22df95c69d750-s.43yn3v1dnm71_.woff2",
+     "http://localhost:3000/_next/static/media/22bc6ebae07d77f5-s.27riv1g955cgo.woff2",
+     "http://localhost:3000/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+    ]
+   },
+   {
+    "name": "1440: loaded with the social card 2211px below the fold — chalk off, the Caveat file NOT requested (3 other font file(s) were)",
+    "ok": true,
+    "detail": {
+     "chalk": "0",
+     "caveat": 0,
+     "fonts": 3,
+     "heights": {
+      "section": 1616.52,
+      "social": 584.42,
+      "sketch": 213.89
+     }
+    }
+   },
+   {
+    "name": "1440: within 800px of the viewport (600px below it) — chalk on, the Caveat file requested and loaded",
+    "ok": true,
+    "detail": {
+     "chalk": "1",
+     "caveat": [
+      {
+       "url": "http://localhost:3000/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+       "at": 2703
+      }
+     ],
+     "heights": {
+      "section": 1616.52,
+      "social": 584.42,
+      "sketch": 213.89
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "1440: no height change when Caveat arrives (social card, sketch)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "section": 1616.52,
+      "social": 584.42,
+      "sketch": 213.89
+     },
+     "after": {
+      "section": 1616.52,
+      "social": 584.42,
+      "sketch": 213.89
+     }
+    }
+   },
+   {
+    "name": "390: the page's @font-face names the Caveat file(s)",
+    "ok": true,
+    "detail": [
+     "http://localhost:3000/_next/static/media/0bd866694792eeb1-s.2rv_b6cm3-gtx.woff2",
+     "http://localhost:3000/_next/static/media/fdb22df95c69d750-s.43yn3v1dnm71_.woff2",
+     "http://localhost:3000/_next/static/media/22bc6ebae07d77f5-s.27riv1g955cgo.woff2",
+     "http://localhost:3000/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+    ]
+   },
+   {
+    "name": "390: loaded with the social card 2885px below the fold — chalk off, the Caveat file NOT requested (3 other font file(s) were)",
+    "ok": true,
+    "detail": {
+     "chalk": "0",
+     "caveat": 0,
+     "fonts": 3,
+     "heights": {
+      "section": 2990,
+      "social": 397.58,
+      "sketch": 162.39
+     }
+    }
+   },
+   {
+    "name": "390: within 800px of the viewport (600px below it) — chalk on, the Caveat file requested and loaded",
+    "ok": true,
+    "detail": {
+     "chalk": "1",
+     "caveat": [
+      {
+       "url": "http://localhost:3000/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+       "at": 2566
+      }
+     ],
+     "heights": {
+      "section": 2443,
+      "social": 397.58,
+      "sketch": 162.39
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "390: no height change when Caveat arrives (social card, sketch)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "section": 2990,
+      "social": 397.58,
+      "sketch": 162.39
+     },
+     "after": {
+      "section": 2443,
+      "social": 397.58,
+      "sketch": 162.39
+     }
+    }
+   }
+  ],
+  "webkit": [
+   {
+    "name": "JavaScript off: every card \"final\" and every final part visible (12:30 selected, 12:45 struck, 4 and 10, devices, post written + shared, both bubbles, the slashed signal, the pill)",
+    "ok": true,
+    "detail": {
+     "st": [
+      "final",
+      "final",
+      "final",
+      "final",
+      "final",
+      "final"
+     ],
+     "f": {
+      "slots": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "selected": true,
+      "full": true,
+      "rolls": [
+       -124,
+       -341
+      ],
+      "rowH": 31,
+      "devices": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "social": {
+       "fills": [
+        1,
+        1,
+        1
+       ],
+       "arrow": 1,
+       "shot": 1,
+       "sheetY": 0,
+       "ticks": [
+        1,
+        1
+       ]
+      },
+      "chat": {
+       "question": 1,
+       "dots": 0,
+       "reply": 1
+      },
+      "signal": {
+       "arcs": [
+        1,
+        1,
+        1
+       ],
+       "wifi": 0.35,
+       "slash": 1,
+       "paused": 1
+      }
+     }
+    }
+   },
+   {
+    "name": "1920: nothing scrolls sideways (scrollWidth 1920)",
+    "ok": true,
+    "detail": 1920
+   },
+   {
+    "name": "1440: nothing scrolls sideways (scrollWidth 1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "1440 reduced motion: never armed, every card in its final state",
+    "ok": true,
+    "detail": {
+     "st": [
+      "final",
+      "final",
+      "final",
+      "final",
+      "final",
+      "final"
+     ],
+     "f": {
+      "slots": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "selected": true,
+      "full": true,
+      "rolls": [
+       -124,
+       -341
+      ],
+      "rowH": 31,
+      "devices": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "social": {
+       "fills": [
+        1,
+        1,
+        1
+       ],
+       "arrow": 1,
+       "shot": 1,
+       "sheetY": 0,
+       "ticks": [
+        1,
+        1
+       ]
+      },
+      "chat": {
+       "question": 1,
+       "dots": 0,
+       "reply": 1
+      },
+      "signal": {
+       "arcs": [
+        1,
+        1,
+        1
+       ],
+       "wifi": 0.35,
+       "slash": 1,
+       "paused": 1
+      }
+     }
+    }
+   },
+   {
+    "name": "1200: nothing scrolls sideways (scrollWidth 1200)",
+    "ok": true,
+    "detail": 1200
+   },
+   {
+    "name": "1199: nothing scrolls sideways (scrollWidth 1199)",
+    "ok": true,
+    "detail": 1199
+   },
+   {
+    "name": "1100: nothing scrolls sideways (scrollWidth 1100)",
+    "ok": true,
+    "detail": 1100
+   },
+   {
+    "name": "940: nothing scrolls sideways (scrollWidth 940)",
+    "ok": true,
+    "detail": 940
+   },
+   {
+    "name": "760: nothing scrolls sideways (scrollWidth 760)",
+    "ok": true,
+    "detail": 760
+   },
+   {
+    "name": "390: nothing scrolls sideways (scrollWidth 390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "390 reduced motion: never armed, every card in its final state",
+    "ok": true,
+    "detail": {
+     "st": [
+      "final",
+      "final",
+      "final",
+      "final",
+      "final",
+      "final"
+     ],
+     "f": {
+      "slots": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "selected": true,
+      "full": true,
+      "rolls": [
+       -124,
+       -341
+      ],
+      "rowH": 31,
+      "devices": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "social": {
+       "fills": [
+        1,
+        1,
+        1
+       ],
+       "arrow": 1,
+       "shot": 1,
+       "sheetY": 0,
+       "ticks": [
+        1,
+        1
+       ]
+      },
+      "chat": {
+       "question": 1,
+       "dots": 0,
+       "reply": 1
+      },
+      "signal": {
+       "arcs": [
+        1,
+        1,
+        1
+       ],
+       "wifi": 0.35,
+       "slash": 1,
+       "paused": 1
+      }
+     }
+    }
+   },
+   {
+    "name": "320: nothing scrolls sideways (scrollWidth 320)",
+    "ok": true,
+    "detail": 320
+   },
+   {
+    "name": "times: \"final\" while the section is far below (final), armed at ~20% visible (armed), still armed at 60% (armed), plays fully in view",
+    "ok": true,
+    "detail": {
+     "armed": "final",
+     "at20": "armed",
+     "at60": "armed",
+     "played": true
+    }
+   },
+   {
+    "name": "capacity: \"final\" while the section is far below (final), armed at ~20% visible (armed), still armed at 60% (armed), plays fully in view",
+    "ok": true,
+    "detail": {
+     "armed": "final",
+     "at20": "armed",
+     "at60": "armed",
+     "played": true
+    }
+   },
+   {
+    "name": "devices: \"final\" while the section is far below (final), armed at ~20% visible (armed), still armed at 60% (armed), plays fully in view",
+    "ok": true,
+    "detail": {
+     "armed": "final",
+     "at20": "armed",
+     "at60": "armed",
+     "played": true
+    }
+   },
+   {
+    "name": "social: \"final\" while the section is far below (final), armed at ~20% visible (armed), still armed at 60% (armed), plays fully in view",
+    "ok": true,
+    "detail": {
+     "armed": "final",
+     "at20": "armed",
+     "at60": "armed",
+     "played": true
+    }
+   },
+   {
+    "name": "whatsapp: \"final\" while the section is far below (final), armed at ~20% visible (armed), still armed at 60% (armed), plays fully in view",
+    "ok": true,
+    "detail": {
+     "armed": "final",
+     "at20": "armed",
+     "at60": "armed",
+     "played": true
+    }
+   },
+   {
+    "name": "noSignal: \"final\" while the section is far below (final), armed at ~20% visible (armed), still armed at 60% (armed), plays fully in view",
+    "ok": true,
+    "detail": {
+     "armed": "final",
+     "at20": "armed",
+     "at60": "armed",
+     "played": true
+    }
+   },
+   {
+    "name": "all six cards played once, in reading order (times → capacity → devices → social → whatsapp → noSignal)",
+    "ok": true,
+    "detail": {
+     "order": [
+      {
+       "i": 0,
+       "t": 1821
+      },
+      {
+       "i": 1,
+       "t": 4673
+      },
+      {
+       "i": 2,
+       "t": 7075
+      },
+      {
+       "i": 3,
+       "t": 9176
+      },
+      {
+       "i": 4,
+       "t": 12578
+      },
+      {
+       "i": 5,
+       "t": 14529
+      }
+     ],
+     "log": [
+      {
+       "card": 0,
+       "state": "armed",
+       "t": 1645
+      },
+      {
+       "card": 1,
+       "state": "armed",
+       "t": 1645
+      },
+      {
+       "card": 2,
+       "state": "armed",
+       "t": 1645
+      },
+      {
+       "card": 3,
+       "state": "armed",
+       "t": 1645
+      },
+      {
+       "card": 4,
+       "state": "armed",
+       "t": 1645
+      },
+      {
+       "card": 5,
+       "state": "armed",
+       "t": 1645
+      },
+      {
+       "card": 0,
+       "state": "go",
+       "t": 1821
+      },
+      {
+       "card": 0,
+       "state": "done",
+       "t": 4672
+      },
+      {
+       "card": 1,
+       "state": "go",
+       "t": 4673
+      },
+      {
+       "card": 1,
+       "state": "done",
+       "t": 7074
+      },
+      {
+       "card": 2,
+       "state": "go",
+       "t": 7075
+      },
+      {
+       "card": 2,
+       "state": "done",
+       "t": 9176
+      },
+      {
+       "card": 3,
+       "state": "go",
+       "t": 9176
+      },
+      {
+       "card": 3,
+       "state": "done",
+       "t": 12578
+      },
+      {
+       "card": 4,
+       "state": "go",
+       "t": 12578
+      },
+      {
+       "card": 4,
+       "state": "done",
+       "t": 14529
+      },
+      {
+       "card": 5,
+       "state": "go",
+       "t": 14529
+      },
+      {
+       "card": 5,
+       "state": "done",
+       "t": 17449
+      }
+     ]
+    }
+   },
+   {
+    "name": "cards in view together play one at a time in reading order, each ≤ 100ms after the one before ends (times→capacity +2ms, devices→social +1ms, social→whatsapp +2ms)",
+    "ok": true,
+    "detail": [
+     {
+      "after": "times",
+      "card": "capacity",
+      "gapMs": 2852,
+      "afterItEndedMs": 2
+     },
+     {
+      "after": "devices",
+      "card": "social",
+      "gapMs": 2101,
+      "afterItEndedMs": 1
+     },
+     {
+      "after": "social",
+      "card": "whatsapp",
+      "gapMs": 3402,
+      "afterItEndedMs": 2
+     }
+    ]
+   },
+   {
+    "name": "each card's end (data-done) comes CARD_MS after its start (times 2851, capacity 2401, devices 2101, social 3402, whatsapp 1951, noSignal 2920)",
+    "ok": true,
+    "detail": [
+     {
+      "card": "times",
+      "doneAfterMs": 2851,
+      "mustBe": 2850
+     },
+     {
+      "card": "capacity",
+      "doneAfterMs": 2401,
+      "mustBe": 2400
+     },
+     {
+      "card": "devices",
+      "doneAfterMs": 2101,
+      "mustBe": 2100
+     },
+     {
+      "card": "social",
+      "doneAfterMs": 3402,
+      "mustBe": 3400
+     },
+     {
+      "card": "whatsapp",
+      "doneAfterMs": 1951,
+      "mustBe": 1950
+     },
+     {
+      "card": "noSignal",
+      "doneAfterMs": 2920,
+      "mustBe": 2920
+     }
+    ]
+   },
+   {
+    "name": "after they have played: every card is in its final state (the same as the no-JS / reduced-motion state)",
+    "ok": true,
+    "detail": {
+     "slots": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "selected": true,
+     "full": true,
+     "rolls": [
+      -124,
+      -341
+     ],
+     "rowH": 31,
+     "devices": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "social": {
+      "fills": [
+       1,
+       1,
+       1
+      ],
+      "arrow": 1,
+      "shot": 1,
+      "sheetY": 0,
+      "ticks": [
+       1,
+       1
+      ]
+     },
+     "chat": {
+      "question": 1,
+      "dots": 0,
+      "reply": 1
+     },
+     "signal": {
+      "arcs": [
+       1,
+       1,
+       1
+      ],
+      "wifi": 0.35,
+      "slash": 1,
+      "paused": 1
+     }
+    }
+   },
+   {
+    "name": "1440: the page's @font-face names the Caveat file(s)",
+    "ok": true,
+    "detail": [
+     "http://localhost:3000/_next/static/media/0bd866694792eeb1-s.2rv_b6cm3-gtx.woff2",
+     "http://localhost:3000/_next/static/media/fdb22df95c69d750-s.43yn3v1dnm71_.woff2",
+     "http://localhost:3000/_next/static/media/22bc6ebae07d77f5-s.27riv1g955cgo.woff2",
+     "http://localhost:3000/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+    ]
+   },
+   {
+    "name": "1440: loaded with the social card 2211px below the fold — chalk off, the Caveat file NOT requested (4 other font file(s) were)",
+    "ok": true,
+    "detail": {
+     "chalk": "0",
+     "caveat": 0,
+     "fonts": 4,
+     "heights": {
+      "section": 1760,
+      "social": 584.42,
+      "sketch": 213.89
+     }
+    }
+   },
+   {
+    "name": "1440: within 800px of the viewport (600px below it) — chalk on, the Caveat file requested and loaded",
+    "ok": true,
+    "detail": {
+     "chalk": "1",
+     "caveat": [
+      {
+       "url": "http://localhost:3000/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+       "at": 2894
+      }
+     ],
+     "heights": {
+      "section": 1616.52,
+      "social": 584.42,
+      "sketch": 213.89
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "1440: no height change when Caveat arrives (social card, sketch)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "section": 1760,
+      "social": 584.42,
+      "sketch": 213.89
+     },
+     "after": {
+      "section": 1616.52,
+      "social": 584.42,
+      "sketch": 213.89
+     }
+    }
+   },
+   {
+    "name": "390: the page's @font-face names the Caveat file(s)",
+    "ok": true,
+    "detail": [
+     "http://localhost:3000/_next/static/media/0bd866694792eeb1-s.2rv_b6cm3-gtx.woff2",
+     "http://localhost:3000/_next/static/media/fdb22df95c69d750-s.43yn3v1dnm71_.woff2",
+     "http://localhost:3000/_next/static/media/22bc6ebae07d77f5-s.27riv1g955cgo.woff2",
+     "http://localhost:3000/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+    ]
+   },
+   {
+    "name": "390: loaded with the social card 2885px below the fold — chalk off, the Caveat file NOT requested (4 other font file(s) were)",
+    "ok": true,
+    "detail": {
+     "chalk": "0",
+     "caveat": 0,
+     "fonts": 4,
+     "heights": {
+      "section": 2990,
+      "social": 397.58,
+      "sketch": 162.39
+     }
+    }
+   },
+   {
+    "name": "390: within 800px of the viewport (600px below it) — chalk on, the Caveat file requested and loaded",
+    "ok": true,
+    "detail": {
+     "chalk": "1",
+     "caveat": [
+      {
+       "url": "http://localhost:3000/_next/static/media/3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+       "at": 3066
+      }
+     ],
+     "heights": {
+      "section": 2443,
+      "social": 397.58,
+      "sketch": 162.39
+     },
+     "loaded": true
+    }
+   },
+   {
+    "name": "390: no height change when Caveat arrives (social card, sketch)",
+    "ok": true,
+    "detail": {
+     "before": {
+      "section": 2990,
+      "social": 397.58,
+      "sketch": 162.39
+     },
+     "after": {
+      "section": 2443,
+      "social": 397.58,
+      "sketch": 162.39
+     }
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium": {
+   "starts": {
+    "startsMs": {
+     "times": 1440,
+     "capacity": 4291,
+     "devices": 6693,
+     "social": 8795,
+     "whatsapp": 12197,
+     "noSignal": 14148
+    },
+    "pairs": [
+     {
+      "after": "times",
+      "card": "capacity",
+      "gapMs": 2852,
+      "afterItEndedMs": 2
+     },
+     {
+      "after": "devices",
+      "card": "social",
+      "gapMs": 2102,
+      "afterItEndedMs": 2
+     },
+     {
+      "after": "social",
+      "card": "whatsapp",
+      "gapMs": 3402,
+      "afterItEndedMs": 2
+     }
+    ],
+    "ends": [
+     {
+      "card": "times",
+      "doneAfterMs": 2852,
+      "mustBe": 2850
+     },
+     {
+      "card": "capacity",
+      "doneAfterMs": 2401,
+      "mustBe": 2400
+     },
+     {
+      "card": "devices",
+      "doneAfterMs": 2101,
+      "mustBe": 2100
+     },
+     {
+      "card": "social",
+      "doneAfterMs": 3402,
+      "mustBe": 3400
+     },
+     {
+      "card": "whatsapp",
+      "doneAfterMs": 1951,
+      "mustBe": 1950
+     },
+     {
+      "card": "noSignal",
+      "doneAfterMs": 2920,
+      "mustBe": 2920
+     }
+    ]
+   },
+   "font 1440": {
+    "socialBelowFoldAtLoad": 2211,
+    "otherFontFilesAtLoad": 3,
+    "caveatBeforeScroll": 0,
+    "scrolledAtMs": 2684,
+    "caveatRequested": [
+     {
+      "at": 2703,
+      "file": "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+     }
+    ],
+    "heightsBefore": {
+     "section": 1616.52,
+     "social": 584.42,
+     "sketch": 213.89
+    },
+    "heightsAfter": {
+     "section": 1616.52,
+     "social": 584.42,
+     "sketch": 213.89
+    }
+   },
+   "font 390": {
+    "socialBelowFoldAtLoad": 2885,
+    "otherFontFilesAtLoad": 3,
+    "caveatBeforeScroll": 0,
+    "scrolledAtMs": 2530,
+    "caveatRequested": [
+     {
+      "at": 2566,
+      "file": "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+     }
+    ],
+    "heightsBefore": {
+     "section": 2990,
+     "social": 397.58,
+     "sketch": 162.39
+    },
+    "heightsAfter": {
+     "section": 2443,
+     "social": 397.58,
+     "sketch": 162.39
+    }
+   }
+  },
+  "webkit": {
+   "starts": {
+    "startsMs": {
+     "times": 1821,
+     "capacity": 4673,
+     "devices": 7075,
+     "social": 9176,
+     "whatsapp": 12578,
+     "noSignal": 14529
+    },
+    "pairs": [
+     {
+      "after": "times",
+      "card": "capacity",
+      "gapMs": 2852,
+      "afterItEndedMs": 2
+     },
+     {
+      "after": "devices",
+      "card": "social",
+      "gapMs": 2101,
+      "afterItEndedMs": 1
+     },
+     {
+      "after": "social",
+      "card": "whatsapp",
+      "gapMs": 3402,
+      "afterItEndedMs": 2
+     }
+    ],
+    "ends": [
+     {
+      "card": "times",
+      "doneAfterMs": 2851,
+      "mustBe": 2850
+     },
+     {
+      "card": "capacity",
+      "doneAfterMs": 2401,
+      "mustBe": 2400
+     },
+     {
+      "card": "devices",
+      "doneAfterMs": 2101,
+      "mustBe": 2100
+     },
+     {
+      "card": "social",
+      "doneAfterMs": 3402,
+      "mustBe": 3400
+     },
+     {
+      "card": "whatsapp",
+      "doneAfterMs": 1951,
+      "mustBe": 1950
+     },
+     {
+      "card": "noSignal",
+      "doneAfterMs": 2920,
+      "mustBe": 2920
+     }
+    ]
+   },
+   "font 1440": {
+    "socialBelowFoldAtLoad": 2211,
+    "otherFontFilesAtLoad": 4,
+    "caveatBeforeScroll": 0,
+    "scrolledAtMs": 2847,
+    "caveatRequested": [
+     {
+      "at": 2894,
+      "file": "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+     }
+    ],
+    "heightsBefore": {
+     "section": 1760,
+     "social": 584.42,
+     "sketch": 213.89
+    },
+    "heightsAfter": {
+     "section": 1616.52,
+     "social": 584.42,
+     "sketch": 213.89
+    }
+   },
+   "font 390": {
+    "socialBelowFoldAtLoad": 2885,
+    "otherFontFilesAtLoad": 4,
+    "caveatBeforeScroll": 0,
+    "scrolledAtMs": 3029,
+    "caveatRequested": [
+     {
+      "at": 3066,
+      "file": "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2"
+     }
+    ],
+    "heightsBefore": {
+     "section": 2990,
+     "social": 397.58,
+     "sketch": 162.39
+    },
+    "heightsAfter": {
+     "section": 2443,
+     "social": 397.58,
+     "sketch": 162.39
+    }
+   }
+  }
+ }
+}

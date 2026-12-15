@@ -1,0 +1,80 @@
+npm notice run village-foodie@0.1.0 npx
+npm notice run 'node' scripts/forecast-3-proofs.cjs --proof
+SQL [fingerprint-before]>
+set statement_timeout = '10s'
+SQL [fingerprint-before]>
+set lock_timeout = '2s'
+SQL [fingerprint-before]>
+begin read only
+SQL [fingerprint-before]>
+select
+  (select count(*) from public.truck_events where truck_id = $1)::int as markets,
+  (select md5(coalesce(string_agg(e::text, '|' order by e.id), '')) from public.truck_events e where e.truck_id = $1) as markets_md5,
+  (select count(*) from public.orders where truck_id = $1)::int as orders,
+  (select count(*) from public.event_notes where truck_id = $1)::int as notes,
+  (select count(*) from public.event_weather where truck_id = $1)::int as weather
+-- params ["test-truck"]
+  fingerprint before: {"markets":74,"markets_md5":"c6e80038fb28c979134438da37324821","orders":377,"notes":0,"weather":0}
+SQL [fingerprint-before]>
+rollback
+SQL [proof]>
+set statement_timeout = '10s'
+SQL [proof]>
+set lock_timeout = '2s'
+SQL [proof]>
+begin
+SQL [proof]>
+select t.id, t.slug, t.is_customer, t.preorder_open_rule, t.preorders_enabled, t.preorder_deadline_type, t.preorder_deadline_value, t.preorder_past_action,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["test-truck"]
+  guard: test-truck (slug test-kitchen, is_customer false, zone Europe/London) — test-kitchen only
+SQL [proof]>
+select e.id, e.truck_place_id, e.venue_id, e.venue_name, e.postcode,
+  (select count(*) from public.orders o where o.event_id = e.id and o.status in ('confirmed','modified','cooking','ready','collected'))::int as counted,
+  (select count(*) from public.orders o where o.event_id = e.id and o.status = 'pending')::int as pending
+from public.truck_events e where e.truck_id = $1 and e.status in ('confirmed','open','closed') and e.event_date < (now() at time zone $2)::date
+order by counted desc, e.event_date desc limit 1
+-- params ["test-truck","Europe/London"]
+  ✓ a past test-kitchen market with orders to read
+SQL [proof]>
+insert into public.truck_events (truck_id, venue_name, postcode, venue_id, truck_place_id, event_date, start_time, end_time, status, confirmed_at)
+values ($1, $2, $3, $4, $5, (now() at time zone $6)::date + 1, '17:00', '20:00', 'confirmed', now() - interval '2 days') returning id
+-- params ["test-truck","Bures Music Festival","",null,null,"Europe/London"]
+SQL [proof]>
+insert into public.event_notes (truck_id, event_id, author_role, tag, body, language) values ($1, $2, 'owner', 'other', 'forecast-3 proof note', 'en-GB')
+-- params ["test-truck","5294b010-8c60-4df9-9b50-4371d40fa7ba"]
+SQL [proof]>
+insert into public.event_weather (event_id, truck_id, provider, kind, run_slot, status, temp_min_c, temp_mean_c, temp_max_c, precip_mm, wind_ms_max, wind_kph_max, cloud_pct_mean, symbol_code, hours, fetched_at)
+values ($1, $2, 'met_norway', 'day_before', 'manual', 'ok', 5.0, 6.0, 7.0, 0.2, 3.0, 10.8, 50.0, 'cloudy', '[]', now())
+-- params ["5294b010-8c60-4df9-9b50-4371d40fa7ba","test-truck"]
+  ✓ owner: { ok, markets: 2 } in 216 ms
+  ✓ the made-up upcoming market: no orders → an empty prep; its weather reading with MET's credit; its note
+  ✓ the past market: the prep counts equal plain SQL (counted 46, pending 0)
+  ✓ the forecast ran for both from test-kitchen's own history (a status, a level when ≥ 3 markets)
+  forecast (test-kitchen, made-up market): status ok, level place, markets used 5, expected 15 (13–102)
+  ✓ staff: the same prep, no forecast, no notes, no order notes
+  ✓ a market that isn't test-kitchen's → event_not_found
+  ✓ no ids: the upcoming markets within 2 days include the made-up one
+SQL [proof]>
+rollback
+SQL [fingerprint-after]>
+set statement_timeout = '10s'
+SQL [fingerprint-after]>
+set lock_timeout = '2s'
+SQL [fingerprint-after]>
+begin read only
+SQL [fingerprint-after]>
+select
+  (select count(*) from public.truck_events where truck_id = $1)::int as markets,
+  (select md5(coalesce(string_agg(e::text, '|' order by e.id), '')) from public.truck_events e where e.truck_id = $1) as markets_md5,
+  (select count(*) from public.orders where truck_id = $1)::int as orders,
+  (select count(*) from public.event_notes where truck_id = $1)::int as notes,
+  (select count(*) from public.event_weather where truck_id = $1)::int as weather
+-- params ["test-truck"]
+  fingerprint after: {"markets":74,"markets_md5":"c6e80038fb28c979134438da37324821","orders":377,"notes":0,"weather":0}
+SQL [fingerprint-after]>
+rollback
+  ✓ test-kitchen exactly as before (markets with md5, orders, notes, weather)
+
+✓ forecast-3-proofs --proof: all passed

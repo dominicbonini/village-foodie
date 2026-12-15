@@ -1,0 +1,2910 @@
+{
+ "base": "http://localhost:3000",
+ "live": "http://hatchgrab.localhost:3000/uk",
+ "results": {
+  "server": [
+   {
+    "name": "/dev/hero-section → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/hero-section?country=ae → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/hero-section?pseudo=1 → 200",
+    "ok": true
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "desktop drawing 952 × 480 (ratio 1.983); tablet 810 × 407 at 0, 0; phone at 735, 38 (design px)",
+    "ok": true,
+    "detail": {
+     "group": [
+      952,
+      480
+     ],
+     "ratio": 1.983,
+     "tablet": {
+      "x": 0,
+      "y": 0,
+      "w": 810,
+      "h": 407,
+      "r": 810
+     },
+     "phone": {
+      "x": 735,
+      "y": 38,
+      "w": 217,
+      "h": 440,
+      "r": 952
+     },
+     "boxes": {
+      "x": 16,
+      "y": 60,
+      "w": 750,
+      "h": 38,
+      "r": 766
+     },
+     "card": {
+      "x": 16,
+      "y": 112,
+      "w": 750,
+      "h": 241,
+      "r": 766
+     },
+     "screenW": 782,
+     "cols": [
+      17,
+      121,
+      291,
+      471,
+      621
+     ],
+     "colsRtl": [
+      629,
+      459,
+      279,
+      129,
+      81.5
+     ],
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "rowGap": 40,
+     "stripRight": -142,
+     "stripLeft": 735,
+     "phoneLeftOfTablet": false,
+     "cardUnderPhone": true,
+     "sw": 1440
+    }
+   },
+   {
+    "name": "the boxes and the list run the screen's full width (boxes 750 at 16, card 750 at 16; 16 px to the screen's end), passing behind the phone (true)",
+    "ok": true,
+    "detail": {
+     "boxes": {
+      "x": 16,
+      "y": 60,
+      "w": 750,
+      "h": 38,
+      "r": 766
+     },
+     "card": {
+      "x": 16,
+      "y": 112,
+      "w": 750,
+      "h": 241,
+      "r": 766
+     },
+     "screenW": 782
+    }
+   },
+   {
+    "name": "five columns at 17 / 121 / 291 / 471 / 621 (the mockup: 16 / 120 / 290 / 470 / 620); 4 tabs (Orders (56) | + Add order | Menu & Stock | Settings — \"Orders (5)\" crossfading to \"(6)\", Dominic 9 Dec: A); rows 40 apart",
+    "ok": true,
+    "detail": {
+     "cols": [
+      17,
+      121,
+      291,
+      471,
+      621
+     ],
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "rowGap": 40
+    }
+   },
+   {
+    "name": "no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "the hero plays once the devices are in full view (on load)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "groupBottom": 1153,
+     "viewport": 1300
+    }
+   },
+   {
+    "name": "frames: 0s the menu, 17:15, Orders 5, New 0; 4.6s the dish screen, 17:30, \"Order placed ✓\", the ticket flying; 8s Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B. (the third \"New\"), rows down 40px = 40 design px, Orders 6, New 1",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "orders6": 1,
+      "new1": 1,
+      "rowsShifted": 40,
+      "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "New",
+      "ticketOnRow": true
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "4.85": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 9.46,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     }
+    }
+   },
+   {
+    "name": "the ticket lands on Ben H.'s row (4.85s, the end of its flight): true",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 9.46,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "reduced motion: the END frame (dish screen, 17:30, Ben H.'s New row third, Orders 6, New 1), no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 40,
+     "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "the LCP element is the H1 (H1); CLS 0.0000 loading and playing",
+    "ok": true,
+    "detail": {
+     "lcp": [
+      {
+       "tag": "H1",
+       "t": 160
+      }
+     ],
+     "cls": 0
+    }
+   }
+  ],
+  "chromium 768": [
+   {
+    "name": "desktop drawing 720 × 363 (ratio 1.983); tablet 810 × 407 at 0, 0; phone at 735, 38 (design px)",
+    "ok": true,
+    "detail": {
+     "group": [
+      720,
+      363
+     ],
+     "ratio": 1.983,
+     "tablet": {
+      "x": 0,
+      "y": 0,
+      "w": 810,
+      "h": 407,
+      "r": 810
+     },
+     "phone": {
+      "x": 735,
+      "y": 38,
+      "w": 217,
+      "h": 440,
+      "r": 952
+     },
+     "boxes": {
+      "x": 16,
+      "y": 60,
+      "w": 750,
+      "h": 38,
+      "r": 766
+     },
+     "card": {
+      "x": 16,
+      "y": 112,
+      "w": 750,
+      "h": 241,
+      "r": 766
+     },
+     "screenW": 782,
+     "cols": [
+      17.3,
+      121.2,
+      291.1,
+      470.9,
+      620.8
+     ],
+     "colsRtl": [
+      628.8,
+      458.9,
+      279.1,
+      129.2,
+      81.8
+     ],
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "rowGap": 40,
+     "stripRight": -142,
+     "stripLeft": 735,
+     "phoneLeftOfTablet": false,
+     "cardUnderPhone": true,
+     "sw": 768
+    }
+   },
+   {
+    "name": "the boxes and the list run the screen's full width (boxes 750 at 16, card 750 at 16; 16 px to the screen's end), passing behind the phone (true)",
+    "ok": true,
+    "detail": {
+     "boxes": {
+      "x": 16,
+      "y": 60,
+      "w": 750,
+      "h": 38,
+      "r": 766
+     },
+     "card": {
+      "x": 16,
+      "y": 112,
+      "w": 750,
+      "h": 241,
+      "r": 766
+     },
+     "screenW": 782
+    }
+   },
+   {
+    "name": "five columns at 17.3 / 121.2 / 291.1 / 470.9 / 620.8 (the mockup: 16 / 120 / 290 / 470 / 620); 4 tabs (Orders (56) | + Add order | Menu & Stock | Settings — \"Orders (5)\" crossfading to \"(6)\", Dominic 9 Dec: A); rows 40 apart",
+    "ok": true,
+    "detail": {
+     "cols": [
+      17.3,
+      121.2,
+      291.1,
+      470.9,
+      620.8
+     ],
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "rowGap": 40
+    }
+   },
+   {
+    "name": "no sideways scroll (768)",
+    "ok": true,
+    "detail": 768
+   },
+   {
+    "name": "the hero plays once the devices are in full view (on load)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "groupBottom": 987,
+     "viewport": 1100
+    }
+   },
+   {
+    "name": "frames: 0s the menu, 17:15, Orders 5, New 0; 4.6s the dish screen, 17:30, \"Order placed ✓\", the ticket flying; 8s Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B. (the third \"New\"), rows down 30.25px = 40 design px, Orders 6, New 1",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -59,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "orders6": 1,
+      "new1": 1,
+      "rowsShifted": 30.25,
+      "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "New",
+      "ticketOnRow": true
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -59,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "4.85": {
+      "phase": "go",
+      "menuY": -59,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 7.16,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     }
+    }
+   },
+   {
+    "name": "the ticket lands on Ben H.'s row (4.85s, the end of its flight): true",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 7.16,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "narrow drawing 350 × 296 (ratio 1.182); tablet 520 × 364 at 0, 38; phone at 245, 0 (design px)",
+    "ok": true,
+    "detail": {
+     "group": [
+      350,
+      296
+     ],
+     "ratio": 1.182,
+     "tablet": {
+      "x": 0,
+      "y": 38,
+      "w": 520,
+      "h": 364,
+      "r": 520
+     },
+     "phone": {
+      "x": 245,
+      "y": 0,
+      "w": 217,
+      "h": 440,
+      "r": 462
+     },
+     "boxes": {
+      "x": 16,
+      "y": 50,
+      "w": 460,
+      "h": 38,
+      "r": 476
+     },
+     "card": {
+      "x": 16,
+      "y": 98,
+      "w": 460,
+      "h": 193,
+      "r": 476
+     },
+     "screenW": 492,
+     "cols": [
+      11.5,
+      53.4,
+      151.1,
+      290.9,
+      380.7
+     ],
+     "colsRtl": [
+      406.6,
+      308.8,
+      169.1,
+      79.3,
+      34.8
+     ],
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "rowGap": 32,
+     "stripRight": 58,
+     "stripLeft": 245,
+     "phoneLeftOfTablet": false,
+     "cardUnderPhone": true,
+     "sw": 390
+    }
+   },
+   {
+    "name": "the boxes and the list run the screen's full width (boxes 460 at 16, card 460 at 16; 16 px to the screen's end), passing behind the phone (true)",
+    "ok": true,
+    "detail": {
+     "boxes": {
+      "x": 16,
+      "y": 50,
+      "w": 460,
+      "h": 38,
+      "r": 476
+     },
+     "card": {
+      "x": 16,
+      "y": 98,
+      "w": 460,
+      "h": 193,
+      "r": 476
+     },
+     "screenW": 492
+    }
+   },
+   {
+    "name": "five columns at 11.5 / 53.4 / 151.1 / 290.9 / 380.7 (the mockup: 10 / 52 / 150 / 290 / 380); 4 tabs (Orders (56) | + Add order | Menu & Stock | Settings — \"Orders (5)\" crossfading to \"(6)\", Dominic 9 Dec: A); rows 32 apart",
+    "ok": true,
+    "detail": {
+     "cols": [
+      11.5,
+      53.4,
+      151.1,
+      290.9,
+      380.7
+     ],
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "rowGap": 32
+    }
+   },
+   {
+    "name": "a strip of the tablet shows beyond the phone: 58 design px on the right (520 − 245 − 217 = 58), both right-hand corners",
+    "ok": true,
+    "detail": 58
+   },
+   {
+    "name": "no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "the hero plays once the devices are in full view (after scrolling: on load the devices ended at 923px of a 900px viewport)",
+    "ok": true,
+    "detail": {
+     "phase": "start",
+     "groupBottom": 923,
+     "viewport": 900
+    }
+   },
+   {
+    "name": "frames: 0s the menu, 17:15, Orders 5, New 0; 4.6s the dish screen, 17:30, \"Order placed ✓\", the ticket flying; 8s Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B. (the third \"New\"), rows down 21.54px = 32 design px, Orders 6, New 1",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -52.5,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "orders6": 1,
+      "new1": 1,
+      "rowsShifted": 21.54,
+      "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "New",
+      "ticketOnRow": true
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -52.5,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "4.85": {
+      "phase": "go",
+      "menuY": -52.5,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 5.1,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     }
+    }
+   },
+   {
+    "name": "the ticket lands on Ben H.'s row (4.85s, the end of its flight): true",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 5.1,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "reduced motion: the END frame (dish screen, 17:30, Ben H.'s New row third, Orders 6, New 1), no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 21.54,
+     "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "the LCP element is the H1 (H1); CLS 0.0000 loading and playing",
+    "ok": true,
+    "detail": {
+     "lcp": [
+      {
+       "tag": "H1",
+       "t": 168
+      }
+     ],
+     "cls": 0
+    }
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "RTL: the phone on the left of the tablet; the columns mirrored (17 / 121 / 291 / 471 / 621 from the right); no sideways scroll (1440); nothing outside the section",
+    "ok": true,
+    "detail": {
+     "group": [
+      952,
+      480
+     ],
+     "ratio": 1.983,
+     "tablet": {
+      "x": 142,
+      "y": 0,
+      "w": 810,
+      "h": 407,
+      "r": 952
+     },
+     "phone": {
+      "x": 0,
+      "y": 38,
+      "w": 217,
+      "h": 440,
+      "r": 217
+     },
+     "boxes": {
+      "x": 16,
+      "y": 60,
+      "w": 750,
+      "h": 38,
+      "r": 766
+     },
+     "card": {
+      "x": 16,
+      "y": 112,
+      "w": 750,
+      "h": 241,
+      "r": 766
+     },
+     "screenW": 782,
+     "cols": [
+      629,
+      459,
+      279,
+      129,
+      93.2
+     ],
+     "colsRtl": [
+      17,
+      121,
+      291,
+      471,
+      621
+     ],
+     "tabs": [
+      "الطلبات (56)",
+      "+ إضافة طلب",
+      "قائمة الطعام والمخزون",
+      "الإعدادات"
+     ],
+     "rowGap": 40,
+     "stripRight": 735,
+     "stripLeft": -142,
+     "phoneLeftOfTablet": true,
+     "cardUnderPhone": true,
+     "sw": 1440,
+     "outside": 0
+    }
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "RTL: the phone toward the left, the strip of tablet beyond it on the LEFT (58 design px); the columns mirrored (11.5 / 53.4 / 151.1 / 290.9 / 380.7 from the right); no sideways scroll (390); nothing outside the section",
+    "ok": true,
+    "detail": {
+     "group": [
+      350,
+      296
+     ],
+     "ratio": 1.182,
+     "tablet": {
+      "x": 0,
+      "y": 38,
+      "w": 520,
+      "h": 364,
+      "r": 520
+     },
+     "phone": {
+      "x": 58,
+      "y": 0,
+      "w": 217,
+      "h": 440,
+      "r": 275
+     },
+     "boxes": {
+      "x": 16,
+      "y": 50,
+      "w": 460,
+      "h": 38,
+      "r": 476
+     },
+     "card": {
+      "x": 16,
+      "y": 98,
+      "w": 460,
+      "h": 193,
+      "r": 476
+     },
+     "screenW": 492,
+     "cols": [
+      406.6,
+      308.8,
+      169.1,
+      79.3,
+      45.3
+     ],
+     "colsRtl": [
+      11.5,
+      53.4,
+      151.1,
+      290.9,
+      380.7
+     ],
+     "tabs": [
+      "الطلبات (56)",
+      "+ إضافة طلب",
+      "قائمة الطعام والمخزون",
+      "الإعدادات"
+     ],
+     "rowGap": 32,
+     "stripRight": 245,
+     "stripLeft": 58,
+     "phoneLeftOfTablet": false,
+     "cardUnderPhone": true,
+     "sw": 390,
+     "outside": 0
+    }
+   }
+  ],
+  "chromium pseudo 1440": [
+   {
+    "name": "pseudo-localised: no sideways scroll (1440), nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "group": [
+      952,
+      480
+     ],
+     "ratio": 1.983,
+     "tablet": {
+      "x": 0,
+      "y": 0,
+      "w": 810,
+      "h": 407,
+      "r": 810
+     },
+     "phone": {
+      "x": 735,
+      "y": 38,
+      "w": 217,
+      "h": 440,
+      "r": 952
+     },
+     "boxes": {
+      "x": 16,
+      "y": 60,
+      "w": 750,
+      "h": 38,
+      "r": 766
+     },
+     "card": {
+      "x": 16,
+      "y": 112,
+      "w": 750,
+      "h": 241,
+      "r": 766
+     },
+     "screenW": 782,
+     "cols": [
+      17,
+      121,
+      291,
+      471,
+      621
+     ],
+     "colsRtl": [
+      629,
+      459,
+      279,
+      129,
+      67.7
+     ],
+     "tabs": [
+      "[Öŕðéŕš ( ··]56[) ··]",
+      "[+ Åðð öŕðéŕ ··]",
+      "[Ṁéñû & Šţöçķ ··]",
+      "[Šéţţîñĝš ··]"
+     ],
+     "rowGap": 40,
+     "stripRight": -142,
+     "stripLeft": 735,
+     "phoneLeftOfTablet": false,
+     "cardUnderPhone": true,
+     "sw": 1440,
+     "outside": 0
+    }
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "pseudo-localised: no sideways scroll (390), nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "group": [
+      350,
+      296
+     ],
+     "ratio": 1.182,
+     "tablet": {
+      "x": 0,
+      "y": 38,
+      "w": 520,
+      "h": 364,
+      "r": 520
+     },
+     "phone": {
+      "x": 245,
+      "y": 0,
+      "w": 217,
+      "h": 440,
+      "r": 462
+     },
+     "boxes": {
+      "x": 16,
+      "y": 50,
+      "w": 460,
+      "h": 38,
+      "r": 476
+     },
+     "card": {
+      "x": 16,
+      "y": 98,
+      "w": 460,
+      "h": 193,
+      "r": 476
+     },
+     "screenW": 492,
+     "cols": [
+      11.5,
+      53.4,
+      151.1,
+      290.9,
+      380.7
+     ],
+     "colsRtl": [
+      406.6,
+      308.8,
+      169.1,
+      79.3,
+      22.4
+     ],
+     "tabs": [
+      "[Öŕðéŕš ( ··]56[) ··]",
+      "[+ Åðð öŕðéŕ ··]",
+      "[Ṁéñû & Šţöçķ ··]",
+      "[Šéţţîñĝš ··]"
+     ],
+     "rowGap": 32,
+     "stripRight": 58,
+     "stripLeft": 245,
+     "phoneLeftOfTablet": false,
+     "cardUnderPhone": true,
+     "sw": 390,
+     "outside": 0
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "desktop drawing 952 × 480 (ratio 1.983); tablet 810 × 407 at 0, 0; phone at 735, 38 (design px)",
+    "ok": true,
+    "detail": {
+     "group": [
+      952,
+      480
+     ],
+     "ratio": 1.983,
+     "tablet": {
+      "x": 0,
+      "y": 0,
+      "w": 810,
+      "h": 407,
+      "r": 810
+     },
+     "phone": {
+      "x": 735,
+      "y": 38,
+      "w": 217,
+      "h": 440,
+      "r": 952
+     },
+     "boxes": {
+      "x": 16,
+      "y": 60,
+      "w": 750,
+      "h": 38,
+      "r": 766
+     },
+     "card": {
+      "x": 16,
+      "y": 112,
+      "w": 750,
+      "h": 241,
+      "r": 766
+     },
+     "screenW": 782,
+     "cols": [
+      17,
+      121,
+      291,
+      471,
+      621
+     ],
+     "colsRtl": [
+      629,
+      459,
+      279,
+      129,
+      81.5
+     ],
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "rowGap": 40,
+     "stripRight": -142,
+     "stripLeft": 735,
+     "phoneLeftOfTablet": false,
+     "cardUnderPhone": true,
+     "sw": 1440
+    }
+   },
+   {
+    "name": "the boxes and the list run the screen's full width (boxes 750 at 16, card 750 at 16; 16 px to the screen's end), passing behind the phone (true)",
+    "ok": true,
+    "detail": {
+     "boxes": {
+      "x": 16,
+      "y": 60,
+      "w": 750,
+      "h": 38,
+      "r": 766
+     },
+     "card": {
+      "x": 16,
+      "y": 112,
+      "w": 750,
+      "h": 241,
+      "r": 766
+     },
+     "screenW": 782
+    }
+   },
+   {
+    "name": "five columns at 17 / 121 / 291 / 471 / 621 (the mockup: 16 / 120 / 290 / 470 / 620); 4 tabs (Orders (56) | + Add order | Menu & Stock | Settings — \"Orders (5)\" crossfading to \"(6)\", Dominic 9 Dec: A); rows 40 apart",
+    "ok": true,
+    "detail": {
+     "cols": [
+      17,
+      121,
+      291,
+      471,
+      621
+     ],
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "rowGap": 40
+    }
+   },
+   {
+    "name": "no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "the hero plays once the devices are in full view (on load)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "groupBottom": 1152,
+     "viewport": 1300
+    }
+   },
+   {
+    "name": "frames: 0s the menu, 17:15, Orders 5, New 0; 4.6s the dish screen, 17:30, \"Order placed ✓\", the ticket flying; 8s Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B. (the third \"New\"), rows down 40px = 40 design px, Orders 6, New 1",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "orders6": 1,
+      "new1": 1,
+      "rowsShifted": 40,
+      "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "New",
+      "ticketOnRow": true
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "4.85": {
+      "phase": "go",
+      "menuY": -78,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 9.46,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     }
+    }
+   },
+   {
+    "name": "the ticket lands on Ben H.'s row (4.85s, the end of its flight): true",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 9.46,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "reduced motion: the END frame (dish screen, 17:30, Ben H.'s New row third, Orders 6, New 1), no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 40,
+     "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   }
+  ],
+  "webkit 768": [
+   {
+    "name": "desktop drawing 720 × 363 (ratio 1.983); tablet 810 × 407 at 0, 0; phone at 735, 38 (design px)",
+    "ok": true,
+    "detail": {
+     "group": [
+      720,
+      363
+     ],
+     "ratio": 1.983,
+     "tablet": {
+      "x": 0,
+      "y": 0,
+      "w": 810,
+      "h": 407,
+      "r": 810
+     },
+     "phone": {
+      "x": 735,
+      "y": 38,
+      "w": 217,
+      "h": 440,
+      "r": 952
+     },
+     "boxes": {
+      "x": 16,
+      "y": 60,
+      "w": 750,
+      "h": 38,
+      "r": 766
+     },
+     "card": {
+      "x": 16,
+      "y": 112,
+      "w": 750,
+      "h": 241,
+      "r": 766
+     },
+     "screenW": 782,
+     "cols": [
+      17.3,
+      121.2,
+      291.1,
+      470.9,
+      620.8
+     ],
+     "colsRtl": [
+      628.8,
+      458.9,
+      279.1,
+      129.2,
+      81.8
+     ],
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "rowGap": 40,
+     "stripRight": -142,
+     "stripLeft": 735,
+     "phoneLeftOfTablet": false,
+     "cardUnderPhone": true,
+     "sw": 768
+    }
+   },
+   {
+    "name": "the boxes and the list run the screen's full width (boxes 750 at 16, card 750 at 16; 16 px to the screen's end), passing behind the phone (true)",
+    "ok": true,
+    "detail": {
+     "boxes": {
+      "x": 16,
+      "y": 60,
+      "w": 750,
+      "h": 38,
+      "r": 766
+     },
+     "card": {
+      "x": 16,
+      "y": 112,
+      "w": 750,
+      "h": 241,
+      "r": 766
+     },
+     "screenW": 782
+    }
+   },
+   {
+    "name": "five columns at 17.3 / 121.2 / 291.1 / 470.9 / 620.8 (the mockup: 16 / 120 / 290 / 470 / 620); 4 tabs (Orders (56) | + Add order | Menu & Stock | Settings — \"Orders (5)\" crossfading to \"(6)\", Dominic 9 Dec: A); rows 40 apart",
+    "ok": true,
+    "detail": {
+     "cols": [
+      17.3,
+      121.2,
+      291.1,
+      470.9,
+      620.8
+     ],
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "rowGap": 40
+    }
+   },
+   {
+    "name": "no sideways scroll (768)",
+    "ok": true,
+    "detail": 768
+   },
+   {
+    "name": "the hero plays once the devices are in full view (on load)",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "groupBottom": 987,
+     "viewport": 1100
+    }
+   },
+   {
+    "name": "frames: 0s the menu, 17:15, Orders 5, New 0; 4.6s the dish screen, 17:30, \"Order placed ✓\", the ticket flying; 8s Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B. (the third \"New\"), rows down 30.25px = 40 design px, Orders 6, New 1",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -59,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "orders6": 1,
+      "new1": 1,
+      "rowsShifted": 30.25,
+      "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "New",
+      "ticketOnRow": true
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -59,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "4.85": {
+      "phase": "go",
+      "menuY": -59,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 7.16,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     }
+    }
+   },
+   {
+    "name": "the ticket lands on Ben H.'s row (4.85s, the end of its flight): true",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 7.16,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "narrow drawing 350 × 296 (ratio 1.182); tablet 520 × 364 at 0, 38; phone at 245, 0 (design px)",
+    "ok": true,
+    "detail": {
+     "group": [
+      350,
+      296
+     ],
+     "ratio": 1.182,
+     "tablet": {
+      "x": 0,
+      "y": 38,
+      "w": 520,
+      "h": 364,
+      "r": 520
+     },
+     "phone": {
+      "x": 245,
+      "y": 0,
+      "w": 217,
+      "h": 440,
+      "r": 462
+     },
+     "boxes": {
+      "x": 16,
+      "y": 50,
+      "w": 460,
+      "h": 38,
+      "r": 476
+     },
+     "card": {
+      "x": 16,
+      "y": 98,
+      "w": 460,
+      "h": 193,
+      "r": 476
+     },
+     "screenW": 492,
+     "cols": [
+      11.5,
+      53.4,
+      151.1,
+      290.9,
+      380.7
+     ],
+     "colsRtl": [
+      406.6,
+      308.8,
+      169.1,
+      79.3,
+      34.8
+     ],
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "rowGap": 32,
+     "stripRight": 58,
+     "stripLeft": 245,
+     "phoneLeftOfTablet": false,
+     "cardUnderPhone": true,
+     "sw": 390
+    }
+   },
+   {
+    "name": "the boxes and the list run the screen's full width (boxes 460 at 16, card 460 at 16; 16 px to the screen's end), passing behind the phone (true)",
+    "ok": true,
+    "detail": {
+     "boxes": {
+      "x": 16,
+      "y": 50,
+      "w": 460,
+      "h": 38,
+      "r": 476
+     },
+     "card": {
+      "x": 16,
+      "y": 98,
+      "w": 460,
+      "h": 193,
+      "r": 476
+     },
+     "screenW": 492
+    }
+   },
+   {
+    "name": "five columns at 11.5 / 53.4 / 151.1 / 290.9 / 380.7 (the mockup: 10 / 52 / 150 / 290 / 380); 4 tabs (Orders (56) | + Add order | Menu & Stock | Settings — \"Orders (5)\" crossfading to \"(6)\", Dominic 9 Dec: A); rows 32 apart",
+    "ok": true,
+    "detail": {
+     "cols": [
+      11.5,
+      53.4,
+      151.1,
+      290.9,
+      380.7
+     ],
+     "tabs": [
+      "Orders (56)",
+      "+ Add order",
+      "Menu & Stock",
+      "Settings"
+     ],
+     "rowGap": 32
+    }
+   },
+   {
+    "name": "a strip of the tablet shows beyond the phone: 58 design px on the right (520 − 245 − 217 = 58), both right-hand corners",
+    "ok": true,
+    "detail": 58
+   },
+   {
+    "name": "no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "the hero plays once the devices are in full view (after scrolling: on load the devices ended at 923px of a 900px viewport)",
+    "ok": true,
+    "detail": {
+     "phase": "start",
+     "groupBottom": 923,
+     "viewport": 900
+    }
+   },
+   {
+    "name": "frames: 0s the menu, 17:15, Orders 5, New 0; 4.6s the dish screen, 17:30, \"Order placed ✓\", the ticket flying; 8s Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B. (the third \"New\"), rows down 21.54px = 32 design px, Orders 6, New 1",
+    "ok": true,
+    "detail": {
+     "0": {
+      "phase": "go",
+      "menuY": 0,
+      "dishIn": false,
+      "slotSel": [
+       1,
+       0
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "8": {
+      "phase": "go",
+      "menuY": -52.5,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 0,
+      "ticket": 0,
+      "newRow": 1,
+      "orders6": 1,
+      "new1": 1,
+      "rowsShifted": 21.54,
+      "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "New",
+      "ticketOnRow": true
+     },
+     "4.6": {
+      "phase": "go",
+      "menuY": -52.5,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 0,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": false
+     },
+     "4.85": {
+      "phase": "go",
+      "menuY": -52.5,
+      "dishIn": true,
+      "slotSel": [
+       0,
+       1
+      ],
+      "placed": 1,
+      "ticket": 1,
+      "newRow": 0,
+      "orders6": 0,
+      "new1": 0,
+      "rowsShifted": 5.1,
+      "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+      "thirdStatus": "Confirmed",
+      "ticketOnRow": true
+     }
+    }
+   },
+   {
+    "name": "the ticket lands on Ben H.'s row (4.85s, the end of its flight): true",
+    "ok": true,
+    "detail": {
+     "phase": "go",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 5.1,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   },
+   {
+    "name": "reduced motion: the END frame (dish screen, 17:30, Ben H.'s New row third, Orders 6, New 1), no animator fetched (0)",
+    "ok": true,
+    "detail": {
+     "phase": "end",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 21.54,
+     "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    }
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "RTL: the phone on the left of the tablet; the columns mirrored (17 / 121 / 291 / 471 / 621 from the right); no sideways scroll (1440); nothing outside the section",
+    "ok": true,
+    "detail": {
+     "group": [
+      952,
+      480
+     ],
+     "ratio": 1.983,
+     "tablet": {
+      "x": 142,
+      "y": 0,
+      "w": 810,
+      "h": 407,
+      "r": 952
+     },
+     "phone": {
+      "x": 0,
+      "y": 38,
+      "w": 217,
+      "h": 440,
+      "r": 217
+     },
+     "boxes": {
+      "x": 16,
+      "y": 60,
+      "w": 750,
+      "h": 38,
+      "r": 766
+     },
+     "card": {
+      "x": 16,
+      "y": 112,
+      "w": 750,
+      "h": 241,
+      "r": 766
+     },
+     "screenW": 782,
+     "cols": [
+      629,
+      459,
+      279,
+      129,
+      93.6
+     ],
+     "colsRtl": [
+      17,
+      121,
+      291,
+      471,
+      621
+     ],
+     "tabs": [
+      "الطلبات (56)",
+      "+ إضافة طلب",
+      "قائمة الطعام والمخزون",
+      "الإعدادات"
+     ],
+     "rowGap": 40,
+     "stripRight": 735,
+     "stripLeft": -142,
+     "phoneLeftOfTablet": true,
+     "cardUnderPhone": true,
+     "sw": 1440,
+     "outside": 0
+    }
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "RTL: the phone toward the left, the strip of tablet beyond it on the LEFT (58 design px); the columns mirrored (11.5 / 53.4 / 151.1 / 290.9 / 380.7 from the right); no sideways scroll (390); nothing outside the section",
+    "ok": true,
+    "detail": {
+     "group": [
+      350,
+      296
+     ],
+     "ratio": 1.182,
+     "tablet": {
+      "x": 0,
+      "y": 38,
+      "w": 520,
+      "h": 364,
+      "r": 520
+     },
+     "phone": {
+      "x": 58,
+      "y": 0,
+      "w": 217,
+      "h": 440,
+      "r": 275
+     },
+     "boxes": {
+      "x": 16,
+      "y": 50,
+      "w": 460,
+      "h": 38,
+      "r": 476
+     },
+     "card": {
+      "x": 16,
+      "y": 98,
+      "w": 460,
+      "h": 193,
+      "r": 476
+     },
+     "screenW": 492,
+     "cols": [
+      406.6,
+      308.8,
+      169.1,
+      79.3,
+      45.7
+     ],
+     "colsRtl": [
+      11.5,
+      53.4,
+      151.1,
+      290.9,
+      380.7
+     ],
+     "tabs": [
+      "الطلبات (56)",
+      "+ إضافة طلب",
+      "قائمة الطعام والمخزون",
+      "الإعدادات"
+     ],
+     "rowGap": 32,
+     "stripRight": 245,
+     "stripLeft": 58,
+     "phoneLeftOfTablet": false,
+     "cardUnderPhone": true,
+     "sw": 390,
+     "outside": 0
+    }
+   }
+  ],
+  "webkit pseudo 1440": [
+   {
+    "name": "pseudo-localised: no sideways scroll (1440), nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "group": [
+      952,
+      480
+     ],
+     "ratio": 1.983,
+     "tablet": {
+      "x": 0,
+      "y": 0,
+      "w": 810,
+      "h": 407,
+      "r": 810
+     },
+     "phone": {
+      "x": 735,
+      "y": 38,
+      "w": 217,
+      "h": 440,
+      "r": 952
+     },
+     "boxes": {
+      "x": 16,
+      "y": 60,
+      "w": 750,
+      "h": 38,
+      "r": 766
+     },
+     "card": {
+      "x": 16,
+      "y": 112,
+      "w": 750,
+      "h": 241,
+      "r": 766
+     },
+     "screenW": 782,
+     "cols": [
+      17,
+      121,
+      291,
+      471,
+      621
+     ],
+     "colsRtl": [
+      629,
+      459,
+      279,
+      129,
+      67.7
+     ],
+     "tabs": [
+      "[Öŕðéŕš ( ··]56[) ··]",
+      "[+ Åðð öŕðéŕ ··]",
+      "[Ṁéñû & Šţöçķ ··]",
+      "[Šéţţîñĝš ··]"
+     ],
+     "rowGap": 40,
+     "stripRight": -142,
+     "stripLeft": 735,
+     "phoneLeftOfTablet": false,
+     "cardUnderPhone": true,
+     "sw": 1440,
+     "outside": 0
+    }
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "pseudo-localised: no sideways scroll (390), nothing outside the section (0)",
+    "ok": true,
+    "detail": {
+     "group": [
+      350,
+      296
+     ],
+     "ratio": 1.182,
+     "tablet": {
+      "x": 0,
+      "y": 38,
+      "w": 520,
+      "h": 364,
+      "r": 520
+     },
+     "phone": {
+      "x": 245,
+      "y": 0,
+      "w": 217,
+      "h": 440,
+      "r": 462
+     },
+     "boxes": {
+      "x": 16,
+      "y": 50,
+      "w": 460,
+      "h": 38,
+      "r": 476
+     },
+     "card": {
+      "x": 16,
+      "y": 98,
+      "w": 460,
+      "h": 193,
+      "r": 476
+     },
+     "screenW": 492,
+     "cols": [
+      11.5,
+      53.4,
+      151.1,
+      290.9,
+      380.7
+     ],
+     "colsRtl": [
+      406.6,
+      308.8,
+      169.1,
+      79.3,
+      22.4
+     ],
+     "tabs": [
+      "[Öŕðéŕš ( ··]56[) ··]",
+      "[+ Åðð öŕðéŕ ··]",
+      "[Ṁéñû & Šţöçķ ··]",
+      "[Šéţţîñĝš ··]"
+     ],
+     "rowGap": 32,
+     "stripRight": 58,
+     "stripLeft": 245,
+     "phoneLeftOfTablet": false,
+     "cardUnderPhone": true,
+     "sw": 390,
+     "outside": 0
+    }
+   }
+  ],
+  "live": [
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 1440: the same size as before (1440 × 4760) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 390: the same size as before (390 × 6886) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium 1440": {
+   "geometry": {
+    "group": [
+     952,
+     480
+    ],
+    "ratio": 1.983,
+    "tablet": {
+     "x": 0,
+     "y": 0,
+     "w": 810,
+     "h": 407,
+     "r": 810
+    },
+    "phone": {
+     "x": 735,
+     "y": 38,
+     "w": 217,
+     "h": 440,
+     "r": 952
+    },
+    "boxes": {
+     "x": 16,
+     "y": 60,
+     "w": 750,
+     "h": 38,
+     "r": 766
+    },
+    "card": {
+     "x": 16,
+     "y": 112,
+     "w": 750,
+     "h": 241,
+     "r": 766
+    },
+    "screenW": 782,
+    "cols": [
+     17,
+     121,
+     291,
+     471,
+     621
+    ],
+    "colsRtl": [
+     629,
+     459,
+     279,
+     129,
+     81.5
+    ],
+    "tabs": [
+     "Orders (56)",
+     "+ Add order",
+     "Menu & Stock",
+     "Settings"
+    ],
+    "rowGap": 40,
+    "stripRight": -142,
+    "stripLeft": 735,
+    "phoneLeftOfTablet": false,
+    "cardUnderPhone": true,
+    "sw": 1440
+   },
+   "on load": {
+    "phase": "go",
+    "groupBottom": 1153,
+    "viewport": 1300
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 40,
+     "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "4.85": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 9.46,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  },
+  "chromium 768": {
+   "geometry": {
+    "group": [
+     720,
+     363
+    ],
+    "ratio": 1.983,
+    "tablet": {
+     "x": 0,
+     "y": 0,
+     "w": 810,
+     "h": 407,
+     "r": 810
+    },
+    "phone": {
+     "x": 735,
+     "y": 38,
+     "w": 217,
+     "h": 440,
+     "r": 952
+    },
+    "boxes": {
+     "x": 16,
+     "y": 60,
+     "w": 750,
+     "h": 38,
+     "r": 766
+    },
+    "card": {
+     "x": 16,
+     "y": 112,
+     "w": 750,
+     "h": 241,
+     "r": 766
+    },
+    "screenW": 782,
+    "cols": [
+     17.3,
+     121.2,
+     291.1,
+     470.9,
+     620.8
+    ],
+    "colsRtl": [
+     628.8,
+     458.9,
+     279.1,
+     129.2,
+     81.8
+    ],
+    "tabs": [
+     "Orders (56)",
+     "+ Add order",
+     "Menu & Stock",
+     "Settings"
+    ],
+    "rowGap": 40,
+    "stripRight": -142,
+    "stripLeft": 735,
+    "phoneLeftOfTablet": false,
+    "cardUnderPhone": true,
+    "sw": 768
+   },
+   "on load": {
+    "phase": "go",
+    "groupBottom": 987,
+    "viewport": 1100
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 30.25,
+     "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "4.85": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 7.16,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  },
+  "chromium 390": {
+   "geometry": {
+    "group": [
+     350,
+     296
+    ],
+    "ratio": 1.182,
+    "tablet": {
+     "x": 0,
+     "y": 38,
+     "w": 520,
+     "h": 364,
+     "r": 520
+    },
+    "phone": {
+     "x": 245,
+     "y": 0,
+     "w": 217,
+     "h": 440,
+     "r": 462
+    },
+    "boxes": {
+     "x": 16,
+     "y": 50,
+     "w": 460,
+     "h": 38,
+     "r": 476
+    },
+    "card": {
+     "x": 16,
+     "y": 98,
+     "w": 460,
+     "h": 193,
+     "r": 476
+    },
+    "screenW": 492,
+    "cols": [
+     11.5,
+     53.4,
+     151.1,
+     290.9,
+     380.7
+    ],
+    "colsRtl": [
+     406.6,
+     308.8,
+     169.1,
+     79.3,
+     34.8
+    ],
+    "tabs": [
+     "Orders (56)",
+     "+ Add order",
+     "Menu & Stock",
+     "Settings"
+    ],
+    "rowGap": 32,
+    "stripRight": 58,
+    "stripLeft": 245,
+    "phoneLeftOfTablet": false,
+    "cardUnderPhone": true,
+    "sw": 390
+   },
+   "on load": {
+    "phase": "start",
+    "groupBottom": 923,
+    "viewport": 900
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 21.54,
+     "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "4.85": {
+     "phase": "go",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 5.1,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  },
+  "webkit 1440": {
+   "geometry": {
+    "group": [
+     952,
+     480
+    ],
+    "ratio": 1.983,
+    "tablet": {
+     "x": 0,
+     "y": 0,
+     "w": 810,
+     "h": 407,
+     "r": 810
+    },
+    "phone": {
+     "x": 735,
+     "y": 38,
+     "w": 217,
+     "h": 440,
+     "r": 952
+    },
+    "boxes": {
+     "x": 16,
+     "y": 60,
+     "w": 750,
+     "h": 38,
+     "r": 766
+    },
+    "card": {
+     "x": 16,
+     "y": 112,
+     "w": 750,
+     "h": 241,
+     "r": 766
+    },
+    "screenW": 782,
+    "cols": [
+     17,
+     121,
+     291,
+     471,
+     621
+    ],
+    "colsRtl": [
+     629,
+     459,
+     279,
+     129,
+     81.5
+    ],
+    "tabs": [
+     "Orders (56)",
+     "+ Add order",
+     "Menu & Stock",
+     "Settings"
+    ],
+    "rowGap": 40,
+    "stripRight": -142,
+    "stripLeft": 735,
+    "phoneLeftOfTablet": false,
+    "cardUnderPhone": true,
+    "sw": 1440
+   },
+   "on load": {
+    "phase": "go",
+    "groupBottom": 1152,
+    "viewport": 1300
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 40,
+     "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "4.85": {
+     "phase": "go",
+     "menuY": -78,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 9.46,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  },
+  "webkit 768": {
+   "geometry": {
+    "group": [
+     720,
+     363
+    ],
+    "ratio": 1.983,
+    "tablet": {
+     "x": 0,
+     "y": 0,
+     "w": 810,
+     "h": 407,
+     "r": 810
+    },
+    "phone": {
+     "x": 735,
+     "y": 38,
+     "w": 217,
+     "h": 440,
+     "r": 952
+    },
+    "boxes": {
+     "x": 16,
+     "y": 60,
+     "w": 750,
+     "h": 38,
+     "r": 766
+    },
+    "card": {
+     "x": 16,
+     "y": 112,
+     "w": 750,
+     "h": 241,
+     "r": 766
+    },
+    "screenW": 782,
+    "cols": [
+     17.3,
+     121.2,
+     291.1,
+     470.9,
+     620.8
+    ],
+    "colsRtl": [
+     628.8,
+     458.9,
+     279.1,
+     129.2,
+     81.8
+    ],
+    "tabs": [
+     "Orders (56)",
+     "+ Add order",
+     "Menu & Stock",
+     "Settings"
+    ],
+    "rowGap": 40,
+    "stripRight": -142,
+    "stripLeft": 735,
+    "phoneLeftOfTablet": false,
+    "cardUnderPhone": true,
+    "sw": 768
+   },
+   "on load": {
+    "phase": "go",
+    "groupBottom": 987,
+    "viewport": 1100
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 30.25,
+     "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "4.85": {
+     "phase": "go",
+     "menuY": -59,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 7.16,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  },
+  "webkit 390": {
+   "geometry": {
+    "group": [
+     350,
+     296
+    ],
+    "ratio": 1.182,
+    "tablet": {
+     "x": 0,
+     "y": 38,
+     "w": 520,
+     "h": 364,
+     "r": 520
+    },
+    "phone": {
+     "x": 245,
+     "y": 0,
+     "w": 217,
+     "h": 440,
+     "r": 462
+    },
+    "boxes": {
+     "x": 16,
+     "y": 50,
+     "w": 460,
+     "h": 38,
+     "r": 476
+    },
+    "card": {
+     "x": 16,
+     "y": 98,
+     "w": 460,
+     "h": 193,
+     "r": 476
+    },
+    "screenW": 492,
+    "cols": [
+     11.5,
+     53.4,
+     151.1,
+     290.9,
+     380.7
+    ],
+    "colsRtl": [
+     406.6,
+     308.8,
+     169.1,
+     79.3,
+     34.8
+    ],
+    "tabs": [
+     "Orders (56)",
+     "+ Add order",
+     "Menu & Stock",
+     "Settings"
+    ],
+    "rowGap": 32,
+    "stripRight": 58,
+    "stripLeft": 245,
+    "phoneLeftOfTablet": false,
+    "cardUnderPhone": true,
+    "sw": 390
+   },
+   "on load": {
+    "phase": "start",
+    "groupBottom": 923,
+    "viewport": 900
+   },
+   "frames": {
+    "0": {
+     "phase": "go",
+     "menuY": 0,
+     "dishIn": false,
+     "slotSel": [
+      1,
+      0
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "8": {
+     "phase": "go",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 0,
+     "ticket": 0,
+     "newRow": 1,
+     "orders6": 1,
+     "new1": 1,
+     "rowsShifted": 21.54,
+     "order": "Sarah M. / James C. / Ben H. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "New",
+     "ticketOnRow": true
+    },
+    "4.6": {
+     "phase": "go",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 0,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": false
+    },
+    "4.85": {
+     "phase": "go",
+     "menuY": -52.5,
+     "dishIn": true,
+     "slotSel": [
+      0,
+      1
+     ],
+     "placed": 1,
+     "ticket": 1,
+     "newRow": 0,
+     "orders6": 0,
+     "new1": 0,
+     "rowsShifted": 5.1,
+     "order": "Sarah M. / James C. / Emma W. / Tom D. / Lisa B.",
+     "thirdStatus": "Confirmed",
+     "ticketOnRow": true
+    }
+   }
+  }
+ }
+}

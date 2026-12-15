@@ -1,0 +1,1132 @@
+{
+ "base": "http://localhost:3000",
+ "live": "http://hatchgrab.localhost:3000/uk",
+ "results": {
+  "server": [
+   {
+    "name": "/dev/hero-section → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/hero-section: the strip's four headings and lines and the ordering section's words (\"Built for food trucks, not restaurants.\", \"Most ordering systems…\") are in the HTML; no \"BUILT FOR FOOD TRUCKS, NOT RESTAURANTS\" line",
+    "ok": true,
+    "detail": {
+     "missing": []
+    }
+   },
+   {
+    "name": "/dev/hero-section?country=ae → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/hero-section?pseudo=1 → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview: the strip's four headings and lines and the ordering section's words (\"Built for food trucks, not restaurants.\", \"Most ordering systems…\") are in the HTML; no \"BUILT FOR FOOD TRUCKS, NOT RESTAURANTS\" line",
+    "ok": true,
+    "detail": {
+     "missing": []
+    }
+   },
+   {
+    "name": "/dev/landing-preview: \"What it does\" now reads \"Make ordering simple for your customers.\" (orange words), \"Give customers the freedom…\" and the link to the country's /features page",
+    "ok": true
+   }
+  ],
+  "chromium preview": [
+   {
+    "name": "the sections directly after the hero: hero → feature-strip → ordering → what-it-does",
+    "ok": true,
+    "detail": [
+     "hero",
+     "feature-strip",
+     "ordering",
+     "what-it-does",
+     "getting-going",
+     "chalkboard",
+     "testimonial",
+     "pricing",
+     "closing"
+    ]
+   }
+  ],
+  "chromium hero-section 1440": [
+   {
+    "name": "strip: one row of four with their lines (1 row, 4 lines), 64px circles",
+    "ok": true,
+    "detail": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    }
+   },
+   {
+    "name": "ordering: text at the start, the photo at the end; the photo box 1.212 (4 : 3.3 = 1.212), radius 16px; no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   },
+   {
+    "name": "the LCP element is the hero's H1 (H1); CLS 0.0000 loading and scrolling through both sections",
+    "ok": true,
+    "detail": {
+     "lcp": "H1",
+     "cls": 0
+    }
+   }
+  ],
+  "chromium hero-section 768": [
+   {
+    "name": "strip: one row of four with their lines (1 row, 4 lines), 64px circles",
+    "ok": true,
+    "detail": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    }
+   },
+   {
+    "name": "ordering: text at the start, the photo at the end; the photo box 1.212 (4 : 3.3 = 1.212), radius 16px; no sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  ],
+  "chromium hero-section 390": [
+   {
+    "name": "strip: 2 × 2 (2 rows of 2), headings only (0 lines), on the hero's cream (rgb(255, 249, 243)), no borders, 54px circles",
+    "ok": true,
+    "detail": {
+     "items": 4,
+     "rows": 2,
+     "perRow": 2,
+     "lines": 0,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 54,
+     "firstRight": false
+    }
+   },
+   {
+    "name": "ordering: text, then the photo full width; the photo box 1.212 (4 : 3.3 = 1.212), radius 16px; no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "textLeftOfPhoto": false,
+     "textRightOfPhoto": false,
+     "photoBelow": true,
+     "photoFull": true,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   },
+   {
+    "name": "the LCP element is the hero's H1 (H1); CLS 0.0000 loading and scrolling through both sections",
+    "ok": true,
+    "detail": {
+     "lcp": "H1",
+     "cls": 0
+    }
+   }
+  ],
+  "chromium preview 1440": [
+   {
+    "name": "strip: one row of four with their lines (1 row, 4 lines), 64px circles",
+    "ok": true,
+    "detail": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    }
+   },
+   {
+    "name": "ordering: text at the start, the photo at the end; the photo box 1.212 (4 : 3.3 = 1.212), radius 16px; no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   },
+   {
+    "name": "the LCP element is the hero's H1 (H1); CLS 0.0000 loading and scrolling through both sections",
+    "ok": true,
+    "detail": {
+     "lcp": "H1",
+     "cls": 0
+    }
+   }
+  ],
+  "chromium preview 768": [
+   {
+    "name": "strip: one row of four with their lines (1 row, 4 lines), 64px circles",
+    "ok": true,
+    "detail": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    }
+   },
+   {
+    "name": "ordering: text at the start, the photo at the end; the photo box 1.212 (4 : 3.3 = 1.212), radius 16px; no sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  ],
+  "chromium preview 390": [
+   {
+    "name": "strip: 2 × 2 (2 rows of 2), headings only (0 lines), on the hero's cream (rgb(255, 249, 243)), no borders, 54px circles",
+    "ok": true,
+    "detail": {
+     "items": 4,
+     "rows": 2,
+     "perRow": 2,
+     "lines": 0,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 54,
+     "firstRight": false
+    }
+   },
+   {
+    "name": "ordering: text, then the photo full width; the photo box 1.212 (4 : 3.3 = 1.212), radius 16px; no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "textLeftOfPhoto": false,
+     "textRightOfPhoto": false,
+     "photoBelow": true,
+     "photoFull": true,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   },
+   {
+    "name": "the LCP element is the hero's H1 (H1); CLS 0.0000 loading and scrolling through both sections",
+    "ok": true,
+    "detail": {
+     "lcp": "H1",
+     "cls": 0
+    }
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "RTL: the strip's first item on the right (true), the photo at the start (left: true); no sideways scroll (1440); nothing outside the sections",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 1440,
+      "strip": {
+       "items": 4,
+       "rows": 1,
+       "perRow": 4,
+       "lines": 4,
+       "bg": "rgb(255, 249, 243)",
+       "borderTop": "0px solid",
+       "borderBottom": "0px solid",
+       "circle": 64,
+       "firstRight": true
+      },
+      "ord": {
+       "textLeftOfPhoto": false,
+       "textRightOfPhoto": true,
+       "photoBelow": false,
+       "photoFull": false,
+       "ratio": 1.212,
+       "radius": "16px",
+       "photo": "set"
+      }
+     },
+     "outside": []
+    }
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "RTL: the strip's first item on the right (true); no sideways scroll (390); nothing outside the sections",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 390,
+      "strip": {
+       "items": 4,
+       "rows": 2,
+       "perRow": 2,
+       "lines": 0,
+       "bg": "rgb(255, 249, 243)",
+       "borderTop": "0px solid",
+       "borderBottom": "0px solid",
+       "circle": 54,
+       "firstRight": true
+      },
+      "ord": {
+       "textLeftOfPhoto": false,
+       "textRightOfPhoto": false,
+       "photoBelow": true,
+       "photoFull": true,
+       "ratio": 1.212,
+       "radius": "16px",
+       "photo": "set"
+      }
+     },
+     "outside": []
+    }
+   }
+  ],
+  "chromium pseudo 1440": [
+   {
+    "name": "pseudo-localised: no sideways scroll (1440), nothing outside the sections (0)",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 1440,
+      "strip": {
+       "items": 4,
+       "rows": 1,
+       "perRow": 4,
+       "lines": 4,
+       "bg": "rgb(255, 249, 243)",
+       "borderTop": "0px solid",
+       "borderBottom": "0px solid",
+       "circle": 64,
+       "firstRight": false
+      },
+      "ord": {
+       "textLeftOfPhoto": true,
+       "textRightOfPhoto": false,
+       "photoBelow": false,
+       "photoFull": false,
+       "ratio": 1.212,
+       "radius": "16px",
+       "photo": "set"
+      }
+     },
+     "outside": []
+    }
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "pseudo-localised: no sideways scroll (390), nothing outside the sections (0)",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 390,
+      "strip": {
+       "items": 4,
+       "rows": 2,
+       "perRow": 2,
+       "lines": 0,
+       "bg": "rgb(255, 249, 243)",
+       "borderTop": "0px solid",
+       "borderBottom": "0px solid",
+       "circle": 54,
+       "firstRight": false
+      },
+      "ord": {
+       "textLeftOfPhoto": false,
+       "textRightOfPhoto": false,
+       "photoBelow": true,
+       "photoFull": true,
+       "ratio": 1.212,
+       "radius": "16px",
+       "photo": "set"
+      }
+     },
+     "outside": []
+    }
+   }
+  ],
+  "chromium photo": [
+   {
+    "name": "the photo is lazy (lazy), not preloaded (true), priority \"auto\", 1600 × 1320, alt \"A yellow food truck with its menu on display\" (requested at load: 1 — within the browser's lazy distance; after scrolling to it: 1)",
+    "ok": true,
+    "detail": {
+     "img": {
+      "loading": "lazy",
+      "priority": null,
+      "alt": "A yellow food truck with its menu on display",
+      "w": "1600",
+      "h": "1320",
+      "preloaded": false
+     },
+     "atLoad": 1,
+     "after": 1
+    }
+   }
+  ],
+  "webkit preview": [
+   {
+    "name": "the sections directly after the hero: hero → feature-strip → ordering → what-it-does",
+    "ok": true,
+    "detail": [
+     "hero",
+     "feature-strip",
+     "ordering",
+     "what-it-does",
+     "getting-going",
+     "chalkboard",
+     "testimonial",
+     "pricing",
+     "closing"
+    ]
+   }
+  ],
+  "webkit hero-section 1440": [
+   {
+    "name": "strip: one row of four with their lines (1 row, 4 lines), 64px circles",
+    "ok": true,
+    "detail": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    }
+   },
+   {
+    "name": "ordering: text at the start, the photo at the end; the photo box 1.212 (4 : 3.3 = 1.212), radius 16px; no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  ],
+  "webkit hero-section 768": [
+   {
+    "name": "strip: one row of four with their lines (1 row, 4 lines), 64px circles",
+    "ok": true,
+    "detail": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    }
+   },
+   {
+    "name": "ordering: text at the start, the photo at the end; the photo box 1.212 (4 : 3.3 = 1.212), radius 16px; no sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  ],
+  "webkit hero-section 390": [
+   {
+    "name": "strip: 2 × 2 (2 rows of 2), headings only (0 lines), on the hero's cream (rgb(255, 249, 243)), no borders, 54px circles",
+    "ok": true,
+    "detail": {
+     "items": 4,
+     "rows": 2,
+     "perRow": 2,
+     "lines": 0,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 54,
+     "firstRight": false
+    }
+   },
+   {
+    "name": "ordering: text, then the photo full width; the photo box 1.212 (4 : 3.3 = 1.212), radius 16px; no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "textLeftOfPhoto": false,
+     "textRightOfPhoto": false,
+     "photoBelow": true,
+     "photoFull": true,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  ],
+  "webkit preview 1440": [
+   {
+    "name": "strip: one row of four with their lines (1 row, 4 lines), 64px circles",
+    "ok": true,
+    "detail": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    }
+   },
+   {
+    "name": "ordering: text at the start, the photo at the end; the photo box 1.212 (4 : 3.3 = 1.212), radius 16px; no sideways scroll (1440)",
+    "ok": true,
+    "detail": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  ],
+  "webkit preview 768": [
+   {
+    "name": "strip: one row of four with their lines (1 row, 4 lines), 64px circles",
+    "ok": true,
+    "detail": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    }
+   },
+   {
+    "name": "ordering: text at the start, the photo at the end; the photo box 1.212 (4 : 3.3 = 1.212), radius 16px; no sideways scroll (768)",
+    "ok": true,
+    "detail": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  ],
+  "webkit preview 390": [
+   {
+    "name": "strip: 2 × 2 (2 rows of 2), headings only (0 lines), on the hero's cream (rgb(255, 249, 243)), no borders, 54px circles",
+    "ok": true,
+    "detail": {
+     "items": 4,
+     "rows": 2,
+     "perRow": 2,
+     "lines": 0,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 54,
+     "firstRight": false
+    }
+   },
+   {
+    "name": "ordering: text, then the photo full width; the photo box 1.212 (4 : 3.3 = 1.212), radius 16px; no sideways scroll (390)",
+    "ok": true,
+    "detail": {
+     "textLeftOfPhoto": false,
+     "textRightOfPhoto": false,
+     "photoBelow": true,
+     "photoFull": true,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "RTL: the strip's first item on the right (true), the photo at the start (left: true); no sideways scroll (1440); nothing outside the sections",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 1440,
+      "strip": {
+       "items": 4,
+       "rows": 1,
+       "perRow": 4,
+       "lines": 4,
+       "bg": "rgb(255, 249, 243)",
+       "borderTop": "0px solid",
+       "borderBottom": "0px solid",
+       "circle": 64,
+       "firstRight": true
+      },
+      "ord": {
+       "textLeftOfPhoto": false,
+       "textRightOfPhoto": true,
+       "photoBelow": false,
+       "photoFull": false,
+       "ratio": 1.212,
+       "radius": "16px",
+       "photo": "set"
+      }
+     },
+     "outside": []
+    }
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "RTL: the strip's first item on the right (true); no sideways scroll (390); nothing outside the sections",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 390,
+      "strip": {
+       "items": 4,
+       "rows": 2,
+       "perRow": 2,
+       "lines": 0,
+       "bg": "rgb(255, 249, 243)",
+       "borderTop": "0px solid",
+       "borderBottom": "0px solid",
+       "circle": 54,
+       "firstRight": true
+      },
+      "ord": {
+       "textLeftOfPhoto": false,
+       "textRightOfPhoto": false,
+       "photoBelow": true,
+       "photoFull": true,
+       "ratio": 1.212,
+       "radius": "16px",
+       "photo": "set"
+      }
+     },
+     "outside": []
+    }
+   }
+  ],
+  "webkit pseudo 1440": [
+   {
+    "name": "pseudo-localised: no sideways scroll (1440), nothing outside the sections (0)",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 1440,
+      "strip": {
+       "items": 4,
+       "rows": 1,
+       "perRow": 4,
+       "lines": 4,
+       "bg": "rgb(255, 249, 243)",
+       "borderTop": "0px solid",
+       "borderBottom": "0px solid",
+       "circle": 64,
+       "firstRight": false
+      },
+      "ord": {
+       "textLeftOfPhoto": true,
+       "textRightOfPhoto": false,
+       "photoBelow": false,
+       "photoFull": false,
+       "ratio": 1.212,
+       "radius": "16px",
+       "photo": "set"
+      }
+     },
+     "outside": []
+    }
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "pseudo-localised: no sideways scroll (390), nothing outside the sections (0)",
+    "ok": true,
+    "detail": {
+     "m": {
+      "sw": 390,
+      "strip": {
+       "items": 4,
+       "rows": 2,
+       "perRow": 2,
+       "lines": 0,
+       "bg": "rgb(255, 249, 243)",
+       "borderTop": "0px solid",
+       "borderBottom": "0px solid",
+       "circle": 54,
+       "firstRight": false
+      },
+      "ord": {
+       "textLeftOfPhoto": false,
+       "textRightOfPhoto": false,
+       "photoBelow": true,
+       "photoFull": true,
+       "ratio": 1.212,
+       "radius": "16px",
+       "photo": "set"
+      }
+     },
+     "outside": []
+    }
+   }
+  ],
+  "webkit photo": [
+   {
+    "name": "the photo is lazy (lazy), not preloaded (true), priority \"auto\", 1600 × 1320, alt \"A yellow food truck with its menu on display\" (requested at load: 1 — within the browser's lazy distance; after scrolling to it: 1)",
+    "ok": true,
+    "detail": {
+     "img": {
+      "loading": "lazy",
+      "priority": null,
+      "alt": "A yellow food truck with its menu on display",
+      "w": "1600",
+      "h": "1320",
+      "preloaded": false
+     },
+     "atLoad": 1,
+     "after": 1
+    }
+   }
+  ],
+  "live": [
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 1440: the same size as before (1440 × 4760) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   },
+   {
+    "name": "http://hatchgrab.localhost:3000/uk at 390: the same size as before (390 × 6886) and 0 differing pixels",
+    "ok": true,
+    "detail": {
+     "diff": 0
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium hero-section 1440": {
+   "layout": {
+    "sw": 1440,
+    "strip": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    },
+    "ord": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  },
+  "chromium hero-section 768": {
+   "layout": {
+    "sw": 768,
+    "strip": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    },
+    "ord": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  },
+  "chromium hero-section 390": {
+   "layout": {
+    "sw": 390,
+    "strip": {
+     "items": 4,
+     "rows": 2,
+     "perRow": 2,
+     "lines": 0,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 54,
+     "firstRight": false
+    },
+    "ord": {
+     "textLeftOfPhoto": false,
+     "textRightOfPhoto": false,
+     "photoBelow": true,
+     "photoFull": true,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  },
+  "chromium preview 1440": {
+   "layout": {
+    "sw": 1440,
+    "strip": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    },
+    "ord": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  },
+  "chromium preview 768": {
+   "layout": {
+    "sw": 768,
+    "strip": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    },
+    "ord": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  },
+  "chromium preview 390": {
+   "layout": {
+    "sw": 390,
+    "strip": {
+     "items": 4,
+     "rows": 2,
+     "perRow": 2,
+     "lines": 0,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 54,
+     "firstRight": false
+    },
+    "ord": {
+     "textLeftOfPhoto": false,
+     "textRightOfPhoto": false,
+     "photoBelow": true,
+     "photoFull": true,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  },
+  "contrast": {
+   "pairs": [
+    {
+     "name": "ordering: eyebrow",
+     "color": "rgb(242, 107, 29)",
+     "size": "13px",
+     "weight": "700",
+     "large": false,
+     "ratio": 3.05,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "name": "ordering: heading orange words",
+     "color": "rgb(242, 107, 29)",
+     "size": "46px",
+     "weight": "800",
+     "large": true,
+     "ratio": 3.05,
+     "needs": 3,
+     "passes": true
+    },
+    {
+     "name": "what-it-does: eyebrow",
+     "color": "rgb(242, 107, 29)",
+     "size": "13px",
+     "weight": "700",
+     "large": false,
+     "ratio": 2.91,
+     "needs": 4.5,
+     "passes": false
+    },
+    {
+     "name": "what-it-does: heading orange words",
+     "color": "rgb(242, 107, 29)",
+     "size": "46px",
+     "weight": "800",
+     "large": true,
+     "ratio": 2.91,
+     "needs": 3,
+     "passes": false
+    },
+    {
+     "name": "what-it-does: link",
+     "color": "rgb(242, 107, 29)",
+     "size": "19px",
+     "weight": "700",
+     "large": true,
+     "ratio": 2.91,
+     "needs": 3,
+     "passes": false
+    }
+   ]
+  },
+  "webkit hero-section 1440": {
+   "layout": {
+    "sw": 1440,
+    "strip": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    },
+    "ord": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  },
+  "webkit hero-section 768": {
+   "layout": {
+    "sw": 768,
+    "strip": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    },
+    "ord": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  },
+  "webkit hero-section 390": {
+   "layout": {
+    "sw": 390,
+    "strip": {
+     "items": 4,
+     "rows": 2,
+     "perRow": 2,
+     "lines": 0,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 54,
+     "firstRight": false
+    },
+    "ord": {
+     "textLeftOfPhoto": false,
+     "textRightOfPhoto": false,
+     "photoBelow": true,
+     "photoFull": true,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  },
+  "webkit preview 1440": {
+   "layout": {
+    "sw": 1440,
+    "strip": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    },
+    "ord": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  },
+  "webkit preview 768": {
+   "layout": {
+    "sw": 768,
+    "strip": {
+     "items": 4,
+     "rows": 1,
+     "perRow": 4,
+     "lines": 4,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 64,
+     "firstRight": false
+    },
+    "ord": {
+     "textLeftOfPhoto": true,
+     "textRightOfPhoto": false,
+     "photoBelow": false,
+     "photoFull": false,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  },
+  "webkit preview 390": {
+   "layout": {
+    "sw": 390,
+    "strip": {
+     "items": 4,
+     "rows": 2,
+     "perRow": 2,
+     "lines": 0,
+     "bg": "rgb(255, 249, 243)",
+     "borderTop": "0px solid",
+     "borderBottom": "0px solid",
+     "circle": 54,
+     "firstRight": false
+    },
+    "ord": {
+     "textLeftOfPhoto": false,
+     "textRightOfPhoto": false,
+     "photoBelow": true,
+     "photoFull": true,
+     "ratio": 1.212,
+     "radius": "16px",
+     "photo": "set"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,41 @@
+npm notice run village-foodie@0.1.0 npx
+npm notice run 'node' scripts/forecast-3-proofs.cjs --backtest-gusto
+SQL [gusto]>
+set statement_timeout = '10s'
+SQL [gusto]>
+set lock_timeout = '2s'
+SQL [gusto]>
+begin read only
+SQL [gusto]>
+select t.id, t.slug, t.is_customer, t.preorder_open_rule, t.preorders_enabled, t.preorder_deadline_type, t.preorder_deadline_value, t.preorder_past_action,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["pizzeria-gusto"]
+
+  Gusto (read-only; counts and error figures only): {"markets":62,"withStartAndOrders":44,"maxAtOnePlace":4,"maxOnOneWeekday":16,"unitsPerMarket":{"median":50},"soldOutMarkets":25,"unmatchedUnits":24}
+    lead  level        n   MAE   MAPE%  WAPE%  bias  in-range%
+     72h  auto        41   24.9    203   50.1   -2.9     71
+     72h  place        2   12.5   64.1   24.8    8.5    100
+     72h  weekday     29   19.8  129.3     37   -3.5     83
+     72h  all         41   29.4  205.7   59.3     -1     76
+     72h  ahead_only  44   46.6   99.8   99.8  -46.6      —
+     24h  auto        41   24.8  203.2     50   -2.8     71
+     24h  place        2   12.5   64.1   24.8    8.5    100
+     24h  weekday     29   19.8    129   36.9   -3.5     83
+     24h  all         41   29.4  206.2   59.3   -0.9     76
+     24h  ahead_only  44   45.5   96.1   97.4  -45.5      —
+      3h  auto        41   19.5  144.9   39.3   -3.6     76
+      3h  place        2    8.5   38.3   16.8    3.5    100
+      3h  weekday     29   15.8   90.2   29.4   -3.7     83
+      3h  all         41   23.9  151.7   48.1     -4     80
+      3h  ahead_only  44   31.3   65.1   67.1  -31.3      —
+      0h  auto        41   17.9  120.2   36.1   -2.7     73
+      0h  place        2    9.5   37.1   18.8    9.5    100
+      0h  weekday     29   14.8   73.6   27.5   -2.1     79
+      0h  all         41   18.9  120.2   38.1   -2.2     80
+      0h  ahead_only  44   23.8   45.3   50.9  -23.7      —
+  ✓ back-test rows for every lead and level
+SQL [gusto]>
+rollback
+
+✓ forecast-3-proofs --backtest-gusto: all passed

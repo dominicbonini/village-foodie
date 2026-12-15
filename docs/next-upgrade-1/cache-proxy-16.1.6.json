@@ -1,0 +1,111 @@
+{
+ "(the French comparison address, from /fr's footer)": "/fr/comparatif/logiciel-de-commande-food-truck",
+ "comparison uk #1": {
+  "status": 200,
+  "cache": "MISS",
+  "cc": "s-maxage=2592000, stale-while-revalidate=28944000",
+  "prerender": "1",
+  "stale": "300",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "comparison fr #1": {
+  "status": 200,
+  "cache": "MISS",
+  "cc": "s-maxage=2592000, stale-while-revalidate=28944000",
+  "prerender": "1",
+  "stale": "300",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "landing uk #1": {
+  "status": 200,
+  "cache": "HIT",
+  "cc": "s-maxage=31536000",
+  "prerender": "1, 1",
+  "stale": "300",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "features uk #1": {
+  "status": 200,
+  "cache": "HIT",
+  "cc": "s-maxage=31536000",
+  "prerender": "1, 1",
+  "stale": "300",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "comparison uk #2": {
+  "status": 200,
+  "cache": "HIT",
+  "cc": "s-maxage=2592000, stale-while-revalidate=28944000",
+  "prerender": "1",
+  "stale": "300",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "comparison fr #2": {
+  "status": 200,
+  "cache": "HIT",
+  "cc": "s-maxage=2592000, stale-while-revalidate=28944000",
+  "prerender": "1",
+  "stale": "300",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "landing uk #2": {
+  "status": 200,
+  "cache": "HIT",
+  "cc": "s-maxage=31536000",
+  "prerender": "1, 1",
+  "stale": "300",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "features uk #2": {
+  "status": 200,
+  "cache": "HIT",
+  "cc": "s-maxage=31536000",
+  "prerender": "1, 1",
+  "stale": "300",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "comparison json twin": {
+  "status": 200,
+  "cache": "MISS",
+  "cc": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch"
+ },
+ "proxy: unknown country /zz": {
+  "status": 404,
+  "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "proxy: unknown country /zz/features": {
+  "status": 404,
+  "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "proxy: /de/contact (no per-country contact)": {
+  "status": 404,
+  "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "proxy: /uk on a non-HatchGrab host": {
+  "status": 404,
+  "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "proxy: / on HatchGrab": {
+  "status": 302,
+  "location": "/uk"
+ },
+ "proxy: /landing": {
+  "status": 302,
+  "location": "/uk"
+ },
+ "proxy: /UK (upper case)": {
+  "status": 404,
+  "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ },
+ "a missing page /uk/nothing-here": {
+  "status": 404,
+  "cc": "private, no-cache, no-store, max-age=0, must-revalidate",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+ }
+}

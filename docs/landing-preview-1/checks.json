@@ -1,0 +1,2286 @@
+{
+ "base": "http://hatchgrab.localhost:3000",
+ "results": {
+  "server": [
+   {
+    "name": "/dev/landing-preview?country=uk → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?country=us → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?country=fr → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?country=de → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?country=pl → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?country=kg → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?country=gr → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?country=jp → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?country=ae → 200",
+    "ok": true
+   },
+   {
+    "name": "/dev/landing-preview?country=ru → 404 (no such country address; Russian is /kg's language — the live /ru is 404 too)",
+    "ok": true
+   }
+  ],
+  "chromium": [
+   {
+    "name": "fidelity at 1440: \"all current\" = the live /uk — same sections, same heights, same page height (4760 / 4760), no visibly different pixel",
+    "ok": true,
+    "detail": [
+     {
+      "section": "nav.bg-slate-900",
+      "liveTop": 0,
+      "previewTop": 0,
+      "height": 72,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "header.hero",
+      "liveTop": 72,
+      "previewTop": 72,
+      "height": 512,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "div.trust-strip",
+      "liveTop": 584,
+      "previewTop": 584,
+      "height": 62,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section",
+      "liveTop": 645,
+      "previewTop": 645,
+      "height": 756,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.band",
+      "liveTop": 1401,
+      "previewTop": 1401,
+      "height": 454,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.quote-sec",
+      "liveTop": 1855,
+      "previewTop": 1855,
+      "height": 479,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "pricing",
+      "liveTop": 2334,
+      "previewTop": 2334,
+      "height": 1395,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "try",
+      "liveTop": 3730,
+      "previewTop": 3730,
+      "height": 706,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "footer.bg-slate-900",
+      "liveTop": 4436,
+      "previewTop": 4436,
+      "height": 325,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     }
+    ]
+   },
+   {
+    "name": "fidelity at 390: \"all current\" = the live /uk — same sections, same heights, same page height (6886 / 6886), no visibly different pixel",
+    "ok": true,
+    "detail": [
+     {
+      "section": "nav.bg-slate-900",
+      "liveTop": 0,
+      "previewTop": 0,
+      "height": 72,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "header.hero",
+      "liveTop": 72,
+      "previewTop": 72,
+      "height": 601,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "div.trust-strip",
+      "liveTop": 673,
+      "previewTop": 673,
+      "height": 160,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section",
+      "liveTop": 833,
+      "previewTop": 833,
+      "height": 1284,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.band",
+      "liveTop": 2117,
+      "previewTop": 2117,
+      "height": 706,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.quote-sec",
+      "liveTop": 2822,
+      "previewTop": 2822,
+      "height": 480,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "pricing",
+      "liveTop": 3302,
+      "previewTop": 3302,
+      "height": 2404,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "try",
+      "liveTop": 5706,
+      "previewTop": 5706,
+      "height": 687,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "footer.bg-slate-900",
+      "liveTop": 6393,
+      "previewTop": 6393,
+      "height": 493,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     }
+    ]
+   },
+   {
+    "name": "defaults at 1440: CLS 0.0000 scrolling top to bottom",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0
+    }
+   },
+   {
+    "name": "defaults at 1440: every animator / Caveat request came with a new section within 800px (animator {\"hero\":-1243,\"feature-strip\":-90,\"ordering\":146,\"what-it-does\":800,\"getting-going\":2266,\"chalkboard\":3068,\"testimonial\":3836,\"pricing\":4354,\"closing\":5978}; caveat {\"hero\":-1971,\"feature-strip\":-818,\"ordering\":-582,\"what-it-does\":72,\"getting-going\":1538,\"chalkboard\":2340,\"testimonial\":3108,\"pricing\":3626,\"closing\":5250}; animator {\"hero\":-3521,\"feature-strip\":-2368,\"ordering\":-2132,\"what-it-does\":-1478,\"getting-going\":-12,\"chalkboard\":790,\"testimonial\":1558,\"pricing\":2076,\"closing\":3700})",
+    "ok": true,
+    "detail": [
+     {
+      "what": "animator",
+      "file": "components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js",
+      "belowFold": {
+       "hero": -1243,
+       "feature-strip": -90,
+       "ordering": 146,
+       "what-it-does": 800,
+       "getting-going": 2266,
+       "chalkboard": 3068,
+       "testimonial": 3836,
+       "pricing": 4354,
+       "closing": 5978
+      }
+     },
+     {
+      "what": "caveat",
+      "file": "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+      "belowFold": {
+       "hero": -1971,
+       "feature-strip": -818,
+       "ordering": -582,
+       "what-it-does": 72,
+       "getting-going": 1538,
+       "chalkboard": 2340,
+       "testimonial": 3108,
+       "pricing": 3626,
+       "closing": 5250
+      }
+     },
+     {
+      "what": "animator",
+      "file": "components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js",
+      "belowFold": {
+       "hero": -3521,
+       "feature-strip": -2368,
+       "ordering": -2132,
+       "what-it-does": -1478,
+       "getting-going": -12,
+       "chalkboard": 790,
+       "testimonial": 1558,
+       "pricing": 2076,
+       "closing": 3700
+      }
+     }
+    ]
+   },
+   {
+    "name": "defaults at 390: CLS 0.0000 scrolling top to bottom",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0
+    }
+   },
+   {
+    "name": "defaults at 390: every animator / Caveat request came with a new section within 800px (animator {\"hero\":-1037,\"feature-strip\":-126,\"ordering\":133,\"what-it-does\":789,\"getting-going\":3035,\"chalkboard\":3873,\"testimonial\":4673,\"pricing\":5134,\"closing\":8082}; caveat {\"hero\":-2326,\"feature-strip\":-1415,\"ordering\":-1156,\"what-it-does\":-500,\"getting-going\":1746,\"chalkboard\":2584,\"testimonial\":3384,\"pricing\":3845,\"closing\":6793}; animator {\"hero\":-4119,\"feature-strip\":-3208,\"ordering\":-2949,\"what-it-does\":-2293,\"getting-going\":-47,\"chalkboard\":791,\"testimonial\":1567,\"pricing\":2028,\"closing\":4976})",
+    "ok": true,
+    "detail": [
+     {
+      "what": "animator",
+      "file": "components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js",
+      "belowFold": {
+       "hero": -1037,
+       "feature-strip": -126,
+       "ordering": 133,
+       "what-it-does": 789,
+       "getting-going": 3035,
+       "chalkboard": 3873,
+       "testimonial": 4673,
+       "pricing": 5134,
+       "closing": 8082
+      }
+     },
+     {
+      "what": "caveat",
+      "file": "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+      "belowFold": {
+       "hero": -2326,
+       "feature-strip": -1415,
+       "ordering": -1156,
+       "what-it-does": -500,
+       "getting-going": 1746,
+       "chalkboard": 2584,
+       "testimonial": 3384,
+       "pricing": 3845,
+       "closing": 6793
+      }
+     },
+     {
+      "what": "animator",
+      "file": "components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js",
+      "belowFold": {
+       "hero": -4119,
+       "feature-strip": -3208,
+       "ordering": -2949,
+       "what-it-does": -2293,
+       "getting-going": -47,
+       "chalkboard": 791,
+       "testimonial": 1567,
+       "pricing": 2028,
+       "closing": 4976
+      }
+     }
+    ]
+   },
+   {
+    "name": "toolbar: hiding \"What it does\" removes it from the page and writes does:hidden in the address",
+    "ok": true,
+    "detail": {
+     "url": "http://hatchgrab.localhost:3000/dev/landing-preview?s=hero:new,strip:new,ordering:new,does:hidden,steps:new,chalkboard:new,testimonial:new,pricing:new,final:new,footer:new",
+     "sections": [
+      "bg-slate-900",
+      "landing-header-module__UtZyHW__root",
+      "hero",
+      "feature-strip",
+      "ordering",
+      "getting-going",
+      "chalkboard",
+      "testimonial",
+      "pricing",
+      "closing",
+      "bg-slate-900",
+      "bg-slate-900"
+     ]
+    }
+   },
+   {
+    "name": "toolbar: moving the chalkboard up (twice) puts it before Getting going in the page and past the hidden \"What it does\" in the address",
+    "ok": true,
+    "detail": {
+     "before": [
+      "bg-slate-900",
+      "landing-header-module__UtZyHW__root",
+      "hero",
+      "feature-strip",
+      "ordering",
+      "what-it-does",
+      "getting-going",
+      "chalkboard",
+      "testimonial",
+      "pricing",
+      "closing",
+      "bg-slate-900",
+      "bg-slate-900"
+     ],
+     "moved": {
+      "url": "http://hatchgrab.localhost:3000/dev/landing-preview?s=hero:new,strip:new,ordering:new,chalkboard:new,does:hidden,steps:new,testimonial:new,pricing:new,final:new,footer:new",
+      "sections": [
+       "bg-slate-900",
+       "landing-header-module__UtZyHW__root",
+       "hero",
+       "feature-strip",
+       "ordering",
+       "chalkboard",
+       "getting-going",
+       "testimonial",
+       "pricing",
+       "closing",
+       "bg-slate-900",
+       "bg-slate-900"
+      ]
+     }
+    }
+   },
+   {
+    "name": "toolbar: switching \"What it does\" to current shows the live tiles and writes does:current",
+    "ok": true,
+    "detail": {
+     "url": "http://hatchgrab.localhost:3000/dev/landing-preview?s=hero:new,strip:new,ordering:new,chalkboard:new,does:current,steps:new,testimonial:new,pricing:new,final:new,footer:new",
+     "sections": [
+      "bg-slate-900",
+      "landing-header-module__UtZyHW__root",
+      "hero",
+      "feature-strip",
+      "ordering",
+      "chalkboard",
+      "getting-going",
+      "testimonial",
+      "pricing",
+      "closing",
+      "bg-slate-900",
+      "bg-slate-900"
+     ],
+     "currentDoes": true
+    }
+   },
+   {
+    "name": "toolbar: the bookmarked address restores the same page and the same toolbar state",
+    "ok": true,
+    "detail": {
+     "bookmark": "http://hatchgrab.localhost:3000/dev/landing-preview?s=hero:new,strip:new,ordering:new,chalkboard:new,does:current,steps:new,testimonial:new,pricing:new,final:new,footer:new",
+     "restored": {
+      "sections": [
+       "bg-slate-900",
+       "landing-header-module__UtZyHW__root",
+       "hero",
+       "feature-strip",
+       "ordering",
+       "chalkboard",
+       "getting-going",
+       "testimonial",
+       "pricing",
+       "closing",
+       "bg-slate-900",
+       "bg-slate-900"
+      ],
+      "pressed": [
+       "hero:new",
+       "strip:new",
+       "ordering:new",
+       "chalkboard:new",
+       "does:current",
+       "steps:new",
+       "testimonial:new",
+       "pricing:new",
+       "final:new",
+       "footer:new"
+      ]
+     },
+     "cur": [
+      "bg-slate-900",
+      "landing-header-module__UtZyHW__root",
+      "hero",
+      "feature-strip",
+      "ordering",
+      "chalkboard",
+      "getting-going",
+      "testimonial",
+      "pricing",
+      "closing",
+      "bg-slate-900",
+      "bg-slate-900"
+     ]
+    }
+   },
+   {
+    "name": "\"All current\": every section current, the chalkboard (new only) hidden",
+    "ok": true,
+    "detail": {
+     "url": "http://hatchgrab.localhost:3000/dev/landing-preview?s=hero:current,strip:hidden,ordering:hidden,chalkboard:hidden,does:current,steps:current,testimonial:current,pricing:current,final:current,footer:current",
+     "sections": [
+      "bg-slate-900",
+      "hero",
+      "trust-strip",
+      "band",
+      "quote-sec",
+      "pricing",
+      "try",
+      "bg-slate-900"
+     ]
+    }
+   },
+   {
+    "name": "\"All new\": the new sections shown, the rest current",
+    "ok": true,
+    "detail": {
+     "url": "http://hatchgrab.localhost:3000/dev/landing-preview?s=hero:new,strip:new,ordering:new,chalkboard:new,does:new,steps:new,testimonial:new,pricing:new,final:new,footer:new",
+     "sections": [
+      "bg-slate-900",
+      "landing-header-module__UtZyHW__root",
+      "hero",
+      "feature-strip",
+      "ordering",
+      "chalkboard",
+      "what-it-does",
+      "getting-going",
+      "testimonial",
+      "pricing",
+      "closing",
+      "bg-slate-900",
+      "bg-slate-900"
+     ]
+    }
+   },
+   {
+    "name": "Reset: back to /dev/landing-preview with the defaults",
+    "ok": true,
+    "detail": {
+     "reset": {
+      "url": "http://hatchgrab.localhost:3000/dev/landing-preview",
+      "sections": [
+       "bg-slate-900",
+       "landing-header-module__UtZyHW__root",
+       "hero",
+       "feature-strip",
+       "ordering",
+       "what-it-does",
+       "getting-going",
+       "chalkboard",
+       "testimonial",
+       "pricing",
+       "closing",
+       "bg-slate-900",
+       "bg-slate-900"
+      ]
+     },
+     "before": [
+      "bg-slate-900",
+      "landing-header-module__UtZyHW__root",
+      "hero",
+      "feature-strip",
+      "ordering",
+      "what-it-does",
+      "getting-going",
+      "chalkboard",
+      "testimonial",
+      "pricing",
+      "closing",
+      "bg-slate-900",
+      "bg-slate-900"
+     ]
+    }
+   },
+   {
+    "name": "the toolbar is on the preview (screenshot taken)",
+    "ok": true
+   },
+   {
+    "name": "Save-Data: Caveat NOT requested (0), no animator (0); data-chalk hero:undefined, feature-strip:undefined, ordering:undefined, what-it-does:0, getting-going:undefined, chalkboard:0, testimonial:undefined, pricing:undefined, closing:undefined",
+    "ok": true,
+    "detail": {
+     "got": {
+      "caveat": 0,
+      "animator": 0
+     },
+     "chalk": [
+      "hero:undefined",
+      "feature-strip:undefined",
+      "ordering:undefined",
+      "what-it-does:0",
+      "getting-going:undefined",
+      "chalkboard:0",
+      "testimonial:undefined",
+      "pricing:undefined",
+      "closing:undefined"
+     ]
+    }
+   },
+   {
+    "name": "2G: Caveat NOT requested (0), no animator (0); data-chalk hero:undefined, feature-strip:undefined, ordering:undefined, what-it-does:0, getting-going:undefined, chalkboard:0, testimonial:undefined, pricing:undefined, closing:undefined",
+    "ok": true,
+    "detail": {
+     "got": {
+      "caveat": 0,
+      "animator": 0
+     },
+     "chalk": [
+      "hero:undefined",
+      "feature-strip:undefined",
+      "ordering:undefined",
+      "what-it-does:0",
+      "getting-going:undefined",
+      "chalkboard:0",
+      "testimonial:undefined",
+      "pricing:undefined",
+      "closing:undefined"
+     ]
+    }
+   },
+   {
+    "name": "reduced motion: Caveat requested (1), no animator (0); data-chalk hero:undefined, feature-strip:undefined, ordering:undefined, what-it-does:1, getting-going:undefined, chalkboard:1, testimonial:undefined, pricing:undefined, closing:undefined",
+    "ok": true,
+    "detail": {
+     "got": {
+      "caveat": 1,
+      "animator": 0
+     },
+     "chalk": [
+      "hero:undefined",
+      "feature-strip:undefined",
+      "ordering:undefined",
+      "what-it-does:1",
+      "getting-going:undefined",
+      "chalkboard:1",
+      "testimonial:undefined",
+      "pricing:undefined",
+      "closing:undefined"
+     ]
+    }
+   }
+  ],
+  "webkit": [
+   {
+    "name": "fidelity at 1440: \"all current\" = the live /uk — same sections, same heights, same page height (4783 / 4783), no visibly different pixel",
+    "ok": true,
+    "detail": [
+     {
+      "section": "nav.bg-slate-900",
+      "liveTop": 0,
+      "previewTop": 0,
+      "height": 72,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "header.hero",
+      "liveTop": 72,
+      "previewTop": 72,
+      "height": 512,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "div.trust-strip",
+      "liveTop": 584,
+      "previewTop": 584,
+      "height": 61,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section",
+      "liveTop": 645,
+      "previewTop": 645,
+      "height": 780,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.band",
+      "liveTop": 1425,
+      "previewTop": 1425,
+      "height": 454,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.quote-sec",
+      "liveTop": 1878,
+      "previewTop": 1878,
+      "height": 479,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "pricing",
+      "liveTop": 2357,
+      "previewTop": 2357,
+      "height": 1395,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "try",
+      "liveTop": 3752,
+      "previewTop": 3752,
+      "height": 706,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "footer.bg-slate-900",
+      "liveTop": 4458,
+      "previewTop": 4458,
+      "height": 325,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     }
+    ]
+   },
+   {
+    "name": "fidelity at 390: \"all current\" = the live /uk — same sections, same heights, same page height (6885 / 6885), no visibly different pixel",
+    "ok": true,
+    "detail": [
+     {
+      "section": "nav.bg-slate-900",
+      "liveTop": 0,
+      "previewTop": 0,
+      "height": 72,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "header.hero",
+      "liveTop": 72,
+      "previewTop": 72,
+      "height": 601,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "div.trust-strip",
+      "liveTop": 673,
+      "previewTop": 673,
+      "height": 160,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section",
+      "liveTop": 833,
+      "previewTop": 833,
+      "height": 1283,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.band",
+      "liveTop": 2116,
+      "previewTop": 2116,
+      "height": 705,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.quote-sec",
+      "liveTop": 2821,
+      "previewTop": 2821,
+      "height": 480,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "pricing",
+      "liveTop": 3301,
+      "previewTop": 3301,
+      "height": 2404,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "try",
+      "liveTop": 5705,
+      "previewTop": 5705,
+      "height": 687,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "footer.bg-slate-900",
+      "liveTop": 6392,
+      "previewTop": 6392,
+      "height": 493,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     }
+    ]
+   },
+   {
+    "name": "defaults at 1440: CLS 0.0000 scrolling top to bottom",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0
+    }
+   },
+   {
+    "name": "defaults at 1440: every animator / Caveat request came with a new section within 800px (animator {\"hero\":-1274,\"feature-strip\":-121,\"ordering\":115,\"what-it-does\":769,\"getting-going\":2529,\"chalkboard\":3330,\"testimonial\":4098,\"pricing\":4617,\"closing\":6241}; caveat {\"hero\":-2128,\"feature-strip\":-975,\"ordering\":-739,\"what-it-does\":-85,\"getting-going\":1381,\"chalkboard\":2183,\"testimonial\":2951,\"pricing\":3469,\"closing\":5093}; animator {\"hero\":-3548,\"feature-strip\":-2395,\"ordering\":-2159,\"what-it-does\":-1505,\"getting-going\":-39,\"chalkboard\":763,\"testimonial\":1531,\"pricing\":2049,\"closing\":3673})",
+    "ok": true,
+    "detail": [
+     {
+      "what": "animator",
+      "file": "components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js",
+      "belowFold": {
+       "hero": -1274,
+       "feature-strip": -121,
+       "ordering": 115,
+       "what-it-does": 769,
+       "getting-going": 2529,
+       "chalkboard": 3330,
+       "testimonial": 4098,
+       "pricing": 4617,
+       "closing": 6241
+      }
+     },
+     {
+      "what": "caveat",
+      "file": "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+      "belowFold": {
+       "hero": -2128,
+       "feature-strip": -975,
+       "ordering": -739,
+       "what-it-does": -85,
+       "getting-going": 1381,
+       "chalkboard": 2183,
+       "testimonial": 2951,
+       "pricing": 3469,
+       "closing": 5093
+      }
+     },
+     {
+      "what": "animator",
+      "file": "components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js",
+      "belowFold": {
+       "hero": -3548,
+       "feature-strip": -2395,
+       "ordering": -2159,
+       "what-it-does": -1505,
+       "getting-going": -39,
+       "chalkboard": 763,
+       "testimonial": 1531,
+       "pricing": 2049,
+       "closing": 3673
+      }
+     }
+    ]
+   },
+   {
+    "name": "defaults at 390: CLS 0.0000 scrolling top to bottom",
+    "ok": true,
+    "detail": {
+     "supported": true,
+     "value": 0
+    }
+   },
+   {
+    "name": "defaults at 390: every animator / Caveat request came with a new section within 800px (animator {\"hero\":-1059,\"feature-strip\":-148,\"ordering\":111,\"what-it-does\":767,\"getting-going\":3757,\"chalkboard\":4595,\"testimonial\":5395,\"pricing\":5856,\"closing\":8803}; caveat {\"hero\":-2280,\"feature-strip\":-1369,\"ordering\":-1110,\"what-it-does\":-454,\"getting-going\":1792,\"chalkboard\":2630,\"testimonial\":3430,\"pricing\":3891,\"closing\":6839}; animator {\"hero\":-4150,\"feature-strip\":-3239,\"ordering\":-2980,\"what-it-does\":-2324,\"getting-going\":-78,\"chalkboard\":760,\"testimonial\":1560,\"pricing\":2021,\"closing\":4969})",
+    "ok": true,
+    "detail": [
+     {
+      "what": "animator",
+      "file": "components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js",
+      "belowFold": {
+       "hero": -1059,
+       "feature-strip": -148,
+       "ordering": 111,
+       "what-it-does": 767,
+       "getting-going": 3757,
+       "chalkboard": 4595,
+       "testimonial": 5395,
+       "pricing": 5856,
+       "closing": 8803
+      }
+     },
+     {
+      "what": "caveat",
+      "file": "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+      "belowFold": {
+       "hero": -2280,
+       "feature-strip": -1369,
+       "ordering": -1110,
+       "what-it-does": -454,
+       "getting-going": 1792,
+       "chalkboard": 2630,
+       "testimonial": 3430,
+       "pricing": 3891,
+       "closing": 6839
+      }
+     },
+     {
+      "what": "animator",
+      "file": "components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js",
+      "belowFold": {
+       "hero": -4150,
+       "feature-strip": -3239,
+       "ordering": -2980,
+       "what-it-does": -2324,
+       "getting-going": -78,
+       "chalkboard": 760,
+       "testimonial": 1560,
+       "pricing": 2021,
+       "closing": 4969
+      }
+     }
+    ]
+   },
+   {
+    "name": "toolbar: hiding \"What it does\" removes it from the page and writes does:hidden in the address",
+    "ok": true,
+    "detail": {
+     "url": "http://hatchgrab.localhost:3000/dev/landing-preview?s=hero:new,strip:new,ordering:new,does:hidden,steps:new,chalkboard:new,testimonial:new,pricing:new,final:new,footer:new",
+     "sections": [
+      "bg-slate-900",
+      "landing-header-module__UtZyHW__root",
+      "hero",
+      "feature-strip",
+      "ordering",
+      "getting-going",
+      "chalkboard",
+      "testimonial",
+      "pricing",
+      "closing",
+      "bg-slate-900",
+      "bg-slate-900"
+     ]
+    }
+   },
+   {
+    "name": "toolbar: moving the chalkboard up (twice) puts it before Getting going in the page and past the hidden \"What it does\" in the address",
+    "ok": true,
+    "detail": {
+     "before": [
+      "bg-slate-900",
+      "landing-header-module__UtZyHW__root",
+      "hero",
+      "feature-strip",
+      "ordering",
+      "what-it-does",
+      "getting-going",
+      "chalkboard",
+      "testimonial",
+      "pricing",
+      "closing",
+      "bg-slate-900",
+      "bg-slate-900"
+     ],
+     "moved": {
+      "url": "http://hatchgrab.localhost:3000/dev/landing-preview?s=hero:new,strip:new,ordering:new,chalkboard:new,does:hidden,steps:new,testimonial:new,pricing:new,final:new,footer:new",
+      "sections": [
+       "bg-slate-900",
+       "landing-header-module__UtZyHW__root",
+       "hero",
+       "feature-strip",
+       "ordering",
+       "chalkboard",
+       "getting-going",
+       "testimonial",
+       "pricing",
+       "closing",
+       "bg-slate-900",
+       "bg-slate-900"
+      ]
+     }
+    }
+   },
+   {
+    "name": "toolbar: switching \"What it does\" to current shows the live tiles and writes does:current",
+    "ok": true,
+    "detail": {
+     "url": "http://hatchgrab.localhost:3000/dev/landing-preview?s=hero:new,strip:new,ordering:new,chalkboard:new,does:current,steps:new,testimonial:new,pricing:new,final:new,footer:new",
+     "sections": [
+      "bg-slate-900",
+      "landing-header-module__UtZyHW__root",
+      "hero",
+      "feature-strip",
+      "ordering",
+      "chalkboard",
+      "getting-going",
+      "testimonial",
+      "pricing",
+      "closing",
+      "bg-slate-900",
+      "bg-slate-900"
+     ],
+     "currentDoes": true
+    }
+   },
+   {
+    "name": "toolbar: the bookmarked address restores the same page and the same toolbar state",
+    "ok": true,
+    "detail": {
+     "bookmark": "http://hatchgrab.localhost:3000/dev/landing-preview?s=hero:new,strip:new,ordering:new,chalkboard:new,does:current,steps:new,testimonial:new,pricing:new,final:new,footer:new",
+     "restored": {
+      "sections": [
+       "bg-slate-900",
+       "landing-header-module__UtZyHW__root",
+       "hero",
+       "feature-strip",
+       "ordering",
+       "chalkboard",
+       "getting-going",
+       "testimonial",
+       "pricing",
+       "closing",
+       "bg-slate-900",
+       "bg-slate-900"
+      ],
+      "pressed": [
+       "hero:new",
+       "strip:new",
+       "ordering:new",
+       "chalkboard:new",
+       "does:current",
+       "steps:new",
+       "testimonial:new",
+       "pricing:new",
+       "final:new",
+       "footer:new"
+      ]
+     },
+     "cur": [
+      "bg-slate-900",
+      "landing-header-module__UtZyHW__root",
+      "hero",
+      "feature-strip",
+      "ordering",
+      "chalkboard",
+      "getting-going",
+      "testimonial",
+      "pricing",
+      "closing",
+      "bg-slate-900",
+      "bg-slate-900"
+     ]
+    }
+   },
+   {
+    "name": "\"All current\": every section current, the chalkboard (new only) hidden",
+    "ok": true,
+    "detail": {
+     "url": "http://hatchgrab.localhost:3000/dev/landing-preview?s=hero:current,strip:hidden,ordering:hidden,chalkboard:hidden,does:current,steps:current,testimonial:current,pricing:current,final:current,footer:current",
+     "sections": [
+      "bg-slate-900",
+      "hero",
+      "trust-strip",
+      "band",
+      "quote-sec",
+      "pricing",
+      "try",
+      "bg-slate-900"
+     ]
+    }
+   },
+   {
+    "name": "\"All new\": the new sections shown, the rest current",
+    "ok": true,
+    "detail": {
+     "url": "http://hatchgrab.localhost:3000/dev/landing-preview?s=hero:new,strip:new,ordering:new,chalkboard:new,does:new,steps:new,testimonial:new,pricing:new,final:new,footer:new",
+     "sections": [
+      "bg-slate-900",
+      "landing-header-module__UtZyHW__root",
+      "hero",
+      "feature-strip",
+      "ordering",
+      "chalkboard",
+      "what-it-does",
+      "getting-going",
+      "testimonial",
+      "pricing",
+      "closing",
+      "bg-slate-900",
+      "bg-slate-900"
+     ]
+    }
+   },
+   {
+    "name": "Reset: back to /dev/landing-preview with the defaults",
+    "ok": true,
+    "detail": {
+     "reset": {
+      "url": "http://hatchgrab.localhost:3000/dev/landing-preview",
+      "sections": [
+       "bg-slate-900",
+       "landing-header-module__UtZyHW__root",
+       "hero",
+       "feature-strip",
+       "ordering",
+       "what-it-does",
+       "getting-going",
+       "chalkboard",
+       "testimonial",
+       "pricing",
+       "closing",
+       "bg-slate-900",
+       "bg-slate-900"
+      ]
+     },
+     "before": [
+      "bg-slate-900",
+      "landing-header-module__UtZyHW__root",
+      "hero",
+      "feature-strip",
+      "ordering",
+      "what-it-does",
+      "getting-going",
+      "chalkboard",
+      "testimonial",
+      "pricing",
+      "closing",
+      "bg-slate-900",
+      "bg-slate-900"
+     ]
+    }
+   },
+   {
+    "name": "the toolbar is on the preview (screenshot taken)",
+    "ok": true
+   },
+   {
+    "name": "Save-Data: Caveat NOT requested (0), no animator (0); data-chalk hero:undefined, feature-strip:undefined, ordering:undefined, what-it-does:0, getting-going:undefined, chalkboard:0, testimonial:undefined, pricing:undefined, closing:undefined",
+    "ok": true,
+    "detail": {
+     "got": {
+      "caveat": 0,
+      "animator": 0
+     },
+     "chalk": [
+      "hero:undefined",
+      "feature-strip:undefined",
+      "ordering:undefined",
+      "what-it-does:0",
+      "getting-going:undefined",
+      "chalkboard:0",
+      "testimonial:undefined",
+      "pricing:undefined",
+      "closing:undefined"
+     ]
+    }
+   },
+   {
+    "name": "2G: Caveat NOT requested (0), no animator (0); data-chalk hero:undefined, feature-strip:undefined, ordering:undefined, what-it-does:0, getting-going:undefined, chalkboard:0, testimonial:undefined, pricing:undefined, closing:undefined",
+    "ok": true,
+    "detail": {
+     "got": {
+      "caveat": 0,
+      "animator": 0
+     },
+     "chalk": [
+      "hero:undefined",
+      "feature-strip:undefined",
+      "ordering:undefined",
+      "what-it-does:0",
+      "getting-going:undefined",
+      "chalkboard:0",
+      "testimonial:undefined",
+      "pricing:undefined",
+      "closing:undefined"
+     ]
+    }
+   },
+   {
+    "name": "reduced motion: Caveat requested (1), no animator (0); data-chalk hero:undefined, feature-strip:undefined, ordering:undefined, what-it-does:1, getting-going:undefined, chalkboard:1, testimonial:undefined, pricing:undefined, closing:undefined",
+    "ok": true,
+    "detail": {
+     "got": {
+      "caveat": 1,
+      "animator": 0
+     },
+     "chalk": [
+      "hero:undefined",
+      "feature-strip:undefined",
+      "ordering:undefined",
+      "what-it-does:1",
+      "getting-going:undefined",
+      "chalkboard:1",
+      "testimonial:undefined",
+      "pricing:undefined",
+      "closing:undefined"
+     ]
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium": {
+   "fidelity 1440": {
+    "lang": {
+     "live": "en-GB",
+     "preview": "en-GB"
+    },
+    "pageHeight": {
+     "live": 4760,
+     "preview": 4760
+    },
+    "rows": [
+     {
+      "section": "nav.bg-slate-900",
+      "liveTop": 0,
+      "previewTop": 0,
+      "height": 72,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "header.hero",
+      "liveTop": 72,
+      "previewTop": 72,
+      "height": 512,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "div.trust-strip",
+      "liveTop": 584,
+      "previewTop": 584,
+      "height": 62,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section",
+      "liveTop": 645,
+      "previewTop": 645,
+      "height": 756,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.band",
+      "liveTop": 1401,
+      "previewTop": 1401,
+      "height": 454,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.quote-sec",
+      "liveTop": 1855,
+      "previewTop": 1855,
+      "height": 479,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "pricing",
+      "liveTop": 2334,
+      "previewTop": 2334,
+      "height": 1395,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "try",
+      "liveTop": 3730,
+      "previewTop": 3730,
+      "height": 706,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "footer.bg-slate-900",
+      "liveTop": 4436,
+      "previewTop": 4436,
+      "height": 325,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     }
+    ]
+   },
+   "fidelity 390": {
+    "lang": {
+     "live": "en-GB",
+     "preview": "en-GB"
+    },
+    "pageHeight": {
+     "live": 6886,
+     "preview": 6886
+    },
+    "rows": [
+     {
+      "section": "nav.bg-slate-900",
+      "liveTop": 0,
+      "previewTop": 0,
+      "height": 72,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "header.hero",
+      "liveTop": 72,
+      "previewTop": 72,
+      "height": 601,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "div.trust-strip",
+      "liveTop": 673,
+      "previewTop": 673,
+      "height": 160,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section",
+      "liveTop": 833,
+      "previewTop": 833,
+      "height": 1284,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.band",
+      "liveTop": 2117,
+      "previewTop": 2117,
+      "height": 706,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.quote-sec",
+      "liveTop": 2822,
+      "previewTop": 2822,
+      "height": 480,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "pricing",
+      "liveTop": 3302,
+      "previewTop": 3302,
+      "height": 2404,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "try",
+      "liveTop": 5706,
+      "previewTop": 5706,
+      "height": 687,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "footer.bg-slate-900",
+      "liveTop": 6393,
+      "previewTop": 6393,
+      "height": 493,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     }
+    ]
+   },
+   "first screen live /uk": {
+    "byType": {
+     "font": {
+      "n": 3,
+      "kb": 98.3
+     },
+     "image": {
+      "n": 5,
+      "kb": 53.8
+     },
+     "stylesheet": {
+      "n": 2,
+      "kb": 231.4
+     },
+     "script": {
+      "n": 32,
+      "kb": 1141.7
+     },
+     "document": {
+      "n": 1,
+      "kb": 568.4
+     }
+    },
+    "animators": [],
+    "fonts": [
+     "9d473eb2c81ea1b1-s.p.33u8lzvd44aqk.woff2",
+     "c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2",
+     "8c9dc27be88b6e9d-s.41entnodl3flq.woff2"
+    ],
+    "css": [
+     "app_(public)_public_0i_91ymw-rvvu.css",
+     "%5Broot-of-the-server%5D__0bk1y84dp636v._.css"
+    ],
+    "newSectionsNear": [],
+    "all": [
+     "font 9d473eb2c81ea1b1-s.p.33u8lzvd44aqk.woff2",
+     "font c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2",
+     "image hatchgrab-wordmark-white.svg",
+     "image image",
+     "stylesheet app_(public)_public_0i_91ymw-rvvu.css",
+     "stylesheet %5Broot-of-the-server%5D__0bk1y84dp636v._.css",
+     "image image",
+     "image image",
+     "script %5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js",
+     "script node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+     "script 1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js",
+     "script node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js",
+     "script node_modules_next_dist_compiled_1amofcmz--cdp._.js",
+     "script node_modules_next_dist_05y3oi5z9mc_3._.js",
+     "script _1anvha4rlo79g._.js",
+     "script node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js",
+     "script _1ftqj_k772in0._.js",
+     "script _18wh34mqilu9x._.js",
+     "script turbopack-_11q0wbt2n0d9y._.js",
+     "script _11thy6rpr45xf._.js",
+     "script _09c6lx2i3r9e2._.js",
+     "script messages_ns_0a83vavh1yt25._.js",
+     "script node_modules_next_dist_20wefz_f1k6jn._.js",
+     "script _04mj7i5ynh-ub._.js",
+     "script node_modules_next_dist_0g9334r_v7-d9._.js",
+     "script _0i867_khq0eea._.js",
+     "script 1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
+     "script _11zomu459ste_._.js",
+     "document uk",
+     "image image",
+     "font 8c9dc27be88b6e9d-s.41entnodl3flq.woff2",
+     "script _022tjudfck9vz._.js",
+     "script node_modules_0ebv4uufrcnr6._.js",
+     "script node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
+     "script node_modules_next_dist_client_1165-soo5tfpf._.js",
+     "script %5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js",
+     "script messages_ns_0fkusb2dtrl00._.js",
+     "script _1valc779o0yb3._.js",
+     "script _146zwqetoj862._.js",
+     "script node_modules_1g-b35xzj9a_g._.js",
+     "script config.js",
+     "script web-vitals.js",
+     "script surveys.js"
+    ]
+   },
+   "first screen preview, all current": {
+    "byType": {
+     "stylesheet": {
+      "n": 2,
+      "kb": 633.9
+     },
+     "font": {
+      "n": 4,
+      "kb": 126.9
+     },
+     "image": {
+      "n": 5,
+      "kb": 53.8
+     },
+     "script": {
+      "n": 33,
+      "kb": 1335.7
+     },
+     "document": {
+      "n": 1,
+      "kb": 586.9
+     }
+    },
+    "animators": [],
+    "fonts": [
+     "c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2",
+     "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+     "9d473eb2c81ea1b1-s.p.33u8lzvd44aqk.woff2",
+     "8c9dc27be88b6e9d-s.41entnodl3flq.woff2"
+    ],
+    "css": [
+     "%5Broot-of-the-server%5D__0irt6twakicpn._.css",
+     "%5Broot-of-the-server%5D__0z7x-5d_urrj0._.css"
+    ],
+    "newSectionsNear": [],
+    "all": [
+     "stylesheet %5Broot-of-the-server%5D__0irt6twakicpn._.css",
+     "font c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2",
+     "font 605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+     "font 9d473eb2c81ea1b1-s.p.33u8lzvd44aqk.woff2",
+     "stylesheet %5Broot-of-the-server%5D__0z7x-5d_urrj0._.css",
+     "image image",
+     "image hatchgrab-wordmark-white.svg",
+     "image image",
+     "image image",
+     "script %5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js",
+     "script node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+     "script 1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js",
+     "script node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js",
+     "script node_modules_next_dist_compiled_1amofcmz--cdp._.js",
+     "script node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js",
+     "script node_modules_next_dist_05y3oi5z9mc_3._.js",
+     "script _1anvha4rlo79g._.js",
+     "script _009xomm67d5v3._.js",
+     "script _1m25cb-dpesfj._.js",
+     "script turbopack-_11q0wbt2n0d9y._.js",
+     "script _10s10qd1qiefs._.js",
+     "script node_modules_%40supabase_postgrest-js_dist_index_mjs_0pzlnq8ar8f4e._.js",
+     "script 1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
+     "script node_modules_next_dist_client_1165-soo5tfpf._.js",
+     "script messages_ns_0y2o2ly1azzak._.js",
+     "script node_modules_posthog-js_0vehveuk-cgxw._.js",
+     "script _1h4058rkphhqk._.js",
+     "script node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
+     "script node_modules_next_dist_20wefz_f1k6jn._.js",
+     "script messages_ns_0a83vavh1yt25._.js",
+     "script _0e7nft1p2bp3m._.js",
+     "script node_modules_%40supabase_auth-js_dist_module_1vqrmkgvzhvl8._.js",
+     "script _11zomu459ste_._.js",
+     "script node_modules_00e32fmcmj6u4._.js",
+     "script _0hvk0d3t3pok2._.js",
+     "script node_modules_1m9em1l2frqhh._.js",
+     "document landing-preview",
+     "image image",
+     "font 8c9dc27be88b6e9d-s.41entnodl3flq.woff2",
+     "script %5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js",
+     "script node_modules_next_dist_0g9334r_v7-d9._.js",
+     "script messages_ns_140_zg--gkpt-._.js",
+     "script _05wzclslz8-mm._.js",
+     "script config.js",
+     "script surveys.js"
+    ]
+   },
+   "first screen preview, defaults": {
+    "byType": {
+     "font": {
+      "n": 3,
+      "kb": 88.7
+     },
+     "image": {
+      "n": 11,
+      "kb": 76.7
+     },
+     "stylesheet": {
+      "n": 2,
+      "kb": 633.9
+     },
+     "script": {
+      "n": 34,
+      "kb": 1336.7
+     },
+     "document": {
+      "n": 1,
+      "kb": 961
+     }
+    },
+    "animators": [],
+    "fonts": [
+     "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+     "9d473eb2c81ea1b1-s.p.33u8lzvd44aqk.woff2",
+     "c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2"
+    ],
+    "css": [
+     "%5Broot-of-the-server%5D__0irt6twakicpn._.css",
+     "%5Broot-of-the-server%5D__0z7x-5d_urrj0._.css"
+    ],
+    "newSectionsNear": [
+     {
+      "id": "hero",
+      "belowFold": -928
+     },
+     {
+      "id": "feature-strip",
+      "belowFold": 225
+     },
+     {
+      "id": "ordering",
+      "belowFold": 461
+     },
+     {
+      "id": "what-it-does",
+      "belowFold": 1115
+     },
+     {
+      "id": "getting-going",
+      "belowFold": 2581
+     },
+     {
+      "id": "chalkboard",
+      "belowFold": 3383
+     },
+     {
+      "id": "testimonial",
+      "belowFold": 4151
+     },
+     {
+      "id": "pricing",
+      "belowFold": 4669
+     },
+     {
+      "id": "closing",
+      "belowFold": 6293
+     }
+    ],
+    "all": [
+     "font 605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+     "font 9d473eb2c81ea1b1-s.p.33u8lzvd44aqk.woff2",
+     "font c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2",
+     "image hatchgrab-wordmark-white.svg",
+     "stylesheet %5Broot-of-the-server%5D__0irt6twakicpn._.css",
+     "image hatchgrab-wordmark-landing.svg",
+     "image hatchgrab-wordmark-landing-white.svg",
+     "image image",
+     "image image",
+     "image image",
+     "stylesheet %5Broot-of-the-server%5D__0z7x-5d_urrj0._.css",
+     "image image",
+     "image image",
+     "image image",
+     "image image",
+     "script %5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js",
+     "script node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+     "script 1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js",
+     "script node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js",
+     "script node_modules_next_dist_compiled_1amofcmz--cdp._.js",
+     "script node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js",
+     "script _1anvha4rlo79g._.js",
+     "script _009xomm67d5v3._.js",
+     "script node_modules_next_dist_05y3oi5z9mc_3._.js",
+     "script turbopack-_11q0wbt2n0d9y._.js",
+     "script _1m25cb-dpesfj._.js",
+     "script _10s10qd1qiefs._.js",
+     "script node_modules_%40supabase_postgrest-js_dist_index_mjs_0pzlnq8ar8f4e._.js",
+     "script 1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
+     "image image",
+     "script messages_ns_0y2o2ly1azzak._.js",
+     "script node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
+     "script node_modules_posthog-js_0vehveuk-cgxw._.js",
+     "script _1h4058rkphhqk._.js",
+     "script messages_ns_0a83vavh1yt25._.js",
+     "script node_modules_next_dist_client_1165-soo5tfpf._.js",
+     "script node_modules_next_dist_20wefz_f1k6jn._.js",
+     "script node_modules_%40supabase_auth-js_dist_module_1vqrmkgvzhvl8._.js",
+     "script _0e7nft1p2bp3m._.js",
+     "script _11zomu459ste_._.js",
+     "script node_modules_00e32fmcmj6u4._.js",
+     "script _0hvk0d3t3pok2._.js",
+     "script node_modules_1m9em1l2frqhh._.js",
+     "document landing-preview",
+     "script %5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js",
+     "script node_modules_next_dist_0g9334r_v7-d9._.js",
+     "script config.js",
+     "script components_public_landing_hero-animator_ts_05_kh10m-rkk7._.js",
+     "script messages_ns_140_zg--gkpt-._.js",
+     "script _05wzclslz8-mm._.js",
+     "script surveys.js"
+    ]
+   },
+   "approach 1440": {
+    "events": [
+     {
+      "what": "animator",
+      "file": "components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js",
+      "belowFold": {
+       "hero": -1243,
+       "feature-strip": -90,
+       "ordering": 146,
+       "what-it-does": 800,
+       "getting-going": 2266,
+       "chalkboard": 3068,
+       "testimonial": 3836,
+       "pricing": 4354,
+       "closing": 5978
+      }
+     },
+     {
+      "what": "caveat",
+      "file": "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+      "belowFold": {
+       "hero": -1971,
+       "feature-strip": -818,
+       "ordering": -582,
+       "what-it-does": 72,
+       "getting-going": 1538,
+       "chalkboard": 2340,
+       "testimonial": 3108,
+       "pricing": 3626,
+       "closing": 5250
+      }
+     },
+     {
+      "what": "animator",
+      "file": "components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js",
+      "belowFold": {
+       "hero": -3521,
+       "feature-strip": -2368,
+       "ordering": -2132,
+       "what-it-does": -1478,
+       "getting-going": -12,
+       "chalkboard": 790,
+       "testimonial": 1558,
+       "pricing": 2076,
+       "closing": 3700
+      }
+     }
+    ],
+    "cls": 0
+   },
+   "approach 390": {
+    "events": [
+     {
+      "what": "animator",
+      "file": "components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js",
+      "belowFold": {
+       "hero": -1037,
+       "feature-strip": -126,
+       "ordering": 133,
+       "what-it-does": 789,
+       "getting-going": 3035,
+       "chalkboard": 3873,
+       "testimonial": 4673,
+       "pricing": 5134,
+       "closing": 8082
+      }
+     },
+     {
+      "what": "caveat",
+      "file": "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+      "belowFold": {
+       "hero": -2326,
+       "feature-strip": -1415,
+       "ordering": -1156,
+       "what-it-does": -500,
+       "getting-going": 1746,
+       "chalkboard": 2584,
+       "testimonial": 3384,
+       "pricing": 3845,
+       "closing": 6793
+      }
+     },
+     {
+      "what": "animator",
+      "file": "components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js",
+      "belowFold": {
+       "hero": -4119,
+       "feature-strip": -3208,
+       "ordering": -2949,
+       "what-it-does": -2293,
+       "getting-going": -47,
+       "chalkboard": 791,
+       "testimonial": 1567,
+       "pricing": 2028,
+       "closing": 4976
+      }
+     }
+    ],
+    "cls": 0
+   }
+  },
+  "webkit": {
+   "fidelity 1440": {
+    "lang": {
+     "live": "en-GB",
+     "preview": "en-GB"
+    },
+    "pageHeight": {
+     "live": 4783,
+     "preview": 4783
+    },
+    "rows": [
+     {
+      "section": "nav.bg-slate-900",
+      "liveTop": 0,
+      "previewTop": 0,
+      "height": 72,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "header.hero",
+      "liveTop": 72,
+      "previewTop": 72,
+      "height": 512,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "div.trust-strip",
+      "liveTop": 584,
+      "previewTop": 584,
+      "height": 61,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section",
+      "liveTop": 645,
+      "previewTop": 645,
+      "height": 780,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.band",
+      "liveTop": 1425,
+      "previewTop": 1425,
+      "height": 454,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.quote-sec",
+      "liveTop": 1878,
+      "previewTop": 1878,
+      "height": 479,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "pricing",
+      "liveTop": 2357,
+      "previewTop": 2357,
+      "height": 1395,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "try",
+      "liveTop": 3752,
+      "previewTop": 3752,
+      "height": 706,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "footer.bg-slate-900",
+      "liveTop": 4458,
+      "previewTop": 4458,
+      "height": 325,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     }
+    ]
+   },
+   "fidelity 390": {
+    "lang": {
+     "live": "en-GB",
+     "preview": "en-GB"
+    },
+    "pageHeight": {
+     "live": 6885,
+     "preview": 6885
+    },
+    "rows": [
+     {
+      "section": "nav.bg-slate-900",
+      "liveTop": 0,
+      "previewTop": 0,
+      "height": 72,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "header.hero",
+      "liveTop": 72,
+      "previewTop": 72,
+      "height": 601,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "div.trust-strip",
+      "liveTop": 673,
+      "previewTop": 673,
+      "height": 160,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section",
+      "liveTop": 833,
+      "previewTop": 833,
+      "height": 1283,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.band",
+      "liveTop": 2116,
+      "previewTop": 2116,
+      "height": 705,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "section.quote-sec",
+      "liveTop": 2821,
+      "previewTop": 2821,
+      "height": 480,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "pricing",
+      "liveTop": 3301,
+      "previewTop": 3301,
+      "height": 2404,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "try",
+      "liveTop": 5705,
+      "previewTop": 5705,
+      "height": 687,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     },
+     {
+      "section": "footer.bg-slate-900",
+      "liveTop": 6392,
+      "previewTop": 6392,
+      "height": 493,
+      "pixelsDifferent": 0,
+      "pixelsVisiblyDifferent": 0
+     }
+    ]
+   },
+   "first screen live /uk": {
+    "byType": {
+     "document": {
+      "n": 1,
+      "kb": 568.4
+     },
+     "font": {
+      "n": 4,
+      "kb": 126
+     },
+     "script": {
+      "n": 32,
+      "kb": 1141.7
+     },
+     "stylesheet": {
+      "n": 2,
+      "kb": 231.4
+     },
+     "image": {
+      "n": 4,
+      "kb": 51.3
+     },
+     "other": {
+      "n": 1,
+      "kb": 0.6
+     }
+    },
+    "animators": [],
+    "fonts": [
+     "9d473eb2c81ea1b1-s.p.33u8lzvd44aqk.woff2",
+     "c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2",
+     "8c9dc27be88b6e9d-s.41entnodl3flq.woff2",
+     "geist-latin.woff2"
+    ],
+    "css": [
+     "app_(public)_public_0i_91ymw-rvvu.css",
+     "%5Broot-of-the-server%5D__0bk1y84dp636v._.css"
+    ],
+    "newSectionsNear": [],
+    "all": [
+     "document uk",
+     "font 9d473eb2c81ea1b1-s.p.33u8lzvd44aqk.woff2",
+     "font c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2",
+     "script node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+     "script 1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js",
+     "stylesheet app_(public)_public_0i_91ymw-rvvu.css",
+     "script %5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js",
+     "stylesheet %5Broot-of-the-server%5D__0bk1y84dp636v._.css",
+     "script node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js",
+     "script node_modules_next_dist_compiled_1amofcmz--cdp._.js",
+     "script node_modules_next_dist_05y3oi5z9mc_3._.js",
+     "script _1anvha4rlo79g._.js",
+     "script node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js",
+     "script turbopack-_11q0wbt2n0d9y._.js",
+     "script _18wh34mqilu9x._.js",
+     "script _1ftqj_k772in0._.js",
+     "script 1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
+     "script _09c6lx2i3r9e2._.js",
+     "script _11thy6rpr45xf._.js",
+     "script _04mj7i5ynh-ub._.js",
+     "script node_modules_next_dist_20wefz_f1k6jn._.js",
+     "script messages_ns_0a83vavh1yt25._.js",
+     "script _11zomu459ste_._.js",
+     "script node_modules_next_dist_0g9334r_v7-d9._.js",
+     "script _0i867_khq0eea._.js",
+     "script _022tjudfck9vz._.js",
+     "script node_modules_next_dist_client_1165-soo5tfpf._.js",
+     "script node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
+     "script node_modules_0ebv4uufrcnr6._.js",
+     "image hatchgrab-wordmark-white.svg",
+     "image image",
+     "other manifest.json",
+     "image image",
+     "image image",
+     "script %5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js",
+     "font 8c9dc27be88b6e9d-s.41entnodl3flq.woff2",
+     "font geist-latin.woff2",
+     "script _1valc779o0yb3._.js",
+     "script node_modules_1g-b35xzj9a_g._.js",
+     "script messages_ns_0fkusb2dtrl00._.js",
+     "script config.js",
+     "script web-vitals.js",
+     "script _146zwqetoj862._.js",
+     "script surveys.js"
+    ]
+   },
+   "first screen preview, all current": {
+    "byType": {
+     "document": {
+      "n": 1,
+      "kb": 586.9
+     },
+     "font": {
+      "n": 5,
+      "kb": 154.6
+     },
+     "script": {
+      "n": 33,
+      "kb": 1335.7
+     },
+     "stylesheet": {
+      "n": 2,
+      "kb": 633.9
+     },
+     "image": {
+      "n": 4,
+      "kb": 51.3
+     },
+     "other": {
+      "n": 1,
+      "kb": 0.6
+     }
+    },
+    "animators": [],
+    "fonts": [
+     "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+     "9d473eb2c81ea1b1-s.p.33u8lzvd44aqk.woff2",
+     "c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2",
+     "8c9dc27be88b6e9d-s.41entnodl3flq.woff2",
+     "geist-latin.woff2"
+    ],
+    "css": [
+     "%5Broot-of-the-server%5D__0irt6twakicpn._.css",
+     "%5Broot-of-the-server%5D__0z7x-5d_urrj0._.css"
+    ],
+    "newSectionsNear": [],
+    "all": [
+     "document landing-preview",
+     "font 605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+     "font 9d473eb2c81ea1b1-s.p.33u8lzvd44aqk.woff2",
+     "font c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2",
+     "script 1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js",
+     "script %5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js",
+     "stylesheet %5Broot-of-the-server%5D__0irt6twakicpn._.css",
+     "script node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+     "script node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js",
+     "script node_modules_next_dist_compiled_1amofcmz--cdp._.js",
+     "script node_modules_next_dist_05y3oi5z9mc_3._.js",
+     "script node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js",
+     "script _1anvha4rlo79g._.js",
+     "script _009xomm67d5v3._.js",
+     "stylesheet %5Broot-of-the-server%5D__0z7x-5d_urrj0._.css",
+     "script turbopack-_11q0wbt2n0d9y._.js",
+     "script _1m25cb-dpesfj._.js",
+     "script 1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
+     "script _10s10qd1qiefs._.js",
+     "script node_modules_%40supabase_postgrest-js_dist_index_mjs_0pzlnq8ar8f4e._.js",
+     "script messages_ns_0y2o2ly1azzak._.js",
+     "script node_modules_next_dist_client_1165-soo5tfpf._.js",
+     "script node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
+     "script node_modules_posthog-js_0vehveuk-cgxw._.js",
+     "script _1h4058rkphhqk._.js",
+     "script messages_ns_0a83vavh1yt25._.js",
+     "script node_modules_next_dist_20wefz_f1k6jn._.js",
+     "script node_modules_%40supabase_auth-js_dist_module_1vqrmkgvzhvl8._.js",
+     "script _0e7nft1p2bp3m._.js",
+     "script _11zomu459ste_._.js",
+     "script node_modules_1m9em1l2frqhh._.js",
+     "script node_modules_00e32fmcmj6u4._.js",
+     "script _0hvk0d3t3pok2._.js",
+     "image hatchgrab-wordmark-white.svg",
+     "image image",
+     "other manifest.json",
+     "image image",
+     "image image",
+     "script %5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js",
+     "script node_modules_next_dist_0g9334r_v7-d9._.js",
+     "font 8c9dc27be88b6e9d-s.41entnodl3flq.woff2",
+     "font geist-latin.woff2",
+     "script config.js",
+     "script surveys.js",
+     "script messages_ns_140_zg--gkpt-._.js",
+     "script _05wzclslz8-mm._.js"
+    ]
+   },
+   "first screen preview, defaults": {
+    "byType": {
+     "document": {
+      "n": 1,
+      "kb": 961
+     },
+     "font": {
+      "n": 4,
+      "kb": 116.4
+     },
+     "script": {
+      "n": 34,
+      "kb": 1336.7
+     },
+     "stylesheet": {
+      "n": 2,
+      "kb": 633.9
+     },
+     "image": {
+      "n": 11,
+      "kb": 76.7
+     },
+     "other": {
+      "n": 1,
+      "kb": 0.6
+     }
+    },
+    "animators": [],
+    "fonts": [
+     "605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+     "9d473eb2c81ea1b1-s.p.33u8lzvd44aqk.woff2",
+     "c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2",
+     "geist-latin.woff2"
+    ],
+    "css": [
+     "%5Broot-of-the-server%5D__0irt6twakicpn._.css",
+     "%5Broot-of-the-server%5D__0z7x-5d_urrj0._.css"
+    ],
+    "newSectionsNear": [
+     {
+      "id": "hero",
+      "belowFold": -928
+     },
+     {
+      "id": "feature-strip",
+      "belowFold": 225
+     },
+     {
+      "id": "ordering",
+      "belowFold": 461
+     },
+     {
+      "id": "what-it-does",
+      "belowFold": 1115
+     },
+     {
+      "id": "getting-going",
+      "belowFold": 2875
+     },
+     {
+      "id": "chalkboard",
+      "belowFold": 3676
+     },
+     {
+      "id": "testimonial",
+      "belowFold": 4444
+     },
+     {
+      "id": "pricing",
+      "belowFold": 4963
+     },
+     {
+      "id": "closing",
+      "belowFold": 6587
+     }
+    ],
+    "all": [
+     "document landing-preview",
+     "font 605ce01b664af129-s.p.0wgildi0cnwt9.woff2",
+     "font 9d473eb2c81ea1b1-s.p.33u8lzvd44aqk.woff2",
+     "font c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2",
+     "script 1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js",
+     "script %5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js",
+     "script node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+     "stylesheet %5Broot-of-the-server%5D__0irt6twakicpn._.css",
+     "script node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js",
+     "script node_modules_next_dist_compiled_1amofcmz--cdp._.js",
+     "script node_modules_next_dist_05y3oi5z9mc_3._.js",
+     "script node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js",
+     "script _1anvha4rlo79g._.js",
+     "script _009xomm67d5v3._.js",
+     "stylesheet %5Broot-of-the-server%5D__0z7x-5d_urrj0._.css",
+     "script turbopack-_11q0wbt2n0d9y._.js",
+     "script _1m25cb-dpesfj._.js",
+     "script 1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
+     "script _10s10qd1qiefs._.js",
+     "script node_modules_%40supabase_postgrest-js_dist_index_mjs_0pzlnq8ar8f4e._.js",
+     "script node_modules_posthog-js_0vehveuk-cgxw._.js",
+     "script messages_ns_0y2o2ly1azzak._.js",
+     "script node_modules_next_dist_client_1165-soo5tfpf._.js",
+     "script node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
+     "script node_modules_%40supabase_auth-js_dist_module_1vqrmkgvzhvl8._.js",
+     "script node_modules_1m9em1l2frqhh._.js",
+     "script _1h4058rkphhqk._.js",
+     "script messages_ns_0a83vavh1yt25._.js",
+     "script node_modules_next_dist_20wefz_f1k6jn._.js",
+     "script _11zomu459ste_._.js",
+     "script _0e7nft1p2bp3m._.js",
+     "script _0hvk0d3t3pok2._.js",
+     "script node_modules_00e32fmcmj6u4._.js",
+     "image hatchgrab-wordmark-white.svg",
+     "image hatchgrab-wordmark-landing-white.svg",
+     "image hatchgrab-wordmark-landing.svg",
+     "image image",
+     "image image",
+     "image image",
+     "image image",
+     "image image",
+     "image image",
+     "other manifest.json",
+     "image image",
+     "script %5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js",
+     "script node_modules_next_dist_0g9334r_v7-d9._.js",
+     "image image",
+     "font geist-latin.woff2",
+     "script config.js",
+     "script components_public_landing_hero-animator_ts_05_kh10m-rkk7._.js",
+     "script surveys.js",
+     "script messages_ns_140_zg--gkpt-._.js",
+     "script _05wzclslz8-mm._.js"
+    ]
+   },
+   "approach 1440": {
+    "events": [
+     {
+      "what": "animator",
+      "file": "components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js",
+      "belowFold": {
+       "hero": -1274,
+       "feature-strip": -121,
+       "ordering": 115,
+       "what-it-does": 769,
+       "getting-going": 2529,
+       "chalkboard": 3330,
+       "testimonial": 4098,
+       "pricing": 4617,
+       "closing": 6241
+      }
+     },
+     {
+      "what": "caveat",
+      "file": "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+      "belowFold": {
+       "hero": -2128,
+       "feature-strip": -975,
+       "ordering": -739,
+       "what-it-does": -85,
+       "getting-going": 1381,
+       "chalkboard": 2183,
+       "testimonial": 2951,
+       "pricing": 3469,
+       "closing": 5093
+      }
+     },
+     {
+      "what": "animator",
+      "file": "components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js",
+      "belowFold": {
+       "hero": -3548,
+       "feature-strip": -2395,
+       "ordering": -2159,
+       "what-it-does": -1505,
+       "getting-going": -39,
+       "chalkboard": 763,
+       "testimonial": 1531,
+       "pricing": 2049,
+       "closing": 3673
+      }
+     }
+    ],
+    "cls": 0
+   },
+   "approach 390": {
+    "events": [
+     {
+      "what": "animator",
+      "file": "components_public_landing_what-it-does-animator_ts_1_nvorvulvym7._.js",
+      "belowFold": {
+       "hero": -1059,
+       "feature-strip": -148,
+       "ordering": 111,
+       "what-it-does": 767,
+       "getting-going": 3757,
+       "chalkboard": 4595,
+       "testimonial": 5395,
+       "pricing": 5856,
+       "closing": 8803
+      }
+     },
+     {
+      "what": "caveat",
+      "file": "3679aa72a9b9035f-s.0h6ig86gwutp4.woff2",
+      "belowFold": {
+       "hero": -2280,
+       "feature-strip": -1369,
+       "ordering": -1110,
+       "what-it-does": -454,
+       "getting-going": 1792,
+       "chalkboard": 2630,
+       "testimonial": 3430,
+       "pricing": 3891,
+       "closing": 6839
+      }
+     },
+     {
+      "what": "animator",
+      "file": "components_public_landing_chalkboard-animator_ts_01ygdw61jvqi8._.js",
+      "belowFold": {
+       "hero": -4150,
+       "feature-strip": -3239,
+       "ordering": -2980,
+       "what-it-does": -2324,
+       "getting-going": -78,
+       "chalkboard": 760,
+       "testimonial": 1560,
+       "pricing": 2021,
+       "closing": 4969
+      }
+     }
+    ],
+    "cls": 0
+   }
+  }
+ }
+}

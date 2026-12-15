@@ -1,0 +1,4781 @@
+{
+ "H": "http://hatchgrab.localhost:3000",
+ "B": "http://localhost:3000",
+ "results": {
+  "server": [
+   {
+    "name": "/uk/features: OFF — the live header and footer, no new ones (toggle \"off\")",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/uk/features: ON — the new header and footer, not the live ones",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/uk/faq: OFF — the live header and footer, no new ones (toggle \"off\")",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/uk/faq: ON — the new header and footer, not the live ones",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/uk/compare: OFF — the live header and footer, no new ones (toggle \"off\")",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/uk/compare: ON — the new header and footer, not the live ones",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/about: OFF — the live header and footer, no new ones (toggle \"off\")",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/about: ON — the new header and footer, not the live ones",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/contact: OFF — the live header and footer, no new ones (toggle \"off\")",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/contact: ON — the new header and footer, not the live ones",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/terms: OFF — the live header and footer, no new ones (toggle \"off\")",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/terms: ON — the new header and footer, not the live ones",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/privacy: OFF — the live header and footer, no new ones (toggle \"off\")",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/privacy: ON — the new header and footer, not the live ones",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/country-terms: OFF — the live header and footer, no new ones (toggle \"off\")",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/country-terms: ON — the new header and footer, not the live ones",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/de/terms: OFF — the live header and footer, no new ones (toggle \"off\")",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/de/terms: ON — the new header and footer, not the live ones",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system: OFF — the live header and footer, no new ones (toggle \"off\")",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system: ON — the new header and footer, not the live ones",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/ae/features: OFF — the live header and footer, no new ones (toggle \"off\")",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "/ae/features: ON — the new header and footer, not the live ones",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "excluded — truck ordering page /trucks/test-kitchen/order (200) with hg-look=new: no new header / footer, no toggle",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "excluded — operator sign-in (where /dashboard sends a signed-out visitor) /login (200) with hg-look=new: no new header / footer, no toggle",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "excluded — kitchen screen (signed out → /login) /kds/abc123 (307 → /login) with hg-look=new: no new header / footer, no toggle",
+    "ok": true,
+    "detail": 307
+   },
+   {
+    "name": "excluded — operator dashboard (signed out → /login) /dashboard (307 → /login?next=%2Fdashboard) with hg-look=new: no new header / footer, no toggle",
+    "ok": true,
+    "detail": 307
+   },
+   {
+    "name": "excluded — the truck ordering page on the HatchGrab host (200) with hg-look=new: no switch",
+    "ok": true,
+    "detail": 200
+   },
+   {
+    "name": "C: \"More than just online ordering.\" (\"More than\" the accent) and \"Stock, events, staff and paperwork, all in one place.\"; \"And there’s more\" gone",
+    "ok": true,
+    "detail": "data-hg-section=\"more-built-in\"><div class=\"more-built-in-module__c2ymSa__inner\"><div class=\"more-built-in-module__c2ymSa__text\"><h2 id=\"more-heading\" class=\"more-built-in-module__c2ymSa__heading\"><span class=\"more-built-in-module__c2ymSa__accent\">More than</span><span> just online ordering.</span></h2><p class=\"more-built-in-module__c2ymSa__line\">Stock, events, staff and paperwork, all in one pla"
+   }
+  ],
+  "code": [
+   {
+    "name": "the switch is imported only by MarketingFrame, the /features page and components/public/landing/ (9 files)",
+    "ok": true,
+    "detail": [
+     "app/(public)/(site)/features/page.tsx",
+     "components/landing/MarketingFrame.tsx",
+     "components/public/landing/FeaturesPlanTable.tsx",
+     "components/public/landing/SiteLookAutoOn.tsx",
+     "components/public/landing/SiteLookToggle.tsx",
+     "components/public/landing/features-look.tsx",
+     "components/public/landing/landing-sections.ts",
+     "components/public/landing/site-look-chrome.tsx",
+     "components/public/landing/site-look.ts"
+    ]
+   },
+   {
+    "name": "MarketingFrame (the only place the switch acts) is used by no excluded area: 10 files",
+    "ok": true,
+    "detail": [
+     "app/(app)/(legal)/layout.tsx",
+     "app/(app)/[country]/(legal)/layout.tsx",
+     "app/(app)/contact/HatchGrabContact.tsx",
+     "app/(app)/dev/landing-preview/page.tsx",
+     "app/(public)/(site)/about/page.tsx",
+     "app/(public)/(site)/compare/page.tsx",
+     "app/(public)/(site)/faq/page.tsx",
+     "app/(public)/(site)/features/page.tsx",
+     "app/(public)/(site)/landing/page.tsx",
+     "app/(public)/[country]/[section]/[slug]/page.tsx"
+    ]
+   },
+   {
+    "name": "production: the frame and the page import the kit only behind NODE_ENV !== \"production\" (dynamic import), and siteLook() returns OFF in production before reading a cookie",
+    "ok": true
+   },
+   {
+    "name": "the shared PlanTable (Manage › Billing) and the live LandingNav / LandingFooter are not edited (git diff empty)",
+    "ok": true
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "/uk/features OFF: identical to today's (1440 × 3335; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "1440×3335"
+    }
+   },
+   {
+    "name": "/uk/features ON: above the table the same as OFF (287px / 287px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 287,
+     "hn": 287,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/uk/features ON: below the table the same as OFF (200px / 200px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 200,
+     "hn": 200,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/uk/features ON: no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "/uk/faq OFF: identical to today's (1440 × 2343; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "1440×2343"
+    }
+   },
+   {
+    "name": "/uk/faq ON: between the header and the footer the same as OFF (1947px / 1947px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 1947,
+     "hn": 1947,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/uk/faq ON: no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "/uk/compare OFF: identical to today's (1440 × 1861; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "1440×1861"
+    }
+   },
+   {
+    "name": "/uk/compare ON: between the header and the footer the same as OFF (1464px / 1464px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 1464,
+     "hn": 1464,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/uk/compare ON: no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "/about OFF: identical to today's (1440 × 1413; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "1440×1413"
+    }
+   },
+   {
+    "name": "/about ON: between the header and the footer the same as OFF (1016px / 1016px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 1016,
+     "hn": 1016,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/about ON: no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "/contact OFF: identical to today's (1440 × 1582; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "1440×1582"
+    }
+   },
+   {
+    "name": "/contact ON: between the header and the footer the same as OFF (1185px / 1185px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 1185,
+     "hn": 1185,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/contact ON: no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "/terms OFF: identical to today's (1440 × 9881; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "1440×9881"
+    }
+   },
+   {
+    "name": "/terms ON: between the header and the footer the same as OFF (9484px / 9484px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 9484,
+     "hn": 9484,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/terms ON: no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "/privacy OFF: identical to today's (1440 × 8455; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "1440×8455"
+    }
+   },
+   {
+    "name": "/privacy ON: between the header and the footer the same as OFF (8058px / 8058px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 8058,
+     "hn": 8058,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/privacy ON: no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "/country-terms OFF: identical to today's (1440 × 19866; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "1440×19866"
+    }
+   },
+   {
+    "name": "/country-terms ON: between the header and the footer the same as OFF (19469px / 19469px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 19469,
+     "hn": 19469,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/country-terms ON: no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "/de/terms OFF: identical to today's (1440 × 11721; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "1440×11721"
+    }
+   },
+   {
+    "name": "/de/terms ON: between the header and the footer the same as OFF (11325px / 11325px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 11325,
+     "hn": 11325,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/de/terms ON: no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system OFF: identical to today's (1440 × 6272; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "1440×6272"
+    }
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: between the header and the footer the same as OFF (5875px / 5875px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 5875,
+     "hn": 5875,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "/ae/features OFF: identical to today's (1440 × 3247; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "1440×3247"
+    }
+   },
+   {
+    "name": "/ae/features ON: above the table the same as OFF (287px / 287px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 287,
+     "hn": 287,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/ae/features ON: below the table the same as OFF (200px / 200px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 200,
+     "hn": 200,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/ae/features ON: no sideways scroll (1440)",
+    "ok": true,
+    "detail": 1440
+   },
+   {
+    "name": "excluded — truck ordering page /trucks/test-kitchen/order with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "excluded — operator sign-in (where /dashboard sends a signed-out visitor) /login with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "excluded — kitchen screen (signed out → /login) /kds/abc123 with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "excluded — operator dashboard (signed out → /login) /dashboard with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "CLS 0.0000 loading and scrolling /uk/features with the switch ON",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "desktop: the table (3 plan columns: Pay as you go£0 / month · Pro£29 / month · Unlimited£69 / month), no trial column, 34 descriptions visible, the note above (\"🎁 Your 3-month free trial includes everything.\"), compact rows hidden; no sideways scroll",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "compact": false,
+     "cols": [
+      "Pay as you go£0 / month",
+      "Pro£29 / month",
+      "Unlimited£69 / month"
+     ],
+     "trial": false,
+     "descs": 34,
+     "note": "🎁 Your 3-month free trial includes everything.",
+     "sw": 1440,
+     "noteAbove": true
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "/uk/features OFF: identical to today's (390 × 8496; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "390×8496"
+    }
+   },
+   {
+    "name": "/uk/features ON: above the table the same as OFF (298px / 298px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 298,
+     "hn": 298,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/uk/features ON: below the table the same as OFF (268px / 268px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 268,
+     "hn": 268,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/uk/features ON: no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "/uk/faq OFF: identical to today's (390 × 2584; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "390×2584"
+    }
+   },
+   {
+    "name": "/uk/faq ON: between the header and the footer the same as OFF (2020px / 2020px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 2020,
+     "hn": 2020,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/uk/faq ON: no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "/uk/compare OFF: identical to today's (390 × 2160; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "390×2160"
+    }
+   },
+   {
+    "name": "/uk/compare ON: between the header and the footer the same as OFF (1595px / 1595px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 1595,
+     "hn": 1595,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/uk/compare ON: no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "/about OFF: identical to today's (390 × 1780; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "390×1780"
+    }
+   },
+   {
+    "name": "/about ON: between the header and the footer the same as OFF (1215px / 1215px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 1215,
+     "hn": 1215,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/about ON: no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "/contact OFF: identical to today's (390 × 1818; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "390×1818"
+    }
+   },
+   {
+    "name": "/contact ON: between the header and the footer the same as OFF (1254px / 1254px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 1254,
+     "hn": 1254,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/contact ON: no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "/terms OFF: identical to today's (390 × 15404; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "390×15404"
+    }
+   },
+   {
+    "name": "/terms ON: between the header and the footer the same as OFF (14840px / 14840px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 14840,
+     "hn": 14840,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/terms ON: no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "/privacy OFF: identical to today's (390 × 12235; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "390×12235"
+    }
+   },
+   {
+    "name": "/privacy ON: between the header and the footer the same as OFF (11671px / 11671px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 11671,
+     "hn": 11671,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/privacy ON: no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "/country-terms OFF: identical to today's (390 × 33350; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "390×33350"
+    }
+   },
+   {
+    "name": "/country-terms ON: between the header and the footer the same as OFF (32786px / 32786px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 32786,
+     "hn": 32786,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/country-terms ON: no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "/de/terms OFF: identical to today's (390 × 19022; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "390×19022"
+    }
+   },
+   {
+    "name": "/de/terms ON: between the header and the footer the same as OFF (18477px / 18477px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 18477,
+     "hn": 18477,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/de/terms ON: no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system OFF: identical to today's (390 × 7804; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "390×7804"
+    }
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: between the header and the footer the same as OFF (7239px / 7239px high; 0 differing pixels; 2 more by only 1–2/255); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 7239,
+     "hn": 7239,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 2
+     }
+    }
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "/ae/features OFF: identical to today's (390 × 7745; 0 differing pixels)",
+    "ok": true,
+    "detail": {
+     "d": 0,
+     "base": "390×7745"
+    }
+   },
+   {
+    "name": "/ae/features ON: above the table the same as OFF (298px / 298px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 298,
+     "hn": 298,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/ae/features ON: below the table the same as OFF (248px / 248px high; 0 differing pixels); header held at 72px",
+    "ok": true,
+    "detail": {
+     "ho": 248,
+     "hn": 248,
+     "r": {
+      "d": 0,
+      "first": -1,
+      "faint": 0
+     }
+    }
+   },
+   {
+    "name": "/ae/features ON: no sideways scroll (390)",
+    "ok": true,
+    "detail": 390
+   },
+   {
+    "name": "excluded — truck ordering page /trucks/test-kitchen/order with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "excluded — operator sign-in (where /dashboard sends a signed-out visitor) /login with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "excluded — kitchen screen (signed out → /login) /kds/abc123 with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "excluded — operator dashboard (signed out → /login) /dashboard with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "CLS 0.0000 loading and scrolling /uk/features with the switch ON",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "CLS 0.0000 loading and scrolling /uk/faq with the switch ON",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "CLS 0.0000 loading and scrolling /uk/comparison/food-truck-ordering-system with the switch ON",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "CLS 0.0000 loading and scrolling /terms with the switch ON",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "compact rows shown, the desktop table hidden; no Free trial column (Pay as you go · Pro · Unlimited)",
+    "ok": true,
+    "detail": [
+     {
+      "name": "Pay as you go",
+      "price": "£0",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "£29",
+      "w": 62
+     },
+     {
+      "name": "Unlimited",
+      "price": "£69",
+      "w": 62
+     }
+    ]
+   },
+   {
+    "name": "the note above the table: \"🎁 Your 3-month free trial includes everything.\"",
+    "ok": true,
+    "detail": "🎁 Your 3-month free trial includes everything."
+   },
+   {
+    "name": "the plan header: \"per month\", columns 62px £0 / 62px £29 / 62px £69, a 2px solid rule rgb(22, 49, 79), sticky",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "shown": true,
+     "deskShown": false,
+     "note": "🎁 Your 3-month free trial includes everything.",
+     "noteShown": true,
+     "noteAbove": true,
+     "perMonth": "per month",
+     "plans": [
+      {
+       "name": "Pay as you go",
+       "price": "£0",
+       "w": 62
+      },
+      {
+       "name": "Pro",
+       "price": "£29",
+       "w": 62
+      },
+      {
+       "name": "Unlimited",
+       "price": "£69",
+       "w": 62
+      }
+     ],
+     "rule": {
+      "w": "2px",
+      "c": "rgb(22, 49, 79)",
+      "style": "solid"
+     },
+     "headPos": "sticky",
+     "headerBottom": 60,
+     "rows": 34,
+     "plainRows": 3,
+     "groups": [
+      "What you pay",
+      "Run your service",
+      "Online orders",
+      "Marketing & automation"
+     ],
+     "misaligned": [],
+     "misalignedCount": 0,
+     "name": {
+      "size": "14.5px",
+      "weight": "600",
+      "color": "rgb(22, 49, 79)",
+      "hyphens": "none",
+      "maxLines": 3,
+      "over2": [
+       "Messenger & Instagram auto-replies"
+      ]
+     },
+     "chevAtStart": true,
+     "chev": "▾",
+     "expanded": [
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false"
+     ],
+     "panelsShown": 0,
+     "panels": 34,
+     "controls": true,
+     "hint": "Tap a feature to see what it does.",
+     "trialText": false,
+     "sw": 390
+    }
+   },
+   {
+    "name": "one row per feature: 34 buttons (+ 3 \"What you pay\" rows) in 4 sections; every ✓ / — / Soon under its plan (0 off by > 1.5px)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "names 14.5px 600 rgb(22, 49, 79), hyphens none, at most 3 lines (over two: Messenger & Instagram auto-replies); the ▾ at the start (true)",
+    "ok": true,
+    "detail": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "Messenger & Instagram auto-replies"
+     ]
+    }
+   },
+   {
+    "name": "descriptions hidden until tapped (0 of 34 shown; aria-expanded all \"false\"; aria-controls resolve); hint \"Tap a feature to see what it does.\"",
+    "ok": true,
+    "detail": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "name": "no word split across two lines in the compact table; no sideways scroll (390)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the plan header stays pinned under the site header while scrolling: 60px (header bottom 60px), 60px (header bottom 60px)",
+    "ok": true,
+    "detail": [
+     {
+      "head": 60,
+      "hdr": 60,
+      "hdrTop": 0
+     },
+     {
+      "head": 60,
+      "hdr": 60,
+      "hdrTop": 0
+     }
+    ]
+   },
+   {
+    "name": "tap opens the description in a cream panel (rgb(255, 249, 243): \"Take and manage orders at the hatch, pai…\"), a second stays open with it, tapping again closes",
+    "ok": true,
+    "detail": {
+     "s1": [
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "Take and manage orders at the hatch, pai"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "The fullest way to run HatchGrab: a live"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "Run several screens — front counter and "
+      }
+     ],
+     "s2": [
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "Take and manage orders at the hatch, pai"
+      },
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "The fullest way to run HatchGrab: a live"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "Run several screens — front counter and "
+      }
+     ],
+     "s3": [
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "Take and manage orders at the hatch, pai"
+      },
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "The fullest way to run HatchGrab: a live"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "Run several screens — front counter and "
+      }
+     ]
+    }
+   },
+   {
+    "name": "keyboard: Tab reaches the next row (multi_device_kitchen), Enter opens it, Space closes it",
+    "ok": true,
+    "detail": {
+     "focused": "multi_device_kitchen",
+     "k1": {
+      "x": "true",
+      "shown": true,
+      "bg": "rgb(255, 249, 243)",
+      "text": "Run several screens — front counter and "
+     },
+     "k2": {
+      "x": "false",
+      "shown": false,
+      "bg": "rgb(255, 249, 243)",
+      "text": "Run several screens — front counter and "
+     }
+    }
+   }
+  ],
+  "live": [
+   {
+    "name": "/uk at 1440, switch OFF: identical to the baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/uk at 1440, switch ON: identical to the baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/uk at 390, switch OFF: identical to the baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/uk at 390, switch ON: identical to the baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/uk at 1440 (switch cookie set) = docs/landing-preview-1/fidelity-live-1440-chromium.png (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/uk at 390 (switch cookie set) = docs/landing-preview-1/fidelity-live-390-chromium.png (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   }
+  ],
+  "chromium 320": [
+   {
+    "name": "compact rows shown, the desktop table hidden; no Free trial column (Pay as you go · Pro · Unlimited)",
+    "ok": true,
+    "detail": [
+     {
+      "name": "Pay as you go",
+      "price": "£0",
+      "w": 52
+     },
+     {
+      "name": "Pro",
+      "price": "£29",
+      "w": 52
+     },
+     {
+      "name": "Unlimited",
+      "price": "£69",
+      "w": 52
+     }
+    ]
+   },
+   {
+    "name": "the note above the table: \"🎁 Your 3-month free trial includes everything.\"",
+    "ok": true,
+    "detail": "🎁 Your 3-month free trial includes everything."
+   },
+   {
+    "name": "the plan header: \"per month\", columns 52px £0 / 52px £29 / 52px £69, a 2px solid rule rgb(22, 49, 79), sticky",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "shown": true,
+     "deskShown": false,
+     "note": "🎁 Your 3-month free trial includes everything.",
+     "noteShown": true,
+     "noteAbove": true,
+     "perMonth": "per month",
+     "plans": [
+      {
+       "name": "Pay as you go",
+       "price": "£0",
+       "w": 52
+      },
+      {
+       "name": "Pro",
+       "price": "£29",
+       "w": 52
+      },
+      {
+       "name": "Unlimited",
+       "price": "£69",
+       "w": 52
+      }
+     ],
+     "rule": {
+      "w": "2px",
+      "c": "rgb(22, 49, 79)",
+      "style": "solid"
+     },
+     "headPos": "sticky",
+     "headerBottom": 60,
+     "rows": 34,
+     "plainRows": 3,
+     "groups": [
+      "What you pay",
+      "Run your service",
+      "Online orders",
+      "Marketing & automation"
+     ],
+     "misaligned": [],
+     "misalignedCount": 0,
+     "name": {
+      "size": "14.5px",
+      "weight": "600",
+      "color": "rgb(22, 49, 79)",
+      "hyphens": "none",
+      "maxLines": 3,
+      "over2": [
+       "iPhone, iPad and Android kitchen app",
+       "Automated stock countdown",
+       "Reports for your accountant",
+       "Kitchen capacity management",
+       "Schedule page on your own website"
+      ]
+     },
+     "chevAtStart": true,
+     "chev": "▾",
+     "expanded": [
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false"
+     ],
+     "panelsShown": 0,
+     "panels": 34,
+     "controls": true,
+     "hint": "Tap a feature to see what it does.",
+     "trialText": false,
+     "sw": 320
+    }
+   },
+   {
+    "name": "one row per feature: 34 buttons (+ 3 \"What you pay\" rows) in 4 sections; every ✓ / — / Soon under its plan (0 off by > 1.5px)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "names 14.5px 600 rgb(22, 49, 79), hyphens none, at most 3 lines (over two: iPhone, iPad and Android kitchen app / Automated stock countdown / Reports for your accountant / Kitchen capacity management / Schedule page on your own website); the ▾ at the start (true)",
+    "ok": true,
+    "detail": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "iPhone, iPad and Android kitchen app",
+      "Automated stock countdown",
+      "Reports for your accountant",
+      "Kitchen capacity management",
+      "Schedule page on your own website"
+     ]
+    }
+   },
+   {
+    "name": "descriptions hidden until tapped (0 of 34 shown; aria-expanded all \"false\"; aria-controls resolve); hint \"Tap a feature to see what it does.\"",
+    "ok": true,
+    "detail": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "name": "no word split across two lines in the compact table; no sideways scroll (320)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "chromium rtl 390": [
+   {
+    "name": "compact rows shown, the desktop table hidden; no Free trial column (بدون رسوم شهرية · Pro · غير محدود)",
+    "ok": true,
+    "detail": [
+     {
+      "name": "بدون رسوم شهرية",
+      "price": "‏0 د.إ.‏",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "‏59 د.إ.‏",
+      "w": 62
+     },
+     {
+      "name": "غير محدود",
+      "price": "‏149 د.إ.‏",
+      "w": 62
+     }
+    ]
+   },
+   {
+    "name": "the note above the table: \"🎁 Your 3-month free trial includes everything.\"",
+    "ok": true,
+    "detail": "🎁 Your 3-month free trial includes everything."
+   },
+   {
+    "name": "the plan header: \"شهريًا\", columns 62px ‏0 د.إ.‏ / 62px ‏59 د.إ.‏ / 62px ‏149 د.إ.‏, a 2px solid rule rgb(22, 49, 79), sticky",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "shown": true,
+     "deskShown": false,
+     "note": "🎁 Your 3-month free trial includes everything.",
+     "noteShown": true,
+     "noteAbove": true,
+     "perMonth": "شهريًا",
+     "plans": [
+      {
+       "name": "بدون رسوم شهرية",
+       "price": "‏0 د.إ.‏",
+       "w": 62
+      },
+      {
+       "name": "Pro",
+       "price": "‏59 د.إ.‏",
+       "w": 62
+      },
+      {
+       "name": "غير محدود",
+       "price": "‏149 د.إ.‏",
+       "w": 62
+      }
+     ],
+     "rule": {
+      "w": "2px",
+      "c": "rgb(22, 49, 79)",
+      "style": "solid"
+     },
+     "headPos": "sticky",
+     "headerBottom": 60,
+     "rows": 34,
+     "plainRows": 3,
+     "groups": [
+      "ما تدفعه",
+      "إدارة جلسة الخدمة",
+      "الطلبات عبر الإنترنت",
+      "التسويق والأتمتة"
+     ],
+     "misaligned": [],
+     "misalignedCount": 0,
+     "name": {
+      "size": "14.5px",
+      "weight": "600",
+      "color": "rgb(22, 49, 79)",
+      "hyphens": "none",
+      "maxLines": 3,
+      "over2": [
+       "تطبيق المطبخ لأجهزة iPhone وiPad وAndroid"
+      ]
+     },
+     "chevAtStart": true,
+     "chev": "▾",
+     "expanded": [
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false"
+     ],
+     "panelsShown": 0,
+     "panels": 34,
+     "controls": true,
+     "hint": "Tap a feature to see what it does.",
+     "trialText": false,
+     "sw": 390
+    }
+   },
+   {
+    "name": "one row per feature: 34 buttons (+ 3 \"What you pay\" rows) in 4 sections; every ✓ / — / Soon under its plan (0 off by > 1.5px)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "names 14.5px 600 rgb(22, 49, 79), hyphens none, at most 3 lines (over two: تطبيق المطبخ لأجهزة iPhone وiPad وAndroid); the ▾ at the start (true)",
+    "ok": true,
+    "detail": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "تطبيق المطبخ لأجهزة iPhone وiPad وAndroid"
+     ]
+    }
+   },
+   {
+    "name": "descriptions hidden until tapped (0 of 34 shown; aria-expanded all \"false\"; aria-controls resolve); hint \"Tap a feature to see what it does.\"",
+    "ok": true,
+    "detail": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "name": "no word split across two lines in the compact table; no sideways scroll (390)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the plan header stays pinned under the site header while scrolling: 60px (header bottom 60px), 60px (header bottom 60px)",
+    "ok": true,
+    "detail": [
+     {
+      "head": 60,
+      "hdr": 60,
+      "hdrTop": 0
+     },
+     {
+      "head": 60,
+      "hdr": 60,
+      "hdrTop": 0
+     }
+    ]
+   },
+   {
+    "name": "tap opens the description in a cream panel (rgb(255, 249, 243): \"استقبل الطلبات عند شباك البيع وأدِرها، م…\"), a second stays open with it, tapping again closes",
+    "ok": true,
+    "detail": {
+     "s1": [
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "استقبل الطلبات عند شباك البيع وأدِرها، م"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "الطريقة الأشمل لتشغيل HatchGrab: شاشة مط"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "شغّل عدة شاشات، عند الكاونتر الأمامي وفي"
+      }
+     ],
+     "s2": [
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "استقبل الطلبات عند شباك البيع وأدِرها، م"
+      },
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "الطريقة الأشمل لتشغيل HatchGrab: شاشة مط"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "شغّل عدة شاشات، عند الكاونتر الأمامي وفي"
+      }
+     ],
+     "s3": [
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "استقبل الطلبات عند شباك البيع وأدِرها، م"
+      },
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "الطريقة الأشمل لتشغيل HatchGrab: شاشة مط"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "شغّل عدة شاشات، عند الكاونتر الأمامي وفي"
+      }
+     ]
+    }
+   },
+   {
+    "name": "keyboard: Tab reaches the next row (multi_device_kitchen), Enter opens it, Space closes it",
+    "ok": true,
+    "detail": {
+     "focused": "multi_device_kitchen",
+     "k1": {
+      "x": "true",
+      "shown": true,
+      "bg": "rgb(255, 249, 243)",
+      "text": "شغّل عدة شاشات، عند الكاونتر الأمامي وفي"
+     },
+     "k2": {
+      "x": "false",
+      "shown": false,
+      "bg": "rgb(255, 249, 243)",
+      "text": "شغّل عدة شاشات، عند الكاونتر الأمامي وفي"
+     }
+    }
+   }
+  ],
+  "chromium pseudo 390": [
+   {
+    "name": "compact rows shown, the desktop table hidden; no Free trial column (Pay as you go · Pro · Unlimited)",
+    "ok": true,
+    "detail": [
+     {
+      "name": "Pay as you go",
+      "price": "£0",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "£29",
+      "w": 62
+     },
+     {
+      "name": "Unlimited",
+      "price": "£69",
+      "w": 62
+     }
+    ]
+   },
+   {
+    "name": "the note above the table: \"[🎁 Ýöûŕ 3-ɱöñţĥ ƒŕéé ţŕîåļ îñçļûðéš éṽéŕýţĥîñĝ. ···· ···· ···· ··]\"",
+    "ok": true,
+    "detail": "[🎁 Ýöûŕ 3-ɱöñţĥ ƒŕéé ţŕîåļ îñçļûðéš éṽéŕýţĥîñĝ. ···· ···· ···· ··]"
+   },
+   {
+    "name": "the plan header: \"[þéŕ ɱöñţĥ ··]\", columns 62px £0 / 62px £29 / 62px £69, a 2px solid rule rgb(22, 49, 79), sticky",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "shown": true,
+     "deskShown": false,
+     "note": "[🎁 Ýöûŕ 3-ɱöñţĥ ƒŕéé ţŕîåļ îñçļûðéš éṽéŕýţĥîñĝ. ···· ···· ···· ··]",
+     "noteShown": true,
+     "noteAbove": true,
+     "perMonth": "[þéŕ ɱöñţĥ ··]",
+     "plans": [
+      {
+       "name": "Pay as you go",
+       "price": "£0",
+       "w": 62
+      },
+      {
+       "name": "Pro",
+       "price": "£29",
+       "w": 62
+      },
+      {
+       "name": "Unlimited",
+       "price": "£69",
+       "w": 62
+      }
+     ],
+     "rule": {
+      "w": "2px",
+      "c": "rgb(22, 49, 79)",
+      "style": "solid"
+     },
+     "headPos": "sticky",
+     "headerBottom": 60,
+     "rows": 34,
+     "plainRows": 3,
+     "groups": [
+      "What you pay",
+      "Run your service",
+      "Online orders",
+      "Marketing & automation"
+     ],
+     "misaligned": [],
+     "misalignedCount": 0,
+     "name": {
+      "size": "14.5px",
+      "weight": "600",
+      "color": "rgb(22, 49, 79)",
+      "hyphens": "none",
+      "maxLines": 3,
+      "over2": [
+       "Messenger & Instagram auto-replies"
+      ]
+     },
+     "chevAtStart": true,
+     "chev": "▾",
+     "expanded": [
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false"
+     ],
+     "panelsShown": 0,
+     "panels": 34,
+     "controls": true,
+     "hint": "[Ţåþ å ƒéåţûŕé ţö šéé ŵĥåţ îţ ðöéš. ···· ····]",
+     "trialText": false,
+     "sw": 390
+    }
+   },
+   {
+    "name": "one row per feature: 34 buttons (+ 3 \"What you pay\" rows) in 4 sections; every ✓ / — / Soon under its plan (0 off by > 1.5px)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "names 14.5px 600 rgb(22, 49, 79), hyphens none, at most 3 lines (over two: Messenger & Instagram auto-replies); the ▾ at the start (true)",
+    "ok": true,
+    "detail": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "Messenger & Instagram auto-replies"
+     ]
+    }
+   },
+   {
+    "name": "descriptions hidden until tapped (0 of 34 shown; aria-expanded all \"false\"; aria-controls resolve); hint \"[Ţåþ å ƒéåţûŕé ţö šéé ŵĥåţ îţ ðöéš. ···· ····]\"",
+    "ok": true,
+    "detail": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "name": "no word split across two lines in the compact table; no sideways scroll (390)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "chromium de 390": [
+   {
+    "name": "compact rows shown, the desktop table hidden; no Free trial column (Pay-as-you-go · Pro · Unlimited)",
+    "ok": true,
+    "detail": [
+     {
+      "name": "Pay-as-you-go",
+      "price": "0 €",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "29 €",
+      "w": 62
+     },
+     {
+      "name": "Unlimited",
+      "price": "69 €",
+      "w": 62
+     }
+    ]
+   },
+   {
+    "name": "the note above the table: \"🎁 Your 3-month free trial includes everything.\"",
+    "ok": true,
+    "detail": "🎁 Your 3-month free trial includes everything."
+   },
+   {
+    "name": "the plan header: \"Monat\", columns 62px 0 € / 62px 29 € / 62px 69 €, a 2px solid rule rgb(22, 49, 79), sticky",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "shown": true,
+     "deskShown": false,
+     "note": "🎁 Your 3-month free trial includes everything.",
+     "noteShown": true,
+     "noteAbove": true,
+     "perMonth": "Monat",
+     "plans": [
+      {
+       "name": "Pay-as-you-go",
+       "price": "0 €",
+       "w": 62
+      },
+      {
+       "name": "Pro",
+       "price": "29 €",
+       "w": 62
+      },
+      {
+       "name": "Unlimited",
+       "price": "69 €",
+       "w": 62
+      }
+     ],
+     "rule": {
+      "w": "2px",
+      "c": "rgb(22, 49, 79)",
+      "style": "solid"
+     },
+     "headPos": "sticky",
+     "headerBottom": 60,
+     "rows": 34,
+     "plainRows": 3,
+     "groups": [
+      "Ihre Kosten",
+      "Ihr Tagesgeschäft",
+      "Online-Bestellungen",
+      "Marketing & Automatisierung"
+     ],
+     "misaligned": [],
+     "misalignedCount": 0,
+     "name": {
+      "size": "14.5px",
+      "weight": "600",
+      "color": "rgb(22, 49, 79)",
+      "hyphens": "none",
+      "maxLines": 4,
+      "over2": [
+       "Küchen-App für iPhone, iPad und Android",
+       "Küchen-Synchronisierung auf mehreren Geräten",
+       "Automatischer Bestands-Countdown",
+       "Zahlungen auf dem Smartphone annehmen",
+       "Online-Bestellungen automatisch annehmen"
+      ]
+     },
+     "chevAtStart": true,
+     "chev": "▾",
+     "expanded": [
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false"
+     ],
+     "panelsShown": 0,
+     "panels": 34,
+     "controls": true,
+     "hint": "Tap a feature to see what it does.",
+     "trialText": false,
+     "sw": 390
+    }
+   },
+   {
+    "name": "one row per feature: 34 buttons (+ 3 \"What you pay\" rows) in 4 sections; every ✓ / — / Soon under its plan (0 off by > 1.5px)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "names 14.5px 600 rgb(22, 49, 79), hyphens none, at most 4 lines (over two: Küchen-App für iPhone, iPad und Android / Küchen-Synchronisierung auf mehreren Geräten / Automatischer Bestands-Countdown / Zahlungen auf dem Smartphone annehmen / Online-Bestellungen automatisch annehmen); the ▾ at the start (true)",
+    "ok": true,
+    "detail": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 4,
+     "over2": [
+      "Küchen-App für iPhone, iPad und Android",
+      "Küchen-Synchronisierung auf mehreren Geräten",
+      "Automatischer Bestands-Countdown",
+      "Zahlungen auf dem Smartphone annehmen",
+      "Online-Bestellungen automatisch annehmen"
+     ]
+    }
+   },
+   {
+    "name": "descriptions hidden until tapped (0 of 34 shown; aria-expanded all \"false\"; aria-controls resolve); hint \"Tap a feature to see what it does.\"",
+    "ok": true,
+    "detail": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "name": "no word split across two lines in the compact table; no sideways scroll (390)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "chromium rtl 1440": [
+   {
+    "name": "desktop: the table (3 plan columns: بدون رسوم شهرية‏0 د.إ.‏ / شهريًا · Pro‏59 د.إ.‏ / شهريًا · غير محدود‏149 د.إ.‏ / شهريًا), no trial column, 34 descriptions visible, the note above (\"🎁 Your 3-month free trial includes everything.\"), compact rows hidden; no sideways scroll",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "compact": false,
+     "cols": [
+      "بدون رسوم شهرية‏0 د.إ.‏ / شهريًا",
+      "Pro‏59 د.إ.‏ / شهريًا",
+      "غير محدود‏149 د.إ.‏ / شهريًا"
+     ],
+     "trial": false,
+     "descs": 34,
+     "note": "🎁 Your 3-month free trial includes everything.",
+     "sw": 1440,
+     "noteAbove": true
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "compact rows shown, the desktop table hidden; no Free trial column (Pay as you go · Pro · Unlimited)",
+    "ok": true,
+    "detail": [
+     {
+      "name": "Pay as you go",
+      "price": "£0",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "£29",
+      "w": 62
+     },
+     {
+      "name": "Unlimited",
+      "price": "£69",
+      "w": 62
+     }
+    ]
+   },
+   {
+    "name": "the note above the table: \"🎁 Your 3-month free trial includes everything.\"",
+    "ok": true,
+    "detail": "🎁 Your 3-month free trial includes everything."
+   },
+   {
+    "name": "the plan header: \"per month\", columns 62px £0 / 62px £29 / 62px £69, a 2px solid rule rgb(22, 49, 79), sticky",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "shown": true,
+     "deskShown": false,
+     "note": "🎁 Your 3-month free trial includes everything.",
+     "noteShown": true,
+     "noteAbove": true,
+     "perMonth": "per month",
+     "plans": [
+      {
+       "name": "Pay as you go",
+       "price": "£0",
+       "w": 62
+      },
+      {
+       "name": "Pro",
+       "price": "£29",
+       "w": 62
+      },
+      {
+       "name": "Unlimited",
+       "price": "£69",
+       "w": 62
+      }
+     ],
+     "rule": {
+      "w": "2px",
+      "c": "rgb(22, 49, 79)",
+      "style": "solid"
+     },
+     "headPos": "sticky",
+     "headerBottom": 60,
+     "rows": 34,
+     "plainRows": 3,
+     "groups": [
+      "What you pay",
+      "Run your service",
+      "Online orders",
+      "Marketing & automation"
+     ],
+     "misaligned": [],
+     "misalignedCount": 0,
+     "name": {
+      "size": "14.5px",
+      "weight": "600",
+      "color": "rgb(22, 49, 79)",
+      "hyphens": "none",
+      "maxLines": 3,
+      "over2": [
+       "Messenger & Instagram auto-replies"
+      ]
+     },
+     "chevAtStart": true,
+     "chev": "▾",
+     "expanded": [
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false"
+     ],
+     "panelsShown": 0,
+     "panels": 34,
+     "controls": true,
+     "hint": "Tap a feature to see what it does.",
+     "trialText": false,
+     "sw": 390
+    }
+   },
+   {
+    "name": "one row per feature: 34 buttons (+ 3 \"What you pay\" rows) in 4 sections; every ✓ / — / Soon under its plan (0 off by > 1.5px)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "names 14.5px 600 rgb(22, 49, 79), hyphens none, at most 3 lines (over two: Messenger & Instagram auto-replies); the ▾ at the start (true)",
+    "ok": true,
+    "detail": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "Messenger & Instagram auto-replies"
+     ]
+    }
+   },
+   {
+    "name": "descriptions hidden until tapped (0 of 34 shown; aria-expanded all \"false\"; aria-controls resolve); hint \"Tap a feature to see what it does.\"",
+    "ok": true,
+    "detail": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "name": "no word split across two lines in the compact table; no sideways scroll (390)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the plan header stays pinned under the site header while scrolling: 60px (header bottom 60px), 60px (header bottom 60px)",
+    "ok": true,
+    "detail": [
+     {
+      "head": 60,
+      "hdr": 60,
+      "hdrTop": 0
+     },
+     {
+      "head": 60,
+      "hdr": 60,
+      "hdrTop": 0
+     }
+    ]
+   },
+   {
+    "name": "tap opens the description in a cream panel (rgb(255, 249, 243): \"Take and manage orders at the hatch, pai…\"), a second stays open with it, tapping again closes",
+    "ok": true,
+    "detail": {
+     "s1": [
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "Take and manage orders at the hatch, pai"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "The fullest way to run HatchGrab: a live"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "Run several screens — front counter and "
+      }
+     ],
+     "s2": [
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "Take and manage orders at the hatch, pai"
+      },
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "The fullest way to run HatchGrab: a live"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "Run several screens — front counter and "
+      }
+     ],
+     "s3": [
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "Take and manage orders at the hatch, pai"
+      },
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "The fullest way to run HatchGrab: a live"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "Run several screens — front counter and "
+      }
+     ]
+    }
+   },
+   {
+    "name": "keyboard: focused the next row (multi_device_kitchen), Enter opens it, Space closes it",
+    "ok": true,
+    "detail": {
+     "focused": "multi_device_kitchen",
+     "k1": {
+      "x": "true",
+      "shown": true,
+      "bg": "rgb(255, 249, 243)",
+      "text": "Run several screens — front counter and "
+     },
+     "k2": {
+      "x": "false",
+      "shown": false,
+      "bg": "rgb(255, 249, 243)",
+      "text": "Run several screens — front counter and "
+     }
+    }
+   }
+  ],
+  "webkit 320": [
+   {
+    "name": "compact rows shown, the desktop table hidden; no Free trial column (Pay as you go · Pro · Unlimited)",
+    "ok": true,
+    "detail": [
+     {
+      "name": "Pay as you go",
+      "price": "£0",
+      "w": 52
+     },
+     {
+      "name": "Pro",
+      "price": "£29",
+      "w": 52
+     },
+     {
+      "name": "Unlimited",
+      "price": "£69",
+      "w": 52
+     }
+    ]
+   },
+   {
+    "name": "the note above the table: \"🎁 Your 3-month free trial includes everything.\"",
+    "ok": true,
+    "detail": "🎁 Your 3-month free trial includes everything."
+   },
+   {
+    "name": "the plan header: \"per month\", columns 52px £0 / 52px £29 / 52px £69, a 2px solid rule rgb(22, 49, 79), sticky",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "shown": true,
+     "deskShown": false,
+     "note": "🎁 Your 3-month free trial includes everything.",
+     "noteShown": true,
+     "noteAbove": true,
+     "perMonth": "per month",
+     "plans": [
+      {
+       "name": "Pay as you go",
+       "price": "£0",
+       "w": 52
+      },
+      {
+       "name": "Pro",
+       "price": "£29",
+       "w": 52
+      },
+      {
+       "name": "Unlimited",
+       "price": "£69",
+       "w": 52
+      }
+     ],
+     "rule": {
+      "w": "2px",
+      "c": "rgb(22, 49, 79)",
+      "style": "solid"
+     },
+     "headPos": "sticky",
+     "headerBottom": 60,
+     "rows": 34,
+     "plainRows": 3,
+     "groups": [
+      "What you pay",
+      "Run your service",
+      "Online orders",
+      "Marketing & automation"
+     ],
+     "misaligned": [],
+     "misalignedCount": 0,
+     "name": {
+      "size": "14.5px",
+      "weight": "600",
+      "color": "rgb(22, 49, 79)",
+      "hyphens": "none",
+      "maxLines": 3,
+      "over2": [
+       "iPhone, iPad and Android kitchen app",
+       "Automated stock countdown",
+       "Reports for your accountant",
+       "Kitchen capacity management",
+       "Schedule page on your own website"
+      ]
+     },
+     "chevAtStart": true,
+     "chev": "▾",
+     "expanded": [
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false"
+     ],
+     "panelsShown": 0,
+     "panels": 34,
+     "controls": true,
+     "hint": "Tap a feature to see what it does.",
+     "trialText": false,
+     "sw": 320
+    }
+   },
+   {
+    "name": "one row per feature: 34 buttons (+ 3 \"What you pay\" rows) in 4 sections; every ✓ / — / Soon under its plan (0 off by > 1.5px)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "names 14.5px 600 rgb(22, 49, 79), hyphens none, at most 3 lines (over two: iPhone, iPad and Android kitchen app / Automated stock countdown / Reports for your accountant / Kitchen capacity management / Schedule page on your own website); the ▾ at the start (true)",
+    "ok": true,
+    "detail": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "iPhone, iPad and Android kitchen app",
+      "Automated stock countdown",
+      "Reports for your accountant",
+      "Kitchen capacity management",
+      "Schedule page on your own website"
+     ]
+    }
+   },
+   {
+    "name": "descriptions hidden until tapped (0 of 34 shown; aria-expanded all \"false\"; aria-controls resolve); hint \"Tap a feature to see what it does.\"",
+    "ok": true,
+    "detail": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "name": "no word split across two lines in the compact table; no sideways scroll (320)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "webkit rtl 390": [
+   {
+    "name": "compact rows shown, the desktop table hidden; no Free trial column (بدون رسوم شهرية · Pro · غير محدود)",
+    "ok": true,
+    "detail": [
+     {
+      "name": "بدون رسوم شهرية",
+      "price": "‏0 د.إ.‏",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "‏59 د.إ.‏",
+      "w": 62
+     },
+     {
+      "name": "غير محدود",
+      "price": "‏149 د.إ.‏",
+      "w": 62
+     }
+    ]
+   },
+   {
+    "name": "the note above the table: \"🎁 Your 3-month free trial includes everything.\"",
+    "ok": true,
+    "detail": "🎁 Your 3-month free trial includes everything."
+   },
+   {
+    "name": "the plan header: \"شهريًا\", columns 62px ‏0 د.إ.‏ / 62px ‏59 د.إ.‏ / 62px ‏149 د.إ.‏, a 2px solid rule rgb(22, 49, 79), sticky",
+    "ok": true,
+    "detail": {
+     "dir": "rtl",
+     "shown": true,
+     "deskShown": false,
+     "note": "🎁 Your 3-month free trial includes everything.",
+     "noteShown": true,
+     "noteAbove": true,
+     "perMonth": "شهريًا",
+     "plans": [
+      {
+       "name": "بدون رسوم شهرية",
+       "price": "‏0 د.إ.‏",
+       "w": 62
+      },
+      {
+       "name": "Pro",
+       "price": "‏59 د.إ.‏",
+       "w": 62
+      },
+      {
+       "name": "غير محدود",
+       "price": "‏149 د.إ.‏",
+       "w": 62
+      }
+     ],
+     "rule": {
+      "w": "2px",
+      "c": "rgb(22, 49, 79)",
+      "style": "solid"
+     },
+     "headPos": "sticky",
+     "headerBottom": 60,
+     "rows": 34,
+     "plainRows": 3,
+     "groups": [
+      "ما تدفعه",
+      "إدارة جلسة الخدمة",
+      "الطلبات عبر الإنترنت",
+      "التسويق والأتمتة"
+     ],
+     "misaligned": [],
+     "misalignedCount": 0,
+     "name": {
+      "size": "14.5px",
+      "weight": "600",
+      "color": "rgb(22, 49, 79)",
+      "hyphens": "none",
+      "maxLines": 3,
+      "over2": [
+       "تطبيق المطبخ لأجهزة iPhone وiPad وAndroid"
+      ]
+     },
+     "chevAtStart": true,
+     "chev": "▾",
+     "expanded": [
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false"
+     ],
+     "panelsShown": 0,
+     "panels": 34,
+     "controls": true,
+     "hint": "Tap a feature to see what it does.",
+     "trialText": false,
+     "sw": 390
+    }
+   },
+   {
+    "name": "one row per feature: 34 buttons (+ 3 \"What you pay\" rows) in 4 sections; every ✓ / — / Soon under its plan (0 off by > 1.5px)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "names 14.5px 600 rgb(22, 49, 79), hyphens none, at most 3 lines (over two: تطبيق المطبخ لأجهزة iPhone وiPad وAndroid); the ▾ at the start (true)",
+    "ok": true,
+    "detail": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "تطبيق المطبخ لأجهزة iPhone وiPad وAndroid"
+     ]
+    }
+   },
+   {
+    "name": "descriptions hidden until tapped (0 of 34 shown; aria-expanded all \"false\"; aria-controls resolve); hint \"Tap a feature to see what it does.\"",
+    "ok": true,
+    "detail": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "name": "no word split across two lines in the compact table; no sideways scroll (390)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "the plan header stays pinned under the site header while scrolling: 60px (header bottom 60px), 60px (header bottom 60px)",
+    "ok": true,
+    "detail": [
+     {
+      "head": 60,
+      "hdr": 60,
+      "hdrTop": 0
+     },
+     {
+      "head": 60,
+      "hdr": 60,
+      "hdrTop": 0
+     }
+    ]
+   },
+   {
+    "name": "tap opens the description in a cream panel (rgb(255, 249, 243): \"استقبل الطلبات عند شباك البيع وأدِرها، م…\"), a second stays open with it, tapping again closes",
+    "ok": true,
+    "detail": {
+     "s1": [
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "استقبل الطلبات عند شباك البيع وأدِرها، م"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "الطريقة الأشمل لتشغيل HatchGrab: شاشة مط"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "شغّل عدة شاشات، عند الكاونتر الأمامي وفي"
+      }
+     ],
+     "s2": [
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "استقبل الطلبات عند شباك البيع وأدِرها، م"
+      },
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "الطريقة الأشمل لتشغيل HatchGrab: شاشة مط"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "شغّل عدة شاشات، عند الكاونتر الأمامي وفي"
+      }
+     ],
+     "s3": [
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "استقبل الطلبات عند شباك البيع وأدِرها، م"
+      },
+      {
+       "x": "true",
+       "shown": true,
+       "bg": "rgb(255, 249, 243)",
+       "text": "الطريقة الأشمل لتشغيل HatchGrab: شاشة مط"
+      },
+      {
+       "x": "false",
+       "shown": false,
+       "bg": "rgb(255, 249, 243)",
+       "text": "شغّل عدة شاشات، عند الكاونتر الأمامي وفي"
+      }
+     ]
+    }
+   },
+   {
+    "name": "keyboard: focused the next row (multi_device_kitchen), Enter opens it, Space closes it",
+    "ok": true,
+    "detail": {
+     "focused": "multi_device_kitchen",
+     "k1": {
+      "x": "true",
+      "shown": true,
+      "bg": "rgb(255, 249, 243)",
+      "text": "شغّل عدة شاشات، عند الكاونتر الأمامي وفي"
+     },
+     "k2": {
+      "x": "false",
+      "shown": false,
+      "bg": "rgb(255, 249, 243)",
+      "text": "شغّل عدة شاشات، عند الكاونتر الأمامي وفي"
+     }
+    }
+   }
+  ],
+  "webkit pseudo 390": [
+   {
+    "name": "compact rows shown, the desktop table hidden; no Free trial column (Pay as you go · Pro · Unlimited)",
+    "ok": true,
+    "detail": [
+     {
+      "name": "Pay as you go",
+      "price": "£0",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "£29",
+      "w": 62
+     },
+     {
+      "name": "Unlimited",
+      "price": "£69",
+      "w": 62
+     }
+    ]
+   },
+   {
+    "name": "the note above the table: \"[🎁 Ýöûŕ 3-ɱöñţĥ ƒŕéé ţŕîåļ îñçļûðéš éṽéŕýţĥîñĝ. ···· ···· ···· ··]\"",
+    "ok": true,
+    "detail": "[🎁 Ýöûŕ 3-ɱöñţĥ ƒŕéé ţŕîåļ îñçļûðéš éṽéŕýţĥîñĝ. ···· ···· ···· ··]"
+   },
+   {
+    "name": "the plan header: \"[þéŕ ɱöñţĥ ··]\", columns 62px £0 / 62px £29 / 62px £69, a 2px solid rule rgb(22, 49, 79), sticky",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "shown": true,
+     "deskShown": false,
+     "note": "[🎁 Ýöûŕ 3-ɱöñţĥ ƒŕéé ţŕîåļ îñçļûðéš éṽéŕýţĥîñĝ. ···· ···· ···· ··]",
+     "noteShown": true,
+     "noteAbove": true,
+     "perMonth": "[þéŕ ɱöñţĥ ··]",
+     "plans": [
+      {
+       "name": "Pay as you go",
+       "price": "£0",
+       "w": 62
+      },
+      {
+       "name": "Pro",
+       "price": "£29",
+       "w": 62
+      },
+      {
+       "name": "Unlimited",
+       "price": "£69",
+       "w": 62
+      }
+     ],
+     "rule": {
+      "w": "2px",
+      "c": "rgb(22, 49, 79)",
+      "style": "solid"
+     },
+     "headPos": "sticky",
+     "headerBottom": 60,
+     "rows": 34,
+     "plainRows": 3,
+     "groups": [
+      "What you pay",
+      "Run your service",
+      "Online orders",
+      "Marketing & automation"
+     ],
+     "misaligned": [],
+     "misalignedCount": 0,
+     "name": {
+      "size": "14.5px",
+      "weight": "600",
+      "color": "rgb(22, 49, 79)",
+      "hyphens": "none",
+      "maxLines": 3,
+      "over2": [
+       "Messenger & Instagram auto-replies"
+      ]
+     },
+     "chevAtStart": true,
+     "chev": "▾",
+     "expanded": [
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false"
+     ],
+     "panelsShown": 0,
+     "panels": 34,
+     "controls": true,
+     "hint": "[Ţåþ å ƒéåţûŕé ţö šéé ŵĥåţ îţ ðöéš. ···· ····]",
+     "trialText": false,
+     "sw": 390
+    }
+   },
+   {
+    "name": "one row per feature: 34 buttons (+ 3 \"What you pay\" rows) in 4 sections; every ✓ / — / Soon under its plan (0 off by > 1.5px)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "names 14.5px 600 rgb(22, 49, 79), hyphens none, at most 3 lines (over two: Messenger & Instagram auto-replies); the ▾ at the start (true)",
+    "ok": true,
+    "detail": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "Messenger & Instagram auto-replies"
+     ]
+    }
+   },
+   {
+    "name": "descriptions hidden until tapped (0 of 34 shown; aria-expanded all \"false\"; aria-controls resolve); hint \"[Ţåþ å ƒéåţûŕé ţö šéé ŵĥåţ îţ ðöéš. ···· ····]\"",
+    "ok": true,
+    "detail": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "name": "no word split across two lines in the compact table; no sideways scroll (390)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "webkit de 390": [
+   {
+    "name": "compact rows shown, the desktop table hidden; no Free trial column (Pay-as-you-go · Pro · Unlimited)",
+    "ok": true,
+    "detail": [
+     {
+      "name": "Pay-as-you-go",
+      "price": "0 €",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "29 €",
+      "w": 62
+     },
+     {
+      "name": "Unlimited",
+      "price": "69 €",
+      "w": 62
+     }
+    ]
+   },
+   {
+    "name": "the note above the table: \"🎁 Your 3-month free trial includes everything.\"",
+    "ok": true,
+    "detail": "🎁 Your 3-month free trial includes everything."
+   },
+   {
+    "name": "the plan header: \"Monat\", columns 62px 0 € / 62px 29 € / 62px 69 €, a 2px solid rule rgb(22, 49, 79), sticky",
+    "ok": true,
+    "detail": {
+     "dir": "ltr",
+     "shown": true,
+     "deskShown": false,
+     "note": "🎁 Your 3-month free trial includes everything.",
+     "noteShown": true,
+     "noteAbove": true,
+     "perMonth": "Monat",
+     "plans": [
+      {
+       "name": "Pay-as-you-go",
+       "price": "0 €",
+       "w": 62
+      },
+      {
+       "name": "Pro",
+       "price": "29 €",
+       "w": 62
+      },
+      {
+       "name": "Unlimited",
+       "price": "69 €",
+       "w": 62
+      }
+     ],
+     "rule": {
+      "w": "2px",
+      "c": "rgb(22, 49, 79)",
+      "style": "solid"
+     },
+     "headPos": "sticky",
+     "headerBottom": 60,
+     "rows": 34,
+     "plainRows": 3,
+     "groups": [
+      "Ihre Kosten",
+      "Ihr Tagesgeschäft",
+      "Online-Bestellungen",
+      "Marketing & Automatisierung"
+     ],
+     "misaligned": [],
+     "misalignedCount": 0,
+     "name": {
+      "size": "14.5px",
+      "weight": "600",
+      "color": "rgb(22, 49, 79)",
+      "hyphens": "none",
+      "maxLines": 4,
+      "over2": [
+       "Küchen-App für iPhone, iPad und Android",
+       "Küchen-Synchronisierung auf mehreren Geräten",
+       "Automatischer Bestands-Countdown",
+       "Zahlungen auf dem Smartphone annehmen",
+       "Online-Bestellungen automatisch annehmen"
+      ]
+     },
+     "chevAtStart": true,
+     "chev": "▾",
+     "expanded": [
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false"
+     ],
+     "panelsShown": 0,
+     "panels": 34,
+     "controls": true,
+     "hint": "Tap a feature to see what it does.",
+     "trialText": false,
+     "sw": 390
+    }
+   },
+   {
+    "name": "one row per feature: 34 buttons (+ 3 \"What you pay\" rows) in 4 sections; every ✓ / — / Soon under its plan (0 off by > 1.5px)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "names 14.5px 600 rgb(22, 49, 79), hyphens none, at most 4 lines (over two: Küchen-App für iPhone, iPad und Android / Küchen-Synchronisierung auf mehreren Geräten / Automatischer Bestands-Countdown / Zahlungen auf dem Smartphone annehmen / Online-Bestellungen automatisch annehmen); the ▾ at the start (true)",
+    "ok": true,
+    "detail": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 4,
+     "over2": [
+      "Küchen-App für iPhone, iPad und Android",
+      "Küchen-Synchronisierung auf mehreren Geräten",
+      "Automatischer Bestands-Countdown",
+      "Zahlungen auf dem Smartphone annehmen",
+      "Online-Bestellungen automatisch annehmen"
+     ]
+    }
+   },
+   {
+    "name": "descriptions hidden until tapped (0 of 34 shown; aria-expanded all \"false\"; aria-controls resolve); hint \"Tap a feature to see what it does.\"",
+    "ok": true,
+    "detail": [
+     "false",
+     "false",
+     "false"
+    ]
+   },
+   {
+    "name": "no word split across two lines in the compact table; no sideways scroll (390)",
+    "ok": true,
+    "detail": []
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "desktop: the table (3 plan columns: Pay as you go£0 / month · Pro£29 / month · Unlimited£69 / month), no trial column, 34 descriptions visible, the note above (\"🎁 Your 3-month free trial includes everything.\"), compact rows hidden; no sideways scroll",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "compact": false,
+     "cols": [
+      "Pay as you go£0 / month",
+      "Pro£29 / month",
+      "Unlimited£69 / month"
+     ],
+     "trial": false,
+     "descs": 34,
+     "note": "🎁 Your 3-month free trial includes everything.",
+     "sw": 1440,
+     "noteAbove": true
+    }
+   }
+  ],
+  "webkit rtl 1440": [
+   {
+    "name": "desktop: the table (3 plan columns: بدون رسوم شهرية‏0 د.إ.‏ / شهريًا · Pro‏59 د.إ.‏ / شهريًا · غير محدود‏149 د.إ.‏ / شهريًا), no trial column, 34 descriptions visible, the note above (\"🎁 Your 3-month free trial includes everything.\"), compact rows hidden; no sideways scroll",
+    "ok": true,
+    "detail": {
+     "shown": true,
+     "compact": false,
+     "cols": [
+      "بدون رسوم شهرية‏0 د.إ.‏ / شهريًا",
+      "Pro‏59 د.إ.‏ / شهريًا",
+      "غير محدود‏149 د.إ.‏ / شهريًا"
+     ],
+     "trial": false,
+     "descs": 34,
+     "note": "🎁 Your 3-month free trial includes everything.",
+     "sw": 1440,
+     "noteAbove": true
+    }
+   }
+  ],
+  "switch": [
+   {
+    "name": "/dev/landing-preview sets hg-look=new by itself; the next marketing page (/uk/faq) then has the new header and footer",
+    "ok": true,
+    "detail": {
+     "ck": {
+      "name": "hg-look",
+      "value": "new",
+      "domain": "hatchgrab.localhost",
+      "path": "/",
+      "expires": 1828387567.6533,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+     },
+     "after": {
+      "header": true,
+      "footer": true
+     }
+    }
+   },
+   {
+    "name": "the dev toggle turns it off ({\"toggle\":\"off\",\"header\":false,\"live\":true}) and on again ({\"toggle\":\"on\",\"header\":true})",
+    "ok": true,
+    "detail": {
+     "t1": {
+      "toggle": "off",
+      "header": false,
+      "live": true
+     },
+     "t2": {
+      "toggle": "on",
+      "header": true
+     }
+    }
+   },
+   {
+    "name": "?look=new turns it on (true), ?look=old off again (true)",
+    "ok": true,
+    "detail": {
+     "q": true,
+     "q2": false
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "code": {
+   "switchUsers": [
+    "app/(public)/(site)/features/page.tsx",
+    "components/landing/MarketingFrame.tsx",
+    "components/public/landing/FeaturesPlanTable.tsx",
+    "components/public/landing/SiteLookAutoOn.tsx",
+    "components/public/landing/SiteLookToggle.tsx",
+    "components/public/landing/features-look.tsx",
+    "components/public/landing/landing-sections.ts",
+    "components/public/landing/site-look-chrome.tsx",
+    "components/public/landing/site-look.ts"
+   ],
+   "frameUsers": [
+    "app/(app)/(legal)/layout.tsx",
+    "app/(app)/[country]/(legal)/layout.tsx",
+    "app/(app)/contact/HatchGrabContact.tsx",
+    "app/(app)/dev/landing-preview/page.tsx",
+    "app/(public)/(site)/about/page.tsx",
+    "app/(public)/(site)/compare/page.tsx",
+    "app/(public)/(site)/faq/page.tsx",
+    "app/(public)/(site)/features/page.tsx",
+    "app/(public)/(site)/landing/page.tsx",
+    "app/(public)/[country]/[section]/[slug]/page.tsx"
+   ]
+  },
+  "chromium 1440": {
+   "features": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 3010,
+      "bottom": 3335
+     },
+     "table": {
+      "top": 359,
+      "bottom": 2810
+     },
+     "sw": 1440,
+     "h": 3335
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 2964,
+      "bottom": 3289
+     },
+     "table": {
+      "top": 359,
+      "bottom": 2764
+     },
+     "sw": 1440,
+     "h": 3289
+    }
+   },
+   "faq": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 2019,
+      "bottom": 2343
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 2343
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 2019,
+      "bottom": 2343
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 2343
+    }
+   },
+   "compare": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 1536,
+      "bottom": 1861
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 1861
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 1536,
+      "bottom": 1861
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 1861
+    }
+   },
+   "about": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 1088,
+      "bottom": 1413
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 1413
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 1088,
+      "bottom": 1413
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 1413
+    }
+   },
+   "contact": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 1257,
+      "bottom": 1582
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 1582
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 1257,
+      "bottom": 1582
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 1582
+    }
+   },
+   "terms": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 9556,
+      "bottom": 9881
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 9881
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 9556,
+      "bottom": 9881
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 9881
+    }
+   },
+   "privacy": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 8130,
+      "bottom": 8455
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 8455
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 8130,
+      "bottom": 8455
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 8455
+    }
+   },
+   "country-terms": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 19541,
+      "bottom": 19866
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 19866
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 19541,
+      "bottom": 19866
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 19866
+    }
+   },
+   "de-terms": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 11397,
+      "bottom": 11721
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 11721
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 11397,
+      "bottom": 11721
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 11721
+    }
+   },
+   "comparison": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 5947,
+      "bottom": 6272
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 6272
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 5947,
+      "bottom": 6272
+     },
+     "table": null,
+     "sw": 1440,
+     "h": 6272
+    }
+   },
+   "ae-features": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 2955,
+      "bottom": 3248
+     },
+     "table": {
+      "top": 359,
+      "bottom": 2755
+     },
+     "sw": 1440,
+     "h": 3248
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 2865,
+      "bottom": 3158
+     },
+     "table": {
+      "top": 359,
+      "bottom": 2665
+     },
+     "sw": 1440,
+     "h": 3158
+    }
+   }
+  },
+  "chromium 390": {
+   "features": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 8004,
+      "bottom": 8497
+     },
+     "table": {
+      "top": 370,
+      "bottom": 7736
+     },
+     "sw": 390,
+     "h": 8497
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 2991,
+      "bottom": 3488
+     },
+     "table": {
+      "top": 370,
+      "bottom": 2723
+     },
+     "sw": 390,
+     "h": 3488
+    }
+   },
+   "faq": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 2092,
+      "bottom": 2584
+     },
+     "table": null,
+     "sw": 390,
+     "h": 2584
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 2092,
+      "bottom": 2588
+     },
+     "table": null,
+     "sw": 390,
+     "h": 2588
+    }
+   },
+   "compare": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 1667,
+      "bottom": 2160
+     },
+     "table": null,
+     "sw": 390,
+     "h": 2160
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 1667,
+      "bottom": 2164
+     },
+     "table": null,
+     "sw": 390,
+     "h": 2164
+    }
+   },
+   "about": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 1287,
+      "bottom": 1780
+     },
+     "table": null,
+     "sw": 390,
+     "h": 1780
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 1287,
+      "bottom": 1784
+     },
+     "table": null,
+     "sw": 390,
+     "h": 1784
+    }
+   },
+   "contact": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 1326,
+      "bottom": 1818
+     },
+     "table": null,
+     "sw": 390,
+     "h": 1818
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 1326,
+      "bottom": 1823
+     },
+     "table": null,
+     "sw": 390,
+     "h": 1823
+    }
+   },
+   "terms": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 14912,
+      "bottom": 15404
+     },
+     "table": null,
+     "sw": 390,
+     "h": 15404
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 14912,
+      "bottom": 15409
+     },
+     "table": null,
+     "sw": 390,
+     "h": 15409
+    }
+   },
+   "privacy": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 11743,
+      "bottom": 12235
+     },
+     "table": null,
+     "sw": 390,
+     "h": 12235
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 11743,
+      "bottom": 12239
+     },
+     "table": null,
+     "sw": 390,
+     "h": 12239
+    }
+   },
+   "country-terms": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 32858,
+      "bottom": 33350
+     },
+     "table": null,
+     "sw": 390,
+     "h": 33350
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 32858,
+      "bottom": 33355
+     },
+     "table": null,
+     "sw": 390,
+     "h": 33355
+    }
+   },
+   "de-terms": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 18549,
+      "bottom": 19022
+     },
+     "table": null,
+     "sw": 390,
+     "h": 19022
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 18549,
+      "bottom": 19026
+     },
+     "table": null,
+     "sw": 390,
+     "h": 19026
+    }
+   },
+   "comparison": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 7311,
+      "bottom": 7804
+     },
+     "table": null,
+     "sw": 390,
+     "h": 7804
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 7311,
+      "bottom": 7808
+     },
+     "table": null,
+     "sw": 390,
+     "h": 7808
+    }
+   },
+   "ae-features": {
+    "off": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 7301,
+      "bottom": 7745
+     },
+     "table": {
+      "top": 370,
+      "bottom": 7053
+     },
+     "sw": 390,
+     "h": 7745
+    },
+    "on": {
+     "header": {
+      "top": 0,
+      "bottom": 72
+     },
+     "footer": {
+      "top": 2911,
+      "bottom": 3359
+     },
+     "table": {
+      "top": 370,
+      "bottom": 2663
+     },
+     "sw": 390,
+     "h": 3359
+    }
+   },
+   "compact": {
+    "dir": "ltr",
+    "shown": true,
+    "deskShown": false,
+    "note": "🎁 Your 3-month free trial includes everything.",
+    "noteShown": true,
+    "noteAbove": true,
+    "perMonth": "per month",
+    "plans": [
+     {
+      "name": "Pay as you go",
+      "price": "£0",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "£29",
+      "w": 62
+     },
+     {
+      "name": "Unlimited",
+      "price": "£69",
+      "w": 62
+     }
+    ],
+    "rule": {
+     "w": "2px",
+     "c": "rgb(22, 49, 79)",
+     "style": "solid"
+    },
+    "headPos": "sticky",
+    "headerBottom": 60,
+    "rows": 34,
+    "plainRows": 3,
+    "groups": [
+     "What you pay",
+     "Run your service",
+     "Online orders",
+     "Marketing & automation"
+    ],
+    "misaligned": [],
+    "misalignedCount": 0,
+    "name": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "Messenger & Instagram auto-replies"
+     ]
+    },
+    "chevAtStart": true,
+    "chev": "▾",
+    "expanded": [
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false"
+    ],
+    "panelsShown": 0,
+    "panels": 34,
+    "controls": true,
+    "hint": "Tap a feature to see what it does.",
+    "trialText": false,
+    "sw": 390
+   }
+  },
+  "chromium 320": {
+   "compact": {
+    "dir": "ltr",
+    "shown": true,
+    "deskShown": false,
+    "note": "🎁 Your 3-month free trial includes everything.",
+    "noteShown": true,
+    "noteAbove": true,
+    "perMonth": "per month",
+    "plans": [
+     {
+      "name": "Pay as you go",
+      "price": "£0",
+      "w": 52
+     },
+     {
+      "name": "Pro",
+      "price": "£29",
+      "w": 52
+     },
+     {
+      "name": "Unlimited",
+      "price": "£69",
+      "w": 52
+     }
+    ],
+    "rule": {
+     "w": "2px",
+     "c": "rgb(22, 49, 79)",
+     "style": "solid"
+    },
+    "headPos": "sticky",
+    "headerBottom": 60,
+    "rows": 34,
+    "plainRows": 3,
+    "groups": [
+     "What you pay",
+     "Run your service",
+     "Online orders",
+     "Marketing & automation"
+    ],
+    "misaligned": [],
+    "misalignedCount": 0,
+    "name": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "iPhone, iPad and Android kitchen app",
+      "Automated stock countdown",
+      "Reports for your accountant",
+      "Kitchen capacity management",
+      "Schedule page on your own website"
+     ]
+    },
+    "chevAtStart": true,
+    "chev": "▾",
+    "expanded": [
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false"
+    ],
+    "panelsShown": 0,
+    "panels": 34,
+    "controls": true,
+    "hint": "Tap a feature to see what it does.",
+    "trialText": false,
+    "sw": 320
+   }
+  },
+  "chromium rtl 390": {
+   "compact": {
+    "dir": "rtl",
+    "shown": true,
+    "deskShown": false,
+    "note": "🎁 Your 3-month free trial includes everything.",
+    "noteShown": true,
+    "noteAbove": true,
+    "perMonth": "شهريًا",
+    "plans": [
+     {
+      "name": "بدون رسوم شهرية",
+      "price": "‏0 د.إ.‏",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "‏59 د.إ.‏",
+      "w": 62
+     },
+     {
+      "name": "غير محدود",
+      "price": "‏149 د.إ.‏",
+      "w": 62
+     }
+    ],
+    "rule": {
+     "w": "2px",
+     "c": "rgb(22, 49, 79)",
+     "style": "solid"
+    },
+    "headPos": "sticky",
+    "headerBottom": 60,
+    "rows": 34,
+    "plainRows": 3,
+    "groups": [
+     "ما تدفعه",
+     "إدارة جلسة الخدمة",
+     "الطلبات عبر الإنترنت",
+     "التسويق والأتمتة"
+    ],
+    "misaligned": [],
+    "misalignedCount": 0,
+    "name": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "تطبيق المطبخ لأجهزة iPhone وiPad وAndroid"
+     ]
+    },
+    "chevAtStart": true,
+    "chev": "▾",
+    "expanded": [
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false"
+    ],
+    "panelsShown": 0,
+    "panels": 34,
+    "controls": true,
+    "hint": "Tap a feature to see what it does.",
+    "trialText": false,
+    "sw": 390
+   }
+  },
+  "chromium pseudo 390": {
+   "compact": {
+    "dir": "ltr",
+    "shown": true,
+    "deskShown": false,
+    "note": "[🎁 Ýöûŕ 3-ɱöñţĥ ƒŕéé ţŕîåļ îñçļûðéš éṽéŕýţĥîñĝ. ···· ···· ···· ··]",
+    "noteShown": true,
+    "noteAbove": true,
+    "perMonth": "[þéŕ ɱöñţĥ ··]",
+    "plans": [
+     {
+      "name": "Pay as you go",
+      "price": "£0",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "£29",
+      "w": 62
+     },
+     {
+      "name": "Unlimited",
+      "price": "£69",
+      "w": 62
+     }
+    ],
+    "rule": {
+     "w": "2px",
+     "c": "rgb(22, 49, 79)",
+     "style": "solid"
+    },
+    "headPos": "sticky",
+    "headerBottom": 60,
+    "rows": 34,
+    "plainRows": 3,
+    "groups": [
+     "What you pay",
+     "Run your service",
+     "Online orders",
+     "Marketing & automation"
+    ],
+    "misaligned": [],
+    "misalignedCount": 0,
+    "name": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "Messenger & Instagram auto-replies"
+     ]
+    },
+    "chevAtStart": true,
+    "chev": "▾",
+    "expanded": [
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false"
+    ],
+    "panelsShown": 0,
+    "panels": 34,
+    "controls": true,
+    "hint": "[Ţåþ å ƒéåţûŕé ţö šéé ŵĥåţ îţ ðöéš. ···· ····]",
+    "trialText": false,
+    "sw": 390
+   }
+  },
+  "chromium de 390": {
+   "compact": {
+    "dir": "ltr",
+    "shown": true,
+    "deskShown": false,
+    "note": "🎁 Your 3-month free trial includes everything.",
+    "noteShown": true,
+    "noteAbove": true,
+    "perMonth": "Monat",
+    "plans": [
+     {
+      "name": "Pay-as-you-go",
+      "price": "0 €",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "29 €",
+      "w": 62
+     },
+     {
+      "name": "Unlimited",
+      "price": "69 €",
+      "w": 62
+     }
+    ],
+    "rule": {
+     "w": "2px",
+     "c": "rgb(22, 49, 79)",
+     "style": "solid"
+    },
+    "headPos": "sticky",
+    "headerBottom": 60,
+    "rows": 34,
+    "plainRows": 3,
+    "groups": [
+     "Ihre Kosten",
+     "Ihr Tagesgeschäft",
+     "Online-Bestellungen",
+     "Marketing & Automatisierung"
+    ],
+    "misaligned": [],
+    "misalignedCount": 0,
+    "name": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 4,
+     "over2": [
+      "Küchen-App für iPhone, iPad und Android",
+      "Küchen-Synchronisierung auf mehreren Geräten",
+      "Automatischer Bestands-Countdown",
+      "Zahlungen auf dem Smartphone annehmen",
+      "Online-Bestellungen automatisch annehmen"
+     ]
+    },
+    "chevAtStart": true,
+    "chev": "▾",
+    "expanded": [
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false"
+    ],
+    "panelsShown": 0,
+    "panels": 34,
+    "controls": true,
+    "hint": "Tap a feature to see what it does.",
+    "trialText": false,
+    "sw": 390
+   }
+  },
+  "webkit 390": {
+   "compact": {
+    "dir": "ltr",
+    "shown": true,
+    "deskShown": false,
+    "note": "🎁 Your 3-month free trial includes everything.",
+    "noteShown": true,
+    "noteAbove": true,
+    "perMonth": "per month",
+    "plans": [
+     {
+      "name": "Pay as you go",
+      "price": "£0",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "£29",
+      "w": 62
+     },
+     {
+      "name": "Unlimited",
+      "price": "£69",
+      "w": 62
+     }
+    ],
+    "rule": {
+     "w": "2px",
+     "c": "rgb(22, 49, 79)",
+     "style": "solid"
+    },
+    "headPos": "sticky",
+    "headerBottom": 60,
+    "rows": 34,
+    "plainRows": 3,
+    "groups": [
+     "What you pay",
+     "Run your service",
+     "Online orders",
+     "Marketing & automation"
+    ],
+    "misaligned": [],
+    "misalignedCount": 0,
+    "name": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "Messenger & Instagram auto-replies"
+     ]
+    },
+    "chevAtStart": true,
+    "chev": "▾",
+    "expanded": [
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false"
+    ],
+    "panelsShown": 0,
+    "panels": 34,
+    "controls": true,
+    "hint": "Tap a feature to see what it does.",
+    "trialText": false,
+    "sw": 390
+   }
+  },
+  "webkit 320": {
+   "compact": {
+    "dir": "ltr",
+    "shown": true,
+    "deskShown": false,
+    "note": "🎁 Your 3-month free trial includes everything.",
+    "noteShown": true,
+    "noteAbove": true,
+    "perMonth": "per month",
+    "plans": [
+     {
+      "name": "Pay as you go",
+      "price": "£0",
+      "w": 52
+     },
+     {
+      "name": "Pro",
+      "price": "£29",
+      "w": 52
+     },
+     {
+      "name": "Unlimited",
+      "price": "£69",
+      "w": 52
+     }
+    ],
+    "rule": {
+     "w": "2px",
+     "c": "rgb(22, 49, 79)",
+     "style": "solid"
+    },
+    "headPos": "sticky",
+    "headerBottom": 60,
+    "rows": 34,
+    "plainRows": 3,
+    "groups": [
+     "What you pay",
+     "Run your service",
+     "Online orders",
+     "Marketing & automation"
+    ],
+    "misaligned": [],
+    "misalignedCount": 0,
+    "name": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "iPhone, iPad and Android kitchen app",
+      "Automated stock countdown",
+      "Reports for your accountant",
+      "Kitchen capacity management",
+      "Schedule page on your own website"
+     ]
+    },
+    "chevAtStart": true,
+    "chev": "▾",
+    "expanded": [
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false"
+    ],
+    "panelsShown": 0,
+    "panels": 34,
+    "controls": true,
+    "hint": "Tap a feature to see what it does.",
+    "trialText": false,
+    "sw": 320
+   }
+  },
+  "webkit rtl 390": {
+   "compact": {
+    "dir": "rtl",
+    "shown": true,
+    "deskShown": false,
+    "note": "🎁 Your 3-month free trial includes everything.",
+    "noteShown": true,
+    "noteAbove": true,
+    "perMonth": "شهريًا",
+    "plans": [
+     {
+      "name": "بدون رسوم شهرية",
+      "price": "‏0 د.إ.‏",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "‏59 د.إ.‏",
+      "w": 62
+     },
+     {
+      "name": "غير محدود",
+      "price": "‏149 د.إ.‏",
+      "w": 62
+     }
+    ],
+    "rule": {
+     "w": "2px",
+     "c": "rgb(22, 49, 79)",
+     "style": "solid"
+    },
+    "headPos": "sticky",
+    "headerBottom": 60,
+    "rows": 34,
+    "plainRows": 3,
+    "groups": [
+     "ما تدفعه",
+     "إدارة جلسة الخدمة",
+     "الطلبات عبر الإنترنت",
+     "التسويق والأتمتة"
+    ],
+    "misaligned": [],
+    "misalignedCount": 0,
+    "name": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "تطبيق المطبخ لأجهزة iPhone وiPad وAndroid"
+     ]
+    },
+    "chevAtStart": true,
+    "chev": "▾",
+    "expanded": [
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false"
+    ],
+    "panelsShown": 0,
+    "panels": 34,
+    "controls": true,
+    "hint": "Tap a feature to see what it does.",
+    "trialText": false,
+    "sw": 390
+   }
+  },
+  "webkit pseudo 390": {
+   "compact": {
+    "dir": "ltr",
+    "shown": true,
+    "deskShown": false,
+    "note": "[🎁 Ýöûŕ 3-ɱöñţĥ ƒŕéé ţŕîåļ îñçļûðéš éṽéŕýţĥîñĝ. ···· ···· ···· ··]",
+    "noteShown": true,
+    "noteAbove": true,
+    "perMonth": "[þéŕ ɱöñţĥ ··]",
+    "plans": [
+     {
+      "name": "Pay as you go",
+      "price": "£0",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "£29",
+      "w": 62
+     },
+     {
+      "name": "Unlimited",
+      "price": "£69",
+      "w": 62
+     }
+    ],
+    "rule": {
+     "w": "2px",
+     "c": "rgb(22, 49, 79)",
+     "style": "solid"
+    },
+    "headPos": "sticky",
+    "headerBottom": 60,
+    "rows": 34,
+    "plainRows": 3,
+    "groups": [
+     "What you pay",
+     "Run your service",
+     "Online orders",
+     "Marketing & automation"
+    ],
+    "misaligned": [],
+    "misalignedCount": 0,
+    "name": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 3,
+     "over2": [
+      "Messenger & Instagram auto-replies"
+     ]
+    },
+    "chevAtStart": true,
+    "chev": "▾",
+    "expanded": [
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false"
+    ],
+    "panelsShown": 0,
+    "panels": 34,
+    "controls": true,
+    "hint": "[Ţåþ å ƒéåţûŕé ţö šéé ŵĥåţ îţ ðöéš. ···· ····]",
+    "trialText": false,
+    "sw": 390
+   }
+  },
+  "webkit de 390": {
+   "compact": {
+    "dir": "ltr",
+    "shown": true,
+    "deskShown": false,
+    "note": "🎁 Your 3-month free trial includes everything.",
+    "noteShown": true,
+    "noteAbove": true,
+    "perMonth": "Monat",
+    "plans": [
+     {
+      "name": "Pay-as-you-go",
+      "price": "0 €",
+      "w": 62
+     },
+     {
+      "name": "Pro",
+      "price": "29 €",
+      "w": 62
+     },
+     {
+      "name": "Unlimited",
+      "price": "69 €",
+      "w": 62
+     }
+    ],
+    "rule": {
+     "w": "2px",
+     "c": "rgb(22, 49, 79)",
+     "style": "solid"
+    },
+    "headPos": "sticky",
+    "headerBottom": 60,
+    "rows": 34,
+    "plainRows": 3,
+    "groups": [
+     "Ihre Kosten",
+     "Ihr Tagesgeschäft",
+     "Online-Bestellungen",
+     "Marketing & Automatisierung"
+    ],
+    "misaligned": [],
+    "misalignedCount": 0,
+    "name": {
+     "size": "14.5px",
+     "weight": "600",
+     "color": "rgb(22, 49, 79)",
+     "hyphens": "none",
+     "maxLines": 4,
+     "over2": [
+      "Küchen-App für iPhone, iPad und Android",
+      "Küchen-Synchronisierung auf mehreren Geräten",
+      "Automatischer Bestands-Countdown",
+      "Zahlungen auf dem Smartphone annehmen",
+      "Online-Bestellungen automatisch annehmen"
+     ]
+    },
+    "chevAtStart": true,
+    "chev": "▾",
+    "expanded": [
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false",
+     "false"
+    ],
+    "panelsShown": 0,
+    "panels": 34,
+    "controls": true,
+    "hint": "Tap a feature to see what it does.",
+    "trialText": false,
+    "sw": 390
+   }
+  }
+ }
+}

@@ -1,0 +1,1829 @@
+{
+ "base": "http://localhost:3000",
+ "results": {
+  "chromium 390": [
+   {
+    "name": "frame 0.2s — 12:15 popping in, already selected; the rest hidden: opacity 0.571 / 0 / 0 / 0; borders orange / plain / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      0.571,
+      0,
+      0,
+      0
+     ],
+     "border": [
+      "rgb(242, 107, 29)",
+      "rgb(229, 231, 235)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(194, 65, 12)",
+      "rgb(17, 24, 39)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 0.92
+    }
+   },
+   {
+    "name": "frame 1s — 12:15 selected, 12:30 plain, 12:45 popping in greyed and struck, 13:00 hidden: opacity 1 / 1 / 0.308 / 0; borders orange / plain / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      0.308,
+      0
+     ],
+     "border": [
+      "rgb(242, 107, 29)",
+      "rgb(229, 231, 235)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(194, 65, 12)",
+      "rgb(17, 24, 39)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "frame 2s — all four in: 12:15 selected, 12:30 plain, 12:45 struck, 13:00 plain: opacity 1 / 1 / 1 / 1; borders orange / plain / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(242, 107, 29)",
+      "rgb(229, 231, 235)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(194, 65, 12)",
+      "rgb(17, 24, 39)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "frame 2.6s — the highlight moving: 12:15 fading to plain, 12:30 turning orange and bouncing: opacity 1 / 1 / 1 / 1; borders between / between / between / plain; 12:30 scale 1.078; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(232, 201, 185)",
+      "rgb(237, 154, 107)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(60, 34, 32)",
+      "rgb(127, 50, 22)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1.078
+    }
+   },
+   {
+    "name": "frame 3s — final: 12:30 selected, 12:15 plain, 12:45 struck: opacity 1 / 1 / 1 / 1; borders plain / orange / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(229, 231, 235)",
+      "rgb(242, 107, 29)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(17, 24, 39)",
+      "rgb(194, 65, 12)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "live play-through (199 frames to 3300ms): 12:30 never selected before 2.4s (0 frames), 12:15 selected throughout until then (0 frames not); each changes once (12:30 1, 12:15 1); after 2.9s 12:30 selected, 12:15 plain",
+    "ok": true,
+    "detail": {
+     "sel1Early": [],
+     "unsel0Early": [],
+     "flips": {
+      "b1": 1,
+      "b0": 1
+     },
+     "first": [
+      {
+       "t": 0,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 17,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 33,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      }
+     ],
+     "around": [
+      {
+       "t": 2367,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 2383,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 2400,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 2417,
+       "b0": "rgb(241, 117, 45)",
+       "b1": "rgb(230, 223, 222)"
+      },
+      {
+       "t": 2432,
+       "b0": "rgb(240, 126, 60)",
+       "b1": "rgb(231, 216, 210)"
+      },
+      {
+       "t": 2450,
+       "b0": "rgb(239, 135, 75)",
+       "b1": "rgb(231, 209, 198)"
+      },
+      {
+       "t": 2467,
+       "b0": "rgb(238, 144, 90)",
+       "b1": "rgb(232, 202, 187)"
+      },
+      {
+       "t": 2483,
+       "b0": "rgb(237, 152, 103)",
+       "b1": "rgb(233, 195, 176)"
+      },
+      {
+       "t": 2500,
+       "b0": "rgb(236, 160, 117)",
+       "b1": "rgb(233, 189, 165)"
+      },
+      {
+       "t": 2516,
+       "b0": "rgb(236, 167, 130)",
+       "b1": "rgb(234, 183, 155)"
+      },
+      {
+       "t": 2533,
+       "b0": "rgb(235, 175, 142)",
+       "b1": "rgb(235, 176, 144)"
+      },
+      {
+       "t": 2550,
+       "b0": "rgb(234, 182, 154)",
+       "b1": "rgb(235, 170, 134)"
+      }
+     ]
+    }
+   },
+   {
+    "name": "final state unchanged: all four shown (1 / 1 / 1 / 1), 12:30 selected, 12:15 plain, 12:45 greyed and struck",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(229, 231, 235)",
+      "rgb(242, 107, 29)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(17, 24, 39)",
+      "rgb(194, 65, 12)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "scrolled away and back: it does not play again (state go, done, 0 running) and still shows the final state",
+    "ok": true,
+    "detail": {
+     "again": {
+      "state": "go",
+      "seq": "done",
+      "running": 0
+     },
+     "fin2": {
+      "op": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "border": [
+       "rgb(229, 231, 235)",
+       "rgb(242, 107, 29)",
+       "rgb(243, 244, 246)",
+       "rgb(229, 231, 235)"
+      ],
+      "color": [
+       "rgb(17, 24, 39)",
+       "rgb(194, 65, 12)",
+       "rgb(156, 163, 175)",
+       "rgb(17, 24, 39)"
+      ],
+      "strike": 1,
+      "scale1": 1
+     }
+    }
+   }
+  ],
+  "chromium 1440": [
+   {
+    "name": "frame 0.2s — 12:15 popping in, already selected; the rest hidden: opacity 0.571 / 0 / 0 / 0; borders orange / plain / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      0.571,
+      0,
+      0,
+      0
+     ],
+     "border": [
+      "rgb(242, 107, 29)",
+      "rgb(229, 231, 235)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(194, 65, 12)",
+      "rgb(17, 24, 39)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 0.92
+    }
+   },
+   {
+    "name": "frame 1s — 12:15 selected, 12:30 plain, 12:45 popping in greyed and struck, 13:00 hidden: opacity 1 / 1 / 0.308 / 0; borders orange / plain / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      0.308,
+      0
+     ],
+     "border": [
+      "rgb(242, 107, 29)",
+      "rgb(229, 231, 235)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(194, 65, 12)",
+      "rgb(17, 24, 39)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "frame 2s — all four in: 12:15 selected, 12:30 plain, 12:45 struck, 13:00 plain: opacity 1 / 1 / 1 / 1; borders orange / plain / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(242, 107, 29)",
+      "rgb(229, 231, 235)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(194, 65, 12)",
+      "rgb(17, 24, 39)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "frame 2.6s — the highlight moving: 12:15 fading to plain, 12:30 turning orange and bouncing: opacity 1 / 1 / 1 / 1; borders between / between / between / plain; 12:30 scale 1.078; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(232, 201, 185)",
+      "rgb(237, 154, 107)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(60, 34, 32)",
+      "rgb(127, 50, 22)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1.078
+    }
+   },
+   {
+    "name": "frame 3s — final: 12:30 selected, 12:15 plain, 12:45 struck: opacity 1 / 1 / 1 / 1; borders plain / orange / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(229, 231, 235)",
+      "rgb(242, 107, 29)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(17, 24, 39)",
+      "rgb(194, 65, 12)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "live play-through (199 frames to 3300ms): 12:30 never selected before 2.4s (0 frames), 12:15 selected throughout until then (0 frames not); each changes once (12:30 1, 12:15 1); after 2.9s 12:30 selected, 12:15 plain",
+    "ok": true,
+    "detail": {
+     "sel1Early": [],
+     "unsel0Early": [],
+     "flips": {
+      "b1": 1,
+      "b0": 1
+     },
+     "first": [
+      {
+       "t": 0,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 17,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 34,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      }
+     ],
+     "around": [
+      {
+       "t": 2367,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 2383,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 2400,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 2417,
+       "b0": "rgb(241, 117, 45)",
+       "b1": "rgb(230, 223, 222)"
+      },
+      {
+       "t": 2433,
+       "b0": "rgb(240, 126, 61)",
+       "b1": "rgb(231, 216, 210)"
+      },
+      {
+       "t": 2450,
+       "b0": "rgb(239, 135, 75)",
+       "b1": "rgb(231, 209, 198)"
+      },
+      {
+       "t": 2467,
+       "b0": "rgb(238, 143, 90)",
+       "b1": "rgb(232, 202, 187)"
+      },
+      {
+       "t": 2483,
+       "b0": "rgb(237, 152, 104)",
+       "b1": "rgb(233, 195, 176)"
+      },
+      {
+       "t": 2500,
+       "b0": "rgb(236, 160, 117)",
+       "b1": "rgb(233, 189, 165)"
+      },
+      {
+       "t": 2516,
+       "b0": "rgb(236, 168, 130)",
+       "b1": "rgb(234, 183, 155)"
+      },
+      {
+       "t": 2533,
+       "b0": "rgb(235, 175, 142)",
+       "b1": "rgb(235, 176, 144)"
+      },
+      {
+       "t": 2550,
+       "b0": "rgb(234, 182, 153)",
+       "b1": "rgb(235, 170, 134)"
+      }
+     ]
+    }
+   },
+   {
+    "name": "final state unchanged: all four shown (1 / 1 / 1 / 1), 12:30 selected, 12:15 plain, 12:45 greyed and struck",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(229, 231, 235)",
+      "rgb(242, 107, 29)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(17, 24, 39)",
+      "rgb(194, 65, 12)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "scrolled away and back: it does not play again (state go, done, 0 running) and still shows the final state",
+    "ok": true,
+    "detail": {
+     "again": {
+      "state": "go",
+      "seq": "done",
+      "running": 0
+     },
+     "fin2": {
+      "op": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "border": [
+       "rgb(229, 231, 235)",
+       "rgb(242, 107, 29)",
+       "rgb(243, 244, 246)",
+       "rgb(229, 231, 235)"
+      ],
+      "color": [
+       "rgb(17, 24, 39)",
+       "rgb(194, 65, 12)",
+       "rgb(156, 163, 175)",
+       "rgb(17, 24, 39)"
+      ],
+      "strike": 1,
+      "scale1": 1
+     }
+    }
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "frame 0.2s — 12:15 popping in, already selected; the rest hidden: opacity 0.571 / 0 / 0 / 0; borders orange / plain / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      0.571,
+      0,
+      0,
+      0
+     ],
+     "border": [
+      "rgb(242, 107, 29)",
+      "rgb(229, 231, 235)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(194, 65, 12)",
+      "rgb(17, 24, 39)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 0.92
+    }
+   },
+   {
+    "name": "frame 1s — 12:15 selected, 12:30 plain, 12:45 popping in greyed and struck, 13:00 hidden: opacity 1 / 1 / 0.308 / 0; borders orange / plain / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      0.308,
+      0
+     ],
+     "border": [
+      "rgb(242, 107, 29)",
+      "rgb(229, 231, 235)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(194, 65, 12)",
+      "rgb(17, 24, 39)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "frame 2s — all four in: 12:15 selected, 12:30 plain, 12:45 struck, 13:00 plain: opacity 1 / 1 / 1 / 1; borders orange / plain / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(242, 107, 29)",
+      "rgb(229, 231, 235)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(194, 65, 12)",
+      "rgb(17, 24, 39)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "frame 2.6s — the highlight moving: 12:15 fading to plain, 12:30 turning orange and bouncing: opacity 1 / 1 / 1 / 1; borders between / between / between / plain; 12:30 scale 1.078; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(232, 201, 185)",
+      "rgb(237, 154, 107)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(60, 34, 32)",
+      "rgb(127, 50, 22)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1.078
+    }
+   },
+   {
+    "name": "frame 3s — final: 12:30 selected, 12:15 plain, 12:45 struck: opacity 1 / 1 / 1 / 1; borders plain / orange / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(229, 231, 235)",
+      "rgb(242, 107, 29)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(17, 24, 39)",
+      "rgb(194, 65, 12)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "live play-through (200 frames to 3304ms): 12:30 never selected before 2.4s (0 frames), 12:15 selected throughout until then (0 frames not); each changes once (12:30 1, 12:15 1); after 2.9s 12:30 selected, 12:15 plain",
+    "ok": true,
+    "detail": {
+     "sel1Early": [],
+     "unsel0Early": [],
+     "flips": {
+      "b1": 1,
+      "b0": 1
+     },
+     "first": [
+      {
+       "t": 0,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 16,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 33,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      }
+     ],
+     "around": [
+      {
+       "t": 2353,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 2369,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 2387,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 2403,
+       "b0": "rgb(241, 116, 45)",
+       "b1": "rgb(230, 224, 223)"
+      },
+      {
+       "t": 2420,
+       "b0": "rgb(240, 126, 60)",
+       "b1": "rgb(231, 216, 210)"
+      },
+      {
+       "t": 2437,
+       "b0": "rgb(239, 135, 76)",
+       "b1": "rgb(231, 209, 198)"
+      },
+      {
+       "t": 2454,
+       "b0": "rgb(238, 144, 91)",
+       "b1": "rgb(232, 202, 186)"
+      },
+      {
+       "t": 2470,
+       "b0": "rgb(237, 152, 104)",
+       "b1": "rgb(233, 195, 175)"
+      },
+      {
+       "t": 2488,
+       "b0": "rgb(236, 161, 118)",
+       "b1": "rgb(233, 188, 164)"
+      },
+      {
+       "t": 2504,
+       "b0": "rgb(236, 168, 131)",
+       "b1": "rgb(234, 182, 154)"
+      },
+      {
+       "t": 2520,
+       "b0": "rgb(235, 175, 142)",
+       "b1": "rgb(235, 176, 144)"
+      },
+      {
+       "t": 2537,
+       "b0": "rgb(234, 182, 154)",
+       "b1": "rgb(235, 170, 134)"
+      }
+     ]
+    }
+   },
+   {
+    "name": "final state unchanged: all four shown (1 / 1 / 1 / 1), 12:30 selected, 12:15 plain, 12:45 greyed and struck",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(229, 231, 235)",
+      "rgb(242, 107, 29)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(17, 24, 39)",
+      "rgb(194, 65, 12)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "scrolled away and back: it does not play again (state go, done, 0 running) and still shows the final state",
+    "ok": true,
+    "detail": {
+     "again": {
+      "state": "go",
+      "seq": "done",
+      "running": 0
+     },
+     "fin2": {
+      "op": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "border": [
+       "rgb(229, 231, 235)",
+       "rgb(242, 107, 29)",
+       "rgb(243, 244, 246)",
+       "rgb(229, 231, 235)"
+      ],
+      "color": [
+       "rgb(17, 24, 39)",
+       "rgb(194, 65, 12)",
+       "rgb(156, 163, 175)",
+       "rgb(17, 24, 39)"
+      ],
+      "strike": 1,
+      "scale1": 1
+     }
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "frame 0.2s — 12:15 popping in, already selected; the rest hidden: opacity 0.571 / 0 / 0 / 0; borders orange / plain / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      0.571,
+      0,
+      0,
+      0
+     ],
+     "border": [
+      "rgb(242, 107, 29)",
+      "rgb(229, 231, 235)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(194, 65, 12)",
+      "rgb(17, 24, 39)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 0.92
+    }
+   },
+   {
+    "name": "frame 1s — 12:15 selected, 12:30 plain, 12:45 popping in greyed and struck, 13:00 hidden: opacity 1 / 1 / 0.308 / 0; borders orange / plain / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      0.308,
+      0
+     ],
+     "border": [
+      "rgb(242, 107, 29)",
+      "rgb(229, 231, 235)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(194, 65, 12)",
+      "rgb(17, 24, 39)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "frame 2s — all four in: 12:15 selected, 12:30 plain, 12:45 struck, 13:00 plain: opacity 1 / 1 / 1 / 1; borders orange / plain / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(242, 107, 29)",
+      "rgb(229, 231, 235)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(194, 65, 12)",
+      "rgb(17, 24, 39)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "frame 2.6s — the highlight moving: 12:15 fading to plain, 12:30 turning orange and bouncing: opacity 1 / 1 / 1 / 1; borders between / between / between / plain; 12:30 scale 1.078; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(232, 201, 185)",
+      "rgb(237, 154, 107)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(60, 34, 32)",
+      "rgb(127, 50, 22)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1.078
+    }
+   },
+   {
+    "name": "frame 3s — final: 12:30 selected, 12:15 plain, 12:45 struck: opacity 1 / 1 / 1 / 1; borders plain / orange / between / plain; 12:45 struck true",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(229, 231, 235)",
+      "rgb(242, 107, 29)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(17, 24, 39)",
+      "rgb(194, 65, 12)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "live play-through (200 frames to 3315ms): 12:30 never selected before 2.4s (0 frames), 12:15 selected throughout until then (0 frames not); each changes once (12:30 1, 12:15 1); after 2.9s 12:30 selected, 12:15 plain",
+    "ok": true,
+    "detail": {
+     "sel1Early": [],
+     "unsel0Early": [],
+     "flips": {
+      "b1": 1,
+      "b0": 1
+     },
+     "first": [
+      {
+       "t": 0,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 16,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 33,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      }
+     ],
+     "around": [
+      {
+       "t": 2366,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 2382,
+       "b0": "rgb(242, 107, 29)",
+       "b1": "rgb(229, 231, 235)"
+      },
+      {
+       "t": 2400,
+       "b0": "rgb(242, 108, 30)",
+       "b1": "rgb(229, 231, 234)"
+      },
+      {
+       "t": 2416,
+       "b0": "rgb(241, 117, 46)",
+       "b1": "rgb(230, 223, 221)"
+      },
+      {
+       "t": 2432,
+       "b0": "rgb(240, 126, 61)",
+       "b1": "rgb(231, 216, 210)"
+      },
+      {
+       "t": 2448,
+       "b0": "rgb(239, 135, 75)",
+       "b1": "rgb(231, 209, 198)"
+      },
+      {
+       "t": 2466,
+       "b0": "rgb(238, 144, 91)",
+       "b1": "rgb(232, 202, 186)"
+      },
+      {
+       "t": 2482,
+       "b0": "rgb(237, 152, 104)",
+       "b1": "rgb(233, 195, 175)"
+      },
+      {
+       "t": 2498,
+       "b0": "rgb(236, 160, 117)",
+       "b1": "rgb(233, 189, 165)"
+      },
+      {
+       "t": 2515,
+       "b0": "rgb(236, 168, 130)",
+       "b1": "rgb(234, 182, 154)"
+      },
+      {
+       "t": 2532,
+       "b0": "rgb(235, 175, 142)",
+       "b1": "rgb(235, 176, 144)"
+      },
+      {
+       "t": 2550,
+       "b0": "rgb(234, 183, 155)",
+       "b1": "rgb(235, 170, 133)"
+      }
+     ]
+    }
+   },
+   {
+    "name": "final state unchanged: all four shown (1 / 1 / 1 / 1), 12:30 selected, 12:15 plain, 12:45 greyed and struck",
+    "ok": true,
+    "detail": {
+     "op": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "border": [
+      "rgb(229, 231, 235)",
+      "rgb(242, 107, 29)",
+      "rgb(243, 244, 246)",
+      "rgb(229, 231, 235)"
+     ],
+     "color": [
+      "rgb(17, 24, 39)",
+      "rgb(194, 65, 12)",
+      "rgb(156, 163, 175)",
+      "rgb(17, 24, 39)"
+     ],
+     "strike": 1,
+     "scale1": 1
+    }
+   },
+   {
+    "name": "scrolled away and back: it does not play again (state go, done, 0 running) and still shows the final state",
+    "ok": true,
+    "detail": {
+     "again": {
+      "state": "go",
+      "seq": "done",
+      "running": 0
+     },
+     "fin2": {
+      "op": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "border": [
+       "rgb(229, 231, 235)",
+       "rgb(242, 107, 29)",
+       "rgb(243, 244, 246)",
+       "rgb(229, 231, 235)"
+      ],
+      "color": [
+       "rgb(17, 24, 39)",
+       "rgb(194, 65, 12)",
+       "rgb(156, 163, 175)",
+       "rgb(17, 24, 39)"
+      ],
+      "strike": 1,
+      "scale1": 1
+     }
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "chromium 390": {
+   "live": {
+    "frames": 199,
+    "flips": {
+     "b1": 1,
+     "b0": 1
+    },
+    "around": [
+     [
+      2367,
+      "o",
+      "p"
+     ],
+     [
+      2383,
+      "o",
+      "p"
+     ],
+     [
+      2400,
+      "o",
+      "p"
+     ],
+     [
+      2417,
+      "m",
+      "m"
+     ],
+     [
+      2432,
+      "m",
+      "m"
+     ],
+     [
+      2450,
+      "m",
+      "m"
+     ],
+     [
+      2467,
+      "m",
+      "m"
+     ],
+     [
+      2483,
+      "m",
+      "m"
+     ],
+     [
+      2500,
+      "m",
+      "m"
+     ],
+     [
+      2516,
+      "m",
+      "m"
+     ],
+     [
+      2533,
+      "m",
+      "m"
+     ],
+     [
+      2550,
+      "m",
+      "m"
+     ],
+     [
+      2566,
+      "m",
+      "m"
+     ],
+     [
+      2583,
+      "m",
+      "m"
+     ],
+     [
+      2600,
+      "m",
+      "m"
+     ],
+     [
+      2616,
+      "m",
+      "m"
+     ],
+     [
+      2633,
+      "m",
+      "m"
+     ],
+     [
+      2650,
+      "m",
+      "m"
+     ],
+     [
+      2666,
+      "m",
+      "m"
+     ],
+     [
+      2683,
+      "m",
+      "m"
+     ],
+     [
+      2700,
+      "m",
+      "m"
+     ],
+     [
+      2716,
+      "m",
+      "m"
+     ],
+     [
+      2733,
+      "m",
+      "m"
+     ],
+     [
+      2750,
+      "p",
+      "m"
+     ],
+     [
+      2767,
+      "p",
+      "m"
+     ],
+     [
+      2783,
+      "p",
+      "m"
+     ],
+     [
+      2800,
+      "p",
+      "m"
+     ],
+     [
+      2816,
+      "p",
+      "m"
+     ],
+     [
+      2833,
+      "p",
+      "m"
+     ],
+     [
+      2849,
+      "p",
+      "o"
+     ],
+     [
+      2867,
+      "p",
+      "o"
+     ],
+     [
+      2883,
+      "p",
+      "o"
+     ]
+    ]
+   }
+  },
+  "chromium 1440": {
+   "live": {
+    "frames": 199,
+    "flips": {
+     "b1": 1,
+     "b0": 1
+    },
+    "around": [
+     [
+      2367,
+      "o",
+      "p"
+     ],
+     [
+      2383,
+      "o",
+      "p"
+     ],
+     [
+      2400,
+      "o",
+      "p"
+     ],
+     [
+      2417,
+      "m",
+      "m"
+     ],
+     [
+      2433,
+      "m",
+      "m"
+     ],
+     [
+      2450,
+      "m",
+      "m"
+     ],
+     [
+      2467,
+      "m",
+      "m"
+     ],
+     [
+      2483,
+      "m",
+      "m"
+     ],
+     [
+      2500,
+      "m",
+      "m"
+     ],
+     [
+      2516,
+      "m",
+      "m"
+     ],
+     [
+      2533,
+      "m",
+      "m"
+     ],
+     [
+      2550,
+      "m",
+      "m"
+     ],
+     [
+      2567,
+      "m",
+      "m"
+     ],
+     [
+      2583,
+      "m",
+      "m"
+     ],
+     [
+      2600,
+      "m",
+      "m"
+     ],
+     [
+      2617,
+      "m",
+      "m"
+     ],
+     [
+      2633,
+      "m",
+      "m"
+     ],
+     [
+      2650,
+      "m",
+      "m"
+     ],
+     [
+      2667,
+      "m",
+      "m"
+     ],
+     [
+      2683,
+      "m",
+      "m"
+     ],
+     [
+      2700,
+      "m",
+      "m"
+     ],
+     [
+      2716,
+      "m",
+      "m"
+     ],
+     [
+      2733,
+      "m",
+      "m"
+     ],
+     [
+      2750,
+      "p",
+      "m"
+     ],
+     [
+      2767,
+      "p",
+      "m"
+     ],
+     [
+      2784,
+      "p",
+      "m"
+     ],
+     [
+      2800,
+      "p",
+      "m"
+     ],
+     [
+      2817,
+      "p",
+      "m"
+     ],
+     [
+      2833,
+      "p",
+      "m"
+     ],
+     [
+      2850,
+      "p",
+      "o"
+     ],
+     [
+      2867,
+      "p",
+      "o"
+     ],
+     [
+      2883,
+      "p",
+      "o"
+     ]
+    ]
+   }
+  },
+  "webkit 390": {
+   "live": {
+    "frames": 200,
+    "flips": {
+     "b1": 1,
+     "b0": 1
+    },
+    "around": [
+     [
+      2353,
+      "o",
+      "p"
+     ],
+     [
+      2369,
+      "o",
+      "p"
+     ],
+     [
+      2387,
+      "o",
+      "p"
+     ],
+     [
+      2403,
+      "m",
+      "m"
+     ],
+     [
+      2420,
+      "m",
+      "m"
+     ],
+     [
+      2437,
+      "m",
+      "m"
+     ],
+     [
+      2454,
+      "m",
+      "m"
+     ],
+     [
+      2470,
+      "m",
+      "m"
+     ],
+     [
+      2488,
+      "m",
+      "m"
+     ],
+     [
+      2504,
+      "m",
+      "m"
+     ],
+     [
+      2520,
+      "m",
+      "m"
+     ],
+     [
+      2537,
+      "m",
+      "m"
+     ],
+     [
+      2554,
+      "m",
+      "m"
+     ],
+     [
+      2571,
+      "m",
+      "m"
+     ],
+     [
+      2587,
+      "m",
+      "m"
+     ],
+     [
+      2604,
+      "m",
+      "m"
+     ],
+     [
+      2620,
+      "m",
+      "m"
+     ],
+     [
+      2638,
+      "m",
+      "m"
+     ],
+     [
+      2654,
+      "m",
+      "m"
+     ],
+     [
+      2671,
+      "m",
+      "m"
+     ],
+     [
+      2687,
+      "m",
+      "m"
+     ],
+     [
+      2703,
+      "m",
+      "m"
+     ],
+     [
+      2721,
+      "m",
+      "m"
+     ],
+     [
+      2737,
+      "p",
+      "m"
+     ],
+     [
+      2755,
+      "p",
+      "m"
+     ],
+     [
+      2771,
+      "p",
+      "m"
+     ],
+     [
+      2787,
+      "p",
+      "m"
+     ],
+     [
+      2804,
+      "p",
+      "m"
+     ],
+     [
+      2822,
+      "p",
+      "o"
+     ],
+     [
+      2839,
+      "p",
+      "o"
+     ],
+     [
+      2854,
+      "p",
+      "o"
+     ],
+     [
+      2870,
+      "p",
+      "o"
+     ],
+     [
+      2888,
+      "p",
+      "o"
+     ]
+    ]
+   }
+  },
+  "webkit 1440": {
+   "live": {
+    "frames": 200,
+    "flips": {
+     "b1": 1,
+     "b0": 1
+    },
+    "around": [
+     [
+      2366,
+      "o",
+      "p"
+     ],
+     [
+      2382,
+      "o",
+      "p"
+     ],
+     [
+      2400,
+      "m",
+      "m"
+     ],
+     [
+      2416,
+      "m",
+      "m"
+     ],
+     [
+      2432,
+      "m",
+      "m"
+     ],
+     [
+      2448,
+      "m",
+      "m"
+     ],
+     [
+      2466,
+      "m",
+      "m"
+     ],
+     [
+      2482,
+      "m",
+      "m"
+     ],
+     [
+      2498,
+      "m",
+      "m"
+     ],
+     [
+      2515,
+      "m",
+      "m"
+     ],
+     [
+      2532,
+      "m",
+      "m"
+     ],
+     [
+      2550,
+      "m",
+      "m"
+     ],
+     [
+      2566,
+      "m",
+      "m"
+     ],
+     [
+      2583,
+      "m",
+      "m"
+     ],
+     [
+      2598,
+      "m",
+      "m"
+     ],
+     [
+      2616,
+      "m",
+      "m"
+     ],
+     [
+      2633,
+      "m",
+      "m"
+     ],
+     [
+      2648,
+      "m",
+      "m"
+     ],
+     [
+      2666,
+      "m",
+      "m"
+     ],
+     [
+      2683,
+      "m",
+      "m"
+     ],
+     [
+      2698,
+      "m",
+      "m"
+     ],
+     [
+      2716,
+      "m",
+      "m"
+     ],
+     [
+      2733,
+      "m",
+      "m"
+     ],
+     [
+      2750,
+      "p",
+      "m"
+     ],
+     [
+      2766,
+      "p",
+      "m"
+     ],
+     [
+      2782,
+      "p",
+      "m"
+     ],
+     [
+      2800,
+      "p",
+      "m"
+     ],
+     [
+      2816,
+      "p",
+      "m"
+     ],
+     [
+      2833,
+      "p",
+      "o"
+     ],
+     [
+      2850,
+      "p",
+      "o"
+     ],
+     [
+      2865,
+      "p",
+      "o"
+     ],
+     [
+      2883,
+      "p",
+      "o"
+     ],
+     [
+      2899,
+      "p",
+      "o"
+     ]
+    ]
+   }
+  }
+ }
+}

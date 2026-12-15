@@ -1,0 +1,83 @@
+{
+ "label": "before-16.1.6-b",
+ "version": "16.1.6",
+ "idle": {
+  "mb": 642,
+  "procs": 2
+ },
+ "afterSix": {
+  "mb": 2030,
+  "procs": 18
+ },
+ "afterAll": {
+  "mb": 1662,
+  "procs": 18
+ },
+ "later": [
+  {
+   "s": 60,
+   "mb": 1785,
+   "procs": 18
+  },
+  {
+   "s": 120,
+   "mb": 669,
+   "procs": 18
+  },
+  {
+   "s": 180,
+   "mb": 614,
+   "procs": 18
+  }
+ ],
+ "peakMb": 3515,
+ "pages": 46,
+ "status": {
+  "/uk": "200 /uk 16840ms",
+  "/de": "200 /de 682ms",
+  "/ae": "200 /ae 577ms",
+  "/uk/features": "200 /uk/features 2351ms",
+  "/uk/comparison/food-truck-ordering-system": "200 /uk/comparison/food-truck-ordering-system 14511ms",
+  "/admin": "200 /admin 4440ms",
+  "/fr": "200 /fr 808ms",
+  "/es": "200 /es 610ms",
+  "/it": "200 /it 600ms",
+  "/pt": "200 /pt 624ms",
+  "/nl": "200 /nl 537ms",
+  "/se": "200 /se 541ms",
+  "/dk": "200 /dk 606ms",
+  "/no": "200 /no 599ms",
+  "/pl": "200 /pl 629ms",
+  "/cz": "200 /cz 15863ms",
+  "/hu": "200 /hu 638ms",
+  "/sk": "200 /sk 535ms",
+  "/ro": "200 /ro 517ms",
+  "/hr": "200 /hr 502ms",
+  "/si": "200 /si 512ms",
+  "/fi": "200 /fi 523ms",
+  "/ee": "200 /ee 523ms",
+  "/lv": "200 /lv 521ms",
+  "/lt": "200 /lt 525ms",
+  "/gr": "200 /gr 536ms",
+  "/bg": "200 /bg 523ms",
+  "/br": "200 /br 504ms",
+  "/my": "200 /my 528ms",
+  "/jp": "200 /jp 683ms",
+  "/hk": "200 /hk 697ms",
+  "/th": "200 /th 619ms",
+  "/il": "200 /il 519ms",
+  "/tr": "200 /tr 507ms",
+  "/kr": "200 /kr 595ms",
+  "/tw": "200 /tw 602ms",
+  "/ua": "200 /ua 521ms",
+  "/kz": "200 /kz 529ms",
+  "/ge": "200 /ge 526ms",
+  "/am": "200 /am 607ms",
+  "/mn": "200 /mn 1082ms",
+  "/bd": "200 /bd 588ms",
+  "/np": "200 /np 607ms",
+  "/al": "200 /al 525ms",
+  "/mk": "200 /mk 515ms",
+  "/et": "200 /et 571ms"
+ }
+}

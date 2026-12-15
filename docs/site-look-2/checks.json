@@ -1,0 +1,2759 @@
+{
+ "host": "http://hatchgrab.localhost:3000",
+ "results": {
+  "chromium 1440": [
+   {
+    "name": "/uk/features ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/features ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/uk/features ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/faq ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/faq ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/uk/faq ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/compare ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/compare ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/uk/compare ON after clicking 8 of its buttons (inline styles re-written by the browser): no replaced colour (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/compare ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/about ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/about ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/about ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/contact ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/contact ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/contact ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/contact ON: the orange button hovered is the new hover shade #D55E1A (rgb(213, 94, 26))",
+    "ok": true
+   },
+   {
+    "name": "/terms ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/terms ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/terms ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/privacy ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/privacy ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/privacy ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/country-terms ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/country-terms ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/country-terms ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/de/terms ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/de/terms ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/de/terms ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: the orange button hovered is the new hover shade #D55E1A (rgb(213, 94, 26))",
+    "ok": true
+   },
+   {
+    "name": "/ae/features ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/ae/features ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/ae/features ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/de/features ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/de/features ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/de/features ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/features switch OFF: identical to its site-look-1 baseline (1440 × 3335; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/uk/faq switch OFF: identical to its site-look-1 baseline (1440 × 2343; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/uk/compare switch OFF: identical to its site-look-1 baseline (1440 × 1861; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/about switch OFF: identical to its site-look-1 baseline (1440 × 1413; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/contact switch OFF: identical to its site-look-1 baseline (1440 × 1582; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/terms switch OFF: identical to its site-look-1 baseline (1440 × 9881; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/privacy switch OFF: identical to its site-look-1 baseline (1440 × 8455; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/country-terms switch OFF: identical to its site-look-1 baseline (1440 × 19866; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/de/terms switch OFF: identical to its site-look-1 baseline (1440 × 11721; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system switch OFF: identical to its site-look-1 baseline (1440 × 6272; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/ae/features switch OFF: identical to its site-look-1 baseline (1440 × 3247; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "truck ordering page /trucks/test-kitchen/order with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "operator sign-in (where /dashboard sends a signed-out visitor) /login with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "kitchen screen (signed out → /login) /kds/abc123 with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "operator dashboard (signed out → /login) /dashboard with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "the live landing /uk with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/uk/features ON: CLS 0.0000 loading and scrolling to the end",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "/contact ON: CLS 0.0000 loading and scrolling to the end",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "chromium 390": [
+   {
+    "name": "/uk/features ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/features ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/uk/features ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/faq ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/faq ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/uk/faq ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/compare ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/compare ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/uk/compare ON after clicking 8 of its buttons (inline styles re-written by the browser): no replaced colour (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/compare ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/about ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/about ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/about ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/contact ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/contact ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/contact ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/terms ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/terms ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/terms ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/privacy ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/privacy ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/privacy ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/country-terms ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/country-terms ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/country-terms ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/de/terms ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/de/terms ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/de/terms ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/ae/features ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/ae/features ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/ae/features ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/de/features ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/de/features ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/de/features ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/features switch OFF: identical to its site-look-1 baseline (390 × 8496; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/uk/faq switch OFF: identical to its site-look-1 baseline (390 × 2584; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/uk/compare switch OFF: identical to its site-look-1 baseline (390 × 2160; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/about switch OFF: identical to its site-look-1 baseline (390 × 1780; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/contact switch OFF: identical to its site-look-1 baseline (390 × 1818; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/terms switch OFF: identical to its site-look-1 baseline (390 × 15404; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/privacy switch OFF: identical to its site-look-1 baseline (390 × 12235; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/country-terms switch OFF: identical to its site-look-1 baseline (390 × 33350; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/de/terms switch OFF: identical to its site-look-1 baseline (390 × 19022; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system switch OFF: identical to its site-look-1 baseline (390 × 7804; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/ae/features switch OFF: identical to its site-look-1 baseline (390 × 7745; 0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "truck ordering page /trucks/test-kitchen/order with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "operator sign-in (where /dashboard sends a signed-out visitor) /login with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "kitchen screen (signed out → /login) /kds/abc123 with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "operator dashboard (signed out → /login) /dashboard with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "the live landing /uk with the switch ON: identical to its baseline (0 differing pixels)",
+    "ok": true,
+    "detail": 0
+   },
+   {
+    "name": "/uk/features ON: CLS 0.0000 loading and scrolling to the end",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "/uk/compare ON: CLS 0.0000 loading and scrolling to the end",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: CLS 0.0000 loading and scrolling to the end",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "/uk/faq ON: CLS 0.0000 loading and scrolling to the end",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   },
+   {
+    "name": "/terms ON: CLS 0.0000 loading and scrolling to the end",
+    "ok": true,
+    "detail": {
+     "cls": 0,
+     "shifts": []
+    }
+   }
+  ],
+  "webkit 1440": [
+   {
+    "name": "/uk/features ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/features ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/uk/features ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/faq ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/faq ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/uk/faq ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/compare ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/compare ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/uk/compare ON after clicking 8 of its buttons (inline styles re-written by the browser): no replaced colour (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/compare ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/about ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/about ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/about ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/contact ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/contact ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/contact ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/contact ON: the orange button hovered is the new hover shade #D55E1A (rgb(213, 94, 26))",
+    "ok": true
+   },
+   {
+    "name": "/terms ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/terms ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/terms ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/privacy ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/privacy ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/privacy ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/country-terms ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/country-terms ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/country-terms ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/de/terms ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/de/terms ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/de/terms ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: the orange button hovered is the new hover shade #D55E1A (rgb(213, 94, 26))",
+    "ok": true
+   },
+   {
+    "name": "/ae/features ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/ae/features ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/ae/features ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/de/features ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/de/features ON: no sideways scroll (1440 ≤ 1440)",
+    "ok": true
+   },
+   {
+    "name": "/de/features ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   }
+  ],
+  "webkit 390": [
+   {
+    "name": "/uk/features ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/features ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/uk/features ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/faq ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/faq ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/uk/faq ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/compare ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/compare ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/uk/compare ON after clicking 8 of its buttons (inline styles re-written by the browser): no replaced colour (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/compare ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/about ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/about ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/about ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/contact ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/contact ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/contact ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/terms ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/terms ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/terms ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/privacy ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/privacy ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/privacy ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/country-terms ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/country-terms ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/country-terms ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/de/terms ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/de/terms ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/de/terms ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/uk/comparison/food-truck-ordering-system ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/ae/features ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/ae/features ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/ae/features ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   },
+   {
+    "name": "/de/features ON (switch on): no rendered colour is #EF8B2C or another replaced colour (0 found)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "/de/features ON: no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "/de/features ON: text greys --ink / --ink-soft / --ink-faint / --hero-grey = #4B5563 / #6B7280 / #9CA3AF / #4B5563",
+    "ok": true,
+    "detail": [
+     "#4B5563",
+     "#6B7280",
+     "#9CA3AF",
+     "#4B5563"
+    ]
+   }
+  ],
+  "chromium features 390": [
+   {
+    "name": "34 feature rows: each a button with aria-expanded, a 16px grey (#6B7280) \"+\" (2 strokes) in a 24 × 24 box at the row's left (start), before the name, visible; money rows carry no mark (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "tap: \"+\" (bar 1) → open \"−\" (bar 0, aria-expanded true, description shown true) → closed \"+\" (bar 1); transition 0.15s",
+    "ok": true,
+    "detail": {
+     "s0": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     },
+     "s1": {
+      "expanded": "true",
+      "scaleY": 0,
+      "dur": "0.15s",
+      "panel": true
+     },
+     "s2": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     }
+    }
+   },
+   {
+    "name": "keyboard: Enter opens (true, bar 0), Space closes (false, bar 1)",
+    "ok": true
+   },
+   {
+    "name": "\"coming soon\" pills: \"Coming soon\", 6 / 6px apart (≥ 4), words inside (true), fully rounded (true)",
+    "ok": true,
+    "detail": {
+     "text": "Coming soon",
+     "gaps": [
+      6,
+      6
+     ],
+     "spill": false,
+     "round": true
+    }
+   },
+   {
+    "name": "the trial note: no emoji (\"Your 3-month free trial includes everything.\"), 18px below the words above it (≤ 20)",
+    "ok": true,
+    "detail": {
+     "text": "Your 3-month free trial includes everything.",
+     "gap": 18
+    }
+   },
+   {
+    "name": "the hint: \"Tap a feature to see what it does.\"",
+    "ok": true
+   },
+   {
+    "name": "Decision 1B: the phone row reads \"Messenger & Instagram replies\" (the desktop table keeps \"Messenger & Instagram auto-replies\"); every English name in two lines at 390 (over two: none)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "reduced motion: no transition (0s)",
+    "ok": true
+   }
+  ],
+  "chromium features rtl 390": [
+   {
+    "name": "34 feature rows: each a button with aria-expanded, a 16px grey (#6B7280) \"+\" (2 strokes) in a 24 × 24 box at the row's right (start, RTL), before the name, visible; money rows carry no mark (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "tap: \"+\" (bar 1) → open \"−\" (bar 0, aria-expanded true, description shown true) → closed \"+\" (bar 1); transition 0.15s",
+    "ok": true,
+    "detail": {
+     "s0": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     },
+     "s1": {
+      "expanded": "true",
+      "scaleY": 0,
+      "dur": "0.15s",
+      "panel": true
+     },
+     "s2": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     }
+    }
+   },
+   {
+    "name": "keyboard: Enter opens (true, bar 0), Space closes (false, bar 1)",
+    "ok": true
+   },
+   {
+    "name": "\"coming soon\" pills: \"قريبًا\", 23.1 / 23.1px apart (≥ 4), words inside (true), fully rounded (true)",
+    "ok": true,
+    "detail": {
+     "text": "قريبًا",
+     "gaps": [
+      23.1,
+      23.1
+     ],
+     "spill": false,
+     "round": true
+    }
+   },
+   {
+    "name": "the trial note: no emoji (\"تجربتك المجانية لمدة 3 أشهر تشمل كل شيء.\"), 18px below the words above it (≤ 20)",
+    "ok": true,
+    "detail": {
+     "text": "تجربتك المجانية لمدة 3 أشهر تشمل كل شيء.",
+     "gap": 18
+    }
+   },
+   {
+    "name": "no sideways scroll (390 ≤ 390)",
+    "ok": true
+   }
+  ],
+  "chromium features pseudo 390": [
+   {
+    "name": "34 feature rows: each a button with aria-expanded, a 16px grey (#6B7280) \"+\" (2 strokes) in a 24 × 24 box at the row's left (start), before the name, visible; money rows carry no mark (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "tap: \"+\" (bar 1) → open \"−\" (bar 0, aria-expanded true, description shown true) → closed \"+\" (bar 1); transition 0.15s",
+    "ok": true,
+    "detail": {
+     "s0": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     },
+     "s1": {
+      "expanded": "true",
+      "scaleY": 0,
+      "dur": "0.15s",
+      "panel": true
+     },
+     "s2": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     }
+    }
+   },
+   {
+    "name": "keyboard: Enter opens (true, bar 0), Space closes (false, bar 1)",
+    "ok": true
+   },
+   {
+    "name": "the trial note (pseudo): no emoji (\"[Ýöûŕ 3-ɱöñţĥ ƒŕéé ţŕîåļ îñçļûðéš éṽéŕýţ\")",
+    "ok": true
+   },
+   {
+    "name": "no sideways scroll (390 ≤ 390)",
+    "ok": true
+   }
+  ],
+  "chromium features 320": [
+   {
+    "name": "34 feature rows: each a button with aria-expanded, a 16px grey (#6B7280) \"+\" (2 strokes) in a 24 × 24 box at the row's left (start), before the name, visible; money rows carry no mark (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "tap: \"+\" (bar 1) → open \"−\" (bar 0, aria-expanded true, description shown true) → closed \"+\" (bar 1); transition 0.15s",
+    "ok": true,
+    "detail": {
+     "s0": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     },
+     "s1": {
+      "expanded": "true",
+      "scaleY": 0,
+      "dur": "0.15s",
+      "panel": true
+     },
+     "s2": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     }
+    }
+   },
+   {
+    "name": "keyboard: Enter opens (true, bar 0), Space closes (false, bar 1)",
+    "ok": true
+   },
+   {
+    "name": "the trial note: no emoji (\"Your 3-month free trial includes everything.\"), 18px below the words above it (≤ 20)",
+    "ok": true,
+    "detail": {
+     "text": "Your 3-month free trial includes everything.",
+     "gap": 18
+    }
+   },
+   {
+    "name": "no sideways scroll (320 ≤ 320)",
+    "ok": true
+   }
+  ],
+  "chromium features de 390": [
+   {
+    "name": "34 feature rows: each a button with aria-expanded, a 16px grey (#6B7280) \"+\" (2 strokes) in a 24 × 24 box at the row's left (start), before the name, visible; money rows carry no mark (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "tap: \"+\" (bar 1) → open \"−\" (bar 0, aria-expanded true, description shown true) → closed \"+\" (bar 1); transition 0.15s",
+    "ok": true,
+    "detail": {
+     "s0": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     },
+     "s1": {
+      "expanded": "true",
+      "scaleY": 0,
+      "dur": "0.15s",
+      "panel": true
+     },
+     "s2": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     }
+    }
+   },
+   {
+    "name": "keyboard: Enter opens (true, bar 0), Space closes (false, bar 1)",
+    "ok": true
+   },
+   {
+    "name": "\"coming soon\" pills: \"Demnächst\", 6.6 / 6.6px apart (≥ 4), words inside (true), fully rounded (true)",
+    "ok": true,
+    "detail": {
+     "text": "Demnächst",
+     "gaps": [
+      6.6,
+      6.6
+     ],
+     "spill": false,
+     "round": true
+    }
+   },
+   {
+    "name": "the trial note: no emoji (\"Ihre 3-monatige kostenlose Testphase umfasst alles.\"), 18px below the words above it (≤ 20)",
+    "ok": true,
+    "detail": {
+     "text": "Ihre 3-monatige kostenlose Testphase umfasst alles.",
+     "gap": 18
+    }
+   },
+   {
+    "name": "no sideways scroll (390 ≤ 390)",
+    "ok": true
+   }
+  ],
+  "chromium features de 320": [
+   {
+    "name": "34 feature rows: each a button with aria-expanded, a 16px grey (#6B7280) \"+\" (2 strokes) in a 24 × 24 box at the row's left (start), before the name, visible; money rows carry no mark (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "tap: \"+\" (bar 1) → open \"−\" (bar 0, aria-expanded true, description shown true) → closed \"+\" (bar 1); transition 0.15s",
+    "ok": true,
+    "detail": {
+     "s0": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     },
+     "s1": {
+      "expanded": "true",
+      "scaleY": 0,
+      "dur": "0.15s",
+      "panel": true
+     },
+     "s2": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     }
+    }
+   },
+   {
+    "name": "keyboard: Enter opens (true, bar 0), Space closes (false, bar 1)",
+    "ok": true
+   },
+   {
+    "name": "the trial note: no emoji (\"Ihre 3-monatige kostenlose Testphase umfasst alles.\"), 18px below the words above it (≤ 20)",
+    "ok": true,
+    "detail": {
+     "text": "Ihre 3-monatige kostenlose Testphase umfasst alles.",
+     "gap": 18
+    }
+   },
+   {
+    "name": "Decision 3B: below 360px the long word \"Demnächst\" drops its outline (rgba(0, 0, 0, 0)) and stays inside its column (true)",
+    "ok": true,
+    "detail": {
+     "border": "rgba(0, 0, 0, 0)",
+     "spill": false,
+     "text": "Demnächst"
+    }
+   },
+   {
+    "name": "no sideways scroll (320 ≤ 320)",
+    "ok": true
+   }
+  ],
+  "webkit features 390": [
+   {
+    "name": "34 feature rows: each a button with aria-expanded, a 16px grey (#6B7280) \"+\" (2 strokes) in a 24 × 24 box at the row's left (start), before the name, visible; money rows carry no mark (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "tap: \"+\" (bar 1) → open \"−\" (bar 0, aria-expanded true, description shown true) → closed \"+\" (bar 1); transition 0.15s",
+    "ok": true,
+    "detail": {
+     "s0": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     },
+     "s1": {
+      "expanded": "true",
+      "scaleY": 0,
+      "dur": "0.15s",
+      "panel": true
+     },
+     "s2": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     }
+    }
+   },
+   {
+    "name": "keyboard: Enter opens (true, bar 0), Space closes (false, bar 1)",
+    "ok": true
+   },
+   {
+    "name": "\"coming soon\" pills: \"Coming soon\", 6 / 6px apart (≥ 4), words inside (true), fully rounded (true)",
+    "ok": true,
+    "detail": {
+     "text": "Coming soon",
+     "gaps": [
+      6,
+      6
+     ],
+     "spill": false,
+     "round": true
+    }
+   },
+   {
+    "name": "the trial note: no emoji (\"Your 3-month free trial includes everything.\"), 18px below the words above it (≤ 20)",
+    "ok": true,
+    "detail": {
+     "text": "Your 3-month free trial includes everything.",
+     "gap": 18
+    }
+   },
+   {
+    "name": "the hint: \"Tap a feature to see what it does.\"",
+    "ok": true
+   },
+   {
+    "name": "Decision 1B: the phone row reads \"Messenger & Instagram replies\" (the desktop table keeps \"Messenger & Instagram auto-replies\"); every English name in two lines at 390 (over two: none)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "no sideways scroll (390 ≤ 390)",
+    "ok": true
+   },
+   {
+    "name": "reduced motion: no transition (0s)",
+    "ok": true
+   }
+  ],
+  "webkit features rtl 390": [
+   {
+    "name": "34 feature rows: each a button with aria-expanded, a 16px grey (#6B7280) \"+\" (2 strokes) in a 24 × 24 box at the row's right (start, RTL), before the name, visible; money rows carry no mark (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "tap: \"+\" (bar 1) → open \"−\" (bar 0, aria-expanded true, description shown true) → closed \"+\" (bar 1); transition 0.15s",
+    "ok": true,
+    "detail": {
+     "s0": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     },
+     "s1": {
+      "expanded": "true",
+      "scaleY": 0,
+      "dur": "0.15s",
+      "panel": true
+     },
+     "s2": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     }
+    }
+   },
+   {
+    "name": "keyboard: Enter opens (true, bar 0), Space closes (false, bar 1)",
+    "ok": true
+   },
+   {
+    "name": "\"coming soon\" pills: \"قريبًا\", 23.1 / 23.1px apart (≥ 4), words inside (true), fully rounded (true)",
+    "ok": true,
+    "detail": {
+     "text": "قريبًا",
+     "gaps": [
+      23.1,
+      23.1
+     ],
+     "spill": false,
+     "round": true
+    }
+   },
+   {
+    "name": "the trial note: no emoji (\"تجربتك المجانية لمدة 3 أشهر تشمل كل شيء.\"), 18px below the words above it (≤ 20)",
+    "ok": true,
+    "detail": {
+     "text": "تجربتك المجانية لمدة 3 أشهر تشمل كل شيء.",
+     "gap": 18
+    }
+   },
+   {
+    "name": "no sideways scroll (390 ≤ 390)",
+    "ok": true
+   }
+  ],
+  "webkit features pseudo 390": [
+   {
+    "name": "34 feature rows: each a button with aria-expanded, a 16px grey (#6B7280) \"+\" (2 strokes) in a 24 × 24 box at the row's left (start), before the name, visible; money rows carry no mark (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "tap: \"+\" (bar 1) → open \"−\" (bar 0, aria-expanded true, description shown true) → closed \"+\" (bar 1); transition 0.15s",
+    "ok": true,
+    "detail": {
+     "s0": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     },
+     "s1": {
+      "expanded": "true",
+      "scaleY": 0,
+      "dur": "0.15s",
+      "panel": true
+     },
+     "s2": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     }
+    }
+   },
+   {
+    "name": "keyboard: Enter opens (true, bar 0), Space closes (false, bar 1)",
+    "ok": true
+   },
+   {
+    "name": "the trial note (pseudo): no emoji (\"[Ýöûŕ 3-ɱöñţĥ ƒŕéé ţŕîåļ îñçļûðéš éṽéŕýţ\")",
+    "ok": true
+   },
+   {
+    "name": "no sideways scroll (390 ≤ 390)",
+    "ok": true
+   }
+  ],
+  "webkit features 320": [
+   {
+    "name": "34 feature rows: each a button with aria-expanded, a 16px grey (#6B7280) \"+\" (2 strokes) in a 24 × 24 box at the row's left (start), before the name, visible; money rows carry no mark (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "tap: \"+\" (bar 1) → open \"−\" (bar 0, aria-expanded true, description shown true) → closed \"+\" (bar 1); transition 0.15s",
+    "ok": true,
+    "detail": {
+     "s0": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     },
+     "s1": {
+      "expanded": "true",
+      "scaleY": 0,
+      "dur": "0.15s",
+      "panel": true
+     },
+     "s2": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     }
+    }
+   },
+   {
+    "name": "keyboard: Enter opens (true, bar 0), Space closes (false, bar 1)",
+    "ok": true
+   },
+   {
+    "name": "the trial note: no emoji (\"Your 3-month free trial includes everything.\"), 18px below the words above it (≤ 20)",
+    "ok": true,
+    "detail": {
+     "text": "Your 3-month free trial includes everything.",
+     "gap": 18
+    }
+   },
+   {
+    "name": "no sideways scroll (320 ≤ 320)",
+    "ok": true
+   }
+  ],
+  "webkit features de 390": [
+   {
+    "name": "34 feature rows: each a button with aria-expanded, a 16px grey (#6B7280) \"+\" (2 strokes) in a 24 × 24 box at the row's left (start), before the name, visible; money rows carry no mark (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "tap: \"+\" (bar 1) → open \"−\" (bar 0, aria-expanded true, description shown true) → closed \"+\" (bar 1); transition 0.15s",
+    "ok": true,
+    "detail": {
+     "s0": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     },
+     "s1": {
+      "expanded": "true",
+      "scaleY": 0,
+      "dur": "0.15s",
+      "panel": true
+     },
+     "s2": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     }
+    }
+   },
+   {
+    "name": "keyboard: Enter opens (true, bar 0), Space closes (false, bar 1)",
+    "ok": true
+   },
+   {
+    "name": "\"coming soon\" pills: \"Demnächst\", 6.6 / 6.6px apart (≥ 4), words inside (true), fully rounded (true)",
+    "ok": true,
+    "detail": {
+     "text": "Demnächst",
+     "gaps": [
+      6.6,
+      6.6
+     ],
+     "spill": false,
+     "round": true
+    }
+   },
+   {
+    "name": "the trial note: no emoji (\"Ihre 3-monatige kostenlose Testphase umfasst alles.\"), 18px below the words above it (≤ 20)",
+    "ok": true,
+    "detail": {
+     "text": "Ihre 3-monatige kostenlose Testphase umfasst alles.",
+     "gap": 18
+    }
+   },
+   {
+    "name": "no sideways scroll (390 ≤ 390)",
+    "ok": true
+   }
+  ],
+  "webkit features de 320": [
+   {
+    "name": "34 feature rows: each a button with aria-expanded, a 16px grey (#6B7280) \"+\" (2 strokes) in a 24 × 24 box at the row's left (start), before the name, visible; money rows carry no mark (0)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "tap: \"+\" (bar 1) → open \"−\" (bar 0, aria-expanded true, description shown true) → closed \"+\" (bar 1); transition 0.15s",
+    "ok": true,
+    "detail": {
+     "s0": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     },
+     "s1": {
+      "expanded": "true",
+      "scaleY": 0,
+      "dur": "0.15s",
+      "panel": true
+     },
+     "s2": {
+      "expanded": "false",
+      "scaleY": 1,
+      "dur": "0.15s",
+      "panel": false
+     }
+    }
+   },
+   {
+    "name": "keyboard: Enter opens (true, bar 0), Space closes (false, bar 1)",
+    "ok": true
+   },
+   {
+    "name": "the trial note: no emoji (\"Ihre 3-monatige kostenlose Testphase umfasst alles.\"), 18px below the words above it (≤ 20)",
+    "ok": true,
+    "detail": {
+     "text": "Ihre 3-monatige kostenlose Testphase umfasst alles.",
+     "gap": 18
+    }
+   },
+   {
+    "name": "Decision 3B: below 360px the long word \"Demnächst\" drops its outline (rgba(0, 0, 0, 0)) and stays inside its column (true)",
+    "ok": true,
+    "detail": {
+     "border": "rgba(0, 0, 0, 0)",
+     "spill": false,
+     "text": "Demnächst"
+    }
+   },
+   {
+    "name": "no sideways scroll (320 ≤ 320)",
+    "ok": true
+   }
+  ],
+  "chromium features 1440": [
+   {
+    "name": "the trial note: 42px below the lede as before (42), no emoji (\"Your 3-month free trial includes everything.\")",
+    "ok": true,
+    "detail": {
+     "gap": 42,
+     "text": "Your 3-month free trial includes everything."
+    }
+   }
+  ]
+ },
+ "evidence": {
+  "remaining": {
+   "chromium 1440 /uk/features": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-top p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-right p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-bottom p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-left p.features-table-module__htYU6W__note": 1,
+    "body navy #0F2440 border-bottom div.pt-row.pt-head": 1,
+    "body navy #0F2440 color span.pt-col-name": 2,
+    "body orange #F26B1D color span.pt-col-price": 3,
+    "body orange #FEF0E8 background div.pt-col.pt-hl": 1,
+    "body orange #F26B1D color span.pt-col-name": 1,
+    "body orange #F26B1D color div.pt-label": 4,
+    "body orange #FDE4D6 background div.pt-hl": 4,
+    "body navy #0F2440 color span.pt-name": 35,
+    "body orange #FEF0E8 background div.pt-cell.pt-hl": 37,
+    "body orange #F26B1D color span.pt-yes": 84,
+    "body navy #0F2440 color span.": 2
+   },
+   "chromium 390 /uk/features": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-top p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-right p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-bottom p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-left p.features-table-module__htYU6W__note": 1,
+    "body navy #0F2440 border-bottom div.features-table-module__htYU6W__head": 1,
+    "body navy #0F2440 color span.features-table-module__htYU6W__planName": 3,
+    "body orange #F26B1D color span.features-table-module__htYU6W__planPrice": 3,
+    "body orange #F26B1D color h2.features-table-module__htYU6W__groupLabel": 4,
+    "body navy #0F2440 color span.features-table-module__htYU6W__name": 35,
+    "body orange #F26B1D color span.features-table-module__htYU6W__yes": 84,
+    "body navy #0F2440 color span.": 2,
+    "body orange #FACAAD border-top span.features-table-module__htYU6W__soon": 14,
+    "body orange #FACAAD border-right span.features-table-module__htYU6W__soon": 14,
+    "body orange #FACAAD border-bottom span.features-table-module__htYU6W__soon": 14,
+    "body orange #FACAAD border-left span.features-table-module__htYU6W__soon": 14
+   },
+   "chromium 1440 /uk/faq": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color summary.": 24,
+    "body orange #F26B1D color summary.::after": 24
+   },
+   "chromium 390 /uk/faq": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color summary.": 24,
+    "body orange #F26B1D color summary.::after": 24
+   },
+   "chromium 1440 /uk/compare": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body navy #0F2440 color h1.mt-2.text-3xl": 1,
+    "body orange #F26B1D color span.": 1,
+    "body navy #0F2440 color p.text-base.font-bold": 4,
+    "body orange #F26B1D background button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-top button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-right button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-bottom button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-left button.min-w-0.flex-1": 1,
+    "body navy #0F2440 color span.text-3xl.font-black": 1,
+    "body navy #0F2440 color p.mt-1.text-2xl": 1,
+    "body orange #F26B1D color button.text-sm.font-semibold": 2,
+    "body orange #F26B1D decoration button.text-sm.font-semibold": 2,
+    "body navy #0F2440 color button.flex-1.rounded-md": 1,
+    "body navy #0F172A shadow0 button.flex-1.rounded-md": 1,
+    "body orange #F26B1D background button.inline-block.cursor-pointer": 1
+   },
+   "chromium 1440 /uk/compare (after clicks)": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body navy #0F2440 color h1.mt-2.text-3xl": 1,
+    "body orange #F26B1D color span.": 1,
+    "body navy #0F2440 color p.text-base.font-bold": 4,
+    "body orange #F26B1D background button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-top button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-right button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-bottom button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-left button.min-w-0.flex-1": 3,
+    "body navy #0F2440 color span.text-3xl.font-black": 1,
+    "body navy #0F2440 color p.mt-1.text-2xl": 1,
+    "body orange #F26B1D color button.text-sm.font-semibold": 2,
+    "body orange #F26B1D decoration button.text-sm.font-semibold": 2,
+    "body orange #F26B1D border-top div.overflow-hidden.rounded-2xl": 1,
+    "body orange #F26B1D border-right div.overflow-hidden.rounded-2xl": 1,
+    "body orange #F26B1D border-bottom div.overflow-hidden.rounded-2xl": 1,
+    "body orange #F26B1D border-left div.overflow-hidden.rounded-2xl": 1,
+    "body navy #0F2440 color p.text-lg.font-semibold": 1,
+    "body orange #F26B1D color p.mt-1.font-black": 1,
+    "body navy #0F2440 color p.text-base.font-semibold": 1,
+    "body orange #F26B1D background button.inline-block.cursor-pointer": 2,
+    "body orange #FFF7EE background p.px-6.py-3": 1,
+    "body navy #0F2440 color span.font-bold": 1,
+    "body orange #F26B1D color span.shrink-0.tabular-nums": 1,
+    "body orange #F26B1D background button.w-full.bg-[var(--orange)]": 1
+   },
+   "chromium 390 /uk/compare": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body navy #0F2440 color h1.mt-2.text-3xl": 1,
+    "body orange #F26B1D color span.": 1,
+    "body navy #0F2440 color p.text-base.font-bold": 4,
+    "body orange #F26B1D background button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-top button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-right button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-bottom button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-left button.min-w-0.flex-1": 1,
+    "body navy #0F2440 color span.text-3xl.font-black": 1,
+    "body navy #0F2440 color p.mt-1.text-2xl": 1,
+    "body orange #F26B1D color button.text-sm.font-semibold": 2,
+    "body orange #F26B1D decoration button.text-sm.font-semibold": 2,
+    "body navy #0F2440 color button.flex-1.rounded-md": 1,
+    "body navy #0F172A shadow0 button.flex-1.rounded-md": 1,
+    "body orange #F26B1D background button.inline-block.cursor-pointer": 1
+   },
+   "chromium 390 /uk/compare (after clicks)": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body navy #0F2440 color h1.mt-2.text-3xl": 1,
+    "body orange #F26B1D color span.": 1,
+    "body navy #0F2440 color p.text-base.font-bold": 4,
+    "body orange #F26B1D background button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-top button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-right button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-bottom button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-left button.min-w-0.flex-1": 3,
+    "body navy #0F2440 color span.text-3xl.font-black": 1,
+    "body navy #0F2440 color p.mt-1.text-2xl": 1,
+    "body orange #F26B1D color button.text-sm.font-semibold": 2,
+    "body orange #F26B1D decoration button.text-sm.font-semibold": 2,
+    "body orange #F26B1D border-top div.overflow-hidden.rounded-2xl": 1,
+    "body orange #F26B1D border-right div.overflow-hidden.rounded-2xl": 1,
+    "body orange #F26B1D border-bottom div.overflow-hidden.rounded-2xl": 1,
+    "body orange #F26B1D border-left div.overflow-hidden.rounded-2xl": 1,
+    "body navy #0F2440 color p.text-lg.font-semibold": 1,
+    "body orange #F26B1D color p.mt-1.font-black": 1,
+    "body navy #0F2440 color p.text-base.font-semibold": 1,
+    "body orange #F26B1D background button.inline-block.cursor-pointer": 2,
+    "body orange #FFF7EE background p.px-6.py-3": 1,
+    "body navy #0F2440 color span.font-bold": 1,
+    "body orange #F26B1D color span.shrink-0.tabular-nums": 1,
+    "body orange #F26B1D background button.w-full.bg-[var(--orange)]": 1
+   },
+   "chromium 1440 /about": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1
+   },
+   "chromium 390 /about": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1
+   },
+   "chromium 1440 /contact": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 border-top div.does-item": 2,
+    "body navy #0F2440 color h3.": 2,
+    "body navy #0F2440 color label.": 5,
+    "body orange #F26B1D background button.btn.btn-primary": 1
+   },
+   "chromium 390 /contact": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 border-top div.does-item": 2,
+    "body navy #0F2440 color h3.": 2,
+    "body navy #0F2440 color label.": 5,
+    "body orange #F26B1D background button.btn.btn-primary": 1
+   },
+   "chromium 1440 /terms": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1
+   },
+   "chromium 390 /terms": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4
+   },
+   "chromium 1440 /privacy": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1
+   },
+   "chromium 390 /privacy": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4
+   },
+   "chromium 1440 /country-terms": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1
+   },
+   "chromium 390 /country-terms": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4
+   },
+   "chromium 1440 /de/terms": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1
+   },
+   "chromium 390 /de/terms": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4
+   },
+   "chromium 1440 /uk/comparison/food-truck-ordering-system": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body orange #F26B1D color a.": 67,
+    "body orange #F26B1D decoration a.": 67,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color h2.": 8,
+    "body navy #0F2440 color h3.": 10,
+    "body navy #0F2440 color th.": 12,
+    "body orange #F26B1D color th.cmp-us": 1,
+    "body orange #FEF0E8 background th.cmp-us": 1,
+    "body navy #0F2440 color span.": 3,
+    "body orange #FEF0E8 background td.cmp-us": 11,
+    "body orange #F26B1D color span.cmp-v.cmp-v-partial": 8,
+    "body orange #F26B1D color span.": 8,
+    "body navy #0F2440 color dt.": 11,
+    "body navy #0F2440 color summary.": 7,
+    "body orange #FEF0E8 background section.cmp-cta": 1,
+    "body orange #FACAAD border-top section.cmp-cta": 1,
+    "body orange #FACAAD border-right section.cmp-cta": 1,
+    "body orange #FACAAD border-bottom section.cmp-cta": 1,
+    "body orange #FACAAD border-left section.cmp-cta": 1,
+    "body orange #F26B1D background button.btn.btn-primary": 1
+   },
+   "chromium 390 /uk/comparison/food-truck-ordering-system": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body orange #F26B1D color a.": 67,
+    "body orange #F26B1D decoration a.": 67,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color h2.": 8,
+    "body navy #0F2440 color h3.": 10,
+    "body navy #0F2440 color th.": 12,
+    "body orange #F26B1D color th.cmp-us": 1,
+    "body orange #FEF0E8 background th.cmp-us": 1,
+    "body navy #0F2440 color span.": 3,
+    "body orange #FEF0E8 background td.cmp-us": 11,
+    "body orange #F26B1D color span.cmp-v.cmp-v-partial": 8,
+    "body orange #F26B1D color span.": 8,
+    "body navy #0F2440 color dt.": 11,
+    "body navy #0F2440 color summary.": 7,
+    "body orange #FEF0E8 background section.cmp-cta": 1,
+    "body orange #FACAAD border-top section.cmp-cta": 1,
+    "body orange #FACAAD border-right section.cmp-cta": 1,
+    "body orange #FACAAD border-bottom section.cmp-cta": 1,
+    "body orange #FACAAD border-left section.cmp-cta": 1,
+    "body orange #F26B1D background button.btn.btn-primary": 1
+   },
+   "chromium 1440 /ae/features": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-top p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-right p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-bottom p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-left p.features-table-module__htYU6W__note": 1,
+    "body navy #0F2440 border-bottom div.pt-row.pt-head": 1,
+    "body navy #0F2440 color span.pt-col-name": 2,
+    "body orange #F26B1D color span.pt-col-price": 3,
+    "body orange #FEF0E8 background div.pt-col.pt-hl": 1,
+    "body orange #F26B1D color span.pt-col-name": 1,
+    "body orange #F26B1D color div.pt-label": 4,
+    "body orange #FDE4D6 background div.pt-hl": 4,
+    "body navy #0F2440 color span.pt-name": 35,
+    "body orange #FEF0E8 background div.pt-cell.pt-hl": 37,
+    "body orange #F26B1D color span.pt-yes": 84,
+    "body navy #0F2440 color span.": 2
+   },
+   "chromium 390 /ae/features": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-top p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-right p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-bottom p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-left p.features-table-module__htYU6W__note": 1,
+    "body navy #0F2440 border-bottom div.features-table-module__htYU6W__head": 1,
+    "body navy #0F2440 color span.features-table-module__htYU6W__planName": 3,
+    "body orange #F26B1D color span.features-table-module__htYU6W__planPrice": 3,
+    "body orange #F26B1D color h2.features-table-module__htYU6W__groupLabel": 4,
+    "body navy #0F2440 color span.features-table-module__htYU6W__name": 35,
+    "body orange #F26B1D color span.features-table-module__htYU6W__yes": 84,
+    "body navy #0F2440 color span.": 2,
+    "body orange #FACAAD border-top span.features-table-module__htYU6W__soon": 14,
+    "body orange #FACAAD border-right span.features-table-module__htYU6W__soon": 14,
+    "body orange #FACAAD border-bottom span.features-table-module__htYU6W__soon": 14,
+    "body orange #FACAAD border-left span.features-table-module__htYU6W__soon": 14
+   },
+   "chromium 1440 /de/features": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-top p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-right p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-bottom p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-left p.features-table-module__htYU6W__note": 1,
+    "body navy #0F2440 border-bottom div.pt-row.pt-head": 1,
+    "body navy #0F2440 color span.pt-col-name": 2,
+    "body orange #F26B1D color span.pt-col-price": 3,
+    "body orange #FEF0E8 background div.pt-col.pt-hl": 1,
+    "body orange #F26B1D color span.pt-col-name": 1,
+    "body orange #F26B1D color div.pt-label": 4,
+    "body orange #FDE4D6 background div.pt-hl": 4,
+    "body navy #0F2440 color span.pt-name": 35,
+    "body orange #FEF0E8 background div.pt-cell.pt-hl": 37,
+    "body orange #F26B1D color span.pt-yes": 84,
+    "body navy #0F2440 color span.": 2
+   },
+   "chromium 390 /de/features": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-top p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-right p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-bottom p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-left p.features-table-module__htYU6W__note": 1,
+    "body navy #0F2440 border-bottom div.features-table-module__htYU6W__head": 1,
+    "body navy #0F2440 color span.features-table-module__htYU6W__planName": 3,
+    "body orange #F26B1D color span.features-table-module__htYU6W__planPrice": 3,
+    "body orange #F26B1D color h2.features-table-module__htYU6W__groupLabel": 4,
+    "body navy #0F2440 color span.features-table-module__htYU6W__name": 35,
+    "body orange #F26B1D color span.features-table-module__htYU6W__yes": 84,
+    "body navy #0F2440 color span.": 2,
+    "body orange #FACAAD border-top span.features-table-module__htYU6W__soon.features-table-module__htYU6W__soonLong": 14,
+    "body orange #FACAAD border-right span.features-table-module__htYU6W__soon.features-table-module__htYU6W__soonLong": 14,
+    "body orange #FACAAD border-bottom span.features-table-module__htYU6W__soon.features-table-module__htYU6W__soonLong": 14,
+    "body orange #FACAAD border-left span.features-table-module__htYU6W__soon.features-table-module__htYU6W__soonLong": 14
+   },
+   "webkit 1440 /uk/features": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-top p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-right p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-bottom p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-left p.features-table-module__htYU6W__note": 1,
+    "body navy #0F2440 border-bottom div.pt-row.pt-head": 1,
+    "body navy #0F2440 color span.pt-col-name": 2,
+    "body orange #F26B1D color span.pt-col-price": 3,
+    "body orange #FEF0E8 background div.pt-col.pt-hl": 1,
+    "body orange #F26B1D color span.pt-col-name": 1,
+    "body orange #F26B1D color div.pt-label": 4,
+    "body orange #FDE4D6 background div.pt-hl": 4,
+    "body navy #0F2440 color span.pt-name": 35,
+    "body orange #FEF0E8 background div.pt-cell.pt-hl": 37,
+    "body orange #F26B1D color span.pt-yes": 84,
+    "body navy #0F2440 color span.": 2
+   },
+   "webkit 390 /uk/features": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-top p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-right p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-bottom p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-left p.features-table-module__htYU6W__note": 1,
+    "body navy #0F2440 border-bottom div.features-table-module__htYU6W__head": 1,
+    "body navy #0F2440 color span.features-table-module__htYU6W__planName": 3,
+    "body orange #F26B1D color span.features-table-module__htYU6W__planPrice": 3,
+    "body orange #F26B1D color h2.features-table-module__htYU6W__groupLabel": 4,
+    "body navy #0F2440 color span.features-table-module__htYU6W__name": 35,
+    "body orange #F26B1D color span.features-table-module__htYU6W__yes": 84,
+    "body navy #0F2440 color span.": 2,
+    "body orange #FACAAD border-top span.features-table-module__htYU6W__soon": 14,
+    "body orange #FACAAD border-right span.features-table-module__htYU6W__soon": 14,
+    "body orange #FACAAD border-bottom span.features-table-module__htYU6W__soon": 14,
+    "body orange #FACAAD border-left span.features-table-module__htYU6W__soon": 14
+   },
+   "webkit 1440 /uk/faq": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color summary.": 24,
+    "body orange #F26B1D color summary.::after": 24
+   },
+   "webkit 390 /uk/faq": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color summary.": 24,
+    "body orange #F26B1D color summary.::after": 24
+   },
+   "webkit 1440 /uk/compare": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body navy #0F2440 color h1.mt-2.text-3xl": 1,
+    "body orange #F26B1D color span.": 1,
+    "body navy #0F2440 color p.text-base.font-bold": 4,
+    "body orange #F26B1D background button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-top button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-right button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-bottom button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-left button.min-w-0.flex-1": 1,
+    "body navy #0F2440 color span.text-3xl.font-black": 1,
+    "body navy #0F2440 color p.mt-1.text-2xl": 1,
+    "body orange #F26B1D color button.text-sm.font-semibold": 2,
+    "body orange #F26B1D decoration button.text-sm.font-semibold": 2,
+    "body navy #0F2440 color button.flex-1.rounded-md": 1,
+    "body navy #0F172A shadow0 button.flex-1.rounded-md": 1,
+    "body orange #F26B1D background button.inline-block.cursor-pointer": 1
+   },
+   "webkit 1440 /uk/compare (after clicks)": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body navy #0F2440 color h1.mt-2.text-3xl": 1,
+    "body orange #F26B1D color span.": 1,
+    "body navy #0F2440 color p.text-base.font-bold": 4,
+    "body orange #F26B1D background button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-top button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-right button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-bottom button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-left button.min-w-0.flex-1": 3,
+    "body navy #0F2440 color span.text-3xl.font-black": 1,
+    "body navy #0F2440 color p.mt-1.text-2xl": 1,
+    "body orange #F26B1D color button.text-sm.font-semibold": 2,
+    "body orange #F26B1D decoration button.text-sm.font-semibold": 2,
+    "body orange #F26B1D border-top div.overflow-hidden.rounded-2xl": 1,
+    "body orange #F26B1D border-right div.overflow-hidden.rounded-2xl": 1,
+    "body orange #F26B1D border-bottom div.overflow-hidden.rounded-2xl": 1,
+    "body orange #F26B1D border-left div.overflow-hidden.rounded-2xl": 1,
+    "body navy #0F2440 color p.text-lg.font-semibold": 1,
+    "body orange #F26B1D color p.mt-1.font-black": 1,
+    "body navy #0F2440 color p.text-base.font-semibold": 1,
+    "body orange #F26B1D background button.inline-block.cursor-pointer": 2,
+    "body orange #FFF7EE background p.px-6.py-3": 1,
+    "body navy #0F2440 color span.font-bold": 1,
+    "body orange #F26B1D color span.shrink-0.tabular-nums": 1,
+    "body orange #F26B1D background button.w-full.bg-[var(--orange)]": 1
+   },
+   "webkit 390 /uk/compare": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body navy #0F2440 color h1.mt-2.text-3xl": 1,
+    "body orange #F26B1D color span.": 1,
+    "body navy #0F2440 color p.text-base.font-bold": 4,
+    "body orange #F26B1D background button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-top button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-right button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-bottom button.min-w-0.flex-1": 1,
+    "body orange #F26B1D border-left button.min-w-0.flex-1": 1,
+    "body navy #0F2440 color span.text-3xl.font-black": 1,
+    "body navy #0F2440 color p.mt-1.text-2xl": 1,
+    "body orange #F26B1D color button.text-sm.font-semibold": 2,
+    "body orange #F26B1D decoration button.text-sm.font-semibold": 2,
+    "body navy #0F2440 color button.flex-1.rounded-md": 1,
+    "body navy #0F172A shadow0 button.flex-1.rounded-md": 1,
+    "body orange #F26B1D background button.inline-block.cursor-pointer": 1
+   },
+   "webkit 390 /uk/compare (after clicks)": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body navy #0F2440 color h1.mt-2.text-3xl": 1,
+    "body orange #F26B1D color span.": 1,
+    "body navy #0F2440 color p.text-base.font-bold": 4,
+    "body orange #F26B1D background button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-top button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-right button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-bottom button.min-w-0.flex-1": 3,
+    "body orange #F26B1D border-left button.min-w-0.flex-1": 3,
+    "body navy #0F2440 color span.text-3xl.font-black": 1,
+    "body navy #0F2440 color p.mt-1.text-2xl": 1,
+    "body orange #F26B1D color button.text-sm.font-semibold": 2,
+    "body orange #F26B1D decoration button.text-sm.font-semibold": 2,
+    "body orange #F26B1D border-top div.overflow-hidden.rounded-2xl": 1,
+    "body orange #F26B1D border-right div.overflow-hidden.rounded-2xl": 1,
+    "body orange #F26B1D border-bottom div.overflow-hidden.rounded-2xl": 1,
+    "body orange #F26B1D border-left div.overflow-hidden.rounded-2xl": 1,
+    "body navy #0F2440 color p.text-lg.font-semibold": 1,
+    "body orange #F26B1D color p.mt-1.font-black": 1,
+    "body navy #0F2440 color p.text-base.font-semibold": 1,
+    "body orange #F26B1D background button.inline-block.cursor-pointer": 2,
+    "body orange #FFF7EE background p.px-6.py-3": 1,
+    "body navy #0F2440 color span.font-bold": 1,
+    "body orange #F26B1D color span.shrink-0.tabular-nums": 1,
+    "body orange #F26B1D background button.w-full.bg-[var(--orange)]": 1
+   },
+   "webkit 1440 /about": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1
+   },
+   "webkit 390 /about": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1
+   },
+   "webkit 1440 /contact": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 border-top div.does-item": 2,
+    "body navy #0F2440 color h3.": 2,
+    "body navy #0F2440 color label.": 5,
+    "body orange #F26B1D background button.btn.btn-primary": 1
+   },
+   "webkit 390 /contact": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 border-top div.does-item": 2,
+    "body navy #0F2440 color h3.": 2,
+    "body navy #0F2440 color label.": 5,
+    "body orange #F26B1D background button.btn.btn-primary": 1
+   },
+   "webkit 1440 /terms": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1
+   },
+   "webkit 390 /terms": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4
+   },
+   "webkit 1440 /privacy": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1
+   },
+   "webkit 390 /privacy": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4
+   },
+   "webkit 1440 /country-terms": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1
+   },
+   "webkit 390 /country-terms": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4
+   },
+   "webkit 1440 /de/terms": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1
+   },
+   "webkit 390 /de/terms": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4
+   },
+   "webkit 1440 /uk/comparison/food-truck-ordering-system": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body orange #F26B1D color a.": 67,
+    "body orange #F26B1D decoration a.": 67,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color h2.": 8,
+    "body navy #0F2440 color h3.": 10,
+    "body navy #0F2440 color th.": 12,
+    "body orange #F26B1D color th.cmp-us": 1,
+    "body orange #FEF0E8 background th.cmp-us": 1,
+    "body navy #0F2440 color span.": 3,
+    "body orange #FEF0E8 background td.cmp-us": 11,
+    "body orange #F26B1D color span.cmp-v.cmp-v-partial": 8,
+    "body orange #F26B1D color span.": 8,
+    "body navy #0F2440 color dt.": 11,
+    "body navy #0F2440 color summary.": 7,
+    "body orange #FEF0E8 background section.cmp-cta": 1,
+    "body orange #FACAAD border-top section.cmp-cta": 1,
+    "body orange #FACAAD border-right section.cmp-cta": 1,
+    "body orange #FACAAD border-bottom section.cmp-cta": 1,
+    "body orange #FACAAD border-left section.cmp-cta": 1,
+    "body orange #F26B1D background button.btn.btn-primary": 1
+   },
+   "webkit 390 /uk/comparison/food-truck-ordering-system": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body orange #F26B1D color a.": 67,
+    "body orange #F26B1D decoration a.": 67,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color h2.": 8,
+    "body navy #0F2440 color h3.": 10,
+    "body navy #0F2440 color th.": 12,
+    "body orange #F26B1D color th.cmp-us": 1,
+    "body orange #FEF0E8 background th.cmp-us": 1,
+    "body navy #0F2440 color span.": 3,
+    "body orange #FEF0E8 background td.cmp-us": 11,
+    "body orange #F26B1D color span.cmp-v.cmp-v-partial": 8,
+    "body orange #F26B1D color span.": 8,
+    "body navy #0F2440 color dt.": 11,
+    "body navy #0F2440 color summary.": 7,
+    "body orange #FEF0E8 background section.cmp-cta": 1,
+    "body orange #FACAAD border-top section.cmp-cta": 1,
+    "body orange #FACAAD border-right section.cmp-cta": 1,
+    "body orange #FACAAD border-bottom section.cmp-cta": 1,
+    "body orange #FACAAD border-left section.cmp-cta": 1,
+    "body orange #F26B1D background button.btn.btn-primary": 1
+   },
+   "webkit 1440 /ae/features": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-top p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-right p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-bottom p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-left p.features-table-module__htYU6W__note": 1,
+    "body navy #0F2440 border-bottom div.pt-row.pt-head": 1,
+    "body navy #0F2440 color span.pt-col-name": 2,
+    "body orange #F26B1D color span.pt-col-price": 3,
+    "body orange #FEF0E8 background div.pt-col.pt-hl": 1,
+    "body orange #F26B1D color span.pt-col-name": 1,
+    "body orange #F26B1D color div.pt-label": 4,
+    "body orange #FDE4D6 background div.pt-hl": 4,
+    "body navy #0F2440 color span.pt-name": 35,
+    "body orange #FEF0E8 background div.pt-cell.pt-hl": 37,
+    "body orange #F26B1D color span.pt-yes": 84,
+    "body navy #0F2440 color span.": 2
+   },
+   "webkit 390 /ae/features": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-top p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-right p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-bottom p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-left p.features-table-module__htYU6W__note": 1,
+    "body navy #0F2440 border-bottom div.features-table-module__htYU6W__head": 1,
+    "body navy #0F2440 color span.features-table-module__htYU6W__planName": 3,
+    "body orange #F26B1D color span.features-table-module__htYU6W__planPrice": 3,
+    "body orange #F26B1D color h2.features-table-module__htYU6W__groupLabel": 4,
+    "body navy #0F2440 color span.features-table-module__htYU6W__name": 35,
+    "body orange #F26B1D color span.features-table-module__htYU6W__yes": 84,
+    "body navy #0F2440 color span.": 2,
+    "body orange #FACAAD border-top span.features-table-module__htYU6W__soon": 14,
+    "body orange #FACAAD border-right span.features-table-module__htYU6W__soon": 14,
+    "body orange #FACAAD border-bottom span.features-table-module__htYU6W__soon": 14,
+    "body orange #FACAAD border-left span.features-table-module__htYU6W__soon": 14
+   },
+   "webkit 1440 /de/features": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__login": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-top p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-right p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-bottom p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-left p.features-table-module__htYU6W__note": 1,
+    "body navy #0F2440 border-bottom div.pt-row.pt-head": 1,
+    "body navy #0F2440 color span.pt-col-name": 2,
+    "body orange #F26B1D color span.pt-col-price": 3,
+    "body orange #FEF0E8 background div.pt-col.pt-hl": 1,
+    "body orange #F26B1D color span.pt-col-name": 1,
+    "body orange #F26B1D color div.pt-label": 4,
+    "body orange #FDE4D6 background div.pt-hl": 4,
+    "body navy #0F2440 color span.pt-name": 35,
+    "body orange #FEF0E8 background div.pt-cell.pt-hl": 37,
+    "body orange #F26B1D color span.pt-yes": 84,
+    "body navy #0F2440 color span.": 2
+   },
+   "webkit 390 /de/features": {
+    "header orange #F3E6DA border-bottom header.landing-header-module__UtZyHW__root.hg-brand": 1,
+    "header orange #F26B1D background button.landing-header-module__UtZyHW__tryFree": 1,
+    "header navy #111827 color svg.landing-header-module__UtZyHW__menuIcon": 1,
+    "header navy #111827 color path.": 1,
+    "header navy #111827 stroke path.": 1,
+    "header navy #111827 color a.landing-header-module__UtZyHW__menuLink": 4,
+    "body orange #F26B1D color p.eyebrow": 1,
+    "body navy #0F2440 color h1.": 1,
+    "body navy #0F2440 color p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-top p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-right p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-bottom p.features-table-module__htYU6W__note": 1,
+    "body orange #F3E6DA border-left p.features-table-module__htYU6W__note": 1,
+    "body navy #0F2440 border-bottom div.features-table-module__htYU6W__head": 1,
+    "body navy #0F2440 color span.features-table-module__htYU6W__planName": 3,
+    "body orange #F26B1D color span.features-table-module__htYU6W__planPrice": 3,
+    "body orange #F26B1D color h2.features-table-module__htYU6W__groupLabel": 4,
+    "body navy #0F2440 color span.features-table-module__htYU6W__name": 35,
+    "body orange #F26B1D color span.features-table-module__htYU6W__yes": 84,
+    "body navy #0F2440 color span.": 2,
+    "body orange #FACAAD border-top span.features-table-module__htYU6W__soon.features-table-module__htYU6W__soonLong": 14,
+    "body orange #FACAAD border-right span.features-table-module__htYU6W__soon.features-table-module__htYU6W__soonLong": 14,
+    "body orange #FACAAD border-bottom span.features-table-module__htYU6W__soon.features-table-module__htYU6W__soonLong": 14,
+    "body orange #FACAAD border-left span.features-table-module__htYU6W__soon.features-table-module__htYU6W__soonLong": 14
+   }
+  },
+  "pills": {
+   "chromium features pseudo 390": {
+    "text": "Coming soon",
+    "gaps": [
+     6,
+     6
+    ],
+    "spill": false,
+    "round": true
+   },
+   "chromium features 320": {
+    "text": "Coming soon",
+    "gaps": [
+     6,
+     6
+    ],
+    "spill": false,
+    "round": true
+   },
+   "chromium features de 320": {
+    "text": "Demnächst",
+    "gaps": [
+     4.6,
+     4.6
+    ],
+    "spill": false,
+    "round": true
+   },
+   "webkit features pseudo 390": {
+    "text": "Coming soon",
+    "gaps": [
+     6,
+     6
+    ],
+    "spill": false,
+    "round": true
+   },
+   "webkit features 320": {
+    "text": "Coming soon",
+    "gaps": [
+     6,
+     6
+    ],
+    "spill": false,
+    "round": true
+   },
+   "webkit features de 320": {
+    "text": "Demnächst",
+    "gaps": [
+     4.6,
+     4.6
+    ],
+    "spill": false,
+    "round": true
+   }
+  }
+ }
+}
