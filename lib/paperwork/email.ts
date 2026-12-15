@@ -9,6 +9,8 @@ import { translatorFor } from '@/lib/i18n/translator'
 import { formatLongDate, type TimeSettings } from '@/lib/time-utils'
 import { daysBetween, type ReminderStage } from './model'
 import '@/lib/i18n/catalog/paperwork'
+import { withEmailDirection } from '@/lib/email-layout'   // emails-i18n-1: right to left for Arabic, Hebrew, Urdu; LTR unchanged
+import { HATCHGRAB_LOGO_ORANGE_HEX } from '@/lib/brand'   // emails-i18n-1b: the one email orange (the logo's) — every button, link and accent
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 type Sent = { sent: boolean; reason?: string }
@@ -29,7 +31,7 @@ async function brevo(payload: Record<string, unknown>, fetchImpl: typeof fetch):
 const shell = (inner: string) => `<div style="font-family:Arial,sans-serif;color:#334155;max-width:600px">
   <img src="${HATCHGRAB_LOGO_URL}" alt="HatchGrab" width="160" style="margin-bottom:24px;display:block"/>${inner}
   <p style="color:#94a3b8;font-size:12px;margin-top:32px">HatchGrab · hatchgrab.com</p></div>`
-const button = (url: string, label: string) => `<p style="margin:24px 0"><a href="${esc(url)}" style="background:#ea580c;color:#fff;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">${esc(label)}</a></p>`
+const button = (url: string, label: string) => `<p style="margin:24px 0"><a href="${esc(url)}" style="background:${HATCHGRAB_LOGO_ORANGE_HEX};color:#fff;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">${esc(label)}</a></p>`
 
 /** One document as an email line: its name and its date ("expires 12 March 2027", "review by …", "no expiry"). */
 export interface EmailDoc { name: string; expiresOn: string | null; dateLabel: 'expires' | 'review_by' }
@@ -61,7 +63,7 @@ export async function sendShareEmail(p: {
     to: [{ email: p.to }],
     replyTo: p.replyTo ? { email: p.replyTo, name: p.truckName } : { email: HATCHGRAB_SENDER.replyTo },
     subject: t('email.shareSubject', { truck: p.truckName }),
-    htmlContent: html, textContent,
+    htmlContent: withEmailDirection(p.locale, html), textContent,
   }, fetchImpl)
 }
 
@@ -91,7 +93,7 @@ export async function sendReminderEmail(p: {
     to: [{ email: p.to }],
     replyTo: { email: HATCHGRAB_SENDER.replyTo },
     subject: t('email.reminderSubject', { count: p.docs.length }),
-    htmlContent: html,
+    htmlContent: withEmailDirection(p.locale, html),
     textContent: [t('email.reminderHeading'), t('email.reminderIntro', { truck: p.truckName }), lines.map(l => `- ${l}`).join('\n'), p.url, t('email.reminderFooter')].join('\n\n'),
   }, fetchImpl)
 }

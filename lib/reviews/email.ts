@@ -7,9 +7,11 @@
 // Every email says who it is from and carries an unsubscribe link (in the body, and as List-Unsubscribe / one-click headers).
 import { HATCHGRAB_SENDER, HATCHGRAB_NOREPLY, HATCHGRAB_LOGO_URL } from '@/lib/email-config'
 import { translatorFor } from '@/lib/i18n/translator'
+import { withEmailDirection } from '@/lib/email-layout'   // emails-i18n-1: right to left for Arabic, Hebrew, Urdu; LTR unchanged
 import { privacyFooterHtml, privacyFooterText } from '@/lib/email-privacy'
 import '@/lib/i18n/catalog/emailReview'
 import '@/lib/i18n/catalog/emailCustomer'
+import { HATCHGRAB_LOGO_ORANGE_HEX } from '@/lib/brand'   // emails-i18n-1b: the one email orange (the logo's) — every button, link and accent
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -25,13 +27,13 @@ export function reviewEmail(p: { locale: string; truckName: string; reviewUrl: s
   <img src="${HATCHGRAB_LOGO_URL}" alt="HatchGrab" width="160" style="margin-bottom:24px;display:block"/>
   <h2 style="color:#0f172a">${esc(t('heading', v))}</h2>
   <p>${esc(t('body', v))}</p>
-  <p style="margin:24px 0"><a href="${esc(p.reviewUrl)}" style="background:#ea580c;color:#fff;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">${esc(t('button'))}</a></p>
+  <p style="margin:24px 0"><a href="${esc(p.reviewUrl)}" style="background:${HATCHGRAB_LOGO_ORANGE_HEX};color:#fff;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">${esc(t('button'))}</a></p>
   <p style="color:#64748b;font-size:13px">${esc(t('from', v))}</p>
   <p style="color:#64748b;font-size:13px">${esc(t('unsubscribeLead', v))} <a href="${esc(p.unsubscribeUrl)}" style="color:inherit;text-decoration:underline">${esc(t('unsubscribeLink'))}</a></p>
   <p style="color:#94a3b8;font-size:12px;margin-top:32px">HatchGrab · hatchgrab.com${privacyFooterHtml(tc as never)}</p></div>`
   const text = [t('heading', v), t('body', v), t('linkText', { url: p.reviewUrl }), t('from', v),
     `${t('unsubscribeLead', v)} ${t('unsubscribeText', { url: p.unsubscribeUrl })}`, privacyFooterText(tc as never)].join('\n\n')
-  return { subject: t('subject', v), html, text }
+  return { subject: t('subject', v), html: withEmailDirection(p.locale, html), text }
 }
 
 export type ReviewSend = { to: string; truckName: string; replyTo: string | null; subject: string; html: string; text: string; unsubscribeUrl: string }

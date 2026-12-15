@@ -10,8 +10,7 @@ import { localeForOperator } from '@/lib/i18n/server-locale'
 import { visitorCountryCodeOf } from '@/lib/visitor-country'
 // The reset email's words: messages/en-GB.json `emailAccount` (Language Phase 1c), in en-GB — the operator's
 // language is not known on this route (docs/language-phase-1c-report.md). The markup and the link stay here.
-import { translatorFor } from '@/lib/i18n/translator'
-import '@/lib/i18n/catalog/emailAccount'
+import { passwordResetEmail } from '@/lib/account-emails'   // emails-i18n-1: the email itself
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -63,29 +62,8 @@ export async function POST(req: NextRequest) {
   // asking from (lib/i18n/server-locale.ts localeForOperator) — and the link opens the page in it too (?lang=, proxy.ts).
   const locale = await localeForOperator(supabase, operator.id, await visitorCountryCodeOf(req))
   const resetUrl = `${HG_URL}/reset-password?token=${token}${isEnglish(locale) ? '' : `&lang=${locale}`}`
-  const t = translatorFor(locale, 'emailAccount.passwordReset')
-
-  const html = `
-    <div style="font-family:Arial,sans-serif;color:#334155;max-width:600px;">
-      <h2 style="color:#0f172a;margin:0 0 16px;">${t('heading')}</h2>
-      <p>${t('requested')}</p>
-      <p>${t('click')}</p>
-      <p style="margin:32px 0;">
-        <a href="${resetUrl}"
-           style="background:#ea580c;color:white;padding:14px 28px;
-                  text-decoration:none;border-radius:8px;font-weight:bold;
-                  display:inline-block;">
-          ${t('button')}
-        </a>
-      </p>
-      <p style="color:#64748b;font-size:13px;">
-        ${t('ignore')}
-        ${t('unchanged')}
-      </p>
-      <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0;"/>
-      <p style="color:#94a3b8;font-size:12px;">HatchGrab</p>
-    </div>
-  `
+  // emails-i18n-1: the email is built by lib/account-emails.ts (the same HTML, in the operator's language and direction).
+  const mail = passwordResetEmail({ locale, resetUrl })
 
   const brevoRes = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
@@ -98,8 +76,8 @@ export async function POST(req: NextRequest) {
       sender: { name: HATCHGRAB_SENDER.name, email: HATCHGRAB_SENDER.email },
       to: [{ email: operator.email }],
       replyTo: { email: HATCHGRAB_SENDER.replyTo },
-      subject: t('subject'),
-      htmlContent: html,
+      subject: mail.subject,
+      htmlContent: mail.html,
     }),
   })
 

@@ -1,19 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
-import { HATCHGRAB_SENDER, HATCHGRAB_LOGO_URL } from '@/lib/email-config'
+// emails-i18n-1 (15 December 2026): the welcome email is Dominic's new wording, in the truck's language, and every attempt is recorded
+// (lib/operator-welcome-server.ts → public.operator_welcome_emails) so Admin can show it and resend it.
+import { generateTempPassword, sendAndRecordWelcome } from '@/lib/operator-welcome-server'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 )
-
-function generateTempPassword(): string {
-  const chars = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'
-  return Array.from({ length: 12 }, () =>
-    chars[Math.floor(Math.random() * chars.length)]
-  ).join('')
-}
 
 export async function POST(req: NextRequest) {
   const supabaseAuth = await createSupabaseServerClient()
@@ -29,18 +24,22 @@ export async function POST(req: NextRequest) {
     }
   }
   if (!user) return NextResponse.json({ error: 'Unauthorised' }, { status: 401 })
-  const { data: caller } = await supabase.from('operators').select('is_admin').eq('auth_user_id', user.id).single()
+  const { data: caller } = await supabase.from('operators').select('id, is_admin').eq('auth_user_id', user.id).single()
   if (!caller?.is_admin) return NextResponse.json({ error: 'Unauthorised' }, { status: 401 })
 
-  const { truckId, email } = await req.json()
+  const body = await req.json()
+  const truckId = body?.truckId
+  // emails-i18n-1 / mondo-account-1's open item: the login email is saved trimmed and in lower case. Forgot-password and the
+  // change-email check lowercase what is typed and then need an exact match, so a capital here locked the owner out of a reset.
+  const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : ''
+  if (!email || !email.includes('@')) return NextResponse.json({ error: 'Enter the owner\'s email address.' }, { status: 400 })
 
-  // Fetch truck name for welcome email
+  // The truck's name and country, for the shadow exclusion below (the welcome email reads its own facts).
   const { data: truckData } = await supabase
     .from('trucks')
     .select('name, country')
     .eq('id', truckId)
     .single()
-  const truckName = truckData?.name || 'your truck'
 
   const tempPassword = generateTempPassword()
 
@@ -101,60 +100,14 @@ export async function POST(req: NextRequest) {
     console.error('[create-operator] shadow-exclusion failed:', e)
   }
 
-  // Send welcome email via Brevo
-  const hgUrl = process.env.NEXT_PUBLIC_HATCHGRAB_URL
-  const loginUrl = `${hgUrl}/login`
+  // The welcome email (emails-i18n-1): Dominic's wording in the truck's language, sent and RECORDED — a failure is shown in Admin
+  // on the truck ("Welcome email failed") with "Resend welcome email", never only in a server log.
+  const welcome = await sendAndRecordWelcome({ db: supabase as never }, {
+    operatorId: operator.id, truckId, email, password: tempPassword, kind: 'created', sentBy: (caller as { id?: string }).id ?? null,
+  })
 
-  const welcomeHtml = `
-    <div style="font-family:Arial,sans-serif;color:#334155;max-width:600px;">
-      <img src="${HATCHGRAB_LOGO_URL}" alt="HatchGrab"
-           width="180" style="margin-bottom:24px;display:block;"/>
-      <h2 style="color:#0f172a;">Welcome to HatchGrab 🚚</h2>
-      <p>Hi there,</p>
-      <p>Your HatchGrab dashboard for <strong>${truckName}</strong> is ready.</p>
-      <p style="margin:24px 0;">
-        <a href="${loginUrl}"
-           style="background:#ea580c;color:white;padding:14px 28px;
-                  text-decoration:none;border-radius:8px;font-weight:bold;
-                  display:inline-block;">
-          Open your dashboard
-        </a>
-      </p>
-      <p><strong>Your login details:</strong></p>
-      <p>Email: ${email}<br/>
-      Temporary password: <code style="background:#f1f5f9;padding:2px 6px;
-                                       border-radius:4px;">${tempPassword}</code></p>
-      <p>You'll be asked to set a new password when you first log in.</p>
-      <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0;"/>
-      <p><strong>Three things to do first:</strong></p>
-      <ol>
-        <li>Check your menu looks right</li>
-        <li>Confirm your next event so customers can pre-order</li>
-        <li>Add the dashboard to your iPad home screen for the kitchen display</li>
-      </ol>
-      <p>Welcome aboard,<br/>Dominic<br/>HatchGrab</p>
-    </div>
-  `
-
-  if (process.env.BREVO_API_KEY) {
-    await fetch('https://api.brevo.com/v3/smtp/email', {
-      method: 'POST',
-      headers: {
-        'accept': 'application/json',
-        'api-key': process.env.BREVO_API_KEY,
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify({
-        sender: { name: HATCHGRAB_SENDER.name, email: HATCHGRAB_SENDER.email },
-        to: [{ email }],
-        replyTo: { email: HATCHGRAB_SENDER.replyTo },
-        subject: 'Your HatchGrab dashboard is ready 🚚',
-        htmlContent: welcomeHtml,
-      }),
-    }).catch(err => console.error('Welcome email failed:', err))
-  } else {
-    console.warn('BREVO_API_KEY not set — welcome email skipped')
-  }
-
-  return NextResponse.json({ ok: true, tempPassword, operatorId: operator.id })
+  return NextResponse.json({
+    ok: true, tempPassword, operatorId: operator.id,
+    welcome: { status: welcome.result.ok ? 'sent' : 'failed', error: welcome.result.ok ? null : welcome.result.error, attemptedAt: welcome.attemptedAt, recorded: welcome.recorded },
+  })
 }

@@ -14,13 +14,14 @@
 // ── NO SHARED HTML WRAPPER EXISTS ──────────────────────────────────────────────────────────────────
 // There is no email-shell/renderEmail helper anywhere in the codebase — the admin welcome email
 // hand-rolls its own <div>. The `shell()` below is that same visual vocabulary (Arial, #334155 body,
-// 600px column, 180px logo, #ea580c CTA) factored out ONCE so these two emails cannot drift from each
+// 600px column, 180px logo, orange CTA) factored out ONCE so these two emails cannot drift from each
 // other. The admin one is left exactly as it is.
 
 import { HATCHGRAB_LOGO_URL, HATCHGRAB_SENDER } from '@/lib/email-config'
-import { HATCHGRAB_ORANGE_HEX } from '@/lib/brand'
+import { HATCHGRAB_LOGO_ORANGE_HEX } from '@/lib/brand'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/emailSignup'
+import { withEmailDirection } from '@/lib/email-layout'   // emails-i18n-1: right to left for Arabic, Hebrew, Urdu; LTR unchanged
 
 // ── LANGUAGE PHASE 1c: THE WORDS ARE `emailSignup` (messages/en-GB.json) ──────────────────────────────
 // Each email takes an optional `locale` (default en-GB). Who passes what (docs/language-phase-1c-report.md):
@@ -66,24 +67,20 @@ function shell(inner: string): string {
   `
 }
 
-// ── E1: THE BUTTON IS NOW THE BRAND WORDMARK ORANGE ─────────────────────────────────────────────────
-// Was #ea580c (Tailwind orange-600, inherited from the admin welcome email). Now HATCHGRAB_ORANGE_HEX
-// — imported, never re-typed, so this email follows the brand file rather than carrying a second
-// anonymous literal. Its provenance (the wordmark SVG's own fill) is documented at the definition.
+// ── E1: THE BUTTON IS THE LOGO ORANGE ───────────────────────────────────────────────────────────────
+// emails-i18n-1b (15 December 2026): HATCHGRAB_LOGO_ORANGE_HEX (#F26B1D) — Dominic's rule: every email button and accent uses the
+// logo orange, one shared value from lib/brand, no other orange in any email (lib/email-layout.ts). History: #ea580c (Tailwind
+// orange-600) → HATCHGRAB_ORANGE_HEX #EF8B2C (the old wordmark fill) → this.
 //
-// 🔴 CONTRAST, RECORDED ON PURPOSE: white on #EF8B2C is 2.50:1, against 3.56:1 for the orange-600 it
-// replaces — so this is a step DOWN, taken knowingly as a brand decision scoped to email. Do not
-// "fix" it here, and do NOT propagate it to the app: the app-wide button token is a separate decision
-// that must not inherit from an email. For reference if that decision is ever taken on contrast
-// grounds: orange-700 #c2410c is 5.18:1, orange-800 #9a3412 is 7.31:1.
+// 🔴 CONTRAST, RECORDED ON PURPOSE: white on #F26B1D is 3.05:1 (below the 4.5:1 AA floor for normal text) — a brand decision scoped
+// to email; the button is large, bold and short. Do NOT propagate it to the app: the app's colours are a separate decision.
 //
-// ⚠️ SHARED BY BOTH SIGNUP EMAILS — the verification email's "Confirm my email address" button changes
-// colour too. That is intended: the two operator emails must not arrive in different oranges.
+// ⚠️ SHARED BY BOTH SIGNUP EMAILS — the verification email's "Confirm my email address" button too.
 function button(href: string, label: string): string {
   return `
       <p style="margin:28px 0;">
         <a href="${href}"
-           style="background:${HATCHGRAB_ORANGE_HEX};color:white;padding:14px 28px;
+           style="background:${HATCHGRAB_LOGO_ORANGE_HEX};color:white;padding:14px 28px;
                   text-decoration:none;border-radius:8px;font-weight:bold;
                   display:inline-block;">
           ${label}
@@ -166,7 +163,7 @@ export async function sendSignupVerificationEmail(params: {
     `${signoffText(t)}\n\n` +
     `${t('verify.fallbackLink', { url })}`
 
-  await send({ to: params.to, subject: t('verify.subject'), html, text })
+  await send({ to: params.to, subject: t('verify.subject'), html: withEmailDirection(params.locale, html), text })
 }
 
 /**
@@ -243,5 +240,5 @@ export async function sendOperatorWelcomeEmail(params: {
     `${lookingForward(params.truckName ?? '')}\n\n` +
     `${signoffText(t)}`
 
-  await send({ to: params.to, subject, html, text })
+  await send({ to: params.to, subject, html: withEmailDirection(params.locale, html), text })
 }

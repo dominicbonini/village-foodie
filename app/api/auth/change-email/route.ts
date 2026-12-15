@@ -9,8 +9,7 @@ import { localeForOperator } from '@/lib/i18n/server-locale'
 import { visitorCountryCodeOf } from '@/lib/visitor-country'
 // The verification email's words: messages/en-GB.json `emailAccount` (Language Phase 1c), in en-GB — the operator's
 // language is not known on this route (docs/language-phase-1c-report.md). The markup and the link stay here.
-import { translatorFor } from '@/lib/i18n/translator'
-import '@/lib/i18n/catalog/emailAccount'
+import { changeEmailVerifyEmail } from '@/lib/account-emails'   // emails-i18n-1: the email itself
 import { HATCHGRAB_SENDER } from '@/lib/email-config'
 
 const supabase = createClient(
@@ -77,7 +76,8 @@ export async function POST(req: NextRequest) {
 
   const verifyUrl = `${process.env.NEXT_PUBLIC_HATCHGRAB_URL}/verify-email?token=${change.token}`
   // legal-languages-1 (1 November 2026): in the operator's language (lib/i18n/server-locale.ts localeForOperator).
-  const t = translatorFor(await localeForOperator(supabase, operator.id, await visitorCountryCodeOf(req)), 'emailAccount')
+  // emails-i18n-1: the email is built by lib/account-emails.ts (the same HTML, in the operator's language and direction).
+  const mail = changeEmailVerifyEmail({ locale: await localeForOperator(supabase, operator.id, await visitorCountryCodeOf(req)), verifyUrl })
 
   const brevoRes = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
@@ -91,26 +91,8 @@ export async function POST(req: NextRequest) {
       sender: { name: HATCHGRAB_SENDER.name, email: HATCHGRAB_SENDER.email },
       replyTo: { email: HATCHGRAB_SENDER.replyTo },
       to: [{ email: normalised }],
-      subject: t('newEmail.subject'),
-      htmlContent: `
-        <div style="font-family:Arial,sans-serif;color:#334155;max-width:600px;">
-          <h2 style="color:#0f172a;">${t('newEmail.heading')}</h2>
-          <p>${t('changeEmail.requested')}</p>
-          <p>${t('changeEmail.click')}</p>
-          <p style="margin:32px 0;">
-            <a href="${verifyUrl}"
-               style="background:#ea580c;color:white;padding:14px 28px;
-                      text-decoration:none;border-radius:8px;font-weight:bold;
-                      display:inline-block;">
-              ${t('newEmail.button')}
-            </a>
-          </p>
-          <p style="color:#64748b;font-size:13px;">
-            ${t('changeEmail.ignore')}
-            ${t('changeEmail.stillActive')}
-          </p>
-        </div>
-      `,
+      subject: mail.subject,
+      htmlContent: mail.html,
     }),
   })
 

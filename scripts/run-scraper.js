@@ -1636,7 +1636,6 @@ assertSomeSiteSucceeded(sitesAttempted, sitesSucceeded, siteFailures);
 
 const HATCHGRAB_API_URL = process.env.HATCHGRAB_API_URL;
 const INBOUND_SECRET = process.env.INBOUND_SCHEDULE_SECRET;
-const BREVO_API_KEY = process.env.BREVO_API_KEY;
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -1799,53 +1798,27 @@ async function checkEmptySchedule(supabase, truck) {
     if (daysSinceLast < 14) return;
   }
 
-  const { data: operator } = await supabase
-    .from('operators')
-    .select('email, first_name')
-    .eq('id', truck.operator_id)
-    .single();
-
-  if (!operator?.email || !BREVO_API_KEY) return;
-
-  const manageUrl = `https://www.hatchgrab.com/manage/${truck.dashboard_token}?tab=schedule`;
-  const firstName = operator.first_name || 'there';
-
-  const html = `<div style="font-family:-apple-system,sans-serif;max-width:480px;margin:0 auto;padding:20px;color:#334155">
-    <p>Hi ${firstName},</p>
-    <p>We checked your schedule but couldn't find any upcoming events listed.</p>
-    <p>If you've got dates coming up, you can add them in two ways:</p>
-    <ul style="color:#475569">
-      <li><strong>Import your schedule</strong> — upload a photo, PDF, or paste your schedule text</li>
-      <li><strong>Add events manually</strong> — add them one at a time</li>
-    </ul>
-    <p style="margin:24px 0">
-      <a href="${manageUrl}" style="background:#ea580c;color:white;padding:12px 24px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">
-        Go to your schedule →
-      </a>
-    </p>
-    <p>If you're taking a break that's completely fine — we'll check again in a couple of weeks.</p>
-    <p style="color:#94a3b8;font-size:12px;margin-top:24px">— The HatchGrab team · hatchgrab.com</p>
-  </div>`;
-
-  // Fire-and-forget — never block scraper on email failure
-  fetch('https://api.brevo.com/v3/smtp/email', {
+  // 🔴 emails-i18n-1c (15 December 2026): THE EMAIL IS WRITTEN AND SENT BY THE APP, in the operator's language (the truck's country
+  // language) — app/api/scraper/empty-schedule-email → lib/empty-schedule-email.ts, message keys emailOperator.emptySchedule.*. It
+  // used to be English HTML typed here and posted straight to the email provider — and only when the provider's key was in this
+  // script's environment, which neither scrape workflow sets, so it was never sent. The route is switched off until Dominic sets
+  // EMPTY_SCHEDULE_EMAIL=on on the app. This script still decides WHEN (no future events, not in the last 14 days); the app answers
+  // { sent } and the 14-day stamp is written only when it was sent, as before. Fire-and-forget — never block the scraper on an email.
+  if (!HATCHGRAB_API_URL || !INBOUND_SECRET) return;
+  fetch(`${HATCHGRAB_API_URL}/api/scraper/empty-schedule-email`, {
     method: 'POST',
-    headers: { 'api-key': BREVO_API_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      sender: { name: 'HatchGrab', email: 'hello@hatchgrab.com' },
-      to: [{ email: operator.email }],
-      subject: `No upcoming events showing for ${truck.name}`,
-      htmlContent: html,
-      textContent: `Hi ${firstName},\n\nWe checked your schedule but couldn't find any upcoming events listed.\n\nYou can add events at: ${manageUrl}\n\nIf you're taking a break that's fine — we'll check again in a couple of weeks.\n\n— The HatchGrab team`,
-    }),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ secret: INBOUND_SECRET, truckId: truck.id }),
   }).then(async r => {
-    if (!r.ok) console.warn(`[empty-schedule email] Brevo error for ${truck.name}:`, await r.text());
-    else {
-      await supabase.from('trucks')
-        .update({ scraper_last_empty_notify_at: new Date().toISOString() })
-        .eq('id', truck.id);
-      console.log(`   📧 Empty-schedule email sent to ${operator.email}`);
-    }
+    const raw = await r.text();
+    let j = {};
+    try { j = JSON.parse(raw); } catch { j = {}; }
+    if (!r.ok) { console.warn(`[empty-schedule email] ${r.status} for ${truck.name}:`, raw.slice(0, 300)); return; }
+    if (!j.sent) { console.log(`   📭 Empty-schedule email not sent for ${truck.name}${j.reason ? ` (${j.reason})` : ''}`); return; }
+    await supabase.from('trucks')
+      .update({ scraper_last_empty_notify_at: new Date().toISOString() })
+      .eq('id', truck.id);
+    console.log(`   📧 Empty-schedule email sent for ${truck.name} (${j.locale || 'locale ?'})`);
   }).catch(err => console.warn(`[empty-schedule email] failed for ${truck.name}:`, err.message));
 }
 

@@ -9,7 +9,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { isDemoIdentifier } from '@/lib/demo'
 import { saveDemoEmail, markReturnEmailSent } from '@/lib/demo-session'
-import { HATCHGRAB_SENDER, HATCHGRAB_LOGO_URL } from '@/lib/email-config'
+import { HATCHGRAB_SENDER } from '@/lib/email-config'
+import { demoSaveEmail } from '@/lib/account-emails'   // emails-i18n-1: the email itself (its logo comes from lib/brand there)
 // Language Phase 1c (docs/language-phase-1c-report.md): a refusal of ours is `{ error, code, params }`
 // (lib/i18n/onboarding-errors.ts) — en-GB until the demo truck is found, then the truck's language, which the email
 // and the "saved, not sent" sentence (messages/en-GB.json `demoSaveEmail`) are written in too.
@@ -94,6 +95,8 @@ export async function POST(req: NextRequest) {
   // Links already sent (/api/demo/return?t=…) keep working: that route now redirects to /try/<slug> too.
   const returnUrl = `${base}/try/${encodeURIComponent(truck.slug as string)}`
   const t = translatorFor(locale, 'demoSaveEmail')
+  // emails-i18n-1: the email is built by lib/account-emails.ts demoSaveEmail (the same HTML, in the demo's language and direction).
+  const mail = demoSaveEmail({ locale, returnUrl, deletionDate, daysLeft })
 
   const apiKey = process.env.BREVO_API_KEY
   if (apiKey) {
@@ -105,24 +108,8 @@ export async function POST(req: NextRequest) {
           sender: { name: HATCHGRAB_SENDER.name, email: HATCHGRAB_SENDER.email },
           to: [{ email }],
           replyTo: { email: HATCHGRAB_SENDER.replyTo },
-          subject: t('subject'),
-          htmlContent: `
-            <div style="font-family:Arial,sans-serif;color:#334155;max-width:600px">
-              <img src="${HATCHGRAB_LOGO_URL}" alt="HatchGrab" width="180" style="margin-bottom:24px;display:block"/>
-              <h2 style="color:#0f172a">${t('heading')}</h2>
-              <p>${t('intro')}</p>
-              <p style="margin:24px 0">
-                <a href="${returnUrl}" style="background:#ea580c;color:#fff;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">${t('button')}</a>
-              </p>
-              <p>${t('freshDay')}</p>
-              <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0"/>
-              <!-- Stating the deletion date is REQUIRED (spec Stage 4) — and it's the same date stored in
-                   demo_sessions.expires_at, so the promise and the data can't drift apart. -->
-              <p style="color:#64748b;font-size:13px">
-                ${t.markup('deletion', { date: deletionDate, days: daysLeft, b: chunks => `<strong>${chunks}</strong>` })}
-              </p>
-              <p style="color:#94a3b8;font-size:12px">HatchGrab · hatchgrab.com</p>
-            </div>`,
+          subject: mail.subject,
+          htmlContent: mail.html,
         }),
       })
       await markReturnEmailSent(supabase, truck.id as string)

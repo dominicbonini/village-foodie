@@ -14,7 +14,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { sendOperatorWelcomeEmail, firstNameFrom } from '@/lib/email-signup'
 import { resolveOperatorTruck } from '@/lib/resolve-operator-truck'
-import { localeForTruck } from '@/lib/i18n/server-locale'
+import { localeForTruck, localeForOperator } from '@/lib/i18n/server-locale'
+import { visitorCountryCodeOf } from '@/lib/visitor-country'
 import { getPlanCatalog } from '@/lib/plans-server'
 import { effectivePlan, trialMonthsOf } from '@/lib/plans'
 
@@ -129,7 +130,9 @@ export async function GET(req: NextRequest) {
         // live state rather than baked into an email that may be days old.
         manageUrl: `${base}/manage`,
         // Language Phase 1c: the operator's truck's language when they have one; left out (en-GB) otherwise.
-        ...(truck ? { locale: await localeForTruck(truck) } : {}),
+        // emails-i18n-1 (15 December 2026): with no truck yet, the country they verify from (lib/i18n/server-locale.ts localeForOperator)
+        // — it used to be en-GB for everyone without a truck.
+        locale: truck ? await localeForTruck(truck) : await localeForOperator(supabase, row.operator_id, await visitorCountryCodeOf(req)),
         trialMonths,
       })
     } catch (e) {

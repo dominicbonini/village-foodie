@@ -12,6 +12,8 @@ import { translatorFor } from '@/lib/i18n/translator'
 import { formatLongDate, localDateOfInstant, timeSettingsOr, type TimeSettings } from '@/lib/time-utils'
 import type { AppLocale } from '@/lib/i18n/locales'
 import '@/lib/i18n/catalog/demoLinkEmail'
+import { withEmailDirection } from '@/lib/email-layout'   // emails-i18n-1: right to left for Arabic, Hebrew, Urdu; LTR unchanged
+import { HATCHGRAB_LOGO_ORANGE_HEX } from '@/lib/brand'   // emails-i18n-1b: the one email orange (the logo's) — every button, link and accent
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -28,7 +30,9 @@ export async function sendDemoLinkEmail(p: {
   const t = translatorFor(p.locale, 'demoLinkEmail')
   const url = demoWalkthroughUrl(p.base, p.slug)
   const ts = timeSettingsOr(p.time, 'demo link email')
-  const deletion = p.expiresAt ? t('deletion', { date: formatLongDate(localDateOfInstant(p.expiresAt, ts.timeZone), ts) }) : t('deletionSoon')
+  // demo-v3-1 (14 December 2026): the button is "Start free" now and a demo with no email lives 7 days — two new keys (deletionOn,
+  // deletionWeek) in place of deletion / deletionSoon, which named the old button and 24 hours.
+  const deletion = p.expiresAt ? t('deletionOn', { date: formatLongDate(localDateOfInstant(p.expiresAt, ts.timeZone), ts) }) : t('deletionWeek')
   try {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
@@ -38,18 +42,18 @@ export async function sendDemoLinkEmail(p: {
         to: [{ email: p.to }],
         replyTo: { email: HATCHGRAB_SENDER.replyTo },
         subject: t('subject'),
-        htmlContent: `
+        htmlContent: withEmailDirection(p.locale, `
           <div style="font-family:Arial,sans-serif;color:#334155;max-width:600px">
             <img src="${HATCHGRAB_LOGO_URL}" alt="HatchGrab" width="180" style="margin-bottom:24px;display:block"/>
             <h2 style="color:#0f172a">${esc(t('heading'))}</h2>
             <p>${esc(t('intro'))}</p>
             <p style="margin:24px 0">
-              <a href="${esc(url)}" style="background:#ea580c;color:#fff;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">${esc(t('button'))}</a>
+              <a href="${esc(url)}" style="background:${HATCHGRAB_LOGO_ORANGE_HEX};color:#fff;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">${esc(t('button'))}</a>
             </p>
             <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0"/>
             <p style="color:#64748b;font-size:13px">${esc(deletion)}</p>
             <p style="color:#94a3b8;font-size:12px">HatchGrab · hatchgrab.com</p>
-          </div>`,
+          </div>`),
         textContent: `${t('heading')}\n\n${t('intro')}\n\n${url}\n\n${deletion}`,
       }),
     })

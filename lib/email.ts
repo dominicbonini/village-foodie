@@ -25,7 +25,9 @@ import '@/lib/i18n/catalog/emailOperator'
 import { eventAddressLine } from '@/lib/event-address'
 import { privacyFooterHtml, privacyFooterText } from '@/lib/email-privacy'
 import { langAttrOf } from '@/lib/page-lang'   // languages-1: <html lang> for a non-English email (none for English)
+import { emailLogo, emailOrangeTint, withEmailDirection } from '@/lib/email-layout'   // emails-i18n-1: right to left for Arabic, Hebrew, Urdu; LTR unchanged
 import type { ReceiptFacts } from '@/lib/receipt'   // france-receipts-1
+import { HATCHGRAB_LOGO_ORANGE_HEX } from '@/lib/brand'   // emails-i18n-1b: the one email orange (the logo's) — every button, link and accent
 
 type EmailT = ReturnType<typeof translatorFor<'emailCustomer'>>
 const emailT = (locale: string | null | undefined): EmailT => translatorFor(locale, 'emailCustomer')
@@ -189,7 +191,7 @@ export interface EmailDeal {
 export function renderOrderLinesHtml(items: EmailOrderItem[], deals: EmailDeal[], fmt: MoneyFormat): string {
   const itemRows = (items || []).map(item => {
     const modRows = (item.modifiers || []).map(m =>
-      `<tr><td colspan="2" style="padding:1px 0 1px 16px;font-size:12px;color:#64748b">+ ${m.name}${Number(m.price) > 0 ? ` <span style="color:#ea580c">+${formatMajor(Number(m.price), fmt)}</span>` : ''}</td></tr>`
+      `<tr><td colspan="2" style="padding:1px 0 1px 16px;font-size:12px;color:#64748b">+ ${m.name}${Number(m.price) > 0 ? ` <span style="color:${HATCHGRAB_LOGO_ORANGE_HEX}">+${formatMajor(Number(m.price), fmt)}</span>` : ''}</td></tr>`
     ).join('')
     const noteRow = item.specialInstructions
       ? `<tr><td colspan="2" style="padding:1px 0 4px 16px;font-size:12px;color:#64748b;font-style:italic">📝 ${item.specialInstructions}</td></tr>`
@@ -211,9 +213,9 @@ export function renderOrderLinesHtml(items: EmailOrderItem[], deals: EmailDeal[]
       })
     const slotNotes = deal.slotNotes || {}
     const priceCell = deal.price != null
-      ? `<td style="text-align:right;padding:4px 0 2px;color:#d97706;font-weight:500">${formatMajor(Number(deal.price), fmt)}</td>`
+      ? `<td style="text-align:right;padding:4px 0 2px;color:${HATCHGRAB_LOGO_ORANGE_HEX};font-weight:500">${formatMajor(Number(deal.price), fmt)}</td>`
       : `<td></td>`
-    const headerRow = `<tr><td style="padding:4px 0 2px;color:#d97706;font-size:13px">🎁 ${deal.name}: ${slotNames.join(', ')}</td>${priceCell}</tr>`
+    const headerRow = `<tr><td style="padding:4px 0 2px;color:${HATCHGRAB_LOGO_ORANGE_HEX};font-size:13px">🎁 ${deal.name}: ${slotNames.join(', ')}</td>${priceCell}</tr>`
     const subRows = Object.entries(deal.slots).flatMap(([cat, itemName]) => {
       if (!itemName) return []
       const rows: string[] = []
@@ -393,7 +395,7 @@ export function formatConfirmationEmail(params: {
   const discountRow = chargeRowsHtml(params.charges, params.money, true)   // france-vat-1: one tax line per rate
 
   const slotSection = (params.slot && !isReady) ? `
-    <div style="background:${params.slotAdjustedFrom || !params.autoAccepted ? '#fff7ed' : '#f0fdf4'};border:1px solid ${params.slotAdjustedFrom || !params.autoAccepted ? '#fed7aa' : '#bbf7d0'};border-radius:10px;padding:14px 16px;margin-bottom:12px;text-align:center">
+    <div style="background:${params.slotAdjustedFrom || !params.autoAccepted ? emailOrangeTint(8) : '#f0fdf4'};border:1px solid ${params.slotAdjustedFrom || !params.autoAccepted ? emailOrangeTint(30) : '#bbf7d0'};border-radius:10px;padding:14px 16px;margin-bottom:12px;text-align:center">
       <p style="margin:0;color:${params.slotAdjustedFrom || !params.autoAccepted ? '#92400e' : '#166534'}">
         ${params.slotAdjustedFrom
           ? `<strong style="font-size:16px">${t('confirmation.slotUpdated')}</strong><br><span style="font-size:17px;font-weight:800">${params.slot}</span><br><span style="font-size:13px;opacity:0.85">${t('confirmation.previously', { time: params.slotAdjustedFrom })}</span>`
@@ -448,7 +450,7 @@ export function formatConfirmationEmail(params: {
     <div style="margin-top:12px;padding:14px 16px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0">
       <p style="margin:0 0 6px;font-size:12px;color:#64748b;font-weight:600">${t('confirmation.questions')}</p>
       ${contact.isLink
-        ? `<a href="${contact.value}" style="color:#ea580c;font-size:14px;text-decoration:none">${t('confirmation.contactLink', { label: contact.label })}</a>`
+        ? `<a href="${contact.value}" style="color:${HATCHGRAB_LOGO_ORANGE_HEX};font-size:14px;text-decoration:none">${t('confirmation.contactLink', { label: contact.label })}</a>`
         : `<p style="margin:0;font-size:14px;color:#334155">${t('confirmation.contactValue', { label: contact.label, value: contact.value })}</p>`
       }
     </div>`
@@ -462,7 +464,7 @@ export function formatConfirmationEmail(params: {
           n: params.cancellationCutoffMins ?? 30,
           count: String(params.cancellationCutoffMins ?? 30),
           // The link sits on its own line in the markup, as it always has — the tag supplies those line breaks.
-          link: chunks => `\n        <a href="${params.baseUrl || 'https://www.hatchgrab.com'}/order/${params.orderKey}/manage" style="color:#ea580c;margin-left:4px">${chunks}</a>\n        `,
+          link: chunks => `\n        <a href="${params.baseUrl || 'https://www.hatchgrab.com'}/order/${params.orderKey}/manage" style="color:${HATCHGRAB_LOGO_ORANGE_HEX};margin-left:4px">${chunks}</a>\n        `,
         })}
       </p>
     </div>` : ''
@@ -510,7 +512,7 @@ export function formatConfirmationEmail(params: {
   ${cancellationSection}
 ${businessHtml}
   <p style="text-align:center;margin-top:20px;font-size:11px;color:#94a3b8">
-    ${t.markup('confirmation.poweredBy', { brand: chunks => `<a href="https://hatchgrab.com" style="color:#ea580c;text-decoration:none;font-weight:700">${chunks}</a>` })}${privacyFooterHtml(t as never)}
+    ${t.markup('confirmation.poweredBy', { brand: chunks => `<a href="https://hatchgrab.com" style="color:${HATCHGRAB_LOGO_ORANGE_HEX};text-decoration:none;font-weight:700">${chunks}</a>` })}${privacyFooterHtml(t as never)}
   </p>
 
 </body>
@@ -586,7 +588,7 @@ ${businessHtml}
     privacyFooterText(t as never),
   ].filter(Boolean).join('\n')
 
-  return { subject, html, text }
+  return { subject, html: withEmailDirection(params.money.locale, html), text }   // emails-i18n-1: RTL for ar/he/ur; LTR unchanged
 }
 
 /**
@@ -632,7 +634,8 @@ export function formatNewOrderEmail(params: {
   const t = translatorFor(params.time?.locale ?? money.locale, 'emailOperator.newOrder')
   const subject = `🔔 ${t('subject', { id: orderId, name: customerName, withSlot: slot ? 'yes' : 'no', slot: slot ?? '' })}`
   const html = `<body style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:20px">
-            <h2 style="color:#ea580c;margin:0 0 12px">🔔 ${t('heading')}</h2>
+            ${emailLogo(140)}
+            <h2 style="color:${HATCHGRAB_LOGO_ORANGE_HEX};margin:0 0 12px">🔔 ${t('heading')}</h2>
             <p>${t.markup('from', { id: orderId, name: customerName, b: strong })}</p>
             ${slot ? `<p style="font-size:16px"><strong>⏰ ${t('collection', { time: slot })}</strong></p>` : `<p>${t('asap')}</p>`}
             ${(venueName || venueTown) ? `<p>📍 ${eventAddressLine({ venueName, town: venueTown, region: venueRegion, postcode: venuePostcode }, addressFormat)}</p>` : ''}
@@ -661,7 +664,7 @@ export function formatNewOrderEmail(params: {
     withNotes: notes ? 'yes' : 'no', notes: notes ?? '',
   })
 
-  return { subject, html, text }
+  return { subject, html: withEmailDirection(params.time?.locale ?? money.locale, html), text }   // emails-i18n-1: the operator's language's direction
 }
 
 /**
@@ -680,6 +683,9 @@ export async function sendConfirmationEmail(params: {
   text: string
   truckName?: string
   senderName?: string  // override sender display name (e.g. 'HatchGrab' for operator copies)
+  /** emails-i18n-1: the email's language, for its DIRECTION only (right to left for Arabic, Hebrew, Urdu). Absent, or any
+   *  left-to-right language: the HTML is sent exactly as given. The composers (formatConfirmationEmail …) already set it. */
+  locale?: string | null
 }): Promise<boolean> {
   const apiKey = process.env.BREVO_API_KEY
   if (!apiKey) {
@@ -700,7 +706,7 @@ export async function sendConfirmationEmail(params: {
         ...brevoFrom(senderName),
         to:          [{ email: params.to }],
         subject:     params.subject,
-        htmlContent: params.html,
+        htmlContent: withEmailDirection(params.locale, params.html),
         textContent: params.text,
       }),
     })
@@ -734,6 +740,8 @@ export async function notifyCustomer(
    *  passes one, because it now states what happened to a customer's money and that sentence must exist
    *  in both renderings — the rule lib/email already follows. */
   text?: string,
+  /** emails-i18n-1: the email's language, for its direction (RTL for Arabic, Hebrew, Urdu). Absent / LTR: sent exactly as given. */
+  locale?: string | null,
 ) {
   const truckName = truck?.name ?? undefined
   if (isDemoIdentifier(truck?.id)) {
@@ -750,7 +758,7 @@ export async function notifyCustomer(
         ...brevoFrom(truckName || 'HatchGrab'),   // email-sender-1: donotreply@hatchgrab.com under the truck's name
         to:          [{ email }],
         subject,
-        htmlContent: html,
+        htmlContent: withEmailDirection(locale, html),
         ...(text ? { textContent: text } : {}),
       }),
     })
@@ -901,6 +909,7 @@ export async function sendRefundEmail(params: {
       : t('refund.subjectPartial', { id: params.orderId, truck: params.truckName }),
     html,
     text: `${hi} ${lead} ${timing} ${contact} ${t('common.poweredByText')} ${privacyFooterText(t as never)}`,
+    locale: params.money.locale,   // emails-i18n-1: the order's language's direction
     truckName: params.truckName,
   })
 }
@@ -967,6 +976,7 @@ export async function sendCancellationEmail({
     html,
     text: `${t('cancellation.textLead', { ...named, id: orderId, truck: truckName })}${reason ? ' ' + reason : ''}${refundText} ${t('common.sorry')} ${t('common.poweredByText')} ${privacyFooterText(t as never)}`,
     truckName,
+    locale: fmt.locale,   // emails-i18n-1: the order's language's direction
   })
 }
 
@@ -1022,5 +1032,6 @@ export async function sendEventCancellationEmail({
     html,
     text: `${t('eventCancellation.textLead', { ...named, ...where, id: orderId })}${refundLine}${note ? ' ' + note : ''} ${t('common.sorry')} ${t('common.poweredByText')} ${privacyFooterText(t as never)}`,
     truckName,
+    locale: time.locale,   // emails-i18n-1: the order's language's direction
   })
 }

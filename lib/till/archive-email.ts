@@ -8,6 +8,7 @@
 // network (lib/till/archive-mailer.ts sends it), so the harness renders it in every language.
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/emailTillArchive'
+import { emailLogo, withEmailDirection } from '@/lib/email-layout'   // emails-i18n-1: right to left for Arabic, Hebrew, Urdu; LTR unchanged
 import { formatYmd } from '@/lib/time-utils'
 
 export interface TillArchiveEmail { to: string; subject: string; text: string; html: string; locale: string }
@@ -29,6 +30,6 @@ export function composeArchiveEmail(args: { to: string; locale: string; timeZone
   const text = t('body', { period, link: args.link, hash: args.hash })
   // HTML: the same words, the link clickable (the URL is escaped, then wrapped — it appears exactly once in the body).
   const escaped = esc(text)
-  const html = `<p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#111">${escaped.replace(esc(args.link), `<a href="${esc(args.link)}">${esc(args.link)}</a>`)}</p>`
-  return { to: args.to, subject, text, html, locale: args.locale }
+  const html = `${emailLogo(160)}<p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#111">${escaped.replace(esc(args.link), `<a href="${esc(args.link)}">${esc(args.link)}</a>`)}</p>`
+  return { to: args.to, subject, text, html: withEmailDirection(args.locale, html), locale: args.locale }
 }

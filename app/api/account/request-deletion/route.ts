@@ -23,6 +23,7 @@ import { getLocalDateInTz, formatLongDate, localDateOfInstant, timeSettingsOr } 
 import { createClient } from '@supabase/supabase-js'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
 import { HATCHGRAB_SENDER } from '@/lib/email-config'
+import { deletionScheduledEmail } from '@/lib/account-emails'   // emails-i18n-1: the owners' email itself
 import { DELETION_WINDOW_DAYS } from '@/lib/account-deletion'
 // Language Phase 1c (docs/language-phase-1c-report.md): a refusal of ours is `{ error, code, params }`
 // (lib/i18n/onboarding-errors.ts), en-GB until the account's trucks are read, then the first truck's language — which
@@ -249,15 +250,10 @@ export async function POST(req: NextRequest) {
   const ownerTime = timeSettingsOr(trucks?.[0] ? await truckTimeSettings(trucks[0]).catch(() => null) : null, 'request-deletion email')
   const ownerDueLabel = formatLongDate(localDateOfInstant(dueAt, ownerTime.timeZone), ownerTime)
   const t = translatorFor(locale, 'emailAccount.deletionScheduled')
-  const strong = (chunks: string) => `<strong>${chunks}</strong>`
   const truckList = (trucks ?? []).map(tr => tr.name).join(', ') || t('noTrucks')
-  const ownerHtml = `
-    <p>${t('received')}</p>
-    <p>${t.markup('orderingStopped', { trucks: truckList, b: strong })} ${t('readable', { days: DELETION_WINDOW_DAYS })}</p>
-    <p>${t.markup('scheduled', { date: ownerDueLabel, b: strong })}</p>
-    <p>${t.markup('cannotCancel', { b: strong })}</p>
-    <p>${t('kept')}</p>`
-  for (const to of owners) await sendMail(to, t('subject'), ownerHtml)
+  // emails-i18n-1: the owners' email is built by lib/account-emails.ts (the same HTML, in their language and direction).
+  const ownerMail = deletionScheduledEmail({ locale, truckNames: (trucks ?? []).map(tr => String(tr.name ?? '')), dueLabel: ownerDueLabel, days: DELETION_WINDOW_DAYS })
+  for (const to of owners) await sendMail(to, ownerMail.subject, ownerMail.html)
 
   if (HATCHGRAB_SENDER.replyTo) {
     await sendMail(HATCHGRAB_SENDER.replyTo,

@@ -26,8 +26,9 @@ import { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2: an admin'
 // Signup asks for no country, so its words are en-GB. ⚠️ Supabase's own message (a refused createUser) is passed on
 // as it came, without a code.
 import { onboardingErrorBody, type OnboardingErrorCode, type OnboardingErrorParams } from '@/lib/i18n/onboarding-errors'
-import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
-import { localeForTruck } from '@/lib/i18n/server-locale'
+import { DEFAULT_LOCALE, LOCALES } from '@/lib/i18n/locales'
+import { localeForTruck, localeForOperator } from '@/lib/i18n/server-locale'
+import { visitorCountryCodeOf } from '@/lib/visitor-country'
 // Which document they agreed to — the documents' own version (lib/legal.ts TERMS_VERSION), not typed here: it went stale
 // here once. Accounts that signed up under 'holding-2026-07-23' are still queryable by that value for re-consent.
 import { TERMS_VERSION } from '@/lib/legal'
@@ -56,6 +57,8 @@ export async function POST(req: NextRequest) {
   const password = String(body.password ?? '')
   const marketingOptIn = body.marketing_opt_in === true
   const demoToken = typeof body.demo === 'string' ? body.demo : null
+  // emails-i18n-1: the sign-up page's language (a known locale only), for the verification email.
+  const pageLocale = typeof body.locale === 'string' && (LOCALES as readonly string[]).includes(body.locale) ? body.locale : null
   // ── J2: THE SIGNUP PROMO CODE ────────────────────────────────────────────────────────────────────
   // Trimmed and length-capped, otherwise stored EXACTLY as typed — case and all. There is no list to
   // check it against and no validation of any kind by design: a code is a marketing artifact, and
@@ -261,7 +264,10 @@ export async function POST(req: NextRequest) {
       firstName: firstName ?? firstNameFrom(operatorName),
       truckName: demoTruckName,
       verifyUrl: link,
-      ...(demoLocale ? { locale: demoLocale } : {}),
+      // emails-i18n-1 (15 December 2026): the language the account was made in — the demo's when it came from one, else the sign-up
+      // page's own (it sends it: ?lang= or the visitor's country, proxy.ts), else the visitor's country's. It used to be en-GB for
+      // every sign-up without a demo. An English page gives English, exactly as before.
+      locale: demoLocale ?? pageLocale ?? await localeForOperator(supabase, operator.id, await visitorCountryCodeOf(req)),
     })
   }
 

@@ -15,6 +15,7 @@
 import { formatLimit } from '@/lib/whatsapp/copy'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/alertsOperator'
+import { HATCHGRAB_LOGO_ORANGE_HEX } from '@/lib/brand'   // emails-i18n-1b: the one email orange (the logo's) — every button, link and accent
 
 // 🔴 THE THREE OPERATOR EMAILS' SENTENCES ARE IN messages/en-GB.json `alertsOperator` (Language Phase 1b), read in the
 // truck's language — the optional trailing `locale` (its country's; en-GB when absent). The markup stays here; a bold
@@ -37,7 +38,7 @@ function shell(bodyHtml: string): string {
 }
 
 const button = (href: string, label: string) =>
-  `<p style="margin:24px 0"><a href="${href}" style="background:#ea580c;color:#ffffff;padding:12px 24px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">${label}</a></p>`
+  `<p style="margin:24px 0"><a href="${href}" style="background:${HATCHGRAB_LOGO_ORANGE_HEX};color:#ffffff;padding:12px 24px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">${label}</a></p>`
 
 // ════════════════════════════════════════════════════════════════════════════════════════════════════
 // OPERATOR EMAILS
@@ -123,7 +124,7 @@ export function paymentBlockedEmail(p: {
      <p>${t.markup('paymentBlocked.stillMessage', { b: strong })}</p>
      <p>${t('paymentBlocked.payDirect')}</p>
      ${button(p.whatsappManagerUrl, t('paymentBlocked.button'))}
-     <p style="color:#64748b;font-size:13px">${t.markup('paymentBlocked.settings', { url: p.manageUrl, link: c => `<a href="${p.manageUrl}" style="color:#ea580c">${c}</a>` })}</p>`
+     <p style="color:#64748b;font-size:13px">${t.markup('paymentBlocked.settings', { url: p.manageUrl, link: c => `<a href="${p.manageUrl}" style="color:${HATCHGRAB_LOGO_ORANGE_HEX}">${c}</a>` })}</p>`
   )
   const text = `${t('hi', { name: p.truckName })}
 

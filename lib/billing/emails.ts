@@ -4,6 +4,7 @@
 // emailsDue — this file only writes the words and posts them. No server-only import, so the harness runs it with a fake Mailer.
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/emailBilling'
+import { withEmailDirection } from '@/lib/email-layout'   // emails-i18n-1: right to left for Arabic, Hebrew, Urdu; LTR unchanged
 import { localizePlans } from '@/lib/plan-names'
 import { planByKey, type PlanCatalog } from '@/lib/plans'
 import { formatMinor, pctLabel, formatWholeAmount, type MoneyFormat } from '@/lib/money-format'
@@ -11,6 +12,7 @@ import { formatYmd, monthName } from '@/lib/time-utils'
 import { HATCHGRAB_LOGO_URL } from '@/lib/email-config'
 import type { EmailDue } from '@/lib/billing/view'
 import type { BillingStore } from '@/lib/billing/store-types'
+import { HATCHGRAB_LOGO_ORANGE_HEX } from '@/lib/brand'   // emails-i18n-1b: the one email orange (the logo's) — every button, link and accent
 
 export interface BillingEmail { to: string; subject: string; html: string; text: string; locale: string }
 export interface Mailer { send(e: BillingEmail): Promise<{ ok: boolean; id: string | null }> }
@@ -97,11 +99,11 @@ export function composeBillingEmail(due: EmailDue, c: EmailContext, to: string):
 <img src="${HATCHGRAB_LOGO_URL}" alt="HatchGrab" width="140" style="margin-bottom:16px"/>
 <p>${esc(greeting)}</p>
 ${lines.map(l => `<p>${esc(l)}</p>`).join('\n')}
-${button.label ? `<p style="margin:24px 0"><a href="${esc(button.url)}" style="background:#ea580c;color:#fff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:10px;display:inline-block">${esc(button.label)}</a></p>` : ''}
+${button.label ? `<p style="margin:24px 0"><a href="${esc(button.url)}" style="background:${HATCHGRAB_LOGO_ORANGE_HEX};color:#fff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:10px;display:inline-block">${esc(button.label)}</a></p>` : ''}
 <p>${esc(tail[0])}</p>
 <p>${esc(tail[1])}</p>
 </div>`
-  return { to, subject, html, text, locale: c.locale }
+  return { to, subject, html: withEmailDirection(c.locale, html), text, locale: c.locale }
 }
 
 const addDay = (ymd: string) => {

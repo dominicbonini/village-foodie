@@ -18,6 +18,7 @@ import { normaliseCountry, inCountry, countryOf } from '@/lib/discovery-country'
 // The event's state (truck_events.region, US Polish 19 Oct 2026): the importer's rule — two letters, zip_state countries only.
 import { normaliseRegion } from '@/lib/event-address'
 import { getCountrySettings } from '@/lib/country-settings'
+import { HATCHGRAB_LOGO_ORANGE_HEX } from '@/lib/brand'   // emails-i18n-1b: the one email orange (the logo's) — every button, link and accent
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -376,6 +377,7 @@ export async function POST(req: NextRequest) {
         const nv = { n, count: String(n) }
         await sendConfirmationEmail({
           to: truck.contact_email,
+          locale: ts.locale,   // emails-i18n-1: the truck's language's direction (RTL for Arabic, Hebrew, Urdu)
           subject: tm('newEvents.subject', { truck: truck.name }),
           html: `<div style="font-family:-apple-system,sans-serif;max-width:480px;margin:0 auto;padding:20px;color:#334155">
             <p>${tm('newEvents.hi')}</p>
@@ -384,7 +386,7 @@ export async function POST(req: NextRequest) {
             <div style="border-top:1px solid #eef2f6;border-bottom:1px solid #eef2f6">${eventListHtml}</div>
             <p style="margin-top:16px">${tm('newEvents.approve')}</p>
             <p style="margin:24px 0 8px">
-              <a href="${manageUrl}" style="background:#ea580c;color:white;padding:12px 24px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">
+              <a href="${manageUrl}" style="background:${HATCHGRAB_LOGO_ORANGE_HEX};color:white;padding:12px 24px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">
                 ${tm('newEvents.cta')}
               </a>
             </p>

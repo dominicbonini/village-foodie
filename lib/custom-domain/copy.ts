@@ -1,4 +1,5 @@
 import { recordLabelsFor } from './dns'
+import { withEmailDirection } from '@/lib/email-layout'   // emails-i18n-1: right to left for Arabic, Hebrew, Urdu; LTR unchanged
 import type { DnsProvider, ProviderSteps } from './dns'
 import { formatInstant, type TimeSettings } from '@/lib/time-utils'
 // Language Phase 1d Part 2: every word here — the record screen's hints, the escape-hatch email, the live email, the
@@ -184,7 +185,7 @@ ${truckName}`
   <p>${t('instructionsEmail.thanks')}<br>${esc(truckName)}</p>
 </div>`
 
-  return { subject: t('instructionsEmail.subject', { truckName }), html, text }
+  return { subject: t('instructionsEmail.subject', { truckName }), html: withEmailDirection(args.locale, html), text }
 }
 
 
@@ -327,7 +328,7 @@ ${truckName}`
   <p>${t('liveEmail.confirm')}</p>
   <p>${esc(truckName)}</p>
 </div>`
-  return { subject: t('liveEmail.subject', { address }), html, text }
+  return { subject: t('liveEmail.subject', { address }), html: withEmailDirection(args.locale, html), text }
 }
 
 /**
