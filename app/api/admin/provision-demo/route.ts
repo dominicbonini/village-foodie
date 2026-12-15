@@ -26,6 +26,7 @@ import { verifyAdmin } from '@/lib/auth/admin'
 import { provisionDemo, ProvisionDemoError } from '@/lib/provision-demo'
 import { getDemoTemplate } from '@/lib/demo-templates'
 import { parseDemoKitchen } from '@/lib/demo-kitchen'
+import { readMenuPages, menuPagesRefusal } from '@/lib/menu-pages-server'   // menu-import-pages-1
 import { saveDemoMenuFiles } from '@/lib/demo-menu-files'
 import { recordDemoEvent } from '@/lib/demo-events'
 
@@ -44,7 +45,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorised' }, { status: 401 })
   }
 
-  let file: File | null = null
+  // menu-import-pages-1: up to 3 pages, in order (lib/menu-pages-server.ts) — one extraction, every page kept.
+  let files: File[] = []
+  let pagesRefusal: ReturnType<typeof menuPagesRefusal> | null = null
   let text: string | null = null
   let existingTruckId: string | undefined
   let discoveryTruckId: string | null = null
@@ -58,8 +61,9 @@ export async function POST(req: NextRequest) {
   try {
     if (contentType.includes('multipart/form-data')) {
       const form = await req.formData()
-      const f = form.get('file')
-      file = f instanceof File && f.size > 0 ? f : null
+      const read = await readMenuPages(form)
+      if (read.ok) files = read.files
+      else pagesRefusal = menuPagesRefusal(read)
       text = str(form.get('text'))
       existingTruckId = str(form.get('existingTruckId')) ?? undefined
       discoveryTruckId = str(form.get('discoveryTruckId'))
@@ -89,7 +93,8 @@ export async function POST(req: NextRequest) {
   if (kitchenError) return NextResponse.json({ error: kitchenError }, { status: 400 })
 
   const template = getDemoTemplate(templateId)
-  if (!file && !text && !existingTruckId && !template) {
+  if (pagesRefusal) return NextResponse.json(pagesRefusal, { status: 400 })
+  if (!files.length && !text && !existingTruckId && !template) {
     return NextResponse.json(
       { error: 'Supply a menu file, menu text, a sample template, or an existingTruckId to re-provision' },
       { status: 400 },
@@ -118,7 +123,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const result = await provisionDemo(supabase, {
-      file, text, template, existingTruckId, kitchen,
+      files, text, template, existingTruckId, kitchen,
       // An admin rebuild clears every old event and order on the demo, not just today's (lib/provision-demo.ts).
       replaceBoard: !!existingTruckId,
       ...(discoveryTruckId ? { discoveryTruckId, name, logoUrl, country } : {}),
@@ -126,7 +131,7 @@ export async function POST(req: NextRequest) {
 
     // demo-2 (docs/demo-2-report.md): the menu given here is kept for Admin › Demos under the demo (a rebuild ADDS its
     // new menu; the sweep deletes them all with the demo), and the build is counted as an outreach demo's.
-    if (file || text) await saveDemoMenuFiles(supabase, result.truckId, { file, text })
+    if (files.length || text) await saveDemoMenuFiles(supabase, result.truckId, { files, text })
     if (!existingTruckId) {
       if (template) await recordDemoEvent(supabase, { demoId: result.truckId, event: 'sample_used', source: 'outreach' })
       await recordDemoEvent(supabase, { demoId: result.truckId, event: result.menu.kind === 'failed' ? 'build_failed' : 'build_ok', source: 'outreach' })

@@ -13,6 +13,7 @@
 //   {K.name} {K.price} {K.included} {K.fee} {K.extraVan}   for any public plan key K offered in the country
 //   {trial.months}  {trialEnd.name}  {trialEnd.price}  {card.fee}  {payAtTruck}  {countries}  {plansWith.F}
 //   {apps.sentence}  {apps.offline}   phrases chosen by the country's app flags (faq.phrases.*)
+//   {email}   the country's email address (faq-email-1: lib/contact-address.ts countryEmail — its language's alias, else hello@)
 import { regionNameIn } from '@/lib/region-name'
 import { offerPlans, offerTrialMonths, offerFallback } from '@/lib/plan-offer'
 import { planByKey, planPriceFor, planAllowsFeature, type PlanCatalog } from '@/lib/plans'
@@ -25,13 +26,15 @@ import { PRICE_WORD } from '@/lib/price-words'
 import { isFeature } from '@/lib/features'
 import { translatorFor } from '@/lib/i18n/translator'
 import { DEFAULT_LOCALE, isEnglish } from '@/lib/i18n/locales'
+import { countryEmail } from '@/lib/contact-address'
 import '@/lib/i18n/catalog/faq'
 
 /** One switched-on country, as the FAQ reads it. `apps`: the iPad AND the Android app are in this country's stores
  *  (country_settings.ios_app_available AND android_app_available — the flags the comparison pages read; Dominic, faq-1 Q1). */
 export interface FaqCountry { settings: CountrySettings; apps: boolean }
-/** Everything a token can read: the plan catalogue and the SWITCHED-ON countries (a switched-off country is never checked). */
-export interface FaqWorld { catalog: PlanCatalog; countries: FaqCountry[] }
+/** Everything a token can read: the plan catalogue and the SWITCHED-ON countries (a switched-off country is never checked).
+ *  `aliases` (faq-email-1): the mail aliases list (outreach_settings 'mail_aliases') that {email} picks from; [] → hello@ everywhere. */
+export interface FaqWorld { catalog: PlanCatalog; countries: FaqCountry[]; aliases: readonly string[] }
 /** The stored text of one question (faq_items), as the resolver needs it. */
 export interface FaqText { questionEn: string; answerEn: string; answerSinglePlanEn: string | null; showIn: string }
 
@@ -109,6 +112,8 @@ const FIXED: Record<string, (world: FaqWorld, country: FaqCountry, locale: strin
   },
   'apps.sentence': (_w, country, locale) => ({ value: country.apps ? translatorFor(locale, 'faq')('phrases.appsSentence') : '' }),
   'apps.offline': (_w, country, locale) => ({ value: translatorFor(locale, 'faq')(country.apps ? 'phrases.appsOffline' : 'phrases.webOffline') }),
+  // faq-email-1: by the COUNTRY's locale (not the page's words), so the UK's page and /llms.txt say hello@, Spain's hola@.
+  'email': (world, country) => ({ value: countryEmail(country.settings.locale, world.aliases) }),
 }
 
 /** All the token names the "i" lists, with what each one is. Plan tokens are listed per field (K = any plan key). */
@@ -127,6 +132,7 @@ export const TOKEN_HELP: [string, string][] = [
   ['{plansWith.F}', 'The plans offered there with feature F switched on, as a list'],
   ['{apps.sentence}', 'A sentence about the iPad and Android app where they are in the stores; nothing elsewhere'],
   ['{apps.offline}', 'What keeps working without signal (the app where it is in the stores, else the web dashboard)'],
+  ['{email}', "Our email address for that country: its language's alias (hola@, bonjour@ …) where we have one, else hello@"],
 ]
 
 /** One token's value in one country, or why it has none. */

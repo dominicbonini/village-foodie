@@ -1,7 +1,7 @@
 'use client';
 
 import { stripeLocaleOf } from '@/lib/stripe-locale'
-import { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback, use, type ReactNode } from 'react';
+import { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback, use, useSyncExternalStore, type ReactNode } from 'react';
 import { soldOutRefusalMessage } from '@/lib/payments/sold-out-copy';
 import { isValidEmail } from '@/lib/contact-validation'
 import { isPlausiblePhone, phonePlaceholder, type PhoneCopy } from '@/lib/phone'
@@ -49,12 +49,14 @@ import { ChargeRows, FoldedChargeRows } from '@/components/ChargeRows'
 import { formatRateBps, chargeLinesFor, type ChargeLineSource } from '@/lib/order-charge-lines'
 import { DEFAULT_CATEGORY_KEY } from '@/lib/category-key'
 import { useT, useTruckLocale, useAppLocale } from '@/lib/i18n/use-t'
+import { demoBannerLabel } from '@/lib/demo-banner'
 import { errorText, type CustomerErrorParams } from '@/lib/i18n/customer-errors'
 import '@/lib/i18n/catalog/order'
 import '@/lib/i18n/catalog/errorsCustomer'
 import { dietaryLabel } from '@/lib/dietary-label'
 import { kitchenNames } from '@/lib/allergen-kitchen'   // allergen-kitchen-1: "Allergens handled in this kitchen", as the customer reads it
 import { allergenLabel } from '@/lib/allergen-label'   // france-1: a stored allergen label in the page's language (English: as stored)   // languages-1: a stored dietary tag in the truck's language
+import { HatchGrabWordmark } from '@/components/brand/HatchGrabWordmark'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -2700,11 +2702,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     // leaves (OrderLineItem, DealsModal) read it from this provider.
     <MoneyProvider fmt={truck?.money}><Shell>
       <Hdr slug={slug} truck={truck} scrolled={isScrolled} bannerRef={demoBannerRef} />
-      {/* demo-2: the walkthrough's first step, named. */}
-      {isDemo && (
-        // demo-kitchen-4 (7 December 2026, Dominic's wording): only what to do — "Place an order" — with no "Step 1 of 3", at every width.
-        <div data-demo-step className="bg-slate-900 text-white text-center text-xs sm:text-sm font-bold px-4 py-2">{tWalk('barOrder')}</div>
-      )}
+      {/* demo-v3-1 (14 December 2026, Dominic's approved mockups): no step bar on the demo — the banner says "Demo · Customer view". */}
 
       {/* Time-not-set banner — a null-time event can't be ordered against (engine needs the times). Shown
           INSTEAD of treating it as orderable; intentional + reassuring, never a broken/crash screen. */}
@@ -2819,7 +2817,11 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         <div className={truck?.ordering_available === false ? 'hidden' : ''}>
 
         {/* Truck hero — logo, name, event details */}
-        <div className="text-center mb-5">
+        {/* demo-v3-1: on a demo without a logo the hero has nothing left in it (no heading, no event card), so it is an empty
+            div whose −24 px bottom margin takes back <main>'s top padding on phones: the full-width menu starts right under the
+            banner (or the frame's header) instead of after a grey strip. From sm the menu is a boxed card and keeps its gap.
+            A real truck's page keeps the hero, unchanged. */}
+        <div className={isDemoIdentifier(slug) && !truck?.logo ? 'max-sm:-mb-6' : 'text-center mb-5'}>
           {/* ⚠ NO PLACEHOLDER WHEN THERE IS NO LOGO. This used to fall back to a 🚚 emoji in an orange
               circle, which reads as a stand-in for a truck that has not finished setting up rather than
               as branding. A truck without a logo now shows its NAME and nothing else. */}
@@ -2832,9 +2834,12 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
               className="w-24 h-24 object-contain rounded-full border border-slate-200 shadow-md bg-white mx-auto mb-4"
             />
           )}
+          {/* demo-v3-1: no "Order from {truck}" heading on the demo (the real product's page shows it, unchanged). */}
+          {!isDemo && (
           <h1 className="text-2xl font-black text-slate-900">
             {tOrder('orderFrom', { truck: truckName })}
           </h1>
+          )}
           {/* Event details card.
               2b — HIDDEN IN DEMO. The whole block is the event card OR the chooser, and neither means
               anything here: a demo event is a synthetic "Demo event · 11:30–14:00" window with no venue.
@@ -4003,12 +4008,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                   then the choice, exactly as before, byte for byte. */}
               {/* demo-2: IN PLACE OF THE CARD STEP — a demo truck has no card payments, so the customer's payment is
                   described rather than taken: clearly marked, and nothing is charged. */}
-              {/* demo-kitchen-4 (7 December 2026): only "Customers pay here" — no title, no explanation. */}
-              {isDemo && (
-                <div data-demo-payment className="mt-4 rounded-xl border-2 border-dashed border-orange-300 bg-orange-50 px-4 py-3">
-                  <p className="text-sm font-bold text-slate-700">{tWalk('paymentPanel')}</p>
-                </div>
-              )}
+              {/* demo-v3-1 (14 December 2026): no payment panel on the demo — no payment wording anywhere (Dominic). */}
               {checkout ? (<>
               {/* ── 🔴 THE CARD CHOICE. RENDERED ONLY WHEN THE TRUCK'S OPERATOR IS ACTUALLY READY. ──
                   `card_payments_ready` is false for every truck whose operator has not completed Stripe
@@ -4017,7 +4017,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                   then fails, and no explanation of a thing that is not on offer.
                   ⚠️ Stacked rows in the existing radio vocabulary — a filled circle in a ring — not a
                   native <input>, matching the pattern used across Manage. */}
-              {truck?.card_payments_ready && payAtHatchOffered && (
+              {!isDemo && truck?.card_payments_ready && payAtHatchOffered && (
                 <div className="mt-4 space-y-1.5">
                   {([
                     { key: true,  label: tOrder('payNowByCard'), hint: tOrder('payNowByCardHint') },
@@ -4062,11 +4062,11 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                 className="w-full bg-orange-600 text-white font-black py-3.5 px-6 rounded-xl text-base hover:bg-orange-700 transition-colors active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed shadow-sm mt-2">
                 {submitting ? tOrder('placingOrder') : isClosed ? tOrder('orderingHasClosed') : isPaused ? tOrder('orderingPaused') : orderingTimeNotSet ? tOrder('setupPending') : !eventLoading && !event ? tOrder('noEvent') : tOrder('placeOrder')}
               </button>
-              <p className="text-center text-slate-400 text-xs mt-2">
+              {!isDemo && (<p className="text-center text-slate-400 text-xs mt-2">
                 {truck?.card_payments_ready && payByCard
                   ? tOrder('payByCardLine')
                   : tOrder('payAtTruckLine')}
-              </p>
+              </p>)}
               {privacyLinkEl}
               </div>
               ) : (<>
@@ -4079,11 +4079,11 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                   only when a card is both available and chosen, so it never describes the wrong thing.
                   🔴 "on the next screen" IS GONE. There is no next screen: the card form opens HERE,
                   on this page, and saying otherwise would promise a navigation that no longer happens. */}
-              <p className="text-center text-slate-400 text-xs mt-2">
+              {!isDemo && (<p className="text-center text-slate-400 text-xs mt-2">
                 {truck?.card_payments_ready && payByCard
                   ? tOrder('payByCardLine')
                   : tOrder('payAtTruckLine')}
-              </p>
+              </p>)}
               {privacyLinkEl}
               </>)}
 
@@ -4100,7 +4100,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                   then fails, and no explanation of a thing that is not on offer.
                   ⚠️ Stacked rows in the existing radio vocabulary — a filled circle in a ring — not a
                   native <input>, matching the pattern used across Manage. */}
-              {truck?.card_payments_ready && payAtHatchOffered && (
+              {!isDemo && truck?.card_payments_ready && payAtHatchOffered && (
                 <div className="mt-4 space-y-1.5">
                   {([
                     { key: true,  label: tOrder('payNowByCard'), hint: tOrder('payNowByCardHint') },
@@ -4129,11 +4129,11 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                   only when a card is both available and chosen, so it never describes the wrong thing.
                   🔴 "on the next screen" IS GONE. There is no next screen: the card form opens HERE,
                   on this page, and saying otherwise would promise a navigation that no longer happens. */}
-              <p className="text-center text-slate-400 text-xs mt-2">
+              {!isDemo && (<p className="text-center text-slate-400 text-xs mt-2">
                 {truck?.card_payments_ready && payByCard
                   ? tOrder('payByCardLine')
                   : tOrder('payAtTruckLine')}
-              </p>
+              </p>)}
               {privacyLinkEl}
 
               </>)}
@@ -4204,11 +4204,11 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
               the review sheet, so at this point the customer has not chosen and this line must be true
               either way — hence "or", and no claim about what details are or are not needed.
               ⚠️ A truck that cannot take cards keeps the original sentence, character for character. */}
-          <p className="text-center text-slate-400 text-xs mt-1">
+          {!isDemo && (<p className="text-center text-slate-400 text-xs mt-1">
             {truck?.card_payments_ready
               ? tOrder('payEitherLine')
               : tOrder('payAtTruckLine')}
-          </p>
+          </p>)}
         </div>
       </div>
       )}
@@ -4617,6 +4617,8 @@ function OrderConfirmation({
               ⚠️ `part_paid` and `refunded` are legal values on this column and both fall to the
               not-paid branch, which is the safe direction: it tells a customer to expect to pay rather
               than telling them they are square when they are not. */}
+          {/* demo-v3-1: no payment row on a demo's confirmation (the laptop's phone frame shows it until Ready). */}
+          {!isDemoIdentifier(slug) && (
           <div className="flex justify-between text-sm mb-4">
             <span className="text-slate-500">{t('payment')}</span>
             {paymentStatus === 'paid' ? (
@@ -4625,6 +4627,7 @@ function OrderConfirmation({
               <span className="font-bold text-slate-700">{t('payAtTruck')}</span>
             )}
           </div>
+          )}
 
           {/* ── 🔴 THE ORDER IS PLACED BUT THE CARD STEP DID NOT START ─────────────────────────────
               Reached only on the card path when Stripe could not be started. The customer chose to pay
@@ -4708,6 +4711,9 @@ function Shell({ children }: { children: React.ReactNode }) {
   return <div className="min-h-screen bg-slate-50 flex flex-col">{children}</div>
 }
 
+// demo-v3-1: whether the page sits in a frame never changes while it is open — nothing to subscribe to.
+const noFrameSubscribe = () => () => {}
+
 function Hdr({ slug, truck, scrolled, showBack = true, bannerRef }: { slug: string; truck: TruckData | null; scrolled: boolean; showBack?: boolean; bannerRef?: React.Ref<HTMLDivElement> }) {
   // DEMO banner lives HERE, not at each render path: <Hdr> is the one component every state of this page
   // goes through (loading, error, no-event, ended, and the live menu), so one insertion covers all five and
@@ -4717,6 +4723,11 @@ function Hdr({ slug, truck, scrolled, showBack = true, bannerRef }: { slug: stri
   const isDemo = isDemoIdentifier(slug)
   const t = useT('order')   // Language Phase 1a
   const tDemo = useT('demo')   // demo-2: the walkthrough's banner sentence
+  const tWalkBanner = useT('demoWalk')   // demo-v3-1: "Customer view"
+  const bannerLocale = useAppLocale()   // demo-v3-2: the 18 languages whose banner reads only "Demo" (lib/demo-banner.ts)
+  // demo-v3-1: inside the walkthrough's laptop phone frame the page shows no demo banner of its own (the laptop's top bar is the
+  // demo's). Read from the window, so it is right from the first client render after hydration; the server renders the banner.
+  const demoInFrame = useSyncExternalStore(noFrameSubscribe, () => isDemo && window.self !== window.top, () => false)
   // G11 (demo-2b, 31 October 2026): the demo's extraction source, asked once, so the banner's signup button shows the
   // variant the dashboard and kitchen screen show (a SAMPLE demo never reads "your menu"). Demo only — a real truck's
   // order page fetches nothing new.
@@ -4745,8 +4756,7 @@ function Hdr({ slug, truck, scrolled, showBack = true, bannerRef }: { slug: stri
               ⚠ 141x31 IS THE 4.548:1 CROP RATIO lib/brand.ts requires; any other pair distorts it. WHITE
               variant because this header is bg-slate-900. */}
           <Image src="/logos/village-foodie-logo-v2.png" alt="Village Foodie" width={140} height={42} className="brand-mark-vf object-contain w-[110px] sm:w-[140px]" priority />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logos/hatchgrab-wordmark-white.svg" alt="HatchGrab" width={141} height={31} className="brand-mark-hg object-contain w-[110px] sm:w-[140px]" />
+          <HatchGrabWordmark variant="dark" width={141} height={31} className="brand-mark-hg object-contain w-[110px] sm:w-[140px]" />
         </Link>
 
         {/* Centre — truck logo + name, absolutely positioned so it never pushes logo or Back */}
@@ -4790,12 +4800,16 @@ function Hdr({ slug, truck, scrolled, showBack = true, bannerRef }: { slug: stri
     {/* demo-kitchen-4 (7 December 2026, Dominic's wording): the strip says only "Demo" on the left, "Start free →" on the right — and
         it is the strip at EVERY width now: the full banner from 1024px said "Nothing is charged and no emails are sent", which the
         demo no longer says anywhere. (In the walkthrough the order page only ever shows in the phone frame, under 1024px.) */}
-    {isDemo && (
+    {/* demo-v3-1 (14 December 2026, Dominic's approved mockup): the banner is 44px, its content centred — "Demo · Customer view" and the
+        same "Start free →" button at a normal tappable size; one line at 320px in every language. None inside the laptop's phone frame. The button reads demoWalk.bannerStart — the language's
+        own "Start free →" in EVERY language (demo-v3-2, Dominic 14 Dec 2026); in the 18 languages that would not fit at 320px the
+        LABEL is shortened instead, to "Demo" alone (lib/demo-banner.ts). */}
+    {isDemo && !demoInFrame && (
       <div ref={bannerRef} className="sticky top-[60px] z-40 shadow-sm" data-demo-strip>
-        <div className="flex items-center gap-2 h-7 px-3 bg-orange-50 border-b border-orange-200" data-demo-slim>
-          <p className="min-w-0 flex-1 truncate text-xs font-bold text-orange-700" data-demo-slim-text>{tDemo('marker')}</p>
-          <DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} setupLabel={tDemo('slimStart')}
-            className="shrink-0 whitespace-nowrap bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-black leading-none px-2.5 py-1 rounded-full" />
+        <div className="flex items-center justify-center gap-3 h-11 px-3 bg-orange-50 border-b border-orange-200" data-demo-slim>
+          <p className="min-w-0 truncate text-sm font-bold text-orange-700" data-demo-slim-text>{demoBannerLabel(bannerLocale, tDemo('marker'), tWalkBanner('customerView'))}</p>
+          <DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} setupLabel={tWalkBanner('bannerStart')}
+            className="shrink-0 whitespace-nowrap bg-orange-600 hover:bg-orange-700 text-white text-sm font-black leading-none px-3.5 py-2 rounded-full" />
         </div>
       </div>
     )}

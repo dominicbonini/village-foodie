@@ -36,10 +36,10 @@ import type { CatConfig } from '@/lib/prep-utils'
 import { useFeatures } from '@/lib/useFeatures'
 import { keepAwake, prepareKeepAwake, allowSleep, subscribeWakeState, type WakeState } from '@/lib/native/keepAwake'
 import { readSoundConfig, seedSoundConfig, effectiveSoundConfig, writeSoundConfig } from '@/lib/sound-prefs'
-import { formatTime, formatTimeRange, formatShortDate, pickDefaultEventByTime, getLocalDateInTz, getNowMinsInTz, clockOfInstantInTz, formatInstantClock, timeSettingsOr, LEGACY_UK_TIME_SETTINGS } from '@/lib/time-utils'
+import { formatTime, formatShortDate, pickDefaultEventByTime, getLocalDateInTz, getNowMinsInTz, clockOfInstantInTz, formatInstantClock, timeSettingsOr, LEGACY_UK_TIME_SETTINGS } from '@/lib/time-utils'
 // 17 October 2026: an event that runs past midnight — the one rule (docs/midnight-and-format-fixes-report.md).
 import { crossesMidnight, eventTimeMins, eventEndMins, nowOnEvent, isUpcomingOrRunning } from '@/lib/event-window'
-import { fmtVenue, eventDateLabel, eventStatusDisplay, EVENT_STATUS_TEXT_ON_LIGHT, EVENT_STATUS_DOT } from '@/lib/event-display'
+import { fmtVenue, eventDateLabel, eventIsToday, eventStatusDisplay, EVENT_STATUS_TEXT_ON_LIGHT, EVENT_STATUS_DOT } from '@/lib/event-display'
 import { useAndroidBack } from '@/lib/native/backHandler'
 import { getNetworkStatus, addNetworkListener } from '@/lib/native/network'
 import { requestNotificationPermission } from '@/lib/native/notifications'
@@ -64,6 +64,9 @@ import { ThisDeviceSettings } from '@/components/native/OperatorDeviceConfig'
 import { AppLockGate } from '@/components/native/AppLockGate'
 import { useT, useTruckLocale } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/kds'
+import '@/lib/i18n/catalog/privateEvents'   // event-once-1: the bar's "Private event" label, the dashboard bar's own words
+import { PRIVATE_PUBLIC_NAME } from '@/lib/private-events/copy'
+import { privateDisplayName } from '@/lib/private-events/resolve'
 import { errorText } from '@/lib/i18n/customer-errors'
 import '@/lib/i18n/catalog/errorsKitchen'
 import '@/lib/i18n/catalog/errorsManage'
@@ -168,6 +171,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
   // that moment is the right one, and no callback (or the effects downstream of `fetchAll`) is re-created
   // when the language arrives. State set inside `fetchAll` holds a CODE (`error`), turned into words below.
   const t = useT('kds')
+  const tPrivEv = useT('privateEvents')   // event-once-1: the event bar's private-event title
   // A refusal is worded from its code + params, its English `error` the fallback (US polish batch, 19 October 2026):
   // /api/dashboard → errorsKitchen, /api/events/action → errorsManage.
   const tErrK = useT('errorsKitchen'), tErrM = useT('errorsManage')
@@ -2700,7 +2704,8 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
           <div className="bg-red-700 text-white text-sm font-medium px-4 py-3 flex-shrink-0">
             <div className="font-black">{t('banner.mismatchTitle')}</div>
             <div className="text-xs mt-0.5 text-red-100">
-              {activeEvent ? t('banner.mismatchBodyAt', { venue: activeEvent.venue_name }) : t('banner.mismatchBody')}
+              {/* event-once-1: never the venue — the event bar below names the event this is about (mismatchBodyAt repeated it). */}
+              {t('banner.mismatchBody')}
             </div>
           </div>
         )}
@@ -2762,22 +2767,6 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
 
 
 
-      {/* ── Start Event banner ── */}
-      {activeEvent?.status === 'confirmed' && !activeEvent.auto_open && (
-        <div className="bg-white border-2 border-teal-500 m-3 rounded-2xl p-5 text-center flex-shrink-0">
-          <div className="text-base font-semibold text-slate-900 mb-1">📍 {activeEvent.venue_name}</div>
-          {/* 19 Oct 2026 (US dress rehearsal Finding 3): "Today" only when the event IS the truck's today —
-              a confirmed event on another day names its date ("Sun 25 Oct" / "Sun, Oct 25"). */}
-          <div className="text-sm text-slate-500 mb-3">{activeEvent.event_date === getLocalDateInTz(kdsTz)
-            ? t('banner.today', { range: formatTimeRange(activeEvent.start_time, activeEvent.end_time, kdsTime) })
-            : t('banner.onDate', { date: formatShortDate(activeEvent.event_date, kdsTime), range: formatTimeRange(activeEvent.start_time, activeEvent.end_time, kdsTime) })}</div>
-          <button onClick={() => openEvent(activeEvent.id)}
-            className="w-full bg-teal-600 text-white font-bold py-3 rounded-xl text-base hover:bg-teal-700 active:scale-[0.98] transition-all">
-            {t('banner.startEvent')}
-          </button>
-        </div>
-      )}
-
       {/* ── THE EVENT BAR — MIRRORS THE DASHBOARD'S, AND NO LONGER HIDES ITSELF ────────────────────
           🔴 IT WAS GATED ON `activeEvent?.status === 'open'`, AND THAT WAS THE DEFECT. A truck whose
           event had not started got no event line, no Manage event menu, no way to change event and no way
@@ -2794,7 +2783,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
           file for why.
           ⚠️ DEMO still hides Manage event and the date line, exactly as before. */}
       {activeEvent && (() => { const eventStatus = eventStatusDisplay(activeEvent.status, isPaused); return (
-        <div className="flex items-center gap-3 px-4 py-2 bg-white border-b border-slate-100 flex-shrink-0">
+        <div id="kds-event-bar" className="flex items-center gap-3 px-4 py-2 bg-white border-b border-slate-100 flex-shrink-0">
           {/* ── THE STATUS DOT, COLOURED PER STATUS ────────────────────────────────────────────────
               🔴 IT USED TO BE A HARDCODED GREEN DOT, WHICH WAS ONLY HONEST WHILE THE ROW RENDERED FOR
               'open' ALONE. Now that the row renders for every status the dot has to carry the same
@@ -2805,11 +2794,37 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
               disagree. */}
           <span className={`w-2 h-2 rounded-full flex-shrink-0 ${EVENT_STATUS_DOT[eventStatus.tone]}`} />
           <div className="flex-1 min-w-0">
-            <span className="block text-sm font-medium text-slate-900 truncate">
-              📍 {fmtVenue(activeEvent.venue_name, activeEvent.town)} · {formatTime(activeEvent.start_time, kdsTime)}–{formatTime(activeEvent.end_time, kdsTime)}
-            </span>
+            {/* ══ 🔴 event-once-1 (14 December 2026): A PRIVATE EVENT'S TITLE IS ITS NAME, NEVER ITS VENUE — AS ON THE DASHBOARD ══
+                The dashboard bar has followed this since 5 October ("🔒 Sarah & Tom's wedding — Private event · 11:00–14:00",
+                or "🔒 Private event · …" with no name); this bar still printed the venue. Same formatter (privateDisplayName),
+                same words (privateEvents.publicName), same rule: the venue of a private event is not rendered at all. */}
+            {(() => {
+              const isPrivate = (activeEvent as { is_private?: boolean | null }).is_private === true
+              const times = <>{formatTime(activeEvent.start_time, kdsTime)}–{formatTime(activeEvent.end_time, kdsTime)}</>
+              // event-once-2 (14 December 2026, "B — day first"): on phones, a day that is not today leads the line — the same rule,
+              // words and reasons as the dashboard bar (see there). Today's events and the demo: no span, exactly as before.
+              const phoneDay = activeEvent.event_date && !isDemo && !eventIsToday(activeEvent.event_date, kdsTime)
+                ? <span className="sm:hidden" data-bar-phone-day>{eventDateLabel(activeEvent.event_date, kdsTime, 'bar')} · </span>
+                : null
+              if (!isPrivate) return (
+                <span className="block text-sm font-medium text-slate-900 truncate">
+                  {phoneDay}📍 {fmtVenue(activeEvent.venue_name, activeEvent.town)} · {times}
+                </span>
+              )
+              const n = privateDisplayName((activeEvent as { private_name?: string | null }).private_name)
+              const name = n === PRIVATE_PUBLIC_NAME ? null : n
+              return (
+                <span className="block text-sm font-medium text-slate-900 truncate">
+                  {phoneDay}<span aria-hidden>🔒</span>{' '}
+                  {name
+                    ? <>{name} — <span className="text-purple-700 font-bold">{tPrivEv('publicName')}</span></>
+                    : <span className="text-purple-700 font-bold">{tPrivEv('publicName')}</span>}
+                  {' · '}{times}
+                </span>
+              )
+            })()}
             {activeEvent.event_date && !isDemo && (
-              <span className="hidden sm:block text-xs font-medium text-slate-500 truncate mt-0.5">📅 {eventDateLabel(activeEvent.event_date, kdsTime)}</span>
+              <span className="hidden sm:block text-xs font-medium text-slate-500 truncate mt-0.5">📅 {eventDateLabel(activeEvent.event_date, kdsTime, 'bar')}</span>
             )}
           </div>
           {/* ⚠️ THE SECOND COPY OF THIS CHAIN IS GONE. Words and branch order come from
@@ -2850,6 +2865,20 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
         </div>
       ) })()}
 
+      {/* ── Start Event — THE BUTTON ONLY, UNDER THE EVENT BAR (event-once-1, 14 December 2026) ──────────────────────────
+          It was a white card ABOVE the event bar that repeated the venue and "Today · 17:00–21:00" / "Sun 25 Oct · …" — the
+          event the bar shows. Now just the button, directly under the bar it acts on. ⛔ Do not add the event back here.
+          ⚠️ On a phone (<640px) the bar has no date line, so a not-started FUTURE event's date is not on this screen at all
+          (docs/event-once-1-report.md §5). */}
+      {activeEvent?.status === 'confirmed' && !activeEvent.auto_open && (
+        <div className="mx-3 mt-3 mb-1 flex-shrink-0" data-kds-start-event>
+          <button onClick={() => openEvent(activeEvent.id)}
+            className="w-full bg-teal-600 text-white font-bold py-3 rounded-xl text-base hover:bg-teal-700 active:scale-[0.98] transition-all">
+            {t('banner.startEvent')}
+          </button>
+        </div>
+      )}
+
       {/* ── Recently closed banner ── */}
       {/* ⚠️ "Extend 30 min" REMOVED FROM THIS BANNER ON THE KDS, ON INSTRUCTION (16 August). It called
           `extendEvent(activeEvent.id, 30)` — one tap, relative, no confirm, no undo, sitting ~14px above
@@ -2863,7 +2892,9 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
           itself is deleted from both files — it had no callers left. */}
       {recentlyClosed && activeEvent && (
         <div className="mx-3 mt-2 mb-1 bg-slate-100 border border-slate-200 rounded-xl p-3 flex items-center justify-between flex-shrink-0">
-          <span className="text-sm text-slate-600">{t('banner.recentlyClosed', { venue: activeEvent.venue_name, time: formatTime(activeEvent.end_time, kdsTime) })}</span>
+          {/* event-once-1: "Event finished" ALONE — the event bar above shows the venue and times (banner.recentlyClosed repeated
+              them). The words are the finish toast's own (event.finished). */}
+          <span className="text-sm text-slate-600" data-event-finished-banner>{t('event.finished')}</span>
         </div>
       )}
 
@@ -3092,7 +3123,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
           // ⚠️ THE FOUR EXTRA FIELDS ARE READ STRAIGHT OFF THE SAME `activeEvent` THE BAR RENDERS, so the
           //    menu and the bar above it can never describe two different events. The modal formats them
           //    with `fmtVenue`/`eventDateLabel`/`formatTimeRange` — no formatter was written for it.
-          event={{ id: activeEvent.id, venue_name: activeEvent.venue_name, status: activeEvent.status, town: activeEvent.town, event_date: activeEvent.event_date, start_time: activeEvent.start_time, end_time: activeEvent.end_time }}
+          event={{ id: activeEvent.id, venue_name: activeEvent.venue_name, status: activeEvent.status, town: activeEvent.town, event_date: activeEvent.event_date, start_time: activeEvent.start_time, end_time: activeEvent.end_time, is_private: (activeEvent as { is_private?: boolean | null }).is_private === true, private_name: (activeEvent as { private_name?: string | null }).private_name }}
           noteValue={eventNoteInput}
           onNoteChange={setEventNoteInput}
           onSaveNote={() => saveEventNote(activeEvent.id)}

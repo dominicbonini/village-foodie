@@ -1,0 +1,62 @@
+/* components/public/landing/footer.module.css — landing-page-4 (9 December 2026, docs/landing-page-4-report.md)
+   THE NEW LANDING FOOTER'S PHONE LAYOUT (below 760px). The footer is the live markup and classes (LandingFooter.tsx), styled by landing.css;
+   from 760px up landing.css alone draws it, exactly as the live footer. Below 760px these rules — one class stronger than landing.css's
+   (`.root.root` + its classes) — lay it out as Dominic's phone design:
+     the wordmark centred (32px tall); the App Store and Google Play badges side by side in the centre, 12px apart (40px tall, the
+     artwork's own width — never stretched, §88.7); the three columns across the full width — Product at the start, Company centred,
+     Legal at the end, their text aligned to match; the bottom line and the country pill centred.
+   (landing.css's own phone footer starts at 720px; 721–759px would otherwise get its tablet layout, so every rule it needs is repeated
+   here.) RTL: the flex row and start / end follow `dir`, so the columns mirror. Sizes as TOKENS. */
+
+/* landing-page-11 (Dominic, 10 Dec 2026: "use the same blue from Getting going in the footer — that should be consistent everywhere"): the
+   new footer's background is the landing navy #0F2440 (landing-brand.css --hg-navy, Getting going's band) at every width, in place of the
+   shared HEADER_BG `bg-slate-900` (#0F172A) the live footer still uses. This one component is the footer of the new landing AND of every
+   marketing page with the new-look switch on (site-look-chrome.tsx), so both change; the live footer and the operator headers don't.
+   The bottom line's grey #7C8698 would fall to 4.25:1 on the lighter navy (needs 4.5), so here it is #8792A4: 4.96:1 (was 4.86 on slate).
+   White text 17.85 → 15.59:1; the link grey #C3CAD8 10.85 → 9.48:1. */
+.root.root { background-color: #0F2440; }   /* landing-page-13: #16314F tried, then back to #0F2440 (Dominic) */
+.root.root :global(.foot-base) { color: #8792A4; }
+
+@media (max-width: 759.98px) {
+  .root.root { --ft-badge-h: 40px; --ft-badge-gap: 12px; --ft-logo-h: 32px; padding: 2.5rem 0 2rem; }
+  /* landing-i18n-2 (Dominic, 10 Dec 2026): a WRAPPING ROW, not a fixed 3-column grid. The page's items — the wordmark, the badges, the three
+     columns, the bottom line, the country pill — are flex items in this order (`order`); the wordmark, the badges' row, the bottom line
+     and the pill each take a line of their own. Each column grows from 0 and is never narrower than its longest word (min-content) — the new
+     landing never splits a word (landing-brand.css) — so where the three fit they are three equal thirds 1rem apart, exactly the grid's
+     repeat(3, minmax(min-content, 1fr)) (English, and every language at 390px, unchanged); where a language's longest words don't fit
+     (Russian "Конфиденциальность", French "Confidentialité", Armenian, Georgian at 320px) a column moves to the next line instead of
+     pushing the page sideways. (landing-i18n-1 had the min-content grid, which fixed 390px but overflowed at 320px.) */
+  .root.root :global(.foot-wrap) { display: flex; flex-wrap: wrap; column-gap: 1rem; }
+}
+/* below 360px the columns' minimum gap is .5rem: Product sits at the start, Company in the centre and Legal at the end whatever their widths,
+   so a smaller gap moves no word — it only lets a language whose three columns nearly fit keep them on one line (German at 320px) */
+@media (max-width: 359.98px) {
+  .root.root :global(.foot-wrap) { column-gap: .5rem; }
+}
+@media (max-width: 759.98px) {
+  .root.root :global(.foot-grid), .root.root :global(.foot-right), .root.root :global(.foot-links) { display: contents; }
+  /* the wordmark, centred */
+  .root.root :global(.foot-brand) { order: 1; margin-inline: auto; }   /* centred, on its own line (the badges' row below takes a full line) */
+  .root.root :global(.foot-brand .foot-logo) { height: var(--ft-logo-h); width: auto; }   /* a little larger than the live phone's 28px (Dominic, 9 Dec 2026) */
+  /* the badges: side by side in the centre, 12px apart (Dominic, 9 Dec 2026 — in place of two equal halves, which left a big gap); each at
+     its own proportions (§88.7) — Apple's clear space is a quarter of the 40px height = 10px */
+  .root.root :global(.foot-apps) { order: 2; flex: 0 0 100%; margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--ft-badge-gap); }
+  .root.root :global(.foot-badge) { display: block; line-height: 0; }
+  .root.root :global(.foot-badge img) { height: var(--ft-badge-h); width: auto; max-width: 100%; object-fit: contain; }
+  /* the three columns: Product at the start, Company centred, Legal at the end */
+  .root.root :global(.foot-group) { order: 3; flex: 1 1 0; min-width: min-content; display: flex; flex-direction: column; margin-top: 2.25rem; gap: 0; }
+  .root.root :global(.foot-group:nth-child(1)) { align-items: flex-start; text-align: start; }
+  .root.root :global(.foot-group:nth-child(2)) { align-items: center; text-align: center; }
+  .root.root :global(.foot-group:nth-child(3)) { align-items: flex-end; text-align: end; }
+  .root.root :global(.foot-h) { font-family: var(--body); font-size: .9rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: #fff; margin-bottom: .35rem;
+    max-width: 100%; overflow-wrap: break-word; hyphens: auto; line-break: strict; }
+  .root.root :global(.foot-group > a) { display: block; padding-block: .3rem; line-height: 1.35; max-width: 100%; overflow-wrap: break-word; hyphens: auto; line-break: strict; }
+  /* the bottom line and the country pill, centred (as the live phone footer) */
+  .root.root :global(.foot-base) { order: 4; flex: 0 0 100%; display: block; margin-top: 2.25rem; padding-top: 1.5rem; text-align: center; line-height: 1.5; text-wrap: balance; }
+  .root.root :global(.foot-base .vf::before) { content: "\00a0·\0020"; content: "\00a0·\0020" / ""; color: #7C8698; }
+  .root.root :global(.foot-links > .cc) { order: 5; margin-inline: auto; margin-top: 1.25rem; position: static; }
+  .root.root :global(.cc-btn) { position: relative; height: 2rem; min-height: 0; padding: 0 .8rem; gap: .4rem; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; }
+  .root.root :global(.cc-btn::after) { content: ""; position: absolute; inset: -6px 0; }
+  .root.root :global(.cc-globe) { display: block; flex-shrink: 0; }
+  .root.root :global(.cc-btn .cc-flag), .root.root :global(.cc-btn .cc-chev) { display: none; }
+}

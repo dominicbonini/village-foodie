@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Política de privacidad
 
 **Última actualización:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Puede bloquear o eliminar las cookies en la configuración de su navegador, aunq
 
 **Si prueba la demo de HatchGrab**
 
-Cuando crea una demo desde el sitio web de HatchGrab, le pedimos su dirección de correo electrónico. La utilizamos para enviarle un enlace a su demo y podemos ponernos en contacto con usted en relación con la puesta en marcha de HatchGrab; lo hacemos porque tenemos un interés legítimo en hacer el seguimiento de una demo que usted ha solicitado. Si marca «Quiero recibir de vez en cuando consejos y novedades de HatchGrab», también le enviaremos ocasionalmente consejos y novedades, sobre la base de su consentimiento; puede darse de baja en cualquier momento, y no marcar la casilla no afecta a su demo.
+Puede probar la demo sin darnos su dirección de correo electrónico. Si nos da su dirección de correo electrónico en la demo, la utilizamos para enviarle un enlace a su demo y podemos ponernos en contacto con usted en relación con la puesta en marcha de HatchGrab; lo hacemos porque tenemos un interés legítimo en hacer el seguimiento de una demo que usted ha solicitado.
 
 Después de su demo, nuestro fundador puede enviarle un único correo electrónico para saber si tiene alguna duda.
 
 También conservamos la carta que usted sube (una foto, un PDF o un texto pegado) y la carta que extraemos de ella. La enviamos al servicio Gemini de Google para que pueda leer los platos y los precios, y la conservamos para poder comprobar si ha funcionado bien y ayudarle si después decide poner en marcha HatchGrab. Se almacena de forma privada; solo el personal de HatchGrab puede abrirla.
 
-Suprimimos el correo electrónico de su demo, el archivo de la carta y la propia demo cuando la demo caduca: 24 horas después de crearla, o 14 días si nos pide que la conservemos. Si nos envía una pregunta desde la demo, la conservamos junto con su correo electrónico como cualquier mensaje del formulario de contacto. Si se registra, su carta pasa a su cuenta y a partir de ese momento se aplican las condiciones de privacidad de su cuenta; conservamos el registro de la demo durante un máximo de 30 días para que la carta pueda pasar, y después lo suprimimos.
+Suprimimos el correo electrónico de su demo, el archivo de la carta y la propia demo cuando la demo caduca: 7 días después de crearla, o 14 días si nos pide que la conservemos. Si nos envía una pregunta desde la demo, la conservamos junto con su correo electrónico como cualquier mensaje del formulario de contacto. Si se registra, su carta pasa a su cuenta y a partir de ese momento se aplican las condiciones de privacidad de su cuenta; conservamos el registro de la demo durante un máximo de 30 días para que la carta pueda pasar, y después lo suprimimos.
 
 Conservamos recuentos sencillos de hasta dónde llegan las demos, como «se ha creado una demo» o «se ha hecho un pedido». No contienen ninguna dirección de correo electrónico y, una vez suprimida su demo, ya no pueden vincularse a usted.
 
@@ -156,7 +156,7 @@ A medida que crezca nuestro servicio, podremos incorporar proveedores, entre ell
 - **Registros contables:** al menos seis años desde el final del ejercicio correspondiente, y diez años cuando la ley lo exija.
 - **Correspondencia de soporte:** 24 meses.
 - **Registros técnicos y de seguridad:** 90 días.
-- **Datos de la demo:** 24 horas, o 14 días si nos pide que conservemos su demo; hasta 30 días si se registra a partir de ella, o en el caso de las demos que preparamos para un food truck con el que hemos contactado (véase la sección 5).
+- **Datos de la demo:** 7 días, o 14 días si nos pide que conservemos su demo; hasta 30 días si se registra a partir de ella, o en el caso de las demos que preparamos para un food truck con el que hemos contactado (véase la sección 5).
 
 Nuestro proveedor de correo electrónico conserva registros de entrega durante un tiempo limitado conforme a su propia política de conservación.
 

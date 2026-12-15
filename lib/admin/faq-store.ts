@@ -10,6 +10,7 @@ import 'server-only'
 import type { FaqStore, FaqItemRow, FaqSectionRow } from '@/lib/admin/faq-actions'
 import { getPlanCatalog } from '@/lib/plans-server'
 import { listCountrySettings } from '@/lib/country-settings'
+import { readMailAliases } from '@/lib/contact-address-server'
 
 type Row = Record<string, unknown>
 const db = async () => (await import('@/lib/supabase')).supabase
@@ -55,16 +56,17 @@ export const serviceFaqStore: FaqStore = {
     return ((data ?? []) as Row[]).map(itemOf)
   },
   async world() {
-    const [catalog, countries, flags] = await Promise.all([
+    const [catalog, countries, aliases, flags] = await Promise.all([
       getPlanCatalog(),
       listCountrySettings(),
+      readMailAliases(),   // faq-email-1: {email} — a failed read fails the load, so Admin never previews or checks with the wrong address
       (async () => {
         const { data, error } = await (await db()).from('country_settings').select('country_code, ios_app_available, android_app_available')
         fail('read app flags', error)
         return new Map(((data ?? []) as Row[]).map(r => [String(r.country_code), r.ios_app_available === true && r.android_app_available === true]))
       })(),
     ])
-    return { catalog, countries: countries.filter(c => c.enabled).map(settings => ({ settings, apps: flags.get(settings.countryCode) === true })) }
+    return { catalog, aliases, countries: countries.filter(c => c.enabled).map(settings => ({ settings, apps: flags.get(settings.countryCode) === true })) }
   },
   async insertSection(row) {
     const { data, error } = await (await db()).from('faq_sections').insert(columnsOf(row)).select(SECTION_COLUMNS).single()

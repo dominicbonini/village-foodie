@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Polityka prywatności
 
 **Ostatnia aktualizacja:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Mogą Państwo blokować lub usuwać pliki cookie w ustawieniach przeglądarki, 
 
 **Jeśli wypróbowują Państwo demo HatchGrab**
 
-Gdy tworzą Państwo demo na stronie internetowej HatchGrab, prosimy o podanie adresu e-mail. Wykorzystujemy go, aby wysłać Państwu link do demo, i możemy kontaktować się z Państwem w sprawie uruchomienia HatchGrab; robimy to, ponieważ w naszym prawnie uzasadnionym interesie leży nawiązanie kontaktu w sprawie demo, o które Państwo poprosili. Jeśli zaznaczą Państwo opcję „Wysyłaj mi od czasu do czasu porady i nowości od HatchGrab”, będziemy również wysyłać Państwu od czasu do czasu porady i nowości na podstawie Państwa zgody; mogą Państwo w każdej chwili zrezygnować z ich otrzymywania, a niezaznaczenie tej opcji nie ma wpływu na Państwa demo.
+Mogą Państwo wypróbować demo bez podawania nam adresu e-mail. Jeśli podadzą nam Państwo adres e-mail w demo, wykorzystujemy go, aby wysłać Państwu link do demo, i możemy kontaktować się z Państwem w sprawie uruchomienia HatchGrab; robimy to, ponieważ w naszym prawnie uzasadnionym interesie leży nawiązanie kontaktu w sprawie demo, o które Państwo poprosili.
 
 Po zakończeniu demo nasz założyciel może wysłać Państwu jedną wiadomość e-mail, aby dowiedzieć się, czy mają Państwo jakieś pytania.
 
 Przechowujemy również przesłane przez Państwa menu (zdjęcie, plik PDF lub wklejony tekst) oraz menu, które z niego odczytaliśmy. Przesyłamy je do usługi Gemini firmy Google, aby mogła odczytać dania i ceny, i przechowujemy je, aby sprawdzić, jak dobrze to zadziałało, oraz pomóc Państwu, jeśli zdecydują się Państwo następnie uruchomić HatchGrab. Jest ono przechowywane w sposób niepubliczny; dostęp do niego mają wyłącznie pracownicy HatchGrab.
 
-Usuwamy podany przy demo adres e-mail, plik menu i samo demo, gdy demo wygaśnie: 24 godziny po jego utworzeniu albo po 14 dniach, jeśli poproszą Państwo o jego zachowanie. Jeśli wyślą nam Państwo pytanie z demo, przechowujemy je wraz z Państwa adresem e-mail tak jak każdą wiadomość z formularza kontaktowego. Jeśli zarejestrują się Państwo, Państwa menu zostaje przeniesione na Państwa konto i od tej chwili obowiązują zasady prywatności dotyczące konta; rekord demo przechowujemy przez maksymalnie 30 dni, aby menu mogło zostać przeniesione, a następnie go usuwamy.
+Usuwamy podany przy demo adres e-mail, plik menu i samo demo, gdy demo wygaśnie: 7 dni po jego utworzeniu albo po 14 dniach, jeśli poproszą Państwo o jego zachowanie. Jeśli wyślą nam Państwo pytanie z demo, przechowujemy je wraz z Państwa adresem e-mail tak jak każdą wiadomość z formularza kontaktowego. Jeśli zarejestrują się Państwo, Państwa menu zostaje przeniesione na Państwa konto i od tej chwili obowiązują zasady prywatności dotyczące konta; rekord demo przechowujemy przez maksymalnie 30 dni, aby menu mogło zostać przeniesione, a następnie go usuwamy.
 
 Prowadzimy proste statystyki tego, jak daleko zachodzą poszczególne demo, np. „utworzono demo” lub „złożono zamówienie”. Nie zawierają one adresu e-mail, a po usunięciu Państwa demo nie można ich już powiązać z Państwem.
 
@@ -156,7 +156,7 @@ Wraz z rozwojem naszej usługi możemy dodawać kolejnych dostawców, w tym dost
 - **Dokumentacja księgowa:** co najmniej sześć lat od końca danego roku obrotowego, a dziesięć lat, jeżeli wymaga tego prawo.
 - **Korespondencja z obsługą klienta:** 24 miesiące.
 - **Logi techniczne i logi bezpieczeństwa:** 90 dni.
-- **Dane demo:** 24 godziny lub 14 dni, jeśli poproszą Państwo o zachowanie demo; do 30 dni, jeśli zarejestrują się Państwo z jego poziomu, lub w przypadku demo, które przygotowujemy dla food trucka, z którym nawiązaliśmy kontakt (zob. sekcja 5).
+- **Dane demo:** 7 dni lub 14 dni, jeśli poproszą Państwo o zachowanie demo; do 30 dni, jeśli zarejestrują się Państwo z jego poziomu, lub w przypadku demo, które przygotowujemy dla food trucka, z którym nawiązaliśmy kontakt (zob. sekcja 5).
 
 Nasz dostawca poczty e-mail przechowuje logi doręczeń przez ograniczony czas zgodnie z własną polityką przechowywania danych.
 

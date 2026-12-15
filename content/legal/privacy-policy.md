@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** 8 December 2026
+**Last updated:** 14 December 2026
 
 This policy explains how HatchGrab Ltd ("we", "us", "our") collects and uses personal data across two connected services:
 
@@ -101,13 +101,13 @@ You can block or delete cookies in your browser settings, though parts of the si
 
 **If you try the HatchGrab demo**
 
-When you build a demo from the HatchGrab website, we ask for your email address. We use it to send you a link to your demo and may contact you about setting up HatchGrab; we do this because it is in our legitimate interest to follow up on a demo you asked for. If you tick "Send me occasional tips and news from HatchGrab", we will also send you occasional tips and news, based on your consent; you can unsubscribe at any time, and not ticking it does not affect your demo.
+You can try the demo without giving us your email address. If you give us your email address in the demo, we use it to send you a link to your demo and may contact you about setting up HatchGrab; we do this because it is in our legitimate interest to follow up on a demo you asked for.
 
 After your demo, our founder may send you one email to ask if you have any questions.
 
 We also keep the menu you upload (a photo, PDF or pasted text) and the menu we read from it. We send it to Google's Gemini service so it can read the dishes and prices, and we keep it so we can check how well that worked and help you if you go on to set up HatchGrab. It is stored privately; only HatchGrab staff can open it.
 
-We delete your demo email, the menu file and the demo itself when the demo expires: 24 hours after you build it, or 14 days if you ask us to keep it. If you send us a question from the demo, we keep it and your email like any contact-form message. If you sign up, your menu moves into your account and your account's privacy terms apply from then on; we keep the demo record for up to 30 days so the menu can move across, then delete it.
+We delete your demo email, the menu file and the demo itself when the demo expires: 7 days after you build it, or 14 days if you ask us to keep it. If you send us a question from the demo, we keep it and your email like any contact-form message. If you sign up, your menu moves into your account and your account's privacy terms apply from then on; we keep the demo record for up to 30 days so the menu can move across, then delete it.
 
 We keep simple counts of how far demos get, such as "a demo was built" or "an order was placed". They contain no email address, and once your demo is deleted they can no longer be linked to you.
 
@@ -156,7 +156,7 @@ As our service grows we may add providers, including an SMS provider. We will up
 - **Accounting records:** at least six years from the end of the relevant financial year, and ten years where the law requires it.
 - **Support correspondence:** 24 months.
 - **Technical and security logs:** 90 days.
-- **Demo data:** 24 hours, or 14 days if you ask us to keep your demo; up to 30 days if you sign up from it, or for demos we prepare for a food truck we have contacted (see section 5).
+- **Demo data:** 7 days, or 14 days if you ask us to keep your demo; up to 30 days if you sign up from it, or for demos we prepare for a food truck we have contacted (see section 5).
 
 Our email provider keeps delivery logs for a limited time under its own retention policy.
 

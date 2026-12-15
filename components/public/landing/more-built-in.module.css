@@ -1,0 +1,89 @@
+/* components/public/landing/more-built-in.module.css — landing-page-7 (9 December 2026, docs/landing-page-7-report.md); landing-page-8
+   "And there's more" (MoreBuiltIn.tsx). Since landing-page-11 (Dominic, 10 Dec 2026) a CREAM band (#FFF9F3) with WHITE cards, a very soft
+   shadow, no border (until then a white band with cream cards, 9 Dec 2026). The one orange and navy
+   (landing-brand.css). Type: the section title 46 / 32 and body 19 / 16 (the landing scale); the cards' title 16 bold navy and line 14 grey
+   (landing-page-7), on phones the compact card's 14.5 / 12.5 (landing-page-8). No hyphenation: landing-brand.css switches it off for the
+   whole new landing. 🔴 Scoped with two classes or more, so `.hg-landing`'s element rules never win. No animation, no script: no layout shift. */
+
+.root.root {
+  --mb-text: #4B5563;
+  --mb-card: #FFFFFF;   /* landing-page-11 (Dominic, 10 Dec 2026): white cards on the cream band (were cream cards on white) */
+  --mb-shadow: 0 1px 2px rgba(15, 36, 64, 0.04), 0 6px 18px -6px rgba(15, 36, 64, 0.08);
+  --mb-gap: 18px;
+  --mb-pad: 20px;
+  margin: 0; padding: 0; background: #FFF9F3; color: var(--mb-text);   /* landing-page-11 (Dominic, 10 Dec 2026): the landing's cream (was white) */
+  font-family: var(--body, system-ui, sans-serif); text-align: start;
+  position: relative; isolation: isolate;   /* landing-page-13: the card arcs' layer (decor-arcs.tsx) covers the section, under .inner */
+}
+/* desktop and tablets: the words left (start), the link top-right (end), the cards below across the width */
+.root .inner { position: relative; z-index: 1; box-sizing: border-box; max-width: 1312px; margin: 0 auto; padding: 56px 24px 112px; display: grid;   /* landing-page-11: top 104 → 56 (gap above the eyebrow 204 → 112 with What it does' 56) */
+  grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text link" "cards cards"; column-gap: 32px; align-items: end; }
+.root .text { grid-area: text; min-width: 0; }
+.root .eyebrow { margin: 0 0 14px; font-family: var(--display, var(--body, system-ui, sans-serif)); font-size: 13px; font-weight: 700; line-height: 1.3; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--hg-orange); text-align: start; overflow-wrap: anywhere; }   /* landing-page-10: "EVERYTHING ELSE YOU NEED", as What it does' eyebrow (13 / 12, 0.12em) */
+.root .heading { margin: 0; font-family: var(--display, var(--body, system-ui, sans-serif)); font-size: 46px; font-weight: 800; line-height: 1.08; letter-spacing: -0.03em;
+  color: var(--hg-navy); text-align: start; text-wrap: balance; }   /* start-aligned at every width (the page's element rules centre h2 on phones) */
+.root .accent { color: var(--hg-orange); }
+.root .line { margin: 16px 0 0; max-width: 640px; text-align: start; font-size: 19px; line-height: 1.55; color: var(--mb-text); }
+.root .link { grid-area: link; justify-self: end; margin: 0 0 4px; font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--hg-orange); text-decoration: none;
+  max-width: 320px; text-align: end; }
+.root .link:hover { text-decoration: underline; }
+.root .link:focus-visible { outline: 3px solid var(--hg-navy); outline-offset: 3px; border-radius: 2px; }
+.root .dots { grid-area: dots; display: none; }   /* phones only */
+
+/* the cards: 4 × 2, every card in a row the same height (the grid stretches them) */
+.root .rail { grid-area: cards; position: relative; min-width: 0; margin-top: 44px; }
+.root .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--mb-gap); }
+.root .cards:focus-visible { outline: 3px solid var(--hg-navy); outline-offset: 6px; border-radius: 18px; }
+.root .card { box-sizing: border-box; min-width: 0; margin: 0; padding: var(--mb-pad); border-radius: 16px; background: var(--mb-card); box-shadow: var(--mb-shadow); }
+/* landing-page-11 (Dominic, 10 Dec 2026): the first card ("Stock control") gets the same soft tint from the top-left corner as What it does'
+   "Set your kitchen capacity" card (#FDEBDD fading out by 55%; from the top-right in RTL) — over the white card colour */
+.root .tinted { background-image: radial-gradient(circle at 0% 0%, #FDEBDD, rgba(253, 235, 221, 0) 55%); }
+.root[dir="rtl"] .tinted { background-image: radial-gradient(circle at 100% 0%, #FDEBDD, rgba(253, 235, 221, 0) 55%); }
+/* landing-page-11 (Dominic, 10 Dec 2026): the last card (Certificates & reminders) — the same tint from the bottom-right corner (bottom-left in RTL) */
+.root .tintedEnd { background-image: radial-gradient(circle at 100% 100%, #FDEBDD, rgba(253, 235, 221, 0) 55%); }
+.root[dir="rtl"] .tintedEnd { background-image: radial-gradient(circle at 0% 100%, #FDEBDD, rgba(253, 235, 221, 0) 55%); }
+.root .tile { grid-area: tile; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in srgb, var(--hg-orange) 12%, #FFFFFF); color: var(--hg-orange); }
+.root .tile svg { display: block; }
+.root .title { grid-area: title; margin: 14px 0 0; font-family: var(--body, system-ui, sans-serif); font-size: 16px; font-weight: 700; line-height: 1.3; letter-spacing: 0; color: var(--hg-navy); }
+.root .cardText { grid-area: text; margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--mb-text); }
+
+/* ── TABLETS (760–1023px): two columns ── */
+@media (min-width: 760px) and (max-width: 1023.98px) {
+  .root .inner { padding: 48px 24px 96px; }   /* landing-page-11: top 88 → 48 (gap 144 → 88) */
+  .root .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ── PHONES (below 760px), landing-page-8: one row of COMPACT cards that scrolls sideways (~250px, the icon at the start, the words beside
+   it — short and wide), snapping to each; a soft white fade on the trailing edge; under it the dots and the link, as landing-page-7
+   (Dominic, 9 Dec 2026: no "Swipe for more", the dots as before) ── */
+@media (max-width: 759.98px) {
+  /* Dominic, 10 Dec 2026: on PHONES a WHITE band with CREAM cards (desktop and tablets keep landing-page-11's cream band, white cards). The
+     band now has an edge against What it does' cream, so its top padding is back to 64px (landing-page-11 had cut it to 24 while the two
+     shared the cream). The glows on Stock control / Certificates & reminders stay; the swipe row's fade is white. */
+  .root.root { --mb-card: #FFF9F3; background: #FFFFFF; }
+  .root .inner { padding: 64px 20px 64px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "cards" "dots" "link"; }
+  .root .eyebrow { margin-bottom: 12px; font-size: 12px; }
+  .root .heading { font-size: 32px; line-height: 1.1; }
+  .root .line { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+  /* full-bleed: the row runs to the screen's edges; 20px start padding lines the first card up with the heading, and the end padding leaves
+     room after the last card, clear of the fade */
+  .root .rail { margin: 24px -20px 0; }
+  .root .rail::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: 36px; pointer-events: none;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), #FFFFFF); }   /* the fade is the band's colour: white on phones */
+  .root[dir="rtl"] .rail::after { background: linear-gradient(to left, rgba(255, 255, 255, 0), #FFFFFF); }
+  .root .cards { padding-block: 4px 12px; padding-inline: 20px 40px; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .root .cards::-webkit-scrollbar { display: none; }
+  .root .cards:focus-visible { outline-offset: -3px; border-radius: 0; }
+  .root .card { flex: 0 0 250px; scroll-snap-align: start; padding: 14px; border-radius: 14px; display: grid; grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-areas: "tile title" "tile text"; grid-template-rows: auto 1fr; column-gap: 10px; align-items: start; }
+  .root .tile { width: 34px; height: 34px; border-radius: 10px; }
+  .root .tile svg { width: 18px; height: 18px; }
+  .root .title { margin: 0; font-size: 14.5px; line-height: 1.25; }
+  .root .cardText { margin: 3px 0 0; font-size: 12.5px; line-height: 1.35; }   /* the tightest that reads well: the tallest card (2-line title, 3-line line) is ~118px */
+  .root .dots { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
+  .root .dot { width: 6px; height: 6px; border-radius: 50%; background: #E7DED5; }
+  .root .dotOn { background: var(--hg-orange); }
+  .root .link { justify-self: start; margin: 18px 0 0; font-size: 16px; max-width: none; text-align: start; }
+}

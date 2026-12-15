@@ -27,6 +27,7 @@ import '@/lib/i18n/catalog/landing'
 import '../landing/landing.css'
 import './faq.css'
 import { markMarketingRender } from '@/lib/marketing-render'   // perf-1
+import { hatchgrabShareCard } from '@/lib/brand'
 
 export const dynamic = 'force-dynamic'
 
@@ -61,10 +62,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     alternates: at ? { canonical: at.canonical, languages: at.languages } : { canonical },
     openGraph: {
       type: 'website', siteName: 'HatchGrab', url: canonical, title, description,
-      images: [{ url: 'https://www.hatchgrab.com/logos/hatchgrab-share-card.png', width: 1200, height: 630, alt: 'HatchGrab' }],
+      images: [{ ...hatchgrabShareCard(), alt: 'HatchGrab' }],
       locale: marketingCountry(visitor.settings).ogLocale,
     },
-    twitter: { card: 'summary_large_image', title, description, images: ['https://www.hatchgrab.com/logos/hatchgrab-share-card.png'] },
+    twitter: { card: 'summary_large_image', title, description, images: [hatchgrabShareCard().url] },
   }
 }
 

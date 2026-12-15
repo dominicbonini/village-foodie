@@ -314,3 +314,20 @@ export const paperworkSendRatelimit = new Ratelimit({
   analytics: true,
   prefix: 'hg_rl_paperwork_send',
 })
+
+// DEMO LINK EMAIL tiers — "Email me the link" at the end of the demo (demo-v3-1, 14 December 2026, app/api/demo/walkthrough action
+// 'email'). The route sends an email to an address it was handed, so — like SIGNUP — two dimensions: at most 3 a day to ONE address
+// (keyed on a hash of it, so nobody can use the demo to mail-bomb an inbox) and at most 5 an hour from ONE demo (keyed on its truck
+// id, so a demo left open in a tab cannot be used to spray addresses). Fails OPEN, as the demo build and question buckets do.
+export const demoLinkEmailRatelimit = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(3, '1 d'),
+  analytics: true,
+  prefix: 'hg_rl_demo_link_email',
+})
+export const demoLinkDemoRatelimit = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(5, '1 h'),
+  analytics: true,
+  prefix: 'hg_rl_demo_link_demo',
+})

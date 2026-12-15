@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Política de Privacidade
 
 **Última atualização:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Pode bloquear ou apagar cookies nas definições do seu navegador, embora partes
 
 **Se experimentar a demonstração do HatchGrab**
 
-Quando cria uma demonstração a partir do website do HatchGrab, pedimos o seu endereço de email. Utilizamo-lo para lhe enviar um link para a sua demonstração e podemos contactá-lo sobre a configuração do HatchGrab; fazemo-lo porque é do nosso interesse legítimo dar seguimento a uma demonstração que pediu. Se assinalar «Enviem-me ocasionalmente dicas e novidades do HatchGrab», enviar-lhe-emos também, ocasionalmente, dicas e novidades, com base no seu consentimento; pode cancelar a subscrição a qualquer momento, e não assinalar essa opção não afeta a sua demonstração.
+Pode experimentar a demonstração sem nos dar o seu endereço de email. Se nos der o seu endereço de email na demonstração, utilizamo-lo para lhe enviar um link para a sua demonstração e podemos contactá-lo sobre a configuração do HatchGrab; fazemo-lo porque é do nosso interesse legítimo dar seguimento a uma demonstração que pediu.
 
 Após a sua demonstração, o nosso fundador poderá enviar-lhe um único email a perguntar se tem alguma dúvida.
 
 Guardamos também a ementa que carregar (uma fotografia, um PDF ou texto colado) e a ementa que lemos a partir dela. Enviamo-la para o serviço Gemini da Google para que este possa ler os pratos e os preços, e guardamo-la para podermos verificar se isso funcionou bem e ajudá-lo caso venha a configurar o HatchGrab. É guardada de forma privada; só o pessoal do HatchGrab a pode abrir.
 
-Apagamos o seu email da demonstração, o ficheiro da ementa e a própria demonstração quando a demonstração expira: 24 horas depois de a criar, ou 14 dias se nos pedir que a guardemos. Se nos enviar uma pergunta a partir da demonstração, guardamo-la, juntamente com o seu email, como qualquer mensagem do formulário de contacto. Se se registar, a sua ementa passa para a sua conta e, a partir desse momento, aplicam-se os termos de privacidade da sua conta; guardamos o registo da demonstração durante um máximo de 30 dias para que a ementa possa passar, e depois apagamo-lo.
+Apagamos o seu email da demonstração, o ficheiro da ementa e a própria demonstração quando a demonstração expira: 7 dias depois de a criar, ou 14 dias se nos pedir que a guardemos. Se nos enviar uma pergunta a partir da demonstração, guardamo-la, juntamente com o seu email, como qualquer mensagem do formulário de contacto. Se se registar, a sua ementa passa para a sua conta e, a partir desse momento, aplicam-se os termos de privacidade da sua conta; guardamos o registo da demonstração durante um máximo de 30 dias para que a ementa possa passar, e depois apagamo-lo.
 
 Mantemos contagens simples de até onde chegam as demonstrações, como «foi criada uma demonstração» ou «foi feita uma encomenda». Não contêm nenhum endereço de email e, depois de a sua demonstração ser apagada, deixam de poder ser associadas a si.
 
@@ -156,7 +156,7 @@ Podemos também divulgar dados quando a lei o exija, ou para declarar ou defende
 - **Registos contabilísticos:** pelo menos seis anos a contar do fim do exercício financeiro em causa, e dez anos quando a lei o exija.
 - **Correspondência de apoio:** 24 meses.
 - **Registos técnicos e de segurança:** 90 dias.
-- **Dados da demonstração:** 24 horas, ou 14 dias se nos pedir que guardemos a sua demonstração; até 30 dias se se registar a partir dela, ou no caso de demonstrações que preparamos para um food truck que contactámos (consulte a secção 5).
+- **Dados da demonstração:** 7 dias, ou 14 dias se nos pedir que guardemos a sua demonstração; até 30 dias se se registar a partir dela, ou no caso de demonstrações que preparamos para um food truck que contactámos (consulte a secção 5).
 
 O nosso prestador de serviços de email conserva registos de entrega durante um período limitado, ao abrigo da sua própria política de conservação.
 

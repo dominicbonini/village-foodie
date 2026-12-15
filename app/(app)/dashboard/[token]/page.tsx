@@ -140,7 +140,7 @@ import { registerServiceWorker } from '@/lib/native/serviceWorker'
 import { IsolatedSections, Section } from '@/components/shared/IsolatedSections'
 import { nativeAuthHeader } from '@/lib/native/session'
 import { formatTime, getLocalDateInTz, getNowMinsInTz, instantOfLocal, clockOfInstantInTz, formatInstantClock, formatSlot, timeSettingsOr, LEGACY_UK_TIME_SETTINGS, formatLongDate, formatShortDate, localDateOfInstant } from '@/lib/time-utils'
-import { fmtVenue, eventDateLabel, eventStatusDisplay, EVENT_STATUS_TEXT_ON_DARK } from '@/lib/event-display'
+import { fmtVenue, eventDateLabel, eventIsToday, eventStatusDisplay, EVENT_STATUS_TEXT_ON_DARK } from '@/lib/event-display'
 // 17 October 2026: an event that runs past midnight — the one rule (docs/midnight-and-format-fixes-report.md).
 import { crossesMidnight, eventTimeMins, eventTimeDate, eventEndMins, eventEndInstant, eventDates, nowOnEvent, toEngineClock, upcomingQueryFloor, isUpcomingOrRunning } from '@/lib/event-window'
 import { useAndroidBack } from '@/lib/native/backHandler'
@@ -274,6 +274,8 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
   // demo-kitchen-3: the walkthrough's board — a demo token AND the walkthrough's prop. False for every operator truck.
   const walk=isDemo&&demoWalk?demoWalk:null
   const inWalk=walk!==null
+  // demo-v3-1 (14 December 2026): the phone's "Your screen" — only the order cards (no header, tabs, event bar, counters or headings).
+  const walkCards=inWalk&&!!walk?.cardsOnly
   const walkRef=useRef<DemoWalk|null>(walk)
   useEffect(()=>{walkRef.current=walk},[walk])
   /** demo-kitchen-3: only the orders THIS tab placed (normally one); the list unchanged when not in the walkthrough. */
@@ -4162,7 +4164,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
   )
 
   return(
-    <div className="bg-slate-50 h-dvh flex flex-col overflow-hidden">{/* App-shell (KDS flex pattern) for EVERY tab: fixed-viewport h-dvh column where the top bars are shrink-0 and only <main> scrolls. Bars stay locked on all tabs + all browsers — replaces the stacked position:sticky-against-body-scroll that was unreliable in the iPad WKWebView (tabs scrolled away). */}
+    <div className={walkCards?"bg-slate-50 h-full flex flex-col overflow-hidden":"bg-slate-50 h-dvh flex flex-col overflow-hidden"}>{/* App-shell (KDS flex pattern) for EVERY tab: fixed-viewport h-dvh column where the top bars are shrink-0 and only <main> scrolls. Bars stay locked on all tabs + all browsers — replaces the stacked position:sticky-against-body-scroll that was unreliable in the iPad WKWebView (tabs scrolled away). */}
       {/* ── R3 — DEGRADED STRIP. Persistent, not a toast: a toast for this is a lie by omission, because
           the condition outlives it. Says three things and all three are load-bearing: that we cannot
           reach the server, WHEN the data on screen is from, and that the list may be INCOMPLETE.
@@ -4247,6 +4249,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
           position:sticky can never apply an offset here — the root never scrolls and <main> is a SIBLING,
           not an ancestor. It becomes `relative`, keeping z-50 and the stacking context while dropping
           WebKit's sticky compositing hint. See AppHeader and docs/native-shell-report.md. */}
+      {!walkCards&&(
       <AppHeader
         sticky={false}
         // 🔴 ONE STRING, TWO RENDER SITES — AppHeader puts it in the <p> AND in the logo's `alt`
@@ -4329,18 +4332,20 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
         />
         </span>}
       </AppHeader>
+      )}
 
       {/* Tabs — bg-slate-900 must match HEADER_BG in lib/brand.ts.
           Non-scrolling `shrink-0` flex child of the h-dvh app-shell → stays locked on every tab/browser
           (incl. the iPad WKWebView, where position:sticky-against-body-scroll was unreliable). overflow-x-auto
           stays on the INNER row so the tab strip can still scroll horizontally on narrow widths. */}
+      {!walkCards&&(
       <div className="bg-slate-900 border-b border-slate-700 shrink-0 z-40">
         {/* Nav tabs row */}
         <div className="px-4 overflow-x-auto">
           <div className={"w-full min-[1400px]:max-w-5xl min-[1400px]:mx-auto flex items-center"}>
             {/* In DEMO the Settings tab keeps only ONE card (Kitchen capacity — see the tab body), so it is
                 relabelled to match what's actually in it. "Settings" on a single-card tab reads as broken. */}
-            {([['orders',(()=>{const c=activeEvent?pendingOrders.length:0;return tDash('tabs.orders',{n:c,count:String(c)})})()],['add',tDash('tabs.add')],['stock',tDash('tabs.stock')],['settings',tDash('tabs.settings')]] as [typeof activeTab,string][]).filter(([tab])=>!(inWalk&&tab==='settings')).map(([tab,label])=>(
+            {([['orders',(()=>{const c=activeEvent?pendingOrders.length:0;return tDash('tabs.orders',{n:c,count:String(c)})})()],['add',tDash('tabs.add')],['stock',tDash('tabs.stock')],['settings',tDash('tabs.settings')]] as [typeof activeTab,string][]).filter(([tab])=>!(inWalk&&(tab==='settings'||tab==='stock'))).map(([tab,label])=>(
               <button key={tab} onClick={()=>setActiveTab(tab)} className={`px-4 py-3 text-sm font-bold border-b-2 transition-colors whitespace-nowrap ${activeTab===tab?'border-orange-500 text-white':'border-transparent text-slate-400 hover:text-white'}`}>{label}</button>
             ))}
             {/* Utility actions — desktop only. Desktop twins of the UserMenu items, so they must stay in
@@ -4353,13 +4358,14 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
                 would be wrong. Availability is unchanged for everyone (the UserMenu twin still carries it
                 on mobile) — this adds reach in demo, it does not gate anything. Two `ml-auto` siblings is
                 intentional: exactly one is visible per breakpoint, so the spacer always lands correctly. */}
-            {isDemo&&(
+            {isDemo&&!inWalk&&(
               <button onClick={handleShowQR} className="ml-auto sm:hidden flex items-center gap-1.5 my-1.5 px-3 py-1.5 rounded-lg bg-orange-500 text-white text-sm font-bold hover:bg-orange-600 transition-colors whitespace-nowrap">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
                 {tDash('header.qrCode')}
               </button>
             )}
-            <div className="ml-auto hidden sm:flex items-center">
+            {/* demo-v3-1: no Order link, QR code or kitchen-screen button in the walkthrough (setup, not service). */}
+            {!inWalk&&<div className="ml-auto hidden sm:flex items-center">
               <button onClick={handleCopyOrderLink} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 hover:text-white transition-colors whitespace-nowrap">
                 {copiedOrderLink ? `✓ ${tDash('header.copied')}` : tDash('header.orderLink')}
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
@@ -4376,14 +4382,15 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
                 {tDash('header.kitchenScreen')}
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </button>}
-            </div>
+            </div>}
           </div>
         </div>
       </div>
+      )}
 
       {/* Event bar — Orders, Add Order, Menu & Stock, and Settings tabs (Settings has per-event toggles
           — offline protection, order-ready, kitchen capacity — that need the active-event context). */}
-      {(activeTab==='orders'||activeTab==='add'||activeTab==='stock'||activeTab==='settings')&&(
+      {!walkCards&&(activeTab==='orders'||activeTab==='add'||activeTab==='stock'||activeTab==='settings')&&(
         <div id="dashboard-event-bar" className="bg-slate-800 border-b border-slate-700 shrink-0 z-30 relative">
           <div className={"w-full min-[1400px]:max-w-5xl min-[1400px]:mx-auto px-4 py-2 flex items-center gap-2"}>
             {activeEvent?(
@@ -4407,6 +4414,16 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
                       the deleted card both used, so a blank name degrades to the generic label in one
                       place rather than three. */}
                   <span className="block text-white text-sm font-medium truncate">
+                    {/* ══ 🔴 event-once-2 (14 December 2026, Dominic: "B — day first"): ON PHONES, A DAY THAT IS NOT TODAY LEADS THE LINE ══
+                        Below sm the date line under this one is hidden, so an event on another day looked like today's. Its day
+                        ("Tomorrow · 15 Dec", "Sat 19 Dec") now starts this same line, and the venue truncates as it always has.
+                        ⚠️ NOTHING ELSE MOVES: same line, same size, same bar height (measured), Live / Manage event untouched.
+                        Today's events and the demo render exactly as before (no span at all); from sm it is display:none and the
+                        date line below carries the day. Day first because the phone title has 93 px at 320 and 163 px at 390 —
+                        after the venue it would always be cut off (event-once-2 report, phone-options). */}
+                    {activeEvent.event_date&&!isDemo&&!eventIsToday(activeEvent.event_date,dashTime)&&(
+                      <span className="sm:hidden" data-bar-phone-day>{eventDateLabel(activeEvent.event_date,dashTime,'bar')} · </span>
+                    )}
                     {eventIsPrivate?(<>
                       <span aria-hidden>🔒</span>{' '}
                       {privateName
@@ -4420,7 +4437,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
                   {/* FIX 8 — DEMO hides the date. The demo event is always "today" by construction, so the
                       line carries no information and just dates the screenshot. */}
                   {activeEvent.event_date&&!isDemo&&(
-                    <span className="hidden sm:block text-xs font-medium text-slate-400 truncate mt-0.5">📅 {eventDateLabel(activeEvent.event_date,dashTime)}</span>
+                    <span className="hidden sm:block text-xs font-medium text-slate-400 truncate mt-0.5">📅 {eventDateLabel(activeEvent.event_date,dashTime,'bar')}</span>
                   )}
                 </div>
                 {/* "Change" button removed — event-switching lives in Manage event ▾ → "📅 Change event"
@@ -4641,7 +4658,9 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
                 because a single flex child with that class simply starts at the left edge. */}
             {recentlyClosed&&activeEvent&&(
               <div className="bg-slate-100 border border-slate-200 rounded-xl p-4 mb-4 flex items-center justify-between">
-                <span className="text-sm text-slate-600">{tDash('orders.eventFinishedAt',{venue:activeEvent.venue_name,time:formatTime(activeEvent.end_time,dashTime)})}</span>
+                {/* event-once-1 (14 December 2026): "Event finished" ALONE — the venue and the times are in the event bar directly
+                    above (orders.eventFinishedAt repeated them). The words are the finish toast's own (toast.eventFinished). */}
+                <span className="text-sm text-slate-600" data-event-finished-banner>{tDash('toast.eventFinished')}</span>
               </div>
             )}
             {/* Mobile controls row REMOVED to reclaim vertical space (was: inline Add-extra-wait + Prep).
@@ -4675,6 +4694,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
               {offlineCase&&<button onClick={dismissOfflinePauseBlock} className="mt-2 text-red-600 text-xs font-bold underline">{tDash('banner.dismiss')}</button>}
             </div>})()}
             {waitMinutes>0&&!paused&&<div className="bg-orange-50 border border-orange-200 rounded-xl px-4 py-3 mb-3 text-center"><p className="text-orange-700 font-black text-sm">⏱ {tDash('banner.extraWait',{mins:String(waitMinutes)})}</p></div>}
+            {!walkCards&&(
             <div className="flex flex-col sm:flex-row sm:items-center lg:items-start sm:justify-between mb-3">
               <div className="grid grid-cols-3 gap-2 mb-2 sm:mb-0 sm:flex-1">
                 {[{id:'new',label:tDash('orders.statNew'),value:pendingOrders.length,colour:'text-orange-500'},{id:'confirmed',label:tDash('orders.statConfirmed'),value:confirmedOrders.length,colour:'text-green-600'},{id:'done',label:tDash('orders.statDone'),value:otherOrders.length,colour:'text-slate-400'}].map(s=>(
@@ -4688,9 +4708,12 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
                 <button onClick={()=>setShowPrepList(p=>!p)} className={`font-bold text-xs px-2.5 py-2 rounded-xl transition-colors ${showPrepList?'bg-amber-100 text-amber-700':'bg-slate-100 text-slate-600 hover:bg-slate-200'}`} title={tDash('prep.buttonTitle')}>📋 {tDash('prep.button')}</button>
               </div>
             </div>
+            )}
+            {!walkCards&&(
             <div className="lg:hidden">
               <DayLoadStrip slots={displaySlots} eventDate={activeEvent?.event_date ?? null} event={activeEvent} variant="strip" time={truck?.time} breachedSlots={breachedSlotTimes} />
             </div>
+            )}
             {/* "To make" aggregate box removed (2026-06) — a cook-per-order truck doesn't work from a
                 day-wide item total. getAllDayCounts is retained (still used by the completed-order
                 summary line and the KDS all-day counts). */}
@@ -4969,14 +4992,14 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
 
             {pendingOrders.length>0&&(
               <div className="mb-4">
-                <p className="text-xs font-black text-slate-500 uppercase tracking-widest mb-2">{tDash('orders.newSection')}</p>
-                <div className="grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3">{pendingOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={inWalk||effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>
+                {!walkCards&&<p className="text-xs font-black text-slate-500 uppercase tracking-widest mb-2">{tDash('orders.newSection')}</p>}
+                <div className="grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3">{pendingOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={inWalk||effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined} walk={inWalk?{actions:walkCards?'ready-only':'no-collect',flash:o.order_key===walk?.flashKey}:undefined}/>)}</div>
               </div>
             )}
             {confirmedOrders.length>0&&(
               <div className="mb-4">
-                <p className="text-xs font-black text-slate-500 uppercase tracking-widest mb-2">{tDash('orders.confirmedSection')}</p>
-                <div className="grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3">{confirmedOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={inWalk||effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined}/>)}</div>
+                {!walkCards&&<p className="text-xs font-black text-slate-500 uppercase tracking-widest mb-2">{tDash('orders.confirmedSection')}</p>}
+                <div className="grid grid-cols-1 @md:grid-cols-2 @2xl:grid-cols-3 gap-3">{confirmedOrders.map(o=><OrderCard key={o.order_key} anchorId={orderAnchorId(o.order_key,isDemo)} highlight={isDemo&&o.order_key===highlightOrderKey} order={o} truck={truck} event={activeEvent} slots={slots} actionLoading={actionLoading} onAction={doAction} onRefund={submitRefund} onEdit={startEdit} categoryOrder={categoryOrder} itemCategoryMap={itemCategoryMap} catConfigs={catConfigs} kdsMode={truck?.kds_mode??false} showCookingStep={showCookingStep} effectiveOrderReady={inWalk||effectiveOrderReady} ledgerRows={payments[o.order_key]} heldAuthorisation={heldAuthorisations.has(o.order_key)} pendingPayment={paymentOverlay.get(o.order_key)??queuedPayment(o)} conflict={cardConflict(o)} offline={isOffline} vanTakesCash={vanTakesCash} onBuzzer={vanBuzzerCount!=null?setBuzzerTarget:undefined} walk={inWalk?{actions:walkCards?'ready-only':'no-collect',flash:o.order_key===walk?.flashKey}:undefined}/>)}</div>
               </div>
             )}
             {otherOrders.length>0&&(
@@ -7026,7 +7049,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
       {showEventMenu&&activeEvent&&!isDemo&&(
         <EventActionsModal
           time={truck?.time}
-          event={{id:activeEvent.id,venue_name:activeEvent.venue_name,status:activeEvent.status,town:activeEvent.town,event_date:activeEvent.event_date,start_time:activeEvent.start_time,end_time:activeEvent.end_time}}
+          event={{id:activeEvent.id,venue_name:activeEvent.venue_name,status:activeEvent.status,town:activeEvent.town,event_date:activeEvent.event_date,start_time:activeEvent.start_time,end_time:activeEvent.end_time,is_private:eventIsPrivate,private_name:(activeEvent as {private_name?:string|null}).private_name}}
           noteValue={eventNoteInput}
           onNoteChange={setEventNoteInput}
           onSaveNote={()=>saveEventNote(activeEvent.id)}

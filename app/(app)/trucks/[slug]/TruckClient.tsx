@@ -22,6 +22,7 @@ import { seedLanguage } from '@/lib/i18n/registry';
 import type { TimeSettings } from '@/lib/time-utils';
 import { headerFromDiscoveryListRow, type TruckHeader } from '@/lib/truck-header';
 import '@/lib/i18n/catalog/truckPage';
+import { HatchGrabWordmark } from '@/components/brand/HatchGrabWordmark'
 
 /** The map's placeholder while its chunk loads — a component, so it reads the page's language like the rest. */
 function MapLoading() {
@@ -180,14 +181,7 @@ function TruckProfile({ slug, discovery: discoveryProp, time, operatorHeader, ta
               className="brand-mark-vf object-contain w-[110px] sm:w-[140px]"
               priority
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logos/hatchgrab-wordmark-white.svg"
-              alt="HatchGrab"
-              width={141}
-              height={31}
-              className="brand-mark-hg object-contain w-[110px] sm:w-[140px]"
-            />
+            <HatchGrabWordmark variant="dark" width={141} height={31} className="brand-mark-hg object-contain w-[110px] sm:w-[140px]" />
           </Link>
           
           {truckInfo && (

@@ -64,11 +64,20 @@ export async function MarketingFrame({ visitor, children, variant = 'page', loca
   const landing = variant === 'landing'
   // The landing's own anchors are bare (`#pricing`); every other page links back to the country's landing.
   const landingHref = landing ? undefined : visitor.paths.landing
-  const nav = <LandingNav {...(landing ? { ctaFirst: true } : { landingHref })} featuresHref={visitor.paths.features} locale={words} />
-  const footer = (
+  // site-look-1 (9 December 2026, docs/site-look-1-report.md): the dev-only "new look" switch (components/public/landing/site-look.ts).
+  // 🔴 OUTSIDE PRODUCTION ONLY, AND NEVER ON THE LANDING: `dev` is replaced by `false` in a production build, so the kit is never
+  // imported there (not even its CSS) and every line below takes its `: live` branch — exactly as before.
+  const dev = process.env.NODE_ENV !== 'production'
+  const kit = dev && !landing ? await import('@/components/public/landing/site-look-chrome') : null
+  const look = kit ? await kit.siteLook() : null
+  const fresh = kit && look?.on ? kit.newChrome({ visitor, locale: words, landingHref, comparison, apps, faqHref, pseudo: look.pseudo }) : null
+  const nav = fresh ? fresh.nav : <LandingNav {...(landing ? { ctaFirst: true } : { landingHref })} featuresHref={visitor.paths.features} locale={words} />
+  const footer = fresh ? fresh.footer : (
     <LandingFooter {...(landing ? {} : { landingHref })} featuresHref={visitor.paths.features} country={visitor.menu} locale={words} comparison={comparison}
       apps={apps} faqHref={faqHref} />
   )
+  // site-look-1 ON: the chrome also carries `hg-look-new` (site-look.css: the sticky offsets follow the new header's height on phones)
+  const chrome = fresh ? `${CHROME} ${fresh.chromeClass}` : CHROME
   // 🔴 THE ELEMENT TREE IS EXACTLY THE SHAPE EACH PAGE HAD INLINE, because React's generated ids (the country menu's
   // `aria-controls`, useId) follow the tree's shape: the page's own elements are spread in AS SIBLINGS of the nav and footer (never a
   // nested array), and `after` is a second child of the language boundary only when a page has one. Changing either renumbers the ids
@@ -85,10 +94,13 @@ export async function MarketingFrame({ visitor, children, variant = 'page', loca
       // 🔴 `chrome-nav-only` (display: contents) IS WHAT KEEPS THE NAV STICKY: a sticky element only travels inside its parent's
       // box, and this wrapper generates none (landing.css; app/compare/page.tsx's note). The modal is mounted ONCE, outside
       // `.hg-landing`: it portals to document.body and brings its own tokens via `hg-demo-modal`.
-      ? [<div key="n" className={`${CHROME} chrome-nav-only`}>{nav}</div>, ...content, <div key="f" className={CHROME}>{footer}</div>, modal]
+      ? [<div key="n" className={`${chrome} chrome-nav-only`}>{nav}</div>, ...content, <div key="f" className={chrome}>{footer}</div>, modal]
       // Mounted ONCE — the nav's CTA drives this one instance, OUTSIDE `.hg-landing` (it portals to document.body).
-      : [createElement('div', { key: 'c', className: CHROME }, nav, ...content, footer), modal]
+      : [createElement('div', { key: 'c', className: chrome }, nav, ...content, footer), modal]
   const provider = createElement(DemoModalProvider, null, ...(Array.isArray(body) ? body : [body]))
   const lang = { locale: locale ?? localeOfCountry(settings), ...pageSeedProps(words, 'marketing') }
+  // site-look-1: OUTSIDE PRODUCTION ONLY (and not on the landing), a later sibling inside the language boundary — the dev toggle
+  // (data-dev-toolbar) on every marketing page, and with the switch ON the new header's pop-up ("Try free"). Production: never reached.
+  if (kit) return <PageLocale {...lang}>{provider}{after}{fresh?.popup}{kit.toggle(!!look?.on)}</PageLocale>
   return after === undefined ? <PageLocale {...lang}>{provider}</PageLocale> : <PageLocale {...lang}>{provider}{after}</PageLocale>
 }

@@ -1,0 +1,22 @@
+/* components/public/landing/landing-brand.css — landing-page-2 (9 December 2026, docs/landing-page-2-report.md)
+   🔴 ONE ORANGE, ONE NAVY for every NEW landing section (the header, hero, feature strip, ordering section, phone-capture section, feature
+   cards, Getting going, pricing and the closing panel). Each of those puts the global class `hg-brand` on its root, and its CSS module
+   reads these two tokens for every orange fill, icon, highlight and orange text, and every navy. The live landing never loads this file
+   and none of its elements carry `hg-brand`, so nothing on it changes.
+   The one exception kept on purpose: the dark-orange "New" status pill on the hero's tablet (#C2410C, hero.module.css .stNew).
+   ⚠️ Which values these hold is open for Dominic (landing-page-2 report, Decisions): the project's own brand file and the live landing
+   name a different orange (#EF8B2C, the wordmark's "GRAB") and navy (#16314F, its "HATCH") from the designs' #F26B1D / #0F2440. */
+/* landing-page-13 (Dominic, 10 Dec 2026): the navy was tried at the Figma's #16314F and changed BACK to #0F2440 ("change back to the
+   other blue") — Getting going's band, the new footer and navy text stay #0F2440. */
+.hg-brand {
+  --hg-orange: #F26B1D;
+  --hg-navy: #0F2440;
+}
+
+/* landing-page-8 (Dominic, 9 Dec 2026): NO HYPHENATION anywhere in the new landing — no word is split across two lines, with or without a
+   hyphen ("cus-tom", "remind-ers" before). A word that does not fit moves whole to the next line. Every new section, the new header and
+   footer and the upload pop-up: everything carrying `hg-brand`, and the footer (`data-new-footer`, which does not). `!important` because the
+   sections' own modules set hyphens / overflow-wrap with two-class selectors; nothing on the live landing carries either hook. */
+.hg-brand, .hg-brand *, [data-new-footer], [data-new-footer] * {
+  -webkit-hyphens: none !important; hyphens: none !important; overflow-wrap: normal !important; word-break: normal !important;
+}

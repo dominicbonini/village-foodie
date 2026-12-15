@@ -14,6 +14,30 @@ import type { Messages } from 'next-intl'
 import { DEFAULT_LOCALE, overrideChain, resolveLocale, type AppLocale } from './locales'
 import { deepMerge, type Tree } from './merge'
 import { LOCALE_FILES } from './locale-files'
+/* i18n-dev-reload:dev-start */
+// i18n-dev-reload (10 December 2026, docs/i18n-dev-reload-report.md): IN DEVELOPMENT, ON THE SERVER, messagesFor() reads the authored
+// files from disk as they stand (./dev-files.ts), so a key added to messages/<locale>.json shows on the next page load with no restart.
+// Without it, a running server kept its first copy: en-GB.json is a static import, each other file is required once and stored over its
+// loader (fileOf), and CACHE keeps every merge. The test is a literal `process.env.NODE_ENV !== 'production'`, inlined to false and
+// dropped by the production build — production runs exactly the code outside these blocks, with the same caches and no file reads.
+import { devFileReading, devMessageFile } from './dev-files'
+const DEV_CACHE = new Map<AppLocale, { parts: Tree[]; merged: Messages }>()
+/** Dev only: messagesFor from the files on disk — en-GB.json, then each file of the chain that has a loader or words here (the same
+ *  files as production); a file missing on disk falls back to production's copy. The merge is kept while every file is unchanged. */
+function devMessagesFor(l: AppLocale): Messages {
+  const parts: Tree[] = [devMessageFile(['en-GB.json']) ?? (enGB as Tree)]
+  for (const x of overrideChain(l)) {
+    if (!(x in OVERRIDES)) continue
+    const o = devMessageFile([`${x}.json`]) ?? fileOf(x)
+    if (o) parts.push(o)
+  }
+  const hit = DEV_CACHE.get(l)
+  if (hit && hit.parts.length === parts.length && hit.parts.every((p, i) => p === parts[i])) return hit.merged
+  const merged = parts.slice(1).reduce((acc, o) => deepMerge(acc, o), parts[0]) as unknown as Messages
+  DEV_CACHE.set(l, { parts, merged })
+  return merged
+}
+/* i18n-dev-reload:dev-end */
 
 export { deepMerge }
 
@@ -33,6 +57,9 @@ const CACHE = new Map<AppLocale, Messages>()
  *  over another (canada-1: en-CA over en-US, lib/i18n/locales.ts LOCALE_PARENT), its parent's file first. */
 export function messagesFor(locale: string | null | undefined): Messages {
   const l = resolveLocale(locale)
+  /* i18n-dev-reload:dev-start */
+  if (process.env.NODE_ENV !== 'production' && devFileReading()) return devMessagesFor(l)
+  /* i18n-dev-reload:dev-end */
   let m = CACHE.get(l)
   if (!m) {
     const overs = overrideChain(l).map(x => fileOf(x)).filter((o): o is Tree => !!o)

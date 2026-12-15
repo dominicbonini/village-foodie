@@ -32,7 +32,10 @@ import ScreenshotsPanel from '@/components/admin/ScreenshotsPanel' // the screen
 import CountriesTab from '@/components/admin/CountriesTab'           // per-country prices, fees and formats
 import PricingCheckTab from '@/components/admin/PricingCheckTab'     // competitor prices vs ours, per country (admin only)
 import { whenUK, countryName } from '@/lib/admin-format'                  // demo-kitchen-3: Admin › Trucks' Created / Country
+import DemoMenuFiles from '@/components/admin/DemoMenuFiles'   // menu-import-pages-1: a demo row's menu pages
 import DemosTab from '@/components/admin/DemosTab'                   // demo-2: the demos, their menus and the funnel
+import WelcomeEmailStatus, { type WelcomeAttemptView } from '@/components/admin/WelcomeEmailStatus'   // emails-i18n-1: the welcome email's status + resend
+import { TruckPartnerCode } from '@/components/admin/TruckPartnerCode'   // partner-code-admin-1: Edit › Partner code
 import FaqTab from '@/components/admin/FaqTab'                       // faq-1: the FAQ's sections, questions, check and notes
 import InboxTab from '@/components/admin/InboxTab'                   // inbox-1: every incoming email, read and answered side by side
 import { OPEN_INBOX_EVENT, INBOX_COUNT_EVENT } from '@/lib/inbox/open'
@@ -331,6 +334,8 @@ export default function AdminPage() {
   const [createEmail, setCreateEmail] = useState('')
   const [createLoading, setCreateLoading] = useState(false)
   const [createdPassword, setCreatedPassword] = useState<string | null>(null)
+  // emails-i18n-1: the welcome email's outcome for the account just created (sent / failed), shown under the password.
+  const [createdWelcome, setCreatedWelcome] = useState<WelcomeAttemptView | null>(null)
   const [createError, setCreateError] = useState<string | null>(null)
 
   // ── CREATE TRUCK (POST /api/admin/create-truck → lib/provision-truck) ──────────────────────────────
@@ -368,7 +373,7 @@ export default function AdminPage() {
   // Exists only to drive lib/provision-demo against the live DB with a human watching, ahead of the real
   // public upload entry point. Remove alongside the route when that lands.
   const [showDemo, setShowDemo] = useState(false)
-  const [demoFile, setDemoFile] = useState<File | null>(null)
+  const [demoFiles, setDemoFiles] = useState<File[]>([])   // menu-import-pages-1: up to 3 pages (the route checks)
   const [demoText, setDemoText] = useState('')
   const [demoExistingId, setDemoExistingId] = useState('')
   const [demoBusy, setDemoBusy] = useState(false)
@@ -587,8 +592,10 @@ export default function AdminPage() {
 
   const openCreateModal = (truck: AdminTruck) => {
     setCreateModalTruck(truck)
-    setCreateEmail(truck.contact_email || '')
+    // emails-i18n-1: pre-filled in lower case — the route saves it trimmed and lowercased anyway (mondo-account-1).
+    setCreateEmail((truck.contact_email || '').trim().toLowerCase())
     setCreatedPassword(null)
+    setCreatedWelcome(null)
     setCreateError(null)
   }
 
@@ -759,7 +766,7 @@ export default function AdminPage() {
   }
 
   const openDemo = () => {
-    setDemoFile(null); setDemoText(''); setDemoExistingId('')
+    setDemoFiles([]); setDemoText(''); setDemoExistingId('')
     setDemoError(null); setDemoResult(null); setShowDemo(true)
   }
 
@@ -769,7 +776,7 @@ export default function AdminPage() {
     try {
       // multipart, matching how the real public upload will arrive (and how process-menu already works).
       const fd = new FormData()
-      if (demoFile) fd.append('file', demoFile)
+      demoFiles.forEach(f => fd.append('file', f))
       if (demoText.trim()) fd.append('text', demoText.trim())
       if (demoExistingId.trim()) fd.append('existingTruckId', demoExistingId.trim())
       const res = await fetch('/api/admin/provision-demo', {
@@ -789,7 +796,7 @@ export default function AdminPage() {
     }
   }
 
-  const demoCanSubmit = !!demoFile || !!demoText.trim() || !!demoExistingId.trim()
+  const demoCanSubmit = demoFiles.length > 0 || !!demoText.trim() || !!demoExistingId.trim()
 
   // The slug (or id, when slug is null) the admin must type — mirrors the server's own expectation.
   const deleteExpected = deleteTarget ? (deleteTarget.truck.slug || deleteTarget.truck.id) : ''
@@ -810,6 +817,7 @@ export default function AdminPage() {
     setCreateLoading(false)
     if (data.ok) {
       setCreatedPassword(data.tempPassword)
+      setCreatedWelcome(data.welcome ? { kind: 'created', status: data.welcome.status, attemptedAt: data.welcome.attemptedAt, error: data.welcome.error ?? null } : null)
       setTrucks(prev => prev.map(t =>
         t.id === createModalTruck.id ? { ...t, operator_id: data.operatorId } : t
       ))
@@ -1349,6 +1357,8 @@ export default function AdminPage() {
                         {/* Name — sticky-left so it stays visible while the wide table scrolls horizontally on mobile */}
                         <td className="sticky left-0 z-10 bg-white group-hover:bg-slate-50 px-3 py-2 truncate">
                           <span className="font-bold text-slate-900">{r.name}</span>
+                          {/* menu-import-pages-1: a demo's stored menu pages, each to view or download. */}
+                          {isOp && String(r.id).startsWith('demo-') && <DemoMenuFiles truckId={String(r.id)} />}
                           {isOp && !r.op.active && (
                             <span className="ml-2 text-[10px] bg-red-100 text-red-600 font-bold px-1.5 py-0.5 rounded-full">Inactive</span>
                           )}
@@ -1366,10 +1376,10 @@ export default function AdminPage() {
                               🎟 {promoCodes[r.op.operator_id]}
                             </span>
                           )}
-                          {/* partners-2: the partner code this truck signed up with (trucks.referred_partner_code_id — set once at
-                              signup, never changed). Its deal was applied at signup; the partner earns its commission. */}
+                          {/* partners-2: the partner code this truck is attributed to (trucks.referred_partner_code_id — set at signup,
+                              or in Admin › Edit › Partner code since partner-code-admin-1, logged). The partner earns its commission. */}
                           {isOp && r.op.referred_code && (
-                            <span title="Signed up with this partner code (attribution — set once, never changed)"
+                            <span title="Partner code (attribution for commission) — set at signup or in Edit › Partner code"
                               className="ml-2 text-[10px] font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded-full" data-referred-code>
                               🤝 {r.op.referred_code}
                             </span>
@@ -1741,6 +1751,12 @@ export default function AdminPage() {
               })()}</p>
             </div>
 
+            {/* partner-code-admin-1: the truck's partner code (attribution for commission only — the code's offer is not applied).
+                Saved on its own through /api/admin/truck-partner-code (logged), not by this pop-up's Save. */}
+            <TruckPartnerCode key={editingTruck.id} truckId={editingTruck.id}
+              planName={k => plans.plans.find(p => p.key === k)?.name ?? k}
+              onChanged={code => setTrucks(prev => prev.map(t => (t.id === editingTruck.id ? { ...t, referred_code: code } : t)))} />
+
             {/* Feature overrides */}
             <details className="text-xs">
               <summary className="text-slate-400 cursor-pointer select-none hover:text-slate-600 font-medium">
@@ -1872,7 +1888,11 @@ export default function AdminPage() {
                   + Create operator account
                 </button>
               ) : (
-                <span className="text-xs text-slate-400">Account linked</span>
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs text-slate-400">Account linked</span>
+                  {/* emails-i18n-1: whether the welcome email went, and its two resends. */}
+                  <WelcomeEmailStatus key={editingTruck.id} truckId={editingTruck.id} />
+                </div>
               )}
             </div>
 
@@ -1961,7 +1981,7 @@ export default function AdminPage() {
                 <div className="text-center">
                   <div className="text-3xl mb-2">✅</div>
                   <h3 className="text-lg font-semibold text-slate-900">Account created</h3>
-                  <p className="text-sm text-slate-500 mt-1">{createEmail}</p>
+                  <p className="text-sm text-slate-500 mt-1">{createEmail.trim().toLowerCase()}</p>
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
@@ -1988,11 +2008,21 @@ export default function AdminPage() {
                     />
                   </div>
                 </div>
+                {/* emails-i18n-1: the welcome email (with this password) was sent or failed — said here, and kept on the truck. */}
+                {createdWelcome?.status === 'sent' && (
+                  <p className="text-xs text-teal-700 text-center font-semibold" data-welcome-status="sent">✓ Welcome email sent, with this password.</p>
+                )}
+                {createdWelcome?.status === 'failed' && (
+                  <div className="border border-red-200 bg-red-50 rounded-xl px-3 py-2" data-welcome-status="failed">
+                    <p className="text-xs text-red-700 font-semibold">⚠️ Welcome email failed — send this password to the operator yourself, or open the truck and press &ldquo;Resend welcome email&rdquo;.</p>
+                    {createdWelcome.error && <p className="text-[11px] text-red-600 mt-1 break-words">{createdWelcome.error}</p>}
+                  </div>
+                )}
                 <p className="text-xs text-slate-400 text-center">
-                  Send this password to the operator. They&apos;ll be prompted to change it on first login.
+                  They&apos;ll be prompted to change it on first login.
                 </p>
                 <button
-                  onClick={() => { setCreateModalTruck(null); setCreatedPassword(null) }}
+                  onClick={() => { setCreateModalTruck(null); setCreatedPassword(null); setCreatedWelcome(null) }}
                   className="w-full bg-slate-900 text-white font-semibold py-3 rounded-xl text-sm"
                 >
                   Done
@@ -2021,9 +2051,9 @@ export default function AdminPage() {
                 <div>
                   <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Menu photo / PDF</label>
                   <input
-                    type="file"
+                    type="file" multiple
                     accept="image/*,application/pdf"
-                    onChange={e => setDemoFile(e.target.files?.[0] ?? null)}
+                    onChange={e => setDemoFiles(Array.from(e.target.files ?? []).slice(0, 3))}
                     className="mt-1 w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200"
                   />
                 </div>

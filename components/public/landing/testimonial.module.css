@@ -1,0 +1,41 @@
+/* components/public/landing/testimonial.module.css — landing-page-3 (9 December 2026, docs/landing-page-3-report.md)
+   The new testimonial (TestimonialNew.tsx): a white band; EVERYTHING CENTRED, the logo above the text on every width (Dominic, 9 Dec
+   2026 — in place of the brief's logo-beside-the-text desktop layout). Sizes as TOKENS. Type: the landing scale, with the quote the one listed exception — 24 / 19px, regular weight (Dominic, 9 Dec
+   2026: "slightly larger [than 22] but don't use bold"), about 2.5 lines on a desktop; the names and the award pill at body size (19 / 16).
+   (landing.css caps a blockquote at 46rem; the quote lifts that cap so it fills its column.) Colours: the one orange and navy (landing-brand.css).
+   🔴 Scoped with two classes or more, so `.hg-landing`'s element rules (`*`, `blockquote`, `figure`, `section`) never win. No animation. */
+
+.root.root {
+  /* the logo: the live landing's 76.8 × 56px, up to 15% bigger (Dominic, 9 Dec 2026) — 88 × 64 (+14.3%) */
+  --tm-logo-w: 88px;
+  --tm-logo-h: 64px;
+  --tm-quote: 24px;   /* Dominic, 9 Dec 2026: smaller than first built (30px), then "slightly larger" than 22, not bold — about 2.5 lines */
+  --tm-grey: #6B7280;
+  --tm-name: 19px;   /* the owners' line and the award pill */
+  margin: 0; padding: 0; background: #FFFFFF; color: var(--hg-navy); font-family: var(--body, system-ui, sans-serif); text-align: center;
+}
+.root .inner { box-sizing: border-box; max-width: 880px;   /* sized so the 24px quote runs about 2.5 lines on a desktop */
+  margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; align-items: center; row-gap: 24px; }
+.root .logo { display: block; width: var(--tm-logo-w); height: var(--tm-logo-h); object-fit: contain; }
+.root .text { min-width: 0; width: 100%; }
+/* the pill, and "Regional winner" on its own line below it (Dominic, 9 Dec 2026) */
+.root .award { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+/* the pill's text the size of "Nadia & Bogdan — owners" (Dominic, 9 Dec 2026): 19px bold — large text, so white on #F26B1D (~3.05:1)
+   meets its 3:1; at 16px bold on phones it is below 4.5:1 — deferred to the Figma stage (the report) */
+.root .pill { display: inline-block; padding: 6px 16px; border-radius: 999px; background: var(--hg-orange); color: #FFFFFF; font-family: var(--display, var(--body, system-ui, sans-serif));
+  font-size: var(--tm-name); font-weight: 700; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; }
+.root .scope { font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--hg-navy); }
+.root .quote { margin: 18px 0 0; padding: 0; border: 0; font-family: var(--display, var(--body, system-ui, sans-serif)); max-width: none; font-size: var(--tm-quote); font-style: normal; font-weight: 400; line-height: 1.35;
+  letter-spacing: -0.01em; color: var(--hg-navy); quotes: none; overflow-wrap: break-word; }
+/* the owners, and "Pizzeria Gusto" on its own line under them (Dominic, 9 Dec 2026) */
+.root .by { margin: 20px 0 0; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: var(--tm-name); line-height: 1.4; }
+.root .byline { font-weight: 700; color: var(--hg-navy); }
+.root .business { font-weight: 400; color: var(--hg-navy); }   /* landing-page-10 (Dominic, 10 Dec 2026): navy as the names, regular weight — was grey */
+
+/* ── PHONES (below 760px): the same, smaller ── */
+@media (max-width: 759.98px) {
+  .root.root { --tm-quote: 19px; --tm-name: 16px; }
+  .root .inner { padding: 56px 20px; row-gap: 20px; }
+  .root .quote { margin-top: 14px; }
+  .root .by { margin-top: 16px; }
+}

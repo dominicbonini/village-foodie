@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Tietosuojaseloste
 
 **Päivitetty viimeksi:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Voit estää tai poistaa evästeitä selaimesi asetuksista, mutta osa sivustosta
 
 **Jos kokeilet HatchGrabin esittelyä**
 
-Kun luot esittelyn HatchGrabin verkkosivustolla, pyydämme sähköpostiosoitettasi. Käytämme sitä lähettääksemme sinulle linkin esittelyysi, ja voimme ottaa sinuun yhteyttä HatchGrabin käyttöönotosta; teemme näin, koska meillä on oikeutettu etu seurata pyytämääsi esittelyä. Jos valitset kohdan ”Lähetä minulle silloin tällöin vinkkejä ja uutisia HatchGrabilta”, lähetämme sinulle myös silloin tällöin vinkkejä ja uutisia suostumuksesi perusteella; voit perua tilauksen milloin tahansa, eikä kohdan valitsematta jättäminen vaikuta esittelyysi.
+Voit kokeilla esittelyä antamatta meille sähköpostiosoitettasi. Jos annat meille sähköpostiosoitteesi esittelyssä, käytämme sitä lähettääksemme sinulle linkin esittelyysi, ja voimme ottaa sinuun yhteyttä HatchGrabin käyttöönotosta; teemme näin, koska meillä on oikeutettu etu seurata pyytämääsi esittelyä.
 
 Esittelysi jälkeen perustajamme voi lähettää sinulle yhden sähköpostin kysyäkseen, onko sinulla kysyttävää.
 
 Säilytämme myös lataamasi ruokalistan (valokuvan, PDF-tiedoston tai liitetyn tekstin) ja siitä lukemamme ruokalistan. Lähetämme sen Googlen Gemini-palveluun, jotta se voi lukea ruokalajit ja hinnat, ja säilytämme sen voidaksemme tarkistaa, miten hyvin tämä onnistui, ja auttaaksemme sinua, jos päätät ottaa HatchGrabin käyttöön. Se tallennetaan yksityisesti; vain HatchGrabin henkilöstö voi avata sen.
 
-Poistamme esittelyä varten antamasi sähköpostiosoitteen, ruokalistatiedoston ja itse esittelyn, kun esittely vanhenee: 24 tuntia sen luomisen jälkeen tai 14 päivän kuluttua, jos pyydät meitä säilyttämään sen. Jos lähetät meille kysymyksen esittelyn kautta, säilytämme sen ja sähköpostiosoitteesi samoin kuin minkä tahansa yhteydenottolomakkeella lähetetyn viestin. Jos rekisteröidyt, ruokalistasi siirtyy tiliisi, ja siitä lähtien sovelletaan tilisi tietosuojaehtoja; säilytämme esittelyn tietueen enintään 30 päivää, jotta ruokalista voidaan siirtää, ja poistamme sen sitten.
+Poistamme esittelyä varten antamasi sähköpostiosoitteen, ruokalistatiedoston ja itse esittelyn, kun esittely vanhenee: 7 päivää sen luomisen jälkeen tai 14 päivän kuluttua, jos pyydät meitä säilyttämään sen. Jos lähetät meille kysymyksen esittelyn kautta, säilytämme sen ja sähköpostiosoitteesi samoin kuin minkä tahansa yhteydenottolomakkeella lähetetyn viestin. Jos rekisteröidyt, ruokalistasi siirtyy tiliisi, ja siitä lähtien sovelletaan tilisi tietosuojaehtoja; säilytämme esittelyn tietueen enintään 30 päivää, jotta ruokalista voidaan siirtää, ja poistamme sen sitten.
 
 Säilytämme yksinkertaisia laskureita siitä, kuinka pitkälle esittelyissä edetään, kuten ”esittely luotiin” tai ”tilaus tehtiin”. Ne eivät sisällä sähköpostiosoitetta, eikä niitä voida enää yhdistää sinuun sen jälkeen, kun esittelysi on poistettu.
 
@@ -156,7 +156,7 @@ Palvelumme kasvaessa voimme ottaa käyttöön uusia palveluntarjoajia, mukaan lu
 - **Kirjanpitoaineisto:** vähintään kuusi vuotta kyseisen tilikauden päättymisestä ja kymmenen vuotta, jos laki sitä edellyttää.
 - **Tukeen liittyvä viestinvaihto:** 24 kuukautta.
 - **Tekniset ja tietoturvalokit:** 90 päivää.
-- **Esittelytiedot:** 24 tuntia tai 14 päivää, jos pyydät meitä säilyttämään esittelysi; enintään 30 päivää, jos rekisteröidyt sen kautta, tai esittelyissä, jotka valmistelemme ruokarekalle, johon olemme ottaneet yhteyttä (katso kohta 5).
+- **Esittelytiedot:** 7 päivää tai 14 päivää, jos pyydät meitä säilyttämään esittelysi; enintään 30 päivää, jos rekisteröidyt sen kautta, tai esittelyissä, jotka valmistelemme ruokarekalle, johon olemme ottaneet yhteyttä (katso kohta 5).
 
 Sähköpostipalveluntarjoajamme säilyttää toimituslokeja rajoitetun ajan oman säilytyskäytäntönsä mukaisesti.
 

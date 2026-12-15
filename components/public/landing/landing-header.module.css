@@ -1,0 +1,88 @@
+/* components/public/landing/landing-header.module.css — landing-hero-1 (8 December 2026, docs/landing-hero-1-report.md)
+   The new landing header. Every size is a token just below (the designer's Figma will retune them). Mockup values (hero-mockup-*.html).
+   🔴 SCOPED WITH TWO CLASSES OR MORE (as the other new sections): inside `.hg-landing`, landing.css's element rules would otherwise win —
+   `.hg-landing *` (margin/padding 0), and above all `.hg-landing nav` (sticky, a fixed height, a border), which the inner <nav> resets.
+   Logical properties throughout (RTL mirrors). Desktop ≥ 760px; phones below. */
+
+.root.root {
+  --hh-height: 72px;
+  --hh-height-phone: 60px;
+  --hh-max: 1120px;
+  --hh-gutter: 24px;
+  --hh-gutter-phone: 20px;
+  --hh-bg: rgba(255, 249, 243, 0.9);
+  --hh-line: #F3E6DA;
+  /* the wordmark (1287 × 283): 168px wide on desktop — the live header's and the dashboard's width — and 128px on phones
+     (Dominic, 8 Dec: larger than the mockup's 128 / 110) */
+  --hh-logo-w: 168px;
+  --hh-logo-h: 37px;
+  --hh-logo-w-phone: 128px;
+  --hh-logo-h-phone: 28px;
+  --hh-nav-gap: 36px;
+  --hh-link: #374151;
+  --hh-ink: #111827;
+  --hh-btn-h: 44px;
+  --hh-btn-pad: 22px;
+  --hh-btn-h-phone: 38px;
+  --hh-btn-pad-phone: 16px;
+  --hh-btn-gap: 12px;
+  --hh-btn-font: 15px;
+  --hh-btn-font-phone: 14px;
+  --hh-orange: var(--hg-orange);
+  --hh-border: #E5E7EB;
+  position: sticky; top: 0; z-index: 50;
+  height: var(--hh-height); margin: 0; padding: 0;
+  background: var(--hh-bg); border-bottom: 1px solid var(--hh-line);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-family: var(--body, system-ui, sans-serif);
+}
+.root .inner { box-sizing: border-box; height: 100%; max-width: calc(var(--hh-max) + 2 * var(--hh-gutter)); margin: 0 auto; padding: 0 var(--hh-gutter);
+  /* landing-page-4 (Dominic, 9 Dec 2026: "they don't appear centred"): three columns — the logo, the nav, the buttons — with equal outer
+     columns, so Features · Pricing · Help sit at the header's (the page's) centre whatever the logo's and the buttons' widths */
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 16px; }
+.root .inner > :first-child { justify-self: start; }
+.root .inner > :last-child { justify-self: end; }
+.root .logo { flex-shrink: 0; display: block; line-height: 0; }
+.root .logoImg { display: block; width: var(--hh-logo-w); height: var(--hh-logo-h); }
+/* the inner <nav>: undo `.hg-landing nav` */
+.root .nav { position: static; height: auto; border: 0; z-index: auto; justify-self: center;
+  display: flex; gap: var(--hh-nav-gap); font-size: 15px; font-weight: 500; }
+.root .navLink { color: var(--hh-link); text-decoration: none; white-space: nowrap; }
+.root .navLink:hover { color: var(--hh-ink); }
+.root .actions { display: flex; align-items: center; gap: var(--hh-btn-gap); }
+.root .login, .root .tryFree { box-sizing: border-box; display: inline-flex; align-items: center; height: var(--hh-btn-h); margin: 0; padding: 0 var(--hh-btn-pad);
+  border-radius: calc(var(--hh-btn-h) / 2); font: inherit; font-size: var(--hh-btn-font); line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; }
+.root .login { border: 1px solid var(--hh-border); background: #FFFFFF; color: var(--hh-ink); font-weight: 600; }
+/* ⚠️ CONTRAST: white on #F26B1D is 3.05:1 at 15px bold — below the 19px-bold rule; built as the mockup, deferred to the Figma
+   (the manual's list of contrast pairs). */
+.root .tryFree { border: 0; background: var(--hh-orange); color: #FFFFFF; font-weight: 700; box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--hg-orange) 80%, transparent); }
+.root .login:focus-visible, .root .tryFree:focus-visible, .root .navLink:focus-visible, .root .menuButton:focus-visible { outline: 3px solid var(--hg-navy); outline-offset: 3px; }
+
+/* the phone menu (hidden on desktop) */
+.root .menu { display: none; position: relative; }
+.root .menuButton { box-sizing: border-box; display: grid; place-items: center; width: var(--hh-btn-h-phone); height: var(--hh-btn-h-phone); border: 1px solid var(--hh-border);
+  border-radius: 10px; background: #FFFFFF; color: var(--hh-ink); cursor: pointer; list-style: none; }
+.root .menuButton::-webkit-details-marker { display: none; }
+.root .menuIcon { display: block; }
+.root .menuPanel { position: absolute; inset-inline-end: 0; top: calc(100% + 10px); min-width: 180px; padding: 8px; border: 1px solid var(--hh-border); border-radius: 12px;
+  background: #FFFFFF; box-shadow: 0 16px 32px -12px color-mix(in srgb, var(--hg-navy) 30%, transparent); display: flex; flex-direction: column; }
+.root .menuLink { display: block; padding: 10px 12px; border-radius: 8px; color: var(--hh-ink); font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.root .menuLink:hover { background: #FFF4EC; }
+
+@media (max-width: 759.98px) {
+  .root.root { height: var(--hh-height-phone); }
+  .root .inner { padding: 0 var(--hh-gutter-phone); display: flex; justify-content: space-between; }   /* no nav on phones: the logo and the buttons at the two ends */
+  .root .logoImg { width: var(--hh-logo-w-phone); height: var(--hh-logo-h-phone); }
+  .root .nav, .root .login { display: none; }
+  .root .actions { gap: 10px; }
+  .root .tryFree { height: var(--hh-btn-h-phone); padding: 0 var(--hh-btn-pad-phone); border-radius: calc(var(--hh-btn-h-phone) / 2); font-size: var(--hh-btn-font-phone); box-shadow: none; }
+  .root .menu { display: block; }
+  /* landing-i18n-1 (9 Dec 2026): a long "Try free" (ru «Попробовать бесплатно») may take two lines, between words, inside the same 38px pill,
+     instead of pushing the menu button off the screen; a one-line label (English and most languages) is unchanged. */
+  .root .actions { min-width: 0; }
+  .root .tryFree { min-width: 0; white-space: normal; text-wrap: balance; text-align: center; line-height: 1.1; }
+}
+/* between 760px and the full desktop width the links sit a little closer together (still centred) */
+@media (min-width: 760px) and (max-width: 1099.98px) {
+  .root.root { --hh-nav-gap: 24px; }
+}

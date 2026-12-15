@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Sera ya Faragha
 
 **Ilisasishwa mwisho:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Unaweza kuzuia au kufuta vidakuzi kwenye mipangilio ya kivinjari chako, ingawa s
 
 **Ukitumia majaribio ya HatchGrab (demo)**
 
-Unapotengeneza majaribio kutoka kwenye tovuti ya HatchGrab, tunakuomba anwani yako ya barua pepe. Tunaitumia kukutumia kiungo cha majaribio yako na tunaweza kuwasiliana nawe kuhusu kuanza kutumia HatchGrab; tunafanya hivyo kwa sababu ni maslahi yetu halali kufuatilia majaribio uliyoomba. Ukiweka alama kwenye “Nitumie vidokezo na habari kutoka HatchGrab mara kwa mara”, tutakutumia pia vidokezo na habari mara kwa mara, kwa msingi wa ridhaa yako; unaweza kujiondoa wakati wowote, na kutoweka alama hakuathiri majaribio yako.
+Unaweza kutumia majaribio bila kutupa anwani yako ya barua pepe. Ukitupa anwani yako ya barua pepe kwenye majaribio, tunaitumia kukutumia kiungo cha majaribio yako na tunaweza kuwasiliana nawe kuhusu kuanza kutumia HatchGrab; tunafanya hivyo kwa sababu ni maslahi yetu halali kufuatilia majaribio uliyoomba.
 
 Baada ya majaribio yako, mwanzilishi wetu anaweza kukutumia barua pepe moja kukuuliza kama una maswali yoyote.
 
 Tunahifadhi pia menyu unayopakia (picha, PDF au maandishi uliyobandika) na menyu tunayoisoma kutoka kwayo. Tunaituma kwa huduma ya Gemini ya Google ili iweze kusoma vyakula na bei, na tunaihifadhi ili tuweze kukagua jinsi hilo lilivyofanya kazi na kukusaidia ukiendelea kuanza kutumia HatchGrab. Inahifadhiwa kwa faragha; ni wafanyakazi wa HatchGrab pekee wanaoweza kuifungua.
 
-Tunafuta barua pepe yako ya majaribio, faili la menyu na majaribio yenyewe muda wa majaribio unapoisha: saa 24 baada ya kuyatengeneza, au siku 14 ukiomba tuyahifadhi. Ukitutumia swali kutoka kwenye majaribio, tunalihifadhi pamoja na barua pepe yako kama ujumbe wowote wa fomu ya mawasiliano. Ukijisajili, menyu yako inahamia kwenye akaunti yako na masharti ya faragha ya akaunti yako yanatumika kuanzia hapo; tunahifadhi rekodi ya majaribio kwa hadi siku 30 ili menyu iweze kuhamishwa, kisha tunaifuta.
+Tunafuta barua pepe yako ya majaribio, faili la menyu na majaribio yenyewe muda wa majaribio unapoisha: siku 7 baada ya kuyatengeneza, au siku 14 ukiomba tuyahifadhi. Ukitutumia swali kutoka kwenye majaribio, tunalihifadhi pamoja na barua pepe yako kama ujumbe wowote wa fomu ya mawasiliano. Ukijisajili, menyu yako inahamia kwenye akaunti yako na masharti ya faragha ya akaunti yako yanatumika kuanzia hapo; tunahifadhi rekodi ya majaribio kwa hadi siku 30 ili menyu iweze kuhamishwa, kisha tunaifuta.
 
 Tunahifadhi hesabu rahisi za jinsi majaribio yanavyofika mbali, kama vile “majaribio yametengenezwa” au “oda imewekwa”. Hazina anwani ya barua pepe, na majaribio yako yakishafutwa haziwezi tena kuhusishwa nawe.
 
@@ -156,7 +156,7 @@ Huduma yetu inapokua tunaweza kuongeza watoa huduma, akiwemo mtoa huduma wa SMS.
 - **Rekodi za kihasibu:** angalau miaka sita kuanzia mwisho wa mwaka wa fedha husika, na miaka kumi pale sheria inapotaka hivyo.
 - **Mawasiliano ya usaidizi:** miezi 24.
 - **Kumbukumbu za kiufundi na za usalama (logs):** siku 90.
-- **Data za majaribio (demo):** saa 24, au siku 14 ukiomba tuhifadhi majaribio yako; hadi siku 30 ukijisajili kutoka kwayo, au kwa majaribio tunayoandaa kwa ajili ya food truck tuliyowasiliana nayo (tazama sehemu ya 5).
+- **Data za majaribio (demo):** siku 7, au siku 14 ukiomba tuhifadhi majaribio yako; hadi siku 30 ukijisajili kutoka kwayo, au kwa majaribio tunayoandaa kwa ajili ya food truck tuliyowasiliana nayo (tazama sehemu ya 5).
 
 Mtoa huduma wetu wa barua pepe huhifadhi kumbukumbu za ufikishaji kwa muda mfupi chini ya sera yake mwenyewe ya uhifadhi.
 

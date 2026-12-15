@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Persónuverndarstefna
 
 **Síðast uppfært:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Við söfnum sjálfkrafa grunntæknilegum upplýsingum: IP-tölu, gerð vafra, g
 
 **Ef þú prófar sýnidæmi HatchGrab**
 
-Þegar þú býrð til sýnidæmi á vefsíðu HatchGrab biðjum við um netfangið þitt. Við notum það til að senda þér tengil á sýnidæmið þitt og kunnum að hafa samband við þig varðandi uppsetningu HatchGrab; það gerum við vegna þess að það eru lögmætir hagsmunir okkar að fylgja eftir sýnidæmi sem þú baðst um. Ef þú hakar við „Sendu mér stöku sinnum ábendingar og fréttir frá HatchGrab“ sendum við þér einnig stöku sinnum ábendingar og fréttir á grundvelli samþykkis þíns; þú getur afskráð þig hvenær sem er og það hefur engin áhrif á sýnidæmið þitt ef þú hakar ekki við.
+Þú getur prófað sýnidæmið án þess að gefa okkur upp netfangið þitt. Ef þú gefur okkur upp netfangið þitt í sýnidæminu notum við það til að senda þér tengil á sýnidæmið þitt og kunnum að hafa samband við þig varðandi uppsetningu HatchGrab; það gerum við vegna þess að það eru lögmætir hagsmunir okkar að fylgja eftir sýnidæmi sem þú baðst um.
 
 Eftir að þú hefur prófað sýnidæmið kann stofnandi okkar að senda þér einn tölvupóst til að spyrja hvort þú hafir einhverjar spurningar.
 
 Við geymum einnig matseðilinn sem þú hleður upp (mynd, PDF-skjal eða innlímdan texta) og matseðilinn sem við lesum úr honum. Við sendum hann til Gemini-þjónustu Google svo hún geti lesið réttina og verðin, og við geymum hann svo að við getum athugað hversu vel það tókst og aðstoðað þig ef þú setur HatchGrab upp í framhaldinu. Hann er geymdur með lokuðum aðgangi; aðeins starfsfólk HatchGrab getur opnað hann.
 
-Við eyðum netfanginu sem þú gafst upp fyrir sýnidæmið, matseðilsskránni og sýnidæminu sjálfu þegar sýnidæmið rennur út: 24 klukkustundum eftir að þú býrð það til, eða eftir 14 daga ef þú biður okkur um að geyma það. Ef þú sendir okkur spurningu úr sýnidæminu geymum við hana og netfangið þitt eins og hver önnur skilaboð sem berast í gegnum samskiptaformið. Ef þú skráir þig flyst matseðillinn þinn yfir í aðganginn þinn og persónuverndarskilmálar aðgangsins gilda upp frá því; við geymum færslu sýnidæmisins í allt að 30 daga svo hægt sé að flytja matseðilinn yfir og eyðum henni síðan.
+Við eyðum netfanginu sem þú gafst upp fyrir sýnidæmið, matseðilsskránni og sýnidæminu sjálfu þegar sýnidæmið rennur út: 7 dögum eftir að þú býrð það til, eða eftir 14 daga ef þú biður okkur um að geyma það. Ef þú sendir okkur spurningu úr sýnidæminu geymum við hana og netfangið þitt eins og hver önnur skilaboð sem berast í gegnum samskiptaformið. Ef þú skráir þig flyst matseðillinn þinn yfir í aðganginn þinn og persónuverndarskilmálar aðgangsins gilda upp frá því; við geymum færslu sýnidæmisins í allt að 30 daga svo hægt sé að flytja matseðilinn yfir og eyðum henni síðan.
 
 Við höldum einfaldar talningar á því hversu langt sýnidæmi komast, svo sem „sýnidæmi var búið til“ eða „pöntun var lögð inn“. Þær innihalda ekkert netfang og eftir að sýnidæminu þínu hefur verið eytt er ekki lengur hægt að tengja þær við þig.
 
@@ -156,7 +156,7 @@ Eftir því sem þjónusta okkar vex kunnum við að bæta við veitendum, þar 
 - **Bókhaldsgögn:** að minnsta kosti sex ár frá lokum viðkomandi fjárhagsárs og tíu ár þar sem lög krefjast þess.
 - **Samskipti við þjónustuver:** 24 mánuðir.
 - **Tækni- og öryggisannálar:** 90 dagar.
-- **Gögn sýnidæma:** 24 klukkustundir, eða 14 dagar ef þú biður okkur um að geyma sýnidæmið; allt að 30 dagar ef þú skráir þig í gegnum það, eða fyrir sýnidæmi sem við útbúum fyrir matarvagn sem við höfum haft samband við (sjá 5. kafla).
+- **Gögn sýnidæma:** 7 dagar, eða 14 dagar ef þú biður okkur um að geyma sýnidæmið; allt að 30 dagar ef þú skráir þig í gegnum það, eða fyrir sýnidæmi sem við útbúum fyrir matarvagn sem við höfum haft samband við (sjá 5. kafla).
 
 Tölvupóstveitan okkar geymir afhendingarannála í takmarkaðan tíma samkvæmt eigin varðveislustefnu.
 

@@ -61,7 +61,8 @@ function SignupForm() {
       const res = await fetch('/api/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), password, marketing_opt_in: marketing, demo, signup_code: promoCode.trim() }),
+        // emails-i18n-1: the page's language, so the verification email is written in the language the account was made in.
+        body: JSON.stringify({ email: email.trim(), password, marketing_opt_in: marketing, demo, signup_code: promoCode.trim(), locale }),
       })
       const data = await res.json()
       if (!data.ok) {

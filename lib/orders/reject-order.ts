@@ -30,7 +30,7 @@ import {
 // uses it too, so leaving it there would have meant either a second copy or a route that imports its own
 // internals back from here. Its body is unchanged and the cancel branch's call site is untouched.
 import { rejectionPaymentSentence, notifyCustomer } from '@/lib/email'
-import { translatorFor } from '@/lib/i18n/translator'
+import { translatorFor, translatorLocale } from '@/lib/i18n/translator'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import type { ResolvedActor, ActorSource } from '@/lib/audit/actor'
 import '@/lib/i18n/catalog/emailCustomer'
@@ -151,7 +151,8 @@ export async function rejectOrder(
       // reads Brevo's strip of the markup and the two can disagree.
       t('rejection.textLead', { truck: truck.name, id: order.id })
       + `${rejectionReason ? ' ' + t('rejection.reason', { reason: rejectionReason }) : ''}${rejectMoney.text}`
-      + ` ${t('rejection.orderAtTruck')} ${t('common.poweredByText')} ${privacyFooterText(t as never)}`)
+      + ` ${t('rejection.orderAtTruck')} ${t('common.poweredByText')} ${privacyFooterText(t as never)}`,
+      translatorLocale(t))   // emails-i18n-1: the order's language's direction (RTL for Arabic, Hebrew, Urdu)
   }
   // ⚠️ ADDITIVE FIELD. `success` and `status` are unchanged and mean exactly what they meant; the
   // rejection did happen. `hold_release` is the money half of the answer, which had no field before

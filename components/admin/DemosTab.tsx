@@ -23,6 +23,8 @@ interface DemoRow {
   ordered: boolean; finishedWalkthrough: boolean; startedSignup: boolean; signedUp: boolean
   followupSentAt?: string | null   // demo-kitchen-2: the founder's follow-up email (null until sent; landing demos with an email only)
   questions?: number               // demo-kitchen-4: questions sent with "Questions?" in the demo
+  device?: 'phone' | 'laptop' | null   // demo-v3-1: how the walkthrough was first opened
+  emailGivenAt?: string | null         // demo-v3-1: "Email me the link" (at the end of the demo)
 }
 interface Payload { from: string; to: string; source: Source; demos: DemoRow[]; funnel: Record<string, number>; funnelAvailable: boolean }
 
@@ -31,6 +33,7 @@ const FUNNEL: [string, string][] = [
   ['menu_viewed', 'Menu viewed'], ['order_placed', 'Ordered'], ['cooking_started', 'Started cooking'], ['ready_pressed', 'Pressed Ready'],
   ['signup_started', 'Started signup'], ['signup_done', 'Signed up'], ['followup_sent', 'Follow-up sent'],
   ['question_sent', 'Questions sent'],   // demo-kitchen-4: demos with at least one question from "Questions?" (admins not counted)
+  ['email_given', 'Emails given'],      // demo-v3-1: demos where the visitor gave their email ("Email me the link", admins not counted)
 ]
 const ymd = (d: Date) => d.toISOString().slice(0, 10)
 // demo-kitchen-2: UK time, always, and the country by name — demo-kitchen-3 moved both into lib/admin-format, shared with Admin › Trucks.
@@ -116,7 +119,7 @@ export default function DemosTab() {
           <table className="w-full text-sm">
             <thead className="bg-slate-50 text-left text-[11px] font-bold uppercase tracking-wide text-slate-500">
               <tr>
-                <th className="px-2 py-2">Created (UK)</th><th className="px-2 py-2">Country</th><th className="px-2 py-2">Source</th><th className="px-2 py-2 min-w-[10rem]">Email</th><th className="px-2 py-2">Tips</th>
+                <th className="px-2 py-2">Created (UK)</th><th className="px-2 py-2">Country</th><th className="px-2 py-2">Source</th><th className="px-2 py-2">Device</th><th className="px-2 py-2 min-w-[10rem]">Email</th><th className="px-2 py-2">Email given</th><th className="px-2 py-2">Tips</th>
                 <th className="px-2 py-2">Truck</th><th className="px-2 py-2 text-right">Items</th><th className="px-2 py-2">Menu file</th>
                 <th className="px-2 py-2">Ordered</th><th className="px-2 py-2">Walkthrough</th><th className="px-2 py-2">Signup started</th><th className="px-2 py-2">Signed up</th><th className="px-2 py-2">Follow-up</th><th className="px-2 py-2 text-right">Questions</th><th className="px-2 py-2">Expires</th>
               </tr>
@@ -127,7 +130,9 @@ export default function DemosTab() {
                   <td className="px-2 py-2 whitespace-nowrap" data-demo-created>{when(d.createdAt)}</td>
                   <td className="px-2 py-2 whitespace-nowrap" data-demo-country>{countryName(d.country) ?? '—'}{d.country && <span className="ml-1 font-mono text-[11px] text-slate-400">{d.country}</span>}</td>
                   <td className="px-2 py-2">{d.source === 'outreach' ? 'Outreach' : 'Landing'}{d.extraction === 'template' && <span className="block text-[11px] text-slate-500">sample</span>}</td>
+                  <td className="px-2 py-2 whitespace-nowrap" data-demo-device>{d.device === 'laptop' ? 'Laptop' : d.device === 'phone' ? 'Phone' : <span className="text-slate-400">—</span>}</td>
                   <td className="px-2 py-2 break-all">{d.email ?? <span className="text-slate-400">—</span>}</td>
+                  <td className="px-2 py-2 whitespace-nowrap" data-demo-email-given>{d.emailGivenAt ? whenShort(d.emailGivenAt) : <span className="text-slate-400">—</span>}</td>
                   <td className="px-2 py-2">{d.marketingOptIn === null ? '—' : yes(d.marketingOptIn)}</td>
                   <td className="px-2 py-2">{d.truckName ?? <span className="text-slate-400">—</span>}</td>
                   <td className="px-2 py-2 text-right tabular-nums">{d.itemsFound}</td>
@@ -156,7 +161,7 @@ export default function DemosTab() {
                 <span className="text-xs font-bold text-slate-700 text-right" data-demo-country>{countryName(d.country) ?? '—'}</span>
               </div>
               <p className="font-bold text-slate-900 mt-0.5">{d.truckName ?? (d.source === 'outreach' ? 'Outreach demo' : 'Landing demo')}</p>
-              <p className="text-xs text-slate-600 break-all mt-0.5">{d.email ?? 'no email'} · tips {d.marketingOptIn ? 'yes' : 'no'} · {d.itemsFound} items</p>
+              <p className="text-xs text-slate-600 break-all mt-0.5">{d.email ?? 'no email'}{d.emailGivenAt && <span data-demo-email-given> (given {whenShort(d.emailGivenAt)})</span>} · tips {d.marketingOptIn ? 'yes' : 'no'} · {d.itemsFound} items · <span data-demo-device>{d.device === 'laptop' ? 'laptop' : d.device === 'phone' ? 'phone' : 'device —'}</span></p>
               <div className="mt-1.5 text-xs">{files(d)}</div>
               <p className="text-xs mt-1.5">Ordered {yes(d.ordered)} · Walkthrough {yes(d.finishedWalkthrough)} · Signup {yes(d.startedSignup)} · Signed up {yes(d.signedUp)} · Follow-up {yes(!!d.followupSentAt)} · Questions <span data-demo-questions>{d.questions ?? 0}</span></p>
               <p className="text-[11px] text-slate-500 mt-1">Expires {when(d.expiresAt)}</p>

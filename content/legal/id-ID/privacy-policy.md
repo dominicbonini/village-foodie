@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Kebijakan Privasi
 
 **Terakhir diperbarui:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Anda dapat memblokir atau menghapus cookie melalui pengaturan browser Anda, mesk
 
 **Jika Anda mencoba demo HatchGrab**
 
-Saat Anda membuat demo dari situs web HatchGrab, kami meminta alamat email Anda. Kami menggunakannya untuk mengirimkan link ke demo Anda dan mungkin menghubungi Anda terkait penyiapan HatchGrab; kami melakukannya karena kami memiliki kepentingan yang sah untuk menindaklanjuti demo yang Anda minta. Jika Anda mencentang "Kirimi saya tips dan kabar dari HatchGrab sesekali", kami juga akan mengirimkan tips dan kabar sesekali kepada Anda, berdasarkan persetujuan Anda; Anda dapat berhenti berlangganan kapan saja, dan tidak mencentangnya tidak memengaruhi demo Anda.
+Anda dapat mencoba demo tanpa memberikan alamat email Anda kepada kami. Jika Anda memberikan alamat email Anda di demo, kami menggunakannya untuk mengirimkan link ke demo Anda dan mungkin menghubungi Anda terkait penyiapan HatchGrab; kami melakukannya karena kami memiliki kepentingan yang sah untuk menindaklanjuti demo yang Anda minta.
 
 Setelah Anda mencoba demo, pendiri kami mungkin akan mengirimkan satu email kepada Anda untuk menanyakan apakah Anda memiliki pertanyaan.
 
 Kami juga menyimpan menu yang Anda unggah (foto, PDF, atau teks yang ditempel) dan menu yang kami baca darinya. Kami mengirimkannya ke layanan Gemini milik Google agar layanan tersebut dapat membaca hidangan dan harganya, dan kami menyimpannya agar kami dapat memeriksa seberapa baik hasilnya dan membantu Anda jika Anda kemudian menyiapkan HatchGrab. Menu tersebut disimpan secara privat; hanya staf HatchGrab yang dapat membukanya.
 
-Kami menghapus email demo Anda, file menu, dan demo itu sendiri saat demo berakhir: 24 jam setelah Anda membuatnya, atau 14 hari jika Anda meminta kami menyimpannya. Jika Anda mengirimkan pertanyaan kepada kami dari demo, kami menyimpannya beserta email Anda sama seperti pesan apa pun yang dikirim melalui formulir kontak. Jika Anda mendaftar, menu Anda dipindahkan ke akun Anda dan ketentuan privasi akun Anda berlaku sejak saat itu; kami menyimpan catatan demo hingga 30 hari agar menu dapat dipindahkan, lalu menghapusnya.
+Kami menghapus email demo Anda, file menu, dan demo itu sendiri saat demo berakhir: 7 hari setelah Anda membuatnya, atau 14 hari jika Anda meminta kami menyimpannya. Jika Anda mengirimkan pertanyaan kepada kami dari demo, kami menyimpannya beserta email Anda sama seperti pesan apa pun yang dikirim melalui formulir kontak. Jika Anda mendaftar, menu Anda dipindahkan ke akun Anda dan ketentuan privasi akun Anda berlaku sejak saat itu; kami menyimpan catatan demo hingga 30 hari agar menu dapat dipindahkan, lalu menghapusnya.
 
 Kami menyimpan hitungan sederhana tentang sejauh mana demo digunakan, seperti "sebuah demo telah dibuat" atau "sebuah pesanan telah dibuat". Hitungan ini tidak memuat alamat email, dan setelah demo Anda dihapus, hitungan tersebut tidak dapat lagi dikaitkan dengan Anda.
 
@@ -156,7 +156,7 @@ Seiring berkembangnya layanan kami, kami dapat menambahkan penyedia, termasuk pe
 - **Catatan akuntansi:** sekurang-kurangnya enam tahun sejak akhir tahun buku yang bersangkutan, dan sepuluh tahun apabila diwajibkan oleh hukum.
 - **Korespondensi dukungan:** 24 bulan.
 - **Log teknis dan keamanan:** 90 hari.
-- **Data demo:** 24 jam, atau 14 hari jika Anda meminta kami menyimpan demo Anda; hingga 30 hari jika Anda mendaftar dari demo tersebut, atau untuk demo yang kami siapkan untuk food truck yang telah kami hubungi (lihat bagian 5).
+- **Data demo:** 7 hari, atau 14 hari jika Anda meminta kami menyimpan demo Anda; hingga 30 hari jika Anda mendaftar dari demo tersebut, atau untuk demo yang kami siapkan untuk food truck yang telah kami hubungi (lihat bagian 5).
 
 Penyedia email kami menyimpan log pengiriman untuk jangka waktu terbatas berdasarkan kebijakan retensinya sendiri.
 

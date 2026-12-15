@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Privacybeleid
 
 **Laatst bijgewerkt:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ U kunt cookies blokkeren of verwijderen in uw browserinstellingen, al kunnen del
 
 **Als u de HatchGrab-demo uitprobeert**
 
-Wanneer u via de website van HatchGrab een demo maakt, vragen wij om uw e-mailadres. Wij gebruiken dit om u een link naar uw demo te sturen en kunnen contact met u opnemen over het instellen van HatchGrab; wij doen dit omdat het in ons gerechtvaardigd belang is om op te volgen dat u om een demo hebt gevraagd. Als u "Stuur me af en toe tips en nieuws van HatchGrab" aanvinkt, sturen wij u op basis van uw toestemming ook af en toe tips en nieuws; u kunt zich op elk moment afmelden, en als u het vakje niet aanvinkt, heeft dat geen gevolgen voor uw demo.
+U kunt de demo uitproberen zonder ons uw e-mailadres te geven. Als u ons in de demo uw e-mailadres geeft, gebruiken wij dit om u een link naar uw demo te sturen en kunnen wij contact met u opnemen over het instellen van HatchGrab; wij doen dit omdat het in ons gerechtvaardigd belang is om op te volgen dat u om een demo hebt gevraagd.
 
 Na uw demo kan onze oprichter u één e-mail sturen om te horen of u nog vragen hebt.
 
 Wij bewaren ook het menu dat u uploadt (een foto, pdf of geplakte tekst) en het menu dat wij daaruit uitlezen. Wij sturen het naar de Gemini-dienst van Google, zodat die de gerechten en prijzen kan uitlezen, en wij bewaren het zodat wij kunnen nagaan hoe goed dat heeft gewerkt en u kunnen helpen als u vervolgens HatchGrab instelt. Het wordt privé opgeslagen; alleen medewerkers van HatchGrab kunnen het openen.
 
-Wij verwijderen uw demo-e-mailadres, het menubestand en de demo zelf wanneer de demo verloopt: 24 uur nadat u hem hebt gemaakt, of 14 dagen als u ons vraagt hem te bewaren. Als u ons vanuit de demo een vraag stuurt, bewaren wij die en uw e-mailadres zoals elk bericht via het contactformulier. Als u zich aanmeldt, wordt uw menu naar uw account overgezet en zijn vanaf dat moment de privacyvoorwaarden van uw account van toepassing; wij bewaren het demorecord maximaal 30 dagen, zodat het menu kan worden overgezet, en verwijderen het daarna.
+Wij verwijderen uw demo-e-mailadres, het menubestand en de demo zelf wanneer de demo verloopt: 7 dagen nadat u hem hebt gemaakt, of 14 dagen als u ons vraagt hem te bewaren. Als u ons vanuit de demo een vraag stuurt, bewaren wij die en uw e-mailadres zoals elk bericht via het contactformulier. Als u zich aanmeldt, wordt uw menu naar uw account overgezet en zijn vanaf dat moment de privacyvoorwaarden van uw account van toepassing; wij bewaren het demorecord maximaal 30 dagen, zodat het menu kan worden overgezet, en verwijderen het daarna.
 
 Wij houden eenvoudige tellingen bij van hoe ver demo's komen, zoals "er is een demo gemaakt" of "er is een bestelling geplaatst". Deze bevatten geen e-mailadres en kunnen, zodra uw demo is verwijderd, niet meer aan u worden gekoppeld.
 
@@ -156,7 +156,7 @@ Naarmate onze dienst groeit, kunnen wij aanbieders toevoegen, waaronder een sms-
 - **Boekhoudkundige gegevens:** ten minste zes jaar vanaf het einde van het betreffende boekjaar, en tien jaar waar de wet dat vereist.
 - **Supportcorrespondentie:** 24 maanden.
 - **Technische en beveiligingslogs:** 90 dagen.
-- **Demogegevens:** 24 uur, of 14 dagen als u ons vraagt uw demo te bewaren; maximaal 30 dagen als u zich vanuit de demo aanmeldt, of voor demo's die wij voorbereiden voor een foodtruck waarmee wij contact hebben opgenomen (zie onderdeel 5).
+- **Demogegevens:** 7 dagen, of 14 dagen als u ons vraagt uw demo te bewaren; maximaal 30 dagen als u zich vanuit de demo aanmeldt, of voor demo's die wij voorbereiden voor een foodtruck waarmee wij contact hebben opgenomen (zie onderdeel 5).
 
 Onze e-mailaanbieder bewaart bezorglogs gedurende een beperkte tijd volgens zijn eigen bewaarbeleid.
 

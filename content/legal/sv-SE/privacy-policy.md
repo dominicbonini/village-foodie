@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Integritetspolicy
 
 **Senast uppdaterad:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Du kan blockera eller radera cookies i webbläsarens inställningar, men delar a
 
 **Om du provar HatchGrabs demo**
 
-När du skapar en demo från HatchGrabs webbplats ber vi om din e-postadress. Vi använder den för att skicka dig en länk till din demo och kan komma att kontakta dig om att sätta upp HatchGrab; vi gör detta eftersom det ligger i vårt berättigade intresse att följa upp en demo som du har bett om. Om du kryssar i ”Skicka mig tips och nyheter från HatchGrab då och då” skickar vi dig också tips och nyheter då och då, på grundval av ditt samtycke; du kan när som helst avregistrera dig, och om du inte kryssar i rutan påverkar det inte din demo.
+Du kan prova demon utan att ge oss din e-postadress. Om du ger oss din e-postadress i demon använder vi den för att skicka dig en länk till din demo och kan komma att kontakta dig om att sätta upp HatchGrab; vi gör detta eftersom det ligger i vårt berättigade intresse att följa upp en demo som du har bett om.
 
 Efter din demo kan vår grundare skicka ett enda e-postmeddelande till dig för att höra om du har några frågor.
 
 Vi sparar också den meny du laddar upp (ett foto, en PDF eller inklistrad text) och den meny vi läser ut ur den. Vi skickar den till Googles tjänst Gemini så att den kan läsa av rätterna och priserna, och vi sparar den så att vi kan kontrollera hur väl det fungerade och hjälpa dig om du sedan går vidare och sätter upp HatchGrab. Den lagras privat; endast HatchGrabs personal kan öppna den.
 
-Vi raderar din e-postadress för demon, menyfilen och själva demon när demon löper ut: 24 timmar efter att du har skapat den, eller 14 dagar om du ber oss att spara den. Om du skickar en fråga till oss från demon sparar vi den och din e-postadress på samma sätt som alla meddelanden via kontaktformuläret. Om du registrerar dig flyttas din meny in i ditt konto, och ditt kontos integritetsvillkor gäller från och med då; vi sparar demouppgifterna i upp till 30 dagar så att menyn kan flyttas in, och raderar dem sedan.
+Vi raderar din e-postadress för demon, menyfilen och själva demon när demon löper ut: 7 dagar efter att du har skapat den, eller 14 dagar om du ber oss att spara den. Om du skickar en fråga till oss från demon sparar vi den och din e-postadress på samma sätt som alla meddelanden via kontaktformuläret. Om du registrerar dig flyttas din meny in i ditt konto, och ditt kontos integritetsvillkor gäller från och med då; vi sparar demouppgifterna i upp till 30 dagar så att menyn kan flyttas in, och raderar dem sedan.
 
 Vi sparar enkla räkningar av hur långt demor kommer, till exempel ”en demo skapades” eller ”en beställning gjordes”. De innehåller ingen e-postadress, och när din demo har raderats kan de inte längre kopplas till dig.
 
@@ -156,7 +156,7 @@ I takt med att vår tjänst växer kan vi lägga till leverantörer, bland annat
 - **Bokföringsunderlag:** minst sex år från utgången av det aktuella räkenskapsåret, och tio år där lagen kräver det.
 - **Supportkorrespondens:** 24 månader.
 - **Tekniska loggar och säkerhetsloggar:** 90 dagar.
-- **Demouppgifter:** 24 timmar, eller 14 dagar om du ber oss att spara din demo; upp till 30 dagar om du registrerar dig utifrån den, eller för demor som vi förbereder för en foodtruck som vi har kontaktat (se avsnitt 5).
+- **Demouppgifter:** 7 dagar, eller 14 dagar om du ber oss att spara din demo; upp till 30 dagar om du registrerar dig utifrån den, eller för demor som vi förbereder för en foodtruck som vi har kontaktat (se avsnitt 5).
 
 Vår e-postleverantör sparar leveransloggar under en begränsad tid enligt sin egen policy för lagring.
 

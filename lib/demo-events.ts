@@ -24,6 +24,9 @@ export const DEMO_EVENTS = [
   // demo-kitchen-4 (7 December 2026): a question sent with "Questions?" in the demo (lib/demo-question.ts). Migration
   // 20261154_demo_kitchen_4.sql adds it to the table's CHECK.
   'question_sent',
+  // demo-v3-1 (14 December 2026): "Email me the link" at the end of the demo (app/api/demo/walkthrough, action 'email'). Migration
+  // 20261155_demo_v3_1.sql adds it to the table's CHECK.
+  'email_given',
 ] as const
 export type DemoEvent = (typeof DEMO_EVENTS)[number]
 export type DemoSource = 'landing' | 'outreach'

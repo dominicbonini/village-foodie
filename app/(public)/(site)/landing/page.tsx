@@ -71,6 +71,7 @@ import {
 } from 'lucide-react'
 import './landing.css'
 import { markMarketingRender } from '@/lib/marketing-render'   // perf-1
+import { hatchgrabShareCard } from '@/lib/brand'
 
 // site-chrome-1: the self-hosted fonts are declared once, in components/landing/MarketingFrame.tsx.
 
@@ -145,7 +146,7 @@ export async function generateMetadata({ params, searchParams }: { params?: Prom
     // ── OPEN GRAPH + TWITTER. There were none, so a link pasted into a WhatsApp group or a Facebook
     // traders' group rendered bare — which, given that outreach here happens in exactly those places,
     // is a more immediate cost than anything Google does.
-    // ⚠️ THE IMAGE IS AN EXISTING ASSET, NOT A NEW ONE: public/logos/hatchgrab-share-card.png, and the
+    // ⚠️ THE IMAGE IS AN EXISTING ASSET, NOT A NEW ONE: the share card (lib/brand.ts hatchgrabShareCard), and the
     // dimensions below are READ FROM THE PNG HEADER (1200×630), not copied from another file. The root
     // layout carries a note about exactly this trap — a previous pair declared 1200×630 over a
     // 2397×1270 file. Re-measure if the card is ever re-rendered.
@@ -155,14 +156,14 @@ export async function generateMetadata({ params, searchParams }: { params?: Prom
       url: at ? at.canonical : 'https://www.hatchgrab.com/',
       title: metaTitle,
       description: metaDescription,
-      images: [{ url: 'https://www.hatchgrab.com/logos/hatchgrab-share-card.png', width: 1200, height: 630, alt: 'HatchGrab' }],
+      images: [{ ...hatchgrabShareCard(), alt: 'HatchGrab' }],
       locale: c.ogLocale,
     },
     twitter: {
       card: 'summary_large_image',
       title: metaTitle,
       description: metaDescription,
-      images: ['https://www.hatchgrab.com/logos/hatchgrab-share-card.png'],
+      images: [hatchgrabShareCard().url],
     },
   }
 }

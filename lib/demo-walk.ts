@@ -18,4 +18,9 @@ export interface DemoWalk {
   marker?: string
   /** demo-kitchen-4: the empty board's one line before the visitor orders ("No orders yet"), in place of the dashboard's own. */
   noOrders?: string
+  /** demo-v3-1 (14 December 2026): the phone's "Your screen" — the board shows ONLY the order cards (no header, tabs, event bar,
+   *  counters or section headings), each with only Ready (no Edit / Cancel), and no Cash / Card & collected after Ready. */
+  cardsOnly?: boolean
+  /** demo-v3-1: the walkthrough's extra order while it slides in — its card gets the orange outline that fades (about 3 s). */
+  flashKey?: string | null
 }

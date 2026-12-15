@@ -30,6 +30,11 @@ import { fmtVenue, eventDateLabel } from '@/lib/event-display'
 import { formatTimeRange, type TimeSettings } from '@/lib/time-utils'
 import { useT } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/kitchenModals'
+// event-once-2 (14 December 2026): a PRIVATE event's heading is its name, exactly as both event bars write it — the same
+// formatter (privateDisplayName), the same generic fallback test (PRIVATE_PUBLIC_NAME), the same words (privateEvents.publicName).
+import { privateDisplayName } from '@/lib/private-events/resolve'
+import { PRIVATE_PUBLIC_NAME } from '@/lib/private-events/copy'
+import '@/lib/i18n/catalog/privateEvents'
 
 export function EventActionsModal({
   event,
@@ -64,6 +69,9 @@ export function EventActionsModal({
     event_date?: string | null
     start_time?: string | null
     end_time?: string | null
+    /** event-once-2: a private event's heading is "🔒 {name} — Private event", never its venue. Omitted → not private. */
+    is_private?: boolean | null
+    private_name?: string | null
   }
   noteValue: string
   onNoteChange: (v: string) => void
@@ -100,6 +108,9 @@ export function EventActionsModal({
   onClose: () => void
 }) {
   const t = useT('kitchenModals')
+  const tPrivEv = useT('privateEvents')
+  const isPrivate = event.is_private === true
+  const privateName = isPrivate ? (() => { const n = privateDisplayName(event.private_name); return n === PRIVATE_PUBLIC_NAME ? null : n })() : null
   const canStart = event.status === 'confirmed' || event.status === 'closed'
 
   return (
@@ -119,7 +130,15 @@ export function EventActionsModal({
             every button, their order, their colours and their gates are untouched. */}
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="min-w-0">
-            <h3 className="font-black text-slate-900 truncate">{fmtVenue(event.venue_name, event.town) || event.venue_name}</h3>
+            {/* 🔴 event-once-2 (14 December 2026): A PRIVATE EVENT'S HEADING IS ITS NAME, NEVER ITS VENUE — as on both bars
+                ("🔒 Sarah & Tom's wedding — Private event", or "🔒 Private event" with no name). The venue is not rendered at all.
+                A non-private event's heading is unchanged. */}
+            <h3 className="font-black text-slate-900 truncate">{isPrivate ? (<>
+              <span aria-hidden>🔒</span>{' '}
+              {privateName
+                ? <>{privateName} — <span className="text-purple-700">{tPrivEv('publicName')}</span></>
+                : <span className="text-purple-700">{tPrivEv('publicName')}</span>}
+            </>) : (fmtVenue(event.venue_name, event.town) || event.venue_name)}</h3>
             {(event.event_date || event.start_time || event.end_time) && (
               <p className="text-xs font-medium text-slate-500 mt-0.5">
                 {event.event_date ? eventDateLabel(event.event_date, time) : ''}

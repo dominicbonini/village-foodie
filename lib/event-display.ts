@@ -45,13 +45,25 @@ export function fmtVenue(venueName?: string | null, town?: string | null): strin
  * AddOrderPanel: `Today` / `Tomorrow` / `Sat 6 Sep`). Compact is AddOrderPanel's shape, because it is
  * the one that distinguishes tomorrow — the distinction an operator actually acts on.
  */
-export function eventDateLabel(dateStr: string, ts: TimeSettings | null | undefined, style: 'long' | 'compact' = 'long'): string {
+/*
+ * 🔴 event-once-2 (14 December 2026): `'bar'` IS THE EVENT BARS' DAY — "Today · 14 Dec", "Tomorrow · 15 Dec", "Sat 19 Dec".
+ * Short month, no ordinals, the same today/tomorrow boundary as the other two modes (the truck's zone, which is the event's:
+ * an event has no zone of its own). US order: "Today · Dec 14", "Sat, Dec 19". `'long'` stays the default, so the Manage event
+ * pop-up's subtitle is unchanged.
+ */
+export function eventDateLabel(dateStr: string, ts: TimeSettings | null | undefined, style: 'long' | 'compact' | 'bar' = 'long'): string {
   // 🔴 THE TRUCK'S CLOCK DECIDES "today" (Phase 2B; was a fixed Europe/London), and its country's order
   // writes the date: GB "Today 9th October" / "Fri 9 Oct", US "Today, October 9th" / "Fri, Oct 9".
   const s = timeSettingsOr(ts, 'eventDateLabel')
   const todayStr = getLocalDateInTz(s.timeZone)
   const tomorrowStr = addDaysYmd(todayStr, 1)
   const [Today, Tomorrow] = relativeDayWords(s.locale)
+  if (style === 'bar') {
+    const dayMonth = formatYmdShortMonth(dateStr, s, { day: 'numeric', month: 'short' })
+    if (dateStr === todayStr) return `${Today} · ${dayMonth}`
+    if (dateStr === tomorrowStr) return `${Tomorrow} · ${dayMonth}`
+    return formatYmdShortMonth(dateStr, s, { weekday: 'short', day: 'numeric', month: 'short' })
+  }
   if (style === 'compact') {
     if (dateStr === todayStr) return Today
     if (dateStr === tomorrowStr) return Tomorrow
@@ -63,6 +75,11 @@ export function eventDateLabel(dateStr: string, ts: TimeSettings | null | undefi
   if (dateStr === todayStr) return `${Today}${sep}${dayLabel}`
   if (dateStr === tomorrowStr) return `${Tomorrow}${sep}${dayLabel}`
   return formatOrdinalDate(dateStr, s, true)
+}
+
+/** event-once-2: is this event's date today, by the truck's clock (the same boundary eventDateLabel uses). */
+export function eventIsToday(dateStr: string | null | undefined, ts: TimeSettings | null | undefined): boolean {
+  return !!dateStr && dateStr === getLocalDateInTz(timeSettingsOr(ts, 'eventIsToday').timeZone)
 }
 
 /** france-1 (22 October 2026): "Today" / "Tomorrow" in the truck's language. English: the words it always wrote, exactly (no

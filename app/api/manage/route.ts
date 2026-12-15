@@ -17,7 +17,8 @@ import { decryptToken } from '@/lib/whatsapp/token-crypto'
 import { GRAPH_VERSION } from '@/lib/whatsapp/graph-version'
 import { WHATSAPP_LIVE } from '@/lib/whatsapp-live'
 import { hasWhatsAppSetupPreview } from '@/lib/whatsapp/setup-preview'
-import { HATCHGRAB_SENDER, HATCHGRAB_LOGO_URL } from '@/lib/email-config'
+import { HATCHGRAB_SENDER } from '@/lib/email-config'
+import { teamInviteEmail } from '@/lib/account-emails'   // emails-i18n-1: the team invite email itself
 import { rebuildProductionSlotUsage } from '@/lib/slot-bookings'
 // events-create-2: the add-event insert, deals seeding and capacity refresh, shared with the dashboard's "Create event now"
 import { insertTruckEvent, seedEventDeals, refreshEventCapacity } from '@/lib/events/create-event'
@@ -46,7 +47,7 @@ import { checkTradeArea, splitRegionCodeWrite } from '@/lib/trade-area'
  * passed on as it comes, without a code: it is not our sentence. */
 import { manageErrorBody, tradeAreaErrorBody, type ManageErrorCode, type ManageErrorParams } from '@/lib/i18n/manage-errors'
 import { localeForTruck } from '@/lib/i18n/server-locale'
-import { DEFAULT_LOCALE, type AppLocale } from '@/lib/i18n/locales'
+import { DEFAULT_LOCALE, isEnglish, type AppLocale } from '@/lib/i18n/locales'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/errorsManage'
 import '@/lib/i18n/catalog/manageApi'
@@ -3032,39 +3033,14 @@ export async function POST(req: NextRequest) {
     }
 
     // Send invite email via Brevo
-    const inviteUrl = `${process.env.NEXT_PUBLIC_HATCHGRAB_URL}/reset-password?token=${inviteToken}&invite=true`
+    // emails-i18n-1: a non-English invite opens the set-password page in the same language (?lang=, proxy.ts — the account pages'
+    // rule, as the password-reset email does). An English invite's link is unchanged.
+    const inviteLocale = await truckLocale()
+    const inviteUrl = `${process.env.NEXT_PUBLIC_HATCHGRAB_URL}/reset-password?token=${inviteToken}&invite=true${isEnglish(inviteLocale) ? '' : `&lang=${inviteLocale}`}`
     // Language Phase 1d Part 2: the invite's words are `manageTeam.inviteEmail`, in the truck's language. The HTML
     // around them, and the truck name inserted as it always was, are unchanged — so a GB invite is byte-identical.
-    const te = translatorFor(await truckLocale(), 'manageTeam')
-    const firstName = (name || '').split(' ')[0]
-    const inviteRole = role === 'owner' ? 'owner' : role === 'manager' ? 'manager' : 'staff'
-    const inviteSubject = te('inviteEmail.subject', { truck: truck.name })
-
-    const html = `
-      <div style="font-family:Arial,sans-serif;color:#334155;max-width:600px;">
-        <img src="${HATCHGRAB_LOGO_URL}" alt="HatchGrab"
-             width="180" style="margin-bottom:24px;display:block;"/>
-        <h2 style="color:#0f172a;margin:0 0 16px;">
-          ${inviteSubject}
-        </h2>
-        <p>${te('inviteEmail.greeting', { hasName: firstName ? 'yes' : 'no', name: firstName })}</p>
-        <p>${te('inviteEmail.invited', { truck: truck.name, role: inviteRole })}</p>
-        <p>${te('inviteEmail.click')}</p>
-        <p style="margin:32px 0;">
-          <a href="${inviteUrl}"
-             style="background:#ea580c;color:white;padding:14px 28px;
-                    text-decoration:none;border-radius:8px;font-weight:bold;
-                    display:inline-block;">
-            ${te('inviteEmail.button')}
-          </a>
-        </p>
-        <p style="color:#64748b;font-size:13px;">
-          ${te('inviteEmail.ignore')}
-        </p>
-        <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0;"/>
-        <p style="color:#94a3b8;font-size:12px;">HatchGrab</p>
-      </div>
-    `
+    // emails-i18n-1: the email is built by lib/account-emails.ts teamInviteEmail (the same HTML, in the truck's language and direction).
+    const invite = teamInviteEmail({ locale: inviteLocale, truckName: truck.name, name: name ?? null, role, inviteUrl })
 
     const inviteBrevoRes = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
@@ -3077,8 +3053,8 @@ export async function POST(req: NextRequest) {
         sender: { name: HATCHGRAB_SENDER.name, email: HATCHGRAB_SENDER.email },
         to: [{ email }],
         replyTo: { email: HATCHGRAB_SENDER.replyTo },
-        subject: inviteSubject,
-        htmlContent: html,
+        subject: invite.subject,
+        htmlContent: invite.html,
       }),
     })
 

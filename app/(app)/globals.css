@@ -130,6 +130,31 @@ details[open] > summary .details-arrow {
   }
 }
 
+/* ── demo-v3-1 (14 December 2026): THE WALKTHROUGH'S EXTRA ORDER SLIDING IN ────────────────────────────────────────────
+   The demo's second order ("Sam") arrives under the visitor's: it slides up into place, with an orange outline that holds and
+   then fades out by about 3 s. Only ever on the demo walkthrough's board (OrderCard's `walk.flash`, never set for an operator). */
+.demo-walk-flash {
+  animation: demoWalkSlideIn 450ms ease-out both, demoWalkOutline 3200ms ease-out forwards;
+}
+@keyframes demoWalkSlideIn {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes demoWalkOutline {
+  0%, 70% { box-shadow: 0 0 0 3px rgb(249 115 22); }
+  100%    { box-shadow: 0 0 0 3px rgb(249 115 22 / 0); }
+}
+/* demo-v3-1: the closing band (laptop) and sheet (phone) slide up when the visitor's order is Ready. */
+.demo-walk-band, .demo-walk-sheet { animation: demoWalkUp 380ms ease-out both; }
+@keyframes demoWalkUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-walk-band, .demo-walk-sheet { animation: none; }
+  .demo-walk-flash { animation: demoWalkOutline 3200ms steps(1, end) forwards; }
+}
+
 /* ── 🔴 CUSTOMER BRAND MARK — ONE OF TWO, CHOSEN BY HOST, NO JAVASCRIPT ──────────────────────────────
    Scope, deliberately narrow: the CUSTOMER ordering page and the CUSTOMER truck schedule page render
    BOTH marks and let this hide one. `data-brand` is set on <html> server-side in app/layout.tsx from

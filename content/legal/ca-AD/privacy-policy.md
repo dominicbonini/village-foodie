@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Política de privadesa
 
 **Última actualització:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Pots bloquejar o eliminar les galetes a la configuració del navegador, tot i qu
 
 **Si proves la demostració de HatchGrab**
 
-Quan crees una demostració des del lloc web de HatchGrab, et demanem l’adreça de correu electrònic. La utilitzem per enviar-te un enllaç a la teva demostració i és possible que ens posem en contacte amb tu per configurar HatchGrab; ho fem perquè tenim un interès legítim a fer el seguiment d’una demostració que has demanat. Si marques «Envia’m de tant en tant consells i novetats de HatchGrab», també t’enviarem de tant en tant consells i novetats, sobre la base del teu consentiment; et pots donar de baixa en qualsevol moment, i no marcar-ho no afecta la teva demostració.
+Pots provar la demostració sense donar-nos la teva adreça de correu electrònic. Si ens dones la teva adreça de correu electrònic a la demostració, la utilitzem per enviar-te un enllaç a la teva demostració i és possible que ens posem en contacte amb tu per configurar HatchGrab; ho fem perquè tenim un interès legítim a fer el seguiment d’una demostració que has demanat.
 
 Després de la demostració, és possible que el nostre fundador t’enviï un correu electrònic per preguntar-te si tens cap pregunta.
 
 També conservem la carta que puges (una foto, un PDF o text enganxat) i la carta que n’extraiem. L’enviem al servei Gemini de Google perquè en pugui llegir els plats i els preus, i la conservem per poder comprovar si ha funcionat bé i ajudar-te si després configures HatchGrab. Es desa de manera privada; només el personal de HatchGrab la pot obrir.
 
-Eliminem el correu electrònic de la demostració, el fitxer de la carta i la demostració mateixa quan la demostració caduca: 24 hores després de crear-la, o 14 dies si ens demanes que la conservem. Si ens envies una pregunta des de la demostració, la conservem juntament amb el teu correu electrònic com qualsevol missatge del formulari de contacte. Si et registres, la teva carta passa al teu compte i, a partir d’aleshores, s’hi apliquen les condicions de privadesa del compte; conservem el registre de la demostració fins a 30 dies perquè la carta s’hi pugui traspassar, i després l’eliminem.
+Eliminem el correu electrònic de la demostració, el fitxer de la carta i la demostració mateixa quan la demostració caduca: 7 dies després de crear-la, o 14 dies si ens demanes que la conservem. Si ens envies una pregunta des de la demostració, la conservem juntament amb el teu correu electrònic com qualsevol missatge del formulari de contacte. Si et registres, la teva carta passa al teu compte i, a partir d’aleshores, s’hi apliquen les condicions de privadesa del compte; conservem el registre de la demostració fins a 30 dies perquè la carta s’hi pugui traspassar, i després l’eliminem.
 
 Conservem recomptes simples de fins on arriben les demostracions, com ara «s’ha creat una demostració» o «s’ha fet una comanda». No contenen cap adreça de correu electrònic i, un cop eliminada la teva demostració, ja no es poden vincular amb tu.
 
@@ -156,7 +156,7 @@ A mesura que el nostre servei creixi, podem afegir proveïdors, inclòs un prove
 - **Registres comptables:** almenys sis anys des del final de l’exercici corresponent, i deu anys quan la llei ho exigeixi.
 - **Correspondència d’assistència:** 24 mesos.
 - **Registres tècnics i de seguretat:** 90 dies.
-- **Dades de demostració:** 24 hores, o 14 dies si ens demanes que conservem la teva demostració; fins a 30 dies si et registres des de la demostració, o en el cas de les demostracions que preparem per a un food truck amb qui hem contactat (consulta l’apartat 5).
+- **Dades de demostració:** 7 dies, o 14 dies si ens demanes que conservem la teva demostració; fins a 30 dies si et registres des de la demostració, o en el cas de les demostracions que preparem per a un food truck amb qui hem contactat (consulta l’apartat 5).
 
 El nostre proveïdor de correu electrònic conserva registres de lliurament durant un temps limitat, d’acord amb la seva pròpia política de conservació.
 

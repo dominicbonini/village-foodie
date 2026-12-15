@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Politika zasebnosti
 
 **Zadnja posodobitev:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Piškotke lahko v nastavitvah brskalnika blokirate ali izbrišete, vendar lahko 
 
 **Če preizkusite predstavitev HatchGrab**
 
-Ko na spletnem mestu HatchGrab pripravite predstavitev, vas prosimo za e-poštni naslov. Uporabimo ga, da vam pošljemo povezavo do vaše predstavitve, in lahko stopimo v stik z vami glede nastavitve HatchGrab; to počnemo, ker je v našem zakonitem interesu, da se odzovemo na predstavitev, ki ste jo zahtevali. Če označite „Občasno mi pošljite nasvete in novice HatchGrab“, vam bomo na podlagi vaše privolitve pošiljali tudi občasne nasvete in novice; od prejemanja se lahko kadar koli odjavite, če pa polja ne označite, to ne vpliva na vašo predstavitev.
+Predstavitev lahko preizkusite, ne da bi nam posredovali svoj e-poštni naslov. Če nam v predstavitvi posredujete svoj e-poštni naslov, ga uporabimo, da vam pošljemo povezavo do vaše predstavitve, in lahko stopimo v stik z vami glede nastavitve HatchGrab; to počnemo, ker je v našem zakonitem interesu, da se odzovemo na predstavitev, ki ste jo zahtevali.
 
 Po vaši predstavitvi vam lahko naš ustanovitelj pošlje eno e-poštno sporočilo, v katerem vas vpraša, ali imate kakšna vprašanja.
 
 Hranimo tudi jedilnik, ki ga naložite (fotografijo, PDF ali prilepljeno besedilo), in jedilnik, ki ga iz njega preberemo. Pošljemo ga Googlovi storitvi Gemini, da prebere jedi in cene, hranimo pa ga zato, da lahko preverimo, kako dobro je to delovalo, in vam pomagamo, če nato nastavite HatchGrab. Shranjen je zasebno; odpre ga lahko samo osebje HatchGrab.
 
-Vaš e-poštni naslov za predstavitev, datoteko z jedilnikom in samo predstavitev izbrišemo, ko predstavitev poteče: 24 ur po tem, ko jo pripravite, ali po 14 dneh, če nas prosite, da jo ohranimo. Če nam iz predstavitve pošljete vprašanje, ga skupaj z vašim e-poštnim naslovom hranimo enako kot vsako sporočilo iz kontaktnega obrazca. Če se registrirate, se vaš jedilnik prenese v vaš račun in od takrat naprej veljajo pogoji zasebnosti vašega računa; zapis o predstavitvi hranimo do 30 dni, da se lahko jedilnik prenese, nato ga izbrišemo.
+Vaš e-poštni naslov za predstavitev, datoteko z jedilnikom in samo predstavitev izbrišemo, ko predstavitev poteče: 7 dni po tem, ko jo pripravite, ali po 14 dneh, če nas prosite, da jo ohranimo. Če nam iz predstavitve pošljete vprašanje, ga skupaj z vašim e-poštnim naslovom hranimo enako kot vsako sporočilo iz kontaktnega obrazca. Če se registrirate, se vaš jedilnik prenese v vaš račun in od takrat naprej veljajo pogoji zasebnosti vašega računa; zapis o predstavitvi hranimo do 30 dni, da se lahko jedilnik prenese, nato ga izbrišemo.
 
 Hranimo preprosta števila o tem, kako daleč pridejo predstavitve, na primer „predstavitev je bila pripravljena“ ali „naročilo je bilo oddano“. Ne vsebujejo e-poštnega naslova in ko je vaša predstavitev izbrisana, jih ni več mogoče povezati z vami.
 
@@ -156,7 +156,7 @@ Z rastjo naše storitve lahko dodamo ponudnike, vključno s ponudnikom storitev 
 - **Računovodske evidence:** najmanj šest let od konca zadevnega poslovnega leta in deset let, kadar to zahteva zakon.
 - **Korespondenca s podporo:** 24 mesecev.
 - **Tehnični in varnostni dnevniki:** 90 dni.
-- **Podatki predstavitve:** 24 ur ali 14 dni, če nas prosite, da vašo predstavitev ohranimo; do 30 dni, če se iz nje registrirate, ali za predstavitve, ki jih pripravimo za food truck, s katerim smo stopili v stik (glejte razdelek 5).
+- **Podatki predstavitve:** 7 dni ali 14 dni, če nas prosite, da vašo predstavitev ohranimo; do 30 dni, če se iz nje registrirate, ali za predstavitve, ki jih pripravimo za food truck, s katerim smo stopili v stik (glejte razdelek 5).
 
 Naš ponudnik e-poštnih storitev hrani dnevnike dostave omejen čas v skladu s svojo lastno politiko hrambe.
 

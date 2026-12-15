@@ -22,8 +22,7 @@ import { OrderLineItem } from '@/components/dashboard/OrderLineItem'
 import { calcStockRemaining, calcAddableRemaining } from '@/lib/stock-utils'
 import { isOrderNonEmpty, consumeBasketItemsForDeal, dealConsumedCartKeys, tallyBasketOptionQtys, buildOptionStockByName, optionDrawBlocked, optionRemaining } from '@/lib/basket-utils'
 import { OptionStockBadge } from '@/components/OptionStockBadge'
-import { formatTime, getNowMinsInTz, getLocalDateInTz, instantOfLocal, clockOfInstantInTz, formatYmdShortMonth, formatSlot, formatInstantClock, addDaysYmd, timeSettingsOr } from '@/lib/time-utils'
-import { fmtVenue, eventDateLabel } from '@/lib/event-display'
+import { formatTime, getNowMinsInTz, getLocalDateInTz, instantOfLocal, clockOfInstantInTz, formatYmdShortMonth, formatSlot, formatInstantClock, timeSettingsOr } from '@/lib/time-utils'
 import { engineClock, crossesMidnight, eventEndMins, nowOnEvent } from '@/lib/event-window'
 import { EventPickerPanel } from '@/components/shared/EventPickerPanel'
 // events-overlap-2: the switch question, the list order and the "possible duplicate" rule.
@@ -49,6 +48,7 @@ import { useT, useAppLocale } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/addOrder'
 import { errorText } from '@/lib/i18n/customer-errors'
 import '@/lib/i18n/catalog/errorsKitchen'
+import '@/lib/i18n/catalog/kitchenModals'   // event-once-1: "Change event" (actions.changeEvent)
 import { staffFetch } from '@/lib/native/staffFetch'   // dashboard-auth-2: staff calls carry the sign-in, read at send time
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
@@ -386,6 +386,8 @@ export function AddOrderPanel({
   const fitWords = (key: string, values?: Record<string, string>) => t(key as never, values as never)
   // /api/dashboard/action's refusals, worded from their code (errorsKitchen) — US polish batch, 19 October 2026.
   const tErr = useT('errorsKitchen')
+  // event-once-1: "Change event" in the event actions row — the Manage event menu's own words (kitchenModals.actions.changeEvent).
+  const tModals = useT('kitchenModals')
 
   // ── order state ─────────────────────────────────────────────────────────────
   const [manualName, setManualName] = useState('')
@@ -1024,9 +1026,24 @@ export function AddOrderPanel({
 
   // Sync manualEvent when the dashboard switches to a different event
   // isActive in deps: re-sync on tab activation if the event changed while hidden
+  // ══ 🔴 event-once-1 (14 December 2026): THE DASHBOARD'S SELECTION IS THE SOURCE OF TRUTH, "NO EVENT" INCLUDED ═══════════
+  // The dashboard always passes `controlledEvent` (its activeEvent, which may be null). Before, a null was ignored here, so
+  // the panel could hold an event the bar was not showing:
+  //   • the event was cancelled (the dashboard clears its selection) and there was no other — the panel kept the cancelled one;
+  //   • today had only unapproved events — the dashboard selects NOTHING ("Approve an event to take orders") while the panel's
+  //     own cold-start default (pickDefaultApprovedEvent, without that carve-out) picked a later approved event.
+  // Now a null clears the panel's event too (the basket is KEPT — nothing was switched, and an order cannot be sent without
+  // an event anyway), and the cold-start default below runs only when no parent controls the panel.
+  // ⚠️ `manualEvent?.id` IS IN THE DEPS so a panel pick the dashboard refuses (the offline never-loaded gate in its
+  // onEventChange) snaps back to the bar's event instead of silently disagreeing with it. A pick the dashboard accepts lands
+  // in the same render as the parent's new selection, so the ids already match and this returns.
   useEffect(() => {
     if (!isActive) return
-    if (!controlledEvent) return
+    if (controlledEvent === undefined) return // not controlled by a parent
+    if (controlledEvent === null) {
+      if (manualEvent) { setManualEvent(null); setManualSlot('') }
+      return
+    }
     if (controlledEvent.id === manualEvent?.id) return // tab switch / identical re-selection
     // Operator ruling (supersedes the V6.4 persist-on-event-change rule): a genuine
     // event CHANGE resets the in-progress basket + customer fields. manualEvent here is
@@ -1037,7 +1054,7 @@ export function AddOrderPanel({
     setManualEvent(controlledEvent)
     fetchManualSlots(controlledEvent.event_date, controlledEvent.start_time, controlledEvent.end_time, controlledEvent.id)
     setManualSlot('')
-  }, [controlledEvent?.id, isActive]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [controlledEvent === null, controlledEvent?.id, manualEvent?.id, isActive]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── ONE RULE: THE LIST REFRESHES WHENEVER ANYTHING THE LIST IS MADE OF CHANGES (19 September 2026) ──
   //
@@ -1151,6 +1168,9 @@ export function AddOrderPanel({
   // read it from `liveEvent`, not to add a fourth sync effect. That pattern is what produced this bug.
 
   useEffect(() => {
+    // event-once-1: only when NO parent controls the panel — on the dashboard the bar's event is the panel's event (see the
+    // sync effect above), so a second, panel-only default could show an event the bar does not.
+    if (controlledEvent !== undefined) return
     if (manualEvent || upcomingEvents.length === 0) return
     // Status-INDEPENDENT default (cross-event fix): current-by-time, else earliest upcoming —
     // never "the single today event" by UTC date, which could seat a stale-live event. The
@@ -1158,7 +1178,7 @@ export function AddOrderPanel({
     // effect above; this is only the no-controlledEvent cold-start default.
     // events-overlap-2: approved-only (lib/event-default.ts) — never an unconfirmed event, and nothing rather than a past one.
     setManualEvent(pickDefaultApprovedEvent(upcomingEvents, eventTz))
-  }, [upcomingEvents, eventTz])
+  }, [upcomingEvents, eventTz]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // An EVENT change (id/date/times) fetches immediately — a new grid must never wait on a throttle. The
   // tab merely being SHOWN again on the same event is the safety net's job (throttled, never dropped).
@@ -2632,21 +2652,23 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
     setManualEvent(ev); setShowEventPicker(false); fetchManualSlots(ev.event_date, ev.start_time, ev.end_time, ev.id); setManualSlot(''); onEventChange?.(ev.id)
   }
 
-  // ── events-overlap-2: ON A PHONE THE EVENT CARD BELOW IS `hidden sm:block`, so a phone showed NO event at all on this
-  // tab (docs/events-overlap-1-report.md §3c). One compact line, phones only (`sm:hidden`): the selected event's name and
-  // times. Tapping it opens the picker, like the card's Change button.
   // events-create-2: the no-event box, shared with the Orders tab. events-create-4: "Select event" only — "Create event
   // now" is in the picker alone.
   const noEventBox = (
     <NoEventBox message={t('noEventSelected')} selectLabel={t('selectEvent')} onSelect={openEventPicker} />
   )
-  const phoneEventLine = manualEvent ? (
-    <button type="button" onClick={openEventPicker} data-phone-event-line
-      className="sm:hidden w-full text-left text-xs font-semibold text-slate-600 truncate mb-2">
-      📍 {fmtVenue(manualEvent.venue_name, manualEvent.town) || manualEvent.venue_name} · {formatTime(manualEvent.start_time, panelTime)}–{formatTime(manualEvent.end_time, panelTime)}
-    </button>
-  ) : (
-    // events-create-2: a phone with NO event saw nothing here (the box below is `hidden sm:block`) — it now gets the box.
+  // ══ 🔴 event-once-1 (14 December 2026, Dominic): THE EVENT IS NEVER SHOWN TWICE ON ONE SCREEN ═══════════════════════
+  // The dashboard's dark event bar sits above this panel on every viewport and already shows the event (venue or private
+  // name · times, and the date from 640px). So NOTHING here repeats the venue, the date or the times:
+  //   • the phone's "📍 venue · times" line (events-overlap-2, 17 November, built on docs/events-overlap-1-report.md §3c's
+  //     wrong reading that a phone showed no event on this tab — it missed the page-level bar) is GONE. It also printed a
+  //     PRIVATE event's venue, which the bar deliberately never shows;
+  //   • the card at 640px and up keeps only its ACTIONS and NOTES (Start / Restart, Change event, the three notes).
+  // A phone with NO event still gets the "Select event" box — the bar then shows no event, so nothing is repeated.
+  // Changing event on a phone: Manage event ▾ → Change event (the bar's menu), unchanged.
+  // ⛔ DO NOT ADD THE EVENT'S NAME, DATE OR TIMES BACK ANYWHERE IN THIS PANEL. scripts/event-once-1-screens.cjs fails if you do.
+  const phoneNoEventBox = manualEvent ? null : (
+    // events-create-2: a phone with NO event saw nothing here (the box below is `hidden sm:block`) — it gets the box.
     <div className="sm:hidden mb-3">{noEventBox}</div>
   )
 
@@ -2654,37 +2676,25 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
   const eventBanner = liveEvent?.status !== 'open' ? (
     <div className="hidden sm:block mb-4">
       {manualEvent ? (
-        <div className="bg-orange-50 border border-orange-200 rounded-xl px-3 py-2.5">
-          <div className="flex items-center gap-3">
-            <div className="flex-1 min-w-0">
-              {(manualEvent.venue_name || manualEvent.town) && (
-                <p className="text-sm font-bold text-orange-900 truncate">
-                  {fmtVenue(manualEvent.venue_name, manualEvent.town)}
-                </p>
-              )}
-              <p className="text-xs text-orange-600 truncate">{(() => {
-                const todayYmd = getLocalDateInTz(eventTz)
-                const tmrw = addDaysYmd(todayYmd, 1)
-                const d = manualEvent.event_date
-                const label = d === todayYmd ? t('today') : d === tmrw ? t('tomorrow') : formatYmdShortMonth(d, panelTime, { weekday: 'short', day: 'numeric', month: 'short' })
-                return `${label} · ${formatTime(manualEvent.start_time, panelTime)}–${formatTime(manualEvent.end_time, panelTime)}`
-              })()}</p>
-            </div>
-            {/* Change event — SHOWN but locked in demo (opens the explainer via openEventPicker's guard). */}
-            <button onClick={openEventPicker}
-              className={`text-xs font-bold rounded-lg px-2.5 py-1 shrink-0 ${isDemo ? 'text-slate-400 border border-slate-300 cursor-pointer' : 'text-orange-600 border border-orange-300 hover:bg-orange-100 active:scale-95'}`}>
-              {isDemo && <span aria-hidden>🔒 </span>}{t('change')}
-            </button>
-          </div>
+        // event-once-1: ACTIONS ONLY — the venue, the date and the times are in the event bar above. A row of buttons, not an
+        // orange card with nothing in it: Start / Restart (full width) with Change event beside it, or Change event alone.
+        <div className="flex items-center gap-2" data-add-order-event-actions>
           {(liveEvent?.status === 'confirmed' || liveEvent?.status === 'closed') && onOpenEvent && (
             // Start / Restart — SHOWN but locked in demo: clicking opens the explainer, never mutates
             // (openEvent in the parent also hard-stops on isDemo as the handler-level backstop).
             <button
               onClick={() => isDemo ? onLockedEventAction?.() : onOpenEvent(manualEvent.id)}
-              className={`mt-2 w-full font-bold py-2.5 rounded-xl text-sm transition-all ${isDemo ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-pointer' : 'bg-orange-600 text-white hover:bg-orange-700 active:scale-[0.98]'}`}>
+              className={`flex-1 min-w-0 font-bold py-2.5 rounded-xl text-sm transition-all ${isDemo ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-pointer' : 'bg-orange-600 text-white hover:bg-orange-700 active:scale-[0.98]'}`}>
               {isDemo && <span aria-hidden>🔒 </span>}{t('startEvent', { restart: liveEvent?.status === 'closed' ? 'yes' : 'no' })}
             </button>
           )}
+          {/* Change event — SHOWN but locked in demo (opens the explainer via openEventPicker's guard). "Change event", not
+              "Change": with the venue gone from beside it, a bare "Change" would not say what it changes. The words are the
+              Manage event menu's own (kitchenModals.actions.changeEvent), so both routes read the same. */}
+          <button onClick={openEventPicker}
+            className={`text-sm font-bold rounded-xl px-3 py-2.5 shrink-0 ${isDemo ? 'text-slate-400 border border-slate-300 cursor-pointer' : 'text-orange-600 border border-orange-300 bg-white hover:bg-orange-50 active:scale-95'}`}>
+            {isDemo && <span aria-hidden>🔒 </span>}{tModals('actions.changeEvent')}
+          </button>
         </div>
       ) : noEventBox}
       {/* ── 🔴 THESE TWO PANELS CAME OUT OF THE PICKER MODAL, AND THAT IS AN IMPROVEMENT. ──────────────
@@ -2698,7 +2708,8 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
         <div className="mt-2 flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
           <span className="text-amber-500 flex-shrink-0 text-sm">⚠️</span>
           <p className="text-xs text-amber-700">
-            {t('futureEventSelected', { date: eventDateLabel(manualEvent.event_date, panelTime, 'compact') })}
+            {/* event-once-1: the note WITHOUT the date — the bar above shows it (futureEventSelected carried "{date}"). */}
+            {t('futureEventNote')}
           </p>
         </div>
       )}
@@ -2793,7 +2804,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
            escape. ⚠️ BOTH BRANCHES ARE `md:hidden`, so nothing at 768px and above can be affected. */
         <div className="md:hidden flex-1 min-h-0 min-w-0 flex flex-col">
           <div className="shrink-0 min-w-0">
-            {phoneEventLine}
+            {phoneNoEventBox}
             {eventBanner}
             {dealsButton}
           </div>
@@ -2810,7 +2821,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
         </div>
       ) : (
         <div className="md:hidden flex-1 min-h-0 overflow-y-auto pb-24">
-          {phoneEventLine}
+          {phoneNoEventBox}
           {eventBanner}
           {dealsButton}
           {truckMenu ? menuList : <p className="text-slate-400 text-sm animate-pulse">{t('loadingMenu')}</p>}

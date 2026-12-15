@@ -22,6 +22,16 @@
 import type { Messages } from 'next-intl'
 import { deepMerge, type Tree } from './merge'
 import { overrideChain, resolveLocale, LANGUAGE_BASES, type AppLocale } from './locales'
+/* i18n-dev-reload:dev-start */
+// i18n-dev-reload (10 December 2026, docs/i18n-dev-reload-report.md): IN DEVELOPMENT, ON THE SERVER, the words come from the files on
+// disk on every ask — the authored messages/<locale>.json, sliced by namespace (./dev-files.ts) — so a key added or edited shows on the
+// next page load with no restart and no split. Without it, a running server kept the words it loaded first: wordsOf() below swaps a
+// language's loader for its words once, registerLanguage() won't replace words already there (so a hot-reloaded catalog module's new
+// loader was dropped), and MERGED kept every merge. Each dev-only addition sits behind a literal `process.env.NODE_ENV !== 'production'`
+// test, which the production build inlines to false and drops — production runs exactly the code between these blocks, with the same
+// caches and no file reads.
+import { devFileReading, devNamespaceFile } from './dev-files'
+/* i18n-dev-reload:dev-end */
 
 interface Entry { base: Tree; overrides: Partial<Record<AppLocale, Tree>> }
 const ENTRIES = new Map<string, Entry>()
@@ -53,6 +63,12 @@ const treeOf = (m: unknown): Tree => (isBranch(m) && isBranch((m as { default?: 
 
 /** perf-1: a language's words for a namespace as they stand — a server loader is run here, once, and replaced by its words. */
 function wordsOf(locale: string, namespace: string): Tree | Loader | undefined {
+  /* i18n-dev-reload:dev-start */
+  if (process.env.NODE_ENV !== 'production' && LANGUAGES.get(locale)?.has(namespace)) {
+    const onDisk = devNamespaceFile(locale, namespace)
+    if (onDisk) return onDisk   // dev: the file as it stands (not stored over the loader, so the next ask reads it again)
+  }
+  /* i18n-dev-reload:dev-end */
   const byNs = LANGUAGES.get(locale)
   const w = byNs?.get(namespace)
   if (!isServerWords(w)) return w
@@ -146,12 +162,36 @@ export function subscribe(listener: () => void): () => void {
 }
 export const registryVersion = (): number => version
 
+/* i18n-dev-reload:dev-start */
+/** Dev only: namespaceMessages from the authored files as they stand — en-GB's namespace, then each locale of the chain's (English
+ *  override or language alike: the same subtree split-messages would write), merged the same way; the merge is kept while every part
+ *  is the same object (its file unchanged on disk). A namespace whose catalog module was never imported is undefined, as in
+ *  production. A locale with no file on disk falls back to the words its catalog module registered. */
+const DEV_MERGED = new Map<string, { parts: Tree[]; merged: Tree }>()
+function devNamespaceMessages(l: AppLocale, namespace: string): Tree | undefined {
+  const e = ENTRIES.get(namespace)
+  if (!e) return undefined
+  const parts: Tree[] = [devNamespaceFile('en-GB', namespace) ?? e.base]
+  for (const x of overrideChain(l)) {
+    const w = devNamespaceFile(x, namespace) ?? e.overrides[x] ?? wordsOf(x, namespace)
+    if (isBranch(w) && Object.keys(w).length > 0) parts.push(w)
+  }
+  const key = `${l}|${namespace}`, hit = DEV_MERGED.get(key)
+  if (hit && hit.parts.length === parts.length && hit.parts.every((p, i) => p === parts[i])) return hit.merged
+  const merged = parts.slice(1).reduce((acc, o) => deepMerge(acc, o), parts[0])
+  DEV_MERGED.set(key, { parts, merged })
+  return merged
+}
+/* i18n-dev-reload:dev-end */
 /** One namespace in one locale: en-GB itself, or en-GB with that locale's file merged over it (canada-1: after its
  *  parent's — en-CA reads en-US's file, then its own; lib/i18n/locales.ts LOCALE_PARENT). Undefined when the namespace's
  *  catalog module was never imported (scripts/messages-split.cjs makes that a failed check). languages-1: a non-English
  *  language's words are merged in once they are here; until then this is its en-GB fallback (and the result is not cached). */
 export function namespaceMessages(locale: string | null | undefined, namespace: string): Tree | undefined {
   const l = resolveLocale(locale)
+  /* i18n-dev-reload:dev-start */
+  if (process.env.NODE_ENV !== 'production' && devFileReading()) return devNamespaceMessages(l, namespace)
+  /* i18n-dev-reload:dev-end */
   const key = `${l}|${namespace}`
   let m = MERGED.get(key)
   if (!m) {

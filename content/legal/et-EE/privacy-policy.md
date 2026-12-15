@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Privaatsuspoliitika
 
 **Viimati uuendatud:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Võite küpsised oma brauseri seadetes blokeerida või kustutada, kuid saidi osa
 
 **Kui proovite HatchGrabi demot**
 
-Kui koostate HatchGrabi veebisaidil demo, küsime teie e-posti aadressi. Kasutame seda, et saata teile link teie demole, ja võime võtta teiega ühendust HatchGrabi seadistamise asjus; teeme seda, sest meil on õigustatud huvi teie soovitud demo järel teiega ühendust võtta. Kui märgite valiku „Saada mulle aeg-ajalt HatchGrabi nõuandeid ja uudiseid“, saadame teile teie nõusoleku alusel ka aeg-ajalt nõuandeid ja uudiseid; võite nende tellimusest igal ajal loobuda ning valiku märkimata jätmine ei mõjuta teie demot.
+Demot saate proovida ilma meile oma e-posti aadressi andmata. Kui annate meile demos oma e-posti aadressi, kasutame seda, et saata teile link teie demole, ja võime võtta teiega ühendust HatchGrabi seadistamise asjus; teeme seda, sest meil on õigustatud huvi teie soovitud demo järel teiega ühendust võtta.
 
 Pärast teie demot võib meie asutaja saata teile ühe e-kirja, et küsida, kas teil on küsimusi.
 
 Samuti säilitame teie üles laaditud menüü (foto, PDF või kleebitud tekst) ja menüü, mille me sellest välja loeme. Saadame selle Google’i teenusele Gemini, et see saaks välja lugeda toidud ja hinnad, ning säilitame seda, et saaksime kontrollida, kui hästi see õnnestus, ja aidata teid, kui otsustate HatchGrabi seadistada. Seda säilitatakse privaatselt; avada saavad seda ainult HatchGrabi töötajad.
 
-Kustutame teie demo e-posti aadressi, menüüfaili ja demo enda, kui demo aegub: 24 tundi pärast selle koostamist või 14 päeva pärast, kui palute meil seda säilitada. Kui saadate meile demost küsimuse, säilitame selle ja teie e-posti aadressi nagu iga kontaktivormi kaudu saadetud sõnumi. Kui registreerute, viiakse teie menüü teie kontole ning sellest hetkest kehtivad teie konto privaatsustingimused; demo kirjet säilitame kuni 30 päeva, et menüü saaks üle viia, ja seejärel kustutame selle.
+Kustutame teie demo e-posti aadressi, menüüfaili ja demo enda, kui demo aegub: 7 päeva pärast selle koostamist või 14 päeva pärast, kui palute meil seda säilitada. Kui saadate meile demost küsimuse, säilitame selle ja teie e-posti aadressi nagu iga kontaktivormi kaudu saadetud sõnumi. Kui registreerute, viiakse teie menüü teie kontole ning sellest hetkest kehtivad teie konto privaatsustingimused; demo kirjet säilitame kuni 30 päeva, et menüü saaks üle viia, ja seejärel kustutame selle.
 
 Säilitame lihtsat statistikat selle kohta, kui kaugele demodega jõutakse, näiteks „demo koostati“ või „tellimus esitati“. See ei sisalda e-posti aadressi ja pärast teie demo kustutamist ei saa seda enam teiega seostada.
 
@@ -156,7 +156,7 @@ Teenuse kasvades võime lisada teenuseosutajaid, sealhulgas SMS-teenuse pakkuja.
 - **Raamatupidamisdokumendid:** vähemalt kuus aastat asjaomase majandusaasta lõpust ja kümme aastat, kui seadus seda nõuab.
 - **Kasutajatoe kirjavahetus:** 24 kuud.
 - **Tehnilised ja turvalogid:** 90 päeva.
-- **Demoandmed:** 24 tundi või 14 päeva, kui palute meil oma demo säilitada; kuni 30 päeva, kui registreerute demo kaudu, või demode puhul, mille me koostame toiduautole, kellega oleme ühendust võtnud (vt jaotis 5).
+- **Demoandmed:** 7 päeva või 14 päeva, kui palute meil oma demo säilitada; kuni 30 päeva, kui registreerute demo kaudu, või demode puhul, mille me koostame toiduautole, kellega oleme ühendust võtnud (vt jaotis 5).
 
 Meie e-posti teenuse pakkuja säilitab edastuslogisid piiratud aja vältel oma säilituspoliitika kohaselt.
 

@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Məxfilik siyasəti
 
 **Son yenilənmə:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Kukiləri brauzer ayarlarında bloklaya və ya silə bilərsiniz, lakin zəruri 
 
 **Əgər HatchGrab demosunu sınayırsınızsa**
 
-HatchGrab veb-saytında demo yaratdıqda e-poçt ünvanınızı soruşuruq. Ondan sizə demonuzun keçidini göndərmək üçün istifadə edirik və HatchGrab-ın qurulması ilə bağlı sizinlə əlaqə saxlaya bilərik; bunu istədiyiniz demo ilə bağlı əlaqəni davam etdirmək qanuni marağımıza uyğun olduğu üçün edirik. «Mənə HatchGrab-dan arabir məsləhətlər və xəbərlər göndərin» qutusunu işarələsəniz, razılığınız əsasında sizə vaxtaşırı məsləhətlər və xəbərlər də göndərəcəyik; istənilən vaxt abunəlikdən çıxa bilərsiniz, qutunu işarələməmək isə demonuza təsir etmir.
+Demonu e-poçt ünvanınızı bizə vermədən sınaya bilərsiniz. Demoda bizə e-poçt ünvanınızı versəniz, ondan sizə demonuzun keçidini göndərmək üçün istifadə edirik və HatchGrab-ın qurulması ilə bağlı sizinlə əlaqə saxlaya bilərik; bunu istədiyiniz demo ilə bağlı əlaqəni davam etdirmək qanuni marağımıza uyğun olduğu üçün edirik.
 
 Demodan sonra təsisçimiz suallarınızın olub-olmadığını soruşmaq üçün sizə bir e-poçt göndərə bilər.
 
 Həmçinin yüklədiyiniz menyunu (şəkil, PDF və ya yapışdırılmış mətn) və ondan oxuduğumuz menyunu saxlayırıq. Yeməkləri və qiymətləri oxuması üçün onu Google Gemini xidmətinə göndəririk və bunun nə dərəcədə yaxşı işlədiyini yoxlamaq, həmçinin HatchGrab-ı qurmağa keçsəniz sizə kömək etmək üçün saxlayırıq. O, məxfi saxlanılır; onu yalnız HatchGrab əməkdaşları aça bilər.
 
-Demonun müddəti bitdikdə demo e-poçtunuzu, menyu faylını və demonun özünü silirik: yaradıldıqdan 24 saat sonra və ya saxlamağımızı xahiş etsəniz, 14 gün sonra. Demodan bizə sual göndərsəniz, onu və e-poçt ünvanınızı əlaqə forması ilə göndərilən istənilən mesaj kimi saxlayırıq. Qeydiyyatdan keçsəniz, menyunuz hesabınıza köçür və həmin andan hesabınızın məxfilik şərtləri tətbiq olunur; menyunun köçməsi üçün demo qeydini 30 günə qədər saxlayırıq, sonra silirik.
+Demonun müddəti bitdikdə demo e-poçtunuzu, menyu faylını və demonun özünü silirik: yaradıldıqdan 7 gün sonra və ya saxlamağımızı xahiş etsəniz, 14 gün sonra. Demodan bizə sual göndərsəniz, onu və e-poçt ünvanınızı əlaqə forması ilə göndərilən istənilən mesaj kimi saxlayırıq. Qeydiyyatdan keçsəniz, menyunuz hesabınıza köçür və həmin andan hesabınızın məxfilik şərtləri tətbiq olunur; menyunun köçməsi üçün demo qeydini 30 günə qədər saxlayırıq, sonra silirik.
 
 Demoların hansı mərhələyə çatdığına dair sadə saylar saxlayırıq, məsələn «demo yaradıldı» və ya «sifariş verildi». Onlarda e-poçt ünvanı yoxdur və demonuz silindikdən sonra onları artıq sizinlə əlaqələndirmək mümkün deyil.
 
@@ -156,7 +156,7 @@ Xidmətimiz böyüdükcə SMS provayderi də daxil olmaqla yeni provayderlər ə
 - **Mühasibat qeydləri:** müvafiq maliyyə ilinin sonundan ən azı altı il, qanunun tələb etdiyi hallarda isə on il.
 - **Dəstək yazışmaları:** 24 ay.
 - **Texniki və təhlükəsizlik jurnalları:** 90 gün.
-- **Demo məlumatları:** 24 saat və ya demonuzu saxlamağımızı xahiş etsəniz, 14 gün; ondan qeydiyyatdan keçsəniz və ya əlaqə saxladığımız food truck üçün hazırladığımız demolar üçün 30 günə qədər (5-ci bölməyə baxın).
+- **Demo məlumatları:** 7 gün və ya demonuzu saxlamağımızı xahiş etsəniz, 14 gün; ondan qeydiyyatdan keçsəniz və ya əlaqə saxladığımız food truck üçün hazırladığımız demolar üçün 30 günə qədər (5-ci bölməyə baxın).
 
 E-poçt provayderimiz çatdırılma jurnallarını öz saxlama siyasətinə uyğun olaraq məhdud müddət saxlayır.
 

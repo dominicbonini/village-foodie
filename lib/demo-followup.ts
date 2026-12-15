@@ -1,12 +1,13 @@
 // lib/demo-followup.ts — demo-kitchen-2 (7 December 2026, docs/demo-kitchen-2-report.md): THE FOUNDER'S ONE FOLLOW-UP EMAIL.
 //
-// To a LANDING-demo visitor who gave an email (outreach demos ask for none), once per demo, about an hour after the build,
+// To a LANDING-demo visitor who gave an email (outreach demos ask for none), once per demo, about an hour after the email was given
+// (demo-v3-1, 14 December 2026: "Email me the link" at the end of the demo — email_given_at; it was an hour after the build),
 // from "Dominic from HatchGrab", reply-to hello@hatchgrab.com, in the demo's language. Wording approved by Dominic (7 Dec);
 // the English is messages/en-GB.json `demoFollowup` and must not be edited without him.
 //
 // SENT BY THE EXISTING HOURLY DEMO SWEEP (app/api/cron/demo-cleanup) — no new cron. Rules, all here:
-//   • due      — built at least FOLLOWUP_AFTER_MINS ago and at most FOLLOWUP_MAX_AGE_HOURS ago (a landing demo lives 24 hours
-//                unless kept; the upper bound also stops a deploy from emailing every older saved demo at once);
+//   • due      — the email given (email_given_at) at least FOLLOWUP_AFTER_MINS ago and at most FOLLOWUP_MAX_AGE_HOURS ago (the upper
+//                bound also stops a deploy from emailing every older demo at once); demo-v3-1: keyed on email_given_at, not created_at;
 //   • who      — a landing demo (no discovery_truck_id) with a visitor_email, not claimed by a sign-up, session still there,
 //                still unexpired, and a menu that was actually built (at least one active dish);
 //   • when     — never between 21:00 and 08:00 on the demo truck's own clock; a held one waits for 08:30. Weekends are fine.
@@ -117,11 +118,11 @@ export async function sendDueFollowups(supabase: SupabaseClient, now: Date, send
   const latest = new Date(now.getTime() - FOLLOWUP_AFTER_MINS * 60_000).toISOString()
   const earliest = new Date(now.getTime() - FOLLOWUP_MAX_AGE_HOURS * 3_600_000).toISOString()
   const { data, error } = await supabase.from('demo_sessions')
-    .select('truck_id, visitor_email, created_at')
+    .select('truck_id, visitor_email, email_given_at')
     .is('followup_sent_at', null).is('discovery_truck_id', null).is('claimed_by_operator_id', null)
     .not('visitor_email', 'is', null)
-    .lte('created_at', latest).gte('created_at', earliest).gt('expires_at', now.toISOString())
-    .order('created_at', { ascending: true }).limit(FOLLOWUP_BATCH)
+    .lte('email_given_at', latest).gte('email_given_at', earliest).gt('expires_at', now.toISOString())
+    .order('email_given_at', { ascending: true }).limit(FOLLOWUP_BATCH)
   if (error) throw new Error(`follow-up query failed: ${error.message}`)
 
   for (const row of (data ?? []) as { truck_id: string; visitor_email: string | null }[]) {

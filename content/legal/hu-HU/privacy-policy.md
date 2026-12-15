@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Adatvédelmi tájékoztató
 
 **Utolsó frissítés:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ A sütiket a böngésző beállításaiban letilthatja vagy törölheti, de ha a
 
 **Ha kipróbálja a HatchGrab demót**
 
-Amikor a HatchGrab weboldalán demót készít, elkérjük az e-mail-címét. Arra használjuk, hogy elküldjük Önnek a demójához vezető linket, és felvehetjük Önnel a kapcsolatot a HatchGrab beállításával kapcsolatban; ezt azért tesszük, mert jogos érdekünk, hogy nyomon kövessük az Ön által kért demót. Ha bejelöli az „Időnként tippeket és híreket kérek a HatchGrabtől” lehetőséget, hozzájárulása alapján időnként tippeket és híreket is küldünk Önnek; bármikor leiratkozhat, és ha nem jelöli be, az nem befolyásolja a demóját.
+A demót az e-mail-címe megadása nélkül is kipróbálhatja. Ha a demóban megadja nekünk az e-mail-címét, arra használjuk, hogy elküldjük Önnek a demójához vezető linket, és felvehetjük Önnel a kapcsolatot a HatchGrab beállításával kapcsolatban; ezt azért tesszük, mert jogos érdekünk, hogy nyomon kövessük az Ön által kért demót.
 
 A demó kipróbálása után alapítónk egyetlen e-mailt küldhet Önnek, hogy érdeklődjön, van-e kérdése.
 
 Megőrizzük az Ön által feltöltött étlapot (fényképet, PDF-et vagy beillesztett szöveget) és az abból általunk kiolvasott étlapot is. Elküldjük a Google Gemini szolgáltatásának, hogy kiolvassa az ételeket és az árakat, és megőrizzük, hogy ellenőrizni tudjuk, mennyire volt sikeres ez, és segíteni tudjunk Önnek, ha ezt követően beállítja a HatchGrabet. Nem nyilvánosan tároljuk; csak a HatchGrab munkatársai nyithatják meg.
 
-A demóhoz megadott e-mail-címét, az étlapfájlt és magát a demót a demó lejártakor töröljük: 24 órával a létrehozása után, vagy 14 nap elteltével, ha kéri, hogy őrizzük meg. Ha a demóból kérdést küld nekünk, azt és az e-mail-címét ugyanúgy megőrizzük, mint bármely, a kapcsolatfelvételi űrlapon küldött üzenetet. Ha regisztrál, az étlapja átkerül a fiókjába, és ettől kezdve a fiókjára vonatkozó adatvédelmi feltételek érvényesek; a demó adatait legfeljebb 30 napig megőrizzük, hogy az étlap átkerülhessen, majd töröljük.
+A demóhoz megadott e-mail-címét, az étlapfájlt és magát a demót a demó lejártakor töröljük: 7 nappal a létrehozása után, vagy 14 nap elteltével, ha kéri, hogy őrizzük meg. Ha a demóból kérdést küld nekünk, azt és az e-mail-címét ugyanúgy megőrizzük, mint bármely, a kapcsolatfelvételi űrlapon küldött üzenetet. Ha regisztrál, az étlapja átkerül a fiókjába, és ettől kezdve a fiókjára vonatkozó adatvédelmi feltételek érvényesek; a demó adatait legfeljebb 30 napig megőrizzük, hogy az étlap átkerülhessen, majd töröljük.
 
 Egyszerű összesítéseket vezetünk arról, hogy a demók meddig jutnak, például „elkészült egy demó” vagy „leadtak egy rendelést”. Ezek nem tartalmaznak e-mail-címet, és miután a demóját töröltük, már nem kapcsolhatók Önhöz.
 
@@ -156,7 +156,7 @@ Szolgáltatásunk bővülésével újabb szolgáltatókat vehetünk igénybe, k�
 - **Számviteli nyilvántartások:** az adott pénzügyi év végétől számított legalább hat évig, illetve tíz évig, ahol ezt jogszabály előírja.
 - **Ügyfélszolgálati levelezés:** 24 hónap.
 - **Technikai és biztonsági naplók:** 90 nap.
-- **Demóadatok:** 24 óra, vagy 14 nap, ha kéri, hogy őrizzük meg a demóját; legfeljebb 30 nap, ha a demóból regisztrál, illetve az általunk megkeresett food truckok számára készített demók esetében (lásd az 5. pontot).
+- **Demóadatok:** 7 nap, vagy 14 nap, ha kéri, hogy őrizzük meg a demóját; legfeljebb 30 nap, ha a demóból regisztrál, illetve az általunk megkeresett food truckok számára készített demók esetében (lásd az 5. pontot).
 
 E-mail-szolgáltatónk a kézbesítési naplókat saját adatmegőrzési szabályzata szerint, korlátozott ideig őrzi meg.
 

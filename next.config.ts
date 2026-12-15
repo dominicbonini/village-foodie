@@ -63,6 +63,10 @@ const nextConfig: NextConfig = {
   /* next-upgrade-1 (1 December 2026, Dominic): `next dev` (16.3+) writes an AGENTS.md instruction block when it detects an AI coding agent —
    * off: no extra instruction file in the repository. */
   agentRules: false,
+  /* landing-preview-1 (8 December 2026, Dominic): `next dev` only — lets a phone on the local network open the dev server through
+   * hatchgrab.<Mac's IP>.nip.io (an own HatchGrab host for proxy.ts; a bare IP is 404 there as a custom domain). Without it Next 16
+   * refuses the HMR websocket from that origin and the page never hydrates. Production ignores this. Update it if the Mac's IP changes. */
+  allowedDevOrigins: ['hatchgrab.192.168.50.104.nip.io'],
 };
 
 export default withNextIntl(nextConfig);

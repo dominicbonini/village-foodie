@@ -11,6 +11,7 @@ import { SessionAlertBanner } from "@/components/auth/SessionAlertBanner";
 import { InAppNavigationGuard } from "@/components/native/InAppNavigationGuard";
 import { siteMetaFor, siteOpenGraph } from "@/lib/site-metadata";
 import { PAGE_LANG_HEADER, htmlLangOf } from "@/lib/page-lang";
+import { versioned, FAVICON_ICO, ICON_192_PNG, ICON_512_PNG, APPLE_TOUCH_ICON } from "@/lib/brand";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -58,25 +59,25 @@ export async function generateMetadata(): Promise<Metadata> {
     // It was ONE data-URI of a 🚚 EMOJI on BOTH hosts. That is right for Village Foodie — a consumer
     // directory of food trucks — and wrong for HatchGrab, whose mark is the bolt. The two brands were
     // sharing an icon the way they were never allowed to share a name.
-    // 🔴 AND THE EMOJI WAS NOT WHAT ANYONE ACTUALLY SAW ON HATCHGRAB. `public/favicon.ico` is served
+    // 🔴 AND THE EMOJI WAS NOT WHAT ANYONE ACTUALLY SAW ON HATCHGRAB. The root favicon file (FAVICON_ICO) is served
     // at the root whatever this says, and browsers fall back to it whenever an SVG data URI does not
-    // render — Safari among them. So the reported "orange bolt on a blue background" was favicon.ico,
+    // render — Safari among them. So the reported "orange bolt on a blue background" was that file,
     // not this line. Fixing one without the other would have changed nothing.
-    // ⚠️ `?v=3` IS DELIBERATE AND IS NOT DECORATION. A favicon is one of the most aggressively cached
-    // things a browser holds; without a changed URL the old icon survives a deploy indefinitely. The
-    // FILE at /favicon.ico is also replaced, for the implicit root request that carries no query.
+    // ⚠️ THE `?v=` (versioned(), lib/brand.ts BRAND_ASSET_VERSION — 4 since brand-logo-2's new orange) IS DELIBERATE AND IS NOT
+    // DECORATION. A favicon is one of the most aggressively cached things a browser holds; without a changed URL the old icon survives
+    // a deploy indefinitely. The FILE itself is also replaced, for the implicit root request that carries no query.
     icons: isHG
       ? {
           icon: [
-            { url: "/favicon.ico?v=3", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
-            { url: "/icons/icon-192.png?v=3", sizes: "192x192", type: "image/png" },
-            { url: "/icons/icon-512.png?v=3", sizes: "512x512", type: "image/png" },
+            { url: versioned(FAVICON_ICO), sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+            { url: versioned(ICON_192_PNG), sizes: "192x192", type: "image/png" },
+            { url: versioned(ICON_512_PNG), sizes: "512x512", type: "image/png" },
           ],
-          apple: "/apple-touch-icon.png?v=3",
+          apple: versioned(APPLE_TOUCH_ICON),
         }
       : {
           icon: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚚%3C/text%3E%3C/svg%3E",
-          apple: "/apple-touch-icon.png?v=3",
+          apple: versioned(APPLE_TOUCH_ICON),
         },
   }
 }

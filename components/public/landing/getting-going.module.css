@@ -1,0 +1,48 @@
+/* components/public/landing/getting-going.module.css — landing-page-2 (9 December 2026, docs/landing-page-2-report.md)
+   "Getting going" (GettingGoing.tsx): the navy band. Sizes as TOKENS for the Figma; the landing type scale (section title 46 / 32,
+   item title 22 / 18, body 19 / 16, eyebrow 13 / 12) — the step numbers are the one decorative exception (outlined numerals).
+   🔴 Scoped with two classes or more, so `.hg-landing`'s element rules never win. Colours: the one orange and navy (landing-brand.css). */
+
+/* landing-page-13 (Dominic, 10 Dec 2026 — figma-getting-going.png): the band stays #0F2440 (the Figma's #16314F tried, then changed back). The step numbers: 144px Archivo 700 drawn as a 1.5px orange outline, transparent fill (the Figma's heavy
+   geometric outlined numerals, ≈ 117px tall, by eye: ours ≈ 104px), the visible digit ≈ 34px under the rule (padding-top 14px) and ≈ 29px
+   above the step title (title margin 0 — the number's own line box gives the gap); the rule: 1px grey line across the column + a 64 × 3px orange segment at its inline start (the
+   Figma's ≈ 65px). The arc: decor-arcs.tsx (the band is position: relative; its content above the arc). */
+.root.root {
+  --gg-text: rgba(255, 255, 255, 0.78);
+  --gg-line: rgba(255, 255, 255, 0.2);
+  --gg-number: 144px;
+  --gg-number-weight: 700;
+  --gg-stroke: 1.5px;
+  --gg-seg: 86px;   /* landing-page-14 (Dominic, 11 Dec 2026: the orange line as wide as the numbers): 64 → 86px, the digit's own box
+                       (Archivo 700's digits are 0.596em wide: 85.8px at 144px; the outlined ink ends at ≈ 80px). Phones keep 40px (already matching). */
+  --gg-pad: 112px 24px 120px;
+  position: relative; isolation: isolate;
+  margin: 0; padding: 0; background: var(--hg-navy); color: #FFFFFF; font-family: var(--body, system-ui, sans-serif); text-align: start;
+}
+.root .inner { position: relative; z-index: 1; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: var(--gg-pad); }
+.root .eyebrow { margin: 0; font-family: var(--display, var(--body, system-ui, sans-serif)); font-size: 13px; font-weight: 700; line-height: 1.3; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--hg-orange); overflow-wrap: anywhere; }
+.root .heading { margin: 14px 0 0; max-width: 720px; font-family: var(--display, var(--body, system-ui, sans-serif)); font-size: 46px; font-weight: 800; line-height: 1.08;
+  letter-spacing: -0.03em; color: #FFFFFF; text-align: start; text-wrap: balance; overflow-wrap: break-word; }
+.root .lede { margin: 18px 0 0; max-width: 720px; font-size: 19px; line-height: 1.55; color: var(--gg-text); overflow-wrap: break-word; }
+.root .steps { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; row-gap: 40px; }
+/* each step under a thin line with a short orange rule at its start */
+.root .step { position: relative; margin: 0; padding-top: 14px; border-top: 1px solid var(--gg-line); min-width: 0; }
+.root .step::before { content: ""; position: absolute; inset-inline-start: 0; top: -2px; width: var(--gg-seg); height: 3px; background: var(--hg-orange); }
+.root .number { display: block; font-family: var(--display, var(--body, system-ui, sans-serif)); font-size: var(--gg-number); font-weight: var(--gg-number-weight); line-height: 1;
+  font-variant-numeric: lining-nums; color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: var(--gg-stroke) var(--hg-orange); }
+.root .stepTitle { margin: 0; font-family: var(--display, var(--body, system-ui, sans-serif)); font-size: 22px; font-weight: 700; line-height: 1.25; color: #FFFFFF; overflow-wrap: break-word; }
+.root .stepBody { margin: 10px 0 0; font-size: 19px; line-height: 1.55; color: var(--gg-text); overflow-wrap: break-word; }
+
+/* ── PHONES (below 760px): stacked, the number beside the text ── */
+@media (max-width: 759.98px) {
+  /* landing-page-13: the same treatment scaled down — 56px numbers, a 1.25px outline, a 40px segment */
+  .root.root { --gg-number: 56px; --gg-stroke: 1.25px; --gg-seg: 40px; --gg-pad: 56px 20px 64px; }
+  .root .eyebrow { font-size: 12px; }
+  .root .heading { margin-top: 12px; font-size: 32px; line-height: 1.1; }
+  .root .lede { margin-top: 14px; font-size: 16px; line-height: 1.5; }
+  .root .steps { margin-top: 36px; grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .root .step { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; padding-top: 22px; }
+  .root .stepTitle { margin-top: 0; font-size: 18px; }
+  .root .stepBody { font-size: 16px; line-height: 1.5; }
+}

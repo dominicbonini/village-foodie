@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Privatumo politika
 
 **Paskutinį kartą atnaujinta:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Slapukus galite blokuoti ar ištrinti savo naršyklės nustatymuose, tačiau už
 
 **Jei bandote HatchGrab demonstracinę versiją**
 
-Kai HatchGrab svetainėje kuriate demonstracinę versiją, paprašome jūsų el. pašto adreso. Jį naudojame tam, kad atsiųstume jums nuorodą į jūsų demonstracinę versiją, ir galime susisiekti su jumis dėl HatchGrab nustatymo; tai darome todėl, kad mūsų teisėtas interesas yra pratęsti bendravimą dėl demonstracinės versijos, kurios paprašėte. Jei pažymite „Kartkartėmis siųskite man HatchGrab patarimus ir naujienas“, taip pat retkarčiais siųsime jums patarimų ir naujienų, remdamiesi jūsų sutikimu; atsisakyti prenumeratos galite bet kada, o jei to nepažymėsite, tai neturės įtakos jūsų demonstracinei versijai.
+Demonstracinę versiją galite išbandyti nepateikę mums savo el. pašto adreso. Jei demonstracinėje versijoje pateikiate mums savo el. pašto adresą, jį naudojame tam, kad atsiųstume jums nuorodą į jūsų demonstracinę versiją, ir galime susisiekti su jumis dėl HatchGrab nustatymo; tai darome todėl, kad mūsų teisėtas interesas yra pratęsti bendravimą dėl demonstracinės versijos, kurios paprašėte.
 
 Išbandę demonstracinę versiją, galite gauti vieną mūsų įkūrėjo el. laišką, kuriame jis paklaus, ar turite klausimų.
 
 Taip pat saugome jūsų įkeltą meniu (nuotrauką, PDF ar įklijuotą tekstą) ir iš jo nuskaitytą meniu. Jį siunčiame Google Gemini paslaugai, kad ji nuskaitytų patiekalus ir kainas, o saugome tam, kad galėtume patikrinti, kaip tai pavyko, ir padėti jums, jei vėliau nuspręsite nustatyti HatchGrab. Jis saugomas privačiai; jį atidaryti gali tik HatchGrab darbuotojai.
 
-Jūsų demonstracinės versijos el. pašto adresą, meniu failą ir pačią demonstracinę versiją ištriname, kai baigiasi demonstracinės versijos galiojimas: praėjus 24 valandoms nuo jos sukūrimo arba po 14 dienų, jei paprašote ją išsaugoti. Jei iš demonstracinės versijos atsiunčiate mums klausimą, jį ir jūsų el. pašto adresą saugome taip pat, kaip bet kurią per kontaktinę formą atsiųstą žinutę. Jei užsiregistruojate, jūsų meniu perkeliamas į jūsų paskyrą ir nuo tada taikomos jūsų paskyros privatumo sąlygos; demonstracinės versijos įrašą saugome iki 30 dienų, kad meniu galėtų būti perkeltas, o tada jį ištriname.
+Jūsų demonstracinės versijos el. pašto adresą, meniu failą ir pačią demonstracinę versiją ištriname, kai baigiasi demonstracinės versijos galiojimas: praėjus 7 dienoms nuo jos sukūrimo arba po 14 dienų, jei paprašote ją išsaugoti. Jei iš demonstracinės versijos atsiunčiate mums klausimą, jį ir jūsų el. pašto adresą saugome taip pat, kaip bet kurią per kontaktinę formą atsiųstą žinutę. Jei užsiregistruojate, jūsų meniu perkeliamas į jūsų paskyrą ir nuo tada taikomos jūsų paskyros privatumo sąlygos; demonstracinės versijos įrašą saugome iki 30 dienų, kad meniu galėtų būti perkeltas, o tada jį ištriname.
 
 Saugome paprastus skaičiavimus, kaip toli pažengia demonstracinės versijos, pavyzdžiui, „sukurta demonstracinė versija“ arba „pateiktas užsakymas“. Juose nėra el. pašto adreso, o ištrynus jūsų demonstracinę versiją jų nebegalima susieti su jumis.
 
@@ -156,7 +156,7 @@ Plečiantis mūsų paslaugai, galime pridėti naujų teikėjų, įskaitant SMS p
 - **Apskaitos įrašai:** ne trumpiau kaip šešerius metus nuo atitinkamų finansinių metų pabaigos ir dešimt metų, kai to reikalauja įstatymai.
 - **Susirašinėjimas su pagalbos tarnyba:** 24 mėnesius.
 - **Techniniai ir saugumo žurnalai:** 90 dienų.
-- **Demonstracinės versijos duomenys:** 24 valandas arba 14 dienų, jei paprašote išsaugoti savo demonstracinę versiją; iki 30 dienų, jei iš jos užsiregistruojate, arba demonstracinių versijų, kurias parengiame food truck, su kuriuo susisiekėme, atveju (žr. 5 skyrių).
+- **Demonstracinės versijos duomenys:** 7 dienas arba 14 dienų, jei paprašote išsaugoti savo demonstracinę versiją; iki 30 dienų, jei iš jos užsiregistruojate, arba demonstracinių versijų, kurias parengiame food truck, su kuriuo susisiekėme, atveju (žr. 5 skyrių).
 
 Mūsų el. pašto paslaugų teikėjas pristatymo žurnalus saugo ribotą laiką pagal savo saugojimo politiką.
 

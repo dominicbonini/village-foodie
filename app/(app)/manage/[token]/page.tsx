@@ -237,7 +237,14 @@ import { dietaryLabel } from '@/lib/dietary-label'   // languages-1: a stored di
 import { allergenLabel } from '@/lib/allergen-label'   // france-1: a stored allergen label in the truck's language (English: as stored)
 import { useDecimalBox } from '@/components/shared/useDecimalBox'   // france-1: price boxes take "12,50" in a decimal-comma locale
 import { decimalForInput } from '@/lib/decimal-input'
-import { autoSplitConflicts, ungroupAiVariantsForReview, computeGroupingRows, buildGroupedItems as buildGroupedItemsWith } from '@/lib/menu-import-review'   // demo-claim-2: the review's pure passes, shared with the server carry-over
+import { autoSplitConflicts, ungroupAiVariantsForReview, computeGroupingRows, buildGroupedItems as buildGroupedItemsWith } from '@/lib/menu-import-review'
+// menu-import-pages-1: up to 3 pages, the dishes already on the menu left out, the import's error words.
+import { findExistingDish, findSimilarDish } from '@/lib/menu-match'
+import { MENU_UPLOAD_TOTAL_BYTES } from '@/lib/menu-pages'
+import { errorTextIn } from '@/lib/i18n/customer-errors'
+import '@/lib/i18n/catalog/demoUpload'
+import '@/lib/i18n/catalog/errorsManage'
+import '@/lib/i18n/catalog/errorsOnboarding'   // demo-claim-2: the review's pure passes, shared with the server carry-over
 
 // ── Types ─────────────────────────────────────────────────────
 interface Truck { /** allergen-kitchen-1: the allergens the truck ADDED to its kitchen list, and when the owner confirmed. */ allergen_kitchen_extra?: string[] | null; allergens_confirmed_at?: string | null; custom_domain?: string | null; custom_domain_verified_at?: string | null; custom_domain_setup_started_at?: string | null; custom_domain_setup_state?: 'choosing' | 'registered' | 'awaiting_dns' | null; custom_domain_last_ok_at?: string | null; custom_domain_confirmed_at?: string | null; embed_enabled?: boolean; id: string; name: string; slug: string | null; description: string | null; cuisine_type: string | null; logo_storage_path: string | null; logo: string | null; contact_email: string | null; contact_phone: string | null; social_instagram: string | null; social_facebook: string | null; website: string | null; whatsapp: string | null; phone_is_whatsapp: boolean; auto_accept: boolean; truck_order_email_enabled: boolean; dashboard_token: string; crew_mode: 'solo' | 'full'; kds_mode: boolean; keep_screen_on: boolean; plan: PlanKey; feature_overrides: Record<string, boolean> | null; trial_expires_at: string | null; hide_pricing?: boolean; whatsapp_sender: string | null; whatsapp_monthly_reply_limit?: number | null; allergen_info_url: string | null; allergen_info_text: string | null; allergen_display_mode?: 'per_dish' | 'card' | 'both' | null; preferred_contact_method: string | null; allow_customer_cancellation: boolean; cancellation_cutoff_mins: number; default_auto_open: boolean; default_auto_close: boolean; qr_code_style?: 'standard' | 'branded'; truck_emoji?: string; scraper_preference?: 'auto' | 'manual' | 'both'; schedule_url?: string | null; preorders_enabled?: boolean; preorder_deadline_type?: 'hours_before' | 'daily_cutoff' | null; preorder_deadline_value?: number | null; preorder_past_action?: 'sold_out' | 'force_pending' | null; preorder_open_rule?: string | null; setup_step?: string | null; show_paid_step?: boolean; takes_cash?: boolean; completion_presses?: 'one' | 'two' | null; add_order_layout?: 'tabs' | 'scroll'; event_post_wording?: string | null; timezone?: string | null; country?: string | null; /** Where the truck trades (Phase 2D-1) — Settings › Where you trade. */ base_place_id?: string | null; base_place_name?: string | null; base_region?: string | null; base_lat?: number | string | null; base_lng?: number | string | null; /** 🔴 The truck's zone and display settings (Phase 2B), from /api/manage. */ time?: TimeSettings | null; /** Phase 3 screens: Manage › Payments › Tax, tips and fees (20261010_17/_18). */ tax_rate_milli?: number | null; tipping_enabled?: boolean | null; service_fee_enabled?: boolean | null; service_fee_bps?: number | null; service_fee_fixed_minor?: number | null }
@@ -2989,6 +2996,9 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
   // Language Phase 1d: the editor's words and the import wizard's words, in the truck's locale.
   const t = useT('manageMenu')
   const ti = useT('manageMenuImport')
+  const tUpload = useT('demoUpload')          // menu-import-pages-1: the upload's words (page limit, no connection)
+  const tErrManage = useT('errorsManage')     // menu-import-pages-1: the extraction's refusal words
+  const tErrOnboarding = useT('errorsOnboarding')   // menu-import-pages-1: "That file is too big (max {mb} MB)…"
   const tv = useT('manageScheduleVerify')   // the schedule step's verify messages, keyed by the route's reason code
   const tk = useT('kitchenCapacity')        // the kitchen-setup step: the same explainer and grid words as Menu › Kitchen capacity
   const tkLocale = useAppLocale()           // languages-1: the prep-time words in the truck's language
@@ -3270,7 +3280,14 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
   const [importKitchenDirty, setImportKitchenDirty] = useState(false)
   // X-close → discard-confirmation gate (covers all wizard steps).
   const [showDiscardConfirm, setShowDiscardConfirm] = useState(false)
-  const [importFile, setImportFile] = useState<File | null>(null)
+  // menu-import-pages-1: up to 3 pages (a PDF counts by its pages) — components/menu/MenuPageCards.tsx.
+  const [importFiles, setImportFiles] = useState<File[]>([])
+  // menu-import-pages-1: why the last "Process menu" did not reach the review — shown on the upload step. Before, a failure (Vercel's
+  // plain-text 413 for a photo over 4.5 MB, a 500, no connection) went back to the upload step with NOTHING on screen: the second-import
+  // "didn't load" (docs/menu-import-pages-1-report.md §1).
+  const [importError, setImportError] = useState<string | null>(null)
+  // menu-import-pages-1: whether the dishes already on the menu (left out) are listed in the review.
+  const [showExistingDishes, setShowExistingDishes] = useState(true)
   const [importText, setImportText] = useState('')
   const [importDoneSkipped, setImportDoneSkipped] = useState(0)
   const [categoryPrep, setCategoryPrep] = useState<Record<string, { prep_secs: number | null; batch_size: number | null; counts_toward?: boolean }>>({})
@@ -3302,8 +3319,16 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
       // CLIENT-ONLY allergen-verification flag (§26a silent-gap gate). Not persisted; commit-menu
       // ignores unknown fields. An empty allergen set with this unset reads as "NOT CHECKED".
       _allergensChecked?: boolean
+      // menu-import-pages-1: the dish already on the truck's menu that this one matches (lib/menu-match.ts findExistingDish) —
+      // left out (_skip) unless ticked; _updatePrice = "Update price" ticked (sent as commit-menu's priceUpdates, never a copy).
+      _existing?: { id: string; name: string; price: number; noPrice?: boolean }
+      _updatePrice?: boolean
+      // menu-import-pages-1 (Q2): NOT the same dish, but a close name in the same category (lib/menu-match.ts findSimilarDish) — stays
+      // ticked as new, labelled "Similar to {name} on your menu" so the operator can untick it. Never merged.
+      _similar?: { name: string }
     }>
     existing_categories: string[]
+    existing_items?: { id: string; name: string; category: string; price: number }[]
   } | null>(null)
 
   const { isDragging: isAllergenDragging, dragProps: allergenDragProps } = useDragDrop(
@@ -3311,24 +3336,70 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
     ['image/*', '.pdf']
   )
 
+  // ── menu-import-pages-1: DISHES ALREADY ON THE MENU ARE LEFT OUT ─────────────────────────────────────────────────────────────
+  // Each extracted dish is matched against the truck's menu as it stood when the extraction ran (existing_items from process-menu):
+  // the same dish (lib/menu-match.ts dishKey — case, accents, punctuation, "(V)"-type markers ignored) in the same or matching
+  // category (categoryKey). A match is unticked (_skip) and labelled "Already on your menu"; ticking it adds it anyway (commit-menu
+  // still never writes a second row with the SAME name in the same category). A different price offers "Update price" (unticked) —
+  // never a silent change. Runs once, on the fresh extraction, before any edit.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the extraction as process-menu sends it (the same shape withImpUids takes)
+  const markExistingDishes = (data: any) => {
+    const existing = Array.isArray(data?.existing_items) ? data.existing_items : []
+    if (!existing.length || !Array.isArray(data?.items)) return data
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- one extracted item, the same shape as above
+    return { ...data, items: data.items.map((it: any) => {
+      type Ex = { id: string; name: string; category: string; price: number }
+      const category = String(it.category ?? '')
+      // A dish the review split out of an AI variant group ("San Pellegrino" + Lemon / Orange → "San Pellegrino Lemon", …) whose BASE
+      // dish is already on the menu is that dish: the commit regroups the split rows under the base name, and commit-menu never writes
+      // a second row with that name in the category. So it is left out too — and only a plain option ("Regular", "Original"…), whose
+      // price is the base dish's own, offers "Update price".
+      const own = findExistingDish<Ex>({ name: String(it.name ?? ''), category }, existing)
+      const viaBase = !own && it._variantOf ? findExistingDish<Ex>({ name: String(it._variantOf.baseName ?? ''), category }, existing) : null
+      const plain = !!it._variantOf && /^(regular|original|classic|standard|normal|plain)$/i.test(String(it._variantOf.optionName ?? '').trim())
+      const hit = own ?? viaBase
+      if (hit) return { ...it, _skip: true, _existing: { id: hit.id, name: hit.name, price: Number(hit.price) || 0, ...(viaBase && !plain ? { noPrice: true } : {}) }, _updatePrice: false }
+      // Q2 (15 Dec): a close name ("Napoli" / "Napolitano", "Ham & Mushroom" / "Ham & Shroom") is only LABELLED — the row stays ticked.
+      const near = findSimilarDish<Ex>({ name: String(it.name ?? ''), category }, existing)
+        ?? (it._variantOf ? findSimilarDish<Ex>({ name: String(it._variantOf.baseName ?? ''), category }, existing) : null)
+      return near ? { ...it, _similar: { name: near.name } } : it
+    }) }
+  }
+  /** The new price of a dish already on the menu, when the import read a different one (else null). */
+  const existingNewPrice = (it: { _existing?: { price: number; noPrice?: boolean }; price: number }) =>
+    it._existing && !it._existing.noPrice && Number(it.price) > 0 && Math.abs(Number(it.price) - it._existing.price) > 0.005 ? Number(it.price) : null
+
   const handleProcessMenu = async () => {
     // C3: they have acted on the first screen, so the arrival beat has done its job. Clearing it here
     // covers the TEMPLATE route (C2), whose first screen is 'upload' rather than the offer — without
     // this, a Back from review would show the beat a second time.
     setShowSetupIntro(false)
+    setImportError(null)
     setImportStep('processing')
     try {
       const fd = new FormData()
       fd.append('token', token)
-      if (importFile) fd.append('file', importFile)
+      // menu-import-pages-1: every page, in order — ONE extraction reads them together (lib/menu-extract.ts).
+      for (const f of importFiles) fd.append('file', f)
       if (importText) fd.append('text', importText)
-      const res = await fetch('/api/manage/process-menu', { method: 'POST', body: fd })
-      const data = await res.json()
-      if (data.error) throw new Error(data.error)
+      let res: Response
+      try { res = await fetch('/api/manage/process-menu', { method: 'POST', body: fd }) }
+      catch { setImportError(tUpload('error.serverUnreachable')); setImportStep('upload'); return }
+      // A refusal Vercel writes itself (413 over 4.5 MB, a 504) is not JSON — read it as "too big" / "failed", never as a crash.
+      const data = await res.json().catch(() => null)
+      if (!res.ok || !data || data.error) {
+        console.error('Menu processing failed:', res.status, data)
+        const body = data ?? (res.status === 413 ? { code: 'file_too_big', params: { mb: Math.floor(MENU_UPLOAD_TOTAL_BYTES / 1_000_000) } } : null)
+        setImportError(body?.code === 'too_many_pages' ? tUpload('fields.maxPages') : errorTextIn([tErrManage, tErrOnboarding] as never, body, tErrManage('menu_failed')))
+        setImportStep('upload')
+        return
+      }
       // §66: auto-split price-conflicting groups into separate items, THEN un-group the remaining
       // AI variant groups → importResult holds EVERY dish as a flat separate item for review. Page 1
       // shows the flat list; page 2 re-derives the grouping suggestions on top.
-      setImportResult(withImpUids(ungroupAiVariantsForReview(autoSplitConflicts(data))))
+      // menu-import-pages-1: then the dishes already on the menu are marked and left out (markExistingDishes).
+      setShowExistingDishes(true)
+      setImportResult(markExistingDishes(withImpUids(ungroupAiVariantsForReview(autoSplitConflicts(data)))))
       setImportMenuMayContain(Array.isArray(data.may_contain) ? data.may_contain : [])   // allergen-kitchen-1
       setReviewStep(1)
       setGroupingChoice({}) // fresh import → all grouping rows default to grouped
@@ -3343,6 +3414,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
       setImportStep('review')
     } catch (err) {
       console.error('Menu processing failed:', err)
+      setImportError(tErrManage('menu_failed'))
       setImportStep('upload')
     }
   }
@@ -3373,7 +3445,9 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
     setImportResult(null)
     setDemoImportMode(false)
     setShowSetupIntro(false)   // C3 — the arrival beat never survives a reset
-    setImportFile(null)
+    setImportFiles([])
+    setImportError(null)
+    setShowExistingDishes(true)
     setImportText('')
     setImportDoneSkipped(0)
     setCategoryPrep({})
@@ -4331,7 +4405,10 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
         headers: { 'Content-Type': 'application/json' },
         // clearFirst only in the demo→real migration — makes a retry after a partial commit repair rather
         // than duplicate. A normal operator import omits it (server default false → append, unchanged).
-        body: JSON.stringify({ token, categories: importResult.categories, items: itemsToCommit, categoryPrep, clearFirst: demoImportMode }),
+        // menu-import-pages-1: priceUpdates = the dishes already on the menu whose "Update price" was ticked — their one row's price
+        // changes (commit-menu checks each id is this truck's). Never a second copy.
+        body: JSON.stringify({ token, categories: importResult.categories, items: itemsToCommit, categoryPrep, clearFirst: demoImportMode,
+          priceUpdates: importResult.items.filter(i => i._existing && i._updatePrice && existingNewPrice(i) != null).map(i => ({ id: i._existing!.id, price: Number(i.price) })) }),
       })
       const data = await res.json()
       if (data.ok) {
@@ -5933,9 +6010,11 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
             {/* SHARED with the public demo modal — components/menu/MenuUploadFields.tsx. Extracted so
                 there is ONE dropzone; two would drift. */}
             <MenuUploadFields
-              file={importFile} onFile={setImportFile}
-              text={importText} onText={setImportText}
+              files={importFiles} onFiles={f => { setImportFiles(f); setImportError(null) }}
+              text={importText} onText={t => { setImportText(t); setImportError(null) }}
             />
+            {/* menu-import-pages-1: why the last attempt did not load (was silent). */}
+            {importError && <p role="alert" data-import-error="" className="mt-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{importError}</p>}
             <div className="flex gap-2 mt-5">
               {/* ── C5: CONFIRM, THEN CLEAR EVERYTHING ────────────────────────────────────────────
                   This used to set 'idle' and clear only importFile + importText, leaving importResult,
@@ -5970,7 +6049,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
               }} />
               <Btn
                 label={ti('upload.process')}
-                disabled={!importFile && !importText.trim()}
+                disabled={!importFiles.length && !importText.trim()}
                 onClick={handleProcessMenu}
               />
             </div>
@@ -6024,6 +6103,22 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
                     <p className="text-slate-600 text-sm">{ti('review.ready', { count: committedImportItems.length })}</p>
                     <p className="text-xs text-slate-500 mt-0.5">{inSetup ? ti('review.editLaterSetup') : ti('review.editLater')}</p>
                   </div>
+                  {/* menu-import-pages-1: "Already on your menu · {count} items left out · Show/Hide" — the dishes the truck already has. */}
+                  {(() => {
+                    const leftOut = importResult.items.filter(i => i._existing && i._skip).length
+                    const anyExisting = importResult.items.some(i => i._existing)
+                    if (!anyExisting) return null
+                    return (
+                      <div data-import-existing-summary="" className="mb-6 -mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-600">
+                        <span className="font-bold text-slate-700">{ti('review.alreadyOnMenu')}</span>
+                        <span aria-hidden>·</span>
+                        <span>{ti('review.leftOut', { count: leftOut })}</span>
+                        <span aria-hidden>·</span>
+                        <button type="button" onClick={() => setShowExistingDishes(v => !v)} aria-expanded={showExistingDishes}
+                          className="font-bold text-orange-600 hover:text-orange-700 underline underline-offset-2">{showExistingDishes ? ti('review.hide') : ti('review.show')}</button>
+                      </div>
+                    )
+                  })()}
                   {/* PRICE BANNER — lives INSIDE the scroll content (not sticky) but sits at the top of it,
                       and the count keeps it accurate as rows are resolved. Framed as "we couldn't read
                       these", not "you did something wrong": the AI missed a price, and the fix is one tap. */}
@@ -6101,6 +6196,8 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
                           )}
                           <span className="text-xs text-slate-400">{ti('review.countOf', { kept: catItems.filter(i => !i._skip).length, total: catItems.length })}</span>
                           {isExisting && <span className="text-xs text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full">{ti('review.existing')}</span>}
+                          {/* menu-import-pages-1: adding to a menu that has categories — a category it does not have yet is marked "new". */}
+                          {!isExisting && importResult.existing_categories.length > 0 && <span data-import-new-category="" className="text-xs text-orange-700 bg-orange-50 px-2 py-0.5 rounded-full">{ti('review.newCategory')}</span>}
                         </div>
                         {editingThis && catEditError && <p className="text-[11px] text-red-600 -mt-1 mb-2">{catEditError}</p>}
                         {/* M4: the reassignment panel — the ONLY place a category dropdown appears now.
@@ -6164,8 +6261,11 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
                             const globalIdx = importResult.items.indexOf(item)
                             // A manually-added row with no name yet is INCOMPLETE — it won't be committed.
                             const incomplete = !!item._manual && !String(item.name || '').trim()
+                            // menu-import-pages-1: a dish already on the menu — hidden by "Hide", greyed while left out.
+                            if (item._existing && item._skip && !showExistingDishes) return null
+                            const newPrice = existingNewPrice(item)
                             return (
-                              <div key={globalIdx} className={`flex items-center gap-3 py-2.5 transition-opacity ${item._skip ? 'opacity-40' : ''}`}>
+                              <div key={globalIdx} data-import-existing={item._existing ? '' : undefined} className={`flex items-center gap-3 py-2.5 transition-opacity ${item._skip ? (item._existing ? 'opacity-60' : 'opacity-40') : ''}`}>
                                 <button type="button" onClick={() => patchImportItem(globalIdx, it => ({ ...it, _skip: !it._skip }))}
                                   className={`w-5 h-5 rounded flex items-center justify-center flex-shrink-0 border-2 transition-colors ${item._skip ? 'border-slate-300 bg-white' : 'border-orange-500 bg-orange-500'}`}>
                                   {!item._skip && <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>}
@@ -6182,6 +6282,26 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
                                     <span aria-hidden className="text-orange-600 text-base leading-none flex-shrink-0">✎</span>
                                   </div>
                                   {incomplete && <p className="text-[11px] text-amber-600 mt-0.5">{ti('review.incomplete')}</p>}
+                                  {/* menu-import-pages-1: "Already on your menu" (· new price {price}) and the unticked "Update price". */}
+                                  {item._existing && (
+                                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+                                      <span data-import-existing-label="" className="text-[11px] font-semibold text-slate-500">
+                                        {ti('review.alreadyOnMenu')}{newPrice != null ? ` · ${ti('review.newPrice', { price: formatMajor(newPrice, tabFmt) })}` : ''}
+                                      </span>
+                                      {newPrice != null && (
+                                        <label className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
+                                          <input type="checkbox" checked={!!item._updatePrice} data-import-update-price=""
+                                            onChange={e => patchImportItem(globalIdx, it => ({ ...it, _updatePrice: e.target.checked }))}
+                                            className="w-3.5 h-3.5 accent-orange-500" />
+                                          {ti('review.updatePrice')}
+                                        </label>
+                                      )}
+                                    </div>
+                                  )}
+                                  {/* menu-import-pages-1 (Q2): a close name on the menu — a hint only; the row stays as the operator leaves it. */}
+                                  {!item._existing && item._similar && (
+                                    <p data-import-similar-label="" className="text-[11px] font-semibold text-amber-700 mt-1">{ti('review.similarTo', { name: item._similar.name })}</p>
+                                  )}
                                   {item.description && <p className="text-xs text-slate-400 mt-0.5 truncate">{item.description}</p>}
                                   {/* ⚠️ M2: THE PER-ROW CATEGORY DROPDOWN WAS REMOVED FROM HERE.
                                       Slice I put a `<select>` on every row; on a 37-item menu that is 37
@@ -8240,7 +8360,9 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
       <div className="w-full max-w-lg" onClick={e => e.stopPropagation()}>
         <PrivateLinkPanel
           data={linkPanel}
-          logoUrl={truck.logo_storage_path
+          /* plan-features-1 (15 December 2026): the logo in a private event's code is the BRANDED QR CODE feature (Pro and
+           * Unlimited) — without it the code is the plain one. Same link either way, so a printed code keeps working. */
+          logoUrl={truck.logo_storage_path && features.can('branded_qr_code')
             ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/truck-media/${truck.logo_storage_path}`
             : null}
           /* 🔴 THE PANEL'S STATE IS REPLACED IN PLACE after a successful replace, so the QR on screen
@@ -11036,15 +11158,17 @@ function WhatsAppReplyPreview({ token }: { token: string }) {
  * is switched off the operator still sees the branded code with their own logo. What the lock governs is the
  * ENLARGED view and the download, and that decision is taken in `openQrView`, not here.
  */
-function QrPreview({ src, alt, onOpen, locked }: {
+function QrPreview({ src, alt, onOpen, locked, lockedTitle }: {
   src?: string; alt: string; onOpen: () => void; locked?: boolean
+  /** plan-features-1: the tooltip when locked BY THE PLAN (the prompt's own line); absent = the override wording. */
+  lockedTitle?: string
 }) {
   const t = useT('manageSettings')
   return (
     <span
       role="button"
       tabIndex={0}
-      title={locked ? t('qr.lockedTitle') : t('qr.view')}
+      title={locked ? (lockedTitle ?? t('qr.lockedTitle')) : t('qr.view')}
       onClick={e => { e.stopPropagation(); e.preventDefault(); onOpen() }}
       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); e.preventDefault(); onOpen() } }}
       className="shrink-0 w-16 h-16 rounded-md border border-slate-200 bg-white overflow-hidden flex items-center justify-center cursor-zoom-in"
@@ -11543,6 +11667,10 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
     const stillInSetup = truck.setup_step != null && truck.setup_step !== 'done'
     const canBrand = features.can('branded_qr_code')
     if (stored === 'standard' && stillInSetup && canBrand && truck.logo_storage_path) return 'branded'
+    // plan-features-1 (15 December 2026): a truck that has LOST branded codes (its plan, e.g. a trial that ended into Pay as you
+    // go) shows the code it actually gets — Standard — selected. Display only: the stored choice is not written, so it comes
+    // back by itself if the truck moves to a plan with branded codes. Its printed codes are unaffected (same link either way).
+    if (stored === 'branded' && !canBrand) return 'standard'
     return stored
   })
   const [settingsExclusionList, setSettingsExclusionList] = useState<{ id: string; term: string }[]>([])
@@ -11838,7 +11966,7 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
   /**
    * ── THE ENLARGED VIEW. ───────────────────────────────────────────────────────────────────────────
    * 🔴 THE GATE IS THE EXISTING ONE — `can('branded_qr_code')`, the same call the option cards already
-   * use. Since plans-data-model (Stage A) it refuses only when an override switches the feature off.
+   * use. It refuses when the truck's PLAN lacks it (plan-features-1: Pro and Unlimited only) or an override switches it off.
    * ⚠️ WHEN IT REFUSES, NO FULL-SIZE IMAGE IS BUILT AT ALL. The modal opens carrying `locked: true` and
    * a null dataUrl, so there is nothing in the DOM to save and nothing to download — the refusal is the
    * absence of the artefact, not a hidden button.
@@ -13764,18 +13892,28 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
                 <p className="text-sm font-semibold text-slate-800">{t('qr.branded')}</p>
                 <p className="text-xs text-slate-400">{t('qr.brandedHelp')}</p>
               </div>
-              {/* 🔴 SWITCHED OFF FOR THIS TRUCK (a feature override — no plan gates this since plans-data-model,
-                  Stage A). They still see it, with their own logo; what they cannot do is enlarge it or
-                  download it: clicking says it is switched off instead. */}
+              {/* 🔴 NOT AVAILABLE TO THIS TRUCK — by its PLAN (plan-features-1, 15 December 2026: Pro and Unlimited only; the
+                  upgrade prompt shows under the cards) or by a feature override. They still see it, with their own logo;
+                  what they cannot do is enlarge it or download it: clicking explains why instead. */}
               <QrPreview
                 src={qrPreviews.branded}
                 alt={t('qr.brandedAlt')}
                 locked
+                lockedTitle={features.block('branded_qr_code') === 'plan' ? t('qr.planLockedNote') : undefined}
                 onOpen={() => openQrView('branded')}
               />
             </div>
           )}
           </div>
+          {/* plan-features-1 (15 December 2026): off because of the PLAN → the one upgrade prompt (components/PlanPrompt.tsx:
+              "Branded QR codes are included on Pro and Unlimited.", the plan line and the existing upgrade link) and one short
+              line that printed codes keep working. Off because of an OVERRIDE → nothing here, as before. */}
+          {features.block('branded_qr_code') === 'plan' && (
+            <div className="mt-3 space-y-2">
+              <PlanPrompt feature="branded_qr_code" upgradeTo={features.upgradeTo('branded_qr_code')} />
+              <p className="text-xs text-slate-500">{t('qr.planLockedNote')}</p>
+            </div>
+          )}
         </div>
 
         {/* ── ONE BUTTON, AND ITS NAME NOW MATCHES WHAT IT DOES. ────────────────────────────────────
@@ -13812,9 +13950,16 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
               {qrModal.locked ? (
                 <>
                   <p className="text-base font-bold text-slate-800 mb-1">{t('qr.branded')}</p>
-                  <p className="text-sm text-slate-600">
-                    {t('qr.lockedBody')}
-                  </p>
+                  {features.block('branded_qr_code') === 'plan' ? (
+                    <div className="space-y-2">
+                      <PlanPrompt feature="branded_qr_code" upgradeTo={features.upgradeTo('branded_qr_code')} />
+                      <p className="text-sm text-slate-600">{t('qr.planLockedNote')}</p>
+                    </div>
+                  ) : (
+                    <p className="text-sm text-slate-600">
+                      {t('qr.lockedBody')}
+                    </p>
+                  )}
                 </>
               ) : qrModal.dataUrl ? (
                 <div className="flex flex-col items-center gap-4">

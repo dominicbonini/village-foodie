@@ -56,6 +56,7 @@ import { resolveVisitorCountry, resolveBuiltAheadCountry } from '@/lib/visitor-c
 import { marketingCountry, countryPageAlternates } from '@/lib/marketing-meta'
 import '../landing/landing.css'
 import { markMarketingRender } from '@/lib/marketing-render'   // perf-1
+import { hatchgrabShareCard } from '@/lib/brand'
 
 export const dynamic = 'force-dynamic'
 
@@ -101,7 +102,7 @@ export async function generateMetadata({ params, searchParams }: { params?: Prom
     alternates: at ? { canonical: at.canonical, languages: at.languages } : { canonical: 'https://www.hatchgrab.com/features' },
 
     // ── OPEN GRAPH + TWITTER, same shape as the landing's. The image is the EXISTING share card —
-    // public/logos/hatchgrab-share-card.png — and the dimensions below are the ones read from that PNG's
+    // lib/brand.ts hatchgrabShareCard() — and the dimensions below are the ones read from that PNG's
     // header for the landing page (1200×630), not a fresh guess. ⚠️ Re-measure if the card is re-rendered.
     openGraph: {
       type: 'website',
@@ -109,14 +110,14 @@ export async function generateMetadata({ params, searchParams }: { params?: Prom
       url: at ? at.canonical : 'https://www.hatchgrab.com/features',
       title: title,
       description,
-      images: [{ url: 'https://www.hatchgrab.com/logos/hatchgrab-share-card.png', width: 1200, height: 630, alt: 'HatchGrab' }],
+      images: [{ ...hatchgrabShareCard(), alt: 'HatchGrab' }],
       locale: c.ogLocale,
     },
     twitter: {
       card: 'summary_large_image',
       title: title,
       description,
-      images: ['https://www.hatchgrab.com/logos/hatchgrab-share-card.png'],
+      images: [hatchgrabShareCard().url],
     },
   }
 }
@@ -161,6 +162,12 @@ export default async function FeaturesPage({ params, searchParams }: { params?: 
   const tPage = translatorFor(settings.locale, 'featuresPage')
   // site-chrome-1 (5 November 2026): offline protection's description is again the one sentence it was before copy-truth-1 (Dominic).
   const details = Object.fromEntries(FEATURE_TABLE.map(r => [r.id, tPage(`detail.${r.id}` as never)]))
+  // site-look-1 (9 December 2026, docs/site-look-1-report.md): with the dev-only "new look" switch ON, the compact plan table
+  // (components/public/landing/FeaturesPlanTable.tsx — no trial column, a trial note above, compact rows on phones). 🔴 OUTSIDE
+  // PRODUCTION ONLY: `NODE_ENV !== 'production'` is false in a production build, so nothing is imported or read and the live table renders.
+  const kit = process.env.NODE_ENV !== 'production' ? await import('@/components/public/landing/features-look') : null
+  const look = kit ? await kit.siteLook() : null
+  const highlight = plans.find(p => p.highlighted)?.plan.key ?? null
 
   // faq-4 (2 November 2026): the page frame (fonts, chrome, nav, footer, demo modal) is components/landing/MarketingFrame.tsx — moved
   // from here, not rewritten, and shared with /<country>/faq. This page renders byte-identically through it.
@@ -186,8 +193,11 @@ export default async function FeaturesPage({ params, searchParams }: { params?: 
             {/* native-prices (22 October 2026): where the country's currency symbol is shared, the line naming it, above the
                 table (the pricing section's `.price-currency`). Billing, which reuses the table, carries it in its footnote. */}
             {currencyLineOf(settings) && <p className="price-currency">{tPricing('currencyLine', currencyLineOf(settings)!)}</p>}
-            <PlanTable catalog={catalog} settings={settings} highlight={plans.find(p => p.highlighted)?.plan.key ?? null}
-              variant="features" details={details} />
+            {kit && look?.on
+              ? <kit.FeaturesPlanTable catalog={catalog} settings={settings} highlight={highlight} details={details} months={offerTrialMonths(catalog)}
+                  copy={look.pseudo ? kit.pseudoCopy(kit.FEATURES_TABLE_COPY) : kit.FEATURES_TABLE_COPY} />
+              : <PlanTable catalog={catalog} settings={settings} highlight={plans.find(p => p.highlighted)?.plan.key ?? null}
+              variant="features" details={details} />}
             {/* The card-fee footnote (*) and the rows' disclosures (¹ ², pricing-tidy), in the old table's footnote style.
                 pricing-copy-4: the footnote only in a card country (offersOnlineCardPayments); the table's asterisk follows the same rule. */}
             {/* plans-everywhere-1/-2: where our fee is billed monthly and an offered plan charges one, the "How you pay us here" note

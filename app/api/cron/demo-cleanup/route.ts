@@ -121,7 +121,7 @@ async function run(): Promise<NextResponse> {
       }
     } catch { /* first run, or table missing — not a reason to skip the actual work */ }
 
-    // ── 1. EXPIRY SWEEP (24h no email / 14d with email) ─────────────────────────────────────────────
+    // ── 1. EXPIRY SWEEP (7d no email — demo-v3-1 / 14d with email) ─────────────────────────────────────────────
     // The retention rule lives in demo_sessions.expires_at, so this is just "past its date". Both tiers
     // fall out of one query — no branching on whether an email was given.
     //

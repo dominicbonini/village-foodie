@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Privatlivspolitik
 
 **Senest opdateret:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Du kan blokere eller slette cookies i dine browserindstillinger, men dele af web
 
 **Hvis du afprøver HatchGrab-demoen**
 
-Når du bygger en demo fra HatchGrabs websted, beder vi om din e-mailadresse. Vi bruger den til at sende dig et link til din demo og kan kontakte dig om opsætning af HatchGrab; det gør vi, fordi vi har en legitim interesse i at følge op på en demo, du har bedt om. Hvis du sætter kryds i "Send mig tips og nyheder fra HatchGrab en gang imellem", sender vi dig også tips og nyheder en gang imellem på grundlag af dit samtykke; du kan til enhver tid framelde dig, og hvis du ikke sætter kryds, påvirker det ikke din demo.
+Du kan prøve demoen uden at give os din e-mailadresse. Hvis du giver os din e-mailadresse i demoen, bruger vi den til at sende dig et link til din demo og kan kontakte dig om opsætning af HatchGrab; det gør vi, fordi vi har en legitim interesse i at følge op på en demo, du har bedt om.
 
 Efter din demo kan vores stifter sende dig én e-mail for at høre, om du har spørgsmål.
 
 Vi gemmer også det menukort, du uploader (et foto, en PDF eller indsat tekst), og det menukort, vi læser ud af det. Vi sender det til Googles Gemini-tjeneste, så den kan læse retterne og priserne, og vi gemmer det, så vi kan kontrollere, hvor godt det fungerede, og hjælpe dig, hvis du går videre og opsætter HatchGrab. Det opbevares privat; kun HatchGrabs medarbejdere kan åbne det.
 
-Vi sletter din demo-e-mail, menukortfilen og selve demoen, når demoen udløber: 24 timer efter, at du har bygget den, eller 14 dage, hvis du beder os om at beholde den. Hvis du sender os et spørgsmål fra demoen, gemmer vi det og din e-mail på samme måde som enhver besked via kontaktformularen. Hvis du tilmelder dig, flyttes dit menukort over i din konto, og din kontos privatlivsvilkår gælder fra da af; vi beholder demoregistreringen i op til 30 dage, så menukortet kan flyttes over, og sletter den derefter.
+Vi sletter din demo-e-mail, menukortfilen og selve demoen, når demoen udløber: 7 dage efter, at du har bygget den, eller 14 dage, hvis du beder os om at beholde den. Hvis du sender os et spørgsmål fra demoen, gemmer vi det og din e-mail på samme måde som enhver besked via kontaktformularen. Hvis du tilmelder dig, flyttes dit menukort over i din konto, og din kontos privatlivsvilkår gælder fra da af; vi beholder demoregistreringen i op til 30 dage, så menukortet kan flyttes over, og sletter den derefter.
 
 Vi fører enkle optællinger af, hvor langt demoer kommer, såsom "en demo blev bygget" eller "en bestilling blev afgivet". De indeholder ingen e-mailadresse, og når din demo er slettet, kan de ikke længere knyttes til dig.
 
@@ -156,7 +156,7 @@ Efterhånden som vores tjeneste vokser, kan vi tilføje udbydere, herunder en SM
 - **Regnskabsmateriale:** mindst seks år fra udgangen af det pågældende regnskabsår og ti år, hvor loven kræver det.
 - **Supportkorrespondance:** 24 måneder.
 - **Tekniske logfiler og sikkerhedslogfiler:** 90 dage.
-- **Demodata:** 24 timer eller 14 dage, hvis du beder os om at beholde din demo; op til 30 dage, hvis du tilmelder dig fra den, eller for demoer, som vi forbereder til en foodtruck, vi har kontaktet (se afsnit 5).
+- **Demodata:** 7 dage eller 14 dage, hvis du beder os om at beholde din demo; op til 30 dage, hvis du tilmelder dig fra den, eller for demoer, som vi forbereder til en foodtruck, vi har kontaktet (se afsnit 5).
 
 Vores e-mailudbyder opbevarer leveringslogfiler i en begrænset periode i henhold til sin egen opbevaringspolitik.
 

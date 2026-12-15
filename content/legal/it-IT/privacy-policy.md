@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Informativa sulla privacy
 
 **Ultimo aggiornamento:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Può bloccare o eliminare i cookie dalle impostazioni del Suo browser, anche se 
 
 **Se prova la demo di HatchGrab**
 
-Quando crea una demo dal sito web di HatchGrab, Le chiediamo il Suo indirizzo email. Lo utilizziamo per inviarLe un link alla Sua demo e potremmo contattarLa in merito alla configurazione di HatchGrab; lo facciamo perché è nostro legittimo interesse dare seguito a una demo da Lei richiesta. Se seleziona «Inviatemi ogni tanto consigli e novità di HatchGrab», Le invieremo anche, sulla base del Suo consenso, consigli e novità occasionali; può annullare l'iscrizione in qualsiasi momento, e il fatto di non selezionare la casella non incide sulla Sua demo.
+Può provare la demo senza fornirci il Suo indirizzo email. Se ci fornisce il Suo indirizzo email nella demo, lo utilizziamo per inviarLe un link alla Sua demo e potremmo contattarLa in merito alla configurazione di HatchGrab; lo facciamo perché è nostro legittimo interesse dare seguito a una demo da Lei richiesta.
 
 Dopo la Sua demo, il nostro fondatore potrebbe inviarLe una sola email per chiederLe se ha domande.
 
 Conserviamo inoltre il menu che carica (una foto, un PDF o un testo incollato) e il menu che ne ricaviamo. Lo inviamo al servizio Gemini di Google affinché possa leggerne i piatti e i prezzi, e lo conserviamo per poter verificare la qualità del risultato e aiutarLa qualora decida poi di configurare HatchGrab. È conservato in forma riservata; solo il personale di HatchGrab può aprirlo.
 
-Cancelliamo la Sua email della demo, il file del menu e la demo stessa alla scadenza della demo: 24 ore dopo la sua creazione, oppure 14 giorni se ci chiede di conservarla. Se ci invia una domanda dalla demo, la conserviamo insieme alla Sua email come qualsiasi messaggio inviato tramite il modulo di contatto. Se si registra, il Suo menu viene trasferito nel Suo account e da quel momento si applicano le condizioni sulla privacy del Suo account; conserviamo il record della demo per un massimo di 30 giorni affinché il menu possa essere trasferito, dopodiché lo cancelliamo.
+Cancelliamo la Sua email della demo, il file del menu e la demo stessa alla scadenza della demo: 7 giorni dopo la sua creazione, oppure 14 giorni se ci chiede di conservarla. Se ci invia una domanda dalla demo, la conserviamo insieme alla Sua email come qualsiasi messaggio inviato tramite il modulo di contatto. Se si registra, il Suo menu viene trasferito nel Suo account e da quel momento si applicano le condizioni sulla privacy del Suo account; conserviamo il record della demo per un massimo di 30 giorni affinché il menu possa essere trasferito, dopodiché lo cancelliamo.
 
 Conserviamo conteggi semplici dei progressi delle demo, come «è stata creata una demo» o «è stato effettuato un ordine». Non contengono alcun indirizzo email e, una volta cancellata la Sua demo, non possono più essere collegati a Lei.
 
@@ -156,7 +156,7 @@ Con la crescita del nostro servizio potremmo aggiungere altri fornitori, tra cui
 - **Scritture contabili:** almeno sei anni dalla fine dell'esercizio finanziario di riferimento, e dieci anni ove richiesto dalla legge.
 - **Corrispondenza di assistenza:** 24 mesi.
 - **Log tecnici e di sicurezza:** 90 giorni.
-- **Dati delle demo:** 24 ore, oppure 14 giorni se ci chiede di conservare la Sua demo; fino a 30 giorni se si registra a partire dalla demo, oppure per le demo che prepariamo per un food truck che abbiamo contattato (si veda la sezione 5).
+- **Dati delle demo:** 7 giorni, oppure 14 giorni se ci chiede di conservare la Sua demo; fino a 30 giorni se si registra a partire dalla demo, oppure per le demo che prepariamo per un food truck che abbiamo contattato (si veda la sezione 5).
 
 Il nostro fornitore di servizi email conserva i log di recapito per un periodo limitato, secondo la propria politica di conservazione.
 

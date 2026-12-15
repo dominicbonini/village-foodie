@@ -13,7 +13,7 @@ import { insertTruckEvent, seedEventDeals, refreshEventCapacity } from '@/lib/ev
 import type { ConflictEvent } from '@/lib/event-conflicts'
 import { crossesMidnight, isUpcomingOrRunning, upcomingQueryFloor, clockMins } from '@/lib/event-window'
 import { formatMajor } from '@/lib/money-format'
-import { translatorFor } from '@/lib/i18n/translator'
+import { translatorFor, translatorLocale } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/errorsKitchen'
 import { kitchenErrorBody, type KitchenErrorCode, type KitchenErrorParams } from '@/lib/i18n/kitchen-errors'
 import { localeForTruck } from '@/lib/i18n/server-locale'
@@ -29,6 +29,7 @@ import { hasHeldAuthorisation } from '@/lib/payments/held-authorisation'
 import { isDemoIdentifier } from '@/lib/demo'
 import { recordDemoEvent } from '@/lib/demo-events'   // demo-kitchen-2: the walkthrough's kitchen steps
 import { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2
+import { isCompanionOrder } from '@/lib/demo-companion'   // demo-v3-1: the walkthrough's extra order is never counted
 // events-create-2: the order-ready seed for new events is in lib/events/create-event.ts (the draft insert here is gone)
 import { hasValidEventTimes } from '@/lib/time-utils'
 import {
@@ -549,7 +550,8 @@ export async function POST(req: NextRequest) {
           // THE TEXT TWIN, from the SAME sentence, so the two cannot disagree about money.
           tCancel('cancellation.textLead', { ...named, id: order.id, truck: truck.name })
           + `${cancellationReason ? ' ' + cancellationReason : ''}${cancelMoney.text}`
-          + ` ${tCancel('common.sorry')} ${tCancel('common.poweredByText')} ${privacyFooterText(tCancel as never)}`)
+          + ` ${tCancel('common.sorry')} ${tCancel('common.poweredByText')} ${privacyFooterText(tCancel as never)}`,
+          translatorLocale(tCancel))   // emails-i18n-1: the order's language's direction
       }
       // ── 🔴 till-pack-2, Q5: money taken AT THE COUNTER is recorded as refunded, with its original method — AFTER the email above, which
       // is therefore exactly as before. Online card money is not touched here (its refund is the operator's, through Stripe, as before).
@@ -578,7 +580,7 @@ export async function POST(req: NextRequest) {
         await deliverReadyEmail(order, truck)
       }
       // demo-kitchen-2: the demo funnel's "pressed Ready" — demo trucks only, admins not counted (no email: sendEmailUnlessDemo).
-      if (isDemoIdentifier(truck.id)) await recordDemoEvent(supabase, { demoId: truck.id, event: 'ready_pressed', byAdmin: await isAdminRequest(req) })
+      if (isDemoIdentifier(truck.id) && !(await isCompanionOrder(supabase, truck.id, orderKey))) await recordDemoEvent(supabase, { demoId: truck.id, event: 'ready_pressed', byAdmin: await isAdminRequest(req) })
       return NextResponse.json({ success: true, status: 'ready' })
     }
 
@@ -612,7 +614,7 @@ export async function POST(req: NextRequest) {
       await supabase.from('orders').update({ status: 'cooking' }).eq('order_key', orderKey).eq('truck_id', truck.id)
       // demo-kitchen-2 (7 December 2026): the walkthrough's kitchen is this real screen now, so the demo funnel's step is
       // counted here — demo trucks only (a signed-in admin's own presses are not counted; lib/demo-guard).
-      if (isDemoIdentifier(truck.id)) await recordDemoEvent(supabase, { demoId: truck.id, event: 'cooking_started', byAdmin: await isAdminRequest(req) })
+      if (isDemoIdentifier(truck.id) && !(await isCompanionOrder(supabase, truck.id, orderKey))) await recordDemoEvent(supabase, { demoId: truck.id, event: 'cooking_started', byAdmin: await isAdminRequest(req) })
       return NextResponse.json({ success: true, status: 'cooking' })
     }
 

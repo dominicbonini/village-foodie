@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Politika e privatësisë
 
 **Përditësuar së fundi:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Mund t’i bllokoni ose t’i fshini cookies në cilësimet e shfletuesit, megji
 
 **Nëse provoni demon e HatchGrab**
 
-Kur krijoni një demo nga faqja e internetit e HatchGrab, ju kërkojmë adresën e email-it. E përdorim për t’ju dërguar një lidhje për demon tuaj dhe mund t’ju kontaktojmë për konfigurimin e HatchGrab; këtë e bëjmë sepse është në interesin tonë legjitim të ndjekim një demo që keni kërkuar. Nëse shënoni “Më dërgoni herë pas here këshilla dhe lajme nga HatchGrab”, do t’ju dërgojmë gjithashtu herë pas here këshilla dhe lajme, në bazë të pëlqimit tuaj; mund të çregjistroheni në çdo kohë, dhe nëse nuk e shënoni, kjo nuk ndikon në demon tuaj.
+Demon mund ta provoni pa na dhënë adresën tuaj të email-it. Nëse na jepni adresën e email-it në demo, e përdorim për t’ju dërguar një lidhje për demon tuaj dhe mund t’ju kontaktojmë për konfigurimin e HatchGrab; këtë e bëjmë sepse është në interesin tonë legjitim të ndjekim një demo që keni kërkuar.
 
 Pas demos suaj, themeluesi ynë mund t’ju dërgojë një email për t’ju pyetur nëse keni ndonjë pyetje.
 
 Ne mbajmë gjithashtu menunë që ngarkoni (një foto, PDF ose tekst të ngjitur) dhe menunë që lexojmë prej saj. Ia dërgojmë shërbimit Gemini të Google që të lexojë pjatat dhe çmimet, dhe e mbajmë që të kontrollojmë sa mirë funksionoi kjo dhe t’ju ndihmojmë nëse vazhdoni ta konfiguroni HatchGrab. Ajo ruhet në mënyrë private; vetëm stafi i HatchGrab mund ta hapë.
 
-Ne e fshijmë email-in e demos, skedarin e menusë dhe vetë demon kur demoja skadon: 24 orë pasi e krijoni, ose 14 ditë nëse na kërkoni ta mbajmë. Nëse na dërgoni një pyetje nga demoja, e mbajmë atë dhe email-in tuaj si çdo mesazh të formularit të kontaktit. Nëse regjistroheni, menuja juaj kalon në llogarinë tuaj dhe që nga ai moment zbatohen kushtet e privatësisë së llogarisë suaj; e mbajmë regjistrimin e demos deri në 30 ditë që menuja të mund të kalojë, pastaj e fshijmë.
+Ne e fshijmë email-in e demos, skedarin e menusë dhe vetë demon kur demoja skadon: 7 ditë pasi e krijoni, ose 14 ditë nëse na kërkoni ta mbajmë. Nëse na dërgoni një pyetje nga demoja, e mbajmë atë dhe email-in tuaj si çdo mesazh të formularit të kontaktit. Nëse regjistroheni, menuja juaj kalon në llogarinë tuaj dhe që nga ai moment zbatohen kushtet e privatësisë së llogarisë suaj; e mbajmë regjistrimin e demos deri në 30 ditë që menuja të mund të kalojë, pastaj e fshijmë.
 
 Ne mbajmë numërime të thjeshta se sa larg arrijnë demot, si “u krijua një demo” ose “u dërgua një porosi”. Ato nuk përmbajnë asnjë adresë email-i dhe, pasi demoja juaj fshihet, nuk mund të lidhen më me ju.
 
@@ -156,7 +156,7 @@ Ndërsa shërbimi ynë rritet, mund të shtojmë ofrues, përfshirë një ofrues
 - **Regjistrimet kontabël:** të paktën gjashtë vjet nga fundi i vitit financiar përkatës, dhe dhjetë vjet kur e kërkon ligji.
 - **Korrespondenca e mbështetjes:** 24 muaj.
 - **Regjistrat teknikë dhe të sigurisë:** 90 ditë.
-- **Të dhënat e demos:** 24 orë, ose 14 ditë nëse na kërkoni ta mbajmë demon tuaj; deri në 30 ditë nëse regjistroheni prej saj, ose për demot që përgatisim për një food truck që kemi kontaktuar (shihni seksionin 5).
+- **Të dhënat e demos:** 7 ditë, ose 14 ditë nëse na kërkoni ta mbajmë demon tuaj; deri në 30 ditë nëse regjistroheni prej saj, ose për demot që përgatisim për një food truck që kemi kontaktuar (shihni seksionin 5).
 
 Ofruesi ynë i email-it mban regjistrat e dërgimit për një kohë të kufizuar sipas politikës së vet të ruajtjes.
 

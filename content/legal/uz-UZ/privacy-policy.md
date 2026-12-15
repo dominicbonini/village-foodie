@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Maxfiylik siyosati
 
 **Oxirgi yangilanish:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Cookie fayllarini brauzer sozlamalarida bloklashingiz yoki oʻchirishingiz mumki
 
 **Agar siz HatchGrab demosini sinab koʻrsangiz**
 
-HatchGrab veb-saytida demo yaratganingizda, biz e-pochta manzilingizni soʻraymiz. Undan sizga demongiz havolasini yuborish uchun foydalanamiz va HatchGrab ni sozlash boʻyicha siz bilan bogʻlanishimiz mumkin; buni siz soʻragan demo yuzasidan aloqani davom ettirish bizning qonuniy manfaatimizga mos kelgani uchun qilamiz. Agar «HatchGrab jamoasidan vaqti-vaqti bilan maslahatlar va yangiliklar yuboring» katagiga belgi qoʻysangiz, roziligingiz asosida sizga vaqti-vaqti bilan maslahatlar va yangiliklar ham yuboramiz; istalgan vaqtda obunani bekor qilishingiz mumkin, belgi qoʻymaslik esa demongizga taʼsir qilmaydi.
+Demoni e-pochta manzilingizni bermasdan ham sinab koʻrishingiz mumkin. Agar demoda e-pochta manzilingizni bersangiz, undan sizga demongiz havolasini yuborish uchun foydalanamiz va HatchGrab ni sozlash boʻyicha siz bilan bogʻlanishimiz mumkin; buni siz soʻragan demo yuzasidan aloqani davom ettirish bizning qonuniy manfaatimizga mos kelgani uchun qilamiz.
 
 Demodan soʻng asoschimiz sizga savollaringiz bor-yoʻqligini soʻrash uchun bitta e-pochta xabari yuborishi mumkin.
 
 Shuningdek, siz yuklagan menyuni (rasm, PDF yoki joylashtirilgan matn) va biz undan oʻqigan menyuni saqlaymiz. Taomlar va narxlarni oʻqishi uchun uni Google Gemini xizmatiga yuboramiz va bu qanchalik yaxshi ishlaganini tekshirish hamda HatchGrab ni sozlashga oʻtsangiz sizga yordam berish uchun saqlaymiz. U maxfiy saqlanadi; uni faqat HatchGrab xodimlari ocha oladi.
 
-Demo muddati tugaganda demo e-pochtangizni, menyu faylini va demoning oʻzini oʻchiramiz: u yaratilganidan 24 soat oʻtib yoki saqlab qolishimizni soʻrasangiz, 14 kundan keyin. Agar demodan bizga savol yuborsangiz, uni va e-pochtangizni aloqa shakli orqali yuborilgan har qanday xabar kabi saqlaymiz. Agar roʻyxatdan oʻtsangiz, menyungiz hisobingizga koʻchadi va shu paytdan boshlab hisobingizning maxfiylik shartlari amal qiladi; menyu koʻchishi uchun demo yozuvini 30 kungacha saqlaymiz, soʻng uni oʻchiramiz.
+Demo muddati tugaganda demo e-pochtangizni, menyu faylini va demoning oʻzini oʻchiramiz: u yaratilganidan 7 kun oʻtib yoki saqlab qolishimizni soʻrasangiz, 14 kundan keyin. Agar demodan bizga savol yuborsangiz, uni va e-pochtangizni aloqa shakli orqali yuborilgan har qanday xabar kabi saqlaymiz. Agar roʻyxatdan oʻtsangiz, menyungiz hisobingizga koʻchadi va shu paytdan boshlab hisobingizning maxfiylik shartlari amal qiladi; menyu koʻchishi uchun demo yozuvini 30 kungacha saqlaymiz, soʻng uni oʻchiramiz.
 
 Demolar qay darajagacha yetib borishi haqida oddiy hisoblarni saqlaymiz, masalan «demo yaratildi» yoki «buyurtma berildi». Ularda e-pochta manzili boʻlmaydi va demongiz oʻchirilgach, ularni endi siz bilan bogʻlab boʻlmaydi.
 
@@ -156,7 +156,7 @@ Xizmatimiz oʻsgani sari yangi provayderlar, jumladan SMS provayderini qoʻshish
 - **Buxgalteriya yozuvlari:** tegishli moliya yili tugaganidan keyin kamida olti yil, qonun talab qilgan hollarda esa oʻn yil.
 - **Qoʻllab-quvvatlash yozishmalari:** 24 oy.
 - **Texnik va xavfsizlik jurnallari:** 90 kun.
-- **Demo maʼlumotlari:** 24 soat yoki demongizni saqlab qolishimizni soʻrasangiz, 14 kun; undan roʻyxatdan oʻtsangiz yoki biz bogʻlangan fudtrak uchun tayyorlagan demolar uchun 30 kungacha (5-boʻlimga qarang).
+- **Demo maʼlumotlari:** 7 kun yoki demongizni saqlab qolishimizni soʻrasangiz, 14 kun; undan roʻyxatdan oʻtsangiz yoki biz bogʻlangan fudtrak uchun tayyorlagan demolar uchun 30 kungacha (5-boʻlimga qarang).
 
 E-pochta provayderimiz yetkazish jurnallarini oʻzining saqlash siyosatiga muvofiq cheklangan muddat saqlaydi.
 

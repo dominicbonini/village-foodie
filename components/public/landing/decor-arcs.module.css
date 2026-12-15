@@ -1,0 +1,23 @@
+/* components/public/landing/decor-arcs.module.css — landing-page-13 (10 December 2026, docs/landing-page-13-report.md)
+   The decorative arcs (decor-arcs.tsx). The layer covers its section (the section is position: relative), clips the drawings to it and
+   sits under the content (z-index 0; the section's content wrapper is position: relative; z-index 1). Strokes only, no fill.
+   Colours by eye from the Figma: white at 12% on the navy; the one orange at 14% on the cream. Stroke 1.5px. */
+.layer { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.arc { position: absolute; bottom: 0; display: block; overflow: visible; fill: none; stroke-width: 1.5px; }
+.start { inset-inline-start: 0; }
+.end { inset-inline-end: 0; }
+/* RTL: anchored to the other side (logical inset) and the drawing mirrored */
+[dir="rtl"] .arc { transform: scaleX(-1); }
+
+.ggWide, .ggNarrow { stroke: rgba(255, 255, 255, 0.12); }
+.ggNarrow { display: none; }
+.card { stroke: color-mix(in srgb, var(--hg-orange) 14%, transparent); }
+
+/* the card arcs: in More from 760px up, in What it does below 760px (decor-arcs.tsx CardArcs) */
+.narrowOnly { display: none; }
+@media (max-width: 759.98px) {
+  .ggWide { display: none; }
+  .ggNarrow { display: block; }
+  .wideOnly { display: none; }
+  .narrowOnly { display: block; }
+}

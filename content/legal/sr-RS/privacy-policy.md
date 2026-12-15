@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Politika privatnosti
 
 **Poslednje ažuriranje:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Kolačiće možete blokirati ili izbrisati u podešavanjima pregledača, ali del
 
 **Ako isprobate HatchGrab demo**
 
-Kada napravite demo na veb-sajtu HatchGrab, tražimo vašu adresu e-pošte. Koristimo je da vam pošaljemo link do vašeg demoa i možemo vas kontaktirati u vezi sa podešavanjem HatchGrab-a; to činimo jer je u našem legitimnom interesu da se javimo povodom demoa koji ste zatražili. Ako označite „Šaljite mi povremeno savete i novosti od HatchGrab-a”, slaćemo vam i povremene savete i novosti, na osnovu vašeg pristanka; odjavu možete izvršiti u bilo kom trenutku, a ako polje ne označite, to ne utiče na vaš demo.
+Demo možete isprobati i bez davanja adrese e-pošte. Ako nam u demou date svoju adresu e-pošte, koristimo je da vam pošaljemo link do vašeg demoa i možemo vas kontaktirati u vezi sa podešavanjem HatchGrab-a; to činimo jer je u našem legitimnom interesu da se javimo povodom demoa koji ste zatražili.
 
 Nakon vašeg demoa naš osnivač može da vam pošalje jednu poruku e-poštom kako bi vas pitao da li imate neka pitanja.
 
 Čuvamo i meni koji otpremite (fotografiju, PDF ili nalepljeni tekst) i meni koji iz njega pročitamo. Šaljemo ga Google-ovoj usluzi Gemini kako bi pročitala jela i cene, a čuvamo ga da bismo proverili koliko je to uspelo i pomogli vam ako nastavite sa podešavanjem HatchGrab-a. Čuva se privatno; mogu ga otvoriti samo zaposleni u HatchGrab-u.
 
-Vašu adresu e-pošte za demo, datoteku menija i sam demo brišemo kada demo istekne: 24 sata nakon što ga napravite, ili 14 dana ako zatražite da ga zadržimo. Ako nam iz demoa pošaljete pitanje, čuvamo ga zajedno sa vašom adresom e-pošte kao svaku poruku iz kontakt formulara. Ako se registrujete, vaš meni se prenosi u vaš nalog i od tada se primenjuju uslovi privatnosti vašeg naloga; zapis o demou čuvamo do 30 dana kako bi se meni mogao preneti, a zatim ga brišemo.
+Vašu adresu e-pošte za demo, datoteku menija i sam demo brišemo kada demo istekne: 7 dana nakon što ga napravite, ili 14 dana ako zatražite da ga zadržimo. Ako nam iz demoa pošaljete pitanje, čuvamo ga zajedno sa vašom adresom e-pošte kao svaku poruku iz kontakt formulara. Ako se registrujete, vaš meni se prenosi u vaš nalog i od tada se primenjuju uslovi privatnosti vašeg naloga; zapis o demou čuvamo do 30 dana kako bi se meni mogao preneti, a zatim ga brišemo.
 
 Vodimo jednostavne brojeve o tome dokle demoi stižu, na primer „napravljen je demo” ili „poslata je porudžbina”. Oni ne sadrže adresu e-pošte i, kada se vaš demo izbriše, više se ne mogu povezati sa vama.
 
@@ -156,7 +156,7 @@ Kako naša usluga bude rasla, možemo dodati nove pružaoce usluga, uključujuć
 - **Računovodstvena evidencija:** najmanje šest godina od kraja odnosne finansijske godine, a deset godina kada to zahteva zakon.
 - **Prepiska sa podrškom:** 24 meseca.
 - **Tehnički i bezbednosni zapisi (logovi):** 90 dana.
-- **Podaci o demou:** 24 sata, ili 14 dana ako zatražite da zadržimo vaš demo; do 30 dana ako se preko njega registrujete, ili za demoe koje pripremimo za food truck sa kojim smo stupili u kontakt (pogledajte odeljak 5).
+- **Podaci o demou:** 7 dana, ili 14 dana ako zatražite da zadržimo vaš demo; do 30 dana ako se preko njega registrujete, ili za demoe koje pripremimo za food truck sa kojim smo stupili u kontakt (pogledajte odeljak 5).
 
 Naš pružalac usluga e-pošte čuva zapise o dostavi ograničeno vreme, u skladu sa sopstvenim pravilima o čuvanju podataka.
 

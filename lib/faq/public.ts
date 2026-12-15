@@ -33,6 +33,7 @@ import { checkItem } from '@/lib/faq/check'
 import { shownRow, type FaqTranslationRow } from '@/lib/faq/translation'
 import { itemSourceHash, sectionSourceHash } from '@/lib/faq/source-hash'
 import type { FaqPair } from '@/lib/structured-data'
+import { readMailAliases } from '@/lib/contact-address-server'   // faq-email-1: {email}
 import { isMarketingRender, isBuiltAheadRender } from '@/lib/marketing-render'   // perf-1: a marketing page's render reads the tagged shared cache
 
 /** One section as the page shows it: its title (a small label) and its visible questions. */
@@ -103,13 +104,22 @@ export async function readPublished(strict: boolean): Promise<Published> {
 
 /** The switched-on countries and the plan catalogue — what the resolver and the check read (as Admin › FAQ's world). */
 async function world(): Promise<FaqWorld> {
-  const [catalog, countries, flags] = await Promise.all([getPlanCatalog(), listCountrySettingsCached(), comparisonFlags()])
+  const [catalog, countries, flags, aliases] = await Promise.all([getPlanCatalog(), listCountrySettingsCached(), comparisonFlags(), mailAliasesOrNone()])
   return {
-    catalog,
+    catalog, aliases,
     countries: countries.filter(c => c.enabled).map(settings => {
       const f = flags.get(settings.countryCode)
       return { settings, apps: !!f?.iosApp && !!f?.androidApp }
     }),
+  }
+}
+
+/** faq-email-1: the mail aliases for {email}. A failed read is logged and reads [] — {email} then says hello@ everywhere (every alias
+ *  is delivered into hello@, so the address still works); the page is never taken down for it. */
+async function mailAliasesOrNone(): Promise<string[]> {
+  try { return await readMailAliases() } catch (e) {
+    console.error('[faq] could not read the mail aliases; {email} reads hello@ everywhere:', e instanceof Error ? e.message : e)
+    return []
   }
 }
 
@@ -143,12 +153,13 @@ export async function computeFaqPage(code: string, locale: string): Promise<FaqP
   // 🔴 EVERY input read STRICTLY (each throws on a failed read): through published()/world() a failure would come back as a degraded
   // answer (no translations, every comparison switch off) and the resolved page would be cached with it (proved by scripts/perf-1-local.cjs §5).
   const [mc, fc] = await Promise.all([import('@/lib/marketing-cache'), import('@/lib/faq/public-cache')])
-  const [countries, rows, catalog, flags] = await Promise.all([mc.marketingCountryList(), fc.marketingFaqRows(), mc.marketingPlanCatalog(), mc.marketingComparisonEntries()])
+  // faq-email-1: the mail aliases for {email}, read strictly too (a failure throws, so a page saying hello@ by mistake is never kept).
+  const [countries, rows, catalog, flags, aliases] = await Promise.all([mc.marketingCountryList(), fc.marketingFaqRows(), mc.marketingPlanCatalog(), mc.marketingComparisonEntries(), readMailAliases()])
   const settings = countries.find(c => c.countryCode === code && c.locale === locale)
   if (!settings) throw new Error(`[faq] ${code} (${locale}) is not in the country list`)
   const byCode = new Map(flags)
   const w: FaqWorld = {
-    catalog,
+    catalog, aliases,
     countries: countries.filter(c => c.enabled).map(c => { const f = byCode.get(c.countryCode); return { settings: c, apps: !!f?.iosApp && !!f?.androidApp } }),
   }
   return resolveFaqPage(settings, rows, w)

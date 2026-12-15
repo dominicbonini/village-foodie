@@ -1,0 +1,120 @@
+/* components/public/landing/upload-popup.module.css — landing-page-5 (9 December 2026, docs/landing-page-5-report.md)
+   The new landing's simpler "Upload your menu" pop-up (UploadPopup.tsx). Portalled to <body> (outside `.hg-landing` and its `*` reset);
+   carries `hg-brand` for the one orange and navy. Type: the landing scale — the title at the item-title size (22 / 18), the line under it
+   and the fields at the phone body size (16), the small lines at the eyebrow size (13 / 12). Orange buttons' text 19px bold at every width
+   (white on #F26B1D is 3.05:1 — large text). The fixed-height modal rule: header and footer fixed, the body scrolls. */
+
+.overlay { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
+  background: color-mix(in srgb, var(--hg-navy) 60%, transparent); font-family: var(--font-public-sans), system-ui, sans-serif; color: var(--hg-navy);
+  -webkit-font-smoothing: antialiased; }
+.overlay *, .overlay *::before, .overlay *::after { box-sizing: border-box; }
+
+.card { position: relative; width: 100%; max-width: 460px; max-height: min(90vh, 760px); display: flex; flex-direction: column; background: #FFFFFF;
+  border-radius: 20px; box-shadow: 0 24px 60px color-mix(in srgb, var(--hg-navy) 30%, transparent); text-align: start; outline: none; }
+
+/* ── header ── */
+.head { flex-shrink: 0; padding: 28px 28px 18px; text-align: center; }
+.title { margin: 0; padding-inline: 28px; font-family: var(--font-archivo), system-ui, sans-serif; font-size: 22px; font-weight: 800; line-height: 1.2;
+  letter-spacing: -0.02em; color: var(--hg-navy); overflow-wrap: break-word; }
+.close { position: absolute; top: 14px; inset-inline-end: 14px; width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 999px; background: none;
+  font: inherit; font-size: 28px; line-height: 1; color: #6B7280; cursor: pointer; }
+.close:hover { background: #F5F1EC; color: var(--hg-navy); }
+.close:focus-visible { outline: 3px solid var(--hg-orange); outline-offset: 0; }
+.lead { margin: 8px 0 0; font-size: 16px; line-height: 1.45; color: #4A5568; overflow-wrap: break-word; text-wrap: balance; }
+
+/* ── body ── */
+.body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px 28px 4px; }
+
+/* the two-way switch */
+.switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: #F3EEE8; }
+.switchBtn { min-height: 44px; margin: 0; padding: 6px 10px; border: 0; border-radius: 10px; background: transparent; font: inherit; font-size: 15px; font-weight: 600;
+  line-height: 1.2; color: #4A5568; cursor: pointer; overflow-wrap: break-word; }
+.switchOn { background: #FFFFFF; color: var(--hg-navy); font-weight: 700; box-shadow: 0 1px 3px color-mix(in srgb, var(--hg-navy) 18%, transparent); }
+.switchBtn:focus-visible { outline: 3px solid var(--hg-orange); outline-offset: 1px; }
+
+/* Photo mode's area: a solid border */
+.area { margin-top: 16px; min-height: 196px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  border: 1.5px solid #E5DDD4; border-radius: 16px; background: #FFFFFF; text-align: center; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.area:hover { border-color: color-mix(in srgb, var(--hg-orange) 55%, #E5DDD4); }
+.areaDragging { border-color: var(--hg-orange); background: color-mix(in srgb, var(--hg-orange) 6%, #FFFFFF); }
+.camera { display: block; width: 34px; height: 34px; color: var(--hg-orange); }
+.fileName { margin: 0; max-width: 100%; font-size: 15px; font-weight: 700; line-height: 1.35; color: var(--hg-navy); overflow-wrap: anywhere; }
+.choose { min-height: 48px; margin: 0; padding: 8px 26px; border: 0; border-radius: 999px; background: var(--hg-orange); color: #FFFFFF; font: inherit; font-size: 19px;
+  font-weight: 700; line-height: 1.15; cursor: pointer; overflow-wrap: break-word; }
+.choose:focus-visible { outline: 3px solid var(--hg-navy); outline-offset: 3px; }
+.hint { margin: 0; font-size: 13px; line-height: 1.4; color: #6B7280; }
+.fileInput { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Paste mode's text box */
+.paste { display: block; width: 100%; margin-top: 16px; min-height: 196px; padding: 14px 16px; border: 1.5px solid #E5DDD4; border-radius: 16px; background: #FFFFFF;
+  font: inherit; font-size: 16px; line-height: 1.45; color: var(--hg-navy); resize: vertical; }
+.paste::placeholder, .input::placeholder { color: #9CA3AF; }
+.paste:focus, .input:focus { outline: none; border-color: var(--hg-orange); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hg-orange) 22%, transparent); }
+
+/* the field labels and the "build it for me" email box (demo-v3-1: the build's own email field is gone) */
+.fieldLabel { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--hg-navy); }
+.input { display: block; width: 100%; min-height: 48px; margin: 0; padding: 10px 14px; border: 1.5px solid #E5DDD4; border-radius: 12px; background: #FFFFFF;
+  font: inherit; font-size: 16px; line-height: 1.3; color: var(--hg-navy); }
+.error { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: #B91C1C; }
+.errorBox { margin: 0 0 14px; padding: 10px 12px; border: 1px solid #FECACA; border-radius: 12px; background: #FEF2F2; font-size: 14px; line-height: 1.4; color: #B91C1C; }
+
+/* the sample, for a visitor with no menu to hand (kept — Dominic, 9 Dec 2026): one small line */
+.sample { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid #F1ECE6; font-size: 14px; line-height: 1.45; color: #4A5568; text-align: center; overflow-wrap: break-word; }
+.sampleBtn { margin: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--hg-navy); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.sampleBtn:focus-visible { outline: 3px solid var(--hg-orange); outline-offset: 2px; border-radius: 2px; }
+
+/* ── footer ── */
+.foot { flex-shrink: 0; padding: 18px 28px 24px; text-align: center; }
+.primary { display: block; width: 100%; min-height: 54px; margin: 0; padding: 10px 20px; border: 0; border-radius: 14px; background: var(--hg-orange); color: #FFFFFF;
+  font: inherit; font-size: 19px; font-weight: 700; line-height: 1.15; cursor: pointer; overflow-wrap: break-word; }
+.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+.primary:focus-visible { outline: 3px solid var(--hg-navy); outline-offset: 3px; }
+.note { margin: 12px 0 0; font-size: 13px; line-height: 1.45; color: #6B7280; overflow-wrap: break-word; }
+.note a { color: var(--hg-navy); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── the build in progress (the live pop-up's steps, restyled) ── */
+.working { padding: 24px 0 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.spinner { width: 48px; height: 48px; border-radius: 50%; border: 4px solid #EDE6DF; border-top-color: var(--hg-orange); animation: upSpin .9s linear infinite; }
+@keyframes upSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+.stepLabel { margin: 0; font-size: 16px; font-weight: 800; color: var(--hg-navy); }
+.dots { display: flex; gap: 6px; }
+.dot { width: 28px; height: 4px; border-radius: 999px; background: #EDE6DF; transition: background-color .3s ease; }
+.dotOn { background: var(--hg-orange); }
+.small { margin: 0 0 8px; font-size: 13px; line-height: 1.45; color: #6B7280; }
+.slow { width: 100%; margin-top: 6px; padding: 12px 14px; border: 1px solid #F2C4A5; border-radius: 14px; background: #FFF7F0; text-align: start; }
+.slowText { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--hg-navy); }
+.slowSample { margin-top: 12px; padding-top: 12px; border-top: 1px solid #F2C4A5; }
+.textBtn { margin: 6px 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--hg-navy); text-decoration: underline; cursor: pointer; }
+
+/* ── "We couldn't read that menu" (the live pop-up's routes, restyled) ── */
+.failed { display: flex; flex-direction: column; gap: 18px; padding-bottom: 20px; }
+.ghostBtn { display: block; width: 100%; min-height: 46px; margin: 0; padding: 8px 16px; border: 1.5px solid #E5DDD4; border-radius: 12px; background: #FFFFFF;
+  font: inherit; font-size: 15px; font-weight: 600; color: var(--hg-navy); cursor: pointer; }
+.ghostBtn:hover { background: #FBF8F5; }
+.buildRow { display: flex; gap: 8px; }
+.buildRow .input { flex: 1 1 auto; min-width: 0; }
+.sendBtn { flex-shrink: 0; min-height: 48px; margin: 0; padding: 8px 18px; border: 0; border-radius: 12px; background: var(--hg-orange); color: #FFFFFF; font: inherit;
+  font-size: 16px; font-weight: 700; cursor: pointer; }
+.sendBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+.sent { margin: 0; font-size: 14px; font-weight: 700; color: #047857; }
+
+/* ── PHONES (below 760px) ── */
+@media (max-width: 759.98px) {
+  .overlay { padding: 12px; }
+  .card { max-height: calc(100dvh - 24px); border-radius: 18px; }
+  .head { padding: 22px 20px 14px; }
+  .title { font-size: 18px; }
+  .close { top: 10px; inset-inline-end: 10px; }
+  .lead { font-size: 15px; }
+  .body { padding-inline: 20px; }
+  .area { min-height: 168px; }
+  .paste { min-height: 168px; }
+  .foot { padding: 14px 20px 18px; }
+  .note, .hint { font-size: 12px; }
+  .dragHint { display: none; }   /* phones can't drag: "Image or PDF" only */
+}
+
+/* menu-import-pages-1 (14 December 2026): Photo mode once a page is chosen — the page cards (components/menu/MenuPageCards.tsx) in the
+   area's frame, at their own height (no 196px minimum). */
+.pagesArea { margin-top: 16px; padding: 16px; border: 1.5px solid #E5DDD4; border-radius: 16px; background: #FFFFFF; }

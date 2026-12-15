@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Politique de confidentialité
 
 **Dernière mise à jour :** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Vous pouvez bloquer ou supprimer les cookies dans les paramètres de votre navig
 
 **Si vous essayez la démo HatchGrab**
 
-Lorsque vous créez une démo depuis le site web de HatchGrab, nous vous demandons votre adresse e-mail. Nous l’utilisons pour vous envoyer un lien vers votre démo et nous pouvons vous contacter au sujet de la mise en place de HatchGrab ; nous le faisons parce qu’il est dans notre intérêt légitime de donner suite à une démo que vous avez demandée. Si vous cochez « Envoyez-moi de temps en temps des conseils et des nouvelles de HatchGrab », nous vous enverrons également, de temps en temps, des conseils et des nouvelles, sur la base de votre consentement ; vous pouvez vous désabonner à tout moment, et ne pas cocher cette case n’a aucune incidence sur votre démo.
+Vous pouvez essayer la démo sans nous communiquer votre adresse e-mail. Si vous nous communiquez votre adresse e-mail dans la démo, nous l’utilisons pour vous envoyer un lien vers votre démo et nous pouvons vous contacter au sujet de la mise en place de HatchGrab ; nous le faisons parce qu’il est dans notre intérêt légitime de donner suite à une démo que vous avez demandée.
 
 Après votre démo, notre fondateur peut vous envoyer un seul e-mail pour vous demander si vous avez des questions.
 
 Nous conservons également la carte que vous téléversez (une photo, un PDF ou un texte collé) ainsi que la carte que nous en extrayons. Nous l’envoyons au service Gemini de Google afin qu’il puisse lire les plats et les prix, et nous la conservons afin de vérifier la qualité de ce résultat et de vous aider si vous décidez ensuite de mettre en place HatchGrab. Elle est stockée de manière privée ; seul le personnel de HatchGrab peut l’ouvrir.
 
-Nous supprimons l’e-mail de votre démo, le fichier de la carte et la démo elle-même à l’expiration de la démo : 24 heures après sa création, ou 14 jours si vous nous demandez de la conserver. Si vous nous envoyez une question depuis la démo, nous la conservons, ainsi que votre e-mail, comme tout message envoyé via le formulaire de contact. Si vous vous inscrivez, votre carte est transférée dans votre compte et les conditions de confidentialité de votre compte s’appliquent dès lors ; nous conservons l’enregistrement de la démo pendant 30 jours au maximum afin que la carte puisse être transférée, puis nous le supprimons.
+Nous supprimons l’e-mail de votre démo, le fichier de la carte et la démo elle-même à l’expiration de la démo : 7 jours après sa création, ou 14 jours si vous nous demandez de la conserver. Si vous nous envoyez une question depuis la démo, nous la conservons, ainsi que votre e-mail, comme tout message envoyé via le formulaire de contact. Si vous vous inscrivez, votre carte est transférée dans votre compte et les conditions de confidentialité de votre compte s’appliquent dès lors ; nous conservons l’enregistrement de la démo pendant 30 jours au maximum afin que la carte puisse être transférée, puis nous le supprimons.
 
 Nous conservons des décomptes simples de l’avancement des démos, tels que « une démo a été créée » ou « une commande a été passée ». Ils ne contiennent aucune adresse e-mail et, une fois votre démo supprimée, ils ne peuvent plus être rattachés à vous.
 
@@ -156,7 +156,7 @@ Nous pouvons également communiquer des données lorsque la loi nous y oblige, o
 - **Documents comptables :** au moins six ans à compter de la fin de l’exercice concerné, et dix ans lorsque la loi l’exige.
 - **Correspondance avec l’assistance :** 24 mois.
 - **Journaux techniques et de sécurité :** 90 jours.
-- **Données de démo :** 24 heures, ou 14 jours si vous nous demandez de conserver votre démo ; 30 jours au maximum si vous vous inscrivez à partir de celle-ci, ou pour les démos que nous préparons pour un food truck que nous avons contacté (voir la section 5).
+- **Données de démo :** 7 jours, ou 14 jours si vous nous demandez de conserver votre démo ; 30 jours au maximum si vous vous inscrivez à partir de celle-ci, ou pour les démos que nous préparons pour un food truck que nous avons contacté (voir la section 5).
 
 Notre prestataire d’e-mails conserve les journaux d’envoi pendant une durée limitée, conformément à sa propre politique de conservation.
 

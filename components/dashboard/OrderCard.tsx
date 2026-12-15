@@ -126,6 +126,7 @@ export function OrderCard({
   pendingPayment,
   conflict,
   onBuzzer,
+  walk,
 }: {
   order: Order
   truck: TruckData | null
@@ -287,6 +288,12 @@ export function OrderCard({
   /** Open the buzzer grid for this order. UNDEFINED ⇒ this van has no buzzers (or the surface has not
    *  wired it) and the chip is not rendered at all — the card is byte-identical to before. */
   onBuzzer?: (order: Order) => void
+  /** DEMO WALKTHROUGH ONLY (demo-v3-1, 14 December 2026) — passed by the dashboard only in the demo's walkthrough mode
+   *  (`inWalk`), undefined for every operator truck, so a live card renders exactly as it did. 'ready-only' (the phone's
+   *  "Your screen"): Ready and nothing else — no Edit / Cancel, nothing after Ready. 'no-collect' (the laptop): the real
+   *  Edit / Cancel / Ready, but no Cash / Card & collected after Ready (the demo shows no payment wording). `flash`: the
+   *  walkthrough's extra order sliding in with an orange outline that fades (app/globals.css .demo-walk-flash). */
+  walk?: { actions: 'ready-only' | 'no-collect'; flash?: boolean }
 }) {
   // Cards always show their content — the collapse/triangle was removed (it only made the box look empty).
   const expanded = true
@@ -1093,6 +1100,7 @@ export function OrderCard({
         : completionBtn()
     }
     if (order.status === 'ready') {
+      if (walk) return null   // demo-v3-1: the walkthrough's Ready card ends there — no Cash / Card & collected
       return completionBtn()
     }
     if (order.status === 'collected') {
@@ -1183,7 +1191,7 @@ export function OrderCard({
   return (
     // The card's leaves (the payment modal) read the ORDER's format, not the page's.
     <MoneyProvider fmt={fmt}>
-    <div id={anchorId} className={`w-full bg-white rounded-2xl overflow-hidden shadow-sm border transition-opacity flex flex-col ${allStruck ? 'opacity-50' : ''} ${conflict === 'payment' ? 'border-red-600 border-2' : conflict === 'status' ? 'border-amber-400' : pendingSync ? 'border-amber-300' : 'border-slate-200'}${highlight ? ' demo-order-highlight' : ''}`}>
+    <div id={anchorId} className={`w-full bg-white rounded-2xl overflow-hidden shadow-sm border transition-opacity flex flex-col ${allStruck ? 'opacity-50' : ''} ${conflict === 'payment' ? 'border-red-600 border-2' : conflict === 'status' ? 'border-amber-400' : pendingSync ? 'border-amber-300' : 'border-slate-200'}${highlight ? ' demo-order-highlight' : ''}${walk?.flash ? ' demo-walk-flash' : ''}`}>
 
       {conflictMarker}
 
@@ -1671,7 +1679,7 @@ export function OrderCard({
               Reject) is the prominent full-width button at the BOTTOM — the most-reachable target.
               Behaviour unchanged: same onEdit / onAction('cancel') / loading. */}
           <div className="flex flex-col gap-2 mt-auto">
-            {viewMode === 'solo' && (['pending', 'confirmed', 'modified'].includes(order.status) || ['confirmed', 'modified', 'ready'].includes(order.status)) && (
+            {viewMode === 'solo' && walk?.actions !== 'ready-only' && (['pending', 'confirmed', 'modified'].includes(order.status) || ['confirmed', 'modified', 'ready'].includes(order.status)) && (
               <div className="flex gap-2">
                 {['pending', 'confirmed', 'modified'].includes(order.status) && (
                   <button onClick={() => onEdit(order)}

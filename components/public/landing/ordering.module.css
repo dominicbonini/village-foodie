@@ -1,0 +1,50 @@
+/* components/public/landing/ordering.module.css — landing-ordering-1 (9 December 2026, docs/landing-ordering-1-report.md)
+   "Make ordering simple for your customers" (OrderingSection.tsx). Sizes and colours as TOKENS for the Figma. 🔴 Scoped with two classes
+   or more, so `.hg-landing`'s element rules (`*`, `h2`, `a`, `section`) never win. Logical properties throughout. No animation.
+   ⚠️ CONTRAST: the orange text (#F26B1D) on the cream (#FFF9F3) measures 2.91:1 — below AA for the small eyebrow, and below the 3:1
+   large-text rule for the heading's orange words too. Built as the design shows; deferred to the Figma stage (the report). 
+   🔴 THE LANDING TYPE SCALE (Dominic, 9 Dec 2026 — landing-ordering-1): the hero's H1 is the ONLY display size; every other new section
+   uses section title 46px (32px phones) · item title 22px (18px) · body 19px (16px) · eyebrow 13px (12px), letter-spaced 0.12em.
+*/
+
+.root.root {
+  --ord-orange: var(--hg-orange);
+  --ord-ink: var(--hg-navy);
+  --ord-text: #4B5563;
+  --ord-bg: #FFF9F3;   /* landing-page-11 (Dominic, 10 Dec 2026): the landing's cream — every section cream except More, the testimonial (white) and Getting going (navy); was white (landing-page-2's alternation) */
+  --ord-eyebrow: 13px;
+  --ord-h2: 46px;
+  --ord-h2-lh: 1.08;
+  --ord-paragraph: 19px;
+  --ord-gap: clamp(40px, 5vw, 80px);
+  --ord-radius: 16px;
+  --ord-pad: 40px 24px 56px;   /* landing-page-11: top 96 → 40 — with the strip's 72 the gap above the eyebrow is 112 (was 168), the same rhythm as the other cream-to-cream gaps */   /* landing-page-11 (Dominic, 10 Dec 2026): bottom 112 → 56 — What it does below is cream too, so the gap between them is halved */
+  margin: 0; padding: 0; background: var(--ord-bg); color: var(--ord-text); font-family: var(--body, system-ui, sans-serif); text-align: start;
+}
+.root .inner { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: var(--ord-pad); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--ord-gap); align-items: center; }
+.root .text { min-width: 0; }
+.root .eyebrow { margin: 0; font-family: var(--display, var(--body, system-ui, sans-serif)); font-size: var(--ord-eyebrow); font-weight: 700; line-height: 1.3;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ord-orange); overflow-wrap: anywhere; }
+.root .heading { margin: 14px 0 0;   /* landing-page-11: under the eyebrow again (14px; 12px phones), as pricing and See your menu live */ font-family: var(--display, var(--body, system-ui, sans-serif)); font-size: var(--ord-h2); font-weight: 800; line-height: var(--ord-h2-lh);
+  letter-spacing: -0.03em; color: var(--ord-ink); text-align: start; text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
+.root .accent { color: var(--ord-orange); }
+.root .paragraph { margin: 20px 0 0; font-size: var(--ord-paragraph); line-height: 1.55; color: var(--ord-text); overflow-wrap: break-word; }
+
+/* the photo: its box reserves the space (4 : 3.3), rounded; the image covers it */
+.root .photoBox { min-width: 0; position: relative; aspect-ratio: 4 / 3.3; border-radius: var(--ord-radius); overflow: hidden; background: #F1E8DE; }
+.root .photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ── PHONES (below 760px): the text, then the photo full width ── */
+@media (max-width: 759.98px) {
+  .root.root { --ord-eyebrow: 12px; --ord-h2: 32px; --ord-h2-lh: 1.1; --ord-paragraph: 16px; --ord-pad: 24px 20px 28px; }   /* landing-page-11: top 48 → 24 (gap 88 → 64 with the strip's 40) */   /* landing-page-11: bottom 56 → 28 */
+  .root .inner { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .root .heading { margin-top: 12px; }
+  .root .paragraph { margin-top: 14px; }
+}
+/* ── below 360px, GEORGIAN ONLY (landing-page-10, Dominic 10 Dec 2026): the heading's last word "რესტორნებისთვის." is 304px at 32px and
+   285px at 30px, in a 280px column at 320 (no hyphenation, so it cannot split) — 32 → 29px (~276px; "ფუდტრაკებისთვის" ~270px).
+   Every other language and width keeps 32px. ── */
+@media (max-width: 359.98px) {
+  .root.root:lang(ka) { --ord-h2: 29px; }
+}

@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Dasar Privasi
 
 **Kemas kini terakhir:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Anda boleh menyekat atau memadam kuki dalam tetapan pelayar anda, walaupun sebah
 
 **Jika anda mencuba demo HatchGrab**
 
-Apabila anda membina demo dari laman web HatchGrab, kami meminta alamat e-mel anda. Kami menggunakannya untuk menghantar pautan ke demo anda dan mungkin menghubungi anda tentang penyediaan HatchGrab; kami berbuat demikian kerana ia adalah kepentingan sah kami untuk membuat susulan terhadap demo yang anda minta. Jika anda menandakan "Hantar tip dan berita daripada HatchGrab kepada saya sekali-sekala", kami juga akan menghantar tip dan berita kepada anda sekali-sekala, berdasarkan persetujuan anda; anda boleh berhenti melanggan pada bila-bila masa, dan tidak menandakannya tidak menjejaskan demo anda.
+Anda boleh mencuba demo tanpa memberikan alamat e-mel anda kepada kami. Jika anda memberikan alamat e-mel anda dalam demo, kami menggunakannya untuk menghantar pautan ke demo anda dan mungkin menghubungi anda tentang penyediaan HatchGrab; kami berbuat demikian kerana ia adalah kepentingan sah kami untuk membuat susulan terhadap demo yang anda minta.
 
 Selepas demo anda, pengasas kami mungkin menghantar satu e-mel kepada anda untuk bertanya sama ada anda mempunyai sebarang soalan.
 
 Kami juga menyimpan menu yang anda muat naik (foto, PDF atau teks yang ditampal) dan menu yang kami baca daripadanya. Kami menghantarnya kepada perkhidmatan Gemini Google supaya ia dapat membaca hidangan dan harga, dan kami menyimpannya supaya kami dapat menyemak sejauh mana proses itu berjaya dan membantu anda jika anda seterusnya menyediakan HatchGrab. Ia disimpan secara peribadi; hanya kakitangan HatchGrab boleh membukanya.
 
-Kami memadam e-mel demo anda, fail menu dan demo itu sendiri apabila demo tamat tempoh: 24 jam selepas anda membinanya, atau 14 hari jika anda meminta kami menyimpannya. Jika anda menghantar soalan kepada kami daripada demo, kami menyimpannya bersama e-mel anda sama seperti mana-mana mesej melalui borang hubungan. Jika anda mendaftar, menu anda dipindahkan ke dalam akaun anda dan terma privasi akaun anda terpakai mulai saat itu; kami menyimpan rekod demo sehingga 30 hari supaya menu itu dapat dipindahkan, kemudian memadamnya.
+Kami memadam e-mel demo anda, fail menu dan demo itu sendiri apabila demo tamat tempoh: 7 hari selepas anda membinanya, atau 14 hari jika anda meminta kami menyimpannya. Jika anda menghantar soalan kepada kami daripada demo, kami menyimpannya bersama e-mel anda sama seperti mana-mana mesej melalui borang hubungan. Jika anda mendaftar, menu anda dipindahkan ke dalam akaun anda dan terma privasi akaun anda terpakai mulai saat itu; kami menyimpan rekod demo sehingga 30 hari supaya menu itu dapat dipindahkan, kemudian memadamnya.
 
 Kami menyimpan kiraan ringkas tentang sejauh mana demo berjalan, seperti "demo telah dibina" atau "pesanan telah dibuat". Kiraan ini tidak mengandungi alamat e-mel, dan setelah demo anda dipadam, kiraan ini tidak lagi boleh dikaitkan dengan anda.
 
@@ -156,7 +156,7 @@ Seiring dengan perkembangan perkhidmatan kami, kami mungkin menambah pembekal, t
 - **Rekod perakaunan:** sekurang-kurangnya enam tahun dari akhir tahun kewangan yang berkenaan, dan sepuluh tahun jika dikehendaki oleh undang-undang.
 - **Surat-menyurat sokongan:** 24 bulan.
 - **Log teknikal dan keselamatan:** 90 hari.
-- **Data demo:** 24 jam, atau 14 hari jika anda meminta kami menyimpan demo anda; sehingga 30 hari jika anda mendaftar daripadanya, atau bagi demo yang kami sediakan untuk food truck yang telah kami hubungi (lihat seksyen 5).
+- **Data demo:** 7 hari, atau 14 hari jika anda meminta kami menyimpan demo anda; sehingga 30 hari jika anda mendaftar daripadanya, atau bagi demo yang kami sediakan untuk food truck yang telah kami hubungi (lihat seksyen 5).
 
 Pembekal e-mel kami menyimpan log penghantaran untuk tempoh yang terhad di bawah dasar penyimpanannya sendiri.
 

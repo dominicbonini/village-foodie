@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Personvernerklæring
 
 **Sist oppdatert:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Du kan blokkere eller slette informasjonskapsler i nettleserinnstillingene, men 
 
 **Hvis du prøver HatchGrab-demoen**
 
-Når du lager en demo fra HatchGrabs nettsted, ber vi om e-postadressen din. Vi bruker den til å sende deg en lenke til demoen din og kan kontakte deg om å sette opp HatchGrab; dette gjør vi fordi det er i vår berettigede interesse å følge opp en demo du har bedt om. Hvis du krysser av for «Send meg tips og nyheter fra HatchGrab av og til», sender vi deg også tips og nyheter av og til, basert på samtykket ditt; du kan når som helst melde deg av, og det påvirker ikke demoen din om du lar være å krysse av.
+Du kan prøve demoen uten å gi oss e-postadressen din. Hvis du gir oss e-postadressen din i demoen, bruker vi den til å sende deg en lenke til demoen din og kan kontakte deg om å sette opp HatchGrab; dette gjør vi fordi det er i vår berettigede interesse å følge opp en demo du har bedt om.
 
 Etter demoen din kan gründeren vår sende deg én e-post for å høre om du har noen spørsmål.
 
 Vi tar også vare på menyen du laster opp (et bilde, en PDF eller innlimt tekst) og menyen vi leser ut av den. Vi sender den til Googles tjeneste Gemini, slik at den kan lese rettene og prisene, og vi tar vare på den slik at vi kan kontrollere hvor godt det fungerte, og hjelpe deg hvis du går videre og setter opp HatchGrab. Den lagres privat; bare HatchGrabs ansatte kan åpne den.
 
-Vi sletter demo-e-postadressen din, menyfilen og selve demoen når demoen utløper: 24 timer etter at du har laget den, eller 14 dager hvis du ber oss om å ta vare på den. Hvis du sender oss et spørsmål fra demoen, oppbevarer vi det og e-postadressen din på samme måte som alle andre meldinger via kontaktskjemaet. Hvis du registrerer deg, flyttes menyen din over til kontoen din, og personvernvilkårene for kontoen din gjelder fra da av; vi tar vare på demooppføringen i opptil 30 dager slik at menyen kan flyttes over, og deretter sletter vi den.
+Vi sletter demo-e-postadressen din, menyfilen og selve demoen når demoen utløper: 7 dager etter at du har laget den, eller 14 dager hvis du ber oss om å ta vare på den. Hvis du sender oss et spørsmål fra demoen, oppbevarer vi det og e-postadressen din på samme måte som alle andre meldinger via kontaktskjemaet. Hvis du registrerer deg, flyttes menyen din over til kontoen din, og personvernvilkårene for kontoen din gjelder fra da av; vi tar vare på demooppføringen i opptil 30 dager slik at menyen kan flyttes over, og deretter sletter vi den.
 
 Vi fører enkle tellinger av hvor langt demoer kommer, for eksempel «en demo ble laget» eller «en bestilling ble lagt inn». De inneholder ingen e-postadresse, og når demoen din er slettet, kan de ikke lenger knyttes til deg.
 
@@ -156,7 +156,7 @@ Etter hvert som tjenesten vår vokser, kan vi legge til leverandører, blant ann
 - **Regnskapsmateriale:** minst seks år fra utgangen av det aktuelle regnskapsåret, og ti år der loven krever det.
 - **Korrespondanse med kundestøtte:** 24 måneder.
 - **Tekniske logger og sikkerhetslogger:** 90 dager.
-- **Demodata:** 24 timer, eller 14 dager hvis du ber oss om å ta vare på demoen din; opptil 30 dager hvis du registrerer deg fra den, eller for demoer vi lager for en matbil vi har kontaktet (se punkt 5).
+- **Demodata:** 7 dager, eller 14 dager hvis du ber oss om å ta vare på demoen din; opptil 30 dager hvis du registrerer deg fra den, eller for demoer vi lager for en matbil vi har kontaktet (se punkt 5).
 
 E-postleverandøren vår oppbevarer leveringslogger i en begrenset periode etter sine egne retningslinjer for oppbevaring.
 

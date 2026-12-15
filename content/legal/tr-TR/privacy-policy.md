@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Gizlilik Politikası
 
 **Son güncelleme:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Temel teknik verileri otomatik olarak toplarız: IP adresi, tarayıcı türü, c
 
 **HatchGrab demosunu denerseniz**
 
-HatchGrab web sitesinden bir demo oluşturduğunuzda e-posta adresinizi isteriz. Bu adresi size demonuzun bağlantısını göndermek için kullanırız ve HatchGrab’in kurulumu konusunda sizinle iletişime geçebiliriz; bunu, talep ettiğiniz bir demonun takibini yapmak meşru menfaatimiz olduğu için yaparız. “HatchGrab’den ara sıra ipuçları ve haberler gönderin” kutusunu işaretlerseniz, açık rızanıza dayanarak size ara sıra ipuçları ve haberler de göndeririz; istediğiniz zaman abonelikten çıkabilirsiniz ve kutuyu işaretlememeniz demonuzu etkilemez.
+Demoyu e-posta adresinizi bize vermeden deneyebilirsiniz. Demoda bize e-posta adresinizi verirseniz bu adresi size demonuzun bağlantısını göndermek için kullanırız ve HatchGrab’in kurulumu konusunda sizinle iletişime geçebiliriz; bunu, talep ettiğiniz bir demonun takibini yapmak meşru menfaatimiz olduğu için yaparız.
 
 Demonuzdan sonra kurucumuz, sorularınız olup olmadığını sormak için size tek bir e-posta gönderebilir.
 
 Yüklediğiniz menüyü (bir fotoğraf, PDF veya yapıştırılmış metin) ve bu menüden okuduğumuz içeriği de saklarız. Yemekleri ve fiyatları okuyabilmesi için menüyü Google’ın Gemini hizmetine göndeririz; bu işlemin ne kadar iyi çalıştığını kontrol edebilmek ve HatchGrab’i kurmaya karar verirseniz size yardımcı olabilmek için de saklarız. Menü gizli olarak saklanır; yalnızca HatchGrab çalışanları açabilir.
 
-Demo e-postanızı, menü dosyasını ve demonun kendisini, demonun süresi dolduğunda sileriz: demoyu oluşturmanızdan 24 saat sonra veya saklamamızı isterseniz 14 gün sonra. Demodan bize bir soru gönderirseniz, bu soruyu ve e-posta adresinizi iletişim formu aracılığıyla gönderilen her mesaj gibi saklarız. Kaydolursanız menünüz hesabınıza aktarılır ve o andan itibaren hesabınıza ilişkin gizlilik koşulları geçerli olur; menünün aktarılabilmesi için demo kaydını en fazla 30 gün saklar, ardından sileriz.
+Demo e-postanızı, menü dosyasını ve demonun kendisini, demonun süresi dolduğunda sileriz: demoyu oluşturmanızdan 7 gün sonra veya saklamamızı isterseniz 14 gün sonra. Demodan bize bir soru gönderirseniz, bu soruyu ve e-posta adresinizi iletişim formu aracılığıyla gönderilen her mesaj gibi saklarız. Kaydolursanız menünüz hesabınıza aktarılır ve o andan itibaren hesabınıza ilişkin gizlilik koşulları geçerli olur; menünün aktarılabilmesi için demo kaydını en fazla 30 gün saklar, ardından sileriz.
 
 Demoların ne kadar ilerlediğine ilişkin, “bir demo oluşturuldu” veya “bir sipariş verildi” gibi basit sayımlar tutarız. Bu sayımlar hiçbir e-posta adresi içermez ve demonuz silindikten sonra artık sizinle ilişkilendirilemez.
 
@@ -156,7 +156,7 @@ Hizmetimiz büyüdükçe bir SMS sağlayıcısı da dâhil olmak üzere yeni sa�
 - **Muhasebe kayıtları:** ilgili mali yılın sonundan itibaren en az altı yıl, kanunun gerektirdiği durumlarda ise on yıl.
 - **Destek yazışmaları:** 24 ay.
 - **Teknik ve güvenlik kayıtları (log):** 90 gün.
-- **Demo verileri:** 24 saat veya demonuzu saklamamızı isterseniz 14 gün; demodan kaydolursanız veya iletişime geçtiğimiz bir food truck için hazırladığımız demolarda en fazla 30 gün (bkz. 5. bölüm).
+- **Demo verileri:** 7 gün veya demonuzu saklamamızı isterseniz 14 gün; demodan kaydolursanız veya iletişime geçtiğimiz bir food truck için hazırladığımız demolarda en fazla 30 gün (bkz. 5. bölüm).
 
 E-posta hizmeti sağlayıcımız, iletim kayıtlarını kendi saklama politikası kapsamında sınırlı bir süre tutar.
 

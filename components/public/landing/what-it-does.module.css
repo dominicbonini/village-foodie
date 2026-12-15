@@ -1,0 +1,349 @@
+/* components/public/landing/what-it-does.module.css — what-it-does-1 (8 December 2026, docs/what-it-does-1-report.md)
+   The "Built for food trucks, not restaurants" feature cards: every style and keyframe. CSS only; the drawings are inline SVG copied
+   from the approved mockup (~/Downloads/what-it-does-mockup.html).
+
+   🔴 SCOPED UNDER .root WITH TWO CLASSES OR MORE (the chalkboard module's rule, §48 V16.45): inside the landing's `.hg-landing`, its
+   element rules (`*` margin/padding 0, `h2`, `section` padding) would otherwise win. Hence `.root.root` for the section itself.
+
+   THE LOOK FOLLOWS THE MOCKUP FOR NOW and will be restyled to the designer's Figma: the colours, radii and type sizes are the variables
+   just below, so the restyle is mostly here. Fonts are the landing's own (--display Archivo, --body Public Sans, from .hg-landing); the
+   mockup's Plus Jakarta Sans is not used (no new font). The social sketch writes in Caveat (the shared caveat-font.ts instance), switched on
+   near the viewport (`.chalk`); before that it is in the body font at smaller sizes with fixed line heights, inside a fixed-ratio box.
+
+   THE NO-JS STATE IS THE FINAL STATE: the base rules draw each card's end; every card's data-state is "final" in the server HTML. The
+   animator (what-it-does-animator.ts, fetched only near the viewport, and never with reduced motion, Save-Data or 2G) sets data-state
+   "armed" — the card's start state — and "go" when that card's turn comes (properly in view and no other animation on screen playing —
+   section-motion.ts playInTurn, landing-sections-sequence-1); every keyframe holds its end (fill-mode both). All of it is
+   also inside `prefers-reduced-motion: no-preference`. Times below are from that card's own start; the animator's CARD_MS must match each
+   card's end.
+   landing-sections-perf-1 (8 December 2026, docs/landing-sections-perf-1-report.md):
+   • the sketch's Caveat is on the SECTION's data-chalk="1" (set by the island near the viewport) and its family in --hand-font;
+   • content-visibility: auto with a measured contain-intrinsic-size per breakpoint;
+   • RIGHT TO LEFT: logical properties, and --dir (1, or -1 in RTL) mirrors every directional move — the sketch's arrow points the other
+     way, the rows write in from the right, slides and tilts mirror; the pops need no change;
+   • long words (other languages, ?pseudo=1 in the preview) wrap; the sketch's lines, a drawing, end in an ellipsis rather than spill.
+   Animated properties: transform, opacity, clip-path — plus, on purpose, paint-only colour changes on three small elements (the time pills'
+   border / text / background, the share buttons' tap tint) and the slash's stroke-dashoffset. None changes layout. 
+   🔴 THE LANDING TYPE SCALE (Dominic, 9 Dec 2026 — landing-ordering-1): the hero's H1 is the ONLY display size; every other new section
+   uses section title 46px (32px phones) · item title 22px (18px) · body 19px (16px) · eyebrow 13px (12px), letter-spaced 0.12em.
+*/
+
+.root.root {
+  --wid-page: #FFF9F3;
+  --wid-card: #FFFFFF;
+  --wid-card-line: #F3E8DE;
+  --wid-card-tint: #FDEBDD;
+  --wid-icon-bg: #FFEFE3;
+  --wid-ink: #111827;
+  --wid-text: #4B5563;
+  --wid-orange: var(--hg-orange);
+  --wid-orange-text: var(--hg-orange);
+  --wid-line: #E5E7EB;
+  --wid-full-bg: #F9FAFB;
+  --wid-full-text: #9CA3AF;
+  --wid-full-line: #F3F4F6;
+  --wid-sketch: #2B2B2B;
+  --wid-sketch-bg: #FFF7F0;
+  --wid-q: #FFEFE3;
+  --wid-a: #DCFCE7;
+  --wid-a-ink: var(--hg-navy);
+  --wid-dot: #15803D;
+  --wid-amber: #F59E0B;
+  --wid-amber-ring: #FEF3C7;
+  --wid-radius: 28px;
+  --wid-gap: 24px;
+  --wid-pad: 28px;   /* landing-page-2: compact cards (was 40) */
+  --wid-h3: 22px;   /* item title (the type scale) */
+  --wid-p: 19px;    /* body */
+  --dir: 1;
+  background: var(--wid-page); padding: 0; color: var(--wid-text); font-family: var(--body, system-ui, sans-serif); text-align: center; overflow-x: clip;
+  position: relative; isolation: isolate;   /* landing-page-13: the arcs' layer (decor-arcs.tsx) covers the section, under .inner */
+  /* far below the fold the section costs nothing to render until it is near; `auto` remembers its real height once rendered. The
+     estimates are the measured heights (docs/landing-sections-perf-1-report.md §4). */
+  content-visibility: auto; contain-intrinsic-size: auto 1760px;
+}
+.root.root[dir="rtl"] { --dir: -1; }
+.root .inner { position: relative; z-index: 1; box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: clamp(24px, 2.8vw, 40px) clamp(20px, 6.95vw, 100px) clamp(40px, 4vw, 56px);   /* landing-page-11 (Dominic, 10 Dec 2026): top halved (was clamp(48px, 5.6vw, 80px)) — the ordering section above is cream too; with its bottom halved the gap is half (1440: 192 → 96; 390: 104 → 52); bottom clamp(56px, 7vw, 100px) → clamp(40px, 4vw, 56px) with More's top, so the gap above "EVERYTHING ELSE YOU NEED" is 112 / 88 / 64 (was 204 / 144 / 120) */ display: flex; flex-direction: column; align-items: center; }
+.root .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── the words ── */
+.root .eyebrow { margin: 0; font-family: var(--display, var(--body, system-ui, sans-serif)); font-size: 13px; font-weight: 700; line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wid-orange); overflow-wrap: anywhere; }   /* every eyebrow the brand orange (Dominic, 9 Dec 2026; contrast deferred to the Figma) */
+.root .heading { margin: 20px 0 0; max-width: 1000px; font-family: var(--display, var(--body, system-ui, sans-serif)); font-size: 46px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; color: var(--wid-ink); text-align: center; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.root .accent { color: var(--wid-orange); }
+/* landing-page-13 (Dominic, 10 Dec 2026): "Make ordering simple for your customers." on TWO lines on desktop — the heading at most 14em
+   (644px at 46px) wide, balanced ("Make ordering simple / for your customers."); phones unchanged (narrower than 14em anyway). */
+@media (min-width: 760px) {
+  .root .heading { max-width: 14em; }
+}
+/* landing-ordering-1: the link under the subtitle — body size, orange, bold (as the ordering section's was) */
+.root .link { display: inline-block; margin-top: 20px; font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--wid-orange); text-decoration: none; overflow-wrap: break-word; }
+.root .link:hover { text-decoration: underline; }
+.root .link:focus-visible { outline: 3px solid var(--wid-ink); outline-offset: 3px; border-radius: 2px; }
+.root .subtitle { margin: 20px 0 0; max-width: 760px; font-size: 19px; line-height: 1.55; color: var(--wid-text); overflow-wrap: break-word; }
+
+/* ── the grid: desktop rows as in the mockup (2 equal · 1fr 1.25fr 1fr · full width) ── */
+.root .grid { margin-top: 48px; width: 100%; display: flex; flex-direction: column; gap: var(--wid-gap); text-align: start; }
+.root .row1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--wid-gap); }
+.root .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--wid-gap); }
+
+.root .card { box-sizing: border-box; min-width: 0; margin: 0; padding: var(--wid-pad); border-radius: var(--wid-radius); border: 1.5px solid var(--wid-card-line); background: var(--wid-card); }
+.root .tinted { background-image: radial-gradient(circle at 0% 0%, var(--wid-card-tint), rgba(253, 235, 221, 0) 55%); }
+.root[dir="rtl"] .tinted { background-image: radial-gradient(circle at 100% 0%, var(--wid-card-tint), rgba(253, 235, 221, 0) 55%); }
+.root .iconBox { flex-shrink: 0; width: 48px; height: 48px; border-radius: 14px; background: var(--wid-icon-bg); display: flex; align-items: center; justify-content: center; }
+.root .iconBox svg { display: block; }
+.root .h3 { margin: 16px 0 0; font-family: var(--display, var(--body, system-ui, sans-serif)); font-size: var(--wid-h3); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--wid-ink); min-width: 0; overflow-wrap: break-word; hyphens: manual; }
+.root .head { display: block; }   /* ≥ 760px: every card's icon ABOVE its title (No signal is laid out on its own, beside); < 760px: beside, below */
+.root .text { margin: 8px 0 0; font-size: var(--wid-p); line-height: 1.55; color: var(--wid-text); overflow-wrap: break-word; }
+
+/* ── THE SLOT SIZE: one set of values for the time slots, the capacity boxes and words, and "Ordering paused" (landing-sections-polish-1,
+   Dominic 8 Dec 2026: the boxes and the pill match the slots at every width). The full size (landing-sections-design-2): 34px tall, 15px
+   text (weight 500), 14px side padding, 10px radius, 8px apart, a 1.5px #E5E7EB border. The four slots are ALWAYS ONE ROW; where they
+   don't fit the times card, they shrink in Dominic's order — first the gaps (8 → 6px) and the side padding (14 → 10px), then the height
+   (34 → 32px), only then the text, never below 13px — and everything that matches them shrinks with them.
+   The grid of cards is the size container (`wid`), so these values are worked out ONCE, from the times card's inner width W:
+     ≥ 1200px  W = grid / 2 − 95px (two columns, 24px apart; 40px padding; the 1.5px borders) — never short of room;
+     760–1199  W = grid / 2 − 79px (32px padding);  below 760: W = grid − 51px (24px padding);  below 360: W = grid − 35px (the times card's
+               16px padding below 360px).
+   The full row needs W ≥ 292px (4 × 67 + 3 × 8), the first step W ≥ 254px (4 × 59 + 3 × 6); below that the text follows the room
+   (about 2.4px of slot per px of text, plus 23px of padding and border per slot). Each threshold below is that W, in grid widths. ── */
+.root .grid { container: wid / inline-size; }
+.root .card { --slot-gap: 8px; --slot-pad: 14px; --slot-h: 34px; --slot-font: 15px; }
+@media (min-width: 760px) and (max-width: 1199.98px) {
+  @container wid (max-width: 741.96px) { .root .card { --slot-gap: 6px; --slot-pad: 10px; } }
+  @container wid (max-width: 665.96px) { .root .card { --slot-h: 32px; --slot-font: clamp(13px, calc(((50cqw - 79px - 18px) / 4 - 24px) / 2.45), 15px); } }
+}
+@media (min-width: 360px) and (max-width: 759.98px) {
+  @container wid (max-width: 342.98px) { .root .card { --slot-gap: 6px; --slot-pad: 10px; } }
+  @container wid (max-width: 304.98px) { .root .card { --slot-h: 32px; --slot-font: clamp(13px, calc(((100cqw - 51px - 18px) / 4 - 24px) / 2.45), 15px); } }
+}
+@media (max-width: 359.98px) {
+  @container wid (max-width: 326.98px) { .root .card { --slot-gap: 6px; --slot-pad: 10px; } }
+  @container wid (max-width: 288.98px) { .root .card { --slot-h: 32px; --slot-font: clamp(13px, calc(((100cqw - 35px - 18px) / 4 - 24px) / 2.45), 15px); } }
+}
+
+/* 1 · collection times — final: 12:30 selected, 12:45 full and struck; four slots of the slot size, always one row. */
+.root .pills { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: nowrap; gap: var(--slot-gap); }
+.root .pill { position: relative; box-sizing: border-box; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; height: var(--slot-h); margin: 0; padding: 0 var(--slot-pad); border-radius: 10px;
+  border: 1.5px solid var(--wid-line); background: var(--wid-card); color: var(--wid-ink); font-size: var(--slot-font); font-weight: 500; line-height: 1; white-space: nowrap; }
+.root .t1 { border-color: var(--wid-orange); color: var(--wid-orange-text); }
+.root .t2 { background: var(--wid-full-bg); color: var(--wid-full-text); border-color: var(--wid-full-line); }
+.root .strike { position: absolute; inset-inline: calc(var(--slot-pad) - 3px); top: 50%; height: 2px; background: var(--wid-full-text); transform: scaleX(1); transform-origin: left; }
+.root[dir="rtl"] .strike { transform-origin: right; }
+
+/* 2 · kitchen capacity — final: 4 and 10. landing-sections-polish-1 (Dominic, 8 Dec 2026; the 18:14 mockup's 64 × 34): each box IS a time
+   slot — the slot size's height, border, radius, text (15px, 500) — and a slot's width: a hidden copy of the first slot's time (`boxSizer`,
+   with the slot's side padding) sizes it, so it is exactly as wide as that slot at every width. The words use the slot text size, the
+   slot gap between them. Each box is a fixed window over a strip of digits one inner height tall (the slot height − its 3px of border),
+   so nothing moves when they roll. */
+.root .capLine { margin: 16px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--slot-gap); font-size: var(--slot-font); font-weight: 500; line-height: 1.3; color: var(--wid-ink); }
+.root .box { --row-h: calc(var(--slot-h) - 3px); position: relative; display: inline-grid; flex-shrink: 0; height: var(--slot-h); box-sizing: border-box; border-radius: 10px; border: 1.5px solid var(--wid-line); font-size: var(--slot-font); font-weight: 500; line-height: 1; overflow: hidden; }
+.root .boxSizer { grid-area: 1 / 1; padding: 0 var(--slot-pad); line-height: var(--row-h); white-space: nowrap; visibility: hidden; }
+.root .roll { --roll-to: calc(var(--roll-steps, 0) * var(--row-h) * -1); grid-area: 1 / 1; align-self: start; display: block; transform: translateY(var(--roll-to)); }
+.root .roll span { display: block; height: var(--row-h); line-height: var(--row-h); text-align: center; }
+
+/* 3 · devices — the drawing at the bottom of its card, scaled to the card: every size is in --d (1/286 of the stage's width) */
+.root .devicesCard { display: flex; flex-direction: column; }
+.root .devWrap { margin-top: auto; padding-top: 16px; display: flex; justify-content: center; }
+.root .devStage { position: relative; width: min(286px, 100%); aspect-ratio: 286 / 132; container-type: inline-size; --d: calc(100cqw / 286); }
+.root .dev { position: absolute; }
+.root .dev svg { display: block; }
+.root .laptop { inset-inline-start: calc(22 * var(--d)); bottom: calc(6 * var(--d)); z-index: 1; }
+.root .laptop svg { width: calc(200 * var(--d)); height: calc(126 * var(--d)); }
+.root .tablet { inset-inline-end: 0; bottom: 0; z-index: 2; }
+.root .tablet svg { width: calc(80 * var(--d)); height: calc(108 * var(--d)); }
+.root .phone { inset-inline-start: calc(178 * var(--d)); bottom: calc(-4 * var(--d)); z-index: 3; }
+.root .phone svg { width: calc(46 * var(--d)); height: calc(90 * var(--d)); }
+.root .cardMachine { inset-inline-start: 0; bottom: calc(-4 * var(--d)); z-index: 3; }
+.root .cardMachine svg { width: calc(52 * var(--d)); height: calc(94 * var(--d)); }
+
+/* 4 · social posts — the mockup's 528 × 300 scene, scaled to the card: every size is in --u (1/528 of the scene's width), so the
+   proportion holds and the text scales with it. Final: rows written, arrow, the post on the phone, the share panel up, both ticked. */
+.root .socialCard { padding: var(--wid-pad); }
+.root .scene { position: relative; margin-top: 16px; width: 100%; aspect-ratio: 528 / 300; border-radius: 18px; background: var(--wid-sketch-bg); overflow: hidden; container-type: inline-size; --u: calc(100cqw / 528); }
+.root .postSpot { position: absolute; inset-inline-start: calc(30 * var(--u)); top: calc(16 * var(--u)); }
+.root .post { position: relative; width: calc(192 * var(--u)); height: calc(272 * var(--u)); transform: rotate(calc(-2deg * var(--dir))); color: var(--wid-sketch); font-family: var(--body, system-ui, sans-serif); }
+.root .postPaper { position: absolute; inset: 0; width: 100%; height: 100%; }
+.root .postIcon { position: absolute; inset-inline-end: calc(14 * var(--u)); top: calc(50 * var(--u)); }
+.root .postIcon svg { display: block; width: calc(38 * var(--u)); height: calc(38 * var(--u)); }
+.root .postBody { position: relative; padding: calc(18 * var(--u)) calc(16 * var(--u)) 0; }
+/* body-font sizes (before Caveat, and without JavaScript) — Public Sans is far wider than Caveat; the line heights never change */
+.root .postTitle { max-width: calc(160 * var(--u)); font-size: calc(22 * var(--u)); font-weight: 700; line-height: calc(30 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.root .postWhen { max-width: calc(160 * var(--u)); margin-top: calc(2 * var(--u)); font-size: calc(15 * var(--u)); line-height: calc(23 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.root .postLine { display: block; width: calc(70 * var(--u)); height: calc(8 * var(--u)); margin: 0 0 calc(10 * var(--u)); }
+.root .postRow { position: relative; height: calc(46 * var(--u)); }
+.root .dashA, .root .dashB { position: absolute; inset-inline-start: 0; border-top: calc(1.5 * var(--u)) dashed rgba(43, 43, 43, 0.3); }
+.root .dashA { top: calc(12 * var(--u)); width: calc(64 * var(--u)); }
+.root .dashB { top: calc(34 * var(--u)); width: calc(150 * var(--u)); }
+.root .fill { position: relative; max-width: calc(160 * var(--u)); background: #FFFFFF; }
+.root .fillDate { font-size: calc(15 * var(--u)); font-weight: 700; line-height: calc(20 * var(--u)); color: var(--wid-orange); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.root .fillDetail { font-size: calc(11 * var(--u)); line-height: calc(16 * var(--u)); color: var(--wid-sketch); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Caveat sizes: the mockup's */
+/* both posts — the big one and the copy on the phone, whose frame is in the body font — write in Caveat (its family, passed as --wid-hand) */
+.root[data-chalk="1"] .post { font-family: var(--hand-font, inherit); }
+.root[data-chalk="1"] .postTitle { font-size: calc(30 * var(--u)); }
+.root[data-chalk="1"] .postWhen { font-size: calc(19 * var(--u)); }
+.root[data-chalk="1"] .fillDate { font-size: calc(19 * var(--u)); }
+.root[data-chalk="1"] .fillDetail { font-size: calc(15 * var(--u)); }
+.root .sArrow { position: absolute; inset-inline-start: calc(252 * var(--u)); top: calc(128 * var(--u)); width: calc(62 * var(--u)); height: calc(40 * var(--u)); }
+.root[dir="rtl"] .sArrow { scale: -1 1; }
+.root .handset { position: absolute; inset-inline-start: calc(326 * var(--u)); top: calc(8 * var(--u)); width: calc(180 * var(--u)); height: calc(284 * var(--u)); box-sizing: border-box;
+  border: calc(2.5 * var(--u)) solid var(--wid-sketch); border-radius: calc(28 * var(--u)); background: #FFFFFF; padding: calc(7 * var(--u));
+  box-shadow: calc(3 * var(--u) * var(--dir)) calc(3 * var(--u)) 0 rgba(43, 43, 43, 0.12); font-family: var(--body, system-ui, sans-serif); }
+.root .screen { position: relative; box-sizing: border-box; width: 100%; height: 100%; border: calc(1.5 * var(--u)) solid var(--wid-sketch); border-radius: calc(20 * var(--u)); overflow: hidden; background: #FFFFFF; }
+.root .screenHead { display: flex; align-items: center; gap: calc(6 * var(--u)); padding: calc(8 * var(--u)) calc(9 * var(--u)); }
+.root .avatar { box-sizing: border-box; width: calc(16 * var(--u)); height: calc(16 * var(--u)); border-radius: 50%; border: calc(1.5 * var(--u)) solid var(--wid-sketch); }
+.root .screenName { min-width: 0; font-size: calc(10 * var(--u)); font-weight: 800; line-height: 1.2; color: var(--wid-sketch); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.root .shot { box-sizing: border-box; margin: 0 calc(8 * var(--u)); height: calc(176 * var(--u)); border-radius: calc(6 * var(--u)); background: var(--wid-sketch-bg); border: calc(1 * var(--u)) solid rgba(43, 43, 43, 0.2);
+  overflow: hidden; display: flex; justify-content: center; padding-top: calc(8 * var(--u)); }
+.root .mini { width: calc(111 * var(--u)); height: calc(158 * var(--u)); }
+.root .miniScale { transform: scale(0.58); transform-origin: top left; }
+.root[dir="rtl"] .miniScale { transform-origin: top right; }
+.root .sheet { position: absolute; left: 0; right: 0; bottom: 0; padding: calc(10 * var(--u)) calc(9 * var(--u)) calc(12 * var(--u)); background: #FFFFFF; border-top: calc(2 * var(--u)) solid var(--wid-sketch); border-radius: calc(14 * var(--u)) calc(14 * var(--u)) 0 0; }
+.root .shareTo { margin-bottom: calc(7 * var(--u)); font-size: calc(10 * var(--u)); font-weight: 800; line-height: 1.2; color: var(--wid-sketch); }
+.root .net { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; height: calc(26 * var(--u)); padding: 0 calc(8 * var(--u)); border-radius: calc(8 * var(--u));
+  border: calc(1.5 * var(--u)) solid var(--wid-sketch); font-size: calc(10 * var(--u)); font-weight: 700; line-height: 1; color: var(--wid-sketch); white-space: nowrap; overflow: hidden; }
+.root .net + .net { margin-top: calc(5 * var(--u)); }
+.root .tick { display: flex; }
+.root .tick svg { display: block; width: calc(13 * var(--u)); height: calc(13 * var(--u)); }
+
+/* 5 · WhatsApp — final: the question and the reply; the typing dots are over (hidden) */
+.root .chat { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.35; }
+.root .q { align-self: flex-start; max-width: 88%; margin: 0; padding: 11px 16px; border-radius: 16px; border-end-start-radius: 4px; background: var(--wid-q); overflow-wrap: break-word; color: var(--wid-ink); }
+.root .replyWrap { position: relative; align-self: flex-end; max-width: 88%; }
+.root .dots { position: absolute; inset-inline-end: 0; top: 50%; margin-top: -17px; height: 34px; padding: 0 14px; box-sizing: border-box; border-radius: 16px; border-end-end-radius: 4px; background: var(--wid-a); display: flex; align-items: center; gap: 5px; opacity: 0; }
+.root .dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--wid-dot); }
+.root .dots span:nth-child(2) { opacity: 0.7; }
+.root .dots span:nth-child(3) { opacity: 0.45; }
+.root .a { margin: 0; padding: 11px 16px; border-radius: 16px; border-end-end-radius: 4px; overflow-wrap: break-word; background: var(--wid-a); color: var(--wid-a-ink); }
+
+/* 6 · no signal — horizontal: icon · text · pill. Final: the arcs drawn and dimmed, the slash across, the pill shown. */
+.root .noSignal { display: flex; align-items: center; gap: 24px; padding: 24px var(--wid-pad); background-image: radial-gradient(circle at 0% 0%, var(--wid-card-tint), rgba(253, 235, 221, 0) 45%); }
+.root[dir="rtl"] .noSignal { background-image: radial-gradient(circle at 100% 0%, var(--wid-card-tint), rgba(253, 235, 221, 0) 45%); }
+.root .sigBox { flex-shrink: 0; width: 64px; height: 64px; border-radius: 18px; background: #FFFFFF; box-shadow: 0 4px 14px color-mix(in srgb, var(--hg-orange) 15%, transparent); display: flex; align-items: center; justify-content: center; }
+.root .sigBox svg { display: block; overflow: visible; }
+.root .wifi { opacity: 0.35; }
+.root .slash { stroke-dashoffset: 0; }
+.root .sigText { flex: 1; min-width: 0; }
+.root .noSignal .h3 { margin: 0; }
+.root .noSignal .text { margin-top: 6px; }
+/* "Ordering paused": the slot size at every width (landing-sections-polish-1, Dominic 8 Dec 2026) — its height, border, radius, text and
+   side padding; a 10px dot with a 4px ring. (A longer translation may wrap: the height is a minimum.) */
+.root .paused { flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: var(--slot-gap); min-height: var(--slot-h); padding: 2px var(--slot-pad); border-radius: 10px; border: 1.5px solid var(--wid-line); background: #FFFFFF; font-size: var(--slot-font); font-weight: 500; line-height: 1.2; color: var(--wid-ink); overflow-wrap: break-word; }
+.root .pdot { flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--wid-amber); box-shadow: 0 0 0 4px var(--wid-amber-ring); }
+
+/* ── 760–1199px: two columns; the social card spans both; No signal full width. The desktop row wrappers dissolve (display: contents)
+   so every card is a cell of one grid; `dense` lets WhatsApp fill the cell beside the devices, above the wide social card (the DOM —
+   and so the reading and animation order — is unchanged). ── */
+@media (min-width: 760px) and (max-width: 1199.98px) {
+  .root .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: var(--wid-gap); }
+  .root .row1, .root .row2 { display: contents; }
+  .root .socialCard, .root .noSignal { grid-column: 1 / -1; }
+  .root.root { --wid-pad: 28px; contain-intrinsic-size: auto 2330px; }
+}
+/* ── below 760px: one column in reading order; No signal stacks (icon + title, then the text, then the pill) ── */
+@media (max-width: 759.98px) {
+  .root .grid { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .root .row1, .root .row2 { display: contents; }
+  .root.root { --wid-pad: 20px; --wid-radius: 22px; --wid-h3: 18px; --wid-p: 16px; contain-intrinsic-size: auto 2990px; }
+  .root .eyebrow { font-size: 12px; }
+  .root .heading { margin-top: 12px; font-size: 32px; line-height: 1.1; }
+  .root .subtitle { margin-top: 14px; font-size: 16px; line-height: 1.5; }
+  .root .link { margin-top: 16px; font-size: 16px; }
+  .root .socialCard { padding: var(--wid-pad); }
+  /* every card's icon BESIDE its title, in a 44px tile (landing-sections-design-2) */
+  .root .head { display: flex; align-items: center; gap: 14px; }
+  .root .head .h3 { margin: 0; }
+  .root .iconBox, .root .sigBox { width: 44px; height: 44px; border-radius: 12px; }
+  .root .iconBox svg, .root .sigBox svg { width: 24px; height: 24px; }
+  .root .noSignal { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: "icon title" "text text" "pill pill"; align-items: center; gap: 12px; padding: var(--wid-pad); }
+  .root .sigBox { grid-area: icon; }
+  .root .sigText { display: contents; }
+  .root .noSignal .h3 { grid-area: title; }
+  .root .noSignal .text { grid-area: text; margin: 0; }
+  .root .paused { grid-area: pill; justify-self: start; }
+}
+
+/* ── below 360px: the times card's side padding 24 → 16px, so its four slots keep text of 13px or more (Dominic, 8 Dec 2026) ── */
+@media (max-width: 359.98px) {
+  .root .timesCard { padding-inline: 16px; }
+}
+
+
+/* ── THE ANIMATIONS (each card once, from its own `.go`, set when that card is properly in view — what-it-does-animator.ts) ── */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1 · times (landing-sections-polish-1, the 18:14 mockup — it supersedes both earlier speeds): the slots start HIDDEN and pop in one after
+     another, 0.5s each, 0.45s apart (0, 0.45, 0.9, 1.35s); 12:45 pops in ALREADY greyed and struck (full from the start); 2.4s the
+     selection moves 12:15 → 12:30 (bounce). Ends 2.85s (CARD_MS[0]). The colour changes fill forwards only: before they start, the slot
+     already has their start colours (the armed rules), and a backwards fill would hold the bounce's transform over the pop-in's. */
+  .card[data-state="armed"] .pill { opacity: 0; }
+  /* THE START COLOURS hold from armed THROUGH "go" until the selection moves (landing-sections-polish-2 — the bug: under "go" the armed
+     rules no longer applied, so before 2.4s the slots showed their FINAL colours — 12:30 already selected — and 12:30 then flashed from
+     plain back to selected). 12:15 selected, 12:30 plain; at 2.4s the forwards-filled deselect / select take over (an animation beats
+     these) and hold the final state. */
+  .card[data-state="armed"] .t0, .card[data-state="go"] .t0 { border-color: var(--wid-orange); color: var(--wid-orange-text); }
+  .card[data-state="armed"] .t1, .card[data-state="go"] .t1 { border-color: var(--wid-line); color: var(--wid-ink); }
+  .card[data-state="go"] .pill { animation: pillIn 0.5s ease-out calc(var(--i, 0) * 0.45s) both; }
+  .card[data-state="go"] .t0 { animation: pillIn 0.5s ease-out 0s both, deselect 0.35s ease-out 2.4s forwards; }
+  .card[data-state="go"] .t1 { animation: pillIn 0.5s ease-out 0.45s both, select 0.45s ease-out 2.4s forwards; }
+
+  /* 2 · capacity: the first box rolls – → 4 (0.2s, 0.9s), then the second – → 10 (1.1s, 1.3s). Ends 2.4s. */
+  .card[data-state="armed"] .roll { transform: translateY(0); }
+  .card[data-state="go"] .rollA { animation: roll 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
+  .card[data-state="go"] .rollB { animation: roll 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s both; }
+
+  /* 3 · devices pop in back to front: laptop, tablet, phone, card machine — slower since landing-sections-design-2 (Dominic, 8 Dec):
+     0.6s each, 0.5s apart (was 0.45s / 0.3s). Ends 2.1s (CARD_MS[2]). */
+  .card[data-state="armed"] .dev { opacity: 0; }
+  .card[data-state="go"] .dev { animation: devIn 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.3) calc(var(--i, 0) * 0.5s) both; }
+
+  /* 4 · social (landing-sections-timing-1: the same steps in the same order, every time and length × 0.63 — it was 5.4s): rows write in
+     (0.38s each, 0.44s apart); 1.32s the arrow; 1.58s the post on the phone; 2.14s the share panel; 2.65s Facebook tapped, 2.84s ticked;
+     3.02s Instagram tapped, 3.21s ticked. Ends 3.4s (what-it-does-animator.ts CARD_MS[3]). */
+  .card[data-state="armed"] .fillAnim, .card[data-state="armed"] .sArrow, .card[data-state="armed"] .shot, .card[data-state="armed"] .tick { opacity: 0; }
+  .card[data-state="armed"] .sheet { transform: translateY(100%); }
+  .card[data-state="go"] .fillAnim { animation: write 0.38s ease-out calc(var(--i, 0) * 0.44s) both; }
+  .root[dir="rtl"] .card[data-state="go"] .fillAnim { animation-name: writeRtl; }
+  .card[data-state="go"] .sArrow { animation: slideR 0.25s ease-out 1.32s both; }
+  .card[data-state="go"] .shot { animation: pop 0.28s ease-out 1.58s both; }
+  .card[data-state="go"] .sheet { animation: sheetUp 0.28s ease-out 2.14s both; }
+  .card[data-state="go"] .netFb { animation: tap 0.28s ease-in-out 2.65s both; }
+  .card[data-state="go"] .tickFb { animation: pop 0.19s ease-out 2.84s both; }
+  .card[data-state="go"] .netIg { animation: tap 0.28s ease-in-out 3.02s both; }
+  .card[data-state="go"] .tickIg { animation: pop 0.19s ease-out 3.21s both; }
+
+  /* 5 · WhatsApp: the question pops in; 0.6s typing dots for 1s; 1.6s the reply. Ends 1.95s. */
+  .card[data-state="armed"] .q, .card[data-state="armed"] .a { opacity: 0; }
+  .card[data-state="go"] .q { animation: pop 0.35s ease-out 0s both; }
+  .card[data-state="go"] .dots { animation: dots 1s ease 0.6s both; }
+  .card[data-state="go"] .a { animation: pop 0.35s ease-out 1.6s both; }
+
+  /* 6 · no signal (landing-sections-timing-1: the same steps in the same order, every time and length × 0.68, and the dot pulses twice, not
+     three times — it was 5.3s): the arcs draw inside-out (0, 0.14, 0.28s); 0.82s the slash; 0.88s the arcs dim; 1.29s the pill; 1.56s its
+     dot pulses twice (0.68s each). Ends 2.92s (what-it-does-animator.ts CARD_MS[5]). */
+  .card[data-state="armed"] .arc, .card[data-state="armed"] .slash, .card[data-state="armed"] .paused { opacity: 0; }
+  .card[data-state="armed"] .wifi { opacity: 1; }
+  .card[data-state="go"] .arc { animation: arc 0.2s ease-out calc(var(--i, 0) * 0.14s) both; }
+  .card[data-state="go"] .slash { animation: slash 0.31s ease-in-out 0.82s both; }
+  .card[data-state="go"] .wifi { animation: dim 0.31s ease-out 0.88s both; }
+  .card[data-state="go"] .paused { animation: pop 0.27s ease-out 1.29s both; }
+  .card[data-state="go"] .pdot { animation: pulse 0.68s ease-in-out 1.56s 2; }
+}
+
+/* the mockup's keyframes; `select` and `deselect` name their colours through the variables above (`full` and `strike` went with
+   landing-sections-sequence-1: 12:45 is full from the start) */
+@keyframes pillIn { from { opacity: 0; transform: translateY(6px) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes devIn { from { opacity: 0; transform: translateY(12px) rotate(calc(-4deg * var(--dir))) scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes roll { from { transform: translateY(0); } to { transform: translateY(var(--roll-to)); } }
+@keyframes write { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes writeRtl { from { opacity: 1; clip-path: inset(0 0 0 100%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes slideR { from { opacity: 0; transform: translateX(calc(-10px * var(--dir))); } to { opacity: 1; transform: none; } }
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes tap { 0%, 100% { background: transparent; } 40% { background: color-mix(in srgb, var(--hg-orange) 15%, transparent); } }
+@keyframes deselect { from { border-color: var(--wid-orange); color: var(--wid-orange-text); } to { border-color: var(--wid-line); color: var(--wid-ink); } }
+@keyframes select { 0% { border-color: var(--wid-line); color: var(--wid-ink); transform: scale(1); } 50% { transform: scale(1.08); } 100% { border-color: var(--wid-orange); color: var(--wid-orange-text); transform: scale(1); } }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes dots { 0% { opacity: 0; } 15%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes arc { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slash { from { opacity: 1; stroke-dashoffset: 30; } to { opacity: 1; stroke-dashoffset: 0; } }
+@keyframes dim { from { opacity: 1; } to { opacity: 0.35; } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }

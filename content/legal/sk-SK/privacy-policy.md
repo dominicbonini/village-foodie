@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Zásady ochrany osobných údajov
 
 **Naposledy aktualizované:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Cookies môžete zablokovať alebo vymazať v nastaveniach prehliadača, časti 
 
 **Ak vyskúšate ukážku HatchGrab**
 
-Keď si na webovej stránke HatchGrab vytvoríte ukážku, požiadame vás o vašu e-mailovú adresu. Použijeme ju na zaslanie odkazu na vašu ukážku a môžeme vás kontaktovať v súvislosti so zavedením HatchGrab; robíme tak preto, že je v našom oprávnenom záujme nadviazať na ukážku, o ktorú ste požiadali. Ak zaškrtnete „Posielajte mi občas tipy a novinky od HatchGrab“, budeme vám na základe vášho súhlasu posielať aj občasné tipy a novinky; odber môžete kedykoľvek zrušiť a ak políčko nezaškrtnete, na vašu ukážku to nemá vplyv.
+Ukážku si môžete vyskúšať bez toho, aby ste nám poskytli svoju e-mailovú adresu. Ak nám v ukážke poskytnete svoju e-mailovú adresu, použijeme ju na zaslanie odkazu na vašu ukážku a môžeme vás kontaktovať v súvislosti so zavedením HatchGrab; robíme tak preto, že je v našom oprávnenom záujme nadviazať na ukážku, o ktorú ste požiadali.
 
 Po vyskúšaní ukážky vám náš zakladateľ môže poslať jeden e-mail, aby zistil, či máte nejaké otázky.
 
 Uchovávame aj jedálny lístok, ktorý nahráte (fotografiu, PDF alebo vložený text), a jedálny lístok, ktorý z neho načítame. Posielame ho službe Gemini od spoločnosti Google, aby z neho dokázala načítať jedlá a ceny, a uchovávame ho, aby sme mohli skontrolovať, ako dobre to fungovalo, a pomôcť vám, ak sa rozhodnete HatchGrab zaviesť. Je uložený neverejne; otvoriť ho môžu len zamestnanci HatchGrab.
 
-Váš e-mail k ukážke, súbor s jedálnym lístkom aj samotnú ukážku vymažeme, keď platnosť ukážky uplynie: 24 hodín po jej vytvorení alebo 14 dní, ak nás požiadate, aby sme ju ponechali. Ak nám z ukážky pošlete otázku, uchovávame ju spolu s vaším e-mailom ako každú správu z kontaktného formulára. Ak sa zaregistrujete, váš jedálny lístok sa presunie do vášho účtu a odvtedy sa uplatňujú podmienky ochrany súkromia vášho účtu; záznam o ukážke uchovávame najviac 30 dní, aby sa jedálny lístok mohol presunúť, a potom ho vymažeme.
+Váš e-mail k ukážke, súbor s jedálnym lístkom aj samotnú ukážku vymažeme, keď platnosť ukážky uplynie: 7 dní po jej vytvorení alebo 14 dní, ak nás požiadate, aby sme ju ponechali. Ak nám z ukážky pošlete otázku, uchovávame ju spolu s vaším e-mailom ako každú správu z kontaktného formulára. Ak sa zaregistrujete, váš jedálny lístok sa presunie do vášho účtu a odvtedy sa uplatňujú podmienky ochrany súkromia vášho účtu; záznam o ukážke uchovávame najviac 30 dní, aby sa jedálny lístok mohol presunúť, a potom ho vymažeme.
 
 Uchovávame jednoduché počty toho, ako ďaleko sa ukážky dostanú, napríklad „bola vytvorená ukážka“ alebo „bola zadaná objednávka“. Neobsahujú žiadnu e-mailovú adresu a po vymazaní vašej ukážky ich už nemožno spojiť s vami.
 
@@ -156,7 +156,7 @@ S rastom našej služby môžeme pridať ďalších poskytovateľov vrátane pos
 - **Účtovné záznamy:** najmenej šesť rokov od konca príslušného účtovného roka a desať rokov, ak to vyžaduje zákon.
 - **Korešpondencia s podporou:** 24 mesiacov.
 - **Technické a bezpečnostné záznamy:** 90 dní.
-- **Údaje ukážky:** 24 hodín alebo 14 dní, ak nás požiadate, aby sme vašu ukážku ponechali; najviac 30 dní, ak sa z nej zaregistrujete, alebo pri ukážkach, ktoré pripravíme pre food truck, ktorý sme oslovili (pozrite si oddiel 5).
+- **Údaje ukážky:** 7 dní alebo 14 dní, ak nás požiadate, aby sme vašu ukážku ponechali; najviac 30 dní, ak sa z nej zaregistrujete, alebo pri ukážkach, ktoré pripravíme pre food truck, ktorý sme oslovili (pozrite si oddiel 5).
 
 Náš poskytovateľ e-mailových služieb uchováva záznamy o doručení obmedzený čas podľa vlastných pravidiel uchovávania.
 

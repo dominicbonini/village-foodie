@@ -48,6 +48,7 @@ import { formatMajor, type MoneyFormat } from '@/lib/money-format'
 import { isDemoIdentifier } from '@/lib/demo'
 import { recordDemoEvent } from '@/lib/demo-events'
 import { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2: an admin's own steps are not counted
+import { isCompanionRequest } from '@/lib/demo-companion'   // demo-v3-1: the walkthrough's extra order ("Sam") is not counted
 import { customerErrorBody, type CustomerErrorCode, type CustomerErrorParams } from '@/lib/i18n/customer-errors'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { DEFAULT_LOCALE, type AppLocale } from '@/lib/i18n/locales'
@@ -1645,7 +1646,7 @@ export async function POST(req: NextRequest) {
 
     // demo-2: the demo funnel's "order placed" — server-side, by the demo's truck id (no email, no token).
     // demo-kitchen-2: not counted for a signed-in admin (asked only on a demo, so an operator's order costs nothing extra).
-    if (isDemoTruck) await recordDemoEvent(supabase, { demoId: truck.id as string, event: 'order_placed', byAdmin: await isAdminRequest(req) })
+    if (isDemoTruck && !isCompanionRequest(req)) await recordDemoEvent(supabase, { demoId: truck.id as string, event: 'order_placed', byAdmin: await isAdminRequest(req) })
 
     // ── Done ──────────────────────────────────────────────────────────────────
     return NextResponse.json({

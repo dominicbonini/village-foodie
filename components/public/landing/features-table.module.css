@@ -1,0 +1,85 @@
+/* components/public/landing/features-table.module.css — site-look-1 (9 December 2026, docs/site-look-1-report.md)
+   /features' plan table with the dev "new look" switch ON (FeaturesPlanTable.tsx, FeaturesCompactRows.tsx). The page's own colours
+   (landing.css tokens: --head navy, --orange, --ink, --ink-soft, --ink-faint, --line, --wash). 🔴 SCOPED WITH TWO CLASSES OR MORE:
+   inside `.hg-landing`, landing.css's `.hg-landing *` (margin / padding 0) and `.hg-landing h2` would otherwise win.
+   Desktop ≥ 760px: the live table (plan-table.css / landing.css) minus the trial column; phones below: the compact rows. */
+
+.root.root { --fc-cream: #FFF9F3; --fc-cream-line: #F3E6DA; }
+
+/* the trial note, above the table at every width */
+.root .note { display: block; width: fit-content; max-width: 100%; margin: 0 auto 1.4rem; padding: 8px 14px; border-radius: 10px;
+  background: var(--fc-cream); border: 1px solid var(--fc-cream-line); color: var(--head); font-size: 14px; line-height: 1.4; font-weight: 600; text-align: center; }
+
+.root .desk { display: block; }
+.root .compactBox { display: none; }
+@media (max-width: 759.98px) {
+  .root .desk { display: none; }
+  .root .compactBox { display: block; }
+  /* site-look-2 (Dominic, 9 Dec 2026): the note closer to the words above it on phones — the live lede's 2.6rem (41.6px) bottom margin
+     left a big gap; 24px less leaves ~18px above the note and its own 22.4px below */
+  .root .note { margin-top: -24px; }
+}
+
+/* ── phones: compact rows ── */
+.compact.compact { position: relative; --fc-col: clamp(50px, 14.9vw, 58px); }   /* 58px from a 390px phone up (Dominic, 1B: every English name in two lines); narrower on the smallest phones (320px: 50px) so the names keep room */
+/* the sticky plan header: "per month", one column per plan, a navy rule */
+.compact .head { position: sticky; top: var(--nav-h); z-index: 40; display: grid; align-items: end; column-gap: 0;
+  background: var(--wash); border-bottom: 2px solid var(--head); padding: 8px 0 8px; }
+.compact .perMonth { font-size: 12px; line-height: 1.2; color: var(--ink-soft); font-weight: 600; align-self: end; }
+.compact .plan { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; min-width: 0; gap: 2px; }
+.compact .planName { font-family: var(--display); font-weight: 800; color: var(--head); font-size: 12px; line-height: 1.2; letter-spacing: -.01em;
+  overflow-wrap: normal; hyphens: none; -webkit-hyphens: none; }   /* a plan name breaks between words only, never inside one */
+.compact .planPrice { font-family: var(--display); font-weight: 800; color: var(--orange); font-size: 13px; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+
+/* section labels — the live table's look (orange, small capitals), pinned under the plan header within their section */
+.compact .group { position: relative; }
+.compact .groupLabel { position: sticky; top: calc(var(--nav-h) + var(--fc-head-h, 56px)); z-index: 30; background: var(--wash);
+  font-family: var(--display); font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--orange);
+  line-height: 1.55; padding: .8rem 0 .5rem; margin: 0; text-align: start; }
+
+/* one row per feature: a real button the width of the table */
+.compact .row { box-sizing: border-box; display: grid; align-items: center; width: 100%; margin: 0; padding: 11px 0; border: 0; border-top: 1px solid var(--line);
+  background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.compact .row.plain { cursor: default; }
+.compact .row:focus-visible { outline: 3px solid var(--head); outline-offset: -3px; border-radius: 6px; }
+.compact .label { display: flex; align-items: flex-start; gap: 2px; min-width: 0; padding-inline-end: 4px; }
+/* site-look-2 (Dominic, 9 Dec 2026): the expand mark — a 16px + (lucide Plus; Dominic chose it over a chevron), grey #6B7280, centred in a
+   24 × 24 box at the row's start (logical: the right in RTL; a + needs no mirroring), centred on the name's first line (14.5px × 1.3 =
+   18.85px). Open, it becomes − as the FAQ's questions do: the icon's second path (its upright bar, "M12 5v14") shrinks to nothing in 150ms
+   (no transition under reduced motion, below). The whole row stays the button. */
+.compact .chev { flex: none; box-sizing: border-box; width: 24px; height: 24px; margin-block: -2.6px; display: grid; place-items: center; color: #6B7280; }
+.compact .chev svg { display: block; width: 16px; height: 16px; }
+.compact .chev svg path:last-child { transform-box: fill-box; transform-origin: center; transition: transform .15s ease; }
+.compact .row[aria-expanded="true"] .chev svg path:last-child { transform: scaleY(0); }
+.compact .name { display: block; min-width: 0; font-size: 14.5px; line-height: 1.3; font-weight: 600; color: var(--head);
+  hyphens: none; -webkit-hyphens: none; overflow-wrap: break-word; }
+.compact .name sup { color: var(--ink-faint); font-size: .7rem; line-height: 1; vertical-align: .3em; margin-inline-start: .15rem; }
+.compact .cell { display: flex; align-items: center; justify-content: center; text-align: center; min-width: 0; }
+.compact .yes { color: var(--orange); font-weight: 700; font-size: 16px; line-height: 1; }
+.compact .no { color: var(--ink-faint); font-size: 14px; line-height: 1; }
+.compact .soon { display: inline-block; box-sizing: border-box; max-width: calc(100% - 6px); margin-inline: 3px; padding: 3px 7px; border-radius: 999px;
+  background: var(--paper, #fff); border: 1px solid var(--orange-line); color: var(--ink-soft); font-size: 9.5px; font-weight: 700; line-height: 1.15;
+  letter-spacing: 0; overflow-wrap: normal; hyphens: none; -webkit-hyphens: none; }
+/* site-look-2 (Dominic, 9 Dec 2026): the live "Coming soon" key in every language, as the desktop table (was "Soon" in English). It wraps
+   between words only ("Coming / soon"). "The coming soon boxes are touching — give them some space, maybe rounded sides": each pill is at
+   most its column less 6px (3px each side, so 6px between two), fully rounded, 9.5px. */
+.compact .soon.soonLong { padding-inline: 3px; font-size: 8px; }   /* a word longer than 7 letters (FeaturesPlanTable.tsx) — still whole, never broken */
+/* site-look-2 Decision 3B (Dominic, 9 Dec 2026): below 360px a long word ("Demnächst" in a 44px pill at 320px) has no room for an outline,
+   so it drops it — plain small words, centred in the column */
+@media (max-width: 359.98px) {
+  .compact .soon.soonLong { border-color: transparent; background: transparent; padding-inline: 0; margin-inline: 1px; max-width: calc(100% - 2px); }
+}
+.compact .val { font-size: 11px; font-weight: 600; color: var(--ink); line-height: 1.25; overflow-wrap: break-word; hyphens: none; -webkit-hyphens: none; padding-inline: 2px; }
+.compact .val :global(.pt-b) { font-weight: inherit; color: inherit; }
+
+/* the description, under its row, when open */
+.compact .panel { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: var(--fc-cream); border: 1px solid var(--fc-cream-line);
+  color: var(--ink); font-size: 13.5px; line-height: 1.45; }
+.compact .panel[hidden] { display: none; }
+
+.compact .hint { margin: 14px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--ink-faint); text-align: center; }
+
+.compact .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.root .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) { .compact .chev svg path:last-child { transition: none; } }

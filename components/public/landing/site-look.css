@@ -1,0 +1,73 @@
+/* components/public/landing/site-look.css — site-look-1 (9 December 2026, docs/site-look-1-report.md)
+   Only with the dev "new look" switch ON (site-look.ts; MarketingFrame adds `hg-look-new` to the chrome then — never in production).
+   The new header (landing-header.module.css) is 72px high on desktop — the live nav's --nav-h — but 60px on phones, so on phones the
+   sticky offsets that follow the header (the /features plan header and group headings, the comparison table's header, anchors) take
+   its height. Nothing else. */
+@media (max-width: 759.98px) {
+  .hg-landing.hg-look-new { --nav-h: 60px; }
+}
+
+/* ══ site-look-2 (Dominic, 9 December 2026, docs/site-look-2-report.md): ONE ORANGE, ONE NAVY on the marketing pages — the new landing's
+   --hg-orange #F26B1D and --hg-navy #0F2440 (landing-brand.css) in place of the live amber #EF8B2C (--orange) and navy #16314F (--head),
+   page bodies included. SWITCH ON ONLY: every rule is scoped by `hg-look-new` (MarketingFrame adds it to the chrome with the dev switch
+   ON; this file is never in a production build). Nothing shared is edited: plan-table.css (also Manage › Billing's), landing.css,
+   comparison.css, faq.css, contact-form.css and the /compare calculator keep their bytes; they are overridden here.
+   Two scopes: `.hg-landing.hg-look-new` — the chrome, which holds the page bodies of /features, /faq, /about, /contact and the comparison
+   pages; `body:has(.hg-look-new)` — what sits OUTSIDE the chrome on the "split" pages (/compare's calculator, the legal prose) and the
+   demo pop-up (it portals to <body>). `:has()` is in every browser the checks run (Chromium, WebKit).
+   Tints and hover shades are the old ones' recipes re-made from the new orange / navy (the report lists each). */
+
+/* 1 · the tokens — every var(--orange…) / var(--head…) user follows (ticks, section labels, prices, eyebrows, buttons, focus rings, …) */
+body:has(.hg-look-new) :is(.hg-landing, .hg-demo-modal) {
+  --hg-orange: #F26B1D;
+  --hg-navy: #0F2440;
+  --orange: var(--hg-orange);          /* was #EF8B2C */
+  --orange-deep: #D55E1A;              /* was #D9741A — the button HOVER shade: the new orange × 0.88, as the old pair */
+  --orange-wash: #FEF0E8;              /* was #FEF1E7 — a 10% tint of the new orange */
+  --orange-line: #FACAAD;              /* was #F6D2B4 — a 36% tint */
+  --head: var(--hg-navy);              /* was #16314F */
+  --head-deep: #0B1A2E;                /* was #0F2238 — the navy button's HOVER shade: the new navy × 0.72, as the old pair */
+  /* site-look-2 Decision 2B (Dominic, 9 Dec 2026): body text in the new landing's neutral greys, not the live blue-greys */
+  --ink: #4B5563;                      /* was #2C4766 — paragraphs, the tables' amounts (the landing's paragraph grey) */
+  --ink-soft: #6B7280;                 /* was #5F7A99 — ledes, secondary lines (the landing's secondary grey) */
+  --ink-faint: #9CA3AF;                /* was #9AAFC4 — faint marks: "—", notes, hints */
+}
+/* the muted label grey (#3E5472), re-declared where the live sheets declare it: the FAQ section labels, the currency line, /about's page
+   (its legal line), the hero; and on the chrome for the comparison page's group labels (var(--hero-grey, …)) */
+.hg-landing.hg-look-new, .hg-landing.hg-look-new :is(.faq-label, .price-currency, .about-page, .hero) { --hero-grey: #4B5563; }
+body:has(.hg-look-new) { --hg-orange: #F26B1D; --hg-navy: #0F2440; }
+
+/* 2 · --orange-deep used as an ACCENT, not a hover: the comparison page's links, its "us" column heading and open questions → the one orange */
+.hg-landing.hg-look-new .cmp a,
+.hg-landing.hg-look-new .cmp-table thead .cmp-us,
+.hg-landing.hg-look-new .cmp-i[open] > summary,
+.hg-landing.hg-look-new .cc-tick { color: var(--hg-orange); }
+
+/* 3 · literal oranges in the comparison page (comparison.css) */
+.hg-landing.hg-look-new .cmp-table thead .cmp-us { background: var(--orange-wash); }       /* was #FDF1E4 */
+.hg-landing.hg-look-new .cmp-v-partial { color: var(--hg-orange); }                          /* was #B45309 (amber-700) */
+.hg-landing.hg-look-new .cmp-badge { background: var(--hg-orange); color: #FFFFFF; }         /* was #FFEDD5 / #9A3412 — the landing's pill: orange, white words */
+.hg-landing.hg-look-new .cmp-table thead th, .hg-landing.hg-look-new .cmp-group-row th { color: var(--hg-navy); }
+
+/* 4 · the shared plan table's own oranges and navies (plan-table.css, also Manage › Billing's — overridden here, on these pages only) */
+.hg-landing.hg-look-new .pt .pt-hl { background: var(--orange-wash); }                       /* was #FFF7ED */
+.hg-landing.hg-look-new .pt .pt-group .pt-hl { background: #FDE4D6; }                         /* was #FFEDD5 — an 18% tint */
+.hg-landing.hg-look-new .pt .pt-col.pt-hl { border-bottom-color: var(--hg-orange); }         /* was #F97316 */
+.hg-landing.hg-look-new .pt .pt-col.pt-hl .pt-col-name { color: var(--hg-orange); }          /* was #EA580C */
+.hg-landing.hg-look-new .pt .pt-yes { color: var(--hg-orange); }
+.hg-landing.hg-look-new .pt .pt-col-name { color: var(--hg-navy); }
+
+/* 5 · /compare's calculator (CostComparison.tsx, a "split" page: outside the chrome). Its orange and its ink are written INLINE
+   (style="color:#EF8B2C", "#1A2233"), in one class (bg-[#EF8B2C]), a Tailwind ring and its own <style> for the slider — so they are
+   matched here: an inline style as React writes it on the server ("color:#EF8B2C;…") and as the browser re-writes it after a click
+   ("color: rgb(239, 139, 44);"). `!important` because an inline style otherwise wins. The page's creams (#FAF8F5, #FFF7EE) and greys stay. */
+body:has(.hg-look-new) :is([style*="background-color:#EF8B2C" i], [style*="background-color: rgb(239, 139, 44)"]) { background-color: var(--hg-orange) !important; }
+body:has(.hg-look-new) :is([style*="border-color:#EF8B2C" i], [style*="border-color: rgb(239, 139, 44)"]) { border-color: var(--hg-orange) !important; }
+body:has(.hg-look-new) :is([style^="color:#EF8B2C" i], [style*=";color:#EF8B2C" i], [style^="color: rgb(239, 139, 44)"], [style*="; color: rgb(239, 139, 44)"]) { color: var(--hg-orange) !important; }
+body:has(.hg-look-new) :is([style^="color:#1A2233" i], [style*=";color:#1A2233" i], [style^="color: rgb(26, 34, 51)"], [style*="; color: rgb(26, 34, 51)"]) { color: var(--hg-navy) !important; }
+body:has(.hg-look-new) .bg-\[\#EF8B2C\] { background-color: var(--hg-orange); }
+body:has(.hg-look-new) .focus-visible\:ring-orange-300:focus-visible { --tw-ring-color: #F9B58E; }   /* was orange-300 #FDBA74 — a 50% tint */
+body:has(.hg-look-new) .hg-range::-webkit-slider-thumb { background: var(--hg-orange); }
+body:has(.hg-look-new) .hg-range::-moz-range-thumb { background: var(--hg-orange); }
+body:has(.hg-look-new) .hg-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(242, 107, 29, .45), 0 1px 6px rgba(0, 0, 0, .22); }
+body:has(.hg-look-new) .hg-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(242, 107, 29, .45), 0 1px 6px rgba(0, 0, 0, .22); }

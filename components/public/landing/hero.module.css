@@ -1,0 +1,362 @@
+/* components/public/landing/hero.module.css — landing-hero-1 (8 December 2026, docs/landing-hero-1-report.md); landing-hero-2 (the v2
+   mockup's tablet — docs/landing-hero-2-report.md); landing-hero-3 (the v3 mockups — docs/landing-hero-3-report.md); landing-hero-4 (the v4
+   mockups: the boxes and the list run the tablet screen's full width, behind the phone; the narrow drawing 520 × 440 —
+   docs/landing-hero-4-report.md)
+   The animated hero (HeroOrderDemo.tsx). Mockup values (hero-mockup-v3-desktop / -mobile.html) as TOKENS just below — the designer's
+   Figma will retune them here. 🔴 Scoped with two classes or more, so `.hg-landing`'s element rules (`*`, `h1`, `section`) never win.
+   Logical properties throughout; --dir (1, or -1 in RTL) mirrors every horizontal move.
+
+   THE DEVICES — one drawing, TWO LAYOUTS (landing-hero-3), each a set of --hd-* tokens in design px:
+     • at and above 760px: 952 × 480 — the tablet 810 × 407, the phone (217 × 440) at x 735, y 38;
+     • below 760px (landing-hero-4): 520 × 440 — the tablet 520 × 364 (14px bezel) at y 38, the phone at x 245, y 0, so a strip of the
+       tablet's right side (both right-hand corners) shows beyond the phone; a 40px top bar with all four tabs, the price column,
+       32px rows; the ticket and the slide distances to match.
+   THE TABLET'S CONTENT runs the screen's full width (16px margins), PASSING BEHIND THE PHONE (landing-hero-4): what is under the phone
+   is hidden, on purpose. The list's columns sit at the mockup's x positions (fr shares of the card's inner width).
+   `.stage` (aspect-ratio = the design size — the space is reserved, nothing moves) is a size container and `.group` sets --u = its
+   width / the design width; every size and position in the drawing is calc(<design px> * var(--u)).
+
+   STATE — data-phase on the section, written by the browser only:
+     (none)  the server HTML: the START frame (menu list showing). Without JavaScript it stays.
+     "go"    the animation, once (keyframes below; times in seconds from the start; transform / opacity / clip-path only).
+     "end"   reduced motion, Save-Data, 2G (HeroIsland): the END frame — the dish screen, 17:30 selected, Ben Hughes's New row, New 1,
+             Orders 6.
+   The animator's length (HeroIsland HERO_LENGTH_MS = 7.6s, the last tint's end) must match the last keyframe here. */
+
+.root.root {
+  --dir: 1;
+  --hero-bg: #FFF9F3;
+  --hero-glow: #FFE9D9;
+  --hero-orange: var(--hg-orange);
+  --hero-ink: var(--hg-navy);
+  --hero-text: #4B5563;
+  --hero-muted: #6B7280;
+  --hero-pill-bg: #FFF1E6;
+  --hero-trust-line: #F7B58D;
+  /* the text block — desktop */
+  --hero-pad-top: 56px;
+  --hero-pad-bottom: 80px;
+  --hero-gutter: 24px;
+  --hero-pill-font: 14px;
+  --hero-pill-pad-block: 6px;
+  --hero-pill-pad-inline: 14px;
+  --hero-pill-gap: 12px;
+  --hero-h1-gap: 26px;
+  --hero-h1-size: clamp(40px, 5.56vw, 80px);
+  --hero-h1-lh: 1.02;
+  --hero-h1-ls: -0.05em;
+  --hero-h1-max: 1000px;
+  --hero-sub-gap: 30px;
+  --hero-sub-size: 19px;   /* body (the landing type scale, Dominic 9 Dec 2026); the H1 is the page's only display size */
+  --hero-sub-max: 600px;
+  --hero-cta-gap: 32px;
+  --hero-cta-h: 60px;
+  --hero-cta-pad: 32px;
+  --hero-cta-font: 18px;
+  --hero-cta-row-gap: 40px;
+  --hero-note-font: 14px;
+  --hero-note-max: 270px;
+  --hero-trust-gap: 46px;
+  --hero-trust-h: 44px;
+  --hero-trust-font: 14px;
+  --hero-trust-free: 15px;
+  --hero-stage-gap: 46px;
+  --hero-stage-max: 952px;
+  /* the drawing — desktop (952 × 480), design px */
+  --hd-w: 952; --hd-h: 480;
+  --hd-tablet-y: 0; --hd-tablet-w: 810; --hd-tablet-h: 407; --hd-tablet-r: 40;
+  --hd-bar-h: 48; --hd-logo-y: 16; --hd-tabs-x: 150; --hd-tabs-y: 13;
+  --hd-boxes-y: 60; --hd-list-w: 750; --hd-card-y: 112;   /* 750 = the screen's 782 less 16 each side */
+  --hd-row: 40; --hd-row-font: 11.5; --hd-row-pad: 16; --hd-pill-font: 10;
+  /* the five columns at x 16 / 120 / 290 / 470 / 620 of the card (landing-hero-4): shares of its 716 inner px; the time column is never
+     narrower than its text (a 12-hour "5:15 PM") */
+  --hd-cols: minmax(min-content, 104fr) minmax(0, 170fr) minmax(0, 180fr) minmax(0, 150fr) minmax(0, 112fr);
+  --hd-ticket-x: 180; --hd-ticket-y: 212;
+  --hd-fly-x0: 585; --hd-fly-y0: 152; --hd-fly-x1: 560; --hd-fly-y1: 140;
+  --hd-phone-x: 735; --hd-phone-y: 38;
+  margin: 0; padding: 0; position: relative; overflow-x: clip;
+  background: radial-gradient(ellipse 900px 420px at 50% 0, var(--hero-glow), var(--hero-bg) 70%);
+  color: var(--hero-text); font-family: var(--body, system-ui, sans-serif); text-align: center;
+}
+.root.root[dir="rtl"] { --dir: -1; }
+.root .inner { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: var(--hero-pad-top) var(--hero-gutter) var(--hero-pad-bottom);
+  display: flex; flex-direction: column; align-items: center; }
+
+/* ── the words ── */
+.root .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--hero-pill-gap); }
+.root .pill { margin: 0; padding: var(--hero-pill-pad-block) var(--hero-pill-pad-inline); border-radius: 999px; background: var(--hero-pill-bg); color: var(--hero-orange);
+  font-size: var(--hero-pill-font); font-weight: 600; line-height: 1.3; }
+.root .title { margin: var(--hero-h1-gap) 0 0; max-width: var(--hero-h1-max); font-family: var(--display, var(--body, system-ui, sans-serif)); font-size: var(--hero-h1-size);
+  line-height: var(--hero-h1-lh); font-weight: 800; letter-spacing: var(--hero-h1-ls); color: var(--hero-ink); text-align: center; text-wrap: balance; overflow-wrap: break-word; }
+.root .accent { color: var(--hero-orange); }
+.root .subtitle { margin: var(--hero-sub-gap) 0 0; max-width: var(--hero-sub-max); font-size: var(--hero-sub-size); line-height: 1.5; color: var(--hero-text); overflow-wrap: break-word; }
+.root .ctaRow { margin-top: var(--hero-cta-gap); display: flex; align-items: center; justify-content: center; gap: var(--hero-cta-row-gap); }
+/* ⚠️ CONTRAST: white on #F26B1D is 3.05:1 at 18px bold — below the 19px-bold rule; built as the mockup, deferred to the Figma. */
+.root .cta { box-sizing: border-box; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; min-height: var(--hero-cta-h); margin: 0;
+  padding: 0 var(--hero-cta-pad); border: 0; border-radius: calc(var(--hero-cta-h) / 2); background: var(--hero-orange); color: #FFFFFF; font: inherit;
+  font-size: var(--hero-cta-font); font-weight: 700; line-height: 1.15; cursor: pointer; box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--hg-orange) 70%, transparent); }
+.root .cta:focus-visible { outline: 3px solid var(--hg-navy); outline-offset: 3px; }
+/* the 60-second note — desktop: beside the button, two lines (the second grey), no icon */
+.root .note { margin: 0; max-width: var(--hero-note-max); font-size: var(--hero-note-font); line-height: 1.5; color: #111827; text-align: start; }
+.root .noteIcon { display: none; }
+.root .noteText { display: block; min-width: 0; }
+.root .noteLead { display: block; }
+.root .noteSmall { display: block; color: var(--hero-muted); }
+/* the trust items — landing-page-5 (Dominic, 9 Dec 2026): the phones' white rounded card on every width, centred and sized to its content
+   (it was the dashed strip). On a laptop ONE ROW (Dominic, 9 Dec 2026, in place of the brief's two lines): "🎁 First 3 months completely
+   free, everything unlocked" (bold), "✓ No card needed", "✓ Cancel anytime, no contract" (orange ticks, grey text), 24px apart. Where the
+   row does not fit (a narrow laptop, a longer language) it wraps, each line centred. */
+.root .trust { list-style: none; margin: var(--hero-trust-gap) 0 0; padding: 14px 26px; box-sizing: border-box; width: fit-content; max-width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 24px; row-gap: 8px;
+  border: 1px solid #EDE6DF; border-radius: 16px; background: #FFFFFF;
+  font-size: var(--hero-trust-font); line-height: 1.4; color: var(--hero-muted); text-align: center; }
+.root .trust li { margin: 0; }
+.root .trustFree { font-size: var(--hero-trust-free); font-weight: 700; color: #111827; }
+/* tablets (760–1023px) are too narrow for the one row: the free-months line on its own row, the two ticks together below it, both centred */
+@media (min-width: 760px) and (max-width: 1023.98px) { .root .trustFree { flex-basis: 100%; } }
+.root .trustBold { color: inherit; font-weight: inherit; }
+.root .gift { display: inline; }
+.root .tick { color: var(--hero-orange); }
+
+/* ── the stage: the devices at the design size, scaled to fit ── */
+.root .stage { margin-top: var(--hero-stage-gap); width: 100%; max-width: var(--hero-stage-max); aspect-ratio: var(--hd-w) / var(--hd-h); container-type: inline-size; }
+.root .group { --u: calc(100cqw / var(--hd-w)); position: relative; width: calc(var(--hd-w) * var(--u)); height: calc(var(--hd-h) * var(--u)); text-align: start; }
+.root .draw { position: absolute; inset: 0; font-family: var(--body, system-ui, sans-serif); }
+
+/* the tablet (no status bar): the dashboard's top bar, then the orders screen on its light grey */
+.root .tablet { position: absolute; inset-inline-start: 0; top: calc(var(--hd-tablet-y) * var(--u)); width: calc(var(--hd-tablet-w) * var(--u)); height: calc(var(--hd-tablet-h) * var(--u));
+  border-radius: calc(var(--hd-tablet-r) * var(--u)); background: #1C1F26; box-shadow: 0 calc(50 * var(--u)) calc(70 * var(--u)) calc(-30 * var(--u)) color-mix(in srgb, var(--hg-navy) 45%, transparent); }
+.root .tabletScreen { position: absolute; inset: calc(14 * var(--u)); border-radius: calc(28 * var(--u)); background: #F8F7F5; overflow: hidden; }
+.root .topBar { position: absolute; inset-inline: 0; top: 0; height: calc(var(--hd-bar-h) * var(--u)); box-sizing: border-box; background: #FFFFFF; border-bottom: 1px solid #EFEDEA; }
+.root .tabletLogo { position: absolute; inset-inline-start: calc(16 * var(--u)); top: calc(var(--hd-logo-y) * var(--u)); width: calc(74 * var(--u)); height: calc(16 * var(--u)); display: block; }
+/* the tabs: Orders (active, its count 5 → 6), + Add order, Menu & Stock, Settings */
+.root .tabs { position: absolute; inset-inline-start: calc(var(--hd-tabs-x) * var(--u)); top: calc(var(--hd-tabs-y) * var(--u)); display: flex; gap: calc(6 * var(--u));
+  font-size: calc(10.5 * var(--u)); font-weight: 600; white-space: nowrap; }
+.root .tab { height: calc(22 * var(--u)); line-height: calc(22 * var(--u)); padding: 0 calc(10 * var(--u)); border-radius: calc(11 * var(--u)); background: #EEEDEA; color: #1F2937; white-space: nowrap; }
+.root .tabOn { background: var(--hero-orange); color: #FFFFFF; }
+.root .count { display: inline-grid; }
+.root .count > span { grid-area: 1 / 1; }
+.root .countTo { opacity: 0; }
+/* the three count boxes: New (orange, 0 → 1), Confirmed, Done — as wide as the list (the screen's full width, behind the phone) */
+.root .counts { position: absolute; inset-inline-start: calc(16 * var(--u)); top: calc(var(--hd-boxes-y) * var(--u)); width: calc(var(--hd-list-w) * var(--u)); display: flex; gap: calc(8 * var(--u)); }
+.root .box { flex: 1; min-width: 0; height: calc(38 * var(--u)); box-sizing: border-box; padding: calc(6 * var(--u)) calc(12 * var(--u)); background: #FFFFFF; border: 1px solid #ECEAE6;
+  border-radius: calc(8 * var(--u)); display: flex; align-items: center; justify-content: space-between; gap: calc(6 * var(--u)); line-height: 1.2; white-space: nowrap; }
+.root .boxLabel { min-width: 0; font-size: calc(10 * var(--u)); font-weight: 600; color: #4B5563; overflow: hidden; text-overflow: ellipsis; }
+.root .boxValue { flex: none; font-size: calc(15 * var(--u)); font-weight: 800; color: #111827; }
+.root .boxNew { color: var(--hero-orange); }
+/* the list card: one list sorted by time, the screen's full width (behind the phone, landing-hero-4). Drawn at its full six-row height and
+   clipped to five rows at the start — the space is reserved; the arriving row reveals it with clip-path, and the card's rounded foot
+   (its bottom edge) moves down with a transform */
+.root .card { position: absolute; inset-inline-start: calc(16 * var(--u)); top: calc(var(--hd-card-y) * var(--u)); width: calc(var(--hd-list-w) * var(--u));
+  height: calc((6 * var(--hd-row) + 1) * var(--u)); box-sizing: border-box; border: 1px solid #ECEAE6; border-bottom: 0; border-radius: calc(8 * var(--u)) calc(8 * var(--u)) 0 0;
+  background: #FFFFFF; overflow: hidden; clip-path: inset(0 0 calc(var(--hd-row) * var(--u)) 0); }
+.root .cardFoot { position: absolute; inset-inline: -1px; top: calc((5 * var(--hd-row) - 8) * var(--u)); height: calc(9 * var(--u)); box-sizing: border-box; border: 1px solid #ECEAE6; border-top: 0;
+  border-radius: 0 0 calc(8 * var(--u)) calc(8 * var(--u)); background: #FFFFFF; z-index: 2; }
+.root .row { position: absolute; inset-inline: 0; top: calc(var(--row) * var(--hd-row) * var(--u)); height: calc(var(--hd-row) * var(--u)); box-sizing: border-box; border-top: 1px solid #F1F1EF;
+  padding: 0 calc(var(--hd-row-pad) * var(--u)); display: grid; grid-template-columns: var(--hd-cols); column-gap: 0; align-items: center;
+  background: #FFFFFF; font-size: calc(var(--hd-row-font) * var(--u)); line-height: 1.2; color: #1F2937; white-space: nowrap; }
+.root .row > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.root .rowTime, .root .rowPrice { font-weight: 600; }
+.root .rowName, .root .rowItems { font-weight: 400; }   /* (a rule each, so the module emits their class names — the checks read them) */
+.root .row > .rowStatus { overflow: visible; }
+/* the real statuses' colours (the v3 mockup) */
+.root .status { display: inline-block; height: calc(20 * var(--u)); line-height: calc(20 * var(--u)); padding: 0 calc(9 * var(--u)); border-radius: calc(6 * var(--u));
+  font-size: calc(var(--hd-pill-font) * var(--u)); font-weight: 600; }
+.root .stReady { background: #E7F6EC; color: #15803D; }
+.root .stCooking { background: #FFEDE0; color: var(--hg-orange); }
+.root .stConfirmed { background: #EEF2FF; color: #4338CA; }
+.root .stNew { background: #C2410C; color: #FFFFFF; }
+.root .newRow { opacity: 0; z-index: 1; }
+.root .newRow::after { content: ""; position: absolute; inset: 0; background: #FFF1E6; z-index: -1; }   /* its orange tint, faded by opacity */
+
+/* the ticket: "17:30 · 1 × Margherita", landing on the new row */
+.root .ticket { position: absolute; inset-inline-start: calc(var(--hd-ticket-x) * var(--u)); top: calc(var(--hd-ticket-y) * var(--u)); height: calc(28 * var(--u)); padding: 0 calc(12 * var(--u));
+  box-sizing: border-box; border-radius: calc(8 * var(--u)); background: #FFFFFF; border: 1px solid var(--hero-orange);
+  box-shadow: 0 calc(10 * var(--u)) calc(24 * var(--u)) calc(-6 * var(--u)) color-mix(in srgb, var(--hg-navy) 35%, transparent);
+  display: flex; align-items: center; gap: calc(6 * var(--u)); font-size: calc(10.5 * var(--u)); font-weight: 700; color: #111827; white-space: nowrap; z-index: 5; opacity: 0; }
+.root .ticketDot { width: calc(6 * var(--u)); height: calc(6 * var(--u)); border-radius: 50%; background: var(--hero-orange); flex-shrink: 0; }
+
+/* the phone: 217 × 440, overlapping the tablet's end */
+.root .phone { position: absolute; inset-inline-start: calc(var(--hd-phone-x) * var(--u)); top: calc(var(--hd-phone-y) * var(--u)); width: calc(217 * var(--u)); height: calc(440 * var(--u));
+  border-radius: calc(40 * var(--u)); background: #1C1F26; box-shadow: 0 calc(40 * var(--u)) calc(60 * var(--u)) calc(-24 * var(--u)) color-mix(in srgb, var(--hg-navy) 50%, transparent); z-index: 3; }
+.root .phoneScreen { position: absolute; inset-inline-start: calc(13 * var(--u)); top: calc(13 * var(--u)); width: calc(191 * var(--u)); height: calc(414 * var(--u));
+  border-radius: calc(30 * var(--u)); background: #FFFFFF; overflow: hidden; }
+.root .statusBar { position: absolute; inset-inline: 0; top: 0; height: calc(30 * var(--u)); background: #FFFFFF; z-index: 2; }
+.root .clock, .root .network { position: absolute; top: calc(10 * var(--u)); font-size: calc(9 * var(--u)); font-weight: 700; line-height: 1.2; color: #111111; z-index: 3; }
+.root .clock { inset-inline-start: calc(18 * var(--u)); }
+.root .network { inset-inline-end: calc(18 * var(--u)); font-size: calc(8.5 * var(--u)); }
+.root .notch { position: absolute; inset-inline-start: calc(62 * var(--u)); top: calc(7 * var(--u)); width: calc(67 * var(--u)); height: calc(17 * var(--u)); border-radius: calc(9 * var(--u)); background: #111111; z-index: 3; }
+.root .homeBar { position: absolute; inset-inline-start: calc(61 * var(--u)); bottom: calc(8 * var(--u)); width: calc(70 * var(--u)); height: calc(3 * var(--u)); border-radius: calc(2 * var(--u)); background: #111111; z-index: 3; }
+
+/* the menu screen: "Order from Forno Lupo", the event line, the menu */
+.root .menuScreen { position: absolute; inset: 0; background: #FFFFFF; }
+.root .menuTitle { position: absolute; inset-inline-start: calc(13 * var(--u)); top: calc(33 * var(--u)); max-width: calc(165 * var(--u)); font-size: calc(12.5 * var(--u) * var(--title-fit, 1)); font-weight: 800;
+  line-height: calc(15 * var(--u)); color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* one line with 24-hour times; a 12-hour country's longer times wrap to a second line, which still ends above the menu (70) */
+.root .menuPlace { position: absolute; inset-inline-start: calc(13 * var(--u)); top: calc(50 * var(--u)); max-width: calc(171 * var(--u)); font-size: calc(7.5 * var(--u)); line-height: 1.2;
+  color: var(--hero-muted); }
+.root .live { color: #16A34A; font-weight: 700; white-space: nowrap; }
+.root .menuView { position: absolute; inset-inline: 0; top: calc(70 * var(--u)); bottom: calc(18 * var(--u)); overflow: hidden; }
+.root .menuList { position: absolute; inset-inline: 0; top: 0; height: calc(520 * var(--u)); }
+.root .menuLabel { position: absolute; inset-inline-start: calc(13 * var(--u)); top: calc(var(--y) * var(--u)); font-size: calc(8 * var(--u)); font-weight: 700; letter-spacing: 0.08em;
+  line-height: 1.2; color: #9CA3AF; text-transform: uppercase; }
+.root .menuItem { position: absolute; inset-inline: calc(8 * var(--u)); top: calc(var(--y) * var(--u)); height: calc(58 * var(--u)); box-sizing: border-box; padding: 0 calc(5 * var(--u));
+  border-radius: calc(8 * var(--u)); display: flex; align-items: center; gap: calc(9 * var(--u)); }
+.root .tapped::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #FFF1E6; opacity: 0; z-index: -1; }   /* the row's brief tint */
+.root .tapped { z-index: 0; }
+.root .thumb { flex: none; display: block; width: calc(46 * var(--u)); height: calc(46 * var(--u)); border-radius: calc(8 * var(--u)); object-fit: cover; }
+.root .itemText { flex: 1; min-width: 0; }
+.root .itemName { font-size: calc(10.5 * var(--u) * var(--menu-fit, 1)); font-weight: 700; line-height: calc(12.6 * var(--u));   /* --menu-fit: text-fit.ts (landing-local-1); the line height fixed so a smaller name moves nothing */
+  color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.root .itemDesc { margin-top: calc(2 * var(--u)); font-size: calc(7.5 * var(--u)); line-height: 1.2; color: #9CA3AF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.root .itemPrice { flex: none; font-size: calc(9.5 * var(--u) * var(--menu-fit, 1)); line-height: calc(12 * var(--u)); font-weight: 700; color: #111827; white-space: nowrap; }
+/* landing-local-1: a name still too long at the smallest --menu-fit (text-fit.ts) takes two lines in place of its description — the same
+   height (2 × 12.6 vs 12.6 + 2 + 9 design px), so nothing moves */
+.root .menuItem[data-long] .itemName { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
+.root .menuItem[data-long] .itemDesc { display: none; }
+
+/* the dish screen — off the screen's end at the start: photo, name, price, three single collection times, "Place order · £8.50" */
+.root .dish { position: absolute; inset: 0; background: #FFFFFF; z-index: 1; box-shadow: calc(-8 * var(--u) * var(--dir)) 0 calc(16 * var(--u)) rgba(0, 0, 0, 0.08);
+  transform: translateX(calc(100% * var(--dir))); }
+.root .dishPhoto { position: absolute; inset-inline-start: calc(13 * var(--u)); top: calc(34 * var(--u)); width: calc(165 * var(--u)); height: calc(105 * var(--u)); border-radius: calc(8 * var(--u));
+  display: block; object-fit: cover; }
+.root .dishName, .root .dishDesc, .root .dishPrice, .root .collect { position: absolute; inset-inline-start: calc(13 * var(--u)); max-width: calc(165 * var(--u)); line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.root .dishName { top: calc(150 * var(--u)); font-size: calc(12.5 * var(--u)); font-weight: 700; color: #111827; }
+.root .dishDesc { top: calc(169 * var(--u)); font-size: calc(8 * var(--u)); color: #9CA3AF; }
+.root .dishPrice { top: calc(186 * var(--u)); font-size: calc(10.5 * var(--u)); font-weight: 700; color: #111827; }
+.root .collect { top: calc(213 * var(--u)); font-size: calc(8.5 * var(--u)); font-weight: 600; color: #111827; }
+.root .slot { position: absolute; inset-inline-start: calc(13 * var(--u)); top: calc((230 + var(--slot) * 37) * var(--u)); width: calc(165 * var(--u)); height: calc(30 * var(--u));
+  box-sizing: border-box; border: 1px solid #E5E7EB; border-radius: calc(6 * var(--u)); background: #FFFFFF; font-size: calc(9 * var(--u)); color: #4B5563; }
+.root .slotSel { position: absolute; inset: -1px; border: 1px solid var(--hero-orange); border-radius: inherit; background: #FFF4EC; opacity: 0; }   /* the selected look */
+.root .slotText { position: absolute; inset-inline-start: calc(9 * var(--u)); inset-inline-end: calc(6 * var(--u)); top: 0; height: 100%; display: grid; align-items: center; }
+.root .slotText > span { grid-area: 1 / 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.root .slotBold { font-weight: 600; color: #111827; opacity: 0; }
+.root .slot1 .slotSel, .root .slot1 .slotBold { opacity: 1; }
+/* landing-capture-1 (the v5 mockups): the third slot (17:45) is FULL from the start — as the feature cards' full slot: #F9FAFB, grey text,
+   a #F3F4F6 border, struck through. Never selected, never animated. */
+.root .slot3 { background: #F9FAFB; border-color: #F3F4F6; color: #9CA3AF; }
+.root .slot3 .slotText { text-decoration: line-through; }
+.root .slot1 .slotPlain { opacity: 0; }
+.root .addBtn { position: absolute; inset-inline-start: calc(13 * var(--u)); top: calc(346 * var(--u)); width: calc(165 * var(--u)); height: calc(32 * var(--u)); border-radius: calc(7 * var(--u));
+  background: var(--hero-orange); color: #FFFFFF; font-size: calc(10.5 * var(--u) * var(--add-fit, 1)); font-weight: 700; display: grid; place-items: center; }
+/* landing-local-1 (text-fit.ts): --title-fit / --add-fit shrink "Order from Forno Lupo" and "Place order · price" to their boxes; a label
+   still too long at the floor (the legal "order with obligation to pay" wordings) drops " · price" — the price is on the screen above */
+.root[data-add-short] .addPrice { display: none; }
+.root .addBtn > span { grid-area: 1 / 1; max-width: calc(155 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.root .addedLabel { opacity: 0; }
+
+/* the tap circles (decorative) */
+.root .tap { position: absolute; inset-inline-start: calc(83 * var(--u)); width: calc(26 * var(--u)); height: calc(26 * var(--u)); box-sizing: border-box; border-radius: 50%;
+  background: color-mix(in srgb, var(--hg-navy) 22%, transparent); border: calc(2 * var(--u)) solid rgba(255, 255, 255, 0.9); box-shadow: 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.2); opacity: 0; z-index: 4; pointer-events: none; }
+.root .tap1 { top: calc(352 * var(--u)); }
+.root .tap2 { top: calc(269 * var(--u)); }
+.root .tap3 { top: calc(349 * var(--u)); }
+
+/* ── THE ANIMATION (data-phase="go"), once: times from the start, as the brief ── */
+@media (prefers-reduced-motion: no-preference) {
+  /* 0.40–1.70 the menu scrolls up 78px */
+  .root[data-phase="go"] .menuList { animation: heroScroll 1.3s cubic-bezier(0.45, 0, 0.25, 1) 0.4s both; }
+  /* 1.80 a tap on the Margherita row, which tints briefly */
+  .root[data-phase="go"] .tap1 { animation: heroTap 0.55s ease-out 1.8s both; }
+  .root[data-phase="go"] .tapped::after { animation: heroPress 0.5s ease-out 1.85s both; }
+  /* 2.15–2.60 the dish screen slides in from the end; the menu shifts 30% behind it */
+  .root[data-phase="go"] .dish { animation: heroPushIn 0.45s cubic-bezier(0.3, 0, 0.2, 1) 2.15s both; }
+  .root[data-phase="go"] .menuScreen { animation: heroPushOut 0.45s cubic-bezier(0.3, 0, 0.2, 1) 2.15s both; }
+  /* 3.00 a tap on 17:30; 3.15 the selection moves from 17:15 to 17:30 */
+  .root[data-phase="go"] .tap2 { animation: heroTap 0.55s ease-out 3s both; }
+  .root[data-phase="go"] .slot1 .slotSel, .root[data-phase="go"] .slot1 .slotBold, .root[data-phase="go"] .slot2 .slotPlain { animation: heroFadeOut 0.25s ease-out 3.15s both; }
+  .root[data-phase="go"] .slot2 .slotSel, .root[data-phase="go"] .slot2 .slotBold, .root[data-phase="go"] .slot1 .slotPlain { animation: heroFadeIn 0.25s ease-out 3.15s both; }
+  /* 3.85 a tap on "Place order · £8.50"; 3.95 it presses; 4.05 "Order placed ✓"; 6.15 back */
+  .root[data-phase="go"] .tap3 { animation: heroTap 0.55s ease-out 3.85s both; }
+  .root[data-phase="go"] .addBtn { animation: heroPress2 0.3s ease-out 3.95s both; }
+  .root[data-phase="go"] .addLabel { animation: heroSwapOut 2.1s linear 4.05s both; }
+  .root[data-phase="go"] .addedLabel { animation: heroSwapIn 2.1s linear 4.05s both; }
+  /* 4.25–5.00 the ticket flies from the phone onto the new order's row and fades as it lands */
+  .root[data-phase="go"] .ticket { animation: heroFly 0.75s cubic-bezier(0.4, 0, 0.2, 1) 4.25s both; }
+  /* 4.75–5.15 the rows from 17:45 down slide down a row and the card extends by one row */
+  .root[data-phase="go"] .shift, .root[data-phase="go"] .cardFoot { animation: heroShift 0.4s cubic-bezier(0.4, 0, 0.2, 1) 4.75s both; }
+  .root[data-phase="go"] .card { animation: heroReveal 0.4s cubic-bezier(0.4, 0, 0.2, 1) 4.75s both; }
+  /* 4.95 the new row appears third, "New"; its tint fades 5.40–7.60 */
+  .root[data-phase="go"] .newRow { animation: heroFadeIn 0.3s ease-out 4.95s both; }
+  .root[data-phase="go"] .newRow::after { animation: heroFadeOut 2.2s ease-in 5.4s both; }
+  /* 5.05 Orders 5 → 6 and New 0 → 1 (both .count). Then still. */
+  .root[data-phase="go"] .countFrom { animation: heroFadeOut 0.25s ease-out 5.05s both; }
+  .root[data-phase="go"] .countTo { animation: heroFadeIn 0.25s ease-out 5.05s both; }
+}
+
+/* ── THE END FRAME (data-phase="end": reduced motion, Save-Data, 2G) ── */
+.root[data-phase="end"] .menuList { transform: translateY(calc(-78 * var(--u))); }
+.root[data-phase="end"] .menuScreen { transform: translateX(calc(-30% * var(--dir))); }
+.root[data-phase="end"] .dish { transform: none; }
+.root[data-phase="end"] .slot1 .slotSel, .root[data-phase="end"] .slot1 .slotBold, .root[data-phase="end"] .slot2 .slotPlain { opacity: 0; }
+.root[data-phase="end"] .slot2 .slotSel, .root[data-phase="end"] .slot2 .slotBold, .root[data-phase="end"] .slot1 .slotPlain { opacity: 1; }
+.root[data-phase="end"] .shift, .root[data-phase="end"] .cardFoot { transform: translateY(calc(var(--hd-row) * var(--u))); }
+.root[data-phase="end"] .card { clip-path: inset(0); }
+.root[data-phase="end"] .newRow { opacity: 1; }
+.root[data-phase="end"] .newRow::after { opacity: 0; }
+.root[data-phase="end"] .countFrom { opacity: 0; }
+.root[data-phase="end"] .countTo { opacity: 1; }
+
+@keyframes heroScroll { from { transform: translateY(0); } to { transform: translateY(calc(-78 * var(--u))); } }
+@keyframes heroTap { 0% { opacity: 0; transform: scale(0.6); } 30% { opacity: 1; transform: scale(1); } 55% { opacity: 1; transform: scale(0.85); } 100% { opacity: 0; transform: scale(1.1); } }
+@keyframes heroPress { 0%, 100% { opacity: 0; } 35% { opacity: 1; } }
+@keyframes heroPushIn { from { transform: translateX(calc(100% * var(--dir))); } to { transform: translateX(0); } }
+@keyframes heroPushOut { from { transform: translateX(0); } to { transform: translateX(calc(-30% * var(--dir))); } }
+@keyframes heroFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes heroFadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes heroPress2 { 0%, 100% { transform: none; } 40% { transform: scale(0.95); } }
+@keyframes heroSwapOut { 0% { opacity: 1; } 10%, 88% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes heroSwapIn { 0% { opacity: 0; } 10%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes heroFly {
+  0% { opacity: 0; transform: translate(calc(var(--hd-fly-x0) * var(--u) * var(--dir)), calc(var(--hd-fly-y0) * var(--u))) scale(0.8); }
+  15% { opacity: 1; transform: translate(calc(var(--hd-fly-x1) * var(--u) * var(--dir)), calc(var(--hd-fly-y1) * var(--u))) scale(1); }
+  80% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(0, 0) scale(0.96); }
+}
+@keyframes heroShift { from { transform: translateY(0); } to { transform: translateY(calc(var(--hd-row) * var(--u))); } }
+@keyframes heroReveal { from { clip-path: inset(0 0 calc(var(--hd-row) * var(--u)) 0); } to { clip-path: inset(0); } }
+
+/* ── PHONES (below 760px): the v3 mobile mockup — smaller words, a full-width button, the clock note, the trust card — and the NARROW
+   drawing (the v4 mobile mockup: 520 × 440, scaled to the content width) ── */
+@media (max-width: 759.98px) {
+  .root.root {
+    --hero-pad-top: 36px; --hero-pad-bottom: 48px; --hero-gutter: 20px;
+    --hero-pill-font: 12px; --hero-pill-pad-block: 4px; --hero-pill-pad-inline: 10px; --hero-pill-gap: 6px;
+    --hero-h1-gap: 18px; --hero-h1-size: 40px; --hero-h1-lh: 1.05; --hero-h1-ls: -0.045em;
+    --hero-sub-gap: 16px; --hero-sub-size: 16px;
+    --hero-cta-gap: 22px; --hero-cta-h: 54px; --hero-cta-font: 17px;
+    --hero-note-font: 13.5px; --hero-stage-gap: 28px; --hero-stage-max: none;
+    /* the narrow drawing, design px (landing-hero-4) */
+    --hd-w: 520; --hd-h: 440;
+    --hd-tablet-y: 38; --hd-tablet-w: 520; --hd-tablet-h: 364; --hd-tablet-r: 32;
+    --hd-bar-h: 40; --hd-logo-y: 12; --hd-tabs-x: 100; --hd-tabs-y: 9;
+    --hd-boxes-y: 50; --hd-list-w: 460; --hd-card-y: 98;   /* 460 = the screen's 492 less 16 each side */
+    --hd-row: 32; --hd-row-font: 10.5; --hd-row-pad: 10; --hd-pill-font: 9;
+    /* the five columns at x 10 / 52 / 150 / 290 / 380 of the card: shares of its 438 inner px */
+    --hd-cols: minmax(min-content, 42fr) minmax(0, 98fr) minmax(0, 140fr) minmax(0, 90fr) minmax(0, 68fr);
+    --hd-ticket-x: 110; --hd-ticket-y: 217;
+    --hd-fly-x0: 180; --hd-fly-y0: 142; --hd-fly-x1: 155; --hd-fly-y1: 130;
+    --hd-phone-x: 245; --hd-phone-y: 0;
+    background: radial-gradient(ellipse 360px 300px at 50% 0, var(--hero-glow), var(--hero-bg) 70%);
+  }
+  .root .ctaRow { width: 100%; flex-direction: column; gap: 16px; }
+  .root .cta { width: 100%; }
+  /* the 60-second note: a clock icon, then the whole note as one paragraph — CENTRED (Dominic, 9 Dec 2026), the clock leading its first
+     line inline, so it travels with the centred text; balanced so the lines are even */
+  .root .note { max-width: none; display: block; line-height: 1.45; color: #4B5563; text-align: center; text-wrap: balance; }
+  .root .noteIcon { display: inline-block; position: relative; width: 16px; height: 16px; margin-inline-end: 8px; vertical-align: -3px; box-sizing: border-box; border: 2px solid var(--hero-orange); border-radius: 50%; }
+  .root .noteText { display: inline; }
+  .root .noteIcon::before, .root .noteIcon::after { content: ""; position: absolute; inset-inline-start: 5px; bottom: 5px; background: var(--hero-orange); border-radius: 1px; }
+  .root .noteIcon::before { width: 1.5px; height: 4.5px; }   /* the clock's hands */
+  .root .noteIcon::after { width: 3.5px; height: 1.5px; }
+  .root .noteLead, .root .noteSmall { display: inline; color: inherit; }
+  /* the trust items: a white card — "🎁 First 3 months completely free, everything unlocked", then the two ticks */
+  .root .trust { margin-top: 18px; width: 100%; min-height: 0; padding: 16px 14px; border: 1px solid #EDE6DF; border-radius: 16px; background: #FFFFFF;
+    display: flex; flex-wrap: wrap; justify-content: center; column-gap: 18px; row-gap: 8px; font-size: 13px; line-height: 1.4; }   /* the ticks centred (Dominic, 9 Dec 2026) */
+  /* phones: "🎁 First 3 months…" may take two lines (Dominic, 9 Dec 2026: "on mobile 2 lines is fine but it should be centred") —
+     centred, balanced so no word is left alone on the second line */
+  .root .trustFree { flex-basis: 100%; font-size: 13.5px; font-weight: 700; color: #111827; text-align: center; text-wrap: balance; }
+  .root .gift { display: inline; }
+  .root .tick { color: var(--hero-orange); }
+}

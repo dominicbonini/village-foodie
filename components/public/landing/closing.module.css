@@ -1,0 +1,44 @@
+/* components/public/landing/closing.module.css — landing-page-2 (9 December 2026, docs/landing-page-2-report.md)
+   The closing panel (ClosingPanel.tsx), as closing-panel-design.png — WHITE again since 10 Dec 2026 (cream in landing-page-11; white
+   from 9 Dec, before that the design's cream-to-peach glow), the same on phones. Sizes as TOKENS; the landing type scale (section title 46 / 32, body 19 / 16, small 15). Colours: the one orange
+   and navy (landing-brand.css). 🔴 Scoped with two classes or more, so `.hg-landing`'s element rules never win. No animation. */
+
+.root.root {
+  --cl-text: #4B5563;
+  margin: 0; padding: 0; color: var(--cl-text); font-family: var(--body, system-ui, sans-serif); text-align: center;
+  background: #FFFFFF;   /* Dominic, 10 Dec 2026 (after landing-page-12): WHITE on phones and desktop (landing-page-11 had made it the landing's cream) */
+}
+.root .inner { box-sizing: border-box; max-width: 1000px; margin: 0 auto; padding: 120px 24px 112px;   /* top back to 120 (landing-page-11 had halved it to 56 while pricing and this panel shared the cream; white again, so a band edge separates them) */ display: flex; flex-direction: column; align-items: center; }
+.root .heading { margin: 0; font-family: var(--display, var(--body, system-ui, sans-serif)); font-size: 46px; font-weight: 800; line-height: 1.08; letter-spacing: -0.03em;
+  color: var(--hg-navy); text-align: center; text-wrap: balance; overflow-wrap: break-word; }
+.root .accent { color: var(--hg-orange); }
+.root .line { margin: 20px 0 0; max-width: 640px; font-size: 19px; line-height: 1.55; color: var(--cl-text); overflow-wrap: break-word; }
+/* 🔴 the orange button's text is 19px bold */
+.root .cta { margin: 36px 0 0; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 0 40px;
+  border: 0; border-radius: 32px; background: var(--hg-orange); color: #FFFFFF; font: inherit; font-size: 19px; font-weight: 700; line-height: 1.2; cursor: pointer;
+  box-shadow: 0 16px 30px -12px color-mix(in srgb, var(--hg-orange) 70%, transparent); }
+.root .cta:focus-visible { outline: 3px solid var(--hg-navy); outline-offset: 3px; }
+.root .trust { list-style: none; margin: 44px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; row-gap: 14px; }
+.root .item { margin: 0; display: flex; align-items: center; gap: 12px; padding: 0 24px; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--hg-navy); text-align: start; }
+.root .item + .item { border-inline-start: 1px solid #ECE6DF; }
+.root .item > span:last-child { max-width: 250px; text-align: center; }   /* centred within its item (Dominic, 9 Dec 2026) */   /* the long first item wraps inside itself, keeping the row of three (as the design) */
+.root .icon { flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--hg-orange) 12%, #FFFFFF);
+  color: var(--hg-orange); }
+.root .question { margin: 32px 0 0; font-size: 15px; line-height: 1.5; color: var(--cl-text); }
+.root .question a { font-weight: 700; color: var(--hg-orange); text-decoration: underline; text-underline-offset: 3px; }
+.root .question a:focus-visible { outline: 3px solid var(--hg-navy); outline-offset: 2px; border-radius: 2px; }
+
+/* ── PHONES (below 760px): the desktop colours; a full-width button; the trust items wrap, no dividers, small icons ── */
+@media (max-width: 759.98px) {
+  .root .inner { padding: 64px 20px 64px; }   /* top back to 64 (white again; landing-page-11 had cut it to 32) */
+  .root .heading { font-size: 32px; line-height: 1.1; }
+  .root .line { margin-top: 14px; font-size: 16px; line-height: 1.5; }
+  .root .cta { margin-top: 24px; width: 100%; min-height: 56px; padding: 0 20px; }
+  .root .trust { margin-top: 22px; column-gap: 18px; row-gap: 10px; }
+  .root .item { padding: 0; gap: 6px; font-size: 13px; }
+  .root .item + .item { border-inline-start: 0; }
+  .root .item > span:last-child { max-width: none; }
+  .root .icon { width: auto; height: auto; background: none; }
+  .root .icon svg { width: 16px; height: 16px; }
+  .root .question { margin-top: 22px; font-size: 14px; }
+}

@@ -19,7 +19,7 @@
 // "○ Translates when published". Counted on the server against the CURRENT English (lib/admin/faq-actions.ts
 // translationSummaries); refreshed after every save. The translator is .github/workflows/faq-translate.yml (hourly).
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type ReactNode } from 'react'
 import { nativeAuthHeader } from '@/lib/native/session'
 import { attemptCopy } from '@/lib/clipboard'
 import ConfirmDeleteDialog from '@/components/admin/ConfirmDeleteDialog'
@@ -72,9 +72,18 @@ function TokenText({ text, placeholder }: { text: string; placeholder: string })
     : <span key={i}>{part}</span>)}</>
 }
 
+/** faq-email-1: pasted text, as plain text — Windows / old Mac line breaks as \n, no-break and narrow no-break spaces as spaces,
+ *  zero-width characters dropped. Every other character (curly quotes, dashes, accents) is kept. */
+export const plainPaste = (text: string) => text.replace(/\r\n?/g, '\n').replace(/[  ]/g, ' ').replace(/[​-‍⁠﻿]/g, '')
+
 /* ── an answer box: the highlighted text at rest; a plain textarea while editing (saved on blur) ──
- * While editing, a mirror behind the transparent textarea colours the tokens in the SAME font, so the caret and the colour
- * always line up; the chips (a different font) are only drawn at rest. */
+ * While editing, a mirror behind the transparent textarea paints the text and colours the tokens in the SAME font, so the caret
+ * and the colour always line up; the chips (a different font) are only drawn at rest.
+ * 🔴 faq-email-1 (14 December 2026): the textarea and the mirror share the box's SHAPE (`frame`: width, border, padding, font,
+ * wrapping) but NOT its colours. Both used to carry the whole box (bg-white text-slate-900) plus bg-transparent text-transparent;
+ * in the stylesheet Tailwind puts bg-white after bg-transparent and text-transparent after text-slate-900, so the textarea came out
+ * an opaque white sheet with invisible text over the mirror — nothing showed while editing (Dominic, Safari, 14 December). Never put
+ * a colour from `frame`'s neighbours on the textarea: it must stay transparent. */
 function TokenField({ value, onChange, onCommit, placeholder, label, openSignal, big }: {
   value: string; onChange: (v: string) => void; onCommit: () => void; placeholder: string; label: string; openSignal?: number; big?: boolean
 }) {
@@ -85,7 +94,21 @@ function TokenField({ value, onChange, onCommit, placeholder, label, openSignal,
   const [signal, setSignal] = useState<number | undefined>(undefined)
   if (openSignal !== signal) { setSignal(openSignal); if (openSignal) setEditing(true) }
   useEffect(() => { if (editing) { const a = area.current; a?.focus(); a?.setSelectionRange(a.value.length, a.value.length) } }, [editing])
-  const box = `w-full rounded-lg border border-slate-200 bg-white px-3 py-2 ${big ? 'text-base' : 'text-sm'} leading-relaxed text-slate-900 whitespace-pre-wrap break-words`
+  const frame = `w-full rounded-lg border px-3 py-2 ${big ? 'text-base' : 'text-sm'} leading-relaxed whitespace-pre-wrap break-words`
+  const box = `${frame} border-slate-200 bg-white text-slate-900`
+  /** A paste goes in as plain text (plainPaste), through insertText so the browser's undo still works. */
+  const paste = (e: ClipboardEvent<HTMLTextAreaElement>) => {
+    const raw = e.clipboardData.getData('text/plain')
+    const text = plainPaste(raw)
+    if (text === raw) return   // nothing to tidy: the textarea's own paste (always plain text)
+    e.preventDefault()
+    const ta = e.currentTarget
+    if (!document.execCommand('insertText', false, text)) {
+      const { selectionStart: a, selectionEnd: b } = ta
+      ta.setRangeText(text, a, b, 'end')
+      onChange(ta.value)
+    }
+  }
   if (!editing) {
     return (
       <button type="button" aria-label={`Edit ${label}`} onClick={() => setEditing(true)}
@@ -96,16 +119,17 @@ function TokenField({ value, onChange, onCommit, placeholder, label, openSignal,
   }
   return (
     <div className="relative">
-      <div aria-hidden="true" className={`${box} min-h-[2.75rem] border-transparent`}>
+      <div aria-hidden="true" className={`${frame} min-h-[2.75rem] border-transparent bg-white text-slate-900`}>
         {value.split(TOKEN_SPLIT).map((part, i) => /^\{[^{}]*\}$/.test(part)
           ? <span key={i} className="rounded bg-orange-100 text-orange-700">{part}</span>
           : <span key={i}>{part}</span>)}{'\n'}
       </div>
       <textarea ref={area} aria-label={label} value={value} placeholder={placeholder}
         onChange={e => onChange(e.target.value)}
+        onPaste={paste}
         onBlur={() => { setEditing(false); onCommit() }}
         onKeyDown={e => { if (e.key === 'Escape') (e.target as HTMLTextAreaElement).blur() }}
-        className={`${box} absolute inset-0 h-full resize-none overflow-hidden bg-transparent text-transparent caret-slate-900 placeholder:text-slate-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200`} />
+        className={`${frame} absolute inset-0 h-full resize-none overflow-hidden border-slate-200 bg-transparent text-transparent caret-slate-900 placeholder:text-slate-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200`} />
     </div>
   )
 }

@@ -32,6 +32,7 @@ import '@/lib/i18n/catalog/comparison'
 import { StickyTableHead } from '@/components/StickyTableHead'   // compare-ux-1: the ONE sticky table header (shared with /features)
 import '../../../(site)/landing/landing.css'
 import './comparison.css'
+import { hatchgrabShareCard } from '@/lib/brand'
 
 // ── compare-cache-1 (Dominic, 27 November 2026; docs/compare-cache-1-report.md): CACHED FOR 30 DAYS, REFRESHED ON DEMAND ──────────
 // No longer force-dynamic. Each country's page renders on its first visit (no page is built ahead) and is then kept for 30 days, unless
@@ -76,9 +77,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     },
     openGraph: {
       type: 'article', siteName: 'HatchGrab', url, title, description, locale: r.input.settings.locale.replace('-', '_'),
-      images: [{ url: 'https://www.hatchgrab.com/logos/hatchgrab-share-card.png', width: 1200, height: 630, alt: 'HatchGrab' }],
+      images: [{ ...hatchgrabShareCard(), alt: 'HatchGrab' }],
     },
-    twitter: { card: 'summary_large_image', title, description, images: ['https://www.hatchgrab.com/logos/hatchgrab-share-card.png'] },
+    twitter: { card: 'summary_large_image', title, description, images: [hatchgrabShareCard().url] },
   }
 }
 

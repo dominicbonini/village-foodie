@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Privātuma politika
 
 **Pēdējoreiz atjaunināts:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Jūs varat bloķēt vai dzēst sīkdatnes savas pārlūkprogrammas iestatījumos
 
 **Ja izmēģināt HatchGrab demo**
 
-Kad jūs izveidojat demo HatchGrab tīmekļvietnē, mēs lūdzam jūsu e-pasta adresi. Mēs to izmantojam, lai nosūtītu jums saiti uz jūsu demo, un varam sazināties ar jums par HatchGrab iestatīšanu; mēs to darām, jo mūsu leģitīmajās interesēs ir sekot līdzi demo, ko jūs pieprasījāt. Ja atzīmējat „Laiku pa laikam sūtiet man HatchGrab padomus un jaunumus“, mēs, pamatojoties uz jūsu piekrišanu, laiku pa laikam sūtīsim jums arī padomus un jaunumus; jūs jebkurā laikā varat atteikties no to saņemšanas, un, ja to neatzīmējat, tas neietekmē jūsu demo.
+Jūs varat izmēģināt demo, nenorādot mums savu e-pasta adresi. Ja demo jūs mums norādāt savu e-pasta adresi, mēs to izmantojam, lai nosūtītu jums saiti uz jūsu demo, un varam sazināties ar jums par HatchGrab iestatīšanu; mēs to darām, jo mūsu leģitīmajās interesēs ir sekot līdzi demo, ko jūs pieprasījāt.
 
 Pēc jūsu demo mūsu dibinātājs var jums nosūtīt vienu e-pastu, lai pajautātu, vai jums ir kādi jautājumi.
 
 Mēs glabājam arī ēdienkarti, ko augšupielādējat (fotogrāfiju, PDF vai ielīmētu tekstu), un ēdienkarti, ko no tās nolasām. Mēs to nosūtām Google pakalpojumam Gemini, lai tas varētu nolasīt ēdienus un cenas, un mēs to glabājam, lai varētu pārbaudīt, cik labi tas izdevās, un palīdzēt jums, ja turpināsiet iestatīt HatchGrab. Tā tiek glabāta privāti; to var atvērt tikai HatchGrab darbinieki.
 
-Mēs dzēšam jūsu demo e-pasta adresi, ēdienkartes failu un pašu demo, kad demo derīguma termiņš beidzas: 24 stundas pēc tā izveides vai 14 dienas, ja lūdzat mums to saglabāt. Ja jūs nosūtāt mums jautājumu no demo, mēs to un jūsu e-pasta adresi glabājam tāpat kā jebkuru ziņu, kas nosūtīta, izmantojot saziņas veidlapu. Ja reģistrējaties, jūsu ēdienkarte tiek pārcelta uz jūsu kontu un no tā brīža piemēro jūsu konta privātuma noteikumus; demo ierakstu mēs glabājam līdz 30 dienām, lai ēdienkarti varētu pārcelt, un pēc tam to dzēšam.
+Mēs dzēšam jūsu demo e-pasta adresi, ēdienkartes failu un pašu demo, kad demo derīguma termiņš beidzas: 7 dienas pēc tā izveides vai 14 dienas, ja lūdzat mums to saglabāt. Ja jūs nosūtāt mums jautājumu no demo, mēs to un jūsu e-pasta adresi glabājam tāpat kā jebkuru ziņu, kas nosūtīta, izmantojot saziņas veidlapu. Ja reģistrējaties, jūsu ēdienkarte tiek pārcelta uz jūsu kontu un no tā brīža piemēro jūsu konta privātuma noteikumus; demo ierakstu mēs glabājam līdz 30 dienām, lai ēdienkarti varētu pārcelt, un pēc tam to dzēšam.
 
 Mēs glabājam vienkāršus skaitītājus par to, cik tālu demo nonāk, piemēram, „demo tika izveidots“ vai „tika veikts pasūtījums“. Tajos nav e-pasta adreses, un pēc jūsu demo dzēšanas tos vairs nevar saistīt ar jums.
 
@@ -156,7 +156,7 @@ Mūsu pakalpojumam augot, mēs varam pievienot pakalpojumu sniedzējus, tostarp 
 - **Grāmatvedības ieraksti:** vismaz sešus gadus no attiecīgā finanšu gada beigām un desmit gadus, ja to prasa tiesību akti.
 - **Saziņa ar atbalsta dienestu:** 24 mēnešus.
 - **Tehniskie un drošības žurnāli:** 90 dienas.
-- **Demo dati:** 24 stundas vai 14 dienas, ja lūdzat mums saglabāt jūsu demo; līdz 30 dienām, ja reģistrējaties no tā, vai demo, ko sagatavojam food truck, ar kuru esam sazinājušies (skatiet 5. sadaļu).
+- **Demo dati:** 7 dienas vai 14 dienas, ja lūdzat mums saglabāt jūsu demo; līdz 30 dienām, ja reģistrējaties no tā, vai demo, ko sagatavojam food truck, ar kuru esam sazinājušies (skatiet 5. sadaļu).
 
 Mūsu e-pasta pakalpojumu sniedzējs glabā piegādes žurnālus ierobežotu laiku saskaņā ar savu datu glabāšanas politiku.
 

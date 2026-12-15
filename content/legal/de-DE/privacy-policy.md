@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Datenschutzerklärung
 
 **Zuletzt aktualisiert:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Sie können Cookies in Ihren Browsereinstellungen blockieren oder löschen; Teil
 
 **Wenn Sie die HatchGrab-Demo ausprobieren**
 
-Wenn Sie auf der HatchGrab-Website eine Demo erstellen, fragen wir nach Ihrer E-Mail-Adresse. Wir verwenden sie, um Ihnen einen Link zu Ihrer Demo zu senden, und können Sie wegen der Einrichtung von HatchGrab kontaktieren; das tun wir, weil es in unserem berechtigten Interesse liegt, bei einer von Ihnen angeforderten Demo nachzufassen. Wenn Sie „Senden Sie mir gelegentlich Tipps und Neuigkeiten von HatchGrab“ ankreuzen, senden wir Ihnen auf Grundlage Ihrer Einwilligung außerdem gelegentlich Tipps und Neuigkeiten; Sie können sich jederzeit abmelden, und wenn Sie das Kästchen nicht ankreuzen, hat das keine Auswirkung auf Ihre Demo.
+Sie können die Demo ausprobieren, ohne uns Ihre E-Mail-Adresse zu geben. Wenn Sie uns in der Demo Ihre E-Mail-Adresse geben, verwenden wir sie, um Ihnen einen Link zu Ihrer Demo zu senden, und können Sie wegen der Einrichtung von HatchGrab kontaktieren; das tun wir, weil es in unserem berechtigten Interesse liegt, bei einer von Ihnen angeforderten Demo nachzufassen.
 
 Nach Ihrer Demo sendet Ihnen unser Gründer möglicherweise eine einzige E-Mail, um sich zu erkundigen, ob Sie noch Fragen haben.
 
 Wir speichern außerdem die Speisekarte, die Sie hochladen (ein Foto, ein PDF oder eingefügter Text), und die Speisekarte, die wir daraus auslesen. Wir senden sie an den Gemini-Dienst von Google, damit dieser die Gerichte und Preise auslesen kann, und wir bewahren sie auf, um prüfen zu können, wie gut das funktioniert hat, und um Ihnen zu helfen, wenn Sie HatchGrab anschließend einrichten. Sie wird vertraulich gespeichert; nur HatchGrab-Mitarbeiter können sie öffnen.
 
-Wir löschen Ihre Demo-E-Mail-Adresse, die Speisekartendatei und die Demo selbst, wenn die Demo abläuft: 24 Stunden nach ihrer Erstellung oder nach 14 Tagen, wenn Sie uns bitten, sie aufzubewahren. Wenn Sie uns aus der Demo eine Frage senden, bewahren wir sie und Ihre E-Mail-Adresse wie jede Nachricht über das Kontaktformular auf. Wenn Sie sich registrieren, wird Ihre Speisekarte in Ihr Konto übernommen, und ab dann gelten die Datenschutzbestimmungen Ihres Kontos; den Demo-Datensatz bewahren wir bis zu 30 Tage lang auf, damit die Speisekarte übernommen werden kann, und löschen ihn dann.
+Wir löschen Ihre Demo-E-Mail-Adresse, die Speisekartendatei und die Demo selbst, wenn die Demo abläuft: 7 Tage nach ihrer Erstellung oder nach 14 Tagen, wenn Sie uns bitten, sie aufzubewahren. Wenn Sie uns aus der Demo eine Frage senden, bewahren wir sie und Ihre E-Mail-Adresse wie jede Nachricht über das Kontaktformular auf. Wenn Sie sich registrieren, wird Ihre Speisekarte in Ihr Konto übernommen, und ab dann gelten die Datenschutzbestimmungen Ihres Kontos; den Demo-Datensatz bewahren wir bis zu 30 Tage lang auf, damit die Speisekarte übernommen werden kann, und löschen ihn dann.
 
 Wir führen einfache Zählungen darüber, wie weit Demos kommen, etwa „eine Demo wurde erstellt“ oder „eine Bestellung wurde aufgegeben“. Sie enthalten keine E-Mail-Adresse und können, sobald Ihre Demo gelöscht ist, nicht mehr mit Ihnen in Verbindung gebracht werden.
 
@@ -156,7 +156,7 @@ Wenn unser Dienst wächst, können wir weitere Anbieter hinzufügen, darunter ei
 - **Buchhaltungsunterlagen:** mindestens sechs Jahre ab dem Ende des betreffenden Geschäftsjahres und zehn Jahre, soweit das Gesetz dies vorschreibt.
 - **Support-Korrespondenz:** 24 Monate.
 - **Technische und Sicherheitsprotokolle:** 90 Tage.
-- **Demo-Daten:** 24 Stunden oder 14 Tage, wenn Sie uns bitten, Ihre Demo aufzubewahren; bis zu 30 Tage, wenn Sie sich daraus registrieren, oder bei Demos, die wir für einen von uns kontaktierten Foodtruck vorbereiten (siehe Abschnitt 5).
+- **Demo-Daten:** 7 Tage oder 14 Tage, wenn Sie uns bitten, Ihre Demo aufzubewahren; bis zu 30 Tage, wenn Sie sich daraus registrieren, oder bei Demos, die wir für einen von uns kontaktierten Foodtruck vorbereiten (siehe Abschnitt 5).
 
 Unser E-Mail-Anbieter bewahrt Zustellprotokolle nach seiner eigenen Aufbewahrungsrichtlinie für eine begrenzte Zeit auf.
 

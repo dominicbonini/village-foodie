@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:70590a15e3d331f2dff360bc3f4da7c2ff3aa21e1cd062682607b411de51761d -->
+<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
 # Politica de confidențialitate
 
 **Ultima actualizare:** {{LAST_UPDATED}}
@@ -101,13 +101,13 @@ Puteți bloca sau șterge cookie-urile din setările browserului, deși unele p�
 
 **Dacă încercați demo-ul HatchGrab**
 
-Atunci când construiți un demo de pe site-ul HatchGrab, vă cerem adresa de e-mail. O utilizăm pentru a vă trimite un link către demo-ul dumneavoastră și vă putem contacta în legătură cu configurarea HatchGrab; facem acest lucru deoarece avem un interes legitim să dăm curs unui demo pe care l-ați solicitat. Dacă bifați „Trimiteți-mi din când în când sfaturi și noutăți de la HatchGrab”, vă vom trimite și sfaturi și noutăți ocazionale, pe baza consimțământului dumneavoastră; vă puteți dezabona în orice moment, iar faptul că nu bifați această opțiune nu afectează demo-ul dumneavoastră.
+Puteți încerca demo-ul fără să ne dați adresa de e-mail. Dacă ne dați adresa de e-mail în demo, o utilizăm pentru a vă trimite un link către demo-ul dumneavoastră și vă putem contacta în legătură cu configurarea HatchGrab; facem acest lucru deoarece avem un interes legitim să dăm curs unui demo pe care l-ați solicitat.
 
 După demo, fondatorul nostru vă poate trimite un singur e-mail pentru a afla dacă aveți întrebări.
 
 Păstrăm, de asemenea, meniul pe care îl încărcați (o fotografie, un PDF sau un text lipit) și meniul pe care îl citim din acesta. Îl trimitem serviciului Gemini al Google, pentru ca acesta să poată citi preparatele și prețurile, și îl păstrăm pentru a putea verifica cât de bine a funcționat acest lucru și pentru a vă ajuta dacă veți configura ulterior HatchGrab. Este stocat în mod privat; doar personalul HatchGrab îl poate deschide.
 
-Ștergem adresa de e-mail folosită pentru demo, fișierul meniului și demo-ul propriu-zis la expirarea demo-ului: la 24 de ore după ce îl construiți sau la 14 zile, dacă ne cereți să îl păstrăm. Dacă ne trimiteți o întrebare din demo, o păstrăm, împreună cu adresa dumneavoastră de e-mail, ca pe orice mesaj trimis prin formularul de contact. Dacă vă înregistrați, meniul dumneavoastră este mutat în contul dumneavoastră, iar de atunci încolo se aplică termenii de confidențialitate ai contului dumneavoastră; păstrăm înregistrarea demo-ului timp de până la 30 de zile, pentru ca meniul să poată fi mutat, apoi o ștergem.
+Ștergem adresa de e-mail folosită pentru demo, fișierul meniului și demo-ul propriu-zis la expirarea demo-ului: la 7 zile după ce îl construiți sau la 14 zile, dacă ne cereți să îl păstrăm. Dacă ne trimiteți o întrebare din demo, o păstrăm, împreună cu adresa dumneavoastră de e-mail, ca pe orice mesaj trimis prin formularul de contact. Dacă vă înregistrați, meniul dumneavoastră este mutat în contul dumneavoastră, iar de atunci încolo se aplică termenii de confidențialitate ai contului dumneavoastră; păstrăm înregistrarea demo-ului timp de până la 30 de zile, pentru ca meniul să poată fi mutat, apoi o ștergem.
 
 Păstrăm numărători simple privind cât de departe ajung demo-urile, cum ar fi „a fost construit un demo” sau „a fost plasată o comandă”. Acestea nu conțin nicio adresă de e-mail și, odată ce demo-ul dumneavoastră este șters, nu mai pot fi asociate cu dumneavoastră.
 
@@ -156,7 +156,7 @@ Pe măsură ce serviciul nostru se extinde, putem adăuga furnizori, inclusiv un
 - **Evidențele contabile:** cel puțin șase ani de la sfârșitul exercițiului financiar respectiv și zece ani în cazurile în care legea impune acest lucru.
 - **Corespondența de asistență:** 24 de luni.
 - **Jurnalele tehnice și de securitate:** 90 de zile.
-- **Datele demo-ului:** 24 de ore sau 14 zile, dacă ne cereți să vă păstrăm demo-ul; până la 30 de zile, dacă vă înregistrați pornind de la acesta, sau pentru demo-urile pe care le pregătim pentru un food truck pe care l-am contactat (consultați secțiunea 5).
+- **Datele demo-ului:** 7 zile sau 14 zile, dacă ne cereți să vă păstrăm demo-ul; până la 30 de zile, dacă vă înregistrați pornind de la acesta, sau pentru demo-urile pe care le pregătim pentru un food truck pe care l-am contactat (consultați secțiunea 5).
 
 Furnizorul nostru de e-mail păstrează jurnalele de livrare pentru o perioadă limitată, conform propriei politici de păstrare.
 

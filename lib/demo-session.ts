@@ -9,8 +9,9 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { isDemoIdentifier } from '@/lib/demo'
 import { createSlug } from '@/lib/utils'
 
-/** No email given — spec §7. Short, because an abandoned demo is worth nothing to anyone. */
-export const RETENTION_NO_EMAIL_HOURS = 24
+/** No email given — spec §7. demo-v3-1 (14 December 2026, Dominic): 7 days (was 24 hours) — the email moved from before the build
+ *  to the end of the demo, so most demos now have none; a week gives the visitor time to come back to it. */
+export const RETENTION_NO_EMAIL_HOURS = 168
 /** Email given — spec §7. Stated explicitly in the return-link email, so it is a promise. */
 export const RETENTION_WITH_EMAIL_DAYS = 14
 /** An OUTREACH demo — built by the admin for a named prospect (demo_sessions.discovery_truck_id set).
@@ -138,7 +139,8 @@ export async function touchDemoSession(
   }
 }
 
-/** demo-2: the email a landing-page visitor gives BEFORE the build, and their choice about tips and news. */
+/** demo-2: the email a landing-page visitor gave BEFORE the build, and their choice about tips and news. demo-v3-1 (14 December 2026):
+ *  given at the END of the demo now ("Email me the link", /api/demo/walkthrough), with no tips box (marketingOptIn false). */
 export const DEMO_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export const isDemoEmail = (v: unknown): v is string => typeof v === 'string' && v.trim().length <= 320 && DEMO_EMAIL_RE.test(v.trim())
 
@@ -146,7 +148,7 @@ export const isDemoEmail = (v: unknown): v is string => typeof v === 'string' &&
  * demo-2: stores the visitor's email (`visitor_email`, with `email_given_at`) and the tips-and-news choice
  * (`marketing_opt_in`, with `marketing_opt_in_at` when ticked) on the demo's session.
  * 🔴 IT DOES NOT TOUCH `email` OR `expires_at`. Giving an address to be sent the link is not asking to keep the demo:
- * the privacy text promises deletion after 24 hours unless they ask to keep it ("Save my menu" → `saveDemoEmail`).
+ * the privacy text promises deletion after 7 days unless they ask to keep it ("Save my menu" → `saveDemoEmail`).
  * Best-effort: before 20261052 the columns do not exist, and the demo must still build — returns false and logs.
  */
 export async function recordDemoVisitorEmail(

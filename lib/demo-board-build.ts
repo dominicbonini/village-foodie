@@ -1,10 +1,12 @@
 // lib/demo-board-build.ts — THE ONE OWNER OF THE DEMO'S BROWSER STATE (demo-2, 30 October 2026; docs/demo-2-report.md).
 //
 // ── WHAT IT HOLDS NOW ────────────────────────────────────────────────────────────────────────────────
-// The demo walkthrough (/try/<slug>) needs two things to survive a reload of THIS tab and nothing more:
+// The demo walkthrough (/try/<slug>) needs three things to survive a reload of THIS tab and nothing more:
 //   • which orders THIS visitor placed — the kitchen screen shows those and only those (`hg_demo_walk_orders_<slug>`);
-//   • the email they typed before the build, so "Start free" can prefill it (`hg_demo_walk_email_<slug>`).
-// Both live in sessionStorage, keyed on the demo's SLUG (the walkthrough never holds the dashboard token): they survive
+//   • the email they gave, so "Start free" and Questions? can prefill it (`hg_demo_walk_email_<slug>`) — typed into "Email me the link" at the
+//     end of the demo since demo-v3-1 (14 December 2026; before the build until then);
+//   • demo-v3-1: this run's extra order ("Sam") and the visitor order it followed (`hg_demo_walk_companion_<slug>`).
+// All live in sessionStorage, keyed on the demo's SLUG (the walkthrough never holds the dashboard token): they survive
 // a reload of the tab and die with it, so nothing is left behind on a shared computer, and a person who opens the
 // emailed link on another device simply starts without them (an empty kitchen, an empty email box) — never with
 // someone else's.
@@ -19,6 +21,7 @@
 
 const walkOrdersKey = (slug: string) => `hg_demo_walk_orders_${slug}`
 const emailKey = (slug: string) => `hg_demo_walk_email_${slug}`
+const companionKey = (slug: string) => `hg_demo_walk_companion_${slug}`
 /** The retired names — kept only so they can be cleared. */
 export const RETIRED_DEMO_FLAG_KEYS = (token: string) => [`hg_demo_welcome_${token}`, `hg_demo_seen_orders_${token}`]
 
@@ -41,10 +44,38 @@ export function addDemoWalkOrder(slug: string, orderKey: string): void {
     sessionStorage.setItem(walkOrdersKey(slug), JSON.stringify(keys.slice(-MAX_ORDERS)))
   } catch { /* private mode — the kitchen shows the order in this page's memory only */ }
 }
-/** Forgets the placed orders — after a restart wiped them on the server. */
+/** Forgets the placed orders — after a restart wiped them on the server. (demo-v3-1: and the extra order's record with them.) */
 export function clearDemoWalkOrders(slug: string): void {
   if (typeof window === 'undefined') return
   try { sessionStorage.removeItem(walkOrdersKey(slug)) } catch { /* private mode */ }
+  try { sessionStorage.removeItem(companionKey(slug)) } catch { /* private mode */ }
+}
+
+// ── demo-v3-1 (14 December 2026): the walkthrough's one extra order ("Sam", lib/demo-companion.ts) ─────────────────────────────
+// { after: the visitor's order it follows, key: its own order key (null once cleared) }. One per run: "Try another order" /
+// "Order again" clear it (the key leaves this tab's orders; `after` stays, so the SAME visitor order never gets a second one), and the
+// visitor's next order starts the next run.
+export type DemoCompanion = { after: string; key: string | null }
+export function demoCompanion(slug: string): DemoCompanion | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const v = JSON.parse(sessionStorage.getItem(companionKey(slug)) ?? 'null')
+    return v && typeof v.after === 'string' ? { after: v.after, key: typeof v.key === 'string' ? v.key : null } : null
+  } catch { return null }
+}
+export function setDemoCompanion(slug: string, rec: DemoCompanion): void {
+  if (typeof window === 'undefined') return
+  try { sessionStorage.setItem(companionKey(slug), JSON.stringify(rec)) } catch { /* private mode */ }
+}
+/** "Try another order" / "Order again": the extra order leaves this tab's board; the next order the visitor places gets a fresh one. */
+export function clearDemoCompanion(slug: string): void {
+  if (typeof window === 'undefined') return
+  const rec = demoCompanion(slug)
+  if (!rec) return
+  if (rec.key) {
+    try { sessionStorage.setItem(walkOrdersKey(slug), JSON.stringify(demoWalkOrders(slug).filter(k => k !== rec.key))) } catch { /* private mode */ }
+  }
+  setDemoCompanion(slug, { after: rec.after, key: null })
 }
 
 /** The email this browser typed before building this demo (for the "Start free" prefill), or ''. */
