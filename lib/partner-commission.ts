@@ -6,7 +6,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { commissionByMonth, ledger, type PlanFeePaid } from '@/lib/partner-codes'
 
 export interface CodeLedger {
-  codeId: string; code: string; trucks: { id: string; name: string; signedUpAt: string }[]
+  codeId: string; code: string; trucks: { id: string; name: string; signedUpAt: string; adminAttachedAt?: string | null }[]
   owed: ReturnType<typeof commissionByMonth>
 }
 export interface PartnerLedger {
@@ -49,12 +49,25 @@ export async function partnerLedger(supabase: SupabaseClient, partnerId: string)
     }
   }
   const signupAt = Object.fromEntries(truckRows.map(t => [t.id, t.created_at]))
+  // partner-code-admin-1: a truck attached to its code in Admin (truck_partner_code_changes) is marked so on the code card. Best
+  // effort — the ledger itself never depends on the log.
+  const adminAt = new Map<string, string>()
+  if (truckRows.length) {
+    const { data: logs, error: lErr } = await supabase.from('truck_partner_code_changes').select('truck_id, new_code_id, changed_at')
+      .in('truck_id', truckRows.map(t => t.id)).order('changed_at', { ascending: false })
+    if (!lErr) for (const l of (logs ?? []) as { truck_id: string; new_code_id: string | null; changed_at: string }[]) {
+      if (adminAt.has(l.truck_id)) continue
+      adminAt.set(l.truck_id, '')   // the newest row only
+      const t = truckRows.find(x => x.id === l.truck_id)
+      if (t && l.new_code_id === t.referred_partner_code_id) adminAt.set(l.truck_id, l.changed_at)
+    }
+  }
   const codesOut: CodeLedger[] = codeRows.map(c => {
     const mine = truckRows.filter(t => t.referred_partner_code_id === c.id)
     const ids = new Set(mine.map(t => t.id))
     return {
       codeId: c.id, code: c.code,
-      trucks: mine.map(t => ({ id: t.id, name: t.name, signedUpAt: t.created_at })),
+      trucks: mine.map(t => ({ id: t.id, name: t.name, signedUpAt: t.created_at, adminAttachedAt: adminAt.get(t.id) || null })),
       owed: commissionByMonth(paid.filter(p => ids.has(p.truckId)), signupAt, { pctYear1: Number(c.pct_year1), pctYear2: Number(c.pct_year2) }),
     }
   })

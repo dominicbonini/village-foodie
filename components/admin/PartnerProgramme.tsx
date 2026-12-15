@@ -111,7 +111,7 @@ export function PartnersTable({ rows, overview, selectedId, onOpen }: {
 
 // ── a code card ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 export function CodeCard({ code, partnerName, uses, trucks, owedThisMonth, plans }: {
-  code: CodeRow; partnerName: string; uses: number; trucks?: { id: string; name: string }[]; owedThisMonth?: string; plans?: { key: string; name: string }[]
+  code: CodeRow; partnerName: string; uses: number; trucks?: { id: string; name: string; adminAttachedAt?: string | null }[]; owedThisMonth?: string; plans?: { key: string; name: string }[]
 }) {
   return (
     <div className="border border-slate-200 rounded-xl p-3 bg-white text-[12px]" data-code-card>
@@ -124,7 +124,10 @@ export function CodeCard({ code, partnerName, uses, trucks, owedThisMonth, plans
         <dt className="text-slate-500">Deal</dt><dd>{dealOf(code, plans)}</dd>
         <dt className="text-slate-500">Commission</dt><dd>{pct(code.pct_year1)} of plan fees in year 1{Number(code.pct_year2) > 0 ? `, ${pct(code.pct_year2)} in year 2` : ''}</dd>
         <dt className="text-slate-500">Valid</dt><dd>{code.valid_until ? `until ${code.valid_until}` : 'no end date'} · {uses} use{uses === 1 ? '' : 's'}{code.max_uses ? ` of ${code.max_uses}` : ''}</dd>
-        <dt className="text-slate-500">Trucks</dt><dd>{trucks === undefined ? '…' : trucks.length ? trucks.map(t => t.name).join(', ') : 'none yet'}</dd>
+        <dt className="text-slate-500">Trucks</dt><dd data-code-trucks>{trucks === undefined ? '…' : trucks.length ? trucks.map(t => t.adminAttachedAt
+          // partner-code-admin-1: attached in Admin › Trucks › Edit (attribution only; not a signup use)
+          ? `${t.name} (Admin, ${new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short' }).format(new Date(t.adminAttachedAt))})`
+          : t.name).join(', ') : 'none yet'}</dd>
         <dt className="text-slate-500">Owed this month</dt><dd>{owedThisMonth ?? '…'}</dd>
       </dl>
     </div>
@@ -280,7 +283,7 @@ export function ImportPanel({ onDone }: { onDone: () => void }) {
 }
 
 // ── a partner's programme box and ledger ─────────────────────────────────────────────────────────────────────────────────
-interface Ledger { codes: { codeId: string; code: string; trucks: { id: string; name: string }[] }[]
+interface Ledger { codes: { codeId: string; code: string; trucks: { id: string; name: string; adminAttachedAt?: string | null }[] }[]
   months: { month: string; currency: string; owedMinor: number; paidMinor: number; outstandingMinor: number }[] }
 const money = (minor: number, currency: string) => new Intl.NumberFormat('en-GB', { style: 'currency', currency }).format(minor / 100)
 
