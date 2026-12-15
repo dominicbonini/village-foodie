@@ -23,6 +23,9 @@
 //                                "plan:ipad_kds;flag:ios") — the ONE source for the app rows
 //   price:<monthly|perorder|cardfee|term|setup|trial_months>   plan_prices, the card rate and the plans' trial (lib/comparison.ts)
 //   fixed:<yes|no|partial>[:note]  a fixed answer; with ":note", its note is the message comparison.features.<key>.ours
+//   note                         with plan:… (plan-features-1b, Dominic): keep the row's own note (comparison.features.<key>.ours)
+//                                beside the plan answer — "Yes, from Pro; in the iPad and Android app; printer not supplied",
+//                                or the note alone where every plan has it ("plan:ticket_printing;note")
 //   country:tips | country:service_fee   whether the country lets a truck take tips / pass a service fee to the customer
 //                                (lib/order-charge-rules.ts and the Charges card: countryCharges below)
 //   soon                         "Coming soon" — never "Yes"
@@ -151,7 +154,7 @@ export interface OurAnswer {
   badge: 'yes' | 'no' | 'partial' | 'soon' | 'confirm'
   /** What the note says: plan names ("from Pro"), the country's app flag is off, the fixed answer's message, coming soon,
    *  or a price the comparison builder writes. */
-  note: { kind: 'plans'; plans: string[] } | { kind: 'flagOff'; app: 'ios' | 'android' } | { kind: 'message' } | { kind: 'soon' } | { kind: 'price'; price: PriceKind } | null
+  note: { kind: 'plans'; plans: string[]; message?: true } | { kind: 'flagOff'; app: 'ios' | 'android' } | { kind: 'message' } | { kind: 'soon' } | { kind: 'price'; price: PriceKind } | null
 }
 export interface OurContext {
   catalog: PlanCatalog; appFlags: { ios: boolean; android: boolean }
@@ -170,11 +173,11 @@ const parts = (src: string) => src.split(';').map(s => s.trim()).filter(Boolean)
 /** Is the source in the grammar above? (The importer and the Add feature form check it.) */
 export function sourceProblem(src: string): string | null {
   for (const p of parts(src)) {
-    if (p === 'builtin' || p === 'soon' || p === 'confirm' || p === 'flag:ios' || p === 'flag:android' || p === 'country:tips' || p === 'country:service_fee') continue
+    if (p === 'builtin' || p === 'soon' || p === 'confirm' || p === 'note' || p === 'flag:ios' || p === 'flag:android' || p === 'country:tips' || p === 'country:service_fee') continue
     if (/^fixed:(yes|no|partial)(:note)?$/.test(p)) continue
     if (/^price:(monthly|perorder|cardfee|term|setup|trial_months)$/.test(p)) continue
     if (/^plan:[a-z_]+(\+[a-z_]+)*$/.test(p)) continue
-    return `"${p}" is not a HatchGrab source (plan:<switch>, builtin, flag:ios|android, price:<kind>, fixed:<yes|no|partial>[:note], country:tips|service_fee, soon, confirm).`
+    return `"${p}" is not a HatchGrab source (plan:<switch>[;note], builtin, flag:ios|android, price:<kind>, fixed:<yes|no|partial>[:note], country:tips|service_fee, soon, confirm).`
   }
   return parts(src).length ? null : 'The HatchGrab source is empty.'
 }
@@ -205,8 +208,9 @@ export function ourAnswer(f: Pick<ComparisonFeature, 'hatchgrabSource'>, ctx: Ou
   const app = ps.includes('flag:ios') ? 'ios' : ps.includes('flag:android') ? 'android' : null
   if (!has.length && pub.length) return { value: 'no', badge: 'no', note: null }
   if (app && !(app === 'ios' ? ctx.appFlags.ios : ctx.appFlags.android)) return { value: 'no', badge: 'no', note: { kind: 'flagOff', app } }
-  if (pub.length && has.length < pub.length) return { value: 'yes', badge: 'yes', note: { kind: 'plans', plans: [has[0].name] } }
-  return { value: 'yes', badge: 'yes', note: null }
+  const keepNote = ps.includes('note')   // plan-features-1b: the row's own note travels with the plan answer
+  if (pub.length && has.length < pub.length) return { value: 'yes', badge: 'yes', note: { kind: 'plans', plans: [has[0].name], ...(keepNote ? { message: true as const } : {}) } }
+  return { value: 'yes', badge: 'yes', note: keepNote ? { kind: 'message' } : null }
 }
 
 // ── words ────────────────────────────────────────────────────────────────────────────────────────────────────────────

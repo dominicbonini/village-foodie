@@ -288,7 +288,9 @@ const { A, B, C, PA, PB, PC, comp, plan, entry } = F
       && js.rows.every(r => r.cells.every(c => new RegExp(`data-row="${r.key}"`).test(pubTable))) && cells.some(c => pubTable.includes(CLS[c.value] || 'x')), cells.filter(c => !((!c.note || pubTable.includes(`>${c.note}</`)) && pubTable.includes(`href="${c.source}"`))).slice(0, 3))
     t('HatchGrab\'s "Nein" rows appear like any other (hardware, card reader, delivery, PayPal, a certified till)', ['hardware', 'terminal', 'delivery', 'paypal', 'fiscal'].every(k => js.rows.find(r => r.key === k).cells[0].value === 'no')
       && js.rows.find(r => r.key === 'hardware').cells[0].text === 'Nein, eigene Geräte nutzen' && js.rows.find(r => r.key === 'delivery').cells[0].text === 'Nein, nur Abholung')
-    t('the answers confirmed from the code: printed tickets "Ja, in der iPad- und Android-App; Drucker nicht enthalten", offline "Teilweise"', js.rows.find(r => r.key === 'tickets').cells[0].text === 'Ja, in der iPad- und Android-App; Drucker nicht enthalten'
+    // ⚠️ RE-PINNED (plan-features-1/-1b, 15 December 2026, Dominic): printed tickets reads the plan switch now (Pro and Unlimited only)
+    // and keeps its note — "Ja, ab Pro; in der iPad- und Android-App; Drucker nicht enthalten".
+    t('the answers confirmed from the code: printed tickets "Ja, ab Pro; in der iPad- und Android-App; Drucker nicht enthalten" (plan-features-1b), offline "Teilweise"', js.rows.find(r => r.key === 'tickets').cells[0].text === 'Ja, ab Pro; in der iPad- und Android-App; Drucker nicht enthalten'
       && js.rows.find(r => r.key === 'offline').cells[0].value === 'partial')
     // Every amount carries its unit and period (no bare numbers): money and percentages, in each cell / line / sentence.
     const AMOUNT = /\d[\d.,   ]*\s?(€|EUR|%)|€\s?\d/

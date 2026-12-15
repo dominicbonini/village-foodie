@@ -1,8 +1,11 @@
 'use client'
 // Kitchen ticket printing — lives in the dashboard "Settings" tab. THREE gates:
 //   1. iPad NATIVE only (renders null on web / in a browser) — printing is an app feature.
-//   2. the 'ticket_printing' Feature via canAccess — every plan has it since plans-data-model Stage A (19 October
-//      2026); only a per-truck override can switch it off, and then the card renders null. SILENT — no badge, no copy.
+//   2. the 'ticket_printing' Feature via canAccess. plan-features-1 (15 December 2026): Pro and Unlimited only (public.plan_features
+//      switches it off for Pay as you go; the free trial keeps it). Off because of the PLAN → the one upgrade prompt
+//      (components/PlanPrompt.tsx: "Kitchen ticket printing is included on Pro and Unlimited." + the existing upgrade link) and the
+//      dashboard's print watcher does not run — printing simply stops, nothing on screen during service. Off because of a per-truck
+//      OVERRIDE → the card renders null. SILENT — no badge, no copy.
 //   3. PER-DEVICE — the printer is paired to THIS iPad (BT is device-bound), so the connect/settings state is
 //      keyed on this device. A second device shows its OWN state (it can't drive the first's printer).
 // An On/Off master toggle (hg_print_enabled) enables the feature per device; when off the card collapses to

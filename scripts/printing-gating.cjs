@@ -65,7 +65,9 @@ console.log('\n── canAccess(ticket_printing) for the LIVE Pizzeria Gusto sha
   // ⚠️ RE-PINNED (Stage A2): the seed switches ticket_printing off for NO plan, so an ENDED trial (→ payg, with payg's
   // switches) still prints; the plan arm is proved with a plan switch that says no.
   const ended = { ...gusto, trial_expires_at: '2026-01-01T00:00:00+00:00' }
-  check(P.effectivePlan(ended, CATALOG, NOW).plan.key === 'payg' && P.truckCan(ended, CATALOG, 'ticket_printing', NOW) === true, 'an ENDED trial → payg, and payg keeps ticket_printing (no seed row switches it off)')
+  // ⚠️ RE-PINNED (plan-features-1, 15 December 2026, Dominic): kitchen ticket printing is on Pro and Unlimited only —
+  // migration 20261160 switches it OFF for payg, so an ENDED trial (→ payg) no longer prints; the watcher just doesn't start.
+  check(P.effectivePlan(ended, CATALOG, NOW).plan.key === 'payg' && P.truckCan(ended, CATALOG, 'ticket_printing', NOW) === false, 'an ENDED trial → payg, and payg has NO ticket_printing (20261160, plan-features-1)')
   const planOff = () => false, planOn = () => true
   check(F.canAccess('ticket_printing', {}, planOff) === false && F.featureBlock('ticket_printing', {}, planOff) === 'plan', "a plan that switches ticket_printing off → false, block 'plan'")
   // ⚠️ RE-PINNED (plans-data-model, Stage A, 19 October 2026): was "starter → false". The override arm: override false →

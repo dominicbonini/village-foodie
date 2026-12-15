@@ -373,7 +373,12 @@ export function payAtHatchOn(truck: TruckAccessFields | null | undefined, catalo
 }
 
 /** What the upgrade prompt shows about a plan, in the truck's country (sent to surfaces without the catalogue). */
-export interface PlanPromptPlan { key: PlanKey; name: string; description: string; monthlyMinor: number | null }
+export interface PlanPromptPlan {
+  key: PlanKey; name: string; description: string; monthlyMinor: number | null
+  /** plan-features-1 (15 December 2026): EVERY public plan offered in the country that has the feature, in sort order — the
+   *  prompt's first line names them all ("… is included on Pro and Unlimited"). Absent = name `name` alone, as before. */
+  plansWith?: string[]
+}
 
 /**
  * The features the truck's EFFECTIVE PLAN switches off (an override decides nothing here — it travels with the truck),
@@ -387,14 +392,24 @@ export function planBlocks(truck: TruckPlanFields | null | undefined, catalog: P
   for (const f of FEATURES) {
     if (allows(f)) continue
     const up = upgradePlanFor(catalog, f)
-    out[f] = { upgradeTo: up ? promptPlan(catalog, up, countryCode) : null }
+    out[f] = { upgradeTo: up ? promptPlan(catalog, up, countryCode, f) : null }
   }
   return out
 }
 
 /** A plan as the prompt shows it, with its standard monthly price in the country (null without a price row). */
-export function promptPlan(catalog: PlanCatalog, plan: PlanRow, countryCode: string | null | undefined): PlanPromptPlan {
-  return { key: plan.key, name: plan.name, description: plan.description, monthlyMinor: planPriceFor(catalog, plan.key, countryCode)?.monthlyMinor ?? null }
+export function promptPlan(catalog: PlanCatalog, plan: PlanRow, countryCode: string | null | undefined, feature?: Feature): PlanPromptPlan {
+  const base: PlanPromptPlan = { key: plan.key, name: plan.name, description: plan.description, monthlyMinor: planPriceFor(catalog, plan.key, countryCode)?.monthlyMinor ?? null }
+  return feature ? { ...base, plansWith: plansWithFeature(catalog, feature, countryCode) } : base
+}
+
+/** plan-features-1: the names of the public plans offered in the country (all public plans when no country is given) that have
+ *  the feature, in sort order — what the upgrade prompt names. */
+export function plansWithFeature(catalog: PlanCatalog, feature: Feature, countryCode: string | null | undefined): string[] {
+  return publicPlans(catalog)
+    .filter(p => { if (!countryCode) return true; const pr = planPriceFor(catalog, p.key, countryCode); return !!pr && pr.offered !== false })
+    .filter(p => planAllowsFeature(catalog, p.key, feature))
+    .map(p => p.name)
 }
 
 // ── trial length (Stage A2) ─────────────────────────────────────────────────────────────────────────────────────────

@@ -35,6 +35,12 @@
 // code; Custom event types after Schedule page) were SUPERSEDED by the approved mockup's order — pinned as it now is.
 // It still LOADS THE REAL MODULES (compiled with the repo's tsc) and computes the cells on the seeded plan catalogue.
 
+// ══ ⚠️ RE-PINNED (plan-features-1, Dominic, 15 December 2026) — THE STANDING ORDER RULE ═════════════════════════════════
+// FEATURE_TABLE keeps the hand order, but no surface shows it as typed any more: within each section the rows are ordered BY
+// AVAILABILITY from the plan data at render time (lib/plan-offer.ts byAvailability, through tableGroups): on every plan, then
+// Pro and Unlimited only, then Unlimited only, then "Coming soon"; the hand order kept inside a tier. So §1 and §2 now pin the
+// RENDERED order (GB, the seeded catalogue with 20261160's two rows), and §3's "nobody re-sorts" becomes "ONE sort, in
+// byAvailability, and nobody else sorts". scripts/plan-features-1.cjs checks the rule itself on every list and country.
 require('./_harness-tmp.cjs') // tmp-cleanup-1: temp goes under $TMPDIR/hatchgrab-harness/ and is removed on exit ("Disk space")
 const fs = require('fs')
 const path = require('path')
@@ -58,9 +64,11 @@ const GB = JSON.parse(read('messages/en-GB.json'))
 const nameOf = (id) => GB.planFeatures?.row?.[id]?.name
 const FT_SRC = read('lib/feature-table.ts')
 
-const ids = FEATURE_TABLE.map(r => r.id)
+// plan-features-1: positions are the RENDERED order (GB) — what /features, Billing and the PDF show.
+const RENDERED = O.tableGroups({ catalog, plans: O.tableColumns(catalog, 'GB') }).flatMap(g => g.rows)
+const ids = RENDERED.map(r => r.id)
 const at = (id) => ids.indexOf(id)
-const groupOf = (id) => FEATURE_TABLE[at(id)]?.group
+const groupOf = (id) => RENDERED[at(id)]?.group
 
 // ════════════════════════════════════════════════════════════════════════════════════════════════
 // 1 · THE ADJACENCIES OF THE APPROVED MOCKUP
@@ -71,17 +79,22 @@ head('1 · the event rows sit together, in ONLINE ORDERS')
   /* 🔴 ASSERTED AS `index + 1`, NOT AS "somewhere after" — a row that drifted one place would satisfy a `>` test. */
   // ⚠️ RE-PINNED (pricing-pages, Stage B, 20 October 2026 — Dominic): 'Custom event types & pricing' moved to the BOTTOM
   // of Online orders; 'Schedule page on your own website' now follows 'Private events'.
+  // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): Branded QR code joins Custom event types & pricing at the bottom of Online
+  // orders (both Pro and Unlimited only), in the hand order (branded first); Kitchen ticket printing is the last Run row before
+  // the Coming soon rows.
   for (const [row, anchor] of [
     ['private_events', 'auto_accept'],
     ['embed_schedule', 'private_events'],
-    ['event_types', 'schedule_import'],
+    ['branded_qr_code', 'schedule_import'],
+    ['event_types', 'branded_qr_code'],
+    ['ticket_printing', 'accountant_reports'],
   ]) {
     t(`🔴 '${nameOf(row)}' is directly after '${nameOf(anchor)}'`, at(anchor) >= 0 && at(row) === at(anchor) + 1)
     t(`⛔ …and in the same group ('${groupOf(row)}')`, groupOf(row) === groupOf(anchor))
   }
   t("⚠️ 'Private events' and 'Custom event types & pricing' are ONLINE ORDERS rows",
     groupOf('private_events') === 'online' && groupOf('event_types') === 'online')
-  t("🔴 'Custom event types & pricing' is the LAST Online orders row", (rows => rows[rows.length - 1].id === 'event_types')(FEATURE_TABLE.filter(r => r.group === 'online')))
+  t("🔴 'Custom event types & pricing' is the LAST Online orders row", (rows => rows[rows.length - 1].id === 'event_types')(RENDERED.filter(r => r.group === 'online')))
 }
 
 // ════════════════════════════════════════════════════════════════════════════════════════════════
@@ -97,23 +110,25 @@ head('2 · the same rows, the same words, the same gates')
     // "Coming soon" rows still last.
     ['run', [
       'Walk-up order processing', 'iPhone, iPad and Android kitchen app', 'Multi-device kitchen sync', 'Multi-user access',
-      'Offline order protection', 'Kitchen ticket printing', 'Universal web dashboard', 'Meal deals & upsells',
+      // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): 'Kitchen ticket printing' (Pro and Unlimited only) after the rows on every plan.
+      'Offline order protection', 'Universal web dashboard', 'Meal deals & upsells',
       'Instant sold-out toggle', 'Automated stock countdown', 'Buzzer tracking',
-      'Documents and reminders', 'Profit per event', 'Reports for your accountant', 'Take payment on your phone', 'Customer-facing display',
+      'Documents and reminders', 'Profit per event', 'Reports for your accountant', 'Kitchen ticket printing', 'Take payment on your phone', 'Customer-facing display',
     ]],
     ['online', [
       // ⚠️ RE-PINNED (Stage B, Dominic, 20 October 2026): no 'Online ordering — Pay at Hatch' row; custom event types last.
       'Online payments', 'Advance pre-ordering', 'Pre-order deadline',
       'Customer time slot selection', 'Kitchen capacity management', 'Auto-accept online orders', 'Private events',
-      'Schedule page on your own website', 'QR code', 'Branded QR code',
-      'Discovery map listing', 'Automatic schedule import', 'Custom event types & pricing',
+      // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): 'Branded QR code' (Pro and Unlimited only) beside custom event types.
+      'Schedule page on your own website', 'QR code',
+      'Discovery map listing', 'Automatic schedule import', 'Branded QR code', 'Custom event types & pricing',
     ]],
     ['marketing', [
       'Social media posts', 'WhatsApp auto-replies', 'Messenger & Instagram auto-replies', 'SMS order alerts',
       'Digital loyalty stamp cards',
     ]],
   ]
-  const actual = O.tableGroups().map(g => [g.group, g.rows.map(r => nameOf(r.id))])
+  const actual = O.tableGroups({ catalog, plans: O.tableColumns(catalog, 'GB') }).map(g => [g.group, g.rows.map(r => nameOf(r.id))])
   t('🔴 every group, and every row in it, is where it is expected to be (the approved /features mockup)',
     JSON.stringify(actual) === JSON.stringify(EXPECTED))
   if (JSON.stringify(actual) !== JSON.stringify(EXPECTED)) {
@@ -140,13 +155,16 @@ head('2 · the same rows, the same words, the same gates')
 
   /* 🔴 THE CELLS, COMPUTED BY THE REAL tableCell ON THE SEEDED CATALOGUE (GB). */
   const plans = O.offerPlans(catalog, 'GB')
-  const row = (id) => FEATURE_TABLE[at(id)]
+  const row = (id) => FEATURE_TABLE.find(r => r.id === id)
   const cells = (id) => plans.map(p => O.tableCell(catalog, row(id), p)).join('/')
   t(`⚠️ the table's columns are the public plans in sort_order: ${plans.map(p => p.plan.key).join(', ')}`,
     plans.length >= 2 && plans.every((p, i) => i === 0 || p.plan.sortOrder > plans[i - 1].plan.sortOrder))
   t(`🔴 'Private events' is ✓ on every plan (${cells('private_events')})`, plans.every(p => O.tableCell(catalog, row('private_events'), p) === 'on'))
   t(`🔴 'Custom event types & pricing' is — on the first plan and ✓ after (${cells('event_types')}) — payg's event_types is off (Stage B migration)`,
     cells('event_types') === ['off', ...plans.slice(1).map(() => 'on')].join('/'))
+  // plan-features-1 (15 December 2026): printing and branded codes are — on the first plan (Pay as you go) and ✓ after.
+  t(`🔴 'Kitchen ticket printing' is — on the first plan and ✓ after (${cells('ticket_printing')})`, cells('ticket_printing') === ['off', ...plans.slice(1).map(() => 'on')].join('/'))
+  t(`🔴 'Branded QR code' is — on the first plan and ✓ after (${cells('branded_qr_code')})`, cells('branded_qr_code') === ['off', ...plans.slice(1).map(() => 'on')].join('/'))
   t(`🔴 'Social media posts' is gated by schedule_graphics, NOT coming soon, — on the first plan (${cells('social_media_posts')})`,
     row('social_media_posts').feature === 'schedule_graphics' && !row('social_media_posts').comingSoon
     && cells('social_media_posts') === ['off', ...plans.slice(1).map(() => 'on')].join('/'))
@@ -181,8 +199,9 @@ head('3 · one source, and nobody re-sorts it on the way to a screen')
     // ⚠️ RE-PINNED (plans-everywhere-1, 19 November 2026, docs/plans-everywhere-1-report.md): tableGroups may be given
     // `{ cards: <offersOnlineCardPayments> }`, which leaves out the card-only "Online payments" row where trucks can't take online card
     // payments. Still the one ordered list, still every renderer — only that call's argument is new.
-    t(`🔴 ${f} renders tableGroups() rows with tableCell from lib/plan-offer`,
-      /from '@\/lib\/plan-offer'/.test(code) && /tableGroups\((\{ cards: [^}]*\})?\)\.map\(/.test(code) && /g\.rows\.map\(/.test(code) && /tableCell\(catalog, r, p\)/.test(code))
+    // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): tableGroups now takes the catalogue and the columns it orders against.
+    t(`🔴 ${f} renders tableGroups({ …, catalog, plans }) rows with tableCell from lib/plan-offer`,
+      /from '@\/lib\/plan-offer'/.test(code) && /tableGroups\(\{ cards: [^}]*, catalog, plans(: tcols)? \}\)\.map\(/.test(code) && /g\.rows\.map\(/.test(code) && /tableCell\(catalog, r, p\)/.test(code))
     t(`⚠️ …and draws all three cell states (${f})`, /=== 'off'/.test(code) && /=== 'soon'/.test(code) && /cell\.comingSoon/.test(code))
   }
   t('🔴 /features and Manage › Billing render THE SAME component (<PlanTable …>)',
@@ -191,14 +210,19 @@ head('3 · one source, and nobody re-sorts it on the way to a screen')
     !/tableGroups|FEATURE_TABLE|<PlanTable/.test(codeOf(read('app/(public)/(site)/landing/page.tsx'))))
   t('⛔ …and app/(app)/admin/page.tsx draws no feature matrix (it lists public.plans)', !/tableGroups|FEATURE_TABLE|<PlanTable|legacy-pricing-display/.test(codeOf(read('app/(app)/admin/page.tsx'))))
   /* ⛔ AND NONE OF THEM SORTS IT. tableGroups FILTERS by group, which preserves order. */
-  for (const f of RENDERERS.concat(['lib/feature-table.ts', 'lib/plan-offer.ts'])) {
+  // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): ONE sort exists — byAvailability in lib/plan-offer.ts (the standing order);
+  // no renderer and not lib/feature-table.ts sorts anything.
+  for (const f of RENDERERS.concat(['lib/feature-table.ts', 'components/public/landing/FeaturesPlanTable.tsx'])) {
     const src = codeOf(read(f))
-    t(`⛔ …and does not re-sort the rows (${f})`, !/FEATURE_TABLE[\s\S]{0,200}?\.sort\(/.test(src) && !/\.rows[\s\S]{0,80}?\.sort\(/.test(src))
+    t(`⛔ …and does not re-sort the rows itself (${f})`, !/FEATURE_TABLE[\s\S]{0,200}?\.sort\(/.test(src) && !/\.rows[\s\S]{0,80}?\.sort\(/.test(src))
   }
+  { const po = codeOf(read('lib/plan-offer.ts')); const sorts = po.match(/\.sort\(/g) || []
+    t('🔴 lib/plan-offer.ts sorts in exactly one place — byAvailability (tier, then the list\'s own position)', sorts.length === 1 && /\.sort\(\(a, b\) => a\.tier - b\.tier \|\| a\.i - b\.i\)/.test(po)) }
   // ⚠️ RE-PINNED (plans-everywhere-1, 19 November 2026): the filter may also leave out the card-only rows (CARD_ONLY_ROWS) where trucks
   // can't take online card payments — still a FILTER of FEATURE_TABLE by group, so the order is untouched.
-  t('⚠️ tableGroups filters FEATURE_TABLE by group and does not reorder',
-    /return FEATURE_GROUPS\.map\(group => \(\{ group, rows: FEATURE_TABLE\.filter\(r => r\.group === group( && \(opts\.cards !== false \|\| !CARD_ONLY_ROWS\.includes\(r\.id\)\))?\) \}\)\)/.test(read('lib/plan-offer.ts')))
+  // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): it filters by group, then orders with byAvailability.
+  t('⚠️ tableGroups filters FEATURE_TABLE by group, then orders each group with byAvailability',
+    /rows: byAvailability\(FEATURE_TABLE\.filter\(r => r\.group === group && \(opts\.cards !== false \|\| !CARD_ONLY_ROWS\.includes\(r\.id\)\)\), r => r, opts\.catalog, opts\.plans\)/.test(read('lib/plan-offer.ts')))
 }
 
 // ── SUMMARY ───────────────────────────────────────────────────────────────────────────────────────

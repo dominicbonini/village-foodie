@@ -619,7 +619,7 @@ const GROUP_LABEL: Record<FeatureGroup, string> = { ordering: 'Ordering', paymen
 function ourText(f: Feat, state: State, country: CountryRow | null): { value: FeatureValue; badge: string; text: string } {
   const a = ourAnswer(f, { catalog: state.catalog, appFlags: { ios: !!country?.iosAppAvailable, android: !!country?.androidAppAvailable }, charges: country?.charges })
   if (a.note?.kind === 'price') return { value: 'yes', badge: 'yes', text: 'From plan data' }
-  const note = !a.note ? null : a.note.kind === 'plans' ? `from ${a.note.plans[0]}` : a.note.kind === 'flagOff' ? `not in ${country?.name ?? 'this country'} (app flag off)`
+  const note = !a.note ? null : a.note.kind === 'plans' ? `from ${a.note.plans[0]}${a.note.message && f.ours ? `; ${f.ours}` : ''}` : a.note.kind === 'flagOff' ? `not in ${country?.name ?? 'this country'} (app flag off)`
     : a.note.kind === 'soon' ? 'coming soon' : f.ours
   const badge = a.badge === 'soon' ? 'coming soon' : a.badge === 'confirm' ? 'to confirm' : a.badge
   return { value: a.value, badge, text: a.badge === 'soon' ? 'Coming soon' : note ? `${VALUE_LABEL[a.value]}, ${note}` : VALUE_LABEL[a.value] }

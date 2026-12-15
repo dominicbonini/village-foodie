@@ -143,8 +143,14 @@ const m_FILE_FEATURES_ROWS = () => JSON.parse(fs.readFileSync(path.join(REPO, 'd
   t('the country flag is the ONE source for the apps: on → Yes; off → No, "not in this country"', ans('android', { ios: true, android: true }).value === 'yes'
     && ans('android', { ios: true, android: false }).value === 'no' && ans('android', { ios: true, android: false }).note.kind === 'flagOff' && ans('ipad', { ios: false, android: true }).note.app === 'ios')
   t('plan data: monthly, fee per order, card fee, minimum contract, set-up fee, free trial come from the price sources', ['monthly', 'perorder', 'cardfee', 'term', 'setup', 'trial'].every(k => ans(k).note?.kind === 'price'))
-  t('fixed answers: hardware No (note), printed tickets Yes (note), PayPal No, a fiscal till No', ans('hardware').value === 'no' && ans('hardware').note.kind === 'message'
-    && ans('tickets').value === 'yes' && ans('paypal').value === 'no' && ans('paypal').note === null && ans('fiscal').value === 'no')
+  // ⚠️ RE-PINNED (plan-features-1, 15 December 2026, Dominic): printed tickets is no longer a fixed answer — kitchen ticket printing
+  // is on Pro and Unlimited only, so the row reads the plan switch (plan:ticket_printing): Yes from the second plan, like WhatsApp.
+  t('fixed answers: hardware No (note), PayPal No, a fiscal till No', ans('hardware').value === 'no' && ans('hardware').note.kind === 'message'
+    && ans('paypal').value === 'no' && ans('paypal').note === null && ans('fiscal').value === 'no')
+  t(`printed tickets: a plan switch now, keeping its note — Yes from ${names[1]} + the note (plan-features-1, -1b)`, ans('tickets').value === 'yes' && ans('tickets').note?.kind === 'plans' && ans('tickets').note.plans[0] === names[1] && ans('tickets').note.message === true, ans('tickets'))
+  t('the "note" part: plan:…;note on a switch every plan has → Yes with the note alone; without it → no note; m.cf.sourceProblem accepts it',
+    m.cf.ourAnswer({ hatchgrabSource: 'plan:advance_preordering;note' }, { catalog, appFlags: { ios: true, android: true } }).note?.kind === 'message'
+    && ans('preorder').note === null && m.cf.sourceProblem('plan:ticket_printing;note') === null)
   t('confirmed from the code (29 Oct): ASAP Yes, offline Partly, buzzers Partly, private events Partly, table/QR No, delivery No (collection only)',
     ans('asap').value === 'yes' && ans('offline').value === 'partial' && ans('buzzers').value === 'partial' && ans('private').value === 'partial' && ans('qr').value === 'no' && ans('delivery').value === 'no')
   t('"coming soon" answers Coming soon, never Yes: Instagram/Messenger replies, loyalty', ['igmsg', 'loyalty'].every(k => ans(k).badge === 'soon' && ans(k).value !== 'yes'))

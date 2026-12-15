@@ -172,7 +172,7 @@ export function PlanTable({ catalog, settings, highlight, px = v => v, stickyTop
       </div>
 
       {/* plans-everywhere-1: no card-only row ("Online payments") where trucks can't take online card payments. */}
-      {tableGroups({ cards: offersOnlineCardPayments(settings) }).map(g => (
+      {tableGroups({ cards: offersOnlineCardPayments(settings), catalog, plans }).map(g => (
         <div key={g.group} className="pt-rowgroup" role="rowgroup">
           <Group label={t(`group.${g.group}` as never)} />
           {g.rows.map(r => (

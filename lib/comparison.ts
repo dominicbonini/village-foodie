@@ -31,7 +31,8 @@ import { feeLabel, formatAmount, formatWholeAmount, pctLabel, type MoneyFormat }
 import { formatYmd } from '@/lib/time-utils'
 import { cardFeeOnlineLabel } from '@/lib/card-fees'
 import type { PlanCatalog } from '@/lib/plans'
-import { offerPlans, offerTrialMonths, type OfferPlan } from '@/lib/plan-offer'
+import { offerPlans, offerTrialMonths, byAvailability, type OfferPlan, type AvailabilityItem } from '@/lib/plan-offer'
+import type { Feature } from '@/lib/features'
 import { isCountedCompetitor, checkCountry, eurRates, type Competitor, type CompetitorPlan, type ComparisonEntry, type Benchmark } from '@/lib/pricing-check'
 import { selectShown, isCategory, type SelectionCandidate, type NotShownReason } from '@/lib/comparison-selection'
 import { buildSuits, type SuitsAnswer, type SuitsT, type SuitsFeature, type OurState, type PriceCalc } from '@/lib/comparison-suits'
@@ -222,6 +223,17 @@ export function buildFit(o: { settings: Parameters<typeof offersOnlineCardPaymen
   }
 }
 
+/** plan-features-1: a comparison row's place in the standing order, from HatchGrab's own source for it (hatchgrab_source):
+ *  coming soon → last; a fixed "No" → after every plan's rows; a plan switch → by the plans that have it; anything else
+ *  (builtin, fixed yes / partial, prices, country values, app flags alone) → on every plan. */
+export function comparisonAvailability(hatchgrabSource: string): AvailabilityItem {
+  const ps = hatchgrabSource.split(';').map(x => x.trim()).filter(Boolean)
+  if (ps.includes('soon')) return { comingSoon: true }
+  if (ps.some(x => /^fixed:no(:|$)/.test(x))) return { none: true }
+  const plan = ps.find(x => x.startsWith('plan:'))
+  return plan ? { features: plan.slice(5).split('+') as Feature[] } : {}
+}
+
 export function buildComparison(input: ComparisonInput, t: ComparisonT, opts: ViewOptions, st?: SuitsT): ComparisonView {
   const { settings, catalog, flags, urls } = input
   const country = input.countryName
@@ -327,7 +339,7 @@ export function buildComparison(input: ComparisonInput, t: ComparisonT, opts: Vi
     const a = ourAnswer(f, { catalog, appFlags: { ios: flags.iosApp, android: flags.androidApp }, charges: input.charges })
     if (a.note?.kind === 'price') return ourPrice(a.note.price, f)
     const note = !a.note ? null
-      : a.note.kind === 'plans' ? t('cell.fromPlan', { plan: a.note.plans[0] })
+      : a.note.kind === 'plans' ? (a.note.message ? t('cell.fromPlanNote', { plan: a.note.plans[0], note: t(`features.${f.key}.ours`) }) : t('cell.fromPlan', { plan: a.note.plans[0] }))
       : a.note.kind === 'flagOff' ? (showAll ? t('cell.flagOff') : t('cell.notInCountry', { country }))
       : a.note.kind === 'soon' ? t('cell.soon')
       : a.note.kind === 'message' ? t(`features.${f.key}.ours`) : null
@@ -414,7 +426,12 @@ export function buildComparison(input: ComparisonInput, t: ComparisonT, opts: Vi
     return { key: f.key, group: f.groupKey, label: w.label, explain: w.explain, cells: columns.map(col => (col.us ? ourCell(f) : rivalCell(f, col))), ...(unchecked ? { unchecked } : {}) }
   })
   const rows: Row[] = showAll ? allRows : allRows.filter(r => !r.unchecked)
-  const groups: RowGroup[] = FEATURE_GROUPS.map(g => ({ key: g, label: t(`featureGroups.${g}`), rows: rows.filter(r => r.group === g) })).filter(g => g.rows.length)
+  // plan-features-1 (Dominic, 15 December 2026): THE STANDING ORDER — inside each group the rows go by availability, from HatchGrab's
+  // own source for the row (lib/plan-offer.ts byAvailability against the plans offered here): on every plan (builtin, fixed yes /
+  // partial, prices, app flags, a plan switch every plan has) · on fewer plans · on none (a "No") · coming soon last; the
+  // group's own sort_order kept inside a tier.
+  const featureOf = new Map(shownFeatures.map(f => [f.key, f]))
+  const groups: RowGroup[] = FEATURE_GROUPS.map(g => ({ key: g, label: t(`featureGroups.${g}`), rows: byAvailability(rows.filter(r => r.group === g), r => comparisonAvailability(featureOf.get(r.key)?.hatchgrabSource ?? ''), catalog, offers) })).filter(g => g.rows.length)
   const explained = rows.map(r => ({ key: r.key, label: r.label, explain: r.explain })).filter(e => e.explain)
 
   // ── costs ──

@@ -5,8 +5,8 @@
 import { getCountrySettings } from '@/lib/country-settings'
 import { getPlanCatalog } from '@/lib/plans-server'
 import { faqPage } from '@/lib/faq/public'
-import { offerPlans, offerTrialPlan, offerTrialMonths, tableColumns, tableCell } from '@/lib/plan-offer'
-import { FEATURE_TABLE } from '@/lib/feature-table'
+import { offerPlans, offerTrialPlan, offerTrialMonths, tableColumns, tableCell, byAvailability } from '@/lib/plan-offer'
+import { FEATURE_TABLE, FEATURE_GROUPS } from '@/lib/feature-table'
 import { planMoneyFormatOf, offersOnlineCardPayments } from '@/lib/country-settings-types'
 import { formatMinor } from '@/lib/money-format'
 import { translatorFor } from '@/lib/i18n/translator'
@@ -33,7 +33,8 @@ export async function readPackInputs(country: string | null): Promise<PackInputs
     extraVan: p.price.extraVanMonthlyMinor ? formatMinor(p.price.extraVanMonthlyMinor, money) : null,
   }))
   const columns = tableColumns(catalog, country)
-  const features = FEATURE_TABLE.map(r => ({
+  // plan-features-1: the standing order (lib/plan-offer.ts byAvailability), per group as the table shows them.
+  const features = FEATURE_GROUPS.flatMap(g => byAvailability(FEATURE_TABLE.filter(r => r.group === g), r => r, catalog, columns)).map(r => ({
     name: featureName(r.id),
     comingSoon: !!r.comingSoon,
     plans: columns.filter(c => tableCell(catalog, r, c) === 'on').map(c => c.plan.name),

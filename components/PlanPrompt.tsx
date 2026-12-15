@@ -10,7 +10,7 @@
 // 🔴 iOS (App Store 3.1.1/3.1.3): the link goes, the explanation stays — `purchaseCtaAllowed()`.
 import type { Feature } from '@/lib/features'
 import type { PlanPromptPlan } from '@/lib/plans'
-import { useT } from '@/lib/i18n/use-t'
+import { useT, useAppLocale } from '@/lib/i18n/use-t'
 import { manageTabHref } from '@/lib/manage-links'
 import { purchaseCtaAllowed } from '@/lib/commerce-policy'
 import { usePlanPriceLabel } from '@/components/usePlanPriceLabel'
@@ -18,14 +18,23 @@ import '@/lib/i18n/catalog/planPrompt'
 
 export function PlanPrompt({ feature, upgradeTo }: { feature: Feature; upgradeTo: PlanPromptPlan | null }) {
   const t = useT('planPrompt')
+  const locale = useAppLocale()
   const price = usePlanPriceLabel()
+  // plan-features-1 (15 December 2026): the first line names EVERY plan that has the feature, in the page's language
+  // ("Kitchen ticket printing is included on Pro and Unlimited."), from the data (PlanPromptPlan.plansWith), per feature —
+  // plan-features-1b (Dominic): "name the plans that actually include each locked feature, from the plan data". One plan →
+  // that plan; no list sent (or an empty one) → the upgrade plan alone, as before. The second line and the link name the upgrade plan.
+  const list = upgradeTo?.plansWith ?? []
+  const named = list.length > 1
+    ? (() => { try { return new Intl.ListFormat(locale, { type: 'conjunction' }).format(list) } catch { return list.join(', ') } })()
+    : list.length === 1 ? list[0] : upgradeTo?.name
   const words = { feature: t(`features.${feature}.name` as never), many: t(`features.${feature}.many` as never) }
   const priceLabel = upgradeTo ? price(upgradeTo.monthlyMinor) : null
   return (
     <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 flex items-center justify-between gap-4">
       <div>
         <div className="text-sm font-medium text-slate-700">
-          {upgradeTo ? t('includedOn', { ...words, plan: upgradeTo.name }) : t('notOnPlan', words)}
+          {upgradeTo ? t('includedOn', { ...words, plan: named ?? upgradeTo.name }) : t('notOnPlan', words)}
         </div>
         {upgradeTo && (
           <div className="text-xs text-slate-400 mt-0.5">

@@ -242,7 +242,7 @@
    "checked": true,
    "show_scope": "all",
    "show_countries": [],
-   "hatchgrab_source": "fixed:yes:note"
+   "hatchgrab_source": "plan:ticket_printing;note"
   },
   {
    "key": "buzzers",

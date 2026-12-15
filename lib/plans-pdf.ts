@@ -86,7 +86,7 @@ const px = (v: string) => (PRICE_MODE === 'always-real' ? v : maskPrice(v))
 // This document is produced with page.setContent(), not by navigating to our own origin, so the page
 // has NO base URL: `src="/logos/…"` would resolve to nothing and the header would render empty. Reading
 // the file off disk and inlining it is the only way the artwork can arrive.
-// 🟢 PATH FROM lib/brand.ts, NOT TYPED OUT — HATCHGRAB_WORDMARK_SVG is '/logos/hatchgrab-wordmark.svg'
+// 🟢 PATH FROM lib/brand.ts, NOT TYPED OUT — HATCHGRAB_WORDMARK_SVG (the landing-orange artwork since brand-logo-2)
 // and is the same constant every other surface uses. It is a public/ URL, so it is joined onto process.cwd().
 // 🔴 THE DARK (navy/orange) VARIANT, BECAUSE THIS DOCUMENT IS WHITE. The white variant exists at
 // HATCHGRAB_WORDMARK_WHITE_SVG for dark grounds; using it here would render invisible.
@@ -246,7 +246,7 @@ export function buildPlansPdfHtml(s: CountrySettings, catalog: PlanCatalog): str
     + row(monthlyOn ? tt('pay.feeMonthly', { mark: cardsOn ? '*' : '' }) : tt(cardsOn ? 'pay.fee' : 'pay.feeNoMark'), tcols.map(p => p.shape === 'noFee' ? `<span class="val">${esc(show(pctLabel(0, s)))}</span>`
       : p.shape === 'included' ? html(tt, 'cell.feeAbove', { fee: fee(p), included: whole(p.includedMinor as number) }) : `<span class="val">${esc(fee(p))}</span>`))
     + row(tt('pay.walkUp'), tcols.map(p => walkUpFree(catalog, p) ? `<span class="val">${esc(tt('cell.free'))}</span>` : none))
-  const sections = tableGroups({ cards: cardsOn }).map(g => grp(tt(`group.${g.group}` as never)) + g.rows.map(r => row(tRow(`row.${r.id}.name` as never), tcols.map(p => {
+  const sections = tableGroups({ cards: cardsOn, catalog, plans: tcols }).map(g => grp(tt(`group.${g.group}` as never)) + g.rows.map(r => row(tRow(`row.${r.id}.name` as never), tcols.map(p => {
     const c = tableCell(catalog, r, p)
     return c === 'off' ? none : c === 'soon' ? `<span class="soon">${esc(tt('cell.comingSoon'))}</span>` : `<span class="yes">${tick(locale)}</span>`
   }), r.note ? noteMarker(r.note) : undefined)).join('')).join('')

@@ -16,6 +16,10 @@ const MIGRATION_A2 = 'supabase/migrations/20261025_plan_features.sql'
 // feature (a plan_features upsert), shortens the trial, and adds plans.is_highlighted / plans.subtitle. Applied on top
 // in the same way, so the harnesses see what the three files produce together.
 const MIGRATION_B = 'supabase/migrations/20261026_pricing_pages.sql'
+// ⚠️ plan-features-1 (15 December 2026): Pay as you go loses ticket_printing and branded_qr_code (a plan_features upsert, two rows).
+// Applied on top when the file exists, like Stage B's. PLANS_FIXTURE_SKIP_PF1=1 leaves it out — ONLY so a check's result can be
+// compared with and without it (docs/plan-features-1-report.md lists which checks moved and why).
+const MIGRATION_PF1 = 'supabase/migrations/20261160_plan_features_1.sql'
 
 function valuesBlock(sql, table) {
   const m = sql.match(new RegExp(`insert into public\\.${table} \\(([^)]*)\\) values\\s*([\\s\\S]*?)\\non conflict`))
@@ -90,6 +94,14 @@ function seedCatalog(repo = path.resolve(__dirname, '..')) {
     if (hl) for (const p of plans) p.isHighlighted = p.key === hl[1]
     // the plan_features upsert (on conflict … do update)
     for (const r of valuesBlock(sqlB, 'plan_features')) {
+      const f = features.find(x => x.planKey === r.plan_key && x.feature === r.feature)
+      if (f) f.enabled = r.enabled
+      else features.push({ planKey: r.plan_key, feature: r.feature, enabled: r.enabled })
+    }
+  }
+  const pf1 = path.join(repo, MIGRATION_PF1)
+  if (fs.existsSync(pf1) && process.env.PLANS_FIXTURE_SKIP_PF1 !== '1') {
+    for (const r of valuesBlock(fs.readFileSync(pf1, 'utf8'), 'plan_features')) {
       const f = features.find(x => x.planKey === r.plan_key && x.feature === r.feature)
       if (f) f.enabled = r.enabled
       else features.push({ planKey: r.plan_key, feature: r.feature, enabled: r.enabled })

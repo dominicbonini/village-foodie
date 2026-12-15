@@ -108,7 +108,8 @@ const get = url => new NextRequest(`http://localhost${url}`)
   head('1 · the catalogue (both migrations\' seed)')
   const off = CATALOG.features.filter(f => !f.enabled).map(f => `${f.planKey}:${f.feature}`).sort()
   // ⚠️ RE-PINNED (pricing-pages, Stage B, 20 October 2026): 20261026_pricing_pages.sql switches event_types off for payg too.
-  t('payg switches off exactly event_types, whatsapp_replies, schedule_graphics, instagram_messenger_replies', JSON.stringify(off) === JSON.stringify(['payg:event_types', 'payg:instagram_messenger_replies', 'payg:schedule_graphics', 'payg:whatsapp_replies']), off)
+  // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): 20261160_plan_features_1.sql adds branded_qr_code and ticket_printing.
+  t('payg switches off exactly event_types, whatsapp_replies, schedule_graphics, instagram_messenger_replies, branded_qr_code, ticket_printing', JSON.stringify(off) === JSON.stringify(['payg:branded_qr_code', 'payg:event_types', 'payg:instagram_messenger_replies', 'payg:schedule_graphics', 'payg:ticket_printing', 'payg:whatsapp_replies']), off)
   t('no other plan has a row (everything on)', CATALOG.features.every(f => f.planKey === 'payg'))
   t('every switched-off key is a code feature', CATALOG.features.every(f => F.isFeature(f.feature)))
   t('Pay as you go: pay_at_hatch_allowed TRUE (every plan true)', CATALOG.plans.every(p => p.payAtHatchAllowed === true))
@@ -141,7 +142,9 @@ const get = url => new NextRequest(`http://localhost${url}`)
   // ══ 2 ════════════════════════════════════════════════════════════════════════════════════════════════════════════
   head(`2 · every plan × every feature (${FEATURES.length}), override → effective plan → allowed`)
   // ⚠️ RE-PINNED (pricing-pages, Stage B, 20 October 2026): + event_types (the Stage B migration's payg row).
-  const PAYG_OFF = ['event_types', 'instagram_messenger_replies', 'schedule_graphics', 'whatsapp_replies']
+  // ⚠️ RE-PINNED (plan-features-1, Dominic, 15 December 2026): payg also switches off branded_qr_code and ticket_printing
+  // (migration 20261160) — Pro and Unlimited only. The four of Stage A2/B are unchanged.
+  const PAYG_OFF = ['branded_qr_code', 'event_types', 'instagram_messenger_replies', 'schedule_graphics', 'ticket_printing', 'whatsapp_replies']
   for (const plan of P.plansInOrder(CATALOG)) {
     const truck = { plan: plan.key, trial_expires_at: null, feature_overrides: {} }
     const refused = FEATURES.filter(f => !P.truckCan(truck, CATALOG, f)).sort()
@@ -166,12 +169,12 @@ const get = url => new NextRequest(`http://localhost${url}`)
   t('test-truck before: on its trial, nothing refused', b.e.plan.key === 'trial' && b.refused.length === 0)
   const during = show('PAST END', { ...tt, trial_expires_at: '2026-10-01T00:00:00Z' })
   // test-truck's own overrides do not name these three, so payg's switches apply (its whatsapp_setup_preview is not a feature)
-  t('test-truck past end: payg, refused exactly payg\'s four (Stage B: + event_types)', during.e.plan.key === 'payg' && JSON.stringify(during.refused.sort()) === JSON.stringify(PAYG_OFF), during.refused)
+  t('test-truck past end: payg, refused exactly payg\'s six (Stage B: + event_types; plan-features-1: + branded_qr_code, ticket_printing)', during.e.plan.key === 'payg' && JSON.stringify(during.refused.sort()) === JSON.stringify(PAYG_OFF), during.refused)
   const restored = show('RESTORED', tt)
   t('test-truck restored: back on its trial, nothing refused (fixture only — the live row is untouched)', restored.e.plan.key === 'trial' && restored.refused.length === 0)
   const loses = LIVE.map(x => ({ id: x.id, lost: FEATURES.filter(f => !P.truckCan(x, CATALOG, f, DEPLOY_DAY)) })).filter(x => x.lost.length)
   console.log('    at deploy (21 October 2026): ' + (loses.map(x => `${x.id} loses ${x.lost.join(', ')}`).join('; ') || 'nobody loses anything'))
-  t('only real-thai-food loses features at deploy — exactly payg\'s four (Stage B: + event_types)', loses.length === 1 && loses[0].id === 'real-thai-food' && JSON.stringify(loses[0].lost.sort()) === JSON.stringify(PAYG_OFF), loses)
+  t('only real-thai-food loses features at deploy — exactly payg\'s six (Stage B: + event_types; plan-features-1: + branded_qr_code, ticket_printing)', loses.length === 1 && loses[0].id === 'real-thai-food' && JSON.stringify(loses[0].lost.sort()) === JSON.stringify(PAYG_OFF), loses)
 
   // ══ 4 ════════════════════════════════════════════════════════════════════════════════════════════════════════════
   head('4 · SERVER — the real routes')

@@ -41,7 +41,7 @@ export function featureAccessView(truck: TruckFeatureContext | null | undefined,
     block,
     upgradeTo: f => {
       if (block(f) !== 'plan') return null
-      if (catalog) { const up = upgradePlanFor(catalog, f); return up ? promptPlan(catalog, up, countryCode) : null }
+      if (catalog) { const up = upgradePlanFor(catalog, f); return up ? promptPlan(catalog, up, countryCode, f) : null }
       return blocks?.[f]?.upgradeTo ?? null
     },
   }
