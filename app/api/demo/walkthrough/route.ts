@@ -27,6 +27,14 @@ import { rebuildProductionSlotUsage } from '@/lib/slot-bookings'
 import { getPlanCatalog } from '@/lib/plans-server'
 import { signupDefaultPlan, trialMonthsOf } from '@/lib/plans'
 import { displayTruckName } from '@/lib/demo'
+// demo-v3-1 (14 December 2026, docs/demo-v3-1-report.md): the device the walkthrough opened on, "Email me the link" at the end, and
+// the one extra order ("Sam").
+import { createHash } from 'node:crypto'
+import { isDemoEmail, recordDemoVisitorEmail } from '@/lib/demo-session'
+import { sendDemoLinkEmail } from '@/lib/demo-link-email'
+import { localeForTruck } from '@/lib/i18n/server-locale'
+import { demoLinkEmailRatelimit, demoLinkDemoRatelimit } from '@/lib/ratelimit'
+import { makeCompanionOrder, realCompanionDeps } from '@/lib/demo-companion'
 
 const supabase = createClient(
   (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL)!,
@@ -86,8 +94,14 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({ ok: true, orders })
 }
 
+/** Asks a limiter, failing OPEN (Redis down must never stop a visitor), and never in development or from loopback (no x-forwarded-for). */
+async function allowed(req: NextRequest, limit: () => Promise<{ success: boolean }>): Promise<boolean> {
+  if (process.env.NODE_ENV !== 'production' || !req.headers.get('x-forwarded-for')) return true
+  try { return (await limit()).success } catch (err) { console.error('[demo/walkthrough] rate-limit check failed, allowing through:', err); return true }
+}
+
 export async function POST(req: NextRequest) {
-  let body: { slug?: unknown; action?: unknown; orderKey?: unknown; event?: unknown }
+  let body: { slug?: unknown; action?: unknown; orderKey?: unknown; event?: unknown; device?: unknown; email?: unknown; afterOrderKey?: unknown }
   try { body = await req.json() } catch { return refuse(400, 'invalid_request_body') }
   const truck = await demoTruckOf(body.slug)
   if (!truck) return refuse(404, 'demo_not_found')
@@ -122,6 +136,12 @@ export async function POST(req: NextRequest) {
       return refuse(500, 'new_service_failed')
     }
     await recordDemoEvent(supabase, { demoId: truck.id, event: 'menu_viewed', source: outreach ? 'outreach' : 'landing', byAdmin })
+    // demo-v3-1: how the walkthrough was FIRST opened — the side-by-side layout ('laptop') or the phone flow ('phone'). Written once
+    // (only while it is empty), never for a signed-in admin's own look. Best-effort: before 20261155 the column does not exist.
+    if (!byAdmin && (body.device === 'phone' || body.device === 'laptop')) {
+      await supabase.from('demo_sessions').update({ device: body.device }).eq('truck_id', truck.id).is('device', null)
+        .then(({ error }) => { if (error) console.warn(`[demo/walkthrough] device not stored for ${truck.id}: ${error.message}`) }, () => undefined)
+    }
     let trialMonths: number | null = null
     try { trialMonths = trialMonthsOf(signupDefaultPlan(await getPlanCatalog())) } catch { trialMonths = null }
     const time = await truckTimeSettings(truck).catch(() => null)
@@ -162,6 +182,40 @@ export async function POST(req: NextRequest) {
     if (body.event !== 'signup_started' || !isDemoEvent(body.event)) return refuse(400, 'unknown_event')
     await recordDemoEvent(supabase, { demoId: truck.id, event: 'signup_started', byAdmin })
     return NextResponse.json({ ok: true })
+  }
+
+  // ── demo-v3-1: "Email me the link" — the end of the demo (phone sheet, laptop band). The existing email rule (isDemoEmail), stored
+  //    on the demo (visitor_email, email_given_at; no tips choice — marketing_opt_in false), the existing link email
+  //    (lib/demo-link-email), counted (email_given). Limited per address (3 a day) and per demo (5 an hour). It does not keep the demo
+  //    longer: that is still "Start free" / Save my menu.
+  if (action === 'email') {
+    const email = typeof body.email === 'string' ? body.email.trim() : ''
+    if (!isDemoEmail(email)) return refuse(400, 'email_not_valid')
+    const addressKey = createHash('sha256').update(email.toLowerCase()).digest('hex')
+    if (!(await allowed(req, () => demoLinkEmailRatelimit.limit(addressKey))) || !(await allowed(req, () => demoLinkDemoRatelimit.limit(truck.id)))) {
+      return refuse(429, 'rate_limited')
+    }
+    const { data: session } = await supabase.from('demo_sessions').select('expires_at').eq('truck_id', truck.id).maybeSingle()
+    if (!session) return refuse(410, 'demo_gone')
+    const stored = await recordDemoVisitorEmail(supabase, truck.id, email, false)
+    if (!stored) return refuse(500, 'save_failed')
+    await recordDemoEvent(supabase, { demoId: truck.id, event: 'email_given', byAdmin })
+    const locale = await localeForTruck(truck)
+    const time = await truckTimeSettings(truck).catch(() => null)
+    const base = process.env.NEXT_PUBLIC_HATCHGRAB_URL || new URL(req.url).origin
+    const r = await sendDemoLinkEmail({ to: email, slug: truck.slug, expiresAt: (session as { expires_at?: string | null }).expires_at ?? null, locale, time, base })
+    if (!r.sent) console.warn(`[demo/walkthrough] link email not sent for ${truck.id}: ${r.reason}`)
+    return NextResponse.json({ ok: true, sent: r.sent })
+  }
+
+  // ── demo-v3-1: the one extra order ("Sam"), about 4 s after the visitor's own order shows (lib/demo-companion: the real menu, slot
+  //    grid and order route; once per visitor order; never counted). Demo trucks only — demoTruckOf above, and again inside.
+  if (action === 'companion') {
+    const after = String(body.afterOrderKey ?? '')
+    if (!ORDER_KEY_RE.test(after)) return refuse(400, 'order_not_found')
+    const r = await makeCompanionOrder(supabase, truck, after, realCompanionDeps(new URL(req.url).origin))
+    if (!r.ok) { console.log(`[demo/walkthrough] no extra order for ${truck.id}: ${r.skipped}`); return NextResponse.json({ ok: true, orderKey: null, skipped: r.skipped }) }
+    return NextResponse.json({ ok: true, orderKey: r.orderKey })
   }
 
   return refuse(400, 'unknown_action')

@@ -1,0 +1,26 @@
+{
+ "c320live": {
+  "width": 240,
+  "overflow": false,
+  "onePageRows": 1
+ },
+ "c320new": {
+  "width": 222,
+  "overflow": false,
+  "onePageRows": 1
+ },
+ "c320-chromium": {
+  "width": 240,
+  "widthNew": 222,
+  "twoPagesWraps": [],
+  "onePageLiveWraps": [],
+  "onePageNewWraps": []
+ },
+ "c320-webkit": {
+  "width": 240,
+  "widthNew": 222,
+  "twoPagesWraps": [],
+  "onePageLiveWraps": [],
+  "onePageNewWraps": []
+ }
+}

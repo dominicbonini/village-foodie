@@ -22,7 +22,7 @@ const supabase = createClient(
 )
 
 export async function POST(req: NextRequest) {
-  const { token, categories, items, categoryPrep, clearFirst } = await req.json()
+  const { token, categories, items, categoryPrep, clearFirst, priceUpdates } = await req.json()
 
   const { data: truck } = await supabase
     .from('trucks')
@@ -75,8 +75,24 @@ export async function POST(req: NextRequest) {
   } catch { /* token-only import */ }
 
   const result = await commitMenu(supabase, truck, { categories, items, categoryPrep }, importActor)
+  // ── menu-import-pages-1: "Update price" on a dish already on the menu ───────────────────────────────────────────────────
+  // The review leaves such a dish out and offers its new price as an unticked choice; ticked, it arrives here as { id, price }.
+  // Only the price (and updated_at) of that ONE row changes, only for an active dish of THIS truck — the same write Manage's own
+  // item editor makes (app/api/manage/route.ts upsert_item). Never a second copy, never a change the operator did not tick.
+  let pricesUpdated = 0
+  if (Array.isArray(priceUpdates) && priceUpdates.length && !clearFirst) {
+    for (const u of priceUpdates.slice(0, 500)) {
+      const id = typeof u?.id === 'string' ? u.id : null
+      const price = Number(u?.price)
+      if (!id || !Number.isFinite(price) || price < 0 || price > 1_000_000) continue
+      const { data, error } = await supabase.from('menu_items_db')
+        .update({ price, updated_at: new Date().toISOString() })
+        .eq('id', id).eq('truck_id', truck.id).eq('is_active', true).select('id')
+      if (!error && data?.length) pricesUpdated++
+    }
+  }
   // demo-claim-2: a clean clear-first commit IS the review of a carried-over menu — record it, server-side, so the
   // review never appears again on any device (a no-op when no review is pending for this truck).
   if (clearFirst === true && result.ok) await closeMenuReview(supabase, truck.id, 'reviewed')
-  return NextResponse.json(result)
+  return NextResponse.json(pricesUpdated ? { ...result, pricesUpdated } : result)
 }

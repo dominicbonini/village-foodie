@@ -16,6 +16,9 @@
 import { menuExtractAllergenLines, menuExtractAllergenExample, localiseExampleAllergens, type AllergenSet } from '@/lib/allergens'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { currencySymbol, type MoneyFormat } from '@/lib/money-format'
+// menu-import-pages-1: up to 3 pages in ONE extraction; the same dish twice becomes one item; categories go under the
+// truck's existing ones (lib/menu-match.ts).
+import { canonicaliseCategories, mergeRepeatedDishes } from '@/lib/menu-match'
 
 /** 🔴 The standard menu categories, each with a CODE ID (Language Phase 0, 14 October 2026). The value is the
  *  category NAME the importer writes into a truck's menu (stored data, in this order); code that needs to
@@ -62,6 +65,12 @@ export interface MenuExtraction {
    *  (trucks.allergen_kitchen_extra). The extractor always sets it (empty when the menu has no such note); a hand-built extraction
    *  (the demo's fallback) may leave it out. */
   may_contain?: string[]
+  /** menu-import-pages-1: the dishes already on the truck's menu when the extraction ran (id, name, category name,
+   *  price) — Manage's review leaves out an extracted dish that matches one (lib/menu-match.ts findExistingDish).
+   *  [] for a truck with no menu (a demo). Absent on a hand-built or stored older extraction. */
+  existing_items?: { id: string; name: string; category: string; price: number }[]
+  /** menu-import-pages-1: how many repeated dishes (the same dish on two pages) were folded into one. */
+  repeats_merged?: number
 }
 
 /** Raised when the model could not be reached or returned something unparseable. Language Phase 1d: it carries the
@@ -81,10 +90,12 @@ export async function extractMenu(
   /** 🔴 `money` is the TRUCK's format (lib/money-server moneyFormatForTruck): the prompt's worked examples
    *  are written in its symbol, so a US menu is described in dollars. GB text is unchanged. */
   truck: { id: string; name: string; money: MoneyFormat; allergenSet?: AllergenSet },
-  input: { file?: File | null; text?: string | null },
+  /** menu-import-pages-1: `files` = the pages of one menu, in order (up to 3 pages, checked by the route —
+   *  lib/menu-pages-server.ts). `file` = one page, as before. */
+  input: { file?: File | null; files?: File[] | null; text?: string | null },
 ): Promise<MenuExtraction> {
   const S = currencySymbol(truck.money)
-  const file = input.file ?? null
+  const files: File[] = (input.files && input.files.length ? input.files : input.file ? [input.file] : []).filter(Boolean)
   const text = input.text ?? null
 
   const { data: existingCats } = await supabase
@@ -107,7 +118,7 @@ export async function extractMenu(
 
   const { data: existingItems } = await supabase
     .from('menu_items_db')
-    .select('name, category_id')
+    .select('id, name, category_id, price')
     .eq('truck_id', truck.id)
     .eq('is_active', true)
 
@@ -242,11 +253,20 @@ Response format:
 
   let geminiBody: object
 
-  if (file) {
-    const bytes = await file.arrayBuffer()
-    const base64 = Buffer.from(bytes).toString('base64')
+  if (files.length) {
+    // ── menu-import-pages-1: EVERY PAGE IN ONE REQUEST ─────────────────────────────────────────────────────────────
+    // One file sends exactly what it always did (the prompt, then the file). Several files are sent as several
+    // inlineData parts in page order after ONE extra paragraph, so the model reads them as one menu: a category that
+    // runs onto the next page stays one category, and a dish printed twice is one item (mergeRepeatedDishes below
+    // folds any repeat the model still returns). Gemini's limit for inline data is 20 MB per request; the route's
+    // 4.2 MB total (Vercel's 4.5 MB request limit) keeps every upload far below it.
+    const pagesNote = files.length > 1
+      ? `\n\nTHIS MENU IS SPLIT ACROSS ${files.length} FILES — the pages of ONE menu, in order. Read them together as one menu: a category that continues from one page onto the next is ONE category (list it once), and a dish that appears on more than one page is ONE item (list it once).`
+      : ''
+    const parts: object[] = [{ text: localiseExampleAllergens(prompt, truck.allergenSet) + pagesNote }]
+    for (const f of files) parts.push({ inlineData: { mimeType: f.type, data: Buffer.from(await f.arrayBuffer()).toString('base64') } })
     geminiBody = {
-      contents: [{ parts: [{ text: localiseExampleAllergens(prompt, truck.allergenSet) }, { inlineData: { mimeType: file.type, data: base64 } }] }],
+      contents: [{ parts }],
       generationConfig: { temperature: 0, responseMimeType: 'application/json' },
     }
   } else {
@@ -362,11 +382,17 @@ Response format:
       }
     })
 
+    // menu-import-pages-1: categories under the truck's existing ones (case, spacing, accents, plural), then the same
+    // dish twice → one item. Both pure (lib/menu-match.ts).
+    const canon = canonicaliseCategories({ categories: (parsed.categories || []).map(String), items }, existingCatNames)
+    const { extraction: deduped, merged } = mergeRepeatedDishes(canon)
     return {
-      categories: parsed.categories || [],
-      items,
+      categories: deduped.categories,
+      items: deduped.items as ExtractedItem[],
       existing_categories: existingCatNames,
       may_contain: Array.isArray(parsed.may_contain) ? parsed.may_contain.filter((a: unknown): a is string => typeof a === 'string') : [],
+      existing_items: (existingItems || []).map(i => ({ id: String(i.id), name: String(i.name), category: catNameById[i.category_id as string] ?? '', price: Number(i.price) || 0 })),
+      repeats_merged: merged,
     }
   } catch (err) {
     if (err instanceof MenuExtractionError) throw err

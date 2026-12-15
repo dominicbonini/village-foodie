@@ -32,17 +32,21 @@ export function demoMenuFolder(truckId: string): string {
 export async function saveDemoMenuFiles(
   supabase: SupabaseClient,
   truckId: string,
-  input: { file?: File | null; text?: string | null },
+  input: { file?: File | null; files?: File[] | null; text?: string | null },
   now: Date = new Date(),
 ): Promise<string[]> {
   const paths: string[] = []
   try {
     const folder = demoMenuFolder(truckId)
     const stamp = now.getTime()
-    if (input.file) {
-      const path = `${folder}/${stamp}-${safeMenuFileName(input.file.name, 'menu-upload')}`
-      const { error } = await supabase.storage.from(DEMO_MENU_BUCKET).upload(path, await input.file.arrayBuffer(), {
-        contentType: input.file.type || 'application/octet-stream', upsert: false,
+    // menu-import-pages-1: EVERY page is kept, each as its own object `<stamp>-page-<n>-<name>` (one page: `<stamp>-<name>`, as before),
+    // so Admin › Demos lists them in page order and deleteDemoMenuFiles (the whole folder) removes them all.
+    const files = (input.files && input.files.length ? input.files : input.file ? [input.file] : []).filter(Boolean)
+    for (const [i, file] of files.entries()) {
+      const page = files.length > 1 ? `page-${i + 1}-` : ''
+      const path = `${folder}/${stamp}-${page}${safeMenuFileName(file.name, 'menu-upload')}`
+      const { error } = await supabase.storage.from(DEMO_MENU_BUCKET).upload(path, await file.arrayBuffer(), {
+        contentType: file.type || 'application/octet-stream', upsert: false,
       })
       if (error) console.warn(`[demo-menu-files] upload failed for ${truckId}: ${error.message}`)
       else paths.push(path)
@@ -66,10 +70,10 @@ export async function listDemoMenuFiles(supabase: SupabaseClient, truckId: strin
   Promise<{ path: string; name: string; size: number | null; createdAt: string | null }[]> {
   try {
     const folder = demoMenuFolder(truckId)
-    const { data, error } = await supabase.storage.from(DEMO_MENU_BUCKET).list(folder, { limit: 100 })
+    const { data, error } = await supabase.storage.from(DEMO_MENU_BUCKET).list(folder, { limit: 100, sortBy: { column: 'name', order: 'asc' } })
     if (error || !data) return []
     return data.filter(o => o.name && o.name !== '.emptyFolderPlaceholder').map(o => ({
-      path: `${folder}/${o.name}`, name: o.name.replace(/^\d+-/, ''),
+      path: `${folder}/${o.name}`, name: o.name.replace(/^\d+-/, '').replace(/^page-(\d+)-/, 'Page $1 · '),
       size: (o.metadata as { size?: number } | null)?.size ?? null, createdAt: o.created_at ?? null,
     }))
   } catch { return [] }

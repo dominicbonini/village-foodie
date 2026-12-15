@@ -27,6 +27,8 @@ export interface AdminDemoRow {
   itemsFound: number; extraction: string | null
   followupSentAt: string | null   // demo-kitchen-2: demo_sessions.followup_sent_at
   questions: number               // demo-kitchen-4: questions sent with "Questions?" (demo_events 'question_sent', admins not counted)
+  device: 'phone' | 'laptop' | null   // demo-v3-1: how the walkthrough was first opened (demo_sessions.device)
+  emailGivenAt: string | null         // demo-v3-1: when the visitor gave their email ("Email me the link"; before 14 Dec 2026, at the build)
   files: { path: string; name: string; size: number | null }[]
   ordered: boolean; finishedWalkthrough: boolean; startedSignup: boolean; signedUp: boolean
 }
@@ -39,6 +41,14 @@ export async function GET(req: NextRequest) {
   if (file) {
     const signed = await signedDemoMenuUrl(supabase, file, url.searchParams.get('download') === '1')
     return signed ? NextResponse.json({ url: signed }) : NextResponse.json({ error: 'That file could not be opened' }, { status: 404 })
+  }
+
+  // menu-import-pages-1: GET ?files_of=<demo truck id> → { files }: one demo's stored menu pages (Admin › Trucks' "Menu files").
+  const filesOf = url.searchParams.get('files_of')
+  if (filesOf) {
+    if (!isDemoIdentifier(filesOf)) return NextResponse.json({ error: 'Not a demo truck' }, { status: 400 })
+    const files = await listDemoMenuFiles(supabase, filesOf)
+    return NextResponse.json({ files: files.map(f => ({ path: f.path, name: f.name, size: f.size })) })
   }
 
   const today = new Date().toISOString().slice(0, 10)
@@ -94,6 +104,8 @@ export async function GET(req: NextRequest) {
       extraction: (s.extraction_source as string | null) ?? null,
       followupSentAt: (s.followup_sent_at as string | null | undefined) ?? null,
       questions: questions.get(id) ?? 0,
+      device: s.device === 'phone' || s.device === 'laptop' ? s.device : null,
+      emailGivenAt: (s.email_given_at as string | null | undefined) ?? null,
       files: files[i].map(f => ({ path: f.path, name: f.name, size: f.size })),
       ordered: has('order_placed'), finishedWalkthrough: has('ready_pressed'), startedSignup: has('signup_started'),
       signedUp: has('signup_done') || !!s.claimed_by_operator_id,

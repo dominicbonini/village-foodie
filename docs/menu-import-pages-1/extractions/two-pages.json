@@ -1,0 +1,1285 @@
+{
+ "categories": [
+  "Pizza",
+  "Wraps & Sandwiches",
+  "Mains",
+  "Desserts",
+  "Sides",
+  "Dips & Sauces",
+  "Drinks",
+  "Specials"
+ ],
+ "items": [
+  {
+   "name": "Chicken Special",
+   "description": "Mozzarella Cheese, Chicken & Mayo",
+   "price": 8.99,
+   "category": "Wraps & Sandwiches",
+   "allergens": [
+    "Dairy",
+    "Eggs"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Caprese",
+   "description": "Mozzarella Cheese, Tomato Sauce, Pesto, Rocket & Balsamic Glaze",
+   "price": 9.5,
+   "category": "Wraps & Sandwiches",
+   "allergens": [
+    "Dairy",
+    "Tree nuts"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Parma",
+   "description": "Mozzarella Cheese, Tomato Sauce, Parma Ham, Rocket & Balsamic Glaze",
+   "price": 9.5,
+   "category": "Wraps & Sandwiches",
+   "allergens": [
+    "Dairy"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Roma",
+   "description": "Mozzarella Cheese, Tomato Sauce, Cooked Ham, Rocket & Balsamic Glaze",
+   "price": 10,
+   "category": "Wraps & Sandwiches",
+   "allergens": [
+    "Dairy"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Calabrese",
+   "description": "Mozzarella Duja, Butrata Cheese, Rocket & Balsamic Glaze",
+   "price": 10.5,
+   "category": "Wraps & Sandwiches",
+   "allergens": [
+    "Dairy"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "BBQ",
+   "description": "Mozzarella Cheese, BBQ Sauce, Chicken & Pepperoni",
+   "price": 10.5,
+   "category": "Wraps & Sandwiches",
+   "allergens": [
+    "Dairy"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Delizia A Limone",
+   "description": "Lemon Cake with Custard Cream & Lemon Chantilly",
+   "price": 5.5,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Eggs",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Tiramisu",
+   "description": "Classic Italian dessert",
+   "price": 6,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Eggs",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Nutella Cheesecake",
+   "description": "Cheesecake with Nutella",
+   "price": 6,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Tree nuts",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Pizza Nutella",
+   "description": "Pizza Base with Nutella Caramel Sauce, 12 Inch",
+   "price": 7,
+   "category": "Desserts",
+   "allergens": [
+    "Gluten",
+    "Dairy",
+    "Tree nuts"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Sicilan Cannolo",
+   "description": "Fresh Cannolo with Ricotta Cheese & Cioccolato",
+   "price": 3.75,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Selection of Sicilian Cannoli (5 Pieces)",
+   "description": "Five Crispy Sicilian Pastry Shells Filled with Sweet Ricotta Cream",
+   "price": 6.5,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Ben & Jerry's Cookie Dough Ice Cream 465ml",
+   "description": "Cookie Dough Ice Cream",
+   "price": 6.95,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Gluten",
+    "Eggs"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Ben & Jerry's Chocolate Fudge Brownie Ice Cream 465ml",
+   "description": "Chocolate Fudge Brownie Ice Cream",
+   "price": 6.95,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Gluten",
+    "Eggs",
+    "Soy"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "San Pellegrino",
+   "description": "Sparkling fruit beverage",
+   "price": 2.5,
+   "category": "Drinks",
+   "allergens": [],
+   "dietary": [
+    "Vegan",
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "modifierGroups": [
+    {
+     "name": "Flavour",
+     "options": [
+      {
+       "name": "Lemon",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      },
+      {
+       "name": "Orange",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      },
+      {
+       "name": "Blood Orange",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      }
+     ],
+     "isRequired": false,
+     "singleSelect": true,
+     "_inferredFromVariants": true
+    }
+   ],
+   "price_missing": false
+  },
+  {
+   "name": "Coca Cola",
+   "description": "Classic Coca Cola",
+   "price": 2,
+   "category": "Drinks",
+   "allergens": [],
+   "dietary": [
+    "Vegan",
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "modifierGroups": [
+    {
+     "name": "Type",
+     "options": [
+      {
+       "name": "Coca Cola",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      },
+      {
+       "name": "Coca Cola Zero",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      }
+     ],
+     "isRequired": false,
+     "singleSelect": true,
+     "_inferredFromVariants": true
+    }
+   ],
+   "price_missing": false
+  },
+  {
+   "name": "Rio",
+   "description": "Tropical fruit drink",
+   "price": 2,
+   "category": "Drinks",
+   "allergens": [],
+   "dietary": [
+    "Vegan",
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Apple Tango",
+   "description": "Apple carbonated soft drink",
+   "price": 2,
+   "category": "Drinks",
+   "allergens": [],
+   "dietary": [
+    "Vegan",
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Peach Tea",
+   "description": "Refreshing peach iced tea",
+   "price": 2.5,
+   "category": "Drinks",
+   "allergens": [],
+   "dietary": [
+    "Vegan",
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Lemon Tea",
+   "description": "Refreshing lemon iced tea",
+   "price": 2.5,
+   "category": "Drinks",
+   "allergens": [],
+   "dietary": [
+    "Vegan",
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Italian Job Deal",
+   "description": "1 Main, 1 Side, 1 Drink, 1 Dessert",
+   "price": 20.99,
+   "category": "Specials",
+   "allergens": [],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Share for Two Deal",
+   "description": "2 Mains, 2 Sides, 2 Drinks",
+   "price": 25.99,
+   "category": "Specials",
+   "allergens": [],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Family Deal",
+   "description": "4 Mains, 2 Chips, 2 Mozzarella Fritta, 4 Drinks",
+   "price": 48.99,
+   "category": "Specials",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Party Job Deal",
+   "description": "10 Mains, 5 Sides, 10 Sicilian Cannoli Desserts",
+   "price": 99,
+   "category": "Specials",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Chips",
+   "description": "Crispy chips",
+   "price": 4,
+   "category": "Sides",
+   "allergens": [],
+   "dietary": [
+    "Vegetarian",
+    "Vegan"
+   ],
+   "spiciness": null,
+   "modifierGroups": [
+    {
+     "name": "Style",
+     "options": [
+      {
+       "name": "Chips",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      },
+      {
+       "name": "Chips & Cheese",
+       "price": 1,
+       "allergens": [
+        "Dairy"
+       ],
+       "dietary": []
+      }
+     ],
+     "isRequired": false,
+     "singleSelect": true,
+     "_inferredFromVariants": true
+    }
+   ],
+   "price_missing": false
+  },
+  {
+   "name": "Chips & Bacon",
+   "description": "Crispy Chips with Bacon",
+   "price": 5,
+   "category": "Sides",
+   "allergens": [],
+   "dietary": [],
+   "spiciness": null,
+   "modifierGroups": [
+    {
+     "name": "Style",
+     "options": [
+      {
+       "name": "Chips & Bacon",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      },
+      {
+       "name": "Chips, Bacon & Cheese",
+       "price": 1.5,
+       "allergens": [
+        "Dairy"
+       ],
+       "dietary": []
+      }
+     ],
+     "isRequired": false,
+     "singleSelect": true,
+     "_inferredFromVariants": true
+    }
+   ],
+   "price_missing": false
+  },
+  {
+   "name": "Chips Roma",
+   "description": "Crispy Chips Drizzed with Pepe Sauce & Topped with Bacon & Parmesan",
+   "price": 7,
+   "category": "Sides",
+   "allergens": [
+    "Dairy"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Loaded Crispy Chicken Chips",
+   "description": "Chips with Crispy Chicken, Cheese & Cheddar Sauce",
+   "price": 7.99,
+   "category": "Sides",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Mozzarella Fritta (5 Pieces)",
+   "description": "Fried Mozzarella Cheese Sticks",
+   "price": 6,
+   "category": "Sides",
+   "allergens": [
+    "Dairy",
+    "Gluten",
+    "Eggs"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Mac Cheese Bites",
+   "description": "Crispy mac and cheese bites",
+   "price": 6,
+   "category": "Sides",
+   "allergens": [
+    "Dairy",
+    "Gluten",
+    "Eggs"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Chicken Strips (5 Pieces)",
+   "description": "Crispy chicken strips",
+   "price": 6.5,
+   "category": "Sides",
+   "allergens": [
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Arancini",
+   "description": "Italian Rice Balls",
+   "price": 7,
+   "category": "Sides",
+   "allergens": [
+    "Gluten",
+    "Dairy",
+    "Eggs"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "modifierGroups": [
+    {
+     "name": "Filling",
+     "options": [
+      {
+       "name": "Bolognese (Six Crispy Italian Rice Balls Filled With Bolognese Sauce)",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      },
+      {
+       "name": "Vegetarian (Six Crispy Italian Rice Balls Filled With Vegetarian Filling)",
+       "price": 0,
+       "allergens": [],
+       "dietary": [
+        "Vegetarian"
+       ]
+      }
+     ],
+     "isRequired": false,
+     "singleSelect": true,
+     "_inferredFromVariants": true
+    }
+   ],
+   "price_missing": false
+  },
+  {
+   "name": "Bruschetta Classica",
+   "description": "Chopped Tomatoes with Red Onions, Garlic, Fresh Basil & Oregano, Served With Ciabatta Bread",
+   "price": 6.99,
+   "category": "Sides",
+   "allergens": [
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian",
+    "Vegan"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Chicken Wings (10 Pieces)",
+   "description": "Juicy chicken wings",
+   "price": 8.99,
+   "category": "Sides",
+   "allergens": [],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Garlic Bread",
+   "description": "Freshly baked garlic bread with olive oil and herbs",
+   "price": 7.99,
+   "category": "Pizza",
+   "allergens": [
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian",
+    "Vegan"
+   ],
+   "spiciness": null,
+   "modifierGroups": [
+    {
+     "name": "Style",
+     "options": [
+      {
+       "name": "Garlic Bread, Olive Oil & Herbs",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      },
+      {
+       "name": "Garlic Bread, Olive Oil & Herbs With Cheese",
+       "price": 1,
+       "allergens": [
+        "Dairy"
+       ],
+       "dietary": []
+      }
+     ],
+     "isRequired": false,
+     "singleSelect": true,
+     "_inferredFromVariants": true
+    }
+   ],
+   "price_missing": false
+  },
+  {
+   "name": "Margherita",
+   "description": "Tomato Sauce, Mozzarella Cheese & Fresh Basil",
+   "price": 8,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Roma",
+   "description": "Tomato Sauce, Mozzarella Cheese & Roasted Ham",
+   "price": 9,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Pepperoni",
+   "description": "Tomato Sauce, Mozzarella Cheese, Pepperoni & Oregano",
+   "price": 9,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Napoli",
+   "description": "Tomato Sauce, Anchovies, Garlic & Oregano",
+   "price": 9,
+   "category": "Pizza",
+   "allergens": [
+    "Fish",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Tramonti",
+   "description": "Tomato Sauce, Mozzarella Cheese, Italian Sausage, Mushrooms & Salami",
+   "price": 10,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Ham & Mushroom",
+   "description": "Tomato Sauce, Mozzarella Cheese, Rosted Ham & Mushrooms",
+   "price": 10,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Vegetarian",
+   "description": "Tomato Sauce, Mozzarella Cheese & Fresh Vegetables of the Day",
+   "price": 10,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Four Cheese",
+   "description": "Tomato Sauce, Mozzarella Cheese Goat's Cheese, Burrata Cheese & Parmesan",
+   "price": 11,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Ciccio Special",
+   "description": "Tomato Sauce, Mozzarella Cheese, Wiustel Sausage & Chips",
+   "price": 11,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Tropical",
+   "description": "Tomato Sauce, Mozzarella Cheese, Roasted Ham & Pineapple",
+   "price": 11,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Buffalina",
+   "description": "Tomato Sauce, Buffalo Mozzarella, Pesto & Fresh Basil",
+   "price": 11.5,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten",
+    "Tree nuts"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "BBQ",
+   "description": "BBQ Sauce, Mozzarella Cheese, Mixed Peppers, Chicken & Salami",
+   "price": 12,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Pollo",
+   "description": "Tomato Sauce, Mozzarella Cheese, Chicken, Tomato, Mixed Peppers & Red Onion",
+   "price": 12,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Brazil",
+   "description": "Tomato Sauce, Mozzarella Cheese, Pepperoni, Olives, Red Onion & Sweetcorn",
+   "price": 12,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Siciliana",
+   "description": "Tomato Sauce, Mozzarella Cheese, Sicilian Tuna, Red Onion & Oregano",
+   "price": 12,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten",
+    "Fish"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Capricciosa",
+   "description": "Tomato Sauce, Mozzarella Cheese, Ham, Mushrooms, Artichoke & Olives",
+   "price": 12,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Fully Loaded",
+   "description": "Tomato Sauce, Mozzarella Cheese, Italian Sausage, Roasted Ham, Chicken & Pepperoni",
+   "price": 12,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Amatriciana",
+   "description": "Tomato Sauce, Mozzarella Cheese, Red Onion, Duja & Italian Sausage",
+   "price": 12.5,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Truffle",
+   "description": "Baffalo Mozzarella, Black Truffle, Parma Ham, Parmesan Cheese",
+   "price": 14.5,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Star Pizza",
+   "description": "In The 4 Corners, Ham, Salami Mushrooms & Chicken In the Centre Tamato, Brrata Cheese & Parmer Ham",
+   "price": 14.95,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Calzone Kiev",
+   "description": "Italian Folded Pizza with Tomato Sauce, Mozzarella Cheese, Chicken, Garlic Butter & Mushrooms",
+   "price": 13,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Calzone Francesco",
+   "description": "Italian Folded Pizza with Tomato Sauce, Mozzarella Cheese, Ham, Salami & Mushrooms",
+   "price": 13,
+   "category": "Pizza",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Napoli",
+   "description": "Penne Pasta with Red Onions, Fresh Basil in a Rich Tomato Sauce",
+   "price": 9,
+   "category": "Mains",
+   "allergens": [
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian",
+    "Vegan"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Carbonara",
+   "description": "Penne Pasta with Paancetta Bacon, Parmesan, In a Traditional Creamy Sauce",
+   "price": 10,
+   "category": "Mains",
+   "allergens": [
+    "Dairy",
+    "Gluten",
+    "Eggs"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Bolognese",
+   "description": "Pene Pasta with Our Homemade Bolognese Sauce",
+   "price": 10,
+   "category": "Mains",
+   "allergens": [
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Penne Trevisane",
+   "description": "Penne Pasta with Mushrooms, Chicken, Bacon in a Creamy Sauce with Mozzarella Cheese",
+   "price": 11,
+   "category": "Mains",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Penne Il Padrino",
+   "description": "God Father Pasta with Bacon, Chicken in a Bolognese Creamy Sauce",
+   "price": 11.5,
+   "category": "Mains",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Gamberi E Pollo",
+   "description": "Penne Pasta with Chicken, King Prawns in a Creamy Tomato Sauce",
+   "price": 12,
+   "category": "Mains",
+   "allergens": [
+    "Dairy",
+    "Gluten",
+    "Crustaceans"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Macaroni Cheese",
+   "description": "Mac & Cheese Pasta with 3 Different Cheeses, Topped with Bacon & Ceddar Sauce",
+   "price": 12,
+   "category": "Mains",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Verde",
+   "description": "Penne Pasta with Chicken, Mushrooms & Pesto Sauce",
+   "price": 12,
+   "category": "Mains",
+   "allergens": [
+    "Gluten",
+    "Tree nuts",
+    "Dairy"
+   ],
+   "dietary": [],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Tomato",
+   "description": "Classic tomato sauce dip",
+   "price": 0.75,
+   "category": "Dips & Sauces",
+   "allergens": [],
+   "dietary": [
+    "Vegetarian",
+    "Vegan"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "BBQ",
+   "description": "Barbecue sauce dip",
+   "price": 0.75,
+   "category": "Dips & Sauces",
+   "allergens": [],
+   "dietary": [
+    "Vegetarian",
+    "Vegan"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Burger",
+   "description": "Burger sauce dip",
+   "price": 0.75,
+   "category": "Dips & Sauces",
+   "allergens": [],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Garlic Mayo",
+   "description": "Garlic mayonnaise dip",
+   "price": 1,
+   "category": "Dips & Sauces",
+   "allergens": [
+    "Eggs"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  },
+  {
+   "name": "Sweet Chilli",
+   "description": "Sweet chilli sauce dip",
+   "price": 1,
+   "category": "Dips & Sauces",
+   "allergens": [],
+   "dietary": [
+    "Vegetarian",
+    "Vegan"
+   ],
+   "spiciness": 1,
+   "price_missing": false
+  },
+  {
+   "name": "Parmesan Cheese",
+   "description": "Grated parmesan cheese portion",
+   "price": 1.25,
+   "category": "Dips & Sauces",
+   "allergens": [
+    "Dairy"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "spiciness": null,
+   "price_missing": false
+  }
+ ],
+ "existing_categories": [
+  "Drinks",
+  "Desserts",
+  "Pizza"
+ ],
+ "may_contain": [],
+ "existing_items": [
+  {
+   "id": "b9f832af-8e13-4f04-b1e0-bf6023f1d856",
+   "name": "Holli's Pizza",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "baac979c-1776-4be0-9604-8b9ceb91be63",
+   "name": "Inferno Delight",
+   "category": "Pizza",
+   "price": 13
+  },
+  {
+   "id": "b9ec756c-739d-4879-ba26-843ef7e3518e",
+   "name": "Napoli Special",
+   "category": "Pizza",
+   "price": 13
+  },
+  {
+   "id": "08b8e572-5a96-4700-9311-095ed7d8318e",
+   "name": "Nutella Pizza",
+   "category": "Desserts",
+   "price": 8
+  },
+  {
+   "id": "57649d7d-90bf-4132-a2e9-122e5cc1ddd3",
+   "name": "Focaccia Pizza",
+   "category": "Pizza",
+   "price": 5.5
+  },
+  {
+   "id": "2023c0dc-60a5-46a3-9eaa-8e85910498bc",
+   "name": "Cantanapoli",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "1b35198f-08a2-4b6a-bb8e-0125969a3188",
+   "name": "Capricciosa",
+   "category": "Pizza",
+   "price": 13
+  },
+  {
+   "id": "09d8acfe-b62d-4353-a9a2-19de48097a6e",
+   "name": "Coca-cola",
+   "category": "Drinks",
+   "price": 1.5
+  },
+  {
+   "id": "63ef58f7-e85d-48e0-89ef-dfdd9d0dc633",
+   "name": "Sprite",
+   "category": "Drinks",
+   "price": 1.5
+  },
+  {
+   "id": "69f5102d-6ba8-4d5d-8fd6-5e520b7df50e",
+   "name": "Marinara",
+   "category": "Pizza",
+   "price": 7
+  },
+  {
+   "id": "0d8b5cef-492c-42e3-862d-63929fdb6f42",
+   "name": "Marinara Picante",
+   "category": "Pizza",
+   "price": 10
+  },
+  {
+   "id": "fa205a76-2fdb-4427-8b11-6a7406819208",
+   "name": "Smoked",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "8324f5f8-fb44-4694-a891-5ece3fc7358f",
+   "name": "Margherita",
+   "category": "Pizza",
+   "price": 10
+  },
+  {
+   "id": "98039669-fcf7-4550-bdff-ee07172e8763",
+   "name": "Spicy Salami",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "fd402e6e-dc28-403c-9360-fdca7ac9a6e2",
+   "name": "Craig's Pizza",
+   "category": "Pizza",
+   "price": 13.5
+  },
+  {
+   "id": "125e6378-6dc9-4ec2-96c6-5430fa7e23bc",
+   "name": "Pepperoni",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "c0ca8624-a563-4ec0-bf46-bde055f16b36",
+   "name": "Ham and Basil",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "ba08329b-26e7-4278-959b-f4c0cca8beb2",
+   "name": "Napolitano",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "725e7a95-8a1b-4255-a024-1ef054c995e7",
+   "name": "Ham & Shroom",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "af1f166d-5e0a-4933-85cb-e64c3a042774",
+   "name": "Buscaiola",
+   "category": "Pizza",
+   "price": 13
+  },
+  {
+   "id": "388beb4d-c1a7-4a60-a3c2-b063e4187205",
+   "name": "Sweet Heat Salami",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "e511b207-af33-49ac-bfec-55c635fcae49",
+   "name": "Genovese",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "6c0004b0-1bf3-437d-9c8e-51497266d2c9",
+   "name": "Campagnola",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "e2297ca6-9ba5-4ec3-8baa-32d23805bc8a",
+   "name": "Tonno Delight",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "ef12983a-7ebd-47c9-b989-cf625fefc540",
+   "name": "Tiramisu",
+   "category": "Desserts",
+   "price": 8
+  },
+  {
+   "id": "91ccda40-d2e9-4934-afe3-cc1b0c33687c",
+   "name": "Fanta",
+   "category": "Drinks",
+   "price": 1.5
+  }
+ ],
+ "repeats_merged": 0,
+ "__ms": 13918,
+ "__status": 200
+}

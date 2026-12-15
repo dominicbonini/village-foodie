@@ -27,6 +27,10 @@ import { visitorCountryCodeOf } from '@/lib/visitor-country'
 // demo-2 (30 Oct 2026, docs/demo-2-report.md): the email asked before the build, the menu kept for Admin, the counts,
 // and the link sent once the build is done. The visitor is sent to the walkthrough (/try/<slug>), never to a URL that
 // carries the dashboard token.
+// demo-v3-1 (14 December 2026, Dominic): THE BUILD NO LONGER NEEDS AN EMAIL. The upload pop-ups ask for none; the visitor can give
+// one at the END of the demo ("Email me the link", /api/demo/walkthrough action 'email'). An email still sent here (a pop-up left open
+// from before this change) is optional: valid → stored and the link sent as before; missing or malformed → the build goes ahead.
+// The 5-an-hour build limit is unchanged — it was always per IP address (demoRatelimit, the first x-forwarded-for hop), never per email.
 import { isDemoEmail, recordDemoVisitorEmail } from '@/lib/demo-session'
 import { saveDemoMenuFiles } from '@/lib/demo-menu-files'
 import { recordDemoEvent } from '@/lib/demo-events'
@@ -34,6 +38,8 @@ import { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2: an admin'
 import { sendDemoLinkEmail } from '@/lib/demo-link-email'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { truckTimeSettings } from '@/lib/truck-time'
+import { readMenuPages, menuPagesRefusal } from '@/lib/menu-pages-server'   // menu-import-pages-1: up to 3 pages
+import { MENU_UPLOAD_TOTAL_BYTES } from '@/lib/menu-pages'
 
 // 🔴 THIS ROUTE BLOCKS FOR THE WHOLE PROVISION (Gemini extract + ~85-round-trip commit + event + seed +
 // rebuild) — ~40-80s. It had NO maxDuration, so it inherited the PLATFORM DEFAULT (10s on Hobby / 15s on
@@ -63,23 +69,26 @@ function clientIp(req: NextRequest): string {
 
 export async function POST(req: NextRequest) {
   // ── 1. Parse ───────────────────────────────────────────────────────────────────────────────────────
-  let file: File | null = null
+  // menu-import-pages-1: the menu's pages, in order (up to 3 pages — a PDF counts by its pages). ONE build, ONE extraction, ONE
+  // count against the build limit, however many pages; every page is kept in the demo-menus bucket.
+  let files: File[] = []
+  let pagesOver: Awaited<ReturnType<typeof readMenuPages>> | null = null
   let text: string | null = null
   let templateId: string | null = null
   let email = ''
-  let marketingOptIn = false
 
   try {
     const form = await req.formData()
-    const f = form.get('file')
-    file = f instanceof File && f.size > 0 ? f : null
+    const read = await readMenuPages(form)
+    if (read.ok) files = read.files
+    else pagesOver = read
     const t = form.get('text')
     text = typeof t === 'string' && t.trim() ? t.trim() : null
     const tpl = form.get('template')
     templateId = typeof tpl === 'string' && tpl.trim() ? tpl.trim() : null
     const em = form.get('email')
     email = typeof em === 'string' ? em.trim() : ''
-    marketingOptIn = form.get('marketing') === 'true'
+    // demo-v3-1: the tips tick box is gone and the Privacy Policy no longer offers it — a 'marketing' field from an old pop-up is ignored.
   } catch {
     return NextResponse.json(onboardingErrorBody(DEFAULT_LOCALE, 'upload_unreadable'), { status: 400 })
   }
@@ -87,7 +96,12 @@ export async function POST(req: NextRequest) {
   // ── 2. Cheap rejections BEFORE the rate limit ─────────────────────────────────────────────────────
   // Deliberately ordered this way: a 12 MB video shouldn't consume one of the visitor's five hourly
   // attempts. Malformed input is the user's mistake, not their quota.
-  if (file) {
+  if (pagesOver && !pagesOver.ok) {
+    return NextResponse.json(pagesOver.reason === 'too_big'
+      ? onboardingErrorBody(DEFAULT_LOCALE, 'file_too_big', { mb: Math.floor(MENU_UPLOAD_TOTAL_BYTES / 1_000_000) })
+      : menuPagesRefusal(pagesOver), { status: pagesOver.reason === 'too_big' ? 413 : 400 })
+  }
+  for (const file of files) {
     if (file.size > MAX_UPLOAD_BYTES) {
       return NextResponse.json(
         onboardingErrorBody(DEFAULT_LOCALE, 'file_too_big', { mb: Math.round(MAX_UPLOAD_BYTES / 1024 / 1024) }),
@@ -108,14 +122,11 @@ export async function POST(req: NextRequest) {
   }
 
   const template = getDemoTemplate(templateId)
-  if (!file && !text && !template) {
+  if (!files.length && !text && !template) {
     return NextResponse.json(onboardingErrorBody(DEFAULT_LOCALE, 'menu_missing'), { status: 400 })
   }
-  // 🔴 demo-2: THE EMAIL IS REQUIRED, and checked BEFORE the rate limit — a typo must not spend one of the visitor's
-  // five hourly builds. (Outreach demos are built by /api/admin/provision-demo and never come through here.)
-  if (!isDemoEmail(email)) {
-    return NextResponse.json(onboardingErrorBody(DEFAULT_LOCALE, 'email_not_valid'), { status: 400 })
-  }
+  // demo-v3-1: no email check — the build needs none (demo-2 required one here, before the rate limit).
+  const givenEmail = isDemoEmail(email) ? email : null
 
   // ── 3. Rate limit ─────────────────────────────────────────────────────────────────────────────────
   // Mirrors proxy.ts's bypasses so local development and loopback aren't throttled (dev has no
@@ -149,11 +160,11 @@ export async function POST(req: NextRequest) {
     // hg_country cookie → where the request comes from), switched-on countries only, else GB. While the US is
     // switched off this is always GB. provisionDemo falls back to GB again for anything it cannot use.
     const country = await visitorCountryCodeOf(req)
-    const result = await provisionDemo(supabase, { file, text, template, country })
+    const result = await provisionDemo(supabase, { files, text, template, country })
 
     // demo-2: whatever the outcome, the demo's session exists now — file the email, the menu and the counts on it.
-    await recordDemoVisitorEmail(supabase, result.truckId, email, marketingOptIn)
-    if (file || text) await saveDemoMenuFiles(supabase, result.truckId, { file, text })
+    if (givenEmail) await recordDemoVisitorEmail(supabase, result.truckId, givenEmail, false)
+    if (files.length || text) await saveDemoMenuFiles(supabase, result.truckId, { files, text })
     if (template) await recordDemoEvent(supabase, { demoId: result.truckId, event: 'sample_used', source: 'landing', byAdmin })
     await recordDemoEvent(supabase, { demoId: result.truckId, event: result.menu.kind === 'failed' ? 'build_failed' : 'build_ok', source: 'landing', byAdmin })
 
@@ -177,7 +188,7 @@ export async function POST(req: NextRequest) {
 
     // demo-2: the visitor's link, emailed once the build is done. Awaited so the answer can say whether it went, but a
     // failure never fails the demo.
-    const emailed = await emailDemoLink(req, result.truckId, result.slug, email)
+    const emailed = givenEmail ? await emailDemoLink(req, result.truckId, result.slug, givenEmail) : false
 
     return NextResponse.json({
       ok: true,

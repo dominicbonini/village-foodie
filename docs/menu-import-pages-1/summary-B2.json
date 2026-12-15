@@ -1,0 +1,32 @@
+{
+ "demo": {
+  "ms": 33847,
+  "request": {
+   "files": 0
+  },
+  "slug": "demo-m920bky3k0etze7ft61nfg5ear",
+  "truckId": "demo-vvx0fm5ydtern2bsbc3epvd03q",
+  "files": [
+   "1797319228220-page-1-A4-Front-Pizza-Menu.jpg",
+   "1797319228220-page-2-A4-Back-Pizza-Menu.jpg"
+  ],
+  "extraction": {
+   "items": 70,
+   "categories": [
+    "Specials",
+    "Wraps & Sandwiches",
+    "Desserts",
+    "Sides",
+    "Drinks",
+    "Pizza",
+    "Mains",
+    "Dips & Sauces"
+   ],
+   "source": "upload"
+  },
+  "events": [
+   "build_ok",
+   "menu_viewed"
+  ]
+ }
+}

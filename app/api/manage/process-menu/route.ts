@@ -16,6 +16,7 @@ import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)
 import { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2
+import { readMenuPages, menuPagesRefusal } from '@/lib/menu-pages-server'   // menu-import-pages-1
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -26,7 +27,8 @@ export async function POST(req: NextRequest) {
   const formData = await req.formData()
   const token = formData.get('token') as string
   const text = formData.get('text') as string | null
-  const file = formData.get('file') as File | null
+  // menu-import-pages-1: up to 3 pages — every `file` field, in page order (lib/menu-pages-server.ts).
+  const pages = await readMenuPages(formData)
 
   if (!token) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })
 
@@ -45,9 +47,11 @@ export async function POST(req: NextRequest) {
   // "signed-in team members only" rule would refuse; never refuses or delays while AUTH_MODE is 'log'.
   { const gate = await requireMember(req, supabase, truck, 'process_menu', { route: '/api/manage/process-menu', group: 'group1' }); if (gate.refuse) return gate.refuse }
 
+  if (!pages.ok) return NextResponse.json(menuPagesRefusal(pages), { status: pages.reason === 'too_big' ? 413 : 400 })
+
   try {
     // US readiness (D35): the prompt names the truck's country's allergen list (UK 14 / US 9).
-    const result = await extractMenu(supabase, { id: truck.id, name: truck.name, money: await moneyFormatForTruck(truck), allergenSet: (await countrySettingsForTruck(truck)).allergenSet }, { file, text })
+    const result = await extractMenu(supabase, { id: truck.id, name: truck.name, money: await moneyFormatForTruck(truck), allergenSet: (await countrySettingsForTruck(truck)).allergenSet }, { files: pages.files, text })
     return NextResponse.json(result)
   } catch (err) {
     // Same 500 + message the inline implementation returned — now as the extractor's code (lib/menu-extract.ts).

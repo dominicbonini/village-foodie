@@ -79,6 +79,8 @@ export interface ProvisionDemoResult {
 export interface ProvisionDemoInput {
   /** The uploaded menu. Omit BOTH to build a template demo directly (the §11 fallback path). */
   file?: File | null
+  /** menu-import-pages-1: the uploaded menu's pages, in order (up to 3 pages) — read together in ONE extraction. */
+  files?: File[] | null
   text?: string | null
   /** Fixed template menu, used when extraction fails or when no upload is supplied. Pizza first (§11). */
   template?: { name: string; categories: string[]; items: { name: string; price: number; category: string }[]
@@ -301,7 +303,7 @@ export async function provisionDemo(
   //   • no new menu (a settings-only rebuild, or the landing page's return visit) → the menu is kept;
   //   • a new menu (photo, text or the sample) → it is read FIRST, and only once it has produced items is the
   //     old demo cleared (`beforeCommit`). An unreadable photo therefore leaves the old demo exactly as it was.
-  const newMenu = !!(input.file || (input.text && input.text.trim()) || input.template)
+  const newMenu = !!(input.file || input.files?.length || (input.text && input.text.trim()) || input.template)
   if (input.existingTruckId && (newMenu || input.replaceBoard)) await assertDemoTruck(supabase, truckId)
   let menu: MenuOutcome
   if (input.existingTruckId && !newMenu) {
@@ -427,7 +429,7 @@ async function buildMenu(
   const { data: truckRow } = await supabase.from('trucks').select('id, name, currency, country').eq('id', truckId).single()
   const truck = { id: truckId, name: (truckRow?.name as string) ?? 'Demo Kitchen' }
 
-  const hasUpload = !!(input.file || (input.text && input.text.trim()))
+  const hasUpload = !!(input.file || input.files?.length || (input.text && input.text.trim()))
 
   if (hasUpload) {
     let extraction: MenuExtraction | null = null
@@ -435,7 +437,10 @@ async function buildMenu(
       // The prompt's examples are written in the TRUCK's currency symbol (Phase 2A).
       // …and its allergen list (US readiness, D35) — a demo truck's country decides, like its money.
       const allergenSet = await countrySettingsForTruck(truckRow ?? {}).then(c => c.allergenSet).catch(() => undefined)
-      extraction = await extractMenu(supabase, { ...truck, money: await moneyFormatForTruck(truckRow ?? {}), allergenSet }, { file: input.file, text: input.text })
+      extraction = await extractMenu(supabase, { ...truck, money: await moneyFormatForTruck(truckRow ?? {}), allergenSet }, { file: input.file, files: input.files, text: input.text })
+      // menu-import-pages-1: a demo's stored extraction never carries the (demo's own) existing dishes — it may be re-reviewed on a
+      // real truck (?import=demo), where those ids mean nothing.
+      if (extraction) { delete extraction.existing_items; delete extraction.repeats_merged }
     } catch (err) {
       warnings.push(`Extraction failed: ${err instanceof MenuExtractionError ? err.message : 'unknown'}`)
     }

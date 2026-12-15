@@ -62,7 +62,7 @@ export default function CreateDemoModal({ prospect, onClose, onCreated }: {
   onCreated?: (publicRef: string | null) => void
 }) {
   const [mounted, setMounted] = useState(false)
-  const [file, setFile] = useState<File | null>(null)
+  const [files, setFiles] = useState<File[]>([])   // menu-import-pages-1: up to 3 pages
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const busyRef = useRef(false)
@@ -89,12 +89,12 @@ export default function CreateDemoModal({ prospect, onClose, onCreated }: {
 
   const submit = async (opts: { templateId?: string } = {}) => {
     if (busyRef.current) return
-    if (!rebuilding && !opts.templateId && !file && !text.trim()) { setError('Add a photo of the menu, paste it in, or use the sample.'); return }
+    if (!rebuilding && !opts.templateId && !files.length && !text.trim()) { setError('Add a photo of the menu, paste it in, or use the sample.'); return }
     busyRef.current = true; setBusy(true); setError(null)
     try {
       const fd = new FormData()
       if (opts.templateId) fd.append('template', opts.templateId)
-      else if (file) fd.append('file', file)
+      else if (files.length) files.forEach(f => fd.append('file', f))
       else fd.append('text', text.trim())
       fd.append('discoveryTruckId', prospect.discovery_truck_id)
       // 🔴 REBUILD = the SAME truck. provisionDemo's `existingTruckId` path keeps the link and the dashboard
@@ -245,7 +245,7 @@ export default function CreateDemoModal({ prospect, onClose, onCreated }: {
                     the menu too; leave it empty to keep the current one.
                   </p>
                 : null}
-              <MenuUploadFields file={file} onFile={setFile} text={text} onText={setText} disabled={busy} accent="app" />
+              <MenuUploadFields files={files} onFiles={setFiles} text={text} onText={setText} disabled={busy} accent="app" />
               {error && <p className="text-sm text-red-600">{error}</p>}
               <div className="flex items-center gap-2 flex-wrap">
                 <button type="button" onClick={() => submit()} disabled={busy}

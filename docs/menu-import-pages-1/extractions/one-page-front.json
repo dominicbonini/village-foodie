@@ -1,0 +1,536 @@
+{
+ "categories": [
+  "Wraps & Sandwiches",
+  "Desserts",
+  "Drinks",
+  "Specials"
+ ],
+ "items": [
+  {
+   "name": "Chicken Special",
+   "description": "Mozzarella Cheese, Chicken & Mayo",
+   "price": 8.99,
+   "category": "Wraps & Sandwiches",
+   "allergens": [
+    "Dairy",
+    "Eggs"
+   ],
+   "dietary": [],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Caprese",
+   "description": "Mozzarella Cheese, Tomato Sauce, Pesto, Rocket & Balsamic Glaze",
+   "price": 9.5,
+   "category": "Wraps & Sandwiches",
+   "allergens": [
+    "Dairy",
+    "Tree nuts"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Parma",
+   "description": "Mozzarella Cheese, Tomato Sauce, Parma Ham, Rocket & Balsamic Glaze",
+   "price": 9.5,
+   "category": "Wraps & Sandwiches",
+   "allergens": [
+    "Dairy"
+   ],
+   "dietary": [],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Roma",
+   "description": "Mozzarella Cheese, Tomato Sauce, Cooked Ham, Rocket & Balsamic Glaze",
+   "price": 10,
+   "category": "Wraps & Sandwiches",
+   "allergens": [
+    "Dairy"
+   ],
+   "dietary": [],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Calabrese",
+   "description": "Mozzarella Duja, Butrata Cheese, Rocket & Balsamic Glaze",
+   "price": 10.5,
+   "category": "Wraps & Sandwiches",
+   "allergens": [
+    "Dairy"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Bbq",
+   "description": "Mozzarella Cheese, BBQ Sauce, Chicken & Pepperoni",
+   "price": 10.5,
+   "category": "Wraps & Sandwiches",
+   "allergens": [
+    "Dairy"
+   ],
+   "dietary": [],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Delizia A Limone",
+   "description": "Lemon Cake with Custard Cream & Lemon Chantilly",
+   "price": 5.5,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Eggs",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Tiramisu",
+   "description": "Traditional Italian coffee-flavoured dessert",
+   "price": 6,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Eggs",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Nutella Cheesecake",
+   "description": "Cheesecake with Nutella",
+   "price": 6,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Tree nuts",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Pizza Nutella",
+   "description": "Pizza Base with Nutella Caramel Sauce, 12 Inch",
+   "price": 7,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Tree nuts",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Sicilan Cannolo",
+   "description": "Fresh Cannolo with Ricotta Cheese & Cioccolato",
+   "price": 3.75,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Selection Of Sicilian Cannoli (5 Pieces)",
+   "description": "Five Crispy Sicilian Pastry Shells Filled with Sweet Ricotta Cream",
+   "price": 6.5,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Ben & Jerry's Cookie Dough Ice Cream 465ml",
+   "description": "Cookie Dough Ice Cream",
+   "price": 6.95,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Eggs",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Ben & Jerry's Chocolate Fudge Brownie Ice Cream 465ml",
+   "description": "Chocolate Fudge Brownie Ice Cream",
+   "price": 6.95,
+   "category": "Desserts",
+   "allergens": [
+    "Dairy",
+    "Eggs",
+    "Gluten"
+   ],
+   "dietary": [
+    "Vegetarian"
+   ],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "San Pellegrino",
+   "description": "",
+   "price": 2.5,
+   "category": "Drinks",
+   "allergens": [],
+   "dietary": [],
+   "modifierGroups": [
+    {
+     "name": "Flavor",
+     "options": [
+      {
+       "name": "Lemon",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      },
+      {
+       "name": "Orange",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      },
+      {
+       "name": "Blood Orange",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      }
+     ],
+     "isRequired": false,
+     "singleSelect": true,
+     "_inferredFromVariants": true
+    }
+   ],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Coca Cola",
+   "description": "",
+   "price": 2,
+   "category": "Drinks",
+   "allergens": [],
+   "dietary": [],
+   "modifierGroups": [
+    {
+     "name": "Type",
+     "options": [
+      {
+       "name": "Regular",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      },
+      {
+       "name": "Coca Cola Zero",
+       "price": 0,
+       "allergens": [],
+       "dietary": []
+      }
+     ],
+     "isRequired": false,
+     "singleSelect": true,
+     "_inferredFromVariants": true
+    }
+   ],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Rio",
+   "description": "",
+   "price": 2,
+   "category": "Drinks",
+   "allergens": [],
+   "dietary": [],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Apple Tango",
+   "description": "",
+   "price": 2,
+   "category": "Drinks",
+   "allergens": [],
+   "dietary": [],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Peach Tea",
+   "description": "",
+   "price": 2.5,
+   "category": "Drinks",
+   "allergens": [],
+   "dietary": [],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Lemon Tea",
+   "description": "",
+   "price": 2.5,
+   "category": "Drinks",
+   "allergens": [],
+   "dietary": [],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Italian Job",
+   "description": "1 Main * 1 Side * 1 Drink 1 Dessert",
+   "price": 20.99,
+   "category": "Specials",
+   "allergens": [],
+   "dietary": [],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Share For Two",
+   "description": "2 Mains * 2 Sides * 2 Drinks",
+   "price": 25.99,
+   "category": "Specials",
+   "allergens": [],
+   "dietary": [],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Family Deal",
+   "description": "4 Mains * 2 Chips * 2 Mozzarella Fritta 4 Drinks",
+   "price": 48.99,
+   "category": "Specials",
+   "allergens": [
+    "Dairy"
+   ],
+   "dietary": [],
+   "price_missing": false,
+   "spiciness": null
+  },
+  {
+   "name": "Party Job",
+   "description": "10 Mains * 5 Sides 10 Sicilian Cannoli Deserts",
+   "price": 99,
+   "category": "Specials",
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "dietary": [],
+   "price_missing": false,
+   "spiciness": null
+  }
+ ],
+ "existing_categories": [
+  "Drinks",
+  "Desserts",
+  "Pizza"
+ ],
+ "may_contain": [],
+ "existing_items": [
+  {
+   "id": "b9f832af-8e13-4f04-b1e0-bf6023f1d856",
+   "name": "Holli's Pizza",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "baac979c-1776-4be0-9604-8b9ceb91be63",
+   "name": "Inferno Delight",
+   "category": "Pizza",
+   "price": 13
+  },
+  {
+   "id": "b9ec756c-739d-4879-ba26-843ef7e3518e",
+   "name": "Napoli Special",
+   "category": "Pizza",
+   "price": 13
+  },
+  {
+   "id": "08b8e572-5a96-4700-9311-095ed7d8318e",
+   "name": "Nutella Pizza",
+   "category": "Desserts",
+   "price": 8
+  },
+  {
+   "id": "57649d7d-90bf-4132-a2e9-122e5cc1ddd3",
+   "name": "Focaccia Pizza",
+   "category": "Pizza",
+   "price": 5.5
+  },
+  {
+   "id": "2023c0dc-60a5-46a3-9eaa-8e85910498bc",
+   "name": "Cantanapoli",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "1b35198f-08a2-4b6a-bb8e-0125969a3188",
+   "name": "Capricciosa",
+   "category": "Pizza",
+   "price": 13
+  },
+  {
+   "id": "09d8acfe-b62d-4353-a9a2-19de48097a6e",
+   "name": "Coca-cola",
+   "category": "Drinks",
+   "price": 1.5
+  },
+  {
+   "id": "63ef58f7-e85d-48e0-89ef-dfdd9d0dc633",
+   "name": "Sprite",
+   "category": "Drinks",
+   "price": 1.5
+  },
+  {
+   "id": "69f5102d-6ba8-4d5d-8fd6-5e520b7df50e",
+   "name": "Marinara",
+   "category": "Pizza",
+   "price": 7
+  },
+  {
+   "id": "0d8b5cef-492c-42e3-862d-63929fdb6f42",
+   "name": "Marinara Picante",
+   "category": "Pizza",
+   "price": 10
+  },
+  {
+   "id": "fa205a76-2fdb-4427-8b11-6a7406819208",
+   "name": "Smoked",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "8324f5f8-fb44-4694-a891-5ece3fc7358f",
+   "name": "Margherita",
+   "category": "Pizza",
+   "price": 10
+  },
+  {
+   "id": "98039669-fcf7-4550-bdff-ee07172e8763",
+   "name": "Spicy Salami",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "fd402e6e-dc28-403c-9360-fdca7ac9a6e2",
+   "name": "Craig's Pizza",
+   "category": "Pizza",
+   "price": 13.5
+  },
+  {
+   "id": "125e6378-6dc9-4ec2-96c6-5430fa7e23bc",
+   "name": "Pepperoni",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "c0ca8624-a563-4ec0-bf46-bde055f16b36",
+   "name": "Ham and Basil",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "ba08329b-26e7-4278-959b-f4c0cca8beb2",
+   "name": "Napolitano",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "725e7a95-8a1b-4255-a024-1ef054c995e7",
+   "name": "Ham & Shroom",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "af1f166d-5e0a-4933-85cb-e64c3a042774",
+   "name": "Buscaiola",
+   "category": "Pizza",
+   "price": 13
+  },
+  {
+   "id": "388beb4d-c1a7-4a60-a3c2-b063e4187205",
+   "name": "Sweet Heat Salami",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "e511b207-af33-49ac-bfec-55c635fcae49",
+   "name": "Genovese",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "6c0004b0-1bf3-437d-9c8e-51497266d2c9",
+   "name": "Campagnola",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "e2297ca6-9ba5-4ec3-8baa-32d23805bc8a",
+   "name": "Tonno Delight",
+   "category": "Pizza",
+   "price": 12
+  },
+  {
+   "id": "ef12983a-7ebd-47c9-b989-cf625fefc540",
+   "name": "Tiramisu",
+   "category": "Desserts",
+   "price": 8
+  },
+  {
+   "id": "91ccda40-d2e9-4934-afe3-cc1b0c33687c",
+   "name": "Fanta",
+   "category": "Drinks",
+   "price": 1.5
+  }
+ ],
+ "repeats_merged": 0,
+ "__ms": 9660,
+ "__status": 200
+}

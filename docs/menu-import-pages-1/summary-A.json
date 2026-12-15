@@ -1,0 +1,640 @@
+{
+ "one-page-front": {
+  "sentBytes": 456591,
+  "files": [
+   "A4 Front Pizza Menu.jpg"
+  ],
+  "ms": 9660,
+  "items": 24,
+  "categories": [
+   "Wraps & Sandwiches",
+   "Desserts",
+   "Drinks",
+   "Specials"
+  ],
+  "repeats": 0,
+  "leftOut": 3,
+  "rows": [
+   {
+    "name": "Tiramisu",
+    "label": "Already on your menu · new price £6.00",
+    "update": true
+   },
+   {
+    "name": "Coca Cola Regular",
+    "label": "Already on your menu · new price £2.00",
+    "update": true
+   },
+   {
+    "name": "Coca Cola Coca Cola Zero",
+    "label": "Already on your menu",
+    "update": false
+   }
+  ],
+  "headers": [
+   {
+    "name": "Wraps & Sandwiches",
+    "chip": "new"
+   },
+   {
+    "name": "Desserts",
+    "chip": "existing"
+   },
+   {
+    "name": "Drinks",
+    "chip": "existing"
+   },
+   {
+    "name": "Specials",
+    "chip": "new"
+   }
+  ],
+  "summary": "Already on your menu·3 items left out·Hide",
+  "similar": [
+   {
+    "name": "Pizza Nutella",
+    "label": "Similar to Nutella Pizza on your menu",
+    "ticked": true
+   }
+  ]
+ },
+ "two-pages": {
+  "sentBytes": 1030566,
+  "files": [
+   "A4 Front Pizza Menu.jpg",
+   "A4 Back Pizza Menu.jpg"
+  ],
+  "ms": 13918,
+  "items": 71,
+  "categories": [
+   "Pizza",
+   "Wraps & Sandwiches",
+   "Mains",
+   "Desserts",
+   "Sides",
+   "Dips & Sauces",
+   "Drinks",
+   "Specials"
+  ],
+  "repeats": 0,
+  "leftOut": 6,
+  "rows": [
+   {
+    "name": "Margherita",
+    "label": "Already on your menu · new price £8.00",
+    "update": true
+   },
+   {
+    "name": "Pepperoni",
+    "label": "Already on your menu · new price £9.00",
+    "update": true
+   },
+   {
+    "name": "Capricciosa",
+    "label": "Already on your menu · new price £12.00",
+    "update": true
+   },
+   {
+    "name": "Tiramisu",
+    "label": "Already on your menu · new price £6.00",
+    "update": true
+   },
+   {
+    "name": "Coca Cola Coca Cola",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Coca Cola Coca Cola Zero",
+    "label": "Already on your menu",
+    "update": false
+   }
+  ],
+  "headers": [
+   {
+    "name": "Pizza",
+    "chip": "existing"
+   },
+   {
+    "name": "Wraps & Sandwiches",
+    "chip": "new"
+   },
+   {
+    "name": "Mains",
+    "chip": "new"
+   },
+   {
+    "name": "Desserts",
+    "chip": "existing"
+   },
+   {
+    "name": "Sides",
+    "chip": "new"
+   },
+   {
+    "name": "Dips & Sauces",
+    "chip": "new"
+   },
+   {
+    "name": "Drinks",
+    "chip": "existing"
+   },
+   {
+    "name": "Specials",
+    "chip": "new"
+   }
+  ],
+  "summary": "Already on your menu·6 items left out·Hide",
+  "similar": [
+   {
+    "name": "Napoli",
+    "label": "Similar to Napolitano on your menu",
+    "ticked": true
+   },
+   {
+    "name": "Ham & Mushroom",
+    "label": "Similar to Ham & Shroom on your menu",
+    "ticked": true
+   },
+   {
+    "name": "Pizza Nutella",
+    "label": "Similar to Nutella Pizza on your menu",
+    "ticked": true
+   }
+  ]
+ },
+ "two-page-pdf": {
+  "sentBytes": 1430361,
+  "files": [
+   "two-page.pdf"
+  ],
+  "ms": 14011,
+  "items": 74,
+  "categories": [
+   "Pizza",
+   "Mains",
+   "Wraps & Sandwiches",
+   "Desserts",
+   "Sides",
+   "Dips & Sauces",
+   "Drinks",
+   "Specials"
+  ],
+  "repeats": 0,
+  "leftOut": 5,
+  "rows": [
+   {
+    "name": "Margherita V",
+    "label": "Already on your menu · new price £8.00",
+    "update": true
+   },
+   {
+    "name": "Pepperoni",
+    "label": "Already on your menu · new price £9.00",
+    "update": true
+   },
+   {
+    "name": "Capricciosa",
+    "label": "Already on your menu · new price £12.00",
+    "update": true
+   },
+   {
+    "name": "Tiramisu",
+    "label": "Already on your menu · new price £6.00",
+    "update": true
+   },
+   {
+    "name": "Coca Cola",
+    "label": "Already on your menu · new price £2.00",
+    "update": true
+   }
+  ],
+  "headers": [
+   {
+    "name": "Pizza",
+    "chip": "existing"
+   },
+   {
+    "name": "Mains",
+    "chip": "new"
+   },
+   {
+    "name": "Wraps & Sandwiches",
+    "chip": "new"
+   },
+   {
+    "name": "Desserts",
+    "chip": "existing"
+   },
+   {
+    "name": "Sides",
+    "chip": "new"
+   },
+   {
+    "name": "Dips & Sauces",
+    "chip": "new"
+   },
+   {
+    "name": "Drinks",
+    "chip": "existing"
+   },
+   {
+    "name": "Specials",
+    "chip": "new"
+   }
+  ],
+  "summary": "Already on your menu·5 items left out·Hide",
+  "similar": [
+   {
+    "name": "Napoli",
+    "label": "Similar to Napolitano on your menu",
+    "ticked": true
+   },
+   {
+    "name": "Ham & Mushroom",
+    "label": "Similar to Ham & Shroom on your menu",
+    "ticked": true
+   },
+   {
+    "name": "Pizza Nutella",
+    "label": "Similar to Nutella Pizza on your menu",
+    "ticked": true
+   }
+  ]
+ },
+ "three-pages-repeat": {
+  "sentBytes": 1886789,
+  "files": [
+   "two-page.pdf",
+   "A4 Front Pizza Menu.jpg"
+  ],
+  "ms": 13476,
+  "items": 71,
+  "categories": [
+   "Wraps & Sandwiches",
+   "Desserts",
+   "Ice Cream",
+   "Drinks",
+   "Specials",
+   "Sides",
+   "Mains",
+   "Dips & Sauces",
+   "Pizza"
+  ],
+  "repeats": 0,
+  "leftOut": 6,
+  "rows": [
+   {
+    "name": "Tiramisu",
+    "label": "Already on your menu · new price £6.00",
+    "update": true
+   },
+   {
+    "name": "Coca Cola Coca Cola",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Coca Cola Coca Cola Zero",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Margherita",
+    "label": "Already on your menu · new price £8.00",
+    "update": true
+   },
+   {
+    "name": "Pepperoni",
+    "label": "Already on your menu · new price £9.00",
+    "update": true
+   },
+   {
+    "name": "Capricciosa",
+    "label": "Already on your menu · new price £12.00",
+    "update": true
+   }
+  ],
+  "headers": [
+   {
+    "name": "Wraps & Sandwiches",
+    "chip": "new"
+   },
+   {
+    "name": "Desserts",
+    "chip": "existing"
+   },
+   {
+    "name": "Ice Cream",
+    "chip": "new"
+   },
+   {
+    "name": "Drinks",
+    "chip": "existing"
+   },
+   {
+    "name": "Specials",
+    "chip": "new"
+   },
+   {
+    "name": "Sides",
+    "chip": "new"
+   },
+   {
+    "name": "Mains",
+    "chip": "new"
+   },
+   {
+    "name": "Dips & Sauces",
+    "chip": "new"
+   },
+   {
+    "name": "Pizza",
+    "chip": "existing"
+   }
+  ],
+  "summary": "Already on your menu·6 items left out·Hide",
+  "similar": [
+   {
+    "name": "Pizza Nutella",
+    "label": "Similar to Nutella Pizza on your menu",
+    "ticked": true
+   },
+   {
+    "name": "Napoli",
+    "label": "Similar to Napolitano on your menu",
+    "ticked": true
+   },
+   {
+    "name": "Ham & Mushroom",
+    "label": "Similar to Ham & Shroom on your menu",
+    "ticked": true
+   }
+  ]
+ },
+ "one-page-back": {
+  "sentBytes": 574138,
+  "files": [
+   "A4 Back Pizza Menu.jpg"
+  ],
+  "ms": 9673,
+  "items": 47,
+  "categories": [
+   "Sides",
+   "Pizza",
+   "Mains",
+   "Dips & Sauces"
+  ],
+  "repeats": 0,
+  "leftOut": 5,
+  "rows": [
+   {
+    "name": "Margherita",
+    "label": "Already on your menu · new price £8.00",
+    "update": true
+   },
+   {
+    "name": "Pepperoni",
+    "label": "Already on your menu · new price £9.00",
+    "update": true
+   },
+   {
+    "name": "Napolitano",
+    "label": "Already on your menu · new price £9.00",
+    "update": true
+   },
+   {
+    "name": "Ham & Shroom",
+    "label": "Already on your menu · new price £10.00",
+    "update": true
+   },
+   {
+    "name": "Capricciosa",
+    "label": "Already on your menu · new price £12.00",
+    "update": true
+   }
+  ],
+  "headers": [
+   {
+    "name": "Sides",
+    "chip": "new"
+   },
+   {
+    "name": "Pizza",
+    "chip": "existing"
+   },
+   {
+    "name": "Mains",
+    "chip": "new"
+   },
+   {
+    "name": "Dips & Sauces",
+    "chip": "new"
+   }
+  ],
+  "summary": "Already on your menu·5 items left out·Hide",
+  "similar": []
+ },
+ "commitBody": {
+  "items": 47,
+  "skipped": 5,
+  "priceUpdates": [
+   {
+    "id": "8324f5f8-fb44-4694-a891-5ece3fc7358f",
+    "price": 8
+   }
+  ],
+  "categories": [
+   "Sides",
+   "Pizza",
+   "Mains",
+   "Dips & Sauces"
+  ]
+ },
+ "page2-later": {
+  "summary": null,
+  "rows": [],
+  "total": 52,
+  "headers": [
+   {
+    "name": "Sides",
+    "chip": "new"
+   },
+   {
+    "name": "Pizza",
+    "chip": "new"
+   },
+   {
+    "name": "Mains",
+    "chip": "new"
+   },
+   {
+    "name": "Dips & Sauces",
+    "chip": "new"
+   }
+  ],
+  "similar": [],
+  "ready": "52 items ready to add. Uncheck any you don’t want."
+ },
+ "page1-again-changed-price": {
+  "summary": "Already on your menu·27 items left out·Hide",
+  "rows": [
+   {
+    "name": "Chicken Special",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Caprese",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Parma",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Roma",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Calabrese",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Bbq",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Delizia A Limone",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Tiramisu",
+    "label": "Already on your menu · new price £6.00",
+    "update": true
+   },
+   {
+    "name": "Nutella Cheesecake",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Pizza Nutella",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Sicilan Cannolo",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Selection Of Sicilian Cannoli (5 Pieces)",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Ben & Jerry's Cookie Dough Ice Cream 465ml",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Ben & Jerry's Chocolate Fudge Brownie Ice Cream 465ml",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "San Pellegrino Lemon",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "San Pellegrino Orange",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "San Pellegrino Blood Orange",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Coca Cola Regular",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Coca Cola Coca Cola Zero",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Rio",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Apple Tango",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Peach Tea",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Lemon Tea",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Italian Job",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Share For Two",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Family Deal",
+    "label": "Already on your menu",
+    "update": false
+   },
+   {
+    "name": "Party Job",
+    "label": "Already on your menu",
+    "update": false
+   }
+  ],
+  "total": 27,
+  "headers": [
+   {
+    "name": "Wraps & Sandwiches",
+    "chip": "existing"
+   },
+   {
+    "name": "Desserts",
+    "chip": "existing"
+   },
+   {
+    "name": "Drinks",
+    "chip": "existing"
+   },
+   {
+    "name": "Specials",
+    "chip": "existing"
+   }
+  ],
+  "similar": [],
+  "ready": "0 items ready to add. Uncheck any you don’t want."
+ }
+}
