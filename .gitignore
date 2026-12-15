@@ -82,3 +82,14 @@ scripts/dev/*.local.json
 
 # Claude Code local settings and state (manual-v16-53)
 .claude/
+
+# Screenshots and other images under docs/ stay out of git (commit-slim-1, 15 Dec 2026): they live on disk only.
+# The only exceptions are the reference images that scripts/ harnesses read as inputs (pixel comparisons).
+docs/**/*.[pP][nN][gG]
+docs/**/*.[jJ][pP][gG]
+docs/**/*.[jJ][pP][eE][gG]
+docs/**/*.[wW][eE][bB][pP]
+docs/**/*.[gG][iI][fF]
+!docs/landing-preview-1/fidelity-live-1440-chromium.png
+!docs/landing-preview-1/fidelity-live-390-chromium.png
+!docs/site-look-1/baseline/*.png
