@@ -112,7 +112,15 @@
     "addCategory": "+ Kategoriya qoʻshish",
     "ready": "{count, plural, one {# ta mahsulot} other {# ta mahsulot}} qoʻshishga tayyor. Keragi yoʻqlaridan belgini olib tashlang.",
     "noPriceBody": "Har biriga narx belgilang yoki bepul deb belgilang — aks holda u {zero} narxda sotuvga chiqadi. Bular hal qilinmaguncha davom eta olmaysiz.",
-    "incomplete": "Bu mahsulotni qoʻshish uchun nom kiriting — boʻsh qatorlar import qilinmaydi."
+    "incomplete": "Bu mahsulotni qoʻshish uchun nom kiriting — boʻsh qatorlar import qilinmaydi.",
+    "alreadyOnMenu": "Menyuingizda allaqachon bor",
+    "leftOut": "{count, plural, one {# ta mahsulot qoʻshilmadi} other {# ta mahsulot qoʻshilmadi}}",
+    "show": "Koʻrsatish",
+    "hide": "Yashirish",
+    "newPrice": "yangi narx {price}",
+    "updatePrice": "Narxni yangilash",
+    "newCategory": "yangi",
+    "similarTo": "Menyuingizdagi {name} taomiga oʻxshaydi"
   },
   "extras": {
     "introSetup": "Ayrim taomlarni <b>bitta sozlanadigan mahsulot</b> sifatida yoki <b>alohida taomlar</b> sifatida qoldirish mumkin. Har biri qanday koʻrinishini tanlang. Buni keyinroq oʻzgartirishingiz mumkin.",

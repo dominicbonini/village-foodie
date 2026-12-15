@@ -21,5 +21,16 @@
     "signoff": "— Ekipa HatchGrab · hatchgrab.com",
     "unknownVenue": "Neznana lokacija",
     "text": "Pozdravljeni,\n\nv vašem urniku smo našli nove dogodke, ki jih morate odobriti: {n, plural, one {{count} nov dogodek} two {{count} nova dogodka} few {{count} novi dogodki} other {{count} novih dogodkov}}.\n\n{list}\n\nPreglejte jih tukaj: {url}\n\nKo jih odobrite, bodo objavljeni na zemljevidu.\n\n— Ekipa HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Ni prihajajočih dogodkov za {truck}",
+    "hiName": "Pozdravljeni, {name},",
+    "intro": "Pregledali smo vaš urnik, a nismo našli prihajajočih dogodkov.",
+    "twoWays": "Če imate datume v načrtu, jih lahko dodate na dva načina:",
+    "importWay": "<b>{import}</b> – naložite fotografijo ali PDF ali prilepite besedilo urnika",
+    "manualWay": "<b>{add}</b> – dodajte svoje datume enega za drugim",
+    "cta": "Odpri urnik →",
+    "breakLine": "Če si vzamete premor, ni težav – čez nekaj tednov bomo znova preverili.",
+    "textLink": "Dogodke lahko dodate tukaj: {url}"
   }
 }

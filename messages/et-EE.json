@@ -1747,6 +1747,7 @@
     "noEventSelected": "Üritust pole valitud",
     "selectEvent": "Vali üritus",
     "futureEventSelected": "Valitud üritus: {date}. Tellimused ilmuvad tellimuste ekraanile, kui üritus avatakse.",
+    "futureEventNote": "Valitud on tulevane üritus. Tellimused ilmuvad tellimuste ekraanile, kui üritus avatakse.",
     "todayNotOpen": "Tänane üritus — tellimusteks veel avamata. Tellimused pannakse järjekorda ja on nähtavad, kui ürituse avad.",
     "eventEnded": "See üritus on lõppenud — lisad tellimust pärast sulgemist. Veendu, et oled valinud õige ürituse.",
     "loadingMenu": "Menüü laadimine…",
@@ -1804,6 +1805,17 @@
       "signoff": "— HatchGrabi meeskond · hatchgrab.com",
       "unknownVenue": "Tundmatu asukoht",
       "text": "Tere!\n\nLeidsime sinu ajakavast {n, plural, one {{count} uue ürituse, mis vajab} other {{count} uut üritust, mis vajavad}} sinu kinnitust:\n\n{list}\n\nVaata need üle: {url}\n\nKui oled need kinnitanud, ilmuvad need kaardile.\n\n— HatchGrabi meeskond"
+    },
+    "emptySchedule": {
+      "subject": "{truck}: tulevaid üritusi pole",
+      "hiName": "Tere, {name}!",
+      "intro": "Vaatasime su ajakava üle, kuid tulevaid üritusi ei leidnud.",
+      "twoWays": "Kui sul on kuupäevi tulemas, saad need lisada kahel viisil:",
+      "importWay": "<b>{import}</b> – laadi üles foto või PDF või kleebi oma ajakava tekst",
+      "manualWay": "<b>{add}</b> – lisa oma kuupäevad ükshaaval",
+      "cta": "Ava oma ajakava →",
+      "breakLine": "Kui pead pausi, pole sellest midagi – vaatame paari nädala pärast uuesti.",
+      "textLink": "Üritusi saad lisada siin: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Ootan põnevusega, et toiduauto {truck} müügiga alustaks.} other {Ootan põnevusega, et sinu toiduauto müügiga alustaks.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "Sinu HatchGrabi konto on valmis",
+    "greeting": "Tere!",
+    "ready": "Sinu HatchGrabi konto on valmis: {truck}.",
+    "button": "Logi sisse",
+    "emailLine": "E-post: {email}",
+    "passwordLine": "Ajutine parool: {password}",
+    "choosePassword": "Esimesel sisselogimisel valid endale oma parooli.",
+    "noPassword": "Unustasid ajutise parooli? Kasuta sisselogimislehel valikut „{forgot}”.",
+    "next": "Edasi:",
+    "step1": "Kontrolli oma menüüd ja allergeene.",
+    "step2": "Lisa, millal ja kus sa müüd.",
+    "step3": "Laadi HatchGrabi rakendus oma tahvelarvutisse või telefoni: {stores}",
+    "questions": "Kui sul on küsimusi, vasta lihtsalt sellele kirjale.",
+    "role": "Asutaja, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Pole sisse logitud",
     "no_operator_record": "Haldaja kirjet pole",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Pilt või PDF",
       "or": "või",
       "pasteLabel": "Kleebi menüü tekst",
-      "pastePlaceholder": "Kleebi oma menüü siia — toodete nimed, kirjeldused, hinnad…"
+      "pastePlaceholder": "Kleebi oma menüü siia — toodete nimed, kirjeldused, hinnad…",
+      "addPage": "+ Lisa leht",
+      "page": "Leht {n}",
+      "onePage": "1 leht",
+      "pages": "{n} lehte",
+      "maxPages": "Kuni 3 lehte",
+      "removePage": "Eemalda leht {n}"
     },
     "emailLabel": "Sinu e-post",
-    "emailNote": "Saadame sulle e-kirjaga lingi sinu demole ja võime sinuga ühendust võtta, et HatchGrabi seadistada. <link>Privaatsuspoliitika</link>",
-    "marketing": "Saada mulle aeg-ajalt HatchGrabi nõuandeid ja uudiseid",
     "emailInvalid": "Palun sisesta kehtiv e-posti aadress."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Lisa kategooria",
       "ready": "{count, plural, one {# toode on lisamiseks valmis} other {# toodet on lisamiseks valmis}}. Eemalda linnuke neilt, mida sa ei soovi.",
       "noPriceBody": "Määra igaühele hind või märgi see tasuta — muidu läheks see müüki hinnaga {zero}. Jätkata saad alles siis, kui need on korras.",
-      "incomplete": "Selle toote lisamiseks sisesta nimi — tühje ridu ei impordita."
+      "incomplete": "Selle toote lisamiseks sisesta nimi — tühje ridu ei impordita.",
+      "alreadyOnMenu": "Juba sinu menüüs",
+      "leftOut": "{count, plural, one {# toode välja jäetud} other {# toodet välja jäetud}}",
+      "show": "Näita",
+      "hide": "Peida",
+      "newPrice": "uus hind {price}",
+      "updatePrice": "Uuenda hinda",
+      "newCategory": "uus",
+      "similarTo": "Sarnane sinu menüü roaga {name}"
     },
     "extras": {
       "introSetup": "Mõned road saab seadistada <b>üheks kohandatavaks tooteks</b> või jätta <b>eraldi roogadeks</b>. Vali, kuidas igaüks kuvatakse. Saad seda hiljem muuta.",
@@ -4140,6 +4180,7 @@
       "view": "Vaata QR-koodi",
       "lockedTitle": "Brändiga koodid on sinu toiduauto jaoks välja lülitatud",
       "lockedBody": "Brändiga koodid on sinu toiduauto jaoks välja lülitatud. Sinu tavaline QR-kood toimib klientide jaoks täpselt samamoodi — erinevus on vaid logo keskel.",
+      "planLockedNote": "Juba prinditud koodid töötavad edasi — need avavad sama tellimuslehe.",
       "imageAlt": "Tellimise QR-kood",
       "download": "Laadi alla PNG",
       "buildFailed": "Seda ei õnnestunud praegu luua. Proovi veidi aja pärast uuesti.",
@@ -6789,6 +6830,7 @@
       "withNote": "{word}, {note}",
       "soon": "tulekul",
       "fromPlan": "alates paketist {plan}",
+      "fromPlanNote": "alates paketist {plan}; {note}",
       "perCardPayment": "{fee} kaardimakse kohta",
       "trial": "{months, plural, one {# kuu} other {# kuud}} tasuta",
       "setupFee": "{price} ühekordselt",
@@ -7205,8 +7247,8 @@
     "heading": "Sinu demo on valmis",
     "intro": "Siin on link demole, mille sinu menüü põhjal tegime. Telli sealt nagu üks sinu klientidest ja vaata, kuidas tellimus sinu töölauale jõuab. Sisselogimist pole vaja — lihtsalt puuduta linki.",
     "button": "Ava minu demo",
-    "deletion": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga kuupäeval {date}. Kui soovid oma menüü alles hoida, puuduta enne kustutamist demos „Alusta tasuta, hoia mu menüü alles“.",
-    "deletionSoon": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga 24 tunni pärast. Kui soovid oma menüü alles hoida, puuduta enne kustutamist demos „Alusta tasuta, hoia mu menüü alles“."
+    "deletionOn": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga kuupäeval {date}. Kui soovid oma menüü alles hoida, puuduta enne kustutamist demos „Alusta tasuta“.",
+    "deletionWeek": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga 7 päeva pärast. Kui soovid oma menüü alles hoida, puuduta enne kustutamist demos „Alusta tasuta“."
   },
   "demoFollowup": {
     "subject": "Aitäh, et proovisid HatchGrabi",
@@ -7218,18 +7260,11 @@
     "stop": "Vasta „stopp“ ja ma ei saada sulle enam e-kirju."
   },
   "demoWalk": {
-    "paymentPanel": "Kliendid maksavad siin",
     "defaultName": "Alex",
-    "thatsIt": "Ongi kõik",
-    "startFree": "{months, plural, =0 {Alusta tasuta, hoia mu menüü alles} one {Alusta tasuta # kuuks, hoia mu menüü alles} other {Alusta tasuta # kuuks, hoia mu menüü alles}}",
     "tryAnother": "Proovi veel üht tellimust",
-    "barOrder": "Esita tellimus",
-    "barArrives": "Vaata seda oma töölaual",
-    "barReady": "Märgi valmis",
     "phoneLabel": "Kliendi telefon",
     "kitchenLabel": "Sinu töölaud",
     "phoneReadyTitle": "Tellimus on valmis",
-    "bandStart": "Alusta tasuta, hoia mu menüü alles",
     "orderAgain": "Telli uuesti",
     "loading": "Seadistame sinu demot…",
     "goneTitle": "See demo on lõppenud",
@@ -7237,8 +7272,6 @@
     "failed": "Midagi läks valesti. Proovi uuesti.",
     "backToMenu": "Tagasi menüüsse",
     "namePlaceholder": "Alex",
-    "noOrders": "Tellimusi veel pole",
-    "boardGuide": "Sinu tellimus on siin. Lõpetamiseks puuduta nuppu {button}.",
     "questions": "Küsimusi?",
     "askTitle": "Esita küsimus",
     "askPlaceholder": "Sinu küsimus",
@@ -7246,7 +7279,15 @@
     "askReply": "Vastan e-posti teel.",
     "askSent": "Saadetud. Vastan e-posti teel.",
     "endedTitle": "See vahetus on lõppenud",
-    "startNew": "Alusta uut vahetust"
+    "startNew": "Alusta uut vahetust",
+    "customerView": "Kliendivaade",
+    "yourScreen": "Sinu ekraan",
+    "bannerStart": "Alusta tasuta →",
+    "systemReady": "Sinu tellimissüsteem on valmis",
+    "startFreeMonths": "{months, plural, =0 {Alusta tasuta} one {Alusta tasuta – # kuu tasuta} other {Alusta tasuta – # kuud tasuta}}",
+    "emailLink": "Saada link mulle e-postiga",
+    "linkSent": "Saadetud",
+    "waitingFirst": "Ootame sinu esimest tellimust"
   },
   "errorPage": {
     "notFoundTitle": "Lehte ei leitud",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Sinu müügiarhiiv perioodi {period} kohta on valmis",
     "body": "Sinu HatchGrabi müügiarhiiv perioodi {period} kohta on valmis. Laadi see alla siit: {link} (link kehtib 7 päeva). Hoia koopia alles: mõnes riigis, näiteks Prantsusmaal, tuleb müügiandmeid säilitada 10 aastat. Arhiivi sõrmejälg: {hash}. Rohkem pole sul vaja midagi teha."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Abi",
+      "menu": "Menüü"
+    },
+    "hero": {
+      "pillOrdering": "Veebitellimine",
+      "pillSlots": "Kättesaamise ajad",
+      "pillKitchen": "Köögi kontroll",
+      "subtitle": "Lase klientidel ette tellida ja kättesaamise aeg valida ning hoia kõik kontrolli all — kus iganes sa ka oled.",
+      "devicesLabel": "Klient tellib telefonis Margherita pitsa ja see ilmub köögi tahvelarvutisse.",
+      "today": "Täna",
+      "place": "Turuplats",
+      "sides": "Lisandid",
+      "pizzas": "Pitsad",
+      "dish": {
+        "garlicBread": "Küüslauguleib",
+        "pepperoni": "Pepperoni",
+        "veggie": "Köögiviljapitsa",
+        "special": "Eripitsa",
+        "fourCheese": "Neli juustu",
+        "margherita": "Margherita"
+      },
+      "desc": {
+        "garlicBread": "Mozzarellaga",
+        "pepperoni": "Vürtsikas pepperoni, mozzarella",
+        "veggie": "Paprika, sibul, oliivid",
+        "special": "Sink ja seened",
+        "fourCheese": "Mozzarella, cheddar, sinihallitusjuust, kitsejuust",
+        "margherita": "Värske tomat, mozzarella, basiilik"
+      },
+      "photoAlt": "Margherita pitsa",
+      "placed": "Tellimus esitatud ✓"
+    },
+    "strip": {
+      "label": "Mida HatchGrab teeb",
+      "devicesLine": "Telefon, tahvel, sülearvuti või makseterminal",
+      "paidTitle": "Raha otse sulle",
+      "paidLine": "Kaardimaksed lähevad sinu enda kontole",
+      "setupTitle": "Valmis minutitega",
+      "setupLine": "Pildista menüü ja hakka tellimusi võtma",
+      "offlineLine": "Tellimine peatub automaatselt",
+      "setupFastTitle": "Valmis 15 minutiga",
+      "setupFastLine": "Pildista menüü ja hakka tellimusi vastu võtma.",
+      "paidUpfrontTitle": "Makstud ette",
+      "paidUpfrontLine": "Kaardimaksed lähevad otse sinu kontole.",
+      "orderAheadTitle": "Tellimused enne avamist",
+      "orderAheadLine": "Kliendid tellivad ette, nii et sul on tegemist esimesest minutist.",
+      "socialTitle": "Automatiseeri oma sotsiaalmeedia",
+      "socialLine": "Valmis postitamiseks, iga nädal või iga päev",
+      "whatsappLine": "Vastab, kui oled teel"
+    },
+    "ordering": {
+      "eyebrow": "Eluks teel",
+      "heading": "Loodud <o>toiduautodele,</o> mitte restoranidele.",
+      "photoAlt": "Kliendid järjekorras toiduauto teenindusakna juures",
+      "queuePhotoAlt": "Kliendid järjekorras toiduauto teenindusakna juures"
+    },
+    "does": {
+      "heading": "Tee <o>tellimine</o> lihtsaks oma <o>klientidele.</o>",
+      "subtitle": "Anna klientidele vabadus sirvida sinu menüüd, tellida ette ja valida neile sobiv kättesaamise aeg. HatchGrab teeb tellimise klientidele lihtsamaks ja aitab toiduautode omanikel teenindust sujuvamalt juhtida.",
+      "capacityLine": "{nBox} {count, plural, one {pitsa} other {pitsat}} iga {mBox} {minutes, plural, one {minuti} other {minuti}} tagant",
+      "laptop": "Sülearvuti",
+      "tablet": "Tahvelarvuti",
+      "phone": "Telefon",
+      "cardMachine": "Makseterminal",
+      "thisWeek": "sel nädalal",
+      "placeStation": "Jaama tänav",
+      "placeFarmers": "Taluturg",
+      "shareTo": "Jaga",
+      "question": "„Kus te täna õhtul olete?“",
+      "reply": "{place}, {from} kuni {to}. Näeme seal!",
+      "whatsappText": "Sinu WhatsAppi sõnumitele vastatakse sel ajal, kui sõidad müügikohta või seisad grilli taga — sinu enda menüü ja ajakava põhjal.",
+      "signalLost": "Levi kadus",
+      "selected": "valitud",
+      "full": "täis"
+    },
+    "chalkboard": {
+      "eyebrow": "KOHENE TEISENDUS 60 SEKUNDIGA",
+      "heading": "Vaata oma menüüd töötamas enne, kui kuskil registreerud.",
+      "subtitle": "Ära sisesta roogasid ükshaaval. Lohista menüü foto otse siia.",
+      "dropLead": "Lohista oma menüü foto siia",
+      "boardTitle": "MENÜÜ",
+      "cardTitle": "Sinu menüü",
+      "photoLabel": "FOTO",
+      "cameraLabel": "Telefon pildistab tahvlit ja näitab seda menüüna, millest kliendid saavad tellida",
+      "dish": {
+        "burger": "Klassikaline burger",
+        "fries": "Friikad lisanditega",
+        "tacos": "Kolm tacot",
+        "cornDog": "Corn dog",
+        "wrap": "Halloumi-tortilla",
+        "onionRings": "Sibularõngad",
+        "churros": "Mini-churrod",
+        "milkshake": "Piimakokteil"
+      }
+    },
+    "choosePhoto": "Vali foto",
+    "closing": {
+      "heading": "Proovi <o>oma menüüga</o>",
+      "line": "Näed oma menüüd töötamas vähem kui 60 sekundiga. Registreerumist pole vaja. Pangakaarti pole vaja.",
+      "question": "On küsimusi?",
+      "questionLink": "Saada meile sõnum"
+    },
+    "upload": {
+      "lead": "Näed seda tellimislehena vähem kui 60 sekundiga.",
+      "modePhoto": "Foto või PDF",
+      "modePaste": "Kleebi tekst",
+      "modeLabel": "Kuidas menüü lisada",
+      "dragHere": "või lohista see siia",
+      "pastePlaceholder": "Kleebi oma menüü siia — toidud ja hinnad",
+      "privacy": "Privaatsuspoliitika"
+    },
+    "more": {
+      "eyebrow": "Kõik muu, mida vajad",
+      "heading": "<o>Rohkem kui</o> lihtsalt veebitellimine.",
+      "line": "Laoseis, üritused, töötajad ja paberimajandus — kõik ühes kohas.",
+      "stockTitle": "Laoseisu haldus",
+      "stockText": "Määra kogus. Kui toit on otsas, ei saa kliendid seda tellida.",
+      "dealsTitle": "Komplektid ja lisandid",
+      "dealsText": "Pane toidud komplektiks kokku ja paku maksmisel lisasid.",
+      "eventsTitle": "Festivalihinnad ja eraüritused",
+      "eventsText": "Määra festivalidele oma hinnad. Anna eraüritustele eraldi tellimislink ja QR-kood.",
+      "printingTitle": "Köögitšekkide printimine",
+      "printingText": "Prindi tellimused oma Bluetooth- või juhtmega printerisse.",
+      "staffText": "Igaüks saab oma sisselogimise. Kõik ekraanid püsivad sünkroonis.",
+      "profitTitle": "Kasum ja aruanded",
+      "profitText": "Vaata, kui palju igas müügikohas teenisid. Aruanded raamatupidajale valmis.",
+      "importsTitle": "Ajakava automaatne import",
+      "importsText": "Kuupäevad sinu veebisaidil? Leiame ja impordime need, et sa ei peaks neid kaks korda sisestama. Sina ainult kinnitad.",
+      "certificatesTitle": "Sertifikaadid ja meeldetuletused",
+      "certificatesText": "Hoia oma sertifikaate ühes kohas. Saad meeldetuletuse enne, kui need aeguvad, ja saadad need festivalikorraldajatele ühe puudutusega.",
+      "link": "Vaata kõiki funktsioone →"
+    },
+    "features": {
+      "trialNote": "{months, plural, one {🎁 Sinu #-kuuline tasuta prooviperiood sisaldab kõike.} other {🎁 Sinu #-kuuline tasuta prooviperiood sisaldab kõike.}}",
+      "trialLine": "{months, plural, one {Sinu #-kuuline tasuta prooviperiood sisaldab kõike.} other {Sinu #-kuuline tasuta prooviperiood sisaldab kõike.}}",
+      "perMonth": "kuus",
+      "soon": "Tulekul",
+      "hint": "Puuduta funktsiooni, et näha, mida see teeb.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Messengeri ja Instagrami vastused"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Proovi kõike # kuu tasuta. Seejärel vali sobiv pakett.} other {Proovi kõike # kuud tasuta. Seejärel vali sobiv pakett.}}",
+      "noCard": "Alustamiseks pole pangakaarti vaja."
+    },
+    "testimonial": {
+      "quoted": "„{quote}“"
+    }
   }
 }

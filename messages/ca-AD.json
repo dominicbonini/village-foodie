@@ -1747,6 +1747,7 @@
     "noEventSelected": "No hi ha cap esdeveniment seleccionat",
     "selectEvent": "Selecciona un esdeveniment",
     "futureEventSelected": "Esdeveniment seleccionat: {date}. Les comandes apareixeran a la pantalla de comandes quan s’obri l’esdeveniment.",
+    "futureEventNote": "Esdeveniment futur seleccionat. Les comandes apareixeran a la pantalla de comandes quan s’obri l’esdeveniment.",
     "todayNotOpen": "Esdeveniment d’avui: encara no accepta comandes. Les comandes quedaran a la cua i es veuran quan obris l’esdeveniment.",
     "eventEnded": "Aquest esdeveniment ha acabat: estàs afegint una comanda després del tancament. Assegura’t que has seleccionat l’esdeveniment correcte.",
     "loadingMenu": "S’està carregant la carta…",
@@ -1804,6 +1805,17 @@
       "signoff": "— L’equip de HatchGrab · hatchgrab.com",
       "unknownVenue": "Lloc desconegut",
       "text": "Hola,\n\nHem trobat {n, plural, one {{count} esdeveniment nou} other {{count} esdeveniments nous}} al teu calendari que has d’aprovar:\n\n{list}\n\nRevisa’ls aquí: {url}\n\nQuan els aprovis, es publicaran al mapa.\n\n— L’equip de HatchGrab"
+    },
+    "emptySchedule": {
+      "subject": "Cap esdeveniment proper per a {truck}",
+      "hiName": "Hola, {name}:",
+      "intro": "Hem revisat el teu calendari, però no hi hem trobat cap esdeveniment proper.",
+      "twoWays": "Si tens dates a la vista, les pots afegir de dues maneres:",
+      "importWay": "<b>{import}</b>: puja una foto o un PDF, o enganxa el text del teu calendari",
+      "manualWay": "<b>{add}</b>: afegeix les teves dates una a una",
+      "cta": "Ves al teu calendari →",
+      "breakLine": "Si estàs fent una pausa, cap problema: ho tornarem a comprovar d’aquí a un parell de setmanes.",
+      "textLink": "Pots afegir esdeveniments aquí: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Tinc moltes ganes de veure {truck} en marxa.} other {Tinc moltes ganes de veure el teu food truck en marxa.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "El teu compte de HatchGrab ja és a punt",
+    "greeting": "Hola,",
+    "ready": "El teu compte de HatchGrab per a {truck} ja és a punt.",
+    "button": "Inicia la sessió",
+    "emailLine": "Correu electrònic: {email}",
+    "passwordLine": "Contrasenya temporal: {password}",
+    "choosePassword": "Triaràs la teva pròpia contrasenya la primera vegada que iniciïs la sessió.",
+    "noPassword": "Has oblidat la contrasenya temporal? Fes servir «{forgot}» a la pàgina d’inici de sessió.",
+    "next": "Propers passos:",
+    "step1": "Revisa la carta i els al·lèrgens.",
+    "step2": "Afegeix quan i on vens.",
+    "step3": "Baixa’t l’app de HatchGrab per a la tauleta o el mòbil: {stores}",
+    "questions": "Si tens cap pregunta, només has de respondre aquest correu.",
+    "role": "Fundador, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "No has iniciat la sessió",
     "no_operator_record": "No hi ha cap registre d’operador",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Imatge o PDF",
       "or": "o",
       "pasteLabel": "Enganxa el text de la carta",
-      "pastePlaceholder": "Enganxa aquí la teva carta: noms dels productes, descripcions, preus..."
+      "pastePlaceholder": "Enganxa aquí la teva carta: noms dels productes, descripcions, preus...",
+      "addPage": "+ Afegeix una pàgina",
+      "page": "Pàgina {n}",
+      "onePage": "1 pàgina",
+      "pages": "{n} pàgines",
+      "maxPages": "Fins a 3 pàgines",
+      "removePage": "Treu la pàgina {n}"
     },
     "emailLabel": "El teu correu electrònic",
-    "emailNote": "T’enviarem per correu electrònic un enllaç a la demostració i és possible que contactem amb tu per configurar HatchGrab. <link>Política de privadesa</link>",
-    "marketing": "Envia’m de tant en tant consells i novetats de HatchGrab",
     "emailInvalid": "Introdueix una adreça de correu electrònic vàlida."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Afegeix una categoria",
       "ready": "{count, plural, one {# producte a punt per afegir} other {# productes a punt per afegir}}. Desmarca els que no vulguis.",
       "noPriceBody": "Posa un preu a cadascun o marca’l com a gratuït; si no, es publicaria a {zero}. No pots continuar fins que no ho resolguis.",
-      "incomplete": "Escriu un nom per afegir aquest producte: les files buides no s’importen."
+      "incomplete": "Escriu un nom per afegir aquest producte: les files buides no s’importen.",
+      "alreadyOnMenu": "Ja és a la teva carta",
+      "leftOut": "{count, plural, one {# producte no afegit} other {# productes no afegits}}",
+      "show": "Mostra",
+      "hide": "Amaga",
+      "newPrice": "preu nou {price}",
+      "updatePrice": "Actualitza el preu",
+      "newCategory": "nova",
+      "similarTo": "Semblant a {name} de la teva carta"
     },
     "extras": {
       "introSetup": "Alguns plats es poden configurar com a <b>un sol producte personalitzable</b> o mantenir com a <b>plats separats</b>. Tria com ha d’aparèixer cadascun. Ho pots canviar més endavant.",
@@ -4140,6 +4180,7 @@
       "view": "Mostra el codi QR",
       "lockedTitle": "Els codis amb logotip estan desactivats per al teu food truck",
       "lockedBody": "Els codis amb logotip estan desactivats per al teu food truck. El teu codi QR estàndard funciona exactament igual per als clients: l’única diferència és el logotip al mig.",
+      "planLockedNote": "Els codis que ja has imprès continuen funcionant: obren la mateixa pàgina de comandes.",
       "imageAlt": "Codi QR de comandes",
       "download": "Baixa el PNG",
       "buildFailed": "Ara mateix no s’ha pogut generar. Torna-ho a provar d’aquí a poc.",
@@ -6858,6 +6899,7 @@
       "withNote": "{word}, {note}",
       "soon": "aviat disponible",
       "fromPlan": "des del pla {plan}",
+      "fromPlanNote": "des del pla {plan}; {note}",
       "perCardPayment": "{fee} per pagament amb targeta",
       "trial": "{months, plural, one {# mes gratuït} other {# mesos gratuïts}}",
       "setupFee": "{price} (pagament únic)",
@@ -7205,8 +7247,8 @@
     "heading": "La teva demostració està a punt",
     "intro": "Aquí tens l’enllaç a la demostració que hem creat a partir de la teva carta. Fes-hi una comanda com si fossis un dels teus clients i mira com arriba al teu tauler. No cal iniciar la sessió: només has de tocar l’enllaç.",
     "button": "Obre la meva demostració",
-    "deletion": "Com que és una demostració, no la conservem: la suprimirem el {date}, juntament amb la carta que vas pujar. Per conservar la teva carta, toca «Comença gratis i conserva la meva carta» a la demostració abans que se suprimeixi.",
-    "deletionSoon": "Com que és una demostració, no la conservem: la suprimirem d’aquí a 24 hores, juntament amb la carta que vas pujar. Per conservar la teva carta, toca «Comença gratis i conserva la meva carta» a la demostració abans que se suprimeixi."
+    "deletionOn": "Com que és una demostració, no la conservem: la suprimirem el {date}, juntament amb la carta que vas pujar. Per conservar la teva carta, toca «Comença gratis» a la demostració abans que se suprimeixi.",
+    "deletionWeek": "Com que és una demostració, no la conservem: la suprimirem d’aquí a 7 dies, juntament amb la carta que vas pujar. Per conservar la teva carta, toca «Comença gratis» a la demostració abans que se suprimeixi."
   },
   "demoFollowup": {
     "subject": "Gràcies per provar HatchGrab",
@@ -7218,18 +7260,11 @@
     "stop": "Respon «prou» i no t’enviaré cap més correu."
   },
   "demoWalk": {
-    "paymentPanel": "Aquí paguen els clients",
     "defaultName": "Laia",
-    "thatsIt": "Ja està",
-    "startFree": "{months, plural, =0 {Comença gratis i conserva la meva carta} one {Comença gratis durant # mes i conserva la meva carta} other {Comença gratis durant # mesos i conserva la meva carta}}",
     "tryAnother": "Fes una altra comanda de prova",
-    "barOrder": "Fes una comanda",
-    "barArrives": "Mira-la al teu tauler",
-    "barReady": "Marca-la com a preparada",
     "phoneLabel": "El mòbil del client",
     "kitchenLabel": "El teu tauler",
     "phoneReadyTitle": "Comanda a punt",
-    "bandStart": "Comença gratis i conserva la meva carta",
     "orderAgain": "Torna a fer una comanda",
     "loading": "S’està preparant la teva demostració…",
     "goneTitle": "Aquesta demostració ha acabat",
@@ -7237,8 +7272,6 @@
     "failed": "Alguna cosa ha fallat. Torna-ho a provar.",
     "backToMenu": "Torna a la carta",
     "namePlaceholder": "Laia",
-    "noOrders": "Encara no hi ha comandes",
-    "boardGuide": "La teva comanda és aquí. Toca {button} per acabar.",
     "questions": "Preguntes?",
     "askTitle": "Fes una pregunta",
     "askPlaceholder": "La teva pregunta",
@@ -7246,7 +7279,15 @@
     "askReply": "Et respondré per correu electrònic.",
     "askSent": "Enviat. Et respondré per correu electrònic.",
     "endedTitle": "Aquest servei ha acabat",
-    "startNew": "Comença un servei nou"
+    "startNew": "Comença un servei nou",
+    "customerView": "Client",
+    "yourScreen": "La teva vista",
+    "bannerStart": "Comença gratis →",
+    "systemReady": "El teu sistema de comandes està a punt",
+    "startFreeMonths": "{months, plural, =0 {Comença gratis} one {Comença gratis – # mes gratis} other {Comença gratis – # mesos gratis}}",
+    "emailLink": "Envia’m l’enllaç per correu",
+    "linkSent": "Enviat",
+    "waitingFirst": "Esperant la teva primera comanda"
   },
   "errorPage": {
     "notFoundTitle": "No s’ha trobat la pàgina",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "El teu arxiu de vendes del període {period} ja està a punt",
     "body": "El teu arxiu de vendes de HatchGrab del període {period} ja està a punt. Descarrega’l aquí: {link} (l’enllaç funciona durant 7 dies). Guarda’n una còpia: en alguns països, com ara França, cal conservar els registres de vendes durant 10 anys. Empremta digital de l’arxiu: {hash}. No cal que facis res més."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Ajuda",
+      "menu": "Menú"
+    },
+    "hero": {
+      "pillOrdering": "Comandes en línia",
+      "pillSlots": "Hores de recollida",
+      "pillKitchen": "Control de la cuina",
+      "subtitle": "Els clients fan la comanda per endavant i trien l’hora de recollida, i tu ho tens tot sota control, siguis on siguis.",
+      "devicesLabel": "Un client demana una pizza margarita al mòbil i la comanda apareix a la tauleta de la cuina.",
+      "today": "Avui",
+      "place": "Plaça del Poble",
+      "sides": "Acompanyaments",
+      "pizzas": "Pizzes",
+      "dish": {
+        "garlicBread": "Pa d’all",
+        "pepperoni": "Pepperoni",
+        "veggie": "Vegetal",
+        "special": "Especial",
+        "fourCheese": "Quatre formatges",
+        "margherita": "Margarita"
+      },
+      "desc": {
+        "garlicBread": "Amb mozzarella",
+        "pepperoni": "Pepperoni picant, mozzarella",
+        "veggie": "Pebrot, ceba, olives",
+        "special": "Pernil i xampinyons",
+        "fourCheese": "Mozzarella, cheddar, blau, cabra",
+        "margherita": "Tomàquet fresc, mozzarella, alfàbrega"
+      },
+      "photoAlt": "Pizza margarita",
+      "placed": "Comanda feta ✓"
+    },
+    "strip": {
+      "label": "Què fa HatchGrab",
+      "devicesLine": "Mòbil, tauleta, portàtil o datàfon",
+      "paidTitle": "Cobres directament",
+      "paidLine": "Els pagaments amb targeta, al teu compte",
+      "setupTitle": "A punt en minuts",
+      "setupLine": "Fes una foto a la carta i rep comandes",
+      "offlineLine": "Les comandes es posen en pausa soles",
+      "setupFastTitle": "Configuració en 15 minuts",
+      "setupFastLine": "Fes una foto a la carta i comença a rebre comandes.",
+      "paidUpfrontTitle": "Cobrament per avançat",
+      "paidUpfrontLine": "Els pagaments amb targeta van directament al teu compte.",
+      "orderAheadTitle": "Comandes abans d’obrir",
+      "orderAheadLine": "Els clients demanen per avançat, així que tens feina des del primer minut.",
+      "socialTitle": "Automatitza les xarxes socials",
+      "socialLine": "A punt per publicar, cada setmana o cada dia",
+      "whatsappLine": "Respon mentre ets a la carretera"
+    },
+    "ordering": {
+      "eyebrow": "Per a la vida a la carretera",
+      "heading": "Pensat per als <o>food trucks,</o> no per als restaurants.",
+      "photoAlt": "Clients fent cua a la finestreta d’un food truck",
+      "queuePhotoAlt": "Clients fent cua a la finestreta d’un food truck"
+    },
+    "does": {
+      "heading": "Fes que <o>demanar</o> sigui fàcil per als teus <o>clients.</o>",
+      "subtitle": "Dona als clients la llibertat de mirar la carta, fer comandes per endavant i triar l’hora de recollida que els vagi millor. HatchGrab facilita les comandes als clients i ajuda els propietaris de food trucks a portar el servei amb més fluïdesa.",
+      "capacityLine": "{nBox} {count, plural, one {pizza} other {pizzes}} cada {mBox} {minutes, plural, one {minut} other {minuts}}",
+      "laptop": "Portàtil",
+      "tablet": "Tauleta",
+      "phone": "Mòbil",
+      "cardMachine": "Datàfon",
+      "thisWeek": "aquesta setmana",
+      "placeStation": "Carrer Major",
+      "placeFarmers": "Mercat de pagès",
+      "shareTo": "Comparteix a",
+      "question": "«On sou aquesta nit?»",
+      "reply": "{place}, de {from} a {to}. Ens hi veiem!",
+      "whatsappText": "El teu WhatsApp respon mentre condueixes cap a la parada o ets a la planxa, amb la teva carta i el teu calendari.",
+      "signalLost": "Sense cobertura",
+      "selected": "seleccionada",
+      "full": "plena"
+    },
+    "chalkboard": {
+      "eyebrow": "DE LA FOTO A LA CARTA EN 60 SEGONS",
+      "heading": "Mira la teva carta funcionant abans de registrar-te enlloc.",
+      "subtitle": "No escriguis els plats un per un. Deixa anar aquí mateix una foto de la teva carta.",
+      "dropLead": "Arrossega aquí la foto de la carta",
+      "boardTitle": "CARTA",
+      "cardTitle": "La teva carta",
+      "photoLabel": "FOTO",
+      "cameraLabel": "Un mòbil fotografia la pissarra i la mostra com una carta des de la qual els clients poden fer la comanda",
+      "dish": {
+        "burger": "Burger clàssica",
+        "fries": "Patates carregades",
+        "tacos": "Trio de tacos",
+        "cornDog": "Corn dog",
+        "wrap": "Wrap d’halloumi",
+        "onionRings": "Anells de ceba",
+        "churros": "Minixurros",
+        "milkshake": "Batut"
+      }
+    },
+    "choosePhoto": "Tria una foto",
+    "closing": {
+      "heading": "Prova-ho amb la teva <o>pròpia carta</o>",
+      "line": "Mira la teva carta funcionant en menys de 60 segons. Sense registre. Sense targeta.",
+      "question": "Tens cap pregunta?",
+      "questionLink": "Envia’ns un missatge"
+    },
+    "upload": {
+      "lead": "Mira-la com a pàgina de comandes en menys de 60 segons.",
+      "modePhoto": "Foto o PDF",
+      "modePaste": "Enganxa text",
+      "modeLabel": "Com vols afegir la carta",
+      "dragHere": "o arrossega-la aquí",
+      "pastePlaceholder": "Enganxa aquí la teva carta: plats i preus",
+      "privacy": "Política de privadesa"
+    },
+    "more": {
+      "eyebrow": "Tota la resta que necessites",
+      "heading": "<o>Molt més que</o> comandes en línia.",
+      "line": "Estoc, esdeveniments, personal i paperassa, tot en un sol lloc.",
+      "stockTitle": "Control de l’estoc",
+      "stockText": "Defineix una quantitat. Quan un plat s’esgota, ja no es pot demanar.",
+      "dealsTitle": "Menús i extres",
+      "dealsText": "Agrupa plats en menús i ofereix extres en pagar.",
+      "eventsTitle": "Preus de festival i esdeveniments privats",
+      "eventsText": "Posa els teus propis preus als festivals. Cada esdeveniment privat té el seu propi enllaç de comandes i codi QR.",
+      "printingTitle": "Impressió de tiquets de cuina",
+      "printingText": "Imprimeix les comandes a la teva impressora Bluetooth o amb cable.",
+      "staffText": "Cada persona té el seu propi accés. Totes les pantalles, sempre sincronitzades.",
+      "profitTitle": "Beneficis i informes",
+      "profitText": "Mira quant has guanyat a cada parada. Informes a punt per al teu gestor.",
+      "importsTitle": "Importació automàtica del calendari",
+      "importsText": "Tens les dates al teu web? Les trobem i les importem perquè no les hagis d’escriure dues vegades. Tu només les confirmes.",
+      "certificatesTitle": "Certificats i recordatoris",
+      "certificatesText": "Desa els teus certificats en un sol lloc. T’avisem abans que caduquin i els pots enviar als organitzadors de festivals amb un sol toc.",
+      "link": "Descobreix totes les funcions →"
+    },
+    "features": {
+      "trialNote": "🎁 La prova gratuïta {months, plural, one {d’# mes} other {de # mesos}} ho inclou tot.",
+      "trialLine": "La prova gratuïta {months, plural, one {d’# mes} other {de # mesos}} ho inclou tot.",
+      "perMonth": "al mes",
+      "soon": "Aviat",
+      "hint": "Toca una funció per veure què fa.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Respostes de Messenger i Instagram"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Prova-ho tot gratis durant # mes. Després, tria el pla que més et convingui.} many {Prova-ho tot gratis durant # mesos. Després, tria el pla que més et convingui.} other {Prova-ho tot gratis durant # mesos. Després, tria el pla que més et convingui.}}",
+      "noCard": "No cal targeta per començar."
+    },
+    "testimonial": {
+      "quoted": "«{quote}»"
+    }
   }
 }

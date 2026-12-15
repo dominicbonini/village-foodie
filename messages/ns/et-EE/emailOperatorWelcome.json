@@ -1,0 +1,16 @@
+{
+  "subject": "Sinu HatchGrabi konto on valmis",
+  "greeting": "Tere!",
+  "ready": "Sinu HatchGrabi konto on valmis: {truck}.",
+  "button": "Logi sisse",
+  "emailLine": "E-post: {email}",
+  "passwordLine": "Ajutine parool: {password}",
+  "choosePassword": "Esimesel sisselogimisel valid endale oma parooli.",
+  "noPassword": "Unustasid ajutise parooli? Kasuta sisselogimislehel valikut „{forgot}”.",
+  "next": "Edasi:",
+  "step1": "Kontrolli oma menüüd ja allergeene.",
+  "step2": "Lisa, millal ja kus sa müüd.",
+  "step3": "Laadi HatchGrabi rakendus oma tahvelarvutisse või telefoni: {stores}",
+  "questions": "Kui sul on küsimusi, vasta lihtsalt sellele kirjale.",
+  "role": "Asutaja, HatchGrab"
+}

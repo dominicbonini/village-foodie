@@ -21,5 +21,16 @@
     "signoff": "— HatchGrab komanda · hatchgrab.com",
     "unknownVenue": "Nežinoma vieta",
     "text": "Sveiki,\n\nJūsų tvarkaraštyje rasta: {n, plural, one {{count} naujas renginys} few {{count} nauji renginiai} many {{count} naujų renginių} other {{count} naujų renginių}}. Jie laukia jūsų sprendimo:\n\n{list}\n\nPeržiūrėti galite čia: {url}\n\nKai juos priimsite, renginiai atsiras žemėlapyje.\n\n— HatchGrab komanda"
+  },
+  "emptySchedule": {
+    "subject": "{truck}: nėra artėjančių renginių",
+    "hiName": "Sveiki, {name},",
+    "intro": "Peržiūrėjome jūsų tvarkaraštį, bet artėjančių renginių neradome.",
+    "twoWays": "Jei turite numatytų datų, jas galite pridėti dviem būdais:",
+    "importWay": "<b>{import}</b> – įkelkite nuotrauką ar PDF arba įklijuokite tvarkaraščio tekstą",
+    "manualWay": "<b>{add}</b> – pridėkite savo datas po vieną",
+    "cta": "Į tvarkaraštį →",
+    "breakLine": "Jei darote pertrauką, viskas gerai – patikrinsime vėl po poros savaičių.",
+    "textLink": "Renginius galite pridėti čia: {url}"
   }
 }

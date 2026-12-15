@@ -1747,6 +1747,7 @@
     "noEventSelected": "未選擇活動",
     "selectEvent": "選擇活動",
     "futureEventSelected": "已選擇 {date} 的活動。活動開始接單後，訂單會在訂單畫面顯示。",
+    "futureEventNote": "已選擇日後的活動。活動開始接單後，訂單會在訂單畫面顯示。",
     "todayNotOpen": "今日的活動：尚未開始接單。訂單會先排隊，你開始活動後便會顯示。",
     "eventEnded": "此活動已結束，你正在收檔後加入訂單。請確保你已選擇正確的活動。",
     "loadingMenu": "正在載入餐牌…",
@@ -1804,6 +1805,17 @@
       "signoff": "— HatchGrab 團隊 · hatchgrab.com",
       "unknownVenue": "不明場地",
       "text": "你好：\n\n我們在你的出車時間表上發現 {n, plural, other {{count} 個新活動}}，須經你批准：\n\n{list}\n\n請在此檢查：{url}\n\n你批准後，它們便會在地圖上顯示。\n\n— HatchGrab 團隊"
+    },
+    "emptySchedule": {
+      "subject": "{truck} 暫時沒有即將舉行的活動",
+      "hiName": "{name}，你好：",
+      "intro": "我們查看了你的出車時間表，但找不到即將舉行的活動。",
+      "twoWays": "如果你有即將出車的日子，可以用兩種方法加入：",
+      "importWay": "<b>{import}</b>：上載相片或 PDF，或貼上時間表的文字",
+      "manualWay": "<b>{add}</b>：逐一加入你的日子",
+      "cta": "前往你的出車時間表 →",
+      "breakLine": "如果你正在休息，完全沒問題——我們會在幾星期後再檢查。",
+      "textLink": "你可以在這裡加入活動：{url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {期待看到 {truck} 開始營業。} other {期待看到你的美食車開始營業。}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "你的 HatchGrab 帳戶已準備好",
+    "greeting": "你好，",
+    "ready": "{truck} 的 HatchGrab 帳戶已準備好。",
+    "button": "登入",
+    "emailLine": "電郵：{email}",
+    "passwordLine": "臨時密碼：{password}",
+    "choosePassword": "首次登入時，你會設定自己的密碼。",
+    "noPassword": "忘記臨時密碼？請在登入頁使用「{forgot}」。",
+    "next": "下一步：",
+    "step1": "檢查你的餐牌和致敏原。",
+    "step2": "加入你營業的時間和地點。",
+    "step3": "為你的平板電腦或手機下載 HatchGrab App：{stores}",
+    "questions": "如有任何問題，直接回覆這封電郵就可以。",
+    "role": "HatchGrab 創辦人"
+  },
   "errorsOnboarding": {
     "not_signed_in": "尚未登入",
     "no_operator_record": "沒有營運者紀錄",
@@ -2380,11 +2408,15 @@
       "fileTypes": "圖片或 PDF",
       "or": "或",
       "pasteLabel": "貼上餐牌文字",
-      "pastePlaceholder": "在此貼上你的餐牌——食品名稱、描述、價錢…"
+      "pastePlaceholder": "在此貼上你的餐牌——食品名稱、描述、價錢…",
+      "addPage": "+ 加入頁面",
+      "page": "第 {n} 頁",
+      "onePage": "1 頁",
+      "pages": "{n} 頁",
+      "maxPages": "最多 3 頁",
+      "removePage": "移除第 {n} 頁"
     },
     "emailLabel": "你的電郵",
-    "emailNote": "我們會以電郵寄你示範連結，並可能就設定 HatchGrab 與你聯絡。<link>私隱政策</link>",
-    "marketing": "間中寄給我 HatchGrab 的實用貼士和消息",
     "emailInvalid": "請輸入有效的電郵地址。"
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ 加入類別",
       "ready": "{count, plural, other {# 項食品}}可以加入。取消剔選你不需要的食品。",
       "noPriceBody": "請為每項設定價錢或標示為免費，否則它會以 {zero} 上架。處理好之前無法繼續。",
-      "incomplete": "請輸入名稱以加入此食品，空白行不會匯入。"
+      "incomplete": "請輸入名稱以加入此食品，空白行不會匯入。",
+      "alreadyOnMenu": "已在你的餐牌上",
+      "leftOut": "{count, plural, other {略過 # 項}}",
+      "show": "顯示",
+      "hide": "隱藏",
+      "newPrice": "新價錢 {price}",
+      "updatePrice": "更新價錢",
+      "newCategory": "新",
+      "similarTo": "與你餐牌上的「{name}」相似"
     },
     "extras": {
       "introSetup": "部分菜式可以設定為<b>一款可自選的食品</b>，或保留為<b>獨立菜式</b>。請選擇每款的顯示方式，日後可以更改。",
@@ -4140,6 +4180,7 @@
       "view": "查看 QR 碼",
       "lockedTitle": "你的美食車已關閉品牌 QR 碼",
       "lockedBody": "你的美食車已關閉品牌 QR 碼。標準 QR 碼對顧客來說運作完全相同，分別只在於中央有沒有你的標誌。",
+      "planLockedNote": "已印好的 QR 碼會繼續有效，打開的仍是同一個點餐頁面。",
       "imageAlt": "落單 QR 碼",
       "download": "下載 PNG",
       "buildFailed": "暫時未能生成，請稍後再試。",
@@ -6761,6 +6802,7 @@
       "withNote": "{word}，{note}",
       "soon": "即將推出",
       "fromPlan": "{plan} 或以上",
+      "fromPlanNote": "{plan} 或以上；{note}",
       "perCardPayment": "每筆信用卡付款 {fee}",
       "trial": "免費 {months, plural, other {# 個月}}",
       "setupFee": "一次性 {price}",
@@ -7177,8 +7219,8 @@
     "heading": "你的示範已準備好",
     "intro": "這是我們根據你的餐牌製作的示範連結。像你的客人一樣在示範中落單，然後看着訂單出現在你的訂單控制台上。無需登入——只需點按連結。",
     "button": "打開我的示範",
-    "deletion": "這只是示範，所以我們不會保留：我們會在 {date} 刪除示範及你上載的餐牌。如要保留你的餐牌，請在示範刪除前，於示範中按「免費開始，保留我的餐牌」。",
-    "deletionSoon": "這只是示範，所以我們不會保留：我們會在 24 小時後刪除示範及你上載的餐牌。如要保留你的餐牌，請在示範刪除前，於示範中按「免費開始，保留我的餐牌」。"
+    "deletionOn": "這只是示範，所以我們不會保留：我們會在 {date} 刪除示範及你上載的餐牌。如要保留你的餐牌，請在示範刪除前，於示範中按「免費開始」。",
+    "deletionWeek": "這只是示範，所以我們不會保留：我們會在 7 日後刪除示範及你上載的餐牌。如要保留你的餐牌，請在示範刪除前，於示範中按「免費開始」。"
   },
   "demoFollowup": {
     "subject": "多謝你試用 HatchGrab",
@@ -7190,18 +7232,11 @@
     "stop": "如不想再收到我的電郵，請回覆「停止」。"
   },
   "demoWalk": {
-    "paymentPanel": "客人在此付款",
     "defaultName": "阿明",
-    "thatsIt": "就是這樣",
-    "startFree": "{months, plural, =0 {免費開始，保留我的餐牌} other {免費試用 # 個月，保留我的餐牌}}",
     "tryAnother": "再試另一張訂單",
-    "barOrder": "落單",
-    "barArrives": "在訂單控制台查看",
-    "barReady": "標示為可取餐",
     "phoneLabel": "客人的手機",
     "kitchenLabel": "你的訂單控制台",
     "phoneReadyTitle": "訂單可取餐",
-    "bandStart": "免費開始，保留我的餐牌",
     "orderAgain": "再落單",
     "loading": "正在設定你的示範…",
     "goneTitle": "這個示範已結束",
@@ -7209,8 +7244,6 @@
     "failed": "出現問題，請再試一次。",
     "backToMenu": "返回餐牌",
     "namePlaceholder": "阿明",
-    "noOrders": "暫無訂單",
-    "boardGuide": "你的訂單在這裏。點按「{button}」完成。",
     "questions": "有問題？",
     "askTitle": "提出問題",
     "askPlaceholder": "你的問題",
@@ -7218,7 +7251,15 @@
     "askReply": "我會以電郵回覆。",
     "askSent": "已傳送。我會以電郵回覆。",
     "endedTitle": "此營業時段已結束",
-    "startNew": "開始新的營業時段"
+    "startNew": "開始新的營業時段",
+    "customerView": "客人畫面",
+    "yourScreen": "你的畫面",
+    "bannerStart": "免費開始 →",
+    "systemReady": "你的落單系統已準備好",
+    "startFreeMonths": "{months, plural, =0 {免費開始} other {免費開始 – # 個月免費}}",
+    "emailLink": "用電郵寄連結給我",
+    "linkSent": "已傳送",
+    "waitingFirst": "正等待你的第一張訂單"
   },
   "planNames": {
     "payg": {
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "你的 {period} 銷售存檔已準備好",
     "body": "你的 {period} HatchGrab 銷售存檔已準備好。請在此下載：{link} （連結有效期為 7 日）。請保留一份副本：在部分國家，例如法國，銷售紀錄必須保存 10 年。存檔指紋：{hash}。你無需再做其他事情。"
+  },
+  "landingNew": {
+    "header": {
+      "help": "幫助",
+      "menu": "選單"
+    },
+    "hero": {
+      "pillOrdering": "網上落單",
+      "pillSlots": "取餐時段",
+      "pillKitchen": "廚房管理",
+      "subtitle": "讓顧客預先落單、選擇取餐時間，無論你身在何處，都能掌控一切。",
+      "devicesLabel": "顧客用手機點了一個瑪格麗特薄餅，訂單隨即顯示在廚房的平板電腦上。",
+      "today": "今日",
+      "place": "市集廣場",
+      "sides": "小食",
+      "pizzas": "薄餅",
+      "dish": {
+        "garlicBread": "蒜蓉包",
+        "pepperoni": "意大利辣肉腸",
+        "veggie": "雜菜",
+        "special": "招牌",
+        "fourCheese": "四重芝士",
+        "margherita": "瑪格麗特"
+      },
+      "desc": {
+        "garlicBread": "配莫札瑞拉芝士",
+        "pepperoni": "香辣肉腸、莫札瑞拉芝士",
+        "veggie": "甜椒、洋蔥、橄欖",
+        "special": "火腿蘑菇",
+        "fourCheese": "莫札瑞拉、車打、藍芝士、山羊芝士",
+        "margherita": "新鮮番茄、莫札瑞拉芝士、羅勒"
+      },
+      "photoAlt": "瑪格麗特薄餅",
+      "placed": "已落單 ✓"
+    },
+    "strip": {
+      "label": "HatchGrab 的功能",
+      "devicesLine": "手機、平板電腦、手提電腦或信用卡機",
+      "paidTitle": "款項直接入你帳戶",
+      "paidLine": "信用卡付款直接存入你自己的帳戶",
+      "setupTitle": "幾分鐘即可設定",
+      "setupLine": "拍下餐牌，即可開始接單",
+      "offlineLine": "自動暫停網上落單",
+      "setupFastTitle": "15 分鐘完成設定",
+      "setupFastLine": "拍下餐牌，即可開始接單。",
+      "paidUpfrontTitle": "預先收款",
+      "paidUpfrontLine": "信用卡付款直接存入你的帳戶。",
+      "orderAheadTitle": "未開檔已有訂單",
+      "orderAheadLine": "客人預先落單，你由第一分鐘起已經忙個不停。",
+      "socialTitle": "自動處理社交媒體",
+      "socialLine": "每星期或每日，隨時可以發佈",
+      "whatsappLine": "你喺路上都會自動回覆"
+    },
+    "ordering": {
+      "eyebrow": "為每天在路上的你",
+      "heading": "專為<o>美食車</o>而設，而不是餐廳。",
+      "photoAlt": "顧客在美食車的售賣窗口前排隊",
+      "queuePhotoAlt": "顧客在美食車的售賣窗口前排隊"
+    },
+    "does": {
+      "heading": "讓<o>顧客</o>輕鬆<o>落單</o>。",
+      "subtitle": "讓顧客自由瀏覽你的餐牌、預先落單，並選擇合適的取餐時間。HatchGrab 讓顧客落單更方便，也幫助美食車車主更順暢地處理營業。",
+      "capacityLine": "每 {mBox} {minutes, plural, other {分鐘}} {nBox} {count, plural, other {個薄餅}}",
+      "laptop": "手提電腦",
+      "tablet": "平板電腦",
+      "phone": "手機",
+      "cardMachine": "信用卡機",
+      "thisWeek": "本週",
+      "placeStation": "車站路",
+      "placeFarmers": "農墟",
+      "shareTo": "分享到",
+      "question": "「你今晚喺邊度？」",
+      "reply": "{place}，{from} 至 {to}。到時見！",
+      "whatsappText": "你駕車前往開檔地點或忙於燒烤時，你的 WhatsApp 會根據你的餐牌及出車時間表自動回覆。",
+      "signalLost": "沒有訊號",
+      "selected": "已選取",
+      "full": "額滿"
+    },
+    "chalkboard": {
+      "eyebrow": "60 秒即時轉換",
+      "heading": "未註冊之前，先看看你的餐牌實際運作。",
+      "subtitle": "不用逐項輸入食品。直接把餐牌相片拖放到這裡。",
+      "dropLead": "將餐牌相片拖放到這裡",
+      "boardTitle": "餐牌",
+      "cardTitle": "你的餐牌",
+      "photoLabel": "相片",
+      "cameraLabel": "手機拍下黑板，並將它顯示為顧客可以落單的餐牌",
+      "dish": {
+        "burger": "經典漢堡",
+        "fries": "滿載薯條",
+        "tacos": "三款墨西哥夾餅",
+        "cornDog": "粟米熱狗",
+        "wrap": "哈羅米芝士卷",
+        "onionRings": "洋蔥圈",
+        "churros": "迷你西班牙油條",
+        "milkshake": "奶昔"
+      }
+    },
+    "choosePhoto": "選擇相片",
+    "closing": {
+      "heading": "用<o>你自己的餐牌</o>試試看",
+      "line": "60 秒內看到你的餐牌實際運作。毋須註冊，毋須信用卡。",
+      "question": "有疑問？",
+      "questionLink": "傳送訊息給我們"
+    },
+    "upload": {
+      "lead": "60 秒內即可看到它變成落單頁面。",
+      "modePhoto": "相片或 PDF",
+      "modePaste": "貼上文字",
+      "modeLabel": "加入餐牌的方式",
+      "dragHere": "或拖放到這裡",
+      "pastePlaceholder": "在此貼上你的餐牌——食品及價錢",
+      "privacy": "私隱政策"
+    },
+    "more": {
+      "eyebrow": "其他所需功能，一應俱全",
+      "heading": "<o>不只是</o>網上落單。",
+      "line": "存貨、活動、員工及文件，盡在一處。",
+      "stockTitle": "存貨管理",
+      "stockText": "設定數量，食品一賣完，顧客便不能再落單。",
+      "dealsTitle": "套餐優惠及附加選項",
+      "dealsText": "將食品組合成套餐，並在結帳時提供額外選項。",
+      "eventsTitle": "節慶價錢及私人活動",
+      "eventsText": "為節慶活動設定自訂價錢，並為私人活動提供專屬落單連結及 QR 碼。",
+      "printingTitle": "打印廚房單",
+      "printingText": "用你自己的 Bluetooth 或有線打印機打印訂單。",
+      "staffText": "每位員工都有自己的登入帳戶，所有畫面保持同步。",
+      "profitTitle": "利潤及報表",
+      "profitText": "查看每個開檔地點賺了多少。報表隨時可交給會計師。",
+      "importsTitle": "自動匯入出車時間表",
+      "importsText": "日期已放在你的網站上？我們會找出並匯入，你毋須輸入兩次，只需批准即可。",
+      "certificatesTitle": "證書及提醒",
+      "certificatesText": "將證書集中一處存放。到期前收到提醒，一按即可傳送給節慶活動主辦單位。",
+      "link": "探索所有功能 →"
+    },
+    "features": {
+      "trialNote": "{months, plural, other {🎁 # 個月免費試用，包含所有功能。}}",
+      "trialLine": "{months, plural, other {# 個月免費試用，包含所有功能。}}",
+      "perMonth": "每月",
+      "soon": "即將推出",
+      "hint": "點按功能即可了解用途。",
+      "phoneRow": {
+        "messenger_instagram_replies": "Messenger 及 Instagram 回覆"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, other {所有功能免費試用 # 個月。之後再選擇最適合你的計劃。}}",
+      "noCard": "毋須信用卡即可開始。"
+    },
+    "testimonial": {
+      "quoted": "「{quote}」"
+    }
   }
 }

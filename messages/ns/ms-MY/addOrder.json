@@ -66,6 +66,7 @@
   "noEventSelected": "Tiada acara dipilih",
   "selectEvent": "Pilih acara",
   "futureEventSelected": "Acara pada {date} dipilih. Pesanan akan muncul pada skrin pesanan apabila acara dibuka.",
+  "futureEventNote": "Acara akan datang dipilih. Pesanan akan muncul pada skrin pesanan apabila acara dibuka.",
   "todayNotOpen": "Acara hari ini — belum dibuka untuk pesanan. Pesanan akan dimasukkan dalam giliran dan kelihatan apabila anda membuka acara.",
   "eventEnded": "Acara ini telah tamat — anda menambah pesanan selepas tutup. Pastikan anda telah memilih acara yang betul.",
   "loadingMenu": "Memuatkan menu…",

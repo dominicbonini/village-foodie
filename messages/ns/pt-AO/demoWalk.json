@@ -1,5 +1,3 @@
 {
-  "startFree": "{months, plural, =0 {Começar grátis e manter o meu menu} one {Começar grátis durante # mês e manter o meu menu} many {Começar grátis durante # de meses e manter o meu menu} other {Começar grátis durante # meses e manter o meu menu}}",
-  "bandStart": "Começar grátis e manter o meu menu",
   "backToMenu": "Voltar ao menu"
 }

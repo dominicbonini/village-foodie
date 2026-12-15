@@ -52,10 +52,14 @@
     "fileTypes": "Görsel veya PDF",
     "or": "veya",
     "pasteLabel": "Menü metnini yapıştır",
-    "pastePlaceholder": "Menünüzü buraya yapıştırın — ürün adları, açıklamalar, fiyatlar..."
+    "pastePlaceholder": "Menünüzü buraya yapıştırın — ürün adları, açıklamalar, fiyatlar...",
+    "addPage": "+ Sayfa ekle",
+    "page": "Sayfa {n}",
+    "onePage": "1 sayfa",
+    "pages": "{n} sayfa",
+    "maxPages": "En fazla 3 sayfa",
+    "removePage": "{n}. sayfayı kaldır"
   },
   "emailLabel": "E-posta adresiniz",
-  "emailNote": "Size demonuzun bağlantısını e-postayla göndereceğiz ve HatchGrab kurulumu hakkında sizinle iletişime geçebiliriz. <link>Gizlilik politikası</link>",
-  "marketing": "HatchGrab’den ara sıra ipuçları ve haberler gönderin",
   "emailInvalid": "Lütfen geçerli bir e-posta adresi girin."
 }

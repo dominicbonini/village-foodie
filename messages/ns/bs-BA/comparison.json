@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "uskoro",
     "fromPlan": "od paketa {plan}",
+    "fromPlanNote": "od paketa {plan}; {note}",
     "perCardPayment": "{fee} po plaćanju karticom",
     "trial": "{months, plural, one {# mjesec} few {# mjeseca} other {# mjeseci}} besplatno",
     "setupFee": "{price} jednokratno",

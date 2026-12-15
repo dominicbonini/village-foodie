@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "도움말",
+    "menu": "메뉴"
+  },
+  "hero": {
+    "pillOrdering": "온라인 주문",
+    "pillSlots": "픽업 시간 선택",
+    "pillKitchen": "주방 관리",
+    "subtitle": "손님은 미리 주문하고 픽업 시간을 고를 수 있어, 사장님은 어디서든 영업을 여유 있게 관리할 수 있습니다.",
+    "devicesLabel": "손님이 휴대폰으로 마르게리타를 주문하면 주방 태블릿에 표시됩니다.",
+    "today": "오늘",
+    "place": "중앙광장",
+    "sides": "사이드",
+    "pizzas": "피자",
+    "dish": {
+      "garlicBread": "갈릭 브레드",
+      "pepperoni": "페퍼로니",
+      "veggie": "베지",
+      "special": "스페셜",
+      "fourCheese": "콰트로 치즈",
+      "margherita": "마르게리타"
+    },
+    "desc": {
+      "garlicBread": "모차렐라 치즈 토핑",
+      "pepperoni": "매콤한 페퍼로니, 모차렐라",
+      "veggie": "피망, 양파, 올리브",
+      "special": "햄과 양송이",
+      "fourCheese": "모차렐라, 체다, 블루, 염소 치즈",
+      "margherita": "생토마토, 모차렐라, 바질"
+    },
+    "photoAlt": "마르게리타 피자",
+    "placed": "주문 완료 ✓"
+  },
+  "strip": {
+    "label": "HatchGrab이 하는 일",
+    "devicesLine": "휴대폰, 태블릿, 노트북, 카드 단말기",
+    "paidTitle": "대금은 사장님께 바로",
+    "paidLine": "카드 결제 금액은 사장님 계좌로 입금됩니다",
+    "setupTitle": "몇 분이면 설정 완료",
+    "setupLine": "메뉴를 찍고 바로 주문을 받으세요",
+    "offlineLine": "주문 접수가 자동으로 일시 중지됩니다",
+    "setupFastTitle": "15분 만에 설정 완료",
+    "setupFastLine": "메뉴를 찍고 바로 주문을 받으세요.",
+    "paidUpfrontTitle": "대금은 선결제로",
+    "paidUpfrontLine": "카드 결제 금액은 사장님 계좌로 바로 입금됩니다.",
+    "orderAheadTitle": "오픈 전부터 들어오는 주문",
+    "orderAheadLine": "손님들이 미리 주문하니 오픈하자마자 바빠집니다.",
+    "socialTitle": "SNS 게시를 자동으로",
+    "socialLine": "매주든 매일이든 바로 올릴 수 있게",
+    "whatsappLine": "이동 중에도 대신 답장"
+  },
+  "ordering": {
+    "eyebrow": "길 위의 삶을 위해",
+    "heading": "식당이 아니라 <o>푸드트럭을</o> 위해 만들었습니다.",
+    "photoAlt": "푸드트럭 주문 창구 앞에 줄을 선 손님들",
+    "queuePhotoAlt": "푸드트럭 주문 창구 앞에 줄을 선 손님들"
+  },
+  "does": {
+    "heading": "<o>손님</o>의 <o>주문</o>을 간편하게.",
+    "subtitle": "손님이 자유롭게 메뉴를 둘러보고, 미리 주문하고, 편한 픽업 시간을 고를 수 있습니다. HatchGrab은 손님의 주문을 더 쉽게 만들고, 푸드트럭 사장님이 영업을 더 원활하게 운영하도록 돕습니다.",
+    "capacityLine": "{mBox}{minutes, plural, other {분}}마다 피자 {nBox}{count, plural, other {판}}",
+    "laptop": "노트북",
+    "tablet": "태블릿",
+    "phone": "휴대폰",
+    "cardMachine": "카드 단말기",
+    "thisWeek": "이번 주 일정",
+    "placeStation": "역 앞",
+    "placeFarmers": "농부시장",
+    "shareTo": "공유하기",
+    "question": "“오늘 밤은 어디서 영업하세요?”",
+    "reply": "{place}에서 {from}부터 {to}까지 영업해요. 그때 봬요!",
+    "whatsappText": "영업 장소로 이동하거나 그릴 앞에 있는 동안에도 사장님의 메뉴와 일정으로 WhatsApp 문의에 자동으로 답해 드립니다.",
+    "signalLost": "신호 없음",
+    "selected": "선택됨",
+    "full": "마감"
+  },
+  "chalkboard": {
+    "eyebrow": "60초 만에 즉시 변환",
+    "heading": "가입하기 전에 사장님 메뉴가 실제로 작동하는 모습을 확인하세요.",
+    "subtitle": "메뉴를 하나하나 입력하지 마세요. 메뉴 사진을 여기에 바로 올려 주세요.",
+    "dropLead": "메뉴 사진을 여기로 끌어다 놓으세요",
+    "boardTitle": "메뉴",
+    "cardTitle": "내 메뉴",
+    "photoLabel": "사진",
+    "cameraLabel": "휴대폰으로 칠판을 찍으면 손님이 주문할 수 있는 메뉴로 보여 줍니다",
+    "dish": {
+      "burger": "클래식 버거",
+      "fries": "로디드 프라이",
+      "tacos": "타코 3종",
+      "cornDog": "콘도그",
+      "wrap": "할루미 랩",
+      "onionRings": "어니언링",
+      "churros": "미니 츄러스",
+      "milkshake": "밀크셰이크"
+    }
+  },
+  "choosePhoto": "사진 선택",
+  "closing": {
+    "heading": "<o>사장님 메뉴</o>로 직접 해 보세요",
+    "line": "60초 안에 메뉴가 작동하는 모습을 확인하세요. 가입 없이, 카드 없이.",
+    "question": "궁금한 점이 있으신가요?",
+    "questionLink": "메시지 보내기"
+  },
+  "upload": {
+    "lead": "60초 안에 주문 페이지로 확인하세요.",
+    "modePhoto": "사진 또는 PDF",
+    "modePaste": "텍스트 붙여 넣기",
+    "modeLabel": "메뉴 추가 방법",
+    "dragHere": "또는 여기로 끌어다 놓기",
+    "pastePlaceholder": "메뉴를 여기에 붙여 넣으세요 — 메뉴 이름과 가격",
+    "privacy": "개인정보 처리방침"
+  },
+  "more": {
+    "eyebrow": "그 밖에 필요한 모든 것",
+    "heading": "온라인 주문, <o>그 이상.</o>",
+    "line": "재고, 행사, 직원, 서류까지 한곳에서.",
+    "stockTitle": "재고 관리",
+    "stockText": "수량을 정해 두세요. 메뉴가 다 팔리면 손님이 더 이상 주문할 수 없습니다.",
+    "dealsTitle": "세트 메뉴 및 추가 옵션",
+    "dealsText": "메뉴를 묶어 팔고 결제할 때 추가 옵션을 제안하세요.",
+    "eventsTitle": "축제 가격 및 단독 행사",
+    "eventsText": "축제용 가격을 직접 정하세요. 단독 행사에는 전용 주문 링크와 QR 코드를 제공합니다.",
+    "printingTitle": "주방 주문서 출력",
+    "printingText": "사장님의 Bluetooth 또는 유선 프린터로 주문을 출력하세요.",
+    "staffText": "직원마다 각자 로그인이 있고, 모든 화면이 실시간으로 동기화됩니다.",
+    "profitTitle": "수익 및 보고서",
+    "profitText": "영업 장소별 수익을 확인하세요. 세무사에게 바로 넘길 보고서도 준비됩니다.",
+    "importsTitle": "일정 자동 가져오기",
+    "importsText": "웹사이트에 영업 날짜가 있나요? 저희가 찾아서 가져오니 두 번 입력할 필요가 없습니다. 승인만 하시면 됩니다.",
+    "certificatesTitle": "증명서 및 알림",
+    "certificatesText": "증명서를 한곳에 보관하세요. 만료 전에 알림을 받고, 한 번의 탭으로 축제 주최 측에 보낼 수 있습니다.",
+    "link": "모든 기능 보기 →"
+  },
+  "features": {
+    "trialNote": "{months, plural, other {🎁 #개월 무료 체험에 모든 기능이 포함됩니다.}}",
+    "trialLine": "{months, plural, other {#개월 무료 체험에 모든 기능이 포함됩니다.}}",
+    "perMonth": "월",
+    "soon": "출시 예정",
+    "hint": "기능을 누르면 설명이 표시됩니다.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Messenger·Instagram 응답"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, other {#개월 동안 모든 기능을 무료로 체험하세요. 그다음 딱 맞는 요금제를 선택하세요.}}",
+    "noCard": "카드 등록 없이 시작할 수 있습니다."
+  },
+  "testimonial": {
+    "quoted": "“{quote}”"
+  }
+}

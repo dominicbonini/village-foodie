@@ -66,6 +66,7 @@
   "noEventSelected": "Ningún evento seleccionado",
   "selectEvent": "Seleccionar evento",
   "futureEventSelected": "Evento del {date} seleccionado. Los pedidos aparecerán en la pantalla de pedidos cuando se abra el evento.",
+  "futureEventNote": "Evento futuro seleccionado. Los pedidos aparecerán en la pantalla de pedidos cuando se abra el evento.",
   "todayNotOpen": "Evento de hoy — aún no abierto a pedidos. Los pedidos quedarán en cola y se verán cuando abras el evento.",
   "eventEnded": "Este evento ha terminado: estás añadiendo un pedido después del cierre. Asegúrate de haber seleccionado el evento correcto.",
   "loadingMenu": "Cargando carta…",

@@ -21,5 +21,16 @@
     "signoff": "— Het HatchGrab-team · hatchgrab.com",
     "unknownVenue": "Onbekende locatie",
     "text": "Hallo,\n\nWe hebben {n, plural, one {{count} nieuw evenement} other {{count} nieuwe evenementen}} in je planning gevonden die je moet goedkeuren:\n\n{list}\n\nBekijk ze hier: {url}\n\nZodra je ze goedkeurt, staan ze live op de kaart.\n\n— Het HatchGrab-team"
+  },
+  "emptySchedule": {
+    "subject": "Geen komende evenementen voor {truck}",
+    "hiName": "Hallo {name},",
+    "intro": "We hebben je planning bekeken, maar geen komende evenementen gevonden.",
+    "twoWays": "Heb je binnenkort data? Je kunt ze op twee manieren toevoegen:",
+    "importWay": "<b>{import}</b> — upload een foto of pdf, of plak de tekst van je planning",
+    "manualWay": "<b>{add}</b> — voeg je data één voor één toe",
+    "cta": "Naar je planning →",
+    "breakLine": "Neem je even pauze? Geen probleem — over een paar weken kijken we opnieuw.",
+    "textLink": "Je kunt hier evenementen toevoegen: {url}"
   }
 }

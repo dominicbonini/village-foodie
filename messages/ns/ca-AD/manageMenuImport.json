@@ -112,7 +112,15 @@
     "addCategory": "+ Afegeix una categoria",
     "ready": "{count, plural, one {# producte a punt per afegir} other {# productes a punt per afegir}}. Desmarca els que no vulguis.",
     "noPriceBody": "Posa un preu a cadascun o marca’l com a gratuït; si no, es publicaria a {zero}. No pots continuar fins que no ho resolguis.",
-    "incomplete": "Escriu un nom per afegir aquest producte: les files buides no s’importen."
+    "incomplete": "Escriu un nom per afegir aquest producte: les files buides no s’importen.",
+    "alreadyOnMenu": "Ja és a la teva carta",
+    "leftOut": "{count, plural, one {# producte no afegit} other {# productes no afegits}}",
+    "show": "Mostra",
+    "hide": "Amaga",
+    "newPrice": "preu nou {price}",
+    "updatePrice": "Actualitza el preu",
+    "newCategory": "nova",
+    "similarTo": "Semblant a {name} de la teva carta"
   },
   "extras": {
     "introSetup": "Alguns plats es poden configurar com a <b>un sol producte personalitzable</b> o mantenir com a <b>plats separats</b>. Tria com ha d’aparèixer cadascun. Ho pots canviar més endavant.",

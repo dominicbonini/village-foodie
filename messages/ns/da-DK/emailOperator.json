@@ -21,5 +21,16 @@
     "signoff": "— Holdet bag HatchGrab · hatchgrab.com",
     "unknownVenue": "Ukendt sted",
     "text": "Hej,\n\nVi fandt {n, plural, one {{count} nyt arrangement} other {{count} nye arrangementer}} i din kalender, som du skal godkende:\n\n{list}\n\nGennemgå dem her: {url}\n\nNår du har godkendt dem, kommer de på kortet.\n\n— Holdet bag HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Ingen kommende arrangementer for {truck}",
+    "hiName": "Hej {name},",
+    "intro": "Vi har tjekket din kalender, men fandt ingen kommende arrangementer.",
+    "twoWays": "Har du datoer på vej, kan du tilføje dem på to måder:",
+    "importWay": "<b>{import}</b> – upload et foto eller en PDF, eller indsæt teksten fra din kalender",
+    "manualWay": "<b>{add}</b> – tilføj dine datoer én ad gangen",
+    "cta": "Gå til din kalender →",
+    "breakLine": "Holder du pause, er det helt i orden – vi tjekker igen om et par uger.",
+    "textLink": "Du kan tilføje arrangementer her: {url}"
   }
 }

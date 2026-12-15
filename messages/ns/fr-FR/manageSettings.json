@@ -205,6 +205,7 @@
     "view": "Voir le QR code",
     "lockedTitle": "Les codes personnalisés sont désactivés pour votre food truck",
     "lockedBody": "Les codes personnalisés sont désactivés pour votre food truck. Votre QR code standard fonctionne exactement de la même façon pour vos clients — la différence, c’est votre logo au centre.",
+    "planLockedNote": "Les codes que vous avez déjà imprimés continuent de fonctionner : ils ouvrent la même page de commande.",
     "imageAlt": "QR code de commande",
     "download": "Télécharger le PNG",
     "buildFailed": "Impossible de le générer pour le moment. Réessayez dans un instant.",

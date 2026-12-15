@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "kommer snart",
     "fromPlan": "från {plan}",
+    "fromPlanNote": "från {plan}; {note}",
     "perCardPayment": "{fee} per kortbetalning",
     "trial": "{months, plural, one {# månad} other {# månader}} gratis",
     "setupFee": "{price} engångsavgift",

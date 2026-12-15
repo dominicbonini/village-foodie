@@ -69,5 +69,17 @@
     "accounts": {
       "payAtTruck": "Pay at the truck"
     }
+  },
+  "landingNew": {
+    "does": {
+      "cardMachine": "EFTPOS machine",
+      "whatsappText": "Your WhatsApp gets answered while you’re driving to the site or at the grill, using your own menu and schedule."
+    },
+    "strip": {
+      "devicesLine": "Phone, tablet, laptop or EFTPOS machine"
+    },
+    "more": {
+      "profitText": "See what you made at each site. Reports ready for your accountant."
+    }
   }
 }

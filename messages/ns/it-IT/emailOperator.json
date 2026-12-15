@@ -21,5 +21,16 @@
     "signoff": "— Il team HatchGrab · hatchgrab.com",
     "unknownVenue": "Luogo sconosciuto",
     "text": "Ciao,\n\nAbbiamo trovato nel tuo calendario {n, plural, one {{count} nuovo evento} other {{count} nuovi eventi}} da approvare:\n\n{list}\n\nControllali qui: {url}\n\nQuando li approvi, saranno pubblicati sulla mappa.\n\n— Il team HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Nessun evento in programma per {truck}",
+    "hiName": "Ciao {name},",
+    "intro": "Abbiamo controllato il tuo calendario, ma non abbiamo trovato eventi in programma.",
+    "twoWays": "Se hai delle date in arrivo, puoi aggiungerle in due modi:",
+    "importWay": "<b>{import}</b> — carica una foto o un PDF, oppure incolla il testo del tuo calendario",
+    "manualWay": "<b>{add}</b> — aggiungi le tue date una alla volta",
+    "cta": "Vai al tuo calendario →",
+    "breakLine": "Se ti stai prendendo una pausa, nessun problema: ricontrolleremo tra un paio di settimane.",
+    "textLink": "Puoi aggiungere gli eventi qui: {url}"
   }
 }

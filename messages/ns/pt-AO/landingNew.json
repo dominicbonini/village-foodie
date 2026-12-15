@@ -1,0 +1,33 @@
+{
+  "strip": {
+    "devicesLine": "Telemóvel, tablet, portátil ou TPA",
+    "paidTitle": "Pago directamente a si",
+    "setupLine": "Fotografe o menu e comece a vender",
+    "setupFastLine": "Fotografe o menu e comece a receber encomendas.",
+    "paidUpfrontLine": "Os pagamentos com cartão vão directamente para a sua conta."
+  },
+  "does": {
+    "subtitle": "Dê aos clientes a liberdade de ver o seu menu, fazer encomendas com antecedência e escolher a hora de levantamento que lhes dá jeito. A HatchGrab facilita as encomendas aos clientes e ajuda os donos de food trucks a gerir o serviço com mais tranquilidade.",
+    "cardMachine": "TPA",
+    "whatsappText": "O seu WhatsApp responde enquanto conduz até ao local ou está à grelha, com base no seu menu e na sua agenda.",
+    "selected": "seleccionada"
+  },
+  "chalkboard": {
+    "heading": "Veja o seu menu a funcionar antes de se registar em seja o que for.",
+    "subtitle": "Não escreva os pratos um a um. Largue aqui uma foto do seu menu.",
+    "dropLead": "Arraste para aqui a foto do seu menu",
+    "boardTitle": "MENU",
+    "cardTitle": "O seu menu",
+    "cameraLabel": "Um telemóvel fotografa o quadro e mostra-o como um menu onde os clientes podem encomendar"
+  },
+  "closing": {
+    "heading": "Experimente com o seu <o>próprio menu</o>",
+    "line": "Veja o seu menu a funcionar em menos de 60 segundos. Sem registo. Sem cartão."
+  },
+  "upload": {
+    "lead": "Veja-o como página de encomendas em menos de 60 segundos.",
+    "modeLabel": "Como adicionar o seu menu",
+    "dragHere": "ou arraste-o para aqui",
+    "pastePlaceholder": "Cole aqui o seu menu — pratos e preços"
+  }
+}

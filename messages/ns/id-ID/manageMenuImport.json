@@ -112,7 +112,15 @@
     "addCategory": "+ Tambah kategori",
     "ready": "{count, plural, one {# item} other {# item}} siap ditambahkan. Hapus centang yang tidak Anda inginkan.",
     "noPriceBody": "Tetapkan harga untuk masing-masing, atau tandai gratis — jika tidak, item akan tayang dengan harga {zero}. Anda tidak bisa melanjutkan sebelum ini beres.",
-    "incomplete": "Masukkan nama untuk menambahkan item ini — baris kosong tidak diimpor."
+    "incomplete": "Masukkan nama untuk menambahkan item ini — baris kosong tidak diimpor.",
+    "alreadyOnMenu": "Sudah ada di menu Anda",
+    "leftOut": "{count, plural, one {# item tidak ditambahkan} other {# item tidak ditambahkan}}",
+    "show": "Tampilkan",
+    "hide": "Sembunyikan",
+    "newPrice": "harga baru {price}",
+    "updatePrice": "Perbarui harga",
+    "newCategory": "baru",
+    "similarTo": "Mirip dengan {name} di menu Anda"
   },
   "extras": {
     "introSetup": "Beberapa hidangan bisa diatur sebagai <b>satu item yang bisa disesuaikan</b> atau tetap sebagai <b>hidangan terpisah</b>. Pilih cara setiap hidangan ditampilkan. Anda bisa mengubahnya nanti.",

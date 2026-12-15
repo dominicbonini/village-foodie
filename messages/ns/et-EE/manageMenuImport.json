@@ -112,7 +112,15 @@
     "addCategory": "+ Lisa kategooria",
     "ready": "{count, plural, one {# toode on lisamiseks valmis} other {# toodet on lisamiseks valmis}}. Eemalda linnuke neilt, mida sa ei soovi.",
     "noPriceBody": "Määra igaühele hind või märgi see tasuta — muidu läheks see müüki hinnaga {zero}. Jätkata saad alles siis, kui need on korras.",
-    "incomplete": "Selle toote lisamiseks sisesta nimi — tühje ridu ei impordita."
+    "incomplete": "Selle toote lisamiseks sisesta nimi — tühje ridu ei impordita.",
+    "alreadyOnMenu": "Juba sinu menüüs",
+    "leftOut": "{count, plural, one {# toode välja jäetud} other {# toodet välja jäetud}}",
+    "show": "Näita",
+    "hide": "Peida",
+    "newPrice": "uus hind {price}",
+    "updatePrice": "Uuenda hinda",
+    "newCategory": "uus",
+    "similarTo": "Sarnane sinu menüü roaga {name}"
   },
   "extras": {
     "introSetup": "Mõned road saab seadistada <b>üheks kohandatavaks tooteks</b> või jätta <b>eraldi roogadeks</b>. Vali, kuidas igaüks kuvatakse. Saad seda hiljem muuta.",

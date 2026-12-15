@@ -52,10 +52,14 @@
     "fileTypes": "Slika ili PDF",
     "or": "ili",
     "pasteLabel": "Nalepite tekst menija",
-    "pastePlaceholder": "Nalepite meni ovde — nazive stavki, opise, cene..."
+    "pastePlaceholder": "Nalepite meni ovde — nazive stavki, opise, cene...",
+    "addPage": "+ Dodaj stranicu",
+    "page": "Stranica {n}",
+    "onePage": "1 stranica",
+    "pages": "{n} stranice",
+    "maxPages": "Do 3 stranice",
+    "removePage": "Ukloni stranicu {n}"
   },
   "emailLabel": "Vaša e-pošta",
-  "emailNote": "Poslaćemo vam e-poštom link za vašu demo verziju i možda vas kontaktirati u vezi sa podešavanjem HatchGrab-a. <link>Politika privatnosti</link>",
-  "marketing": "Šaljite mi povremeno savete i novosti od HatchGrab-a",
   "emailInvalid": "Unesite ispravnu adresu e-pošte."
 }

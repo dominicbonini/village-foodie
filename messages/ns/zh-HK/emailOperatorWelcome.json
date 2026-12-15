@@ -1,0 +1,16 @@
+{
+  "subject": "你的 HatchGrab 帳戶已準備好",
+  "greeting": "你好，",
+  "ready": "{truck} 的 HatchGrab 帳戶已準備好。",
+  "button": "登入",
+  "emailLine": "電郵：{email}",
+  "passwordLine": "臨時密碼：{password}",
+  "choosePassword": "首次登入時，你會設定自己的密碼。",
+  "noPassword": "忘記臨時密碼？請在登入頁使用「{forgot}」。",
+  "next": "下一步：",
+  "step1": "檢查你的餐牌和致敏原。",
+  "step2": "加入你營業的時間和地點。",
+  "step3": "為你的平板電腦或手機下載 HatchGrab App：{stores}",
+  "questions": "如有任何問題，直接回覆這封電郵就可以。",
+  "role": "HatchGrab 創辦人"
+}

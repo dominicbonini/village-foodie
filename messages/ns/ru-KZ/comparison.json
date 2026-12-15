@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "скоро",
     "fromPlan": "с тарифа {plan}",
+    "fromPlanNote": "с тарифа {plan}; {note}",
     "perCardPayment": "{fee} за платёж картой",
     "trial": "{months, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}} бесплатно",
     "setupFee": "{price} разово",

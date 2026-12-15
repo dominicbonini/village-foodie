@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Help",
+    "menu": "Menu"
+  },
+  "hero": {
+    "pillOrdering": "Online ordering",
+    "pillSlots": "Collection slots",
+    "pillKitchen": "Kitchen control",
+    "subtitle": "Let customers order ahead, choose collection times and help you stay in control — wherever you are.",
+    "devicesLabel": "A customer orders a Margherita on their phone and it appears on the kitchen tablet.",
+    "today": "Today",
+    "place": "Market Square",
+    "sides": "Sides",
+    "pizzas": "Pizzas",
+    "dish": {
+      "garlicBread": "Garlic bread",
+      "pepperoni": "Pepperoni",
+      "veggie": "Veggie",
+      "special": "Special",
+      "fourCheese": "Four cheese",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "With mozzarella",
+      "pepperoni": "Spicy pepperoni, mozzarella",
+      "veggie": "Peppers, onion, olives",
+      "special": "Ham and mushroom",
+      "fourCheese": "Mozzarella, cheddar, blue, goat",
+      "margherita": "Fresh tomato, mozzarella, basil"
+    },
+    "photoAlt": "Margherita pizza",
+    "placed": "Order placed ✓"
+  },
+  "strip": {
+    "label": "What HatchGrab does",
+    "devicesLine": "Phone, tablet, laptop or card machine",
+    "paidTitle": "Paid straight to you",
+    "paidLine": "Card payments go to your own account",
+    "setupTitle": "Set up in minutes",
+    "setupLine": "Snap your menu and start taking orders",
+    "offlineLine": "Ordering pauses automatically",
+    "setupFastTitle": "15-minute setup",
+    "setupFastLine": "Snap your menu and start taking orders.",
+    "paidUpfrontTitle": "Paid upfront",
+    "paidUpfrontLine": "Card payments go straight to your account.",
+    "orderAheadTitle": "Orders before you open",
+    "orderAheadLine": "Customers order ahead, so you’re busy from the first minute.",
+    "socialTitle": "Automate your social media",
+    "socialLine": "Ready to post, every week or day",
+    "whatsappLine": "Answers while you’re on the road"
+  },
+  "ordering": {
+    "eyebrow": "Made for life on the road",
+    "heading": "Built for <o>food trucks,</o> not restaurants.",
+    "photoAlt": "Customers queuing at a food truck’s serving window",
+    "queuePhotoAlt": "Customers queuing at a food truck’s serving window"
+  },
+  "does": {
+    "heading": "Make <o>ordering</o> simple for your <o>customers.</o>",
+    "subtitle": "Give customers the freedom to browse your menu, place orders in advance and choose a collection time that works for them. HatchGrab makes ordering easier for customers and helps food truck owners manage service more smoothly.",
+    "capacityLine": "{nBox} {count, plural, one {pizza} other {pizzas}} every {mBox} {minutes, plural, one {minute} other {minutes}}",
+    "laptop": "Laptop",
+    "tablet": "Tablet",
+    "phone": "Phone",
+    "cardMachine": "Card machine",
+    "thisWeek": "this week",
+    "placeStation": "Station Road",
+    "placeFarmers": "Farmers’ Market",
+    "shareTo": "Share to",
+    "question": "“Where are you tonight?”",
+    "reply": "{place}, {from} to {to}. See you there!",
+    "whatsappText": "Your WhatsApp gets answered while you’re driving to the pitch or at the grill, using your own menu and schedule.",
+    "signalLost": "Signal lost",
+    "selected": "selected",
+    "full": "full"
+  },
+  "chalkboard": {
+    "eyebrow": "INSTANT 60-SECOND CONVERSION",
+    "heading": "See your menu live before signing up for anything.",
+    "subtitle": "Don't type dishes one by one. Drop a photo of your menu right here.",
+    "dropLead": "Drag your menu photo here",
+    "boardTitle": "MENU",
+    "cardTitle": "Your menu",
+    "photoLabel": "PHOTO",
+    "cameraLabel": "A phone photographs the chalkboard and shows it as a menu customers can order from",
+    "dish": {
+      "burger": "Classic Burger",
+      "fries": "Loaded Fries",
+      "tacos": "Taco Trio",
+      "cornDog": "Corn Dog",
+      "wrap": "Halloumi Wrap",
+      "onionRings": "Onion Rings",
+      "churros": "Churro Bites",
+      "milkshake": "Milkshake"
+    }
+  },
+  "choosePhoto": "Choose Photo",
+  "closing": {
+    "heading": "Try it with your <o>own menu</o>",
+    "line": "See your menu working in under 60 seconds. No signup. No card.",
+    "question": "Got a question?",
+    "questionLink": "Send us a message"
+  },
+  "upload": {
+    "lead": "See it as an ordering page in under 60 seconds.",
+    "modePhoto": "Photo or PDF",
+    "modePaste": "Paste text",
+    "modeLabel": "How to add your menu",
+    "dragHere": "or drag it here",
+    "pastePlaceholder": "Paste your menu here — dishes and prices",
+    "privacy": "Privacy policy"
+  },
+  "more": {
+    "eyebrow": "Everything else you need",
+    "heading": "<o>More than</o> just online ordering.",
+    "line": "Stock, events, staff and paperwork, all in one place.",
+    "stockTitle": "Stock control",
+    "stockText": "Set a count. Once a dish sells out, customers can’t order it.",
+    "dealsTitle": "Meal deals & add-ons",
+    "dealsText": "Bundle dishes and offer extras at checkout.",
+    "eventsTitle": "Festival prices & private events",
+    "eventsText": "Set your own prices for festivals. Give private events their own order link and QR code.",
+    "printingTitle": "Ticket printing",
+    "printingText": "Print orders to your own Bluetooth or wired printer.",
+    "staffText": "Everyone gets their own login. Every screen stays in sync.",
+    "profitTitle": "Profit & reports",
+    "profitText": "See what you made at each pitch. Reports ready for your accountant.",
+    "importsTitle": "Automatic schedule import",
+    "importsText": "Dates on your website? We find and import them, so you don’t type them twice. You just approve.",
+    "certificatesTitle": "Certificates & reminders",
+    "certificatesText": "Keep your certificates in one place. Get reminders before they expire, and send them to festival organisers in one tap.",
+    "link": "Explore all features →"
+  },
+  "features": {
+    "trialNote": "{months, plural, one {🎁 Your #-month free trial includes everything.} other {🎁 Your #-month free trial includes everything.}}",
+    "trialLine": "{months, plural, one {Your #-month free trial includes everything.} other {Your #-month free trial includes everything.}}",
+    "perMonth": "per month",
+    "soon": "Soon",
+    "hint": "Tap a feature to see what it does.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Messenger & Instagram replies"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Try everything free for # month. Then pick the plan that fits.} other {Try everything free for # months. Then pick the plan that fits.}}",
+    "noCard": "No card needed to start."
+  },
+  "testimonial": {
+    "quoted": "“{quote}”"
+  }
+}

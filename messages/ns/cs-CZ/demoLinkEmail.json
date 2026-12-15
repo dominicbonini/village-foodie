@@ -3,6 +3,6 @@
   "heading": "Vaše demo je připravené",
   "intro": "Tady je odkaz na demo, které jsme vytvořili z vašeho jídelního lístku. Objednejte si z něj jako jeden z vašich zákazníků a pak sledujte, jak objednávka dorazí do vašeho přehledu. Není potřeba se přihlašovat — stačí klepnout.",
   "button": "Otevřít moje demo",
-  "deletion": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek dne {date}. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma, lístek zůstane“ dřív, než ho smažeme.",
-  "deletionSoon": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek po 24 hodinách. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma, lístek zůstane“ dřív, než ho smažeme."
+  "deletionOn": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek dne {date}. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma“ dřív, než ho smažeme.",
+  "deletionWeek": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek po 7 dnech. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma“ dřív, než ho smažeme."
 }

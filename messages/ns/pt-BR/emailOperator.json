@@ -21,5 +21,16 @@
     "signoff": "— Equipe HatchGrab · hatchgrab.com",
     "unknownVenue": "Local desconhecido",
     "text": "Olá,\n\nEncontramos {n, plural, one {{count} novo evento} other {{count} novos eventos}} na sua agenda que precisam da sua aprovação:\n\n{list}\n\nRevise em: {url}\n\nAssim que você aprová-los, eles vão aparecer no mapa.\n\n— Equipe HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Nenhum evento futuro aparecendo para {truck}",
+    "hiName": "Olá, {name},",
+    "intro": "Verificamos sua agenda, mas não encontramos nenhum evento futuro.",
+    "twoWays": "Se você tem datas chegando, pode adicioná-las de duas formas:",
+    "importWay": "<b>{import}</b> — envie uma foto ou um PDF, ou cole o texto da sua agenda",
+    "manualWay": "<b>{add}</b> — adicione suas datas uma de cada vez",
+    "cta": "Ir para sua agenda →",
+    "breakLine": "Se você está fazendo uma pausa, tudo bem — vamos verificar de novo daqui a duas semanas.",
+    "textLink": "Você pode adicionar eventos aqui: {url}"
   }
 }

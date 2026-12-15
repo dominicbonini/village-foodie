@@ -205,6 +205,7 @@
     "view": "查看 QR code",
     "lockedTitle": "你的餐車已關閉品牌 QR code",
     "lockedBody": "你的餐車已關閉品牌 QR code。對顧客來說，標準 QR code 的功能完全相同——差別只在中央的 Logo。",
+    "planLockedNote": "已經印好的 QR code 仍可繼續使用，開啟的是同一個點餐頁面。",
     "imageAlt": "點餐 QR code",
     "download": "下載 PNG",
     "buildFailed": "目前無法產生，請稍後再試。",

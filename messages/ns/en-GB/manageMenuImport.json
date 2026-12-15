@@ -112,7 +112,15 @@
     "addCategory": "+ Add category",
     "ready": "{count, plural, one {# item} other {# items}} ready to add. Uncheck any you don’t want.",
     "noPriceBody": "Set a price for each, or mark it free — otherwise it would go live at {zero}. You can’t continue until these are sorted.",
-    "incomplete": "Enter a name to add this item — empty rows aren’t imported."
+    "incomplete": "Enter a name to add this item — empty rows aren’t imported.",
+    "alreadyOnMenu": "Already on your menu",
+    "leftOut": "{count, plural, one {# item left out} other {# items left out}}",
+    "show": "Show",
+    "hide": "Hide",
+    "newPrice": "new price {price}",
+    "updatePrice": "Update price",
+    "newCategory": "new",
+    "similarTo": "Similar to {name} on your menu"
   },
   "extras": {
     "introSetup": "Some dishes can be set up as <b>one customisable item</b> or kept as <b>separate dishes</b>. Choose how each should appear. You can change this later.",

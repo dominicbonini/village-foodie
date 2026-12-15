@@ -112,7 +112,15 @@
     "addCategory": "+ Kategorie hinzufügen",
     "ready": "{count, plural, one {# Artikel ist} other {# Artikel sind}} bereit zum Hinzufügen. Entfernen Sie den Haken bei allem, was Sie nicht möchten.",
     "noPriceBody": "Legen Sie für jeden einen Preis fest oder markieren Sie ihn als kostenlos – sonst ginge er für {zero} online. Sie können erst fortfahren, wenn das erledigt ist.",
-    "incomplete": "Geben Sie einen Namen ein, um diesen Artikel hinzuzufügen – leere Zeilen werden nicht importiert."
+    "incomplete": "Geben Sie einen Namen ein, um diesen Artikel hinzuzufügen – leere Zeilen werden nicht importiert.",
+    "alreadyOnMenu": "Schon auf deiner Karte",
+    "leftOut": "{count, plural, one {# Artikel ausgelassen} other {# Artikel ausgelassen}}",
+    "show": "Anzeigen",
+    "hide": "Ausblenden",
+    "newPrice": "neuer Preis {price}",
+    "updatePrice": "Preis aktualisieren",
+    "newCategory": "neu",
+    "similarTo": "Ähnlich wie {name} auf deiner Karte"
   },
   "extras": {
     "introSetup": "Manche Gerichte können als <b>ein anpassbarer Artikel</b> eingerichtet oder als <b>separate Gerichte</b> beibehalten werden. Wählen Sie, wie jedes erscheinen soll. Sie können das später ändern.",

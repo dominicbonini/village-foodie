@@ -1,9 +1,5 @@
 {
-  "startFree": "{months, plural, =0 {Empezar gratis y conservar mi menú} one {Empezar gratis durante # mes y conservar mi menú} many {Empezar gratis durante # de meses y conservar mi menú} other {Empezar gratis durante # meses y conservar mi menú}}",
-  "bandStart": "Empezar gratis y conservar mi menú",
   "backToMenu": "Volver al menú",
   "phoneLabel": "Celular del cliente",
-  "thatsIt": "¡Listo!",
-  "failed": "Algo salió mal. Inténtalo de nuevo.",
-  "noOrders": "Todavía no hay pedidos"
+  "failed": "Algo salió mal. Inténtalo de nuevo."
 }

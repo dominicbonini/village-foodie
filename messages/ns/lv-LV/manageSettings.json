@@ -205,6 +205,7 @@
     "view": "Skatīt QR kodu",
     "lockedTitle": "Jūsu food truck zīmola kodi ir izslēgti",
     "lockedBody": "Jūsu food truck zīmola kodi ir izslēgti. Standarta QR kods klientiem darbojas tieši tāpat — atšķirība ir tikai logotips vidū.",
+    "planLockedNote": "Jau izdrukātie kodi turpina darboties — tie atver to pašu pasūtījumu lapu.",
     "imageAlt": "Pasūtīšanas QR kods",
     "download": "Lejupielādēt PNG",
     "buildFailed": "Pašlaik to neizdevās izveidot. Drīzumā mēģiniet vēlreiz.",

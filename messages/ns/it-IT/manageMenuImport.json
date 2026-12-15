@@ -112,7 +112,15 @@
     "addCategory": "+ Aggiungi categoria",
     "ready": "{count, plural, one {# prodotto pronto} other {# prodotti pronti}} da aggiungere. Togli la spunta a quelli che non vuoi.",
     "noPriceBody": "Imposta un prezzo per ciascuno o segnalo come gratuito, altrimenti verrebbe pubblicato a {zero}. Non puoi continuare finché non li hai sistemati.",
-    "incomplete": "Inserisci un nome per aggiungere questo prodotto: le righe vuote non vengono importate."
+    "incomplete": "Inserisci un nome per aggiungere questo prodotto: le righe vuote non vengono importate.",
+    "alreadyOnMenu": "Già nel tuo menu",
+    "leftOut": "{count, plural, one {# prodotto non aggiunto} other {# prodotti non aggiunti}}",
+    "show": "Mostra",
+    "hide": "Nascondi",
+    "newPrice": "nuovo prezzo {price}",
+    "updatePrice": "Aggiorna il prezzo",
+    "newCategory": "nuova",
+    "similarTo": "Simile a {name} nel tuo menu"
   },
   "extras": {
     "introSetup": "Alcuni piatti possono essere configurati come <b>un unico prodotto personalizzabile</b> o restare <b>piatti separati</b>. Scegli come deve apparire ciascuno. Puoi cambiarlo in seguito.",

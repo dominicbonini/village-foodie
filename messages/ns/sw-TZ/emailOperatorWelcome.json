@@ -1,0 +1,16 @@
+{
+  "subject": "Akaunti yako ya HatchGrab iko tayari",
+  "greeting": "Habari,",
+  "ready": "Akaunti yako ya HatchGrab ya {truck} iko tayari.",
+  "button": "Ingia",
+  "emailLine": "Barua pepe: {email}",
+  "passwordLine": "Nenosiri la muda: {password}",
+  "choosePassword": "Utachagua nenosiri lako mwenyewe utakapoingia kwa mara ya kwanza.",
+  "noPassword": "Umesahau nenosiri la muda? Tumia “{forgot}” kwenye ukurasa wa kuingia.",
+  "next": "Hatua zinazofuata:",
+  "step1": "Kagua menyu yako na viambato vinavyosababisha mzio.",
+  "step2": "Ongeza lini na wapi unauza.",
+  "step3": "Pata programu ya HatchGrab kwa kompyuta kibao au simu yako: {stores}",
+  "questions": "Ukiwa na swali lolote, jibu tu barua pepe hii.",
+  "role": "Mwanzilishi, HatchGrab"
+}

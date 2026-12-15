@@ -21,5 +21,16 @@
     "signoff": "— HatchGrab ekibi · hatchgrab.com",
     "unknownVenue": "Bilinmeyen mekân",
     "text": "Merhaba,\n\nProgramınızda onayınızı bekleyen {n, plural, one {{count} yeni etkinlik} other {{count} yeni etkinlik}} bulduk:\n\n{list}\n\nİncelemek için: {url}\n\nOnayladığınızda haritada yayına girecekler.\n\n— HatchGrab ekibi"
+  },
+  "emptySchedule": {
+    "subject": "{truck} için yaklaşan etkinlik görünmüyor",
+    "hiName": "Merhaba {name},",
+    "intro": "Programınızı kontrol ettik ama yaklaşan bir etkinlik bulamadık.",
+    "twoWays": "Yaklaşan tarihleriniz varsa bunları iki şekilde ekleyebilirsiniz:",
+    "importWay": "<b>{import}</b> — bir fotoğraf ya da PDF yükleyin veya program metninizi yapıştırın",
+    "manualWay": "<b>{add}</b> — tarihlerinizi tek tek ekleyin",
+    "cta": "Programınıza gidin →",
+    "breakLine": "Ara veriyorsanız sorun değil — birkaç hafta sonra yeniden kontrol edeceğiz.",
+    "textLink": "Etkinlikleri buradan ekleyebilirsiniz: {url}"
   }
 }

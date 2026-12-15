@@ -52,10 +52,14 @@
     "fileTypes": "Imazh ose PDF",
     "or": "ose",
     "pasteLabel": "Ngjit tekstin e menusë",
-    "pastePlaceholder": "Ngjitni menunë këtu — emrat e artikujve, përshkrimet, çmimet..."
+    "pastePlaceholder": "Ngjitni menunë këtu — emrat e artikujve, përshkrimet, çmimet...",
+    "addPage": "+ Shto faqe",
+    "page": "Faqja {n}",
+    "onePage": "1 faqe",
+    "pages": "{n} faqe",
+    "maxPages": "Deri në 3 faqe",
+    "removePage": "Hiq faqen {n}"
   },
   "emailLabel": "Email-i juaj",
-  "emailNote": "Do t’ju dërgojmë me email një lidhje për demon tuaj dhe mund t’ju kontaktojmë për konfigurimin e HatchGrab. <link>Politika e privatësisë</link>",
-  "marketing": "Më dërgoni herë pas here këshilla dhe lajme nga HatchGrab",
   "emailInvalid": "Ju lutemi shkruani një adresë email-i të vlefshme."
 }

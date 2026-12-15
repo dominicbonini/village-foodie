@@ -1747,6 +1747,7 @@
     "noEventSelected": "Enginn viðburður valinn",
     "selectEvent": "Velja viðburð",
     "futureEventSelected": "Viðburður valinn: {date}. Pantanir birtast á pöntunarskjánum þegar viðburðurinn opnar.",
+    "futureEventNote": "Framtíðarviðburður valinn. Pantanir birtast á pöntunarskjánum þegar viðburðurinn opnar.",
     "todayNotOpen": "Viðburður dagsins — ekki enn opinn fyrir pantanir. Pantanir fara í biðröð og birtast þegar þú opnar viðburðinn.",
     "eventEnded": "Þessum viðburði er lokið — þú ert að bæta við pöntun eftir lokun. Gakktu úr skugga um að réttur viðburður sé valinn.",
     "loadingMenu": "Hleð matseðli…",
@@ -1804,6 +1805,17 @@
       "signoff": "— HatchGrab-teymið · hatchgrab.com",
       "unknownVenue": "Óþekktur staður",
       "text": "Halló,\n\nVið fundum {n, plural, one {{count} nýjan viðburð} other {{count} nýja viðburði}} á dagskránni þinni sem bíða samþykkis þíns:\n\n{list}\n\nFarðu yfir þá hér: {url}\n\nÞegar þú hefur samþykkt þá birtast þeir á kortinu.\n\n— HatchGrab-teymið"
+    },
+    "emptySchedule": {
+      "subject": "Engir væntanlegir viðburðir hjá {truck}",
+      "hiName": "Hæ {name},",
+      "intro": "Við skoðuðum dagskrána þína en fundum enga væntanlega viðburði.",
+      "twoWays": "Ef þú átt dagsetningar fram undan geturðu bætt þeim við á tvo vegu:",
+      "importWay": "<b>{import}</b> – hlaðaðu upp mynd eða PDF eða límdu inn texta dagskrárinnar",
+      "manualWay": "<b>{add}</b> – bættu dagsetningunum þínum við einni í einu",
+      "cta": "Opna dagskrána →",
+      "breakLine": "Ef þú ert í pásu er það í góðu lagi – við athugum aftur eftir nokkrar vikur.",
+      "textLink": "Þú getur bætt við viðburðum hér: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Ég hlakka til að sjá matarvagninn {truck} í rekstri.} other {Ég hlakka til að sjá matarvagninn þinn í rekstri.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "HatchGrab-aðgangurinn þinn er tilbúinn",
+    "greeting": "Halló,",
+    "ready": "HatchGrab-aðgangurinn þinn fyrir {truck} er tilbúinn.",
+    "button": "Skrá inn",
+    "emailLine": "Netfang: {email}",
+    "passwordLine": "Tímabundið lykilorð: {password}",
+    "choosePassword": "Þú velur þitt eigið lykilorð þegar þú skráir þig inn í fyrsta sinn.",
+    "noPassword": "Gleymdirðu tímabundna lykilorðinu? Notaðu „{forgot}“ á innskráningarsíðunni.",
+    "next": "Næstu skref:",
+    "step1": "Farðu yfir matseðilinn og ofnæmisvaldana.",
+    "step2": "Bættu við hvenær og hvar þú selur.",
+    "step3": "Sæktu HatchGrab-appið í spjaldtölvuna eða símann: {stores}",
+    "questions": "Ef þú ert með spurningar skaltu bara svara þessum pósti.",
+    "role": "Stofnandi HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Ekki innskráð(ur)",
     "no_operator_record": "Engin skrá um rekstraraðila",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Mynd eða PDF",
       "or": "eða",
       "pasteLabel": "Líma inn texta matseðils",
-      "pastePlaceholder": "Límdu matseðilinn hér — heiti vara, lýsingar, verð..."
+      "pastePlaceholder": "Límdu matseðilinn hér — heiti vara, lýsingar, verð...",
+      "addPage": "+ Bæta við síðu",
+      "page": "Síða {n}",
+      "onePage": "1 síða",
+      "pages": "{n} síður",
+      "maxPages": "Allt að 3 síður",
+      "removePage": "Fjarlægja síðu {n}"
     },
     "emailLabel": "Netfangið þitt",
-    "emailNote": "Við sendum þér tengil á kynninguna í tölvupósti og gætum haft samband varðandi uppsetningu á HatchGrab. <link>Persónuverndarstefna</link>",
-    "marketing": "Sendið mér stöku sinnum góð ráð og fréttir frá HatchGrab",
     "emailInvalid": "Sláðu inn gilt netfang."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Bæta við flokki",
       "ready": "{count, plural, one {# vara tilbúin} other {# vörur tilbúnar}} til að bæta við. Taktu hakið af þeim sem þú vilt ekki.",
       "noPriceBody": "Settu verð á hverja þeirra eða merktu hana ókeypis — annars færi hún í loftið á verðinu {zero}. Þú getur ekki haldið áfram fyrr en þetta er komið á hreint.",
-      "incomplete": "Sláðu inn heiti til að bæta þessari vöru við — tómar línur eru ekki fluttar inn."
+      "incomplete": "Sláðu inn heiti til að bæta þessari vöru við — tómar línur eru ekki fluttar inn.",
+      "alreadyOnMenu": "Er þegar á matseðlinum þínum",
+      "leftOut": "{count, plural, one {# vara skilin eftir} other {# vörur skildar eftir}}",
+      "show": "Sýna",
+      "hide": "Fela",
+      "newPrice": "nýtt verð {price}",
+      "updatePrice": "Uppfæra verð",
+      "newCategory": "ný",
+      "similarTo": "Líkist réttinum {name} á matseðlinum þínum"
     },
     "extras": {
       "introSetup": "Suma rétti má setja upp sem <b>eina vöru með vali</b> eða hafa sem <b>aðskilda rétti</b>. Veldu hvernig hver og einn á að birtast. Þú getur breytt þessu seinna.",
@@ -4140,6 +4180,7 @@
       "view": "Skoða QR-kóða",
       "lockedTitle": "Slökkt er á kóðum með merki fyrir matarvagninn þinn",
       "lockedBody": "Slökkt er á kóðum með merki fyrir matarvagninn þinn. Venjulegi QR-kóðinn virkar nákvæmlega eins fyrir viðskiptavini — munurinn er bara merkið í miðjunni.",
+      "planLockedNote": "Kóðar sem þú hefur þegar prentað virka áfram — þeir opna sömu pöntunarsíðu.",
       "imageAlt": "QR-kóði fyrir pantanir",
       "download": "Sækja PNG",
       "buildFailed": "Ekki tókst að búa þetta til núna. Reyndu aftur eftir smástund.",
@@ -6858,6 +6899,7 @@
       "withNote": "{word}, {note}",
       "soon": "væntanlegt",
       "fromPlan": "frá {plan}",
+      "fromPlanNote": "frá {plan}; {note}",
       "perCardPayment": "{fee} á hverja kortagreiðslu",
       "trial": "{months, plural, one {# mánuður} other {# mánuðir}} ókeypis",
       "setupFee": "{price} í eitt skipti",
@@ -7205,8 +7247,8 @@
     "heading": "Kynningin þín er tilbúin",
     "intro": "Hér er tengillinn á kynninguna sem við bjuggum til úr matseðlinum þínum. Pantaðu eins og viðskiptavinur og sjáðu svo pöntunina birtast í pantanayfirlitinu þínu. Engin innskráning — ýttu bara á tengilinn.",
     "button": "Opna kynninguna mína",
-    "deletion": "Þetta er kynning, svo við geymum hana ekki: við eyðum henni og matseðlinum sem þú hlóðst upp {date}. Til að halda matseðlinum skaltu ýta á „Byrja frítt og halda matseðlinum“ í kynningunni áður en henni er eytt.",
-    "deletionSoon": "Þetta er kynning, svo við geymum hana ekki: við eyðum henni og matseðlinum sem þú hlóðst upp eftir 24 klukkustundir. Til að halda matseðlinum skaltu ýta á „Byrja frítt og halda matseðlinum“ í kynningunni áður en henni er eytt."
+    "deletionOn": "Þetta er kynning, svo við geymum hana ekki: við eyðum henni og matseðlinum sem þú hlóðst upp {date}. Til að halda matseðlinum skaltu ýta á „Byrja frítt“ í kynningunni áður en henni er eytt.",
+    "deletionWeek": "Þetta er kynning, svo við geymum hana ekki: við eyðum henni og matseðlinum sem þú hlóðst upp eftir 7 daga. Til að halda matseðlinum skaltu ýta á „Byrja frítt“ í kynningunni áður en henni er eytt."
   },
   "demoFollowup": {
     "subject": "Takk fyrir að prófa HatchGrab",
@@ -7218,18 +7260,11 @@
     "stop": "Svaraðu „hætta“ og ég sendi þér ekki fleiri pósta."
   },
   "demoWalk": {
-    "paymentPanel": "Hér greiða viðskiptavinir",
     "defaultName": "Anna",
-    "thatsIt": "Þetta er komið",
-    "startFree": "{months, plural, =0 {Byrja frítt og halda matseðlinum} one {Byrja frítt í # mánuð og halda matseðlinum} other {Byrja frítt í # mánuði og halda matseðlinum}}",
     "tryAnother": "Prófa aðra pöntun",
-    "barOrder": "Pantaðu",
-    "barArrives": "Sjáðu hana í pantanayfirlitinu",
-    "barReady": "Merktu hana tilbúna",
     "phoneLabel": "Sími viðskiptavinar",
     "kitchenLabel": "Pantanayfirlitið þitt",
     "phoneReadyTitle": "Pöntunin er tilbúin",
-    "bandStart": "Byrja frítt og halda matseðlinum",
     "orderAgain": "Panta aftur",
     "loading": "Set upp kynninguna þína…",
     "goneTitle": "Þessari kynningu er lokið",
@@ -7237,8 +7272,6 @@
     "failed": "Eitthvað fór úrskeiðis. Reyndu aftur.",
     "backToMenu": "Aftur á matseðilinn",
     "namePlaceholder": "Anna",
-    "noOrders": "Engar pantanir enn",
-    "boardGuide": "Pöntunin þín er hér. Ýttu á {button} til að ljúka.",
     "questions": "Spurningar?",
     "askTitle": "Spyrja spurningar",
     "askPlaceholder": "Spurningin þín",
@@ -7246,7 +7279,15 @@
     "askReply": "Ég svara með tölvupósti.",
     "askSent": "Sent. Ég svara með tölvupósti.",
     "endedTitle": "Þessari vakt er lokið",
-    "startNew": "Hefja nýja vakt"
+    "startNew": "Hefja nýja vakt",
+    "customerView": "Viðskiptavinur",
+    "yourScreen": "Skjárinn þinn",
+    "bannerStart": "Byrja frítt →",
+    "systemReady": "Pöntunarkerfið þitt er tilbúið",
+    "startFreeMonths": "{months, plural, =0 {Byrja frítt} one {Byrja frítt – # frír mánuður} other {Byrja frítt – # fríir mánuðir}}",
+    "emailLink": "Senda mér tengilinn í tölvupósti",
+    "linkSent": "Sent",
+    "waitingFirst": "Bíður eftir fyrstu pöntuninni þinni"
   },
   "errorPage": {
     "notFoundTitle": "Síða fannst ekki",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Söluskjalasafnið þitt fyrir {period} er tilbúið",
     "body": "HatchGrab-söluskjalasafnið þitt fyrir {period} er tilbúið. Sæktu það hér: {link} (tengillinn virkar í 7 daga). Geymdu afrit: í sumum löndum, svo sem Frakklandi, þarf að geyma sölugögn í 10 ár. Fingrafar safnsins: {hash}. Þú þarft ekki að gera neitt annað."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Hjálp",
+      "menu": "Valmynd"
+    },
+    "hero": {
+      "pillOrdering": "Netpantanir",
+      "pillSlots": "Afhendingartímar",
+      "pillKitchen": "Stjórn á eldhúsinu",
+      "subtitle": "Leyfðu viðskiptavinum að panta fyrir fram og velja afhendingartíma, og haltu stjórninni — hvar sem þú ert.",
+      "devicesLabel": "Viðskiptavinur pantar Margherita í símanum og pöntunin birtist á spjaldtölvunni í eldhúsinu.",
+      "today": "Í dag",
+      "place": "Markaðstorg",
+      "sides": "Meðlæti",
+      "pizzas": "Pítsur",
+      "dish": {
+        "garlicBread": "Hvítlauksbrauð",
+        "pepperoni": "Pepperóní",
+        "veggie": "Grænmetis",
+        "special": "Sérpítsa",
+        "fourCheese": "Fjórir ostar",
+        "margherita": "Margherita"
+      },
+      "desc": {
+        "garlicBread": "Með mozzarella",
+        "pepperoni": "Sterkt pepperóní, mozzarella",
+        "veggie": "Paprika, laukur, ólífur",
+        "special": "Skinka og sveppir",
+        "fourCheese": "Mozzarella, cheddar, gráðostur, geitaostur",
+        "margherita": "Ferskir tómatar, mozzarella, basilíka"
+      },
+      "photoAlt": "Margherita-pítsa",
+      "placed": "Pöntun send ✓"
+    },
+    "strip": {
+      "label": "Hvað HatchGrab gerir",
+      "devicesLine": "Sími, spjaldtölva, fartölva eða posi",
+      "paidTitle": "Greitt beint til þín",
+      "paidLine": "Kortagreiðslur fara á þinn eigin reikning",
+      "setupTitle": "Tilbúið á mínútum",
+      "setupLine": "Taktu mynd af matseðlinum og byrjaðu",
+      "offlineLine": "Pantanir gera sjálfkrafa hlé",
+      "setupFastTitle": "Uppsetning á 15 mínútum",
+      "setupFastLine": "Taktu mynd af matseðlinum og byrjaðu að taka við pöntunum.",
+      "paidUpfrontTitle": "Greitt fyrir fram",
+      "paidUpfrontLine": "Kortagreiðslur fara beint inn á reikninginn þinn.",
+      "orderAheadTitle": "Pantanir áður en þú opnar",
+      "orderAheadLine": "Viðskiptavinir panta fyrir fram, svo þú hefur nóg að gera frá fyrstu mínútu.",
+      "socialTitle": "Gerðu samfélagsmiðlana sjálfvirka",
+      "socialLine": "Tilbúið til birtingar, vikulega eða daglega",
+      "whatsappLine": "Svarar á meðan þú ert á ferðinni"
+    },
+    "ordering": {
+      "eyebrow": "Fyrir lífið á ferðinni",
+      "heading": "Hannað fyrir <o>matarvagna,</o> ekki veitingastaði.",
+      "photoAlt": "Viðskiptavinir í röð við afgreiðslulúgu matarvagns",
+      "queuePhotoAlt": "Viðskiptavinir í röð við afgreiðslulúgu matarvagns"
+    },
+    "does": {
+      "heading": "Gerðu <o>pöntunarferlið</o> einfalt fyrir <o>viðskiptavinina.</o>",
+      "subtitle": "Gefðu viðskiptavinum frelsi til að skoða matseðilinn, panta fyrir fram og velja afhendingartíma sem hentar þeim. HatchGrab auðveldar viðskiptavinum að panta og hjálpar eigendum matarvagna að halda afgreiðslunni gangandi.",
+      "capacityLine": "{nBox} {count, plural, one {pítsa} other {pítsur}} á {mBox} {minutes, plural, one {mínútu} other {mínútna}} fresti",
+      "laptop": "Fartölva",
+      "tablet": "Spjaldtölva",
+      "phone": "Sími",
+      "cardMachine": "Posi",
+      "thisWeek": "í þessari viku",
+      "placeStation": "Hafnargata",
+      "placeFarmers": "Bændamarkaður",
+      "shareTo": "Deila á",
+      "question": "„Hvar eruð þið í kvöld?“",
+      "reply": "{place}, frá {from} til {to}. Sjáumst þar!",
+      "whatsappText": "WhatsApp-skilaboðum er svarað á meðan þú keyrir á söluplássið eða stendur við grillið, út frá þínum eigin matseðli og dagskrá.",
+      "signalLost": "Ekkert samband",
+      "selected": "valið",
+      "full": "fullt"
+    },
+    "chalkboard": {
+      "eyebrow": "BREYTT Á 60 SEKÚNDUM",
+      "heading": "Sjáðu matseðilinn þinn í beinni áður en þú skráir þig fyrir nokkru.",
+      "subtitle": "Ekki slá inn réttina einn í einu. Slepptu mynd af matseðlinum hérna.",
+      "dropLead": "Dragðu mynd af matseðlinum hingað",
+      "boardTitle": "MATSEÐILL",
+      "cardTitle": "Matseðillinn þinn",
+      "photoLabel": "MYND",
+      "cameraLabel": "Sími tekur mynd af krítartöflunni og sýnir hana sem matseðil sem viðskiptavinir geta pantað af",
+      "dish": {
+        "burger": "Klassískur borgari",
+        "fries": "Hlaðnar franskar",
+        "tacos": "Takó-þrenna",
+        "cornDog": "Maíspylsa",
+        "wrap": "Halloumi-vefja",
+        "onionRings": "Laukhringir",
+        "churros": "Churros-bitar",
+        "milkshake": "Mjólkurhristingur"
+      }
+    },
+    "choosePhoto": "Velja mynd",
+    "closing": {
+      "heading": "Prófaðu með <o>þínum eigin matseðli</o>",
+      "line": "Sjáðu matseðilinn virka á innan við 60 sekúndum. Engin nýskráning. Ekkert kort.",
+      "question": "Ertu með spurningu?",
+      "questionLink": "Sendu okkur skilaboð"
+    },
+    "upload": {
+      "lead": "Sjáðu hann sem pöntunarsíðu á innan við 60 sekúndum.",
+      "modePhoto": "Mynd eða PDF",
+      "modePaste": "Líma texta",
+      "modeLabel": "Hvernig þú bætir matseðlinum við",
+      "dragHere": "eða dragðu hana hingað",
+      "pastePlaceholder": "Límdu matseðilinn hér — rétti og verð",
+      "privacy": "Persónuverndarstefna"
+    },
+    "more": {
+      "eyebrow": "Allt hitt sem þú þarft",
+      "heading": "<o>Meira en</o> bara netpantanir.",
+      "line": "Birgðir, viðburðir, starfsfólk og pappírsvinna, allt á einum stað.",
+      "stockTitle": "Birgðastjórnun",
+      "stockText": "Skráðu fjölda. Þegar réttur er uppseldur geta viðskiptavinir ekki pantað hann.",
+      "dealsTitle": "Tilboð og viðbætur",
+      "dealsText": "Settu rétti saman í tilboð og bjóddu aukahluti við greiðslu.",
+      "eventsTitle": "Hátíðarverð og einkaviðburðir",
+      "eventsText": "Settu eigin verð fyrir hátíðir. Gefðu einkaviðburðum eigin pöntunartengil og QR-kóða.",
+      "printingTitle": "Prentun eldhúsmiða",
+      "printingText": "Prentaðu pantanir í þínum eigin Bluetooth- eða snúrutengda prentara.",
+      "staffText": "Allir fá sína eigin innskráningu. Allir skjáir haldast samstilltir.",
+      "profitTitle": "Hagnaður og skýrslur",
+      "profitText": "Sjáðu hvað þú þénaðir á hverju söluplássi. Skýrslur tilbúnar fyrir bókarann.",
+      "importsTitle": "Sjálfvirk innsetning dagskrár",
+      "importsText": "Dagsetningar á vefsíðunni þinni? Við finnum þær og setjum inn, svo þú þarft ekki að slá þær inn tvisvar. Þú samþykkir bara.",
+      "certificatesTitle": "Vottorð og áminningar",
+      "certificatesText": "Geymdu vottorðin þín á einum stað. Fáðu áminningu áður en þau renna út og sendu þau til skipuleggjenda hátíða með einni snertingu.",
+      "link": "Skoða alla eiginleika →"
+    },
+    "features": {
+      "trialNote": "🎁 Ókeypis prufutíminn þinn í {months, plural, one {# mánuð} other {# mánuði}} inniheldur allt.",
+      "trialLine": "Ókeypis prufutíminn þinn í {months, plural, one {# mánuð} other {# mánuði}} inniheldur allt.",
+      "perMonth": "á mánuði",
+      "soon": "Bráðum",
+      "hint": "Ýttu á eiginleika til að sjá hvað hann gerir.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Svör á Messenger og Instagram"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Prófaðu allt ókeypis í # mánuð. Veldu svo áskriftarleiðina sem hentar þér.} other {Prófaðu allt ókeypis í # mánuði. Veldu svo áskriftarleiðina sem hentar þér.}}",
+      "noCard": "Ekki þarf greiðslukort til að byrja."
+    },
+    "testimonial": {
+      "quoted": "„{quote}“"
+    }
   }
 }

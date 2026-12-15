@@ -112,7 +112,15 @@
     "addCategory": "+ Tambah kategori",
     "ready": "{count, plural, other {# item}} sedia untuk ditambah. Nyahtanda mana-mana yang anda tidak mahu.",
     "noPriceBody": "Tetapkan harga bagi setiap satu, atau tandakannya percuma — jika tidak, ia akan dipaparkan pada harga {zero}. Anda tidak boleh meneruskan sehingga perkara ini diselesaikan.",
-    "incomplete": "Masukkan nama untuk menambah item ini — baris kosong tidak diimport."
+    "incomplete": "Masukkan nama untuk menambah item ini — baris kosong tidak diimport.",
+    "alreadyOnMenu": "Sudah ada dalam menu anda",
+    "leftOut": "{count, plural, other {# item ditinggalkan}}",
+    "show": "Tunjuk",
+    "hide": "Sembunyi",
+    "newPrice": "harga baharu {price}",
+    "updatePrice": "Kemas kini harga",
+    "newCategory": "baharu",
+    "similarTo": "Serupa dengan {name} dalam menu anda"
   },
   "extras": {
     "introSetup": "Sesetengah hidangan boleh ditetapkan sebagai <b>satu item yang boleh disesuaikan</b> atau dikekalkan sebagai <b>hidangan berasingan</b>. Pilih cara setiap satu dipaparkan. Anda boleh mengubahnya kemudian.",

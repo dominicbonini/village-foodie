@@ -153,6 +153,7 @@
     "withNote": "{word}（{note}）",
     "soon": "近日対応予定",
     "fromPlan": "{plan}以上",
+    "fromPlanNote": "{plan}以上。{note}",
     "perCardPayment": "カード決済ごとに{fee}",
     "trial": "{months, plural, other {#か月間}}無料",
     "setupFee": "{price}（初回のみ）",

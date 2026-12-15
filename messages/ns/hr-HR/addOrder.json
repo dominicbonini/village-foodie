@@ -66,6 +66,7 @@
   "noEventSelected": "Nije odabran događaj",
   "selectEvent": "Odaberi događaj",
   "futureEventSelected": "Odabran je događaj: {date}. Narudžbe će se pojaviti na zaslonu narudžbi kad se događaj otvori.",
+  "futureEventNote": "Odabran je budući događaj. Narudžbe će se pojaviti na zaslonu narudžbi kad se događaj otvori.",
   "todayNotOpen": "Današnji događaj — još nije otvoren za narudžbe. Narudžbe će čekati u redu i bit će vidljive kad otvorite događaj.",
   "eventEnded": "Ovaj je događaj završio — dodajete narudžbu nakon zatvaranja. Provjerite jeste li odabrali pravi događaj.",
   "loadingMenu": "Učitavanje jelovnika…",

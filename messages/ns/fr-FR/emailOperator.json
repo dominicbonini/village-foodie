@@ -21,5 +21,16 @@
     "signoff": "— L’équipe HatchGrab · hatchgrab.com",
     "unknownVenue": "Lieu inconnu",
     "text": "Bonjour,\n\nNous avons trouvé dans votre planning {n, plural, one {{count} nouvel événement} other {{count} nouveaux événements}} à approuver :\n\n{list}\n\nÀ vérifier ici : {url}\n\nUne fois approuvés, ils apparaîtront sur le plan.\n\n— L’équipe HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Aucun événement à venir pour {truck}",
+    "hiName": "Bonjour {name},",
+    "intro": "Nous avons consulté votre planning, mais aucun événement à venir n’y figure.",
+    "twoWays": "Si vous avez des dates prévues, vous pouvez les ajouter de deux façons :",
+    "importWay": "<b>{import}</b> — envoyez une photo ou un PDF, ou collez le texte de votre planning",
+    "manualWay": "<b>{add}</b> — ajoutez vos dates une par une",
+    "cta": "Ouvrir votre planning →",
+    "breakLine": "Si vous faites une pause, aucun souci — nous vérifierons de nouveau d’ici deux semaines.",
+    "textLink": "Ajoutez vos événements ici : {url}"
   }
 }

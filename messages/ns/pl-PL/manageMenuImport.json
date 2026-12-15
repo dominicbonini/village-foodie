@@ -112,7 +112,15 @@
     "addCategory": "+ Dodaj kategorię",
     "ready": "{count, plural, one {# pozycja gotowa} few {# pozycje gotowe} many {# pozycji gotowych} other {# pozycji gotowych}} do dodania. Odznacz te, których nie chcesz.",
     "noPriceBody": "Ustaw cenę dla każdej z nich albo oznacz ją jako darmową — w przeciwnym razie trafi do sprzedaży za {zero}. Nie przejdziesz dalej, dopóki tego nie uzupełnisz.",
-    "incomplete": "Wpisz nazwę, aby dodać tę pozycję — puste wiersze nie są importowane."
+    "incomplete": "Wpisz nazwę, aby dodać tę pozycję — puste wiersze nie są importowane.",
+    "alreadyOnMenu": "Już jest w Twoim menu",
+    "leftOut": "{count, plural, one {# pozycja pominięta} few {# pozycje pominięte} many {# pozycji pominiętych} other {# pozycji pominiętych}}",
+    "show": "Pokaż",
+    "hide": "Ukryj",
+    "newPrice": "nowa cena {price}",
+    "updatePrice": "Zaktualizuj cenę",
+    "newCategory": "nowa",
+    "similarTo": "Podobne do pozycji {name} w Twoim menu"
   },
   "extras": {
     "introSetup": "Niektóre dania można ustawić jako <b>jedną pozycję z opcjami do wyboru</b> albo zostawić jako <b>osobne dania</b>. Wybierz, jak ma się wyświetlać każde z nich. Możesz to później zmienić.",

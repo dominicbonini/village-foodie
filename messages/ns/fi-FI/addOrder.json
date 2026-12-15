@@ -66,6 +66,7 @@
   "noEventSelected": "Tapahtumaa ei valittu",
   "selectEvent": "Valitse tapahtuma",
   "futureEventSelected": "Valittu tapahtuma: {date}. Tilaukset näkyvät tilausnäytöllä, kun tapahtuma avautuu.",
+  "futureEventNote": "Valittu tuleva tapahtuma. Tilaukset näkyvät tilausnäytöllä, kun tapahtuma avautuu.",
   "todayNotOpen": "Tämän päivän tapahtuma — ei vielä avoinna tilauksille. Tilaukset jonotetaan ja näkyvät, kun avaat tapahtuman.",
   "eventEnded": "Tämä tapahtuma on päättynyt — lisäät tilausta sulkemisen jälkeen. Varmista, että olet valinnut oikean tapahtuman.",
   "loadingMenu": "Ladataan ruokalistaa…",

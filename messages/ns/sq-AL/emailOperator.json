@@ -21,5 +21,16 @@
     "signoff": "— Ekipi i HatchGrab · hatchgrab.com",
     "unknownVenue": "Vend i panjohur",
     "text": "Përshëndetje,\n\nGjetëm në orarin tuaj {n, plural, one {{count} event të ri që kërkon miratimin tuaj} other {{count} evente të reja që kërkojnë miratimin tuaj}}:\n\n{list}\n\nRishikoni këtu: {url}\n\nPas miratimit, eventet do të shfaqen në hartë.\n\n— Ekipi i HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Asnjë event i ardhshëm për {truck}",
+    "hiName": "Përshëndetje, {name},",
+    "intro": "E kontrolluam orarin tuaj, por nuk gjetëm asnjë event të ardhshëm.",
+    "twoWays": "Nëse keni data në plan, mund t’i shtoni në dy mënyra:",
+    "importWay": "<b>{import}</b> – ngarkoni një foto ose PDF, ose ngjitni tekstin e orarit",
+    "manualWay": "<b>{add}</b> – shtoni datat tuaja një nga një",
+    "cta": "Shko te orari →",
+    "breakLine": "Nëse po bëni pushim, s’ka problem – do ta kontrollojmë sërish pas disa javësh.",
+    "textLink": "Eventet mund t’i shtoni këtu: {url}"
   }
 }

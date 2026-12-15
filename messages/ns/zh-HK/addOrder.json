@@ -66,6 +66,7 @@
   "noEventSelected": "未選擇活動",
   "selectEvent": "選擇活動",
   "futureEventSelected": "已選擇 {date} 的活動。活動開始接單後，訂單會在訂單畫面顯示。",
+  "futureEventNote": "已選擇日後的活動。活動開始接單後，訂單會在訂單畫面顯示。",
   "todayNotOpen": "今日的活動：尚未開始接單。訂單會先排隊，你開始活動後便會顯示。",
   "eventEnded": "此活動已結束，你正在收檔後加入訂單。請確保你已選擇正確的活動。",
   "loadingMenu": "正在載入餐牌…",

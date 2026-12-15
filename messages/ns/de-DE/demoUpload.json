@@ -52,10 +52,14 @@
     "fileTypes": "Bild oder PDF",
     "or": "oder",
     "pasteLabel": "Speisekarte als Text einfügen",
-    "pastePlaceholder": "Fügen Sie Ihre Speisekarte hier ein – Artikelnamen, Beschreibungen, Preise…"
+    "pastePlaceholder": "Fügen Sie Ihre Speisekarte hier ein – Artikelnamen, Beschreibungen, Preise…",
+    "addPage": "+ Seite hinzufügen",
+    "page": "Seite {n}",
+    "onePage": "1 Seite",
+    "pages": "{n} Seiten",
+    "maxPages": "Bis zu 3 Seiten",
+    "removePage": "Seite {n} entfernen"
   },
   "emailLabel": "Ihre E-Mail",
-  "emailNote": "Wir senden Ihnen per E-Mail einen Link zu Ihrer Demo und kontaktieren Sie eventuell zur Einrichtung von HatchGrab. <link>Datenschutzerklärung</link>",
-  "marketing": "Senden Sie mir gelegentlich Tipps und Neuigkeiten von HatchGrab",
   "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
 }

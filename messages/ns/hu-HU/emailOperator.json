@@ -21,5 +21,16 @@
     "signoff": "— A HatchGrab csapata · hatchgrab.com",
     "unknownVenue": "Ismeretlen helyszín",
     "text": "Üdvözöljük!\n\n{n, plural, one {{count} új eseményt} other {{count} új eseményt}} találtunk a menetrendjében, amelyeket jóvá kell hagynia:\n\n{list}\n\nItt tekintheti át őket: {url}\n\nAmint jóváhagyja őket, megjelennek a térképen.\n\n— A HatchGrab csapata"
+  },
+  "emptySchedule": {
+    "subject": "Nincs közelgő esemény: {truck}",
+    "hiName": "Kedves {name}!",
+    "intro": "Átnéztük a menetrendjét, de nem találtunk közelgő eseményt.",
+    "twoWays": "Ha vannak közelgő időpontjai, kétféleképpen adhatja hozzá őket:",
+    "importWay": "<b>{import}</b> – töltsön fel egy fotót vagy PDF-et, vagy illessze be a menetrend szövegét",
+    "manualWay": "<b>{add}</b> – adja hozzá időpontjait egyenként",
+    "cta": "Ugrás a menetrendhez →",
+    "breakLine": "Ha éppen szünetet tart, semmi gond – pár hét múlva újra megnézzük.",
+    "textLink": "Eseményeket itt adhat hozzá: {url}"
   }
 }

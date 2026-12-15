@@ -3,6 +3,6 @@
   "heading": "Demo anda sudah sedia",
   "intro": "Ini pautan ke demo yang kami bina daripada menu anda. Buat pesanan seperti pelanggan anda, kemudian lihat pesanan itu tiba di papan pemuka anda. Tidak perlu log masuk — ketik sahaja.",
   "button": "Buka demo saya",
-  "deletion": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, pada {date}. Untuk menyimpan menu anda, tekan “Mula percuma, simpan menu saya” dalam demo sebelum ia dipadam.",
-  "deletionSoon": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, selepas 24 jam. Untuk menyimpan menu anda, tekan “Mula percuma, simpan menu saya” dalam demo sebelum ia dipadam."
+  "deletionOn": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, pada {date}. Untuk menyimpan menu anda, tekan “Mula percuma” dalam demo sebelum ia dipadam.",
+  "deletionWeek": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, selepas 7 hari. Untuk menyimpan menu anda, tekan “Mula percuma” dalam demo sebelum ia dipadam."
 }

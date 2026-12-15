@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Hilfe",
+    "menu": "Menü"
+  },
+  "hero": {
+    "pillOrdering": "Online-Bestellung",
+    "pillSlots": "Abholzeiten",
+    "pillKitchen": "Küchensteuerung",
+    "subtitle": "Lassen Sie Kunden vorbestellen und ihre Abholzeit wählen – und behalten Sie die Kontrolle, wo auch immer Sie stehen.",
+    "devicesLabel": "Ein Kunde bestellt auf seinem Smartphone eine Margherita, und sie erscheint auf dem Tablet in der Küche.",
+    "today": "Heute",
+    "place": "Marktplatz",
+    "sides": "Beilagen",
+    "pizzas": "Pizzen",
+    "dish": {
+      "garlicBread": "Knoblauchbrot",
+      "pepperoni": "Pepperoni-Salami",
+      "veggie": "Vegetaria",
+      "special": "Spezial",
+      "fourCheese": "Vier Käse",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "Mit Mozzarella",
+      "pepperoni": "Scharfe Salami, Mozzarella",
+      "veggie": "Paprika, Zwiebeln, Oliven",
+      "special": "Schinken und Champignons",
+      "fourCheese": "Mozzarella, Cheddar, Blauschimmel, Ziegenkäse",
+      "margherita": "Frische Tomaten, Mozzarella, Basilikum"
+    },
+    "photoAlt": "Pizza Margherita",
+    "placed": "Bestellung aufgegeben ✓"
+  },
+  "strip": {
+    "label": "Was HatchGrab kann",
+    "devicesLine": "Smartphone, Tablet, Laptop oder Kartenlesegerät",
+    "paidTitle": "Direkt an Sie bezahlt",
+    "paidLine": "Kartenzahlungen auf Ihr eigenes Konto",
+    "setupTitle": "In Minuten startklar",
+    "setupLine": "Speisekarte fotografieren und loslegen",
+    "offlineLine": "Bestellungen pausieren automatisch",
+    "setupFastTitle": "In 15 Minuten startklar",
+    "setupFastLine": "Speisekarte fotografieren und Bestellungen annehmen.",
+    "paidUpfrontTitle": "Im Voraus bezahlt",
+    "paidUpfrontLine": "Kartenzahlungen gehen direkt auf Ihr Konto.",
+    "orderAheadTitle": "Bestellungen schon vor dem Öffnen",
+    "orderAheadLine": "Ihre Kunden bestellen vorab – so haben Sie ab der ersten Minute zu tun.",
+    "socialTitle": "Social Media automatisieren",
+    "socialLine": "Fertig zum Posten, jede Woche oder jeden Tag",
+    "whatsappLine": "Antwortet, während Sie unterwegs sind"
+  },
+  "ordering": {
+    "eyebrow": "Fürs Leben unterwegs",
+    "heading": "Für <o>Foodtrucks</o> gemacht, nicht für Restaurants.",
+    "photoAlt": "Kunden stehen am Ausgabefenster eines Foodtrucks Schlange",
+    "queuePhotoAlt": "Kunden stehen am Ausgabefenster eines Foodtrucks Schlange"
+  },
+  "does": {
+    "heading": "Machen Sie das <o>Bestellen</o> einfach für Ihre <o>Kunden.</o>",
+    "subtitle": "Geben Sie Kunden die Freiheit, Ihre Speisekarte anzusehen, im Voraus zu bestellen und eine Abholzeit zu wählen, die ihnen passt. HatchGrab macht das Bestellen für Kunden einfacher und hilft Foodtruck-Betreibern, den Service reibungsloser zu organisieren.",
+    "capacityLine": "{nBox} {count, plural, one {Pizza} other {Pizzen}} alle {mBox} {minutes, plural, one {Minute} other {Minuten}}",
+    "laptop": "Laptop",
+    "tablet": "Tablet",
+    "phone": "Smartphone",
+    "cardMachine": "Kartenlesegerät",
+    "thisWeek": "diese Woche",
+    "placeStation": "Bahnhofstraße",
+    "placeFarmers": "Bauernmarkt",
+    "shareTo": "Teilen auf",
+    "question": "„Wo stehen Sie heute Abend?“",
+    "reply": "{place}, {from} bis {to} Uhr. Bis später!",
+    "whatsappText": "Ihre WhatsApp-Nachrichten werden beantwortet, während Sie zum Standort fahren oder am Grill stehen – mit Ihrer eigenen Speisekarte und Ihren Terminen.",
+    "signalLost": "Kein Empfang",
+    "selected": "ausgewählt",
+    "full": "ausgebucht"
+  },
+  "chalkboard": {
+    "eyebrow": "SOFORTIGE UMWANDLUNG IN 60 SEKUNDEN",
+    "heading": "Sehen Sie Ihre Speisekarte live, bevor Sie sich irgendwo registrieren.",
+    "subtitle": "Tippen Sie nicht jedes Gericht einzeln ab. Legen Sie einfach ein Foto Ihrer Speisekarte hier ab.",
+    "dropLead": "Ziehen Sie Ihr Speisekarten-Foto hierher",
+    "boardTitle": "SPEISEKARTE",
+    "cardTitle": "Ihre Speisekarte",
+    "photoLabel": "FOTO",
+    "cameraLabel": "Ein Smartphone fotografiert die Kreidetafel und zeigt sie als Speisekarte, über die Kunden bestellen können",
+    "dish": {
+      "burger": "Klassischer Burger",
+      "fries": "Pommes Spezial",
+      "tacos": "Taco-Trio",
+      "cornDog": "Corn Dog",
+      "wrap": "Halloumi-Wrap",
+      "onionRings": "Zwiebelringe",
+      "churros": "Mini-Churros",
+      "milkshake": "Milchshake"
+    }
+  },
+  "choosePhoto": "Foto auswählen",
+  "closing": {
+    "heading": "Testen Sie es mit Ihrer <o>eigenen Speisekarte</o>",
+    "line": "Sehen Sie Ihre Speisekarte in unter 60 Sekunden in Aktion. Ohne Registrierung. Ohne Kreditkarte.",
+    "question": "Haben Sie eine Frage?",
+    "questionLink": "Schreiben Sie uns eine Nachricht"
+  },
+  "upload": {
+    "lead": "Sehen Sie sie in unter 60 Sekunden als Bestellseite.",
+    "modePhoto": "Foto oder PDF",
+    "modePaste": "Text einfügen",
+    "modeLabel": "So fügen Sie Ihre Speisekarte hinzu",
+    "dragHere": "oder hierher ziehen",
+    "pastePlaceholder": "Fügen Sie Ihre Speisekarte hier ein – Gerichte und Preise",
+    "privacy": "Datenschutzerklärung"
+  },
+  "more": {
+    "eyebrow": "Alles, was Sie sonst brauchen",
+    "heading": "<o>Mehr als</o> nur Online-Bestellungen.",
+    "line": "Bestand, Events, Personal und Papierkram – alles an einem Ort.",
+    "stockTitle": "Bestandsverwaltung",
+    "stockText": "Legen Sie einen Bestand fest. Ist ein Gericht ausverkauft, können Gäste es nicht mehr bestellen.",
+    "dealsTitle": "Menüs & Extras",
+    "dealsText": "Bündeln Sie Gerichte zu Menüs und bieten Sie beim Bestellabschluss Extras an.",
+    "eventsTitle": "Festivalpreise & private Events",
+    "eventsText": "Legen Sie eigene Festivalpreise fest. Private Events erhalten einen eigenen Bestelllink und QR-Code.",
+    "printingTitle": "Druck von Küchenbons",
+    "printingText": "Drucken Sie Bestellungen auf Ihrem eigenen Bluetooth- oder kabelgebundenen Drucker.",
+    "staffText": "Jeder erhält ein eigenes Login. Alle Bildschirme bleiben synchron.",
+    "profitTitle": "Gewinn & Berichte",
+    "profitText": "Sehen Sie, was Sie an jedem Standort verdient haben. Berichte fertig für Ihre Steuerberatung.",
+    "importsTitle": "Automatischer Terminimport",
+    "importsText": "Termine auf Ihrer Website? Wir finden und importieren sie, damit Sie nichts doppelt eintippen. Sie geben sie nur noch frei.",
+    "certificatesTitle": "Zertifikate & Erinnerungen",
+    "certificatesText": "Bewahren Sie Ihre Zertifikate an einem Ort auf. Sie werden vor Ablauf erinnert und senden sie mit einem Tipp an Festivalveranstalter.",
+    "link": "Alle Funktionen entdecken →"
+  },
+  "features": {
+    "trialNote": "{months, plural, one {🎁 Ihre #-monatige kostenlose Testphase umfasst alles.} other {🎁 Ihre #-monatige kostenlose Testphase umfasst alles.}}",
+    "trialLine": "{months, plural, one {Ihre #-monatige kostenlose Testphase umfasst alles.} other {Ihre #-monatige kostenlose Testphase umfasst alles.}}",
+    "perMonth": "pro Monat",
+    "soon": "Demnächst",
+    "hint": "Tippen Sie auf eine Funktion, um zu sehen, was sie kann.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Messenger- & Instagram-Antwort"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Testen Sie # Monat lang alles kostenlos. Dann wählen Sie den passenden Tarif.} other {Testen Sie # Monate lang alles kostenlos. Dann wählen Sie den passenden Tarif.}}",
+    "noCard": "Für den Start ist keine Kreditkarte nötig."
+  },
+  "testimonial": {
+    "quoted": "„{quote}“"
+  }
+}

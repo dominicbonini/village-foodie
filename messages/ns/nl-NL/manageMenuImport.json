@@ -112,7 +112,15 @@
     "addCategory": "+ Categorie toevoegen",
     "ready": "{count, plural, one {# item klaar} other {# items klaar}} om toe te voegen. Vink uit wat je niet wilt.",
     "noPriceBody": "Geef elk item een prijs of markeer het als gratis — anders gaat het live voor {zero}. Je kunt pas verder als dit geregeld is.",
-    "incomplete": "Vul een naam in om dit item toe te voegen — lege regels worden niet geïmporteerd."
+    "incomplete": "Vul een naam in om dit item toe te voegen — lege regels worden niet geïmporteerd.",
+    "alreadyOnMenu": "Staat al op je menukaart",
+    "leftOut": "{count, plural, one {# item weggelaten} other {# items weggelaten}}",
+    "show": "Tonen",
+    "hide": "Verbergen",
+    "newPrice": "nieuwe prijs {price}",
+    "updatePrice": "Prijs bijwerken",
+    "newCategory": "nieuw",
+    "similarTo": "Lijkt op {name} op je menukaart"
   },
   "extras": {
     "introSetup": "Sommige gerechten kun je instellen als <b>één item met keuzes</b> of houden als <b>losse gerechten</b>. Kies hoe elk gerecht moet verschijnen. Je kunt dit later wijzigen.",

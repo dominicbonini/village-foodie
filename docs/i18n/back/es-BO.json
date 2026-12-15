@@ -140,5 +140,12 @@
  "socialPosts.socialTagPlaceholder": "@festivalsopocachi",
  "truckPage.meta.orderTitle": "Place your order with {truck}",
  "whatsappCustomer.menuFallback": "{opener}You can check out our full menu here: {url} — {truck} {emoji}",
- "whatsappCustomer.menuSummary": "{opener}We’ve got {summary}. Check out the full menu and order ahead here: {url} — {truck} {emoji}"
+ "whatsappCustomer.menuSummary": "{opener}We’ve got {summary}. Check out the full menu and order ahead here: {url} — {truck} {emoji}",
+ "landingNew.chalkboard.subtitle": "Don’t type the dishes one by one. Drop a photo of your menu right here.",
+ "landingNew.chalkboard.cameraLabel": "A cell phone takes a photo of the (chalk)board and shows it as a menu customers can order from",
+ "landingNew.upload.pastePlaceholder": "Paste your menu here: dishes and prices",
+ "landingNew.more.dealsText": "Group dishes into combos and offer extras at checkout.",
+ "landingNew.strip.devicesLine": "Cell phone, tablet, laptop or POS (card terminal)",
+ "landingNew.does.cardMachine": "POS (card terminal)",
+ "landingNew.more.stockText": "Set a quantity. When a dish (plato) sells out, it can no longer be ordered."
 }

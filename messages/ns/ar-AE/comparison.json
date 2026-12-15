@@ -153,6 +153,7 @@
     "withNote": "{word}، {note}",
     "soon": "قريبًا",
     "fromPlan": "بدءًا من باقة {plan}",
+    "fromPlanNote": "بدءًا من باقة {plan}؛ {note}",
     "perCardPayment": "{fee} لكل دفعة بالبطاقة",
     "trial": "{months, plural, zero {# شهر مجانًا} one {شهر واحد مجانًا} two {شهران مجانًا} few {# أشهر مجانًا} many {# شهرًا مجانًا} other {# شهر مجانًا}}",
     "setupFee": "{price} لمرة واحدة",

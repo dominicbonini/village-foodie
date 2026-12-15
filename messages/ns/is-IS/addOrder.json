@@ -66,6 +66,7 @@
   "noEventSelected": "Enginn viðburður valinn",
   "selectEvent": "Velja viðburð",
   "futureEventSelected": "Viðburður valinn: {date}. Pantanir birtast á pöntunarskjánum þegar viðburðurinn opnar.",
+  "futureEventNote": "Framtíðarviðburður valinn. Pantanir birtast á pöntunarskjánum þegar viðburðurinn opnar.",
   "todayNotOpen": "Viðburður dagsins — ekki enn opinn fyrir pantanir. Pantanir fara í biðröð og birtast þegar þú opnar viðburðinn.",
   "eventEnded": "Þessum viðburði er lokið — þú ert að bæta við pöntun eftir lokun. Gakktu úr skugga um að réttur viðburður sé valinn.",
   "loadingMenu": "Hleð matseðli…",

@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Hjälp",
+    "menu": "Meny"
+  },
+  "hero": {
+    "pillOrdering": "Onlinebeställning",
+    "pillSlots": "Upphämtningstider",
+    "pillKitchen": "Koll på köket",
+    "subtitle": "Låt kunderna förbeställa och välja upphämtningstid, och behåll kontrollen – var du än står.",
+    "devicesLabel": "En kund beställer en Margherita i mobilen och den dyker upp på surfplattan i köket.",
+    "today": "Idag",
+    "place": "Stortorget",
+    "sides": "Tillbehör",
+    "pizzas": "Pizzor",
+    "dish": {
+      "garlicBread": "Vitlöksbröd",
+      "pepperoni": "Pepperoni",
+      "veggie": "Vegetarisk",
+      "special": "Husets special",
+      "fourCheese": "Fyra ostar",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "Med mozzarella",
+      "pepperoni": "Stark pepperoni, mozzarella",
+      "veggie": "Paprika, lök, oliver",
+      "special": "Skinka och champinjoner",
+      "fourCheese": "Mozzarella, cheddar, ädelost, getost",
+      "margherita": "Färsk tomat, mozzarella, basilika"
+    },
+    "photoAlt": "Pizza Margherita",
+    "placed": "Beställning lagd ✓"
+  },
+  "strip": {
+    "label": "Vad HatchGrab gör",
+    "devicesLine": "Mobil, surfplatta, laptop eller kortläsare",
+    "paidTitle": "Betalt direkt till dig",
+    "paidLine": "Kortbetalningar går till ditt eget konto",
+    "setupTitle": "Klart på några minuter",
+    "setupLine": "Fota menyn och ta emot beställningar",
+    "offlineLine": "Beställningen pausas automatiskt",
+    "setupFastTitle": "Klart på 15 minuter",
+    "setupFastLine": "Fota menyn och börja ta emot beställningar.",
+    "paidUpfrontTitle": "Betalt i förväg",
+    "paidUpfrontLine": "Kortbetalningar går direkt till ditt konto.",
+    "orderAheadTitle": "Beställningar innan du öppnar",
+    "orderAheadLine": "Kunderna beställer i förväg, så du har fullt upp från första minuten.",
+    "socialTitle": "Automatisera dina sociala medier",
+    "socialLine": "Klart att posta, varje vecka eller dag",
+    "whatsappLine": "Svarar medan du är på väg"
+  },
+  "ordering": {
+    "eyebrow": "För livet på vägen",
+    "heading": "Byggt för <o>foodtruckar,</o> inte restauranger.",
+    "photoAlt": "Kunder köar vid en foodtrucks serveringslucka",
+    "queuePhotoAlt": "Kunder köar vid en foodtrucks serveringslucka"
+  },
+  "does": {
+    "heading": "Gör <o>beställningen</o> enkel för dina <o>kunder.</o>",
+    "subtitle": "Ge kunderna friheten att bläddra i din meny, beställa i förväg och välja en upphämtningstid som passar dem. HatchGrab gör det enklare för kunderna att beställa och hjälper foodtruckägare att sköta serveringen smidigare.",
+    "capacityLine": "{nBox} {count, plural, one {pizza} other {pizzor}} per {mBox} {minutes, plural, one {minut} other {minuter}}",
+    "laptop": "Laptop",
+    "tablet": "Surfplatta",
+    "phone": "Mobil",
+    "cardMachine": "Kortläsare",
+    "thisWeek": "den här veckan",
+    "placeStation": "Stationsgatan",
+    "placeFarmers": "Bondens marknad",
+    "shareTo": "Dela på",
+    "question": "”Var står ni ikväll?”",
+    "reply": "{place}, {from} till {to}. Vi ses där!",
+    "whatsappText": "Din WhatsApp svarar medan du kör till ställplatsen eller står vid grillen, utifrån din egen meny och ditt schema.",
+    "signalLost": "Ingen täckning",
+    "selected": "vald",
+    "full": "fullbokad"
+  },
+  "chalkboard": {
+    "eyebrow": "OMVANDLING PÅ 60 SEKUNDER",
+    "heading": "Se din meny live innan du registrerar dig för något.",
+    "subtitle": "Skriv inte in rätterna en och en. Släpp ett foto av din meny här.",
+    "dropLead": "Dra hit ett foto av din meny",
+    "boardTitle": "MENY",
+    "cardTitle": "Din meny",
+    "photoLabel": "FOTO",
+    "cameraLabel": "En mobil fotograferar krittavlan och visar den som en meny som kunderna kan beställa från",
+    "dish": {
+      "burger": "Klassisk burgare",
+      "fries": "Toppade pommes",
+      "tacos": "Tacotrio",
+      "cornDog": "Corndog",
+      "wrap": "Halloumiwrap",
+      "onionRings": "Lökringar",
+      "churros": "Churrosbitar",
+      "milkshake": "Milkshake"
+    }
+  },
+  "choosePhoto": "Välj foto",
+  "closing": {
+    "heading": "Testa med din <o>egen meny</o>",
+    "line": "Se din meny fungera på under 60 sekunder. Ingen registrering. Inget kort.",
+    "question": "Har du en fråga?",
+    "questionLink": "Skicka ett meddelande till oss"
+  },
+  "upload": {
+    "lead": "Se den som en beställningssida på under 60 sekunder.",
+    "modePhoto": "Foto eller PDF",
+    "modePaste": "Klistra in text",
+    "modeLabel": "Hur du lägger till din meny",
+    "dragHere": "eller dra den hit",
+    "pastePlaceholder": "Klistra in din meny här – rätter och priser",
+    "privacy": "Integritetspolicy"
+  },
+  "more": {
+    "eyebrow": "Allt annat du behöver",
+    "heading": "<o>Mer än</o> bara onlinebeställning.",
+    "line": "Lager, evenemang, personal och pappersarbete, allt på ett ställe.",
+    "stockTitle": "Lagerhantering",
+    "stockText": "Ange ett antal. När en rätt är slutsåld kan kunderna inte beställa den.",
+    "dealsTitle": "Måltider och tillägg",
+    "dealsText": "Paketera rätter och erbjud tillägg i kassan.",
+    "eventsTitle": "Festivalpriser och privata evenemang",
+    "eventsText": "Sätt egna priser för festivaler. Ge privata evenemang en egen beställningslänk och QR-kod.",
+    "printingTitle": "Utskrift av köksbongar",
+    "printingText": "Skriv ut beställningar på din egen Bluetooth- eller trådbundna skrivare.",
+    "staffText": "Alla får en egen inloggning. Alla skärmar hålls synkade.",
+    "profitTitle": "Vinst och rapporter",
+    "profitText": "Se vad du tjänade på varje ställplats. Rapporter klara för din redovisningskonsult.",
+    "importsTitle": "Automatisk import av schema",
+    "importsText": "Datum på din webbplats? Vi hittar och importerar dem, så att du slipper skriva dem två gånger. Du godkänner bara.",
+    "certificatesTitle": "Certifikat och påminnelser",
+    "certificatesText": "Samla dina certifikat på ett ställe. Få en påminnelse innan de går ut och skicka dem till festivalarrangörer med ett tryck.",
+    "link": "Utforska alla funktioner →"
+  },
+  "features": {
+    "trialNote": "🎁 Din kostnadsfria provperiod på {months, plural, one {# månad} other {# månader}} innehåller allt.",
+    "trialLine": "Din kostnadsfria provperiod på {months, plural, one {# månad} other {# månader}} innehåller allt.",
+    "perMonth": "per månad",
+    "soon": "Snart",
+    "hint": "Tryck på en funktion för att se vad den gör.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Svar på Messenger och Instagram"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Prova allt gratis i # månad. Välj sedan det abonnemang som passar dig.} other {Prova allt gratis i # månader. Välj sedan det abonnemang som passar dig.}}",
+    "noCard": "Inget kort behövs för att komma igång."
+  },
+  "testimonial": {
+    "quoted": "”{quote}”"
+  }
+}

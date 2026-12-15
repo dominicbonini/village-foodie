@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "շուտով",
     "fromPlan": "սկսած {plan} պլանից",
+    "fromPlanNote": "սկսած {plan} պլանից, {note}",
     "perCardPayment": "{fee} յուրաքանչյուր քարտային վճարման համար",
     "trial": "{months, plural, one {# ամիս} other {# ամիս}} անվճար",
     "setupFee": "{price}՝ միանվագ",

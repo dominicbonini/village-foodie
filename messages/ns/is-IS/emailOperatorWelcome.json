@@ -1,0 +1,16 @@
+{
+  "subject": "HatchGrab-aðgangurinn þinn er tilbúinn",
+  "greeting": "Halló,",
+  "ready": "HatchGrab-aðgangurinn þinn fyrir {truck} er tilbúinn.",
+  "button": "Skrá inn",
+  "emailLine": "Netfang: {email}",
+  "passwordLine": "Tímabundið lykilorð: {password}",
+  "choosePassword": "Þú velur þitt eigið lykilorð þegar þú skráir þig inn í fyrsta sinn.",
+  "noPassword": "Gleymdirðu tímabundna lykilorðinu? Notaðu „{forgot}“ á innskráningarsíðunni.",
+  "next": "Næstu skref:",
+  "step1": "Farðu yfir matseðilinn og ofnæmisvaldana.",
+  "step2": "Bættu við hvenær og hvar þú selur.",
+  "step3": "Sæktu HatchGrab-appið í spjaldtölvuna eða símann: {stores}",
+  "questions": "Ef þú ert með spurningar skaltu bara svara þessum pósti.",
+  "role": "Stofnandi HatchGrab"
+}

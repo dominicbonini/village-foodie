@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "幫助",
+    "menu": "選單"
+  },
+  "hero": {
+    "pillOrdering": "網上落單",
+    "pillSlots": "取餐時段",
+    "pillKitchen": "廚房管理",
+    "subtitle": "讓顧客預先落單、選擇取餐時間，無論你身在何處，都能掌控一切。",
+    "devicesLabel": "顧客用手機點了一個瑪格麗特薄餅，訂單隨即顯示在廚房的平板電腦上。",
+    "today": "今日",
+    "place": "市集廣場",
+    "sides": "小食",
+    "pizzas": "薄餅",
+    "dish": {
+      "garlicBread": "蒜蓉包",
+      "pepperoni": "意大利辣肉腸",
+      "veggie": "雜菜",
+      "special": "招牌",
+      "fourCheese": "四重芝士",
+      "margherita": "瑪格麗特"
+    },
+    "desc": {
+      "garlicBread": "配莫札瑞拉芝士",
+      "pepperoni": "香辣肉腸、莫札瑞拉芝士",
+      "veggie": "甜椒、洋蔥、橄欖",
+      "special": "火腿蘑菇",
+      "fourCheese": "莫札瑞拉、車打、藍芝士、山羊芝士",
+      "margherita": "新鮮番茄、莫札瑞拉芝士、羅勒"
+    },
+    "photoAlt": "瑪格麗特薄餅",
+    "placed": "已落單 ✓"
+  },
+  "strip": {
+    "label": "HatchGrab 的功能",
+    "devicesLine": "手機、平板電腦、手提電腦或信用卡機",
+    "paidTitle": "款項直接入你帳戶",
+    "paidLine": "信用卡付款直接存入你自己的帳戶",
+    "setupTitle": "幾分鐘即可設定",
+    "setupLine": "拍下餐牌，即可開始接單",
+    "offlineLine": "自動暫停網上落單",
+    "setupFastTitle": "15 分鐘完成設定",
+    "setupFastLine": "拍下餐牌，即可開始接單。",
+    "paidUpfrontTitle": "預先收款",
+    "paidUpfrontLine": "信用卡付款直接存入你的帳戶。",
+    "orderAheadTitle": "未開檔已有訂單",
+    "orderAheadLine": "客人預先落單，你由第一分鐘起已經忙個不停。",
+    "socialTitle": "自動處理社交媒體",
+    "socialLine": "每星期或每日，隨時可以發佈",
+    "whatsappLine": "你喺路上都會自動回覆"
+  },
+  "ordering": {
+    "eyebrow": "為每天在路上的你",
+    "heading": "專為<o>美食車</o>而設，而不是餐廳。",
+    "photoAlt": "顧客在美食車的售賣窗口前排隊",
+    "queuePhotoAlt": "顧客在美食車的售賣窗口前排隊"
+  },
+  "does": {
+    "heading": "讓<o>顧客</o>輕鬆<o>落單</o>。",
+    "subtitle": "讓顧客自由瀏覽你的餐牌、預先落單，並選擇合適的取餐時間。HatchGrab 讓顧客落單更方便，也幫助美食車車主更順暢地處理營業。",
+    "capacityLine": "每 {mBox} {minutes, plural, other {分鐘}} {nBox} {count, plural, other {個薄餅}}",
+    "laptop": "手提電腦",
+    "tablet": "平板電腦",
+    "phone": "手機",
+    "cardMachine": "信用卡機",
+    "thisWeek": "本週",
+    "placeStation": "車站路",
+    "placeFarmers": "農墟",
+    "shareTo": "分享到",
+    "question": "「你今晚喺邊度？」",
+    "reply": "{place}，{from} 至 {to}。到時見！",
+    "whatsappText": "你駕車前往開檔地點或忙於燒烤時，你的 WhatsApp 會根據你的餐牌及出車時間表自動回覆。",
+    "signalLost": "沒有訊號",
+    "selected": "已選取",
+    "full": "額滿"
+  },
+  "chalkboard": {
+    "eyebrow": "60 秒即時轉換",
+    "heading": "未註冊之前，先看看你的餐牌實際運作。",
+    "subtitle": "不用逐項輸入食品。直接把餐牌相片拖放到這裡。",
+    "dropLead": "將餐牌相片拖放到這裡",
+    "boardTitle": "餐牌",
+    "cardTitle": "你的餐牌",
+    "photoLabel": "相片",
+    "cameraLabel": "手機拍下黑板，並將它顯示為顧客可以落單的餐牌",
+    "dish": {
+      "burger": "經典漢堡",
+      "fries": "滿載薯條",
+      "tacos": "三款墨西哥夾餅",
+      "cornDog": "粟米熱狗",
+      "wrap": "哈羅米芝士卷",
+      "onionRings": "洋蔥圈",
+      "churros": "迷你西班牙油條",
+      "milkshake": "奶昔"
+    }
+  },
+  "choosePhoto": "選擇相片",
+  "closing": {
+    "heading": "用<o>你自己的餐牌</o>試試看",
+    "line": "60 秒內看到你的餐牌實際運作。毋須註冊，毋須信用卡。",
+    "question": "有疑問？",
+    "questionLink": "傳送訊息給我們"
+  },
+  "upload": {
+    "lead": "60 秒內即可看到它變成落單頁面。",
+    "modePhoto": "相片或 PDF",
+    "modePaste": "貼上文字",
+    "modeLabel": "加入餐牌的方式",
+    "dragHere": "或拖放到這裡",
+    "pastePlaceholder": "在此貼上你的餐牌——食品及價錢",
+    "privacy": "私隱政策"
+  },
+  "more": {
+    "eyebrow": "其他所需功能，一應俱全",
+    "heading": "<o>不只是</o>網上落單。",
+    "line": "存貨、活動、員工及文件，盡在一處。",
+    "stockTitle": "存貨管理",
+    "stockText": "設定數量，食品一賣完，顧客便不能再落單。",
+    "dealsTitle": "套餐優惠及附加選項",
+    "dealsText": "將食品組合成套餐，並在結帳時提供額外選項。",
+    "eventsTitle": "節慶價錢及私人活動",
+    "eventsText": "為節慶活動設定自訂價錢，並為私人活動提供專屬落單連結及 QR 碼。",
+    "printingTitle": "打印廚房單",
+    "printingText": "用你自己的 Bluetooth 或有線打印機打印訂單。",
+    "staffText": "每位員工都有自己的登入帳戶，所有畫面保持同步。",
+    "profitTitle": "利潤及報表",
+    "profitText": "查看每個開檔地點賺了多少。報表隨時可交給會計師。",
+    "importsTitle": "自動匯入出車時間表",
+    "importsText": "日期已放在你的網站上？我們會找出並匯入，你毋須輸入兩次，只需批准即可。",
+    "certificatesTitle": "證書及提醒",
+    "certificatesText": "將證書集中一處存放。到期前收到提醒，一按即可傳送給節慶活動主辦單位。",
+    "link": "探索所有功能 →"
+  },
+  "features": {
+    "trialNote": "{months, plural, other {🎁 # 個月免費試用，包含所有功能。}}",
+    "trialLine": "{months, plural, other {# 個月免費試用，包含所有功能。}}",
+    "perMonth": "每月",
+    "soon": "即將推出",
+    "hint": "點按功能即可了解用途。",
+    "phoneRow": {
+      "messenger_instagram_replies": "Messenger 及 Instagram 回覆"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, other {所有功能免費試用 # 個月。之後再選擇最適合你的計劃。}}",
+    "noCard": "毋須信用卡即可開始。"
+  },
+  "testimonial": {
+    "quoted": "「{quote}」"
+  }
+}

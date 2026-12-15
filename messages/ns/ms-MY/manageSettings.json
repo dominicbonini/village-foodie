@@ -205,6 +205,7 @@
     "view": "Lihat kod QR",
     "lockedTitle": "Kod berjenama dimatikan untuk trak anda",
     "lockedBody": "Kod berjenama dimatikan untuk trak anda. Kod QR standard anda berfungsi sama sahaja untuk pelanggan — bezanya hanyalah logo anda di tengah.",
+    "planLockedNote": "Kod yang sudah anda cetak terus berfungsi — ia membuka halaman pesanan yang sama.",
     "imageAlt": "Kod QR pesanan",
     "download": "Muat turun PNG",
     "buildFailed": "Tidak dapat dijana sekarang. Cuba lagi sebentar nanti.",

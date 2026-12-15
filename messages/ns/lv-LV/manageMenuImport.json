@@ -112,7 +112,15 @@
     "addCategory": "+ Pievienot kategoriju",
     "ready": "{count, plural, zero {# pozīcijas gatavas pievienošanai} one {# pozīcija gatava pievienošanai} other {# pozīcijas gatavas pievienošanai}}. Noņemiet atzīmi tām, kuras nevēlaties.",
     "noPriceBody": "Iestatiet cenu katrai vai atzīmējiet kā bezmaksas — citādi tā tiks publicēta par {zero}. Kamēr tas nav sakārtots, turpināt nevar.",
-    "incomplete": "Ievadiet nosaukumu, lai pievienotu šo pozīciju — tukšas rindas netiek importētas."
+    "incomplete": "Ievadiet nosaukumu, lai pievienotu šo pozīciju — tukšas rindas netiek importētas.",
+    "alreadyOnMenu": "Jau ir jūsu ēdienkartē",
+    "leftOut": "{count, plural, zero {# pozīcijas izlaistas} one {# pozīcija izlaista} other {# pozīcijas izlaistas}}",
+    "show": "Rādīt",
+    "hide": "Paslēpt",
+    "newPrice": "jaunā cena {price}",
+    "updatePrice": "Atjaunināt cenu",
+    "newCategory": "jauna",
+    "similarTo": "Līdzīgs jūsu ēdienkartes ēdienam {name}"
   },
   "extras": {
     "introSetup": "Dažus ēdienus var iestatīt kā <b>vienu pielāgojamu pozīciju</b> vai atstāt kā <b>atsevišķus ēdienus</b>. Izvēlieties, kā katram jāparādās. To varat mainīt vēlāk.",

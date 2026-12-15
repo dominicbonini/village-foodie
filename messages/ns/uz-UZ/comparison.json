@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "tez kunda",
     "fromPlan": "{plan} tarifidan boshlab",
+    "fromPlanNote": "{plan} tarifidan boshlab; {note}",
     "perCardPayment": "har bir karta toʻlovidan {fee}",
     "trial": "{months, plural, one {# oy} other {# oy}} bepul",
     "setupFee": "bir martalik: {price}",

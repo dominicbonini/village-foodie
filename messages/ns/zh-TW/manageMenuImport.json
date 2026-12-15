@@ -112,7 +112,15 @@
     "addCategory": "+ 新增分類",
     "ready": "{count, plural, one {# 個品項} other {# 個品項}}準備新增。不要的請取消勾選。",
     "noPriceBody": "請為每個品項設定價格，或標示為免費——否則上線時會是 {zero}。處理好之前無法繼續。",
-    "incomplete": "請輸入名稱才能新增這個品項——空白的列不會匯入。"
+    "incomplete": "請輸入名稱才能新增這個品項——空白的列不會匯入。",
+    "alreadyOnMenu": "已在你的菜單上",
+    "leftOut": "{count, plural, one {略過 # 個品項} other {略過 # 個品項}}",
+    "show": "顯示",
+    "hide": "隱藏",
+    "newPrice": "新價格 {price}",
+    "updatePrice": "更新價格",
+    "newCategory": "新",
+    "similarTo": "與你菜單上的「{name}」相似"
   },
   "extras": {
     "introSetup": "有些餐點可以設為<b>一個可客製化的品項</b>，或保留為<b>個別的餐點</b>。請選擇每道餐點的呈現方式，之後也可以修改。",

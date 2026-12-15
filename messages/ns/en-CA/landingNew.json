@@ -1,0 +1,8 @@
+{
+  "does": {
+    "cardMachine": "Card terminal"
+  },
+  "strip": {
+    "devicesLine": "Phone, tablet, laptop or card terminal"
+  }
+}

@@ -66,6 +66,7 @@
   "noEventSelected": "Hakuna tukio lililochaguliwa",
   "selectEvent": "Chagua tukio",
   "futureEventSelected": "Tukio la {date} limechaguliwa. Oda zitaonekana kwenye skrini ya oda tukio litakapofunguliwa.",
+  "futureEventNote": "Tukio lijalo limechaguliwa. Oda zitaonekana kwenye skrini ya oda tukio litakapofunguliwa.",
   "todayNotOpen": "Tukio la leo — bado halijafunguliwa kwa oda. Oda zitawekwa kwenye foleni na kuonekana utakapofungua tukio.",
   "eventEnded": "Tukio hili limekwisha — unaongeza oda baada ya kufunga. Hakikisha umechagua tukio sahihi.",
   "loadingMenu": "Inapakia menyu…",

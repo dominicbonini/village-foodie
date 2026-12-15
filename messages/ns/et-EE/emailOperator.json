@@ -21,5 +21,16 @@
     "signoff": "— HatchGrabi meeskond · hatchgrab.com",
     "unknownVenue": "Tundmatu asukoht",
     "text": "Tere!\n\nLeidsime sinu ajakavast {n, plural, one {{count} uue ürituse, mis vajab} other {{count} uut üritust, mis vajavad}} sinu kinnitust:\n\n{list}\n\nVaata need üle: {url}\n\nKui oled need kinnitanud, ilmuvad need kaardile.\n\n— HatchGrabi meeskond"
+  },
+  "emptySchedule": {
+    "subject": "{truck}: tulevaid üritusi pole",
+    "hiName": "Tere, {name}!",
+    "intro": "Vaatasime su ajakava üle, kuid tulevaid üritusi ei leidnud.",
+    "twoWays": "Kui sul on kuupäevi tulemas, saad need lisada kahel viisil:",
+    "importWay": "<b>{import}</b> – laadi üles foto või PDF või kleebi oma ajakava tekst",
+    "manualWay": "<b>{add}</b> – lisa oma kuupäevad ükshaaval",
+    "cta": "Ava oma ajakava →",
+    "breakLine": "Kui pead pausi, pole sellest midagi – vaatame paari nädala pärast uuesti.",
+    "textLink": "Üritusi saad lisada siin: {url}"
   }
 }

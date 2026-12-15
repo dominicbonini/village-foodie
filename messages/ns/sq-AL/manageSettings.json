@@ -205,6 +205,7 @@
     "view": "Shiko kodin QR",
     "lockedTitle": "Kodet me logo janë çaktivizuar për food truck-un tuaj",
     "lockedBody": "Kodet me logo janë çaktivizuar për food truck-un tuaj. Kodi juaj QR standard funksionon njësoj për klientët — ndryshimi është vetëm logoja në mes.",
+    "planLockedNote": "Kodet që keni printuar tashmë vazhdojnë të funksionojnë — hapin të njëjtën faqe porosish.",
     "imageAlt": "Kodi QR për porosi",
     "download": "Shkarko PNG",
     "buildFailed": "Nuk u krijua dot tani. Provoni sërish pas pak.",

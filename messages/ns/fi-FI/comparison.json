@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "tulossa pian",
     "fromPlan": "{plan}-paketista alkaen",
+    "fromPlanNote": "{plan}-paketista alkaen; {note}",
     "perCardPayment": "{fee} korttimaksulta",
     "trial": "{months, plural, one {# kuukausi} other {# kuukautta}} ilmaiseksi",
     "setupFee": "{price} kertamaksu",

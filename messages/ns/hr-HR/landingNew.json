@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Pomoć",
+    "menu": "Izbornik"
+  },
+  "hero": {
+    "pillOrdering": "Online naručivanje",
+    "pillSlots": "Termini preuzimanja",
+    "pillKitchen": "Kontrola kuhinje",
+    "subtitle": "Kupci naručuju unaprijed i biraju vrijeme preuzimanja, a vi zadržavate kontrolu — gdje god bili.",
+    "devicesLabel": "Kupac naručuje Margheritu na telefonu, a narudžba se pojavljuje na kuhinjskom tabletu.",
+    "today": "Danas",
+    "place": "Glavni trg",
+    "sides": "Prilozi",
+    "pizzas": "Pizze",
+    "dish": {
+      "garlicBread": "Kruh s češnjakom",
+      "pepperoni": "Pepperoni",
+      "veggie": "Vegetarijanska",
+      "special": "Specijal",
+      "fourCheese": "Četiri sira",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "S mozzarellom",
+      "pepperoni": "Ljuti pepperoni, mozzarella",
+      "veggie": "Paprika, luk, masline",
+      "special": "Šunka i gljive",
+      "fourCheese": "Mozzarella, cheddar, plavi sir, kozji sir",
+      "margherita": "Svježa rajčica, mozzarella, bosiljak"
+    },
+    "photoAlt": "Pizza Margherita",
+    "placed": "Narudžba poslana ✓"
+  },
+  "strip": {
+    "label": "Što HatchGrab radi",
+    "devicesLine": "Telefon, tablet, prijenosno računalo ili POS uređaj",
+    "paidTitle": "Novac izravno vama",
+    "paidLine": "Plaćanja karticom idu na vaš račun",
+    "setupTitle": "Postavljeno za par minuta",
+    "setupLine": "Fotografirajte jelovnik i primajte narudžbe",
+    "offlineLine": "Naručivanje se automatski pauzira",
+    "setupFastTitle": "Postavljanje za 15 minuta",
+    "setupFastLine": "Fotografirajte jelovnik i počnite primati narudžbe.",
+    "paidUpfrontTitle": "Plaćeno unaprijed",
+    "paidUpfrontLine": "Plaćanja karticom idu izravno na vaš račun.",
+    "orderAheadTitle": "Narudžbe prije otvaranja",
+    "orderAheadLine": "Kupci naručuju unaprijed, pa imate posla od prve minute.",
+    "socialTitle": "Automatizirajte društvene mreže",
+    "socialLine": "Spremno za objavu, svaki tjedan ili dan",
+    "whatsappLine": "Odgovara dok ste na putu"
+  },
+  "ordering": {
+    "eyebrow": "Za život na cesti",
+    "heading": "Stvoren za <o>food truckove,</o> ne za restorane.",
+    "photoAlt": "Kupci u redu ispred prozora za posluživanje food trucka",
+    "queuePhotoAlt": "Kupci u redu ispred prozora za posluživanje food trucka"
+  },
+  "does": {
+    "heading": "Učinite <o>naručivanje</o> jednostavnim za svoje <o>kupce.</o>",
+    "subtitle": "Dajte kupcima slobodu da pregledaju vaš jelovnik, naruče unaprijed i odaberu vrijeme preuzimanja koje im odgovara. HatchGrab kupcima olakšava naručivanje, a vlasnicima food truckova pomaže da posluživanje teče glađe.",
+    "capacityLine": "{nBox} {count, plural, one {pizza} few {pizze} other {pizza}} {minutes, plural, one {svaku {mBox} minutu} few {svake {mBox} minute} other {svakih {mBox} minuta}}",
+    "laptop": "Prijenosno računalo",
+    "tablet": "Tablet",
+    "phone": "Telefon",
+    "cardMachine": "POS uređaj",
+    "thisWeek": "ovaj tjedan",
+    "placeStation": "Kolodvorska ulica",
+    "placeFarmers": "Seljačka tržnica",
+    "shareTo": "Podijeli na",
+    "question": "„Gdje ste večeras?“",
+    "reply": "{place}, od {from} do {to}. Vidimo se!",
+    "whatsappText": "Poruke na vašem WhatsAppu dobivaju odgovor dok vozite prema lokaciji ili stojite za roštiljem, na temelju vašeg jelovnika i rasporeda.",
+    "signalLost": "Nema signala",
+    "selected": "odabrano",
+    "full": "popunjeno"
+  },
+  "chalkboard": {
+    "eyebrow": "TRENUTNA PRETVORBA ZA 60 SEKUNDI",
+    "heading": "Pogledajte svoj jelovnik uživo prije nego što se bilo gdje registrirate.",
+    "subtitle": "Ne upisujte jela jedno po jedno. Ispustite fotografiju jelovnika upravo ovdje.",
+    "dropLead": "Povucite ovamo fotografiju jelovnika",
+    "boardTitle": "JELOVNIK",
+    "cardTitle": "Vaš jelovnik",
+    "photoLabel": "FOTO",
+    "cameraLabel": "Telefon fotografira ploču i prikazuje je kao jelovnik s kojeg kupci mogu naručiti",
+    "dish": {
+      "burger": "Klasični burger",
+      "fries": "Punjeni pomfrit",
+      "tacos": "Trio tacosa",
+      "cornDog": "Corn dog",
+      "wrap": "Wrap s halloumijem",
+      "onionRings": "Kolutići luka",
+      "churros": "Mini churrosi",
+      "milkshake": "Milkshake"
+    }
+  },
+  "choosePhoto": "Odaberi fotografiju",
+  "closing": {
+    "heading": "Isprobajte s <o>vlastitim jelovnikom</o>",
+    "line": "Pogledajte kako vaš jelovnik radi za manje od 60 sekundi. Bez registracije. Bez kartice.",
+    "question": "Imate pitanje?",
+    "questionLink": "Pošaljite nam poruku"
+  },
+  "upload": {
+    "lead": "Pogledajte ga kao stranicu za narudžbe za manje od 60 sekundi.",
+    "modePhoto": "Foto ili PDF",
+    "modePaste": "Zalijepi tekst",
+    "modeLabel": "Kako dodati jelovnik",
+    "dragHere": "ili ga povucite ovamo",
+    "pastePlaceholder": "Zalijepite jelovnik ovdje – jela i cijene",
+    "privacy": "Pravila privatnosti"
+  },
+  "more": {
+    "eyebrow": "Sve ostalo što vam treba",
+    "heading": "<o>Više od</o> online naručivanja.",
+    "line": "Zalihe, događaji, osoblje i papirologija, sve na jednom mjestu.",
+    "stockTitle": "Upravljanje zalihama",
+    "stockText": "Postavite količinu. Kad se jelo rasproda, kupci ga više ne mogu naručiti.",
+    "dealsTitle": "Meniji i dodaci",
+    "dealsText": "Složite jela u menije i ponudite dodatke pri plaćanju.",
+    "eventsTitle": "Festivalske cijene i privatni događaji",
+    "eventsText": "Postavite vlastite cijene za festivale. Privatni događaji dobivaju vlastitu poveznicu za narudžbe i QR kod.",
+    "printingTitle": "Ispis kuhinjskih listića",
+    "printingText": "Ispisujte narudžbe na vlastitom Bluetooth ili žičanom pisaču.",
+    "staffText": "Svatko ima vlastitu prijavu. Svi zasloni ostaju usklađeni.",
+    "profitTitle": "Dobit i izvješća",
+    "profitText": "Pogledajte koliko ste zaradili na svakoj lokaciji. Izvješća spremna za knjigovođu.",
+    "importsTitle": "Automatski uvoz rasporeda",
+    "importsText": "Datumi su na vašoj web-stranici? Pronaći ćemo ih i uvesti pa ih ne morate dvaput upisivati. Vi samo potvrdite.",
+    "certificatesTitle": "Certifikati i podsjetnici",
+    "certificatesText": "Držite certifikate na jednom mjestu. Dobit ćete podsjetnik prije nego što isteknu, a organizatorima festivala šaljete ih jednim dodirom.",
+    "link": "Istražite sve značajke →"
+  },
+  "features": {
+    "trialNote": "🎁 Vaše besplatno probno razdoblje od {months, plural, one {# mjesec} few {# mjeseca} other {# mjeseci}} uključuje sve.",
+    "trialLine": "Vaše besplatno probno razdoblje od {months, plural, one {# mjesec} few {# mjeseca} other {# mjeseci}} uključuje sve.",
+    "perMonth": "mjesečno",
+    "soon": "Uskoro",
+    "hint": "Dodirnite značajku da vidite što radi.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Odgovori: Messenger i Instagram"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Isprobajte sve besplatno # mjesec. Zatim odaberite paket koji vam odgovara.} few {Isprobajte sve besplatno # mjeseca. Zatim odaberite paket koji vam odgovara.} other {Isprobajte sve besplatno # mjeseci. Zatim odaberite paket koji vam odgovara.}}",
+    "noCard": "Za početak kartica nije potrebna."
+  },
+  "testimonial": {
+    "quoted": "„{quote}“"
+  }
+}

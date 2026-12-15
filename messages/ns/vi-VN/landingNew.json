@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Trợ giúp",
+    "menu": "Menu"
+  },
+  "hero": {
+    "pillOrdering": "Đặt món online",
+    "pillSlots": "Chọn giờ nhận món",
+    "pillKitchen": "Quản lý bếp",
+    "subtitle": "Cho khách đặt món trước, chọn giờ nhận món và giúp bạn luôn làm chủ mọi việc — dù bạn ở đâu.",
+    "devicesLabel": "Một khách hàng đặt pizza Margherita trên điện thoại và đơn hiện lên máy tính bảng trong bếp.",
+    "today": "Hôm nay",
+    "place": "Quảng trường Trung tâm",
+    "sides": "Món ăn kèm",
+    "pizzas": "Pizza",
+    "dish": {
+      "garlicBread": "Bánh mì bơ tỏi",
+      "pepperoni": "Pepperoni",
+      "veggie": "Rau củ",
+      "special": "Đặc biệt",
+      "fourCheese": "Bốn loại phô mai",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "Phủ phô mai mozzarella",
+      "pepperoni": "Pepperoni cay, mozzarella",
+      "veggie": "Ớt chuông, hành tây, ô liu",
+      "special": "Giăm bông và nấm",
+      "fourCheese": "Mozzarella, cheddar, phô mai xanh, phô mai dê",
+      "margherita": "Cà chua tươi, mozzarella, húng quế"
+    },
+    "photoAlt": "Pizza Margherita",
+    "placed": "Đã đặt món ✓"
+  },
+  "strip": {
+    "label": "HatchGrab làm được gì",
+    "devicesLine": "Điện thoại, máy tính bảng, laptop hoặc máy POS",
+    "paidTitle": "Tiền về thẳng cho bạn",
+    "paidLine": "Thanh toán thẻ vào thẳng tài khoản của bạn",
+    "setupTitle": "Cài đặt trong vài phút",
+    "setupLine": "Chụp thực đơn là bắt đầu nhận đơn",
+    "offlineLine": "Tự động tạm dừng nhận đơn",
+    "setupFastTitle": "Thiết lập trong 15 phút",
+    "setupFastLine": "Chụp thực đơn là bắt đầu nhận đơn.",
+    "paidUpfrontTitle": "Thanh toán trước",
+    "paidUpfrontLine": "Thanh toán thẻ vào thẳng tài khoản của bạn.",
+    "orderAheadTitle": "Có đơn trước giờ mở bán",
+    "orderAheadLine": "Khách đặt trước, nên bạn có việc ngay từ phút đầu tiên.",
+    "socialTitle": "Tự động hóa mạng xã hội",
+    "socialLine": "Sẵn sàng đăng, hằng tuần hoặc hằng ngày",
+    "whatsappLine": "Trả lời khi bạn đang trên đường"
+  },
+  "ordering": {
+    "eyebrow": "Cho cuộc sống trên những cung đường",
+    "heading": "Dành cho <o>food truck,</o> không phải cho nhà hàng.",
+    "photoAlt": "Khách hàng xếp hàng trước quầy phục vụ của một chiếc food truck",
+    "queuePhotoAlt": "Khách hàng xếp hàng trước quầy phục vụ của một chiếc food truck"
+  },
+  "does": {
+    "heading": "Giúp <o>khách hàng</o> của bạn <o>đặt món</o> thật dễ dàng.",
+    "subtitle": "Cho khách tự do xem thực đơn, đặt món trước và chọn giờ nhận món phù hợp. HatchGrab giúp khách đặt món dễ hơn và giúp chủ food truck vận hành việc bán hàng suôn sẻ hơn.",
+    "capacityLine": "{nBox} {count, plural, other {bánh pizza}} mỗi {mBox} {minutes, plural, other {phút}}",
+    "laptop": "Laptop",
+    "tablet": "Máy tính bảng",
+    "phone": "Điện thoại",
+    "cardMachine": "Máy POS",
+    "thisWeek": "tuần này",
+    "placeStation": "Đường Nhà Ga",
+    "placeFarmers": "Chợ nông sản",
+    "shareTo": "Chia sẻ lên",
+    "question": "“Tối nay xe ở đâu vậy?”",
+    "reply": "{place}, từ {from} đến {to}. Hẹn gặp bạn nhé!",
+    "whatsappText": "WhatsApp của bạn được trả lời tự động khi bạn đang lái xe đến điểm bán hay đang đứng bếp, dựa trên chính thực đơn và lịch bán của bạn.",
+    "signalLost": "Mất sóng",
+    "selected": "đã chọn",
+    "full": "đã kín"
+  },
+  "chalkboard": {
+    "eyebrow": "CHUYỂN ĐỔI TỨC THÌ TRONG 60 GIÂY",
+    "heading": "Xem thực đơn của bạn chạy thật trước khi đăng ký bất cứ thứ gì.",
+    "subtitle": "Không cần gõ từng món. Thả ảnh thực đơn của bạn ngay tại đây.",
+    "dropLead": "Kéo ảnh thực đơn của bạn vào đây",
+    "boardTitle": "THỰC ĐƠN",
+    "cardTitle": "Thực đơn của bạn",
+    "photoLabel": "ẢNH",
+    "cameraLabel": "Một chiếc điện thoại chụp bảng phấn và hiển thị thành thực đơn để khách đặt món",
+    "dish": {
+      "burger": "Burger truyền thống",
+      "fries": "Khoai chiên phủ sốt",
+      "tacos": "Bộ ba taco",
+      "cornDog": "Xúc xích chiên bột",
+      "wrap": "Cuốn phô mai halloumi",
+      "onionRings": "Hành tây chiên giòn",
+      "churros": "Churros mini",
+      "milkshake": "Sữa lắc"
+    }
+  },
+  "choosePhoto": "Chọn ảnh",
+  "closing": {
+    "heading": "Thử ngay với <o>thực đơn của bạn</o>",
+    "line": "Xem thực đơn của bạn chạy thật trong chưa đầy 60 giây. Không cần đăng ký. Không cần thẻ.",
+    "question": "Bạn có câu hỏi?",
+    "questionLink": "Gửi tin nhắn cho chúng tôi"
+  },
+  "upload": {
+    "lead": "Xem nó thành trang đặt món trong chưa đầy 60 giây.",
+    "modePhoto": "Ảnh hoặc PDF",
+    "modePaste": "Dán văn bản",
+    "modeLabel": "Cách thêm thực đơn",
+    "dragHere": "hoặc kéo vào đây",
+    "pastePlaceholder": "Dán thực đơn vào đây — tên món và giá",
+    "privacy": "Chính sách quyền riêng tư"
+  },
+  "more": {
+    "eyebrow": "Mọi thứ khác bạn cần",
+    "heading": "<o>Không chỉ</o> là đặt món online.",
+    "line": "Tồn kho, sự kiện, nhân viên và giấy tờ, tất cả ở một nơi.",
+    "stockTitle": "Quản lý tồn kho",
+    "stockText": "Đặt số lượng. Khi món đã bán hết, khách không thể đặt nữa.",
+    "dealsTitle": "Combo & món thêm",
+    "dealsText": "Gộp món thành combo và gợi ý món thêm khi thanh toán.",
+    "eventsTitle": "Giá lễ hội & sự kiện riêng",
+    "eventsText": "Tự đặt giá cho lễ hội. Sự kiện riêng có link đặt món và mã QR của riêng mình.",
+    "printingTitle": "In phiếu bếp",
+    "printingText": "In đơn ra máy in Bluetooth hoặc máy in có dây của bạn.",
+    "staffText": "Mỗi người có tài khoản đăng nhập riêng. Mọi màn hình luôn đồng bộ.",
+    "profitTitle": "Lợi nhuận & báo cáo",
+    "profitText": "Xem bạn kiếm được bao nhiêu ở mỗi điểm bán. Báo cáo sẵn sàng cho kế toán.",
+    "importsTitle": "Tự động nhập lịch bán",
+    "importsText": "Lịch đã có trên website của bạn? Chúng tôi tìm và nhập giúp, bạn không phải gõ lại. Bạn chỉ cần duyệt.",
+    "certificatesTitle": "Giấy chứng nhận & lời nhắc",
+    "certificatesText": "Giữ mọi giấy chứng nhận ở một nơi. Nhận lời nhắc trước khi hết hạn và gửi cho ban tổ chức lễ hội chỉ với một chạm.",
+    "link": "Xem tất cả tính năng →"
+  },
+  "features": {
+    "trialNote": "{months, plural, other {🎁 # tháng dùng thử miễn phí bao gồm mọi tính năng.}}",
+    "trialLine": "{months, plural, other {# tháng dùng thử miễn phí bao gồm mọi tính năng.}}",
+    "perMonth": "mỗi tháng",
+    "soon": "Sắp có",
+    "hint": "Chạm vào một tính năng để xem nó làm gì.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Trả lời Messenger & Instagram"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, other {Dùng thử mọi tính năng miễn phí # tháng. Sau đó chọn gói phù hợp với bạn.}}",
+    "noCard": "Không cần thẻ để bắt đầu."
+  },
+  "testimonial": {
+    "quoted": "“{quote}”"
+  }
+}

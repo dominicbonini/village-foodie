@@ -1,0 +1,16 @@
+{
+  "subject": "Vaš HatchGrab nalog je spreman",
+  "greeting": "Zdravo,",
+  "ready": "Vaš HatchGrab nalog za {truck} je spreman.",
+  "button": "Prijavi se",
+  "emailLine": "Imejl: {email}",
+  "passwordLine": "Privremena lozinka: {password}",
+  "choosePassword": "Pri prvoj prijavi izabraćete sopstvenu lozinku.",
+  "noPassword": "Zaboravili ste privremenu lozinku? Na stranici za prijavu koristite „{forgot}”.",
+  "next": "Sledeći koraci:",
+  "step1": "Proverite meni i alergene.",
+  "step2": "Dodajte kada i gde prodajete.",
+  "step3": "Preuzmite aplikaciju HatchGrab za tablet ili telefon: {stores}",
+  "questions": "Ako imate pitanja, samo odgovorite na ovu poruku.",
+  "role": "Osnivač, HatchGrab"
+}

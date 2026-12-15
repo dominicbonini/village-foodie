@@ -1,0 +1,8 @@
+{
+  "strip": {
+    "devicesLine": "Telefoon, tablet, laptop of betaalterminal"
+  },
+  "does": {
+    "cardMachine": "Betaalterminal"
+  }
+}

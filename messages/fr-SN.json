@@ -373,5 +373,14 @@
     "feat": {
       "preorder": "les heures de récupération"
     }
+  },
+  "landingNew": {
+    "hero": {
+      "pillSlots": "Créneaux de récupération",
+      "subtitle": "Vos clients commandent à l’avance et choisissent leur heure de récupération, et vous gardez le contrôle, où que vous soyez."
+    },
+    "does": {
+      "subtitle": "Laissez vos clients parcourir votre carte, commander à l’avance et choisir l’heure de récupération qui leur convient. HatchGrab facilite la commande pour les clients et aide les propriétaires de food trucks à gérer le service plus sereinement."
+    }
   }
 }

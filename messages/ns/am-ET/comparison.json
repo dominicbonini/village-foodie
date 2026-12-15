@@ -153,6 +153,7 @@
     "withNote": "{word}፣ {note}",
     "soon": "በቅርቡ ይመጣል",
     "fromPlan": "{plan} ፓኬጅና ከዚያ በላይ",
+    "fromPlanNote": "{plan} ፓኬጅና ከዚያ በላይ፤ {note}",
     "perCardPayment": "በእያንዳንዱ የካርድ ክፍያ {fee}",
     "trial": "{months, plural, one {# ወር} other {# ወራት}} ነፃ",
     "setupFee": "{price} የአንድ ጊዜ",

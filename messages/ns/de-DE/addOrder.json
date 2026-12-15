@@ -66,6 +66,7 @@
   "noEventSelected": "Kein Event ausgewählt",
   "selectEvent": "Event auswählen",
   "futureEventSelected": "Event am {date} ausgewählt. Bestellungen erscheinen auf dem Bestellbildschirm, sobald das Event öffnet.",
+  "futureEventNote": "Zukünftiges Event ausgewählt. Bestellungen erscheinen auf dem Bestellbildschirm, sobald das Event öffnet.",
   "todayNotOpen": "Heutiges Event – noch nicht für Bestellungen geöffnet. Bestellungen werden vorgemerkt und erscheinen, sobald Sie das Event öffnen.",
   "eventEnded": "Dieses Event ist beendet – Sie fügen eine Bestellung nach Schluss hinzu. Prüfen Sie, ob Sie das richtige Event ausgewählt haben.",
   "loadingMenu": "Speisekarte wird geladen…",

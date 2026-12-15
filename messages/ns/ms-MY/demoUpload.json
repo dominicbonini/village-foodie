@@ -52,10 +52,14 @@
     "fileTypes": "Imej atau PDF",
     "or": "atau",
     "pasteLabel": "Tampal teks menu",
-    "pastePlaceholder": "Tampal menu anda di sini — nama item, penerangan, harga..."
+    "pastePlaceholder": "Tampal menu anda di sini — nama item, penerangan, harga...",
+    "addPage": "+ Tambah halaman",
+    "page": "Halaman {n}",
+    "onePage": "1 halaman",
+    "pages": "{n} halaman",
+    "maxPages": "Sehingga 3 halaman",
+    "removePage": "Buang halaman {n}"
   },
   "emailLabel": "E-mel anda",
-  "emailNote": "Kami akan menghantar e-mel berisi pautan ke demo anda dan mungkin menghubungi anda tentang penyediaan HatchGrab. <link>Dasar privasi</link>",
-  "marketing": "Hantar tip dan berita daripada HatchGrab kepada saya sekali-sekala",
   "emailInvalid": "Sila masukkan alamat e-mel yang sah."
 }

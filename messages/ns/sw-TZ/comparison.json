@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "inakuja hivi karibuni",
     "fromPlan": "kuanzia kifurushi {plan}",
+    "fromPlanNote": "kuanzia kifurushi {plan}; {note}",
     "perCardPayment": "{fee} kwa kila malipo ya kadi",
     "trial": "{months, plural, one {mwezi #} other {miezi #}} bila malipo",
     "setupFee": "{price} mara moja",

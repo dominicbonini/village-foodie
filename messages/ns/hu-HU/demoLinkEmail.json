@@ -3,6 +3,6 @@
   "heading": "Elkészült a demója",
   "intro": "Itt a link a demóhoz, amelyet az Ön étlapjából készítettünk. Rendeljen róla úgy, mint az egyik vásárlója, aztán nézze, ahogy a rendelés megérkezik a vezérlőpultjára. Bejelentkezés nem kell — csak koppintson rá.",
   "button": "Demóm megnyitása",
-  "deletion": "Ez egy demó, ezért nem őrizzük meg: a feltöltött étlappal együtt töröljük, a törlés napja: {date}. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban az „Ingyenes kezdés, az étlapom marad” gombot.",
-  "deletionSoon": "Ez egy demó, ezért nem őrizzük meg: 24 óra elteltével töröljük, a feltöltött étlappal együtt. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban az „Ingyenes kezdés, az étlapom marad” gombot."
+  "deletionOn": "Ez egy demó, ezért nem őrizzük meg: a feltöltött étlappal együtt töröljük, a törlés napja: {date}. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban a „Kezdje ingyen” gombot.",
+  "deletionWeek": "Ez egy demó, ezért nem őrizzük meg: 7 nap elteltével töröljük, a feltöltött étlappal együtt. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban a „Kezdje ingyen” gombot."
 }

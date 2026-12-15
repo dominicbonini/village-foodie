@@ -66,6 +66,7 @@
   "noEventSelected": "Tədbir seçilməyib",
   "selectEvent": "Tədbir seçin",
   "futureEventSelected": "Seçilmiş tədbirin tarixi: {date}. Tədbir açılanda sifarişlər sifariş ekranında görünəcək.",
+  "futureEventNote": "Gələcək tədbir seçilib. Tədbir açılanda sifarişlər sifariş ekranında görünəcək.",
   "todayNotOpen": "Bugünkü tədbir — hələ sifarişlər üçün açılmayıb. Sifarişlər sıraya qoyulacaq və tədbiri açdığınız zaman görünəcək.",
   "eventEnded": "Bu tədbir bitib — siz bağlandıqdan sonra sifariş əlavə edirsiniz. Düzgün tədbiri seçdiyinizə əmin olun.",
   "loadingMenu": "Menyu yüklənir…",

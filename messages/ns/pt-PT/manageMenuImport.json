@@ -112,7 +112,15 @@
     "addCategory": "+ Adicionar categoria",
     "ready": "{count, plural, one {# artigo pronto} other {# artigos prontos}} a adicionar. Desmarque os que não quiser.",
     "noPriceBody": "Defina um preço para cada um ou marque-o como grátis — caso contrário, ficaria disponível a {zero}. Só pode continuar depois de resolver isto.",
-    "incomplete": "Introduza um nome para adicionar este artigo — as linhas vazias não são importadas."
+    "incomplete": "Introduza um nome para adicionar este artigo — as linhas vazias não são importadas.",
+    "alreadyOnMenu": "Já está no seu menu",
+    "leftOut": "{count, plural, one {# artigo não adicionado} other {# artigos não adicionados}}",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "newPrice": "novo preço {price}",
+    "updatePrice": "Atualizar preço",
+    "newCategory": "nova",
+    "similarTo": "Parecido com {name} do seu menu"
   },
   "extras": {
     "introSetup": "Alguns pratos podem ser configurados como <b>um artigo personalizável</b> ou mantidos como <b>pratos separados</b>. Escolha como cada um deve aparecer. Pode alterar isto mais tarde.",

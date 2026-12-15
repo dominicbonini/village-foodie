@@ -66,6 +66,7 @@
   "noEventSelected": "Üritust pole valitud",
   "selectEvent": "Vali üritus",
   "futureEventSelected": "Valitud üritus: {date}. Tellimused ilmuvad tellimuste ekraanile, kui üritus avatakse.",
+  "futureEventNote": "Valitud on tulevane üritus. Tellimused ilmuvad tellimuste ekraanile, kui üritus avatakse.",
   "todayNotOpen": "Tänane üritus — tellimusteks veel avamata. Tellimused pannakse järjekorda ja on nähtavad, kui ürituse avad.",
   "eventEnded": "See üritus on lõppenud — lisad tellimust pärast sulgemist. Veendu, et oled valinud õige ürituse.",
   "loadingMenu": "Menüü laadimine…",

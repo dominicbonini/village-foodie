@@ -153,6 +153,7 @@
     "withNote": "{word} {note}",
     "soon": "เร็ว ๆ นี้",
     "fromPlan": "ตั้งแต่แพ็กเกจ {plan}",
+    "fromPlanNote": "ตั้งแต่แพ็กเกจ {plan} {note}",
     "perCardPayment": "{fee} ต่อการชำระด้วยบัตร",
     "trial": "ฟรี {months, plural, other {# เดือน}}",
     "setupFee": "{price} ครั้งเดียว",

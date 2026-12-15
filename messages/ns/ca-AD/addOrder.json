@@ -66,6 +66,7 @@
   "noEventSelected": "No hi ha cap esdeveniment seleccionat",
   "selectEvent": "Selecciona un esdeveniment",
   "futureEventSelected": "Esdeveniment seleccionat: {date}. Les comandes apareixeran a la pantalla de comandes quan s’obri l’esdeveniment.",
+  "futureEventNote": "Esdeveniment futur seleccionat. Les comandes apareixeran a la pantalla de comandes quan s’obri l’esdeveniment.",
   "todayNotOpen": "Esdeveniment d’avui: encara no accepta comandes. Les comandes quedaran a la cua i es veuran quan obris l’esdeveniment.",
   "eventEnded": "Aquest esdeveniment ha acabat: estàs afegint una comanda després del tancament. Assegura’t que has seleccionat l’esdeveniment correcte.",
   "loadingMenu": "S’està carregant la carta…",

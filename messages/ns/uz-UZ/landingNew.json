@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Yordam",
+    "menu": "Menyu"
+  },
+  "hero": {
+    "pillOrdering": "Onlayn buyurtma",
+    "pillSlots": "Olib ketish vaqti",
+    "pillKitchen": "Oshxona nazorati",
+    "subtitle": "Mijozlar oldindan buyurtma beradi va olib ketish vaqtini tanlaydi, siz esa qayerda boʻlmang, hamma narsani nazorat qilasiz.",
+    "devicesLabel": "Mijoz telefonda “Margarita” pitsasiga buyurtma beradi va u oshxonadagi planshetda paydo boʻladi.",
+    "today": "Bugun",
+    "place": "Bozor maydoni",
+    "sides": "Gazaklar",
+    "pizzas": "Pitsalar",
+    "dish": {
+      "garlicBread": "Sarimsoqli non",
+      "pepperoni": "Pepperoni",
+      "veggie": "Sabzavotli",
+      "special": "Maxsus",
+      "fourCheese": "Toʻrt xil pishloq",
+      "margherita": "Margarita"
+    },
+    "desc": {
+      "garlicBread": "Motsarella bilan",
+      "pepperoni": "Achchiq pepperoni, motsarella",
+      "veggie": "Qalampir, piyoz, zaytun",
+      "special": "Vetchina va qoʻziqorin",
+      "fourCheese": "Motsarella, chedder, koʻk pishloq, echki pishlogʻi",
+      "margherita": "Yangi pomidor, motsarella, rayhon"
+    },
+    "photoAlt": "“Margarita” pitsasi",
+    "placed": "Buyurtma berildi ✓"
+  },
+  "strip": {
+    "label": "HatchGrab nima qiladi",
+    "devicesLine": "Telefon, planshet, noutbuk yoki toʻlov terminali",
+    "paidTitle": "Toʻlov bevosita sizga",
+    "paidLine": "Karta toʻlovlari oʻz hisobingizga tushadi",
+    "setupTitle": "Daqiqalarda sozlanadi",
+    "setupLine": "Menyuni suratga oling, buyurtma oling",
+    "offlineLine": "Buyurtma avtomatik toʻxtatiladi",
+    "setupFastTitle": "15 daqiqada sozlanadi",
+    "setupFastLine": "Menyuni suratga oling va buyurtma qabul qilishni boshlang.",
+    "paidUpfrontTitle": "Toʻlov oldindan",
+    "paidUpfrontLine": "Karta toʻlovlari toʻgʻridan-toʻgʻri hisobingizga tushadi.",
+    "orderAheadTitle": "Ochilishdan oldin buyurtmalar",
+    "orderAheadLine": "Mijozlar oldindan buyurtma beradi, shuning uchun birinchi daqiqadanoq ishingiz boʻladi.",
+    "socialTitle": "Ijtimoiy tarmoqlarni avtomatlashtiring",
+    "socialLine": "Har hafta yoki har kuni joylashga tayyor",
+    "whatsappLine": "Siz yoʻldaligingizda javob beradi"
+  },
+  "ordering": {
+    "eyebrow": "Yoʻldagi hayot uchun",
+    "heading": "Restoranlar uchun emas, <o>fudtraklar</o> uchun yaratilgan.",
+    "photoAlt": "Fudtrakning xizmat oynasi oldida navbatda turgan mijozlar",
+    "queuePhotoAlt": "Fudtrakning xizmat oynasi oldida navbatda turgan mijozlar"
+  },
+  "does": {
+    "heading": "<o>Mijozlaringiz</o> uchun <o>buyurtma</o> berishni osonlashtiring.",
+    "subtitle": "Mijozlarga menyuingizni koʻrib chiqish, oldindan buyurtma berish va oʻzlariga qulay olib ketish vaqtini tanlash imkonini bering. HatchGrab mijozlar uchun buyurtma berishni osonlashtiradi va fudtrak egalariga xizmatni silliqroq boshqarishga yordam beradi.",
+    "capacityLine": "Har {mBox} {minutes, plural, one {daqiqada} other {daqiqada}} {nBox} {count, plural, one {ta pitsa} other {ta pitsa}}",
+    "laptop": "Noutbuk",
+    "tablet": "Planshet",
+    "phone": "Telefon",
+    "cardMachine": "Toʻlov terminali",
+    "thisWeek": "shu hafta",
+    "placeStation": "Vokzal koʻchasi",
+    "placeFarmers": "Dehqon bozori",
+    "shareTo": "Ulashish",
+    "question": "“Bugun kechqurun qayerdasiz?”",
+    "reply": "{place}, soat {from} dan {to} gacha. Kutamiz!",
+    "whatsappText": "Savdo joyiga ketayotganingizda yoki mangal yonida turganingizda WhatsApp xabarlaringizga oʻz menyuingiz va jadvalingiz asosida javob beriladi.",
+    "signalLost": "Aloqa yoʻq",
+    "selected": "tanlangan",
+    "full": "toʻlgan"
+  },
+  "chalkboard": {
+    "eyebrow": "60 SONIYADA TEZKOR AYLANTIRISH",
+    "heading": "Hech qayerda roʻyxatdan oʻtmasdan menyuingizni jonli koʻring.",
+    "subtitle": "Taomlarni birma-bir yozmang. Menyuingiz suratini shu yerga tashlang.",
+    "dropLead": "Menyu suratini shu yerga sudrab olib keling",
+    "boardTitle": "MENYU",
+    "cardTitle": "Sizning menyuingiz",
+    "photoLabel": "SURAT",
+    "cameraLabel": "Telefon boʻr taxtani suratga oladi va uni mijozlar buyurtma bera oladigan menyu sifatida koʻrsatadi",
+    "dish": {
+      "burger": "Klassik burger",
+      "fries": "Qoʻshimchali fri",
+      "tacos": "Uchta tako",
+      "cornDog": "Korn-dog",
+      "wrap": "Hallumili lavash",
+      "onionRings": "Piyoz halqalari",
+      "churros": "Mini churros",
+      "milkshake": "Sutli kokteyl"
+    }
+  },
+  "choosePhoto": "Surat tanlash",
+  "closing": {
+    "heading": "<o>Oʻz menyuingiz</o> bilan sinab koʻring",
+    "line": "Menyuingiz qanday ishlashini 60 soniyadan kamroq vaqtda koʻring. Roʻyxatdan oʻtish shart emas. Karta kerak emas.",
+    "question": "Savolingiz bormi?",
+    "questionLink": "Bizga xabar yuboring"
+  },
+  "upload": {
+    "lead": "60 soniyadan kamroq vaqtda uni buyurtma sahifasi sifatida koʻring.",
+    "modePhoto": "Surat yoki PDF",
+    "modePaste": "Matn joylash",
+    "modeLabel": "Menyuni qanday qoʻshish",
+    "dragHere": "yoki shu yerga sudrang",
+    "pastePlaceholder": "Menyuingizni shu yerga joylang — taomlar va narxlar",
+    "privacy": "Maxfiylik siyosati"
+  },
+  "more": {
+    "eyebrow": "Kerakli boshqa hamma narsa",
+    "heading": "Oddiy onlayn buyurtmadan <o>koʻproq.</o>",
+    "line": "Zaxira, tadbirlar, xodimlar va hujjatlar — barchasi bir joyda.",
+    "stockTitle": "Zaxira nazorati",
+    "stockText": "Sonini belgilang. Taom tugagach, mijozlar uni buyurtma qila olmaydi.",
+    "dealsTitle": "Kombo va qoʻshimchalar",
+    "dealsText": "Taomlarni toʻplamga birlashtiring va buyurtma chogʻida qoʻshimchalar taklif qiling.",
+    "eventsTitle": "Festival narxlari va shaxsiy tadbirlar",
+    "eventsText": "Festivallar uchun oʻz narxlaringizni belgilang. Shaxsiy tadbirlarga alohida buyurtma havolasi va QR-kod bering.",
+    "printingTitle": "Oshxona cheklarini chop etish",
+    "printingText": "Buyurtmalarni oʻz Bluetooth yoki simli printeringizda chop eting.",
+    "staffText": "Har kimning oʻz logini bor. Barcha ekranlar sinxron ishlaydi.",
+    "profitTitle": "Foyda va hisobotlar",
+    "profitText": "Har bir savdo joyida qancha ishlaganingizni koʻring. Hisobotlar buxgalteringiz uchun tayyor.",
+    "importsTitle": "Jadvalni avtomatik import qilish",
+    "importsText": "Sanalar saytingizdami? Biz ularni topib, import qilamiz, ikki marta kiritishingiz shart emas. Siz faqat tasdiqlaysiz.",
+    "certificatesTitle": "Sertifikatlar va eslatmalar",
+    "certificatesText": "Sertifikatlaringizni bir joyda saqlang. Muddati tugashidan oldin eslatma oling va ularni festival tashkilotchilariga bir bosishda yuboring.",
+    "link": "Barcha imkoniyatlar →"
+  },
+  "features": {
+    "trialNote": "{months, plural, one {🎁 # oylik bepul sinov davriga hamma narsa kiradi.} other {🎁 # oylik bepul sinov davriga hamma narsa kiradi.}}",
+    "trialLine": "{months, plural, one {# oylik bepul sinov davriga hamma narsa kiradi.} other {# oylik bepul sinov davriga hamma narsa kiradi.}}",
+    "perMonth": "oyiga",
+    "soon": "Tez orada",
+    "hint": "Nima qilishini koʻrish uchun imkoniyatni bosing.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Messenger va Instagram javoblari"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Hamma narsani # oy bepul sinab koʻring. Keyin oʻzingizga mos tarifni tanlang.} other {Hamma narsani # oy bepul sinab koʻring. Keyin oʻzingizga mos tarifni tanlang.}}",
+    "noCard": "Boshlash uchun karta kerak emas."
+  },
+  "testimonial": {
+    "quoted": "“{quote}”"
+  }
+}

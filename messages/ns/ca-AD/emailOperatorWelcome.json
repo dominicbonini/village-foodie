@@ -1,0 +1,16 @@
+{
+  "subject": "El teu compte de HatchGrab ja és a punt",
+  "greeting": "Hola,",
+  "ready": "El teu compte de HatchGrab per a {truck} ja és a punt.",
+  "button": "Inicia la sessió",
+  "emailLine": "Correu electrònic: {email}",
+  "passwordLine": "Contrasenya temporal: {password}",
+  "choosePassword": "Triaràs la teva pròpia contrasenya la primera vegada que iniciïs la sessió.",
+  "noPassword": "Has oblidat la contrasenya temporal? Fes servir «{forgot}» a la pàgina d’inici de sessió.",
+  "next": "Propers passos:",
+  "step1": "Revisa la carta i els al·lèrgens.",
+  "step2": "Afegeix quan i on vens.",
+  "step3": "Baixa’t l’app de HatchGrab per a la tauleta o el mòbil: {stores}",
+  "questions": "Si tens cap pregunta, només has de respondre aquest correu.",
+  "role": "Fundador, HatchGrab"
+}

@@ -112,7 +112,15 @@
     "addCategory": "+ Dodaj kategoriju",
     "ready": "{count, plural, one {# artikal je spreman} few {# artikla su spremna} other {# artikala je spremno}} za dodavanje. Odznačite one koje ne želite.",
     "noPriceBody": "Postavite cijenu za svaki ili ga označite kao besplatan — inače bi otišao uživo po cijeni {zero}. Ne možete nastaviti dok ovo ne riješite.",
-    "incomplete": "Unesite naziv da dodate ovaj artikal — prazni redovi se ne uvoze."
+    "incomplete": "Unesite naziv da dodate ovaj artikal — prazni redovi se ne uvoze.",
+    "alreadyOnMenu": "Već je na vašem jelovniku",
+    "leftOut": "{count, plural, one {# artikal je izostavljen} few {# artikla su izostavljena} other {# artikala je izostavljeno}}",
+    "show": "Prikaži",
+    "hide": "Sakrij",
+    "newPrice": "nova cijena {price}",
+    "updatePrice": "Ažuriraj cijenu",
+    "newCategory": "nova",
+    "similarTo": "Slično jelu {name} na vašem jelovniku"
   },
   "extras": {
     "introSetup": "Neka jela se mogu postaviti kao <b>jedan prilagodljiv artikal</b> ili zadržati kao <b>zasebna jela</b>. Odaberite kako će se svako prikazivati. Ovo kasnije možete promijeniti.",

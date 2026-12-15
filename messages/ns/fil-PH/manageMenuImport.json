@@ -112,7 +112,15 @@
     "addCategory": "+ Magdagdag ng category",
     "ready": "{count, plural, one {# item ang handa nang idagdag} other {# item ang handa nang idagdag}}. I-uncheck ang anumang ayaw mo.",
     "noPriceBody": "Lagyan ng presyo ang bawat isa, o markahang libre — kung hindi, magla-live ito sa halagang {zero}. Hindi ka makakapagpatuloy hangga’t hindi naaayos ang mga ito.",
-    "incomplete": "Maglagay ng pangalan para maidagdag ang item na ito — hindi ini-import ang mga blangkong row."
+    "incomplete": "Maglagay ng pangalan para maidagdag ang item na ito — hindi ini-import ang mga blangkong row.",
+    "alreadyOnMenu": "Nasa menu mo na",
+    "leftOut": "{count, plural, one {# item ang hindi isinama} other {# item ang hindi isinama}}",
+    "show": "Ipakita",
+    "hide": "Itago",
+    "newPrice": "bagong presyo {price}",
+    "updatePrice": "I-update ang presyo",
+    "newCategory": "bago",
+    "similarTo": "Kahawig ng {name} sa menu mo"
   },
   "extras": {
     "introSetup": "Ang ilang dish ay puwedeng i-set up bilang <b>isang customizable na item</b> o panatilihing <b>hiwalay na mga dish</b>. Piliin kung paano lalabas ang bawat isa. Puwede mo itong baguhin mamaya.",

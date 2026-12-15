@@ -21,5 +21,16 @@
     "signoff": "— HatchGrab 團隊 · hatchgrab.com",
     "unknownVenue": "未知場地",
     "text": "你好：\n\n我們在你的行程中找到 {n, plural, one {{count} 個新活動} other {{count} 個新活動}}，需要你核准：\n\n{list}\n\n請到這裡查看：{url}\n\n核准後，活動就會出現在地圖上。\n\n— HatchGrab 團隊"
+  },
+  "emptySchedule": {
+    "subject": "{truck} 目前沒有即將到來的活動",
+    "hiName": "{name}，你好：",
+    "intro": "我們查看了你的行程，但沒有找到即將到來的活動。",
+    "twoWays": "如果你有即將到來的日期，可以用兩種方式加入：",
+    "importWay": "<b>{import}</b>：上傳照片或 PDF，或貼上行程文字",
+    "manualWay": "<b>{add}</b>：逐一加入你的日期",
+    "cta": "前往你的行程 →",
+    "breakLine": "如果你正在休息，完全沒關係——我們會在幾週後再檢查一次。",
+    "textLink": "你可以在這裡新增活動：{url}"
   }
 }

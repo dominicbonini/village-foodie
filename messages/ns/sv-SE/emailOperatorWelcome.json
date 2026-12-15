@@ -1,0 +1,16 @@
+{
+  "subject": "Ditt HatchGrab-konto är klart",
+  "greeting": "Hej!",
+  "ready": "Ditt HatchGrab-konto för {truck} är klart.",
+  "button": "Logga in",
+  "emailLine": "E-post: {email}",
+  "passwordLine": "Tillfälligt lösenord: {password}",
+  "choosePassword": "Du väljer ditt eget lösenord första gången du loggar in.",
+  "noPassword": "Har du glömt det tillfälliga lösenordet? Använd ”{forgot}” på inloggningssidan.",
+  "next": "Nästa steg:",
+  "step1": "Kontrollera din meny och allergenerna.",
+  "step2": "Lägg in när och var du säljer.",
+  "step3": "Hämta HatchGrab-appen till din surfplatta eller mobil: {stores}",
+  "questions": "Har du frågor är det bara att svara på det här mejlet.",
+  "role": "Grundare, HatchGrab"
+}

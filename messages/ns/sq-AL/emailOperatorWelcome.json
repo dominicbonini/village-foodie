@@ -1,0 +1,16 @@
+{
+  "subject": "Llogaria juaj në HatchGrab është gati",
+  "greeting": "Përshëndetje,",
+  "ready": "Llogaria juaj në HatchGrab për {truck} është gati.",
+  "button": "Hyr",
+  "emailLine": "Email: {email}",
+  "passwordLine": "Fjalëkalimi i përkohshëm: {password}",
+  "choosePassword": "Herën e parë që hyni, do të zgjidhni fjalëkalimin tuaj.",
+  "noPassword": "E keni harruar fjalëkalimin e përkohshëm? Përdorni „{forgot}” në faqen e hyrjes.",
+  "next": "Hapat e radhës:",
+  "step1": "Kontrolloni menunë dhe alergjenët.",
+  "step2": "Shtoni kur dhe ku shisni.",
+  "step3": "Shkarkoni aplikacionin HatchGrab për tabletin ose telefonin tuaj: {stores}",
+  "questions": "Për çdo pyetje, thjesht përgjigjuni këtij email-i.",
+  "role": "Themelues, HatchGrab"
+}

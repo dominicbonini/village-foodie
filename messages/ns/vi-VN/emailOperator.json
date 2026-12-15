@@ -21,5 +21,16 @@
     "signoff": "— Đội ngũ HatchGrab · hatchgrab.com",
     "unknownVenue": "Chưa rõ địa điểm",
     "text": "Xin chào,\n\nChúng tôi tìm thấy {n, plural, one {{count} sự kiện mới} other {{count} sự kiện mới}} trong lịch bán của bạn cần bạn duyệt:\n\n{list}\n\nXem lại tại: {url}\n\nKhi bạn duyệt, các sự kiện sẽ hiện trên bản đồ.\n\n— Đội ngũ HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "{truck} chưa có sự kiện sắp tới nào",
+    "hiName": "Xin chào {name},",
+    "intro": "Chúng tôi đã kiểm tra lịch bán của bạn nhưng không thấy sự kiện sắp tới nào.",
+    "twoWays": "Nếu bạn sắp có lịch, bạn có thể thêm theo hai cách:",
+    "importWay": "<b>{import}</b> — tải lên ảnh hoặc PDF, hoặc dán nội dung lịch bán",
+    "manualWay": "<b>{add}</b> — thêm từng ngày của bạn một",
+    "cta": "Đến lịch bán của bạn →",
+    "breakLine": "Nếu bạn đang tạm nghỉ thì không sao — vài tuần nữa chúng tôi sẽ kiểm tra lại.",
+    "textLink": "Bạn có thể thêm sự kiện tại: {url}"
   }
 }

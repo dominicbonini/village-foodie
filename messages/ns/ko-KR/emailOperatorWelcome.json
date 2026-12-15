@@ -1,0 +1,16 @@
+{
+  "subject": "HatchGrab 계정이 준비되었습니다",
+  "greeting": "안녕하세요.",
+  "ready": "{truck}의 HatchGrab 계정이 준비되었습니다.",
+  "button": "로그인",
+  "emailLine": "이메일: {email}",
+  "passwordLine": "임시 비밀번호: {password}",
+  "choosePassword": "처음 로그인할 때 직접 비밀번호를 설정하게 됩니다.",
+  "noPassword": "임시 비밀번호를 잊으셨나요? 로그인 페이지의 ‘{forgot}’ 링크를 이용하세요.",
+  "next": "다음 단계:",
+  "step1": "메뉴와 알레르기 유발물질을 확인하세요.",
+  "step2": "영업 일시와 장소를 추가하세요.",
+  "step3": "태블릿이나 휴대폰용 HatchGrab 앱을 받으세요: {stores}",
+  "questions": "궁금한 점이 있으면 이 메일에 답장만 주세요.",
+  "role": "HatchGrab 창업자"
+}

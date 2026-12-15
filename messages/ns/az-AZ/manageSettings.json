@@ -205,6 +205,7 @@
     "view": "QR koda bax",
     "lockedTitle": "Food truck-unuz üçün brendli kodlar söndürülüb",
     "lockedBody": "Food truck-unuz üçün brendli kodlar söndürülüb. Standart QR kodunuz müştərilər üçün tamamilə eyni işləyir — fərq yalnız ortadakı loqonuzdadır.",
+    "planLockedNote": "Artıq çap etdiyiniz kodlar işləməyə davam edir — eyni sifariş səhifəsini açırlar.",
     "imageAlt": "Sifariş QR kodu",
     "download": "PNG yüklə",
     "buildFailed": "Bunu hazırda yaratmaq mümkün olmadı. Bir azdan yenidən cəhd edin.",

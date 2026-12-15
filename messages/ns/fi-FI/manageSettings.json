@@ -205,6 +205,7 @@
     "view": "Näytä QR-koodi",
     "lockedTitle": "Brändätyt koodit on kytketty pois ruokarekaltasi",
     "lockedBody": "Brändätyt koodit on kytketty pois ruokarekaltasi. Tavallinen QR-koodisi toimii asiakkaille täsmälleen samoin — ero on vain keskellä oleva logosi.",
+    "planLockedNote": "Jo tulostamasi koodit toimivat edelleen — ne avaavat saman tilaussivun.",
     "imageAlt": "Tilauksen QR-koodi",
     "download": "Lataa PNG",
     "buildFailed": "Sitä ei voitu luoda juuri nyt. Yritä hetken kuluttua uudelleen.",

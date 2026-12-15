@@ -1,11 +1,7 @@
 {
-  "barReady": "Marcalo como listo",
-  "barOrder": "Hacé un pedido",
-  "barArrives": "Miralo en tu panel",
-  "boardGuide": "Tu pedido está acá. Tocá {button} para terminar.",
   "failed": "Algo salió mal. Probá de nuevo.",
   "askTitle": "Hacé una pregunta",
-  "paymentPanel": "Acá pagan los clientes",
   "askReply": "Te voy a responder por email.",
-  "askSent": "Enviado. Te voy a responder por email."
+  "askSent": "Enviado. Te voy a responder por email.",
+  "emailLink": "Mandame el enlace por email"
 }

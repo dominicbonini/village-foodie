@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Hulp",
+    "menu": "Menu"
+  },
+  "hero": {
+    "pillOrdering": "Online bestellen",
+    "pillSlots": "Afhaaltijden",
+    "pillKitchen": "Grip op je keuken",
+    "subtitle": "Laat klanten vooraf bestellen en een afhaaltijd kiezen, en houd zelf de touwtjes in handen — waar je ook staat.",
+    "devicesLabel": "Een klant bestelt een margherita op zijn telefoon en die verschijnt op de tablet in de keuken.",
+    "today": "Vandaag",
+    "place": "Marktplein",
+    "sides": "Bijgerechten",
+    "pizzas": "Pizza's",
+    "dish": {
+      "garlicBread": "Knoflookbrood",
+      "pepperoni": "Pepperoni",
+      "veggie": "Vegetarisch",
+      "special": "Speciaal",
+      "fourCheese": "Vier kazen",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "Met mozzarella",
+      "pepperoni": "Pittige pepperoni, mozzarella",
+      "veggie": "Paprika, ui, olijven",
+      "special": "Ham en champignons",
+      "fourCheese": "Mozzarella, cheddar, blauwe kaas, geitenkaas",
+      "margherita": "Verse tomaat, mozzarella, basilicum"
+    },
+    "photoAlt": "Pizza margherita",
+    "placed": "Bestelling geplaatst ✓"
+  },
+  "strip": {
+    "label": "Wat HatchGrab doet",
+    "devicesLine": "Telefoon, tablet, laptop of pinapparaat",
+    "paidTitle": "Geld direct naar jou",
+    "paidLine": "Kaartbetalingen op je eigen rekening",
+    "setupTitle": "Binnen minuten klaar",
+    "setupLine": "Fotografeer je menu en ga van start",
+    "offlineLine": "Bestellen pauzeert automatisch",
+    "setupFastTitle": "In 15 minuten klaar",
+    "setupFastLine": "Fotografeer je menukaart en neem bestellingen aan.",
+    "paidUpfrontTitle": "Vooraf betaald",
+    "paidUpfrontLine": "Kaartbetalingen gaan rechtstreeks naar je rekening.",
+    "orderAheadTitle": "Bestellingen al vóór je opent",
+    "orderAheadLine": "Klanten bestellen vooraf, dus je hebt het vanaf de eerste minuut druk.",
+    "socialTitle": "Automatiseer je social media",
+    "socialLine": "Klaar om te posten, elke week of elke dag",
+    "whatsappLine": "Antwoordt terwijl jij onderweg bent"
+  },
+  "ordering": {
+    "eyebrow": "Voor het leven onderweg",
+    "heading": "Gemaakt voor <o>foodtrucks,</o> niet voor restaurants.",
+    "photoAlt": "Klanten in de rij bij het uitgifteluik van een foodtruck",
+    "queuePhotoAlt": "Klanten in de rij bij het uitgifteluik van een foodtruck"
+  },
+  "does": {
+    "heading": "Maak <o>bestellen</o> eenvoudig voor je <o>klanten.</o>",
+    "subtitle": "Geef klanten de vrijheid om je menukaart te bekijken, vooraf te bestellen en een afhaaltijd te kiezen die hun uitkomt. HatchGrab maakt bestellen makkelijker voor klanten en helpt foodtruckeigenaren hun service soepeler te laten verlopen.",
+    "capacityLine": "{nBox} {count, plural, one {pizza} other {pizza's}} per {mBox} {minutes, plural, one {minuut} other {minuten}}",
+    "laptop": "Laptop",
+    "tablet": "Tablet",
+    "phone": "Telefoon",
+    "cardMachine": "Pinapparaat",
+    "thisWeek": "deze week",
+    "placeStation": "Stationsweg",
+    "placeFarmers": "Boerenmarkt",
+    "shareTo": "Delen op",
+    "question": "“Waar staan jullie vanavond?”",
+    "reply": "{place}, van {from} tot {to}. Tot dan!",
+    "whatsappText": "Je WhatsApp wordt beantwoord terwijl jij naar je standplaats rijdt of achter de grill staat, op basis van je eigen menukaart en planning.",
+    "signalLost": "Geen bereik",
+    "selected": "geselecteerd",
+    "full": "vol"
+  },
+  "chalkboard": {
+    "eyebrow": "DIRECT OMGEZET IN 60 SECONDEN",
+    "heading": "Zie je menukaart live voordat je je ergens voor aanmeldt.",
+    "subtitle": "Typ je gerechten niet één voor één over. Zet hier gewoon een foto van je menukaart neer.",
+    "dropLead": "Sleep de foto van je menukaart hierheen",
+    "boardTitle": "MENU",
+    "cardTitle": "Je menukaart",
+    "photoLabel": "FOTO",
+    "cameraLabel": "Een telefoon fotografeert het krijtbord en toont het als menukaart waarvan klanten kunnen bestellen",
+    "dish": {
+      "burger": "Klassieke burger",
+      "fries": "Friet met toppings",
+      "tacos": "Taco-trio",
+      "cornDog": "Corndog",
+      "wrap": "Halloumiwrap",
+      "onionRings": "Uienringen",
+      "churros": "Mini-churros",
+      "milkshake": "Milkshake"
+    }
+  },
+  "choosePhoto": "Kies een foto",
+  "closing": {
+    "heading": "Probeer het met je <o>eigen menukaart</o>",
+    "line": "Zie je menukaart binnen 60 seconden werken. Geen account. Geen creditcard.",
+    "question": "Heb je een vraag?",
+    "questionLink": "Stuur ons een bericht"
+  },
+  "upload": {
+    "lead": "Zie hem binnen 60 seconden als bestelpagina.",
+    "modePhoto": "Foto of PDF",
+    "modePaste": "Tekst plakken",
+    "modeLabel": "Hoe je je menukaart toevoegt",
+    "dragHere": "of sleep hem hierheen",
+    "pastePlaceholder": "Plak je menukaart hier — gerechten en prijzen",
+    "privacy": "Privacybeleid"
+  },
+  "more": {
+    "eyebrow": "Alles wat je verder nodig hebt",
+    "heading": "<o>Meer dan</o> alleen online bestellen.",
+    "line": "Voorraad, evenementen, personeel en papierwerk, alles op één plek.",
+    "stockTitle": "Voorraadbeheer",
+    "stockText": "Stel een voorraad in. Is een gerecht uitverkocht, dan kunnen klanten het niet meer bestellen.",
+    "dealsTitle": "Combideals & extra's",
+    "dealsText": "Bundel gerechten en bied extra's aan bij het afrekenen.",
+    "eventsTitle": "Festivalprijzen & privé-evenementen",
+    "eventsText": "Stel je eigen prijzen in voor festivals. Geef privé-evenementen een eigen bestellink en QR-code.",
+    "printingTitle": "Keukenbonnen printen",
+    "printingText": "Print bestellingen op je eigen Bluetooth- of bekabelde printer.",
+    "staffText": "Iedereen krijgt een eigen login. Alle schermen blijven synchroon.",
+    "profitTitle": "Winst & rapporten",
+    "profitText": "Zie wat je op elke standplaats hebt verdiend. Rapporten klaar voor je boekhouder.",
+    "importsTitle": "Planning automatisch importeren",
+    "importsText": "Data op je website? Wij vinden en importeren ze, zodat je ze niet twee keer typt. Jij keurt alleen goed.",
+    "certificatesTitle": "Certificaten & herinneringen",
+    "certificatesText": "Bewaar je certificaten op één plek. Krijg een herinnering voordat ze verlopen en stuur ze met één tik naar festivalorganisatoren.",
+    "link": "Bekijk alle functies →"
+  },
+  "features": {
+    "trialNote": "🎁 Je gratis proefperiode van {months, plural, one {# maand} other {# maanden}} omvat alles.",
+    "trialLine": "Je gratis proefperiode van {months, plural, one {# maand} other {# maanden}} omvat alles.",
+    "perMonth": "per maand",
+    "soon": "Binnenkort",
+    "hint": "Tik op een functie om te zien wat die doet.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Antwoorden via Messenger & Instagram"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Probeer alles # maand gratis. Kies daarna het abonnement dat bij je past.} other {Probeer alles # maanden gratis. Kies daarna het abonnement dat bij je past.}}",
+    "noCard": "Geen creditcard nodig om te beginnen."
+  },
+  "testimonial": {
+    "quoted": "‘{quote}’"
+  }
+}

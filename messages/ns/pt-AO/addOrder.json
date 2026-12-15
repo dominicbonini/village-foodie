@@ -8,6 +8,7 @@
   "noEventSelected": "Nenhum evento seleccionado",
   "selectEvent": "Seleccionar evento",
   "futureEventSelected": "Evento de {date} seleccionado. As encomendas aparecem no ecrã de encomendas quando o evento abrir.",
+  "futureEventNote": "Evento futuro seleccionado. As encomendas aparecem no ecrã de encomendas quando o evento abrir.",
   "eventEnded": "Este evento já terminou — está a adicionar uma encomenda depois do fecho. Confirme que seleccionou o evento certo.",
   "loadingMenu": "A carregar o menu…"
 }

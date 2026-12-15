@@ -66,6 +66,7 @@
   "noEventSelected": "Nuk është zgjedhur asnjë event",
   "selectEvent": "Zgjidh eventin",
   "futureEventSelected": "U zgjodh eventi i datës {date}. Porositë do të shfaqen në ekranin e porosive kur të hapet eventi.",
+  "futureEventNote": "U zgjodh një event i ardhshëm. Porositë do të shfaqen në ekranin e porosive kur të hapet eventi.",
   "todayNotOpen": "Eventi i sotëm — ende i pahapur për porosi. Porositë do të vendosen në radhë dhe do të shfaqen kur ta hapni eventin.",
   "eventEnded": "Ky event ka përfunduar — po shtoni një porosi pas mbylljes. Sigurohuni që keni zgjedhur eventin e duhur.",
   "loadingMenu": "Po ngarkohet menuja…",

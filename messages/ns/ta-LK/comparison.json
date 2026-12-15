@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "விரைவில் வருகிறது",
     "fromPlan": "{plan} திட்டத்திலிருந்து",
+    "fromPlanNote": "{plan} திட்டத்திலிருந்து; {note}",
     "perCardPayment": "ஒரு அட்டைக் கொடுப்பனவுக்கு {fee}",
     "trial": "{months, plural, one {# மாதம்} other {# மாதங்கள்}} இலவசம்",
     "setupFee": "{price} — ஒருமுறை",

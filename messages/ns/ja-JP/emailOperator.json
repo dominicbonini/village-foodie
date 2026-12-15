@@ -21,5 +21,16 @@
     "signoff": "HatchGrabチーム・hatchgrab.com",
     "unknownVenue": "場所不明",
     "text": "こんにちは。\n\n出店スケジュールに{n, plural, other {{count}件の新しい出店予定}}が見つかりました。承認が必要です：\n\n{list}\n\n確認はこちら：{url}\n\n承認すると、マップに公開されます。\n\nHatchGrabチーム"
+  },
+  "emptySchedule": {
+    "subject": "{truck}の今後の出店予定が見つかりません",
+    "hiName": "{name}様",
+    "intro": "出店スケジュールを確認しましたが、今後の出店予定が見つかりませんでした。",
+    "twoWays": "予定がある場合は、次の2つの方法で追加できます。",
+    "importWay": "<b>{import}</b>：写真やPDFをアップロードするか、スケジュールの文章を貼り付けてください",
+    "manualWay": "<b>{add}</b>：日程を1件ずつ追加してください",
+    "cta": "出店スケジュールを開く →",
+    "breakLine": "お休み中でしたら問題ありません。数週間後に改めて確認します。",
+    "textLink": "出店予定の追加はこちら：{url}"
   }
 }

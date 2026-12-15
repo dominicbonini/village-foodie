@@ -66,6 +66,7 @@
   "noEventSelected": "Chưa chọn sự kiện",
   "selectEvent": "Chọn sự kiện",
   "futureEventSelected": "Đã chọn sự kiện ngày {date}. Đơn sẽ hiện trên màn hình đơn khi sự kiện mở.",
+  "futureEventNote": "Đã chọn một sự kiện sắp tới. Đơn sẽ hiện trên màn hình đơn khi sự kiện mở.",
   "todayNotOpen": "Sự kiện hôm nay — chưa mở nhận đơn. Đơn sẽ được xếp hàng chờ và hiện ra khi bạn mở sự kiện.",
   "eventEnded": "Sự kiện này đã kết thúc — bạn đang thêm đơn sau giờ đóng cửa. Hãy chắc chắn bạn đã chọn đúng sự kiện.",
   "loadingMenu": "Đang tải thực đơn…",

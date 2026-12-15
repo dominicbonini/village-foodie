@@ -1747,6 +1747,7 @@
     "noEventSelected": "Inget arrangement valgt",
     "selectEvent": "Velg arrangement",
     "futureEventSelected": "Arrangementet {date} er valgt. Bestillingene vises på bestillingsskjermen når arrangementet åpner.",
+    "futureEventNote": "Et fremtidig arrangement er valgt. Bestillingene vises på bestillingsskjermen når arrangementet åpner.",
     "todayNotOpen": "Dagens arrangement — ikke åpnet for bestillinger ennå. Bestillingene settes i kø og vises når du åpner arrangementet.",
     "eventEnded": "Dette arrangementet er avsluttet — du legger til en bestilling etter stengetid. Sjekk at du har valgt riktig arrangement.",
     "loadingMenu": "Laster menyen…",
@@ -1804,6 +1805,17 @@
       "signoff": "— HatchGrab-teamet · hatchgrab.com",
       "unknownVenue": "Ukjent sted",
       "text": "Hei!\n\nVi fant {n, plural, one {{count} nytt arrangement} other {{count} nye arrangementer}} i kalenderen din som du må godkjenne:\n\n{list}\n\nSe over dem her: {url}\n\nNår du har godkjent dem, blir de synlige på kartet.\n\n— HatchGrab-teamet"
+    },
+    "emptySchedule": {
+      "subject": "Ingen kommende arrangementer for {truck}",
+      "hiName": "Hei {name}!",
+      "intro": "Vi har sjekket kalenderen din, men fant ingen kommende arrangementer.",
+      "twoWays": "Har du datoer på gang, kan du legge dem til på to måter:",
+      "importWay": "<b>{import}</b> – last opp et bilde eller en PDF, eller lim inn teksten fra kalenderen din",
+      "manualWay": "<b>{add}</b> – legg til datoene dine én om gangen",
+      "cta": "Gå til kalenderen din →",
+      "breakLine": "Tar du en pause, er det helt i orden – vi sjekker igjen om et par uker.",
+      "textLink": "Du kan legge til arrangementer her: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Gleder meg til å se {truck} i gang med salget.} other {Gleder meg til å se matbilen din i gang med salget.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "HatchGrab-kontoen din er klar",
+    "greeting": "Hei,",
+    "ready": "HatchGrab-kontoen din for {truck} er klar.",
+    "button": "Logg inn",
+    "emailLine": "E-post: {email}",
+    "passwordLine": "Midlertidig passord: {password}",
+    "choosePassword": "Du velger ditt eget passord første gang du logger inn.",
+    "noPassword": "Har du glemt det midlertidige passordet? Bruk «{forgot}» på innloggingssiden.",
+    "next": "Neste steg:",
+    "step1": "Sjekk menyen og allergenene.",
+    "step2": "Legg inn når og hvor du selger.",
+    "step3": "Last ned HatchGrab-appen til nettbrettet eller mobilen din: {stores}",
+    "questions": "Har du spørsmål, er det bare å svare på denne e-posten.",
+    "role": "Gründer, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Ikke logget inn",
     "no_operator_record": "Ingen oppføring for matbileier",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Bilde eller PDF",
       "or": "eller",
       "pasteLabel": "Lim inn menytekst",
-      "pastePlaceholder": "Lim inn menyen her — navn på retter, beskrivelser, priser …"
+      "pastePlaceholder": "Lim inn menyen her — navn på retter, beskrivelser, priser …",
+      "addPage": "+ Legg til side",
+      "page": "Side {n}",
+      "onePage": "1 side",
+      "pages": "{n} sider",
+      "maxPages": "Opptil 3 sider",
+      "removePage": "Fjern side {n}"
     },
     "emailLabel": "E-postadressen din",
-    "emailNote": "Vi sender deg en lenke til demoen din på e-post og kan kontakte deg om å sette opp HatchGrab. <link>Personvernerklæring</link>",
-    "marketing": "Send meg tips og nyheter fra HatchGrab innimellom",
     "emailInvalid": "Skriv inn en gyldig e-postadresse."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Legg til kategori",
       "ready": "{count, plural, one {# vare} other {# varer}} klar til å legges til. Fjern haken for dem du ikke vil ha.",
       "noPriceBody": "Sett en pris på hver, eller merk den som gratis – ellers blir den publisert til {zero}. Du kan ikke fortsette før dette er ordnet.",
-      "incomplete": "Skriv inn et navn for å legge til denne varen – tomme rader blir ikke importert."
+      "incomplete": "Skriv inn et navn for å legge til denne varen – tomme rader blir ikke importert.",
+      "alreadyOnMenu": "Allerede på menyen din",
+      "leftOut": "{count, plural, one {# vare utelatt} other {# varer utelatt}}",
+      "show": "Vis",
+      "hide": "Skjul",
+      "newPrice": "ny pris {price}",
+      "updatePrice": "Oppdater prisen",
+      "newCategory": "ny",
+      "similarTo": "Ligner på {name} på menyen din"
     },
     "extras": {
       "introSetup": "Noen retter kan settes opp som <b>én vare kunden tilpasser</b> eller beholdes som <b>separate retter</b>. Velg hvordan hver skal vises. Du kan endre dette senere.",
@@ -4140,6 +4180,7 @@
       "view": "Vis QR-kode",
       "lockedTitle": "QR-koder med logo er slått av for matbilen din",
       "lockedBody": "QR-koder med logo er slått av for matbilen din. Standard QR-kode fungerer helt likt for kundene – forskjellen er logoen i midten.",
+      "planLockedNote": "Koder du allerede har skrevet ut, fungerer fortsatt – de åpner den samme bestillingssiden.",
       "imageAlt": "QR-kode for bestilling",
       "download": "Last ned PNG",
       "buildFailed": "Det kunne ikke lages akkurat nå. Prøv igjen om litt.",
@@ -6789,6 +6830,7 @@
       "withNote": "{word}, {note}",
       "soon": "kommer snart",
       "fromPlan": "fra {plan}",
+      "fromPlanNote": "fra {plan}; {note}",
       "perCardPayment": "{fee} per kortbetaling",
       "trial": "{months, plural, one {# måned} other {# måneder}} gratis",
       "setupFee": "{price} én gang",
@@ -7205,8 +7247,8 @@
     "heading": "Demoen din er klar",
     "intro": "Her er lenken til demoen vi lagde av menyen din. Bestill fra den som en av kundene dine, og se bestillingen komme inn i oversikten din. Ingen innlogging nødvendig – bare trykk på den.",
     "button": "Åpne demoen min",
-    "deletion": "Dette er en demo, så vi tar ikke vare på den: Vi sletter den, og menyen du lastet opp, den {date}. Vil du beholde menyen din, trykker du på «Start gratis, behold menyen min» i demoen før den slettes.",
-    "deletionSoon": "Dette er en demo, så vi tar ikke vare på den: Vi sletter den, og menyen du lastet opp, etter 24 timer. Vil du beholde menyen din, trykker du på «Start gratis, behold menyen min» i demoen før den slettes."
+    "deletionOn": "Dette er en demo, så vi tar ikke vare på den: Vi sletter den, og menyen du lastet opp, den {date}. Vil du beholde menyen din, trykker du på «Start gratis» i demoen før den slettes.",
+    "deletionWeek": "Dette er en demo, så vi tar ikke vare på den: Vi sletter den, og menyen du lastet opp, etter 7 dager. Vil du beholde menyen din, trykker du på «Start gratis» i demoen før den slettes."
   },
   "demoFollowup": {
     "subject": "Takk for at du prøvde HatchGrab",
@@ -7218,18 +7260,11 @@
     "stop": "Svar «stopp», så sender jeg deg ikke flere e-poster."
   },
   "demoWalk": {
-    "paymentPanel": "Her betaler kundene",
     "defaultName": "Alex",
-    "thatsIt": "Det var det",
-    "startFree": "{months, plural, =0 {Start gratis, behold menyen min} one {Start gratis i # måned, behold menyen min} other {Start gratis i # måneder, behold menyen min}}",
     "tryAnother": "Prøv en bestilling til",
-    "barOrder": "Legg inn en bestilling",
-    "barArrives": "Se den i oversikten din",
-    "barReady": "Merk den som klar",
     "phoneLabel": "Kundens mobil",
     "kitchenLabel": "Oversikten din",
     "phoneReadyTitle": "Bestillingen er klar",
-    "bandStart": "Start gratis, behold menyen min",
     "orderAgain": "Bestill igjen",
     "loading": "Gjør klar demoen din…",
     "goneTitle": "Denne demoen er avsluttet",
@@ -7237,8 +7272,6 @@
     "failed": "Noe gikk galt. Prøv igjen.",
     "backToMenu": "Tilbake til menyen",
     "namePlaceholder": "Alex",
-    "noOrders": "Ingen bestillinger ennå",
-    "boardGuide": "Bestillingen din er her. Trykk på {button} for å fullføre.",
     "questions": "Spørsmål?",
     "askTitle": "Still et spørsmål",
     "askPlaceholder": "Spørsmålet ditt",
@@ -7246,7 +7279,15 @@
     "askReply": "Jeg svarer på e-post.",
     "askSent": "Sendt. Jeg svarer på e-post.",
     "endedTitle": "Denne serveringen er over",
-    "startNew": "Start en ny servering"
+    "startNew": "Start en ny servering",
+    "customerView": "Kundevisning",
+    "yourScreen": "Skjermen din",
+    "bannerStart": "Start gratis →",
+    "systemReady": "Bestillingssystemet ditt er klart",
+    "startFreeMonths": "{months, plural, =0 {Start gratis} one {Start gratis – # måned gratis} other {Start gratis – # måneder gratis}}",
+    "emailLink": "Send meg lenken på e-post",
+    "linkSent": "Sendt",
+    "waitingFirst": "Venter på den første bestillingen din"
   },
   "errorPage": {
     "notFoundTitle": "Fant ikke siden",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Salgsarkivet ditt for {period} er klart",
     "body": "HatchGrab-salgsarkivet ditt for {period} er klart. Last det ned her: {link} (lenken virker i 7 dager). Ta vare på en kopi: i noen land, for eksempel Frankrike, må salgsdata oppbevares i 10 år. Arkivets fingeravtrykk: {hash}. Du trenger ikke gjøre noe mer."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Hjelp",
+      "menu": "Meny"
+    },
+    "hero": {
+      "pillOrdering": "Nettbestilling",
+      "pillSlots": "Hentetider",
+      "pillKitchen": "Styr på kjøkkenet",
+      "subtitle": "La kundene forhåndsbestille og velge hentetid, og behold kontrollen – uansett hvor du står.",
+      "devicesLabel": "En kunde bestiller en Margherita på telefonen, og den dukker opp på nettbrettet på kjøkkenet.",
+      "today": "I dag",
+      "place": "Torget",
+      "sides": "Tilbehør",
+      "pizzas": "Pizzaer",
+      "dish": {
+        "garlicBread": "Hvitløksbrød",
+        "pepperoni": "Pepperoni",
+        "veggie": "Vegetar",
+        "special": "Husets spesial",
+        "fourCheese": "Fire oster",
+        "margherita": "Margherita"
+      },
+      "desc": {
+        "garlicBread": "Med mozzarella",
+        "pepperoni": "Sterk pepperoni, mozzarella",
+        "veggie": "Paprika, løk, oliven",
+        "special": "Skinke og sjampinjong",
+        "fourCheese": "Mozzarella, cheddar, blåmuggost, geitost",
+        "margherita": "Fersk tomat, mozzarella, basilikum"
+      },
+      "photoAlt": "Pizza Margherita",
+      "placed": "Bestilling lagt inn ✓"
+    },
+    "strip": {
+      "label": "Hva HatchGrab gjør",
+      "devicesLine": "Telefon, nettbrett, PC eller betalingsterminal",
+      "paidTitle": "Betalt rett til deg",
+      "paidLine": "Kortbetalinger går til din egen konto",
+      "setupTitle": "Klar på få minutter",
+      "setupLine": "Ta bilde av menyen og kom i gang",
+      "offlineLine": "Bestilling pauses automatisk",
+      "setupFastTitle": "Klar på 15 minutter",
+      "setupFastLine": "Ta bilde av menyen og begynn å ta imot bestillinger.",
+      "paidUpfrontTitle": "Betalt på forhånd",
+      "paidUpfrontLine": "Kortbetalinger går rett til kontoen din.",
+      "orderAheadTitle": "Bestillinger før du åpner",
+      "orderAheadLine": "Kundene bestiller på forhånd, så du har travelt fra første minutt.",
+      "socialTitle": "Automatiser sosiale medier",
+      "socialLine": "Klart til å poste, hver uke eller hver dag",
+      "whatsappLine": "Svarer mens du er på farten"
+    },
+    "ordering": {
+      "eyebrow": "For livet på veien",
+      "heading": "Laget for <o>matbiler,</o> ikke restauranter.",
+      "photoAlt": "Kunder i kø ved serveringsluken på en matbil",
+      "queuePhotoAlt": "Kunder i kø ved serveringsluken på en matbil"
+    },
+    "does": {
+      "heading": "Gjør <o>bestillingen</o> enkel for <o>kundene dine.</o>",
+      "subtitle": "Gi kundene friheten til å bla i menyen din, bestille på forhånd og velge en hentetid som passer dem. HatchGrab gjør det enklere for kundene å bestille og hjelper matbileiere med å drive serveringen smidigere.",
+      "capacityLine": "{nBox} {count, plural, one {pizza} other {pizzaer}} per {mBox} {minutes, plural, one {minutt} other {minutter}}",
+      "laptop": "Bærbar PC",
+      "tablet": "Nettbrett",
+      "phone": "Telefon",
+      "cardMachine": "Betalingsterminal",
+      "thisWeek": "denne uken",
+      "placeStation": "Stasjonsveien",
+      "placeFarmers": "Bondens marked",
+      "shareTo": "Del på",
+      "question": "«Hvor står dere i kveld?»",
+      "reply": "{place}, {from} til {to}. Vi ses!",
+      "whatsappText": "WhatsApp-meldingene dine blir besvart mens du kjører til standplassen eller står ved grillen, ut fra din egen meny og kalender.",
+      "signalLost": "Ingen dekning",
+      "selected": "valgt",
+      "full": "fullt"
+    },
+    "chalkboard": {
+      "eyebrow": "KONVERTERING PÅ 60 SEKUNDER",
+      "heading": "Se menyen din live før du registrerer deg for noe som helst.",
+      "subtitle": "Ikke skriv inn rettene én etter én. Slipp et bilde av menyen din her.",
+      "dropLead": "Dra bildet av menyen din hit",
+      "boardTitle": "MENY",
+      "cardTitle": "Menyen din",
+      "photoLabel": "FOTO",
+      "cameraLabel": "En telefon tar bilde av krittavla og viser den som en meny kundene kan bestille fra",
+      "dish": {
+        "burger": "Klassisk burger",
+        "fries": "Pommes med topping",
+        "tacos": "Tacotrio",
+        "cornDog": "Corndog",
+        "wrap": "Halloumiwrap",
+        "onionRings": "Løkringer",
+        "churros": "Churrosbiter",
+        "milkshake": "Milkshake"
+      }
+    },
+    "choosePhoto": "Velg bilde",
+    "closing": {
+      "heading": "Prøv med din <o>egen meny</o>",
+      "line": "Se menyen din i bruk på under 60 sekunder. Ingen registrering. Ingen kort.",
+      "question": "Har du et spørsmål?",
+      "questionLink": "Send oss en melding"
+    },
+    "upload": {
+      "lead": "Se den som en bestillingsside på under 60 sekunder.",
+      "modePhoto": "Bilde eller PDF",
+      "modePaste": "Lim inn tekst",
+      "modeLabel": "Slik legger du til menyen",
+      "dragHere": "eller dra den hit",
+      "pastePlaceholder": "Lim inn menyen her — retter og priser",
+      "privacy": "Personvernerklæring"
+    },
+    "more": {
+      "eyebrow": "Alt annet du trenger",
+      "heading": "<o>Mer enn</o> bare nettbestilling.",
+      "line": "Lager, arrangementer, ansatte og papirarbeid, alt på ett sted.",
+      "stockTitle": "Lagerstyring",
+      "stockText": "Angi et antall. Når en rett er utsolgt, kan ikke kundene bestille den.",
+      "dealsTitle": "Måltider og tillegg",
+      "dealsText": "Sett sammen retter til måltider og tilby ekstra i kassen.",
+      "eventsTitle": "Festivalpriser og private arrangementer",
+      "eventsText": "Sett egne priser for festivaler. Gi private arrangementer egen bestillingslenke og QR-kode.",
+      "printingTitle": "Utskrift av kjøkkenbonger",
+      "printingText": "Skriv ut bestillinger på din egen Bluetooth- eller kablede skriver.",
+      "staffText": "Alle får sin egen innlogging. Alle skjermer holdes synkronisert.",
+      "profitTitle": "Fortjeneste og rapporter",
+      "profitText": "Se hva du tjente på hver standplass. Rapporter klare for regnskapsføreren din.",
+      "importsTitle": "Automatisk import av kalender",
+      "importsText": "Datoer på nettsiden din? Vi finner og importerer dem, så du slipper å skrive dem to ganger. Du bare godkjenner.",
+      "certificatesTitle": "Sertifikater og påminnelser",
+      "certificatesText": "Ha sertifikatene dine samlet på ett sted. Få en påminnelse før de utløper, og send dem til festivalarrangører med ett trykk.",
+      "link": "Utforsk alle funksjoner →"
+    },
+    "features": {
+      "trialNote": "🎁 Den gratis prøveperioden på {months, plural, one {# måned} other {# måneder}} inkluderer alt.",
+      "trialLine": "Den gratis prøveperioden på {months, plural, one {# måned} other {# måneder}} inkluderer alt.",
+      "perMonth": "per måned",
+      "soon": "Snart",
+      "hint": "Trykk på en funksjon for å se hva den gjør.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Svar på Messenger og Instagram"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Prøv alt gratis i # måned. Velg deretter abonnementet som passer deg.} other {Prøv alt gratis i # måneder. Velg deretter abonnementet som passer deg.}}",
+      "noCard": "Ikke behov for kort for å komme i gang."
+    },
+    "testimonial": {
+      "quoted": "«{quote}»"
+    }
   }
 }

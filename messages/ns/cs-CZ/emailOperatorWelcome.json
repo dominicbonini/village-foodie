@@ -1,0 +1,16 @@
+{
+  "subject": "Váš účet HatchGrab je připraven",
+  "greeting": "Dobrý den,",
+  "ready": "Váš účet HatchGrab pro {truck} je připraven.",
+  "button": "Přihlásit se",
+  "emailLine": "E-mail: {email}",
+  "passwordLine": "Dočasné heslo: {password}",
+  "choosePassword": "Při prvním přihlášení si zvolíte vlastní heslo.",
+  "noPassword": "Zapomněli jste dočasné heslo? Na přihlašovací stránce použijte „{forgot}“.",
+  "next": "Co dál:",
+  "step1": "Zkontrolujte jídelní lístek a alergeny.",
+  "step2": "Doplňte, kdy a kde prodáváte.",
+  "step3": "Stáhněte si aplikaci HatchGrab do tabletu nebo telefonu: {stores}",
+  "questions": "S jakýmikoli dotazy stačí odpovědět na tento e-mail.",
+  "role": "Zakladatel, HatchGrab"
+}

@@ -1747,6 +1747,7 @@
     "noEventSelected": "Nuk është zgjedhur asnjë event",
     "selectEvent": "Zgjidh eventin",
     "futureEventSelected": "U zgjodh eventi i datës {date}. Porositë do të shfaqen në ekranin e porosive kur të hapet eventi.",
+    "futureEventNote": "U zgjodh një event i ardhshëm. Porositë do të shfaqen në ekranin e porosive kur të hapet eventi.",
     "todayNotOpen": "Eventi i sotëm — ende i pahapur për porosi. Porositë do të vendosen në radhë dhe do të shfaqen kur ta hapni eventin.",
     "eventEnded": "Ky event ka përfunduar — po shtoni një porosi pas mbylljes. Sigurohuni që keni zgjedhur eventin e duhur.",
     "loadingMenu": "Po ngarkohet menuja…",
@@ -1804,6 +1805,17 @@
       "signoff": "— Ekipi i HatchGrab · hatchgrab.com",
       "unknownVenue": "Vend i panjohur",
       "text": "Përshëndetje,\n\nGjetëm në orarin tuaj {n, plural, one {{count} event të ri që kërkon miratimin tuaj} other {{count} evente të reja që kërkojnë miratimin tuaj}}:\n\n{list}\n\nRishikoni këtu: {url}\n\nPas miratimit, eventet do të shfaqen në hartë.\n\n— Ekipi i HatchGrab"
+    },
+    "emptySchedule": {
+      "subject": "Asnjë event i ardhshëm për {truck}",
+      "hiName": "Përshëndetje, {name},",
+      "intro": "E kontrolluam orarin tuaj, por nuk gjetëm asnjë event të ardhshëm.",
+      "twoWays": "Nëse keni data në plan, mund t’i shtoni në dy mënyra:",
+      "importWay": "<b>{import}</b> – ngarkoni një foto ose PDF, ose ngjitni tekstin e orarit",
+      "manualWay": "<b>{add}</b> – shtoni datat tuaja një nga një",
+      "cta": "Shko te orari →",
+      "breakLine": "Nëse po bëni pushim, s’ka problem – do ta kontrollojmë sërish pas disa javësh.",
+      "textLink": "Eventet mund t’i shtoni këtu: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Mezi pres ta shoh në punë food truck-un {truck}.} other {Mezi pres ta shoh në punë food truck-un tuaj.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "Llogaria juaj në HatchGrab është gati",
+    "greeting": "Përshëndetje,",
+    "ready": "Llogaria juaj në HatchGrab për {truck} është gati.",
+    "button": "Hyr",
+    "emailLine": "Email: {email}",
+    "passwordLine": "Fjalëkalimi i përkohshëm: {password}",
+    "choosePassword": "Herën e parë që hyni, do të zgjidhni fjalëkalimin tuaj.",
+    "noPassword": "E keni harruar fjalëkalimin e përkohshëm? Përdorni „{forgot}” në faqen e hyrjes.",
+    "next": "Hapat e radhës:",
+    "step1": "Kontrolloni menunë dhe alergjenët.",
+    "step2": "Shtoni kur dhe ku shisni.",
+    "step3": "Shkarkoni aplikacionin HatchGrab për tabletin ose telefonin tuaj: {stores}",
+    "questions": "Për çdo pyetje, thjesht përgjigjuni këtij email-i.",
+    "role": "Themelues, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Nuk keni hyrë",
     "no_operator_record": "Nuk ka regjistër operatori",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Imazh ose PDF",
       "or": "ose",
       "pasteLabel": "Ngjit tekstin e menusë",
-      "pastePlaceholder": "Ngjitni menunë këtu — emrat e artikujve, përshkrimet, çmimet..."
+      "pastePlaceholder": "Ngjitni menunë këtu — emrat e artikujve, përshkrimet, çmimet...",
+      "addPage": "+ Shto faqe",
+      "page": "Faqja {n}",
+      "onePage": "1 faqe",
+      "pages": "{n} faqe",
+      "maxPages": "Deri në 3 faqe",
+      "removePage": "Hiq faqen {n}"
     },
     "emailLabel": "Email-i juaj",
-    "emailNote": "Do t’ju dërgojmë me email një lidhje për demon tuaj dhe mund t’ju kontaktojmë për konfigurimin e HatchGrab. <link>Politika e privatësisë</link>",
-    "marketing": "Më dërgoni herë pas here këshilla dhe lajme nga HatchGrab",
     "emailInvalid": "Ju lutemi shkruani një adresë email-i të vlefshme."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Shto kategori",
       "ready": "{count, plural, one {# artikull gati} other {# artikuj gati}} për t’u shtuar. Hiqni shenjën nga ata që nuk i doni.",
       "noPriceBody": "Vendosni një çmim për secilin ose shënojeni falas — përndryshe do të publikohej me {zero}. Nuk mund të vazhdoni derisa t’i rregulloni.",
-      "incomplete": "Shkruani një emër për ta shtuar këtë artikull — rreshtat bosh nuk importohen."
+      "incomplete": "Shkruani një emër për ta shtuar këtë artikull — rreshtat bosh nuk importohen.",
+      "alreadyOnMenu": "Është tashmë në menunë tuaj",
+      "leftOut": "{count, plural, one {# artikull i lënë jashtë} other {# artikuj të lënë jashtë}}",
+      "show": "Shfaq",
+      "hide": "Fshih",
+      "newPrice": "çmim i ri {price}",
+      "updatePrice": "Përditëso çmimin",
+      "newCategory": "e re",
+      "similarTo": "Ngjan me {name} në menunë tuaj"
     },
     "extras": {
       "introSetup": "Disa pjata mund të konfigurohen si <b>një artikull i personalizueshëm</b> ose të mbahen si <b>pjata më vete</b>. Zgjidhni si të shfaqet secila. Mund ta ndryshoni më vonë.",
@@ -4140,6 +4180,7 @@
       "view": "Shiko kodin QR",
       "lockedTitle": "Kodet me logo janë çaktivizuar për food truck-un tuaj",
       "lockedBody": "Kodet me logo janë çaktivizuar për food truck-un tuaj. Kodi juaj QR standard funksionon njësoj për klientët — ndryshimi është vetëm logoja në mes.",
+      "planLockedNote": "Kodet që keni printuar tashmë vazhdojnë të funksionojnë — hapin të njëjtën faqe porosish.",
       "imageAlt": "Kodi QR për porosi",
       "download": "Shkarko PNG",
       "buildFailed": "Nuk u krijua dot tani. Provoni sërish pas pak.",
@@ -6858,6 +6899,7 @@
       "withNote": "{word}, {note}",
       "soon": "së shpejti",
       "fromPlan": "nga paketa {plan}",
+      "fromPlanNote": "nga paketa {plan}; {note}",
       "perCardPayment": "{fee} për pagesë me kartë",
       "trial": "{months, plural, one {# muaj} other {# muaj}} falas",
       "setupFee": "{price} njëherësh",
@@ -7205,8 +7247,8 @@
     "heading": "Demoja juaj është gati",
     "intro": "Ja lidhja për demon që ndërtuam nga menuja juaj. Porositni prej saj si një nga klientët tuaj, pastaj shikoni si mbërrin porosia në panelin tuaj. Nuk nevojitet hyrje — thjesht prekni lidhjen.",
     "button": "Hap demon time",
-    "deletion": "Kjo është një demo, ndaj nuk e mbajmë: do ta fshijmë, bashkë me menunë që ngarkuat, më {date}. Për ta mbajtur menunë tuaj, prekni “Fillo falas, ruaj menunë time” në demo para se të fshihet.",
-    "deletionSoon": "Kjo është një demo, ndaj nuk e mbajmë: do ta fshijmë, bashkë me menunë që ngarkuat, pas 24 orësh. Për ta mbajtur menunë tuaj, prekni “Fillo falas, ruaj menunë time” në demo para se të fshihet."
+    "deletionOn": "Kjo është një demo, ndaj nuk e mbajmë: do ta fshijmë, bashkë me menunë që ngarkuat, më {date}. Për ta mbajtur menunë tuaj, prekni “Fillo falas” në demo para se të fshihet.",
+    "deletionWeek": "Kjo është një demo, ndaj nuk e mbajmë: do ta fshijmë, bashkë me menunë që ngarkuat, pas 7 ditësh. Për ta mbajtur menunë tuaj, prekni “Fillo falas” në demo para se të fshihet."
   },
   "demoFollowup": {
     "subject": "Faleminderit që provuat HatchGrab",
@@ -7218,18 +7260,11 @@
     "stop": "Përgjigjuni me “stop” dhe nuk do t’ju shkruaj më."
   },
   "demoWalk": {
-    "paymentPanel": "Klientët paguajnë këtu",
     "defaultName": "Andi",
-    "thatsIt": "Kaq ishte",
-    "startFree": "{months, plural, =0 {Fillo falas, ruaj menunë time} one {Fillo falas për # muaj, ruaj menunë time} other {Fillo falas për # muaj, ruaj menunë time}}",
     "tryAnother": "Provo një porosi tjetër",
-    "barOrder": "Bëj një porosi",
-    "barArrives": "Shikoje në panelin tuaj",
-    "barReady": "Shënoje gati",
     "phoneLabel": "Telefoni i klientit",
     "kitchenLabel": "Paneli juaj",
     "phoneReadyTitle": "Porosia është gati",
-    "bandStart": "Fillo falas, ruaj menunë time",
     "orderAgain": "Porosit sërish",
     "loading": "Po përgatitet demoja juaj…",
     "goneTitle": "Kjo demo ka përfunduar",
@@ -7237,8 +7272,6 @@
     "failed": "Diçka shkoi keq. Provoni përsëri.",
     "backToMenu": "Kthehu te menuja",
     "namePlaceholder": "Andi",
-    "noOrders": "Ende pa porosi",
-    "boardGuide": "Porosia juaj është këtu. Prekni {button} për të përfunduar.",
     "questions": "Pyetje?",
     "askTitle": "Bëni një pyetje",
     "askPlaceholder": "Pyetja juaj",
@@ -7246,7 +7279,15 @@
     "askReply": "Do t’ju përgjigjem me email.",
     "askSent": "U dërgua. Do t’ju përgjigjem me email.",
     "endedTitle": "Ky shërbim ka përfunduar",
-    "startNew": "Fillo një shërbim të ri"
+    "startNew": "Fillo një shërbim të ri",
+    "customerView": "Pamja e klientit",
+    "yourScreen": "Ekrani juaj",
+    "bannerStart": "Fillo falas →",
+    "systemReady": "Sistemi juaj i porosive është gati",
+    "startFreeMonths": "{months, plural, =0 {Fillo falas} one {Fillo falas – # muaj falas} other {Fillo falas – # muaj falas}}",
+    "emailLink": "Ma dërgo lidhjen me email",
+    "linkSent": "U dërgua",
+    "waitingFirst": "Në pritje të porosisë suaj të parë"
   },
   "errorPage": {
     "notFoundTitle": "Faqja nuk u gjet",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Arkivi juaj i shitjeve për {period} është gati",
     "body": "Arkivi juaj i shitjeve në HatchGrab për {period} është gati. Shkarkojeni këtu: {link} (lidhja vlen për 7 ditë). Ruani një kopje: në disa vende, si në Francë, të dhënat e shitjeve duhet të ruhen për 10 vjet. Gjurma digjitale e arkivit: {hash}. Nuk keni nevojë të bëni asgjë tjetër."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Ndihmë",
+      "menu": "Menu"
+    },
+    "hero": {
+      "pillOrdering": "Porosi online",
+      "pillSlots": "Orët e marrjes",
+      "pillKitchen": "Kontroll i kuzhinës",
+      "subtitle": "Lërini klientët të porositin paraprakisht, të zgjedhin orën e marrjes dhe t’ju ndihmojnë të keni gjithçka nën kontroll — kudo që të jeni.",
+      "devicesLabel": "Një klient porosit një pica Margarita në telefon dhe ajo shfaqet në tabletin e kuzhinës.",
+      "today": "Sot",
+      "place": "Sheshi i Tregut",
+      "sides": "Garnitura",
+      "pizzas": "Pica",
+      "dish": {
+        "garlicBread": "Bukë me hudhër",
+        "pepperoni": "Peperoni",
+        "veggie": "Vegjetariane",
+        "special": "Speciale",
+        "fourCheese": "Katër djathëra",
+        "margherita": "Margarita"
+      },
+      "desc": {
+        "garlicBread": "Me mocarela",
+        "pepperoni": "Peperoni pikante, mocarela",
+        "veggie": "Speca, qepë, ullinj",
+        "special": "Proshutë dhe kërpudha",
+        "fourCheese": "Mocarela, çedar, djathë blu, djathë dhie",
+        "margherita": "Domate të freskëta, mocarela, borzilok"
+      },
+      "photoAlt": "Pica Margarita",
+      "placed": "Porosia u dërgua ✓"
+    },
+    "strip": {
+      "label": "Çfarë bën HatchGrab",
+      "devicesLine": "Telefon, tablet, laptop ose terminal POS",
+      "paidTitle": "Paratë direkt te ju",
+      "paidLine": "Pagesat me kartë shkojnë në llogarinë tuaj",
+      "setupTitle": "Gati për pak minuta",
+      "setupLine": "Fotografoni menunë dhe merrni porosi",
+      "offlineLine": "Porositë vihen në pauzë automatikisht",
+      "setupFastTitle": "Gati për 15 minuta",
+      "setupFastLine": "Fotografoni menunë dhe filloni të merrni porosi.",
+      "paidUpfrontTitle": "Paguar paraprakisht",
+      "paidUpfrontLine": "Pagesat me kartë shkojnë direkt në llogarinë tuaj.",
+      "orderAheadTitle": "Porosi para se të hapni",
+      "orderAheadLine": "Klientët porosisin paraprakisht, ndaj keni punë që nga minuta e parë.",
+      "socialTitle": "Automatizoni rrjetet sociale",
+      "socialLine": "Gati për postim, çdo javë ose çdo ditë",
+      "whatsappLine": "Përgjigjet ndërsa jeni në rrugë"
+    },
+    "ordering": {
+      "eyebrow": "Për jetën në rrugë",
+      "heading": "Ndërtuar për <o>food truck-et,</o> jo për restorantet.",
+      "photoAlt": "Klientë në radhë te dritarja e shërbimit të një food truck-u",
+      "queuePhotoAlt": "Klientë në radhë te dritarja e shërbimit të një food truck-u"
+    },
+    "does": {
+      "heading": "Bëjeni <o>porosinë</o> të thjeshtë për <o>klientët tuaj.</o>",
+      "subtitle": "U jepni klientëve lirinë të shfletojnë menunë tuaj, të porositin paraprakisht dhe të zgjedhin një orë marrjeje që u përshtatet. HatchGrab ua lehtëson porositjen klientëve dhe i ndihmon pronarët e food truck-eve ta menaxhojnë shërbimin më lehtë.",
+      "capacityLine": "{nBox} {count, plural, one {pica} other {pica}} çdo {mBox} {minutes, plural, one {minutë} other {minuta}}",
+      "laptop": "Laptop",
+      "tablet": "Tablet",
+      "phone": "Telefon",
+      "cardMachine": "Terminal POS",
+      "thisWeek": "këtë javë",
+      "placeStation": "Rruga e Stacionit",
+      "placeFarmers": "Tregu i fermerëve",
+      "shareTo": "Ndaj në",
+      "question": "“Ku jeni sonte?”",
+      "reply": "{place}, nga {from} deri në {to}. Shihemi atje!",
+      "whatsappText": "Mesazhet tuaja në WhatsApp marrin përgjigje ndërsa jeni rrugës për te vendi i shitjes ose te skara, me menunë dhe orarin tuaj.",
+      "signalLost": "Nuk ka sinjal",
+      "selected": "e zgjedhur",
+      "full": "e plotë"
+    },
+    "chalkboard": {
+      "eyebrow": "KONVERTIM I MENJËHERSHËM NË 60 SEKONDA",
+      "heading": "Shikoni menunë tuaj në veprim para se të regjistroheni diku.",
+      "subtitle": "Mos i shkruani pjatat një nga një. Lëshoni një foto të menusë suaj pikërisht këtu.",
+      "dropLead": "Tërhiqni këtu foton e menusë",
+      "boardTitle": "MENU",
+      "cardTitle": "Menuja juaj",
+      "photoLabel": "FOTO",
+      "cameraLabel": "Një telefon fotografon tabelën dhe e shfaq si menu nga e cila klientët mund të porositin",
+      "dish": {
+        "burger": "Burger klasik",
+        "fries": "Patate speciale",
+        "tacos": "Tre tako",
+        "cornDog": "Korn dog",
+        "wrap": "Tortilla me hallumi",
+        "onionRings": "Rrathë qepe",
+        "churros": "Mini çuros",
+        "milkshake": "Milkshake"
+      }
+    },
+    "choosePhoto": "Zgjidh foton",
+    "closing": {
+      "heading": "Provojeni me <o>menunë tuaj</o>",
+      "line": "Shikoni menunë tuaj në punë për më pak se 60 sekonda. Pa regjistrim. Pa kartë.",
+      "question": "Keni një pyetje?",
+      "questionLink": "Na dërgoni një mesazh"
+    },
+    "upload": {
+      "lead": "Shikojeni si faqe porosish për më pak se 60 sekonda.",
+      "modePhoto": "Foto ose PDF",
+      "modePaste": "Ngjit tekst",
+      "modeLabel": "Si ta shtoni menunë",
+      "dragHere": "ose tërhiqeni këtu",
+      "pastePlaceholder": "Ngjitni menunë këtu — pjatat dhe çmimet",
+      "privacy": "Politika e privatësisë"
+    },
+    "more": {
+      "eyebrow": "Çdo gjë tjetër që ju duhet",
+      "heading": "<o>Më shumë se</o> thjesht porosi online.",
+      "line": "Stoku, eventet, stafi dhe dokumentet, të gjitha në një vend.",
+      "stockTitle": "Kontrolli i stokut",
+      "stockText": "Vendosni një sasi. Kur një pjatë mbaron, klientët nuk mund ta porosisin më.",
+      "dealsTitle": "Menu kombo dhe shtesa",
+      "dealsText": "Bashkoni pjata në paketa dhe ofroni shtesa në pagesë.",
+      "eventsTitle": "Çmime festivali & evente private",
+      "eventsText": "Vendosni çmimet tuaja për festivalet. Eventet private marrin lidhjen e tyre të porosive dhe kodin QR.",
+      "printingTitle": "Printimi i tiketave të kuzhinës",
+      "printingText": "Printoni porositë në printerin tuaj Bluetooth ose me kabllo.",
+      "staffText": "Secili merr hyrjen e vet. Çdo ekran mbetet i sinkronizuar.",
+      "profitTitle": "Fitimi dhe raportet",
+      "profitText": "Shikoni sa fituat në çdo vend shitjeje. Raporte gati për kontabilistin tuaj.",
+      "importsTitle": "Importim automatik i orarit",
+      "importsText": "Datat janë në faqen tuaj të internetit? I gjejmë dhe i importojmë, që të mos i shkruani dy herë. Ju vetëm konfirmoni.",
+      "certificatesTitle": "Certifikata dhe kujtesa",
+      "certificatesText": "Mbani certifikatat në një vend. Merrni kujtesë para se të skadojnë dhe dërgojuani organizatorëve të festivaleve me një prekje.",
+      "link": "Shikoni të gjitha funksionet →"
+    },
+    "features": {
+      "trialNote": "🎁 Prova juaj falas prej {months, plural, one {# muaji} other {# muajsh}} përfshin gjithçka.",
+      "trialLine": "Prova juaj falas prej {months, plural, one {# muaji} other {# muajsh}} përfshin gjithçka.",
+      "perMonth": "në muaj",
+      "soon": "Së shpejti",
+      "hint": "Prekni një funksion për të parë çfarë bën.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Përgjigje: Messenger dhe Instagram"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Provoni gjithçka falas për # muaj. Pastaj zgjidhni paketën që ju përshtatet.} other {Provoni gjithçka falas për # muaj. Pastaj zgjidhni paketën që ju përshtatet.}}",
+      "noCard": "Nuk nevojitet kartë për të filluar."
+    },
+    "testimonial": {
+      "quoted": "“{quote}”"
+    }
   }
 }

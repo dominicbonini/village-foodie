@@ -1747,6 +1747,7 @@
     "noEventSelected": "Nenhum evento selecionado",
     "selectEvent": "Selecionar evento",
     "futureEventSelected": "Evento de {date} selecionado. As encomendas aparecem no ecrã de encomendas quando o evento abrir.",
+    "futureEventNote": "Evento futuro selecionado. As encomendas aparecem no ecrã de encomendas quando o evento abrir.",
     "todayNotOpen": "Evento de hoje — ainda não está aberto a encomendas. As encomendas ficam em fila e visíveis quando abrir o evento.",
     "eventEnded": "Este evento já terminou — está a adicionar uma encomenda depois do fecho. Confirme que selecionou o evento certo.",
     "loadingMenu": "A carregar a ementa…",
@@ -1804,6 +1805,17 @@
       "signoff": "— A equipa HatchGrab · hatchgrab.com",
       "unknownVenue": "Local desconhecido",
       "text": "Olá,\n\nEncontrámos {n, plural, one {{count} novo evento} other {{count} novos eventos}} na sua agenda que precisam da sua aprovação:\n\n{list}\n\nReveja-os em: {url}\n\nAssim que os aprovar, ficam visíveis no mapa.\n\n— A equipa HatchGrab"
+    },
+    "emptySchedule": {
+      "subject": "Não há eventos futuros para {truck}",
+      "hiName": "Olá, {name},",
+      "intro": "Verificámos a sua agenda, mas não encontrámos eventos futuros.",
+      "twoWays": "Se tem datas previstas, pode adicioná-las de duas formas:",
+      "importWay": "<b>{import}</b> — carregue uma fotografia ou um PDF, ou cole o texto da sua agenda",
+      "manualWay": "<b>{add}</b> — adicione as suas datas uma a uma",
+      "cta": "Ir para a sua agenda →",
+      "breakLine": "Se está a fazer uma pausa, não há problema — voltaremos a verificar dentro de duas semanas.",
+      "textLink": "Pode adicionar eventos aqui: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Estou ansioso por ver {truck} a vender.} other {Estou ansioso por ver o seu food truck a vender.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "A sua conta HatchGrab está pronta",
+    "greeting": "Olá,",
+    "ready": "A sua conta HatchGrab para {truck} está pronta.",
+    "button": "Iniciar sessão",
+    "emailLine": "Email: {email}",
+    "passwordLine": "Palavra-passe temporária: {password}",
+    "choosePassword": "Vai escolher a sua própria palavra-passe quando iniciar sessão pela primeira vez.",
+    "noPassword": "Esqueceu-se da palavra-passe temporária? Use “{forgot}” na página de início de sessão.",
+    "next": "Próximos passos:",
+    "step1": "Verifique a sua ementa e os alergénios.",
+    "step2": "Indique quando e onde vende.",
+    "step3": "Instale a app HatchGrab no seu tablet ou telemóvel: {stores}",
+    "questions": "Se tiver alguma dúvida, basta responder a este email.",
+    "role": "Fundador, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Sessão não iniciada",
     "no_operator_record": "Sem registo de operador",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Imagem ou PDF",
       "or": "ou",
       "pasteLabel": "Colar texto da ementa",
-      "pastePlaceholder": "Cole aqui a sua ementa — nomes dos artigos, descrições, preços…"
+      "pastePlaceholder": "Cole aqui a sua ementa — nomes dos artigos, descrições, preços…",
+      "addPage": "+ Adicionar página",
+      "page": "Página {n}",
+      "onePage": "1 página",
+      "pages": "{n} páginas",
+      "maxPages": "Até 3 páginas",
+      "removePage": "Remover a página {n}"
     },
     "emailLabel": "O seu email",
-    "emailNote": "Vamos enviar-lhe por email um link para a sua demonstração e poderemos contactá-lo sobre a configuração do HatchGrab. <link>Política de privacidade</link>",
-    "marketing": "Enviem-me ocasionalmente dicas e novidades do HatchGrab",
     "emailInvalid": "Introduza um endereço de email válido."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Adicionar categoria",
       "ready": "{count, plural, one {# artigo pronto} other {# artigos prontos}} a adicionar. Desmarque os que não quiser.",
       "noPriceBody": "Defina um preço para cada um ou marque-o como grátis — caso contrário, ficaria disponível a {zero}. Só pode continuar depois de resolver isto.",
-      "incomplete": "Introduza um nome para adicionar este artigo — as linhas vazias não são importadas."
+      "incomplete": "Introduza um nome para adicionar este artigo — as linhas vazias não são importadas.",
+      "alreadyOnMenu": "Já está no seu menu",
+      "leftOut": "{count, plural, one {# artigo não adicionado} other {# artigos não adicionados}}",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "newPrice": "novo preço {price}",
+      "updatePrice": "Atualizar preço",
+      "newCategory": "nova",
+      "similarTo": "Parecido com {name} do seu menu"
     },
     "extras": {
       "introSetup": "Alguns pratos podem ser configurados como <b>um artigo personalizável</b> ou mantidos como <b>pratos separados</b>. Escolha como cada um deve aparecer. Pode alterar isto mais tarde.",
@@ -4140,6 +4180,7 @@
       "view": "Ver código QR",
       "lockedTitle": "Os códigos com marca estão desativados para o seu food truck",
       "lockedBody": "Os códigos com marca estão desativados para o seu food truck. O seu código QR normal funciona exatamente da mesma forma para os clientes — a diferença é o seu logótipo no centro.",
+      "planLockedNote": "Os códigos que já imprimiu continuam a funcionar — abrem a mesma página de encomendas.",
       "imageAlt": "Código QR para encomendas",
       "download": "Transferir PNG",
       "buildFailed": "Não foi possível criá-lo agora. Tente novamente daqui a pouco.",
@@ -6789,6 +6830,7 @@
       "withNote": "{word}, {note}",
       "soon": "em breve",
       "fromPlan": "a partir do plano {plan}",
+      "fromPlanNote": "a partir do plano {plan}; {note}",
       "perCardPayment": "{fee} por pagamento com cartão",
       "trial": "{months, plural, one {# mês} many {# de meses} other {# meses}} grátis",
       "setupFee": "{price}, pagamento único",
@@ -7205,8 +7247,8 @@
     "heading": "A sua demonstração está pronta",
     "intro": "Aqui está o link para a demonstração que criámos a partir da sua ementa. Encomende como um dos seus clientes e depois veja a encomenda chegar ao painel. Não precisa de iniciar sessão — basta tocar no link.",
     "button": "Abrir a demonstração",
-    "deletion": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com a ementa que carregou, a {date}. Para manter a sua ementa, toque em «Começar grátis e manter a minha ementa» na demonstração antes de ser eliminada.",
-    "deletionSoon": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com a ementa que carregou, ao fim de 24 horas. Para manter a sua ementa, toque em «Começar grátis e manter a minha ementa» na demonstração antes de ser eliminada."
+    "deletionOn": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com a ementa que carregou, a {date}. Para manter a sua ementa, toque em «Começar grátis» na demonstração antes de ser eliminada.",
+    "deletionWeek": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com a ementa que carregou, ao fim de 7 dias. Para manter a sua ementa, toque em «Começar grátis» na demonstração antes de ser eliminada."
   },
   "demoFollowup": {
     "subject": "Obrigado por experimentar o HatchGrab",
@@ -7218,18 +7260,11 @@
     "stop": "Responda «stop» e não lhe volto a escrever."
   },
   "demoWalk": {
-    "paymentPanel": "Os clientes pagam aqui",
     "defaultName": "Alex",
-    "thatsIt": "E pronto",
-    "startFree": "{months, plural, =0 {Começar grátis e manter a minha ementa} one {Começar grátis durante # mês e manter a minha ementa} many {Começar grátis durante # de meses e manter a minha ementa} other {Começar grátis durante # meses e manter a minha ementa}}",
     "tryAnother": "Experimentar outra encomenda",
-    "barOrder": "Faça uma encomenda",
-    "barArrives": "Veja-a no seu painel",
-    "barReady": "Marque-a como pronta",
     "phoneLabel": "Telemóvel do cliente",
     "kitchenLabel": "O seu painel",
     "phoneReadyTitle": "Encomenda pronta",
-    "bandStart": "Começar grátis e manter a minha ementa",
     "orderAgain": "Encomendar de novo",
     "loading": "A preparar a sua demonstração…",
     "goneTitle": "Esta demonstração terminou",
@@ -7237,8 +7272,6 @@
     "failed": "Algo correu mal. Tente novamente.",
     "backToMenu": "Voltar à ementa",
     "namePlaceholder": "Alex",
-    "noOrders": "Ainda sem encomendas",
-    "boardGuide": "A sua encomenda está aqui. Toque em {button} para terminar.",
     "questions": "Dúvidas?",
     "askTitle": "Faça uma pergunta",
     "askPlaceholder": "A sua pergunta",
@@ -7246,7 +7279,15 @@
     "askReply": "Respondo por email.",
     "askSent": "Enviado. Respondo por email.",
     "endedTitle": "Este serviço terminou",
-    "startNew": "Iniciar um novo serviço"
+    "startNew": "Iniciar um novo serviço",
+    "customerView": "Cliente",
+    "yourScreen": "O seu ecrã",
+    "bannerStart": "Começar grátis →",
+    "systemReady": "O seu sistema de encomendas está pronto",
+    "startFreeMonths": "{months, plural, =0 {Começar grátis} one {Começar grátis – # mês grátis} many {Começar grátis – # de meses grátis} other {Começar grátis – # meses grátis}}",
+    "emailLink": "Enviar-me o link por email",
+    "linkSent": "Enviado",
+    "waitingFirst": "À espera da sua primeira encomenda"
   },
   "errorPage": {
     "notFoundTitle": "Página não encontrada",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "O seu arquivo de vendas do período {period} está pronto",
     "body": "O seu arquivo de vendas HatchGrab do período {period} está pronto. Transfira-o aqui: {link} (a ligação funciona durante 7 dias). Guarde uma cópia: em alguns países, como a França, é obrigatório conservar os registos de vendas durante 10 anos. Impressão digital do arquivo: {hash}. Não precisa de fazer mais nada."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Ajuda",
+      "menu": "Menu"
+    },
+    "hero": {
+      "pillOrdering": "Encomendas online",
+      "pillSlots": "Horas de levantamento",
+      "pillKitchen": "Controlo da cozinha",
+      "subtitle": "Os clientes encomendam com antecedência e escolhem a hora de levantamento, e o controlo continua nas suas mãos, esteja onde estiver.",
+      "devicesLabel": "Um cliente encomenda uma Margherita no telemóvel e a encomenda aparece no tablet da cozinha.",
+      "today": "Hoje",
+      "place": "Praça do Mercado",
+      "sides": "Acompanhamentos",
+      "pizzas": "Pizzas",
+      "dish": {
+        "garlicBread": "Pão de alho",
+        "pepperoni": "Pepperoni",
+        "veggie": "Vegetariana",
+        "special": "Especial",
+        "fourCheese": "Quatro queijos",
+        "margherita": "Margherita"
+      },
+      "desc": {
+        "garlicBread": "Com mozzarella",
+        "pepperoni": "Pepperoni picante, mozzarella",
+        "veggie": "Pimentos, cebola, azeitonas",
+        "special": "Fiambre e cogumelos",
+        "fourCheese": "Mozzarella, cheddar, queijo azul, cabra",
+        "margherita": "Tomate fresco, mozzarella, manjericão"
+      },
+      "photoAlt": "Pizza Margherita",
+      "placed": "Encomenda feita ✓"
+    },
+    "strip": {
+      "label": "O que a HatchGrab faz",
+      "devicesLine": "Telemóvel, tablet, portátil ou terminal",
+      "paidTitle": "Pago diretamente a si",
+      "paidLine": "Pagamentos com cartão vão para a sua conta",
+      "setupTitle": "Pronto em minutos",
+      "setupLine": "Fotografe a ementa e comece a vender",
+      "offlineLine": "As encomendas pausam automaticamente",
+      "setupFastTitle": "Pronto em 15 minutos",
+      "setupFastLine": "Fotografe a ementa e comece a receber encomendas.",
+      "paidUpfrontTitle": "Pago antecipadamente",
+      "paidUpfrontLine": "Os pagamentos com cartão vão diretamente para a sua conta.",
+      "orderAheadTitle": "Encomendas antes de abrir",
+      "orderAheadLine": "Os clientes encomendam com antecedência, por isso tem trabalho desde o primeiro minuto.",
+      "socialTitle": "Automatize as suas redes sociais",
+      "socialLine": "Pronto a publicar, todas as semanas ou todos os dias",
+      "whatsappLine": "Responde enquanto está na estrada"
+    },
+    "ordering": {
+      "eyebrow": "Para a vida na estrada",
+      "heading": "Feito para <o>food trucks,</o> não para restaurantes.",
+      "photoAlt": "Clientes em fila à janela de atendimento de um food truck",
+      "queuePhotoAlt": "Clientes em fila à janela de atendimento de um food truck"
+    },
+    "does": {
+      "heading": "Torne as <o>encomendas</o> simples para os seus <o>clientes.</o>",
+      "subtitle": "Dê aos clientes a liberdade de ver a sua ementa, fazer encomendas com antecedência e escolher a hora de levantamento que lhes dá jeito. A HatchGrab facilita as encomendas aos clientes e ajuda os donos de food trucks a gerir o serviço com mais tranquilidade.",
+      "capacityLine": "{nBox} {count, plural, one {pizza} many {pizzas} other {pizzas}} a cada {mBox} {minutes, plural, one {minuto} many {minutos} other {minutos}}",
+      "laptop": "Portátil",
+      "tablet": "Tablet",
+      "phone": "Telemóvel",
+      "cardMachine": "Terminal de pagamento",
+      "thisWeek": "esta semana",
+      "placeStation": "Avenida da Estação",
+      "placeFarmers": "Mercado dos Produtores",
+      "shareTo": "Partilhar em",
+      "question": "«Onde estão hoje à noite?»",
+      "reply": "{place}, das {from} às {to}. Até lá!",
+      "whatsappText": "O seu WhatsApp responde enquanto conduz até ao local ou está à grelha, com base na sua ementa e na sua agenda.",
+      "signalLost": "Sem rede",
+      "selected": "selecionada",
+      "full": "cheia"
+    },
+    "chalkboard": {
+      "eyebrow": "CONVERSÃO INSTANTÂNEA EM 60 SEGUNDOS",
+      "heading": "Veja a sua ementa a funcionar antes de se registar em seja o que for.",
+      "subtitle": "Não escreva os pratos um a um. Largue aqui uma foto da sua ementa.",
+      "dropLead": "Arraste para aqui a foto da sua ementa",
+      "boardTitle": "EMENTA",
+      "cardTitle": "A sua ementa",
+      "photoLabel": "FOTO",
+      "cameraLabel": "Um telemóvel fotografa o quadro e mostra-o como uma ementa onde os clientes podem encomendar",
+      "dish": {
+        "burger": "Hambúrguer clássico",
+        "fries": "Batatas especiais",
+        "tacos": "Trio de tacos",
+        "cornDog": "Corn dog",
+        "wrap": "Wrap de halloumi",
+        "onionRings": "Anéis de cebola",
+        "churros": "Mini churros",
+        "milkshake": "Batido"
+      }
+    },
+    "choosePhoto": "Escolher foto",
+    "closing": {
+      "heading": "Experimente com a sua <o>própria ementa</o>",
+      "line": "Veja a sua ementa a funcionar em menos de 60 segundos. Sem registo. Sem cartão.",
+      "question": "Tem alguma dúvida?",
+      "questionLink": "Envie-nos uma mensagem"
+    },
+    "upload": {
+      "lead": "Veja-a como página de encomendas em menos de 60 segundos.",
+      "modePhoto": "Foto ou PDF",
+      "modePaste": "Colar texto",
+      "modeLabel": "Como adicionar a sua ementa",
+      "dragHere": "ou arraste-a para aqui",
+      "pastePlaceholder": "Cole aqui a sua ementa — pratos e preços",
+      "privacy": "Política de privacidade"
+    },
+    "more": {
+      "eyebrow": "Tudo o mais de que precisa",
+      "heading": "<o>Muito mais</o> do que encomendas online.",
+      "line": "Stock, eventos, equipa e papelada, tudo num só lugar.",
+      "stockTitle": "Controlo de stock",
+      "stockText": "Defina uma quantidade. Quando um prato esgota, os clientes já não o podem encomendar.",
+      "dealsTitle": "Menus e extras",
+      "dealsText": "Junte pratos em menus e ofereça extras no pagamento.",
+      "eventsTitle": "Preços de festival e eventos privados",
+      "eventsText": "Defina os seus próprios preços para festivais. Dê a cada evento privado um link de encomenda e um código QR próprios.",
+      "printingTitle": "Impressão de talões",
+      "printingText": "Imprima as encomendas na sua impressora Bluetooth ou com cabo.",
+      "staffText": "Cada pessoa tem o seu próprio acesso. Todos os ecrãs ficam sincronizados.",
+      "profitTitle": "Lucro e relatórios",
+      "profitText": "Veja quanto ganhou em cada local. Relatórios prontos para o seu contabilista.",
+      "importsTitle": "Importação automática da agenda",
+      "importsText": "Tem datas no seu site? Nós encontramo-las e importamo-las, para não as escrever duas vezes. Só tem de aprovar.",
+      "certificatesTitle": "Certificados e lembretes",
+      "certificatesText": "Guarde os seus certificados num só lugar. Receba lembretes antes de expirarem e envie-os aos organizadores de festivais com um toque.",
+      "link": "Ver todas as funcionalidades →"
+    },
+    "features": {
+      "trialNote": "🎁 O seu teste gratuito de {months, plural, one {# mês} many {# meses} other {# meses}} inclui tudo.",
+      "trialLine": "O seu teste gratuito de {months, plural, one {# mês} many {# meses} other {# meses}} inclui tudo.",
+      "perMonth": "por mês",
+      "soon": "Em breve",
+      "hint": "Toque numa funcionalidade para ver o que faz.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Messenger e Instagram: respostas"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Experimente tudo grátis durante # mês. Depois escolha o plano que mais lhe convém.} many {Experimente tudo grátis durante # meses. Depois escolha o plano que mais lhe convém.} other {Experimente tudo grátis durante # meses. Depois escolha o plano que mais lhe convém.}}",
+      "noCard": "Não precisa de cartão para começar."
+    },
+    "testimonial": {
+      "quoted": "«{quote}»"
+    }
   }
 }

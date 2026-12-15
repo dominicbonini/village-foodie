@@ -112,7 +112,15 @@
     "addCategory": "+ Lisää kategoria",
     "ready": "{count, plural, one {# tuote} other {# tuotetta}} valmiina lisättäväksi. Poista rasti niistä, joita et halua.",
     "noPriceBody": "Aseta jokaiselle hinta tai merkitse se ilmaiseksi — muuten se julkaistaisiin hintaan {zero}. Et voi jatkaa ennen kuin nämä on korjattu.",
-    "incomplete": "Anna nimi lisätäksesi tämän tuotteen — tyhjiä rivejä ei tuoda."
+    "incomplete": "Anna nimi lisätäksesi tämän tuotteen — tyhjiä rivejä ei tuoda.",
+    "alreadyOnMenu": "On jo ruokalistallasi",
+    "leftOut": "{count, plural, one {# tuote jätetty pois} other {# tuotetta jätetty pois}}",
+    "show": "Näytä",
+    "hide": "Piilota",
+    "newPrice": "uusi hinta {price}",
+    "updatePrice": "Päivitä hinta",
+    "newCategory": "uusi",
+    "similarTo": "Muistuttaa ruokalistasi annosta {name}"
   },
   "extras": {
     "introSetup": "Jotkin annokset voidaan asettaa <b>yhdeksi muokattavaksi tuotteeksi</b> tai pitää <b>erillisinä annoksina</b>. Valitse, miten kukin näkyy. Voit muuttaa tätä myöhemmin.",

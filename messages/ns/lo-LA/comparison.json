@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "ໄວໆນີ້",
     "fromPlan": "ຕັ້ງແຕ່ແພັກເກັດ {plan}",
+    "fromPlanNote": "ຕັ້ງແຕ່ແພັກເກັດ {plan}; {note}",
     "perCardPayment": "{fee} ຕໍ່ການຈ່າຍດ້ວຍບັດ",
     "trial": "{months, plural, one {ຟຣີ # ເດືອນ} other {ຟຣີ # ເດືອນ}}",
     "setupFee": "{price} ຄັ້ງດຽວ",

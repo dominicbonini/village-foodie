@@ -1747,6 +1747,7 @@
     "noEventSelected": "Renginys nepasirinktas",
     "selectEvent": "Pasirinkti renginį",
     "futureEventSelected": "Pasirinktas renginys: {date}. Užsakymai užsakymų ekrane atsiras, kai renginys prasidės.",
+    "futureEventNote": "Pasirinktas būsimas renginys. Užsakymai užsakymų ekrane atsiras, kai renginys prasidės.",
     "todayNotOpen": "Šiandienos renginys — užsakymai dar nepriimami. Užsakymai bus įtraukti į eilę ir matomi, kai atidarysite renginį.",
     "eventEnded": "Šis renginys baigėsi — pridedate užsakymą po uždarymo. Įsitikinkite, kad pasirinkote tinkamą renginį.",
     "loadingMenu": "Įkeliamas meniu…",
@@ -1804,6 +1805,17 @@
       "signoff": "— HatchGrab komanda · hatchgrab.com",
       "unknownVenue": "Nežinoma vieta",
       "text": "Sveiki,\n\nJūsų tvarkaraštyje rasta: {n, plural, one {{count} naujas renginys} few {{count} nauji renginiai} many {{count} naujų renginių} other {{count} naujų renginių}}. Jie laukia jūsų sprendimo:\n\n{list}\n\nPeržiūrėti galite čia: {url}\n\nKai juos priimsite, renginiai atsiras žemėlapyje.\n\n— HatchGrab komanda"
+    },
+    "emptySchedule": {
+      "subject": "{truck}: nėra artėjančių renginių",
+      "hiName": "Sveiki, {name},",
+      "intro": "Peržiūrėjome jūsų tvarkaraštį, bet artėjančių renginių neradome.",
+      "twoWays": "Jei turite numatytų datų, jas galite pridėti dviem būdais:",
+      "importWay": "<b>{import}</b> – įkelkite nuotrauką ar PDF arba įklijuokite tvarkaraščio tekstą",
+      "manualWay": "<b>{add}</b> – pridėkite savo datas po vieną",
+      "cta": "Į tvarkaraštį →",
+      "breakLine": "Jei darote pertrauką, viskas gerai – patikrinsime vėl po poros savaičių.",
+      "textLink": "Renginius galite pridėti čia: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Nekantriai laukiu, kada „{truck}“ pradės prekiauti.} other {Nekantriai laukiu, kada jūsų food truck pradės prekiauti.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "Jūsų HatchGrab paskyra paruošta",
+    "greeting": "Sveiki,",
+    "ready": "Jūsų HatchGrab paskyra „{truck}“ paruošta.",
+    "button": "Prisijungti",
+    "emailLine": "El. paštas: {email}",
+    "passwordLine": "Laikinas slaptažodis: {password}",
+    "choosePassword": "Pirmą kartą prisijungę susikursite savo slaptažodį.",
+    "noPassword": "Pamiršote laikiną slaptažodį? Prisijungimo puslapyje naudokite „{forgot}“.",
+    "next": "Toliau:",
+    "step1": "Patikrinkite meniu ir alergenus.",
+    "step2": "Nurodykite, kada ir kur prekiaujate.",
+    "step3": "Atsisiųskite HatchGrab programėlę į planšetę ar telefoną: {stores}",
+    "questions": "Jei turite klausimų, tiesiog atsakykite į šį laišką.",
+    "role": "Įkūrėjas, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Neprisijungta",
     "no_operator_record": "Nėra operatoriaus įrašo",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Paveikslėlis arba PDF",
       "or": "arba",
       "pasteLabel": "Įklijuoti meniu tekstą",
-      "pastePlaceholder": "Įklijuokite meniu čia — patiekalų pavadinimus, aprašymus, kainas..."
+      "pastePlaceholder": "Įklijuokite meniu čia — patiekalų pavadinimus, aprašymus, kainas...",
+      "addPage": "+ Pridėti puslapį",
+      "page": "{n} puslapis",
+      "onePage": "1 puslapis",
+      "pages": "{n} puslapiai",
+      "maxPages": "Iki 3 puslapių",
+      "removePage": "Pašalinti {n} puslapį"
     },
     "emailLabel": "Jūsų el. paštas",
-    "emailNote": "El. paštu atsiųsime jums nuorodą į jūsų demonstraciją ir galime susisiekti dėl HatchGrab nustatymo. <link>Privatumo politika</link>",
-    "marketing": "Kartkartėmis siųskite man HatchGrab patarimus ir naujienas",
     "emailInvalid": "Įveskite galiojantį el. pašto adresą."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Pridėti kategoriją",
       "ready": "Paruošta pridėti: {count, plural, one {# patiekalas} few {# patiekalai} many {# patiekalų} other {# patiekalų}}. Atžymėkite tuos, kurių nenorite.",
       "noPriceBody": "Kiekvienam nustatykite kainą arba pažymėkite kaip nemokamą — kitaip jis bus paskelbtas už {zero}. Kol to nesutvarkysite, tęsti negalėsite.",
-      "incomplete": "Įveskite pavadinimą, kad pridėtumėte šį patiekalą — tuščios eilutės neimportuojamos."
+      "incomplete": "Įveskite pavadinimą, kad pridėtumėte šį patiekalą — tuščios eilutės neimportuojamos.",
+      "alreadyOnMenu": "Jau yra jūsų meniu",
+      "leftOut": "Praleista: {count, plural, one {# patiekalas} few {# patiekalai} many {# patiekalo} other {# patiekalų}}",
+      "show": "Rodyti",
+      "hide": "Slėpti",
+      "newPrice": "nauja kaina {price}",
+      "updatePrice": "Atnaujinti kainą",
+      "newCategory": "nauja",
+      "similarTo": "Panašu į jūsų meniu patiekalą {name}"
     },
     "extras": {
       "introSetup": "Kai kuriuos patiekalus galima nustatyti kaip <b>vieną pritaikomą patiekalą</b> arba palikti kaip <b>atskirus patiekalus</b>. Pasirinkite, kaip kiekvienas turėtų būti rodomas. Vėliau tai galėsite pakeisti.",
@@ -4140,6 +4180,7 @@
       "view": "Peržiūrėti QR kodą",
       "lockedTitle": "Jūsų food truck firminiai kodai išjungti",
       "lockedBody": "Jūsų food truck firminiai kodai išjungti. Jūsų standartinis QR kodas klientams veikia lygiai taip pat – skiriasi tik logotipas viduryje.",
+      "planLockedNote": "Jau atspausdinti kodai ir toliau veikia – jie atidaro tą patį užsakymų puslapį.",
       "imageAlt": "Užsakymų QR kodas",
       "download": "Atsisiųsti PNG",
       "buildFailed": "Šiuo metu nepavyko jo sukurti. Netrukus bandykite dar kartą.",
@@ -6789,6 +6830,7 @@
       "withNote": "{word}, {note}",
       "soon": "jau netrukus",
       "fromPlan": "nuo plano {plan}",
+      "fromPlanNote": "nuo plano {plan}; {note}",
       "perCardPayment": "{fee} už mokėjimą kortele",
       "trial": "{months, plural, one {# mėnuo} few {# mėnesiai} many {# mėnesio} other {# mėnesių}} nemokamai",
       "setupFee": "{price} vienkartinis",
@@ -7205,8 +7247,8 @@
     "heading": "Jūsų demonstracija paruošta",
     "intro": "Štai nuoroda į demonstraciją, kurią sukūrėme pagal jūsų meniu. Užsisakykite joje kaip vienas iš jūsų klientų ir stebėkite, kaip užsakymas atkeliauja į jūsų valdymo skydelį. Prisijungti nereikia — tiesiog bakstelėkite nuorodą.",
     "button": "Atverti demonstraciją",
-    "deletion": "Tai demonstracija, todėl jos nesaugome: ją ir jūsų įkeltą meniu ištrinsime {date}. Norėdami išsaugoti savo meniu, demonstracijoje bakstelėkite „Pradėti nemokamai ir išsaugoti meniu“, kol ji dar neištrinta.",
-    "deletionSoon": "Tai demonstracija, todėl jos nesaugome: ją ir jūsų įkeltą meniu ištrinsime po 24 valandų. Norėdami išsaugoti savo meniu, demonstracijoje bakstelėkite „Pradėti nemokamai ir išsaugoti meniu“, kol ji dar neištrinta."
+    "deletionOn": "Tai demonstracija, todėl jos nesaugome: ją ir jūsų įkeltą meniu ištrinsime {date}. Norėdami išsaugoti savo meniu, demonstracijoje bakstelėkite „Pradėti nemokamai“, kol ji dar neištrinta.",
+    "deletionWeek": "Tai demonstracija, todėl jos nesaugome: ją ir jūsų įkeltą meniu ištrinsime po 7 dienų. Norėdami išsaugoti savo meniu, demonstracijoje bakstelėkite „Pradėti nemokamai“, kol ji dar neištrinta."
   },
   "demoFollowup": {
     "subject": "Ačiū, kad išbandėte HatchGrab",
@@ -7218,18 +7260,11 @@
     "stop": "Atsakykite „stop“ ir daugiau jums nerašysiu."
   },
   "demoWalk": {
-    "paymentPanel": "Čia klientai moka",
     "defaultName": "Alex",
-    "thatsIt": "Štai ir viskas",
-    "startFree": "{months, plural, =0 {Pradėti nemokamai ir išsaugoti meniu} one {Pradėti nemokamai # mėnesiui ir išsaugoti meniu} few {Pradėti nemokamai # mėnesiams ir išsaugoti meniu} many {Pradėti nemokamai # mėnesio ir išsaugoti meniu} other {Pradėti nemokamai # mėnesių ir išsaugoti meniu}}",
     "tryAnother": "Išbandyti kitą užsakymą",
-    "barOrder": "Pateikite užsakymą",
-    "barArrives": "Pamatykite jį valdymo skydelyje",
-    "barReady": "Pažymėkite paruoštu",
     "phoneLabel": "Kliento telefonas",
     "kitchenLabel": "Jūsų valdymo skydelis",
     "phoneReadyTitle": "Užsakymas paruoštas",
-    "bandStart": "Pradėti nemokamai ir išsaugoti meniu",
     "orderAgain": "Užsakyti dar kartą",
     "loading": "Nustatome jūsų demonstraciją…",
     "goneTitle": "Ši demonstracija baigėsi",
@@ -7237,8 +7272,6 @@
     "failed": "Kažkas nepavyko. Bandykite dar kartą.",
     "backToMenu": "Atgal į meniu",
     "namePlaceholder": "Alex",
-    "noOrders": "Užsakymų dar nėra",
-    "boardGuide": "Jūsų užsakymas čia. Bakstelėkite {button}, kad užbaigtumėte.",
     "questions": "Klausimų?",
     "askTitle": "Užduokite klausimą",
     "askPlaceholder": "Jūsų klausimas",
@@ -7246,7 +7279,15 @@
     "askReply": "Atsakysiu el. paštu.",
     "askSent": "Išsiųsta. Atsakysiu el. paštu.",
     "endedTitle": "Ši pamaina baigėsi",
-    "startNew": "Pradėti naują pamainą"
+    "startNew": "Pradėti naują pamainą",
+    "customerView": "Klientas",
+    "yourScreen": "Jūsų ekranas",
+    "bannerStart": "Pradėti nemokamai →",
+    "systemReady": "Jūsų užsakymų sistema paruošta",
+    "startFreeMonths": "{months, plural, =0 {Pradėti nemokamai} one {Pradėti nemokamai – # mėnuo nemokamai} few {Pradėti nemokamai – # mėnesiai nemokamai} many {Pradėti nemokamai – # mėnesio nemokamai} other {Pradėti nemokamai – # mėnesių nemokamai}}",
+    "emailLink": "Atsiųsti nuorodą el. paštu",
+    "linkSent": "Išsiųsta",
+    "waitingFirst": "Laukiama pirmojo jūsų užsakymo"
   },
   "errorPage": {
     "notFoundTitle": "Puslapis nerastas",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Jūsų pardavimų archyvas už {period} paruoštas",
     "body": "Jūsų HatchGrab pardavimų archyvas už {period} paruoštas. Atsisiųskite jį čia: {link} (nuoroda galioja 7 dienas). Išsisaugokite kopiją: kai kuriose šalyse, pavyzdžiui, Prancūzijoje, pardavimų įrašus privaloma saugoti 10 metų. Archyvo skaitmeninis atspaudas: {hash}. Daugiau nieko daryti nereikia."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Pagalba",
+      "menu": "Meniu"
+    },
+    "hero": {
+      "pillOrdering": "Užsakymai internetu",
+      "pillSlots": "Atsiėmimo laikai",
+      "pillKitchen": "Virtuvės valdymas",
+      "subtitle": "Leiskite klientams užsisakyti iš anksto ir pasirinkti atsiėmimo laiką, o patys viską kontroliuokite — kad ir kur būtumėte.",
+      "devicesLabel": "Klientas telefonu užsisako picą Margarita, ir ji atsiranda virtuvės planšetėje.",
+      "today": "Šiandien",
+      "place": "Turgaus aikštė",
+      "sides": "Garnyrai",
+      "pizzas": "Picos",
+      "dish": {
+        "garlicBread": "Česnakinė duona",
+        "pepperoni": "Peperoni",
+        "veggie": "Vegetariška",
+        "special": "Firminė",
+        "fourCheese": "Keturių sūrių",
+        "margherita": "Margarita"
+      },
+      "desc": {
+        "garlicBread": "Su mocarela",
+        "pepperoni": "Aštrus peperoni, mocarela",
+        "veggie": "Paprika, svogūnai, alyvuogės",
+        "special": "Kumpis ir pievagrybiai",
+        "fourCheese": "Mocarela, čederis, pelėsinis, ožkų sūris",
+        "margherita": "Švieži pomidorai, mocarela, bazilikai"
+      },
+      "photoAlt": "Pica Margarita",
+      "placed": "Užsakymas pateiktas ✓"
+    },
+    "strip": {
+      "label": "Ką daro HatchGrab",
+      "devicesLine": "Telefonas, planšetė, kompiuteris ar terminalas",
+      "paidTitle": "Pinigai tiesiai jums",
+      "paidLine": "Mokėjimai kortele – į jūsų sąskaitą",
+      "setupTitle": "Paruošta per minutes",
+      "setupLine": "Nufotografuokite meniu ir pradėkite",
+      "offlineLine": "Užsakymai automatiškai sustabdomi",
+      "setupFastTitle": "Paruošta per 15 minučių",
+      "setupFastLine": "Nufotografuokite meniu ir pradėkite priimti užsakymus.",
+      "paidUpfrontTitle": "Apmokėta iš anksto",
+      "paidUpfrontLine": "Mokėjimai kortele keliauja tiesiai į jūsų sąskaitą.",
+      "orderAheadTitle": "Užsakymai dar prieš atidarant",
+      "orderAheadLine": "Klientai užsisako iš anksto, todėl darbo turite nuo pirmos minutės.",
+      "socialTitle": "Automatizuokite socialinius tinklus",
+      "socialLine": "Paruošta skelbti kas savaitę ar kasdien",
+      "whatsappLine": "Atsako, kol esate kelyje"
+    },
+    "ordering": {
+      "eyebrow": "Gyvenimui kelyje",
+      "heading": "Sukurta <o>food truck verslui,</o> ne restoranams.",
+      "photoAlt": "Klientai eilėje prie maisto furgono aptarnavimo langelio",
+      "queuePhotoAlt": "Klientai eilėje prie maisto furgono aptarnavimo langelio"
+    },
+    "does": {
+      "heading": "Supaprastinkite <o>užsakymus</o> savo <o>klientams.</o>",
+      "subtitle": "Suteikite klientams laisvę naršyti jūsų meniu, užsisakyti iš anksto ir pasirinkti jiems tinkamą atsiėmimo laiką. HatchGrab palengvina užsakymą klientams ir padeda food truck savininkams sklandžiau valdyti aptarnavimą.",
+      "capacityLine": "{nBox} {count, plural, one {pica} few {picos} many {picos} other {picų}} kas {mBox} {minutes, plural, one {minutę} few {minutes} many {minutės} other {minučių}}",
+      "laptop": "Nešiojamasis kompiuteris",
+      "tablet": "Planšetė",
+      "phone": "Telefonas",
+      "cardMachine": "Mokėjimo terminalas",
+      "thisWeek": "šią savaitę",
+      "placeStation": "Stoties gatvė",
+      "placeFarmers": "Ūkininkų turgus",
+      "shareTo": "Bendrinti",
+      "question": "„Kur būsite šįvakar?“",
+      "reply": "{place}, nuo {from} iki {to}. Iki pasimatymo!",
+      "whatsappText": "Į žinutes WhatsApp atsakoma, kol vairuojate į prekybos vietą ar stovite prie grilio, – pagal jūsų meniu ir tvarkaraštį.",
+      "signalLost": "Nėra ryšio",
+      "selected": "pasirinktas",
+      "full": "užpildytas"
+    },
+    "chalkboard": {
+      "eyebrow": "MOMENTINIS PAVERTIMAS PER 60 SEKUNDŽIŲ",
+      "heading": "Pamatykite savo meniu veikiantį dar prieš bet kur registruodamiesi.",
+      "subtitle": "Neveskite patiekalų po vieną. Tiesiog numeskite meniu nuotrauką čia.",
+      "dropLead": "Nuvilkite meniu nuotrauką čia",
+      "boardTitle": "MENIU",
+      "cardTitle": "Jūsų meniu",
+      "photoLabel": "NUOTRAUKA",
+      "cameraLabel": "Telefonas nufotografuoja lentą ir parodo ją kaip meniu, iš kurio klientai gali užsisakyti",
+      "dish": {
+        "burger": "Klasikinis burgeris",
+        "fries": "Bulvytės su priedais",
+        "tacos": "Trys tako",
+        "cornDog": "Kukurūzinė dešrelė",
+        "wrap": "Halloumi tortilija",
+        "onionRings": "Svogūnų žiedai",
+        "churros": "Čiurosų kąsneliai",
+        "milkshake": "Pieno kokteilis"
+      }
+    },
+    "choosePhoto": "Pasirinkti nuotrauką",
+    "closing": {
+      "heading": "Išbandykite su <o>savo meniu</o>",
+      "line": "Pamatykite, kaip veikia jūsų meniu, greičiau nei per 60 sekundžių. Be registracijos. Be kortelės.",
+      "question": "Turite klausimų?",
+      "questionLink": "Parašykite mums žinutę"
+    },
+    "upload": {
+      "lead": "Pamatykite jį kaip užsakymų puslapį greičiau nei per 60 sekundžių.",
+      "modePhoto": "Nuotrauka ar PDF",
+      "modePaste": "Įklijuoti tekstą",
+      "modeLabel": "Kaip pridėti meniu",
+      "dragHere": "arba nuvilkite jį čia",
+      "pastePlaceholder": "Įklijuokite meniu čia — patiekalus ir kainas",
+      "privacy": "Privatumo politika"
+    },
+    "more": {
+      "eyebrow": "Visa kita, ko jums reikia",
+      "heading": "<o>Daugiau nei</o> tik užsakymai internetu.",
+      "line": "Atsargos, renginiai, darbuotojai ir dokumentai – viskas vienoje vietoje.",
+      "stockTitle": "Atsargų valdymas",
+      "stockText": "Nustatykite kiekį. Kai patiekalas išparduodamas, klientai jo nebegali užsisakyti.",
+      "dealsTitle": "Rinkiniai ir priedai",
+      "dealsText": "Sujunkite patiekalus į rinkinius ir siūlykite priedus apmokant.",
+      "eventsTitle": "Festivalių kainos ir privatūs renginiai",
+      "eventsText": "Nustatykite savo kainas festivaliams. Privatiems renginiams suteikite atskirą užsakymų nuorodą ir QR kodą.",
+      "printingTitle": "Virtuvės kvitų spausdinimas",
+      "printingText": "Spausdinkite užsakymus savo Bluetooth ar laidiniu spausdintuvu.",
+      "staffText": "Kiekvienas gauna savo prisijungimą. Visi ekranai lieka sinchronizuoti.",
+      "profitTitle": "Pelnas ir ataskaitos",
+      "profitText": "Matykite, kiek uždirbote kiekvienoje prekybos vietoje. Ataskaitos paruoštos jūsų buhalteriui.",
+      "importsTitle": "Automatinis tvarkaraščio importas",
+      "importsText": "Datos jūsų svetainėje? Jas surandame ir importuojame, kad nereikėtų jų vesti dukart. Jums tereikia patvirtinti.",
+      "certificatesTitle": "Sertifikatai ir priminimai",
+      "certificatesText": "Laikykite sertifikatus vienoje vietoje. Gaukite priminimus prieš jiems nustojant galioti ir vienu palietimu siųskite juos festivalių organizatoriams.",
+      "link": "Peržiūrėkite visas funkcijas →"
+    },
+    "features": {
+      "trialNote": "🎁 Jūsų {months, plural, one {# mėnesio} few {# mėnesių} many {# mėnesio} other {# mėnesių}} nemokamas bandomasis laikotarpis apima viską.",
+      "trialLine": "Jūsų {months, plural, one {# mėnesio} few {# mėnesių} many {# mėnesio} other {# mėnesių}} nemokamas bandomasis laikotarpis apima viską.",
+      "perMonth": "per mėn.",
+      "soon": "Netrukus",
+      "hint": "Bakstelėkite funkciją, kad pamatytumėte, ką ji daro.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Messenger ir Instagram atsakymai"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Išbandykite viską nemokamai # mėnesį. Tada pasirinkite jums tinkamą planą.} few {Išbandykite viską nemokamai # mėnesius. Tada pasirinkite jums tinkamą planą.} many {Išbandykite viską nemokamai # mėnesio. Tada pasirinkite jums tinkamą planą.} other {Išbandykite viską nemokamai # mėnesių. Tada pasirinkite jums tinkamą planą.}}",
+      "noCard": "Norint pradėti, kortelės nereikia."
+    },
+    "testimonial": {
+      "quoted": "„{quote}“"
+    }
   }
 }

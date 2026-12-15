@@ -1747,6 +1747,7 @@
     "noEventSelected": "Etkinlik seçilmedi",
     "selectEvent": "Etkinlik seç",
     "futureEventSelected": "Seçilen etkinliğin tarihi: {date}. Etkinlik açıldığında siparişler sipariş ekranında görünecek.",
+    "futureEventNote": "Gelecekteki bir etkinlik seçildi. Etkinlik açıldığında siparişler sipariş ekranında görünecek.",
     "todayNotOpen": "Bugünkü etkinlik — henüz siparişe açık değil. Siparişler sıraya alınacak ve etkinliği açtığınızda görünecek.",
     "eventEnded": "Bu etkinlik sona erdi — kapanıştan sonra sipariş ekliyorsunuz. Doğru etkinliği seçtiğinizden emin olun.",
     "loadingMenu": "Menü yükleniyor…",
@@ -1804,6 +1805,17 @@
       "signoff": "— HatchGrab ekibi · hatchgrab.com",
       "unknownVenue": "Bilinmeyen mekân",
       "text": "Merhaba,\n\nProgramınızda onayınızı bekleyen {n, plural, one {{count} yeni etkinlik} other {{count} yeni etkinlik}} bulduk:\n\n{list}\n\nİncelemek için: {url}\n\nOnayladığınızda haritada yayına girecekler.\n\n— HatchGrab ekibi"
+    },
+    "emptySchedule": {
+      "subject": "{truck} için yaklaşan etkinlik görünmüyor",
+      "hiName": "Merhaba {name},",
+      "intro": "Programınızı kontrol ettik ama yaklaşan bir etkinlik bulamadık.",
+      "twoWays": "Yaklaşan tarihleriniz varsa bunları iki şekilde ekleyebilirsiniz:",
+      "importWay": "<b>{import}</b> — bir fotoğraf ya da PDF yükleyin veya program metninizi yapıştırın",
+      "manualWay": "<b>{add}</b> — tarihlerinizi tek tek ekleyin",
+      "cta": "Programınıza gidin →",
+      "breakLine": "Ara veriyorsanız sorun değil — birkaç hafta sonra yeniden kontrol edeceğiz.",
+      "textLink": "Etkinlikleri buradan ekleyebilirsiniz: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Food truck’ınızı ({truck}) satış yaparken görmeyi dört gözle bekliyorum.} other {Food truck’ınızı satış yaparken görmeyi dört gözle bekliyorum.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "HatchGrab hesabınız hazır",
+    "greeting": "Merhaba,",
+    "ready": "{truck} için HatchGrab hesabınız hazır.",
+    "button": "Giriş yap",
+    "emailLine": "E-posta: {email}",
+    "passwordLine": "Geçici şifre: {password}",
+    "choosePassword": "İlk girişinizde kendi şifrenizi belirleyeceksiniz.",
+    "noPassword": "Geçici şifrenizi mi unuttunuz? Giriş sayfasındaki “{forgot}” seçeneğini kullanın.",
+    "next": "Sıradaki adımlar:",
+    "step1": "Menünüzü ve alerjenleri kontrol edin.",
+    "step2": "Ne zaman ve nerede satış yaptığınızı ekleyin.",
+    "step3": "Tabletiniz veya telefonunuz için HatchGrab uygulamasını indirin: {stores}",
+    "questions": "Sorunuz olursa bu e-postayı yanıtlamanız yeterli.",
+    "role": "Kurucu, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Giriş yapılmadı",
     "no_operator_record": "İşletmeci kaydı yok",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Görsel veya PDF",
       "or": "veya",
       "pasteLabel": "Menü metnini yapıştır",
-      "pastePlaceholder": "Menünüzü buraya yapıştırın — ürün adları, açıklamalar, fiyatlar..."
+      "pastePlaceholder": "Menünüzü buraya yapıştırın — ürün adları, açıklamalar, fiyatlar...",
+      "addPage": "+ Sayfa ekle",
+      "page": "Sayfa {n}",
+      "onePage": "1 sayfa",
+      "pages": "{n} sayfa",
+      "maxPages": "En fazla 3 sayfa",
+      "removePage": "{n}. sayfayı kaldır"
     },
     "emailLabel": "E-posta adresiniz",
-    "emailNote": "Size demonuzun bağlantısını e-postayla göndereceğiz ve HatchGrab kurulumu hakkında sizinle iletişime geçebiliriz. <link>Gizlilik politikası</link>",
-    "marketing": "HatchGrab’den ara sıra ipuçları ve haberler gönderin",
     "emailInvalid": "Lütfen geçerli bir e-posta adresi girin."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Kategori ekle",
       "ready": "{count, plural, one {# ürün} other {# ürün}} eklenmeye hazır. İstemediklerinizin işaretini kaldırın.",
       "noPriceBody": "Her biri için bir fiyat girin veya ücretsiz olarak işaretleyin — aksi hâlde {zero} fiyatıyla yayına girer. Bunlar düzelene kadar devam edemezsiniz.",
-      "incomplete": "Bu ürünü eklemek için bir ad girin — boş satırlar içe aktarılmaz."
+      "incomplete": "Bu ürünü eklemek için bir ad girin — boş satırlar içe aktarılmaz.",
+      "alreadyOnMenu": "Menünüzde zaten var",
+      "leftOut": "{count, plural, one {# ürün eklenmedi} other {# ürün eklenmedi}}",
+      "show": "Göster",
+      "hide": "Gizle",
+      "newPrice": "yeni fiyat {price}",
+      "updatePrice": "Fiyatı güncelle",
+      "newCategory": "yeni",
+      "similarTo": "Menünüzdeki {name} ürününe benziyor"
     },
     "extras": {
       "introSetup": "Bazı ürünler <b>tek bir özelleştirilebilir ürün</b> olarak ayarlanabilir veya <b>ayrı ürünler</b> olarak bırakılabilir. Her birinin nasıl görüneceğini seçin. Bunu daha sonra değiştirebilirsiniz.",
@@ -4140,6 +4180,7 @@
       "view": "QR kodu görüntüle",
       "lockedTitle": "Logolu kodlar food truck’ınız için kapalı",
       "lockedBody": "Logolu kodlar food truck’ınız için kapalı. Standart QR kodunuz müşteriler için tamamen aynı şekilde çalışır — tek fark ortadaki logonuzdur.",
+      "planLockedNote": "Daha önce yazdırdığınız kodlar çalışmaya devam eder — aynı sipariş sayfasını açarlar.",
       "imageAlt": "Sipariş QR kodu",
       "download": "PNG indir",
       "buildFailed": "Şu anda oluşturulamadı. Birazdan tekrar deneyin.",
@@ -6858,6 +6899,7 @@
       "withNote": "{word}, {note}",
       "soon": "yakında",
       "fromPlan": "{plan} ve üzeri",
+      "fromPlanNote": "{plan} ve üzeri; {note}",
       "perCardPayment": "Kartlı ödeme başına {fee}",
       "trial": "{months, plural, one {# ay} other {# ay}} ücretsiz",
       "setupFee": "{price} tek seferlik",
@@ -7205,8 +7247,8 @@
     "heading": "Demonuz hazır",
     "intro": "Menünüzden hazırladığımız demonun bağlantısı burada. Müşterilerinizden biri gibi sipariş verin, ardından siparişin panelinize düşmesini izleyin. Giriş yapmanız gerekmez — dokunmanız yeterli.",
     "button": "Demomu aç",
-    "deletion": "Bu bir demo, bu yüzden saklamıyoruz: demoyu ve yüklediğiniz menüyü {date} tarihinde sileceğiz. Menünüzü korumak için, silinmeden önce demoda “Ücretsiz başla, menümü sakla” düğmesine basın.",
-    "deletionSoon": "Bu bir demo, bu yüzden saklamıyoruz: demoyu ve yüklediğiniz menüyü 24 saat sonra sileceğiz. Menünüzü korumak için, silinmeden önce demoda “Ücretsiz başla, menümü sakla” düğmesine basın."
+    "deletionOn": "Bu bir demo, bu yüzden saklamıyoruz: demoyu ve yüklediğiniz menüyü {date} tarihinde sileceğiz. Menünüzü korumak için, silinmeden önce demoda “Ücretsiz başla” düğmesine basın.",
+    "deletionWeek": "Bu bir demo, bu yüzden saklamıyoruz: demoyu ve yüklediğiniz menüyü 7 gün sonra sileceğiz. Menünüzü korumak için, silinmeden önce demoda “Ücretsiz başla” düğmesine basın."
   },
   "demoFollowup": {
     "subject": "HatchGrab’i denediğiniz için teşekkürler",
@@ -7218,18 +7260,11 @@
     "stop": "“iptal” yazıp yanıtlarsanız size bir daha e-posta göndermem."
   },
   "demoWalk": {
-    "paymentPanel": "Müşteriler burada öder",
     "defaultName": "Deniz",
-    "thatsIt": "İşte bu kadar",
-    "startFree": "{months, plural, =0 {Ücretsiz başla, menümü sakla} one {# ay ücretsiz başla, menümü sakla} other {# ay ücretsiz başla, menümü sakla}}",
     "tryAnother": "Başka bir sipariş dene",
-    "barOrder": "Sipariş verin",
-    "barArrives": "Panelinizde görün",
-    "barReady": "Hazır olarak işaretle",
     "phoneLabel": "Müşterinin telefonu",
     "kitchenLabel": "Paneliniz",
     "phoneReadyTitle": "Sipariş hazır",
-    "bandStart": "Ücretsiz başla, menümü sakla",
     "orderAgain": "Tekrar sipariş ver",
     "loading": "Demonuz hazırlanıyor…",
     "goneTitle": "Bu demonun süresi doldu",
@@ -7237,8 +7272,6 @@
     "failed": "Bir sorun oluştu. Tekrar deneyin.",
     "backToMenu": "Menüye dön",
     "namePlaceholder": "Deniz",
-    "noOrders": "Henüz sipariş yok",
-    "boardGuide": "Siparişiniz burada. Bitirmek için {button} düğmesine dokunun.",
     "questions": "Sorunuz mu var?",
     "askTitle": "Soru sorun",
     "askPlaceholder": "Sorunuz",
@@ -7246,7 +7279,15 @@
     "askReply": "E-postayla yanıt vereceğim.",
     "askSent": "Gönderildi. E-postayla yanıt vereceğim.",
     "endedTitle": "Bu servis sona erdi",
-    "startNew": "Yeni servis başlat"
+    "startNew": "Yeni servis başlat",
+    "customerView": "Müşteri",
+    "yourScreen": "Ekranınız",
+    "bannerStart": "Ücretsiz başla →",
+    "systemReady": "Sipariş sisteminiz hazır",
+    "startFreeMonths": "{months, plural, =0 {Ücretsiz başla} one {Ücretsiz başla – # ay ücretsiz} other {Ücretsiz başla – # ay ücretsiz}}",
+    "emailLink": "Bağlantıyı bana e-postayla gönder",
+    "linkSent": "Gönderildi",
+    "waitingFirst": "İlk siparişiniz bekleniyor"
   },
   "errorPage": {
     "notFoundTitle": "Sayfa bulunamadı",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "{period} dönemine ait satış arşiviniz hazır",
     "body": "{period} dönemine ait HatchGrab satış arşiviniz hazır. Buradan indirebilirsiniz: {link} (bağlantı 7 gün geçerlidir). Bir kopyasını saklayın: Fransa gibi bazı ülkelerde satış kayıtlarının 10 yıl saklanması zorunludur. Arşivin parmak izi: {hash}. Başka bir şey yapmanıza gerek yok."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Yardım",
+      "menu": "Menü"
+    },
+    "hero": {
+      "pillOrdering": "Online sipariş",
+      "pillSlots": "Teslim alma saati",
+      "pillKitchen": "Mutfak kontrolü",
+      "subtitle": "Müşterileriniz önceden sipariş versin, teslim alma saatini seçsin; siz de nerede olursanız olun kontrolü elinizde tutun.",
+      "devicesLabel": "Bir müşteri telefonundan Margarita sipariş eder ve sipariş mutfaktaki tablette görünür.",
+      "today": "Bugün",
+      "place": "Pazar Meydanı",
+      "sides": "Ara sıcaklar",
+      "pizzas": "Pizzalar",
+      "dish": {
+        "garlicBread": "Sarımsaklı ekmek",
+        "pepperoni": "Pepperoni",
+        "veggie": "Sebzeli",
+        "special": "Özel",
+        "fourCheese": "Dört peynirli",
+        "margherita": "Margarita"
+      },
+      "desc": {
+        "garlicBread": "Mozzarellalı",
+        "pepperoni": "Acı pepperoni, mozzarella",
+        "veggie": "Biber, soğan, zeytin",
+        "special": "Jambon ve mantar",
+        "fourCheese": "Mozzarella, cheddar, rokfor, keçi peyniri",
+        "margherita": "Taze domates, mozzarella, fesleğen"
+      },
+      "photoAlt": "Margarita pizza",
+      "placed": "Sipariş verildi ✓"
+    },
+    "strip": {
+      "label": "HatchGrab neler yapar",
+      "devicesLine": "Telefon, tablet, dizüstü veya POS cihazı",
+      "paidTitle": "Para doğrudan size",
+      "paidLine": "Kart ödemeleri kendi hesabınıza geçer",
+      "setupTitle": "Dakikalar içinde hazır",
+      "setupLine": "Menünüzün fotoğrafını çekin, sipariş alın",
+      "offlineLine": "Sipariş alımı otomatik duraklar",
+      "setupFastTitle": "15 dakikada kurulum",
+      "setupFastLine": "Menünüzün fotoğrafını çekin ve sipariş almaya başlayın.",
+      "paidUpfrontTitle": "Ödeme peşin",
+      "paidUpfrontLine": "Kart ödemeleri doğrudan hesabınıza geçer.",
+      "orderAheadTitle": "Açılıştan önce siparişler",
+      "orderAheadLine": "Müşteriler önceden sipariş verir, böylece ilk dakikadan itibaren işiniz olur.",
+      "socialTitle": "Sosyal medyanızı otomatikleştirin",
+      "socialLine": "Her hafta ya da her gün paylaşıma hazır",
+      "whatsappLine": "Siz yoldayken yanıt verir"
+    },
+    "ordering": {
+      "eyebrow": "Yolda geçen bir hayat için",
+      "heading": "Restoranlar için değil, <o>food truck’lar</o> için tasarlandı.",
+      "photoAlt": "Bir food truck’ın servis penceresinde sıraya girmiş müşteriler",
+      "queuePhotoAlt": "Bir food truck’ın servis penceresinde sıraya girmiş müşteriler"
+    },
+    "does": {
+      "heading": "<o>Müşterileriniz</o> için <o>siparişi</o> kolaylaştırın.",
+      "subtitle": "Müşterilerinize menünüze göz atma, önceden sipariş verme ve kendilerine uygun bir teslim alma saati seçme özgürlüğü tanıyın. HatchGrab müşteriler için siparişi kolaylaştırır, food truck sahiplerinin de servisi daha akıcı yönetmesine yardımcı olur.",
+      "capacityLine": "Her {mBox} {minutes, plural, one {dakikada} other {dakikada}} {nBox} {count, plural, one {pizza} other {pizza}}",
+      "laptop": "Dizüstü bilgisayar",
+      "tablet": "Tablet",
+      "phone": "Telefon",
+      "cardMachine": "POS cihazı",
+      "thisWeek": "bu hafta",
+      "placeStation": "İstasyon Caddesi",
+      "placeFarmers": "Üretici Pazarı",
+      "shareTo": "Paylaş",
+      "question": "“Bu akşam neredesiniz?”",
+      "reply": "{place}, {from}–{to}. Orada görüşürüz!",
+      "whatsappText": "Siz satış noktasına giderken ya da ızgaranın başındayken WhatsApp mesajlarınız kendi menünüz ve programınızla yanıtlanır.",
+      "signalLost": "Sinyal yok",
+      "selected": "seçili",
+      "full": "dolu"
+    },
+    "chalkboard": {
+      "eyebrow": "60 SANİYEDE ANINDA DÖNÜŞÜM",
+      "heading": "Hiçbir yere kaydolmadan menünüzü canlı görün.",
+      "subtitle": "Yemekleri tek tek yazmayın. Menünüzün fotoğrafını hemen buraya bırakın.",
+      "dropLead": "Menü fotoğrafınızı buraya sürükleyin",
+      "boardTitle": "MENÜ",
+      "cardTitle": "Menünüz",
+      "photoLabel": "FOTOĞRAF",
+      "cameraLabel": "Bir telefon kara tahtanın fotoğrafını çeker ve onu müşterilerin sipariş verebileceği bir menü olarak gösterir",
+      "dish": {
+        "burger": "Klasik burger",
+        "fries": "Malzemeli patates",
+        "tacos": "Üçlü taco",
+        "cornDog": "Corn dog",
+        "wrap": "Hellimli dürüm",
+        "onionRings": "Soğan halkası",
+        "churros": "Mini churros",
+        "milkshake": "Milkshake"
+      }
+    },
+    "choosePhoto": "Fotoğraf seç",
+    "closing": {
+      "heading": "<o>Kendi menünüzle</o> deneyin",
+      "line": "Menünüzü 60 saniyeden kısa sürede çalışır hâlde görün. Kayıt yok. Kart yok.",
+      "question": "Bir sorunuz mu var?",
+      "questionLink": "Bize mesaj gönderin"
+    },
+    "upload": {
+      "lead": "60 saniyeden kısa sürede sipariş sayfası olarak görün.",
+      "modePhoto": "Fotoğraf veya PDF",
+      "modePaste": "Metin yapıştır",
+      "modeLabel": "Menünüzü nasıl ekleyeceksiniz",
+      "dragHere": "ya da buraya sürükleyin",
+      "pastePlaceholder": "Menünüzü buraya yapıştırın — yemekler ve fiyatlar",
+      "privacy": "Gizlilik politikası"
+    },
+    "more": {
+      "eyebrow": "İhtiyacınız olan diğer her şey",
+      "heading": "Sadece online siparişten <o>çok daha fazlası.</o>",
+      "line": "Stok, etkinlikler, personel ve evrak işleri, hepsi tek bir yerde.",
+      "stockTitle": "Stok kontrolü",
+      "stockText": "Bir adet belirleyin. Ürün tükenince müşteriler onu sipariş edemez.",
+      "dealsTitle": "Kampanyalar ve ekstralar",
+      "dealsText": "Ürünleri menü olarak birleştirin, ödeme adımında ekstralar sunun.",
+      "eventsTitle": "Festival fiyatları ve özel etkinlikler",
+      "eventsText": "Festivaller için kendi fiyatlarınızı belirleyin. Özel etkinliklere ayrı sipariş bağlantısı ve QR kod verin.",
+      "printingTitle": "Mutfak fişi yazdırma",
+      "printingText": "Siparişleri kendi Bluetooth’lu veya kablolu yazıcınızdan yazdırın.",
+      "staffText": "Herkesin kendi girişi olur. Tüm ekranlar senkronize kalır.",
+      "profitTitle": "Kâr ve raporlar",
+      "profitText": "Her satış noktasında ne kazandığınızı görün. Raporlar muhasebeciniz için hazır.",
+      "importsTitle": "Otomatik program aktarımı",
+      "importsText": "Tarihler web sitenizde mi? Onları bulup aktarıyoruz, iki kez yazmanız gerekmiyor. Siz sadece onaylarsınız.",
+      "certificatesTitle": "Sertifikalar ve hatırlatmalar",
+      "certificatesText": "Sertifikalarınızı tek yerde saklayın. Süreleri dolmadan hatırlatma alın ve tek dokunuşla festival organizatörlerine gönderin.",
+      "link": "Tüm özellikleri keşfedin →"
+    },
+    "features": {
+      "trialNote": "{months, plural, one {🎁 # aylık ücretsiz deneme sürenize her şey dahil.} other {🎁 # aylık ücretsiz deneme sürenize her şey dahil.}}",
+      "trialLine": "{months, plural, one {# aylık ücretsiz deneme sürenize her şey dahil.} other {# aylık ücretsiz deneme sürenize her şey dahil.}}",
+      "perMonth": "aylık",
+      "soon": "Yakında",
+      "hint": "Ne işe yaradığını görmek için bir özelliğe dokunun.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Messenger ve Instagram yanıtları"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Her şeyi # ay ücretsiz deneyin. Sonra size uygun paketi seçin.} other {Her şeyi # ay ücretsiz deneyin. Sonra size uygun paketi seçin.}}",
+      "noCard": "Başlamak için kart gerekmez."
+    },
+    "testimonial": {
+      "quoted": "“{quote}”"
+    }
   }
 }

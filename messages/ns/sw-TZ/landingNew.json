@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Msaada",
+    "menu": "Menyu"
+  },
+  "hero": {
+    "pillOrdering": "Oda mtandaoni",
+    "pillSlots": "Muda wa kuchukua",
+    "pillKitchen": "Udhibiti wa jiko",
+    "subtitle": "Waruhusu wateja waagize mapema, wachague muda wa kuchukua oda na ubaki ukiwa na udhibiti — popote ulipo.",
+    "devicesLabel": "Mteja anaagiza pizza ya Margherita kwenye simu yake na inaonekana kwenye kishikwambi cha jikoni.",
+    "today": "Leo",
+    "place": "Uwanja wa Soko",
+    "sides": "Vya pembeni",
+    "pizzas": "Pizza",
+    "dish": {
+      "garlicBread": "Mkate wa kitunguu saumu",
+      "pepperoni": "Pepperoni",
+      "veggie": "Mboga",
+      "special": "Maalum",
+      "fourCheese": "Jibini nne",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "Na mozzarella",
+      "pepperoni": "Pepperoni ya pilipili, mozzarella",
+      "veggie": "Pilipili hoho, kitunguu, zeituni",
+      "special": "Hemu na uyoga",
+      "fourCheese": "Mozzarella, cheddar, jibini ya bluu, jibini ya mbuzi",
+      "margherita": "Nyanya mbichi, mozzarella, basil"
+    },
+    "photoAlt": "Pizza ya Margherita",
+    "placed": "Oda imewekwa ✓"
+  },
+  "strip": {
+    "label": "Kile HatchGrab inachofanya",
+    "devicesLine": "Simu, kishikwambi, kompyuta mpakato au mashine ya kadi",
+    "paidTitle": "Malipo moja kwa moja kwako",
+    "paidLine": "Malipo ya kadi huingia kwenye akaunti yako",
+    "setupTitle": "Tayari kwa dakika chache",
+    "setupLine": "Piga picha menyu yako na uanze kupokea oda",
+    "offlineLine": "Oda zinasitishwa kiotomatiki",
+    "setupFastTitle": "Tayari kwa dakika 15",
+    "setupFastLine": "Piga picha menyu yako na uanze kupokea oda.",
+    "paidUpfrontTitle": "Malipo ya mapema",
+    "paidUpfrontLine": "Malipo ya kadi huingia moja kwa moja kwenye akaunti yako.",
+    "orderAheadTitle": "Oda kabla hujafungua",
+    "orderAheadLine": "Wateja huagiza mapema, hivyo una kazi tangu dakika ya kwanza.",
+    "socialTitle": "Weka mitandao yako ya kijamii kiotomatiki",
+    "socialLine": "Tayari kuchapishwa, kila wiki au kila siku",
+    "whatsappLine": "Hujibu ukiwa safarini"
+  },
+  "ordering": {
+    "eyebrow": "Kwa maisha ya barabarani",
+    "heading": "Umetengenezwa kwa ajili ya <o>food truck,</o> si migahawa.",
+    "photoAlt": "Wateja wakipanga foleni kwenye dirisha la huduma la food truck",
+    "queuePhotoAlt": "Wateja wakipanga foleni kwenye dirisha la huduma la food truck"
+  },
+  "does": {
+    "heading": "Rahisisha <o>kuagiza</o> kwa <o>wateja wako.</o>",
+    "subtitle": "Wape wateja uhuru wa kuangalia menyu yako, kuweka oda mapema na kuchagua muda wa kuchukua oda unaowafaa. HatchGrab inarahisisha kuagiza kwa wateja na inawasaidia wamiliki wa food truck kusimamia huduma kwa urahisi zaidi.",
+    "capacityLine": "{count, plural, one {pizza} other {pizza}} {nBox} kila {minutes, plural, one {dakika} other {dakika}} {mBox}",
+    "laptop": "Kompyuta mpakato",
+    "tablet": "Kishikwambi",
+    "phone": "Simu",
+    "cardMachine": "Mashine ya kadi",
+    "thisWeek": "wiki hii",
+    "placeStation": "Barabara ya Stesheni",
+    "placeFarmers": "Soko la Wakulima",
+    "shareTo": "Shiriki kwenye",
+    "question": "“Uko wapi leo usiku?”",
+    "reply": "{place}, kuanzia {from} hadi {to}. Tuonane huko!",
+    "whatsappText": "WhatsApp yako inajibiwa ukiwa unaendesha gari kuelekea eneo lako la kuuzia au ukiwa kwenye jiko la kuchomea, kwa kutumia menyu na ratiba yako mwenyewe.",
+    "signalLost": "Mtandao umekatika",
+    "selected": "imechaguliwa",
+    "full": "imejaa"
+  },
+  "chalkboard": {
+    "eyebrow": "UBADILISHAJI WA PAPO HAPO NDANI YA SEKUNDE 60",
+    "heading": "Ona menyu yako ikifanya kazi kabla ya kujisajili kwa chochote.",
+    "subtitle": "Usiandike vyakula kimoja kimoja. Achia picha ya menyu yako hapa hapa.",
+    "dropLead": "Buruta picha ya menyu yako hapa",
+    "boardTitle": "MENYU",
+    "cardTitle": "Menyu yako",
+    "photoLabel": "PICHA",
+    "cameraLabel": "Simu inapiga picha ubao na kuuonyesha kama menyu ambayo wateja wanaweza kuagiza kutoka kwayo",
+    "dish": {
+      "burger": "Baga ya Kawaida",
+      "fries": "Chipsi Zilizojazwa",
+      "tacos": "Taco Tatu",
+      "cornDog": "Soseji ya Mahindi",
+      "wrap": "Rolu ya Halloumi",
+      "onionRings": "Pete za Vitunguu",
+      "churros": "Churros Ndogo",
+      "milkshake": "Milkshake"
+    }
+  },
+  "choosePhoto": "Chagua picha",
+  "closing": {
+    "heading": "Ijaribu kwa <o>menyu yako mwenyewe</o>",
+    "line": "Ona menyu yako ikifanya kazi chini ya sekunde 60. Bila kujisajili. Bila kadi.",
+    "question": "Una swali?",
+    "questionLink": "Tutumie ujumbe"
+  },
+  "upload": {
+    "lead": "Ione kama ukurasa wa oda chini ya sekunde 60.",
+    "modePhoto": "Picha au PDF",
+    "modePaste": "Bandika maandishi",
+    "modeLabel": "Jinsi ya kuongeza menyu yako",
+    "dragHere": "au iburute hapa",
+    "pastePlaceholder": "Bandika menyu yako hapa — vyakula na bei",
+    "privacy": "Sera ya Faragha"
+  },
+  "more": {
+    "eyebrow": "Kila kitu kingine unachohitaji",
+    "heading": "<o>Zaidi ya</o> oda za mtandaoni tu.",
+    "line": "Stoku, matukio, wafanyakazi na makaratasi, vyote mahali pamoja.",
+    "stockTitle": "Udhibiti wa stoku",
+    "stockText": "Weka idadi. Chakula kikiisha, wateja hawawezi kukiagiza.",
+    "dealsTitle": "Ofa za mlo na nyongeza",
+    "dealsText": "Unganisha vyakula na utoe nyongeza wakati wa kulipa.",
+    "eventsTitle": "Bei za tamasha na shughuli binafsi",
+    "eventsText": "Weka bei zako mwenyewe kwa matamasha. Kila shughuli binafsi ipate kiungo chake cha oda na msimbo wa QR.",
+    "printingTitle": "Kuchapisha tiketi",
+    "printingText": "Chapisha oda kwenye printa yako ya Bluetooth au ya waya.",
+    "staffText": "Kila mtu anapata akaunti yake. Kila skrini inaenda sambamba.",
+    "profitTitle": "Faida na ripoti",
+    "profitText": "Ona ulichopata kwenye kila eneo la kuuzia. Ripoti tayari kwa mhasibu wako.",
+    "importsTitle": "Uingizaji wa ratiba kiotomatiki",
+    "importsText": "Tarehe ziko kwenye tovuti yako? Tunazitafuta na kuziingiza, ili usiziandike mara mbili. Wewe unaidhinisha tu.",
+    "certificatesTitle": "Vyeti na vikumbusho",
+    "certificatesText": "Weka vyeti vyako mahali pamoja. Pata vikumbusho kabla havijaisha muda wake, na uvitume kwa waandaaji wa matamasha kwa mguso mmoja.",
+    "link": "Gundua huduma zote →"
+  },
+  "features": {
+    "trialNote": "🎁 Jaribio lako la bila malipo la {months, plural, one {mwezi #} other {miezi #}} linajumuisha kila kitu.",
+    "trialLine": "Jaribio lako la bila malipo la {months, plural, one {mwezi #} other {miezi #}} linajumuisha kila kitu.",
+    "perMonth": "kwa mwezi",
+    "soon": "Punde",
+    "hint": "Gusa huduma ili kuona inachofanya.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Majibu ya Messenger na Instagram"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Jaribu kila kitu bila malipo kwa mwezi #. Kisha chagua kifurushi kinachokufaa.} other {Jaribu kila kitu bila malipo kwa miezi #. Kisha chagua kifurushi kinachokufaa.}}",
+    "noCard": "Huhitaji kadi kuanza."
+  },
+  "testimonial": {
+    "quoted": "“{quote}”"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "subject": "HatchGrab hesabınız hazırdır",
+  "greeting": "Salam!",
+  "ready": "{truck} üçün HatchGrab hesabınız hazırdır.",
+  "button": "Daxil ol",
+  "emailLine": "E-poçt: {email}",
+  "passwordLine": "Müvəqqəti parol: {password}",
+  "choosePassword": "İlk dəfə daxil olanda öz parolunuzu seçəcəksiniz.",
+  "noPassword": "Müvəqqəti parolu unutmusunuz? Giriş səhifəsində “{forgot}” seçimindən istifadə edin.",
+  "next": "Növbəti addımlar:",
+  "step1": "Menyunu və allergenləri yoxlayın.",
+  "step2": "Nə vaxt və harada satış etdiyinizi əlavə edin.",
+  "step3": "Planşet və ya telefonunuz üçün HatchGrab tətbiqini yükləyin: {stores}",
+  "questions": "Sualınız olsa, sadəcə bu məktuba cavab yazın.",
+  "role": "HatchGrab-ın təsisçisi"
+}

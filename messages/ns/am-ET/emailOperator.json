@@ -21,5 +21,16 @@
     "signoff": "— የHatchGrab ቡድን · hatchgrab.com",
     "unknownVenue": "ያልታወቀ የዝግጅት ቦታ",
     "text": "ሰላም፣\n\nበሥራ ፕሮግራምዎ ላይ የእርስዎን ማጽደቅ የሚጠብቁ {n, plural, one {{count} አዲስ ዝግጅት} other {{count} አዲስ ዝግጅቶች}} አግኝተናል፦\n\n{list}\n\nእዚህ ይገምግሟቸው፦ {url}\n\nካጸደቋቸው በኋላ በካርታው ላይ ይታያሉ።\n\n— የHatchGrab ቡድን"
+  },
+  "emptySchedule": {
+    "subject": "ለ{truck} የሚመጣ ዝግጅት የለም",
+    "hiName": "ሰላም {name}፣",
+    "intro": "የሥራ ፕሮግራምዎን አይተናል፤ ነገር ግን የሚመጡ ዝግጅቶች አላገኘንም።",
+    "twoWays": "የሚመጡ ቀኖች ካሉዎት በሁለት መንገድ ማከል ይችላሉ፦",
+    "importWay": "<b>{import}</b> — ፎቶ ወይም PDF ይስቀሉ፣ ወይም የፕሮግራምዎን ጽሑፍ ይለጥፉ",
+    "manualWay": "<b>{add}</b> — ቀኖችዎን አንድ በአንድ ያክሉ",
+    "cta": "ወደ ሥራ ፕሮግራምዎ ይሂዱ →",
+    "breakLine": "እረፍት ላይ ከሆኑ ችግር የለም — ከጥቂት ሳምንታት በኋላ እንደገና እንፈትሻለን።",
+    "textLink": "ዝግጅቶችን እዚህ ማከል ይችላሉ፦ {url}"
   }
 }

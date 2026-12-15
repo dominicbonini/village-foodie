@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "удахгүй",
     "fromPlan": "{plan} багцаас",
+    "fromPlanNote": "{plan} багцаас; {note}",
     "perCardPayment": "картын төлбөр бүрээс {fee}",
     "trial": "{months, plural, one {# сар} other {# сар}} үнэгүй",
     "setupFee": "нэг удаа {price}",

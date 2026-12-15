@@ -21,5 +21,16 @@
     "signoff": "— HatchGrab jamoasi · hatchgrab.com",
     "unknownVenue": "Nomaʼlum maskan",
     "text": "Assalomu alaykum,\n\nJadvalingizda tasdiqlashingiz kerak boʻlgan {n, plural, one {{count} ta yangi tadbir} other {{count} ta yangi tadbir}} topildi:\n\n{list}\n\nUlarni bu yerda koʻrib chiqing: {url}\n\nTasdiqlaganingizdan soʻng ular xaritada paydo boʻladi.\n\n— HatchGrab jamoasi"
+  },
+  "emptySchedule": {
+    "subject": "{truck} uchun yaqinlashib kelayotgan tadbirlar yoʻq",
+    "hiName": "Assalomu alaykum, {name}!",
+    "intro": "Jadvalingizni tekshirdik, lekin yaqinlashib kelayotgan tadbirlarni topmadik.",
+    "twoWays": "Agar oldinda sanalar boʻlsa, ularni ikki usulda qoʻshishingiz mumkin:",
+    "importWay": "<b>{import}</b> — rasm yoki PDF yuklang yoki jadval matnini joylang",
+    "manualWay": "<b>{add}</b> — sanalaringizni birma-bir qoʻshing",
+    "cta": "Jadvalingizga oʻtish →",
+    "breakLine": "Agar tanaffus qilayotgan boʻlsangiz, hech qisi yoʻq — bir necha haftadan keyin yana tekshiramiz.",
+    "textLink": "Tadbirlarni bu yerda qoʻshishingiz mumkin: {url}"
   }
 }

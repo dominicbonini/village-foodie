@@ -21,5 +21,16 @@
     "signoff": "— HatchGrab 團隊 · hatchgrab.com",
     "unknownVenue": "不明場地",
     "text": "你好：\n\n我們在你的出車時間表上發現 {n, plural, other {{count} 個新活動}}，須經你批准：\n\n{list}\n\n請在此檢查：{url}\n\n你批准後，它們便會在地圖上顯示。\n\n— HatchGrab 團隊"
+  },
+  "emptySchedule": {
+    "subject": "{truck} 暫時沒有即將舉行的活動",
+    "hiName": "{name}，你好：",
+    "intro": "我們查看了你的出車時間表，但找不到即將舉行的活動。",
+    "twoWays": "如果你有即將出車的日子，可以用兩種方法加入：",
+    "importWay": "<b>{import}</b>：上載相片或 PDF，或貼上時間表的文字",
+    "manualWay": "<b>{add}</b>：逐一加入你的日子",
+    "cta": "前往你的出車時間表 →",
+    "breakLine": "如果你正在休息，完全沒問題——我們會在幾星期後再檢查。",
+    "textLink": "你可以在這裡加入活動：{url}"
   }
 }

@@ -3,6 +3,6 @@
   "heading": "Twoje demo jest gotowe",
   "intro": "Oto link do demo, które zbudowaliśmy z twojego menu. Zamów z niego jak jeden z twoich klientów, a potem zobacz, jak zamówienie wpada do twojego panelu. Bez logowania — wystarczy go dotknąć.",
   "button": "Otwórz moje demo",
-  "deletion": "To tylko demo, więc go nie zatrzymujemy: usuniemy je razem z przesłanym menu dnia {date}. Aby zachować swoje menu, naciśnij w demo „Zacznij za darmo, zachowaj moje menu”, zanim zostanie usunięte.",
-  "deletionSoon": "To tylko demo, więc go nie zatrzymujemy: usuniemy je razem z przesłanym menu po 24 godzinach. Aby zachować swoje menu, naciśnij w demo „Zacznij za darmo, zachowaj moje menu”, zanim zostanie usunięte."
+  "deletionOn": "To tylko demo, więc go nie zatrzymujemy: usuniemy je razem z przesłanym menu dnia {date}. Aby zachować swoje menu, naciśnij w demo „Zacznij gratis”, zanim zostanie usunięte.",
+  "deletionWeek": "To tylko demo, więc go nie zatrzymujemy: usuniemy je razem z przesłanym menu po 7 dniach. Aby zachować swoje menu, naciśnij w demo „Zacznij gratis”, zanim zostanie usunięte."
 }

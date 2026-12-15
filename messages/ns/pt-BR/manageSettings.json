@@ -205,6 +205,7 @@
     "view": "Ver QR code",
     "lockedTitle": "Os códigos com logo estão desativados para o seu food truck",
     "lockedBody": "Os códigos com logo estão desativados para o seu food truck. O seu QR code padrão funciona exatamente igual para os clientes — a diferença é o logo no meio.",
+    "planLockedNote": "Os códigos que você já imprimiu continuam funcionando — eles abrem a mesma página de pedidos.",
     "imageAlt": "QR code de pedidos",
     "download": "Baixar PNG",
     "buildFailed": "Não foi possível gerar agora. Tente de novo daqui a pouco.",

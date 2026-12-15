@@ -1747,6 +1747,7 @@
     "noEventSelected": "Není vybrána žádná akce",
     "selectEvent": "Vybrat akci",
     "futureEventSelected": "Vybrána akce: {date}. Objednávky se zobrazí na obrazovce objednávek, až se akce otevře.",
+    "futureEventNote": "Vybrána budoucí akce. Objednávky se zobrazí na obrazovce objednávek, až se akce otevře.",
     "todayNotOpen": "Dnešní akce — zatím není otevřená pro objednávky. Objednávky se zařadí do fronty a zobrazí se, až akci otevřete.",
     "eventEnded": "Tato akce už skončila — přidáváte objednávku po uzavření. Ujistěte se, že máte vybranou správnou akci.",
     "loadingMenu": "Načítání jídelního lístku…",
@@ -1804,6 +1805,17 @@
       "signoff": "— Tým HatchGrab · hatchgrab.com",
       "unknownVenue": "Neznámé místo",
       "text": "Dobrý den,\n\nv rozpisu jsme našli {n, plural, one {{count} novou akci} few {{count} nové akce} other {{count} nových akcí}}, které musíte schválit:\n\n{list}\n\nZkontrolujte je zde: {url}\n\nJakmile je schválíte, objeví se na mapě.\n\n— Tým HatchGrab"
+    },
+    "emptySchedule": {
+      "subject": "Žádné nadcházející akce pro {truck}",
+      "hiName": "Dobrý den, {name},",
+      "intro": "Prošli jsme váš rozpis, ale nenašli jsme v něm žádné nadcházející akce.",
+      "twoWays": "Pokud máte termíny v plánu, můžete je přidat dvěma způsoby:",
+      "importWay": "<b>{import}</b> – nahrajte fotku nebo PDF, nebo vložte text rozpisu",
+      "manualWay": "<b>{add}</b> – přidejte své termíny jeden po druhém",
+      "cta": "Přejít na rozpis →",
+      "breakLine": "Pokud si dáváte pauzu, je to v pořádku – za pár týdnů se podíváme znovu.",
+      "textLink": "Akce můžete přidat zde: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Těším se, až uvidím food truck {truck} v provozu.} other {Těším se, až uvidím váš food truck v provozu.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "Váš účet HatchGrab je připraven",
+    "greeting": "Dobrý den,",
+    "ready": "Váš účet HatchGrab pro {truck} je připraven.",
+    "button": "Přihlásit se",
+    "emailLine": "E-mail: {email}",
+    "passwordLine": "Dočasné heslo: {password}",
+    "choosePassword": "Při prvním přihlášení si zvolíte vlastní heslo.",
+    "noPassword": "Zapomněli jste dočasné heslo? Na přihlašovací stránce použijte „{forgot}“.",
+    "next": "Co dál:",
+    "step1": "Zkontrolujte jídelní lístek a alergeny.",
+    "step2": "Doplňte, kdy a kde prodáváte.",
+    "step3": "Stáhněte si aplikaci HatchGrab do tabletu nebo telefonu: {stores}",
+    "questions": "S jakýmikoli dotazy stačí odpovědět na tento e-mail.",
+    "role": "Zakladatel, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Nejste přihlášeni",
     "no_operator_record": "Záznam provozovatele neexistuje",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Obrázek nebo PDF",
       "or": "nebo",
       "pasteLabel": "Vložit text jídelního lístku",
-      "pastePlaceholder": "Sem vložte jídelní lístek — názvy položek, popisy, ceny..."
+      "pastePlaceholder": "Sem vložte jídelní lístek — názvy položek, popisy, ceny...",
+      "addPage": "+ Přidat stránku",
+      "page": "Stránka {n}",
+      "onePage": "1 stránka",
+      "pages": "{n} stránky",
+      "maxPages": "Až 3 stránky",
+      "removePage": "Odebrat stránku {n}"
     },
     "emailLabel": "Váš e-mail",
-    "emailNote": "Pošleme vám e-mailem odkaz na vaše demo a můžeme vás kontaktovat ohledně nastavení HatchGrab. <link>Zásady ochrany osobních údajů</link>",
-    "marketing": "Občas mi posílejte tipy a novinky od HatchGrab",
     "emailInvalid": "Zadejte prosím platnou e-mailovou adresu."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Přidat kategorii",
       "ready": "{count, plural, one {# položka je připravena} few {# položky jsou připraveny} other {# položek je připraveno}} k přidání. Odškrtněte ty, které nechcete.",
       "noPriceBody": "U každé nastavte cenu, nebo ji označte jako zdarma — jinak by se zobrazila za {zero}. Dokud to nevyřešíte, nemůžete pokračovat.",
-      "incomplete": "Zadejte název, aby se tato položka přidala — prázdné řádky se neimportují."
+      "incomplete": "Zadejte název, aby se tato položka přidala — prázdné řádky se neimportují.",
+      "alreadyOnMenu": "Už je ve vašem menu",
+      "leftOut": "{count, plural, one {# položka vynechána} few {# položky vynechány} many {# položky vynecháno} other {# položek vynecháno}}",
+      "show": "Zobrazit",
+      "hide": "Skrýt",
+      "newPrice": "nová cena {price}",
+      "updatePrice": "Aktualizovat cenu",
+      "newCategory": "nová",
+      "similarTo": "Podobné jako {name} ve vašem menu"
     },
     "extras": {
       "introSetup": "Některá jídla lze nastavit jako <b>jednu položku s volbami</b> nebo ponechat jako <b>samostatná jídla</b>. Vyberte, jak se má každé zobrazit. Později to můžete změnit.",
@@ -4140,6 +4180,7 @@
       "view": "Zobrazit QR kód",
       "lockedTitle": "QR kódy s logem jsou pro váš food truck vypnuté",
       "lockedBody": "QR kódy s logem jsou pro váš food truck vypnuté. Standardní QR kód funguje pro zákazníky úplně stejně — rozdíl je jen v logu uprostřed.",
+      "planLockedNote": "Kódy, které už máte vytištěné, dál fungují — otevírají stejnou objednávkovou stránku.",
       "imageAlt": "QR kód pro objednávky",
       "download": "Stáhnout PNG",
       "buildFailed": "Teď se to nepodařilo vytvořit. Zkuste to za chvíli znovu.",
@@ -6789,6 +6830,7 @@
       "withNote": "{word}, {note}",
       "soon": "již brzy",
       "fromPlan": "od tarifu {plan}",
+      "fromPlanNote": "od tarifu {plan}; {note}",
       "perCardPayment": "{fee} za platbu kartou",
       "trial": "{months, plural, one {# měsíc} few {# měsíce} many {# měsíce} other {# měsíců}} zdarma",
       "setupFee": "{price} jednorázově",
@@ -7205,8 +7247,8 @@
     "heading": "Vaše demo je připravené",
     "intro": "Tady je odkaz na demo, které jsme vytvořili z vašeho jídelního lístku. Objednejte si z něj jako jeden z vašich zákazníků a pak sledujte, jak objednávka dorazí do vašeho přehledu. Není potřeba se přihlašovat — stačí klepnout.",
     "button": "Otevřít moje demo",
-    "deletion": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek dne {date}. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma, lístek zůstane“ dřív, než ho smažeme.",
-    "deletionSoon": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek po 24 hodinách. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma, lístek zůstane“ dřív, než ho smažeme."
+    "deletionOn": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek dne {date}. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma“ dřív, než ho smažeme.",
+    "deletionWeek": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek po 7 dnech. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma“ dřív, než ho smažeme."
   },
   "demoFollowup": {
     "subject": "Děkuji, že jste vyzkoušeli HatchGrab",
@@ -7218,18 +7260,11 @@
     "stop": "Odpovězte „stop“ a už vám nebudu psát."
   },
   "demoWalk": {
-    "paymentPanel": "Zde zákazníci platí",
     "defaultName": "Alex",
-    "thatsIt": "A je to",
-    "startFree": "{months, plural, =0 {Začít zdarma, lístek zůstane} one {Začít zdarma na # měsíc, lístek zůstane} few {Začít zdarma na # měsíce, lístek zůstane} many {Začít zdarma na # měsíce, lístek zůstane} other {Začít zdarma na # měsíců, lístek zůstane}}",
     "tryAnother": "Zkusit další objednávku",
-    "barOrder": "Zadejte objednávku",
-    "barArrives": "Podívejte se na ni v přehledu",
-    "barReady": "Označte jako hotovou",
     "phoneLabel": "Telefon zákazníka",
     "kitchenLabel": "Váš přehled",
     "phoneReadyTitle": "Objednávka je připravená",
-    "bandStart": "Začít zdarma, lístek zůstane",
     "orderAgain": "Objednat znovu",
     "loading": "Nastavujeme vaše demo…",
     "goneTitle": "Toto demo skončilo",
@@ -7237,8 +7272,6 @@
     "failed": "Něco se pokazilo. Zkuste to znovu.",
     "backToMenu": "Zpět na jídelní lístek",
     "namePlaceholder": "Alex",
-    "noOrders": "Zatím žádné objednávky",
-    "boardGuide": "Vaše objednávka je tady. Dokončete ji klepnutím na {button}.",
     "questions": "Dotazy?",
     "askTitle": "Zeptejte se",
     "askPlaceholder": "Váš dotaz",
@@ -7246,7 +7279,15 @@
     "askReply": "Odpovím vám e-mailem.",
     "askSent": "Odesláno. Odpovím vám e-mailem.",
     "endedTitle": "Tato směna skončila",
-    "startNew": "Zahájit novou směnu"
+    "startNew": "Zahájit novou směnu",
+    "customerView": "Zákazník",
+    "yourScreen": "Váš pohled",
+    "bannerStart": "Začít zdarma →",
+    "systemReady": "Váš objednávkový systém je připraven",
+    "startFreeMonths": "{months, plural, =0 {Začít zdarma} one {Začít zdarma – # měsíc zdarma} few {Začít zdarma – # měsíce zdarma} many {Začít zdarma – # měsíce zdarma} other {Začít zdarma – # měsíců zdarma}}",
+    "emailLink": "Poslat odkaz e-mailem",
+    "linkSent": "Odesláno",
+    "waitingFirst": "Čeká se na vaši první objednávku"
   },
   "errorPage": {
     "notFoundTitle": "Stránka nenalezena",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Váš archiv prodejů za {period} je připraven",
     "body": "Váš archiv prodejů HatchGrab za {period} je připraven. Stáhněte si ho zde: {link} (odkaz platí 7 dní). Uložte si kopii: v některých zemích, například ve Francii, musíte záznamy o prodejích uchovávat 10 let. Otisk archivu: {hash}. Nic dalšího dělat nemusíte."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Nápověda",
+      "menu": "Menu"
+    },
+    "hero": {
+      "pillOrdering": "Online objednávky",
+      "pillSlots": "Časy vyzvednutí",
+      "pillKitchen": "Řízení kuchyně",
+      "subtitle": "Zákazníci si objednají předem, vyberou si čas vyzvednutí a vy máte vše pod kontrolou — ať jste kdekoli.",
+      "devicesLabel": "Zákazník si na telefonu objedná Margheritu a objednávka se objeví na tabletu v kuchyni.",
+      "today": "Dnes",
+      "place": "Tržní náměstí",
+      "sides": "Přílohy",
+      "pizzas": "Pizzy",
+      "dish": {
+        "garlicBread": "Česnekový chléb",
+        "pepperoni": "Pepperoni",
+        "veggie": "Vegetariánská",
+        "special": "Speciál",
+        "fourCheese": "Čtyři sýry",
+        "margherita": "Margherita"
+      },
+      "desc": {
+        "garlicBread": "S mozzarellou",
+        "pepperoni": "Pikantní pepperoni, mozzarella",
+        "veggie": "Paprika, cibule, olivy",
+        "special": "Šunka a žampiony",
+        "fourCheese": "Mozzarella, čedar, niva, kozí sýr",
+        "margherita": "Čerstvá rajčata, mozzarella, bazalka"
+      },
+      "photoAlt": "Pizza Margherita",
+      "placed": "Objednávka odeslána ✓"
+    },
+    "strip": {
+      "label": "Co HatchGrab umí",
+      "devicesLine": "Telefon, tablet, notebook nebo platební terminál",
+      "paidTitle": "Peníze přímo vám",
+      "paidLine": "Platby kartou jdou na váš vlastní účet",
+      "setupTitle": "Nastavení za pár minut",
+      "setupLine": "Vyfoťte jídelní lístek a přijímejte objednávky",
+      "offlineLine": "Objednávky se automaticky pozastaví",
+      "setupFastTitle": "Nastavení za 15 minut",
+      "setupFastLine": "Vyfoťte jídelní lístek a začněte přijímat objednávky.",
+      "paidUpfrontTitle": "Placeno předem",
+      "paidUpfrontLine": "Platby kartou jdou přímo na váš účet.",
+      "orderAheadTitle": "Objednávky ještě před otevřením",
+      "orderAheadLine": "Zákazníci si objednávají předem, takže máte práci od první minuty.",
+      "socialTitle": "Automatizujte sociální sítě",
+      "socialLine": "Připraveno ke zveřejnění, každý týden nebo den",
+      "whatsappLine": "Odpovídá, zatímco jste na cestě"
+    },
+    "ordering": {
+      "eyebrow": "Pro život na cestách",
+      "heading": "Vytvořeno pro <o>food trucky,</o> ne pro restaurace.",
+      "photoAlt": "Zákazníci ve frontě u výdejního okénka food trucku",
+      "queuePhotoAlt": "Zákazníci ve frontě u výdejního okénka food trucku"
+    },
+    "does": {
+      "heading": "Usnadněte <o>objednávání</o> svým <o>zákazníkům.</o>",
+      "subtitle": "Dejte zákazníkům možnost prohlédnout si váš jídelní lístek, objednat předem a vybrat si čas vyzvednutí, který jim vyhovuje. HatchGrab usnadňuje objednávání zákazníkům a majitelům food trucků pomáhá zvládat provoz hladčeji.",
+      "capacityLine": "{nBox} {count, plural, one {pizza} few {pizzy} many {pizzy} other {pizz}} {minutes, plural, one {každou {mBox} minutu} few {každé {mBox} minuty} many {každé {mBox} minuty} other {každých {mBox} minut}}",
+      "laptop": "Notebook",
+      "tablet": "Tablet",
+      "phone": "Telefon",
+      "cardMachine": "Platební terminál",
+      "thisWeek": "tento týden",
+      "placeStation": "Nádražní ulice",
+      "placeFarmers": "Farmářský trh",
+      "shareTo": "Sdílet na",
+      "question": "„Kde jste dnes večer?“",
+      "reply": "{place}, od {from} do {to}. Uvidíme se!",
+      "whatsappText": "Na vaše zprávy na WhatsAppu se odpovídá, zatímco jedete na stanoviště nebo stojíte u grilu — podle vašeho jídelního lístku a rozpisu.",
+      "signalLost": "Bez signálu",
+      "selected": "vybráno",
+      "full": "obsazeno"
+    },
+    "chalkboard": {
+      "eyebrow": "OKAMŽITÝ PŘEVOD ZA 60 SEKUND",
+      "heading": "Podívejte se na svůj jídelní lístek naživo, ještě než se kamkoli zaregistrujete.",
+      "subtitle": "Nepřepisujte jídla jedno po druhém. Prostě sem přetáhněte fotku svého jídelního lístku.",
+      "dropLead": "Sem přetáhněte fotku jídelního lístku",
+      "boardTitle": "NABÍDKA",
+      "cardTitle": "Váš jídelní lístek",
+      "photoLabel": "FOTO",
+      "cameraLabel": "Telefon vyfotí tabuli a zobrazí ji jako jídelní lístek, ze kterého si zákazníci mohou objednat",
+      "dish": {
+        "burger": "Klasický burger",
+        "fries": "Obložené hranolky",
+        "tacos": "Tři tacos",
+        "cornDog": "Corn dog",
+        "wrap": "Wrap s halloumi",
+        "onionRings": "Cibulové kroužky",
+        "churros": "Mini churros",
+        "milkshake": "Milkshake"
+      }
+    },
+    "choosePhoto": "Vybrat fotku",
+    "closing": {
+      "heading": "Vyzkoušejte to s <o>vlastním jídelním lístkem</o>",
+      "line": "Uvidíte svůj jídelní lístek v provozu za méně než 60 sekund. Bez registrace. Bez platební karty.",
+      "question": "Máte dotaz?",
+      "questionLink": "Pošlete nám zprávu"
+    },
+    "upload": {
+      "lead": "Za méně než 60 sekund ho uvidíte jako objednávkovou stránku.",
+      "modePhoto": "Foto nebo PDF",
+      "modePaste": "Vložit text",
+      "modeLabel": "Jak přidat jídelní lístek",
+      "dragHere": "nebo ho přetáhněte sem",
+      "pastePlaceholder": "Sem vložte jídelní lístek — jídla a ceny",
+      "privacy": "Zásady ochrany osobních údajů"
+    },
+    "more": {
+      "eyebrow": "Vše ostatní, co potřebujete",
+      "heading": "<o>Víc než</o> jen online objednávky.",
+      "line": "Zásoby, akce, zaměstnanci i papírování, vše na jednom místě.",
+      "stockTitle": "Řízení zásob",
+      "stockText": "Nastavte počet kusů. Jakmile se jídlo vyprodá, zákazníci si ho už neobjednají.",
+      "dealsTitle": "Menu a doplňky",
+      "dealsText": "Spojte jídla do menu a nabídněte doplňky při objednávce.",
+      "eventsTitle": "Festivalové ceny a soukromé akce",
+      "eventsText": "Nastavte si vlastní ceny pro festivaly. Soukromé akce dostanou vlastní odkaz na objednávky a QR kód.",
+      "printingTitle": "Tisk kuchyňských lístků",
+      "printingText": "Tiskněte objednávky na vlastní tiskárně přes Bluetooth nebo kabel.",
+      "staffText": "Každý má vlastní přihlášení. Všechny obrazovky jsou synchronizované.",
+      "profitTitle": "Zisk a přehledy",
+      "profitText": "Uvidíte, kolik jste vydělali na každém stanovišti. Přehledy připravené pro účetní.",
+      "importsTitle": "Automatický import rozpisu",
+      "importsText": "Máte termíny na webu? Najdeme je a naimportujeme, abyste je nemuseli psát dvakrát. Vy je jen potvrdíte.",
+      "certificatesTitle": "Certifikáty a připomenutí",
+      "certificatesText": "Mějte certifikáty na jednom místě. Před vypršením platnosti vám připomeneme a organizátorům festivalů je pošlete jedním klepnutím.",
+      "link": "Prozkoumat všechny funkce →"
+    },
+    "features": {
+      "trialNote": "🎁 Vaše zkušební období zdarma na {months, plural, one {# měsíc} few {# měsíce} many {# měsíce} other {# měsíců}} zahrnuje vše.",
+      "trialLine": "Vaše zkušební období zdarma na {months, plural, one {# měsíc} few {# měsíce} many {# měsíce} other {# měsíců}} zahrnuje vše.",
+      "perMonth": "měsíčně",
+      "soon": "Již brzy",
+      "hint": "Klepnutím na funkci zjistíte, co dělá.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Odpovědi na Messengeru a Instagramu"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Vyzkoušejte vše zdarma na # měsíc. Pak si vyberte tarif, který vám sedí.} few {Vyzkoušejte vše zdarma na # měsíce. Pak si vyberte tarif, který vám sedí.} many {Vyzkoušejte vše zdarma na # měsíce. Pak si vyberte tarif, který vám sedí.} other {Vyzkoušejte vše zdarma na # měsíců. Pak si vyberte tarif, který vám sedí.}}",
+      "noCard": "Na začátek nepotřebujete platební kartu."
+    },
+    "testimonial": {
+      "quoted": "„{quote}“"
+    }
   }
 }

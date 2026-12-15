@@ -1,0 +1,16 @@
+{
+  "subject": "Elkészült HatchGrab-fiókja",
+  "greeting": "Üdvözlöm!",
+  "ready": "Elkészült HatchGrab-fiókja: {truck}.",
+  "button": "Bejelentkezés",
+  "emailLine": "E-mail: {email}",
+  "passwordLine": "Ideiglenes jelszó: {password}",
+  "choosePassword": "Az első bejelentkezéskor saját jelszót választ.",
+  "noPassword": "Elfelejtette az ideiglenes jelszót? Használja a bejelentkezési oldalon ezt: „{forgot}”.",
+  "next": "A következő lépések:",
+  "step1": "Ellenőrizze az étlapot és az allergéneket.",
+  "step2": "Adja meg, mikor és hol árusít.",
+  "step3": "Töltse le a HatchGrab alkalmazást táblagépére vagy telefonjára: {stores}",
+  "questions": "Ha kérdése van, csak válaszoljon erre a levélre.",
+  "role": "Alapító, HatchGrab"
+}

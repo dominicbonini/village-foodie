@@ -21,5 +21,16 @@
     "signoff": "— Tím HatchGrab · hatchgrab.com",
     "unknownVenue": "Neznáme miesto",
     "text": "Dobrý deň,\n\nvo vašom harmonograme sme našli {n, plural, one {{count} novú akciu, ktorú} few {{count} nové akcie, ktoré} other {{count} nových akcií, ktoré}} musíte schváliť:\n\n{list}\n\nSkontrolujte ich tu: {url}\n\nKeď ich schválite, zobrazia sa na mape.\n\n— Tím HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Žiadne nadchádzajúce akcie pre {truck}",
+    "hiName": "Dobrý deň, {name},",
+    "intro": "Prezreli sme váš harmonogram, ale nenašli sme v ňom žiadne nadchádzajúce akcie.",
+    "twoWays": "Ak máte v pláne termíny, môžete ich pridať dvoma spôsobmi:",
+    "importWay": "<b>{import}</b> – nahrajte fotku alebo PDF, alebo vložte text harmonogramu",
+    "manualWay": "<b>{add}</b> – pridajte svoje termíny jeden po druhom",
+    "cta": "Prejsť na harmonogram →",
+    "breakLine": "Ak si dávate prestávku, je to v poriadku – o pár týždňov sa pozrieme znova.",
+    "textLink": "Akcie môžete pridať tu: {url}"
   }
 }

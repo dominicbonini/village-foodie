@@ -153,6 +153,7 @@
     "withNote": "{word}，{note}",
     "soon": "即將推出",
     "fromPlan": "{plan} 起",
+    "fromPlanNote": "{plan} 起；{note}",
     "perCardPayment": "每筆刷卡 {fee}",
     "trial": "{months, plural, one {# 個月} other {# 個月}}免費",
     "setupFee": "一次性 {price}",

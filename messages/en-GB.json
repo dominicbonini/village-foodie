@@ -1747,6 +1747,7 @@
     "noEventSelected": "No event selected",
     "selectEvent": "Select event",
     "futureEventSelected": "{date} event selected. Orders will appear on the order screen when the event opens.",
+    "futureEventNote": "Future event selected. Orders will appear on the order screen when the event opens.",
     "todayNotOpen": "Today’s event — not yet open for orders. Orders will be queued and visible when you open the event.",
     "eventEnded": "This event has ended — you’re adding an order after close. Make sure you’ve selected the right event.",
     "loadingMenu": "Loading menu…",
@@ -1804,6 +1805,17 @@
       "signoff": "— The HatchGrab team · hatchgrab.com",
       "unknownVenue": "Unknown venue",
       "text": "Hi there,\n\nWe found {n, plural, one {{count} new event} other {{count} new events}} on your schedule that need your approval:\n\n{list}\n\nReview them at: {url}\n\nOnce you approve them they'll go live on the map.\n\n— The HatchGrab team"
+    },
+    "emptySchedule": {
+      "subject": "No upcoming events showing for {truck}",
+      "hiName": "Hi {name},",
+      "intro": "We checked your schedule but couldn't find any upcoming events listed.",
+      "twoWays": "If you've got dates coming up, you can add them in two ways:",
+      "importWay": "<b>{import}</b> — upload a photo, PDF, or paste your schedule text",
+      "manualWay": "<b>{add}</b> — add your dates one at a time",
+      "cta": "Go to your schedule →",
+      "breakLine": "If you're taking a break that's completely fine — we'll check again in a couple of weeks.",
+      "textLink": "You can add events at: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Looking forward to seeing {truck} trading.} other {Looking forward to seeing your truck trading.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "Your HatchGrab account is ready",
+    "greeting": "Hi,",
+    "ready": "Your HatchGrab account for {truck} is ready.",
+    "button": "Log in",
+    "emailLine": "Email: {email}",
+    "passwordLine": "Temporary password: {password}",
+    "choosePassword": "You'll choose your own password when you first log in.",
+    "noPassword": "Forgot your temporary password? Use “{forgot}” on the login page.",
+    "next": "Next:",
+    "step1": "Check your menu and allergens.",
+    "step2": "Add when and where you're trading.",
+    "step3": "Get the HatchGrab app for your tablet or phone: {stores}",
+    "questions": "Any questions, just reply to this email.",
+    "role": "Founder, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Not logged in",
     "no_operator_record": "No operator record",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Image or PDF",
       "or": "or",
       "pasteLabel": "Paste menu text",
-      "pastePlaceholder": "Paste your menu here — item names, descriptions, prices..."
+      "pastePlaceholder": "Paste your menu here — item names, descriptions, prices...",
+      "addPage": "+ Add page",
+      "page": "Page {n}",
+      "onePage": "1 page",
+      "pages": "{n} pages",
+      "maxPages": "Up to 3 pages",
+      "removePage": "Remove page {n}"
     },
     "emailLabel": "Your email",
-    "emailNote": "We’ll email you a link to your demo and may contact you about setting up HatchGrab. <link>Privacy policy</link>",
-    "marketing": "Send me occasional tips and news from HatchGrab",
     "emailInvalid": "Please enter a valid email address."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Add category",
       "ready": "{count, plural, one {# item} other {# items}} ready to add. Uncheck any you don’t want.",
       "noPriceBody": "Set a price for each, or mark it free — otherwise it would go live at {zero}. You can’t continue until these are sorted.",
-      "incomplete": "Enter a name to add this item — empty rows aren’t imported."
+      "incomplete": "Enter a name to add this item — empty rows aren’t imported.",
+      "alreadyOnMenu": "Already on your menu",
+      "leftOut": "{count, plural, one {# item left out} other {# items left out}}",
+      "show": "Show",
+      "hide": "Hide",
+      "newPrice": "new price {price}",
+      "updatePrice": "Update price",
+      "newCategory": "new",
+      "similarTo": "Similar to {name} on your menu"
     },
     "extras": {
       "introSetup": "Some dishes can be set up as <b>one customisable item</b> or kept as <b>separate dishes</b>. Choose how each should appear. You can change this later.",
@@ -4140,6 +4180,7 @@
       "view": "View QR code",
       "lockedTitle": "Branded codes are switched off for your truck",
       "lockedBody": "Branded codes are switched off for your truck. Your standard QR code works exactly the same for customers — the difference is your logo in the middle.",
+      "planLockedNote": "Codes you’ve already printed keep working — they open the same ordering page.",
       "imageAlt": "Order QR code",
       "download": "Download PNG",
       "buildFailed": "That could not be built just now. Try again shortly.",
@@ -6854,6 +6895,7 @@
       "withNote": "{word}, {note}",
       "soon": "coming soon",
       "fromPlan": "from {plan}",
+      "fromPlanNote": "from {plan}; {note}",
       "perCardPayment": "{fee} per card payment",
       "trial": "{months, plural, one {# month} other {# months}} free",
       "setupFee": "{price} one-off",
@@ -7201,8 +7243,8 @@
     "heading": "Your demo is ready",
     "intro": "Here’s the link to the demo we built from your menu. Order from it like one of your customers, then watch the order arrive on your dashboard. No login needed — just tap it.",
     "button": "Open my demo",
-    "deletion": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, on {date}. To keep your menu, tap “Start free, keep my menu” in the demo before it’s deleted.",
-    "deletionSoon": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, after 24 hours. To keep your menu, tap “Start free, keep my menu” in the demo before it’s deleted."
+    "deletionOn": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, on {date}. To keep your menu, tap “Start free” in the demo before it’s deleted.",
+    "deletionWeek": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, after 7 days. To keep your menu, tap “Start free” in the demo before it’s deleted."
   },
   "demoFollowup": {
     "subject": "Thanks for trying HatchGrab",
@@ -7214,18 +7256,11 @@
     "stop": "Reply \"stop\" and I won't email you again."
   },
   "demoWalk": {
-    "paymentPanel": "Customers pay here",
     "defaultName": "Alex",
-    "thatsIt": "That’s it",
-    "startFree": "{months, plural, =0 {Start free, keep my menu} one {Start free for # month, keep my menu} other {Start free for # months, keep my menu}}",
     "tryAnother": "Try another order",
-    "barOrder": "Place an order",
-    "barArrives": "See it on your dashboard",
-    "barReady": "Mark it ready",
     "phoneLabel": "Customer’s phone",
     "kitchenLabel": "Your dashboard",
     "phoneReadyTitle": "Order ready",
-    "bandStart": "Start free, keep my menu",
     "orderAgain": "Order again",
     "loading": "Setting up your demo…",
     "goneTitle": "This demo has ended",
@@ -7233,8 +7268,6 @@
     "failed": "Something went wrong. Try again.",
     "backToMenu": "Back to the menu",
     "namePlaceholder": "Alex",
-    "noOrders": "No orders yet",
-    "boardGuide": "Your order is here. Tap {button} to finish.",
     "questions": "Questions?",
     "askTitle": "Ask a question",
     "askPlaceholder": "Your question",
@@ -7242,7 +7275,15 @@
     "askReply": "I’ll reply by email.",
     "askSent": "Sent. I’ll reply by email.",
     "endedTitle": "This service has ended",
-    "startNew": "Start a new service"
+    "startNew": "Start a new service",
+    "customerView": "Customer view",
+    "yourScreen": "Your screen",
+    "bannerStart": "Start free →",
+    "systemReady": "Your ordering system is ready",
+    "startFreeMonths": "{months, plural, =0 {Start free} one {Start free – # month free} other {Start free – # months free}}",
+    "emailLink": "Email me the link",
+    "linkSent": "Sent",
+    "waitingFirst": "Waiting for your first order"
   },
   "errorPage": {
     "notFoundTitle": "Page not found",
@@ -7624,5 +7665,157 @@
   "emailTillArchive": {
     "subject": "Your sales archive for {period} is ready",
     "body": "Your HatchGrab sales archive for {period} is ready. Download it here: {link} (the link works for 7 days). Keep a copy: in some countries, such as France, you must keep sales records for 10 years. Archive fingerprint: {hash}. You don't need to do anything else."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Help",
+      "menu": "Menu"
+    },
+    "hero": {
+      "pillOrdering": "Online ordering",
+      "pillSlots": "Collection slots",
+      "pillKitchen": "Kitchen control",
+      "subtitle": "Let customers order ahead, choose collection times and help you stay in control — wherever you are.",
+      "devicesLabel": "A customer orders a Margherita on their phone and it appears on the kitchen tablet.",
+      "today": "Today",
+      "place": "Market Square",
+      "sides": "Sides",
+      "pizzas": "Pizzas",
+      "dish": {
+        "garlicBread": "Garlic bread",
+        "pepperoni": "Pepperoni",
+        "veggie": "Veggie",
+        "special": "Special",
+        "fourCheese": "Four cheese",
+        "margherita": "Margherita"
+      },
+      "desc": {
+        "garlicBread": "With mozzarella",
+        "pepperoni": "Spicy pepperoni, mozzarella",
+        "veggie": "Peppers, onion, olives",
+        "special": "Ham and mushroom",
+        "fourCheese": "Mozzarella, cheddar, blue, goat",
+        "margherita": "Fresh tomato, mozzarella, basil"
+      },
+      "photoAlt": "Margherita pizza",
+      "placed": "Order placed ✓"
+    },
+    "strip": {
+      "label": "What HatchGrab does",
+      "devicesLine": "Phone, tablet, laptop or card machine",
+      "paidTitle": "Paid straight to you",
+      "paidLine": "Card payments go to your own account",
+      "setupTitle": "Set up in minutes",
+      "setupLine": "Snap your menu and start taking orders",
+      "offlineLine": "Ordering pauses automatically",
+      "setupFastTitle": "15-minute setup",
+      "setupFastLine": "Snap your menu and start taking orders.",
+      "paidUpfrontTitle": "Paid upfront",
+      "paidUpfrontLine": "Card payments go straight to your account.",
+      "orderAheadTitle": "Orders before you open",
+      "orderAheadLine": "Customers order ahead, so you’re busy from the first minute.",
+      "socialTitle": "Automate your social media",
+      "socialLine": "Ready to post, every week or day",
+      "whatsappLine": "Answers while you’re on the road"
+    },
+    "ordering": {
+      "eyebrow": "Made for life on the road",
+      "heading": "Built for <o>food trucks,</o> not restaurants.",
+      "photoAlt": "Customers queuing at a food truck’s serving window",
+      "queuePhotoAlt": "Customers queuing at a food truck’s serving window"
+    },
+    "does": {
+      "heading": "Make <o>ordering</o> simple for your <o>customers.</o>",
+      "subtitle": "Give customers the freedom to browse your menu, place orders in advance and choose a collection time that works for them. HatchGrab makes ordering easier for customers and helps food truck owners manage service more smoothly.",
+      "capacityLine": "{nBox} {count, plural, one {pizza} other {pizzas}} every {mBox} {minutes, plural, one {minute} other {minutes}}",
+      "laptop": "Laptop",
+      "tablet": "Tablet",
+      "phone": "Phone",
+      "cardMachine": "Card machine",
+      "thisWeek": "this week",
+      "placeStation": "Station Road",
+      "placeFarmers": "Farmers’ Market",
+      "shareTo": "Share to",
+      "question": "“Where are you tonight?”",
+      "reply": "{place}, {from} to {to}. See you there!",
+      "whatsappText": "Your WhatsApp gets answered while you’re driving to the pitch or at the grill, using your own menu and schedule.",
+      "signalLost": "Signal lost",
+      "selected": "selected",
+      "full": "full"
+    },
+    "chalkboard": {
+      "eyebrow": "INSTANT 60-SECOND CONVERSION",
+      "heading": "See your menu live before signing up for anything.",
+      "subtitle": "Don't type dishes one by one. Drop a photo of your menu right here.",
+      "dropLead": "Drag your menu photo here",
+      "boardTitle": "MENU",
+      "cardTitle": "Your menu",
+      "photoLabel": "PHOTO",
+      "cameraLabel": "A phone photographs the chalkboard and shows it as a menu customers can order from",
+      "dish": {
+        "burger": "Classic Burger",
+        "fries": "Loaded Fries",
+        "tacos": "Taco Trio",
+        "cornDog": "Corn Dog",
+        "wrap": "Halloumi Wrap",
+        "onionRings": "Onion Rings",
+        "churros": "Churro Bites",
+        "milkshake": "Milkshake"
+      }
+    },
+    "choosePhoto": "Choose Photo",
+    "closing": {
+      "heading": "Try it with your <o>own menu</o>",
+      "line": "See your menu working in under 60 seconds. No signup. No card.",
+      "question": "Got a question?",
+      "questionLink": "Send us a message"
+    },
+    "upload": {
+      "lead": "See it as an ordering page in under 60 seconds.",
+      "modePhoto": "Photo or PDF",
+      "modePaste": "Paste text",
+      "modeLabel": "How to add your menu",
+      "dragHere": "or drag it here",
+      "pastePlaceholder": "Paste your menu here — dishes and prices",
+      "privacy": "Privacy policy"
+    },
+    "more": {
+      "eyebrow": "Everything else you need",
+      "heading": "<o>More than</o> just online ordering.",
+      "line": "Stock, events, staff and paperwork, all in one place.",
+      "stockTitle": "Stock control",
+      "stockText": "Set a count. Once a dish sells out, customers can’t order it.",
+      "dealsTitle": "Meal deals & add-ons",
+      "dealsText": "Bundle dishes and offer extras at checkout.",
+      "eventsTitle": "Festival prices & private events",
+      "eventsText": "Set your own prices for festivals. Give private events their own order link and QR code.",
+      "printingTitle": "Ticket printing",
+      "printingText": "Print orders to your own Bluetooth or wired printer.",
+      "staffText": "Everyone gets their own login. Every screen stays in sync.",
+      "profitTitle": "Profit & reports",
+      "profitText": "See what you made at each pitch. Reports ready for your accountant.",
+      "importsTitle": "Automatic schedule import",
+      "importsText": "Dates on your website? We find and import them, so you don’t type them twice. You just approve.",
+      "certificatesTitle": "Certificates & reminders",
+      "certificatesText": "Keep your certificates in one place. Get reminders before they expire, and send them to festival organisers in one tap.",
+      "link": "Explore all features →"
+    },
+    "features": {
+      "trialNote": "{months, plural, one {🎁 Your #-month free trial includes everything.} other {🎁 Your #-month free trial includes everything.}}",
+      "trialLine": "{months, plural, one {Your #-month free trial includes everything.} other {Your #-month free trial includes everything.}}",
+      "perMonth": "per month",
+      "soon": "Soon",
+      "hint": "Tap a feature to see what it does.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Messenger & Instagram replies"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Try everything free for # month. Then pick the plan that fits.} other {Try everything free for # months. Then pick the plan that fits.}}",
+      "noCard": "No card needed to start."
+    },
+    "testimonial": {
+      "quoted": "“{quote}”"
+    }
   }
 }

@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "hamarosan",
     "fromPlan": "{plan} csomagtól",
+    "fromPlanNote": "{plan} csomagtól; {note}",
     "perCardPayment": "kártyás fizetésenként {fee}",
     "trial": "{months, plural, one {# hónap} other {# hónap}} ingyen",
     "setupFee": "egyszeri {price}",

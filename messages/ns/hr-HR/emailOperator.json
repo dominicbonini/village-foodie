@@ -21,5 +21,16 @@
     "signoff": "— Tim HatchGrab · hatchgrab.com",
     "unknownVenue": "Nepoznata lokacija",
     "text": "Pozdrav,\n\nU vašem rasporedu pronašli smo nove događaje kojima je potrebno vaše odobrenje — ukupno {n, plural, one {{count} događaj} few {{count} događaja} other {{count} događaja}}:\n\n{list}\n\nPregledajte ih na: {url}\n\nKad ih odobrite, pojavit će se na karti.\n\n— Tim HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Nema nadolazećih događaja za {truck}",
+    "hiName": "Pozdrav, {name},",
+    "intro": "Pregledali smo vaš raspored, ali nismo pronašli nadolazeće događaje.",
+    "twoWays": "Ako imate datume u planu, možete ih dodati na dva načina:",
+    "importWay": "<b>{import}</b> – učitajte fotografiju ili PDF ili zalijepite tekst rasporeda",
+    "manualWay": "<b>{add}</b> – dodajte svoje datume jedan po jedan",
+    "cta": "Otvori raspored →",
+    "breakLine": "Ako ste na pauzi, sve je u redu – ponovno ćemo provjeriti za nekoliko tjedana.",
+    "textLink": "Događaje možete dodati ovdje: {url}"
   }
 }

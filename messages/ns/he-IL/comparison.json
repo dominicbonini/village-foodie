@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "בקרוב",
     "fromPlan": "החל ממסלול {plan}",
+    "fromPlanNote": "החל ממסלול {plan}; {note}",
     "perCardPayment": "{fee} לכל תשלום בכרטיס",
     "trial": "{months, plural, one {חודש אחד} two {חודשיים} other {# חודשים}} בחינם",
     "setupFee": "{price} חד־פעמי",

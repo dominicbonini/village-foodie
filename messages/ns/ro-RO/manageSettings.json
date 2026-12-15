@@ -205,6 +205,7 @@
     "view": "Vedeți codul QR",
     "lockedTitle": "Codurile personalizate sunt dezactivate pentru food truck-ul dumneavoastră",
     "lockedBody": "Codurile personalizate sunt dezactivate pentru food truck-ul dumneavoastră. Codul QR standard funcționează exact la fel pentru clienți — diferența este logoul din mijloc.",
+    "planLockedNote": "Codurile pe care le-ați tipărit deja funcționează în continuare — deschid aceeași pagină de comenzi.",
     "imageAlt": "Cod QR pentru comenzi",
     "download": "Descărcați PNG",
     "buildFailed": "Codul nu a putut fi generat acum. Încercați din nou în curând.",

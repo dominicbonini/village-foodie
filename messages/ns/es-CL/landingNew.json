@@ -1,0 +1,43 @@
+{
+  "hero": {
+    "pillSlots": "Horas de retiro",
+    "subtitle": "Tus clientes piden por adelantado y eligen la hora de retiro, y tú lo tienes todo bajo control, estés donde estés."
+  },
+  "does": {
+    "subtitle": "Dales a tus clientes la libertad de ver tu carta, hacer pedidos anticipados y elegir la hora de retiro que más les convenga. HatchGrab les facilita los pedidos a los clientes y ayuda a los dueños de food trucks a llevar el servicio con más fluidez.",
+    "whatsappText": "Tu WhatsApp responde mientras manejas hacia tu ubicación o estás en la plancha, con tu propia carta y tu agenda.",
+    "cardMachine": "Máquina POS",
+    "laptop": "Notebook"
+  },
+  "strip": {
+    "setupLine": "Tómale una foto a tu carta y recibe pedidos",
+    "devicesLine": "Celular, tablet, notebook o máquina POS",
+    "setupFastLine": "Tómale una foto a tu carta y empieza a recibir pedidos."
+  },
+  "chalkboard": {
+    "eyebrow": "DE FOTO A CARTA EN 60 SEGUNDOS",
+    "heading": "Mira tu carta funcionando antes de registrarte en nada.",
+    "subtitle": "No escribas los platos uno por uno. Suelta aquí mismo una foto de tu carta.",
+    "dropLead": "Arrastra aquí la foto de tu carta",
+    "boardTitle": "CARTA",
+    "cardTitle": "Tu carta",
+    "cameraLabel": "Un celular le toma una foto a la pizarra y la muestra como una carta desde la que los clientes pueden pedir",
+    "dish": {
+      "milkshake": "Batido"
+    }
+  },
+  "closing": {
+    "heading": "Pruébalo con tu <o>propia carta</o>",
+    "line": "Mira tu carta funcionando en menos de 60 segundos. Sin registro. Sin tarjeta."
+  },
+  "upload": {
+    "lead": "Mírala como página de pedidos en menos de 60 segundos.",
+    "modeLabel": "Cómo agregar tu carta",
+    "dragHere": "o arrástrala aquí",
+    "pastePlaceholder": "Pega aquí tu carta: platos y precios"
+  },
+  "more": {
+    "dealsText": "Agrupa platos en combos y ofrece extras al pagar.",
+    "stockText": "Fija una cantidad. Cuando un plato se agota, ya no se puede pedir."
+  }
+}

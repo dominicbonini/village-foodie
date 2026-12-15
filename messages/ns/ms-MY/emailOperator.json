@@ -21,5 +21,16 @@
     "signoff": "— Pasukan HatchGrab · hatchgrab.com",
     "unknownVenue": "Tempat tidak diketahui",
     "text": "Hai,\n\nKami menemui {n, plural, one {{count} acara baharu} other {{count} acara baharu}} dalam jadual anda yang memerlukan kelulusan anda:\n\n{list}\n\nSemaknya di: {url}\n\nSebaik sahaja anda meluluskannya, ia akan dipaparkan pada peta.\n\n— Pasukan HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Tiada acara akan datang untuk {truck}",
+    "hiName": "Hai {name},",
+    "intro": "Kami telah menyemak jadual anda tetapi tidak menemui sebarang acara akan datang.",
+    "twoWays": "Jika anda ada tarikh yang akan datang, anda boleh menambahnya dengan dua cara:",
+    "importWay": "<b>{import}</b> — muat naik foto atau PDF, atau tampal teks jadual anda",
+    "manualWay": "<b>{add}</b> — tambah tarikh anda satu demi satu",
+    "cta": "Pergi ke jadual anda →",
+    "breakLine": "Jika anda sedang berehat, tidak mengapa — kami akan menyemak semula dalam beberapa minggu.",
+    "textLink": "Anda boleh menambah acara di sini: {url}"
   }
 }

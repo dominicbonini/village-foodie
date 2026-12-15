@@ -21,5 +21,16 @@
     "signoff": "— HatchGrab-teamet · hatchgrab.com",
     "unknownVenue": "Okänd plats",
     "text": "Hej!\n\nVi hittade {n, plural, one {{count} nytt evenemang} other {{count} nya evenemang}} i ditt schema som du behöver godkänna:\n\n{list}\n\nGranska dem här: {url}\n\nNär du har godkänt dem visas de på kartan.\n\n— HatchGrab-teamet"
+  },
+  "emptySchedule": {
+    "subject": "Inga kommande evenemang för {truck}",
+    "hiName": "Hej {name}!",
+    "intro": "Vi har kollat ditt schema men hittade inga kommande evenemang.",
+    "twoWays": "Har du datum på gång kan du lägga till dem på två sätt:",
+    "importWay": "<b>{import}</b> – ladda upp ett foto eller en pdf, eller klistra in texten från ditt schema",
+    "manualWay": "<b>{add}</b> – lägg till dina datum ett i taget",
+    "cta": "Till ditt schema →",
+    "breakLine": "Tar du en paus är det helt okej – vi kollar igen om ett par veckor.",
+    "textLink": "Du kan lägga till evenemang här: {url}"
   }
 }

@@ -112,7 +112,15 @@
     "addCategory": "+ Ajouter une catégorie",
     "ready": "{count, plural, one {# article prêt} other {# articles prêts}} à ajouter. Décochez ceux dont vous ne voulez pas.",
     "noPriceBody": "Indiquez un prix pour chacun ou marquez-le comme gratuit — sinon il serait mis en ligne à {zero}. Vous ne pourrez pas continuer tant que ce n’est pas réglé.",
-    "incomplete": "Saisissez un nom pour ajouter cet article — les lignes vides ne sont pas importées."
+    "incomplete": "Saisissez un nom pour ajouter cet article — les lignes vides ne sont pas importées.",
+    "alreadyOnMenu": "Déjà sur votre menu",
+    "leftOut": "{count, plural, one {# article non ajouté} other {# articles non ajoutés}}",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "newPrice": "nouveau prix {price}",
+    "updatePrice": "Mettre à jour le prix",
+    "newCategory": "nouvelle",
+    "similarTo": "Proche de {name} sur votre menu"
   },
   "extras": {
     "introSetup": "Certains plats peuvent être configurés comme <b>un seul article personnalisable</b> ou conservés comme <b>plats distincts</b>. Choisissez comment chacun doit apparaître. Vous pourrez le modifier plus tard.",

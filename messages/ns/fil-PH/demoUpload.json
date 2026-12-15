@@ -52,10 +52,14 @@
     "fileTypes": "Image o PDF",
     "or": "o",
     "pasteLabel": "I-paste ang menu text",
-    "pastePlaceholder": "I-paste dito ang menu mo — pangalan ng item, description, presyo..."
+    "pastePlaceholder": "I-paste dito ang menu mo — pangalan ng item, description, presyo...",
+    "addPage": "+ Magdagdag ng page",
+    "page": "Page {n}",
+    "onePage": "1 page",
+    "pages": "{n} page",
+    "maxPages": "Hanggang 3 page",
+    "removePage": "Alisin ang page {n}"
   },
   "emailLabel": "Ang email mo",
-  "emailNote": "Ie-email namin sa iyo ang link sa demo mo at baka makipag-ugnayan kami tungkol sa pag-set up ng HatchGrab. <link>Patakaran sa Privacy</link>",
-  "marketing": "Padalhan ako paminsan-minsan ng tips at balita mula sa HatchGrab",
   "emailInvalid": "Maglagay ng valid na email address."
 }

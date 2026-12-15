@@ -72,5 +72,13 @@
     "breakdown": {
       "card": "Kaartverwerking — Stripe rekent {fee} per bestelling, betaald aan Stripe. Met een betaalterminal aan het loket betaal je ongeveer hetzelfde."
     }
+  },
+  "landingNew": {
+    "strip": {
+      "devicesLine": "Telefoon, tablet, laptop of betaalterminal"
+    },
+    "does": {
+      "cardMachine": "Betaalterminal"
+    }
   }
 }

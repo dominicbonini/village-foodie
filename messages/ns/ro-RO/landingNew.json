@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Ajutor",
+    "menu": "Meniu"
+  },
+  "hero": {
+    "pillOrdering": "Comenzi online",
+    "pillSlots": "Ore de ridicare",
+    "pillKitchen": "Control în bucătărie",
+    "subtitle": "Clienții comandă în avans și aleg ora de ridicare, iar dumneavoastră păstrați controlul — oriunde v-ați afla.",
+    "devicesLabel": "Un client comandă o Margherita pe telefon, iar comanda apare pe tableta din bucătărie.",
+    "today": "Azi",
+    "place": "Piața Mare",
+    "sides": "Garnituri",
+    "pizzas": "Pizza",
+    "dish": {
+      "garlicBread": "Pâine cu usturoi",
+      "pepperoni": "Pepperoni",
+      "veggie": "Vegetariană",
+      "special": "Specială",
+      "fourCheese": "Patru brânzeturi",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "Cu mozzarella",
+      "pepperoni": "Pepperoni picant, mozzarella",
+      "veggie": "Ardei, ceapă, măsline",
+      "special": "Șuncă și ciuperci",
+      "fourCheese": "Mozzarella, cheddar, brânză cu mucegai, capră",
+      "margherita": "Roșii proaspete, mozzarella, busuioc"
+    },
+    "photoAlt": "Pizza Margherita",
+    "placed": "Comandă plasată ✓"
+  },
+  "strip": {
+    "label": "Ce face HatchGrab",
+    "devicesLine": "Telefon, tabletă, laptop sau terminal de plată",
+    "paidTitle": "Banii direct la dumneavoastră",
+    "paidLine": "Plățile cu cardul ajung în contul propriu",
+    "setupTitle": "Gata în câteva minute",
+    "setupLine": "Fotografiați meniul și primiți comenzi",
+    "offlineLine": "Comenzile se pun automat pe pauză",
+    "setupFastTitle": "Gata în 15 minute",
+    "setupFastLine": "Fotografiați meniul și începeți să primiți comenzi.",
+    "paidUpfrontTitle": "Plătit în avans",
+    "paidUpfrontLine": "Plățile cu cardul ajung direct în contul dumneavoastră.",
+    "orderAheadTitle": "Comenzi înainte să deschideți",
+    "orderAheadLine": "Clienții comandă din timp, așa că aveți de lucru din primul minut.",
+    "socialTitle": "Automatizați rețelele sociale",
+    "socialLine": "Gata de postat, în fiecare săptămână sau zi",
+    "whatsappLine": "Răspunde cât timp sunteți pe drum"
+  },
+  "ordering": {
+    "eyebrow": "Pentru viața pe drum",
+    "heading": "Creat pentru <o>food truck-uri,</o> nu pentru restaurante.",
+    "photoAlt": "Clienți la coadă la ghișeul unui food truck",
+    "queuePhotoAlt": "Clienți la coadă la ghișeul unui food truck"
+  },
+  "does": {
+    "heading": "Faceți <o>comanda</o> simplă pentru <o>clienții</o> dumneavoastră.",
+    "subtitle": "Oferiți-le clienților libertatea de a răsfoi meniul, de a comanda în avans și de a alege ora de ridicare care li se potrivește. HatchGrab le face comanda mai ușoară clienților și îi ajută pe proprietarii de food truck-uri să gestioneze serviciul mai lin.",
+    "capacityLine": "{nBox} {count, plural, one {pizza} few {pizze} other {de pizze}} {minutes, plural, one {la fiecare {mBox} minut} few {la fiecare {mBox} minute} other {la fiecare {mBox} de minute}}",
+    "laptop": "Laptop",
+    "tablet": "Tabletă",
+    "phone": "Telefon",
+    "cardMachine": "Terminal de plată",
+    "thisWeek": "săptămâna aceasta",
+    "placeStation": "Strada Gării",
+    "placeFarmers": "Piața de producători",
+    "shareTo": "Distribuiți pe",
+    "question": "„Unde sunteți diseară?”",
+    "reply": "{place}, de la {from} la {to}. Ne vedem acolo!",
+    "whatsappText": "Mesajele de pe WhatsApp primesc răspuns în timp ce conduceți spre locație sau stați la grătar, pe baza propriului meniu și program.",
+    "signalLost": "Fără semnal",
+    "selected": "selectată",
+    "full": "ocupată"
+  },
+  "chalkboard": {
+    "eyebrow": "CONVERSIE INSTANT ÎN 60 DE SECUNDE",
+    "heading": "Vedeți-vă meniul live înainte să vă înregistrați undeva.",
+    "subtitle": "Nu tastați preparatele unul câte unul. Plasați aici o fotografie a meniului.",
+    "dropLead": "Trageți aici fotografia meniului",
+    "boardTitle": "MENIU",
+    "cardTitle": "Meniul dumneavoastră",
+    "photoLabel": "FOTO",
+    "cameraLabel": "Un telefon fotografiază tabla și o afișează ca meniu din care clienții pot comanda",
+    "dish": {
+      "burger": "Burger clasic",
+      "fries": "Cartofi cu topping",
+      "tacos": "Trio de tacos",
+      "cornDog": "Corn dog",
+      "wrap": "Wrap cu halloumi",
+      "onionRings": "Inele de ceapă",
+      "churros": "Mini churros",
+      "milkshake": "Milkshake"
+    }
+  },
+  "choosePhoto": "Alegeți o fotografie",
+  "closing": {
+    "heading": "Încercați cu <o>propriul meniu</o>",
+    "line": "Vedeți-vă meniul funcționând în mai puțin de 60 de secunde. Fără înregistrare. Fără card.",
+    "question": "Aveți o întrebare?",
+    "questionLink": "Trimiteți-ne un mesaj"
+  },
+  "upload": {
+    "lead": "Vedeți-l ca pagină de comenzi în mai puțin de 60 de secunde.",
+    "modePhoto": "Foto sau PDF",
+    "modePaste": "Lipiți text",
+    "modeLabel": "Cum adăugați meniul",
+    "dragHere": "sau trageți-l aici",
+    "pastePlaceholder": "Lipiți meniul aici — preparate și prețuri",
+    "privacy": "Politica de confidențialitate"
+  },
+  "more": {
+    "eyebrow": "Tot ce vă mai trebuie",
+    "heading": "<o>Mai mult decât</o> comenzi online.",
+    "line": "Stoc, evenimente, personal și acte, totul într-un singur loc.",
+    "stockTitle": "Gestionarea stocului",
+    "stockText": "Setați o cantitate. Când un preparat se epuizează, clienții nu îl mai pot comanda.",
+    "dealsTitle": "Combo-uri și extra",
+    "dealsText": "Grupați preparatele în combo-uri și oferiți extra la finalizarea comenzii.",
+    "eventsTitle": "Prețuri de festival și evenimente private",
+    "eventsText": "Setați-vă propriile prețuri pentru festivaluri. Evenimentele private primesc propriul link de comandă și cod QR.",
+    "printingTitle": "Tipărirea bonurilor",
+    "printingText": "Tipăriți comenzile pe propria imprimantă Bluetooth sau cu fir.",
+    "staffText": "Fiecare are propriul cont. Toate ecranele rămân sincronizate.",
+    "profitTitle": "Profit și rapoarte",
+    "profitText": "Vedeți cât ați câștigat în fiecare locație. Rapoarte gata pentru contabil.",
+    "importsTitle": "Import automat al programului",
+    "importsText": "Aveți datele pe site? Le găsim și le importăm, ca să nu le scrieți de două ori. Dumneavoastră doar confirmați.",
+    "certificatesTitle": "Certificate și mementouri",
+    "certificatesText": "Păstrați-vă certificatele într-un singur loc. Primiți un memento înainte să expire și le trimiteți organizatorilor de festivaluri dintr-o atingere.",
+    "link": "Explorați toate funcțiile →"
+  },
+  "features": {
+    "trialNote": "🎁 Perioada de probă gratuită de {months, plural, one {# lună} few {# luni} other {# de luni}} include totul.",
+    "trialLine": "Perioada de probă gratuită de {months, plural, one {# lună} few {# luni} other {# de luni}} include totul.",
+    "perMonth": "pe lună",
+    "soon": "În curând",
+    "hint": "Atingeți o funcție ca să vedeți ce face.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Răspunsuri pe Messenger și Instagram"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Încercați totul gratuit timp de # lună. Apoi alegeți planul potrivit.} few {Încercați totul gratuit timp de # luni. Apoi alegeți planul potrivit.} other {Încercați totul gratuit timp de # de luni. Apoi alegeți planul potrivit.}}",
+    "noCard": "Nu este nevoie de card ca să începeți."
+  },
+  "testimonial": {
+    "quoted": "„{quote}”"
+  }
+}

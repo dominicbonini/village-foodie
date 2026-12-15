@@ -1,5 +1,3 @@
 {
-  "startFree": "{months, plural, =0 {Empezar gratis y conservar mi carta} one {Empezar gratis durante # mes y conservar mi carta} many {Empezar gratis durante # de meses y conservar mi carta} other {Empezar gratis durante # meses y conservar mi carta}}",
-  "bandStart": "Empezar gratis y conservar mi carta",
   "backToMenu": "Volver a la carta"
 }

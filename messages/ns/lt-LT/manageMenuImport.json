@@ -112,7 +112,15 @@
     "addCategory": "+ Pridėti kategoriją",
     "ready": "Paruošta pridėti: {count, plural, one {# patiekalas} few {# patiekalai} many {# patiekalų} other {# patiekalų}}. Atžymėkite tuos, kurių nenorite.",
     "noPriceBody": "Kiekvienam nustatykite kainą arba pažymėkite kaip nemokamą — kitaip jis bus paskelbtas už {zero}. Kol to nesutvarkysite, tęsti negalėsite.",
-    "incomplete": "Įveskite pavadinimą, kad pridėtumėte šį patiekalą — tuščios eilutės neimportuojamos."
+    "incomplete": "Įveskite pavadinimą, kad pridėtumėte šį patiekalą — tuščios eilutės neimportuojamos.",
+    "alreadyOnMenu": "Jau yra jūsų meniu",
+    "leftOut": "Praleista: {count, plural, one {# patiekalas} few {# patiekalai} many {# patiekalo} other {# patiekalų}}",
+    "show": "Rodyti",
+    "hide": "Slėpti",
+    "newPrice": "nauja kaina {price}",
+    "updatePrice": "Atnaujinti kainą",
+    "newCategory": "nauja",
+    "similarTo": "Panašu į jūsų meniu patiekalą {name}"
   },
   "extras": {
     "introSetup": "Kai kuriuos patiekalus galima nustatyti kaip <b>vieną pritaikomą patiekalą</b> arba palikti kaip <b>atskirus patiekalus</b>. Pasirinkite, kaip kiekvienas turėtų būti rodomas. Vėliau tai galėsite pakeisti.",

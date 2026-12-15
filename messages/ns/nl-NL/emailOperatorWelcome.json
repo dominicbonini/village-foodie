@@ -1,0 +1,16 @@
+{
+  "subject": "Je HatchGrab-account is klaar",
+  "greeting": "Hoi,",
+  "ready": "Je HatchGrab-account voor {truck} is klaar.",
+  "button": "Inloggen",
+  "emailLine": "E-mail: {email}",
+  "passwordLine": "Tijdelijk wachtwoord: {password}",
+  "choosePassword": "Bij je eerste keer inloggen kies je zelf een wachtwoord.",
+  "noPassword": "Tijdelijk wachtwoord vergeten? Gebruik ‘{forgot}’ op de inlogpagina.",
+  "next": "Volgende stappen:",
+  "step1": "Controleer je menu en allergenen.",
+  "step2": "Geef aan wanneer en waar je staat.",
+  "step3": "Download de HatchGrab-app voor je tablet of telefoon: {stores}",
+  "questions": "Vragen? Beantwoord gewoon deze mail.",
+  "role": "Oprichter, HatchGrab"
+}

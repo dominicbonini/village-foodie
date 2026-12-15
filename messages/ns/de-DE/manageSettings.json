@@ -205,6 +205,7 @@
     "view": "QR-Code anzeigen",
     "lockedTitle": "QR-Codes mit Logo sind für Ihren Foodtruck deaktiviert",
     "lockedBody": "QR-Codes mit Logo sind für Ihren Foodtruck deaktiviert. Ihr Standard-QR-Code funktioniert für Kunden genauso – der Unterschied ist nur Ihr Logo in der Mitte.",
+    "planLockedNote": "Bereits gedruckte Codes funktionieren weiter – sie öffnen dieselbe Bestellseite.",
     "imageAlt": "Bestell-QR-Code",
     "download": "PNG herunterladen",
     "buildFailed": "Das konnte gerade nicht erstellt werden. Versuchen Sie es gleich noch einmal.",

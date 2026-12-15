@@ -52,10 +52,14 @@
     "fileTypes": "Imatge o PDF",
     "or": "o",
     "pasteLabel": "Enganxa el text de la carta",
-    "pastePlaceholder": "Enganxa aquí la teva carta: noms dels productes, descripcions, preus..."
+    "pastePlaceholder": "Enganxa aquí la teva carta: noms dels productes, descripcions, preus...",
+    "addPage": "+ Afegeix una pàgina",
+    "page": "Pàgina {n}",
+    "onePage": "1 pàgina",
+    "pages": "{n} pàgines",
+    "maxPages": "Fins a 3 pàgines",
+    "removePage": "Treu la pàgina {n}"
   },
   "emailLabel": "El teu correu electrònic",
-  "emailNote": "T’enviarem per correu electrònic un enllaç a la demostració i és possible que contactem amb tu per configurar HatchGrab. <link>Política de privadesa</link>",
-  "marketing": "Envia’m de tant en tant consells i novetats de HatchGrab",
   "emailInvalid": "Introdueix una adreça de correu electrònic vàlida."
 }

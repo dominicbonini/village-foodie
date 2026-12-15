@@ -112,7 +112,15 @@
     "addCategory": "+ Kategori ekle",
     "ready": "{count, plural, one {# ürün} other {# ürün}} eklenmeye hazır. İstemediklerinizin işaretini kaldırın.",
     "noPriceBody": "Her biri için bir fiyat girin veya ücretsiz olarak işaretleyin — aksi hâlde {zero} fiyatıyla yayına girer. Bunlar düzelene kadar devam edemezsiniz.",
-    "incomplete": "Bu ürünü eklemek için bir ad girin — boş satırlar içe aktarılmaz."
+    "incomplete": "Bu ürünü eklemek için bir ad girin — boş satırlar içe aktarılmaz.",
+    "alreadyOnMenu": "Menünüzde zaten var",
+    "leftOut": "{count, plural, one {# ürün eklenmedi} other {# ürün eklenmedi}}",
+    "show": "Göster",
+    "hide": "Gizle",
+    "newPrice": "yeni fiyat {price}",
+    "updatePrice": "Fiyatı güncelle",
+    "newCategory": "yeni",
+    "similarTo": "Menünüzdeki {name} ürününe benziyor"
   },
   "extras": {
     "introSetup": "Bazı ürünler <b>tek bir özelleştirilebilir ürün</b> olarak ayarlanabilir veya <b>ayrı ürünler</b> olarak bırakılabilir. Her birinin nasıl görüneceğini seçin. Bunu daha sonra değiştirebilirsiniz.",

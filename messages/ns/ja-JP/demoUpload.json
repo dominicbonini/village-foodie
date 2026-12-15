@@ -52,10 +52,14 @@
     "fileTypes": "画像またはPDF",
     "or": "または",
     "pasteLabel": "メニューのテキストを貼り付け",
-    "pastePlaceholder": "ここにメニューを貼り付けてください（商品名、説明、価格など）…"
+    "pastePlaceholder": "ここにメニューを貼り付けてください（商品名、説明、価格など）…",
+    "addPage": "+ ページを追加",
+    "page": "{n}ページ目",
+    "onePage": "1ページ",
+    "pages": "{n}ページ",
+    "maxPages": "最大3ページ",
+    "removePage": "{n}ページ目を削除"
   },
   "emailLabel": "メールアドレス",
-  "emailNote": "デモへのリンクをメールでお送りします。また、HatchGrabの導入についてご連絡する場合があります。<link>プライバシーポリシー</link>",
-  "marketing": "HatchGrabからのお役立ち情報やお知らせをときどき受け取る",
   "emailInvalid": "有効なメールアドレスを入力してください。"
 }

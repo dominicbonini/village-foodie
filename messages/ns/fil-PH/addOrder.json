@@ -66,6 +66,7 @@
   "noEventSelected": "Walang napiling event",
   "selectEvent": "Pumili ng event",
   "futureEventSelected": "Napili ang event sa {date}. Lalabas ang mga order sa order screen kapag nagbukas na ang event.",
+  "futureEventNote": "Napili ang isang event sa hinaharap. Lalabas ang mga order sa order screen kapag nagbukas na ang event.",
   "todayNotOpen": "Event ngayong araw — hindi pa bukas para sa order. Mapupunta sa queue ang mga order at makikita kapag binuksan mo na ang event.",
   "eventEnded": "Tapos na ang event na ito — nagdadagdag ka ng order pagkatapos magsara. Siguraduhing tama ang napili mong event.",
   "loadingMenu": "Nilo-load ang menu…",

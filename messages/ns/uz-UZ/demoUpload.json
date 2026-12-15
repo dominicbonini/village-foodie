@@ -52,10 +52,14 @@
     "fileTypes": "Rasm yoki PDF",
     "or": "yoki",
     "pasteLabel": "Menyu matnini joylash",
-    "pastePlaceholder": "Menyuingizni shu yerga joylang — mahsulot nomlari, tavsiflar, narxlar..."
+    "pastePlaceholder": "Menyuingizni shu yerga joylang — mahsulot nomlari, tavsiflar, narxlar...",
+    "addPage": "+ Sahifa qoʻshish",
+    "page": "{n}-sahifa",
+    "onePage": "1 sahifa",
+    "pages": "{n} sahifa",
+    "maxPages": "3 sahifagacha",
+    "removePage": "{n}-sahifani olib tashlash"
   },
   "emailLabel": "E-pochtangiz",
-  "emailNote": "Demongiz havolasini e-pochtangizga yuboramiz va HatchGrab platformasini sozlash boʻyicha siz bilan bogʻlanishimiz mumkin. <link>Maxfiylik siyosati</link>",
-  "marketing": "HatchGrab jamoasidan vaqti-vaqti bilan maslahatlar va yangiliklar yuboring",
   "emailInvalid": "Iltimos, toʻgʻri e-pochta manzilini kiriting."
 }

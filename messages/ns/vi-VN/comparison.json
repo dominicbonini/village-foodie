@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "sắp có",
     "fromPlan": "từ gói {plan}",
+    "fromPlanNote": "từ gói {plan}; {note}",
     "perCardPayment": "{fee} mỗi lần thanh toán thẻ",
     "trial": "Miễn phí {months, plural, one {# tháng} other {# tháng}}",
     "setupFee": "{price} một lần",

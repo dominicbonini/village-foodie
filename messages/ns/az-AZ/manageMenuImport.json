@@ -112,7 +112,15 @@
     "addCategory": "+ Kateqoriya əlavə et",
     "ready": "{count, plural, one {# məhsul} other {# məhsul}} əlavə edilməyə hazırdır. İstəmədiklərinizin işarəsini götürün.",
     "noPriceBody": "Hər biri üçün qiymət təyin edin və ya pulsuz kimi qeyd edin — əks halda {zero} qiymətlə yayımlanacaq. Bunlar həll olunmayınca davam edə bilməzsiniz.",
-    "incomplete": "Bu məhsulu əlavə etmək üçün ad daxil edin — boş sətirlər idxal edilmir."
+    "incomplete": "Bu məhsulu əlavə etmək üçün ad daxil edin — boş sətirlər idxal edilmir.",
+    "alreadyOnMenu": "Artıq menyunuzdadır",
+    "leftOut": "{count, plural, one {# məhsul əlavə edilmədi} other {# məhsul əlavə edilmədi}}",
+    "show": "Göstər",
+    "hide": "Gizlət",
+    "newPrice": "yeni qiymət {price}",
+    "updatePrice": "Qiyməti yenilə",
+    "newCategory": "yeni",
+    "similarTo": "Menyunuzdakı {name} ilə oxşardır"
   },
   "extras": {
     "introSetup": "Bəzi yeməkləri <b>seçimləri olan bir məhsul</b> kimi qurmaq və ya <b>ayrı yeməklər</b> kimi saxlamaq olar. Hər birinin necə görünəcəyini seçin. Bunu sonra dəyişə bilərsiniz.",

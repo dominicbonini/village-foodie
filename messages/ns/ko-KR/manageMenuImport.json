@@ -112,7 +112,15 @@
     "addCategory": "+ 카테고리 추가",
     "ready": "추가할 준비가 된 메뉴: {count, plural, one {#개} other {#개}}. 원하지 않는 메뉴는 체크를 해제하세요.",
     "noPriceBody": "메뉴마다 가격을 입력하거나 무료로 표시하세요. 그렇지 않으면 {zero} 가격으로 공개됩니다. 이 문제를 해결해야 계속할 수 있습니다.",
-    "incomplete": "이 메뉴를 추가하려면 이름을 입력하세요. 빈 줄은 가져오지 않습니다."
+    "incomplete": "이 메뉴를 추가하려면 이름을 입력하세요. 빈 줄은 가져오지 않습니다.",
+    "alreadyOnMenu": "이미 메뉴에 있음",
+    "leftOut": "{count, plural, one {#개 제외됨} other {#개 제외됨}}",
+    "show": "보기",
+    "hide": "숨기기",
+    "newPrice": "새 가격 {price}",
+    "updatePrice": "가격 업데이트",
+    "newCategory": "신규",
+    "similarTo": "메뉴에 있는 {name}과(와) 비슷함"
   },
   "extras": {
     "introSetup": "일부 메뉴는 <b>옵션을 고를 수 있는 하나의 메뉴</b>로 묶거나 <b>각각 다른 메뉴</b>로 둘 수 있습니다. 메뉴마다 표시 방식을 고르세요. 나중에 바꿀 수 있습니다.",

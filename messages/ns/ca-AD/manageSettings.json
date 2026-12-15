@@ -205,6 +205,7 @@
     "view": "Mostra el codi QR",
     "lockedTitle": "Els codis amb logotip estan desactivats per al teu food truck",
     "lockedBody": "Els codis amb logotip estan desactivats per al teu food truck. El teu codi QR estàndard funciona exactament igual per als clients: l’única diferència és el logotip al mig.",
+    "planLockedNote": "Els codis que ja has imprès continuen funcionant: obren la mateixa pàgina de comandes.",
     "imageAlt": "Codi QR de comandes",
     "download": "Baixa el PNG",
     "buildFailed": "Ara mateix no s’ha pogut generar. Torna-ho a provar d’aquí a poc.",

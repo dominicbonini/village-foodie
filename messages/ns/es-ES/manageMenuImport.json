@@ -112,7 +112,15 @@
     "addCategory": "+ Añadir categoría",
     "ready": "{count, plural, one {# producto listo} other {# productos listos}} para añadir. Desmarca los que no quieras.",
     "noPriceBody": "Pon un precio a cada uno o márcalo como gratis; si no, se publicaría a {zero}. No puedes continuar hasta resolverlo.",
-    "incomplete": "Escribe un nombre para añadir este producto: las filas vacías no se importan."
+    "incomplete": "Escribe un nombre para añadir este producto: las filas vacías no se importan.",
+    "alreadyOnMenu": "Ya está en tu carta",
+    "leftOut": "{count, plural, one {# producto no añadido} other {# productos no añadidos}}",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "newPrice": "precio nuevo {price}",
+    "updatePrice": "Actualizar precio",
+    "newCategory": "nueva",
+    "similarTo": "Parecido a {name} de tu carta"
   },
   "extras": {
     "introSetup": "Algunos platos se pueden configurar como <b>un único producto personalizable</b> o mantenerse como <b>platos separados</b>. Elige cómo debe aparecer cada uno. Puedes cambiarlo más adelante.",

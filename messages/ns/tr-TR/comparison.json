@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "yakında",
     "fromPlan": "{plan} ve üzeri",
+    "fromPlanNote": "{plan} ve üzeri; {note}",
     "perCardPayment": "Kartlı ödeme başına {fee}",
     "trial": "{months, plural, one {# ay} other {# ay}} ücretsiz",
     "setupFee": "{price} tek seferlik",

@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "მალე",
     "fromPlan": "{plan} ტარიფიდან",
+    "fromPlanNote": "{plan} ტარიფიდან; {note}",
     "perCardPayment": "{fee} თითო ბარათით გადახდაზე",
     "trial": "{months, plural, one {# თვე} other {# თვე}} უფასოდ",
     "setupFee": "{price} ერთჯერადად",

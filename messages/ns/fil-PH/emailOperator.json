@@ -21,5 +21,16 @@
     "signoff": "— Ang HatchGrab team · hatchgrab.com",
     "unknownVenue": "Hindi kilalang venue",
     "text": "Hi,\n\nMay nahanap kaming {n, plural, one {{count} bagong event} other {{count} bagong event}} sa schedule mo na kailangan ng approval mo:\n\n{list}\n\nI-review ang mga ito sa: {url}\n\nKapag na-approve mo na ang mga ito, magiging live ang mga ito sa mapa.\n\n— Ang HatchGrab team"
+  },
+  "emptySchedule": {
+    "subject": "Walang paparating na event para sa {truck}",
+    "hiName": "Hi {name},",
+    "intro": "Tiningnan namin ang schedule mo pero wala kaming nakitang paparating na event.",
+    "twoWays": "Kung may mga petsa kang paparating, puwede mong idagdag ang mga ito sa dalawang paraan:",
+    "importWay": "<b>{import}</b> — mag-upload ng litrato o PDF, o i-paste ang text ng schedule mo",
+    "manualWay": "<b>{add}</b> — idagdag ang iyong mga petsa nang isa-isa",
+    "cta": "Pumunta sa schedule mo →",
+    "breakLine": "Kung nagpapahinga ka, ayos lang — titingnan ulit namin pagkalipas ng ilang linggo.",
+    "textLink": "Puwede kang magdagdag ng events dito: {url}"
   }
 }

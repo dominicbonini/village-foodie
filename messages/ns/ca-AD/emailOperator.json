@@ -21,5 +21,16 @@
     "signoff": "— L’equip de HatchGrab · hatchgrab.com",
     "unknownVenue": "Lloc desconegut",
     "text": "Hola,\n\nHem trobat {n, plural, one {{count} esdeveniment nou} other {{count} esdeveniments nous}} al teu calendari que has d’aprovar:\n\n{list}\n\nRevisa’ls aquí: {url}\n\nQuan els aprovis, es publicaran al mapa.\n\n— L’equip de HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Cap esdeveniment proper per a {truck}",
+    "hiName": "Hola, {name}:",
+    "intro": "Hem revisat el teu calendari, però no hi hem trobat cap esdeveniment proper.",
+    "twoWays": "Si tens dates a la vista, les pots afegir de dues maneres:",
+    "importWay": "<b>{import}</b>: puja una foto o un PDF, o enganxa el text del teu calendari",
+    "manualWay": "<b>{add}</b>: afegeix les teves dates una a una",
+    "cta": "Ves al teu calendari →",
+    "breakLine": "Si estàs fent una pausa, cap problema: ho tornarem a comprovar d’aquí a un parell de setmanes.",
+    "textLink": "Pots afegir esdeveniments aquí: {url}"
   }
 }

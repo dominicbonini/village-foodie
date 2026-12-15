@@ -52,10 +52,14 @@
     "fileTypes": "Immagine o PDF",
     "or": "oppure",
     "pasteLabel": "Incolla il testo del menu",
-    "pastePlaceholder": "Incolla qui il tuo menu — nomi dei piatti, descrizioni, prezzi..."
+    "pastePlaceholder": "Incolla qui il tuo menu — nomi dei piatti, descrizioni, prezzi...",
+    "addPage": "+ Aggiungi pagina",
+    "page": "Pagina {n}",
+    "onePage": "1 pagina",
+    "pages": "{n} pagine",
+    "maxPages": "Fino a 3 pagine",
+    "removePage": "Rimuovi la pagina {n}"
   },
   "emailLabel": "La tua email",
-  "emailNote": "Ti invieremo via email un link alla tua demo e potremmo contattarti per configurare HatchGrab. <link>Informativa sulla privacy</link>",
-  "marketing": "Inviatemi ogni tanto consigli e novità di HatchGrab",
   "emailInvalid": "Inserisci un indirizzo email valido."
 }

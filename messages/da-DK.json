@@ -1747,6 +1747,7 @@
     "noEventSelected": "Intet arrangement valgt",
     "selectEvent": "Vælg arrangement",
     "futureEventSelected": "Arrangement valgt: {date}. Bestillingerne vises på bestillingsskærmen, når arrangementet åbner.",
+    "futureEventNote": "Fremtidigt arrangement valgt. Bestillingerne vises på bestillingsskærmen, når arrangementet åbner.",
     "todayNotOpen": "Dagens arrangement — endnu ikke åbent for bestillinger. Bestillingerne sættes i kø og bliver synlige, når du åbner arrangementet.",
     "eventEnded": "Dette arrangement er slut — du tilføjer en bestilling efter lukketid. Sørg for, at du har valgt det rigtige arrangement.",
     "loadingMenu": "Indlæser menukort…",
@@ -1804,6 +1805,17 @@
       "signoff": "— Holdet bag HatchGrab · hatchgrab.com",
       "unknownVenue": "Ukendt sted",
       "text": "Hej,\n\nVi fandt {n, plural, one {{count} nyt arrangement} other {{count} nye arrangementer}} i din kalender, som du skal godkende:\n\n{list}\n\nGennemgå dem her: {url}\n\nNår du har godkendt dem, kommer de på kortet.\n\n— Holdet bag HatchGrab"
+    },
+    "emptySchedule": {
+      "subject": "Ingen kommende arrangementer for {truck}",
+      "hiName": "Hej {name},",
+      "intro": "Vi har tjekket din kalender, men fandt ingen kommende arrangementer.",
+      "twoWays": "Har du datoer på vej, kan du tilføje dem på to måder:",
+      "importWay": "<b>{import}</b> – upload et foto eller en PDF, eller indsæt teksten fra din kalender",
+      "manualWay": "<b>{add}</b> – tilføj dine datoer én ad gangen",
+      "cta": "Gå til din kalender →",
+      "breakLine": "Holder du pause, er det helt i orden – vi tjekker igen om et par uger.",
+      "textLink": "Du kan tilføje arrangementer her: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Jeg glæder mig til at se {truck} i gang med at sælge.} other {Jeg glæder mig til at se din foodtruck i gang med at sælge.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "Din HatchGrab-konto er klar",
+    "greeting": "Hej,",
+    "ready": "Din HatchGrab-konto til {truck} er klar.",
+    "button": "Log ind",
+    "emailLine": "E-mail: {email}",
+    "passwordLine": "Midlertidig adgangskode: {password}",
+    "choosePassword": "Du vælger din egen adgangskode, første gang du logger ind.",
+    "noPassword": "Har du glemt den midlertidige adgangskode? Brug “{forgot}” på login-siden.",
+    "next": "Næste skridt:",
+    "step1": "Tjek dit menukort og allergenerne.",
+    "step2": "Tilføj, hvornår og hvor du sælger.",
+    "step3": "Hent HatchGrab-appen til din tablet eller telefon: {stores}",
+    "questions": "Har du spørgsmål, så svar bare på denne mail.",
+    "role": "Stifter, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Ikke logget ind",
     "no_operator_record": "Ingen foodtruck-ejer fundet",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Billede eller PDF",
       "or": "eller",
       "pasteLabel": "Indsæt menukortets tekst",
-      "pastePlaceholder": "Indsæt dit menukort her – varenavne, beskrivelser, priser…"
+      "pastePlaceholder": "Indsæt dit menukort her – varenavne, beskrivelser, priser…",
+      "addPage": "+ Tilføj side",
+      "page": "Side {n}",
+      "onePage": "1 side",
+      "pages": "{n} sider",
+      "maxPages": "Op til 3 sider",
+      "removePage": "Fjern side {n}"
     },
     "emailLabel": "Din e-mail",
-    "emailNote": "Vi sender dig et link til din demo på e-mail og kontakter dig måske om at sætte HatchGrab op. <link>Privatlivspolitik</link>",
-    "marketing": "Send mig tips og nyheder fra HatchGrab en gang imellem",
     "emailInvalid": "Indtast en gyldig e-mailadresse."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Tilføj kategori",
       "ready": "{count, plural, one {# vare} other {# varer}} klar til at blive tilføjet. Fjern fluebenet ved dem, du ikke vil have med.",
       "noPriceBody": "Angiv en pris for hver, eller markér den som gratis — ellers går den live til {zero}. Du kan ikke fortsætte, før det er ordnet.",
-      "incomplete": "Angiv et navn for at tilføje denne vare — tomme rækker importeres ikke."
+      "incomplete": "Angiv et navn for at tilføje denne vare — tomme rækker importeres ikke.",
+      "alreadyOnMenu": "Er allerede på dit menukort",
+      "leftOut": "{count, plural, one {# vare udeladt} other {# varer udeladt}}",
+      "show": "Vis",
+      "hide": "Skjul",
+      "newPrice": "ny pris {price}",
+      "updatePrice": "Opdater prisen",
+      "newCategory": "ny",
+      "similarTo": "Ligner {name} på dit menukort"
     },
     "extras": {
       "introSetup": "Nogle retter kan sættes op som <b>én vare med tilvalg</b> eller beholdes som <b>separate retter</b>. Vælg, hvordan hver skal vises. Du kan ændre det senere.",
@@ -4140,6 +4180,7 @@
       "view": "Vis QR-kode",
       "lockedTitle": "QR-koder med logo er slået fra for din foodtruck",
       "lockedBody": "QR-koder med logo er slået fra for din foodtruck. Din standard-QR-kode virker præcis på samme måde for kunderne — forskellen er dit logo i midten.",
+      "planLockedNote": "Koder, du allerede har printet, virker stadig – de åbner den samme bestillingsside.",
       "imageAlt": "QR-kode til bestilling",
       "download": "Download PNG",
       "buildFailed": "Det kunne ikke laves lige nu. Prøv igen om lidt.",
@@ -6789,6 +6830,7 @@
       "withNote": "{word}, {note}",
       "soon": "kommer snart",
       "fromPlan": "fra {plan}",
+      "fromPlanNote": "fra {plan}; {note}",
       "perCardPayment": "{fee} pr. kortbetaling",
       "trial": "{months, plural, one {# måned} other {# måneder}} gratis",
       "setupFee": "{price} én gang",
@@ -7205,8 +7247,8 @@
     "heading": "Din demo er klar",
     "intro": "Her er linket til den demo, vi har bygget ud fra dit menukort. Bestil fra den som en af dine kunder, og se så bestillingen lande på din oversigt. Intet login nødvendigt – tryk bare på linket.",
     "button": "Åbn min demo",
-    "deletion": "Dette er en demo, så vi gemmer den ikke: Vi sletter den og det menukort, du uploadede, den {date}. Vil du beholde dit menukort, så tryk på «Start gratis, behold mit menukort» i demoen, før den slettes.",
-    "deletionSoon": "Dette er en demo, så vi gemmer den ikke: Vi sletter den og det menukort, du uploadede, efter 24 timer. Vil du beholde dit menukort, så tryk på «Start gratis, behold mit menukort» i demoen, før den slettes."
+    "deletionOn": "Dette er en demo, så vi gemmer den ikke: Vi sletter den og det menukort, du uploadede, den {date}. Vil du beholde dit menukort, så tryk på «Start gratis» i demoen, før den slettes.",
+    "deletionWeek": "Dette er en demo, så vi gemmer den ikke: Vi sletter den og det menukort, du uploadede, efter 7 dage. Vil du beholde dit menukort, så tryk på «Start gratis» i demoen, før den slettes."
   },
   "demoFollowup": {
     "subject": "Tak, fordi du prøvede HatchGrab",
@@ -7218,18 +7260,11 @@
     "stop": "Svar »stop«, så skriver jeg ikke til dig igen."
   },
   "demoWalk": {
-    "paymentPanel": "Kunderne betaler her",
     "defaultName": "Alex",
-    "thatsIt": "Det var det",
-    "startFree": "{months, plural, =0 {Start gratis, behold mit menukort} one {Start gratis i # måned, behold mit menukort} other {Start gratis i # måneder, behold mit menukort}}",
     "tryAnother": "Prøv en bestilling mere",
-    "barOrder": "Afgiv en bestilling",
-    "barArrives": "Se den på din oversigt",
-    "barReady": "Markér den som klar",
     "phoneLabel": "Kundens telefon",
     "kitchenLabel": "Din oversigt",
     "phoneReadyTitle": "Bestillingen er klar",
-    "bandStart": "Start gratis, behold mit menukort",
     "orderAgain": "Bestil igen",
     "loading": "Gør din demo klar…",
     "goneTitle": "Denne demo er afsluttet",
@@ -7237,8 +7272,6 @@
     "failed": "Noget gik galt. Prøv igen.",
     "backToMenu": "Tilbage til menukortet",
     "namePlaceholder": "Alex",
-    "noOrders": "Ingen bestillinger endnu",
-    "boardGuide": "Din bestilling er her. Tryk på {button} for at afslutte.",
     "questions": "Spørgsmål?",
     "askTitle": "Stil et spørgsmål",
     "askPlaceholder": "Dit spørgsmål",
@@ -7246,7 +7279,15 @@
     "askReply": "Jeg svarer på e-mail.",
     "askSent": "Sendt. Jeg svarer på e-mail.",
     "endedTitle": "Denne service er slut",
-    "startNew": "Start en ny service"
+    "startNew": "Start en ny service",
+    "customerView": "Kundevisning",
+    "yourScreen": "Din skærm",
+    "bannerStart": "Start gratis →",
+    "systemReady": "Dit bestillingssystem er klar",
+    "startFreeMonths": "{months, plural, =0 {Start gratis} one {Start gratis – # måned gratis} other {Start gratis – # måneder gratis}}",
+    "emailLink": "Send mig linket på e-mail",
+    "linkSent": "Sendt",
+    "waitingFirst": "Venter på din første bestilling"
   },
   "errorPage": {
     "notFoundTitle": "Siden blev ikke fundet",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Dit salgsarkiv for {period} er klar",
     "body": "Dit HatchGrab-salgsarkiv for {period} er klar. Download det her: {link} (linket virker i 7 dage). Gem en kopi: i nogle lande, f.eks. Frankrig, skal salgsdata opbevares i 10 år. Arkivets fingeraftryk: {hash}. Du behøver ikke gøre mere."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Hjælp",
+      "menu": "Menu"
+    },
+    "hero": {
+      "pillOrdering": "Onlinebestilling",
+      "pillSlots": "Afhentningstider",
+      "pillKitchen": "Styr på køkkenet",
+      "subtitle": "Lad kunderne bestille på forhånd og vælge afhentningstid, og bevar kontrollen – uanset hvor du holder.",
+      "devicesLabel": "En kunde bestiller en Margherita på telefonen, og den dukker op på tabletten i køkkenet.",
+      "today": "I dag",
+      "place": "Torvet",
+      "sides": "Tilbehør",
+      "pizzas": "Pizzaer",
+      "dish": {
+        "garlicBread": "Hvidløgsbrød",
+        "pepperoni": "Pepperoni",
+        "veggie": "Vegetar",
+        "special": "Husets special",
+        "fourCheese": "Fire oste",
+        "margherita": "Margherita"
+      },
+      "desc": {
+        "garlicBread": "Med mozzarella",
+        "pepperoni": "Stærk pepperoni, mozzarella",
+        "veggie": "Peberfrugt, løg, oliven",
+        "special": "Skinke og champignon",
+        "fourCheese": "Mozzarella, cheddar, blåskimmel, gedeost",
+        "margherita": "Frisk tomat, mozzarella, basilikum"
+      },
+      "photoAlt": "Pizza Margherita",
+      "placed": "Bestilling afgivet ✓"
+    },
+    "strip": {
+      "label": "Hvad HatchGrab gør",
+      "devicesLine": "Telefon, tablet, bærbar eller kortterminal",
+      "paidTitle": "Betalt direkte til dig",
+      "paidLine": "Kortbetalinger går til din egen konto",
+      "setupTitle": "Klar på få minutter",
+      "setupLine": "Fotografér menukortet og kom i gang",
+      "offlineLine": "Bestilling sættes automatisk på pause",
+      "setupFastTitle": "Klar på 15 minutter",
+      "setupFastLine": "Fotografér menukortet, og begynd at tage imod bestillinger.",
+      "paidUpfrontTitle": "Betalt på forhånd",
+      "paidUpfrontLine": "Kortbetalinger går direkte til din konto.",
+      "orderAheadTitle": "Bestillinger før du åbner",
+      "orderAheadLine": "Kunderne bestiller på forhånd, så du har travlt fra første minut.",
+      "socialTitle": "Automatisér dine sociale medier",
+      "socialLine": "Klar til at poste, hver uge eller hver dag",
+      "whatsappLine": "Svarer, mens du er på farten"
+    },
+    "ordering": {
+      "eyebrow": "Til livet på farten",
+      "heading": "Bygget til <o>foodtrucks,</o> ikke restauranter.",
+      "photoAlt": "Kunder i kø ved en foodtrucks udleveringsluge",
+      "queuePhotoAlt": "Kunder i kø ved en foodtrucks udleveringsluge"
+    },
+    "does": {
+      "heading": "Gør <o>bestilling</o> nem for dine <o>kunder.</o>",
+      "subtitle": "Giv kunderne frihed til at kigge i dit menukort, bestille på forhånd og vælge en afhentningstid, der passer dem. HatchGrab gør det nemmere for kunderne at bestille og hjælper foodtruck-ejere med at få serveringen til at glide lettere.",
+      "capacityLine": "{nBox} {count, plural, one {pizza} other {pizzaer}} pr. {mBox} {minutes, plural, one {minut} other {minutter}}",
+      "laptop": "Bærbar",
+      "tablet": "Tablet",
+      "phone": "Telefon",
+      "cardMachine": "Kortterminal",
+      "thisWeek": "denne uge",
+      "placeStation": "Stationsvej",
+      "placeFarmers": "Bondemarked",
+      "shareTo": "Del på",
+      "question": "»Hvor holder I i aften?«",
+      "reply": "{place}, {from} til {to}. Vi ses!",
+      "whatsappText": "Din WhatsApp bliver besvaret, mens du kører til stadepladsen eller står ved grillen, ud fra dit eget menukort og din egen kalender.",
+      "signalLost": "Intet signal",
+      "selected": "valgt",
+      "full": "fuld"
+    },
+    "chalkboard": {
+      "eyebrow": "LYNHURTIG OMDANNELSE PÅ 60 SEKUNDER",
+      "heading": "Se dit menukort live, før du tilmelder dig noget som helst.",
+      "subtitle": "Du skal ikke taste retterne ind én efter én. Smid et billede af dit menukort lige her.",
+      "dropLead": "Træk billedet af dit menukort hertil",
+      "boardTitle": "MENU",
+      "cardTitle": "Dit menukort",
+      "photoLabel": "FOTO",
+      "cameraLabel": "En telefon fotograferer kridttavlen og viser den som et menukort, kunderne kan bestille fra",
+      "dish": {
+        "burger": "Klassisk burger",
+        "fries": "Fritter m. topping",
+        "tacos": "Tacotrio",
+        "cornDog": "Corndog",
+        "wrap": "Halloumiwrap",
+        "onionRings": "Løgringe",
+        "churros": "Churrosbidder",
+        "milkshake": "Milkshake"
+      }
+    },
+    "choosePhoto": "Vælg billede",
+    "closing": {
+      "heading": "Prøv det med dit <o>eget menukort</o>",
+      "line": "Se dit menukort virke på under 60 sekunder. Ingen tilmelding. Intet betalingskort.",
+      "question": "Har du et spørgsmål?",
+      "questionLink": "Send os en besked"
+    },
+    "upload": {
+      "lead": "Se det som en bestillingsside på under 60 sekunder.",
+      "modePhoto": "Billede eller PDF",
+      "modePaste": "Indsæt tekst",
+      "modeLabel": "Sådan tilføjer du dit menukort",
+      "dragHere": "eller træk det hertil",
+      "pastePlaceholder": "Indsæt dit menukort her – retter og priser",
+      "privacy": "Privatlivspolitik"
+    },
+    "more": {
+      "eyebrow": "Alt det andet, du har brug for",
+      "heading": "<o>Mere end</o> bare onlinebestilling.",
+      "line": "Lager, arrangementer, personale og papirarbejde – samlet ét sted.",
+      "stockTitle": "Lagerstyring",
+      "stockText": "Angiv et antal. Når en ret er udsolgt, kan kunderne ikke bestille den.",
+      "dealsTitle": "Menuer og tilvalg",
+      "dealsText": "Saml retter i menuer, og tilbyd ekstra ved betalingen.",
+      "eventsTitle": "Festivalpriser & private arrangementer",
+      "eventsText": "Sæt dine egne priser til festivaler. Giv private arrangementer deres eget bestillingslink og QR-kode.",
+      "printingTitle": "Udskrivning af køkkenbonner",
+      "printingText": "Udskriv bestillinger på din egen Bluetooth- eller kablede printer.",
+      "staffText": "Alle får deres eget login. Alle skærme holdes synkroniseret.",
+      "profitTitle": "Fortjeneste og rapporter",
+      "profitText": "Se, hvad du tjente på hver stadeplads. Rapporter klar til din revisor.",
+      "importsTitle": "Automatisk import af kalender",
+      "importsText": "Datoer på din hjemmeside? Vi finder og importerer dem, så du ikke skal skrive dem to gange. Du skal bare godkende.",
+      "certificatesTitle": "Certifikater og påmindelser",
+      "certificatesText": "Hav dine certifikater samlet ét sted. Få en påmindelse, før de udløber, og send dem til festivalarrangører med ét tryk.",
+      "link": "Se alle funktioner →"
+    },
+    "features": {
+      "trialNote": "🎁 Din gratis prøveperiode på {months, plural, one {# måned} other {# måneder}} omfatter alt.",
+      "trialLine": "Din gratis prøveperiode på {months, plural, one {# måned} other {# måneder}} omfatter alt.",
+      "perMonth": "pr. måned",
+      "soon": "Snart",
+      "hint": "Tryk på en funktion for at se, hvad den gør.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Svar på Messenger og Instagram"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Prøv alt gratis i # måned. Vælg derefter det abonnement, der passer dig.} other {Prøv alt gratis i # måneder. Vælg derefter det abonnement, der passer dig.}}",
+      "noCard": "Intet betalingskort nødvendigt for at starte."
+    },
+    "testimonial": {
+      "quoted": "“{quote}”"
+    }
   }
 }

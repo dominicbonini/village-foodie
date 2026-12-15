@@ -21,5 +21,16 @@
     "signoff": "— HatchGrab komanda · hatchgrab.com",
     "unknownVenue": "Nezināma vieta",
     "text": "Labdien!\n\nJūsu grafikā atradām {n, plural, zero {{count} jaunus pasākumus} one {{count} jaunu pasākumu} other {{count} jaunus pasākumus}}, kas jāapstiprina:\n\n{list}\n\nPārskatiet tos šeit: {url}\n\nKad tos apstiprināsiet, tie parādīsies kartē.\n\n— HatchGrab komanda"
+  },
+  "emptySchedule": {
+    "subject": "{truck}: nav gaidāmu pasākumu",
+    "hiName": "Labdien, {name}!",
+    "intro": "Mēs pārbaudījām jūsu grafiku, bet neatradām nevienu gaidāmu pasākumu.",
+    "twoWays": "Ja jums ir paredzami datumi, tos var pievienot divos veidos:",
+    "importWay": "<b>{import}</b> – augšupielādējiet fotoattēlu vai PDF vai ielīmējiet grafika tekstu",
+    "manualWay": "<b>{add}</b> – pievienojiet savus datumus pa vienam",
+    "cta": "Atvērt grafiku →",
+    "breakLine": "Ja jums ir pārtraukums, viss kārtībā – mēs pārbaudīsim vēlreiz pēc pāris nedēļām.",
+    "textLink": "Pasākumus varat pievienot šeit: {url}"
   }
 }

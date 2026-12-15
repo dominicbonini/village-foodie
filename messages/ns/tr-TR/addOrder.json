@@ -66,6 +66,7 @@
   "noEventSelected": "Etkinlik seçilmedi",
   "selectEvent": "Etkinlik seç",
   "futureEventSelected": "Seçilen etkinliğin tarihi: {date}. Etkinlik açıldığında siparişler sipariş ekranında görünecek.",
+  "futureEventNote": "Gelecekteki bir etkinlik seçildi. Etkinlik açıldığında siparişler sipariş ekranında görünecek.",
   "todayNotOpen": "Bugünkü etkinlik — henüz siparişe açık değil. Siparişler sıraya alınacak ve etkinliği açtığınızda görünecek.",
   "eventEnded": "Bu etkinlik sona erdi — kapanıştan sonra sipariş ekliyorsunuz. Doğru etkinliği seçtiğinizden emin olun.",
   "loadingMenu": "Menü yükleniyor…",

@@ -205,6 +205,7 @@
     "view": "Vis QR-kode",
     "lockedTitle": "QR-koder med logo er slået fra for din foodtruck",
     "lockedBody": "QR-koder med logo er slået fra for din foodtruck. Din standard-QR-kode virker præcis på samme måde for kunderne — forskellen er dit logo i midten.",
+    "planLockedNote": "Koder, du allerede har printet, virker stadig – de åbner den samme bestillingsside.",
     "imageAlt": "QR-kode til bestilling",
     "download": "Download PNG",
     "buildFailed": "Det kunne ikke laves lige nu. Prøv igen om lidt.",

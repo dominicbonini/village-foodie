@@ -1747,6 +1747,7 @@
     "noEventSelected": "Nijedan događaj nije izabran",
     "selectEvent": "Izaberi događaj",
     "futureEventSelected": "Izabran je događaj za {date}. Porudžbine će se pojaviti na ekranu porudžbina kada se događaj otvori.",
+    "futureEventNote": "Izabran je budući događaj. Porudžbine će se pojaviti na ekranu porudžbina kada se događaj otvori.",
     "todayNotOpen": "Današnji događaj — još nije otvoren za porudžbine. Porudžbine će biti stavljene na čekanje i biće vidljive kada otvorite događaj.",
     "eventEnded": "Ovaj događaj se završio — dodajete porudžbinu posle zatvaranja. Proverite da li ste izabrali pravi događaj.",
     "loadingMenu": "Učitavanje menija…",
@@ -1804,6 +1805,17 @@
       "signoff": "— Tim HatchGrab · hatchgrab.com",
       "unknownVenue": "Nepoznata lokacija",
       "text": "Zdravo,\n\nU vašem rasporedu smo pronašli {n, plural, one {{count} novi događaj} few {{count} nova događaja} other {{count} novih događaja}} — potrebno je vaše odobrenje:\n\n{list}\n\nPregledajte ih ovde: {url}\n\nKada ih odobrite, pojaviće se na mapi.\n\n— Tim HatchGrab"
+    },
+    "emptySchedule": {
+      "subject": "Nema predstojećih događaja za {truck}",
+      "hiName": "Zdravo, {name},",
+      "intro": "Pregledali smo vaš raspored, ali nismo pronašli predstojeće događaje.",
+      "twoWays": "Ako imate datume u planu, možete ih dodati na dva načina:",
+      "importWay": "<b>{import}</b> – otpremite fotografiju ili PDF ili nalepite tekst rasporeda",
+      "manualWay": "<b>{add}</b> – dodajte svoje datume jedan po jedan",
+      "cta": "Otvori raspored →",
+      "breakLine": "Ako ste na pauzi, sve je u redu – ponovo ćemo proveriti za nekoliko nedelja.",
+      "textLink": "Događaje možete dodati ovde: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Radujem se što ću videti kako food truck {truck} posluje.} other {Radujem se što ću videti kako vaš food truck posluje.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "Vaš HatchGrab nalog je spreman",
+    "greeting": "Zdravo,",
+    "ready": "Vaš HatchGrab nalog za {truck} je spreman.",
+    "button": "Prijavi se",
+    "emailLine": "Imejl: {email}",
+    "passwordLine": "Privremena lozinka: {password}",
+    "choosePassword": "Pri prvoj prijavi izabraćete sopstvenu lozinku.",
+    "noPassword": "Zaboravili ste privremenu lozinku? Na stranici za prijavu koristite „{forgot}”.",
+    "next": "Sledeći koraci:",
+    "step1": "Proverite meni i alergene.",
+    "step2": "Dodajte kada i gde prodajete.",
+    "step3": "Preuzmite aplikaciju HatchGrab za tablet ili telefon: {stores}",
+    "questions": "Ako imate pitanja, samo odgovorite na ovu poruku.",
+    "role": "Osnivač, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Niste prijavljeni",
     "no_operator_record": "Nema zapisa o operateru",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Slika ili PDF",
       "or": "ili",
       "pasteLabel": "Nalepite tekst menija",
-      "pastePlaceholder": "Nalepite meni ovde — nazive stavki, opise, cene..."
+      "pastePlaceholder": "Nalepite meni ovde — nazive stavki, opise, cene...",
+      "addPage": "+ Dodaj stranicu",
+      "page": "Stranica {n}",
+      "onePage": "1 stranica",
+      "pages": "{n} stranice",
+      "maxPages": "Do 3 stranice",
+      "removePage": "Ukloni stranicu {n}"
     },
     "emailLabel": "Vaša e-pošta",
-    "emailNote": "Poslaćemo vam e-poštom link za vašu demo verziju i možda vas kontaktirati u vezi sa podešavanjem HatchGrab-a. <link>Politika privatnosti</link>",
-    "marketing": "Šaljite mi povremeno savete i novosti od HatchGrab-a",
     "emailInvalid": "Unesite ispravnu adresu e-pošte."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Dodaj kategoriju",
       "ready": "{count, plural, one {# stavka je spremna} few {# stavke su spremne} other {# stavki je spremno}} za dodavanje. Isključite one koje ne želite.",
       "noPriceBody": "Podesite cenu za svaku ili je označite kao besplatnu — inače bi bila objavljena po ceni {zero}. Ne možete nastaviti dok ovo ne sredite.",
-      "incomplete": "Unesite naziv da biste dodali ovu stavku — prazni redovi se ne uvoze."
+      "incomplete": "Unesite naziv da biste dodali ovu stavku — prazni redovi se ne uvoze.",
+      "alreadyOnMenu": "Već je na vašem jelovniku",
+      "leftOut": "{count, plural, one {# stavka je izostavljena} few {# stavke su izostavljene} other {# stavki je izostavljeno}}",
+      "show": "Prikaži",
+      "hide": "Sakrij",
+      "newPrice": "nova cena {price}",
+      "updatePrice": "Ažuriraj cenu",
+      "newCategory": "nova",
+      "similarTo": "Slično jelu {name} na vašem jelovniku"
     },
     "extras": {
       "introSetup": "Neka jela mogu da se podese kao <b>jedna stavka sa izborom</b> ili da ostanu <b>zasebna jela</b>. Izaberite kako svako treba da se prikazuje. Ovo možete kasnije promeniti.",
@@ -4140,6 +4180,7 @@
       "view": "Prikaži QR kod",
       "lockedTitle": "QR kodovi sa logom su isključeni za vaš food truck",
       "lockedBody": "QR kodovi sa logom su isključeni za vaš food truck. Vaš standardni QR kod za kupce radi potpuno isto — razlika je samo logo u sredini.",
+      "planLockedNote": "Kodovi koje ste već odštampali i dalje rade — otvaraju istu stranicu za porudžbine.",
       "imageAlt": "QR kod za porudžbine",
       "download": "Preuzmi PNG",
       "buildFailed": "Trenutno nije moglo da se napravi. Pokušajte ponovo uskoro.",
@@ -6858,6 +6899,7 @@
       "withNote": "{word}, {note}",
       "soon": "uskoro",
       "fromPlan": "od paketa {plan}",
+      "fromPlanNote": "od paketa {plan}; {note}",
       "perCardPayment": "{fee} po kartičnom plaćanju",
       "trial": "{months, plural, one {# mesec} few {# meseca} other {# meseci}} besplatno",
       "setupFee": "{price} jednokratno",
@@ -7205,8 +7247,8 @@
     "heading": "Vaš demo je spreman",
     "intro": "Evo linka do demoa koji smo napravili od vašeg menija. Poručite preko njega kao neko od vaših kupaca, pa gledajte kako porudžbina stiže na vašu kontrolnu tablu. Prijava nije potrebna — samo ga dodirnite.",
     "button": "Otvori moj demo",
-    "deletion": "Ovo je demo, pa ga ne čuvamo: obrisaćemo ga, zajedno sa menijem koji ste otpremili, dana {date}. Da biste zadržali meni, pritisnite „Počnite besplatno i zadržite meni“ u demou pre nego što bude obrisan.",
-    "deletionSoon": "Ovo je demo, pa ga ne čuvamo: obrisaćemo ga, zajedno sa menijem koji ste otpremili, posle 24 sata. Da biste zadržali meni, pritisnite „Počnite besplatno i zadržite meni“ u demou pre nego što bude obrisan."
+    "deletionOn": "Ovo je demo, pa ga ne čuvamo: obrisaćemo ga, zajedno sa menijem koji ste otpremili, dana {date}. Da biste zadržali meni, pritisnite „Počnite besplatno“ u demou pre nego što bude obrisan.",
+    "deletionWeek": "Ovo je demo, pa ga ne čuvamo: obrisaćemo ga, zajedno sa menijem koji ste otpremili, posle 7 dana. Da biste zadržali meni, pritisnite „Počnite besplatno“ u demou pre nego što bude obrisan."
   },
   "demoFollowup": {
     "subject": "Hvala što ste isprobali HatchGrab",
@@ -7218,18 +7260,11 @@
     "stop": "Odgovorite „stop“ i više vam neću slati poruke."
   },
   "demoWalk": {
-    "paymentPanel": "Ovde kupci plaćaju",
     "defaultName": "Marko",
-    "thatsIt": "To je to",
-    "startFree": "{months, plural, =0 {Počnite besplatno i zadržite meni} one {Počnite besplatno na # mesec i zadržite meni} few {Počnite besplatno na # meseca i zadržite meni} other {Počnite besplatno na # meseci i zadržite meni}}",
     "tryAnother": "Nova probna porudžbina",
-    "barOrder": "Napravite porudžbinu",
-    "barArrives": "Pogledajte je na kontrolnoj tabli",
-    "barReady": "Označite da je spremno",
     "phoneLabel": "Telefon kupca",
     "kitchenLabel": "Vaša kontrolna tabla",
     "phoneReadyTitle": "Porudžbina je spremna",
-    "bandStart": "Počnite besplatno i zadržite meni",
     "orderAgain": "Poruči ponovo",
     "loading": "Pripremamo vaš demo…",
     "goneTitle": "Ovaj demo je završen",
@@ -7237,8 +7272,6 @@
     "failed": "Došlo je do greške. Pokušajte ponovo.",
     "backToMenu": "Nazad na meni",
     "namePlaceholder": "Marko",
-    "noOrders": "Još nema porudžbina",
-    "boardGuide": "Vaša porudžbina je ovde. Dodirnite {button} da biste završili.",
     "questions": "Pitanja?",
     "askTitle": "Postavite pitanje",
     "askPlaceholder": "Vaše pitanje",
@@ -7246,7 +7279,15 @@
     "askReply": "Odgovoriću vam e-poštom.",
     "askSent": "Poslato. Odgovoriću vam e-poštom.",
     "endedTitle": "Ova smena je završena",
-    "startNew": "Započni novu smenu"
+    "startNew": "Započni novu smenu",
+    "customerView": "Kupac",
+    "yourScreen": "Vaš ekran",
+    "bannerStart": "Počnite besplatno →",
+    "systemReady": "Vaš sistem za porudžbine je spreman",
+    "startFreeMonths": "{months, plural, =0 {Počnite besplatno} one {Počnite besplatno – # mesec besplatno} few {Počnite besplatno – # meseca besplatno} other {Počnite besplatno – # meseci besplatno}}",
+    "emailLink": "Pošaljite mi link e-poštom",
+    "linkSent": "Poslato",
+    "waitingFirst": "Čeka se vaša prva porudžbina"
   },
   "errorPage": {
     "notFoundTitle": "Stranica nije pronađena",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Vaša arhiva prodaje za {period} je spremna",
     "body": "Vaša HatchGrab arhiva prodaje za {period} je spremna. Preuzmite je ovde: {link} (link važi 7 dana). Sačuvajte kopiju: u nekim zemljama, kao što je Francuska, evidenciju prodaje morate da čuvate 10 godina. Digitalni otisak arhive: {hash}. Ne morate ništa drugo da radite."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Pomoć",
+      "menu": "Meni"
+    },
+    "hero": {
+      "pillOrdering": "Online poručivanje",
+      "pillSlots": "Termini preuzimanja",
+      "pillKitchen": "Kontrola kuhinje",
+      "subtitle": "Neka kupci poručuju unapred, biraju vreme preuzimanja i pomognu vam da sve držite pod kontrolom — gde god da ste.",
+      "devicesLabel": "Kupac poručuje picu Margarita na telefonu i ona se pojavljuje na tabletu u kuhinji.",
+      "today": "Danas",
+      "place": "Glavni trg",
+      "sides": "Prilozi",
+      "pizzas": "Pice",
+      "dish": {
+        "garlicBread": "Hleb sa belim lukom",
+        "pepperoni": "Peperoni",
+        "veggie": "Vegetarijana",
+        "special": "Specijal",
+        "fourCheese": "Četiri sira",
+        "margherita": "Margarita"
+      },
+      "desc": {
+        "garlicBread": "Sa mocarelom",
+        "pepperoni": "Ljuti peperoni, mocarela",
+        "veggie": "Paprika, luk, masline",
+        "special": "Šunka i pečurke",
+        "fourCheese": "Mocarela, čedar, plavi sir, kozji sir",
+        "margherita": "Svež paradajz, mocarela, bosiljak"
+      },
+      "photoAlt": "Pica Margarita",
+      "placed": "Porudžbina poslata ✓"
+    },
+    "strip": {
+      "label": "Šta HatchGrab radi",
+      "devicesLine": "Telefon, tablet, laptop ili POS terminal",
+      "paidTitle": "Novac direktno vama",
+      "paidLine": "Plaćanja karticom idu na vaš račun",
+      "setupTitle": "Spremno za par minuta",
+      "setupLine": "Slikajte meni i primajte porudžbine",
+      "offlineLine": "Poručivanje se automatski pauzira",
+      "setupFastTitle": "Spremno za 15 minuta",
+      "setupFastLine": "Slikajte meni i počnite da primate porudžbine.",
+      "paidUpfrontTitle": "Plaćeno unapred",
+      "paidUpfrontLine": "Plaćanja karticom idu direktno na vaš račun.",
+      "orderAheadTitle": "Porudžbine pre otvaranja",
+      "orderAheadLine": "Kupci naručuju unapred, pa imate posla od prvog minuta.",
+      "socialTitle": "Automatizujte društvene mreže",
+      "socialLine": "Spremno za objavu, svake nedelje ili dana",
+      "whatsappLine": "Odgovara dok ste na putu"
+    },
+    "ordering": {
+      "eyebrow": "Za život na putu",
+      "heading": "Napravljeno za <o>food truckove,</o> ne za restorane.",
+      "photoAlt": "Kupci u redu ispred šaltera food trucka",
+      "queuePhotoAlt": "Kupci u redu ispred šaltera food trucka"
+    },
+    "does": {
+      "heading": "Učinite <o>poručivanje</o> jednostavnim za vaše <o>kupce.</o>",
+      "subtitle": "Dajte kupcima slobodu da pregledaju vaš meni, poruče unapred i izaberu vreme preuzimanja koje im odgovara. HatchGrab olakšava poručivanje kupcima i pomaže vlasnicima food truckova da usluga teče glatko.",
+      "capacityLine": "{nBox} {count, plural, one {pica} few {pice} other {pica}} na svakih {mBox} {minutes, plural, one {minut} few {minuta} other {minuta}}",
+      "laptop": "Laptop",
+      "tablet": "Tablet",
+      "phone": "Telefon",
+      "cardMachine": "POS terminal",
+      "thisWeek": "ove nedelje",
+      "placeStation": "Železnička ulica",
+      "placeFarmers": "Zelena pijaca",
+      "shareTo": "Podeli na",
+      "question": "„Gde ste večeras?“",
+      "reply": "{place}, od {from} do {to}. Vidimo se!",
+      "whatsappText": "Vaš WhatsApp dobija odgovore dok vozite do lokacije ili stojite za roštiljem, na osnovu vašeg menija i rasporeda.",
+      "signalLost": "Nema signala",
+      "selected": "izabrano",
+      "full": "popunjeno"
+    },
+    "chalkboard": {
+      "eyebrow": "TRENUTNO PRETVARANJE ZA 60 SEKUNDI",
+      "heading": "Pogledajte svoj meni uživo pre bilo kakve registracije.",
+      "subtitle": "Ne kucajte jela jedno po jedno. Samo prevucite fotografiju menija ovde.",
+      "dropLead": "Prevucite fotografiju menija ovde",
+      "boardTitle": "MENI",
+      "cardTitle": "Vaš meni",
+      "photoLabel": "FOTO",
+      "cameraLabel": "Telefon fotografiše tablu i prikazuje je kao meni sa kog kupci mogu da poručuju",
+      "dish": {
+        "burger": "Klasičan burger",
+        "fries": "Pomfrit sa dodacima",
+        "tacos": "Tri takosa",
+        "cornDog": "Korn dog",
+        "wrap": "Halumi tortilja",
+        "onionRings": "Kolutići luka",
+        "churros": "Mini čurosi",
+        "milkshake": "Milkšejk"
+      }
+    },
+    "choosePhoto": "Izaberi fotografiju",
+    "closing": {
+      "heading": "Isprobajte sa <o>svojim menijem</o>",
+      "line": "Pogledajte kako vaš meni radi za manje od 60 sekundi. Bez registracije. Bez kartice.",
+      "question": "Imate pitanje?",
+      "questionLink": "Pošaljite nam poruku"
+    },
+    "upload": {
+      "lead": "Pogledajte ga kao stranicu za poručivanje za manje od 60 sekundi.",
+      "modePhoto": "Foto ili PDF",
+      "modePaste": "Nalepi tekst",
+      "modeLabel": "Kako da dodate meni",
+      "dragHere": "ili ga prevucite ovde",
+      "pastePlaceholder": "Nalepite meni ovde — jela i cene",
+      "privacy": "Politika privatnosti"
+    },
+    "more": {
+      "eyebrow": "Sve ostalo što vam treba",
+      "heading": "<o>Više od</o> običnog online poručivanja.",
+      "line": "Zalihe, događaji, osoblje i papirologija, sve na jednom mestu.",
+      "stockTitle": "Kontrola zaliha",
+      "stockText": "Unesite količinu. Kada se jelo rasproda, kupci više ne mogu da ga poruče.",
+      "dealsTitle": "Kombo ponude i dodaci",
+      "dealsText": "Spojite jela u pakete i ponudite dodatke pri plaćanju.",
+      "eventsTitle": "Festivalske cene i privatni događaji",
+      "eventsText": "Postavite sopstvene cene za festivale. Privatni događaji dobijaju svoj link za poručivanje i QR kod.",
+      "printingTitle": "Štampanje kuhinjskih bonova",
+      "printingText": "Štampajte porudžbine na svom Bluetooth ili žičnom štampaču.",
+      "staffText": "Svako dobija svoju prijavu. Svi ekrani ostaju usklađeni.",
+      "profitTitle": "Profit i izveštaji",
+      "profitText": "Pogledajte koliko ste zaradili na svakoj lokaciji. Izveštaji spremni za vašeg knjigovođu.",
+      "importsTitle": "Automatski uvoz rasporeda",
+      "importsText": "Datumi su na vašem sajtu? Pronaći ćemo ih i uvesti, pa ne morate da ih unosite dvaput. Vi samo potvrdite.",
+      "certificatesTitle": "Sertifikati i podsetnici",
+      "certificatesText": "Čuvajte sertifikate na jednom mestu. Dobijte podsetnik pre nego što isteknu i pošaljite ih organizatorima festivala jednim dodirom.",
+      "link": "Pogledajte sve funkcije →"
+    },
+    "features": {
+      "trialNote": "🎁 Vaš besplatni probni period od {months, plural, one {# meseca} few {# meseca} other {# meseci}} uključuje sve.",
+      "trialLine": "Vaš besplatni probni period od {months, plural, one {# meseca} few {# meseca} other {# meseci}} uključuje sve.",
+      "perMonth": "mesečno",
+      "soon": "Uskoro",
+      "hint": "Dodirnite funkciju da vidite šta radi.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Odgovori: Messenger i Instagram"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Isprobajte sve besplatno # mesec. Zatim izaberite paket koji vam odgovara.} few {Isprobajte sve besplatno # meseca. Zatim izaberite paket koji vam odgovara.} other {Isprobajte sve besplatno # meseci. Zatim izaberite paket koji vam odgovara.}}",
+      "noCard": "Za početak kartica nije potrebna."
+    },
+    "testimonial": {
+      "quoted": "„{quote}”"
+    }
   }
 }

@@ -1747,6 +1747,7 @@
     "noEventSelected": "Niciun eveniment selectat",
     "selectEvent": "Selectați evenimentul",
     "futureEventSelected": "Eveniment selectat: {date}. Comenzile vor apărea pe ecranul de comenzi când se deschide evenimentul.",
+    "futureEventNote": "Eveniment viitor selectat. Comenzile vor apărea pe ecranul de comenzi când se deschide evenimentul.",
     "todayNotOpen": "Evenimentul de azi — încă nu acceptă comenzi. Comenzile vor fi puse în așteptare și vor deveni vizibile când deschideți evenimentul.",
     "eventEnded": "Acest eveniment s-a încheiat — adăugați o comandă după închidere. Asigurați-vă că ați selectat evenimentul corect.",
     "loadingMenu": "Se încarcă meniul…",
@@ -1804,6 +1805,17 @@
       "signoff": "— Echipa HatchGrab · hatchgrab.com",
       "unknownVenue": "Locație necunoscută",
       "text": "Bună ziua,\n\nAm găsit în programul dumneavoastră {n, plural, one {{count} eveniment nou} few {{count} evenimente noi} other {{count} de evenimente noi}} care trebuie aprobate:\n\n{list}\n\nLe puteți verifica aici: {url}\n\nDupă ce le aprobați, vor apărea pe hartă.\n\n— Echipa HatchGrab"
+    },
+    "emptySchedule": {
+      "subject": "Niciun eveniment viitor pentru {truck}",
+      "hiName": "Bună ziua, {name},",
+      "intro": "Am verificat programul dumneavoastră, dar nu am găsit niciun eveniment viitor.",
+      "twoWays": "Dacă aveți date în plan, le puteți adăuga în două moduri:",
+      "importWay": "<b>{import}</b> – încărcați o fotografie sau un PDF ori lipiți textul programului",
+      "manualWay": "<b>{add}</b> – adăugați-vă datele pe rând",
+      "cta": "Mergeți la program →",
+      "breakLine": "Dacă luați o pauză, nicio problemă – verificăm din nou peste câteva săptămâni.",
+      "textLink": "Puteți adăuga evenimente aici: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Abia aștept să văd {truck} în acțiune.} other {Abia aștept să vă văd food truck-ul în acțiune.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "Contul dvs. HatchGrab este gata",
+    "greeting": "Bună ziua,",
+    "ready": "Contul dvs. HatchGrab pentru {truck} este gata.",
+    "button": "Conectați-vă",
+    "emailLine": "E-mail: {email}",
+    "passwordLine": "Parolă temporară: {password}",
+    "choosePassword": "La prima conectare vă veți alege propria parolă.",
+    "noPassword": "Ați uitat parola temporară? Folosiți „{forgot}” pe pagina de conectare.",
+    "next": "Pașii următori:",
+    "step1": "Verificați meniul și alergenii.",
+    "step2": "Adăugați când și unde vindeți.",
+    "step3": "Descărcați aplicația HatchGrab pe tabletă sau telefon: {stores}",
+    "questions": "Pentru orice întrebare, răspundeți pur și simplu la acest e-mail.",
+    "role": "Fondator, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Nu sunteți conectat",
     "no_operator_record": "Nu există înregistrare de operator",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Imagine sau PDF",
       "or": "sau",
       "pasteLabel": "Lipiți textul meniului",
-      "pastePlaceholder": "Lipiți meniul aici — numele produselor, descrieri, prețuri..."
+      "pastePlaceholder": "Lipiți meniul aici — numele produselor, descrieri, prețuri...",
+      "addPage": "+ Adaugă pagină",
+      "page": "Pagina {n}",
+      "onePage": "1 pagină",
+      "pages": "{n} pagini",
+      "maxPages": "Până la 3 pagini",
+      "removePage": "Elimină pagina {n}"
     },
     "emailLabel": "Adresa de e-mail",
-    "emailNote": "Vă vom trimite pe e-mail un link către demo și vă putem contacta în legătură cu configurarea HatchGrab. <link>Politica de confidențialitate</link>",
-    "marketing": "Trimiteți-mi din când în când sfaturi și noutăți de la HatchGrab",
     "emailInvalid": "Introduceți o adresă de e-mail validă."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Adăugați categorie",
       "ready": "{count, plural, one {# produs gata de adăugat} few {# produse gata de adăugat} other {# de produse gata de adăugat}}. Debifați ce nu doriți.",
       "noPriceBody": "Setați un preț pentru fiecare sau marcați-l ca gratuit — altfel ar fi publicat la {zero}. Nu puteți continua până nu le rezolvați.",
-      "incomplete": "Introduceți un nume pentru a adăuga acest produs — rândurile goale nu se importă."
+      "incomplete": "Introduceți un nume pentru a adăuga acest produs — rândurile goale nu se importă.",
+      "alreadyOnMenu": "Deja în meniul tău",
+      "leftOut": "{count, plural, one {# produs omis} few {# produse omise} other {# de produse omise}}",
+      "show": "Arată",
+      "hide": "Ascunde",
+      "newPrice": "preț nou {price}",
+      "updatePrice": "Actualizează prețul",
+      "newCategory": "nouă",
+      "similarTo": "Seamănă cu {name} din meniul tău"
     },
     "extras": {
       "introSetup": "Unele preparate pot fi configurate ca <b>un singur produs personalizabil</b> sau păstrate ca <b>preparate separate</b>. Alegeți cum să apară fiecare. Puteți schimba asta mai târziu.",
@@ -4140,6 +4180,7 @@
       "view": "Vedeți codul QR",
       "lockedTitle": "Codurile personalizate sunt dezactivate pentru food truck-ul dumneavoastră",
       "lockedBody": "Codurile personalizate sunt dezactivate pentru food truck-ul dumneavoastră. Codul QR standard funcționează exact la fel pentru clienți — diferența este logoul din mijloc.",
+      "planLockedNote": "Codurile pe care le-ați tipărit deja funcționează în continuare — deschid aceeași pagină de comenzi.",
       "imageAlt": "Cod QR pentru comenzi",
       "download": "Descărcați PNG",
       "buildFailed": "Codul nu a putut fi generat acum. Încercați din nou în curând.",
@@ -6789,6 +6830,7 @@
       "withNote": "{word}, {note}",
       "soon": "în curând",
       "fromPlan": "de la planul {plan}",
+      "fromPlanNote": "de la planul {plan}; {note}",
       "perCardPayment": "{fee} per plată cu cardul",
       "trial": "{months, plural, one {# lună gratuită} few {# luni gratuite} other {# de luni gratuite}}",
       "setupFee": "{price} o singură dată",
@@ -7205,8 +7247,8 @@
     "heading": "Demo-ul este gata",
     "intro": "Iată linkul către demo-ul pe care l-am construit din meniul dumneavoastră. Comandați din el ca unul dintre clienți, apoi urmăriți cum sosește comanda în panoul de control. Nu este nevoie de autentificare — doar atingeți linkul.",
     "button": "Deschideți demo-ul",
-    "deletion": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, pe {date}. Pentru a vă păstra meniul, apăsați „Începeți gratuit, păstrați meniul” în demo înainte să fie șters.",
-    "deletionSoon": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, după 24 de ore. Pentru a vă păstra meniul, apăsați „Începeți gratuit, păstrați meniul” în demo înainte să fie șters."
+    "deletionOn": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, pe {date}. Pentru a vă păstra meniul, apăsați „Start gratuit” în demo înainte să fie șters.",
+    "deletionWeek": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, după 7 zile. Pentru a vă păstra meniul, apăsați „Start gratuit” în demo înainte să fie șters."
   },
   "demoFollowup": {
     "subject": "Vă mulțumesc că ați încercat HatchGrab",
@@ -7218,18 +7260,11 @@
     "stop": "Răspundeți „stop” și nu vă mai trimit e-mailuri."
   },
   "demoWalk": {
-    "paymentPanel": "Aici plătesc clienții",
     "defaultName": "Alex",
-    "thatsIt": "Asta e tot",
-    "startFree": "{months, plural, =0 {Începeți gratuit, păstrați meniul} one {Începeți gratuit timp de # lună, păstrați meniul} few {Începeți gratuit timp de # luni, păstrați meniul} other {Începeți gratuit timp de # de luni, păstrați meniul}}",
     "tryAnother": "Încercați altă comandă",
-    "barOrder": "Plasați o comandă",
-    "barArrives": "Vedeți-o în panoul de control",
-    "barReady": "Marcați-o ca gata",
     "phoneLabel": "Telefonul clientului",
     "kitchenLabel": "Panoul de control",
     "phoneReadyTitle": "Comanda este gata",
-    "bandStart": "Începeți gratuit, păstrați meniul",
     "orderAgain": "Comandați din nou",
     "loading": "Pregătim demo-ul dumneavoastră…",
     "goneTitle": "Acest demo s-a încheiat",
@@ -7237,8 +7272,6 @@
     "failed": "A apărut o eroare. Încercați din nou.",
     "backToMenu": "Înapoi la meniu",
     "namePlaceholder": "Alex",
-    "noOrders": "Nicio comandă încă",
-    "boardGuide": "Comanda este aici. Atingeți {button} pentru a finaliza.",
     "questions": "Întrebări?",
     "askTitle": "Puneți o întrebare",
     "askPlaceholder": "Întrebarea dumneavoastră",
@@ -7246,7 +7279,15 @@
     "askReply": "Vă voi răspunde prin e-mail.",
     "askSent": "Trimis. Vă voi răspunde prin e-mail.",
     "endedTitle": "Acest serviciu s-a încheiat",
-    "startNew": "Începeți un serviciu nou"
+    "startNew": "Începeți un serviciu nou",
+    "customerView": "Ecran client",
+    "yourScreen": "Ecranul dvs.",
+    "bannerStart": "Start gratuit →",
+    "systemReady": "Sistemul dvs. de comenzi este gata",
+    "startFreeMonths": "{months, plural, =0 {Start gratuit} one {Start gratuit – # lună gratuită} few {Start gratuit – # luni gratuite} other {Start gratuit – # de luni gratuite}}",
+    "emailLink": "Trimiteți-mi linkul pe e-mail",
+    "linkSent": "Trimis",
+    "waitingFirst": "În așteptarea primei comenzi"
   },
   "errorPage": {
     "notFoundTitle": "Pagina nu a fost găsită",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Arhiva vânzărilor dumneavoastră pentru {period} este gata",
     "body": "Arhiva vânzărilor dumneavoastră din HatchGrab pentru {period} este gata. Descărcați-o de aici: {link} (linkul este valabil 7 zile). Păstrați o copie: în unele țări, precum Franța, evidențele vânzărilor trebuie păstrate 10 ani. Amprenta digitală a arhivei: {hash}. Nu mai trebuie să faceți nimic altceva."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Ajutor",
+      "menu": "Meniu"
+    },
+    "hero": {
+      "pillOrdering": "Comenzi online",
+      "pillSlots": "Ore de ridicare",
+      "pillKitchen": "Control în bucătărie",
+      "subtitle": "Clienții comandă în avans și aleg ora de ridicare, iar dumneavoastră păstrați controlul — oriunde v-ați afla.",
+      "devicesLabel": "Un client comandă o Margherita pe telefon, iar comanda apare pe tableta din bucătărie.",
+      "today": "Azi",
+      "place": "Piața Mare",
+      "sides": "Garnituri",
+      "pizzas": "Pizza",
+      "dish": {
+        "garlicBread": "Pâine cu usturoi",
+        "pepperoni": "Pepperoni",
+        "veggie": "Vegetariană",
+        "special": "Specială",
+        "fourCheese": "Patru brânzeturi",
+        "margherita": "Margherita"
+      },
+      "desc": {
+        "garlicBread": "Cu mozzarella",
+        "pepperoni": "Pepperoni picant, mozzarella",
+        "veggie": "Ardei, ceapă, măsline",
+        "special": "Șuncă și ciuperci",
+        "fourCheese": "Mozzarella, cheddar, brânză cu mucegai, capră",
+        "margherita": "Roșii proaspete, mozzarella, busuioc"
+      },
+      "photoAlt": "Pizza Margherita",
+      "placed": "Comandă plasată ✓"
+    },
+    "strip": {
+      "label": "Ce face HatchGrab",
+      "devicesLine": "Telefon, tabletă, laptop sau terminal de plată",
+      "paidTitle": "Banii direct la dumneavoastră",
+      "paidLine": "Plățile cu cardul ajung în contul propriu",
+      "setupTitle": "Gata în câteva minute",
+      "setupLine": "Fotografiați meniul și primiți comenzi",
+      "offlineLine": "Comenzile se pun automat pe pauză",
+      "setupFastTitle": "Gata în 15 minute",
+      "setupFastLine": "Fotografiați meniul și începeți să primiți comenzi.",
+      "paidUpfrontTitle": "Plătit în avans",
+      "paidUpfrontLine": "Plățile cu cardul ajung direct în contul dumneavoastră.",
+      "orderAheadTitle": "Comenzi înainte să deschideți",
+      "orderAheadLine": "Clienții comandă din timp, așa că aveți de lucru din primul minut.",
+      "socialTitle": "Automatizați rețelele sociale",
+      "socialLine": "Gata de postat, în fiecare săptămână sau zi",
+      "whatsappLine": "Răspunde cât timp sunteți pe drum"
+    },
+    "ordering": {
+      "eyebrow": "Pentru viața pe drum",
+      "heading": "Creat pentru <o>food truck-uri,</o> nu pentru restaurante.",
+      "photoAlt": "Clienți la coadă la ghișeul unui food truck",
+      "queuePhotoAlt": "Clienți la coadă la ghișeul unui food truck"
+    },
+    "does": {
+      "heading": "Faceți <o>comanda</o> simplă pentru <o>clienții</o> dumneavoastră.",
+      "subtitle": "Oferiți-le clienților libertatea de a răsfoi meniul, de a comanda în avans și de a alege ora de ridicare care li se potrivește. HatchGrab le face comanda mai ușoară clienților și îi ajută pe proprietarii de food truck-uri să gestioneze serviciul mai lin.",
+      "capacityLine": "{nBox} {count, plural, one {pizza} few {pizze} other {de pizze}} {minutes, plural, one {la fiecare {mBox} minut} few {la fiecare {mBox} minute} other {la fiecare {mBox} de minute}}",
+      "laptop": "Laptop",
+      "tablet": "Tabletă",
+      "phone": "Telefon",
+      "cardMachine": "Terminal de plată",
+      "thisWeek": "săptămâna aceasta",
+      "placeStation": "Strada Gării",
+      "placeFarmers": "Piața de producători",
+      "shareTo": "Distribuiți pe",
+      "question": "„Unde sunteți diseară?”",
+      "reply": "{place}, de la {from} la {to}. Ne vedem acolo!",
+      "whatsappText": "Mesajele de pe WhatsApp primesc răspuns în timp ce conduceți spre locație sau stați la grătar, pe baza propriului meniu și program.",
+      "signalLost": "Fără semnal",
+      "selected": "selectată",
+      "full": "ocupată"
+    },
+    "chalkboard": {
+      "eyebrow": "CONVERSIE INSTANT ÎN 60 DE SECUNDE",
+      "heading": "Vedeți-vă meniul live înainte să vă înregistrați undeva.",
+      "subtitle": "Nu tastați preparatele unul câte unul. Plasați aici o fotografie a meniului.",
+      "dropLead": "Trageți aici fotografia meniului",
+      "boardTitle": "MENIU",
+      "cardTitle": "Meniul dumneavoastră",
+      "photoLabel": "FOTO",
+      "cameraLabel": "Un telefon fotografiază tabla și o afișează ca meniu din care clienții pot comanda",
+      "dish": {
+        "burger": "Burger clasic",
+        "fries": "Cartofi cu topping",
+        "tacos": "Trio de tacos",
+        "cornDog": "Corn dog",
+        "wrap": "Wrap cu halloumi",
+        "onionRings": "Inele de ceapă",
+        "churros": "Mini churros",
+        "milkshake": "Milkshake"
+      }
+    },
+    "choosePhoto": "Alegeți o fotografie",
+    "closing": {
+      "heading": "Încercați cu <o>propriul meniu</o>",
+      "line": "Vedeți-vă meniul funcționând în mai puțin de 60 de secunde. Fără înregistrare. Fără card.",
+      "question": "Aveți o întrebare?",
+      "questionLink": "Trimiteți-ne un mesaj"
+    },
+    "upload": {
+      "lead": "Vedeți-l ca pagină de comenzi în mai puțin de 60 de secunde.",
+      "modePhoto": "Foto sau PDF",
+      "modePaste": "Lipiți text",
+      "modeLabel": "Cum adăugați meniul",
+      "dragHere": "sau trageți-l aici",
+      "pastePlaceholder": "Lipiți meniul aici — preparate și prețuri",
+      "privacy": "Politica de confidențialitate"
+    },
+    "more": {
+      "eyebrow": "Tot ce vă mai trebuie",
+      "heading": "<o>Mai mult decât</o> comenzi online.",
+      "line": "Stoc, evenimente, personal și acte, totul într-un singur loc.",
+      "stockTitle": "Gestionarea stocului",
+      "stockText": "Setați o cantitate. Când un preparat se epuizează, clienții nu îl mai pot comanda.",
+      "dealsTitle": "Combo-uri și extra",
+      "dealsText": "Grupați preparatele în combo-uri și oferiți extra la finalizarea comenzii.",
+      "eventsTitle": "Prețuri de festival și evenimente private",
+      "eventsText": "Setați-vă propriile prețuri pentru festivaluri. Evenimentele private primesc propriul link de comandă și cod QR.",
+      "printingTitle": "Tipărirea bonurilor",
+      "printingText": "Tipăriți comenzile pe propria imprimantă Bluetooth sau cu fir.",
+      "staffText": "Fiecare are propriul cont. Toate ecranele rămân sincronizate.",
+      "profitTitle": "Profit și rapoarte",
+      "profitText": "Vedeți cât ați câștigat în fiecare locație. Rapoarte gata pentru contabil.",
+      "importsTitle": "Import automat al programului",
+      "importsText": "Aveți datele pe site? Le găsim și le importăm, ca să nu le scrieți de două ori. Dumneavoastră doar confirmați.",
+      "certificatesTitle": "Certificate și mementouri",
+      "certificatesText": "Păstrați-vă certificatele într-un singur loc. Primiți un memento înainte să expire și le trimiteți organizatorilor de festivaluri dintr-o atingere.",
+      "link": "Explorați toate funcțiile →"
+    },
+    "features": {
+      "trialNote": "🎁 Perioada de probă gratuită de {months, plural, one {# lună} few {# luni} other {# de luni}} include totul.",
+      "trialLine": "Perioada de probă gratuită de {months, plural, one {# lună} few {# luni} other {# de luni}} include totul.",
+      "perMonth": "pe lună",
+      "soon": "În curând",
+      "hint": "Atingeți o funcție ca să vedeți ce face.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Răspunsuri pe Messenger și Instagram"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Încercați totul gratuit timp de # lună. Apoi alegeți planul potrivit.} few {Încercați totul gratuit timp de # luni. Apoi alegeți planul potrivit.} other {Încercați totul gratuit timp de # de luni. Apoi alegeți planul potrivit.}}",
+      "noCard": "Nu este nevoie de card ca să începeți."
+    },
+    "testimonial": {
+      "quoted": "„{quote}”"
+    }
   }
 }

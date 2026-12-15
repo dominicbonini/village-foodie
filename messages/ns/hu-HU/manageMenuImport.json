@@ -112,7 +112,15 @@
     "addCategory": "+ Kategória hozzáadása",
     "ready": "{count, plural, one {# tétel} other {# tétel}} hozzáadásra kész. Vegye ki a jelölést azokról, amelyekre nincs szüksége.",
     "noPriceBody": "Adjon meg mindegyiknek árat, vagy jelölje ingyenesnek — különben {zero} áron kerülne élesbe. Amíg ez nincs rendezve, nem folytathatja.",
-    "incomplete": "Adjon meg egy nevet a tétel hozzáadásához — az üres sorok nem kerülnek importálásra."
+    "incomplete": "Adjon meg egy nevet a tétel hozzáadásához — az üres sorok nem kerülnek importálásra.",
+    "alreadyOnMenu": "Már szerepel az étlapodon",
+    "leftOut": "{count, plural, one {# tétel kihagyva} other {# tétel kihagyva}}",
+    "show": "Megjelenítés",
+    "hide": "Elrejtés",
+    "newPrice": "új ár: {price}",
+    "updatePrice": "Ár frissítése",
+    "newCategory": "új",
+    "similarTo": "Hasonló az étlapodon lévő {name} tételhez"
   },
   "extras": {
     "introSetup": "Egyes ételeket <b>egyetlen testreszabható tételként</b> is beállíthat, vagy <b>külön ételekként</b> hagyhat. Válassza ki, hogyan jelenjenek meg. Ezt később módosíthatja.",

@@ -66,6 +66,7 @@
   "noEventSelected": "Není vybrána žádná akce",
   "selectEvent": "Vybrat akci",
   "futureEventSelected": "Vybrána akce: {date}. Objednávky se zobrazí na obrazovce objednávek, až se akce otevře.",
+  "futureEventNote": "Vybrána budoucí akce. Objednávky se zobrazí na obrazovce objednávek, až se akce otevře.",
   "todayNotOpen": "Dnešní akce — zatím není otevřená pro objednávky. Objednávky se zařadí do fronty a zobrazí se, až akci otevřete.",
   "eventEnded": "Tato akce už skončila — přidáváte objednávku po uzavření. Ujistěte se, že máte vybranou správnou akci.",
   "loadingMenu": "Načítání jídelního lístku…",

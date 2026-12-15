@@ -349,5 +349,24 @@
     "check": {
       "coverHint": "Opcional. El monto que cubre la póliza."
     }
+  },
+  "landingNew": {
+    "chalkboard": {
+      "subtitle": "No escribas los platos uno por uno. Suelta aquí mismo una foto de tu menú.",
+      "cameraLabel": "Un celular le toma una foto a la pizarra y la muestra como un menú desde el que los clientes pueden pedir"
+    },
+    "upload": {
+      "pastePlaceholder": "Pega aquí tu menú: platos y precios"
+    },
+    "more": {
+      "dealsText": "Agrupa platos en combos y ofrece extras al pagar.",
+      "stockText": "Fija una cantidad. Cuando un plato se agota, ya no se puede pedir."
+    },
+    "strip": {
+      "devicesLine": "Celular, tablet, laptop o POS"
+    },
+    "does": {
+      "cardMachine": "POS"
+    }
   }
 }

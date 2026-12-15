@@ -539,5 +539,27 @@
         "volume": "Calculado para {orders, number} pedidos en línea al mes a {order} por pedido ({revenue} en ventas en línea)."
       }
     }
+  },
+  "landingNew": {
+    "chalkboard": {
+      "subtitle": "No escribas los platos uno por uno. Suelta aquí mismo una foto de tu menú."
+    },
+    "upload": {
+      "pastePlaceholder": "Pega aquí tu menú: platos y precios"
+    },
+    "more": {
+      "dealsText": "Agrupa platos en combos y ofrece extras al pagar.",
+      "heading": "<o>Mucho más que</o> pedidos en línea.",
+      "stockText": "Fija una cantidad. Cuando un plato se agota, ya no se puede pedir."
+    },
+    "hero": {
+      "pillOrdering": "Pedidos en línea"
+    },
+    "strip": {
+      "devicesLine": "Celular, tablet, laptop o POS"
+    },
+    "does": {
+      "cardMachine": "POS"
+    }
   }
 }

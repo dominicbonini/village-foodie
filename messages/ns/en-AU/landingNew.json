@@ -1,0 +1,17 @@
+{
+  "hero": {
+    "pillSlots": "Pickup slots",
+    "subtitle": "Let customers order ahead, choose pickup times and help you stay in control — wherever you are."
+  },
+  "does": {
+    "subtitle": "Give customers the freedom to browse your menu, place orders in advance and choose a pickup time that works for them. HatchGrab makes ordering easier for customers and helps food truck owners manage service more smoothly.",
+    "cardMachine": "EFTPOS machine",
+    "whatsappText": "Your WhatsApp gets answered while you’re driving to the site or at the grill, using your own menu and schedule."
+  },
+  "strip": {
+    "devicesLine": "Phone, tablet, laptop or EFTPOS machine"
+  },
+  "more": {
+    "profitText": "See what you made at each site. Reports ready for your accountant."
+  }
+}

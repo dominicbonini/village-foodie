@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "tulekul",
     "fromPlan": "alates paketist {plan}",
+    "fromPlanNote": "alates paketist {plan}; {note}",
     "perCardPayment": "{fee} kaardimakse kohta",
     "trial": "{months, plural, one {# kuu} other {# kuud}} tasuta",
     "setupFee": "{price} ühekordselt",

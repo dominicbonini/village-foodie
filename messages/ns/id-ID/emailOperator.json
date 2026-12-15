@@ -21,5 +21,16 @@
     "signoff": "— Tim HatchGrab · hatchgrab.com",
     "unknownVenue": "Tempat tidak diketahui",
     "text": "Halo,\n\nKami menemukan {n, plural, one {{count} acara baru} other {{count} acara baru}} di jadwal Anda yang perlu Anda setujui:\n\n{list}\n\nTinjau di: {url}\n\nSetelah Anda setujui, acara akan tampil di peta.\n\n— Tim HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Tidak ada acara mendatang untuk {truck}",
+    "hiName": "Halo {name},",
+    "intro": "Kami sudah memeriksa jadwal Anda, tetapi tidak menemukan acara mendatang.",
+    "twoWays": "Jika Anda punya tanggal yang akan datang, Anda bisa menambahkannya dengan dua cara:",
+    "importWay": "<b>{import}</b> — unggah foto atau PDF, atau tempel teks jadwal Anda",
+    "manualWay": "<b>{add}</b> — tambahkan tanggal Anda satu per satu",
+    "cta": "Buka jadwal Anda →",
+    "breakLine": "Jika Anda sedang istirahat, tidak apa-apa — kami akan memeriksa lagi dalam beberapa minggu.",
+    "textLink": "Anda bisa menambahkan acara di sini: {url}"
   }
 }

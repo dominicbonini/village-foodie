@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Kömək",
+    "menu": "Menyu"
+  },
+  "hero": {
+    "pillOrdering": "Onlayn sifariş",
+    "pillSlots": "Götürmə vaxtı",
+    "pillKitchen": "Mətbəx nəzarəti",
+    "subtitle": "Müştərilər əvvəlcədən sifariş edir və götürmə vaxtını seçir, siz isə harada olursunuzsa olun, hər şeyə nəzarət edirsiniz.",
+    "devicesLabel": "Müştəri telefonda Marqarita sifariş edir və sifariş mətbəx planşetində görünür.",
+    "today": "Bu gün",
+    "place": "Bazar meydanı",
+    "sides": "Qəlyanaltılar",
+    "pizzas": "Pizzalar",
+    "dish": {
+      "garlicBread": "Sarımsaqlı çörək",
+      "pepperoni": "Pepperoni",
+      "veggie": "Tərəvəzli",
+      "special": "Xüsusi",
+      "fourCheese": "Dörd pendir",
+      "margherita": "Marqarita"
+    },
+    "desc": {
+      "garlicBread": "Motsarella ilə",
+      "pepperoni": "Acılı pepperoni, motsarella",
+      "veggie": "Bibər, soğan, zeytun",
+      "special": "Vetçina və göbələk",
+      "fourCheese": "Motsarella, çeddar, mavi pendir, keçi pendiri",
+      "margherita": "Təzə pomidor, motsarella, reyhan"
+    },
+    "photoAlt": "Marqarita pizza",
+    "placed": "Sifariş verildi ✓"
+  },
+  "strip": {
+    "label": "HatchGrab nə edir",
+    "devicesLine": "Telefon, planşet, noutbuk və ya POS-terminal",
+    "paidTitle": "Pul birbaşa sizə",
+    "paidLine": "Kart ödənişləri öz hesabınıza gəlir",
+    "setupTitle": "Dəqiqələr içində hazır",
+    "setupLine": "Menyunun şəklini çəkin, sifariş qəbul edin",
+    "offlineLine": "Sifariş qəbulu avtomatik dayanır",
+    "setupFastTitle": "15 dəqiqəyə hazır",
+    "setupFastLine": "Menyunun şəklini çəkin və sifariş qəbul etməyə başlayın.",
+    "paidUpfrontTitle": "Ödəniş əvvəlcədən",
+    "paidUpfrontLine": "Kart ödənişləri birbaşa hesabınıza gəlir.",
+    "orderAheadTitle": "Açılışdan əvvəl sifarişlər",
+    "orderAheadLine": "Müştərilər əvvəlcədən sifariş verir, ona görə də ilk dəqiqədən işiniz olur.",
+    "socialTitle": "Sosial mediyanı avtomatlaşdırın",
+    "socialLine": "Hər həftə və ya hər gün paylaşmağa hazır",
+    "whatsappLine": "Siz yoldaykən cavab verir"
+  },
+  "ordering": {
+    "eyebrow": "Yolda keçən həyat üçün",
+    "heading": "Restoranlar üçün yox, <o>food truck-lar</o> üçün yaradılıb.",
+    "photoAlt": "Food truck-ın xidmət pəncərəsi qarşısında növbəyə düzülmüş müştərilər",
+    "queuePhotoAlt": "Food truck-ın xidmət pəncərəsi qarşısında növbəyə düzülmüş müştərilər"
+  },
+  "does": {
+    "heading": "<o>Müştəriləriniz</o> üçün <o>sifarişi</o> asanlaşdırın.",
+    "subtitle": "Müştərilərə menyunuza baxmaq, əvvəlcədən sifariş vermək və özlərinə uyğun götürmə vaxtını seçmək azadlığı verin. HatchGrab müştərilər üçün sifarişi asanlaşdırır və food truck sahiblərinə xidməti daha rahat idarə etməyə kömək edir.",
+    "capacityLine": "Hər {mBox} {minutes, plural, one {dəqiqədə} other {dəqiqədə}} {nBox} {count, plural, one {pizza} other {pizza}}",
+    "laptop": "Noutbuk",
+    "tablet": "Planşet",
+    "phone": "Telefon",
+    "cardMachine": "POS-terminal",
+    "thisWeek": "bu həftə",
+    "placeStation": "Vağzal küçəsi",
+    "placeFarmers": "Fermer bazarı",
+    "shareTo": "Paylaş",
+    "question": "“Bu axşam haradasınız?”",
+    "reply": "{place}, {from}–{to}. Sizi gözləyirik!",
+    "whatsappText": "Siz ticarət yerinə gedərkən və ya manqalın başında olarkən WhatsApp-ınıza öz menyunuz və cədvəliniz əsasında cavab verilir.",
+    "signalLost": "Siqnal yoxdur",
+    "selected": "seçilib",
+    "full": "dolub"
+  },
+  "chalkboard": {
+    "eyebrow": "60 SANİYƏDƏ ANİ ÇEVİRMƏ",
+    "heading": "Heç yerdə qeydiyyatdan keçmədən menyunuzu canlı görün.",
+    "subtitle": "Yeməkləri bir-bir yazmayın. Menyunuzun şəklini elə buraya atın.",
+    "dropLead": "Menyunuzun şəklini bura sürüşdürün",
+    "boardTitle": "MENYU",
+    "cardTitle": "Menyunuz",
+    "photoLabel": "FOTO",
+    "cameraLabel": "Telefon təbaşir lövhəsinin şəklini çəkir və onu müştərilərin sifariş verə biləcəyi menyu kimi göstərir",
+    "dish": {
+      "burger": "Klassik burger",
+      "fries": "Əlavəli kartof fri",
+      "tacos": "Üç tako",
+      "cornDog": "Korn-doq",
+      "wrap": "Hellimli dürüm",
+      "onionRings": "Soğan halqaları",
+      "churros": "Mini çurros",
+      "milkshake": "Südlü kokteyl"
+    }
+  },
+  "choosePhoto": "Şəkil seçin",
+  "closing": {
+    "heading": "<o>Öz menyunuzla</o> sınayın",
+    "line": "Menyunuzun necə işlədiyini 60 saniyədən az vaxtda görün. Qeydiyyat yoxdur. Kart lazım deyil.",
+    "question": "Sualınız var?",
+    "questionLink": "Bizə mesaj göndərin"
+  },
+  "upload": {
+    "lead": "60 saniyədən az vaxtda onu sifariş səhifəsi kimi görün.",
+    "modePhoto": "Şəkil və ya PDF",
+    "modePaste": "Mətn yapışdır",
+    "modeLabel": "Menyunu necə əlavə etmək",
+    "dragHere": "və ya bura sürüşdürün",
+    "pastePlaceholder": "Menyunuzu bura yapışdırın — yeməklər və qiymətlər",
+    "privacy": "Məxfilik siyasəti"
+  },
+  "more": {
+    "eyebrow": "Lazım olan digər hər şey",
+    "heading": "Sadəcə onlayn sifarişdən <o>daha çox.</o>",
+    "line": "Stok, tədbirlər, işçilər və sənədlər — hamısı bir yerdə.",
+    "stockTitle": "Stok nəzarəti",
+    "stockText": "Sayı təyin edin. Yemək satılıb qurtardıqda müştərilər onu sifariş edə bilmir.",
+    "dealsTitle": "Kombo menyular və əlavələr",
+    "dealsText": "Yeməkləri dəstlərə birləşdirin və sifariş zamanı əlavələr təklif edin.",
+    "eventsTitle": "Festival qiymətləri və özəl tədbirlər",
+    "eventsText": "Festivallar üçün öz qiymətlərinizi təyin edin. Özəl tədbirlərə ayrıca sifariş linki və QR kod verin.",
+    "printingTitle": "Mətbəx çeklərinin çapı",
+    "printingText": "Sifarişləri öz Bluetooth və ya kabelli printerinizdə çap edin.",
+    "staffText": "Hər kəsin öz girişi var. Bütün ekranlar sinxron qalır.",
+    "profitTitle": "Mənfəət və hesabatlar",
+    "profitText": "Hər ticarət yerində nə qədər qazandığınızı görün. Hesabatlar mühasibiniz üçün hazırdır.",
+    "importsTitle": "Cədvəlin avtomatik idxalı",
+    "importsText": "Tarixlər saytınızdadır? Onları tapıb idxal edirik ki, iki dəfə yazmayasınız. Siz sadəcə təsdiqləyirsiniz.",
+    "certificatesTitle": "Sertifikatlar və xatırlatmalar",
+    "certificatesText": "Sertifikatlarınızı bir yerdə saxlayın. Müddəti bitməzdən əvvəl xatırlatma alın və onları bir toxunuşla festival təşkilatçılarına göndərin.",
+    "link": "Bütün funksiyalar →"
+  },
+  "features": {
+    "trialNote": "{months, plural, one {🎁 # aylıq pulsuz sınaq müddətinə hər şey daxildir.} other {🎁 # aylıq pulsuz sınaq müddətinə hər şey daxildir.}}",
+    "trialLine": "{months, plural, one {# aylıq pulsuz sınaq müddətinə hər şey daxildir.} other {# aylıq pulsuz sınaq müddətinə hər şey daxildir.}}",
+    "perMonth": "ayda",
+    "soon": "Tezliklə",
+    "hint": "Nə etdiyini görmək üçün funksiyaya toxunun.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Messenger və Instagram cavabları"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Hər şeyi # ay pulsuz sınayın. Sonra sizə uyğun planı seçin.} other {Hər şeyi # ay pulsuz sınayın. Sonra sizə uyğun planı seçin.}}",
+    "noCard": "Başlamaq üçün kart lazım deyil."
+  },
+  "testimonial": {
+    "quoted": "“{quote}”"
+  }
+}

@@ -1747,6 +1747,7 @@
     "noEventSelected": "Tadbir tanlanmagan",
     "selectEvent": "Tadbirni tanlash",
     "futureEventSelected": "Tanlangan tadbir sanasi: {date}. Tadbir ochilganda buyurtmalar buyurtmalar ekranida paydo boʻladi.",
+    "futureEventNote": "Kelgusi tadbir tanlangan. Tadbir ochilganda buyurtmalar buyurtmalar ekranida paydo boʻladi.",
     "todayNotOpen": "Bugungi tadbir — hali buyurtmalar uchun ochilmagan. Buyurtmalar navbatga qoʻyiladi va tadbirni ochganingizda koʻrinadi.",
     "eventEnded": "Bu tadbir tugagan — siz yopilgandan keyin buyurtma qoʻshyapsiz. Toʻgʻri tadbir tanlanganiga ishonch hosil qiling.",
     "loadingMenu": "Menyu yuklanmoqda…",
@@ -1804,6 +1805,17 @@
       "signoff": "— HatchGrab jamoasi · hatchgrab.com",
       "unknownVenue": "Nomaʼlum maskan",
       "text": "Assalomu alaykum,\n\nJadvalingizda tasdiqlashingiz kerak boʻlgan {n, plural, one {{count} ta yangi tadbir} other {{count} ta yangi tadbir}} topildi:\n\n{list}\n\nUlarni bu yerda koʻrib chiqing: {url}\n\nTasdiqlaganingizdan soʻng ular xaritada paydo boʻladi.\n\n— HatchGrab jamoasi"
+    },
+    "emptySchedule": {
+      "subject": "{truck} uchun yaqinlashib kelayotgan tadbirlar yoʻq",
+      "hiName": "Assalomu alaykum, {name}!",
+      "intro": "Jadvalingizni tekshirdik, lekin yaqinlashib kelayotgan tadbirlarni topmadik.",
+      "twoWays": "Agar oldinda sanalar boʻlsa, ularni ikki usulda qoʻshishingiz mumkin:",
+      "importWay": "<b>{import}</b> — rasm yoki PDF yuklang yoki jadval matnini joylang",
+      "manualWay": "<b>{add}</b> — sanalaringizni birma-bir qoʻshing",
+      "cta": "Jadvalingizga oʻtish →",
+      "breakLine": "Agar tanaffus qilayotgan boʻlsangiz, hech qisi yoʻq — bir necha haftadan keyin yana tekshiramiz.",
+      "textLink": "Tadbirlarni bu yerda qoʻshishingiz mumkin: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {“{truck}” fudtraki savdo qilishini intiqlik bilan kutaman.} other {Fudtrakingiz savdo qilishini intiqlik bilan kutaman.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "HatchGrab hisobingiz tayyor",
+    "greeting": "Assalomu alaykum!",
+    "ready": "{truck} uchun HatchGrab hisobingiz tayyor.",
+    "button": "Kirish",
+    "emailLine": "Email: {email}",
+    "passwordLine": "Vaqtinchalik parol: {password}",
+    "choosePassword": "Birinchi marta kirganingizda oʻz parolingizni tanlaysiz.",
+    "noPassword": "Vaqtinchalik parolni unutdingizmi? Kirish sahifasidagi “{forgot}” tugmasidan foydalaning.",
+    "next": "Keyingi qadamlar:",
+    "step1": "Menyu va allergenlarni tekshiring.",
+    "step2": "Qachon va qayerda savdo qilishingizni qoʻshing.",
+    "step3": "Planshet yoki telefoningiz uchun HatchGrab ilovasini yuklab oling: {stores}",
+    "questions": "Savollaringiz boʻlsa, shu xatga javob yozing.",
+    "role": "HatchGrab asoschisi"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Tizimga kirilmagan",
     "no_operator_record": "Operator yozuvi yoʻq",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Rasm yoki PDF",
       "or": "yoki",
       "pasteLabel": "Menyu matnini joylash",
-      "pastePlaceholder": "Menyuingizni shu yerga joylang — mahsulot nomlari, tavsiflar, narxlar..."
+      "pastePlaceholder": "Menyuingizni shu yerga joylang — mahsulot nomlari, tavsiflar, narxlar...",
+      "addPage": "+ Sahifa qoʻshish",
+      "page": "{n}-sahifa",
+      "onePage": "1 sahifa",
+      "pages": "{n} sahifa",
+      "maxPages": "3 sahifagacha",
+      "removePage": "{n}-sahifani olib tashlash"
     },
     "emailLabel": "E-pochtangiz",
-    "emailNote": "Demongiz havolasini e-pochtangizga yuboramiz va HatchGrab platformasini sozlash boʻyicha siz bilan bogʻlanishimiz mumkin. <link>Maxfiylik siyosati</link>",
-    "marketing": "HatchGrab jamoasidan vaqti-vaqti bilan maslahatlar va yangiliklar yuboring",
     "emailInvalid": "Iltimos, toʻgʻri e-pochta manzilini kiriting."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Kategoriya qoʻshish",
       "ready": "{count, plural, one {# ta mahsulot} other {# ta mahsulot}} qoʻshishga tayyor. Keragi yoʻqlaridan belgini olib tashlang.",
       "noPriceBody": "Har biriga narx belgilang yoki bepul deb belgilang — aks holda u {zero} narxda sotuvga chiqadi. Bular hal qilinmaguncha davom eta olmaysiz.",
-      "incomplete": "Bu mahsulotni qoʻshish uchun nom kiriting — boʻsh qatorlar import qilinmaydi."
+      "incomplete": "Bu mahsulotni qoʻshish uchun nom kiriting — boʻsh qatorlar import qilinmaydi.",
+      "alreadyOnMenu": "Menyuingizda allaqachon bor",
+      "leftOut": "{count, plural, one {# ta mahsulot qoʻshilmadi} other {# ta mahsulot qoʻshilmadi}}",
+      "show": "Koʻrsatish",
+      "hide": "Yashirish",
+      "newPrice": "yangi narx {price}",
+      "updatePrice": "Narxni yangilash",
+      "newCategory": "yangi",
+      "similarTo": "Menyuingizdagi {name} taomiga oʻxshaydi"
     },
     "extras": {
       "introSetup": "Ayrim taomlarni <b>bitta sozlanadigan mahsulot</b> sifatida yoki <b>alohida taomlar</b> sifatida qoldirish mumkin. Har biri qanday koʻrinishini tanlang. Buni keyinroq oʻzgartirishingiz mumkin.",
@@ -4140,6 +4180,7 @@
       "view": "QR-kodni koʻrish",
       "lockedTitle": "Fudtrakingiz uchun brendli kodlar oʻchirilgan",
       "lockedBody": "Fudtrakingiz uchun brendli kodlar oʻchirilgan. Standart QR-kodingiz mijozlar uchun xuddi shunday ishlaydi — farqi faqat oʻrtadagi logotipda.",
+      "planLockedNote": "Avval chop etgan kodlaringiz ishlashda davom etadi — ular oʻsha buyurtma sahifasini ochadi.",
       "imageAlt": "Buyurtma QR-kodi",
       "download": "PNG yuklab olish",
       "buildFailed": "Hozir buni yaratib boʻlmadi. Birozdan soʻng qayta urinib koʻring.",
@@ -6858,6 +6899,7 @@
       "withNote": "{word}, {note}",
       "soon": "tez kunda",
       "fromPlan": "{plan} tarifidan boshlab",
+      "fromPlanNote": "{plan} tarifidan boshlab; {note}",
       "perCardPayment": "har bir karta toʻlovidan {fee}",
       "trial": "{months, plural, one {# oy} other {# oy}} bepul",
       "setupFee": "bir martalik: {price}",
@@ -7205,8 +7247,8 @@
     "heading": "Demongiz tayyor",
     "intro": "Mana menyungiz asosida yaratgan demomiz havolasi. Undan mijozlaringizdan biri kabi buyurtma bering, soʻng buyurtma ish panelingizga qanday kelishini kuzating. Hisobga kirish shart emas — shunchaki bosing.",
     "button": "Demoni ochish",
-    "deletion": "Bu demo, shuning uchun biz uni saqlab qolmaymiz: {date} kuni uni ham, siz yuklagan menyuni ham oʻchirib tashlaymiz. Menyungizni saqlab qolish uchun u oʻchirilishidan oldin demoda “Bepul boshlash, menyuni saqlash” tugmasini bosing.",
-    "deletionSoon": "Bu demo, shuning uchun biz uni saqlab qolmaymiz: 24 soatdan keyin uni ham, siz yuklagan menyuni ham oʻchirib tashlaymiz. Menyungizni saqlab qolish uchun u oʻchirilishidan oldin demoda “Bepul boshlash, menyuni saqlash” tugmasini bosing."
+    "deletionOn": "Bu demo, shuning uchun biz uni saqlab qolmaymiz: {date} kuni uni ham, siz yuklagan menyuni ham oʻchirib tashlaymiz. Menyungizni saqlab qolish uchun u oʻchirilishidan oldin demoda “Bepul boshlash” tugmasini bosing.",
+    "deletionWeek": "Bu demo, shuning uchun biz uni saqlab qolmaymiz: 7 kundan keyin uni ham, siz yuklagan menyuni ham oʻchirib tashlaymiz. Menyungizni saqlab qolish uchun u oʻchirilishidan oldin demoda “Bepul boshlash” tugmasini bosing."
   },
   "demoFollowup": {
     "subject": "HatchGrab xizmatini sinab koʻrganingiz uchun rahmat",
@@ -7218,18 +7260,11 @@
     "stop": "“stop” deb javob yozsangiz, sizga boshqa xat yubormayman."
   },
   "demoWalk": {
-    "paymentPanel": "Mijozlar shu yerda toʻlaydi",
     "defaultName": "Aziz",
-    "thatsIt": "Bor-yoʻgʻi shu",
-    "startFree": "{months, plural, =0 {Bepul boshlash, menyuni saqlash} one {# oy bepul boshlash, menyuni saqlash} other {# oy bepul boshlash, menyuni saqlash}}",
     "tryAnother": "Yana bir buyurtma berib koʻrish",
-    "barOrder": "Buyurtma bering",
-    "barArrives": "Uni ish panelingizda koʻring",
-    "barReady": "Tayyor deb belgilang",
     "phoneLabel": "Mijoz telefoni",
     "kitchenLabel": "Ish panelingiz",
     "phoneReadyTitle": "Buyurtma tayyor",
-    "bandStart": "Bepul boshlash, menyuni saqlash",
     "orderAgain": "Yana buyurtma berish",
     "loading": "Demongiz tayyorlanmoqda…",
     "goneTitle": "Bu demo tugadi",
@@ -7237,8 +7272,6 @@
     "failed": "Nimadir xato ketdi. Qaytadan urinib koʻring.",
     "backToMenu": "Menyuga qaytish",
     "namePlaceholder": "Aziz",
-    "noOrders": "Hozircha buyurtmalar yoʻq",
-    "boardGuide": "Buyurtmangiz shu yerda. Yakunlash uchun {button} tugmasini bosing.",
     "questions": "Savollar bormi?",
     "askTitle": "Savol bering",
     "askPlaceholder": "Savolingiz",
@@ -7246,7 +7279,15 @@
     "askReply": "Elektron pochta orqali javob beraman.",
     "askSent": "Yuborildi. Elektron pochta orqali javob beraman.",
     "endedTitle": "Bu smena yakunlandi",
-    "startNew": "Yangi smenani boshlash"
+    "startNew": "Yangi smenani boshlash",
+    "customerView": "Mijoz",
+    "yourScreen": "Ekraningiz",
+    "bannerStart": "Bepul boshlash →",
+    "systemReady": "Buyurtma tizimingiz tayyor",
+    "startFreeMonths": "{months, plural, =0 {Bepul boshlash} one {Bepul boshlash – # oy bepul} other {Bepul boshlash – # oy bepul}}",
+    "emailLink": "Havolani e-pochtamga yuborish",
+    "linkSent": "Yuborildi",
+    "waitingFirst": "Birinchi buyurtmangiz kutilmoqda"
   },
   "errorPage": {
     "notFoundTitle": "Sahifa topilmadi",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "{period} davri uchun savdo arxivingiz tayyor",
     "body": "{period} davri uchun HatchGrab savdo arxivingiz tayyor. Uni bu yerdan yuklab oling: {link} (havola 7 kun amal qiladi). Nusxasini saqlab qoʻying: baʼzi mamlakatlarda, masalan, Fransiyada, savdo yozuvlarini 10 yil saqlash majburiy. Arxivning raqamli izi: {hash}. Boshqa hech narsa qilishingiz shart emas."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Yordam",
+      "menu": "Menyu"
+    },
+    "hero": {
+      "pillOrdering": "Onlayn buyurtma",
+      "pillSlots": "Olib ketish vaqti",
+      "pillKitchen": "Oshxona nazorati",
+      "subtitle": "Mijozlar oldindan buyurtma beradi va olib ketish vaqtini tanlaydi, siz esa qayerda boʻlmang, hamma narsani nazorat qilasiz.",
+      "devicesLabel": "Mijoz telefonda “Margarita” pitsasiga buyurtma beradi va u oshxonadagi planshetda paydo boʻladi.",
+      "today": "Bugun",
+      "place": "Bozor maydoni",
+      "sides": "Gazaklar",
+      "pizzas": "Pitsalar",
+      "dish": {
+        "garlicBread": "Sarimsoqli non",
+        "pepperoni": "Pepperoni",
+        "veggie": "Sabzavotli",
+        "special": "Maxsus",
+        "fourCheese": "Toʻrt xil pishloq",
+        "margherita": "Margarita"
+      },
+      "desc": {
+        "garlicBread": "Motsarella bilan",
+        "pepperoni": "Achchiq pepperoni, motsarella",
+        "veggie": "Qalampir, piyoz, zaytun",
+        "special": "Vetchina va qoʻziqorin",
+        "fourCheese": "Motsarella, chedder, koʻk pishloq, echki pishlogʻi",
+        "margherita": "Yangi pomidor, motsarella, rayhon"
+      },
+      "photoAlt": "“Margarita” pitsasi",
+      "placed": "Buyurtma berildi ✓"
+    },
+    "strip": {
+      "label": "HatchGrab nima qiladi",
+      "devicesLine": "Telefon, planshet, noutbuk yoki toʻlov terminali",
+      "paidTitle": "Toʻlov bevosita sizga",
+      "paidLine": "Karta toʻlovlari oʻz hisobingizga tushadi",
+      "setupTitle": "Daqiqalarda sozlanadi",
+      "setupLine": "Menyuni suratga oling, buyurtma oling",
+      "offlineLine": "Buyurtma avtomatik toʻxtatiladi",
+      "setupFastTitle": "15 daqiqada sozlanadi",
+      "setupFastLine": "Menyuni suratga oling va buyurtma qabul qilishni boshlang.",
+      "paidUpfrontTitle": "Toʻlov oldindan",
+      "paidUpfrontLine": "Karta toʻlovlari toʻgʻridan-toʻgʻri hisobingizga tushadi.",
+      "orderAheadTitle": "Ochilishdan oldin buyurtmalar",
+      "orderAheadLine": "Mijozlar oldindan buyurtma beradi, shuning uchun birinchi daqiqadanoq ishingiz boʻladi.",
+      "socialTitle": "Ijtimoiy tarmoqlarni avtomatlashtiring",
+      "socialLine": "Har hafta yoki har kuni joylashga tayyor",
+      "whatsappLine": "Siz yoʻldaligingizda javob beradi"
+    },
+    "ordering": {
+      "eyebrow": "Yoʻldagi hayot uchun",
+      "heading": "Restoranlar uchun emas, <o>fudtraklar</o> uchun yaratilgan.",
+      "photoAlt": "Fudtrakning xizmat oynasi oldida navbatda turgan mijozlar",
+      "queuePhotoAlt": "Fudtrakning xizmat oynasi oldida navbatda turgan mijozlar"
+    },
+    "does": {
+      "heading": "<o>Mijozlaringiz</o> uchun <o>buyurtma</o> berishni osonlashtiring.",
+      "subtitle": "Mijozlarga menyuingizni koʻrib chiqish, oldindan buyurtma berish va oʻzlariga qulay olib ketish vaqtini tanlash imkonini bering. HatchGrab mijozlar uchun buyurtma berishni osonlashtiradi va fudtrak egalariga xizmatni silliqroq boshqarishga yordam beradi.",
+      "capacityLine": "Har {mBox} {minutes, plural, one {daqiqada} other {daqiqada}} {nBox} {count, plural, one {ta pitsa} other {ta pitsa}}",
+      "laptop": "Noutbuk",
+      "tablet": "Planshet",
+      "phone": "Telefon",
+      "cardMachine": "Toʻlov terminali",
+      "thisWeek": "shu hafta",
+      "placeStation": "Vokzal koʻchasi",
+      "placeFarmers": "Dehqon bozori",
+      "shareTo": "Ulashish",
+      "question": "“Bugun kechqurun qayerdasiz?”",
+      "reply": "{place}, soat {from} dan {to} gacha. Kutamiz!",
+      "whatsappText": "Savdo joyiga ketayotganingizda yoki mangal yonida turganingizda WhatsApp xabarlaringizga oʻz menyuingiz va jadvalingiz asosida javob beriladi.",
+      "signalLost": "Aloqa yoʻq",
+      "selected": "tanlangan",
+      "full": "toʻlgan"
+    },
+    "chalkboard": {
+      "eyebrow": "60 SONIYADA TEZKOR AYLANTIRISH",
+      "heading": "Hech qayerda roʻyxatdan oʻtmasdan menyuingizni jonli koʻring.",
+      "subtitle": "Taomlarni birma-bir yozmang. Menyuingiz suratini shu yerga tashlang.",
+      "dropLead": "Menyu suratini shu yerga sudrab olib keling",
+      "boardTitle": "MENYU",
+      "cardTitle": "Sizning menyuingiz",
+      "photoLabel": "SURAT",
+      "cameraLabel": "Telefon boʻr taxtani suratga oladi va uni mijozlar buyurtma bera oladigan menyu sifatida koʻrsatadi",
+      "dish": {
+        "burger": "Klassik burger",
+        "fries": "Qoʻshimchali fri",
+        "tacos": "Uchta tako",
+        "cornDog": "Korn-dog",
+        "wrap": "Hallumili lavash",
+        "onionRings": "Piyoz halqalari",
+        "churros": "Mini churros",
+        "milkshake": "Sutli kokteyl"
+      }
+    },
+    "choosePhoto": "Surat tanlash",
+    "closing": {
+      "heading": "<o>Oʻz menyuingiz</o> bilan sinab koʻring",
+      "line": "Menyuingiz qanday ishlashini 60 soniyadan kamroq vaqtda koʻring. Roʻyxatdan oʻtish shart emas. Karta kerak emas.",
+      "question": "Savolingiz bormi?",
+      "questionLink": "Bizga xabar yuboring"
+    },
+    "upload": {
+      "lead": "60 soniyadan kamroq vaqtda uni buyurtma sahifasi sifatida koʻring.",
+      "modePhoto": "Surat yoki PDF",
+      "modePaste": "Matn joylash",
+      "modeLabel": "Menyuni qanday qoʻshish",
+      "dragHere": "yoki shu yerga sudrang",
+      "pastePlaceholder": "Menyuingizni shu yerga joylang — taomlar va narxlar",
+      "privacy": "Maxfiylik siyosati"
+    },
+    "more": {
+      "eyebrow": "Kerakli boshqa hamma narsa",
+      "heading": "Oddiy onlayn buyurtmadan <o>koʻproq.</o>",
+      "line": "Zaxira, tadbirlar, xodimlar va hujjatlar — barchasi bir joyda.",
+      "stockTitle": "Zaxira nazorati",
+      "stockText": "Sonini belgilang. Taom tugagach, mijozlar uni buyurtma qila olmaydi.",
+      "dealsTitle": "Kombo va qoʻshimchalar",
+      "dealsText": "Taomlarni toʻplamga birlashtiring va buyurtma chogʻida qoʻshimchalar taklif qiling.",
+      "eventsTitle": "Festival narxlari va shaxsiy tadbirlar",
+      "eventsText": "Festivallar uchun oʻz narxlaringizni belgilang. Shaxsiy tadbirlarga alohida buyurtma havolasi va QR-kod bering.",
+      "printingTitle": "Oshxona cheklarini chop etish",
+      "printingText": "Buyurtmalarni oʻz Bluetooth yoki simli printeringizda chop eting.",
+      "staffText": "Har kimning oʻz logini bor. Barcha ekranlar sinxron ishlaydi.",
+      "profitTitle": "Foyda va hisobotlar",
+      "profitText": "Har bir savdo joyida qancha ishlaganingizni koʻring. Hisobotlar buxgalteringiz uchun tayyor.",
+      "importsTitle": "Jadvalni avtomatik import qilish",
+      "importsText": "Sanalar saytingizdami? Biz ularni topib, import qilamiz, ikki marta kiritishingiz shart emas. Siz faqat tasdiqlaysiz.",
+      "certificatesTitle": "Sertifikatlar va eslatmalar",
+      "certificatesText": "Sertifikatlaringizni bir joyda saqlang. Muddati tugashidan oldin eslatma oling va ularni festival tashkilotchilariga bir bosishda yuboring.",
+      "link": "Barcha imkoniyatlar →"
+    },
+    "features": {
+      "trialNote": "{months, plural, one {🎁 # oylik bepul sinov davriga hamma narsa kiradi.} other {🎁 # oylik bepul sinov davriga hamma narsa kiradi.}}",
+      "trialLine": "{months, plural, one {# oylik bepul sinov davriga hamma narsa kiradi.} other {# oylik bepul sinov davriga hamma narsa kiradi.}}",
+      "perMonth": "oyiga",
+      "soon": "Tez orada",
+      "hint": "Nima qilishini koʻrish uchun imkoniyatni bosing.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Messenger va Instagram javoblari"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Hamma narsani # oy bepul sinab koʻring. Keyin oʻzingizga mos tarifni tanlang.} other {Hamma narsani # oy bepul sinab koʻring. Keyin oʻzingizga mos tarifni tanlang.}}",
+      "noCard": "Boshlash uchun karta kerak emas."
+    },
+    "testimonial": {
+      "quoted": "“{quote}”"
+    }
   }
 }

@@ -66,6 +66,7 @@
   "noEventSelected": "Aucun événement sélectionné",
   "selectEvent": "Choisir un événement",
   "futureEventSelected": "Événement du {date} sélectionné. Les commandes apparaîtront sur l’écran des commandes à l’ouverture de l’événement.",
+  "futureEventNote": "Événement à venir sélectionné. Les commandes apparaîtront sur l’écran des commandes à l’ouverture de l’événement.",
   "todayNotOpen": "Événement du jour — pas encore ouvert aux commandes. Les commandes seront mises en attente et visibles à l’ouverture de l’événement.",
   "eventEnded": "Cet événement est terminé — vous ajoutez une commande après la fermeture. Vérifiez que vous avez sélectionné le bon événement.",
   "loadingMenu": "Chargement de la carte…",

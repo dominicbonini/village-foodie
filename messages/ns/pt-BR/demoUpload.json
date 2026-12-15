@@ -52,10 +52,14 @@
     "fileTypes": "Imagem ou PDF",
     "or": "ou",
     "pasteLabel": "Colar texto do cardápio",
-    "pastePlaceholder": "Cole seu cardápio aqui — nomes dos itens, descrições, preços..."
+    "pastePlaceholder": "Cole seu cardápio aqui — nomes dos itens, descrições, preços...",
+    "addPage": "+ Adicionar página",
+    "page": "Página {n}",
+    "onePage": "1 página",
+    "pages": "{n} páginas",
+    "maxPages": "Até 3 páginas",
+    "removePage": "Remover a página {n}"
   },
   "emailLabel": "Seu e-mail",
-  "emailNote": "Vamos te mandar por e-mail um link para a sua demo e podemos entrar em contato sobre a configuração do HatchGrab. <link>Política de privacidade</link>",
-  "marketing": "Quero receber dicas e novidades do HatchGrab de vez em quando",
   "emailInvalid": "Informe um e-mail válido."
 }

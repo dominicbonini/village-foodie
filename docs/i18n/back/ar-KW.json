@@ -13,7 +13,6 @@
  "demoGetStarted.emailPlaceholder": "you@yourfoodtruck.com.kw",
  "demoUpload.emailPlaceholder": "you@yourfoodtruck.com.kw",
  "demoWalk.phoneLabel": "Your customer’s phone  [phone = «al-hatif al-naqqal», mobile phone]",
- "demoWalk.thatsIt": "That’s HatchGrab: customers order on their phone, you see it here, they collect without queuing. Your menu is already set up.  [phone = «al-hatif al-naqqal», mobile phone]",
  "demoWalk.waitingBody": "Order something on the phone. It appears here the moment your customer presses Order.  [phone = «al-hatif al-naqqal», mobile phone]",
  "designEditor.sample.area": "Salmiya",
  "eventPost.setup.phoneWarning": "Best on a computer or iPad — the boxes are small to drag on a phone.  [phone = «al-hatif al-naqqal», mobile phone]",
@@ -51,5 +50,11 @@
  "posterWords.placeSample.nameTown": "Oasis Café, Salmiya",
  "posterWords.placeSample.nameTownBelow": "Oasis Café\nSalmiya",
  "privateEvents.cards.blurb": "Order and pay on your phone. We’ll call your name when it’s ready.  [phone = «al-hatif al-naqqal», mobile phone]",
- "weeklyPost.setup.phoneTip": "Best on a computer or iPad — the boxes are small to drag on a phone.  [phone = «al-hatif al-naqqal», mobile phone]"
+ "weeklyPost.setup.phoneTip": "Best on a computer or iPad — the boxes are small to drag on a phone.  [phone = «al-hatif al-naqqal», mobile phone]",
+ "landingNew.hero.devicesLabel": "A customer orders a Margherita pizza on his mobile phone, and it appears on the tablet in the kitchen.",
+ "landingNew.strip.devicesLine": "The mobile phone, the tablet, the laptop or the payment terminal",
+ "landingNew.ordering.heading": "Designed <o>for food trucks (transliterated),</o> not for restaurants.",
+ "landingNew.does.subtitle": "Give your customers the freedom to browse your menu, order in advance, and choose the collection time that suits them. HatchGrab makes ordering easier for customers and helps food truck (transliterated) owners manage service more smoothly.",
+ "landingNew.does.phone": "The mobile phone",
+ "landingNew.chalkboard.cameraLabel": "A mobile phone photographs the chalkboard and shows it as a menu that customers can order from"
 }

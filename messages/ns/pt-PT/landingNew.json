@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Ajuda",
+    "menu": "Menu"
+  },
+  "hero": {
+    "pillOrdering": "Encomendas online",
+    "pillSlots": "Horas de levantamento",
+    "pillKitchen": "Controlo da cozinha",
+    "subtitle": "Os clientes encomendam com antecedência e escolhem a hora de levantamento, e o controlo continua nas suas mãos, esteja onde estiver.",
+    "devicesLabel": "Um cliente encomenda uma Margherita no telemóvel e a encomenda aparece no tablet da cozinha.",
+    "today": "Hoje",
+    "place": "Praça do Mercado",
+    "sides": "Acompanhamentos",
+    "pizzas": "Pizzas",
+    "dish": {
+      "garlicBread": "Pão de alho",
+      "pepperoni": "Pepperoni",
+      "veggie": "Vegetariana",
+      "special": "Especial",
+      "fourCheese": "Quatro queijos",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "Com mozzarella",
+      "pepperoni": "Pepperoni picante, mozzarella",
+      "veggie": "Pimentos, cebola, azeitonas",
+      "special": "Fiambre e cogumelos",
+      "fourCheese": "Mozzarella, cheddar, queijo azul, cabra",
+      "margherita": "Tomate fresco, mozzarella, manjericão"
+    },
+    "photoAlt": "Pizza Margherita",
+    "placed": "Encomenda feita ✓"
+  },
+  "strip": {
+    "label": "O que a HatchGrab faz",
+    "devicesLine": "Telemóvel, tablet, portátil ou terminal",
+    "paidTitle": "Pago diretamente a si",
+    "paidLine": "Pagamentos com cartão vão para a sua conta",
+    "setupTitle": "Pronto em minutos",
+    "setupLine": "Fotografe a ementa e comece a vender",
+    "offlineLine": "As encomendas pausam automaticamente",
+    "setupFastTitle": "Pronto em 15 minutos",
+    "setupFastLine": "Fotografe a ementa e comece a receber encomendas.",
+    "paidUpfrontTitle": "Pago antecipadamente",
+    "paidUpfrontLine": "Os pagamentos com cartão vão diretamente para a sua conta.",
+    "orderAheadTitle": "Encomendas antes de abrir",
+    "orderAheadLine": "Os clientes encomendam com antecedência, por isso tem trabalho desde o primeiro minuto.",
+    "socialTitle": "Automatize as suas redes sociais",
+    "socialLine": "Pronto a publicar, todas as semanas ou todos os dias",
+    "whatsappLine": "Responde enquanto está na estrada"
+  },
+  "ordering": {
+    "eyebrow": "Para a vida na estrada",
+    "heading": "Feito para <o>food trucks,</o> não para restaurantes.",
+    "photoAlt": "Clientes em fila à janela de atendimento de um food truck",
+    "queuePhotoAlt": "Clientes em fila à janela de atendimento de um food truck"
+  },
+  "does": {
+    "heading": "Torne as <o>encomendas</o> simples para os seus <o>clientes.</o>",
+    "subtitle": "Dê aos clientes a liberdade de ver a sua ementa, fazer encomendas com antecedência e escolher a hora de levantamento que lhes dá jeito. A HatchGrab facilita as encomendas aos clientes e ajuda os donos de food trucks a gerir o serviço com mais tranquilidade.",
+    "capacityLine": "{nBox} {count, plural, one {pizza} many {pizzas} other {pizzas}} a cada {mBox} {minutes, plural, one {minuto} many {minutos} other {minutos}}",
+    "laptop": "Portátil",
+    "tablet": "Tablet",
+    "phone": "Telemóvel",
+    "cardMachine": "Terminal de pagamento",
+    "thisWeek": "esta semana",
+    "placeStation": "Avenida da Estação",
+    "placeFarmers": "Mercado dos Produtores",
+    "shareTo": "Partilhar em",
+    "question": "«Onde estão hoje à noite?»",
+    "reply": "{place}, das {from} às {to}. Até lá!",
+    "whatsappText": "O seu WhatsApp responde enquanto conduz até ao local ou está à grelha, com base na sua ementa e na sua agenda.",
+    "signalLost": "Sem rede",
+    "selected": "selecionada",
+    "full": "cheia"
+  },
+  "chalkboard": {
+    "eyebrow": "CONVERSÃO INSTANTÂNEA EM 60 SEGUNDOS",
+    "heading": "Veja a sua ementa a funcionar antes de se registar em seja o que for.",
+    "subtitle": "Não escreva os pratos um a um. Largue aqui uma foto da sua ementa.",
+    "dropLead": "Arraste para aqui a foto da sua ementa",
+    "boardTitle": "EMENTA",
+    "cardTitle": "A sua ementa",
+    "photoLabel": "FOTO",
+    "cameraLabel": "Um telemóvel fotografa o quadro e mostra-o como uma ementa onde os clientes podem encomendar",
+    "dish": {
+      "burger": "Hambúrguer clássico",
+      "fries": "Batatas especiais",
+      "tacos": "Trio de tacos",
+      "cornDog": "Corn dog",
+      "wrap": "Wrap de halloumi",
+      "onionRings": "Anéis de cebola",
+      "churros": "Mini churros",
+      "milkshake": "Batido"
+    }
+  },
+  "choosePhoto": "Escolher foto",
+  "closing": {
+    "heading": "Experimente com a sua <o>própria ementa</o>",
+    "line": "Veja a sua ementa a funcionar em menos de 60 segundos. Sem registo. Sem cartão.",
+    "question": "Tem alguma dúvida?",
+    "questionLink": "Envie-nos uma mensagem"
+  },
+  "upload": {
+    "lead": "Veja-a como página de encomendas em menos de 60 segundos.",
+    "modePhoto": "Foto ou PDF",
+    "modePaste": "Colar texto",
+    "modeLabel": "Como adicionar a sua ementa",
+    "dragHere": "ou arraste-a para aqui",
+    "pastePlaceholder": "Cole aqui a sua ementa — pratos e preços",
+    "privacy": "Política de privacidade"
+  },
+  "more": {
+    "eyebrow": "Tudo o mais de que precisa",
+    "heading": "<o>Muito mais</o> do que encomendas online.",
+    "line": "Stock, eventos, equipa e papelada, tudo num só lugar.",
+    "stockTitle": "Controlo de stock",
+    "stockText": "Defina uma quantidade. Quando um prato esgota, os clientes já não o podem encomendar.",
+    "dealsTitle": "Menus e extras",
+    "dealsText": "Junte pratos em menus e ofereça extras no pagamento.",
+    "eventsTitle": "Preços de festival e eventos privados",
+    "eventsText": "Defina os seus próprios preços para festivais. Dê a cada evento privado um link de encomenda e um código QR próprios.",
+    "printingTitle": "Impressão de talões",
+    "printingText": "Imprima as encomendas na sua impressora Bluetooth ou com cabo.",
+    "staffText": "Cada pessoa tem o seu próprio acesso. Todos os ecrãs ficam sincronizados.",
+    "profitTitle": "Lucro e relatórios",
+    "profitText": "Veja quanto ganhou em cada local. Relatórios prontos para o seu contabilista.",
+    "importsTitle": "Importação automática da agenda",
+    "importsText": "Tem datas no seu site? Nós encontramo-las e importamo-las, para não as escrever duas vezes. Só tem de aprovar.",
+    "certificatesTitle": "Certificados e lembretes",
+    "certificatesText": "Guarde os seus certificados num só lugar. Receba lembretes antes de expirarem e envie-os aos organizadores de festivais com um toque.",
+    "link": "Ver todas as funcionalidades →"
+  },
+  "features": {
+    "trialNote": "🎁 O seu teste gratuito de {months, plural, one {# mês} many {# meses} other {# meses}} inclui tudo.",
+    "trialLine": "O seu teste gratuito de {months, plural, one {# mês} many {# meses} other {# meses}} inclui tudo.",
+    "perMonth": "por mês",
+    "soon": "Em breve",
+    "hint": "Toque numa funcionalidade para ver o que faz.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Messenger e Instagram: respostas"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Experimente tudo grátis durante # mês. Depois escolha o plano que mais lhe convém.} many {Experimente tudo grátis durante # meses. Depois escolha o plano que mais lhe convém.} other {Experimente tudo grátis durante # meses. Depois escolha o plano que mais lhe convém.}}",
+    "noCard": "Não precisa de cartão para começar."
+  },
+  "testimonial": {
+    "quoted": "«{quote}»"
+  }
+}

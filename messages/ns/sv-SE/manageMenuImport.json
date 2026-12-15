@@ -112,7 +112,15 @@
     "addCategory": "+ Lägg till kategori",
     "ready": "{count, plural, one {# artikel} other {# artiklar}} redo att läggas till. Avmarkera dem du inte vill ha.",
     "noPriceBody": "Ange ett pris för var och en eller markera den som gratis — annars går den live för {zero}. Du kan inte fortsätta förrän detta är ordnat.",
-    "incomplete": "Ange ett namn för att lägga till artikeln — tomma rader importeras inte."
+    "incomplete": "Ange ett namn för att lägga till artikeln — tomma rader importeras inte.",
+    "alreadyOnMenu": "Finns redan på din meny",
+    "leftOut": "{count, plural, one {# artikel utelämnad} other {# artiklar utelämnade}}",
+    "show": "Visa",
+    "hide": "Dölj",
+    "newPrice": "nytt pris {price}",
+    "updatePrice": "Uppdatera priset",
+    "newCategory": "ny",
+    "similarTo": "Liknar {name} på din meny"
   },
   "extras": {
     "introSetup": "Vissa rätter kan läggas upp som <b>en anpassningsbar artikel</b> eller behållas som <b>separata rätter</b>. Välj hur var och en ska visas. Du kan ändra detta senare.",

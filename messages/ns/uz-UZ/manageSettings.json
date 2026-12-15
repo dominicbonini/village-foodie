@@ -205,6 +205,7 @@
     "view": "QR-kodni koʻrish",
     "lockedTitle": "Fudtrakingiz uchun brendli kodlar oʻchirilgan",
     "lockedBody": "Fudtrakingiz uchun brendli kodlar oʻchirilgan. Standart QR-kodingiz mijozlar uchun xuddi shunday ishlaydi — farqi faqat oʻrtadagi logotipda.",
+    "planLockedNote": "Avval chop etgan kodlaringiz ishlashda davom etadi — ular oʻsha buyurtma sahifasini ochadi.",
     "imageAlt": "Buyurtma QR-kodi",
     "download": "PNG yuklab olish",
     "buildFailed": "Hozir buni yaratib boʻlmadi. Birozdan soʻng qayta urinib koʻring.",

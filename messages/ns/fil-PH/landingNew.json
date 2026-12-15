@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Tulong",
+    "menu": "Menu"
+  },
+  "hero": {
+    "pillOrdering": "Online na pag-order",
+    "pillSlots": "Oras ng pick-up",
+    "pillKitchen": "Kontrol sa kusina",
+    "subtitle": "Hayaang mag-pre-order ang customers, pumili ng oras ng pick-up, at manatili kang may kontrol — nasaan ka man.",
+    "devicesLabel": "Umo-order ang isang customer ng Margherita sa phone niya at lumalabas ito sa tablet sa kusina.",
+    "today": "Ngayon",
+    "place": "Plaza Rizal",
+    "sides": "Sides",
+    "pizzas": "Mga pizza",
+    "dish": {
+      "garlicBread": "Garlic bread",
+      "pepperoni": "Pepperoni",
+      "veggie": "Gulay",
+      "special": "Espesyal",
+      "fourCheese": "Apat na keso",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "May mozzarella",
+      "pepperoni": "Maanghang na pepperoni, mozzarella",
+      "veggie": "Bell pepper, sibuyas, olibo",
+      "special": "Ham at kabute",
+      "fourCheese": "Mozzarella, cheddar, blue cheese, keso ng kambing",
+      "margherita": "Sariwang kamatis, mozzarella, basil"
+    },
+    "photoAlt": "Pizza Margherita",
+    "placed": "Na-place na ang order ✓"
+  },
+  "strip": {
+    "label": "Ano ang ginagawa ng HatchGrab",
+    "devicesLine": "Phone, tablet, laptop o card reader",
+    "paidTitle": "Bayad diretso sa iyo",
+    "paidLine": "Card payments, diretso sa account mo",
+    "setupTitle": "Handa sa ilang minuto",
+    "setupLine": "Kunan ang menu, tumanggap na ng order",
+    "offlineLine": "Kusang napa-pause ang ordering",
+    "setupFastTitle": "Handa sa 15 minuto",
+    "setupFastLine": "Kunan ang menu mo at magsimulang tumanggap ng order.",
+    "paidUpfrontTitle": "Bayad nang maaga",
+    "paidUpfrontLine": "Diretso sa account mo ang card payments.",
+    "orderAheadTitle": "May order na bago ka magbukas",
+    "orderAheadLine": "Nag-o-order nang maaga ang mga customer, kaya busy ka na mula sa unang minuto.",
+    "socialTitle": "I-automate ang social media mo",
+    "socialLine": "Handa nang i-post, linggo-linggo o araw-araw",
+    "whatsappLine": "Sumasagot habang nasa biyahe ka"
+  },
+  "ordering": {
+    "eyebrow": "Para sa buhay sa kalsada",
+    "heading": "Ginawa para sa <o>food truck,</o> hindi para sa restaurant.",
+    "photoAlt": "Mga customer na nakapila sa serving window ng isang food truck",
+    "queuePhotoAlt": "Mga customer na nakapila sa serving window ng isang food truck"
+  },
+  "does": {
+    "heading": "Gawing simple ang <o>pag-order</o> para sa <o>customers mo.</o>",
+    "subtitle": "Bigyan ang customers ng kalayaang tumingin sa menu mo, mag-order nang maaga at pumili ng oras ng pick-up na swak sa kanila. Pinapadali ng HatchGrab ang pag-order para sa customers at tinutulungan ang mga may-ari ng food truck na mas maayos na patakbuhin ang serbisyo.",
+    "capacityLine": "{nBox} {count, plural, one {pizza} other {pizza}} kada {mBox} {minutes, plural, one {minuto} other {minuto}}",
+    "laptop": "Laptop",
+    "tablet": "Tablet",
+    "phone": "Phone",
+    "cardMachine": "Card reader",
+    "thisWeek": "ngayong linggo",
+    "placeStation": "Kalye Estasyon",
+    "placeFarmers": "Palengke ng Magsasaka",
+    "shareTo": "I-share sa",
+    "question": "“Saan kayo mamayang gabi?”",
+    "reply": "{place}, {from} hanggang {to}. Kita-kits!",
+    "whatsappText": "Nasasagot ang WhatsApp mo habang nagmamaneho ka papunta sa pwesto o nasa grill ka, gamit ang sarili mong menu at schedule.",
+    "signalLost": "Nawalan ng signal",
+    "selected": "napili",
+    "full": "puno"
+  },
+  "chalkboard": {
+    "eyebrow": "INSTANT NA PAG-CONVERT SA 60 SEGUNDO",
+    "heading": "Makita nang live ang menu mo bago ka mag-sign up sa kahit ano.",
+    "subtitle": "Huwag nang i-type isa-isa ang mga pagkain. I-drop dito mismo ang litrato ng menu mo.",
+    "dropLead": "I-drag dito ang litrato ng menu mo",
+    "boardTitle": "MENU",
+    "cardTitle": "Ang menu mo",
+    "photoLabel": "LITRATO",
+    "cameraLabel": "Kinukunan ng phone ng litrato ang chalkboard at ipinapakita ito bilang menu na puwedeng orderan ng customers",
+    "dish": {
+      "burger": "Klasikong Burger",
+      "fries": "Loaded na Fries",
+      "tacos": "Tatlong Taco",
+      "cornDog": "Corn Dog",
+      "wrap": "Wrap na Halloumi",
+      "onionRings": "Onion Rings",
+      "churros": "Mini Churros",
+      "milkshake": "Milkshake"
+    }
+  },
+  "choosePhoto": "Pumili ng litrato",
+  "closing": {
+    "heading": "Subukan gamit ang <o>sarili mong menu</o>",
+    "line": "Makitang gumagana ang menu mo sa loob ng wala pang 60 segundo. Walang sign-up. Walang card.",
+    "question": "May tanong ka?",
+    "questionLink": "Magpadala ng message"
+  },
+  "upload": {
+    "lead": "Makita ito bilang ordering page sa loob ng wala pang 60 segundo.",
+    "modePhoto": "Litrato o PDF",
+    "modePaste": "I-paste ang text",
+    "modeLabel": "Paano idagdag ang menu mo",
+    "dragHere": "o i-drag ito dito",
+    "pastePlaceholder": "I-paste dito ang menu mo — mga pagkain at presyo",
+    "privacy": "Patakaran sa Privacy"
+  },
+  "more": {
+    "eyebrow": "Lahat ng iba pang kailangan mo",
+    "heading": "<o>Higit pa</o> sa online ordering.",
+    "line": "Stock, events, staff at papeles, lahat sa iisang lugar.",
+    "stockTitle": "Kontrol sa stock",
+    "stockText": "Mag-set ng bilang. Kapag sold out na ang pagkain, hindi na ito mao-order ng mga customer.",
+    "dealsTitle": "Combo meals at add-ons",
+    "dealsText": "Pagsamahin ang mga pagkain at mag-alok ng extras sa checkout.",
+    "eventsTitle": "Presyong pang-festival at private events",
+    "eventsText": "Mag-set ng sariling presyo para sa festivals. Bigyan ang private events ng sariling order link at QR code.",
+    "printingTitle": "Pag-print ng ticket",
+    "printingText": "I-print ang mga order sa sarili mong Bluetooth o wired na printer.",
+    "staffText": "May sariling login ang bawat isa. Naka-sync ang bawat screen.",
+    "profitTitle": "Tubo at reports",
+    "profitText": "Tingnan kung magkano ang kinita mo sa bawat pwesto. Handa ang reports para sa accountant mo.",
+    "importsTitle": "Automatic na pag-import ng schedule",
+    "importsText": "Nasa website mo ang mga petsa? Hahanapin at ii-import namin ang mga ito, kaya hindi mo na ita-type ulit. I-approve mo na lang.",
+    "certificatesTitle": "Mga certificate at paalala",
+    "certificatesText": "Itago ang mga certificate mo sa iisang lugar. Mapapaalalahanan ka bago mag-expire ang mga ito, at maipapadala mo sa festival organizers sa isang tap.",
+    "link": "Tingnan ang lahat ng feature →"
+  },
+  "features": {
+    "trialNote": "{months, plural, one {🎁 Kasama ang lahat sa # buwang free trial mo.} other {🎁 Kasama ang lahat sa # buwang free trial mo.}}",
+    "trialLine": "{months, plural, one {Kasama ang lahat sa # buwang free trial mo.} other {Kasama ang lahat sa # buwang free trial mo.}}",
+    "perMonth": "kada buwan",
+    "soon": "Parating",
+    "hint": "I-tap ang isang feature para makita kung ano ang ginagawa nito.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Messenger at Instagram replies"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Subukan ang lahat nang libre sa loob ng # buwan. Pagkatapos, piliin ang plan na bagay sa iyo.} other {Subukan ang lahat nang libre sa loob ng # buwan. Pagkatapos, piliin ang plan na bagay sa iyo.}}",
+    "noCard": "Hindi kailangan ng card para magsimula."
+  },
+  "testimonial": {
+    "quoted": "“{quote}”"
+  }
+}

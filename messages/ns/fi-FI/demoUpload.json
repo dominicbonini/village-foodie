@@ -52,10 +52,14 @@
     "fileTypes": "Kuva tai PDF",
     "or": "tai",
     "pasteLabel": "Liitä ruokalistan teksti",
-    "pastePlaceholder": "Liitä ruokalistasi tähän — tuotteiden nimet, kuvaukset, hinnat..."
+    "pastePlaceholder": "Liitä ruokalistasi tähän — tuotteiden nimet, kuvaukset, hinnat...",
+    "addPage": "+ Lisää sivu",
+    "page": "Sivu {n}",
+    "onePage": "1 sivu",
+    "pages": "{n} sivua",
+    "maxPages": "Enintään 3 sivua",
+    "removePage": "Poista sivu {n}"
   },
   "emailLabel": "Sähköpostisi",
-  "emailNote": "Lähetämme sinulle sähköpostitse linkin demoosi ja saatamme ottaa sinuun yhteyttä HatchGrabin käyttöönotosta. <link>Tietosuojaseloste</link>",
-  "marketing": "Lähetä minulle silloin tällöin vinkkejä ja uutisia HatchGrabilta",
   "emailInvalid": "Anna kelvollinen sähköpostiosoite."
 }

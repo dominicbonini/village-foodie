@@ -205,6 +205,7 @@
     "view": "Peržiūrėti QR kodą",
     "lockedTitle": "Jūsų food truck firminiai kodai išjungti",
     "lockedBody": "Jūsų food truck firminiai kodai išjungti. Jūsų standartinis QR kodas klientams veikia lygiai taip pat – skiriasi tik logotipas viduryje.",
+    "planLockedNote": "Jau atspausdinti kodai ir toliau veikia – jie atidaro tą patį užsakymų puslapį.",
     "imageAlt": "Užsakymų QR kodas",
     "download": "Atsisiųsti PNG",
     "buildFailed": "Šiuo metu nepavyko jo sukurti. Netrukus bandykite dar kartą.",

@@ -232,6 +232,12 @@
       "bookmark": "Vale la pena guardarlo en marcadores. Funciona en cualquier dispositivo."
     }
   },
+  "emailOperatorWelcome": {
+    "noPassword": "¿Olvidaste la contraseña temporal? Usa “{forgot}” en la página de inicio de sesión.",
+    "step1": "Revisa tu menú y los alérgenos.",
+    "step2": "Agrega cuándo y dónde vendes.",
+    "step3": "Descarga la app de HatchGrab para tu tableta o celular: {stores}"
+  },
   "errorsOnboarding": {
     "phone_invalid": "{withName, select, yes {Ingresa un número de teléfono válido ({name})} other {Ingresa un número de teléfono válido}}{withExample, select, yes { (p. ej., {example})} other {}}.",
     "email_invalid": "Ingresa una dirección de correo válida.",
@@ -989,21 +995,87 @@
   },
   "demoLinkEmail": {
     "intro": "Aquí tienes el enlace a la demo que creamos con tu menú. Haz un pedido como uno de tus clientes y mira cómo llega a tu panel. No hace falta iniciar sesión: solo tienes que tocarlo.",
-    "deletion": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con el menú que subiste, el {date}. Para conservar tu menú, toca “Empezar gratis y conservar mi menú” en la demo antes de que se elimine.",
-    "deletionSoon": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con el menú que subiste, en 24 horas. Para conservar tu menú, toca “Empezar gratis y conservar mi menú” en la demo antes de que se elimine."
+    "deletionOn": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con el menú que subiste, el {date}. Para conservar tu menú, toca “Empezar gratis” en la demo antes de que se elimine.",
+    "deletionWeek": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con el menú que subiste, en 7 días. Para conservar tu menú, toca “Empezar gratis” en la demo antes de que se elimine."
   },
   "demoWalk": {
-    "startFree": "{months, plural, =0 {Empezar gratis y conservar mi menú} one {Empezar gratis durante # mes y conservar mi menú} many {Empezar gratis durante # de meses y conservar mi menú} other {Empezar gratis durante # meses y conservar mi menú}}",
-    "bandStart": "Empezar gratis y conservar mi menú",
     "backToMenu": "Volver al menú",
     "phoneLabel": "Celular del cliente",
-    "thatsIt": "¡Listo!",
-    "failed": "Algo salió mal. Inténtalo de nuevo.",
-    "noOrders": "Todavía no hay pedidos"
+    "failed": "Algo salió mal. Inténtalo de nuevo."
   },
   "planNames": {
     "trial": {
       "name": "Prueba gratis"
+    }
+  },
+  "landingNew": {
+    "hero": {
+      "devicesLabel": "Un cliente pide una pizza margarita en su celular y el pedido aparece en la tablet de la cocina.",
+      "place": "Plaza Principal"
+    },
+    "strip": {
+      "devicesLine": "Celular, tablet, laptop o terminal",
+      "setupLine": "Tómale una foto a tu menú y recibe pedidos",
+      "setupFastLine": "Tómale una foto a tu menú y empieza a recibir pedidos."
+    },
+    "ordering": {
+      "photoAlt": "Clientes haciendo fila en la ventanilla de un food truck",
+      "queuePhotoAlt": "Clientes haciendo fila en la ventanilla de un food truck"
+    },
+    "does": {
+      "subtitle": "Dales a tus clientes la libertad de ver tu menú, hacer pedidos anticipados y elegir la hora de recogida que más les convenga. HatchGrab les facilita los pedidos a los clientes y ayuda a los dueños de food trucks a llevar el servicio con más fluidez.",
+      "laptop": "Laptop",
+      "phone": "Celular",
+      "cardMachine": "Terminal",
+      "question": "“¿Dónde están esta noche?”",
+      "whatsappText": "Tu WhatsApp responde mientras manejas hacia tu ubicación o estás en la plancha, con tu propio menú y tu agenda.",
+      "signalLost": "Sin señal"
+    },
+    "chalkboard": {
+      "eyebrow": "DE FOTO A MENÚ EN 60 SEGUNDOS",
+      "heading": "Mira tu menú funcionando antes de registrarte en nada.",
+      "subtitle": "No escribas los platillos uno por uno. Suelta aquí mismo una foto de tu menú.",
+      "dropLead": "Arrastra aquí la foto de tu menú",
+      "boardTitle": "MENÚ",
+      "cardTitle": "Tu menú",
+      "cameraLabel": "Un celular le toma una foto al pizarrón y lo muestra como un menú desde el que los clientes pueden pedir",
+      "dish": {
+        "burger": "Hamburguesa clásica",
+        "fries": "Papas cargadas",
+        "milkshake": "Malteada"
+      }
+    },
+    "closing": {
+      "heading": "Pruébalo con tu <o>propio menú</o>",
+      "line": "Mira tu menú funcionando en menos de 60 segundos. Sin registro. Sin tarjeta."
+    },
+    "upload": {
+      "lead": "Míralo como página de pedidos en menos de 60 segundos.",
+      "modeLabel": "Cómo agregar tu menú",
+      "dragHere": "o arrástralo aquí",
+      "pastePlaceholder": "Pega aquí tu menú: platillos y precios"
+    },
+    "more": {
+      "line": "Stock, eventos, equipo y papeleo, todo en un solo lugar.",
+      "dealsTitle": "Combos y extras",
+      "dealsText": "Agrupa platillos en combos y ofrece extras al pagar.",
+      "profitTitle": "Ganancias y reportes",
+      "profitText": "Mira cuánto ganaste en cada ubicación. Reportes listos para tu contador.",
+      "stockText": "Fija una cantidad. Cuando un platillo se agota, ya no se puede pedir.",
+      "certificatesText": "Guarda tus certificados en un solo lugar. Te avisamos antes de que venzan y puedes enviarlos a los organizadores de festivales con un toque."
+    }
+  },
+  "emailOperator": {
+    "emptySchedule": {
+      "subject": "No hay próximos eventos para {truck}",
+      "hiName": "Hola, {name}:",
+      "intro": "Revisamos tu agenda, pero no encontramos ningún próximo evento.",
+      "twoWays": "Si tienes fechas próximas, puedes agregarlas de dos maneras:",
+      "importWay": "<b>{import}</b>: sube una foto o un PDF, o pega el texto de tu agenda",
+      "manualWay": "<b>{add}</b>: agrega tus fechas una por una",
+      "cta": "Ir a tu agenda →",
+      "breakLine": "Si estás tomando un descanso, no hay problema: volveremos a revisar en un par de semanas.",
+      "textLink": "Puedes agregar eventos aquí: {url}"
     }
   }
 }

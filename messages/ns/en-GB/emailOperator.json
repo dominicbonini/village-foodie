@@ -21,5 +21,16 @@
     "signoff": "— The HatchGrab team · hatchgrab.com",
     "unknownVenue": "Unknown venue",
     "text": "Hi there,\n\nWe found {n, plural, one {{count} new event} other {{count} new events}} on your schedule that need your approval:\n\n{list}\n\nReview them at: {url}\n\nOnce you approve them they'll go live on the map.\n\n— The HatchGrab team"
+  },
+  "emptySchedule": {
+    "subject": "No upcoming events showing for {truck}",
+    "hiName": "Hi {name},",
+    "intro": "We checked your schedule but couldn't find any upcoming events listed.",
+    "twoWays": "If you've got dates coming up, you can add them in two ways:",
+    "importWay": "<b>{import}</b> — upload a photo, PDF, or paste your schedule text",
+    "manualWay": "<b>{add}</b> — add your dates one at a time",
+    "cta": "Go to your schedule →",
+    "breakLine": "If you're taking a break that's completely fine — we'll check again in a couple of weeks.",
+    "textLink": "You can add events at: {url}"
   }
 }

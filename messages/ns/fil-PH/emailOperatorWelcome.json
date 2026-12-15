@@ -1,0 +1,16 @@
+{
+  "subject": "Handa na ang HatchGrab account mo",
+  "greeting": "Hi,",
+  "ready": "Handa na ang HatchGrab account mo para sa {truck}.",
+  "button": "Mag-log in",
+  "emailLine": "Email: {email}",
+  "passwordLine": "Pansamantalang password: {password}",
+  "choosePassword": "Ikaw ang pipili ng sarili mong password sa una mong pag-log in.",
+  "noPassword": "Nakalimutan ang pansamantalang password? Gamitin ang “{forgot}” sa login page.",
+  "next": "Susunod:",
+  "step1": "Tingnan ang menu at allergens mo.",
+  "step2": "Idagdag kung kailan at saan ka nagtitinda.",
+  "step3": "Kunin ang HatchGrab app para sa tablet o phone mo: {stores}",
+  "questions": "May tanong? I-reply mo lang ang email na ito.",
+  "role": "Founder, HatchGrab"
+}

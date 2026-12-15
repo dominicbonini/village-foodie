@@ -21,5 +21,16 @@
     "signoff": "— Timu ya HatchGrab · hatchgrab.com",
     "unknownVenue": "Eneo lisilojulikana",
     "text": "Habari yako,\n\nTumepata {n, plural, one {tukio jipya {count}} other {matukio mapya {count}}} kwenye ratiba yako {n, plural, one {linalohitaji idhini yako} other {yanayohitaji idhini yako}}:\n\n{list}\n\nYakague hapa: {url}\n\nUkishayaidhinisha, yataonekana kwenye ramani.\n\n— Timu ya HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Hakuna matukio yajayo kwa {truck}",
+    "hiName": "Habari {name},",
+    "intro": "Tumeangalia ratiba yako lakini hatukupata matukio yoyote yajayo.",
+    "twoWays": "Kama una tarehe zinazokuja, unaweza kuziongeza kwa njia mbili:",
+    "importWay": "<b>{import}</b> — pakia picha au PDF, au bandika maandishi ya ratiba yako",
+    "manualWay": "<b>{add}</b> — ongeza tarehe zako moja baada ya nyingine",
+    "cta": "Nenda kwenye ratiba yako →",
+    "breakLine": "Kama unapumzika, hakuna shida — tutaangalia tena baada ya wiki chache.",
+    "textLink": "Unaweza kuongeza matukio hapa: {url}"
   }
 }

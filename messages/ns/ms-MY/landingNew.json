@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Bantuan",
+    "menu": "Menu"
+  },
+  "hero": {
+    "pillOrdering": "Pesanan dalam talian",
+    "pillSlots": "Slot masa ambil",
+    "pillKitchen": "Kawalan dapur",
+    "subtitle": "Biar pelanggan membuat pesanan awal, memilih masa ambil dan bantu anda kekal terkawal — di mana sahaja anda berada.",
+    "devicesLabel": "Seorang pelanggan memesan Margherita di telefonnya dan ia muncul pada tablet dapur.",
+    "today": "Hari ini",
+    "place": "Dataran Bandar",
+    "sides": "Hidangan sampingan",
+    "pizzas": "Piza",
+    "dish": {
+      "garlicBread": "Roti Bawang Putih",
+      "pepperoni": "Pepperoni",
+      "veggie": "Sayur-sayuran",
+      "special": "Istimewa",
+      "fourCheese": "Empat Keju",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "Dengan mozzarella",
+      "pepperoni": "Pepperoni pedas, mozzarella",
+      "veggie": "Lada benggala, bawang, buah zaitun",
+      "special": "Ham ayam dan cendawan",
+      "fourCheese": "Mozzarella, cheddar, keju biru, keju kambing",
+      "margherita": "Tomato segar, mozzarella, selasih"
+    },
+    "photoAlt": "Piza Margherita",
+    "placed": "Pesanan dibuat ✓"
+  },
+  "strip": {
+    "label": "Apa yang HatchGrab lakukan",
+    "devicesLine": "Telefon, tablet, komputer riba atau terminal kad",
+    "paidTitle": "Dibayar terus kepada anda",
+    "paidLine": "Bayaran kad masuk ke akaun anda sendiri",
+    "setupTitle": "Sedia dalam beberapa minit",
+    "setupLine": "Ambil gambar menu dan mula terima pesanan",
+    "offlineLine": "Pesanan dihentikan seketika secara automatik",
+    "setupFastTitle": "Sedia dalam 15 minit",
+    "setupFastLine": "Ambil gambar menu dan mula terima pesanan.",
+    "paidUpfrontTitle": "Dibayar dahulu",
+    "paidUpfrontLine": "Bayaran kad terus masuk ke akaun anda.",
+    "orderAheadTitle": "Pesanan sebelum anda buka",
+    "orderAheadLine": "Pelanggan memesan lebih awal, jadi anda sibuk sejak minit pertama.",
+    "socialTitle": "Automatikkan media sosial anda",
+    "socialLine": "Sedia untuk dihantar, setiap minggu atau hari",
+    "whatsappLine": "Membalas semasa anda dalam perjalanan"
+  },
+  "ordering": {
+    "eyebrow": "Untuk kehidupan dalam perjalanan",
+    "heading": "Dibina untuk <o>food truck,</o> bukan restoran.",
+    "photoAlt": "Pelanggan beratur di tingkap layanan food truck",
+    "queuePhotoAlt": "Pelanggan beratur di tingkap layanan food truck"
+  },
+  "does": {
+    "heading": "Jadikan <o>pesanan</o> mudah untuk <o>pelanggan</o> anda.",
+    "subtitle": "Beri pelanggan kebebasan melayari menu anda, membuat pesanan awal dan memilih masa ambil yang sesuai untuk mereka. HatchGrab memudahkan pelanggan membuat pesanan dan membantu pemilik food truck mengurus perniagaan dengan lebih lancar.",
+    "capacityLine": "{nBox} {count, plural, other {piza}} setiap {mBox} {minutes, plural, other {minit}}",
+    "laptop": "Komputer riba",
+    "tablet": "Tablet",
+    "phone": "Telefon",
+    "cardMachine": "Terminal kad",
+    "thisWeek": "minggu ini",
+    "placeStation": "Jalan Stesen",
+    "placeFarmers": "Pasar Tani",
+    "shareTo": "Kongsi ke",
+    "question": "“Malam ini di mana?”",
+    "reply": "{place}, {from} hingga {to}. Jumpa di sana!",
+    "whatsappText": "WhatsApp anda dijawab semasa anda memandu ke tapak niaga atau sibuk di depan dapur, menggunakan menu dan jadual anda sendiri.",
+    "signalLost": "Isyarat hilang",
+    "selected": "dipilih",
+    "full": "penuh"
+  },
+  "chalkboard": {
+    "eyebrow": "PENUKARAN SEGERA 60 SAAT",
+    "heading": "Lihat menu anda beroperasi sebelum mendaftar apa-apa.",
+    "subtitle": "Jangan taip hidangan satu demi satu. Letakkan foto menu anda di sini.",
+    "dropLead": "Seret foto menu anda ke sini",
+    "boardTitle": "MENU",
+    "cardTitle": "Menu anda",
+    "photoLabel": "FOTO",
+    "cameraLabel": "Telefon mengambil gambar papan hitam dan memaparkannya sebagai menu yang boleh dipesan oleh pelanggan",
+    "dish": {
+      "burger": "Burger Klasik",
+      "fries": "Kentang Melimpah",
+      "tacos": "Trio Taco",
+      "cornDog": "Corn Dog",
+      "wrap": "Wrap Halloumi",
+      "onionRings": "Cincin Bawang",
+      "churros": "Churros Mini",
+      "milkshake": "Milkshake"
+    }
+  },
+  "choosePhoto": "Pilih Foto",
+  "closing": {
+    "heading": "Cuba dengan <o>menu anda sendiri</o>",
+    "line": "Lihat menu anda berfungsi dalam masa kurang daripada 60 saat. Tanpa daftar. Tanpa kad.",
+    "question": "Ada soalan?",
+    "questionLink": "Hantar mesej kepada kami"
+  },
+  "upload": {
+    "lead": "Lihat ia sebagai halaman pesanan dalam masa kurang daripada 60 saat.",
+    "modePhoto": "Foto atau PDF",
+    "modePaste": "Tampal teks",
+    "modeLabel": "Cara menambah menu anda",
+    "dragHere": "atau seret ke sini",
+    "pastePlaceholder": "Tampal menu anda di sini — hidangan dan harga",
+    "privacy": "Dasar privasi"
+  },
+  "more": {
+    "eyebrow": "Semua keperluan lain anda",
+    "heading": "<o>Lebih daripada</o> sekadar pesanan dalam talian.",
+    "line": "Stok, acara, kakitangan dan dokumen, semuanya di satu tempat.",
+    "stockTitle": "Kawalan stok",
+    "stockText": "Tetapkan jumlah. Sebaik hidangan habis dijual, pelanggan tidak boleh memesannya.",
+    "dealsTitle": "Set kombo & tambahan",
+    "dealsText": "Gabungkan hidangan dan tawarkan tambahan semasa pembayaran.",
+    "eventsTitle": "Harga festival & acara peribadi",
+    "eventsText": "Tetapkan harga sendiri untuk festival. Beri acara peribadi pautan pesanan dan kod QR tersendiri.",
+    "printingTitle": "Cetakan tiket dapur",
+    "printingText": "Cetak pesanan ke pencetak Bluetooth atau berwayar anda sendiri.",
+    "staffText": "Setiap orang mendapat log masuk sendiri. Setiap skrin sentiasa diselaraskan.",
+    "profitTitle": "Keuntungan & laporan",
+    "profitText": "Lihat pendapatan anda di setiap tapak niaga. Laporan sedia untuk akauntan anda.",
+    "importsTitle": "Import jadual automatik",
+    "importsText": "Tarikh ada di laman web anda? Kami cari dan import, jadi anda tidak perlu menaipnya dua kali. Anda hanya perlu meluluskan.",
+    "certificatesTitle": "Sijil & peringatan",
+    "certificatesText": "Simpan semua sijil anda di satu tempat. Terima peringatan sebelum tamat tempoh, dan hantar kepada penganjur festival dengan satu ketikan.",
+    "link": "Terokai semua ciri →"
+  },
+  "features": {
+    "trialNote": "{months, plural, other {🎁 Percubaan percuma # bulan anda merangkumi semua ciri.}}",
+    "trialLine": "{months, plural, other {Percubaan percuma # bulan anda merangkumi semua ciri.}}",
+    "perMonth": "sebulan",
+    "soon": "Segera",
+    "hint": "Ketik ciri untuk melihat fungsinya.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Balasan Messenger & Instagram"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, other {Cuba semua ciri secara percuma selama # bulan. Kemudian pilih pelan yang sesuai.}}",
+    "noCard": "Tidak perlu kad untuk bermula."
+  },
+  "testimonial": {
+    "quoted": "“{quote}”"
+  }
+}

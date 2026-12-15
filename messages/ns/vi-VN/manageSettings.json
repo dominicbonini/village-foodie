@@ -205,6 +205,7 @@
     "view": "Xem mã QR",
     "lockedTitle": "Mã có logo đang tắt với xe của bạn",
     "lockedBody": "Mã có logo đang tắt với xe của bạn. Mã QR thường hoạt động y hệt với khách — điểm khác duy nhất là logo của bạn ở giữa.",
+    "planLockedNote": "Các mã bạn đã in vẫn hoạt động bình thường — chúng mở cùng một trang đặt món.",
     "imageAlt": "Mã QR đặt món",
     "download": "Tải PNG",
     "buildFailed": "Hiện chưa tạo được. Vui lòng thử lại sau ít phút.",

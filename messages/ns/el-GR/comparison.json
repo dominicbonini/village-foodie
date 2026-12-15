@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "έρχεται σύντομα",
     "fromPlan": "από το πακέτο {plan}",
+    "fromPlanNote": "από το πακέτο {plan}· {note}",
     "perCardPayment": "{fee} ανά πληρωμή με κάρτα",
     "trial": "{months, plural, one {# μήνας} other {# μήνες}} δωρεάν",
     "setupFee": "{price} εφάπαξ",

@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "drīzumā",
     "fromPlan": "sākot no plāna {plan}",
+    "fromPlanNote": "sākot no plāna {plan}; {note}",
     "perCardPayment": "{fee} par karšu maksājumu",
     "trial": "{months, plural, zero {# mēneši} one {# mēnesis} other {# mēneši}} bez maksas",
     "setupFee": "{price} vienreizēji",

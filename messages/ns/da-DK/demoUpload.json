@@ -52,10 +52,14 @@
     "fileTypes": "Billede eller PDF",
     "or": "eller",
     "pasteLabel": "Indsæt menukortets tekst",
-    "pastePlaceholder": "Indsæt dit menukort her – varenavne, beskrivelser, priser…"
+    "pastePlaceholder": "Indsæt dit menukort her – varenavne, beskrivelser, priser…",
+    "addPage": "+ Tilføj side",
+    "page": "Side {n}",
+    "onePage": "1 side",
+    "pages": "{n} sider",
+    "maxPages": "Op til 3 sider",
+    "removePage": "Fjern side {n}"
   },
   "emailLabel": "Din e-mail",
-  "emailNote": "Vi sender dig et link til din demo på e-mail og kontakter dig måske om at sætte HatchGrab op. <link>Privatlivspolitik</link>",
-  "marketing": "Send mig tips og nyheder fra HatchGrab en gang imellem",
   "emailInvalid": "Indtast en gyldig e-mailadresse."
 }

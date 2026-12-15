@@ -66,6 +66,7 @@
   "noEventSelected": "Intet arrangement valgt",
   "selectEvent": "Vælg arrangement",
   "futureEventSelected": "Arrangement valgt: {date}. Bestillingerne vises på bestillingsskærmen, når arrangementet åbner.",
+  "futureEventNote": "Fremtidigt arrangement valgt. Bestillingerne vises på bestillingsskærmen, når arrangementet åbner.",
   "todayNotOpen": "Dagens arrangement — endnu ikke åbent for bestillinger. Bestillingerne sættes i kø og bliver synlige, når du åbner arrangementet.",
   "eventEnded": "Dette arrangement er slut — du tilføjer en bestilling efter lukketid. Sørg for, at du har valgt det rigtige arrangement.",
   "loadingMenu": "Indlæser menukort…",

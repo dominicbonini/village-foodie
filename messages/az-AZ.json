@@ -1747,6 +1747,7 @@
     "noEventSelected": "Tədbir seçilməyib",
     "selectEvent": "Tədbir seçin",
     "futureEventSelected": "Seçilmiş tədbirin tarixi: {date}. Tədbir açılanda sifarişlər sifariş ekranında görünəcək.",
+    "futureEventNote": "Gələcək tədbir seçilib. Tədbir açılanda sifarişlər sifariş ekranında görünəcək.",
     "todayNotOpen": "Bugünkü tədbir — hələ sifarişlər üçün açılmayıb. Sifarişlər sıraya qoyulacaq və tədbiri açdığınız zaman görünəcək.",
     "eventEnded": "Bu tədbir bitib — siz bağlandıqdan sonra sifariş əlavə edirsiniz. Düzgün tədbiri seçdiyinizə əmin olun.",
     "loadingMenu": "Menyu yüklənir…",
@@ -1804,6 +1805,17 @@
       "signoff": "— HatchGrab komandası · hatchgrab.com",
       "unknownVenue": "Naməlum məkan",
       "text": "Salam,\n\nCədvəlinizdə təsdiqinizi tələb edən {n, plural, one {{count} yeni tədbir} other {{count} yeni tədbir}} tapdıq:\n\n{list}\n\nOnlara buradan baxın: {url}\n\nTəsdiqlədikdən sonra tədbirlər xəritədə görünəcək.\n\n— HatchGrab komandası"
+    },
+    "emptySchedule": {
+      "subject": "{truck} üçün qarşıdan gələn tədbir yoxdur",
+      "hiName": "Salam, {name},",
+      "intro": "Cədvəlinizi yoxladıq, lakin qarşıdan gələn tədbir tapmadıq.",
+      "twoWays": "Qarşıda tarixləriniz varsa, onları iki yolla əlavə edə bilərsiniz:",
+      "importWay": "<b>{import}</b> — foto və ya PDF yükləyin, yaxud cədvəlin mətnini yapışdırın",
+      "manualWay": "<b>{add}</b> — tarixlərinizi bir-bir əlavə edin",
+      "cta": "Cədvəlinizə keçin →",
+      "breakLine": "Fasilə verirsinizsə, problem deyil — bir neçə həftədən sonra yenidən yoxlayacağıq.",
+      "textLink": "Tədbirləri burada əlavə edə bilərsiniz: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Satışa başlamağınızı səbirsizliklə gözləyirəm — food truck: {truck}.} other {Food truck-ınızın satışa başlamasını səbirsizliklə gözləyirəm.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "HatchGrab hesabınız hazırdır",
+    "greeting": "Salam!",
+    "ready": "{truck} üçün HatchGrab hesabınız hazırdır.",
+    "button": "Daxil ol",
+    "emailLine": "E-poçt: {email}",
+    "passwordLine": "Müvəqqəti parol: {password}",
+    "choosePassword": "İlk dəfə daxil olanda öz parolunuzu seçəcəksiniz.",
+    "noPassword": "Müvəqqəti parolu unutmusunuz? Giriş səhifəsində “{forgot}” seçimindən istifadə edin.",
+    "next": "Növbəti addımlar:",
+    "step1": "Menyunu və allergenləri yoxlayın.",
+    "step2": "Nə vaxt və harada satış etdiyinizi əlavə edin.",
+    "step3": "Planşet və ya telefonunuz üçün HatchGrab tətbiqini yükləyin: {stores}",
+    "questions": "Sualınız olsa, sadəcə bu məktuba cavab yazın.",
+    "role": "HatchGrab-ın təsisçisi"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Daxil olmamısınız",
     "no_operator_record": "Operator qeydi yoxdur",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Şəkil və ya PDF",
       "or": "və ya",
       "pasteLabel": "Menyu mətnini yapışdır",
-      "pastePlaceholder": "Menyunuzu bura yapışdırın — məhsulların adları, təsvirləri, qiymətləri..."
+      "pastePlaceholder": "Menyunuzu bura yapışdırın — məhsulların adları, təsvirləri, qiymətləri...",
+      "addPage": "+ Səhifə əlavə et",
+      "page": "Səhifə {n}",
+      "onePage": "1 səhifə",
+      "pages": "{n} səhifə",
+      "maxPages": "3 səhifəyə qədər",
+      "removePage": "{n}-ci səhifəni sil"
     },
     "emailLabel": "E-poçtunuz",
-    "emailNote": "Sizə demonuzun linkini e-poçtla göndərəcəyik və HatchGrab-ın quraşdırılması ilə bağlı sizinlə əlaqə saxlaya bilərik. <link>Məxfilik siyasəti</link>",
-    "marketing": "Mənə HatchGrab-dan arabir məsləhətlər və xəbərlər göndərin",
     "emailInvalid": "Zəhmət olmasa, düzgün e-poçt ünvanı daxil edin."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Kateqoriya əlavə et",
       "ready": "{count, plural, one {# məhsul} other {# məhsul}} əlavə edilməyə hazırdır. İstəmədiklərinizin işarəsini götürün.",
       "noPriceBody": "Hər biri üçün qiymət təyin edin və ya pulsuz kimi qeyd edin — əks halda {zero} qiymətlə yayımlanacaq. Bunlar həll olunmayınca davam edə bilməzsiniz.",
-      "incomplete": "Bu məhsulu əlavə etmək üçün ad daxil edin — boş sətirlər idxal edilmir."
+      "incomplete": "Bu məhsulu əlavə etmək üçün ad daxil edin — boş sətirlər idxal edilmir.",
+      "alreadyOnMenu": "Artıq menyunuzdadır",
+      "leftOut": "{count, plural, one {# məhsul əlavə edilmədi} other {# məhsul əlavə edilmədi}}",
+      "show": "Göstər",
+      "hide": "Gizlət",
+      "newPrice": "yeni qiymət {price}",
+      "updatePrice": "Qiyməti yenilə",
+      "newCategory": "yeni",
+      "similarTo": "Menyunuzdakı {name} ilə oxşardır"
     },
     "extras": {
       "introSetup": "Bəzi yeməkləri <b>seçimləri olan bir məhsul</b> kimi qurmaq və ya <b>ayrı yeməklər</b> kimi saxlamaq olar. Hər birinin necə görünəcəyini seçin. Bunu sonra dəyişə bilərsiniz.",
@@ -4140,6 +4180,7 @@
       "view": "QR koda bax",
       "lockedTitle": "Food truck-unuz üçün brendli kodlar söndürülüb",
       "lockedBody": "Food truck-unuz üçün brendli kodlar söndürülüb. Standart QR kodunuz müştərilər üçün tamamilə eyni işləyir — fərq yalnız ortadakı loqonuzdadır.",
+      "planLockedNote": "Artıq çap etdiyiniz kodlar işləməyə davam edir — eyni sifariş səhifəsini açırlar.",
       "imageAlt": "Sifariş QR kodu",
       "download": "PNG yüklə",
       "buildFailed": "Bunu hazırda yaratmaq mümkün olmadı. Bir azdan yenidən cəhd edin.",
@@ -6858,6 +6899,7 @@
       "withNote": "{word}, {note}",
       "soon": "tezliklə",
       "fromPlan": "{plan} planından",
+      "fromPlanNote": "{plan} planından; {note}",
       "perCardPayment": "hər kart ödənişinə {fee}",
       "trial": "{months, plural, one {# ay} other {# ay}} pulsuz",
       "setupFee": "birdəfəlik {price}",
@@ -7205,8 +7247,8 @@
     "heading": "Demonuz hazırdır",
     "intro": "Menyunuzdan hazırladığımız demonun linki budur. Ondan müştəriləriniz kimi sifariş edin, sonra sifarişin sifarişlər panelinizə necə gəldiyinə baxın. Daxil olmaq lazım deyil — sadəcə toxunun.",
     "button": "Demomu aç",
-    "deletion": "Bu, demodur, ona görə də onu saxlamırıq: {date} tarixində onu və yüklədiyiniz menyunu siləcəyik. Menyunuzu saxlamaq üçün silinməzdən əvvəl demoda “Pulsuz başla, menyum qalsın” düyməsinə toxunun.",
-    "deletionSoon": "Bu, demodur, ona görə də onu saxlamırıq: 24 saatdan sonra onu və yüklədiyiniz menyunu siləcəyik. Menyunuzu saxlamaq üçün silinməzdən əvvəl demoda “Pulsuz başla, menyum qalsın” düyməsinə toxunun."
+    "deletionOn": "Bu, demodur, ona görə də onu saxlamırıq: {date} tarixində onu və yüklədiyiniz menyunu siləcəyik. Menyunuzu saxlamaq üçün silinməzdən əvvəl demoda “Pulsuz başla” düyməsinə toxunun.",
+    "deletionWeek": "Bu, demodur, ona görə də onu saxlamırıq: 7 gündən sonra onu və yüklədiyiniz menyunu siləcəyik. Menyunuzu saxlamaq üçün silinməzdən əvvəl demoda “Pulsuz başla” düyməsinə toxunun."
   },
   "demoFollowup": {
     "subject": "HatchGrab-ı sınadığınız üçün təşəkkürlər",
@@ -7218,18 +7260,11 @@
     "stop": "“stop” yazıb cavab versəniz, sizə bir daha məktub yazmaram."
   },
   "demoWalk": {
-    "paymentPanel": "Müştərilər burada ödəyir",
     "defaultName": "Leyla",
-    "thatsIt": "Bu qədər",
-    "startFree": "{months, plural, =0 {Pulsuz başla, menyum qalsın} one {# ay pulsuz başla, menyum qalsın} other {# ay pulsuz başla, menyum qalsın}}",
     "tryAnother": "Başqa sifariş yoxla",
-    "barOrder": "Sifariş verin",
-    "barArrives": "Sifarişlər panelinizdə görün",
-    "barReady": "Hazır kimi qeyd edin",
     "phoneLabel": "Müştərinin telefonu",
     "kitchenLabel": "Sifarişlər paneliniz",
     "phoneReadyTitle": "Sifariş hazırdır",
-    "bandStart": "Pulsuz başla, menyum qalsın",
     "orderAgain": "Yenidən sifariş et",
     "loading": "Demonuz hazırlanır…",
     "goneTitle": "Bu demonun müddəti bitib",
@@ -7237,8 +7272,6 @@
     "failed": "Xəta baş verdi. Yenidən cəhd edin.",
     "backToMenu": "Menyuya qayıt",
     "namePlaceholder": "Leyla",
-    "noOrders": "Hələ sifariş yoxdur",
-    "boardGuide": "Sifarişiniz buradadır. Bitirmək üçün {button} düyməsinə toxunun.",
     "questions": "Sualınız var?",
     "askTitle": "Sual verin",
     "askPlaceholder": "Sualınız",
@@ -7246,7 +7279,15 @@
     "askReply": "E-poçtla cavab yazacağam.",
     "askSent": "Göndərildi. E-poçtla cavab yazacağam.",
     "endedTitle": "Bu növbə başa çatıb",
-    "startNew": "Yeni növbə başlat"
+    "startNew": "Yeni növbə başlat",
+    "customerView": "Müştəri",
+    "yourScreen": "Ekranınız",
+    "bannerStart": "Pulsuz başla →",
+    "systemReady": "Sifariş sisteminiz hazırdır",
+    "startFreeMonths": "{months, plural, =0 {Pulsuz başla} one {Pulsuz başla – # ay pulsuz} other {Pulsuz başla – # ay pulsuz}}",
+    "emailLink": "Keçidi e-poçtuma göndərin",
+    "linkSent": "Göndərildi",
+    "waitingFirst": "İlk sifarişiniz gözlənilir"
   },
   "errorPage": {
     "notFoundTitle": "Səhifə tapılmadı",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "{period} üzrə satış arxiviniz hazırdır",
     "body": "{period} üzrə HatchGrab satış arxiviniz hazırdır. Buradan yükləyin: {link} (keçid 7 gün ərzində işləyir). Bir nüsxəsini saxlayın: bəzi ölkələrdə, məsələn, Fransada satış qeydlərini 10 il saxlamaq məcburidir. Arxivin rəqəmsal izi: {hash}. Başqa heç nə etməyinizə ehtiyac yoxdur."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Kömək",
+      "menu": "Menyu"
+    },
+    "hero": {
+      "pillOrdering": "Onlayn sifariş",
+      "pillSlots": "Götürmə vaxtı",
+      "pillKitchen": "Mətbəx nəzarəti",
+      "subtitle": "Müştərilər əvvəlcədən sifariş edir və götürmə vaxtını seçir, siz isə harada olursunuzsa olun, hər şeyə nəzarət edirsiniz.",
+      "devicesLabel": "Müştəri telefonda Marqarita sifariş edir və sifariş mətbəx planşetində görünür.",
+      "today": "Bu gün",
+      "place": "Bazar meydanı",
+      "sides": "Qəlyanaltılar",
+      "pizzas": "Pizzalar",
+      "dish": {
+        "garlicBread": "Sarımsaqlı çörək",
+        "pepperoni": "Pepperoni",
+        "veggie": "Tərəvəzli",
+        "special": "Xüsusi",
+        "fourCheese": "Dörd pendir",
+        "margherita": "Marqarita"
+      },
+      "desc": {
+        "garlicBread": "Motsarella ilə",
+        "pepperoni": "Acılı pepperoni, motsarella",
+        "veggie": "Bibər, soğan, zeytun",
+        "special": "Vetçina və göbələk",
+        "fourCheese": "Motsarella, çeddar, mavi pendir, keçi pendiri",
+        "margherita": "Təzə pomidor, motsarella, reyhan"
+      },
+      "photoAlt": "Marqarita pizza",
+      "placed": "Sifariş verildi ✓"
+    },
+    "strip": {
+      "label": "HatchGrab nə edir",
+      "devicesLine": "Telefon, planşet, noutbuk və ya POS-terminal",
+      "paidTitle": "Pul birbaşa sizə",
+      "paidLine": "Kart ödənişləri öz hesabınıza gəlir",
+      "setupTitle": "Dəqiqələr içində hazır",
+      "setupLine": "Menyunun şəklini çəkin, sifariş qəbul edin",
+      "offlineLine": "Sifariş qəbulu avtomatik dayanır",
+      "setupFastTitle": "15 dəqiqəyə hazır",
+      "setupFastLine": "Menyunun şəklini çəkin və sifariş qəbul etməyə başlayın.",
+      "paidUpfrontTitle": "Ödəniş əvvəlcədən",
+      "paidUpfrontLine": "Kart ödənişləri birbaşa hesabınıza gəlir.",
+      "orderAheadTitle": "Açılışdan əvvəl sifarişlər",
+      "orderAheadLine": "Müştərilər əvvəlcədən sifariş verir, ona görə də ilk dəqiqədən işiniz olur.",
+      "socialTitle": "Sosial mediyanı avtomatlaşdırın",
+      "socialLine": "Hər həftə və ya hər gün paylaşmağa hazır",
+      "whatsappLine": "Siz yoldaykən cavab verir"
+    },
+    "ordering": {
+      "eyebrow": "Yolda keçən həyat üçün",
+      "heading": "Restoranlar üçün yox, <o>food truck-lar</o> üçün yaradılıb.",
+      "photoAlt": "Food truck-ın xidmət pəncərəsi qarşısında növbəyə düzülmüş müştərilər",
+      "queuePhotoAlt": "Food truck-ın xidmət pəncərəsi qarşısında növbəyə düzülmüş müştərilər"
+    },
+    "does": {
+      "heading": "<o>Müştəriləriniz</o> üçün <o>sifarişi</o> asanlaşdırın.",
+      "subtitle": "Müştərilərə menyunuza baxmaq, əvvəlcədən sifariş vermək və özlərinə uyğun götürmə vaxtını seçmək azadlığı verin. HatchGrab müştərilər üçün sifarişi asanlaşdırır və food truck sahiblərinə xidməti daha rahat idarə etməyə kömək edir.",
+      "capacityLine": "Hər {mBox} {minutes, plural, one {dəqiqədə} other {dəqiqədə}} {nBox} {count, plural, one {pizza} other {pizza}}",
+      "laptop": "Noutbuk",
+      "tablet": "Planşet",
+      "phone": "Telefon",
+      "cardMachine": "POS-terminal",
+      "thisWeek": "bu həftə",
+      "placeStation": "Vağzal küçəsi",
+      "placeFarmers": "Fermer bazarı",
+      "shareTo": "Paylaş",
+      "question": "“Bu axşam haradasınız?”",
+      "reply": "{place}, {from}–{to}. Sizi gözləyirik!",
+      "whatsappText": "Siz ticarət yerinə gedərkən və ya manqalın başında olarkən WhatsApp-ınıza öz menyunuz və cədvəliniz əsasında cavab verilir.",
+      "signalLost": "Siqnal yoxdur",
+      "selected": "seçilib",
+      "full": "dolub"
+    },
+    "chalkboard": {
+      "eyebrow": "60 SANİYƏDƏ ANİ ÇEVİRMƏ",
+      "heading": "Heç yerdə qeydiyyatdan keçmədən menyunuzu canlı görün.",
+      "subtitle": "Yeməkləri bir-bir yazmayın. Menyunuzun şəklini elə buraya atın.",
+      "dropLead": "Menyunuzun şəklini bura sürüşdürün",
+      "boardTitle": "MENYU",
+      "cardTitle": "Menyunuz",
+      "photoLabel": "FOTO",
+      "cameraLabel": "Telefon təbaşir lövhəsinin şəklini çəkir və onu müştərilərin sifariş verə biləcəyi menyu kimi göstərir",
+      "dish": {
+        "burger": "Klassik burger",
+        "fries": "Əlavəli kartof fri",
+        "tacos": "Üç tako",
+        "cornDog": "Korn-doq",
+        "wrap": "Hellimli dürüm",
+        "onionRings": "Soğan halqaları",
+        "churros": "Mini çurros",
+        "milkshake": "Südlü kokteyl"
+      }
+    },
+    "choosePhoto": "Şəkil seçin",
+    "closing": {
+      "heading": "<o>Öz menyunuzla</o> sınayın",
+      "line": "Menyunuzun necə işlədiyini 60 saniyədən az vaxtda görün. Qeydiyyat yoxdur. Kart lazım deyil.",
+      "question": "Sualınız var?",
+      "questionLink": "Bizə mesaj göndərin"
+    },
+    "upload": {
+      "lead": "60 saniyədən az vaxtda onu sifariş səhifəsi kimi görün.",
+      "modePhoto": "Şəkil və ya PDF",
+      "modePaste": "Mətn yapışdır",
+      "modeLabel": "Menyunu necə əlavə etmək",
+      "dragHere": "və ya bura sürüşdürün",
+      "pastePlaceholder": "Menyunuzu bura yapışdırın — yeməklər və qiymətlər",
+      "privacy": "Məxfilik siyasəti"
+    },
+    "more": {
+      "eyebrow": "Lazım olan digər hər şey",
+      "heading": "Sadəcə onlayn sifarişdən <o>daha çox.</o>",
+      "line": "Stok, tədbirlər, işçilər və sənədlər — hamısı bir yerdə.",
+      "stockTitle": "Stok nəzarəti",
+      "stockText": "Sayı təyin edin. Yemək satılıb qurtardıqda müştərilər onu sifariş edə bilmir.",
+      "dealsTitle": "Kombo menyular və əlavələr",
+      "dealsText": "Yeməkləri dəstlərə birləşdirin və sifariş zamanı əlavələr təklif edin.",
+      "eventsTitle": "Festival qiymətləri və özəl tədbirlər",
+      "eventsText": "Festivallar üçün öz qiymətlərinizi təyin edin. Özəl tədbirlərə ayrıca sifariş linki və QR kod verin.",
+      "printingTitle": "Mətbəx çeklərinin çapı",
+      "printingText": "Sifarişləri öz Bluetooth və ya kabelli printerinizdə çap edin.",
+      "staffText": "Hər kəsin öz girişi var. Bütün ekranlar sinxron qalır.",
+      "profitTitle": "Mənfəət və hesabatlar",
+      "profitText": "Hər ticarət yerində nə qədər qazandığınızı görün. Hesabatlar mühasibiniz üçün hazırdır.",
+      "importsTitle": "Cədvəlin avtomatik idxalı",
+      "importsText": "Tarixlər saytınızdadır? Onları tapıb idxal edirik ki, iki dəfə yazmayasınız. Siz sadəcə təsdiqləyirsiniz.",
+      "certificatesTitle": "Sertifikatlar və xatırlatmalar",
+      "certificatesText": "Sertifikatlarınızı bir yerdə saxlayın. Müddəti bitməzdən əvvəl xatırlatma alın və onları bir toxunuşla festival təşkilatçılarına göndərin.",
+      "link": "Bütün funksiyalar →"
+    },
+    "features": {
+      "trialNote": "{months, plural, one {🎁 # aylıq pulsuz sınaq müddətinə hər şey daxildir.} other {🎁 # aylıq pulsuz sınaq müddətinə hər şey daxildir.}}",
+      "trialLine": "{months, plural, one {# aylıq pulsuz sınaq müddətinə hər şey daxildir.} other {# aylıq pulsuz sınaq müddətinə hər şey daxildir.}}",
+      "perMonth": "ayda",
+      "soon": "Tezliklə",
+      "hint": "Nə etdiyini görmək üçün funksiyaya toxunun.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Messenger və Instagram cavabları"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Hər şeyi # ay pulsuz sınayın. Sonra sizə uyğun planı seçin.} other {Hər şeyi # ay pulsuz sınayın. Sonra sizə uyğun planı seçin.}}",
+      "noCard": "Başlamaq üçün kart lazım deyil."
+    },
+    "testimonial": {
+      "quoted": "“{quote}”"
+    }
   }
 }

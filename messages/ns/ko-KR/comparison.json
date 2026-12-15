@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "출시 예정",
     "fromPlan": "{plan} 요금제부터",
+    "fromPlanNote": "{plan} 요금제부터; {note}",
     "perCardPayment": "카드 결제 1건당 {fee}",
     "trial": "{months, plural, one {#개월} other {#개월}} 무료",
     "setupFee": "{price}(1회)",

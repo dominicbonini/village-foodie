@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "tezliklə",
     "fromPlan": "{plan} planından",
+    "fromPlanNote": "{plan} planından; {note}",
     "perCardPayment": "hər kart ödənişinə {fee}",
     "trial": "{months, plural, one {# ay} other {# ay}} pulsuz",
     "setupFee": "birdəfəlik {price}",

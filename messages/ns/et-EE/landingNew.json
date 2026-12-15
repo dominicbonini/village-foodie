@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Abi",
+    "menu": "Menüü"
+  },
+  "hero": {
+    "pillOrdering": "Veebitellimine",
+    "pillSlots": "Kättesaamise ajad",
+    "pillKitchen": "Köögi kontroll",
+    "subtitle": "Lase klientidel ette tellida ja kättesaamise aeg valida ning hoia kõik kontrolli all — kus iganes sa ka oled.",
+    "devicesLabel": "Klient tellib telefonis Margherita pitsa ja see ilmub köögi tahvelarvutisse.",
+    "today": "Täna",
+    "place": "Turuplats",
+    "sides": "Lisandid",
+    "pizzas": "Pitsad",
+    "dish": {
+      "garlicBread": "Küüslauguleib",
+      "pepperoni": "Pepperoni",
+      "veggie": "Köögiviljapitsa",
+      "special": "Eripitsa",
+      "fourCheese": "Neli juustu",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "Mozzarellaga",
+      "pepperoni": "Vürtsikas pepperoni, mozzarella",
+      "veggie": "Paprika, sibul, oliivid",
+      "special": "Sink ja seened",
+      "fourCheese": "Mozzarella, cheddar, sinihallitusjuust, kitsejuust",
+      "margherita": "Värske tomat, mozzarella, basiilik"
+    },
+    "photoAlt": "Margherita pitsa",
+    "placed": "Tellimus esitatud ✓"
+  },
+  "strip": {
+    "label": "Mida HatchGrab teeb",
+    "devicesLine": "Telefon, tahvel, sülearvuti või makseterminal",
+    "paidTitle": "Raha otse sulle",
+    "paidLine": "Kaardimaksed lähevad sinu enda kontole",
+    "setupTitle": "Valmis minutitega",
+    "setupLine": "Pildista menüü ja hakka tellimusi võtma",
+    "offlineLine": "Tellimine peatub automaatselt",
+    "setupFastTitle": "Valmis 15 minutiga",
+    "setupFastLine": "Pildista menüü ja hakka tellimusi vastu võtma.",
+    "paidUpfrontTitle": "Makstud ette",
+    "paidUpfrontLine": "Kaardimaksed lähevad otse sinu kontole.",
+    "orderAheadTitle": "Tellimused enne avamist",
+    "orderAheadLine": "Kliendid tellivad ette, nii et sul on tegemist esimesest minutist.",
+    "socialTitle": "Automatiseeri oma sotsiaalmeedia",
+    "socialLine": "Valmis postitamiseks, iga nädal või iga päev",
+    "whatsappLine": "Vastab, kui oled teel"
+  },
+  "ordering": {
+    "eyebrow": "Eluks teel",
+    "heading": "Loodud <o>toiduautodele,</o> mitte restoranidele.",
+    "photoAlt": "Kliendid järjekorras toiduauto teenindusakna juures",
+    "queuePhotoAlt": "Kliendid järjekorras toiduauto teenindusakna juures"
+  },
+  "does": {
+    "heading": "Tee <o>tellimine</o> lihtsaks oma <o>klientidele.</o>",
+    "subtitle": "Anna klientidele vabadus sirvida sinu menüüd, tellida ette ja valida neile sobiv kättesaamise aeg. HatchGrab teeb tellimise klientidele lihtsamaks ja aitab toiduautode omanikel teenindust sujuvamalt juhtida.",
+    "capacityLine": "{nBox} {count, plural, one {pitsa} other {pitsat}} iga {mBox} {minutes, plural, one {minuti} other {minuti}} tagant",
+    "laptop": "Sülearvuti",
+    "tablet": "Tahvelarvuti",
+    "phone": "Telefon",
+    "cardMachine": "Makseterminal",
+    "thisWeek": "sel nädalal",
+    "placeStation": "Jaama tänav",
+    "placeFarmers": "Taluturg",
+    "shareTo": "Jaga",
+    "question": "„Kus te täna õhtul olete?“",
+    "reply": "{place}, {from} kuni {to}. Näeme seal!",
+    "whatsappText": "Sinu WhatsAppi sõnumitele vastatakse sel ajal, kui sõidad müügikohta või seisad grilli taga — sinu enda menüü ja ajakava põhjal.",
+    "signalLost": "Levi kadus",
+    "selected": "valitud",
+    "full": "täis"
+  },
+  "chalkboard": {
+    "eyebrow": "KOHENE TEISENDUS 60 SEKUNDIGA",
+    "heading": "Vaata oma menüüd töötamas enne, kui kuskil registreerud.",
+    "subtitle": "Ära sisesta roogasid ükshaaval. Lohista menüü foto otse siia.",
+    "dropLead": "Lohista oma menüü foto siia",
+    "boardTitle": "MENÜÜ",
+    "cardTitle": "Sinu menüü",
+    "photoLabel": "FOTO",
+    "cameraLabel": "Telefon pildistab tahvlit ja näitab seda menüüna, millest kliendid saavad tellida",
+    "dish": {
+      "burger": "Klassikaline burger",
+      "fries": "Friikad lisanditega",
+      "tacos": "Kolm tacot",
+      "cornDog": "Corn dog",
+      "wrap": "Halloumi-tortilla",
+      "onionRings": "Sibularõngad",
+      "churros": "Mini-churrod",
+      "milkshake": "Piimakokteil"
+    }
+  },
+  "choosePhoto": "Vali foto",
+  "closing": {
+    "heading": "Proovi <o>oma menüüga</o>",
+    "line": "Näed oma menüüd töötamas vähem kui 60 sekundiga. Registreerumist pole vaja. Pangakaarti pole vaja.",
+    "question": "On küsimusi?",
+    "questionLink": "Saada meile sõnum"
+  },
+  "upload": {
+    "lead": "Näed seda tellimislehena vähem kui 60 sekundiga.",
+    "modePhoto": "Foto või PDF",
+    "modePaste": "Kleebi tekst",
+    "modeLabel": "Kuidas menüü lisada",
+    "dragHere": "või lohista see siia",
+    "pastePlaceholder": "Kleebi oma menüü siia — toidud ja hinnad",
+    "privacy": "Privaatsuspoliitika"
+  },
+  "more": {
+    "eyebrow": "Kõik muu, mida vajad",
+    "heading": "<o>Rohkem kui</o> lihtsalt veebitellimine.",
+    "line": "Laoseis, üritused, töötajad ja paberimajandus — kõik ühes kohas.",
+    "stockTitle": "Laoseisu haldus",
+    "stockText": "Määra kogus. Kui toit on otsas, ei saa kliendid seda tellida.",
+    "dealsTitle": "Komplektid ja lisandid",
+    "dealsText": "Pane toidud komplektiks kokku ja paku maksmisel lisasid.",
+    "eventsTitle": "Festivalihinnad ja eraüritused",
+    "eventsText": "Määra festivalidele oma hinnad. Anna eraüritustele eraldi tellimislink ja QR-kood.",
+    "printingTitle": "Köögitšekkide printimine",
+    "printingText": "Prindi tellimused oma Bluetooth- või juhtmega printerisse.",
+    "staffText": "Igaüks saab oma sisselogimise. Kõik ekraanid püsivad sünkroonis.",
+    "profitTitle": "Kasum ja aruanded",
+    "profitText": "Vaata, kui palju igas müügikohas teenisid. Aruanded raamatupidajale valmis.",
+    "importsTitle": "Ajakava automaatne import",
+    "importsText": "Kuupäevad sinu veebisaidil? Leiame ja impordime need, et sa ei peaks neid kaks korda sisestama. Sina ainult kinnitad.",
+    "certificatesTitle": "Sertifikaadid ja meeldetuletused",
+    "certificatesText": "Hoia oma sertifikaate ühes kohas. Saad meeldetuletuse enne, kui need aeguvad, ja saadad need festivalikorraldajatele ühe puudutusega.",
+    "link": "Vaata kõiki funktsioone →"
+  },
+  "features": {
+    "trialNote": "{months, plural, one {🎁 Sinu #-kuuline tasuta prooviperiood sisaldab kõike.} other {🎁 Sinu #-kuuline tasuta prooviperiood sisaldab kõike.}}",
+    "trialLine": "{months, plural, one {Sinu #-kuuline tasuta prooviperiood sisaldab kõike.} other {Sinu #-kuuline tasuta prooviperiood sisaldab kõike.}}",
+    "perMonth": "kuus",
+    "soon": "Tulekul",
+    "hint": "Puuduta funktsiooni, et näha, mida see teeb.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Messengeri ja Instagrami vastused"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Proovi kõike # kuu tasuta. Seejärel vali sobiv pakett.} other {Proovi kõike # kuud tasuta. Seejärel vali sobiv pakett.}}",
+    "noCard": "Alustamiseks pole pangakaarti vaja."
+  },
+  "testimonial": {
+    "quoted": "„{quote}“"
+  }
+}

@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "aviat disponible",
     "fromPlan": "des del pla {plan}",
+    "fromPlanNote": "des del pla {plan}; {note}",
     "perCardPayment": "{fee} per pagament amb targeta",
     "trial": "{months, plural, one {# mes gratuït} other {# mesos gratuïts}}",
     "setupFee": "{price} (pagament únic)",

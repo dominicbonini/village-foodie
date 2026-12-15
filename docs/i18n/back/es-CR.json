@@ -74,5 +74,7 @@
  "provisionContent.standardCategories.wrapsSandwiches": "Wraps & sandwiches",
  "siteFooter.hire": "Hire a food truck",
  "socialPosts.socialTagPlaceholder": "@festivalescazu",
- "truckPage.meta.orderDescription": "Place your pre-order with {truck} and come and pick it up at the food truck."
+ "truckPage.meta.orderDescription": "Place your pre-order with {truck} and come and pick it up at the food truck.",
+ "landingNew.strip.devicesLine": "Cell phone, tablet, laptop or card terminal (datáfono)",
+ "landingNew.does.cardMachine": "Card terminal (datáfono)"
 }

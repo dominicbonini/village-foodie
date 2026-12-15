@@ -1,0 +1,16 @@
+{
+  "subject": "Akaun HatchGrab anda sudah sedia",
+  "greeting": "Hai,",
+  "ready": "Akaun HatchGrab anda untuk {truck} sudah sedia.",
+  "button": "Log masuk",
+  "emailLine": "E-mel: {email}",
+  "passwordLine": "Kata laluan sementara: {password}",
+  "choosePassword": "Anda akan memilih kata laluan sendiri apabila log masuk kali pertama.",
+  "noPassword": "Terlupa kata laluan sementara? Gunakan “{forgot}” pada halaman log masuk.",
+  "next": "Seterusnya:",
+  "step1": "Semak menu dan alergen anda.",
+  "step2": "Tambah bila dan di mana anda berniaga.",
+  "step3": "Dapatkan aplikasi HatchGrab untuk tablet atau telefon anda: {stores}",
+  "questions": "Ada soalan? Balas sahaja e-mel ini.",
+  "role": "Pengasas, HatchGrab"
+}

@@ -66,6 +66,7 @@
   "noEventSelected": "Renginys nepasirinktas",
   "selectEvent": "Pasirinkti renginį",
   "futureEventSelected": "Pasirinktas renginys: {date}. Užsakymai užsakymų ekrane atsiras, kai renginys prasidės.",
+  "futureEventNote": "Pasirinktas būsimas renginys. Užsakymai užsakymų ekrane atsiras, kai renginys prasidės.",
   "todayNotOpen": "Šiandienos renginys — užsakymai dar nepriimami. Užsakymai bus įtraukti į eilę ir matomi, kai atidarysite renginį.",
   "eventEnded": "Šis renginys baigėsi — pridedate užsakymą po uždarymo. Įsitikinkite, kad pasirinkote tinkamą renginį.",
   "loadingMenu": "Įkeliamas meniu…",

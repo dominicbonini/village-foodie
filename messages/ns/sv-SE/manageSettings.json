@@ -205,6 +205,7 @@
     "view": "Visa QR-kod",
     "lockedTitle": "QR-koder med logotyp är avstängda för din foodtruck",
     "lockedBody": "QR-koder med logotyp är avstängda för din foodtruck. Din vanliga QR-kod fungerar precis likadant för kunderna – skillnaden är logotypen i mitten.",
+    "planLockedNote": "Koder du redan har skrivit ut fungerar fortfarande – de öppnar samma beställningssida.",
     "imageAlt": "QR-kod för beställning",
     "download": "Ladda ned PNG",
     "buildFailed": "Det gick inte att skapa just nu. Försök igen om en stund.",

@@ -112,7 +112,15 @@
     "addCategory": "+ 加入類別",
     "ready": "{count, plural, other {# 項食品}}可以加入。取消剔選你不需要的食品。",
     "noPriceBody": "請為每項設定價錢或標示為免費，否則它會以 {zero} 上架。處理好之前無法繼續。",
-    "incomplete": "請輸入名稱以加入此食品，空白行不會匯入。"
+    "incomplete": "請輸入名稱以加入此食品，空白行不會匯入。",
+    "alreadyOnMenu": "已在你的餐牌上",
+    "leftOut": "{count, plural, other {略過 # 項}}",
+    "show": "顯示",
+    "hide": "隱藏",
+    "newPrice": "新價錢 {price}",
+    "updatePrice": "更新價錢",
+    "newCategory": "新",
+    "similarTo": "與你餐牌上的「{name}」相似"
   },
   "extras": {
     "introSetup": "部分菜式可以設定為<b>一款可自選的食品</b>，或保留為<b>獨立菜式</b>。請選擇每款的顯示方式，日後可以更改。",

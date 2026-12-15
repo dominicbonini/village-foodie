@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "ヘルプ",
+    "menu": "メニュー"
+  },
+  "hero": {
+    "pillOrdering": "オンライン注文",
+    "pillSlots": "受け取り時間枠",
+    "pillKitchen": "キッチン管理",
+    "subtitle": "お客様は事前に注文して受け取り時間を選べます。どこで営業していても、状況をしっかり把握できます。",
+    "devicesLabel": "お客様がスマートフォンでマルゲリータを注文すると、キッチンのタブレットに表示されます。",
+    "today": "今日",
+    "place": "中央広場",
+    "sides": "サイド",
+    "pizzas": "ピザ",
+    "dish": {
+      "garlicBread": "ガーリックブレッド",
+      "pepperoni": "ペパロニ",
+      "veggie": "ベジタブル",
+      "special": "スペシャル",
+      "fourCheese": "クアトロフォルマッジ",
+      "margherita": "マルゲリータ"
+    },
+    "desc": {
+      "garlicBread": "モッツァレラ入り",
+      "pepperoni": "ピリ辛ペパロニ、モッツァレラ",
+      "veggie": "ピーマン、玉ねぎ、オリーブ",
+      "special": "ハムとマッシュルーム",
+      "fourCheese": "モッツァレラ、チェダー、ブルーチーズ、山羊のチーズ",
+      "margherita": "フレッシュトマト、モッツァレラ、バジル"
+    },
+    "photoAlt": "マルゲリータピザ",
+    "placed": "注文完了 ✓"
+  },
+  "strip": {
+    "label": "HatchGrabでできること",
+    "devicesLine": "スマートフォン、タブレット、ノートパソコン、カード決済端末",
+    "paidTitle": "売上は直接入金",
+    "paidLine": "カード決済の売上はご自身の口座に入金",
+    "setupTitle": "数分で設定完了",
+    "setupLine": "メニューを撮影して、すぐに注文受付を開始",
+    "offlineLine": "注文受付を自動で一時停止",
+    "setupFastTitle": "15分で設定完了",
+    "setupFastLine": "メニューを撮影して、注文の受付を始めましょう。",
+    "paidUpfrontTitle": "代金は前払い",
+    "paidUpfrontLine": "カード決済の売上は、ご自身の口座に直接入金されます。",
+    "orderAheadTitle": "開店前から注文が入る",
+    "orderAheadLine": "お客様が事前に注文するので、開店直後から忙しくなります。",
+    "socialTitle": "SNS投稿を自動化",
+    "socialLine": "毎週でも毎日でも、すぐ投稿できる",
+    "whatsappLine": "移動中でも自動で返信"
+  },
+  "ordering": {
+    "eyebrow": "移動販売の毎日のために",
+    "heading": "レストランではなく、<o>キッチンカー</o>のために。",
+    "photoAlt": "キッチンカーの販売窓口に並ぶお客様",
+    "queuePhotoAlt": "キッチンカーの販売窓口に並ぶお客様"
+  },
+  "does": {
+    "heading": "<o>お客様</o>の<o>注文</o>をもっとシンプルに。",
+    "subtitle": "お客様は自由にメニューを見て、事前に注文し、都合のよい受け取り時間を選べます。HatchGrabはお客様の注文をもっと簡単にし、キッチンカーのオーナーが営業をよりスムーズに回せるようにします。",
+    "capacityLine": "{mBox}{minutes, plural, other {分}}ごとにピザ{nBox}{count, plural, other {枚}}",
+    "laptop": "ノートパソコン",
+    "tablet": "タブレット",
+    "phone": "スマートフォン",
+    "cardMachine": "カード決済端末",
+    "thisWeek": "今週の出店",
+    "placeStation": "駅前通り",
+    "placeFarmers": "ファーマーズマーケット",
+    "shareTo": "共有先",
+    "question": "「今夜はどこに出店していますか？」",
+    "reply": "{place}で{from}〜{to}に出店します。お待ちしています！",
+    "whatsappText": "出店場所への移動中や調理中でも、メニューと出店スケジュールをもとにWhatsAppのメッセージに自動で返信します。",
+    "signalLost": "電波なし",
+    "selected": "選択中",
+    "full": "満枠"
+  },
+  "chalkboard": {
+    "eyebrow": "60秒ですぐに変換",
+    "heading": "登録の前に、ご自身のメニューが実際に動く様子をご覧ください。",
+    "subtitle": "料理をひとつずつ入力する必要はありません。メニューの写真をここにドロップするだけです。",
+    "dropLead": "メニューの写真をここにドラッグ",
+    "boardTitle": "メニュー",
+    "cardTitle": "あなたのメニュー",
+    "photoLabel": "写真",
+    "cameraLabel": "スマートフォンで黒板を撮影すると、お客様が注文できるメニューとして表示されます",
+    "dish": {
+      "burger": "クラシックバーガー",
+      "fries": "ローデッドフライ",
+      "tacos": "タコス3種盛り",
+      "cornDog": "アメリカンドッグ",
+      "wrap": "ハルーミラップ",
+      "onionRings": "オニオンリング",
+      "churros": "ひと口チュロス",
+      "milkshake": "ミルクシェイク"
+    }
+  },
+  "choosePhoto": "写真を選ぶ",
+  "closing": {
+    "heading": "<o>ご自身のメニュー</o>で試してみましょう",
+    "line": "60秒以内にメニューが動く様子をご覧いただけます。登録不要。カード登録不要。",
+    "question": "ご質問はありますか？",
+    "questionLink": "メッセージを送る"
+  },
+  "upload": {
+    "lead": "60秒以内に注文ページとしてご覧いただけます。",
+    "modePhoto": "写真またはPDF",
+    "modePaste": "テキストを貼り付け",
+    "modeLabel": "メニューの追加方法",
+    "dragHere": "またはここにドラッグ",
+    "pastePlaceholder": "ここにメニューを貼り付けてください（料理名と価格）",
+    "privacy": "プライバシーポリシー"
+  },
+  "more": {
+    "eyebrow": "ほかに必要な機能もすべて",
+    "heading": "オンライン注文<o>だけではありません。</o>",
+    "line": "在庫、イベント、スタッフ、書類まで、すべてをひとつの場所で。",
+    "stockTitle": "在庫管理",
+    "stockText": "数を設定すれば、売り切れた料理はお客様が注文できなくなります。",
+    "dealsTitle": "セットメニュー＆追加オプション",
+    "dealsText": "料理をセットにまとめ、注文時に追加オプションを提案できます。",
+    "eventsTitle": "フェス価格＆プライベートイベント",
+    "eventsText": "フェスティバル用に独自の価格を設定。プライベートイベントには専用の注文リンクとQRコードを用意できます。",
+    "printingTitle": "キッチン伝票の印刷",
+    "printingText": "ご自身のBluetoothプリンターや有線プリンターで注文を印刷できます。",
+    "staffText": "スタッフ全員が自分のログインを持ち、すべての画面が同期されます。",
+    "profitTitle": "利益＆レポート",
+    "profitText": "出店場所ごとの利益を確認。税理士向けのレポートもすぐに用意できます。",
+    "importsTitle": "出店スケジュールの自動取り込み",
+    "importsText": "ウェブサイトに出店日を載せていますか？私たちが見つけて取り込むので、二度入力する必要はありません。あとは承認するだけです。",
+    "certificatesTitle": "証明書＆リマインダー",
+    "certificatesText": "証明書をひとつの場所で管理。期限が切れる前にお知らせが届き、ワンタップでフェスティバルの主催者に送れます。",
+    "link": "すべての機能を見る →"
+  },
+  "features": {
+    "trialNote": "{months, plural, other {🎁 #か月間の無料トライアルには、すべての機能が含まれます。}}",
+    "trialLine": "{months, plural, other {#か月間の無料トライアルには、すべての機能が含まれます。}}",
+    "perMonth": "月額",
+    "soon": "近日公開",
+    "hint": "機能をタップすると、内容が表示されます。",
+    "phoneRow": {
+      "messenger_instagram_replies": "Messenger・Instagram返信"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, other {#か月間、すべての機能を無料でお試し。その後、ぴったりのプランをお選びください。}}",
+    "noCard": "カード登録なしで始められます。"
+  },
+  "testimonial": {
+    "quoted": "「{quote}」"
+  }
+}

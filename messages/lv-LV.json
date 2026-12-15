@@ -1747,6 +1747,7 @@
     "noEventSelected": "Nav izvēlēts pasākums",
     "selectEvent": "Izvēlēties pasākumu",
     "futureEventSelected": "Izvēlēts pasākums: {date}. Pasūtījumi parādīsies pasūtījumu ekrānā, kad pasākums tiks atvērts.",
+    "futureEventNote": "Izvēlēts nākotnes pasākums. Pasūtījumi parādīsies pasūtījumu ekrānā, kad pasākums tiks atvērts.",
     "todayNotOpen": "Šodienas pasākums — vēl nav atvērts pasūtījumiem. Pasūtījumi tiks ierindoti un būs redzami, kad atvērsiet pasākumu.",
     "eventEnded": "Šis pasākums ir beidzies — jūs pievienojat pasūtījumu pēc slēgšanas. Pārliecinieties, ka izvēlēts pareizais pasākums.",
     "loadingMenu": "Ielādē ēdienkarti…",
@@ -1804,6 +1805,17 @@
       "signoff": "— HatchGrab komanda · hatchgrab.com",
       "unknownVenue": "Nezināma vieta",
       "text": "Labdien!\n\nJūsu grafikā atradām {n, plural, zero {{count} jaunus pasākumus} one {{count} jaunu pasākumu} other {{count} jaunus pasākumus}}, kas jāapstiprina:\n\n{list}\n\nPārskatiet tos šeit: {url}\n\nKad tos apstiprināsiet, tie parādīsies kartē.\n\n— HatchGrab komanda"
+    },
+    "emptySchedule": {
+      "subject": "{truck}: nav gaidāmu pasākumu",
+      "hiName": "Labdien, {name}!",
+      "intro": "Mēs pārbaudījām jūsu grafiku, bet neatradām nevienu gaidāmu pasākumu.",
+      "twoWays": "Ja jums ir paredzami datumi, tos var pievienot divos veidos:",
+      "importWay": "<b>{import}</b> – augšupielādējiet fotoattēlu vai PDF vai ielīmējiet grafika tekstu",
+      "manualWay": "<b>{add}</b> – pievienojiet savus datumus pa vienam",
+      "cta": "Atvērt grafiku →",
+      "breakLine": "Ja jums ir pārtraukums, viss kārtībā – mēs pārbaudīsim vēlreiz pēc pāris nedēļām.",
+      "textLink": "Pasākumus varat pievienot šeit: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Ar nepacietību gaidu, kad food truck {truck} sāks tirgoties.} other {Ar nepacietību gaidu, kad jūsu food truck sāks tirgoties.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "Jūsu HatchGrab konts ir gatavs",
+    "greeting": "Labdien!",
+    "ready": "Jūsu HatchGrab konts uzņēmumam {truck} ir gatavs.",
+    "button": "Pieteikties",
+    "emailLine": "E-pasts: {email}",
+    "passwordLine": "Pagaidu parole: {password}",
+    "choosePassword": "Pirmajā pieteikšanās reizē jūs izvēlēsieties savu paroli.",
+    "noPassword": "Aizmirsāt pagaidu paroli? Pieteikšanās lapā izmantojiet “{forgot}”.",
+    "next": "Tālāk:",
+    "step1": "Pārbaudiet ēdienkarti un alergēnus.",
+    "step2": "Pievienojiet, kad un kur tirgojaties.",
+    "step3": "Lejupielādējiet HatchGrab lietotni planšetdatoram vai tālrunim: {stores}",
+    "questions": "Ja ir jautājumi, vienkārši atbildiet uz šo e-pastu.",
+    "role": "Dibinātājs, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Nav veikta pieteikšanās",
     "no_operator_record": "Nav operatora ieraksta",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Attēls vai PDF",
       "or": "vai",
       "pasteLabel": "Ielīmēt ēdienkartes tekstu",
-      "pastePlaceholder": "Ielīmējiet ēdienkarti šeit — pozīciju nosaukumus, aprakstus, cenas..."
+      "pastePlaceholder": "Ielīmējiet ēdienkarti šeit — pozīciju nosaukumus, aprakstus, cenas...",
+      "addPage": "+ Pievienot lapu",
+      "page": "{n}. lapa",
+      "onePage": "1 lapa",
+      "pages": "{n} lapas",
+      "maxPages": "Līdz 3 lapām",
+      "removePage": "Noņemt {n}. lapu"
     },
     "emailLabel": "Jūsu e-pasts",
-    "emailNote": "Mēs jums nosūtīsim saiti uz jūsu demo un, iespējams, sazināsimies ar jums par HatchGrab iestatīšanu. <link>Privātuma politika</link>",
-    "marketing": "Laiku pa laikam sūtiet man HatchGrab padomus un jaunumus",
     "emailInvalid": "Lūdzu, ievadiet derīgu e-pasta adresi."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Pievienot kategoriju",
       "ready": "{count, plural, zero {# pozīcijas gatavas pievienošanai} one {# pozīcija gatava pievienošanai} other {# pozīcijas gatavas pievienošanai}}. Noņemiet atzīmi tām, kuras nevēlaties.",
       "noPriceBody": "Iestatiet cenu katrai vai atzīmējiet kā bezmaksas — citādi tā tiks publicēta par {zero}. Kamēr tas nav sakārtots, turpināt nevar.",
-      "incomplete": "Ievadiet nosaukumu, lai pievienotu šo pozīciju — tukšas rindas netiek importētas."
+      "incomplete": "Ievadiet nosaukumu, lai pievienotu šo pozīciju — tukšas rindas netiek importētas.",
+      "alreadyOnMenu": "Jau ir jūsu ēdienkartē",
+      "leftOut": "{count, plural, zero {# pozīcijas izlaistas} one {# pozīcija izlaista} other {# pozīcijas izlaistas}}",
+      "show": "Rādīt",
+      "hide": "Paslēpt",
+      "newPrice": "jaunā cena {price}",
+      "updatePrice": "Atjaunināt cenu",
+      "newCategory": "jauna",
+      "similarTo": "Līdzīgs jūsu ēdienkartes ēdienam {name}"
     },
     "extras": {
       "introSetup": "Dažus ēdienus var iestatīt kā <b>vienu pielāgojamu pozīciju</b> vai atstāt kā <b>atsevišķus ēdienus</b>. Izvēlieties, kā katram jāparādās. To varat mainīt vēlāk.",
@@ -4140,6 +4180,7 @@
       "view": "Skatīt QR kodu",
       "lockedTitle": "Jūsu food truck zīmola kodi ir izslēgti",
       "lockedBody": "Jūsu food truck zīmola kodi ir izslēgti. Standarta QR kods klientiem darbojas tieši tāpat — atšķirība ir tikai logotips vidū.",
+      "planLockedNote": "Jau izdrukātie kodi turpina darboties — tie atver to pašu pasūtījumu lapu.",
       "imageAlt": "Pasūtīšanas QR kods",
       "download": "Lejupielādēt PNG",
       "buildFailed": "Pašlaik to neizdevās izveidot. Drīzumā mēģiniet vēlreiz.",
@@ -6789,6 +6830,7 @@
       "withNote": "{word}, {note}",
       "soon": "drīzumā",
       "fromPlan": "sākot no plāna {plan}",
+      "fromPlanNote": "sākot no plāna {plan}; {note}",
       "perCardPayment": "{fee} par karšu maksājumu",
       "trial": "{months, plural, zero {# mēneši} one {# mēnesis} other {# mēneši}} bez maksas",
       "setupFee": "{price} vienreizēji",
@@ -7205,8 +7247,8 @@
     "heading": "Jūsu demo versija ir gatava",
     "intro": "Lūk, saite uz demo, ko izveidojām no jūsu ēdienkartes. Pasūtiet tajā kā viens no jūsu klientiem un vērojiet, kā pasūtījums pienāk jūsu vadības panelī. Pieteikšanās nav vajadzīga — vienkārši pieskarieties saitei.",
     "button": "Atvērt manu demo",
-    "deletion": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti šajā datumā: {date}. Lai saglabātu savu ēdienkarti, demo versijā pieskarieties “Sākt bez maksas, saglabāt ēdienkarti”, pirms tā tiek dzēsta.",
-    "deletionSoon": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti pēc 24 stundām. Lai saglabātu savu ēdienkarti, demo versijā pieskarieties “Sākt bez maksas, saglabāt ēdienkarti”, pirms tā tiek dzēsta."
+    "deletionOn": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti šajā datumā: {date}. Lai saglabātu savu ēdienkarti, demo versijā pieskarieties “Sākt bez maksas”, pirms tā tiek dzēsta.",
+    "deletionWeek": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti pēc 7 dienām. Lai saglabātu savu ēdienkarti, demo versijā pieskarieties “Sākt bez maksas”, pirms tā tiek dzēsta."
   },
   "demoFollowup": {
     "subject": "Paldies, ka izmēģinājāt HatchGrab",
@@ -7218,18 +7260,11 @@
     "stop": "Atbildiet “stop”, un es jums vairs nerakstīšu."
   },
   "demoWalk": {
-    "paymentPanel": "Šeit klienti maksā",
     "defaultName": "Alex",
-    "thatsIt": "Tas arī viss",
-    "startFree": "{months, plural, =0 {Sākt bez maksas, saglabāt ēdienkarti} zero {Sākt ar # bezmaksas mēnešiem, saglabāt ēdienkarti} one {Sākt ar # bezmaksas mēnesi, saglabāt ēdienkarti} other {Sākt ar # bezmaksas mēnešiem, saglabāt ēdienkarti}}",
     "tryAnother": "Izmēģināt citu pasūtījumu",
-    "barOrder": "Veiciet pasūtījumu",
-    "barArrives": "Skatiet to vadības panelī",
-    "barReady": "Atzīmējiet kā gatavu",
     "phoneLabel": "Klienta tālrunis",
     "kitchenLabel": "Jūsu vadības panelis",
     "phoneReadyTitle": "Pasūtījums gatavs",
-    "bandStart": "Sākt bez maksas, saglabāt ēdienkarti",
     "orderAgain": "Pasūtīt vēlreiz",
     "loading": "Iestatām jūsu demo…",
     "goneTitle": "Šī demo versija ir beigusies",
@@ -7237,8 +7272,6 @@
     "failed": "Kaut kas nogāja greizi. Mēģiniet vēlreiz.",
     "backToMenu": "Atpakaļ uz ēdienkarti",
     "namePlaceholder": "Alex",
-    "noOrders": "Vēl nav pasūtījumu",
-    "boardGuide": "Jūsu pasūtījums ir šeit. Lai pabeigtu, pieskarieties {button}.",
     "questions": "Jautājumi?",
     "askTitle": "Uzdodiet jautājumu",
     "askPlaceholder": "Jūsu jautājums",
@@ -7246,7 +7279,15 @@
     "askReply": "Atbildēšu pa e-pastu.",
     "askSent": "Nosūtīts. Atbildēšu pa e-pastu.",
     "endedTitle": "Šī darba sesija ir beigusies",
-    "startNew": "Sākt jaunu darba sesiju"
+    "startNew": "Sākt jaunu darba sesiju",
+    "customerView": "Klients",
+    "yourScreen": "Jūsu skats",
+    "bannerStart": "Sākt bez maksas →",
+    "systemReady": "Jūsu pasūtījumu sistēma ir gatava",
+    "startFreeMonths": "{months, plural, =0 {Sākt bez maksas} zero {Sākt bez maksas – # mēneši bez maksas} one {Sākt bez maksas – # mēnesis bez maksas} other {Sākt bez maksas – # mēneši bez maksas}}",
+    "emailLink": "Nosūtīt saiti uz e-pastu",
+    "linkSent": "Nosūtīts",
+    "waitingFirst": "Gaida jūsu pirmo pasūtījumu"
   },
   "errorPage": {
     "notFoundTitle": "Lapa nav atrasta",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Jūsu pārdošanas arhīvs par periodu {period} ir gatavs",
     "body": "Jūsu HatchGrab pārdošanas arhīvs par periodu {period} ir gatavs. Lejupielādējiet to šeit: {link} (saite derīga 7 dienas). Saglabājiet kopiju: dažās valstīs, piemēram, Francijā, pārdošanas uzskaites dati jāglabā 10 gadus. Arhīva digitālais nospiedums: {hash}. Neko citu darīt nav nepieciešams."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Palīdzība",
+      "menu": "Izvēlne"
+    },
+    "hero": {
+      "pillOrdering": "Pasūtīšana tiešsaistē",
+      "pillSlots": "Saņemšanas laiki",
+      "pillKitchen": "Virtuves kontrole",
+      "subtitle": "Ļaujiet klientiem pasūtīt iepriekš un izvēlēties saņemšanas laiku, un saglabājiet kontroli — lai kur jūs atrastos.",
+      "devicesLabel": "Klients tālrunī pasūta picu Margarita, un tā parādās virtuves planšetdatorā.",
+      "today": "Šodien",
+      "place": "Tirgus laukums",
+      "sides": "Garnīri",
+      "pizzas": "Picas",
+      "dish": {
+        "garlicBread": "Ķiploku maize",
+        "pepperoni": "Peperoni",
+        "veggie": "Veģetārā",
+        "special": "Speciālā",
+        "fourCheese": "Četri sieri",
+        "margherita": "Margarita"
+      },
+      "desc": {
+        "garlicBread": "Ar mocarellu",
+        "pepperoni": "Asā peperoni, mocarella",
+        "veggie": "Paprika, sīpols, olīvas",
+        "special": "Šķiņķis un sēnes",
+        "fourCheese": "Mocarella, čedars, zilais siers, kazas siers",
+        "margherita": "Svaigs tomāts, mocarella, baziliks"
+      },
+      "photoAlt": "Pica Margarita",
+      "placed": "Pasūtījums veikts ✓"
+    },
+    "strip": {
+      "label": "Ko dara HatchGrab",
+      "devicesLine": "Tālrunis, planšete, klēpjdators vai terminālis",
+      "paidTitle": "Nauda tieši jums",
+      "paidLine": "Karšu maksājumi nonāk jūsu kontā",
+      "setupTitle": "Gatavs dažās minūtēs",
+      "setupLine": "Nofotografējiet ēdienkarti — un aiziet!",
+      "offlineLine": "Pasūtīšana tiek automātiski apturēta",
+      "setupFastTitle": "Gatavs 15 minūtēs",
+      "setupFastLine": "Nofotografējiet ēdienkarti un sāciet pieņemt pasūtījumus.",
+      "paidUpfrontTitle": "Apmaksāts iepriekš",
+      "paidUpfrontLine": "Karšu maksājumi nonāk tieši jūsu kontā.",
+      "orderAheadTitle": "Pasūtījumi vēl pirms atvēršanas",
+      "orderAheadLine": "Klienti pasūta iepriekš, tāpēc darbs jums ir jau no pirmās minūtes.",
+      "socialTitle": "Automatizējiet sociālos tīklus",
+      "socialLine": "Gatavs publicēšanai katru nedēļu vai katru dienu",
+      "whatsappLine": "Atbild, kamēr esat ceļā"
+    },
+    "ordering": {
+      "eyebrow": "Dzīvei ceļā",
+      "heading": "Radīta <o>food truck uzņēmumiem,</o> nevis restorāniem.",
+      "photoAlt": "Klienti rindā pie ēdienu busiņa apkalpošanas lodziņa",
+      "queuePhotoAlt": "Klienti rindā pie ēdienu busiņa apkalpošanas lodziņa"
+    },
+    "does": {
+      "heading": "Padariet <o>pasūtīšanu</o> vienkāršu saviem <o>klientiem.</o>",
+      "subtitle": "Dodiet klientiem brīvību pārlūkot jūsu ēdienkarti, pasūtīt iepriekš un izvēlēties sev ērtu saņemšanas laiku. HatchGrab atvieglo pasūtīšanu klientiem un palīdz food truck īpašniekiem vadīt apkalpošanu raitāk.",
+      "capacityLine": "{nBox} {count, plural, zero {picas} one {pica} other {picas}} ik pēc {mBox} {minutes, plural, zero {minūtēm} one {minūtes} other {minūtēm}}",
+      "laptop": "Klēpjdators",
+      "tablet": "Planšetdators",
+      "phone": "Tālrunis",
+      "cardMachine": "Maksājumu terminālis",
+      "thisWeek": "šonedēļ",
+      "placeStation": "Stacijas iela",
+      "placeFarmers": "Zemnieku tirdziņš",
+      "shareTo": "Kopīgot",
+      "question": "“Kur jūs esat šovakar?”",
+      "reply": "{place}, no {from} līdz {to}. Tiekamies tur!",
+      "whatsappText": "Kamēr jūs braucat uz tirdzniecības vietu vai stāvat pie grila, jūsu WhatsApp saņem atbildes, kas balstītas uz jūsu ēdienkarti un grafiku.",
+      "signalLost": "Nav signāla",
+      "selected": "izvēlēts",
+      "full": "aizpildīts"
+    },
+    "chalkboard": {
+      "eyebrow": "TŪLĪTĒJA PĀRVĒRŠANA 60 SEKUNDĒS",
+      "heading": "Redziet savu ēdienkarti darbībā, pirms kaut kur reģistrējaties.",
+      "subtitle": "Neievadiet ēdienus pa vienam. Vienkārši ievelciet ēdienkartes foto tieši šeit.",
+      "dropLead": "Ievelciet šeit ēdienkartes foto",
+      "boardTitle": "ĒDIENKARTE",
+      "cardTitle": "Jūsu ēdienkarte",
+      "photoLabel": "FOTO",
+      "cameraLabel": "Tālrunis nofotografē tāfeli un parāda to kā ēdienkarti, no kuras klienti var pasūtīt",
+      "dish": {
+        "burger": "Klasiskais burgers",
+        "fries": "Frī ar piedevām",
+        "tacos": "Trīs tako",
+        "cornDog": "Kukurūzas desiņa",
+        "wrap": "Halloumi tortilja",
+        "onionRings": "Sīpolu gredzeni",
+        "churros": "Čurro kumosi",
+        "milkshake": "Piena kokteilis"
+      }
+    },
+    "choosePhoto": "Izvēlēties foto",
+    "closing": {
+      "heading": "Izmēģiniet ar <o>savu ēdienkarti</o>",
+      "line": "Redziet savu ēdienkarti darbībā nepilnās 60 sekundēs. Bez reģistrēšanās. Bez kartes.",
+      "question": "Ir jautājums?",
+      "questionLink": "Nosūtiet mums ziņu"
+    },
+    "upload": {
+      "lead": "Redziet to kā pasūtīšanas lapu nepilnās 60 sekundēs.",
+      "modePhoto": "Foto vai PDF",
+      "modePaste": "Ielīmēt tekstu",
+      "modeLabel": "Kā pievienot ēdienkarti",
+      "dragHere": "vai ievelciet to šeit",
+      "pastePlaceholder": "Ielīmējiet ēdienkarti šeit — ēdienus un cenas",
+      "privacy": "Privātuma politika"
+    },
+    "more": {
+      "eyebrow": "Viss pārējais, kas vajadzīgs",
+      "heading": "<o>Vairāk nekā</o> tikai pasūtīšana tiešsaistē.",
+      "line": "Krājumi, pasākumi, darbinieki un dokumenti — viss vienuviet.",
+      "stockTitle": "Krājumu kontrole",
+      "stockText": "Iestatiet daudzumu. Kad ēdiens izpārdots, klienti to vairs nevar pasūtīt.",
+      "dealsTitle": "Komplekti un piedevas",
+      "dealsText": "Apvienojiet ēdienus komplektos un piedāvājiet papildinājumus pie apmaksas.",
+      "eventsTitle": "Festivālu cenas un privāti pasākumi",
+      "eventsText": "Iestatiet savas cenas festivāliem. Piešķiriet privātiem pasākumiem savu pasūtīšanas saiti un QR kodu.",
+      "printingTitle": "Virtuves čeku drukāšana",
+      "printingText": "Drukājiet pasūtījumus savā Bluetooth vai vadu printerī.",
+      "staffText": "Katram savs pieteikšanās konts. Visi ekrāni paliek sinhronizēti.",
+      "profitTitle": "Peļņa un atskaites",
+      "profitText": "Redziet, cik nopelnījāt katrā tirdzniecības vietā. Atskaites gatavas jūsu grāmatvedim.",
+      "importsTitle": "Automātiska grafika importēšana",
+      "importsText": "Datumi ir jūsu tīmekļa vietnē? Mēs tos atrodam un importējam, lai jums tie nav jāievada divreiz. Jums atliek tikai apstiprināt.",
+      "certificatesTitle": "Sertifikāti un atgādinājumi",
+      "certificatesText": "Glabājiet savus sertifikātus vienuviet. Saņemiet atgādinājumus, pirms tiem beidzas termiņš, un nosūtiet tos festivālu rīkotājiem ar vienu pieskārienu.",
+      "link": "Apskatiet visas funkcijas →"
+    },
+    "features": {
+      "trialNote": "🎁 Jūsu {months, plural, zero {# mēnešu} one {# mēneša} other {# mēnešu}} bezmaksas izmēģinājums ietver visu.",
+      "trialLine": "Jūsu {months, plural, zero {# mēnešu} one {# mēneša} other {# mēnešu}} bezmaksas izmēģinājums ietver visu.",
+      "perMonth": "mēnesī",
+      "soon": "Drīzumā",
+      "hint": "Pieskarieties funkcijai, lai redzētu, ko tā dara.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Messenger un Instagram atbildes"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, zero {Izmēģiniet visu bez maksas # mēnešus. Pēc tam izvēlieties sev piemērotāko plānu.} one {Izmēģiniet visu bez maksas # mēnesi. Pēc tam izvēlieties sev piemērotāko plānu.} other {Izmēģiniet visu bez maksas # mēnešus. Pēc tam izvēlieties sev piemērotāko plānu.}}",
+      "noCard": "Lai sāktu, karte nav vajadzīga."
+    },
+    "testimonial": {
+      "quoted": "“{quote}”"
+    }
   }
 }

@@ -1739,6 +1739,7 @@
     "noEventSelected": "Chưa chọn sự kiện",
     "selectEvent": "Chọn sự kiện",
     "futureEventSelected": "Đã chọn sự kiện ngày {date}. Đơn sẽ hiện trên màn hình đơn khi sự kiện mở.",
+    "futureEventNote": "Đã chọn một sự kiện sắp tới. Đơn sẽ hiện trên màn hình đơn khi sự kiện mở.",
     "todayNotOpen": "Sự kiện hôm nay — chưa mở nhận đơn. Đơn sẽ được xếp hàng chờ và hiện ra khi bạn mở sự kiện.",
     "eventEnded": "Sự kiện này đã kết thúc — bạn đang thêm đơn sau giờ đóng cửa. Hãy chắc chắn bạn đã chọn đúng sự kiện.",
     "loadingMenu": "Đang tải thực đơn…",
@@ -1796,6 +1797,17 @@
       "signoff": "— Đội ngũ HatchGrab · hatchgrab.com",
       "unknownVenue": "Chưa rõ địa điểm",
       "text": "Xin chào,\n\nChúng tôi tìm thấy {n, plural, one {{count} sự kiện mới} other {{count} sự kiện mới}} trong lịch bán của bạn cần bạn duyệt:\n\n{list}\n\nXem lại tại: {url}\n\nKhi bạn duyệt, các sự kiện sẽ hiện trên bản đồ.\n\n— Đội ngũ HatchGrab"
+    },
+    "emptySchedule": {
+      "subject": "{truck} chưa có sự kiện sắp tới nào",
+      "hiName": "Xin chào {name},",
+      "intro": "Chúng tôi đã kiểm tra lịch bán của bạn nhưng không thấy sự kiện sắp tới nào.",
+      "twoWays": "Nếu bạn sắp có lịch, bạn có thể thêm theo hai cách:",
+      "importWay": "<b>{import}</b> — tải lên ảnh hoặc PDF, hoặc dán nội dung lịch bán",
+      "manualWay": "<b>{add}</b> — thêm từng ngày của bạn một",
+      "cta": "Đến lịch bán của bạn →",
+      "breakLine": "Nếu bạn đang tạm nghỉ thì không sao — vài tuần nữa chúng tôi sẽ kiểm tra lại.",
+      "textLink": "Bạn có thể thêm sự kiện tại: {url}"
     }
   },
   "alertsOperator": {
@@ -2095,6 +2107,22 @@
       "lookingForward": "{hasTruck, select, yes {Mong sớm thấy xe {truck} mở bán.} other {Mong sớm thấy xe của bạn mở bán.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "Tài khoản HatchGrab của bạn đã sẵn sàng",
+    "greeting": "Chào bạn,",
+    "ready": "Tài khoản HatchGrab cho {truck} của bạn đã sẵn sàng.",
+    "button": "Đăng nhập",
+    "emailLine": "Email: {email}",
+    "passwordLine": "Mật khẩu tạm thời: {password}",
+    "choosePassword": "Bạn sẽ tự đặt mật khẩu của mình khi đăng nhập lần đầu.",
+    "noPassword": "Quên mật khẩu tạm thời? Dùng “{forgot}” trên trang đăng nhập.",
+    "next": "Tiếp theo:",
+    "step1": "Kiểm tra thực đơn và các chất gây dị ứng.",
+    "step2": "Thêm thời gian và địa điểm bạn bán hàng.",
+    "step3": "Tải ứng dụng HatchGrab cho máy tính bảng hoặc điện thoại: {stores}",
+    "questions": "Nếu có câu hỏi, bạn chỉ cần trả lời email này.",
+    "role": "Nhà sáng lập HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Chưa đăng nhập",
     "no_operator_record": "Không có hồ sơ chủ xe",
@@ -2372,11 +2400,15 @@
       "fileTypes": "Ảnh hoặc PDF",
       "or": "hoặc",
       "pasteLabel": "Dán thực đơn dạng văn bản",
-      "pastePlaceholder": "Dán thực đơn vào đây — tên món, mô tả, giá..."
+      "pastePlaceholder": "Dán thực đơn vào đây — tên món, mô tả, giá...",
+      "addPage": "+ Thêm trang",
+      "page": "Trang {n}",
+      "onePage": "1 trang",
+      "pages": "{n} trang",
+      "maxPages": "Tối đa 3 trang",
+      "removePage": "Xóa trang {n}"
     },
     "emailLabel": "Email của bạn",
-    "emailNote": "Chúng tôi sẽ gửi email link đến bản demo và có thể liên hệ với bạn về việc thiết lập HatchGrab. <link>Chính sách quyền riêng tư</link>",
-    "marketing": "Thỉnh thoảng gửi cho tôi mẹo và tin tức từ HatchGrab",
     "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ."
   },
   "provisionContent": {
@@ -3158,7 +3190,15 @@
       "addCategory": "+ Thêm danh mục",
       "ready": "{count, plural, one {# món} other {# món}} sẵn sàng để thêm. Bỏ chọn những món bạn không muốn.",
       "noPriceBody": "Đặt giá cho từng món, hoặc đánh dấu miễn phí — nếu không, món sẽ được bán với giá {zero}. Bạn chưa thể tiếp tục cho đến khi xử lý xong.",
-      "incomplete": "Nhập tên để thêm món này — dòng trống sẽ không được nhập."
+      "incomplete": "Nhập tên để thêm món này — dòng trống sẽ không được nhập.",
+      "alreadyOnMenu": "Đã có trong thực đơn của bạn",
+      "leftOut": "{count, plural, one {Bỏ qua # món} other {Bỏ qua # món}}",
+      "show": "Hiện",
+      "hide": "Ẩn",
+      "newPrice": "giá mới {price}",
+      "updatePrice": "Cập nhật giá",
+      "newCategory": "mới",
+      "similarTo": "Giống {name} trong thực đơn của bạn"
     },
     "extras": {
       "introSetup": "Một số món có thể thiết lập thành <b>một món có tùy chọn</b> hoặc giữ thành <b>các món riêng</b>. Hãy chọn cách hiển thị cho từng món. Bạn có thể thay đổi sau.",
@@ -4123,6 +4163,7 @@
       "view": "Xem mã QR",
       "lockedTitle": "Mã có logo đang tắt với xe của bạn",
       "lockedBody": "Mã có logo đang tắt với xe của bạn. Mã QR thường hoạt động y hệt với khách — điểm khác duy nhất là logo của bạn ở giữa.",
+      "planLockedNote": "Các mã bạn đã in vẫn hoạt động bình thường — chúng mở cùng một trang đặt món.",
       "imageAlt": "Mã QR đặt món",
       "download": "Tải PNG",
       "buildFailed": "Hiện chưa tạo được. Vui lòng thử lại sau ít phút.",
@@ -6746,6 +6787,7 @@
       "withNote": "{word}, {note}",
       "soon": "sắp có",
       "fromPlan": "từ gói {plan}",
+      "fromPlanNote": "từ gói {plan}; {note}",
       "perCardPayment": "{fee} mỗi lần thanh toán thẻ",
       "trial": "Miễn phí {months, plural, one {# tháng} other {# tháng}}",
       "setupFee": "{price} một lần",
@@ -7093,8 +7135,8 @@
     "heading": "Bản demo của bạn đã sẵn sàng",
     "intro": "Đây là link tới bản demo chúng tôi tạo từ thực đơn của bạn. Hãy đặt món như một khách hàng của bạn, rồi xem đơn hiện lên bảng điều khiển. Không cần đăng nhập — chỉ cần chạm vào link.",
     "button": "Mở bản demo của tôi",
-    "deletion": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa vào ngày {date}. Để giữ thực đơn của bạn, hãy nhấn “Bắt đầu miễn phí, giữ thực đơn của tôi” trong bản demo trước khi bản demo bị xóa.",
-    "deletionSoon": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa sau 24 giờ. Để giữ thực đơn của bạn, hãy nhấn “Bắt đầu miễn phí, giữ thực đơn của tôi” trong bản demo trước khi bản demo bị xóa."
+    "deletionOn": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa vào ngày {date}. Để giữ thực đơn của bạn, hãy nhấn “Bắt đầu miễn phí” trong bản demo trước khi bản demo bị xóa.",
+    "deletionWeek": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa sau 7 ngày. Để giữ thực đơn của bạn, hãy nhấn “Bắt đầu miễn phí” trong bản demo trước khi bản demo bị xóa."
   },
   "demoFollowup": {
     "subject": "Cảm ơn bạn đã dùng thử HatchGrab",
@@ -7106,18 +7148,11 @@
     "stop": "Nếu bạn trả lời “dừng”, tôi sẽ không gửi email cho bạn nữa."
   },
   "demoWalk": {
-    "paymentPanel": "Khách thanh toán tại đây",
     "defaultName": "Minh",
-    "thatsIt": "Vậy là xong",
-    "startFree": "{months, plural, =0 {Bắt đầu miễn phí, giữ thực đơn của tôi} one {Dùng miễn phí # tháng, giữ thực đơn của tôi} other {Dùng miễn phí # tháng, giữ thực đơn của tôi}}",
     "tryAnother": "Thử đặt đơn khác",
-    "barOrder": "Đặt món",
-    "barArrives": "Xem trên bảng điều khiển",
-    "barReady": "Báo món đã xong",
     "phoneLabel": "Điện thoại của khách",
     "kitchenLabel": "Bảng điều khiển của bạn",
     "phoneReadyTitle": "Đơn đã sẵn sàng",
-    "bandStart": "Bắt đầu miễn phí, giữ thực đơn của tôi",
     "orderAgain": "Đặt lại",
     "loading": "Đang thiết lập bản demo của bạn…",
     "goneTitle": "Bản demo này đã kết thúc",
@@ -7125,8 +7160,6 @@
     "failed": "Đã xảy ra lỗi. Vui lòng thử lại.",
     "backToMenu": "Quay lại thực đơn",
     "namePlaceholder": "Minh",
-    "noOrders": "Chưa có đơn nào",
-    "boardGuide": "Đơn của bạn ở đây. Chạm {button} để hoàn tất.",
     "questions": "Có câu hỏi?",
     "askTitle": "Đặt câu hỏi",
     "askPlaceholder": "Câu hỏi của bạn",
@@ -7134,7 +7167,15 @@
     "askReply": "Tôi sẽ trả lời qua email.",
     "askSent": "Đã gửi. Tôi sẽ trả lời qua email.",
     "endedTitle": "Ca bán này đã kết thúc",
-    "startNew": "Bắt đầu ca bán mới"
+    "startNew": "Bắt đầu ca bán mới",
+    "customerView": "Khách hàng",
+    "yourScreen": "Màn hình bạn",
+    "bannerStart": "Bắt đầu miễn phí →",
+    "systemReady": "Hệ thống đặt món của bạn đã sẵn sàng",
+    "startFreeMonths": "{months, plural, =0 {Bắt đầu miễn phí} one {Bắt đầu miễn phí – # tháng miễn phí} other {Bắt đầu miễn phí – # tháng miễn phí}}",
+    "emailLink": "Gửi link cho tôi qua email",
+    "linkSent": "Đã gửi",
+    "waitingFirst": "Đang chờ đơn đầu tiên của bạn"
   },
   "errorPage": {
     "notFoundTitle": "Không tìm thấy trang",
@@ -7516,5 +7557,157 @@
   "emailTillArchive": {
     "subject": "Bản lưu trữ doanh số kỳ {period} của bạn đã sẵn sàng",
     "body": "Bản lưu trữ doanh số HatchGrab kỳ {period} của bạn đã sẵn sàng. Tải xuống tại đây: {link} (liên kết có hiệu lực trong 7 ngày). Hãy giữ một bản sao: ở một số quốc gia, như Pháp, bạn phải lưu giữ hồ sơ bán hàng trong 10 năm. Dấu vân tay của bản lưu trữ: {hash}. Bạn không cần làm gì thêm."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Trợ giúp",
+      "menu": "Menu"
+    },
+    "hero": {
+      "pillOrdering": "Đặt món online",
+      "pillSlots": "Chọn giờ nhận món",
+      "pillKitchen": "Quản lý bếp",
+      "subtitle": "Cho khách đặt món trước, chọn giờ nhận món và giúp bạn luôn làm chủ mọi việc — dù bạn ở đâu.",
+      "devicesLabel": "Một khách hàng đặt pizza Margherita trên điện thoại và đơn hiện lên máy tính bảng trong bếp.",
+      "today": "Hôm nay",
+      "place": "Quảng trường Trung tâm",
+      "sides": "Món ăn kèm",
+      "pizzas": "Pizza",
+      "dish": {
+        "garlicBread": "Bánh mì bơ tỏi",
+        "pepperoni": "Pepperoni",
+        "veggie": "Rau củ",
+        "special": "Đặc biệt",
+        "fourCheese": "Bốn loại phô mai",
+        "margherita": "Margherita"
+      },
+      "desc": {
+        "garlicBread": "Phủ phô mai mozzarella",
+        "pepperoni": "Pepperoni cay, mozzarella",
+        "veggie": "Ớt chuông, hành tây, ô liu",
+        "special": "Giăm bông và nấm",
+        "fourCheese": "Mozzarella, cheddar, phô mai xanh, phô mai dê",
+        "margherita": "Cà chua tươi, mozzarella, húng quế"
+      },
+      "photoAlt": "Pizza Margherita",
+      "placed": "Đã đặt món ✓"
+    },
+    "strip": {
+      "label": "HatchGrab làm được gì",
+      "devicesLine": "Điện thoại, máy tính bảng, laptop hoặc máy POS",
+      "paidTitle": "Tiền về thẳng cho bạn",
+      "paidLine": "Thanh toán thẻ vào thẳng tài khoản của bạn",
+      "setupTitle": "Cài đặt trong vài phút",
+      "setupLine": "Chụp thực đơn là bắt đầu nhận đơn",
+      "offlineLine": "Tự động tạm dừng nhận đơn",
+      "setupFastTitle": "Thiết lập trong 15 phút",
+      "setupFastLine": "Chụp thực đơn là bắt đầu nhận đơn.",
+      "paidUpfrontTitle": "Thanh toán trước",
+      "paidUpfrontLine": "Thanh toán thẻ vào thẳng tài khoản của bạn.",
+      "orderAheadTitle": "Có đơn trước giờ mở bán",
+      "orderAheadLine": "Khách đặt trước, nên bạn có việc ngay từ phút đầu tiên.",
+      "socialTitle": "Tự động hóa mạng xã hội",
+      "socialLine": "Sẵn sàng đăng, hằng tuần hoặc hằng ngày",
+      "whatsappLine": "Trả lời khi bạn đang trên đường"
+    },
+    "ordering": {
+      "eyebrow": "Cho cuộc sống trên những cung đường",
+      "heading": "Dành cho <o>food truck,</o> không phải cho nhà hàng.",
+      "photoAlt": "Khách hàng xếp hàng trước quầy phục vụ của một chiếc food truck",
+      "queuePhotoAlt": "Khách hàng xếp hàng trước quầy phục vụ của một chiếc food truck"
+    },
+    "does": {
+      "heading": "Giúp <o>khách hàng</o> của bạn <o>đặt món</o> thật dễ dàng.",
+      "subtitle": "Cho khách tự do xem thực đơn, đặt món trước và chọn giờ nhận món phù hợp. HatchGrab giúp khách đặt món dễ hơn và giúp chủ food truck vận hành việc bán hàng suôn sẻ hơn.",
+      "capacityLine": "{nBox} {count, plural, other {bánh pizza}} mỗi {mBox} {minutes, plural, other {phút}}",
+      "laptop": "Laptop",
+      "tablet": "Máy tính bảng",
+      "phone": "Điện thoại",
+      "cardMachine": "Máy POS",
+      "thisWeek": "tuần này",
+      "placeStation": "Đường Nhà Ga",
+      "placeFarmers": "Chợ nông sản",
+      "shareTo": "Chia sẻ lên",
+      "question": "“Tối nay xe ở đâu vậy?”",
+      "reply": "{place}, từ {from} đến {to}. Hẹn gặp bạn nhé!",
+      "whatsappText": "WhatsApp của bạn được trả lời tự động khi bạn đang lái xe đến điểm bán hay đang đứng bếp, dựa trên chính thực đơn và lịch bán của bạn.",
+      "signalLost": "Mất sóng",
+      "selected": "đã chọn",
+      "full": "đã kín"
+    },
+    "chalkboard": {
+      "eyebrow": "CHUYỂN ĐỔI TỨC THÌ TRONG 60 GIÂY",
+      "heading": "Xem thực đơn của bạn chạy thật trước khi đăng ký bất cứ thứ gì.",
+      "subtitle": "Không cần gõ từng món. Thả ảnh thực đơn của bạn ngay tại đây.",
+      "dropLead": "Kéo ảnh thực đơn của bạn vào đây",
+      "boardTitle": "THỰC ĐƠN",
+      "cardTitle": "Thực đơn của bạn",
+      "photoLabel": "ẢNH",
+      "cameraLabel": "Một chiếc điện thoại chụp bảng phấn và hiển thị thành thực đơn để khách đặt món",
+      "dish": {
+        "burger": "Burger truyền thống",
+        "fries": "Khoai chiên phủ sốt",
+        "tacos": "Bộ ba taco",
+        "cornDog": "Xúc xích chiên bột",
+        "wrap": "Cuốn phô mai halloumi",
+        "onionRings": "Hành tây chiên giòn",
+        "churros": "Churros mini",
+        "milkshake": "Sữa lắc"
+      }
+    },
+    "choosePhoto": "Chọn ảnh",
+    "closing": {
+      "heading": "Thử ngay với <o>thực đơn của bạn</o>",
+      "line": "Xem thực đơn của bạn chạy thật trong chưa đầy 60 giây. Không cần đăng ký. Không cần thẻ.",
+      "question": "Bạn có câu hỏi?",
+      "questionLink": "Gửi tin nhắn cho chúng tôi"
+    },
+    "upload": {
+      "lead": "Xem nó thành trang đặt món trong chưa đầy 60 giây.",
+      "modePhoto": "Ảnh hoặc PDF",
+      "modePaste": "Dán văn bản",
+      "modeLabel": "Cách thêm thực đơn",
+      "dragHere": "hoặc kéo vào đây",
+      "pastePlaceholder": "Dán thực đơn vào đây — tên món và giá",
+      "privacy": "Chính sách quyền riêng tư"
+    },
+    "more": {
+      "eyebrow": "Mọi thứ khác bạn cần",
+      "heading": "<o>Không chỉ</o> là đặt món online.",
+      "line": "Tồn kho, sự kiện, nhân viên và giấy tờ, tất cả ở một nơi.",
+      "stockTitle": "Quản lý tồn kho",
+      "stockText": "Đặt số lượng. Khi món đã bán hết, khách không thể đặt nữa.",
+      "dealsTitle": "Combo & món thêm",
+      "dealsText": "Gộp món thành combo và gợi ý món thêm khi thanh toán.",
+      "eventsTitle": "Giá lễ hội & sự kiện riêng",
+      "eventsText": "Tự đặt giá cho lễ hội. Sự kiện riêng có link đặt món và mã QR của riêng mình.",
+      "printingTitle": "In phiếu bếp",
+      "printingText": "In đơn ra máy in Bluetooth hoặc máy in có dây của bạn.",
+      "staffText": "Mỗi người có tài khoản đăng nhập riêng. Mọi màn hình luôn đồng bộ.",
+      "profitTitle": "Lợi nhuận & báo cáo",
+      "profitText": "Xem bạn kiếm được bao nhiêu ở mỗi điểm bán. Báo cáo sẵn sàng cho kế toán.",
+      "importsTitle": "Tự động nhập lịch bán",
+      "importsText": "Lịch đã có trên website của bạn? Chúng tôi tìm và nhập giúp, bạn không phải gõ lại. Bạn chỉ cần duyệt.",
+      "certificatesTitle": "Giấy chứng nhận & lời nhắc",
+      "certificatesText": "Giữ mọi giấy chứng nhận ở một nơi. Nhận lời nhắc trước khi hết hạn và gửi cho ban tổ chức lễ hội chỉ với một chạm.",
+      "link": "Xem tất cả tính năng →"
+    },
+    "features": {
+      "trialNote": "{months, plural, other {🎁 # tháng dùng thử miễn phí bao gồm mọi tính năng.}}",
+      "trialLine": "{months, plural, other {# tháng dùng thử miễn phí bao gồm mọi tính năng.}}",
+      "perMonth": "mỗi tháng",
+      "soon": "Sắp có",
+      "hint": "Chạm vào một tính năng để xem nó làm gì.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Trả lời Messenger & Instagram"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, other {Dùng thử mọi tính năng miễn phí # tháng. Sau đó chọn gói phù hợp với bạn.}}",
+      "noCard": "Không cần thẻ để bắt đầu."
+    },
+    "testimonial": {
+      "quoted": "“{quote}”"
+    }
   }
 }

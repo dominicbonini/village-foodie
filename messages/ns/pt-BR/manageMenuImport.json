@@ -112,7 +112,15 @@
     "addCategory": "+ Adicionar categoria",
     "ready": "{count, plural, one {# item pronto} other {# itens prontos}} para adicionar. Desmarque o que você não quiser.",
     "noPriceBody": "Defina um preço para cada um ou marque como grátis — senão ele entraria no ar a {zero}. Você só pode continuar depois de resolver isso.",
-    "incomplete": "Informe um nome para adicionar este item — linhas vazias não são importadas."
+    "incomplete": "Informe um nome para adicionar este item — linhas vazias não são importadas.",
+    "alreadyOnMenu": "Já está no seu cardápio",
+    "leftOut": "{count, plural, one {# item deixado de fora} other {# itens deixados de fora}}",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "newPrice": "novo preço {price}",
+    "updatePrice": "Atualizar preço",
+    "newCategory": "nova",
+    "similarTo": "Parecido com {name} do seu cardápio"
   },
   "extras": {
     "introSetup": "Alguns pratos podem ser configurados como <b>um item personalizável</b> ou mantidos como <b>pratos separados</b>. Escolha como cada um deve aparecer. Você pode mudar isso depois.",

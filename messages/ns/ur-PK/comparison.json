@@ -153,6 +153,7 @@
     "withNote": "{word}، {note}",
     "soon": "جلد آ رہا ہے",
     "fromPlan": "{plan} سے شروع",
+    "fromPlanNote": "{plan} سے شروع؛ {note}",
     "perCardPayment": "فی کارڈ ادائیگی {fee}",
     "trial": "{months, plural, one {# مہینہ} other {# مہینے}} مفت",
     "setupFee": "{price} ایک بار",

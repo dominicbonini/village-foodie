@@ -8,5 +8,12 @@
     "subject": "Nuevos eventos encontrados para {truck}: revisalos",
     "cta": "Revisá tu agenda →",
     "text": "Hola:\n\nHemos encontrado {n, plural, one {{count} evento nuevo en tu agenda que necesita tu aprobación} other {{count} eventos nuevos en tu agenda que necesitan tu aprobación}}:\n\n{list}\n\nRevisá tu agenda en: {url}\n\nCuando los apruebes, aparecerán en el mapa.\n\n— El equipo de HatchGrab"
+  },
+  "emptySchedule": {
+    "twoWays": "Si tenés fechas próximas, podés agregarlas de dos maneras:",
+    "importWay": "<b>{import}</b>: subí una foto o un PDF, o pegá el texto de tu agenda",
+    "manualWay": "<b>{add}</b>: agregá tus fechas una por una",
+    "breakLine": "Si te estás tomando un descanso, no hay problema: vamos a volver a revisar en un par de semanas.",
+    "textLink": "Podés agregar eventos acá: {url}"
   }
 }

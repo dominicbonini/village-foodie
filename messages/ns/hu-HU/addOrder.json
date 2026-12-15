@@ -66,6 +66,7 @@
   "noEventSelected": "Nincs kiválasztott esemény",
   "selectEvent": "Esemény kiválasztása",
   "futureEventSelected": "Kiválasztott esemény: {date}. A rendelések az esemény megnyitásakor jelennek meg a rendelési képernyőn.",
+  "futureEventNote": "Jövőbeli esemény kiválasztva. A rendelések az esemény megnyitásakor jelennek meg a rendelési képernyőn.",
   "todayNotOpen": "Mai esemény — még nem fogad rendelést. A rendelések sorba kerülnek, és az esemény megnyitásakor láthatók.",
   "eventEnded": "Ez az esemény véget ért — zárás után ad hozzá rendelést. Ellenőrizze, hogy a megfelelő eseményt választotta-e.",
   "loadingMenu": "Étlap betöltése…",

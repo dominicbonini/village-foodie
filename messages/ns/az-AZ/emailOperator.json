@@ -21,5 +21,16 @@
     "signoff": "— HatchGrab komandası · hatchgrab.com",
     "unknownVenue": "Naməlum məkan",
     "text": "Salam,\n\nCədvəlinizdə təsdiqinizi tələb edən {n, plural, one {{count} yeni tədbir} other {{count} yeni tədbir}} tapdıq:\n\n{list}\n\nOnlara buradan baxın: {url}\n\nTəsdiqlədikdən sonra tədbirlər xəritədə görünəcək.\n\n— HatchGrab komandası"
+  },
+  "emptySchedule": {
+    "subject": "{truck} üçün qarşıdan gələn tədbir yoxdur",
+    "hiName": "Salam, {name},",
+    "intro": "Cədvəlinizi yoxladıq, lakin qarşıdan gələn tədbir tapmadıq.",
+    "twoWays": "Qarşıda tarixləriniz varsa, onları iki yolla əlavə edə bilərsiniz:",
+    "importWay": "<b>{import}</b> — foto və ya PDF yükləyin, yaxud cədvəlin mətnini yapışdırın",
+    "manualWay": "<b>{add}</b> — tarixlərinizi bir-bir əlavə edin",
+    "cta": "Cədvəlinizə keçin →",
+    "breakLine": "Fasilə verirsinizsə, problem deyil — bir neçə həftədən sonra yenidən yoxlayacağıq.",
+    "textLink": "Tədbirləri burada əlavə edə bilərsiniz: {url}"
   }
 }

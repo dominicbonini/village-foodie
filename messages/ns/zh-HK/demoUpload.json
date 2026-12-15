@@ -52,10 +52,14 @@
     "fileTypes": "圖片或 PDF",
     "or": "或",
     "pasteLabel": "貼上餐牌文字",
-    "pastePlaceholder": "在此貼上你的餐牌——食品名稱、描述、價錢…"
+    "pastePlaceholder": "在此貼上你的餐牌——食品名稱、描述、價錢…",
+    "addPage": "+ 加入頁面",
+    "page": "第 {n} 頁",
+    "onePage": "1 頁",
+    "pages": "{n} 頁",
+    "maxPages": "最多 3 頁",
+    "removePage": "移除第 {n} 頁"
   },
   "emailLabel": "你的電郵",
-  "emailNote": "我們會以電郵寄你示範連結，並可能就設定 HatchGrab 與你聯絡。<link>私隱政策</link>",
-  "marketing": "間中寄給我 HatchGrab 的實用貼士和消息",
   "emailInvalid": "請輸入有效的電郵地址。"
 }

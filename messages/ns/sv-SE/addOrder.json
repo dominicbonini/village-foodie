@@ -66,6 +66,7 @@
   "noEventSelected": "Inget evenemang valt",
   "selectEvent": "Välj evenemang",
   "futureEventSelected": "Evenemang {date} valt. Beställningarna visas på beställningsskärmen när evenemanget öppnar.",
+  "futureEventNote": "Kommande evenemang valt. Beställningarna visas på beställningsskärmen när evenemanget öppnar.",
   "todayNotOpen": "Dagens evenemang — inte öppet för beställningar än. Beställningarna köas och syns när du öppnar evenemanget.",
   "eventEnded": "Evenemanget har avslutats — du lägger till en beställning efter stängning. Kontrollera att du har valt rätt evenemang.",
   "loadingMenu": "Laddar menyn…",

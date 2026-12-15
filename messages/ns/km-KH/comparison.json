@@ -153,6 +153,7 @@
     "withNote": "{word}៖ {note}",
     "soon": "នឹងមកដល់ឆាប់ៗ",
     "fromPlan": "ចាប់ពីកញ្ចប់ {plan}",
+    "fromPlanNote": "ចាប់ពីកញ្ចប់ {plan} {note}",
     "perCardPayment": "{fee} ក្នុងមួយការបង់ដោយកាត",
     "trial": "{months, plural, one {# ខែ} other {# ខែ}} ឥតគិតថ្លៃ",
     "setupFee": "{price} តែម្តង",

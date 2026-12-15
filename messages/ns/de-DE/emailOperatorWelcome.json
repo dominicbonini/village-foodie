@@ -1,0 +1,16 @@
+{
+  "subject": "Ihr HatchGrab-Konto ist bereit",
+  "greeting": "Hallo,",
+  "ready": "Ihr HatchGrab-Konto für {truck} ist bereit.",
+  "button": "Anmelden",
+  "emailLine": "E-Mail: {email}",
+  "passwordLine": "Vorläufiges Passwort: {password}",
+  "choosePassword": "Bei der ersten Anmeldung wählen Sie Ihr eigenes Passwort.",
+  "noPassword": "Vorläufiges Passwort vergessen? Nutzen Sie auf der Anmeldeseite „{forgot}“.",
+  "next": "So geht es weiter:",
+  "step1": "Prüfen Sie Ihre Speisekarte und die Allergene.",
+  "step2": "Tragen Sie ein, wann und wo Sie verkaufen.",
+  "step3": "Holen Sie sich die HatchGrab-App für Ihr Tablet oder Smartphone: {stores}",
+  "questions": "Bei Fragen antworten Sie einfach auf diese E-Mail.",
+  "role": "Gründer, HatchGrab"
+}

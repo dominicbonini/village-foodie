@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Ajuda",
+    "menu": "Menú"
+  },
+  "hero": {
+    "pillOrdering": "Comandes en línia",
+    "pillSlots": "Hores de recollida",
+    "pillKitchen": "Control de la cuina",
+    "subtitle": "Els clients fan la comanda per endavant i trien l’hora de recollida, i tu ho tens tot sota control, siguis on siguis.",
+    "devicesLabel": "Un client demana una pizza margarita al mòbil i la comanda apareix a la tauleta de la cuina.",
+    "today": "Avui",
+    "place": "Plaça del Poble",
+    "sides": "Acompanyaments",
+    "pizzas": "Pizzes",
+    "dish": {
+      "garlicBread": "Pa d’all",
+      "pepperoni": "Pepperoni",
+      "veggie": "Vegetal",
+      "special": "Especial",
+      "fourCheese": "Quatre formatges",
+      "margherita": "Margarita"
+    },
+    "desc": {
+      "garlicBread": "Amb mozzarella",
+      "pepperoni": "Pepperoni picant, mozzarella",
+      "veggie": "Pebrot, ceba, olives",
+      "special": "Pernil i xampinyons",
+      "fourCheese": "Mozzarella, cheddar, blau, cabra",
+      "margherita": "Tomàquet fresc, mozzarella, alfàbrega"
+    },
+    "photoAlt": "Pizza margarita",
+    "placed": "Comanda feta ✓"
+  },
+  "strip": {
+    "label": "Què fa HatchGrab",
+    "devicesLine": "Mòbil, tauleta, portàtil o datàfon",
+    "paidTitle": "Cobres directament",
+    "paidLine": "Els pagaments amb targeta, al teu compte",
+    "setupTitle": "A punt en minuts",
+    "setupLine": "Fes una foto a la carta i rep comandes",
+    "offlineLine": "Les comandes es posen en pausa soles",
+    "setupFastTitle": "Configuració en 15 minuts",
+    "setupFastLine": "Fes una foto a la carta i comença a rebre comandes.",
+    "paidUpfrontTitle": "Cobrament per avançat",
+    "paidUpfrontLine": "Els pagaments amb targeta van directament al teu compte.",
+    "orderAheadTitle": "Comandes abans d’obrir",
+    "orderAheadLine": "Els clients demanen per avançat, així que tens feina des del primer minut.",
+    "socialTitle": "Automatitza les xarxes socials",
+    "socialLine": "A punt per publicar, cada setmana o cada dia",
+    "whatsappLine": "Respon mentre ets a la carretera"
+  },
+  "ordering": {
+    "eyebrow": "Per a la vida a la carretera",
+    "heading": "Pensat per als <o>food trucks,</o> no per als restaurants.",
+    "photoAlt": "Clients fent cua a la finestreta d’un food truck",
+    "queuePhotoAlt": "Clients fent cua a la finestreta d’un food truck"
+  },
+  "does": {
+    "heading": "Fes que <o>demanar</o> sigui fàcil per als teus <o>clients.</o>",
+    "subtitle": "Dona als clients la llibertat de mirar la carta, fer comandes per endavant i triar l’hora de recollida que els vagi millor. HatchGrab facilita les comandes als clients i ajuda els propietaris de food trucks a portar el servei amb més fluïdesa.",
+    "capacityLine": "{nBox} {count, plural, one {pizza} other {pizzes}} cada {mBox} {minutes, plural, one {minut} other {minuts}}",
+    "laptop": "Portàtil",
+    "tablet": "Tauleta",
+    "phone": "Mòbil",
+    "cardMachine": "Datàfon",
+    "thisWeek": "aquesta setmana",
+    "placeStation": "Carrer Major",
+    "placeFarmers": "Mercat de pagès",
+    "shareTo": "Comparteix a",
+    "question": "«On sou aquesta nit?»",
+    "reply": "{place}, de {from} a {to}. Ens hi veiem!",
+    "whatsappText": "El teu WhatsApp respon mentre condueixes cap a la parada o ets a la planxa, amb la teva carta i el teu calendari.",
+    "signalLost": "Sense cobertura",
+    "selected": "seleccionada",
+    "full": "plena"
+  },
+  "chalkboard": {
+    "eyebrow": "DE LA FOTO A LA CARTA EN 60 SEGONS",
+    "heading": "Mira la teva carta funcionant abans de registrar-te enlloc.",
+    "subtitle": "No escriguis els plats un per un. Deixa anar aquí mateix una foto de la teva carta.",
+    "dropLead": "Arrossega aquí la foto de la carta",
+    "boardTitle": "CARTA",
+    "cardTitle": "La teva carta",
+    "photoLabel": "FOTO",
+    "cameraLabel": "Un mòbil fotografia la pissarra i la mostra com una carta des de la qual els clients poden fer la comanda",
+    "dish": {
+      "burger": "Burger clàssica",
+      "fries": "Patates carregades",
+      "tacos": "Trio de tacos",
+      "cornDog": "Corn dog",
+      "wrap": "Wrap d’halloumi",
+      "onionRings": "Anells de ceba",
+      "churros": "Minixurros",
+      "milkshake": "Batut"
+    }
+  },
+  "choosePhoto": "Tria una foto",
+  "closing": {
+    "heading": "Prova-ho amb la teva <o>pròpia carta</o>",
+    "line": "Mira la teva carta funcionant en menys de 60 segons. Sense registre. Sense targeta.",
+    "question": "Tens cap pregunta?",
+    "questionLink": "Envia’ns un missatge"
+  },
+  "upload": {
+    "lead": "Mira-la com a pàgina de comandes en menys de 60 segons.",
+    "modePhoto": "Foto o PDF",
+    "modePaste": "Enganxa text",
+    "modeLabel": "Com vols afegir la carta",
+    "dragHere": "o arrossega-la aquí",
+    "pastePlaceholder": "Enganxa aquí la teva carta: plats i preus",
+    "privacy": "Política de privadesa"
+  },
+  "more": {
+    "eyebrow": "Tota la resta que necessites",
+    "heading": "<o>Molt més que</o> comandes en línia.",
+    "line": "Estoc, esdeveniments, personal i paperassa, tot en un sol lloc.",
+    "stockTitle": "Control de l’estoc",
+    "stockText": "Defineix una quantitat. Quan un plat s’esgota, ja no es pot demanar.",
+    "dealsTitle": "Menús i extres",
+    "dealsText": "Agrupa plats en menús i ofereix extres en pagar.",
+    "eventsTitle": "Preus de festival i esdeveniments privats",
+    "eventsText": "Posa els teus propis preus als festivals. Cada esdeveniment privat té el seu propi enllaç de comandes i codi QR.",
+    "printingTitle": "Impressió de tiquets de cuina",
+    "printingText": "Imprimeix les comandes a la teva impressora Bluetooth o amb cable.",
+    "staffText": "Cada persona té el seu propi accés. Totes les pantalles, sempre sincronitzades.",
+    "profitTitle": "Beneficis i informes",
+    "profitText": "Mira quant has guanyat a cada parada. Informes a punt per al teu gestor.",
+    "importsTitle": "Importació automàtica del calendari",
+    "importsText": "Tens les dates al teu web? Les trobem i les importem perquè no les hagis d’escriure dues vegades. Tu només les confirmes.",
+    "certificatesTitle": "Certificats i recordatoris",
+    "certificatesText": "Desa els teus certificats en un sol lloc. T’avisem abans que caduquin i els pots enviar als organitzadors de festivals amb un sol toc.",
+    "link": "Descobreix totes les funcions →"
+  },
+  "features": {
+    "trialNote": "🎁 La prova gratuïta {months, plural, one {d’# mes} other {de # mesos}} ho inclou tot.",
+    "trialLine": "La prova gratuïta {months, plural, one {d’# mes} other {de # mesos}} ho inclou tot.",
+    "perMonth": "al mes",
+    "soon": "Aviat",
+    "hint": "Toca una funció per veure què fa.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Respostes de Messenger i Instagram"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Prova-ho tot gratis durant # mes. Després, tria el pla que més et convingui.} many {Prova-ho tot gratis durant # mesos. Després, tria el pla que més et convingui.} other {Prova-ho tot gratis durant # mesos. Després, tria el pla que més et convingui.}}",
+    "noCard": "No cal targeta per començar."
+  },
+  "testimonial": {
+    "quoted": "«{quote}»"
+  }
+}

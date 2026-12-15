@@ -21,5 +21,16 @@
     "signoff": "— Echipa HatchGrab · hatchgrab.com",
     "unknownVenue": "Locație necunoscută",
     "text": "Bună ziua,\n\nAm găsit în programul dumneavoastră {n, plural, one {{count} eveniment nou} few {{count} evenimente noi} other {{count} de evenimente noi}} care trebuie aprobate:\n\n{list}\n\nLe puteți verifica aici: {url}\n\nDupă ce le aprobați, vor apărea pe hartă.\n\n— Echipa HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Niciun eveniment viitor pentru {truck}",
+    "hiName": "Bună ziua, {name},",
+    "intro": "Am verificat programul dumneavoastră, dar nu am găsit niciun eveniment viitor.",
+    "twoWays": "Dacă aveți date în plan, le puteți adăuga în două moduri:",
+    "importWay": "<b>{import}</b> – încărcați o fotografie sau un PDF ori lipiți textul programului",
+    "manualWay": "<b>{add}</b> – adăugați-vă datele pe rând",
+    "cta": "Mergeți la program →",
+    "breakLine": "Dacă luați o pauză, nicio problemă – verificăm din nou peste câteva săptămâni.",
+    "textLink": "Puteți adăuga evenimente aici: {url}"
   }
 }

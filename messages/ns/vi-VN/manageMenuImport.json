@@ -112,7 +112,15 @@
     "addCategory": "+ Thêm danh mục",
     "ready": "{count, plural, one {# món} other {# món}} sẵn sàng để thêm. Bỏ chọn những món bạn không muốn.",
     "noPriceBody": "Đặt giá cho từng món, hoặc đánh dấu miễn phí — nếu không, món sẽ được bán với giá {zero}. Bạn chưa thể tiếp tục cho đến khi xử lý xong.",
-    "incomplete": "Nhập tên để thêm món này — dòng trống sẽ không được nhập."
+    "incomplete": "Nhập tên để thêm món này — dòng trống sẽ không được nhập.",
+    "alreadyOnMenu": "Đã có trong thực đơn của bạn",
+    "leftOut": "{count, plural, one {Bỏ qua # món} other {Bỏ qua # món}}",
+    "show": "Hiện",
+    "hide": "Ẩn",
+    "newPrice": "giá mới {price}",
+    "updatePrice": "Cập nhật giá",
+    "newCategory": "mới",
+    "similarTo": "Giống {name} trong thực đơn của bạn"
   },
   "extras": {
     "introSetup": "Một số món có thể thiết lập thành <b>một món có tùy chọn</b> hoặc giữ thành <b>các món riêng</b>. Hãy chọn cách hiển thị cho từng món. Bạn có thể thay đổi sau.",

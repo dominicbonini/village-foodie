@@ -21,5 +21,16 @@
     "signoff": "— HatchGrab-teymið · hatchgrab.com",
     "unknownVenue": "Óþekktur staður",
     "text": "Halló,\n\nVið fundum {n, plural, one {{count} nýjan viðburð} other {{count} nýja viðburði}} á dagskránni þinni sem bíða samþykkis þíns:\n\n{list}\n\nFarðu yfir þá hér: {url}\n\nÞegar þú hefur samþykkt þá birtast þeir á kortinu.\n\n— HatchGrab-teymið"
+  },
+  "emptySchedule": {
+    "subject": "Engir væntanlegir viðburðir hjá {truck}",
+    "hiName": "Hæ {name},",
+    "intro": "Við skoðuðum dagskrána þína en fundum enga væntanlega viðburði.",
+    "twoWays": "Ef þú átt dagsetningar fram undan geturðu bætt þeim við á tvo vegu:",
+    "importWay": "<b>{import}</b> – hlaðaðu upp mynd eða PDF eða límdu inn texta dagskrárinnar",
+    "manualWay": "<b>{add}</b> – bættu dagsetningunum þínum við einni í einu",
+    "cta": "Opna dagskrána →",
+    "breakLine": "Ef þú ert í pásu er það í góðu lagi – við athugum aftur eftir nokkrar vikur.",
+    "textLink": "Þú getur bætt við viðburðum hér: {url}"
   }
 }

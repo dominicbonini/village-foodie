@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Ohjeet",
+    "menu": "Valikko"
+  },
+  "hero": {
+    "pillOrdering": "Verkkotilaukset",
+    "pillSlots": "Noutoajat",
+    "pillKitchen": "Keittiö hallussa",
+    "subtitle": "Anna asiakkaiden tilata etukäteen ja valita noutoaika – ja pidä homma hallussa, missä ikinä oletkin.",
+    "devicesLabel": "Asiakas tilaa Margheritan puhelimellaan, ja tilaus ilmestyy keittiön tabletille.",
+    "today": "Tänään",
+    "place": "Kauppatori",
+    "sides": "Lisukkeet",
+    "pizzas": "Pizzat",
+    "dish": {
+      "garlicBread": "Valkosipulileipä",
+      "pepperoni": "Pepperoni",
+      "veggie": "Kasvis",
+      "special": "Talon erikoinen",
+      "fourCheese": "Neljä juustoa",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "Mozzarellalla",
+      "pepperoni": "Tulinen pepperoni, mozzarella",
+      "veggie": "Paprika, sipuli, oliivit",
+      "special": "Kinkku ja herkkusieni",
+      "fourCheese": "Mozzarella, cheddar, sinihome, vuohenjuusto",
+      "margherita": "Tuore tomaatti, mozzarella, basilika"
+    },
+    "photoAlt": "Margherita-pizza",
+    "placed": "Tilaus tehty ✓"
+  },
+  "strip": {
+    "label": "Mitä HatchGrab tekee",
+    "devicesLine": "Puhelin, tabletti, läppäri tai maksupääte",
+    "paidTitle": "Maksut suoraan sinulle",
+    "paidLine": "Korttimaksut omalle tilillesi",
+    "setupTitle": "Käytössä minuuteissa",
+    "setupLine": "Kuvaa ruokalista ja ala ottaa tilauksia",
+    "offlineLine": "Tilaukset keskeytyvät automaattisesti",
+    "setupFastTitle": "Käyttöön 15 minuutissa",
+    "setupFastLine": "Kuvaa ruokalista ja ala ottaa tilauksia vastaan.",
+    "paidUpfrontTitle": "Maksettu etukäteen",
+    "paidUpfrontLine": "Korttimaksut menevät suoraan tilillesi.",
+    "orderAheadTitle": "Tilauksia jo ennen avaamista",
+    "orderAheadLine": "Asiakkaat tilaavat etukäteen, joten sinulla on kiirettä ensimmäisestä minuutista.",
+    "socialTitle": "Automatisoi somesi",
+    "socialLine": "Valmiina julkaistavaksi, viikoittain tai päivittäin",
+    "whatsappLine": "Vastaa, kun olet tien päällä"
+  },
+  "ordering": {
+    "eyebrow": "Elämään tien päällä",
+    "heading": "Tehty <o>ruokarekoille,</o> ei ravintoloille.",
+    "photoAlt": "Asiakkaita jonossa ruokarekan myyntiluukulla",
+    "queuePhotoAlt": "Asiakkaita jonossa ruokarekan myyntiluukulla"
+  },
+  "does": {
+    "heading": "Tee <o>tilaamisesta</o> helppoa <o>asiakkaillesi.</o>",
+    "subtitle": "Anna asiakkaille vapaus selata ruokalistaasi, tilata etukäteen ja valita heille sopiva noutoaika. HatchGrab tekee tilaamisesta helpompaa asiakkaille ja auttaa ruokarekkayrittäjiä hoitamaan palvelun sujuvammin.",
+    "capacityLine": "{nBox} {count, plural, one {pizza} other {pizzaa}} {mBox} {minutes, plural, one {minuutin} other {minuutin}} välein",
+    "laptop": "Läppäri",
+    "tablet": "Tabletti",
+    "phone": "Puhelin",
+    "cardMachine": "Maksupääte",
+    "thisWeek": "tällä viikolla",
+    "placeStation": "Asematie",
+    "placeFarmers": "Lähiruokatori",
+    "shareTo": "Jaa",
+    "question": "”Missä olette tänä iltana?”",
+    "reply": "{place}, klo {from}–{to}. Nähdään siellä!",
+    "whatsappText": "WhatsAppiisi vastataan, kun ajat myyntipaikalle tai seisot grillin ääressä — oman ruokalistasi ja aikataulusi pohjalta.",
+    "signalLost": "Ei kenttää",
+    "selected": "valittu",
+    "full": "täynnä"
+  },
+  "chalkboard": {
+    "eyebrow": "MUUNNOS 60 SEKUNNISSA",
+    "heading": "Näe ruokalistasi livenä ennen kuin rekisteröidyt mihinkään.",
+    "subtitle": "Älä kirjoita annoksia yksi kerrallaan. Pudota kuva ruokalistastasi tähän.",
+    "dropLead": "Vedä ruokalistasi kuva tähän",
+    "boardTitle": "RUOKALISTA",
+    "cardTitle": "Ruokalistasi",
+    "photoLabel": "KUVA",
+    "cameraLabel": "Puhelin kuvaa liitutaulun ja näyttää sen ruokalistana, josta asiakkaat voivat tilata",
+    "dish": {
+      "burger": "Klassikkoburgeri",
+      "fries": "Herkkuranskikset",
+      "tacos": "Kolme tacoa",
+      "cornDog": "Corndog",
+      "wrap": "Halloumiwrap",
+      "onionRings": "Sipulirenkaat",
+      "churros": "Churropalat",
+      "milkshake": "Pirtelö"
+    }
+  },
+  "choosePhoto": "Valitse kuva",
+  "closing": {
+    "heading": "Kokeile <o>omalla ruokalistallasi</o>",
+    "line": "Näe ruokalistasi toiminnassa alle 60 sekunnissa. Ei rekisteröitymistä. Ei korttia.",
+    "question": "Onko sinulla kysyttävää?",
+    "questionLink": "Lähetä meille viesti"
+  },
+  "upload": {
+    "lead": "Näe se tilaussivuna alle 60 sekunnissa.",
+    "modePhoto": "Kuva tai PDF",
+    "modePaste": "Liitä teksti",
+    "modeLabel": "Miten lisäät ruokalistasi",
+    "dragHere": "tai vedä se tähän",
+    "pastePlaceholder": "Liitä ruokalistasi tähän — annokset ja hinnat",
+    "privacy": "Tietosuojaseloste"
+  },
+  "more": {
+    "eyebrow": "Kaikki muu, mitä tarvitset",
+    "heading": "<o>Enemmän kuin</o> pelkät verkkotilaukset.",
+    "line": "Varasto, tapahtumat, henkilökunta ja paperityöt samassa paikassa.",
+    "stockTitle": "Varastonhallinta",
+    "stockText": "Aseta määrä. Kun annos on loppuunmyyty, asiakkaat eivät voi enää tilata sitä.",
+    "dealsTitle": "Ateriat ja lisät",
+    "dealsText": "Yhdistä annoksia aterioiksi ja tarjoa lisiä kassalla.",
+    "eventsTitle": "Festivaalihinnat ja yksityistilaisuudet",
+    "eventsText": "Aseta omat hinnat festivaaleille. Anna yksityistilaisuuksille oma tilauslinkki ja QR-koodi.",
+    "printingTitle": "Keittiölappujen tulostus",
+    "printingText": "Tulosta tilaukset omalle Bluetooth- tai johdolliselle tulostimellesi.",
+    "staffText": "Jokainen saa omat tunnukset. Kaikki näytöt pysyvät ajan tasalla.",
+    "profitTitle": "Tuotto ja raportit",
+    "profitText": "Näe, paljonko tienasit kullakin myyntipaikalla. Raportit valmiina kirjanpitäjällesi.",
+    "importsTitle": "Aikataulun automaattinen tuonti",
+    "importsText": "Päivämäärät verkkosivustollasi? Etsimme ja tuomme ne, joten sinun ei tarvitse kirjoittaa niitä kahdesti. Sinä vain hyväksyt.",
+    "certificatesTitle": "Todistukset ja muistutukset",
+    "certificatesText": "Pidä todistuksesi yhdessä paikassa. Saat muistutuksen ennen vanhenemista ja lähetät ne festivaalijärjestäjille yhdellä napautuksella.",
+    "link": "Tutustu kaikkiin ominaisuuksiin →"
+  },
+  "features": {
+    "trialNote": "{months, plural, one {🎁 # kuukauden ilmainen kokeilujaksosi sisältää kaiken.} other {🎁 # kuukauden ilmainen kokeilujaksosi sisältää kaiken.}}",
+    "trialLine": "{months, plural, one {# kuukauden ilmainen kokeilujaksosi sisältää kaiken.} other {# kuukauden ilmainen kokeilujaksosi sisältää kaiken.}}",
+    "perMonth": "/ kk",
+    "soon": "Tulossa",
+    "hint": "Napauta ominaisuutta nähdäksesi, mitä se tekee.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Messengerin ja Instagramin vastaukset"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Kokeile kaikkea ilmaiseksi # kuukauden ajan. Valitse sitten sopiva paketti.} other {Kokeile kaikkea ilmaiseksi # kuukauden ajan. Valitse sitten sopiva paketti.}}",
+    "noCard": "Korttia ei tarvita aloittamiseen."
+  },
+  "testimonial": {
+    "quoted": "”{quote}”"
+  }
+}

@@ -3,6 +3,6 @@
   "heading": "Din demo är klar",
   "intro": "Här är länken till demon vi byggde utifrån din meny. Beställ från den som en av dina kunder och se sedan beställningen komma in i din översikt. Ingen inloggning behövs – tryck bara på den.",
   "button": "Öppna min demo",
-  "deletion": "Det här är en demo, så vi sparar den inte: vi raderar den, och menyn du laddade upp, den {date}. Vill du behålla din meny trycker du på ”Börja gratis, behåll min meny” i demon innan den raderas.",
-  "deletionSoon": "Det här är en demo, så vi sparar den inte: vi raderar den, och menyn du laddade upp, efter 24 timmar. Vill du behålla din meny trycker du på ”Börja gratis, behåll min meny” i demon innan den raderas."
+  "deletionOn": "Det här är en demo, så vi sparar den inte: vi raderar den, och menyn du laddade upp, den {date}. Vill du behålla din meny trycker du på ”Börja gratis” i demon innan den raderas.",
+  "deletionWeek": "Det här är en demo, så vi sparar den inte: vi raderar den, och menyn du laddade upp, efter 7 dagar. Vill du behålla din meny trycker du på ”Börja gratis” i demon innan den raderas."
 }

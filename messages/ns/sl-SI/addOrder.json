@@ -66,6 +66,7 @@
   "noEventSelected": "Ni izbranega dogodka",
   "selectEvent": "Izberi dogodek",
   "futureEventSelected": "Izbran dogodek: {date}. Naročila bodo prikazana na zaslonu za naročila, ko se dogodek odpre.",
+  "futureEventNote": "Izbran prihodnji dogodek. Naročila bodo prikazana na zaslonu za naročila, ko se dogodek odpre.",
   "todayNotOpen": "Današnji dogodek — še ni odprt za naročila. Naročila bodo v čakalni vrsti in vidna, ko odprete dogodek.",
   "eventEnded": "Ta dogodek se je končal — naročilo dodajate po zaprtju. Preverite, ali ste izbrali pravi dogodek.",
   "loadingMenu": "Nalaganje jedilnika…",

@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Pagalba",
+    "menu": "Meniu"
+  },
+  "hero": {
+    "pillOrdering": "Užsakymai internetu",
+    "pillSlots": "Atsiėmimo laikai",
+    "pillKitchen": "Virtuvės valdymas",
+    "subtitle": "Leiskite klientams užsisakyti iš anksto ir pasirinkti atsiėmimo laiką, o patys viską kontroliuokite — kad ir kur būtumėte.",
+    "devicesLabel": "Klientas telefonu užsisako picą Margarita, ir ji atsiranda virtuvės planšetėje.",
+    "today": "Šiandien",
+    "place": "Turgaus aikštė",
+    "sides": "Garnyrai",
+    "pizzas": "Picos",
+    "dish": {
+      "garlicBread": "Česnakinė duona",
+      "pepperoni": "Peperoni",
+      "veggie": "Vegetariška",
+      "special": "Firminė",
+      "fourCheese": "Keturių sūrių",
+      "margherita": "Margarita"
+    },
+    "desc": {
+      "garlicBread": "Su mocarela",
+      "pepperoni": "Aštrus peperoni, mocarela",
+      "veggie": "Paprika, svogūnai, alyvuogės",
+      "special": "Kumpis ir pievagrybiai",
+      "fourCheese": "Mocarela, čederis, pelėsinis, ožkų sūris",
+      "margherita": "Švieži pomidorai, mocarela, bazilikai"
+    },
+    "photoAlt": "Pica Margarita",
+    "placed": "Užsakymas pateiktas ✓"
+  },
+  "strip": {
+    "label": "Ką daro HatchGrab",
+    "devicesLine": "Telefonas, planšetė, kompiuteris ar terminalas",
+    "paidTitle": "Pinigai tiesiai jums",
+    "paidLine": "Mokėjimai kortele – į jūsų sąskaitą",
+    "setupTitle": "Paruošta per minutes",
+    "setupLine": "Nufotografuokite meniu ir pradėkite",
+    "offlineLine": "Užsakymai automatiškai sustabdomi",
+    "setupFastTitle": "Paruošta per 15 minučių",
+    "setupFastLine": "Nufotografuokite meniu ir pradėkite priimti užsakymus.",
+    "paidUpfrontTitle": "Apmokėta iš anksto",
+    "paidUpfrontLine": "Mokėjimai kortele keliauja tiesiai į jūsų sąskaitą.",
+    "orderAheadTitle": "Užsakymai dar prieš atidarant",
+    "orderAheadLine": "Klientai užsisako iš anksto, todėl darbo turite nuo pirmos minutės.",
+    "socialTitle": "Automatizuokite socialinius tinklus",
+    "socialLine": "Paruošta skelbti kas savaitę ar kasdien",
+    "whatsappLine": "Atsako, kol esate kelyje"
+  },
+  "ordering": {
+    "eyebrow": "Gyvenimui kelyje",
+    "heading": "Sukurta <o>food truck verslui,</o> ne restoranams.",
+    "photoAlt": "Klientai eilėje prie maisto furgono aptarnavimo langelio",
+    "queuePhotoAlt": "Klientai eilėje prie maisto furgono aptarnavimo langelio"
+  },
+  "does": {
+    "heading": "Supaprastinkite <o>užsakymus</o> savo <o>klientams.</o>",
+    "subtitle": "Suteikite klientams laisvę naršyti jūsų meniu, užsisakyti iš anksto ir pasirinkti jiems tinkamą atsiėmimo laiką. HatchGrab palengvina užsakymą klientams ir padeda food truck savininkams sklandžiau valdyti aptarnavimą.",
+    "capacityLine": "{nBox} {count, plural, one {pica} few {picos} many {picos} other {picų}} kas {mBox} {minutes, plural, one {minutę} few {minutes} many {minutės} other {minučių}}",
+    "laptop": "Nešiojamasis kompiuteris",
+    "tablet": "Planšetė",
+    "phone": "Telefonas",
+    "cardMachine": "Mokėjimo terminalas",
+    "thisWeek": "šią savaitę",
+    "placeStation": "Stoties gatvė",
+    "placeFarmers": "Ūkininkų turgus",
+    "shareTo": "Bendrinti",
+    "question": "„Kur būsite šįvakar?“",
+    "reply": "{place}, nuo {from} iki {to}. Iki pasimatymo!",
+    "whatsappText": "Į žinutes WhatsApp atsakoma, kol vairuojate į prekybos vietą ar stovite prie grilio, – pagal jūsų meniu ir tvarkaraštį.",
+    "signalLost": "Nėra ryšio",
+    "selected": "pasirinktas",
+    "full": "užpildytas"
+  },
+  "chalkboard": {
+    "eyebrow": "MOMENTINIS PAVERTIMAS PER 60 SEKUNDŽIŲ",
+    "heading": "Pamatykite savo meniu veikiantį dar prieš bet kur registruodamiesi.",
+    "subtitle": "Neveskite patiekalų po vieną. Tiesiog numeskite meniu nuotrauką čia.",
+    "dropLead": "Nuvilkite meniu nuotrauką čia",
+    "boardTitle": "MENIU",
+    "cardTitle": "Jūsų meniu",
+    "photoLabel": "NUOTRAUKA",
+    "cameraLabel": "Telefonas nufotografuoja lentą ir parodo ją kaip meniu, iš kurio klientai gali užsisakyti",
+    "dish": {
+      "burger": "Klasikinis burgeris",
+      "fries": "Bulvytės su priedais",
+      "tacos": "Trys tako",
+      "cornDog": "Kukurūzinė dešrelė",
+      "wrap": "Halloumi tortilija",
+      "onionRings": "Svogūnų žiedai",
+      "churros": "Čiurosų kąsneliai",
+      "milkshake": "Pieno kokteilis"
+    }
+  },
+  "choosePhoto": "Pasirinkti nuotrauką",
+  "closing": {
+    "heading": "Išbandykite su <o>savo meniu</o>",
+    "line": "Pamatykite, kaip veikia jūsų meniu, greičiau nei per 60 sekundžių. Be registracijos. Be kortelės.",
+    "question": "Turite klausimų?",
+    "questionLink": "Parašykite mums žinutę"
+  },
+  "upload": {
+    "lead": "Pamatykite jį kaip užsakymų puslapį greičiau nei per 60 sekundžių.",
+    "modePhoto": "Nuotrauka ar PDF",
+    "modePaste": "Įklijuoti tekstą",
+    "modeLabel": "Kaip pridėti meniu",
+    "dragHere": "arba nuvilkite jį čia",
+    "pastePlaceholder": "Įklijuokite meniu čia — patiekalus ir kainas",
+    "privacy": "Privatumo politika"
+  },
+  "more": {
+    "eyebrow": "Visa kita, ko jums reikia",
+    "heading": "<o>Daugiau nei</o> tik užsakymai internetu.",
+    "line": "Atsargos, renginiai, darbuotojai ir dokumentai – viskas vienoje vietoje.",
+    "stockTitle": "Atsargų valdymas",
+    "stockText": "Nustatykite kiekį. Kai patiekalas išparduodamas, klientai jo nebegali užsisakyti.",
+    "dealsTitle": "Rinkiniai ir priedai",
+    "dealsText": "Sujunkite patiekalus į rinkinius ir siūlykite priedus apmokant.",
+    "eventsTitle": "Festivalių kainos ir privatūs renginiai",
+    "eventsText": "Nustatykite savo kainas festivaliams. Privatiems renginiams suteikite atskirą užsakymų nuorodą ir QR kodą.",
+    "printingTitle": "Virtuvės kvitų spausdinimas",
+    "printingText": "Spausdinkite užsakymus savo Bluetooth ar laidiniu spausdintuvu.",
+    "staffText": "Kiekvienas gauna savo prisijungimą. Visi ekranai lieka sinchronizuoti.",
+    "profitTitle": "Pelnas ir ataskaitos",
+    "profitText": "Matykite, kiek uždirbote kiekvienoje prekybos vietoje. Ataskaitos paruoštos jūsų buhalteriui.",
+    "importsTitle": "Automatinis tvarkaraščio importas",
+    "importsText": "Datos jūsų svetainėje? Jas surandame ir importuojame, kad nereikėtų jų vesti dukart. Jums tereikia patvirtinti.",
+    "certificatesTitle": "Sertifikatai ir priminimai",
+    "certificatesText": "Laikykite sertifikatus vienoje vietoje. Gaukite priminimus prieš jiems nustojant galioti ir vienu palietimu siųskite juos festivalių organizatoriams.",
+    "link": "Peržiūrėkite visas funkcijas →"
+  },
+  "features": {
+    "trialNote": "🎁 Jūsų {months, plural, one {# mėnesio} few {# mėnesių} many {# mėnesio} other {# mėnesių}} nemokamas bandomasis laikotarpis apima viską.",
+    "trialLine": "Jūsų {months, plural, one {# mėnesio} few {# mėnesių} many {# mėnesio} other {# mėnesių}} nemokamas bandomasis laikotarpis apima viską.",
+    "perMonth": "per mėn.",
+    "soon": "Netrukus",
+    "hint": "Bakstelėkite funkciją, kad pamatytumėte, ką ji daro.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Messenger ir Instagram atsakymai"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Išbandykite viską nemokamai # mėnesį. Tada pasirinkite jums tinkamą planą.} few {Išbandykite viską nemokamai # mėnesius. Tada pasirinkite jums tinkamą planą.} many {Išbandykite viską nemokamai # mėnesio. Tada pasirinkite jums tinkamą planą.} other {Išbandykite viską nemokamai # mėnesių. Tada pasirinkite jums tinkamą planą.}}",
+    "noCard": "Norint pradėti, kortelės nereikia."
+  },
+  "testimonial": {
+    "quoted": "„{quote}“"
+  }
+}

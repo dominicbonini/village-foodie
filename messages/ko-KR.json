@@ -1747,6 +1747,7 @@
     "noEventSelected": "선택된 영업 일정 없음",
     "selectEvent": "영업 일정 선택",
     "futureEventSelected": "선택한 영업 일정: {date}. 영업이 시작되면 주문 화면에 주문이 표시됩니다.",
+    "futureEventNote": "예정된 영업 일정을 선택했습니다. 영업이 시작되면 주문 화면에 주문이 표시됩니다.",
     "todayNotOpen": "오늘 영업 일정 — 아직 주문을 받기 전입니다. 영업을 시작하면 대기 중인 주문이 표시됩니다.",
     "eventEnded": "이 영업 일정은 종료되었습니다 — 영업 종료 후 주문을 추가하고 있습니다. 올바른 영업 일정을 선택했는지 확인하세요.",
     "loadingMenu": "메뉴 불러오는 중…",
@@ -1804,6 +1805,17 @@
       "signoff": "— HatchGrab 팀 · hatchgrab.com",
       "unknownVenue": "알 수 없는 영업 장소",
       "text": "안녕하세요,\n\n일정에서 승인이 필요한 {n, plural, one {새 영업 일정 {count}건} other {새 영업 일정 {count}건}}을 찾았습니다.\n\n{list}\n\n여기에서 확인하세요: {url}\n\n승인하면 지도에 공개됩니다.\n\n— HatchGrab 팀"
+    },
+    "emptySchedule": {
+      "subject": "{truck}의 예정된 일정이 없습니다",
+      "hiName": "{name}님, 안녕하세요.",
+      "intro": "일정을 확인했지만 예정된 일정을 찾지 못했습니다.",
+      "twoWays": "예정된 날짜가 있다면 두 가지 방법으로 추가할 수 있습니다.",
+      "importWay": "<b>{import}</b> — 사진이나 PDF를 올리거나 일정 텍스트를 붙여 넣으세요",
+      "manualWay": "<b>{add}</b> — 날짜를 하나씩 추가하세요",
+      "cta": "일정으로 이동 →",
+      "breakLine": "잠시 쉬고 계신다면 괜찮습니다. 몇 주 후에 다시 확인해 드릴게요.",
+      "textLink": "여기에서 일정을 추가할 수 있습니다: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {푸드트럭 {truck} 영업을 기대하겠습니다.} other {사장님의 푸드트럭 영업을 기대하겠습니다.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "HatchGrab 계정이 준비되었습니다",
+    "greeting": "안녕하세요.",
+    "ready": "{truck}의 HatchGrab 계정이 준비되었습니다.",
+    "button": "로그인",
+    "emailLine": "이메일: {email}",
+    "passwordLine": "임시 비밀번호: {password}",
+    "choosePassword": "처음 로그인할 때 직접 비밀번호를 설정하게 됩니다.",
+    "noPassword": "임시 비밀번호를 잊으셨나요? 로그인 페이지의 ‘{forgot}’ 링크를 이용하세요.",
+    "next": "다음 단계:",
+    "step1": "메뉴와 알레르기 유발물질을 확인하세요.",
+    "step2": "영업 일시와 장소를 추가하세요.",
+    "step3": "태블릿이나 휴대폰용 HatchGrab 앱을 받으세요: {stores}",
+    "questions": "궁금한 점이 있으면 이 메일에 답장만 주세요.",
+    "role": "HatchGrab 창업자"
+  },
   "errorsOnboarding": {
     "not_signed_in": "로그인되어 있지 않습니다",
     "no_operator_record": "운영자 정보가 없습니다",
@@ -2380,11 +2408,15 @@
       "fileTypes": "이미지 또는 PDF",
       "or": "또는",
       "pasteLabel": "메뉴 텍스트 붙여 넣기",
-      "pastePlaceholder": "메뉴를 여기에 붙여 넣으세요 — 메뉴 이름, 설명, 가격..."
+      "pastePlaceholder": "메뉴를 여기에 붙여 넣으세요 — 메뉴 이름, 설명, 가격...",
+      "addPage": "+ 페이지 추가",
+      "page": "{n}페이지",
+      "onePage": "1페이지",
+      "pages": "{n}페이지",
+      "maxPages": "최대 3페이지",
+      "removePage": "{n}페이지 삭제"
     },
     "emailLabel": "이메일",
-    "emailNote": "데모 링크를 이메일로 보내 드리며, HatchGrab 설정과 관련해 연락드릴 수 있습니다. <link>개인정보처리방침</link>",
-    "marketing": "HatchGrab의 팁과 소식을 가끔 받겠습니다",
     "emailInvalid": "올바른 이메일 주소를 입력해 주세요."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ 카테고리 추가",
       "ready": "추가할 준비가 된 메뉴: {count, plural, one {#개} other {#개}}. 원하지 않는 메뉴는 체크를 해제하세요.",
       "noPriceBody": "메뉴마다 가격을 입력하거나 무료로 표시하세요. 그렇지 않으면 {zero} 가격으로 공개됩니다. 이 문제를 해결해야 계속할 수 있습니다.",
-      "incomplete": "이 메뉴를 추가하려면 이름을 입력하세요. 빈 줄은 가져오지 않습니다."
+      "incomplete": "이 메뉴를 추가하려면 이름을 입력하세요. 빈 줄은 가져오지 않습니다.",
+      "alreadyOnMenu": "이미 메뉴에 있음",
+      "leftOut": "{count, plural, one {#개 제외됨} other {#개 제외됨}}",
+      "show": "보기",
+      "hide": "숨기기",
+      "newPrice": "새 가격 {price}",
+      "updatePrice": "가격 업데이트",
+      "newCategory": "신규",
+      "similarTo": "메뉴에 있는 {name}과(와) 비슷함"
     },
     "extras": {
       "introSetup": "일부 메뉴는 <b>옵션을 고를 수 있는 하나의 메뉴</b>로 묶거나 <b>각각 다른 메뉴</b>로 둘 수 있습니다. 메뉴마다 표시 방식을 고르세요. 나중에 바꿀 수 있습니다.",
@@ -4140,6 +4180,7 @@
       "view": "QR 코드 보기",
       "lockedTitle": "이 푸드트럭에는 브랜드 QR 코드가 꺼져 있습니다",
       "lockedBody": "이 푸드트럭에는 브랜드 QR 코드가 꺼져 있습니다. 기본 QR 코드도 손님에게는 똑같이 작동하며, 차이는 가운데 로고뿐입니다.",
+      "planLockedNote": "이미 인쇄한 코드는 계속 작동하며, 같은 주문 페이지가 열립니다.",
       "imageAlt": "주문 QR 코드",
       "download": "PNG 다운로드",
       "buildFailed": "지금은 만들 수 없습니다. 잠시 후 다시 시도하세요.",
@@ -6858,6 +6899,7 @@
       "withNote": "{word}, {note}",
       "soon": "출시 예정",
       "fromPlan": "{plan} 요금제부터",
+      "fromPlanNote": "{plan} 요금제부터; {note}",
       "perCardPayment": "카드 결제 1건당 {fee}",
       "trial": "{months, plural, one {#개월} other {#개월}} 무료",
       "setupFee": "{price}(1회)",
@@ -7205,8 +7247,8 @@
     "heading": "데모가 준비되었습니다",
     "intro": "사장님의 메뉴로 만든 데모 링크입니다. 손님처럼 주문해 보고, 주문이 대시보드에 들어오는 모습을 확인해 보세요. 로그인할 필요 없이 누르기만 하면 됩니다.",
     "button": "내 데모 열기",
-    "deletion": "데모이므로 보관하지 않습니다. 데모와 업로드하신 메뉴는 삭제됩니다(삭제 예정일: {date}). 메뉴를 유지하려면 삭제되기 전에 데모에서 “무료로 시작하고 메뉴 유지하기”를 누르세요.",
-    "deletionSoon": "데모이므로 보관하지 않습니다. 데모와 업로드하신 메뉴는 24시간 후 삭제됩니다. 메뉴를 유지하려면 삭제되기 전에 데모에서 “무료로 시작하고 메뉴 유지하기”를 누르세요."
+    "deletionOn": "데모이므로 보관하지 않습니다. 데모와 업로드하신 메뉴는 삭제됩니다(삭제 예정일: {date}). 메뉴를 유지하려면 삭제되기 전에 데모에서 “무료로 시작하기”를 누르세요.",
+    "deletionWeek": "데모이므로 보관하지 않습니다. 데모와 업로드하신 메뉴는 7일 후 삭제됩니다. 메뉴를 유지하려면 삭제되기 전에 데모에서 “무료로 시작하기”를 누르세요."
   },
   "demoFollowup": {
     "subject": "HatchGrab을 체험해 주셔서 감사합니다",
@@ -7218,18 +7260,11 @@
     "stop": "“수신거부”라고 답장해 주시면 더 이상 메일을 보내지 않겠습니다."
   },
   "demoWalk": {
-    "paymentPanel": "손님이 여기서 결제합니다",
     "defaultName": "지민",
-    "thatsIt": "이게 전부입니다",
-    "startFree": "{months, plural, =0 {무료로 시작하고 메뉴 유지하기} one {#개월 무료로 시작하고 메뉴 유지하기} other {#개월 무료로 시작하고 메뉴 유지하기}}",
     "tryAnother": "다른 주문 해 보기",
-    "barOrder": "주문하기",
-    "barArrives": "대시보드에서 확인하기",
-    "barReady": "준비 완료 표시",
     "phoneLabel": "손님의 휴대폰",
     "kitchenLabel": "내 대시보드",
     "phoneReadyTitle": "주문 준비 완료",
-    "bandStart": "무료로 시작하고 메뉴 유지하기",
     "orderAgain": "다시 주문하기",
     "loading": "데모를 준비하는 중…",
     "goneTitle": "종료된 데모입니다",
@@ -7237,8 +7272,6 @@
     "failed": "문제가 발생했습니다. 다시 시도해 주세요.",
     "backToMenu": "메뉴로 돌아가기",
     "namePlaceholder": "지민",
-    "noOrders": "아직 주문이 없습니다",
-    "boardGuide": "주문이 여기 있습니다. {button} 버튼을 눌러 마무리하세요.",
     "questions": "궁금한 점이 있으신가요?",
     "askTitle": "질문하기",
     "askPlaceholder": "질문 내용",
@@ -7246,7 +7279,15 @@
     "askReply": "이메일로 답변드리겠습니다.",
     "askSent": "전송되었습니다. 이메일로 답변드리겠습니다.",
     "endedTitle": "이 영업은 종료되었어요",
-    "startNew": "새 영업 시작"
+    "startNew": "새 영업 시작",
+    "customerView": "손님 화면",
+    "yourScreen": "내 화면",
+    "bannerStart": "무료로 시작하기 →",
+    "systemReady": "주문 시스템 준비 완료",
+    "startFreeMonths": "{months, plural, =0 {무료로 시작하기} one {무료로 시작하기 – #개월 무료} other {무료로 시작하기 – #개월 무료}}",
+    "emailLink": "링크를 이메일로 받기",
+    "linkSent": "전송 완료",
+    "waitingFirst": "첫 주문을 기다리는 중"
   },
   "errorPage": {
     "notFoundTitle": "페이지를 찾을 수 없습니다",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "{period} 매출 아카이브가 준비되었어요",
     "body": "{period} HatchGrab 매출 아카이브가 준비되었어요. 여기에서 다운로드하세요: {link} (링크는 7일 동안 유효해요). 사본을 보관해 두세요. 프랑스 등 일부 국가에서는 매출 기록을 10년간 보관해야 해요. 아카이브 지문: {hash}. 따로 하실 일은 없어요."
+  },
+  "landingNew": {
+    "header": {
+      "help": "도움말",
+      "menu": "메뉴"
+    },
+    "hero": {
+      "pillOrdering": "온라인 주문",
+      "pillSlots": "픽업 시간 선택",
+      "pillKitchen": "주방 관리",
+      "subtitle": "손님은 미리 주문하고 픽업 시간을 고를 수 있어, 사장님은 어디서든 영업을 여유 있게 관리할 수 있습니다.",
+      "devicesLabel": "손님이 휴대폰으로 마르게리타를 주문하면 주방 태블릿에 표시됩니다.",
+      "today": "오늘",
+      "place": "중앙광장",
+      "sides": "사이드",
+      "pizzas": "피자",
+      "dish": {
+        "garlicBread": "갈릭 브레드",
+        "pepperoni": "페퍼로니",
+        "veggie": "베지",
+        "special": "스페셜",
+        "fourCheese": "콰트로 치즈",
+        "margherita": "마르게리타"
+      },
+      "desc": {
+        "garlicBread": "모차렐라 치즈 토핑",
+        "pepperoni": "매콤한 페퍼로니, 모차렐라",
+        "veggie": "피망, 양파, 올리브",
+        "special": "햄과 양송이",
+        "fourCheese": "모차렐라, 체다, 블루, 염소 치즈",
+        "margherita": "생토마토, 모차렐라, 바질"
+      },
+      "photoAlt": "마르게리타 피자",
+      "placed": "주문 완료 ✓"
+    },
+    "strip": {
+      "label": "HatchGrab이 하는 일",
+      "devicesLine": "휴대폰, 태블릿, 노트북, 카드 단말기",
+      "paidTitle": "대금은 사장님께 바로",
+      "paidLine": "카드 결제 금액은 사장님 계좌로 입금됩니다",
+      "setupTitle": "몇 분이면 설정 완료",
+      "setupLine": "메뉴를 찍고 바로 주문을 받으세요",
+      "offlineLine": "주문 접수가 자동으로 일시 중지됩니다",
+      "setupFastTitle": "15분 만에 설정 완료",
+      "setupFastLine": "메뉴를 찍고 바로 주문을 받으세요.",
+      "paidUpfrontTitle": "대금은 선결제로",
+      "paidUpfrontLine": "카드 결제 금액은 사장님 계좌로 바로 입금됩니다.",
+      "orderAheadTitle": "오픈 전부터 들어오는 주문",
+      "orderAheadLine": "손님들이 미리 주문하니 오픈하자마자 바빠집니다.",
+      "socialTitle": "SNS 게시를 자동으로",
+      "socialLine": "매주든 매일이든 바로 올릴 수 있게",
+      "whatsappLine": "이동 중에도 대신 답장"
+    },
+    "ordering": {
+      "eyebrow": "길 위의 삶을 위해",
+      "heading": "식당이 아니라 <o>푸드트럭을</o> 위해 만들었습니다.",
+      "photoAlt": "푸드트럭 주문 창구 앞에 줄을 선 손님들",
+      "queuePhotoAlt": "푸드트럭 주문 창구 앞에 줄을 선 손님들"
+    },
+    "does": {
+      "heading": "<o>손님</o>의 <o>주문</o>을 간편하게.",
+      "subtitle": "손님이 자유롭게 메뉴를 둘러보고, 미리 주문하고, 편한 픽업 시간을 고를 수 있습니다. HatchGrab은 손님의 주문을 더 쉽게 만들고, 푸드트럭 사장님이 영업을 더 원활하게 운영하도록 돕습니다.",
+      "capacityLine": "{mBox}{minutes, plural, other {분}}마다 피자 {nBox}{count, plural, other {판}}",
+      "laptop": "노트북",
+      "tablet": "태블릿",
+      "phone": "휴대폰",
+      "cardMachine": "카드 단말기",
+      "thisWeek": "이번 주 일정",
+      "placeStation": "역 앞",
+      "placeFarmers": "농부시장",
+      "shareTo": "공유하기",
+      "question": "“오늘 밤은 어디서 영업하세요?”",
+      "reply": "{place}에서 {from}부터 {to}까지 영업해요. 그때 봬요!",
+      "whatsappText": "영업 장소로 이동하거나 그릴 앞에 있는 동안에도 사장님의 메뉴와 일정으로 WhatsApp 문의에 자동으로 답해 드립니다.",
+      "signalLost": "신호 없음",
+      "selected": "선택됨",
+      "full": "마감"
+    },
+    "chalkboard": {
+      "eyebrow": "60초 만에 즉시 변환",
+      "heading": "가입하기 전에 사장님 메뉴가 실제로 작동하는 모습을 확인하세요.",
+      "subtitle": "메뉴를 하나하나 입력하지 마세요. 메뉴 사진을 여기에 바로 올려 주세요.",
+      "dropLead": "메뉴 사진을 여기로 끌어다 놓으세요",
+      "boardTitle": "메뉴",
+      "cardTitle": "내 메뉴",
+      "photoLabel": "사진",
+      "cameraLabel": "휴대폰으로 칠판을 찍으면 손님이 주문할 수 있는 메뉴로 보여 줍니다",
+      "dish": {
+        "burger": "클래식 버거",
+        "fries": "로디드 프라이",
+        "tacos": "타코 3종",
+        "cornDog": "콘도그",
+        "wrap": "할루미 랩",
+        "onionRings": "어니언링",
+        "churros": "미니 츄러스",
+        "milkshake": "밀크셰이크"
+      }
+    },
+    "choosePhoto": "사진 선택",
+    "closing": {
+      "heading": "<o>사장님 메뉴</o>로 직접 해 보세요",
+      "line": "60초 안에 메뉴가 작동하는 모습을 확인하세요. 가입 없이, 카드 없이.",
+      "question": "궁금한 점이 있으신가요?",
+      "questionLink": "메시지 보내기"
+    },
+    "upload": {
+      "lead": "60초 안에 주문 페이지로 확인하세요.",
+      "modePhoto": "사진 또는 PDF",
+      "modePaste": "텍스트 붙여 넣기",
+      "modeLabel": "메뉴 추가 방법",
+      "dragHere": "또는 여기로 끌어다 놓기",
+      "pastePlaceholder": "메뉴를 여기에 붙여 넣으세요 — 메뉴 이름과 가격",
+      "privacy": "개인정보 처리방침"
+    },
+    "more": {
+      "eyebrow": "그 밖에 필요한 모든 것",
+      "heading": "온라인 주문, <o>그 이상.</o>",
+      "line": "재고, 행사, 직원, 서류까지 한곳에서.",
+      "stockTitle": "재고 관리",
+      "stockText": "수량을 정해 두세요. 메뉴가 다 팔리면 손님이 더 이상 주문할 수 없습니다.",
+      "dealsTitle": "세트 메뉴 및 추가 옵션",
+      "dealsText": "메뉴를 묶어 팔고 결제할 때 추가 옵션을 제안하세요.",
+      "eventsTitle": "축제 가격 및 단독 행사",
+      "eventsText": "축제용 가격을 직접 정하세요. 단독 행사에는 전용 주문 링크와 QR 코드를 제공합니다.",
+      "printingTitle": "주방 주문서 출력",
+      "printingText": "사장님의 Bluetooth 또는 유선 프린터로 주문을 출력하세요.",
+      "staffText": "직원마다 각자 로그인이 있고, 모든 화면이 실시간으로 동기화됩니다.",
+      "profitTitle": "수익 및 보고서",
+      "profitText": "영업 장소별 수익을 확인하세요. 세무사에게 바로 넘길 보고서도 준비됩니다.",
+      "importsTitle": "일정 자동 가져오기",
+      "importsText": "웹사이트에 영업 날짜가 있나요? 저희가 찾아서 가져오니 두 번 입력할 필요가 없습니다. 승인만 하시면 됩니다.",
+      "certificatesTitle": "증명서 및 알림",
+      "certificatesText": "증명서를 한곳에 보관하세요. 만료 전에 알림을 받고, 한 번의 탭으로 축제 주최 측에 보낼 수 있습니다.",
+      "link": "모든 기능 보기 →"
+    },
+    "features": {
+      "trialNote": "{months, plural, other {🎁 #개월 무료 체험에 모든 기능이 포함됩니다.}}",
+      "trialLine": "{months, plural, other {#개월 무료 체험에 모든 기능이 포함됩니다.}}",
+      "perMonth": "월",
+      "soon": "출시 예정",
+      "hint": "기능을 누르면 설명이 표시됩니다.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Messenger·Instagram 응답"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, other {#개월 동안 모든 기능을 무료로 체험하세요. 그다음 딱 맞는 요금제를 선택하세요.}}",
+      "noCard": "카드 등록 없이 시작할 수 있습니다."
+    },
+    "testimonial": {
+      "quoted": "“{quote}”"
+    }
   }
 }

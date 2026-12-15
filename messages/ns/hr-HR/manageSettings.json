@@ -205,6 +205,7 @@
     "view": "Prikaži QR kod",
     "lockedTitle": "QR kodovi s logom isključeni su za vaš food truck",
     "lockedBody": "QR kodovi s logom isključeni su za vaš food truck. Vaš standardni QR kod za kupce radi potpuno jednako — razlika je samo vaš logo u sredini.",
+    "planLockedNote": "Kodovi koje ste već ispisali i dalje rade — otvaraju istu stranicu za narudžbe.",
     "imageAlt": "QR kod za narudžbe",
     "download": "Preuzmi PNG",
     "buildFailed": "To trenutno nije bilo moguće izraditi. Pokušajte ponovno uskoro.",

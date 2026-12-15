@@ -44,7 +44,6 @@
  "demoWalk.collectAt": "Collect at {time}",
  "demoWalk.phoneReadyBody": "Collect it at the truck.",
  "demoWalk.readyForCollection": "Ready for collection",
- "demoWalk.thatsIt": "That’s HatchGrab: customers order on their phone, you see it here, they collect without queuing. Your menu is already set up.",
  "designEditor.sample.area": "Bouaké",
  "emailCustomer.confirmation.cancelLine": "{n, plural, one {Need to cancel?<link>Cancel your order</link>(up to {count} minute before your pickup time)} other {Need to cancel?<link>Cancel your order</link>(up to {count} minutes before your pickup time)}}",
  "emailCustomer.confirmation.collectionTime": "Collection time: {time}",
@@ -157,5 +156,8 @@
  "truckPage.meta.orderDescription": "Order ahead from {truck} and collect your order at the food truck, at the time you chose.",
  "weeklyPost.post.notePlaceholder": "e.g. Order ahead and collect at the food truck",
  "pricing.banner.bodyCard": "With {brand}, customers order ahead and pay on site, so you can take online orders without connecting a card processor at all. Prefer to take payment up front? Add online card payments any time. When your trial ends you move to <plan>{fallback}</plan>{fallbackFree, select, yes { — no monthly fee —} other {}} unless you choose a plan. No card to start, no contract, cancel anytime.",
- "pricing.banner.bodyOnlyCard": "With {brand}, customers order ahead and pay on site, so you can take online orders without connecting a card processor at all. Prefer to take payment up front? Add online card payments any time. When your trial ends, <plan>{fallback}</plan> is {price} a month. We’ll be in touch before then to set up payment. No card to start, no contract, cancel anytime."
+ "pricing.banner.bodyOnlyCard": "With {brand}, customers order ahead and pay on site, so you can take online orders without connecting a card processor at all. Prefer to take payment up front? Add online card payments any time. When your trial ends, <plan>{fallback}</plan> is {price} a month. We’ll be in touch before then to set up payment. No card to start, no contract, cancel anytime.",
+ "landingNew.hero.pillSlots": "Collection slots",
+ "landingNew.hero.subtitle": "Your customers order ahead and choose their collection time, and you stay in control, wherever you are.",
+ "landingNew.does.subtitle": "Let your customers browse your menu, order in advance and choose the collection time that suits them. HatchGrab makes ordering easier for customers and helps food truck owners run service more calmly."
 }

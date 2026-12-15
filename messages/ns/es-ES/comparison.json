@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "próximamente",
     "fromPlan": "desde {plan}",
+    "fromPlanNote": "desde {plan}; {note}",
     "perCardPayment": "{fee} por pago con tarjeta",
     "trial": "{months, plural, one {# mes gratis} many {# de meses gratis} other {# meses gratis}}",
     "setupFee": "{price} pago único",

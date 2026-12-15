@@ -52,10 +52,14 @@
     "fileTypes": "Şəkil və ya PDF",
     "or": "və ya",
     "pasteLabel": "Menyu mətnini yapışdır",
-    "pastePlaceholder": "Menyunuzu bura yapışdırın — məhsulların adları, təsvirləri, qiymətləri..."
+    "pastePlaceholder": "Menyunuzu bura yapışdırın — məhsulların adları, təsvirləri, qiymətləri...",
+    "addPage": "+ Səhifə əlavə et",
+    "page": "Səhifə {n}",
+    "onePage": "1 səhifə",
+    "pages": "{n} səhifə",
+    "maxPages": "3 səhifəyə qədər",
+    "removePage": "{n}-ci səhifəni sil"
   },
   "emailLabel": "E-poçtunuz",
-  "emailNote": "Sizə demonuzun linkini e-poçtla göndərəcəyik və HatchGrab-ın quraşdırılması ilə bağlı sizinlə əlaqə saxlaya bilərik. <link>Məxfilik siyasəti</link>",
-  "marketing": "Mənə HatchGrab-dan arabir məsləhətlər və xəbərlər göndərin",
   "emailInvalid": "Zəhmət olmasa, düzgün e-poçt ünvanı daxil edin."
 }

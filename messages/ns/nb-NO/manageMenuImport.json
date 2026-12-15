@@ -112,7 +112,15 @@
     "addCategory": "+ Legg til kategori",
     "ready": "{count, plural, one {# vare} other {# varer}} klar til å legges til. Fjern haken for dem du ikke vil ha.",
     "noPriceBody": "Sett en pris på hver, eller merk den som gratis – ellers blir den publisert til {zero}. Du kan ikke fortsette før dette er ordnet.",
-    "incomplete": "Skriv inn et navn for å legge til denne varen – tomme rader blir ikke importert."
+    "incomplete": "Skriv inn et navn for å legge til denne varen – tomme rader blir ikke importert.",
+    "alreadyOnMenu": "Allerede på menyen din",
+    "leftOut": "{count, plural, one {# vare utelatt} other {# varer utelatt}}",
+    "show": "Vis",
+    "hide": "Skjul",
+    "newPrice": "ny pris {price}",
+    "updatePrice": "Oppdater prisen",
+    "newCategory": "ny",
+    "similarTo": "Ligner på {name} på menyen din"
   },
   "extras": {
     "introSetup": "Noen retter kan settes opp som <b>én vare kunden tilpasser</b> eller beholdes som <b>separate retter</b>. Velg hvordan hver skal vises. Du kan endre dette senere.",

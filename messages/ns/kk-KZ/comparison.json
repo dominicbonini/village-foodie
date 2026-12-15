@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "жақында",
     "fromPlan": "{plan} тарифінен",
+    "fromPlanNote": "{plan} тарифінен; {note}",
     "perCardPayment": "бір карта төлеміне {fee}",
     "trial": "{months, plural, one {# ай} other {# ай}} тегін",
     "setupFee": "{price} бір рет",

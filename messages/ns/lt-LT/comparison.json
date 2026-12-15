@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "jau netrukus",
     "fromPlan": "nuo plano {plan}",
+    "fromPlanNote": "nuo plano {plan}; {note}",
     "perCardPayment": "{fee} už mokėjimą kortele",
     "trial": "{months, plural, one {# mėnuo} few {# mėnesiai} many {# mėnesio} other {# mėnesių}} nemokamai",
     "setupFee": "{price} vienkartinis",

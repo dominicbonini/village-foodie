@@ -223,5 +223,13 @@
  "pricing.banner.bodyCard": "With {brand}, customers order ahead and pay when they collect, so you can take online orders without connecting a card processor at all. Prefer to take payment up front? Add online card payments any time. When your trial ends you move to <plan>{fallback}</plan>{fallbackFree, select, yes { — no monthly fee —} other {}} unless you choose a plan. No card to start, no contract, cancel anytime.",
  "pricing.banner.bodyOnlyCard": "With {brand}, customers order ahead and pay when they collect, so you can take online orders without connecting a card processor at all. Prefer to take payment up front? Add online card payments any time. When your trial ends, <plan>{fallback}</plan> is {price} a month. We’ll be in touch before then to set up payment. No card to start, no contract, cancel anytime.",
  "pricing.fee.feeOnlyCard": "<b>{fee}*</b> on online orders only. Walk-up orders are always free.",
- "pricing.fee.includedNoMark": "First <b>{included}</b> of online orders included each month, then <b>{fee}</b>. Walk-up orders are always free."
+ "pricing.fee.includedNoMark": "First <b>{included}</b> of online orders included each month, then <b>{fee}</b>. Walk-up orders are always free.",
+ "landingNew.chalkboard.subtitle": "Don’t type the dishes one by one. Drop a photo of your menu right here.",
+ "landingNew.upload.pastePlaceholder": "Paste your menu here: dishes and prices",
+ "landingNew.more.dealsText": "Group dishes into combos and offer extras at checkout.",
+ "landingNew.more.heading": "<o>Much more than</o> online orders.",
+ "landingNew.hero.pillOrdering": "Online orders (lit. orders on line)",
+ "landingNew.strip.devicesLine": "Cell phone, tablet, laptop or POS (card terminal)",
+ "landingNew.does.cardMachine": "POS (card terminal)",
+ "landingNew.more.stockText": "Set a quantity. When a dish (plato) sells out, it can no longer be ordered."
 }

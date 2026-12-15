@@ -205,6 +205,7 @@
     "view": "Lihat kode QR",
     "lockedTitle": "Kode QR dengan logo dinonaktifkan untuk truk Anda",
     "lockedBody": "Kode QR dengan logo dinonaktifkan untuk truk Anda. Kode QR standar Anda berfungsi sama persis bagi pelanggan — bedanya hanya logo Anda di tengah.",
+    "planLockedNote": "Kode yang sudah Anda cetak tetap berfungsi — membuka halaman pesanan yang sama.",
     "imageAlt": "Kode QR pemesanan",
     "download": "Unduh PNG",
     "buildFailed": "Kode itu tidak bisa dibuat saat ini. Coba lagi sebentar lagi.",

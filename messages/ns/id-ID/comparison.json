@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "segera hadir",
     "fromPlan": "mulai {plan}",
+    "fromPlanNote": "mulai {plan}; {note}",
     "perCardPayment": "{fee} per pembayaran kartu",
     "trial": "gratis {months, plural, one {# bulan} other {# bulan}}",
     "setupFee": "{price} sekali bayar",

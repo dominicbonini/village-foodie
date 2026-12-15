@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Hjálp",
+    "menu": "Valmynd"
+  },
+  "hero": {
+    "pillOrdering": "Netpantanir",
+    "pillSlots": "Afhendingartímar",
+    "pillKitchen": "Stjórn á eldhúsinu",
+    "subtitle": "Leyfðu viðskiptavinum að panta fyrir fram og velja afhendingartíma, og haltu stjórninni — hvar sem þú ert.",
+    "devicesLabel": "Viðskiptavinur pantar Margherita í símanum og pöntunin birtist á spjaldtölvunni í eldhúsinu.",
+    "today": "Í dag",
+    "place": "Markaðstorg",
+    "sides": "Meðlæti",
+    "pizzas": "Pítsur",
+    "dish": {
+      "garlicBread": "Hvítlauksbrauð",
+      "pepperoni": "Pepperóní",
+      "veggie": "Grænmetis",
+      "special": "Sérpítsa",
+      "fourCheese": "Fjórir ostar",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "Með mozzarella",
+      "pepperoni": "Sterkt pepperóní, mozzarella",
+      "veggie": "Paprika, laukur, ólífur",
+      "special": "Skinka og sveppir",
+      "fourCheese": "Mozzarella, cheddar, gráðostur, geitaostur",
+      "margherita": "Ferskir tómatar, mozzarella, basilíka"
+    },
+    "photoAlt": "Margherita-pítsa",
+    "placed": "Pöntun send ✓"
+  },
+  "strip": {
+    "label": "Hvað HatchGrab gerir",
+    "devicesLine": "Sími, spjaldtölva, fartölva eða posi",
+    "paidTitle": "Greitt beint til þín",
+    "paidLine": "Kortagreiðslur fara á þinn eigin reikning",
+    "setupTitle": "Tilbúið á mínútum",
+    "setupLine": "Taktu mynd af matseðlinum og byrjaðu",
+    "offlineLine": "Pantanir gera sjálfkrafa hlé",
+    "setupFastTitle": "Uppsetning á 15 mínútum",
+    "setupFastLine": "Taktu mynd af matseðlinum og byrjaðu að taka við pöntunum.",
+    "paidUpfrontTitle": "Greitt fyrir fram",
+    "paidUpfrontLine": "Kortagreiðslur fara beint inn á reikninginn þinn.",
+    "orderAheadTitle": "Pantanir áður en þú opnar",
+    "orderAheadLine": "Viðskiptavinir panta fyrir fram, svo þú hefur nóg að gera frá fyrstu mínútu.",
+    "socialTitle": "Gerðu samfélagsmiðlana sjálfvirka",
+    "socialLine": "Tilbúið til birtingar, vikulega eða daglega",
+    "whatsappLine": "Svarar á meðan þú ert á ferðinni"
+  },
+  "ordering": {
+    "eyebrow": "Fyrir lífið á ferðinni",
+    "heading": "Hannað fyrir <o>matarvagna,</o> ekki veitingastaði.",
+    "photoAlt": "Viðskiptavinir í röð við afgreiðslulúgu matarvagns",
+    "queuePhotoAlt": "Viðskiptavinir í röð við afgreiðslulúgu matarvagns"
+  },
+  "does": {
+    "heading": "Gerðu <o>pöntunarferlið</o> einfalt fyrir <o>viðskiptavinina.</o>",
+    "subtitle": "Gefðu viðskiptavinum frelsi til að skoða matseðilinn, panta fyrir fram og velja afhendingartíma sem hentar þeim. HatchGrab auðveldar viðskiptavinum að panta og hjálpar eigendum matarvagna að halda afgreiðslunni gangandi.",
+    "capacityLine": "{nBox} {count, plural, one {pítsa} other {pítsur}} á {mBox} {minutes, plural, one {mínútu} other {mínútna}} fresti",
+    "laptop": "Fartölva",
+    "tablet": "Spjaldtölva",
+    "phone": "Sími",
+    "cardMachine": "Posi",
+    "thisWeek": "í þessari viku",
+    "placeStation": "Hafnargata",
+    "placeFarmers": "Bændamarkaður",
+    "shareTo": "Deila á",
+    "question": "„Hvar eruð þið í kvöld?“",
+    "reply": "{place}, frá {from} til {to}. Sjáumst þar!",
+    "whatsappText": "WhatsApp-skilaboðum er svarað á meðan þú keyrir á söluplássið eða stendur við grillið, út frá þínum eigin matseðli og dagskrá.",
+    "signalLost": "Ekkert samband",
+    "selected": "valið",
+    "full": "fullt"
+  },
+  "chalkboard": {
+    "eyebrow": "BREYTT Á 60 SEKÚNDUM",
+    "heading": "Sjáðu matseðilinn þinn í beinni áður en þú skráir þig fyrir nokkru.",
+    "subtitle": "Ekki slá inn réttina einn í einu. Slepptu mynd af matseðlinum hérna.",
+    "dropLead": "Dragðu mynd af matseðlinum hingað",
+    "boardTitle": "MATSEÐILL",
+    "cardTitle": "Matseðillinn þinn",
+    "photoLabel": "MYND",
+    "cameraLabel": "Sími tekur mynd af krítartöflunni og sýnir hana sem matseðil sem viðskiptavinir geta pantað af",
+    "dish": {
+      "burger": "Klassískur borgari",
+      "fries": "Hlaðnar franskar",
+      "tacos": "Takó-þrenna",
+      "cornDog": "Maíspylsa",
+      "wrap": "Halloumi-vefja",
+      "onionRings": "Laukhringir",
+      "churros": "Churros-bitar",
+      "milkshake": "Mjólkurhristingur"
+    }
+  },
+  "choosePhoto": "Velja mynd",
+  "closing": {
+    "heading": "Prófaðu með <o>þínum eigin matseðli</o>",
+    "line": "Sjáðu matseðilinn virka á innan við 60 sekúndum. Engin nýskráning. Ekkert kort.",
+    "question": "Ertu með spurningu?",
+    "questionLink": "Sendu okkur skilaboð"
+  },
+  "upload": {
+    "lead": "Sjáðu hann sem pöntunarsíðu á innan við 60 sekúndum.",
+    "modePhoto": "Mynd eða PDF",
+    "modePaste": "Líma texta",
+    "modeLabel": "Hvernig þú bætir matseðlinum við",
+    "dragHere": "eða dragðu hana hingað",
+    "pastePlaceholder": "Límdu matseðilinn hér — rétti og verð",
+    "privacy": "Persónuverndarstefna"
+  },
+  "more": {
+    "eyebrow": "Allt hitt sem þú þarft",
+    "heading": "<o>Meira en</o> bara netpantanir.",
+    "line": "Birgðir, viðburðir, starfsfólk og pappírsvinna, allt á einum stað.",
+    "stockTitle": "Birgðastjórnun",
+    "stockText": "Skráðu fjölda. Þegar réttur er uppseldur geta viðskiptavinir ekki pantað hann.",
+    "dealsTitle": "Tilboð og viðbætur",
+    "dealsText": "Settu rétti saman í tilboð og bjóddu aukahluti við greiðslu.",
+    "eventsTitle": "Hátíðarverð og einkaviðburðir",
+    "eventsText": "Settu eigin verð fyrir hátíðir. Gefðu einkaviðburðum eigin pöntunartengil og QR-kóða.",
+    "printingTitle": "Prentun eldhúsmiða",
+    "printingText": "Prentaðu pantanir í þínum eigin Bluetooth- eða snúrutengda prentara.",
+    "staffText": "Allir fá sína eigin innskráningu. Allir skjáir haldast samstilltir.",
+    "profitTitle": "Hagnaður og skýrslur",
+    "profitText": "Sjáðu hvað þú þénaðir á hverju söluplássi. Skýrslur tilbúnar fyrir bókarann.",
+    "importsTitle": "Sjálfvirk innsetning dagskrár",
+    "importsText": "Dagsetningar á vefsíðunni þinni? Við finnum þær og setjum inn, svo þú þarft ekki að slá þær inn tvisvar. Þú samþykkir bara.",
+    "certificatesTitle": "Vottorð og áminningar",
+    "certificatesText": "Geymdu vottorðin þín á einum stað. Fáðu áminningu áður en þau renna út og sendu þau til skipuleggjenda hátíða með einni snertingu.",
+    "link": "Skoða alla eiginleika →"
+  },
+  "features": {
+    "trialNote": "🎁 Ókeypis prufutíminn þinn í {months, plural, one {# mánuð} other {# mánuði}} inniheldur allt.",
+    "trialLine": "Ókeypis prufutíminn þinn í {months, plural, one {# mánuð} other {# mánuði}} inniheldur allt.",
+    "perMonth": "á mánuði",
+    "soon": "Bráðum",
+    "hint": "Ýttu á eiginleika til að sjá hvað hann gerir.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Svör á Messenger og Instagram"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Prófaðu allt ókeypis í # mánuð. Veldu svo áskriftarleiðina sem hentar þér.} other {Prófaðu allt ókeypis í # mánuði. Veldu svo áskriftarleiðina sem hentar þér.}}",
+    "noCard": "Ekki þarf greiðslukort til að byrja."
+  },
+  "testimonial": {
+    "quoted": "„{quote}“"
+  }
+}

@@ -52,10 +52,14 @@
     "fileTypes": "이미지 또는 PDF",
     "or": "또는",
     "pasteLabel": "메뉴 텍스트 붙여 넣기",
-    "pastePlaceholder": "메뉴를 여기에 붙여 넣으세요 — 메뉴 이름, 설명, 가격..."
+    "pastePlaceholder": "메뉴를 여기에 붙여 넣으세요 — 메뉴 이름, 설명, 가격...",
+    "addPage": "+ 페이지 추가",
+    "page": "{n}페이지",
+    "onePage": "1페이지",
+    "pages": "{n}페이지",
+    "maxPages": "최대 3페이지",
+    "removePage": "{n}페이지 삭제"
   },
   "emailLabel": "이메일",
-  "emailNote": "데모 링크를 이메일로 보내 드리며, HatchGrab 설정과 관련해 연락드릴 수 있습니다. <link>개인정보처리방침</link>",
-  "marketing": "HatchGrab의 팁과 소식을 가끔 받겠습니다",
   "emailInvalid": "올바른 이메일 주소를 입력해 주세요."
 }

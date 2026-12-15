@@ -176,6 +176,7 @@
     "withNote": "{word}, {note}",
     "soon": "coming soon",
     "fromPlan": "from {plan}",
+    "fromPlanNote": "from {plan}; {note}",
     "perCardPayment": "{fee} per card payment",
     "trial": "{months, plural, one {# month} other {# months}} free",
     "setupFee": "{price} one-off",

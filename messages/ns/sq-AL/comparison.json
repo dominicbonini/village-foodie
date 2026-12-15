@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "së shpejti",
     "fromPlan": "nga paketa {plan}",
+    "fromPlanNote": "nga paketa {plan}; {note}",
     "perCardPayment": "{fee} për pagesë me kartë",
     "trial": "{months, plural, one {# muaj} other {# muaj}} falas",
     "setupFee": "{price} njëherësh",

@@ -205,6 +205,7 @@
     "view": "Tazama msimbo wa QR",
     "lockedTitle": "Misimbo yenye nembo imezimwa kwa food truck yako",
     "lockedBody": "Misimbo yenye nembo imezimwa kwa food truck yako. Msimbo wako wa QR wa kawaida unafanya kazi sawasawa kwa wateja — tofauti ni nembo yako katikati tu.",
+    "planLockedNote": "Misimbo uliyokwisha kuchapisha inaendelea kufanya kazi — inafungua ukurasa uleule wa maagizo.",
     "imageAlt": "Msimbo wa QR wa oda",
     "download": "Pakua PNG",
     "buildFailed": "Hiyo haikuweza kutengenezwa sasa hivi. Jaribu tena baada ya muda mfupi.",

@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "akan datang",
     "fromPlan": "dari {plan}",
+    "fromPlanNote": "dari {plan}; {note}",
     "perCardPayment": "{fee} setiap bayaran kad",
     "trial": "{months, plural, other {# bulan}} percuma",
     "setupFee": "{price} sekali bayar",

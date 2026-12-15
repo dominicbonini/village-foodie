@@ -1,0 +1,8 @@
+{
+  "strip": {
+    "devicesLine": "Celular, tablet, laptop o POS"
+  },
+  "does": {
+    "cardMachine": "POS"
+  }
+}

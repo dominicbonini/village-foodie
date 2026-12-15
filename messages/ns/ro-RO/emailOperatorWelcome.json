@@ -1,0 +1,16 @@
+{
+  "subject": "Contul dvs. HatchGrab este gata",
+  "greeting": "Bună ziua,",
+  "ready": "Contul dvs. HatchGrab pentru {truck} este gata.",
+  "button": "Conectați-vă",
+  "emailLine": "E-mail: {email}",
+  "passwordLine": "Parolă temporară: {password}",
+  "choosePassword": "La prima conectare vă veți alege propria parolă.",
+  "noPassword": "Ați uitat parola temporară? Folosiți „{forgot}” pe pagina de conectare.",
+  "next": "Pașii următori:",
+  "step1": "Verificați meniul și alergenii.",
+  "step2": "Adăugați când și unde vindeți.",
+  "step3": "Descărcați aplicația HatchGrab pe tabletă sau telefon: {stores}",
+  "questions": "Pentru orice întrebare, răspundeți pur și simplu la acest e-mail.",
+  "role": "Fondator, HatchGrab"
+}

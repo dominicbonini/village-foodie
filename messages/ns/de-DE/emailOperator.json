@@ -21,5 +21,16 @@
     "signoff": "– Ihr HatchGrab-Team · hatchgrab.com",
     "unknownVenue": "Unbekannter Standort",
     "text": "Hallo,\n\nwir haben in Ihrem Terminplan {n, plural, one {{count} neues Event} other {{count} neue Events}} gefunden, die Ihre Freigabe brauchen:\n\n{list}\n\nHier prüfen: {url}\n\nSobald Sie sie freigeben, erscheinen sie auf der Karte.\n\n– Ihr HatchGrab-Team"
+  },
+  "emptySchedule": {
+    "subject": "Keine kommenden Termine für {truck}",
+    "hiName": "Hallo {name},",
+    "intro": "Wir haben Ihren Terminplan geprüft, aber keine kommenden Termine gefunden.",
+    "twoWays": "Wenn Termine anstehen, können Sie sie auf zwei Wegen eintragen:",
+    "importWay": "<b>{import}</b> – ein Foto oder PDF hochladen oder den Text Ihres Terminplans einfügen",
+    "manualWay": "<b>{add}</b> – Ihre Termine einzeln hinzufügen",
+    "cta": "Zu Ihrem Terminplan →",
+    "breakLine": "Wenn Sie gerade eine Pause machen, ist das völlig in Ordnung – wir schauen in ein paar Wochen wieder nach.",
+    "textLink": "Termine können Sie hier eintragen: {url}"
   }
 }

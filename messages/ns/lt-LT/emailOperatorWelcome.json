@@ -1,0 +1,16 @@
+{
+  "subject": "Jūsų HatchGrab paskyra paruošta",
+  "greeting": "Sveiki,",
+  "ready": "Jūsų HatchGrab paskyra „{truck}“ paruošta.",
+  "button": "Prisijungti",
+  "emailLine": "El. paštas: {email}",
+  "passwordLine": "Laikinas slaptažodis: {password}",
+  "choosePassword": "Pirmą kartą prisijungę susikursite savo slaptažodį.",
+  "noPassword": "Pamiršote laikiną slaptažodį? Prisijungimo puslapyje naudokite „{forgot}“.",
+  "next": "Toliau:",
+  "step1": "Patikrinkite meniu ir alergenus.",
+  "step2": "Nurodykite, kada ir kur prekiaujate.",
+  "step3": "Atsisiųskite HatchGrab programėlę į planšetę ar telefoną: {stores}",
+  "questions": "Jei turite klausimų, tiesiog atsakykite į šį laišką.",
+  "role": "Įkūrėjas, HatchGrab"
+}

@@ -3,6 +3,6 @@
   "heading": "Tu demo está lista",
   "intro": "Aquí tienes el enlace a la demo que hemos creado con tu carta. Haz un pedido como uno de tus clientes y mira cómo llega a tu panel. No hace falta iniciar sesión: solo tienes que tocarlo.",
   "button": "Abrir mi demo",
-  "deletion": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, el {date}. Para conservar tu carta, pulsa “Empezar gratis y conservar mi carta” en la demo antes de que se elimine.",
-  "deletionSoon": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, pasadas 24 horas. Para conservar tu carta, pulsa “Empezar gratis y conservar mi carta” en la demo antes de que se elimine."
+  "deletionOn": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, el {date}. Para conservar tu carta, pulsa “Empezar gratis” en la demo antes de que se elimine.",
+  "deletionWeek": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, pasados 7 días. Para conservar tu carta, pulsa “Empezar gratis” en la demo antes de que se elimine."
 }

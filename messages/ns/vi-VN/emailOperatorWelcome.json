@@ -1,0 +1,16 @@
+{
+  "subject": "Tài khoản HatchGrab của bạn đã sẵn sàng",
+  "greeting": "Chào bạn,",
+  "ready": "Tài khoản HatchGrab cho {truck} của bạn đã sẵn sàng.",
+  "button": "Đăng nhập",
+  "emailLine": "Email: {email}",
+  "passwordLine": "Mật khẩu tạm thời: {password}",
+  "choosePassword": "Bạn sẽ tự đặt mật khẩu của mình khi đăng nhập lần đầu.",
+  "noPassword": "Quên mật khẩu tạm thời? Dùng “{forgot}” trên trang đăng nhập.",
+  "next": "Tiếp theo:",
+  "step1": "Kiểm tra thực đơn và các chất gây dị ứng.",
+  "step2": "Thêm thời gian và địa điểm bạn bán hàng.",
+  "step3": "Tải ứng dụng HatchGrab cho máy tính bảng hoặc điện thoại: {stores}",
+  "questions": "Nếu có câu hỏi, bạn chỉ cần trả lời email này.",
+  "role": "Nhà sáng lập HatchGrab"
+}

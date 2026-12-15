@@ -205,6 +205,7 @@
     "view": "Pokaż kod QR",
     "lockedTitle": "Kody z logo są wyłączone dla twojego food trucka",
     "lockedBody": "Kody z logo są wyłączone dla twojego food trucka. Twój standardowy kod QR działa dla klientów dokładnie tak samo — różni się tylko brakiem logo na środku.",
+    "planLockedNote": "Kody, które już wydrukowałeś, nadal działają — otwierają tę samą stronę zamówień.",
     "imageAlt": "Kod QR do zamówień",
     "download": "Pobierz PNG",
     "buildFailed": "Nie udało się teraz tego utworzyć. Spróbuj ponownie za chwilę.",

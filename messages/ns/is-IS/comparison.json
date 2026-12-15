@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "væntanlegt",
     "fromPlan": "frá {plan}",
+    "fromPlanNote": "frá {plan}; {note}",
     "perCardPayment": "{fee} á hverja kortagreiðslu",
     "trial": "{months, plural, one {# mánuður} other {# mánuðir}} ókeypis",
     "setupFee": "{price} í eitt skipti",

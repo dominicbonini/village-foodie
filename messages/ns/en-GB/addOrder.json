@@ -66,6 +66,7 @@
   "noEventSelected": "No event selected",
   "selectEvent": "Select event",
   "futureEventSelected": "{date} event selected. Orders will appear on the order screen when the event opens.",
+  "futureEventNote": "Future event selected. Orders will appear on the order screen when the event opens.",
   "todayNotOpen": "Today’s event — not yet open for orders. Orders will be queued and visible when you open the event.",
   "eventEnded": "This event has ended — you’re adding an order after close. Make sure you’ve selected the right event.",
   "loadingMenu": "Loading menu…",

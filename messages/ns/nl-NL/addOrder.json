@@ -66,6 +66,7 @@
   "noEventSelected": "Geen evenement gekozen",
   "selectEvent": "Evenement kiezen",
   "futureEventSelected": "Evenement van {date} gekozen. Bestellingen verschijnen op het bestelscherm zodra het evenement opent.",
+  "futureEventNote": "Toekomstig evenement gekozen. Bestellingen verschijnen op het bestelscherm zodra het evenement opent.",
   "todayNotOpen": "Evenement van vandaag — nog niet open voor bestellingen. Bestellingen komen in de wachtrij en worden zichtbaar zodra je het evenement opent.",
   "eventEnded": "Dit evenement is afgelopen — je voegt een bestelling toe na sluiting. Controleer of je het juiste evenement hebt gekozen.",
   "loadingMenu": "Menu laden…",

@@ -1747,6 +1747,7 @@
     "noEventSelected": "Nincs kiválasztott esemény",
     "selectEvent": "Esemény kiválasztása",
     "futureEventSelected": "Kiválasztott esemény: {date}. A rendelések az esemény megnyitásakor jelennek meg a rendelési képernyőn.",
+    "futureEventNote": "Jövőbeli esemény kiválasztva. A rendelések az esemény megnyitásakor jelennek meg a rendelési képernyőn.",
     "todayNotOpen": "Mai esemény — még nem fogad rendelést. A rendelések sorba kerülnek, és az esemény megnyitásakor láthatók.",
     "eventEnded": "Ez az esemény véget ért — zárás után ad hozzá rendelést. Ellenőrizze, hogy a megfelelő eseményt választotta-e.",
     "loadingMenu": "Étlap betöltése…",
@@ -1804,6 +1805,17 @@
       "signoff": "— A HatchGrab csapata · hatchgrab.com",
       "unknownVenue": "Ismeretlen helyszín",
       "text": "Üdvözöljük!\n\n{n, plural, one {{count} új eseményt} other {{count} új eseményt}} találtunk a menetrendjében, amelyeket jóvá kell hagynia:\n\n{list}\n\nItt tekintheti át őket: {url}\n\nAmint jóváhagyja őket, megjelennek a térképen.\n\n— A HatchGrab csapata"
+    },
+    "emptySchedule": {
+      "subject": "Nincs közelgő esemény: {truck}",
+      "hiName": "Kedves {name}!",
+      "intro": "Átnéztük a menetrendjét, de nem találtunk közelgő eseményt.",
+      "twoWays": "Ha vannak közelgő időpontjai, kétféleképpen adhatja hozzá őket:",
+      "importWay": "<b>{import}</b> – töltsön fel egy fotót vagy PDF-et, vagy illessze be a menetrend szövegét",
+      "manualWay": "<b>{add}</b> – adja hozzá időpontjait egyenként",
+      "cta": "Ugrás a menetrendhez →",
+      "breakLine": "Ha éppen szünetet tart, semmi gond – pár hét múlva újra megnézzük.",
+      "textLink": "Eseményeket itt adhat hozzá: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Már nagyon várom, hogy működés közben lássam: {truck}.} other {Már nagyon várom, hogy működés közben lássam a food truckját.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "Elkészült HatchGrab-fiókja",
+    "greeting": "Üdvözlöm!",
+    "ready": "Elkészült HatchGrab-fiókja: {truck}.",
+    "button": "Bejelentkezés",
+    "emailLine": "E-mail: {email}",
+    "passwordLine": "Ideiglenes jelszó: {password}",
+    "choosePassword": "Az első bejelentkezéskor saját jelszót választ.",
+    "noPassword": "Elfelejtette az ideiglenes jelszót? Használja a bejelentkezési oldalon ezt: „{forgot}”.",
+    "next": "A következő lépések:",
+    "step1": "Ellenőrizze az étlapot és az allergéneket.",
+    "step2": "Adja meg, mikor és hol árusít.",
+    "step3": "Töltse le a HatchGrab alkalmazást táblagépére vagy telefonjára: {stores}",
+    "questions": "Ha kérdése van, csak válaszoljon erre a levélre.",
+    "role": "Alapító, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Nincs bejelentkezve",
     "no_operator_record": "Nincs üzemeltetői rekord",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Kép vagy PDF",
       "or": "vagy",
       "pasteLabel": "Étlap szövegének beillesztése",
-      "pastePlaceholder": "Illessze be ide az étlapját — tételnevek, leírások, árak..."
+      "pastePlaceholder": "Illessze be ide az étlapját — tételnevek, leírások, árak...",
+      "addPage": "+ Oldal hozzáadása",
+      "page": "{n}. oldal",
+      "onePage": "1 oldal",
+      "pages": "{n} oldal",
+      "maxPages": "Legfeljebb 3 oldal",
+      "removePage": "A(z) {n}. oldal eltávolítása"
     },
     "emailLabel": "Az Ön e-mail-címe",
-    "emailNote": "E-mailben elküldjük a demója linkjét, és felvehetjük Önnel a kapcsolatot a HatchGrab beállításával kapcsolatban. <link>Adatvédelmi tájékoztató</link>",
-    "marketing": "Időnként tippeket és híreket kérek a HatchGrabtől",
     "emailInvalid": "Adjon meg egy érvényes e-mail-címet."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Kategória hozzáadása",
       "ready": "{count, plural, one {# tétel} other {# tétel}} hozzáadásra kész. Vegye ki a jelölést azokról, amelyekre nincs szüksége.",
       "noPriceBody": "Adjon meg mindegyiknek árat, vagy jelölje ingyenesnek — különben {zero} áron kerülne élesbe. Amíg ez nincs rendezve, nem folytathatja.",
-      "incomplete": "Adjon meg egy nevet a tétel hozzáadásához — az üres sorok nem kerülnek importálásra."
+      "incomplete": "Adjon meg egy nevet a tétel hozzáadásához — az üres sorok nem kerülnek importálásra.",
+      "alreadyOnMenu": "Már szerepel az étlapodon",
+      "leftOut": "{count, plural, one {# tétel kihagyva} other {# tétel kihagyva}}",
+      "show": "Megjelenítés",
+      "hide": "Elrejtés",
+      "newPrice": "új ár: {price}",
+      "updatePrice": "Ár frissítése",
+      "newCategory": "új",
+      "similarTo": "Hasonló az étlapodon lévő {name} tételhez"
     },
     "extras": {
       "introSetup": "Egyes ételeket <b>egyetlen testreszabható tételként</b> is beállíthat, vagy <b>külön ételekként</b> hagyhat. Válassza ki, hogyan jelenjenek meg. Ezt később módosíthatja.",
@@ -4140,6 +4180,7 @@
       "view": "QR-kód megtekintése",
       "lockedTitle": "A márkázott kódok ki vannak kapcsolva a food truckjánál",
       "lockedBody": "A márkázott kódok ki vannak kapcsolva a food truckjánál. A normál QR-kód a vásárlóknak pontosan ugyanúgy működik — a különbség csak a logója a közepén.",
+      "planLockedNote": "A már kinyomtatott kódok továbbra is működnek — ugyanazt a rendelési oldalt nyitják meg.",
       "imageAlt": "Rendelési QR-kód",
       "download": "PNG letöltése",
       "buildFailed": "Ezt most nem sikerült elkészíteni. Próbálja újra hamarosan.",
@@ -6789,6 +6830,7 @@
       "withNote": "{word}, {note}",
       "soon": "hamarosan",
       "fromPlan": "{plan} csomagtól",
+      "fromPlanNote": "{plan} csomagtól; {note}",
       "perCardPayment": "kártyás fizetésenként {fee}",
       "trial": "{months, plural, one {# hónap} other {# hónap}} ingyen",
       "setupFee": "egyszeri {price}",
@@ -7205,8 +7247,8 @@
     "heading": "Elkészült a demója",
     "intro": "Itt a link a demóhoz, amelyet az Ön étlapjából készítettünk. Rendeljen róla úgy, mint az egyik vásárlója, aztán nézze, ahogy a rendelés megérkezik a vezérlőpultjára. Bejelentkezés nem kell — csak koppintson rá.",
     "button": "Demóm megnyitása",
-    "deletion": "Ez egy demó, ezért nem őrizzük meg: a feltöltött étlappal együtt töröljük, a törlés napja: {date}. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban az „Ingyenes kezdés, az étlapom marad” gombot.",
-    "deletionSoon": "Ez egy demó, ezért nem őrizzük meg: 24 óra elteltével töröljük, a feltöltött étlappal együtt. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban az „Ingyenes kezdés, az étlapom marad” gombot."
+    "deletionOn": "Ez egy demó, ezért nem őrizzük meg: a feltöltött étlappal együtt töröljük, a törlés napja: {date}. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban a „Kezdje ingyen” gombot.",
+    "deletionWeek": "Ez egy demó, ezért nem őrizzük meg: 7 nap elteltével töröljük, a feltöltött étlappal együtt. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban a „Kezdje ingyen” gombot."
   },
   "demoFollowup": {
     "subject": "Köszönöm, hogy kipróbálta a HatchGrabet",
@@ -7218,18 +7260,11 @@
     "stop": "Válaszoljon a „stop” szóval, és többet nem írok Önnek."
   },
   "demoWalk": {
-    "paymentPanel": "Itt fizetnek a vásárlók",
     "defaultName": "Alex",
-    "thatsIt": "Ennyi az egész",
-    "startFree": "{months, plural, =0 {Ingyenes kezdés, az étlapom marad} one {Ingyenes kezdés # hónapra, az étlapom marad} other {Ingyenes kezdés # hónapra, az étlapom marad}}",
     "tryAnother": "Újabb rendelés kipróbálása",
-    "barOrder": "Adjon le rendelést",
-    "barArrives": "Nézze meg a vezérlőpulton",
-    "barReady": "Jelölje késznek",
     "phoneLabel": "A vásárló telefonja",
     "kitchenLabel": "Az Ön vezérlőpultja",
     "phoneReadyTitle": "A rendelés kész",
-    "bandStart": "Ingyenes kezdés, az étlapom marad",
     "orderAgain": "Rendelés újra",
     "loading": "Beállítjuk a demóját…",
     "goneTitle": "Ez a demó véget ért",
@@ -7237,8 +7272,6 @@
     "failed": "Hiba történt. Próbálja újra.",
     "backToMenu": "Vissza az étlaphoz",
     "namePlaceholder": "Alex",
-    "noOrders": "Még nincs rendelés",
-    "boardGuide": "Itt a rendelése. A befejezéshez koppintson a {button} gombra.",
     "questions": "Kérdése van?",
     "askTitle": "Tegyen fel kérdést",
     "askPlaceholder": "Az Ön kérdése",
@@ -7246,7 +7279,15 @@
     "askReply": "E-mailben válaszolok.",
     "askSent": "Elküldve. E-mailben válaszolok.",
     "endedTitle": "Ez a kiszolgálás véget ért",
-    "startNew": "Új kiszolgálás indítása"
+    "startNew": "Új kiszolgálás indítása",
+    "customerView": "Vásárló",
+    "yourScreen": "Saját nézet",
+    "bannerStart": "Kezdje ingyen →",
+    "systemReady": "Rendelési rendszere készen áll",
+    "startFreeMonths": "{months, plural, =0 {Kezdje ingyen} one {Kezdje ingyen – # hónap ingyen} other {Kezdje ingyen – # hónap ingyen}}",
+    "emailLink": "Link küldése e-mailben",
+    "linkSent": "Elküldve",
+    "waitingFirst": "Várakozás az első rendelésére"
   },
   "errorPage": {
     "notFoundTitle": "Az oldal nem található",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Elkészült az Ön értékesítési archívuma ({period})",
     "body": "Elkészült az Ön HatchGrab értékesítési archívuma ({period}). Innen töltheti le: {link} (a link 7 napig érvényes). Őrizzen meg egy másolatot: egyes országokban, például Franciaországban, az értékesítési nyilvántartást 10 évig kötelező megőrizni. Az archívum ujjlenyomata: {hash}. Más teendője nincs."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Súgó",
+      "menu": "Menü"
+    },
+    "hero": {
+      "pillOrdering": "Online rendelés",
+      "pillSlots": "Átvételi idősávok",
+      "pillKitchen": "Konyhai irányítás",
+      "subtitle": "Vásárlói előre rendelhetnek és átvételi időt választhatnak, Ön pedig mindent kézben tarthat — bárhol is legyen.",
+      "devicesLabel": "Egy vásárló a telefonján rendel egy Margheritát, és a rendelés megjelenik a konyhai tableten.",
+      "today": "Ma",
+      "place": "Piac tér",
+      "sides": "Köretek",
+      "pizzas": "Pizzák",
+      "dish": {
+        "garlicBread": "Fokhagymás kenyér",
+        "pepperoni": "Pepperoni",
+        "veggie": "Vegetáriánus",
+        "special": "Különleges",
+        "fourCheese": "Négysajtos",
+        "margherita": "Margherita"
+      },
+      "desc": {
+        "garlicBread": "Mozzarellával",
+        "pepperoni": "Csípős pepperoni, mozzarella",
+        "veggie": "Paprika, hagyma, olívabogyó",
+        "special": "Sonka és gomba",
+        "fourCheese": "Mozzarella, cheddar, kéksajt, kecskesajt",
+        "margherita": "Friss paradicsom, mozzarella, bazsalikom"
+      },
+      "photoAlt": "Margherita pizza",
+      "placed": "Rendelés leadva ✓"
+    },
+    "strip": {
+      "label": "Mit tud a HatchGrab",
+      "devicesLine": "Telefon, tablet, laptop vagy kártyaterminál",
+      "paidTitle": "Egyenesen Önhöz fizetve",
+      "paidLine": "A kártyás fizetések a saját számlájára érkeznek",
+      "setupTitle": "Percek alatt beállítva",
+      "setupLine": "Fotózza le az étlapot, és fogadja a rendeléseket",
+      "offlineLine": "A rendelés automatikusan szünetel",
+      "setupFastTitle": "Beállítás 15 perc alatt",
+      "setupFastLine": "Fotózza le az étlapot, és kezdje el fogadni a rendeléseket.",
+      "paidUpfrontTitle": "Előre fizetve",
+      "paidUpfrontLine": "A kártyás fizetések közvetlenül a számlájára érkeznek.",
+      "orderAheadTitle": "Rendelések már nyitás előtt",
+      "orderAheadLine": "A vendégek előre rendelnek, így már az első perctől van munkája.",
+      "socialTitle": "Automatizálja a közösségi médiát",
+      "socialLine": "Posztolásra készen, hetente vagy naponta",
+      "whatsappLine": "Válaszol, amíg Ön úton van"
+    },
+    "ordering": {
+      "eyebrow": "Az úton töltött életre",
+      "heading": "<o>Food truckokra</o> szabva, nem éttermekre.",
+      "photoAlt": "Vásárlók sorban állnak egy food truck kiadóablakánál",
+      "queuePhotoAlt": "Vásárlók sorban állnak egy food truck kiadóablakánál"
+    },
+    "does": {
+      "heading": "Tegye egyszerűvé a <o>rendelést</o> a <o>vásárlóinak.</o>",
+      "subtitle": "Adja meg vásárlóinak a szabadságot, hogy böngésszék az étlapját, előre rendeljenek, és olyan átvételi időt válasszanak, ami nekik megfelel. A HatchGrab megkönnyíti a rendelést a vásárlóknak, a food truck tulajdonosoknak pedig gördülékenyebbé teszi a kiszolgálást.",
+      "capacityLine": "{nBox} {count, plural, one {pizza} other {pizza}} {mBox} {minutes, plural, one {percenként} other {percenként}}",
+      "laptop": "Laptop",
+      "tablet": "Tablet",
+      "phone": "Telefon",
+      "cardMachine": "Kártyaterminál",
+      "thisWeek": "ezen a héten",
+      "placeStation": "Állomás utca",
+      "placeFarmers": "Termelői piac",
+      "shareTo": "Megosztás itt:",
+      "question": "„Hol lesznek ma este?”",
+      "reply": "{place}, {from} és {to} között. Várjuk Önöket!",
+      "whatsappText": "A WhatsAppon érkező kérdésekre akkor is születik válasz, amikor Ön éppen a helyszínre vezet vagy a grill mellett áll — a saját étlapja és menetrendje alapján.",
+      "signalLost": "Nincs térerő",
+      "selected": "kiválasztva",
+      "full": "betelt"
+    },
+    "chalkboard": {
+      "eyebrow": "AZONNALI ÁTALAKÍTÁS 60 MÁSODPERC ALATT",
+      "heading": "Lássa élőben az étlapját, mielőtt bármire regisztrálna.",
+      "subtitle": "Ne gépelje be egyesével az ételeket. Dobja ide az étlapja fotóját.",
+      "dropLead": "Húzza ide az étlap fotóját",
+      "boardTitle": "ÉTLAP",
+      "cardTitle": "Az Ön étlapja",
+      "photoLabel": "FOTÓ",
+      "cameraLabel": "Egy telefon lefotózza a krétatáblát, és étlapként mutatja meg, amelyről a vásárlók rendelhetnek",
+      "dish": {
+        "burger": "Klasszikus burger",
+        "fries": "Feltétes sült krumpli",
+        "tacos": "Taco trió",
+        "cornDog": "Corn dog",
+        "wrap": "Halloumis wrap",
+        "onionRings": "Hagymakarikák",
+        "churros": "Mini churros",
+        "milkshake": "Milkshake"
+      }
+    },
+    "choosePhoto": "Fotó kiválasztása",
+    "closing": {
+      "heading": "Próbálja ki a <o>saját étlapjával</o>",
+      "line": "Lássa működés közben az étlapját kevesebb mint 60 másodperc alatt. Regisztráció nélkül. Bankkártya nélkül.",
+      "question": "Kérdése van?",
+      "questionLink": "Küldjön nekünk üzenetet"
+    },
+    "upload": {
+      "lead": "Kevesebb mint 60 másodperc alatt rendelési oldalként láthatja.",
+      "modePhoto": "Fotó vagy PDF",
+      "modePaste": "Szöveg beillesztése",
+      "modeLabel": "Hogyan adja hozzá az étlapot",
+      "dragHere": "vagy húzza ide",
+      "pastePlaceholder": "Illessze be ide az étlapját — ételek és árak",
+      "privacy": "Adatvédelmi tájékoztató"
+    },
+    "more": {
+      "eyebrow": "Minden más, amire szüksége van",
+      "heading": "<o>Több mint</o> online rendelés.",
+      "line": "Készlet, események, munkatársak és papírmunka, egy helyen.",
+      "stockTitle": "Készletkezelés",
+      "stockText": "Adjon meg egy darabszámot. Ha egy étel elfogy, a vásárlók már nem rendelhetik meg.",
+      "dealsTitle": "Menük és extrák",
+      "dealsText": "Állítson össze menüket, és kínáljon extrákat a rendelés végén.",
+      "eventsTitle": "Fesztiválárak és privát események",
+      "eventsText": "Állítson be saját árakat a fesztiválokra. A privát események saját rendelési linket és QR-kódot kapnak.",
+      "printingTitle": "Rendelésjegyek nyomtatása",
+      "printingText": "Nyomtassa a rendeléseket saját Bluetooth-os vagy vezetékes nyomtatójára.",
+      "staffText": "Mindenki saját belépést kap. Minden képernyő szinkronban marad.",
+      "profitTitle": "Nyereség és kimutatások",
+      "profitText": "Lássa, mennyit keresett az egyes helyszíneken. Kimutatások a könyvelőnek, készen.",
+      "importsTitle": "Automatikus menetrend-importálás",
+      "importsText": "Időpontok a weboldalán? Megkeressük és importáljuk őket, hogy ne kelljen kétszer beírnia. Önnek csak jóvá kell hagynia.",
+      "certificatesTitle": "Tanúsítványok és emlékeztetők",
+      "certificatesText": "Tartsa egy helyen a tanúsítványait. Emlékeztetőt kap, mielőtt lejárnak, és egy koppintással elküldheti őket a fesztiválszervezőknek.",
+      "link": "Fedezze fel az összes funkciót →"
+    },
+    "features": {
+      "trialNote": "{months, plural, one {🎁 Az Ön # hónapos ingyenes próbaidőszaka mindent tartalmaz.} other {🎁 Az Ön # hónapos ingyenes próbaidőszaka mindent tartalmaz.}}",
+      "trialLine": "{months, plural, one {Az Ön # hónapos ingyenes próbaidőszaka mindent tartalmaz.} other {Az Ön # hónapos ingyenes próbaidőszaka mindent tartalmaz.}}",
+      "perMonth": "havonta",
+      "soon": "Hamarosan",
+      "hint": "Koppintson egy funkcióra, és megmutatjuk, mire való.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Messenger és Instagram válaszok"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Próbáljon ki mindent ingyen # hónapig. Aztán válassza az Önnek való csomagot.} other {Próbáljon ki mindent ingyen # hónapig. Aztán válassza az Önnek való csomagot.}}",
+      "noCard": "Az induláshoz nem kell bankkártya."
+    },
+    "testimonial": {
+      "quoted": "„{quote}”"
+    }
   }
 }

@@ -112,7 +112,15 @@
     "addCategory": "+ Bæta við flokki",
     "ready": "{count, plural, one {# vara tilbúin} other {# vörur tilbúnar}} til að bæta við. Taktu hakið af þeim sem þú vilt ekki.",
     "noPriceBody": "Settu verð á hverja þeirra eða merktu hana ókeypis — annars færi hún í loftið á verðinu {zero}. Þú getur ekki haldið áfram fyrr en þetta er komið á hreint.",
-    "incomplete": "Sláðu inn heiti til að bæta þessari vöru við — tómar línur eru ekki fluttar inn."
+    "incomplete": "Sláðu inn heiti til að bæta þessari vöru við — tómar línur eru ekki fluttar inn.",
+    "alreadyOnMenu": "Er þegar á matseðlinum þínum",
+    "leftOut": "{count, plural, one {# vara skilin eftir} other {# vörur skildar eftir}}",
+    "show": "Sýna",
+    "hide": "Fela",
+    "newPrice": "nýtt verð {price}",
+    "updatePrice": "Uppfæra verð",
+    "newCategory": "ný",
+    "similarTo": "Líkist réttinum {name} á matseðlinum þínum"
   },
   "extras": {
     "introSetup": "Suma rétti má setja upp sem <b>eina vöru með vali</b> eða hafa sem <b>aðskilda rétti</b>. Veldu hvernig hver og einn á að birtast. Þú getur breytt þessu seinna.",

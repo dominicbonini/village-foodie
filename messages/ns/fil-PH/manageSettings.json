@@ -205,6 +205,7 @@
     "view": "Tingnan ang QR code",
     "lockedTitle": "Naka-off ang branded codes para sa truck mo",
     "lockedBody": "Naka-off ang branded codes para sa truck mo. Pareho lang ang gana ng standard na QR code mo para sa customers — ang pinagkaiba lang ay ang logo mo sa gitna.",
+    "planLockedNote": "Gumagana pa rin ang mga code na na-print mo na — binubuksan nila ang parehong order page.",
     "imageAlt": "QR code para mag-order",
     "download": "I-download ang PNG",
     "buildFailed": "Hindi ito magawa ngayon. Subukan ulit maya-maya.",

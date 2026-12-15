@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "binnenkort",
     "fromPlan": "vanaf {plan}",
+    "fromPlanNote": "vanaf {plan}; {note}",
     "perCardPayment": "{fee} per kaartbetaling",
     "trial": "{months, plural, one {# maand} other {# maanden}} gratis",
     "setupFee": "{price} eenmalig",

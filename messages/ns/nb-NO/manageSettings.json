@@ -205,6 +205,7 @@
     "view": "Vis QR-kode",
     "lockedTitle": "QR-koder med logo er slått av for matbilen din",
     "lockedBody": "QR-koder med logo er slått av for matbilen din. Standard QR-kode fungerer helt likt for kundene – forskjellen er logoen i midten.",
+    "planLockedNote": "Koder du allerede har skrevet ut, fungerer fortsatt – de åpner den samme bestillingssiden.",
     "imageAlt": "QR-kode for bestilling",
     "download": "Last ned PNG",
     "buildFailed": "Det kunne ikke lages akkurat nå. Prøv igjen om litt.",

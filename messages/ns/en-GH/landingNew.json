@@ -1,0 +1,13 @@
+{
+  "hero": {
+    "pillSlots": "Pick-up slots",
+    "subtitle": "Let customers order ahead, choose pick-up times and help you stay in control — wherever you are."
+  },
+  "does": {
+    "subtitle": "Give customers the freedom to browse your menu, place orders in advance and choose a pick-up time that works for them. HatchGrab makes ordering easier for customers and helps food truck owners manage service more smoothly.",
+    "whatsappText": "Your WhatsApp gets answered while you’re driving to your spot or at the grill, using your own menu and schedule."
+  },
+  "more": {
+    "profitText": "See what you made at each spot. Reports ready for your accountant."
+  }
+}

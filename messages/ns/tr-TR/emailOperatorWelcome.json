@@ -1,0 +1,16 @@
+{
+  "subject": "HatchGrab hesabınız hazır",
+  "greeting": "Merhaba,",
+  "ready": "{truck} için HatchGrab hesabınız hazır.",
+  "button": "Giriş yap",
+  "emailLine": "E-posta: {email}",
+  "passwordLine": "Geçici şifre: {password}",
+  "choosePassword": "İlk girişinizde kendi şifrenizi belirleyeceksiniz.",
+  "noPassword": "Geçici şifrenizi mi unuttunuz? Giriş sayfasındaki “{forgot}” seçeneğini kullanın.",
+  "next": "Sıradaki adımlar:",
+  "step1": "Menünüzü ve alerjenleri kontrol edin.",
+  "step2": "Ne zaman ve nerede satış yaptığınızı ekleyin.",
+  "step3": "Tabletiniz veya telefonunuz için HatchGrab uygulamasını indirin: {stores}",
+  "questions": "Sorunuz olursa bu e-postayı yanıtlamanız yeterli.",
+  "role": "Kurucu, HatchGrab"
+}

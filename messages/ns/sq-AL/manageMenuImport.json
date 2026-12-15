@@ -112,7 +112,15 @@
     "addCategory": "+ Shto kategori",
     "ready": "{count, plural, one {# artikull gati} other {# artikuj gati}} për t’u shtuar. Hiqni shenjën nga ata që nuk i doni.",
     "noPriceBody": "Vendosni një çmim për secilin ose shënojeni falas — përndryshe do të publikohej me {zero}. Nuk mund të vazhdoni derisa t’i rregulloni.",
-    "incomplete": "Shkruani një emër për ta shtuar këtë artikull — rreshtat bosh nuk importohen."
+    "incomplete": "Shkruani një emër për ta shtuar këtë artikull — rreshtat bosh nuk importohen.",
+    "alreadyOnMenu": "Është tashmë në menunë tuaj",
+    "leftOut": "{count, plural, one {# artikull i lënë jashtë} other {# artikuj të lënë jashtë}}",
+    "show": "Shfaq",
+    "hide": "Fshih",
+    "newPrice": "çmim i ri {price}",
+    "updatePrice": "Përditëso çmimin",
+    "newCategory": "e re",
+    "similarTo": "Ngjan me {name} në menunë tuaj"
   },
   "extras": {
     "introSetup": "Disa pjata mund të konfigurohen si <b>një artikull i personalizueshëm</b> ose të mbahen si <b>pjata më vete</b>. Zgjidhni si të shfaqet secila. Mund ta ndryshoni më vonë.",

@@ -112,7 +112,15 @@
     "addCategory": "+ Ongeza kategoria",
     "ready": "{count, plural, one {Bidhaa # iko tayari} other {Bidhaa # ziko tayari}} kuongezwa. Ondoa alama kwenye zozote usizotaka.",
     "noPriceBody": "Weka bei kwa kila moja, au iweke kuwa bure — vinginevyo itaanza kuuzwa kwa {zero}. Huwezi kuendelea hadi haya yarekebishwe.",
-    "incomplete": "Weka jina ili kuongeza bidhaa hii — mistari mitupu haiingizwi."
+    "incomplete": "Weka jina ili kuongeza bidhaa hii — mistari mitupu haiingizwi.",
+    "alreadyOnMenu": "Tayari iko kwenye menyu yako",
+    "leftOut": "{count, plural, one {Bidhaa # imeachwa} other {Bidhaa # zimeachwa}}",
+    "show": "Onyesha",
+    "hide": "Ficha",
+    "newPrice": "bei mpya {price}",
+    "updatePrice": "Sasisha bei",
+    "newCategory": "mpya",
+    "similarTo": "Inafanana na {name} kwenye menyu yako"
   },
   "extras": {
     "introSetup": "Baadhi ya vyakula vinaweza kuwekwa kama <b>bidhaa moja yenye machaguo</b> au kubaki kama <b>vyakula tofauti</b>. Chagua jinsi kila kimoja kinavyopaswa kuonekana. Unaweza kubadilisha hili baadaye.",

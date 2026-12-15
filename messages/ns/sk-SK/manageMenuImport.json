@@ -112,7 +112,15 @@
     "addCategory": "+ Pridať kategóriu",
     "ready": "{count, plural, one {# položka je pripravená} few {# položky sú pripravené} other {# položiek je pripravených}} na pridanie. Zrušte označenie tých, ktoré nechcete.",
     "noPriceBody": "Každej nastavte cenu alebo ju označte ako zadarmo — inak by sa zverejnila za {zero}. Kým to nevyriešite, nemôžete pokračovať.",
-    "incomplete": "Ak chcete túto položku pridať, zadajte názov — prázdne riadky sa neimportujú."
+    "incomplete": "Ak chcete túto položku pridať, zadajte názov — prázdne riadky sa neimportujú.",
+    "alreadyOnMenu": "Už je vo vašom menu",
+    "leftOut": "{count, plural, one {# položka vynechaná} few {# položky vynechané} many {# položky vynechanej} other {# položiek vynechaných}}",
+    "show": "Zobraziť",
+    "hide": "Skryť",
+    "newPrice": "nová cena {price}",
+    "updatePrice": "Aktualizovať cenu",
+    "newCategory": "nová",
+    "similarTo": "Podobné ako {name} vo vašom menu"
   },
   "extras": {
     "introSetup": "Niektoré jedlá možno nastaviť ako <b>jednu položku s výberom</b> alebo ponechať ako <b>samostatné jedlá</b>. Vyberte, ako sa má každé zobrazovať. Neskôr to môžete zmeniť.",

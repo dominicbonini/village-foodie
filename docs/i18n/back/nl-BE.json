@@ -26,5 +26,7 @@
  "paymentActions.paidCardMachine": "(nl-BE) Belgian wording of the nl-NL sentence",
  "planFeatures.priceWord.payAtHatch": "(nl-BE) Pay on the spot",
  "planPrompt.features.online_ordering_pay_at_hatch.name": "(nl-BE) Belgian wording of the nl-NL sentence",
- "pricing.footnote": "(nl-BE) Belgian wording of the nl-NL sentence"
+ "pricing.footnote": "(nl-BE) Belgian wording of the nl-NL sentence",
+ "landingNew.strip.devicesLine": "Phone, tablet, laptop or payment terminal",
+ "landingNew.does.cardMachine": "Payment terminal"
 }

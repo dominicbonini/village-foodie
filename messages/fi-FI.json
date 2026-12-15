@@ -1747,6 +1747,7 @@
     "noEventSelected": "Tapahtumaa ei valittu",
     "selectEvent": "Valitse tapahtuma",
     "futureEventSelected": "Valittu tapahtuma: {date}. Tilaukset näkyvät tilausnäytöllä, kun tapahtuma avautuu.",
+    "futureEventNote": "Valittu tuleva tapahtuma. Tilaukset näkyvät tilausnäytöllä, kun tapahtuma avautuu.",
     "todayNotOpen": "Tämän päivän tapahtuma — ei vielä avoinna tilauksille. Tilaukset jonotetaan ja näkyvät, kun avaat tapahtuman.",
     "eventEnded": "Tämä tapahtuma on päättynyt — lisäät tilausta sulkemisen jälkeen. Varmista, että olet valinnut oikean tapahtuman.",
     "loadingMenu": "Ladataan ruokalistaa…",
@@ -1804,6 +1805,17 @@
       "signoff": "— HatchGrab-tiimi · hatchgrab.com",
       "unknownVenue": "Tuntematon paikka",
       "text": "Hei,\n\nAikataulustasi löytyi {n, plural, one {{count} uusi tapahtuma, joka odottaa} other {{count} uutta tapahtumaa, jotka odottavat}} hyväksyntääsi:\n\n{list}\n\nTarkista täällä: {url}\n\nKun hyväksyt ne, ne tulevat näkyviin kartalle.\n\n— HatchGrab-tiimi"
+    },
+    "emptySchedule": {
+      "subject": "Ei tulevia tapahtumia: {truck}",
+      "hiName": "Hei {name},",
+      "intro": "Tarkistimme aikataulusi, mutta emme löytäneet tulevia tapahtumia.",
+      "twoWays": "Jos sinulla on tulossa päiviä, voit lisätä ne kahdella tavalla:",
+      "importWay": "<b>{import}</b> – lataa kuva tai PDF tai liitä aikataulusi teksti",
+      "manualWay": "<b>{add}</b> – lisää päiväsi yksi kerrallaan",
+      "cta": "Siirry aikatauluun →",
+      "breakLine": "Jos pidät taukoa, se on täysin ok – tarkistamme uudelleen parin viikon päästä.",
+      "textLink": "Voit lisätä tapahtumia täällä: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Odotan innolla, että ruokarekkasi {truck} pääsee myymään.} other {Odotan innolla, että ruokarekkasi pääsee myymään.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "HatchGrab-tilisi on valmis",
+    "greeting": "Hei,",
+    "ready": "HatchGrab-tilisi on valmis: {truck}.",
+    "button": "Kirjaudu",
+    "emailLine": "Sähköposti: {email}",
+    "passwordLine": "Väliaikainen salasana: {password}",
+    "choosePassword": "Valitset oman salasanan, kun kirjaudut ensimmäisen kerran.",
+    "noPassword": "Unohtuiko väliaikainen salasana? Käytä kirjautumissivulla kohtaa ”{forgot}”.",
+    "next": "Seuraavaksi:",
+    "step1": "Tarkista ruokalista ja allergeenit.",
+    "step2": "Lisää, milloin ja missä myyt.",
+    "step3": "Lataa HatchGrab-sovellus tablettiin tai puhelimeen: {stores}",
+    "questions": "Jos sinulla on kysyttävää, vastaa vain tähän viestiin.",
+    "role": "Perustaja, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Et ole kirjautunut",
     "no_operator_record": "Yrittäjätietuetta ei ole",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Kuva tai PDF",
       "or": "tai",
       "pasteLabel": "Liitä ruokalistan teksti",
-      "pastePlaceholder": "Liitä ruokalistasi tähän — tuotteiden nimet, kuvaukset, hinnat..."
+      "pastePlaceholder": "Liitä ruokalistasi tähän — tuotteiden nimet, kuvaukset, hinnat...",
+      "addPage": "+ Lisää sivu",
+      "page": "Sivu {n}",
+      "onePage": "1 sivu",
+      "pages": "{n} sivua",
+      "maxPages": "Enintään 3 sivua",
+      "removePage": "Poista sivu {n}"
     },
     "emailLabel": "Sähköpostisi",
-    "emailNote": "Lähetämme sinulle sähköpostitse linkin demoosi ja saatamme ottaa sinuun yhteyttä HatchGrabin käyttöönotosta. <link>Tietosuojaseloste</link>",
-    "marketing": "Lähetä minulle silloin tällöin vinkkejä ja uutisia HatchGrabilta",
     "emailInvalid": "Anna kelvollinen sähköpostiosoite."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Lisää kategoria",
       "ready": "{count, plural, one {# tuote} other {# tuotetta}} valmiina lisättäväksi. Poista rasti niistä, joita et halua.",
       "noPriceBody": "Aseta jokaiselle hinta tai merkitse se ilmaiseksi — muuten se julkaistaisiin hintaan {zero}. Et voi jatkaa ennen kuin nämä on korjattu.",
-      "incomplete": "Anna nimi lisätäksesi tämän tuotteen — tyhjiä rivejä ei tuoda."
+      "incomplete": "Anna nimi lisätäksesi tämän tuotteen — tyhjiä rivejä ei tuoda.",
+      "alreadyOnMenu": "On jo ruokalistallasi",
+      "leftOut": "{count, plural, one {# tuote jätetty pois} other {# tuotetta jätetty pois}}",
+      "show": "Näytä",
+      "hide": "Piilota",
+      "newPrice": "uusi hinta {price}",
+      "updatePrice": "Päivitä hinta",
+      "newCategory": "uusi",
+      "similarTo": "Muistuttaa ruokalistasi annosta {name}"
     },
     "extras": {
       "introSetup": "Jotkin annokset voidaan asettaa <b>yhdeksi muokattavaksi tuotteeksi</b> tai pitää <b>erillisinä annoksina</b>. Valitse, miten kukin näkyy. Voit muuttaa tätä myöhemmin.",
@@ -4140,6 +4180,7 @@
       "view": "Näytä QR-koodi",
       "lockedTitle": "Brändätyt koodit on kytketty pois ruokarekaltasi",
       "lockedBody": "Brändätyt koodit on kytketty pois ruokarekaltasi. Tavallinen QR-koodisi toimii asiakkaille täsmälleen samoin — ero on vain keskellä oleva logosi.",
+      "planLockedNote": "Jo tulostamasi koodit toimivat edelleen — ne avaavat saman tilaussivun.",
       "imageAlt": "Tilauksen QR-koodi",
       "download": "Lataa PNG",
       "buildFailed": "Sitä ei voitu luoda juuri nyt. Yritä hetken kuluttua uudelleen.",
@@ -6789,6 +6830,7 @@
       "withNote": "{word}, {note}",
       "soon": "tulossa pian",
       "fromPlan": "{plan}-paketista alkaen",
+      "fromPlanNote": "{plan}-paketista alkaen; {note}",
       "perCardPayment": "{fee} korttimaksulta",
       "trial": "{months, plural, one {# kuukausi} other {# kuukautta}} ilmaiseksi",
       "setupFee": "{price} kertamaksu",
@@ -7205,8 +7247,8 @@
     "heading": "Demosi on valmis",
     "intro": "Tässä on linkki demoon, jonka rakensimme ruokalistastasi. Tilaa sen kautta kuin olisit yksi asiakkaistasi ja katso sitten, miten tilaus saapuu ohjauspaneeliisi. Kirjautumista ei tarvita – napauta vain linkkiä.",
     "button": "Avaa demoni",
-    "deletion": "Tämä on demo, joten emme säilytä sitä: poistamme sen ja lataamasi ruokalistan {date}. Jos haluat säilyttää ruokalistasi, napauta demossa ”Aloita ilmaiseksi, säilytä ruokalistani” ennen kuin se poistetaan.",
-    "deletionSoon": "Tämä on demo, joten emme säilytä sitä: poistamme sen ja lataamasi ruokalistan 24 tunnin kuluttua. Jos haluat säilyttää ruokalistasi, napauta demossa ”Aloita ilmaiseksi, säilytä ruokalistani” ennen kuin se poistetaan."
+    "deletionOn": "Tämä on demo, joten emme säilytä sitä: poistamme sen ja lataamasi ruokalistan {date}. Jos haluat säilyttää ruokalistasi, napauta demossa ”Aloita ilmaiseksi” ennen kuin se poistetaan.",
+    "deletionWeek": "Tämä on demo, joten emme säilytä sitä: poistamme sen ja lataamasi ruokalistan 7 päivän kuluttua. Jos haluat säilyttää ruokalistasi, napauta demossa ”Aloita ilmaiseksi” ennen kuin se poistetaan."
   },
   "demoFollowup": {
     "subject": "Kiitos, että kokeilit HatchGrabia",
@@ -7218,18 +7260,11 @@
     "stop": "Vastaa ”lopeta”, niin en lähetä sinulle enää sähköpostia."
   },
   "demoWalk": {
-    "paymentPanel": "Asiakkaat maksavat tässä",
     "defaultName": "Alex",
-    "thatsIt": "Siinä kaikki",
-    "startFree": "{months, plural, =0 {Aloita ilmaiseksi, säilytä ruokalistani} one {Aloita # kuukausi ilmaiseksi, säilytä ruokalistani} other {Aloita # kuukautta ilmaiseksi, säilytä ruokalistani}}",
     "tryAnother": "Kokeile uutta tilausta",
-    "barOrder": "Tee tilaus",
-    "barArrives": "Katso se ohjauspaneelistasi",
-    "barReady": "Merkitse valmiiksi",
     "phoneLabel": "Asiakkaan puhelin",
     "kitchenLabel": "Ohjauspaneelisi",
     "phoneReadyTitle": "Tilaus valmis",
-    "bandStart": "Aloita ilmaiseksi, säilytä ruokalistani",
     "orderAgain": "Tilaa uudelleen",
     "loading": "Valmistellaan demoasi…",
     "goneTitle": "Tämä demo on päättynyt",
@@ -7237,8 +7272,6 @@
     "failed": "Jokin meni vikaan. Yritä uudelleen.",
     "backToMenu": "Takaisin ruokalistaan",
     "namePlaceholder": "Alex",
-    "noOrders": "Ei vielä tilauksia",
-    "boardGuide": "Tilauksesi on tässä. Viimeistele napauttamalla {button}.",
     "questions": "Kysyttävää?",
     "askTitle": "Kysy kysymys",
     "askPlaceholder": "Kysymyksesi",
@@ -7246,7 +7279,15 @@
     "askReply": "Vastaan sähköpostitse.",
     "askSent": "Lähetetty. Vastaan sähköpostitse.",
     "endedTitle": "Tämä myyntivuoro on päättynyt",
-    "startNew": "Aloita uusi myyntivuoro"
+    "startNew": "Aloita uusi myyntivuoro",
+    "customerView": "Asiakas",
+    "yourScreen": "Oma näkymä",
+    "bannerStart": "Aloita ilmaiseksi →",
+    "systemReady": "Tilausjärjestelmäsi on valmis",
+    "startFreeMonths": "{months, plural, =0 {Aloita ilmaiseksi} one {Aloita ilmaiseksi – # kuukausi maksutta} other {Aloita ilmaiseksi – # kuukautta maksutta}}",
+    "emailLink": "Lähetä linkki sähköpostiini",
+    "linkSent": "Lähetetty",
+    "waitingFirst": "Odotetaan ensimmäistä tilaustasi"
   },
   "errorPage": {
     "notFoundTitle": "Sivua ei löytynyt",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Myyntiarkistosi ajalta {period} on valmis",
     "body": "HatchGrab-myyntiarkistosi ajalta {period} on valmis. Lataa se täältä: {link} (linkki toimii 7 päivää). Säilytä kopio: joissakin maissa, kuten Ranskassa, myyntitiedot on säilytettävä 10 vuotta. Arkiston sormenjälki: {hash}. Sinun ei tarvitse tehdä muuta."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Ohjeet",
+      "menu": "Valikko"
+    },
+    "hero": {
+      "pillOrdering": "Verkkotilaukset",
+      "pillSlots": "Noutoajat",
+      "pillKitchen": "Keittiö hallussa",
+      "subtitle": "Anna asiakkaiden tilata etukäteen ja valita noutoaika – ja pidä homma hallussa, missä ikinä oletkin.",
+      "devicesLabel": "Asiakas tilaa Margheritan puhelimellaan, ja tilaus ilmestyy keittiön tabletille.",
+      "today": "Tänään",
+      "place": "Kauppatori",
+      "sides": "Lisukkeet",
+      "pizzas": "Pizzat",
+      "dish": {
+        "garlicBread": "Valkosipulileipä",
+        "pepperoni": "Pepperoni",
+        "veggie": "Kasvis",
+        "special": "Talon erikoinen",
+        "fourCheese": "Neljä juustoa",
+        "margherita": "Margherita"
+      },
+      "desc": {
+        "garlicBread": "Mozzarellalla",
+        "pepperoni": "Tulinen pepperoni, mozzarella",
+        "veggie": "Paprika, sipuli, oliivit",
+        "special": "Kinkku ja herkkusieni",
+        "fourCheese": "Mozzarella, cheddar, sinihome, vuohenjuusto",
+        "margherita": "Tuore tomaatti, mozzarella, basilika"
+      },
+      "photoAlt": "Margherita-pizza",
+      "placed": "Tilaus tehty ✓"
+    },
+    "strip": {
+      "label": "Mitä HatchGrab tekee",
+      "devicesLine": "Puhelin, tabletti, läppäri tai maksupääte",
+      "paidTitle": "Maksut suoraan sinulle",
+      "paidLine": "Korttimaksut omalle tilillesi",
+      "setupTitle": "Käytössä minuuteissa",
+      "setupLine": "Kuvaa ruokalista ja ala ottaa tilauksia",
+      "offlineLine": "Tilaukset keskeytyvät automaattisesti",
+      "setupFastTitle": "Käyttöön 15 minuutissa",
+      "setupFastLine": "Kuvaa ruokalista ja ala ottaa tilauksia vastaan.",
+      "paidUpfrontTitle": "Maksettu etukäteen",
+      "paidUpfrontLine": "Korttimaksut menevät suoraan tilillesi.",
+      "orderAheadTitle": "Tilauksia jo ennen avaamista",
+      "orderAheadLine": "Asiakkaat tilaavat etukäteen, joten sinulla on kiirettä ensimmäisestä minuutista.",
+      "socialTitle": "Automatisoi somesi",
+      "socialLine": "Valmiina julkaistavaksi, viikoittain tai päivittäin",
+      "whatsappLine": "Vastaa, kun olet tien päällä"
+    },
+    "ordering": {
+      "eyebrow": "Elämään tien päällä",
+      "heading": "Tehty <o>ruokarekoille,</o> ei ravintoloille.",
+      "photoAlt": "Asiakkaita jonossa ruokarekan myyntiluukulla",
+      "queuePhotoAlt": "Asiakkaita jonossa ruokarekan myyntiluukulla"
+    },
+    "does": {
+      "heading": "Tee <o>tilaamisesta</o> helppoa <o>asiakkaillesi.</o>",
+      "subtitle": "Anna asiakkaille vapaus selata ruokalistaasi, tilata etukäteen ja valita heille sopiva noutoaika. HatchGrab tekee tilaamisesta helpompaa asiakkaille ja auttaa ruokarekkayrittäjiä hoitamaan palvelun sujuvammin.",
+      "capacityLine": "{nBox} {count, plural, one {pizza} other {pizzaa}} {mBox} {minutes, plural, one {minuutin} other {minuutin}} välein",
+      "laptop": "Läppäri",
+      "tablet": "Tabletti",
+      "phone": "Puhelin",
+      "cardMachine": "Maksupääte",
+      "thisWeek": "tällä viikolla",
+      "placeStation": "Asematie",
+      "placeFarmers": "Lähiruokatori",
+      "shareTo": "Jaa",
+      "question": "”Missä olette tänä iltana?”",
+      "reply": "{place}, klo {from}–{to}. Nähdään siellä!",
+      "whatsappText": "WhatsAppiisi vastataan, kun ajat myyntipaikalle tai seisot grillin ääressä — oman ruokalistasi ja aikataulusi pohjalta.",
+      "signalLost": "Ei kenttää",
+      "selected": "valittu",
+      "full": "täynnä"
+    },
+    "chalkboard": {
+      "eyebrow": "MUUNNOS 60 SEKUNNISSA",
+      "heading": "Näe ruokalistasi livenä ennen kuin rekisteröidyt mihinkään.",
+      "subtitle": "Älä kirjoita annoksia yksi kerrallaan. Pudota kuva ruokalistastasi tähän.",
+      "dropLead": "Vedä ruokalistasi kuva tähän",
+      "boardTitle": "RUOKALISTA",
+      "cardTitle": "Ruokalistasi",
+      "photoLabel": "KUVA",
+      "cameraLabel": "Puhelin kuvaa liitutaulun ja näyttää sen ruokalistana, josta asiakkaat voivat tilata",
+      "dish": {
+        "burger": "Klassikkoburgeri",
+        "fries": "Herkkuranskikset",
+        "tacos": "Kolme tacoa",
+        "cornDog": "Corndog",
+        "wrap": "Halloumiwrap",
+        "onionRings": "Sipulirenkaat",
+        "churros": "Churropalat",
+        "milkshake": "Pirtelö"
+      }
+    },
+    "choosePhoto": "Valitse kuva",
+    "closing": {
+      "heading": "Kokeile <o>omalla ruokalistallasi</o>",
+      "line": "Näe ruokalistasi toiminnassa alle 60 sekunnissa. Ei rekisteröitymistä. Ei korttia.",
+      "question": "Onko sinulla kysyttävää?",
+      "questionLink": "Lähetä meille viesti"
+    },
+    "upload": {
+      "lead": "Näe se tilaussivuna alle 60 sekunnissa.",
+      "modePhoto": "Kuva tai PDF",
+      "modePaste": "Liitä teksti",
+      "modeLabel": "Miten lisäät ruokalistasi",
+      "dragHere": "tai vedä se tähän",
+      "pastePlaceholder": "Liitä ruokalistasi tähän — annokset ja hinnat",
+      "privacy": "Tietosuojaseloste"
+    },
+    "more": {
+      "eyebrow": "Kaikki muu, mitä tarvitset",
+      "heading": "<o>Enemmän kuin</o> pelkät verkkotilaukset.",
+      "line": "Varasto, tapahtumat, henkilökunta ja paperityöt samassa paikassa.",
+      "stockTitle": "Varastonhallinta",
+      "stockText": "Aseta määrä. Kun annos on loppuunmyyty, asiakkaat eivät voi enää tilata sitä.",
+      "dealsTitle": "Ateriat ja lisät",
+      "dealsText": "Yhdistä annoksia aterioiksi ja tarjoa lisiä kassalla.",
+      "eventsTitle": "Festivaalihinnat ja yksityistilaisuudet",
+      "eventsText": "Aseta omat hinnat festivaaleille. Anna yksityistilaisuuksille oma tilauslinkki ja QR-koodi.",
+      "printingTitle": "Keittiölappujen tulostus",
+      "printingText": "Tulosta tilaukset omalle Bluetooth- tai johdolliselle tulostimellesi.",
+      "staffText": "Jokainen saa omat tunnukset. Kaikki näytöt pysyvät ajan tasalla.",
+      "profitTitle": "Tuotto ja raportit",
+      "profitText": "Näe, paljonko tienasit kullakin myyntipaikalla. Raportit valmiina kirjanpitäjällesi.",
+      "importsTitle": "Aikataulun automaattinen tuonti",
+      "importsText": "Päivämäärät verkkosivustollasi? Etsimme ja tuomme ne, joten sinun ei tarvitse kirjoittaa niitä kahdesti. Sinä vain hyväksyt.",
+      "certificatesTitle": "Todistukset ja muistutukset",
+      "certificatesText": "Pidä todistuksesi yhdessä paikassa. Saat muistutuksen ennen vanhenemista ja lähetät ne festivaalijärjestäjille yhdellä napautuksella.",
+      "link": "Tutustu kaikkiin ominaisuuksiin →"
+    },
+    "features": {
+      "trialNote": "{months, plural, one {🎁 # kuukauden ilmainen kokeilujaksosi sisältää kaiken.} other {🎁 # kuukauden ilmainen kokeilujaksosi sisältää kaiken.}}",
+      "trialLine": "{months, plural, one {# kuukauden ilmainen kokeilujaksosi sisältää kaiken.} other {# kuukauden ilmainen kokeilujaksosi sisältää kaiken.}}",
+      "perMonth": "/ kk",
+      "soon": "Tulossa",
+      "hint": "Napauta ominaisuutta nähdäksesi, mitä se tekee.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Messengerin ja Instagramin vastaukset"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Kokeile kaikkea ilmaiseksi # kuukauden ajan. Valitse sitten sopiva paketti.} other {Kokeile kaikkea ilmaiseksi # kuukauden ajan. Valitse sitten sopiva paketti.}}",
+      "noCard": "Korttia ei tarvita aloittamiseen."
+    },
+    "testimonial": {
+      "quoted": "”{quote}”"
+    }
   }
 }

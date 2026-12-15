@@ -1,0 +1,16 @@
+{
+  "subject": "HatchGrabアカウントの準備ができました",
+  "greeting": "こんにちは。",
+  "ready": "{truck}のHatchGrabアカウントの準備ができました。",
+  "button": "ログイン",
+  "emailLine": "メールアドレス：{email}",
+  "passwordLine": "仮パスワード：{password}",
+  "choosePassword": "初回ログイン時に、ご自身のパスワードを設定していただきます。",
+  "noPassword": "仮パスワードを忘れた場合は、ログインページの「{forgot}」をご利用ください。",
+  "next": "次のステップ：",
+  "step1": "メニューとアレルゲンを確認する。",
+  "step2": "営業する日時と場所を追加する。",
+  "step3": "タブレットやスマートフォン用のHatchGrabアプリを入手する：{stores}",
+  "questions": "ご不明な点があれば、このメールにそのままご返信ください。",
+  "role": "HatchGrab創業者"
+}

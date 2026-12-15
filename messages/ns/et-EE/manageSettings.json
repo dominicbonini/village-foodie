@@ -205,6 +205,7 @@
     "view": "Vaata QR-koodi",
     "lockedTitle": "Brändiga koodid on sinu toiduauto jaoks välja lülitatud",
     "lockedBody": "Brändiga koodid on sinu toiduauto jaoks välja lülitatud. Sinu tavaline QR-kood toimib klientide jaoks täpselt samamoodi — erinevus on vaid logo keskel.",
+    "planLockedNote": "Juba prinditud koodid töötavad edasi — need avavad sama tellimuslehe.",
     "imageAlt": "Tellimise QR-kood",
     "download": "Laadi alla PNG",
     "buildFailed": "Seda ei õnnestunud praegu luua. Proovi veidi aja pärast uuesti.",

@@ -3,6 +3,6 @@
   "heading": "Bản demo của bạn đã sẵn sàng",
   "intro": "Đây là link tới bản demo chúng tôi tạo từ thực đơn của bạn. Hãy đặt món như một khách hàng của bạn, rồi xem đơn hiện lên bảng điều khiển. Không cần đăng nhập — chỉ cần chạm vào link.",
   "button": "Mở bản demo của tôi",
-  "deletion": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa vào ngày {date}. Để giữ thực đơn của bạn, hãy nhấn “Bắt đầu miễn phí, giữ thực đơn của tôi” trong bản demo trước khi bản demo bị xóa.",
-  "deletionSoon": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa sau 24 giờ. Để giữ thực đơn của bạn, hãy nhấn “Bắt đầu miễn phí, giữ thực đơn của tôi” trong bản demo trước khi bản demo bị xóa."
+  "deletionOn": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa vào ngày {date}. Để giữ thực đơn của bạn, hãy nhấn “Bắt đầu miễn phí” trong bản demo trước khi bản demo bị xóa.",
+  "deletionWeek": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa sau 7 ngày. Để giữ thực đơn của bạn, hãy nhấn “Bắt đầu miễn phí” trong bản demo trước khi bản demo bị xóa."
 }

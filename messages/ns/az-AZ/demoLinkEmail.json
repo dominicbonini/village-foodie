@@ -3,6 +3,6 @@
   "heading": "Demonuz hazırdır",
   "intro": "Menyunuzdan hazırladığımız demonun linki budur. Ondan müştəriləriniz kimi sifariş edin, sonra sifarişin sifarişlər panelinizə necə gəldiyinə baxın. Daxil olmaq lazım deyil — sadəcə toxunun.",
   "button": "Demomu aç",
-  "deletion": "Bu, demodur, ona görə də onu saxlamırıq: {date} tarixində onu və yüklədiyiniz menyunu siləcəyik. Menyunuzu saxlamaq üçün silinməzdən əvvəl demoda “Pulsuz başla, menyum qalsın” düyməsinə toxunun.",
-  "deletionSoon": "Bu, demodur, ona görə də onu saxlamırıq: 24 saatdan sonra onu və yüklədiyiniz menyunu siləcəyik. Menyunuzu saxlamaq üçün silinməzdən əvvəl demoda “Pulsuz başla, menyum qalsın” düyməsinə toxunun."
+  "deletionOn": "Bu, demodur, ona görə də onu saxlamırıq: {date} tarixində onu və yüklədiyiniz menyunu siləcəyik. Menyunuzu saxlamaq üçün silinməzdən əvvəl demoda “Pulsuz başla” düyməsinə toxunun.",
+  "deletionWeek": "Bu, demodur, ona görə də onu saxlamırıq: 7 gündən sonra onu və yüklədiyiniz menyunu siləcəyik. Menyunuzu saxlamaq üçün silinməzdən əvvəl demoda “Pulsuz başla” düyməsinə toxunun."
 }

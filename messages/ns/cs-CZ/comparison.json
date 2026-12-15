@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "již brzy",
     "fromPlan": "od tarifu {plan}",
+    "fromPlanNote": "od tarifu {plan}; {note}",
     "perCardPayment": "{fee} za platbu kartou",
     "trial": "{months, plural, one {# měsíc} few {# měsíce} many {# měsíce} other {# měsíců}} zdarma",
     "setupFee": "{price} jednorázově",

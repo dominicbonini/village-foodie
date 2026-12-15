@@ -1747,6 +1747,7 @@
     "noEventSelected": "Ningún evento seleccionado",
     "selectEvent": "Seleccionar evento",
     "futureEventSelected": "Evento del {date} seleccionado. Los pedidos aparecerán en la pantalla de pedidos cuando se abra el evento.",
+    "futureEventNote": "Evento futuro seleccionado. Los pedidos aparecerán en la pantalla de pedidos cuando se abra el evento.",
     "todayNotOpen": "Evento de hoy — aún no abierto a pedidos. Los pedidos quedarán en cola y se verán cuando abras el evento.",
     "eventEnded": "Este evento ha terminado: estás añadiendo un pedido después del cierre. Asegúrate de haber seleccionado el evento correcto.",
     "loadingMenu": "Cargando carta…",
@@ -1804,6 +1805,17 @@
       "signoff": "— El equipo de HatchGrab · hatchgrab.com",
       "unknownVenue": "Lugar desconocido",
       "text": "Hola:\n\nHemos encontrado {n, plural, one {{count} evento nuevo en tu agenda que necesita tu aprobación} other {{count} eventos nuevos en tu agenda que necesitan tu aprobación}}:\n\n{list}\n\nRevisa tu agenda en: {url}\n\nCuando los apruebes, aparecerán en el mapa.\n\n— El equipo de HatchGrab"
+    },
+    "emptySchedule": {
+      "subject": "No hay próximos eventos para {truck}",
+      "hiName": "Hola, {name}:",
+      "intro": "Hemos revisado tu agenda, pero no hemos encontrado ningún próximo evento.",
+      "twoWays": "Si tienes fechas a la vista, puedes añadirlas de dos formas:",
+      "importWay": "<b>{import}</b>: sube una foto o un PDF, o pega el texto de tu agenda",
+      "manualWay": "<b>{add}</b>: añade tus fechas una a una",
+      "cta": "Ir a tu agenda →",
+      "breakLine": "Si estás tomándote un descanso, no pasa nada: volveremos a comprobarlo dentro de un par de semanas.",
+      "textLink": "Puedes añadir eventos aquí: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Tengo muchas ganas de ver {truck} vendiendo.} other {Tengo muchas ganas de ver tu food truck vendiendo.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "Tu cuenta de HatchGrab está lista",
+    "greeting": "Hola:",
+    "ready": "Tu cuenta de HatchGrab para {truck} está lista.",
+    "button": "Iniciar sesión",
+    "emailLine": "Correo electrónico: {email}",
+    "passwordLine": "Contraseña temporal: {password}",
+    "choosePassword": "Elegirás tu propia contraseña la primera vez que inicies sesión.",
+    "noPassword": "¿Has olvidado la contraseña temporal? Usa «{forgot}» en la página de inicio de sesión.",
+    "next": "Siguientes pasos:",
+    "step1": "Revisa tu carta y los alérgenos.",
+    "step2": "Añade cuándo y dónde vendes.",
+    "step3": "Descarga la app de HatchGrab para tu tableta o móvil: {stores}",
+    "questions": "Si tienes cualquier duda, responde a este correo.",
+    "role": "Fundador, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "No has iniciado sesión",
     "no_operator_record": "No hay registro de operador",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Imagen o PDF",
       "or": "o",
       "pasteLabel": "Pegar el texto de la carta",
-      "pastePlaceholder": "Pega aquí tu carta: nombres de los productos, descripciones, precios…"
+      "pastePlaceholder": "Pega aquí tu carta: nombres de los productos, descripciones, precios…",
+      "addPage": "+ Añadir página",
+      "page": "Página {n}",
+      "onePage": "1 página",
+      "pages": "{n} páginas",
+      "maxPages": "Hasta 3 páginas",
+      "removePage": "Quitar la página {n}"
     },
     "emailLabel": "Tu correo",
-    "emailNote": "Te enviaremos por correo un enlace a tu demo y puede que nos pongamos en contacto contigo para configurar HatchGrab. <link>Política de privacidad</link>",
-    "marketing": "Quiero recibir de vez en cuando consejos y novedades de HatchGrab",
     "emailInvalid": "Introduce una dirección de correo válida."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Añadir categoría",
       "ready": "{count, plural, one {# producto listo} other {# productos listos}} para añadir. Desmarca los que no quieras.",
       "noPriceBody": "Pon un precio a cada uno o márcalo como gratis; si no, se publicaría a {zero}. No puedes continuar hasta resolverlo.",
-      "incomplete": "Escribe un nombre para añadir este producto: las filas vacías no se importan."
+      "incomplete": "Escribe un nombre para añadir este producto: las filas vacías no se importan.",
+      "alreadyOnMenu": "Ya está en tu carta",
+      "leftOut": "{count, plural, one {# producto no añadido} other {# productos no añadidos}}",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "newPrice": "precio nuevo {price}",
+      "updatePrice": "Actualizar precio",
+      "newCategory": "nueva",
+      "similarTo": "Parecido a {name} de tu carta"
     },
     "extras": {
       "introSetup": "Algunos platos se pueden configurar como <b>un único producto personalizable</b> o mantenerse como <b>platos separados</b>. Elige cómo debe aparecer cada uno. Puedes cambiarlo más adelante.",
@@ -4140,6 +4180,7 @@
       "view": "Ver código QR",
       "lockedTitle": "Los códigos con tu marca están desactivados para tu food truck",
       "lockedBody": "Los códigos con tu marca están desactivados para tu food truck. Tu código QR estándar funciona exactamente igual para los clientes: la diferencia es tu logo en el centro.",
+      "planLockedNote": "Los códigos que ya has impreso siguen funcionando: abren la misma página de pedidos.",
       "imageAlt": "Código QR para pedidos",
       "download": "Descargar PNG",
       "buildFailed": "No se ha podido generar ahora mismo. Inténtalo de nuevo en un rato.",
@@ -6789,6 +6830,7 @@
       "withNote": "{word}, {note}",
       "soon": "próximamente",
       "fromPlan": "desde {plan}",
+      "fromPlanNote": "desde {plan}; {note}",
       "perCardPayment": "{fee} por pago con tarjeta",
       "trial": "{months, plural, one {# mes gratis} many {# de meses gratis} other {# meses gratis}}",
       "setupFee": "{price} pago único",
@@ -7205,8 +7247,8 @@
     "heading": "Tu demo está lista",
     "intro": "Aquí tienes el enlace a la demo que hemos creado con tu carta. Haz un pedido como uno de tus clientes y mira cómo llega a tu panel. No hace falta iniciar sesión: solo tienes que tocarlo.",
     "button": "Abrir mi demo",
-    "deletion": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, el {date}. Para conservar tu carta, pulsa “Empezar gratis y conservar mi carta” en la demo antes de que se elimine.",
-    "deletionSoon": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, pasadas 24 horas. Para conservar tu carta, pulsa “Empezar gratis y conservar mi carta” en la demo antes de que se elimine."
+    "deletionOn": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, el {date}. Para conservar tu carta, pulsa “Empezar gratis” en la demo antes de que se elimine.",
+    "deletionWeek": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, pasados 7 días. Para conservar tu carta, pulsa “Empezar gratis” en la demo antes de que se elimine."
   },
   "demoFollowup": {
     "subject": "Gracias por probar HatchGrab",
@@ -7218,18 +7260,11 @@
     "stop": "Responde “baja” y no volveré a escribirte."
   },
   "demoWalk": {
-    "paymentPanel": "Aquí pagan los clientes",
     "defaultName": "Alex",
-    "thatsIt": "¡Ya está!",
-    "startFree": "{months, plural, =0 {Empezar gratis y conservar mi carta} one {Empezar gratis durante # mes y conservar mi carta} many {Empezar gratis durante # de meses y conservar mi carta} other {Empezar gratis durante # meses y conservar mi carta}}",
     "tryAnother": "Probar otro pedido",
-    "barOrder": "Haz un pedido",
-    "barArrives": "Míralo en tu panel",
-    "barReady": "Márcalo como listo",
     "phoneLabel": "Móvil del cliente",
     "kitchenLabel": "Tu panel",
     "phoneReadyTitle": "Pedido listo",
-    "bandStart": "Empezar gratis y conservar mi carta",
     "orderAgain": "Pedir otra vez",
     "loading": "Preparando tu demo…",
     "goneTitle": "Esta demo ha terminado",
@@ -7237,8 +7272,6 @@
     "failed": "Algo ha fallado. Inténtalo de nuevo.",
     "backToMenu": "Volver a la carta",
     "namePlaceholder": "Alex",
-    "noOrders": "Aún no hay pedidos",
-    "boardGuide": "Tu pedido está aquí. Toca {button} para terminar.",
     "questions": "¿Preguntas?",
     "askTitle": "Haz una pregunta",
     "askPlaceholder": "Tu pregunta",
@@ -7246,7 +7279,15 @@
     "askReply": "Te responderé por email.",
     "askSent": "Enviado. Te responderé por email.",
     "endedTitle": "Este servicio ha terminado",
-    "startNew": "Empezar un nuevo servicio"
+    "startNew": "Empezar un nuevo servicio",
+    "customerView": "Cliente",
+    "yourScreen": "Tu pantalla",
+    "bannerStart": "Empezar gratis →",
+    "systemReady": "Tu sistema de pedidos está listo",
+    "startFreeMonths": "{months, plural, =0 {Empezar gratis} one {Empezar gratis – # mes gratis} many {Empezar gratis – # de meses gratis} other {Empezar gratis – # meses gratis}}",
+    "emailLink": "Enviarme el enlace por correo",
+    "linkSent": "Enviado",
+    "waitingFirst": "Esperando tu primer pedido"
   },
   "errorPage": {
     "notFoundTitle": "Página no encontrada",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Tu archivo de ventas del periodo {period} ya está listo",
     "body": "Tu archivo de ventas de HatchGrab del periodo {period} ya está listo. Descárgalo aquí: {link} (el enlace funciona durante 7 días). Guarda una copia: en algunos países, como Francia, es obligatorio conservar los registros de ventas durante 10 años. Huella digital del archivo: {hash}. No tienes que hacer nada más."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Ayuda",
+      "menu": "Menú"
+    },
+    "hero": {
+      "pillOrdering": "Pedidos online",
+      "pillSlots": "Horas de recogida",
+      "pillKitchen": "Control de cocina",
+      "subtitle": "Tus clientes piden por adelantado y eligen la hora de recogida, y tú lo tienes todo bajo control, estés donde estés.",
+      "devicesLabel": "Un cliente pide una pizza margarita en su móvil y el pedido aparece en la tablet de la cocina.",
+      "today": "Hoy",
+      "place": "Plaza Mayor",
+      "sides": "Acompañamientos",
+      "pizzas": "Pizzas",
+      "dish": {
+        "garlicBread": "Pan de ajo",
+        "pepperoni": "Pepperoni",
+        "veggie": "Vegetariana",
+        "special": "Especial",
+        "fourCheese": "Cuatro quesos",
+        "margherita": "Margarita"
+      },
+      "desc": {
+        "garlicBread": "Con mozzarella",
+        "pepperoni": "Pepperoni picante, mozzarella",
+        "veggie": "Pimiento, cebolla, aceitunas",
+        "special": "Jamón y champiñones",
+        "fourCheese": "Mozzarella, cheddar, azul, cabra",
+        "margherita": "Tomate natural, mozzarella, albahaca"
+      },
+      "photoAlt": "Pizza margarita",
+      "placed": "Pedido realizado ✓"
+    },
+    "strip": {
+      "label": "Qué hace HatchGrab",
+      "devicesLine": "Móvil, tablet, portátil o datáfono",
+      "paidTitle": "Cobras directamente",
+      "paidLine": "Los pagos con tarjeta, a tu propia cuenta",
+      "setupTitle": "Listo en minutos",
+      "setupLine": "Haz una foto a tu carta y recibe pedidos",
+      "offlineLine": "Los pedidos se pausan solos",
+      "setupFastTitle": "Listo en 15 minutos",
+      "setupFastLine": "Haz una foto a tu carta y empieza a recibir pedidos.",
+      "paidUpfrontTitle": "Cobras por adelantado",
+      "paidUpfrontLine": "Los pagos con tarjeta van directos a tu cuenta.",
+      "orderAheadTitle": "Pedidos antes de abrir",
+      "orderAheadLine": "Tus clientes piden por adelantado, así que tienes trabajo desde el primer minuto.",
+      "socialTitle": "Automatiza tus redes sociales",
+      "socialLine": "Listo para publicar, cada semana o cada día",
+      "whatsappLine": "Responde mientras estás en la carretera"
+    },
+    "ordering": {
+      "eyebrow": "Para la vida en la carretera",
+      "heading": "Pensado para <o>food trucks,</o> no para restaurantes.",
+      "photoAlt": "Clientes haciendo cola en la ventanilla de un food truck",
+      "queuePhotoAlt": "Clientes haciendo cola en la ventanilla de un food truck"
+    },
+    "does": {
+      "heading": "Haz que <o>pedir</o> sea fácil para tus <o>clientes.</o>",
+      "subtitle": "Da a tus clientes la libertad de ver tu carta, hacer pedidos anticipados y elegir la hora de recogida que mejor les venga. HatchGrab les facilita los pedidos a los clientes y ayuda a los dueños de food trucks a llevar el servicio con más fluidez.",
+      "capacityLine": "{nBox} {count, plural, one {pizza} other {pizzas}} cada {mBox} {minutes, plural, one {minuto} other {minutos}}",
+      "laptop": "Portátil",
+      "tablet": "Tablet",
+      "phone": "Móvil",
+      "cardMachine": "Datáfono",
+      "thisWeek": "esta semana",
+      "placeStation": "Calle de la Estación",
+      "placeFarmers": "Mercado de productores",
+      "shareTo": "Compartir en",
+      "question": "“¿Dónde estáis esta noche?”",
+      "reply": "{place}, de {from} a {to}. ¡Nos vemos allí!",
+      "whatsappText": "Tu WhatsApp responde mientras conduces hacia tu ubicación o estás en la plancha, con tu propia carta y tu agenda.",
+      "signalLost": "Sin cobertura",
+      "selected": "seleccionada",
+      "full": "completa"
+    },
+    "chalkboard": {
+      "eyebrow": "DE FOTO A CARTA EN 60 SEGUNDOS",
+      "heading": "Mira tu carta funcionando antes de registrarte en nada.",
+      "subtitle": "No escribas los platos uno a uno. Suelta aquí mismo una foto de tu carta.",
+      "dropLead": "Arrastra aquí la foto de tu carta",
+      "boardTitle": "CARTA",
+      "cardTitle": "Tu carta",
+      "photoLabel": "FOTO",
+      "cameraLabel": "Un móvil fotografía la pizarra y la muestra como una carta desde la que los clientes pueden pedir",
+      "dish": {
+        "burger": "Burger clásica",
+        "fries": "Patatas cargadas",
+        "tacos": "Trío de tacos",
+        "cornDog": "Corn dog",
+        "wrap": "Wrap de halloumi",
+        "onionRings": "Aros de cebolla",
+        "churros": "Mini churros",
+        "milkshake": "Batido"
+      }
+    },
+    "choosePhoto": "Elegir foto",
+    "closing": {
+      "heading": "Pruébalo con tu <o>propia carta</o>",
+      "line": "Mira tu carta funcionando en menos de 60 segundos. Sin registro. Sin tarjeta.",
+      "question": "¿Tienes alguna pregunta?",
+      "questionLink": "Envíanos un mensaje"
+    },
+    "upload": {
+      "lead": "Mírala como página de pedidos en menos de 60 segundos.",
+      "modePhoto": "Foto o PDF",
+      "modePaste": "Pegar texto",
+      "modeLabel": "Cómo añadir tu carta",
+      "dragHere": "o arrástrala aquí",
+      "pastePlaceholder": "Pega aquí tu carta: platos y precios",
+      "privacy": "Política de privacidad"
+    },
+    "more": {
+      "eyebrow": "Todo lo demás que necesitas",
+      "heading": "<o>Mucho más que</o> pedidos online.",
+      "line": "Stock, eventos, equipo y papeleo, todo en un mismo sitio.",
+      "stockTitle": "Control de stock",
+      "stockText": "Fija una cantidad. Cuando un plato se agota, ya no se puede pedir.",
+      "dealsTitle": "Menús y extras",
+      "dealsText": "Agrupa platos en menús y ofrece extras al pagar.",
+      "eventsTitle": "Precios de festival y eventos privados",
+      "eventsText": "Pon tus propios precios en los festivales. Cada evento privado tiene su propio enlace de pedidos y código QR.",
+      "printingTitle": "Impresión de comandas",
+      "printingText": "Imprime los pedidos en tu propia impresora Bluetooth o con cable.",
+      "staffText": "Cada persona tiene su propio acceso. Todas las pantallas, siempre sincronizadas.",
+      "profitTitle": "Beneficios e informes",
+      "profitText": "Mira cuánto has ganado en cada ubicación. Informes listos para tu gestor.",
+      "importsTitle": "Importación automática de la agenda",
+      "importsText": "¿Tienes las fechas en tu web? Las encontramos y las importamos para que no las escribas dos veces. Tú solo las confirmas.",
+      "certificatesTitle": "Certificados y recordatorios",
+      "certificatesText": "Guarda tus certificados en un solo lugar. Te avisamos antes de que caduquen y puedes enviarlos a los organizadores de festivales con un toque.",
+      "link": "Ver todas las funciones →"
+    },
+    "features": {
+      "trialNote": "🎁 Tu prueba gratis de {months, plural, one {# mes} other {# meses}} lo incluye todo.",
+      "trialLine": "Tu prueba gratis de {months, plural, one {# mes} other {# meses}} lo incluye todo.",
+      "perMonth": "al mes",
+      "soon": "Pronto",
+      "hint": "Toca una función para ver qué hace.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Messenger e Instagram"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, one {Pruébalo todo gratis durante # mes. Después, elige el plan que más te convenga.} many {Pruébalo todo gratis durante # meses. Después, elige el plan que más te convenga.} other {Pruébalo todo gratis durante # meses. Después, elige el plan que más te convenga.}}",
+      "noCard": "No necesitas tarjeta para empezar."
+    },
+    "testimonial": {
+      "quoted": "“{quote}”"
+    }
   }
 }

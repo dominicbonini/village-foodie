@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Hjælp",
+    "menu": "Menu"
+  },
+  "hero": {
+    "pillOrdering": "Onlinebestilling",
+    "pillSlots": "Afhentningstider",
+    "pillKitchen": "Styr på køkkenet",
+    "subtitle": "Lad kunderne bestille på forhånd og vælge afhentningstid, og bevar kontrollen – uanset hvor du holder.",
+    "devicesLabel": "En kunde bestiller en Margherita på telefonen, og den dukker op på tabletten i køkkenet.",
+    "today": "I dag",
+    "place": "Torvet",
+    "sides": "Tilbehør",
+    "pizzas": "Pizzaer",
+    "dish": {
+      "garlicBread": "Hvidløgsbrød",
+      "pepperoni": "Pepperoni",
+      "veggie": "Vegetar",
+      "special": "Husets special",
+      "fourCheese": "Fire oste",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "Med mozzarella",
+      "pepperoni": "Stærk pepperoni, mozzarella",
+      "veggie": "Peberfrugt, løg, oliven",
+      "special": "Skinke og champignon",
+      "fourCheese": "Mozzarella, cheddar, blåskimmel, gedeost",
+      "margherita": "Frisk tomat, mozzarella, basilikum"
+    },
+    "photoAlt": "Pizza Margherita",
+    "placed": "Bestilling afgivet ✓"
+  },
+  "strip": {
+    "label": "Hvad HatchGrab gør",
+    "devicesLine": "Telefon, tablet, bærbar eller kortterminal",
+    "paidTitle": "Betalt direkte til dig",
+    "paidLine": "Kortbetalinger går til din egen konto",
+    "setupTitle": "Klar på få minutter",
+    "setupLine": "Fotografér menukortet og kom i gang",
+    "offlineLine": "Bestilling sættes automatisk på pause",
+    "setupFastTitle": "Klar på 15 minutter",
+    "setupFastLine": "Fotografér menukortet, og begynd at tage imod bestillinger.",
+    "paidUpfrontTitle": "Betalt på forhånd",
+    "paidUpfrontLine": "Kortbetalinger går direkte til din konto.",
+    "orderAheadTitle": "Bestillinger før du åbner",
+    "orderAheadLine": "Kunderne bestiller på forhånd, så du har travlt fra første minut.",
+    "socialTitle": "Automatisér dine sociale medier",
+    "socialLine": "Klar til at poste, hver uge eller hver dag",
+    "whatsappLine": "Svarer, mens du er på farten"
+  },
+  "ordering": {
+    "eyebrow": "Til livet på farten",
+    "heading": "Bygget til <o>foodtrucks,</o> ikke restauranter.",
+    "photoAlt": "Kunder i kø ved en foodtrucks udleveringsluge",
+    "queuePhotoAlt": "Kunder i kø ved en foodtrucks udleveringsluge"
+  },
+  "does": {
+    "heading": "Gør <o>bestilling</o> nem for dine <o>kunder.</o>",
+    "subtitle": "Giv kunderne frihed til at kigge i dit menukort, bestille på forhånd og vælge en afhentningstid, der passer dem. HatchGrab gør det nemmere for kunderne at bestille og hjælper foodtruck-ejere med at få serveringen til at glide lettere.",
+    "capacityLine": "{nBox} {count, plural, one {pizza} other {pizzaer}} pr. {mBox} {minutes, plural, one {minut} other {minutter}}",
+    "laptop": "Bærbar",
+    "tablet": "Tablet",
+    "phone": "Telefon",
+    "cardMachine": "Kortterminal",
+    "thisWeek": "denne uge",
+    "placeStation": "Stationsvej",
+    "placeFarmers": "Bondemarked",
+    "shareTo": "Del på",
+    "question": "»Hvor holder I i aften?«",
+    "reply": "{place}, {from} til {to}. Vi ses!",
+    "whatsappText": "Din WhatsApp bliver besvaret, mens du kører til stadepladsen eller står ved grillen, ud fra dit eget menukort og din egen kalender.",
+    "signalLost": "Intet signal",
+    "selected": "valgt",
+    "full": "fuld"
+  },
+  "chalkboard": {
+    "eyebrow": "LYNHURTIG OMDANNELSE PÅ 60 SEKUNDER",
+    "heading": "Se dit menukort live, før du tilmelder dig noget som helst.",
+    "subtitle": "Du skal ikke taste retterne ind én efter én. Smid et billede af dit menukort lige her.",
+    "dropLead": "Træk billedet af dit menukort hertil",
+    "boardTitle": "MENU",
+    "cardTitle": "Dit menukort",
+    "photoLabel": "FOTO",
+    "cameraLabel": "En telefon fotograferer kridttavlen og viser den som et menukort, kunderne kan bestille fra",
+    "dish": {
+      "burger": "Klassisk burger",
+      "fries": "Fritter m. topping",
+      "tacos": "Tacotrio",
+      "cornDog": "Corndog",
+      "wrap": "Halloumiwrap",
+      "onionRings": "Løgringe",
+      "churros": "Churrosbidder",
+      "milkshake": "Milkshake"
+    }
+  },
+  "choosePhoto": "Vælg billede",
+  "closing": {
+    "heading": "Prøv det med dit <o>eget menukort</o>",
+    "line": "Se dit menukort virke på under 60 sekunder. Ingen tilmelding. Intet betalingskort.",
+    "question": "Har du et spørgsmål?",
+    "questionLink": "Send os en besked"
+  },
+  "upload": {
+    "lead": "Se det som en bestillingsside på under 60 sekunder.",
+    "modePhoto": "Billede eller PDF",
+    "modePaste": "Indsæt tekst",
+    "modeLabel": "Sådan tilføjer du dit menukort",
+    "dragHere": "eller træk det hertil",
+    "pastePlaceholder": "Indsæt dit menukort her – retter og priser",
+    "privacy": "Privatlivspolitik"
+  },
+  "more": {
+    "eyebrow": "Alt det andet, du har brug for",
+    "heading": "<o>Mere end</o> bare onlinebestilling.",
+    "line": "Lager, arrangementer, personale og papirarbejde – samlet ét sted.",
+    "stockTitle": "Lagerstyring",
+    "stockText": "Angiv et antal. Når en ret er udsolgt, kan kunderne ikke bestille den.",
+    "dealsTitle": "Menuer og tilvalg",
+    "dealsText": "Saml retter i menuer, og tilbyd ekstra ved betalingen.",
+    "eventsTitle": "Festivalpriser & private arrangementer",
+    "eventsText": "Sæt dine egne priser til festivaler. Giv private arrangementer deres eget bestillingslink og QR-kode.",
+    "printingTitle": "Udskrivning af køkkenbonner",
+    "printingText": "Udskriv bestillinger på din egen Bluetooth- eller kablede printer.",
+    "staffText": "Alle får deres eget login. Alle skærme holdes synkroniseret.",
+    "profitTitle": "Fortjeneste og rapporter",
+    "profitText": "Se, hvad du tjente på hver stadeplads. Rapporter klar til din revisor.",
+    "importsTitle": "Automatisk import af kalender",
+    "importsText": "Datoer på din hjemmeside? Vi finder og importerer dem, så du ikke skal skrive dem to gange. Du skal bare godkende.",
+    "certificatesTitle": "Certifikater og påmindelser",
+    "certificatesText": "Hav dine certifikater samlet ét sted. Få en påmindelse, før de udløber, og send dem til festivalarrangører med ét tryk.",
+    "link": "Se alle funktioner →"
+  },
+  "features": {
+    "trialNote": "🎁 Din gratis prøveperiode på {months, plural, one {# måned} other {# måneder}} omfatter alt.",
+    "trialLine": "Din gratis prøveperiode på {months, plural, one {# måned} other {# måneder}} omfatter alt.",
+    "perMonth": "pr. måned",
+    "soon": "Snart",
+    "hint": "Tryk på en funktion for at se, hvad den gør.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Svar på Messenger og Instagram"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Prøv alt gratis i # måned. Vælg derefter det abonnement, der passer dig.} other {Prøv alt gratis i # måneder. Vælg derefter det abonnement, der passer dig.}}",
+    "noCard": "Intet betalingskort nødvendigt for at starte."
+  },
+  "testimonial": {
+    "quoted": "“{quote}”"
+  }
+}

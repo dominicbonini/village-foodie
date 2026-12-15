@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "malapit na",
     "fromPlan": "mula sa {plan}",
+    "fromPlanNote": "mula sa {plan}; {note}",
     "perCardPayment": "{fee} kada card payment",
     "trial": "{months, plural, one {# buwan} other {# buwan}} na libre",
     "setupFee": "{price} na one-time",

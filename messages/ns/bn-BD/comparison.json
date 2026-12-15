@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "শিগগির আসছে",
     "fromPlan": "{plan} প্ল্যান থেকে",
+    "fromPlanNote": "{plan} প্ল্যান থেকে; {note}",
     "perCardPayment": "প্রতি কার্ড পেমেন্টে {fee}",
     "trial": "{months, plural, one {# মাস} other {# মাস}} ফ্রি",
     "setupFee": "এককালীন {price}",

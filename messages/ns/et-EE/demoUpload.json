@@ -52,10 +52,14 @@
     "fileTypes": "Pilt või PDF",
     "or": "või",
     "pasteLabel": "Kleebi menüü tekst",
-    "pastePlaceholder": "Kleebi oma menüü siia — toodete nimed, kirjeldused, hinnad…"
+    "pastePlaceholder": "Kleebi oma menüü siia — toodete nimed, kirjeldused, hinnad…",
+    "addPage": "+ Lisa leht",
+    "page": "Leht {n}",
+    "onePage": "1 leht",
+    "pages": "{n} lehte",
+    "maxPages": "Kuni 3 lehte",
+    "removePage": "Eemalda leht {n}"
   },
   "emailLabel": "Sinu e-post",
-  "emailNote": "Saadame sulle e-kirjaga lingi sinu demole ja võime sinuga ühendust võtta, et HatchGrabi seadistada. <link>Privaatsuspoliitika</link>",
-  "marketing": "Saada mulle aeg-ajalt HatchGrabi nõuandeid ja uudiseid",
   "emailInvalid": "Palun sisesta kehtiv e-posti aadress."
 }

@@ -3,6 +3,6 @@
   "heading": "Vaša ukážka je pripravená",
   "intro": "Tu je odkaz na ukážku, ktorú sme vytvorili z vášho jedálneho lístka. Objednajte si z nej ako jeden z vašich zákazníkov a potom sledujte, ako objednávka príde do vášho prehľadu. Netreba sa prihlasovať — stačí ťuknúť.",
   "button": "Otvoriť moju ukážku",
-  "deletion": "Je to len ukážka, takže ju neuchovávame: vymažeme ju aj nahratý jedálny lístok dňa {date}. Ak si chcete jedálny lístok ponechať, stlačte v ukážke „Začať zadarmo, lístok zostane“ skôr, než ju vymažeme.",
-  "deletionSoon": "Je to len ukážka, takže ju neuchovávame: vymažeme ju aj nahratý jedálny lístok po 24 hodinách. Ak si chcete jedálny lístok ponechať, stlačte v ukážke „Začať zadarmo, lístok zostane“ skôr, než ju vymažeme."
+  "deletionOn": "Je to len ukážka, takže ju neuchovávame: vymažeme ju aj nahratý jedálny lístok dňa {date}. Ak si chcete jedálny lístok ponechať, stlačte v ukážke „Začať zadarmo“ skôr, než ju vymažeme.",
+  "deletionWeek": "Je to len ukážka, takže ju neuchovávame: vymažeme ju aj nahratý jedálny lístok po 7 dňoch. Ak si chcete jedálny lístok ponechať, stlačte v ukážke „Začať zadarmo“ skôr, než ju vymažeme."
 }

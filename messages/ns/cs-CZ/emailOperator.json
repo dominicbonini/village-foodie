@@ -21,5 +21,16 @@
     "signoff": "— Tým HatchGrab · hatchgrab.com",
     "unknownVenue": "Neznámé místo",
     "text": "Dobrý den,\n\nv rozpisu jsme našli {n, plural, one {{count} novou akci} few {{count} nové akce} other {{count} nových akcí}}, které musíte schválit:\n\n{list}\n\nZkontrolujte je zde: {url}\n\nJakmile je schválíte, objeví se na mapě.\n\n— Tým HatchGrab"
+  },
+  "emptySchedule": {
+    "subject": "Žádné nadcházející akce pro {truck}",
+    "hiName": "Dobrý den, {name},",
+    "intro": "Prošli jsme váš rozpis, ale nenašli jsme v něm žádné nadcházející akce.",
+    "twoWays": "Pokud máte termíny v plánu, můžete je přidat dvěma způsoby:",
+    "importWay": "<b>{import}</b> – nahrajte fotku nebo PDF, nebo vložte text rozpisu",
+    "manualWay": "<b>{add}</b> – přidejte své termíny jeden po druhém",
+    "cta": "Přejít na rozpis →",
+    "breakLine": "Pokud si dáváte pauzu, je to v pořádku – za pár týdnů se podíváme znovu.",
+    "textLink": "Akce můžete přidat zde: {url}"
   }
 }

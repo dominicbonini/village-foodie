@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "наскоро",
     "fromPlan": "од пакетот {plan}",
+    "fromPlanNote": "од пакетот {plan}; {note}",
     "perCardPayment": "{fee} по плаќање со картичка",
     "trial": "{months, plural, one {# месец} other {# месеци}} бесплатно",
     "setupFee": "{price} еднократно",

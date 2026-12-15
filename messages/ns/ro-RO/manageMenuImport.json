@@ -112,7 +112,15 @@
     "addCategory": "+ Adăugați categorie",
     "ready": "{count, plural, one {# produs gata de adăugat} few {# produse gata de adăugat} other {# de produse gata de adăugat}}. Debifați ce nu doriți.",
     "noPriceBody": "Setați un preț pentru fiecare sau marcați-l ca gratuit — altfel ar fi publicat la {zero}. Nu puteți continua până nu le rezolvați.",
-    "incomplete": "Introduceți un nume pentru a adăuga acest produs — rândurile goale nu se importă."
+    "incomplete": "Introduceți un nume pentru a adăuga acest produs — rândurile goale nu se importă.",
+    "alreadyOnMenu": "Deja în meniul tău",
+    "leftOut": "{count, plural, one {# produs omis} few {# produse omise} other {# de produse omise}}",
+    "show": "Arată",
+    "hide": "Ascunde",
+    "newPrice": "preț nou {price}",
+    "updatePrice": "Actualizează prețul",
+    "newCategory": "nouă",
+    "similarTo": "Seamănă cu {name} din meniul tău"
   },
   "extras": {
     "introSetup": "Unele preparate pot fi configurate ca <b>un singur produs personalizabil</b> sau păstrate ca <b>preparate separate</b>. Alegeți cum să apară fiecare. Puteți schimba asta mai târziu.",

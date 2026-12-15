@@ -205,6 +205,7 @@
     "view": "查看 QR 碼",
     "lockedTitle": "你的美食車已關閉品牌 QR 碼",
     "lockedBody": "你的美食車已關閉品牌 QR 碼。標準 QR 碼對顧客來說運作完全相同，分別只在於中央有沒有你的標誌。",
+    "planLockedNote": "已印好的 QR 碼會繼續有效，打開的仍是同一個點餐頁面。",
     "imageAlt": "落單 QR 碼",
     "download": "下載 PNG",
     "buildFailed": "暫時未能生成，請稍後再試。",

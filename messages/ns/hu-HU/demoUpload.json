@@ -52,10 +52,14 @@
     "fileTypes": "Kép vagy PDF",
     "or": "vagy",
     "pasteLabel": "Étlap szövegének beillesztése",
-    "pastePlaceholder": "Illessze be ide az étlapját — tételnevek, leírások, árak..."
+    "pastePlaceholder": "Illessze be ide az étlapját — tételnevek, leírások, árak...",
+    "addPage": "+ Oldal hozzáadása",
+    "page": "{n}. oldal",
+    "onePage": "1 oldal",
+    "pages": "{n} oldal",
+    "maxPages": "Legfeljebb 3 oldal",
+    "removePage": "A(z) {n}. oldal eltávolítása"
   },
   "emailLabel": "Az Ön e-mail-címe",
-  "emailNote": "E-mailben elküldjük a demója linkjét, és felvehetjük Önnel a kapcsolatot a HatchGrab beállításával kapcsolatban. <link>Adatvédelmi tájékoztató</link>",
-  "marketing": "Időnként tippeket és híreket kérek a HatchGrabtől",
   "emailInvalid": "Adjon meg egy érvényes e-mail-címet."
 }

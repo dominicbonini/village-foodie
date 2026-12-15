@@ -1,0 +1,16 @@
+{
+  "subject": "חשבון HatchGrab שלכם מוכן",
+  "greeting": "שלום,",
+  "ready": "חשבון HatchGrab של {truck} מוכן.",
+  "button": "התחברות",
+  "emailLine": "אימייל: {email}",
+  "passwordLine": "סיסמה זמנית: {password}",
+  "choosePassword": "בכניסה הראשונה תבחרו סיסמה משלכם.",
+  "noPassword": "שכחתם את הסיסמה הזמנית? השתמשו ב\"{forgot}\" בדף ההתחברות.",
+  "next": "השלבים הבאים:",
+  "step1": "בדקו את התפריט ואת האלרגנים.",
+  "step2": "הוסיפו מתי ואיפה אתם מוכרים.",
+  "step3": "הורידו את אפליקציית HatchGrab לטאבלט או לטלפון: {stores}",
+  "questions": "יש שאלות? פשוט השיבו למייל הזה.",
+  "role": "מייסד, HatchGrab"
+}

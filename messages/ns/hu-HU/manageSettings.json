@@ -205,6 +205,7 @@
     "view": "QR-kód megtekintése",
     "lockedTitle": "A márkázott kódok ki vannak kapcsolva a food truckjánál",
     "lockedBody": "A márkázott kódok ki vannak kapcsolva a food truckjánál. A normál QR-kód a vásárlóknak pontosan ugyanúgy működik — a különbség csak a logója a közepén.",
+    "planLockedNote": "A már kinyomtatott kódok továbbra is működnek — ugyanazt a rendelési oldalt nyitják meg.",
     "imageAlt": "Rendelési QR-kód",
     "download": "PNG letöltése",
     "buildFailed": "Ezt most nem sikerült elkészíteni. Próbálja újra hamarosan.",

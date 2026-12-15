@@ -1,0 +1,59 @@
+{
+  "hero": {
+    "pillSlots": "Horarios de retiro",
+    "subtitle": "Tus clientes piden por adelantado y eligen el horario de retiro, y vos tenés todo bajo control, estés donde estés."
+  },
+  "strip": {
+    "devicesLine": "Celular, tablet, notebook o posnet",
+    "paidTitle": "Cobrás directamente",
+    "setupLine": "Sacale una foto a tu menú y recibí pedidos",
+    "setupFastLine": "Sacale una foto a tu menú y empezá a recibir pedidos.",
+    "paidUpfrontTitle": "Cobrás por adelantado",
+    "orderAheadLine": "Tus clientes piden por adelantado, así que tenés trabajo desde el primer minuto.",
+    "socialTitle": "Automatizá tus redes sociales"
+  },
+  "does": {
+    "heading": "Hacé que <o>pedir</o> sea fácil para tus <o>clientes.</o>",
+    "subtitle": "Dales a tus clientes la libertad de ver tu menú, hacer pedidos anticipados y elegir el horario de retiro que más les convenga. HatchGrab les facilita los pedidos a los clientes y ayuda a los dueños de food trucks a llevar el servicio con más fluidez.",
+    "laptop": "Notebook",
+    "cardMachine": "Posnet",
+    "whatsappText": "Tu WhatsApp responde mientras manejás hacia tu ubicación o estás en la plancha, con tu propio menú y tu agenda."
+  },
+  "chalkboard": {
+    "heading": "Mirá tu menú funcionando antes de registrarte en nada.",
+    "subtitle": "No escribas los platos uno por uno. Soltá aquí mismo una foto de tu menú.",
+    "dropLead": "Arrastrá aquí la foto de tu menú",
+    "cameraLabel": "Un celular le saca una foto al pizarrón y lo muestra como un menú desde el que los clientes pueden pedir",
+    "dish": {
+      "milkshake": "Batido"
+    }
+  },
+  "closing": {
+    "heading": "Probalo con tu <o>propio menú</o>",
+    "line": "Mirá tu menú funcionando en menos de 60 segundos. Sin registro. Sin tarjeta.",
+    "question": "¿Tenés alguna pregunta?",
+    "questionLink": "Envianos un mensaje"
+  },
+  "upload": {
+    "lead": "Miralo como página de pedidos en menos de 60 segundos.",
+    "dragHere": "o arrastralo aquí",
+    "pastePlaceholder": "Pegá aquí tu menú: platos y precios"
+  },
+  "more": {
+    "dealsText": "Agrupá platos en combos y ofrecé extras al pagar.",
+    "printingText": "Imprimí los pedidos en tu propia impresora Bluetooth o con cable.",
+    "profitText": "Mirá cuánto ganaste en cada ubicación. Reportes listos para tu contador.",
+    "eyebrow": "Todo lo demás que necesitás",
+    "stockText": "Fijá una cantidad. Cuando un plato se agota, ya no se puede pedir.",
+    "eventsText": "Poné tus propios precios en los festivales. Cada evento privado tiene su propio enlace de pedidos y código QR.",
+    "importsText": "¿Tenés las fechas en tu web? Las encontramos y las importamos para que no las escribas dos veces. Vos solo las confirmás.",
+    "certificatesText": "Guardá tus certificados en un solo lugar. Te avisamos antes de que venzan y podés enviarlos a los organizadores de festivales con un toque."
+  },
+  "features": {
+    "hint": "Tocá una función para ver qué hace."
+  },
+  "pricing": {
+    "title": "{months, plural, one {Probalo todo gratis durante # mes. Después, elegí el plan que más te convenga.} many {Probalo todo gratis durante # meses. Después, elegí el plan que más te convenga.} other {Probalo todo gratis durante # meses. Después, elegí el plan que más te convenga.}}",
+    "noCard": "No necesitás tarjeta para empezar."
+  }
+}

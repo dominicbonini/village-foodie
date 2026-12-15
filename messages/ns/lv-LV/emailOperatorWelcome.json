@@ -1,0 +1,16 @@
+{
+  "subject": "Jūsu HatchGrab konts ir gatavs",
+  "greeting": "Labdien!",
+  "ready": "Jūsu HatchGrab konts uzņēmumam {truck} ir gatavs.",
+  "button": "Pieteikties",
+  "emailLine": "E-pasts: {email}",
+  "passwordLine": "Pagaidu parole: {password}",
+  "choosePassword": "Pirmajā pieteikšanās reizē jūs izvēlēsieties savu paroli.",
+  "noPassword": "Aizmirsāt pagaidu paroli? Pieteikšanās lapā izmantojiet “{forgot}”.",
+  "next": "Tālāk:",
+  "step1": "Pārbaudiet ēdienkarti un alergēnus.",
+  "step2": "Pievienojiet, kad un kur tirgojaties.",
+  "step3": "Lejupielādējiet HatchGrab lietotni planšetdatoram vai tālrunim: {stores}",
+  "questions": "Ja ir jautājumi, vienkārši atbildiet uz šo e-pastu.",
+  "role": "Dibinātājs, HatchGrab"
+}

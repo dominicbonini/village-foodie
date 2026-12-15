@@ -249,6 +249,7 @@
     "noEventSelected": "Nenhum evento seleccionado",
     "selectEvent": "Seleccionar evento",
     "futureEventSelected": "Evento de {date} seleccionado. As encomendas aparecem no ecrã de encomendas quando o evento abrir.",
+    "futureEventNote": "Evento futuro seleccionado. As encomendas aparecem no ecrã de encomendas quando o evento abrir.",
     "eventEnded": "Este evento já terminou — está a adicionar uma encomenda depois do fecho. Confirme que seleccionou o evento certo.",
     "loadingMenu": "A carregar o menu…"
   },
@@ -662,7 +663,8 @@
     },
     "qr": {
       "lockedTitle": "Os códigos com marca estão desactivados para o seu food truck",
-      "lockedBody": "Os códigos com marca estão desactivados para o seu food truck. O seu código QR normal funciona exactamente da mesma forma para os clientes — a diferença é o seu logótipo no centro."
+      "lockedBody": "Os códigos com marca estão desactivados para o seu food truck. O seu código QR normal funciona exactamente da mesma forma para os clientes — a diferença é o seu logótipo no centro.",
+      "planLockedNote": "Os códigos que já imprimiu continuam a funcionar — abrem a mesma página de encomendas."
     }
   },
   "manageReports": {
@@ -1072,12 +1074,10 @@
   },
   "demoLinkEmail": {
     "intro": "Aqui está o link para a demonstração que criámos a partir do seu menu. Encomende como um dos seus clientes e depois veja a encomenda chegar ao painel. Não precisa de iniciar sessão — basta tocar no link.",
-    "deletion": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com o menu que carregou, a {date}. Para manter o seu menu, toque em «Começar grátis e manter o meu menu» na demonstração antes de ser eliminada.",
-    "deletionSoon": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com o menu que carregou, ao fim de 24 horas. Para manter o seu menu, toque em «Começar grátis e manter o meu menu» na demonstração antes de ser eliminada."
+    "deletionOn": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com o menu que carregou, a {date}. Para manter o seu menu, toque em «Começar grátis» na demonstração antes de ser eliminada.",
+    "deletionWeek": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com o menu que carregou, ao fim de 7 dias. Para manter o seu menu, toque em «Começar grátis» na demonstração antes de ser eliminada."
   },
   "demoWalk": {
-    "startFree": "{months, plural, =0 {Começar grátis e manter o meu menu} one {Começar grátis durante # mês e manter o meu menu} many {Começar grátis durante # de meses e manter o meu menu} other {Começar grátis durante # meses e manter o meu menu}}",
-    "bandStart": "Começar grátis e manter o meu menu",
     "backToMenu": "Voltar ao menu"
   },
   "paperwork": {
@@ -1098,6 +1098,39 @@
       "turnOff": "Desactivar link",
       "turnOffConfirm": "Desactivar este link? O organizador deixa de o conseguir abrir.",
       "turnedOff": "Link desactivado"
+    }
+  },
+  "landingNew": {
+    "strip": {
+      "devicesLine": "Telemóvel, tablet, portátil ou TPA",
+      "paidTitle": "Pago directamente a si",
+      "setupLine": "Fotografe o menu e comece a vender",
+      "setupFastLine": "Fotografe o menu e comece a receber encomendas.",
+      "paidUpfrontLine": "Os pagamentos com cartão vão directamente para a sua conta."
+    },
+    "does": {
+      "subtitle": "Dê aos clientes a liberdade de ver o seu menu, fazer encomendas com antecedência e escolher a hora de levantamento que lhes dá jeito. A HatchGrab facilita as encomendas aos clientes e ajuda os donos de food trucks a gerir o serviço com mais tranquilidade.",
+      "cardMachine": "TPA",
+      "whatsappText": "O seu WhatsApp responde enquanto conduz até ao local ou está à grelha, com base no seu menu e na sua agenda.",
+      "selected": "seleccionada"
+    },
+    "chalkboard": {
+      "heading": "Veja o seu menu a funcionar antes de se registar em seja o que for.",
+      "subtitle": "Não escreva os pratos um a um. Largue aqui uma foto do seu menu.",
+      "dropLead": "Arraste para aqui a foto do seu menu",
+      "boardTitle": "MENU",
+      "cardTitle": "O seu menu",
+      "cameraLabel": "Um telemóvel fotografa o quadro e mostra-o como um menu onde os clientes podem encomendar"
+    },
+    "closing": {
+      "heading": "Experimente com o seu <o>próprio menu</o>",
+      "line": "Veja o seu menu a funcionar em menos de 60 segundos. Sem registo. Sem cartão."
+    },
+    "upload": {
+      "lead": "Veja-o como página de encomendas em menos de 60 segundos.",
+      "modeLabel": "Como adicionar o seu menu",
+      "dragHere": "ou arraste-o para aqui",
+      "pastePlaceholder": "Cole aqui o seu menu — pratos e preços"
     }
   }
 }

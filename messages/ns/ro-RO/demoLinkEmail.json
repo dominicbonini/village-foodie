@@ -3,6 +3,6 @@
   "heading": "Demo-ul este gata",
   "intro": "Iată linkul către demo-ul pe care l-am construit din meniul dumneavoastră. Comandați din el ca unul dintre clienți, apoi urmăriți cum sosește comanda în panoul de control. Nu este nevoie de autentificare — doar atingeți linkul.",
   "button": "Deschideți demo-ul",
-  "deletion": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, pe {date}. Pentru a vă păstra meniul, apăsați „Începeți gratuit, păstrați meniul” în demo înainte să fie șters.",
-  "deletionSoon": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, după 24 de ore. Pentru a vă păstra meniul, apăsați „Începeți gratuit, păstrați meniul” în demo înainte să fie șters."
+  "deletionOn": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, pe {date}. Pentru a vă păstra meniul, apăsați „Start gratuit” în demo înainte să fie șters.",
+  "deletionWeek": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, după 7 zile. Pentru a vă păstra meniul, apăsați „Start gratuit” în demo înainte să fie șters."
 }

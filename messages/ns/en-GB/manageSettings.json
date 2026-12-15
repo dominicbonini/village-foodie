@@ -205,6 +205,7 @@
     "view": "View QR code",
     "lockedTitle": "Branded codes are switched off for your truck",
     "lockedBody": "Branded codes are switched off for your truck. Your standard QR code works exactly the same for customers — the difference is your logo in the middle.",
+    "planLockedNote": "Codes you’ve already printed keep working — they open the same ordering page.",
     "imageAlt": "Order QR code",
     "download": "Download PNG",
     "buildFailed": "That could not be built just now. Try again shortly.",

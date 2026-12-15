@@ -52,10 +52,14 @@
     "fileTypes": "ምስል ወይም PDF",
     "or": "ወይም",
     "pasteLabel": "የሜኑ ጽሑፍ ይለጥፉ",
-    "pastePlaceholder": "ሜኑዎን እዚህ ይለጥፉ — የንጥሎች ስሞች፣ መግለጫዎች፣ ዋጋዎች..."
+    "pastePlaceholder": "ሜኑዎን እዚህ ይለጥፉ — የንጥሎች ስሞች፣ መግለጫዎች፣ ዋጋዎች...",
+    "addPage": "+ ገጽ ያክሉ",
+    "page": "ገጽ {n}",
+    "onePage": "1 ገጽ",
+    "pages": "{n} ገጾች",
+    "maxPages": "እስከ 3 ገጾች",
+    "removePage": "ገጽ {n}ን ያስወግዱ"
   },
   "emailLabel": "ኢሜይልዎ",
-  "emailNote": "የዲሞዎን ሊንክ በኢሜይል እንልክልዎታለን፤ HatchGrab ስለማዋቀርም ልናነጋግርዎ እንችላለን። <link>የግላዊነት ፖሊሲ</link>",
-  "marketing": "ከHatchGrab አልፎ አልፎ ጠቃሚ ምክሮችንና ዜናዎችን ይላኩልኝ",
   "emailInvalid": "እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።"
 }

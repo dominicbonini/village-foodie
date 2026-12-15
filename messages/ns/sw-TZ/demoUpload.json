@@ -52,10 +52,14 @@
     "fileTypes": "Picha au PDF",
     "or": "au",
     "pasteLabel": "Bandika maandishi ya menyu",
-    "pastePlaceholder": "Bandika menyu yako hapa — majina ya bidhaa, maelezo, bei..."
+    "pastePlaceholder": "Bandika menyu yako hapa — majina ya bidhaa, maelezo, bei...",
+    "addPage": "+ Ongeza ukurasa",
+    "page": "Ukurasa {n}",
+    "onePage": "Ukurasa 1",
+    "pages": "Kurasa {n}",
+    "maxPages": "Hadi kurasa 3",
+    "removePage": "Ondoa ukurasa {n}"
   },
   "emailLabel": "Barua pepe yako",
-  "emailNote": "Tutakutumia kiungo cha majaribio yako kwa barua pepe na huenda tukawasiliana nawe kuhusu kuanza kutumia HatchGrab. <link>Sera ya Faragha</link>",
-  "marketing": "Nitumie vidokezo na habari kutoka HatchGrab mara kwa mara",
   "emailInvalid": "Tafadhali weka barua pepe sahihi."
 }

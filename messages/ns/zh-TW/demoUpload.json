@@ -52,10 +52,14 @@
     "fileTypes": "圖片或 PDF",
     "or": "或",
     "pasteLabel": "貼上菜單文字",
-    "pastePlaceholder": "在這裡貼上你的菜單：品項名稱、說明、價格⋯⋯"
+    "pastePlaceholder": "在這裡貼上你的菜單：品項名稱、說明、價格⋯⋯",
+    "addPage": "+ 新增頁面",
+    "page": "第 {n} 頁",
+    "onePage": "1 頁",
+    "pages": "{n} 頁",
+    "maxPages": "最多 3 頁",
+    "removePage": "移除第 {n} 頁"
   },
   "emailLabel": "你的電子郵件",
-  "emailNote": "我們會寄送示範版連結給你，也可能就設定 HatchGrab 的事宜與你聯絡。<link>隱私權政策</link>",
-  "marketing": "偶爾寄給我 HatchGrab 的實用技巧和最新消息",
   "emailInvalid": "請輸入有效的電子郵件地址。"
 }

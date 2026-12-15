@@ -112,7 +112,15 @@
     "addCategory": "+ Tilføj kategori",
     "ready": "{count, plural, one {# vare} other {# varer}} klar til at blive tilføjet. Fjern fluebenet ved dem, du ikke vil have med.",
     "noPriceBody": "Angiv en pris for hver, eller markér den som gratis — ellers går den live til {zero}. Du kan ikke fortsætte, før det er ordnet.",
-    "incomplete": "Angiv et navn for at tilføje denne vare — tomme rækker importeres ikke."
+    "incomplete": "Angiv et navn for at tilføje denne vare — tomme rækker importeres ikke.",
+    "alreadyOnMenu": "Er allerede på dit menukort",
+    "leftOut": "{count, plural, one {# vare udeladt} other {# varer udeladt}}",
+    "show": "Vis",
+    "hide": "Skjul",
+    "newPrice": "ny pris {price}",
+    "updatePrice": "Opdater prisen",
+    "newCategory": "ny",
+    "similarTo": "Ligner {name} på dit menukort"
   },
   "extras": {
     "introSetup": "Nogle retter kan sættes op som <b>én vare med tilvalg</b> eller beholdes som <b>separate retter</b>. Vælg, hvordan hver skal vises. Du kan ændre det senere.",

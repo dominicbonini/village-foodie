@@ -205,6 +205,7 @@
     "view": "QR-code bekijken",
     "lockedTitle": "Codes met logo staan uit voor je foodtruck",
     "lockedBody": "Codes met logo staan uit voor je foodtruck. Je standaard QR-code werkt voor klanten precies hetzelfde — het enige verschil is je logo in het midden.",
+    "planLockedNote": "Codes die je al hebt geprint blijven werken — ze openen dezelfde bestelpagina.",
     "imageAlt": "QR-code voor bestellen",
     "download": "PNG downloaden",
     "buildFailed": "Dat kon nu niet worden gemaakt. Probeer het zo opnieuw.",

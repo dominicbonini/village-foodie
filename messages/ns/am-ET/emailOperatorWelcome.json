@@ -1,0 +1,16 @@
+{
+  "subject": "የHatchGrab መለያዎ ዝግጁ ነው",
+  "greeting": "ሰላም፣",
+  "ready": "ለ{truck} የHatchGrab መለያዎ ዝግጁ ነው።",
+  "button": "ይግቡ",
+  "emailLine": "ኢሜይል፦ {email}",
+  "passwordLine": "ጊዜያዊ የይለፍ ቃል፦ {password}",
+  "choosePassword": "ለመጀመሪያ ጊዜ ሲገቡ የራስዎን የይለፍ ቃል ይመርጣሉ።",
+  "noPassword": "ጊዜያዊ የይለፍ ቃሉን ረሱት? በመግቢያ ገጹ ላይ «{forgot}» የሚለውን ይጠቀሙ።",
+  "next": "ቀጣይ ደረጃዎች፦",
+  "step1": "ሜኑዎን እና አለርጂ የሚያስከትሉ ንጥረ ነገሮችን ያረጋግጡ።",
+  "step2": "መቼ እና የት እንደሚሸጡ ያክሉ።",
+  "step3": "ለታብሌትዎ ወይም ለስልክዎ የHatchGrab መተግበሪያን ያግኙ፦ {stores}",
+  "questions": "ጥያቄ ካለዎት፣ ለዚህ ኢሜይል መልስ ብቻ ይስጡ።",
+  "role": "መሥራች፣ HatchGrab"
+}

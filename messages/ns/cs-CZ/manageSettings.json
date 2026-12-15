@@ -205,6 +205,7 @@
     "view": "Zobrazit QR kód",
     "lockedTitle": "QR kódy s logem jsou pro váš food truck vypnuté",
     "lockedBody": "QR kódy s logem jsou pro váš food truck vypnuté. Standardní QR kód funguje pro zákazníky úplně stejně — rozdíl je jen v logu uprostřed.",
+    "planLockedNote": "Kódy, které už máte vytištěné, dál fungují — otevírají stejnou objednávkovou stránku.",
     "imageAlt": "QR kód pro objednávky",
     "download": "Stáhnout PNG",
     "buildFailed": "Teď se to nepodařilo vytvořit. Zkuste to za chvíli znovu.",

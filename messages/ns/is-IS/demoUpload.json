@@ -52,10 +52,14 @@
     "fileTypes": "Mynd eða PDF",
     "or": "eða",
     "pasteLabel": "Líma inn texta matseðils",
-    "pastePlaceholder": "Límdu matseðilinn hér — heiti vara, lýsingar, verð..."
+    "pastePlaceholder": "Límdu matseðilinn hér — heiti vara, lýsingar, verð...",
+    "addPage": "+ Bæta við síðu",
+    "page": "Síða {n}",
+    "onePage": "1 síða",
+    "pages": "{n} síður",
+    "maxPages": "Allt að 3 síður",
+    "removePage": "Fjarlægja síðu {n}"
   },
   "emailLabel": "Netfangið þitt",
-  "emailNote": "Við sendum þér tengil á kynninguna í tölvupósti og gætum haft samband varðandi uppsetningu á HatchGrab. <link>Persónuverndarstefna</link>",
-  "marketing": "Sendið mér stöku sinnum góð ráð og fréttir frá HatchGrab",
   "emailInvalid": "Sláðu inn gilt netfang."
 }

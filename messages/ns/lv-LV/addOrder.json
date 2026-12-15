@@ -66,6 +66,7 @@
   "noEventSelected": "Nav izvēlēts pasākums",
   "selectEvent": "Izvēlēties pasākumu",
   "futureEventSelected": "Izvēlēts pasākums: {date}. Pasūtījumi parādīsies pasūtījumu ekrānā, kad pasākums tiks atvērts.",
+  "futureEventNote": "Izvēlēts nākotnes pasākums. Pasūtījumi parādīsies pasūtījumu ekrānā, kad pasākums tiks atvērts.",
   "todayNotOpen": "Šodienas pasākums — vēl nav atvērts pasūtījumiem. Pasūtījumi tiks ierindoti un būs redzami, kad atvērsiet pasākumu.",
   "eventEnded": "Šis pasākums ir beidzies — jūs pievienojat pasūtījumu pēc slēgšanas. Pārliecinieties, ka izvēlēts pareizais pasākums.",
   "loadingMenu": "Ielādē ēdienkarti…",

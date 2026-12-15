@@ -52,10 +52,14 @@
     "fileTypes": "Paveikslėlis arba PDF",
     "or": "arba",
     "pasteLabel": "Įklijuoti meniu tekstą",
-    "pastePlaceholder": "Įklijuokite meniu čia — patiekalų pavadinimus, aprašymus, kainas..."
+    "pastePlaceholder": "Įklijuokite meniu čia — patiekalų pavadinimus, aprašymus, kainas...",
+    "addPage": "+ Pridėti puslapį",
+    "page": "{n} puslapis",
+    "onePage": "1 puslapis",
+    "pages": "{n} puslapiai",
+    "maxPages": "Iki 3 puslapių",
+    "removePage": "Pašalinti {n} puslapį"
   },
   "emailLabel": "Jūsų el. paštas",
-  "emailNote": "El. paštu atsiųsime jums nuorodą į jūsų demonstraciją ir galime susisiekti dėl HatchGrab nustatymo. <link>Privatumo politika</link>",
-  "marketing": "Kartkartėmis siųskite man HatchGrab patarimus ir naujienas",
   "emailInvalid": "Įveskite galiojantį el. pašto adresą."
 }

@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "ළඟදීම",
     "fromPlan": "{plan} සිට",
+    "fromPlanNote": "{plan} සිට; {note}",
     "perCardPayment": "කාඩ්පත් ගෙවීමකට {fee}",
     "trial": "{months, plural, one {මාස #} other {මාස #}} නොමිලේ",
     "setupFee": "එක් වරක් {price}",

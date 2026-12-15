@@ -1747,6 +1747,7 @@
     "noEventSelected": "Belum ada acara yang dipilih",
     "selectEvent": "Pilih acara",
     "futureEventSelected": "Acara tanggal {date} dipilih. Pesanan akan muncul di layar pesanan saat acara dibuka.",
+    "futureEventNote": "Acara mendatang dipilih. Pesanan akan muncul di layar pesanan saat acara dibuka.",
     "todayNotOpen": "Acara hari ini — belum dibuka untuk pesanan. Pesanan akan masuk antrean dan terlihat saat Anda membuka acara.",
     "eventEnded": "Acara ini sudah berakhir — Anda menambahkan pesanan setelah tutup. Pastikan Anda memilih acara yang benar.",
     "loadingMenu": "Memuat menu…",
@@ -1804,6 +1805,17 @@
       "signoff": "— Tim HatchGrab · hatchgrab.com",
       "unknownVenue": "Tempat tidak diketahui",
       "text": "Halo,\n\nKami menemukan {n, plural, one {{count} acara baru} other {{count} acara baru}} di jadwal Anda yang perlu Anda setujui:\n\n{list}\n\nTinjau di: {url}\n\nSetelah Anda setujui, acara akan tampil di peta.\n\n— Tim HatchGrab"
+    },
+    "emptySchedule": {
+      "subject": "Tidak ada acara mendatang untuk {truck}",
+      "hiName": "Halo {name},",
+      "intro": "Kami sudah memeriksa jadwal Anda, tetapi tidak menemukan acara mendatang.",
+      "twoWays": "Jika Anda punya tanggal yang akan datang, Anda bisa menambahkannya dengan dua cara:",
+      "importWay": "<b>{import}</b> — unggah foto atau PDF, atau tempel teks jadwal Anda",
+      "manualWay": "<b>{add}</b> — tambahkan tanggal Anda satu per satu",
+      "cta": "Buka jadwal Anda →",
+      "breakLine": "Jika Anda sedang istirahat, tidak apa-apa — kami akan memeriksa lagi dalam beberapa minggu.",
+      "textLink": "Anda bisa menambahkan acara di sini: {url}"
     }
   },
   "alertsOperator": {
@@ -2103,6 +2115,22 @@
       "lookingForward": "{hasTruck, select, yes {Saya tak sabar melihat {truck} berjualan.} other {Saya tak sabar melihat truk Anda berjualan.}}"
     }
   },
+  "emailOperatorWelcome": {
+    "subject": "Akun HatchGrab Anda sudah siap",
+    "greeting": "Halo,",
+    "ready": "Akun HatchGrab Anda untuk {truck} sudah siap.",
+    "button": "Masuk",
+    "emailLine": "Email: {email}",
+    "passwordLine": "Kata sandi sementara: {password}",
+    "choosePassword": "Anda akan membuat kata sandi sendiri saat pertama kali masuk.",
+    "noPassword": "Lupa kata sandi sementara? Gunakan “{forgot}” di halaman masuk.",
+    "next": "Selanjutnya:",
+    "step1": "Periksa menu dan alergen Anda.",
+    "step2": "Tambahkan kapan dan di mana Anda berjualan.",
+    "step3": "Unduh aplikasi HatchGrab untuk tablet atau ponsel Anda: {stores}",
+    "questions": "Ada pertanyaan? Cukup balas email ini.",
+    "role": "Pendiri, HatchGrab"
+  },
   "errorsOnboarding": {
     "not_signed_in": "Belum masuk",
     "no_operator_record": "Data operator tidak ada",
@@ -2380,11 +2408,15 @@
       "fileTypes": "Gambar atau PDF",
       "or": "atau",
       "pasteLabel": "Tempel teks menu",
-      "pastePlaceholder": "Tempel menu Anda di sini — nama item, deskripsi, harga..."
+      "pastePlaceholder": "Tempel menu Anda di sini — nama item, deskripsi, harga...",
+      "addPage": "+ Tambah halaman",
+      "page": "Halaman {n}",
+      "onePage": "1 halaman",
+      "pages": "{n} halaman",
+      "maxPages": "Maksimal 3 halaman",
+      "removePage": "Hapus halaman {n}"
     },
     "emailLabel": "Email Anda",
-    "emailNote": "Kami akan mengirimi Anda email berisi link ke demo Anda dan mungkin menghubungi Anda soal penyiapan HatchGrab. <link>Kebijakan privasi</link>",
-    "marketing": "Kirimi saya tips dan kabar dari HatchGrab sesekali",
     "emailInvalid": "Masukkan alamat email yang valid."
   },
   "provisionContent": {
@@ -3166,7 +3198,15 @@
       "addCategory": "+ Tambah kategori",
       "ready": "{count, plural, one {# item} other {# item}} siap ditambahkan. Hapus centang yang tidak Anda inginkan.",
       "noPriceBody": "Tetapkan harga untuk masing-masing, atau tandai gratis — jika tidak, item akan tayang dengan harga {zero}. Anda tidak bisa melanjutkan sebelum ini beres.",
-      "incomplete": "Masukkan nama untuk menambahkan item ini — baris kosong tidak diimpor."
+      "incomplete": "Masukkan nama untuk menambahkan item ini — baris kosong tidak diimpor.",
+      "alreadyOnMenu": "Sudah ada di menu Anda",
+      "leftOut": "{count, plural, one {# item tidak ditambahkan} other {# item tidak ditambahkan}}",
+      "show": "Tampilkan",
+      "hide": "Sembunyikan",
+      "newPrice": "harga baru {price}",
+      "updatePrice": "Perbarui harga",
+      "newCategory": "baru",
+      "similarTo": "Mirip dengan {name} di menu Anda"
     },
     "extras": {
       "introSetup": "Beberapa hidangan bisa diatur sebagai <b>satu item yang bisa disesuaikan</b> atau tetap sebagai <b>hidangan terpisah</b>. Pilih cara setiap hidangan ditampilkan. Anda bisa mengubahnya nanti.",
@@ -4140,6 +4180,7 @@
       "view": "Lihat kode QR",
       "lockedTitle": "Kode QR dengan logo dinonaktifkan untuk truk Anda",
       "lockedBody": "Kode QR dengan logo dinonaktifkan untuk truk Anda. Kode QR standar Anda berfungsi sama persis bagi pelanggan — bedanya hanya logo Anda di tengah.",
+      "planLockedNote": "Kode yang sudah Anda cetak tetap berfungsi — membuka halaman pesanan yang sama.",
       "imageAlt": "Kode QR pemesanan",
       "download": "Unduh PNG",
       "buildFailed": "Kode itu tidak bisa dibuat saat ini. Coba lagi sebentar lagi.",
@@ -6858,6 +6899,7 @@
       "withNote": "{word}, {note}",
       "soon": "segera hadir",
       "fromPlan": "mulai {plan}",
+      "fromPlanNote": "mulai {plan}; {note}",
       "perCardPayment": "{fee} per pembayaran kartu",
       "trial": "gratis {months, plural, one {# bulan} other {# bulan}}",
       "setupFee": "{price} sekali bayar",
@@ -7205,8 +7247,8 @@
     "heading": "Demo Anda sudah siap",
     "intro": "Ini link demo yang kami buat dari menu Anda. Pesan lewat demo itu seperti pelanggan Anda, lalu lihat pesanan masuk ke dasbor Anda. Tidak perlu login — cukup ketuk link-nya.",
     "button": "Buka demo saya",
-    "deletion": "Ini hanya demo, jadi tidak kami simpan: demo ini, beserta menu yang Anda unggah, akan kami hapus pada {date}. Untuk menyimpan menu Anda, tekan “Mulai gratis, simpan menu saya” di demo sebelum demo dihapus.",
-    "deletionSoon": "Ini hanya demo, jadi tidak kami simpan: demo ini, beserta menu yang Anda unggah, akan kami hapus setelah 24 jam. Untuk menyimpan menu Anda, tekan “Mulai gratis, simpan menu saya” di demo sebelum demo dihapus."
+    "deletionOn": "Ini hanya demo, jadi tidak kami simpan: demo ini, beserta menu yang Anda unggah, akan kami hapus pada {date}. Untuk menyimpan menu Anda, tekan “Mulai gratis” di demo sebelum demo dihapus.",
+    "deletionWeek": "Ini hanya demo, jadi tidak kami simpan: demo ini, beserta menu yang Anda unggah, akan kami hapus setelah 7 hari. Untuk menyimpan menu Anda, tekan “Mulai gratis” di demo sebelum demo dihapus."
   },
   "demoFollowup": {
     "subject": "Terima kasih sudah mencoba HatchGrab",
@@ -7218,18 +7260,11 @@
     "stop": "Balas “berhenti” dan saya tidak akan mengirim email lagi kepada Anda."
   },
   "demoWalk": {
-    "paymentPanel": "Pelanggan membayar di sini",
     "defaultName": "Rina",
-    "thatsIt": "Selesai",
-    "startFree": "{months, plural, =0 {Mulai gratis, simpan menu saya} one {Mulai gratis # bulan, simpan menu saya} other {Mulai gratis # bulan, simpan menu saya}}",
     "tryAnother": "Coba pesanan lain",
-    "barOrder": "Buat pesanan",
-    "barArrives": "Lihat di dasbor Anda",
-    "barReady": "Tandai siap",
     "phoneLabel": "Ponsel pelanggan",
     "kitchenLabel": "Dasbor Anda",
     "phoneReadyTitle": "Pesanan siap",
-    "bandStart": "Mulai gratis, simpan menu saya",
     "orderAgain": "Pesan lagi",
     "loading": "Menyiapkan demo Anda…",
     "goneTitle": "Demo ini sudah berakhir",
@@ -7237,8 +7272,6 @@
     "failed": "Terjadi kesalahan. Coba lagi.",
     "backToMenu": "Kembali ke menu",
     "namePlaceholder": "Rina",
-    "noOrders": "Belum ada pesanan",
-    "boardGuide": "Pesanan Anda ada di sini. Ketuk {button} untuk menyelesaikan.",
     "questions": "Ada pertanyaan?",
     "askTitle": "Ajukan pertanyaan",
     "askPlaceholder": "Pertanyaan Anda",
@@ -7246,7 +7279,15 @@
     "askReply": "Saya akan membalas lewat email.",
     "askSent": "Terkirim. Saya akan membalas lewat email.",
     "endedTitle": "Sesi ini sudah berakhir",
-    "startNew": "Mulai sesi baru"
+    "startNew": "Mulai sesi baru",
+    "customerView": "Pelanggan",
+    "yourScreen": "Layar Anda",
+    "bannerStart": "Mulai gratis →",
+    "systemReady": "Sistem pemesanan Anda sudah siap",
+    "startFreeMonths": "{months, plural, =0 {Mulai gratis} one {Mulai gratis – # bulan gratis} other {Mulai gratis – # bulan gratis}}",
+    "emailLink": "Kirim link ke email saya",
+    "linkSent": "Terkirim",
+    "waitingFirst": "Menunggu pesanan pertama Anda"
   },
   "errorPage": {
     "notFoundTitle": "Halaman tidak ditemukan",
@@ -7628,5 +7669,157 @@
   "emailTillArchive": {
     "subject": "Arsip penjualan Anda untuk {period} sudah siap",
     "body": "Arsip penjualan HatchGrab Anda untuk {period} sudah siap. Unduh di sini: {link} (tautan berlaku selama 7 hari). Simpan salinannya: di beberapa negara, seperti Prancis, catatan penjualan wajib disimpan selama 10 tahun. Sidik jari arsip: {hash}. Anda tidak perlu melakukan apa pun lagi."
+  },
+  "landingNew": {
+    "header": {
+      "help": "Bantuan",
+      "menu": "Menu"
+    },
+    "hero": {
+      "pillOrdering": "Pesan online",
+      "pillSlots": "Waktu pengambilan",
+      "pillKitchen": "Kendali dapur",
+      "subtitle": "Biarkan pelanggan pesan dulu, memilih waktu pengambilan, dan bantu Anda tetap memegang kendali — di mana pun Anda berada.",
+      "devicesLabel": "Pelanggan memesan Margherita di ponselnya dan pesanan muncul di tablet dapur.",
+      "today": "Hari ini",
+      "place": "Alun-Alun Kota",
+      "sides": "Pendamping",
+      "pizzas": "Pizza",
+      "dish": {
+        "garlicBread": "Roti Bawang Putih",
+        "pepperoni": "Pepperoni",
+        "veggie": "Sayuran",
+        "special": "Spesial",
+        "fourCheese": "Empat Keju",
+        "margherita": "Margherita"
+      },
+      "desc": {
+        "garlicBread": "Dengan mozzarella",
+        "pepperoni": "Pepperoni pedas, mozzarella",
+        "veggie": "Paprika, bawang bombai, zaitun",
+        "special": "Ham dan jamur",
+        "fourCheese": "Mozzarella, cheddar, keju biru, keju kambing",
+        "margherita": "Tomat segar, mozzarella, basil"
+      },
+      "photoAlt": "Pizza Margherita",
+      "placed": "Pesanan terkirim ✓"
+    },
+    "strip": {
+      "label": "Apa yang dilakukan HatchGrab",
+      "devicesLine": "Ponsel, tablet, laptop, atau mesin EDC",
+      "paidTitle": "Dibayar langsung ke Anda",
+      "paidLine": "Pembayaran kartu masuk ke rekening Anda",
+      "setupTitle": "Siap dalam beberapa menit",
+      "setupLine": "Foto menu Anda dan mulai terima pesanan",
+      "offlineLine": "Pemesanan otomatis dijeda",
+      "setupFastTitle": "Siap dalam 15 menit",
+      "setupFastLine": "Foto menu Anda dan mulai terima pesanan.",
+      "paidUpfrontTitle": "Dibayar di muka",
+      "paidUpfrontLine": "Pembayaran kartu langsung masuk ke rekening Anda.",
+      "orderAheadTitle": "Pesanan sebelum buka",
+      "orderAheadLine": "Pelanggan memesan lebih dulu, jadi Anda sibuk sejak menit pertama.",
+      "socialTitle": "Otomatiskan media sosial Anda",
+      "socialLine": "Siap diposting, tiap minggu atau tiap hari",
+      "whatsappLine": "Membalas saat Anda di perjalanan"
+    },
+    "ordering": {
+      "eyebrow": "Untuk hidup di perjalanan",
+      "heading": "Dibuat untuk <o>food truck,</o> bukan restoran.",
+      "photoAlt": "Pelanggan mengantre di jendela layanan food truck",
+      "queuePhotoAlt": "Pelanggan mengantre di jendela layanan food truck"
+    },
+    "does": {
+      "heading": "Buat <o>pemesanan</o> jadi mudah bagi <o>pelanggan</o> Anda.",
+      "subtitle": "Beri pelanggan kebebasan menjelajahi menu Anda, memesan lebih awal, dan memilih waktu pengambilan yang cocok bagi mereka. HatchGrab membuat pemesanan lebih mudah bagi pelanggan dan membantu pemilik food truck mengelola layanan dengan lebih lancar.",
+      "capacityLine": "{nBox} {count, plural, other {pizza}} setiap {mBox} {minutes, plural, other {menit}}",
+      "laptop": "Laptop",
+      "tablet": "Tablet",
+      "phone": "Ponsel",
+      "cardMachine": "Mesin EDC",
+      "thisWeek": "minggu ini",
+      "placeStation": "Jalan Stasiun",
+      "placeFarmers": "Pasar Tani",
+      "shareTo": "Bagikan ke",
+      "question": "“Malam ini jualan di mana?”",
+      "reply": "{place}, {from} sampai {to}. Sampai jumpa di sana!",
+      "whatsappText": "WhatsApp Anda tetap terjawab saat Anda menyetir ke lokasi jualan atau sibuk di depan panggangan, berdasarkan menu dan jadwal Anda sendiri.",
+      "signalLost": "Sinyal hilang",
+      "selected": "dipilih",
+      "full": "penuh"
+    },
+    "chalkboard": {
+      "eyebrow": "KONVERSI INSTAN 60 DETIK",
+      "heading": "Lihat menu Anda tayang sebelum mendaftar apa pun.",
+      "subtitle": "Tak perlu mengetik hidangan satu per satu. Taruh foto menu Anda di sini.",
+      "dropLead": "Seret foto menu Anda ke sini",
+      "boardTitle": "MENU",
+      "cardTitle": "Menu Anda",
+      "photoLabel": "FOTO",
+      "cameraLabel": "Ponsel memotret papan tulis dan menampilkannya sebagai menu yang bisa dipesan pelanggan",
+      "dish": {
+        "burger": "Burger Klasik",
+        "fries": "Kentang Topping",
+        "tacos": "Trio Taco",
+        "cornDog": "Corn Dog",
+        "wrap": "Wrap Halloumi",
+        "onionRings": "Onion Ring",
+        "churros": "Churros Mini",
+        "milkshake": "Milkshake"
+      }
+    },
+    "choosePhoto": "Pilih Foto",
+    "closing": {
+      "heading": "Coba dengan <o>menu Anda sendiri</o>",
+      "line": "Lihat menu Anda berfungsi dalam kurang dari 60 detik. Tanpa daftar. Tanpa kartu.",
+      "question": "Ada pertanyaan?",
+      "questionLink": "Kirim pesan kepada kami"
+    },
+    "upload": {
+      "lead": "Lihat sebagai halaman pemesanan dalam kurang dari 60 detik.",
+      "modePhoto": "Foto atau PDF",
+      "modePaste": "Tempel teks",
+      "modeLabel": "Cara menambahkan menu Anda",
+      "dragHere": "atau seret ke sini",
+      "pastePlaceholder": "Tempel menu Anda di sini — hidangan dan harga",
+      "privacy": "Kebijakan privasi"
+    },
+    "more": {
+      "eyebrow": "Semua kebutuhan lainnya",
+      "heading": "<o>Lebih dari</o> sekadar pemesanan online.",
+      "line": "Stok, acara, staf, dan dokumen, semuanya di satu tempat.",
+      "stockTitle": "Kontrol stok",
+      "stockText": "Atur jumlahnya. Begitu hidangan habis, pelanggan tidak bisa memesannya.",
+      "dealsTitle": "Paket & tambahan",
+      "dealsText": "Gabungkan hidangan jadi paket dan tawarkan tambahan saat pembayaran.",
+      "eventsTitle": "Harga festival & acara pribadi",
+      "eventsText": "Atur harga sendiri untuk festival. Beri acara pribadi link pemesanan dan kode QR sendiri.",
+      "printingTitle": "Cetak tiket dapur",
+      "printingText": "Cetak pesanan ke printer Bluetooth atau printer kabel milik Anda.",
+      "staffText": "Setiap orang punya login sendiri. Semua layar selalu sinkron.",
+      "profitTitle": "Keuntungan & laporan",
+      "profitText": "Lihat hasil Anda di setiap lokasi jualan. Laporan siap untuk akuntan Anda.",
+      "importsTitle": "Impor jadwal otomatis",
+      "importsText": "Tanggal ada di situs web Anda? Kami temukan dan impor, jadi Anda tak perlu mengetik dua kali. Anda tinggal menyetujui.",
+      "certificatesTitle": "Sertifikat & pengingat",
+      "certificatesText": "Simpan sertifikat Anda di satu tempat. Dapatkan pengingat sebelum masa berlakunya habis, dan kirim ke penyelenggara festival dengan sekali ketuk.",
+      "link": "Lihat semua fitur →"
+    },
+    "features": {
+      "trialNote": "{months, plural, other {🎁 Masa coba gratis # bulan sudah mencakup semua fitur.}}",
+      "trialLine": "{months, plural, other {Masa coba gratis # bulan sudah mencakup semua fitur.}}",
+      "perMonth": "per bulan",
+      "soon": "Segera",
+      "hint": "Ketuk fitur untuk melihat fungsinya.",
+      "phoneRow": {
+        "messenger_instagram_replies": "Balasan Messenger & Instagram"
+      }
+    },
+    "pricing": {
+      "title": "{months, plural, other {Coba semua fitur gratis selama # bulan. Lalu pilih paket yang cocok.}}",
+      "noCard": "Tidak perlu kartu untuk memulai."
+    },
+    "testimonial": {
+      "quoted": "“{quote}”"
+    }
   }
 }

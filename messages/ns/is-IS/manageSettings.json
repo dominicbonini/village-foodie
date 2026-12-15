@@ -205,6 +205,7 @@
     "view": "Skoða QR-kóða",
     "lockedTitle": "Slökkt er á kóðum með merki fyrir matarvagninn þinn",
     "lockedBody": "Slökkt er á kóðum með merki fyrir matarvagninn þinn. Venjulegi QR-kóðinn virkar nákvæmlega eins fyrir viðskiptavini — munurinn er bara merkið í miðjunni.",
+    "planLockedNote": "Kóðar sem þú hefur þegar prentað virka áfram — þeir opna sömu pöntunarsíðu.",
     "imageAlt": "QR-kóði fyrir pantanir",
     "download": "Sækja PNG",
     "buildFailed": "Ekki tókst að búa þetta til núna. Reyndu aftur eftir smástund.",

@@ -66,6 +66,7 @@
   "noEventSelected": "Tadbir tanlanmagan",
   "selectEvent": "Tadbirni tanlash",
   "futureEventSelected": "Tanlangan tadbir sanasi: {date}. Tadbir ochilganda buyurtmalar buyurtmalar ekranida paydo boʻladi.",
+  "futureEventNote": "Kelgusi tadbir tanlangan. Tadbir ochilganda buyurtmalar buyurtmalar ekranida paydo boʻladi.",
   "todayNotOpen": "Bugungi tadbir — hali buyurtmalar uchun ochilmagan. Buyurtmalar navbatga qoʻyiladi va tadbirni ochganingizda koʻrinadi.",
   "eventEnded": "Bu tadbir tugagan — siz yopilgandan keyin buyurtma qoʻshyapsiz. Toʻgʻri tadbir tanlanganiga ishonch hosil qiling.",
   "loadingMenu": "Menyu yuklanmoqda…",

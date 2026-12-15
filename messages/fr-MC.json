@@ -118,5 +118,10 @@
       "footCardSource": "tarif Stripe à {country}",
       "noRivals": "Aucun concurrent n’est encore vérifié à {country} : il n’y a donc rien à comparer."
     }
+  },
+  "landingNew": {
+    "does": {
+      "subtitle": "Laissez vos clients parcourir votre carte, commander à l’avance et choisir l’heure de retrait qui leur convient. HatchGrab facilite la commande pour les clients et aide les gérants de food trucks à gérer le service plus sereinement."
+    }
   }
 }

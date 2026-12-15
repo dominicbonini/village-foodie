@@ -66,6 +66,7 @@
   "noEventSelected": "Niciun eveniment selectat",
   "selectEvent": "Selectați evenimentul",
   "futureEventSelected": "Eveniment selectat: {date}. Comenzile vor apărea pe ecranul de comenzi când se deschide evenimentul.",
+  "futureEventNote": "Eveniment viitor selectat. Comenzile vor apărea pe ecranul de comenzi când se deschide evenimentul.",
   "todayNotOpen": "Evenimentul de azi — încă nu acceptă comenzi. Comenzile vor fi puse în așteptare și vor deveni vizibile când deschideți evenimentul.",
   "eventEnded": "Acest eveniment s-a încheiat — adăugați o comandă după închidere. Asigurați-vă că ați selectat evenimentul corect.",
   "loadingMenu": "Se încarcă meniul…",

@@ -21,5 +21,16 @@
     "signoff": "— HatchGrab-tiimi · hatchgrab.com",
     "unknownVenue": "Tuntematon paikka",
     "text": "Hei,\n\nAikataulustasi löytyi {n, plural, one {{count} uusi tapahtuma, joka odottaa} other {{count} uutta tapahtumaa, jotka odottavat}} hyväksyntääsi:\n\n{list}\n\nTarkista täällä: {url}\n\nKun hyväksyt ne, ne tulevat näkyviin kartalle.\n\n— HatchGrab-tiimi"
+  },
+  "emptySchedule": {
+    "subject": "Ei tulevia tapahtumia: {truck}",
+    "hiName": "Hei {name},",
+    "intro": "Tarkistimme aikataulusi, mutta emme löytäneet tulevia tapahtumia.",
+    "twoWays": "Jos sinulla on tulossa päiviä, voit lisätä ne kahdella tavalla:",
+    "importWay": "<b>{import}</b> – lataa kuva tai PDF tai liitä aikataulusi teksti",
+    "manualWay": "<b>{add}</b> – lisää päiväsi yksi kerrallaan",
+    "cta": "Siirry aikatauluun →",
+    "breakLine": "Jos pidät taukoa, se on täysin ok – tarkistamme uudelleen parin viikon päästä.",
+    "textLink": "Voit lisätä tapahtumia täällä: {url}"
   }
 }

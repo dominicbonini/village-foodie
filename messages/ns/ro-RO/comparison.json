@@ -153,6 +153,7 @@
     "withNote": "{word}, {note}",
     "soon": "în curând",
     "fromPlan": "de la planul {plan}",
+    "fromPlanNote": "de la planul {plan}; {note}",
     "perCardPayment": "{fee} per plată cu cardul",
     "trial": "{months, plural, one {# lună gratuită} few {# luni gratuite} other {# de luni gratuite}}",
     "setupFee": "{price} o singură dată",

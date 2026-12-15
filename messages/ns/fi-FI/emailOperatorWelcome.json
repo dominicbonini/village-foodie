@@ -1,0 +1,16 @@
+{
+  "subject": "HatchGrab-tilisi on valmis",
+  "greeting": "Hei,",
+  "ready": "HatchGrab-tilisi on valmis: {truck}.",
+  "button": "Kirjaudu",
+  "emailLine": "Sähköposti: {email}",
+  "passwordLine": "Väliaikainen salasana: {password}",
+  "choosePassword": "Valitset oman salasanan, kun kirjaudut ensimmäisen kerran.",
+  "noPassword": "Unohtuiko väliaikainen salasana? Käytä kirjautumissivulla kohtaa ”{forgot}”.",
+  "next": "Seuraavaksi:",
+  "step1": "Tarkista ruokalista ja allergeenit.",
+  "step2": "Lisää, milloin ja missä myyt.",
+  "step3": "Lataa HatchGrab-sovellus tablettiin tai puhelimeen: {stores}",
+  "questions": "Jos sinulla on kysyttävää, vastaa vain tähän viestiin.",
+  "role": "Perustaja, HatchGrab"
+}

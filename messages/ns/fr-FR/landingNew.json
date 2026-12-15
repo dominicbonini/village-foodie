@@ -1,0 +1,152 @@
+{
+  "header": {
+    "help": "Aide",
+    "menu": "Menu"
+  },
+  "hero": {
+    "pillOrdering": "Commande en ligne",
+    "pillSlots": "Créneaux de retrait",
+    "pillKitchen": "Gestion de la cuisine",
+    "subtitle": "Vos clients commandent à l’avance et choisissent leur heure de retrait, et vous gardez le contrôle, où que vous soyez.",
+    "devicesLabel": "Un client commande une Margherita sur son téléphone et elle s’affiche sur la tablette de la cuisine.",
+    "today": "Aujourd’hui",
+    "place": "Place du Marché",
+    "sides": "Accompagnements",
+    "pizzas": "Pizzas",
+    "dish": {
+      "garlicBread": "Pain à l’ail",
+      "pepperoni": "Pepperoni",
+      "veggie": "Végétarienne",
+      "special": "Spéciale",
+      "fourCheese": "Quatre fromages",
+      "margherita": "Margherita"
+    },
+    "desc": {
+      "garlicBread": "Avec mozzarella",
+      "pepperoni": "Pepperoni épicé, mozzarella",
+      "veggie": "Poivrons, oignon, olives",
+      "special": "Jambon et champignons",
+      "fourCheese": "Mozzarella, cheddar, bleu, chèvre",
+      "margherita": "Tomate fraîche, mozzarella, basilic"
+    },
+    "photoAlt": "Pizza Margherita",
+    "placed": "Commande passée ✓"
+  },
+  "strip": {
+    "label": "Ce que fait HatchGrab",
+    "devicesLine": "Téléphone, tablette, ordinateur portable ou TPE",
+    "paidTitle": "Encaissé directement",
+    "paidLine": "Paiements par carte sur votre compte",
+    "setupTitle": "Prêt en quelques minutes",
+    "setupLine": "Une photo de votre carte et c’est parti",
+    "offlineLine": "Commandes en pause automatiquement",
+    "setupFastTitle": "Prêt en 15 minutes",
+    "setupFastLine": "Prenez votre carte en photo et commencez à prendre des commandes.",
+    "paidUpfrontTitle": "Payé d’avance",
+    "paidUpfrontLine": "Les paiements par carte arrivent directement sur votre compte.",
+    "orderAheadTitle": "Des commandes avant l’ouverture",
+    "orderAheadLine": "Vos clients commandent à l’avance, vous travaillez dès la première minute.",
+    "socialTitle": "Automatisez vos réseaux sociaux",
+    "socialLine": "Prêt à publier, chaque semaine ou chaque jour",
+    "whatsappLine": "Répond pendant que vous êtes sur la route"
+  },
+  "ordering": {
+    "eyebrow": "Pour la vie sur la route",
+    "heading": "Conçu pour les <o>food trucks,</o> pas pour les restaurants.",
+    "photoAlt": "Des clients font la queue au guichet d’un food truck",
+    "queuePhotoAlt": "Des clients font la queue au guichet d’un food truck"
+  },
+  "does": {
+    "heading": "Simplifiez la <o>commande</o> pour vos <o>clients.</o>",
+    "subtitle": "Laissez vos clients parcourir votre carte, commander à l’avance et choisir l’heure de retrait qui leur convient. HatchGrab facilite la commande pour les clients et aide les food truckers à gérer le service plus sereinement.",
+    "capacityLine": "{nBox} {count, plural, one {pizza} many {pizzas} other {pizzas}} toutes les {mBox} {minutes, plural, one {minute} many {minutes} other {minutes}}",
+    "laptop": "Ordinateur portable",
+    "tablet": "Tablette",
+    "phone": "Téléphone",
+    "cardMachine": "TPE",
+    "thisWeek": "cette semaine",
+    "placeStation": "Avenue de la Gare",
+    "placeFarmers": "Marché des producteurs",
+    "shareTo": "Partager sur",
+    "question": "« Vous êtes où ce soir ? »",
+    "reply": "{place}, de {from} à {to}. À tout à l’heure !",
+    "whatsappText": "Votre WhatsApp répond pendant que vous roulez vers votre emplacement ou que vous êtes au grill, à partir de votre propre carte et de votre planning.",
+    "signalLost": "Réseau perdu",
+    "selected": "sélectionné",
+    "full": "complet"
+  },
+  "chalkboard": {
+    "eyebrow": "CONVERSION INSTANTANÉE EN 60 SECONDES",
+    "heading": "Voyez votre carte fonctionner avant même de vous inscrire.",
+    "subtitle": "Ne saisissez pas vos plats un par un. Déposez simplement une photo de votre carte ici.",
+    "dropLead": "Glissez la photo de votre carte ici",
+    "boardTitle": "LA CARTE",
+    "cardTitle": "Votre carte",
+    "photoLabel": "PHOTO",
+    "cameraLabel": "Un téléphone photographie l’ardoise et l’affiche sous forme de carte sur laquelle les clients peuvent commander",
+    "dish": {
+      "burger": "Burger classique",
+      "fries": "Frites garnies",
+      "tacos": "Trio de tacos",
+      "cornDog": "Corn dog",
+      "wrap": "Wrap halloumi",
+      "onionRings": "Rondelles d’oignon",
+      "churros": "Mini churros",
+      "milkshake": "Milkshake"
+    }
+  },
+  "choosePhoto": "Choisir une photo",
+  "closing": {
+    "heading": "Essayez avec votre <o>propre carte</o>",
+    "line": "Voyez votre carte fonctionner en moins de 60 secondes. Sans inscription. Sans carte bancaire.",
+    "question": "Une question ?",
+    "questionLink": "Envoyez-nous un message"
+  },
+  "upload": {
+    "lead": "Voyez-la sous forme de page de commande en moins de 60 secondes.",
+    "modePhoto": "Photo ou PDF",
+    "modePaste": "Coller le texte",
+    "modeLabel": "Comment ajouter votre carte",
+    "dragHere": "ou glissez-la ici",
+    "pastePlaceholder": "Collez votre carte ici — plats et prix",
+    "privacy": "Politique de confidentialité"
+  },
+  "more": {
+    "eyebrow": "Tout ce qu’il vous faut en plus",
+    "heading": "<o>Bien plus</o> que la commande en ligne.",
+    "line": "Stock, événements, équipe et paperasse, tout au même endroit.",
+    "stockTitle": "Gestion des stocks",
+    "stockText": "Fixez une quantité. Dès qu’un plat est épuisé, les clients ne peuvent plus le commander.",
+    "dealsTitle": "Formules et suppléments",
+    "dealsText": "Regroupez des plats et proposez des suppléments au moment de payer.",
+    "eventsTitle": "Tarifs festival et événements privés",
+    "eventsText": "Fixez vos propres prix pour les festivals. Donnez aux événements privés leur propre lien de commande et QR code.",
+    "printingTitle": "Impression des tickets",
+    "printingText": "Imprimez les commandes sur votre propre imprimante Bluetooth ou filaire.",
+    "staffText": "Chacun a son propre identifiant. Tous les écrans restent synchronisés.",
+    "profitTitle": "Bénéfices et rapports",
+    "profitText": "Voyez ce que vous avez gagné à chaque emplacement. Des rapports prêts pour votre comptable.",
+    "importsTitle": "Import automatique du planning",
+    "importsText": "Des dates sur votre site ? Nous les trouvons et les importons, sans double saisie. Vous n’avez qu’à valider.",
+    "certificatesTitle": "Certificats et rappels",
+    "certificatesText": "Gardez vos certificats au même endroit. Recevez un rappel avant leur expiration et envoyez-les aux organisateurs de festivals en un geste.",
+    "link": "Découvrir toutes les fonctionnalités →"
+  },
+  "features": {
+    "trialNote": "{months, plural, one {🎁 Votre essai gratuit de # mois inclut tout.} many {🎁 Votre essai gratuit de # mois inclut tout.} other {🎁 Votre essai gratuit de # mois inclut tout.}}",
+    "trialLine": "{months, plural, one {Votre essai gratuit de # mois inclut tout.} many {Votre essai gratuit de # mois inclut tout.} other {Votre essai gratuit de # mois inclut tout.}}",
+    "perMonth": "par mois",
+    "soon": "Bientôt",
+    "hint": "Touchez une fonctionnalité pour voir ce qu’elle fait.",
+    "phoneRow": {
+      "messenger_instagram_replies": "Réponses Messenger et Instagram"
+    }
+  },
+  "pricing": {
+    "title": "{months, plural, one {Essayez tout gratuitement pendant # mois. Puis choisissez l’offre qui vous convient.} many {Essayez tout gratuitement pendant # mois. Puis choisissez l’offre qui vous convient.} other {Essayez tout gratuitement pendant # mois. Puis choisissez l’offre qui vous convient.}}",
+    "noCard": "Pas besoin de carte bancaire pour commencer."
+  },
+  "testimonial": {
+    "quoted": "« {quote} »"
+  }
+}
