@@ -4,6 +4,7 @@
 // banner, PostHog at load and every language's script fonts). scripts/cwv-2-local.cjs proves the rendered <head> is the same on every page.
 import type { Metadata, Viewport } from 'next'
 import { siteMetaFor, siteOpenGraph } from '@/lib/site-metadata'
+import { versioned, FAVICON_ICO, ICON_192_PNG, ICON_512_PNG, APPLE_TOUCH_ICON } from '@/lib/brand'
 
 export function rootMetadataFor(host: string): Metadata {
   const site = siteMetaFor(host)
@@ -18,15 +19,15 @@ export function rootMetadataFor(host: string): Metadata {
     icons: isHG
       ? {
           icon: [
-            { url: '/favicon.ico?v=3', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
-            { url: '/icons/icon-192.png?v=3', sizes: '192x192', type: 'image/png' },
-            { url: '/icons/icon-512.png?v=3', sizes: '512x512', type: 'image/png' },
+            { url: versioned(FAVICON_ICO), sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
+            { url: versioned(ICON_192_PNG), sizes: '192x192', type: 'image/png' },
+            { url: versioned(ICON_512_PNG), sizes: '512x512', type: 'image/png' },
           ],
-          apple: '/apple-touch-icon.png?v=3',
+          apple: versioned(APPLE_TOUCH_ICON),
         }
       : {
           icon: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚚%3C/text%3E%3C/svg%3E",
-          apple: '/apple-touch-icon.png?v=3',
+          apple: versioned(APPLE_TOUCH_ICON),
         },
   }
 }

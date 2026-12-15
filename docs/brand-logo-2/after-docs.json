@@ -1,0 +1,85 @@
+{
+ "logoUrl": "https://www.hatchgrab.com/logos/hatchgrab-logo.png?v=4",
+ "emails": {
+  "review-request": {
+   "w": 160,
+   "h": 35.3,
+   "natural": "640×141",
+   "src": "https://www.hatchgrab.com/logos/hatchgrab-logo.png?v=4",
+   "widthAttr": "160"
+  },
+  "billing-payment-failed": {
+   "w": 140,
+   "h": 30.8,
+   "natural": "640×141",
+   "src": "https://www.hatchgrab.com/logos/hatchgrab-logo.png?v=4",
+   "widthAttr": "140"
+  },
+  "demo-link": {
+   "w": 180,
+   "h": 39.7,
+   "natural": "640×141",
+   "src": "https://www.hatchgrab.com/logos/hatchgrab-logo.png?v=4",
+   "widthAttr": "180"
+  },
+  "signup-verify": {
+   "w": 180,
+   "h": 39.7,
+   "natural": "640×141",
+   "src": "https://www.hatchgrab.com/logos/hatchgrab-logo.png?v=4",
+   "widthAttr": "180"
+  },
+  "operator-welcome": {
+   "w": 180,
+   "h": 39.7,
+   "natural": "640×141",
+   "src": "https://www.hatchgrab.com/logos/hatchgrab-logo.png?v=4",
+   "widthAttr": "180"
+  },
+  "paperwork-share": {
+   "w": 160,
+   "h": 35.3,
+   "natural": "640×141",
+   "src": "https://www.hatchgrab.com/logos/hatchgrab-logo.png?v=4",
+   "widthAttr": "160"
+  },
+  "paperwork-reminder": {
+   "w": 160,
+   "h": 35.3,
+   "natural": "640×141",
+   "src": "https://www.hatchgrab.com/logos/hatchgrab-logo.png?v=4",
+   "widthAttr": "160"
+  },
+  "team-invite": {
+   "w": 180,
+   "h": 39.7,
+   "natural": "640×141",
+   "src": "https://www.hatchgrab.com/logos/hatchgrab-logo.png?v=4",
+   "widthAttr": "180"
+  },
+  "demo-save-email": {
+   "w": 180,
+   "h": 39.7,
+   "natural": "640×141",
+   "src": "https://www.hatchgrab.com/logos/hatchgrab-logo.png?v=4",
+   "widthAttr": "180"
+  },
+  "admin-create-operator": {
+   "w": 180,
+   "h": 39.7,
+   "natural": "640×141",
+   "src": "https://www.hatchgrab.com/logos/hatchgrab-logo.png?v=4",
+   "widthAttr": "180"
+  }
+ },
+ "pdf": {
+  "wordmarkInlined": true,
+  "orange": [
+   "#F26B1D"
+  ],
+  "logoBox": {
+   "w": 136.4,
+   "h": 30
+  }
+ }
+}

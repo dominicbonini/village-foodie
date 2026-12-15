@@ -17,13 +17,14 @@ import { supabase } from '@/lib/supabase'
 import { createSlug } from '@/lib/utils'
 import { formatImageUrl } from '@/lib/image-utils'
 import { HATCHGRAB_ORIGIN } from '@/lib/marketing-country'
+import { hatchgrabShareCard } from '@/lib/brand'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { translatorFor } from '@/lib/i18n/translator'
 import { isPublicOnHatchGrab, type OperatorTruckRow } from '@/lib/truck-header'
 import '@/lib/i18n/catalog/truckPage'
 
 /** The root layout's HatchGrab share card (app/layout.tsx), measured 1200×630. */
-export const HATCHGRAB_SHARE_CARD = { url: `${HATCHGRAB_ORIGIN}/logos/hatchgrab-share-card.png`, width: 1200, height: 630 }
+export const HATCHGRAB_SHARE_CARD = hatchgrabShareCard(HATCHGRAB_ORIGIN)
 const SITE_NAME = 'HatchGrab'
 
 type TruckRow = OperatorTruckRow & { country?: string | null; cover_image_path?: string | null }

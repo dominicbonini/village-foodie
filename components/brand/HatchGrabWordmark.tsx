@@ -27,22 +27,34 @@
 // invisible. All five call sites were audited against their actual background before this change and all
 // five were already correct — including /signup, where the logo sits inside a bg-white CARD even though
 // the page behind it is dark. Check the immediate background, not the page.
+// 🟠 brand-logo-2 (15 December 2026): THE ONE <img> FOR THE WORDMARK, EVERYWHERE. Every page that showed its own <img> (the landing's
+// header, footer and hero drawing, the truck and order pages, the app header, the focused flows) now renders this, with its own size
+// and class passed in — `width` / `height` are the attributes it had (the 4.548:1 pair), `alt` defaults to "HatchGrab" ("" where the
+// wordmark is decoration beside a labelled link). The files are lib/brand.ts's; docs/brand-register.md lists every call site.
 import React from 'react'
 import { HATCHGRAB_WORDMARK_SVG, HATCHGRAB_WORDMARK_WHITE_SVG } from '@/lib/brand'
 
 export function HatchGrabWordmark({
   variant = 'light',
   className = '',
+  width = 127,
+  height = 28,
+  alt = 'HatchGrab',
 }: {
+  /** 'dark' = ON A DARK BACKGROUND → the white wordmark; 'light' (default) = on a light background → the navy one. */
   variant?: 'light' | 'dark'
   className?: string
+  width?: number
+  height?: number
+  alt?: string
 }) {
   return (
+    // eslint-disable-next-line @next/next/no-img-element -- an SVG at a fixed size; next/image would need dangerouslyAllowSVG (see above)
     <img
       src={variant === 'dark' ? HATCHGRAB_WORDMARK_WHITE_SVG : HATCHGRAB_WORDMARK_SVG}
-      alt="HatchGrab"
-      width={127}
-      height={28}
+      alt={alt}
+      width={width}
+      height={height}
       className={className}
     />
   )

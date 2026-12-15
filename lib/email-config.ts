@@ -1,4 +1,4 @@
-import { HATCHGRAB_LOGO_PNG } from '@/lib/brand'
+import { HATCHGRAB_LOGO_PNG, brandAssetUrl } from '@/lib/brand'
 
 // ── 🔴 email-sender-1 (9 November 2026, docs/email-sender-1-report.md): EVERY HATCHGRAB EMAIL IS SENT FROM hatchgrab.com ──
 // A French prospect's signup/demo emails arrived from hello@villagefoodie.co.uk. hatchgrab.com has been authenticated in Brevo
@@ -48,11 +48,12 @@ export function brevoFrom(name: string): { sender: { name: string; email: string
 }
 
 // ⚠️ PNG, NOT SVG, AND THAT IS LOAD-BEARING: email clients do not render SVG. HATCHGRAB_LOGO_PNG is the
-// raster variant (640×161); the SVG constants in lib/brand.ts are for the web only. Never swap this.
+// raster variant (640×141); the SVG constants in lib/brand.ts are for the web only. Never swap this.
 // The path is imported so it cannot drift from the other call site again — see the note in lib/brand.ts.
 // ABSOLUTE URL is required: an email has no origin to resolve a root-relative path against.
-export const HATCHGRAB_LOGO_URL =
-  `${process.env.NEXT_PUBLIC_HATCHGRAB_URL ?? 'https://www.hatchgrab.com'}${HATCHGRAB_LOGO_PNG}`
+// brand-logo-2 (15 December 2026): VERSIONED (the PNG with "?v=4"). Gmail's image proxy and other inboxes cache an image by URL, so
+// without a new URL an email sent after the deploy could still show the old orange. Bump BRAND_ASSET_VERSION in lib/brand.ts with the artwork.
+export const HATCHGRAB_LOGO_URL = brandAssetUrl(HATCHGRAB_LOGO_PNG)
 
 export const VF_LOGO_URL =
   `${process.env.NEXT_PUBLIC_BASE_URL ?? 'https://villagefoodie.co.uk'}/logos/village-foodie-logo-v2.png`

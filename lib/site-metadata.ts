@@ -9,7 +9,7 @@
 // always listed — so og:url and the sitemap agree. It was the apex.
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
-import { BRANDS } from '@/lib/brand'
+import { BRANDS, hatchgrabShareCard } from '@/lib/brand'
 import { HATCHGRAB_ORIGIN } from '@/lib/marketing-country'
 
 export interface SiteMeta {
@@ -30,7 +30,7 @@ export function siteMetaFor(host: string): SiteMeta {
       : 'Find local food trucks and pop-ups visiting villages near you.',
     baseUrl: isHG ? HATCHGRAB_ORIGIN : `https://${BRANDS.VILLAGE_FOODIE.domain}`,
     shareImage: isHG
-      ? { url: `https://${host}/logos/hatchgrab-share-card.png`, width: 1200, height: 630 }
+      ? hatchgrabShareCard(`https://${host}`)
       : { url: '/logos/village-foodie logo-sharing.png', width: 1200, height: 630 },
   }
 }

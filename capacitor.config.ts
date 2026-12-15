@@ -3,6 +3,7 @@ import { CapacitorConfig } from '@capacitor/cli'
 // tsconfig path alias is not available here — and lib/native/notificationIcon.ts is deliberately
 // import-free so pulling it in cannot drag @capacitor/core into the CLI's config load.
 import { NOTIFICATION_SMALL_ICON } from './lib/native/notificationIcon'
+import { HATCHGRAB_LOGO_ORANGE_HEX } from './lib/brand'
 
 // ── Server base — PRODUCTION IS THE DEFAULT (never ships a localhost URL) ─────────────────────────────
 // The shell opens at the native LANDING (/app), which checks the persistent session and routes to this
@@ -114,7 +115,9 @@ const config: CapacitorConfig = {
       // and the other three were missed — so there is now ONE definition and four references to it.
       // See lib/native/notificationIcon.ts for what the value is and why it is not `ic_launcher`.
       smallIcon: NOTIFICATION_SMALL_ICON,
-      iconColor: '#EF8B2C',
+      // brand-logo-2 (15 December 2026): the logo's orange, from lib/brand.ts (was the literal '#EF8B2C', the old artwork's orange).
+      // Reaches the apps at the next `npx cap sync` + release (ios/…/capacitor.config.json and android/…/capacitor.config.json are copies).
+      iconColor: HATCHGRAB_LOGO_ORANGE_HEX,
       // 🔴 `sound: 'beep.wav'` REMOVED — THE FILE HAS NEVER EXISTED IN THIS REPOSITORY. No beep.wav, no
       // android/app/src/main/res/raw/, and no audio asset of any kind; the built APK's resource table
       // carries ZERO `raw/` resources. This key set the plugin's DEFAULT sound, resolved by

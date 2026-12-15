@@ -5,7 +5,7 @@
 'use client'
 
 import Image from 'next/image'
-import { HATCHGRAB_WORDMARK_WHITE_SVG } from '@/lib/brand'
+import { HatchGrabWordmark } from '@/components/brand/HatchGrabWordmark'
 import { BrandHomeLink } from '@/components/shared/BrandHomeLink'
 
 interface AppHeaderProps {
@@ -96,13 +96,7 @@ export default function AppHeader({ truckName, truckLogoUrl, subtitle, children,
                 the avatar — so the avatar governs the bar height again.
                 🔴 PAIRED WITH the centre block's px-[112px] md:px-[140px] reservation below — SAME
                 breakpoints. Change one and the centred truck name goes off-centre. */}
-            <img
-              src={HATCHGRAB_WORDMARK_WHITE_SVG}
-              alt="HatchGrab"
-              width={140}
-              height={31}
-              className="object-contain w-[112px] md:w-[140px] h-auto"
-            />
+            <HatchGrabWordmark variant="dark" width={140} height={31} className="object-contain w-[112px] md:w-[140px] h-auto" />
           </BrandHomeLink>
 
           {/* Centre: truck logo + name + subtitle — absolutely positioned. The inner row reserves

@@ -9,7 +9,7 @@
 
 import { BrandHomeLink } from '@/components/shared/BrandHomeLink'
 import { HatchGrabWordmark } from '@/components/brand/HatchGrabWordmark'
-import { BRANDS, HATCHGRAB_WORDMARK_SVG } from '@/lib/brand'
+import { BRANDS } from '@/lib/brand'
 
 export const HOME_HREF = '/'
 
@@ -24,7 +24,7 @@ export function FlowLogo({ variant }: { variant: 'card' | 'header' }) {
   return (
     <BrandHomeLink href={HOME_HREF} kind="branding" className="block w-fit mx-auto mb-4 hover:opacity-80 transition-opacity" nativeClassName="block w-fit mx-auto mb-4">
       {/* ⚠️ NAVY, not white: it sits inside the white card. width/height reserve the 4.548:1 aspect (post-crop). */}
-      <img src={HATCHGRAB_WORDMARK_SVG} alt={BRANDS.HATCHGRAB.name} width={191} height={42} className="h-12 w-auto" />
+      <HatchGrabWordmark alt={BRANDS.HATCHGRAB.name} width={191} height={42} className="h-12 w-auto" />
     </BrandHomeLink>
   )
 }

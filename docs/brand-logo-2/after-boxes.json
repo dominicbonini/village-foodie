@@ -1,0 +1,990 @@
+{
+ "chromium-landing-live-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 19.5,
+   "w": 145.5,
+   "h": 32,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 6433.3,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-landing-new-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "visible": false,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 20,
+   "y": 15.5,
+   "w": 128,
+   "h": 28,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgba(255, 249, 243, 0.9)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 40.2,
+   "y": 669.7,
+   "w": 49.8,
+   "h": 10.8,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgb(248, 247, 245)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 122.3,
+   "y": 9780.6,
+   "w": 145.5,
+   "h": 32,
+   "visible": true,
+   "inFooter": true,
+   "bg": "rgb(15, 36, 64)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "visible": false,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-features-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 19.5,
+   "w": 145.5,
+   "h": 32,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 8043.5,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-faq-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 19.5,
+   "w": 145.5,
+   "h": 32,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 2131.6,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-compare-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 19.5,
+   "w": 145.5,
+   "h": 32,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 1706.9,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-legal-privacy-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 19.5,
+   "w": 145.5,
+   "h": 32,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 11691.5,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-signup-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 131.5,
+   "y": 110,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgb(255, 255, 255)"
+  }
+ ],
+ "chromium-truck-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 16,
+   "y": 17.9,
+   "w": 110,
+   "h": 24.2,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-order-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 16,
+   "y": 17.9,
+   "w": 110,
+   "h": 24.2,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-dashboard-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 16,
+   "y": 19.7,
+   "w": 112,
+   "h": 24.6,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-kitchen-390": [],
+ "chromium-manage-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 16,
+   "y": 19.7,
+   "w": 112,
+   "h": 24.6,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-admin-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 32,
+   "y": 19.7,
+   "w": 112,
+   "h": 24.6,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-login-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 85.9,
+   "y": 219.2,
+   "w": 218.3,
+   "h": 48,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgb(255, 255, 255)"
+  }
+ ],
+ "chromium-landing-live-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 17,
+   "w": 168,
+   "h": 36.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 4483.7,
+   "w": 181.9,
+   "h": 40,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-landing-new-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "visible": false,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 196,
+   "y": 17,
+   "w": 168,
+   "h": 37,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgba(255, 249, 243, 0.9)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 310,
+   "y": 703,
+   "w": 74,
+   "h": 16,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgb(248, 247, 245)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 8393.2,
+   "w": 181.9,
+   "h": 40,
+   "visible": true,
+   "inFooter": true,
+   "bg": "rgb(15, 36, 64)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "visible": false,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-features-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 17,
+   "w": 168,
+   "h": 36.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 3058,
+   "w": 181.9,
+   "h": 40,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-faq-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 17,
+   "w": 168,
+   "h": 36.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 2066.7,
+   "w": 181.9,
+   "h": 40,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-compare-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 17,
+   "w": 168,
+   "h": 36.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 1583.9,
+   "w": 181.9,
+   "h": 40,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-legal-privacy-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 17,
+   "w": 168,
+   "h": 36.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 8132.5,
+   "w": 181.9,
+   "h": 40,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-signup-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 692.5,
+   "y": 168.5,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgb(255, 255, 255)"
+  }
+ ],
+ "chromium-truck-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 180,
+   "y": 14.6,
+   "w": 140,
+   "h": 30.8,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-order-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 180,
+   "y": 14.6,
+   "w": 140,
+   "h": 30.8,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-dashboard-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 244,
+   "y": 16.6,
+   "w": 140,
+   "h": 30.8,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-kitchen-1512": [],
+ "chromium-manage-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 244,
+   "y": 16.6,
+   "w": 140,
+   "h": 30.8,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-admin-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 32,
+   "y": 16.6,
+   "w": 140,
+   "h": 30.8,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "chromium-login-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 646.9,
+   "y": 269.7,
+   "w": 218.3,
+   "h": 48,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgb(255, 255, 255)"
+  }
+ ],
+ "webkit-landing-live-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 19.5,
+   "w": 145.5,
+   "h": 32,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 6432.2,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-landing-new-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "visible": false,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 20,
+   "y": 15.5,
+   "w": 128,
+   "h": 28,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgba(255, 249, 243, 0.9)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 40.2,
+   "y": 669.7,
+   "w": 49.8,
+   "h": 10.8,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgb(248, 247, 245)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 122.2,
+   "y": 10601.3,
+   "w": 145.5,
+   "h": 32,
+   "visible": true,
+   "inFooter": true,
+   "bg": "rgb(15, 36, 64)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "visible": false,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-features-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 19.5,
+   "w": 145.5,
+   "h": 32,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 8040.1,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-faq-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 19.5,
+   "w": 145.5,
+   "h": 32,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 2131.6,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-compare-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 19.5,
+   "w": 145.5,
+   "h": 32,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 1706.9,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-legal-privacy-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 19.5,
+   "w": 145.5,
+   "h": 32,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 20,
+   "y": 11659.5,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-signup-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 131.5,
+   "y": 110,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgb(255, 255, 255)"
+  }
+ ],
+ "webkit-truck-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 16,
+   "y": 17.9,
+   "w": 110,
+   "h": 24.2,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-order-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 16,
+   "y": 17.9,
+   "w": 110,
+   "h": 24.2,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-dashboard-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 16,
+   "y": 19.7,
+   "w": 112,
+   "h": 24.6,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-kitchen-390": [],
+ "webkit-manage-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 16,
+   "y": 19.7,
+   "w": 112,
+   "h": 24.6,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-admin-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 32,
+   "y": 19.7,
+   "w": 112,
+   "h": 24.6,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-login-390": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 85.9,
+   "y": 219.2,
+   "w": 218.3,
+   "h": 48,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgb(255, 255, 255)"
+  }
+ ],
+ "webkit-landing-live-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 17,
+   "w": 168,
+   "h": 36.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 4506.4,
+   "w": 181.9,
+   "h": 40,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-landing-new-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "visible": false,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 196,
+   "y": 17,
+   "w": 168,
+   "h": 37,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgba(255, 249, 243, 0.9)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 310,
+   "y": 702.4,
+   "w": 74,
+   "h": 16,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgb(248, 247, 245)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 8765.5,
+   "w": 181.9,
+   "h": 40,
+   "visible": true,
+   "inFooter": true,
+   "bg": "rgb(15, 36, 64)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "visible": false,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-features-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 17,
+   "w": 168,
+   "h": 36.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 3053.6,
+   "w": 181.9,
+   "h": 40,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-faq-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 17,
+   "w": 168,
+   "h": 36.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 2066.7,
+   "w": 181.9,
+   "h": 40,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-compare-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 17,
+   "w": 168,
+   "h": 36.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 1583.9,
+   "w": 181.9,
+   "h": 40,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-legal-privacy-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 17,
+   "w": 168,
+   "h": 36.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  },
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 226,
+   "y": 8152.5,
+   "w": 181.9,
+   "h": 40,
+   "visible": true,
+   "inFooter": true,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-signup-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 692.5,
+   "y": 160.5,
+   "w": 127,
+   "h": 27.9,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgb(255, 255, 255)"
+  }
+ ],
+ "webkit-truck-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 180,
+   "y": 14.6,
+   "w": 140,
+   "h": 30.8,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-order-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 180,
+   "y": 14.6,
+   "w": 140,
+   "h": 30.8,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-dashboard-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 244,
+   "y": 16.6,
+   "w": 140,
+   "h": 30.8,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-kitchen-1512": [],
+ "webkit-manage-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 244,
+   "y": 16.6,
+   "w": 140,
+   "h": 30.8,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-admin-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing-white.svg",
+   "x": 32,
+   "y": 16.6,
+   "w": 140,
+   "h": 30.8,
+   "visible": true,
+   "inFooter": false,
+   "bg": "lab(7.78673 1.82345 -15.0537)"
+  }
+ ],
+ "webkit-login-1512": [
+  {
+   "src": "/logos/hatchgrab-wordmark-landing.svg",
+   "x": 646.9,
+   "y": 269.7,
+   "w": 218.3,
+   "h": 48,
+   "visible": true,
+   "inFooter": false,
+   "bg": "rgb(255, 255, 255)"
+  }
+ ]
+}
