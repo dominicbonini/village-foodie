@@ -48,6 +48,8 @@ import { QR_POSTER, posterLogoRect } from '@/lib/generateQRCode'
 import { ChargesCard } from '@/components/manage/ChargesCard'
 import { formatRateMilli } from '@/lib/order-charge-lines'   // france-vat-1: the per-rate CSV headers
 import { BusinessDetailsCard } from '@/components/manage/BusinessDetailsCard'   // france-records-1
+import { DeliverySettingsCard } from '@/components/manage/DeliverySettingsCard'   // delivery-1
+import '@/lib/i18n/catalog/delivery'
 import { DailyTotalsCsv } from '@/components/manage/DailyTotalsCsv'   // france-records-1
 import { TakingPaymentPanel } from '@/components/manage/TakingPaymentPanel'
 import { PaymentsTab } from '@/components/manage/PaymentsTab'
@@ -203,6 +205,8 @@ import '@/lib/i18n/catalog/manageAllergens'
 import '@/lib/i18n/catalog/manageUpsells'
 import '@/lib/i18n/catalog/manageExtras'
 import '@/lib/i18n/catalog/manageDeals'
+import '@/lib/i18n/catalog/deals'
+import { DealSlotsEditor, draftFromBundle, draftToFields, useSlotLabel, type SlotDraft } from '@/components/manage/DealSlotsEditor'   // deals-1
 // Language Phase 1d (Menu B): the menu editor (MenuTab) and its import wizard.
 import '@/lib/i18n/catalog/manageMenu'
 // allergen-kitchen-1: the wizard's last page quotes the customer pop-up's own words (order.kitchenHeading / kitchenNote).
@@ -247,13 +251,18 @@ import '@/lib/i18n/catalog/errorsManage'
 import '@/lib/i18n/catalog/errorsOnboarding'   // demo-claim-2: the review's pure passes, shared with the server carry-over
 
 // ── Types ─────────────────────────────────────────────────────
-interface Truck { /** allergen-kitchen-1: the allergens the truck ADDED to its kitchen list, and when the owner confirmed. */ allergen_kitchen_extra?: string[] | null; allergens_confirmed_at?: string | null; custom_domain?: string | null; custom_domain_verified_at?: string | null; custom_domain_setup_started_at?: string | null; custom_domain_setup_state?: 'choosing' | 'registered' | 'awaiting_dns' | null; custom_domain_last_ok_at?: string | null; custom_domain_confirmed_at?: string | null; embed_enabled?: boolean; id: string; name: string; slug: string | null; description: string | null; cuisine_type: string | null; logo_storage_path: string | null; logo: string | null; contact_email: string | null; contact_phone: string | null; social_instagram: string | null; social_facebook: string | null; website: string | null; whatsapp: string | null; phone_is_whatsapp: boolean; auto_accept: boolean; truck_order_email_enabled: boolean; dashboard_token: string; crew_mode: 'solo' | 'full'; kds_mode: boolean; keep_screen_on: boolean; plan: PlanKey; feature_overrides: Record<string, boolean> | null; trial_expires_at: string | null; hide_pricing?: boolean; whatsapp_sender: string | null; whatsapp_monthly_reply_limit?: number | null; allergen_info_url: string | null; allergen_info_text: string | null; allergen_display_mode?: 'per_dish' | 'card' | 'both' | null; preferred_contact_method: string | null; allow_customer_cancellation: boolean; cancellation_cutoff_mins: number; default_auto_open: boolean; default_auto_close: boolean; qr_code_style?: 'standard' | 'branded'; truck_emoji?: string; scraper_preference?: 'auto' | 'manual' | 'both'; schedule_url?: string | null; preorders_enabled?: boolean; preorder_deadline_type?: 'hours_before' | 'daily_cutoff' | null; preorder_deadline_value?: number | null; preorder_past_action?: 'sold_out' | 'force_pending' | null; preorder_open_rule?: string | null; setup_step?: string | null; show_paid_step?: boolean; takes_cash?: boolean; completion_presses?: 'one' | 'two' | null; add_order_layout?: 'tabs' | 'scroll'; event_post_wording?: string | null; timezone?: string | null; country?: string | null; /** Where the truck trades (Phase 2D-1) — Settings › Where you trade. */ base_place_id?: string | null; base_place_name?: string | null; base_region?: string | null; base_lat?: number | string | null; base_lng?: number | string | null; /** 🔴 The truck's zone and display settings (Phase 2B), from /api/manage. */ time?: TimeSettings | null; /** Phase 3 screens: Manage › Payments › Tax, tips and fees (20261010_17/_18). */ tax_rate_milli?: number | null; tipping_enabled?: boolean | null; service_fee_enabled?: boolean | null; service_fee_bps?: number | null; service_fee_fixed_minor?: number | null }
+interface Truck { /** allergen-kitchen-1: the allergens the truck ADDED to its kitchen list, and when the owner confirmed. */ allergen_kitchen_extra?: string[] | null; allergens_confirmed_at?: string | null; custom_domain?: string | null; custom_domain_verified_at?: string | null; custom_domain_setup_started_at?: string | null; custom_domain_setup_state?: 'choosing' | 'registered' | 'awaiting_dns' | null; custom_domain_last_ok_at?: string | null; custom_domain_confirmed_at?: string | null; embed_enabled?: boolean; id: string; name: string; slug: string | null; description: string | null; cuisine_type: string | null; logo_storage_path: string | null; logo: string | null; contact_email: string | null; contact_phone: string | null; social_instagram: string | null; social_facebook: string | null; website: string | null; whatsapp: string | null; phone_is_whatsapp: boolean; auto_accept: boolean; truck_order_email_enabled: boolean; dashboard_token: string; crew_mode: 'solo' | 'full'; kds_mode: boolean; keep_screen_on: boolean; plan: PlanKey; feature_overrides: Record<string, boolean> | null; trial_expires_at: string | null; hide_pricing?: boolean; whatsapp_sender: string | null; whatsapp_monthly_reply_limit?: number | null; allergen_info_url: string | null; allergen_info_text: string | null; allergen_display_mode?: 'per_dish' | 'card' | 'both' | null; preferred_contact_method: string | null; allow_customer_cancellation: boolean; cancellation_cutoff_mins: number; default_auto_open: boolean; default_auto_close: boolean; qr_code_style?: 'standard' | 'branded'; truck_emoji?: string; scraper_preference?: 'auto' | 'manual' | 'both'; schedule_url?: string | null; preorders_enabled?: boolean; preorder_deadline_type?: 'hours_before' | 'daily_cutoff' | null; preorder_deadline_value?: number | null; preorder_past_action?: 'sold_out' | 'force_pending' | null; preorder_open_rule?: string | null; setup_step?: string | null; show_paid_step?: boolean; takes_cash?: boolean; completion_presses?: 'one' | 'two' | null; add_order_layout?: 'tabs' | 'scroll'; event_post_wording?: string | null; timezone?: string | null; country?: string | null; /** Where the truck trades (Phase 2D-1) — Settings › Where you trade. */ base_place_id?: string | null; base_place_name?: string | null; base_region?: string | null; base_lat?: number | string | null; base_lng?: number | string | null; /** 🔴 The truck's zone and display settings (Phase 2B), from /api/manage. */ time?: TimeSettings | null; /** Phase 3 screens: Manage › Payments › Tax, tips and fees (20261010_17/_18). */ tax_rate_milli?: number | null; tipping_enabled?: boolean | null; service_fee_enabled?: boolean | null; service_fee_bps?: number | null; service_fee_fixed_minor?: number | null; /** delivery-1 (20261163): Settings › Delivery. */ delivery_on?: boolean | null; delivery_radius_m?: number | null; delivery_fee_minor?: number | null; delivery_free_from_minor?: number | null; delivery_min_order_minor?: number | null; delivery_mins?: number | null; delivery_max_per_30?: number | null }
 interface Category { id: string; name: string; slug: string; prep_secs: number; batch_size: number; allow_notes: boolean; default_stock: number | null; sort_order: number; is_active: boolean; counts_toward_capacity?: boolean }
 interface Item { id: string; name: string; description: string | null; price: number; category_id: string | null; subcategory_id?: string | null; subcategory?: string | null; is_available: boolean; stock_count: number | null; default_stock: number | null; sort_order: number; image_path: string | null; allergens: string[]; allergens_verified?: boolean; dietary_info: string[]; spiciness: number | null; auto_accept: boolean; preorder_enabled?: boolean | null; preorder_deadline_type?: 'hours_before' | 'daily_cutoff' | null; preorder_deadline_value?: number | null; preorder_past_action?: 'sold_out' | 'force_pending' | null }
 interface Subcategory { id: string; category_id: string; name: string; sort_order: number }
 interface ModifierGroup { id: string; name: string; is_required: boolean; min_choices: number; max_choices: number }
 interface ModifierOption { id: string; group_id: string; name: string; price_adjustment: number; type: string; sort_order: number; allergens?: string[]; dietary_info?: string[]; available?: boolean; stock_count?: number | null }
-interface Bundle { id: string; name: string; description: string | null; bundle_price: number; original_price: number | null; is_available: boolean; apply_to_new_events: boolean; start_time: string | null; end_time: string | null; slot_1_category: string | null; slot_2_category: string | null; slot_3_category: string | null; slot_4_category: string | null; slot_5_category: string | null; slot_6_category: string | null; stock_warning?: string | null }
+interface Bundle { id: string; name: string; description: string | null; bundle_price: number; original_price: number | null; is_available: boolean; apply_to_new_events: boolean; start_time: string | null; end_time: string | null; slot_1_category: string | null; slot_2_category: string | null; slot_3_category: string | null; slot_4_category: string | null; slot_5_category: string | null; slot_6_category: string | null; stock_warning?: string | null
+  /** deals-1 (migration 20261170): each slot's quantity and choices — absent/1 and null on a deal from before. */
+  slot_1_qty?: number; slot_2_qty?: number; slot_3_qty?: number; slot_4_qty?: number; slot_5_qty?: number; slot_6_qty?: number
+  slot_1_choices?: unknown; slot_2_choices?: unknown; slot_3_choices?: unknown; slot_4_choices?: unknown; slot_5_choices?: unknown; slot_6_choices?: unknown
+  /** deals-1b: names of deleted categories / sub-categories this deal's choices still point at (id → name), for the labels. */
+  deal_gone_names?: Record<string, string> }
 /* ⚠️ `categorySettings` AND `same_as_first_van` COME FROM TWO SEPARATE PROBED READS in `get_vans`,
  * not from its named select, so both are optional here: before the migration they arrive as `[]` and
  * `false`, which is exactly the pre-migration truth rather than a guess. */
@@ -443,6 +452,8 @@ const SETTINGS_SECTIONS: { id: string; label: string }[] = [
   { id: 'truck-details', label: 'Truck details' },
   { id: 'contact', label: 'Contact' },
   { id: 'order-settings', label: 'Order settings' },
+  // delivery-1: drawn (tab and section) only where the truck's country offers delivery — the spy skips a section that is not mounted.
+  { id: 'delivery', label: 'Delivery' },
   { id: 'truck-settings', label: 'Truck settings' },
   { id: 'schedule', label: 'Schedule' },
   { id: 'qr-code', label: 'QR code' },
@@ -1627,7 +1638,7 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
             none of that is touched). The only change is which of them is on screen. */}
         {activeTab === 'menu' && menuSection === 'items' && <MenuTab      truck={truck} categories={categories} capacityView={capacityView} onCategoriesPatch={(ids, patch) => setCategories(prev => prev.map(c => ids.includes(c.id) ? { ...c, ...patch } : c))} items={items} subcategories={subcategories} token={token} modifierGroups={modifierGroups} modifierOptions={modifierOptions} itemModGroups={itemModGroups} setItemModGroups={setItemModGroups} api={api} reload={refresh} showToast={showToast} allergenWizardOpen={allergenWizardOpen} onCloseAllergenWizard={() => { setAllergenWizardOpen(false); refresh() }} onOpenAllergenWizard={() => setAllergenWizardOpen(true)} canEditAllergens={userRole === 'owner' || isAdmin} onWalkthroughChoice={handleWalkthroughChoice} onVerifySuccess={handleVerifiedEvents} canSeeCosts={userRole !== 'staff'} />}
         {activeTab === 'menu' && menuSection === 'extras' && <ModifiersTab categories={categories} items={items} modifierGroups={modifierGroups} modifierOptions={modifierOptions} itemModGroups={itemModGroups} upsellRules={upsellRules} setModifierGroups={setModifierGroups} setModifierOptions={setModifierOptions} setItemModGroups={setItemModGroups} api={api} reload={refresh} showToast={showToast} />}
-        {activeTab === 'menu' && menuSection === 'deals' && <DealsTab     categories={categories} bundles={bundles} setBundles={setBundles} api={api} reload={refresh} showToast={showToast} />}
+        {activeTab === 'menu' && menuSection === 'deals' && <DealsTab     categories={categories} subcategories={subcategories} items={items} bundles={bundles} setBundles={setBundles} api={api} reload={refresh} showToast={showToast} />}
         {/* 🔴 ONE MOUNT. Everything the capacity screen needs — its own vans, the picker, the switch
             and the moved table — is inside components/manage/KitchenCapacitySection.tsx, so the Menu
             tab gains one line rather than eight of SettingsTab's internals. */}
@@ -7393,8 +7404,8 @@ function ModifiersTab({ categories, items, modifierGroups, modifierOptions, item
 // ══════════════════════════════════════════════════════════════
 // DEALS TAB
 // ══════════════════════════════════════════════════════════════
-function DealsTab({ categories, bundles, setBundles, api, reload, showToast }: {
-  categories: Category[]; bundles: Bundle[]; setBundles: React.Dispatch<React.SetStateAction<Bundle[]>>
+function DealsTab({ categories, subcategories, items, bundles, setBundles, api, reload, showToast }: {
+  categories: Category[]; subcategories: Subcategory[]; items: Item[]; bundles: Bundle[]; setBundles: React.Dispatch<React.SetStateAction<Bundle[]>>
   api: (a: string, e?: any) => Promise<any>; reload: () => void; showToast: ShowToast
 }) {
   // 🔴 THE TRUCK'S MONEY FORMAT (the manage page's country settings) — every price on this tab.
@@ -7407,6 +7418,13 @@ function DealsTab({ categories, bundles, setBundles, api, reload, showToast }: {
   const ts = useTruckTime()
   const [editing, setEditing] = useState<Partial<Bundle> | null>(null)
   const [saving, setSaving] = useState(false)
+  // deals-1: the six slots being edited (quantity + choices). deals-1b: always saved with the deal (one code path for every deal).
+  const [slotDraft, setSlotDraft] = useState<SlotDraft[]>([])
+  const slotLabelOf = useSlotLabel(categories, subcategories, {}, items)   // delivery-6: a single dish reads as its name
+  const tDeals = useT('deals')
+  const openEditor = (b: Partial<Bundle>) => {
+    setEditing(b); setSlotDraft(draftFromBundle(b as Record<string, unknown>, categories))
+  }
 
   const emptyBundle: Partial<Bundle> = { is_available: true, apply_to_new_events: true, bundle_price: 0, slot_1_category: null, slot_2_category: null, slot_3_category: null, slot_4_category: null, slot_5_category: null, slot_6_category: null }
 
@@ -7414,7 +7432,10 @@ function DealsTab({ categories, bundles, setBundles, api, reload, showToast }: {
     if (!editing?.name || !editing?.bundle_price) return
     setSaving(true)
     try {
-      await api('upsert_bundle', editing)
+      // deals-1b: the slots' choices and quantities always go with the deal (the server rebuilds slot_N_category from them).
+      const { slot_1_choices: _c1, slot_2_choices: _c2, slot_3_choices: _c3, slot_4_choices: _c4, slot_5_choices: _c5, slot_6_choices: _c6,
+        slot_1_qty: _q1, slot_2_qty: _q2, slot_3_qty: _q3, slot_4_qty: _q4, slot_5_qty: _q5, slot_6_qty: _q6, deal_gone_names: _gone, ...rest } = editing
+      await api('upsert_bundle', { ...rest, ...draftToFields(slotDraft) })
       showToast(editing.id ? t('toast.updated') : t('toast.created'))
       setEditing(null); reload()
     } catch (e: any) { showToast(e.message, 'error') }
@@ -7427,9 +7448,6 @@ function DealsTab({ categories, bundles, setBundles, api, reload, showToast }: {
     catch (e: any) { showToast(e.message, 'error') }
   }
 
-  const slotKeys = ['slot_1_category','slot_2_category','slot_3_category','slot_4_category','slot_5_category','slot_6_category'] as const
-  const activeSlotsOf = (b: Partial<Bundle>) => slotKeys.filter(k => b[k]).map(k => b[k]!)
-
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -7437,7 +7455,7 @@ function DealsTab({ categories, bundles, setBundles, api, reload, showToast }: {
           <h2 className="font-black text-slate-900 text-lg">{t('heading')}</h2>
           <p className="text-slate-400 text-sm">{t('count', { n: bundles.length, count: String(bundles.length) })}</p>
         </div>
-        <Btn label={t('newDeal')} onClick={() => setEditing(emptyBundle)} />
+        <Btn label={t('newDeal')} onClick={() => openEditor(emptyBundle)} />
       </div>
 
       {bundles.length === 0 && (
@@ -7445,7 +7463,6 @@ function DealsTab({ categories, bundles, setBundles, api, reload, showToast }: {
       )}
 
       {bundles.map((bundle, index) => {
-        const slots = activeSlotsOf(bundle)
         return (
           // deals-order-1 (13 Nov 2026): drag to reorder, EXACTLY as the category list (components/manage/ReorderDrag.tsx). The order
           // is each formule's sort_order (1, 2, 3, …), the order every list of formules reads (Manage here, /api/menu → the order
@@ -7483,11 +7500,13 @@ function DealsTab({ categories, bundles, setBundles, api, reload, showToast }: {
                   )}
                 </div>
                 <div className="flex flex-wrap gap-1 mt-1.5">
-                  {slots.map((s, i) => <Badge key={i} label={s} colour="orange" />)}
+                  {/* deals-1 / deals-1b: "4 Pizza, Pasta or Panini" — the quantity and what the slot holds, for every deal. */}
+                  {draftFromBundle(bundle as unknown as Record<string, unknown>, categories).filter(d => d.choices.length > 0)
+                    .map((d, i) => <Badge key={i} label={tDeals('qtyLabel', { qty: String(d.qty), label: slotLabelOf(d.choices, false, bundle.deal_gone_names) })} colour="orange" />)}
                 </div>
               </div>
               <div className="flex gap-1.5 shrink-0">
-                <Btn label={t('edit')} size="sm" colour="ghost" onClick={() => setEditing(bundle)} />
+                <Btn label={t('edit')} size="sm" colour="ghost" onClick={() => openEditor(bundle)} />
                 <Btn label={t('delete')} size="sm" colour="red" onClick={() => del(bundle.id)} />
               </div>
             </div>
@@ -7515,19 +7534,9 @@ function DealsTab({ categories, bundles, setBundles, api, reload, showToast }: {
                 <Input label={t('originalPrice')} {...dealBox.box('original', editing.original_price ?? '', v => setEditing(p => ({...p!, original_price: v === '' ? null : parseFloat(v)})))} placeholder={t('originalPlaceholder')} hint={t('originalHint')} />
               </div>
 
-              <div>
-                <p className="text-xs font-bold text-slate-600 mb-2">{t('slots')}</p>
-                {slotKeys.map((k, i) => (
-                  <div key={k} className="flex items-center gap-2 mb-1.5">
-                    <span className="text-xs text-slate-400 w-12 shrink-0">{t('slot', { n: String(i + 1) })}</span>
-                    <select value={editing[k] || ''} onChange={e => setEditing(p => ({...p!, [k]: e.target.value || null}))}
-                      className="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-400">
-                      <option value="">{t('notUsed')}</option>
-                      {categories.map(c => <option key={c.id} value={c.slug}>{c.name}</option>)}
-                    </select>
-                  </div>
-                ))}
-              </div>
+              {/* deals-1: each slot — what it holds (a panel of categories and sub-categories) and how many — and the summary. */}
+              <DealSlotsEditor categories={categories} subcategories={subcategories} items={items} gone={editing.deal_gone_names} value={slotDraft}
+                onChange={setSlotDraft} />
               <div className="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
                 <span className="text-sm font-bold text-slate-700">{t('dealActive')}</span>
                 <Toggle on={!!editing.is_available} onToggle={() => setEditing(p => ({...p!, is_available: !p!.is_available}))} />
@@ -7648,7 +7657,7 @@ function EventStatusBadge({ status, event_date, start_time, end_time }: { status
  * this form — `upsert_event` treats an ABSENT `is_private` as "this caller did not ask about privacy"
  * and leaves the flag alone, which is what stops every other editor of an event publishing a private
  * one. See the note at the save call. */
-type EditingEvent = { id?: string; venue_name: string; town: string; postcode: string; address: string; event_date: string; start_time: string; end_time: string; notes: string; truck_id?: string; van_id?: string | null; truck_place_id?: string | null; is_private?: boolean; private_name?: string; region?: string | null; suburb?: string | null }
+type EditingEvent = { id?: string; venue_name: string; town: string; postcode: string; address: string; event_date: string; start_time: string; end_time: string; notes: string; truck_id?: string; van_id?: string | null; truck_place_id?: string | null; is_private?: boolean; private_name?: string; region?: string | null; suburb?: string | null; /** delivery-1: truck_events.delivery_off — present only when the truck's delivery is on. */ delivery_off?: boolean }
 
 // ── EVENT TIME CONTROL (V11.15) ──────────────────────────────────────────────────────────────────
 // 🔴 REPLACES `SCHEDULE_TIME_OPTIONS`, which was `Array.from({length: 33}, i => 07:00 + i*30)` — a flat
@@ -7944,6 +7953,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
   // (postcode or ZIP code, the example addresses) and whether a postcode is forced upper-case.
   const tS = useT('manageSchedule')
   const tE = useT('manageScheduleEvent')
+  const tDelivery = useT('delivery')   // delivery-1: the Edit event Delivery row
   const tI = useT('manageScheduleImport')
   const tP = useT('privateEvents')
   const addrFormat = addressFormatOrDefault(tabSettings.addressFormat)   // address-formats-2: the truck's address format — every form below reads it
@@ -8346,6 +8356,8 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
     private_name: event.private_name || '',
     ...(event.region ? { region: event.region } : {}),
     ...((event as { suburb?: string | null }).suburb ? { suburb: (event as { suburb?: string | null }).suburb } : {}),   // address-formats-2 (NZ)
+    // delivery-1: the event's delivery switch, carried (and so sent by Save) only when the truck's delivery is on.
+    ...(truck.delivery_on === true ? { delivery_off: (event as { delivery_off?: boolean | null }).delivery_off === true } : {}),
   })
 
   /**
@@ -10621,6 +10633,17 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
                   <label className="block text-xs font-bold text-slate-600 mb-1">{tE('notes')}</label>
                   <textarea value={editingEvent.notes} onChange={e => setEditingEvent(p => ({...p!, notes: e.target.value}))} placeholder={tE('notesPlaceholder')} rows={2} className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 resize-none" />
                 </div>
+                {/* ── delivery-1: THE EVENT'S DELIVERY SWITCH — only when the truck's delivery is on. It writes truck_events.delivery_off,
+                    the same column the dashboard's Settings switch writes (upsert_event's best-effort follow-up write). */}
+                {truck.delivery_on === true && (
+                  <div className="sm:col-span-2 max-md:order-4 flex items-center justify-between gap-3 border border-slate-200 rounded-xl px-3 py-2.5" data-event-delivery>
+                    <div>
+                      <p className="text-sm font-semibold text-slate-800">{tDelivery('settings.switch')}</p>
+                      <p className="text-xs text-slate-500 mt-0.5">{editingEvent.delivery_off === true ? tDelivery('settings.eventOff') : tDelivery('settings.eventOn')}</p>
+                    </div>
+                    <Toggle on={editingEvent.delivery_off !== true} onToggle={() => setEditingEvent(p => ({ ...p!, delivery_off: p?.delivery_off !== true }))} ariaLabel={tDelivery('settings.switch')} />
+                  </div>
+                )}
                 {/* ══ 🔴 THE LIVE PREVIEW — IN THE FORM PANE, BELOW NOTES ════════════════════════
                     🔴 MOVED OUT OF THE STICKY FOOTER (5 October 2026). In the footer it had to be
                     capped at `max-h-[4.75rem]` and share a row with the buttons, so a long venue name
@@ -11573,6 +11596,8 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
 }) {
   // Stage A2: override → the truck's EFFECTIVE plan's switch → allowed (lib/useFeatures.ts, the plan catalogue).
   const features = useFeatures(truck)
+  const tDelivery = useT('delivery')            // delivery-1
+  const deliveryCountry = useCountrySettings()  // delivery-1: deliveryAvailable / distanceUnit
   /* ── Language Phase 1d: every word on this tab is in messages/ — `manageSettings`, and the shared copy modules'
    * own namespaces (settingsCopy, serviceSettings, offlineProtection; the verify sentences are Schedule's
    * `manageScheduleVerify`). The truck's language decides, so a US truck reads "Your trucks", "Pickup times". */
@@ -12426,6 +12451,8 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
     schedule: 'schedule', 'qr-code': 'qrCode', 'auto-replies': 'autoReplies', 'account-deletion': 'accountDeletion',
   } as const
   const { barRef, sectionEls, pinnedTop, activeId, jumpTo, lastSectionMinHeight } = jump
+  // delivery-1: Settings › Delivery only where the truck's country offers it (country_settings.delivery_available).
+  const deliveryShown = deliveryCountry.deliveryAvailable === true
 
   return (
     <div className="space-y-6">
@@ -12457,7 +12484,7 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
           page, which is this screen's own behaviour and not something the shared bar knows about.
           The shared bar's own scroll-into-view runs once, when the node mounts. */}
       <SubTabBar label={t('sections.barLabel')} barRef={barRef}>
-          {SETTINGS_SECTIONS.map(sec => (
+          {SETTINGS_SECTIONS.filter(sec => sec.id !== 'delivery' || deliveryShown).map(sec => (
             <button
               key={sec.id}
               role="tab"
@@ -12466,7 +12493,7 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
               onClick={() => jumpTo(sec.id)}
               className={subtabBtn(activeId === sec.id)}
             >
-              {t(`sections.${SETTINGS_SECTION_KEYS[sec.id as keyof typeof SETTINGS_SECTION_KEYS]}`)}
+              {sec.id === 'delivery' ? tDelivery('settings.title') : t(`sections.${SETTINGS_SECTION_KEYS[sec.id as keyof typeof SETTINGS_SECTION_KEYS]}`)}
             </button>
           ))}
       </SubTabBar>
@@ -13127,6 +13154,18 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
         )
       })()}
       </section>
+      {/* ══ SECTION: Delivery (delivery-1, 15 December 2026) — only where the truck's country offers delivery ══ */}
+      {deliveryShown && (
+        <section
+          id="delivery"
+          ref={el => { if (el) sectionEls.current.set('delivery', el); else sectionEls.current.delete('delivery') }}
+          style={{ scrollMarginTop: pinnedTop }}
+          className="scroll-mt-0 space-y-6"
+        >
+          <h2 className="text-lg font-black text-slate-900">{tDelivery('settings.title')}</h2>
+          <DeliverySettingsCard truck={truck} api={api} showToast={showToast} onTruckUpdate={onTruckUpdate} onSetUpCard={() => onSwitchTab('payments')} />
+        </section>
+      )}
       {/* ══ SECTION: Truck settings ══ */}
       <section
         id="truck-settings"

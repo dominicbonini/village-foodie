@@ -1,11 +1,14 @@
 // app/api/menu/[truckId]/route.ts
 // Supabase-only menu API
 
+import { deliveryGate } from '@/lib/delivery/server'   // delivery-1
+import { deliveryPayAtTruckForTesting } from '@/lib/delivery/test-pay-at-truck'   // delivery-4: testing only
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase'
 import { calcStockRemaining, calcEffectiveRemaining } from '@/lib/stock-utils'
 import { getLiveItemCounts } from '@/lib/stock-availability'
 import { resolveTruckLogo } from '@/lib/truck-logo'
+import { resolveDealSlots, unavailableSlot, clientDealSlots } from '@/lib/deal-slots-resolve'   // deals-1
 import { hasUnsatisfiableRequiredGroup } from '@/lib/modifier-rules'
 import { getNowMinsInTz, getLocalDateInTz } from '@/lib/time-utils'
 import { upcomingQueryFloor, isUpcomingOrRunning } from '@/lib/event-window'
@@ -285,18 +288,11 @@ export async function GET(
     }
   }
 
-  // Stock check: filter out bundles where any slot category has no available items
-  const menuSlotKeys = ['slot_1_category', 'slot_2_category', 'slot_3_category', 'slot_4_category', 'slot_5_category', 'slot_6_category'] as const
-  filteredBundles = filteredBundles.filter(bundle => {
-    const slotCategories = menuSlotKeys.map(k => bundle[k]).filter(Boolean) as string[]
-    if (slotCategories.length === 0) return true
-    return slotCategories.every(slug => {
-      const cat = (categories || []).find((c: any) => c.slug === slug || c.name?.toLowerCase() === slug?.toLowerCase())
-      if (!cat) return true
-      const catItems = (items || []).filter((i: any) => i.category_id === cat.id)
-      return catItems.some((i: any) => i.is_available && (i.stock_count === null || i.stock_count > 0))
-    })
-  })
+  // Stock check: filter out bundles where a slot can't be filled.
+  // deals-1 / deals-1b: EVERY deal is checked slot by slot against its choices (a NULL-choices slot reads its slot_N_category's
+  // category) — hidden when a chosen category or sub-category was deleted, or when a slot can't be filled. A deal with no used
+  // slot is kept, as before.
+  filteredBundles = filteredBundles.filter(bundle => !unavailableSlot(resolveDealSlots(bundle, categories || [], subcategories as any[] || [], (items || []) as any[]), (items || []) as any[]))
 
   // EVENT-scoped pause: read this event's own paused_until / online_paused_until (truck/van pause
   // are no longer consulted — they bled across events). offline-protection effective = the event's
@@ -626,6 +622,8 @@ export async function GET(
    * (the plain menu) returns exactly what it always has. */
   const vanCategories = await resolveCategoriesForVan(supabase, eventVanId, categories)
 
+  // delivery-6: each listed dish's availability for this event, filled in as menu.items is built (read by the deal check after it).
+  const dealStock: Record<string, { available: boolean; remaining: number | null }> = {}
   // Build menu response
   const menu = {
     categories: (vanCategories.categories || []).map(c => ({
@@ -722,6 +720,7 @@ export async function GET(
         && !hasUnsatisfiableRequiredGroup(itemGroupMap[i.id] || [])
         && !preorderSoldOut          // ← pre-order past 'sold_out' deadline (read-time, plan-gated)
         && !preorderNotOpenYet       // ← pre-order before its OPEN moment (V8.3) — not orderable yet
+      dealStock[i.id] = { available: isAvailable, remaining: stockRemaining }   // delivery-6: the deal check below
       return {
         /* ══ 🔴 THE ITEM'S ID, **ONLY** FOR THE OPERATOR DASHBOARD (5 October 2026) ══════════════════
          * The dashboard's Menu & Stock Price column writes `event_item_prices`, which is keyed on
@@ -750,6 +749,8 @@ export async function GET(
         // The order page's totals preview splits by it where tax is added at checkout; the server re-prices regardless.
         ...(typeof (i as any).tax_rate_milli === 'number' ? { tax_rate_milli: (i as any).tax_rate_milli } : {}),
         category: (i.menu_categories as any)?.name || 'Uncategorized',
+        // deals-1b: the dish's category id — deal slots match dishes by id, so a multi-word or renamed category always matches.
+        category_id: (i as any).category_id ?? null,
         // Stage B: per-item modifier groups (SOLE resolution source). Customer modal + operator
         // AddOrderPanel read item.modifierGroups directly (no more category name-match).
         modifierGroups: itemGroupMap[i.id] || [],
@@ -799,6 +800,9 @@ export async function GET(
       start_time: b.start_time,
       end_time: b.end_time,
       available: true,
+      // deals-1 / deals-1b: EVERY deal — its used slots in order, each with its quantity and its choices (category id and name,
+      // sub-category id and name). The screens match dishes by category id (items carry `category_id`).
+      deal_slots: clientDealSlots(resolveDealSlots(b, categories || [], subcategories as any[] || [], (items || []) as any[])),
     })),
     
     upsell_rules: (upsellRules || []).map(r => ({
@@ -809,6 +813,18 @@ export async function GET(
       show_at_checkout: r.show_at_checkout ?? false,
     })),
     // (No `codes` — see the note on the reads above: the public menu carries no discount code.)
+  }
+
+  // ── delivery-6 (16 December 2026): A DEAL WITH A SLOT NOTHING CAN FILL FOR THIS EVENT IS LEFT OUT ─────────────────────────────
+  // The check above reads the dishes' own switches (is_available, stock_count). A dish can also be sold out for THIS event only
+  // (event_item_stock, the event's counts, a category cap) — that is `available` / `stock_remaining` on menu.items. The same rule
+  // (lib/deal-slots-resolve.ts unavailableSlot) runs again on those, so a deal whose only dish is sold out for the event is left out
+  // exactly as one whose dish is switched off: the existing pattern, no new state. Only dishes this response lists count (a dish the
+  // customer can't see can't fill a slot).
+  {
+    const eventRows = (items || []).filter(i => dealStock[i.id]).map(i => ({ ...i, is_available: dealStock[i.id].available, stock_count: dealStock[i.id].remaining }))
+    const keep = filteredBundles.map(b => !unavailableSlot(resolveDealSlots(b, categories || [], subcategories as any[] || [], eventRows as any[]), eventRows as any[]))
+    menu.bundles = menu.bundles.filter((_, k) => keep[k])
   }
 
   console.log('[MENU API] Returning menu with', menu.items.length, 'items')
@@ -875,6 +891,16 @@ export async function GET(
    * amounts; the submit route re-prices on its own rules and takes only the tip choice from the browser. */
   const checkout = checkoutRulesFrom(await loadChargeRules(truck))
 
+  // delivery-1: is delivery offered at truck level (switched on, the plan has it, the country offers it, an area set, card payments
+  // ready)? Absent when not — so a truck without delivery gets a byte-identical response. The event's own switch, its postcode and a
+  // private event are checked by /api/delivery/check for the chosen event; /api/orders/submit re-checks everything.
+  let deliveryHint: { mins: number } | null = null
+  // delivery-4: or the test truck on a non-production server, paid at the truck (lib/delivery/test-pay-at-truck.ts — testing only).
+  if (truck.delivery_on === true && (cardPaymentsReady || deliveryPayAtTruckForTesting(truck.id))) {
+    const gate = await deliveryGate(supabase, truck, planCatalog, { id: '', postcode: 'x' }, { cardReady: cardPaymentsReady })
+    if (gate.online) deliveryHint = { mins: gate.settings.mins }
+  }
+
   return NextResponse.json({
     truck: {
       id: truck.id,
@@ -936,6 +962,7 @@ export async function GET(
         ? true
         : !(items || []).some((i: any) => i.allergens_verified === false),
       ...(checkout ? { checkout } : {}),
+      ...(deliveryHint ? { delivery: deliveryHint } : {}),
     },
     menu,
   })

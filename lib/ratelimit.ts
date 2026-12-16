@@ -331,3 +331,13 @@ export const demoLinkDemoRatelimit = new Ratelimit({
   analytics: true,
   prefix: 'hg_rl_demo_link_demo',
 })
+
+// DELIVERY CHECK tier — POST /api/delivery/check, the customer's "Your postcode" box (delivery-1, 15 December 2026). Each check
+// asks postcodes.io (cached per instance), so a script must not be able to use us as a free geocoder: 30 checks a minute per IP.
+// Fails OPEN, like the places tier: an Upstash outage must never stop a customer checking their postcode.
+export const deliveryCheckRatelimit = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(30, '1 m'),
+  analytics: true,
+  prefix: 'hg_rl_delivery_check',
+})

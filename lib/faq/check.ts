@@ -107,6 +107,7 @@ export function showInChoices(world: FaqWorld): [string, string][] {
   // plans-everywhere-2: the two payment choices, after the apps one.
   return [['all', 'All countries'], ['apps', 'Where the iPad and Android apps are in the stores'],
     ['card_payments', 'Where trucks take online card payments'], ['pay_at_truck', 'Where customers pay at the truck (no online card payments)'],
+    ['delivery', 'Where delivery orders are switched on'],   // delivery-1
     ...plans.map(p => [`plan:${p.key}`, `Where ${p.name} is offered`] as [string, string])]
 }
 

@@ -41,6 +41,9 @@ import { ledgerCurrency } from '@/lib/payments/currency'
 import { ORDER_CHARGE_COLUMNS, type OrderChargeSnapshot } from '@/lib/order-charges'
 import { withLineNotes, withSplitNotes } from '@/lib/line-notes'   // france-notes-1
 
+/** delivery-1: the delivery columns a draft carries to its order (not the charge — that is in the charges snapshot). */
+export const DRAFT_DELIVERY_COLUMNS = ['delivery_address', 'delivery_note', 'delivery_lat', 'delivery_lng', 'delivery_distance_m', 'delivery_mins', 'delivery_override'] as const
+
 /** Every column this module reads, in one place. See the deploy-coupling note in the header. */
 export const DRAFT_ROW_COLUMNS = [
   'order_key',
@@ -63,6 +66,9 @@ export const DRAFT_ROW_COLUMNS = [
   // which the card promotion carries onto its order — it was never selected, so the promotion fell back to the truck's regime at that
   // moment (the trigger's rule). Now the draft's own, as france-receipts-1 intended.
   'vat_regime',
+  // delivery-1 (20261163): the delivery snapshot (delivery_fee_minor comes with ORDER_CHARGE_COLUMNS). Named select: the migration
+  // must run before this code.
+  ...DRAFT_DELIVERY_COLUMNS,
 ].join(', ')
 
 /** The request as the draft holds it. Money is SERVER-computed — see NewOrderDraft's note. */
@@ -116,6 +122,15 @@ export interface OrderDraftRow {
   card_funding: string | null
   card_fee_payer: string | null
   application_fee_minor: number | null
+  /** delivery-1 (20261163). Null on every pickup draft. 🔴 PII (the address, the note, the point): erased with the rest. */
+  delivery_fee_minor?: number
+  delivery_address?: unknown
+  delivery_note?: string | null
+  delivery_lat?: number | null
+  delivery_lng?: number | null
+  delivery_distance_m?: number | null
+  delivery_mins?: number | null
+  delivery_override?: string | null
 }
 
 /**
@@ -159,6 +174,8 @@ export interface NewOrderDraft {
   /** 🔴 Phase 3: the charges snapshot from lib/order-charges (computeOrderCharges). totalMinor is its
    *  grand total. Required: every draft stores it, so every promoted order does. */
   charges: OrderChargeSnapshot
+  /** delivery-1: the delivery columns (DRAFT_DELIVERY_COLUMNS), server-built in /api/orders/submit; null/absent for pickup. */
+  delivery?: Record<string, unknown> | null
 }
 
 /**
@@ -196,6 +213,12 @@ export function newOrderKey(): string {
  * ⚠️ FAIL-OPEN: a purge failure is logged and the draft is still created. Refusing to take an order
  * because we could not tidy up would be the wrong trade by a wide margin.
  */
+function pickDelivery(d: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {}
+  for (const c of DRAFT_DELIVERY_COLUMNS) if (c in d) out[c] = d[c]
+  return out
+}
+
 export async function createOrderDraft(
   supabase: SupabaseClient,
   draft: NewOrderDraft,
@@ -245,6 +268,7 @@ export async function createOrderDraft(
       total_minor:    draft.totalMinor,
       currency:       ledgerCurrency(draft.currency, `draft ${draft.orderKey}`),
       ...draft.charges,
+      ...(draft.delivery ? pickDelivery(draft.delivery) : {}),
       // created_at, expires_at and promoted_at are the column defaults. expires_at deliberately is NOT
       // settable from here — see the migration header for why it lives in one place.
     }))
@@ -416,7 +440,8 @@ export async function claimOrderDraft(
 export async function erasePii(supabase: SupabaseClient, orderKey: string): Promise<void> {
   const { error } = await supabase
     .from('order_drafts')
-    .update({ customer_name: null, customer_email: null, customer_phone: null })
+    // delivery-1: the delivery address, the driver's note and the point go with the name, email and phone.
+    .update({ customer_name: null, customer_email: null, customer_phone: null, delivery_address: null, delivery_note: null, delivery_lat: null, delivery_lng: null })
     .eq('order_key', orderKey)
   if (error) {
     console.error(

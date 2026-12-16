@@ -26,6 +26,8 @@
 // ⚠️ WHAT THIS FILE DOES NOT TOUCH: `gatedAction`, the outbox, reachability, the drain, `expected_from`,
 // the status/payment overlay MODULES, `useOutboxConflicts`, `OfflineBanner`, the action endpoint, and
 // every server-side idempotency guard. It runs strictly after the gate has returned.
+// delivery-1
+import '@/lib/i18n/catalog/delivery'
 import { useCallback, useEffect, useRef } from 'react'
 import { buzzerPill } from '@/lib/buzzer'
 import { isCollectAction, type GateResult } from '@/lib/native/orderGate'
@@ -59,6 +61,8 @@ export interface GatedOrderLike {
   order_key: string
   id: string | number
   buzzer_number?: number | null
+  /** delivery-1: 'delivery' turns the collected toast into "out for delivery" and schedules the "on its way" email. */
+  order_type?: string | null
 }
 
 export interface GatedActionEffects<TOrder extends GatedOrderLike> {
@@ -72,6 +76,9 @@ export interface GatedActionEffects<TOrder extends GatedOrderLike> {
   dropOverlayEntry: (orderKey: string) => void
   scheduleReadyEmail: (orderKey: string) => void
   undoReady: (orderKey: string, displayId: string | number) => void
+  /** delivery-1: the "on its way" email after the Out for delivery undo window, and its cancel (lib/useReadyEmailUndo). */
+  scheduleOnItsWayEmail?: (orderKey: string) => void
+  cancelOnItsWayEmail?: (orderKey: string) => boolean
   /** Re-enter the surface's OWN action handler — so a repair or an Undo takes the same offline gate the
    *  original tap took. 🔴 NOT a direct fetch: `mark_paid` fired from the PAYMENT NOT RECORDED toast must
    *  queue when offline exactly as a tapped one would. */
@@ -119,9 +126,14 @@ export interface GatedActionEffects<TOrder extends GatedOrderLike> {
 export function useGatedActionResult<TOrder extends GatedOrderLike>(fx: GatedActionEffects<TOrder>) {
   const {
     showToast, findOrder, refreshPendingStatus, dropOverlayEntry, scheduleReadyEmail, undoReady,
+    scheduleOnItsWayEmail, cancelOnItsWayEmail,
     runAction, refetch, setActionLoading,
     refreshPendingPayment, onQueued, onQueuedUndone, onPrepStrike, onPrepUnstrike, plainPaidMethod,
   } = fx
+  // delivery-1: the "out for delivery" toast's words.
+  const tDelivery = useT('delivery')
+  const tDeliveryRef = useRef(tDelivery)
+  useEffect(() => { tDeliveryRef.current = tDelivery }, [tDelivery])
   // Language Phase 1b: the toasts' words ("nativeShell"). 🔴 THE TRANSLATOR IS NEVER A DEPENDENCY of the
   // callback below — it is read from a ref at the moment of the result, so the handler (and every surface
   // handler built on it) keeps its identity when the language arrives. A toast is made after a tap, long after
@@ -234,7 +246,17 @@ export function useGatedActionResult<TOrder extends GatedOrderLike>(fx: GatedAct
     } else if (action === 'undo_mark_paid') {
       showToast(tr('gate.undonePayment'))
     } else if (action === 'undo_collected') {
-      showToast(tr('gate.undoneCollected'))
+      cancelOnItsWayEmail?.(orderKey)   // delivery-1: an undo inside the window sends nothing
+      // delivery-1c: a delivery order was never "collected", so its undo says what it reverses.
+      showToast(done?.order_type === 'delivery' ? tDeliveryRef.current('card.undoneNotOut') : tr('gate.undoneCollected'))
+    } else if (isCollectAction(action) && done?.order_type === 'delivery') {
+      // delivery-1: "Out for delivery" — the same completion (and the same payment handling) as Collected; the customer's
+      // "on its way" email waits for this toast's undo window, and Undo cancels it and reverses the step.
+      scheduleOnItsWayEmail?.(orderKey)
+      // delivery-1c: "Order #12 out for delivery" in place of "collected"; "paid and …" by the same rule as pickup below.
+      const paidTooOut = action === 'collected_cash' || action === 'collected_card' || booksPayment === true
+      showToast(tDeliveryRef.current('card.outToast', { id, paidToo: paidTooOut ? 'yes' : 'no' }), 'success',
+        { duration: 7000, action: { label: tr('gate.undo'), run: () => { cancelOnItsWayEmail?.(orderKey); runAction('undo_collected', orderKey) } } })
     } else if (isCollectAction(action)) {
       // ── 🔴 "paid and collected" ONLY WHEN THE ACTION NAME SAYS MONEY WAS BOOKED. ─────────────────
       // `collected_cash` / `collected_card` ARE the one-press completion on a truck that distinguishes
@@ -278,6 +300,7 @@ export function useGatedActionResult<TOrder extends GatedOrderLike>(fx: GatedAct
     await refetch()
   }, [
     showToast, findOrder, refreshPendingStatus, dropOverlayEntry, scheduleReadyEmail, undoReady,
+    scheduleOnItsWayEmail, cancelOnItsWayEmail,
     runAction, refetch, setActionLoading,
     refreshPendingPayment, onQueued, onQueuedUndone, onPrepStrike, onPrepUnstrike, plainPaidMethod,
   ])

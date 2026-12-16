@@ -70,7 +70,7 @@ export function FeaturesPlanTable({ catalog, settings, highlight, details, month
   const whole = (minor: number) => formatWholeAmount(minor, money)
   const b = (c: ReactNode) => <b className="pt-b">{c}</b>
   const hl = (p: TableColumn) => (p.plan.key === highlight ? ' pt-hl' : '')
-  const groups = tableGroups({ cards: offersOnlineCardPayments(settings), catalog, plans })
+  const groups = tableGroups({ cards: offersOnlineCardPayments(settings), delivery: settings.deliveryOffered === true, catalog, plans })
   const feeLabel = monthlyFeeBilling(settings) && plans.some(p => p.shape !== 'noFee')
     ? t('pay.feeMonthly', { mark: offersOnlineCardPayments(settings) ? '*' : '' })
     : t(offersOnlineCardPayments(settings) ? 'pay.fee' : 'pay.feeNoMark')

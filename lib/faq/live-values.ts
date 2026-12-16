@@ -61,11 +61,14 @@ export function tokensIn(text: string): string[] {
  *  'pay_at_truck' = its exact opposite (billed_at_truck; a country with no country_billing row counts as monthly billing only). */
 export const SHOW_IN_CARD_PAYMENTS = 'card_payments'
 export const SHOW_IN_PAY_AT_TRUCK = 'pay_at_truck'
+/** delivery-1 (15 December 2026): 'delivery' = the country offers delivery orders. delivery-3 (16 Dec): settings.deliveryOffered —
+ *  delivery_available AND the country's lookup ready, the check Manage and the order paths make (lib/delivery/server.ts deliveryGate). */
+export const SHOW_IN_DELIVERY = 'delivery'
 
-/** Is a show_in value well formed? 'all' | 'apps' | 'card_payments' | 'pay_at_truck' | 'plan:<plan key>' — the database CHECK holds
- *  the same rule. */
+/** Is a show_in value well formed? 'all' | 'apps' | 'card_payments' | 'pay_at_truck' | 'delivery' | 'plan:<plan key>' — the database
+ *  CHECK holds the same rule. */
 export const isShowIn = (v: unknown): v is string => typeof v === 'string'
-  && (v === 'all' || v === 'apps' || v === SHOW_IN_CARD_PAYMENTS || v === SHOW_IN_PAY_AT_TRUCK || /^plan:[a-z][a-z0-9_]*$/.test(v))
+  && (v === 'all' || v === 'apps' || v === SHOW_IN_CARD_PAYMENTS || v === SHOW_IN_PAY_AT_TRUCK || v === SHOW_IN_DELIVERY || /^plan:[a-z][a-z0-9_]*$/.test(v))
 
 /** The language the words of a preview are in until faq-2: the country's own when it is English, else en-GB. */
 export const previewLocaleOf = (s: Pick<CountrySettings, 'locale'>): string => (isEnglish(s.locale) ? s.locale : DEFAULT_LOCALE)
@@ -168,6 +171,7 @@ export function shownIn(showIn: string, country: FaqCountry, world: FaqWorld): b
   if (showIn === 'apps') return country.apps
   if (showIn === SHOW_IN_CARD_PAYMENTS) return offersOnlineCardPayments(country.settings)
   if (showIn === SHOW_IN_PAY_AT_TRUCK) return !offersOnlineCardPayments(country.settings)
+  if (showIn === SHOW_IN_DELIVERY) return country.settings.deliveryOffered === true   // delivery-1; delivery-3: the deliveryGate check
   if (showIn.startsWith('plan:')) return offerPlans(world.catalog, country.settings.countryCode).some(p => p.plan.key === showIn.slice(5))
   return false
 }

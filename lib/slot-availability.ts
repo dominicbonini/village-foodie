@@ -976,6 +976,9 @@ export interface FitWhyPreOpen {
   cat: string
   /** Event start, minutes from midnight. */
   eventStartMins: number
+  /** delivery-5: true when the event opening is not the problem but NOW is — the slot is too soon
+   *  (cooking would have had to start already). Absent = the event opening binds (as before). */
+  byNow?: boolean
 }
 
 /** Ordered blocking reasons: batch first, then kitchen, then pre-open. Empty when fits is true. */
@@ -1711,7 +1714,11 @@ export function fitOrderBackward(
     // to the prior inline check (nw = ceil((existing+M)/batch); start = slotMins − nw·prep < floor).
     if (loadRunsOffFront({ [cat]: (Number(existingAtSlot[cat]) || 0) + M }, catConfigs, slotMins, eventStartMins, nowMins)) {
       runsOffFront = true
-      whyPreOpen.push({ kind: 'preopen', cat, eventStartMins })   // descriptive only — the flag above is the verdict
+      // delivery-5: name the floor that binds. If the combined load would clear the event's pre-open
+      // floor, it was NOW that refused it — "too late to start cooking", not "before your event opens".
+      const nwC = Math.ceil(((Number(existingAtSlot[cat]) || 0) + M) / batch)
+      const byNow = slotMins - nwC * prep >= eventStartMins - prep
+      whyPreOpen.push({ kind: 'preopen', cat, eventStartMins, ...(byNow ? { byNow: true } : {}) })   // descriptive only — the flag above is the verdict
     }
     if (batchReservations) {
       // ── P3, SWITCH ON: DOMINIC'S RULE ───────────────────────────────────────────────────────────

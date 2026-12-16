@@ -18,7 +18,9 @@ export const NAMESPACES = {
     // languages-1 (22 October 2026): the where-you-trade step's heading and button (components/DemoGetStarted.tsx, app/setup/page.tsx).
     'whereYouTrade',
     // demo-2 (30 Oct 2026): the demo walkthrough's step label and payment panel on the order page.
-    'demoWalk'],
+    'demoWalk',
+    // delivery-2 (16 December 2026): the delivery words, now translated in every language (lib/i18n/catalog/delivery).
+    'delivery'],
   // demo-2 (30 Oct 2026): the demo walkthrough (/try/<slug>) — the kitchen screen, the steps and the sign-up it opens.
   walkthrough: ['demoWalk', 'demo', 'demoGetStarted', 'cuisinePicker', 'whereBased', 'tradeArea', 'errorsOnboarding', 'address', 'whereYouTrade',
     // demo-kitchen-3 (7 December 2026): the REAL operator dashboard renders inside the walkthrough (/try/<slug>?view=kitchen and
@@ -28,7 +30,9 @@ export const NAMESPACES = {
     'orderLine', 'deals', 'menuBadges', 'printing', 'nativeShell', 'privateEvents', 'copyButton', 'kitchenCapacity', 'offlineProtection',
     'serviceSettings', 'completionSettings', 'errorsKitchen', 'errorsManage', 'planPrompt', 'auth',
     // demo-kitchen-4 (7 December 2026): "Questions?" reuses the contact form's email label and field errors.
-    'contactPage'],
+    'contactPage',
+    // delivery-2 (16 December 2026): the real dashboard reads the delivery words (NAMESPACES.dashboard).
+    'delivery'],
   // The status / manage page.
   confirmation: ['orderStatus', 'errorsCustomer'],
   // Language Phase 1b: the kitchen surfaces and every shared piece they render (scripts/messages-split.cjs walks each
@@ -57,7 +61,9 @@ export const NAMESPACES = {
     // languages-1 (22 October 2026): the where-you-trade step's heading and button (components/DemoGetStarted.tsx, app/setup/page.tsx).
     'whereYouTrade',
     // app-fixes-2 (15 Nov 2026): the Access denied screen's "Back to log in" (auth.forgot.back).
-    'auth'],
+    'auth',
+    // delivery-2 (16 December 2026): the delivery words, now translated in every language (lib/i18n/catalog/delivery).
+    'delivery'],
   kds: ['kds', 'orderCard', 'paymentActions', 'kitchenModals', 'buzzer', 'dashboardBanners', 'demo', 'nativeShell',
     'demoGetStarted', 'cuisinePicker', 'whereBased', 'tradeArea',   // Language Phase 1c
     // Language Phase 1d (Settings): copy modules the KDS imports, whose en-GB exports read these namespaces.
@@ -69,7 +75,9 @@ export const NAMESPACES = {
     // address-formats-2 (21 Oct 2026): the town/address words by the country's address format (WhereBasedStep, AddressFields).
     'address',
     // languages-1 (22 October 2026): the where-you-trade step's heading and button (components/DemoGetStarted.tsx, app/setup/page.tsx).
-    'whereYouTrade'],
+    'whereYouTrade',
+    // delivery-2 (16 December 2026): the delivery words, now translated in every language (lib/i18n/catalog/delivery).
+    'delivery'],
   manage: ['order', 'eventCard', 'menuBadges', 'orderCard', 'paymentActions', 'kitchenModals', 'userMenu', 'nativeShell',
     // paperwork-1 (4 November 2026): Manage › Documents (components/manage/PaperworkTab.tsx).
     'paperwork',
@@ -79,6 +87,8 @@ export const NAMESPACES = {
     'cuisinePicker', 'priceControls', 'walkthrough', 'whereBased', 'tradeArea',
     // Language Phase 1d (Menu A): the allergen wizard and card, Upsells, Custom extras, Deals.
     'manageAllergens', 'manageUpsells', 'manageExtras', 'manageDeals',
+    // deals-1 (15 December 2026): the deal editor's slot labels ("Sides › Chips") and the deal cards' "4 Pizza".
+    'deals',
     // Language Phase 1d (Menu B): the menu editor and its import wizard.
     'manageMenu', 'manageMenuImport',
     // Language Phase 1d (Schedule A): the events list, Add/Edit event, the importer, the verify messages, the places.
@@ -113,7 +123,9 @@ export const NAMESPACES = {
     // address-formats-2 (21 Oct 2026): the town/address words by the country's address format (WhereBasedStep, AddressFields).
     'address',
     // languages-1 (22 October 2026): the shared menu upload control's words (components/menu/MenuUploadFields.tsx).
-    'demoUpload'],
+    'demoUpload',
+    // delivery-2 (16 December 2026): the delivery words, now translated in every language (lib/i18n/catalog/delivery).
+    'delivery'],
   // languages-1 (22 October 2026): the SERVER-RENDERED pages' client components — what lib/i18n/page-words.ts seeds a non-English
   // page's browser with (its words are not in the bundle), so the first browser render matches the server's. scripts/
   // messages-split.cjs walks each page's client graph and fails if a namespace its bundle carries is missing here.

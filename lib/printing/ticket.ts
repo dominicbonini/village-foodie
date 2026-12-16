@@ -90,6 +90,10 @@ export interface TicketOrder {
   }[] | null
   /** 🔴 ORDER-LEVEL NOTES — the allergy carrier. Printed UNTRUNCATED and boxed; see buildCombined. */
   notes?: string | null
+  /** delivery-1: a delivery order — an inverted DELIVERY banner at the top, "Ready 18:00 - Deliver ~18:20" in place of the collect time,
+   *  and the address in bold (street, flat, town, postcode), the driver's note and the phone after the items. Absent for every other
+   *  order, and then not one byte of the ticket changes. `readyTime` / `deliverTime` are already in the truck's clock style. */
+  delivery?: { readyTime: string | null; deliverTime: string | null; address: string[]; note: string | null; phone: string | null } | null
   /** 🔴 PHASE 3 SCREENS — TAX, SERVICE FEE AND TIP, printed between the items and TOTAL ("Subtotal",
    *  "Sales tax 8.25%", "Service fee", "Tip"), each already worked out by lib/order-charge-lines.ts.
    *  ABSENT OR EMPTY FOR EVERY UK ORDER, and then not one byte of the ticket changes. */
@@ -168,10 +172,13 @@ export interface TicketLine {
   invert?: boolean
 }
 
+// delivery-1
+import '@/lib/i18n/catalog/delivery'
 import { formatMajorOrBare, formatMinorOrBare, formatMajorNumber, toMajor, type MoneyFormat } from '@/lib/money-format'
 import { WALK_UP_NAME } from '@/lib/walk-up'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/ticket'
+import { groupDealPicks } from '@/lib/deal-slots'   // deals-1
 
 const colsFor = (w: PaperWidth): number => (w === 58 ? 32 : 48)   // chars/line at normal size
 
@@ -292,8 +299,16 @@ function buildCombined(order: TicketOrder, config: TicketConfig): TicketLine[] {
   // busiest. That is why this is a measurement, not an `if (paper_width === 58)`.
   // ⚠️ REJECTED: dropping "COLLECT" to fit "#17  18:45" at double width on 58mm. That puts TWO BARE
   // NUMBERS side by side — the same failure the BUZZER label exists to prevent.
+  // ── delivery-1: THE DELIVERY BANNER — inverted, double-width, boxed by rules, above ORDER #, so a cook knows before reading on.
+  const dt = order.delivery ? translatorFor(order.locale ?? order.money?.locale, 'delivery') : null
+  if (order.delivery && dt) {
+    lines.push({ divider: true })
+    lines.push({ text: dt('ticket.banner'), align: 'center', size: 'large', bold: true, invert: true })
+    lines.push({ divider: true })
+  }
   const idText = t('orderNumber', { id: order.id })
-  const collectText = order.collection_time ? t('collect', { time: order.collection_time }) : t('collectAsap')
+  // delivery-1: the delivery line ("Ready 18:00 - Deliver ~18:20") is too long for double width — it prints normal size below the id.
+  const collectText = order.delivery ? '' : order.collection_time ? t('collect', { time: order.collection_time }) : t('collectAsap')
   // 🔴 ONE RIGHT MARGIN FOR THE WHOLE HEADER, COMPUTED THE SAME WAY EVERY TIME. The id anchors LEFT and
   // every handover fact (collect time, buzzer) anchors RIGHT — on one row when they fit, stacked when they
   // do not. Right alignment is padBetween('', text, largeWidth) in all three places rather than an
@@ -301,7 +316,12 @@ function buildCombined(order: TicketOrder, config: TicketConfig): TicketLine[] {
   // ⚠️ The stacked branch used to CENTRE both lines. Centring them while the buzzer below was right-aligned
   // would have put three header elements on three different margins, so the stacked case moved to the same
   // rule. That is a wider change than "right-align BUZZER" and is called out in the report.
-  if (idText.length + collectText.length + 1 <= largeWidth) {
+  if (order.delivery && dt) {
+    for (const w of wrap(idText, largeWidth)) lines.push({ text: w, size: 'large', bold: true })
+    const ready = order.delivery.readyTime ?? t('collectAsap')
+    const line = order.delivery.deliverTime ? dt('ticket.readyDeliver', { ready, time: order.delivery.deliverTime }) : ready
+    for (const w of wrap(line, width)) lines.push({ text: w, bold: true })
+  } else if (idText.length + collectText.length + 1 <= largeWidth) {
     lines.push({ text: padBetween(idText, collectText, largeWidth), size: 'large', bold: true })
   } else {
     for (const w of wrap(idText, largeWidth)) lines.push({ text: w, size: 'large', bold: true })
@@ -402,8 +422,10 @@ function buildCombined(order: TicketOrder, config: TicketConfig): TicketLine[] {
     // values threw the key away, which is how "no peanuts" on a deal slot used to vanish.
     // Layout deliberately mirrors the ITEM block above — fill at one indent, its modifiers as `+` and its
     // note one indent deeper — so a deal slot and a line item read the same way.
-    for (const [slotKey, fill] of Object.entries(d.slots ?? {})) {
-      for (const w of wrapIndented(`- ${fill}`, width)) b.push({ text: w })
+    // deals-1: a slot's repeated picks (same dish, options and note) print once with their count ("- 4x Margherita", the ITEM
+    // line's words); a single pick prints exactly as before ("- Margherita"), so an older deal's ticket is unchanged.
+    for (const { key: slotKey, name: fill, count } of groupDealPicks(d)) {
+      for (const w of wrapIndented(`- ${count > 1 ? t('itemLine', { quantity: String(count), name: fill }) : fill}`, width)) b.push({ text: w })
       for (const m of d.slotModifiers?.[slotKey] ?? []) {
         const mLabel = `    + ${m.name}`
         const mPrice = m.price != null && m.price > 0 ? fitted(mLabel, m.price, '+') : ''
@@ -421,6 +443,14 @@ function buildCombined(order: TicketOrder, config: TicketConfig): TicketLine[] {
   blocks.forEach((b, i) => { if (i > 0) lines.push({ text: '' }); lines.push(...b) })
 
   lines.push({ divider: true })
+
+  // ── delivery-1: WHERE IT GOES — the address in bold (every line wrapped, never truncated), the driver's note, the phone.
+  if (order.delivery && dt) {
+    for (const l of order.delivery.address) for (const w of wrap(l, width)) lines.push({ text: w, bold: true })
+    if (order.delivery.note && order.delivery.note.trim()) for (const w of wrap(dt('ticket.note', { note: order.delivery.note.trim() }), width)) lines.push({ text: w })
+    if (order.delivery.phone) lines.push({ text: dt('ticket.tel', { phone: order.delivery.phone }) })
+    lines.push({ divider: true })
+  }
 
   // Phase 3 screens: Subtotal, tax, service fee and tip, only when the order has them (never a UK order).
   for (const adj of order.adjustments ?? []) {

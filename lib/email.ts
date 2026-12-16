@@ -1,5 +1,7 @@
 // lib/email.ts
 // Shared email formatting and sending for order confirmations
+// delivery-1
+import '@/lib/i18n/catalog/delivery'
 import { phoneLinkDigits } from '@/lib/phone'
 import type { EmailPaymentState } from '@/lib/payments/email-payment-state'
 // For notifyCustomer's demo guard, moved here from app/api/dashboard/action. lib/demo imports
@@ -28,6 +30,7 @@ import { langAttrOf } from '@/lib/page-lang'   // languages-1: <html lang> for a
 import { emailLogo, emailOrangeTint, withEmailDirection } from '@/lib/email-layout'   // emails-i18n-1: right to left for Arabic, Hebrew, Urdu; LTR unchanged
 import type { ReceiptFacts } from '@/lib/receipt'   // france-receipts-1
 import { HATCHGRAB_LOGO_ORANGE_HEX } from '@/lib/brand'   // emails-i18n-1b: the one email orange (the logo's) — every button, link and accent
+import { groupDealPicks } from '@/lib/deal-slots'   // deals-1
 
 type EmailT = ReturnType<typeof translatorFor<'emailCustomer'>>
 const emailT = (locale: string | null | undefined): EmailT => translatorFor(locale, 'emailCustomer')
@@ -204,9 +207,12 @@ export function renderOrderLinesHtml(items: EmailOrderItem[], deals: EmailDeal[]
 
   const dealRows = (deals || []).map(deal => {
     const slotMods = deal.slotModifiers || {}
-    const slotNames = Object.entries(deal.slots)
-      .filter(([, v]) => v)
-      .map(([cat, itemName]) => {
+    // deals-1: a slot's repeated picks (same dish, options and note) once, with their count ("4× Margherita"); one pick reads
+    // exactly as before, so an older deal's email is unchanged.
+    const picks = groupDealPicks(deal)
+    const slotNames = picks
+      .map(({ key: cat, name, count }) => {
+        const itemName = count > 1 ? `${count}× ${name}` : name
         const mods = slotMods[cat] || []
         if (mods.length === 0) return itemName
         return `${itemName} (+ ${mods.map(m => m.name).join(', ')})`
@@ -216,8 +222,7 @@ export function renderOrderLinesHtml(items: EmailOrderItem[], deals: EmailDeal[]
       ? `<td style="text-align:right;padding:4px 0 2px;color:${HATCHGRAB_LOGO_ORANGE_HEX};font-weight:500">${formatMajor(Number(deal.price), fmt)}</td>`
       : `<td></td>`
     const headerRow = `<tr><td style="padding:4px 0 2px;color:${HATCHGRAB_LOGO_ORANGE_HEX};font-size:13px">🎁 ${deal.name}: ${slotNames.join(', ')}</td>${priceCell}</tr>`
-    const subRows = Object.entries(deal.slots).flatMap(([cat, itemName]) => {
-      if (!itemName) return []
+    const subRows = picks.flatMap(({ key: cat }) => {
       const rows: string[] = []
       const mods = slotMods[cat] || []
       mods.forEach(m => {
@@ -348,6 +353,9 @@ export function formatConfirmationEmail(params: {
    *  beside the order number, the date and time of sale under it, the business details at the bottom, and France's franchise en base
    *  line under the total. On the confirmation only (never the 'ready' variant). Absent: the email is exactly as before. */
   receipt?: ReceiptFacts | null
+  /** delivery-1: a delivery order — the orange DELIVERY box (its time and address) replaces the collection box and the venue line.
+   *  `time` is the DELIVERY time ("HH:MM", ready + minutes) or null. Absent: exactly as before. */
+  delivery?: { time: string | null; address: string } | null
 }): { subject: string; html: string; text: string } {
   // Every time this email prints, in the truck's style (Phase 2B). GB: exactly the string passed in.
   params = {
@@ -361,7 +369,10 @@ export function formatConfirmationEmail(params: {
   // france-receipts-1: the receipt's own facts, on the confirmation only. Business details are typed by the operator: escaped here.
   const receipt = isReady ? null : (params.receipt ?? null)
   const escHtml = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-  const receiptNoHtml = receipt?.receiptNo ? ` · ${escHtml(receipt.receiptNo)}` : ''
+  // delivery-6 (16 December 2026): the receipt number is a small grey line at the BOTTOM of the receipt box, after the totals (it
+  // used to sit beside the order number: "ORDER #8 · RECEIPT NO. 126"). Same layout in every country; still in the email (France).
+  const receiptNoHtml = receipt?.receiptNo ? `
+    <p style="margin:10px 0 0;font-size:12px;color:#94a3b8">${escHtml(receipt.receiptNo)}</p>` : ''
   const soldAtHtml = receipt?.soldAt ? `<br><span style="font-size:12px;font-weight:400;letter-spacing:0;text-transform:none">${escHtml(receipt.soldAt)}</span>` : ''
   const franchiseRowHtml = receipt?.franchiseNote ? `<tr><td colspan="2" style="padding:4px 0;font-size:12px;color:#94a3b8">${escHtml(receipt.franchiseNote)}</td></tr>` : ''
   const businessHtml = receipt?.business.length ? `
@@ -408,6 +419,17 @@ export function formatConfirmationEmail(params: {
       </p>
     </div>` : ''
 
+  // delivery-1: the DELIVERY box ("Around {time}", "Delivering to {address}") in place of the collection box.
+  // delivery-4: neutral slate box (slate-50 / slate-200 / slate text); only the DELIVERY badge is the logo orange.
+  const dt = translatorFor(params.money.locale, 'delivery')
+  const deliveryTime = params.delivery?.time ? formatSlot(params.delivery.time, params.time) : null
+  const deliverySection = params.delivery && !isReady ? `
+    <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px 16px;margin-bottom:12px;text-align:center">
+      <span style="display:inline-block;background:${HATCHGRAB_LOGO_ORANGE_HEX};color:#ffffff;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:800;letter-spacing:0.06em">${dt('email.tag')}</span>
+      ${deliveryTime ? `<p style="margin:8px 0 0;font-size:17px;font-weight:800;color:#1e293b">${dt('email.around', { time: deliveryTime })}</p>` : ''}
+      <p style="margin:6px 0 0;font-size:14px;color:#475569">${escHtml(dt('email.deliveringTo', { address: params.delivery.address }))}</p>
+    </div>` : ''
+
   const notesSection = params.notes ? `
     <div style="margin-top:12px;padding:10px;background:#f8fafc;border-radius:8px;font-size:13px;color:#64748b">
       ${t.markup('confirmation.specialInstructions', { notes: params.notes, b: strong })}
@@ -416,7 +438,7 @@ export function formatConfirmationEmail(params: {
   // Collection venue — single line (matches the truck "new order" email format)
   // "Pier A Park, Hoboken, NJ 07030" when the event has a state; otherwise the same join as before (lib/event-address).
   const venueOneLine = eventAddressLine({ venueName: params.venueName, town: params.venueTown, region: params.venueRegion, postcode: params.venuePostcode }, params.addressFormat)
-  const collectionSection = venueOneLine
+  const collectionSection = venueOneLine && !params.delivery
     ? `<p style="margin:12px 0 0;font-size:14px;color:#475569">📍 ${venueOneLine}</p>`
     : ''
 
@@ -487,10 +509,10 @@ export function formatConfirmationEmail(params: {
         : t('confirmation.leadReceived')}</p>
   </div>
 
-  ${slotSection}
+  ${params.delivery ? deliverySection : slotSection}
 
   <div style="background:#f8fafc;border-radius:12px;padding:16px;margin-bottom:12px">
-    <p style="margin:0 0 10px;font-size:11px;color:#94a3b8;text-transform:uppercase;font-weight:700;letter-spacing:0.06em">${t('confirmation.orderNumber', { id: params.orderId })}${receiptNoHtml}${soldAtHtml}</p>
+    <p style="margin:0 0 10px;font-size:11px;color:#94a3b8;text-transform:uppercase;font-weight:700;letter-spacing:0.06em">${t('confirmation.orderNumber', { id: params.orderId })}${soldAtHtml}</p>
     <table style="width:100%;border-collapse:collapse;font-size:14px">
       ${orderLinesHtml}
       ${discountRow}
@@ -498,7 +520,7 @@ export function formatConfirmationEmail(params: {
         <td style="padding-top:10px;font-weight:800;font-size:15px">${t('confirmation.total')}</td>
         <td style="text-align:right;padding-top:10px;font-weight:800;font-size:15px">${formatMajor(params.total, params.money)}</td>
       </tr>${franchiseRowHtml || includedTaxRowHtml(params.charges, params.money)}
-    </table>
+    </table>${receiptNoHtml}
   </div>
 
   ${notesSection}
@@ -522,8 +544,7 @@ ${businessHtml}
     isReady
       ? t('confirmation.textTitleReady', ids)
       : params.autoAccepted ? t('confirmation.textTitleConfirmed', ids) : t('confirmation.textTitleReceived', ids),
-    receipt?.receiptNo ?? '',   // france-receipts-1: the receipt number and the date of sale under the title (each only when there is one)
-    receipt?.soldAt ?? '',
+    receipt?.soldAt ?? '',   // france-receipts-1: the date of sale under the title (delivery-6: the receipt number is after the totals)
     '',
     params.items.map(i => {
       const lines = [`${i.quantity}x ${i.name} — ${formatMajor(i.unit_price * i.quantity, params.money)}`]
@@ -533,15 +554,16 @@ ${businessHtml}
     }).join('\n'),
     params.deals.length ? params.deals.map(d => {
       const dSlotMods = d.slotModifiers || {}
-      const slotLabel = Object.entries(d.slots)
-        .filter(([, v]) => v)
-        .map(([cat, itemName]) => {
+      // deals-1: grouped as in the HTML part above.
+      const dPicks = groupDealPicks(d)
+      const slotLabel = dPicks
+        .map(({ key: cat, name, count }) => {
+          const itemName = count > 1 ? `${count}× ${name}` : name
           const mods = dSlotMods[cat] || []
           return mods.length ? `${itemName} (+ ${mods.map(m => m.name).join(', ')})` : itemName
         }).join(', ')
       const lines = [`🎁 ${d.name}: ${slotLabel}${d.price != null ? ` — ${formatMajor(d.price, params.money)}` : ''}`]
-      Object.entries(d.slots || {}).forEach(([cat, itemName]) => {
-        if (!itemName) return
+      dPicks.forEach(({ key: cat }) => {
         const mods = (d.slotModifiers || {})[cat] || []
         mods.forEach(m => lines.push(`  ↳ + ${m.name}${m.price > 0 ? ` +${formatMajor(m.price, params.money)}` : ''}`))
         const note = (d.slotNotes || {})[cat]
@@ -552,8 +574,11 @@ ${businessHtml}
     ...chargeTextLines(params.charges, params.money, true),   // france-vat-1: one tax line per rate
     t('confirmation.textTotal', { amount: formatMajor(params.total, params.money) }),
     ...(receipt?.franchiseNote ? [receipt.franchiseNote] : includedTaxTextLines(params.charges, params.money)),   // france-receipts-1
+    receipt?.receiptNo ?? '',   // delivery-6: the receipt number after the totals, as in the HTML part
     isReady
       ? `${t('confirmation.textReady')}${payNote.readySuffix}`
+      : params.delivery
+      ? [dt('email.tag'), deliveryTime ? dt('email.around', { time: deliveryTime }) : '', dt('email.deliveringTo', { address: params.delivery.address })].filter(Boolean).join(' · ')
       : params.slotAdjustedFrom && params.slot
       ? t('confirmation.textSlotUpdated', { time: params.slot, previous: params.slotAdjustedFrom })
       : params.autoAccepted && params.slot
@@ -567,7 +592,7 @@ ${businessHtml}
     // the HTML would have left the text part telling a paying customer to pay again — and the text part
     // is what a stripped-down or accessibility client renders.
     payNote.text,
-    venueOneLine ? `📍 ${venueOneLine}` : '',
+    venueOneLine && !params.delivery ? `📍 ${venueOneLine}` : '',
     (() => {
       const method = params.preferredContactMethod
       if (!method) return ''
@@ -589,6 +614,47 @@ ${businessHtml}
   ].filter(Boolean).join('\n')
 
   return { subject, html: withEmailDirection(params.money.locale, html), text }   // emails-i18n-1: RTL for ar/he/ur; LTR unchanged
+}
+
+const escDelivery = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+/** delivery-1: the operator email's DELIVERY block. */
+function deliveryOperatorHtml(d: { address: string; note: string | null }, locale: string | null | undefined): string {
+  const dt = translatorFor(locale, 'delivery')
+  // delivery-4: the same neutral slate box as the customer's, DELIVERY badge in the logo orange (was indigo #4338CA).
+  return `<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;margin:0 0 10px">
+            <p style="margin:0 0 8px"><span style="display:inline-block;background:${HATCHGRAB_LOGO_ORANGE_HEX};color:#ffffff;border-radius:6px;padding:3px 10px;font-size:13px;font-weight:800;letter-spacing:0.06em">${dt('email.operatorTag')}</span></p>
+            <p style="font-size:15px;margin:0;color:#334155"><strong>${escDelivery(dt('email.operatorTo', { address: d.address }))}</strong></p>
+            ${d.note ? `<p style="margin:8px 0 0;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:6px 8px">${escDelivery(dt('email.operatorNote', { note: d.note }))}</p>` : ''}
+            </div>`
+}
+function deliveryOperatorText(d: { address: string; note: string | null }, locale: string | null | undefined): string {
+  const dt = translatorFor(locale, 'delivery')
+  return [dt('email.operatorTag'), dt('email.operatorTo', { address: d.address }), d.note ? dt('email.operatorNote', { note: d.note }) : ''].filter(Boolean).join('\n')
+}
+
+/** delivery-1: "Order #{id} is on its way — {truck}". Sent after the "Out for delivery" undo window, only to an order with an email. */
+export function formatOnItsWayEmail(params: { orderId: string; truckName: string; address: string; viewUrl: string; money: MoneyFormat }): { subject: string; html: string; text: string } {
+  const dt = translatorFor(params.money.locale, 'delivery')
+  const t = emailT(params.money.locale)
+  const subject = dt('email.onItsWaySubject', { id: params.orderId, truck: params.truckName })
+  const html = `<!DOCTYPE html>
+<html${langAttrOf(params.money.locale)}>
+<body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:480px;margin:0 auto;padding:20px;color:#1e293b;background:#ffffff">
+  <div style="text-align:center;padding:20px 0 16px">
+    <div style="width:56px;height:56px;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:50%;margin:0 auto 12px;font-size:24px;line-height:56px">🛵</div>
+    <h1 style="font-size:22px;font-weight:800;margin:0 0 6px">${escDelivery(dt('email.onItsWayHeading'))}</h1>
+    <p style="color:#475569;margin:0;font-size:15px">${escDelivery(dt('email.onItsWayTo', { address: params.address }))}</p>
+  </div>
+  <div style="text-align:center;margin:8px 0 20px">
+    <a href="${params.viewUrl}" style="display:inline-block;background:${HATCHGRAB_LOGO_ORANGE_HEX};color:#ffffff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 22px">${escDelivery(dt('email.viewOrder'))}</a>
+  </div>
+  <p style="text-align:center;margin-top:20px;font-size:11px;color:#94a3b8">
+    ${t.markup('confirmation.poweredBy', { brand: chunks => `<a href="https://hatchgrab.com" style="color:${HATCHGRAB_LOGO_ORANGE_HEX};text-decoration:none;font-weight:700">${chunks}</a>` })}${privacyFooterHtml(t as never)}
+  </p>
+</body>
+</html>`
+  const text = [dt('email.onItsWayHeading'), dt('email.onItsWayTo', { address: params.address }), '', `${dt('email.viewOrder')}: ${params.viewUrl}`, '', t('common.poweredByText'), privacyFooterText(t as never)].join('\n')
+  return { subject, html: withEmailDirection(params.money.locale, html), text }
 }
 
 /**
@@ -623,6 +689,8 @@ export function formatNewOrderEmail(params: {
   money: MoneyFormat
   /** The truck's time settings (lib/truck-time.ts) — how its collection time reads (GB: as given). */
   time: TimeSettings
+  /** delivery-1: a delivery order — "DELIVERY" and the address (and the driver's note) at the top. Absent: exactly as before. */
+  delivery?: { address: string; note: string | null; time: string | null } | null
 }): { subject: string; html: string; text: string } {
   const { orderId, customerName, customerPhone, items, deals, total, notes,
           venueName, venueTown, venuePostcode, venueRegion, addressFormat, autoAccepted, money } = params
@@ -637,7 +705,10 @@ export function formatNewOrderEmail(params: {
             ${emailLogo(140)}
             <h2 style="color:${HATCHGRAB_LOGO_ORANGE_HEX};margin:0 0 12px">🔔 ${t('heading')}</h2>
             <p>${t.markup('from', { id: orderId, name: customerName, b: strong })}</p>
-            ${slot ? `<p style="font-size:16px"><strong>⏰ ${t('collection', { time: slot })}</strong></p>` : `<p>${t('asap')}</p>`}
+            ${params.delivery ? deliveryOperatorHtml(params.delivery, money.locale) : ''}
+            ${params.delivery && slot && params.delivery.time
+              ? `<p style="font-size:16px"><strong>⏰ ${escDelivery(translatorFor(money.locale, 'delivery')('email.operatorTime', { ready: slot, time: formatSlot(params.delivery.time, params.time) ?? params.delivery.time }))}</strong></p>`
+              : slot ? `<p style="font-size:16px"><strong>⏰ ${t('collection', { time: slot })}</strong></p>` : `<p>${t('asap')}</p>`}
             ${(venueName || venueTown) ? `<p>📍 ${eventAddressLine({ venueName, town: venueTown, region: venueRegion, postcode: venuePostcode }, addressFormat)}</p>` : ''}
             ${customerPhone ? `<p>📞 <a href="tel:${customerPhone}">${customerPhone}</a></p>` : ''}
             <table style="width:100%;border-collapse:collapse;font-size:14px;margin:12px 0">
@@ -655,7 +726,7 @@ export function formatNewOrderEmail(params: {
   const chargeText = chargeTextLines(params.charges, money)
   // ⚠️ Two hand-built lists stay here as they were: the venue ("The Green, Harnessville") and the charge lines
   // joined by ". " — a later phase can make them locale lists.
-  const text = t('text', {
+  const text = (params.delivery ? deliveryOperatorText(params.delivery, money.locale) + '\n' : '') + t('text', {
     id: orderId, name: customerName,
     withSlot: slot ? 'yes' : 'no', slot: slot ?? '',
     withVenue: (venueName || venueTown) ? 'yes' : 'no', venue: eventAddressLine({ venueName, town: venueTown, region: venueRegion }, addressFormat),

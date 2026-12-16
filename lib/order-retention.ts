@@ -31,11 +31,16 @@
 // message, the same 24 months as `contact_messages`. "Last message" is `enquiries.last_message_at`, which a trigger keeps at the newest
 // message (either direction, 20261123_inbox_1.sql); an enquiry with no message at all is aged by its own `created_at`. Deleting the
 // enquiry deletes the rest (on delete cascade). Bounded and idempotent like the rest.
+// delivery-2 (16 December 2026, docs/delivery-2-report.md; Google Maps Service Specific Terms §6.3.1): a delivery order whose location
+// came from GOOGLE (every country but GB) loses delivery_lat, delivery_lng AND delivery_distance_m 30 days after it was placed
+// (GOOGLE_POINT_RETENTION_DAYS) — the point is Google content, and the distance is worked out from it. GB orders (postcodes.io) keep
+// the 12-month rule above. Drafts carry no country, so theirs is read from the truck. Bounded and idempotent like the rest.
 // loyalty-1 (5 November 2026): and the loyalty tables past 12 months — old stamps, finished rewards and cards with no stamp for
 // 12 months (lib/loyalty/retention.ts says exactly what), so no loyalty row still ties an anonymised order to a customer.
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { purgeOldLoyalty, type LoyaltyPurgeResult } from '@/lib/loyalty/retention'
 import { blankLineNotes } from '@/lib/line-notes'   // france-notes-1
+import { POSTCODES_IO_COUNTRIES } from '@/lib/delivery/providers'   // delivery-2
 
 export const RETENTION_MONTHS = 12
 /** Work per run: bounded, so one run cannot outlive its timeout; the next day's run takes the rest. */
@@ -90,7 +95,11 @@ export function scrubDeals(deals: Json): { value: Json; changed: boolean } {
   return { value: changed ? value : deals, changed }
 }
 
-interface Row { order_key: string; customer_name?: string | null; customer_email?: string | null; customer_phone?: string | null; notes?: string | null; items?: Json; deals?: Json; line_notes?: Json }
+interface Row {
+  order_key: string; customer_name?: string | null; customer_email?: string | null; customer_phone?: string | null; notes?: string | null; items?: Json; deals?: Json; line_notes?: Json
+  /** delivery-1: the delivery address, the driver note and the postcode's point. */
+  delivery_address?: Json; delivery_note?: string | null; delivery_lat?: number | null; delivery_lng?: number | null
+}
 
 /** The NOTES half of a row's patch: the order note, and the line notes — in `line_notes` when the row has it, else inside items /
  *  deals. Empty when there is no note text left. france-privacy-1 (24 November 2026, docs/france-privacy-1-report.md): shared with
@@ -114,8 +123,61 @@ export function retentionPatch(row: Row, nameEmpty: '' | null): Record<string, u
   if (!blank(row.customer_name)) patch.customer_name = nameEmpty
   if (!blank(row.customer_email)) patch.customer_email = null
   if (!blank(row.customer_phone)) patch.customer_phone = null
+  // delivery-1 (15 December 2026): a delivery order's address, driver note and postcode point go too. The distance, charge and
+  // times stay — they hold nothing about the person.
+  if (row.delivery_address != null) patch.delivery_address = null
+  if (!blank(row.delivery_note)) patch.delivery_note = null
+  if (row.delivery_lat != null) patch.delivery_lat = null
+  if (row.delivery_lng != null) patch.delivery_lng = null
   Object.assign(patch, notesPatch(row))   // france-privacy-1: the notes half, shared with account deletion
   return Object.keys(patch).length ? patch : null
+}
+
+/** delivery-2: how long an order may keep a Google-sourced point and the distance worked out from it. */
+export const GOOGLE_POINT_RETENTION_DAYS = 30
+/** delivery-2: is this country's delivery point Google's (every country postcodes.io does not serve)? */
+export const googleSourcedCountry = (country: string | null | undefined): boolean =>
+  !!String(country ?? '').trim() && !POSTCODES_IO_COUNTRIES.includes(String(country).trim().toUpperCase())
+/** delivery-2: the patch that drops a Google-sourced point and distance, or null when there is none left. */
+export function googlePointPatch(row: { delivery_lat?: number | null; delivery_lng?: number | null; delivery_distance_m?: number | null }): Record<string, null> | null {
+  return row.delivery_lat != null || row.delivery_lng != null || row.delivery_distance_m != null
+    ? { delivery_lat: null, delivery_lng: null, delivery_distance_m: null }
+    : null
+}
+
+/** delivery-2: orders (by their own country) and drafts (by their truck's) placed before `cutoffIso` with a Google point or distance. */
+async function googlePointPass(supabase: SupabaseClient, table: 'orders' | 'order_drafts', cutoffIso: string, out: { cleared: number; failures: string[] }): Promise<void> {
+  let after: string | null = null
+  let seen = 0
+  const gbList = `(${POSTCODES_IO_COUNTRIES.map(c => `"${c}"`).join(',')})`
+  while (seen < RETENTION_MAX_PER_RUN) {
+    let q = supabase.from(table).select(table === 'orders' ? 'order_key, country' : 'order_key, truck_id')
+      .eq('order_type', 'delivery').lt('created_at', cutoffIso)
+      .or('delivery_lat.not.is.null,delivery_lng.not.is.null,delivery_distance_m.not.is.null')
+    if (table === 'orders') q = q.not('country', 'in', gbList)
+    if (after) q = q.gt('order_key', after)
+    const { data, error } = await q.order('order_key', { ascending: true }).limit(RETENTION_BATCH)
+    if (error) { out.failures.push(`${table} google points read: ${error.message}`); return }
+    const rows = (data || []) as Array<{ order_key: string; country?: string | null; truck_id?: string | null }>
+    if (!rows.length) return
+    seen += rows.length
+    let keys: string[]
+    if (table === 'orders') keys = rows.filter(r => googleSourcedCountry(r.country)).map(r => r.order_key)
+    else {
+      const truckIds = [...new Set(rows.map(r => r.truck_id).filter((x): x is string => !!x))]
+      const { data: trucks, error: tErr } = truckIds.length ? await supabase.from('trucks').select('id, country').in('id', truckIds) : { data: [], error: null }
+      if (tErr) { out.failures.push(`${table} google points trucks: ${tErr.message}`); return }
+      const google = new Set(((trucks || []) as Array<{ id: string; country: string | null }>).filter(t => googleSourcedCountry(t.country)).map(t => t.id))
+      keys = rows.filter(r => r.truck_id && google.has(r.truck_id)).map(r => r.order_key)
+    }
+    if (keys.length) {
+      const { error: wErr } = await supabase.from(table).update({ delivery_lat: null, delivery_lng: null, delivery_distance_m: null }).in('order_key', keys)
+      if (wErr) out.failures.push(`${table} google points: ${wErr.message}`)
+      else out.cleared += keys.length
+    }
+    after = rows[rows.length - 1].order_key
+    if (rows.length < RETENTION_BATCH) return
+  }
 }
 
 export interface RetentionResult {
@@ -125,10 +187,12 @@ export interface RetentionResult {
   enquiriesDeleted: number
   /** loyalty-1: stamps, finished rewards and idle cards past 12 months, deleted. */
   loyalty: LoyaltyPurgeResult
+  /** delivery-2: orders and drafts whose Google-sourced point and distance were dropped (30 days). */
+  googlePointsCleared: number
   failures: string[]
 }
 
-const COLS = 'order_key, created_at, customer_name, customer_email, customer_phone, notes, items, deals, line_notes'   // france-notes-1: + line_notes
+const COLS = 'order_key, created_at, customer_name, customer_email, customer_phone, notes, items, deals, line_notes, delivery_address, delivery_note, delivery_lat, delivery_lng'   // france-notes-1: + line_notes; delivery-1: + the delivery details
 
 /** One table's pass: page through the old rows that may still hold details, write each patch. */
 async function pass(supabase: SupabaseClient, table: 'orders' | 'order_drafts', cutoffIso: string, recheckFromIso: string, nameEmpty: '' | null,
@@ -137,7 +201,7 @@ async function pass(supabase: SupabaseClient, table: 'orders' | 'order_drafts', 
   while (out.examined < RETENTION_MAX_PER_RUN) {
     let q = supabase.from(table).select(COLS).lt('created_at', cutoffIso)
     // Only rows that may still hold something: a name, email, phone or note — or anything in the recheck window.
-    q = q.or(`customer_name.neq."",customer_email.not.is.null,customer_phone.not.is.null,notes.not.is.null,created_at.gte."${recheckFromIso}"`)
+    q = q.or(`customer_name.neq."",customer_email.not.is.null,customer_phone.not.is.null,notes.not.is.null,delivery_address.not.is.null,delivery_note.not.is.null,delivery_lat.not.is.null,created_at.gte."${recheckFromIso}"`)
     if (table === 'order_drafts') q = q.not('promoted_at', 'is', null)   // abandoned drafts are DELETED by purge_order_drafts
     if (after) q = q.gt('order_key', after)
     const { data, error } = await q.order('order_key', { ascending: true }).limit(RETENTION_BATCH)
@@ -224,8 +288,13 @@ export async function runOrderRetention(supabase: SupabaseClient, now: Date = ne
   const enquiriesDeleted = await deleteOldEnquiries(supabase, retentionCutoff(now, ENQUIRY_RETENTION_MONTHS).toISOString(), failures)
   // 6 · loyalty-1: the loyalty tables past 12 months
   const loyalty = await purgeOldLoyalty(supabase, cutoff.toISOString(), RETENTION_BATCH, RETENTION_MAX_PER_RUN, failures)
+  // 7 · delivery-2: Google-sourced delivery points and distances past 30 days (orders by their country, drafts by their truck's)
+  const gp = { cleared: 0, failures }
+  const googleCutoff = new Date(now.getTime() - GOOGLE_POINT_RETENTION_DAYS * 86400000).toISOString()
+  await googlePointPass(supabase, 'orders', googleCutoff, gp)
+  await googlePointPass(supabase, 'order_drafts', googleCutoff, gp)
   return {
     cutoff: cutoff.toISOString(), ordersExamined: o.examined, ordersCleared: o.cleared, draftsExamined: d.examined, draftsCleared: d.cleared,
-    draftsPurged, whatsappLogsDeleted, messagesDeleted, contactMessagesDeleted, enquiriesDeleted, loyalty, failures,
+    draftsPurged, whatsappLogsDeleted, messagesDeleted, contactMessagesDeleted, enquiriesDeleted, loyalty, googlePointsCleared: gp.cleared, failures,
   }
 }

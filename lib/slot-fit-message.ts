@@ -80,6 +80,8 @@ export function buildFitMessage(args: { slotLabel: string; why: FitWhy; catLabel
       }
     } else if (w.kind === 'kitchen') {
       lines.push(say('kitchen', { cap: String(w.cap), start: clock(w.startMins), end: clock(w.endMins), existing: String(w.existing), add: String(w.add) }, `Your kitchen cooks up to ${w.cap} items at a time. Between ${clock(w.startMins)} and ${clock(w.endMins)} it's already cooking ${w.existing}, and this order needs ${w.add} more.`))
+    } else if (w.byNow) {
+      lines.push(say('tooSoon', { cat: label(w.cat), slot: slotLabel }, `It\u2019s too late to start cooking ${label(w.cat)} for ${slotLabel}.`))
     } else {
       lines.push(say('beforeOpen', { cat: label(w.cat), slot: slotLabel }, `${label(w.cat)} for ${slotLabel} would need to start cooking before your event opens.`))
     }

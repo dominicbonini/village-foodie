@@ -2,6 +2,7 @@
 // Returns live orders for a truck dashboard session
 // Verified by dashboard_token + PIN
 
+import { deliveryGate, openDeliveryCount, DELIVERY_EVENT_COLUMNS } from '@/lib/delivery/server'   // delivery-1
 import { NextRequest, NextResponse } from 'next/server'
 import { planBlocks, type PlanBlocks } from '@/lib/plans'
 import { getPlanCatalog } from '@/lib/plans-server'
@@ -966,6 +967,30 @@ export async function GET(req: NextRequest) {
     console.error('[dashboard] charge rules unavailable — client-side totals fall back to food only:', e instanceof Error ? e.message : e)
   }
 
+  // delivery-1: what the dashboard needs for delivery — only for a truck that has delivery switched on, so every other response is
+  // unchanged. The selected event's own switch and postcode, read on their own (a separate, tolerant read — never part of the
+  // events select above). `phone` = phone delivery orders allowed now; `online` = customers can order delivery now.
+  let deliveryCtx: Record<string, unknown> | null = null
+  // delivery-2: how a delivery address and distance read for this truck's country (its address format and unit) — sent with
+  // delivery switched on even when it can't take new orders now, so open delivery orders still read the country's way.
+  let deliveryDisplay: { unit: 'miles' | 'km'; format: string } | null = null
+  if ((truck as { delivery_on?: boolean }).delivery_on === true) {
+    try {
+      const evId = (selectedEvent as { id?: string } | null)?.id ?? null
+      const { data: dEv } = evId ? await supabase.from('truck_events').select(DELIVERY_EVENT_COLUMNS).eq('id', evId).maybeSingle() : { data: null }
+      const gate = await deliveryGate(supabase, truck, await getPlanCatalog(), dEv, { cardReady: stripeChargesEnabled === true && !(truck as { online_payments_paused_at?: string | null }).online_payments_paused_at })
+      if (gate.truckLevel) deliveryCtx = {
+        phone: gate.phone, online: gate.online, event_id: dEv?.id ?? null, event_off: dEv?.delivery_off === true,
+        card_ready: gate.cardReady, unit: gate.distanceUnit, open: await openDeliveryCount(supabase, truck.id, dEv?.id ?? null),
+        // delivery-2: the address format (the phone panel's fields, the card's lines) and how this country checks.
+        format: gate.format.key, check: gate.check,
+      }
+      deliveryDisplay = { unit: gate.distanceUnit, format: gate.format.key }
+    } catch (e) {
+      console.error('[dashboard] delivery context unavailable:', e instanceof Error ? e.message : e)
+    }
+  }
+
   return NextResponse.json({
     currentUserName,
     userRole,
@@ -1016,6 +1041,8 @@ export async function GET(req: NextRequest) {
       // { phoneCountry, short_name, phone_example } — never the settings row (Phase 2C).
       phone: truckPhone,
       ...(chargeRules ? { charge_rules: chargeRules } : {}),
+      ...(deliveryCtx ? { delivery: deliveryCtx } : {}),   // delivery-1
+      ...(deliveryDisplay ? { delivery_display: deliveryDisplay } : {}),   // delivery-2
       // france-receipts-1: the truck's address format, for the printed receipt's registered address (lib/receipt.ts) — only when the
       // truck has one, so every other dashboard response is unchanged.
       ...(truck.registered_address ? { address_format: await addressFormatForTruck(truck) } : {}),

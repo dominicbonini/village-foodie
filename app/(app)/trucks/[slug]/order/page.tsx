@@ -11,8 +11,8 @@ import { DemoGetStarted } from '@/components/DemoGetStarted'
 import { addDemoWalkOrder } from '@/lib/demo-board-build'
 import '@/lib/i18n/catalog/demoWalk'
 import '@/lib/i18n/catalog/demo'
-import { getBundleSlotCategories as getSlotCats, calculateDealOriginalPrice as calcOrigPrice } from '@/lib/deal-utils'
 import { DealsModal } from '@/components/dashboard/DealsModal'
+import { groupDealPicks, uiSlotsOf, maxDealsFromBasket, type ClientDealSlot } from '@/lib/deal-slots'   // deals-1
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
@@ -53,6 +53,11 @@ import { demoBannerLabel } from '@/lib/demo-banner'
 import { errorText, type CustomerErrorParams } from '@/lib/i18n/customer-errors'
 import '@/lib/i18n/catalog/order'
 import '@/lib/i18n/catalog/errorsCustomer'
+import '@/lib/i18n/catalog/deals'
+// delivery-1; delivery-2: the address format's field labels
+import '@/lib/i18n/catalog/delivery'
+import '@/lib/i18n/catalog/address'
+import { deliveryFeeFor, minimumShortfall, freeDeliveryShortfall, windowHasRoom, deliveryTimeFor, formatPostcode, addressOf, addressLines, type DeliveryAddress } from '@/lib/delivery/rules'
 import { dietaryLabel } from '@/lib/dietary-label'
 import { kitchenNames } from '@/lib/allergen-kitchen'   // allergen-kitchen-1: "Allergens handled in this kitchen", as the customer reads it
 import { allergenLabel } from '@/lib/allergen-label'   // france-1: a stored allergen label in the page's language (English: as stored)   // languages-1: a stored dietary tag in the truck's language
@@ -61,7 +66,7 @@ import { HatchGrabWordmark } from '@/components/brand/HatchGrabWordmark'
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 interface MenuItem {
-  name: string; description?: string; price: number; available?: boolean; category: string; subcategory_id?: string | null; stock_remaining?: number | null; stock_bound?: 'item' | 'category' | null; item_remaining?: number | null; category_remaining?: number | null; image?: string | null; photo_url?: string | null; allergens?: string[]; dietary?: string[]; spiciness?: number | null; modifierGroups?: ModifierGroup[]; preorderLabel?: string | null; preorderState?: 'before' | 'closed_pending' | 'not_open_yet' | null
+  name: string; description?: string; price: number; available?: boolean; category: string; category_id?: string | null; subcategory_id?: string | null; stock_remaining?: number | null; stock_bound?: 'item' | 'category' | null; item_remaining?: number | null; category_remaining?: number | null; image?: string | null; photo_url?: string | null; allergens?: string[]; dietary?: string[]; spiciness?: number | null; modifierGroups?: ModifierGroup[]; preorderLabel?: string | null; preorderState?: 'before' | 'closed_pending' | 'not_open_yet' | null
 }
 interface UpsellRule {
   id: string; trigger_category: string; suggest_category: string; max_suggestions: number; show_at_checkout: boolean
@@ -75,6 +80,8 @@ interface Bundle {
   slot_1_category: string | null; slot_2_category: string | null
   slot_3_category: string | null; slot_4_category: string | null
   slot_5_category: string | null; slot_6_category: string | null
+  /** deals-1: the deal's slots (quantity + choices), from /api/menu — every deal since deals-1b. */
+  deal_slots?: ClientDealSlot[]
 }
 interface DiscountCode { code: string; type: 'pct' | 'fixed'; value: number; active: boolean }
 interface ModifierOption { id: string; name: string; price_adjustment: number; available?: boolean; allergens?: string[]; dietary?: string[]; stock_count?: number | null }
@@ -95,7 +102,10 @@ interface TruckData { id: string; name: string; logo: string | null; mode: 'vill
   pay_at_hatch_on?: boolean
   /** Phase 3 screens: the checkout rules /api/menu sends ONLY when tax is added at checkout, tips are on or a
    *  service fee applies — never for a UK truck, so every branch that reads it is dead there. */
-  checkout?: CheckoutRules }
+  checkout?: CheckoutRules
+  /** delivery-1: present ONLY when delivery is offered at truck level (switched on, plan, country, area, card payments) — from
+   *  /api/menu. Absent ⇒ the page never asks about delivery and is exactly as before. */
+  delivery?: { mins: number } }
 interface EventData {
   id: string            // truck_events.id — the event the customer is ordering against
   date: string          // dd/mm/yyyy
@@ -139,8 +149,8 @@ function calcDealOriginalPrice(deal: AppliedDeal, menuItems: MenuItem[]): number
   if (deal.bundle.original_price !== null && deal.bundle.original_price > 0) {
     return deal.bundle.original_price
   }
-  // Otherwise use shared utility to calculate from slots
-  return calcOrigPrice(deal.slots, menuItems)
+  // Otherwise calculate from the chosen items (delivery-3: lib/order-calculations.ts, the copy this page already imports; lib/deal-utils.ts removed)
+  return calculateDealOriginalPrice(deal.slots, menuItems)
 }
 
 // ── 🔴 STRIPE.JS, LOADED FROM STRIPE'S OWN CDN. NOT AN npm PACKAGE, AND NOT BY CHOICE. ─────────────
@@ -383,6 +393,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   // Every price on this page is the TRUCK's (nothing here is an order yet) — /api/menu's truck.money.
   const amount = (major: number) => formatMajorOrBare(major, truck?.money, 'order page')
   const amountMinor = (minor: number) => formatMinorOrBare(minor, truck?.money, 'order page')
+  // delivery-1: a whole amount without its pennies ("free from £25", "£15 minimum order").
+  const shortMinor = (minor: number) => (minor % 100 === 0 ? amountMinor(minor).replace(/[.,]00(?=\D*$)/, '') : amountMinor(minor))
   // CUSTOMER-FACING name — the stored name minus any trailing "(code)". A demo truck is stored as
   // "Demo Kitchen (ce1kh2)" so concurrent demos stay tellable apart in admin and in the DB; the code is
   // meaningless to a customer and reads as a serial number on a business. Display only — nothing here
@@ -508,6 +520,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   /** The server's lines for the in-memory confirmation — set only when the response carries some. */
   const [submittedCharges, setSubmittedCharges] = useState<ChargeLineSource | null>(null)
   const [submittedTotal, setSubmittedTotal] = useState<number | null>(null)
+  // delivery-5: the delivery an in-memory confirmation shows (the pay-at-truck path never reaches ?confirm=, which reads it from the server)
+  const [submittedDelivery, setSubmittedDelivery] = useState<{ address: DeliveryAddress; lines: null; mins: number; out: false } | null>(null)
   /** Set when the order was placed but the card step could not start. NEVER silent — see the confirmation. */
   const [cardFallbackNotice, setCardFallbackNotice] = useState(false)
   const [submittedOrderId, setSubmittedOrderId] = useState<string | null>(null)
@@ -762,6 +776,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   useTruckLocale(pageTs.locale)
   // 🔴 THE WORDS (Language Phase 1a): messages/en-GB.json `order`, and `errorsCustomer` for a server refusal's code.
   const tOrder = useT('order')
+  const tDeals = useT('deals')   // deals-1
   // order-page-1: the formules' chip and heading — the language's existing word for them (`order.mealDeals`, e.g. "🎁
   // Formules" in French) without its leading emoji, so it reads like every other category ("FORMULES"). No new words.
   const formulesLabel = tOrder('mealDeals').replace(/^[^\p{L}\p{N}]+/u, '')
@@ -792,6 +807,152 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   const [confirmError, setConfirmError] = useState<string | null>(null)
 
   const selectedSlot = slotHour && slotMinute ? `${slotHour}:${slotMinute}` : ''
+
+  // ── delivery-1 (15 Dec 2026): PICKUP OR DELIVERY ──────────────────────────────────────────────────────────────────────
+  // Only when /api/menu says delivery is offered at truck level AND /api/delivery/check says so for the chosen event (its own
+  // switch, its postcode, not private). Otherwise none of this renders and the page is exactly as before. The customer's choice
+  // (and the postcode they checked) is kept in sessionStorage per truck + event; the basket is never touched by it.
+  // The server is the authority: /api/orders/submit re-checks the area, the minimum and the half-hour on every order.
+  const tD = useT('delivery')
+  // delivery-2: how this country checks ('postcode' | 'postcodeThenAddress' | 'address'), the fields its addresses have (the format's
+  // order, labels and region list — sent by /api/delivery/check, so this page never loads the address formats) and its postal word.
+  type DelivField = { key: 'street' | 'flat' | 'locality' | 'region'; required: boolean; label: string | null; options: { code: string; name: string }[] | null }
+  type DeliveryTerms = {
+    feeMinor: number; freeFromMinor: number | null; minOrderMinor: number | null; mins: number; maxPer30: number | null
+    check: 'postcode' | 'postcodeThenAddress' | 'address'; fields: DelivField[]; postalLabel: 'postcode' | 'eircode' | 'zip' | 'postalCode'
+    /** delivery-4: TESTING ONLY — the server takes this delivery order paid at the truck (the test truck, never in production). */
+    payAtTruck: boolean
+    /** delivery-5: the UK address format (its own field order and labels); every other format keeps its own. */
+    gb: boolean
+  }
+  const termsOf = (d: Record<string, unknown>): DeliveryTerms => ({
+    feeMinor: Number(d.feeMinor ?? 0) || 0,
+    freeFromMinor: typeof d.freeFromMinor === 'number' ? d.freeFromMinor : null,
+    minOrderMinor: typeof d.minOrderMinor === 'number' ? d.minOrderMinor : null,
+    mins: Number(d.mins ?? 0) || 0,
+    maxPer30: typeof d.maxPer30 === 'number' ? d.maxPer30 : null,
+    check: d.check === 'address' || d.check === 'postcodeThenAddress' ? d.check : 'postcode',
+    fields: Array.isArray(d.fields) ? d.fields as DelivField[] : [],
+    postalLabel: d.postalLabel === 'eircode' || d.postalLabel === 'zip' || d.postalLabel === 'postalCode' ? d.postalLabel : 'postcode',
+    payAtTruck: d.payAtTruck === true,
+    gb: d.format === 'gb',
+  })
+  const tAddr = useT('address')
+  const [deliveryOffer, setDeliveryOffer] = useState<{ eventId: string; status: 'offered' | 'event_off'; terms: DeliveryTerms } | null>(null)
+  const [deliveryWindows, setDeliveryWindows] = useState<{ counts: Record<string, number>; maxPer30: number | null; mins: number; lastReadyMins: number | null } | null>(null)
+  const [delivMode, setDelivMode] = useState<'pickup' | 'delivery'>('pickup')
+  const [delivPostcode, setDelivPostcode] = useState<string | null>(null)   // a postcode the check said is inside the area
+  const [delivStreet, setDelivStreet] = useState('')
+  const [delivFlat, setDelivFlat] = useState('')
+  const [delivTown, setDelivTown] = useState('')
+  const [delivRegion, setDelivRegion] = useState('')   // delivery-2: where the format has a region (a US state, an emirate)
+  // delivery-2: the FULL address checked at checkout (a 'postcodeThenAddress' country): null until checked; the fingerprint it was for.
+  const [delivAddrCheck, setDelivAddrCheck] = useState<{ key: string; result: 'inside' | 'outside' | 'not_found' | 'unavailable' } | null>(null)
+  const [delivNote, setDelivNote] = useState('')
+  const [delivSheetOpen, setDelivSheetOpen] = useState(false)
+  const [delivSheetMode, setDelivSheetMode] = useState<'pickup' | 'delivery'>('pickup')
+  const [delivInput, setDelivInput] = useState('')
+  const [delivChecking, setDelivChecking] = useState(false)
+  const [delivResult, setDelivResult] = useState<{ result: 'inside' | 'outside' | 'not_found' | 'unavailable'; postcode: string; town: string | null; address?: { street: string; town: string; region: string } | null } | null>(null)
+  // delivery-2: the sheet's address boxes, for a country that checks by address (no postal code is asked there).
+  const [delivSheetAddr, setDelivSheetAddr] = useState<{ street: string; town: string; region: string }>({ street: '', town: '', region: '' })
+  const deliveryStoreKey = event?.id ? `hg-delivery:${slug}:${event.id}` : null
+  const truckDeliveryHint = truck?.delivery ?? null
+  useEffect(() => {
+    if (confirmOrderKey || !truckDeliveryHint || !event?.id || event.is_private) return
+    const eventId = event.id
+    const storeKey = `hg-delivery:${slug}:${eventId}`
+    let cancelled = false
+    fetch('/api/delivery/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ truck: slug, eventId }) })
+      .then(r => (r.ok ? r.json() : null))
+      .then((d: Record<string, unknown> | null) => {
+        if (cancelled) return
+        if (d && (d.status === 'offered' || d.status === 'event_off')) {
+          setDeliveryOffer({ eventId, status: d.status, terms: termsOf(d) })
+          // The choice made earlier in this tab for this truck and event (pickup by default).
+          let saved: { mode?: string; postcode?: string; town?: string; street?: string; region?: string } | null = null
+          try { saved = JSON.parse(sessionStorage.getItem(storeKey) || 'null') } catch { saved = null }
+          if (d.status === 'offered' && saved?.mode === 'delivery' && saved.postcode) {
+            setDelivMode('delivery'); setDelivPostcode(saved.postcode); setDelivTown(t => t || saved?.town || '')
+            if (saved.street) setDelivStreet(v => v || saved?.street || '')
+            if (saved.region) setDelivRegion(v => v || saved?.region || '')
+          } else { setDelivMode('pickup'); setDelivPostcode(null) }
+        } else { setDeliveryOffer(null); setDelivMode('pickup'); setDelivPostcode(null) }
+      })
+      .catch(() => { if (!cancelled) setDeliveryOffer(null) })
+    return () => { cancelled = true }
+  }, [confirmOrderKey, !!truckDeliveryHint, event?.id, event?.is_private, slug]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!deliveryStoreKey || !deliveryOffer) return
+    // delivery-2: an 'address' country keeps the checked street and region too (its "postcode" is the address's own line).
+    const byAddr = deliveryOffer.terms.check === 'address'
+    try { sessionStorage.setItem(deliveryStoreKey, JSON.stringify({ mode: delivMode, postcode: delivPostcode, town: delivTown, ...(byAddr ? { street: delivStreet, region: delivRegion } : {}) })) } catch { /* private mode: the choice lasts for this page only */ }
+  }, [deliveryStoreKey, deliveryOffer, delivMode, delivPostcode, delivTown, delivStreet, delivRegion])
+  const delivOffer = deliveryOffer && event && deliveryOffer.eventId === event.id ? deliveryOffer : null
+  const delivOffered = delivOffer?.status === 'offered'
+  // DELIVERY IS ON for this basket: offered here, chosen, and a postcode checked inside the area.
+  const delivOn = !!(delivOffered && delivMode === 'delivery' && delivPostcode)
+  const delivTerms = delivOffer?.terms ?? null
+  const openDeliverySheet = () => {
+    setDelivSheetMode(delivOffered ? delivMode : 'pickup')
+    setDelivInput(delivTerms?.check === 'address' ? '' : (delivPostcode ?? ''))
+    setDelivSheetAddr({ street: delivStreet, town: delivTown, region: delivRegion })
+    setDelivResult(delivPostcode ? { result: 'inside', postcode: delivTerms?.check === 'address' ? '' : delivPostcode, town: null, address: delivTerms?.check === 'address' ? { street: delivStreet, town: delivTown, region: delivRegion } : null } : null)
+    setDelivSheetOpen(true)
+  }
+  // delivery-2: an 'address' country checks the address boxes; every other checks the postal code.
+  const sheetByAddress = delivTerms?.check === 'address'
+  const sheetRegionField = delivTerms?.fields.find(f => f.key === 'region') ?? null
+  const sheetAddrReady = !!delivSheetAddr.street.trim() && !!delivSheetAddr.town.trim() && (!sheetRegionField?.required || !!delivSheetAddr.region.trim())
+  const runDeliveryCheck = async () => {
+    if (!event?.id || (sheetByAddress ? !sheetAddrReady : !delivInput.trim())) return
+    const eventId = event.id
+    setDelivChecking(true)
+    try {
+      const r = await fetch('/api/delivery/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sheetByAddress ? { truck: slug, eventId, address: delivSheetAddr } : { truck: slug, eventId, postcode: delivInput }) })
+      const d: Record<string, unknown> | null = await r.json().catch(() => null)
+      if (d?.status === 'offered' && typeof d.result === 'string') {
+        setDeliveryOffer({ eventId, status: 'offered', terms: termsOf(d) })
+        const a = d.address && typeof d.address === 'object' ? d.address as { street: string; town: string; region: string } : null
+        setDelivResult({ result: d.result as 'inside' | 'outside' | 'not_found' | 'unavailable', postcode: typeof d.postcode === 'string' ? d.postcode : formatPostcode(delivInput), town: typeof d.town === 'string' ? d.town : null, address: a })
+      } else if (d?.status === 'event_off') {
+        setDeliveryOffer({ eventId, status: 'event_off', terms: termsOf(d) }); setDelivResult(null); setDelivSheetMode('pickup'); setDelivMode('pickup')
+      } else if (d?.status === 'not_offered') {
+        setDeliveryOffer(null); setDelivResult(null); setDelivMode('pickup'); setDelivPostcode(null); setDelivSheetOpen(false)
+      } else {
+        setDelivResult({ result: 'unavailable', postcode: formatPostcode(delivInput), town: null })
+      }
+    } catch { setDelivResult({ result: 'unavailable', postcode: formatPostcode(delivInput), town: null }) }
+    finally { setDelivChecking(false) }
+  }
+  const closeDeliverySheet = () => {
+    if (delivSheetMode === 'pickup') { setDelivMode('pickup') }
+    else if (delivResult?.result === 'inside' && sheetByAddress) {
+      // delivery-2: an 'address' country — the checked address becomes the checkout's address; the button shows its street.
+      setDelivStreet(delivSheetAddr.street.trim()); setDelivTown(delivSheetAddr.town.trim()); setDelivRegion(delivSheetAddr.region.trim())
+      setDelivPostcode(delivSheetAddr.street.trim()); setDelivMode('delivery'); setPayByCard(true)
+    }
+    else if (delivResult?.result === 'inside') {
+      // A new postcode: the town is pre-filled from the lookup (the customer can change it). The basket is kept.
+      if (delivResult.postcode !== delivPostcode) { setDelivTown(delivResult.town ?? ''); setDelivAddrCheck(null) }
+      setDelivPostcode(delivResult.postcode); setDelivMode('delivery'); setPayByCard(true)
+    }
+    setDelivSheetOpen(false)
+  }
+  // delivery-2: a 'postcodeThenAddress' country checks the FULL address at checkout too (the postal code covers too wide an area to
+  // decide alone) — when the street, the town and a required region are in. The server checks it again on submit.
+  const checkFullAddress = async () => {
+    if (!event?.id || delivTerms?.check !== 'postcodeThenAddress' || !delivPostcode) return
+    const regionReq = !!delivTerms.fields.find(f => f.key === 'region')?.required
+    if (!delivStreet.trim() || !delivTown.trim() || (regionReq && !delivRegion.trim())) return
+    const key = [delivStreet, delivTown, delivRegion, delivPostcode].map(x => String(x ?? '').trim().toLowerCase()).join('|')
+    if (delivAddrCheck?.key === key) return
+    try {
+      const r = await fetch('/api/delivery/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ truck: slug, eventId: event.id, postcode: delivPostcode, address: { street: delivStreet, town: delivTown, region: delivRegion } }) })
+      const d: Record<string, unknown> | null = await r.json().catch(() => null)
+      if (d?.status === 'offered' && typeof d.result === 'string') setDelivAddrCheck({ key, result: d.result as 'inside' | 'outside' | 'not_found' | 'unavailable' })
+    } catch { /* the server checks it on submit */ }
+  }
 
   // 🔴 THE BACKUP PICKER'S TIMES — straight from the ONE grid function the server uses (generateCollectionTimes,
   // lib/slot-generation.ts): the event's start, start + interval, … to its end, at the SELECTED EVENT'S interval
@@ -836,6 +997,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       setQueueByCat(data.queueByCat || {})
       setServerCatConfigs(data.catConfigs || {})
       setCapacityInputs(data.capacityInputs ?? null)
+      setDeliveryWindows(data.deliveryWindows ?? null)   // delivery-1: absent unless the truck has delivery on
       if (data.tz) setSlotsTz(data.tz) // the truck's zone for live ASAP/isSlotPast
       // asapSlot is no longer cached here — it's derived live from availableSlots + the tick (below).
     } catch { setAvailableSlots([]) }
@@ -1495,11 +1657,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   // ── Deals ───────────────────────────────────────────────────────────────────
   const maxDealsApplicable = (bundle: Bundle) => {
     if (!menu) return 0
-    const slots = getSlotCats(bundle)
-    if (!slots.length) return 0
-    return Math.min(...slots.map((cat: string) =>
-      basket.filter(b => b.menuItem.category === cat).reduce((s, b) => s + b.quantity, 0)
-    ))
+    // deals-1 / deals-1b: every deal needs each slot's QUANTITY from its own choices.
+    return maxDealsFromBasket(uiSlotsOf(bundle), basket.map(b => ({ name: b.menuItem.name, quantity: b.quantity })), menu.items)
   }
 
   const dealsApplied = (bundle: Bundle) => appliedDeals.filter(d => d.bundle.name === bundle.name).length
@@ -1525,8 +1684,6 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     setAppliedDeals(prev => prev.filter((_, idx) => idx !== i))
   }
 
-
-  const getSlotOptions = (cat: string) => basket.filter(b => b.menuItem.category === cat).map(b => b.menuItem)
 
   // ── Totals ──────────────────────────────────────────────────────────────────
   const { itemsTotal, dealsTotal, dealSavings, subtotal, discountAmt, total } = useMemo(() => {
@@ -1580,8 +1737,14 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     channel: cardChosen ? 'online_card' : 'online_pay_at_truck',
     tip: showTip ? tipChoice : null,
     foodParts: pageFoodParts,
+    ...(delivOn ? { deliveryMinor: deliveryFeeFor(foodMinor, delivTerms!) } : {}),
   }) : null
-  const grandTotal = pageCharges ? pageCharges.totalMinor / 10 ** minorDp : total
+  // delivery-1: the delivery charge (0 at or over free-from) on the food after discounts; the minimum on the same figure. Both
+  // from lib/delivery/rules.ts, the function the server runs. Nothing changes for a pickup basket.
+  const deliveryFeeMinor = delivOn && delivTerms ? deliveryFeeFor(foodMinor, delivTerms) : 0
+  const delivMinShort = delivOn && delivTerms ? minimumShortfall(foodMinor, delivTerms) : 0
+  const delivFreeShort = delivOn && delivTerms ? freeDeliveryShortfall(foodMinor, delivTerms) : null
+  const grandTotal = pageCharges ? pageCharges.totalMinor / 10 ** minorDp : (delivOn ? total + deliveryFeeMinor / 10 ** minorDp : total)
 
   const hasItems = basket.length > 0 || appliedDeals.length > 0
   const totalItems = basket.reduce((s, b) => s + b.quantity, 0)
@@ -1624,14 +1787,11 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
             <span className="font-semibold uppercase tracking-wide text-slate-500">🎁 {deal.bundle.name}</span>
             <span className="text-slate-700 font-medium">{amount(deal.bundle.bundle_price)}</span>
           </div>
-          {Object.keys(deal.slots).sort().map(slotKey => {
-            const itemName = deal.slots[slotKey]
-            if (!itemName) return null
-            const mods = deal.slotModifiers?.[slotKey] || []
-            const note = deal.slotNotes?.[slotKey]
+          {/* deals-1: a slot's repeated picks once, with their count; a single pick reads exactly as before. */}
+          {groupDealPicks(deal).map(({ key: slotKey, name: itemName, count, mods, note }) => {
             return (
               <div key={slotKey}>
-                <div className="pl-3 text-xs text-slate-600">{itemName}</div>
+                <div className="pl-3 text-xs text-slate-600">{count > 1 ? tDeals('autoFilled', { dish: itemName, n: String(count) }) : itemName}</div>
                 {mods.map(m => (
                   <div key={m.name} className="flex justify-between pl-6 text-[10px] text-slate-400">
                     <span>{m.name}</span>
@@ -1686,6 +1846,17 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         </div>
       )}
       </>)}
+      {/* delivery-1: Food, then the delivery charge ("Free" at or over free-from), before the total. */}
+      {delivOn && !pageCharges && (
+        <div className="flex justify-between text-xs border-t border-slate-200 pt-1.5" data-delivery-food>
+          <span className="text-slate-500">{tD('food')}</span><span className="text-slate-700 font-medium">{amount(total)}</span>
+        </div>
+      )}
+      {delivOn && (!pageCharges || deliveryFeeMinor === 0) && (
+        <div className="flex justify-between text-xs" data-delivery-fee>
+          <span className="text-slate-500">{tD('delivery')}</span><span className="text-slate-700 font-medium">{deliveryFeeMinor > 0 ? amountMinor(deliveryFeeMinor) : tD('free')}</span>
+        </div>
+      )}
       {/* Phase 3 screens: Subtotal, tax, fee and tip — nothing for a UK truck. */}
       {foldCharges
         ? <FoldedChargeRows charges={pageCharges?.snapshot} amount={amount} expanded={chargesExpanded} onToggle={() => setChargesExpanded(e => !e)} />
@@ -2000,6 +2171,30 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     }
   }, [customerAsapTime]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // ── delivery-1: DELIVERY TIMES ─────────────────────────────────────────────────────────────────────────────────────
+  // A slot is still the KITCHEN READY time; the customer sees ready + the delivery minutes. A slot whose delivery half-hour is full
+  // (online + phone delivery orders, /api/slots' counts) or that is after end − delivery minutes is not offered.
+  const delivMinsNow = delivTerms?.mins ?? deliveryWindows?.mins ?? 0
+  const delivAt = (slot: string | null) => (slot ? deliveryTimeFor(slot, delivMinsNow) : null)
+  const delivSlotOk = (slot: string): boolean => {
+    if (!delivOn) return true
+    const w = deliveryWindows
+    if (w?.lastReadyMins != null && evMins(slot) > w.lastReadyMins) return false
+    const maxPer30 = w ? w.maxPer30 : (delivTerms?.maxPer30 ?? null)
+    return windowHasRoom(slot, { mins: delivMinsNow, maxPer30 }, w?.counts ?? {})
+  }
+  const delivAsapReady: string | null = (() => {
+    if (!delivOn) return null
+    const base = backwardAsap || asapSlot || customerAsapTime || backupTimes[0] || null
+    if (!base) return null
+    if (delivSlotOk(base)) return base
+    // The next kitchen slot whose delivery half-hour has room (the server walks ASAP the same way when it books).
+    return availableSlots
+      .filter(sl => !isSlotPast(sl, eventTz, eventDateIso, event) && !sl.too_soon && !sl.is_grace && evMins(sl.collection_time) > evMins(base) && !unfittableSlots.has(sl.collection_time))
+      .map(sl => sl.collection_time)
+      .find(delivSlotOk) ?? null
+  })()
+
   // ── Submit ──────────────────────────────────────────────────────────────────
   // Light, permissive contact-format validation (Part B). Email stays REQUIRED; phone stays
   // OPTIONAL (we don't send SMS, so requiring it is friction for data we can't act on). We only
@@ -2011,6 +2206,16 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   const pagePhone = truck?.phone ?? null
   const emailValid = isValidEmail(email)
   const phoneValid = phone.trim() === '' || !pagePhone || isPlausiblePhone(phone, pagePhone.phoneCountry, pagePhone.phoneCheck)
+  // delivery-1: a delivery order needs the street, the town, a phone number and the minimum.
+  // delivery-2: + a region where the format requires one; and in a 'postcodeThenAddress' country, a full address the checkout's own
+  // check found outside the area (or couldn't find) waits — the server checks it again either way.
+  const delivRegionField = delivTerms?.fields.find(f => f.key === 'region') ?? null
+  const delivRegionRequired = !!delivRegionField?.required
+  const delivLocalityLabel = delivTerms?.fields.find(f => f.key === 'locality')?.label ?? 'area'
+  const delivTownLabel = tD(`townLabel.${delivLocalityLabel}` as never)
+  const delivAddrKey = [delivStreet, delivTown, delivRegion, delivPostcode].map(x => String(x ?? '').trim().toLowerCase()).join('|')
+  const delivAddrBlocked = delivTerms?.check === 'postcodeThenAddress' && delivAddrCheck?.key === delivAddrKey && (delivAddrCheck.result === 'outside' || delivAddrCheck.result === 'not_found')
+  const delivDetailsOk = !delivOn || (!!delivStreet.trim() && !!delivTown.trim() && (!delivRegionRequired || !!delivRegion.trim()) && !!phone.trim() && delivMinShort === 0 && !delivAddrBlocked)
   // Inline-error visibility: only nag once the field has invalid CONTENT (never on empty).
   const emailError = email.trim() !== '' && !emailValid
   const phoneError = phone.trim() !== '' && !phoneValid
@@ -2211,7 +2416,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   // quantity, every deal, the slot, the discount code and the total.
   // ⚠️ Deliberately built from the same values the submit body sends, so it cannot describe a basket
   // different from the one the server would price.
-  const basketFingerprint = useMemo(() => JSON.stringify({
+  const delivFingerprint = delivOn ? JSON.stringify([delivPostcode, delivStreet, delivFlat, delivTown, delivNote, deliveryFeeMinor, ...(delivRegion ? [delivRegion] : [])]) : ''
+  const basketFingerprintBase = useMemo(() => JSON.stringify({
     i: basket.map(b => [b.menuItem.name, b.quantity, (b.modifiers || []).map(m => m.name).sort(), b.specialInstructions || '']),
     d: appliedDeals.map(d => [d.bundle.name, d.slots, d.slotModifiers, d.slotNotes]),
     s: asapChosen ? null : (selectedSlot || null),
@@ -2222,6 +2428,9 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     // apply, so a UK fingerprint is unchanged.
     ...(checkout ? { g: Math.round(grandTotal * 100), tip: showTip ? tipChoice : null } : {}),
   }), [basket, appliedDeals, asapChosen, selectedSlot, appliedCode, total, event?.id, checkout, grandTotal, showTip, tipChoice])
+  // delivery-1: a delivery basket is authorised for its address and charge too — a change means a fresh authorisation. A pickup
+  // basket's fingerprint is exactly as before.
+  const basketFingerprint = basketFingerprintBase + (delivFingerprint ? `|${delivFingerprint}` : '')
 
   // ── 🔴 THE CARD BUTTON. THE ONE DECISION POINT: REOPEN, OR AUTHORISE AFRESH. ────────────────────
   // Reopen is free and must be preferred; a fresh authorisation costs a draft and a PaymentIntent, and
@@ -2249,6 +2458,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     // ASAP (asapChosen) is a genuine active choice — it submits slot=null and the
     // server resolves the earliest ready window. A specific time requires selectedSlot.
     if (truck.mode === 'village' && !selectedSlot && !asapChosen) return
+    // delivery-1: a delivery order needs the address, a phone number and the minimum (the server checks them all again).
+    if (delivOn && !delivDetailsOk) return
     setSubmitting(true)
     setPauseNotice(null)
     setStockNotice(null)
@@ -2310,6 +2521,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
           // create, in one request, so there is never a moment when two intents are live for one basket.
           // Null on a first attempt, which is every ordinary order.
           supersedeOrderKey: payment?.orderKey ?? null,
+          // delivery-1: only a delivery order sends these; a pickup body is exactly as before.
+          ...(delivOn ? { orderType: 'delivery', delivery: { postcode: delivTerms?.check === 'address' ? '' : delivPostcode, street: delivStreet, flat: delivFlat, town: delivTown, note: delivNote, ...(delivRegion ? { region: delivRegion } : {}) } } : {}),
         }),
       })
       // 🔴 CHECK THE BODY BEFORE TRUSTING IT. This was a bare `await res.json()`, so a response that
@@ -2401,6 +2614,14 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         setPayStage('failed')
         return
       }
+      // delivery-1: a delivery refusal (area, minimum, half-hour, details) keeps the basket and the sheet; the server's sentence is shown.
+      if (!res.ok && data?.delivery) {
+        setMenuChangedNotice(errorText(tErr, data, tOrder('orderFailed')))
+        if (data.delivery === 'unavailable') { setDelivMode('pickup') }
+        // delivery-2: the full address was outside / not found — the checkout's address box shows it, with "Order for pickup instead".
+        if (data.deliveryBy === 'address' && (data.delivery === 'outside' || data.delivery === 'not_found')) setDelivAddrCheck({ key: delivAddrKey, result: data.delivery })
+        return
+      }
       if (!res.ok) throw new Error(errorText(tErr, data, tOrder('orderFailed')))
 
       // ── 🔴 AUTHORISE FIRST: NO ORDER EXISTS YET, AND THAT IS THE POINT. ──────────────────────────
@@ -2451,6 +2672,10 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
           return
         }
       }
+      setSubmittedDelivery(delivOn && delivPostcode ? {
+        address: { street: delivStreet.trim(), flat: delivFlat.trim() || null, town: delivTown.trim(), postcode: delivPostcode, ...(delivRegion.trim() ? { region: delivRegion.trim() } : {}) },
+        lines: null, mins: delivMinsNow, out: false,
+      } : null)
       setSubmitted(true)
     } catch (err: any) {
       setError(err.message || tOrder('somethingWrong'))
@@ -2511,7 +2736,9 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         orderId={confirmOrder.id ?? null}
         // The row's own status IS the auto-accept answer: place_order_atomic writes 'confirmed' or
         // 'pending' in the INSERT, so there is nothing else to consult.
-        autoAccepted={confirmOrder.status === 'confirmed'}
+        // delivery-1b: a DELIVERY order past acceptance (cooking, ready, out for delivery) is confirmed too — the on-its-way email
+        // links here, and "will confirm your order shortly" beside "On its way" contradicted it. Pickup is unchanged.
+        autoAccepted={confirmOrder.status === 'confirmed' || ((confirmOrder as { order_type?: string }).order_type === 'delivery' && ['cooking', 'ready', 'collected'].includes(String(confirmOrder.status)))}
         confirmedSlot={confirmOrder.slot ?? null}
         requestedSlot={confirmOrder.requested_slot ?? null}
         // 🔴 DERIVED, NOT STORED. There is no `slot_changed` column on purpose — the comparison IS the
@@ -2556,6 +2783,14 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         cardFallbackNotice={false}
         money={confirmOrder.money ?? null}
         time={confirmOrder.time ?? null}
+        // delivery-1: only a delivery order's response carries `delivery`; 'collected' is "Out for delivery".
+        delivery={confirmOrder.order_type === 'delivery' && confirmOrder.delivery ? {
+          address: addressOf(confirmOrder.delivery.address),
+          // delivery-2: the server's lines in the country's format (absent from an older response → delivery-1's lines).
+          lines: Array.isArray(confirmOrder.delivery.lines) ? confirmOrder.delivery.lines as string[] : null,
+          mins: Number(confirmOrder.delivery.mins ?? 0),
+          out: confirmOrder.status === 'collected',
+        } : null}
       />
     )
   }
@@ -2634,6 +2869,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       total={submittedTotal ?? total}
       charges={submittedCharges}
       paymentStatus="unpaid"
+      delivery={submittedDelivery}
       email={email}
       cardFallbackNotice={cardFallbackNotice}
       money={truck?.money ?? null}
@@ -2897,6 +3133,15 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                   hideOrderButton
                   stacked
                   boxLink={events.length > 1 ? { href: `/trucks/${slug}/order`, label: tOrder('changeEvent') } : undefined}
+                  boxAction={delivOffer ? (
+                    // delivery-1: "Pickup / or delivery ▾" — orange outline, two lines; "Delivery / {postcode} ▾" once chosen.
+                    <button type="button" onClick={openDeliverySheet} data-delivery-choice
+                      className="flex flex-col items-start rounded-lg border px-2.5 py-1.5 text-left leading-tight active:scale-95 transition-transform"
+                      style={{ borderColor: '#EA580C', background: '#FFF7ED', color: '#C2410C' }}>
+                      <span className="text-[13px] font-black">{delivOn ? tD('delivery') : tD('pickup')}</span>
+                      <span className="text-[11px] font-semibold whitespace-nowrap">{delivOn ? `${delivPostcode} ▾` : `${tD('orDelivery')} ▾`}</span>
+                    </button>
+                  ) : undefined}
                 />
               ) : (
                 // No event selected → the ORDER-ENTRY SCHEDULE: pick a confirmed event. The SAME
@@ -3069,10 +3314,10 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                           const dynOrig = calcDealOriginalPrice(deal, menu?.items ?? [])
                           const dynSaving = dynOrig > 0 ? Math.max(0, dynOrig - deal.bundle.bundle_price) : null
                           const globalIdx = appliedDeals.indexOf(deal)
-                          const itemsSummary = Object.entries(deal.slots)
-                            .filter(([, itemName]) => itemName)
-                            .map(([cat, itemName]) => {
-                              const mods = deal.slotModifiers?.[cat]
+                          // deals-1: a slot's repeated picks once, with their count ("4× Margherita"); one pick as before.
+                          const itemsSummary = groupDealPicks(deal)
+                            .map(({ name, count, mods }) => {
+                              const itemName = count > 1 ? tDeals('autoFilled', { dish: name, n: String(count) }) : name
                               return mods?.length ? `${itemName} (+ ${mods.map(m => m.name).join(', ')})` : itemName
                             })
                             .join(' + ')
@@ -3797,9 +4042,65 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                 </div>
               )}
 
-        {/* COLLECTION TIME */}
+        {/* delivery-1: a pickup order where delivery is offered says so, with the way to switch. */}
+        {delivOffered && !delivOn && (
+          <div className="flex items-center justify-between bg-white rounded-2xl shadow-sm border border-slate-200 px-4 py-3 mb-4" data-checkout-pickup>
+            <span className="text-sm font-black text-slate-900">{tD('pickup')}</span>
+            <button type="button" onClick={openDeliverySheet} className="text-sm font-bold text-orange-600 hover:underline">{tD('switchToDelivery')}</button>
+          </div>
+        )}
+
+        {/* delivery-1: DELIVERY ADDRESS — the checked postcode locked (Change reopens the sheet), then the address.
+            delivery-7: FIRST on a delivery order — Address → Delivery time → Your details → Pay. Pickup never renders it. */}
+        {delivOn && (
+          <Sec title={tD('deliveryAddress')}>
+            <div className="space-y-3" data-delivery-address>
+              <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
+                <span className="text-sm font-black text-slate-900">{delivTerms?.check === 'address' ? [delivStreet, delivTown].filter(s => s.trim()).join(', ') : delivPostcode}</span>
+                <button type="button" onClick={openDeliverySheet} className="text-sm font-bold text-orange-600 hover:underline">{tD('change')}</button>
+              </div>
+              {/* delivery-5: the UK address — "House name or number, and street", then line 2 full width under it, then the town. */}
+              <Fld label={delivTerms?.gb ? tD('gbStreet') : tD('street')} required><input type="text" value={delivStreet} onChange={e => setDelivStreet(e.target.value)} onBlur={() => { void checkFullAddress() }} autoComplete="address-line1" maxLength={120} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" /></Fld>
+              <div className={delivTerms?.gb ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-2 gap-3'}>
+                <Fld label={delivTerms?.gb ? tD('gbFlat') : tD('flat')} note={tD('optional')}><input type="text" value={delivFlat} onChange={e => setDelivFlat(e.target.value)} autoComplete="address-line2" maxLength={80} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" /></Fld>
+                {/* delivery-2: "Town or village" is the format's locality word (Town or city, Suburb, Area…). */}
+                <Fld label={delivTownLabel} required><input type="text" value={delivTown} onChange={e => setDelivTown(e.target.value)} onBlur={() => { void checkFullAddress() }} autoComplete="address-level2" maxLength={80} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" /></Fld>
+              </div>
+              {/* delivery-2: the region where the format has one — its own list, or a box — required where the format says. */}
+              {delivRegionField && (
+                <Fld label={tAddr(`label.${delivRegionField.label}` as never)} required={delivRegionField.required} note={delivRegionField.required ? undefined : tD('optional')}>
+                  {delivRegionField.options ? (
+                    <select value={delivRegion} onChange={e => setDelivRegion(e.target.value)} onBlur={() => { void checkFullAddress() }} data-delivery-region
+                      className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white">
+                      <option value="">{tAddr('regionChoose')}</option>
+                      {delivRegionField.options.map(o => <option key={o.code} value={o.code}>{o.name}</option>)}
+                    </select>
+                  ) : (
+                    <input type="text" value={delivRegion} onChange={e => setDelivRegion(e.target.value)} onBlur={() => { void checkFullAddress() }} autoComplete="address-level1" maxLength={40} data-delivery-region className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" />
+                  )}
+                </Fld>
+              )}
+              {/* delivery-2: the full address's own check (a 'postcodeThenAddress' country). Outside → said here, with the way to pickup. */}
+              {delivTerms?.check === 'postcodeThenAddress' && delivAddrCheck?.key === delivAddrKey && delivAddrCheck.result !== 'unavailable' && (
+                delivAddrCheck.result === 'inside' ? (
+                  <p className="text-sm font-bold text-green-700" data-delivery-address-check="inside">{tD('addressInside')}</p>
+                ) : (
+                  <div className="rounded-xl bg-amber-50 border border-amber-200 p-3" data-delivery-address-check={delivAddrCheck.result}>
+                    <p className="text-amber-800 text-sm font-bold">{delivAddrCheck.result === 'outside' ? tD('outsideAddress') : tD('notFoundAddress')}</p>
+                    {delivAddrCheck.result === 'outside' && (
+                      <button type="button" onClick={() => { setDelivMode('pickup'); setDelivAddrCheck(null) }} className="mt-2 text-sm font-bold text-orange-600 hover:underline">{tD('pickupInstead')}</button>
+                    )}
+                  </div>
+                )
+              )}
+              <Fld label={tD('driverNote')} note={tD('optional')}><input type="text" value={delivNote} onChange={e => setDelivNote(e.target.value)} maxLength={300} placeholder={tD('driverNotePlaceholder')} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" /></Fld>
+            </div>
+          </Sec>
+        )}
+
+        {/* COLLECTION TIME (delivery-1: DELIVERY TIME — the kitchen slot plus the delivery minutes) */}
         {truck?.mode === 'village' && (
-          <Sec title={tOrder('collectionTimeTitle')}>
+          <Sec title={delivOn ? tD('deliveryTime') : tOrder('collectionTimeTitle')}>
             {loadingSlots ? (
               <p className="text-slate-400 text-sm animate-pulse">{tOrder('loadingTimes')}</p>
             ) : (
@@ -3824,7 +4125,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                           setAsapChosen(true)
                           setSlotHour(''); setSlotMinute('')
                         }}
-                        disabled={!asapTime}
+                        disabled={!asapTime || (delivOn && !delivAsapReady)}
                         className={`flex-1 flex flex-col items-center justify-center px-3 py-3 rounded-2xl border-2 font-bold transition-all active:scale-95 ${
                           isSelected
                             ? 'bg-orange-600 border-orange-600 text-white'
@@ -3838,7 +4139,9 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                             an item is added. Display-only; the ASAP value/computation is unchanged. */}
                         {(hasItems || !asapTime) && (
                           <span className={`text-xs mt-0.5 ${isSelected ? 'text-orange-100' : 'text-orange-400'}`}>
-                            {asapTime ? tOrder('around', { time: formatTime(asapTime, pageTs) }) : tOrder('unavailable')}
+                            {delivOn
+                              ? (delivAsapReady ? tD('around', { time: formatTime(delivAt(delivAsapReady) ?? delivAsapReady, pageTs) }) : tOrder('unavailable'))
+                              : asapTime ? tOrder('around', { time: formatTime(asapTime, pageTs) }) : tOrder('unavailable')}
                           </span>
                         )}
                       </button>
@@ -3857,6 +4160,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                         <div className="relative h-full">
                           <select
                             value={hasChosenTime ? selectedSlot : ''}
+                            style={delivOn && !hasChosenTime && delivAsapReady ? { paddingBottom: 26 } : undefined}
                             onChange={e => {
                               const val = e.target.value
                               if (val) {
@@ -3906,21 +4210,26 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                                     }
                                     // Only show slots at or after the ASAP time
                                     // (on the event's timeline: an overnight event's 00:15 is after 23:50 — lib/event-window.ts)
+                                    if (!delivSlotOk(s.collection_time)) return false   // delivery-1: full half-hours and too late
                                     if (asapTime) return evMins(s.collection_time) >= evMins(asapTime)
                                     return true
                                   })
                                   .map(slot => (
                                     <option key={slot.collection_time} value={slot.collection_time}>
-                                      {formatSlot(slot.collection_time, pageTs)}
+                                      {formatSlot(delivOn ? delivAt(slot.collection_time) : slot.collection_time, pageTs)}
                                     </option>
                                   ))
                               : backupTimes
                                   // the event's own grid (start-anchored, the server's rule), from the ASAP time on
-                                  .filter(time => !asapTime || evMins(time) >= evMins(asapTime))
-                                  .map(time => <option key={time} value={time}>{formatSlot(time, pageTs)}</option>)
+                                  .filter(time => (!asapTime || evMins(time) >= evMins(asapTime)) && delivSlotOk(time))
+                                  .map(time => <option key={time} value={time}>{formatSlot(delivOn ? delivAt(time) : time, pageTs)}</option>)
                             }
                           </select>
                           <div className={`pointer-events-none absolute right-3 max-[379px]:right-2 top-1/2 -translate-y-1/2 text-xs ${hasChosenTime ? 'text-white' : 'text-slate-400'}`}>▾</div>
+                          {/* delivery-1: "Choose time" / "{earliest} or later", as the ASAP button's two lines. */}
+                          {delivOn && !hasChosenTime && delivAsapReady && (
+                            <div className="pointer-events-none absolute inset-x-0 bottom-2.5 text-center text-xs text-orange-400" data-delivery-or-later>{tD('orLater', { time: formatTime(delivAt(delivAsapReady) ?? delivAsapReady, pageTs) })}</div>
+                          )}
                         </div>
                       )
                     })() : (
@@ -3936,7 +4245,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
 
                 {/* Confirmation */}
                 {selectedSlot
-                  ? <p className="text-green-600 text-xs font-bold mt-2">{tOrder('collectionTimeChosen', { time: formatSlot(selectedSlot, pageTs) ?? '' })}</p>
+                  ? <p className="text-green-600 text-xs font-bold mt-2">{delivOn ? tD('timeChosen', { time: formatSlot(delivAt(selectedSlot), pageTs) ?? '' }) : tOrder('collectionTimeChosen', { time: formatSlot(selectedSlot, pageTs) ?? '' })}</p>
                   : <p className="text-slate-400 text-xs mt-2">{tOrder('selectTime')}</p>
                 }
               </>
@@ -3952,10 +4261,10 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                 guard in submit + dashboard/action blocks every send site. Say so plainly rather than
                 letting someone hesitate over handing us their address. */}
             {/* demo-kitchen-4 (7 December 2026): the demo's note about email ("This is a demo: nobody is charged…") is removed. */}
-            <Fld label={tOrder('nameLabel')} required={!isDemo}><input type="text" value={name} onChange={e => setName(e.target.value)} placeholder={isDemo ? tWalk('namePlaceholder') : tOrder('namePlaceholder')} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" /></Fld>
+            <Fld label={tOrder('nameLabel')} required={!isDemo}><input type="text" value={name} onChange={e => setName(e.target.value)} autoComplete={isDemo ? 'off' : 'name'} placeholder={isDemo ? tWalk('namePlaceholder') : tOrder('namePlaceholder')} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" /></Fld>
             {/* demo-2: no email on a demo order — nothing is ever sent, so asking would be friction for nothing. */}
-            {!isDemo && <Fld label={tOrder('emailLabel')} required note={tOrder('emailNote')}><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder={tOrder('emailPlaceholder')} className={`w-full border rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 bg-white ${emailError ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-orange-400'}`} />{emailError && <p className="text-red-500 text-xs mt-1">{tOrder('emailInvalid')}</p>}</Fld>}
-            <Fld label={tOrder('phoneLabel')} note={tOrder('optional')}><input type="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder={phonePlaceholder(pagePhone) && tOrder('phonePlaceholder', { example: phonePlaceholder(pagePhone) })} className={`w-full border rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 bg-white ${phoneError ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-orange-400'}`} />{phoneError && <p className="text-red-500 text-xs mt-1">{phoneErrorMessage('mobile', pagePhone, pageLocale)}</p>}</Fld>
+            {!isDemo && <Fld label={tOrder('emailLabel')} required note={tOrder('emailNote')}><input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" placeholder={tOrder('emailPlaceholder')} className={`w-full border rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 bg-white ${emailError ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-orange-400'}`} />{emailError && <p className="text-red-500 text-xs mt-1">{tOrder('emailInvalid')}</p>}</Fld>}
+            <Fld label={tOrder('phoneLabel')} required={delivOn} note={delivOn ? undefined : tOrder('optional')}><input type="tel" value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" placeholder={phonePlaceholder(pagePhone) && tOrder('phonePlaceholder', { example: phonePlaceholder(pagePhone) })} className={`w-full border rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 bg-white ${phoneError ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-orange-400'}`} />{phoneError && <p className="text-red-500 text-xs mt-1">{phoneErrorMessage('mobile', pagePhone, pageLocale)}</p>}</Fld>
             <Fld label={tOrder('notesLabel')} note={tOrder('optional')}><textarea
                 value={notes}
                 onChange={e => setNotes(e.target.value)}
@@ -4017,7 +4326,9 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                   then fails, and no explanation of a thing that is not on offer.
                   ⚠️ Stacked rows in the existing radio vocabulary — a filled circle in a ring — not a
                   native <input>, matching the pattern used across Manage. */}
-              {!isDemo && truck?.card_payments_ready && payAtHatchOffered && (
+              {/* delivery-4: the server takes it paid at the truck (testing only) → the existing "Pay at truck" words; otherwise card only. */}
+              {!isDemo && delivOn && <DeliveryCardOnly label={delivTerms?.payAtTruck ? tOrder('payAtTruck') : tOrder('payNowByCard')} />}
+              {!isDemo && truck?.card_payments_ready && payAtHatchOffered && !delivOn && (
                 <div className="mt-4 space-y-1.5">
                   {([
                     { key: true,  label: tOrder('payNowByCard'), hint: tOrder('payNowByCardHint') },
@@ -4058,9 +4369,9 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                   <span>{tOrder('total')}</span><span>{amount(grandTotal)}</span>
                 </div>
                 <button onClick={e => { e.preventDefault(); if (payByCard && truck?.card_payments_ready) openCardPayment(); else handleSubmitClick() }}
-                disabled={submitting || isOrderingBlocked || !hasItems || (!isDemo && (!name || !emailValid)) || !phoneValid || (truck?.mode === 'village' && !selectedSlot && !asapChosen) || (!eventLoading && !event)}
+                disabled={submitting || isOrderingBlocked || !hasItems || (!isDemo && (!name || !emailValid)) || !phoneValid || (truck?.mode === 'village' && !selectedSlot && !asapChosen) || (!eventLoading && !event) || (delivOn && !delivDetailsOk)}
                 className="w-full bg-orange-600 text-white font-black py-3.5 px-6 rounded-xl text-base hover:bg-orange-700 transition-colors active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed shadow-sm mt-2">
-                {submitting ? tOrder('placingOrder') : isClosed ? tOrder('orderingHasClosed') : isPaused ? tOrder('orderingPaused') : orderingTimeNotSet ? tOrder('setupPending') : !eventLoading && !event ? tOrder('noEvent') : tOrder('placeOrder')}
+                {submitting ? tOrder('placingOrder') : isClosed ? tOrder('orderingHasClosed') : isPaused ? tOrder('orderingPaused') : orderingTimeNotSet ? tOrder('setupPending') : !eventLoading && !event ? tOrder('noEvent') : (delivOn && !delivTerms?.payAtTruck ? tD('payTotal', { total: amount(grandTotal) }) : tOrder('placeOrder'))}
               </button>
               {!isDemo && (<p className="text-center text-slate-400 text-xs mt-2">
                 {truck?.card_payments_ready && payByCard
@@ -4071,9 +4382,9 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
               </div>
               ) : (<>
                             <button onClick={e => { e.preventDefault(); if (payByCard && truck?.card_payments_ready) openCardPayment(); else handleSubmitClick() }}
-                disabled={submitting || isOrderingBlocked || !hasItems || (!isDemo && (!name || !emailValid)) || !phoneValid || (truck?.mode === 'village' && !selectedSlot && !asapChosen) || (!eventLoading && !event)}
+                disabled={submitting || isOrderingBlocked || !hasItems || (!isDemo && (!name || !emailValid)) || !phoneValid || (truck?.mode === 'village' && !selectedSlot && !asapChosen) || (!eventLoading && !event) || (delivOn && !delivDetailsOk)}
                 className="w-full bg-orange-600 text-white font-black py-3.5 px-6 rounded-xl text-base hover:bg-orange-700 transition-colors active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed shadow-sm mt-5">
-                {submitting ? tOrder('placingOrder') : isClosed ? tOrder('orderingHasClosed') : isPaused ? tOrder('orderingPaused') : orderingTimeNotSet ? tOrder('setupPending') : !eventLoading && !event ? tOrder('noEvent') : tOrder('placeOrder')}
+                {submitting ? tOrder('placingOrder') : isClosed ? tOrder('orderingHasClosed') : isPaused ? tOrder('orderingPaused') : orderingTimeNotSet ? tOrder('setupPending') : !eventLoading && !event ? tOrder('noEvent') : (delivOn && !delivTerms?.payAtTruck ? tD('payTotal', { total: amount(grandTotal) }) : tOrder('placeOrder'))}
               </button>
               {/* ⚠️ The original line, unchanged, for every truck that cannot take cards — and replaced
                   only when a card is both available and chosen, so it never describes the wrong thing.
@@ -4089,9 +4400,9 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
 
               </>) : (<>
                             <button onClick={e => { e.preventDefault(); if (payByCard && truck?.card_payments_ready) openCardPayment(); else handleSubmitClick() }}
-                disabled={submitting || isOrderingBlocked || !hasItems || (!isDemo && (!name || !emailValid)) || !phoneValid || (truck?.mode === 'village' && !selectedSlot && !asapChosen) || (!eventLoading && !event)}
+                disabled={submitting || isOrderingBlocked || !hasItems || (!isDemo && (!name || !emailValid)) || !phoneValid || (truck?.mode === 'village' && !selectedSlot && !asapChosen) || (!eventLoading && !event) || (delivOn && !delivDetailsOk)}
                 className="w-full bg-orange-600 text-white font-black py-3.5 px-6 rounded-xl text-base hover:bg-orange-700 transition-colors active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed shadow-sm mt-5">
-                {submitting ? tOrder('placingOrder') : isClosed ? tOrder('orderingHasClosed') : isPaused ? tOrder('orderingPaused') : orderingTimeNotSet ? tOrder('setupPending') : !eventLoading && !event ? tOrder('noEvent') : tOrder('placeOrder')}
+                {submitting ? tOrder('placingOrder') : isClosed ? tOrder('orderingHasClosed') : isPaused ? tOrder('orderingPaused') : orderingTimeNotSet ? tOrder('setupPending') : !eventLoading && !event ? tOrder('noEvent') : (delivOn && !delivTerms?.payAtTruck ? tD('payTotal', { total: amount(grandTotal) }) : tOrder('placeOrder'))}
               </button>
               {/* ── 🔴 THE CARD CHOICE. RENDERED ONLY WHEN THE TRUCK'S OPERATOR IS ACTUALLY READY. ──
                   `card_payments_ready` is false for every truck whose operator has not completed Stripe
@@ -4100,7 +4411,9 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                   then fails, and no explanation of a thing that is not on offer.
                   ⚠️ Stacked rows in the existing radio vocabulary — a filled circle in a ring — not a
                   native <input>, matching the pattern used across Manage. */}
-              {!isDemo && truck?.card_payments_ready && payAtHatchOffered && (
+              {/* delivery-4: the server takes it paid at the truck (testing only) → the existing "Pay at truck" words; otherwise card only. */}
+              {!isDemo && delivOn && <DeliveryCardOnly label={delivTerms?.payAtTruck ? tOrder('payAtTruck') : tOrder('payNowByCard')} />}
+              {!isDemo && truck?.card_payments_ready && payAtHatchOffered && !delivOn && (
                 <div className="mt-4 space-y-1.5">
                   {([
                     { key: true,  label: tOrder('payNowByCard'), hint: tOrder('payNowByCardHint') },
@@ -4185,13 +4498,16 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
           )}
 
           {!hasItems && <p className="text-center text-slate-400 text-xs font-medium mb-2">{tOrder('addItemsPrompt')}</p>}
+          {/* delivery-1: under the minimum the button waits; under free-from it says how much more. */}
+          {delivOn && hasItems && delivMinShort > 0 && <p className="text-center text-xs font-bold mb-2" style={{ color: '#C2410C' }} data-delivery-min>{tD('addForMinimum', { amount: amountMinor(delivMinShort) })}</p>}
+          {delivOn && hasItems && delivMinShort === 0 && delivFreeShort != null && <p className="text-center text-xs font-bold mb-2" style={{ color: '#C2410C' }} data-delivery-free>{tD('addForFree', { amount: amountMinor(delivFreeShort) })}</p>}
 
           {/* STAGE 2 trigger — the footer button now OPENS the form sheet (commit step). Gated ONLY
               on hasItems + ordering-not-blocked; name/email/slot are filled INSIDE the sheet, so they
               no longer gate here. The pause/stock submit-notices and the actual place-order button
               moved into the sheet (the footer is hidden behind it during submit). */}
-          <button onClick={e => { e.preventDefault(); setFormSheetOpen(true) }}
-            disabled={isOrderingBlocked || !hasItems || (!eventLoading && !event)}
+          <button onClick={e => { e.preventDefault(); if (delivOffered && delivMode === 'delivery' && !delivPostcode) { openDeliverySheet(); return } setFormSheetOpen(true) }}
+            disabled={isOrderingBlocked || !hasItems || (!eventLoading && !event) || (delivOn && delivMinShort > 0)}
             className="w-full bg-orange-600 text-white font-black py-3.5 px-6 rounded-xl text-base hover:bg-orange-700 transition-colors active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed shadow-sm">
             {isClosed ? tOrder('orderingHasClosed') : isPaused ? tOrder('orderingPaused') : orderingTimeNotSet ? tOrder('setupPending') : !eventLoading && !event ? tOrder('noEvent') : tOrder('reviewAndOrder')}
           </button>
@@ -4211,6 +4527,101 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
           </p>)}
         </div>
       </div>
+      )}
+
+      {/* delivery-1: THE PICKUP-OR-DELIVERY SHEET. [Pickup] [Delivery], then the postcode check, then Done. */}
+      {delivSheetOpen && delivOffer && (
+        <div className="fixed inset-0 z-[70] flex items-end justify-center" data-delivery-sheet>
+          <div className="absolute inset-0 bg-black/40" onClick={() => setDelivSheetOpen(false)} />
+          <div className="relative bg-white rounded-t-2xl w-full max-w-lg shadow-2xl px-5 pt-5" style={{ paddingBottom: 'max(20px, env(safe-area-inset-bottom))' }}>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-black text-slate-900 text-lg">{tD('sheetTitle')}</h3>
+              <button onClick={() => setDelivSheetOpen(false)} className="text-slate-400 hover:text-slate-600 text-xl font-bold leading-none">✕</button>
+            </div>
+            <div className="grid grid-cols-2 gap-2 mb-4">
+              {(['pickup', 'delivery'] as const).map(m => {
+                const off = m === 'delivery' && !delivOffered
+                const on = delivSheetMode === m
+                return (
+                  <button key={m} type="button" disabled={off} onClick={() => setDelivSheetMode(m)} data-delivery-mode={m}
+                    className={`py-3 rounded-xl border-2 text-sm font-black transition-all ${off ? 'bg-slate-50 border-slate-100 text-slate-300 cursor-not-allowed' : on ? 'bg-orange-600 border-orange-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:border-orange-300'}`}>
+                    {m === 'pickup' ? tD('pickup') : tD('delivery')}
+                  </button>
+                )
+              })}
+            </div>
+            {!delivOffered && <p className="text-sm text-slate-500 mb-4" data-delivery-off>{tD('noDeliveryToday')}</p>}
+            {delivOffered && delivSheetMode === 'delivery' && (
+              <div className="mb-4">
+                {sheetByAddress ? (
+                  // delivery-2: a country with no postal code to check (Hong Kong, the UAE, …): the address itself — street, the
+                  // format's town word, its region — then Check. No postal code box anywhere.
+                  <form className="space-y-2" onSubmit={e => { e.preventDefault(); void runDeliveryCheck() }} data-delivery-sheet-address>
+                    <label className="block text-xs font-bold text-slate-500">{tD('yourAddress')}</label>
+                    <input type="text" value={delivSheetAddr.street} onChange={e => setDelivSheetAddr(a => ({ ...a, street: e.target.value }))} placeholder={tD('street')} aria-label={tD('street')} autoComplete="address-line1" maxLength={120}
+                      className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-base font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" />
+                    <input type="text" value={delivSheetAddr.town} onChange={e => setDelivSheetAddr(a => ({ ...a, town: e.target.value }))} placeholder={delivTownLabel} aria-label={delivTownLabel} autoComplete="address-level2" maxLength={80}
+                      className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-base font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" />
+                    {sheetRegionField && (sheetRegionField.options ? (
+                      <select value={delivSheetAddr.region} onChange={e => setDelivSheetAddr(a => ({ ...a, region: e.target.value }))} aria-label={tAddr(`label.${sheetRegionField.label}` as never)}
+                        className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-base font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white">
+                        <option value="">{tAddr(`label.${sheetRegionField.label}` as never)}</option>
+                        {sheetRegionField.options.map(o => <option key={o.code} value={o.code}>{o.name}</option>)}
+                      </select>
+                    ) : (
+                      <input type="text" value={delivSheetAddr.region} onChange={e => setDelivSheetAddr(a => ({ ...a, region: e.target.value }))} placeholder={tAddr(`label.${sheetRegionField.label}` as never)} aria-label={tAddr(`label.${sheetRegionField.label}` as never)} maxLength={40}
+                        className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-base font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" />
+                    ))}
+                    <button type="submit" disabled={delivChecking || !sheetAddrReady}
+                      className="w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-black disabled:opacity-40">{delivChecking ? tD('checking') : tD('check')}</button>
+                  </form>
+                ) : (
+                  <>
+                    {/* delivery-2: the format's own postal word — "Your postcode" / "Your Eircode" / "Your ZIP code" / "Your postal code". */}
+                    <label className="block text-xs font-bold text-slate-500 mb-1">{delivTerms ? tD(`yourPostal.${delivTerms.postalLabel}` as never) : tD('yourPostcode')}</label>
+                    <form className="flex gap-2" onSubmit={e => { e.preventDefault(); void runDeliveryCheck() }}>
+                      <input type="text" value={delivInput} onChange={e => setDelivInput(e.target.value.toUpperCase())} autoCapitalize="characters" autoComplete="postal-code" maxLength={12}
+                        className="flex-1 min-w-0 border border-slate-200 rounded-xl px-3 py-2.5 text-base font-bold text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" />
+                      <button type="submit" disabled={delivChecking || !delivInput.trim()}
+                        className="shrink-0 px-4 rounded-xl bg-slate-900 text-white text-sm font-black disabled:opacity-40">{delivChecking ? tD('checking') : tD('check')}</button>
+                    </form>
+                  </>
+                )}
+                {delivResult && !delivChecking && (
+                  delivResult.result === 'inside' && delivTerms ? (
+                    <div className="mt-3 rounded-xl bg-green-50 border border-green-200 p-3" data-delivery-result="inside">
+                      <p className="text-green-700 text-sm font-bold">{tD('available')}</p>
+                      {delivResult.address ? (
+                        <div className="mt-0.5" data-delivery-result-address>
+                          <p className="text-slate-900 text-base font-black leading-snug">{delivResult.address.street}</p>
+                          <p className="text-slate-900 text-base font-black leading-snug">{[delivResult.address.town, delivResult.address.region].filter(Boolean).join(', ')}</p>
+                        </div>
+                      ) : <p className="text-slate-900 text-lg font-black mt-0.5">{delivResult.postcode}</p>}
+                      <p className="text-slate-700 text-sm mt-1">{delivTerms.feeMinor <= 0 ? tD('freeDelivery') : delivTerms.freeFromMinor != null ? tD('feeFreeFrom', { fee: amountMinor(delivTerms.feeMinor), freeFrom: shortMinor(delivTerms.freeFromMinor) }) : tD('fee', { fee: amountMinor(delivTerms.feeMinor) })}</p>
+                      {delivTerms.minOrderMinor != null && delivTerms.minOrderMinor > 0 && <p className="text-slate-700 text-sm">{tD('minimum', { amount: shortMinor(delivTerms.minOrderMinor) })}</p>}
+                      {/* delivery-4: a test truck paid at the truck (lib/delivery/test-pay-at-truck.ts) says so, in the existing words. */}
+                      <p className="text-slate-700 text-sm">{delivTerms.payAtTruck ? tOrder('payAtTruck') : tD('cardPayment')}</p>
+                    </div>
+                  ) : delivResult.result === 'outside' ? (
+                    <div className="mt-3 rounded-xl bg-amber-50 border border-amber-200 p-3" data-delivery-result="outside">
+                      <p className="text-amber-800 text-sm font-bold">{delivResult.address ? tD('outsideAddress') : tD('outside', { postcode: delivResult.postcode })}</p>
+                      <button type="button" onClick={() => { setDelivSheetMode('pickup'); setDelivMode('pickup'); setDelivSheetOpen(false) }}
+                        className="mt-2 text-sm font-bold text-orange-600 hover:underline">{tD('pickupInstead')}</button>
+                    </div>
+                  ) : (
+                    <p className="mt-3 text-sm font-bold text-amber-700" data-delivery-result={delivResult.result}>{
+                      // delivery-2: in the format's words — the address, or its postal code ("We couldn't find that ZIP code.").
+                      delivResult.result === 'not_found'
+                        ? (sheetByAddress ? tD('notFoundAddress') : delivTerms ? tD(`notFoundBy.${delivTerms.postalLabel}` as never) : tD('notFound'))
+                        : (sheetByAddress || (delivTerms && delivTerms.postalLabel !== 'postcode') ? tD('unavailableAddress') : tD('unavailable'))}</p>
+                  )
+                )}
+              </div>
+            )}
+            <button type="button" onClick={closeDeliverySheet} disabled={delivSheetMode === 'delivery' && delivResult?.result !== 'inside'}
+              className="w-full bg-orange-600 text-white font-black py-3.5 px-6 rounded-xl text-base hover:bg-orange-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">{tD('done')}</button>
+          </div>
+        </div>
       )}
 
       {/* Item Modal — modifier selection before adding to basket */}
@@ -4464,7 +4875,7 @@ export interface ConfirmationDeal {
 function OrderConfirmation({
   slug, truck, truckName, orderId, autoAccepted,
   confirmedSlot, requestedSlot, slotChanged, asapEstimate, preferredSlot,
-  lines, deals, total, charges, paymentStatus, email, cardFallbackNotice, money, time,
+  lines, deals, total, charges, paymentStatus, email, cardFallbackNotice, money, time, delivery = null,
 }: {
   slug: string
   truck: TruckData | null
@@ -4491,11 +4902,15 @@ function OrderConfirmation({
   money: MoneyFormat | null | undefined
   /** 🔴 The truck's time settings (Phase 2B) — how the collection time reads (GB "18:30", US "6:30pm"). */
   time: TimeSettings | null | undefined
+  /** delivery-1: a delivery order — the address, the delivery minutes, and whether it is out for delivery. */
+  delivery?: { address: DeliveryAddress | null; lines?: string[] | null; mins: number; out: boolean } | null
 }) {
   const t = useT('order')
+  const tDel = useT('delivery')
   // legal-languages-1: the privacy policy in the truck's language (English for an English truck, as before).
   const privacyHref = legalPath('privacy', { locale: useAppLocale() })
   const amount = (major: number) => formatMajorOrBare(major, money, 'order confirmation')
+  const tDeals = useT('deals')   // deals-1
   const ts = timeSettingsOr(time, 'order confirmation')
   const at = (slot: string | null) => formatSlot(slot, ts)
   // ASAP silently bumped: the customer chose ASAP (no chosen slot, so server slotChanged=false), but the
@@ -4513,7 +4928,9 @@ function OrderConfirmation({
           <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">✓</div>
           <h2 className="text-2xl font-black text-slate-900 mb-1">{autoAccepted ? t('orderConfirmed') : t('orderReceived')}</h2>
           <p className="text-slate-500 mb-3 text-sm">
-            {autoAccepted
+            {delivery?.out
+              ? <span data-confirm-line-out>{tDel('onItsWayLine')}</span>
+              : autoAccepted
               ? <>{t('thanksReady')}</>
               : <>{t.rich('willConfirm', { truck: truckName, b: chunks => <span className="font-semibold text-slate-700">{chunks}</span> })}</>
             }
@@ -4521,8 +4938,25 @@ function OrderConfirmation({
 
           {orderId && <p className="text-slate-400 text-sm mb-3">{t('orderNumber', { id: orderId })}</p>}
 
+          {/* delivery-1: DELIVERY (around the delivery time, "On its way" once out) and DELIVERING TO, in place of the collection box. */}
+          {delivery && (
+            <>
+              <div className="rounded-xl p-3 mb-3 text-sm text-center border bg-green-50 border-green-100" data-confirm-delivery>
+                <p className="text-[11px] font-black tracking-widest text-green-700">{tDel('tag')}</p>
+                <p className="font-black text-green-800 text-base mt-0.5">
+                  {delivery.out ? tDel('onItsWay') : tDel('around', { time: at(deliveryTimeFor(confirmedSlot || preferredSlot, delivery.mins)) ?? '' })}
+                </p>
+              </div>
+              {delivery.address && (
+                <div className="rounded-xl p-3 mb-4 text-sm text-left border bg-slate-50 border-slate-100" data-confirm-delivering-to>
+                  <p className="text-[11px] font-black tracking-widest text-slate-500 mb-1">{tDel('deliveringTo')}</p>
+                  {(delivery.lines ?? addressLines(delivery.address)).map((l, i) => <p key={i} className="text-slate-800 font-semibold leading-snug">{l}</p>)}
+                </div>
+              )}
+            </>
+          )}
           {/* Collection time — promoted above the receipt */}
-          {(confirmedSlot || preferredSlot) && (
+          {!delivery && (confirmedSlot || preferredSlot) && (
             autoAccepted && confirmedSlot ? (
               <div className={`rounded-xl p-3 mb-4 text-sm text-center border ${(slotChanged || asapMoved) ? 'bg-amber-50 border-amber-100' : 'bg-green-50 border-green-100'}`}>
                 {slotChanged && requestedSlot ? (
@@ -4579,14 +5013,11 @@ function OrderConfirmation({
                   </span>
                   <span className="font-medium text-slate-700">{amount(deal.bundlePrice)}</span>
                 </div>
-                {Object.keys(deal.slots).sort().map(slotKey => {
-                  const itemName = deal.slots[slotKey]
-                  if (!itemName) return null
-                  const mods = deal.slotModifiers?.[slotKey] || []
-                  const note = deal.slotNotes?.[slotKey]
+                {/* deals-1: a slot's repeated picks once, with their count; a single pick reads exactly as before. */}
+                {groupDealPicks(deal).map(({ key: slotKey, name: itemName, count, mods, note }) => {
                   return (
                     <div key={slotKey}>
-                      <div className="pl-3 text-xs text-slate-400">{itemName}</div>
+                      <div className="pl-3 text-xs text-slate-400">{count > 1 ? tDeals('autoFilled', { dish: itemName, n: String(count) }) : itemName}</div>
                       {mods.map(m => (
                         <div key={m.name} className="flex justify-between pl-6 text-xs text-slate-400">
                           <span>{m.name}</span>
@@ -4817,6 +5248,16 @@ function Hdr({ slug, truck, scrolled, showBack = true, bannerRef }: { slug: stri
   )
 }
 
+
+// delivery-1: an online delivery order is paid by card only — the one choice, shown selected.
+function DeliveryCardOnly({ label }: { label: string }) {
+  return (
+    <div className="mt-4 flex items-start gap-2" data-delivery-card-only>
+      <span className="mt-0.5 w-4 h-4 rounded-full border-2 border-orange-500 flex items-center justify-center shrink-0"><span className="w-2 h-2 rounded-full bg-orange-500" /></span>
+      <span className="text-sm font-medium text-slate-700">{label}</span>
+    </div>
+  )
+}
 
 function Sec({ title, children }: { title: string; children: React.ReactNode }) {
   return (

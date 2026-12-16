@@ -89,8 +89,8 @@ export const COUNTRY_TERMS_PATH = '/country-terms'
  *  🔴 THESE MIRROR THE `**Last updated:**` LINE INSIDE content/legal/*.md, WHICH IS THE SOURCE OF TRUTH.
  *  The pages render the document's own line; these exist for anywhere else that needs the date without
  *  parsing the file. ⚠️ If you amend a document, change BOTH — the .md line is what a reader sees. */
-export const PRIVACY_UPDATED = '14 December 2026'
-export const TERMS_UPDATED = '19 November 2026'
+export const PRIVACY_UPDATED = '16 December 2026'
+export const TERMS_UPDATED = '16 December 2026'
 export const COUNTRY_TERMS_UPDATED = '24 November 2026'
 
 /** One of the dates above ("19 October 2026") as a Date (UTC midnight), for the sitemap's lastmod (seo-fixes S5). */
@@ -103,7 +103,10 @@ export function legalUpdatedDate(written: string): Date {
 
 /** The version of the terms a signup accepts, recorded as `operators.terms_version` beside `terms_accepted_at`
  *  (app/api/signup). 🔴 MOVE IT WITH THE DOCUMENTS: it names the Terms of Service, Privacy Policy and Country-specific
- *  terms dated above — the latest of them; 14 December 2026 since the Privacy Policy's demo section said the demo no longer asks for an email
+ *  terms dated above — the latest of them; 16 December 2026 since the Privacy Policy and the Terms name Google as the delivery address
+ *  lookup outside the UK (the postcode or address only, its locations deleted within 30 days; the Terms' §8 Google Maps notice — delivery-2),
+ *  15 December 2026 before that, since the Privacy Policy names delivery orders (the delivery address and
+ *  driver's note, the postcode sent to postcodes.io, removed after 12 months and on account deletion — delivery-1b), 14 December 2026 before that, since the Privacy Policy's demo section said the demo no longer asks for an email
  *  (it is given, if at all, at the end of the demo) and a demo is kept 7 days, not 24 hours (demo-v3-1), 8 December 2026 before that, since the Privacy Policy's demo section said a question sent from the demo is
  *  kept, with the sender's email, like any contact-form message (demo-privacy-1), 7 December 2026 before that, since it said the founder may
  *  send one follow-up email (demo-kitchen-2), 27 November 2026 before that, since the Privacy Policy's section 6 named Anthropic (Claude) and
@@ -122,7 +125,7 @@ export function legalUpdatedDate(written: string): Date {
  *  'holding-2026-07-23', typed in the route, and stayed there while the documents moved twice (legal follow-ups,
  *  19 October 2026). ⚠️ It is only WRITTEN, at signup: nothing reads or compares it, so moving it asks no existing truck
  *  to re-accept anything (checked 20 October 2026 — app, edge functions, database functions and triggers). */
-export const TERMS_VERSION = '2026-12-14'
+export const TERMS_VERSION = '2026-12-16'
 
 /** Both documents, for anywhere that renders the pair (footers, consent lines). */
 export const LEGAL_LINKS = [

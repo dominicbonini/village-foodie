@@ -78,6 +78,16 @@ export interface CountrySettings {
   platformFeeAllowed: boolean
   /** Whether the service fee and card surcharge are taxed (D8). Default false. */
   feesTaxed: boolean
+  /** delivery-1 (20261163): delivery orders are offered in this country (GB only today). Absent on hand-built objects → off. */
+  deliveryAvailable?: boolean
+  /** delivery-3 (16 December 2026): delivery is OFFERED here — deliveryAvailable AND the country's address lookup is ready
+   *  (lib/delivery/geo.ts lookupReady: GB postcodes.io; elsewhere GOOGLE_MAPS_API_KEY), the same check deliveryGate makes. Set by the
+   *  server reader (lib/country-settings.ts mapCountryRow). Everything that ADVERTISES delivery (the /features and Billing plan table,
+   *  the plans PDF, the delivery FAQ) reads this; Manage › Settings reads deliveryAvailable to say "not available in your country yet".
+   *  Absent on hand-built objects → off. */
+  deliveryOffered?: boolean
+  /** delivery-1: the country's distance unit (country_settings.distance_unit). */
+  distanceUnit?: 'miles' | 'km'
   allergenSet: AllergenSet   // anz-1: Australia / New Zealand (lib/allergens.ts ANZ); canada-1: Canada (CA); world-countries-1: jp, br, codex
   /** allergen-card-country (21 October 2026): may a truck here show its allergens as ONE card for the whole menu
    *  (allergen_display_mode 'card')? True everywhere except where the law requires allergens per dish (Ireland, FSAI). */

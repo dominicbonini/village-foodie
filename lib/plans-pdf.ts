@@ -246,7 +246,7 @@ export function buildPlansPdfHtml(s: CountrySettings, catalog: PlanCatalog): str
     + row(monthlyOn ? tt('pay.feeMonthly', { mark: cardsOn ? '*' : '' }) : tt(cardsOn ? 'pay.fee' : 'pay.feeNoMark'), tcols.map(p => p.shape === 'noFee' ? `<span class="val">${esc(show(pctLabel(0, s)))}</span>`
       : p.shape === 'included' ? html(tt, 'cell.feeAbove', { fee: fee(p), included: whole(p.includedMinor as number) }) : `<span class="val">${esc(fee(p))}</span>`))
     + row(tt('pay.walkUp'), tcols.map(p => walkUpFree(catalog, p) ? `<span class="val">${esc(tt('cell.free'))}</span>` : none))
-  const sections = tableGroups({ cards: cardsOn, catalog, plans: tcols }).map(g => grp(tt(`group.${g.group}` as never)) + g.rows.map(r => row(tRow(`row.${r.id}.name` as never), tcols.map(p => {
+  const sections = tableGroups({ cards: cardsOn, delivery: s.deliveryOffered === true, catalog, plans: tcols }).map(g => grp(tt(`group.${g.group}` as never)) + g.rows.map(r => row(tRow(`row.${r.id}.name` as never), tcols.map(p => {
     const c = tableCell(catalog, r, p)
     return c === 'off' ? none : c === 'soon' ? `<span class="soon">${esc(tt('cell.comingSoon'))}</span>` : `<span class="yes">${tick(locale)}</span>`
   }), r.note ? noteMarker(r.note) : undefined)).join('')).join('')

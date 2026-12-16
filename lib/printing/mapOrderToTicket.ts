@@ -21,6 +21,9 @@
 // 🔴 RESOLVED HERE, NEVER IN THE RENDERER. resolvePaidStep() is the single paid-step resolver (this is its
 // ninth consumer) and getOrderBalance() is the single balance resolver. ticket.ts does no payment
 // arithmetic and reads none of trucks.show_paid_step / trucks.takes_cash / show_paid_step_override.
+import { addressOf, addressLines, deliveryTimeFor } from '@/lib/delivery/rules'   // delivery-1
+import { deliveryAddressOf, deliveryAddressLines } from '@/lib/delivery/address'   // delivery-2
+import { addressFormatOf } from '@/lib/address-formats'
 import { getOrderBalance, type LedgerRow } from '@/lib/payments/ledger'
 import { resolvePaidStep } from '@/lib/payments/paid-step'
 import type { TicketOrder, TicketReprint } from '@/lib/printing/ticket'
@@ -133,6 +136,18 @@ export function mapOrderToTicket(input: MapTicketInput): TicketOrder {
     })),
 
     notes: order.notes,
+    // delivery-1: the delivery block — undefined for every other order, which prints exactly as before.
+    delivery: order.order_type === 'delivery' ? {
+      readyTime: collection_time ? formatSlot(collection_time, truck?.time) : null,
+      deliverTime: (() => { const d = deliveryTimeFor(collection_time, Number(order.delivery_mins ?? 0)); return d ? formatSlot(d, truck?.time) : null })(),
+      // delivery-2: the truck's country address format (GB: delivery-1's lines exactly).
+      address: (() => {
+        const f = addressFormatOf(truck?.delivery_display?.format ?? truck?.delivery?.format)
+        return f ? deliveryAddressLines(deliveryAddressOf(order.delivery_address, f), f) : addressLines(addressOf(order.delivery_address))
+      })(),
+      note: order.delivery_note ?? null,
+      phone: order.customer_phone ?? null,
+    } : undefined,
     // 🔴 Phase 3 screens — the kitchen's words ("Service fee", "Tip"). `undefined` when there are none, which
     // is every UK order: the renderer then prints exactly what it printed before.
     adjustments: (() => {

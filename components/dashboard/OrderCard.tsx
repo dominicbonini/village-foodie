@@ -17,6 +17,13 @@ import { MoneyProvider, useMoney } from '@/components/MoneyContext'
 import { timeSettingsOr, formatInstantClock } from '@/lib/time-utils'
 import { useT, useAppLocale } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/orderCard'
+// delivery-1
+import '@/lib/i18n/catalog/delivery'
+import { addressOf, addressLines, deliveryTimeFor, metresToUnit } from '@/lib/delivery/rules'
+import { deliveryAddressOf, deliveryAddressLines } from '@/lib/delivery/address'   // delivery-2: the country's address format
+import { addressFormatOf } from '@/lib/address-formats'
+import { formatTime } from '@/lib/time-utils'
+import { groupDealPicks } from '@/lib/deal-slots'   // deals-1
 
 export type ViewMode = 'solo' | 'window' | 'cook'
 
@@ -57,8 +64,12 @@ export function Btn({ label, colour, loading, onClick }: {
   )
 }
 
-export function InlinePriceEditor({ price, quantity, onChange }: {
+export function InlinePriceEditor({ price, quantity, onChange, display, freeLabel }: {
   price: number; quantity: number; onChange: (p: number) => void
+  /** delivery-7: shown in place of the amount when not editing (Add order's delivery line reads "Free" at £0). */
+  display?: React.ReactNode
+  /** delivery-7: a one-tap "Free" beside the box while editing (sets 0). Absent = the editor exactly as before. */
+  freeLabel?: string
 }) {
   // The basket's currency — the Add Order panel's provider (the truck's format: this order does not exist yet).
   const fmt = useMoney()
@@ -74,13 +85,18 @@ export function InlinePriceEditor({ price, quantity, onChange }: {
           onBlur={() => { onChange(parseFloat(val) || 0); setEditing(false) }}
           onKeyDown={e => { if (e.key === 'Enter') { onChange(parseFloat(val) || 0); setEditing(false) } }}
           className="w-16 border border-orange-400 rounded-lg px-1.5 py-1 text-sm font-bold text-slate-900 focus:outline-none text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
+        {freeLabel && (
+          /* onMouseDown keeps the box from blurring first (its blur would save the typed figure and close the editor). */
+          <button type="button" data-price-free onMouseDown={e => e.preventDefault()} onClick={() => { onChange(0); setEditing(false) }}
+            className="text-xs font-semibold px-2 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-slate-300">{freeLabel}</button>
+        )}
       </div>
     )
   }
   return (
     <button onClick={() => { setVal(editableAmount(price, fmt)); setEditing(true) }}
       className="flex items-center gap-1.5 shrink-0 text-right group" title={t('tapToOverride')}>
-      <span className="text-slate-900 font-bold text-sm">{formatMajorOrBare(price * quantity, fmt, 'basket line')}</span>
+      <span className="text-slate-900 font-bold text-sm">{display ?? formatMajorOrBare(price * quantity, fmt, 'basket line')}</span>
       <span className="text-slate-300 group-hover:text-orange-400 transition-colors text-xs" aria-hidden>✏</span>
     </button>
   )
@@ -297,6 +313,8 @@ export function OrderCard({
 }) {
   // Cards always show their content — the collapse/triangle was removed (it only made the box look empty).
   const expanded = true
+  const tD = useT('delivery')   // delivery-1
+  const isDelivery = order.order_type === 'delivery'
   const t = useT('orderCard')
   // Language Phase 2: completionLabel reads its words (messages `orderCard`) in the truck's locale.
   const locale = useAppLocale()
@@ -487,7 +505,8 @@ export function OrderCard({
     // the ordinary flow it has usually already become paid. This branch covers the window where it has
     // not: a confirmed order whose capture failed or is still in flight.
     if (effectivePaid || heldAuthorisation) {
-      return <Btn label={t('collected')} colour="dark" loading={isLoading('collected')} onClick={() => onAction('collected', order.order_key)} />
+      // delivery-1: on a delivery order the same completion reads "Out for delivery" (Completed list, the same payment handling).
+      return <Btn label={isDelivery ? tD('card.outForDelivery') : t('collected')} colour="dark" loading={isLoading('collected')} onClick={() => onAction('collected', order.order_key)} />
     }
     if (completionPresses === 'one') {
       // ── 🔴 A ONE-PRESS TRUCK THAT TAKES CASH CAN NOW SAY WHICH IT WAS. ────────────────────────
@@ -508,9 +527,10 @@ export function OrderCard({
       if (takesCash) {
         return (
           <>
-            <Btn label={`${t('cashIcon')} ${t('cashAndCollected')}`} colour="money" loading={isLoading('collected_cash')}
+            {/* delivery-1b: on a delivery order "collected" reads "out for delivery" — the same two actions underneath. */}
+            <Btn label={`${t('cashIcon')} ${isDelivery ? tD('card.cashAndOut') : t('cashAndCollected')}`} colour="money" loading={isLoading('collected_cash')}
               onClick={() => onAction('collected_cash', order.order_key)} />
-            <Btn label={`💳 ${t('cardAndCollected')}`} colour="money" loading={isLoading('collected_card')}
+            <Btn label={`💳 ${isDelivery ? tD('card.cardAndOut') : t('cardAndCollected')}`} colour="money" loading={isLoading('collected_card')}
               onClick={() => onAction('collected_card', order.order_key)} />
           </>
         )
@@ -521,7 +541,8 @@ export function OrderCard({
       // ⚠️ THE CASH/CARD PAIR ABOVE NEEDS NO FLAG: `collected_cash` / `collected_card` say it in their
       // own names, and the handler tests those directly.
       // The CASH PAIR above is decided before this line; from here the label is the shared one.
-      return <Btn label={completionLabel({ paid: effectivePaid, heldAuthorisation, completionPresses, partPaid: effectivePartPaid, balanceLabel: money(balance.balanceMinor), locale })}
+      // delivery-1b: a one-press delivery reads "Mark paid & out for delivery" (same action, same booking).
+      return <Btn label={isDelivery ? tD('card.markPaidAndOut') : completionLabel({ paid: effectivePaid, heldAuthorisation, completionPresses, partPaid: effectivePartPaid, balanceLabel: money(balance.balanceMinor), locale })}
         colour="dark" loading={isLoading('collected')} onClick={() => onAction('collected', order.order_key, { booksPayment: true })} />
     }
     // ORANGE — a MONEY action, in the page's own brand colour. GREEN means a KITCHEN state advancing
@@ -799,7 +820,7 @@ export function OrderCard({
       {/* 🔴 ONE EXPRESSION, IN lib/order-completion-label. This branch used to be written out here AND in
           completionBtn, with a comment saying the two would drift; the demo introduction now names the
           same button, which would have made a third copy. Same order, same strings. */}
-      {completionLabel({ paid: effectivePaid, heldAuthorisation, completionPresses, partPaid: effectivePartPaid, balanceLabel: money(balance.balanceMinor), locale })}
+      {isDelivery && (effectivePaid || heldAuthorisation) ? tD('card.outForDelivery') : isDelivery && completionPresses === 'one' ? tD('card.markPaidAndOut') : completionLabel({ paid: effectivePaid, heldAuthorisation, completionPresses, partPaid: effectivePartPaid, balanceLabel: money(balance.balanceMinor), locale })}
     </button>
   )
   const [struckUnits, setStruckUnits] = useState<Record<number, number>>({})
@@ -917,13 +938,14 @@ export function OrderCard({
         name: item.name, quantity: item.quantity,
         modifiers: item.modifiers, note: item.specialInstructions,
       })),
+      // deals-1: a slot's repeated picks (same dish, options and note) are one line with their count — a deal from before
+      // (one pick per slot) gives exactly the quantity-1 lines it always did.
       ...(order.deals ?? []).flatMap(d =>
-        Object.entries(d.slots)
-          .filter(([, v]) => v)
-          .map(([cat, itemName]) => ({
-            name: itemName as string, quantity: 1,
-            modifiers: (d.slotModifiers || {})[cat] || undefined,
-            note: (d.slotNotes || {})[cat] || undefined,
+        groupDealPicks(d)
+          .map(g => ({
+            name: g.name, quantity: g.count,
+            modifiers: (g.mods.length ? g.mods : undefined) as CookLine['modifiers'],
+            note: g.note || undefined,
             dealName: d.name,
             dealPrice: d.price,
           }))
@@ -1134,6 +1156,49 @@ export function OrderCard({
   // thing that moved, so no element on this card changes width or position in any view mode.
   // ⚠️ NO CONTACT DETAILS ⇒ THE PLAIN SPAN, BYTE-IDENTICAL TO BEFORE. A walk-up with no email and no
   // phone gets no glyph and nothing to tap — never an affordance that leads nowhere.
+  // ── delivery-1: THE DELIVERY STRIP — one dark-purple line under the header, the word DELIVERY always in it. Dashboard:
+  // "DELIVERY · arrives ~18:20 · 1.4 mi ›"; kitchen screen and Cook view: "DELIVERY · ~18:20 ›" (no distance). Red from the promised
+  // arrival until Out for delivery (never red once out). Tapping it opens the contact panel (the address lives there).
+  // delivery-2: the address in the truck's country format (GB: exactly delivery-1's lines).
+  const deliveryFormat = isDelivery ? addressFormatOf(truck?.delivery_display?.format ?? truck?.delivery?.format) : undefined
+  const deliveryAddr = isDelivery ? (deliveryFormat ? deliveryAddressOf(order.delivery_address, deliveryFormat) : addressOf(order.delivery_address)) : null
+  const deliveryClock = isDelivery ? deliveryTimeFor(order.slot, Number(order.delivery_mins ?? 0)) : null
+  const deliveryLate = isDelivery && !!order.delivery_due_at && order.status !== 'collected' && !['cancelled', 'rejected'].includes(String(order.status))
+    && Date.now() >= new Date(order.delivery_due_at).getTime()
+  // delivery-1c (Dominic's review, 15 Dec): the time is always kept; the distance is the first thing to go.
+  //   kitchen screen / Cook: "DELIVERY · ~18:20" (+ " · outside area" / " · not checked") — never a distance, never "arrives".
+  //   dashboard: "DELIVERY · ~18:20" + " · 1.4 mi" (the distance wraps out of sight when the card is too narrow, never an
+  //   ellipsis through the time); with an override "DELIVERY · arrives ~18:20 · outside area" (no distance).
+  //   No time at all (a legacy row): just "DELIVERY".
+  // The kitchen screen renders the card as 'window' (Full) or 'cook'; the dashboard as 'solo'. (Not `kdsMode`: that is the truck's
+  // lifecycle switch and is true on the dashboard too for a truck that uses the kitchen screen.)
+  const onKitchenScreen = cardStyle === 'window' || cardStyle === 'cook'
+  const deliveryStripParts = (() => {
+    if (!isDelivery) return { main: '', extra: '', dist: '' }
+    const word = tD('card.word')
+    const time = deliveryClock ? formatTime(deliveryClock, cardTime) : null
+    const override = order.delivery_override === 'outside_area' ? tD('card.outsideArea') : order.delivery_override === 'not_checked' ? tD('card.notChecked') : ''
+    if (onKitchenScreen) return { main: [word, time ? tD('card.kitchen', { time }) : ''].filter(Boolean).join(' · '), extra: override, dist: '' }
+    if (override) return { main: [word, time ? tD('card.arrives', { time }) : ''].filter(Boolean).join(' · '), extra: override, dist: '' }
+    const unit = truck?.delivery?.unit ?? truck?.delivery_display?.unit ?? 'miles'
+    const dist = order.delivery_distance_m != null ? tD('card.distance', { unit, n: String(metresToUnit(order.delivery_distance_m, unit)) }) : ''
+    return { main: [word, time ? tD('card.kitchen', { time }) : ''].filter(Boolean).join(' · '), extra: '', dist }
+  })()
+  const deliveryStrip = isDelivery ? (
+    <button type="button" data-delivery-strip={deliveryLate ? 'late' : 'on-time'}
+      onClick={(e) => { e.stopPropagation(); setShowContact(v => !v) }}
+      style={{ background: deliveryLate ? '#DC2626' : '#4338CA', minHeight: onKitchenScreen ? undefined : 44 }}
+      className="w-full text-left text-white text-xs font-black tracking-wide px-3 py-1.5 flex items-center gap-1">
+      {/* The time is never cut. " · 1.4 mi" sits on a one-line-high row: when it does not fit it wraps to a clipped second line, so it
+          drops whole. " · outside area" / " · not checked" is never dropped: when it does not fit it wraps to a second, visible line. */}
+      <span className={`flex-1 min-w-0 flex flex-wrap leading-4 ${deliveryStripParts.extra ? '' : 'overflow-hidden h-4'}`} data-delivery-strip-text>
+        <span className="whitespace-nowrap">{deliveryStripParts.main}</span>
+        {deliveryStripParts.extra && <span className="whitespace-pre" data-delivery-override>{` · ${deliveryStripParts.extra}`}</span>}
+        {deliveryStripParts.dist && <span className="whitespace-pre" data-delivery-distance>{` · ${deliveryStripParts.dist}`}</span>}
+      </span><span aria-hidden className="flex-shrink-0">›</span>
+    </button>
+  ) : null
+
   const nameEl = (className: string) => (
     (order.customer_email || order.customer_phone) ? (
       <button
@@ -1390,8 +1455,18 @@ export function OrderCard({
         </div>
       )}
 
+      {deliveryStrip}
+
       {showContact && (
         <div className="px-4 py-2 bg-white border-t border-slate-100 text-xs space-y-0.5">
+          {/* delivery-1: the address only here, when the operator opens the panel — never on the card by default. No map link. */}
+          {isDelivery && deliveryAddr && (
+            <div className="pb-1">
+              <p className="text-[10px] font-black tracking-wider text-slate-500">{tD('card.deliverTo')}</p>
+              {(deliveryFormat ? deliveryAddressLines(deliveryAddr, deliveryFormat) : addressLines(deliveryAddr)).map((l, i) => <p key={i} className="text-sm font-semibold text-slate-800">{l}</p>)}
+              {order.delivery_note && <p className="mt-1 text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded px-2 py-1">📝 {order.delivery_note}</p>}
+            </div>
+          )}
           {order.customer_email && (
             <a href={`mailto:${order.customer_email}`} className="block text-orange-500 hover:text-orange-600">
               ✉ {order.customer_email}
@@ -1491,13 +1566,12 @@ export function OrderCard({
                       </span>
                     )}
                   </div>
-                  {Object.entries(deal.slots).filter(([, v]) => v).map(([slotCat, itemName]) => {
-                    const mods = (deal.slotModifiers ?? {})[slotCat] ?? []
-                    const note = (deal.slotNotes ?? {})[slotCat]
+                  {groupDealPicks(deal).map(({ key: slotCat, name: itemName, count, mods, note }) => {
+                    // deals-1: a slot's repeated picks show once with their count ("4× Margherita"); older deals: "1×" each, as before.
                     return (
                       <div key={slotCat} className="pl-4 mt-0.5">
                         <div className="flex items-baseline justify-between gap-2 text-sm">
-                          <span className="flex-1 font-normal text-slate-900">1× {itemName}</span>
+                          <span className="flex-1 font-normal text-slate-900">{count}× {itemName}</span>
                           {/* ⚠️ THIS SPAN IS THE PRICE COLUMN, ALREADY EMPTY — a deal slot never carries
                               a price and this reserves the width so its name lines up with the priced
                               rows above. With every price gone there is nothing left to line up with, so

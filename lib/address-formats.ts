@@ -44,6 +44,8 @@ export type PostalLabel = 'postcode' | 'eircode' | 'zip' | 'postalCode'
 export type RegionLabel = 'state' | 'stateTerritory' | 'province' | 'county' | 'prefecture' | 'emirate' | 'region'
 /** 'area' is GB/US's "Area (village, town or city)" (en-US "City or town"); 'townOrArea' is Ireland's "Town or area". */
 export type LocalityLabel = 'area' | 'townOrArea' | 'city' | 'suburb' | 'townOrCity'
+/** delivery-3: a delivery-only locality word (delivery.townLabel.*) a format may use instead of its LocalityLabel. */
+export type DeliveryLocalityLabel = 'district'
 export type FieldLabel = PostalLabel | RegionLabel | LocalityLabel | 'street'
 export type PostalNormaliser = 'gb' | 'eircode' | 'digits' | 'zip' | 'ca' | 'none'
   // europe-settings: "110 00" (CZ, SK, GR, SE), "00-950" (PL), "1000-001" (PT), "1012 JS" (NL), "VLT 1117" (MT), "L-1648", "LV-1050", "LT-01143"
@@ -136,6 +138,15 @@ export interface AddressAi {
 
 export type PlacesAdminLevel = 'administrative_area_level_1' | 'administrative_area_level_2'
 
+/** delivery-2 (16 December 2026, docs/delivery-2-report.md): how a customer checks they are inside a truck's delivery area.
+ *  'postcode' — the postcode alone (one postcode is a small area: GB, the Eircode, Singapore's building code); the sheet asks
+ *  for it and nothing more is looked up. 'postcodeThenAddress' — the postal code covers a wide area (a ZIP, a 4-digit code,
+ *  most of Europe): the sheet checks the postal code, then the FULL address is checked again at checkout and on the server.
+ *  'address' — no postal code, or one people don't use (Hong Kong, the UAE, the shared 'intl' format): the sheet asks for the
+ *  address itself, and no postal code field is shown anywhere in delivery. Explicit per format (Dominic, 16 Dec 2026). */
+export type DeliveryCheck = 'postcode' | 'postcodeThenAddress' | 'address'
+export const DELIVERY_CHECKS: readonly DeliveryCheck[] = ['postcode', 'postcodeThenAddress', 'address']
+
 export interface AddressFormat {
   key: AddressFormatKey
   /** Admin › Countries' dropdown. Admin-only English, like the registry's currency names. */
@@ -153,6 +164,11 @@ export interface AddressFormat {
     identifiesPremises: boolean
   }
   entry: AddressEntry
+  /** delivery-2: how a delivery customer checks they are in the area (see DeliveryCheck). */
+  /** delivery-3 (16 Dec 2026): `localityLabel` — the delivery form's word for the locality where it differs from the format's own
+   *  (Hong Kong: "District", delivery.townLabel.district); absent → the locality field's label, as before. Manage's address words
+   *  are not affected. */
+  delivery: { check: DeliveryCheck; localityLabel?: DeliveryLocalityLabel }
   /** Placeholders for the entry forms ("e.g. …" around them is a message). `addressLine` is the Address box's example
    *  (GB's includes the town, as it always has); `importPostalCode` is the import review's postal column;
    *  `paste` is the venue-and-town part of the paste box's example. */
@@ -669,6 +685,7 @@ function europeFormat(r: EuropeRow): AddressFormat {
     regions: r.regions ? { list: r.regions.list, shownAs: 'code' } : null,
     postalCode: { pattern: r.postal.pattern, normaliser: r.postal.normaliser, example: r.postal.example, identifiesPremises: false },
     entry: { customersSee: true, postalCheck: true, requiredMarks: true, regionInput: r.regions ? 'select' : 'text', sublines: 'area', reviewAndPlaces: true },
+    delivery: { check: 'postcodeThenAddress' },
     examples: {
       venue: r.examples.venue, addressLine: `${r.examples.street}, ${r.examples.locality}`, locality: r.examples.locality,
       ...(r.regions ? { region: r.regions.example } : {}), importPostalCode: r.postal.example, paste: r.examples.paste,
@@ -1008,6 +1025,8 @@ interface WorldRow {
   townParts: readonly string[]
   /** How the locality field is labelled (the `address.label.*` variant). */
   localityLabel: LocalityLabel
+  /** delivery-3: the delivery form's locality word, where it differs (AddressFormat.delivery.localityLabel). */
+  deliveryLocalityLabel?: DeliveryLocalityLabel
   /** The separator between a line's parts — ", " unless the language writes an address without commas (Japanese: a space). */
   sep?: string
   examples: { venue: string; street: string; locality: string; paste: string }
@@ -1018,6 +1037,8 @@ interface WorldRow {
   /** world-countries-5: keep the Places top-level region's NAME (no list, no code) on a picked town — the shared 'intl'
    *  format, so lib/region-blocks.ts can refuse a blocked region (Crimea, Abkhazia, Transnistria…). Nothing displays it. */
   regionName?: true
+  /** delivery-2: how a delivery customer checks they are in the area. */
+  deliveryCheck: DeliveryCheck
 }
 
 function worldAi(r: WorldRow): AddressAi {
@@ -1100,6 +1121,7 @@ function worldFormat(r: WorldRow): AddressFormat {
       ? { pattern: r.postal.pattern, normaliser: r.postal.normaliser, example: r.postal.example, identifiesPremises: r.postal.identifiesPremises }
       : { pattern: '^$', normaliser: 'none', example: '', identifiesPremises: false },
     entry: { customersSee: true, postalCheck: !!r.postal, requiredMarks: true, regionInput: r.regions ? 'select' : 'text', sublines: 'area', reviewAndPlaces: true },
+    delivery: { check: r.deliveryCheck, ...(r.deliveryLocalityLabel ? { localityLabel: r.deliveryLocalityLabel } : {}) },
     examples: {
       venue: r.examples.venue, addressLine: `${r.examples.street}, ${r.examples.locality}`, locality: r.examples.locality,
       ...(r.regions ? { region: r.regions.example } : {}), importPostalCode: r.postal?.example ?? '', paste: r.examples.paste,
@@ -1182,6 +1204,7 @@ const TAX_AE: RegionSalesTax = { label: 'VAT', milli: 0 }
 const WORLD_ROWS: readonly WorldRow[] = [
   {
     key: 'br', country: 'Brazil', adminLabel: 'Brazil — cidade, UF, CEP',
+    deliveryCheck: 'postcodeThenAddress',
     postal: { pattern: '^\\d{5}-\\d{3}$', normaliser: 'nnnnn_nnn', example: '04094-050', label: 'postalCode', local: 'CEP', desc: '8 digits written "NNNNN-NNN"', identifiesPremises: false },
     townParts: ['{locality}', '{region}', '{postalCode}'], localityLabel: 'city',
     examples: { venue: 'Parque Ibirapuera', street: 'Av. Pedro Álvares Cabral, 1000', locality: 'São Paulo', paste: 'Parque Ibirapuera, São Paulo' },
@@ -1191,6 +1214,7 @@ const WORLD_ROWS: readonly WorldRow[] = [
   },
   {
     key: 'mx', country: 'Mexico', adminLabel: 'Mexico — C.P., ciudad, estado',
+    deliveryCheck: 'postcodeThenAddress',
     postal: { pattern: '^\\d{5}$', normaliser: 'digits', example: '06000', label: 'postalCode', local: 'código postal (C.P.)', desc: '5 digits', identifiesPremises: false },
     townParts: ['{postalCode} {locality}', '{region}'], localityLabel: 'city',
     examples: { venue: 'Zócalo', street: 'Plaza de la Constitución s/n', locality: 'Ciudad de México', paste: 'Zócalo, Ciudad de México' },
@@ -1200,6 +1224,7 @@ const WORLD_ROWS: readonly WorldRow[] = [
   },
   {
     key: 'jp', country: 'Japan', adminLabel: 'Japan — 〒, 都道府県, 市区町村',
+    deliveryCheck: 'postcodeThenAddress',
     postal: { pattern: '^\\d{3}-\\d{4}$', normaliser: 'nnn_nnnn', example: '151-0052', label: 'postcode', local: '郵便番号 (postal code)', desc: '7 digits written "NNN-NNNN", after the 〒 mark', identifiesPremises: false },
     townParts: ['〒{postalCode}', '{region}{locality}'], localityLabel: 'city', sep: ' ',
     examples: { venue: '代々木公園', street: '代々木神園町2-1', locality: '渋谷区', paste: '代々木公園、渋谷区' },
@@ -1209,6 +1234,7 @@ const WORLD_ROWS: readonly WorldRow[] = [
   },
   {
     key: 'sg', country: 'Singapore', adminLabel: 'Singapore — postal code (one building)',
+    deliveryCheck: 'postcode',
     postal: { pattern: '^\\d{6}$', normaliser: 'digits', example: '018956', label: 'postalCode', local: 'postal code', desc: '6 digits, one per building', identifiesPremises: true },
     townParts: ['{locality} {postalCode}'], localityLabel: 'area',
     examples: { venue: 'Marina Bay Sands', street: '10 Bayfront Avenue', locality: 'Singapore', paste: 'Marina Bay Sands, Singapore' },
@@ -1217,14 +1243,17 @@ const WORLD_ROWS: readonly WorldRow[] = [
   },
   {
     key: 'hk', country: 'Hong Kong', adminLabel: 'Hong Kong — district, area (no postal codes)',
+    deliveryCheck: 'address',
     postal: null,
     townParts: ['{locality}', '{region}'], localityLabel: 'area',
+    deliveryLocalityLabel: 'district',   // delivery-3 (Dominic, 16 Dec 2026): the delivery form says "District" (地區), not "Town or village"
     examples: { venue: '中環海濱活動空間', street: '龍和道9號', locality: '中環', paste: '中環海濱活動空間，中環' },
     language: 'Traditional Chinese or English', timeHint: '"下午6時", "6pm", "18:00"',
     regions: { list: HK_AREAS, label: 'region', example: '香港島', local: 'area (Hong Kong Island, Kowloon or the New Territories)', shownAs: 'name', required: false },
   },
   {
     key: 'my', country: 'Malaysia', adminLabel: 'Malaysia — poskod, bandar, negeri',
+    deliveryCheck: 'postcodeThenAddress',
     postal: { pattern: '^\\d{5}$', normaliser: 'digits', example: '50050', label: 'postcode', local: 'poskod', desc: '5 digits', identifiesPremises: false },
     townParts: ['{postalCode} {locality}', '{region}'], localityLabel: 'townOrCity',
     examples: { venue: 'Dataran Merdeka', street: 'Jalan Raja', locality: 'Kuala Lumpur', paste: 'Dataran Merdeka, Kuala Lumpur' },
@@ -1233,6 +1262,7 @@ const WORLD_ROWS: readonly WorldRow[] = [
   },
   {
     key: 'th', country: 'Thailand', adminLabel: 'Thailand — district, province, postal code',
+    deliveryCheck: 'postcodeThenAddress',
     postal: { pattern: '^\\d{5}$', normaliser: 'digits', example: '10330', label: 'postalCode', local: 'รหัสไปรษณีย์ (postal code)', desc: '5 digits', identifiesPremises: false },
     townParts: ['{locality} {postalCode}'], localityLabel: 'townOrCity',
     examples: { venue: 'สวนลุมพินี', street: 'ถนนพระรามที่ 4', locality: 'กรุงเทพมหานคร', paste: 'สวนลุมพินี, กรุงเทพมหานคร' },
@@ -1241,6 +1271,7 @@ const WORLD_ROWS: readonly WorldRow[] = [
   },
   {
     key: 'ae', country: 'United Arab Emirates', adminLabel: 'UAE — area, emirate (no postal codes)',
+    deliveryCheck: 'address',
     postal: null,
     townParts: ['{locality}', '{region}'], localityLabel: 'area',
     examples: { venue: 'The Beach JBR', street: 'Jumeirah Beach Residence', locality: 'Dubai Marina', paste: 'The Beach JBR, Dubai Marina' },
@@ -1251,6 +1282,7 @@ const WORLD_ROWS: readonly WorldRow[] = [
   // world-countries-5 (12 November 2026): the shared format for the 167 new countries — LAST, as in 20261093's CHECK.
   {
     key: 'intl', country: 'the country', adminLabel: 'International — town or city, optional postal code (world-countries-5, shared)', regionName: true,
+    deliveryCheck: 'address',
     postal: { pattern: '^[A-Z0-9][A-Z0-9 -]{1,9}$', normaliser: 'none', example: '10000', label: 'postalCode', local: 'postal code', desc: 'letters, digits, spaces or a hyphen, as written locally', identifiesPremises: false },
     townParts: ['{locality}', '{postalCode}'], localityLabel: 'townOrCity',
     examples: { venue: 'Central Market', street: 'Main Street', locality: 'City Centre', paste: 'Central Market, City Centre' },
@@ -1270,6 +1302,7 @@ export const ADDRESS_FORMATS: Readonly<Record<AddressFormatKey, AddressFormat>> 
     regions: null,
     postalCode: { pattern: '^([A-Z]{1,2}\\d[A-Z\\d]? \\d[A-Z]{2}|GIR 0AA)$', normaliser: 'gb', example: 'CB8 8PD', identifiesPremises: true },
     entry: { customersSee: false, postalCheck: false, requiredMarks: false, regionInput: 'text', sublines: 'legacy', reviewAndPlaces: false },
+    delivery: { check: 'postcode' },
     examples: { venue: 'The Crown', addressLine: '123 High St, Wickhambrook', locality: 'Wickhambrook', importPostalCode: 'CB22 5EJ', paste: 'The Crown, Wickhambrook' },
     templates: {
       line: COMMA_VENUE_LOCALITY_POSTAL,
@@ -1292,6 +1325,7 @@ export const ADDRESS_FORMATS: Readonly<Record<AddressFormatKey, AddressFormat>> 
     regions: { list: US_STATES, shownAs: 'code' },
     postalCode: { pattern: '^\\d{5}(-\\d{4})?$', normaliser: 'zip', example: '78701', identifiesPremises: false },
     entry: { customersSee: false, postalCheck: false, requiredMarks: false, regionInput: 'text', sublines: 'legacy', reviewAndPlaces: false },
+    delivery: { check: 'postcodeThenAddress' },
     examples: { venue: 'Main Street Brewery', addressLine: '123 Main St, Austin, TX 78701', locality: 'Austin', region: 'NJ', importPostalCode: '78701', paste: 'Zilker Park, Austin' },
     templates: {
       line: { sep: ', ', parts: ['{venue}', '{locality}', '{region} {postalCode}'] },
@@ -1319,6 +1353,7 @@ export const ADDRESS_FORMATS: Readonly<Record<AddressFormatKey, AddressFormat>> 
     regions: { list: IE_COUNTIES, shownAs: 'name' },
     postalCode: { pattern: '^([AC-FHKNPRTV-Y]\\d{2}|D6W) [0-9AC-FHKNPRTV-Y]{4}$', normaliser: 'eircode', example: 'D02 X963', identifiesPremises: true },
     entry: { customersSee: true, postalCheck: true, requiredMarks: true, regionInput: 'select', sublines: 'area', reviewAndPlaces: true },
+    delivery: { check: 'postcode' },
     examples: { venue: "People's Park", addressLine: '12 Main Street, Limerick', locality: 'Limerick', region: 'Co. Limerick', importPostalCode: 'V94 X2T6', paste: "People's Park, Limerick" },
     templates: {
       // The county only when one was given: "People's Park, Limerick, V94 X2T6" / "…, Listowel, Co. Kerry, V31 …".
@@ -1342,6 +1377,7 @@ export const ADDRESS_FORMATS: Readonly<Record<AddressFormatKey, AddressFormat>> 
     regions: { list: AU_STATES, shownAs: 'code' },
     postalCode: { pattern: '^\\d{4}$', normaliser: 'digits', example: '2026', identifiesPremises: false },
     entry: { customersSee: true, postalCheck: true, requiredMarks: true, regionInput: 'select', sublines: 'area', reviewAndPlaces: true },
+    delivery: { check: 'postcodeThenAddress' },
     examples: { venue: 'Bondi Pavilion', addressLine: '1 Queen Elizabeth Dr, Bondi Beach', locality: 'Bondi Beach', region: 'NSW', importPostalCode: '2026', paste: 'Bondi Pavilion, Bondi Beach' },
     templates: {
       line: { sep: ', ', parts: ['{venue}', '{locality} {region} {postalCode}'] },
@@ -1364,6 +1400,7 @@ export const ADDRESS_FORMATS: Readonly<Record<AddressFormatKey, AddressFormat>> 
     regions: null,
     postalCode: { pattern: '^\\d{4}$', normaliser: 'digits', example: '1011', identifiesPremises: false },
     entry: { customersSee: true, postalCheck: true, requiredMarks: true, regionInput: 'select', sublines: 'area', reviewAndPlaces: true },
+    delivery: { check: 'postcodeThenAddress' },
     examples: { venue: 'Western Park', addressLine: '1 Ponsonby Rd, Ponsonby', locality: 'Auckland', suburb: 'Ponsonby', importPostalCode: '1011', paste: 'Western Park, Auckland' },
     templates: {
       line: { sep: ', ', parts: ['{venue}', '{suburb}', '{locality} {postalCode}'] },
@@ -1386,6 +1423,7 @@ export const ADDRESS_FORMATS: Readonly<Record<AddressFormatKey, AddressFormat>> 
     regions: { list: CA_PROVINCES, shownAs: 'code' },
     postalCode: { pattern: '^[ABCEGHJ-NPRSTVXY]\\d[ABCEGHJ-NPRSTV-Z] \\d[ABCEGHJ-NPRSTV-Z]\\d$', normaliser: 'ca', example: 'M5V 3L9', identifiesPremises: false },
     entry: { customersSee: true, postalCheck: true, requiredMarks: true, regionInput: 'select', sublines: 'area', reviewAndPlaces: true },
+    delivery: { check: 'postcodeThenAddress' },
     examples: { venue: 'Trinity Bellwoods Park', addressLine: '790 Queen St W, Toronto', locality: 'Toronto', region: 'ON', importPostalCode: 'M5V 3L9', paste: 'Trinity Bellwoods Park, Toronto' },
     templates: {
       line: { sep: ', ', parts: ['{venue}', '{locality}', '{region} {postalCode}'] },
@@ -1409,6 +1447,7 @@ export const ADDRESS_FORMATS: Readonly<Record<AddressFormatKey, AddressFormat>> 
     regions: null,
     postalCode: { pattern: '^\\d{5}$', normaliser: 'digits', example: '69002', identifiesPremises: false },
     entry: { customersSee: true, postalCheck: true, requiredMarks: true, regionInput: 'text', sublines: 'area', reviewAndPlaces: true },
+    delivery: { check: 'postcodeThenAddress' },
     examples: { venue: 'Place Bellecour', addressLine: '12 rue de la République, Lyon', locality: 'Lyon', importPostalCode: '69002', paste: 'Place Bellecour, Lyon' },
     templates: {
       line: { sep: ', ', parts: ['{venue}', '{postalCode} {locality}'] },
@@ -1598,6 +1637,9 @@ export function validateAddressFormats(formats: Readonly<Record<string, AddressF
       else if (!['venue', 'country'].includes(m[1]) && !keys.includes(m[1] as AddressFieldKey)) at(`template token {${m[1]}} has no field`)
     }
     if (!f.templates.area.length) at('no area template')
+    // delivery-2: a known delivery check; a postcode-based one needs a postal field to check.
+    if (!(DELIVERY_CHECKS as readonly string[]).includes(f.delivery?.check)) at(`unknown delivery check ${String(f.delivery?.check)}`)
+    else if (f.delivery.check !== 'address' && !hasPostal) at(`delivery check "${f.delivery.check}" needs a postal code field`)
     if (f.regions) {
       const codes = f.regions.list.map(r => r.code)
       if (!codes.length) at('an empty region list')

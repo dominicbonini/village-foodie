@@ -246,12 +246,17 @@ export function tableCell(catalog: PlanCatalog, row: FeatureTableRow, plan: Pick
 // plans-everywhere-2: + 'tap_to_pay' ("Take payment on your phone", Stripe in person) — no Stripe for trucks where they can't take cards.
 export const CARD_ONLY_ROWS: readonly string[] = ['online_payments', 'tap_to_pay']
 
+/** delivery-1 (15 December 2026): rows shown only where the country offers delivery (delivery-3: CountrySettings.deliveryOffered —
+ *  delivery_available AND the lookup ready, the deliveryGate check). */
+export const DELIVERY_ROWS: readonly string[] = ['delivery']
+
 /** The table's feature rows, by group, in the STANDING ORDER (plan-features-1: `byAvailability` against the plans the table shows).
- *  `cards: false` (a country without online card payments) leaves out the card-only rows; absent or true, every row. */
-export function tableGroups(opts: { cards?: boolean; catalog: PlanCatalog; plans: readonly Pick<TableColumn, 'plan' | 'trial'>[] }): { group: FeatureGroup; rows: FeatureTableRow[] }[] {
+ *  `cards: false` (a country without online card payments) leaves out the card-only rows; absent or true, every row.
+ *  delivery-1: the delivery rows only with `delivery: true` (the country's deliveryOffered) — absent, they are left out. */
+export function tableGroups(opts: { cards?: boolean; delivery?: boolean; catalog: PlanCatalog; plans: readonly Pick<TableColumn, 'plan' | 'trial'>[] }): { group: FeatureGroup; rows: FeatureTableRow[] }[] {
   return FEATURE_GROUPS.map(group => ({
     group,
-    rows: byAvailability(FEATURE_TABLE.filter(r => r.group === group && (opts.cards !== false || !CARD_ONLY_ROWS.includes(r.id))), r => r, opts.catalog, opts.plans),
+    rows: byAvailability(FEATURE_TABLE.filter(r => r.group === group && (opts.cards !== false || !CARD_ONLY_ROWS.includes(r.id)) && (opts.delivery === true || !DELIVERY_ROWS.includes(r.id))), r => r, opts.catalog, opts.plans),
   }))
 }
 

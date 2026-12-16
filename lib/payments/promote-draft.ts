@@ -87,6 +87,12 @@ import { readEventRegion } from '@/lib/event-region-read'
 import { addressFormatForTruck } from '@/lib/country-settings'   // address-formats-1
 import { logOrderEvent } from '@/lib/audit/order-audit'   // france-records-1
 import { receiptForOrderKey } from '@/lib/receipt-server'   // france-receipts-1
+// delivery-1
+import { eventWindowCounts } from '@/lib/delivery/server'
+import { deliveryOneLineFor } from '@/lib/delivery/address'   // delivery-2: the address in the truck's country format
+import { deliveryTimeFor, addressOf, addressOneLine, deliverySettingsOf, windowHasRoom, lastReadyMins, hhmmToMins, minsToHhmm, windowStartMins } from '@/lib/delivery/rules'
+import { eventTimeMins, eventEndMins } from '@/lib/event-window'
+import { deliveryDueAt } from '@/lib/delivery/due'
 import { withSplitNotes } from '@/lib/line-notes'   // france-notes-1
 
 /** What a refusal tells the customer: the sentence, in the truck's language, and the code and values it was
@@ -184,6 +190,9 @@ export async function promoteDraft(
                ...refusalFor(null, 'truck_not_taking_orders') }
     }
     const locale = await localeForTruck(truck)
+    // delivery-1: a delivery draft — its half-hour limit is the truck's NOW (a setting changed while paying applies).
+    const isDelivery = draft.order_type === 'delivery'
+    const deliveryMax = deliverySettingsOf(truck).maxPer30
 
     // 🔴 THE TRUCK'S CLOCK (Phase 2B) — its zone decides "today" here and in placement / auto-accept below.
     const truckTz = await truckTimeZone(truck)
@@ -295,8 +304,8 @@ export async function promoteDraft(
         // Same three-layer rule as the pay-at-hatch path — a card order is placed on the identical grid.
         const vanIv = await resolveIntervalsFor(supabase, vanId, eventRow?.id ?? null)
         const customerIntervalMins = (vanId || vanIv.fromEvent) ? vanIv.customer : (truck.collection_interval_mins ?? 0)
-        const claim = await placeOrderInSlotLocked(
-          draft.truck_id, draft.event_date, eventRow?.id ?? null, draft.requested_slot, orderLines,
+        const place = (requested: string | null) => placeOrderInSlotLocked(
+          draft.truck_id, draft.event_date as string, eventRow?.id ?? null, requested, orderLines,
           itemCatMap, catConfigs,
           eventRow?.start_time ?? null, eventRow?.end_time ?? null,
           customerIntervalMins,
@@ -306,6 +315,28 @@ export async function promoteDraft(
           batchReservationsOn,
           truckTz,
         )
+        let claim = await place(draft.requested_slot)
+        // ── delivery-1: THE HALF-HOUR LIMIT, CHECKED AND RESERVED HERE, UNDER THE EVENT LOCK ──────────────────────────────
+        // Every delivery order (online promotion, phone, edits) is counted and written under this same per-event lock, so two
+        // customers can never both take the last place in a half-hour. ASAP walks forward to the first half-hour with room;
+        // a time the customer CHOSE whose half-hour filled while they paid is refused and the hold released (no money taken).
+        if (isDelivery && claim.booked && claim.finalSlot) {
+          const dmins = Number(draft.delivery_mins ?? 0)
+          const limits = { mins: dmins, maxPer30: deliveryMax }
+          const counts = await eventWindowCounts(supabase, eventRow?.id ?? null)
+          const last = lastReadyMins(eventEndMins(eventRow?.start_time, eventRow?.end_time), dmins)
+          const tooLate = (slot: string) => { const m = eventTimeMins(eventRow?.start_time, eventRow?.end_time, slot); return last != null && m != null && m > last }
+          let guard = 0
+          while (claim.booked && claim.finalSlot && !draft.requested_slot && !windowHasRoom(claim.finalSlot, limits, counts) && !tooLate(claim.finalSlot) && guard++ < 48) {
+            const r = hhmmToMins(claim.finalSlot) as number
+            claim = await place(minsToHhmm(windowStartMins(r + dmins) + 30 - dmins))
+          }
+          if (!claim.booked || !claim.finalSlot || !windowHasRoom(claim.finalSlot, limits, counts) || tooLate(claim.finalSlot)) {
+            await markPromotionFailed(supabase, orderKey, 'delivery_window_full')
+            const cancelled = await releaseHold(supabase, draft)
+            return { status: 'refused', orderKey, reason: 'delivery_window_full', cancelled, ...refusalFor(locale, 'delivery_window_full') }
+          }
+        }
         claimReservation = claim.reservation ?? null
         if (claim.booked && claim.finalSlot) {
           booked = true
@@ -408,6 +439,15 @@ export async function promoteDraft(
           // the order record what the customer was actually charged in. `country` is left to the trigger.
           currency:       draft.currency,
           notes:          draft.notes,
+          // delivery-1: the address and the server's area check, from the draft; the promised arrival from the PLACED slot
+          // (stored, never recomputed). delivery_fee_minor arrives with the charges below.
+          ...(isDelivery ? {
+            delivery_address: draft.delivery_address ?? null, delivery_note: draft.delivery_note ?? null,
+            delivery_lat: draft.delivery_lat ?? null, delivery_lng: draft.delivery_lng ?? null,
+            delivery_distance_m: draft.delivery_distance_m ?? null, delivery_mins: draft.delivery_mins ?? null,
+            delivery_override: draft.delivery_override ?? null,
+            delivery_due_at: deliveryDueAt(eventDate, eventRow?.start_time, eventRow?.end_time, finalSlot, Number(draft.delivery_mins ?? 0), truckTz),
+          } : {}),
           status:         autoAccepted ? 'confirmed' : 'pending',
           payment_status: 'unpaid',
           // ⚠️ SERVER-MINTED, matching the customer path's rule. This IS the moment of sale for a card
@@ -569,6 +609,8 @@ export async function promoteDraft(
           cancellationCutoffMins: truck.cancellation_cutoff_mins ?? 30,
           baseUrl:                process.env.NEXT_PUBLIC_HATCHGRAB_URL,
           truckSlug:              truck.slug ?? undefined,
+          // delivery-1: the DELIVERY box — the delivery time (placed slot + minutes) and the address.
+          ...(isDelivery ? { delivery: { time: deliveryTimeFor(confirmedSlot, Number(draft.delivery_mins ?? 0)), address: deliveryOneLineFor(draft.delivery_address, await addressFormatForTruck(truck)) } } : {}),
         })
         await sendConfirmationEmail({ to: draft.customer_email, subject, html, text, truckName: truck.name })
       } catch (emailErr) {
@@ -586,6 +628,8 @@ export async function promoteDraft(
           customerName:  draft.customer_name ?? '',
           customerPhone: draft.customer_phone ?? null,
           slot:          confirmedSlot,
+          // delivery-1: "DELIVERY" and the address at the top of the operator's email.
+          ...(isDelivery ? { delivery: { address: deliveryOneLineFor(draft.delivery_address, await addressFormatForTruck(truck)), note: draft.delivery_note ?? null, time: deliveryTimeFor(confirmedSlot, Number(draft.delivery_mins ?? 0)) } } : {}),
           items:         draft.items as never,
           deals:         (draft.deals ?? []) as never,
           total:         draft.total,

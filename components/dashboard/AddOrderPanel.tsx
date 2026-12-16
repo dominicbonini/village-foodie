@@ -14,6 +14,7 @@ import { buildFitMessage, type FitMessage } from '@/lib/slot-fit-message'
 import type { FitWhy } from '@/lib/slot-availability'
 import { InlinePriceEditor } from '@/components/dashboard/OrderCard'
 import { DealsModal } from '@/components/dashboard/DealsModal'
+import { groupDealPicks } from '@/lib/deal-slots'   // deals-1
 import { BuzzerGrid } from '@/components/dashboard/BuzzerGrid'
 import { calculateOrderTotal } from '@/lib/order-calculations'
 import { isModifierAvailable } from '@/lib/modifier-utils'
@@ -46,10 +47,18 @@ import { WALK_UP_NAME } from '@/lib/walk-up'
 import { DEFAULT_CATEGORY_KEY } from '@/lib/category-key'
 import { useT, useAppLocale } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/addOrder'
+import '@/lib/i18n/catalog/deals'
+import '@/lib/i18n/catalog/manageExtras'   // delivery-7: its "Required" (manageExtras.required), reused under a missing box
 import { errorText } from '@/lib/i18n/customer-errors'
 import '@/lib/i18n/catalog/errorsKitchen'
 import '@/lib/i18n/catalog/kitchenModals'   // event-once-1: "Change event" (actions.changeEvent)
 import { staffFetch } from '@/lib/native/staffFetch'   // dashboard-auth-2: staff calls carry the sign-in, read at send time
+// delivery-1: phone delivery orders — the SAME pure rules the order page and the server run (charge, free-from, half-hours).
+import '@/lib/i18n/catalog/delivery'
+import { deliverySettingsOf, phoneDeliveryFeeFor, maxEditedDeliveryFeeMinor, deliveryTimeFor, windowHasRoom, hhmmToMins, metresToUnit, formatPostcode, normalisePostcode } from '@/lib/delivery/rules'
+import { deliveryCheckOf, deliveryFieldsOf, tidyPostcode } from '@/lib/delivery/address'   // delivery-2: the country's address format
+import { addressFormatOf, addressFormatOrDefault, postalLabelOf } from '@/lib/address-formats'
+import '@/lib/i18n/catalog/address'
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
 
@@ -89,6 +98,11 @@ function makeCartKey(itemName: string, mods: { name: string }[], notes?: string)
   if (noteStr) parts.push(`note:${noteStr}`)
   return parts.length > 0 ? `${itemName}::${parts.join('::')}` : itemName
 }
+
+/** delivery-1: /api/slots' delivery half-hours (lib/delivery/rules.ts windowCounts) for the event. */
+type DeliveryWindows = { counts: Record<string, number>; maxPer30: number | null; mins: number; lastReadyMins: number | null }
+/** delivery-1: the dashboard's `delivery_check` answer. */
+type DeliveryCheck = { result: 'inside' | 'outside' | 'not_found' | 'unavailable'; distance_m: number | null; radius_m: number | null; postcode: string; town: string | null; /** delivery-2: checked by the address (its fingerprint) */ by?: 'address'; key?: string }
 
 type EventRecord = {
   id: string
@@ -379,6 +393,8 @@ export function AddOrderPanel({
   // provides it to its leaves (the basket lines, the price editor, the deals modal) as well.
   const amount = (major: number) => formatMajorOrBare(major, truck.money, 'add order')
   const t = useT('addOrder')
+  const tDeals = useT('deals')   // deals-1: a deal pick's count
+  const tRequired = useT('manageExtras')   // delivery-7: "Required" under a missing delivery box
   const appLocale = useAppLocale()   // languages-1: the modifier rule hints in the truck's language
   // languages-1: the fit suffix and the "Can't be ready" popup in the truck's language — the engine modules stay import-free and
   // take the words from here (`addOrder.fitSuffix`, `addOrder.fitMessage`).
@@ -452,8 +468,12 @@ export function AddOrderPanel({
   }
   /** One /api/slots response body, as fetchFreshSlots returns it and applyFreshSlots consumes it. */
   type FreshSlotsBody = { slots?: Slot[]; queueByCat?: Record<string, number>; capacityInputs?: ApiCapacityInputs | null
-    catConfigs?: Record<string, { secs: number; batch: number }>; tz?: string }
+    catConfigs?: Record<string, { secs: number; batch: number }>; tz?: string
+    /** delivery-1: the event's delivery half-hour counts — only sent for a truck with delivery on. */
+    deliveryWindows?: DeliveryWindows | null }
   const [apiCapacityInputs, setApiCapacityInputs] = useState<ApiCapacityInputs | null>(null)
+  // delivery-1: the delivery half-hour counts from /api/slots (absent ⇒ no limits known; the server re-checks under the lock anyway).
+  const [deliveryWindows, setDeliveryWindows] = useState<DeliveryWindows | null>(null)
   // Server catConfigs from /api/slots — the SAME complete object the customer page feeds the
   // engine. It carries countsToCapacity (mapped from counts_toward_capacity at /api/slots:155);
   // the flag-less `categoryConfigs` prop does NOT, which is why instant items never counted on
@@ -587,6 +607,9 @@ export function AddOrderPanel({
      *  the operator must know the answer is provisional rather than authoritative. */
     stale?: boolean
     override: boolean
+    /** delivery-1b: 'delivery' = the DELIVERY half-hour is full (not kitchen capacity). Same modal, same two buttons; "Place it
+     *  anyway" sets deliveryWindowAckRef and re-submits WITH the kitchen fit check still to run. */
+    kind?: 'delivery'
   } | null>(null)
 
   // ── 🔴 ANDROID HARDWARE BACK — AND THIS IS THE SURFACE THAT HOLDS UNFINISHED WORK ──────────────
@@ -868,6 +891,199 @@ export function AddOrderPanel({
   })() : false
 
   const hasItems = isOrderNonEmpty(manualItems, appliedDeals)
+
+  // ── delivery-1: PHONE DELIVERY ─────────────────────────────────────────────────────────────────────
+  // 🔴 ENTIRELY INERT unless /api/dashboard says phone delivery is allowed now (truck.delivery.phone — the truck's switch, the plan,
+  // the country, an area set, and the dashboard's event not switched off). Then: deliveryOn is false, orderMode stays 'pickup', and
+  // every piece of the panel below renders exactly as before.
+  const tD = useT('delivery')
+  const deliveryCtx = truck.delivery
+  const deliveryOn = deliveryCtx?.phone === true && (!deliveryCtx.event_id || !manualEvent || deliveryCtx.event_id === manualEvent.id)
+  const [orderMode, setOrderMode] = useState<'pickup' | 'delivery'>('pickup')
+  const isDeliveryMode = deliveryOn && orderMode === 'delivery'
+  const [dPostcode, setDPostcode] = useState('')
+  const [dCheck, setDCheck] = useState<DeliveryCheck | null>(null)
+  const [dChecking, setDChecking] = useState(false)
+  const [dStreet, setDStreet] = useState('')
+  const [dFlat, setDFlat] = useState('')
+  const [dTown, setDTown] = useState('')
+  const [dRegion, setDRegion] = useState('')   // delivery-2: where the format has a region
+  const [dNote, setDNote] = useState('')
+  // delivery-2: the truck's country address format — how it checks, its fields, its postal and town words.
+  const tAddr = useT('address')
+  const dFormat = addressFormatOf(deliveryCtx?.format) ?? addressFormatOrDefault(null)
+  const dCheckMode = deliveryCheckOf(dFormat)
+  const dFields = deliveryFieldsOf(dFormat)
+  const dRegionField = dFields.find(f => f.key === 'region') ?? null
+  const dPostalLabel = postalLabelOf(dFormat)
+  const dTownWord = tD(`townLabel.${dFields.find(f => f.key === 'locality')?.label ?? 'area'}` as never)
+  const dAddrKey = [dStreet, dTown, dRegion].map(x => x.trim().replace(/\s+/g, ' ').toLowerCase()).join('|')
+  const [dAnyway, setDAnyway] = useState(false)
+  const deliverySettings = deliverySettingsOf(truck)
+  const deliveryUnit = deliveryCtx?.unit === 'km' ? 'km' : 'miles'
+  const distanceText = (m: number | null | undefined) => (m == null ? '' : tD('card.distance', { unit: deliveryUnit, n: String(metresToUnit(m, deliveryUnit)) }))
+  const panelCurrency = truck.money?.currency ?? truck.currency ?? 'GBP'
+  // The charge with free-from on the food total after deals (the minimum is for online orders only, never the phone).
+  // delivery-7: a phone order starts from the phone-order charge when the truck has one (free-from still applies); staff may change
+  // it on this order (dFeeEdit, minor units — null = not changed). Pickup drops it; switching back starts again from the setting.
+  const [dFeeEdit, setDFeeEdit] = useState<number | null>(null)
+  const deliveryFoodMinor = toMinorUnits(manualTotal, panelCurrency)
+  const deliveryBaseFeeMinor = isDeliveryMode ? phoneDeliveryFeeFor(deliveryFoodMinor, deliverySettings) : 0
+  /** "· phone order" beside the line: the phone-order charge is what applied (set, not edited, free-from not reached). */
+  const deliveryPhoneRate = isDeliveryMode && dFeeEdit == null && deliverySettings.phoneFeeMinor != null
+    && !(deliverySettings.freeFromMinor != null && deliveryFoodMinor >= deliverySettings.freeFromMinor)
+  const deliveryFeeMinor = isDeliveryMode ? (dFeeEdit ?? deliveryBaseFeeMinor) : 0
+  const deliveryFeeMaxMinor = maxEditedDeliveryFeeMinor(deliveryFoodMinor, deliverySettings.feeMinor, toMinorUnits(100, panelCurrency))
+  /** The pencil's answer (major units): £0 or more, up to the typo guard; the base charge again = not edited. */
+  const editDeliveryFee = (major: number) => {
+    const minor = toMinorUnits(major, panelCurrency)
+    if (!Number.isFinite(minor) || minor < 0 || minor > deliveryFeeMaxMinor) return
+    setDFeeEdit(minor === deliveryBaseFeeMinor ? null : minor)
+  }
+  const deliveryFeeMajor = toMajor(deliveryFeeMinor, panelCurrency)
+  /** What the payment buttons name: food, plus the delivery charge on a delivery order (pickup: manualTotal, unchanged). */
+  const payTotal = isDeliveryMode ? manualTotal + deliveryFeeMajor : manualTotal
+  const deliveryMins = deliveryWindows?.mins ?? deliverySettings.mins
+  const deliveryLimits = { mins: deliveryMins, maxPer30: deliveryWindows?.maxPer30 ?? deliverySettings.maxPer30 }
+  // delivery-1b: the full-half-hour warning, in the over-capacity modal's shape (a title and its lines).
+  const deliveryWindowMessage = (slot: string) => ({
+    title: tD('phone.windowFullTitle', { time: formatSlot(deliveryTimeFor(slot, deliveryMins) ?? slot, panelTime) }),
+    lines: [tD('phone.windowFullLine', { n: deliveryLimits.maxPer30 ?? 0 })],
+  })
+  /** Is this kitchen ready time a deliverable one — its half-hour not full, and the delivery by the event's end. */
+  const deliverySlotOk = (slot: string) => {
+    if (deliveryWindows && !windowHasRoom(slot, deliveryLimits, deliveryWindows.counts)) return false
+    const last = deliveryWindows?.lastReadyMins
+    const r = hhmmToMins(ec.to(slot))
+    return !(last != null && r != null && r > last)
+  }
+  // ASAP for delivery: the kitchen's own earliest fit, walked on to the first time whose half-hour has room.
+  const deliveryAsapSlot: string | null = isDeliveryMode
+    ? (() => {
+        const base = adjustedAsapSlot?.collection_time ?? null
+        if (base && deliverySlotOk(base)) return base
+        const baseM = base ? readyToMins(ec.to(base)) : -Infinity
+        const next = manualSlots.find(s => !s.is_grace && !isSlotPast(s, eventTz, manualEvent?.event_date, manualEvent)
+          && readyToMins(ec.to(s.collection_time)) >= baseM && deliverySlotOk(s.collection_time))
+        return next?.collection_time ?? null
+      })()
+    : null
+  const deliveryReadySlot = isDeliveryMode ? (manualSlot || deliveryAsapSlot) : null
+  const deliveryAt = deliveryReadySlot ? deliveryTimeFor(deliveryReadySlot, deliveryMins) : null
+  // delivery-2: an 'address' country is checked by its address (the check stands while the street, town and region are unchanged).
+  const deliveryChecked = dCheckMode === 'address'
+    ? !!dCheck && dCheck.key === dAddrKey
+    : !!dCheck && normalisePostcode(dCheck.postcode) === normalisePostcode(dPostcode)
+  const deliveryAreaOk = deliveryChecked && (dCheck!.result === 'inside' || dAnyway)
+  /** Delivery's extra requirement on the buttons: name, phone and a checked address. Pickup: always true (unchanged). */
+  const deliveryReady = !isDeliveryMode || (
+    manualName.trim() !== '' && manualPhone.trim() !== '' && deliveryAreaOk && dStreet.trim() !== '' && dTown.trim() !== ''
+    && (!dRegionField?.required || dRegion.trim() !== '')
+  )
+  const checkDeliveryPostcode = async () => {
+    // delivery-2: an 'address' country checks the street, town and region (no postal code); every other the postal code, tidied
+    // its own way (GB: formatPostcode, as delivery-1).
+    const byAddress = dCheckMode === 'address'
+    const pc = byAddress ? '' : dPostcode.trim()
+    if ((byAddress ? !(dStreet.trim() && dTown.trim() && (!dRegionField?.required || dRegion.trim())) : !pc) || !manualEvent?.id) return
+    const shownPc = byAddress ? '' : (dFormat.key === 'gb' ? formatPostcode(pc) : tidyPostcode(dFormat, pc))
+    const key = byAddress ? dAddrKey : undefined
+    setDChecking(true); setDAnyway(false)
+    try {
+      const res = await staffFetch('/api/dashboard/action', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(byAddress
+          ? { token, pin, action: 'delivery_check', eventId: manualEvent.id, address: { street: dStreet, town: dTown, region: dRegion } }
+          : { token, pin, action: 'delivery_check', eventId: manualEvent.id, postcode: pc }),
+      })
+      const data = await res.json().catch(() => null) as (DeliveryCheck & { success?: boolean }) | null
+      const r: DeliveryCheck = data?.result
+        ? { result: data.result, distance_m: data.distance_m ?? null, radius_m: data.radius_m ?? null, postcode: shownPc, town: data.town ?? null, ...(byAddress ? { by: 'address' as const, key } : {}) }
+        : { result: 'unavailable', distance_m: null, radius_m: null, postcode: shownPc, town: null, ...(byAddress ? { by: 'address' as const, key } : {}) }
+      setDCheck(r)
+      if (!byAddress) setDPostcode(r.postcode)
+      if (r.town && !dTown.trim()) setDTown(r.town)
+    } catch {
+      setDCheck({ result: 'unavailable', distance_m: null, radius_m: null, postcode: shownPc, town: null, ...(byAddress ? { by: 'address' as const, key } : {}) })
+    } finally { setDChecking(false) }
+  }
+  const resetDelivery = () => {
+    setOrderMode('pickup'); setDPostcode(''); setDCheck(null); setDStreet(''); setDFlat(''); setDTown(''); setDRegion(''); setDNote(''); setDAnyway(false)
+    setDPanel(false); setDTried(false); setDFeeEdit(null)
+  }
+
+  // ── delivery-5: THE "DELIVERY DETAILS" PANEL ────────────────────────────────────────────────────────
+  // Tapping Delivery opens it OVER THE MENU (the basket and the right-hand panel stay visible); a narrow split (iPad portrait,
+  // a phone) gets it as a full-screen sheet. Closing it (Done, ✕, the dim, Escape) never clears anything — only a placed order
+  // (resetDelivery) does. The first missing detail, in the panel's own order, is what a refused Place order focuses.
+  type DMissing = 'name' | 'phone' | 'postcode' | 'anyway' | 'street' | 'town' | 'region' | 'check'
+  const [dPanel, setDPanel] = useState(false)
+  const [dTried, setDTried] = useState(false)   // a Place order / Take payment was refused: mark what is missing
+  const [dFocus, setDFocus] = useState<DMissing | null>(null)
+  const dRefs = useRef<Partial<Record<DMissing, HTMLInputElement | HTMLSelectElement | HTMLButtonElement | null>>>({})
+  const dRef = (k: DMissing) => (el: HTMLInputElement | HTMLSelectElement | HTMLButtonElement | null) => { dRefs.current[k] = el }
+  const dRegionMissing = !!dRegionField?.required && !dRegion.trim()
+  /** The first detail a delivery still needs, in the panel's order (null = ready). Not gated on the mode: the switch asks it first. */
+  // delivery-7: in the panel's order — the address first (so an empty panel starts in Postcode), then the customer.
+  const dMissingCore: DMissing | null =
+    (dCheckMode === 'address'
+      ? (!dStreet.trim() ? 'street' : !dTown.trim() ? 'town' : dRegionMissing ? 'region' : !deliveryChecked ? 'check' : !deliveryAreaOk ? 'anyway' : null)
+      : (!deliveryChecked ? 'postcode' : !deliveryAreaOk ? 'anyway' : !dStreet.trim() ? 'street' : !dTown.trim() ? 'town' : dRegionMissing ? 'region' : null))
+    ?? (!manualName.trim() ? 'name' : !manualPhone.trim() ? 'phone' : null)
+  const deliveryMissing = isDeliveryMode ? dMissingCore : null
+  /** delivery-7: EVERY detail still missing (each gets its red border and "Required" after a refused Place order). */
+  const dMissingAll = new Set<DMissing>([
+    ...(dCheckMode === 'address'
+      ? [!dStreet.trim() && 'street', !dTown.trim() && 'town', dRegionMissing && 'region', !deliveryChecked && 'check', deliveryChecked && !deliveryAreaOk && 'anyway']
+      : [!deliveryChecked && 'postcode', deliveryChecked && !deliveryAreaOk && 'anyway', deliveryChecked && !dStreet.trim() && 'street', deliveryChecked && !dTown.trim() && 'town', deliveryChecked && dRegionMissing && 'region']),
+    !manualName.trim() && 'name', !manualPhone.trim() && 'phone',
+  ].filter((k): k is DMissing => typeof k === 'string'))
+  const openDeliveryPanel = (focus: DMissing | null) => { setDPanel(true); setDFocus(focus) }
+  const closeDeliveryPanel = () => { setDPanel(false); setDFocus(null) }
+  useEffect(() => {
+    if (!dPanel || !dFocus) return
+    const id = requestAnimationFrame(() => {
+      const el = dRefs.current[dFocus]
+      if (el) { el.focus(); el.scrollIntoView?.({ block: 'nearest' }) }
+      setDFocus(null)
+    })
+    return () => cancelAnimationFrame(id)
+  }, [dPanel, dFocus])
+  useEffect(() => {
+    if (!dPanel) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setDPanel(false); setDFocus(null) } }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [dPanel])
+  // The split's width decides overlay or sheet: the menu column (58%) must hold the 460px card with room to spare.
+  const splitRef = useRef<HTMLDivElement | null>(null)
+  const [splitW, setSplitW] = useState(0)
+  useEffect(() => {
+    const el = splitRef.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => setSplitW(el.clientWidth))
+    ro.observe(el); setSplitW(el.clientWidth)
+    return () => ro.disconnect()
+  }, [])
+  const dNarrow = splitW * 0.58 < 520
+  // The right-hand panel: one scroller (basket + details) over the pinned buttons; the shadow shows only when it overflows.
+  const rightScrollRef = useRef<HTMLDivElement | null>(null)
+  const [rightOverflow, setRightOverflow] = useState(false)
+  useEffect(() => {
+    const el = rightScrollRef.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const upd = () => setRightOverflow(el.scrollHeight > el.clientHeight + 1)
+    const ro = new ResizeObserver(upd)
+    ro.observe(el); Array.from(el.children).forEach(c => ro.observe(c)); upd()
+    return () => ro.disconnect()
+  }, [])
+  /** Browsers must not fill the OPERATOR's own name, phone or address into a customer's order. Safari ignores
+   *  autocomplete="off" on contact fields; a field named "…search…" (and no tel/email type) is one it leaves alone. */
+  const noFill = (k: string) => ({
+    autoComplete: 'off', name: `hg-search-${k}`, autoCorrect: 'off', spellCheck: false,
+    'data-1p-ignore': 'true', 'data-lpignore': 'true', 'data-form-type': 'other',
+  } as const)
+
   const totalItemCount = manualItems.reduce((s, i) => s + i.quantity, 0) + appliedDeals.length
 
   // ── fetch events / slots ────────────────────────────────────────────────────
@@ -939,6 +1155,7 @@ export function AddOrderPanel({
     setApiQueueByCat(data.queueByCat || {})
     setApiCapacityInputs(data.capacityInputs ?? null)
     setApiCatConfigs(data.catConfigs || {})
+    setDeliveryWindows(data.deliveryWindows ?? null)   // delivery-1
     if (data.tz) setEventTz(data.tz)
   }, [])
 
@@ -1340,6 +1557,7 @@ setItemModal({ item, modGroups, editCartKey })
   }
 
   const resetManual = () => {
+    deliveryWindowAckRef.current = false   // delivery-1b
     setManualName(''); setManualEmail(''); setManualPhone(''); setManualNotes('')
     setManualSlot(''); setManualItems([]); setAppliedDeals([])
     setActiveDealBundle(null)
@@ -1350,6 +1568,7 @@ setItemModal({ item, modGroups, editCartKey })
     // order presents both actions again with neither pre-selected.
     takePaymentRef.current = false
     paymentMethodRef.current = null
+    resetDelivery()   // delivery-1: the next order starts as pickup, with no address
   }
 
   // ── slot change handler ─────────────────────────────────────────────────────
@@ -1392,6 +1611,10 @@ setItemModal({ item, modGroups, editCartKey })
    *  figure the operator was shown, not whatever it happens to compute on the second pass. Cleared on
    *  every fresh submit so a stale acknowledgement can never authorise a different total. */
   const confirmUnresolvedTotalRef = useRef<number | null>(null)
+  // delivery-1b (Dominic, 15 Dec): the operator chose "Place it anyway" on a FULL delivery half-hour. Rides on the payload as
+  // `deliveryWindowAck` — the only thing the server accepts a full half-hour with. One order only: cleared by resetManual and
+  // by "Pick another time".
+  const deliveryWindowAckRef = useRef(false)
   // 🔴 WHICH button is submitting — NOT just "is something submitting". `loading` is one shared boolean,
   // so both confirm buttons read it and BOTH switched to "Confirming…". Only the pressed one should say
   // that; the other must simply disable with its label intact, or the operator cannot tell which action
@@ -1436,7 +1659,11 @@ setItemModal({ item, modGroups, editCartKey })
   // offline collision. Never set by any other path.
   const submitManual = async (override = false, skipFitCheck = false, capacityAck = false) => {
     if (!hasItems) return
-    const effectiveSlot = manualSlot || adjustedAsapSlot?.collection_time || null
+    // delivery-5: the buttons stay live on a delivery with something missing — a press places NOTHING, opens the details panel
+    // at the first missing box and marks it (red, "Needed for delivery"); the summary card says what is missing until it is fixed.
+    if (!deliveryReady) { setDTried(true); openDeliveryPanel(deliveryMissing); return }
+    // delivery-1: a delivery order's ASAP is the first kitchen time whose half-hour has room (pickup: unchanged).
+    const effectiveSlot = isDeliveryMode ? (manualSlot || deliveryAsapSlot) : (manualSlot || adjustedAsapSlot?.collection_time || null)
 
     // ── Confirm-time LIVE capacity check (advisory — never blocks) ───────────────
     // FRESH /api/slots read (no-store) → run the SAME backward-fit engine the customer
@@ -1461,6 +1688,13 @@ setItemModal({ item, modGroups, editCartKey })
     // It can therefore MISS a breach. It cannot invent one that the cached data does not show.
     // NOTE: NO CACHED INPUTS => NO CHECK, exactly as before. An offline device that has never loaded this
     // event has nothing to project from, and a check with no data must not pretend to have run.
+    // ── delivery-1b: A FULL DELIVERY HALF-HOUR — warn, then allow (Dominic, 15 Dec). The SAME modal and buttons as an over-capacity
+    // kitchen slot; nothing is submitted until the operator answers. Checked from the counts the list was drawn from (the server
+    // re-checks under the event lock and answers needsWindowConfirm if the half-hour filled meanwhile — handled below).
+    if (isDeliveryMode && effectiveSlot && !deliveryWindowAckRef.current && deliveryWindows && !windowHasRoom(effectiveSlot, deliveryLimits, deliveryWindows.counts)) {
+      setCapacityConfirm({ slot: effectiveSlot, variant: 'over', kind: 'delivery', message: deliveryWindowMessage(effectiveSlot), override, stale: false })
+      return
+    }
     if (!skipFitCheck && effectiveSlot && manualEvent) {
       try {
         let ci: { productionSlotUnits?: Record<string, Record<string, number>>; kitchenCapacity?: number | null; eventStartMins: number; capacityWindowMins?: number; intervalMins?: number; reservations?: EngineReservation[]; batchReservations?: boolean } | null = null
@@ -1563,7 +1797,7 @@ setItemModal({ item, modGroups, editCartKey })
         placedAt,
         // Buzzer chosen DURING entry via the grid button below. Null ⇒ none chosen, which is what makes
         // the after-order prompt fire (when the event override is on).
-        buzzerNumber: manualBuzzer,
+        buzzerNumber: isDeliveryMode ? null : manualBuzzer,   // delivery-1: no buzzer for a delivery order
         // Offline → send the device-prefixed provisional (e.g. 'M3') so the server KEEPS it as the permanent
         // display id (skips its counter) → no renumber on sync. Online → '' → null → server assigns normally.
         // Null on the wire for a LIVE submit — an online order takes the server counter, unchanged.
@@ -1616,6 +1850,14 @@ setItemModal({ item, modGroups, editCartKey })
         // it can never carry a stale value from a previous press. The unpaid button sets it false.
         paymentTaken: takePaymentRef.current,
         paymentMethod: takePaymentRef.current ? paymentMethodRef.current : null,
+        // delivery-1: only on a delivery order (a pickup payload is unchanged). The server re-checks the area and the half-hour.
+        ...(isDeliveryMode ? {
+          orderType: 'delivery' as const,
+          ...(deliveryWindowAckRef.current ? { deliveryWindowAck: true } : {}),   // delivery-1b: the operator's "Place it anyway"
+          delivery: { street: dStreet.trim(), flat: dFlat.trim() || null, town: dTown.trim(), postcode: dCheckMode === 'address' ? '' : (dFormat.key === 'gb' ? formatPostcode(dPostcode) : tidyPostcode(dFormat, dPostcode)), note: dNote.trim() || null, deliverAnyway: dCheck?.result !== 'inside' && dAnyway, ...(dRegion.trim() ? { region: dRegion.trim() } : {}),
+            // delivery-7: staff changed the charge on this order — minor units; the server checks it (staff path only) and marks it edited.
+            ...(dFeeEdit != null ? { feeMinor: dFeeEdit } : {}) },
+        } : {}),
       }
       // 🔴 ONE-SHOT, CONSUMED THE MOMENT IT IS READ. An acknowledgement authorises ONE total on ONE
       // submit. Left set, it would ride silently onto the next order and could authorise a figure the
@@ -1659,7 +1901,7 @@ setItemModal({ item, modGroups, editCartKey })
           customer_name: manualName || WALK_UP_NAME, customer_phone: manualPhone || null, customer_email: manualEmail || null,
           slot: effectiveSlot, event_date: manualEvent?.event_date ?? null, event_id: manualEvent?.id ?? null,
           van_id: null, status: 'confirmed', items: manualItems, deals: manualOrder.deals,
-          subtotal: manualItemsSubtotal, total: manualTotal, notes: manualNotes || null,
+          subtotal: manualItemsSubtotal, total: payTotal, notes: manualNotes || null,   // delivery-7: payTotal = manualTotal on pickup
           /* ── 🔴 PHASE 3 SCREENS — THE OFFLINE WALK-UP TOTAL INCLUDES TAX (foundations gap 1) ──────────
            * Where tax is added at checkout the server stores food + tax for a walk-up, so the card shown
            * before the round trip must too. The SAME pure engine, channel `walk_up` (tax yes, no fee, no
@@ -1677,9 +1919,12 @@ setItemModal({ item, modGroups, editCartKey })
               items: manualItems, deals: appliedDeals.map(d => ({ name: d.bundle.name, price: d.bundle.bundle_price + (d.modifierExtra || 0), slots: d.slots, slotModifiers: {} })),
               foodMinor, book, defaultRate: rules.taxRateMilli, currency: cur,
             }).parts : null
-            const c = computeOrderCharges({ foodMinor, rules, channel: 'walk_up', foodParts })
+            const c = computeOrderCharges({ foodMinor, rules, channel: 'walk_up', foodParts, ...(isDeliveryMode ? { deliveryMinor: deliveryFeeMinor } : {}) })
             return { total: toMajor(c.totalMinor, cur), total_minor: c.totalMinor, ...c.snapshot }
           })() : {}),
+          // delivery-7: the card before the round trip carries the charge, and whether staff changed it (as the server stores).
+          ...(!truck.charge_rules && isDeliveryMode ? { delivery_fee_minor: deliveryFeeMinor } : {}),
+          ...(isDeliveryMode ? { delivery_fee_edited: dFeeEdit != null } : {}),
           // 🔴 DERIVED FROM THE SAME VALUE THAT WAS QUEUED, NOT A LITERAL (14 August 2026). This read
           // `payment_status: 'unpaid'` — a hardcoded string, eight lines after `paymentTaken` was
           // captured at :1093 and queued correctly at :1102. The payload was always right; only this
@@ -1693,7 +1938,7 @@ setItemModal({ item, modGroups, editCartKey })
           // ⚠️ types.ts records that payment_status is a DERIVED CACHE that "must never be hand-written",
           // and this line hand-writes it either way. It is corrected here rather than removed because
           // removing a field from the optimistic object is a wider change than this task allows.
-          order_type: 'collection', payment_status: manualOrder.paymentTaken ? 'paid' : 'unpaid', created_at: new Date().toISOString(),
+          order_type: isDeliveryMode ? 'delivery' : 'collection', payment_status: manualOrder.paymentTaken ? 'paid' : 'unpaid', created_at: new Date().toISOString(),
           // 🔴 THE TRUCK'S CURRENCY AND COUNTRY — exactly what the 20261010 trigger stamps on the real row,
           // so the card and a ticket printed before the round trip show the same currency the server will.
           currency: truck.currency ?? truck.money?.currency ?? null, country: truck.country ?? null,
@@ -1717,6 +1962,19 @@ setItemModal({ item, modGroups, editCartKey })
       if (result.status === 409 && data?.code === 'event_not_approved') {
         showToast(errorText(tErr, data, ''), 'error')
         if (onRequestApprove && manualEvent?.id) onRequestApprove(String(data.event_id || manualEvent.id))
+        return
+      }
+      // delivery-1b: the half-hour filled after the list was drawn — the same warning; "Place it anyway" re-sends with the ack.
+      // delivery-2: the server checked the FULL address (a 'postcodeThenAddress' country) and it is outside the area or not found —
+      // shown on the result line, where "Deliver anyway" takes it.
+      if (result.status === 409 && data?.deliveryArea && typeof data.deliveryArea === 'object') {
+        const a = data.deliveryArea as { result?: DeliveryCheck['result']; distance_m?: number | null; radius_m?: number | null }
+        setDCheck({ result: a.result ?? 'not_found', distance_m: a.distance_m ?? null, radius_m: a.radius_m ?? null, postcode: dCheck?.postcode ?? dPostcode, town: null, by: 'address' })
+        setDAnyway(false)
+        return
+      }
+      if (result.status === 409 && data?.needsWindowConfirm && effectiveSlot) {
+        setCapacityConfirm({ slot: effectiveSlot, variant: 'filled', kind: 'delivery', message: deliveryWindowMessage(effectiveSlot), override, stale: false })
         return
       }
       // Lock contention past the budget (rare): server did NOT insert — keep the order, retry.
@@ -1835,7 +2093,7 @@ setItemModal({ item, modGroups, editCartKey })
       // Conditions: the van has buzzers AND this event prompts AND no buzzer was chosen during entry.
       // A failure inside the prompt must never strand the panel — the whole block is best-effort and
       // the flow continues to resetManual() regardless.
-      if (buzzerCount != null && buzzerPromptEnabled && manualBuzzer == null && data?.orderId) {
+      if (buzzerCount != null && buzzerPromptEnabled && manualBuzzer == null && data?.orderId && !isDeliveryMode) {
         try {
           await new Promise<void>(resolve => {
             setBuzzerPrompt({ orderKey, orderId: String(data.orderId), resolve })
@@ -1909,7 +2167,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
     backgroundSize: '1.1rem',
   }
 
-  const slotSelector = (
+  const pickupSlotSelector = (
     <div>
       {/* ── TIME + BUZZER SHARE ONE ROW ───────────────────────────────────────────────────────────
           items-stretch, so both controls are exactly the height of the taller one — the buzzer button
@@ -2055,39 +2313,291 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
     </div>
   )
 
+  // ── delivery-1: THE DELIVERY TIME LIST ─────────────────────────────────────────────────────────────
+  // The SAME kitchen times (the value sent is still the kitchen READY slot — the server adds the delivery minutes), each shown as
+  // its DELIVERY time. A full half-hour is greyed and cannot be picked; nothing is offered whose delivery would land after the
+  // event's end. No buzzer for a delivery order. The kitchen's dot rides along so the load is still visible.
+  const deliveryNowMins = manualEvent && ec.overnight ? nowOnEvent(manualEvent.event_date, eventTz) : getNowMinsInTz(eventTz)
+  const deliveryIsToday = !!manualEvent && manualEvent.event_date <= getLocalDateInTz(eventTz)
+  const deliverySlotSelector = (
+    <div>
+      <div className="flex items-stretch gap-2">
+        <select
+          value={manualSlot}
+          onChange={e => handleSlotChange(e.target.value)}
+          onPointerDown={() => { capacityRefresher.request('dropdown-open') }}
+          onFocus={() => { capacityRefresher.request('dropdown-focus') }}
+          className={SLOT_SELECT_CLASS}
+          style={SLOT_SELECT_STYLE}
+          data-delivery-times
+        >
+          <option value="">{`⚡ ${hasItems && deliveryAsapSlot ? t('asapAt', { time: formatSlot(deliveryTimeFor(deliveryAsapSlot, deliveryMins) ?? deliveryAsapSlot, panelTime) }) : t('asap')}`}</option>
+          {manualSlots
+            .filter(s => !s.is_grace && !isSlotPast(s, eventTz, manualEvent?.event_date, manualEvent))
+            .filter(s => { const last = deliveryWindows?.lastReadyMins; const r = hhmmToMins(ec.to(s.collection_time)); return !(last != null && r != null && r > last) })
+            .map(s => {
+              const full = !!deliveryWindows && !windowHasRoom(s.collection_time, deliveryLimits, deliveryWindows.counts)
+              const at = deliveryTimeFor(s.collection_time, deliveryMins) ?? s.collection_time
+              const ind = slotIndicatorFor(s)
+              return (
+                // delivery-1b: a full half-hour stays greyed and marked, but can be chosen — submitting warns first.
+                <option key={s.collection_time} value={s.collection_time} style={full ? { color: '#94a3b8' } : undefined}>
+                  {formatSlot(at, panelTime)}{full ? ` · ${tD('phone.windowFull')}` : ` ${ind.emoji}`}
+                </option>
+              )
+            })}
+        </select>
+      </div>
+      {hasItems && deliveryAt && deliveryIsToday && (
+        <p className="text-xs text-green-600 font-medium mt-1.5" data-delivery-ready-line>
+          {tD('phone.readyLine', { n: String(Math.max(0, readyToMins(ec.to(deliveryAt)) - deliveryNowMins)), time: formatSlot(deliveryAt, panelTime) })}
+        </p>
+      )}
+    </div>
+  )
+  const slotSelector = isDeliveryMode ? deliverySlotSelector : pickupSlotSelector
+
+  // ── delivery-1: THE ADDRESS GROUP — phone (required), postcode + Check, the result, then the address once checked ──
+  // delivery-5: it lives in the "Delivery details" panel now. Empty required boxes turn red only after a refused Place order
+  // (dTried) — a fresh panel is not a page of errors. delivery-7: then EVERY missing one says "Required" under it; an unticked
+  // "Deliver anyway" (outside the area) is outlined in red, with no words.
+  const reqClass = (v: string) => (!dTried || v.trim() ? 'border-slate-200' : 'border-red-400')
+  const dRing = 'focus:outline-none focus:ring-2 focus:ring-[#4338CA]'   // delivery-5: purple for the delivery panel's focus ring only
+  const need = (k: DMissing) => (isDeliveryMode && dTried && k !== 'anyway' && dMissingAll.has(k)
+    ? <p className="-mt-1 text-xs font-semibold text-red-600" data-delivery-needed={k}>{tRequired('required')}</p>
+    : null)
+  const dGb = dFormat.key === 'gb'
+  // delivery-2: the address fields in the format's words — street, flat + the format's town word, and its region (a list or a box).
+  // delivery-5: GB — each on its own line: "House name or number, and street", "Flat, building or more — optional", the town.
+  // Every other format: exactly as before (flat and town side by side, the format's own words).
+  const dFlatInput = (
+    <input type="text" placeholder={dGb ? `${tD('gbFlat')} — ${tD('optional')}` : tD('phone.flat')} value={dFlat} onChange={e => setDFlat(e.target.value)} {...noFill('line2')}
+      className={`${dGb ? 'w-full' : 'flex-1 min-w-0'} border border-slate-200 rounded-xl px-3 py-3 text-sm ${dRing}`} />
+  )
+  const dTownInput = (
+    <input type="text" ref={dRef('town')} placeholder={`${dTownWord} *`} value={dTown} onChange={e => setDTown(e.target.value)} {...noFill('town')}
+      className={`${dGb ? 'w-full' : 'flex-1 min-w-0'} border ${reqClass(dTown)} rounded-xl px-3 py-3 text-sm ${dRing}`} />
+  )
+  const dAddressFields = (
+    <>
+      <input type="text" ref={dRef('street')} placeholder={`${dGb ? tD('gbStreet') : tD('phone.street')} *`} value={dStreet} onChange={e => setDStreet(e.target.value)} {...noFill('line1')}
+        className={`w-full border ${reqClass(dStreet)} rounded-xl px-3 py-3 text-sm ${dRing}`} />
+      {need('street')}
+      {dGb ? (
+        <>{dFlatInput}{dTownInput}{need('town')}</>
+      ) : (
+        <><div className="flex gap-2">{dFlatInput}{dTownInput}</div>{need('town')}</>
+      )}
+      {dRegionField && (dRegionField.options ? (
+        <select ref={dRef('region')} value={dRegion} onChange={e => setDRegion(e.target.value)} aria-label={tAddr(`label.${dRegionField.label}` as never)} data-delivery-region {...noFill('region')}
+          className={`w-full border ${dRegionField.required ? reqClass(dRegion) : 'border-slate-200'} rounded-xl px-3 py-3 text-sm bg-white ${dRing}`}>
+          <option value="">{`${tAddr(`label.${dRegionField.label}` as never)}${dRegionField.required ? ' *' : ''}`}</option>
+          {dRegionField.options.map(o => <option key={o.code} value={o.code}>{o.name}</option>)}
+        </select>
+      ) : (
+        <input type="text" ref={dRef('region')} placeholder={`${tAddr(`label.${dRegionField.label}` as never)}${dRegionField.required ? ' *' : ''}`} value={dRegion} onChange={e => setDRegion(e.target.value)} maxLength={40} data-delivery-region {...noFill('region')}
+          className={`w-full border ${dRegionField.required ? reqClass(dRegion) : 'border-slate-200'} rounded-xl px-3 py-3 text-sm ${dRing}`} />
+      ))}
+      {need('region')}
+    </>
+  )
+  /** The area check's words — the panel's result line and the summary card's third line say the same thing. */
+  const dResultText = (c: DeliveryCheck) => (c.result === 'inside'
+    ? tD('phone.inArea', { distance: distanceText(c.distance_m) })
+    : c.result === 'outside'
+      ? tD('phone.outside', { distance: distanceText(c.distance_m), radius: distanceText(c.radius_m) })
+      : c.by === 'address'
+        ? (c.result === 'not_found' ? tD('phone.addressNotFound') : tD('phone.addressLookupDown'))
+        : c.result === 'not_found' ? tD(`phone.notFoundBy.${dPostalLabel}` as never) : tD(`phone.lookupDownBy.${dPostalLabel}` as never))
+  // delivery-5: the panel's contents. delivery-7 (approved mockup): two groups — "Address" (postcode + Check and its result, the
+  // address, the driver's note), then a thin line and "Customer" (name and phone side by side; stacked on narrow screens).
+  const dGroupHeading = 'text-[11px] font-bold uppercase tracking-wide text-slate-500'
+  const deliveryDetailsBody = isDeliveryMode ? (
+    <div className="flex flex-col gap-2" data-delivery-address>
+      <p className={dGroupHeading} data-delivery-group="address">{tD('phone.addressHeading')}</p>
+      {/* delivery-2: a country that checks by address has no postal code box here — its address fields, then Check (below). */}
+      {dCheckMode !== 'address' && <div className="flex items-stretch gap-2">
+        <input type="text" ref={dRef('postcode')} placeholder={`${tAddr(`label.${dPostalLabel}` as never)} *`} value={dPostcode} autoCapitalize="characters" {...noFill('postcode')}
+          onChange={e => { setDPostcode(e.target.value.toUpperCase()); setDAnyway(false) }}
+          onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void checkDeliveryPostcode() } }}
+          className={`flex-1 min-w-0 border ${deliveryChecked || !dTried ? 'border-slate-200' : 'border-red-400'} rounded-xl px-3 py-3 text-sm ${dRing}`} />
+        <button type="button" onClick={() => void checkDeliveryPostcode()} disabled={!dPostcode.trim() || dChecking || !manualEvent}
+          className="shrink-0 min-h-[44px] whitespace-nowrap rounded-xl px-3 py-3 text-sm font-semibold border bg-white text-slate-900 border-slate-300 hover:border-slate-400 disabled:opacity-50 transition-colors">
+          {dChecking ? '…' : tD('phone.check')}
+        </button>
+      </div>}
+      {need('postcode')}
+      {dCheckMode === 'address' && dAddressFields}
+      {dCheckMode === 'address' && (
+        <button type="button" ref={dRef('check')} onClick={() => void checkDeliveryPostcode()} disabled={!dStreet.trim() || !dTown.trim() || (!!dRegionField?.required && !dRegion.trim()) || dChecking || !manualEvent} data-delivery-check-address
+          className="min-h-[44px] whitespace-nowrap rounded-xl px-3 py-3 text-sm font-semibold border bg-white text-slate-900 border-slate-300 hover:border-slate-400 disabled:opacity-50 transition-colors">
+          {dChecking ? '…' : tD('phone.check')}
+        </button>
+      )}
+      {need('check')}
+      {deliveryChecked && dCheck && (dCheck.result === 'inside' ? (
+        <p className="text-xs text-green-600 font-medium" data-delivery-result="inside">{dResultText(dCheck)}</p>
+      ) : (
+        <div className="flex flex-col gap-1.5" data-delivery-result={dCheck.result}>
+          <p className="text-xs text-amber-700 font-semibold">{dResultText(dCheck)}</p>
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 select-none">
+            <input type="checkbox" ref={dRef('anyway')} checked={dAnyway} onChange={e => setDAnyway(e.target.checked)}
+              className={`h-4 w-4 accent-orange-600 ${dTried && !dAnyway ? 'outline outline-2 outline-offset-1 outline-red-500 rounded-sm' : ''}`}
+              {...(dTried && !dAnyway ? { 'data-delivery-needed': 'anyway' } : {})} />
+            {tD('phone.deliverAnyway')}
+          </label>
+        </div>
+      ))}
+      {deliveryChecked && (
+        <>
+          {dCheckMode !== 'address' && dAddressFields}
+          <input type="text" placeholder={tD('phone.driverNote')} value={dNote} onChange={e => setDNote(e.target.value)} {...noFill('note')}
+            className={`w-full border border-slate-200 rounded-xl px-3 py-3 text-sm ${dRing}`} />
+        </>
+      )}
+      <div className="border-t border-slate-200 mt-2 pt-3" data-delivery-group="customer">
+        <p className={`${dGroupHeading} mb-2`}>{tD('phone.customerHeading')}</p>
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-2">
+          <div className="flex flex-col gap-2 min-w-0">
+            <input type="text" ref={dRef('name')} placeholder={`${tD('phone.name')} *`} value={manualName} onChange={e => setManualName(e.target.value)} {...noFill('name')}
+              className={`w-full border ${reqClass(manualName)} rounded-xl px-3 py-3 text-sm ${dRing}`} />
+            {need('name')}
+          </div>
+          <div className="flex flex-col gap-2 min-w-0">
+            <input type="text" inputMode="tel" ref={dRef('phone')} placeholder={`${tD('phone.phone')} *`} value={manualPhone} onChange={e => setManualPhone(e.target.value)} {...noFill('phone')}
+              className={`w-full border ${reqClass(manualPhone)} rounded-xl px-3 py-3 text-sm ${dRing}`} />
+            {need('phone')}
+          </div>
+        </div>
+      </div>
+    </div>
+  ) : null
+  // The panel itself: a header with ✕, the fields (they scroll), Done at the bottom. Over the menu, or a full-screen sheet.
+  const deliveryPanelInner = (
+    <>
+      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 shrink-0">
+        <p className="font-black text-slate-900">{tD('phone.details')}</p>
+        <button type="button" onClick={closeDeliveryPanel} aria-label={tD('done')} data-delivery-panel-close
+          className="text-slate-400 hover:text-slate-600 text-xl font-bold w-8 h-8 flex items-center justify-center">✕</button>
+      </div>
+      <div className="flex-1 min-h-0 overflow-y-auto p-4">{deliveryDetailsBody}</div>
+      <div className="shrink-0 px-4 pb-4 pt-3 border-t border-slate-100">
+        <button type="button" onClick={closeDeliveryPanel} data-delivery-panel-done
+          className={`w-full ${ORANGE_SOLID} font-semibold py-3 rounded-xl text-base transition-colors active:scale-[0.98]`}>{tD('done')}</button>
+      </div>
+    </>
+  )
+  const deliveryPanelOpen = isDeliveryMode && dPanel
+
+  // delivery-5: the summary card under the switch (the panel closed) — DELIVERY tag + Change, name · phone, the address on one
+  // line, the area result; what is still missing in red. Nothing typed yet: a dashed "Delivery details…" card. Both open the panel.
+  const dHasAny = [manualName, manualPhone, dPostcode, dStreet, dFlat, dTown].some(v => v.trim() !== '') || !!dCheck
+  const dWho = [manualName.trim(), manualPhone.trim()].filter(Boolean).join(' · ')
+  const dWhere = [dStreet.trim(), dFlat.trim(), dTown.trim(), dRegion.trim(), dCheckMode === 'address' ? '' : (deliveryChecked && dCheck ? dCheck.postcode : dPostcode.trim())].filter(Boolean).join(', ')
+  const dArea = deliveryChecked && dCheck
+    ? `${dResultText(dCheck)}${dCheck.result !== 'inside' && dAnyway ? ` · ${tD('phone.deliveringAnyway')}` : ''}`
+    : ''
+  // delivery-7: one line, whatever is missing — tapping the card opens the panel at the first missing box.
+  const dMissingText = deliveryMissing ? tD('phone.detailsMissing') : ''
+  const deliverySummary = isDeliveryMode ? (dHasAny ? (
+    <div role="button" tabIndex={0} onClick={() => openDeliveryPanel(deliveryMissing)} data-delivery-card="details"
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDeliveryPanel(deliveryMissing) } }}
+      className={`rounded-xl border bg-[#EEF2FF] px-3 py-2.5 cursor-pointer ${dTried && deliveryMissing ? 'border-red-400' : 'border-[#C7D2FE]'} ${dRing}`}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="rounded px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white bg-[#4338CA]">{tD('card.word')}</span>
+        <button type="button" onClick={e => { e.stopPropagation(); openDeliveryPanel(deliveryMissing) }} className="text-sm font-semibold text-[#4338CA] hover:underline">{tD('change')}</button>
+      </div>
+      {dWho && <p className="mt-1.5 text-sm font-semibold text-slate-900 truncate">{dWho}</p>}
+      {dWhere && <p className="text-sm text-slate-600 truncate">{dWhere}</p>}
+      {dArea && <p className={`text-xs font-medium truncate ${dCheck?.result === 'inside' ? 'text-green-600' : 'text-amber-700'}`}>{dArea}</p>}
+      {dMissingText && <p className="mt-0.5 text-xs font-semibold text-red-600" data-delivery-missing={deliveryMissing ?? ''}>{dMissingText}</p>}
+    </div>
+  ) : (
+    <button type="button" onClick={() => openDeliveryPanel(deliveryMissing)} data-delivery-card="empty"
+      className={`w-full rounded-xl border-2 border-dashed ${dTried ? 'border-red-400' : 'border-[#A5B4FC]'} bg-white px-3 py-3 text-sm font-semibold text-[#4338CA] text-left hover:bg-[#EEF2FF] ${dRing}`}>
+      {tD('phone.detailsPrompt')}
+    </button>
+  )) : null
+
   const contactDetails = (
     <details className="text-xs text-slate-400">
-      <summary className="cursor-pointer select-none py-1">{t('addContact')}</summary>
+      {/* delivery-1: on a delivery order the phone has moved into the address group — this keeps email and notes only. */}
+      <summary className="cursor-pointer select-none py-1">{isDeliveryMode ? tD('phone.addEmailNotes') : t('addContact')}</summary>
       <div className="mt-2 flex flex-col gap-2">
-        <input type="email" placeholder={t('emailPlaceholder')} value={manualEmail}
+        <input type="text" inputMode="email" placeholder={t('emailPlaceholder')} value={manualEmail} {...noFill('email')}
           onChange={e => setManualEmail(e.target.value)}
           className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400" />
-        <input type="tel" placeholder={t('phonePlaceholder')} value={manualPhone}
+        {!isDeliveryMode && <input type="text" inputMode="tel" placeholder={t('phonePlaceholder')} value={manualPhone} {...noFill('phone')}
           onChange={e => setManualPhone(e.target.value)}
-          className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400" />
-        <textarea placeholder={t('notesPlaceholder')} value={manualNotes} onChange={e => setManualNotes(e.target.value)}
+          className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400" />}
+        <textarea placeholder={t('notesPlaceholder')} value={manualNotes} onChange={e => setManualNotes(e.target.value)} {...noFill('notes')}
           rows={2} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 resize-none" />
       </div>
     </details>
   )
 
-  const submitPanel = (
-    <div className="border-t border-slate-200 p-4 flex flex-col gap-3 bg-white shrink-0">
+  // delivery-5: THE RIGHT-HAND PANEL IN TWO PARTS — the details (they scroll with the basket) and the buttons (pinned below).
+  // Pickup reads exactly as before: switch, Total, the name, the time, "+ Add contact", then the buttons.
+  const submitFields = (
+    <>
+      {/* delivery-1: Pickup | Delivery — only when phone delivery is allowed now; absent otherwise (the panel as before). */}
+      {deliveryOn && (
+        <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1" role="group" data-delivery-switch>
+          {(['pickup', 'delivery'] as const).map(m => (
+            <button key={m} type="button" aria-pressed={orderMode === m}
+              onClick={() => {
+                if (m !== orderMode) { setManualSlot(''); setDFeeEdit(null) }   // delivery-7: Pickup drops an edited charge
+                setOrderMode(m)
+                // delivery-5: Delivery opens the details panel at the first empty box; Pickup closes it — nothing typed is lost.
+                if (m === 'delivery') openDeliveryPanel(dMissingCore)
+                else closeDeliveryPanel()
+              }}
+              className={`rounded-lg py-2 text-sm font-semibold transition-colors ${orderMode === m ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>
+              {tD(m === 'pickup' ? 'phone.pickup' : 'phone.delivery')}
+            </button>
+          ))}
+        </div>
+      )}
+      {deliverySummary}
+      {hasItems && isDeliveryMode && (
+        /* delivery-7 (approved mockup): the charge with the item prices' pencil — "· phone order" when the phone-order charge
+           applied, "edited" once staff changed it. The customer sees only the amount. */
+        <div className="flex items-center justify-between gap-2 text-sm font-medium text-slate-600" data-delivery-fee={dFeeEdit != null ? 'edited' : deliveryPhoneRate ? 'phone' : 'standard'}>
+          <span className="min-w-0">
+            {tD('phone.delivery')}
+            {deliveryPhoneRate && <span className="text-xs font-normal text-slate-400" data-delivery-fee-phone>{` · ${tD('phone.phoneOrder')}`}</span>}
+          </span>
+          <span className="flex items-center gap-1.5 shrink-0">
+            {dFeeEdit != null && <span className="text-[10px] font-semibold text-slate-400 bg-slate-100 rounded px-1 py-0.5" data-delivery-fee-edited>{tD('phone.edited')}</span>}
+            <InlinePriceEditor key={`${deliveryFeeMinor}`} price={deliveryFeeMajor} quantity={1} onChange={editDeliveryFee}
+              display={deliveryFeeMinor > 0 ? undefined : tD('free')} freeLabel={tD('free')} />
+          </span>
+        </div>
+      )}
       {hasItems && (
         <div className="flex justify-between text-base font-semibold text-slate-900">
           <span>{t('total')}</span>
-          <span>{amount(manualTotal)}</span>
+          <span>{amount(payTotal)}</span>
         </div>
       )}
-      <input
-        type="text"
-        placeholder={t('namePlaceholder')}
-        value={manualName}
-        onChange={e => setManualName(e.target.value)}
-        className="w-full border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
-      />
+      {/* Pickup's name box, as before. A delivery takes the name in the details panel. */}
+      {!isDeliveryMode && (
+        <input
+          type="text"
+          placeholder={t('namePlaceholder')}
+          value={manualName}
+          onChange={e => setManualName(e.target.value)}
+          {...noFill('name')}
+          className="w-full border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+        />
+      )}
       {slotSelector}
       {contactDetails}
+    </>
+  )
+
+  const submitButtons = (
+    <>
       {/* ── PAYMENT DECISION — TAKING PAYMENT IS THE DEFAULT, PLACING UNPAID IS THE OPTION ─────────
           🔴 REBUILT 10 August 2026. THE OLD BAR WAS INVERTED, AND THIS IS THE DEFECT IT CAUSED.
           With "Take orders without payment" OFF it rendered ONE button reading `Confirm order · £X`
@@ -2150,7 +2660,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
                 className={`flex-1 min-w-0 ${ORANGE_SOLID} font-semibold py-3 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-colors active:scale-[0.98] flex flex-col items-center justify-center leading-tight`}
               >
                 {submitting === 'take-cash' ? <span className="text-sm">{t('confirming')}</span> : (
-                  <><span className="text-sm">{`${t('cashIcon')} `}{t('cash')}</span><span className="text-base font-black">{amount(manualTotal)}</span></>
+                  <><span className="text-sm">{`${t('cashIcon')} `}{t('cash')}</span><span className="text-base font-black">{amount(payTotal)}</span></>
                 )}
               </button>
               <button
@@ -2159,7 +2669,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
                 className={`flex-1 min-w-0 ${ORANGE_SOLID} font-semibold py-3 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-colors active:scale-[0.98] flex flex-col items-center justify-center leading-tight`}
               >
                 {submitting === 'take-card' ? <span className="text-sm">{t('confirming')}</span> : (
-                  <><span className="text-sm">💳 {t('card')}</span><span className="text-base font-black">{amount(manualTotal)}</span></>
+                  <><span className="text-sm">💳 {t('card')}</span><span className="text-base font-black">{amount(payTotal)}</span></>
                 )}
               </button>
             </>
@@ -2170,7 +2680,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
               className={`flex-1 min-w-0 ${ORANGE_SOLID} font-semibold py-3 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-colors active:scale-[0.98] flex flex-col items-center justify-center leading-tight`}
             >
               {submitting === 'take' ? <span className="text-sm">{t('confirming')}</span> : (
-                <><span className="text-sm">{t('takePayment')}</span><span className="text-base font-black">{amount(manualTotal)}</span></>
+                <><span className="text-sm">{t('takePayment')}</span><span className="text-base font-black">{amount(payTotal)}</span></>
               )}
             </button>
           )}
@@ -2186,7 +2696,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
             className={`flex-1 min-w-0 ${ORANGE_SOLID} font-semibold py-3 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-colors active:scale-[0.98] flex flex-col items-center justify-center leading-tight`}
           >
             {submitting === 'take-cash' ? <span className="text-sm">{t('confirming')}</span> : !manualEvent ? <span className="text-sm">{t('selectAnEvent')}</span> : (
-              <><span className="text-sm">{`${t('cashIcon')} `}{t('cash')}</span><span className="text-base font-black">{amount(manualTotal)}</span></>
+              <><span className="text-sm">{`${t('cashIcon')} `}{t('cash')}</span><span className="text-base font-black">{amount(payTotal)}</span></>
             )}
           </button>
           <button
@@ -2195,7 +2705,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
             className={`flex-1 min-w-0 ${ORANGE_SOLID} font-semibold py-3 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-colors active:scale-[0.98] flex flex-col items-center justify-center leading-tight`}
           >
             {submitting === 'take-card' ? <span className="text-sm">{t('confirming')}</span> : !manualEvent ? <span className="text-sm">{t('selectAnEvent')}</span> : (
-              <><span className="text-sm">💳 {t('card')}</span><span className="text-base font-black">{amount(manualTotal)}</span></>
+              <><span className="text-sm">💳 {t('card')}</span><span className="text-base font-black">{amount(payTotal)}</span></>
             )}
           </button>
         </div>
@@ -2213,10 +2723,10 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
           disabled={loading || !hasItems || !manualEvent}
           className="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-4 rounded-xl text-base disabled:opacity-50 disabled:cursor-not-allowed transition-colors active:scale-[0.98]"
         >
-          {loading ? t('confirmingDots') : !manualEvent ? t('selectEventToConfirm') : manualTotal > 0 ? t('takePaymentAmount', { amount: amount(manualTotal) }) : t('takePayment')}
+          {loading ? t('confirmingDots') : !manualEvent ? t('selectEventToConfirm') : payTotal > 0 ? t('takePaymentAmount', { amount: amount(payTotal) }) : t('takePayment')}
         </button>
       )}
-    </div>
+    </>
   )
 
   const cartLines = (
@@ -2250,14 +2760,11 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
             />
           </div>
           {/* Constituent items — indented, muted */}
-          {Object.keys(d.slots).sort().map(slotKey => {
-            const itemName = d.slots[slotKey]
-            if (!itemName) return null
-            const mods = d.slotModifiers?.[slotKey] || []
-            const note = d.slotNotes?.[slotKey]
+          {/* deals-1: a slot's repeated picks once, with their count ("Margherita × 4"); a single pick as before. */}
+          {groupDealPicks(d).map(({ key: slotKey, name: itemName, count, mods, note }) => {
             return (
               <div key={slotKey}>
-                <div className="pl-4 text-xs text-slate-500">{itemName}</div>
+                <div className="pl-4 text-xs text-slate-500">{count > 1 ? tDeals('autoFilled', { dish: itemName, n: String(count) }) : itemName}</div>
                 {mods.map(m => (
                   <div key={m.name} className="flex justify-between pl-8 text-xs text-slate-400">
                     <span>{m.name}</span>
@@ -2734,7 +3241,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
   return (
     <MoneyProvider fmt={truck.money}>
       {/* ── iPad / desktop: two-column split ── */}
-      <div className="hidden md:flex flex-1 min-h-0 -mx-4">
+      <div ref={splitRef} className="hidden md:flex flex-1 min-h-0 -mx-4 relative">
 
         {/* LEFT — scrollable menu.
             🔴 TWO SHAPES, AND THE 'tabs' ONE IS THE ORIGINAL ELEMENT UNCHANGED. In tabs the pane is a
@@ -2767,19 +3274,48 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
           </div>
         )}
 
-        {/* RIGHT — cart + submit */}
-        <div className="w-[42%] flex flex-col min-h-0 bg-white overflow-hidden">
-          <div className="flex-1 min-h-0 overflow-y-auto p-4">
-            {hasItems ? cartLines : (
-              <div className="flex flex-col items-center justify-center h-full text-slate-300 gap-2 select-none">
-                <span className="text-4xl">🛒</span>
-                <span className="text-sm">{t('tapItems')}</span>
-              </div>
-            )}
+        {/* delivery-5: "Delivery details" OVER THE MENU — a light dim (a tap closes it) and the card; the right-hand panel stays
+            visible and live beside it. A narrow split gets the full-screen sheet instead (below, outside this split). */}
+        {deliveryPanelOpen && !dNarrow && (
+          <div className="absolute inset-y-0 left-0 w-[58%] z-30 flex items-start justify-center p-4" data-delivery-panel="overlay">
+            <div className="absolute inset-0 bg-slate-900/25" onClick={closeDeliveryPanel} data-delivery-panel-dim />
+            <div role="dialog" aria-label={tD('phone.details')} className="relative w-full max-w-[460px] max-h-full flex flex-col bg-white rounded-2xl shadow-2xl ring-1 ring-slate-200">
+              {deliveryPanelInner}
+            </div>
           </div>
-          {submitPanel}
+        )}
+
+        {/* RIGHT — cart + submit.
+            delivery-5: ONE scroller holds the basket AND the details (switch, delivery card, Total, name, time, contact), and the
+            payment buttons are PINNED beneath it — choosing Delivery can no longer push them off screen or hide the basket.
+            With room to spare it reads exactly as before (the fields sit at the bottom, the buttons under them); only when it
+            overflows does the pinned row get its rule and light shadow. */}
+        <div className="w-[42%] flex flex-col min-h-0 bg-white overflow-hidden">
+          <div ref={rightScrollRef} className="flex-1 min-h-0 overflow-y-auto flex flex-col" data-add-order-scroller>
+            <div className="flex-[1_0_auto] p-4 flex flex-col">
+              {hasItems ? cartLines : (
+                <div className="flex-1 flex flex-col items-center justify-center text-slate-300 gap-2 select-none">
+                  <span className="text-4xl">🛒</span>
+                  <span className="text-sm">{t('tapItems')}</span>
+                </div>
+              )}
+            </div>
+            <div className="shrink-0 border-t border-slate-200 px-4 pt-4 pb-3 flex flex-col gap-3 bg-white">
+              {submitFields}
+            </div>
+          </div>
+          <div className={`shrink-0 bg-white px-4 pb-4 ${rightOverflow ? 'pt-3 border-t border-slate-200 shadow-[0_-8px_16px_-12px_rgba(15,23,42,0.35)]' : ''}`} data-add-order-buttons>
+            {submitButtons}
+          </div>
         </div>
       </div>
+
+      {/* delivery-5: a narrow split (iPad portrait) or a phone — the details panel as a full-screen sheet, Done at the bottom. */}
+      {deliveryPanelOpen && dNarrow && (
+        <div role="dialog" aria-label={tD('phone.details')} className="fixed inset-0 z-[60] bg-white flex flex-col" data-delivery-panel="sheet">
+          {deliveryPanelInner}
+        </div>
+      )}
 
       {/* ── Phone: single column — the same two shapes, same reasoning as the pane above.
           ⚠️ `pb-24` MOVES ONTO THE SCROLLER in the scroll shape: it is clearance for the fixed bottom
@@ -2831,7 +3367,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
       {/* ── Phone: sticky bottom bar ── */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3 z-20">
         <div>
-          <p className="text-sm font-bold text-slate-900">{amount(manualTotal)}</p>
+          <p className="text-sm font-bold text-slate-900">{amount(payTotal)}</p>
           <p className="text-xs text-slate-400">{t('itemCount', { n: totalItemCount, count: String(totalItemCount) })}</p>
         </div>
         <button
@@ -2847,17 +3383,25 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
       {showOrderSheet && (
         <div className="md:hidden fixed inset-0 z-50 flex items-end" onClick={() => setShowOrderSheet(false)}>
           <div className="absolute inset-0 bg-black/40" />
-          <div className="relative w-full bg-white rounded-t-2xl shadow-2xl max-h-[85vh] overflow-y-auto"
+          <div className="relative w-full bg-white rounded-t-2xl shadow-2xl max-h-[85vh] flex flex-col"
             onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-slate-100">
               <p className="font-black text-slate-900">{t('confirmOrder')}</p>
               <button onClick={() => setShowOrderSheet(false)}
                 className="text-slate-400 hover:text-slate-600 text-xl font-bold w-8 h-8 flex items-center justify-center">✕</button>
             </div>
-            <div className="px-4 py-3 bg-slate-50 border-b border-slate-100 max-h-48 overflow-y-auto">
-              {cartLines}
+            {/* delivery-5: the basket and the details scroll together; the buttons stay pinned at the foot of the sheet. */}
+            <div className="flex-1 min-h-0 overflow-y-auto">
+              <div className="px-4 py-3 bg-slate-50 border-b border-slate-100 max-h-48 overflow-y-auto">
+                {cartLines}
+              </div>
+              <div className="px-4 pt-4 pb-3 flex flex-col gap-3 bg-white">
+                {submitFields}
+              </div>
             </div>
-            {submitPanel}
+            <div className="shrink-0 bg-white px-4 pb-4 pt-3 border-t border-slate-200">
+              {submitButtons}
+            </div>
           </div>
         </div>
       )}
@@ -2966,13 +3510,15 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
               <div className="flex gap-2 mt-5">
                 <button
                   type="button"
-                  onClick={() => { setManualSlot(''); setCapacityConfirm(null) }}
+                  onClick={() => { deliveryWindowAckRef.current = false; setManualSlot(''); setCapacityConfirm(null) }}
                   className="flex-1 bg-slate-100 text-slate-700 font-bold py-3 rounded-xl hover:bg-slate-200 text-sm"
                 >{t('pickAnotherTime')}</button>
                 <button
                   type="button"
                   onClick={() => {
                     const ov = capacityConfirm.override
+                    // delivery-1b: a full DELIVERY half-hour — remember the answer and submit again WITH the kitchen fit check.
+                    if (capacityConfirm.kind === 'delivery') { deliveryWindowAckRef.current = true; setCapacityConfirm(null); void submitManual(ov, false, false); return }
                     setCapacityConfirm(null)
                     // skipFitCheck=true so the modal can't re-loop; capacityAck=true so the decision
                     // is persisted. `ov` carries any stock override already granted.

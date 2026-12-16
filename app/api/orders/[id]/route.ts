@@ -8,6 +8,8 @@ import { customerErrorBody } from '@/lib/i18n/customer-errors'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
 import { receiptForRow } from '@/lib/receipt-server'   // france-receipts-1
 import { withLineNotes } from '@/lib/line-notes'   // france-notes-1
+import { addressFormatForTruck } from '@/lib/country-settings'   // delivery-2
+import { deliveryAddressLines, deliveryAddressOf } from '@/lib/delivery/address'   // delivery-2
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -142,6 +144,23 @@ export async function GET(
   // ── france-receipts-1 (docs/france-receipts-1-report.md): THE RECEIPT'S OWN FACTS, worked out here in the truck's language
   // (lib/receipt.ts — the same function the email and the ticket use): the receipt number (only when the order has one), the date and
   // time of sale, the business details the truck has filled in, France's franchise en base line. Each key only when it has a value.
+  // ── delivery-1: THE DELIVERY FACTS, in a SEPARATE, tolerant read — the named select above stays exactly as it was, so this route
+  // never 42703s on a database without the delivery columns. Only a delivery order gains keys; no distance is ever sent to a customer.
+  let delivery: { address: unknown; fee_minor: number; due_at: string | null; mins: number | null; lines?: string[] } | null = null
+  {
+    const { data: dRow, error: dErr } = await supabase.from('orders')
+      .select('order_type, delivery_address, delivery_fee_minor, delivery_due_at, delivery_mins').eq('order_key', id).maybeSingle()
+    const d = dRow as { order_type?: string; delivery_address?: unknown; delivery_fee_minor?: number | null; delivery_due_at?: string | null; delivery_mins?: number | null } | null
+    if (!dErr && d?.order_type === 'delivery') {
+      delivery = { address: d.delivery_address ?? null, fee_minor: Number(d.delivery_fee_minor ?? 0), due_at: d.delivery_due_at ?? null, mins: d.delivery_mins ?? null }
+      // delivery-2: the address's lines in the truck's country format (the page prints them as they are). GB: delivery-1's lines.
+      try {
+        const fk = await addressFormatForTruck({ country: truck?.country ?? order.country ?? null })
+        if (fk) { const { addressFormatOrDefault } = await import('@/lib/address-formats'); const f = addressFormatOrDefault(fk); delivery.lines = deliveryAddressLines(deliveryAddressOf(d.delivery_address, f), f) }
+      } catch { /* the page falls back to delivery-1's lines */ }
+      ;(order as Record<string, unknown>).delivery_fee_minor = delivery.fee_minor
+    }
+  }
   const money = await moneyFormatForOrder(order)
   const facts = await receiptForRow(order as never, truck, time, time?.locale ?? money.locale)
   const receipt = facts ? {
@@ -185,5 +204,7 @@ export async function GET(
     // UK order's response is unchanged. (Named select: needs 20261010_17 and _18.)
     ...(chargesForResponse(order as unknown as Record<string, unknown>) ? { charges: chargesForResponse(order as unknown as Record<string, unknown>) } : {}),
     ...(receipt && Object.keys(receipt).length ? { receipt } : {}),
+    // delivery-1: only for a delivery order ('collected' status = out for delivery).
+    ...(delivery ? { order_type: 'delivery', delivery } : {}),
   })
 }

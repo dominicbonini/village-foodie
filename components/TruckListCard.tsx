@@ -43,6 +43,9 @@ interface TruckListCardProps {
    *  exactly as before. */
   stacked?: boolean;
   boxLink?: { href: string; label: string };
+  /** delivery-1 (15 Dec 2026): a small control on the right of the STACKED box, left of the chevron, lifted above the stretched
+   *  link (the order page's "Pickup / or delivery" button). Absent everywhere else → nothing rendered. */
+  boxAction?: ReactNode;
   /** ── HATCHGRAB SEMANTICS WITHOUT ASKING THE BROWSER WHAT HOST IT IS ON (V1, /embed) ──────────
    *  Set ONLY by /embed/<slug>, which is a HatchGrab surface served INSIDE AN IFRAME ON THE
    *  OPERATOR'S OWN DOMAIN. It cannot use the host test the other call sites use: `isHatchGrab()`
@@ -145,7 +148,7 @@ function isEventLive(status?: string): boolean {
   return status === 'open';
 }
 
-export default function TruckListCard({ event, slug, hideOrderButton, forceOrderButton, compact, cornerAction, stacked, boxLink, assumeHatchGrab = false, openOrderInNewTab = false, plainVenueName = false, orderOrigin, time }: TruckListCardProps) {
+export default function TruckListCard({ event, slug, hideOrderButton, forceOrderButton, compact, cornerAction, stacked, boxLink, boxAction, assumeHatchGrab = false, openOrderInNewTab = false, plainVenueName = false, orderOrigin, time }: TruckListCardProps) {
     const ts = time ?? DISCOVERY_TIME_SETTINGS
     // The words: messages/en-GB.json `eventCard` (Language Phase 1a — the order page's event chooser).
     const t = useT('eventCard')
@@ -237,6 +240,7 @@ export default function TruckListCard({ event, slug, hideOrderButton, forceOrder
               );
             })()}
           </div>
+          {boxAction && <div className="relative z-10 shrink-0" data-event-box-action>{boxAction}</div>}
           {boxLink && (
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5 shrink-0 text-slate-400" data-event-chevron>
               <path fillRule="evenodd" d="M7.2 4.2a.75.75 0 0 1 1.06 0l5.25 5.25a.75.75 0 0 1 0 1.06L8.26 15.8a.75.75 0 1 1-1.06-1.06L11.94 10 7.2 5.26a.75.75 0 0 1 0-1.06Z" clipRule="evenodd" />

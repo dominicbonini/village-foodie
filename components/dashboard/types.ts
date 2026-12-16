@@ -95,6 +95,19 @@ export interface Order {
   total_minor?: number | null
   payment_status?: string | null
   amount_paid?: number | null
+  /** delivery-1 (20261163): 'delivery' | 'collection' | 'table' (absent on an optimistic offline walk-up = collection). */
+  order_type?: string | null
+  /** delivery-1: the delivery snapshot. Address and note are shown only when the contact panel is opened. */
+  delivery_address?: unknown
+  delivery_note?: string | null
+  delivery_distance_m?: number | null
+  delivery_fee_minor?: number | null
+  /** delivery-7 (20261174): staff changed the charge in Add order (staff-only; the customer sees only the amount). */
+  delivery_fee_edited?: boolean | null
+  delivery_mins?: number | null
+  /** The promised arrival (stored at placement, moved only by a time change). Red strip from this instant until Out for delivery. */
+  delivery_due_at?: string | null
+  delivery_override?: string | null
 }
 
 export interface Slot {
@@ -136,6 +149,24 @@ export interface SoundConfig { new_orders: NewOrdersSound; order_due: boolean }
 export const DEFAULT_SOUND_CONFIG: SoundConfig = { new_orders: 'needs_confirming', order_due: false }
 
 export interface TruckData {
+  /** delivery-1 (20261163): the truck's delivery settings (raw columns, by the spread) and, only when delivery is on at truck
+   *  level, the server's context for the selected event (/api/dashboard). */
+  delivery_on?: boolean | null
+  delivery_radius_m?: number | null
+  delivery_fee_minor?: number | null
+  delivery_free_from_minor?: number | null
+  delivery_min_order_minor?: number | null
+  delivery_mins?: number | null
+  delivery_max_per_30?: number | null
+  /** delivery-7 (20261174): the phone-order charge — NULL = as online, 0 = free. */
+  delivery_phone_fee_minor?: number | null
+  delivery?: {
+    phone: boolean; online: boolean; event_id: string | null; event_off: boolean; card_ready: boolean; unit: 'miles' | 'km'; open: number
+    /** delivery-2: the truck's address format key (lib/address-formats.ts) and how its country checks an address. */
+    format?: string; check?: 'postcode' | 'postcodeThenAddress' | 'address'
+  }
+  /** delivery-2: the unit and address format delivery orders read in — sent whenever delivery is switched on. */
+  delivery_display?: { unit: 'miles' | 'km'; format: string }
   /** ISO 4217, upper case — trucks.currency, carried by /api/dashboard's spread-and-redact projection. */
   currency?: string
   /** Phase 3 screens: the truck's tax, tip and fee rules (lib/order-charges.ts `CheckoutRules`), sent by
@@ -242,6 +273,8 @@ export interface MenuItem {
   description?: string
   price: number
   category: string
+  /** deals-1b: the dish's category id (from /api/menu) — deal slots match dishes by id. */
+  category_id?: string | null
   subcategory_id?: string | null
   available?: boolean
   stock_remaining?: number | null
@@ -291,6 +324,8 @@ export interface Bundle {
   slot_4_category: string | null
   slot_5_category: string | null
   slot_6_category: string | null
+  /** deals-1: the deal's used slots (quantity + choices), from /api/menu — every deal since deals-1b. */
+  deal_slots?: import('@/lib/deal-slots').ClientDealSlot[]
 }
 
 export interface BasketItem {

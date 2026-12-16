@@ -522,7 +522,8 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
   const fetchAllRef = useRef<() => void>(() => {})
   // ── R4/R5 — ONE /api/dashboard READ IN FLIGHT AT A TIME (see the dashboard's note; same route,
   // same 60s poll, and the two screens are two tabs both calling it). ──────────────────────────────
-  const inFlightRef = useRef<{ ctrl: AbortController; scope: string } | null>(null)
+  // delivery-4: `released` = we stopped this read ourselves (a newer read took its place, or the screen went away) — silent.
+  const inFlightRef = useRef<{ ctrl: AbortController; scope: string; released?: boolean } | null>(null)
   /** True once a fetch has committed a truck. Tells the catch whether a retry actually follows: the
    *  60s poll is gated on `truck?.id`, so before the first success nothing retries. */
   const loadedOnceRef = useRef(false)
@@ -542,7 +543,10 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
   // R5 — abort any outstanding read when this screen goes away. A SEPARATE effect on purpose: the
   // service-worker effect below already returns addSWMessageListener as its cleanup, and adding a
   // second return there would silently drop that listener.
-  useEffect(() => () => { inFlightRef.current?.ctrl.abort() }, [])
+  // 🔴 delivery-4 (16 December 2026): RELEASE AND MARK BEFORE ABORTING. In development React runs every effect twice on mount;
+  // the bare abort killed the first read, left its slot so the second mount's read (same scope) was DROPPED, and the aborted
+  // read fell to setError('error.couldNotLoad') on a screen that had never loaded. Released, the next mount's read runs.
+  useEffect(() => () => { const s = inFlightRef.current; if (s) { s.released = true; inFlightRef.current = null; s.ctrl.abort() } }, [])
   /** Assigned just below handleAction — see the note there for why the retry goes through a ref. */
   const handleActionRef = useRef<(action: string, orderKey: string) => Promise<void>>(async () => {})
   const prevOrderCountRef = useRef(0)
@@ -614,10 +618,12 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
     const scope = selectedEventId ?? ''
     if (inFlightRef.current) {
       if (inFlightRef.current.scope === scope) return
+      inFlightRef.current.released = true   // delivery-4: replaced on purpose — not a failure (as the dashboard's supersede)
       inFlightRef.current.ctrl.abort()
     }
     const ctrl = new AbortController()
-    inFlightRef.current = { ctrl, scope }
+    const slot: { ctrl: AbortController; scope: string; released?: boolean } = { ctrl, scope }
+    inFlightRef.current = slot
     const timeoutId = setTimeout(() => ctrl.abort(), READ_TIMEOUT_MS)
     try {
       const params = new URLSearchParams({ token })
@@ -838,6 +844,8 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
         }
       } catch {}
     } catch (e) {
+      // delivery-4: a read we released ourselves (replaced, or the screen went away) changes nothing.
+      if (slot.released) return
       // ── R5 — AN ABORT IS NOT A FAILURE **WHEN A RETRY FOLLOWS**. ────────────────────────────────
       // Scope is deliberately narrow: this changes the ABORT case only. Every other failure — 401,
       // non-ok, a thrown fetch — still lands on `setError` exactly as before. Giving the KDS a general
@@ -858,7 +866,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
     } finally {
       clearTimeout(timeoutId)
       if (inFlightRef.current?.ctrl === ctrl) inFlightRef.current = null
-      setLoading(false)
+      if (!slot.released) setLoading(false)   // delivery-4: the read that replaced it owns the loading gate
     }
     // `applyPending` listed for the same reason as in togglePause: it is a `useCallback` with an empty
     // dep array, so its identity is fixed and this cannot re-create fetchAll. Listing it keeps this
@@ -1335,7 +1343,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
   // NO onUndoRestore — it has no prep pills; undo just reverts status and the order re-appears in cookOrders
   // on refetch. The hook's beforeunload/unmount sendBeacon flush runs on KDS's lifecycle for free.
   const { toasts, showToast, dismissToast } = useToasts()
-  const { scheduleReadyEmail, undoReady } = useReadyEmailUndo({ token, pin, showToast, refetch: () => fetchAllRef.current() })
+  const { scheduleReadyEmail, undoReady, scheduleOnItsWayEmail, cancelOnItsWayEmail } = useReadyEmailUndo({ token, pin, showToast, refetch: () => fetchAllRef.current() })
 
   // ── THE BUZZER WRITE (KDS) ───────────────────────────────────────────────────────────────────────
   // Mirrors the dashboard's saveBuzzer exactly. 🔴 NOT the `edit` action (which forces
@@ -1423,7 +1431,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
   const handleGateResult = useGatedActionResult<Order>({
     showToast,
     findOrder: (k) => orders.find(o => o.order_key === k),
-    refreshPendingStatus, dropOverlayEntry, scheduleReadyEmail, undoReady,
+    refreshPendingStatus, dropOverlayEntry, scheduleReadyEmail, undoReady, scheduleOnItsWayEmail, cancelOnItsWayEmail,
     // Through the REF, not a direct self-call: handleAction is a useCallback, and naming itself in its
     // own body would put it in its own dependency array. The retry/Undo is the SAME handler, so it takes
     // the same offline gate.

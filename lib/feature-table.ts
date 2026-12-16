@@ -94,6 +94,9 @@ export const FEATURE_TABLE: readonly FeatureTableRow[] = [
   { id: 'discovery_map_listing', group: 'online', feature: 'discovery_map' },
   { id: 'schedule_import', group: 'online' },
   { id: 'event_types', group: 'online', feature: 'event_types' },
+  // delivery-1 (15 December 2026): shown only where the country offers delivery (delivery-3: deliveryOffered — lib/plan-offer.ts
+  // DELIVERY_ROWS); placed by byAvailability like every row.
+  { id: 'delivery', group: 'online', feature: 'delivery' },
   // ── MARKETING & AUTOMATION ──
   { id: 'social_media_posts', group: 'marketing', feature: 'schedule_graphics' },
   { id: 'whatsapp_auto_replies', group: 'marketing', feature: 'whatsapp_replies', comingSoon: !WHATSAPP_LIVE, note: 'whatsapp' },
@@ -129,6 +132,9 @@ export const BASE_CARD_BULLETS: readonly { key: string; feature?: Feature }[] = 
 export const ADDED_FEATURE_BULLETS: readonly { feature: Feature; under?: Feature; comingSoon?: boolean; hidden?: boolean }[] = [
   { feature: 'whatsapp_replies', comingSoon: !WHATSAPP_LIVE },
   { feature: 'instagram_messenger_replies', hidden: true },
+  // delivery-1 (15 December 2026): delivery is offered by country (delivery_available), so it is never a pricing-card bullet — the
+  // cards are the same in every country and the landing is unchanged. It shows as a /features row where the country has it.
+  { feature: 'delivery', hidden: true },
   { feature: 'schedule_graphics' },
   { feature: 'event_types' },
 ]

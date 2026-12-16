@@ -17,6 +17,9 @@ import { resolveBatchReservations } from '@/lib/features'
 import { DEFAULT_CATEGORY_KEY } from '@/lib/category-key'
 import { customerErrorBody } from '@/lib/i18n/customer-errors'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
+import { eventWindowCounts } from '@/lib/delivery/server'
+import { deliverySettingsOf, lastReadyMins } from '@/lib/delivery/rules'
+import { eventEndMins as eventEndOnClock } from '@/lib/event-window'
 
 const supabase = createClient(
   process.env.SUPABASE_URL!,
@@ -343,10 +346,28 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ truc
     ? engineSlots.map(s => ({ ...s, collection_time: ec.from(s.collection_time), production_slot: ec.from(s.production_slot), production_window_key: ec.from(s.production_window_key) }))
     : engineSlots
 
+  // delivery-1: THE HALF-HOUR COUNTS, so the order page and the phone panel grey a full half-hour and stop at end − delivery time.
+  // A SEPARATE, tolerant select (the cols above stay as they are — a missing column there would cost every customer their menu).
+  // Only for a truck with delivery on; the server re-checks every half-hour under the event lock anyway.
+  let deliveryWindows: { counts: Record<string, number>; maxPer30: number | null; mins: number; lastReadyMins: number | null } | null = null
+  if (todayEvent?.id) {
+    const { data: dRow, error: dErr } = await supabase.from('trucks').select('delivery_on, delivery_mins, delivery_max_per_30').eq('id', truckId).maybeSingle()
+    if (!dErr && dRow && (dRow as { delivery_on?: boolean }).delivery_on === true) {
+      const ds = deliverySettingsOf(dRow as Parameters<typeof deliverySettingsOf>[0])
+      deliveryWindows = {
+        counts: await eventWindowCounts(supabase, todayEvent.id),
+        maxPer30: ds.maxPer30,
+        mins: ds.mins,
+        lastReadyMins: lastReadyMins(eventEndOnClock(todayEvent.start_time, todayEvent.end_time), ds.mins),
+      }
+    }
+  }
+
   // Engine inputs so the operator panel can recompute basket-inclusive tones with
   // the SAME buildSlotAvailability (one engine — dot, modal, autoConfirm agree).
   return NextResponse.json({
     slots,
+    ...(deliveryWindows ? { deliveryWindows } : {}),
     queueByCat,
     catConfigs,
     tz: eventTz, // event timezone — client derives isSlotPast/ASAP live in this tz

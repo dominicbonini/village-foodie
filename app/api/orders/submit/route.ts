@@ -70,7 +70,15 @@ import { addressFormatForTruck } from '@/lib/country-settings'   // address-form
 import { logOrderEvent } from '@/lib/audit/order-audit'   // france-records-1
 import { receiptForOrderKey } from '@/lib/receipt-server'   // france-receipts-1
 import { franchiseApplies, franchiseRules, franchiseTaxBook } from '@/lib/receipt'   // france-receipts-1
+// delivery-1
+import { deliveryGate, eventWindowCounts, DELIVERY_EVENT_COLUMNS } from '@/lib/delivery/server'
+import { checkDeliveryArea } from '@/lib/delivery/geo'
+import { deliveryFeeFor, minimumShortfall, windowHasRoom, lastReadyMins, hhmmToMins, minsToHhmm, windowStartMins, deliveryTimeFor, deliverySettingsOf } from '@/lib/delivery/rules'
+import { parseDeliveryAddress, deliveryOneLineFor } from '@/lib/delivery/address'
+import { deliveryDueAt } from '@/lib/delivery/due'   // delivery-4: a pay-at-truck delivery order's promised arrival
+import { eventTimeMins, eventEndMins } from '@/lib/event-window'
 import { splitLineNotes } from '@/lib/line-notes'   // france-notes-1
+import { checkDealPicks, loadDealCatalog } from '@/lib/deal-slots-resolve'   // deals-1
 
 // ── \u{1F534} PER-ROUTE CEILING: 300s, AND THAT IS A DECISION, NOT AN INHERITED DEFAULT ─────────────────
 // CUSTOMER CHECKOUT. Calls authorizeDraft (:806) -> Stripe PaymentIntent creation. This one is NOT, and the reason is measured rather than assumed.
@@ -270,7 +278,12 @@ export async function POST(req: NextRequest) {
       // ── Phase 3: THE ONLY MONEY INPUT THE BROWSER MAY SEND — which tip, never what anything costs.
       // Optional ({ kind: 'none' | 'percent' | 'amount' }); nothing in the browser sends it yet.
       tip,
+      // ── delivery-1: 'delivery' (else pickup, exactly as before) and the address the customer typed. Every money and area
+      // figure is the server's own (below); the browser's only say is the address and which time.
+      orderType,
+      delivery,
     } = body
+    const isDelivery = orderType === 'delivery'
 
     // ── Validate ──────────────────────────────────────────────────────────────
     // 🔴 demo-2 (30 Oct 2026, docs/demo-2-report.md): A DEMO ORDER NEEDS NO EMAIL. The visitor orders from their own
@@ -798,6 +811,62 @@ export async function POST(req: NextRequest) {
       offline_no_autoaccept_until?: string | null
     } | null = resolvedEvent
 
+    // ── delivery-1: A DELIVERY ORDER — EVERY CHECK, THE SERVER'S OWN, BEFORE ANY MONEY OR BOOKING ─────────────────────────
+    // Online delivery is card only. The gate (truck switch, plan, country, card readiness, private event, the event's own switch,
+    // its postcode), the area (re-geocoded here — never the browser's word), the minimum, and the half-hour window for the time
+    // asked. The window is checked AGAIN, and reserved, under the event lock when the paid draft is promoted.
+    let deliveryDraft: Record<string, unknown> | null = null
+    let deliveryFeeMinor = 0
+    let deliveryPayAtTruck = false   // delivery-4: the gate's word (testing only) — read again on the pay-at-truck path
+    if (isDelivery) {
+      const { data: dEvent } = await supabase.from('truck_events')
+        .select(`${DELIVERY_EVENT_COLUMNS}, start_time, end_time`).eq('id', resolvedEvent.id).maybeSingle()
+      const gate = await deliveryGate(supabase, truck, planCatalog, dEvent)
+      // delivery-4: card only — except the test truck on a non-production server, paid at the truck (gate.payAtTruck, from
+      // lib/delivery/test-pay-at-truck.ts, the one switch the gate reads too; the browser cannot set it).
+      deliveryPayAtTruck = gate.payAtTruck
+      if ((payByCard !== true && !gate.payAtTruck) || !gate.online) {
+        return NextResponse.json(customerErrorBody(locale, 'delivery_unavailable', {}, { delivery: 'unavailable' }), { status: 409 })
+      }
+      const d = (delivery && typeof delivery === 'object' ? delivery : {}) as Record<string, unknown>
+      // delivery-2: the address in the country's format (its fields, its region list, its postcode — none for an 'address' format).
+      const { addr, complete } = parseDeliveryAddress(d, gate.format)
+      const note = typeof d.note === 'string' ? d.note.trim().slice(0, 300) || null : null
+      if (!complete || !String(customerPhone ?? '').trim()) {
+        return NextResponse.json(customerErrorBody(locale, 'delivery_details', {}, { delivery: 'details' }), { status: 400 })
+      }
+      // The area, re-checked here — never the browser's word. A 'postcode' format (GB) by the postcode; any other by the FULL
+      // address (a ZIP or a 4-digit code covers too much to decide alone). Origin = the event's own place.
+      const byAddress = gate.check !== 'postcode'
+      const area = await checkDeliveryArea({ country: truck.country, ctx: gate.geo, event: dEvent ?? {}, radiusM: gate.settings.radiusM, by: byAddress ? 'address' : 'postcode', customer: addr })
+      if (area.result !== 'inside') {
+        const code = byAddress
+          ? (area.result === 'outside' ? 'delivery_outside_address' as const : area.result === 'not_found' ? 'delivery_address_not_found' as const : 'delivery_lookup_down_address' as const)
+          : (area.result === 'outside' ? 'delivery_outside' as const : area.result === 'not_found' ? 'delivery_not_found' as const : 'delivery_lookup_down' as const)
+        return NextResponse.json(customerErrorBody(locale, code, { postcode: addr.postcode }, { delivery: area.result, ...(byAddress ? { deliveryBy: 'address' } : {}) }), { status: 409 })
+      }
+      const short = minimumShortfall(foodMinor, gate.settings)
+      if (short > 0) {
+        const money = await moneyFormatForTruck(truck)
+        return NextResponse.json(customerErrorBody(locale, 'delivery_minimum', { amount: formatMajor(fromMinor(short, truck.currency), money) }, { delivery: 'minimum' }), { status: 409 })
+      }
+      if (slot) {
+        const endMins = eventEndMins(dEvent?.start_time, dEvent?.end_time)
+        const ready = eventTimeMins(dEvent?.start_time, dEvent?.end_time, String(slot))
+        const last = lastReadyMins(endMins, gate.settings.mins)
+        const counts = await eventWindowCounts(supabase, resolvedEvent.id)
+        if ((last != null && ready != null && ready > last) || !windowHasRoom(String(slot), gate.settings, counts)) {
+          return NextResponse.json(customerErrorBody(locale, 'delivery_window_full', {}, { delivery: 'window_full' }), { status: 409 })
+        }
+      }
+      deliveryFeeMinor = deliveryFeeFor(foodMinor, gate.settings)
+      deliveryDraft = {
+        delivery_address: addr, delivery_note: note,
+        delivery_lat: area.point?.lat ?? null, delivery_lng: area.point?.lng ?? null,
+        delivery_distance_m: area.distanceM, delivery_mins: gate.settings.mins, delivery_override: null,
+      }
+    }
+
     // ── 🔴 TAX, TIP AND FEES (Phase 3) — ONE CALL, THE SAME ENGINE EVERY ORDER PATH USES ─────────────────
     // The rules are the server's (lib/order-charge-rules.ts: the truck's country and the truck — one rate per
     // truck, no per-event override); the browser's only say is which tip. The channel is decided here and nowhere else: a card
@@ -809,7 +878,9 @@ export async function POST(req: NextRequest) {
     // ⚠️ A MALFORMED TIP, OR ONE THE TRUCK DOES NOT OFFER, IS REFUSED BEFORE ANYTHING IS WRITTEN — never
     // quietly dropped from a card order the customer believes includes it. A tip sent with a
     // pay-at-the-truck order is ignored: there is no online payment to carry it (D13).
-    const chargeChannel = payByCard === true ? 'online_card' as const : 'online_pay_at_truck' as const
+    // delivery-4: a test truck's delivery paid at the truck (lib/delivery/test-pay-at-truck.ts) is a pay-at-the-truck order whatever
+    // the browser sent — stored exactly like a collection pay-at-truck order. Every other order: as before.
+    const chargeChannel = payByCard === true && !(deliveryDraft && deliveryPayAtTruck) ? 'online_card' as const : 'online_pay_at_truck' as const
     const tipChoice = parseTipChoice(tip)
     const chargeRules = await loadChargeRules(truck)
     if (tipChoice === 'invalid' || (chargeChannel === 'online_card' && tipChoice && !tipChoiceAllowed(tipChoice, chargeRules))) {
@@ -828,7 +899,7 @@ export async function POST(req: NextRequest) {
     })
     pricedItems = stampItems(pricedItems, lineTaxResult.itemStamps)
     if (deals) pricedDeals = stampDeals(pricedDeals, lineTaxResult.dealStamps)
-    const charges = computeOrderCharges({ foodMinor, rules: orderRules, channel: chargeChannel, tip: tipChoice, foodParts: lineTaxResult.parts })
+    const charges = computeOrderCharges({ foodMinor, rules: orderRules, channel: chargeChannel, tip: tipChoice, foodParts: lineTaxResult.parts, deliveryMinor: deliveryFeeMinor })
     // The GRAND total: what the card is authorised for, what total_minor stores, what the emails show.
     // `total` (major units) is derived from it, so the two are the same number by construction.
     const serverTotalMinor = charges.totalMinor
@@ -953,6 +1024,25 @@ export async function POST(req: NextRequest) {
       console.error('[submit] required-modifier guard error — proceeding (fail-safe):', err)
     }
 
+    // ── deals-1 / deals-1b: EVERY PICK OF EVERY DEAL, CHECKED HERE ───────────────────────────────
+    // A deal must carry exactly its picks ("0", "0.01", …), each a live dish of this truck from that slot's choices (a NULL-choices
+    // slot reads its slot_N_category's category). Anything else — a tampered pick, a deleted choice — is refused with a sentence.
+    // Fails CLOSED: a catalogue read error refuses the order.
+    if (Array.isArray(deals) && deals.length > 0) {
+      let refusal: ReturnType<typeof checkDealPicks> = null
+      try {
+        const cat = await loadDealCatalog(supabase, resolvedTruckId)
+        refusal = checkDealPicks(deals, cat.bundles, cat.cats, cat.subs, cat.items)
+      } catch (err) {
+        console.error('[submit] deal pick check failed — refusing:', err)
+        return NextResponse.json(customerErrorBody(locale, 'something_went_wrong'), { status: 500 })
+      }
+      if (refusal) {
+        console.warn('[submit] deal pick refused:', refusal)
+        return NextResponse.json(customerErrorBody(locale, 'deal_pick_invalid', { deal: refusal.deal }, { dealPick: refusal.reason }), { status: 400 })
+      }
+    }
+
     // ── Option sold-out backstop (D2) ──────────────────────────────────────────────────────
     // Catches a MANUALLY sold-out option (available=false) — which the atomic stock decrement below
     // does NOT (it only checks stock_count). The decrement remains the real oversell guard for the
@@ -1036,7 +1126,9 @@ export async function POST(req: NextRequest) {
         vanId:         eventRow?.van_id ?? null,
         eventDate:     orderEventDate,
         requestedSlot: slot ?? null,
-        orderType:     'collection',
+        orderType:     isDelivery ? 'delivery' : 'collection',
+        // delivery-1: the address, the server's area check and the minutes, carried to the order on promotion.
+        delivery:      deliveryDraft,
         customerName:  customerName,
         customerEmail: customerEmail,
         customerPhone: customerPhone,
@@ -1110,6 +1202,13 @@ export async function POST(req: NextRequest) {
         stripeAccount: auth.stripeAccount,
         total:         serverTotal,
       })
+    }
+
+    // delivery-4: THIS IS THE PAY-AT-TRUCK PATH. A delivery order reaches it only when the gate said it may be paid at the
+    // truck (the test truck on a non-production server). A card start that failed and fell through to here must NOT become a
+    // pay-at-truck delivery for any other truck — online delivery stays card only — so it is refused, with nothing written.
+    if (deliveryDraft && !deliveryPayAtTruck) {
+      return NextResponse.json(customerErrorBody(locale, 'delivery_unavailable', {}, { delivery: 'unavailable' }), { status: 409 })
     }
 
     // ── Atomic stock guard + slot placement under ONE per-event lock (Stage 2, Option B) ──
@@ -1202,8 +1301,9 @@ export async function POST(req: NextRequest) {
         // Event override → van → (no van) the legacy truck read, including its 0 contract.
         const vanIv = await resolveIntervalsFor(supabase, vanId, eventRow?.id ?? null)
         const customerIntervalMins = (vanId || vanIv.fromEvent) ? vanIv.customer : (truck.collection_interval_mins ?? 0)
-        const claim = await placeOrderInSlotLocked(
-          resolvedTruckId, eventDate, eventRow?.id ?? null, requestedSlot, orderLines, itemCatMap, catConfigs,
+        // delivery-4: `place` so a pay-at-truck DELIVERY order can walk to a half-hour with room (as the card promotion does).
+        const place = (requested: string | null) => placeOrderInSlotLocked(
+          resolvedTruckId, eventDate, eventRow?.id ?? null, requested, orderLines, itemCatMap, catConfigs,
           eventRow?.start_time ?? null,
           eventRow?.end_time ?? null,
           customerIntervalMins,
@@ -1215,6 +1315,25 @@ export async function POST(req: NextRequest) {
           batchReservationsOn,
           truckTz,
         )
+        let claim = await place(requestedSlot)
+        // ── delivery-4: A PAY-AT-TRUCK DELIVERY ORDER (TESTING ONLY) — THE HALF-HOUR LIMIT, UNDER THIS EVENT LOCK ─────────────
+        // The same rule, in the same words, as the card promotion (lib/payments/promote-draft.ts): ASAP walks forward to the first
+        // half-hour with room; a chosen time whose half-hour is full, or past the last delivery time, is refused. Nothing is written.
+        if (deliveryDraft && claim.booked && claim.finalSlot) {
+          const dmins = Number(deliveryDraft.delivery_mins ?? 0)
+          const limits = { mins: dmins, maxPer30: deliverySettingsOf(truck).maxPer30 }
+          const counts = await eventWindowCounts(supabase, eventRow?.id ?? null)
+          const last = lastReadyMins(eventEndMins(eventRow?.start_time, eventRow?.end_time), dmins)
+          const tooLate = (t: string) => { const m = eventTimeMins(eventRow?.start_time, eventRow?.end_time, t); return last != null && m != null && m > last }
+          let guard = 0
+          while (claim.booked && claim.finalSlot && !requestedSlot && !windowHasRoom(claim.finalSlot, limits, counts) && !tooLate(claim.finalSlot) && guard++ < 48) {
+            const r = hhmmToMins(claim.finalSlot) as number
+            claim = await place(minsToHhmm(windowStartMins(r + dmins) + 30 - dmins))
+          }
+          if (!claim.booked || !claim.finalSlot || !windowHasRoom(claim.finalSlot, limits, counts) || tooLate(claim.finalSlot)) {
+            return NextResponse.json(customerErrorBody(locale, 'delivery_window_full', {}, { delivery: 'window_full' }), { status: 409 })
+          }
+        }
         claimReservation = claim.reservation ?? null
         if (claim.booked && claim.finalSlot) {
           booked = true
@@ -1296,7 +1415,14 @@ export async function POST(req: NextRequest) {
         customer_name:  customerName,
         customer_email: customerEmail || null,   // demo-2: null on a demo order with no email
         customer_phone: customerPhone,
-        order_type:     'collection',
+        // delivery-4: a pay-at-truck DELIVERY order (testing only) is stored exactly as a card one is promoted: order_type,
+        // the address and the server's area check from the draft, and the promised arrival from the PLACED slot. The
+        // delivery charge is already in charges.snapshot (delivery_fee_minor).
+        order_type:     deliveryDraft ? 'delivery' : 'collection',
+        ...(deliveryDraft ? {
+          ...deliveryDraft,
+          delivery_due_at: deliveryDueAt(orderEventDate, eventRow?.start_time, eventRow?.end_time, finalSlot, Number(deliveryDraft.delivery_mins ?? 0), truckTz),
+        } : {}),
         items:          pricedItems,
         // `deals ? … : null` and NOT `?? null` — an empty array must keep storing as [], exactly as
         // `deals ?? null` did, because [] ?? null is []. Only a null/absent deals array stores null.
@@ -1479,6 +1605,8 @@ export async function POST(req: NextRequest) {
           customerName,
           customerPhone,
           slot,
+          // delivery-4: "DELIVERY" and the address at the top of the operator's email (as the card promotion sends it).
+          ...(deliveryDraft ? { delivery: { address: deliveryOneLineFor(deliveryDraft.delivery_address as never, await addressFormatForTruck(truck)), note: (deliveryDraft.delivery_note as string | null) ?? null, time: deliveryTimeFor(slot, Number(deliveryDraft.delivery_mins ?? 0)) } } : {}),
           // The SERVER-priced arrays and the SERVER total — the same figures just written to the row,
           // so the operator's "new order" email can never quote a price the order does not hold.
           items: pricedItems,
@@ -1554,6 +1682,8 @@ export async function POST(req: NextRequest) {
         cancellationCutoffMins: truck.cancellation_cutoff_mins ?? 30,
         baseUrl:                process.env.NEXT_PUBLIC_HATCHGRAB_URL,
         truckSlug:              truck.slug ?? undefined,
+        // delivery-4: the DELIVERY box — the delivery time (placed slot + minutes) and the address (as the card promotion sends it).
+        ...(deliveryDraft ? { delivery: { time: deliveryTimeFor(confirmedSlot, Number(deliveryDraft.delivery_mins ?? 0)), address: deliveryOneLineFor(deliveryDraft.delivery_address as never, await addressFormatForTruck(truck)) } } : {}),
       })
       await sendConfirmationEmail({ to: customerEmail, subject, html, text, truckName: truck.name })
     } catch (emailErr) {

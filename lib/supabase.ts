@@ -31,7 +31,7 @@ export interface Order {
   customer_phone: string | null
   customer_email: string | null
   slot: string | null
-  order_type: 'collection' | 'table'
+  order_type: 'collection' | 'table' | 'delivery'   // delivery-1
   table_ref: string | null
   event_date: string
   event_id?: string | null

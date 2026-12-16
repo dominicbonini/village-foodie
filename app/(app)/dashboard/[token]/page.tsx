@@ -34,6 +34,8 @@ import { ToastStack } from '@/components/ToastStack'
 
 /** "Village Hall — Wickhambrook", skip town if already in venue name */
 import { DealsModal } from '@/components/dashboard/DealsModal'
+import { groupDealPicks } from '@/lib/deal-slots'   // deals-1
+import '@/lib/i18n/catalog/deals'
 import { AddOrderPanel } from '@/components/dashboard/AddOrderPanel'
 import type { DemoWalk } from '@/lib/demo-walk'   // demo-kitchen-3: the walkthrough's board (inert unless a demo token)
 import { resolvePaidStep } from '@/lib/payments/paid-step'
@@ -93,6 +95,7 @@ import { AppLockGate } from '@/components/native/AppLockGate'
 import { calculateOrderTotal } from '@/lib/order-calculations'
 // Phase 3 screens: an order with tax, a tip or a fee is re-priced by the engine, never by adding to its total.
 import { chargesForEdit, rulesFromCheckout, rulesForStoredOrder } from '@/lib/order-charges'
+import { deliverySettingsOf, deliveryTimeFor } from '@/lib/delivery/rules'   // delivery-1: the edit preview re-applies free-from as the server does
 import { lineTax, taxBookFrom, bookHasOwnRates } from '@/lib/order-tax'   // france-vat-1: the same split the server's edit makes
 import { chargeLinesFor, chargeSourceOf } from '@/lib/order-charge-lines'
 import { adjustQuantity, cleanupDealsForItem, groupByCategory, groupBySubcategory, isOrderNonEmpty, consumeBasketItemsForDeal, dealConsumedCartKeys } from '@/lib/basket-utils'
@@ -170,6 +173,8 @@ import '@/lib/i18n/catalog/completionSettings'
 import '@/lib/i18n/catalog/kitchenCapacity'
 import '@/lib/i18n/catalog/offlineProtection'
 import '@/lib/i18n/catalog/serviceSettings'
+// delivery-1: the Settings tab's per-event Delivery card
+import '@/lib/i18n/catalog/delivery'
 import { forgetRetiredDemoFlags } from '@/lib/demo-board-build'   // demo-2: clears the retired welcome / baseline names
 import { staffFetch } from '@/lib/native/staffFetch'   // dashboard-auth-2: staff calls carry the sign-in, read at send time
 import { loginHrefBackHere } from '@/lib/auth/login-href'   // dashboard-auth-2: "Access denied" → sign in, then back here
@@ -341,6 +346,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
   useTruckLocale(dashTime.locale)   // Language Phase 0: the truck's country's locale for this screen's words
   // Language Phase 1b: every word on this screen is a message in `dashboard` (messages/en-GB.json).
   const tDash=useT('dashboard')
+  const tDeals=useT('deals')   // deals-1
   const tKm=useT('kitchenModals')   // events-create-2: the create sheet's words live with the other event questions
   const tForgotGate=useT('auth.forgot')   // app-fixes-2: the Access denied screen's "Back to log in"
   // languages-1: the private-event words in the truck's language (they were lib/private-events/copy.ts's en-GB exports).
@@ -352,6 +358,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
   const tCap=useT('kitchenCapacity')   // Language Phase 1d: the capacity explainer, one message shared with Manage
   const tOff=useT('offlineProtection')   // Language Phase 1d: the offline-protection card, in the truck's language
   const tSvc=useT('serviceSettings')     // Language Phase 1d: the per-event prices card
+  const tDelSet=useT('delivery')         // delivery-1: the Settings tab's per-event Delivery card
   // 🔴 A useCallback READS THE WORDS THROUGH THIS REF, NEVER THE TRANSLATOR ITSELF. The translator would otherwise
   // be one of its dependencies, and the callback (openOrderFromPush → the push listener's setup) would be rebuilt
   // when the truck's language arrives. Kept current after every render; read only when the callback runs.
@@ -705,6 +712,9 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
   // resolves override ?? default ?? false server-side and gates the Ready button; the dashboard toggle reads it.
   const[vanOrderReadyDefault,setVanOrderReadyDefault]=useState<boolean>(false)
   const[eventOrderReadyOverride,setEventOrderReadyOverride]=useState<boolean|null>(null)
+  // delivery-1: the Settings tab's per-event Delivery switch — the answer of the last write (truck.delivery is the server's copy;
+  // this holds the switch and the open count between a tap and the next dashboard read). Cleared when the server's copy changes.
+  const[deliveryEventLocal,setDeliveryEventLocal]=useState<{eventId:string;off:boolean;open:number}|null>(null)
   // Buzzers. vanBuzzerCount is the VAN's rack (null ⇒ this van has no buzzers and every buzzer
   // affordance stays hidden — no chip, no Add Order button, no Settings row). Both are RESOLVED
   // server-side by lib/buzzer.ts and delivered by /api/dashboard, so the dashboard, the KDS and Add
@@ -1078,7 +1088,12 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
   const READ_TIMEOUT_MS=10_000
   // R5 — abort any outstanding dashboard read on unmount, so a closed/backgrounded screen stops
   // holding a request open. Empty deps: registered once, fires on teardown only.
-  useEffect(()=>()=>{inFlightRef.current?.controller.abort()},[])
+  // 🔴 delivery-4 (16 December 2026): RELEASE THE SLOT, AND MARK THE READ AS OURS, BEFORE ABORTING IT. In development React runs
+  // every effect twice on mount (mount → this cleanup → mount). The bare abort killed the FIRST read, left its slot in
+  // inFlightRef so the second mount's read was DROPPED by decideRead, and the aborted read — unmarked — fell to
+  // enterBoardUnavailable('no response'): "Can't take orders on this device right now" on any device with no saved truck.
+  // Marked `superseded` it is silent (a read we stopped on purpose is not a failure); released, the next mount's read runs.
+  useEffect(()=>()=>{const s=inFlightRef.current;if(s){s.superseded=true;inFlightRef.current=null;s.controller.abort()}},[])
   // Last successfully resolved event — survives transient empty upcomingEvents (e.g. failed refetch)
   const lastActiveEventRef=useRef<TruckEvent|null>(null)
   // SINGLE status-INDEPENDENT event resolution (cross-event fix): the explicitly-selected
@@ -1453,14 +1468,16 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
       clearTimeout(timeoutId)
       // Only clear if this call still owns the slot — a superseding call has already claimed it.
       if(inFlightRef.current===slot) inFlightRef.current=null
-      setLoading(false)
+      // delivery-4: a superseded (or released) read leaves the loading gate to the read that replaced it — dropping it here
+      // would render the board with no truck while that read is still in flight.
+      if(!slot.superseded) setLoading(false)
     }
   },[token,pin,fetchMenu,fetchStock,applyPending,peekPendingBuzzer])
 
   // Ready-email-undo machinery (shared hook). onUndoRestore = the dashboard-specific revert: un-strike the
   // prep pills the Ready click struck (KDS, the later consumer, passes none). Placed after fetchAll so it
   // can pass it as `refetch`.
-  const{scheduleReadyEmail,undoReady}=useReadyEmailUndo({token,pin,showToast,refetch:fetchAll,onUndoRestore:(orderKey)=>{
+  const{scheduleReadyEmail,undoReady,scheduleOnItsWayEmail,cancelOnItsWayEmail}=useReadyEmailUndo({token,pin,showToast,refetch:fetchAll,onUndoRestore:(orderKey)=>{
     const ord=orders.find(o=>o.order_key===orderKey)
     if(ord)setStruckPrep(prev=>{const n=new Set(prev);ord.items.forEach(item=>{for(let u=0;u<item.quantity;u++)n.delete(`${orderKey}:${item.name}:${u}`)});return n})
   }})
@@ -2513,6 +2530,25 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
     }
   }
 
+  // delivery-1: truck_events.delivery_off for the selected event (the same column Manage › Schedule › Edit event writes).
+  // Off stops NEW delivery orders only — pickup stays open, and the delivery orders already taken carry on.
+  useEffect(()=>{setDeliveryEventLocal(null)},[truck?.delivery?.event_id,truck?.delivery?.event_off,truck?.delivery?.open])
+  const setDeliveryEventOff=async(off:boolean)=>{
+    const evId=truck?.delivery?.event_id
+    if(!evId)return
+    const prev=deliveryEventLocal
+    const openNow=deliveryEventLocal?.eventId===evId?deliveryEventLocal.open:(truck?.delivery?.open??0)
+    setDeliveryEventLocal({eventId:evId,off,open:openNow})
+    try{
+      const res=await staffFetch('/api/dashboard/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,pin,action:'set_delivery_off',eventId:evId,off})})
+      const d=await res.json().catch(()=>({}))
+      if(!res.ok)throw new Error('write failed')
+      setDeliveryEventLocal({eventId:evId,off:d.delivery_off===true,open:Number(d.open)||0})
+    }catch{
+      setDeliveryEventLocal(prev)   // revert the optimistic switch
+    }
+  }
+
   const saveKitchenCapacity=async(value:number|null)=>{
     if(!activeEvent?.van_id)return
     markPending('kitchenCapacity',value); setKitchenCapacity(value) // optimistic + guard
@@ -2721,7 +2757,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
   const handleGateResult=useGatedActionResult<Order>({
     showToast,
     findOrder:(k)=>orders.find(o=>o.order_key===k)??deviceQueuedOrders.find(o=>o.order_key===k),
-    refreshPendingStatus,dropOverlayEntry,scheduleReadyEmail,undoReady,
+    refreshPendingStatus,dropOverlayEntry,scheduleReadyEmail,undoReady,scheduleOnItsWayEmail,cancelOnItsWayEmail,
     runAction:(a,k)=>doAction(a,k),
     plainPaidMethod,
     refetch:()=>fetchAll(undefined,false,true),setActionLoading,refreshPendingPayment,
@@ -2811,12 +2847,19 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
   // are being saved at their advisory figure: the exact total the banner showed them. Absent on a
   // normal save. Existing prices are locked server-side, so an ordinary edit never sees the prompt —
   // it only fires for a NEWLY ADDED name that is not on the live menu.
-  const submitEdit=async(confirmTotal?:number)=>{
+  // delivery-1b: `windowAck` = the operator answered "Move it anyway?" for a FULL delivery half-hour (Dominic, 15 Dec: warn, then allow).
+  const submitEdit=async(confirmTotal?:number,windowAck?:boolean)=>{
     if(!editingOrder)return; setActionLoading(`edit-${editingOrder.id}`)
     const sendItems=editItems.filter(i=>i.quantity>0)
     try{
-      const res=await staffFetch('/api/dashboard/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,pin,action:'edit',order_key:editingOrder.order_key,editedOrder:{items:sendItems,deals:editDeals,slot:editSlot||null,notes:editNotes||null,customerName:editName,customerEmail:editEmail,customerPhone:editPhone,...(confirmTotal!==undefined?{confirmUnresolvedTotal:confirmTotal}:{})}})})
+      const res=await staffFetch('/api/dashboard/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,pin,action:'edit',order_key:editingOrder.order_key,editedOrder:{items:sendItems,deals:editDeals,slot:editSlot||null,notes:editNotes||null,customerName:editName,customerEmail:editEmail,customerPhone:editPhone,...(confirmTotal!==undefined?{confirmUnresolvedTotal:confirmTotal}:{}),...(windowAck?{deliveryWindowAck:true}:{})}})})
       const data=await res.json()
+      // delivery-1b: the delivery half-hour this edit moves into is full — the panel's "add anyway" question; yes re-sends with the ack.
+      if(res.status===409&&data?.needsWindowConfirm){
+        const at=editSlot?formatTime(deliveryTimeFor(editSlot,Number(editingOrder.delivery_mins??20))??editSlot,dashTime):''
+        if(window.confirm(tDelSet('phone.windowFullConfirm',{time:at}))){await submitEdit(confirmTotal,true)}
+        return
+      }
       // 409 + needsPriceConfirm: NOTHING was saved. Show what could not be priced and wait for an
       // explicit confirm, tagged with the basket it was computed for.
       if(res.status===409&&data?.needsPriceConfirm){
@@ -4078,7 +4121,8 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
      * (`truck.charge_rules`). 🔴 A UK ORDER NEVER TAKES THIS BRANCH: it has no lines and is tax-inclusive,
      * so the sum above is returned exactly as before. */
     const o=editingOrder
-    const priced=!!o&&!!truck?.charge_rules&&(o.tax_inclusive===false||chargeLinesFor(chargeSourceOf(o as unknown as Record<string,unknown>)).length>0)
+    // delivery-1: a delivery order always takes the engine branch, so its charge follows free-from (as the server's edit does).
+    const priced=!!o&&!!truck?.charge_rules&&(o.tax_inclusive===false||o.order_type==='delivery'||chargeLinesFor(chargeSourceOf(o as unknown as Record<string,unknown>)).length>0)
     if(!priced||!o)return linear
     // world-countries-1: in the ORDER's currency's minor units (whole yen for JPY), never ×100.
     const cur=(o as {currency?:string|null}).currency??truck?.money?.currency??'GBP'
@@ -4096,7 +4140,13 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
       foodMinor:foodMinorNow,book:editBook,defaultRate:rulesForStoredOrder(editRulesNow,o).taxRateMilli,currency:cur,
       stored:{items:o.items,deals:o.deals},
     }).parts:null
-    return toMajor(chargesForEdit(foodMinorNow,editRulesNow,o,editParts).totalMinor,cur)
+    // delivery-1: the SAME rule as the server's edit (app/api/dashboard/action/route.ts): at or over free-from → 0; under it the order
+    // keeps the charge it was placed with, or the truck's if it was free.
+    const editDs=o.order_type==='delivery'?deliverySettingsOf(truck):null
+    // delivery-7: the same as the server — an edited charge stays as set; a phone order starts again from the phone-order charge.
+    const editBaseFee=editDs?((o as {source?:string}).source==='manual'?(editDs.phoneFeeMinor??editDs.feeMinor):editDs.feeMinor):0
+    const editDeliveryMinor=editDs?(o.delivery_fee_edited===true?Number(o.delivery_fee_minor??0):editDs.freeFromMinor!=null&&foodMinorNow>=editDs.freeFromMinor?0:(Number(o.delivery_fee_minor??0)>0?Number(o.delivery_fee_minor):editBaseFee)):undefined
+    return toMajor(chargesForEdit(foodMinorNow,editRulesNow,o,editParts,editDeliveryMinor).totalMinor,cur)
   })():Math.max(0,editItemsSubtotal)
   // The server's unpriceable-line verdict is only meaningful for the basket it was computed against.
   // Change anything and the banner disappears rather than naming a line that is no longer there;
@@ -5328,6 +5378,28 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
                 )}
               </div>
             ))}</Section>
+            {/* ── delivery-1: THIS EVENT'S DELIVERY SWITCH — only when the truck takes delivery (delivery on, plan, country: the
+                server sends truck.delivery only then) and an event is selected. Off = no new delivery orders; pickup stays open
+                and the delivery orders already taken carry on ("{n} delivery orders still open – they carry on."). */}
+            <Section>{()=>{
+              const dCtx=truck?.delivery
+              if(!dCtx?.event_id)return null
+              const mine=deliveryEventLocal?.eventId===dCtx.event_id?deliveryEventLocal:null
+              const off=mine?mine.off:dCtx.event_off===true
+              const open=mine?mine.open:(dCtx.open??0)
+              return (
+              <div className="p-4 bg-white rounded-2xl shadow-sm border border-slate-200" data-dashboard-delivery>
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-slate-800">{tDelSet('settings.switch')}</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{off?tDelSet('settings.eventOffPickup'):tDelSet('settings.eventOn')}</p>
+                    {off&&open>0&&<p className="text-xs font-semibold text-amber-700 mt-1" data-delivery-still-open>{tDelSet('settings.stillOpen',{n:open})}</p>}
+                  </div>
+                  <Toggle on={!off} onToggle={()=>void setDeliveryEventOff(!off)} disabled={isOffline}/>
+                </div>
+              </div>
+              )
+            }}</Section>
             {/* Auto-accept + its dependent "review notes" sub-option read as ONE group (divide-y rows, same
                 treatment as the Sounds card). Notes-review only applies when auto-accept is on (conditional).
                 FIX 9 — DEMO: fully AVAILABLE and interactive, defaulted ON (set at provision). It genuinely
@@ -6782,11 +6854,9 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
                     <div key={di} className="pt-1">
                       <div className="flex items-start gap-1">
                         <div className="flex-1">
-                          <p className="text-xs font-black text-amber-600">🎁 {deal.name}: {Object.entries(deal.slots).filter(([,v])=>v).map(([cat,itemName])=>{const mods=(deal.slotModifiers||{})[cat]||[];return mods.length?`${itemName} (+ ${mods.map(m=>m.name).join(', ')})`:itemName}).join(', ')}</p>
-                          {Object.entries(deal.slots).map(([cat,itemName])=>{
-                            if(!itemName)return null
-                            const mods=(deal.slotModifiers||{})[cat]||[]
-                            const note=(deal.slotNotes||{})[cat]
+                          <p className="text-xs font-black text-amber-600">🎁 {deal.name}: {groupDealPicks(deal).map(({name,count,mods})=>{const itemName=count>1?tDeals('autoFilled',{dish:name,n:String(count)}):name;return mods.length?`${itemName} (+ ${mods.map(m=>m.name).join(', ')})`:itemName}).join(', ')}</p>
+                          {/* deals-1: a slot's repeated picks once (same dish, options and note); a single pick as before. */}
+                          {groupDealPicks(deal).map(({key:cat,name:itemName,mods,note})=>{
                             if(!mods.length&&!note)return null
                             return(
                               <div key={cat} className="pl-3">

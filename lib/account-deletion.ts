@@ -153,11 +153,13 @@ export async function executeAccountDeletion(
   // are untouched. order_payments is not referenced here at all — it holds no identifiers, so there is
   // nothing in it to anonymise, and deleting the orders (which would cascade to it) is exactly what this
   // function exists to avoid.
+  // delivery-1 (15 December 2026): a delivery order's address, driver note and postcode point are identity too — they go with the name.
+  const DELIVERY_IDENTITY_CLEARED = { delivery_address: null, delivery_note: null, delivery_lat: null, delivery_lng: null }
   let ordersAnonymised = 0
   for (const truckId of truckIds) {
     const { data, error } = await supabase
       .from('orders')
-      .update({ customer_name: ANON_LABEL, customer_email: null, customer_phone: null })
+      .update({ customer_name: ANON_LABEL, customer_email: null, customer_phone: null, ...DELIVERY_IDENTITY_CLEARED })
       .eq('truck_id', truckId)
       .select('order_key')
     if (error) throw new AccountDeletionError(`anonymise_orders:${truckId}`, error.message)
@@ -218,7 +220,7 @@ export async function executeAccountDeletion(
   for (const truckId of truckIds) {
     const { data, error } = await supabase
       .from('order_drafts')
-      .update({ customer_name: ANON_LABEL, customer_email: null, customer_phone: null })
+      .update({ customer_name: ANON_LABEL, customer_email: null, customer_phone: null, ...DELIVERY_IDENTITY_CLEARED })
       .eq('truck_id', truckId)
       .select('order_key')
     if (error) throw new AccountDeletionError(`anonymise_drafts:${truckId}`, error.message)

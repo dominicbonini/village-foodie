@@ -19,6 +19,7 @@ import { CURRENCY_CODES } from '@/lib/currencies'
 import { ACCEPTED_ADDRESS_FORMAT_VALUES, addressFormatKeyOf, type AddressFormatKey } from '@/lib/address-formats'
 import { ALLERGEN_SETS } from '@/lib/allergens'
 import { isMarketingRender } from '@/lib/marketing-render'   // perf-1: a marketing page's render reads the tagged shared cache
+import { lookupReady } from '@/lib/delivery/geo'   // delivery-3: deliveryOffered uses deliveryGate's own lookup check
 
 const TTL_MS = 60_000
 const cache = new Map<string, { at: number; value: CountrySettings }>()
@@ -61,13 +62,19 @@ const BASE_COLUMNS = [
  *  value). So this code may deploy before the SQL, and nothing changes until it runs. */
 // world-countries-5 (12 November 2026, 20261096): + menu_currency — read just as tolerantly (absent → the read without these; the menu is
 // then priced in `currency`, as before).
-const WC1_COLUMNS = ['platform_fee_allowed', 'menu_currency']
+// delivery-1 (15 December 2026): + distance_unit (an existing column, 'miles' | 'km').
+const WC1_COLUMNS = ['platform_fee_allowed', 'menu_currency', 'distance_unit']
+/** delivery-1 (20261163): delivery_available — its own fallback step, so a database before 20261163 loses only this (no delivery
+ *  anywhere) and keeps everything else. */
+const DELIVERY_COLUMNS = ['delivery_available']
 /** pricing-copy-4 (12 November 2026, docs/pricing-copy-4-report.md): the country's payment model, from public.country_billing
  *  (billing-1, 20261085; one row per country, its primary key a foreign key to this table), EMBEDDED in the same read — so every
  *  settings object the loader builds says whether the country takes online card payments (offersOnlineCardPayments in
  *  lib/country-settings-types.ts). No row = null. Read with the service role like the rest (country_billing has RLS on, no policy). */
 const PC4_EMBED = 'country_billing(payment_model)'
-export const COUNTRY_SETTINGS_COLUMNS = [...BASE_COLUMNS, ...WC1_COLUMNS, PC4_EMBED].join(', ')
+export const COUNTRY_SETTINGS_COLUMNS = [...BASE_COLUMNS, ...WC1_COLUMNS, ...DELIVERY_COLUMNS, PC4_EMBED].join(', ')
+/** delivery-1: the column list without delivery_available — what a database before 20261163 can answer. */
+const COUNTRY_SETTINGS_COLUMNS_BEFORE_DELIVERY = [...BASE_COLUMNS, ...WC1_COLUMNS, PC4_EMBED].join(', ')
 /** The column list without the payment model — what a database before billing-1 (20261085) can answer. */
 export const COUNTRY_SETTINGS_COLUMNS_BEFORE_PC4 = [...BASE_COLUMNS, ...WC1_COLUMNS].join(', ')
 /** The column list without world-countries-1's columns — what a database before 20261054 can answer. */
@@ -79,6 +86,7 @@ export const COUNTRY_SETTINGS_COLUMNS_BEFORE_WC1 = BASE_COLUMNS.join(', ')
  *  no paymentModel, which renders exactly as before pricing-copy-4). */
 export async function selectWithFallback<R extends { error: { message: string; code?: string } | null }>(run: (columns: string) => PromiseLike<R>): Promise<R> {
   let first = await run(COUNTRY_SETTINGS_COLUMNS)
+  if (first.error && DELIVERY_COLUMNS.some(c => first.error!.message.includes(c))) first = await run(COUNTRY_SETTINGS_COLUMNS_BEFORE_DELIVERY)
   if (first.error && first.error.message.includes('country_billing')) first = await run(COUNTRY_SETTINGS_COLUMNS_BEFORE_PC4)
   const e = first.error
   if (e && (e.code === '42703' || WC1_COLUMNS.some(c => e.message.includes(c)))) return run(COUNTRY_SETTINGS_COLUMNS_BEFORE_WC1)
@@ -190,6 +198,12 @@ export function mapCountryRow(r: Row): CountrySettings {
     // world-countries-1: absent before 20261054 runs — every existing row's value is true (the column's default).
     platformFeeAllowed: r.platform_fee_allowed === undefined ? true : bool(c, r, 'platform_fee_allowed'),
     feesTaxed: bool(c, r, 'fees_taxed'),
+    // delivery-1: is delivery offered in this country (20261163; absent → false), and its distance unit ('miles' | 'km').
+    deliveryAvailable: r.delivery_available === true,
+    // delivery-3: offered = Admin has it on AND the lookup is ready (the deliveryGate check). The marketing cache's key names the
+    // deployment, so a key added later (a redeploy) is never hidden behind a cached `false`.
+    deliveryOffered: r.delivery_available === true && lookupReady(c),
+    distanceUnit: r.distance_unit === 'km' ? 'km' : 'miles',
     supportHours: strOrNull(c, r, 'support_hours'),
     updatedAt: str(c, r, 'updated_at'),
     updatedBy: strOrNull(c, r, 'updated_by'),

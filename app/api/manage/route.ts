@@ -25,9 +25,12 @@ import { insertTruckEvent, seedEventDeals, refreshEventCapacity } from '@/lib/ev
 import { generateSlots } from '@/lib/slots'   // EXTRACTED from this file — now shared with the demo provisioner
 import { hasValidEventTimes, getLocalDateInTz, getNowMinsInTz, addDaysYmd, instantOfLocal } from '@/lib/time-utils'
 import { truckTimeZone, truckTimeSettings } from '@/lib/truck-time'
-import { upcomingQueryFloor, isUpcomingOrRunning } from '@/lib/event-window'
+import { upcomingQueryFloor, isUpcomingOrRunning, crossesMidnight as crossesMidnightOf } from '@/lib/event-window'
 import { type Feature } from '@/lib/features'
 import { featureRefusal } from '@/lib/plan-refusal'
+import { cardReadyFor, openDeliveryCount, type DeliveryTruck } from '@/lib/delivery/server'   // delivery-1
+import { lookupReady } from '@/lib/delivery/geo'   // delivery-2
+import '@/lib/i18n/catalog/delivery'
 import { truckCan } from '@/lib/plans'
 import { countrySettingsForTruck, addressFormatForTruck } from '@/lib/country-settings'
 // costs-accounts-1: the private cost history (the ONE module that names it), the accounting rows and the money digits.
@@ -67,6 +70,8 @@ import { onlyListed } from '@/lib/allergen-kitchen'
 import type { AllergenSet } from '@/lib/allergens'   // allergen-kitchen-1: the kitchen list keeps only the country list's labels
 import { isDemoIdentifier, DEMO_PREFIX } from '@/lib/demo'
 import { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2: the demo allowlist (POST) and no Manage data (GET)
+import { parseChoices, clampQty, SLOT_NUMBERS } from '@/lib/deal-slots'   // deals-1
+import { resolveDealSlots, unavailableSlot as dealUnavailableSlot, warningName } from '@/lib/deal-slots-resolve'   // deals-1
 /** demo-kitchen-2 (7 December 2026): the only Manage actions a demo VISITOR may send — what the demo dashboard uses. */
 const DEMO_VISITOR_ACTIONS: ReadonlySet<string> = new Set(['menu_review_state', 'get_vans', 'update_van_settings', 'upsert_van_category', 'private_link'])
 import { normaliseUrl } from '@/lib/url-normalise'
@@ -206,6 +211,26 @@ async function getTruck(token: string) {
  * for — are `{ error, …, code, params }` (`manageErrorBody`). Every other action (Payments' `update_charges`, Team,
  * Reports' `get_recent_events` / `get_report`, WhatsApp, the custom domain, the embed, Social media's
  * `sg_place_usual_type` / `sg_merge_place`) answers exactly as before until its own phase. */
+/* ── delivery-1: THE TRUCK'S DELIVERY COLUMNS update_truck accepts, and each one's rule. Money is minor units, distance metres. */
+// delivery-7: + delivery_phone_fee_minor (NULL = phone orders charged as online; 0 = free).
+const DELIVERY_TRUCK_KEYS = ['delivery_on', 'delivery_radius_m', 'delivery_fee_minor', 'delivery_free_from_minor', 'delivery_min_order_minor', 'delivery_mins', 'delivery_max_per_30', 'delivery_phone_fee_minor'] as const
+const INVALID = Symbol('invalid')
+const toMins = (hm: string): number => { const [h, m] = hm.split(':').map(Number); return (h || 0) * 60 + (m || 0) }
+function deliveryValue(key: string, v: unknown): boolean | number | null | typeof INVALID {
+  if (key === 'delivery_on') return typeof v === 'boolean' ? v : INVALID
+  const optional = key === 'delivery_free_from_minor' || key === 'delivery_min_order_minor' || key === 'delivery_max_per_30' || key === 'delivery_radius_m' || key === 'delivery_phone_fee_minor'
+  if (v === null || v === '' || v === undefined) return optional ? null : INVALID
+  const n = typeof v === 'number' ? v : typeof v === 'string' ? Number(v) : NaN
+  if (!Number.isFinite(n) || !Number.isInteger(n)) return INVALID
+  const range: Record<string, [number, number]> = {
+    delivery_radius_m: [1, 200000], delivery_fee_minor: [0, 100000000], delivery_free_from_minor: [0, 100000000],
+    delivery_min_order_minor: [0, 100000000], delivery_mins: [0, 240], delivery_max_per_30: [1, 1000],
+    delivery_phone_fee_minor: [0, 100000000],
+  }
+  const [lo, hi] = range[key] ?? [0, 0]
+  return n >= lo && n <= hi ? n : INVALID
+}
+
 const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   // Menu
   'upsert_category', 'delete_category', 'upsert_subcategory', 'delete_subcategory', 'update_subcategory_order',
@@ -218,7 +243,7 @@ const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   'private_link', 'private_new_link', 'upsert_event', 'update_event_deal', 'delete_event',
   'get_exclusion_terms', 'add_exclusion_term', 'remove_exclusion_term', 'sg_places', 'sg_upsert_place',
   // Settings
-  'update_trade_area', 'update_settings', 'get_upload_url', 'update_truck', 'get_vans', 'update_van_settings',
+  'update_trade_area', 'update_settings', 'get_upload_url', 'update_truck', 'get_vans', 'update_van_settings', 'delivery_status',
   'upsert_van_category', 'set_van_same_as_first', 'set_van_capacity_same_as_first', 'add_van', 'delete_van', 'rename_van',
   // Language Phase 1d Part 2 — WhatsApp, the custom domain and the embed (Settings › Auto-replies, Schedule).
   'disconnect_whatsapp', 'save_embed_setup', 'get_embed_status',
@@ -312,25 +337,43 @@ export async function GET(req: NextRequest) {
     supabase.from('upsell_rules').select('*').eq('truck_id', truck.id).order('created_at', { ascending: true }),
   ])
 
-  // Stock check: mark bundles where any slot category has no available items
-  const slotKeys = ['slot_1_category', 'slot_2_category', 'slot_3_category', 'slot_4_category', 'slot_5_category', 'slot_6_category'] as const
+  // Stock check: mark bundles where any slot has no available items.
+  // deals-1 / deals-1b: EVERY deal is checked slot by slot against its choices (a NULL-choices slot reads its slot_N_category's
+  // category), with every category and sub-category (active or not) so a deleted one is NAMED in the same warning. Read only when
+  // the truck has a deal.
+  const anyDeal = (bundles || []).length > 0
+  // delivery-6: every dish too (deleted ones included), so a deal holding a single dish that was deleted is NAMED, like a category.
+  const [{ data: allCats }, { data: allSubs }, { data: allItems }] = anyDeal
+    ? await Promise.all([
+        supabase.from('menu_categories').select('id, name, slug, is_active').eq('truck_id', truck.id),
+        supabase.from('menu_subcategories').select('id, category_id, name, is_active').eq('truck_id', truck.id),
+        supabase.from('menu_items_db').select('id, name, category_id, subcategory_id, is_active').eq('truck_id', truck.id),
+      ])
+    : [{ data: [] as any[] }, { data: [] as any[] }, { data: [] as any[] }]
   const stockSlots = (bundles || []).map(b => {
-    const slotCategories = slotKeys.map(k => (b as any)[k]).filter(Boolean) as string[]
-    if (slotCategories.length === 0) return null
-    const unavailableSlot = slotCategories.find(slug => {
-      const cat = (categories || []).find((c: any) => c.slug === slug || c.name?.toLowerCase() === slug?.toLowerCase())
-      if (!cat) return false
-      const catItems = (items || []).filter((i: any) => i.category_id === cat.id)
-      return !catItems.some((i: any) => i.is_available && (i.stock_count === null || i.stock_count > 0))
-    })
-    return unavailableSlot || null
+    const bad = dealUnavailableSlot(resolveDealSlots(b, allCats || [], allSubs || [], (allItems || []) as any[]), (items || []) as any[])
+    return bad ? warningName(bad.slot) : null
   })
   // Language Phase 1d: the warning's words are `manageApi.stockWarning`, in the truck's language — read only when a
   // deal has one, so a truck with none makes no extra read.
   const stockT = stockSlots.some(Boolean) ? translatorFor(await localeForTruck(truck), 'manageApi') : null
+  // deals-1b: the names of deleted categories / sub-categories a deal's choices still point at, so the editor can name them.
+  const goneNamesOf = (b: any): Record<string, string> | undefined => {
+    const out: Record<string, string> = {}
+    for (const n of SLOT_NUMBERS) for (const c of parseChoices(b[`slot_${n}_choices`]) ?? []) {
+      const cat = (allCats || []).find((x: any) => x.id === c.category_id)
+      if (cat && cat.is_active === false) out[cat.id] = cat.name
+      const sub = c.subcategory_id ? (allSubs || []).find((x: any) => x.id === c.subcategory_id) : null
+      if (sub && sub.is_active === false) out[sub.id] = sub.name
+      const it = c.item_id ? (allItems || []).find((x: any) => x.id === c.item_id) : null
+      if (it && it.is_active === false) out[it.id] = it.name
+    }
+    return Object.keys(out).length ? out : undefined
+  }
   const stockCheckedBundles = (bundles || []).map((b, i) => {
     const slot = stockSlots[i]
-    return { ...b, stock_warning: slot && stockT ? stockT('stockWarning', { category: slot }) : null }
+    const gone = goneNamesOf(b)
+    return { ...b, stock_warning: slot && stockT ? stockT('stockWarning', { category: slot }) : null, ...(gone ? { deal_gone_names: gone } : {}) }
   })
 
   // SECURITY: never return another truck's dashboard_token (an auth credential) to the client.
@@ -1049,6 +1092,66 @@ export async function POST(req: NextRequest) {
   if (action === 'upsert_bundle') {
     const { id, stock_warning, ...fields } = body
     delete fields.token; delete fields.action
+    /* deals-1 / deals-1b: SLOT QUANTITIES AND CHOICES. This editor always sends them (one code path for every deal), and all six
+     * slots are rebuilt here: choices kept only if they name THIS truck's live category (and, for a sub-category, one of that
+     * category's) — or a deleted one THIS deal already holds (Dominic, 16 Dec 2026: a deleted choice hides the deal until the slot
+     * is changed; saving the deal's name or price must not quietly change its slots) — the quantity clamped to 1–20, and
+     * slot_N_category set to the first choice's category slug, what the deployed code reads. An empty slot is "Not used" (all three
+     * cleared). A client that sends no choices (a page loaded before this code) writes slot_N_category only; the stored choices
+     * stay and lib/deal-slots-resolve.ts reads a re-pointed slot from slot_N_category. */
+    delete fields.deal_slots
+    delete fields.deal_gone_names
+    if (SLOT_NUMBERS.some(n => Array.isArray(fields[`slot_${n}_choices`]))) {
+      const [{ data: allCatRows }, { data: allSubRows }, { data: current }, { data: allItemRows }] = await Promise.all([
+        supabase.from('menu_categories').select('id, name, slug, is_active').eq('truck_id', truck.id),
+        supabase.from('menu_subcategories').select('id, category_id, is_active').eq('truck_id', truck.id),
+        id ? supabase.from('bundles_db').select('*').eq('id', id).eq('truck_id', truck.id).maybeSingle() : Promise.resolve({ data: null }),
+        // delivery-6: a single-dish choice must name one of THIS truck's dishes (a deleted one only if this deal already holds it).
+        supabase.from('menu_items_db').select('id, category_id, subcategory_id, is_active').eq('truck_id', truck.id),
+      ])
+      const choiceKey = (c: { category_id: string; subcategory_id?: string | null; item_id?: string | null }) =>
+        c.item_id ? `item:${c.item_id}` : `${c.category_id}/${c.subcategory_id ?? ''}`
+      const held = new Set<string>()
+      for (const n of SLOT_NUMBERS) for (const c of parseChoices((current as any)?.[`slot_${n}_choices`]) ?? []) held.add(choiceKey(c))
+      for (const n of SLOT_NUMBERS) {
+        const seen = new Set<string>()
+        const choices = (parseChoices(fields[`slot_${n}_choices`]) ?? []).map(c => {
+          // A dish's category and sub-category are taken from the dish itself, never from the request.
+          if (!c.item_id) return c
+          const it = (allItemRows || []).find(x => x.id === c.item_id)
+          if (!it || !it.category_id) return null
+          return it.subcategory_id ? { category_id: it.category_id, subcategory_id: it.subcategory_id, item_id: it.id } : { category_id: it.category_id, item_id: it.id }
+        }).filter((c): c is NonNullable<typeof c> => !!c).filter(c => {
+          const key = choiceKey(c)
+          const cat = (allCatRows || []).find(x => x.id === c.category_id)
+          if (!cat) return false
+          const sub = c.subcategory_id ? (allSubRows || []).find(x => x.id === c.subcategory_id && x.category_id === c.category_id) : null
+          if (c.subcategory_id && !sub) return false
+          const dish = c.item_id ? (allItemRows || []).find(x => x.id === c.item_id) : null
+          // A dish choice is live while the dish and its category are (as lib/deal-slots-resolve.ts reads it); its sub-category is only where it sat.
+          const live = cat.is_active !== false && (c.item_id ? !!dish && dish.is_active !== false : (!sub || sub.is_active !== false))
+          if (!live && !held.has(key)) return false
+          if (seen.has(key)) return false
+          seen.add(key)
+          return true
+        })
+        // A whole category already covers its sub-categories and dishes, and a sub-category its dishes: ticked beside it they add nothing.
+        const whole = new Set(choices.filter(c => !c.subcategory_id && !c.item_id).map(c => c.category_id))
+        const wholeSub = new Set(choices.filter(c => c.subcategory_id && !c.item_id).map(c => c.subcategory_id))
+        const kept = choices.filter(c => c.item_id
+          ? !whole.has(c.category_id) && !(c.subcategory_id && wholeSub.has(c.subcategory_id))
+          : !c.subcategory_id || !whole.has(c.category_id))
+        if (kept.length === 0) {
+          fields[`slot_${n}_choices`] = null; fields[`slot_${n}_qty`] = 1; fields[`slot_${n}_category`] = null
+        } else {
+          fields[`slot_${n}_choices`] = kept
+          fields[`slot_${n}_qty`] = clampQty(fields[`slot_${n}_qty`])
+          { const c0 = (allCatRows || []).find(x => x.id === kept[0].category_id); fields[`slot_${n}_category`] = c0?.slug || c0?.name || null }
+        }
+      }
+    } else {
+      for (const n of SLOT_NUMBERS) { delete fields[`slot_${n}_choices`]; delete fields[`slot_${n}_qty`] }
+    }
     // deals-order-1: a NEW formule goes to the BOTTOM of the truck's list (its highest sort_order + 1). An edit keeps its place:
     // the place is never taken from the editor's body, only from a drag (update_bundle_order).
     delete fields.sort_order
@@ -1257,6 +1360,17 @@ export async function POST(req: NextRequest) {
       const { error: suburbErr } = await supabase.from('truck_events').update({ suburb }).eq('id', savedEvent.id as string).eq('truck_id', targetTruckId)
       if (suburbErr) console.warn('[upsert_event] suburb not saved (migration 20261030_address_suburb_region not applied?):', suburbErr.message)
       else savedEvent = { ...savedEvent, suburb }
+    }
+
+    /* ── delivery-1 (15 December 2026): THE EVENT'S DELIVERY SWITCH (truck_events.delivery_off) — the same column the dashboard's
+     * Settings switch writes. ⛔ ONLY WHEN THE CLIENT SENT THE KEY (the Edit event panel sends it only when the truck's delivery is
+     * on), and a SEPARATE, BEST-EFFORT WRITE like the region's: until 20261163_delivery_1.sql is applied the column does not exist,
+     * and a named column in the update above would fail the whole save. */
+    if (body.delivery_off !== undefined && savedEvent?.id) {
+      const deliveryOff = body.delivery_off === true
+      const { error: dErr } = await supabase.from('truck_events').update({ delivery_off: deliveryOff }).eq('id', savedEvent.id as string).eq('truck_id', targetTruckId)
+      if (dErr) console.warn('[upsert_event] delivery_off not saved (migration 20261163_delivery_1 not applied?):', dErr.message)
+      else savedEvent = { ...savedEvent, delivery_off: deliveryOff }
     }
 
     // slot_capacity from the van, then the date's production_slot_usage — create AND edit, as before (lib/events/create-event.ts)
@@ -2151,7 +2265,9 @@ export async function POST(req: NextRequest) {
     // unreachable. Grep-verified before removal.
     // 🔴 RE-ADD IT BEFORE PUTTING ANY MANAGE CONTROL FOR IT BACK: the filter below drops unlisted keys
     // SILENTLY, so a control without the entry appears to save, returns {ok:true}, and writes nothing.
-    const allowed = ['crew_mode', 'kds_mode', 'display_mode', 'extra_wait_mins', 'paused_until', 'whatsapp_sender', 'preferred_contact_method', 'allow_customer_cancellation', 'cancellation_cutoff_mins', 'default_auto_open', 'default_auto_close', 'qr_code_style', 'scraper_preference', 'schedule_url', 'scraper_rule', 'preorders_enabled', 'preorder_deadline_type', 'preorder_deadline_value', 'preorder_past_action', 'preorder_open_rule', 'truck_order_email_enabled', 'setup_step', 'show_paid_step', 'takes_cash', 'completion_presses', 'whatsapp_monthly_reply_limit']
+    const allowed = ['crew_mode', 'kds_mode', 'display_mode', 'extra_wait_mins', 'paused_until', 'whatsapp_sender', 'preferred_contact_method', 'allow_customer_cancellation', 'cancellation_cutoff_mins', 'default_auto_open', 'default_auto_close', 'qr_code_style', 'scraper_preference', 'schedule_url', 'scraper_rule', 'preorders_enabled', 'preorder_deadline_type', 'preorder_deadline_value', 'preorder_past_action', 'preorder_open_rule', 'truck_order_email_enabled', 'setup_step', 'show_paid_step', 'takes_cash', 'completion_presses', 'whatsapp_monthly_reply_limit',
+      // delivery-1: Settings › Delivery (validated below; the table's CHECK trucks_delivery_chk is the backstop).
+      ...DELIVERY_TRUCK_KEYS]
     const safeData = Object.fromEntries(
       Object.entries(body.data || {}).filter(([key]) => allowed.includes(key))
     )
@@ -2169,9 +2285,48 @@ export async function POST(req: NextRequest) {
     if ('whatsapp_monthly_reply_limit' in safeData && !isMonthlyReplyLimit(safeData.whatsapp_monthly_reply_limit)) {
       return refuse('wa_monthly_limit_choices', 400, { choices: MONTHLY_REPLY_LIMIT_CHOICES.join(', ') })
     }
+    // ── delivery-1: THE DELIVERY SETTINGS. Whole numbers in range or null where the setting is optional; anything else is refused
+    // with one sentence ("Check this value.") naming the field, never a raw 23514. Turning delivery ON needs the plan's 'delivery'
+    // (plan_features via truckCan — the same refusal every other gated control gets); turning it OFF is always allowed.
+    for (const key of DELIVERY_TRUCK_KEYS) {
+      if (!(key in safeData)) continue
+      const v = deliveryValue(key, safeData[key])
+      if (v === INVALID) return NextResponse.json({ error: translatorFor(await truckLocale(), 'delivery')('settings.invalid'), field: key }, { status: 400 })
+      safeData[key] = v
+    }
+    if (safeData.delivery_on === true) {
+      const refused = await gateFeature('delivery')
+      if (refused) return refused
+    }
     const { error } = await supabase.from('trucks').update(safeData).eq('id', truck.id)
     if (error) return NextResponse.json({ error: error.message }, { status: 400 })
     return NextResponse.json({ ok: true })
+  }
+
+  /* ── delivery-1 (15 December 2026): WHAT SETTINGS › DELIVERY NEEDS TO SAY, READ ONLY. Card payments ready (the menu API's own
+   * rule, lib/delivery/server cardReadyFor), the delivery orders still open (for the turn-off question), and where the next event
+   * is ("Next: venue, town"). Never fatal: an unread part comes back as its safe value. */
+  if (action === 'delivery_status') {
+    let cardReady = false, open = 0
+    let next: { venue: string | null; town: string | null; date: string | null } | null = null
+    try { cardReady = await cardReadyFor(supabase, truck as DeliveryTruck) } catch { cardReady = false }
+    try { open = await openDeliveryCount(supabase, truck.id) } catch { open = 0 }
+    try {
+      const tz = await truckTimeZone(truck)
+      const today = getLocalDateInTz(tz)
+      const nowMins = getNowMinsInTz(tz)
+      const { data: evs } = await supabase.from('truck_events')
+        .select('venue_name, town, event_date, start_time, end_time, status')
+        .eq('truck_id', truck.id).gte('event_date', addDaysYmd(today, -1)).in('status', ['confirmed', 'open'])
+        .order('event_date', { ascending: true }).order('start_time', { ascending: true }).limit(10)
+      // Upcoming or running, and not one that already finished earlier today.
+      const ev = (evs || []).find(e => isUpcomingOrRunning(e as { event_date: string | null; start_time?: string | null; end_time?: string | null }, today, nowMins)
+        && !(e.event_date === today && !crossesMidnightOf(e.start_time as string | null, e.end_time as string | null) && typeof e.end_time === 'string' && toMins(e.end_time) <= nowMins))
+      if (ev) next = { venue: (ev.venue_name as string | null) ?? null, town: (ev.town as string | null) ?? null, date: (ev.event_date as string | null) ?? null }
+    } catch { next = null }
+    // delivery-2: is the country's address lookup ready (GB: postcodes.io; elsewhere: the Google key)? When not, the card says
+    // "Delivery isn't available in your country yet." and shows nothing else.
+    return NextResponse.json({ cardReady, open, next, lookupReady: lookupReady((truck as { country?: string | null }).country) })
   }
 
 

@@ -1,8 +1,18 @@
 // app/api/dashboard/action/route.ts
 
+// delivery-1
+import { deliverySettingsOf, addressOf, addressOneLine, formatPostcode, phoneDeliveryFeeFor, maxEditedDeliveryFeeMinor, editedDeliveryFeeOf, windowHasRoom, lastReadyMins, deliveryTimeFor, hhmmToMins, minsToHhmm, windowStartMins } from '@/lib/delivery/rules'
+import { eventKitchenCapacity, placeOrderInSlotLocked } from '@/lib/orders/place-in-slot'   // delivery-1c
+import { buildCatConfigs } from '@/lib/prep-utils'   // delivery-1c
+import { checkDeliveryArea } from '@/lib/delivery/geo'
+import { openDeliveryCount, deliveryGate, eventWindowCounts, deliveryGeoFor, DELIVERY_EVENT_COLUMNS } from '@/lib/delivery/server'
+import { parseDeliveryAddress, deliveryAddressOf, tidyPostcode, deliveryOneLineFor } from '@/lib/delivery/address'   // delivery-2
+import { deliveryDueAt } from '@/lib/delivery/due'
+import { getPlanCatalog } from '@/lib/plans-server'
+import { eventTimeMins, eventEndMins } from '@/lib/event-window'
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase'
-import { formatConfirmationEmail, formatNewOrderEmail, sendConfirmationEmail, sendRefundEmail, cancellationPaymentSentence, notifyCustomer } from '@/lib/email'
+import { formatConfirmationEmail, formatNewOrderEmail, sendConfirmationEmail, sendRefundEmail, cancellationPaymentSentence, notifyCustomer, formatOnItsWayEmail } from '@/lib/email'
 import { moneyFormatForOrder, moneyFormatForTruck } from '@/lib/money-server'
 import { truckTimeZone, truckTimeSettings } from '@/lib/truck-time'
 import { getLocalDateInTz, getNowMinsInTz, addDaysYmd } from '@/lib/time-utils'
@@ -80,7 +90,7 @@ import { resolveActor, resolveActorSafe, resolveActorSource } from '@/lib/audit/
 import { requireMember, type AuthGroup } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)
 /** dashboard-auth-2: which enforcement group each action belongs to (docs/dashboard-auth-1-report.md §5). Reads are
  *  throttled in the shadow log; an action not listed is group 2 (orders, payments, stock, service controls, settings). */
-const DASHBOARD_READ_ACTIONS = new Set(['get_item_overrides', 'get_stock', 'get_events', 'create_event_places'])
+const DASHBOARD_READ_ACTIONS = new Set(['get_item_overrides', 'get_stock', 'get_events', 'create_event_places', 'delivery_check'])
 const DASHBOARD_GROUP1_ACTIONS = new Set(['refund', 'update_event', 'create_event_now'])
 function dashboardActionGroup(action: unknown): AuthGroup {
   const a = typeof action === 'string' ? action : ''
@@ -96,13 +106,14 @@ import { validateModifierSelection, hasUnsatisfiableRequiredGroup } from '@/lib/
 import { getLiveItemCounts, enforceStockLimits } from '@/lib/stock-availability'
 import { acquireEventLock, releaseEventLock, checkStockShortfall, checkClosedCategories } from '@/lib/stock-guard'
 import { findSoldOutOption, checkOptionCeilingShortfall } from '@/lib/option-stock'
-import { INTERVAL_CHOICES, isIntervalChoice } from '@/lib/slot-interval'
+import { INTERVAL_CHOICES, isIntervalChoice, resolveIntervalsFor } from '@/lib/slot-interval'
 import { writeCookingReservation, writeReservationRecord, admitForManual } from '@/lib/orders/cooking-reservation'
 import { resolveBatchReservations } from '@/lib/features'
 import { WALK_UP_NAME } from '@/lib/walk-up'
 import '@/lib/i18n/catalog/emailCustomer'
 import { readEventRegion } from '@/lib/event-region-read'
 import { addressFormatForTruck } from '@/lib/country-settings'   // address-formats-1
+import { checkDealPicks, loadDealCatalog } from '@/lib/deal-slots-resolve'   // deals-1
 import { privacyFooterHtml, privacyFooterText } from '@/lib/email-privacy'
 
 // ── \u{1F534} PER-ROUTE CEILING: 300s, AND THAT IS A DECISION, NOT AN INHERITED DEFAULT ─────────────────
@@ -227,6 +238,8 @@ async function sendEmailUnlessDemo(
 // Ready click if not undone) share ONE implementation. Resolves the venue by the order's own event_id.
 async function deliverReadyEmail(order: any, truck: any) {
   if (!order.customer_email) return
+  // delivery-1: a delivery order gets NO "ready to collect" email — its customer hears "on its way" at Out for delivery.
+  if (order.order_type === 'delivery') return
   let eventQuery = supabase
     .from('truck_events')
     .select('id, venue_name, town, postcode')
@@ -597,6 +610,54 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true })
     }
 
+    // ── delivery-1: SEND "ON ITS WAY" (deferred) ────────────────────────────────────────────────────
+    // Fired by the dashboard / kitchen screen after the "Out for delivery" undo window. GUARDED: a delivery order, still
+    // collected (an undo within the window put it back, so nothing is sent), and only to an order with an email.
+    if (action === 'send_on_its_way_email') {
+      // Named columns (no notes are read, so no withLineNotes merge is needed — france-notes-1 §F counts every select('*')).
+      const { data: order } = await supabase.from('orders').select('id, order_key, order_type, status, customer_email, delivery_address, currency, country').eq('order_key', orderKey).eq('truck_id', truck.id).single()
+      if (!order) return NextResponse.json(await kErr('order_not_found'), { status: 404 })
+      if (order.order_type !== 'delivery' || order.status !== 'collected' || !order.customer_email) return NextResponse.json({ success: true, skipped: 'not sent' })
+      const money = await moneyFormatForOrder(order)
+      const base = process.env.NEXT_PUBLIC_HATCHGRAB_URL || 'https://www.hatchgrab.com'
+      const { subject, html, text } = formatOnItsWayEmail({
+        orderId: String(order.id), truckName: truck.name, address: deliveryOneLineFor(order.delivery_address, await addressFormatForTruck(truck)),
+        viewUrl: `${base}/trucks/${truck.slug ?? truck.id}/order?confirm=${order.order_key}`, money,
+      })
+      await sendEmailUnlessDemo(truck, { to: order.customer_email, subject, html, text, senderName: truck.name })
+      return NextResponse.json({ success: true })
+    }
+
+    // ── delivery-1: THE PER-EVENT SWITCH (dashboard › Settings › Delivery) — truck_events.delivery_off ──────────────────
+    // true = no NEW delivery orders for this event; open ones carry on. Pickup is untouched.
+    if (action === 'set_delivery_off') {
+      const eventId = typeof body.eventId === 'string' ? body.eventId : null
+      if (!eventId) return NextResponse.json(await kErr('order_not_found'), { status: 400 })
+      const { error } = await supabase.from('truck_events').update({ delivery_off: body.off === true }).eq('id', eventId).eq('truck_id', truck.id)
+      if (error) return NextResponse.json(await kErr('service_unavailable'), { status: 500 })
+      return NextResponse.json({ success: true, delivery_off: body.off === true, open: await openDeliveryCount(supabase, truck.id, eventId) })
+    }
+
+    // ── delivery-1: THE PHONE PANEL'S POSTCODE CHECK — the area from the event's place, with the distance ──────────────
+    // delivery-2: in the country's way — by the postal code (`postcode`), or by the address (`address` {street, town, region},
+    // with the postcode where the format has one): an 'address' format always, a 'postcodeThenAddress' format when asked.
+    if (action === 'delivery_check') {
+      const eventId = typeof body.eventId === 'string' ? body.eventId : null
+      const { data: ev } = eventId ? await supabase.from('truck_events').select(DELIVERY_EVENT_COLUMNS).eq('id', eventId).eq('truck_id', truck.id).maybeSingle() : { data: null }
+      const s = deliverySettingsOf(truck)
+      const g = await deliveryGeoFor(truck.country)
+      const pcIn = g.check === 'address' ? '' : String(body.postcode ?? '').slice(0, 12)
+      const byAddress = g.check !== 'postcode' && body.address && typeof body.address === 'object'
+      const { addr } = parseDeliveryAddress({ ...(byAddress ? body.address as Record<string, unknown> : {}), postcode: pcIn }, g.format)
+      const area = await checkDeliveryArea({ country: truck.country, ctx: g.geo, event: ev ?? {}, radiusM: s.radiusM, by: byAddress ? 'address' : 'postcode', customer: addr })
+      return NextResponse.json({
+        success: true, result: area.result, distance_m: area.distanceM, radius_m: s.radiusM,
+        postcode: g.provider === 'postcodes_io' && area.point?.postcode ? tidyPostcode(g.format, area.point.postcode) : addr.postcode,
+        town: area.point?.town ?? null, lat: area.point?.lat ?? null, lng: area.point?.lng ?? null,
+        ...(byAddress ? { by: 'address' } : {}),
+      })
+    }
+
     // ── UNDO READY ──────────────────────────────────────────────────────────────
     // Reverts status ready→confirmed (the dashboard undo). Status-only: unlike undo_collected, marking
     // ready never freed a production slot, so there is NO production_slot_usage rebuild here.
@@ -875,6 +936,27 @@ export async function POST(req: NextRequest) {
       // basket) instead of being read, subtracted and never written back.
       const effItems = items || order.items || []
       const effDeals = editedDeals !== undefined ? editedDeals : (order.deals || [])
+      // deals-1: a deal this edit ADDS (or whose picks it changes) is checked like a new order's — exactly its picks, each from its
+      // slot's choices. A deal already on the order with the same picks is left alone (its deal may have been edited since).
+      if (editedDeals !== undefined && Array.isArray(effDeals) && effDeals.length > 0) {
+        const pickSig = (d: Record<string, unknown> | null | undefined) =>
+          `${String(d?.name ?? '')}|${JSON.stringify(Object.entries((d?.slots ?? {}) as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b)))}`
+        const storedSigs = ((order.deals || []) as Record<string, unknown>[]).map(pickSig)
+        let refusal: ReturnType<typeof checkDealPicks> = null
+        try {
+          const cat = await loadDealCatalog(supabase, truck.id)
+          refusal = checkDealPicks(effDeals, cat.bundles, cat.cats, cat.subs, cat.items, d => {
+            const i = storedSigs.indexOf(pickSig(d))
+            if (i < 0) return false
+            storedSigs.splice(i, 1)
+            return true
+          })
+        } catch (err) {
+          console.error('[edit] deal pick check failed — refusing:', err)
+          return NextResponse.json(await kErr('service_unavailable', {}, { retryable: true }), { status: 503 })
+        }
+        if (refusal) return NextResponse.json(await kErr('deal_pick_invalid', { deal: refusal.deal }, { dealPick: refusal.reason }), { status: 400 })
+      }
       /* ── 🔴 THE EVENT-AWARE BOOK, FOR THE **NEW** LINES ONLY (§70) ────────────────────────────────
        * Price-lock is unchanged and is what decides: a line already on this order keeps its STORED
        * price, and the book is consulted ONLY for something this edit genuinely adds. So what event
@@ -947,7 +1029,18 @@ export async function POST(req: NextRequest) {
         currency: order.currency ?? truck.currency,
         stored: { items: order.items, deals: order.deals },
       })
-      const editCharges = chargesForEdit(editFoodMinor, editRules, order, editTax.parts)
+      // delivery-1: an edit never turns delivery into pickup (order_type is not in the patch). Free-from is re-applied to the new food
+      // total: at or over it the charge is 0; under it the order keeps the charge it was placed with (the truck's, if it was free).
+      const isDeliveryEdit = order.order_type === 'delivery'
+      const editDs = isDeliveryEdit ? deliverySettingsOf(truck) : null
+      // delivery-7: a charge staff edited in Add order is kept exactly as set; a phone order (source 'manual') that was free starts
+      // again from the phone-order charge, not the online one.
+      const editBaseFee = editDs ? (order.source === 'manual' ? (editDs.phoneFeeMinor ?? editDs.feeMinor) : editDs.feeMinor) : 0
+      const editDeliveryMinor = editDs
+        ? (order.delivery_fee_edited === true ? Number(order.delivery_fee_minor ?? 0)
+          : editDs.freeFromMinor != null && editFoodMinor >= editDs.freeFromMinor ? 0 : (Number(order.delivery_fee_minor ?? 0) > 0 ? Number(order.delivery_fee_minor) : editBaseFee))
+        : undefined
+      const editCharges = chargesForEdit(editFoodMinor, editRules, order, editTax.parts, editDeliveryMinor)
       const newTotalMinor = editCharges.totalMinor
       const newTotal = fromMinor(newTotalMinor, order.currency ?? truck.currency)
       const unresolved = [...repriced.unresolved, ...unresolvedDiscount]
@@ -1014,7 +1107,9 @@ export async function POST(req: NextRequest) {
       // try/finally below adds nothing — the OFF edit flow is byte-for-byte HEAD's.
       // The lock condition is the re-booking block's own (an event date and an item or slot change).
       const editBatchOn = resolveBatchReservations(truck)
-      const editNeedsLock = editBatchOn && !!order.event_date && !!(items || slot !== undefined)
+      // delivery-1: a delivery order's time change takes the lock too — its half-hour is re-checked under it.
+      const deliverySlotMoved = isDeliveryEdit && slot !== undefined && slot !== order.slot
+      const editNeedsLock = (editBatchOn || deliverySlotMoved) && !!order.event_date && !!(items || slot !== undefined)
       const editLock = editNeedsLock ? await acquireEventLock(truck.id, order.event_date) : null
       if (editNeedsLock && !editLock?.ok) {
         // The manual path's busy response, verbatim in status and shape (409, { error, retry: true }):
@@ -1025,7 +1120,59 @@ export async function POST(req: NextRequest) {
         )
       }
       let slotWarning: string | null = null
+      const deliveryPatch: Record<string, unknown> = {}
+      let deliveryWarning: string | null = null
       try {
+      // ── delivery-1: THE TIME (the half-hour re-checked with this order left out; the promised time moves with it) and THE ADDRESS
+      // (the area re-checked — a warning, never a block: outside or unchecked sets delivery_override).
+      if (isDeliveryEdit && editDs) {
+        const { data: dEv } = order.event_id
+          ? await supabase.from('truck_events').select(`${DELIVERY_EVENT_COLUMNS}, start_time, end_time`).eq('id', order.event_id).maybeSingle()
+          : { data: null as { postcode?: string | null; start_time?: string | null; end_time?: string | null } | null }
+        if (deliverySlotMoved && newSlot) {
+          const limits = { mins: Number(order.delivery_mins ?? editDs.mins), maxPer30: editDs.maxPer30 }
+          const counts = await eventWindowCounts(supabase, order.event_id ?? null, orderKey)
+          const last = lastReadyMins(eventEndMins(dEv?.start_time, dEv?.end_time), limits.mins)
+          const readyM = eventTimeMins(dEv?.start_time, dEv?.end_time, String(newSlot))
+          // delivery-1b (Dominic, 15 Dec): staff may move a delivery into a FULL half-hour after a warning — accepted only with
+          // the explicit `deliveryWindowAck`. Past the event's end stays refused (there is no time left to deliver in).
+          if (last != null && readyM != null && readyM > last) return NextResponse.json(await kErr('delivery_window_full'), { status: 409 })
+          if (!windowHasRoom(String(newSlot), limits, counts) && editedOrder?.deliveryWindowAck !== true) {
+            return NextResponse.json({ ...(await kErr('delivery_window_full')), needsWindowConfirm: true }, { status: 409 })
+          }
+          deliveryPatch.delivery_due_at = order.event_date
+            ? deliveryDueAt(order.event_date, dEv?.start_time, dEv?.end_time, String(newSlot), limits.mins, await truckTimeZone(truck))
+            : null
+        }
+        const ed = editedOrder?.delivery && typeof editedOrder.delivery === 'object' ? editedOrder.delivery as Record<string, unknown> : null
+        if (ed) {
+          const str = (k: string, max: number) => (typeof ed[k] === 'string' ? (ed[k] as string).trim().slice(0, max) : '')
+          // delivery-2: read in the country's format; a field the edit leaves out keeps the stored one.
+          const g = await deliveryGeoFor(truck.country)
+          const before = deliveryAddressOf(order.delivery_address, g.format)
+          const { addr } = parseDeliveryAddress({
+            street: str('street', 120) || before?.street || '',
+            flat: typeof ed.flat === 'string' ? str('flat', 80) : (before?.flat ?? ''),
+            town: str('town', 80) || before?.town || '',
+            region: str('region', 40) || before?.region || '',
+            postcode: str('postcode', 12) || before?.postcode || '',
+          }, g.format)
+          deliveryPatch.delivery_address = addr
+          if (typeof ed.note === 'string') deliveryPatch.delivery_note = str('note', 300) || null
+          // The area is re-checked when what it is decided by changes: the postcode (GB), else the street, town, region or postcode.
+          const keyOf = (a: { street?: string; town?: string; region?: string; postcode?: string } | null) => g.check === 'postcode'
+            ? String(a?.postcode ?? '').replace(/\s/g, '').toUpperCase()
+            : [a?.street, a?.town, a?.region, a?.postcode].map(x => String(x ?? '').replace(/\s+/g, ' ').trim().toLowerCase()).join('|')
+          if (keyOf(addr) !== keyOf(before)) {
+            const area = await checkDeliveryArea({ country: truck.country, ctx: g.geo, event: dEv ?? {}, radiusM: editDs.radiusM, by: g.check === 'postcode' ? 'postcode' : 'address', customer: addr })
+            deliveryPatch.delivery_lat = area.point?.lat ?? null
+            deliveryPatch.delivery_lng = area.point?.lng ?? null
+            deliveryPatch.delivery_distance_m = area.distanceM
+            deliveryPatch.delivery_override = area.result === 'inside' ? null : area.result === 'outside' ? 'outside_area' : 'not_checked'
+            if (area.result !== 'inside') deliveryWarning = String(deliveryPatch.delivery_override)
+          }
+        }
+      }
       // CHECK THE WRITE. This update used to discard its result and the handler reported success
       // regardless — a failed write looked identical to a saved edit, and the operator only found out
       // when a later refetch showed the old order. Now a failure is a real error.
@@ -1061,6 +1208,7 @@ export async function POST(req: NextRequest) {
         total_minor: newTotalMinor,
         // Phase 3: the whole snapshot, re-written with the re-priced amounts.
         ...editCharges.snapshot,
+        ...deliveryPatch,   // delivery-1 (never order_type)
         status:   'modified',
       }
       const editSplit = splitLineNotes(editPatch.items, editPatch.deals)   // france-notes-1: notes → line_notes (cleared once none is left)
@@ -1276,6 +1424,7 @@ export async function POST(req: NextRequest) {
         status: 'modified',
         total: newTotal,
         ...(slotWarning ? { slotWarning } : {}),
+        ...(deliveryWarning ? { deliveryWarning } : {}),   // delivery-1: 'outside_area' | 'not_checked' — saved, flagged
       })
     }
 
@@ -1548,10 +1697,24 @@ export async function POST(req: NextRequest) {
       // scope for a future edit to reach for by accident, which is the whole failure mode this change
       // exists to close. (§4b's rule still holds and is now enforced by the engine: dealSavings is
       // notional and lands in orders.deal_savings; discount_amt means money actually deducted.)
-      const { customerName, customerPhone, customerEmail, slot, items, notes, event_date: rawPassedEventDate, event_id: rawPassedEventId } = manualOrder
+      const { customerName, customerPhone, customerEmail, slot: slotIn, items, notes, event_date: rawPassedEventDate, event_id: rawPassedEventId } = manualOrder
+      // delivery-1c: `let`, because a phone DELIVERY sent with no time is given one under the event lock below (never stored without).
+      let slot = slotIn
       const deals = manualOrder.deals ?? null
       if (!items?.length && !deals?.length) {
         return NextResponse.json(await kErr('items_required'), { status: 400 })
+      }
+      // deals-1 / deals-1b: every pick of every deal, checked as on the customer path.
+      if (Array.isArray(deals) && deals.length > 0) {
+        let refusal: ReturnType<typeof checkDealPicks> = null
+        try {
+          const cat = await loadDealCatalog(supabase, truck.id)
+          refusal = checkDealPicks(deals, cat.bundles, cat.cats, cat.subs, cat.items)
+        } catch (err) {
+          console.error('[manual] deal pick check failed — refusing:', err)
+          return NextResponse.json(await kErr('service_unavailable', {}, { retryable: true }), { status: 503 })
+        }
+        if (refusal) return NextResponse.json(await kErr('deal_pick_invalid', { deal: refusal.deal }, { dealPick: refusal.reason }), { status: 400 })
       }
 
       // ══ 🔴 events-overlap-2: A WALK-UP GOES ONLY ON AN APPROVED EVENT (17 November 2026) ═══════════════════════════════
@@ -1883,11 +2046,63 @@ export async function POST(req: NextRequest) {
         items: priced.items, deals: deals ? priced.deals : [], foodMinor: walkupFoodMinor,
         book: walkupFranchise ? franchiseTaxBook(taxBookOf(priceBook, truck.currency)) : taxBookOf(priceBook, truck.currency), defaultRate: walkupRules.taxRateMilli, currency: truck.currency,
       })
+      // ── delivery-1: A PHONE DELIVERY ORDER. The gate (no card needed), the area re-checked here (a tick in "Deliver anyway" is the
+      // only way past an outside / not-found / unchecked postcode, and it is recorded as delivery_override), the charge with free-from
+      // (NO minimum on the phone). The half-hour limit is checked below, under the event lock.
+      const isDeliveryManual = manualOrder?.orderType === 'delivery'
+      let manualDelivery: Record<string, unknown> | null = null
+      let manualDeliveryFee = 0
+      let manualDeliveryEvent: { id: string; start_time: string | null; end_time: string | null; postcode: string | null } | null = null
+      if (isDeliveryManual) {
+        const { data: dEv } = orderEventId ? await supabase.from('truck_events').select(`${DELIVERY_EVENT_COLUMNS}, start_time, end_time`).eq('id', orderEventId).eq('truck_id', truck.id).maybeSingle() : { data: null }
+        manualDeliveryEvent = dEv
+        const gate = await deliveryGate(supabase, truck, await getPlanCatalog(), dEv, { cardReady: false })
+        if (!gate.phone) return NextResponse.json(await kErr('delivery_unavailable'), { status: 409 })
+        const d = (manualOrder.delivery && typeof manualOrder.delivery === 'object' ? manualOrder.delivery : {}) as Record<string, unknown>
+        const str = (k: string, max: number) => (typeof d[k] === 'string' ? (d[k] as string).trim().slice(0, max) : '')
+        // delivery-2: the address in the country's format (region where it has one; no postcode for an 'address' format).
+        const { addr, complete } = parseDeliveryAddress(d, gate.format)
+        if (!String(customerName ?? '').trim() || !String(customerPhone ?? '').trim() || !complete) {
+          return NextResponse.json(await kErr('delivery_details'), { status: 400 })
+        }
+        // GB (a 'postcode' format) by the postcode; every other format by the full address — the panel's postcode check was
+        // only the quick one. Outside / not found → "Deliver anyway" (the answer carries the result for the panel to show).
+        const byAddress = gate.check !== 'postcode'
+        const area = await checkDeliveryArea({ country: truck.country, ctx: gate.geo, event: dEv ?? {}, radiusM: gate.settings.radiusM, by: byAddress ? 'address' : 'postcode', customer: addr })
+        let deliveryOverride: string | null = null
+        if (area.result !== 'inside') {
+          if (d.deliverAnyway !== true) {
+            if (!byAddress) return NextResponse.json(await kErr('delivery_details'), { status: 409 })
+            const code = area.result === 'outside' ? 'delivery_outside_address' as const : 'delivery_address_not_found' as const
+            return NextResponse.json(await kErr(code, {}, { deliveryArea: { result: area.result, distance_m: area.distanceM, radius_m: gate.settings.radiusM } }), { status: 409 })
+          }
+          deliveryOverride = area.result === 'outside' ? 'outside_area' : 'not_checked'
+        }
+        // delivery-7: a phone order is charged the phone-order charge when the truck has one (free-from still applies) — or what
+        // staff set on THIS order in Add order (d.feeMinor, minor units). That figure is taken ONLY here, on the staff path (the
+        // customer checkout never reads one): a whole number from 0 up to the typo guard, else the order is refused.
+        const manualFoodMinor = toMinor(priced.calculation.total, truck.currency)
+        let feeEdited = false
+        manualDeliveryFee = phoneDeliveryFeeFor(manualFoodMinor, gate.settings)
+        if (d.feeMinor !== undefined && d.feeMinor !== null) {
+          const edited = editedDeliveryFeeOf(d.feeMinor, maxEditedDeliveryFeeMinor(manualFoodMinor, gate.settings.feeMinor, toMinor(100, truck.currency)))
+          if (edited == null) return NextResponse.json(await kErr('invalid'), { status: 400 })
+          if (edited !== manualDeliveryFee) { manualDeliveryFee = edited; feeEdited = true }
+        }
+        manualDelivery = {
+          ...(feeEdited ? { delivery_fee_edited: true } : {}),
+          delivery_address: addr, delivery_note: str('note', 300) || null,
+          delivery_lat: area.point?.lat ?? null, delivery_lng: area.point?.lng ?? null,
+          delivery_distance_m: area.distanceM, delivery_mins: gate.settings.mins, delivery_override: deliveryOverride,
+          delivery_due_at: deliveryDueAt(eventDate, dEv?.start_time, dEv?.end_time, slot || null, gate.settings.mins, await truckTimeZone(truck)),
+        }
+      }
       const walkupCharges = computeOrderCharges({
         foodMinor: walkupFoodMinor,
         rules: walkupRules,
         channel: 'walk_up',
         foodParts: walkupTax.parts,
+        deliveryMinor: manualDeliveryFee,
       })
       const serverTotalMinor = walkupCharges.totalMinor
       const serverTotal = fromMinor(serverTotalMinor, truck.currency)
@@ -2006,6 +2221,63 @@ export async function POST(req: NextRequest) {
         //      a MANUAL sold-out / stock-0 the count math wouldn't. !override only (an informed override
         //      proceeds past it). The decrement-pool draw was REMOVED (step 3) — nothing is decremented;
         //      the ceiling is computed live from active orders.
+        // delivery-1: THE HALF-HOUR LIMIT, under the event lock (the same lock every delivery placement takes), and the event's end.
+        // ── delivery-1c: A PHONE DELIVERY WITH NO TIME IS GIVEN ONE HERE, THE WAY THE CARD PROMOTION DOES (lib/payments/promote-draft.ts):
+        // the kitchen's first ready time for this basket (the same resolve-only engine, under this same lock), then forward to the first
+        // half-hour with room before the event's last ready time. With the operator's `deliveryWindowAck` the half-hour limit is
+        // waived and the kitchen's time stands. No time at all ⇒ refused: a delivery order is never stored without a promised time.
+        if (isDeliveryManual && manualDelivery && !slot) {
+          const ds = deliverySettingsOf(truck)
+          const tz = await truckTimeZone(truck)
+          const catConfigs = await buildCatConfigs(supabase, truck.id)
+          const { kitchenCapacity, capacityWindowMins, vanId } = await eventKitchenCapacity(truck.id, eventDate, orderEventId ?? null)
+          const vanIv = await resolveIntervalsFor(supabase, vanId, orderEventId ?? null)
+          const customerIntervalMins = (vanId || vanIv.fromEvent) ? vanIv.customer : (truck.collection_interval_mins ?? 0)
+          const evStart = manualDeliveryEvent?.start_time ?? null
+          const evEnd = manualDeliveryEvent?.end_time ?? null
+          const place = (requested: string | null) => placeOrderInSlotLocked(
+            truck.id, eventDate, orderEventId ?? null, requested, manualLines, itemCatMap, catConfigs,
+            evStart, evEnd, customerIntervalMins, truck.slot_duration_mins ?? customerIntervalMins,
+            kitchenCapacity, capacityWindowMins, undefined, resolveBatchReservations(truck), tz,
+          )
+          const counts = await eventWindowCounts(supabase, orderEventId)
+          const last = lastReadyMins(eventEndMins(evStart, evEnd), ds.mins)
+          const tooLate = (t: string) => { const m = eventTimeMins(evStart, evEnd, t); return last != null && m != null && m > last }
+          const ack = manualOrder?.deliveryWindowAck === true
+          let claim = await place(null)
+          let guard = 0
+          while (!ack && claim.booked && claim.finalSlot && !windowHasRoom(claim.finalSlot, ds, counts) && !tooLate(claim.finalSlot) && guard++ < 48) {
+            const r = hhmmToMins(claim.finalSlot) as number
+            claim = await place(minsToHhmm(windowStartMins(r + ds.mins) + 30 - ds.mins))
+          }
+          if (!claim.booked || !claim.finalSlot || tooLate(claim.finalSlot)) {
+            // The kitchen's first time is already past the last delivery time (or the event is full): nothing to promise.
+            const first = ack ? null : await place(null)
+            if (first?.booked && first.finalSlot && !tooLate(first.finalSlot)) {
+              return NextResponse.json({ ...(await kErr('delivery_window_full')), needsWindowConfirm: true }, { status: 409 })
+            }
+            return NextResponse.json(await kErr('delivery_no_time'), { status: 409 })
+          }
+          if (!ack && !windowHasRoom(claim.finalSlot, ds, counts)) {
+            return NextResponse.json({ ...(await kErr('delivery_window_full')), needsWindowConfirm: true }, { status: 409 })
+          }
+          slot = claim.finalSlot
+          manualDelivery.delivery_due_at = deliveryDueAt(eventDate, evStart, evEnd, slot, ds.mins, tz)
+        }
+        if (isDeliveryManual && manualDelivery && slot) {
+          const ds = deliverySettingsOf(truck)
+          const counts = await eventWindowCounts(supabase, orderEventId)
+          const last = lastReadyMins(eventEndMins(manualDeliveryEvent?.start_time, manualDeliveryEvent?.end_time), ds.mins)
+          const readyM = eventTimeMins(manualDeliveryEvent?.start_time, manualDeliveryEvent?.end_time, String(slot))
+          // delivery-1b (Dominic, 15 Dec): a FULL half-hour is the operator's call — the panel warns (the over-capacity
+          // "Place it anyway" modal) and re-sends with `deliveryWindowAck: true`; only then is it accepted, still under this lock.
+          // Past the event's end stays refused. Online customers stay hard-blocked (submit and promotion are unchanged).
+          if (last != null && readyM != null && readyM > last) return NextResponse.json(await kErr('delivery_window_full'), { status: 409 })
+          if (!windowHasRoom(String(slot), ds, counts) && manualOrder?.deliveryWindowAck !== true) {
+            return NextResponse.json({ ...(await kErr('delivery_window_full')), needsWindowConfirm: true }, { status: 409 })
+          }
+        }
+
         if (!override) {
           const soldOut = await findSoldOutOption(supabase, truck.id, items, deals, passedEventId)
           if (soldOut) {
@@ -2057,7 +2329,8 @@ export async function POST(req: NextRequest) {
           id: newOrderId, truck_id: truck.id,
           customer_name: customerName || WALK_UP_NAME, customer_phone: customerPhone || null,
           customer_email: customerEmail || null,
-          slot: slot || null, order_type: 'collection', event_date: eventDate,
+          slot: slot || null, order_type: isDeliveryManual ? 'delivery' : 'collection', event_date: eventDate,
+          ...(manualDelivery ?? {}),   // delivery-1
           event_id: orderEventId,
           // 🔴 EVERY MONEY FIELD BELOW IS SERVER-DERIVED. The panel's `total`, `subtotal`, `discountAmt`
           // and `dealSavings` are still destructured (an offline outbox replay from an older build still
@@ -2279,6 +2552,7 @@ export async function POST(req: NextRequest) {
           cancellationCutoffMins: truck.cancellation_cutoff_mins ?? 30,
           baseUrl:                process.env.NEXT_PUBLIC_HATCHGRAB_URL,
           truckSlug:              truck.slug ?? undefined,
+          ...(manualDelivery ? { delivery: { time: deliveryTimeFor(slot || null, Number(manualDelivery.delivery_mins ?? 0)), address: deliveryOneLineFor(manualDelivery.delivery_address, await addressFormatForTruck(truck)) } } : {}),
         })
         await sendEmailUnlessDemo(truck, { to: customerEmail, subject, html, text, truckName: truck.name })
       }
@@ -2295,6 +2569,7 @@ export async function POST(req: NextRequest) {
           customerName: customerName || WALK_UP_NAME,
           customerPhone: customerPhone || null,
           slot: slot || null,
+          ...(manualDelivery ? { delivery: { address: deliveryOneLineFor(manualDelivery.delivery_address, await addressFormatForTruck(truck)), note: (manualDelivery.delivery_note as string | null) ?? null, time: deliveryTimeFor(slot || null, Number(manualDelivery.delivery_mins ?? 0)) } } : {}),
           items: manualEmailItems,
           deals: pricedDeals || [],
           total: serverTotal,

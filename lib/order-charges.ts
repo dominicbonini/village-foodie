@@ -77,6 +77,8 @@ export interface OrderChargeSnapshot {
   application_fee_minor: null
   /** france-vat-1: the tax per rate (20261124). null when the order has no rate at all (every UK truck with no VAT set). */
   tax_breakdown: TaxBreakdownRow[] | null
+  /** delivery-1 (20261163): the delivery charge (0 for pickup and free delivery). Part of the total; its tax follows the food's rates. */
+  delivery_fee_minor: number
 }
 
 /** france-vat-1: one rate's figures on an order (orders.tax_breakdown). Minor units. Ascending by rate, no rate first.
@@ -115,6 +117,8 @@ export interface ChargeInput {
   /** france-vat-1: the food split by rate (lib/order-tax.ts `lineTax`), adding up to foodMinor. Absent → one part at the
    *  rules' rate, which is exactly the engine before france-vat-1. */
   foodParts?: readonly FoodPart[] | null
+  /** delivery-1: the delivery charge (lib/delivery/rules deliveryFeeFor), on any channel. Absent = 0 (every pickup order). */
+  deliveryMinor?: number
 }
 
 /** The thirteen snapshot columns, in the migration's order (20261010_17) — on orders AND order_drafts. */
@@ -124,6 +128,7 @@ export const ORDER_CHARGE_COLUMNS = [
   'application_fee_minor',
   // france-vat-1 (20261124): the per-rate breakdown — on orders AND order_drafts, copied on promotion like the rest.
   'tax_breakdown',
+  'delivery_fee_minor',
 ] as const satisfies readonly (keyof OrderChargeSnapshot)[]
 
 /**
@@ -253,19 +258,25 @@ export function computeOrderCharges(input: ChargeInput): OrderCharges {
   // and every figure below is exactly the engine before france-vat-1: added tax = applyMilli(food + taxed fees, rate).
   const defaultRate = rules.taxRateMilli
   const parts = mergeFoodParts(input.foodParts, foodMinor, defaultRate)
+  // delivery-1: THE DELIVERY CHARGE, SPLIT ACROSS THE FOOD'S RATES IN PROPORTION TO EACH RATE'S FOOD (largest remainder, so the
+  // shares add up exactly). No food (0) → all of it on the first part. It sits in each rate's gross/net, never in food_minor.
+  const deliveryMinor = isMinor(input.deliveryMinor) ? input.deliveryMinor : 0
+  const deliveryShare = splitByParts(deliveryMinor, parts)
   let taxMinor = 0
   const rows: TaxBreakdownRow[] = []
   if (rules.taxInclusive) {
-    for (const p of parts) {
-      const tax = includedTaxOfMinor(p.minor, p.rate)
-      rows.push({ rate_milli: p.rate, food_minor: p.minor, gross_minor: p.minor, net_minor: p.minor - tax, tax_minor: tax })
-    }
+    parts.forEach((p, i) => {
+      const gross = p.minor + deliveryShare[i]
+      const tax = includedTaxOfMinor(gross, p.rate)
+      rows.push({ rate_milli: p.rate, food_minor: p.minor, gross_minor: gross, net_minor: gross - tax, tax_minor: tax })
+    })
   } else {
     // The taxed fees go on the default rate's row (added when no line is on it).
     const feeBase = rules.feesTaxed ? serviceFeeMinor + cardSurchargeMinor : 0
     const list = feeBase > 0 && !parts.some(p => p.rate === defaultRate) ? [...parts, { rate: defaultRate, minor: 0 }].sort((a, b) => (a.rate ?? -1) - (b.rate ?? -1)) : parts
     for (const p of list) {
-      const net = p.minor + (p.rate === defaultRate ? feeBase : 0)
+      const di = parts.indexOf(p as FoodPart)
+      const net = p.minor + (p.rate === defaultRate ? feeBase : 0) + (di >= 0 ? deliveryShare[di] : 0)
       const tax = p.rate ? applyMilli(net, p.rate) : 0
       taxMinor += tax
       rows.push({ rate_milli: p.rate, food_minor: p.minor, gross_minor: net + tax, net_minor: net, tax_minor: tax })
@@ -275,7 +286,7 @@ export function computeOrderCharges(input: ChargeInput): OrderCharges {
   const taxRateMilli = parts.length === 1 ? parts[0].rate : defaultRate
   const taxBreakdown = rows.some(r => r.rate_milli !== null) ? rows : null
 
-  const totalMinor = foodMinor + taxMinor + tipMinor + serviceFeeMinor + cardSurchargeMinor
+  const totalMinor = foodMinor + taxMinor + tipMinor + serviceFeeMinor + cardSurchargeMinor + deliveryMinor
   return {
     foodMinor, taxMinor, tipMinor, serviceFeeMinor, cardSurchargeMinor, totalMinor,
     snapshot: {
@@ -294,6 +305,7 @@ export function computeOrderCharges(input: ChargeInput): OrderCharges {
       card_fee_payer: rules.cardFeePayer,
       application_fee_minor: null,        // D19: taken at capture — not this phase
       tax_breakdown: taxBreakdown,        // france-vat-1
+      delivery_fee_minor: deliveryMinor,  // delivery-1
     },
   }
 }
@@ -303,6 +315,19 @@ export function computeOrderCharges(input: ChargeInput): OrderCharges {
  * the country has it off. ⚠️ NOTHING CALLS THIS IN PHASE 3 except the harness — no route sends
  * `application_fee_amount`, and no order stores one.
  */
+/** delivery-1: `total` split over the parts by their food (largest remainder). Every share is an integer; they add up to `total`. */
+function splitByParts(total: number, parts: readonly FoodPart[]): number[] {
+  if (total <= 0 || parts.length === 0) return parts.map(() => 0)
+  const whole = parts.reduce((s, p) => s + p.minor, 0)
+  if (whole <= 0) return parts.map((_, i) => (i === 0 ? total : 0))
+  const raw = parts.map(p => (total * p.minor) / whole)
+  const out = raw.map(Math.floor)
+  let left = total - out.reduce((s, n) => s + n, 0)
+  const order = raw.map((r, i) => ({ i, f: r - Math.floor(r) })).sort((a, b) => b.f - a.f || a.i - b.i)
+  for (const o of order) { if (left <= 0) break; out[o.i]++; left-- }
+  return out
+}
+
 export function wouldBeApplicationFeeMinor(foodMinor: number, rules: OrderChargeRules): number | null {
   return rules.platformFee ? applyBps(foodMinor, rules.platformFee.bps) : null
 }
@@ -323,6 +348,8 @@ export interface StoredCharges {
   card_fee_payer?: string | null
   /** france-vat-1: the per-rate breakdown (null on every order before it). */
   tax_breakdown?: unknown
+  /** delivery-1: the delivery charge (0 / absent on every other order). */
+  delivery_fee_minor?: number | null
 }
 
 /** france-vat-1: the stored breakdown, checked, or null (absent, malformed, or not an array). */
@@ -363,13 +390,15 @@ export function rulesForStoredOrder(current: OrderChargeRules, stored: StoredCha
  *   • the service fee is recomputed under today's rules, capped at the original amount;
  *   • tax uses the order's own snapshot (D4).
  */
-export function chargesForEdit(newFoodMinor: number, current: OrderChargeRules, stored: StoredCharges, foodParts?: readonly FoodPart[] | null): OrderCharges {
+export function chargesForEdit(newFoodMinor: number, current: OrderChargeRules, stored: StoredCharges, foodParts?: readonly FoodPart[] | null, deliveryMinor?: number): OrderCharges {
   const rules = rulesForStoredOrder(current, stored)
+  // delivery-1: the caller re-applies free-from (lib/delivery/rules deliveryFeeFor); absent → the stored charge is kept.
+  const delivery = deliveryMinor ?? (stored.delivery_fee_minor ?? 0)
   const oldTip = stored.tip_minor ?? 0
   const oldFee = stored.service_fee_minor ?? 0
   const oldSurcharge = stored.card_surcharge_minor ?? 0
   const hadOnline = oldTip > 0 || oldFee > 0 || oldSurcharge > 0
-  if (!hadOnline) return computeOrderCharges({ foodMinor: newFoodMinor, rules, channel: 'walk_up', foodParts })
+  if (!hadOnline) return computeOrderCharges({ foodMinor: newFoodMinor, rules, channel: 'walk_up', foodParts, deliveryMinor: delivery })
   const tip: TipChoice = oldTip === 0 ? { kind: 'none' }
     : stored.tip_pct_bps != null ? { kind: 'percent', bps: stored.tip_pct_bps }
     : { kind: 'amount', minor: oldTip }
@@ -386,6 +415,7 @@ export function chargesForEdit(newFoodMinor: number, current: OrderChargeRules, 
     tip,
     caps: { tipMinor: oldTip, serviceFeeMinor: oldFee },
     foodParts,
+    deliveryMinor: delivery,
   })
 }
 
@@ -417,7 +447,7 @@ export function chargesForHatchSwitch(stored: StoredCharges): OrderCharges | nul
     cardFeePayer: stored.card_fee_payer === 'customer' ? 'customer' : 'truck',
     platformFee: null,
   }
-  return computeOrderCharges({ foodMinor: stored.food_minor, rules, channel: 'online_pay_at_truck', foodParts: storedFoodParts(stored) })
+  return computeOrderCharges({ foodMinor: stored.food_minor, rules, channel: 'online_pay_at_truck', foodParts: storedFoodParts(stored), deliveryMinor: stored.delivery_fee_minor ?? 0 })
 }
 
 /**

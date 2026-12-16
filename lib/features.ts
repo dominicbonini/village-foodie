@@ -48,6 +48,8 @@ export const FEATURES = [
   // row = ON for every plan — the tier is decided when screens are built (Dominic, 29–30 Nov). Only the FORECAST follows it; the prep
   // summary does not.
   'forecasting',
+  // delivery-1 (15 December 2026, 20261163): delivery orders. plan_features: OFF on Pay as you go; no row = ON elsewhere.
+  'delivery',
 ] as const
 
 export type Feature = (typeof FEATURES)[number]

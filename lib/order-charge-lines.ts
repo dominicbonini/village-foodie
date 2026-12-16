@@ -26,6 +26,8 @@ export interface ChargeLineSource {
   card_surcharge_minor?: number | null
   /** france-vat-1: the per-rate breakdown (orders.tax_breakdown). Absent or null on every order before it. */
   tax_breakdown?: unknown
+  /** delivery-1: the delivery charge. */
+  delivery_fee_minor?: number | null
 }
 
 /** france-vat-1: the breakdown's rows with a rate above 0 and food on them, ascending by rate. */
@@ -49,7 +51,7 @@ export interface ChargeLineOptions {
   perRate?: boolean
 }
 
-export type ChargeLineKey = 'subtotal' | 'tax' | 'service_fee' | 'card_fee' | 'tip'
+export type ChargeLineKey = 'subtotal' | 'tax' | 'service_fee' | 'card_fee' | 'tip' | 'delivery'
 
 export interface ChargeLine {
   key: ChargeLineKey
@@ -93,7 +95,10 @@ export function chargeLinesFor(src: ChargeLineSource | null | undefined, audienc
   const fee = pos(src.service_fee_minor)
   const card = pos(src.card_surcharge_minor)
   const tip = pos(src.tip_minor)
+  const delivery = pos(src.delivery_fee_minor)
   const lines: ChargeLine[] = []
+  // delivery-1: the delivery charge, first after the subtotal.
+  if (delivery > 0) lines.push({ key: 'delivery', label: t('delivery'), rate: null, minor: delivery })
   if (tax > 0) {
     const label = String(src.tax_label ?? '').trim() || t('taxFallback')
     // france-vat-1: an order taxed at MORE THAN ONE rate — one line per rate on a receipt; elsewhere one line with no rate (no
@@ -130,7 +135,8 @@ export function chargeLinesFor(src: ChargeLineSource | null | undefined, audienc
 export function includedTaxLine(src: ChargeLineSource | null | undefined, locale?: string | null): ChargeLine | null {
   if (!src) return null
   const milli = typeof src.tax_rate_milli === 'number' && Number.isFinite(src.tax_rate_milli) ? Math.trunc(src.tax_rate_milli) : 0
-  const food = typeof src.food_minor === 'number' && Number.isFinite(src.food_minor) ? Math.round(src.food_minor) : 0
+  // delivery-1: the included tax covers the delivery charge too (it is sold at the food's rate).
+  const food = (typeof src.food_minor === 'number' && Number.isFinite(src.food_minor) ? Math.round(src.food_minor) : 0) + pos(src.delivery_fee_minor)
   if (milli <= 0 || food <= 0 || pos(src.tax_minor) > 0) return null
   const t = translatorFor(locale, 'charges')
   const label = String(src.tax_label ?? '').trim() || t('taxFallback')
@@ -189,6 +195,8 @@ export function chargeSourceOf(row: Record<string, unknown> | null | undefined):
     tax_label: typeof row.tax_label === 'string' ? row.tax_label : null,
     tip_minor: n('tip_minor'), tip_pct_bps: n('tip_pct_bps'),
     service_fee_minor: n('service_fee_minor'), card_surcharge_minor: n('card_surcharge_minor'),
+    // delivery-1: only when there is a charge, so every other order's source is exactly as before.
+    ...(n('delivery_fee_minor') ? { delivery_fee_minor: n('delivery_fee_minor') } : {}),
     // france-vat-1: carried only when the row has one, so an older order's source is exactly as before.
     ...(Array.isArray(row.tax_breakdown) ? { tax_breakdown: row.tax_breakdown } : {}),
   }
