@@ -1,0 +1,50 @@
+  · event "deals-1 test" Wed Dec 16 2026 00:00:00 GMT+0000 (Greenwich Mean Time) 07:00:00–23:59:00 (open); now 2026-12-16 17:47
+
+── 0 · "Fritta Duo test" saved through /api/manage upsert_bundle (the deal editor's save) ──────────────
+  ✓ test-truck has the Pizza category and the dish "Mozzarella fritta" (Sides › Mozzarella fritta)
+  · "Mozzarella balls" (Dominic's) sits in the same sub-category: yes — read only
+  ✓ saved (200)
+  ✓ the dish is stored with ITS OWN category and sub-category, whatever the request said: {category_id: Sides, subcategory_id: Mozzarella fritta, item_id}
+  ✓ a dish of no truck is dropped: slot 3 "Not used" (choices, category null)
+  ✓ a dish ticked beside its own whole sub-category adds nothing: slot 4 keeps the sub-category only
+  ✓ stored: slot 1 = [{Pizza}] × 1 (slot_1_category "pizza"), slot 2 = [{Sides, Mozzarella fritta, item}] × 2 (slot_2_category = Sides' slug), slots 3–6 unused
+  ✓ switched on for the "deals-1 test" event (Schedule's update_event_deal)
+
+── 1 · /api/menu — the customer page and Add order ─────────────────────────────────────────────────────
+  ✓ customer menu: the deal arrives with deal_slots [1 × Pizza] [2 × the dish "Mozzarella fritta" (item_id)]
+  ✓ Add order menu (dashboard=1): the same deal_slots
+  ✓ exactly one dish on the customer menu fills slot 2 (the picker shows it as Included)
+  ✓ the auto "Original price" (blank) is the picks' prices: Margherita 10 + 2 × Mozzarella fritta 5 = 20
+
+── 2 · orders: online (/api/orders/submit) and Add order (dashboard "manual") ──────────────────────────
+  · slots served: 77 open; using 18:20
+  ✓ refused online: Garlic bread in the Mozzarella fritta slot — 400 deal_pick_invalid
+  ✓ refused online: "Mozzarella balls" (same sub-category, not the chosen dish) — 400 deal_pick_invalid
+  ✓ nothing stored for either
+  ✓ placed online (200)
+  ✓ stored with the right picks: {"0": "Margherita", "1": "Mozzarella fritta", "1.01": "Mozzarella fritta"}, £12.50
+  ✓ the confirmation (captured, never sent) lists "Fritta Duo test: Margherita, 2× Mozzarella fritta"
+  ✓ refused from Add order: Garlic bread in the fritta slot — 400 deal_pick_invalid
+  ✓ placed from Add order (200)
+  ✓ both on the event with the same picks (the dashboard reads them from here)
+  ✓ no order for any refused basket
+
+── 3 · Mozzarella fritta sold out for the event (the dashboard toggle), then back ──────────────────────
+  · event_item_stock before: {"available":true,"stock_count":null}
+  ✓ set sold out (set_item_availability, available false)
+  ✓ customer menu: "Fritta Duo test" left out (the existing unavailable-deal pattern)
+  ✓ Add order menu: left out too
+  ✓ the dish itself shows sold out (available false)
+  · Family Deal (its slot is the whole sub-category, "Mozzarella balls" still in stock): still offered
+  ✓ an order on it while sold out is refused (nothing stored)
+  ✓ set back (available true)
+  ✓ "Fritta Duo test" offered again
+  ✓ event_item_stock: available true again
+
+── 4 · a deleted chosen dish hides the deal (as a deleted category does, deals-1b) ─────────────────────
+  ✓ as stored, nothing is gone and the deal can be filled
+  ✓ with the dish deleted (is_active false — simulated, nothing written): slot 2 is gone, named "Mozzarella fritta" → the deal is left out
+  ✓ …and an order naming it is refused ("gone")
+
+outbound answered here (never sent): ["api.brevo.com"]
+delivery-6 live: 32 passed, 0 failed

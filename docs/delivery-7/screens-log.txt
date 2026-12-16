@@ -1,0 +1,29 @@
+  · test-truck's phone-order charge in the database: null (not changed by this run)
+
+── B + C · Add order: the delivery charge and the Delivery details panel (1440 px) ─────────────────────
+  · shot p01-panel-empty.png
+  ✓ C · opened empty: the cursor starts in Postcode
+  ✓ C · empty: "ADDRESS" heading, Postcode + Check, then a line and "CUSTOMER" with Name and Phone
+  ✓ C · Name and Phone side by side on one row (laptop)
+  · shot c01-card-details-missing.png
+  ✓ Extra · summary card: ONE red line "Details missing" (no "Needed for delivery")
+  ✓ Extra · nothing was sent for the refused Place order
+  · shot p03-panel-outside-deliver-anyway-required.png
+  ✓ Extra · tapping the card opens the panel at the first missing detail (the unticked "Deliver anyway")
+  ✓ Extra · panel: "Deliver anyway" outlined in red with no words; "Required" under each missing box (street, name, phone; town only when empty)
+  · shot p02-panel-filled.png
+  ✓ C · filled: Postcode, the result, House/street, Flat, Town, Note for the driver — then Name, Phone; nothing marked
+  · shot f01-addorder-phone-order-free.png
+  ✓ B · "Delivery · phone order" with "Free" and the pencil; Total £11.50
+  · shot f02-addorder-fee-editor-free.png
+  ✓ B · the pencil opens the item-price editor, with a one-tap "Free"
+  · shot f03-addorder-fee-edited.png
+  ✓ B · edited to £3.50: an "edited" mark, "· phone order" gone; Total £15.00 and the payment button £15.00
+  ✓ B · "Free" in one tap: £0 → "Free", marked edited (the phone-order charge here is also 0, so it reads as the setting again)
+  ✓ B · a negative figure is not taken (£0 or more only)
+  ✓ B · Pickup drops the charge (no Delivery line; Total £11.50)
+  ✓ B · back to Delivery: starts again from the setting ("phone order", Free, not edited)
+  · page errors: none
+
+not sent (answered here): ["/api/event-types","/api/event-types","/api/manage","/api/ping","/api/heartbeat","/api/ping","/api/event-types","/api/event-types","/api/ping","/api/heartbeat","/api/ping"]
+delivery-7 screens: 15 passed, 0 failed · 7 shots

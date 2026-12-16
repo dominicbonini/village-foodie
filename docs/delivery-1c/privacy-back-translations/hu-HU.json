@@ -1,0 +1,47 @@
+{
+  "locale": "hu-HU",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Kiszállításos rendeléshez telefonszám szükséges.",
+      "back": "For a delivery order a phone number is required."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Kiszállításos rendelés esetén: az Ön szállítási címe és a futárnak szóló esetleges megjegyzés.",
+      "back": "- In the case of a delivery order: your delivery address and any note addressed to the courier."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "az átvételi vagy kiszállítási idő és az összeg",
+      "back": "the collection or delivery time and the amount"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Irányítószámok a kiszállításhoz.** Annak ellenőrzéséhez, hogy egy food truck kiszállít-e Önhöz, az Ön által megadott irányítószámot — és semmi mást Önről — elküldjük a postcodes.io nevű irányítószám-kereső szolgáltatásnak, amelyet az Ideal Postcodes üzemeltet az Office for National Statistics (az Egyesült Királyság nemzeti statisztikai hivatala) adatai alapján, és amely visszaadja az irányítószámhoz tartozó helyet. Ezt a helyet kizárólag annak megállapítására használjuk, hogy Ön a food truck kiszállítási területén belül van-e.",
+      "back": "**Postcodes for delivery.** To check whether a food truck delivers to you, we send the postcode you have provided — and nothing else about you — to the postcode lookup service called postcodes.io, which Ideal Postcodes operates on the basis of data from the Office for National Statistics (the national statistics office of the United Kingdom), and which returns the location belonging to the postcode. We use this location only to establish whether you are within the food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Egy irányítószámhoz tartozó hely megállapítása annak ellenőrzésére, hogy egy food truck kiszállít-e oda (csak az irányítószám) | Egyesült Királyság / Európai Unió |",
+      "back": "| postcodes.io (Ideal Postcodes) | Establishing the location belonging to a postcode in order to check whether a food truck delivers there (the postcode only) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "a vásárló nevét, e-mail-címét és telefonszámát, az esetleges szállítási címet és a futárnak szóló megjegyzést, valamint a rendeléshez fűzött megjegyzéseket",
+      "back": "the customer's name, email address and phone number, any delivery address and the note for the courier, as well as the notes attached to the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "a vásárlóinak nevét, elérhetőségeit, szállítási címeit és megjegyzéseit",
+      "back": "its customers' names, contact details, delivery addresses and notes"
+    }
+  ]
+}

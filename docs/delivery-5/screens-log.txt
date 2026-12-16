@@ -1,0 +1,68 @@
+
+── Add order · laptop (1440×900) ───────────────────────────────────────────────────────────────────────
+  ✓ laptop (a) pickup: name box in the right-hand panel, no delivery card, buttons visible
+  ✓ laptop (b) Delivery opens the panel over the menu ("overlay"), the cursor in the name box
+  ✓ laptop (b) the panel sits over the menu column; the basket column stays clear
+  ✓ laptop (b) the basket stays visible beside the panel
+  ✓ laptop panel order: name, phone, postcode, line 1, line 2, town, note — each on its own line, line 1/2/town full width
+  ✓ laptop GB labels: "House name or number, and street *", "Flat, building or more — optional", "Town or village *"
+  ✓ laptop the town is prefilled from the postcode
+  ✓ laptop (c) the card: DELIVERY + Change, name · phone, the address on one line, "✓ In your area"
+  ✓ laptop (c) the panel is closed, the basket and the pinned buttons are visible
+  · (c) DELIVERY tag colour: rgb(67, 56, 202)
+  ✓ laptop (d) with line 1 empty the card says "Address needed"
+  ✓ laptop (d) the press places nothing, reopens the panel focused on line 1, red, "Needed for delivery" under it
+  ✓ laptop (d) typed back in: the "Needed" line goes
+  ✓ laptop tapping the dim closes the panel
+  ✓ laptop (e) outside: "… – outside your 3 mi area · Delivering anyway" on the card
+  ✓ laptop Pickup hides the delivery card
+  ✓ laptop back to Delivery: everything typed is still there
+  ✓ laptop (f) 14 lines: the panel scrolls, the buttons stay pinned and visible, with their shadow
+  · page errors: none; writes answered here: none
+
+── Add order · ipad-landscape (1180×820) ───────────────────────────────────────────────────────────────
+  ✓ ipad-landscape (a) pickup: name box in the right-hand panel, no delivery card, buttons visible
+  ✓ ipad-landscape (b) Delivery opens the panel over the menu ("overlay"), the cursor in the name box
+  ✓ ipad-landscape (b) the panel sits over the menu column; the basket column stays clear
+  ✓ ipad-landscape (b) the basket stays visible beside the panel
+  ✓ ipad-landscape panel order: name, phone, postcode, line 1, line 2, town, note — each on its own line, line 1/2/town full width
+  ✓ ipad-landscape GB labels: "House name or number, and street *", "Flat, building or more — optional", "Town or village *"
+  ✓ ipad-landscape the town is prefilled from the postcode
+  ✓ ipad-landscape (c) the card: DELIVERY + Change, name · phone, the address on one line, "✓ In your area"
+  ✓ ipad-landscape (c) the panel is closed, the basket and the pinned buttons are visible
+  · (c) DELIVERY tag colour: rgb(67, 56, 202)
+  ✓ ipad-landscape (d) with line 1 empty the card says "Address needed"
+  ✓ ipad-landscape (d) the press places nothing, reopens the panel focused on line 1, red, "Needed for delivery" under it
+  ✓ ipad-landscape (d) typed back in: the "Needed" line goes
+  ✓ ipad-landscape tapping the dim closes the panel
+  ✓ ipad-landscape (e) outside: "… – outside your 3 mi area · Delivering anyway" on the card
+  ✓ ipad-landscape Pickup hides the delivery card
+  ✓ ipad-landscape back to Delivery: everything typed is still there
+  ✓ ipad-landscape (f) 14 lines: the panel scrolls, the buttons stay pinned and visible, with their shadow
+  · page errors: none; writes answered here: none
+
+── Add order · iPad portrait (820×1180) ────────────────────────────────────────────────────────────────
+  ✓ (g) iPad portrait: the panel is a full-screen sheet with Done at the bottom
+  ✓ (g) Done closes it to the dashed "Delivery details…" card
+  · page errors: none
+
+── Add order · phone (390×844): the bottom sheet ───────────────────────────────────────────────────────
+  ✓ phone sheet: the payment buttons are on screen
+  ✓ phone: Delivery opens the details as a full-screen sheet over the order sheet
+  ✓ phone: back on the order sheet, the dashed "Delivery details…" card and the buttons
+  · page errors: none
+
+── customer checkout · 390 px · GB · Delivery ──────────────────────────────────────────────────────────
+  ✓ checkout labels: "House name or number, and street*", "Flat, building or more — optional", "Town or village*"
+  ✓ checkout: line 1, line 2, town — in that order, each full width on its own line
+  ✓ checkout: the town is prefilled from the checked postcode
+  · page errors: none
+
+── autofill · WebKit ───────────────────────────────────────────────────────────────────────────────────
+  ✓ WebKit checkout: name → name, email → email, phone → tel, line 1/2 → address-line1/2, town → address-level2
+  ✓ WebKit Add order: 9 boxes (name, phone, postcode, line 1/2, town, note, email, notes) — autocomplete="off", a "search" name, no tel/email type
+  ✓ WebKit Add order: no box was filled by the browser (only the postcode typed here and the town its check fills)
+  · Add order boxes: ["hg-search-name|text|off","hg-search-phone|text|off","hg-search-postcode|text|off","hg-search-line1|text|off","hg-search-line2|text|off","hg-search-town|text|off","hg-search-note|text|off","hg-search-email|text|off","hg-search-notes|null|off"]
+  · Playwright WebKit has no Safari AutoFill (no saved contact card): the proof is the attributes Safari reads. Dominic to confirm on a real iPad.
+
+45 passed, 0 failed

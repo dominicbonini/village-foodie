@@ -1,0 +1,47 @@
+{
+  "locale": "bn-BD",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "ডেলিভারি অর্ডারের জন্য একটি ফোন নম্বর দরকার।",
+      "back": "For a delivery order a phone number is needed."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- ডেলিভারি অর্ডারের ক্ষেত্রে: আপনার ডেলিভারির ঠিকানা এবং ড্রাইভারের জন্য যেকোনো নোট।",
+      "back": "- In the case of a delivery order: your delivery address and any note for the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time, and the amount.",
+      "translation": "পিকআপ বা ডেলিভারির সময় এবং",
+      "back": "the pickup or delivery time and"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**ডেলিভারির পোস্ট কোড।** কোনো ট্রাক আপনার কাছে ডেলিভারি দেয় কি না, তা যাচাই করতে আমরা আপনার দেওয়া পোস্ট কোড — এবং আপনার সম্পর্কে আর কিছুই নয় — postcodes.io-তে পাঠাই। এটি Ideal Postcodes পরিচালিত একটি পোস্ট কোড খোঁজার সেবা, যা জাতীয় পরিসংখ্যান কার্যালয় (Office for National Statistics)-এর ডেটা ব্যবহার করে এবং পোস্ট কোডটির অবস্থান জানায়। আপনি ট্রাকের ডেলিভারি এলাকার মধ্যে আছেন কি না, শুধু তা বের করতেই আমরা সেই অবস্থান ব্যবহার করি।",
+      "back": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you give — and nothing else about you — to postcodes.io. This is a postcode lookup service run by Ideal Postcodes, which uses data of the National Statistics Office (Office for National Statistics) and tells the postcode's location. We use that location only to work out whether you are within the truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | পোস্ট কোডের অবস্থান খুঁজে বের করা, কোনো ট্রাক সেখানে ডেলিভারি দেয় কি না তা যাচাই করতে (শুধু পোস্ট কোড) | যুক্তরাজ্য / ইউরোপীয় ইউনিয়ন |",
+      "back": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (only the postcode) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "গ্রাহকের নাম, ইমেইল ও ফোন, যেকোনো ডেলিভারির ঠিকানা ও ড্রাইভারের জন্য নোট, এবং অর্ডারের",
+      "back": "the customer's name, email and phone, any delivery address and note for the driver, and [any notes] of the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "গ্রাহকদের নাম, যোগাযোগের তথ্য, ডেলিভারির ঠিকানা ও নোটও",
+      "back": "[its] customers' names, contact details, delivery addresses and notes too"
+    }
+  ]
+}

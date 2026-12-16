@@ -1,0 +1,47 @@
+{
+  "locale": "th-TH",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "ต้องมีหมายเลขโทรศัพท์สำหรับคำสั่งซื้อแบบจัดส่ง",
+      "back": "A phone number is required for a delivery-type order."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- สำหรับคำสั่งซื้อแบบจัดส่ง: ที่อยู่สำหรับจัดส่งของท่าน และหมายเหตุใด ๆ ถึงผู้จัดส่ง",
+      "back": "- For a delivery-type order: your address for delivery, and any note to the delivery person."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "เวลารับอาหารหรือเวลาจัดส่ง",
+      "back": "food collection time or delivery time"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**รหัสไปรษณีย์สำหรับการจัดส่ง** เพื่อตรวจสอบว่าฟู้ดทรัคจัดส่งถึงท่านได้หรือไม่ เราจะส่งรหัสไปรษณีย์ที่ท่านกรอก — และไม่มีข้อมูลอื่นใดเกี่ยวกับท่าน — ไปยัง postcodes.io ซึ่งเป็นบริการค้นหารหัสไปรษณีย์ที่ดำเนินการโดย Ideal Postcodes โดยใช้ข้อมูลของ Office for National Statistics (สำนักงานสถิติแห่งชาติของสหราชอาณาจักร) และจะส่งตำแหน่งที่ตั้งของรหัสไปรษณีย์นั้นกลับมา เราใช้ตำแหน่งที่ตั้งนั้นเพียงเพื่อตรวจสอบว่าท่านอยู่ในพื้นที่จัดส่งของฟู้ดทรัคหรือไม่เท่านั้น",
+      "back": "**Postcodes for delivery** To check whether the food truck can deliver to you, we send the postcode you enter — and no other information about you — to postcodes.io, which is a postcode search service operated by Ideal Postcodes using data of the Office for National Statistics (the National Statistical Office of the United Kingdom), and which sends back the location of that postcode. We use that location only to check whether you are in the food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | การค้นหาตำแหน่งที่ตั้งของรหัสไปรษณีย์ เพื่อตรวจสอบว่าฟู้ดทรัคจัดส่งไปยังที่นั้นได้หรือไม่ (เฉพาะรหัสไปรษณีย์) | สหราชอาณาจักร / สหภาพยุโรป |",
+      "back": "| postcodes.io (Ideal Postcodes) | Finding the location of a postcode, to check whether the food truck can deliver to that place (the postcode only) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "ชื่อ อีเมล และหมายเลขโทรศัพท์ของลูกค้า ที่อยู่สำหรับจัดส่งและหมายเหตุถึงผู้จัดส่ง (หากมี) รวมถึงหมายเหตุใด ๆ ในคำสั่งซื้อ",
+      "back": "the customer's name, email and phone number, the delivery address and note to the delivery person (if any), as well as any notes in the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes",
+      "translation": "ชื่อ รายละเอียดการติดต่อ ที่อยู่สำหรับจัดส่ง และหมายเหตุของลูกค้า",
+      "back": "the customers' names, contact details, delivery addresses and notes"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+
+── no-key safety · test-truck in GB · http://hatchgrab.localhost:3000 ──────────────────────────────────
+  ✓ test-truck has delivery on with an area (the switch is not what is tested)
+  ✓ an event of test-truck today to check against
+  ✓ GB: delivery_available true (20261172)
+  ✓ GB: the dashboard offers delivery to staff (phone), postcode check, miles
+  ✓ delivery_display still says the country’s unit and format (for older delivery orders)
+  ✓ GB: the staff postcode check works on postcodes.io (200 inside, 204 m)
+  ✓ GB: the customer check answers as delivery-1 did (test-truck has no card payments → not_offered online)
+
+── the real gate, in-process: test-truck’s row with only its country swapped IN MEMORY (nothing written) 
+  ✓ GOOGLE_MAPS_API_KEY is absent (as today)
+  ✓ GB: offered online and by phone (postcodes.io needs no key)
+  ✓ US: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check postcodeThenAddress, unit miles
+  ✓ IE: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check postcode, unit km
+  ✓ AU: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check postcodeThenAddress, unit km
+  ✓ NZ: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check postcodeThenAddress, unit km
+  ✓ CA: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check postcodeThenAddress, unit km
+  ✓ DE: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check postcodeThenAddress, unit km
+  ✓ FR: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check postcodeThenAddress, unit km
+  ✓ NL: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check postcodeThenAddress, unit km
+  ✓ HK: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check address, unit km
+  ✓ AE: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check address, unit km
+  ✓ SG: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check postcode, unit km
+  ✓ JP: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check postcodeThenAddress, unit km
+  ✓ GG: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check postcode, unit miles
+  ✓ JE: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check postcode, unit miles
+  ✓ IM: delivery_available true, lookup ready false → off online AND by phone (block "country"/"country"), check postcode, unit miles
+
+── the live trucks are untouched ───────────────────────────────────────────────────────────────────────
+  ✓ Pizzeria Gusto and Pizza Pasta Mondo On Tour: delivery_on false
+  ✓ only test-truck has delivery on
+
+26/26

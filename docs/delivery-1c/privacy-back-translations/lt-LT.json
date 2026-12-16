@@ -1,0 +1,47 @@
+{
+  "locale": "lt-LT",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Užsakymui su pristatymu telefono numeris būtinas.",
+      "back": "For an order with delivery, a phone number is required."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Užsakymo su pristatymu atveju: jūsų pristatymo adresą ir bet kokią pastabą vairuotojui.",
+      "back": "- In the case of an order with delivery: your delivery address and any note to the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time, and the amount.",
+      "translation": "atsiėmimo ar pristatymo laiką ir sumą",
+      "back": "the collection or delivery time and the amount"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Pristatymo pašto kodai.** Kad patikrintume, ar furgonas pristato jums, jūsų įvestą pašto kodą — ir nieko daugiau apie jus — siunčiame į postcodes.io, pašto kodų paieškos paslaugą, kurią valdo Ideal Postcodes ir kuri, naudodama Office for National Statistics (JK nacionalinės statistikos tarnybos) duomenis, grąžina pašto kodo vietą. Tą vietą naudojame tik tam, kad nustatytume, ar esate furgono pristatymo zonoje.",
+      "back": "**Delivery postcodes.** To check whether the truck delivers to you, we send the postcode you enter — and nothing more about you — to postcodes.io, a postcode lookup service which is operated by Ideal Postcodes and which, using data of the Office for National Statistics (UK national statistics service), returns the postcode's location. We use that location only to determine whether you are in the truck's delivery zone."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Pašto kodo vietos nustatymas, siekiant patikrinti, ar furgonas ten pristato (tik pašto kodas) | Jungtinė Karalystė / Europos Sąjunga |",
+      "back": "| postcodes.io (Ideal Postcodes) | Determining a postcode's location, in order to check whether the truck delivers there (only the postcode) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "el. pašto adresas ir telefonas, bet koks pristatymo adresas ir pastaba vairuotojui bei visos užsakymo pastabos",
+      "back": "email address and phone, any delivery address and note to the driver, and all notes of the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "jo klientų vardus, kontaktinius duomenis, pristatymo adresus ir pastabas",
+      "back": "its customers' names, contact details, delivery addresses and notes"
+    }
+  ]
+}

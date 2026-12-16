@@ -1,0 +1,141 @@
+{
+ "$why": "menu-order-1: test-truck dishes sort_order before the first screens run (16 Dec 2026, from the run log); the harness restores to this",
+ "items": {
+  "f9647b65-05be-4441-b4d0-3d4c7ae4129e": {
+   "name": "Mozzarella balls",
+   "sort_order": 4
+  },
+  "8757a16d-3d04-48d5-9233-dc7dc8381207": {
+   "name": "Fanta",
+   "sort_order": 2
+  },
+  "687f1571-2b8b-41ed-b28e-b696590f8393": {
+   "name": "Sprite",
+   "sort_order": 3
+  },
+  "72bac525-af19-4097-a927-63041ea608b6": {
+   "name": "Caprese Panini",
+   "sort_order": 1
+  },
+  "d860a6b6-e023-4aff-a8e2-363c3939dd65": {
+   "name": "Coca-cola",
+   "sort_order": 1
+  },
+  "aadf2376-a033-4d2e-8e63-9bfb2e41014e": {
+   "name": "Tiramisu",
+   "sort_order": 1
+  },
+  "e461fe20-2f77-44eb-b1ae-da40d1f20722": {
+   "name": "Nutella Pizza",
+   "sort_order": 2
+  },
+  "fc210ab4-c0a2-4123-9df5-dae369406f42": {
+   "name": "Tonno Delight",
+   "sort_order": 20
+  },
+  "b66b0a2e-79e7-4666-a067-d4064ae7a7b4": {
+   "name": "Campagnola",
+   "sort_order": 13
+  },
+  "0e9a10bd-93c2-4c77-95d8-0e5957c6e5a1": {
+   "name": "Garlic bread",
+   "sort_order": 1
+  },
+  "088fe1a1-bbac-468b-981b-7add715363ee": {
+   "name": "Sweet Heat Salami",
+   "sort_order": 19
+  },
+  "a6239d76-c87d-43dc-8e75-7529bbae805c": {
+   "name": "Buscaiola",
+   "sort_order": 12
+  },
+  "54ca86cc-4b71-4ff6-8546-dabf33381c16": {
+   "name": "Ham & Shroom",
+   "sort_order": 5
+  },
+  "3a37cdd2-52d7-4b49-99a5-33883e0dc473": {
+   "name": "Napolitano",
+   "sort_order": 18
+  },
+  "0372ccb9-2592-4f13-889f-7b8e6f88cbc7": {
+   "name": "Ham and Basil",
+   "sort_order": 11
+  },
+  "d0de6829-337f-4c2c-861e-151f7be935ed": {
+   "name": "Chips",
+   "sort_order": 2
+  },
+  "e00d138a-7334-4809-a97f-4fc3de5b0482": {
+   "name": "Pepperoni",
+   "sort_order": 4
+  },
+  "51aed170-d409-4ef0-90d8-9e486c71e4cf": {
+   "name": "Craig's Pizza",
+   "sort_order": 17
+  },
+  "6ff6806c-f694-4f2f-9e37-5f3d609edd8a": {
+   "name": "Spicy Salami",
+   "sort_order": 10
+  },
+  "14e3c129-383a-4094-8e76-d2d8b092104d": {
+   "name": "Margherita",
+   "sort_order": 3
+  },
+  "34c6be60-4c57-40ca-8fa6-6bd1d15731e0": {
+   "name": "Smoked",
+   "sort_order": 16
+  },
+  "084fd167-7fc1-46f0-8dfe-73bc1a8136d3": {
+   "name": "Marinara Picante",
+   "sort_order": 9
+  },
+  "207f5d5d-37d1-46ed-96d8-9ccb20b1922c": {
+   "name": "Marinara",
+   "sort_order": 2
+  },
+  "caee9baa-a641-4213-87cc-4990a1d58983": {
+   "name": "Capricciosa",
+   "sort_order": 15
+  },
+  "9b6aa736-ddab-4c27-a1b6-d282ce69124f": {
+   "name": "Cantanapoli",
+   "sort_order": 8
+  },
+  "a07cdc4d-5e7d-4d14-a28c-31b65a83da03": {
+   "name": "Focaccia Pizza",
+   "sort_order": 1
+  },
+  "189aa629-a4d9-48e1-bf16-386f06baf3a4": {
+   "name": "Napoli Special",
+   "sort_order": 21
+  },
+  "f976100d-bd78-40a1-b0c8-2276e6f848d0": {
+   "name": "Inferno Delight",
+   "sort_order": 14
+  },
+  "3e1d09f0-80d1-4ae8-a23b-ddbe270bab20": {
+   "name": "Holli's Pizza",
+   "sort_order": 7
+  },
+  "08e68de2-bfb7-4116-a7b0-c1b155465768": {
+   "name": "Mozzarella fritta",
+   "sort_order": 3
+  },
+  "2b239a6e-d88c-40f4-9131-59169c9a5061": {
+   "name": "Genovese",
+   "sort_order": 6
+  },
+  "4c7a817a-f24b-49ce-b6e9-23baca8a7f42": {
+   "name": "Cannoli",
+   "sort_order": 3
+  },
+  "f42fd05d-4a89-419e-9d2e-c70b0b58c781": {
+   "name": "Carbonara",
+   "sort_order": 1
+  },
+  "1045195c-f2f7-46df-a563-675d6876fcc6": {
+   "name": "Lasagne",
+   "sort_order": 2
+  }
+ }
+}

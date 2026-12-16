@@ -1,0 +1,47 @@
+{
+  "locale": "mn-MN",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Хүргэлттэй захиалгад утасны дугаар шаардлагатай.",
+      "back": "For an order with delivery a phone number is required."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Хүргэлттэй захиалгын хувьд: таны хүргэлтийн хаяг болон жолоочид зориулсан аливаа тэмдэглэл.",
+      "back": "- In the case of an order with delivery: your delivery address and any note intended for the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time, and the amount.",
+      "translation": "авах эсвэл хүргэх цаг, дүн",
+      "back": "collection or delivery time, amount"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Хүргэлтийн шуудангийн код.** Фүүд трак танд хүргэлт хийдэг эсэхийг шалгахын тулд бид таны оруулсан шуудангийн кодыг — таны тухай өөр ямар ч мэдээлэлгүйгээр — postcodes.io руу илгээдэг. Энэ нь Их Британийн Үндэсний статистикийн газрын (Office for National Statistics) мэдээллийг ашиглан Ideal Postcodes-ийн ажиллуулдаг шуудангийн код хайх үйлчилгээ бөгөөд шуудангийн кодын байршлыг буцаадаг. Бид тэр байршлыг зөвхөн таныг фүүд тракийн хүргэлтийн бүсэд байгаа эсэхийг тодорхойлоход ашиглана.",
+      "back": "**Delivery postcode.** To check whether the food truck delivers to you, we send the postcode you entered — without any other information about you — to postcodes.io. This is a postcode lookup service run by Ideal Postcodes using data of the UK's National Statistics Office (Office for National Statistics), and it returns the postcode's location. We use that location only to determine whether you are in the food truck's delivery zone."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Фүүд трак тухайн газар хүргэлт хийдэг эсэхийг шалгахын тулд шуудангийн кодын байршлыг тодорхойлох (зөвхөн шуудангийн код) | Их Британи / Европын Холбоо |",
+      "back": "| postcodes.io (Ideal Postcodes) | Determining a postcode's location to check whether the food truck delivers to that place (only the postcode) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "үйлчлүүлэгчийн нэр, имэйл, утас, аливаа хүргэлтийн хаяг, жолоочид зориулсан тэмдэглэл болон захиалга дээрх",
+      "back": "the customer's name, email, phone, any delivery address, note intended for the driver and [any note] on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "үйлчлүүлэгчдийн нэр, холбоо барих мэдээлэл, хүргэлтийн хаяг болон тэмдэглэлийг",
+      "back": "its customers' names, contact details, delivery addresses and notes"
+    }
+  ]
+}

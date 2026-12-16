@@ -1,0 +1,35 @@
+{
+  "locale": "lo-LA",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**ທີ່ຢູ່ສຳລັບການຈັດສົ່ງ.** ເພື່ອກວດສອບວ່າ Food Truck ຈັດສົ່ງໄປຫາທ່ານໄດ້ຫຼືບໍ່ ພວກເຮົາສົ່ງລະຫັດໄປສະນີ ຫຼື ທີ່ຢູ່ທີ່ທ່ານປ້ອນ — ແລະ ບໍ່ມີຂໍ້ມູນອື່ນໃດກ່ຽວກັບທ່ານ — ໄປຫາບໍລິການຄົ້ນຫາ: postcodes.io ໃນສະຫະລາຊະອານາຈັກ ແລະ Google ໃນບ່ອນອື່ນ. ພວກເຮົາໃຊ້ທີ່ຕັ້ງທີ່ບໍລິການນັ້ນສົ່ງຄືນມາ ພຽງເພື່ອກວດເບິ່ງວ່າທ່ານຢູ່ໃນເຂດຈັດສົ່ງຂອງ Food Truck ນັ້ນຫຼືບໍ່ເທົ່ານັ້ນ.",
+      "back": "**Addresses for delivery.** To check whether the Food Truck can deliver to you, we send the postcode or address you enter -- and no other information about you -- to a lookup service: postcodes.io in the United Kingdom and Google elsewhere. We use the location that service returns only to check whether you are in that Food Truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | ການຊອກຫາທີ່ຕັ້ງຂອງລະຫັດໄປສະນີ ຫຼື ທີ່ຢູ່ສຳລັບການຈັດສົ່ງ ຢູ່ນອກສະຫະລາຊະອານາຈັກ (ພຽງແຕ່ລະຫັດໄປສະນີ ຫຼື ທີ່ຢູ່ເທົ່ານັ້ນ) | ສະຫະລັດອາເມລິກາ |",
+      "back": "| Google (Geocoding) | Finding the location of a postcode or address for delivery, outside the United Kingdom (only the postcode or address) | United States |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "ການດຶງຂໍ້ມູນເມນູ, ການຕອບກັບອັດຕະໂນມັດທາງ WhatsApp ແລະ ການກວດສອບທີ່ຢູ່ຈັດສົ່ງຢູ່ນອກສະຫະລາຊະອານາຈັກ ເຊິ່ງໃຊ້ບໍລິການຕ່າງໆຂອງ Google ໃນສະຫະລັດອາເມລິກາ",
+      "back": "menu data extraction, automatic replies via WhatsApp and checking delivery addresses outside the United Kingdom, which use various Google services in the United States"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **ທີ່ຕັ້ງຈັດສົ່ງທີ່ໄດ້ມາຜ່ານ Google** (ຢູ່ນອກສະຫະລາຊະອານາຈັກ: ທີ່ຕັ້ງຂອງທີ່ຢູ່ຈັດສົ່ງ ແລະ ໄລຍະທາງຈາກ Food Truck): ລຶບພາຍໃນ 30 ມື້ຫຼັງຈາກລາຍການສັ່ງຊື້.",
+      "back": "- **Delivery locations obtained through Google** (outside the United Kingdom: the location of the delivery address and the distance from the Food Truck): deleted within 30 days after the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrab ໃຊ້ຄຸນສົມບັດ ແລະ ເນື້ອຫາຂອງ Google Maps ເພື່ອກວດສອບທີ່ຢູ່ຈັດສົ່ງຢູ່ນອກສະຫະລາຊະອານາຈັກ. ການນຳໃຊ້ຄຸນສົມບັດ ແລະ ເນື້ອຫາເຫຼົ່ານັ້ນຢູ່ພາຍໃຕ້ [ຂໍ້ກຳນົດການໃຫ້ບໍລິການຂອງ Google Maps](https://maps.google.com/help/terms_maps/) ແລະ [ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ Google](https://policies.google.com/privacy).",
+      "back": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the United Kingdom. Use of those features and content is subject to the [Terms of Service of Google Maps] and [Google's Privacy Policy]."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "locale": "ar-AE",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "ويلزم رقم هاتف لطلب التوصيل.",
+      "back": "And a phone number is required for a delivery order."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- لطلب التوصيل: عنوان التوصيل الخاص بك وأي ملاحظة للسائق.",
+      "back": "- For a delivery order: your delivery address and any note for the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time, and the amount.",
+      "translation": "ووقت الاستلام أو التوصيل، والمبلغ.",
+      "back": "and the collection or delivery time, and the amount."
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**الرموز البريدية للتوصيل.** للتحقق مما إذا كانت عربة ما توصّل إليك، نرسل الرمز البريدي الذي تُدخله — ولا شيء غيره عنك — إلى postcodes.io، وهي خدمة للبحث عن الرموز البريدية تديرها Ideal Postcodes باستخدام بيانات Office for National Statistics (مكتب الإحصاءات الوطنية)، وتُعيد موقع الرمز البريدي. ولا نستخدم ذلك الموقع إلا لمعرفة ما إذا كنت ضمن منطقة التوصيل الخاصة بالعربة.",
+      "back": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, which is a postcode lookup service run by Ideal Postcodes using data of the Office for National Statistics (Office of National Statistics), and it returns the postcode's location. And we do not use that location except to know whether you are within the truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | تحديد موقع الرمز البريدي، للتحقق مما إذا كانت العربة توصّل إليه (الرمز البريدي فقط) | المملكة المتحدة / الاتحاد الأوروبي |",
+      "back": "| postcodes.io (Ideal Postcodes) | Determining the postcode's location, to check whether the truck delivers to it (the postcode only) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "أسماء العملاء وبريدهم الإلكتروني وهواتفهم، وأي عنوان توصيل وملاحظة للسائق، وأي ملاحظات على الطلب",
+      "back": "the customers' names, their email and their phones, and any delivery address and note for the driver, and any notes on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "أسماء عملائه وبيانات الاتصال الخاصة بهم وعناوين التوصيل وملاحظاتهم",
+      "back": "the names of its customers and their contact details and delivery addresses and their notes"
+    }
+  ]
+}

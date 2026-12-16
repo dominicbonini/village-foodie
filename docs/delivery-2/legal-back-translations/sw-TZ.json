@@ -1,0 +1,35 @@
+{
+  "locale": "sw-TZ",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**Anwani za kuletewa oda.** Ili kuangalia kama food truck inaleta oda hadi ulipo, tunatuma postikodi au anwani unayoweka — na hakuna kingine chochote kukuhusu — kwa huduma ya kutafuta mahali: postcodes.io nchini Uingereza, Google kwingineko. Tunatumia mahali panaporejeshwa na huduma hiyo tu kubaini kama uko ndani ya eneo ambalo food truck hiyo inaleta oda.",
+      "back": "Addresses for receiving orders. To check whether a food truck brings orders to where you are, we send the postcode or address you enter — and nothing else at all about you — to a service for looking up location: postcodes.io in the United Kingdom, Google elsewhere. We use the location returned by that service only to determine whether you are within the area to which that food truck brings orders."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | Kupata mahali postikodi au anwani ya kuletewa oda ilipo, nje ya Uingereza (postikodi au anwani pekee) | Marekani |",
+      "back": "| Google (Geocoding) | Finding where a postcode or address for receiving an order is located, outside the United Kingdom (postcode or address only) | United States |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "kutoa yaliyomo kwenye menyu, majibu ya kiotomatiki ya WhatsApp na ukaguzi wa anwani za kuletewa oda nje ya Uingereza, ambayo yanatumia huduma za Google nchini Marekani",
+      "back": "extracting the contents of menus, automatic WhatsApp replies and checking addresses for receiving orders outside the United Kingdom, which use Google services in the United States"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Taarifa za mahali pa kuletewa oda zilizopatikana kupitia Google** (nje ya Uingereza: mahali anwani ya kuletewa oda ilipo na umbali wake kutoka kwa food truck): zinafutwa ndani ya siku 30 baada ya oda.",
+      "back": "- Information on order-delivery locations obtained through Google (outside the United Kingdom: where the address for receiving the order is located and its distance from the food truck): deleted within 30 days after the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrab inatumia vipengele na maudhui ya Ramani za Google kukagua anwani za kuletewa oda nje ya Uingereza. Matumizi ya vipengele na maudhui hayo yanasimamiwa na [Sheria na Masharti ya Ramani za Google](https://maps.google.com/help/terms_maps/) na [Sera ya Faragha ya Google](https://policies.google.com/privacy).",
+      "back": "- HatchGrab uses features and content of Google Maps to check addresses for receiving orders outside the United Kingdom. The use of those features and content is governed by [the Google Maps Terms and Conditions] and [the Google Privacy Policy]."
+    }
+  ]
+}

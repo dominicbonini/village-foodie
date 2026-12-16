@@ -1,0 +1,47 @@
+{
+  "locale": "ms-MY",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Nombor telefon diperlukan untuk pesanan penghantaran.",
+      "back": "A phone number is needed for a delivery order."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Untuk pesanan penghantaran: alamat penghantaran anda dan apa-apa nota untuk pemandu.",
+      "back": "- For a delivery order: your delivery address and any note for the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time, and the amount.",
+      "translation": "masa ambil atau penghantaran, dan jumlahnya",
+      "back": "collection or delivery time, and the amount"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Poskod penghantaran.** Untuk menyemak sama ada sesebuah trak membuat penghantaran kepada anda, kami menghantar poskod yang anda masukkan — dan tiada maklumat lain tentang anda — kepada postcodes.io, perkhidmatan carian poskod yang dikendalikan oleh Ideal Postcodes menggunakan data Office for National Statistics (Pejabat Statistik Kebangsaan UK), yang memulangkan lokasi poskod tersebut. Kami menggunakan lokasi itu hanya untuk menentukan sama ada anda berada dalam kawasan penghantaran trak tersebut.",
+      "back": "**Delivery postcodes.** To check whether a truck makes deliveries to you, we send the postcode you enter — and no other information about you — to postcodes.io, a postcode lookup service operated by Ideal Postcodes using data of the Office for National Statistics (UK National Statistics Office), which returns the location of that postcode. We use that location only to determine whether you are within that truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Mencari lokasi sesuatu poskod, untuk menyemak sama ada trak membuat penghantaran ke situ (poskod sahaja) | United Kingdom / Kesatuan Eropah |",
+      "back": "| postcodes.io (Ideal Postcodes) | Finding the location of a postcode, to check whether the truck makes deliveries there (postcode only) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "e-mel dan telefon pelanggan, apa-apa alamat penghantaran dan nota untuk pemandu, serta apa-apa nota",
+      "back": "the customer's email and phone, any delivery address and note for the driver, as well as any notes"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "nama, butiran hubungan, alamat penghantaran dan nota pelanggannya",
+      "back": "its customers' names, contact details, delivery addresses and notes"
+    }
+  ]
+}

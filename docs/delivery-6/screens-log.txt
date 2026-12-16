@@ -1,0 +1,42 @@
+
+── Manage › Menu › Deals — the slot picker · 1440 px (GB) ──────────────────────────────────────────────
+  ✓ the deal card reads "1 Pizza" and "2 Mozzarella fritta" (a single dish by its own name)
+  ✓ the other deals' cards read as before ("4 Pizza, Pasta or Panini", "2 Sides › Chips", "2 Sides › Mozzarella fritta", "10 Desserts › Cannoli")
+  ✓ (d) slot 2 reads "Mozzarella fritta", quantity 2; slot 1 "Pizza", 1
+  ✓ (d) the summary: "Customers choose 1 item and get 2 included: 1 Pizza · 2 Mozzarella fritta included"
+  ✓ (a) collapsed: one line per category — "<name> N items ▸" — nothing else listed
+  ✓ (a) no sub-category or dish rows while collapsed
+  ✓ (a) Sides shows the dash (some of it ticked); Pizza and Drinks empty
+  ✓ (a) the help line and "Shows as: Mozzarella fritta"
+  ✓ (b) Sides open: "Close ▾", its sub-categories and its own dishes listed
+  ✓ (b) the dish "Mozzarella fritta" ticked; the sub-category shows the dash; Sides still the dash
+  ✓ (b) "Mozzarella balls" (same sub-category) not ticked
+  ✓ mixing: all of Pizza plus the single dish → "Shows as: Pizza or Mozzarella fritta"
+  ✓ the whole of Sides: "Shows as: Sides", the dish ticked lighter (covered)
+  ✓ "Close ▾" closes Sides again
+  ✓ (c) "Specials" open with its dishes; two ticked → "Shows as: Margherita or Pepperoni"
+  ✓ slot 3's button: "Margherita or Pepperoni"
+  ✓ Family Deal opens as before: Pizza, Pasta or Panini 4 · Sides › Chips 2 · Sides › Mozzarella fritta 2 · Drinks 4
+  ✓ Old Style Duo (converted, deals-1b) opens as before: Pizza 1 · Drinks 1
+  ✓ editor: no page errors
+
+── customer · 390 px (iPhone 13) ───────────────────────────────────────────────────────────────────────
+  ✓ the fixed slot: "Mozzarella fritta × 2" and a small grey "Included" pill ("Mozzarella fritta × 2 Included")
+  ✓ …no green box, no tick, no "2 of 2" counter, nothing to tap
+  ✓ the pill is small and round (10 px text)
+  ✓ Apply waits for the pizza only
+  ✓ a pizza picked → "Apply deal · £12.50" (the Included slot counts as complete)
+  ✓ in the basket under its card: "Margherita", "Mozzarella fritta × 2"
+  ✓ customer: no page errors
+
+── Add order · 1440 px ─────────────────────────────────────────────────────────────────────────────────
+  ✓ the deal list row: "1 Pizza", "2 Mozzarella fritta" ("Fritta Duo test 1 pizza + 2 Mozzarella fritta £12.50 1 Pizza 2 Mozzarella fritta")
+  ✓ Add order shows the same Included line ("Mozzarella fritta × 2 Included")
+  ✓ Add order: "Apply deal · £12.50" enabled
+  ✓ the Add order basket: "Fritta Duo test" with "Mozzarella fritta × 2"
+  ✓ Add order: no page errors
+  ✓ /api/menu answered in-process 7 times (the running dev server held the old modules)
+  ✓ nothing else was written by the screens (every other write answered here)
+
+not sent (answered here): ["/api/heartbeat","/api/stripe/connect","/api/heartbeat","/api/stripe/connect","/api/manage/billing","/api/manage/billing","/api/event-types","/api/event-types","/api/manage","/api/ping","/api/heartbeat","/api/ping","/api/event-types"]
+delivery-6 screens: 33 passed, 0 failed · 11 shots

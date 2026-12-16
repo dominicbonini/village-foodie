@@ -1,0 +1,47 @@
+{
+  "locale": "zh-HK",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "送餐訂單須提供電話號碼。",
+      "back": "A delivery order requires a phone number to be provided."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- 送餐訂單：閣下的送餐地址及任何給送餐員的備註。",
+      "back": "- Delivery order: your delivery address and any note to the delivery person."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "取餐或送餐時間",
+      "back": "collection or delivery time"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**送餐郵遞區號。** 為確認美食車能否送餐至閣下所在地，本公司會將閣下輸入的郵遞區號——且不包括任何其他有關閣下的資料——傳送至 postcodes.io；此為由 Ideal Postcodes 營運、使用 Office for National Statistics（英國國家統計局）數據的郵遞區號查詢服務，會傳回該郵遞區號的位置。本公司只會使用該位置判斷閣下是否位於該美食車的送餐範圍內。",
+      "back": "**Delivery postcodes.** To confirm whether the food truck can deliver to where you are, we send the postcode you enter — and not any other information about you — to postcodes.io; this is a postcode lookup service operated by Ideal Postcodes using Office for National Statistics (UK National Statistics Office) data, which returns the location of that postcode. We only use that location to determine whether you are within that food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | 查找郵遞區號的位置，以確認美食車能否送餐至該處（僅限郵遞區號） | 英國 / 歐盟 |",
+      "back": "| postcodes.io (Ideal Postcodes) | Looking up a postcode's location, to confirm whether the food truck can deliver there (postcode only) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "顧客的姓名、電郵及電話、任何送餐地址及給送餐員的備註，以及訂單上的任何備註",
+      "back": "the customer's name, email and phone, any delivery address and note to the delivery person, and any notes on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes",
+      "translation": "其顧客的姓名、聯絡資料、送餐地址及備註",
+      "back": "its customers' names, contact details, delivery addresses and notes"
+    }
+  ]
+}

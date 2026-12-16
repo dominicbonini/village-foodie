@@ -1,0 +1,35 @@
+{
+  "locale": "lt-LT",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**Pristatymo adresai.** Kad patikrintume, ar furgonas pristato jums, jūsų įvestą pašto kodą arba adresą — ir nieko daugiau apie jus — siunčiame į paieškos paslaugą: JK – į postcodes.io, kitur – į Google. Jos grąžinamą vietą naudojame tik tam, kad nustatytume, ar esate furgono pristatymo zonoje.",
+      "back": "**Delivery addresses.** To check whether the van delivers to you, we send the postcode or address you entered — and nothing else about you — to a lookup service: in the UK to postcodes.io, elsewhere to Google. We use the location it returns only to determine whether you are in the van's delivery zone."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | Pristatymo pašto kodo ar adreso vietos nustatymas už JK ribų (tik pašto kodas ar adresas) | Jungtinės Amerikos Valstijos |",
+      "back": "| Google (Geocoding) | Determining the location of a delivery postcode or address outside the UK (only the postcode or address) | United States of America |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "meniu nuskaitymas, WhatsApp automatiniai atsakymai ir pristatymo adresų tikrinimas už JK ribų, kuriems naudojamos Google paslaugos Jungtinėse Amerikos Valstijose",
+      "back": "menu scanning, WhatsApp automatic replies and checking of delivery addresses outside the UK, for which Google services in the United States of America are used"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Per Google nustatytos pristatymo vietos** (už JK ribų: pristatymo adreso vieta ir jos atstumas nuo furgono): ištrinamos per 30 dienų nuo užsakymo.",
+      "back": "- **Delivery locations determined through Google** (outside the UK: the location of the delivery address and its distance from the van): deleted within 30 days of the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrab naudoja Google Žemėlapių funkcijas ir turinį pristatymo adresams už JK ribų tikrinti. Jų naudojimui taikomos [Google Žemėlapių paslaugų teikimo sąlygos](https://maps.google.com/help/terms_maps/) ir [Google privatumo politika](https://policies.google.com/privacy).",
+      "back": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service] and the [Google Privacy Policy]."
+    }
+  ]
+}

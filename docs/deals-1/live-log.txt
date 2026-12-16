@@ -1,0 +1,64 @@
+
+── 0 · set-up on test-truck, through /api/manage (access granted for test-truck only) ──────────────────
+  ✓ categories Pasta, Panini, Sides; sub-categories Sides › Chips, Sides › Mozzarella fritta, Desserts › Cannoli; seven dishes
+  ✓ deal "Italian Job" saved through upsert_bundle (£20.99)
+  ✓ deal "Share for Two" saved through upsert_bundle (£25.99)
+  ✓ deal "Family Deal" saved through upsert_bundle (£48.99)
+  ✓ deal "Party Job" saved through upsert_bundle (£99)
+  ✓ "Old Style Duo" saved as the deployed editor saves one (pizza + drinks, £11; slot_N_category only)
+  ✓ stored: Family Deal slots 4 · 2 · 2 · 4, slot_N_category = the first choice's slug (pizza · sides · sides · drinks)
+  ✓ stored: Family Deal slot 2 = [Sides › Chips] (a sub-category choice keeps its category)
+  ✓ deals-1b: "Old Style Duo" CONVERTED by migration 20261171 — slot 1 [Pizza], slot 2 [Drinks] (by id), qty 1, slot_N_category kept (pizza · drinks)
+  ✓ …and saved again without choices (a page from before), its choices stay and only slot_N_category is written
+  ✓ the server clamps a quantity to 20, drops a foreign category, and drops a sub-category already covered by its whole category
+  · re-using today's event "deals-1 test" (07:00:00–23:59:00, open)
+  ✓ the earlier run's 6 open test order(s) on this event cancelled through the app
+  ✓ the event carries the five deals (seeded as Manage seeds a new event)
+
+── 1 · /api/menu — the deals the page gets ─────────────────────────────────────────────────────────────
+  ✓ Family Deal arrives with deal_slots: 4 × Pizza/Pasta/Panini · 2 × Sides › Chips · 2 × Sides › Mozzarella fritta · 4 × Drinks
+  ✓ deals-1b: "Old Style Duo" now arrives like every deal — deal_slots 1 × Pizza · 1 × Drinks, with category ids
+  ✓ …and the menu's dishes carry their category_id (the modal matches by id)
+  ✓ App Tester (read only): its converted deals arrive with deal_slots — Pizza + Drink: 1 × Pizza · 1 × Drinks; Pizza + Dessert: 1 × Pizza · 1 × Desserts
+  ✓ App Tester (read only): "Dough Balls + Drink" (slot 1 → the deleted "Dough Balls", decision A) is hidden from customers
+
+── 2 · orders through /api/orders/submit (the customer page's route) ───────────────────────────────────
+  · slots served: 81 open (17:45, 17:50, 17:55, 18:00…)
+  ✓ refused: Garlic bread in the "Sides › Chips" slot — 400 deal_pick_invalid with a customer sentence
+  ✓ refused: three drinks where the deal has four
+  ✓ refused: a fifth main
+  ✓ refused: a dessert as a main
+  ✓ no order was stored for any refused basket
+  ✓ the refusal sentence: "Some Family Deal choices aren’t available. Please choose again."
+  ✓ Family Deal placed through /api/orders/submit (12 picks)
+  ✓ stored: every pick under its own key ("0", "0.01" … "3.03")
+  ✓ stored: priced as the deal (£48.99), as today
+  ✓ stock counts every pick: Mozzarella fritta 40 → 38 (two picks)
+  ✓ the customer confirmation email (captured, not sent) lists "Family Deal: 2× Buscaiola, Carbonara, Caprese Panini, 2× Chips, 2× Mozzarella fritta, 2× Coca-cola, Fanta, Sprite"
+  · outbound requests answered here (never sent): api.brevo.com
+  ✓ Party Job placed through /api/orders/submit (25 picks)
+
+── 3 · Add order (dashboard), an edit, a refund ────────────────────────────────────────────────────────
+  ✓ Share for Two placed from Add order (dashboard "manual")
+  ✓ Add order refuses a tampered pick too (400 deal_pick_invalid, kitchen sentence)
+  ✓ "Old Style Duo" (converted) with the right picks is accepted, positional keys "0", "1" as always
+  ✓ deals-1b: a TAMPERED pick on "Old Style Duo" (Carbonara in its Pizza slot) is refused from Add order — 400 deal_pick_invalid
+  ✓ …and from the customer page (an extra pick on it) — 400 deal_pick_invalid, nothing stored
+  ✓ the "Old Style Duo" order is stored with its two positional picks
+  ✓ stock counts every pick: Cannoli 60 → 50 (ten), Mozzarella fritta 38 → 37 (one)
+  ✓ an edit swaps one pick (second drink Fanta → Coca-cola) and keeps the other five
+  ✓ an edit that changes a pick to a dish outside its slot is refused (deal_pick_invalid)
+  ✓ a refund on the Family Deal order (paid cash, £5 counter refund)
+
+── 4 · capacity and till records count every pick ──────────────────────────────────────────────────────
+  ✓ the Family Deal's stored picks are the twelve dishes (what stock, option stock and capacity count — one per pick)
+  ✓ capacity: the app's own line reader (normaliseOrderLines, which feeds slot capacity) counts Party Job as 25 units, 10 of them pizza
+  ✓ till_sealed_lines copies the deal's slots object whole (every pick key is carried into the till record)
+
+── 5 · the printed ticket, from the stored rows ────────────────────────────────────────────────────────
+  ✓ ticket: "  - 2x Buscaiola", "  - Carbonara", "  - 2x Chips", "  - 2x Mozzarella fritta", "  - 2x Coca-cola"
+  ✓ ticket: the note stays on its own pick ("extra parmesan please" under Carbonara)
+  ✓ ticket: Party Job prints "  - 10x Cannoli"
+  ✓ ticket: the "Old Style Duo" order (positional keys) prints as before ("  - Cantanapoli", "  - Sprite", its note)
+
+deals-1 live: 47 passed, 0 failed

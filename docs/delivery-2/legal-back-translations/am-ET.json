@@ -1,0 +1,35 @@
+{
+  "locale": "am-ET",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**የማድረሻ አድራሻዎች።** አንድ የምግብ መኪና ወደ እርስዎ ያደርስ እንደሆነ ለማረጋገጥ፣ ያስገቡትን ፖስትኮድ ወይም አድራሻ — ስለ እርስዎ ሌላ ምንም ነገር ሳይሆን — ወደ መፈለጊያ አገልግሎት እንልካለን፤ በዩኬ postcodes.io፣ በሌሎች ቦታዎች Google። አገልግሎቱ የሚመልሰውን አካባቢ የምንጠቀመው በምግብ መኪናው የማድረሻ ክልል ውስጥ መሆንዎን ለማወቅ ብቻ ነው።",
+      "back": "Delivery addresses. To check whether a food truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service; in the UK postcodes.io, in other places Google. We use the location the service returns only to know whether you are within the food truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | ከዩኬ ውጭ የማድረሻ ፖስትኮድን ወይም አድራሻን አካባቢ ማግኘት (ፖስትኮዱን ወይም አድራሻውን ብቻ) | ዩናይትድ ስቴትስ |",
+      "back": "| Google (Geocoding) | Finding the location of a delivery postcode or address outside the UK (only the postcode or the address) | United States |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "በዩናይትድ ስቴትስ የሚገኙ የGoogle አገልግሎቶችን የሚጠቀሙት የሜኑ ይዘት ማውጣት፣ የWhatsApp ራስ-ሰር ምላሾችና ከዩኬ ውጭ የማድረሻ አድራሻዎችን ማረጋገጥ",
+      "back": "menu content extraction, WhatsApp automatic replies and checking delivery addresses outside the UK, which use Google services located in the United States"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **በGoogle በኩል የተገኙ የማድረሻ አካባቢዎች** (ከዩኬ ውጭ፦ የማድረሻ አድራሻ አካባቢና ከምግብ መኪናው ያለው ርቀት)፦ ከትዕዛዙ በ30 ቀናት ውስጥ ይሰረዛሉ።",
+      "back": "- Delivery locations found through Google (outside the UK: the location of a delivery address and its distance from the food truck): deleted within 30 days of the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrab ከዩኬ ውጭ ያሉ የማድረሻ አድራሻዎችን ለማረጋገጥ የGoogle ካርታዎች ባህሪያትንና ይዘትን ይጠቀማል። አጠቃቀማቸው በ[Google ካርታዎች የአገልግሎት ውል](https://maps.google.com/help/terms_maps/) እና በ[Google የግላዊነት መመሪያ](https://policies.google.com/privacy) የሚመራ ነው።",
+      "back": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is governed by [the Google Maps Terms of Service] and [the Google Privacy Policy]."
+    }
+  ]
+}

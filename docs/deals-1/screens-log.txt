@@ -1,0 +1,60 @@
+
+── Manage › Menu › Deals · 1440 px ─────────────────────────────────────────────────────────────────────
+  ✓ the deal cards read "4 Pizza, Pasta or Panini", "2 Sides › Chips", "10 Desserts › Cannoli"
+  ✓ Family Deal editor: slot buttons "Pizza, Pasta or Panini ▾", "Sides › Chips ▾", "Sides › Mozzarella fritta ▾", "Drinks ▾" with 4 · 2 · 2 · 4
+  ✓ the unused slots read "— Not used —" with a greyed stepper
+  ✓ the "How many" column heading
+  ✓ summary: "Customers choose 10 items and get 2 included: 4 Pizza, Pasta or Panini · 2 Mozzarella fritta · 4 Drinks · 2 Chips included"
+  ✓ panel: "Slot 2 – what can they choose?", the help line, "Shows as: Sides › Chips", "Done"
+  ✓ ticking the whole category: "all" beside Sides, "Shows as: Sides"
+  ✓ two categories: "Shows as: Pizza or Sides"
+  ✓ stepper: + makes slot 2 three, the summary follows ("Customers choose 13 items: 4 Pizza, Pasta or Panini · 3 Pizza or Sides · 2 Mozzarella fritta · 4 Drinks")
+  ✓ "Old Style Duo" (converted) opens as "Pizza ▾ 1", "Drinks ▾ 1" — its choices, whole categories
+  ✓ Manage: no page errors
+
+── customer · 390 px (iPhone 13) ───────────────────────────────────────────────────────────────────────
+  ✓ customer: the fixture's fixed slot reads "Garlic bread × 2" with an "Included" pill — no picker, no counter, no tick
+  ✓ customer: Apply waits only for the pizza
+  ✓ customer: one pizza picked → "Apply deal · £9.99" enabled (the Included slot counts as complete)
+  ✓ progress: mains "0 of 4"
+  ✓ four pickers "Choose 1 of 4…" … "Choose 4 of 4…"
+  ✓ Apply is disabled with no mains chosen
+  ✓ partial picks: "2 of 4" and Apply still disabled
+  ✓ every pick made: "4 of 4 ✓" and "Apply deal · £48.99" enabled
+  ✓ the deal sits under its card: "Margherita × 2", "Chips × 2" … (repeats grouped)
+  ✓ basket prefill: the two mains are the basket's Carbonara and Lasagne
+  ✓ Share for Two complete: "Apply deal · £25.99"
+  ✓ Italian Job: slot labels "Pizza, Pasta or Panini", "Sides", "Drinks", "Desserts"
+  ✓ Italian Job complete: "Apply deal · £20.99"
+  ✓ Party Job: ten main pickers, five side pickers (and "Cannoli × 10 Included" while Cannoli is one dish)
+  ✓ the basket / checkout lists the Family Deal's picks grouped ("Margherita × 2")
+  ✓ customer: no page errors
+
+── Add order · 1440 px ─────────────────────────────────────────────────────────────────────────────────
+  ✓ the deal list chips: "4 Pizza, Pasta or Panini", "2 Sides › Chips", "10 Desserts › Cannoli"
+  ✓ deals-1b: "Old Style Duo" shows the same chips as every deal ("1 Pizza", "1 Drinks"), no uppercase slug chips ("PIZZA" / "DRINKS")
+  ✓ Add order: the fixture's fixed slot reads "Garlic bread × 2" with an "Included" pill — no picker, no counter, no tick
+  ✓ Add order: Apply waits only for the pizza (taken from the basket here)
+  ✓ Add order: one pizza picked → "Apply deal · £9.99" enabled (the Included slot counts as complete)
+  ✓ Add order prefill: the two basket Margherita take the first two mains
+  ✓ Apply disabled until every pick is made
+  ✓ Add order: complete → "Apply deal · £48.99" enabled
+  ✓ the Add order basket shows the deal grouped ("Margherita × 2", "Chips × 2")
+  ✓ Add order: no page errors
+
+── dashboard · 1440 px (the live run's orders) ─────────────────────────────────────────────────────────
+  ✓ dashboard card: "2× Buscaiola"-style grouped picks, "2× Chips", the note on Carbonara
+  ✓ Party Job card: "10× Cannoli" and the ten mains grouped ("4× …", "3× …", "3× …")
+  ✓ an old order's card (positional keys): one "1×" line per slot and its note, exactly as before (HEAD printed "1× {dish}")
+  ✓ dashboard: no page errors
+
+── kitchen · Full and Cook ─────────────────────────────────────────────────────────────────────────────
+  ✓ KDS Full: Cannoli counted 10 (grouped), Chips grouped
+  ✓ KDS window: no page errors
+  ✓ KDS Cook: Cannoli counted 10 (grouped), Chips grouped
+  ✓ KDS cook: no page errors
+  ✓ the fixture deal is gone again
+  ✓ nothing was written by the screens (every write answered here)
+
+not sent (answered here): ["/api/heartbeat","/api/stripe/connect","/api/heartbeat","/api/stripe/connect","/api/manage/billing","/api/manage/billing","/api/event-types","/api/event-types","/api/manage","/api/ping","/api/heartbeat","/api/ping","/api/event-types","/api/event-types","/api/event-types","/api/manage","/api/ping","/api/heartbeat","/api/ping","/api/event-types","/api/heartbeat","/api/heartbeat","/api/ping","/api/heartbeat","/api/ping","/api/heartbeat","/api/heartbeat","/api/ping","/api/heartbeat","/api/ping","/api/ping","/api/heartbeat","/api/ping","/api/heartbeat","/api/ping","/api/ping","/api/heartbeat","/api/ping","/api/heartbeat","/api/ping","/api/ping","/api/heartbeat","/api/ping","/api/heartbeat","/api/ping"]
+deals-1 screens: 47 passed, 0 failed · 27 shots

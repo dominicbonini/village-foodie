@@ -1,0 +1,47 @@
+{
+  "locale": "ru-KZ",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Для заказа с доставкой нужен номер телефона.",
+      "back": "For an order with delivery a phone number is needed."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Для заказа с доставкой: Ваш адрес доставки и любое примечание для курьера.",
+      "back": "- For an order with delivery: your delivery address and any note for the courier (delivery driver)."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "время получения или доставки и сумму",
+      "back": "the collection or delivery time and the amount"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Почтовые индексы для доставки.** Чтобы проверить, доставляет ли фудтрак заказы к Вам, мы отправляем введённый Вами почтовый индекс — и больше ничего о Вас — в postcodes.io, сервис поиска почтовых индексов, которым управляет компания Ideal Postcodes на основе данных Office for National Statistics (Управления национальной статистики Великобритании); сервис возвращает местоположение индекса. Мы используем это местоположение только для того, чтобы определить, находитесь ли Вы в зоне доставки фудтрака.",
+      "back": "**Postcodes for delivery.** To check whether a food truck delivers orders to you, we send the postcode you entered — and nothing more about you — to postcodes.io, a postcode lookup service run by the company Ideal Postcodes on the basis of data from the Office for National Statistics (the Office for National Statistics of Great Britain); the service returns the postcode's location. We use this location only to determine whether you are in the food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Определение местоположения почтового индекса, чтобы проверить, доставляет ли фудтрак заказы по этому адресу (только почтовый индекс) | Великобритания / Европейский союз |",
+      "back": "| postcodes.io (Ideal Postcodes) | Determining the location of a postcode, to check whether a food truck delivers orders to that address (only the postcode) | Great Britain / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "имя, адрес электронной почты и телефон клиента, адрес доставки и примечание для курьера, если они есть, а также любые примечания к заказу",
+      "back": "the customer's name, email address and phone, the delivery address and note for the courier, if there are any, as well as any notes on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep",
+      "translation": "имена, контактные данные, адреса доставки и примечания его клиентов",
+      "back": "the names, contact details, delivery addresses and notes of its customers"
+    }
+  ]
+}

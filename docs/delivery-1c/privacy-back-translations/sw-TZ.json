@@ -1,0 +1,47 @@
+{
+  "locale": "sw-TZ",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Namba ya simu inahitajika kwa oda ya kuletewa.",
+      "back": "A phone number is required for an order to be delivered [to you]."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Kwa oda ya kuletewa: anwani yako ya kuletewa oda na maelezo yoyote kwa dereva.",
+      "back": "- For a delivered order: your address for having the order delivered and any notes for the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "muda wa kuchukua au kuletewa oda",
+      "back": "the time of collecting or having the order delivered"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Postikodi za kuletewa oda.** Ili kuangalia kama food truck inaleta oda hadi ulipo, tunatuma postikodi unayoweka — na hakuna kingine chochote kukuhusu — kwa postcodes.io, huduma ya kutafuta postikodi inayoendeshwa na Ideal Postcodes kwa kutumia data za Ofisi ya Taifa ya Takwimu ya Uingereza (Office for National Statistics), ambayo hurejesha mahali postikodi hiyo ilipo. Tunatumia mahali hapo tu kubaini kama uko ndani ya eneo ambalo food truck hiyo inaleta oda.",
+      "back": "**Postcodes for delivered orders.** To check whether a food truck brings orders to where you are, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using data of the United Kingdom's National Office of Statistics (Office for National Statistics), which returns where that postcode is located. We use that location only to determine whether you are within the area to which that food truck delivers orders."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Kupata mahali postikodi ilipo, ili kuangalia kama food truck inaleta oda huko (postikodi pekee) | Uingereza / Umoja wa Ulaya |",
+      "back": "| postcodes.io (Ideal Postcodes) | Finding where a postcode is located, to check whether a food truck delivers orders there (the postcode only) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "jina, barua pepe na simu ya mteja, anwani yoyote ya kuletewa oda na maelezo kwa dereva, pamoja na maelezo yoyote kwenye oda",
+      "back": "the customer's name, email and phone, any order-delivery address and notes for the driver, together with any notes on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes",
+      "translation": "majina, taarifa za mawasiliano, anwani za kuletewa oda na maelezo ya wateja wake",
+      "back": "the names, contact details, order-delivery addresses and notes of its customers"
+    }
+  ]
+}

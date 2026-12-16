@@ -1,0 +1,47 @@
+{
+  "locale": "ca-AD",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Per a una comanda amb lliurament a domicili cal un número de telèfon.",
+      "back": "For an order with home delivery a phone number is needed."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Per a una comanda amb lliurament a domicili: l’adreça de lliurament i qualsevol nota per al repartidor.",
+      "back": "- For an order with home delivery: the delivery address and any note for the delivery driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time, and the amount.",
+      "translation": "l’hora de recollida o de lliurament i l’import",
+      "back": "the collection or delivery time and the amount"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Codis postals per al lliurament.** Per comprovar si un food truck fa lliuraments on ets, enviem el codi postal que introdueixes — i res més sobre tu — a postcodes.io, un servei de cerca de codis postals gestionat per Ideal Postcodes amb dades de l’Office for National Statistics, que retorna la ubicació del codi postal. Només utilitzem aquesta ubicació per saber si ets dins de l’àrea de lliurament del food truck.",
+      "back": "**Postcodes for delivery.** To check whether a food truck makes deliveries where you are, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes with data from the Office for National Statistics, which returns the postcode's location. We only use this location to know whether you are within the food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Trobar la ubicació d’un codi postal, per comprovar si un food truck hi fa lliuraments (només el codi postal) | Regne Unit / Unió Europea |",
+      "back": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a food truck makes deliveries there (only the postcode) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "el nom, el correu electrònic i el telèfon del client, qualsevol adreça de lliurament i nota per al repartidor, i qualsevol",
+      "back": "the customer's name, email and phone, any delivery address and note for the delivery driver, and any [note on the order]"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "els noms, les dades de contacte, les adreces de lliurament i les notes dels seus clients",
+      "back": "the names, the contact details, the delivery addresses and the notes of its customers"
+    }
+  ]
+}

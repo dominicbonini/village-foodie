@@ -1,0 +1,47 @@
+{
+  "locale": "is-IS",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Símanúmer er nauðsynlegt fyrir pöntun með heimsendingu.",
+      "back": "A phone number is necessary for an order with home delivery."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Fyrir pöntun með heimsendingu: heimilisfanginu sem senda á til og athugasemdum til bílstjórans, ef einhverjar eru.",
+      "back": "- For an order with home delivery: the address to be delivered to and notes to the driver, if any."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "afhendingar- eða heimsendingartímanum",
+      "back": "the handover (collection) or home-delivery time"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Póstnúmer fyrir heimsendingu.** Til að kanna hvort matarvagn sendi heim til þín sendum við póstnúmerið sem þú slærð inn — og ekkert annað um þig — til postcodes.io, póstnúmeraleitarþjónustu sem Ideal Postcodes rekur með gögnum frá bresku hagstofunni (Office for National Statistics) og skilar staðsetningu póstnúmersins. Við notum þá staðsetningu eingöngu til að finna út hvort þú sért innan heimsendingarsvæðis matarvagnsins.",
+      "back": "**Postcodes for home delivery.** To check whether a food truck delivers to your home, we send the postcode you type in — and nothing else about you — to postcodes.io, a postcode lookup service that Ideal Postcodes runs with data from the British statistics office (Office for National Statistics) and that returns the postcode's location. We use that location only to find out whether you are within the food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Finnur staðsetningu póstnúmers, til að kanna hvort matarvagn sendi þangað (aðeins póstnúmerið) | Bretland / Evrópusambandið |",
+      "back": "| postcodes.io (Ideal Postcodes) | Finds a postcode's location, to check whether a food truck delivers there (only the postcode) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "nafn, netfang og símanúmer viðskiptavinarins, heimsendingarheimilisfang og athugasemd til bílstjóra, ef við á, ásamt athugasemdum við pöntunina",
+      "back": "the customer's name, email address and phone number, delivery address and note to the driver, where applicable, together with notes on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep",
+      "translation": "nöfn, samskiptaupplýsingar, heimsendingarheimilisföng og athugasemdir viðskiptavina hans",
+      "back": "names, contact details, delivery addresses and notes of his customers"
+    }
+  ]
+}

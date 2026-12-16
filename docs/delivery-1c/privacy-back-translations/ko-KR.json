@@ -1,0 +1,47 @@
+{
+  "locale": "ko-KR",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "배달 주문에는 전화번호가 필요합니다.",
+      "back": "A phone number is required for a delivery order."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- 배달 주문의 경우: 귀하의 배달 주소 및 배달 기사에게 남기는 메모.",
+      "back": "- In the case of a delivery order: your delivery address and the memo left for the delivery driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "픽업 또는 배달 시간",
+      "back": "pickup or delivery time"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**배달용 우편번호.** 당사는 푸드트럭이 귀하가 계신 곳까지 배달하는지 확인하기 위하여, 귀하가 입력한 우편번호를 귀하에 관한 다른 정보는 일절 포함하지 않고 postcodes.io에 전송합니다. 이 서비스는 Ideal Postcodes가 영국 통계청(Office for National Statistics)의 데이터를 이용하여 운영하는 우편번호 조회 서비스로, 해당 우편번호의 위치를 반환합니다. 당사는 그 위치를 귀하가 푸드트럭의 배달 지역 안에 계신지 판단하는 데에만 이용합니다.",
+      "back": "**Postcodes for delivery.** To check whether the food truck delivers to where you are, we send the postcode you entered to postcodes.io, without including any other information about you whatsoever. This service is a postcode lookup service operated by Ideal Postcodes using data from the UK Office for National Statistics (Office for National Statistics), and it returns the location of that postcode. We use that location only to judge whether you are within the food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | 푸드트럭이 해당 지역으로 배달하는지 확인하기 위한 우편번호 위치 조회(우편번호만 해당) | 영국 / 유럽연합 |",
+      "back": "| postcodes.io (Ideal Postcodes) | Looking up a postcode's location to check whether the food truck delivers to that area (postcode only) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "고객의 이름, 이메일 및 전화번호, 배달 주소 및 배달 기사에게 남긴 메모(있는 경우)와 주문에 기재된 메모",
+      "back": "the customer's name, email and phone number, the delivery address and memo left for the delivery driver (if any), and memos written on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep",
+      "translation": "해당 사업자 고객의 이름, 연락처, 배달 주소 및 메모도",
+      "back": "that operator's customers' names, contact details, delivery addresses and memos too"
+    }
+  ]
+}

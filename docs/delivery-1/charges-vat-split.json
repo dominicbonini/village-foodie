@@ -1,0 +1,40 @@
+{
+  "foodMinor": 1800,
+  "taxMinor": 0,
+  "tipMinor": 0,
+  "serviceFeeMinor": 0,
+  "cardSurchargeMinor": 0,
+  "totalMinor": 2100,
+  "snapshot": {
+    "food_minor": 1800,
+    "tax_minor": 0,
+    "tax_rate_milli": 20000,
+    "tax_inclusive": true,
+    "tax_label": "VAT",
+    "tip_minor": 0,
+    "tip_pct_bps": null,
+    "service_fee_minor": 0,
+    "service_fee_recipient": null,
+    "card_surcharge_minor": 0,
+    "card_funding": null,
+    "card_fee_payer": "truck",
+    "application_fee_minor": null,
+    "tax_breakdown": [
+      {
+        "rate_milli": 0,
+        "food_minor": 600,
+        "gross_minor": 700,
+        "net_minor": 700,
+        "tax_minor": 0
+      },
+      {
+        "rate_milli": 20000,
+        "food_minor": 1200,
+        "gross_minor": 1400,
+        "net_minor": 1167,
+        "tax_minor": 233
+      }
+    ],
+    "delivery_fee_minor": 300
+  }
+}

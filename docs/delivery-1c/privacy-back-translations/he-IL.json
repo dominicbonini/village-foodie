@@ -1,0 +1,47 @@
+{
+  "locale": "he-IL",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "להזמנה במשלוח נדרש מספר טלפון.",
+      "back": "For an order with delivery, a phone number is required."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- בהזמנה במשלוח: כתובת המשלוח שלכם וכל הערה לשליח.",
+      "back": "- In an order with delivery: your delivery address and any note for the courier."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "שעת האיסוף או המשלוח והסכום",
+      "back": "the collection or delivery time and the amount"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**מיקודים למשלוח.** כדי לבדוק אם פודטראק מבצע משלוחים אליכם, אנו שולחים את המיקוד שהזנתם — ולא שום מידע אחר עליכם — אל postcodes.io, שירות לאיתור מיקודים המופעל על ידי Ideal Postcodes על בסיס נתונים של הלשכה הלאומית לסטטיסטיקה של הממלכה המאוחדת (Office for National Statistics), אשר מחזיר את המיקום של המיקוד. אנו משתמשים במיקום זה רק כדי לקבוע אם אתם נמצאים באזור המשלוחים של הפודטראק.",
+      "back": "**Postcodes for delivery.** To check whether a food truck makes deliveries to you, we send the postcode you entered — and no other information about you — to postcodes.io, a service for locating postcodes operated by Ideal Postcodes on the basis of data from the national statistics bureau of the United Kingdom (Office for National Statistics), which returns the location of the postcode. We use this location only to determine whether you are in the food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | איתור המיקום של מיקוד, כדי לבדוק אם פודטראק מבצע משלוחים לשם (המיקוד בלבד) | הממלכה המאוחדת / האיחוד האירופי |",
+      "back": "| postcodes.io (Ideal Postcodes) | Locating the position of a postcode, to check whether a food truck makes deliveries there (the postcode only) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "שם הלקוח, כתובת הדוא״ל ומספר הטלפון שלו, כל כתובת משלוח והערה לשליח, וכל הערה בהזמנה",
+      "back": "the customer's name, his email address and phone number, any delivery address and note for the courier, and any note on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "את שמות לקוחותיו, את פרטי הקשר שלהם, את כתובות המשלוח שלהם ואת ההערות שלהם",
+      "back": "the names of its customers, their contact details, their delivery addresses and their notes"
+    }
+  ]
+}

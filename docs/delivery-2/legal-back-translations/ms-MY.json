@@ -1,0 +1,35 @@
+{
+  "locale": "ms-MY",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**Alamat penghantaran.** Untuk menyemak sama ada sesebuah trak membuat penghantaran kepada anda, kami menghantar poskod atau alamat yang anda masukkan — dan tiada maklumat lain tentang anda — kepada perkhidmatan carian: postcodes.io di UK, Google di tempat lain. Kami menggunakan lokasi yang dipulangkannya hanya untuk menentukan sama ada anda berada dalam kawasan penghantaran trak tersebut.",
+      "back": "**Delivery addresses.** To check whether a truck makes deliveries to you, we send the postcode or address you enter -- and no other information about you -- to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to determine whether you are within that truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | Mencari lokasi sesuatu poskod atau alamat penghantaran, di luar UK (poskod atau alamat sahaja) | Amerika Syarikat |",
+      "back": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (postcode or address only) | United States |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "pengekstrakan menu, balasan automatik WhatsApp dan semakan alamat penghantaran di luar UK, yang menggunakan perkhidmatan Google di Amerika Syarikat",
+      "back": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Lokasi penghantaran yang diperoleh melalui Google** (di luar UK: lokasi sesuatu alamat penghantaran dan jaraknya dari trak): dipadam dalam tempoh 30 hari selepas pesanan.",
+      "back": "- **Delivery locations obtained through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days after the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrab menggunakan ciri dan kandungan Google Maps untuk menyemak alamat penghantaran di luar UK. Penggunaannya tertakluk pada [Syarat Perkhidmatan Google Maps](https://maps.google.com/help/terms_maps/) dan [Dasar Privasi Google](https://policies.google.com/privacy).",
+      "back": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service] and [Google Privacy Policy]."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+
+── parity — the live /uk is the preview with its defaults (approved arrangement), 1440 and 390, reduced motion 
+  ✓ live /uk at 1440: 200, no page error
+  ✓ preview /dev/landing-preview at 1440: 200, no page error
+  ✓ 1440: the same blocks in the same order (header[header] · section#hero · section#feature-strip · section#ordering · section · section#more · section#getting-going · section · section#testimonial · section#pricing · section#try · footer[new-footer])
+  ✓ 1440: the order is the approved one — new header first, new footer last, no frame header/footer
+  ✓ 1440: full-page pixels — live vs preview, 1440×8671, 0.000% differ (≤ 0.5%)
+  ✓ live /uk at 390: 200, no page error
+  ✓ preview /dev/landing-preview at 390: 200, no page error
+  ✓ 390: the same blocks in the same order (header[header] · section#hero · section#feature-strip · section#ordering · section · section#more · section#getting-going · section · section#testimonial · section#pricing · section#try · footer[new-footer])
+  ✓ 390: the order is the approved one — new header first, new footer last, no frame header/footer
+  ✓ 390: full-page pixels — live vs preview, 390×10235, 0.000% differ (≤ 0.5%)
+
+── hero animation — runs on /uk (motion allowed) ───────────────────────────────────────────────────────
+  ✓ 1440: the hero plays (data-phase null@0.0s → go@0.6s); its pixels change while it plays (1.22%, 2.26%, 0.33%)
+  ✓ 390: the hero plays (data-phase null@0.0s → go@0.6s); its pixels change while it plays (2.45%, 4.39%, 1.06%)
+
+── the upload-menu pop-up opens from the new landing ───────────────────────────────────────────────────
+  ✓ 1440, header "Try free": the pop-up opens ("Upload your menu", a file picker: 1), Escape closes it; no page error
+  ✓ 1440, hero "Upload my menu →": the pop-up opens ("Upload your menu", a file picker: 1), Escape closes it; no page error
+  ✓ 390, hero "Upload my menu →": the pop-up opens ("Upload your menu", a file picker: 1), Escape closes it; no page error
+
+── the plan prices show (GB) ───────────────────────────────────────────────────────────────────────────
+  ✓ 1440: #pricing shows £ prices (£0, £29, £4, £69, £2, £8)
+  ✓ 390: #pricing shows £ prices (£0, £29, £4, £69, £2, £8)
+
+── another country — /fr ───────────────────────────────────────────────────────────────────────────────
+  ✓ /fr: 200, lang fr-FR, the new header and footer, h1 "Le logiciel de commande en ligne pensé pour les food trucks.", no page error
+
+── SEO and metadata — /uk ──────────────────────────────────────────────────────────────────────────────
+  ✓ one h1 (1); title "Food truck & mobile catering ordering system — HatchGrab UK"; description present; robots "index, follow"
+  ✓ JSON-LD: one block, parseable, with Organization, WebSite, SoftwareApplication and Offers ("@type":"Organization", "@type":"WebSite", "@type":"SoftwareApplication", "@type":"Offer")
+  ✓ canonical https://www.hatchgrab.com/uk; 107 hreflang links incl. x-default
+  ✓ title as the deployed /uk
+  ✓ description as the deployed /uk
+  ✓ robots as the deployed /uk
+  ✓ canonical as the deployed /uk
+  ✓ hreflang as the deployed /uk (107)
+  ✓ Open Graph and Twitter tags as the deployed /uk (differs only in the share card's version: og:image=/logos/hatchgrab-share-card.png?v=4 | twitter:image=/logos/hatchgrab-share-card.png?v=4 | deployed: og:image=/logos/hatchgrab-share-card.png | deployed: twitter:image=/logos/hatchgrab-share-card.png)
+  ✓ JSON-LD identical to the deployed /uk's (a difference is listed — branch data such as plan words, not structure)
+
+── analytics — PostHog still starts after idle on /uk ──────────────────────────────────────────────────
+  ✓ /uk: the providers module (PostHog) is fetched after load (3 request(s))
+
+── every marketing page the frame serves (GB) — the new header and footer, 1440 and 390 ────────────────
+  ✓ /uk/features at 1440: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /uk/features at 390: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /uk/faq at 1440: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /uk/faq at 390: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /uk/compare at 1440: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /uk/compare at 390: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /uk/comparison/food-truck-ordering-system at 1440: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /uk/comparison/food-truck-ordering-system at 390: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /about at 1440: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /about at 390: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /contact at 1440: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /contact at 390: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /terms at 1440: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /terms at 390: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /privacy at 1440: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /privacy at 390: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /country-terms at 1440: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /country-terms at 390: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /uk/terms at 1440: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /uk/terms at 390: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /uk/privacy at 1440: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+  ✓ /uk/privacy at 390: 200; new header true, new footer true, old nav 0, old footer 0; no sideways scroll; no page error
+
+── links between the pages, the logo, the phone menu, the language switcher, the header pop-up ─────────
+  ✓ header "Features" (1440): /uk/faq → /uk/features
+  ✓ header "Help" (1440): /uk/features → /uk/faq
+  ✓ header "Pricing" → the landing's pricing (1440): /about → /uk#pricing
+  ✓ the logo goes home (1440): /uk/compare → /uk
+  ✓ the logo goes home (390): /terms → /uk
+  ✓ the phone menu → "Help" (390): /uk/features → /uk/faq
+  ✓ the new footer's "Features" link (1440): /contact → /uk/features
+  ✓ 1440: the footer's country menu opens and France → /fr/features (lang fr-FR, the new header)
+  ✓ 390: the footer's country menu opens and France → /fr/features (lang fr-FR, the new header)
+  ✓ /uk/features at 1440: the header's "Try free" opens the upload pop-up
+  ✓ /uk/faq at 1440: the header's "Try free" opens the upload pop-up
+  ✓ /uk/compare at 1440: the header's "Try free" opens the upload pop-up
+  ✓ /contact at 1440: the header's "Try free" opens the upload pop-up
+  ✓ /uk/features at 390: the header's "Try free" opens the upload pop-up
+  ✓ /uk/compare: the calculator's "Upload my menu →" opens the live demo pop-up (DemoModal)
+
+── excluded — the app's own pages keep their own chrome ────────────────────────────────────────────────
+  ✓ truck page /trucks/test-kitchen (→ /trucks/test-kitchen, 200): no new header, footer or new-look class
+  ✓ truck order page /trucks/test-kitchen/order (→ /trucks/test-kitchen/order, 200): no new header, footer or new-look class
+  ✓ sign-in /login (→ /login, 200): no new header, footer or new-look class
+  ✓ dashboard (signed out → sign-in) /dashboard (→ /login, 200): no new header, footer or new-look class
+  ✓ kitchen screen (signed out → sign-in) /kds/abc123 (→ /login, 200): no new header, footer or new-look class
+
+release-17 screens: 71 passed, 0 failed

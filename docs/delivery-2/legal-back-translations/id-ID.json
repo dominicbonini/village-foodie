@@ -1,0 +1,35 @@
+{
+  "locale": "id-ID",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**Alamat pengantaran.** Untuk memeriksa apakah sebuah food truck melakukan pengantaran ke tempat Anda, kami mengirimkan kode pos atau alamat yang Anda masukkan — dan tidak ada informasi lain apa pun tentang Anda — ke layanan pencarian: postcodes.io di Britania Raya, Google di tempat lain. Kami menggunakan lokasi yang diberikan layanan tersebut hanya untuk menentukan apakah Anda berada di dalam area pengantaran food truck tersebut.",
+      "back": "**Delivery addresses.** To check whether a food truck delivers to your place, we send the postcode or address you enter -- and no other information whatsoever about you -- to a lookup service: postcodes.io in Great Britain, Google elsewhere. We use the location provided by that service only to determine whether you are inside that food truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | Menemukan lokasi suatu kode pos atau alamat pengantaran, di luar Britania Raya (hanya kode pos atau alamatnya) | Amerika Serikat |",
+      "back": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside Great Britain (only the postcode or address) | United States |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "ekstraksi menu, balasan otomatis WhatsApp, dan pemeriksaan alamat pengantaran di luar Britania Raya, yang menggunakan layanan Google di Amerika Serikat",
+      "back": "menu extraction, WhatsApp automatic replies, and delivery address checks outside Great Britain, which use Google services in the United States"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Lokasi pengantaran yang ditemukan melalui Google** (di luar Britania Raya: lokasi alamat pengantaran dan jaraknya dari food truck): dihapus dalam waktu 30 hari setelah pesanan.",
+      "back": "- **Delivery locations found through Google** (outside Great Britain: the location of the delivery address and its distance from the food truck): deleted within 30 days after the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrab menggunakan fitur dan konten Google Maps untuk memeriksa alamat pengantaran di luar Britania Raya. Penggunaannya tunduk pada [Persyaratan Layanan Google Maps](https://maps.google.com/help/terms_maps/) dan [Kebijakan Privasi Google](https://policies.google.com/privacy).",
+      "back": "- HatchGrab uses Google Maps features and content to check delivery addresses outside Great Britain. Their use is subject to the [Google Maps Terms of Service] and [Google Privacy Policy]."
+    }
+  ]
+}

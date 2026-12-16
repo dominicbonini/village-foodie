@@ -1,0 +1,47 @@
+{
+  "locale": "az-AZ",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Çatdırılma sifarişi üçün telefon nömrəsi tələb olunur.",
+      "back": "For a delivery order a phone number is required."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Çatdırılma sifarişi üçün: çatdırılma ünvanınız və sürücü üçün istənilən qeyd.",
+      "back": "- For a delivery order: your delivery address and any note for the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time, and the amount.",
+      "translation": "götürmə və ya çatdırılma vaxtı və məbləğ",
+      "back": "the collection or delivery time and the amount"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Çatdırılma üçün poçt indeksləri.** Food truck-ın sizə çatdırılma edib-etmədiyini yoxlamaq üçün daxil etdiyiniz poçt indeksini — və sizin haqqınızda başqa heç nəyi — postcodes.io-ya göndəririk; bu, Ideal Postcodes tərəfindən Office for National Statistics (Milli Statistika İdarəsi) məlumatlarından istifadə etməklə idarə olunan və poçt indeksinin yerini qaytaran poçt indeksi axtarışı xidmətidir. Həmin yerdən yalnız food truck-ın çatdırılma ərazisində olub-olmadığınızı müəyyən etmək üçün istifadə edirik.",
+      "back": "**Postcodes for delivery.** To check whether the food truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io; this is a postcode lookup service run by Ideal Postcodes using data of the Office for National Statistics (National Statistics Office) and returning the postcode's location. We use that location only to determine whether you are in the food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Poçt indeksinin yerinin müəyyən edilməsi, food truck-ın ora çatdırılma edib-etmədiyini yoxlamaq üçün (yalnız poçt indeksi) | Birləşmiş Krallıq / Avropa İttifaqı |",
+      "back": "| postcodes.io (Ideal Postcodes) | Determining the postcode's location, to check whether the food truck delivers there (only the postcode) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "müştərinin adı, e-poçtu və telefonu, istənilən çatdırılma ünvanı və sürücü üçün qeyd, həmçinin sifarişdəki",
+      "back": "the customer's name, email and phone, any delivery address and note for the driver, as well as [any notes] on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "müştərilərinin adlarını, əlaqə məlumatlarını, çatdırılma ünvanlarını və qeydlərini",
+      "back": "[its] customers' names, contact details, delivery addresses and notes"
+    }
+  ]
+}

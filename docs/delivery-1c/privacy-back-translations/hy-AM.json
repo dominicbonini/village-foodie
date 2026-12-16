@@ -1,0 +1,47 @@
+{
+  "locale": "hy-AM",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Առաքմամբ պատվերի համար անհրաժեշտ է հեռախոսահամար։",
+      "back": "For an order with delivery a phone number is necessary."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Առաքմամբ պատվերի դեպքում՝ ձեր առաքման հասցեն և վարորդի համար թողած ցանկացած նշում։",
+      "back": "- In the case of an order with delivery: your delivery address and any note left for the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "վերցնելու կամ առաքման ժամը",
+      "back": "the time of collecting or of delivery"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Առաքման փոստային ինդեքսներ։** Ստուգելու համար, թե արդյոք ֆուդթրաքն առաքում է ձեզ մոտ, մենք ձեր մուտքագրած փոստային ինդեքսը — և ձեր մասին ուրիշ ոչինչ — ուղարկում ենք postcodes.io ծառայությանը։ Այն փոստային ինդեքսների որոնման ծառայություն է, որը գործարկում է Ideal Postcodes ընկերությունը՝ օգտագործելով Ազգային վիճակագրության գրասենյակի (Office for National Statistics) տվյալները, և վերադարձնում է փոստային ինդեքսի գտնվելու վայրը։ Մենք այդ վայրն օգտագործում ենք միայն պարզելու համար, թե արդյոք դուք գտնվում եք ֆուդթրաքի առաքման տարածքում։",
+      "back": "**Delivery postcodes.** To check whether the food truck delivers near you, we send the postcode you entered — and nothing else about you — to the postcodes.io service. It is a postcode search service, operated by the company Ideal Postcodes using the data of the Office for National Statistics (Office for National Statistics), and it returns the postcode's location. We use that location only to find out whether you are in the food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Փոստային ինդեքսի գտնվելու վայրի որոշում՝ ստուգելու համար, թե արդյոք ֆուդթրաքն առաքում է այնտեղ (միայն փոստային ինդեքսը) | Միացյալ Թագավորություն / Եվրոպական միություն |",
+      "back": "| postcodes.io (Ideal Postcodes) | Determining a postcode's location, to check whether the food truck delivers there (the postcode only) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "հաճախորդի անունը, էլ. փոստը և հեռախոսը, առաքման ցանկացած հասցե և վարորդի համար թողած նշում, ինչպես նաև պատվերի ցանկացած նշում",
+      "back": "the customer's name, email and phone, any delivery address and note left for the driver, as well as any note on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep",
+      "translation": "անունները, կոնտակտային տվյալները, առաքման հասցեները և նշումները մեր պահած պատվերներից",
+      "back": "names, contact details, delivery addresses and notes from the orders we keep"
+    }
+  ]
+}

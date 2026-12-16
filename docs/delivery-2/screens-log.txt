@@ -1,0 +1,65 @@
+
+── customer · US · postcodeThenAddress · 390 px ────────────────────────────────────────────────────────
+  ✓ US: the menu offers Pickup / Delivery
+  · US postal label: Your ZIP code
+  ✓ US: the sheet asks for the zip ("Your ZIP code")
+  ✓ US: the result box
+  · US button: Delivery 10118 ▾
+  · US buttons before adding: Delivery 10118 ▾ | ⓘ Allergen info | COMBOS | PIZZA | DESSERTS | DRINKS | PASTA | PANINI | SIDES | Add | Add | Add | Add | Add | Add | Add | Add | Add | Add | Add | Add | Add | Add | Add | Add | Add | Add | Add | Add | Add
+  · US review button: count 1, enabled true; basket bar: (no minimum line)
+  · US checkout address box: 10118 Change House number and street* Apt, suite or building— optional City or town* State— optional ✓ We deliver to this address. Note for the driver— optional
+  ✓ US: the checkout re-checks the full address ("✓" line)
+  ✓ US: no postcode field at checkout for an address format
+  ✓ US: no page errors
+
+── customer · DE · postcodeThenAddress · 390 px ────────────────────────────────────────────────────────
+  ✓ DE: the menu offers Pickup / Delivery
+  · DE postal label: Ihre Postleitzahl
+  ✓ DE: the sheet asks for the postalCode ("Ihre Postleitzahl")
+  ✓ DE: the result box
+  · DE button: Lieferung 10117 ▾
+  · DE buttons before adding: Lieferung 10117 ▾ | ⓘ Allergeninformationen | MENÜS | PIZZA | DESSERTS | DRINKS | PASTA | PANINI | SIDES | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen | Hinzufügen
+  · DE review button: count 1, enabled true; basket bar: (no minimum line)
+  · DE checkout address box: 10117 Ändern Straße und Hausnummer* Wohnung oder Gebäude— optional Stadt oder Gemeinde* ✓ Wir liefern an diese Adresse. Hinweis für den Fahrer— optional
+  ✓ DE: the checkout re-checks the full address ("✓" line)
+  ✓ DE: no postcode field at checkout for an address format
+  ✓ DE: no page errors
+
+── customer · HK · address · 390 px ────────────────────────────────────────────────────────────────────
+  🔴 HK: the menu offers Pickup / Delivery
+      []
+
+── customer · AE · address · 390 px ────────────────────────────────────────────────────────────────────
+  ✓ AE: the menu offers Pickup / Delivery
+  ✓ AE: the sheet asks for the address — no postal code box
+  ✓ AE: the result box
+  ✓ AE: the result shows the address
+  · AE button: التوصيل Sheikh Mohammed bin Rashid Blvd ▾
+  · AE buttons before adding: التوصيل Sheikh Mohammed bin Rashid Blvd ▾ | ⓘ معلومات مسببات الحساسية | وجبات الكومبو | PIZZA | DESSERTS | DRINKS | PASTA | PANINI | SIDES | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة | إضافة
+  · AE review button: count 1, enabled true; basket bar: (no minimum line)
+  · AE checkout address box: Sheikh Mohammed bin Rashid Blvd, Downtown Dubai تغيير رقم المنزل والشارع* الشقة أو المبنى— اختياري المدينة أو القرية* الإمارة* اختر… أبوظبي عجمان الفجيرة الشارقة دبي رأس الخيمة أم القيوين ملاحظة للسائق— اختياري
+  ✓ AE: no postcode field at checkout for an address format
+  ✓ AE: no page errors
+
+── Manage › Settings › Delivery · Germany (km, de-DE) · 1440 px ────────────────────────────────────────
+  · countrySettings keys patched: distanceUnit km, locale de-DE, currency EUR (DE row distance_unit km)
+  · Manage card: LIEFERUNG Kunden können neben der Abholung auch Lieferung wählen. Lieferradius Luftlinie ab Ihrem Standort. Mit dem Auto ist es meist etwas weiter. km Liefergebühr Geben Sie 0 für kostenlose Lieferung ein. £ Andere Liefergebühr für Telefonbestellungen? Für Bestellungen, die Sie unter „Neue Bestellung“ aufnehmen. Kostenlose Lieferung ab Bestellungen ab diesem Essensbetrag. Leer lassen, um immer ein
+  ✓ Manage: the distance box reads 5 km (5000 m stored)
+  · Manage card (no key): LIEFERUNG Lieferung ist in Ihrem Land noch nicht verfügbar.
+  ✓ Manage, no key: "Delivery isn’t available in your country yet." (translated)
+  ✓ Manage: no page errors
+
+── Add order › Delivery · Germany (km) · 1440 px ───────────────────────────────────────────────────────
+  ✓ Add order: the Pickup / Delivery switch
+  · panel postcode placeholder: Postal code *
+  · panel result: ✓ In your area · 1.2 km
+  ✓ the result in km ("✓ In your area · 1.2 km")
+  · panel placeholders: ["Postal code *","House number and street *","Flat — optional","Town or city *","Note for the driver","Customer name *","Phone number *"]
+  ✓ panel: no page errors
+
+── the customer’s confirmation in German (rendered in-process, never sent) ─────────────────────────────
+  ✓ address in the German format: "Unter den Linden 1, Hinterhaus, 2. OG, 10117 Berlin"
+  ✓ the email is in German (no English delivery words)
+  · subject: Bestellung #27 eingegangen
+
+26/27

@@ -1,0 +1,35 @@
+{
+  "locale": "ja-JP",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**配達先の住所。** キッチンカーがお客様のところまで配達しているかを確認するため、当社は、お客様が入力した郵便番号または住所を、お客様に関するその他の情報を一切含めずに、検索サービス（英国では postcodes.io、それ以外の地域では Google）に送信します。当社は、そのサービスが返す位置情報を、お客様がキッチンカーの配達エリア内にいるかどうかを判断するためにのみ使用します。",
+      "back": "Delivery address. To check whether the food truck delivers to where you are, we send the postcode or address you entered, without any other information about you, to a lookup service (postcodes.io in the UK, Google in other regions). We use the location information that service returns only to determine whether you are within the food truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | 英国外における、配達先の郵便番号または住所の位置の特定（郵便番号または住所のみ） | 米国 |",
+      "back": "| Google (Geocoding) | Identifying the location of a delivery postcode or address, outside the UK (postcode or address only) | US |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "メニューの抽出、WhatsAppの自動返信および英国外の配達先住所の確認は米国のGoogleのサービスを利用し",
+      "back": "menu extraction, WhatsApp automatic replies and checking of delivery addresses outside the UK use Google's services in the US"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Googleを通じて特定された配達先の位置情報**（英国外：配達先住所の位置およびキッチンカーからの距離）：注文から30日以内に削除されます。",
+      "back": "- Delivery location information identified through Google (outside the UK: the location of the delivery address and the distance from the food truck): deleted within 30 days of the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrabは、英国外の配達先住所を確認するために、Google マップの機能およびコンテンツを使用しています。これらの使用には、[Google マップ利用規約](https://maps.google.com/help/terms_maps/)および[Google プライバシー ポリシー](https://policies.google.com/privacy)が適用されます。",
+      "back": "- HatchGrab uses the features and content of Google Maps to check delivery addresses outside the UK. [The Google Maps Terms of Use] and [the Google Privacy Policy] apply to their use."
+    }
+  ]
+}

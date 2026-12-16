@@ -1,0 +1,39 @@
+
+── 0 · test-truck only; the live trading trucks stay delivery off ──────────────────────────────────────
+  · event "delivery test (Dominic)" Wed Dec 16 2026 10:00:00–22:00:00 (open) at CO9 4PT; now 2026-12-16 17:05
+  · test-truck: delivery true, charge 200, free from 2500, minimum 1500, phone-order charge at start null
+  ✓ Pizzeria Gusto and Pizza Pasta Mondo On Tour: delivery_on false, no phone-order charge
+
+── 1 · Settings › Delivery: the phone-order charge (update_truck, the card's own save) ─────────────────
+  ✓ refused: -1 → 400 "Check this value."
+  ✓ refused: 1.5 → 400 "Check this value."
+  ✓ refused: "abc" → 400 "Check this value."
+  ✓ refused: 100000001 → 400 "Check this value."
+  ✓ switch on → saved 0 (free for phone orders)
+
+── 2 · phone delivery orders (Add order → /api/dashboard/action "manual") ──────────────────────────────
+  ✓ phone order with the phone-order charge at 0: placed (200); stored charge 0, not edited, source manual, total = food £11.50
+  ✓ staff path refuses a negative charge (-50) → 400 invalid
+  ✓ staff path refuses a fraction of a penny (12.5) → 400 invalid
+  ✓ staff path refuses a typo (£100,000.00) (10000000) → 400 invalid
+  ✓ staff path refuses a word ("free") → 400 invalid
+  ✓ no order stored for any refused charge
+  ✓ phone order with the charge edited to £3.50: placed (200); stored 350, edited, total = £15.00
+  ✓ email (rendered in-process, captured, never sent): the delivery line reads £3.50 and the total £15.00; no word "edited"
+
+── 3 · the dashboard and the ticket read the edited charge ─────────────────────────────────────────────
+  ✓ /api/dashboard: the edited order carries delivery_fee_minor 350 and delivery_fee_edited true; the free one 0
+  ✓ ticket text (80 mm): the edited order prints a delivery line of 3.50 and a total of 15.00; no word "edited"
+
+── 4 · online delivery (the checkout → /api/orders/submit) never uses the phone-order charge ───────────
+  ✓ online delivery order: placed; the normal £2.00 charge (phone-order charge 0 is not used), not edited, total £20.00
+  ✓ a checkout request sending its own charge (feeMinor 0 in delivery and at the top, delivery_fee_edited true) is IGNORED: £2.00, not edited
+
+── 5 · the phone-order charge switched back OFF (NULL = phone orders charged as online) ────────────────
+  ✓ restored to NULL (off)
+
+── 6 · the test orders cancelled through the app (kept, not deleted) ───────────────────────────────────
+  ✓ 4 order(s) cancelled, none left open
+
+outbound answered here (never sent): ["api.brevo.com","api.brevo.com","api.brevo.com","api.brevo.com","api.brevo.com","api.brevo.com"]
+delivery-7 live: 20 passed, 0 failed

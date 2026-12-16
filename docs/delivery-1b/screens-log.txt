@@ -1,0 +1,63 @@
+
+── customer · 390 px ───────────────────────────────────────────────────────────────────────────────────
+  ✓ the menu shows the orange "Pickup / or delivery ▾" button
+  ✓ sheet: inside
+  ✓ sheet: outside
+  ✓ sheet: not-found
+  ✓ sheet: lookup-down
+  ✓ after choosing: "Delivery / CO9 4PY ▾"
+  ✓ basket £13: "Add £2.00 more for delivery"
+  ✓ basket above the minimum, below £25: "Add £5.00 more for free delivery"
+  ✓ delivery checkout: the address, the delivery time, the £2.00 line and "Pay"
+  ✓ pickup checkout: "Pickup · Switch to delivery"
+  ✓ delivery off: "No delivery today." and the Delivery choice greyed
+  ✓ confirmation: "Around HH:MM" and DELIVERING TO with the address
+  ✓ after Out for delivery: "Order confirmed!" and "On its way" (never "will confirm shortly")
+  ✓ 1c · out for delivery: the line under the heading reads "Your order is on its way!" (the email's words and "!" — deals-1b), not "ready soon"
+  ✓ 1c · before it is out, the line is unchanged ("Thanks! We’ve received your order and it’ll be ready soon." / "will confirm")
+
+── dashboard · 1440 px (test-truck's live-run orders) ──────────────────────────────────────────────────
+  · strips: late | DELIVERY · ~15:25 · 0.1 mi › ;; late | DELIVERY · arrives ~16:25 · outside area › ;; late | DELIVERY · ~16:25 · 0.1 mi › ;; late | DELIVERY · ~16:25 · 0.1 mi › ;; late | DELIVERY · ~16:30 · 0.1 mi › ;; late | DELIVERY · arrives ~17:00 · outside area › ;; late | DELIVERY · arrives ~17:00 · not checked ›
+  🔴 cards: an indigo strip (#4338CA) on the delivery cards
+      ["late | DELIVERY · ~15:25 · 0.1 mi ›","late | DELIVERY · arrives ~16:25 · outside area ›","late | DELIVERY · ~16:25 · 0.1 mi ›","late | DELIVERY · ~16:25 · 0.1 mi ›","late | DELIVERY · ~16:30 · 0.1 mi ›","late | DELIVERY · arrives ~17:00 · outside area ›","late | DELIVERY · arrives ~17:00 · not checked ›"]
+  ✓ the late one is red (#DC2626)
+  ✓ "outside area" and "not checked" strips
+  ✓ Delivery Three: on the dashboard (cooking)
+  ✓ Exactly TwentyFive: on the dashboard (ready)
+  · strip fit: {"820":[{"text":"DELIVERY · ~15:25 · 0.1 mi","mainCut":false,"dist":true,"override":null,"width":219},{"text":"DELIVERY · arrives ~16:25 · outside area","mainCut":false,"dist":null,"override":true,"width":219},{"text":"DELIVERY · ~16:25 · 0.1 mi","mainCut":false,"dist":true,"override":null,"width":219},{"text":"DELIVERY · ~16:25 · 0.1 mi","mainCut":false,"dist":true,"override":null,"width":219},{"text":"DELIVERY · ~16:30 · 0.1 mi","mainCut":false,"dist":true,"override":null,"width":219},{"text":"DELIVERY · arrives ~17:00 · outside area","mainCut":false,"dist":null,"override":true,"width":219},{"text":"DELIVERY · arrives ~17:00 · not checked","mainCut":false,"dist":null,"override":true,"width":219}],"1024":[{"text":"DELIVERY · ~15:25 · 0.1 mi","mainCut":false,"dist":true,"override":null,"width":216},{"text":"DELIVERY · arrives ~16:25 · outside area","mainCut":false,"dist":null,"override":true,"width":216},{"text":"DELIVERY · ~16:25 · 0.1 mi","mainCut":false,"dist":true,"override":null,"width":216},{"text":"DELIVERY · ~16:25 · 0.1 mi","mainCut":false,"dist":true,"override":null,"width":216},{"text":"DELIVERY · ~16:30 · 0.1 mi","mainCut":false,"dist":true,"override":null,"width":216},{"text":"DELIVERY · arrives ~17:00 · outside area","mainCut":false,"dist":null,"override":true,"width":216},{"text":"DELIVERY · arrives ~17:00 · not checked","mainCut":false,"dist":null,"override":true,"width":216}],"1440":[{"text":"DELIVERY · ~15:25 · 0.1 mi","mainCut":false,"dist":true,"override":null,"width":216},{"text":"DELIVERY · arrives ~16:25 · outside area","mainCut":false,"dist":null,"override":true,"width":216},{"text":"DELIVERY · ~16:25 · 0.1 mi","mainCut":false,"dist":true,"override":null,"width":216},{"text":"DELIVERY · ~16:25 · 0.1 mi","mainCut":false,"dist":true,"override":null,"width":216},{"text":"DELIVERY · ~16:30 · 0.1 mi","mainCut":false,"dist":true,"override":null,"width":216},{"text":"DELIVERY · arrives ~17:00 · outside area","mainCut":false,"dist":null,"override":true,"width":216},{"text":"DELIVERY · arrives ~17:00 · not checked","mainCut":false,"dist":null,"override":true,"width":216}]}
+  ✓ 1c · dashboard strips at 1440, 1024 and 820 px: the time is never cut and an override is always shown (wrapped if need be)
+  ✓ 1c · …and at 1440 px every distance fits on the line (none dropped)
+  ✓ 1c · toast: "Order #n out for delivery" (not "collected")
+  ✓ 1c · Undo toast: "Undone — not out for delivery"
+  ✓ dashboard › Settings shows the per-event Delivery switch
+
+── Add order · 1440 px ─────────────────────────────────────────────────────────────────────────────────
+  · Add order panel field tops: {"name":669,"phone":669,"postcode":316,"result":372,"street":396,"flat":453,"town":510,"note":567}
+  ✓ 1c · Add order › Delivery: postcode + Check → result → street → flat → town → driver note → name and phone (the details panel, delivery-7)
+  ✓ Add order › Delivery: postcode checked, "in area" with the distance
+  ✓ outside the area: the distance against the radius, and "Deliver anyway"
+  · Add order right-hand tops: {"card":635,"fee":751,"times":819,"contact":880,"buttons":916}
+  ✓ 1c · the right-hand panel: summary card → Delivery line → time → "+ Add email / notes" → the pinned buttons (delivery-5)
+  · time options: ⚡ ASAP | 18:15 🟢
+  🔴 the dropdown marks the full half-hour "· Full" and it can still be chosen (not disabled)
+      ["⚡ ASAP","18:15 🟢"]
+
+── kitchen · the 240 px column, Full and Cook ──────────────────────────────────────────────────────────
+  · window: strip width 240 px
+  ✓ kitchen Full: delivery strips, a late one in red
+  · cook: strip width 240 px
+  ✓ kitchen Cook: delivery strips, a late one in red
+
+── Manage › Settings › Delivery and Schedule › Edit event · 1440 px ────────────────────────────────────
+  ✓ Settings › Delivery (on): the seven settings
+  ✓ card payments not ready: the warning
+  ✓ Schedule › Edit event: the Delivery switch
+
+── the printed ticket and the three emails (rendered by scripts/delivery-1.cjs to test addresses; never sent) 
+  ✓ the ticket names the delivery, the address and the driver note
+  ✓ email-confirmation.html: addressed to test addresses only (no real recipient is in the file)
+  ✓ email-on-its-way.html: addressed to test addresses only (no real recipient is in the file)
+  ✓ email-operator-new-order.html: addressed to test addresses only (no real recipient is in the file)
+
+shots: c01-menu-pickup-or-delivery, c02-sheet-inside, c03-sheet-outside, c04-sheet-not-found, c05-sheet-lookup-down, c07-button-delivery-chosen, c08-bar-below-minimum, c09-bar-below-free-from, c10a-checkout-delivery-top, c10b-checkout-delivery-address-pay, c11-checkout-pickup-switch-to-delivery, c06-sheet-delivery-off, c12-confirmation-before-out, c13-confirmation-out-for-delivery, d01-dashboard-delivery-cards, d05-dashboard-cooking-delivery, d06-dashboard-ready-delivery, d01-dashboard-delivery-cards-1024, d01-dashboard-delivery-cards-820, d03-strip-panel-open, d07-toast-out-for-delivery, d08-toast-undone-not-out, d04-dashboard-settings-delivery, a01-add-order-pickup, a02-add-order-delivery-checked, a03-add-order-outside-deliver-anyway, k01-kitchen-full, k02-kitchen-cook, m01-manage-delivery-on, m02-manage-delivery-card-not-ready, m03-manage-delivery-off, m04-schedule-edit-event-delivery-switch, e01-email-confirmation, e02-email-on-its-way, e03-email-operator-new-order
+37/39

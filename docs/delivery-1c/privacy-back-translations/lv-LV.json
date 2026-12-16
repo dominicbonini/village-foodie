@@ -1,0 +1,47 @@
+{
+  "locale": "lv-LV",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Piegādes pasūtījumam tālruņa numurs ir nepieciešams.",
+      "back": "For a delivery order a phone number is necessary."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Piegādes pasūtījumam: jūsu piegādes adresi un jebkādu piezīmi autovadītājam.",
+      "back": "- For a delivery order: your delivery address and any note to the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time, and the amount.",
+      "translation": "saņemšanas vai piegādes laiku un summu",
+      "back": "the collection or delivery time and the amount"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Piegādes pasta indeksi.** Lai pārbaudītu, vai busiņš piegādā līdz jums, mēs nosūtām jūsu ievadīto pasta indeksu — un neko citu par jums — uz postcodes.io — pasta indeksu meklēšanas pakalpojumu, ko nodrošina Ideal Postcodes un kas, izmantojot Office for National Statistics (Apvienotās Karalistes Nacionālās statistikas biroja) datus, atgriež pasta indeksa atrašanās vietu. Šo atrašanās vietu mēs izmantojam tikai, lai noteiktu, vai atrodaties busiņa piegādes zonā.",
+      "back": "**Delivery postcodes.** To check whether the van delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io — a postcode lookup service that is provided by Ideal Postcodes and that, using data of the Office for National Statistics (the United Kingdom's National Statistics Office), returns the postcode's location. We use this location only to determine whether you are in the van's delivery zone."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Pasta indeksa atrašanās vietas noteikšana, lai pārbaudītu, vai busiņš tur piegādā (tikai pasta indekss) | Apvienotā Karaliste / Eiropas Savienība |",
+      "back": "| postcodes.io (Ideal Postcodes) | Determining a postcode's location, to check whether the van delivers there (only the postcode) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "e-pasta adrese un tālrunis, jebkāda piegādes adrese un piezīme autovadītājam, kā arī jebkādas piezīmes pasūtījumā",
+      "back": "email address and phone, any delivery address and note to the driver, as well as any notes in the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "tā klientu vārdus, kontaktinformāciju, piegādes adreses un piezīmes",
+      "back": "its customers' names, contact information, delivery addresses and notes"
+    }
+  ]
+}

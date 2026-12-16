@@ -1,0 +1,35 @@
+{
+  "locale": "zh-HK",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**送餐地址。** 為確認美食車能否送餐至閣下所在地，本公司會將閣下輸入的郵遞區號或地址——且不包括任何其他有關閣下的資料——傳送至查詢服務：在英國為 postcodes.io，在其他地方則為 Google。本公司只會使用該服務傳回的位置判斷閣下是否位於該美食車的送餐範圍內。",
+      "back": "Delivery addresses. To confirm whether the food truck can deliver to where you are, the company sends the postcode or address you enter — not including any other information about you — to a lookup service: in the UK, postcodes.io; elsewhere, Google. The company only uses the location the service returns to judge whether you are within the food truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | 在英國以外查找送餐郵遞區號或地址的位置（僅限郵遞區號或地址） | 美國 |",
+      "back": "| Google (Geocoding) | Finding the location of a delivery postcode or address outside the UK (postcode or address only) | United States |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "餐牌擷取、WhatsApp 自動回覆及英國以外的送餐地址核查，使用位於美國的 Google 服務",
+      "back": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, using Google services located in the United States"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **透過 Google 找出的送餐位置**（英國以外：送餐地址的位置及其與美食車的距離）：於落單後 30 日內刪除。",
+      "back": "- Delivery locations found through Google (outside the UK: the location of the delivery address and its distance from the food truck): deleted within 30 days after the order is placed."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrab 使用 Google 地圖的功能及內容，以核查英國以外的送餐地址。有關使用受 [Google 地圖服務條款](https://maps.google.com/help/terms_maps/) 及 [Google 私隱權政策](https://policies.google.com/privacy) 規限。",
+      "back": "- HatchGrab uses the features and content of Google Maps to check delivery addresses outside the UK. Such use is governed by [the Google Maps Terms of Service] and [the Google Privacy Policy]."
+    }
+  ]
+}

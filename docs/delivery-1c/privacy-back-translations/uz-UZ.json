@@ -1,0 +1,47 @@
+{
+  "locale": "uz-UZ",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Yetkazib berish buyurtmasi uchun telefon raqami talab qilinadi.",
+      "back": "For a delivery order a phone number is required."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Yetkazib berish buyurtmasi uchun: yetkazib berish manzilingiz va haydovchi uchun har qanday izoh.",
+      "back": "- For a delivery order: your delivery address and any note for the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "olib ketish yoki yetkazib berish vaqti",
+      "back": "collection or delivery time"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Yetkazib berish uchun pochta indekslari.** Fudtrak sizga yetkazib bera olishini tekshirish uchun biz siz kiritgan pochta indeksini — siz haqingizda boshqa hech narsani emas — postcodes.io xizmatiga yuboramiz. Bu Ideal Postcodes tomonidan Office for National Statistics (Buyuk Britaniya Milliy statistika idorasi) maʼlumotlari asosida yuritiladigan pochta indeksini qidirish xizmati boʻlib, u pochta indeksining joylashuvini qaytaradi. Biz bu joylashuvdan faqat fudtrakning yetkazib berish hududida ekaningizni aniqlash uchun foydalanamiz.",
+      "back": "**Postcodes for delivery.** To check whether a food truck can deliver to you, we send the postcode you entered — not anything else about you — to the postcodes.io service. This is a postcode search service run by Ideal Postcodes on the basis of Office for National Statistics (Great Britain National Statistics Office) data, and it returns the location of the postcode. We use this location only to determine whether you are in the food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Fudtrak u yerga yetkazib berishini tekshirish uchun pochta indeksining joylashuvini aniqlash (faqat pochta indeksi) | Buyuk Britaniya / Yevropa Ittifoqi |",
+      "back": "| postcodes.io (Ideal Postcodes) | Determining the location of a postcode to check whether a food truck delivers there (the postcode only) | Great Britain / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "mijozning ismi, e-pochtasi va telefoni, har qanday yetkazib berish manzili va haydovchi uchun izoh hamda buyurtmadagi har qanday izohlar",
+      "back": "the customer's name, email and phone, any delivery address and note for the driver, and any notes on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes",
+      "translation": "ismlari, aloqa maʼlumotlari, yetkazib berish manzillari va izohlarini",
+      "back": "[its customers'] names, contact details, delivery addresses and notes"
+    }
+  ]
+}

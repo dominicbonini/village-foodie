@@ -1,0 +1,47 @@
+{
+  "locale": "sr-RS",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Broj telefona je neophodan za porudžbinu sa dostavom.",
+      "back": "A phone number is necessary for an order with delivery."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Za porudžbinu sa dostavom: vašu adresu za dostavu i eventualnu napomenu za dostavljača.",
+      "back": "- For an order with delivery: your address for delivery and any note for the delivery person."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "vreme preuzimanja ili dostave",
+      "back": "the time of collection or delivery"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Poštanski brojevi za dostavu.** Da bismo proverili da li food truck vrši dostavu do vas, poštanski broj koji unesete — i ništa drugo o vama — šaljemo servisu postcodes.io, servisu za pretragu poštanskih brojeva kojim upravlja Ideal Postcodes na osnovu podataka Office for National Statistics (Kancelarije za nacionalnu statistiku Ujedinjenog Kraljevstva) i koji vraća lokaciju tog poštanskog broja. Tu lokaciju koristimo isključivo da bismo utvrdili da li se nalazite u području dostave tog food trucka.",
+      "back": "**Postcodes for delivery.** In order to check whether a food truck delivers to you, the postcode you enter — and nothing else about you — we send to the service postcodes.io, a postcode search service operated by Ideal Postcodes on the basis of data of the Office for National Statistics (Office for National Statistics of the United Kingdom), and which returns the location of that postcode. We use that location exclusively to establish whether you are within the delivery area of that food truck."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Utvrđivanje lokacije poštanskog broja, radi provere da li food truck vrši dostavu do nje (samo poštanski broj) | Ujedinjeno Kraljevstvo / Evropska unija |",
+      "back": "| postcodes.io (Ideal Postcodes) | Determining the location of a postcode, to check whether the food truck delivers to it (the postcode only) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "uklanjaju ime, adresa e-pošte i telefon kupca, adresa za dostavu i napomena za dostavljača, ako postoje, kao i sve napomene uz porudžbinu",
+      "back": "[are removed] the customer's name, email address and phone, the delivery address and the note for the delivery person, if any, as well as all notes on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes",
+      "translation": "imena, kontakt podatke, adrese za dostavu i napomene njegovih kupaca",
+      "back": "the names, contact details, delivery addresses and notes of its customers"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+
+── 3 · stored, the dashboard strip, the ticket text, the emails ────────────────────────────────────────
+  ✓ stored: both orders are delivery orders with street = line 1 and flat = line 2
+  · stored: [{"id":"6","name":"Online Five 1419","source":"web","address":{"flat":"Flat 3, Mill Court","town":"Ridgewell","street":"Ivy House, 4 Mill Lane","postcode":"CO9 4RU"},"note":null,"status":"confirmed"},{"id":"7","name":"Phone Five 1419","source":"manual","address":{"flat":"Flat 2, The Old Bakery","town":"Ridgewell","street":"Rose Cottage, 12 High Street","postcode":"CO9 4RU"},"note":"Side gate","status":"confirmed"}]
+  ✓ dashboard: the strip opens DELIVER TO with line 1, then line 2 on its own line (both orders)
+  ✓ ticket text: line 1 printed, line 2 on the line after it (both orders)
+  · REUSE_STAMP=1419: nothing placed; the emails were checked by the run that placed these orders
+  ✓ kitchen screen: both new orders are on it
+
+4 passed, 0 failed

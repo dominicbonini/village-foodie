@@ -1,0 +1,35 @@
+{
+  "locale": "uz-UZ",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**Yetkazib berish manzillari.** Fudtrak sizga yetkazib bera olishini tekshirish uchun biz siz kiritgan pochta indeksini yoki manzilni — siz haqingizda boshqa hech narsani emas — qidirish xizmatiga yuboramiz: Buyuk Britaniyada bu postcodes.io, boshqa joylarda — Google. Biz u qaytargan joylashuvdan faqat fudtrakning yetkazib berish hududida ekaningizni aniqlash uchun foydalanamiz.",
+      "back": "**Delivery addresses.** To check whether the food truck can deliver to you, we send the postcode or address you entered — nothing else about you — to a lookup service: in Great Britain this is postcodes.io, elsewhere — Google. We use the location it returns only to determine whether you are in the food truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | Buyuk Britaniyadan tashqarida yetkazib berish pochta indeksi yoki manzilining joylashuvini aniqlash (faqat pochta indeksi yoki manzil) | Amerika Qoʻshma Shtatlari |",
+      "back": "| Google (Geocoding) | Determining the location of a delivery postcode or address outside Great Britain (only the postcode or address) | United States of America |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "Amerika Qoʻshma Shtatlaridagi Google xizmatlaridan foydalanadigan menyuni ajratib olish, WhatsApp avtomatik javoblari va Buyuk Britaniyadan tashqarida yetkazib berish manzillarini tekshirish",
+      "back": "menu extraction, WhatsApp automatic replies and checking delivery addresses outside Great Britain, which use Google services in the United States of America"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Google orqali aniqlangan yetkazib berish joylashuvlari** (Buyuk Britaniyadan tashqarida: yetkazib berish manzilining joylashuvi va uning fudtrakgacha boʻlgan masofasi): buyurtmadan keyin 30 kun ichida oʻchiriladi.",
+      "back": "- **Delivery locations determined through Google** (outside Great Britain: the location of the delivery address and its distance to the food truck): deleted within 30 days after the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrab Buyuk Britaniyadan tashqarida yetkazib berish manzillarini tekshirish uchun Google Xaritalar funksiyalari va kontentidan foydalanadi. Ulardan foydalanish [Google Xaritalar xizmat shartlari](https://maps.google.com/help/terms_maps/) va [Google maxfiylik siyosati](https://policies.google.com/privacy) bilan tartibga solinadi.",
+      "back": "- HatchGrab uses Google Maps features and content to check delivery addresses outside Great Britain. Their use is governed by the [Google Maps Terms of Service] and the [Google Privacy Policy]."
+    }
+  ]
+}

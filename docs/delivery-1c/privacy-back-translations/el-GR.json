@@ -1,0 +1,47 @@
+{
+  "locale": "el-GR",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Για παραγγελία με παράδοση απαιτείται αριθμός τηλεφώνου.",
+      "back": "For an order with delivery, a phone number is required."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Για παραγγελία με παράδοση: τη διεύθυνση παράδοσής σας και τυχόν σημείωση για τον οδηγό.",
+      "back": "- For an order with delivery: your delivery address and any note for the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "την ώρα παραλαβής ή παράδοσης και το ποσό",
+      "back": "the collection or delivery time and the amount"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Ταχυδρομικοί κώδικες για παράδοση.** Για να ελέγξουμε αν ένα food truck κάνει παράδοση σε εσάς, στέλνουμε τον ταχυδρομικό κώδικα που εισάγετε — και τίποτε άλλο σχετικά με εσάς — στο postcodes.io, μια υπηρεσία αναζήτησης ταχυδρομικών κωδικών που λειτουργεί η Ideal Postcodes με δεδομένα του Office for National Statistics (της εθνικής στατιστικής υπηρεσίας του Ηνωμένου Βασιλείου) και η οποία επιστρέφει τη θέση του ταχυδρομικού κώδικα. Χρησιμοποιούμε αυτή τη θέση μόνο για να διαπιστώσουμε αν βρίσκεστε εντός της περιοχής παράδοσης του food truck.",
+      "back": "**Postcodes for delivery.** To check whether a food truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service operated by Ideal Postcodes with data from the Office for National Statistics (the national statistics service of the United Kingdom), which returns the location of the postcode. We use this location only to establish whether you are within the food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Εύρεση της θέσης ενός ταχυδρομικού κώδικα, για να ελεγχθεί αν ένα food truck κάνει παράδοση εκεί (μόνο ο ταχυδρομικός κώδικας) | Ηνωμένο Βασίλειο / Ευρωπαϊκή Ένωση |",
+      "back": "| postcodes.io (Ideal Postcodes) | Finding the location of a postcode, to check whether a food truck delivers there (the postcode only) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "το όνομα, το email και το τηλέφωνο του πελάτη, τυχόν διεύθυνση παράδοσης και σημείωση για τον οδηγό, καθώς και τυχόν σημειώσεις στην παραγγελία",
+      "back": "the customer's name, email and telephone, any delivery address and note for the driver, as well as any notes on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "τα ονόματα, τα στοιχεία επικοινωνίας, τις διευθύνσεις παράδοσης και τις σημειώσεις των πελατών του",
+      "back": "the names, the contact details, the delivery addresses and the notes of its customers"
+    }
+  ]
+}

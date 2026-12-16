@@ -1,0 +1,64 @@
+  · start: Pizza: Focaccia Pizza (1) · Pizza: Marinara (2) · Pizza: Holli's Pizza (7) · Pizza: Cantanapoli (8) · Pizza: Marinara Picante (9) · Pizza: Spicy Salami (10) · Pizza: Ham and Basil (11) · Pizza: Buscaiola (12) · Pizza: Campagnola (13) · Pizza: Inferno Delight (14) · Pizza: Capricciosa (15) · Pizza: Smoked (16) · Pizza: Craig's Pizza (17) · Pizza: Napolitano (18) · Pizza: Sweet Heat Salami (19) · Pizza: Tonno Delight (20) · Pizza: Napoli Special (21) · Pizza › Specials: Margherita (3) · Pizza › Specials: Pepperoni (4) · Pizza › Specials: Ham & Shroom (5) · Pizza › Specials: Genovese (6) · Desserts: Tiramisu (1) · Desserts: Nutella Pizza (2) · Desserts › Cannoli: Cannoli (3) · Drinks: Coca-cola (1) · Drinks: Fanta (2) · Drinks: Sprite (3) · Pasta: Carbonara (1) · Pasta: Lasagne (2) · Panini: Caprese Panini (1) · Sides: Garlic bread (1) · Sides › Chips: Chips (2) · Sides › Mozzarella fritta: Mozzarella fritta (3) · Sides › Mozzarella fritta: Mozzarella balls (4)
+
+── the six-dot handle on dish rows — laptop 1440 px ────────────────────────────────────────────────────
+  · shot h01-sides-handles-laptop.png
+  ✓ every Sides dish row: draggable, the "⋮⋮" handle ("Drag to reorder") first, left of the photo, grab cursor
+  ✓ …the very same component and classes as the category handle
+  · shot h02-pizza-specials-handles-laptop.png
+  ✓ Manage: no page errors
+
+── reorder inside Pizza › Specials — laptop, then the customer page (390 px) and Add order ─────────────
+  ✓ drop: "Genovese" moves to the top; the toast "Item order updated" (its own; categories keep "Category order updated")
+  ✓ saved: update_item_order for the 4 dishes of that group only, sort_order 1, 2, 3 …
+  ✓ the database: that group reads 1, 2, 3 … in the new order; no other dish changed
+  · shot s01-manage-after-reload.png
+  ✓ Manage after a reload: the new order
+  ✓ Manage: no page errors; no other menu write (every other /api/manage POST answered here — none)
+  · shot s02-customer-390.png
+  ✓ customer order page (390 px): Genovese → Margherita → Pepperoni → Ham & Shroom
+  · deal picker options: Choose Pizza, Pasta or Panini… | Focaccia Pizza £5.50 | Marinara £7.00 | Holli's Pizza £12.00 | Cantanapoli £12.00 | Marinara Picante £10.00 | Spicy Salami £12.00 | Ham and Basil £12.00 | Buscaiola £13.00 | Campagnola £12.00 | Inferno Delight £13.00 | Capricciosa £13.00 | Smoked £12.00 | Craig's Pizza £13.50 | Napolitano £12.00 | Sweet Heat Salami £12.00 | Tonno Delight £12.00 | Napoli Special £13.00 | Genovese £12.00 | Margherita £10.00 | Pepperoni £12.00 | Ham & Shroom £12.00 | Carbonara £9.50 | Lasagne £10.00 | Caprese Panini £7.50
+  · shot s04-customer-deal-picker-390.png
+  ✓ the deal picker (customer, Italian Job): Genovese → Margherita → Pepperoni → Ham & Shroom in its dish list, in the menu's order
+  ✓ customer: no page errors
+  · shot s03-addorder-tabs.png
+  ✓ Add order (tabs): Genovese → Margherita → Pepperoni → Ham & Shroom (reading order)
+  ✓ Add order (tabs): every dish found once
+  ✓ Add order (tabs): no page errors
+  · shot s03-addorder-scroll.png
+  ✓ Add order (scroll): Genovese → Margherita → Pepperoni → Ham & Shroom (reading order)
+  ✓ Add order (scroll): every dish found once
+  ✓ Add order (scroll): no page errors
+
+── a drop outside the dish's own group does nothing ────────────────────────────────────────────────────
+  · Garlic bread → the Drinks category row: nothing sent | Mozzarella balls → the Pizza category row: nothing sent | Garlic bread → Chips (another group): nothing sent | Mozzarella balls → Garlic bread (another group): nothing sent
+  · shot r01-after-refused-drops.png
+  ✓ four drops (onto the Drinks and Pizza category rows; onto another group's dish, twice): nothing saved, no toast
+  ✓ …Sides and the category order exactly as before
+  ✓ mid-drag: the dish lifts (dashed orange), its category does not; the orange line and a drop only on its own group (Mozzarella balls) — not on Chips (another group), not on the Drinks row
+  ✓ a CATEGORY dropped onto an open category's dish still reorders the categories, as before (update_category_order — answered here, not saved), with "Category order updated", not the dish toast
+  · shot r02-category-toast.png
+  ✓ Manage: no page errors
+
+── the row's other controls still work, and a drag does not trigger them ───────────────────────────────
+  ✓ a drag from the row (started on its Available switch) is a move, not a toggle: no toggle_item
+  · the drag moved Mozzarella fritta below Mozzarella balls (restored at the end)
+  ✓ tapping Available sends toggle_item (answered here — not saved)
+  · shot c01-edit-opens.png
+  ✓ ✏️ opens the item editor (Chips)
+  ✓ the editor closes again
+  ✓ 🗑️ opens the delete question; "Keep" closes it, nothing sent
+  ✓ no delete_item or upsert_item was sent
+  ✓ Manage: no page errors
+
+── iPad landscape (1180 × 820): the handle, and a drag inside Sides › Mozzarella fritta ────────────────
+  · shot i01-sides-handles-ipad.png
+  · shot i02-sides-after-drag-ipad.png
+  ✓ iPad landscape: "Mozzarella fritta" dragged above "Mozzarella balls" inside Mozzarella fritta; toast; saved
+  ✓ iPad: no page errors
+
+── put back: every dish this run moved, to its exact starting sort_order (update_item_order, the same route) 
+  ✓ restored: all 34 of test-truck's dishes read their starting sort_order (6 written back)
+  · end: Garlic bread (1) · Chips › Chips (2) · Mozzarella fritta › Mozzarella fritta (3) · Mozzarella fritta › Mozzarella balls (4)
+  · not sent (answered here): /api/heartbeat, /api/stripe/connect, /api/heartbeat, /api/stripe/connect, /api/manage/billing, /api/manage/billing, /api/heartbeat, /api/stripe/connect, /api/heartbeat, /api/stripe/connect, /api/manage/billing, /api/manage/billing, /api/heartbeat, /api/stripe/connect, /api/heartbeat, /api/stripe/connect, /api/manage/billing, /api/manage/billing, /api/event-types, /api/event-types, /api/manage, /api/ping, /api/heartbeat, /api/ping, /api/event-types, /api/event-types, /api/event-types, /api/event-types, /api/manage, /api/heartbeat, /api/event-types, /api/ping, /api/ping, /api/event-types, /api/heartbeat, /api/stripe/connect, /api/heartbeat, /api/stripe/connect, /api/manage/billing, /api/manage/billing, /api/manage update_category_order, /api/manage update_category_order, /api/manage update_category_order, /api/manage update_category_order, /api/manage update_category_order, /api/manage update_category_order, /api/heartbeat, /api/stripe/connect, /api/heartbeat, /api/stripe/connect, /api/manage/billing, /api/manage/billing, /api/manage toggle_item, /api/heartbeat, /api/stripe/connect, /api/heartbeat, /api/stripe/connect, /api/manage/billing, /api/manage/billing
+
+menu-order-1 screens: 32 passed, 0 failed · 12 shots

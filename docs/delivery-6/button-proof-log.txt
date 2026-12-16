@@ -1,0 +1,16 @@
+── deals-1 test (7f1b25c0)
+   dev server (PID 49935) /api/menu truck.delivery = undefined
+✅ deals-1 test: menu answered by the current code carries truck.delivery
+✅ deals-1 test: the "Pickup or delivery" button shows (390 px)
+   button text: "Pickup or delivery ▾"
+   sheet result for CO9 4RU: data-delivery-result="inside" — "✓ Delivery available CO9 4RU £2.00 delivery · free from £25 £15 minimum order Pay at the truck"
+✅ deals-1 test: the delivery sheet accepts CO9 4RU (inside the area)
+── delivery test (Dominic) (a30fe5b2)
+   dev server (PID 49935) /api/menu truck.delivery = undefined
+✅ delivery test (Dominic): menu answered by the current code carries truck.delivery
+✅ delivery test (Dominic): the "Pickup or delivery" button shows (390 px)
+   button text: "Pickup or delivery ▾"
+   sheet result for CO9 4RU: data-delivery-result="inside" — "✓ Delivery available CO9 4RU £2.00 delivery · free from £25 £15 minimum order Pay at the truck"
+✅ delivery test (Dominic): the delivery sheet accepts CO9 4RU (inside the area)
+
+6 passed, 0 failed

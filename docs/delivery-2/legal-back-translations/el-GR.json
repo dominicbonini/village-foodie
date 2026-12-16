@@ -1,0 +1,35 @@
+{
+  "locale": "el-GR",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**Διευθύνσεις παράδοσης.** Για να ελέγξουμε αν ένα food truck κάνει παράδοση σε εσάς, στέλνουμε τον ταχυδρομικό κώδικα ή τη διεύθυνση που εισάγετε — και τίποτε άλλο σχετικά με εσάς — σε μια υπηρεσία αναζήτησης: στο postcodes.io στο Ηνωμένο Βασίλειο, στη Google αλλού. Χρησιμοποιούμε τη θέση που επιστρέφει μόνο για να διαπιστώσουμε αν βρίσκεστε εντός της περιοχής παράδοσης του food truck.",
+      "back": "**Delivery addresses.** To check whether a food truck delivers to you, we send the postcode or the address you enter — and nothing else about you — to a lookup service: to postcodes.io in the United Kingdom, to Google elsewhere. We use the location it returns only to establish whether you are within the food truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | Εύρεση της θέσης ενός ταχυδρομικού κώδικα ή μιας διεύθυνσης παράδοσης, εκτός Ηνωμένου Βασιλείου (μόνο ο ταχυδρομικός κώδικας ή η διεύθυνση) | Ηνωμένες Πολιτείες |",
+      "back": "| Google (Geocoding) | Finding the location of a postcode or a delivery address, outside the United Kingdom (only the postcode or the address) | United States |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "η εξαγωγή καταλόγων, οι αυτόματες απαντήσεις στο WhatsApp και οι έλεγχοι διευθύνσεων παράδοσης εκτός Ηνωμένου Βασιλείου, που χρησιμοποιούν υπηρεσίες της Google στις Ηνωμένες Πολιτείες",
+      "back": "menu extraction, automatic replies on WhatsApp and delivery address checks outside the United Kingdom, which use Google services in the United States"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Θέσεις παράδοσης που εντοπίζονται μέσω της Google** (εκτός Ηνωμένου Βασιλείου: η θέση μιας διεύθυνσης παράδοσης και η απόστασή της από το food truck): διαγράφονται εντός 30 ημερών από την παραγγελία.",
+      "back": "- **Delivery locations that are found through Google** (outside the United Kingdom: the location of a delivery address and its distance from the food truck): deleted within 30 days of the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- Το HatchGrab χρησιμοποιεί λειτουργίες και περιεχόμενο των Χαρτών Google για τον έλεγχο διευθύνσεων παράδοσης εκτός Ηνωμένου Βασιλείου. Η χρήση τους διέπεται από τους [Όρους Παροχής Υπηρεσιών των Χαρτών Google](https://maps.google.com/help/terms_maps/) και την [Πολιτική Απορρήτου της Google](https://policies.google.com/privacy).",
+      "back": "- HatchGrab uses features and content of Google Maps to check delivery addresses outside the United Kingdom. Their use is governed by the [Google Maps Terms of Service] and the [Google Privacy Policy]."
+    }
+  ]
+}

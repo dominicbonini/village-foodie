@@ -1,0 +1,35 @@
+{
+  "locale": "hy-AM",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**Առաքման հասցեներ։** Ստուգելու համար, թե արդյոք ֆուդթրաքն առաքում է ձեզ մոտ, մենք ձեր մուտքագրած փոստային ինդեքսը կամ հասցեն — և ձեր մասին ուրիշ ոչինչ — ուղարկում ենք որոնման ծառայության՝ Միացյալ Թագավորությունում postcodes.io-ին, իսկ այլ վայրերում Google-ին։ Մենք ծառայության վերադարձրած վայրն օգտագործում ենք միայն պարզելու համար, թե արդյոք դուք գտնվում եք ֆուդթրաքի առաքման տարածքում։",
+      "back": "Delivery addresses. To check whether the food truck delivers to you, we send the postcode or address you entered — and nothing else about you — to a lookup service: in the United Kingdom to postcodes.io, and in other places to Google. We use the location returned by the service only to find out whether you are in the food truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | Առաքման փոստային ինդեքսի կամ հասցեի գտնվելու վայրի որոշում՝ Միացյալ Թագավորությունից դուրս (միայն փոստային ինդեքսը կամ հասցեն) | Ամերիկայի Միացյալ Նահանգներ |",
+      "back": "| Google (Geocoding) | Determining the location of a delivery postcode or address, outside the United Kingdom (only the postcode or address) | United States of America |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "ճաշացանկի բովանդակության դուրսբերումը, WhatsApp-ի ավտոմատ պատասխանները և Միացյալ Թագավորությունից դուրս առաքման հասցեների ստուգումը, որոնք օգտագործում են Google-ի ծառայություններ Միացյալ Նահանգներում",
+      "back": "the extraction of menu content, WhatsApp's automatic replies and the checking of delivery addresses outside the United Kingdom, which use Google's services in the United States"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Google-ի միջոցով գտնված առաքման վայրեր** (Միացյալ Թագավորությունից դուրս՝ առաքման հասցեի գտնվելու վայրը և դրա հեռավորությունը ֆուդթրաքից)՝ ջնջվում են պատվերից հետո 30 օրվա ընթացքում։",
+      "back": "- Delivery locations found through Google (outside the United Kingdom: the location of the delivery address and its distance from the food truck): deleted within 30 days after the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrab-ը Google Քարտեզների գործառույթներն ու բովանդակությունն օգտագործում է Միացյալ Թագավորությունից դուրս առաքման հասցեները ստուգելու համար։ Դրանց օգտագործումը կարգավորվում է [Google Քարտեզների օգտագործման պայմաններով](https://maps.google.com/help/terms_maps/) և [Google-ի Գաղտնիության քաղաքականությամբ](https://policies.google.com/privacy)։",
+      "back": "- HatchGrab uses the features and content of Google Maps to check delivery addresses outside the United Kingdom. Their use is governed by [the Google Maps Terms of Use] and [Google's Privacy Policy]."
+    }
+  ]
+}

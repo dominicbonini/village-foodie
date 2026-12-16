@@ -1,0 +1,35 @@
+{
+  "locale": "bn-BD",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**ডেলিভারির ঠিকানা।** কোনো ট্রাক আপনার কাছে ডেলিভারি দেয় কি না, তা যাচাই করতে আমরা আপনার দেওয়া পোস্ট কোড বা ঠিকানা — এবং আপনার সম্পর্কে আর কিছুই নয় — একটি খোঁজার সেবায় পাঠাই: UK-তে postcodes.io, অন্য সব জায়গায় Google। আপনি ট্রাকের ডেলিভারি এলাকার মধ্যে আছেন কি না, শুধু তা বের করতেই আমরা সেবাটির জানানো অবস্থান ব্যবহার করি।",
+      "back": "**Delivery address.** To check whether a truck delivers to you, we send the postcode or address you give -- and nothing else about you -- to a lookup service: postcodes.io in the UK, Google everywhere else. We use the location the service reports only to work out whether you are within the truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | UK-এর বাইরে, ডেলিভারির পোস্ট কোড বা ঠিকানার অবস্থান খুঁজে বের করা (শুধু পোস্ট কোড বা ঠিকানা) | যুক্তরাষ্ট্র |",
+      "back": "| Google (Geocoding) | Outside the UK, finding the location of a delivery postcode or address (only the postcode or address) | United States |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "মেনু থেকে তথ্য বের করা, WhatsApp-এর স্বয়ংক্রিয় উত্তর ও UK-এর বাইরে ডেলিভারির ঠিকানা যাচাই, যেগুলোতে যুক্তরাষ্ট্রে Google-এর সেবা ব্যবহার হয়",
+      "back": "extracting information from menus, WhatsApp's automatic replies and checking delivery addresses outside the UK, in which Google's services in the United States are used"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Google-এর মাধ্যমে পাওয়া ডেলিভারির অবস্থান** (UK-এর বাইরে: ডেলিভারির ঠিকানার অবস্থান ও ট্রাক থেকে সেটির দূরত্ব): অর্ডারের 30 দিনের মধ্যে মুছে ফেলা হয়।",
+      "back": "- **Delivery locations obtained through Google** (outside the UK: the location of the delivery address and its distance from the truck): deleted within 30 days of the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- UK-এর বাইরে ডেলিভারির ঠিকানা যাচাই করতে HatchGrab Google Maps-এর ফিচার ও কনটেন্ট ব্যবহার করে। এগুলোর ব্যবহার [Google Maps পরিষেবার শর্তাবলি](https://maps.google.com/help/terms_maps/) ও [Google গোপনীয়তা নীতি](https://policies.google.com/privacy)-এর অধীন।",
+      "back": "- To check delivery addresses outside the UK, HatchGrab uses Google Maps' features and content. Their use is subject to the [Google Maps Terms of Service] and [Google Privacy Policy]."
+    }
+  ]
+}

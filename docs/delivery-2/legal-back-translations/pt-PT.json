@@ -1,0 +1,35 @@
+{
+  "locale": "pt-PT",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**Moradas de entrega.** Para verificar se um food truck faz entregas na sua morada, enviamos o código postal ou a morada que introduzir — e nada mais sobre si — para um serviço de pesquisa: o postcodes.io no Reino Unido e a Google nos restantes países. Utilizamos a localização devolvida apenas para determinar se se encontra na área de entrega do food truck.",
+      "back": "**Delivery addresses.** To check whether a food truck delivers to your address, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the United Kingdom and Google in the remaining countries. We use the returned location only to determine whether you are in the food truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | Determinar a localização de um código postal ou de uma morada de entrega, fora do Reino Unido (apenas o código postal ou a morada) | Estados Unidos |",
+      "back": "| Google (Geocoding) | Determining the location of a postcode or a delivery address, outside the United Kingdom (only the postcode or the address) | United States |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "a extração de ementas, as respostas automáticas do WhatsApp e a verificação de moradas de entrega fora do Reino Unido, que utilizam serviços da Google nos Estados Unidos",
+      "back": "the extraction of menus, WhatsApp automatic replies and the checking of delivery addresses outside the United Kingdom, which use Google services in the United States"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Localizações de entrega obtidas através da Google** (fora do Reino Unido: a localização de uma morada de entrega e a sua distância ao food truck): apagadas no prazo de 30 dias após a encomenda.",
+      "back": "- **Delivery locations obtained through Google** (outside the United Kingdom: the location of a delivery address and its distance to the food truck): erased within 30 days after the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- O HatchGrab utiliza funcionalidades e conteúdos do Google Maps para verificar moradas de entrega fora do Reino Unido. A sua utilização está sujeita aos [Termos de Utilização do Google Maps](https://maps.google.com/help/terms_maps/) e à [Política de Privacidade da Google](https://policies.google.com/privacy).",
+      "back": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the United Kingdom. Their use is subject to the [Google Maps Terms of Use] and to the [Google Privacy Policy]."
+    }
+  ]
+}

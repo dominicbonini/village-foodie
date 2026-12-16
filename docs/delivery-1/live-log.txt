@@ -1,0 +1,77 @@
+
+── 0 · set-up (test-truck only, through the app) ───────────────────────────────────────────────────────
+  · /api/manage answered 401 (sign-in) — set-up through lib/events/create-event.ts and the seven Manage columns, in-process, test-truck only
+  ✓ Settings › Delivery set: 3 mi, £2, free from £25, min £15, 20 min, 2 per half-hour (the columns Manage writes)
+  ✓ a confirmed event today 13:45–18:15 at CO9 4PT (insertTruckEvent, as Manage)
+  ✓ card not ready (test-truck has no Stripe) — read from the database, Manage being sign-in only
+
+── 1 · the postcode check (phone panel) ────────────────────────────────────────────────────────────────
+  ✓ CO9 4PY: inside, with a distance
+  ✓ CB2 1TN: outside, further than 3 mi
+  ✓ ZZ99 9ZZ: not found
+  ✓ the town comes back for the form
+
+── 2 · online delivery while card payments are not set up (delivery-4: test-truck pays at the truck, localhost only) 
+  ✓ test-truck (no card) is offered delivery paid at the truck — the delivery-4 test bypass
+  ✓ the menu API carries the delivery hint (the same bypass)
+
+── 3 · the busy evening (phone orders) ─────────────────────────────────────────────────────────────────
+  ✓ slots are served with the half-hour counts
+  ✓ phone delivery 1 (inside, 16:05) placed
+  ✓ phone delivery 2 ("Deliver anyway", outside, 16:05) placed
+  ✓ a third delivery in the same half-hour, without the override, is refused and asks for the warning (max 2; capacityAcknowledged does not open it)
+  ✓ the slots API now counts 2 in that half-hour (the pickers grey it)
+  ✓ delivery-1b: the same order WITH the operator override (deliveryWindowAck) is placed
+  ✓ the half-hour now counts 3 (over the limit of 2, by the operator's choice)
+  ✓ a pickup order in the same slot is untouched by the delivery limit
+  ✓ a phone delivery without the address is refused
+  ✓ a phone delivery without a phone number is refused
+  ✓ a £10 phone delivery is taken (the minimum is online only)
+  ✓ £25.00 food and £24.50 food placed (ASAP)
+  ✓ "Postcode not found" + tick → placed, marked not checked
+  ✓ a delivery with ready 15:05 (due before now) placed — the red strip
+  ✓ stored: delivery, £18 food + £2 = £20, 20 min, address, note
+  ✓ stored: the promised time = ready + 20 min, never recomputed
+  ✓ stored: "Deliver anyway" outside → delivery_override outside_area, with its distance
+  ✓ stored: not found + tick → not_checked
+  ✓ exactly £25.00 food → free delivery
+  ✓ £24.50 food → £2.00 delivery
+  ✓ the pickup order is a plain collection order
+  ✓ the late one is due before now
+  ✓ 1c · the four ASAP phone deliveries (sent with slot null) each got a slot and delivery_due_at = slot + 20 min
+  ✓ 1c · …placed so no half-hour holds more than 2 deliveries except the one the operator acknowledged (3)
+  ✓ 1c · no delivery order of this run is stored without a slot or a promised time
+
+── 4 · a cancelled delivery frees its half-hour ────────────────────────────────────────────────────────
+  ✓ delivery 1 cancelled
+  ✓ the over-the-limit one cancelled too (the half-hour back to 1)
+  ✓ the refused third order now fits without any override
+
+── 5 · edits ───────────────────────────────────────────────────────────────────────────────────────────
+  ✓ £25 → £18 food: the £2 charge comes back, still a delivery
+  ✓ £24.50 → £25 food: free
+  ✓ an address change outside the area is saved with a warning and the override
+  ✓ moving a delivery into a full half-hour without the override is refused and asks for the warning
+  ✓ delivery-1b: the same edit WITH the override (deliveryWindowAck) is saved
+
+── 6 · Out for delivery and its undo (test-truck completes in TWO presses: pay, then complete — as for pickup) 
+  ✓ test-truck is a two-press truck (pay, then complete)
+  ✓ press 1 — Mark paid books the £12 (food £10 + £2 delivery)
+  ✓ press 2 — Out for delivery = completed (collected); no second payment
+  ✓ no email address → the on-its-way email is skipped
+  ✓ Undo of Out for delivery restores the order and leaves the payment (two presses: one stage, as pickup)
+  ✓ after Undo the on-its-way email cannot go (not out)
+  ✓ …and the payment's own undo reverses it (net back to before)
+
+── 7 · delivery off mid-service ────────────────────────────────────────────────────────────────────────
+  ✓ Delivery off for this event; the open delivery orders are counted
+  ✓ a new phone delivery is refused
+  ✓ pickup stays open
+  ✓ the dashboard reads the switch
+  ✓ Delivery back on
+
+── 8 · the live trucks are untouched ───────────────────────────────────────────────────────────────────
+  ✓ Pizzeria Gusto and Pizza Pasta Mondo On Tour: delivery_on false
+  ✓ only test-truck has delivery on
+
+56/56

@@ -1,0 +1,47 @@
+{
+  "locale": "lo-LA",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "ລາຍການສັ່ງຊື້ແບບຈັດສົ່ງຕ້ອງມີເບີໂທລະສັບ.",
+      "back": "A delivery-type order must have a phone number."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- ສຳລັບລາຍການສັ່ງຊື້ແບບຈັດສົ່ງ: ທີ່ຢູ່ຈັດສົ່ງຂອງທ່ານ ແລະ ໝາຍເຫດໃດໆສຳລັບຄົນຂັບລົດ.",
+      "back": "- For a delivery-type order: your delivery address and any note for the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time, and the amount.",
+      "translation": "ເວລາໄປຮັບ ຫຼື ເວລາຈັດສົ່ງ ແລະ ຈຳນວນເງິນ",
+      "back": "collection time or delivery time, and the amount"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**ລະຫັດໄປສະນີສຳລັບການຈັດສົ່ງ.** ເພື່ອກວດສອບວ່າ Food Truck ຈັດສົ່ງໄປຫາທ່ານໄດ້ຫຼືບໍ່ ພວກເຮົາສົ່ງລະຫັດໄປສະນີທີ່ທ່ານປ້ອນ — ແລະ ບໍ່ມີຂໍ້ມູນອື່ນໃດກ່ຽວກັບທ່ານ — ໄປຫາ postcodes.io ເຊິ່ງເປັນບໍລິການຄົ້ນຫາລະຫັດໄປສະນີທີ່ດຳເນີນງານໂດຍ Ideal Postcodes ໂດຍໃຊ້ຂໍ້ມູນຂອງຫ້ອງການສະຖິຕິແຫ່ງຊາດຂອງສະຫະລາຊະອານາຈັກ (Office for National Statistics) ແລະ ສົ່ງຄືນທີ່ຕັ້ງຂອງລະຫັດໄປສະນີນັ້ນ. ພວກເຮົາໃຊ້ທີ່ຕັ້ງນັ້ນພຽງເພື່ອກວດເບິ່ງວ່າທ່ານຢູ່ໃນເຂດຈັດສົ່ງຂອງ Food Truck ນັ້ນຫຼືບໍ່ເທົ່ານັ້ນ.",
+      "back": "**Postcodes for delivery.** To check whether the Food Truck can deliver to you, we send the postcode you enter — and no other information about you — to postcodes.io, which is a postcode lookup service operated by Ideal Postcodes using data of the National Statistics Office of the United Kingdom (Office for National Statistics), and returns the location of that postcode. We use that location only to check whether you are in that Food Truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | ການຊອກຫາທີ່ຕັ້ງຂອງລະຫັດໄປສະນີ ເພື່ອກວດສອບວ່າ Food Truck ຈັດສົ່ງໄປບ່ອນນັ້ນໄດ້ຫຼືບໍ່ (ພຽງແຕ່ລະຫັດໄປສະນີເທົ່ານັ້ນ) | ສະຫະລາຊະອານາຈັກ / ສະຫະພາບເອີຣົບ |",
+      "back": "| postcodes.io (Ideal Postcodes) | Finding the location of a postcode, to check whether the Food Truck can deliver to that place (only the postcode) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "ເບີໂທລະສັບຂອງລູກຄ້າ, ທີ່ຢູ່ຈັດສົ່ງ ແລະ ໝາຍເຫດສຳລັບຄົນຂັບລົດໃດໆ ແລະ ໝາຍເຫດໃດໆໃນລາຍການສັ່ງຊື້",
+      "back": "the customer's phone number, any delivery address and note for the driver, and any notes in the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "ຊື່, ຂໍ້ມູນຕິດຕໍ່, ທີ່ຢູ່ຈັດສົ່ງ ແລະ ໝາຍເຫດຂອງລູກຄ້າ",
+      "back": "the customers' names, contact details, delivery addresses and notes"
+    }
+  ]
+}

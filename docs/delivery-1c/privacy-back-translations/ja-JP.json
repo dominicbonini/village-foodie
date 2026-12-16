@@ -1,0 +1,47 @@
+{
+  "locale": "ja-JP",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "配達注文には電話番号が必要です。",
+      "back": "A phone number is required for a delivery order."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- 配達注文の場合：お客様の配達先住所および配達員へのメモ。",
+      "back": "- In the case of a delivery order: your delivery address and the note to the delivery person."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "受け取りまたは配達の時間",
+      "back": "time of collection or delivery"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**配達先の郵便番号。** キッチンカーがお客様のところまで配達しているかを確認するため、当社は、お客様が入力した郵便番号を、お客様に関するその他の情報を一切含めずに、postcodes.io に送信します。このサービスは、Ideal Postcodes が Office for National Statistics（英国国家統計局）のデータを用いて運営する郵便番号検索サービスであり、その郵便番号の位置情報を返します。当社は、その位置情報を、お客様がキッチンカーの配達エリア内にいるかどうかを判断するためにのみ使用します。",
+      "back": "**Delivery postcodes.** To check whether a food truck delivers to where you are, we send the postcode you entered to postcodes.io, without including any other information about you at all. This service is a postcode search service that Ideal Postcodes operates using data from the Office for National Statistics (UK national statistics office), and it returns the location information of that postcode. We use that location information only to judge whether you are within the food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | キッチンカーがその場所に配達しているかを確認するための、郵便番号の位置の特定（郵便番号のみ） | 英国 / 欧州連合 |",
+      "back": "| postcodes.io (Ideal Postcodes) | Identifying a postcode's location, to check whether a food truck delivers to that place (postcode only) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "顧客の氏名、メールアドレスおよび電話番号、配達先住所および配達員へのメモ（ある場合）、ならびに注文に付されたメモ",
+      "back": "the customer's name, email address and phone number, the delivery address and note to the delivery person (if any), and notes attached to the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep",
+      "translation": "その事業者の顧客の氏名、連絡先、配達先住所およびメモ",
+      "back": "that operator's customers' names, contact details, delivery addresses and notes"
+    }
+  ]
+}

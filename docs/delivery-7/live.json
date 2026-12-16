@@ -1,0 +1,11 @@
+{
+ "stamp": "1705",
+ "event": "a30fe5b2-74c4-486d-a1d6-295a289f1bec",
+ "orders": {
+  "free": "a0ae8dd0-8adb-4d32-93fd-80e52923142c",
+  "edited": "9a219a4e-7a47-4968-bb1a-ff80530dc90d",
+  "online": "471eced1-c4c2-4147-8a90-3badad81eabe",
+  "tamper": "4f0fc858-83f5-4db4-bb11-ea62a04c7eba"
+ },
+ "phoneFeeLeft": null
+}

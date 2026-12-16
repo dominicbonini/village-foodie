@@ -1,0 +1,47 @@
+{
+  "locale": "nl-NL",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Voor een bezorgbestelling is een telefoonnummer nodig.",
+      "back": "For a delivery order a phone number is needed."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Bij een bezorgbestelling: uw bezorgadres en een eventuele opmerking voor de chauffeur.",
+      "back": "- For a delivery order: your delivery address and any note for the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time, and the amount.",
+      "translation": "het afhaal- of bezorgtijdstip en het bedrag",
+      "back": "the collection or delivery time and the amount"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Postcodes voor bezorging.** Om te controleren of een truck bij u bezorgt, sturen wij de postcode die u invoert — en verder niets over u — naar postcodes.io, een postcode-opzoekdienst van Ideal Postcodes die gegevens van het Office for National Statistics (het Britse nationale bureau voor de statistiek) gebruikt en de locatie van de postcode teruggeeft. Wij gebruiken die locatie alleen om vast te stellen of u zich binnen het bezorggebied van de truck bevindt.",
+      "back": "**Postcodes for delivery.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service of Ideal Postcodes that uses data from the Office for National Statistics (the British national statistics bureau) and returns the location of the postcode. We use that location only to establish whether you are within the truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Vinden van de locatie van een postcode, om te controleren of een truck daar bezorgt (alleen de postcode) | Verenigd Koninkrijk / Europese Unie |",
+      "back": "| postcodes.io (Ideal Postcodes) | Finding the location of a postcode, to check whether a truck delivers there (only the postcode) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "het telefoonnummer van de klant, het eventuele bezorgadres en de eventuele opmerking voor de chauffeur, en eventuele opmerkingen bij de bestelling",
+      "back": "the customer's telephone number, any delivery address and any note for the driver, and any notes on the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "de namen, contactgegevens, bezorgadressen en opmerkingen van diens klanten",
+      "back": "the names, contact details, delivery addresses and notes of its customers"
+    }
+  ]
+}

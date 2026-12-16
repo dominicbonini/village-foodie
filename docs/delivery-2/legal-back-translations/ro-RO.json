@@ -1,0 +1,35 @@
+{
+  "locale": "ro-RO",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**Adrese de livrare.** Pentru a verifica dacă un food truck livrează la dumneavoastră, trimitem codul poștal sau adresa pe care o introduceți — și nimic altceva despre dumneavoastră — către un serviciu de căutare: postcodes.io în Regatul Unit, Google în alte țări. Utilizăm locația pe care o returnează doar pentru a stabili dacă vă aflați în zona de livrare a food truck-ului.",
+      "back": "Delivery addresses. To check whether a food truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the United Kingdom, Google in other countries. We use the location it returns only to establish whether you are in the food truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | Determinarea locației unui cod poștal sau a unei adrese de livrare, în afara Regatului Unit (doar codul poștal sau adresa) | Statele Unite |",
+      "back": "| Google (Geocoding) | Determining the location of a postcode or a delivery address, outside the United Kingdom (only the postcode or the address) | United States |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "extragerea meniurilor, răspunsurile automate pe WhatsApp și verificarea adreselor de livrare din afara Regatului Unit, care utilizează servicii Google din Statele Unite",
+      "back": "the extraction of menus, the automatic replies on WhatsApp and the checking of delivery addresses outside the United Kingdom, which use Google services in the United States"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Locațiile de livrare determinate prin Google** (în afara Regatului Unit: locația unei adrese de livrare și distanța acesteia față de food truck): șterse în termen de 30 de zile de la comandă.",
+      "back": "- Delivery locations determined through Google (outside the United Kingdom: the location of a delivery address and its distance from the food truck): deleted within 30 days of the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrab utilizează funcții și conținut Google Maps pentru a verifica adresele de livrare din afara Regatului Unit. Utilizarea acestora este supusă [Termenilor și condițiilor Google Maps](https://maps.google.com/help/terms_maps/) și [Politicii de confidențialitate Google](https://policies.google.com/privacy).",
+      "back": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the United Kingdom. Their use is subject to [the Google Maps Terms and Conditions] and [the Google Privacy Policy]."
+    }
+  ]
+}

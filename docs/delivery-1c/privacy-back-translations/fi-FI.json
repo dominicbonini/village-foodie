@@ -1,0 +1,47 @@
+{
+  "locale": "fi-FI",
+  "spans": [
+    {
+      "id": 1,
+      "english": "A phone number is needed for a delivery order.",
+      "translation": "Toimitustilausta varten tarvitaan puhelinnumero.",
+      "back": "For a delivery order, a phone number is needed."
+    },
+    {
+      "id": 2,
+      "english": "- For a delivery order: your delivery address and any note for the driver.",
+      "translation": "- Toimitustilauksessa: toimitusosoitteesi ja mahdollinen huomautus kuljettajalle.",
+      "back": "- In a delivery order: your delivery address and any note for the driver."
+    },
+    {
+      "id": 3,
+      "english": "the collection or delivery time",
+      "translation": "nouto- tai toimitusaika ja summa",
+      "back": "the collection or delivery time and the amount"
+    },
+    {
+      "id": 4,
+      "english": "**Delivery postcodes.** To check whether a truck delivers to you, we send the postcode you enter — and nothing else about you — to postcodes.io, a postcode lookup service run by Ideal Postcodes using Office for National Statistics data, which returns the postcode's location. We use that location only to work out whether you are in the truck's delivery area.",
+      "translation": "**Toimitusten postinumerot.** Jotta voimme tarkistaa, toimittaako ruokarekka sinulle, lähetämme antamasi postinumeron — emmekä mitään muuta sinusta — palveluun postcodes.io, joka on Ideal Postcodesin ylläpitämä postinumeroiden hakupalvelu. Se käyttää Office for National Statisticsin (Yhdistyneen kuningaskunnan kansallisen tilastoviraston) tietoja ja palauttaa postinumeron sijainnin. Käytämme tätä sijaintia ainoastaan sen selvittämiseen, oletko ruokarekan toimitusalueella.",
+      "back": "**Postcodes for deliveries.** So that we can check whether a food truck delivers to you, we send the postcode you give — and nothing else about you — to the service postcodes.io, which is a postcode lookup service maintained by Ideal Postcodes. It uses data from the Office for National Statistics (the national statistics agency of the United Kingdom) and returns the postcode's location. We use this location only to find out whether you are in the food truck's delivery area."
+    },
+    {
+      "id": 5,
+      "english": "| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |",
+      "translation": "| postcodes.io (Ideal Postcodes) | Postinumeron sijainnin selvittäminen sen tarkistamiseksi, toimittaako ruokarekka sinne (vain postinumero) | Yhdistynyt kuningaskunta / Euroopan unioni |",
+      "back": "| postcodes.io (Ideal Postcodes) | Finding out a postcode's location in order to check whether a food truck delivers there (the postcode only) | United Kingdom / European Union |"
+    },
+    {
+      "id": 6,
+      "english": "the customer's name, email and phone, any delivery address and driver's note, and any notes on the order",
+      "translation": "asiakkaan nimi, sähköpostiosoite ja puhelinnumero, mahdollinen toimitusosoite ja huomautus kuljettajalle sekä tilaukseen liitetyt huomautukset",
+      "back": "the customer's name, email address and phone number, any delivery address and note for the driver, and the notes attached to the order"
+    },
+    {
+      "id": 7,
+      "english": "customers' names, contact details, delivery addresses and notes from the orders we keep.",
+      "translation": "hänen asiakkaidensa nimet, yhteystiedot, toimitusosoitteet ja huomautukset",
+      "back": "their customers' names, contact details, delivery addresses and notes"
+    }
+  ]
+}

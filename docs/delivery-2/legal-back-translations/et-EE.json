@@ -1,0 +1,35 @@
+{
+  "locale": "et-EE",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**Kohaletoimetamise aadressid.** Et kontrollida, kas toiduauto toimetab tellimusi teieni, saadame teie sisestatud postiindeksi või aadressi — ja mitte midagi muud teie kohta — otsinguteenusele: Ühendkuningriigis teenusele postcodes.io, mujal Google’ile. Kasutame selle tagastatud asukohta ainult selleks, et teha kindlaks, kas asute toiduauto kohaletoimetamise piirkonnas.",
+      "back": "Delivery addresses. To check whether the food truck delivers orders to you, we send the postcode or address you entered — and nothing else about you — to a lookup service: in the United Kingdom to the postcodes.io service, elsewhere to Google. We use the location it returns only to establish whether you are in the food truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | Kohaletoimetamise postiindeksi või aadressi asukoha leidmine väljaspool Ühendkuningriiki (ainult postiindeks või aadress) | Ameerika Ühendriigid |",
+      "back": "| Google (Geocoding) | Finding the location of a delivery postcode or address outside the United Kingdom (only the postcode or address) | United States of America |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "menüüde väljalugemine, WhatsAppi automaatsed vastused ja kohaletoimetamise aadresside kontrollimine väljaspool Ühendkuningriiki, mis kasutavad Google’i teenuseid Ameerika Ühendriikides",
+      "back": "reading out menus, WhatsApp's automatic replies and checking delivery addresses outside the United Kingdom, which use Google's services in the United States of America"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Google’i kaudu leitud kohaletoimetamise asukohad** (väljaspool Ühendkuningriiki: kohaletoimetamise aadressi asukoht ja selle kaugus toiduautost): kustutatakse 30 päeva jooksul pärast tellimust.",
+      "back": "- Delivery locations found through Google (outside the United Kingdom: the location of the delivery address and its distance from the food truck): deleted within 30 days after the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrab kasutab Google Mapsi funktsioone ja sisu, et kontrollida kohaletoimetamise aadresse väljaspool Ühendkuningriiki. Nende kasutamise suhtes kehtivad [Google Mapsi teenusetingimused](https://maps.google.com/help/terms_maps/) ja [Google’i privaatsuseeskirjad](https://policies.google.com/privacy).",
+      "back": "- HatchGrab uses Google Maps' features and content to check delivery addresses outside the United Kingdom. Their use is governed by the [Google Maps Terms of Service] and [Google's Privacy Policy]."
+    }
+  ]
+}

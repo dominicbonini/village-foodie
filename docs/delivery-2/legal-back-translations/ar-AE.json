@@ -1,0 +1,35 @@
+{
+  "locale": "ar-AE",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**عناوين التوصيل.** للتحقق مما إذا كانت عربة ما توصّل إليك، نرسل الرمز البريدي أو العنوان الذي تُدخله — ولا شيء غيره عنك — إلى خدمة بحث: postcodes.io في المملكة المتحدة، وGoogle في غيرها. ولا نستخدم الموقع الذي تُعيده إلا لمعرفة ما إذا كنت ضمن منطقة التوصيل الخاصة بالعربة.",
+      "back": "Delivery addresses. To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the United Kingdom, and Google elsewhere. We use the location it returns only to find out whether you are within the truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | تحديد موقع الرمز البريدي أو العنوان المطلوب التوصيل إليه، خارج المملكة المتحدة (الرمز البريدي أو العنوان فقط) | الولايات المتحدة |",
+      "back": "| Google (Geocoding) | Determining the location of the postcode or address to be delivered to, outside the United Kingdom (the postcode or address only) | United States |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "استخراج قوائم الطعام والردود التلقائية على WhatsApp والتحقق من عناوين التوصيل خارج المملكة المتحدة، وهي تستخدم خدمات من Google في الولايات المتحدة",
+      "back": "extracting menus, automatic replies on WhatsApp and checking delivery addresses outside the United Kingdom, which use services from Google in the United States"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **مواقع التوصيل التي يُعثر عليها عبر Google** (خارج المملكة المتحدة: موقع عنوان التوصيل ومسافته من العربة): تُحذف خلال 30 يومًا من الطلب.",
+      "back": "- Delivery locations found through Google (outside the United Kingdom: the location of the delivery address and its distance from the truck): deleted within 30 days of the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- يستخدم HatchGrab ميزات خرائط Google ومحتواها للتحقق من عناوين التوصيل خارج المملكة المتحدة. ويخضع استخدامها لـ[بنود خدمة خرائط Google](https://maps.google.com/help/terms_maps/) و[سياسة خصوصية Google](https://policies.google.com/privacy).",
+      "back": "- HatchGrab uses Google Maps features and its content to check delivery addresses outside the United Kingdom. Their use is subject to [the Google Maps Terms of Service] and [the Google Privacy Policy]."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+
+── Manage › Settings › Delivery · EN ───────────────────────────────────────────────────────────────────
+  · EN: DELIVERY Let customers choose delivery as well as pickup. Online delivery needs card payments. Until then, delivery is for phone orders only. Set up card payments Delivery distance In a straight line from where you’re trading. Driving is usually a bit further. miles Delivery charge Put 0 for free delivery. £ Free delivery from Food orders of this amount or more. Leave empty to always charge. £ Minimum order Food total before the delivery charge. Leave empty for no minimum. £ Delivery takes about Added to your kitchen time to give the delivery time. 5 min 10 min 15 min 20 min 25 min 30 min 35 min 40 min 45 min 50 min 60 min 75 min 90 min Maximum deliveries per 30 minutes Counted by half-hour (18:00, 18:30…), phone orders included. Full half-hours aren’t offered. Leave empty for no limit.
+  · EN layout: {"innerBgs":["rgb(255, 255, 255)"],"group":{"bg":"rgb(248, 250, 252)","text":"Delivery charge Put 0 for free delivery. £ Free delivery from Food orders of this amount or more. Leave empty to always charge. £"},"warning":true}
+  ✓ EN: the inner box is white
+  ✓ EN: no "Delivered from" / "Payment" rows
+  ✓ EN: charge and free-from together in one slate-50 panel
+  ✓ EN: the card banner is there (test-truck has no card payments)
+  ✓ EN: the new distance help
+  ✓ EN: the new free-delivery help
+  ✓ EN: no page errors
+
+── Manage › Settings › Delivery · DE ───────────────────────────────────────────────────────────────────
+  · DE: LIEFERUNG Kunden können neben der Abholung auch Lieferung wählen. Online-Lieferung erfordert Kartenzahlungen. Bis dahin gibt es Lieferung nur für Telefonbestellungen. Kartenzahlung einrichten Lieferradius Luftlinie ab Ihrem Standort. Mit dem Auto ist es meist etwas weiter. km Liefergebühr Geben Sie 0 für kostenlose Lieferung ein. £ Kostenlose Lieferung ab Bestellungen ab diesem Essensbetrag. Leer lassen, um immer eine Gebühr zu berechnen. £ Mindestbestellwert Essensbetrag vor der Liefergebühr. Leer lassen, wenn es keinen Mindestbestellwert gibt. £ Lieferung dauert etwa Wird zu Ihrer Küchenzeit addiert, um die Lieferzeit zu ergeben. 5 Min. 10 Min. 15 Min. 20 Min. 25 Min. 30 Min. 35 Min. 40 Min. 45 Min. 50 Min. 60 Min. 75 Min. 90 Min. Maximale Lieferungen pro 30 Minuten Gezählt pro halbe Stunde (18:00, 18:30 …), Telefonbestellungen eingeschlossen. Ausgebuchte halbe Stunden werden nicht angeboten. Leer lassen für kein Limit.
+  · DE layout: {"innerBgs":["rgb(255, 255, 255)"],"group":{"bg":"rgb(248, 250, 252)","text":"Liefergebühr Geben Sie 0 für kostenlose Lieferung ein. £ Kostenlose Lieferung ab Bestellungen ab diesem Essensbetrag. Leer lassen, um immer eine Gebühr zu berechnen. £"},"warning":true}
+  ✓ DE: the inner box is white
+  ✓ DE: no "Delivered from" / "Payment" rows
+  ✓ DE: charge and free-from together in one slate-50 panel
+  ✓ DE: the card banner is there (test-truck has no card payments)
+  ✓ DE: km
+  ✓ DE: no page errors
+
+── Manage › Settings › Delivery · EN-not-available ─────────────────────────────────────────────────────
+  · EN-not-available: DELIVERY Delivery isn’t available in your country yet.
+  · EN-not-available layout: {"innerBgs":["rgb(255, 255, 255)"],"group":null,"warning":false}
+  ✓ EN-not-available: the inner box is white
+  ✓ EN-not-available: no "Delivered from" / "Payment" rows
+  ✓ EN-not-available: no page errors
+
+── the customer’s confirmation email (rendered in-process, never sent) ─────────────────────────────────
+  ✓ email: slate box #F8FAFC / #E2E8F0, DELIVERY badge #F26B1D
+  ✓ email: none of #FFF7ED / #FED7AA / #C2410C
+
+18/18

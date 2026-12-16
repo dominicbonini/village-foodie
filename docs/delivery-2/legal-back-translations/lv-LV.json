@@ -1,0 +1,35 @@
+{
+  "locale": "lv-LV",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**Piegādes adreses.** Lai pārbaudītu, vai busiņš piegādā līdz jums, mēs nosūtām jūsu ievadīto pasta indeksu vai adresi — un neko citu par jums — meklēšanas pakalpojumam: Apvienotajā Karalistē uz postcodes.io, citur uz Google. Tā atgriezto atrašanās vietu mēs izmantojam tikai, lai noteiktu, vai atrodaties busiņa piegādes zonā.",
+      "back": "Delivery addresses. To check whether the food truck delivers to you, we send the postcode or address you entered — and nothing else about you — to a lookup service: in the United Kingdom to postcodes.io, elsewhere to Google. We use the location it returns only to determine whether you are in the food truck's delivery zone."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | Piegādes pasta indeksa vai adreses atrašanās vietas noteikšana ārpus Apvienotās Karalistes (tikai pasta indekss vai adrese) | Amerikas Savienotās Valstis |",
+      "back": "| Google (Geocoding) | Determining the location of a delivery postcode or address outside the United Kingdom (only the postcode or address) | United States of America |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "ēdienkaršu satura iegūšana, WhatsApp automātiskās atbildes un piegādes adrešu pārbaude ārpus Apvienotās Karalistes, kurās tiek izmantoti Google pakalpojumi Amerikas Savienotajās Valstīs",
+      "back": "obtaining menu content, WhatsApp automatic replies and checking delivery addresses outside the United Kingdom, in which Google services in the United States of America are used"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Ar Google palīdzību noteiktās piegādes atrašanās vietas** (ārpus Apvienotās Karalistes: piegādes adreses atrašanās vieta un tās attālums no busiņa): tiek dzēstas 30 dienu laikā pēc pasūtījuma.",
+      "back": "- Delivery locations determined with Google's help (outside the United Kingdom: the location of the delivery address and its distance from the food truck): deleted within 30 days after the order."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrab izmanto Google Maps funkcijas un saturu, lai pārbaudītu piegādes adreses ārpus Apvienotās Karalistes. To izmantošanu reglamentē [Google Maps pakalpojumu sniegšanas noteikumi](https://maps.google.com/help/terms_maps/) un [Google konfidencialitātes politika](https://policies.google.com/privacy).",
+      "back": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the United Kingdom. Their use is governed by the [Google Maps Terms of Service] and [Google's Privacy Policy]."
+    }
+  ]
+}

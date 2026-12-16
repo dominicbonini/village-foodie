@@ -1,0 +1,155 @@
+{
+  "820": [
+    {
+      "text": "DELIVERY · ~15:25 · 0.1 mi",
+      "mainCut": false,
+      "dist": true,
+      "override": null,
+      "width": 219
+    },
+    {
+      "text": "DELIVERY · arrives ~16:25 · outside area",
+      "mainCut": false,
+      "dist": null,
+      "override": true,
+      "width": 219
+    },
+    {
+      "text": "DELIVERY · ~16:25 · 0.1 mi",
+      "mainCut": false,
+      "dist": true,
+      "override": null,
+      "width": 219
+    },
+    {
+      "text": "DELIVERY · ~16:25 · 0.1 mi",
+      "mainCut": false,
+      "dist": true,
+      "override": null,
+      "width": 219
+    },
+    {
+      "text": "DELIVERY · ~16:30 · 0.1 mi",
+      "mainCut": false,
+      "dist": true,
+      "override": null,
+      "width": 219
+    },
+    {
+      "text": "DELIVERY · arrives ~17:00 · outside area",
+      "mainCut": false,
+      "dist": null,
+      "override": true,
+      "width": 219
+    },
+    {
+      "text": "DELIVERY · arrives ~17:00 · not checked",
+      "mainCut": false,
+      "dist": null,
+      "override": true,
+      "width": 219
+    }
+  ],
+  "1024": [
+    {
+      "text": "DELIVERY · ~15:25 · 0.1 mi",
+      "mainCut": false,
+      "dist": true,
+      "override": null,
+      "width": 216
+    },
+    {
+      "text": "DELIVERY · arrives ~16:25 · outside area",
+      "mainCut": false,
+      "dist": null,
+      "override": true,
+      "width": 216
+    },
+    {
+      "text": "DELIVERY · ~16:25 · 0.1 mi",
+      "mainCut": false,
+      "dist": true,
+      "override": null,
+      "width": 216
+    },
+    {
+      "text": "DELIVERY · ~16:25 · 0.1 mi",
+      "mainCut": false,
+      "dist": true,
+      "override": null,
+      "width": 216
+    },
+    {
+      "text": "DELIVERY · ~16:30 · 0.1 mi",
+      "mainCut": false,
+      "dist": true,
+      "override": null,
+      "width": 216
+    },
+    {
+      "text": "DELIVERY · arrives ~17:00 · outside area",
+      "mainCut": false,
+      "dist": null,
+      "override": true,
+      "width": 216
+    },
+    {
+      "text": "DELIVERY · arrives ~17:00 · not checked",
+      "mainCut": false,
+      "dist": null,
+      "override": true,
+      "width": 216
+    }
+  ],
+  "1440": [
+    {
+      "text": "DELIVERY · ~15:25 · 0.1 mi",
+      "mainCut": false,
+      "dist": true,
+      "override": null,
+      "width": 216
+    },
+    {
+      "text": "DELIVERY · arrives ~16:25 · outside area",
+      "mainCut": false,
+      "dist": null,
+      "override": true,
+      "width": 216
+    },
+    {
+      "text": "DELIVERY · ~16:25 · 0.1 mi",
+      "mainCut": false,
+      "dist": true,
+      "override": null,
+      "width": 216
+    },
+    {
+      "text": "DELIVERY · ~16:25 · 0.1 mi",
+      "mainCut": false,
+      "dist": true,
+      "override": null,
+      "width": 216
+    },
+    {
+      "text": "DELIVERY · ~16:30 · 0.1 mi",
+      "mainCut": false,
+      "dist": true,
+      "override": null,
+      "width": 216
+    },
+    {
+      "text": "DELIVERY · arrives ~17:00 · outside area",
+      "mainCut": false,
+      "dist": null,
+      "override": true,
+      "width": 216
+    },
+    {
+      "text": "DELIVERY · arrives ~17:00 · not checked",
+      "mainCut": false,
+      "dist": null,
+      "override": true,
+      "width": 216
+    }
+  ]
+}

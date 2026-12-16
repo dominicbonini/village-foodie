@@ -1,0 +1,35 @@
+{
+  "locale": "ne-NP",
+  "spans": [
+    {
+      "id": "P1",
+      "english": "**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.",
+      "translation": "**डेलिभरीका लागि ठेगाना।** कुनै ट्रकले तपाईंसम्म डेलिभरी गर्छ कि गर्दैन भनी जाँच गर्न, हामी तपाईंले प्रविष्ट गर्नुभएको पोस्टकोड वा ठेगाना — र तपाईंबारे अरू केही पनि होइन — एउटा खोज सेवालाई पठाउँछौँ: बेलायतमा postcodes.io, अन्यत्र Google। तपाईं ट्रकको डेलिभरी क्षेत्रभित्र हुनुहुन्छ कि हुनुहुन्न भनी पत्ता लगाउन मात्र हामी उक्त सेवाले फर्काएको स्थान प्रयोग गर्छौँ।",
+      "back": "**Address for delivery.** To check whether a truck delivers to you, we send the postcode or address you have entered -- and nothing else about you -- to a lookup service: postcodes.io in Britain, Google elsewhere. We use the location returned by that service only to find out whether you are within the truck's delivery area."
+    },
+    {
+      "id": "P2",
+      "english": "| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |",
+      "translation": "| Google (Geocoding) | बेलायतबाहिर, डेलिभरीको पोस्टकोड वा ठेगानाको स्थान पत्ता लगाउने (पोस्टकोड वा ठेगाना मात्र) | संयुक्त राज्य अमेरिका |",
+      "back": "| Google (Geocoding) | Outside Britain, finding the location of a delivery postcode or address (postcode or address only) | United States of America |"
+    },
+    {
+      "id": "P3",
+      "english": "menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States",
+      "translation": "मेनुबाट सामग्री निकाल्ने काम, WhatsApp का स्वचालित जवाफहरू र बेलायतबाहिर डेलिभरी ठेगानाको जाँच, जसले संयुक्त राज्य अमेरिकामा रहेका Google का सेवाहरू प्रयोग गर्छन्",
+      "back": "the work of extracting content from menus, WhatsApp's automatic replies and the checking of delivery addresses outside Britain, which use Google's services located in the United States of America"
+    },
+    {
+      "id": "P4",
+      "english": "- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.",
+      "translation": "- **Google मार्फत पत्ता लगाइएका डेलिभरी स्थानहरू** (बेलायतबाहिर: डेलिभरी ठेगानाको स्थान र ट्रकबाट त्यसको दूरी): अर्डर भएको 30 दिनभित्र मेटाइन्छन्।",
+      "back": "- **Delivery locations found through Google** (outside Britain: the location of the delivery address and its distance from the truck): deleted within 30 days of the order being placed."
+    },
+    {
+      "id": "T1",
+      "english": "- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).",
+      "translation": "- HatchGrab ले बेलायतबाहिरका डेलिभरी ठेगानाहरू जाँच गर्न Google Maps का सुविधा र सामग्री प्रयोग गर्छ। तिनको प्रयोग [Google Maps सेवाका सर्तहरू](https://maps.google.com/help/terms_maps/) र [Google को गोपनीयता नीति](https://policies.google.com/privacy) को अधीनमा हुन्छ।",
+      "back": "- HatchGrab uses Google Maps' features and content to check delivery addresses outside Britain. Their use is subject to the [Google Maps Terms of Service] and [Google's Privacy Policy]."
+    }
+  ]
+}
