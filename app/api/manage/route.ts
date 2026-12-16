@@ -237,7 +237,7 @@ const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   'bulk_delete_items', 'save_slot_capacity', 'upsert_item', 'delete_item', 'toggle_item', 'upsert_modifier_group',
   'upsert_upsell_rule', 'delete_upsell_rule', 'get_upsell_rules', 'delete_modifier_group', 'upsert_modifier_option',
   'delete_modifier_option', 'assign_modifier_to_category', 'unassign_modifier_from_category', 'set_item_modifier_group',
-  'set_item_modifier_groups_bulk', 'set_item_group_excluded_options', 'set_item_preorder_bulk', 'update_category_order',
+  'set_item_modifier_groups_bulk', 'set_item_group_excluded_options', 'set_item_preorder_bulk', 'update_category_order', 'update_item_order',
   'upsert_bundle', 'delete_bundle', 'update_bundle_default', 'update_bundle_order',
   // Schedule
   'private_link', 'private_new_link', 'upsert_event', 'update_event_deal', 'delete_event',
@@ -312,7 +312,7 @@ export async function GET(req: NextRequest) {
     { data: upsellRules },
   ] = await Promise.all([
     supabase.from('menu_categories').select('*').eq('truck_id', truck.id).eq('is_active', true).order('sort_order'),
-    supabase.from('menu_items_db').select('*').eq('truck_id', truck.id).eq('is_active', true).order('sort_order'),
+    supabase.from('menu_items_db').select('*').eq('truck_id', truck.id).eq('is_active', true).order('sort_order').order('name'),   // menu-order-1: name breaks a tie
     supabase.from('menu_subcategories').select('id, category_id, name, sort_order').eq('truck_id', truck.id).eq('is_active', true).order('sort_order'),
     supabase.from('modifier_groups').select('*').eq('truck_id', truck.id),
     supabase.from('modifier_options').select('*').in('group_id',
@@ -1076,6 +1076,20 @@ export async function POST(req: NextRequest) {
   if (action === 'update_category_order') {
     const { id, sort_order } = body
     await supabase.from('menu_categories').update({ sort_order }).eq('id', id).eq('truck_id', truck.id)
+    return NextResponse.json({ success: true })
+  }
+
+  // menu-order-1 (16 December 2026): a dish's place inside its group (its category, or its sub-category where the category has
+  // them) — Manage › Menu › Items sends one per dish of that group (1, 2, 3, …) after a drag, exactly as the category list does.
+  // Only sort_order is written (upsert_item would rewrite every field); the truck_id filter keeps it to this truck's own dishes.
+  if (action === 'update_item_order') {
+    const { id, sort_order } = body
+    if (typeof id !== 'string' || !Number.isInteger(sort_order) || sort_order < 0 || sort_order > 100000) {
+      return NextResponse.json({ error: 'invalid' }, { status: 400 })
+    }
+    const { data, error } = await supabase.from('menu_items_db').update({ sort_order }).eq('id', id).eq('truck_id', truck.id).select('id')
+    if (error) return NextResponse.json({ error: error.message }, { status: 400 })
+    if (!data?.length) return NextResponse.json({ error: 'not_found' }, { status: 404 })
     return NextResponse.json({ success: true })
   }
 

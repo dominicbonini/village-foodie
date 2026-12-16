@@ -5080,8 +5080,24 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
                 {groupBySubcategory(catItems, subcatsFor(cat.id)).map(group => (
                 <div key={group.id ?? '__ungrouped'}>
                   {group.name && <p className="text-xs font-black text-orange-500 uppercase tracking-wider px-4 pt-2.5 pb-1">{group.items.length === 0 ? t('category.subcatEmpty', { name: group.name }) : group.name}</p>}
-                  {group.items.map(item => (
-                  <div key={item.id} className="flex items-center gap-3 px-4 py-3 border-b border-slate-50 last:border-0 hover:bg-slate-50 transition-colors">
+                  {group.items.map((item, itemIndex) => (
+                  <div key={item.id}
+                    // menu-order-1 (16 Dec 2026): drag a dish within ITS OWN group — this category's dishes with no sub-category, or
+                    // one sub-category's — with the category list's own mechanism (components/manage/ReorderDrag.tsx: the same
+                    // six-dot handle, lifted row, orange drop line and long press on touch). A drop anywhere else does nothing. What
+                    // is saved: each dish of the group, sort_order 1, 2, 3, … (update_item_order), then reload and "Item order updated".
+                    {...reorderRowProps(group.items, itemIndex, async next => {
+                      try {
+                        await Promise.all(next.map((it, i) => api('update_item_order', { id: it.id, sort_order: i + 1 })))
+                        reload()
+                        showToast(t('toast.itemOrderUpdated'))
+                      } catch (e: any) {
+                        showToast(e.message, 'error')
+                      }
+                    })}
+                    data-menu-item-row={item.id}
+                    className="flex items-center gap-3 px-4 py-3 border-b border-slate-50 last:border-0 hover:bg-slate-50 transition-colors">
+                    <DragHandle title={t('category.dragToReorder')} />
                     {/* Item image */}
                     <ImageDropSlot
                       title={t('category.photoTitle')}

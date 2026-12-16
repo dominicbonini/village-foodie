@@ -2852,7 +2852,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
   )
 
   // ── Operator Add Order menu navigation ──────────────────────────────────────
-  // Top-level category TABS (no long scroll) + FLAT alphabetical items. Subcategory headings are
+  // Top-level category TABS (no long scroll) + FLAT items in the menu's own order (menu-order-1). Subcategory headings are
   // NOT used on THIS screen (the customer order page + Menu & Stock editor still group by subcategory
   // — that feature/data is untouched). Same category ordering both render paths used.
   const menuCats = [
@@ -2861,18 +2861,18 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
   ]
   // Default to the first category; self-heal if the active tab disappears (menu reload / now-empty cat).
   const selectedMenuCat = (activeMenuCat && menuCats.includes(activeMenuCat)) ? activeMenuCat : (menuCats[0] ?? null)
-  // FLAT sort, structured for a FUTURE "featured / bestseller" tier: items with a higher `sort_priority`
-  // (or a `featured` flag) float to the TOP in priority order; the REST are alphabetical by name. No such
-  // column exists on menu_items_db today, so both read undefined ⇒ priority 0 for all ⇒ PURE ALPHABETICAL
-  // now (the current ask). To enable later: add `sort_priority int` (or `featured boolean`) to
-  // menu_items_db, surface it on the MenuItem type + /api/menu select — the comparator already honours it,
-  // featured floats up, the rest stay alphabetical, NO re-architecting.
+  // FLAT list, structured for a FUTURE "featured / bestseller" tier: items with a higher `sort_priority`
+  // (or a `featured` flag) float to the TOP in priority order. No such column exists on menu_items_db today,
+  // so both read undefined ⇒ priority 0 for all.
+  // ⚠️ menu-order-1 (16 Dec 2026): the REST keep the MENU'S OWN ORDER — the order the truck set by dragging in
+  // Manage › Menu (/api/menu returns its items that way: sub-category group, then sort_order, then name;
+  // lib/menu-order.ts). It was alphabetical. Array.prototype.sort is stable, so equal priorities keep it.
   const sortMenuItems = (items: MenuItem[]) => {
     const priorityOf = (i: MenuItem) => {
       const f = i as { sort_priority?: number; featured?: boolean }
       return Number(f.sort_priority ?? (f.featured ? 1 : 0)) || 0
     }
-    return [...items].sort((a, b) => priorityOf(b) - priorityOf(a) || a.name.localeCompare(b.name))
+    return [...items].sort((a, b) => priorityOf(b) - priorityOf(a))
   }
   // ── 🔴 SAY WHAT THE STOCK NUMBERS ARE WORTH, WHEN THEY ARE NOT WORTH THEIR FACE VALUE ──────────
   // A frozen count and a live count look identical on the tiles, and an ABSENT count looks exactly like

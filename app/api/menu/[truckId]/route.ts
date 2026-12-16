@@ -2,6 +2,7 @@
 // Supabase-only menu API
 
 import { deliveryGate } from '@/lib/delivery/server'   // delivery-1
+import { sortMenuItemsLikeManage } from '@/lib/menu-order'   // menu-order-1
 import { deliveryPayAtTruckForTesting } from '@/lib/delivery/test-pay-at-truck'   // delivery-4: testing only
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase'
@@ -114,7 +115,7 @@ export async function GET(
   // Fetch all menu data from Supabase
   const [
     { data: categories, error: catError },
-    { data: items, error: itemsError },
+    { data: itemsUnsorted, error: itemsError },
     { data: subcategories },
     { data: bundles },
     { data: upsellRules },
@@ -135,6 +136,7 @@ export async function GET(
       .select('*, default_stock, menu_categories!category_id(name)')
       .eq('truck_id', truck.id)
       .eq('is_active', true)
+      .order('sort_order', { ascending: true })   // menu-order-1: the truck's own order (Manage › Menu drag), name breaks a tie
       .order('name'),
 
     supabase
@@ -184,6 +186,11 @@ export async function GET(
       .from('item_modifier_groups')
       .select('menu_item_id, group_id, excluded_option_ids'),
   ])
+
+  // menu-order-1: the dishes in exactly the order Manage › Menu shows them — category, then the sub-category group (none first),
+  // then sort_order, then name (lib/menu-order.ts). Every reader of this payload keeps the order: the customer page (list and tabs),
+  // Add order, Menu & Stock, the edit-order list and the deal pickers.
+  const items = itemsUnsorted ? sortMenuItemsLikeManage(itemsUnsorted, categories || [], subcategories || []) : itemsUnsorted
 
   console.log('[MENU API] Query results:')
   console.log('  categories:', categories?.length || 0, catError)

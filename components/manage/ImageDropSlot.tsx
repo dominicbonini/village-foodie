@@ -12,6 +12,7 @@
 // misses cannot happen.
 import type { ReactNode } from 'react'
 import { useDragDrop } from '@/lib/useDragDrop'
+import { isReorderDragging } from '@/components/manage/ReorderDrag'   // menu-order-1
 
 /** Images only. The menu-import dropzone accepts PDFs too and is a different control
  *  (components/menu/MenuUploadFields.tsx) — a photo slot must never take a PDF. */
@@ -29,7 +30,11 @@ export function ImageDropSlot({
    *  each show it at a sensible weight without this component guessing. */
   draggingClassName?: string
 }) {
-  const { isDragging, dragProps } = useDragDrop(f => { if (!disabled) onFile(f) }, IMAGE_ACCEPT)
+  const { isDragging, dragProps: fileDragProps } = useDragDrop(f => { if (!disabled) onFile(f) }, IMAGE_ACCEPT)
+  // menu-order-1: a dish row being dragged to a new place (Manage › Menu) is not a photo: let that drag pass to the row — no ring,
+  // no swallowed drop. A file dragged in behaves exactly as before.
+  const dragProps = Object.fromEntries(Object.entries(fileDragProps).map(([k, h]) =>
+    [k, (e: Parameters<typeof h>[0]) => { if (!isReorderDragging()) h(e) }])) as typeof fileDragProps
   return (
     <label
       {...dragProps}
