@@ -40,5 +40,18 @@
   "save": "Salvesta pakkumine",
   "emptyBody": "Loo komplektpakkumine, näiteks „Lõunakomplekt — mis tahes pitsa + jook + dipikaste hinnaga {price}“",
   "manualHelp": "See pakkumine ei ilmu üritustele, kui sa seda vahekaardil Ajakava sisse ei lülita.",
-  "saving": "Salvestan…"
+  "saving": "Salvestan…",
+  "howMany": "Kogus",
+  "slotPanelTitle": "Osa {n} – mida kliendid saavad valida?",
+  "slotPanelHelp": "Märgi terve kategooria või ava see, et valida alamkategooriaid või üksikuid tooteid.",
+  "all": "kõik",
+  "showsAs": "Kuvatakse: {label}",
+  "done": "Valmis",
+  "summary": "{n, plural, one {Kliendid valivad {count} toote: {parts}} other {Kliendid valivad {count} toodet: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Kliendid valivad {count} toote ja {inc} on hinnas: {parts} · {included} hinnas} other {Kliendid valivad {count} toodet ja {inc} on hinnas: {parts} · {included} hinnas}}",
+  "summaryAllIncluded": "{n, plural, one {Hinnas on {count} toode: {included}} other {Hinnas on {count} toodet: {included}}}",
+  "items": "{n, plural, one {{count} toode} other {{count} toodet}}",
+  "close": "Sulge",
+  "fewer": "Vähem",
+  "more": "Rohkem"
 }

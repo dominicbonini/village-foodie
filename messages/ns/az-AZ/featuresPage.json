@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Menyunuz və cədvəlinizlə bağlı WhatsApp sorğularına avtomatik cavab verin.",
     "messenger_instagram_replies": "WhatsApp-da avtomatik cavablar kimi, Messenger və Instagram sorğuları üçün.",
     "sms_order_alerts": "Sifariş hazır olanda müştərilərə avtomatik SMS göndərin.",
-    "loyalty_stamp_cards": "Daimi müştəriləri rəqəmsal möhür kartları ilə mükafatlandırın — möhürlər avtomatik toplanır və istifadə olunur."
+    "loyalty_stamp_cards": "Daimi müştəriləri rəqəmsal möhür kartları ilə mükafatlandırın — möhürlər avtomatik toplanır və istifadə olunur.",
+    "delivery": "Yaxınlıqdakı müştərilərə çatdırın. Çatdırılma məsafəsini, çatdırılma haqqını və minimum sifarişi siz seçirsiniz."
   },
   "metaTitle": "Planlar və funksiyaların müqayisəsi — HatchGrab {country}"
 }

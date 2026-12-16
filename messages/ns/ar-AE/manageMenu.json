@@ -25,7 +25,8 @@
     "chooseCategory": "يُرجى اختيار فئة",
     "itemAdded": "تمت إضافة الصنف",
     "itemRemoved": "تمت إزالة الصنف",
-    "categoryOrderUpdated": "تم تحديث ترتيب الفئات"
+    "categoryOrderUpdated": "تم تحديث ترتيب الفئات",
+    "itemOrderUpdated": "تم تحديث ترتيب الأصناف"
   },
   "hiddenNotice": {
     "title": "{count, plural, zero {لا توجد أصناف غير ظاهرة للعملاء} one {صنف واحد غير ظاهر للعملاء} two {صنفان غير ظاهرين للعملاء} few {# أصناف غير ظاهرة للعملاء} many {# صنفًا غير ظاهر للعملاء} other {# صنف غير ظاهر للعملاء}}",

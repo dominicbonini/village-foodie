@@ -40,5 +40,18 @@
   "save": "Simpan set",
   "emptyBody": "Cipta set kombo seperti “Set Makan Tengah Hari — mana-mana piza + minuman + sos celup pada harga {price}”",
   "manualHelp": "Set ini tidak akan muncul pada acara melainkan anda mengaktifkannya dalam tab Jadual.",
-  "saving": "Menyimpan…"
+  "saving": "Menyimpan…",
+  "howMany": "Bilangan",
+  "slotPanelTitle": "Slot {n} – apa yang pelanggan boleh pilih?",
+  "slotPanelHelp": "Tandakan seluruh kategori, atau bukanya untuk memilih subkategori atau item tunggal.",
+  "all": "semua",
+  "showsAs": "Dipaparkan sebagai: {label}",
+  "done": "Selesai",
+  "summary": "{n, plural, other {Pelanggan memilih {count} item: {parts}}}",
+  "summaryIncluded": "{n, plural, other {Pelanggan memilih {count} item dan mendapat {inc} item yang sudah termasuk: {parts} · {included} sudah termasuk}}",
+  "summaryAllIncluded": "{n, plural, other {Pelanggan mendapat {count} item yang sudah termasuk: {included}}}",
+  "items": "{n, plural, other {{count} item}}",
+  "close": "Tutup",
+  "fewer": "Kurangkan",
+  "more": "Tambah"
 }

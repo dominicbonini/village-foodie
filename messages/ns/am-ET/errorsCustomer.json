@@ -34,5 +34,16 @@
   "order_not_placed": "ይቅርታ — ትዕዛዝዎን ማስገባት አልቻልንም። ምንም ገንዘብ አልተቀነሰም።",
   "truck_not_taking_orders": "ይህ የምግብ መኪና ከእንግዲህ ትዕዛዝ አይቀበልም። ምንም ገንዘብ አልተቀነሰም።",
   "category_closed_paying": "ይቅርታ — እየከፈሉ ሳሉ {category} ስለተዘጋ ትዕዛዝዎን ማስገባት አልቻልንም። ምንም ገንዘብ አልተቀነሰም።",
-  "pay_at_hatch_unavailable": "ይህ የምግብ መኪና በአሁኑ ጊዜ “ሲወስዱ ይክፈሉ” ትዕዛዞችን በኦንላይን እየተቀበለ አይደለም። እባክዎ በካርድ ይክፈሉ።"
+  "pay_at_hatch_unavailable": "ይህ የምግብ መኪና በአሁኑ ጊዜ “ሲወስዱ ይክፈሉ” ትዕዛዞችን በኦንላይን እየተቀበለ አይደለም። እባክዎ በካርድ ይክፈሉ።",
+  "deal_pick_invalid": "አንዳንድ የ{deal} ምርጫዎች አይገኙም። እባክዎ እንደገና ይምረጡ።",
+  "delivery_unavailable": "ለዚህ ትዕዛዝ ማድረስ አይገኝም። መጥተው ለመውሰድ ማዘዝ ይችላሉ።",
+  "delivery_outside": "ይቅርታ፣ ወደ ፖስትኮድ {postcode} አናደርስም።",
+  "delivery_not_found": "ያንን ፖስትኮድ ማግኘት አልቻልንም።",
+  "delivery_lookup_down": "አሁን ፖስትኮዶችን ማረጋገጥ አንችልም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
+  "delivery_minimum": "ለማድረስ ተጨማሪ {amount} ያክሉ",
+  "delivery_window_full": "ያ የማድረሻ ሰዓት ሞልቷል። ሌላ ሰዓት ይምረጡ።",
+  "delivery_details": "እባክዎ አድራሻዎን እና ስልክ ቁጥርዎን ይሙሉ።",
+  "delivery_outside_address": "ይቅርታ፣ ወደዚህ አድራሻ አናደርስም።",
+  "delivery_address_not_found": "ያንን አድራሻ ማግኘት አልቻልንም። ያረጋግጡትና እንደገና ይሞክሩ።",
+  "delivery_lookup_down_address": "አሁን አድራሻዎችን ማረጋገጥ አንችልም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።"
 }

@@ -25,7 +25,8 @@
     "chooseCategory": "Chọn danh mục",
     "itemAdded": "Đã thêm món",
     "itemRemoved": "Đã xóa món",
-    "categoryOrderUpdated": "Đã cập nhật thứ tự danh mục"
+    "categoryOrderUpdated": "Đã cập nhật thứ tự danh mục",
+    "itemOrderUpdated": "Đã cập nhật thứ tự món"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# món} other {# món}} đang bị ẩn với khách",

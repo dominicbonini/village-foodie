@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Privatumo politika
 
 **Paskutinį kartą atnaujinta:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Kai pateikiate užsakymą per furgono užsakymų puslapį, mes renkame ir tam fu
 
 - Jūsų vardą.
 - Jūsų el. pašto adresą, jei jį pateikiate, kad furgonas galėtų atsiųsti jums patvirtinimą ir pranešti, kad jūsų užsakymas paruoštas.
-- Jūsų telefono numerį, jei jį pateikiate.
-- Jūsų užsakymą: prekes, bet kokias jūsų pridėtas pastabas ar informaciją apie alergijas, atsiėmimo laiką ir sumą.
+- Jūsų telefono numerį, jei jį pateikiate. Užsakymui su pristatymu telefono numeris būtinas.
+- Užsakymo su pristatymu atveju: jūsų pristatymo adresą ir bet kokią pastabą vairuotojui.
+- Jūsų užsakymą: prekes, bet kokias jūsų pridėtas pastabas ar informaciją apie alergijas, atsiėmimo ar pristatymo laiką ir sumą.
 
 **Šių duomenų neparduodame, nenaudojame savo pačių rinkodarai ir neperduodame kitiems furgonams.** Juos naudojame tik tam, kad teiktume užsakymų paslaugą furgonui, iš kurio užsisakėte.
 
 Furgonas sprendžia, kiek laiko saugoti jūsų duomenis ir kaip su jumis susisiekti vėliau. Tam taikoma jo paties privatumo praktika. Jei nežinote, kas yra tas furgonas, susisiekite su mumis adresu privacy@hatchgrab.com, ir mes jus nukreipsime.
 
 **Pastabos apie alergijas ir mitybą.** Perduodame jas furgonui kartu su jūsų užsakymu ir niekam kitam jų nenaudojame. Jas kartu su jūsų vardu ir kontaktiniais duomenimis pašaliname praėjus 12 mėnesių po užsakymo (žr. 7 skyrių).
+
+**Pristatymo adresai.** Kad patikrintume, ar furgonas pristato jums, jūsų įvestą pašto kodą arba adresą — ir nieko daugiau apie jus — siunčiame į paieškos paslaugą: JK – į postcodes.io, kitur – į Google. Jos grąžinamą vietą naudojame tik tam, kad nustatytume, ar esate furgono pristatymo zonoje.
 
 **Informacija apie alergenus.** Kai furgonas skelbia informaciją apie alergenus, mes rodome tai, ką furgonas patvirtino. Mes jos savarankiškai netikriname. Apie rimtą alergiją visada praneškite tiesiogiai furgonui.
 
@@ -133,6 +136,8 @@ Naudojamės nedideliu skaičiumi paslaugų teikėjų, kurių kiekvienas duomenis
 | Apple ir Google | Tiesioginių pranešimų pristatymas į jūsų įrenginį | Jungtinės Amerikos Valstijos |
 | Meta (WhatsApp) | WhatsApp žinučių perdavimas tarp jūsų klientų ir jūsų verslo numerio | Jungtinės Amerikos Valstijos |
 | Stripe | Mokėjimų iš jūsų klientų priėmimas ir jų pervedimas jums | Jungtinės Amerikos Valstijos |
+| postcodes.io (Ideal Postcodes) | Pašto kodo vietos nustatymas, siekiant patikrinti, ar furgonas ten pristato (tik pašto kodas) | Jungtinė Karalystė / Europos Sąjunga |
+| Google (Geocoding) | Pristatymo pašto kodo ar adreso vietos nustatymas už JK ribų (tik pašto kodas ar adresas) | Jungtinės Amerikos Valstijos |
 | Anthropic (Claude) | Jūsų mums siunčiamų žinučių vertimas ir pagalba rengiant mūsų atsakymų juodraščius | Jungtinės Amerikos Valstijos |
 | Namecheap | Mūsų el. pašto dėžutės | Jungtinės Amerikos Valstijos |
 
@@ -140,7 +145,7 @@ Duomenis taip pat galime atskleisti, kai to reikalauja įstatymai, arba siekdami
 
 **Asmens duomenų neparduodame ir nesidaliname jais reklamos tikslais.**
 
-**Tarptautiniai perdavimai.** Jūsų paskyros duomenys ir užsakymų duomenys saugomi ir tvarkomi Jungtinėje Karalystėje. Kai kurie dalykai tvarkomi už jos ribų: meniu nuskaitymas ir WhatsApp automatiniai atsakymai, kuriems naudojama Google paslauga Jungtinėse Amerikos Valstijose; WhatsApp žinučių pristatymas, kurį atlieka Meta Jungtinėse Amerikos Valstijose; mokėjimai, kuriuos tvarko Stripe Jungtinėse Amerikos Valstijose; tiesioginiai pranešimai, kuriuos pristato Apple ir Google Jungtinėse Amerikos Valstijose; žinučių vertimas ir atsakymų rengimas, kuriems naudojama Anthropic Jungtinėse Amerikos Valstijose; ir mūsų el. pašto dėžutės, kurias talpina Namecheap Jungtinėse Amerikos Valstijose. Kai duomenys perduodami už JK ribų, perdavimui taikomi JK tinkamumo reglamentai (UK adequacy regulations) arba International Data Transfer Agreement (Tarptautinio duomenų perdavimo sutartis) ar Addendum (Priedas), o kai to reikalauja jūsų šalies teisė, – ir tos teisės pripažįstama apsaugos priemonė. Galite paprašyti mūsų informacijos apie taikomas apsaugos priemones.
+**Tarptautiniai perdavimai.** Jūsų paskyros duomenys ir užsakymų duomenys saugomi ir tvarkomi Jungtinėje Karalystėje. Kai kurie dalykai tvarkomi už jos ribų: meniu nuskaitymas, WhatsApp automatiniai atsakymai ir pristatymo adresų tikrinimas už JK ribų, kuriems naudojamos Google paslaugos Jungtinėse Amerikos Valstijose; WhatsApp žinučių pristatymas, kurį atlieka Meta Jungtinėse Amerikos Valstijose; mokėjimai, kuriuos tvarko Stripe Jungtinėse Amerikos Valstijose; tiesioginiai pranešimai, kuriuos pristato Apple ir Google Jungtinėse Amerikos Valstijose; žinučių vertimas ir atsakymų rengimas, kuriems naudojama Anthropic Jungtinėse Amerikos Valstijose; ir mūsų el. pašto dėžutės, kurias talpina Namecheap Jungtinėse Amerikos Valstijose. Kai duomenys perduodami už JK ribų, perdavimui taikomi JK tinkamumo reglamentai (UK adequacy regulations) arba International Data Transfer Agreement (Tarptautinio duomenų perdavimo sutartis) ar Addendum (Priedas), o kai to reikalauja jūsų šalies teisė, – ir tos teisės pripažįstama apsaugos priemonė. Galite paprašyti mūsų informacijos apie taikomas apsaugos priemones.
 
 Plečiantis mūsų paslaugai, galime pridėti naujų teikėjų, įskaitant SMS paslaugų teikėją. Šį sąrašą atnaujinsime prieš jiems pradedant tvarkyti jūsų duomenis.
 
@@ -149,7 +154,8 @@ Plečiantis mūsų paslaugai, galime pridėti naujų teikėjų, įskaitant SMS p
 ## 7. Kiek laiko saugome duomenis
 
 - **Operatorių paskyros:** tol, kol paskyra aktyvi, ir 12 mėnesių po jos uždarymo.
-- **Užsakymų įrašai, kuriuose yra klientų duomenų:** 12 mėnesių, po to kliento vardas, el. pašto adresas ir telefonas bei visos užsakymo pastabos (įskaitant pastabas apie alergijas ar mitybą) pašalinami ir lieka tik nuasmeninti užsakymo duomenys.
+- **Užsakymų įrašai, kuriuose yra klientų duomenų:** 12 mėnesių, po to kliento vardas, el. pašto adresas ir telefonas, bet koks pristatymo adresas ir pastaba vairuotojui bei visos užsakymo pastabos (įskaitant pastabas apie alergijas ar mitybą) pašalinami ir lieka tik nuasmeninti užsakymo duomenys.
+- **Per Google nustatytos pristatymo vietos** (už JK ribų: pristatymo adreso vieta ir jos atstumas nuo furgono): ištrinamos per 30 dienų nuo užsakymo.
 - **Nebaigti internetiniai užsakymai, apmokami kortele** (pradėti, bet niekada nepateikti): ištrinami per parą nuo jų galiojimo pabaigos. Jei mokėjimas kortele dar buvo rezervuotas, jie ištrinami per parą nuo tos rezervacijos panaikinimo.
 - **WhatsApp žinutės, kurias jūsų klientai siunčia furgonui, ir mūsų automatiniai atsakymai:** 12 mėnesių.
 - **Nuasmeninti užsakymų ir pardavimų duomenys:** saugomi neribotą laiką, kad furgonai išsaugotų savo prekybos istoriją. Šių duomenų negalima susieti su konkrečiu asmeniu.
@@ -180,7 +186,7 @@ Pagal JK duomenų apsaugos teisę ir, kai ji taikoma, šalies, kurioje gyvenate,
 
 **Prašymo pateikimas.** Rašykite adresu privacy@hatchgrab.com. Prieš imdamiesi veiksmų patikrinsime, ar prašymas tikras. Galite paprašyti, kad prašymą už jus pateiktų kitas asmuo, ir dėl to, kad pateikėte prašymą, su jumis nesielgsime kitaip. Atsakysime per vieną mėnesį arba anksčiau, jei to reikalauja jūsų šalies teisė. Jei užsisakėte iš furgono, jūsų prašymą galime perduoti tam furgonui, nes jis sprendžia, kaip naudojami jūsų užsakymo duomenys. Jei prašymą atmesime, galite paprašyti mūsų jį peržiūrėti dar kartą, atsakydami į mūsų atsakymą.
 
-**Paskyros ištrynimas.** Operatoriai gali paprašyti ištrinti paskyrą programėlėje arba parašę adresu privacy@hatchgrab.com. Ištrinsime jūsų paskyrą ir asmens duomenis, išskyrus atvejus, kai privalome saugoti įrašus dėl apskaitos ar teisinių priežasčių. Kai operatoriaus paskyra ištrinama, iš mūsų saugomų užsakymų taip pat pašaliname jo klientų vardus, kontaktinius duomenis ir pastabas.
+**Paskyros ištrynimas.** Operatoriai gali paprašyti ištrinti paskyrą programėlėje arba parašę adresu privacy@hatchgrab.com. Ištrinsime jūsų paskyrą ir asmens duomenis, išskyrus atvejus, kai privalome saugoti įrašus dėl apskaitos ar teisinių priežasčių. Kai operatoriaus paskyra ištrinama, iš mūsų saugomų užsakymų taip pat pašaliname jo klientų vardus, kontaktinius duomenis, pristatymo adresus ir pastabas.
 
 **Rinkodaros el. laiškai.** Rinkodaros el. laiškus siunčiame tik tada, kai tai leidžia šalies, kurioje gyvenate, teisė, o kai kuriose šalyse tai reiškia – tik gavę jūsų sutikimą. Kiekviename jų nurodoma, nuo ko jis siunčiamas, pateikiamas mūsų pašto adresas ir nurodoma, kaip atsisakyti jų gavimo. Jei paprašysite nustoti, taip ir padarysime nemokamai ir per 10 darbo dienų. El. laiškai apie užsakymą ar jūsų paskyrą nėra rinkodara. Jei mes ar furgonas siūlome atnaujinimus apie užsakymą tekstinėmis žinutėmis, jas gausite tik tada, jei sutiksite, ir galėsite bet kada jas sustabdyti.
 

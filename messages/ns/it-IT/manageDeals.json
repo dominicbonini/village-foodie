@@ -40,5 +40,18 @@
   "save": "Salva offerta",
   "emptyBody": "Crea un menu combo come «Menu pranzo — una pizza a scelta + bibita + salsa a {price}»",
   "manualHelp": "Questa offerta non comparirà negli eventi finché non la attivi nella scheda Calendario.",
-  "saving": "Salvataggio…"
+  "saving": "Salvataggio…",
+  "howMany": "Quantità",
+  "slotPanelTitle": "Posizione {n} — cosa possono scegliere?",
+  "slotPanelHelp": "Seleziona una categoria intera, o aprila per scegliere sottocategorie o singoli articoli.",
+  "all": "tutte",
+  "showsAs": "Appare come: {label}",
+  "done": "Fatto",
+  "summary": "{n, plural, one {I clienti scelgono {count} articolo: {parts}} other {I clienti scelgono {count} articoli: {parts}}}",
+  "summaryIncluded": "{n, plural, one {I clienti scelgono {count} articolo e l’offerta ne include {inc} in più: {parts} · Incluso: {included}} other {I clienti scelgono {count} articoli e l’offerta ne include {inc} in più: {parts} · Incluso: {included}}}",
+  "summaryAllIncluded": "{n, plural, one {L’offerta include {count} articolo: {included}} other {L’offerta include {count} articoli: {included}}}",
+  "items": "{n, plural, one {{count} articolo} other {{count} articoli}}",
+  "close": "Chiudi",
+  "fewer": "Meno",
+  "more": "Più"
 }

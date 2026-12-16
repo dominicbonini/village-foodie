@@ -15,5 +15,6 @@
     "companyNumber": "Ընկերության №",
     "registrationNumber": "Գրանցման №",
     "taxNumber": "{label} №"
-  }
+  },
+  "delivery": "Առաքման վճար"
 }

@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "डिजिटल लॉयल्टी स्टैम्प कार्ड"
+    },
+    "delivery": {
+      "name": "डिलीवरी ऑर्डर"
     }
   },
   "cardRegionOnline": "स्टैंडर्ड {region}",

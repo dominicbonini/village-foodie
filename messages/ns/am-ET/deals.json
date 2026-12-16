@@ -13,5 +13,11 @@
   "backButton": "ወደ ኋላ",
   "cancel": "ይቅር",
   "chooseRequired": "ግዴታ የሆኑ አማራጮችን ይምረጡ",
-  "apply": "ጥምር ምግቡን ያክሉ · {amount}"
+  "apply": "ጥምር ምግቡን ያክሉ · {amount}",
+  "slotProgress": "{x}/{n}",
+  "choosePick": "ከ{n} ውስጥ {i}ኛውን ይምረጡ…",
+  "autoFilled": "{dish} × {n}",
+  "included": "የተካተተ",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

@@ -1,0 +1,12 @@
+{
+  "pickup": "Retiro",
+  "sheetTitle": "Retiro o a domicilio",
+  "pickupInstead": "Pedir para retirar",
+  "phone": {
+    "pickup": "Retiro"
+  },
+  "settings": {
+    "switchHelp": "Deja que los clientes elijan envío a domicilio además de retiro.",
+    "eventOffPickup": "Desactivado en este evento. El retiro sigue abierto."
+  }
+}

@@ -34,5 +34,16 @@
   "order_not_placed": "Leider konnten wir Ihre Bestellung nicht aufgeben. Es wurde kein Geld abgebucht.",
   "truck_not_taking_orders": "Dieser Foodtruck nimmt keine Bestellungen mehr an. Es wurde kein Geld abgebucht.",
   "category_closed_paying": "Leider wurde {category} geschlossen, während Sie bezahlt haben, daher konnten wir Ihre Bestellung nicht aufgeben. Es wurde kein Geld abgebucht.",
-  "pay_at_hatch_unavailable": "Dieser Foodtruck nimmt derzeit keine Online-Bestellungen mit Bezahlung bei Abholung an. Bitte bezahlen Sie mit Karte."
+  "pay_at_hatch_unavailable": "Dieser Foodtruck nimmt derzeit keine Online-Bestellungen mit Bezahlung bei Abholung an. Bitte bezahlen Sie mit Karte.",
+  "deal_pick_invalid": "Einige Optionen für {deal} sind nicht verfügbar. Bitte wählen Sie neu.",
+  "delivery_unavailable": "Lieferung ist für diese Bestellung nicht verfügbar. Sie können zur Abholung bestellen.",
+  "delivery_outside": "Leider liefern wir nicht nach {postcode}.",
+  "delivery_not_found": "Wir konnten diese Postleitzahl nicht finden.",
+  "delivery_lookup_down": "Wir können Postleitzahlen gerade nicht prüfen. Bitte versuchen Sie es gleich noch einmal.",
+  "delivery_minimum": "Für die Lieferung fehlen noch {amount}",
+  "delivery_window_full": "Diese Lieferzeit ist ausgebucht. Bitte wählen Sie eine andere Zeit.",
+  "delivery_details": "Bitte geben Sie Ihre Adresse und Telefonnummer an.",
+  "delivery_outside_address": "Leider liefern wir nicht an diese Adresse.",
+  "delivery_address_not_found": "Wir konnten diese Adresse nicht finden. Prüfen Sie sie und versuchen Sie es erneut.",
+  "delivery_lookup_down_address": "Wir können Adressen gerade nicht prüfen. Bitte versuchen Sie es gleich noch einmal."
 }

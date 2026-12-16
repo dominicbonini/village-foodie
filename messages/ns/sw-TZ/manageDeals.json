@@ -40,5 +40,18 @@
   "save": "Hifadhi ofa ya mlo",
   "emptyBody": "Tengeneza ofa ya mlo kama “Ofa ya mlo wa mchana — piza yoyote + kinywaji + mchuzi kwa {price}”",
   "manualHelp": "Ofa hii ya mlo haitaonekana kwenye matukio isipokuwa uiwashe kwenye kichupo cha “Ratiba”.",
-  "saving": "Inahifadhi…"
+  "saving": "Inahifadhi…",
+  "howMany": "Idadi",
+  "slotPanelTitle": "Sehemu {n} – wateja wanaweza kuchagua nini?",
+  "slotPanelHelp": "Weka alama kwenye kategoria nzima, au ifungue ili kuchagua kategoria ndogo au bidhaa moja moja.",
+  "all": "zote",
+  "showsAs": "Itaonekana hivi: {label}",
+  "done": "Nimemaliza",
+  "summary": "{n, plural, one {Wateja wanachagua bidhaa {count}: {parts}} other {Wateja wanachagua bidhaa {count}: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Wateja wanachagua bidhaa {count} na wanapata bidhaa {inc} zilizojumuishwa: {parts} · {included} zimejumuishwa} other {Wateja wanachagua bidhaa {count} na wanapata bidhaa {inc} zilizojumuishwa: {parts} · {included} zimejumuishwa}}",
+  "summaryAllIncluded": "{n, plural, one {Wateja wanapata bidhaa {count} iliyojumuishwa: {included}} other {Wateja wanapata bidhaa {count} zilizojumuishwa: {included}}}",
+  "items": "{n, plural, one {bidhaa {count}} other {bidhaa {count}}}",
+  "close": "Funga",
+  "fewer": "Punguza",
+  "more": "Ongeza"
 }

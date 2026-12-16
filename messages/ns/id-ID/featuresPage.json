@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Balasan otomatis WhatsApp untuk pertanyaan tentang menu dan jadwal Anda.",
     "messenger_instagram_replies": "Sama seperti balasan otomatis WhatsApp, untuk pertanyaan di Messenger dan Instagram.",
     "sms_order_alerts": "Kirim SMS otomatis ke pelanggan saat pesanan mereka siap.",
-    "loyalty_stamp_cards": "Beri hadiah pelanggan setia dengan kartu stempel digital — stempel dikumpulkan dan ditukar secara otomatis."
+    "loyalty_stamp_cards": "Beri hadiah pelanggan setia dengan kartu stempel digital — stempel dikumpulkan dan ditukar secara otomatis.",
+    "delivery": "Antar pesanan ke pelanggan di sekitar. Anda yang menentukan jarak, biaya pengantaran, dan minimal pesanan."
   },
   "metaTitle": "Perbandingan paket & fitur — HatchGrab {country}"
 }

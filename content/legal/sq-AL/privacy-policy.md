@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Politika e privatësisë
 
 **Përditësuar së fundi:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Kur dërgoni një porosi përmes faqes së porosive të një food truck-u, ne mb
 
 - Emrin tuaj.
 - Adresën tuaj të email-it, nëse e jepni, që food truck-u t’ju dërgojë konfirmimin dhe t’ju njoftojë kur porosia është gati.
-- Numrin tuaj të telefonit, nëse e jepni.
-- Porosinë tuaj: artikujt, çdo shënim ose informacion për alergji që shtoni, orën e marrjes dhe shumën.
+- Numrin tuaj të telefonit, nëse e jepni. Për një porosi me dërgesë nevojitet numri i telefonit.
+- Për një porosi me dërgesë: adresën tuaj të dërgesës dhe çdo shënim për shoferin.
+- Porosinë tuaj: artikujt, çdo shënim ose informacion për alergji që shtoni, orën e marrjes ose të dërgesës dhe shumën.
 
 **Ne nuk i shesim këto të dhëna, nuk i përdorim për marketingun tonë dhe nuk i ndajmë me food truck-e të tjera.** I përdorim vetëm për t’i ofruar shërbimin e porosive food truck-ut nga i cili keni porositur.
 
 Food truck-u vendos sa kohë t’i mbajë të dhënat tuaja dhe si t’ju kontaktojë më pas. Për këtë zbatohen praktikat e tij të privatësisë. Nëse nuk jeni të sigurt cili është food truck-u, na kontaktoni në privacy@hatchgrab.com dhe do t’ju drejtojmë tek ai.
 
 **Shënimet për alergji dhe dietë.** Ia kalojmë food truck-ut bashkë me porosinë tuaj dhe nuk i përdorim për asgjë tjetër. I heqim, bashkë me emrin dhe të dhënat tuaja të kontaktit, 12 muaj pas porosisë (shihni seksionin 7).
+
+**Adresat e dërgesave.** Për të kontrolluar nëse një food truck bën dërgesa te ju, ne e dërgojmë kodin postar ose adresën që vendosni — dhe asgjë tjetër për ju — te një shërbim kërkimi: postcodes.io në Mbretërinë e Bashkuar, Google në vende të tjera. Ne e përdorim vendndodhjen që ai kthen vetëm për të përcaktuar nëse ndodheni brenda zonës së dërgesave të food truck-ut.
 
 **Informacioni për alergjenët.** Kur një food truck publikon informacion për alergjenët, ne shfaqim atë që ka konfirmuar food truck-u. Ne nuk e verifikojmë në mënyrë të pavarur. Për një alergji të rëndë, tregojini gjithmonë drejtpërdrejt food truck-ut.
 
@@ -133,6 +136,8 @@ Ne përdorim një numër të vogël ofruesish shërbimesh, secili prej të cilë
 | Apple dhe Google | Dërgimi i njoftimeve push në pajisjen tuaj | Shtetet e Bashkuara |
 | Meta (WhatsApp) | Përcjellja e mesazheve në WhatsApp ndërmjet klientëve tuaj dhe numrit të biznesit tuaj | Shtetet e Bashkuara |
 | Stripe | Marrja e pagesave nga klientët tuaj dhe kalimi i tyre te ju | Shtetet e Bashkuara |
+| postcodes.io (Ideal Postcodes) | Gjetja e vendndodhjes së një kodi postar, për të kontrolluar nëse një food truck bën dërgesa atje (vetëm kodi postar) | Mbretëria e Bashkuar / Bashkimi Evropian |
+| Google (Geocoding) | Gjetja e vendndodhjes së një kodi postar ose adrese dërgese, jashtë Mbretërisë së Bashkuar (vetëm kodi postar ose adresa) | Shtetet e Bashkuara |
 | Anthropic (Claude) | Përkthimi i mesazheve që na dërgoni dhe ndihma në hartimin e përgjigjeve tona | Shtetet e Bashkuara |
 | Namecheap | Kutitë tona postare të email-it | Shtetet e Bashkuara |
 
@@ -140,7 +145,7 @@ Ne mund t’i zbulojmë të dhënat edhe kur jemi të detyruar me ligj, ose për
 
 **Ne nuk i shesim të dhënat personale dhe nuk i ndajmë për reklama.**
 
-**Transferimet ndërkombëtare.** Të dhënat e llogarisë suaj dhe të dhënat e porosive ruhen dhe përpunohen në Mbretërinë e Bashkuar. Disa gjëra trajtohen jashtë saj: nxjerrja e menusë dhe përgjigjet automatike në WhatsApp, që përdorin një shërbim të Google në Shtetet e Bashkuara; dërgimi i mesazheve në WhatsApp, që trajtohet nga Meta në Shtetet e Bashkuara; pagesat, që trajtohen nga Stripe në Shtetet e Bashkuara; njoftimet push, që dërgohen nga Apple dhe Google në Shtetet e Bashkuara; përkthimi i mesazheve dhe hartimi i përgjigjeve, që përdorin Anthropic në Shtetet e Bashkuara; dhe kutitë tona postare të email-it, që strehohen nga Namecheap në Shtetet e Bashkuara. Kur të dhënat dalin nga Mbretëria e Bashkuar, transferimi mbulohet nga rregulloret e përshtatshmërisë të Mbretërisë së Bashkuar ose nga Marrëveshja Ndërkombëtare e Transferimit të të Dhënave (International Data Transfer Agreement) ose Shtojca (Addendum) dhe, kur e kërkon ligji i shtetit tuaj, nga një masë mbrojtëse që e njeh ai ligj. Mund të na kërkoni hollësi për masat mbrojtëse që zbatohen.
+**Transferimet ndërkombëtare.** Të dhënat e llogarisë suaj dhe të dhënat e porosive ruhen dhe përpunohen në Mbretërinë e Bashkuar. Disa gjëra trajtohen jashtë saj: nxjerrja e menusë, përgjigjet automatike në WhatsApp dhe kontrollet e adresave të dërgesave jashtë Mbretërisë së Bashkuar, që përdorin shërbime të Google në Shtetet e Bashkuara; dërgimi i mesazheve në WhatsApp, që trajtohet nga Meta në Shtetet e Bashkuara; pagesat, që trajtohen nga Stripe në Shtetet e Bashkuara; njoftimet push, që dërgohen nga Apple dhe Google në Shtetet e Bashkuara; përkthimi i mesazheve dhe hartimi i përgjigjeve, që përdorin Anthropic në Shtetet e Bashkuara; dhe kutitë tona postare të email-it, që strehohen nga Namecheap në Shtetet e Bashkuara. Kur të dhënat dalin nga Mbretëria e Bashkuar, transferimi mbulohet nga rregulloret e përshtatshmërisë të Mbretërisë së Bashkuar ose nga Marrëveshja Ndërkombëtare e Transferimit të të Dhënave (International Data Transfer Agreement) ose Shtojca (Addendum) dhe, kur e kërkon ligji i shtetit tuaj, nga një masë mbrojtëse që e njeh ai ligj. Mund të na kërkoni hollësi për masat mbrojtëse që zbatohen.
 
 Ndërsa shërbimi ynë rritet, mund të shtojmë ofrues, përfshirë një ofrues SMS. Do ta përditësojmë këtë listë para se ata të fillojnë të përpunojnë të dhënat tuaja.
 
@@ -149,7 +154,8 @@ Ndërsa shërbimi ynë rritet, mund të shtojmë ofrues, përfshirë një ofrues
 ## 7. Sa kohë i mbajmë të dhënat
 
 - **Llogaritë e operatorëve:** për sa kohë që llogaria është aktive dhe për 12 muaj pasi mbyllet.
-- **Regjistrimet e porosive që përmbajnë të dhëna të klientëve:** 12 muaj, pas të cilëve hiqen emri, email-i dhe telefoni i klientit, si dhe çdo shënim në porosi (përfshirë shënimet për alergji ose dietë), dhe mbeten vetëm të dhëna anonime të porosisë.
+- **Regjistrimet e porosive që përmbajnë të dhëna të klientëve:** 12 muaj, pas të cilëve hiqen emri, email-i dhe telefoni i klientit, çdo adresë dërgese dhe shënim për shoferin, si dhe çdo shënim në porosi (përfshirë shënimet për alergji ose dietë), dhe mbeten vetëm të dhëna anonime të porosisë.
+- **Vendndodhjet e dërgesave të gjetura përmes Google** (jashtë Mbretërisë së Bashkuar: vendndodhja e një adrese dërgese dhe largësia e saj nga food truck-u): fshihen brenda 30 ditëve nga porosia.
 - **Porositë online me kartë të papërfunduara** (të filluara, por që nuk u dërguan kurrë): fshihen brenda një dite pas skadimit. Nëse një pagesë me kartë ishte ende e bllokuar, fshihen brenda një dite pasi të lirohet bllokimi.
 - **Mesazhet në WhatsApp që klientët tuaj i dërgojnë një food truck-u dhe përgjigjet tona automatike:** 12 muaj.
 - **Të dhënat anonime të porosive dhe të shitjeve:** mbahen pa afat, që food truck-et të ruajnë historikun e tyre të punës. Këto të dhëna nuk mund të lidhen me një individ.
@@ -180,7 +186,7 @@ Ligji i shtetit ku jetoni mund t’jua japë këto të drejta me emra të tjerë
 
 **Si të bëni një kërkesë.** Shkruani në privacy@hatchgrab.com. Do të kontrollojmë që kërkesa të jetë e vërtetë para se të veprojmë. Mund t’i kërkoni dikujt ta bëjë kërkesën për ju, dhe nuk do t’ju trajtojmë ndryshe pse keni bërë një të tillë. Do të përgjigjemi brenda një muaji, ose më shpejt nëse e kërkon ligji i shtetit tuaj. Nëse keni porositur nga një food truck, mund ta kalojmë kërkesën tuaj te ai food truck, sepse ai vendos si përdoren të dhënat e porosisë suaj. Nëse refuzojmë një kërkesë, mund të na kërkoni ta shqyrtojmë sërish duke iu përgjigjur përgjigjes sonë.
 
-**Fshirja e llogarisë suaj.** Operatorët mund të kërkojnë fshirjen e llogarisë nga brenda aplikacionit ose duke shkruar në privacy@hatchgrab.com. Do ta fshijmë llogarinë dhe të dhënat tuaja personale, përveç rasteve kur jemi të detyruar të mbajmë regjistrime për arsye kontabël ose ligjore. Kur fshihet llogaria e një operatori, heqim gjithashtu emrat, të dhënat e kontaktit dhe shënimet e klientëve të tij nga porositë që mbajmë.
+**Fshirja e llogarisë suaj.** Operatorët mund të kërkojnë fshirjen e llogarisë nga brenda aplikacionit ose duke shkruar në privacy@hatchgrab.com. Do ta fshijmë llogarinë dhe të dhënat tuaja personale, përveç rasteve kur jemi të detyruar të mbajmë regjistrime për arsye kontabël ose ligjore. Kur fshihet llogaria e një operatori, heqim gjithashtu emrat, të dhënat e kontaktit, adresat e dërgesave dhe shënimet e klientëve të tij nga porositë që mbajmë.
 
 **Email-et e marketingut.** Dërgojmë email-e marketingu vetëm kur e lejon ligji i shtetit ku jetoni, që në disa shtete do të thotë vetëm me pëlqimin tuaj. Secili prej tyre tregon nga kush vjen, përfshin adresën tonë postare dhe ju tregon si të ndaloni marrjen e tyre. Nëse na kërkoni të ndalojmë, do ta bëjmë, falas dhe brenda 10 ditëve pune. Email-et për një porosi ose për llogarinë tuaj nuk janë marketing. Nëse ne ose një food truck ofrojmë përditësime të porosisë me SMS, do t’i merrni vetëm nëse pranoni t’i merrni, dhe mund t’i ndaloni në çdo kohë.
 

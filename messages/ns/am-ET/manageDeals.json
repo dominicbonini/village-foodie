@@ -40,5 +40,18 @@
   "save": "ጥምር ምግቡን ያስቀምጡ",
   "emptyBody": "እንደ “የምሳ ጥምር ምግብ — ማንኛውም ፒዛ + መጠጥ + መጥመቂያ፣ ዋጋ፦ {price}” ያለ ጥምር ምግብ ይፍጠሩ",
   "manualHelp": "“የሥራ ፕሮግራም” በሚለው ትር ውስጥ ካላበሩት በስተቀር ይህ ጥምር ምግብ በዝግጅቶች ላይ አይታይም።",
-  "saving": "በማስቀመጥ ላይ…"
+  "saving": "በማስቀመጥ ላይ…",
+  "howMany": "ብዛት",
+  "slotPanelTitle": "ቦታ {n} – ደንበኞች ምን መምረጥ ይችላሉ?",
+  "slotPanelHelp": "ሙሉ ምድብን ምልክት ያድርጉ፣ ወይም ንዑስ ምድቦችን ወይም ነጠላ ንጥሎችን ለመምረጥ ይክፈቱት።",
+  "all": "ሁሉም",
+  "showsAs": "እንዲህ ይታያል፦ {label}",
+  "done": "ተጠናቋል",
+  "summary": "{n, plural, one {ደንበኞች {count} ንጥል ይመርጣሉ፦ {parts}} other {ደንበኞች {count} ንጥሎችን ይመርጣሉ፦ {parts}}}",
+  "summaryIncluded": "{n, plural, one {ደንበኞች {count} ንጥል ይመርጣሉ፤ ጥምር ምግቡ ተጨማሪ {inc} ያካትታል፦ {parts} · የተካተተ፦ {included}} other {ደንበኞች {count} ንጥሎችን ይመርጣሉ፤ ጥምር ምግቡ ተጨማሪ {inc} ያካትታል፦ {parts} · የተካተተ፦ {included}}}",
+  "summaryAllIncluded": "{n, plural, one {ጥምር ምግቡ {count} ንጥል ያካትታል፦ {included}} other {ጥምር ምግቡ {count} ንጥሎችን ያካትታል፦ {included}}}",
+  "items": "{n, plural, one {{count} ንጥል} other {{count} ንጥሎች}}",
+  "close": "ዝጋ",
+  "fewer": "ይቀንሱ",
+  "more": "ይጨምሩ"
 }

@@ -25,7 +25,8 @@
     "chooseCategory": "Pasirinkite kategoriją",
     "itemAdded": "Patiekalas pridėtas",
     "itemRemoved": "Patiekalas pašalintas",
-    "categoryOrderUpdated": "Kategorijų tvarka atnaujinta"
+    "categoryOrderUpdated": "Kategorijų tvarka atnaujinta",
+    "itemOrderUpdated": "Patiekalų tvarka atnaujinta"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# patiekalas nerodomas} few {# patiekalai nerodomi} many {# patiekalų nerodoma} other {# patiekalų nerodoma}} klientams",

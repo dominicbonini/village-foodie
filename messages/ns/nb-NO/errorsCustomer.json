@@ -34,5 +34,16 @@
   "order_not_placed": "Beklager – vi kunne ikke sende bestillingen din. Ingen penger er trukket.",
   "truck_not_taking_orders": "Denne matbilen tar ikke lenger imot bestillinger. Ingen penger er trukket.",
   "category_closed_paying": "Beklager – {category} stengte mens du betalte, så vi kunne ikke sende bestillingen din. Ingen penger er trukket.",
-  "pay_at_hatch_unavailable": "Denne matbilen tar ikke imot nettbestillinger med betaling ved henting akkurat nå. Betal med kort."
+  "pay_at_hatch_unavailable": "Denne matbilen tar ikke imot nettbestillinger med betaling ved henting akkurat nå. Betal med kort.",
+  "deal_pick_invalid": "Noen valg for {deal} er ikke tilgjengelige. Velg på nytt.",
+  "delivery_unavailable": "Levering er ikke mulig for denne bestillingen. Du kan bestille for henting.",
+  "delivery_outside": "Beklager, vi leverer ikke til {postcode}.",
+  "delivery_not_found": "Vi fant ikke det postnummeret.",
+  "delivery_lookup_down": "Vi kan ikke sjekke postnumre akkurat nå. Prøv igjen snart.",
+  "delivery_minimum": "Legg til {amount} til for levering",
+  "delivery_window_full": "Det leveringstidspunktet er fullt. Velg et annet tidspunkt.",
+  "delivery_details": "Fyll inn adressen og telefonnummeret ditt.",
+  "delivery_outside_address": "Beklager, vi leverer ikke til denne adressen.",
+  "delivery_address_not_found": "Vi fant ikke den adressen. Sjekk den og prøv igjen.",
+  "delivery_lookup_down_address": "Vi kan ikke sjekke adresser akkurat nå. Prøv igjen snart."
 }

@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Notkunarskilmálar
 
 **Síðast uppfært:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Að þessu frátöldu gildir eftirfarandi:
 - Þú mátt ekki afrita þjónustuna, bakhanna hana (e. reverse engineer), endurselja hana eða bjóða hana undir eigin merkjum (e. white-label), né nota hana til að smíða samkeppnisvöru.
 - Við kunnum að nota ópersónugreinanleg, samantekin gögn um notkun þjónustunnar til að starfrækja hana og bæta. Þau munu aldrei auðkenna þig eða viðskiptavini þína.
 - Við munum ekki nota rekstrarheiti þitt eða merki í markaðssetningu okkar án þess að spyrja þig fyrst. Ef við viljum kynna þig munum við hafa samband við þig til að fá leyfi og þér er frjálst að hafna því eða draga leyfið til baka síðar.
+- HatchGrab notar eiginleika og efni Google Maps til að kanna heimsendingarheimilisföng utan Bretlands. Um notkun þeirra gilda [þjónustuskilmálar Google Maps](https://maps.google.com/help/terms_maps/) og [persónuverndarstefna Google](https://policies.google.com/privacy).
 
 ---
 

@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Raqamli sodiqlik shtamp kartalari"
+    },
+    "delivery": {
+      "name": "Yetkazib berish buyurtmalari"
     }
   },
   "cardRegionOnline": "standart {region}",

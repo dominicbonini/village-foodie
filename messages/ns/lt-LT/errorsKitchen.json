@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Pridėkite renginio pavadinimą} times {Pridėkite pradžios ir pabaigos laiką} end {Pabaiga turi būti po pradžios} van {Pasirinkite furgoną} date {Čia sukurti renginiai galioja tik šiandien} other {Patikrinkite renginio duomenis}}",
   "event_overlaps": "Tai persidengia su kitu šiandienos renginiu.",
   "order_finished_edit": "Šis užsakymas užbaigtas, todėl jo pakeisti negalima.",
-  "order_finished_cancel": "Šis užsakymas užbaigtas, todėl jo atšaukti negalima."
+  "order_finished_cancel": "Šis užsakymas užbaigtas, todėl jo atšaukti negalima.",
+  "deal_pick_invalid": "{deal}: kai kurie pasirinkimai negalimi. Pasirinkite iš naujo.",
+  "delivery_unavailable": "Šiam renginiui pristatymas neįjungtas.",
+  "delivery_window_full": "Šis pusvalandis pristatymams pilnas. Pasirinkite kitą laiką.",
+  "delivery_details": "Pridėkite vardą, telefono numerį ir adresą bei patikrinkite pašto kodą.",
+  "delivery_no_time": "Šiame renginyje nebeliko laisvo pristatymo laiko. Pasirinkite laiką.",
+  "delivery_outside_address": "Šis adresas yra už jūsų pristatymo zonos. Pažymėkite „Vis tiek pristatyti“, kad priimtumėte užsakymą.",
+  "delivery_address_not_found": "Adresas nerastas. Patikrinkite jį arba pažymėkite „Vis tiek pristatyti“, kad priimtumėte užsakymą."
 }

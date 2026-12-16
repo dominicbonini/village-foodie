@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · volno {free}",
     "windowShort": "{start}–{end} · {cat} · volno {free}, potřeba {share}",
     "kitchen": "Vaše kuchyně vaří najednou max. {cap} ks. Mezi {start} a {end} už vaří {existing} ks a tato objednávka potřebuje dalších {add} ks.",
-    "beforeOpen": "Kategorie {cat} na {slot} by se musela začít připravovat ještě před otevřením vaší akce."
+    "beforeOpen": "Kategorie {cat} na {slot} by se musela začít připravovat ještě před otevřením vaší akce.",
+    "tooSoon": "Na přípravu kategorie {cat} na {slot} už je pozdě."
   }
 }

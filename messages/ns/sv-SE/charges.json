@@ -15,5 +15,6 @@
     "companyNumber": "Företagsnr",
     "registrationNumber": "Registreringsnr",
     "taxNumber": "{label}-nr"
-  }
+  },
+  "delivery": "Leveransavgift"
 }

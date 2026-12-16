@@ -76,5 +76,8 @@
  "socialPosts.socialTagPlaceholder": "@festivalescazu",
  "truckPage.meta.orderDescription": "Place your pre-order with {truck} and come and pick it up at the food truck.",
  "landingNew.strip.devicesLine": "Cell phone, tablet, laptop or card terminal (datáfono)",
- "landingNew.does.cardMachine": "Card terminal (datáfono)"
+ "landingNew.does.cardMachine": "Card terminal (datáfono)",
+ "delivery.flat": "Apartment or building",
+ "delivery.phone.flat": "Apartment — optional",
+ "delivery.gbFlat": "Apartment, building or other"
 }

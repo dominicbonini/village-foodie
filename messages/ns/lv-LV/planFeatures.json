@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Digitālās lojalitātes zīmogu kartes"
+    },
+    "delivery": {
+      "name": "Piegādes pasūtījumi"
     }
   },
   "cardRegionOnline": "standarta {region}",

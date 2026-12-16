@@ -231,5 +231,9 @@
  "landingNew.hero.pillOrdering": "Online orders (lit. orders on line)",
  "landingNew.strip.devicesLine": "Cell phone, tablet, laptop or POS (card terminal)",
  "landingNew.does.cardMachine": "POS (card terminal)",
- "landingNew.more.stockText": "Set a quantity. When a dish (plato) sells out, it can no longer be ordered."
+ "landingNew.more.stockText": "Set a quantity. When a dish (plato) sells out, it can no longer be ordered.",
+ "delivery.flat": "Apartment or building",
+ "delivery.phone.flat": "Apartment — optional",
+ "delivery.settings.cardWarning": "Online home delivery needs card payments. In the meantime, home delivery is only for phone orders.",
+ "delivery.gbFlat": "Apartment, building or other"
 }

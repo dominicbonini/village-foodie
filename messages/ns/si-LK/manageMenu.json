@@ -25,7 +25,8 @@
     "chooseCategory": "කාණ්ඩයක් තෝරන්න",
     "itemAdded": "අයිතමය එක් කළා",
     "itemRemoved": "අයිතමය ඉවත් කළා",
-    "categoryOrderUpdated": "කාණ්ඩවල පිළිවෙළ යාවත්කාලීන කළා"
+    "categoryOrderUpdated": "කාණ්ඩවල පිළිවෙළ යාවත්කාලීන කළා",
+    "itemOrderUpdated": "අයිතමවල පිළිවෙළ යාවත්කාලීන කළා"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {පාරිභෝගිකයන්ට නොපෙනෙන අයිතම: #} other {පාරිභෝගිකයන්ට නොපෙනෙන අයිතම: #}}",

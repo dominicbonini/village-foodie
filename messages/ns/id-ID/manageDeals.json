@@ -40,5 +40,18 @@
   "save": "Simpan promo",
   "emptyBody": "Buat promo bundel seperti “Promo Makan Siang — pizza apa saja + minuman + saus seharga {price}”",
   "manualHelp": "Promo ini tidak akan muncul di acara kecuali Anda mengaktifkannya di tab Jadwal.",
-  "saving": "Menyimpan…"
+  "saving": "Menyimpan…",
+  "howMany": "Jumlah",
+  "slotPanelTitle": "Slot {n} – apa yang bisa dipilih pelanggan?",
+  "slotPanelHelp": "Centang satu kategori penuh, atau buka untuk memilih subkategori atau item satuan.",
+  "all": "semua",
+  "showsAs": "Tampil sebagai: {label}",
+  "done": "Selesai",
+  "summary": "{n, plural, one {Pelanggan memilih {count} item: {parts}} other {Pelanggan memilih {count} item: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Pelanggan memilih {count} item dan mendapat {inc} item yang sudah termasuk: {parts} · {included} sudah termasuk} other {Pelanggan memilih {count} item dan mendapat {inc} item yang sudah termasuk: {parts} · {included} sudah termasuk}}",
+  "summaryAllIncluded": "{n, plural, one {Pelanggan mendapat {count} item yang sudah termasuk: {included}} other {Pelanggan mendapat {count} item yang sudah termasuk: {included}}}",
+  "items": "{n, plural, one {{count} item} other {{count} item}}",
+  "close": "Tutup",
+  "fewer": "Kurangi",
+  "more": "Tambah"
 }

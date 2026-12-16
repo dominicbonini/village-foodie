@@ -9,5 +9,6 @@
   "rate": "{rate}%",
   "line": "{label}: {amount}",
   "lineWithRate": "{label} {rate}: {amount}",
-  "foldedCharges": "{parts, select, tax_fees_tip {ٹیکس، فیس اور ٹپ} tax_tip {ٹیکس اور ٹپ} fees_tip {فیس اور ٹپ} fees {فیس} other {ٹیکس اور فیس}}"
+  "foldedCharges": "{parts, select, tax_fees_tip {ٹیکس، فیس اور ٹپ} tax_tip {ٹیکس اور ٹپ} fees_tip {فیس اور ٹپ} fees {فیس} other {ٹیکس اور فیس}}",
+  "delivery": "ڈیلیوری چارج"
 }

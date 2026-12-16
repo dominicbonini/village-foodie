@@ -15,5 +15,6 @@
     "companyNumber": "رقم الشركة",
     "registrationNumber": "رقم التسجيل",
     "taxNumber": "رقم {label}"
-  }
+  },
+  "delivery": "رسوم التوصيل"
 }

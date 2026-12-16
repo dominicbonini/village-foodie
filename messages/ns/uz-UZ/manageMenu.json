@@ -25,7 +25,8 @@
     "chooseCategory": "Kategoriyani tanlang",
     "itemAdded": "Mahsulot qoʻshildi",
     "itemRemoved": "Mahsulot olib tashlandi",
-    "categoryOrderUpdated": "Kategoriyalar tartibi yangilandi"
+    "categoryOrderUpdated": "Kategoriyalar tartibi yangilandi",
+    "itemOrderUpdated": "Mahsulotlar tartibi yangilandi"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# ta mahsulot} other {# ta mahsulot}} mijozlarga koʻrinmayapti",

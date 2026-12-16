@@ -15,5 +15,6 @@
     "companyNumber": "№ компанії",
     "registrationNumber": "Реєстр. №",
     "taxNumber": "№ {label}"
-  }
+  },
+  "delivery": "Вартість доставки"
 }

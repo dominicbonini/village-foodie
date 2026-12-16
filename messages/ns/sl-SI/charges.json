@@ -15,5 +15,6 @@
     "companyNumber": "Št. podjetja",
     "registrationNumber": "Registrska št.",
     "taxNumber": "ID za {label}"
-  }
+  },
+  "delivery": "Strošek dostave"
 }

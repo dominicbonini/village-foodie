@@ -248,5 +248,12 @@
  "landingNew.upload.pastePlaceholder": "Paste your menu here: dishes and prices",
  "landingNew.more.dealsText": "Group dishes into combos and offer extras at checkout.",
  "landingNew.strip.devicesLine": "Cell phone, tablet, laptop or POS (card terminal)",
- "landingNew.more.stockText": "Set a quantity. When a dish (plato) sells out, it can no longer be ordered."
+ "landingNew.more.stockText": "Set a quantity. When a dish (plato) sells out, it can no longer be ordered.",
+ "errorsCustomer.delivery_unavailable": "Home delivery is not available for this order. You can order for pickup.",
+ "delivery.pickup": "Pickup",
+ "delivery.sheetTitle": "Pickup or home delivery",
+ "delivery.pickupInstead": "Order for pickup",
+ "delivery.phone.pickup": "Pickup",
+ "delivery.settings.switchHelp": "Let customers choose home delivery as well as pickup.",
+ "delivery.settings.eventOffPickup": "Off at this event. Pickup stays open."
 }

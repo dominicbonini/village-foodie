@@ -13,5 +13,11 @@
   "backButton": "Kembali",
   "cancel": "Batal",
   "chooseRequired": "Pilih opsi wajib",
-  "apply": "Pakai promo · {amount}"
+  "apply": "Pakai promo · {amount}",
+  "slotProgress": "{x} dari {n}",
+  "choosePick": "Pilih {i} dari {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Termasuk",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

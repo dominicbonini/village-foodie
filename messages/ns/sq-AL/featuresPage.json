@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Përgjigjuni automatikisht pyetjeve në WhatsApp për menunë dhe orarin tuaj.",
     "messenger_instagram_replies": "Njësoj si përgjigjet automatike në WhatsApp, për pyetjet në Messenger dhe Instagram.",
     "sms_order_alerts": "Njoftoni klientët automatikisht me SMS kur porosia e tyre është gati.",
-    "loyalty_stamp_cards": "Shpërbleni klientët e rregullt me karta digjitale me vula — që mblidhen dhe përdoren automatikisht."
+    "loyalty_stamp_cards": "Shpërbleni klientët e rregullt me karta digjitale me vula — që mblidhen dhe përdoren automatikisht.",
+    "delivery": "Dërgoni te klientët aty pranë. Ju zgjidhni distancën, tarifën e dorëzimit dhe porosinë minimale."
   },
   "metaTitle": "Krahasimi i paketave dhe funksioneve — HatchGrab {country}"
 }

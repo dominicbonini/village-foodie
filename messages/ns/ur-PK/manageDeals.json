@@ -40,5 +40,18 @@
   "save": "ڈیل محفوظ کریں",
   "emptyBody": "“لنچ ڈیل — کوئی بھی پیزا + مشروب + ڈپ، صرف {price}” جیسی ڈیل بنائیں",
   "manualHelp": "جب تک آپ شیڈول ٹیب میں اسے آن نہ کریں، یہ ڈیل ایونٹس پر نظر نہیں آئے گی۔",
-  "saving": "محفوظ ہو رہا ہے…"
+  "saving": "محفوظ ہو رہا ہے…",
+  "howMany": "تعداد",
+  "slotPanelTitle": "سلاٹ {n} — گاہک کیا چن سکتے ہیں؟",
+  "slotPanelHelp": "پوری کیٹیگری پر ٹک کریں، یا ذیلی کیٹیگریز یا الگ الگ آئٹمز چننے کے لیے اسے کھولیں۔",
+  "all": "سب",
+  "showsAs": "یوں نظر آئے گا: {label}",
+  "done": "ہو گیا",
+  "summary": "{n, plural, one {گاہک {count} آئٹم چنتے ہیں: {parts}} other {گاہک {count} آئٹمز چنتے ہیں: {parts}}}",
+  "summaryIncluded": "{n, plural, one {گاہک {count} آئٹم چنتے ہیں اور {inc} شامل ملتے ہیں: {parts} · {included} شامل} other {گاہک {count} آئٹمز چنتے ہیں اور {inc} شامل ملتے ہیں: {parts} · {included} شامل}}",
+  "summaryAllIncluded": "{n, plural, one {گاہکوں کو {count} آئٹم شامل ملتا ہے: {included}} other {گاہکوں کو {count} آئٹمز شامل ملتے ہیں: {included}}}",
+  "items": "{n, plural, one {{count} آئٹم} other {{count} آئٹمز}}",
+  "close": "بند کریں",
+  "fewer": "کم کریں",
+  "more": "زیادہ کریں"
 }

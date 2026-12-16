@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "المستندات",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "التوصيل",
+      "many": "no"
     }
   }
 }

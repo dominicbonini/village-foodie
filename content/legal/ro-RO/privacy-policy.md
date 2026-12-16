@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Politica de confidențialitate
 
 **Ultima actualizare:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Atunci când plasați o comandă prin pagina de comandă a unui food truck, cole
 
 - Numele dumneavoastră.
 - Adresa dumneavoastră de e-mail, dacă o furnizați, pentru ca food truck-ul să vă poată trimite confirmarea și să vă anunțe când comanda este gata.
-- Numărul dumneavoastră de telefon, dacă îl furnizați.
-- Comanda dumneavoastră: produsele, orice observații sau informații despre alergii pe care le adăugați, ora de ridicare și suma.
+- Numărul dumneavoastră de telefon, dacă îl furnizați. Pentru o comandă cu livrare este necesar un număr de telefon.
+- Pentru o comandă cu livrare: adresa dumneavoastră de livrare și orice observație pentru curier.
+- Comanda dumneavoastră: produsele, orice observații sau informații despre alergii pe care le adăugați, ora de ridicare sau de livrare și suma.
 
 **Nu vindem aceste date, nu le utilizăm pentru propriul nostru marketing și nu le partajăm cu alte food truck-uri.** Le utilizăm doar pentru a furniza serviciul de comandă food truck-ului de la care ați comandat.
 
 Food truck-ul decide cât timp vă păstrează datele și cum vă contactează ulterior. În această privință se aplică propriile sale practici de confidențialitate. Dacă nu sunteți sigur care este food truck-ul, contactați-ne la privacy@hatchgrab.com și vă vom îndruma către acesta.
 
 **Observații privind alergiile și dieta.** Le transmitem food truck-ului împreună cu comanda dumneavoastră și nu le utilizăm în niciun alt scop. Le eliminăm, împreună cu numele și datele dumneavoastră de contact, la 12 luni după comandă (consultați secțiunea 7).
+
+**Adrese de livrare.** Pentru a verifica dacă un food truck livrează la dumneavoastră, trimitem codul poștal sau adresa pe care o introduceți — și nimic altceva despre dumneavoastră — către un serviciu de căutare: postcodes.io în Regatul Unit, Google în alte țări. Utilizăm locația pe care o returnează doar pentru a stabili dacă vă aflați în zona de livrare a food truck-ului.
 
 **Informații despre alergeni.** Atunci când un food truck publică informații despre alergeni, afișăm ceea ce a confirmat food truck-ul. Nu le verificăm în mod independent. Informați întotdeauna direct food truck-ul despre o alergie gravă.
 
@@ -133,6 +136,8 @@ Utilizăm un număr mic de furnizori de servicii, fiecare dintre aceștia preluc
 | Apple and Google | Livrarea notificărilor push pe dispozitivul dumneavoastră | Statele Unite |
 | Meta (WhatsApp) | Transmiterea mesajelor WhatsApp între clienții dumneavoastră și numărul afacerii dumneavoastră | Statele Unite |
 | Stripe | Încasarea plăților de la clienții dumneavoastră și transferarea acestora către dumneavoastră | Statele Unite |
+| postcodes.io (Ideal Postcodes) | Determinarea locației unui cod poștal, pentru a verifica dacă un food truck livrează acolo (doar codul poștal) | Regatul Unit / Uniunea Europeană |
+| Google (Geocoding) | Determinarea locației unui cod poștal sau a unei adrese de livrare, în afara Regatului Unit (doar codul poștal sau adresa) | Statele Unite |
 | Anthropic (Claude) | Traducerea mesajelor pe care ni le trimiteți și ajutor la redactarea răspunsurilor noastre | Statele Unite |
 | Namecheap | Căsuțele noastre de e-mail | Statele Unite |
 
@@ -140,7 +145,7 @@ De asemenea, putem divulga date atunci când legea ne obligă sau pentru a const
 
 **Nu vindem date cu caracter personal și nu le partajăm în scopuri publicitare.**
 
-**Transferuri internaționale.** Datele contului și datele comenzilor dumneavoastră sunt stocate și prelucrate în Regatul Unit. Unele operațiuni sunt efectuate în afara acestuia: extragerea meniurilor și răspunsurile automate pe WhatsApp, care utilizează un serviciu Google din Statele Unite; livrarea mesajelor WhatsApp, care este efectuată de Meta în Statele Unite; plățile, care sunt gestionate de Stripe în Statele Unite; notificările push, care sunt livrate de Apple și Google în Statele Unite; traducerea mesajelor și redactarea răspunsurilor, care utilizează Anthropic în Statele Unite; și căsuțele noastre de e-mail, găzduite de Namecheap în Statele Unite. Atunci când datele părăsesc Regatul Unit, transferul este acoperit de reglementările britanice privind caracterul adecvat (UK adequacy regulations) sau de International Data Transfer Agreement ori de Addendum și, acolo unde legea din țara dumneavoastră impune acest lucru, de o garanție recunoscută de legea respectivă. Ne puteți cere detalii despre garanțiile aplicabile.
+**Transferuri internaționale.** Datele contului și datele comenzilor dumneavoastră sunt stocate și prelucrate în Regatul Unit. Unele operațiuni sunt efectuate în afara acestuia: extragerea meniurilor, răspunsurile automate pe WhatsApp și verificarea adreselor de livrare din afara Regatului Unit, care utilizează servicii Google din Statele Unite; livrarea mesajelor WhatsApp, care este efectuată de Meta în Statele Unite; plățile, care sunt gestionate de Stripe în Statele Unite; notificările push, care sunt livrate de Apple și Google în Statele Unite; traducerea mesajelor și redactarea răspunsurilor, care utilizează Anthropic în Statele Unite; și căsuțele noastre de e-mail, găzduite de Namecheap în Statele Unite. Atunci când datele părăsesc Regatul Unit, transferul este acoperit de reglementările britanice privind caracterul adecvat (UK adequacy regulations) sau de International Data Transfer Agreement ori de Addendum și, acolo unde legea din țara dumneavoastră impune acest lucru, de o garanție recunoscută de legea respectivă. Ne puteți cere detalii despre garanțiile aplicabile.
 
 Pe măsură ce serviciul nostru se extinde, putem adăuga furnizori, inclusiv un furnizor de SMS. Vom actualiza această listă înainte ca aceștia să înceapă să vă prelucreze datele.
 
@@ -149,7 +154,8 @@ Pe măsură ce serviciul nostru se extinde, putem adăuga furnizori, inclusiv un
 ## 7. Cât timp păstrăm datele
 
 - **Conturile operatorilor:** cât timp contul este activ și timp de 12 luni după închiderea acestuia.
-- **Înregistrările comenzilor care conțin datele clienților:** 12 luni, după care numele, adresa de e-mail și telefonul clientului, precum și orice observații privind comanda (inclusiv observațiile privind alergiile sau dieta) sunt eliminate și rămân doar date anonimizate ale comenzii.
+- **Înregistrările comenzilor care conțin datele clienților:** 12 luni, după care numele, adresa de e-mail și telefonul clientului, orice adresă de livrare și observație pentru curier, precum și orice observații privind comanda (inclusiv observațiile privind alergiile sau dieta) sunt eliminate și rămân doar date anonimizate ale comenzii.
+- **Locațiile de livrare determinate prin Google** (în afara Regatului Unit: locația unei adrese de livrare și distanța acesteia față de food truck): șterse în termen de 30 de zile de la comandă.
 - **Comenzile online cu plata cu cardul nefinalizate** (începute, dar niciodată plasate): șterse în termen de o zi de la expirare. Dacă o plată cu cardul era încă blocată, acestea sunt șterse în termen de o zi de la eliberarea sumei blocate.
 - **Mesajele WhatsApp pe care clienții dumneavoastră le trimit unui food truck și răspunsurile noastre automate:** 12 luni.
 - **Datele anonimizate privind comenzile și vânzările:** păstrate pe termen nelimitat, pentru ca food truck-urile să își păstreze istoricul vânzărilor. Aceste date nu pot fi asociate din nou cu o persoană fizică.
@@ -180,7 +186,7 @@ Legea din țara în care locuiți vă poate acorda aceste drepturi sub alte denu
 
 **Cum faceți o solicitare.** Trimiteți un e-mail la privacy@hatchgrab.com. Vom verifica dacă solicitarea este autentică înainte de a da curs acesteia. Puteți cere altcuiva să facă solicitarea în numele dumneavoastră și nu vă vom trata diferit pentru că ați făcut o solicitare. Vă vom răspunde în termen de o lună sau mai devreme, dacă legea din țara dumneavoastră impune acest lucru. Dacă ați comandat de la un food truck, putem transmite solicitarea dumneavoastră food truck-ului respectiv, deoarece acesta decide cum sunt utilizate detaliile comenzii dumneavoastră. Dacă respingem o solicitare, ne puteți cere să o reexaminăm, răspunzând la mesajul nostru.
 
-**Ștergerea contului.** Operatorii pot solicita ștergerea contului din aplicație sau printr-un e-mail la privacy@hatchgrab.com. Vom șterge contul și datele dumneavoastră cu caracter personal, cu excepția cazurilor în care suntem obligați să păstrăm evidențe din motive contabile sau juridice. Atunci când contul unui operator este șters, eliminăm, de asemenea, numele, datele de contact și observațiile clienților săi din comenzile pe care le păstrăm.
+**Ștergerea contului.** Operatorii pot solicita ștergerea contului din aplicație sau printr-un e-mail la privacy@hatchgrab.com. Vom șterge contul și datele dumneavoastră cu caracter personal, cu excepția cazurilor în care suntem obligați să păstrăm evidențe din motive contabile sau juridice. Atunci când contul unui operator este șters, eliminăm, de asemenea, numele, datele de contact, adresele de livrare și observațiile clienților săi din comenzile pe care le păstrăm.
 
 **E-mailuri de marketing.** Trimitem e-mailuri de marketing numai acolo unde legea din țara în care locuiți permite acest lucru, ceea ce, în unele țări, înseamnă numai cu consimțământul dumneavoastră. Fiecare dintre ele precizează de la cine provine, include adresa noastră poștală și vă spune cum să nu mai primiți astfel de e-mailuri. Dacă ne cereți să ne oprim, ne vom opri, gratuit și în termen de 10 zile lucrătoare. E-mailurile despre o comandă sau despre contul dumneavoastră nu sunt marketing. Dacă noi sau un food truck oferim actualizări ale comenzii prin mesaj text, le veți primi doar dacă sunteți de acord să le primiți și le puteți opri în orice moment.
 

@@ -13,5 +13,11 @@
   "backButton": "Zurück",
   "cancel": "Abbrechen",
   "chooseRequired": "Pflichtoptionen wählen",
-  "apply": "Menü übernehmen · {amount}"
+  "apply": "Menü übernehmen · {amount}",
+  "slotProgress": "{x} von {n}",
+  "choosePick": "Auswahl {i} von {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Inklusive",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

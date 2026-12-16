@@ -25,7 +25,8 @@
     "chooseCategory": "카테고리를 선택하세요",
     "itemAdded": "메뉴를 추가했습니다",
     "itemRemoved": "메뉴를 삭제했습니다",
-    "categoryOrderUpdated": "카테고리 순서를 변경했습니다"
+    "categoryOrderUpdated": "카테고리 순서를 변경했습니다",
+    "itemOrderUpdated": "메뉴 순서를 변경했습니다"
   },
   "hiddenNotice": {
     "title": "손님에게 보이지 않는 메뉴: {count, plural, one {#개} other {#개}}",

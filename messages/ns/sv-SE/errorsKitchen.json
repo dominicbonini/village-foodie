@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Lägg till ett namn på evenemanget} times {Lägg till start- och sluttid} end {Sluttiden måste vara efter starttiden} van {Välj en vagn} date {Evenemang som skapas här gäller bara i dag} other {Kontrollera uppgifterna}}",
   "event_overlaps": "Det överlappar ett annat evenemang i dag.",
   "order_finished_edit": "Den här beställningen är avslutad, så den kan inte ändras.",
-  "order_finished_cancel": "Den här beställningen är avslutad, så den kan inte avbokas."
+  "order_finished_cancel": "Den här beställningen är avslutad, så den kan inte avbokas.",
+  "deal_pick_invalid": "Vissa val för {deal} är inte tillgängliga. Välj igen.",
+  "delivery_unavailable": "Leverans är inte på för det här evenemanget.",
+  "delivery_window_full": "Den halvtimmen är full för leveranser. Välj en annan tid.",
+  "delivery_details": "Fyll i namn, telefonnummer och adress och kontrollera postnumret.",
+  "delivery_no_time": "Det finns ingen leveranstid kvar på det här evenemanget. Välj en tid.",
+  "delivery_outside_address": "Adressen ligger utanför ditt leveransområde. Kryssa i ”Leverera ändå” för att ta emot beställningen.",
+  "delivery_address_not_found": "Adressen hittades inte. Kontrollera den, eller kryssa i ”Leverera ändå” för att ta emot beställningen."
 }

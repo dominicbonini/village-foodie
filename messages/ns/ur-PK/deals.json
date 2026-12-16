@@ -13,5 +13,11 @@
   "backButton": "واپس",
   "cancel": "منسوخ کریں",
   "chooseRequired": "لازمی آپشنز چنیں",
-  "apply": "ڈیل لگائیں · {amount}"
+  "apply": "ڈیل لگائیں · {amount}",
+  "slotProgress": "{n} میں سے {x}",
+  "choosePick": "چنیں: {n} میں سے {i}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "شامل",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

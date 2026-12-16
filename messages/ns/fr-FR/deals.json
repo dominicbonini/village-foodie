@@ -13,5 +13,11 @@
   "backButton": "Retour",
   "cancel": "Annuler",
   "chooseRequired": "Choisir les options obligatoires",
-  "apply": "Appliquer la formule · {amount}"
+  "apply": "Appliquer la formule · {amount}",
+  "slotProgress": "{x} sur {n}",
+  "choosePick": "Choix {i} sur {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Inclus",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "ឯកសារ",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "ការដឹកជញ្ជូន",
+      "many": "no"
     }
   }
 }

@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Termos de Serviço
 
 **Última atualização:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Esses limites refletem o preço do serviço, o fato de haver planos disponíveis
 - Você não pode copiar, fazer engenharia reversa, revender ou oferecer o serviço sob a sua própria marca (white-label), nem utilizá-lo para criar um produto concorrente.
 - Podemos utilizar dados anonimizados e agregados sobre a forma como o serviço é utilizado para operá-lo e melhorá-lo. Esses dados nunca identificarão você nem os seus clientes.
 - Não utilizaremos o seu nome comercial ou o seu logotipo no nosso marketing sem antes pedir a sua autorização. Se quisermos destacar você, entraremos em contato para pedir permissão, e você é livre para recusar ou para retirar a permissão depois.
+- O HatchGrab utiliza recursos e conteúdo do Google Maps para verificar endereços de entrega fora do Reino Unido. O uso desses recursos está sujeito aos [Termos de Serviço do Google Maps](https://maps.google.com/help/terms_maps/) e à [Política de Privacidade do Google](https://policies.google.com/privacy).
 
 ---
 

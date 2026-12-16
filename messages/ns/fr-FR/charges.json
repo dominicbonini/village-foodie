@@ -15,5 +15,6 @@
     "companyNumber": "N° d’entreprise",
     "registrationNumber": "N° d’immatriculation",
     "taxNumber": "N° {label}"
-  }
+  },
+  "delivery": "Frais de livraison"
 }

@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · slobodno {free}",
     "windowShort": "{start}–{end} · {cat} · slobodno {free}, potrebno {share}",
     "kitchen": "Vaša kuhinja odjednom priprema najviše {cap} kom. Između {start} i {end} već se priprema {existing} kom., a ovoj narudžbi treba još {add} kom.",
-    "beforeOpen": "{cat} za {slot}: priprema bi morala početi prije otvaranja događaja."
+    "beforeOpen": "{cat} za {slot}: priprema bi morala početi prije otvaranja događaja.",
+    "tooSoon": "{cat} za {slot}: prekasno je za početak pripreme."
   }
 }

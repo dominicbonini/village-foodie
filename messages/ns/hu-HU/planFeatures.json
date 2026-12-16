@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Digitális törzsvásárlói pecsétkártyák"
+    },
+    "delivery": {
+      "name": "Kiszállításos rendelések"
     }
   },
   "cardRegionOnline": "normál {region}",

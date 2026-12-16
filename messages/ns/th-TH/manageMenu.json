@@ -25,7 +25,8 @@
     "chooseCategory": "เลือกหมวดหมู่",
     "itemAdded": "เพิ่มรายการแล้ว",
     "itemRemoved": "นำรายการออกแล้ว",
-    "categoryOrderUpdated": "อัปเดตลำดับหมวดหมู่แล้ว"
+    "categoryOrderUpdated": "อัปเดตลำดับหมวดหมู่แล้ว",
+    "itemOrderUpdated": "อัปเดตลำดับรายการแล้ว"
   },
   "hiddenNotice": {
     "title": "{count, plural, other {ลูกค้ายังมองไม่เห็น # รายการ}}",

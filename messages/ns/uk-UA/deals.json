@@ -13,5 +13,11 @@
   "backButton": "Назад",
   "cancel": "Скасувати",
   "chooseRequired": "Оберіть обов’язкові опції",
-  "apply": "Застосувати комбо · {amount}"
+  "apply": "Застосувати комбо · {amount}",
+  "slotProgress": "{x} з {n}",
+  "choosePick": "Вибір {i} з {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "У комплекті",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

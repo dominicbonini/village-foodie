@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Automatiska svar på frågor om din meny och ditt schema på WhatsApp.",
     "messenger_instagram_replies": "Samma som de automatiska svaren på WhatsApp, för frågor på Messenger och Instagram.",
     "sms_order_alerts": "Skicka automatiskt ett sms till kunderna när beställningen är klar.",
-    "loyalty_stamp_cards": "Belöna återkommande kunder med digitala stämpelkort – stämplar samlas och löses in automatiskt."
+    "loyalty_stamp_cards": "Belöna återkommande kunder med digitala stämpelkort – stämplar samlas och löses in automatiskt.",
+    "delivery": "Leverera till kunder i närheten. Du väljer avståndet, leveransavgiften och minsta beställning."
   },
   "metaTitle": "Abonnemang och funktioner jämförda – HatchGrab {country}"
 }

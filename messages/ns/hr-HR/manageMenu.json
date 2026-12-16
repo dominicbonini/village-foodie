@@ -25,7 +25,8 @@
     "chooseCategory": "Odaberite kategoriju",
     "itemAdded": "Artikl dodan",
     "itemRemoved": "Artikl uklonjen",
-    "categoryOrderUpdated": "Redoslijed kategorija ažuriran"
+    "categoryOrderUpdated": "Redoslijed kategorija ažuriran",
+    "itemOrderUpdated": "Redoslijed artikala ažuriran"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# artikl nije vidljiv} few {# artikla nisu vidljiva} other {# artikala nije vidljivo}} kupcima",

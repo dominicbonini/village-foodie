@@ -15,5 +15,6 @@
     "companyNumber": "Şirket no.",
     "registrationNumber": "Sicil no.",
     "taxNumber": "{label} no."
-  }
+  },
+  "delivery": "Teslimat ücreti"
 }

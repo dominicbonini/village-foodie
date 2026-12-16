@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Sjálfvirk svör við fyrirspurnum á WhatsApp um matseðilinn og dagskrána.",
     "messenger_instagram_replies": "Eins og sjálfvirk svör á WhatsApp, fyrir fyrirspurnir á Messenger og Instagram.",
     "sms_order_alerts": "Sendu viðskiptavinum SMS sjálfkrafa þegar pöntunin er tilbúin.",
-    "loyalty_stamp_cards": "Verðlaunaðu fastakúnna með stafrænum stimpilkortum — stimplum er safnað og þeir innleystir sjálfkrafa."
+    "loyalty_stamp_cards": "Verðlaunaðu fastakúnna með stafrænum stimpilkortum — stimplum er safnað og þeir innleystir sjálfkrafa.",
+    "delivery": "Sendu heim til viðskiptavina í nágrenninu. Þú velur fjarlægðina, heimsendingargjaldið og lágmarkspöntunina."
   },
   "metaTitle": "Verðleiðir og eiginleikar — HatchGrab {country}"
 }

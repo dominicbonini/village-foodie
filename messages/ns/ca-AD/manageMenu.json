@@ -25,7 +25,8 @@
     "chooseCategory": "Tria una categoria",
     "itemAdded": "Producte afegit",
     "itemRemoved": "Producte eliminat",
-    "categoryOrderUpdated": "Ordre de les categories actualitzat"
+    "categoryOrderUpdated": "Ordre de les categories actualitzat",
+    "itemOrderUpdated": "Ordre dels productes actualitzat"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# producte no és visible} other {# productes no són visibles}} per als clients",

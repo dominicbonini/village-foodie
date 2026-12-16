@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Maxfiylik siyosati
 
 **Oxirgi yangilanish:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Fudtrakning buyurtma sahifasi orqali buyurtma berganingizda, biz quyidagilarni y
 
 - Ismingiz.
 - Agar koʻrsatsangiz, e-pochta manzilingiz — fudtrak sizga tasdiqni yuborishi va buyurtmangiz tayyor ekanini xabar qilishi uchun.
-- Agar koʻrsatsangiz, telefon raqamingiz.
-- Buyurtmangiz: mahsulotlar, siz qoʻshgan izohlar yoki allergiya haqidagi maʼlumotlar, olib ketish vaqti va summa.
+- Agar koʻrsatsangiz, telefon raqamingiz. Yetkazib berish buyurtmasi uchun telefon raqami talab qilinadi.
+- Yetkazib berish buyurtmasi uchun: yetkazib berish manzilingiz va haydovchi uchun har qanday izoh.
+- Buyurtmangiz: mahsulotlar, siz qoʻshgan izohlar yoki allergiya haqidagi maʼlumotlar, olib ketish yoki yetkazib berish vaqti va summa.
 
 **Biz bu maʼlumotlarni sotmaymiz, oʻz marketingimiz uchun ishlatmaymiz va boshqa fudtraklar bilan ulashmaymiz.** Biz ulardan faqat siz buyurtma bergan fudtrakka buyurtma xizmatini koʻrsatish uchun foydalanamiz.
 
 Maʼlumotlaringizni qancha muddat saqlash va keyin siz bilan qanday bogʻlanishni fudtrak hal qiladi. Bunga uning oʻz maxfiylik amaliyoti taalluqli. Agar fudtrak kimligini bilmasangiz, privacy@hatchgrab.com manziliga yozing, biz sizni unga yoʻnaltiramiz.
 
 **Allergiya va parhez haqidagi izohlar.** Biz ularni buyurtmangiz bilan birga fudtrakka uzatamiz va ulardan boshqa hech narsa uchun foydalanmaymiz. Buyurtmadan 12 oy oʻtgach, ularni ismingiz va aloqa maʼlumotlaringiz bilan birga oʻchiramiz (7-boʻlimga qarang).
+
+**Yetkazib berish manzillari.** Fudtrak sizga yetkazib bera olishini tekshirish uchun biz siz kiritgan pochta indeksini yoki manzilni — siz haqingizda boshqa hech narsani emas — qidirish xizmatiga yuboramiz: Buyuk Britaniyada bu postcodes.io, boshqa joylarda — Google. Biz u qaytargan joylashuvdan faqat fudtrakning yetkazib berish hududida ekaningizni aniqlash uchun foydalanamiz.
 
 **Allergenlar haqida maʼlumot.** Fudtrak allergenlar haqida maʼlumot eʼlon qilsa, biz fudtrak tasdiqlagan narsani koʻrsatamiz. Biz uni mustaqil tekshirmaymiz. Jiddiy allergiyangiz haqida har doim fudtrakka bevosita ayting.
 
@@ -133,6 +136,8 @@ Biz oz sonli xizmat koʻrsatuvchilardan foydalanamiz, ularning har biri maʼlumo
 | Apple va Google | Qurilmangizga push-bildirishnomalarni yetkazish | Amerika Qoʻshma Shtatlari |
 | Meta (WhatsApp) | Mijozlaringiz va biznes raqamingiz oʻrtasida WhatsApp xabarlarini uzatish | Amerika Qoʻshma Shtatlari |
 | Stripe | Mijozlaringizdan toʻlovlarni qabul qilish va ularni sizga oʻtkazish | Amerika Qoʻshma Shtatlari |
+| postcodes.io (Ideal Postcodes) | Fudtrak u yerga yetkazib berishini tekshirish uchun pochta indeksining joylashuvini aniqlash (faqat pochta indeksi) | Buyuk Britaniya / Yevropa Ittifoqi |
+| Google (Geocoding) | Buyuk Britaniyadan tashqarida yetkazib berish pochta indeksi yoki manzilining joylashuvini aniqlash (faqat pochta indeksi yoki manzil) | Amerika Qoʻshma Shtatlari |
 | Anthropic (Claude) | Bizga yuborgan xabarlaringizni tarjima qilish va javoblarimiz qoralamasini tayyorlashga yordam berish | Amerika Qoʻshma Shtatlari |
 | Namecheap | Elektron pochta qutilarimiz | Amerika Qoʻshma Shtatlari |
 
@@ -140,7 +145,7 @@ Shuningdek, qonun talab qilganda yoki huquqiy daʼvolarni asoslash yoki himoya q
 
 **Biz shaxsiy maʼlumotlarni sotmaymiz va reklama uchun ulashmaymiz.**
 
-**Xalqaro uzatish.** Hisob maʼlumotlaringiz va buyurtma maʼlumotlaringiz Buyuk Britaniyada saqlanadi va ishlov beriladi. Baʼzi ishlar undan tashqarida bajariladi: Amerika Qoʻshma Shtatlaridagi Google xizmatidan foydalanadigan menyuni ajratib olish va WhatsApp avtomatik javoblari; Amerika Qoʻshma Shtatlarida Meta bajaradigan WhatsApp xabarlarini yetkazish; Amerika Qoʻshma Shtatlarida Stripe bajaradigan toʻlovlar; Amerika Qoʻshma Shtatlarida Apple va Google yetkazadigan push-bildirishnomalar; Amerika Qoʻshma Shtatlaridagi Anthropic xizmatidan foydalanadigan xabarlarni tarjima qilish va javoblar qoralamasini tayyorlash; va Amerika Qoʻshma Shtatlarida Namecheap joylashtiradigan elektron pochta qutilarimiz. Maʼlumotlar Buyuk Britaniyadan chiqqanda, uzatish Buyuk Britaniyaning adekvatlik qoidalari yoki Xalqaro maʼlumotlarni uzatish shartnomasi (International Data Transfer Agreement) yoki Qoʻshimcha (Addendum) bilan, mamlakatingiz qonunchiligi talab qilgan hollarda esa ushbu qonunchilik tan oladigan kafolat bilan ham qamrab olinadi. Qaysi kafolatlar qoʻllanilishi haqida bizdan batafsil maʼlumot soʻrashingiz mumkin.
+**Xalqaro uzatish.** Hisob maʼlumotlaringiz va buyurtma maʼlumotlaringiz Buyuk Britaniyada saqlanadi va ishlov beriladi. Baʼzi ishlar undan tashqarida bajariladi: Amerika Qoʻshma Shtatlaridagi Google xizmatlaridan foydalanadigan menyuni ajratib olish, WhatsApp avtomatik javoblari va Buyuk Britaniyadan tashqarida yetkazib berish manzillarini tekshirish; Amerika Qoʻshma Shtatlarida Meta bajaradigan WhatsApp xabarlarini yetkazish; Amerika Qoʻshma Shtatlarida Stripe bajaradigan toʻlovlar; Amerika Qoʻshma Shtatlarida Apple va Google yetkazadigan push-bildirishnomalar; Amerika Qoʻshma Shtatlaridagi Anthropic xizmatidan foydalanadigan xabarlarni tarjima qilish va javoblar qoralamasini tayyorlash; va Amerika Qoʻshma Shtatlarida Namecheap joylashtiradigan elektron pochta qutilarimiz. Maʼlumotlar Buyuk Britaniyadan chiqqanda, uzatish Buyuk Britaniyaning adekvatlik qoidalari yoki Xalqaro maʼlumotlarni uzatish shartnomasi (International Data Transfer Agreement) yoki Qoʻshimcha (Addendum) bilan, mamlakatingiz qonunchiligi talab qilgan hollarda esa ushbu qonunchilik tan oladigan kafolat bilan ham qamrab olinadi. Qaysi kafolatlar qoʻllanilishi haqida bizdan batafsil maʼlumot soʻrashingiz mumkin.
 
 Xizmatimiz oʻsgani sari yangi provayderlar, jumladan SMS provayderini qoʻshishimiz mumkin. Ular maʼlumotlaringizga ishlov berishni boshlashidan oldin ushbu roʻyxatni yangilaymiz.
 
@@ -149,7 +154,8 @@ Xizmatimiz oʻsgani sari yangi provayderlar, jumladan SMS provayderini qoʻshish
 ## 7. Maʼlumotlarni qancha muddat saqlaymiz
 
 - **Fudtrak egalarining hisoblari:** hisob faol boʻlgan davr mobaynida va u yopilganidan keyin 12 oy.
-- **Mijoz maʼlumotlari boʻlgan buyurtma yozuvlari:** 12 oy, shundan soʻng mijozning ismi, e-pochtasi va telefoni hamda buyurtmadagi har qanday izohlar (jumladan allergiya yoki parhez haqidagi izohlar) oʻchiriladi va faqat anonimlashtirilgan buyurtma maʼlumotlari qoladi.
+- **Mijoz maʼlumotlari boʻlgan buyurtma yozuvlari:** 12 oy, shundan soʻng mijozning ismi, e-pochtasi va telefoni, har qanday yetkazib berish manzili va haydovchi uchun izoh hamda buyurtmadagi har qanday izohlar (jumladan allergiya yoki parhez haqidagi izohlar) oʻchiriladi va faqat anonimlashtirilgan buyurtma maʼlumotlari qoladi.
+- **Google orqali aniqlangan yetkazib berish joylashuvlari** (Buyuk Britaniyadan tashqarida: yetkazib berish manzilining joylashuvi va uning fudtrakgacha boʻlgan masofasi): buyurtmadan keyin 30 kun ichida oʻchiriladi.
 - **Tugallanmagan onlayn karta buyurtmalari** (boshlangan, lekin berilmagan): muddati tugaganidan keyin bir kun ichida oʻchiriladi. Agar karta toʻlovi hali ushlab turilgan boʻlsa, ushlab turish bekor qilinganidan keyin bir kun ichida oʻchiriladi.
 - **Mijozlaringiz fudtrakka yuborgan WhatsApp xabarlari va bizning avtomatik javoblarimiz:** 12 oy.
 - **Anonimlashtirilgan buyurtma va savdo maʼlumotlari:** fudtraklar savdo tarixini saqlab qolishi uchun muddatsiz saqlanadi. Bu maʼlumotlarni aniq bir shaxs bilan bogʻlab boʻlmaydi.
@@ -180,7 +186,7 @@ Siz yashaydigan mamlakat qonunchiligi sizga bu huquqlarni boshqa nomlar ostida y
 
 **Soʻrov yuborish.** privacy@hatchgrab.com manziliga yozing. Harakat qilishdan oldin soʻrov haqiqiy ekanini tekshiramiz. Soʻrovni siz uchun boshqa birovga topshirishingiz mumkin va soʻrov yuborganingiz uchun sizga boshqacha munosabatda boʻlmaymiz. Biz bir oy ichida yoki, agar mamlakatingiz qonunchiligi talab qilsa, undan ham tezroq javob beramiz. Agar fudtrakdan buyurtma bergan boʻlsangiz, soʻrovingizni oʻsha fudtrakka uzatishimiz mumkin, chunki buyurtma maʼlumotlaringizdan qanday foydalanishni u hal qiladi. Agar soʻrovni rad etsak, javobimizga javob yozib, uni qayta koʻrib chiqishimizni soʻrashingiz mumkin.
 
-**Hisobingizni oʻchirish.** Fudtrak egalari hisobni oʻchirishni ilovaning oʻzidan yoki privacy@hatchgrab.com manziliga yozib soʻrashlari mumkin. Biz hisobingizni va shaxsiy maʼlumotlaringizni oʻchiramiz, buxgalteriya yoki qonuniy sabablarga koʻra yozuvlarni saqlashimiz shart boʻlgan hollar bundan mustasno. Fudtrak egasining hisobi oʻchirilganda, biz saqlaydigan buyurtmalardan uning mijozlarining ismlari, aloqa maʼlumotlari va izohlarini ham olib tashlaymiz.
+**Hisobingizni oʻchirish.** Fudtrak egalari hisobni oʻchirishni ilovaning oʻzidan yoki privacy@hatchgrab.com manziliga yozib soʻrashlari mumkin. Biz hisobingizni va shaxsiy maʼlumotlaringizni oʻchiramiz, buxgalteriya yoki qonuniy sabablarga koʻra yozuvlarni saqlashimiz shart boʻlgan hollar bundan mustasno. Fudtrak egasining hisobi oʻchirilganda, biz saqlaydigan buyurtmalardan uning mijozlarining ismlari, aloqa maʼlumotlari, yetkazib berish manzillari va izohlarini ham olib tashlaymiz.
 
 **Marketing xatlari.** Biz marketing xatlarini faqat siz yashaydigan mamlakat qonunchiligi ruxsat bergan hollarda yuboramiz, bu baʼzi mamlakatlarda faqat roziligingiz bilan degani. Ularning har birida kimdan ekani aytilgan, pochta manzilimiz koʻrsatilgan va ularni olishni qanday toʻxtatish mumkinligi aytilgan. Toʻxtatishni soʻrasangiz, bepul va 10 ish kuni ichida toʻxtatamiz. Buyurtma yoki hisobingiz haqidagi xatlar marketing emas. Agar biz yoki fudtrak buyurtma haqidagi yangiliklarni SMS orqali taklif qilsak, ularni faqat rozi boʻlsangiz olasiz va istalgan vaqtda toʻxtatishingiz mumkin.
 

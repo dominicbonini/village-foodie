@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Etkinlik adı ekleyin} times {Başlangıç ve bitiş saati ekleyin} end {Bitiş saati başlangıçtan sonra olmalı} van {Bir araç seçin} date {Burada oluşturulan etkinlikler yalnızca bugün içindir} other {Etkinlik bilgilerini kontrol edin}}",
   "event_overlaps": "Bu, bugünkü başka bir etkinlikle çakışıyor.",
   "order_finished_edit": "Bu sipariş tamamlandı, bu yüzden değiştirilemez.",
-  "order_finished_cancel": "Bu sipariş tamamlandı, bu yüzden iptal edilemez."
+  "order_finished_cancel": "Bu sipariş tamamlandı, bu yüzden iptal edilemez.",
+  "deal_pick_invalid": "{deal} için bazı seçimler mevcut değil. Yeniden seçin.",
+  "delivery_unavailable": "Bu etkinlikte teslimat açık değil.",
+  "delivery_window_full": "Bu yarım saat teslimatlar için dolu. Başka bir saat seçin.",
+  "delivery_details": "Adı, telefon numarasını ve adresi ekleyin, posta kodunu kontrol edin.",
+  "delivery_no_time": "Bu etkinlikte boş teslimat saati kalmadı. Bir saat seçin.",
+  "delivery_outside_address": "Bu adres teslimat bölgenizin dışında. Siparişi almak için “Yine de teslim et” seçeneğini işaretleyin.",
+  "delivery_address_not_found": "Adres bulunamadı. Kontrol edin veya siparişi almak için “Yine de teslim et” seçeneğini işaretleyin."
 }

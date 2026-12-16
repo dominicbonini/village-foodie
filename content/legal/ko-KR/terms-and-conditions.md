@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # 이용약관
 
 **최종 업데이트:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ HatchGrab이 귀하의 메뉴 작성을 지원하는 경우(자동화된 또는 
 - 귀하는 서비스를 복제, 리버스 엔지니어링, 재판매 또는 화이트 라벨로 제공하거나, 이를 이용하여 경쟁 제품을 만들 수 없습니다.
 - 당사는 서비스를 운영하고 개선하기 위하여 서비스 이용 방식에 관한 익명 처리되고 집계된 정보를 이용할 수 있습니다. 이러한 정보로 귀하나 귀하의 고객이 식별되는 일은 결코 없습니다.
 - 당사는 사전에 귀하에게 묻지 않고 귀하의 상호나 로고를 당사의 마케팅에 사용하지 않습니다. 당사가 귀하를 소개하고자 하는 경우 귀하에게 연락하여 허락을 구하며, 귀하는 자유롭게 거절하거나 나중에 허락을 철회할 수 있습니다.
+- HatchGrab은 영국 외 지역의 배달 주소를 확인하기 위하여 Google 지도의 기능 및 콘텐츠를 이용합니다. 이러한 기능 및 콘텐츠의 이용에는 [Google 지도 서비스 약관](https://maps.google.com/help/terms_maps/) 및 [Google 개인정보처리방침](https://policies.google.com/privacy)이 적용됩니다.
 
 ---
 

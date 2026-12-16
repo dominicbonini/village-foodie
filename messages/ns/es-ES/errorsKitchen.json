@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Añade un nombre para el evento} times {Añade una hora de inicio y de fin} end {La hora de fin debe ser posterior al inicio} van {Elige una furgoneta} date {Los eventos creados aquí son solo para hoy} other {Revisa los datos del evento}}",
   "event_overlaps": "Se solapa con otro evento de hoy.",
   "order_finished_edit": "Este pedido está finalizado, así que no se puede modificar.",
-  "order_finished_cancel": "Este pedido está finalizado, así que no se puede cancelar."
+  "order_finished_cancel": "Este pedido está finalizado, así que no se puede cancelar.",
+  "deal_pick_invalid": "Algunas opciones de {deal} no están disponibles. Vuelve a elegir.",
+  "delivery_unavailable": "El envío a domicilio no está activado en este evento.",
+  "delivery_window_full": "Esa media hora está completa para entregas. Elige otra hora.",
+  "delivery_details": "Añade el nombre, el teléfono y la dirección, y comprueba el código postal.",
+  "delivery_no_time": "No queda ninguna hora de entrega en este evento. Elige una hora.",
+  "delivery_outside_address": "Esta dirección está fuera de tu zona de entrega. Marca “Entregar igualmente” para aceptar el pedido.",
+  "delivery_address_not_found": "Dirección no encontrada. Compruébala o marca “Entregar igualmente” para aceptar el pedido."
 }

@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Pridajte názov akcie} times {Pridajte čas začiatku a konca} end {Koniec musí byť po začiatku} van {Vyberte voz} date {Akcie vytvorené tu platia len pre dnešok} other {Skontrolujte údaje akcie}}",
   "event_overlaps": "Prekrýva sa s inou dnešnou akciou.",
   "order_finished_edit": "Táto objednávka je dokončená, preto ju nemožno zmeniť.",
-  "order_finished_cancel": "Táto objednávka je dokončená, preto ju nemožno zrušiť."
+  "order_finished_cancel": "Táto objednávka je dokončená, preto ju nemožno zrušiť.",
+  "deal_pick_invalid": "{deal}: niektoré možnosti nie sú dostupné. Vyberte znova.",
+  "delivery_unavailable": "Doručenie nie je pre túto akciu zapnuté.",
+  "delivery_window_full": "Táto polhodina je pre doručenie plná. Vyberte iný čas.",
+  "delivery_details": "Doplňte meno, telefónne číslo a adresu a skontrolujte PSČ.",
+  "delivery_no_time": "Na tejto akcii už nezostáva žiadny čas doručenia. Vyberte čas.",
+  "delivery_outside_address": "Táto adresa je mimo vašej oblasti doručenia. Zaškrtnite „Napriek tomu doručiť“ a objednávku prijmite.",
+  "delivery_address_not_found": "Adresa sa nenašla. Skontrolujte ju alebo zaškrtnite „Napriek tomu doručiť“ a objednávku prijmite."
 }

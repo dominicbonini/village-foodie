@@ -25,7 +25,8 @@
     "chooseCategory": "Veldu flokk",
     "itemAdded": "Vöru bætt við",
     "itemRemoved": "Vara fjarlægð",
-    "categoryOrderUpdated": "Röð flokka uppfærð"
+    "categoryOrderUpdated": "Röð flokka uppfærð",
+    "itemOrderUpdated": "Röð vara uppfærð"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# vara er ekki sýnileg} other {# vörur eru ekki sýnilegar}} viðskiptavinum",

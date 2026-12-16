@@ -40,5 +40,18 @@
   "save": "Lưu ưu đãi",
   "emptyBody": "Tạo combo ưu đãi như “Combo trưa — pizza bất kỳ + đồ uống + sốt chấm chỉ {price}”",
   "manualHelp": "Ưu đãi này sẽ không xuất hiện ở sự kiện nào trừ khi bạn bật trong tab Lịch bán.",
-  "saving": "Đang lưu…"
+  "saving": "Đang lưu…",
+  "howMany": "Số lượng",
+  "slotPanelTitle": "Vị trí {n} – khách được chọn gì?",
+  "slotPanelHelp": "Tích chọn cả danh mục, hoặc mở ra để chọn danh mục con hoặc từng món.",
+  "all": "tất cả",
+  "showsAs": "Hiển thị: {label}",
+  "done": "Xong",
+  "summary": "{n, plural, one {Khách chọn {count} món: {parts}} other {Khách chọn {count} món: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Khách chọn {count} món và được thêm {inc} món đã bao gồm: {parts} · {included} đã bao gồm} other {Khách chọn {count} món và được thêm {inc} món đã bao gồm: {parts} · {included} đã bao gồm}}",
+  "summaryAllIncluded": "{n, plural, one {Khách nhận {count} món đã bao gồm: {included}} other {Khách nhận {count} món đã bao gồm: {included}}}",
+  "items": "{n, plural, one {{count} món} other {{count} món}}",
+  "close": "Đóng",
+  "fewer": "Giảm",
+  "more": "Tăng"
 }

@@ -40,5 +40,18 @@
   "save": "Ruaj menunë kombo",
   "emptyBody": "Krijoni një menu kombo si “Menu kombo dreke — çdo pica + pije + salcë për {price}”",
   "manualHelp": "Kjo menu kombo nuk do të shfaqet në evente nëse nuk e aktivizoni te skeda Orari.",
-  "saving": "Po ruhet…"
+  "saving": "Po ruhet…",
+  "howMany": "Sasia",
+  "slotPanelTitle": "Vendi {n} – çfarë mund të zgjedhin klientët?",
+  "slotPanelHelp": "Shënoni një kategori të tërë ose hapeni për të zgjedhur nënkategori ose artikuj të veçantë.",
+  "all": "të gjitha",
+  "showsAs": "Shfaqet si: {label}",
+  "done": "U krye",
+  "summary": "{n, plural, one {Klientët zgjedhin {count} artikull: {parts}} other {Klientët zgjedhin {count} artikuj: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Klientët zgjedhin {count} artikull dhe menuja kombo përfshin edhe {inc}: {parts} · Përfshihet: {included}} other {Klientët zgjedhin {count} artikuj dhe menuja kombo përfshin edhe {inc}: {parts} · Përfshihet: {included}}}",
+  "summaryAllIncluded": "{n, plural, one {Menuja kombo përfshin {count} artikull: {included}} other {Menuja kombo përfshin {count} artikuj: {included}}}",
+  "items": "{n, plural, one {{count} artikull} other {{count} artikuj}}",
+  "close": "Mbyll",
+  "fewer": "Më pak",
+  "more": "Më shumë"
 }

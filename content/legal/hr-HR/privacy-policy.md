@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Pravila o privatnosti
 
 **Posljednje ažuriranje:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Kada narudžbu predate putem stranice za naručivanje food trucka, prikupljamo i
 
 - Vaše ime.
 - Vašu adresu e-pošte, ako je navedete, kako bi vam food truck mogao poslati potvrdu i javiti da je vaša narudžba spremna.
-- Vaš broj telefona, ako ga navedete.
-- Vašu narudžbu: stavke, sve napomene ili podatke o alergijama koje dodate, vrijeme preuzimanja i iznos.
+- Vaš broj telefona, ako ga navedete. Za narudžbu s dostavom potreban je broj telefona.
+- Za narudžbu s dostavom: vašu adresu za dostavu i sve napomene za dostavljača.
+- Vašu narudžbu: stavke, sve napomene ili podatke o alergijama koje dodate, vrijeme preuzimanja ili dostave i iznos.
 
 **Te podatke ne prodajemo, ne upotrebljavamo ih za vlastiti marketing niti ih dijelimo s drugim food truckovima.** Upotrebljavamo ih samo za pružanje usluge naručivanja food trucku od kojeg ste naručili.
 
 Food truck odlučuje koliko dugo čuva vaše podatke i kako s vama poslije stupa u kontakt. Na to se primjenjuju njegove vlastite prakse zaštite privatnosti. Ako niste sigurni o kojem je food trucku riječ, obratite nam se na privacy@hatchgrab.com i uputit ćemo vas na njega.
 
 **Napomene o alergijama i prehrani.** Prosljeđujemo ih food trucku zajedno s vašom narudžbom i ne upotrebljavamo ih ni za što drugo. Uklanjamo ih, zajedno s vašim imenom i kontaktnim podacima, 12 mjeseci nakon narudžbe (vidjeti odjeljak 7).
+
+**Adrese za dostavu.** Kako bismo provjerili dostavlja li food truck do vas, poštanski broj ili adresu koju unesete — i ništa drugo o vama — šaljemo tražilici lokacija: u Ujedinjenoj Kraljevini usluzi postcodes.io, a drugdje Googleu. Lokaciju koju ona vrati upotrebljavamo samo kako bismo utvrdili nalazite li se u području dostave food trucka.
 
 **Podaci o alergenima.** Kada food truck objavi podatke o alergenima, prikazujemo ono što je food truck potvrdio. Ne provjeravamo ih neovisno. O ozbiljnoj alergiji uvijek izravno obavijestite food truck.
 
@@ -133,6 +136,8 @@ Upotrebljavamo malen broj pružatelja usluga, od kojih svaki obrađuje podatke s
 | Apple and Google | Dostava push obavijesti na vaš uređaj | Sjedinjene Američke Države |
 | Meta (WhatsApp) | Prijenos WhatsApp poruka između vaših kupaca i vašeg poslovnog broja | Sjedinjene Američke Države |
 | Stripe | Primanje plaćanja od vaših kupaca i prosljeđivanje tih iznosa vama | Sjedinjene Američke Države |
+| postcodes.io (Ideal Postcodes) | Utvrđivanje lokacije poštanskog broja radi provjere dostavlja li food truck onamo (samo poštanski broj) | Ujedinjena Kraljevina / Europska unija |
+| Google (Geocoding) | Utvrđivanje lokacije poštanskog broja ili adrese za dostavu, izvan Ujedinjene Kraljevine (samo poštanski broj ili adresa) | Sjedinjene Američke Države |
 | Anthropic (Claude) | Prevođenje poruka koje nam šaljete i pomoć pri sastavljanju naših odgovora | Sjedinjene Američke Države |
 | Namecheap | Naši sandučići e-pošte | Sjedinjene Američke Države |
 
@@ -140,7 +145,7 @@ Podatke možemo otkriti i kada smo to dužni učiniti po zakonu ili radi postavl
 
 **Osobne podatke ne prodajemo i ne dijelimo ih u svrhu oglašavanja.**
 
-**Međunarodni prijenosi.** Podaci vašeg računa i podaci o narudžbama pohranjuju se i obrađuju u Ujedinjenoj Kraljevini. Neke se stvari obavljaju izvan nje: izdvajanje sadržaja jelovnika i automatski odgovori na WhatsAppu, za koje se upotrebljava Googleova usluga u Sjedinjenim Američkim Državama; dostava WhatsApp poruka, koju obavlja Meta u Sjedinjenim Američkim Državama; plaćanja, koja obavlja Stripe u Sjedinjenim Američkim Državama; push obavijesti, koje dostavljaju Apple i Google u Sjedinjenim Američkim Državama; prevođenje poruka i sastavljanje odgovora, za koje se upotrebljava Anthropic u Sjedinjenim Američkim Državama; i naši sandučići e-pošte, koje hostira Namecheap u Sjedinjenim Američkim Državama. Kada podaci napuštaju Ujedinjenu Kraljevinu, prijenos je obuhvaćen propisima Ujedinjene Kraljevine o primjerenosti (UK adequacy regulations) ili ugovorom International Data Transfer Agreement ili dodatkom Addendum, a kada to zahtijeva pravo vaše zemlje, i zaštitnom mjerom koju to pravo priznaje. Možete nas zatražiti pojedinosti o zaštitnim mjerama koje se primjenjuju.
+**Međunarodni prijenosi.** Podaci vašeg računa i podaci o narudžbama pohranjuju se i obrađuju u Ujedinjenoj Kraljevini. Neke se stvari obavljaju izvan nje: izdvajanje sadržaja jelovnika, automatski odgovori na WhatsAppu i provjere adresa za dostavu izvan Ujedinjene Kraljevine, za koje se upotrebljavaju Googleove usluge u Sjedinjenim Američkim Državama; dostava WhatsApp poruka, koju obavlja Meta u Sjedinjenim Američkim Državama; plaćanja, koja obavlja Stripe u Sjedinjenim Američkim Državama; push obavijesti, koje dostavljaju Apple i Google u Sjedinjenim Američkim Državama; prevođenje poruka i sastavljanje odgovora, za koje se upotrebljava Anthropic u Sjedinjenim Američkim Državama; i naši sandučići e-pošte, koje hostira Namecheap u Sjedinjenim Američkim Državama. Kada podaci napuštaju Ujedinjenu Kraljevinu, prijenos je obuhvaćen propisima Ujedinjene Kraljevine o primjerenosti (UK adequacy regulations) ili ugovorom International Data Transfer Agreement ili dodatkom Addendum, a kada to zahtijeva pravo vaše zemlje, i zaštitnom mjerom koju to pravo priznaje. Možete nas zatražiti pojedinosti o zaštitnim mjerama koje se primjenjuju.
 
 Kako naša usluga raste, možemo dodati pružatelje, uključujući pružatelja SMS usluga. Ovaj ćemo popis ažurirati prije nego što počnu obrađivati vaše podatke.
 
@@ -149,7 +154,8 @@ Kako naša usluga raste, možemo dodati pružatelje, uključujući pružatelja S
 ## 7. Koliko dugo čuvamo podatke
 
 - **Računi operatera:** dok je račun aktivan i 12 mjeseci nakon njegova zatvaranja.
-- **Zapisi o narudžbama koji sadržavaju podatke o kupcu:** 12 mjeseci, nakon čega se uklanjaju ime, e-pošta i telefon kupca te sve napomene uz narudžbu (uključujući napomene o alergijama ili prehrani), a ostaju samo anonimizirani podaci o narudžbi.
+- **Zapisi o narudžbama koji sadržavaju podatke o kupcu:** 12 mjeseci, nakon čega se uklanjaju ime, e-pošta i telefon kupca, eventualna adresa za dostavu i napomena za dostavljača te sve napomene uz narudžbu (uključujući napomene o alergijama ili prehrani), a ostaju samo anonimizirani podaci o narudžbi.
+- **Lokacije za dostavu utvrđene putem Googlea** (izvan Ujedinjene Kraljevine: lokacija adrese za dostavu i njezina udaljenost od food trucka): brišu se u roku od 30 dana od narudžbe.
 - **Nedovršene online narudžbe plaćene karticom** (započete, ali nikad predane): brišu se u roku od jednog dana od isteka. Ako je iznos kartičnog plaćanja još bio rezerviran, brišu se u roku od jednog dana od oslobađanja te rezervacije.
 - **WhatsApp poruke koje vaši kupci šalju food trucku i naši automatski odgovori:** 12 mjeseci.
 - **Anonimizirani podaci o narudžbama i prodaji:** čuvaju se neograničeno, kako bi food truckovi zadržali povijest svojeg poslovanja. Ti se podaci ne mogu povezati s pojedincem.
@@ -180,7 +186,7 @@ Pravo zemlje u kojoj živite može vam ta prava davati pod drugim nazivima ili v
 
 **Podnošenje zahtjeva.** Pišite na privacy@hatchgrab.com. Prije nego što postupimo po zahtjevu, provjerit ćemo je li vjerodostojan. Možete zamoliti nekoga da zahtjev podnese u vaše ime, a nećemo se prema vama odnositi drukčije zato što ste podnijeli zahtjev. Odgovorit ćemo u roku od mjesec dana ili ranije ako to zahtijeva pravo vaše zemlje. Ako ste naručili od food trucka, vaš zahtjev možemo proslijediti tom food trucku jer on odlučuje kako se upotrebljavaju podaci vaše narudžbe. Ako odbijemo zahtjev, možete nas zamoliti da ga ponovno razmotrimo tako da odgovorite na naš odgovor.
 
-**Brisanje vašeg računa.** Operateri mogu zatražiti brisanje računa u aplikaciji ili e-poštom na privacy@hatchgrab.com. Izbrisat ćemo vaš račun i osobne podatke, osim ako smo dužni čuvati evidenciju iz računovodstvenih ili pravnih razloga. Kada se račun operatera izbriše, iz narudžbi koje čuvamo uklanjamo i imena, kontaktne podatke i napomene njegovih kupaca.
+**Brisanje vašeg računa.** Operateri mogu zatražiti brisanje računa u aplikaciji ili e-poštom na privacy@hatchgrab.com. Izbrisat ćemo vaš račun i osobne podatke, osim ako smo dužni čuvati evidenciju iz računovodstvenih ili pravnih razloga. Kada se račun operatera izbriše, iz narudžbi koje čuvamo uklanjamo i imena, kontaktne podatke, adrese za dostavu i napomene njegovih kupaca.
 
 **Marketinške e-poruke.** Marketinške e-poruke šaljemo samo kada to dopušta pravo zemlje u kojoj živite, što u nekim zemljama znači samo uz vašu privolu. Svaka navodi od koga je, sadržava našu poštansku adresu i navodi kako prestati s njihovim primanjem. Ako zatražite da prestanemo, prestat ćemo, bez naknade i u roku od 10 radnih dana. E-poruke o narudžbi ili vašem računu nisu marketing. Ako mi ili food truck nudimo obavijesti o narudžbi SMS porukama, primat ćete ih samo ako na to pristanete i možete ih zaustaviti u bilo kojem trenutku.
 

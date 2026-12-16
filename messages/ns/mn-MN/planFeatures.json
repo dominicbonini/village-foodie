@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Дижитал урамшууллын тамганы карт"
+    },
+    "delivery": {
+      "name": "Хүргэлтийн захиалга"
     }
   },
   "cardRegionOnline": "стандарт {region}",

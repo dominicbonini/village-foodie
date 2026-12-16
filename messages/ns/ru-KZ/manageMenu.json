@@ -25,7 +25,8 @@
     "chooseCategory": "Выберите категорию",
     "itemAdded": "Позиция добавлена",
     "itemRemoved": "Позиция удалена",
-    "categoryOrderUpdated": "Порядок категорий обновлён"
+    "categoryOrderUpdated": "Порядок категорий обновлён",
+    "itemOrderUpdated": "Порядок позиций обновлён"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# позиция не видна} few {# позиции не видны} many {# позиций не видно} other {# позиции не видно}} клиентам",

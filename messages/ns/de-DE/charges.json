@@ -15,5 +15,6 @@
     "companyNumber": "Firmennr.",
     "registrationNumber": "Registernr.",
     "taxNumber": "{label}-Nr."
-  }
+  },
+  "delivery": "Liefergebühr"
 }

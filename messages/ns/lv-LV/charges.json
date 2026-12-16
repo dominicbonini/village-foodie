@@ -15,5 +15,6 @@
     "companyNumber": "Uzņēmuma nr.",
     "registrationNumber": "Reģistrācijas nr.",
     "taxNumber": "{label} nr."
-  }
+  },
+  "delivery": "Piegādes maksa"
 }

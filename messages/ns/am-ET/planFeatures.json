@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "ዲጂታል የታማኝነት ማኅተም ካርዶች"
+    },
+    "delivery": {
+      "name": "የማድረስ ትዕዛዞች"
     }
   },
   "cardRegionOnline": "መደበኛ {region}",

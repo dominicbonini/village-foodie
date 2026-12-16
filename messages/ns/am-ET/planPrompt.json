@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "ሰነዶች",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "ማድረስ",
+      "many": "no"
     }
   }
 }

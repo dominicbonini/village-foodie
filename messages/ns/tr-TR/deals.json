@@ -13,5 +13,11 @@
   "backButton": "Geri",
   "cancel": "İptal",
   "chooseRequired": "Zorunlu seçenekleri seçin",
-  "apply": "Kampanyayı uygula · {amount}"
+  "apply": "Kampanyayı uygula · {amount}",
+  "slotProgress": "{x}/{n}",
+  "choosePick": "Seçin: {i}/{n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Dahil",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

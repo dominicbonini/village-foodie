@@ -34,5 +34,16 @@
   "order_not_placed": "Rất tiếc — chưa đặt được đơn của bạn. Bạn chưa bị trừ tiền.",
   "truck_not_taking_orders": "Xe này không còn nhận đơn. Bạn chưa bị trừ tiền.",
   "category_closed_paying": "Rất tiếc — {category} đã đóng trong lúc bạn thanh toán, nên chưa đặt được đơn. Bạn chưa bị trừ tiền.",
-  "pay_at_hatch_unavailable": "Xe này hiện chưa nhận đơn Trả tiền tại xe qua online. Vui lòng thanh toán bằng thẻ."
+  "pay_at_hatch_unavailable": "Xe này hiện chưa nhận đơn Trả tiền tại xe qua online. Vui lòng thanh toán bằng thẻ.",
+  "deal_pick_invalid": "Một số món đã chọn trong {deal} hiện không còn. Vui lòng chọn lại.",
+  "delivery_unavailable": "Đơn này không thể giao hàng. Bạn có thể đặt để tự nhận món.",
+  "delivery_outside": "Rất tiếc, chúng tôi không giao đến {postcode}.",
+  "delivery_not_found": "Không tìm thấy mã bưu chính đó.",
+  "delivery_lookup_down": "Hiện chưa kiểm tra được mã bưu chính. Vui lòng thử lại sau ít phút.",
+  "delivery_minimum": "Thêm {amount} nữa để được giao hàng",
+  "delivery_window_full": "Giờ giao đó đã kín. Vui lòng chọn giờ khác.",
+  "delivery_details": "Vui lòng điền địa chỉ và số điện thoại của bạn.",
+  "delivery_outside_address": "Rất tiếc, chúng tôi không giao đến địa chỉ này.",
+  "delivery_address_not_found": "Không tìm thấy địa chỉ đó. Hãy kiểm tra và thử lại.",
+  "delivery_lookup_down_address": "Hiện chưa kiểm tra được địa chỉ. Vui lòng thử lại sau ít phút."
 }

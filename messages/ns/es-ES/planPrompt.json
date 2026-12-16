@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "La gestión de documentos",
       "many": "no"
+    },
+    "delivery": {
+      "name": "Los pedidos a domicilio",
+      "many": "yes"
     }
   }
 }

@@ -13,5 +13,11 @@
   "backButton": "Kembali",
   "cancel": "Batal",
   "chooseRequired": "Pilih pilihan wajib",
-  "apply": "Gunakan set · {amount}"
+  "apply": "Gunakan set · {amount}",
+  "slotProgress": "{x} daripada {n}",
+  "choosePick": "Pilih {i} daripada {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Termasuk",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

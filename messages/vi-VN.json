@@ -580,7 +580,8 @@
     "rate": "{rate}%",
     "line": "{label}: {amount}",
     "lineWithRate": "{label} {rate}: {amount}",
-    "foldedCharges": "{parts, select, tax_fees_tip {Thuế, phí & tiền tip} tax_tip {Thuế & tiền tip} fees_tip {Phí & tiền tip} fees {Phí} other {Thuế & phí}}"
+    "foldedCharges": "{parts, select, tax_fees_tip {Thuế, phí & tiền tip} tax_tip {Thuế & tiền tip} fees_tip {Phí & tiền tip} fees {Phí} other {Thuế & phí}}",
+    "delivery": "Phí giao hàng"
   },
   "menuBadges": {
     "soldOut": "hết hàng",
@@ -695,7 +696,18 @@
     "order_not_placed": "Rất tiếc — chưa đặt được đơn của bạn. Bạn chưa bị trừ tiền.",
     "truck_not_taking_orders": "Xe này không còn nhận đơn. Bạn chưa bị trừ tiền.",
     "category_closed_paying": "Rất tiếc — {category} đã đóng trong lúc bạn thanh toán, nên chưa đặt được đơn. Bạn chưa bị trừ tiền.",
-    "pay_at_hatch_unavailable": "Xe này hiện chưa nhận đơn Trả tiền tại xe qua online. Vui lòng thanh toán bằng thẻ."
+    "pay_at_hatch_unavailable": "Xe này hiện chưa nhận đơn Trả tiền tại xe qua online. Vui lòng thanh toán bằng thẻ.",
+    "deal_pick_invalid": "Một số món đã chọn trong {deal} hiện không còn. Vui lòng chọn lại.",
+    "delivery_unavailable": "Đơn này không thể giao hàng. Bạn có thể đặt để tự nhận món.",
+    "delivery_outside": "Rất tiếc, chúng tôi không giao đến {postcode}.",
+    "delivery_not_found": "Không tìm thấy mã bưu chính đó.",
+    "delivery_lookup_down": "Hiện chưa kiểm tra được mã bưu chính. Vui lòng thử lại sau ít phút.",
+    "delivery_minimum": "Thêm {amount} nữa để được giao hàng",
+    "delivery_window_full": "Giờ giao đó đã kín. Vui lòng chọn giờ khác.",
+    "delivery_details": "Vui lòng điền địa chỉ và số điện thoại của bạn.",
+    "delivery_outside_address": "Rất tiếc, chúng tôi không giao đến địa chỉ này.",
+    "delivery_address_not_found": "Không tìm thấy địa chỉ đó. Hãy kiểm tra và thử lại.",
+    "delivery_lookup_down_address": "Hiện chưa kiểm tra được địa chỉ. Vui lòng thử lại sau ít phút."
   },
   "deals": {
     "back": "← Quay lại",
@@ -712,7 +724,13 @@
     "backButton": "Quay lại",
     "cancel": "Hủy",
     "chooseRequired": "Chọn các tùy chọn bắt buộc",
-    "apply": "Áp dụng ưu đãi · {amount}"
+    "apply": "Áp dụng ưu đãi · {amount}",
+    "slotProgress": "{x}/{n}",
+    "choosePick": "Chọn món {i}/{n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Đã bao gồm",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Chào bạn 👋",
@@ -1008,7 +1026,14 @@
     "event_not_open": "{status, select, closed {Sự kiện này đã kết thúc. Bắt đầu lại để nhận đơn.} cancelled {Sự kiện này đã bị hủy.} other {Sự kiện này chưa mở.}}",
     "sign_in_to_create": "Đăng nhập với tư cách thành viên nhóm để tạo sự kiện.",
     "event_details_invalid": "{reason, select, name {Thêm tên sự kiện} times {Thêm giờ bắt đầu và kết thúc} end {Giờ kết thúc phải sau giờ bắt đầu} van {Chọn xe} date {Sự kiện tạo ở đây chỉ dành cho hôm nay} other {Kiểm tra thông tin sự kiện}}",
-    "event_overlaps": "Sự kiện này trùng giờ với một sự kiện khác hôm nay."
+    "event_overlaps": "Sự kiện này trùng giờ với một sự kiện khác hôm nay.",
+    "deal_pick_invalid": "Một số món đã chọn trong {deal} hiện không còn. Hãy chọn lại.",
+    "delivery_unavailable": "Sự kiện này chưa bật giao hàng.",
+    "delivery_window_full": "Nửa tiếng đó đã kín đơn giao. Hãy chọn giờ khác.",
+    "delivery_details": "Thêm tên, số điện thoại và địa chỉ, rồi kiểm tra mã bưu chính.",
+    "delivery_no_time": "Sự kiện này không còn giờ giao nào. Hãy chọn một giờ.",
+    "delivery_outside_address": "Địa chỉ này nằm ngoài khu vực giao hàng của bạn. Đánh dấu “Vẫn giao” để nhận đơn.",
+    "delivery_address_not_found": "Không tìm thấy địa chỉ. Hãy kiểm tra, hoặc đánh dấu “Vẫn giao” để nhận đơn."
   },
   "kitchenModals": {
     "close": "Đóng",
@@ -1771,7 +1796,8 @@
       "windowFree": "{start}–{end} · {cat} · còn trống {free}",
       "windowShort": "{start}–{end} · {cat} · còn trống {free}, cần {share}",
       "kitchen": "Bếp của bạn nấu tối đa {cap} món cùng lúc. Từ {start} đến {end}, bếp đã đang nấu {existing} món, và đơn này cần thêm {add} món.",
-      "beforeOpen": "{cat} cho {slot} sẽ phải bắt đầu nấu trước khi sự kiện của bạn mở."
+      "beforeOpen": "{cat} cho {slot} sẽ phải bắt đầu nấu trước khi sự kiện của bạn mở.",
+      "tooSoon": "Đã quá muộn để bắt đầu nấu {cat} cho {slot}."
     }
   },
   "emailOperator": {
@@ -2755,7 +2781,20 @@
     "save": "Lưu ưu đãi",
     "emptyBody": "Tạo combo ưu đãi như “Combo trưa — pizza bất kỳ + đồ uống + sốt chấm chỉ {price}”",
     "manualHelp": "Ưu đãi này sẽ không xuất hiện ở sự kiện nào trừ khi bạn bật trong tab Lịch bán.",
-    "saving": "Đang lưu…"
+    "saving": "Đang lưu…",
+    "howMany": "Số lượng",
+    "slotPanelTitle": "Vị trí {n} – khách được chọn gì?",
+    "slotPanelHelp": "Tích chọn cả danh mục, hoặc mở ra để chọn danh mục con hoặc từng món.",
+    "all": "tất cả",
+    "showsAs": "Hiển thị: {label}",
+    "done": "Xong",
+    "summary": "{n, plural, one {Khách chọn {count} món: {parts}} other {Khách chọn {count} món: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Khách chọn {count} món và được thêm {inc} món đã bao gồm: {parts} · {included} đã bao gồm} other {Khách chọn {count} món và được thêm {inc} món đã bao gồm: {parts} · {included} đã bao gồm}}",
+    "summaryAllIncluded": "{n, plural, one {Khách nhận {count} món đã bao gồm: {included}} other {Khách nhận {count} món đã bao gồm: {included}}}",
+    "items": "{n, plural, one {{count} món} other {{count} món}}",
+    "close": "Đóng",
+    "fewer": "Giảm",
+    "more": "Tăng"
   },
   "eventTypes": {
     "title": "Loại sự kiện",
@@ -2915,7 +2954,8 @@
       "chooseCategory": "Chọn danh mục",
       "itemAdded": "Đã thêm món",
       "itemRemoved": "Đã xóa món",
-      "categoryOrderUpdated": "Đã cập nhật thứ tự danh mục"
+      "categoryOrderUpdated": "Đã cập nhật thứ tự danh mục",
+      "itemOrderUpdated": "Đã cập nhật thứ tự món"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# món} other {# món}} đang bị ẩn với khách",
@@ -6107,6 +6147,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Thẻ tích điểm điện tử"
+      },
+      "delivery": {
+        "name": "Đơn giao hàng"
       }
     },
     "cardRegionOnline": "{region} thông thường",
@@ -6292,6 +6335,10 @@
       "paperwork": {
         "name": "Giấy tờ",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Giao hàng",
+        "many": "no"
       }
     }
   },
@@ -6432,7 +6479,8 @@
       "whatsapp_auto_replies": "Tự động trả lời trên WhatsApp các tin nhắn hỏi về thực đơn và lịch bán.",
       "messenger_instagram_replies": "Giống tự động trả lời trên WhatsApp, dành cho tin nhắn từ Messenger và Instagram.",
       "sms_order_alerts": "Tự động nhắn SMS cho khách khi món đã xong.",
-      "loyalty_stamp_cards": "Thưởng khách quen bằng thẻ tích điểm điện tử — tự động tích và đổi."
+      "loyalty_stamp_cards": "Thưởng khách quen bằng thẻ tích điểm điện tử — tự động tích và đổi.",
+      "delivery": "Giao hàng cho khách ở gần. Bạn tự chọn khoảng cách, phí giao hàng và đơn tối thiểu."
     },
     "metaTitle": "So sánh gói và tính năng — HatchGrab {country}"
   },
@@ -7708,6 +7756,198 @@
     },
     "testimonial": {
       "quoted": "“{quote}”"
+    }
+  },
+  "delivery": {
+    "pickup": "Nhận món",
+    "orDelivery": "hoặc giao hàng",
+    "delivery": "Giao hàng",
+    "sheetTitle": "Nhận món hoặc giao hàng",
+    "yourPostcode": "Mã bưu chính của bạn",
+    "check": "Kiểm tra",
+    "checking": "Đang kiểm tra…",
+    "done": "Xong",
+    "available": "✓ Có giao hàng",
+    "feeFreeFrom": "Phí giao {fee} · miễn phí từ {freeFrom}",
+    "fee": "Phí giao {fee}",
+    "freeDelivery": "Miễn phí giao hàng",
+    "minimum": "Đơn tối thiểu {amount}",
+    "cardPayment": "Thanh toán thẻ",
+    "outside": "Rất tiếc, chúng tôi không giao đến {postcode}.",
+    "pickupInstead": "Đặt để nhận món thay thế",
+    "notFound": "Không tìm thấy mã bưu chính đó.",
+    "unavailable": "Hiện chưa kiểm tra được mã bưu chính. Vui lòng thử lại sau ít phút.",
+    "noDeliveryToday": "Hôm nay không giao hàng.",
+    "addForMinimum": "Thêm {amount} nữa để được giao hàng",
+    "addForFree": "Thêm {amount} nữa để được miễn phí giao hàng",
+    "switchToDelivery": "Chuyển sang giao hàng",
+    "food": "Món ăn",
+    "free": "Miễn phí",
+    "total": "Tổng cộng",
+    "deliveryTime": "Giờ giao",
+    "asap": "Sớm nhất",
+    "around": "Khoảng {time}",
+    "chooseTime": "Chọn giờ",
+    "orLater": "{time} hoặc muộn hơn",
+    "deliveryAddress": "Địa chỉ giao hàng",
+    "change": "Đổi",
+    "street": "Số nhà và tên đường",
+    "gbStreet": "Tên hoặc số nhà và tên đường",
+    "flat": "Căn hộ hoặc tòa nhà",
+    "gbFlat": "Căn hộ, tòa nhà hoặc thông tin khác",
+    "optional": "không bắt buộc",
+    "town": "Thị trấn hoặc làng",
+    "driverNote": "Ghi chú cho tài xế",
+    "driverNotePlaceholder": "VD: Bấm chuông cửa bên hông",
+    "phone": {
+      "pickup": "Nhận món",
+      "delivery": "Giao hàng",
+      "feeRow": "Phí giao {fee}",
+      "feeFree": "Giao miễn phí",
+      "phone": "Số điện thoại",
+      "postcode": "Mã bưu chính",
+      "check": "Kiểm tra",
+      "inArea": "✓ Trong khu vực của bạn · {distance}",
+      "outside": "{distance} – ngoài khu vực {radius} của bạn",
+      "deliverAnyway": "Vẫn giao",
+      "notFound": "Không tìm thấy mã bưu chính – hãy kiểm tra lại",
+      "lookupDown": "Không kiểm tra được mã bưu chính",
+      "street": "Số nhà và tên đường",
+      "flat": "Căn hộ — không bắt buộc",
+      "town": "Thị trấn hoặc làng",
+      "driverNote": "Ghi chú cho tài xế",
+      "addEmailNotes": "+ Thêm email / ghi chú",
+      "readyLine": "⚡ ~{n} phút · giao khoảng {time}",
+      "windowFull": "Kín",
+      "name": "Tên khách",
+      "windowFullTitle": "Nửa tiếng giao lúc {time} đã kín",
+      "windowFullLine": "Đã có {n, plural, other {# đơn cần giao}} trong nửa tiếng này.",
+      "windowFullConfirm": "Nửa tiếng giao lúc {time} đã kín. Vẫn chuyển sang?",
+      "notFoundBy": {
+        "postcode": "Không tìm thấy mã bưu chính – hãy kiểm tra lại",
+        "eircode": "Không tìm thấy Eircode – hãy kiểm tra lại",
+        "zip": "Không tìm thấy mã ZIP – hãy kiểm tra lại",
+        "postalCode": "Không tìm thấy mã bưu chính – hãy kiểm tra lại"
+      },
+      "lookupDownBy": {
+        "postcode": "Không kiểm tra được mã bưu chính",
+        "eircode": "Không kiểm tra được Eircode",
+        "zip": "Không kiểm tra được mã ZIP",
+        "postalCode": "Không kiểm tra được mã bưu chính"
+      },
+      "addressNotFound": "Không tìm thấy địa chỉ – hãy kiểm tra lại",
+      "addressLookupDown": "Không kiểm tra được địa chỉ",
+      "details": "Thông tin giao hàng",
+      "detailsPrompt": "Thông tin giao hàng…",
+      "deliveringAnyway": "Vẫn giao",
+      "phoneOrder": "đơn qua điện thoại",
+      "edited": "đã sửa",
+      "addressHeading": "Địa chỉ",
+      "customerHeading": "Khách",
+      "detailsMissing": "Thiếu thông tin"
+    },
+    "payTotal": "Thanh toán {total}",
+    "tag": "GIAO HÀNG",
+    "onItsWay": "Đang giao",
+    "onItsWayLine": "Đơn của bạn đang được giao!",
+    "deliveringTo": "GIAO ĐẾN",
+    "fullTime": "Kín",
+    "settings": {
+      "title": "Giao hàng",
+      "switch": "Giao hàng",
+      "switchHelp": "Cho khách chọn giao hàng bên cạnh nhận món.",
+      "distance": "Khoảng cách giao hàng",
+      "unit": "{unit, select, km {kilômét} other {dặm}}",
+      "distanceHelp": "Tính theo đường chim bay từ nơi bạn bán. Đường lái xe thường xa hơn một chút.",
+      "charge": "Phí giao hàng",
+      "chargeHelp": "Nhập 0 để miễn phí giao hàng.",
+      "phoneChargeQ": "Phí khác cho đơn qua điện thoại?",
+      "phoneChargeQHelp": "Cho các đơn bạn nhận trong “Thêm đơn”.",
+      "phoneCharge": "Phí cho đơn qua điện thoại",
+      "phoneChargeHelp": "Nhập 0 để miễn phí.",
+      "freeFrom": "Miễn phí giao hàng từ",
+      "freeFromHelp": "Đơn món ăn từ số tiền này trở lên. Để trống nếu luôn tính phí.",
+      "minimum": "Đơn tối thiểu",
+      "minimumHelp": "Tổng tiền món ăn trước phí giao hàng. Để trống nếu không có mức tối thiểu.",
+      "takes": "Thời gian giao khoảng",
+      "mins": "{n} phút",
+      "takesHelp": "Cộng vào thời gian bếp để ra giờ giao.",
+      "maxPer30": "Số đơn giao tối đa mỗi 30 phút",
+      "maxPer30Help": "Tính theo từng nửa tiếng (18:00, 18:30…), gồm cả đơn qua điện thoại. Nửa tiếng đã kín sẽ không hiện cho khách chọn. Để trống nếu không giới hạn.",
+      "cardWarning": "Giao hàng online cần thanh toán thẻ. Trước khi có, giao hàng chỉ dành cho đơn qua điện thoại.",
+      "setUpCard": "Thiết lập thanh toán thẻ",
+      "turnOffConfirm": "Bạn còn {n} đơn giao hàng đang mở. Vẫn tắt?",
+      "turnOff": "Tắt",
+      "cancel": "Hủy",
+      "save": "Lưu",
+      "saved": "Đã lưu",
+      "saveFailed": "Không lưu được. Hãy thử lại.",
+      "invalid": "Hãy kiểm tra giá trị này.",
+      "eventOn": "Bật cho sự kiện này",
+      "eventOff": "Tắt cho sự kiện này",
+      "eventOffPickup": "Tắt cho sự kiện này. Nhận món vẫn mở.",
+      "stillOpen": "Còn {n} đơn giao hàng đang mở – các đơn này vẫn tiếp tục.",
+      "notInCountryYet": "Giao hàng chưa có ở quốc gia của bạn."
+    },
+    "card": {
+      "word": "GIAO HÀNG",
+      "arrives": "đến ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "ngoài khu vực",
+      "notChecked": "chưa kiểm tra",
+      "distance": "{unit, select, km {{n} km} other {{n} dặm}}",
+      "deliverTo": "GIAO ĐẾN",
+      "outForDelivery": "Đã đi giao",
+      "outToast": "Đơn #{id} {paidToo, select, yes {đã trả tiền và đã đi giao} other {đã đi giao}}",
+      "undoneNotOut": "Đã hoàn tác — chưa đi giao",
+      "markPaidAndOut": "Đã trả tiền & đã đi giao",
+      "cashAndOut": "Tiền mặt & đã đi giao",
+      "cardAndOut": "Thẻ & đã đi giao"
+    },
+    "ticket": {
+      "banner": "GIAO HÀNG",
+      "readyDeliver": "Xong {ready} - Giao ~{time}",
+      "note": "GHI CHÚ: {note}",
+      "tel": "ĐT {phone}"
+    },
+    "email": {
+      "tag": "GIAO HÀNG",
+      "around": "Khoảng {time}",
+      "deliveringTo": "Giao đến {address}",
+      "onItsWaySubject": "Đơn #{id} đang được giao — {truck}",
+      "onItsWayHeading": "Đơn của bạn đang được giao!",
+      "onItsWayTo": "Đến {address}.",
+      "viewOrder": "Xem đơn",
+      "operatorTag": "GIAO HÀNG",
+      "operatorTo": "Giao đến: {address}",
+      "operatorNote": "Ghi chú: {note}",
+      "operatorTime": "Xong {ready} · Giao ~{time}"
+    },
+    "timeChosen": "✓ Giờ giao: {time}",
+    "yourPostal": {
+      "postcode": "Mã bưu chính của bạn",
+      "eircode": "Eircode của bạn",
+      "zip": "Mã ZIP của bạn",
+      "postalCode": "Mã bưu chính của bạn"
+    },
+    "yourAddress": "Địa chỉ của bạn",
+    "notFoundBy": {
+      "postcode": "Không tìm thấy mã bưu chính đó.",
+      "eircode": "Không tìm thấy Eircode đó.",
+      "zip": "Không tìm thấy mã ZIP đó.",
+      "postalCode": "Không tìm thấy mã bưu chính đó."
+    },
+    "notFoundAddress": "Không tìm thấy địa chỉ đó. Hãy kiểm tra và thử lại.",
+    "unavailableAddress": "Hiện chưa kiểm tra được địa chỉ. Vui lòng thử lại sau ít phút.",
+    "outsideAddress": "Rất tiếc, chúng tôi không giao đến địa chỉ này.",
+    "addressInside": "✓ Chúng tôi có giao đến địa chỉ này.",
+    "townLabel": {
+      "area": "Làng hoặc thị trấn",
+      "townOrArea": "Thị trấn hoặc khu vực",
+      "city": "Thành phố",
+      "suburb": "Khu dân cư",
+      "townOrCity": "Thị trấn hoặc thành phố",
+      "district": "Quận"
     }
   }
 }

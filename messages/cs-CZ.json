@@ -586,7 +586,8 @@
       "companyNumber": "Č. společnosti",
       "registrationNumber": "Reg. č.",
       "taxNumber": "Č. {label}"
-    }
+    },
+    "delivery": "Poplatek za doručení"
   },
   "menuBadges": {
     "soldOut": "vyprodáno",
@@ -701,7 +702,18 @@
     "order_not_placed": "Je nám líto — objednávku se nepodařilo odeslat. Nebyly vám strženy žádné peníze.",
     "truck_not_taking_orders": "Tento food truck už nepřijímá objednávky. Nebyly vám strženy žádné peníze.",
     "category_closed_paying": "Je nám líto — kategorie {category} se během vaší platby uzavřela, takže objednávku nebylo možné odeslat. Nebyly vám strženy žádné peníze.",
-    "pay_at_hatch_unavailable": "Tento food truck teď online nepřijímá objednávky s platbou při vyzvednutí. Zaplaťte prosím kartou."
+    "pay_at_hatch_unavailable": "Tento food truck teď online nepřijímá objednávky s platbou při vyzvednutí. Zaplaťte prosím kartou.",
+    "deal_pick_invalid": "{deal}: některé možnosti nejsou dostupné. Vyberte prosím znovu.",
+    "delivery_unavailable": "Doručení není pro tuto objednávku k dispozici. Můžete si objednat s vyzvednutím.",
+    "delivery_outside": "Omlouváme se, na PSČ {postcode} nedoručujeme.",
+    "delivery_not_found": "Toto PSČ jsme nenašli.",
+    "delivery_lookup_down": "PSČ teď nemůžeme ověřit. Zkuste to prosím za chvíli.",
+    "delivery_minimum": "Pro doručení přidejte ještě {amount}",
+    "delivery_window_full": "Tento čas doručení je už obsazený. Vyberte jiný čas.",
+    "delivery_details": "Vyplňte prosím adresu a telefonní číslo.",
+    "delivery_outside_address": "Omlouváme se, na tuto adresu nedoručujeme.",
+    "delivery_address_not_found": "Tuto adresu jsme nenašli. Zkontrolujte ji a zkuste to znovu.",
+    "delivery_lookup_down_address": "Adresy teď nemůžeme ověřit. Zkuste to prosím za chvíli."
   },
   "deals": {
     "back": "← Zpět",
@@ -718,7 +730,13 @@
     "backButton": "Zpět",
     "cancel": "Zrušit",
     "chooseRequired": "Vyberte povinné možnosti",
-    "apply": "Použít menu · {amount}"
+    "apply": "Použít menu · {amount}",
+    "slotProgress": "{x} z {n}",
+    "choosePick": "Vyberte {i} z {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "V ceně",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Dobrý den 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Přidejte název akce} times {Přidejte čas začátku a konce} end {Konec musí být po začátku} van {Vyberte vůz} date {Akce vytvořené zde platí jen pro dnešek} other {Zkontrolujte údaje akce}}",
     "event_overlaps": "Překrývá se s jinou dnešní akcí.",
     "order_finished_edit": "Tato objednávka je dokončená, takže ji nelze změnit.",
-    "order_finished_cancel": "Tato objednávka je dokončená, takže ji nelze zrušit."
+    "order_finished_cancel": "Tato objednávka je dokončená, takže ji nelze zrušit.",
+    "deal_pick_invalid": "{deal}: některé možnosti nejsou dostupné. Vyberte znovu.",
+    "delivery_unavailable": "Doručení není pro tuto akci zapnuté.",
+    "delivery_window_full": "Tato půlhodina je pro doručení plná. Vyberte jiný čas.",
+    "delivery_details": "Doplňte jméno, telefonní číslo a adresu a zkontrolujte PSČ.",
+    "delivery_no_time": "Na této akci už nezbývá žádný čas doručení. Vyberte čas.",
+    "delivery_outside_address": "Tato adresa je mimo vaši oblast doručení. Zaškrtněte „Přesto doručit“ a objednávku přijměte.",
+    "delivery_address_not_found": "Adresa nenalezena. Zkontrolujte ji, nebo zaškrtněte „Přesto doručit“ a objednávku přijměte."
   },
   "kitchenModals": {
     "close": "Zavřít",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · volno {free}",
       "windowShort": "{start}–{end} · {cat} · volno {free}, potřeba {share}",
       "kitchen": "Vaše kuchyně vaří najednou max. {cap} ks. Mezi {start} a {end} už vaří {existing} ks a tato objednávka potřebuje dalších {add} ks.",
-      "beforeOpen": "Kategorie {cat} na {slot} by se musela začít připravovat ještě před otevřením vaší akce."
+      "beforeOpen": "Kategorie {cat} na {slot} by se musela začít připravovat ještě před otevřením vaší akce.",
+      "tooSoon": "Na přípravu kategorie {cat} na {slot} už je pozdě."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Uložit menu",
     "emptyBody": "Vytvořte zvýhodněné menu, např. „Polední menu — libovolná pizza + nápoj + dip za {price}“",
     "manualHelp": "Toto menu se u akcí nezobrazí, dokud ho nezapnete na kartě Rozpis.",
-    "saving": "Ukládání…"
+    "saving": "Ukládání…",
+    "howMany": "Počet",
+    "slotPanelTitle": "Pozice {n} — co si zákazníci mohou vybrat?",
+    "slotPanelHelp": "Zaškrtněte celou kategorii, nebo ji otevřete a vyberte podkategorie či jednotlivé položky.",
+    "all": "všechny",
+    "showsAs": "Zobrazí se jako: {label}",
+    "done": "Hotovo",
+    "summary": "{n, plural, one {Zákazníci si vyberou {count} položku: {parts}} few {Zákazníci si vyberou {count} položky: {parts}} other {Zákazníci si vyberou {count} položek: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Zákazníci si vyberou {count} položku a {inc} mají v ceně: {parts} · {included} v ceně} few {Zákazníci si vyberou {count} položky a {inc} mají v ceně: {parts} · {included} v ceně} other {Zákazníci si vyberou {count} položek a {inc} mají v ceně: {parts} · {included} v ceně}}",
+    "summaryAllIncluded": "{n, plural, one {Zákazníci mají v ceně {count} položku: {included}} few {Zákazníci mají v ceně {count} položky: {included}} other {Zákazníci mají v ceně {count} položek: {included}}}",
+    "items": "{n, plural, one {{count} položka} few {{count} položky} other {{count} položek}}",
+    "close": "Zavřít",
+    "fewer": "Méně",
+    "more": "Více"
   },
   "eventTypes": {
     "title": "Typy akcí",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Vyberte kategorii",
       "itemAdded": "Položka přidána",
       "itemRemoved": "Položka odstraněna",
-      "categoryOrderUpdated": "Pořadí kategorií aktualizováno"
+      "categoryOrderUpdated": "Pořadí kategorií aktualizováno",
+      "itemOrderUpdated": "Pořadí položek aktualizováno"
     },
     "hiddenNotice": {
       "title": "Zákazníci nevidí {count, plural, one {# položku} few {# položky} other {# položek}}",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Digitální věrnostní karty s razítky"
+      },
+      "delivery": {
+        "name": "Objednávky s doručením"
       }
     },
     "cardRegionOnline": "standardní {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Dokumenty",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Doručení",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Automatické odpovědi na dotazy přes WhatsApp k vašemu jídelnímu lístku a rozpisu.",
       "messenger_instagram_replies": "Totéž co automatické odpovědi na WhatsAppu, pro dotazy přes Messenger a Instagram.",
       "sms_order_alerts": "Automaticky pošlete zákazníkům SMS, když je jejich objednávka hotová.",
-      "loyalty_stamp_cards": "Odměňte stálé zákazníky digitálními věrnostními kartami s razítky — sbírají se i uplatňují automaticky."
+      "loyalty_stamp_cards": "Odměňte stálé zákazníky digitálními věrnostními kartami s razítky — sbírají se i uplatňují automaticky.",
+      "delivery": "Doručujte zákazníkům v okolí. Vzdálenost, poplatek za doručení i minimální objednávku si určíte sami."
     },
     "metaTitle": "Srovnání tarifů a funkcí — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "„{quote}“"
+    }
+  },
+  "delivery": {
+    "pickup": "Vyzvednutí",
+    "orDelivery": "nebo doručení",
+    "delivery": "Doručení",
+    "sheetTitle": "Vyzvednutí nebo doručení",
+    "yourPostcode": "Vaše PSČ",
+    "check": "Ověřit",
+    "checking": "Ověřuji…",
+    "done": "Hotovo",
+    "available": "✓ Doručení je k dispozici",
+    "feeFreeFrom": "Doručení {fee} · zdarma od {freeFrom}",
+    "fee": "Doručení {fee}",
+    "freeDelivery": "Doručení zdarma",
+    "minimum": "Minimální objednávka {amount}",
+    "cardPayment": "Platba kartou",
+    "outside": "Omlouváme se, na PSČ {postcode} nedoručujeme.",
+    "pickupInstead": "Objednat raději s vyzvednutím",
+    "notFound": "Toto PSČ jsme nenašli.",
+    "unavailable": "PSČ teď nemůžeme ověřit. Zkuste to prosím za chvíli.",
+    "noDeliveryToday": "Dnes bez doručení.",
+    "addForMinimum": "Pro doručení přidejte ještě {amount}",
+    "addForFree": "Přidejte ještě {amount} a doručení bude zdarma",
+    "switchToDelivery": "Přepnout na doručení",
+    "food": "Jídlo",
+    "free": "Zdarma",
+    "total": "Celkem",
+    "deliveryTime": "Čas doručení",
+    "asap": "Co nejdříve",
+    "around": "Kolem {time}",
+    "chooseTime": "Vybrat čas",
+    "orLater": "{time} nebo později",
+    "deliveryAddress": "Adresa doručení",
+    "change": "Změnit",
+    "street": "Ulice a číslo domu",
+    "gbStreet": "Ulice a název nebo číslo domu",
+    "flat": "Byt nebo budova",
+    "gbFlat": "Byt, budova nebo jiné",
+    "optional": "nepovinné",
+    "town": "Obec",
+    "driverNote": "Poznámka pro řidiče",
+    "driverNotePlaceholder": "např. Zazvoňte na boční zvonek",
+    "phone": {
+      "pickup": "Vyzvednutí",
+      "delivery": "Doručení",
+      "feeRow": "Doručení {fee}",
+      "feeFree": "Doručení zdarma",
+      "phone": "Telefonní číslo",
+      "postcode": "PSČ",
+      "check": "Ověřit",
+      "inArea": "✓ Ve vaší oblasti · {distance}",
+      "outside": "{distance} – mimo vaši oblast ({radius})",
+      "deliverAnyway": "Přesto doručit",
+      "notFound": "PSČ nenalezeno – zkontrolujte ho",
+      "lookupDown": "PSČ se nepodařilo ověřit",
+      "street": "Ulice a číslo domu",
+      "flat": "Byt — nepovinné",
+      "town": "Obec",
+      "driverNote": "Poznámka pro řidiče",
+      "addEmailNotes": "+ Přidat e-mail / poznámky",
+      "readyLine": "⚡ ~{n} min · doručení kolem {time}",
+      "windowFull": "Plno",
+      "name": "Jméno zákazníka",
+      "windowFullTitle": "Půlhodina doručení v {time} je plná",
+      "windowFullLine": "V této půlhodině {n, plural, one {je už naplánováno # doručení} few {jsou už naplánována # doručení} many {je už naplánováno # doručení} other {je už naplánováno # doručení}}.",
+      "windowFullConfirm": "Půlhodina doručení v {time} je plná. Přesto přesunout?",
+      "notFoundBy": {
+        "postcode": "PSČ nenalezeno – zkontrolujte ho",
+        "eircode": "Eircode nenalezen – zkontrolujte ho",
+        "zip": "ZIP kód nenalezen – zkontrolujte ho",
+        "postalCode": "PSČ nenalezeno – zkontrolujte ho"
+      },
+      "lookupDownBy": {
+        "postcode": "PSČ se nepodařilo ověřit",
+        "eircode": "Eircode se nepodařilo ověřit",
+        "zip": "ZIP kód se nepodařilo ověřit",
+        "postalCode": "PSČ se nepodařilo ověřit"
+      },
+      "addressNotFound": "Adresa nenalezena – zkontrolujte ji",
+      "addressLookupDown": "Adresu se nepodařilo ověřit",
+      "details": "Údaje pro doručení",
+      "detailsPrompt": "Údaje pro doručení…",
+      "deliveringAnyway": "Přesto se doručí",
+      "phoneOrder": "telefonická objednávka",
+      "edited": "upraveno",
+      "addressHeading": "Adresa",
+      "customerHeading": "Zákazník",
+      "detailsMissing": "Chybí údaje"
+    },
+    "payTotal": "Zaplatit {total}",
+    "tag": "DORUČENÍ",
+    "onItsWay": "Na cestě",
+    "onItsWayLine": "Vaše objednávka je na cestě!",
+    "deliveringTo": "DORUČENÍ NA",
+    "fullTime": "Plno",
+    "settings": {
+      "title": "Doručení",
+      "switch": "Doručení",
+      "switchHelp": "Umožněte zákazníkům zvolit kromě vyzvednutí i doručení.",
+      "distance": "Vzdálenost doručení",
+      "unit": "{unit, select, km {km} other {míle}}",
+      "distanceHelp": "Vzdušnou čarou od místa, kde prodáváte. Cesta autem je obvykle o něco delší.",
+      "charge": "Poplatek za doručení",
+      "chargeHelp": "Pro doručení zdarma zadejte 0.",
+      "phoneChargeQ": "Jiný poplatek pro telefonické objednávky?",
+      "phoneChargeQHelp": "Pro objednávky, které přijímáte v „Přidat objednávku“.",
+      "phoneCharge": "Poplatek pro telefonické objednávky",
+      "phoneChargeHelp": "Pro zdarma zadejte 0.",
+      "freeFrom": "Doručení zdarma od",
+      "freeFromHelp": "Objednávky jídla od této částky. Nechte prázdné, pokud chcete poplatek účtovat vždy.",
+      "minimum": "Minimální objednávka",
+      "minimumHelp": "Cena jídla bez poplatku za doručení. Nechte prázdné, pokud minimum nechcete.",
+      "takes": "Doručení trvá asi",
+      "mins": "{n} min",
+      "takesHelp": "Přičte se k času přípravy v kuchyni, aby vyšel čas doručení.",
+      "maxPer30": "Maximum doručení za 30 minut",
+      "maxPer30Help": "Počítá se po půlhodinách (18:00, 18:30…), včetně telefonických objednávek. Plné půlhodiny se nenabízejí. Nechte prázdné, pokud nechcete limit.",
+      "cardWarning": "Online doručení vyžaduje platby kartou. Do té doby je doručení jen pro telefonické objednávky.",
+      "setUpCard": "Nastavit platby kartou",
+      "turnOffConfirm": "Otevřené objednávky s doručením: {n}. Přesto vypnout?",
+      "turnOff": "Vypnout",
+      "cancel": "Zrušit",
+      "save": "Uložit",
+      "saved": "Uloženo",
+      "saveFailed": "Nepodařilo se uložit. Zkuste to znovu.",
+      "invalid": "Zkontrolujte tuto hodnotu.",
+      "eventOn": "Zapnuto pro tuto akci",
+      "eventOff": "Vypnuto pro tuto akci",
+      "eventOffPickup": "Vypnuto pro tuto akci. Vyzvednutí zůstává otevřené.",
+      "stillOpen": "Otevřené objednávky s doručením: {n} – normálně pokračují.",
+      "notInCountryYet": "Doručení zatím ve vaší zemi není k dispozici."
+    },
+    "card": {
+      "word": "DORUČENÍ",
+      "arrives": "dorazí ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "mimo oblast",
+      "notChecked": "neověřeno",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "DORUČIT NA",
+      "outForDelivery": "Na cestě",
+      "outToast": "Objednávka #{id} {paidToo, select, yes {zaplacena a na cestě} other {na cestě}}",
+      "undoneNotOut": "Vráceno zpět — není na cestě",
+      "markPaidAndOut": "Zaplaceno a na cestě",
+      "cashAndOut": "Hotově a na cestě",
+      "cardAndOut": "Kartou a na cestě"
+    },
+    "ticket": {
+      "banner": "DORUČENÍ",
+      "readyDeliver": "Hotovo {ready} - Doručit ~{time}",
+      "note": "POZNÁMKA: {note}",
+      "tel": "Tel. {phone}"
+    },
+    "email": {
+      "tag": "DORUČENÍ",
+      "around": "Kolem {time}",
+      "deliveringTo": "Doručení na adresu: {address}",
+      "onItsWaySubject": "Objednávka #{id} je na cestě — {truck}",
+      "onItsWayHeading": "Vaše objednávka je na cestě!",
+      "onItsWayTo": "Na adresu: {address}.",
+      "viewOrder": "Zobrazit objednávku",
+      "operatorTag": "DORUČENÍ",
+      "operatorTo": "Doručit na: {address}",
+      "operatorNote": "Poznámka: {note}",
+      "operatorTime": "Hotovo {ready} · Doručit ~{time}"
+    },
+    "timeChosen": "✓ Čas doručení: {time}",
+    "yourPostal": {
+      "postcode": "Vaše PSČ",
+      "eircode": "Váš Eircode",
+      "zip": "Váš ZIP kód",
+      "postalCode": "Vaše PSČ"
+    },
+    "yourAddress": "Vaše adresa",
+    "notFoundBy": {
+      "postcode": "Toto PSČ jsme nenašli.",
+      "eircode": "Tento Eircode jsme nenašli.",
+      "zip": "Tento ZIP kód jsme nenašli.",
+      "postalCode": "Toto PSČ jsme nenašli."
+    },
+    "notFoundAddress": "Tuto adresu jsme nenašli. Zkontrolujte ji a zkuste to znovu.",
+    "unavailableAddress": "Adresy teď nemůžeme ověřit. Zkuste to prosím za chvíli.",
+    "outsideAddress": "Omlouváme se, na tuto adresu nedoručujeme.",
+    "addressInside": "✓ Na tuto adresu doručujeme.",
+    "townLabel": {
+      "area": "Obec",
+      "townOrArea": "Město nebo oblast",
+      "city": "Město",
+      "suburb": "Čtvrť",
+      "townOrCity": "Město nebo obec",
+      "district": "Obvod"
     }
   }
 }

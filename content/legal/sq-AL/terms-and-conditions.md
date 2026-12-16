@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Kushtet e shërbimit
 
 **Përditësuar së fundi:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Këta kufij pasqyrojnë çmimin e shërbimit, faktin që ka paketa të disponues
 - Nuk mund ta kopjoni, ta zbërtheni me inxhinieri të kundërt, ta rishisni ose ta shisni me markën tuaj (white-label) shërbimin, as ta përdorni për të ndërtuar një produkt konkurrues.
 - Mund të përdorim të dhëna anonime dhe të agreguara për mënyrën se si përdoret shërbimi, për ta funksionuar dhe përmirësuar atë. Këto nuk do t’ju identifikojnë kurrë ju ose klientët tuaj.
 - Nuk do ta përdorim emrin tuaj tregtar ose logon tuaj në marketingun tonë pa ju pyetur më parë. Nëse duam t’ju paraqesim, do t’ju kontaktojmë për leje, dhe ju jeni të lirë të refuzoni ose ta tërhiqni lejen më vonë.
+- HatchGrab përdor veçori dhe përmbajtje të Google Maps për të kontrolluar adresat e dërgesave jashtë Mbretërisë së Bashkuar. Përdorimi i tyre i nënshtrohet [Kushteve të Shërbimit të Google Maps](https://maps.google.com/help/terms_maps/) dhe [Politikës së privatësisë së Google](https://policies.google.com/privacy).
 
 ---
 

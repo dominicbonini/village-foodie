@@ -484,5 +484,11 @@
  "landingNew.more.profitText": "See how much you earned at each location. Reports ready for your accountant.",
  "landingNew.more.stockText": "Set a quantity. When a dish (platillo) sells out, it can no longer be ordered.",
  "landingNew.more.certificatesText": "Keep your certificates in one single place. We alert you before they expire (vencer) and you can send them to festival organisers with one tap.",
- "landingNew.strip.setupFastLine": "Take a photo of your menu and start receiving orders."
+ "landingNew.strip.setupFastLine": "Take a photo of your menu and start receiving orders.",
+ "errorsCustomer.delivery_details": "Complete your address and your phone number.",
+ "delivery.flat": "Apartment or building",
+ "delivery.phone.flat": "Apartment — optional",
+ "delivery.driverNotePlaceholder": "e.g. Ring (press) the side bell",
+ "delivery.settings.distanceHelp": "In a straight line from where you sell. Driving it is usually a bit more.",
+ "delivery.gbFlat": "Apartment, building or other"
 }

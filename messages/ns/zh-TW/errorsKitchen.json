@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {請輸入活動名稱} times {請輸入開始與結束時間} end {結束時間必須晚於開始} van {請選擇車輛} date {在這裡建立的活動僅限今天} other {請檢查活動資料}}",
   "event_overlaps": "這與今天另一個活動時間重疊。",
   "order_finished_edit": "這筆訂單已結束，因此無法變更。",
-  "order_finished_cancel": "這筆訂單已結束，因此無法取消。"
+  "order_finished_cancel": "這筆訂單已結束，因此無法取消。",
+  "deal_pick_invalid": "{deal} 中有部分品項無法供應，請重新選擇。",
+  "delivery_unavailable": "這場活動未開啟外送。",
+  "delivery_window_full": "這個半小時的外送已滿，請選擇其他時間。",
+  "delivery_details": "請填寫姓名、電話號碼和地址，並檢查郵遞區號。",
+  "delivery_no_time": "這場活動已沒有可選的外送時間，請選擇時間。",
+  "delivery_outside_address": "這個地址超出你的外送範圍。如要接單，請勾選「仍要外送」。",
+  "delivery_address_not_found": "找不到地址。請檢查，或勾選「仍要外送」來接單。"
 }

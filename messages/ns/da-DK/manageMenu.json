@@ -25,7 +25,8 @@
     "chooseCategory": "Vælg en kategori",
     "itemAdded": "Vare tilføjet",
     "itemRemoved": "Vare fjernet",
-    "categoryOrderUpdated": "Rækkefølge opdateret"
+    "categoryOrderUpdated": "Rækkefølge opdateret",
+    "itemOrderUpdated": "Rækkefølge af varer opdateret"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# vare er ikke synlig} other {# varer er ikke synlige}} for kunderne",

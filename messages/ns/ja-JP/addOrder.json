@@ -98,6 +98,7 @@
     "windowFree": "{start}〜{end}・{cat}・空き{free}",
     "windowShort": "{start}〜{end}・{cat}・空き{free}（必要数{share}）",
     "kitchen": "キッチンで同時に調理できるのは{cap}点までです。{start}〜{end}はすでに{existing}点を調理中で、この注文にはさらに{add}点が必要です。",
-    "beforeOpen": "{slot}の{cat}は、出店の開始前に調理を始める必要があります。"
+    "beforeOpen": "{slot}の{cat}は、出店の開始前に調理を始める必要があります。",
+    "tooSoon": "{slot}の{cat}の調理を始めるには遅すぎます。"
   }
 }

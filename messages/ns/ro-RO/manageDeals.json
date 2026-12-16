@@ -40,5 +40,18 @@
   "save": "Salvați combo-ul",
   "emptyBody": "Creați un combo, de exemplu „Combo de prânz — orice pizza + băutură + sos la {price}”",
   "manualHelp": "Acest combo nu va apărea la evenimente decât dacă îl activați în fila Program.",
-  "saving": "Se salvează…"
+  "saving": "Se salvează…",
+  "howMany": "Cantitate",
+  "slotPanelTitle": "Componenta {n} — ce pot alege clienții?",
+  "slotPanelHelp": "Bifați o categorie întreagă sau deschideți-o pentru a alege subcategorii sau produse individuale.",
+  "all": "toate",
+  "showsAs": "Se afișează: {label}",
+  "done": "Gata",
+  "summary": "{n, plural, one {Clienții aleg {count} produs: {parts}} few {Clienții aleg {count} produse: {parts}} other {Clienții aleg {count} de produse: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Clienții aleg {count} produs, iar combo-ul mai include {inc}: {parts} · Inclus: {included}} few {Clienții aleg {count} produse, iar combo-ul mai include {inc}: {parts} · Inclus: {included}} other {Clienții aleg {count} de produse, iar combo-ul mai include {inc}: {parts} · Inclus: {included}}}",
+  "summaryAllIncluded": "{n, plural, one {Combo-ul include {count} produs: {included}} few {Combo-ul include {count} produse: {included}} other {Combo-ul include {count} de produse: {included}}}",
+  "items": "{n, plural, one {{count} produs} few {{count} produse} other {{count} de produse}}",
+  "close": "Închideți",
+  "fewer": "Mai puține",
+  "more": "Mai multe"
 }

@@ -13,5 +13,11 @@
   "backButton": "Πίσω",
   "cancel": "Ακύρωση",
   "chooseRequired": "Επιλέξτε τις υποχρεωτικές επιλογές",
-  "apply": "Εφαρμογή μενού · {amount}"
+  "apply": "Εφαρμογή μενού · {amount}",
+  "slotProgress": "{x} από {n}",
+  "choosePick": "Επιλέξτε {i} από {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Περιλαμβάνεται",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

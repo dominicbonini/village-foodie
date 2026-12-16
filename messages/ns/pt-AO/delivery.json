@@ -1,0 +1,10 @@
+{
+  "settings": {
+    "distanceHelp": "Em linha recta a partir do local onde está a vender. De carro costuma ser um pouco mais.",
+    "turnOffConfirm": "Tem {n} encomendas com entrega ainda em aberto. Desactivar mesmo assim?",
+    "turnOff": "Desactivar",
+    "eventOn": "Activas neste evento",
+    "eventOff": "Desactivadas neste evento",
+    "eventOffPickup": "Desactivadas neste evento. O levantamento continua aberto."
+  }
+}

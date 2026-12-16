@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "A dokumentumok",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "A kiszállítás",
+      "many": "no"
     }
   }
 }

@@ -40,5 +40,18 @@
   "save": "Lagre måltid",
   "emptyBody": "Lag et måltid som «Lunsjmåltid – valgfri pizza + drikke + dipp for {price}»",
   "manualHelp": "Dette måltidet vises ikke på arrangementer med mindre du slår det på i fanen Kalender.",
-  "saving": "Lagrer…"
+  "saving": "Lagrer…",
+  "howMany": "Antall",
+  "slotPanelTitle": "Valg {n} – hva kan kundene velge?",
+  "slotPanelHelp": "Kryss av for en hel kategori, eller åpne den for å velge underkategorier eller enkeltvarer.",
+  "all": "alle",
+  "showsAs": "Vises som: {label}",
+  "done": "Ferdig",
+  "summary": "{n, plural, one {Kundene velger {count} vare: {parts}} other {Kundene velger {count} varer: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Kundene velger {count} vare og får {inc} inkludert: {parts} · {included} inkludert} other {Kundene velger {count} varer og får {inc} inkludert: {parts} · {included} inkludert}}",
+  "summaryAllIncluded": "{n, plural, one {Kundene får {count} vare inkludert: {included}} other {Kundene får {count} varer inkludert: {included}}}",
+  "items": "{n, plural, one {{count} vare} other {{count} varer}}",
+  "close": "Lukk",
+  "fewer": "Færre",
+  "more": "Flere"
 }

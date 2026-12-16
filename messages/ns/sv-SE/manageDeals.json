@@ -40,5 +40,18 @@
   "save": "Spara måltid",
   "emptyBody": "Skapa en måltid som ”Lunchmåltid — valfri pizza + dryck + dipp för {price}”",
   "manualHelp": "Måltiden visas inte på evenemang om du inte aktiverar den på fliken Schema.",
-  "saving": "Sparar…"
+  "saving": "Sparar…",
+  "howMany": "Antal",
+  "slotPanelTitle": "Del {n} — vad kan kunderna välja?",
+  "slotPanelHelp": "Bocka i en hel kategori, eller öppna den för att välja underkategorier eller enskilda artiklar.",
+  "all": "alla",
+  "showsAs": "Visas som: {label}",
+  "done": "Klar",
+  "summary": "{n, plural, one {Kunderna väljer {count} artikel: {parts}} other {Kunderna väljer {count} artiklar: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Kunderna väljer {count} artikel och {inc} ingår: {parts} · {included} ingår} other {Kunderna väljer {count} artiklar och {inc} ingår: {parts} · {included} ingår}}",
+  "summaryAllIncluded": "{n, plural, one {I måltiden ingår {count} artikel: {included}} other {I måltiden ingår {count} artiklar: {included}}}",
+  "items": "{n, plural, one {{count} artikel} other {{count} artiklar}}",
+  "close": "Stäng",
+  "fewer": "Färre",
+  "more": "Fler"
 }

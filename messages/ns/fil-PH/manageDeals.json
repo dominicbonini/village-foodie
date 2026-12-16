@@ -40,5 +40,18 @@
   "save": "I-save ang combo meal",
   "emptyBody": "Gumawa ng combo meal gaya ng “Lunch Combo — kahit anong pizza + drink + dip sa halagang {price}”",
   "manualHelp": "Hindi lalabas ang combo meal na ito sa mga event maliban kung i-enable mo ito sa Schedule tab.",
-  "saving": "Sine-save…"
+  "saving": "Sine-save…",
+  "howMany": "Ilan",
+  "slotPanelTitle": "Slot {n} – ano ang puwedeng piliin ng customer?",
+  "slotPanelHelp": "I-tick ang buong category, o buksan ito para pumili ng mga sub-category o ng isa-isang item.",
+  "all": "lahat",
+  "showsAs": "Lalabas bilang: {label}",
+  "done": "Tapos na",
+  "summary": "{n, plural, one {Pipili ang customer ng {count} item: {parts}} other {Pipili ang customer ng {count} item: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Pipili ang customer ng {count} item at may {inc} na kasama na: {parts} · kasama na ang {included}} other {Pipili ang customer ng {count} item at may {inc} na kasama na: {parts} · kasama na ang {included}}}",
+  "summaryAllIncluded": "{n, plural, one {Kasama na sa combo ang {count} item: {included}} other {Kasama na sa combo ang {count} item: {included}}}",
+  "items": "{n, plural, one {{count} item} other {{count} item}}",
+  "close": "Isara",
+  "fewer": "Bawasan",
+  "more": "Dagdagan"
 }

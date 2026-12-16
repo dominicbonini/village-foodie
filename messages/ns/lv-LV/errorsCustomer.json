@@ -34,5 +34,16 @@
   "order_not_placed": "Atvainojiet — neizdevās veikt jūsu pasūtījumu. Nauda netika iekasēta.",
   "truck_not_taking_orders": "Šis food truck vairs nepieņem pasūtījumus. Nauda netika iekasēta.",
   "category_closed_paying": "Atvainojiet — kamēr maksājāt, kategorija {category} tika slēgta, tāpēc neizdevās veikt jūsu pasūtījumu. Nauda netika iekasēta.",
-  "pay_at_hatch_unavailable": "Šis food truck pašlaik nepieņem tiešsaistes pasūtījumus ar samaksu saņemot. Lūdzu, maksājiet ar karti."
+  "pay_at_hatch_unavailable": "Šis food truck pašlaik nepieņem tiešsaistes pasūtījumus ar samaksu saņemot. Lūdzu, maksājiet ar karti.",
+  "deal_pick_invalid": "{deal}: dažas izvēles nav pieejamas. Lūdzu, izvēlieties vēlreiz.",
+  "delivery_unavailable": "Šim pasūtījumam piegāde nav pieejama. Varat pasūtīt ar saņemšanu.",
+  "delivery_outside": "Atvainojiet, uz pasta indeksu {postcode} mēs nepiegādājam.",
+  "delivery_not_found": "Mēs neatradām šo pasta indeksu.",
+  "delivery_lookup_down": "Pašlaik nevaram pārbaudīt pasta indeksus. Drīz mēģiniet vēlreiz.",
+  "delivery_minimum": "Piegādei pievienojiet vēl {amount}",
+  "delivery_window_full": "Šis piegādes laiks ir aizņemts. Izvēlieties citu laiku.",
+  "delivery_details": "Lūdzu, ievadiet savu adresi un tālruņa numuru.",
+  "delivery_outside_address": "Atvainojiet, uz šo adresi mēs nepiegādājam.",
+  "delivery_address_not_found": "Mēs neatradām šo adresi. Pārbaudiet to un mēģiniet vēlreiz.",
+  "delivery_lookup_down_address": "Pašlaik nevaram pārbaudīt adreses. Drīz mēģiniet vēlreiz."
 }

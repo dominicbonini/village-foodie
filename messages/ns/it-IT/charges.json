@@ -15,5 +15,6 @@
     "companyNumber": "N. società",
     "registrationNumber": "N. registrazione",
     "taxNumber": "N. {label}"
-  }
+  },
+  "delivery": "Costo di consegna"
 }

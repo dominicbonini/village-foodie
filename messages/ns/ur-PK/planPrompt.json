@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "دستاویزات",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "ڈیلیوری",
+      "many": "no"
     }
   }
 }

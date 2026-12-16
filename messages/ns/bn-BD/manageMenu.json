@@ -25,7 +25,8 @@
     "chooseCategory": "একটি ক্যাটাগরি বেছে নিন",
     "itemAdded": "আইটেম যোগ হয়েছে",
     "itemRemoved": "আইটেম সরানো হয়েছে",
-    "categoryOrderUpdated": "ক্যাটাগরির ক্রম আপডেট হয়েছে"
+    "categoryOrderUpdated": "ক্যাটাগরির ক্রম আপডেট হয়েছে",
+    "itemOrderUpdated": "আইটেমের ক্রম আপডেট হয়েছে"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# আইটেম} other {# আইটেম}} গ্রাহকেরা দেখতে পাচ্ছেন না",

@@ -13,5 +13,11 @@
   "backButton": "Буцах",
   "cancel": "Цуцлах",
   "chooseRequired": "Заавал сонгох сонголтуудаа сонгоорой",
-  "apply": "Сет сонгох · {amount}"
+  "apply": "Сет сонгох · {amount}",
+  "slotProgress": "{x}/{n}",
+  "choosePick": "Сонгох: {i}/{n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Багтсан",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

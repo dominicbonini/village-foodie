@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Respuestas automáticas de WhatsApp a las consultas sobre tu carta y tu agenda.",
     "messenger_instagram_replies": "Como las respuestas automáticas de WhatsApp, para las consultas de Messenger e Instagram.",
     "sms_order_alerts": "Avisa a los clientes por SMS automáticamente cuando su pedido está listo.",
-    "loyalty_stamp_cards": "Premia a los clientes que repiten con tarjetas de sellos digitales — los sellos se suman y se canjean automáticamente."
+    "loyalty_stamp_cards": "Premia a los clientes que repiten con tarjetas de sellos digitales — los sellos se suman y se canjean automáticamente.",
+    "delivery": "Lleva pedidos a clientes cercanos. Tú eliges la distancia, los gastos de envío y el pedido mínimo."
   },
   "metaTitle": "Planes y funciones comparados — HatchGrab {country}"
 }

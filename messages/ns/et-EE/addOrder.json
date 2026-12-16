@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} vaba",
     "windowShort": "{start}–{end} · {cat} · {free} vaba, vaja {share}",
     "kitchen": "Sinu köök valmistab korraga kuni {cap} toodet. Kella {start} ja {end} vahel on juba töös {existing}, see tellimus vajab veel {add}.",
-    "beforeOpen": "{cat}: ajaks {slot} tuleks valmistamist alustada enne ürituse avamist."
+    "beforeOpen": "{cat}: ajaks {slot} tuleks valmistamist alustada enne ürituse avamist.",
+    "tooSoon": "{cat}: ajaks {slot} on valmistamise alustamiseks juba hilja."
   }
 }

@@ -13,5 +13,11 @@
   "backButton": "Bumalik",
   "cancel": "Kanselahin",
   "chooseRequired": "Piliin ang mga required na option",
-  "apply": "Gamitin ang combo meal · {amount}"
+  "apply": "Gamitin ang combo meal · {amount}",
+  "slotProgress": "{x} sa {n}",
+  "choosePick": "Pumili — {i} sa {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Kasama",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

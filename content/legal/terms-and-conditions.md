@@ -1,6 +1,6 @@
 # Terms of Service
 
-**Last updated:** 19 November 2026
+**Last updated:** 16 December 2026
 
 These terms govern your use of HatchGrab. Please read them — by creating an account or using the service you agree to them.
 
@@ -160,6 +160,7 @@ These limits reflect the price of the service, the fact that plans are available
 - You may not copy, reverse engineer, resell or white-label the service, or use it to build a competing product.
 - We may use anonymised, aggregated data about how the service is used to operate and improve it. This will never identify you or your customers.
 - We will not use your trading name or logo in our marketing without asking you first. If we would like to feature you, we will contact you for permission, and you are free to say no or to withdraw permission later.
+- HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google's Privacy Policy](https://policies.google.com/privacy).
 
 ---
 

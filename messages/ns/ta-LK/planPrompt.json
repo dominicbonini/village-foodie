@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "ஆவணங்கள்",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "விநியோகம்",
+      "many": "no"
     }
   }
 }

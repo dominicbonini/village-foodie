@@ -15,5 +15,6 @@
     "companyNumber": "מס׳ חברה",
     "registrationNumber": "מס׳ רישום",
     "taxNumber": "מס׳ {label}"
-  }
+  },
+  "delivery": "דמי משלוח"
 }

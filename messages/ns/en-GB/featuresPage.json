@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Auto-reply to WhatsApp enquiries about your menu and schedule.",
     "messenger_instagram_replies": "Same as WhatsApp auto-replies, for Messenger and Instagram enquiries.",
     "sms_order_alerts": "Text customers automatically when their order’s ready.",
-    "loyalty_stamp_cards": "Reward repeat customers with digital stamp cards — collected and redeemed automatically."
+    "loyalty_stamp_cards": "Reward repeat customers with digital stamp cards — collected and redeemed automatically.",
+    "delivery": "Deliver to customers nearby. You choose the distance, the delivery charge and the minimum order."
   },
   "metaTitle": "Plans & features compared — HatchGrab {country}"
 }

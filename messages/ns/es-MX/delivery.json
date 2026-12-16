@@ -1,0 +1,11 @@
+{
+  "flat": "Departamento o edificio",
+  "gbFlat": "Departamento, edificio u otro",
+  "phone": {
+    "flat": "Departamento — opcional"
+  },
+  "driverNotePlaceholder": "p. ej. Toca el timbre lateral",
+  "settings": {
+    "distanceHelp": "En línea recta desde donde vendes. Manejando suele ser un poco más."
+  }
+}

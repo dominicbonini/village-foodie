@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "दस्तावेज़",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "डिलीवरी",
+      "many": "no"
     }
   }
 }

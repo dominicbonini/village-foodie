@@ -19,5 +19,6 @@
   "completed_payment_not_recorded": "Encomenda concluída, mas não foi possível guardar o registo de pagamento — o valor facturado desta encomenda pode estar errado até ser corrigido.",
   "slot_board_not_updated": "Encomenda guardada, mas não foi possível actualizar o quadro de capacidade da cozinha — verifique o horário antes de confiar nele.",
   "created_payment_not_recorded": "Encomenda criada, mas não foi possível guardar o registo de pagamento — o valor facturado desta encomenda pode estar errado até ser corrigido.",
-  "payment_not_recorded": "Não foi possível registar o pagamento — o valor facturado desta encomenda pode estar errado até ser corrigido."
+  "payment_not_recorded": "Não foi possível registar o pagamento — o valor facturado desta encomenda pode estar errado até ser corrigido.",
+  "delivery_unavailable": "A entrega não está activa neste evento."
 }

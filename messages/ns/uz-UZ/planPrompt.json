@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Hujjatlar",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "Yetkazib berish",
+      "many": "no"
     }
   }
 }

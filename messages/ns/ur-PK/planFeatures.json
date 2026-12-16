@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "ڈیجیٹل لائلٹی اسٹیمپ کارڈز"
+    },
+    "delivery": {
+      "name": "ڈیلیوری آرڈرز"
     }
   },
   "cardRegionOnline": "معیاری {region}",

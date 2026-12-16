@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "WhatsApp auto-reply sa mga tanong tungkol sa menu at schedule mo.",
     "messenger_instagram_replies": "Gaya ng WhatsApp auto-replies, para sa mga tanong sa Messenger at Instagram.",
     "sms_order_alerts": "Kusang mag-text sa customers kapag ready na ang order nila.",
-    "loyalty_stamp_cards": "Gantimpalaan ang mga suki mo ng digital stamp cards — kusang nakokolekta at nare-redeem."
+    "loyalty_stamp_cards": "Gantimpalaan ang mga suki mo ng digital stamp cards — kusang nakokolekta at nare-redeem.",
+    "delivery": "Mag-deliver sa mga customer na malapit. Ikaw ang pipili ng layo, delivery fee at minimum order."
   },
   "metaTitle": "Plans at features, magkatabi — HatchGrab {country}"
 }

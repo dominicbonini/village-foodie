@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Servicevilkår
 
 **Senest opdateret:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Disse begrænsninger afspejler tjenestens pris, det forhold, at abonnementer er 
 - Du må ikke kopiere, foretage reverse engineering af, videresælge eller white-label tjenesten eller bruge den til at bygge et konkurrerende produkt.
 - Vi kan bruge anonymiserede, aggregerede data om, hvordan tjenesten bruges, til at drive og forbedre den. Disse data vil aldrig identificere dig eller dine kunder.
 - Vi bruger ikke dit forretningsnavn eller logo i vores markedsføring uden at spørge dig først. Hvis vi gerne vil fremhæve dig, kontakter vi dig for at få tilladelse, og du kan frit sige nej eller senere trække tilladelsen tilbage.
+- HatchGrab bruger funktioner og indhold fra Google Maps til at kontrollere leveringsadresser uden for Storbritannien. Brugen af dem er underlagt [Servicevilkår for Google Maps](https://maps.google.com/help/terms_maps/) og [Googles privatlivspolitik](https://policies.google.com/privacy).
 
 ---
 

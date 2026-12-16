@@ -40,5 +40,18 @@
   "save": "Spremi meni",
   "emptyBody": "Izradite meni poput „Meni za ručak – bilo koja pizza + piće + umak za {price}“",
   "manualHelp": "Ovaj meni neće se pojaviti na događajima dok ga ne uključite u kartici Raspored.",
-  "saving": "Spremanje…"
+  "saving": "Spremanje…",
+  "howMany": "Količina",
+  "slotPanelTitle": "Dio {n} – što kupci mogu odabrati?",
+  "slotPanelHelp": "Označite cijelu kategoriju ili je otvorite da odaberete potkategorije ili pojedinačne artikle.",
+  "all": "sve",
+  "showsAs": "Prikazuje se kao: {label}",
+  "done": "Gotovo",
+  "summary": "{n, plural, one {Kupci biraju {count} artikl: {parts}} few {Kupci biraju {count} artikla: {parts}} other {Kupci biraju {count} artikala: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Kupci biraju {count} artikl, a meni uključuje još {inc}: {parts} · Uključeno: {included}} few {Kupci biraju {count} artikla, a meni uključuje još {inc}: {parts} · Uključeno: {included}} other {Kupci biraju {count} artikala, a meni uključuje još {inc}: {parts} · Uključeno: {included}}}",
+  "summaryAllIncluded": "{n, plural, one {Meni uključuje {count} artikl: {included}} few {Meni uključuje {count} artikla: {included}} other {Meni uključuje {count} artikala: {included}}}",
+  "items": "{n, plural, one {{count} artikl} few {{count} artikla} other {{count} artikala}}",
+  "close": "Zatvori",
+  "fewer": "Manje",
+  "more": "Više"
 }

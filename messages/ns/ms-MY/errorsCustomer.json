@@ -34,5 +34,16 @@
   "order_not_placed": "Maaf — kami tidak dapat membuat pesanan anda. Tiada wang diambil.",
   "truck_not_taking_orders": "Trak ini tidak lagi menerima pesanan. Tiada wang diambil.",
   "category_closed_paying": "Maaf — {category} ditutup semasa anda membuat bayaran, jadi kami tidak dapat membuat pesanan anda. Tiada wang diambil.",
-  "pay_at_hatch_unavailable": "Trak ini tidak menerima pesanan dalam talian dengan Bayar semasa ambil buat masa ini. Sila bayar dengan kad."
+  "pay_at_hatch_unavailable": "Trak ini tidak menerima pesanan dalam talian dengan Bayar semasa ambil buat masa ini. Sila bayar dengan kad.",
+  "deal_pick_invalid": "Sesetengah pilihan untuk {deal} tidak tersedia. Sila pilih semula.",
+  "delivery_unavailable": "Penghantaran tidak tersedia untuk pesanan ini. Anda boleh pesan untuk ambil sendiri.",
+  "delivery_outside": "Maaf, kami tidak menghantar ke {postcode}.",
+  "delivery_not_found": "Kami tidak dapat menemui poskod itu.",
+  "delivery_lookup_down": "Kami tidak dapat menyemak poskod sekarang. Cuba lagi sebentar nanti.",
+  "delivery_minimum": "Tambah {amount} lagi untuk penghantaran",
+  "delivery_window_full": "Masa penghantaran itu sudah penuh. Pilih masa lain.",
+  "delivery_details": "Sila isi alamat dan nombor telefon anda.",
+  "delivery_outside_address": "Maaf, kami tidak menghantar ke alamat ini.",
+  "delivery_address_not_found": "Kami tidak dapat menemui alamat itu. Semak dan cuba lagi.",
+  "delivery_lookup_down_address": "Kami tidak dapat menyemak alamat sekarang. Cuba lagi sebentar nanti."
 }

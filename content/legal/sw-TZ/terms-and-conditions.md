@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Masharti ya Huduma
 
 **Ilisasishwa mwisho:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Mipaka hii inaakisi bei ya huduma, ukweli kwamba vifurushi vinapatikana bila mal
 - Hupaswi kunakili, kuchambua kinyume (reverse engineer), kuuza tena au kuiuza huduma kwa chapa yako mwenyewe (white-label), wala kuitumia kutengeneza bidhaa shindani.
 - Tunaweza kutumia data zisizomtambulisha mtu na zilizojumlishwa kuhusu jinsi huduma inavyotumika ili kuiendesha na kuiboresha. Data hizi hazitakutambulisha kamwe wewe wala wateja wako.
 - Hatutatumia jina la biashara yako wala nembo yako katika masoko yetu bila kukuuliza kwanza. Tukitaka kukuangazia, tutawasiliana nawe kuomba ruhusa, na uko huru kukataa au kuondoa ruhusa baadaye.
+- HatchGrab inatumia vipengele na maudhui ya Ramani za Google kukagua anwani za kuletewa oda nje ya Uingereza. Matumizi ya vipengele na maudhui hayo yanasimamiwa na [Sheria na Masharti ya Ramani za Google](https://maps.google.com/help/terms_maps/) na [Sera ya Faragha ya Google](https://policies.google.com/privacy).
 
 ---
 

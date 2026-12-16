@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Cartões de fidelização digitais"
+    },
+    "delivery": {
+      "name": "Encomendas com entrega"
     }
   },
   "cardRegionOnline": "{region} padrão",

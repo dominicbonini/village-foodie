@@ -40,5 +40,18 @@
   "save": "Menü mentése",
   "emptyBody": "Hozzon létre egy menüt, például: „Ebédmenü — bármelyik pizza + ital + szósz {price} áron”",
   "manualHelp": "Ez a menü csak akkor jelenik meg az eseményeken, ha a Menetrend fülön bekapcsolja.",
-  "saving": "Mentés…"
+  "saving": "Mentés…",
+  "howMany": "Mennyiség",
+  "slotPanelTitle": "{n}. elem — mit választhatnak a vásárlók?",
+  "slotPanelHelp": "Jelöljön be egy teljes kategóriát, vagy nyissa meg, és válasszon alkategóriákat vagy egyes tételeket.",
+  "all": "mind",
+  "showsAs": "Így jelenik meg: {label}",
+  "done": "Kész",
+  "summary": "{n, plural, one {A vásárlók {count} tételt választanak: {parts}} other {A vásárlók {count} tételt választanak: {parts}}}",
+  "summaryIncluded": "{n, plural, one {A vásárlók {count} tételt választanak, és {inc} tétel jár hozzá: {parts} · {included} jár hozzá} other {A vásárlók {count} tételt választanak, és {inc} tétel jár hozzá: {parts} · {included} jár hozzá}}",
+  "summaryAllIncluded": "{n, plural, one {A menühöz {count} tétel jár: {included}} other {A menühöz {count} tétel jár: {included}}}",
+  "items": "{n, plural, one {{count} tétel} other {{count} tétel}}",
+  "close": "Bezárás",
+  "fewer": "Kevesebb",
+  "more": "Több"
 }

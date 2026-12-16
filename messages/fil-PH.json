@@ -580,7 +580,8 @@
     "rate": "{rate}%",
     "line": "{label}: {amount}",
     "lineWithRate": "{label} {rate}: {amount}",
-    "foldedCharges": "{parts, select, tax_fees_tip {Tax, fees at tip} tax_tip {Tax at tip} fees_tip {Fees at tip} fees {Fees} other {Tax at fees}}"
+    "foldedCharges": "{parts, select, tax_fees_tip {Tax, fees at tip} tax_tip {Tax at tip} fees_tip {Fees at tip} fees {Fees} other {Tax at fees}}",
+    "delivery": "Delivery fee"
   },
   "menuBadges": {
     "soldOut": "sold out",
@@ -695,7 +696,18 @@
     "order_not_placed": "Pasensya na — hindi namin na-place ang order mo. Walang perang nakuha.",
     "truck_not_taking_orders": "Hindi na tumatanggap ng order ang truck na ito. Walang perang nakuha.",
     "category_closed_paying": "Pasensya na — nagsara ang category habang nagbabayad ka ({category}), kaya hindi namin na-place ang order mo. Walang perang nakuha.",
-    "pay_at_hatch_unavailable": "Hindi tumatanggap ang truck na ito ng online order na Magbayad sa truck ngayon. Magbayad gamit ang card."
+    "pay_at_hatch_unavailable": "Hindi tumatanggap ang truck na ito ng online order na Magbayad sa truck ngayon. Magbayad gamit ang card.",
+    "deal_pick_invalid": "Hindi available ang ilang pinili sa {deal}. Pakipili ulit.",
+    "delivery_unavailable": "Hindi available ang delivery para sa order na ito. Puwede kang mag-order for pick-up.",
+    "delivery_outside": "Pasensya, hindi kami nagde-deliver sa {postcode}.",
+    "delivery_not_found": "Hindi namin mahanap ang postcode na iyan.",
+    "delivery_lookup_down": "Hindi namin ma-check ang mga postcode ngayon. Subukan ulit mamaya.",
+    "delivery_minimum": "Magdagdag ng {amount} pa para sa delivery",
+    "delivery_window_full": "Puno na ang oras ng delivery na iyan. Pumili ng ibang oras.",
+    "delivery_details": "Pakilagay ang address at mobile number mo.",
+    "delivery_outside_address": "Pasensya, hindi kami nagde-deliver sa address na ito.",
+    "delivery_address_not_found": "Hindi namin mahanap ang address na iyan. I-check ito at subukan ulit.",
+    "delivery_lookup_down_address": "Hindi namin ma-check ang mga address ngayon. Subukan ulit mamaya."
   },
   "deals": {
     "back": "← Bumalik",
@@ -712,7 +724,13 @@
     "backButton": "Bumalik",
     "cancel": "Kanselahin",
     "chooseRequired": "Piliin ang mga required na option",
-    "apply": "Gamitin ang combo meal · {amount}"
+    "apply": "Gamitin ang combo meal · {amount}",
+    "slotProgress": "{x} sa {n}",
+    "choosePick": "Pumili — {i} sa {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Kasama",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Hello! 👋",
@@ -1008,7 +1026,14 @@
     "event_not_open": "{status, select, closed {Tapos na ang event na ito. Simulan ulit ito para tumanggap ng order.} cancelled {Na-cancel ang event na ito.} other {Hindi bukas ang event na ito.}}",
     "sign_in_to_create": "Mag-log in bilang team member para gumawa ng event.",
     "event_details_invalid": "{reason, select, name {Ilagay ang pangalan ng event} times {Ilagay ang start at end time} end {Dapat mas huli ang end time kaysa sa start time} van {Pumili ng van} date {Para sa araw na ito lang ang mga event na ginagawa rito} other {I-check ang details ng event}}",
-    "event_overlaps": "Nagsasapawan ito sa isa pang event ngayong araw."
+    "event_overlaps": "Nagsasapawan ito sa isa pang event ngayong araw.",
+    "deal_pick_invalid": "Hindi available ang ilang pinili sa {deal}. Pumili ulit.",
+    "delivery_unavailable": "Hindi naka-on ang delivery para sa event na ito.",
+    "delivery_window_full": "Puno na ang kalahating oras na iyan para sa delivery. Pumili ng ibang oras.",
+    "delivery_details": "Ilagay ang pangalan, mobile number at address, at i-check ang postcode.",
+    "delivery_no_time": "Wala nang natitirang oras ng delivery sa event na ito. Pumili ng oras.",
+    "delivery_outside_address": "Labas sa delivery area mo ang address na ito. I-tick ang “I-deliver pa rin” para tanggapin ang order.",
+    "delivery_address_not_found": "Hindi nahanap ang address. I-check ito, o i-tick ang “I-deliver pa rin” para tanggapin ang order."
   },
   "kitchenModals": {
     "close": "Isara",
@@ -1771,7 +1796,8 @@
       "windowFree": "{start}–{end} · {cat} · {free} bakante",
       "windowShort": "{start}–{end} · {cat} · {free} bakante, kailangan ng {share}",
       "kitchen": "Hanggang {cap} item ang kayang lutuin ng kusina mo nang sabay. Mula {start} hanggang {end}, may niluluto na itong {existing}, at kailangan pa ng order na ito ng {add}.",
-      "beforeOpen": "{cat} para sa {slot}: kailangang simulang lutuin bago pa magbukas ang event mo."
+      "beforeOpen": "{cat} para sa {slot}: kailangang simulang lutuin bago pa magbukas ang event mo.",
+      "tooSoon": "Huli na para simulang lutuin ang {cat} para sa {slot}."
     }
   },
   "emailOperator": {
@@ -2755,7 +2781,20 @@
     "save": "I-save ang combo meal",
     "emptyBody": "Gumawa ng combo meal gaya ng “Lunch Combo — kahit anong pizza + drink + dip sa halagang {price}”",
     "manualHelp": "Hindi lalabas ang combo meal na ito sa mga event maliban kung i-enable mo ito sa Schedule tab.",
-    "saving": "Sine-save…"
+    "saving": "Sine-save…",
+    "howMany": "Ilan",
+    "slotPanelTitle": "Slot {n} – ano ang puwedeng piliin ng customer?",
+    "slotPanelHelp": "I-tick ang buong category, o buksan ito para pumili ng mga sub-category o ng isa-isang item.",
+    "all": "lahat",
+    "showsAs": "Lalabas bilang: {label}",
+    "done": "Tapos na",
+    "summary": "{n, plural, one {Pipili ang customer ng {count} item: {parts}} other {Pipili ang customer ng {count} item: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Pipili ang customer ng {count} item at may {inc} na kasama na: {parts} · kasama na ang {included}} other {Pipili ang customer ng {count} item at may {inc} na kasama na: {parts} · kasama na ang {included}}}",
+    "summaryAllIncluded": "{n, plural, one {Kasama na sa combo ang {count} item: {included}} other {Kasama na sa combo ang {count} item: {included}}}",
+    "items": "{n, plural, one {{count} item} other {{count} item}}",
+    "close": "Isara",
+    "fewer": "Bawasan",
+    "more": "Dagdagan"
   },
   "eventTypes": {
     "title": "Mga uri ng event",
@@ -2915,7 +2954,8 @@
       "chooseCategory": "Pumili ng category",
       "itemAdded": "Naidagdag ang item",
       "itemRemoved": "Naalis ang item",
-      "categoryOrderUpdated": "Na-update ang ayos ng mga category"
+      "categoryOrderUpdated": "Na-update ang ayos ng mga category",
+      "itemOrderUpdated": "Na-update ang ayos ng mga item"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# item ang hindi nakikita ng mga customer} other {# item ang hindi nakikita ng mga customer}}",
@@ -6107,6 +6147,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Digital loyalty stamp cards"
+      },
+      "delivery": {
+        "name": "Delivery orders"
       }
     },
     "cardRegionOnline": "standard na {region}",
@@ -6292,6 +6335,10 @@
       "paperwork": {
         "name": "Mga dokumento",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Delivery",
+        "many": "no"
       }
     }
   },
@@ -6432,7 +6479,8 @@
       "whatsapp_auto_replies": "WhatsApp auto-reply sa mga tanong tungkol sa menu at schedule mo.",
       "messenger_instagram_replies": "Gaya ng WhatsApp auto-replies, para sa mga tanong sa Messenger at Instagram.",
       "sms_order_alerts": "Kusang mag-text sa customers kapag ready na ang order nila.",
-      "loyalty_stamp_cards": "Gantimpalaan ang mga suki mo ng digital stamp cards — kusang nakokolekta at nare-redeem."
+      "loyalty_stamp_cards": "Gantimpalaan ang mga suki mo ng digital stamp cards — kusang nakokolekta at nare-redeem.",
+      "delivery": "Mag-deliver sa mga customer na malapit. Ikaw ang pipili ng layo, delivery fee at minimum order."
     },
     "metaTitle": "Plans at features, magkatabi — HatchGrab {country}"
   },
@@ -7708,6 +7756,198 @@
     },
     "testimonial": {
       "quoted": "“{quote}”"
+    }
+  },
+  "delivery": {
+    "pickup": "Pick-up",
+    "orDelivery": "o delivery",
+    "delivery": "Delivery",
+    "sheetTitle": "Pick-up o delivery",
+    "yourPostcode": "Postcode mo",
+    "check": "I-check",
+    "checking": "Chine-check…",
+    "done": "Tapos",
+    "available": "✓ May delivery",
+    "feeFreeFrom": "{fee} delivery · libre simula {freeFrom}",
+    "fee": "{fee} delivery",
+    "freeDelivery": "Libreng delivery",
+    "minimum": "{amount} minimum order",
+    "cardPayment": "Card payment",
+    "outside": "Pasensya, hindi kami nagde-deliver sa {postcode}.",
+    "pickupInstead": "Mag-order na lang for pick-up",
+    "notFound": "Hindi namin mahanap ang postcode na iyan.",
+    "unavailable": "Hindi namin ma-check ang mga postcode ngayon. Subukan ulit mamaya.",
+    "noDeliveryToday": "Walang delivery ngayong araw.",
+    "addForMinimum": "Magdagdag ng {amount} pa para sa delivery",
+    "addForFree": "Magdagdag ng {amount} pa para sa libreng delivery",
+    "switchToDelivery": "Lumipat sa delivery",
+    "food": "Pagkain",
+    "free": "Libre",
+    "total": "Total",
+    "deliveryTime": "Oras ng delivery",
+    "asap": "ASAP",
+    "around": "Mga {time}",
+    "chooseTime": "Pumili ng oras",
+    "orLater": "{time} o mas huli",
+    "deliveryAddress": "Delivery address",
+    "change": "Palitan",
+    "street": "House number at street",
+    "gbStreet": "House name o number at street",
+    "flat": "Unit o building",
+    "gbFlat": "Unit, building o iba pa",
+    "optional": "optional",
+    "town": "Bayan o barangay",
+    "driverNote": "Note para sa rider",
+    "driverNotePlaceholder": "hal. Pindutin ang doorbell sa gilid",
+    "phone": {
+      "pickup": "Pick-up",
+      "delivery": "Delivery",
+      "feeRow": "Delivery {fee}",
+      "feeFree": "Delivery Libre",
+      "phone": "Mobile number",
+      "postcode": "Postcode",
+      "check": "I-check",
+      "inArea": "✓ Nasa area mo · {distance}",
+      "outside": "{distance} – labas sa {radius} na area mo",
+      "deliverAnyway": "I-deliver pa rin",
+      "notFound": "Hindi nahanap ang postcode – i-check ito",
+      "lookupDown": "Hindi ma-check ang postcode",
+      "street": "House number at street",
+      "flat": "Unit — optional",
+      "town": "Bayan o barangay",
+      "driverNote": "Note para sa rider",
+      "addEmailNotes": "+ Magdagdag ng email / notes",
+      "readyLine": "⚡ ~{n} min · delivery mga {time}",
+      "windowFull": "Puno",
+      "name": "Pangalan ng customer",
+      "windowFullTitle": "Puno ang delivery half-hour nang {time}",
+      "windowFullLine": "{n, plural, one {# delivery na ang} other {# delivery na ang}} nakatakda sa kalahating oras na ito.",
+      "windowFullConfirm": "Puno na ang delivery half-hour nang {time}. Ilipat pa rin?",
+      "notFoundBy": {
+        "postcode": "Hindi nahanap ang postcode – i-check ito",
+        "eircode": "Hindi nahanap ang Eircode – i-check ito",
+        "zip": "Hindi nahanap ang ZIP code – i-check ito",
+        "postalCode": "Hindi nahanap ang postal code – i-check ito"
+      },
+      "lookupDownBy": {
+        "postcode": "Hindi ma-check ang postcode",
+        "eircode": "Hindi ma-check ang Eircode",
+        "zip": "Hindi ma-check ang ZIP code",
+        "postalCode": "Hindi ma-check ang postal code"
+      },
+      "addressNotFound": "Hindi nahanap ang address – i-check ito",
+      "addressLookupDown": "Hindi ma-check ang address",
+      "details": "Delivery details",
+      "detailsPrompt": "Delivery details…",
+      "deliveringAnyway": "Ide-deliver pa rin",
+      "phoneOrder": "phone order",
+      "edited": "binago",
+      "addressHeading": "Address",
+      "customerHeading": "Customer",
+      "detailsMissing": "Kulang ang details"
+    },
+    "payTotal": "Magbayad ng {total}",
+    "tag": "DELIVERY",
+    "onItsWay": "Papunta na",
+    "onItsWayLine": "Papunta na ang order mo!",
+    "deliveringTo": "IDE-DELIVER SA",
+    "fullTime": "Puno",
+    "settings": {
+      "title": "Delivery",
+      "switch": "Delivery",
+      "switchHelp": "Hayaang pumili ang customers ng delivery bukod sa pick-up.",
+      "distance": "Layo ng delivery",
+      "unit": "{unit, select, km {km} other {milya}}",
+      "distanceHelp": "Tuwid na linya mula sa kung saan ka nagtitinda. Karaniwang mas malayo nang kaunti kapag nagmamaneho.",
+      "charge": "Delivery fee",
+      "chargeHelp": "Ilagay ang 0 para sa libreng delivery.",
+      "phoneChargeQ": "Ibang delivery fee para sa phone orders?",
+      "phoneChargeQHelp": "Para sa orders na kinukuha mo sa “Magdagdag ng order”.",
+      "phoneCharge": "Delivery fee ng phone order",
+      "phoneChargeHelp": "Ilagay ang 0 para libre.",
+      "freeFrom": "Libreng delivery simula sa",
+      "freeFromHelp": "Food orders na ganito kalaki o higit pa. Iwanang blangko para laging may singil.",
+      "minimum": "Minimum order",
+      "minimumHelp": "Total ng pagkain bago ang delivery fee. Iwanang blangko kung walang minimum.",
+      "takes": "Tagal ng delivery, mga",
+      "mins": "{n} min",
+      "takesHelp": "Idinadagdag sa kitchen time mo para makuha ang oras ng delivery.",
+      "maxPer30": "Maximum na delivery kada 30 minuto",
+      "maxPer30Help": "Binibilang kada kalahating oras (18:00, 18:30…), kasama ang phone orders. Hindi iniaalok ang mga kalahating oras na puno na. Iwanang blangko kung walang limit.",
+      "cardWarning": "Kailangan ng card payments para sa online delivery. Hanggang doon, para sa phone orders lang ang delivery.",
+      "setUpCard": "I-set up ang card payments",
+      "turnOffConfirm": "May {n} delivery order ka pang bukas. I-off pa rin?",
+      "turnOff": "I-off",
+      "cancel": "Kanselahin",
+      "save": "I-save",
+      "saved": "Na-save",
+      "saveFailed": "Hindi na-save. Subukan ulit.",
+      "invalid": "I-check ang value na ito.",
+      "eventOn": "Naka-on para sa event na ito",
+      "eventOff": "Naka-off para sa event na ito",
+      "eventOffPickup": "Naka-off para sa event na ito. Bukas pa rin ang pick-up.",
+      "stillOpen": "{n} delivery order pa ang bukas – tuloy ang mga ito.",
+      "notInCountryYet": "Hindi pa available ang delivery sa bansa mo."
+    },
+    "card": {
+      "word": "DELIVERY",
+      "arrives": "darating ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "labas sa area",
+      "notChecked": "hindi pa na-check",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "I-DELIVER SA",
+      "outForDelivery": "Ide-deliver na",
+      "outToast": "Order #{id} {paidToo, select, yes {bayad na at ide-deliver na} other {ide-deliver na}}",
+      "undoneNotOut": "Na-undo — hindi pa ide-deliver",
+      "markPaidAndOut": "Markahang bayad at ide-deliver na",
+      "cashAndOut": "Cash at ide-deliver na",
+      "cardAndOut": "Card at ide-deliver na"
+    },
+    "ticket": {
+      "banner": "DELIVERY",
+      "readyDeliver": "Ready {ready} - Deliver ~{time}",
+      "note": "NOTE: {note}",
+      "tel": "Tel {phone}"
+    },
+    "email": {
+      "tag": "DELIVERY",
+      "around": "Mga {time}",
+      "deliveringTo": "Ide-deliver sa {address}",
+      "onItsWaySubject": "Papunta na ang order #{id} — {truck}",
+      "onItsWayHeading": "Papunta na ang order mo!",
+      "onItsWayTo": "Sa {address}.",
+      "viewOrder": "Tingnan ang order",
+      "operatorTag": "DELIVERY",
+      "operatorTo": "I-deliver sa: {address}",
+      "operatorNote": "Note: {note}",
+      "operatorTime": "Ready {ready} · I-deliver ~{time}"
+    },
+    "timeChosen": "✓ Oras ng delivery: {time}",
+    "yourPostal": {
+      "postcode": "Postcode mo",
+      "eircode": "Eircode mo",
+      "zip": "ZIP code mo",
+      "postalCode": "Postal code mo"
+    },
+    "yourAddress": "Address mo",
+    "notFoundBy": {
+      "postcode": "Hindi namin mahanap ang postcode na iyan.",
+      "eircode": "Hindi namin mahanap ang Eircode na iyan.",
+      "zip": "Hindi namin mahanap ang ZIP code na iyan.",
+      "postalCode": "Hindi namin mahanap ang postal code na iyan."
+    },
+    "notFoundAddress": "Hindi namin mahanap ang address na iyan. I-check ito at subukan ulit.",
+    "unavailableAddress": "Hindi namin ma-check ang mga address ngayon. Subukan ulit mamaya.",
+    "outsideAddress": "Pasensya, hindi kami nagde-deliver sa address na ito.",
+    "addressInside": "✓ Nagde-deliver kami sa address na ito.",
+    "townLabel": {
+      "area": "Bayan o barangay",
+      "townOrArea": "Bayan o area",
+      "city": "Lungsod",
+      "suburb": "Suburb",
+      "townOrCity": "Bayan o lungsod",
+      "district": "Distrito"
     }
   }
 }

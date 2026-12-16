@@ -16,6 +16,8 @@
  "comparisonSuits.price.lead": "At {orders, number} online orders a month, {names} {count, plural, one {has} other {have}} the lowest monthly software cost of the products compared: {amount} a month{count, plural, one {} other { each}}.",
  "customDomain.card.exampleDomain": "yourfoodtruck.com.do",
  "dashboard.stock.howCategory": "The <b>category total</b> is a pool shared by every item in that category (e.g. 30 starters tonight).",
+ "delivery.flat": "Apartment or building",
+ "delivery.phone.flat": "Apartment — optional",
  "demoGetStarted.emailPlaceholder": "you@yourfoodtruck.com.do",
  "demoUpload.emailPlaceholder": "you@yourfoodtruck.com.do",
  "designEditor.sample.area": "Zona Colonial",
@@ -55,5 +57,6 @@
  "provisionContent.standardCategories.wrapsSandwiches": "Wraps & sandwiches",
  "siteFooter.hire": "Hire a food truck",
  "socialPosts.socialTagPlaceholder": "@festivalzonacolonial",
- "truckPage.meta.orderDescription": "Place your pre-order with {truck} and come and pick it up at the food truck."
+ "truckPage.meta.orderDescription": "Place your pre-order with {truck} and come and pick it up at the food truck.",
+ "delivery.gbFlat": "Apartment, building or other"
 }

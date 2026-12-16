@@ -586,7 +586,8 @@
       "companyNumber": "Cégszám",
       "registrationNumber": "Nyilv. szám",
       "taxNumber": "{label}-azonosító"
-    }
+    },
+    "delivery": "Kiszállítási díj"
   },
   "menuBadges": {
     "soldOut": "elfogyott",
@@ -701,7 +702,18 @@
     "order_not_placed": "Sajnáljuk — nem tudtuk leadni a rendelését. Nem vontunk le pénzt.",
     "truck_not_taking_orders": "Ez a food truck már nem fogad rendeléseket. Nem vontunk le pénzt.",
     "category_closed_paying": "Sajnáljuk — amíg Ön fizetett, bezárt: {category}, így nem tudtuk leadni a rendelését. Nem vontunk le pénzt.",
-    "pay_at_hatch_unavailable": "Ez a food truck jelenleg nem fogad online „Fizetés átvételkor” rendeléseket. Kérjük, fizessen kártyával."
+    "pay_at_hatch_unavailable": "Ez a food truck jelenleg nem fogad online „Fizetés átvételkor” rendeléseket. Kérjük, fizessen kártyával.",
+    "deal_pick_invalid": "{deal}: néhány lehetőség nem érhető el. Kérjük, válasszon újra.",
+    "delivery_unavailable": "Ehhez a rendeléshez nem érhető el kiszállítás. Átvételre rendelhet.",
+    "delivery_outside": "Sajnáljuk, erre az irányítószámra nem szállítunk ki: {postcode}.",
+    "delivery_not_found": "Nem találjuk ezt az irányítószámot.",
+    "delivery_lookup_down": "Most nem tudjuk ellenőrizni az irányítószámokat. Próbálja újra kicsit később.",
+    "delivery_minimum": "Kiszállításhoz még {amount} hiányzik",
+    "delivery_window_full": "Ez a kiszállítási időpont már betelt. Válasszon másik időpontot.",
+    "delivery_details": "Kérjük, adja meg a címét és a telefonszámát.",
+    "delivery_outside_address": "Sajnáljuk, erre a címre nem szállítunk ki.",
+    "delivery_address_not_found": "Nem találjuk ezt a címet. Ellenőrizze, és próbálja újra.",
+    "delivery_lookup_down_address": "Most nem tudjuk ellenőrizni a címeket. Próbálja újra kicsit később."
   },
   "deals": {
     "back": "← Vissza",
@@ -718,7 +730,13 @@
     "backButton": "Vissza",
     "cancel": "Mégse",
     "chooseRequired": "Válassza ki a kötelező opciókat",
-    "apply": "Menü kiválasztása · {amount}"
+    "apply": "Menü kiválasztása · {amount}",
+    "slotProgress": "{x}/{n}",
+    "choosePick": "Válasszon: {i}/{n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Jár hozzá",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Üdvözöljük 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Add meg az esemény nevét} times {Add meg a kezdés és a befejezés idejét} end {A befejezésnek a kezdés után kell lennie} van {Válassz kocsit} date {Az itt létrehozott események csak a mai napra szólnak} other {Ellenőrizd az esemény adatait}}",
     "event_overlaps": "Ez átfedésben van egy másik mai eseménnyel.",
     "order_finished_edit": "Ez a rendelés már lezárult, ezért nem módosítható.",
-    "order_finished_cancel": "Ez a rendelés már lezárult, ezért nem mondható le."
+    "order_finished_cancel": "Ez a rendelés már lezárult, ezért nem mondható le.",
+    "deal_pick_invalid": "{deal}: néhány lehetőség nem érhető el. Válasszon újra.",
+    "delivery_unavailable": "Ennél az eseménynél nincs bekapcsolva a kiszállítás.",
+    "delivery_window_full": "Ez a félóra betelt a kiszállításokra. Válasszon másik időpontot.",
+    "delivery_details": "Adja meg a nevet, a telefonszámot és a címet, és ellenőrizze az irányítószámot.",
+    "delivery_no_time": "Ennél az eseménynél már nincs szabad kiszállítási időpont. Válasszon időpontot.",
+    "delivery_outside_address": "Ez a cím kívül esik a kiszállítási körzetén. Jelölje be a „Mégis kiszállítjuk” lehetőséget a rendelés felvételéhez.",
+    "delivery_address_not_found": "A cím nem található. Ellenőrizze, vagy jelölje be a „Mégis kiszállítjuk” lehetőséget a rendelés felvételéhez."
   },
   "kitchenModals": {
     "close": "Bezárás",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · {free} szabad",
       "windowShort": "{start}–{end} · {cat} · {free} szabad, kell: {share}",
       "kitchen": "Az Ön konyhája egyszerre legfeljebb {cap} tételt készít. {start} és {end} között már {existing} készül, és ennek a rendelésnek még {add} kellene.",
-      "beforeOpen": "{cat}: ehhez az idősávhoz ({slot}) a főzést az esemény nyitása előtt kellene elkezdeni."
+      "beforeOpen": "{cat}: ehhez az idősávhoz ({slot}) a főzést az esemény nyitása előtt kellene elkezdeni.",
+      "tooSoon": "{cat}: ehhez az idősávhoz ({slot}) már túl késő elkezdeni a főzést."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Menü mentése",
     "emptyBody": "Hozzon létre egy menüt, például: „Ebédmenü — bármelyik pizza + ital + szósz {price} áron”",
     "manualHelp": "Ez a menü csak akkor jelenik meg az eseményeken, ha a Menetrend fülön bekapcsolja.",
-    "saving": "Mentés…"
+    "saving": "Mentés…",
+    "howMany": "Mennyiség",
+    "slotPanelTitle": "{n}. elem — mit választhatnak a vásárlók?",
+    "slotPanelHelp": "Jelöljön be egy teljes kategóriát, vagy nyissa meg, és válasszon alkategóriákat vagy egyes tételeket.",
+    "all": "mind",
+    "showsAs": "Így jelenik meg: {label}",
+    "done": "Kész",
+    "summary": "{n, plural, one {A vásárlók {count} tételt választanak: {parts}} other {A vásárlók {count} tételt választanak: {parts}}}",
+    "summaryIncluded": "{n, plural, one {A vásárlók {count} tételt választanak, és {inc} tétel jár hozzá: {parts} · {included} jár hozzá} other {A vásárlók {count} tételt választanak, és {inc} tétel jár hozzá: {parts} · {included} jár hozzá}}",
+    "summaryAllIncluded": "{n, plural, one {A menühöz {count} tétel jár: {included}} other {A menühöz {count} tétel jár: {included}}}",
+    "items": "{n, plural, one {{count} tétel} other {{count} tétel}}",
+    "close": "Bezárás",
+    "fewer": "Kevesebb",
+    "more": "Több"
   },
   "eventTypes": {
     "title": "Eseménytípusok",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Válasszon kategóriát",
       "itemAdded": "Tétel hozzáadva",
       "itemRemoved": "Tétel eltávolítva",
-      "categoryOrderUpdated": "Kategóriasorrend frissítve"
+      "categoryOrderUpdated": "Kategóriasorrend frissítve",
+      "itemOrderUpdated": "Tételsorrend frissítve"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# tétel nem látható} other {# tétel nem látható}} a vásárlók számára",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Digitális törzsvásárlói pecsétkártyák"
+      },
+      "delivery": {
+        "name": "Kiszállításos rendelések"
       }
     },
     "cardRegionOnline": "normál {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "A dokumentumok",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "A kiszállítás",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Automatikus válaszok az étlapjával és menetrendjével kapcsolatos WhatsApp-kérdésekre.",
       "messenger_instagram_replies": "Ugyanaz, mint a WhatsApp automatikus válaszok, csak a Messengeren és Instagramon érkező kérdésekre.",
       "sms_order_alerts": "Automatikus SMS a vásárlóknak, amikor elkészült a rendelésük.",
-      "loyalty_stamp_cards": "Jutalmazza a visszatérő vásárlókat digitális pecsétkártyákkal — a gyűjtés és a beváltás automatikus."
+      "loyalty_stamp_cards": "Jutalmazza a visszatérő vásárlókat digitális pecsétkártyákkal — a gyűjtés és a beváltás automatikus.",
+      "delivery": "Szállíts ki a közeli vásárlóknak. Te választod meg a távolságot, a kiszállítási díjat és a minimális rendelést."
     },
     "metaTitle": "Csomagok és funkciók összehasonlítása — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "„{quote}”"
+    }
+  },
+  "delivery": {
+    "pickup": "Átvétel",
+    "orDelivery": "vagy kiszállítás",
+    "delivery": "Kiszállítás",
+    "sheetTitle": "Átvétel vagy kiszállítás",
+    "yourPostcode": "Az Ön irányítószáma",
+    "check": "Ellenőrzés",
+    "checking": "Ellenőrzés…",
+    "done": "Kész",
+    "available": "✓ Kiszállítás elérhető",
+    "feeFreeFrom": "Kiszállítás {fee} · {freeFrom} összegtől ingyenes",
+    "fee": "Kiszállítás {fee}",
+    "freeDelivery": "Ingyenes kiszállítás",
+    "minimum": "Minimális rendelés: {amount}",
+    "cardPayment": "Kártyás fizetés",
+    "outside": "Sajnáljuk, erre az irányítószámra nem szállítunk ki: {postcode}.",
+    "pickupInstead": "Inkább átvételre rendelek",
+    "notFound": "Nem találjuk ezt az irányítószámot.",
+    "unavailable": "Most nem tudjuk ellenőrizni az irányítószámokat. Próbálja újra kicsit később.",
+    "noDeliveryToday": "Ma nincs kiszállítás.",
+    "addForMinimum": "Kiszállításhoz még {amount} hiányzik",
+    "addForFree": "Ingyenes kiszállításhoz még {amount} hiányzik",
+    "switchToDelivery": "Váltás kiszállításra",
+    "food": "Étel",
+    "free": "Ingyenes",
+    "total": "Összesen",
+    "deliveryTime": "Kiszállítás időpontja",
+    "asap": "Mielőbb",
+    "around": "{time} körül",
+    "chooseTime": "Időpont választása",
+    "orLater": "{time} vagy később",
+    "deliveryAddress": "Szállítási cím",
+    "change": "Módosítás",
+    "street": "Utca és házszám",
+    "gbStreet": "Utca és a ház neve vagy száma",
+    "flat": "Lakás vagy épület",
+    "gbFlat": "Lakás, épület vagy egyéb",
+    "optional": "nem kötelező",
+    "town": "Település",
+    "driverNote": "Megjegyzés a futárnak",
+    "driverNotePlaceholder": "pl. Csengessen az oldalsó csengőn",
+    "phone": {
+      "pickup": "Átvétel",
+      "delivery": "Kiszállítás",
+      "feeRow": "Kiszállítás {fee}",
+      "feeFree": "Kiszállítás ingyenes",
+      "phone": "Telefonszám",
+      "postcode": "Irányítószám",
+      "check": "Ellenőrzés",
+      "inArea": "✓ A körzetén belül · {distance}",
+      "outside": "{distance} – kívül esik a körzetén ({radius})",
+      "deliverAnyway": "Mégis kiszállítjuk",
+      "notFound": "Irányítószám nem található – ellenőrizze",
+      "lookupDown": "Nem sikerült ellenőrizni az irányítószámot",
+      "street": "Utca és házszám",
+      "flat": "Lakás — nem kötelező",
+      "town": "Település",
+      "driverNote": "Megjegyzés a futárnak",
+      "addEmailNotes": "+ E-mail / megjegyzés hozzáadása",
+      "readyLine": "⚡ ~{n} perc · kiszállítás {time} körül",
+      "windowFull": "Betelt",
+      "name": "Vásárló neve",
+      "windowFullTitle": "Betelt a kiszállítási félóra: {time}",
+      "windowFullLine": "Ebben a félórában már {n, plural, one {# kiszállítás} other {# kiszállítás}} van betervezve.",
+      "windowFullConfirm": "Betelt a kiszállítási félóra ({time}). Mégis áthelyezi?",
+      "notFoundBy": {
+        "postcode": "Irányítószám nem található – ellenőrizze",
+        "eircode": "Eircode nem található – ellenőrizze",
+        "zip": "ZIP-kód nem található – ellenőrizze",
+        "postalCode": "Irányítószám nem található – ellenőrizze"
+      },
+      "lookupDownBy": {
+        "postcode": "Nem sikerült ellenőrizni az irányítószámot",
+        "eircode": "Nem sikerült ellenőrizni az Eircode-ot",
+        "zip": "Nem sikerült ellenőrizni a ZIP-kódot",
+        "postalCode": "Nem sikerült ellenőrizni az irányítószámot"
+      },
+      "addressNotFound": "Cím nem található – ellenőrizze",
+      "addressLookupDown": "Nem sikerült ellenőrizni a címet",
+      "details": "Kiszállítási adatok",
+      "detailsPrompt": "Kiszállítási adatok…",
+      "deliveringAnyway": "Mégis kiszállítjuk",
+      "phoneOrder": "telefonos rendelés",
+      "edited": "módosítva",
+      "addressHeading": "Cím",
+      "customerHeading": "Vásárló",
+      "detailsMissing": "Hiányzó adatok"
+    },
+    "payTotal": "Fizetés: {total}",
+    "tag": "KISZÁLLÍTÁS",
+    "onItsWay": "Úton van",
+    "onItsWayLine": "A rendelése úton van!",
+    "deliveringTo": "SZÁLLÍTÁSI CÍM",
+    "fullTime": "Betelt",
+    "settings": {
+      "title": "Kiszállítás",
+      "switch": "Kiszállítás",
+      "switchHelp": "A vásárlók az átvétel mellett kiszállítást is választhatnak.",
+      "distance": "Kiszállítási távolság",
+      "unit": "{unit, select, km {km} other {mérföld}}",
+      "distanceHelp": "Légvonalban onnan, ahol árul. Autóval általában kicsit hosszabb.",
+      "charge": "Kiszállítási díj",
+      "chargeHelp": "Ingyenes kiszállításhoz írjon 0-t.",
+      "phoneChargeQ": "Eltérő díj a telefonos rendelésekre?",
+      "phoneChargeQHelp": "A „Rendelés hozzáadása” részben felvett rendelésekhez.",
+      "phoneCharge": "Telefonos rendelés díja",
+      "phoneChargeHelp": "Ingyeneshez írjon 0-t.",
+      "freeFrom": "Ingyenes kiszállítás ettől az összegtől",
+      "freeFromHelp": "Ennyi vagy több értékű ételrendelések. Hagyja üresen, ha mindig kér díjat.",
+      "minimum": "Minimális rendelés",
+      "minimumHelp": "Az étel végösszege a kiszállítási díj nélkül. Hagyja üresen, ha nincs minimum.",
+      "takes": "A kiszállítás nagyjából ennyi ideig tart",
+      "mins": "{n} perc",
+      "takesHelp": "Hozzáadjuk a konyhai elkészítési időhöz, így jön ki a kiszállítás időpontja.",
+      "maxPer30": "Legfeljebb ennyi kiszállítás 30 percenként",
+      "maxPer30Help": "Félóránként számolva (18:00, 18:30…), a telefonos rendelésekkel együtt. A betelt félórákat nem kínáljuk fel. Hagyja üresen, ha nincs korlát.",
+      "cardWarning": "Az online kiszállításhoz kártyás fizetés kell. Addig a kiszállítás csak telefonos rendelésekhez érhető el.",
+      "setUpCard": "Kártyás fizetés beállítása",
+      "turnOffConfirm": "Még nyitott kiszállításos rendelések: {n}. Mégis kikapcsolja?",
+      "turnOff": "Kikapcsolás",
+      "cancel": "Mégse",
+      "save": "Mentés",
+      "saved": "Mentve",
+      "saveFailed": "Nem sikerült menteni. Próbálja újra.",
+      "invalid": "Ellenőrizze ezt az értéket.",
+      "eventOn": "Bekapcsolva ennél az eseménynél",
+      "eventOff": "Kikapcsolva ennél az eseménynél",
+      "eventOffPickup": "Kikapcsolva ennél az eseménynél. Az átvétel nyitva marad.",
+      "stillOpen": "Még nyitott kiszállításos rendelések: {n} – ezek folytatódnak.",
+      "notInCountryYet": "A kiszállítás az Ön országában még nem érhető el."
+    },
+    "card": {
+      "word": "KISZÁLLÍTÁS",
+      "arrives": "érkezés ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "körzeten kívül",
+      "notChecked": "nincs ellenőrizve",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "SZÁLLÍTÁSI CÍM",
+      "outForDelivery": "Úton",
+      "outToast": "#{id} rendelés {paidToo, select, yes {fizetve és úton} other {úton}}",
+      "undoneNotOut": "Visszavonva — nincs úton",
+      "markPaidAndOut": "Fizetve és úton",
+      "cashAndOut": "Készpénz, úton",
+      "cardAndOut": "Kártya, úton"
+    },
+    "ticket": {
+      "banner": "KISZÁLLÍTÁS",
+      "readyDeliver": "Kész {ready} - Kiszállítás ~{time}",
+      "note": "MEGJEGYZÉS: {note}",
+      "tel": "Tel. {phone}"
+    },
+    "email": {
+      "tag": "KISZÁLLÍTÁS",
+      "around": "{time} körül",
+      "deliveringTo": "Szállítási cím: {address}",
+      "onItsWaySubject": "#{id} rendelés úton van — {truck}",
+      "onItsWayHeading": "A rendelése úton van!",
+      "onItsWayTo": "Cím: {address}.",
+      "viewOrder": "Rendelés megtekintése",
+      "operatorTag": "KISZÁLLÍTÁS",
+      "operatorTo": "Szállítási cím: {address}",
+      "operatorNote": "Megjegyzés: {note}",
+      "operatorTime": "Kész {ready} · Kiszállítás ~{time}"
+    },
+    "timeChosen": "✓ Kiszállítás időpontja: {time}",
+    "yourPostal": {
+      "postcode": "Az Ön irányítószáma",
+      "eircode": "Az Ön Eircode-ja",
+      "zip": "Az Ön ZIP-kódja",
+      "postalCode": "Az Ön irányítószáma"
+    },
+    "yourAddress": "Az Ön címe",
+    "notFoundBy": {
+      "postcode": "Nem találjuk ezt az irányítószámot.",
+      "eircode": "Nem találjuk ezt az Eircode-ot.",
+      "zip": "Nem találjuk ezt a ZIP-kódot.",
+      "postalCode": "Nem találjuk ezt az irányítószámot."
+    },
+    "notFoundAddress": "Nem találjuk ezt a címet. Ellenőrizze, és próbálja újra.",
+    "unavailableAddress": "Most nem tudjuk ellenőrizni a címeket. Próbálja újra kicsit később.",
+    "outsideAddress": "Sajnáljuk, erre a címre nem szállítunk ki.",
+    "addressInside": "✓ Erre a címre kiszállítunk.",
+    "townLabel": {
+      "area": "Település",
+      "townOrArea": "Település vagy környék",
+      "city": "Város",
+      "suburb": "Városrész",
+      "townOrCity": "Település",
+      "district": "Kerület"
     }
   }
 }

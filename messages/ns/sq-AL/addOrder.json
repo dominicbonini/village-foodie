@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · Të lira: {free}",
     "windowShort": "{start}–{end} · {cat} · Të lira: {free}, duhen: {share}",
     "kitchen": "Kuzhina juaj gatuan deri në {cap} artikuj njëherësh. Midis orës {start} dhe {end} po gatuan tashmë {existing}, dhe kjo porosi ka nevojë për {add} të tjerë.",
-    "beforeOpen": "Kategoria {cat} për orën {slot} do të duhej të fillonte të gatuhej para se të hapet eventi juaj."
+    "beforeOpen": "Kategoria {cat} për orën {slot} do të duhej të fillonte të gatuhej para se të hapet eventi juaj.",
+    "tooSoon": "Është tepër vonë që kategoria {cat} të fillojë të gatuhet për orën {slot}."
   }
 }

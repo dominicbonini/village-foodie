@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "ບັດສະສົມແຕ້ມດິຈິຕອນ"
+    },
+    "delivery": {
+      "name": "ອໍເດີ້ສົ່ງອາຫານ"
     }
   },
   "cardRegionOnline": "{region} ມາດຕະຖານ",

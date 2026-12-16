@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} frei",
     "windowShort": "{start}–{end} · {cat} · {free} frei, braucht {share}",
     "kitchen": "Ihre Küche bereitet bis zu {cap} Artikel gleichzeitig zu. Zwischen {start} und {end} sind bereits {existing} in Zubereitung, und diese Bestellung braucht {add} weitere.",
-    "beforeOpen": "Die Zubereitung von {cat} für {slot} müsste vor Beginn Ihres Events starten."
+    "beforeOpen": "Die Zubereitung von {cat} für {slot} müsste vor Beginn Ihres Events starten.",
+    "tooSoon": "Für {slot} ist es zu spät, mit der Zubereitung von {cat} zu beginnen."
   }
 }

@@ -586,7 +586,8 @@
       "companyNumber": "מס׳ חברה",
       "registrationNumber": "מס׳ רישום",
       "taxNumber": "מס׳ {label}"
-    }
+    },
+    "delivery": "דמי משלוח"
   },
   "menuBadges": {
     "soldOut": "אזל",
@@ -701,7 +702,18 @@
     "order_not_placed": "מצטערים — לא הצלחנו לבצע את ההזמנה. לא נגבה כסף.",
     "truck_not_taking_orders": "הפודטראק הזה כבר לא מקבל הזמנות. לא נגבה כסף.",
     "category_closed_paying": "מצטערים — הקטגוריה {category} נסגרה בזמן התשלום, ולכן לא הצלחנו לבצע את ההזמנה. לא נגבה כסף.",
-    "pay_at_hatch_unavailable": "הפודטראק הזה לא מקבל כרגע הזמנות אונליין עם תשלום במקום. שלמו בכרטיס אשראי."
+    "pay_at_hatch_unavailable": "הפודטראק הזה לא מקבל כרגע הזמנות אונליין עם תשלום במקום. שלמו בכרטיס אשראי.",
+    "deal_pick_invalid": "חלק מהבחירות במבצע {deal} כבר לא זמינות. בחרו שוב, בבקשה.",
+    "delivery_unavailable": "משלוח לא זמין להזמנה הזו. אפשר להזמין באיסוף.",
+    "delivery_outside": "מצטערים, אנחנו לא שולחים למיקוד {postcode}.",
+    "delivery_not_found": "לא מצאנו את המיקוד הזה.",
+    "delivery_lookup_down": "אי אפשר לבדוק מיקודים כרגע. נסו שוב בקרוב.",
+    "delivery_minimum": "הוסיפו עוד {amount} למשלוח",
+    "delivery_window_full": "שעת המשלוח הזו מלאה. בחרו שעה אחרת.",
+    "delivery_details": "נא למלא כתובת ומספר טלפון.",
+    "delivery_outside_address": "מצטערים, אנחנו לא שולחים לכתובת הזו.",
+    "delivery_address_not_found": "לא מצאנו את הכתובת הזו. בדקו אותה ונסו שוב.",
+    "delivery_lookup_down_address": "אי אפשר לבדוק כתובות כרגע. נסו שוב בקרוב."
   },
   "deals": {
     "back": "→ חזרה",
@@ -718,7 +730,13 @@
     "backButton": "חזרה",
     "cancel": "ביטול",
     "chooseRequired": "בחרו את אפשרויות החובה",
-    "apply": "הפעלת המבצע · {amount}"
+    "apply": "הפעלת המבצע · {amount}",
+    "slotProgress": "{x} מתוך {n}",
+    "choosePick": "בחרו {i} מתוך {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "כלול",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "היי 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {יש להוסיף שם לאירוע} times {יש להוסיף שעת התחלה וסיום} end {שעת הסיום חייבת להיות אחרי ההתחלה} van {יש לבחור רכב} date {אירועים שנוצרים כאן הם להיום בלבד} other {יש לבדוק את פרטי האירוע}}",
     "event_overlaps": "האירוע חופף לאירוע אחר היום.",
     "order_finished_edit": "ההזמנה הזו הסתיימה, ולכן אי אפשר לשנות אותה.",
-    "order_finished_cancel": "ההזמנה הזו הסתיימה, ולכן אי אפשר לבטל אותה."
+    "order_finished_cancel": "ההזמנה הזו הסתיימה, ולכן אי אפשר לבטל אותה.",
+    "deal_pick_invalid": "חלק מהבחירות במבצע {deal} לא זמינות. בחרו שוב.",
+    "delivery_unavailable": "משלוחים לא מופעלים באירוע הזה.",
+    "delivery_window_full": "חצי השעה הזו מלאה במשלוחים. בחרו שעה אחרת.",
+    "delivery_details": "הוסיפו שם, מספר טלפון וכתובת, ובדקו את המיקוד.",
+    "delivery_no_time": "לא נשארה שעת משלוח באירוע הזה. בחרו שעה.",
+    "delivery_outside_address": "הכתובת הזו מחוץ לאזור המשלוחים שלכם. סמנו “לשלוח בכל זאת” כדי לקבל את ההזמנה.",
+    "delivery_address_not_found": "הכתובת לא נמצאה. בדקו אותה, או סמנו “לשלוח בכל זאת” כדי לקבל את ההזמנה."
   },
   "kitchenModals": {
     "close": "סגירה",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · פנויים: {free}",
       "windowShort": "{start}–{end} · {cat} · פנויים: {free}, נדרשים: {share}",
       "kitchen": "המטבח שלכם מבשל עד {cap} פריטים בבת אחת. בין {start} לבין {end} כבר בבישול: {existing}, וההזמנה הזו צריכה עוד {add}.",
-      "beforeOpen": "הבישול של {cat} עבור {slot} יצטרך להתחיל לפני שהאירוע נפתח."
+      "beforeOpen": "הבישול של {cat} עבור {slot} יצטרך להתחיל לפני שהאירוע נפתח.",
+      "tooSoon": "כבר מאוחר מדי להתחיל את הבישול של {cat} עבור {slot}."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "שמירת המבצע",
     "emptyBody": "צרו מבצע חבילה כמו “עסקית צהריים — כל פיצה + שתייה + מטבל תמורת {price}”",
     "manualHelp": "המבצע הזה לא יופיע באירועים אלא אם תפעילו אותו בלשונית “לו״ז”.",
-    "saving": "שומרים…"
+    "saving": "שומרים…",
+    "howMany": "כמות",
+    "slotPanelTitle": "משבצת {n} – מה אפשר לבחור?",
+    "slotPanelHelp": "סמנו קטגוריה שלמה, או פתחו אותה כדי לבחור תתי-קטגוריות או פריטים בודדים.",
+    "all": "הכול",
+    "showsAs": "יוצג כך: {label}",
+    "done": "סיום",
+    "summary": "{n, plural, one {הלקוחות בוחרים {count} פריט: {parts}} two {הלקוחות בוחרים {count} פריטים: {parts}} other {הלקוחות בוחרים {count} פריטים: {parts}}}",
+    "summaryIncluded": "{n, plural, one {הלקוחות בוחרים {count} פריט והמבצע כולל עוד {inc}: {parts} · כלול במבצע: {included}} two {הלקוחות בוחרים {count} פריטים והמבצע כולל עוד {inc}: {parts} · כלול במבצע: {included}} other {הלקוחות בוחרים {count} פריטים והמבצע כולל עוד {inc}: {parts} · כלול במבצע: {included}}}",
+    "summaryAllIncluded": "{n, plural, one {המבצע כולל {count} פריט: {included}} two {המבצע כולל {count} פריטים: {included}} other {המבצע כולל {count} פריטים: {included}}}",
+    "items": "{n, plural, one {{count} פריט} two {{count} פריטים} other {{count} פריטים}}",
+    "close": "סגירה",
+    "fewer": "פחות",
+    "more": "עוד"
   },
   "eventTypes": {
     "title": "סוגי אירועים",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "בחרו קטגוריה",
       "itemAdded": "הפריט נוסף",
       "itemRemoved": "הפריט הוסר",
-      "categoryOrderUpdated": "סדר הקטגוריות עודכן"
+      "categoryOrderUpdated": "סדר הקטגוריות עודכן",
+      "itemOrderUpdated": "סדר הפריטים עודכן"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {פריט אחד לא מוצג} two {2 פריטים לא מוצגים} other {# פריטים לא מוצגים}} ללקוחות",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "כרטיסיות ניקוב דיגיטליות"
+      },
+      "delivery": {
+        "name": "הזמנות משלוח"
       }
     },
     "cardRegionOnline": "{region} רגילים",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "מסמכים",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "משלוחים",
+        "many": "yes"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "מענה אוטומטי ב-WhatsApp לפניות על התפריט והלו״ז.",
       "messenger_instagram_replies": "כמו המענה האוטומטי ב-WhatsApp, לפניות ב-Messenger וב-Instagram.",
       "sms_order_alerts": "שלחו ללקוחות הודעת SMS אוטומטית כשההזמנה מוכנה.",
-      "loyalty_stamp_cards": "תגמלו לקוחות חוזרים בכרטיסיות ניקוב דיגיטליות — הניקובים נצברים וממומשים אוטומטית."
+      "loyalty_stamp_cards": "תגמלו לקוחות חוזרים בכרטיסיות ניקוב דיגיטליות — הניקובים נצברים וממומשים אוטומטית.",
+      "delivery": "שלחו הזמנות ללקוחות בסביבה. אתם בוחרים את המרחק, דמי המשלוח והזמנת המינימום."
     },
     "metaTitle": "השוואת מסלולים ותכונות — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "”{quote}”"
+    }
+  },
+  "delivery": {
+    "pickup": "איסוף",
+    "orDelivery": "או משלוח",
+    "delivery": "משלוח",
+    "sheetTitle": "איסוף או משלוח",
+    "yourPostcode": "המיקוד שלכם",
+    "check": "בדיקה",
+    "checking": "בודקים…",
+    "done": "סיום",
+    "available": "✓ יש משלוח",
+    "feeFreeFrom": "משלוח {fee} · חינם החל מ־{freeFrom}",
+    "fee": "משלוח {fee}",
+    "freeDelivery": "משלוח חינם",
+    "minimum": "הזמנת מינימום {amount}",
+    "cardPayment": "תשלום באשראי",
+    "outside": "מצטערים, אנחנו לא שולחים למיקוד {postcode}.",
+    "pickupInstead": "להזמין באיסוף במקום",
+    "notFound": "לא מצאנו את המיקוד הזה.",
+    "unavailable": "אי אפשר לבדוק מיקודים כרגע. נסו שוב בקרוב.",
+    "noDeliveryToday": "אין משלוחים היום.",
+    "addForMinimum": "הוסיפו עוד {amount} למשלוח",
+    "addForFree": "הוסיפו עוד {amount} למשלוח חינם",
+    "switchToDelivery": "מעבר למשלוח",
+    "food": "אוכל",
+    "free": "חינם",
+    "total": "סה״כ",
+    "deliveryTime": "שעת משלוח",
+    "asap": "בהקדם",
+    "around": "בסביבות {time}",
+    "chooseTime": "בחירת שעה",
+    "orLater": "{time} או מאוחר יותר",
+    "deliveryAddress": "כתובת למשלוח",
+    "change": "שינוי",
+    "street": "רחוב ומספר בית",
+    "gbStreet": "רחוב ושם או מספר הבית",
+    "flat": "דירה או בניין",
+    "gbFlat": "דירה, בניין או פרט אחר",
+    "optional": "לא חובה",
+    "town": "עיר או יישוב",
+    "driverNote": "הערה לשליח",
+    "driverNotePlaceholder": "למשל: לצלצל בפעמון הצדדי",
+    "phone": {
+      "pickup": "איסוף",
+      "delivery": "משלוח",
+      "feeRow": "משלוח {fee}",
+      "feeFree": "משלוח חינם",
+      "phone": "מספר טלפון",
+      "postcode": "מיקוד",
+      "check": "בדיקה",
+      "inArea": "✓ באזור שלכם · {distance}",
+      "outside": "{distance} – מחוץ לאזור ה־{radius} שלכם",
+      "deliverAnyway": "לשלוח בכל זאת",
+      "notFound": "המיקוד לא נמצא – בדקו אותו",
+      "lookupDown": "לא הצלחנו לבדוק את המיקוד",
+      "street": "רחוב ומספר בית",
+      "flat": "דירה — לא חובה",
+      "town": "עיר או יישוב",
+      "driverNote": "הערה לשליח",
+      "addEmailNotes": "+ הוספת אימייל / הערות",
+      "readyLine": "⚡ ~{n} דק׳ · משלוח בסביבות {time}",
+      "windowFull": "מלא",
+      "name": "שם הלקוח",
+      "windowFullTitle": "חצי שעת המשלוח מלאה ב־{time}",
+      "windowFullLine": "{n, plural, one {כבר מתוכנן # משלוח בחצי השעה הזו.} two {כבר מתוכננים # משלוחים בחצי השעה הזו.} other {כבר מתוכננים # משלוחים בחצי השעה הזו.}}",
+      "windowFullConfirm": "חצי שעת המשלוח ב־{time} מלאה. להעביר בכל זאת?",
+      "notFoundBy": {
+        "postcode": "המיקוד לא נמצא – בדקו אותו",
+        "eircode": "ה־Eircode לא נמצא – בדקו אותו",
+        "zip": "המיקוד (ZIP) לא נמצא – בדקו אותו",
+        "postalCode": "המיקוד לא נמצא – בדקו אותו"
+      },
+      "lookupDownBy": {
+        "postcode": "לא הצלחנו לבדוק את המיקוד",
+        "eircode": "לא הצלחנו לבדוק את ה־Eircode",
+        "zip": "לא הצלחנו לבדוק את המיקוד (ZIP)",
+        "postalCode": "לא הצלחנו לבדוק את המיקוד"
+      },
+      "addressNotFound": "הכתובת לא נמצאה – בדקו אותה",
+      "addressLookupDown": "לא הצלחנו לבדוק את הכתובת",
+      "details": "פרטי משלוח",
+      "detailsPrompt": "פרטי משלוח…",
+      "deliveringAnyway": "נשלח בכל זאת",
+      "phoneOrder": "הזמנה טלפונית",
+      "edited": "נערך",
+      "addressHeading": "כתובת",
+      "customerHeading": "לקוח",
+      "detailsMissing": "חסרים פרטים"
+    },
+    "payTotal": "תשלום {total}",
+    "tag": "משלוח",
+    "onItsWay": "בדרך אליכם",
+    "onItsWayLine": "ההזמנה שלכם בדרך!",
+    "deliveringTo": "משלוח אל",
+    "fullTime": "מלא",
+    "settings": {
+      "title": "משלוחים",
+      "switch": "משלוחים",
+      "switchHelp": "הלקוחות יוכלו לבחור משלוח, לא רק איסוף.",
+      "distance": "מרחק משלוח",
+      "unit": "{unit, select, km {ק״מ} other {מיילים}}",
+      "distanceHelp": "בקו אווירי מהמקום שבו אתם מוכרים. בנסיעה זה בדרך כלל קצת יותר.",
+      "charge": "דמי משלוח",
+      "chargeHelp": "הזינו 0 למשלוח חינם.",
+      "phoneChargeQ": "דמי משלוח שונים להזמנות טלפוניות?",
+      "phoneChargeQHelp": "להזמנות שאתם מקבלים ב“הוספת הזמנה”.",
+      "phoneCharge": "דמי משלוח להזמנה טלפונית",
+      "phoneChargeHelp": "הזינו 0 ללא תשלום.",
+      "freeFrom": "משלוח חינם החל מ־",
+      "freeFromHelp": "הזמנות אוכל בסכום הזה ומעלה. השאירו ריק כדי לגבות תמיד.",
+      "minimum": "הזמנת מינימום",
+      "minimumHelp": "סכום האוכל לפני דמי המשלוח. השאירו ריק אם אין מינימום.",
+      "takes": "משך המשלוח בערך",
+      "mins": "{n} דק׳",
+      "takesHelp": "מתווסף לזמן המטבח כדי לחשב את שעת המשלוח.",
+      "maxPer30": "מקסימום משלוחים לכל 30 דקות",
+      "maxPer30Help": "נספר לפי חצאי שעה (18:00, 18:30…), כולל הזמנות טלפוניות. חצאי שעה מלאים לא מוצעים. השאירו ריק אם אין הגבלה.",
+      "cardWarning": "משלוח אונליין דורש תשלומי אשראי. עד אז, משלוחים רק בהזמנות טלפוניות.",
+      "setUpCard": "הגדרת תשלומי אשראי",
+      "turnOffConfirm": "יש לכם עוד {n} הזמנות משלוח פתוחות. לכבות בכל זאת?",
+      "turnOff": "כיבוי",
+      "cancel": "ביטול",
+      "save": "שמירה",
+      "saved": "נשמר",
+      "saveFailed": "השמירה נכשלה. נסו שוב.",
+      "invalid": "בדקו את הערך הזה.",
+      "eventOn": "פועל באירוע הזה",
+      "eventOff": "כבוי באירוע הזה",
+      "eventOffPickup": "כבוי באירוע הזה. האיסוף נשאר פתוח.",
+      "stillOpen": "{n} הזמנות משלוח עדיין פתוחות – הן ממשיכות.",
+      "notInCountryYet": "משלוחים עדיין לא זמינים במדינה שלכם."
+    },
+    "card": {
+      "word": "משלוח",
+      "arrives": "מגיע ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "מחוץ לאזור",
+      "notChecked": "לא נבדק",
+      "distance": "{unit, select, km {{n} ק״מ} other {{n} מייל}}",
+      "deliverTo": "לשלוח אל",
+      "outForDelivery": "יצא למשלוח",
+      "outToast": "הזמנה #{id} {paidToo, select, yes {שולמה ויצאה למשלוח} other {יצאה למשלוח}}",
+      "undoneNotOut": "בוטל — לא יצא למשלוח",
+      "markPaidAndOut": "סימון כשולם ויצא למשלוח",
+      "cashAndOut": "מזומן ויצא למשלוח",
+      "cardAndOut": "כרטיס ויצא למשלוח"
+    },
+    "ticket": {
+      "banner": "משלוח",
+      "readyDeliver": "מוכן {ready} - משלוח ~{time}",
+      "note": "הערה: {note}",
+      "tel": "טל׳ {phone}"
+    },
+    "email": {
+      "tag": "משלוח",
+      "around": "בסביבות {time}",
+      "deliveringTo": "משלוח אל {address}",
+      "onItsWaySubject": "הזמנה #{id} בדרך — {truck}",
+      "onItsWayHeading": "ההזמנה שלכם בדרך!",
+      "onItsWayTo": "אל {address}.",
+      "viewOrder": "צפייה בהזמנה",
+      "operatorTag": "משלוח",
+      "operatorTo": "לשלוח אל: {address}",
+      "operatorNote": "הערה: {note}",
+      "operatorTime": "מוכן {ready} · משלוח ~{time}"
+    },
+    "timeChosen": "✓ שעת משלוח: {time}",
+    "yourPostal": {
+      "postcode": "המיקוד שלכם",
+      "eircode": "ה־Eircode שלכם",
+      "zip": "המיקוד (ZIP) שלכם",
+      "postalCode": "המיקוד שלכם"
+    },
+    "yourAddress": "הכתובת שלכם",
+    "notFoundBy": {
+      "postcode": "לא מצאנו את המיקוד הזה.",
+      "eircode": "לא מצאנו את ה־Eircode הזה.",
+      "zip": "לא מצאנו את המיקוד (ZIP) הזה.",
+      "postalCode": "לא מצאנו את המיקוד הזה."
+    },
+    "notFoundAddress": "לא מצאנו את הכתובת הזו. בדקו אותה ונסו שוב.",
+    "unavailableAddress": "אי אפשר לבדוק כתובות כרגע. נסו שוב בקרוב.",
+    "outsideAddress": "מצטערים, אנחנו לא שולחים לכתובת הזו.",
+    "addressInside": "✓ אנחנו שולחים לכתובת הזו.",
+    "townLabel": {
+      "area": "עיר או יישוב",
+      "townOrArea": "יישוב או אזור",
+      "city": "עיר",
+      "suburb": "שכונה",
+      "townOrCity": "עיר או יישוב",
+      "district": "מחוז"
     }
   }
 }

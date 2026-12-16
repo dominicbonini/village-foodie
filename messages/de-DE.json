@@ -586,7 +586,8 @@
       "companyNumber": "Firmennr.",
       "registrationNumber": "Registernr.",
       "taxNumber": "{label}-Nr."
-    }
+    },
+    "delivery": "Liefergebühr"
   },
   "menuBadges": {
     "soldOut": "ausverkauft",
@@ -701,7 +702,18 @@
     "order_not_placed": "Leider konnten wir Ihre Bestellung nicht aufgeben. Es wurde kein Geld abgebucht.",
     "truck_not_taking_orders": "Dieser Foodtruck nimmt keine Bestellungen mehr an. Es wurde kein Geld abgebucht.",
     "category_closed_paying": "Leider wurde {category} geschlossen, während Sie bezahlt haben, daher konnten wir Ihre Bestellung nicht aufgeben. Es wurde kein Geld abgebucht.",
-    "pay_at_hatch_unavailable": "Dieser Foodtruck nimmt derzeit keine Online-Bestellungen mit Bezahlung bei Abholung an. Bitte bezahlen Sie mit Karte."
+    "pay_at_hatch_unavailable": "Dieser Foodtruck nimmt derzeit keine Online-Bestellungen mit Bezahlung bei Abholung an. Bitte bezahlen Sie mit Karte.",
+    "deal_pick_invalid": "Einige Optionen für {deal} sind nicht verfügbar. Bitte wählen Sie neu.",
+    "delivery_unavailable": "Lieferung ist für diese Bestellung nicht verfügbar. Sie können zur Abholung bestellen.",
+    "delivery_outside": "Leider liefern wir nicht nach {postcode}.",
+    "delivery_not_found": "Wir konnten diese Postleitzahl nicht finden.",
+    "delivery_lookup_down": "Wir können Postleitzahlen gerade nicht prüfen. Bitte versuchen Sie es gleich noch einmal.",
+    "delivery_minimum": "Für die Lieferung fehlen noch {amount}",
+    "delivery_window_full": "Diese Lieferzeit ist ausgebucht. Bitte wählen Sie eine andere Zeit.",
+    "delivery_details": "Bitte geben Sie Ihre Adresse und Telefonnummer an.",
+    "delivery_outside_address": "Leider liefern wir nicht an diese Adresse.",
+    "delivery_address_not_found": "Wir konnten diese Adresse nicht finden. Prüfen Sie sie und versuchen Sie es erneut.",
+    "delivery_lookup_down_address": "Wir können Adressen gerade nicht prüfen. Bitte versuchen Sie es gleich noch einmal."
   },
   "deals": {
     "back": "← Zurück",
@@ -718,7 +730,13 @@
     "backButton": "Zurück",
     "cancel": "Abbrechen",
     "chooseRequired": "Pflichtoptionen wählen",
-    "apply": "Menü übernehmen · {amount}"
+    "apply": "Menü übernehmen · {amount}",
+    "slotProgress": "{x} von {n}",
+    "choosePick": "Auswahl {i} von {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Inklusive",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Hallo 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Gib einen Namen für das Event ein} times {Gib Beginn und Ende ein} end {Das Ende muss nach dem Beginn liegen} van {Wähle einen Wagen} date {Hier erstellte Events gelten nur für heute} other {Prüfe die Angaben zum Event}}",
     "event_overlaps": "Das überschneidet sich heute mit einem anderen Event.",
     "order_finished_edit": "Diese Bestellung ist abgeschlossen und kann nicht mehr geändert werden.",
-    "order_finished_cancel": "Diese Bestellung ist abgeschlossen und kann nicht mehr storniert werden."
+    "order_finished_cancel": "Diese Bestellung ist abgeschlossen und kann nicht mehr storniert werden.",
+    "deal_pick_invalid": "Einige Optionen für {deal} sind nicht verfügbar. Wählen Sie neu.",
+    "delivery_unavailable": "Lieferung ist für dieses Event nicht aktiviert.",
+    "delivery_window_full": "Diese halbe Stunde ist für Lieferungen ausgebucht. Wählen Sie eine andere Zeit.",
+    "delivery_details": "Geben Sie Name, Telefonnummer und Adresse ein und prüfen Sie die Postleitzahl.",
+    "delivery_no_time": "Bei diesem Event ist keine Lieferzeit mehr frei. Wählen Sie eine Zeit.",
+    "delivery_outside_address": "Diese Adresse liegt außerhalb Ihres Liefergebiets. Setzen Sie das Häkchen bei „Trotzdem liefern“, um die Bestellung anzunehmen.",
+    "delivery_address_not_found": "Adresse nicht gefunden. Prüfen Sie sie oder setzen Sie das Häkchen bei „Trotzdem liefern“, um die Bestellung anzunehmen."
   },
   "kitchenModals": {
     "close": "Schließen",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · {free} frei",
       "windowShort": "{start}–{end} · {cat} · {free} frei, braucht {share}",
       "kitchen": "Ihre Küche bereitet bis zu {cap} Artikel gleichzeitig zu. Zwischen {start} und {end} sind bereits {existing} in Zubereitung, und diese Bestellung braucht {add} weitere.",
-      "beforeOpen": "Die Zubereitung von {cat} für {slot} müsste vor Beginn Ihres Events starten."
+      "beforeOpen": "Die Zubereitung von {cat} für {slot} müsste vor Beginn Ihres Events starten.",
+      "tooSoon": "Für {slot} ist es zu spät, mit der Zubereitung von {cat} zu beginnen."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Menü speichern",
     "emptyBody": "Erstellen Sie ein Spar-Menü wie „Mittagsmenü – beliebige Pizza + Getränk + Dip für {price}“",
     "manualHelp": "Dieses Menü erscheint nur bei Events, wenn Sie es im Tab „Termine“ aktivieren.",
-    "saving": "Wird gespeichert…"
+    "saving": "Wird gespeichert…",
+    "howMany": "Anzahl",
+    "slotPanelTitle": "Bestandteil {n} – was steht zur Auswahl?",
+    "slotPanelHelp": "Wählen Sie eine ganze Kategorie oder öffnen Sie sie, um Unterkategorien oder einzelne Artikel auszuwählen.",
+    "all": "alle",
+    "showsAs": "Anzeige: {label}",
+    "done": "Fertig",
+    "summary": "{n, plural, one {Kunden wählen {count} Artikel: {parts}} other {Kunden wählen {count} Artikel: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Kunden wählen {count} Artikel und erhalten {inc} inklusive: {parts} · {included} inklusive} other {Kunden wählen {count} Artikel und erhalten {inc} inklusive: {parts} · {included} inklusive}}",
+    "summaryAllIncluded": "{n, plural, one {Kunden erhalten {count} Artikel inklusive: {included}} other {Kunden erhalten {count} Artikel inklusive: {included}}}",
+    "items": "{n, plural, one {{count} Artikel} other {{count} Artikel}}",
+    "close": "Schließen",
+    "fewer": "Weniger",
+    "more": "Mehr"
   },
   "eventTypes": {
     "title": "Eventtypen",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Wählen Sie eine Kategorie",
       "itemAdded": "Artikel hinzugefügt",
       "itemRemoved": "Artikel entfernt",
-      "categoryOrderUpdated": "Reihenfolge der Kategorien aktualisiert"
+      "categoryOrderUpdated": "Reihenfolge der Kategorien aktualisiert",
+      "itemOrderUpdated": "Reihenfolge der Artikel aktualisiert"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# Artikel ist} other {# Artikel sind}} für Kunden nicht sichtbar",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Digitale Stempelkarten"
+      },
+      "delivery": {
+        "name": "Lieferbestellungen"
       }
     },
     "cardRegionOnline": "{region} (Standardkarten)",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Die Dokumentenverwaltung",
         "many": "no"
+      },
+      "delivery": {
+        "name": "Die Lieferung",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Automatische Antworten auf WhatsApp-Anfragen zu Ihrer Speisekarte und Ihren Terminen.",
       "messenger_instagram_replies": "Wie die automatischen WhatsApp-Antworten, nur für Anfragen über Messenger und Instagram.",
       "sms_order_alerts": "Kunden automatisch per SMS benachrichtigen, wenn ihre Bestellung fertig ist.",
-      "loyalty_stamp_cards": "Belohnen Sie Stammkunden mit digitalen Stempelkarten – Stempel werden automatisch gesammelt und eingelöst."
+      "loyalty_stamp_cards": "Belohnen Sie Stammkunden mit digitalen Stempelkarten – Stempel werden automatisch gesammelt und eingelöst.",
+      "delivery": "Liefere an Kunden in der Nähe. Du legst Lieferradius, Liefergebühr und Mindestbestellwert selbst fest."
     },
     "metaTitle": "Tarife & Funktionen im Vergleich – HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "„{quote}“"
+    }
+  },
+  "delivery": {
+    "pickup": "Abholung",
+    "orDelivery": "oder Lieferung",
+    "delivery": "Lieferung",
+    "sheetTitle": "Abholung oder Lieferung",
+    "yourPostcode": "Ihre Postleitzahl",
+    "check": "Prüfen",
+    "checking": "Wird geprüft…",
+    "done": "Fertig",
+    "available": "✓ Lieferung möglich",
+    "feeFreeFrom": "{fee} Liefergebühr · kostenlos ab {freeFrom}",
+    "fee": "{fee} Liefergebühr",
+    "freeDelivery": "Kostenlose Lieferung",
+    "minimum": "Mindestbestellwert {amount}",
+    "cardPayment": "Kartenzahlung",
+    "outside": "Leider liefern wir nicht nach {postcode}.",
+    "pickupInstead": "Stattdessen zur Abholung bestellen",
+    "notFound": "Wir konnten diese Postleitzahl nicht finden.",
+    "unavailable": "Wir können Postleitzahlen gerade nicht prüfen. Bitte versuchen Sie es gleich noch einmal.",
+    "noDeliveryToday": "Heute keine Lieferung.",
+    "addForMinimum": "Für die Lieferung fehlen noch {amount}",
+    "addForFree": "Noch {amount} bis zur kostenlosen Lieferung",
+    "switchToDelivery": "Auf Lieferung umstellen",
+    "food": "Essen",
+    "free": "Kostenlos",
+    "total": "Gesamt",
+    "deliveryTime": "Lieferzeit",
+    "asap": "Schnellstmöglich",
+    "around": "Gegen {time}",
+    "chooseTime": "Zeit wählen",
+    "orLater": "{time} oder später",
+    "deliveryAddress": "Lieferadresse",
+    "change": "Ändern",
+    "street": "Straße und Hausnummer",
+    "gbStreet": "Straße und Hausname oder -nummer",
+    "flat": "Wohnung oder Gebäude",
+    "gbFlat": "Wohnung, Gebäude oder Sonstiges",
+    "optional": "optional",
+    "town": "Ort",
+    "driverNote": "Hinweis für den Fahrer",
+    "driverNotePlaceholder": "z. B. Bitte an der Seitentür klingeln",
+    "phone": {
+      "pickup": "Abholung",
+      "delivery": "Lieferung",
+      "feeRow": "Lieferung {fee}",
+      "feeFree": "Lieferung kostenlos",
+      "phone": "Telefonnummer",
+      "postcode": "Postleitzahl",
+      "check": "Prüfen",
+      "inArea": "✓ Im Liefergebiet · {distance}",
+      "outside": "{distance} – außerhalb Ihres Gebiets von {radius}",
+      "deliverAnyway": "Trotzdem liefern",
+      "notFound": "Postleitzahl nicht gefunden – bitte prüfen",
+      "lookupDown": "Postleitzahl konnte nicht geprüft werden",
+      "street": "Straße und Hausnummer",
+      "flat": "Wohnung — optional",
+      "town": "Ort",
+      "driverNote": "Hinweis für den Fahrer",
+      "addEmailNotes": "+ E-Mail / Notizen hinzufügen",
+      "readyLine": "⚡ ~{n} Min. · Lieferung gegen {time}",
+      "windowFull": "Ausgebucht",
+      "name": "Kundenname",
+      "windowFullTitle": "Halbe Stunde ab {time} für Lieferungen ausgebucht",
+      "windowFullLine": "{n, plural, one {# Lieferung ist} other {# Lieferungen sind}} in dieser halben Stunde schon fällig.",
+      "windowFullConfirm": "Die halbe Stunde ab {time} ist für Lieferungen ausgebucht. Trotzdem verschieben?",
+      "notFoundBy": {
+        "postcode": "Postleitzahl nicht gefunden – bitte prüfen",
+        "eircode": "Eircode nicht gefunden – bitte prüfen",
+        "zip": "ZIP-Code nicht gefunden – bitte prüfen",
+        "postalCode": "Postleitzahl nicht gefunden – bitte prüfen"
+      },
+      "lookupDownBy": {
+        "postcode": "Postleitzahl konnte nicht geprüft werden",
+        "eircode": "Eircode konnte nicht geprüft werden",
+        "zip": "ZIP-Code konnte nicht geprüft werden",
+        "postalCode": "Postleitzahl konnte nicht geprüft werden"
+      },
+      "addressNotFound": "Adresse nicht gefunden – bitte prüfen",
+      "addressLookupDown": "Adresse konnte nicht geprüft werden",
+      "details": "Lieferangaben",
+      "detailsPrompt": "Lieferangaben…",
+      "deliveringAnyway": "Wird trotzdem geliefert",
+      "phoneOrder": "Telefonbestellung",
+      "edited": "geändert",
+      "addressHeading": "Adresse",
+      "customerHeading": "Kunde",
+      "detailsMissing": "Angaben fehlen"
+    },
+    "payTotal": "{total} bezahlen",
+    "tag": "LIEFERUNG",
+    "onItsWay": "Unterwegs",
+    "onItsWayLine": "Ihre Bestellung ist unterwegs!",
+    "deliveringTo": "LIEFERUNG AN",
+    "fullTime": "Ausgebucht",
+    "settings": {
+      "title": "Lieferung",
+      "switch": "Lieferung",
+      "switchHelp": "Kunden können neben der Abholung auch Lieferung wählen.",
+      "distance": "Lieferradius",
+      "unit": "{unit, select, km {km} other {Meilen}}",
+      "distanceHelp": "Luftlinie ab Ihrem Standort. Mit dem Auto ist es meist etwas weiter.",
+      "charge": "Liefergebühr",
+      "chargeHelp": "Geben Sie 0 für kostenlose Lieferung ein.",
+      "phoneChargeQ": "Andere Liefergebühr für Telefonbestellungen?",
+      "phoneChargeQHelp": "Für Bestellungen, die Sie unter „Neue Bestellung“ aufnehmen.",
+      "phoneCharge": "Liefergebühr für Telefonbestellungen",
+      "phoneChargeHelp": "Geben Sie 0 für kostenlos ein.",
+      "freeFrom": "Kostenlose Lieferung ab",
+      "freeFromHelp": "Bestellungen ab diesem Essensbetrag. Leer lassen, um immer eine Gebühr zu berechnen.",
+      "minimum": "Mindestbestellwert",
+      "minimumHelp": "Essensbetrag vor der Liefergebühr. Leer lassen, wenn es keinen Mindestbestellwert gibt.",
+      "takes": "Lieferung dauert etwa",
+      "mins": "{n} Min.",
+      "takesHelp": "Wird zu Ihrer Küchenzeit addiert, um die Lieferzeit zu ergeben.",
+      "maxPer30": "Maximale Lieferungen pro 30 Minuten",
+      "maxPer30Help": "Gezählt pro halbe Stunde (18:00, 18:30 …), Telefonbestellungen eingeschlossen. Ausgebuchte halbe Stunden werden nicht angeboten. Leer lassen für kein Limit.",
+      "cardWarning": "Online-Lieferung erfordert Kartenzahlungen. Bis dahin gibt es Lieferung nur für Telefonbestellungen.",
+      "setUpCard": "Kartenzahlung einrichten",
+      "turnOffConfirm": "Sie haben noch {n} offene Lieferbestellungen. Trotzdem ausschalten?",
+      "turnOff": "Ausschalten",
+      "cancel": "Abbrechen",
+      "save": "Speichern",
+      "saved": "Gespeichert",
+      "saveFailed": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut.",
+      "invalid": "Prüfen Sie diesen Wert.",
+      "eventOn": "Für dieses Event an",
+      "eventOff": "Für dieses Event aus",
+      "eventOffPickup": "Für dieses Event aus. Abholung bleibt möglich.",
+      "stillOpen": "{n} Lieferbestellungen noch offen – sie laufen weiter.",
+      "notInCountryYet": "Lieferung ist in Ihrem Land noch nicht verfügbar."
+    },
+    "card": {
+      "word": "LIEFERUNG",
+      "arrives": "Ankunft ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "außerhalb des Gebiets",
+      "notChecked": "nicht geprüft",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "LIEFERN AN",
+      "outForDelivery": "In Zustellung",
+      "outToast": "Bestellung #{id} {paidToo, select, yes {bezahlt und in Zustellung} other {in Zustellung}}",
+      "undoneNotOut": "Rückgängig gemacht – nicht in Zustellung",
+      "markPaidAndOut": "Bezahlt & in Zustellung",
+      "cashAndOut": "Bar & in Zustellung",
+      "cardAndOut": "Karte & in Zustellung"
+    },
+    "ticket": {
+      "banner": "LIEFERUNG",
+      "readyDeliver": "Fertig {ready} - Liefern ~{time}",
+      "note": "HINWEIS: {note}",
+      "tel": "Tel. {phone}"
+    },
+    "email": {
+      "tag": "LIEFERUNG",
+      "around": "Gegen {time}",
+      "deliveringTo": "Lieferung an {address}",
+      "onItsWaySubject": "Bestellung #{id} ist unterwegs — {truck}",
+      "onItsWayHeading": "Ihre Bestellung ist unterwegs!",
+      "onItsWayTo": "An {address}.",
+      "viewOrder": "Bestellung ansehen",
+      "operatorTag": "LIEFERUNG",
+      "operatorTo": "Liefern an: {address}",
+      "operatorNote": "Hinweis: {note}",
+      "operatorTime": "Fertig {ready} · Liefern ~{time}"
+    },
+    "timeChosen": "✓ Lieferzeit: {time}",
+    "yourPostal": {
+      "postcode": "Ihre Postleitzahl",
+      "eircode": "Ihr Eircode",
+      "zip": "Ihr ZIP-Code",
+      "postalCode": "Ihre Postleitzahl"
+    },
+    "yourAddress": "Ihre Adresse",
+    "notFoundBy": {
+      "postcode": "Wir konnten diese Postleitzahl nicht finden.",
+      "eircode": "Wir konnten diesen Eircode nicht finden.",
+      "zip": "Wir konnten diesen ZIP-Code nicht finden.",
+      "postalCode": "Wir konnten diese Postleitzahl nicht finden."
+    },
+    "notFoundAddress": "Wir konnten diese Adresse nicht finden. Prüfen Sie sie und versuchen Sie es erneut.",
+    "unavailableAddress": "Wir können Adressen gerade nicht prüfen. Bitte versuchen Sie es gleich noch einmal.",
+    "outsideAddress": "Leider liefern wir nicht an diese Adresse.",
+    "addressInside": "✓ Wir liefern an diese Adresse.",
+    "townLabel": {
+      "area": "Ort",
+      "townOrArea": "Ort oder Gegend",
+      "city": "Stadt",
+      "suburb": "Stadtteil",
+      "townOrCity": "Stadt oder Gemeinde",
+      "district": "Bezirk"
     }
   }
 }

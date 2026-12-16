@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Legg til et navn på arrangementet} times {Legg til start- og sluttid} end {Sluttiden må være etter starten} van {Velg en vogn} date {Arrangementer opprettet her gjelder bare i dag} other {Sjekk opplysningene}}",
   "event_overlaps": "Dette overlapper et annet arrangement i dag.",
   "order_finished_edit": "Denne bestillingen er avsluttet, så den kan ikke endres.",
-  "order_finished_cancel": "Denne bestillingen er avsluttet, så den kan ikke kanselleres."
+  "order_finished_cancel": "Denne bestillingen er avsluttet, så den kan ikke kanselleres.",
+  "deal_pick_invalid": "Noen valg for {deal} er ikke tilgjengelige. Velg på nytt.",
+  "delivery_unavailable": "Levering er ikke slått på for dette arrangementet.",
+  "delivery_window_full": "Den halvtimen er full for leveringer. Velg et annet tidspunkt.",
+  "delivery_details": "Fyll inn navn, telefonnummer og adresse, og sjekk postnummeret.",
+  "delivery_no_time": "Det er ingen leveringstidspunkter igjen på dette arrangementet. Velg et tidspunkt.",
+  "delivery_outside_address": "Adressen er utenfor leveringsområdet ditt. Huk av for «Lever likevel» for å ta imot bestillingen.",
+  "delivery_address_not_found": "Fant ikke adressen. Sjekk den, eller huk av for «Lever likevel» for å ta imot bestillingen."
 }

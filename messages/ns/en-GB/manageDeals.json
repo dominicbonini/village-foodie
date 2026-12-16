@@ -40,5 +40,18 @@
   "save": "Save deal",
   "emptyBody": "Create a bundle deal like “Lunch Deal — any pizza + drink + dip for {price}”",
   "manualHelp": "This deal won’t appear on events unless you enable it in the Schedule tab.",
-  "saving": "Saving…"
+  "saving": "Saving…",
+  "howMany": "How many",
+  "slotPanelTitle": "Slot {n} – what can they choose?",
+  "slotPanelHelp": "Tick a whole category, or open it to pick sub-categories or single items.",
+  "all": "all",
+  "showsAs": "Shows as: {label}",
+  "done": "Done",
+  "summary": "{n, plural, one {Customers choose {count} item: {parts}} other {Customers choose {count} items: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Customers choose {count} item and get {inc} included: {parts} · {included} included} other {Customers choose {count} items and get {inc} included: {parts} · {included} included}}",
+  "summaryAllIncluded": "{n, plural, one {Customers get {count} item included: {included}} other {Customers get {count} items included: {included}}}",
+  "items": "{n, plural, one {{count} item} other {{count} items}}",
+  "close": "Close",
+  "fewer": "Fewer",
+  "more": "More"
 }

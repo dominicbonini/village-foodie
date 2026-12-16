@@ -13,5 +13,11 @@
   "backButton": "Tilbage",
   "cancel": "Annuller",
   "chooseRequired": "Vælg de obligatoriske muligheder",
-  "apply": "Vælg menu · {amount}"
+  "apply": "Vælg menu · {amount}",
+  "slotProgress": "{x} af {n}",
+  "choosePick": "Vælg {i} af {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Inkluderet",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

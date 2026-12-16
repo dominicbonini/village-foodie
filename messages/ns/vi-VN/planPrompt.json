@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Giấy tờ",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "Giao hàng",
+      "many": "no"
     }
   }
 }

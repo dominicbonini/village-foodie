@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} ta boʻsh",
     "windowShort": "{start}–{end} · {cat} · {free} ta boʻsh, kerak: {share}",
     "kitchen": "Oshxonangiz bir vaqtda koʻpi bilan {cap} ta taom tayyorlaydi. {start}–{end} oraligʻida u allaqachon {existing} ta taom tayyorlamoqda, bu buyurtma esa yana {add} ta talab qiladi.",
-    "beforeOpen": "{cat}: {slot} vaqtiga ulgurish uchun tayyorlashni tadbir ochilishidan oldin boshlash kerak boʻladi."
+    "beforeOpen": "{cat}: {slot} vaqtiga ulgurish uchun tayyorlashni tadbir ochilishidan oldin boshlash kerak boʻladi.",
+    "tooSoon": "{cat}: {slot} vaqtiga tayyorlashni boshlash uchun endi kech."
   }
 }

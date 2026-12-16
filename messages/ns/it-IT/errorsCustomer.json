@@ -34,5 +34,16 @@
   "order_not_placed": "Spiacenti, non è stato possibile inviare il tuo ordine. Non ti è stato addebitato nulla.",
   "truck_not_taking_orders": "Questo food truck non accetta più ordini. Non ti è stato addebitato nulla.",
   "category_closed_paying": "Spiacenti, mentre pagavi la categoria {category} ha chiuso, quindi non è stato possibile inviare l’ordine. Non ti è stato addebitato nulla.",
-  "pay_at_hatch_unavailable": "Al momento questo food truck non accetta ordini online con pagamento al ritiro. Paga con carta."
+  "pay_at_hatch_unavailable": "Al momento questo food truck non accetta ordini online con pagamento al ritiro. Paga con carta.",
+  "deal_pick_invalid": "Alcune scelte di {deal} non sono disponibili: scegli di nuovo.",
+  "delivery_unavailable": "La consegna non è disponibile per questo ordine. Puoi ordinare con ritiro.",
+  "delivery_outside": "Spiacenti, non consegniamo al CAP {postcode}.",
+  "delivery_not_found": "Non abbiamo trovato questo CAP.",
+  "delivery_lookup_down": "Al momento non possiamo verificare i CAP. Riprova tra poco.",
+  "delivery_minimum": "Aggiungi altri {amount} per la consegna",
+  "delivery_window_full": "Questo orario di consegna è al completo. Scegli un altro orario.",
+  "delivery_details": "Inserisci il tuo indirizzo e il numero di telefono.",
+  "delivery_outside_address": "Spiacenti, non consegniamo a questo indirizzo.",
+  "delivery_address_not_found": "Non abbiamo trovato questo indirizzo. Controllalo e riprova.",
+  "delivery_lookup_down_address": "Al momento non possiamo verificare gli indirizzi. Riprova tra poco."
 }

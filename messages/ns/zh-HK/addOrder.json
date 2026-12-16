@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · 尚有 {free} 個空位",
     "windowShort": "{start}–{end} · {cat} · 尚有 {free} 個空位，需要 {share} 個",
     "kitchen": "你的廚房每次最多製作 {cap} 件食品。{start} 至 {end} 期間已在製作 {existing} 件，而此訂單還需要 {add} 件。",
-    "beforeOpen": "{slot} 的{cat}須在活動開始前便開始製作。"
+    "beforeOpen": "{slot} 的{cat}須在活動開始前便開始製作。",
+    "tooSoon": "{slot} 的{cat}已來不及開始製作。"
   }
 }

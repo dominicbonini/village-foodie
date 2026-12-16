@@ -13,5 +13,11 @@
   "backButton": "Takaisin",
   "cancel": "Peruuta",
   "chooseRequired": "Tee pakolliset valinnat",
-  "apply": "Lisää ateria · {amount}"
+  "apply": "Lisää ateria · {amount}",
+  "slotProgress": "{x}/{n}",
+  "choosePick": "Valitse {i}/{n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Sisältyy",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

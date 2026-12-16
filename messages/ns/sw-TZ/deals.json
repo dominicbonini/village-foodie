@@ -13,5 +13,11 @@
   "backButton": "Rudi",
   "cancel": "Ghairi",
   "chooseRequired": "Chagua machaguo ya lazima",
-  "apply": "Tumia ofa ya mlo · {amount}"
+  "apply": "Tumia ofa ya mlo · {amount}",
+  "slotProgress": "{x} kati ya {n}",
+  "choosePick": "Chagua {i} kati ya {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Imejumuishwa",
+  "qtyLabel": "{label}: {qty}",
+  "subLabel": "{category} › {sub}"
 }

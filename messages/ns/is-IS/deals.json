@@ -13,5 +13,11 @@
   "backButton": "Til baka",
   "cancel": "Hætta við",
   "chooseRequired": "Veldu nauðsynlega valkosti",
-  "apply": "Nota tilboð · {amount}"
+  "apply": "Nota tilboð · {amount}",
+  "slotProgress": "{x} af {n}",
+  "choosePick": "Veldu {i} af {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Innifalið",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

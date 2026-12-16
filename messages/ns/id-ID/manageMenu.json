@@ -25,7 +25,8 @@
     "chooseCategory": "Pilih kategori",
     "itemAdded": "Item ditambahkan",
     "itemRemoved": "Item dihapus",
-    "categoryOrderUpdated": "Urutan kategori diperbarui"
+    "categoryOrderUpdated": "Urutan kategori diperbarui",
+    "itemOrderUpdated": "Urutan item diperbarui"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# item} other {# item}} tidak terlihat oleh pelanggan",

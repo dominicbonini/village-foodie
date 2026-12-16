@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Lisää tapahtuman nimi} times {Lisää alkamis- ja päättymisaika} end {Päättymisajan on oltava alkamisen jälkeen} van {Valitse auto} date {Täällä luodut tapahtumat ovat vain tälle päivälle} other {Tarkista tapahtuman tiedot}}",
   "event_overlaps": "Tämä menee päällekkäin toisen tämänpäiväisen tapahtuman kanssa.",
   "order_finished_edit": "Tämä tilaus on päättynyt, joten sitä ei voi muuttaa.",
-  "order_finished_cancel": "Tämä tilaus on päättynyt, joten sitä ei voi perua."
+  "order_finished_cancel": "Tämä tilaus on päättynyt, joten sitä ei voi perua.",
+  "deal_pick_invalid": "{deal}: osa valinnoista ei ole saatavilla. Valitse uudelleen.",
+  "delivery_unavailable": "Kotiinkuljetus ei ole käytössä tässä tapahtumassa.",
+  "delivery_window_full": "Tämä puolen tunnin jakso on täynnä kotiinkuljetuksia. Valitse toinen aika.",
+  "delivery_details": "Lisää nimi, puhelinnumero ja osoite ja tarkista postinumero.",
+  "delivery_no_time": "Tässä tapahtumassa ei ole enää toimitusaikoja jäljellä. Valitse aika.",
+  "delivery_outside_address": "Osoite on toimitusalueesi ulkopuolella. Valitse ”Toimita silti”, niin voit ottaa tilauksen vastaan.",
+  "delivery_address_not_found": "Osoitetta ei löytynyt. Tarkista se tai valitse ”Toimita silti”, niin voit ottaa tilauksen vastaan."
 }

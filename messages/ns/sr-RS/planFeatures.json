@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Digitalne kartice lojalnosti sa pečatima"
+    },
+    "delivery": {
+      "name": "Porudžbine sa dostavom"
     }
   },
   "cardRegionOnline": "standardne {region}",

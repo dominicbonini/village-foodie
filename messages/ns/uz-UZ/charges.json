@@ -15,5 +15,6 @@
     "companyNumber": "Kompaniya raqami",
     "registrationNumber": "Roʻyxatdan oʻtish raqami",
     "taxNumber": "{label} raqami"
-  }
+  },
+  "delivery": "Yetkazib berish narxi"
 }

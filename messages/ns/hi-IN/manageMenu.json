@@ -25,7 +25,8 @@
     "chooseCategory": "कैटेगरी चुनें",
     "itemAdded": "आइटम जोड़ दिया गया",
     "itemRemoved": "आइटम हटा दिया गया",
-    "categoryOrderUpdated": "कैटेगरी का क्रम अपडेट हो गया"
+    "categoryOrderUpdated": "कैटेगरी का क्रम अपडेट हो गया",
+    "itemOrderUpdated": "आइटम का क्रम अपडेट हो गया"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# आइटम ग्राहकों को नहीं दिख रहा} other {# आइटम ग्राहकों को नहीं दिख रहे}}",

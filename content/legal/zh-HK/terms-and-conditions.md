@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # 服務條款
 
 **最後更新:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ HatchGrab 是讓美食車經營者接收及管理訂單的軟件。Village Foodi
 - 閣下不得複製、反向工程、轉售或以貼牌方式提供本服務，亦不得利用本服務建立競爭產品。
 - 本公司可使用有關本服務使用情況的匿名化、彙總資料，以運作及改善本服務。該等資料永不會識別閣下或閣下的顧客。
 - 未經事先詢問閣下，本公司不會在推廣中使用閣下的營業名稱或標誌。如本公司希望介紹閣下，本公司會聯絡閣下徵求許可，而閣下可自由拒絕，或於其後撤回許可。
+- HatchGrab 使用 Google 地圖的功能及內容，以核查英國以外的送餐地址。有關使用受 [Google 地圖服務條款](https://maps.google.com/help/terms_maps/) 及 [Google 私隱權政策](https://policies.google.com/privacy) 規限。
 
 ---
 

@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Automatické odpovědi na dotazy přes WhatsApp k vašemu jídelnímu lístku a rozpisu.",
     "messenger_instagram_replies": "Totéž co automatické odpovědi na WhatsAppu, pro dotazy přes Messenger a Instagram.",
     "sms_order_alerts": "Automaticky pošlete zákazníkům SMS, když je jejich objednávka hotová.",
-    "loyalty_stamp_cards": "Odměňte stálé zákazníky digitálními věrnostními kartami s razítky — sbírají se i uplatňují automaticky."
+    "loyalty_stamp_cards": "Odměňte stálé zákazníky digitálními věrnostními kartami s razítky — sbírají se i uplatňují automaticky.",
+    "delivery": "Doručujte zákazníkům v okolí. Vzdálenost, poplatek za doručení i minimální objednávku si určíte sami."
   },
   "metaTitle": "Srovnání tarifů a funkcí — HatchGrab {country}"
 }

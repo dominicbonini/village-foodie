@@ -25,7 +25,8 @@
     "chooseCategory": "カテゴリを選択してください",
     "itemAdded": "商品を追加しました",
     "itemRemoved": "商品を削除しました",
-    "categoryOrderUpdated": "カテゴリの順番を更新しました"
+    "categoryOrderUpdated": "カテゴリの順番を更新しました",
+    "itemOrderUpdated": "商品の順番を更新しました"
   },
   "hiddenNotice": {
     "title": "{count, plural, other {#点の商品}}がお客様に表示されていません",

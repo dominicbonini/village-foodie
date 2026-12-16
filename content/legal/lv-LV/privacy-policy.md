@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Privātuma politika
 
 **Pēdējoreiz atjaunināts:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Kad jūs veicat pasūtījumu busiņa pasūtīšanas lapā, mēs vācam un nododa
 
 - Jūsu vārdu.
 - Jūsu e-pasta adresi, ja to norādāt, lai busiņš varētu nosūtīt jums apstiprinājumu un paziņot, ka jūsu pasūtījums ir gatavs.
-- Jūsu tālruņa numuru, ja to norādāt.
-- Jūsu pasūtījumu: preces, jebkādas piezīmes vai informāciju par alerģijām, ko pievienojat, saņemšanas laiku un summu.
+- Jūsu tālruņa numuru, ja to norādāt. Piegādes pasūtījumam tālruņa numurs ir nepieciešams.
+- Piegādes pasūtījumam: jūsu piegādes adresi un jebkādu piezīmi autovadītājam.
+- Jūsu pasūtījumu: preces, jebkādas piezīmes vai informāciju par alerģijām, ko pievienojat, saņemšanas vai piegādes laiku un summu.
 
 **Mēs nepārdodam šos datus, neizmantojam tos savam mārketingam un nekopīgojam tos ar citiem busiņiem.** Mēs tos izmantojam tikai, lai sniegtu pasūtīšanas pakalpojumu busiņam, no kura jūs pasūtījāt.
 
 Busiņš nosaka, cik ilgi glabāt jūsu datus un kā ar jums sazināties pēc tam. Uz to attiecas paša busiņa privātuma prakse. Ja neesat pārliecināts, kas ir šis busiņš, sazinieties ar mums, rakstot uz privacy@hatchgrab.com, un mēs jūs pie tā novirzīsim.
 
 **Piezīmes par alerģijām un uzturu.** Mēs tās kopā ar jūsu pasūtījumu nododam busiņam un neizmantojam nekam citam. Mēs tās kopā ar jūsu vārdu un kontaktinformāciju dzēšam 12 mēnešus pēc pasūtījuma (skatiet 7. sadaļu).
+
+**Piegādes adreses.** Lai pārbaudītu, vai busiņš piegādā līdz jums, mēs nosūtām jūsu ievadīto pasta indeksu vai adresi — un neko citu par jums — meklēšanas pakalpojumam: Apvienotajā Karalistē uz postcodes.io, citur uz Google. Tā atgriezto atrašanās vietu mēs izmantojam tikai, lai noteiktu, vai atrodaties busiņa piegādes zonā.
 
 **Informācija par alergēniem.** Ja busiņš publicē informāciju par alergēniem, mēs parādām to, ko busiņš ir apstiprinājis. Mēs to neatkarīgi nepārbaudām. Par nopietnu alerģiju vienmēr pastāstiet tieši busiņam.
 
@@ -133,6 +136,8 @@ Mēs izmantojam nelielu skaitu pakalpojumu sniedzēju, no kuriem katrs apstrād�
 | Apple un Google | Pašpiegādes paziņojumu piegāde uz jūsu ierīci | Amerikas Savienotās Valstis |
 | Meta (WhatsApp) | WhatsApp ziņojumu pārsūtīšana starp jūsu klientiem un jūsu uzņēmuma numuru | Amerikas Savienotās Valstis |
 | Stripe | Maksājumu pieņemšana no jūsu klientiem un to nodošana jums | Amerikas Savienotās Valstis |
+| postcodes.io (Ideal Postcodes) | Pasta indeksa atrašanās vietas noteikšana, lai pārbaudītu, vai busiņš tur piegādā (tikai pasta indekss) | Apvienotā Karaliste / Eiropas Savienība |
+| Google (Geocoding) | Piegādes pasta indeksa vai adreses atrašanās vietas noteikšana ārpus Apvienotās Karalistes (tikai pasta indekss vai adrese) | Amerikas Savienotās Valstis |
 | Anthropic (Claude) | Jūsu mums sūtīto ziņojumu tulkošana un palīdzība mūsu atbilžu sagatavošanā | Amerikas Savienotās Valstis |
 | Namecheap | Mūsu e-pasta pastkastes | Amerikas Savienotās Valstis |
 
@@ -140,7 +145,7 @@ Mēs varam izpaust datus arī tad, ja to no mums prasa tiesību akti, vai lai ce
 
 **Mēs nepārdodam personas datus un nekopīgojam tos reklāmas nolūkos.**
 
-**Starptautiska nosūtīšana.** Jūsu konta dati un pasūtījumu dati tiek glabāti un apstrādāti Apvienotajā Karalistē. Dažas darbības tiek veiktas ārpus tās: ēdienkaršu satura iegūšana un WhatsApp automātiskās atbildes, kurās tiek izmantots Google pakalpojums Amerikas Savienotajās Valstīs; WhatsApp ziņojumu piegāde, ko veic Meta Amerikas Savienotajās Valstīs; maksājumi, ko apstrādā Stripe Amerikas Savienotajās Valstīs; pašpiegādes paziņojumi, ko piegādā Apple un Google Amerikas Savienotajās Valstīs; ziņojumu tulkošana un atbilžu sagatavošana, kurās tiek izmantots Anthropic Amerikas Savienotajās Valstīs; un mūsu e-pasta pastkastes, ko uztur Namecheap Amerikas Savienotajās Valstīs. Ja dati tiek nosūtīti ārpus Apvienotās Karalistes, nosūtīšanu aptver Apvienotās Karalistes noteikumi par aizsardzības līmeņa pietiekamību vai International Data Transfer Agreement (Starptautiskās datu nosūtīšanas līgums) vai Addendum (papildinājums), un, ja to prasa jūsu valsts tiesību akti, arī garantija, ko atzīst šie tiesību akti. Jūs varat lūgt mums sniegt informāciju par piemērojamajām garantijām.
+**Starptautiska nosūtīšana.** Jūsu konta dati un pasūtījumu dati tiek glabāti un apstrādāti Apvienotajā Karalistē. Dažas darbības tiek veiktas ārpus tās: ēdienkaršu satura iegūšana, WhatsApp automātiskās atbildes un piegādes adrešu pārbaude ārpus Apvienotās Karalistes, kurās tiek izmantoti Google pakalpojumi Amerikas Savienotajās Valstīs; WhatsApp ziņojumu piegāde, ko veic Meta Amerikas Savienotajās Valstīs; maksājumi, ko apstrādā Stripe Amerikas Savienotajās Valstīs; pašpiegādes paziņojumi, ko piegādā Apple un Google Amerikas Savienotajās Valstīs; ziņojumu tulkošana un atbilžu sagatavošana, kurās tiek izmantots Anthropic Amerikas Savienotajās Valstīs; un mūsu e-pasta pastkastes, ko uztur Namecheap Amerikas Savienotajās Valstīs. Ja dati tiek nosūtīti ārpus Apvienotās Karalistes, nosūtīšanu aptver Apvienotās Karalistes noteikumi par aizsardzības līmeņa pietiekamību vai International Data Transfer Agreement (Starptautiskās datu nosūtīšanas līgums) vai Addendum (papildinājums), un, ja to prasa jūsu valsts tiesību akti, arī garantija, ko atzīst šie tiesību akti. Jūs varat lūgt mums sniegt informāciju par piemērojamajām garantijām.
 
 Mūsu pakalpojumam augot, mēs varam pievienot pakalpojumu sniedzējus, tostarp īsziņu pakalpojumu sniedzēju. Mēs atjaunināsim šo sarakstu, pirms tie sāks apstrādāt jūsu datus.
 
@@ -149,7 +154,8 @@ Mūsu pakalpojumam augot, mēs varam pievienot pakalpojumu sniedzējus, tostarp 
 ## 7. Cik ilgi mēs glabājam datus
 
 - **Operatoru konti:** tik ilgi, kamēr konts ir aktīvs, un 12 mēnešus pēc tā slēgšanas.
-- **Pasūtījumu ieraksti, kuros ir klientu dati:** 12 mēnešus, pēc tam klienta vārds, e-pasta adrese un tālrunis, kā arī jebkādas piezīmes pasūtījumā (tostarp piezīmes par alerģijām vai uzturu) tiek dzēstas, un paliek tikai anonimizēti pasūtījuma dati.
+- **Pasūtījumu ieraksti, kuros ir klientu dati:** 12 mēnešus, pēc tam klienta vārds, e-pasta adrese un tālrunis, jebkāda piegādes adrese un piezīme autovadītājam, kā arī jebkādas piezīmes pasūtījumā (tostarp piezīmes par alerģijām vai uzturu) tiek dzēstas, un paliek tikai anonimizēti pasūtījuma dati.
+- **Ar Google palīdzību noteiktās piegādes atrašanās vietas** (ārpus Apvienotās Karalistes: piegādes adreses atrašanās vieta un tās attālums no busiņa): tiek dzēstas 30 dienu laikā pēc pasūtījuma.
 - **Nepabeigti tiešsaistes pasūtījumi ar karti** (sākti, bet nekad nav veikti): tiek dzēsti dienas laikā pēc derīguma termiņa beigām. Ja kartes maksājums joprojām bija rezervēts, tie tiek dzēsti dienas laikā pēc šīs rezervācijas atcelšanas.
 - **WhatsApp ziņojumi, ko jūsu klienti sūta busiņam, un mūsu automātiskās atbildes:** 12 mēnešus.
 - **Anonimizēti pasūtījumu un pārdošanas dati:** tiek glabāti bez termiņa, lai busiņiem saglabātos tirdzniecības vēsture. Šos datus nevar saistīt ar konkrētu personu.
@@ -180,7 +186,7 @@ Jūsu dzīvesvietas valsts tiesību akti var piešķirt jums šīs tiesības ar 
 
 **Pieprasījuma iesniegšana.** Rakstiet uz privacy@hatchgrab.com. Pirms rīkojamies, mēs pārbaudīsim, vai pieprasījums ir īsts. Jūs varat lūgt kādu citu iesniegt pieprasījumu jūsu vietā, un mēs pret jums neizturēsimies citādi tāpēc, ka esat iesniedzis pieprasījumu. Mēs atbildēsim viena mēneša laikā vai ātrāk, ja to prasa jūsu valsts tiesību akti. Ja pasūtījāt no busiņa, mēs varam nodot jūsu pieprasījumu šim busiņam, jo tas nosaka, kā tiek izmantoti jūsu pasūtījuma dati. Ja mēs noraidām pieprasījumu, jūs varat lūgt mums to pārskatīt, atbildot uz mūsu atbildi.
 
-**Jūsu konta dzēšana.** Operatori var pieprasīt konta dzēšanu lietotnē vai rakstot uz privacy@hatchgrab.com. Mēs dzēsīsim jūsu kontu un personas datus, izņemot gadījumus, kad mums ir pienākums glabāt ierakstus grāmatvedības vai juridisku iemeslu dēļ. Kad operatora konts tiek dzēsts, mēs no mūsu glabātajiem pasūtījumiem dzēšam arī tā klientu vārdus, kontaktinformāciju un piezīmes.
+**Jūsu konta dzēšana.** Operatori var pieprasīt konta dzēšanu lietotnē vai rakstot uz privacy@hatchgrab.com. Mēs dzēsīsim jūsu kontu un personas datus, izņemot gadījumus, kad mums ir pienākums glabāt ierakstus grāmatvedības vai juridisku iemeslu dēļ. Kad operatora konts tiek dzēsts, mēs no mūsu glabātajiem pasūtījumiem dzēšam arī tā klientu vārdus, kontaktinformāciju, piegādes adreses un piezīmes.
 
 **Mārketinga e-pasta ziņojumi.** Mēs sūtām mārketinga e-pasta ziņojumus tikai tad, ja to atļauj jūsu dzīvesvietas valsts tiesību akti, un dažās valstīs tas nozīmē – tikai ar jūsu piekrišanu. Katrā no tiem ir norādīts, no kā tas ir, iekļauta mūsu pasta adrese un norādīts, kā atteikties no to saņemšanas. Ja jūs lūdzat mums pārtraukt, mēs to darīsim bez maksas un 10 darba dienu laikā. E-pasta ziņojumi par pasūtījumu vai jūsu kontu nav mārketings. Ja mēs vai busiņš piedāvājam pasūtījuma jaunumus īsziņās, jūs tās saņemsiet tikai tad, ja piekritīsiet, un jūs varat jebkurā laikā tās atteikt.
 

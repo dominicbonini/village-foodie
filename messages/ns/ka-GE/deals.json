@@ -13,5 +13,11 @@
   "backButton": "უკან",
   "cancel": "გაუქმება",
   "chooseRequired": "აირჩიეთ სავალდებულო ვარიანტები",
-  "apply": "კომბოს გამოყენება · {amount}"
+  "apply": "კომბოს გამოყენება · {amount}",
+  "slotProgress": "{n}-დან {x}",
+  "choosePick": "აირჩიეთ: {i} / {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "შედის",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

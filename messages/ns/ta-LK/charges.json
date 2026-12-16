@@ -9,5 +9,6 @@
   "rate": "{rate}%",
   "line": "{label}: {amount}",
   "lineWithRate": "{label} {rate}: {amount}",
-  "foldedCharges": "{parts, select, tax_fees_tip {வரி, கட்டணங்கள் & அன்பளிப்பு} tax_tip {வரி & அன்பளிப்பு} fees_tip {கட்டணங்கள் & அன்பளிப்பு} fees {கட்டணங்கள்} other {வரி & கட்டணங்கள்}}"
+  "foldedCharges": "{parts, select, tax_fees_tip {வரி, கட்டணங்கள் & அன்பளிப்பு} tax_tip {வரி & அன்பளிப்பு} fees_tip {கட்டணங்கள் & அன்பளிப்பு} fees {கட்டணங்கள்} other {வரி & கட்டணங்கள்}}",
+  "delivery": "விநியோகக் கட்டணம்"
 }

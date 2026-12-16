@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Conditions d’utilisation
 
 **Dernière mise à jour :** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Ces limites reflètent le prix du service, le fait que des offres sont disponibl
 - Vous ne pouvez pas copier le service, en faire de l’ingénierie inverse, le revendre ou le commercialiser en marque blanche, ni l’utiliser pour développer un produit concurrent.
 - Nous pouvons utiliser des données anonymisées et agrégées sur l’utilisation du service pour l’exploiter et l’améliorer. Ces données ne permettront jamais de vous identifier, ni d’identifier vos clients.
 - Nous n’utiliserons pas votre nom commercial ni votre logo dans notre marketing sans vous le demander au préalable. Si nous souhaitons vous mettre en avant, nous vous contacterons pour obtenir votre autorisation, et vous êtes libre de refuser ou de retirer ultérieurement votre autorisation.
+- HatchGrab utilise des fonctionnalités et du contenu de Google Maps pour vérifier les adresses de livraison en dehors du Royaume-Uni. Leur utilisation est soumise aux [Conditions d’utilisation de Google Maps](https://maps.google.com/help/terms_maps/) et aux [Règles de confidentialité de Google](https://policies.google.com/privacy).
 
 ---
 

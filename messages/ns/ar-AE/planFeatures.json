@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "بطاقات ولاء رقمية بالأختام"
+    },
+    "delivery": {
+      "name": "طلبات التوصيل"
     }
   },
   "cardRegionOnline": "بطاقات {region} العادية",

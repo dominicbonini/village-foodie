@@ -586,7 +586,8 @@
       "companyNumber": "Uzņēmuma nr.",
       "registrationNumber": "Reģistrācijas nr.",
       "taxNumber": "{label} nr."
-    }
+    },
+    "delivery": "Piegādes maksa"
   },
   "menuBadges": {
     "soldOut": "izpārdots",
@@ -701,7 +702,18 @@
     "order_not_placed": "Atvainojiet — neizdevās veikt jūsu pasūtījumu. Nauda netika iekasēta.",
     "truck_not_taking_orders": "Šis food truck vairs nepieņem pasūtījumus. Nauda netika iekasēta.",
     "category_closed_paying": "Atvainojiet — kamēr maksājāt, kategorija {category} tika slēgta, tāpēc neizdevās veikt jūsu pasūtījumu. Nauda netika iekasēta.",
-    "pay_at_hatch_unavailable": "Šis food truck pašlaik nepieņem tiešsaistes pasūtījumus ar samaksu saņemot. Lūdzu, maksājiet ar karti."
+    "pay_at_hatch_unavailable": "Šis food truck pašlaik nepieņem tiešsaistes pasūtījumus ar samaksu saņemot. Lūdzu, maksājiet ar karti.",
+    "deal_pick_invalid": "{deal}: dažas izvēles nav pieejamas. Lūdzu, izvēlieties vēlreiz.",
+    "delivery_unavailable": "Šim pasūtījumam piegāde nav pieejama. Varat pasūtīt ar saņemšanu.",
+    "delivery_outside": "Atvainojiet, uz pasta indeksu {postcode} mēs nepiegādājam.",
+    "delivery_not_found": "Mēs neatradām šo pasta indeksu.",
+    "delivery_lookup_down": "Pašlaik nevaram pārbaudīt pasta indeksus. Drīz mēģiniet vēlreiz.",
+    "delivery_minimum": "Piegādei pievienojiet vēl {amount}",
+    "delivery_window_full": "Šis piegādes laiks ir aizņemts. Izvēlieties citu laiku.",
+    "delivery_details": "Lūdzu, ievadiet savu adresi un tālruņa numuru.",
+    "delivery_outside_address": "Atvainojiet, uz šo adresi mēs nepiegādājam.",
+    "delivery_address_not_found": "Mēs neatradām šo adresi. Pārbaudiet to un mēģiniet vēlreiz.",
+    "delivery_lookup_down_address": "Pašlaik nevaram pārbaudīt adreses. Drīz mēģiniet vēlreiz."
   },
   "deals": {
     "back": "← Atpakaļ",
@@ -718,7 +730,13 @@
     "backButton": "Atpakaļ",
     "cancel": "Atcelt",
     "chooseRequired": "Izvēlieties obligātās opcijas",
-    "apply": "Pievienot komplektu · {amount}"
+    "apply": "Pievienot komplektu · {amount}",
+    "slotProgress": "{x} no {n}",
+    "choosePick": "Izvēlieties {i} no {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Iekļauts",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Sveiki 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Pievienojiet pasākuma nosaukumu} times {Pievienojiet sākuma un beigu laiku} end {Beigām jābūt pēc sākuma} van {Izvēlieties furgonu} date {Šeit izveidotie pasākumi ir tikai šodienai} other {Pārbaudiet pasākuma datus}}",
     "event_overlaps": "Tas pārklājas ar citu šodienas pasākumu.",
     "order_finished_edit": "Šis pasūtījums ir pabeigts, tāpēc to nevar mainīt.",
-    "order_finished_cancel": "Šis pasūtījums ir pabeigts, tāpēc to nevar atcelt."
+    "order_finished_cancel": "Šis pasūtījums ir pabeigts, tāpēc to nevar atcelt.",
+    "deal_pick_invalid": "{deal}: dažas izvēles nav pieejamas. Izvēlieties vēlreiz.",
+    "delivery_unavailable": "Šim pasākumam piegāde nav ieslēgta.",
+    "delivery_window_full": "Šī pusstunda piegādēm ir pilna. Izvēlieties citu laiku.",
+    "delivery_details": "Pievienojiet vārdu, tālruņa numuru un adresi un pārbaudiet pasta indeksu.",
+    "delivery_no_time": "Šajā pasākumā vairs nav brīvu piegādes laiku. Izvēlieties laiku.",
+    "delivery_outside_address": "Šī adrese ir ārpus jūsu piegādes zonas. Atzīmējiet “Tomēr piegādāt”, lai pieņemtu pasūtījumu.",
+    "delivery_address_not_found": "Adrese nav atrasta. Pārbaudiet to vai atzīmējiet “Tomēr piegādāt”, lai pieņemtu pasūtījumu."
   },
   "kitchenModals": {
     "close": "Aizvērt",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · brīvi: {free}",
       "windowShort": "{start}–{end} · {cat} · brīvi: {free}, vajag {share}",
       "kitchen": "Jūsu virtuves jauda vienlaikus: {cap}. No {start} līdz {end} tā jau gatavo {existing}, un šim pasūtījumam vajag vēl {add}.",
-      "beforeOpen": "{cat} uz {slot} būtu jāsāk gatavot pirms pasākuma atvēršanas."
+      "beforeOpen": "{cat} uz {slot} būtu jāsāk gatavot pirms pasākuma atvēršanas.",
+      "tooSoon": "{cat} uz {slot} ir par vēlu sākt gatavot."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Saglabāt komplektu",
     "emptyBody": "Izveidojiet komplektu, piemēram, “Pusdienu komplekts — jebkura pica + dzēriens + mērce par {price}”",
     "manualHelp": "Šis komplekts pasākumos neparādīsies, ja vien to neieslēgsiet cilnē “Grafiks”.",
-    "saving": "Saglabā…"
+    "saving": "Saglabā…",
+    "howMany": "Skaits",
+    "slotPanelTitle": "Izvēle {n} – ko klienti var izvēlēties?",
+    "slotPanelHelp": "Atzīmējiet visu kategoriju vai atveriet to, lai izvēlētos apakškategorijas vai atsevišķas pozīcijas.",
+    "all": "visas",
+    "showsAs": "Tiek rādīts: {label}",
+    "done": "Gatavs",
+    "summary": "{n, plural, zero {Klienti izvēlas {count} pozīcijas: {parts}} one {Klienti izvēlas {count} pozīciju: {parts}} other {Klienti izvēlas {count} pozīcijas: {parts}}}",
+    "summaryIncluded": "{n, plural, zero {Klienti izvēlas {count} pozīcijas, un komplektā ir vēl {inc}: {parts} · Iekļauts: {included}} one {Klienti izvēlas {count} pozīciju, un komplektā ir vēl {inc}: {parts} · Iekļauts: {included}} other {Klienti izvēlas {count} pozīcijas, un komplektā ir vēl {inc}: {parts} · Iekļauts: {included}}}",
+    "summaryAllIncluded": "{n, plural, zero {Komplektā ir {count} pozīcijas: {included}} one {Komplektā ir {count} pozīcija: {included}} other {Komplektā ir {count} pozīcijas: {included}}}",
+    "items": "{n, plural, zero {{count} pozīcijas} one {{count} pozīcija} other {{count} pozīcijas}}",
+    "close": "Aizvērt",
+    "fewer": "Mazāk",
+    "more": "Vairāk"
   },
   "eventTypes": {
     "title": "Pasākumu veidi",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Izvēlieties kategoriju",
       "itemAdded": "Pozīcija pievienota",
       "itemRemoved": "Pozīcija noņemta",
-      "categoryOrderUpdated": "Kategoriju secība atjaunināta"
+      "categoryOrderUpdated": "Kategoriju secība atjaunināta",
+      "itemOrderUpdated": "Pozīciju secība atjaunināta"
     },
     "hiddenNotice": {
       "title": "{count, plural, zero {# pozīcijas nav redzamas klientiem} one {# pozīcija nav redzama klientiem} other {# pozīcijas nav redzamas klientiem}}",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Digitālās lojalitātes zīmogu kartes"
+      },
+      "delivery": {
+        "name": "Piegādes pasūtījumi"
       }
     },
     "cardRegionOnline": "standarta {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Dokumenti",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Piegāde",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Automātiskās atbildes uz WhatsApp jautājumiem par jūsu ēdienkarti un grafiku.",
       "messenger_instagram_replies": "Tāpat kā WhatsApp automātiskās atbildes, tikai jautājumiem Messenger un Instagram.",
       "sms_order_alerts": "Automātiski nosūtiet klientiem īsziņu, kad viņu pasūtījums ir gatavs.",
-      "loyalty_stamp_cards": "Atalgojiet pastāvīgos klientus ar digitālām zīmogu kartēm — zīmogi tiek krāti un izmantoti automātiski."
+      "loyalty_stamp_cards": "Atalgojiet pastāvīgos klientus ar digitālām zīmogu kartēm — zīmogi tiek krāti un izmantoti automātiski.",
+      "delivery": "Piegādājiet tuvumā esošiem klientiem. Attālumu, piegādes maksu un minimālo pasūtījumu izvēlaties jūs."
     },
     "metaTitle": "Plānu un funkciju salīdzinājums — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "“{quote}”"
+    }
+  },
+  "delivery": {
+    "pickup": "Saņemšana",
+    "orDelivery": "vai piegāde",
+    "delivery": "Piegāde",
+    "sheetTitle": "Saņemšana vai piegāde",
+    "yourPostcode": "Jūsu pasta indekss",
+    "check": "Pārbaudīt",
+    "checking": "Pārbauda…",
+    "done": "Gatavs",
+    "available": "✓ Piegāde pieejama",
+    "feeFreeFrom": "Piegāde {fee} · bez maksas no {freeFrom}",
+    "fee": "Piegāde {fee}",
+    "freeDelivery": "Bezmaksas piegāde",
+    "minimum": "Minimālais pasūtījums {amount}",
+    "cardPayment": "Maksājums ar karti",
+    "outside": "Atvainojiet, uz pasta indeksu {postcode} mēs nepiegādājam.",
+    "pickupInstead": "Tā vietā pasūtīt ar saņemšanu",
+    "notFound": "Mēs neatradām šo pasta indeksu.",
+    "unavailable": "Pašlaik nevaram pārbaudīt pasta indeksus. Drīz mēģiniet vēlreiz.",
+    "noDeliveryToday": "Šodien piegādes nav.",
+    "addForMinimum": "Piegādei pievienojiet vēl {amount}",
+    "addForFree": "Bezmaksas piegādei pievienojiet vēl {amount}",
+    "switchToDelivery": "Pārslēgties uz piegādi",
+    "food": "Ēdiens",
+    "free": "Bez maksas",
+    "total": "Kopā",
+    "deliveryTime": "Piegādes laiks",
+    "asap": "Pēc iespējas ātrāk",
+    "around": "Ap {time}",
+    "chooseTime": "Izvēlēties laiku",
+    "orLater": "{time} vai vēlāk",
+    "deliveryAddress": "Piegādes adrese",
+    "change": "Mainīt",
+    "street": "Iela un mājas numurs",
+    "gbStreet": "Iela un mājas nosaukums vai numurs",
+    "flat": "Dzīvoklis vai ēka",
+    "gbFlat": "Dzīvoklis, ēka vai cits",
+    "optional": "neobligāti",
+    "town": "Pilsēta vai ciems",
+    "driverNote": "Piezīme kurjeram",
+    "driverNotePlaceholder": "piem., Zvaniet pie sānu durvīm",
+    "phone": {
+      "pickup": "Saņemšana",
+      "delivery": "Piegāde",
+      "feeRow": "Piegāde {fee}",
+      "feeFree": "Piegāde bez maksas",
+      "phone": "Tālruņa numurs",
+      "postcode": "Pasta indekss",
+      "check": "Pārbaudīt",
+      "inArea": "✓ Jūsu zonā · {distance}",
+      "outside": "{distance} – ārpus jūsu zonas ({radius})",
+      "deliverAnyway": "Tomēr piegādāt",
+      "notFound": "Pasta indekss nav atrasts – pārbaudiet",
+      "lookupDown": "Neizdevās pārbaudīt pasta indeksu",
+      "street": "Iela un mājas numurs",
+      "flat": "Dzīvoklis — neobligāti",
+      "town": "Pilsēta vai ciems",
+      "driverNote": "Piezīme kurjeram",
+      "addEmailNotes": "+ Pievienot e-pastu / piezīmes",
+      "readyLine": "⚡ ~{n} min · piegāde ap {time}",
+      "windowFull": "Pilns",
+      "name": "Klienta vārds",
+      "windowFullTitle": "Piegādes pusstunda {time} ir pilna",
+      "windowFullLine": "{n, plural, zero {# piegādes jau ir ieplānotas} one {# piegāde jau ir ieplānota} other {# piegādes jau ir ieplānotas}} šajā pusstundā.",
+      "windowFullConfirm": "Piegādes pusstunda {time} ir pilna. Tomēr pārcelt?",
+      "notFoundBy": {
+        "postcode": "Pasta indekss nav atrasts – pārbaudiet",
+        "eircode": "Eircode nav atrasts – pārbaudiet",
+        "zip": "ZIP kods nav atrasts – pārbaudiet",
+        "postalCode": "Pasta indekss nav atrasts – pārbaudiet"
+      },
+      "lookupDownBy": {
+        "postcode": "Neizdevās pārbaudīt pasta indeksu",
+        "eircode": "Neizdevās pārbaudīt Eircode",
+        "zip": "Neizdevās pārbaudīt ZIP kodu",
+        "postalCode": "Neizdevās pārbaudīt pasta indeksu"
+      },
+      "addressNotFound": "Adrese nav atrasta – pārbaudiet",
+      "addressLookupDown": "Neizdevās pārbaudīt adresi",
+      "details": "Piegādes dati",
+      "detailsPrompt": "Piegādes dati…",
+      "deliveringAnyway": "Tomēr tiek piegādāts",
+      "phoneOrder": "pasūtījums pa tālruni",
+      "edited": "mainīts",
+      "addressHeading": "Adrese",
+      "customerHeading": "Klients",
+      "detailsMissing": "Trūkst datu"
+    },
+    "payTotal": "Maksāt {total}",
+    "tag": "PIEGĀDE",
+    "onItsWay": "Ceļā",
+    "onItsWayLine": "Jūsu pasūtījums ir ceļā!",
+    "deliveringTo": "PIEGĀDE UZ",
+    "fullTime": "Pilns",
+    "settings": {
+      "title": "Piegāde",
+      "switch": "Piegāde",
+      "switchHelp": "Ļaujiet klientiem izvēlēties ne tikai saņemšanu, bet arī piegādi.",
+      "distance": "Piegādes attālums",
+      "unit": "{unit, select, km {km} other {jūdzes}}",
+      "distanceHelp": "Taisnā līnijā no vietas, kur tirgojaties. Brauciens parasti ir nedaudz garāks.",
+      "charge": "Piegādes maksa",
+      "chargeHelp": "Bezmaksas piegādei ievadiet 0.",
+      "phoneChargeQ": "Cita maksa par pasūtījumiem pa tālruni?",
+      "phoneChargeQHelp": "Pasūtījumiem, ko pieņemat sadaļā „Pievienot pasūtījumu”.",
+      "phoneCharge": "Piegādes maksa tālruņa pasūtījumiem",
+      "phoneChargeHelp": "Ievadiet 0, ja bez maksas.",
+      "freeFrom": "Bezmaksas piegāde no",
+      "freeFromHelp": "Ēdiena pasūtījumi par šo summu vai vairāk. Atstājiet tukšu, lai maksa būtu vienmēr.",
+      "minimum": "Minimālais pasūtījums",
+      "minimumHelp": "Ēdiena summa pirms piegādes maksas. Atstājiet tukšu, ja minimuma nav.",
+      "takes": "Piegāde aizņem apmēram",
+      "mins": "{n} min",
+      "takesHelp": "Pieskaita jūsu virtuves laikam, lai iegūtu piegādes laiku.",
+      "maxPer30": "Maksimālais piegāžu skaits 30 minūtēs",
+      "maxPer30Help": "Skaita pa pusstundām (18:00, 18:30…), ieskaitot tālruņa pasūtījumus. Pilnas pusstundas netiek piedāvātas. Atstājiet tukšu, ja ierobežojuma nav.",
+      "cardWarning": "Tiešsaistes piegādei vajadzīgi maksājumi ar karti. Līdz tam piegāde ir tikai tālruņa pasūtījumiem.",
+      "setUpCard": "Iestatīt maksājumus ar karti",
+      "turnOffConfirm": "Vēl atvērti piegādes pasūtījumi: {n}. Tomēr izslēgt?",
+      "turnOff": "Izslēgt",
+      "cancel": "Atcelt",
+      "save": "Saglabāt",
+      "saved": "Saglabāts",
+      "saveFailed": "Neizdevās saglabāt. Mēģiniet vēlreiz.",
+      "invalid": "Pārbaudiet šo vērtību.",
+      "eventOn": "Ieslēgta šim pasākumam",
+      "eventOff": "Izslēgta šim pasākumam",
+      "eventOffPickup": "Izslēgta šim pasākumam. Saņemšana paliek atvērta.",
+      "stillOpen": "Vēl atvērti piegādes pasūtījumi: {n} – tie turpinās.",
+      "notInCountryYet": "Jūsu valstī piegāde vēl nav pieejama."
+    },
+    "card": {
+      "word": "PIEGĀDE",
+      "arrives": "ieradīsies ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "ārpus zonas",
+      "notChecked": "nav pārbaudīts",
+      "distance": "{unit, select, km {{n} km} other {{n} jūdz.}}",
+      "deliverTo": "PIEGĀDĀT UZ",
+      "outForDelivery": "Nodots piegādei",
+      "outToast": "Pasūtījums #{id} {paidToo, select, yes {apmaksāts un nodots piegādei} other {nodots piegādei}}",
+      "undoneNotOut": "Atsaukts — nav nodots piegādei",
+      "markPaidAndOut": "Apmaksāts un nodots piegādei",
+      "cashAndOut": "Skaidrā, nodots piegādei",
+      "cardAndOut": "Ar karti, nodots piegādei"
+    },
+    "ticket": {
+      "banner": "PIEGĀDE",
+      "readyDeliver": "Gatavs {ready} - Piegāde ~{time}",
+      "note": "PIEZĪME: {note}",
+      "tel": "Tālr. {phone}"
+    },
+    "email": {
+      "tag": "PIEGĀDE",
+      "around": "Ap {time}",
+      "deliveringTo": "Piegāde uz: {address}",
+      "onItsWaySubject": "Pasūtījums #{id} ir ceļā — {truck}",
+      "onItsWayHeading": "Jūsu pasūtījums ir ceļā!",
+      "onItsWayTo": "Uz: {address}.",
+      "viewOrder": "Skatīt pasūtījumu",
+      "operatorTag": "PIEGĀDE",
+      "operatorTo": "Piegādāt uz: {address}",
+      "operatorNote": "Piezīme: {note}",
+      "operatorTime": "Gatavs {ready} · Piegāde ~{time}"
+    },
+    "timeChosen": "✓ Piegādes laiks: {time}",
+    "yourPostal": {
+      "postcode": "Jūsu pasta indekss",
+      "eircode": "Jūsu Eircode",
+      "zip": "Jūsu ZIP kods",
+      "postalCode": "Jūsu pasta indekss"
+    },
+    "yourAddress": "Jūsu adrese",
+    "notFoundBy": {
+      "postcode": "Mēs neatradām šo pasta indeksu.",
+      "eircode": "Mēs neatradām šo Eircode.",
+      "zip": "Mēs neatradām šo ZIP kodu.",
+      "postalCode": "Mēs neatradām šo pasta indeksu."
+    },
+    "notFoundAddress": "Mēs neatradām šo adresi. Pārbaudiet to un mēģiniet vēlreiz.",
+    "unavailableAddress": "Pašlaik nevaram pārbaudīt adreses. Drīz mēģiniet vēlreiz.",
+    "outsideAddress": "Atvainojiet, uz šo adresi mēs nepiegādājam.",
+    "addressInside": "✓ Uz šo adresi mēs piegādājam.",
+    "townLabel": {
+      "area": "Pilsēta vai ciems",
+      "townOrArea": "Pilsēta vai apvidus",
+      "city": "Pilsēta",
+      "suburb": "Apkaime",
+      "townOrCity": "Pilsēta",
+      "district": "Rajons"
     }
   }
 }

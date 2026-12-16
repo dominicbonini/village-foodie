@@ -339,6 +339,7 @@
  "manageMenu.item.selectCategory": "Select a category…",
  "manageMenu.title": "Menu",
  "manageMenu.toast.categoryOrderUpdated": "Category order updated",
+ "manageMenu.toast.itemOrderUpdated": "Order of the items updated",
  "manageMenu.toast.photoUpdated": "Photo updated",
  "manageMenuImport.allergens.detected": "We detected allergens from your menu. Choose how to show them below.",
  "manageMenuImport.discard.setupBody": "Your account and truck are saved — nothing is lost. You can add your menu any time: log in and tap <b>Import menu</b> on your menu screen to pick up right here.",
@@ -567,5 +568,12 @@
  "landingNew.upload.dragHere": "or drag it here",
  "landingNew.upload.pastePlaceholder": "Paste your menu here — dishes and prices",
  "landingNew.strip.setupFastLine": "Take a photo of your menu and start receiving orders.",
- "landingNew.strip.paidUpfrontLine": "Card payments go directly to your account."
+ "landingNew.strip.paidUpfrontLine": "Card payments go directly to your account.",
+ "errorsKitchen.delivery_unavailable": "Delivery is not active at this event.",
+ "delivery.settings.distanceHelp": "In a straight line from the place where you are selling. By car it is usually a bit more.",
+ "delivery.settings.turnOffConfirm": "You have {n} orders with delivery still open. Turn off anyway?",
+ "delivery.settings.turnOff": "Turn off",
+ "delivery.settings.eventOn": "On at this event",
+ "delivery.settings.eventOff": "Off at this event",
+ "delivery.settings.eventOffPickup": "Off at this event. Pickup stays open."
 }

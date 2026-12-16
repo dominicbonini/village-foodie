@@ -34,5 +34,16 @@
   "order_not_placed": "Désolé — nous n’avons pas pu passer votre commande. Aucun montant n’a été débité.",
   "truck_not_taking_orders": "Ce food truck ne prend plus de commandes. Aucun montant n’a été débité.",
   "category_closed_paying": "Désolé — la catégorie {category} a fermé pendant votre paiement : nous n’avons donc pas pu passer votre commande. Aucun montant n’a été débité.",
-  "pay_at_hatch_unavailable": "Ce food truck n’accepte pas les commandes en ligne avec paiement au retrait pour le moment. Veuillez payer par carte."
+  "pay_at_hatch_unavailable": "Ce food truck n’accepte pas les commandes en ligne avec paiement au retrait pour le moment. Veuillez payer par carte.",
+  "deal_pick_invalid": "Certains choix pour {deal} ne sont pas disponibles. Veuillez choisir à nouveau.",
+  "delivery_unavailable": "La livraison n’est pas disponible pour cette commande. Vous pouvez choisir le retrait.",
+  "delivery_outside": "Désolé, nous ne livrons pas au code postal {postcode}.",
+  "delivery_not_found": "Nous n’avons pas trouvé ce code postal.",
+  "delivery_lookup_down": "Nous ne pouvons pas vérifier les codes postaux pour le moment. Réessayez dans un instant.",
+  "delivery_minimum": "Ajoutez encore {amount} pour la livraison",
+  "delivery_window_full": "Ce créneau de livraison est complet. Choisissez une autre heure.",
+  "delivery_details": "Veuillez indiquer votre adresse et votre numéro de téléphone.",
+  "delivery_outside_address": "Désolé, nous ne livrons pas à cette adresse.",
+  "delivery_address_not_found": "Nous n’avons pas trouvé cette adresse. Vérifiez-la et réessayez.",
+  "delivery_lookup_down_address": "Nous ne pouvons pas vérifier les adresses pour le moment. Réessayez dans un instant."
 }

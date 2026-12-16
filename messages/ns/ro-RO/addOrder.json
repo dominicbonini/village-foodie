@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} libere",
     "windowShort": "{start}–{end} · {cat} · {free} libere, necesită {share}",
     "kitchen": "Bucătăria dumneavoastră gătește până la {cap} produse odată. Între {start} și {end} are deja în preparare {existing}, iar această comandă mai necesită {add}.",
-    "beforeOpen": "{cat} pentru {slot} ar trebui să înceapă să se gătească înainte de deschiderea evenimentului."
+    "beforeOpen": "{cat} pentru {slot} ar trebui să înceapă să se gătească înainte de deschiderea evenimentului.",
+    "tooSoon": "{cat} pentru {slot}: este prea târziu pentru a începe gătitul."
   }
 }

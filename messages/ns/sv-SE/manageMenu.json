@@ -25,7 +25,8 @@
     "chooseCategory": "Välj en kategori",
     "itemAdded": "Artikeln har lagts till",
     "itemRemoved": "Artikeln har tagits bort",
-    "categoryOrderUpdated": "Kategoriordningen har uppdaterats"
+    "categoryOrderUpdated": "Kategoriordningen har uppdaterats",
+    "itemOrderUpdated": "Artikelordningen har uppdaterats"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# artikel visas} other {# artiklar visas}} inte för kunderna",

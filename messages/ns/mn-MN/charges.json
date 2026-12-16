@@ -15,5 +15,6 @@
     "companyNumber": "Компанийн №",
     "registrationNumber": "Бүртгэлийн №",
     "taxNumber": "{label} №"
-  }
+  },
+  "delivery": "Хүргэлтийн төлбөр"
 }

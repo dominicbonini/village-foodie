@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Privatlivspolitik
 
 **Senest opdateret:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Når du afgiver en bestilling via en foodtrucks bestillingsside, indsamler vi f�
 
 - Dit navn.
 - Din e-mailadresse, hvis du oplyser den, så foodtrucken kan sende din bekræftelse og give dig besked, når din bestilling er klar.
-- Dit telefonnummer, hvis du oplyser det.
-- Din bestilling: varerne, eventuelle bemærkninger eller allergioplysninger, du tilføjer, afhentningstidspunktet og beløbet.
+- Dit telefonnummer, hvis du oplyser det. Et telefonnummer er nødvendigt ved en bestilling med levering.
+- Ved en bestilling med levering: din leveringsadresse og eventuel bemærkning til chaufføren.
+- Din bestilling: varerne, eventuelle bemærkninger eller allergioplysninger, du tilføjer, afhentnings- eller leveringstidspunktet og beløbet.
 
 **Vi sælger ikke disse oplysninger, bruger dem ikke til vores egen markedsføring og deler dem ikke med andre foodtrucks.** Vi bruger dem kun til at levere bestillingstjenesten til den foodtruck, du har bestilt fra.
 
 Foodtrucken bestemmer, hvor længe dine oplysninger opbevares, og hvordan den kontakter dig bagefter. Dens egen praksis for privatliv gælder for det. Hvis du ikke er sikker på, hvem foodtrucken er, kan du kontakte os på privacy@hatchgrab.com, så henviser vi dig til den.
 
 **Bemærkninger om allergi og kost.** Vi videregiver dem til foodtrucken sammen med din bestilling og bruger dem ikke til andet. Vi fjerner dem sammen med dit navn og dine kontaktoplysninger 12 måneder efter bestillingen (se afsnit 7).
+
+**Leveringsadresser.** For at kontrollere, om en foodtruck leverer til dig, sender vi det postnummer eller den adresse, du indtaster — og intet andet om dig — til en opslagstjeneste: postcodes.io i Storbritannien, Google andre steder. Vi bruger kun den placering, den returnerer, til at afgøre, om du er inden for foodtruckens leveringsområde.
 
 **Allergenoplysninger.** Hvor en foodtruck offentliggør allergenoplysninger, viser vi det, som foodtrucken har bekræftet. Vi kontrollerer det ikke selvstændigt. Fortæl altid foodtrucken direkte om en alvorlig allergi.
 
@@ -133,6 +136,8 @@ Vi bruger et lille antal tjenesteudbydere, som hver især kun behandler oplysnin
 | Apple og Google | Levering af pushnotifikationer til din enhed | USA |
 | Meta (WhatsApp) | Formidling af WhatsApp-beskeder mellem dine kunder og din virksomheds nummer | USA |
 | Stripe | Modtagelse af betalinger fra dine kunder og videregivelse af dem til dig | USA |
+| postcodes.io (Ideal Postcodes) | Fastlæggelse af et postnummers placering for at kontrollere, om en foodtruck leverer dertil (kun postnummeret) | Storbritannien / Den Europæiske Union |
+| Google (Geocoding) | Fastlæggelse af placeringen af et postnummer eller en adresse til levering uden for Storbritannien (kun postnummeret eller adressen) | USA |
 | Anthropic (Claude) | Oversættelse af beskeder, du sender os, og hjælp til at skrive udkast til vores svar | USA |
 | Namecheap | Vores e-mailpostkasser | USA |
 
@@ -140,7 +145,7 @@ Vi kan også videregive oplysninger, hvor vi er forpligtet til det ved lov, elle
 
 **Vi sælger ikke personoplysninger, og vi deler dem ikke til annoncering.**
 
-**Internationale overførsler.** Dine kontooplysninger og bestillingsoplysninger opbevares og behandles i Storbritannien. Visse ting håndteres uden for landet: udtrækning af menukort og automatiske WhatsApp-svar, som bruger en Google-tjeneste i USA; levering af WhatsApp-beskeder, som håndteres af Meta i USA; betalinger, som håndteres af Stripe i USA; pushnotifikationer, som leveres af Apple og Google i USA; oversættelse af beskeder og udarbejdelse af udkast til svar, som bruger Anthropic i USA; og vores e-mailpostkasser, som hostes af Namecheap i USA. Hvor oplysninger forlader Storbritannien, er overførslen omfattet af britiske tilstrækkelighedsregler (UK adequacy regulations) eller af International Data Transfer Agreement eller Addendum og, hvor lovgivningen i dit land kræver det, af en garanti, som denne lovgivning anerkender. Du kan bede os om nærmere oplysninger om de garantier, der gælder.
+**Internationale overførsler.** Dine kontooplysninger og bestillingsoplysninger opbevares og behandles i Storbritannien. Visse ting håndteres uden for landet: udtrækning af menukort, automatiske WhatsApp-svar og kontrol af leveringsadresser uden for Storbritannien, som bruger Google-tjenester i USA; levering af WhatsApp-beskeder, som håndteres af Meta i USA; betalinger, som håndteres af Stripe i USA; pushnotifikationer, som leveres af Apple og Google i USA; oversættelse af beskeder og udarbejdelse af udkast til svar, som bruger Anthropic i USA; og vores e-mailpostkasser, som hostes af Namecheap i USA. Hvor oplysninger forlader Storbritannien, er overførslen omfattet af britiske tilstrækkelighedsregler (UK adequacy regulations) eller af International Data Transfer Agreement eller Addendum og, hvor lovgivningen i dit land kræver det, af en garanti, som denne lovgivning anerkender. Du kan bede os om nærmere oplysninger om de garantier, der gælder.
 
 Efterhånden som vores tjeneste vokser, kan vi tilføje udbydere, herunder en SMS-udbyder. Vi opdaterer denne liste, før de begynder at behandle dine oplysninger.
 
@@ -149,7 +154,8 @@ Efterhånden som vores tjeneste vokser, kan vi tilføje udbydere, herunder en SM
 ## 7. Hvor længe vi opbevarer oplysninger
 
 - **Operatørkonti:** så længe kontoen er aktiv og i 12 måneder efter, at den er lukket.
-- **Bestillingsregistreringer med kundeoplysninger:** 12 måneder, hvorefter kundens navn, e-mail og telefon samt eventuelle bemærkninger til bestillingen (herunder bemærkninger om allergi eller kost) fjernes, og kun anonymiserede bestillingsdata er tilbage.
+- **Bestillingsregistreringer med kundeoplysninger:** 12 måneder, hvorefter kundens navn, e-mail og telefon, eventuel leveringsadresse og bemærkning til chaufføren samt eventuelle bemærkninger til bestillingen (herunder bemærkninger om allergi eller kost) fjernes, og kun anonymiserede bestillingsdata er tilbage.
+- **Leveringsplaceringer fundet via Google** (uden for Storbritannien: placeringen af en leveringsadresse og dens afstand fra foodtrucken): slettes inden for 30 dage efter bestillingen.
 - **Ufærdige online-kortbestillinger** (påbegyndt, men aldrig afgivet): slettes inden for et døgn efter udløb. Hvis en kortbetaling stadig var reserveret, slettes de inden for et døgn efter, at reservationen er frigivet.
 - **WhatsApp-beskeder, som dine kunder sender en foodtruck, og vores automatiske svar:** 12 måneder.
 - **Anonymiserede bestillings- og salgsdata:** opbevares på ubestemt tid, så foodtrucks bevarer deres salgshistorik. Disse data kan ikke føres tilbage til en enkeltperson.
@@ -180,7 +186,7 @@ Lovgivningen der, hvor du bor, kan give dig disse rettigheder under andre navne 
 
 **Sådan fremsætter du en anmodning.** Skriv til privacy@hatchgrab.com. Vi kontrollerer, at anmodningen er ægte, før vi handler på den. Du kan bede en anden om at fremsætte anmodningen for dig, og vi behandler dig ikke anderledes, fordi du fremsætter en anmodning. Vi svarer inden for en måned eller hurtigere, hvis lovgivningen i dit land kræver det. Hvis du har bestilt fra en foodtruck, kan vi videregive din anmodning til den pågældende foodtruck, fordi den bestemmer, hvordan dine bestillingsoplysninger bruges. Hvis vi afviser en anmodning, kan du bede os om at se på den igen ved at svare på vores svar.
 
-**Sletning af din konto.** Operatører kan anmode om sletning af kontoen inde i appen eller ved at skrive til privacy@hatchgrab.com. Vi sletter din konto og dine personoplysninger, undtagen hvor vi er forpligtet til at opbevare registreringer af regnskabsmæssige eller juridiske årsager. Når en operatørs konto slettes, fjerner vi også operatørens kunders navne, kontaktoplysninger og bemærkninger fra de bestillinger, vi opbevarer.
+**Sletning af din konto.** Operatører kan anmode om sletning af kontoen inde i appen eller ved at skrive til privacy@hatchgrab.com. Vi sletter din konto og dine personoplysninger, undtagen hvor vi er forpligtet til at opbevare registreringer af regnskabsmæssige eller juridiske årsager. Når en operatørs konto slettes, fjerner vi også operatørens kunders navne, kontaktoplysninger, leveringsadresser og bemærkninger fra de bestillinger, vi opbevarer.
 
 **Markedsførings-e-mails.** Vi sender kun markedsførings-e-mails, hvor lovgivningen der, hvor du bor, tillader det, hvilket i nogle lande betyder kun med dit samtykke. Hver e-mail oplyser, hvem den er fra, indeholder vores postadresse og fortæller dig, hvordan du framelder dig. Hvis du beder os om at stoppe, gør vi det, gratis og inden for 10 hverdage. E-mails om en bestilling eller din konto er ikke markedsføring. Hvis vi eller en foodtruck tilbyder opdateringer om bestillinger pr. sms, får du dem kun, hvis du accepterer det, og du kan til enhver tid stoppe dem.
 

@@ -15,5 +15,6 @@
     "companyNumber": "සමාගම් අංකය",
     "registrationNumber": "ලියාපදිංචි අංකය",
     "taxNumber": "{label} අංකය"
-  }
+  },
+  "delivery": "ඩිලිවරි ගාස්තුව"
 }

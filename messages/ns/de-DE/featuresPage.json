@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Automatische Antworten auf WhatsApp-Anfragen zu Ihrer Speisekarte und Ihren Terminen.",
     "messenger_instagram_replies": "Wie die automatischen WhatsApp-Antworten, nur für Anfragen über Messenger und Instagram.",
     "sms_order_alerts": "Kunden automatisch per SMS benachrichtigen, wenn ihre Bestellung fertig ist.",
-    "loyalty_stamp_cards": "Belohnen Sie Stammkunden mit digitalen Stempelkarten – Stempel werden automatisch gesammelt und eingelöst."
+    "loyalty_stamp_cards": "Belohnen Sie Stammkunden mit digitalen Stempelkarten – Stempel werden automatisch gesammelt und eingelöst.",
+    "delivery": "Liefere an Kunden in der Nähe. Du legst Lieferradius, Liefergebühr und Mindestbestellwert selbst fest."
   },
   "metaTitle": "Tarife & Funktionen im Vergleich – HatchGrab {country}"
 }

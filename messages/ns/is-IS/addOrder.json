@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · laust: {free}",
     "windowShort": "{start}–{end} · {cat} · laust: {free}, þarf: {share}",
     "kitchen": "Eldhúsið þitt eldar að hámarki þennan fjölda vara í einu: {cap}. Milli {start} og {end} er það þegar að elda {existing} og þessi pöntun þarf {add} í viðbót.",
-    "beforeOpen": "{cat} fyrir {slot} þyrfti að fara í eldun áður en viðburðurinn þinn opnar."
+    "beforeOpen": "{cat} fyrir {slot} þyrfti að fara í eldun áður en viðburðurinn þinn opnar.",
+    "tooSoon": "Það er of seint að setja {cat} í eldun fyrir {slot}."
   }
 }

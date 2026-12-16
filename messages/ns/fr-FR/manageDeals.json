@@ -40,5 +40,18 @@
   "save": "Enregistrer la formule",
   "emptyBody": "Créez une formule groupée comme « Formule midi : une pizza au choix + boisson + sauce pour {price} »",
   "manualHelp": "Cette formule n’apparaîtra pas sur les événements tant que vous ne l’aurez pas activée dans l’onglet Planning.",
-  "saving": "Enregistrement…"
+  "saving": "Enregistrement…",
+  "howMany": "Quantité",
+  "slotPanelTitle": "Choix {n} : que peuvent choisir les clients ?",
+  "slotPanelHelp": "Cochez une catégorie entière, ou ouvrez-la pour choisir des sous-catégories ou des articles précis.",
+  "all": "toutes",
+  "showsAs": "Affichage : {label}",
+  "done": "Terminé",
+  "summary": "{n, plural, one {Les clients choisissent {count} article : {parts}} other {Les clients choisissent {count} articles : {parts}}}",
+  "summaryIncluded": "{n, plural, one {Les clients choisissent {count} article et la formule en inclut {inc} de plus : {parts} · Inclus : {included}} other {Les clients choisissent {count} articles et la formule en inclut {inc} de plus : {parts} · Inclus : {included}}}",
+  "summaryAllIncluded": "{n, plural, one {La formule inclut {count} article : {included}} other {La formule inclut {count} articles : {included}}}",
+  "items": "{n, plural, one {{count} article} other {{count} articles}}",
+  "close": "Fermer",
+  "fewer": "Moins",
+  "more": "Plus"
 }

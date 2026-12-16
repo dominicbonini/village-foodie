@@ -40,5 +40,18 @@
   "save": "Išsaugoti rinkinį",
   "emptyBody": "Sukurkite rinkinį, pvz., „Pietų rinkinys — bet kokia pica + gėrimas + padažas už {price}“",
   "manualHelp": "Šis rinkinys renginiuose nebus rodomas, kol neįjungsite jo skirtuke „Tvarkaraštis“.",
-  "saving": "Išsaugoma…"
+  "saving": "Išsaugoma…",
+  "howMany": "Kiekis",
+  "slotPanelTitle": "Vieta {n} – ką klientai gali pasirinkti?",
+  "slotPanelHelp": "Pažymėkite visą kategoriją arba ją atidarykite ir pasirinkite subkategorijas ar atskirus patiekalus.",
+  "all": "visos",
+  "showsAs": "Rodoma: {label}",
+  "done": "Atlikta",
+  "summary": "{n, plural, one {Klientai pasirenka {count} patiekalą: {parts}} few {Klientai pasirenka {count} patiekalus: {parts}} many {Klientai pasirenka {count} patiekalo: {parts}} other {Klientai pasirenka {count} patiekalų: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Klientai pasirenka {count} patiekalą, o rinkinyje dar {inc} įskaičiuota: {parts} · {included} įskaičiuota} few {Klientai pasirenka {count} patiekalus, o rinkinyje dar {inc} įskaičiuota: {parts} · {included} įskaičiuota} many {Klientai pasirenka {count} patiekalo, o rinkinyje dar {inc} įskaičiuota: {parts} · {included} įskaičiuota} other {Klientai pasirenka {count} patiekalų, o rinkinyje dar {inc} įskaičiuota: {parts} · {included} įskaičiuota}}",
+  "summaryAllIncluded": "{n, plural, one {Rinkinyje įskaičiuota {count} patiekalas: {included}} few {Rinkinyje įskaičiuota {count} patiekalai: {included}} many {Rinkinyje įskaičiuota {count} patiekalo: {included}} other {Rinkinyje įskaičiuota {count} patiekalų: {included}}}",
+  "items": "{n, plural, one {{count} patiekalas} few {{count} patiekalai} many {{count} patiekalo} other {{count} patiekalų}}",
+  "close": "Uždaryti",
+  "fewer": "Mažiau",
+  "more": "Daugiau"
 }

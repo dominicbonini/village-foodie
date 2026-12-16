@@ -13,5 +13,11 @@
   "backButton": "Geri",
   "cancel": "Ləğv et",
   "chooseRequired": "Məcburi seçimləri edin",
-  "apply": "Kombonu tətbiq et · {amount}"
+  "apply": "Kombonu tətbiq et · {amount}",
+  "slotProgress": "{x}/{n}",
+  "choosePick": "Seçin: {i}/{n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Daxildir",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Belgeler",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "Teslimat",
+      "many": "no"
     }
   }
 }

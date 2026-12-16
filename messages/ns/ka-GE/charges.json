@@ -15,5 +15,6 @@
     "companyNumber": "კომპანიის №",
     "registrationNumber": "სარეგისტრაციო №",
     "taxNumber": "{label}-ის №"
-  }
+  },
+  "delivery": "მიტანის საფასური"
 }

@@ -40,5 +40,18 @@
   "save": "Vista tilboð",
   "emptyBody": "Búðu til samsett tilboð eins og „Hádegistilboð — hvaða pítsa sem er + drykkur + ídýfa á {price}“",
   "manualHelp": "Þetta tilboð birtist ekki á viðburðum nema þú virkir það í flipanum Dagskrá.",
-  "saving": "Vista…"
+  "saving": "Vista…",
+  "howMany": "Fjöldi",
+  "slotPanelTitle": "Hólf {n} – hvað geta viðskiptavinir valið?",
+  "slotPanelHelp": "Hakaðu við heilan flokk eða opnaðu hann til að velja undirflokka eða stakar vörur.",
+  "all": "allir",
+  "showsAs": "Birtist sem: {label}",
+  "done": "Lokið",
+  "summary": "{n, plural, one {Viðskiptavinir velja {count} vöru: {parts}} other {Viðskiptavinir velja {count} vörur: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Viðskiptavinir velja {count} vöru og tilboðið inniheldur {inc} til viðbótar: {parts} · Innifalið: {included}} other {Viðskiptavinir velja {count} vörur og tilboðið inniheldur {inc} til viðbótar: {parts} · Innifalið: {included}}}",
+  "summaryAllIncluded": "{n, plural, one {Tilboðið inniheldur {count} vöru: {included}} other {Tilboðið inniheldur {count} vörur: {included}}}",
+  "items": "{n, plural, one {{count} vara} other {{count} vörur}}",
+  "close": "Loka",
+  "fewer": "Færri",
+  "more": "Fleiri"
 }

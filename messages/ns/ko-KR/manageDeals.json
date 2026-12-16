@@ -40,5 +40,18 @@
   "save": "세트 메뉴 저장",
   "emptyBody": "“점심 세트 — 피자 아무거나 + 음료 + 딥 소스 {price}” 같은 세트 메뉴를 만들어 보세요",
   "manualHelp": "일정 탭에서 켜지 않으면 이 세트 메뉴는 영업 일정에 표시되지 않습니다.",
-  "saving": "저장 중…"
+  "saving": "저장 중…",
+  "howMany": "수량",
+  "slotPanelTitle": "구성 {n} – 고객이 무엇을 고를 수 있나요?",
+  "slotPanelHelp": "카테고리 전체를 선택하거나, 카테고리를 열어 하위 카테고리나 개별 메뉴를 고르세요.",
+  "all": "전체",
+  "showsAs": "표시: {label}",
+  "done": "완료",
+  "summary": "{n, plural, one {고객이 메뉴 {count}개를 고릅니다: {parts}} other {고객이 메뉴 {count}개를 고릅니다: {parts}}}",
+  "summaryIncluded": "{n, plural, one {고객이 메뉴 {count}개를 고르고, {inc}개는 기본 포함입니다: {parts} · {included} 포함} other {고객이 메뉴 {count}개를 고르고, {inc}개는 기본 포함입니다: {parts} · {included} 포함}}",
+  "summaryAllIncluded": "{n, plural, one {메뉴 {count}개가 모두 포함됩니다: {included}} other {메뉴 {count}개가 모두 포함됩니다: {included}}}",
+  "items": "{n, plural, one {메뉴 {count}개} other {메뉴 {count}개}}",
+  "close": "닫기",
+  "fewer": "줄이기",
+  "more": "늘리기"
 }

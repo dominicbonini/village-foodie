@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "כרטיסיות ניקוב דיגיטליות"
+    },
+    "delivery": {
+      "name": "הזמנות משלוח"
     }
   },
   "cardRegionOnline": "{region} רגילים",

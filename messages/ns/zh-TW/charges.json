@@ -15,5 +15,6 @@
     "companyNumber": "公司編號",
     "registrationNumber": "登記編號",
     "taxNumber": "{label}編號"
-  }
+  },
+  "delivery": "外送費"
 }

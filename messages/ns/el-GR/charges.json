@@ -15,5 +15,6 @@
     "companyNumber": "Αρ. εταιρείας",
     "registrationNumber": "Αρ. μητρώου",
     "taxNumber": "Αρ. {label}"
-  }
+  },
+  "delivery": "Κόστος παράδοσης"
 }

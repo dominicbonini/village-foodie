@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # 服務條款
 
 **最後更新:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ HatchGrab 是讓餐車業者接收及管理訂單的軟體。Village Foodie 是�
 - 你不得複製、還原工程、轉售本服務或以貼牌方式提供本服務，亦不得利用本服務開發競爭產品。
 - 本公司得利用關於本服務使用情形的匿名化、彙整資料，以營運及改善本服務。該等資料絕不會識別你或你的顧客。
 - 未事先徵詢你的意見，本公司不會在行銷中使用你的營業名稱或標誌。如本公司希望介紹你，將與你聯絡以取得你的許可，你可自由拒絕，或於日後撤回許可。
+- HatchGrab 使用 Google 地圖的功能及內容，以查核英國境外的外送地址。其使用受 [Google 地圖服務條款](https://maps.google.com/help/terms_maps/)及 [Google 隱私權政策](https://policies.google.com/privacy)規範。
 
 ---
 

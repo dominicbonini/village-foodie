@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Digitale Stempelkarten"
+    },
+    "delivery": {
+      "name": "Lieferbestellungen"
     }
   },
   "cardRegionOnline": "{region} (Standardkarten)",

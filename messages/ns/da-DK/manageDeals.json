@@ -40,5 +40,18 @@
   "save": "Gem menu",
   "emptyBody": "Opret en samlet menu som »Frokostmenu — valgfri pizza + drikkevare + dip for {price}«",
   "manualHelp": "Denne menu vises ikke ved arrangementer, medmindre du slår den til under fanen Kalender.",
-  "saving": "Gemmer…"
+  "saving": "Gemmer…",
+  "howMany": "Antal",
+  "slotPanelTitle": "Valg {n} — hvad kan kunderne vælge?",
+  "slotPanelHelp": "Sæt flueben ved en hel kategori, eller åbn den for at vælge underkategorier eller enkelte varer.",
+  "all": "alle",
+  "showsAs": "Vises som: {label}",
+  "done": "Færdig",
+  "summary": "{n, plural, one {Kunderne vælger {count} vare: {parts}} other {Kunderne vælger {count} varer: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Kunderne vælger {count} vare og får {inc} inkluderet: {parts} · {included} inkluderet} other {Kunderne vælger {count} varer og får {inc} inkluderet: {parts} · {included} inkluderet}}",
+  "summaryAllIncluded": "{n, plural, one {Kunderne får {count} vare inkluderet: {included}} other {Kunderne får {count} varer inkluderet: {included}}}",
+  "items": "{n, plural, one {{count} vare} other {{count} varer}}",
+  "close": "Luk",
+  "fewer": "Færre",
+  "more": "Flere"
 }

@@ -15,5 +15,6 @@
     "companyNumber": "የኩባንያ ቁ.",
     "registrationNumber": "የምዝገባ ቁ.",
     "taxNumber": "የ{label} ቁ."
-  }
+  },
+  "delivery": "የማድረሻ ክፍያ"
 }

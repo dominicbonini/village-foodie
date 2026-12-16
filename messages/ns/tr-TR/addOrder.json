@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} boş",
     "windowShort": "{start}–{end} · {cat} · {free} boş, {share} gerekiyor",
     "kitchen": "Mutfağınız aynı anda en fazla {cap} ürün pişirebilir. {start}–{end} arasında zaten {existing} ürün pişiyor ve bu sipariş {add} ürün daha gerektiriyor.",
-    "beforeOpen": "{cat} ({slot}): pişirmeye etkinliğiniz açılmadan önce başlanması gerekirdi."
+    "beforeOpen": "{cat} ({slot}): pişirmeye etkinliğiniz açılmadan önce başlanması gerekirdi.",
+    "tooSoon": "{cat} ({slot}): pişirmeye başlamak için artık çok geç."
   }
 }

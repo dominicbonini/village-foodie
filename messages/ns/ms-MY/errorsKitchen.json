@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Tambah nama acara} times {Tambah masa mula dan tamat} end {Masa tamat mesti selepas mula} van {Pilih van} date {Acara yang dicipta di sini untuk hari ini sahaja} other {Semak butiran acara}}",
   "event_overlaps": "Ini bertindih dengan acara lain hari ini.",
   "order_finished_edit": "Pesanan ini sudah selesai, jadi ia tidak boleh diubah.",
-  "order_finished_cancel": "Pesanan ini sudah selesai, jadi ia tidak boleh dibatalkan."
+  "order_finished_cancel": "Pesanan ini sudah selesai, jadi ia tidak boleh dibatalkan.",
+  "deal_pick_invalid": "Sesetengah pilihan untuk {deal} tidak tersedia. Pilih semula.",
+  "delivery_unavailable": "Penghantaran tidak dihidupkan untuk acara ini.",
+  "delivery_window_full": "Setengah jam itu sudah penuh untuk penghantaran. Pilih masa lain.",
+  "delivery_details": "Tambah nama, nombor telefon dan alamat, dan semak poskod.",
+  "delivery_no_time": "Tiada lagi masa penghantaran di acara ini. Pilih masa.",
+  "delivery_outside_address": "Alamat ini di luar kawasan penghantaran anda. Tandakan “Hantar juga” untuk menerima pesanan.",
+  "delivery_address_not_found": "Alamat tidak ditemui. Semak semula, atau tandakan “Hantar juga” untuk menerima pesanan."
 }

@@ -15,5 +15,6 @@
     "companyNumber": "회사 번호",
     "registrationNumber": "등록 번호",
     "taxNumber": "{label} 번호"
-  }
+  },
+  "delivery": "배달비"
 }

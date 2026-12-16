@@ -15,5 +15,6 @@
     "companyNumber": "Fyrirtækjanr.",
     "registrationNumber": "Skráningarnr.",
     "taxNumber": "{label}-nr."
-  }
+  },
+  "delivery": "Heimsendingargjald"
 }

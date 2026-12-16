@@ -586,7 +586,8 @@
       "companyNumber": "会社番号",
       "registrationNumber": "登録番号",
       "taxNumber": "{label}番号"
-    }
+    },
+    "delivery": "配達料"
   },
   "menuBadges": {
     "soldOut": "売り切れ",
@@ -701,7 +702,18 @@
     "order_not_placed": "申し訳ありません。ご注文を確定できませんでした。代金はいただいていません。",
     "truck_not_taking_orders": "このキッチンカーは注文の受付を終了しました。代金はいただいていません。",
     "category_closed_paying": "申し訳ありません。お支払い中に{category}の受付が終了したため、ご注文を確定できませんでした。代金はいただいていません。",
-    "pay_at_hatch_unavailable": "このキッチンカーは現在、受け取り時のお支払いでのオンライン注文を受け付けていません。カードでお支払いください。"
+    "pay_at_hatch_unavailable": "このキッチンカーは現在、受け取り時のお支払いでのオンライン注文を受け付けていません。カードでお支払いください。",
+    "deal_pick_invalid": "{deal}で選んだ商品の一部がご利用いただけません。もう一度お選びください。",
+    "delivery_unavailable": "このご注文では配達をご利用いただけません。受け取りでご注文いただけます。",
+    "delivery_outside": "申し訳ありません。{postcode}へは配達しておりません。",
+    "delivery_not_found": "その郵便番号が見つかりませんでした。",
+    "delivery_lookup_down": "現在、郵便番号を確認できません。しばらくしてからもう一度お試しください。",
+    "delivery_minimum": "配達にはあと{amount}のご注文が必要です",
+    "delivery_window_full": "その配達時間はいっぱいです。別の時間をお選びください。",
+    "delivery_details": "住所と電話番号を入力してください。",
+    "delivery_outside_address": "申し訳ありません。この住所へは配達しておりません。",
+    "delivery_address_not_found": "その住所が見つかりませんでした。ご確認のうえ、もう一度お試しください。",
+    "delivery_lookup_down_address": "現在、住所を確認できません。しばらくしてからもう一度お試しください。"
   },
   "deals": {
     "back": "← 戻る",
@@ -718,7 +730,13 @@
     "backButton": "戻る",
     "cancel": "キャンセル",
     "chooseRequired": "必須オプションを選択してください",
-    "apply": "セットを適用 · {amount}"
+    "apply": "セットを適用 · {amount}",
+    "slotProgress": "{x}/{n}",
+    "choosePick": "{n}点中{i}点目を選択…",
+    "autoFilled": "{dish} × {n}",
+    "included": "セット込み",
+    "qtyLabel": "{label} {qty}点",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "こんにちは👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {出店名を入力してください} times {開始時刻と終了時刻を入力してください} end {終了時刻は開始より後にしてください} van {車両を選んでください} date {ここで作成する出店は本日分のみです} other {出店の内容を確認してください}}",
     "event_overlaps": "本日の別の出店と時間が重なっています。",
     "order_finished_edit": "この注文はすでに終了しているため、変更できません。",
-    "order_finished_cancel": "この注文はすでに終了しているため、キャンセルできません。"
+    "order_finished_cancel": "この注文はすでに終了しているため、キャンセルできません。",
+    "deal_pick_invalid": "{deal}で選んだ商品の一部が利用できません。もう一度選択してください。",
+    "delivery_unavailable": "この出店では配達がオフになっています。",
+    "delivery_window_full": "その30分枠は配達がいっぱいです。別の時間を選んでください。",
+    "delivery_details": "名前、電話番号、住所を入力し、郵便番号を確認してください。",
+    "delivery_no_time": "この出店で選べる配達時間が残っていません。時間を選んでください。",
+    "delivery_outside_address": "この住所は配達エリア外です。注文を受けるには「それでも配達する」にチェックを入れてください。",
+    "delivery_address_not_found": "住所が見つかりません。確認するか、「それでも配達する」にチェックを入れて注文を受けてください。"
   },
   "kitchenModals": {
     "close": "閉じる",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}〜{end}・{cat}・空き{free}",
       "windowShort": "{start}〜{end}・{cat}・空き{free}（必要数{share}）",
       "kitchen": "キッチンで同時に調理できるのは{cap}点までです。{start}〜{end}はすでに{existing}点を調理中で、この注文にはさらに{add}点が必要です。",
-      "beforeOpen": "{slot}の{cat}は、出店の開始前に調理を始める必要があります。"
+      "beforeOpen": "{slot}の{cat}は、出店の開始前に調理を始める必要があります。",
+      "tooSoon": "{slot}の{cat}の調理を始めるには遅すぎます。"
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "セットを保存",
     "emptyBody": "「ランチセット — お好きなピザ＋ドリンク＋ディップで{price}」のようなセットを作成しましょう",
     "manualHelp": "出店スケジュールタブで有効にしない限り、このセットは出店に表示されません。",
-    "saving": "保存中…"
+    "saving": "保存中…",
+    "howMany": "数量",
+    "slotPanelTitle": "枠{n} – お客様が選べる商品",
+    "slotPanelHelp": "カテゴリ全体にチェックを入れるか、カテゴリを開いてサブカテゴリや個別の品目を選んでください。",
+    "all": "すべて",
+    "showsAs": "表示：{label}",
+    "done": "完了",
+    "summary": "{n, plural, other {お客様は{count}点を選びます：{parts}}}",
+    "summaryIncluded": "{n, plural, other {お客様は{count}点を選び、{inc}点はセット込みです：{parts} · {included}はセット込み}}",
+    "summaryAllIncluded": "{n, plural, other {{count}点すべてセット込みです：{included}}}",
+    "items": "{n, plural, other {{count}点}}",
+    "close": "閉じる",
+    "fewer": "減らす",
+    "more": "増やす"
   },
   "eventTypes": {
     "title": "出店タイプ",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "カテゴリを選択してください",
       "itemAdded": "商品を追加しました",
       "itemRemoved": "商品を削除しました",
-      "categoryOrderUpdated": "カテゴリの順番を更新しました"
+      "categoryOrderUpdated": "カテゴリの順番を更新しました",
+      "itemOrderUpdated": "商品の順番を更新しました"
     },
     "hiddenNotice": {
       "title": "{count, plural, other {#点の商品}}がお客様に表示されていません",
@@ -5926,7 +5966,7 @@
   "landingNav": {
     "homeLabel": "HatchGrabホーム",
     "cta": "メニューをアップロード →",
-    "ctaShort": "メニューを\u200bアップロード",
+    "ctaShort": "メニューを​アップロード",
     "features": "機能",
     "pricing": "料金",
     "logIn": "ログイン",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "デジタルスタンプカード"
+      },
+      "delivery": {
+        "name": "デリバリー注文"
       }
     },
     "cardRegionOnline": "{region}の標準料金",
@@ -6376,6 +6419,10 @@
       "paperwork": {
         "name": "書類管理",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "デリバリー",
+        "many": "no"
       }
     }
   },
@@ -6516,7 +6563,8 @@
       "whatsapp_auto_replies": "メニューや出店スケジュールに関するWhatsAppの問い合わせに自動で返信します。",
       "messenger_instagram_replies": "WhatsApp自動返信と同じ機能を、MessengerとInstagramの問い合わせにも。",
       "sms_order_alerts": "注文の準備ができたら、お客様にSMSで自動通知します。",
-      "loyalty_stamp_cards": "デジタルスタンプカードでリピーターに特典を。スタンプの付与も特典の利用も自動です。"
+      "loyalty_stamp_cards": "デジタルスタンプカードでリピーターに特典を。スタンプの付与も特典の利用も自動です。",
+      "delivery": "近くのお客さまに配達できます。配達距離、配達料、最低注文金額はご自身で決められます。"
     },
     "metaTitle": "プランと機能の比較 — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "「{quote}」"
+    }
+  },
+  "delivery": {
+    "pickup": "受け取り",
+    "orDelivery": "またはデリバリー",
+    "delivery": "デリバリー",
+    "sheetTitle": "受け取りまたはデリバリー",
+    "yourPostcode": "郵便番号",
+    "check": "確認",
+    "checking": "確認中…",
+    "done": "完了",
+    "available": "✓ 配達できます",
+    "feeFreeFrom": "配達料{fee} · {freeFrom}以上で無料",
+    "fee": "配達料{fee}",
+    "freeDelivery": "配達無料",
+    "minimum": "最低注文金額{amount}",
+    "cardPayment": "カード決済",
+    "outside": "申し訳ありません。{postcode}へは配達しておりません。",
+    "pickupInstead": "受け取りで注文する",
+    "notFound": "その郵便番号が見つかりませんでした。",
+    "unavailable": "現在、郵便番号を確認できません。しばらくしてからもう一度お試しください。",
+    "noDeliveryToday": "本日は配達を行っていません。",
+    "addForMinimum": "配達にはあと{amount}のご注文が必要です",
+    "addForFree": "あと{amount}のご注文で配達無料",
+    "switchToDelivery": "デリバリーに切り替える",
+    "food": "料理",
+    "free": "無料",
+    "total": "合計",
+    "deliveryTime": "配達時間",
+    "asap": "できるだけ早く",
+    "around": "{time}頃",
+    "chooseTime": "時間を選ぶ",
+    "orLater": "{time}以降",
+    "deliveryAddress": "配達先住所",
+    "change": "変更",
+    "street": "町名・番地",
+    "gbStreet": "家の名前または番地・通り名",
+    "flat": "建物名・部屋番号",
+    "gbFlat": "部屋番号・建物名など",
+    "optional": "任意",
+    "town": "市区町村",
+    "driverNote": "配達員へのメモ",
+    "driverNotePlaceholder": "例：横のインターホンを押してください",
+    "phone": {
+      "pickup": "受け取り",
+      "delivery": "デリバリー",
+      "feeRow": "配達料 {fee}",
+      "feeFree": "配達料 無料",
+      "phone": "電話番号",
+      "postcode": "郵便番号",
+      "check": "確認",
+      "inArea": "✓ 配達エリア内 · {distance}",
+      "outside": "{distance} – 配達エリア（{radius}）外",
+      "deliverAnyway": "それでも配達する",
+      "notFound": "郵便番号が見つかりません – 確認してください",
+      "lookupDown": "郵便番号を確認できませんでした",
+      "street": "町名・番地",
+      "flat": "建物名・部屋番号 — 任意",
+      "town": "市区町村",
+      "driverNote": "配達員へのメモ",
+      "addEmailNotes": "+ メール／メモを追加",
+      "readyLine": "⚡ 約{n}分 · {time}頃に配達",
+      "windowFull": "いっぱい",
+      "name": "お客様名",
+      "windowFullTitle": "{time}の配達枠（30分）がいっぱいです",
+      "windowFullLine": "この30分枠には{n, plural, other {すでに#件の配達}}が予定されています。",
+      "windowFullConfirm": "{time}の配達枠（30分）はいっぱいです。それでも移動しますか？",
+      "notFoundBy": {
+        "postcode": "郵便番号が見つかりません – 確認してください",
+        "eircode": "Eircodeが見つかりません – 確認してください",
+        "zip": "ZIPコードが見つかりません – 確認してください",
+        "postalCode": "郵便番号が見つかりません – 確認してください"
+      },
+      "lookupDownBy": {
+        "postcode": "郵便番号を確認できませんでした",
+        "eircode": "Eircodeを確認できませんでした",
+        "zip": "ZIPコードを確認できませんでした",
+        "postalCode": "郵便番号を確認できませんでした"
+      },
+      "addressNotFound": "住所が見つかりません – 確認してください",
+      "addressLookupDown": "住所を確認できませんでした",
+      "details": "配達情報",
+      "detailsPrompt": "配達情報…",
+      "deliveringAnyway": "それでも配達",
+      "phoneOrder": "電話注文",
+      "edited": "変更済み",
+      "addressHeading": "住所",
+      "customerHeading": "お客様",
+      "detailsMissing": "情報が不足しています"
+    },
+    "payTotal": "{total}を支払う",
+    "tag": "デリバリー",
+    "onItsWay": "お届け中",
+    "onItsWayLine": "ご注文をお届け中です！",
+    "deliveringTo": "お届け先",
+    "fullTime": "いっぱい",
+    "settings": {
+      "title": "デリバリー",
+      "switch": "デリバリー",
+      "switchHelp": "受け取りに加えて、お客様がデリバリーも選べるようにします。",
+      "distance": "配達距離",
+      "unit": "{unit, select, km {キロメートル} other {マイル}}",
+      "distanceHelp": "営業している場所からの直線距離です。実際の走行距離は通常もう少し長くなります。",
+      "charge": "配達料",
+      "chargeHelp": "配達無料にするには0を入力してください。",
+      "phoneChargeQ": "電話注文は別の配達料にしますか？",
+      "phoneChargeQHelp": "「注文を追加」で受けた注文が対象です。",
+      "phoneCharge": "電話注文の配達料",
+      "phoneChargeHelp": "無料にするには0を入力してください。",
+      "freeFrom": "配達無料になる金額",
+      "freeFromHelp": "この金額以上の料理の注文に適用されます。常に配達料を請求する場合は空欄のままにしてください。",
+      "minimum": "最低注文金額",
+      "minimumHelp": "配達料を除いた料理の合計金額です。最低金額を設けない場合は空欄のままにしてください。",
+      "takes": "配達にかかる時間（目安）",
+      "mins": "{n}分",
+      "takesHelp": "調理時間に加算して配達時間を算出します。",
+      "maxPer30": "30分あたりの最大配達件数",
+      "maxPer30Help": "30分単位（18:00、18:30…）で数え、電話注文も含みます。いっぱいになった30分枠は表示されません。上限を設けない場合は空欄のままにしてください。",
+      "cardWarning": "オンラインのデリバリーにはカード決済が必要です。それまでは、デリバリーは電話注文のみとなります。",
+      "setUpCard": "カード決済を設定する",
+      "turnOffConfirm": "未完了のデリバリー注文が{n}件あります。それでもオフにしますか？",
+      "turnOff": "オフにする",
+      "cancel": "キャンセル",
+      "save": "保存",
+      "saved": "保存しました",
+      "saveFailed": "保存できませんでした。もう一度お試しください。",
+      "invalid": "この値を確認してください。",
+      "eventOn": "この出店ではオン",
+      "eventOff": "この出店ではオフ",
+      "eventOffPickup": "この出店ではオフ。受け取りは引き続き利用できます。",
+      "stillOpen": "未完了のデリバリー注文が{n}件あります – そのまま続行されます。",
+      "notInCountryYet": "お使いの国ではまだデリバリーをご利用いただけません。"
+    },
+    "card": {
+      "word": "デリバリー",
+      "arrives": "到着 約{time}",
+      "kitchen": "約{time}",
+      "outsideArea": "エリア外",
+      "notChecked": "未確認",
+      "distance": "{unit, select, km {{n}km} other {{n}マイル}}",
+      "deliverTo": "配達先",
+      "outForDelivery": "配達中",
+      "outToast": "注文 #{id}を{paidToo, select, yes {支払い済み・配達中にしました} other {配達中にしました}}",
+      "undoneNotOut": "元に戻しました — 配達中ではありません",
+      "markPaidAndOut": "支払い済み・配達中にする",
+      "cashAndOut": "現金・配達中",
+      "cardAndOut": "カード・配達中"
+    },
+    "ticket": {
+      "banner": "デリバリー",
+      "readyDeliver": "完成 {ready} - 配達 約{time}",
+      "note": "メモ：{note}",
+      "tel": "電話 {phone}"
+    },
+    "email": {
+      "tag": "デリバリー",
+      "around": "{time}頃",
+      "deliveringTo": "お届け先：{address}",
+      "onItsWaySubject": "注文 #{id}をお届け中です — {truck}",
+      "onItsWayHeading": "ご注文をお届け中です！",
+      "onItsWayTo": "お届け先：{address}。",
+      "viewOrder": "注文を見る",
+      "operatorTag": "デリバリー",
+      "operatorTo": "配達先：{address}",
+      "operatorNote": "メモ：{note}",
+      "operatorTime": "完成 {ready} · 配達 約{time}"
+    },
+    "timeChosen": "✓ 配達時間：{time}",
+    "yourPostal": {
+      "postcode": "郵便番号",
+      "eircode": "Eircode",
+      "zip": "ZIPコード",
+      "postalCode": "郵便番号"
+    },
+    "yourAddress": "ご住所",
+    "notFoundBy": {
+      "postcode": "その郵便番号が見つかりませんでした。",
+      "eircode": "そのEircodeが見つかりませんでした。",
+      "zip": "そのZIPコードが見つかりませんでした。",
+      "postalCode": "その郵便番号が見つかりませんでした。"
+    },
+    "notFoundAddress": "その住所が見つかりませんでした。ご確認のうえ、もう一度お試しください。",
+    "unavailableAddress": "現在、住所を確認できません。しばらくしてからもう一度お試しください。",
+    "outsideAddress": "申し訳ありません。この住所へは配達しておりません。",
+    "addressInside": "✓ この住所へ配達できます。",
+    "townLabel": {
+      "area": "市区町村",
+      "townOrArea": "市区町村・地域",
+      "city": "市区町村",
+      "suburb": "地区",
+      "townOrCity": "市区町村",
+      "district": "地区"
     }
   }
 }

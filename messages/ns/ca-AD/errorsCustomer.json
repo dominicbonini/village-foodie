@@ -34,5 +34,16 @@
   "order_not_placed": "Ho sentim: no hem pogut fer la teva comanda. No s’ha cobrat res.",
   "truck_not_taking_orders": "Aquest food truck ja no accepta comandes. No s’ha cobrat res.",
   "category_closed_paying": "Ho sentim: mentre pagaves s’ha tancat la categoria {category}, així que no hem pogut fer la teva comanda. No s’ha cobrat res.",
-  "pay_at_hatch_unavailable": "Ara mateix aquest food truck no accepta comandes en línia amb «Paga en recollir». Paga amb targeta."
+  "pay_at_hatch_unavailable": "Ara mateix aquest food truck no accepta comandes en línia amb «Paga en recollir». Paga amb targeta.",
+  "deal_pick_invalid": "{deal}: algunes opcions no estan disponibles. Torna a triar, si us plau.",
+  "delivery_unavailable": "L’enviament a domicili no està disponible per a aquesta comanda. Pots demanar per recollir.",
+  "delivery_outside": "Ho sentim, no fem enviaments al codi postal {postcode}.",
+  "delivery_not_found": "No hem trobat aquest codi postal.",
+  "delivery_lookup_down": "Ara mateix no podem comprovar els codis postals. Torna-ho a provar d’aquí a una estona.",
+  "delivery_minimum": "Afegeix {amount} més per a l’enviament a domicili",
+  "delivery_window_full": "Aquesta hora de lliurament és completa. Tria una altra hora.",
+  "delivery_details": "Omple la teva adreça i el teu número de telèfon.",
+  "delivery_outside_address": "Ho sentim, no fem enviaments a aquesta adreça.",
+  "delivery_address_not_found": "No hem trobat aquesta adreça. Comprova-la i torna-ho a provar.",
+  "delivery_lookup_down_address": "Ara mateix no podem comprovar adreces. Torna-ho a provar d’aquí a una estona."
 }

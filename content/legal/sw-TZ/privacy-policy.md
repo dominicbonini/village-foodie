@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Sera ya Faragha
 
 **Ilisasishwa mwisho:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Unapoweka oda kupitia ukurasa wa oda wa food truck, tunakusanya na kuipa food tr
 
 - Jina lako.
 - Anwani yako ya barua pepe, ukiitoa, ili food truck iweze kukutumia uthibitisho na kukujulisha kwamba oda yako iko tayari.
-- Namba yako ya simu, ukiitoa.
-- Oda yako: bidhaa, maelezo yoyote au taarifa za mzio unazoongeza, muda wa kuchukua oda, na kiasi.
+- Namba yako ya simu, ukiitoa. Namba ya simu inahitajika kwa oda ya kuletewa.
+- Kwa oda ya kuletewa: anwani yako ya kuletewa oda na maelezo yoyote kwa dereva.
+- Oda yako: bidhaa, maelezo yoyote au taarifa za mzio unazoongeza, muda wa kuchukua au kuletewa oda, na kiasi.
 
 **Hatuuzi data hizi, hatuzitumii kwa masoko yetu wenyewe, wala hatuzishiriki na food truck nyingine.** Tunazitumia tu kutoa huduma ya oda kwa food truck ambayo uliagiza kutoka kwayo.
 
 Food truck ndiyo huamua muda wa kuhifadhi taarifa zako na jinsi watakavyowasiliana nawe baadaye. Taratibu zao wenyewe za faragha ndizo zinazohusika katika hilo. Ikiwa huna uhakika food truck ni ipi, wasiliana nasi kupitia privacy@hatchgrab.com na tutakuelekeza kwao.
 
 **Maelezo ya mzio na ya lishe.** Tunayapitisha kwa food truck pamoja na oda yako na hatuyatumii kwa jambo lingine lolote. Tunayaondoa, pamoja na jina lako na taarifa zako za mawasiliano, miezi 12 baada ya oda (tazama sehemu ya 7).
+
+**Anwani za kuletewa oda.** Ili kuangalia kama food truck inaleta oda hadi ulipo, tunatuma postikodi au anwani unayoweka — na hakuna kingine chochote kukuhusu — kwa huduma ya kutafuta mahali: postcodes.io nchini Uingereza, Google kwingineko. Tunatumia mahali panaporejeshwa na huduma hiyo tu kubaini kama uko ndani ya eneo ambalo food truck hiyo inaleta oda.
 
 **Taarifa za viambato vinavyosababisha mzio.** Pale food truck inapochapisha taarifa za viambato vinavyosababisha mzio, tunaonyesha kile ambacho food truck imethibitisha. Hatuzihakiki sisi wenyewe. Daima iambie food truck moja kwa moja ikiwa una mzio mkali.
 
@@ -133,6 +136,8 @@ Tunatumia idadi ndogo ya watoa huduma, na kila mmoja wao huchakata data kwa mael
 | Apple na Google | Kufikisha arifa (push notifications) kwenye kifaa chako | Marekani |
 | Meta (WhatsApp) | Kubeba ujumbe wa WhatsApp kati ya wateja wako na namba ya simu ya biashara yako | Marekani |
 | Stripe | Kupokea malipo kutoka kwa wateja wako na kuyapitisha kwako | Marekani |
+| postcodes.io (Ideal Postcodes) | Kupata mahali postikodi ilipo, ili kuangalia kama food truck inaleta oda huko (postikodi pekee) | Uingereza / Umoja wa Ulaya |
+| Google (Geocoding) | Kupata mahali postikodi au anwani ya kuletewa oda ilipo, nje ya Uingereza (postikodi au anwani pekee) | Marekani |
 | Anthropic (Claude) | Kutafsiri ujumbe unaotutumia na kusaidia kuandaa rasimu za majibu yetu | Marekani |
 | Namecheap | Masanduku yetu ya barua pepe | Marekani |
 
@@ -140,7 +145,7 @@ Tunaweza pia kufichua data pale tunapolazimika kisheria, au ili kuthibitisha au 
 
 **Hatuuzi taarifa binafsi, na hatuzishiriki kwa ajili ya matangazo.**
 
-**Uhamishaji wa data kimataifa.** Data za akaunti yako na data za oda zinahifadhiwa na kuchakatwa nchini Uingereza. Baadhi ya mambo yanashughulikiwa nje yake: kutoa yaliyomo kwenye menyu na majibu ya kiotomatiki ya WhatsApp, ambayo yanatumia huduma ya Google nchini Marekani; kufikisha ujumbe wa WhatsApp, kunakoshughulikiwa na Meta nchini Marekani; malipo, yanayoshughulikiwa na Stripe nchini Marekani; arifa (push notifications), zinazofikishwa na Apple na Google nchini Marekani; kutafsiri ujumbe na kuandaa rasimu za majibu, kunakotumia Anthropic nchini Marekani; na masanduku yetu ya barua pepe, yanayohifadhiwa na Namecheap nchini Marekani. Pale data zinapotoka nje ya Uingereza, uhamishaji unalindwa na kanuni za utoshelevu za Uingereza (UK adequacy regulations) au na Mkataba wa Kimataifa wa Uhamishaji wa Data (International Data Transfer Agreement) au Nyongeza yake (Addendum), na, pale sheria ya nchi yako inapotaka hivyo, na kinga inayotambuliwa na sheria hiyo. Unaweza kutuomba maelezo ya kinga zinazohusika.
+**Uhamishaji wa data kimataifa.** Data za akaunti yako na data za oda zinahifadhiwa na kuchakatwa nchini Uingereza. Baadhi ya mambo yanashughulikiwa nje yake: kutoa yaliyomo kwenye menyu, majibu ya kiotomatiki ya WhatsApp na ukaguzi wa anwani za kuletewa oda nje ya Uingereza, ambayo yanatumia huduma za Google nchini Marekani; kufikisha ujumbe wa WhatsApp, kunakoshughulikiwa na Meta nchini Marekani; malipo, yanayoshughulikiwa na Stripe nchini Marekani; arifa (push notifications), zinazofikishwa na Apple na Google nchini Marekani; kutafsiri ujumbe na kuandaa rasimu za majibu, kunakotumia Anthropic nchini Marekani; na masanduku yetu ya barua pepe, yanayohifadhiwa na Namecheap nchini Marekani. Pale data zinapotoka nje ya Uingereza, uhamishaji unalindwa na kanuni za utoshelevu za Uingereza (UK adequacy regulations) au na Mkataba wa Kimataifa wa Uhamishaji wa Data (International Data Transfer Agreement) au Nyongeza yake (Addendum), na, pale sheria ya nchi yako inapotaka hivyo, na kinga inayotambuliwa na sheria hiyo. Unaweza kutuomba maelezo ya kinga zinazohusika.
 
 Huduma yetu inapokua tunaweza kuongeza watoa huduma, akiwemo mtoa huduma wa SMS. Tutasasisha orodha hii kabla hawajaanza kuchakata data zako.
 
@@ -149,7 +154,8 @@ Huduma yetu inapokua tunaweza kuongeza watoa huduma, akiwemo mtoa huduma wa SMS.
 ## 7. Tunahifadhi data kwa muda gani
 
 - **Akaunti za waendeshaji:** muda wote akaunti inapotumika, na kwa miezi 12 baada ya kufungwa.
-- **Rekodi za oda zenye taarifa za wateja:** miezi 12, baada ya hapo jina, barua pepe na simu ya mteja, pamoja na maelezo yoyote kwenye oda (yakiwemo maelezo ya mzio au ya lishe), huondolewa na kubaki tu data za oda zisizomtambulisha mtu.
+- **Rekodi za oda zenye taarifa za wateja:** miezi 12, baada ya hapo jina, barua pepe na simu ya mteja, anwani yoyote ya kuletewa oda na maelezo kwa dereva, pamoja na maelezo yoyote kwenye oda (yakiwemo maelezo ya mzio au ya lishe), huondolewa na kubaki tu data za oda zisizomtambulisha mtu.
+- **Taarifa za mahali pa kuletewa oda zilizopatikana kupitia Google** (nje ya Uingereza: mahali anwani ya kuletewa oda ilipo na umbali wake kutoka kwa food truck): zinafutwa ndani ya siku 30 baada ya oda.
 - **Oda za kadi mtandaoni ambazo hazikukamilika** (zilizoanzishwa lakini hazikuwekwa kamwe): zinafutwa ndani ya siku moja baada ya muda wake kuisha. Ikiwa malipo ya kadi yalikuwa bado yameshikiliwa, zinafutwa ndani ya siku moja baada ya pesa hizo zilizoshikiliwa kuachiliwa.
 - **Ujumbe wa WhatsApp ambao wateja wako wanatuma kwa food truck, na majibu yetu ya kiotomatiki:** miezi 12.
 - **Data za oda na mauzo zisizomtambulisha mtu:** zinahifadhiwa bila kikomo cha muda, ili food truck zibaki na historia yao ya biashara. Data hizi haziwezi kuhusishwa tena na mtu binafsi.
@@ -180,7 +186,7 @@ Sheria ya mahali unapoishi inaweza kukupa haki hizi kwa majina mengine, au haki 
 
 **Kutoa ombi.** Tuma barua pepe kwa privacy@hatchgrab.com. Tutahakiki kwamba ombi ni halisi kabla ya kulishughulikia. Unaweza kumwomba mtu mwingine atoe ombi kwa niaba yako, na hatutakutendea tofauti kwa sababu ya kutoa ombi. Tutajibu ndani ya mwezi mmoja, au mapema zaidi ikiwa sheria ya nchi yako inataka hivyo. Ikiwa uliagiza kutoka kwa food truck, tunaweza kupitisha ombi lako kwa food truck hiyo, kwa sababu ndiyo inayoamua jinsi taarifa za oda yako zinavyotumika. Tukikataa ombi, unaweza kutuomba tuliangalie upya kwa kujibu jibu letu.
 
-**Kufuta akaunti yako.** Waendeshaji wanaweza kuomba akaunti ifutwe kutoka ndani ya programu au kwa kutuma barua pepe kwa privacy@hatchgrab.com. Tutafuta akaunti yako na taarifa binafsi, isipokuwa pale tunapolazimika kuhifadhi rekodi kwa sababu za kihasibu au za kisheria. Akaunti ya mwendeshaji inapofutwa, tunaondoa pia majina, taarifa za mawasiliano na maelezo ya wateja wake kwenye oda tunazohifadhi.
+**Kufuta akaunti yako.** Waendeshaji wanaweza kuomba akaunti ifutwe kutoka ndani ya programu au kwa kutuma barua pepe kwa privacy@hatchgrab.com. Tutafuta akaunti yako na taarifa binafsi, isipokuwa pale tunapolazimika kuhifadhi rekodi kwa sababu za kihasibu au za kisheria. Akaunti ya mwendeshaji inapofutwa, tunaondoa pia majina, taarifa za mawasiliano, anwani za kuletewa oda na maelezo ya wateja wake kwenye oda tunazohifadhi.
 
 **Barua pepe za masoko.** Tunatuma barua pepe za masoko pale tu sheria ya mahali unapoishi inaporuhusu, jambo ambalo katika baadhi ya nchi linamaanisha kwa ridhaa yako tu. Kila moja inasema imetoka kwa nani, ina anwani yetu ya posta na inakueleza jinsi ya kuacha kuzipokea. Ukituomba tuache, tutaacha, bila malipo na ndani ya siku 10 za kazi. Barua pepe kuhusu oda au akaunti yako si za masoko. Ikiwa sisi au food truck tunatoa taarifa za oda kwa ujumbe mfupi, utazipata tu ukikubali, na unaweza kuzisimamisha wakati wowote.
 

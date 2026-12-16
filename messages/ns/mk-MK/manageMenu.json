@@ -25,7 +25,8 @@
     "chooseCategory": "Изберете категорија",
     "itemAdded": "Артиклот е додаден",
     "itemRemoved": "Артиклот е отстранет",
-    "categoryOrderUpdated": "Редоследот на категориите е ажуриран"
+    "categoryOrderUpdated": "Редоследот на категориите е ажуриран",
+    "itemOrderUpdated": "Редоследот на артиклите е ажуриран"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# артикл не е видлив} other {# артикли не се видливи}} за клиентите",

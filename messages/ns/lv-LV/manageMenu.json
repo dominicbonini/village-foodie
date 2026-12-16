@@ -25,7 +25,8 @@
     "chooseCategory": "Izvēlieties kategoriju",
     "itemAdded": "Pozīcija pievienota",
     "itemRemoved": "Pozīcija noņemta",
-    "categoryOrderUpdated": "Kategoriju secība atjaunināta"
+    "categoryOrderUpdated": "Kategoriju secība atjaunināta",
+    "itemOrderUpdated": "Pozīciju secība atjaunināta"
   },
   "hiddenNotice": {
     "title": "{count, plural, zero {# pozīcijas nav redzamas klientiem} one {# pozīcija nav redzama klientiem} other {# pozīcijas nav redzamas klientiem}}",

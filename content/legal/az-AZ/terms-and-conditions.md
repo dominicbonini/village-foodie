@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Xidmət şərtləri
 
 **Son yenilənmə:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Bu məhdudiyyətlər xidmətin qiymətini, planların pulsuz mövcud olmasını 
 - Xidməti kopyalaya, tərsinə mühəndislik edə, yenidən sata və ya öz brendiniz altında (white-label) təqdim edə, yaxud ondan rəqabət aparan məhsul yaratmaq üçün istifadə edə bilməzsiniz.
 - Xidmətdən necə istifadə olunduğu barədə anonimləşdirilmiş, ümumiləşdirilmiş məlumatlardan onu idarə etmək və təkmilləşdirmək üçün istifadə edə bilərik. Bu, heç vaxt sizi və ya müştərilərinizi müəyyən etməyəcək.
 - Əvvəlcə sizdən soruşmadan ticarət adınızı və ya loqonuzu marketinqimizdə istifadə etməyəcəyik. Sizi təqdim etmək istəsək, icazə üçün sizinlə əlaqə saxlayacağıq və siz imtina edə və ya sonradan icazəni geri götürə bilərsiniz.
+- HatchGrab Birləşmiş Krallıqdan kənarda çatdırılma ünvanlarını yoxlamaq üçün Google Xəritə funksiyalarından və məzmunundan istifadə edir. Onların istifadəsi [Google Xəritə Xidmət Şərtləri](https://maps.google.com/help/terms_maps/) və [Google Məxfilik Siyasəti](https://policies.google.com/privacy) ilə tənzimlənir.
 
 ---
 

@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "WhatsApp otomatik yanıt: menünüz ve programınızla ilgili WhatsApp sorularını otomatik olarak yanıtlayın.",
     "messenger_instagram_replies": "WhatsApp otomatik yanıtların aynısı, Messenger ve Instagram soruları için.",
     "sms_order_alerts": "Siparişleri hazır olduğunda müşterilere otomatik olarak SMS gönderin.",
-    "loyalty_stamp_cards": "Tekrar gelen müşterileri dijital sadakat kartlarıyla ödüllendirin — damgalar otomatik olarak toplanır ve kullanılır."
+    "loyalty_stamp_cards": "Tekrar gelen müşterileri dijital sadakat kartlarıyla ödüllendirin — damgalar otomatik olarak toplanır ve kullanılır.",
+    "delivery": "Yakındaki müşterilere teslimat yapın. Mesafeyi, teslimat ücretini ve minimum siparişi siz seçersiniz."
   },
   "metaTitle": "Paketler ve özellikler karşılaştırması — HatchGrab {country}"
 }

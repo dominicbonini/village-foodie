@@ -25,7 +25,8 @@
     "chooseCategory": "Chagua kategoria",
     "itemAdded": "Bidhaa imeongezwa",
     "itemRemoved": "Bidhaa imeondolewa",
-    "categoryOrderUpdated": "Mpangilio wa kategoria umesasishwa"
+    "categoryOrderUpdated": "Mpangilio wa kategoria umesasishwa",
+    "itemOrderUpdated": "Mpangilio wa bidhaa umesasishwa"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {Bidhaa # haionekani} other {Bidhaa # hazionekani}} kwa wateja",

@@ -15,5 +15,6 @@
     "companyNumber": "Ettevõtte nr",
     "registrationNumber": "Registrikood",
     "taxNumber": "{label} nr"
-  }
+  },
+  "delivery": "Kojuveo tasu"
 }

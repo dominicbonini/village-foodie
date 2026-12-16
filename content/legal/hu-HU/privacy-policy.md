@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Adatvédelmi tájékoztató
 
 **Utolsó frissítés:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Amikor egy food truck rendelési oldalán rendelést ad le, a következőket gy�
 
 - Az Ön neve.
 - Az Ön e-mail-címe, ha megadja, hogy a food truck elküldhesse a visszaigazolást, és értesíthesse Önt, amikor elkészült a rendelése.
-- Az Ön telefonszáma, ha megadja.
-- Az Ön rendelése: a tételek, az Ön által hozzáadott megjegyzések vagy allergiával kapcsolatos információk, az átvételi idő és az összeg.
+- Az Ön telefonszáma, ha megadja. Kiszállításos rendeléshez telefonszám szükséges.
+- Kiszállításos rendelés esetén: az Ön szállítási címe és a futárnak szóló esetleges megjegyzés.
+- Az Ön rendelése: a tételek, az Ön által hozzáadott megjegyzések vagy allergiával kapcsolatos információk, az átvételi vagy kiszállítási idő és az összeg.
 
 **Ezeket az adatokat nem adjuk el, nem használjuk saját marketingcélra, és nem osztjuk meg más food truckokkal.** Kizárólag arra használjuk őket, hogy a rendelési szolgáltatást nyújtsuk annak a food trucknak, amelytől Ön rendelt.
 
 A food truck dönti el, mennyi ideig őrzi meg az Ön adatait, és hogyan veszi fel Önnel a kapcsolatot ezt követően. Erre a food truck saját adatvédelmi gyakorlata vonatkozik. Ha nem biztos benne, ki az adott food truck, írjon nekünk a privacy@hatchgrab.com címre, és megmondjuk, kihez forduljon.
 
 **Allergiával és étrenddel kapcsolatos megjegyzések.** Ezeket a rendelésével együtt továbbítjuk a food trucknak, és semmi másra nem használjuk. A nevével és elérhetőségeivel együtt a rendelést követő 12 hónap elteltével eltávolítjuk őket (lásd a 7. pontot).
+
+**Kiszállítási címek.** Annak ellenőrzéséhez, hogy egy food truck kiszállít-e Önhöz, az Ön által megadott irányítószámot vagy címet — és semmi mást Önről — elküldjük egy keresőszolgáltatásnak: az Egyesült Királyságban a postcodes.io-nak, máshol a Google-nek. Az általa visszaadott helyet kizárólag annak megállapítására használjuk, hogy Ön a food truck kiszállítási területén belül van-e.
 
 **Allergénekkel kapcsolatos információk.** Ahol egy food truck allergénekkel kapcsolatos információt tesz közzé, azt jelenítjük meg, amit a food truck megerősített. Ezt nem ellenőrizzük önállóan. Súlyos allergiáról mindig közvetlenül tájékoztassa a food truckot.
 
@@ -133,6 +136,8 @@ Néhány szolgáltatót veszünk igénybe, amelyek mindegyike kizárólag a mi u
 | Apple and Google | Push-értesítések kézbesítése az Ön eszközére | Egyesült Államok |
 | Meta (WhatsApp) | WhatsApp-üzenetek továbbítása a vásárlói és az Ön üzleti telefonszáma között | Egyesült Államok |
 | Stripe | A vásárlóitól érkező fizetések beszedése és továbbítása Önnek | Egyesült Államok |
+| postcodes.io (Ideal Postcodes) | Egy irányítószámhoz tartozó hely megállapítása annak ellenőrzésére, hogy egy food truck kiszállít-e oda (csak az irányítószám) | Egyesült Királyság / Európai Unió |
+| Google (Geocoding) | Egy kiszállítási irányítószámhoz vagy címhez tartozó hely megállapítása az Egyesült Királyságon kívül (csak az irányítószám vagy a cím) | Egyesült Államok |
 | Anthropic (Claude) | Az Ön által nekünk küldött üzenetek fordítása és segítség a válaszaink megfogalmazásában | Egyesült Államok |
 | Namecheap | E-mail-postafiókjaink | Egyesült Államok |
 
@@ -140,7 +145,7 @@ Adatokat akkor is közölhetünk, ha erre jogszabály kötelez minket, vagy jogi
 
 **Személyes adatokat nem adunk el, és hirdetési célból nem osztunk meg.**
 
-**Nemzetközi adattovábbítás.** Fiókadatait és rendelési adatait az Egyesült Királyságban tároljuk és kezeljük. Egyes műveletek azon kívül történnek: az étlapok kiolvasása és a WhatsApp automatikus válaszok, amelyek egy egyesült államokbeli Google-szolgáltatást használnak; a WhatsApp-üzenetek kézbesítése, amelyet a Meta végez az Egyesült Államokban; a fizetések, amelyeket a Stripe kezel az Egyesült Államokban; a push-értesítések, amelyeket az Apple és a Google kézbesít az Egyesült Államokban; az üzenetek fordítása és a válaszok megfogalmazása, amelyek egy egyesült államokbeli Anthropic-szolgáltatást használnak; valamint e-mail-postafiókjaink, amelyeket a Namecheap üzemeltet az Egyesült Államokban. Ahol adatok hagyják el az Egyesült Királyságot, a továbbításra az Egyesült Királyság megfelelőségi szabályai (UK adequacy regulations), illetve az International Data Transfer Agreement (nemzetközi adattovábbítási megállapodás) vagy az Addendum, valamint – ahol az Ön országának joga ezt előírja – egy e jog által elismert garancia vonatkozik. Kérésére tájékoztatjuk az alkalmazandó garanciákról.
+**Nemzetközi adattovábbítás.** Fiókadatait és rendelési adatait az Egyesült Királyságban tároljuk és kezeljük. Egyes műveletek azon kívül történnek: az étlapok kiolvasása, a WhatsApp automatikus válaszok és a kiszállítási címek ellenőrzése az Egyesült Királyságon kívül, amelyek egyesült államokbeli Google-szolgáltatásokat használnak; a WhatsApp-üzenetek kézbesítése, amelyet a Meta végez az Egyesült Államokban; a fizetések, amelyeket a Stripe kezel az Egyesült Államokban; a push-értesítések, amelyeket az Apple és a Google kézbesít az Egyesült Államokban; az üzenetek fordítása és a válaszok megfogalmazása, amelyek egy egyesült államokbeli Anthropic-szolgáltatást használnak; valamint e-mail-postafiókjaink, amelyeket a Namecheap üzemeltet az Egyesült Államokban. Ahol adatok hagyják el az Egyesült Királyságot, a továbbításra az Egyesült Királyság megfelelőségi szabályai (UK adequacy regulations), illetve az International Data Transfer Agreement (nemzetközi adattovábbítási megállapodás) vagy az Addendum, valamint – ahol az Ön országának joga ezt előírja – egy e jog által elismert garancia vonatkozik. Kérésére tájékoztatjuk az alkalmazandó garanciákról.
 
 Szolgáltatásunk bővülésével újabb szolgáltatókat vehetünk igénybe, köztük SMS-szolgáltatót is. Ezt a listát még azelőtt frissítjük, hogy az új szolgáltatók megkezdenék az Ön adatainak kezelését.
 
@@ -149,7 +154,8 @@ Szolgáltatásunk bővülésével újabb szolgáltatókat vehetünk igénybe, k�
 ## 7. Mennyi ideig őrizzük meg az adatokat
 
 - **Üzemeltetői fiókok:** amíg a fiók aktív, valamint a megszűnését követő 12 hónapig.
-- **A vásárlók adatait tartalmazó rendelési nyilvántartások:** 12 hónapig, ezt követően a vásárló nevét, e-mail-címét és telefonszámát, valamint a rendeléshez fűzött megjegyzéseket (az allergiával vagy étrenddel kapcsolatos megjegyzéseket is beleértve) eltávolítjuk, és csak anonimizált rendelési adatok maradnak meg.
+- **A vásárlók adatait tartalmazó rendelési nyilvántartások:** 12 hónapig, ezt követően a vásárló nevét, e-mail-címét és telefonszámát, az esetleges szállítási címet és a futárnak szóló megjegyzést, valamint a rendeléshez fűzött megjegyzéseket (az allergiával vagy étrenddel kapcsolatos megjegyzéseket is beleértve) eltávolítjuk, és csak anonimizált rendelési adatok maradnak meg.
+- **A Google segítségével megállapított kiszállítási helyek** (az Egyesült Királyságon kívül: a kiszállítási cím helye és a food trucktól mért távolsága): a rendeléstől számított 30 napon belül töröljük.
 - **Befejezetlen online kártyás rendelések** (elkezdett, de soha le nem adott rendelések): lejáratukat követő egy napon belül töröljük őket. Ha egy kártyás fizetés összege még zárolva volt, a zárolás feloldását követő egy napon belül töröljük őket.
 - **A vásárlói által egy food trucknak küldött WhatsApp-üzenetek és az automatikus válaszaink:** 12 hónap.
 - **Anonimizált rendelési és értékesítési adatok:** korlátlan ideig megőrizzük, hogy a food truckok megtarthassák értékesítési előzményeiket. Ezek az adatok nem kapcsolhatók vissza egyetlen személyhez sem.
@@ -180,7 +186,7 @@ A lakóhelye szerinti ország joga ezeket a jogokat más elnevezéssel is biztos
 
 **Kérelem benyújtása.** Írjon a privacy@hatchgrab.com címre. Mielőtt intézkednénk, ellenőrizzük, hogy a kérelem valódi-e. Megkérhet valakit, hogy az Ön nevében nyújtsa be a kérelmet, és nem bánunk Önnel másként azért, mert kérelmet nyújtott be. Egy hónapon belül válaszolunk, vagy hamarabb, ha az Ön országának joga ezt előírja. Ha Ön egy food trucktól rendelt, kérelmét továbbíthatjuk annak a food trucknak, mert az dönt arról, hogyan használják a rendelési adatait. Ha egy kérelmet elutasítunk, a válaszunkra válaszolva kérheti, hogy vizsgáljuk felül.
 
-**A fiók törlése.** Az üzemeltetők az alkalmazásban vagy a privacy@hatchgrab.com címre küldött e-mailben kérhetik fiókjuk törlését. Töröljük fiókját és személyes adatait, kivéve, ha számviteli vagy jogi okokból nyilvántartások megőrzésére vagyunk kötelesek. Egy üzemeltető fiókjának törlésekor az általunk megőrzött rendelésekből a vásárlóinak nevét, elérhetőségeit és megjegyzéseit is eltávolítjuk.
+**A fiók törlése.** Az üzemeltetők az alkalmazásban vagy a privacy@hatchgrab.com címre küldött e-mailben kérhetik fiókjuk törlését. Töröljük fiókját és személyes adatait, kivéve, ha számviteli vagy jogi okokból nyilvántartások megőrzésére vagyunk kötelesek. Egy üzemeltető fiókjának törlésekor az általunk megőrzött rendelésekből a vásárlóinak nevét, elérhetőségeit, szállítási címeit és megjegyzéseit is eltávolítjuk.
 
 **Marketing e-mailek.** Marketing e-maileket csak ott küldünk, ahol a lakóhelye szerinti ország joga ezt megengedi, ami egyes országokban azt jelenti, hogy csak az Ön hozzájárulásával. Mindegyikből kiderül, kitől származik, tartalmazza a postai címünket, és azt is, hogyan iratkozhat le. Ha kéri, hogy ne küldjünk többet, ennek díjmentesen, 10 munkanapon belül eleget teszünk. A rendeléssel vagy a fiókjával kapcsolatos e-mailek nem minősülnek marketingnek. Ha mi vagy egy food truck SMS-ben küldött rendelési értesítéseket kínálunk, csak akkor kapja meg azokat, ha hozzájárul, és bármikor leállíthatja őket.
 

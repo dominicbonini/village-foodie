@@ -40,5 +40,18 @@
   "save": "Guardar menú",
   "emptyBody": "Crea un menú combinado como “Menú mediodía — cualquier pizza + bebida + salsa por {price}”",
   "manualHelp": "Este menú no aparecerá en los eventos a menos que lo actives en la pestaña Agenda.",
-  "saving": "Guardando…"
+  "saving": "Guardando…",
+  "howMany": "Cantidad",
+  "slotPanelTitle": "Elección {n} — ¿qué pueden elegir?",
+  "slotPanelHelp": "Marca una categoría entera, o ábrela para elegir subcategorías o productos sueltos.",
+  "all": "todas",
+  "showsAs": "Se muestra así: {label}",
+  "done": "Hecho",
+  "summary": "{n, plural, one {Los clientes eligen {count} producto: {parts}} other {Los clientes eligen {count} productos: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Los clientes eligen {count} producto y el menú incluye {inc} más: {parts} · Incluido: {included}} other {Los clientes eligen {count} productos y el menú incluye {inc} más: {parts} · Incluido: {included}}}",
+  "summaryAllIncluded": "{n, plural, one {El menú incluye {count} producto: {included}} other {El menú incluye {count} productos: {included}}}",
+  "items": "{n, plural, one {{count} producto} other {{count} productos}}",
+  "close": "Cerrar",
+  "fewer": "Menos",
+  "more": "Más"
 }

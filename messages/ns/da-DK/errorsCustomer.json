@@ -34,5 +34,16 @@
   "order_not_placed": "Beklager — vi kunne ikke afgive din bestilling. Der er ikke trukket nogen penge.",
   "truck_not_taking_orders": "Denne foodtruck tager ikke længere imod bestillinger. Der er ikke trukket nogen penge.",
   "category_closed_paying": "Beklager — {category} lukkede, mens du betalte, så vi kunne ikke afgive din bestilling. Der er ikke trukket nogen penge.",
-  "pay_at_hatch_unavailable": "Denne foodtruck tager ikke imod onlinebestillinger med betaling ved afhentning lige nu. Betal med kort."
+  "pay_at_hatch_unavailable": "Denne foodtruck tager ikke imod onlinebestillinger med betaling ved afhentning lige nu. Betal med kort.",
+  "deal_pick_invalid": "Nogle valg til {deal} er ikke tilgængelige. Vælg igen.",
+  "delivery_unavailable": "Levering er ikke mulig for denne bestilling. Du kan bestille til afhentning.",
+  "delivery_outside": "Beklager, vi leverer ikke til {postcode}.",
+  "delivery_not_found": "Vi kunne ikke finde det postnummer.",
+  "delivery_lookup_down": "Vi kan ikke tjekke postnumre lige nu. Prøv igen om lidt.",
+  "delivery_minimum": "Tilføj {amount} mere for levering",
+  "delivery_window_full": "Det leveringstidspunkt er fuldt. Vælg et andet tidspunkt.",
+  "delivery_details": "Udfyld din adresse og dit telefonnummer.",
+  "delivery_outside_address": "Beklager, vi leverer ikke til denne adresse.",
+  "delivery_address_not_found": "Vi kunne ikke finde den adresse. Tjek den, og prøv igen.",
+  "delivery_lookup_down_address": "Vi kan ikke tjekke adresser lige nu. Prøv igen om lidt."
 }

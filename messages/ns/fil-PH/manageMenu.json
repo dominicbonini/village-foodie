@@ -25,7 +25,8 @@
     "chooseCategory": "Pumili ng category",
     "itemAdded": "Naidagdag ang item",
     "itemRemoved": "Naalis ang item",
-    "categoryOrderUpdated": "Na-update ang ayos ng mga category"
+    "categoryOrderUpdated": "Na-update ang ayos ng mga category",
+    "itemOrderUpdated": "Na-update ang ayos ng mga item"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# item ang hindi nakikita ng mga customer} other {# item ang hindi nakikita ng mga customer}}",

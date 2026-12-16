@@ -1,0 +1,12 @@
+{
+  "pickup": "Récupération",
+  "sheetTitle": "Récupération ou livraison",
+  "pickupInstead": "Choisir plutôt la récupération",
+  "phone": {
+    "pickup": "Récupération"
+  },
+  "settings": {
+    "switchHelp": "Permettez à vos clients de choisir la livraison en plus de la récupération.",
+    "eventOffPickup": "Désactivée pour cet événement. La récupération reste ouverte."
+  }
+}

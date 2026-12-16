@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Uvjeti korištenja
 
 **Posljednje ažuriranje:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Ta ograničenja odražavaju cijenu usluge, činjenicu da su paketi dostupni besp
 - Uslugu ne smijete kopirati, obrnutim inženjeringom rastavljati, preprodavati ni nuditi pod vlastitom oznakom (white-label) niti je upotrebljavati za izradu konkurentskog proizvoda.
 - Anonimizirane, objedinjene podatke o tome kako se usluga upotrebljava možemo upotrebljavati za njezino pružanje i poboljšanje. Ti podaci nikad neće identificirati vas ni vaše kupce.
 - Vašu tvrtku pod kojom poslujete ni logotip nećemo upotrebljavati u svojem marketingu bez prethodnog pitanja. Ako vas želimo predstaviti, zatražit ćemo vaše dopuštenje, a vi slobodno možete odbiti ili kasnije povući dopuštenje.
+- HatchGrab upotrebljava značajke i sadržaj Google karata za provjeru adresa za dostavu izvan Ujedinjene Kraljevine. Na njihovu upotrebu primjenjuju se [Uvjeti pružanja usluge Google karata](https://maps.google.com/help/terms_maps/) i [Googleova pravila o privatnosti](https://policies.google.com/privacy).
 
 ---
 

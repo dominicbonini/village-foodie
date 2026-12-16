@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Stafræn stimpilkort"
+    },
+    "delivery": {
+      "name": "Heimsendingarpantanir"
     }
   },
   "cardRegionOnline": "venjuleg {region}",

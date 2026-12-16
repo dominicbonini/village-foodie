@@ -13,5 +13,11 @@
   "backButton": "Quay lại",
   "cancel": "Hủy",
   "chooseRequired": "Chọn các tùy chọn bắt buộc",
-  "apply": "Áp dụng ưu đãi · {amount}"
+  "apply": "Áp dụng ưu đãi · {amount}",
+  "slotProgress": "{x}/{n}",
+  "choosePick": "Chọn món {i}/{n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Đã bao gồm",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

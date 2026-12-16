@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Tadbir nomini kiriting} times {Boshlanish va tugash vaqtini kiriting} end {Tugash vaqti boshlanishdan keyin bo‘lishi kerak} van {Furgonni tanlang} date {Bu yerda yaratilgan tadbirlar faqat bugun uchun} other {Tadbir ma’lumotlarini tekshiring}}",
   "event_overlaps": "Bu bugungi boshqa tadbir bilan vaqti ustma-ust tushadi.",
   "order_finished_edit": "Bu buyurtma yakunlangan, shuning uchun uni oʻzgartirib boʻlmaydi.",
-  "order_finished_cancel": "Bu buyurtma yakunlangan, shuning uchun uni bekor qilib boʻlmaydi."
+  "order_finished_cancel": "Bu buyurtma yakunlangan, shuning uchun uni bekor qilib boʻlmaydi.",
+  "deal_pick_invalid": "“{deal}” uchun ayrim tanlovlar mavjud emas. Qaytadan tanlang.",
+  "delivery_unavailable": "Bu tadbirda yetkazib berish yoqilmagan.",
+  "delivery_window_full": "Bu yarim soatdagi yetkazib berishlar toʻlgan. Boshqa vaqtni tanlang.",
+  "delivery_details": "Ism, telefon raqami va manzilni kiriting hamda pochta indeksini tekshiring.",
+  "delivery_no_time": "Bu tadbirda yetkazib berish uchun vaqt qolmadi. Vaqtni tanlang.",
+  "delivery_outside_address": "Bu manzil yetkazib berish hududingizdan tashqarida. Buyurtmani qabul qilish uchun “Baribir yetkazib berish” katakchasini belgilang.",
+  "delivery_address_not_found": "Manzil topilmadi. Tekshiring yoki buyurtmani qabul qilish uchun “Baribir yetkazib berish” katakchasini belgilang."
 }

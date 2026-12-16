@@ -34,5 +34,16 @@
   "order_not_placed": "Atsiprašome – nepavyko pateikti jūsų užsakymo. Pinigai nenuskaičiuoti.",
   "truck_not_taking_orders": "Šis food truck nebepriima užsakymų. Pinigai nenuskaičiuoti.",
   "category_closed_paying": "Atsiprašome – kol mokėjote, kategorija {category} buvo uždaryta, todėl užsakymo pateikti nepavyko. Pinigai nenuskaičiuoti.",
-  "pay_at_hatch_unavailable": "Šis food truck šiuo metu nepriima užsakymų internetu su mokėjimu atsiimant. Sumokėkite kortele."
+  "pay_at_hatch_unavailable": "Šis food truck šiuo metu nepriima užsakymų internetu su mokėjimu atsiimant. Sumokėkite kortele.",
+  "deal_pick_invalid": "{deal}: kai kurie pasirinkimai negalimi. Prašome pasirinkti iš naujo.",
+  "delivery_unavailable": "Šiam užsakymui pristatymas negalimas. Galite užsisakyti su atsiėmimu.",
+  "delivery_outside": "Atsiprašome, pašto kodu {postcode} nepristatome.",
+  "delivery_not_found": "Neradome šio pašto kodo.",
+  "delivery_lookup_down": "Šiuo metu negalime patikrinti pašto kodų. Netrukus bandykite dar kartą.",
+  "delivery_minimum": "Pristatymui pridėkite dar {amount}",
+  "delivery_window_full": "Šis pristatymo laikas užimtas. Pasirinkite kitą laiką.",
+  "delivery_details": "Įveskite savo adresą ir telefono numerį.",
+  "delivery_outside_address": "Atsiprašome, šiuo adresu nepristatome.",
+  "delivery_address_not_found": "Neradome šio adreso. Patikrinkite jį ir bandykite dar kartą.",
+  "delivery_lookup_down_address": "Šiuo metu negalime patikrinti adresų. Netrukus bandykite dar kartą."
 }

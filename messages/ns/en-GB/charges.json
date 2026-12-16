@@ -15,5 +15,6 @@
     "companyNumber": "Company no.",
     "registrationNumber": "Registration no.",
     "taxNumber": "{label} no."
-  }
+  },
+  "delivery": "Delivery charge"
 }

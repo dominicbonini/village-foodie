@@ -15,5 +15,6 @@
     "companyNumber": "เลขทะเบียนบริษัท",
     "registrationNumber": "เลขทะเบียน",
     "taxNumber": "เลข {label}"
-  }
+  },
+  "delivery": "ค่าจัดส่ง"
 }

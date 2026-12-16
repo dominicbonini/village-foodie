@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Dokumendid",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "Kojuvedu",
+      "many": "no"
     }
   }
 }

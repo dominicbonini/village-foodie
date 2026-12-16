@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** 14 December 2026
+**Last updated:** 16 December 2026
 
 This policy explains how HatchGrab Ltd ("we", "us", "our") collects and uses personal data across two connected services:
 
@@ -76,14 +76,17 @@ When you place an order through a truck's ordering page, we collect and pass to 
 
 - Your name.
 - Your email address, if you provide one, so the truck can send your confirmation and let you know your order is ready.
-- Your phone number, if you provide one.
-- Your order: the items, any notes or allergy information you add, the collection time, and the amount.
+- Your phone number, if you provide one. A phone number is needed for a delivery order.
+- For a delivery order: your delivery address and any note for the driver.
+- Your order: the items, any notes or allergy information you add, the collection or delivery time, and the amount.
 
 **We do not sell this data, use it for our own marketing, or share it with other trucks.** We use it only to deliver the ordering service to the truck you ordered from.
 
 The truck decides how long to keep your details and how they contact you afterwards. Their own privacy practices apply to that. If you are not sure who the truck is, contact us at privacy@hatchgrab.com and we will point you to them.
 
 **Allergy and dietary notes.** We pass them to the truck with your order and use them for nothing else. We remove them, with your name and contact details, 12 months after the order (see section 7).
+
+**Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.
 
 **Allergen information.** Where a truck publishes allergen information, we display what the truck has confirmed. We do not verify it independently. Always tell the truck directly about a serious allergy.
 
@@ -133,6 +136,8 @@ We use a small number of service providers, each of which processes data only on
 | Apple and Google | Delivering push notifications to your device | United States |
 | Meta (WhatsApp) | Carrying WhatsApp messages between your customers and your business number | United States |
 | Stripe | Taking payments from your customers and passing them on to you | United States |
+| postcodes.io (Ideal Postcodes) | Finding a postcode's location, to check whether a truck delivers there (the postcode only) | United Kingdom / European Union |
+| Google (Geocoding) | Finding the location of a delivery postcode or address, outside the UK (the postcode or address only) | United States |
 | Anthropic (Claude) | Translating messages you send us and helping draft our replies | United States |
 | Namecheap | Our email mailboxes | United States |
 
@@ -140,7 +145,7 @@ We may also disclose data where we are required to by law, or to establish or de
 
 **We do not sell personal data, and we do not share it for advertising.**
 
-**International transfers.** Your account data and order data are stored and processed in the United Kingdom. Some things are handled outside it: menu extraction and WhatsApp automatic replies, which use a Google service in the United States; WhatsApp message delivery, which is handled by Meta in the United States; payments, which are handled by Stripe in the United States; push notifications, which are delivered by Apple and Google in the United States; message translation and reply drafting, which use Anthropic in the United States; and our email mailboxes, which Namecheap hosts in the United States. Where data leaves the UK, the transfer is covered by UK adequacy regulations or by the International Data Transfer Agreement or Addendum, and, where the law of your country requires it, by a safeguard that law recognises. You can ask us for details of the safeguards that apply.
+**International transfers.** Your account data and order data are stored and processed in the United Kingdom. Some things are handled outside it: menu extraction, WhatsApp automatic replies and delivery address checks outside the UK, which use Google services in the United States; WhatsApp message delivery, which is handled by Meta in the United States; payments, which are handled by Stripe in the United States; push notifications, which are delivered by Apple and Google in the United States; message translation and reply drafting, which use Anthropic in the United States; and our email mailboxes, which Namecheap hosts in the United States. Where data leaves the UK, the transfer is covered by UK adequacy regulations or by the International Data Transfer Agreement or Addendum, and, where the law of your country requires it, by a safeguard that law recognises. You can ask us for details of the safeguards that apply.
 
 As our service grows we may add providers, including an SMS provider. We will update this list before they begin processing your data.
 
@@ -149,7 +154,8 @@ As our service grows we may add providers, including an SMS provider. We will up
 ## 7. How long we keep data
 
 - **Operator accounts:** for as long as the account is active, and for 12 months after it closes.
-- **Order records containing customer details:** 12 months, after which the customer's name, email and phone, and any notes on the order (including allergy or dietary notes), are removed and only anonymised order data remains.
+- **Order records containing customer details:** 12 months, after which the customer's name, email and phone, any delivery address and driver's note, and any notes on the order (including allergy or dietary notes), are removed and only anonymised order data remains.
+- **Delivery locations found through Google** (outside the UK: the location of a delivery address and its distance from the truck): deleted within 30 days of the order.
 - **Unfinished online card orders** (started but never placed): deleted within a day of expiring. If a card payment was still being held, they are deleted within a day of that hold being released.
 - **WhatsApp messages your customers send a truck, and our automatic replies:** 12 months.
 - **Anonymised order and sales data:** retained indefinitely, so trucks keep their trading history. This data cannot be linked back to an individual.
@@ -180,7 +186,7 @@ The law where you live may give you these rights under other names, or extra one
 
 **Making a request.** Email privacy@hatchgrab.com. We will check that the request is genuine before we act on it. You can ask someone to make the request for you, and we will not treat you differently for making one. We will reply within one month, or sooner if the law of your country requires it. If you ordered from a truck, we may pass your request to that truck, because it decides how your order details are used. If we turn down a request, you can ask us to look at it again by replying to our answer.
 
-**Deleting your account.** Operators can request account deletion from within the app or by emailing privacy@hatchgrab.com. We will delete your account and personal data, except where we are required to retain records for accounting or legal reasons. When an operator's account is deleted, we also remove their customers' names, contact details and notes from the orders we keep.
+**Deleting your account.** Operators can request account deletion from within the app or by emailing privacy@hatchgrab.com. We will delete your account and personal data, except where we are required to retain records for accounting or legal reasons. When an operator's account is deleted, we also remove their customers' names, contact details, delivery addresses and notes from the orders we keep.
 
 **Marketing emails.** We send marketing emails only where the law where you live allows it, which in some countries means only with your consent. Every one says who it is from, includes our postal address and tells you how to stop receiving them. If you ask us to stop, we will, free of charge and within 10 business days. Emails about an order or your account are not marketing. If we or a truck offer order updates by text message, you will get them only if you agree, and you can stop them at any time.
 

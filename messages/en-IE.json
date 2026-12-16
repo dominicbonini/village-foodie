@@ -31,5 +31,15 @@
     "accounts": {
       "payAtTruck": "Pay at the truck"
     }
+  },
+  "errorsCustomer": {
+    "delivery_not_found": "We couldn’t find that Eircode.",
+    "delivery_lookup_down": "We can’t check Eircodes right now. Try again soon."
+  },
+  "errorsKitchen": {
+    "delivery_details": "Add the name, phone number and address, and check the Eircode."
+  },
+  "delivery": {
+    "unavailable": "We can’t check Eircodes right now. Try again soon."
   }
 }

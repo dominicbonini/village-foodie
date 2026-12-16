@@ -40,5 +40,18 @@
   "save": "Komboni saqlash",
   "emptyBody": "“Tushlik kombosi — istalgan pitsa + ichimlik + sous, narxi {price}” kabi kombo yarating",
   "manualHelp": "Jadval boʻlimida yoqmaguningizcha bu kombo tadbirlarda koʻrinmaydi.",
-  "saving": "Saqlanmoqda…"
+  "saving": "Saqlanmoqda…",
+  "howMany": "Soni",
+  "slotPanelTitle": "Oʻrin {n} — mijozlar nimani tanlay oladi?",
+  "slotPanelHelp": "Butun kategoriyani belgilang yoki kichik kategoriyalar yoki alohida mahsulotlarni tanlash uchun uni oching.",
+  "all": "hammasi",
+  "showsAs": "Koʻrinishi: {label}",
+  "done": "Tayyor",
+  "summary": "{n, plural, one {Mijozlar {count} ta mahsulot tanlaydi: {parts}} other {Mijozlar {count} ta mahsulot tanlaydi: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Mijozlar {count} ta mahsulot tanlaydi va yana {inc} ta mahsulot kiritilgan: {parts} · {included} kiritilgan} other {Mijozlar {count} ta mahsulot tanlaydi va yana {inc} ta mahsulot kiritilgan: {parts} · {included} kiritilgan}}",
+  "summaryAllIncluded": "{n, plural, one {Komboga {count} ta mahsulot kiritilgan: {included}} other {Komboga {count} ta mahsulot kiritilgan: {included}}}",
+  "items": "{n, plural, one {{count} ta mahsulot} other {{count} ta mahsulot}}",
+  "close": "Yopish",
+  "fewer": "Kamaytirish",
+  "more": "Koʻpaytirish"
 }

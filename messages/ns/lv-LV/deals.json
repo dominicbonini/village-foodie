@@ -13,5 +13,11 @@
   "backButton": "Atpakaļ",
   "cancel": "Atcelt",
   "chooseRequired": "Izvēlieties obligātās opcijas",
-  "apply": "Pievienot komplektu · {amount}"
+  "apply": "Pievienot komplektu · {amount}",
+  "slotProgress": "{x} no {n}",
+  "choosePick": "Izvēlieties {i} no {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Iekļauts",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

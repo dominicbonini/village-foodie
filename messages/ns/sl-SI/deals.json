@@ -13,5 +13,11 @@
   "backButton": "Nazaj",
   "cancel": "Prekliči",
   "chooseRequired": "Izberite obvezne možnosti",
-  "apply": "Uporabite ponudbo · {amount}"
+  "apply": "Uporabite ponudbo · {amount}",
+  "slotProgress": "{x} od {n}",
+  "choosePick": "Izberite {i} od {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "V ceni",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

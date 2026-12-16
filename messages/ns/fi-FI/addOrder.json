@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} vapaana",
     "windowShort": "{start}–{end} · {cat} · {free} vapaana, tarvitaan {share}",
     "kitchen": "Keittiösi valmistaa enintään {cap} tuotetta kerrallaan. Välillä {start}–{end} se valmistaa jo {existing} tuotetta, ja tämä tilaus tarvitsee {add} lisää.",
-    "beforeOpen": "{cat}: jotta se olisi valmis klo {slot}, valmistus pitäisi aloittaa ennen kuin tapahtumasi avautuu."
+    "beforeOpen": "{cat}: jotta se olisi valmis klo {slot}, valmistus pitäisi aloittaa ennen kuin tapahtumasi avautuu.",
+    "tooSoon": "{cat}: on liian myöhäistä aloittaa valmistus, jotta se olisi valmis klo {slot}."
   }
 }

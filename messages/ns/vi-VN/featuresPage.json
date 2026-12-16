@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Tự động trả lời trên WhatsApp các tin nhắn hỏi về thực đơn và lịch bán.",
     "messenger_instagram_replies": "Giống tự động trả lời trên WhatsApp, dành cho tin nhắn từ Messenger và Instagram.",
     "sms_order_alerts": "Tự động nhắn SMS cho khách khi món đã xong.",
-    "loyalty_stamp_cards": "Thưởng khách quen bằng thẻ tích điểm điện tử — tự động tích và đổi."
+    "loyalty_stamp_cards": "Thưởng khách quen bằng thẻ tích điểm điện tử — tự động tích và đổi.",
+    "delivery": "Giao hàng cho khách ở gần. Bạn tự chọn khoảng cách, phí giao hàng và đơn tối thiểu."
   },
   "metaTitle": "So sánh gói và tính năng — HatchGrab {country}"
 }

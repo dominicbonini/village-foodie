@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Փաստաթղթեր",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "Առաքում",
+      "many": "no"
     }
   }
 }

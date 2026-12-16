@@ -40,5 +40,18 @@
   "save": "セットを保存",
   "emptyBody": "「ランチセット — お好きなピザ＋ドリンク＋ディップで{price}」のようなセットを作成しましょう",
   "manualHelp": "出店スケジュールタブで有効にしない限り、このセットは出店に表示されません。",
-  "saving": "保存中…"
+  "saving": "保存中…",
+  "howMany": "数量",
+  "slotPanelTitle": "枠{n} – お客様が選べる商品",
+  "slotPanelHelp": "カテゴリ全体にチェックを入れるか、カテゴリを開いてサブカテゴリや個別の品目を選んでください。",
+  "all": "すべて",
+  "showsAs": "表示：{label}",
+  "done": "完了",
+  "summary": "{n, plural, other {お客様は{count}点を選びます：{parts}}}",
+  "summaryIncluded": "{n, plural, other {お客様は{count}点を選び、{inc}点はセット込みです：{parts} · {included}はセット込み}}",
+  "summaryAllIncluded": "{n, plural, other {{count}点すべてセット込みです：{included}}}",
+  "items": "{n, plural, other {{count}点}}",
+  "close": "閉じる",
+  "fewer": "減らす",
+  "more": "増やす"
 }

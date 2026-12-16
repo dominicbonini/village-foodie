@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "메뉴와 일정에 관한 WhatsApp 문의에 자동으로 답합니다.",
     "messenger_instagram_replies": "WhatsApp 자동 응답과 같은 기능을 Messenger와 Instagram 문의에도 제공합니다.",
     "sms_order_alerts": "주문이 준비되면 손님에게 자동으로 문자를 보냅니다.",
-    "loyalty_stamp_cards": "디지털 스탬프 카드로 단골 손님에게 보상하세요. 적립과 사용이 자동으로 처리됩니다."
+    "loyalty_stamp_cards": "디지털 스탬프 카드로 단골 손님에게 보상하세요. 적립과 사용이 자동으로 처리됩니다.",
+    "delivery": "가까운 고객에게 배달하세요. 배달 거리, 배달비, 최소 주문 금액은 직접 정합니다."
   },
   "metaTitle": "요금제 및 기능 비교 — HatchGrab {country}"
 }

@@ -436,5 +436,13 @@
  "landingNew.upload.pastePlaceholder": "Paste your menu here: dishes and prices",
  "landingNew.more.dealsText": "Group dishes into combos and offer extras at checkout.",
  "landingNew.more.stockText": "Set a quantity. When a dish (plato) sells out, it can no longer be ordered.",
- "landingNew.strip.setupFastLine": "Take a photo of your menu and start receiving orders."
+ "landingNew.strip.setupFastLine": "Take a photo of your menu and start receiving orders.",
+ "errorsCustomer.delivery_unavailable": "Home delivery is not available for this order. You can order for pickup.",
+ "delivery.pickup": "Pickup",
+ "delivery.sheetTitle": "Pickup or home delivery",
+ "delivery.pickupInstead": "Order for pickup",
+ "delivery.phone.pickup": "Pickup",
+ "delivery.settings.switchHelp": "Let customers choose home delivery as well as pickup.",
+ "delivery.settings.freeFromHelp": "Food orders of this amount or more. Leave it empty to always charge for delivery.",
+ "delivery.settings.eventOffPickup": "Off at this event. Pickup stays open."
 }

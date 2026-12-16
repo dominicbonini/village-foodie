@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Käyttöehdot
 
 **Päivitetty viimeksi:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Nämä rajoitukset heijastavat palvelun hintaa, sitä, että paketteja on saatav
 - Et saa kopioida palvelua, purkaa sitä takaisinmallinnusta (reverse engineering) varten, myydä sitä edelleen tai tarjota sitä omalla tuotemerkilläsi (white-label) etkä käyttää sitä kilpailevan tuotteen rakentamiseen.
 - Voimme käyttää anonymisoituja, yhdisteltyjä tietoja palvelun käytöstä palvelun ylläpitämiseen ja kehittämiseen. Niistä ei koskaan voida tunnistaa sinua tai asiakkaitasi.
 - Emme käytä toiminimeäsi tai logoasi markkinoinnissamme kysymättä sinulta ensin. Jos haluamme esitellä sinut, pyydämme sinulta luvan, ja voit vapaasti kieltäytyä tai peruuttaa luvan myöhemmin.
+- HatchGrab käyttää Google Mapsin ominaisuuksia ja sisältöä toimitusosoitteiden tarkistamiseen Yhdistyneen kuningaskunnan ulkopuolella. Niiden käyttöön sovelletaan [Google Mapsin käyttöehtoja](https://maps.google.com/help/terms_maps/) ja [Googlen tietosuojakäytäntöä](https://policies.google.com/privacy).
 
 ---
 

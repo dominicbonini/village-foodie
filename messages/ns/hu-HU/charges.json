@@ -15,5 +15,6 @@
     "companyNumber": "Cégszám",
     "registrationNumber": "Nyilv. szám",
     "taxNumber": "{label}-azonosító"
-  }
+  },
+  "delivery": "Kiszállítási díj"
 }

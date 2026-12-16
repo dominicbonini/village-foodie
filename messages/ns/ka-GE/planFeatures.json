@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "ციფრული ლოიალობის ბარათები"
+    },
+    "delivery": {
+      "name": "მიტანის შეკვეთები"
     }
   },
   "cardRegionOnline": "სტანდარტული {region}",

@@ -40,5 +40,18 @@
   "save": "Kombonu yadda saxla",
   "emptyBody": "“Nahar kombosu — istənilən pizza + içki + sous: {price}” kimi kombo yaradın",
   "manualHelp": "Cədvəl bölməsində aktivləşdirməsəniz, bu kombo tədbirlərdə görünməyəcək.",
-  "saving": "Yadda saxlanılır…"
+  "saving": "Yadda saxlanılır…",
+  "howMany": "Say",
+  "slotPanelTitle": "Yer {n} — müştərilər nə seçə bilər?",
+  "slotPanelHelp": "Bütün kateqoriyanı işarələyin və ya alt kateqoriyaları, yaxud ayrı-ayrı məhsulları seçmək üçün onu açın.",
+  "all": "hamısı",
+  "showsAs": "Belə görünəcək: {label}",
+  "done": "Hazırdır",
+  "summary": "{n, plural, one {Müştərilər {count} məhsul seçir: {parts}} other {Müştərilər {count} məhsul seçir: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Müştərilər {count} məhsul seçir, daha {inc} məhsul daxildir: {parts} · {included} daxildir} other {Müştərilər {count} məhsul seçir, daha {inc} məhsul daxildir: {parts} · {included} daxildir}}",
+  "summaryAllIncluded": "{n, plural, one {Kombo menyuya {count} məhsul daxildir: {included}} other {Kombo menyuya {count} məhsul daxildir: {included}}}",
+  "items": "{n, plural, one {{count} məhsul} other {{count} məhsul}}",
+  "close": "Bağla",
+  "fewer": "Azalt",
+  "more": "Artır"
 }

@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} vrij",
     "windowShort": "{start}–{end} · {cat} · {free} vrij, nodig: {share}",
     "kitchen": "Je keuken bereidt maximaal {cap} items tegelijk. Tussen {start} en {end} worden er al {existing} bereid, en deze bestelling heeft er nog {add} nodig.",
-    "beforeOpen": "{cat} voor {slot} zou al bereid moeten worden voordat je evenement opent."
+    "beforeOpen": "{cat} voor {slot} zou al bereid moeten worden voordat je evenement opent.",
+    "tooSoon": "Het is te laat om nog met de bereiding van {cat} voor {slot} te beginnen."
   }
 }

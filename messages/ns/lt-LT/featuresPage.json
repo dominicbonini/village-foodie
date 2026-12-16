@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Automatiniai atsakymai į WhatsApp užklausas apie jūsų meniu ir tvarkaraštį.",
     "messenger_instagram_replies": "Tas pats, kas WhatsApp automatiniai atsakymai, tik Messenger ir Instagram užklausoms.",
     "sms_order_alerts": "Automatiškai praneškite klientams SMS žinute, kai jų užsakymas paruoštas.",
-    "loyalty_stamp_cards": "Apdovanokite nuolatinius klientus skaitmeninėmis lojalumo kortelėmis – spaudai renkami ir panaudojami automatiškai."
+    "loyalty_stamp_cards": "Apdovanokite nuolatinius klientus skaitmeninėmis lojalumo kortelėmis – spaudai renkami ir panaudojami automatiškai.",
+    "delivery": "Pristatykite netoliese esantiems klientams. Atstumą, pristatymo mokestį ir minimalų užsakymą pasirenkate jūs."
   },
   "metaTitle": "Planų ir funkcijų palyginimas – HatchGrab {country}"
 }

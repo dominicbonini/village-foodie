@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Datenschutzerklärung
 
 **Zuletzt aktualisiert:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Wenn Sie über die Bestellseite eines Foodtrucks eine Bestellung aufgeben, erheb
 
 - Ihren Namen.
 - Ihre E-Mail-Adresse, falls Sie eine angeben, damit der Foodtruck Ihnen Ihre Bestätigung senden und Ihnen mitteilen kann, dass Ihre Bestellung fertig ist.
-- Ihre Telefonnummer, falls Sie eine angeben.
-- Ihre Bestellung: die Artikel, alle Anmerkungen oder Allergieangaben, die Sie hinzufügen, die Abholzeit und den Betrag.
+- Ihre Telefonnummer, falls Sie eine angeben. Für eine Lieferbestellung ist eine Telefonnummer erforderlich.
+- Bei einer Lieferbestellung: Ihre Lieferadresse und etwaige Anmerkungen für den Fahrer.
+- Ihre Bestellung: die Artikel, alle Anmerkungen oder Allergieangaben, die Sie hinzufügen, die Abhol- bzw. Lieferzeit und den Betrag.
 
 **Wir verkaufen diese Daten nicht, verwenden sie nicht für unser eigenes Marketing und geben sie nicht an andere Foodtrucks weiter.** Wir verwenden sie ausschließlich, um den Bestelldienst für den Foodtruck zu erbringen, bei dem Sie bestellt haben.
 
 Der Foodtruck entscheidet, wie lange er Ihre Daten aufbewahrt und wie er Sie danach kontaktiert. Dafür gelten seine eigenen Datenschutzpraktiken. Wenn Sie nicht sicher sind, wer der Foodtruck ist, wenden Sie sich an privacy@hatchgrab.com, und wir nennen ihn Ihnen.
 
 **Allergie- und Ernährungshinweise.** Wir geben sie mit Ihrer Bestellung an den Foodtruck weiter und verwenden sie für nichts anderes. Wir entfernen sie zusammen mit Ihrem Namen und Ihren Kontaktdaten 12 Monate nach der Bestellung (siehe Abschnitt 7).
+
+**Lieferadressen.** Um zu prüfen, ob ein Foodtruck an Sie liefert, senden wir die von Ihnen eingegebene Postleitzahl oder Adresse – und sonst nichts über Sie – an einen Suchdienst: im Vereinigten Königreich an postcodes.io, anderswo an Google. Wir verwenden den zurückgegebenen Standort ausschließlich, um festzustellen, ob Sie sich im Liefergebiet des Foodtrucks befinden.
 
 **Allergeninformationen.** Wenn ein Foodtruck Allergeninformationen veröffentlicht, zeigen wir an, was der Foodtruck bestätigt hat. Wir überprüfen sie nicht selbst. Informieren Sie den Foodtruck bei einer schweren Allergie immer direkt.
 
@@ -133,6 +136,8 @@ Wir setzen eine kleine Zahl von Dienstleistern ein, die Daten jeweils nur nach u
 | Apple und Google | Zustellung von Push-Benachrichtigungen an Ihr Gerät | Vereinigte Staaten |
 | Meta (WhatsApp) | Übermittlung von WhatsApp-Nachrichten zwischen Ihren Kunden und Ihrer geschäftlichen Nummer | Vereinigte Staaten |
 | Stripe | Entgegennahme von Zahlungen Ihrer Kunden und Weiterleitung an Sie | Vereinigte Staaten |
+| postcodes.io (Ideal Postcodes) | Ermittlung des Standorts einer Postleitzahl, um zu prüfen, ob ein Foodtruck dorthin liefert (nur die Postleitzahl) | Vereinigtes Königreich / Europäische Union |
+| Google (Geocoding) | Ermittlung des Standorts einer Postleitzahl oder Lieferadresse außerhalb des Vereinigten Königreichs (nur die Postleitzahl oder Adresse) | Vereinigte Staaten |
 | Anthropic (Claude) | Übersetzung der Nachrichten, die Sie uns senden, und Hilfe beim Entwerfen unserer Antworten | Vereinigte Staaten |
 | Namecheap | Unsere E-Mail-Postfächer | Vereinigte Staaten |
 
@@ -140,7 +145,7 @@ Wir können Daten außerdem offenlegen, wenn wir gesetzlich dazu verpflichtet si
 
 **Wir verkaufen keine personenbezogenen Daten und geben sie nicht zu Werbezwecken weiter.**
 
-**Internationale Übermittlungen.** Ihre Kontodaten und Bestelldaten werden im Vereinigten Königreich gespeichert und verarbeitet. Einiges wird außerhalb davon abgewickelt: das Auslesen von Speisekarten und die automatischen WhatsApp-Antworten, die einen Dienst von Google in den Vereinigten Staaten nutzen; die Zustellung von WhatsApp-Nachrichten, die von Meta in den Vereinigten Staaten abgewickelt wird; Zahlungen, die von Stripe in den Vereinigten Staaten abgewickelt werden; Push-Benachrichtigungen, die von Apple und Google in den Vereinigten Staaten zugestellt werden; die Übersetzung von Nachrichten und das Entwerfen von Antworten, die Anthropic in den Vereinigten Staaten nutzen; und unsere E-Mail-Postfächer, die von Namecheap in den Vereinigten Staaten bereitgestellt werden. Wenn Daten das Vereinigte Königreich verlassen, ist die Übermittlung durch Angemessenheitsvorschriften des Vereinigten Königreichs (UK adequacy regulations) oder durch das International Data Transfer Agreement (internationale Datenübermittlungsvereinbarung) bzw. das Addendum abgedeckt und, soweit das Recht Ihres Landes es verlangt, durch eine von diesem Recht anerkannte Garantie. Sie können von uns Einzelheiten zu den jeweils geltenden Garantien verlangen.
+**Internationale Übermittlungen.** Ihre Kontodaten und Bestelldaten werden im Vereinigten Königreich gespeichert und verarbeitet. Einiges wird außerhalb davon abgewickelt: das Auslesen von Speisekarten, die automatischen WhatsApp-Antworten und die Prüfung von Lieferadressen außerhalb des Vereinigten Königreichs, die Dienste von Google in den Vereinigten Staaten nutzen; die Zustellung von WhatsApp-Nachrichten, die von Meta in den Vereinigten Staaten abgewickelt wird; Zahlungen, die von Stripe in den Vereinigten Staaten abgewickelt werden; Push-Benachrichtigungen, die von Apple und Google in den Vereinigten Staaten zugestellt werden; die Übersetzung von Nachrichten und das Entwerfen von Antworten, die Anthropic in den Vereinigten Staaten nutzen; und unsere E-Mail-Postfächer, die von Namecheap in den Vereinigten Staaten bereitgestellt werden. Wenn Daten das Vereinigte Königreich verlassen, ist die Übermittlung durch Angemessenheitsvorschriften des Vereinigten Königreichs (UK adequacy regulations) oder durch das International Data Transfer Agreement (internationale Datenübermittlungsvereinbarung) bzw. das Addendum abgedeckt und, soweit das Recht Ihres Landes es verlangt, durch eine von diesem Recht anerkannte Garantie. Sie können von uns Einzelheiten zu den jeweils geltenden Garantien verlangen.
 
 Wenn unser Dienst wächst, können wir weitere Anbieter hinzufügen, darunter einen SMS-Anbieter. Wir aktualisieren diese Liste, bevor sie mit der Verarbeitung Ihrer Daten beginnen.
 
@@ -149,7 +154,8 @@ Wenn unser Dienst wächst, können wir weitere Anbieter hinzufügen, darunter ei
 ## 7. Wie lange wir Daten aufbewahren
 
 - **Betreiberkonten:** solange das Konto aktiv ist, und 12 Monate nach seiner Schließung.
-- **Bestelldatensätze mit Kundendaten:** 12 Monate; danach werden Name, E-Mail-Adresse und Telefonnummer des Kunden sowie alle Anmerkungen zur Bestellung (einschließlich Allergie- oder Ernährungshinweisen) entfernt, und es verbleiben nur anonymisierte Bestelldaten.
+- **Bestelldatensätze mit Kundendaten:** 12 Monate; danach werden Name, E-Mail-Adresse und Telefonnummer des Kunden, eine etwaige Lieferadresse und Anmerkung für den Fahrer sowie alle Anmerkungen zur Bestellung (einschließlich Allergie- oder Ernährungshinweisen) entfernt, und es verbleiben nur anonymisierte Bestelldaten.
+- **Über Google ermittelte Lieferstandorte** (außerhalb des Vereinigten Königreichs: der Standort einer Lieferadresse und ihre Entfernung zum Foodtruck): innerhalb von 30 Tagen nach der Bestellung gelöscht.
 - **Nicht abgeschlossene Online-Kartenbestellungen** (begonnen, aber nie aufgegeben): innerhalb eines Tages nach ihrem Ablauf gelöscht. Wenn eine Kartenzahlung noch reserviert war, werden sie innerhalb eines Tages nach Freigabe dieser Reservierung gelöscht.
 - **WhatsApp-Nachrichten, die Ihre Kunden an einen Foodtruck senden, und unsere automatischen Antworten:** 12 Monate.
 - **Anonymisierte Bestell- und Umsatzdaten:** unbefristet aufbewahrt, damit Foodtrucks ihre Verkaufshistorie behalten. Diese Daten können keiner einzelnen Person zugeordnet werden.
@@ -180,7 +186,7 @@ Das Recht des Landes, in dem Sie leben, kann Ihnen diese Rechte unter anderen Be
 
 **Eine Anfrage stellen.** Schreiben Sie an privacy@hatchgrab.com. Wir prüfen, ob die Anfrage echt ist, bevor wir tätig werden. Sie können eine andere Person bitten, die Anfrage für Sie zu stellen, und wir behandeln Sie nicht anders, weil Sie eine Anfrage gestellt haben. Wir antworten innerhalb eines Monats oder früher, wenn das Recht Ihres Landes es verlangt. Wenn Sie bei einem Foodtruck bestellt haben, können wir Ihre Anfrage an diesen Foodtruck weiterleiten, weil er entscheidet, wie Ihre Bestelldaten verwendet werden. Wenn wir eine Anfrage ablehnen, können Sie uns bitten, sie erneut zu prüfen, indem Sie auf unsere Antwort antworten.
 
-**Löschung Ihres Kontos.** Betreiber können die Löschung ihres Kontos in der App beantragen oder per E-Mail an privacy@hatchgrab.com. Wir löschen Ihr Konto und Ihre personenbezogenen Daten, außer soweit wir verpflichtet sind, Unterlagen aus buchhalterischen oder rechtlichen Gründen aufzubewahren. Wenn das Konto eines Betreibers gelöscht wird, entfernen wir außerdem die Namen, Kontaktdaten und Anmerkungen seiner Kunden aus den Bestellungen, die wir aufbewahren.
+**Löschung Ihres Kontos.** Betreiber können die Löschung ihres Kontos in der App beantragen oder per E-Mail an privacy@hatchgrab.com. Wir löschen Ihr Konto und Ihre personenbezogenen Daten, außer soweit wir verpflichtet sind, Unterlagen aus buchhalterischen oder rechtlichen Gründen aufzubewahren. Wenn das Konto eines Betreibers gelöscht wird, entfernen wir außerdem die Namen, Kontaktdaten, Lieferadressen und Anmerkungen seiner Kunden aus den Bestellungen, die wir aufbewahren.
 
 **Marketing-E-Mails.** Wir senden Marketing-E-Mails nur, soweit das Recht des Landes, in dem Sie leben, es erlaubt, was in einigen Ländern bedeutet: nur mit Ihrer Einwilligung. Jede gibt an, von wem sie stammt, enthält unsere Postanschrift und erklärt Ihnen, wie Sie den Empfang beenden können. Wenn Sie uns bitten, damit aufzuhören, tun wir das, kostenlos und innerhalb von 10 Geschäftstagen. E-Mails zu einer Bestellung oder zu Ihrem Konto sind kein Marketing. Wenn wir oder ein Foodtruck Bestellaktualisierungen per SMS anbieten, erhalten Sie diese nur, wenn Sie zustimmen, und Sie können sie jederzeit beenden.
 

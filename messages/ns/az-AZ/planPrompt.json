@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Sənədlər",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "Çatdırılma",
+      "many": "no"
     }
   }
 }

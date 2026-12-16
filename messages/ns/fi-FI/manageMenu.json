@@ -25,7 +25,8 @@
     "chooseCategory": "Valitse kategoria",
     "itemAdded": "Tuote lisätty",
     "itemRemoved": "Tuote poistettu",
-    "categoryOrderUpdated": "Kategorioiden järjestys päivitetty"
+    "categoryOrderUpdated": "Kategorioiden järjestys päivitetty",
+    "itemOrderUpdated": "Tuotteiden järjestys päivitetty"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# tuote ei näy} other {# tuotetta ei näy}} asiakkaille",

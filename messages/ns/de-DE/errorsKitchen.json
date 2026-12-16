@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Gib einen Namen für das Event ein} times {Gib Beginn und Ende ein} end {Das Ende muss nach dem Beginn liegen} van {Wähle einen Wagen} date {Hier erstellte Events gelten nur für heute} other {Prüfe die Angaben zum Event}}",
   "event_overlaps": "Das überschneidet sich heute mit einem anderen Event.",
   "order_finished_edit": "Diese Bestellung ist abgeschlossen und kann nicht mehr geändert werden.",
-  "order_finished_cancel": "Diese Bestellung ist abgeschlossen und kann nicht mehr storniert werden."
+  "order_finished_cancel": "Diese Bestellung ist abgeschlossen und kann nicht mehr storniert werden.",
+  "deal_pick_invalid": "Einige Optionen für {deal} sind nicht verfügbar. Wählen Sie neu.",
+  "delivery_unavailable": "Lieferung ist für dieses Event nicht aktiviert.",
+  "delivery_window_full": "Diese halbe Stunde ist für Lieferungen ausgebucht. Wählen Sie eine andere Zeit.",
+  "delivery_details": "Geben Sie Name, Telefonnummer und Adresse ein und prüfen Sie die Postleitzahl.",
+  "delivery_no_time": "Bei diesem Event ist keine Lieferzeit mehr frei. Wählen Sie eine Zeit.",
+  "delivery_outside_address": "Diese Adresse liegt außerhalb Ihres Liefergebiets. Setzen Sie das Häkchen bei „Trotzdem liefern“, um die Bestellung anzunehmen.",
+  "delivery_address_not_found": "Adresse nicht gefunden. Prüfen Sie sie oder setzen Sie das Häkchen bei „Trotzdem liefern“, um die Bestellung anzunehmen."
 }

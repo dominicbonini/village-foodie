@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Kad cop kesetiaan digital"
+    },
+    "delivery": {
+      "name": "Pesanan penghantaran"
     }
   },
   "cardRegionOnline": "{region} standard",

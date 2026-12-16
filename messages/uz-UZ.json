@@ -586,7 +586,8 @@
       "companyNumber": "Kompaniya raqami",
       "registrationNumber": "Roʻyxatdan oʻtish raqami",
       "taxNumber": "{label} raqami"
-    }
+    },
+    "delivery": "Yetkazib berish narxi"
   },
   "menuBadges": {
     "soldOut": "tugadi",
@@ -701,7 +702,18 @@
     "order_not_placed": "Kechirasiz — buyurtmangizni rasmiylashtira olmadik. Pul yechilmadi.",
     "truck_not_taking_orders": "Bu fudtrak endi buyurtma qabul qilmaydi. Pul yechilmadi.",
     "category_closed_paying": "Kechirasiz — siz toʻlayotganingizda yopildi: {category}, shuning uchun buyurtmangizni rasmiylashtira olmadik. Pul yechilmadi.",
-    "pay_at_hatch_unavailable": "Bu fudtrak hozir “Fudtrakda toʻlash” bilan onlayn buyurtma qabul qilmayapti. Iltimos, karta bilan toʻlang."
+    "pay_at_hatch_unavailable": "Bu fudtrak hozir “Fudtrakda toʻlash” bilan onlayn buyurtma qabul qilmayapti. Iltimos, karta bilan toʻlang.",
+    "deal_pick_invalid": "“{deal}” uchun ayrim tanlovlar mavjud emas. Iltimos, qaytadan tanlang.",
+    "delivery_unavailable": "Bu buyurtma uchun yetkazib berish mavjud emas. Olib ketish uchun buyurtma berishingiz mumkin.",
+    "delivery_outside": "Kechirasiz, quyidagi indeksga yetkazib bermaymiz: {postcode}.",
+    "delivery_not_found": "Bu pochta indeksi topilmadi.",
+    "delivery_lookup_down": "Hozir pochta indekslarini tekshira olmaymiz. Birozdan soʻng qayta urinib koʻring.",
+    "delivery_minimum": "Yetkazib berish uchun yana {amount} qoʻshing",
+    "delivery_window_full": "Bu yetkazib berish vaqtida joy qolmagan. Boshqa vaqtni tanlang.",
+    "delivery_details": "Iltimos, manzilingiz va telefon raqamingizni kiriting.",
+    "delivery_outside_address": "Kechirasiz, bu manzilga yetkazib bermaymiz.",
+    "delivery_address_not_found": "Bu manzil topilmadi. Tekshirib, qayta urinib koʻring.",
+    "delivery_lookup_down_address": "Hozir manzillarni tekshira olmaymiz. Birozdan soʻng qayta urinib koʻring."
   },
   "deals": {
     "back": "← Ortga",
@@ -718,7 +730,13 @@
     "backButton": "Ortga",
     "cancel": "Bekor qilish",
     "chooseRequired": "Majburiy variantlarni tanlang",
-    "apply": "Komboni qoʻllash · {amount}"
+    "apply": "Komboni qoʻllash · {amount}",
+    "slotProgress": "{n} tadan {x}",
+    "choosePick": "Tanlang: {n} tadan {i}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Kiritilgan",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Assalomu alaykum 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Tadbir nomini kiriting} times {Boshlanish va tugash vaqtini kiriting} end {Tugash vaqti boshlanishdan keyin bo‘lishi kerak} van {Furgonni tanlang} date {Bu yerda yaratilgan tadbirlar faqat bugun uchun} other {Tadbir ma’lumotlarini tekshiring}}",
     "event_overlaps": "Bu bugungi boshqa tadbir bilan vaqti ustma-ust tushadi.",
     "order_finished_edit": "Bu buyurtma yakunlangan, shuning uchun uni oʻzgartirib boʻlmaydi.",
-    "order_finished_cancel": "Bu buyurtma yakunlangan, shuning uchun uni bekor qilib boʻlmaydi."
+    "order_finished_cancel": "Bu buyurtma yakunlangan, shuning uchun uni bekor qilib boʻlmaydi.",
+    "deal_pick_invalid": "“{deal}” uchun ayrim tanlovlar mavjud emas. Qaytadan tanlang.",
+    "delivery_unavailable": "Bu tadbirda yetkazib berish yoqilmagan.",
+    "delivery_window_full": "Bu yarim soatdagi yetkazib berishlar toʻlgan. Boshqa vaqtni tanlang.",
+    "delivery_details": "Ism, telefon raqami va manzilni kiriting hamda pochta indeksini tekshiring.",
+    "delivery_no_time": "Bu tadbirda yetkazib berish uchun vaqt qolmadi. Vaqtni tanlang.",
+    "delivery_outside_address": "Bu manzil yetkazib berish hududingizdan tashqarida. Buyurtmani qabul qilish uchun “Baribir yetkazib berish” katakchasini belgilang.",
+    "delivery_address_not_found": "Manzil topilmadi. Tekshiring yoki buyurtmani qabul qilish uchun “Baribir yetkazib berish” katakchasini belgilang."
   },
   "kitchenModals": {
     "close": "Yopish",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · {free} ta boʻsh",
       "windowShort": "{start}–{end} · {cat} · {free} ta boʻsh, kerak: {share}",
       "kitchen": "Oshxonangiz bir vaqtda koʻpi bilan {cap} ta taom tayyorlaydi. {start}–{end} oraligʻida u allaqachon {existing} ta taom tayyorlamoqda, bu buyurtma esa yana {add} ta talab qiladi.",
-      "beforeOpen": "{cat}: {slot} vaqtiga ulgurish uchun tayyorlashni tadbir ochilishidan oldin boshlash kerak boʻladi."
+      "beforeOpen": "{cat}: {slot} vaqtiga ulgurish uchun tayyorlashni tadbir ochilishidan oldin boshlash kerak boʻladi.",
+      "tooSoon": "{cat}: {slot} vaqtiga tayyorlashni boshlash uchun endi kech."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Komboni saqlash",
     "emptyBody": "“Tushlik kombosi — istalgan pitsa + ichimlik + sous, narxi {price}” kabi kombo yarating",
     "manualHelp": "Jadval boʻlimida yoqmaguningizcha bu kombo tadbirlarda koʻrinmaydi.",
-    "saving": "Saqlanmoqda…"
+    "saving": "Saqlanmoqda…",
+    "howMany": "Soni",
+    "slotPanelTitle": "Oʻrin {n} — mijozlar nimani tanlay oladi?",
+    "slotPanelHelp": "Butun kategoriyani belgilang yoki kichik kategoriyalar yoki alohida mahsulotlarni tanlash uchun uni oching.",
+    "all": "hammasi",
+    "showsAs": "Koʻrinishi: {label}",
+    "done": "Tayyor",
+    "summary": "{n, plural, one {Mijozlar {count} ta mahsulot tanlaydi: {parts}} other {Mijozlar {count} ta mahsulot tanlaydi: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Mijozlar {count} ta mahsulot tanlaydi va yana {inc} ta mahsulot kiritilgan: {parts} · {included} kiritilgan} other {Mijozlar {count} ta mahsulot tanlaydi va yana {inc} ta mahsulot kiritilgan: {parts} · {included} kiritilgan}}",
+    "summaryAllIncluded": "{n, plural, one {Komboga {count} ta mahsulot kiritilgan: {included}} other {Komboga {count} ta mahsulot kiritilgan: {included}}}",
+    "items": "{n, plural, one {{count} ta mahsulot} other {{count} ta mahsulot}}",
+    "close": "Yopish",
+    "fewer": "Kamaytirish",
+    "more": "Koʻpaytirish"
   },
   "eventTypes": {
     "title": "Tadbir turlari",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Kategoriyani tanlang",
       "itemAdded": "Mahsulot qoʻshildi",
       "itemRemoved": "Mahsulot olib tashlandi",
-      "categoryOrderUpdated": "Kategoriyalar tartibi yangilandi"
+      "categoryOrderUpdated": "Kategoriyalar tartibi yangilandi",
+      "itemOrderUpdated": "Mahsulotlar tartibi yangilandi"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# ta mahsulot} other {# ta mahsulot}} mijozlarga koʻrinmayapti",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Raqamli sodiqlik shtamp kartalari"
+      },
+      "delivery": {
+        "name": "Yetkazib berish buyurtmalari"
       }
     },
     "cardRegionOnline": "standart {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Hujjatlar",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Yetkazib berish",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "WhatsApp avtojavoblari: menyu va jadvalingiz haqidagi soʻrovlarga avtomatik javob.",
       "messenger_instagram_replies": "WhatsApp avtojavoblari kabi, faqat Messenger va Instagram soʻrovlari uchun.",
       "sms_order_alerts": "Buyurtma tayyor boʻlganda mijozlarga avtomatik SMS yuboriladi.",
-      "loyalty_stamp_cards": "Doimiy mijozlarni raqamli shtamp kartalari bilan ragʻbatlantiring — shtamplar avtomatik yigʻiladi va ishlatiladi."
+      "loyalty_stamp_cards": "Doimiy mijozlarni raqamli shtamp kartalari bilan ragʻbatlantiring — shtamplar avtomatik yigʻiladi va ishlatiladi.",
+      "delivery": "Yaqin atrofdagi mijozlarga yetkazib bering. Masofa, yetkazib berish narxi va eng kam buyurtmani o‘zingiz tanlaysiz."
     },
     "metaTitle": "Tariflar va imkoniyatlar — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "“{quote}”"
+    }
+  },
+  "delivery": {
+    "pickup": "Olib ketish",
+    "orDelivery": "yoki yetkazib berish",
+    "delivery": "Yetkazib berish",
+    "sheetTitle": "Olib ketish yoki yetkazib berish",
+    "yourPostcode": "Pochta indeksingiz",
+    "check": "Tekshirish",
+    "checking": "Tekshirilmoqda…",
+    "done": "Tayyor",
+    "available": "✓ Yetkazib berish mavjud",
+    "feeFreeFrom": "Yetkazib berish {fee} · {freeFrom} va undan ortiq boʻlsa, bepul",
+    "fee": "Yetkazib berish {fee}",
+    "freeDelivery": "Bepul yetkazib berish",
+    "minimum": "Eng kam buyurtma: {amount}",
+    "cardPayment": "Karta orqali toʻlov",
+    "outside": "Kechirasiz, quyidagi indeksga yetkazib bermaymiz: {postcode}.",
+    "pickupInstead": "Olib ketish uchun buyurtma berish",
+    "notFound": "Bu pochta indeksi topilmadi.",
+    "unavailable": "Hozir pochta indekslarini tekshira olmaymiz. Birozdan soʻng qayta urinib koʻring.",
+    "noDeliveryToday": "Bugun yetkazib berish yoʻq.",
+    "addForMinimum": "Yetkazib berish uchun yana {amount} qoʻshing",
+    "addForFree": "Bepul yetkazib berish uchun yana {amount} qoʻshing",
+    "switchToDelivery": "Yetkazib berishga oʻtish",
+    "food": "Taom",
+    "free": "Bepul",
+    "total": "Jami",
+    "deliveryTime": "Yetkazib berish vaqti",
+    "asap": "Imkon qadar tez",
+    "around": "Taxminan {time}",
+    "chooseTime": "Vaqtni tanlash",
+    "orLater": "{time} yoki keyinroq",
+    "deliveryAddress": "Yetkazib berish manzili",
+    "change": "Oʻzgartirish",
+    "street": "Koʻcha va uy raqami",
+    "gbStreet": "Koʻcha va uy nomi yoki raqami",
+    "flat": "Xonadon yoki bino",
+    "gbFlat": "Xonadon, bino yoki boshqa",
+    "optional": "ixtiyoriy",
+    "town": "Shaharcha yoki qishloq",
+    "driverNote": "Kuryer uchun izoh",
+    "driverNotePlaceholder": "Masalan: yon eshikdagi qoʻngʻiroqni bosing",
+    "phone": {
+      "pickup": "Olib ketish",
+      "delivery": "Yetkazib berish",
+      "feeRow": "Yetkazib berish {fee}",
+      "feeFree": "Yetkazib berish bepul",
+      "phone": "Telefon raqami",
+      "postcode": "Pochta indeksi",
+      "check": "Tekshirish",
+      "inArea": "✓ Yetkazib berish hududida · {distance}",
+      "outside": "{distance} – {radius} hududidan tashqarida",
+      "deliverAnyway": "Baribir yetkazib berish",
+      "notFound": "Pochta indeksi topilmadi – tekshiring",
+      "lookupDown": "Pochta indeksini tekshirib boʻlmadi",
+      "street": "Koʻcha va uy raqami",
+      "flat": "Xonadon — ixtiyoriy",
+      "town": "Shaharcha yoki qishloq",
+      "driverNote": "Kuryer uchun izoh",
+      "addEmailNotes": "+ E-pochta / izoh qoʻshish",
+      "readyLine": "⚡ ~{n} daq · yetkazib berish taxminan {time}",
+      "windowFull": "Toʻlgan",
+      "name": "Mijoz ismi",
+      "windowFullTitle": "Yetkazib berish yarim soati toʻlgan: {time}",
+      "windowFullLine": "{n, plural, one {Bu yarim soatga allaqachon # ta yetkazib berish rejalashtirilgan.} other {Bu yarim soatga allaqachon # ta yetkazib berish rejalashtirilgan.}}",
+      "windowFullConfirm": "Yetkazib berish yarim soati toʻlgan ({time}). Baribir koʻchirilsinmi?",
+      "notFoundBy": {
+        "postcode": "Pochta indeksi topilmadi – tekshiring",
+        "eircode": "Eircode topilmadi – tekshiring",
+        "zip": "ZIP kod topilmadi – tekshiring",
+        "postalCode": "Pochta kodi topilmadi – tekshiring"
+      },
+      "lookupDownBy": {
+        "postcode": "Pochta indeksini tekshirib boʻlmadi",
+        "eircode": "Eircode kodini tekshirib boʻlmadi",
+        "zip": "ZIP kodni tekshirib boʻlmadi",
+        "postalCode": "Pochta kodini tekshirib boʻlmadi"
+      },
+      "addressNotFound": "Manzil topilmadi – tekshiring",
+      "addressLookupDown": "Manzilni tekshirib boʻlmadi",
+      "details": "Yetkazib berish maʼlumotlari",
+      "detailsPrompt": "Yetkazib berish maʼlumotlari…",
+      "deliveringAnyway": "Baribir yetkazib beriladi",
+      "phoneOrder": "telefon buyurtmasi",
+      "edited": "oʻzgartirilgan",
+      "addressHeading": "Manzil",
+      "customerHeading": "Mijoz",
+      "detailsMissing": "Maʼlumotlar toʻliq emas"
+    },
+    "payTotal": "Toʻlash: {total}",
+    "tag": "YETKAZIB BERISH",
+    "onItsWay": "Yoʻlda",
+    "onItsWayLine": "Buyurtmangiz yoʻlda!",
+    "deliveringTo": "YETKAZISH MANZILI",
+    "fullTime": "Toʻlgan",
+    "settings": {
+      "title": "Yetkazib berish",
+      "switch": "Yetkazib berish",
+      "switchHelp": "Mijozlar olib ketish bilan birga yetkazib berishni ham tanlay oladi.",
+      "distance": "Yetkazib berish masofasi",
+      "unit": "{unit, select, km {km} other {mil}}",
+      "distanceHelp": "Savdo qilayotgan joyingizdan toʻgʻri chiziq boʻyicha. Yoʻl boʻylab odatda biroz uzoqroq.",
+      "charge": "Yetkazib berish narxi",
+      "chargeHelp": "Bepul yetkazib berish uchun 0 kiriting.",
+      "phoneChargeQ": "Telefon buyurtmalari uchun boshqa narx?",
+      "phoneChargeQHelp": "“Buyurtma qoʻshish” boʻlimida qabul qilingan buyurtmalar uchun.",
+      "phoneCharge": "Telefon buyurtmasi narxi",
+      "phoneChargeHelp": "Bepul boʻlishi uchun 0 kiriting.",
+      "freeFrom": "Bepul yetkazib berish chegarasi",
+      "freeFromHelp": "Shu summa yoki undan ortiq taom buyurtmalari. Doim haq olish uchun boʻsh qoldiring.",
+      "minimum": "Eng kam buyurtma",
+      "minimumHelp": "Yetkazib berish narxidan oldingi taom summasi. Eng kam chegara boʻlmasa, boʻsh qoldiring.",
+      "takes": "Yetkazib berish vaqti (taxminan)",
+      "mins": "{n} daq",
+      "takesHelp": "Yetkazib berish vaqtini hisoblash uchun oshxonadagi tayyorlash vaqtiga qoʻshiladi.",
+      "maxPer30": "30 daqiqada eng koʻp yetkazib berishlar soni",
+      "maxPer30Help": "Yarim soat boʻyicha hisoblanadi (18:00, 18:30…), telefon buyurtmalari ham kiradi. Toʻlgan yarim soatlar taklif qilinmaydi. Cheklov boʻlmasa, boʻsh qoldiring.",
+      "cardWarning": "Onlayn yetkazib berish uchun karta toʻlovlari kerak. Ungacha yetkazib berish faqat telefon buyurtmalari uchun.",
+      "setUpCard": "Karta toʻlovlarini sozlash",
+      "turnOffConfirm": "Hali ochiq yetkazib berish buyurtmalari: {n}. Baribir oʻchirilsinmi?",
+      "turnOff": "Oʻchirish",
+      "cancel": "Bekor qilish",
+      "save": "Saqlash",
+      "saved": "Saqlandi",
+      "saveFailed": "Saqlab boʻlmadi. Qayta urinib koʻring.",
+      "invalid": "Bu qiymatni tekshiring.",
+      "eventOn": "Bu tadbir uchun yoqilgan",
+      "eventOff": "Bu tadbir uchun oʻchirilgan",
+      "eventOffPickup": "Bu tadbir uchun oʻchirilgan. Olib ketish ochiq qoladi.",
+      "stillOpen": "Hali ochiq yetkazib berish buyurtmalari: {n} – ular davom etadi.",
+      "notInCountryYet": "Mamlakatingizda yetkazib berish hali mavjud emas."
+    },
+    "card": {
+      "word": "YETKAZIB BERISH",
+      "arrives": "yetib kelishi: ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "hududdan tashqarida",
+      "notChecked": "tekshirilmagan",
+      "distance": "{unit, select, km {{n} km} other {{n} mil}}",
+      "deliverTo": "YETKAZISH MANZILI",
+      "outForDelivery": "Yetkazishga joʻnatildi",
+      "outToast": "Buyurtma #{id} {paidToo, select, yes {toʻlandi va yetkazishga joʻnatildi} other {yetkazishga joʻnatildi}}",
+      "undoneNotOut": "Qaytarildi — yetkazishga joʻnatilmagan",
+      "markPaidAndOut": "Toʻlandi va yetkazishga joʻnatish",
+      "cashAndOut": "Naqd va yetkazishga joʻnatish",
+      "cardAndOut": "Karta va yetkazishga joʻnatish"
+    },
+    "ticket": {
+      "banner": "YETKAZIB BERISH",
+      "readyDeliver": "Tayyor {ready} - Yetkazish ~{time}",
+      "note": "IZOH: {note}",
+      "tel": "Tel. {phone}"
+    },
+    "email": {
+      "tag": "YETKAZIB BERISH",
+      "around": "Taxminan {time}",
+      "deliveringTo": "Yetkazish manzili: {address}",
+      "onItsWaySubject": "Buyurtma #{id} yoʻlda — {truck}",
+      "onItsWayHeading": "Buyurtmangiz yoʻlda!",
+      "onItsWayTo": "Manzil: {address}.",
+      "viewOrder": "Buyurtmani koʻrish",
+      "operatorTag": "YETKAZIB BERISH",
+      "operatorTo": "Yetkazish manzili: {address}",
+      "operatorNote": "Izoh: {note}",
+      "operatorTime": "Tayyor {ready} · Yetkazish ~{time}"
+    },
+    "timeChosen": "✓ Yetkazib berish vaqti: {time}",
+    "yourPostal": {
+      "postcode": "Pochta indeksingiz",
+      "eircode": "Eircode kodingiz",
+      "zip": "ZIP kodingiz",
+      "postalCode": "Pochta kodingiz"
+    },
+    "yourAddress": "Manzilingiz",
+    "notFoundBy": {
+      "postcode": "Bu pochta indeksi topilmadi.",
+      "eircode": "Bu Eircode topilmadi.",
+      "zip": "Bu ZIP kod topilmadi.",
+      "postalCode": "Bu pochta kodi topilmadi."
+    },
+    "notFoundAddress": "Bu manzil topilmadi. Tekshirib, qayta urinib koʻring.",
+    "unavailableAddress": "Hozir manzillarni tekshira olmaymiz. Birozdan soʻng qayta urinib koʻring.",
+    "outsideAddress": "Kechirasiz, bu manzilga yetkazib bermaymiz.",
+    "addressInside": "✓ Bu manzilga yetkazib beramiz.",
+    "townLabel": {
+      "area": "Shaharcha yoki qishloq",
+      "townOrArea": "Shaharcha yoki hudud",
+      "city": "Shahar",
+      "suburb": "Tuman",
+      "townOrCity": "Shaharcha yoki shahar",
+      "district": "Tuman"
     }
   }
 }

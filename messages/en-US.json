@@ -62,6 +62,9 @@
     "inYourBasket": "── In your cart ──",
     "basketUnit": "{name}{withMods, select, yes { (+ {mods})} other {}} (in cart){state, select, used { — already in a deal} taken { — selected in another slot} other {}}"
   },
+  "manageDeals": {
+    "slotPanelHelp": "Check a whole category, or open it to pick sub-categories or single items."
+  },
   "orderStatus": {
     "cancelledTitle": "Order canceled",
     "cancelledBody": "Your order has been canceled.{card, select, no {} other { If you paid by card, any refund is handled by {withTruck, select, yes {{truck}} other {the truck}} directly — please contact them about it.}}",
@@ -1092,6 +1095,15 @@
     "ordering": {
       "photoAlt": "Customers lining up at a food truck’s serving window",
       "queuePhotoAlt": "Customers lining up at a food truck’s serving window"
+    }
+  },
+  "delivery": {
+    "flat": "Apt, suite or building",
+    "phone": {
+      "flat": "Apt — optional"
+    },
+    "townLabel": {
+      "area": "City or town"
     }
   }
 }

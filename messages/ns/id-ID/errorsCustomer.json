@@ -34,5 +34,16 @@
   "order_not_placed": "Maaf — pesanan tidak bisa dibuat. Tidak ada dana yang terpotong.",
   "truck_not_taking_orders": "Truk ini tidak lagi menerima pesanan. Tidak ada dana yang terpotong.",
   "category_closed_paying": "Maaf — kategori {category} ditutup saat pembayaran berlangsung, jadi pesanan tidak bisa dibuat. Tidak ada dana yang terpotong.",
-  "pay_at_hatch_unavailable": "Saat ini truk ini tidak menerima pesanan online dengan Bayar di truk. Silakan bayar dengan kartu."
+  "pay_at_hatch_unavailable": "Saat ini truk ini tidak menerima pesanan online dengan Bayar di truk. Silakan bayar dengan kartu.",
+  "deal_pick_invalid": "Beberapa pilihan {deal} tidak tersedia. Silakan pilih lagi.",
+  "delivery_unavailable": "Pesan antar tidak tersedia untuk pesanan ini. Anda bisa pesan untuk ambil sendiri.",
+  "delivery_outside": "Maaf, kami tidak mengantar ke {postcode}.",
+  "delivery_not_found": "Kode pos itu tidak kami temukan.",
+  "delivery_lookup_down": "Kami belum bisa mengecek kode pos saat ini. Coba lagi sebentar lagi.",
+  "delivery_minimum": "Tambah {amount} lagi untuk pesan antar",
+  "delivery_window_full": "Waktu pengantaran itu sudah penuh. Pilih waktu lain.",
+  "delivery_details": "Isi alamat dan nomor HP Anda.",
+  "delivery_outside_address": "Maaf, kami tidak mengantar ke alamat ini.",
+  "delivery_address_not_found": "Alamat itu tidak kami temukan. Cek lalu coba lagi.",
+  "delivery_lookup_down_address": "Kami belum bisa mengecek alamat saat ini. Coba lagi sebentar lagi."
 }

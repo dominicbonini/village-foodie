@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Add meg az esemény nevét} times {Add meg a kezdés és a befejezés idejét} end {A befejezésnek a kezdés után kell lennie} van {Válassz kocsit} date {Az itt létrehozott események csak a mai napra szólnak} other {Ellenőrizd az esemény adatait}}",
   "event_overlaps": "Ez átfedésben van egy másik mai eseménnyel.",
   "order_finished_edit": "Ez a rendelés már lezárult, ezért nem módosítható.",
-  "order_finished_cancel": "Ez a rendelés már lezárult, ezért nem mondható le."
+  "order_finished_cancel": "Ez a rendelés már lezárult, ezért nem mondható le.",
+  "deal_pick_invalid": "{deal}: néhány lehetőség nem érhető el. Válasszon újra.",
+  "delivery_unavailable": "Ennél az eseménynél nincs bekapcsolva a kiszállítás.",
+  "delivery_window_full": "Ez a félóra betelt a kiszállításokra. Válasszon másik időpontot.",
+  "delivery_details": "Adja meg a nevet, a telefonszámot és a címet, és ellenőrizze az irányítószámot.",
+  "delivery_no_time": "Ennél az eseménynél már nincs szabad kiszállítási időpont. Válasszon időpontot.",
+  "delivery_outside_address": "Ez a cím kívül esik a kiszállítási körzetén. Jelölje be a „Mégis kiszállítjuk” lehetőséget a rendelés felvételéhez.",
+  "delivery_address_not_found": "A cím nem található. Ellenőrizze, vagy jelölje be a „Mégis kiszállítjuk” lehetőséget a rendelés felvételéhez."
 }

@@ -15,5 +15,6 @@
     "companyNumber": "Na. ya kampuni",
     "registrationNumber": "Na. ya usajili",
     "taxNumber": "Na. ya {label}"
-  }
+  },
+  "delivery": "Ada ya usafirishaji"
 }

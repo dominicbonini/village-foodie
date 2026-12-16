@@ -13,5 +13,11 @@
   "backButton": "Kthehu",
   "cancel": "Anulo",
   "chooseRequired": "Zgjidhni opsionet e detyrueshme",
-  "apply": "Apliko menunë kombo · {amount}"
+  "apply": "Apliko menunë kombo · {amount}",
+  "slotProgress": "{x} nga {n}",
+  "choosePick": "Zgjidhni {i} nga {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Përfshihet",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

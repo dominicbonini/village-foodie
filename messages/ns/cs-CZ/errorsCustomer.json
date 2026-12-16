@@ -34,5 +34,16 @@
   "order_not_placed": "Je nám líto — objednávku se nepodařilo odeslat. Nebyly vám strženy žádné peníze.",
   "truck_not_taking_orders": "Tento food truck už nepřijímá objednávky. Nebyly vám strženy žádné peníze.",
   "category_closed_paying": "Je nám líto — kategorie {category} se během vaší platby uzavřela, takže objednávku nebylo možné odeslat. Nebyly vám strženy žádné peníze.",
-  "pay_at_hatch_unavailable": "Tento food truck teď online nepřijímá objednávky s platbou při vyzvednutí. Zaplaťte prosím kartou."
+  "pay_at_hatch_unavailable": "Tento food truck teď online nepřijímá objednávky s platbou při vyzvednutí. Zaplaťte prosím kartou.",
+  "deal_pick_invalid": "{deal}: některé možnosti nejsou dostupné. Vyberte prosím znovu.",
+  "delivery_unavailable": "Doručení není pro tuto objednávku k dispozici. Můžete si objednat s vyzvednutím.",
+  "delivery_outside": "Omlouváme se, na PSČ {postcode} nedoručujeme.",
+  "delivery_not_found": "Toto PSČ jsme nenašli.",
+  "delivery_lookup_down": "PSČ teď nemůžeme ověřit. Zkuste to prosím za chvíli.",
+  "delivery_minimum": "Pro doručení přidejte ještě {amount}",
+  "delivery_window_full": "Tento čas doručení je už obsazený. Vyberte jiný čas.",
+  "delivery_details": "Vyplňte prosím adresu a telefonní číslo.",
+  "delivery_outside_address": "Omlouváme se, na tuto adresu nedoručujeme.",
+  "delivery_address_not_found": "Tuto adresu jsme nenašli. Zkontrolujte ji a zkuste to znovu.",
+  "delivery_lookup_down_address": "Adresy teď nemůžeme ověřit. Zkuste to prosím za chvíli."
 }

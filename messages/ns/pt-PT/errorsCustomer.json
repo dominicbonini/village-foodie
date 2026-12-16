@@ -34,5 +34,16 @@
   "order_not_placed": "Lamentamos — não foi possível fazer a sua encomenda. Não foi cobrado qualquer valor.",
   "truck_not_taking_orders": "Este food truck já não está a aceitar encomendas. Não foi cobrado qualquer valor.",
   "category_closed_paying": "Lamentamos — {category} fechou enquanto pagava, por isso não foi possível fazer a sua encomenda. Não foi cobrado qualquer valor.",
-  "pay_at_hatch_unavailable": "Este food truck não está a aceitar encomendas online com pagamento no levantamento neste momento. Pague com cartão."
+  "pay_at_hatch_unavailable": "Este food truck não está a aceitar encomendas online com pagamento no levantamento neste momento. Pague com cartão.",
+  "deal_pick_invalid": "Algumas opções de {deal} não estão disponíveis. Escolha novamente, por favor.",
+  "delivery_unavailable": "A entrega não está disponível para esta encomenda. Pode encomendar para levantamento.",
+  "delivery_outside": "Lamentamos, não fazemos entregas no código postal {postcode}.",
+  "delivery_not_found": "Não encontrámos esse código postal.",
+  "delivery_lookup_down": "De momento não conseguimos verificar códigos postais. Tente novamente daqui a pouco.",
+  "delivery_minimum": "Adicione mais {amount} para a entrega",
+  "delivery_window_full": "Essa hora de entrega está completa. Escolha outra hora.",
+  "delivery_details": "Preencha a sua morada e o seu número de telefone.",
+  "delivery_outside_address": "Lamentamos, não fazemos entregas nesta morada.",
+  "delivery_address_not_found": "Não encontrámos essa morada. Verifique-a e tente novamente.",
+  "delivery_lookup_down_address": "De momento não conseguimos verificar moradas. Tente novamente daqui a pouco."
 }

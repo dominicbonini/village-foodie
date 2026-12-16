@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Dokumen",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "Pesan antar",
+      "many": "no"
     }
   }
 }

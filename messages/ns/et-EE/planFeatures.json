@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Digitaalsed püsikliendi templikaardid"
+    },
+    "delivery": {
+      "name": "Kojuveo tellimused"
     }
   },
   "cardRegionOnline": "tavalised {region}",

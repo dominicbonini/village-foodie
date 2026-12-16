@@ -25,7 +25,8 @@
     "chooseCategory": "Ընտրեք կատեգորիա",
     "itemAdded": "Ապրանքն ավելացվեց",
     "itemRemoved": "Ապրանքը հեռացվեց",
-    "categoryOrderUpdated": "Կատեգորիաների հերթականությունը թարմացվեց"
+    "categoryOrderUpdated": "Կատեգորիաների հերթականությունը թարմացվեց",
+    "itemOrderUpdated": "Ապրանքների հերթականությունը թարմացվեց"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# ապրանք} other {# ապրանք}} տեսանելի չէ հաճախորդներին",

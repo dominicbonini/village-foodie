@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Dodajte naziv događaja} times {Dodajte vrijeme početka i kraja} end {Kraj mora biti nakon početka} van {Odaberite vozilo} date {Događaji izrađeni ovdje vrijede samo za danas} other {Provjerite podatke događaja}}",
   "event_overlaps": "Preklapa se s drugim današnjim događajem.",
   "order_finished_edit": "Ova je narudžba završena pa se ne može mijenjati.",
-  "order_finished_cancel": "Ova je narudžba završena pa se ne može otkazati."
+  "order_finished_cancel": "Ova je narudžba završena pa se ne može otkazati.",
+  "deal_pick_invalid": "{deal}: neke opcije nisu dostupne. Odaberite ponovno.",
+  "delivery_unavailable": "Dostava nije uključena za ovaj događaj.",
+  "delivery_window_full": "Taj je polusatni termin popunjen za dostave. Odaberite drugo vrijeme.",
+  "delivery_details": "Dodajte ime, broj telefona i adresu te provjerite poštanski broj.",
+  "delivery_no_time": "Na ovom događaju više nema slobodnog vremena dostave. Odaberite vrijeme.",
+  "delivery_outside_address": "Ova je adresa izvan vašeg područja dostave. Označite „Ipak dostavi“ da biste primili narudžbu.",
+  "delivery_address_not_found": "Adresa nije pronađena. Provjerite je ili označite „Ipak dostavi“ da biste primili narudžbu."
 }

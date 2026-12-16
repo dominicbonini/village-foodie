@@ -586,7 +586,8 @@
       "companyNumber": "Ettevõtte nr",
       "registrationNumber": "Registrikood",
       "taxNumber": "{label} nr"
-    }
+    },
+    "delivery": "Kojuveo tasu"
   },
   "menuBadges": {
     "soldOut": "läbi müüdud",
@@ -701,7 +702,18 @@
     "order_not_placed": "Vabandust — me ei saanud sinu tellimust esitada. Raha ei võetud.",
     "truck_not_taking_orders": "See toiduauto ei võta enam tellimusi vastu. Raha ei võetud.",
     "category_closed_paying": "Vabandust — kategooria {category} suleti sel ajal, kui sa maksid, seega ei saanud me sinu tellimust esitada. Raha ei võetud.",
-    "pay_at_hatch_unavailable": "Tasumine kättesaamisel pole selle toiduauto veebitellimuste puhul praegu võimalik. Palun maksa kaardiga."
+    "pay_at_hatch_unavailable": "Tasumine kättesaamisel pole selle toiduauto veebitellimuste puhul praegu võimalik. Palun maksa kaardiga.",
+    "deal_pick_invalid": "{deal}: mõned valikud pole saadaval. Palun vali uuesti.",
+    "delivery_unavailable": "Kojuvedu pole selle tellimuse puhul saadaval. Saad tellida kättesaamisega kohapeal.",
+    "delivery_outside": "Vabandust, me ei too kohale postiindeksile {postcode}.",
+    "delivery_not_found": "Me ei leidnud seda postiindeksit.",
+    "delivery_lookup_down": "Me ei saa praegu postiindekseid kontrollida. Proovi varsti uuesti.",
+    "delivery_minimum": "Lisa kojuveo jaoks veel {amount}",
+    "delivery_window_full": "See kojuveo aeg on täis. Vali muu aeg.",
+    "delivery_details": "Palun sisesta oma aadress ja telefoninumber.",
+    "delivery_outside_address": "Vabandust, me ei too sellele aadressile kohale.",
+    "delivery_address_not_found": "Me ei leidnud seda aadressi. Kontrolli seda ja proovi uuesti.",
+    "delivery_lookup_down_address": "Me ei saa praegu aadresse kontrollida. Proovi varsti uuesti."
   },
   "deals": {
     "back": "← Tagasi",
@@ -718,7 +730,13 @@
     "backButton": "Tagasi",
     "cancel": "Tühista",
     "chooseRequired": "Vali kohustuslikud valikud",
-    "apply": "Rakenda pakkumine · {amount}"
+    "apply": "Rakenda pakkumine · {amount}",
+    "slotProgress": "{x}/{n}",
+    "choosePick": "Vali {i}/{n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Hinnas",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Tere 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Lisa ürituse nimi} times {Lisa algus- ja lõpuaeg} end {Lõpp peab olema pärast algust} van {Vali auto} date {Siin loodud üritused kehtivad ainult tänaseks} other {Kontrolli ürituse andmeid}}",
     "event_overlaps": "See kattub teise tänase üritusega.",
     "order_finished_edit": "See tellimus on lõpetatud, seega seda ei saa muuta.",
-    "order_finished_cancel": "See tellimus on lõpetatud, seega seda ei saa tühistada."
+    "order_finished_cancel": "See tellimus on lõpetatud, seega seda ei saa tühistada.",
+    "deal_pick_invalid": "{deal}: mõned valikud pole saadaval. Vali uuesti.",
+    "delivery_unavailable": "Kojuvedu pole selle ürituse jaoks sisse lülitatud.",
+    "delivery_window_full": "See pooltund on kojuvedudest täis. Vali muu aeg.",
+    "delivery_details": "Lisa nimi, telefoninumber ja aadress ning kontrolli postiindeksit.",
+    "delivery_no_time": "Sellel üritusel pole enam kojuveo aegu alles. Vali aeg.",
+    "delivery_outside_address": "See aadress on väljaspool sinu kojuveo piirkonda. Tellimuse vastuvõtmiseks märgi „Too ikkagi kohale“.",
+    "delivery_address_not_found": "Aadressi ei leitud. Kontrolli seda või märgi tellimuse vastuvõtmiseks „Too ikkagi kohale“."
   },
   "kitchenModals": {
     "close": "Sulge",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · {free} vaba",
       "windowShort": "{start}–{end} · {cat} · {free} vaba, vaja {share}",
       "kitchen": "Sinu köök valmistab korraga kuni {cap} toodet. Kella {start} ja {end} vahel on juba töös {existing}, see tellimus vajab veel {add}.",
-      "beforeOpen": "{cat}: ajaks {slot} tuleks valmistamist alustada enne ürituse avamist."
+      "beforeOpen": "{cat}: ajaks {slot} tuleks valmistamist alustada enne ürituse avamist.",
+      "tooSoon": "{cat}: ajaks {slot} on valmistamise alustamiseks juba hilja."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Salvesta pakkumine",
     "emptyBody": "Loo komplektpakkumine, näiteks „Lõunakomplekt — mis tahes pitsa + jook + dipikaste hinnaga {price}“",
     "manualHelp": "See pakkumine ei ilmu üritustele, kui sa seda vahekaardil Ajakava sisse ei lülita.",
-    "saving": "Salvestan…"
+    "saving": "Salvestan…",
+    "howMany": "Kogus",
+    "slotPanelTitle": "Osa {n} – mida kliendid saavad valida?",
+    "slotPanelHelp": "Märgi terve kategooria või ava see, et valida alamkategooriaid või üksikuid tooteid.",
+    "all": "kõik",
+    "showsAs": "Kuvatakse: {label}",
+    "done": "Valmis",
+    "summary": "{n, plural, one {Kliendid valivad {count} toote: {parts}} other {Kliendid valivad {count} toodet: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Kliendid valivad {count} toote ja {inc} on hinnas: {parts} · {included} hinnas} other {Kliendid valivad {count} toodet ja {inc} on hinnas: {parts} · {included} hinnas}}",
+    "summaryAllIncluded": "{n, plural, one {Hinnas on {count} toode: {included}} other {Hinnas on {count} toodet: {included}}}",
+    "items": "{n, plural, one {{count} toode} other {{count} toodet}}",
+    "close": "Sulge",
+    "fewer": "Vähem",
+    "more": "Rohkem"
   },
   "eventTypes": {
     "title": "Ürituse tüübid",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Vali kategooria",
       "itemAdded": "Toode lisatud",
       "itemRemoved": "Toode eemaldatud",
-      "categoryOrderUpdated": "Kategooriate järjestus uuendatud"
+      "categoryOrderUpdated": "Kategooriate järjestus uuendatud",
+      "itemOrderUpdated": "Toodete järjestus uuendatud"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# toode on klientide eest peidetud} other {# toodet on klientide eest peidetud}}",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Digitaalsed püsikliendi templikaardid"
+      },
+      "delivery": {
+        "name": "Kojuveo tellimused"
       }
     },
     "cardRegionOnline": "tavalised {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Dokumendid",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Kojuvedu",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Automaatvastused WhatsAppi päringutele sinu menüü ja ajakava kohta.",
       "messenger_instagram_replies": "Sama mis WhatsAppi automaatvastused, aga Messengeri ja Instagrami päringutele.",
       "sms_order_alerts": "Saada klientidele automaatselt SMS, kui nende tellimus on valmis.",
-      "loyalty_stamp_cards": "Premeeri püsikliente digitaalsete templikaartidega — templid kogutakse ja lunastatakse automaatselt."
+      "loyalty_stamp_cards": "Premeeri püsikliente digitaalsete templikaartidega — templid kogutakse ja lunastatakse automaatselt.",
+      "delivery": "Vii tellimused lähedal asuvatele klientidele. Kauguse, kojuveo tasu ja minimaalse tellimuse valid ise."
     },
     "metaTitle": "Paketid ja funktsioonid võrdluses — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "„{quote}“"
+    }
+  },
+  "delivery": {
+    "pickup": "Kättesaamine",
+    "orDelivery": "või kojuvedu",
+    "delivery": "Kojuvedu",
+    "sheetTitle": "Kättesaamine või kojuvedu",
+    "yourPostcode": "Sinu postiindeks",
+    "check": "Kontrolli",
+    "checking": "Kontrollin…",
+    "done": "Valmis",
+    "available": "✓ Kojuvedu saadaval",
+    "feeFreeFrom": "Kojuvedu {fee} · tasuta alates {freeFrom}",
+    "fee": "Kojuvedu {fee}",
+    "freeDelivery": "Tasuta kojuvedu",
+    "minimum": "Minimaalne tellimus {amount}",
+    "cardPayment": "Kaardimakse",
+    "outside": "Vabandust, me ei too kohale postiindeksile {postcode}.",
+    "pickupInstead": "Telli hoopis kättesaamisega",
+    "notFound": "Me ei leidnud seda postiindeksit.",
+    "unavailable": "Me ei saa praegu postiindekseid kontrollida. Proovi varsti uuesti.",
+    "noDeliveryToday": "Täna kojuvedu pole.",
+    "addForMinimum": "Lisa kojuveo jaoks veel {amount}",
+    "addForFree": "Lisa tasuta kojuveo jaoks veel {amount}",
+    "switchToDelivery": "Vali kojuvedu",
+    "food": "Toit",
+    "free": "Tasuta",
+    "total": "Kokku",
+    "deliveryTime": "Kojuveo aeg",
+    "asap": "Esimesel võimalusel",
+    "around": "Umbes {time}",
+    "chooseTime": "Vali aeg",
+    "orLater": "{time} või hiljem",
+    "deliveryAddress": "Kojuveo aadress",
+    "change": "Muuda",
+    "street": "Tänav ja majanumber",
+    "gbStreet": "Tänav ja maja nimi või number",
+    "flat": "Korter või hoone",
+    "gbFlat": "Korter, hoone või muu",
+    "optional": "valikuline",
+    "town": "Alev või küla",
+    "driverNote": "Märkus kullerile",
+    "driverNotePlaceholder": "nt Helista külgukse kella",
+    "phone": {
+      "pickup": "Kättesaamine",
+      "delivery": "Kojuvedu",
+      "feeRow": "Kojuvedu {fee}",
+      "feeFree": "Kojuvedu tasuta",
+      "phone": "Telefoninumber",
+      "postcode": "Postiindeks",
+      "check": "Kontrolli",
+      "inArea": "✓ Sinu piirkonnas · {distance}",
+      "outside": "{distance} – väljaspool sinu piirkonda ({radius})",
+      "deliverAnyway": "Too ikkagi kohale",
+      "notFound": "Postiindeksit ei leitud – kontrolli seda",
+      "lookupDown": "Postiindeksit ei saanud kontrollida",
+      "street": "Tänav ja majanumber",
+      "flat": "Korter — valikuline",
+      "town": "Alev või küla",
+      "driverNote": "Märkus kullerile",
+      "addEmailNotes": "+ Lisa e-post / märkused",
+      "readyLine": "⚡ ~{n} min · kojuvedu umbes {time}",
+      "windowFull": "Täis",
+      "name": "Kliendi nimi",
+      "windowFullTitle": "Kojuveo pooltund kell {time} on täis",
+      "windowFullLine": "{n, plural, one {# kojuvedu on} other {# kojuvedu on}} selleks pooltunniks juba plaanis.",
+      "windowFullConfirm": "Kojuveo pooltund kell {time} on täis. Kas tõsta ikkagi?",
+      "notFoundBy": {
+        "postcode": "Postiindeksit ei leitud – kontrolli seda",
+        "eircode": "Eircode’i ei leitud – kontrolli seda",
+        "zip": "ZIP-koodi ei leitud – kontrolli seda",
+        "postalCode": "Postiindeksit ei leitud – kontrolli seda"
+      },
+      "lookupDownBy": {
+        "postcode": "Postiindeksit ei saanud kontrollida",
+        "eircode": "Eircode’i ei saanud kontrollida",
+        "zip": "ZIP-koodi ei saanud kontrollida",
+        "postalCode": "Postiindeksit ei saanud kontrollida"
+      },
+      "addressNotFound": "Aadressi ei leitud – kontrolli seda",
+      "addressLookupDown": "Aadressi ei saanud kontrollida",
+      "details": "Kojuveo andmed",
+      "detailsPrompt": "Kojuveo andmed…",
+      "deliveringAnyway": "Tuuakse ikkagi kohale",
+      "phoneOrder": "telefonitellimus",
+      "edited": "muudetud",
+      "addressHeading": "Aadress",
+      "customerHeading": "Klient",
+      "detailsMissing": "Andmed puudu"
+    },
+    "payTotal": "Maksa {total}",
+    "tag": "KOJUVEDU",
+    "onItsWay": "Teel",
+    "onItsWayLine": "Sinu tellimus on teel!",
+    "deliveringTo": "AADRESS",
+    "fullTime": "Täis",
+    "settings": {
+      "title": "Kojuvedu",
+      "switch": "Kojuvedu",
+      "switchHelp": "Lase klientidel valida kättesaamise kõrval ka kojuvedu.",
+      "distance": "Kojuveo kaugus",
+      "unit": "{unit, select, km {km} other {miili}}",
+      "distanceHelp": "Linnulennult kohast, kus sa müüd. Sõidutee on tavaliselt veidi pikem.",
+      "charge": "Kojuveo tasu",
+      "chargeHelp": "Tasuta kojuveo jaoks sisesta 0.",
+      "phoneChargeQ": "Telefonitellimustele erinev tasu?",
+      "phoneChargeQHelp": "Tellimustele, mille võtad vastu jaotises „Lisa tellimus“.",
+      "phoneCharge": "Telefonitellimuse kojuveo tasu",
+      "phoneChargeHelp": "Tasuta jaoks sisesta 0.",
+      "freeFrom": "Tasuta kojuvedu alates",
+      "freeFromHelp": "Selle summa või suurema summa toidutellimused. Jäta tühjaks, kui tasu võetakse alati.",
+      "minimum": "Minimaalne tellimus",
+      "minimumHelp": "Toidu summa enne kojuveo tasu. Jäta tühjaks, kui miinimumi pole.",
+      "takes": "Kojuvedu võtab umbes",
+      "mins": "{n} min",
+      "takesHelp": "Liidetakse sinu köögi ajale, et saada kojuveo aeg.",
+      "maxPer30": "Kojuvedusid kuni 30 minuti kohta",
+      "maxPer30Help": "Loetakse pooltundide kaupa (18:00, 18:30…), telefonitellimused kaasa arvatud. Täis pooltunde ei pakuta. Jäta tühjaks, kui piirangut pole.",
+      "cardWarning": "Veebis kojuvedu vajab kaardimakseid. Seni on kojuvedu ainult telefonitellimustele.",
+      "setUpCard": "Seadista kaardimaksed",
+      "turnOffConfirm": "Avatud kojuveo tellimusi on veel {n}. Kas lülitada ikkagi välja?",
+      "turnOff": "Lülita välja",
+      "cancel": "Tühista",
+      "save": "Salvesta",
+      "saved": "Salvestatud",
+      "saveFailed": "Salvestamine ebaõnnestus. Proovi uuesti.",
+      "invalid": "Kontrolli seda väärtust.",
+      "eventOn": "Selle ürituse jaoks sees",
+      "eventOff": "Selle ürituse jaoks väljas",
+      "eventOffPickup": "Selle ürituse jaoks väljas. Kättesaamine jääb avatuks.",
+      "stillOpen": "Avatud kojuveo tellimusi: {n} – need jätkuvad.",
+      "notInCountryYet": "Kojuvedu pole sinu riigis veel saadaval."
+    },
+    "card": {
+      "word": "KOJUVEDU",
+      "arrives": "kohal ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "väljaspool piirkonda",
+      "notChecked": "kontrollimata",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "AADRESS",
+      "outForDelivery": "Teele saadetud",
+      "outToast": "Tellimus #{id} {paidToo, select, yes {makstud ja teele saadetud} other {teele saadetud}}",
+      "undoneNotOut": "Tagasi võetud — pole teele saadetud",
+      "markPaidAndOut": "Makstud ja teele saadetud",
+      "cashAndOut": "Sularaha, teele saadetud",
+      "cardAndOut": "Kaart, teele saadetud"
+    },
+    "ticket": {
+      "banner": "KOJUVEDU",
+      "readyDeliver": "Valmis {ready} - Kohale ~{time}",
+      "note": "MÄRKUS: {note}",
+      "tel": "Tel {phone}"
+    },
+    "email": {
+      "tag": "KOJUVEDU",
+      "around": "Umbes {time}",
+      "deliveringTo": "Aadress: {address}",
+      "onItsWaySubject": "Tellimus #{id} on teel — {truck}",
+      "onItsWayHeading": "Sinu tellimus on teel!",
+      "onItsWayTo": "Aadress: {address}.",
+      "viewOrder": "Vaata tellimust",
+      "operatorTag": "KOJUVEDU",
+      "operatorTo": "Aadress: {address}",
+      "operatorNote": "Märkus: {note}",
+      "operatorTime": "Valmis {ready} · Kohale ~{time}"
+    },
+    "timeChosen": "✓ Kojuveo aeg: {time}",
+    "yourPostal": {
+      "postcode": "Sinu postiindeks",
+      "eircode": "Sinu Eircode",
+      "zip": "Sinu ZIP-kood",
+      "postalCode": "Sinu postiindeks"
+    },
+    "yourAddress": "Sinu aadress",
+    "notFoundBy": {
+      "postcode": "Me ei leidnud seda postiindeksit.",
+      "eircode": "Me ei leidnud seda Eircode’i.",
+      "zip": "Me ei leidnud seda ZIP-koodi.",
+      "postalCode": "Me ei leidnud seda postiindeksit."
+    },
+    "notFoundAddress": "Me ei leidnud seda aadressi. Kontrolli seda ja proovi uuesti.",
+    "unavailableAddress": "Me ei saa praegu aadresse kontrollida. Proovi varsti uuesti.",
+    "outsideAddress": "Vabandust, me ei too sellele aadressile kohale.",
+    "addressInside": "✓ Toome sellele aadressile kohale.",
+    "townLabel": {
+      "area": "Alev või küla",
+      "townOrArea": "Linn või piirkond",
+      "city": "Linn",
+      "suburb": "Linnaosa",
+      "townOrCity": "Linn või alev",
+      "district": "Piirkond"
     }
   }
 }

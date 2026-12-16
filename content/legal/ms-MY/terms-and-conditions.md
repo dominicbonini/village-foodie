@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Terma Perkhidmatan
 
 **Kemas kini terakhir:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Had ini mencerminkan harga perkhidmatan, hakikat bahawa pelan tersedia secara pe
 - Anda tidak boleh menyalin, melakukan kejuruteraan balikan, menjual semula atau melabel putih perkhidmatan, atau menggunakannya untuk membina produk yang bersaing.
 - Kami boleh menggunakan data teragregat yang telah dianonimkan tentang cara perkhidmatan digunakan untuk mengendalikan dan menambah baiknya. Data ini tidak akan sekali-kali mengenal pasti anda atau pelanggan anda.
 - Kami tidak akan menggunakan nama dagangan atau logo anda dalam pemasaran kami tanpa bertanya kepada anda terlebih dahulu. Jika kami ingin menampilkan anda, kami akan menghubungi anda untuk mendapatkan kebenaran, dan anda bebas untuk menolak atau menarik balik kebenaran kemudian.
+- HatchGrab menggunakan ciri dan kandungan Google Maps untuk menyemak alamat penghantaran di luar UK. Penggunaannya tertakluk pada [Syarat Perkhidmatan Google Maps](https://maps.google.com/help/terms_maps/) dan [Dasar Privasi Google](https://policies.google.com/privacy).
 
 ---
 

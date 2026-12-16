@@ -586,7 +586,8 @@
       "companyNumber": "N° d’entreprise",
       "registrationNumber": "N° d’immatriculation",
       "taxNumber": "N° {label}"
-    }
+    },
+    "delivery": "Frais de livraison"
   },
   "menuBadges": {
     "soldOut": "épuisé",
@@ -701,7 +702,18 @@
     "order_not_placed": "Désolé — nous n’avons pas pu passer votre commande. Aucun montant n’a été débité.",
     "truck_not_taking_orders": "Ce food truck ne prend plus de commandes. Aucun montant n’a été débité.",
     "category_closed_paying": "Désolé — la catégorie {category} a fermé pendant votre paiement : nous n’avons donc pas pu passer votre commande. Aucun montant n’a été débité.",
-    "pay_at_hatch_unavailable": "Ce food truck n’accepte pas les commandes en ligne avec paiement au retrait pour le moment. Veuillez payer par carte."
+    "pay_at_hatch_unavailable": "Ce food truck n’accepte pas les commandes en ligne avec paiement au retrait pour le moment. Veuillez payer par carte.",
+    "deal_pick_invalid": "Certains choix pour {deal} ne sont pas disponibles. Veuillez choisir à nouveau.",
+    "delivery_unavailable": "La livraison n’est pas disponible pour cette commande. Vous pouvez choisir le retrait.",
+    "delivery_outside": "Désolé, nous ne livrons pas au code postal {postcode}.",
+    "delivery_not_found": "Nous n’avons pas trouvé ce code postal.",
+    "delivery_lookup_down": "Nous ne pouvons pas vérifier les codes postaux pour le moment. Réessayez dans un instant.",
+    "delivery_minimum": "Ajoutez encore {amount} pour la livraison",
+    "delivery_window_full": "Ce créneau de livraison est complet. Choisissez une autre heure.",
+    "delivery_details": "Veuillez indiquer votre adresse et votre numéro de téléphone.",
+    "delivery_outside_address": "Désolé, nous ne livrons pas à cette adresse.",
+    "delivery_address_not_found": "Nous n’avons pas trouvé cette adresse. Vérifiez-la et réessayez.",
+    "delivery_lookup_down_address": "Nous ne pouvons pas vérifier les adresses pour le moment. Réessayez dans un instant."
   },
   "deals": {
     "back": "← Retour",
@@ -718,7 +730,13 @@
     "backButton": "Retour",
     "cancel": "Annuler",
     "chooseRequired": "Choisir les options obligatoires",
-    "apply": "Appliquer la formule · {amount}"
+    "apply": "Appliquer la formule · {amount}",
+    "slotProgress": "{x} sur {n}",
+    "choosePick": "Choix {i} sur {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Inclus",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Bonjour 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Ajoutez un nom d’événement} times {Ajoutez une heure de début et de fin} end {L’heure de fin doit être après le début} van {Choisissez un camion} date {Les événements créés ici sont pour aujourd’hui uniquement} other {Vérifiez les détails de l’événement}}",
     "event_overlaps": "Cet événement en chevauche un autre aujourd’hui.",
     "order_finished_edit": "Cette commande est terminée : elle ne peut plus être modifiée.",
-    "order_finished_cancel": "Cette commande est terminée : elle ne peut plus être annulée."
+    "order_finished_cancel": "Cette commande est terminée : elle ne peut plus être annulée.",
+    "deal_pick_invalid": "Certains choix pour {deal} ne sont pas disponibles. Choisissez à nouveau.",
+    "delivery_unavailable": "La livraison n’est pas activée pour cet événement.",
+    "delivery_window_full": "Cette demi-heure est complète pour les livraisons. Choisissez une autre heure.",
+    "delivery_details": "Ajoutez le nom, le numéro de téléphone et l’adresse, et vérifiez le code postal.",
+    "delivery_no_time": "Il ne reste plus d’heure de livraison pour cet événement. Choisissez une heure.",
+    "delivery_outside_address": "Cette adresse est hors de votre zone de livraison. Cochez « Livrer quand même » pour prendre la commande.",
+    "delivery_address_not_found": "Adresse introuvable. Vérifiez-la, ou cochez « Livrer quand même » pour prendre la commande."
   },
   "kitchenModals": {
     "close": "Fermer",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · libres : {free}",
       "windowShort": "{start}–{end} · {cat} · libres : {free}, besoin : {share}",
       "kitchen": "Votre cuisine prépare jusqu’à {cap} articles à la fois. Entre {start} et {end}, elle en prépare déjà {existing}, et cette commande en demande {add} de plus.",
-      "beforeOpen": "{cat} pour {slot} : la cuisson devrait commencer avant l’ouverture de votre événement."
+      "beforeOpen": "{cat} pour {slot} : la cuisson devrait commencer avant l’ouverture de votre événement.",
+      "tooSoon": "Il est trop tard pour commencer la cuisson de {cat} pour {slot}."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Enregistrer la formule",
     "emptyBody": "Créez une formule groupée comme « Formule midi : une pizza au choix + boisson + sauce pour {price} »",
     "manualHelp": "Cette formule n’apparaîtra pas sur les événements tant que vous ne l’aurez pas activée dans l’onglet Planning.",
-    "saving": "Enregistrement…"
+    "saving": "Enregistrement…",
+    "howMany": "Quantité",
+    "slotPanelTitle": "Choix {n} : que peuvent choisir les clients ?",
+    "slotPanelHelp": "Cochez une catégorie entière, ou ouvrez-la pour choisir des sous-catégories ou des articles précis.",
+    "all": "toutes",
+    "showsAs": "Affichage : {label}",
+    "done": "Terminé",
+    "summary": "{n, plural, one {Les clients choisissent {count} article : {parts}} other {Les clients choisissent {count} articles : {parts}}}",
+    "summaryIncluded": "{n, plural, one {Les clients choisissent {count} article et la formule en inclut {inc} de plus : {parts} · Inclus : {included}} other {Les clients choisissent {count} articles et la formule en inclut {inc} de plus : {parts} · Inclus : {included}}}",
+    "summaryAllIncluded": "{n, plural, one {La formule inclut {count} article : {included}} other {La formule inclut {count} articles : {included}}}",
+    "items": "{n, plural, one {{count} article} other {{count} articles}}",
+    "close": "Fermer",
+    "fewer": "Moins",
+    "more": "Plus"
   },
   "eventTypes": {
     "title": "Types d’événement",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Choisissez une catégorie",
       "itemAdded": "Article ajouté",
       "itemRemoved": "Article supprimé",
-      "categoryOrderUpdated": "Ordre des catégories mis à jour"
+      "categoryOrderUpdated": "Ordre des catégories mis à jour",
+      "itemOrderUpdated": "Ordre des articles mis à jour"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# article n’est pas visible} other {# articles ne sont pas visibles}} par les clients",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Cartes de fidélité à tampons numériques"
+      },
+      "delivery": {
+        "name": "Commandes en livraison"
       }
     },
     "cardRegionOnline": "{region} standard",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "La gestion des documents",
         "many": "no"
+      },
+      "delivery": {
+        "name": "La livraison",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Réponses automatiques WhatsApp aux demandes sur votre carte et votre planning.",
       "messenger_instagram_replies": "Comme les réponses automatiques WhatsApp, pour les demandes Messenger et Instagram.",
       "sms_order_alerts": "Prévenez automatiquement les clients par SMS quand leur commande est prête.",
-      "loyalty_stamp_cards": "Récompensez vos clients fidèles avec des cartes de fidélité numériques à tampons — collectés et utilisés automatiquement."
+      "loyalty_stamp_cards": "Récompensez vos clients fidèles avec des cartes de fidélité numériques à tampons — collectés et utilisés automatiquement.",
+      "delivery": "Livrez les clients à proximité. Vous choisissez la distance, les frais de livraison et la commande minimum."
     },
     "metaTitle": "Offres et fonctionnalités comparées — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "« {quote} »"
+    }
+  },
+  "delivery": {
+    "pickup": "Retrait",
+    "orDelivery": "ou livraison",
+    "delivery": "Livraison",
+    "sheetTitle": "Retrait ou livraison",
+    "yourPostcode": "Votre code postal",
+    "check": "Vérifier",
+    "checking": "Vérification…",
+    "done": "Terminé",
+    "available": "✓ Livraison disponible",
+    "feeFreeFrom": "Livraison {fee} · gratuite dès {freeFrom}",
+    "fee": "Livraison {fee}",
+    "freeDelivery": "Livraison gratuite",
+    "minimum": "Commande minimum {amount}",
+    "cardPayment": "Paiement par carte",
+    "outside": "Désolé, nous ne livrons pas au code postal {postcode}.",
+    "pickupInstead": "Choisir plutôt le retrait",
+    "notFound": "Nous n’avons pas trouvé ce code postal.",
+    "unavailable": "Nous ne pouvons pas vérifier les codes postaux pour le moment. Réessayez dans un instant.",
+    "noDeliveryToday": "Pas de livraison aujourd’hui.",
+    "addForMinimum": "Ajoutez encore {amount} pour la livraison",
+    "addForFree": "Ajoutez encore {amount} pour la livraison gratuite",
+    "switchToDelivery": "Passer en livraison",
+    "food": "Plats",
+    "free": "Gratuit",
+    "total": "Total",
+    "deliveryTime": "Heure de livraison",
+    "asap": "Au plus tôt",
+    "around": "Vers {time}",
+    "chooseTime": "Choisir l’heure",
+    "orLater": "{time} ou plus tard",
+    "deliveryAddress": "Adresse de livraison",
+    "change": "Modifier",
+    "street": "Numéro et rue",
+    "gbStreet": "Nom ou numéro de maison, et rue",
+    "flat": "Appartement ou bâtiment",
+    "gbFlat": "Appartement, bâtiment ou autre",
+    "optional": "facultatif",
+    "town": "Ville ou village",
+    "driverNote": "Remarque pour le livreur",
+    "driverNotePlaceholder": "ex. : Sonnez à la porte de côté",
+    "phone": {
+      "pickup": "Retrait",
+      "delivery": "Livraison",
+      "feeRow": "Livraison {fee}",
+      "feeFree": "Livraison gratuite",
+      "phone": "Numéro de téléphone",
+      "postcode": "Code postal",
+      "check": "Vérifier",
+      "inArea": "✓ Dans votre zone · {distance}",
+      "outside": "{distance} – hors de votre zone de {radius}",
+      "deliverAnyway": "Livrer quand même",
+      "notFound": "Code postal introuvable – vérifiez-le",
+      "lookupDown": "Impossible de vérifier le code postal",
+      "street": "Numéro et rue",
+      "flat": "Appartement — facultatif",
+      "town": "Ville ou village",
+      "driverNote": "Remarque pour le livreur",
+      "addEmailNotes": "+ Ajouter e-mail / remarques",
+      "readyLine": "⚡ ~{n} min · livraison vers {time}",
+      "windowFull": "Complet",
+      "name": "Nom du client",
+      "windowFullTitle": "Demi-heure de livraison complète à {time}",
+      "windowFullLine": "{n, plural, one {# livraison est déjà prévue} many {# livraisons sont déjà prévues} other {# livraisons sont déjà prévues}} dans cette demi-heure.",
+      "windowFullConfirm": "La demi-heure de livraison de {time} est complète. La déplacer quand même ?",
+      "notFoundBy": {
+        "postcode": "Code postal introuvable – vérifiez-le",
+        "eircode": "Eircode introuvable – vérifiez-le",
+        "zip": "Code ZIP introuvable – vérifiez-le",
+        "postalCode": "Code postal introuvable – vérifiez-le"
+      },
+      "lookupDownBy": {
+        "postcode": "Impossible de vérifier le code postal",
+        "eircode": "Impossible de vérifier l’Eircode",
+        "zip": "Impossible de vérifier le code ZIP",
+        "postalCode": "Impossible de vérifier le code postal"
+      },
+      "addressNotFound": "Adresse introuvable – vérifiez-la",
+      "addressLookupDown": "Impossible de vérifier l’adresse",
+      "details": "Détails de livraison",
+      "detailsPrompt": "Détails de livraison…",
+      "deliveringAnyway": "Livraison quand même",
+      "phoneOrder": "commande par téléphone",
+      "edited": "modifié",
+      "addressHeading": "Adresse",
+      "customerHeading": "Client",
+      "detailsMissing": "Détails manquants"
+    },
+    "payTotal": "Payer {total}",
+    "tag": "LIVRAISON",
+    "onItsWay": "En route",
+    "onItsWayLine": "Votre commande est en route !",
+    "deliveringTo": "LIVRAISON À",
+    "fullTime": "Complet",
+    "settings": {
+      "title": "Livraison",
+      "switch": "Livraison",
+      "switchHelp": "Permettez à vos clients de choisir la livraison en plus du retrait.",
+      "distance": "Distance de livraison",
+      "unit": "{unit, select, km {km} other {miles}}",
+      "distanceHelp": "À vol d’oiseau depuis l’endroit où vous vendez. Par la route, c’est généralement un peu plus.",
+      "charge": "Frais de livraison",
+      "chargeHelp": "Indiquez 0 pour une livraison gratuite.",
+      "phoneChargeQ": "Frais différents pour les commandes par téléphone ?",
+      "phoneChargeQHelp": "Pour les commandes que vous prenez dans « Nouvelle commande ».",
+      "phoneCharge": "Frais pour commandes par téléphone",
+      "phoneChargeHelp": "Indiquez 0 pour la gratuité.",
+      "freeFrom": "Livraison gratuite dès",
+      "freeFromHelp": "Commandes de plats d’au moins ce montant. Laissez vide pour toujours facturer la livraison.",
+      "minimum": "Commande minimum",
+      "minimumHelp": "Total des plats avant les frais de livraison. Laissez vide pour ne fixer aucun minimum.",
+      "takes": "La livraison prend environ",
+      "mins": "{n} min",
+      "takesHelp": "S’ajoute au temps de préparation en cuisine pour donner l’heure de livraison.",
+      "maxPer30": "Livraisons maximum par 30 minutes",
+      "maxPer30Help": "Compté par demi-heure (18:00, 18:30…), commandes par téléphone comprises. Les demi-heures complètes ne sont pas proposées. Laissez vide pour ne fixer aucune limite.",
+      "cardWarning": "La livraison en ligne nécessite les paiements par carte. D’ici là, la livraison est réservée aux commandes par téléphone.",
+      "setUpCard": "Configurer les paiements par carte",
+      "turnOffConfirm": "Vous avez encore {n} commandes en livraison en cours. Désactiver quand même ?",
+      "turnOff": "Désactiver",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saved": "Enregistré",
+      "saveFailed": "Impossible d’enregistrer — veuillez réessayer.",
+      "invalid": "Vérifiez cette valeur.",
+      "eventOn": "Activée pour cet événement",
+      "eventOff": "Désactivée pour cet événement",
+      "eventOffPickup": "Désactivée pour cet événement. Le retrait reste ouvert.",
+      "stillOpen": "{n} commandes en livraison encore en cours – elles continuent.",
+      "notInCountryYet": "La livraison n’est pas encore disponible dans votre pays."
+    },
+    "card": {
+      "word": "LIVRAISON",
+      "arrives": "arrivée ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "hors zone",
+      "notChecked": "non vérifié",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "LIVRER À",
+      "outForDelivery": "En livraison",
+      "outToast": "Commande n° {id} {paidToo, select, yes {payée et partie en livraison} other {partie en livraison}}",
+      "undoneNotOut": "Annulé — commande non partie en livraison",
+      "markPaidAndOut": "Marquer payée et en livraison",
+      "cashAndOut": "Espèces et en livraison",
+      "cardAndOut": "Carte et en livraison"
+    },
+    "ticket": {
+      "banner": "LIVRAISON",
+      "readyDeliver": "Prête {ready} - Livrer ~{time}",
+      "note": "REMARQUE : {note}",
+      "tel": "Tél. {phone}"
+    },
+    "email": {
+      "tag": "LIVRAISON",
+      "around": "Vers {time}",
+      "deliveringTo": "Livraison à {address}",
+      "onItsWaySubject": "La commande n° {id} est en route — {truck}",
+      "onItsWayHeading": "Votre commande est en route !",
+      "onItsWayTo": "Adresse : {address}.",
+      "viewOrder": "Voir la commande",
+      "operatorTag": "LIVRAISON",
+      "operatorTo": "Livrer à : {address}",
+      "operatorNote": "Remarque : {note}",
+      "operatorTime": "Prête {ready} · Livrer ~{time}"
+    },
+    "timeChosen": "✓ Heure de livraison : {time}",
+    "yourPostal": {
+      "postcode": "Votre code postal",
+      "eircode": "Votre Eircode",
+      "zip": "Votre code ZIP",
+      "postalCode": "Votre code postal"
+    },
+    "yourAddress": "Votre adresse",
+    "notFoundBy": {
+      "postcode": "Nous n’avons pas trouvé ce code postal.",
+      "eircode": "Nous n’avons pas trouvé cet Eircode.",
+      "zip": "Nous n’avons pas trouvé ce code ZIP.",
+      "postalCode": "Nous n’avons pas trouvé ce code postal."
+    },
+    "notFoundAddress": "Nous n’avons pas trouvé cette adresse. Vérifiez-la et réessayez.",
+    "unavailableAddress": "Nous ne pouvons pas vérifier les adresses pour le moment. Réessayez dans un instant.",
+    "outsideAddress": "Désolé, nous ne livrons pas à cette adresse.",
+    "addressInside": "✓ Nous livrons à cette adresse.",
+    "townLabel": {
+      "area": "Village ou ville",
+      "townOrArea": "Ville ou commune",
+      "city": "Ville",
+      "suburb": "Quartier",
+      "townOrCity": "Ville",
+      "district": "District"
     }
   }
 }

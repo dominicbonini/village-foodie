@@ -40,5 +40,18 @@
   "save": "Kampanyayı kaydet",
   "emptyBody": "“Öğle kampanyası — herhangi bir pizza + içecek + sos, {price}” gibi bir combo menü kampanyası oluşturun",
   "manualHelp": "Program sekmesinde etkinleştirmediğiniz sürece bu kampanya etkinliklerde görünmez.",
-  "saving": "Kaydediliyor…"
+  "saving": "Kaydediliyor…",
+  "howMany": "Adet",
+  "slotPanelTitle": "Seçim {n} – müşteriler neler seçebilir?",
+  "slotPanelHelp": "Kategorinin tamamını işaretleyin ya da alt kategorileri veya tek tek ürünleri seçmek için açın.",
+  "all": "tümü",
+  "showsAs": "Şöyle görünür: {label}",
+  "done": "Tamam",
+  "summary": "{n, plural, one {Müşteriler {count} ürün seçer: {parts}} other {Müşteriler {count} ürün seçer: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Müşteriler {count} ürün seçer ve {inc} ürün dahildir: {parts} · {included} dahil} other {Müşteriler {count} ürün seçer ve {inc} ürün dahildir: {parts} · {included} dahil}}",
+  "summaryAllIncluded": "{n, plural, one {Kampanyaya {count} ürün dahildir: {included}} other {Kampanyaya {count} ürün dahildir: {included}}}",
+  "items": "{n, plural, one {{count} ürün} other {{count} ürün}}",
+  "close": "Kapat",
+  "fewer": "Azalt",
+  "more": "Artır"
 }

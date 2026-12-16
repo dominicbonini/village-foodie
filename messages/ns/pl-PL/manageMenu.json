@@ -25,7 +25,8 @@
     "chooseCategory": "Wybierz kategorię",
     "itemAdded": "Dodano pozycję",
     "itemRemoved": "Usunięto pozycję",
-    "categoryOrderUpdated": "Zaktualizowano kolejność kategorii"
+    "categoryOrderUpdated": "Zaktualizowano kolejność kategorii",
+    "itemOrderUpdated": "Zaktualizowano kolejność pozycji"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# pozycja jest niewidoczna} few {# pozycje są niewidoczne} many {# pozycji jest niewidocznych} other {# pozycji jest niewidocznych}} dla klientów",

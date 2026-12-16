@@ -15,5 +15,6 @@
     "companyNumber": "№ компании",
     "registrationNumber": "Рег. №",
     "taxNumber": "№ {label}"
-  }
+  },
+  "delivery": "Стоимость доставки"
 }

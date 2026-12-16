@@ -15,5 +15,6 @@
     "companyNumber": "No. perusahaan",
     "registrationNumber": "No. registrasi",
     "taxNumber": "No. {label}"
-  }
+  },
+  "delivery": "Biaya pengantaran"
 }

@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Cyfrowe karty lojalnościowe z pieczątkami"
+    },
+    "delivery": {
+      "name": "Zamówienia z dostawą"
     }
   },
   "cardRegionOnline": "standardowe {region}",

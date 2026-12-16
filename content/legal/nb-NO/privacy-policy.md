@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Personvernerklæring
 
 **Sist oppdatert:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Når du legger inn en bestilling via en matbils bestillingsside, samler vi inn o
 
 - Navnet ditt.
 - E-postadressen din, hvis du oppgir den, slik at matbilen kan sende deg bekreftelsen og gi deg beskjed når bestillingen din er klar.
-- Telefonnummeret ditt, hvis du oppgir det.
-- Bestillingen din: varene, eventuelle merknader eller allergiopplysninger du legger til, hentetidspunktet og beløpet.
+- Telefonnummeret ditt, hvis du oppgir det. Telefonnummer er nødvendig for en bestilling med levering.
+- Ved bestilling med levering: leveringsadressen din og eventuell beskjed til sjåføren.
+- Bestillingen din: varene, eventuelle merknader eller allergiopplysninger du legger til, hente- eller leveringstidspunktet og beløpet.
 
 **Vi selger ikke disse opplysningene, bruker dem ikke til vår egen markedsføring og deler dem ikke med andre matbiler.** Vi bruker dem bare til å levere bestillingstjenesten til matbilen du bestilte fra.
 
 Matbilen bestemmer hvor lenge opplysningene dine skal oppbevares, og hvordan den kontakter deg senere. Dens egen personvernpraksis gjelder for dette. Hvis du ikke er sikker på hvem matbilen er, kan du kontakte oss på privacy@hatchgrab.com, så viser vi deg til den.
 
 **Merknader om allergier og kosthold.** Vi videreformidler dem til matbilen sammen med bestillingen din og bruker dem ikke til noe annet. Vi fjerner dem, sammen med navnet og kontaktopplysningene dine, 12 måneder etter bestillingen (se punkt 7).
+
+**Leveringsadresser.** For å sjekke om en matbil leverer til deg, sender vi postnummeret eller adressen du oppgir — og ingenting annet om deg — til en oppslagstjeneste: postcodes.io i Storbritannia, Google andre steder. Vi bruker plasseringen den returnerer, bare til å finne ut om du er innenfor matbilens leveringsområde.
 
 **Allergeninformasjon.** Der en matbil publiserer allergeninformasjon, viser vi det matbilen har bekreftet. Vi kontrollerer det ikke selvstendig. Si alltid fra direkte til matbilen om en alvorlig allergi.
 
@@ -133,6 +136,8 @@ Vi bruker et lite antall tjenesteleverandører, som hver behandler opplysninger 
 | Apple og Google | Levere push-varsler til enheten din | USA |
 | Meta (WhatsApp) | Formidle WhatsApp-meldinger mellom kundene dine og virksomhetens nummer | USA |
 | Stripe | Ta imot betalinger fra kundene dine og overføre dem til deg | USA |
+| postcodes.io (Ideal Postcodes) | Finne plasseringen til et postnummer, for å sjekke om en matbil leverer dit (kun postnummeret) | Storbritannia / Den europeiske union |
+| Google (Geocoding) | Finne plasseringen til et postnummer eller en adresse for levering, utenfor Storbritannia (kun postnummeret eller adressen) | USA |
 | Anthropic (Claude) | Oversette meldinger du sender oss og hjelpe til med å lage utkast til svarene våre | USA |
 | Namecheap | E-postkassene våre | USA |
 
@@ -140,7 +145,7 @@ Vi kan også utlevere opplysninger der loven pålegger oss det, eller for å fas
 
 **Vi selger ikke personopplysninger, og vi deler dem ikke for annonsering.**
 
-**Internasjonale overføringer.** Kontoopplysningene og bestillingsopplysningene dine lagres og behandles i Storbritannia. Noe håndteres utenfor Storbritannia: uthenting av menyer og automatiske WhatsApp-svar, som bruker en Google-tjeneste i USA; levering av WhatsApp-meldinger, som håndteres av Meta i USA; betalinger, som håndteres av Stripe i USA; push-varsler, som leveres av Apple og Google i USA; oversettelse av meldinger og utkast til svar, som bruker Anthropic i USA; og e-postkassene våre, som driftes av Namecheap i USA. Der opplysninger forlater Storbritannia, er overføringen dekket av britiske adekvansbestemmelser (UK adequacy regulations) eller av International Data Transfer Agreement eller Addendum (britisk avtale om, eller tillegg for, internasjonal dataoverføring) og, der lovgivningen i landet ditt krever det, av en garanti som den lovgivningen anerkjenner. Du kan be oss om nærmere opplysninger om garantiene som gjelder.
+**Internasjonale overføringer.** Kontoopplysningene og bestillingsopplysningene dine lagres og behandles i Storbritannia. Noe håndteres utenfor Storbritannia: uthenting av menyer, automatiske WhatsApp-svar og sjekk av leveringsadresser utenfor Storbritannia, som bruker Google-tjenester i USA; levering av WhatsApp-meldinger, som håndteres av Meta i USA; betalinger, som håndteres av Stripe i USA; push-varsler, som leveres av Apple og Google i USA; oversettelse av meldinger og utkast til svar, som bruker Anthropic i USA; og e-postkassene våre, som driftes av Namecheap i USA. Der opplysninger forlater Storbritannia, er overføringen dekket av britiske adekvansbestemmelser (UK adequacy regulations) eller av International Data Transfer Agreement eller Addendum (britisk avtale om, eller tillegg for, internasjonal dataoverføring) og, der lovgivningen i landet ditt krever det, av en garanti som den lovgivningen anerkjenner. Du kan be oss om nærmere opplysninger om garantiene som gjelder.
 
 Etter hvert som tjenesten vår vokser, kan vi legge til leverandører, blant annet en SMS-leverandør. Vi oppdaterer denne listen før de begynner å behandle opplysningene dine.
 
@@ -149,7 +154,8 @@ Etter hvert som tjenesten vår vokser, kan vi legge til leverandører, blant ann
 ## 7. Hvor lenge vi oppbevarer opplysninger
 
 - **Operatørkontoer:** så lenge kontoen er aktiv, og i 12 måneder etter at den er avsluttet.
-- **Bestillingsoppføringer med kundeopplysninger:** 12 måneder, deretter fjernes kundens navn, e-postadresse og telefonnummer og eventuelle merknader på bestillingen (inkludert merknader om allergier eller kosthold), og bare anonymiserte bestillingsdata blir igjen.
+- **Bestillingsoppføringer med kundeopplysninger:** 12 måneder, deretter fjernes kundens navn, e-postadresse og telefonnummer, eventuell leveringsadresse og beskjed til sjåføren og eventuelle merknader på bestillingen (inkludert merknader om allergier eller kosthold), og bare anonymiserte bestillingsdata blir igjen.
+- **Leveringsplasseringer funnet via Google** (utenfor Storbritannia: plasseringen til en leveringsadresse og avstanden fra matbilen): slettes innen 30 dager etter bestillingen.
 - **Uferdige kortbestillinger på nett** (påbegynt, men aldri lagt inn): slettes innen ett døgn etter at de utløper. Hvis en kortbetaling fortsatt var reservert, slettes de innen ett døgn etter at reservasjonen er frigitt.
 - **WhatsApp-meldinger kundene dine sender en matbil, og de automatiske svarene våre:** 12 måneder.
 - **Anonymiserte bestillings- og salgsdata:** oppbevares på ubestemt tid, slik at matbilene beholder salgshistorikken sin. Disse dataene kan ikke knyttes tilbake til en enkeltperson.
@@ -180,7 +186,7 @@ Lovgivningen der du bor, kan gi deg disse rettighetene under andre navn, eller f
 
 **Slik sender du en forespørsel.** Send e-post til privacy@hatchgrab.com. Vi kontrollerer at forespørselen er ekte før vi handler på den. Du kan be noen om å sende forespørselen for deg, og vi behandler deg ikke annerledes fordi du sender en. Vi svarer innen én måned, eller tidligere hvis lovgivningen i landet ditt krever det. Hvis du har bestilt fra en matbil, kan vi videreformidle forespørselen din til den matbilen, fordi det er den som bestemmer hvordan bestillingsopplysningene dine brukes. Hvis vi avslår en forespørsel, kan du be oss om å vurdere den på nytt ved å svare på svaret vårt.
 
-**Sletting av kontoen din.** Operatører kan be om sletting av kontoen i appen eller ved å sende e-post til privacy@hatchgrab.com. Vi sletter kontoen din og personopplysningene dine, unntatt der vi er pålagt å oppbevare opplysninger av regnskapsmessige eller rettslige grunner. Når en operatørs konto slettes, fjerner vi også navnene, kontaktopplysningene og merknadene til operatørens kunder fra bestillingene vi oppbevarer.
+**Sletting av kontoen din.** Operatører kan be om sletting av kontoen i appen eller ved å sende e-post til privacy@hatchgrab.com. Vi sletter kontoen din og personopplysningene dine, unntatt der vi er pålagt å oppbevare opplysninger av regnskapsmessige eller rettslige grunner. Når en operatørs konto slettes, fjerner vi også navnene, kontaktopplysningene, leveringsadressene og merknadene til operatørens kunder fra bestillingene vi oppbevarer.
 
 **Markedsførings-e-poster.** Vi sender markedsførings-e-poster bare der lovgivningen der du bor, tillater det, noe som i enkelte land betyr bare med ditt samtykke. Hver av dem opplyser om hvem den er fra, inneholder postadressen vår og forteller deg hvordan du slutter å motta dem. Hvis du ber oss om å slutte, gjør vi det, kostnadsfritt og innen 10 virkedager. E-poster om en bestilling eller kontoen din er ikke markedsføring. Hvis vi eller en matbil tilbyr oppdateringer om bestillinger på tekstmelding, får du dem bare hvis du samtykker, og du kan stoppe dem når som helst.
 

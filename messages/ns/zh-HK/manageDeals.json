@@ -40,5 +40,18 @@
   "save": "儲存套餐",
   "emptyBody": "建立組合套餐，例如「午市套餐：任何薄餅 + 飲品 + 蘸醬，只需 {price}」",
   "manualHelp": "除非你在「出車時間表」分頁啟用，否則這個套餐不會在活動中出現。",
-  "saving": "正在儲存…"
+  "saving": "正在儲存…",
+  "howMany": "數量",
+  "slotPanelTitle": "欄位 {n}：顧客可以選擇甚麼？",
+  "slotPanelHelp": "剔選整個類別，或打開類別揀選子類別或個別項目。",
+  "all": "全部",
+  "showsAs": "顯示為：{label}",
+  "done": "完成",
+  "summary": "{n, plural, other {顧客選擇 {count} 項：{parts}}}",
+  "summaryIncluded": "{n, plural, other {顧客選擇 {count} 項，另有 {inc} 項已包括：{parts} · {included} 已包括}}",
+  "summaryAllIncluded": "{n, plural, other {套餐已包括 {count} 項：{included}}}",
+  "items": "{n, plural, other {{count} 項}}",
+  "close": "收起",
+  "fewer": "減少",
+  "more": "增加"
 }

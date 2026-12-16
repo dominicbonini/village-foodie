@@ -13,5 +13,11 @@
   "backButton": "חזרה",
   "cancel": "ביטול",
   "chooseRequired": "בחרו את אפשרויות החובה",
-  "apply": "הפעלת המבצע · {amount}"
+  "apply": "הפעלת המבצע · {amount}",
+  "slotProgress": "{x} מתוך {n}",
+  "choosePick": "בחרו {i} מתוך {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "כלול",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

@@ -25,7 +25,8 @@
     "chooseCategory": "Escolha uma categoria",
     "itemAdded": "Item adicionado",
     "itemRemoved": "Item removido",
-    "categoryOrderUpdated": "Ordem das categorias atualizada"
+    "categoryOrderUpdated": "Ordem das categorias atualizada",
+    "itemOrderUpdated": "Ordem dos itens atualizada"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# item não está visível} other {# itens não estão visíveis}} para os clientes",

@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "デジタルスタンプカード"
+    },
+    "delivery": {
+      "name": "デリバリー注文"
     }
   },
   "cardRegionOnline": "{region}の標準料金",

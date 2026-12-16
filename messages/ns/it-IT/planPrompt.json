@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "La gestione dei documenti",
       "many": "no"
+    },
+    "delivery": {
+      "name": "La consegna",
+      "many": "no"
     }
   }
 }

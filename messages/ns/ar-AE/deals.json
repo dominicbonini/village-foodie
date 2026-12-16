@@ -13,5 +13,11 @@
   "backButton": "رجوع",
   "cancel": "إلغاء",
   "chooseRequired": "اختيار الخيارات المطلوبة",
-  "apply": "تطبيق الكومبو · {amount}"
+  "apply": "تطبيق الكومبو · {amount}",
+  "slotProgress": "{x} من {n}",
+  "choosePick": "اختيار {i} من {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "مشمول",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

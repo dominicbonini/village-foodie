@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Rəqəmsal sadiqlik möhür kartları"
+    },
+    "delivery": {
+      "name": "Çatdırılma sifarişləri"
     }
   },
   "cardRegionOnline": "standart {region}",

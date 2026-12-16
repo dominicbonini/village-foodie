@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Samodejni odgovori na vprašanja o jedilniku in urniku v WhatsAppu.",
     "messenger_instagram_replies": "Enako kot samodejni odgovori v WhatsAppu, za vprašanja v Messengerju in Instagramu.",
     "sms_order_alerts": "Kupcem samodejno pošljite SMS, ko je njihovo naročilo pripravljeno.",
-    "loyalty_stamp_cards": "Nagradite stalne kupce z digitalnimi karticami z žigi — žigi se zbirajo in unovčijo samodejno."
+    "loyalty_stamp_cards": "Nagradite stalne kupce z digitalnimi karticami z žigi — žigi se zbirajo in unovčijo samodejno.",
+    "delivery": "Dostavljajte strankam v bližini. Razdaljo, strošek dostave in najmanjše naročilo izberete sami."
   },
   "metaTitle": "Primerjava paketov in funkcij — HatchGrab {country}"
 }

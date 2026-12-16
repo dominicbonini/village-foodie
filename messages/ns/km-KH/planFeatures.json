@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "កាតប្រមូលត្រាឌីជីថលសម្រាប់អតិថិជនស្មោះត្រង់"
+    },
+    "delivery": {
+      "name": "ការកុម្ម៉ង់ដឹកជញ្ជូន"
     }
   },
   "cardRegionOnline": "{region} ស្តង់ដារ",

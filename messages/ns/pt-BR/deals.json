@@ -13,5 +13,11 @@
   "backButton": "Voltar",
   "cancel": "Cancelar",
   "chooseRequired": "Escolha as opções obrigatórias",
-  "apply": "Aplicar combo · {amount}"
+  "apply": "Aplicar combo · {amount}",
+  "slotProgress": "{x} de {n}",
+  "choosePick": "Escolha {i} de {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Incluído",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

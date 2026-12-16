@@ -586,7 +586,8 @@
       "companyNumber": "Nr. companie",
       "registrationNumber": "Nr. înregistrare",
       "taxNumber": "Cod {label}"
-    }
+    },
+    "delivery": "Taxă de livrare"
   },
   "menuBadges": {
     "soldOut": "epuizat",
@@ -701,7 +702,18 @@
     "order_not_placed": "Ne pare rău — nu am putut plasa comanda. Nu v-am luat niciun ban.",
     "truck_not_taking_orders": "Acest food truck nu mai primește comenzi. Nu v-am luat niciun ban.",
     "category_closed_paying": "Ne pare rău — categoria {category} s-a închis în timp ce plăteați, așa că nu am putut plasa comanda. Nu v-am luat niciun ban.",
-    "pay_at_hatch_unavailable": "Acest food truck nu acceptă momentan comenzi online cu plata la ridicare. Vă rugăm să plătiți cu cardul."
+    "pay_at_hatch_unavailable": "Acest food truck nu acceptă momentan comenzi online cu plata la ridicare. Vă rugăm să plătiți cu cardul.",
+    "deal_pick_invalid": "{deal}: unele opțiuni nu sunt disponibile. Vă rugăm să alegeți din nou.",
+    "delivery_unavailable": "Livrarea nu este disponibilă pentru această comandă. Puteți comanda cu ridicare.",
+    "delivery_outside": "Ne pare rău, nu livrăm la codul poștal {postcode}.",
+    "delivery_not_found": "Nu am găsit acest cod poștal.",
+    "delivery_lookup_down": "Nu putem verifica acum codurile poștale. Încercați din nou în curând.",
+    "delivery_minimum": "Mai adăugați {amount} pentru livrare",
+    "delivery_window_full": "Această oră de livrare este completă. Alegeți altă oră.",
+    "delivery_details": "Completați adresa și numărul de telefon.",
+    "delivery_outside_address": "Ne pare rău, nu livrăm la această adresă.",
+    "delivery_address_not_found": "Nu am găsit această adresă. Verificați-o și încercați din nou.",
+    "delivery_lookup_down_address": "Nu putem verifica acum adresele. Încercați din nou în curând."
   },
   "deals": {
     "back": "← Înapoi",
@@ -718,7 +730,13 @@
     "backButton": "Înapoi",
     "cancel": "Anulare",
     "chooseRequired": "Alegeți opțiunile obligatorii",
-    "apply": "Aplicați combo-ul · {amount}"
+    "apply": "Aplicați combo-ul · {amount}",
+    "slotProgress": "{x} din {n}",
+    "choosePick": "Alegeți {i} din {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Inclus",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Bună ziua 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Adăugați un nume pentru eveniment} times {Adăugați ora de început și de sfârșit} end {Ora de sfârșit trebuie să fie după început} van {Alegeți un vehicul} date {Evenimentele create aici sunt doar pentru azi} other {Verificați detaliile evenimentului}}",
     "event_overlaps": "Se suprapune cu alt eveniment de azi.",
     "order_finished_edit": "Această comandă este finalizată, deci nu mai poate fi modificată.",
-    "order_finished_cancel": "Această comandă este finalizată, deci nu mai poate fi anulată."
+    "order_finished_cancel": "Această comandă este finalizată, deci nu mai poate fi anulată.",
+    "deal_pick_invalid": "{deal}: unele opțiuni nu sunt disponibile. Alegeți din nou.",
+    "delivery_unavailable": "Livrarea nu este activată pentru acest eveniment.",
+    "delivery_window_full": "Această jumătate de oră este completă pentru livrări. Alegeți altă oră.",
+    "delivery_details": "Adăugați numele, numărul de telefon și adresa și verificați codul poștal.",
+    "delivery_no_time": "Nu mai este nicio oră de livrare liberă la acest eveniment. Alegeți o oră.",
+    "delivery_outside_address": "Această adresă este în afara zonei dumneavoastră de livrare. Bifați „Livrați oricum” pentru a prelua comanda.",
+    "delivery_address_not_found": "Adresă negăsită. Verificați-o sau bifați „Livrați oricum” pentru a prelua comanda."
   },
   "kitchenModals": {
     "close": "Închideți",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · {free} libere",
       "windowShort": "{start}–{end} · {cat} · {free} libere, necesită {share}",
       "kitchen": "Bucătăria dumneavoastră gătește până la {cap} produse odată. Între {start} și {end} are deja în preparare {existing}, iar această comandă mai necesită {add}.",
-      "beforeOpen": "{cat} pentru {slot} ar trebui să înceapă să se gătească înainte de deschiderea evenimentului."
+      "beforeOpen": "{cat} pentru {slot} ar trebui să înceapă să se gătească înainte de deschiderea evenimentului.",
+      "tooSoon": "{cat} pentru {slot}: este prea târziu pentru a începe gătitul."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Salvați combo-ul",
     "emptyBody": "Creați un combo, de exemplu „Combo de prânz — orice pizza + băutură + sos la {price}”",
     "manualHelp": "Acest combo nu va apărea la evenimente decât dacă îl activați în fila Program.",
-    "saving": "Se salvează…"
+    "saving": "Se salvează…",
+    "howMany": "Cantitate",
+    "slotPanelTitle": "Componenta {n} — ce pot alege clienții?",
+    "slotPanelHelp": "Bifați o categorie întreagă sau deschideți-o pentru a alege subcategorii sau produse individuale.",
+    "all": "toate",
+    "showsAs": "Se afișează: {label}",
+    "done": "Gata",
+    "summary": "{n, plural, one {Clienții aleg {count} produs: {parts}} few {Clienții aleg {count} produse: {parts}} other {Clienții aleg {count} de produse: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Clienții aleg {count} produs, iar combo-ul mai include {inc}: {parts} · Inclus: {included}} few {Clienții aleg {count} produse, iar combo-ul mai include {inc}: {parts} · Inclus: {included}} other {Clienții aleg {count} de produse, iar combo-ul mai include {inc}: {parts} · Inclus: {included}}}",
+    "summaryAllIncluded": "{n, plural, one {Combo-ul include {count} produs: {included}} few {Combo-ul include {count} produse: {included}} other {Combo-ul include {count} de produse: {included}}}",
+    "items": "{n, plural, one {{count} produs} few {{count} produse} other {{count} de produse}}",
+    "close": "Închideți",
+    "fewer": "Mai puține",
+    "more": "Mai multe"
   },
   "eventTypes": {
     "title": "Tipuri de evenimente",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Alegeți o categorie",
       "itemAdded": "Produs adăugat",
       "itemRemoved": "Produs eliminat",
-      "categoryOrderUpdated": "Ordinea categoriilor a fost actualizată"
+      "categoryOrderUpdated": "Ordinea categoriilor a fost actualizată",
+      "itemOrderUpdated": "Ordinea produselor a fost actualizată"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# produs nu este vizibil} few {# produse nu sunt vizibile} other {# de produse nu sunt vizibile}} pentru clienți",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Carduri digitale de fidelitate cu ștampile"
+      },
+      "delivery": {
+        "name": "Comenzi cu livrare"
       }
     },
     "cardRegionOnline": "{region} (standard)",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Documentele",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Livrarea",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Răspunsuri automate la întrebările de pe WhatsApp despre meniu și program.",
       "messenger_instagram_replies": "La fel ca răspunsurile automate pe WhatsApp, pentru întrebările de pe Messenger și Instagram.",
       "sms_order_alerts": "Trimiteți automat un SMS clienților când comanda lor este gata.",
-      "loyalty_stamp_cards": "Recompensați clienții fideli cu carduri digitale de fidelitate cu ștampile — colectate și folosite automat."
+      "loyalty_stamp_cards": "Recompensați clienții fideli cu carduri digitale de fidelitate cu ștampile — colectate și folosite automat.",
+      "delivery": "Livrează clienților din apropiere. Tu alegi distanța, taxa de livrare și comanda minimă."
     },
     "metaTitle": "Planuri și funcții comparate — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "„{quote}”"
+    }
+  },
+  "delivery": {
+    "pickup": "Ridicare",
+    "orDelivery": "sau livrare",
+    "delivery": "Livrare",
+    "sheetTitle": "Ridicare sau livrare",
+    "yourPostcode": "Codul dumneavoastră poștal",
+    "check": "Verificați",
+    "checking": "Se verifică…",
+    "done": "Gata",
+    "available": "✓ Livrare disponibilă",
+    "feeFreeFrom": "Livrare {fee} · gratuită de la {freeFrom}",
+    "fee": "Livrare {fee}",
+    "freeDelivery": "Livrare gratuită",
+    "minimum": "Comandă minimă {amount}",
+    "cardPayment": "Plată cu cardul",
+    "outside": "Ne pare rău, nu livrăm la codul poștal {postcode}.",
+    "pickupInstead": "Comandați cu ridicare",
+    "notFound": "Nu am găsit acest cod poștal.",
+    "unavailable": "Nu putem verifica acum codurile poștale. Încercați din nou în curând.",
+    "noDeliveryToday": "Azi nu livrăm.",
+    "addForMinimum": "Mai adăugați {amount} pentru livrare",
+    "addForFree": "Mai adăugați {amount} pentru livrare gratuită",
+    "switchToDelivery": "Treceți la livrare",
+    "food": "Mâncare",
+    "free": "Gratuit",
+    "total": "Total",
+    "deliveryTime": "Ora livrării",
+    "asap": "Cât mai curând",
+    "around": "În jur de {time}",
+    "chooseTime": "Alegeți ora",
+    "orLater": "{time} sau mai târziu",
+    "deliveryAddress": "Adresa de livrare",
+    "change": "Schimbați",
+    "street": "Strada și numărul",
+    "gbStreet": "Strada și numele sau numărul casei",
+    "flat": "Apartament sau bloc",
+    "gbFlat": "Apartament, bloc sau altele",
+    "optional": "opțional",
+    "town": "Localitate",
+    "driverNote": "Notă pentru curier",
+    "driverNotePlaceholder": "de ex. Sunați la soneria laterală",
+    "phone": {
+      "pickup": "Ridicare",
+      "delivery": "Livrare",
+      "feeRow": "Livrare {fee}",
+      "feeFree": "Livrare gratuită",
+      "phone": "Număr de telefon",
+      "postcode": "Cod poștal",
+      "check": "Verificați",
+      "inArea": "✓ În zona de livrare · {distance}",
+      "outside": "{distance} – în afara zonei de livrare ({radius})",
+      "deliverAnyway": "Livrați oricum",
+      "notFound": "Cod poștal negăsit – verificați-l",
+      "lookupDown": "Codul poștal nu a putut fi verificat",
+      "street": "Strada și numărul",
+      "flat": "Apartament — opțional",
+      "town": "Localitate",
+      "driverNote": "Notă pentru curier",
+      "addEmailNotes": "+ Adăugați e-mail / note",
+      "readyLine": "⚡ ~{n} min · livrare în jur de {time}",
+      "windowFull": "Complet",
+      "name": "Numele clientului",
+      "windowFullTitle": "Jumătatea de oră de livrare de la {time} este completă",
+      "windowFullLine": "{n, plural, one {# livrare este deja programată} few {# livrări sunt deja programate} other {# de livrări sunt deja programate}} în această jumătate de oră.",
+      "windowFullConfirm": "Jumătatea de oră de livrare de la {time} este completă. Mutați oricum?",
+      "notFoundBy": {
+        "postcode": "Cod poștal negăsit – verificați-l",
+        "eircode": "Eircode negăsit – verificați-l",
+        "zip": "Cod ZIP negăsit – verificați-l",
+        "postalCode": "Cod poștal negăsit – verificați-l"
+      },
+      "lookupDownBy": {
+        "postcode": "Codul poștal nu a putut fi verificat",
+        "eircode": "Eircode-ul nu a putut fi verificat",
+        "zip": "Codul ZIP nu a putut fi verificat",
+        "postalCode": "Codul poștal nu a putut fi verificat"
+      },
+      "addressNotFound": "Adresă negăsită – verificați-o",
+      "addressLookupDown": "Adresa nu a putut fi verificată",
+      "details": "Detalii de livrare",
+      "detailsPrompt": "Detalii de livrare…",
+      "deliveringAnyway": "Se livrează oricum",
+      "phoneOrder": "comandă telefonică",
+      "edited": "modificată",
+      "addressHeading": "Adresă",
+      "customerHeading": "Client",
+      "detailsMissing": "Lipsesc date"
+    },
+    "payTotal": "Plătiți {total}",
+    "tag": "LIVRARE",
+    "onItsWay": "Pe drum",
+    "onItsWayLine": "Comanda dumneavoastră este pe drum!",
+    "deliveringTo": "LIVRARE LA",
+    "fullTime": "Complet",
+    "settings": {
+      "title": "Livrare",
+      "switch": "Livrare",
+      "switchHelp": "Permiteți clienților să aleagă livrarea, pe lângă ridicare.",
+      "distance": "Distanța de livrare",
+      "unit": "{unit, select, km {km} other {mile}}",
+      "distanceHelp": "În linie dreaptă de la locul unde vindeți. Cu mașina e de obicei puțin mai mult.",
+      "charge": "Taxă de livrare",
+      "chargeHelp": "Puneți 0 pentru livrare gratuită.",
+      "phoneChargeQ": "Taxă diferită pentru comenzile telefonice?",
+      "phoneChargeQHelp": "Pentru comenzile preluate în „Adăugați comandă”.",
+      "phoneCharge": "Taxă pentru comenzi telefonice",
+      "phoneChargeHelp": "Puneți 0 pentru gratuit.",
+      "freeFrom": "Livrare gratuită de la",
+      "freeFromHelp": "Comenzi de mâncare de această valoare sau mai mari. Lăsați gol pentru a percepe mereu taxa.",
+      "minimum": "Comandă minimă",
+      "minimumHelp": "Totalul mâncării înainte de taxa de livrare. Lăsați gol dacă nu există minim.",
+      "takes": "Livrarea durează aproximativ",
+      "mins": "{n} min",
+      "takesHelp": "Se adaugă la timpul de preparare din bucătărie pentru a obține ora livrării.",
+      "maxPer30": "Număr maxim de livrări la 30 de minute",
+      "maxPer30Help": "Se numără pe jumătăți de oră (18:00, 18:30…), inclusiv comenzile telefonice. Jumătățile de oră complete nu sunt oferite. Lăsați gol pentru nicio limită.",
+      "cardWarning": "Livrarea online necesită plăți cu cardul. Până atunci, livrarea este doar pentru comenzile telefonice.",
+      "setUpCard": "Configurați plățile cu cardul",
+      "turnOffConfirm": "Comenzi cu livrare încă deschise: {n}. Dezactivați oricum?",
+      "turnOff": "Dezactivați",
+      "cancel": "Anulați",
+      "save": "Salvați",
+      "saved": "Salvat",
+      "saveFailed": "Nu s-a putut salva. Încercați din nou.",
+      "invalid": "Verificați această valoare.",
+      "eventOn": "Activată pentru acest eveniment",
+      "eventOff": "Dezactivată pentru acest eveniment",
+      "eventOffPickup": "Dezactivată pentru acest eveniment. Ridicarea rămâne deschisă.",
+      "stillOpen": "Comenzi cu livrare încă deschise: {n} – acestea continuă.",
+      "notInCountryYet": "Livrarea nu este încă disponibilă în țara dumneavoastră."
+    },
+    "card": {
+      "word": "LIVRARE",
+      "arrives": "ajunge ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "în afara zonei",
+      "notChecked": "neverificat",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "LIVRAȚI LA",
+      "outForDelivery": "În livrare",
+      "outToast": "Comanda #{id} {paidToo, select, yes {plătită și în livrare} other {în livrare}}",
+      "undoneNotOut": "Anulat — nu e în livrare",
+      "markPaidAndOut": "Marcați plătită și în livrare",
+      "cashAndOut": "Numerar și în livrare",
+      "cardAndOut": "Card și în livrare"
+    },
+    "ticket": {
+      "banner": "LIVRARE",
+      "readyDeliver": "Gata {ready} - Livrare ~{time}",
+      "note": "NOTĂ: {note}",
+      "tel": "Tel. {phone}"
+    },
+    "email": {
+      "tag": "LIVRARE",
+      "around": "În jur de {time}",
+      "deliveringTo": "Livrare la: {address}",
+      "onItsWaySubject": "Comanda #{id} este pe drum — {truck}",
+      "onItsWayHeading": "Comanda dumneavoastră este pe drum!",
+      "onItsWayTo": "La adresa: {address}.",
+      "viewOrder": "Vedeți comanda",
+      "operatorTag": "LIVRARE",
+      "operatorTo": "Livrați la: {address}",
+      "operatorNote": "Notă: {note}",
+      "operatorTime": "Gata {ready} · Livrare ~{time}"
+    },
+    "timeChosen": "✓ Ora livrării: {time}",
+    "yourPostal": {
+      "postcode": "Codul dumneavoastră poștal",
+      "eircode": "Codul dumneavoastră Eircode",
+      "zip": "Codul dumneavoastră ZIP",
+      "postalCode": "Codul dumneavoastră poștal"
+    },
+    "yourAddress": "Adresa dumneavoastră",
+    "notFoundBy": {
+      "postcode": "Nu am găsit acest cod poștal.",
+      "eircode": "Nu am găsit acest Eircode.",
+      "zip": "Nu am găsit acest cod ZIP.",
+      "postalCode": "Nu am găsit acest cod poștal."
+    },
+    "notFoundAddress": "Nu am găsit această adresă. Verificați-o și încercați din nou.",
+    "unavailableAddress": "Nu putem verifica acum adresele. Încercați din nou în curând.",
+    "outsideAddress": "Ne pare rău, nu livrăm la această adresă.",
+    "addressInside": "✓ Livrăm la această adresă.",
+    "townLabel": {
+      "area": "Localitate",
+      "townOrArea": "Localitate sau zonă",
+      "city": "Oraș",
+      "suburb": "Cartier",
+      "townOrCity": "Localitate",
+      "district": "District"
     }
   }
 }

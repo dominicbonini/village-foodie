@@ -3,7 +3,8 @@
   "importMenu": "✨ Importar menu",
   "toast": {
     "photoUpdated": "Foto actualizada",
-    "categoryOrderUpdated": "Ordem das categorias actualizada"
+    "categoryOrderUpdated": "Ordem das categorias actualizada",
+    "itemOrderUpdated": "Ordem dos artigos actualizada"
   },
   "empty": {
     "title": "Crie o seu menu em segundos",

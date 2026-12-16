@@ -13,5 +13,11 @@
   "backButton": "Артқа",
   "cancel": "Бас тарту",
   "chooseRequired": "Міндетті нұсқаларды таңдаңыз",
-  "apply": "Комбоны қолдану · {amount}"
+  "apply": "Комбоны қолдану · {amount}",
+  "slotProgress": "{n} ішінен {x}",
+  "choosePick": "Таңдаңыз: {n} ішінен {i}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Кіреді",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

@@ -25,7 +25,8 @@
     "chooseCategory": "Kies een categorie",
     "itemAdded": "Item toegevoegd",
     "itemRemoved": "Item verwijderd",
-    "categoryOrderUpdated": "Volgorde van categorieën bijgewerkt"
+    "categoryOrderUpdated": "Volgorde van categorieën bijgewerkt",
+    "itemOrderUpdated": "Volgorde van items bijgewerkt"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# item is} other {# items zijn}} niet zichtbaar voor klanten",

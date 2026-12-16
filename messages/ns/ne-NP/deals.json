@@ -13,5 +13,11 @@
   "backButton": "पछाडि",
   "cancel": "रद्द गर्नुहोस्",
   "chooseRequired": "आवश्यक विकल्पहरू रोज्नुहोस्",
-  "apply": "कम्बो लागू गर्नुहोस् · {amount}"
+  "apply": "कम्बो लागू गर्नुहोस् · {amount}",
+  "slotProgress": "{n} मध्ये {x}",
+  "choosePick": "छान्नुहोस्: {n} मध्ये {i}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "समावेश",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

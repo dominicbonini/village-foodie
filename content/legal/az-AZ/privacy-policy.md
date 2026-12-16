@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Məxfilik siyasəti
 
 **Son yenilənmə:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Food truck-ın sifariş səhifəsi vasitəsilə sifariş verdikdə aşağıdakı
 
 - Adınız.
 - Göstərsəniz, e-poçt ünvanınız — food truck sizə təsdiq göndərə və sifarişinizin hazır olduğunu bildirə bilsin deyə.
-- Göstərsəniz, telefon nömrəniz.
-- Sifarişiniz: məhsullar, əlavə etdiyiniz qeydlər və ya allergiya məlumatı, götürmə vaxtı və məbləğ.
+- Göstərsəniz, telefon nömrəniz. Çatdırılma sifarişi üçün telefon nömrəsi tələb olunur.
+- Çatdırılma sifarişi üçün: çatdırılma ünvanınız və sürücü üçün istənilən qeyd.
+- Sifarişiniz: məhsullar, əlavə etdiyiniz qeydlər və ya allergiya məlumatı, götürmə və ya çatdırılma vaxtı və məbləğ.
 
 **Bu məlumatları satmırıq, öz marketinqimiz üçün istifadə etmirik və digər food truck-larla paylaşmırıq.** Onlardan yalnız sifariş verdiyiniz food truck-a sifariş xidmətini göstərmək üçün istifadə edirik.
 
 Məlumatlarınızı nə qədər saxlamağa və sonra sizinlə necə əlaqə saxlamağa food truck qərar verir. Buna onun öz məxfilik təcrübəsi aiddir. Food truck-ın kim olduğunu bilmirsinizsə, privacy@hatchgrab.com ünvanına yazın, sizi ona yönləndirəcəyik.
 
 **Allergiya və pəhriz qeydləri.** Onları sifarişinizlə birlikdə food truck-a ötürürük və başqa heç nə üçün istifadə etmirik. Sifarişdən 12 ay sonra onları adınız və əlaqə məlumatlarınızla birlikdə silirik (7-ci bölməyə baxın).
+
+**Çatdırılma ünvanları.** Food truck-ın sizə çatdırılma edib-etmədiyini yoxlamaq üçün daxil etdiyiniz poçt indeksini və ya ünvanı — və sizin haqqınızda başqa heç nəyi — axtarış xidmətinə göndəririk: Birləşmiş Krallıqda postcodes.io-ya, digər yerlərdə Google-a. Onun qaytardığı yerdən yalnız food truck-ın çatdırılma ərazisində olub-olmadığınızı müəyyən etmək üçün istifadə edirik.
 
 **Allergen məlumatı.** Food truck allergen məlumatını dərc etdikdə, food truck-ın təsdiqlədiyini göstəririk. Biz onu müstəqil yoxlamırıq. Ciddi allergiyanız barədə həmişə birbaşa food truck-a deyin.
 
@@ -133,6 +136,8 @@ Az sayda xidmət təchizatçısından istifadə edirik, onların hər biri məlu
 | Apple və Google | Cihazınıza push-bildirişlərin çatdırılması | Amerika Birləşmiş Ştatları |
 | Meta (WhatsApp) | Müştəriləriniz və biznes nömrəniz arasında WhatsApp mesajlarının ötürülməsi | Amerika Birləşmiş Ştatları |
 | Stripe | Müştərilərinizdən ödənişlərin qəbulu və sizə ötürülməsi | Amerika Birləşmiş Ştatları |
+| postcodes.io (Ideal Postcodes) | Poçt indeksinin yerinin müəyyən edilməsi, food truck-ın ora çatdırılma edib-etmədiyini yoxlamaq üçün (yalnız poçt indeksi) | Birləşmiş Krallıq / Avropa İttifaqı |
+| Google (Geocoding) | Birləşmiş Krallıqdan kənarda çatdırılma poçt indeksinin və ya ünvanının yerinin müəyyən edilməsi (yalnız poçt indeksi və ya ünvan) | Amerika Birləşmiş Ştatları |
 | Anthropic (Claude) | Bizə göndərdiyiniz mesajların tərcüməsi və cavablarımızın hazırlanmasına kömək | Amerika Birləşmiş Ştatları |
 | Namecheap | E-poçt qutularımız | Amerika Birləşmiş Ştatları |
 
@@ -140,7 +145,7 @@ Həmçinin qanun tələb etdikdə və ya hüquqi iddiaları əsaslandırmaq və 
 
 **Şəxsi məlumatları satmırıq və reklam üçün paylaşmırıq.**
 
-**Beynəlxalq ötürmələr.** Hesab məlumatlarınız və sifariş məlumatlarınız Birləşmiş Krallıqda saxlanılır və emal olunur. Bəzi işlər onun xaricində görülür: Amerika Birləşmiş Ştatlarındakı Google xidmətindən istifadə edən menyu çıxarılması və WhatsApp avtomatik cavabları; Amerika Birləşmiş Ştatlarında Meta tərəfindən həyata keçirilən WhatsApp mesajlarının çatdırılması; Amerika Birləşmiş Ştatlarında Stripe tərəfindən həyata keçirilən ödənişlər; Amerika Birləşmiş Ştatlarında Apple və Google tərəfindən çatdırılan push-bildirişlər; Amerika Birləşmiş Ştatlarındakı Anthropic xidmətindən istifadə edən mesaj tərcüməsi və cavabların hazırlanması; və Amerika Birləşmiş Ştatlarında Namecheap tərəfindən yerləşdirilən e-poçt qutularımız. Məlumatlar Birləşmiş Krallıqdan çıxdıqda, ötürmə Birləşmiş Krallığın adekvatlıq qaydaları və ya Beynəlxalq Məlumat Ötürmə Müqaviləsi (International Data Transfer Agreement) və ya Əlavə (Addendum) ilə, ölkənizin qanunvericiliyi tələb etdikdə isə həmin qanunvericiliyin tanıdığı təminatla da əhatə olunur. Hansı təminatların tətbiq olunduğu barədə bizdən ətraflı məlumat istəyə bilərsiniz.
+**Beynəlxalq ötürmələr.** Hesab məlumatlarınız və sifariş məlumatlarınız Birləşmiş Krallıqda saxlanılır və emal olunur. Bəzi işlər onun xaricində görülür: Amerika Birləşmiş Ştatlarındakı Google xidmətlərindən istifadə edən menyu çıxarılması, WhatsApp avtomatik cavabları və Birləşmiş Krallıqdan kənarda çatdırılma ünvanlarının yoxlanılması; Amerika Birləşmiş Ştatlarında Meta tərəfindən həyata keçirilən WhatsApp mesajlarının çatdırılması; Amerika Birləşmiş Ştatlarında Stripe tərəfindən həyata keçirilən ödənişlər; Amerika Birləşmiş Ştatlarında Apple və Google tərəfindən çatdırılan push-bildirişlər; Amerika Birləşmiş Ştatlarındakı Anthropic xidmətindən istifadə edən mesaj tərcüməsi və cavabların hazırlanması; və Amerika Birləşmiş Ştatlarında Namecheap tərəfindən yerləşdirilən e-poçt qutularımız. Məlumatlar Birləşmiş Krallıqdan çıxdıqda, ötürmə Birləşmiş Krallığın adekvatlıq qaydaları və ya Beynəlxalq Məlumat Ötürmə Müqaviləsi (International Data Transfer Agreement) və ya Əlavə (Addendum) ilə, ölkənizin qanunvericiliyi tələb etdikdə isə həmin qanunvericiliyin tanıdığı təminatla da əhatə olunur. Hansı təminatların tətbiq olunduğu barədə bizdən ətraflı məlumat istəyə bilərsiniz.
 
 Xidmətimiz böyüdükcə SMS provayderi də daxil olmaqla yeni provayderlər əlavə edə bilərik. Onlar məlumatlarınızı emal etməyə başlamazdan əvvəl bu siyahını yeniləyəcəyik.
 
@@ -149,7 +154,8 @@ Xidmətimiz böyüdükcə SMS provayderi də daxil olmaqla yeni provayderlər ə
 ## 7. Məlumatları nə qədər saxlayırıq
 
 - **Food truck sahiblərinin hesabları:** hesab aktiv olduğu müddətdə və bağlandıqdan sonra 12 ay.
-- **Müştəri məlumatlarını ehtiva edən sifariş qeydləri:** 12 ay, bundan sonra müştərinin adı, e-poçtu və telefonu, həmçinin sifarişdəki istənilən qeydlər (allergiya və ya pəhriz qeydləri daxil olmaqla) silinir və yalnız anonimləşdirilmiş sifariş məlumatları qalır.
+- **Müştəri məlumatlarını ehtiva edən sifariş qeydləri:** 12 ay, bundan sonra müştərinin adı, e-poçtu və telefonu, istənilən çatdırılma ünvanı və sürücü üçün qeyd, həmçinin sifarişdəki istənilən qeydlər (allergiya və ya pəhriz qeydləri daxil olmaqla) silinir və yalnız anonimləşdirilmiş sifariş məlumatları qalır.
+- **Google vasitəsilə müəyyən edilən çatdırılma yerləri** (Birləşmiş Krallıqdan kənarda: çatdırılma ünvanının yeri və onun food truck-dan məsafəsi): sifarişdən sonra 30 gün ərzində silinir.
 - **Tamamlanmamış onlayn kart sifarişləri** (başlanmış, lakin verilməmiş): müddəti bitdikdən sonra bir gün ərzində silinir. Kart ödənişi hələ bloklanmış vəziyyətdə idisə, blok götürüldükdən sonra bir gün ərzində silinir.
 - **Müştərilərinizin food truck-a göndərdiyi WhatsApp mesajları və avtomatik cavablarımız:** 12 ay.
 - **Anonimləşdirilmiş sifariş və satış məlumatları:** food truck-lar ticarət tarixçəsini saxlaya bilsin deyə müddətsiz saxlanılır. Bu məlumatları konkret bir şəxslə əlaqələndirmək mümkün deyil.
@@ -180,7 +186,7 @@ Yaşadığınız ölkənin qanunvericiliyi bu hüquqları sizə başqa adlar alt
 
 **Sorğu göndərmək.** privacy@hatchgrab.com ünvanına yazın. Hərəkət etməzdən əvvəl sorğunun həqiqi olduğunu yoxlayacağıq. Sorğunu sizin adınızdan başqasına həvalə edə bilərsiniz və sorğu göndərdiyiniz üçün sizə fərqli münasibət göstərməyəcəyik. Bir ay ərzində və ya ölkənizin qanunvericiliyi tələb edirsə, daha tez cavab verəcəyik. Food truck-dan sifariş vermisinizsə, sorğunuzu həmin food truck-a ötürə bilərik, çünki sifariş məlumatlarınızdan necə istifadə olunduğuna o qərar verir. Sorğunu rədd etsək, cavabımıza cavab yazaraq ona yenidən baxmağımızı istəyə bilərsiniz.
 
-**Hesabınızın silinməsi.** Food truck sahibləri hesabın silinməsini tətbiqin özündən və ya privacy@hatchgrab.com ünvanına yazaraq tələb edə bilərlər. Hesabınızı və şəxsi məlumatlarınızı siləcəyik, mühasibat və ya hüquqi səbəblərdən qeydləri saxlamağa borclu olduğumuz hallar istisna olmaqla. Food truck sahibinin hesabı silindikdə, saxladığımız sifarişlərdən onun müştərilərinin adlarını, əlaqə məlumatlarını və qeydlərini də silirik.
+**Hesabınızın silinməsi.** Food truck sahibləri hesabın silinməsini tətbiqin özündən və ya privacy@hatchgrab.com ünvanına yazaraq tələb edə bilərlər. Hesabınızı və şəxsi məlumatlarınızı siləcəyik, mühasibat və ya hüquqi səbəblərdən qeydləri saxlamağa borclu olduğumuz hallar istisna olmaqla. Food truck sahibinin hesabı silindikdə, saxladığımız sifarişlərdən onun müştərilərinin adlarını, əlaqə məlumatlarını, çatdırılma ünvanlarını və qeydlərini də silirik.
 
 **Marketinq məktubları.** Marketinq məktublarını yalnız yaşadığınız ölkənin qanunvericiliyinin icazə verdiyi hallarda göndəririk; bəzi ölkələrdə bu, yalnız razılığınızla deməkdir. Onların hər birində kimdən olduğu göstərilir, poçt ünvanımız yer alır və onları almağı necə dayandırmaq olduğu bildirilir. Dayandırmağı xahiş etsəniz, pulsuz və 10 iş günü ərzində dayandıracağıq. Sifariş və ya hesabınız haqqında məktublar marketinq deyil. Biz və ya food truck sifariş yenilikləri üçün SMS təklif etsək, onları yalnız razılıq versəniz alacaqsınız və istənilən vaxt dayandıra bilərsiniz.
 

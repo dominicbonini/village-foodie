@@ -25,7 +25,8 @@
     "chooseCategory": "Επιλέξτε κατηγορία",
     "itemAdded": "Το προϊόν προστέθηκε",
     "itemRemoved": "Το προϊόν αφαιρέθηκε",
-    "categoryOrderUpdated": "Η σειρά των κατηγοριών ενημερώθηκε"
+    "categoryOrderUpdated": "Η σειρά των κατηγοριών ενημερώθηκε",
+    "itemOrderUpdated": "Η σειρά των προϊόντων ενημερώθηκε"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# προϊόν δεν είναι ορατό} other {# προϊόντα δεν είναι ορατά}} στους πελάτες",

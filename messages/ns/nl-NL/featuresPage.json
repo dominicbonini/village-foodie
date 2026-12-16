@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Automatische antwoorden op WhatsApp-vragen over je menukaart en planning.",
     "messenger_instagram_replies": "Net als de automatische antwoorden via WhatsApp, maar voor vragen via Messenger en Instagram.",
     "sms_order_alerts": "Stuur klanten automatisch een sms als hun bestelling klaar is.",
-    "loyalty_stamp_cards": "Beloon vaste klanten met digitale spaarkaarten — stempels sparen en inwisselen gaat automatisch."
+    "loyalty_stamp_cards": "Beloon vaste klanten met digitale spaarkaarten — stempels sparen en inwisselen gaat automatisch.",
+    "delivery": "Bezorg bij klanten in de buurt. Jij kiest de afstand, de bezorgkosten en de minimale bestelling."
   },
   "metaTitle": "Abonnementen & functies vergeleken — HatchGrab {country}"
 }

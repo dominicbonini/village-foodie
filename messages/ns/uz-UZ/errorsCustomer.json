@@ -34,5 +34,16 @@
   "order_not_placed": "Kechirasiz — buyurtmangizni rasmiylashtira olmadik. Pul yechilmadi.",
   "truck_not_taking_orders": "Bu fudtrak endi buyurtma qabul qilmaydi. Pul yechilmadi.",
   "category_closed_paying": "Kechirasiz — siz toʻlayotganingizda yopildi: {category}, shuning uchun buyurtmangizni rasmiylashtira olmadik. Pul yechilmadi.",
-  "pay_at_hatch_unavailable": "Bu fudtrak hozir “Fudtrakda toʻlash” bilan onlayn buyurtma qabul qilmayapti. Iltimos, karta bilan toʻlang."
+  "pay_at_hatch_unavailable": "Bu fudtrak hozir “Fudtrakda toʻlash” bilan onlayn buyurtma qabul qilmayapti. Iltimos, karta bilan toʻlang.",
+  "deal_pick_invalid": "“{deal}” uchun ayrim tanlovlar mavjud emas. Iltimos, qaytadan tanlang.",
+  "delivery_unavailable": "Bu buyurtma uchun yetkazib berish mavjud emas. Olib ketish uchun buyurtma berishingiz mumkin.",
+  "delivery_outside": "Kechirasiz, quyidagi indeksga yetkazib bermaymiz: {postcode}.",
+  "delivery_not_found": "Bu pochta indeksi topilmadi.",
+  "delivery_lookup_down": "Hozir pochta indekslarini tekshira olmaymiz. Birozdan soʻng qayta urinib koʻring.",
+  "delivery_minimum": "Yetkazib berish uchun yana {amount} qoʻshing",
+  "delivery_window_full": "Bu yetkazib berish vaqtida joy qolmagan. Boshqa vaqtni tanlang.",
+  "delivery_details": "Iltimos, manzilingiz va telefon raqamingizni kiriting.",
+  "delivery_outside_address": "Kechirasiz, bu manzilga yetkazib bermaymiz.",
+  "delivery_address_not_found": "Bu manzil topilmadi. Tekshirib, qayta urinib koʻring.",
+  "delivery_lookup_down_address": "Hozir manzillarni tekshira olmaymiz. Birozdan soʻng qayta urinib koʻring."
 }

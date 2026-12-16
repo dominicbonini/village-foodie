@@ -15,5 +15,6 @@
     "companyNumber": "Yritysnro",
     "registrationNumber": "Rekisterinro",
     "taxNumber": "{label}-nro"
-  }
+  },
+  "delivery": "Toimitusmaksu"
 }

@@ -34,5 +34,16 @@
   "order_not_placed": "Na vjen keq — nuk arritëm ta dërgojmë porosinë tuaj. Nuk ju është tërhequr asnjë shumë.",
   "truck_not_taking_orders": "Ky food truck nuk pranon më porosi. Nuk ju është tërhequr asnjë shumë.",
   "category_closed_paying": "Na vjen keq — kategoria {category} u mbyll ndërsa po paguanit, ndaj nuk arritëm ta dërgojmë porosinë tuaj. Nuk ju është tërhequr asnjë shumë.",
-  "pay_at_hatch_unavailable": "Ky food truck nuk po pranon tani porosi online me “Pagesë në marrje”. Ju lutemi paguani me kartë."
+  "pay_at_hatch_unavailable": "Ky food truck nuk po pranon tani porosi online me “Pagesë në marrje”. Ju lutemi paguani me kartë.",
+  "deal_pick_invalid": "{deal}: disa zgjedhje nuk janë të disponueshme. Ju lutemi zgjidhni përsëri.",
+  "delivery_unavailable": "Dorëzimi nuk ofrohet për këtë porosi. Mund të porosisni me marrje.",
+  "delivery_outside": "Na vjen keq, nuk bëjmë dorëzim në kodin postar {postcode}.",
+  "delivery_not_found": "Nuk e gjetëm këtë kod postar.",
+  "delivery_lookup_down": "Tani për tani nuk mund të kontrollojmë kodet postare. Provoni sërish pak më vonë.",
+  "delivery_minimum": "Shtoni edhe {amount} për dorëzim",
+  "delivery_window_full": "Kjo orë dorëzimi është e zënë. Zgjidhni një orë tjetër.",
+  "delivery_details": "Ju lutemi plotësoni adresën dhe numrin e telefonit.",
+  "delivery_outside_address": "Na vjen keq, nuk bëjmë dorëzim në këtë adresë.",
+  "delivery_address_not_found": "Nuk e gjetëm këtë adresë. Kontrollojeni dhe provoni sërish.",
+  "delivery_lookup_down_address": "Tani për tani nuk mund të kontrollojmë adresat. Provoni sërish pak më vonë."
 }

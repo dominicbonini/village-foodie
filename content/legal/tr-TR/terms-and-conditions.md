@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Kullanım Koşulları
 
 **Son güncelleme:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Bu sınırlar, hizmetin fiyatını, planların ücretsiz olarak sunulabildiğini
 - Hizmeti kopyalayamaz, tersine mühendislik uygulayamaz, yeniden satamaz veya beyaz etiketli (white-label) olarak sunamazsınız ya da rakip bir ürün geliştirmek için kullanamazsınız.
 - Hizmetin nasıl kullanıldığına ilişkin anonimleştirilmiş, toplu verileri hizmeti işletmek ve geliştirmek için kullanabiliriz. Bu veriler hiçbir zaman sizin veya müşterilerinizin kimliğini belirlemez.
 - Ticari adınızı veya logonuzu, önce size sormadan pazarlamamızda kullanmayız. Sizi tanıtmak istersek izniniz için sizinle iletişime geçeriz; hayır demekte veya izninizi daha sonra geri almakta özgürsünüz.
+- HatchGrab, Birleşik Krallık dışındaki teslimat adreslerini kontrol etmek için Google Haritalar özelliklerini ve içeriğini kullanır. Bunların kullanımı için [Google Haritalar Hizmet Şartları](https://maps.google.com/help/terms_maps/) ve [Google Gizlilik Politikası](https://policies.google.com/privacy) geçerlidir.
 
 ---
 

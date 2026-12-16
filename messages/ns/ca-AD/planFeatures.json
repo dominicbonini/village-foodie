@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Targetes de fidelització digitals amb segells"
+    },
+    "delivery": {
+      "name": "Comandes a domicili"
     }
   },
   "cardRegionOnline": "{region} estàndard",

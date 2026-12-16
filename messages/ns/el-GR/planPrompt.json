@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Τα έγγραφα",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "Η παράδοση",
+      "many": "no"
     }
   }
 }

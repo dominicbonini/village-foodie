@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Balas pertanyaan WhatsApp tentang menu dan jadual anda secara automatik.",
     "messenger_instagram_replies": "Sama seperti balasan automatik WhatsApp, untuk pertanyaan di Messenger dan Instagram.",
     "sms_order_alerts": "Hantar SMS kepada pelanggan secara automatik apabila pesanan mereka siap.",
-    "loyalty_stamp_cards": "Ganjari pelanggan tetap dengan kad cop digital — dikumpul dan ditebus secara automatik."
+    "loyalty_stamp_cards": "Ganjari pelanggan tetap dengan kad cop digital — dikumpul dan ditebus secara automatik.",
+    "delivery": "Hantar kepada pelanggan berdekatan. Anda pilih jarak, caj penghantaran dan pesanan minimum."
   },
   "metaTitle": "Perbandingan pelan & ciri — HatchGrab {country}"
 }

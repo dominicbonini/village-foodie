@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Termenii serviciului
 
 **Ultima actualizare:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Aceste limite reflectă prețul serviciului, faptul că planurile sunt disponibi
 - Nu aveți voie să copiați, să decompilați (reverse engineering), să revindeți sau să comercializați sub propria marcă (white-label) serviciul și nici să îl utilizați pentru a construi un produs concurent.
 - Putem utiliza date anonimizate și agregate despre modul în care este utilizat serviciul pentru a-l opera și îmbunătăți. Acestea nu vă vor identifica niciodată pe dumneavoastră sau pe clienții dumneavoastră.
 - Nu vom utiliza denumirea comercială sau logoul dumneavoastră în comunicările noastre de marketing fără să vă întrebăm mai întâi. Dacă dorim să vă prezentăm, vă vom contacta pentru a obține permisiunea, iar dumneavoastră sunteți liber să refuzați sau să vă retrageți permisiunea ulterior.
+- HatchGrab utilizează funcții și conținut Google Maps pentru a verifica adresele de livrare din afara Regatului Unit. Utilizarea acestora este supusă [Termenilor și condițiilor Google Maps](https://maps.google.com/help/terms_maps/) și [Politicii de confidențialitate Google](https://policies.google.com/privacy).
 
 ---
 

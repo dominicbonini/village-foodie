@@ -13,5 +13,11 @@
   "backButton": "Back",
   "cancel": "Cancel",
   "chooseRequired": "Choose required options",
-  "apply": "Apply deal · {amount}"
+  "apply": "Apply deal · {amount}",
+  "slotProgress": "{x} of {n}",
+  "choosePick": "Choose {i} of {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Included",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

@@ -15,5 +15,6 @@
     "companyNumber": "Şirkət №",
     "registrationNumber": "Qeydiyyat №",
     "taxNumber": "{label} №"
-  }
+  },
+  "delivery": "Çatdırılma haqqı"
 }

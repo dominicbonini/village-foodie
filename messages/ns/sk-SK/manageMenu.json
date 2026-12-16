@@ -25,7 +25,8 @@
     "chooseCategory": "Vyberte kategóriu",
     "itemAdded": "Položka pridaná",
     "itemRemoved": "Položka odstránená",
-    "categoryOrderUpdated": "Poradie kategórií aktualizované"
+    "categoryOrderUpdated": "Poradie kategórií aktualizované",
+    "itemOrderUpdated": "Poradie položiek aktualizované"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# položka nie je viditeľná} few {# položky nie sú viditeľné} other {# položiek nie je viditeľných}} pre zákazníkov",

@@ -1,0 +1,9 @@
+{
+  "flat": "Apt, suite or building",
+  "phone": {
+    "flat": "Apt — optional"
+  },
+  "townLabel": {
+    "area": "City or town"
+  }
+}

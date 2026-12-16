@@ -163,7 +163,8 @@
     "completed_payment_not_recorded": "Encomenda concluída, mas não foi possível guardar o registo de pagamento — o valor facturado desta encomenda pode estar errado até ser corrigido.",
     "slot_board_not_updated": "Encomenda guardada, mas não foi possível actualizar o quadro de capacidade da cozinha — verifique o horário antes de confiar nele.",
     "created_payment_not_recorded": "Encomenda criada, mas não foi possível guardar o registo de pagamento — o valor facturado desta encomenda pode estar errado até ser corrigido.",
-    "payment_not_recorded": "Não foi possível registar o pagamento — o valor facturado desta encomenda pode estar errado até ser corrigido."
+    "payment_not_recorded": "Não foi possível registar o pagamento — o valor facturado desta encomenda pode estar errado até ser corrigido.",
+    "delivery_unavailable": "A entrega não está activa neste evento."
   },
   "kitchenModals": {
     "selectReason": "Seleccione um motivo",
@@ -457,7 +458,8 @@
     "importMenu": "✨ Importar menu",
     "toast": {
       "photoUpdated": "Foto actualizada",
-      "categoryOrderUpdated": "Ordem das categorias actualizada"
+      "categoryOrderUpdated": "Ordem das categorias actualizada",
+      "itemOrderUpdated": "Ordem dos artigos actualizada"
     },
     "empty": {
       "title": "Crie o seu menu em segundos",
@@ -1131,6 +1133,16 @@
       "modeLabel": "Como adicionar o seu menu",
       "dragHere": "ou arraste-o para aqui",
       "pastePlaceholder": "Cole aqui o seu menu — pratos e preços"
+    }
+  },
+  "delivery": {
+    "settings": {
+      "distanceHelp": "Em linha recta a partir do local onde está a vender. De carro costuma ser um pouco mais.",
+      "turnOffConfirm": "Tem {n} encomendas com entrega ainda em aberto. Desactivar mesmo assim?",
+      "turnOff": "Desactivar",
+      "eventOn": "Activas neste evento",
+      "eventOff": "Desactivadas neste evento",
+      "eventOffPickup": "Desactivadas neste evento. O levantamento continua aberto."
     }
   }
 }

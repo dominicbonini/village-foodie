@@ -40,5 +40,18 @@
   "save": "Sačuvaj akciju",
   "emptyBody": "Napravite akciju sa paketom, npr. „Akcija za ručak — bilo koja pica + piće + dip za {price}“",
   "manualHelp": "Ova akcija se neće pojaviti na događajima ako je ne uključite na kartici Raspored.",
-  "saving": "Čuvanje…"
+  "saving": "Čuvanje…",
+  "howMany": "Količina",
+  "slotPanelTitle": "Mesto {n} – šta kupci mogu da izaberu?",
+  "slotPanelHelp": "Označite celu kategoriju ili je otvorite da izaberete potkategorije ili pojedinačne stavke.",
+  "all": "sve",
+  "showsAs": "Prikazuje se kao: {label}",
+  "done": "Gotovo",
+  "summary": "{n, plural, one {Kupci biraju {count} stavku: {parts}} few {Kupci biraju {count} stavke: {parts}} other {Kupci biraju {count} stavki: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Kupci biraju {count} stavku, a akcija uključuje još {inc}: {parts} · Uključeno: {included}} few {Kupci biraju {count} stavke, a akcija uključuje još {inc}: {parts} · Uključeno: {included}} other {Kupci biraju {count} stavki, a akcija uključuje još {inc}: {parts} · Uključeno: {included}}}",
+  "summaryAllIncluded": "{n, plural, one {Akcija uključuje {count} stavku: {included}} few {Akcija uključuje {count} stavke: {included}} other {Akcija uključuje {count} stavki: {included}}}",
+  "items": "{n, plural, one {{count} stavka} few {{count} stavke} other {{count} stavki}}",
+  "close": "Zatvori",
+  "fewer": "Manje",
+  "more": "Više"
 }

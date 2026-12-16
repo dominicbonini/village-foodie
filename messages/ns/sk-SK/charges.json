@@ -15,5 +15,6 @@
     "companyNumber": "Č. spoločnosti",
     "registrationNumber": "Registračné č.",
     "taxNumber": "IČ {label}"
-  }
+  },
+  "delivery": "Poplatok za doručenie"
 }

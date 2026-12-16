@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Tietosuojaseloste
 
 **Päivitetty viimeksi:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Kun teet tilauksen ruokarekan tilaussivun kautta, keräämme seuraavat tiedot ja
 
 - Nimesi.
 - Sähköpostiosoitteesi, jos annat sen, jotta ruokarekka voi lähettää sinulle vahvistuksen ja ilmoittaa, kun tilauksesi on valmis.
-- Puhelinnumerosi, jos annat sen.
-- Tilauksesi: tuotteet, lisäämäsi huomautukset tai allergiatiedot, noutoaika ja summa.
+- Puhelinnumerosi, jos annat sen. Toimitustilausta varten tarvitaan puhelinnumero.
+- Toimitustilauksessa: toimitusosoitteesi ja mahdollinen huomautus kuljettajalle.
+- Tilauksesi: tuotteet, lisäämäsi huomautukset tai allergiatiedot, nouto- tai toimitusaika ja summa.
 
 **Emme myy näitä tietoja, emme käytä niitä omaan markkinointiimme emmekä jaa niitä muille ruokarekoille.** Käytämme niitä ainoastaan tilauspalvelun tarjoamiseen sille ruokarekalle, jolta tilasit.
 
 Ruokarekka päättää, kuinka kauan se säilyttää tietojasi ja miten se on sinuun yhteydessä jälkikäteen. Tähän sovelletaan ruokarekan omia tietosuojakäytäntöjä. Jos et ole varma, mikä ruokarekka on kyseessä, ota meihin yhteyttä osoitteeseen privacy@hatchgrab.com, niin ohjaamme sinut sen luo.
 
 **Allergia- ja ruokavaliohuomautukset.** Välitämme ne ruokarekalle tilauksesi mukana emmekä käytä niitä mihinkään muuhun. Poistamme ne yhdessä nimesi ja yhteystietojesi kanssa 12 kuukauden kuluttua tilauksesta (ks. kohta 7).
+
+**Toimitusosoitteet.** Jotta voimme tarkistaa, toimittaako ruokarekka sinulle, lähetämme antamasi postinumeron tai osoitteen — emmekä mitään muuta sinusta — hakupalveluun: Yhdistyneessä kuningaskunnassa palveluun postcodes.io, muualla Googlelle. Käytämme sen palauttamaa sijaintia ainoastaan sen selvittämiseen, oletko ruokarekan toimitusalueella.
 
 **Allergeenitiedot.** Jos ruokarekka julkaisee allergeenitietoja, näytämme sen, minkä ruokarekka on vahvistanut. Emme tarkista tietoja itsenäisesti. Kerro vakavasta allergiasta aina suoraan ruokarekalle.
 
@@ -133,6 +136,8 @@ Käytämme pientä määrää palveluntarjoajia, joista kukin käsittelee tietoj
 | Apple and Google | Push-ilmoitusten toimittaminen laitteellesi | Yhdysvallat |
 | Meta (WhatsApp) | WhatsApp-viestien välittäminen asiakkaidesi ja yrityksesi numeron välillä | Yhdysvallat |
 | Stripe | Maksujen vastaanottaminen asiakkailtasi ja niiden tilittäminen sinulle | Yhdysvallat |
+| postcodes.io (Ideal Postcodes) | Postinumeron sijainnin selvittäminen sen tarkistamiseksi, toimittaako ruokarekka sinne (vain postinumero) | Yhdistynyt kuningaskunta / Euroopan unioni |
+| Google (Geocoding) | Toimituksen postinumeron tai osoitteen sijainnin selvittäminen Yhdistyneen kuningaskunnan ulkopuolella (vain postinumero tai osoite) | Yhdysvallat |
 | Anthropic (Claude) | Meille lähettämiesi viestien kääntäminen ja apu vastaustemme luonnostelussa | Yhdysvallat |
 | Namecheap | Sähköpostilaatikkomme | Yhdysvallat |
 
@@ -140,7 +145,7 @@ Voimme myös luovuttaa tietoja, jos laki meitä siihen velvoittaa, tai oikeudell
 
 **Emme myy henkilötietoja emmekä jaa niitä mainontaa varten.**
 
-**Kansainväliset siirrot.** Tilitietojasi ja tilaustietojasi säilytetään ja käsitellään Yhdistyneessä kuningaskunnassa. Osa käsittelystä tapahtuu sen ulkopuolella: ruokalistojen tietojen poiminta ja WhatsAppin automaattiset vastaukset, joissa käytetään Googlen palvelua Yhdysvalloissa; WhatsApp-viestien toimittaminen, jonka hoitaa Meta Yhdysvalloissa; maksut, jotka hoitaa Stripe Yhdysvalloissa; push-ilmoitukset, jotka toimittavat Apple ja Google Yhdysvalloissa; viestien kääntäminen ja vastausten luonnostelu, joissa käytetään Anthropicia Yhdysvalloissa; sekä sähköpostilaatikkomme, joita Namecheap ylläpitää Yhdysvalloissa. Kun tietoja siirretään Yhdistyneen kuningaskunnan ulkopuolelle, siirto perustuu Yhdistyneen kuningaskunnan tietosuojan riittävyyttä koskeviin säännöksiin (UK adequacy regulations) tai International Data Transfer Agreement -sopimukseen tai Addendum-lisäykseen (kansainvälistä tiedonsiirtoa koskeva sopimus tai lisäys) sekä, jos maasi lainsäädäntö sitä edellyttää, kyseisen lainsäädännön tunnustamaan suojatoimeen. Voit pyytää meiltä tietoja sovellettavista suojatoimista.
+**Kansainväliset siirrot.** Tilitietojasi ja tilaustietojasi säilytetään ja käsitellään Yhdistyneessä kuningaskunnassa. Osa käsittelystä tapahtuu sen ulkopuolella: ruokalistojen tietojen poiminta, WhatsAppin automaattiset vastaukset ja toimitusosoitteiden tarkistukset Yhdistyneen kuningaskunnan ulkopuolella, joissa käytetään Googlen palveluja Yhdysvalloissa; WhatsApp-viestien toimittaminen, jonka hoitaa Meta Yhdysvalloissa; maksut, jotka hoitaa Stripe Yhdysvalloissa; push-ilmoitukset, jotka toimittavat Apple ja Google Yhdysvalloissa; viestien kääntäminen ja vastausten luonnostelu, joissa käytetään Anthropicia Yhdysvalloissa; sekä sähköpostilaatikkomme, joita Namecheap ylläpitää Yhdysvalloissa. Kun tietoja siirretään Yhdistyneen kuningaskunnan ulkopuolelle, siirto perustuu Yhdistyneen kuningaskunnan tietosuojan riittävyyttä koskeviin säännöksiin (UK adequacy regulations) tai International Data Transfer Agreement -sopimukseen tai Addendum-lisäykseen (kansainvälistä tiedonsiirtoa koskeva sopimus tai lisäys) sekä, jos maasi lainsäädäntö sitä edellyttää, kyseisen lainsäädännön tunnustamaan suojatoimeen. Voit pyytää meiltä tietoja sovellettavista suojatoimista.
 
 Palvelumme kasvaessa voimme ottaa käyttöön uusia palveluntarjoajia, mukaan lukien tekstiviestipalvelun tarjoajan. Päivitämme tämän luettelon ennen kuin ne aloittavat tietojesi käsittelyn.
 
@@ -149,7 +154,8 @@ Palvelumme kasvaessa voimme ottaa käyttöön uusia palveluntarjoajia, mukaan lu
 ## 7. Kuinka kauan säilytämme tietoja
 
 - **Yrittäjien tilit:** niin kauan kuin tili on aktiivinen ja 12 kuukautta sen sulkemisen jälkeen.
-- **Asiakastietoja sisältävät tilaustiedot:** 12 kuukautta, minkä jälkeen asiakkaan nimi, sähköpostiosoite ja puhelinnumero sekä tilaukseen liitetyt huomautukset (mukaan lukien allergia- tai ruokavaliohuomautukset) poistetaan ja jäljelle jäävät vain anonymisoidut tilaustiedot.
+- **Asiakastietoja sisältävät tilaustiedot:** 12 kuukautta, minkä jälkeen asiakkaan nimi, sähköpostiosoite ja puhelinnumero, mahdollinen toimitusosoite ja huomautus kuljettajalle sekä tilaukseen liitetyt huomautukset (mukaan lukien allergia- tai ruokavaliohuomautukset) poistetaan ja jäljelle jäävät vain anonymisoidut tilaustiedot.
+- **Googlen avulla selvitetyt toimitussijainnit** (Yhdistyneen kuningaskunnan ulkopuolella: toimitusosoitteen sijainti ja sen etäisyys ruokarekasta): poistetaan 30 päivän kuluessa tilauksesta.
 - **Keskeneräiset verkkokorttitilaukset** (aloitettu mutta ei koskaan tehty): poistetaan vuorokauden kuluessa niiden vanhenemisesta. Jos korttimaksun katevaraus oli vielä voimassa, ne poistetaan vuorokauden kuluessa siitä, kun katevaraus on vapautettu.
 - **Asiakkaidesi ruokarekalle lähettämät WhatsApp-viestit ja automaattiset vastauksemme:** 12 kuukautta.
 - **Anonymisoidut tilaus- ja myyntitiedot:** säilytetään toistaiseksi, jotta ruokarekat säilyttävät myyntihistoriansa. Näitä tietoja ei voida yhdistää takaisin yksittäiseen henkilöön.
@@ -180,7 +186,7 @@ Asuinmaasi laki voi antaa sinulle nämä oikeudet eri nimillä tai lisäoikeuksi
 
 **Pyynnön tekeminen.** Lähetä sähköpostia osoitteeseen privacy@hatchgrab.com. Tarkistamme, että pyyntö on aito, ennen kuin toimimme sen perusteella. Voit pyytää jotakuta toista tekemään pyynnön puolestasi, emmekä kohtele sinua eri tavalla sen vuoksi, että teet pyynnön. Vastaamme kuukauden kuluessa tai aiemmin, jos maasi lainsäädäntö sitä edellyttää. Jos tilasit ruokarekalta, voimme välittää pyyntösi kyseiselle ruokarekalle, koska se päättää, miten tilaustietojasi käytetään. Jos hylkäämme pyynnön, voit pyytää meitä käsittelemään sen uudelleen vastaamalla vastaukseemme.
 
-**Tilin poistaminen.** Yrittäjät voivat pyytää tilinsä poistamista sovelluksessa tai lähettämällä sähköpostia osoitteeseen privacy@hatchgrab.com. Poistamme tilisi ja henkilötietosi lukuun ottamatta tietoja, joita meidän on säilytettävä kirjanpitoon liittyvistä tai oikeudellisista syistä. Kun yrittäjän tili poistetaan, poistamme myös hänen asiakkaidensa nimet, yhteystiedot ja huomautukset säilyttämistämme tilauksista.
+**Tilin poistaminen.** Yrittäjät voivat pyytää tilinsä poistamista sovelluksessa tai lähettämällä sähköpostia osoitteeseen privacy@hatchgrab.com. Poistamme tilisi ja henkilötietosi lukuun ottamatta tietoja, joita meidän on säilytettävä kirjanpitoon liittyvistä tai oikeudellisista syistä. Kun yrittäjän tili poistetaan, poistamme myös hänen asiakkaidensa nimet, yhteystiedot, toimitusosoitteet ja huomautukset säilyttämistämme tilauksista.
 
 **Markkinointisähköpostit.** Lähetämme markkinointisähköposteja vain silloin, kun asuinmaasi laki sen sallii, mikä joissakin maissa tarkoittaa vain suostumuksellasi. Jokaisessa niistä kerrotaan, keneltä se on, se sisältää postiosoitteemme ja siinä kerrotaan, miten voit lopettaa niiden vastaanottamisen. Jos pyydät meitä lopettamaan, lopetamme maksutta ja 10 arkipäivän kuluessa. Tilausta tai tiliäsi koskevat sähköpostit eivät ole markkinointia. Jos me tai ruokarekka tarjoamme tilauspäivityksiä tekstiviestillä, saat niitä vain, jos suostut siihen, ja voit lopettaa ne milloin tahansa.
 

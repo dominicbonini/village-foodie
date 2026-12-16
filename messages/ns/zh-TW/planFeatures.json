@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "數位集點卡"
+    },
+    "delivery": {
+      "name": "外送訂單"
     }
   },
   "cardRegionOnline": "{region}標準費率",

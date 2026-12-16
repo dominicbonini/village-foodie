@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Kadi za stempu za kidijitali kwa wateja wa kudumu"
+    },
+    "delivery": {
+      "name": "Oda za kusafirishwa"
     }
   },
   "cardRegionOnline": "{region} za kawaida",

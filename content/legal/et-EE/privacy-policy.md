@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Privaatsuspoliitika
 
 **Viimati uuendatud:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Kui esitate tellimuse toiduauto tellimislehe kaudu, kogume ja edastame sellele t
 
 - Teie nime.
 - Teie e-posti aadressi, kui selle esitate, et toiduauto saaks saata teile kinnituse ja anda teada, kui teie tellimus on valmis.
-- Teie telefoninumbri, kui selle esitate.
-- Teie tellimuse: tooted, kõik teie lisatud märkused või allergiateabe, kättesaamise aja ja summa.
+- Teie telefoninumbri, kui selle esitate. Kohaletoimetamisega tellimuse puhul on telefoninumber vajalik.
+- Kohaletoimetamisega tellimuse puhul: teie kohaletoimetamise aadressi ja kõik kullerile mõeldud märkused.
+- Teie tellimuse: tooted, kõik teie lisatud märkused või allergiateabe, kättesaamise või kohaletoimetamise aja ja summa.
 
 **Me ei müü neid andmeid, ei kasuta neid oma turunduseks ega jaga neid teiste toiduautodega.** Kasutame neid ainult selleks, et osutada tellimisteenust toiduautole, kellelt te tellisite.
 
 Toiduauto otsustab, kui kaua teie andmeid säilitada ja kuidas teiega hiljem ühendust võtta. Selle suhtes kehtivad toiduauto enda privaatsustavad. Kui te pole kindel, milline toiduauto see on, võtke meiega ühendust aadressil privacy@hatchgrab.com ja me juhatame teid selle juurde.
 
 **Allergia- ja toitumismärkused.** Edastame need koos teie tellimusega toiduautole ega kasuta neid millekski muuks. Eemaldame need koos teie nime ja kontaktandmetega 12 kuud pärast tellimust (vt jaotis 7).
+
+**Kohaletoimetamise aadressid.** Et kontrollida, kas toiduauto toimetab tellimusi teieni, saadame teie sisestatud postiindeksi või aadressi — ja mitte midagi muud teie kohta — otsinguteenusele: Ühendkuningriigis teenusele postcodes.io, mujal Google’ile. Kasutame selle tagastatud asukohta ainult selleks, et teha kindlaks, kas asute toiduauto kohaletoimetamise piirkonnas.
 
 **Allergeeniteave.** Kui toiduauto avaldab allergeeniteavet, kuvame selle, mida toiduauto on kinnitanud. Me ei kontrolli seda sõltumatult. Rääkige raskest allergiast alati otse toiduautole.
 
@@ -133,6 +136,8 @@ Kasutame väikest arvu teenuseosutajaid, kellest igaüks töötleb andmeid ainul
 | Apple ja Google | Tõuketeavituste edastamine teie seadmesse | Ameerika Ühendriigid |
 | Meta (WhatsApp) | WhatsAppi sõnumite edastamine teie klientide ja teie ettevõtte numbri vahel | Ameerika Ühendriigid |
 | Stripe | Teie klientidelt maksete vastuvõtmine ja nende teile edasikandmine | Ameerika Ühendriigid |
+| postcodes.io (Ideal Postcodes) | Postiindeksi asukoha leidmine, et kontrollida, kas toiduauto toimetab sinna tellimusi (ainult postiindeks) | Ühendkuningriik / Euroopa Liit |
+| Google (Geocoding) | Kohaletoimetamise postiindeksi või aadressi asukoha leidmine väljaspool Ühendkuningriiki (ainult postiindeks või aadress) | Ameerika Ühendriigid |
 | Anthropic (Claude) | Teie meile saadetud sõnumite tõlkimine ja abi meie vastuste koostamisel | Ameerika Ühendriigid |
 | Namecheap | Meie e-postkastid | Ameerika Ühendriigid |
 
@@ -140,7 +145,7 @@ Võime andmeid avaldada ka siis, kui seadus seda nõuab, või õigusnõuete esit
 
 **Me ei müü isikuandmeid ega jaga neid reklaami eesmärgil.**
 
-**Rahvusvahelised edastamised.** Teie kontoandmeid ja tellimuste andmeid säilitatakse ja töödeldakse Ühendkuningriigis. Mõnda toimingut tehakse väljaspool seda: menüüde väljalugemine ja WhatsAppi automaatsed vastused, mis kasutavad Google’i teenust Ameerika Ühendriikides; WhatsAppi sõnumite edastamine, mida teeb Meta Ameerika Ühendriikides; maksed, mida töötleb Stripe Ameerika Ühendriikides; tõuketeavitused, mida edastavad Apple ja Google Ameerika Ühendriikides; sõnumite tõlkimine ja vastuste koostamine, mis kasutavad Anthropicu teenust Ameerika Ühendriikides; ning meie e-postkastid, mida majutab Namecheap Ameerika Ühendriikides. Kui andmed lahkuvad Ühendkuningriigist, on edastamine kaetud Ühendkuningriigi piisavusotsustega (UK adequacy regulations) või dokumendiga International Data Transfer Agreement (rahvusvahelise andmeedastuse leping) või Addendum (lisa) ning, kui teie riigi õigus seda nõuab, kaitsemeetmega, mida see õigus tunnustab. Võite küsida meilt teavet kohaldatavate kaitsemeetmete kohta.
+**Rahvusvahelised edastamised.** Teie kontoandmeid ja tellimuste andmeid säilitatakse ja töödeldakse Ühendkuningriigis. Mõnda toimingut tehakse väljaspool seda: menüüde väljalugemine, WhatsAppi automaatsed vastused ja kohaletoimetamise aadresside kontrollimine väljaspool Ühendkuningriiki, mis kasutavad Google’i teenuseid Ameerika Ühendriikides; WhatsAppi sõnumite edastamine, mida teeb Meta Ameerika Ühendriikides; maksed, mida töötleb Stripe Ameerika Ühendriikides; tõuketeavitused, mida edastavad Apple ja Google Ameerika Ühendriikides; sõnumite tõlkimine ja vastuste koostamine, mis kasutavad Anthropicu teenust Ameerika Ühendriikides; ning meie e-postkastid, mida majutab Namecheap Ameerika Ühendriikides. Kui andmed lahkuvad Ühendkuningriigist, on edastamine kaetud Ühendkuningriigi piisavusotsustega (UK adequacy regulations) või dokumendiga International Data Transfer Agreement (rahvusvahelise andmeedastuse leping) või Addendum (lisa) ning, kui teie riigi õigus seda nõuab, kaitsemeetmega, mida see õigus tunnustab. Võite küsida meilt teavet kohaldatavate kaitsemeetmete kohta.
 
 Teenuse kasvades võime lisada teenuseosutajaid, sealhulgas SMS-teenuse pakkuja. Uuendame seda loetelu enne, kui nad hakkavad teie andmeid töötlema.
 
@@ -149,7 +154,8 @@ Teenuse kasvades võime lisada teenuseosutajaid, sealhulgas SMS-teenuse pakkuja.
 ## 7. Kui kaua me andmeid säilitame
 
 - **Haldajate kontod:** seni, kuni konto on aktiivne, ja 12 kuud pärast selle sulgemist.
-- **Kliendiandmeid sisaldavad tellimuste kirjed:** 12 kuud, mille järel eemaldatakse kliendi nimi, e-posti aadress ja telefoninumber ning kõik tellimuse märkused (sealhulgas allergia- või toitumismärkused) ja alles jäävad ainult anonüümitud tellimuste andmed.
+- **Kliendiandmeid sisaldavad tellimuste kirjed:** 12 kuud, mille järel eemaldatakse kliendi nimi, e-posti aadress ja telefoninumber, võimalik kohaletoimetamise aadress ja märkus kullerile ning kõik tellimuse märkused (sealhulgas allergia- või toitumismärkused) ja alles jäävad ainult anonüümitud tellimuste andmed.
+- **Google’i kaudu leitud kohaletoimetamise asukohad** (väljaspool Ühendkuningriiki: kohaletoimetamise aadressi asukoht ja selle kaugus toiduautost): kustutatakse 30 päeva jooksul pärast tellimust.
 - **Lõpetamata veebikaardi tellimused** (alustatud, kuid kunagi esitamata): kustutatakse ühe päeva jooksul pärast aegumist. Kui kaardimakse summa oli veel broneeritud, kustutatakse need ühe päeva jooksul pärast broneeringu vabastamist.
 - **WhatsAppi sõnumid, mida teie kliendid toiduautole saadavad, ja meie automaatsed vastused:** 12 kuud.
 - **Anonüümitud tellimuste ja müügi andmed:** säilitatakse tähtajatult, et toiduautodele jääks alles nende müügiajalugu. Neid andmeid ei saa üksikisikuga seostada.
@@ -180,7 +186,7 @@ Teie elukohariigi õigus võib anda teile need õigused teiste nimetuste all võ
 
 **Taotluse esitamine.** Saatke e-kiri aadressile privacy@hatchgrab.com. Enne taotluse alusel tegutsemist kontrollime, et see on ehtne. Võite paluda kellelgi teisel taotluse teie eest esitada ja me ei kohtle teid taotluse esitamise tõttu teisiti. Vastame ühe kuu jooksul või varem, kui teie riigi õigus seda nõuab. Kui tellisite toiduautolt, võime teie taotluse edastada sellele toiduautole, sest tema otsustab, kuidas teie tellimuse andmeid kasutatakse. Kui me taotlusest keeldume, võite paluda meil seda uuesti läbi vaadata, vastates meie vastusele.
 
-**Konto kustutamine.** Haldajad saavad taotleda konto kustutamist rakenduses või e-kirjaga aadressile privacy@hatchgrab.com. Kustutame teie konto ja isikuandmed, välja arvatud juhul, kui oleme kohustatud säilitama dokumente raamatupidamise või õiguslikel põhjustel. Kui haldaja konto kustutatakse, eemaldame ka tema klientide nimed, kontaktandmed ja märkused tellimustest, mida me säilitame.
+**Konto kustutamine.** Haldajad saavad taotleda konto kustutamist rakenduses või e-kirjaga aadressile privacy@hatchgrab.com. Kustutame teie konto ja isikuandmed, välja arvatud juhul, kui oleme kohustatud säilitama dokumente raamatupidamise või õiguslikel põhjustel. Kui haldaja konto kustutatakse, eemaldame ka tema klientide nimed, kontaktandmed, kohaletoimetamise aadressid ja märkused tellimustest, mida me säilitame.
 
 **Turunduslikud e-kirjad.** Saadame turunduslikke e-kirju ainult siis, kui teie elukohariigi õigus seda lubab, mis mõnes riigis tähendab ainult teie nõusolekul. Igas neist on kirjas, kellelt see on, meie postiaadress ja see, kuidas nende saamine lõpetada. Kui palute meil saatmine lõpetada, teeme seda tasuta ja 10 tööpäeva jooksul. Tellimuse või teie kontoga seotud e-kirjad ei ole turundus. Kui meie või toiduauto pakume tellimuse uuendusi tekstisõnumiga, saate neid ainult siis, kui nõustute, ja võite nende saamise igal ajal lõpetada.
 

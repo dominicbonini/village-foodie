@@ -15,5 +15,6 @@
     "companyNumber": "会社番号",
     "registrationNumber": "登録番号",
     "taxNumber": "{label}番号"
-  }
+  },
+  "delivery": "配達料"
 }

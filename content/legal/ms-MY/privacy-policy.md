@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Dasar Privasi
 
 **Kemas kini terakhir:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Apabila anda membuat pesanan melalui halaman pesanan sesebuah trak, kami mengump
 
 - Nama anda.
 - Alamat e-mel anda, jika anda memberikannya, supaya trak itu dapat menghantar pengesahan anda dan memaklumkan kepada anda bahawa pesanan anda sudah siap.
-- Nombor telefon anda, jika anda memberikannya.
-- Pesanan anda: item, apa-apa nota atau maklumat alahan yang anda tambah, masa ambil, dan jumlahnya.
+- Nombor telefon anda, jika anda memberikannya. Nombor telefon diperlukan untuk pesanan penghantaran.
+- Untuk pesanan penghantaran: alamat penghantaran anda dan apa-apa nota untuk pemandu.
+- Pesanan anda: item, apa-apa nota atau maklumat alahan yang anda tambah, masa ambil atau penghantaran, dan jumlahnya.
 
 **Kami tidak menjual data ini, menggunakannya untuk pemasaran kami sendiri, atau berkongsinya dengan trak lain.** Kami menggunakannya hanya untuk menyampaikan perkhidmatan pesanan kepada trak yang anda pesan daripadanya.
 
 Trak tersebut menentukan berapa lama butiran anda disimpan dan cara mereka menghubungi anda selepas itu. Amalan privasi mereka sendiri terpakai terhadap perkara tersebut. Jika anda tidak pasti siapa trak tersebut, hubungi kami di privacy@hatchgrab.com dan kami akan menunjukkan mereka kepada anda.
 
 **Nota alahan dan diet.** Kami menyerahkannya kepada trak bersama pesanan anda dan tidak menggunakannya untuk apa-apa tujuan lain. Kami membuangnya, bersama nama dan butiran hubungan anda, 12 bulan selepas pesanan (lihat seksyen 7).
+
+**Alamat penghantaran.** Untuk menyemak sama ada sesebuah trak membuat penghantaran kepada anda, kami menghantar poskod atau alamat yang anda masukkan — dan tiada maklumat lain tentang anda — kepada perkhidmatan carian: postcodes.io di UK, Google di tempat lain. Kami menggunakan lokasi yang dipulangkannya hanya untuk menentukan sama ada anda berada dalam kawasan penghantaran trak tersebut.
 
 **Maklumat alergen.** Apabila sesebuah trak menerbitkan maklumat alergen, kami memaparkan apa yang telah disahkan oleh trak tersebut. Kami tidak mengesahkannya secara bebas. Sentiasa maklumkan kepada trak secara langsung tentang alahan yang serius.
 
@@ -133,6 +136,8 @@ Kami menggunakan sebilangan kecil pembekal perkhidmatan, yang setiap satunya mem
 | Apple and Google | Menyampaikan pemberitahuan tolak ke peranti anda | Amerika Syarikat |
 | Meta (WhatsApp) | Membawa mesej WhatsApp antara pelanggan anda dengan nombor perniagaan anda | Amerika Syarikat |
 | Stripe | Menerima pembayaran daripada pelanggan anda dan menyerahkannya kepada anda | Amerika Syarikat |
+| postcodes.io (Ideal Postcodes) | Mencari lokasi sesuatu poskod, untuk menyemak sama ada trak membuat penghantaran ke situ (poskod sahaja) | United Kingdom / Kesatuan Eropah |
+| Google (Geocoding) | Mencari lokasi sesuatu poskod atau alamat penghantaran, di luar UK (poskod atau alamat sahaja) | Amerika Syarikat |
 | Anthropic (Claude) | Menterjemah mesej yang anda hantar kepada kami dan membantu merangka balasan kami | Amerika Syarikat |
 | Namecheap | Peti mel e-mel kami | Amerika Syarikat |
 
@@ -140,7 +145,7 @@ Kami juga boleh mendedahkan data apabila kami dikehendaki berbuat demikian oleh 
 
 **Kami tidak menjual data peribadi, dan kami tidak berkongsinya untuk pengiklanan.**
 
-**Pemindahan antarabangsa.** Data akaun dan data pesanan anda disimpan dan diproses di United Kingdom. Sesetengah perkara dikendalikan di luarnya: pengekstrakan menu dan balasan automatik WhatsApp, yang menggunakan perkhidmatan Google di Amerika Syarikat; penghantaran mesej WhatsApp, yang dikendalikan oleh Meta di Amerika Syarikat; pembayaran, yang dikendalikan oleh Stripe di Amerika Syarikat; pemberitahuan tolak, yang disampaikan oleh Apple dan Google di Amerika Syarikat; terjemahan mesej dan perangkaan balasan, yang menggunakan Anthropic di Amerika Syarikat; dan peti mel e-mel kami, yang dihoskan oleh Namecheap di Amerika Syarikat. Apabila data meninggalkan UK, pemindahan itu dilindungi oleh peraturan kecukupan UK atau oleh International Data Transfer Agreement (Perjanjian Pemindahan Data Antarabangsa) atau Addendum, dan, apabila dikehendaki oleh undang-undang negara anda, oleh perlindungan yang diiktiraf oleh undang-undang itu. Anda boleh meminta daripada kami butiran perlindungan yang terpakai.
+**Pemindahan antarabangsa.** Data akaun dan data pesanan anda disimpan dan diproses di United Kingdom. Sesetengah perkara dikendalikan di luarnya: pengekstrakan menu, balasan automatik WhatsApp dan semakan alamat penghantaran di luar UK, yang menggunakan perkhidmatan Google di Amerika Syarikat; penghantaran mesej WhatsApp, yang dikendalikan oleh Meta di Amerika Syarikat; pembayaran, yang dikendalikan oleh Stripe di Amerika Syarikat; pemberitahuan tolak, yang disampaikan oleh Apple dan Google di Amerika Syarikat; terjemahan mesej dan perangkaan balasan, yang menggunakan Anthropic di Amerika Syarikat; dan peti mel e-mel kami, yang dihoskan oleh Namecheap di Amerika Syarikat. Apabila data meninggalkan UK, pemindahan itu dilindungi oleh peraturan kecukupan UK atau oleh International Data Transfer Agreement (Perjanjian Pemindahan Data Antarabangsa) atau Addendum, dan, apabila dikehendaki oleh undang-undang negara anda, oleh perlindungan yang diiktiraf oleh undang-undang itu. Anda boleh meminta daripada kami butiran perlindungan yang terpakai.
 
 Seiring dengan perkembangan perkhidmatan kami, kami mungkin menambah pembekal, termasuk pembekal SMS. Kami akan mengemas kini senarai ini sebelum mereka mula memproses data anda.
 
@@ -149,7 +154,8 @@ Seiring dengan perkembangan perkhidmatan kami, kami mungkin menambah pembekal, t
 ## 7. Berapa lama kami menyimpan data
 
 - **Akaun pengusaha:** selagi akaun aktif, dan selama 12 bulan selepas akaun ditutup.
-- **Rekod pesanan yang mengandungi butiran pelanggan:** 12 bulan, selepas itu nama, e-mel dan telefon pelanggan, serta apa-apa nota pada pesanan (termasuk nota alahan atau diet), dibuang dan hanya data pesanan yang telah dianonimkan kekal.
+- **Rekod pesanan yang mengandungi butiran pelanggan:** 12 bulan, selepas itu nama, e-mel dan telefon pelanggan, apa-apa alamat penghantaran dan nota untuk pemandu, serta apa-apa nota pada pesanan (termasuk nota alahan atau diet), dibuang dan hanya data pesanan yang telah dianonimkan kekal.
+- **Lokasi penghantaran yang diperoleh melalui Google** (di luar UK: lokasi sesuatu alamat penghantaran dan jaraknya dari trak): dipadam dalam tempoh 30 hari selepas pesanan.
 - **Pesanan kad dalam talian yang tidak selesai** (dimulakan tetapi tidak pernah dibuat): dipadam dalam tempoh sehari selepas tamat tempoh. Jika pembayaran kad masih ditahan, pesanan tersebut dipadam dalam tempoh sehari selepas penahanan itu dilepaskan.
 - **Mesej WhatsApp yang dihantar oleh pelanggan anda kepada trak, dan balasan automatik kami:** 12 bulan.
 - **Data pesanan dan jualan yang telah dianonimkan:** disimpan selama-lamanya, supaya trak dapat mengekalkan sejarah dagangan mereka. Data ini tidak boleh dikaitkan semula dengan mana-mana individu.
@@ -180,7 +186,7 @@ Undang-undang di tempat anda tinggal mungkin memberikan hak ini kepada anda di b
 
 **Membuat permintaan.** Hantar e-mel ke privacy@hatchgrab.com. Kami akan menyemak bahawa permintaan itu tulen sebelum kami bertindak ke atasnya. Anda boleh meminta orang lain membuat permintaan bagi pihak anda, dan kami tidak akan melayan anda secara berbeza kerana membuat permintaan. Kami akan menjawab dalam tempoh satu bulan, atau lebih awal jika dikehendaki oleh undang-undang negara anda. Jika anda memesan daripada sebuah trak, kami mungkin menyerahkan permintaan anda kepada trak tersebut, kerana trak itulah yang menentukan cara butiran pesanan anda digunakan. Jika kami menolak sesuatu permintaan, anda boleh meminta kami menelitinya semula dengan membalas jawapan kami.
 
-**Memadam akaun anda.** Pengusaha boleh meminta pemadaman akaun dari dalam aplikasi atau dengan menghantar e-mel ke privacy@hatchgrab.com. Kami akan memadam akaun dan data peribadi anda, kecuali jika kami dikehendaki menyimpan rekod atas sebab perakaunan atau undang-undang. Apabila akaun seseorang pengusaha dipadam, kami juga membuang nama, butiran hubungan dan nota pelanggannya daripada pesanan yang kami simpan.
+**Memadam akaun anda.** Pengusaha boleh meminta pemadaman akaun dari dalam aplikasi atau dengan menghantar e-mel ke privacy@hatchgrab.com. Kami akan memadam akaun dan data peribadi anda, kecuali jika kami dikehendaki menyimpan rekod atas sebab perakaunan atau undang-undang. Apabila akaun seseorang pengusaha dipadam, kami juga membuang nama, butiran hubungan, alamat penghantaran dan nota pelanggannya daripada pesanan yang kami simpan.
 
 **E-mel pemasaran.** Kami menghantar e-mel pemasaran hanya apabila dibenarkan oleh undang-undang di tempat anda tinggal, yang di sesetengah negara bermakna hanya dengan persetujuan anda. Setiap e-mel menyatakan daripada siapa ia dihantar, mengandungi alamat pos kami dan memberitahu anda cara untuk berhenti menerimanya. Jika anda meminta kami berhenti, kami akan berhenti, secara percuma dan dalam tempoh 10 hari perniagaan. E-mel tentang pesanan atau akaun anda bukan pemasaran. Jika kami atau sesebuah trak menawarkan kemas kini pesanan melalui mesej teks, anda hanya akan menerimanya jika anda bersetuju, dan anda boleh menghentikannya pada bila-bila masa.
 

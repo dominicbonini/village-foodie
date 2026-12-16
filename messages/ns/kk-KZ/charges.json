@@ -15,5 +15,6 @@
     "companyNumber": "Компания №",
     "registrationNumber": "Тіркеу №",
     "taxNumber": "{label} №"
-  }
+  },
+  "delivery": "Жеткізу ақысы"
 }

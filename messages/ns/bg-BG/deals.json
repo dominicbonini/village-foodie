@@ -13,5 +13,11 @@
   "backButton": "Назад",
   "cancel": "Отказ",
   "chooseRequired": "Изберете задължителните опции",
-  "apply": "Прилагане на комбо · {amount}"
+  "apply": "Прилагане на комбо · {amount}",
+  "slotProgress": "{x} от {n}",
+  "choosePick": "Изберете {i} от {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Включено",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

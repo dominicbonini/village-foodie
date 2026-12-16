@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Digitaaliset kanta-asiakasleimakortit"
+    },
+    "delivery": {
+      "name": "Kotiinkuljetustilaukset"
     }
   },
   "cardRegionOnline": "tavalliset {region}",

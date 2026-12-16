@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Dijital sadakat kartları"
+    },
+    "delivery": {
+      "name": "Teslimat siparişleri"
     }
   },
   "cardRegionOnline": "standart {region}",

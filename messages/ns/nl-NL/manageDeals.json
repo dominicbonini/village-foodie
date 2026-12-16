@@ -40,5 +40,18 @@
   "save": "Combideal opslaan",
   "emptyBody": "Maak een combideal zoals ‘Lunchdeal — pizza naar keuze + drankje + dip voor {price}’",
   "manualHelp": "Deze combideal verschijnt alleen bij evenementen als je hem aanzet op het tabblad Planning.",
-  "saving": "Opslaan…"
+  "saving": "Opslaan…",
+  "howMany": "Aantal",
+  "slotPanelTitle": "Onderdeel {n} — wat kunnen ze kiezen?",
+  "slotPanelHelp": "Vink een hele categorie aan, of open hem om subcategorieën of losse items te kiezen.",
+  "all": "alle",
+  "showsAs": "Wordt weergegeven als: {label}",
+  "done": "Klaar",
+  "summary": "{n, plural, one {Klanten kiezen {count} item: {parts}} other {Klanten kiezen {count} items: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Klanten kiezen {count} item, plus {inc} inbegrepen: {parts} · {included} inbegrepen} other {Klanten kiezen {count} items, plus {inc} inbegrepen: {parts} · {included} inbegrepen}}",
+  "summaryAllIncluded": "{n, plural, one {Klanten krijgen {count} item inbegrepen: {included}} other {Klanten krijgen {count} items inbegrepen: {included}}}",
+  "items": "{n, plural, one {{count} item} other {{count} items}}",
+  "close": "Sluiten",
+  "fewer": "Minder",
+  "more": "Meer"
 }

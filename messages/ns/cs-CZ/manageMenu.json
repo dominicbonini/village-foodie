@@ -25,7 +25,8 @@
     "chooseCategory": "Vyberte kategorii",
     "itemAdded": "Položka přidána",
     "itemRemoved": "Položka odstraněna",
-    "categoryOrderUpdated": "Pořadí kategorií aktualizováno"
+    "categoryOrderUpdated": "Pořadí kategorií aktualizováno",
+    "itemOrderUpdated": "Pořadí položek aktualizováno"
   },
   "hiddenNotice": {
     "title": "Zákazníci nevidí {count, plural, one {# položku} few {# položky} other {# položek}}",

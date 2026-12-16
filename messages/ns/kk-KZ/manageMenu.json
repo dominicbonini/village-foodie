@@ -25,7 +25,8 @@
     "chooseCategory": "Санатты таңдаңыз",
     "itemAdded": "Позиция қосылды",
     "itemRemoved": "Позиция жойылды",
-    "categoryOrderUpdated": "Санаттардың реті жаңартылды"
+    "categoryOrderUpdated": "Санаттардың реті жаңартылды",
+    "itemOrderUpdated": "Позициялардың реті жаңартылды"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# позиция клиенттерге көрінбейді} other {# позиция клиенттерге көрінбейді}}",

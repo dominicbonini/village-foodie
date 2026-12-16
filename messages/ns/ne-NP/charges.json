@@ -15,5 +15,6 @@
     "companyNumber": "कम्पनी नं.",
     "registrationNumber": "दर्ता नं.",
     "taxNumber": "{label} नं."
-  }
+  },
+  "delivery": "डेलिभरी शुल्क"
 }

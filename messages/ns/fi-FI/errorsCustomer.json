@@ -34,5 +34,16 @@
   "order_not_placed": "Valitettavasti tilaustasi ei voitu tehdä. Rahaa ei ole veloitettu.",
   "truck_not_taking_orders": "Tämä ruokarekka ei enää ota vastaan tilauksia. Rahaa ei ole veloitettu.",
   "category_closed_paying": "Valitettavasti {category} suljettiin kesken maksamisen, joten tilaustasi ei voitu tehdä. Rahaa ei ole veloitettu.",
-  "pay_at_hatch_unavailable": "Tämä ruokarekka ei juuri nyt ota vastaan verkkotilauksia, jotka maksetaan noudettaessa. Maksa kortilla."
+  "pay_at_hatch_unavailable": "Tämä ruokarekka ei juuri nyt ota vastaan verkkotilauksia, jotka maksetaan noudettaessa. Maksa kortilla.",
+  "deal_pick_invalid": "{deal}: osa valinnoista ei ole saatavilla. Valitse uudelleen.",
+  "delivery_unavailable": "Kotiinkuljetus ei ole saatavilla tähän tilaukseen. Voit tilata noudettavaksi.",
+  "delivery_outside": "Valitettavasti emme toimita postinumeroalueelle {postcode}.",
+  "delivery_not_found": "Emme löytäneet tätä postinumeroa.",
+  "delivery_lookup_down": "Emme voi tarkistaa postinumeroita juuri nyt. Yritä pian uudelleen.",
+  "delivery_minimum": "Lisää vielä {amount} kotiinkuljetusta varten",
+  "delivery_window_full": "Tämä toimitusaika on täynnä. Valitse toinen aika.",
+  "delivery_details": "Täytä osoitteesi ja puhelinnumerosi.",
+  "delivery_outside_address": "Valitettavasti emme toimita tähän osoitteeseen.",
+  "delivery_address_not_found": "Emme löytäneet tätä osoitetta. Tarkista se ja yritä uudelleen.",
+  "delivery_lookup_down_address": "Emme voi tarkistaa osoitteita juuri nyt. Yritä pian uudelleen."
 }

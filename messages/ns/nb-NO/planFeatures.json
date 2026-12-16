@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Digitale stempelkort"
+    },
+    "delivery": {
+      "name": "Leveringsbestillinger"
     }
   },
   "cardRegionOnline": "vanlige {region}",

@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Xizmat koʻrsatish shartlari
 
 **Oxirgi yangilanish:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Bu cheklovlar xizmat narxini, tariflar bepul mavjudligini va operatsiyaning eng 
 - Siz xizmatdan nusxa koʻchirishingiz, uni teskari muhandislik qilishingiz, qayta sotishingiz yoki oʻz brendingiz ostida (white-label) taqdim etishingiz yoki undan raqobatdosh mahsulot yaratish uchun foydalanishingiz mumkin emas.
 - Biz xizmatdan qanday foydalanilishi haqidagi anonimlashtirilgan, umumlashtirilgan maʼlumotlardan uni yuritish va yaxshilash uchun foydalanishimiz mumkin. Bu hech qachon sizni yoki mijozlaringizni aniqlab bermaydi.
 - Avval sizdan soʻramasdan savdo nomingiz yoki logotipingizni marketingimizda ishlatmaymiz. Sizni namoyish qilmoqchi boʻlsak, ruxsat soʻrab siz bilan bogʻlanamiz va siz rad etishingiz yoki keyinroq ruxsatni qaytarib olishingiz mumkin.
+- HatchGrab Buyuk Britaniyadan tashqarida yetkazib berish manzillarini tekshirish uchun Google Xaritalar funksiyalari va kontentidan foydalanadi. Ulardan foydalanish [Google Xaritalar xizmat shartlari](https://maps.google.com/help/terms_maps/) va [Google maxfiylik siyosati](https://policies.google.com/privacy) bilan tartibga solinadi.
 
 ---
 

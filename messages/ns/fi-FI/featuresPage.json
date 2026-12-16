@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Automaattiset vastaukset WhatsApp-kyselyihin ruokalistastasi ja aikataulustasi.",
     "messenger_instagram_replies": "Kuten WhatsAppin automaattiset vastaukset, mutta Messengerin ja Instagramin kyselyihin.",
     "sms_order_alerts": "Lähetä asiakkaille automaattisesti tekstiviesti, kun tilaus on valmis.",
-    "loyalty_stamp_cards": "Palkitse kanta-asiakkaat digitaalisilla leimakorteilla — leimat kerätään ja lunastetaan automaattisesti."
+    "loyalty_stamp_cards": "Palkitse kanta-asiakkaat digitaalisilla leimakorteilla — leimat kerätään ja lunastetaan automaattisesti.",
+    "delivery": "Toimita lähellä oleville asiakkaille. Sinä valitset etäisyyden, toimitusmaksun ja vähimmäistilauksen."
   },
   "metaTitle": "Paketit ja ominaisuudet vertailussa — HatchGrab {country}"
 }

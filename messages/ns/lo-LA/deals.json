@@ -13,5 +13,11 @@
   "backButton": "ກັບຄືນ",
   "cancel": "ຍົກເລີກ",
   "chooseRequired": "ເລືອກຕົວເລືອກທີ່ຈຳເປັນ",
-  "apply": "ໃຊ້ຊຸດອາຫານ · {amount}"
+  "apply": "ໃຊ້ຊຸດອາຫານ · {amount}",
+  "slotProgress": "{x}/{n}",
+  "choosePick": "ເລືອກລາຍການທີ {i} ຈາກ {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "ລວມຢູ່ແລ້ວ",
+  "qtyLabel": "{label} {qty} ລາຍການ",
+  "subLabel": "{category} › {sub}"
 }

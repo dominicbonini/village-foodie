@@ -25,7 +25,8 @@
     "chooseCategory": "ກະລຸນາເລືອກໝວດໝູ່",
     "itemAdded": "ເພີ່ມລາຍການແລ້ວ",
     "itemRemoved": "ເອົາລາຍການອອກແລ້ວ",
-    "categoryOrderUpdated": "ອັບເດດລຳດັບໝວດໝູ່ແລ້ວ"
+    "categoryOrderUpdated": "ອັບເດດລຳດັບໝວດໝູ່ແລ້ວ",
+    "itemOrderUpdated": "ອັບເດດລຳດັບລາຍການແລ້ວ"
   },
   "hiddenNotice": {
     "title": "ລູກຄ້າບໍ່ເຫັນ {count, plural, one {# ລາຍການ} other {# ລາຍການ}}",

@@ -586,7 +586,8 @@
       "companyNumber": "Företagsnr",
       "registrationNumber": "Registreringsnr",
       "taxNumber": "{label}-nr"
-    }
+    },
+    "delivery": "Leveransavgift"
   },
   "menuBadges": {
     "soldOut": "slutsåld",
@@ -701,7 +702,18 @@
     "order_not_placed": "Tyvärr — vi kunde inte lägga din beställning. Inga pengar har dragits.",
     "truck_not_taking_orders": "Den här foodtrucken tar inte längre emot beställningar. Inga pengar har dragits.",
     "category_closed_paying": "Tyvärr — {category} stängde medan du betalade, så vi kunde inte lägga din beställning. Inga pengar har dragits.",
-    "pay_at_hatch_unavailable": "Den här foodtrucken tar inte emot onlinebeställningar med betalning på plats just nu. Betala med kort."
+    "pay_at_hatch_unavailable": "Den här foodtrucken tar inte emot onlinebeställningar med betalning på plats just nu. Betala med kort.",
+    "deal_pick_invalid": "Vissa val för {deal} är inte tillgängliga. Välj igen.",
+    "delivery_unavailable": "Leverans är inte tillgänglig för den här beställningen. Du kan beställa för upphämtning.",
+    "delivery_outside": "Tyvärr levererar vi inte till {postcode}.",
+    "delivery_not_found": "Vi kunde inte hitta det postnumret.",
+    "delivery_lookup_down": "Vi kan inte kontrollera postnummer just nu. Försök igen snart.",
+    "delivery_minimum": "Lägg till {amount} till för leverans",
+    "delivery_window_full": "Den leveranstiden är full. Välj en annan tid.",
+    "delivery_details": "Fyll i din adress och ditt telefonnummer.",
+    "delivery_outside_address": "Tyvärr levererar vi inte till den här adressen.",
+    "delivery_address_not_found": "Vi kunde inte hitta den adressen. Kontrollera den och försök igen.",
+    "delivery_lookup_down_address": "Vi kan inte kontrollera adresser just nu. Försök igen snart."
   },
   "deals": {
     "back": "← Tillbaka",
@@ -718,7 +730,13 @@
     "backButton": "Tillbaka",
     "cancel": "Avbryt",
     "chooseRequired": "Välj obligatoriska alternativ",
-    "apply": "Lägg till måltid · {amount}"
+    "apply": "Lägg till måltid · {amount}",
+    "slotProgress": "{x} av {n}",
+    "choosePick": "Välj {i} av {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Ingår",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Hej 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Lägg till ett namn på evenemanget} times {Lägg till start- och sluttid} end {Sluttiden måste vara efter starttiden} van {Välj en vagn} date {Evenemang som skapas här gäller bara i dag} other {Kontrollera uppgifterna}}",
     "event_overlaps": "Det överlappar ett annat evenemang i dag.",
     "order_finished_edit": "Den här beställningen är avslutad, så den kan inte ändras.",
-    "order_finished_cancel": "Den här beställningen är avslutad, så den kan inte avbokas."
+    "order_finished_cancel": "Den här beställningen är avslutad, så den kan inte avbokas.",
+    "deal_pick_invalid": "Vissa val för {deal} är inte tillgängliga. Välj igen.",
+    "delivery_unavailable": "Leverans är inte på för det här evenemanget.",
+    "delivery_window_full": "Den halvtimmen är full för leveranser. Välj en annan tid.",
+    "delivery_details": "Fyll i namn, telefonnummer och adress och kontrollera postnumret.",
+    "delivery_no_time": "Det finns ingen leveranstid kvar på det här evenemanget. Välj en tid.",
+    "delivery_outside_address": "Adressen ligger utanför ditt leveransområde. Kryssa i ”Leverera ändå” för att ta emot beställningen.",
+    "delivery_address_not_found": "Adressen hittades inte. Kontrollera den, eller kryssa i ”Leverera ändå” för att ta emot beställningen."
   },
   "kitchenModals": {
     "close": "Stäng",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · {free} lediga",
       "windowShort": "{start}–{end} · {cat} · {free} lediga, behöver {share}",
       "kitchen": "Ditt kök tillagar upp till {cap} artiklar åt gången. Mellan {start} och {end} tillagas redan {existing}, och den här beställningen behöver {add} till.",
-      "beforeOpen": "{cat} till {slot} skulle behöva börja tillagas innan evenemanget öppnar."
+      "beforeOpen": "{cat} till {slot} skulle behöva börja tillagas innan evenemanget öppnar.",
+      "tooSoon": "Det är för sent att börja tillaga {cat} till {slot}."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Spara måltid",
     "emptyBody": "Skapa en måltid som ”Lunchmåltid — valfri pizza + dryck + dipp för {price}”",
     "manualHelp": "Måltiden visas inte på evenemang om du inte aktiverar den på fliken Schema.",
-    "saving": "Sparar…"
+    "saving": "Sparar…",
+    "howMany": "Antal",
+    "slotPanelTitle": "Del {n} — vad kan kunderna välja?",
+    "slotPanelHelp": "Bocka i en hel kategori, eller öppna den för att välja underkategorier eller enskilda artiklar.",
+    "all": "alla",
+    "showsAs": "Visas som: {label}",
+    "done": "Klar",
+    "summary": "{n, plural, one {Kunderna väljer {count} artikel: {parts}} other {Kunderna väljer {count} artiklar: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Kunderna väljer {count} artikel och {inc} ingår: {parts} · {included} ingår} other {Kunderna väljer {count} artiklar och {inc} ingår: {parts} · {included} ingår}}",
+    "summaryAllIncluded": "{n, plural, one {I måltiden ingår {count} artikel: {included}} other {I måltiden ingår {count} artiklar: {included}}}",
+    "items": "{n, plural, one {{count} artikel} other {{count} artiklar}}",
+    "close": "Stäng",
+    "fewer": "Färre",
+    "more": "Fler"
   },
   "eventTypes": {
     "title": "Evenemangstyper",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Välj en kategori",
       "itemAdded": "Artikeln har lagts till",
       "itemRemoved": "Artikeln har tagits bort",
-      "categoryOrderUpdated": "Kategoriordningen har uppdaterats"
+      "categoryOrderUpdated": "Kategoriordningen har uppdaterats",
+      "itemOrderUpdated": "Artikelordningen har uppdaterats"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# artikel visas} other {# artiklar visas}} inte för kunderna",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Digitala stämpelkort"
+      },
+      "delivery": {
+        "name": "Leveransbeställningar"
       }
     },
     "cardRegionOnline": "vanliga {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Dokument",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Leverans",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Automatiska svar på frågor om din meny och ditt schema på WhatsApp.",
       "messenger_instagram_replies": "Samma som de automatiska svaren på WhatsApp, för frågor på Messenger och Instagram.",
       "sms_order_alerts": "Skicka automatiskt ett sms till kunderna när beställningen är klar.",
-      "loyalty_stamp_cards": "Belöna återkommande kunder med digitala stämpelkort – stämplar samlas och löses in automatiskt."
+      "loyalty_stamp_cards": "Belöna återkommande kunder med digitala stämpelkort – stämplar samlas och löses in automatiskt.",
+      "delivery": "Leverera till kunder i närheten. Du väljer avståndet, leveransavgiften och minsta beställning."
     },
     "metaTitle": "Abonnemang och funktioner jämförda – HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "”{quote}”"
+    }
+  },
+  "delivery": {
+    "pickup": "Upphämtning",
+    "orDelivery": "eller leverans",
+    "delivery": "Leverans",
+    "sheetTitle": "Upphämtning eller leverans",
+    "yourPostcode": "Ditt postnummer",
+    "check": "Kontrollera",
+    "checking": "Kontrollerar…",
+    "done": "Klar",
+    "available": "✓ Leverans möjlig",
+    "feeFreeFrom": "{fee} leverans · gratis från {freeFrom}",
+    "fee": "{fee} leverans",
+    "freeDelivery": "Gratis leverans",
+    "minimum": "Minsta beställning {amount}",
+    "cardPayment": "Kortbetalning",
+    "outside": "Tyvärr levererar vi inte till {postcode}.",
+    "pickupInstead": "Beställ för upphämtning i stället",
+    "notFound": "Vi kunde inte hitta det postnumret.",
+    "unavailable": "Vi kan inte kontrollera postnummer just nu. Försök igen snart.",
+    "noDeliveryToday": "Ingen leverans i dag.",
+    "addForMinimum": "Lägg till {amount} till för leverans",
+    "addForFree": "Lägg till {amount} till för gratis leverans",
+    "switchToDelivery": "Byt till leverans",
+    "food": "Mat",
+    "free": "Gratis",
+    "total": "Totalt",
+    "deliveryTime": "Leveranstid",
+    "asap": "Snarast",
+    "around": "Runt {time}",
+    "chooseTime": "Välj tid",
+    "orLater": "{time} eller senare",
+    "deliveryAddress": "Leveransadress",
+    "change": "Ändra",
+    "street": "Gatuadress och nummer",
+    "gbStreet": "Gatuadress och husnamn eller nummer",
+    "flat": "Lägenhet eller byggnad",
+    "gbFlat": "Lägenhet, byggnad eller annat",
+    "optional": "valfritt",
+    "town": "Ort",
+    "driverNote": "Meddelande till föraren",
+    "driverNotePlaceholder": "t.ex. Ring på dörren på sidan",
+    "phone": {
+      "pickup": "Upphämtning",
+      "delivery": "Leverans",
+      "feeRow": "Leverans {fee}",
+      "feeFree": "Leverans gratis",
+      "phone": "Telefonnummer",
+      "postcode": "Postnummer",
+      "check": "Kontrollera",
+      "inArea": "✓ Inom ditt område · {distance}",
+      "outside": "{distance} – utanför ditt område på {radius}",
+      "deliverAnyway": "Leverera ändå",
+      "notFound": "Postnumret hittades inte – kontrollera det",
+      "lookupDown": "Kunde inte kontrollera postnumret",
+      "street": "Gatuadress och nummer",
+      "flat": "Lägenhet — valfritt",
+      "town": "Ort",
+      "driverNote": "Meddelande till föraren",
+      "addEmailNotes": "+ Lägg till e-post / anteckningar",
+      "readyLine": "⚡ ~{n} min · leverans runt {time}",
+      "windowFull": "Full",
+      "name": "Kundens namn",
+      "windowFullTitle": "Leveranshalvtimmen kl. {time} är full",
+      "windowFullLine": "{n, plural, one {# leverans ska} other {# leveranser ska}} redan ske under den här halvtimmen.",
+      "windowFullConfirm": "Leveranshalvtimmen kl. {time} är full. Flytta ändå?",
+      "notFoundBy": {
+        "postcode": "Postnumret hittades inte – kontrollera det",
+        "eircode": "Eircoden hittades inte – kontrollera den",
+        "zip": "ZIP-koden hittades inte – kontrollera den",
+        "postalCode": "Postnumret hittades inte – kontrollera det"
+      },
+      "lookupDownBy": {
+        "postcode": "Kunde inte kontrollera postnumret",
+        "eircode": "Kunde inte kontrollera Eircoden",
+        "zip": "Kunde inte kontrollera ZIP-koden",
+        "postalCode": "Kunde inte kontrollera postnumret"
+      },
+      "addressNotFound": "Adressen hittades inte – kontrollera den",
+      "addressLookupDown": "Kunde inte kontrollera adressen",
+      "details": "Leveransuppgifter",
+      "detailsPrompt": "Leveransuppgifter…",
+      "deliveringAnyway": "Levereras ändå",
+      "phoneOrder": "telefonbeställning",
+      "edited": "ändrad",
+      "addressHeading": "Adress",
+      "customerHeading": "Kund",
+      "detailsMissing": "Uppgifter saknas"
+    },
+    "payTotal": "Betala {total}",
+    "tag": "LEVERANS",
+    "onItsWay": "På väg",
+    "onItsWayLine": "Din beställning är på väg!",
+    "deliveringTo": "LEVERERAS TILL",
+    "fullTime": "Full",
+    "settings": {
+      "title": "Leverans",
+      "switch": "Leverans",
+      "switchHelp": "Låt kunderna välja leverans förutom upphämtning.",
+      "distance": "Leveransavstånd",
+      "unit": "{unit, select, km {km} other {engelska mil}}",
+      "distanceHelp": "Fågelvägen från där du står och säljer. Att köra är oftast lite längre.",
+      "charge": "Leveransavgift",
+      "chargeHelp": "Skriv 0 för gratis leverans.",
+      "phoneChargeQ": "Annan avgift för telefonbeställningar?",
+      "phoneChargeQHelp": "För beställningar du tar i ”Ny beställning”.",
+      "phoneCharge": "Leveransavgift för telefonbeställningar",
+      "phoneChargeHelp": "Skriv 0 för gratis.",
+      "freeFrom": "Gratis leverans från",
+      "freeFromHelp": "Beställningar med mat för minst det här beloppet. Lämna tomt för att alltid ta betalt.",
+      "minimum": "Minsta beställning",
+      "minimumHelp": "Summa för maten före leveransavgiften. Lämna tomt för inget minimum.",
+      "takes": "Leveransen tar ungefär",
+      "mins": "{n} min",
+      "takesHelp": "Läggs till din kökstid för att ge leveranstiden.",
+      "maxPer30": "Max antal leveranser per 30 minuter",
+      "maxPer30Help": "Räknas per halvtimme (18:00, 18:30…), telefonbeställningar inräknade. Fulla halvtimmar erbjuds inte. Lämna tomt för ingen gräns.",
+      "cardWarning": "Leverans online kräver kortbetalningar. Tills dess gäller leverans bara telefonbeställningar.",
+      "setUpCard": "Konfigurera kortbetalningar",
+      "turnOffConfirm": "Du har fortfarande {n} öppna leveransbeställningar. Stänga av ändå?",
+      "turnOff": "Stäng av",
+      "cancel": "Avbryt",
+      "save": "Spara",
+      "saved": "Sparat",
+      "saveFailed": "Kunde inte spara. Försök igen.",
+      "invalid": "Kontrollera det här värdet.",
+      "eventOn": "På för det här evenemanget",
+      "eventOff": "Av för det här evenemanget",
+      "eventOffPickup": "Av för det här evenemanget. Upphämtning är fortfarande öppen.",
+      "stillOpen": "{n} leveransbeställningar är fortfarande öppna – de fortsätter som vanligt.",
+      "notInCountryYet": "Leverans är inte tillgänglig i ditt land än."
+    },
+    "card": {
+      "word": "LEVERANS",
+      "arrives": "framme ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "utanför området",
+      "notChecked": "inte kontrollerad",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "LEVERERA TILL",
+      "outForDelivery": "Ute för leverans",
+      "outToast": "Beställning #{id} {paidToo, select, yes {betald och ute för leverans} other {ute för leverans}}",
+      "undoneNotOut": "Ångrat — inte ute för leverans",
+      "markPaidAndOut": "Markera betald & ute för leverans",
+      "cashAndOut": "Kontant & ute för leverans",
+      "cardAndOut": "Kort & ute för leverans"
+    },
+    "ticket": {
+      "banner": "LEVERANS",
+      "readyDeliver": "Klar {ready} - Leverera ~{time}",
+      "note": "OBS: {note}",
+      "tel": "Tel {phone}"
+    },
+    "email": {
+      "tag": "LEVERANS",
+      "around": "Runt {time}",
+      "deliveringTo": "Levereras till {address}",
+      "onItsWaySubject": "Beställning #{id} är på väg — {truck}",
+      "onItsWayHeading": "Din beställning är på väg!",
+      "onItsWayTo": "Till {address}.",
+      "viewOrder": "Visa beställning",
+      "operatorTag": "LEVERANS",
+      "operatorTo": "Leverera till: {address}",
+      "operatorNote": "Meddelande: {note}",
+      "operatorTime": "Klar {ready} · Leverera ~{time}"
+    },
+    "timeChosen": "✓ Leveranstid: {time}",
+    "yourPostal": {
+      "postcode": "Ditt postnummer",
+      "eircode": "Din Eircode",
+      "zip": "Din ZIP-kod",
+      "postalCode": "Ditt postnummer"
+    },
+    "yourAddress": "Din adress",
+    "notFoundBy": {
+      "postcode": "Vi kunde inte hitta det postnumret.",
+      "eircode": "Vi kunde inte hitta den Eircoden.",
+      "zip": "Vi kunde inte hitta den ZIP-koden.",
+      "postalCode": "Vi kunde inte hitta det postnumret."
+    },
+    "notFoundAddress": "Vi kunde inte hitta den adressen. Kontrollera den och försök igen.",
+    "unavailableAddress": "Vi kan inte kontrollera adresser just nu. Försök igen snart.",
+    "outsideAddress": "Tyvärr levererar vi inte till den här adressen.",
+    "addressInside": "✓ Vi levererar till den här adressen.",
+    "townLabel": {
+      "area": "Ort",
+      "townOrArea": "Ort eller område",
+      "city": "Stad",
+      "suburb": "Stadsdel",
+      "townOrCity": "Ort eller stad",
+      "district": "Distrikt"
     }
   }
 }

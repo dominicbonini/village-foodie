@@ -13,5 +13,11 @@
   "backButton": "Ortga",
   "cancel": "Bekor qilish",
   "chooseRequired": "Majburiy variantlarni tanlang",
-  "apply": "Komboni qoʻllash · {amount}"
+  "apply": "Komboni qoʻllash · {amount}",
+  "slotProgress": "{n} tadan {x}",
+  "choosePick": "Tanlang: {n} tadan {i}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Kiritilgan",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

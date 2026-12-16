@@ -15,5 +15,6 @@
     "companyNumber": "Bedrijfsnr.",
     "registrationNumber": "Registratienr.",
     "taxNumber": "{label}-nr."
-  }
+  },
+  "delivery": "Bezorgkosten"
 }

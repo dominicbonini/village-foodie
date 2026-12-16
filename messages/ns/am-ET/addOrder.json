@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} ነፃ",
     "windowShort": "{start}–{end} · {cat} · {free} ነፃ፣ የሚያስፈልገው {share}",
     "kitchen": "ኩሽናዎ በአንድ ጊዜ እስከ {cap} ንጥሎች ያበስላል። በዚህ ጊዜ ውስጥ ({start}–{end}) አስቀድሞ {existing} ንጥሎችን እያበሰለ ነው፤ ይህ ትዕዛዝ ደግሞ {add} ተጨማሪ ይፈልጋል።",
-    "beforeOpen": "{cat} — ለክፍለ ጊዜው {slot} ዝግጁ እንዲሆን ዝግጅትዎ ከመከፈቱ በፊት ማብሰል መጀመር ያስፈልጋል።"
+    "beforeOpen": "{cat} — ለክፍለ ጊዜው {slot} ዝግጁ እንዲሆን ዝግጅትዎ ከመከፈቱ በፊት ማብሰል መጀመር ያስፈልጋል።",
+    "tooSoon": "{cat} — ለክፍለ ጊዜው {slot} ማብሰል ለመጀመር ጊዜው አልፏል።"
   }
 }

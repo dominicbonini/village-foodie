@@ -40,5 +40,18 @@
   "save": "Salvar combo",
   "emptyBody": "Crie um combo como “Combo do almoço — qualquer pizza + bebida + molho por {price}”",
   "manualHelp": "Este combo não aparece nos eventos a menos que você o ative na aba Agenda.",
-  "saving": "Salvando…"
+  "saving": "Salvando…",
+  "howMany": "Quantidade",
+  "slotPanelTitle": "Item {n} – o que o cliente pode escolher?",
+  "slotPanelHelp": "Marque uma categoria inteira ou abra para escolher subcategorias ou itens avulsos.",
+  "all": "todas",
+  "showsAs": "Aparece como: {label}",
+  "done": "Concluído",
+  "summary": "{n, plural, one {O cliente escolhe {count} item: {parts}} other {O cliente escolhe {count} itens: {parts}}}",
+  "summaryIncluded": "{n, plural, one {O cliente escolhe {count} item e o combo inclui mais {inc}: {parts} · Incluído: {included}} other {O cliente escolhe {count} itens e o combo inclui mais {inc}: {parts} · Incluído: {included}}}",
+  "summaryAllIncluded": "{n, plural, one {O combo inclui {count} item: {included}} other {O combo inclui {count} itens: {included}}}",
+  "items": "{n, plural, one {{count} item} other {{count} itens}}",
+  "close": "Fechar",
+  "fewer": "Menos",
+  "more": "Mais"
 }

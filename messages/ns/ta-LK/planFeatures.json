@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "டிஜிட்டல் விசுவாச முத்திரை அட்டைகள்"
+    },
+    "delivery": {
+      "name": "விநியோக ஆர்டர்கள்"
     }
   },
   "cardRegionOnline": "சாதாரண {region}",

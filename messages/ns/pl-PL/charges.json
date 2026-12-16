@@ -15,5 +15,6 @@
     "companyNumber": "Nr firmy",
     "registrationNumber": "Nr rejestrowy",
     "taxNumber": "Nr {label}"
-  }
+  },
+  "delivery": "Opłata za dostawę"
 }

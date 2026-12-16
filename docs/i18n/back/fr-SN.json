@@ -168,5 +168,12 @@
  "pricing.banner.bodyOnlyCard": "With {brand}, customers order ahead and pay on site, so you can take online orders without connecting a card processor at all. Prefer to take payment up front? Add online card payments any time. When your trial ends, <plan>{fallback}</plan> is {price} a month. We’ll be in touch before then to set up payment. No card to start, no contract, cancel anytime.",
  "landingNew.hero.pillSlots": "Collection slots",
  "landingNew.hero.subtitle": "Your customers order ahead and choose their collection time, and you stay in control, wherever you are.",
- "landingNew.does.subtitle": "Let your customers browse your menu, order in advance and choose the collection time that suits them. HatchGrab makes ordering easier for customers and helps food truck owners run service more calmly."
+ "landingNew.does.subtitle": "Let your customers browse your menu, order in advance and choose the collection time that suits them. HatchGrab makes ordering easier for customers and helps food truck owners run service more calmly.",
+ "errorsCustomer.delivery_unavailable": "Delivery is not available for this order. You can choose pickup.",
+ "delivery.pickup": "Pickup",
+ "delivery.sheetTitle": "Pickup or delivery",
+ "delivery.pickupInstead": "Choose pickup instead",
+ "delivery.phone.pickup": "Pickup",
+ "delivery.settings.switchHelp": "Let your customers choose delivery in addition to pickup.",
+ "delivery.settings.eventOffPickup": "Switched off for this event. Pickup stays open."
 }

@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Política de Privacidade
 
 **Última atualização:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Quando você faz um pedido pela página de pedidos de um food truck, coletamos e
 
 - O seu nome.
 - O seu endereço de e-mail, se você o informar, para que o food truck possa enviar a sua confirmação e avisar quando o seu pedido estiver pronto.
-- O seu número de telefone, se você o informar.
-- O seu pedido: os itens, as observações ou informações sobre alergias que você incluir, o horário de retirada e o valor.
+- O seu número de telefone, se você o informar. É necessário um número de telefone para um pedido com entrega.
+- Para um pedido com entrega: o seu endereço de entrega e qualquer observação para o entregador.
+- O seu pedido: os itens, as observações ou informações sobre alergias que você incluir, o horário de retirada ou de entrega e o valor.
 
 **Não vendemos esses dados, não os utilizamos para o nosso próprio marketing e não os compartilhamos com outros food trucks.** Nós os utilizamos apenas para prestar o serviço de pedidos ao food truck ao qual você fez o pedido.
 
 O food truck decide por quanto tempo guarda os seus dados e como entra em contato com você depois. As práticas de privacidade do próprio food truck se aplicam a isso. Se você não tiver certeza de qual é o food truck, entre em contato conosco pelo privacy@hatchgrab.com e nós indicaremos quem é.
 
 **Observações sobre alergias e restrições alimentares.** Nós as repassamos ao food truck junto com o seu pedido e não as utilizamos para nenhuma outra finalidade. Nós as removemos, junto com o seu nome e os seus dados de contato, 12 meses após o pedido (consulte a seção 7).
+
+**Endereços de entrega.** Para verificar se um food truck faz entregas no seu endereço, enviamos o código postal ou o endereço que você informar — e nenhum outro dado sobre você — a um serviço de consulta: o postcodes.io no Reino Unido e o Google nos demais países. Usamos a localização retornada apenas para verificar se você está dentro da área de entrega do food truck.
 
 **Informações sobre alérgenos.** Quando um food truck publica informações sobre alérgenos, exibimos o que o food truck confirmou. Não as verificamos de forma independente. Sempre informe diretamente o food truck sobre uma alergia grave.
 
@@ -133,6 +136,8 @@ Utilizamos um pequeno número de prestadores de serviços, cada um dos quais tra
 | Apple e Google | Entrega de notificações push no seu dispositivo | Estados Unidos |
 | Meta (WhatsApp) | Transmissão de mensagens de WhatsApp entre os seus clientes e o número da sua empresa | Estados Unidos |
 | Stripe | Recebimento de pagamentos dos seus clientes e repasse desses pagamentos a você | Estados Unidos |
+| postcodes.io (Ideal Postcodes) | Identificação da localização de um código postal, para verificar se um food truck faz entregas nesse local (somente o código postal) | Reino Unido / União Europeia |
+| Google (Geocoding) | Identificação da localização de um código postal ou endereço de entrega, fora do Reino Unido (somente o código postal ou o endereço) | Estados Unidos |
 | Anthropic (Claude) | Tradução das mensagens que você nos envia e ajuda na redação das nossas respostas | Estados Unidos |
 | Namecheap | Nossas caixas de e-mail | Estados Unidos |
 
@@ -140,7 +145,7 @@ Também podemos divulgar dados quando formos obrigados por lei, ou para estabele
 
 **Não vendemos dados pessoais e não os compartilhamos para fins de publicidade.**
 
-**Transferências internacionais.** Os dados da sua conta e os dados dos pedidos são armazenados e tratados no Reino Unido. Algumas atividades são realizadas fora dele: a extração de cardápios e as respostas automáticas do WhatsApp, que utilizam um serviço do Google nos Estados Unidos; a entrega de mensagens do WhatsApp, feita pela Meta nos Estados Unidos; os pagamentos, processados pela Stripe nos Estados Unidos; as notificações push, entregues pela Apple e pelo Google nos Estados Unidos; a tradução de mensagens e a redação de respostas, que utilizam a Anthropic nos Estados Unidos; e nossas caixas de e-mail, hospedadas pela Namecheap nos Estados Unidos. Quando os dados saem do Reino Unido, a transferência é amparada pelos regulamentos de adequação do Reino Unido ou pelo International Data Transfer Agreement (Acordo Internacional de Transferência de Dados) ou pelo Addendum (Adendo) e, quando a lei do seu país o exigir, por uma garantia reconhecida por essa lei. Você pode nos pedir detalhes sobre as garantias aplicáveis.
+**Transferências internacionais.** Os dados da sua conta e os dados dos pedidos são armazenados e tratados no Reino Unido. Algumas atividades são realizadas fora dele: a extração de cardápios, as respostas automáticas do WhatsApp e a verificação de endereços de entrega fora do Reino Unido, que utilizam serviços do Google nos Estados Unidos; a entrega de mensagens do WhatsApp, feita pela Meta nos Estados Unidos; os pagamentos, processados pela Stripe nos Estados Unidos; as notificações push, entregues pela Apple e pelo Google nos Estados Unidos; a tradução de mensagens e a redação de respostas, que utilizam a Anthropic nos Estados Unidos; e nossas caixas de e-mail, hospedadas pela Namecheap nos Estados Unidos. Quando os dados saem do Reino Unido, a transferência é amparada pelos regulamentos de adequação do Reino Unido ou pelo International Data Transfer Agreement (Acordo Internacional de Transferência de Dados) ou pelo Addendum (Adendo) e, quando a lei do seu país o exigir, por uma garantia reconhecida por essa lei. Você pode nos pedir detalhes sobre as garantias aplicáveis.
 
 À medida que o nosso serviço crescer, poderemos acrescentar prestadores, incluindo um provedor de SMS. Atualizaremos esta lista antes que eles comecem a tratar os seus dados.
 
@@ -149,7 +154,8 @@ Também podemos divulgar dados quando formos obrigados por lei, ou para estabele
 ## 7. Por quanto tempo guardamos os dados
 
 - **Contas de operadores:** enquanto a conta estiver ativa e por 12 meses após o seu encerramento.
-- **Registros de pedidos que contêm dados de clientes:** 12 meses; depois desse prazo, o nome, o e-mail e o telefone do cliente, bem como quaisquer observações no pedido (incluindo observações sobre alergias ou restrições alimentares), são removidos, e restam apenas dados anonimizados do pedido.
+- **Registros de pedidos que contêm dados de clientes:** 12 meses; depois desse prazo, o nome, o e-mail e o telefone do cliente, qualquer endereço de entrega e observação para o entregador, bem como quaisquer observações no pedido (incluindo observações sobre alergias ou restrições alimentares), são removidos, e restam apenas dados anonimizados do pedido.
+- **Localizações de entrega obtidas pelo Google** (fora do Reino Unido: a localização de um endereço de entrega e a sua distância até o food truck): excluídas no prazo de 30 dias após o pedido.
 - **Pedidos online com cartão não concluídos** (iniciados, mas nunca finalizados): excluídos no prazo de um dia após expirarem. Se ainda houver uma pré-autorização de pagamento com cartão, são excluídos no prazo de um dia após a liberação dessa pré-autorização.
 - **Mensagens de WhatsApp que os seus clientes enviam a um food truck e as nossas respostas automáticas:** 12 meses.
 - **Dados anonimizados de pedidos e vendas:** mantidos por tempo indeterminado, para que os food trucks conservem o seu histórico de vendas. Esses dados não podem ser associados a uma pessoa física.
@@ -180,7 +186,7 @@ A lei do país onde você mora pode lhe conferir esses direitos com outros nomes
 
 **Como fazer uma solicitação.** Envie um e-mail para privacy@hatchgrab.com. Verificaremos se a solicitação é legítima antes de atendê-la. Você pode pedir que outra pessoa faça a solicitação por você, e não trataremos você de forma diferente por ter feito uma. Responderemos no prazo de um mês, ou antes, se a lei do seu país o exigir. Se você fez um pedido a um food truck, podemos encaminhar a sua solicitação a esse food truck, porque é ele quem decide como os dados do seu pedido são utilizados. Se recusarmos uma solicitação, você pode nos pedir que a examinemos novamente respondendo à nossa resposta.
 
-**Exclusão da sua conta.** Os operadores podem solicitar a exclusão da conta pelo próprio aplicativo ou por e-mail para privacy@hatchgrab.com. Excluiremos a sua conta e os seus dados pessoais, exceto quando formos obrigados a manter registros por motivos contábeis ou legais. Quando a conta de um operador é excluída, também removemos os nomes, os dados de contato e as observações dos clientes dele dos pedidos que mantemos.
+**Exclusão da sua conta.** Os operadores podem solicitar a exclusão da conta pelo próprio aplicativo ou por e-mail para privacy@hatchgrab.com. Excluiremos a sua conta e os seus dados pessoais, exceto quando formos obrigados a manter registros por motivos contábeis ou legais. Quando a conta de um operador é excluída, também removemos os nomes, os dados de contato, os endereços de entrega e as observações dos clientes dele dos pedidos que mantemos.
 
 **E-mails de marketing.** Enviamos e-mails de marketing apenas quando a lei do país onde você mora o permite, o que, em alguns países, significa apenas com o seu consentimento. Todos eles informam quem os envia, incluem o nosso endereço postal e informam como deixar de recebê-los. Se você nos pedir para parar, nós pararemos, sem nenhum custo e no prazo de 10 dias úteis. Os e-mails sobre um pedido ou sobre a sua conta não são marketing. Se nós ou um food truck oferecermos atualizações de pedidos por mensagem de texto, você só as receberá se concordar em recebê-las, e poderá interrompê-las a qualquer momento.
 

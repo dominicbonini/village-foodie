@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · lliures: {free}",
     "windowShort": "{start}–{end} · {cat} · lliures: {free}, en calen {share}",
     "kitchen": "La teva cuina prepara fins a {cap} productes alhora. Entre les {start} i les {end} ja en prepara {existing}, i aquesta comanda en necessita {add} més.",
-    "beforeOpen": "{cat}: per a les {slot} s’hauria de començar a preparar abans que s’obri l’esdeveniment."
+    "beforeOpen": "{cat}: per a les {slot} s’hauria de començar a preparar abans que s’obri l’esdeveniment.",
+    "tooSoon": "Ja és massa tard per començar a preparar {cat} per a les {slot}."
   }
 }

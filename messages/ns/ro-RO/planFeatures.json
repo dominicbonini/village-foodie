@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Carduri digitale de fidelitate cu ștampile"
+    },
+    "delivery": {
+      "name": "Comenzi cu livrare"
     }
   },
   "cardRegionOnline": "{region} (standard)",

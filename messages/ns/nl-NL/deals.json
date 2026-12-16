@@ -13,5 +13,11 @@
   "backButton": "Terug",
   "cancel": "Annuleren",
   "chooseRequired": "Verplichte opties kiezen",
-  "apply": "Combideal toepassen · {amount}"
+  "apply": "Combideal toepassen · {amount}",
+  "slotProgress": "{x} van {n}",
+  "choosePick": "Kies {i} van {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Inbegrepen",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

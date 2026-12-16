@@ -586,7 +586,8 @@
       "companyNumber": "Fyrirtækjanr.",
       "registrationNumber": "Skráningarnr.",
       "taxNumber": "{label}-nr."
-    }
+    },
+    "delivery": "Heimsendingargjald"
   },
   "menuBadges": {
     "soldOut": "uppselt",
@@ -701,7 +702,18 @@
     "order_not_placed": "Því miður — ekki tókst að senda pöntunina. Engin greiðsla hefur verið tekin.",
     "truck_not_taking_orders": "Þessi matarvagn tekur ekki lengur við pöntunum. Engin greiðsla hefur verið tekin.",
     "category_closed_paying": "Því miður — flokknum {category} var lokað á meðan þú varst að greiða, svo ekki tókst að senda pöntunina. Engin greiðsla hefur verið tekin.",
-    "pay_at_hatch_unavailable": "Greiðsla við afhendingu er ekki í boði á netinu hjá þessum matarvagni eins og er. Greiddu með korti."
+    "pay_at_hatch_unavailable": "Greiðsla við afhendingu er ekki í boði á netinu hjá þessum matarvagni eins og er. Greiddu með korti.",
+    "deal_pick_invalid": "{deal}: sumir valkostir eru ekki í boði. Vinsamlegast veldu aftur.",
+    "delivery_unavailable": "Heimsending er ekki í boði fyrir þessa pöntun. Þú getur pantað og sótt.",
+    "delivery_outside": "Því miður sendum við ekki heim á póstnúmerið {postcode}.",
+    "delivery_not_found": "Við fundum ekki þetta póstnúmer.",
+    "delivery_lookup_down": "Við getum ekki athugað póstnúmer núna. Reyndu aftur fljótlega.",
+    "delivery_minimum": "Bættu við {amount} í viðbót fyrir heimsendingu",
+    "delivery_window_full": "Þessi heimsendingartími er fullur. Veldu annan tíma.",
+    "delivery_details": "Fylltu út heimilisfang og símanúmer.",
+    "delivery_outside_address": "Því miður sendum við ekki heim á þetta heimilisfang.",
+    "delivery_address_not_found": "Við fundum ekki þetta heimilisfang. Athugaðu það og reyndu aftur.",
+    "delivery_lookup_down_address": "Við getum ekki athugað heimilisföng núna. Reyndu aftur fljótlega."
   },
   "deals": {
     "back": "← Til baka",
@@ -718,7 +730,13 @@
     "backButton": "Til baka",
     "cancel": "Hætta við",
     "chooseRequired": "Veldu nauðsynlega valkosti",
-    "apply": "Nota tilboð · {amount}"
+    "apply": "Nota tilboð · {amount}",
+    "slotProgress": "{x} af {n}",
+    "choosePick": "Veldu {i} af {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Innifalið",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Hæ 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Bættu við heiti viðburðar} times {Bættu við upphafs- og lokatíma} end {Lokatími verður að vera eftir upphaf} van {Veldu bíl} date {Viðburðir búnir til hér gilda aðeins í dag} other {Athugaðu upplýsingar viðburðarins}}",
     "event_overlaps": "Þetta skarast við annan viðburð í dag.",
     "order_finished_edit": "Þessari pöntun er lokið, svo það er ekki hægt að breyta henni.",
-    "order_finished_cancel": "Þessari pöntun er lokið, svo það er ekki hægt að afpanta hana."
+    "order_finished_cancel": "Þessari pöntun er lokið, svo það er ekki hægt að afpanta hana.",
+    "deal_pick_invalid": "{deal}: sumir valkostir eru ekki í boði. Veldu aftur.",
+    "delivery_unavailable": "Heimsending er ekki virk fyrir þennan viðburð.",
+    "delivery_window_full": "Þessi hálftími er fullur af heimsendingum. Veldu annan tíma.",
+    "delivery_details": "Fylltu út nafn, símanúmer og heimilisfang og athugaðu póstnúmerið.",
+    "delivery_no_time": "Enginn heimsendingartími er eftir á þessum viðburði. Veldu tíma.",
+    "delivery_outside_address": "Þetta heimilisfang er utan heimsendingarsvæðisins þíns. Hakaðu við „Senda samt“ til að taka við pöntuninni.",
+    "delivery_address_not_found": "Heimilisfang fannst ekki. Athugaðu það eða hakaðu við „Senda samt“ til að taka við pöntuninni."
   },
   "kitchenModals": {
     "close": "Loka",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · laust: {free}",
       "windowShort": "{start}–{end} · {cat} · laust: {free}, þarf: {share}",
       "kitchen": "Eldhúsið þitt eldar að hámarki þennan fjölda vara í einu: {cap}. Milli {start} og {end} er það þegar að elda {existing} og þessi pöntun þarf {add} í viðbót.",
-      "beforeOpen": "{cat} fyrir {slot} þyrfti að fara í eldun áður en viðburðurinn þinn opnar."
+      "beforeOpen": "{cat} fyrir {slot} þyrfti að fara í eldun áður en viðburðurinn þinn opnar.",
+      "tooSoon": "Það er of seint að setja {cat} í eldun fyrir {slot}."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Vista tilboð",
     "emptyBody": "Búðu til samsett tilboð eins og „Hádegistilboð — hvaða pítsa sem er + drykkur + ídýfa á {price}“",
     "manualHelp": "Þetta tilboð birtist ekki á viðburðum nema þú virkir það í flipanum Dagskrá.",
-    "saving": "Vista…"
+    "saving": "Vista…",
+    "howMany": "Fjöldi",
+    "slotPanelTitle": "Hólf {n} – hvað geta viðskiptavinir valið?",
+    "slotPanelHelp": "Hakaðu við heilan flokk eða opnaðu hann til að velja undirflokka eða stakar vörur.",
+    "all": "allir",
+    "showsAs": "Birtist sem: {label}",
+    "done": "Lokið",
+    "summary": "{n, plural, one {Viðskiptavinir velja {count} vöru: {parts}} other {Viðskiptavinir velja {count} vörur: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Viðskiptavinir velja {count} vöru og tilboðið inniheldur {inc} til viðbótar: {parts} · Innifalið: {included}} other {Viðskiptavinir velja {count} vörur og tilboðið inniheldur {inc} til viðbótar: {parts} · Innifalið: {included}}}",
+    "summaryAllIncluded": "{n, plural, one {Tilboðið inniheldur {count} vöru: {included}} other {Tilboðið inniheldur {count} vörur: {included}}}",
+    "items": "{n, plural, one {{count} vara} other {{count} vörur}}",
+    "close": "Loka",
+    "fewer": "Færri",
+    "more": "Fleiri"
   },
   "eventTypes": {
     "title": "Viðburðategundir",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Veldu flokk",
       "itemAdded": "Vöru bætt við",
       "itemRemoved": "Vara fjarlægð",
-      "categoryOrderUpdated": "Röð flokka uppfærð"
+      "categoryOrderUpdated": "Röð flokka uppfærð",
+      "itemOrderUpdated": "Röð vara uppfærð"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# vara er ekki sýnileg} other {# vörur eru ekki sýnilegar}} viðskiptavinum",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Stafræn stimpilkort"
+      },
+      "delivery": {
+        "name": "Heimsendingarpantanir"
       }
     },
     "cardRegionOnline": "venjuleg {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Skjöl",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Heimsending",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Sjálfvirk svör við fyrirspurnum á WhatsApp um matseðilinn og dagskrána.",
       "messenger_instagram_replies": "Eins og sjálfvirk svör á WhatsApp, fyrir fyrirspurnir á Messenger og Instagram.",
       "sms_order_alerts": "Sendu viðskiptavinum SMS sjálfkrafa þegar pöntunin er tilbúin.",
-      "loyalty_stamp_cards": "Verðlaunaðu fastakúnna með stafrænum stimpilkortum — stimplum er safnað og þeir innleystir sjálfkrafa."
+      "loyalty_stamp_cards": "Verðlaunaðu fastakúnna með stafrænum stimpilkortum — stimplum er safnað og þeir innleystir sjálfkrafa.",
+      "delivery": "Sendu heim til viðskiptavina í nágrenninu. Þú velur fjarlægðina, heimsendingargjaldið og lágmarkspöntunina."
     },
     "metaTitle": "Verðleiðir og eiginleikar — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "„{quote}“"
+    }
+  },
+  "delivery": {
+    "pickup": "Afhending",
+    "orDelivery": "eða heimsending",
+    "delivery": "Heimsending",
+    "sheetTitle": "Afhending eða heimsending",
+    "yourPostcode": "Póstnúmerið þitt",
+    "check": "Athuga",
+    "checking": "Athuga…",
+    "done": "Lokið",
+    "available": "✓ Heimsending í boði",
+    "feeFreeFrom": "Heimsending {fee} · frítt frá {freeFrom}",
+    "fee": "Heimsending {fee}",
+    "freeDelivery": "Frí heimsending",
+    "minimum": "Lágmarkspöntun {amount}",
+    "cardPayment": "Kortagreiðsla",
+    "outside": "Því miður sendum við ekki heim á póstnúmerið {postcode}.",
+    "pickupInstead": "Panta og sækja í staðinn",
+    "notFound": "Við fundum ekki þetta póstnúmer.",
+    "unavailable": "Við getum ekki athugað póstnúmer núna. Reyndu aftur fljótlega.",
+    "noDeliveryToday": "Engin heimsending í dag.",
+    "addForMinimum": "Bættu við {amount} í viðbót fyrir heimsendingu",
+    "addForFree": "Bættu við {amount} í viðbót fyrir fría heimsendingu",
+    "switchToDelivery": "Skipta yfir í heimsendingu",
+    "food": "Matur",
+    "free": "Frítt",
+    "total": "Samtals",
+    "deliveryTime": "Heimsendingartími",
+    "asap": "Sem fyrst",
+    "around": "Um kl. {time}",
+    "chooseTime": "Velja tíma",
+    "orLater": "{time} eða síðar",
+    "deliveryAddress": "Heimilisfang fyrir heimsendingu",
+    "change": "Breyta",
+    "street": "Gata og húsnúmer",
+    "gbStreet": "Gata og heiti eða númer húss",
+    "flat": "Íbúð eða bygging",
+    "gbFlat": "Íbúð, bygging eða annað",
+    "optional": "valfrjálst",
+    "town": "Bær eða þorp",
+    "driverNote": "Skilaboð til bílstjórans",
+    "driverNotePlaceholder": "t.d. Hringdu bjöllunni við hliðardyrnar",
+    "phone": {
+      "pickup": "Afhending",
+      "delivery": "Heimsending",
+      "feeRow": "Heimsending {fee}",
+      "feeFree": "Heimsending frí",
+      "phone": "Símanúmer",
+      "postcode": "Póstnúmer",
+      "check": "Athuga",
+      "inArea": "✓ Innan svæðisins · {distance}",
+      "outside": "{distance} – utan svæðisins (radíus: {radius})",
+      "deliverAnyway": "Senda samt",
+      "notFound": "Póstnúmer fannst ekki – athugaðu það",
+      "lookupDown": "Ekki tókst að athuga póstnúmerið",
+      "street": "Gata og húsnúmer",
+      "flat": "Íbúð — valfrjálst",
+      "town": "Bær eða þorp",
+      "driverNote": "Skilaboð til bílstjórans",
+      "addEmailNotes": "+ Bæta við netfangi / athugasemdum",
+      "readyLine": "⚡ ~{n} mín. · heimsending um kl. {time}",
+      "windowFull": "Fullt",
+      "name": "Nafn viðskiptavinar",
+      "windowFullTitle": "Heimsendingarhálftíminn kl. {time} er fullur",
+      "windowFullLine": "{n, plural, one {# heimsending á} other {# heimsendingar eiga}} þegar að fara á þessum hálftíma.",
+      "windowFullConfirm": "Heimsendingarhálftíminn kl. {time} er fullur. Færa samt?",
+      "notFoundBy": {
+        "postcode": "Póstnúmer fannst ekki – athugaðu það",
+        "eircode": "Eircode-númer fannst ekki – athugaðu það",
+        "zip": "ZIP-póstnúmer fannst ekki – athugaðu það",
+        "postalCode": "Póstnúmer fannst ekki – athugaðu það"
+      },
+      "lookupDownBy": {
+        "postcode": "Ekki tókst að athuga póstnúmerið",
+        "eircode": "Ekki tókst að athuga Eircode-númerið",
+        "zip": "Ekki tókst að athuga ZIP-póstnúmerið",
+        "postalCode": "Ekki tókst að athuga póstnúmerið"
+      },
+      "addressNotFound": "Heimilisfang fannst ekki – athugaðu það",
+      "addressLookupDown": "Ekki tókst að athuga heimilisfangið",
+      "details": "Upplýsingar um heimsendingu",
+      "detailsPrompt": "Upplýsingar um heimsendingu…",
+      "deliveringAnyway": "Sent samt",
+      "phoneOrder": "símapöntun",
+      "edited": "breytt",
+      "addressHeading": "Heimilisfang",
+      "customerHeading": "Viðskiptavinur",
+      "detailsMissing": "Upplýsingar vantar"
+    },
+    "payTotal": "Greiða {total}",
+    "tag": "HEIMSENDING",
+    "onItsWay": "Á leiðinni",
+    "onItsWayLine": "Pöntunin þín er á leiðinni!",
+    "deliveringTo": "SENT TIL",
+    "fullTime": "Fullt",
+    "settings": {
+      "title": "Heimsending",
+      "switch": "Heimsending",
+      "switchHelp": "Leyfðu viðskiptavinum að velja heimsendingu auk afhendingar.",
+      "distance": "Fjarlægð heimsendinga",
+      "unit": "{unit, select, km {km} other {mílur}}",
+      "distanceHelp": "Í beinni loftlínu frá staðnum þar sem þú selur. Akstursleiðin er yfirleitt aðeins lengri.",
+      "charge": "Heimsendingargjald",
+      "chargeHelp": "Settu 0 fyrir fría heimsendingu.",
+      "phoneChargeQ": "Annað gjald fyrir símapantanir?",
+      "phoneChargeQHelp": "Fyrir pantanir sem þú tekur í „Bæta við pöntun“.",
+      "phoneCharge": "Gjald fyrir símapantanir",
+      "phoneChargeHelp": "Settu 0 fyrir frítt.",
+      "freeFrom": "Frí heimsending frá",
+      "freeFromHelp": "Pantanir með mat fyrir þessa upphæð eða meira. Skildu eftir autt til að rukka alltaf.",
+      "minimum": "Lágmarkspöntun",
+      "minimumHelp": "Upphæð fyrir mat fyrir heimsendingargjald. Skildu eftir autt ef engin lágmarkspöntun er.",
+      "takes": "Heimsending tekur um það bil",
+      "mins": "{n} mín.",
+      "takesHelp": "Bætist við eldhústímann þinn til að fá heimsendingartímann.",
+      "maxPer30": "Hámarksfjöldi heimsendinga á hverjar 30 mínútur",
+      "maxPer30Help": "Talið á hvern hálftíma (18:00, 18:30…), símapantanir meðtaldar. Fullir hálftímar eru ekki í boði. Skildu eftir autt fyrir ekkert hámark.",
+      "cardWarning": "Heimsending á netinu krefst kortagreiðslna. Þangað til er heimsending aðeins fyrir símapantanir.",
+      "setUpCard": "Setja upp kortagreiðslur",
+      "turnOffConfirm": "Þú ert enn með {n} opnar heimsendingarpantanir. Slökkva samt?",
+      "turnOff": "Slökkva",
+      "cancel": "Hætta við",
+      "save": "Vista",
+      "saved": "Vistað",
+      "saveFailed": "Ekki tókst að vista. Reyndu aftur.",
+      "invalid": "Athugaðu þetta gildi.",
+      "eventOn": "Kveikt fyrir þennan viðburð",
+      "eventOff": "Slökkt fyrir þennan viðburð",
+      "eventOffPickup": "Slökkt fyrir þennan viðburð. Afhending er áfram opin.",
+      "stillOpen": "Heimsendingarpantanir enn opnar: {n} – þær halda áfram.",
+      "notInCountryYet": "Heimsending er ekki enn í boði í þínu landi."
+    },
+    "card": {
+      "word": "HEIMSENDING",
+      "arrives": "kemur ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "utan svæðis",
+      "notChecked": "ekki athugað",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "SENDA TIL",
+      "outForDelivery": "Í heimsendingu",
+      "outToast": "Pöntun nr. {id} {paidToo, select, yes {greidd og í heimsendingu} other {í heimsendingu}}",
+      "undoneNotOut": "Afturkallað — ekki í heimsendingu",
+      "markPaidAndOut": "Merkja greitt og í heimsendingu",
+      "cashAndOut": "Reiðufé og í heimsendingu",
+      "cardAndOut": "Kort og í heimsendingu"
+    },
+    "ticket": {
+      "banner": "HEIMSENDING",
+      "readyDeliver": "Tilbúið {ready} - Senda ~{time}",
+      "note": "ATH: {note}",
+      "tel": "Sími {phone}"
+    },
+    "email": {
+      "tag": "HEIMSENDING",
+      "around": "Um kl. {time}",
+      "deliveringTo": "Sent til: {address}",
+      "onItsWaySubject": "Pöntun nr. {id} er á leiðinni — {truck}",
+      "onItsWayHeading": "Pöntunin þín er á leiðinni!",
+      "onItsWayTo": "Til: {address}.",
+      "viewOrder": "Skoða pöntun",
+      "operatorTag": "HEIMSENDING",
+      "operatorTo": "Senda til: {address}",
+      "operatorNote": "Athugasemd: {note}",
+      "operatorTime": "Tilbúið {ready} · Senda ~{time}"
+    },
+    "timeChosen": "✓ Heimsendingartími: {time}",
+    "yourPostal": {
+      "postcode": "Póstnúmerið þitt",
+      "eircode": "Eircode-númerið þitt",
+      "zip": "ZIP-póstnúmerið þitt",
+      "postalCode": "Póstnúmerið þitt"
+    },
+    "yourAddress": "Heimilisfangið þitt",
+    "notFoundBy": {
+      "postcode": "Við fundum ekki þetta póstnúmer.",
+      "eircode": "Við fundum ekki þetta Eircode-númer.",
+      "zip": "Við fundum ekki þetta ZIP-póstnúmer.",
+      "postalCode": "Við fundum ekki þetta póstnúmer."
+    },
+    "notFoundAddress": "Við fundum ekki þetta heimilisfang. Athugaðu það og reyndu aftur.",
+    "unavailableAddress": "Við getum ekki athugað heimilisföng núna. Reyndu aftur fljótlega.",
+    "outsideAddress": "Því miður sendum við ekki heim á þetta heimilisfang.",
+    "addressInside": "✓ Við sendum heim á þetta heimilisfang.",
+    "townLabel": {
+      "area": "Bær eða þorp",
+      "townOrArea": "Bær eða svæði",
+      "city": "Borg",
+      "suburb": "Hverfi",
+      "townOrCity": "Bær eða borg",
+      "district": "Hverfi"
     }
   }
 }

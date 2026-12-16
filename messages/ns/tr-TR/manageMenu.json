@@ -25,7 +25,8 @@
     "chooseCategory": "Bir kategori seçin",
     "itemAdded": "Ürün eklendi",
     "itemRemoved": "Ürün kaldırıldı",
-    "categoryOrderUpdated": "Kategori sırası güncellendi"
+    "categoryOrderUpdated": "Kategori sırası güncellendi",
+    "itemOrderUpdated": "Ürün sırası güncellendi"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# ürün} other {# ürün}} müşterilere görünmüyor",

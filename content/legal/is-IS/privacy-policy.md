@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Persónuverndarstefna
 
 **Síðast uppfært:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Við erum ábyrgðaraðili þeirra persónuupplýsinga sem lýst er í 3. og 5. 
 
 - Nafni þínu.
 - Netfangi þínu, ef þú gefur það upp, svo að matarvagninn geti sent þér staðfestingu og látið þig vita þegar pöntunin er tilbúin.
-- Símanúmeri þínu, ef þú gefur það upp.
-- Pöntuninni þinni: vörunum, athugasemdum eða upplýsingum um ofnæmi sem þú bætir við, afhendingartímanum og upphæðinni.
+- Símanúmeri þínu, ef þú gefur það upp. Símanúmer er nauðsynlegt fyrir pöntun með heimsendingu.
+- Fyrir pöntun með heimsendingu: heimilisfanginu sem senda á til og athugasemdum til bílstjórans, ef einhverjar eru.
+- Pöntuninni þinni: vörunum, athugasemdum eða upplýsingum um ofnæmi sem þú bætir við, afhendingar- eða heimsendingartímanum og upphæðinni.
 
 **Við seljum ekki þessar upplýsingar, notum þær ekki í okkar eigin markaðssetningu og deilum þeim ekki með öðrum matarvögnum.** Við notum þær eingöngu til að veita matarvagninum sem þú pantaðir hjá pöntunarþjónustuna.
 
 Matarvagninn ákveður hversu lengi upplýsingar þínar eru geymdar og hvernig hann hefur samband við þig síðar. Um það gilda hans eigin persónuverndarvenjur. Ef þú ert ekki viss um hvaða matarvagn á í hlut skaltu hafa samband við okkur á privacy@hatchgrab.com og við vísum þér á hann.
 
 **Athugasemdir um ofnæmi og mataræði.** Við komum þeim áleiðis til matarvagnsins ásamt pöntuninni þinni og notum þær ekki í neinum öðrum tilgangi. Við eyðum þeim, ásamt nafni þínu og samskiptaupplýsingum, 12 mánuðum eftir pöntunina (sjá 7. kafla).
+
+**Heimilisföng fyrir heimsendingu.** Til að kanna hvort matarvagn sendi heim til þín sendum við póstnúmerið eða heimilisfangið sem þú slærð inn — og ekkert annað um þig — til leitarþjónustu: postcodes.io í Bretlandi, Google annars staðar. Við notum staðsetninguna sem hún skilar eingöngu til að finna út hvort þú sért innan heimsendingarsvæðis matarvagnsins.
 
 **Upplýsingar um ofnæmisvalda.** Þegar matarvagn birtir upplýsingar um ofnæmisvalda sýnum við það sem matarvagninn hefur staðfest. Við sannreynum þær ekki sjálfstætt. Láttu matarvagninn alltaf vita beint ef þú ert með alvarlegt ofnæmi.
 
@@ -133,6 +136,8 @@ Við notum fáa þjónustuveitendur og vinnur hver þeirra upplýsingar eingöng
 | Apple og Google | Afhending tilkynninga í tækið þitt | Bandaríkin |
 | Meta (WhatsApp) | Flutningur WhatsApp-skilaboða milli viðskiptavina þinna og símanúmers fyrirtækisins | Bandaríkin |
 | Stripe | Tekur við greiðslum frá viðskiptavinum þínum og greiðir þær áfram til þín | Bandaríkin |
+| postcodes.io (Ideal Postcodes) | Finnur staðsetningu póstnúmers, til að kanna hvort matarvagn sendi þangað (aðeins póstnúmerið) | Bretland / Evrópusambandið |
+| Google (Geocoding) | Finnur staðsetningu póstnúmers eða heimilisfangs fyrir heimsendingu, utan Bretlands (aðeins póstnúmerið eða heimilisfangið) | Bandaríkin |
 | Anthropic (Claude) | Þýðir skilaboð sem þú sendir okkur og hjálpar við að semja drög að svörum okkar | Bandaríkin |
 | Namecheap | Tölvupósthólfin okkar | Bandaríkin |
 
@@ -140,7 +145,7 @@ Við kunnum einnig að veita upplýsingar þegar okkur ber skylda til þess samk
 
 **Við seljum ekki persónuupplýsingar og deilum þeim ekki í auglýsingaskyni.**
 
-**Flutningur milli landa.** Upplýsingar um aðgang þinn og pantanir eru geymdar og unnar í Bretlandi. Sumt er meðhöndlað utan þess: lestur matseðla og sjálfvirk svör á WhatsApp, sem nota þjónustu Google í Bandaríkjunum; afhending WhatsApp-skilaboða, sem Meta annast í Bandaríkjunum; greiðslur, sem Stripe annast í Bandaríkjunum; tilkynningar, sem Apple og Google afhenda í Bandaríkjunum; þýðing skilaboða og gerð draga að svörum, sem nota Anthropic í Bandaríkjunum; og tölvupósthólfin okkar, sem Namecheap hýsir í Bandaríkjunum. Þegar upplýsingar fara frá Bretlandi byggist flutningurinn á breskum reglum um fullnægjandi vernd (UK adequacy regulations) eða á International Data Transfer Agreement eða Addendum og, þar sem lög lands þíns krefjast þess, á verndarráðstöfun sem þau lög viðurkenna. Þú getur óskað eftir upplýsingum frá okkur um þær verndarráðstafanir sem eiga við.
+**Flutningur milli landa.** Upplýsingar um aðgang þinn og pantanir eru geymdar og unnar í Bretlandi. Sumt er meðhöndlað utan þess: lestur matseðla, sjálfvirk svör á WhatsApp og athugun heimsendingarheimilisfanga utan Bretlands, sem nota þjónustur Google í Bandaríkjunum; afhending WhatsApp-skilaboða, sem Meta annast í Bandaríkjunum; greiðslur, sem Stripe annast í Bandaríkjunum; tilkynningar, sem Apple og Google afhenda í Bandaríkjunum; þýðing skilaboða og gerð draga að svörum, sem nota Anthropic í Bandaríkjunum; og tölvupósthólfin okkar, sem Namecheap hýsir í Bandaríkjunum. Þegar upplýsingar fara frá Bretlandi byggist flutningurinn á breskum reglum um fullnægjandi vernd (UK adequacy regulations) eða á International Data Transfer Agreement eða Addendum og, þar sem lög lands þíns krefjast þess, á verndarráðstöfun sem þau lög viðurkenna. Þú getur óskað eftir upplýsingum frá okkur um þær verndarráðstafanir sem eiga við.
 
 Eftir því sem þjónusta okkar vex kunnum við að bæta við veitendum, þar á meðal SMS-veitanda. Við munum uppfæra þennan lista áður en þeir hefja vinnslu upplýsinga þinna.
 
@@ -149,7 +154,8 @@ Eftir því sem þjónusta okkar vex kunnum við að bæta við veitendum, þar 
 ## 7. Hversu lengi við geymum upplýsingar
 
 - **Aðgangar rekstraraðila:** á meðan aðgangurinn er virkur og í 12 mánuði eftir að honum er lokað.
-- **Pöntunarskrár með upplýsingum um viðskiptavini:** 12 mánuðir, en að þeim tíma liðnum er nafn, netfang og símanúmer viðskiptavinarins, ásamt athugasemdum við pöntunina (þar á meðal athugasemdum um ofnæmi eða mataræði), fjarlægt og aðeins ópersónugreinanleg pöntunargögn eru eftir.
+- **Pöntunarskrár með upplýsingum um viðskiptavini:** 12 mánuðir, en að þeim tíma liðnum er nafn, netfang og símanúmer viðskiptavinarins, heimsendingarheimilisfang og athugasemd til bílstjóra, ef við á, ásamt athugasemdum við pöntunina (þar á meðal athugasemdum um ofnæmi eða mataræði), fjarlægt og aðeins ópersónugreinanleg pöntunargögn eru eftir.
+- **Staðsetningar fyrir heimsendingu sem fundnar eru með Google** (utan Bretlands: staðsetning heimsendingarheimilisfangs og fjarlægð þess frá matarvagninum): eytt innan 30 daga frá pöntuninni.
 - **Ókláraðar kortapantanir á netinu** (hafnar en aldrei lagðar inn): eytt innan sólarhrings frá því að þær renna út. Ef kortagreiðsla var enn tekin frá er þeim eytt innan sólarhrings frá því að fráteknu fjárhæðinni er sleppt.
 - **WhatsApp-skilaboð sem viðskiptavinir þínir senda matarvagni og sjálfvirk svör okkar:** 12 mánuðir.
 - **Ópersónugreinanleg pöntunar- og sölugögn:** geymd ótímabundið svo að matarvagnar haldi söluferli sínum. Ekki er hægt að rekja þessi gögn aftur til einstaklings.
@@ -180,7 +186,7 @@ Lögin þar sem þú býrð kunna að veita þér þessi réttindi undir öðrum
 
 **Að leggja fram beiðni.** Sendu tölvupóst á privacy@hatchgrab.com. Við göngum úr skugga um að beiðnin sé ósvikin áður en við bregðumst við henni. Þú getur falið öðrum að leggja fram beiðnina fyrir þína hönd og við mismunum þér ekki fyrir að leggja fram beiðni. Við svörum innan eins mánaðar, eða fyrr ef lög lands þíns krefjast þess. Ef þú pantaðir frá matarvagni kunnum við að framsenda beiðni þína til þess matarvagns, því hann ákveður hvernig upplýsingar um pöntun þína eru notaðar. Ef við höfnum beiðni getur þú beðið okkur að endurskoða hana með því að svara svari okkar.
 
-**Eyðing aðgangs.** Rekstraraðilar geta óskað eftir eyðingu aðgangs í smáforritinu eða með tölvupósti á privacy@hatchgrab.com. Við eyðum aðganginum þínum og persónuupplýsingum, nema þar sem okkur ber að varðveita gögn af bókhalds- eða lagalegum ástæðum. Þegar aðgangi rekstraraðila er eytt fjarlægjum við einnig nöfn, samskiptaupplýsingar og athugasemdir viðskiptavina hans úr þeim pöntunum sem við varðveitum.
+**Eyðing aðgangs.** Rekstraraðilar geta óskað eftir eyðingu aðgangs í smáforritinu eða með tölvupósti á privacy@hatchgrab.com. Við eyðum aðganginum þínum og persónuupplýsingum, nema þar sem okkur ber að varðveita gögn af bókhalds- eða lagalegum ástæðum. Þegar aðgangi rekstraraðila er eytt fjarlægjum við einnig nöfn, samskiptaupplýsingar, heimsendingarheimilisföng og athugasemdir viðskiptavina hans úr þeim pöntunum sem við varðveitum.
 
 **Markaðspóstur.** Við sendum markaðspóst aðeins þar sem lögin þar sem þú býrð heimila það, sem í sumum löndum þýðir aðeins með samþykki þínu. Í hverjum þeirra kemur fram frá hverjum hann er, póstfang okkar og hvernig þú getur afþakkað frekari sendingar. Ef þú biður okkur að hætta gerum við það, þér að kostnaðarlausu og innan 10 virkra daga. Tölvupóstur um pöntun eða aðganginn þinn telst ekki markaðsefni. Ef við eða matarvagn bjóðum upp á tilkynningar um stöðu pantana með smáskilaboðum færðu þær aðeins ef þú samþykkir það og þú getur stöðvað þær hvenær sem er.
 

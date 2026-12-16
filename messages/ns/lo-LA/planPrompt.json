@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "ເອກະສານ",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "ການສົ່ງອາຫານ",
+      "many": "no"
     }
   }
 }

@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Թվային կնիքների քարտեր հավատարիմ հաճախորդների համար"
+    },
+    "delivery": {
+      "name": "Առաքման պատվերներ"
     }
   },
   "cardRegionOnline": "ստանդարտ՝ {region}",

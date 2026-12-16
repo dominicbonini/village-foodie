@@ -586,7 +586,8 @@
       "companyNumber": "Núm. d’empresa",
       "registrationNumber": "Núm. de registre",
       "taxNumber": "Núm. {label}"
-    }
+    },
+    "delivery": "Cost d’enviament"
   },
   "menuBadges": {
     "soldOut": "esgotat",
@@ -701,7 +702,18 @@
     "order_not_placed": "Ho sentim: no hem pogut fer la teva comanda. No s’ha cobrat res.",
     "truck_not_taking_orders": "Aquest food truck ja no accepta comandes. No s’ha cobrat res.",
     "category_closed_paying": "Ho sentim: mentre pagaves s’ha tancat la categoria {category}, així que no hem pogut fer la teva comanda. No s’ha cobrat res.",
-    "pay_at_hatch_unavailable": "Ara mateix aquest food truck no accepta comandes en línia amb «Paga en recollir». Paga amb targeta."
+    "pay_at_hatch_unavailable": "Ara mateix aquest food truck no accepta comandes en línia amb «Paga en recollir». Paga amb targeta.",
+    "deal_pick_invalid": "{deal}: algunes opcions no estan disponibles. Torna a triar, si us plau.",
+    "delivery_unavailable": "L’enviament a domicili no està disponible per a aquesta comanda. Pots demanar per recollir.",
+    "delivery_outside": "Ho sentim, no fem enviaments al codi postal {postcode}.",
+    "delivery_not_found": "No hem trobat aquest codi postal.",
+    "delivery_lookup_down": "Ara mateix no podem comprovar els codis postals. Torna-ho a provar d’aquí a una estona.",
+    "delivery_minimum": "Afegeix {amount} més per a l’enviament a domicili",
+    "delivery_window_full": "Aquesta hora de lliurament és completa. Tria una altra hora.",
+    "delivery_details": "Omple la teva adreça i el teu número de telèfon.",
+    "delivery_outside_address": "Ho sentim, no fem enviaments a aquesta adreça.",
+    "delivery_address_not_found": "No hem trobat aquesta adreça. Comprova-la i torna-ho a provar.",
+    "delivery_lookup_down_address": "Ara mateix no podem comprovar adreces. Torna-ho a provar d’aquí a una estona."
   },
   "deals": {
     "back": "← Enrere",
@@ -718,7 +730,13 @@
     "backButton": "Enrere",
     "cancel": "Cancel·la",
     "chooseRequired": "Tria les opcions obligatòries",
-    "apply": "Aplica el menú · {amount}"
+    "apply": "Aplica el menú · {amount}",
+    "slotProgress": "{x} de {n}",
+    "choosePick": "Tria {i} de {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Inclòs",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Hola 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Afegeix un nom per a l’esdeveniment} times {Afegeix una hora d’inici i una de final} end {L’hora de final ha de ser posterior a la d’inici} van {Tria un vehicle} date {Els esdeveniments que es creen aquí només són per a avui} other {Revisa els detalls de l’esdeveniment}}",
     "event_overlaps": "Se solapa amb un altre esdeveniment d’avui.",
     "order_finished_edit": "Aquesta comanda està finalitzada, així que no es pot modificar.",
-    "order_finished_cancel": "Aquesta comanda està finalitzada, així que no es pot cancel·lar."
+    "order_finished_cancel": "Aquesta comanda està finalitzada, així que no es pot cancel·lar.",
+    "deal_pick_invalid": "{deal}: algunes opcions no estan disponibles. Torna a triar.",
+    "delivery_unavailable": "L’enviament a domicili no està activat en aquest esdeveniment.",
+    "delivery_window_full": "Aquesta mitja hora és completa per a lliuraments. Tria una altra hora.",
+    "delivery_details": "Afegeix el nom, el número de telèfon i l’adreça, i comprova el codi postal.",
+    "delivery_no_time": "No queda cap hora de lliurament en aquest esdeveniment. Tria una hora.",
+    "delivery_outside_address": "Aquesta adreça és fora de la teva zona de lliurament. Marca «Lliura igualment» per acceptar la comanda.",
+    "delivery_address_not_found": "No s’ha trobat l’adreça. Comprova-la o marca «Lliura igualment» per acceptar la comanda."
   },
   "kitchenModals": {
     "close": "Tanca",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · lliures: {free}",
       "windowShort": "{start}–{end} · {cat} · lliures: {free}, en calen {share}",
       "kitchen": "La teva cuina prepara fins a {cap} productes alhora. Entre les {start} i les {end} ja en prepara {existing}, i aquesta comanda en necessita {add} més.",
-      "beforeOpen": "{cat}: per a les {slot} s’hauria de començar a preparar abans que s’obri l’esdeveniment."
+      "beforeOpen": "{cat}: per a les {slot} s’hauria de començar a preparar abans que s’obri l’esdeveniment.",
+      "tooSoon": "Ja és massa tard per començar a preparar {cat} per a les {slot}."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Desa el menú",
     "emptyBody": "Crea un menú com «Menú de migdia: qualsevol pizza + beguda + salsa per {price}»",
     "manualHelp": "Aquest menú no apareixerà als esdeveniments si no l’actives a la pestanya «Calendari».",
-    "saving": "S’està desant…"
+    "saving": "S’està desant…",
+    "howMany": "Quantitat",
+    "slotPanelTitle": "Apartat {n} – què poden triar els clients?",
+    "slotPanelHelp": "Marca una categoria sencera, o obre-la per triar subcategories o productes concrets.",
+    "all": "totes",
+    "showsAs": "Es mostra com: {label}",
+    "done": "Fet",
+    "summary": "{n, plural, one {Els clients trien {count} producte: {parts}} other {Els clients trien {count} productes: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Els clients trien {count} producte i el menú n’inclou {inc} més: {parts} · Inclòs: {included}} other {Els clients trien {count} productes i el menú n’inclou {inc} més: {parts} · Inclòs: {included}}}",
+    "summaryAllIncluded": "{n, plural, one {El menú inclou {count} producte: {included}} other {El menú inclou {count} productes: {included}}}",
+    "items": "{n, plural, one {{count} producte} other {{count} productes}}",
+    "close": "Tanca",
+    "fewer": "Menys",
+    "more": "Més"
   },
   "eventTypes": {
     "title": "Tipus d’esdeveniment",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Tria una categoria",
       "itemAdded": "Producte afegit",
       "itemRemoved": "Producte eliminat",
-      "categoryOrderUpdated": "Ordre de les categories actualitzat"
+      "categoryOrderUpdated": "Ordre de les categories actualitzat",
+      "itemOrderUpdated": "Ordre dels productes actualitzat"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# producte no és visible} other {# productes no són visibles}} per als clients",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Targetes de fidelització digitals amb segells"
+      },
+      "delivery": {
+        "name": "Comandes a domicili"
       }
     },
     "cardRegionOnline": "{region} estàndard",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Els documents",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Les comandes a domicili",
+        "many": "yes"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Respon automàticament les consultes de WhatsApp sobre la teva carta i el teu calendari.",
       "messenger_instagram_replies": "Com les respostes automàtiques de WhatsApp, per a les consultes de Messenger i Instagram.",
       "sms_order_alerts": "Envia automàticament un SMS als clients quan la comanda és a punt.",
-      "loyalty_stamp_cards": "Premia els clients habituals amb targetes de segells digitals, que s’acumulen i es bescanvien automàticament."
+      "loyalty_stamp_cards": "Premia els clients habituals amb targetes de segells digitals, que s’acumulen i es bescanvien automàticament.",
+      "delivery": "Porta les comandes als clients de la zona. Tu tries la distància, el cost d’enviament i la comanda mínima."
     },
     "metaTitle": "Plans i funcions comparats — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "«{quote}»"
+    }
+  },
+  "delivery": {
+    "pickup": "Recollida",
+    "orDelivery": "o a domicili",
+    "delivery": "A domicili",
+    "sheetTitle": "Recollida o a domicili",
+    "yourPostcode": "El teu codi postal",
+    "check": "Comprova",
+    "checking": "S’està comprovant…",
+    "done": "Fet",
+    "available": "✓ Enviament a domicili disponible",
+    "feeFreeFrom": "Enviament {fee} · gratuït a partir de {freeFrom}",
+    "fee": "Enviament {fee}",
+    "freeDelivery": "Enviament gratuït",
+    "minimum": "Comanda mínima {amount}",
+    "cardPayment": "Pagament amb targeta",
+    "outside": "Ho sentim, no fem enviaments al codi postal {postcode}.",
+    "pickupInstead": "Demana per recollir",
+    "notFound": "No hem trobat aquest codi postal.",
+    "unavailable": "Ara mateix no podem comprovar els codis postals. Torna-ho a provar d’aquí a una estona.",
+    "noDeliveryToday": "Avui no hi ha enviament a domicili.",
+    "addForMinimum": "Afegeix {amount} més per a l’enviament a domicili",
+    "addForFree": "Afegeix {amount} més per tenir l’enviament gratuït",
+    "switchToDelivery": "Canvia a domicili",
+    "food": "Menjar",
+    "free": "Gratuït",
+    "total": "Total",
+    "deliveryTime": "Hora de lliurament",
+    "asap": "Com més aviat millor",
+    "around": "Cap a les {time}",
+    "chooseTime": "Tria l’hora",
+    "orLater": "{time} o més tard",
+    "deliveryAddress": "Adreça de lliurament",
+    "change": "Canvia",
+    "street": "Carrer i número",
+    "gbStreet": "Carrer i nom o número de la casa",
+    "flat": "Pis o edifici",
+    "gbFlat": "Pis, edifici o altres",
+    "optional": "opcional",
+    "town": "Poble o ciutat",
+    "driverNote": "Nota per al repartidor",
+    "driverNotePlaceholder": "p. ex. Truca al timbre del costat",
+    "phone": {
+      "pickup": "Recollida",
+      "delivery": "A domicili",
+      "feeRow": "Enviament {fee}",
+      "feeFree": "Enviament gratuït",
+      "phone": "Número de telèfon",
+      "postcode": "Codi postal",
+      "check": "Comprova",
+      "inArea": "✓ Dins la teva zona · {distance}",
+      "outside": "{distance} – fora de la teva zona de {radius}",
+      "deliverAnyway": "Lliura igualment",
+      "notFound": "No s’ha trobat el codi postal – comprova’l",
+      "lookupDown": "No s’ha pogut comprovar el codi postal",
+      "street": "Carrer i número",
+      "flat": "Pis — opcional",
+      "town": "Poble o ciutat",
+      "driverNote": "Nota per al repartidor",
+      "addEmailNotes": "+ Afegeix correu electrònic / notes",
+      "readyLine": "⚡ ~{n} min · lliurament cap a les {time}",
+      "windowFull": "Completa",
+      "name": "Nom del client",
+      "windowFullTitle": "Mitja hora de lliurament completa a les {time}",
+      "windowFullLine": "{n, plural, one {Ja hi ha # lliurament previst} many {Ja hi ha # lliuraments previstos} other {Ja hi ha # lliuraments previstos}} en aquesta mitja hora.",
+      "windowFullConfirm": "La mitja hora de lliurament de les {time} és completa. La vols moure igualment?",
+      "notFoundBy": {
+        "postcode": "No s’ha trobat el codi postal – comprova’l",
+        "eircode": "No s’ha trobat l’Eircode – comprova’l",
+        "zip": "No s’ha trobat el codi postal (ZIP) – comprova’l",
+        "postalCode": "No s’ha trobat el codi postal – comprova’l"
+      },
+      "lookupDownBy": {
+        "postcode": "No s’ha pogut comprovar el codi postal",
+        "eircode": "No s’ha pogut comprovar l’Eircode",
+        "zip": "No s’ha pogut comprovar el codi postal (ZIP)",
+        "postalCode": "No s’ha pogut comprovar el codi postal"
+      },
+      "addressNotFound": "No s’ha trobat l’adreça – comprova-la",
+      "addressLookupDown": "No s’ha pogut comprovar l’adreça",
+      "details": "Dades de lliurament",
+      "detailsPrompt": "Dades de lliurament…",
+      "deliveringAnyway": "Es lliura igualment",
+      "phoneOrder": "comanda per telèfon",
+      "edited": "editat",
+      "addressHeading": "Adreça",
+      "customerHeading": "Client",
+      "detailsMissing": "Falten dades"
+    },
+    "payTotal": "Paga {total}",
+    "tag": "A DOMICILI",
+    "onItsWay": "De camí",
+    "onItsWayLine": "La teva comanda és de camí!",
+    "deliveringTo": "LLIURAMENT A",
+    "fullTime": "Completa",
+    "settings": {
+      "title": "Enviament a domicili",
+      "switch": "Enviament a domicili",
+      "switchHelp": "Deixa que els clients triïn l’enviament a domicili a més de la recollida.",
+      "distance": "Distància de lliurament",
+      "unit": "{unit, select, km {km} other {milles}}",
+      "distanceHelp": "En línia recta des d’on treballes. En cotxe sol ser una mica més.",
+      "charge": "Cost d’enviament",
+      "chargeHelp": "Posa 0 per a l’enviament gratuït.",
+      "phoneChargeQ": "Cost diferent per a les comandes per telèfon?",
+      "phoneChargeQHelp": "Per a les comandes que prens a «Afegeix comanda».",
+      "phoneCharge": "Cost per a comandes per telèfon",
+      "phoneChargeHelp": "Posa 0 perquè sigui gratuït.",
+      "freeFrom": "Enviament gratuït a partir de",
+      "freeFromHelp": "Comandes de menjar d’aquest import o més. Deixa-ho buit per cobrar sempre l’enviament.",
+      "minimum": "Comanda mínima",
+      "minimumHelp": "Total del menjar abans del cost d’enviament. Deixa-ho buit per no posar mínim.",
+      "takes": "El lliurament triga uns",
+      "mins": "{n} min",
+      "takesHelp": "Se suma al temps de cuina per calcular l’hora de lliurament.",
+      "maxPer30": "Màxim de lliuraments cada 30 minuts",
+      "maxPer30Help": "Es compta per mitja hora (18:00, 18:30…), incloses les comandes per telèfon. Les mitges hores completes no s’ofereixen. Deixa-ho buit per no posar límit.",
+      "cardWarning": "L’enviament a domicili en línia necessita pagaments amb targeta. Mentrestant, l’enviament a domicili és només per a comandes per telèfon.",
+      "setUpCard": "Configura els pagaments amb targeta",
+      "turnOffConfirm": "Encara tens {n} comandes a domicili obertes. Vols desactivar-ho igualment?",
+      "turnOff": "Desactiva",
+      "cancel": "Cancel·la",
+      "save": "Desa",
+      "saved": "Desat",
+      "saveFailed": "No s’ha pogut desar. Torna-ho a provar.",
+      "invalid": "Comprova aquest valor.",
+      "eventOn": "Activat en aquest esdeveniment",
+      "eventOff": "Desactivat en aquest esdeveniment",
+      "eventOffPickup": "Desactivat en aquest esdeveniment. La recollida continua oberta.",
+      "stillOpen": "{n} comandes a domicili encara obertes – continuen.",
+      "notInCountryYet": "L’enviament a domicili encara no està disponible al teu país."
+    },
+    "card": {
+      "word": "A DOMICILI",
+      "arrives": "arriba ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "fora de zona",
+      "notChecked": "sense comprovar",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "LLIURAR A",
+      "outForDelivery": "En repartiment",
+      "outToast": "Comanda #{id} {paidToo, select, yes {pagada i en repartiment} other {en repartiment}}",
+      "undoneNotOut": "Desfet — la comanda no és en repartiment",
+      "markPaidAndOut": "Marca com a pagada i en repartiment",
+      "cashAndOut": "Efectiu i en repartiment",
+      "cardAndOut": "Targeta i en repartiment"
+    },
+    "ticket": {
+      "banner": "A DOMICILI",
+      "readyDeliver": "A punt {ready} - Lliurar ~{time}",
+      "note": "NOTA: {note}",
+      "tel": "Tel. {phone}"
+    },
+    "email": {
+      "tag": "A DOMICILI",
+      "around": "Cap a les {time}",
+      "deliveringTo": "Lliurament a {address}",
+      "onItsWaySubject": "La comanda #{id} és de camí — {truck}",
+      "onItsWayHeading": "La teva comanda és de camí!",
+      "onItsWayTo": "Adreça: {address}.",
+      "viewOrder": "Mostra la comanda",
+      "operatorTag": "A DOMICILI",
+      "operatorTo": "Lliurar a: {address}",
+      "operatorNote": "Nota: {note}",
+      "operatorTime": "A punt {ready} · Lliurar ~{time}"
+    },
+    "timeChosen": "✓ Hora de lliurament: {time}",
+    "yourPostal": {
+      "postcode": "El teu codi postal",
+      "eircode": "El teu Eircode",
+      "zip": "El teu codi postal (ZIP)",
+      "postalCode": "El teu codi postal"
+    },
+    "yourAddress": "La teva adreça",
+    "notFoundBy": {
+      "postcode": "No hem trobat aquest codi postal.",
+      "eircode": "No hem trobat aquest Eircode.",
+      "zip": "No hem trobat aquest codi postal (ZIP).",
+      "postalCode": "No hem trobat aquest codi postal."
+    },
+    "notFoundAddress": "No hem trobat aquesta adreça. Comprova-la i torna-ho a provar.",
+    "unavailableAddress": "Ara mateix no podem comprovar adreces. Torna-ho a provar d’aquí a una estona.",
+    "outsideAddress": "Ho sentim, no fem enviaments a aquesta adreça.",
+    "addressInside": "✓ Fem enviaments a aquesta adreça.",
+    "townLabel": {
+      "area": "Poble o ciutat",
+      "townOrArea": "Població o zona",
+      "city": "Ciutat",
+      "suburb": "Barri",
+      "townOrCity": "Població o ciutat",
+      "district": "Districte"
     }
   }
 }

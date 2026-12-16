@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "WhatsApp avtojavoblari: menyu va jadvalingiz haqidagi soʻrovlarga avtomatik javob.",
     "messenger_instagram_replies": "WhatsApp avtojavoblari kabi, faqat Messenger va Instagram soʻrovlari uchun.",
     "sms_order_alerts": "Buyurtma tayyor boʻlganda mijozlarga avtomatik SMS yuboriladi.",
-    "loyalty_stamp_cards": "Doimiy mijozlarni raqamli shtamp kartalari bilan ragʻbatlantiring — shtamplar avtomatik yigʻiladi va ishlatiladi."
+    "loyalty_stamp_cards": "Doimiy mijozlarni raqamli shtamp kartalari bilan ragʻbatlantiring — shtamplar avtomatik yigʻiladi va ishlatiladi.",
+    "delivery": "Yaqin atrofdagi mijozlarga yetkazib bering. Masofa, yetkazib berish narxi va eng kam buyurtmani o‘zingiz tanlaysiz."
   },
   "metaTitle": "Tariflar va imkoniyatlar — HatchGrab {country}"
 }

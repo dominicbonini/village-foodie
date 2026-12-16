@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Skaitmeninės lojalumo kortelės su spaudais"
+    },
+    "delivery": {
+      "name": "Pristatymo užsakymai"
     }
   },
   "cardRegionOnline": "standartinės {region}",

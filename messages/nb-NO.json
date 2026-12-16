@@ -586,7 +586,8 @@
       "companyNumber": "Selskapsnr.",
       "registrationNumber": "Registreringsnr.",
       "taxNumber": "{label}-nr."
-    }
+    },
+    "delivery": "Leveringsgebyr"
   },
   "menuBadges": {
     "soldOut": "utsolgt",
@@ -701,7 +702,18 @@
     "order_not_placed": "Beklager – vi kunne ikke sende bestillingen din. Ingen penger er trukket.",
     "truck_not_taking_orders": "Denne matbilen tar ikke lenger imot bestillinger. Ingen penger er trukket.",
     "category_closed_paying": "Beklager – {category} stengte mens du betalte, så vi kunne ikke sende bestillingen din. Ingen penger er trukket.",
-    "pay_at_hatch_unavailable": "Denne matbilen tar ikke imot nettbestillinger med betaling ved henting akkurat nå. Betal med kort."
+    "pay_at_hatch_unavailable": "Denne matbilen tar ikke imot nettbestillinger med betaling ved henting akkurat nå. Betal med kort.",
+    "deal_pick_invalid": "Noen valg for {deal} er ikke tilgjengelige. Velg på nytt.",
+    "delivery_unavailable": "Levering er ikke mulig for denne bestillingen. Du kan bestille for henting.",
+    "delivery_outside": "Beklager, vi leverer ikke til {postcode}.",
+    "delivery_not_found": "Vi fant ikke det postnummeret.",
+    "delivery_lookup_down": "Vi kan ikke sjekke postnumre akkurat nå. Prøv igjen snart.",
+    "delivery_minimum": "Legg til {amount} til for levering",
+    "delivery_window_full": "Det leveringstidspunktet er fullt. Velg et annet tidspunkt.",
+    "delivery_details": "Fyll inn adressen og telefonnummeret ditt.",
+    "delivery_outside_address": "Beklager, vi leverer ikke til denne adressen.",
+    "delivery_address_not_found": "Vi fant ikke den adressen. Sjekk den og prøv igjen.",
+    "delivery_lookup_down_address": "Vi kan ikke sjekke adresser akkurat nå. Prøv igjen snart."
   },
   "deals": {
     "back": "← Tilbake",
@@ -718,7 +730,13 @@
     "backButton": "Tilbake",
     "cancel": "Avbryt",
     "chooseRequired": "Velg påkrevde alternativer",
-    "apply": "Legg til måltid · {amount}"
+    "apply": "Legg til måltid · {amount}",
+    "slotProgress": "{x} av {n}",
+    "choosePick": "Velg {i} av {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Inkludert",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Hei 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Legg til et navn på arrangementet} times {Legg til start- og sluttid} end {Sluttiden må være etter starten} van {Velg en vogn} date {Arrangementer opprettet her gjelder bare i dag} other {Sjekk opplysningene}}",
     "event_overlaps": "Dette overlapper et annet arrangement i dag.",
     "order_finished_edit": "Denne bestillingen er avsluttet, så den kan ikke endres.",
-    "order_finished_cancel": "Denne bestillingen er avsluttet, så den kan ikke kanselleres."
+    "order_finished_cancel": "Denne bestillingen er avsluttet, så den kan ikke kanselleres.",
+    "deal_pick_invalid": "Noen valg for {deal} er ikke tilgjengelige. Velg på nytt.",
+    "delivery_unavailable": "Levering er ikke slått på for dette arrangementet.",
+    "delivery_window_full": "Den halvtimen er full for leveringer. Velg et annet tidspunkt.",
+    "delivery_details": "Fyll inn navn, telefonnummer og adresse, og sjekk postnummeret.",
+    "delivery_no_time": "Det er ingen leveringstidspunkter igjen på dette arrangementet. Velg et tidspunkt.",
+    "delivery_outside_address": "Adressen er utenfor leveringsområdet ditt. Huk av for «Lever likevel» for å ta imot bestillingen.",
+    "delivery_address_not_found": "Fant ikke adressen. Sjekk den, eller huk av for «Lever likevel» for å ta imot bestillingen."
   },
   "kitchenModals": {
     "close": "Lukk",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · {free} ledig",
       "windowShort": "{start}–{end} · {cat} · {free} ledig, trenger {share}",
       "kitchen": "Kjøkkenet ditt lager opptil {cap} varer om gangen. Mellom {start} og {end} lager det allerede {existing}, og denne bestillingen trenger {add} til.",
-      "beforeOpen": "{cat} til {slot} måtte ha blitt begynt på før arrangementet ditt åpner."
+      "beforeOpen": "{cat} til {slot} måtte ha blitt begynt på før arrangementet ditt åpner.",
+      "tooSoon": "Det er for sent å begynne å lage {cat} til {slot}."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Lagre måltid",
     "emptyBody": "Lag et måltid som «Lunsjmåltid – valgfri pizza + drikke + dipp for {price}»",
     "manualHelp": "Dette måltidet vises ikke på arrangementer med mindre du slår det på i fanen Kalender.",
-    "saving": "Lagrer…"
+    "saving": "Lagrer…",
+    "howMany": "Antall",
+    "slotPanelTitle": "Valg {n} – hva kan kundene velge?",
+    "slotPanelHelp": "Kryss av for en hel kategori, eller åpne den for å velge underkategorier eller enkeltvarer.",
+    "all": "alle",
+    "showsAs": "Vises som: {label}",
+    "done": "Ferdig",
+    "summary": "{n, plural, one {Kundene velger {count} vare: {parts}} other {Kundene velger {count} varer: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Kundene velger {count} vare og får {inc} inkludert: {parts} · {included} inkludert} other {Kundene velger {count} varer og får {inc} inkludert: {parts} · {included} inkludert}}",
+    "summaryAllIncluded": "{n, plural, one {Kundene får {count} vare inkludert: {included}} other {Kundene får {count} varer inkludert: {included}}}",
+    "items": "{n, plural, one {{count} vare} other {{count} varer}}",
+    "close": "Lukk",
+    "fewer": "Færre",
+    "more": "Flere"
   },
   "eventTypes": {
     "title": "Arrangementstyper",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Velg en kategori",
       "itemAdded": "Varen er lagt til",
       "itemRemoved": "Varen er fjernet",
-      "categoryOrderUpdated": "Rekkefølgen på kategoriene er oppdatert"
+      "categoryOrderUpdated": "Rekkefølgen på kategoriene er oppdatert",
+      "itemOrderUpdated": "Rekkefølgen på varene er oppdatert"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# vare er ikke synlig} other {# varer er ikke synlige}} for kundene",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Digitale stempelkort"
+      },
+      "delivery": {
+        "name": "Leveringsbestillinger"
       }
     },
     "cardRegionOnline": "vanlige {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Dokumenter",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Levering",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Automatiske svar på WhatsApp-henvendelser om menyen og kalenderen din.",
       "messenger_instagram_replies": "Det samme som automatiske svar på WhatsApp, for henvendelser på Messenger og Instagram.",
       "sms_order_alerts": "Send kundene en SMS automatisk når bestillingen er klar.",
-      "loyalty_stamp_cards": "Belønn faste kunder med digitale stempelkort — stemplene samles inn og løses inn automatisk."
+      "loyalty_stamp_cards": "Belønn faste kunder med digitale stempelkort — stemplene samles inn og løses inn automatisk.",
+      "delivery": "Lever til kunder i nærheten. Du velger avstanden, leveringsgebyret og minstebestillingen."
     },
     "metaTitle": "Abonnementer og funksjoner sammenlignet — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "«{quote}»"
+    }
+  },
+  "delivery": {
+    "pickup": "Henting",
+    "orDelivery": "eller levering",
+    "delivery": "Levering",
+    "sheetTitle": "Henting eller levering",
+    "yourPostcode": "Postnummeret ditt",
+    "check": "Sjekk",
+    "checking": "Sjekker…",
+    "done": "Ferdig",
+    "available": "✓ Levering mulig",
+    "feeFreeFrom": "{fee} levering · gratis fra {freeFrom}",
+    "fee": "{fee} levering",
+    "freeDelivery": "Gratis levering",
+    "minimum": "Minstebestilling {amount}",
+    "cardPayment": "Kortbetaling",
+    "outside": "Beklager, vi leverer ikke til {postcode}.",
+    "pickupInstead": "Bestill for henting i stedet",
+    "notFound": "Vi fant ikke det postnummeret.",
+    "unavailable": "Vi kan ikke sjekke postnumre akkurat nå. Prøv igjen snart.",
+    "noDeliveryToday": "Ingen levering i dag.",
+    "addForMinimum": "Legg til {amount} til for levering",
+    "addForFree": "Legg til {amount} til for gratis levering",
+    "switchToDelivery": "Bytt til levering",
+    "food": "Mat",
+    "free": "Gratis",
+    "total": "Totalt",
+    "deliveryTime": "Leveringstidspunkt",
+    "asap": "Snarest mulig",
+    "around": "Rundt {time}",
+    "chooseTime": "Velg tidspunkt",
+    "orLater": "{time} eller senere",
+    "deliveryAddress": "Leveringsadresse",
+    "change": "Endre",
+    "street": "Gate og husnummer",
+    "gbStreet": "Gate og husnavn eller -nummer",
+    "flat": "Leilighet eller bygning",
+    "gbFlat": "Leilighet, bygning eller annet",
+    "optional": "valgfritt",
+    "town": "Sted",
+    "driverNote": "Beskjed til sjåføren",
+    "driverNotePlaceholder": "f.eks. Ring på ved sidedøren",
+    "phone": {
+      "pickup": "Henting",
+      "delivery": "Levering",
+      "feeRow": "Levering {fee}",
+      "feeFree": "Levering gratis",
+      "phone": "Telefonnummer",
+      "postcode": "Postnummer",
+      "check": "Sjekk",
+      "inArea": "✓ Innenfor området ditt · {distance}",
+      "outside": "{distance} – utenfor området ditt på {radius}",
+      "deliverAnyway": "Lever likevel",
+      "notFound": "Fant ikke postnummeret – sjekk det",
+      "lookupDown": "Kunne ikke sjekke postnummeret",
+      "street": "Gate og husnummer",
+      "flat": "Leilighet — valgfritt",
+      "town": "Sted",
+      "driverNote": "Beskjed til sjåføren",
+      "addEmailNotes": "+ Legg til e-post / notater",
+      "readyLine": "⚡ ~{n} min · levering rundt {time}",
+      "windowFull": "Fullt",
+      "name": "Kundens navn",
+      "windowFullTitle": "Leveringshalvtimen kl. {time} er full",
+      "windowFullLine": "{n, plural, one {# levering skal} other {# leveringer skal}} allerede ut i denne halvtimen.",
+      "windowFullConfirm": "Leveringshalvtimen kl. {time} er full. Flytte likevel?",
+      "notFoundBy": {
+        "postcode": "Fant ikke postnummeret – sjekk det",
+        "eircode": "Fant ikke Eircoden – sjekk den",
+        "zip": "Fant ikke ZIP-koden – sjekk den",
+        "postalCode": "Fant ikke postnummeret – sjekk det"
+      },
+      "lookupDownBy": {
+        "postcode": "Kunne ikke sjekke postnummeret",
+        "eircode": "Kunne ikke sjekke Eircoden",
+        "zip": "Kunne ikke sjekke ZIP-koden",
+        "postalCode": "Kunne ikke sjekke postnummeret"
+      },
+      "addressNotFound": "Fant ikke adressen – sjekk den",
+      "addressLookupDown": "Kunne ikke sjekke adressen",
+      "details": "Leveringsdetaljer",
+      "detailsPrompt": "Leveringsdetaljer…",
+      "deliveringAnyway": "Leveres likevel",
+      "phoneOrder": "telefonbestilling",
+      "edited": "endret",
+      "addressHeading": "Adresse",
+      "customerHeading": "Kunde",
+      "detailsMissing": "Detaljer mangler"
+    },
+    "payTotal": "Betal {total}",
+    "tag": "LEVERING",
+    "onItsWay": "På vei",
+    "onItsWayLine": "Bestillingen din er på vei!",
+    "deliveringTo": "LEVERES TIL",
+    "fullTime": "Fullt",
+    "settings": {
+      "title": "Levering",
+      "switch": "Levering",
+      "switchHelp": "La kundene velge levering i tillegg til henting.",
+      "distance": "Leveringsavstand",
+      "unit": "{unit, select, km {km} other {engelske mil}}",
+      "distanceHelp": "I luftlinje fra der du selger. Kjøreveien er som regel litt lengre.",
+      "charge": "Leveringsgebyr",
+      "chargeHelp": "Skriv 0 for gratis levering.",
+      "phoneChargeQ": "Annet gebyr for telefonbestillinger?",
+      "phoneChargeQHelp": "For bestillinger du tar i «Ny bestilling».",
+      "phoneCharge": "Leveringsgebyr for telefonbestillinger",
+      "phoneChargeHelp": "Skriv 0 for gratis.",
+      "freeFrom": "Gratis levering fra",
+      "freeFromHelp": "Bestillinger med mat for minst dette beløpet. La feltet stå tomt for alltid å ta gebyr.",
+      "minimum": "Minstebestilling",
+      "minimumHelp": "Beløp for maten før leveringsgebyret. La feltet stå tomt for ingen minstebestilling.",
+      "takes": "Levering tar omtrent",
+      "mins": "{n} min",
+      "takesHelp": "Legges til kjøkkentiden din for å gi leveringstidspunktet.",
+      "maxPer30": "Maks antall leveringer per 30 minutter",
+      "maxPer30Help": "Telles per halvtime (18:00, 18:30 …), telefonbestillinger inkludert. Fulle halvtimer tilbys ikke. La feltet stå tomt for ingen grense.",
+      "cardWarning": "Levering på nett krever kortbetaling. Inntil da gjelder levering bare telefonbestillinger.",
+      "setUpCard": "Sett opp kortbetaling",
+      "turnOffConfirm": "Du har fortsatt {n} åpne leveringsbestillinger. Slå av likevel?",
+      "turnOff": "Slå av",
+      "cancel": "Avbryt",
+      "save": "Lagre",
+      "saved": "Lagret",
+      "saveFailed": "Kunne ikke lagre. Prøv igjen.",
+      "invalid": "Sjekk denne verdien.",
+      "eventOn": "På for dette arrangementet",
+      "eventOff": "Av for dette arrangementet",
+      "eventOffPickup": "Av for dette arrangementet. Henting er fortsatt åpen.",
+      "stillOpen": "{n} leveringsbestillinger er fortsatt åpne – de fortsetter.",
+      "notInCountryYet": "Levering er ikke tilgjengelig i landet ditt ennå."
+    },
+    "card": {
+      "word": "LEVERING",
+      "arrives": "fremme ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "utenfor området",
+      "notChecked": "ikke sjekket",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "LEVER TIL",
+      "outForDelivery": "Ute for levering",
+      "outToast": "Bestilling #{id} {paidToo, select, yes {betalt og ute for levering} other {ute for levering}}",
+      "undoneNotOut": "Angret — ikke ute for levering",
+      "markPaidAndOut": "Merk betalt og ute for levering",
+      "cashAndOut": "Kontant og ute for levering",
+      "cardAndOut": "Kort og ute for levering"
+    },
+    "ticket": {
+      "banner": "LEVERING",
+      "readyDeliver": "Klar {ready} - Lever ~{time}",
+      "note": "NB: {note}",
+      "tel": "Tlf. {phone}"
+    },
+    "email": {
+      "tag": "LEVERING",
+      "around": "Rundt {time}",
+      "deliveringTo": "Leveres til {address}",
+      "onItsWaySubject": "Bestilling #{id} er på vei — {truck}",
+      "onItsWayHeading": "Bestillingen din er på vei!",
+      "onItsWayTo": "Til {address}.",
+      "viewOrder": "Se bestillingen",
+      "operatorTag": "LEVERING",
+      "operatorTo": "Lever til: {address}",
+      "operatorNote": "Beskjed: {note}",
+      "operatorTime": "Klar {ready} · Lever ~{time}"
+    },
+    "timeChosen": "✓ Leveringstidspunkt: {time}",
+    "yourPostal": {
+      "postcode": "Postnummeret ditt",
+      "eircode": "Eircoden din",
+      "zip": "ZIP-koden din",
+      "postalCode": "Postnummeret ditt"
+    },
+    "yourAddress": "Adressen din",
+    "notFoundBy": {
+      "postcode": "Vi fant ikke det postnummeret.",
+      "eircode": "Vi fant ikke den Eircoden.",
+      "zip": "Vi fant ikke den ZIP-koden.",
+      "postalCode": "Vi fant ikke det postnummeret."
+    },
+    "notFoundAddress": "Vi fant ikke den adressen. Sjekk den og prøv igjen.",
+    "unavailableAddress": "Vi kan ikke sjekke adresser akkurat nå. Prøv igjen snart.",
+    "outsideAddress": "Beklager, vi leverer ikke til denne adressen.",
+    "addressInside": "✓ Vi leverer til denne adressen.",
+    "townLabel": {
+      "area": "Sted",
+      "townOrArea": "By eller sted",
+      "city": "By",
+      "suburb": "Bydel",
+      "townOrCity": "By eller tettsted",
+      "district": "Distrikt"
     }
   }
 }

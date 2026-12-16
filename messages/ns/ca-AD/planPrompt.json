@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Els documents",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "Les comandes a domicili",
+      "many": "yes"
     }
   }
 }

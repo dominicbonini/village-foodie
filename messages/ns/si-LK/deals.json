@@ -13,5 +13,11 @@
   "backButton": "ආපසු",
   "cancel": "අවලංගු කරන්න",
   "chooseRequired": "අනිවාර්ය විකල්ප තෝරන්න",
-  "apply": "සෙට් මෙනුව යොදන්න · {amount}"
+  "apply": "සෙට් මෙනුව යොදන්න · {amount}",
+  "slotProgress": "{n}න් {x}",
+  "choosePick": "{i} / {n} තෝරන්න…",
+  "autoFilled": "{dish} × {n}",
+  "included": "ඇතුළත්",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

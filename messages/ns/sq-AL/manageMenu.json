@@ -25,7 +25,8 @@
     "chooseCategory": "Zgjidhni një kategori",
     "itemAdded": "Artikulli u shtua",
     "itemRemoved": "Artikulli u hoq",
-    "categoryOrderUpdated": "Renditja e kategorive u përditësua"
+    "categoryOrderUpdated": "Renditja e kategorive u përditësua",
+    "itemOrderUpdated": "Renditja e artikujve u përditësua"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# artikull nuk shihet} other {# artikuj nuk shihen}} nga klientët",

@@ -586,7 +586,8 @@
       "companyNumber": "Įmonės nr.",
       "registrationNumber": "Registracijos nr.",
       "taxNumber": "{label} kodas"
-    }
+    },
+    "delivery": "Pristatymo mokestis"
   },
   "menuBadges": {
     "soldOut": "išparduota",
@@ -701,7 +702,18 @@
     "order_not_placed": "Atsiprašome – nepavyko pateikti jūsų užsakymo. Pinigai nenuskaičiuoti.",
     "truck_not_taking_orders": "Šis food truck nebepriima užsakymų. Pinigai nenuskaičiuoti.",
     "category_closed_paying": "Atsiprašome – kol mokėjote, kategorija {category} buvo uždaryta, todėl užsakymo pateikti nepavyko. Pinigai nenuskaičiuoti.",
-    "pay_at_hatch_unavailable": "Šis food truck šiuo metu nepriima užsakymų internetu su mokėjimu atsiimant. Sumokėkite kortele."
+    "pay_at_hatch_unavailable": "Šis food truck šiuo metu nepriima užsakymų internetu su mokėjimu atsiimant. Sumokėkite kortele.",
+    "deal_pick_invalid": "{deal}: kai kurie pasirinkimai negalimi. Prašome pasirinkti iš naujo.",
+    "delivery_unavailable": "Šiam užsakymui pristatymas negalimas. Galite užsisakyti su atsiėmimu.",
+    "delivery_outside": "Atsiprašome, pašto kodu {postcode} nepristatome.",
+    "delivery_not_found": "Neradome šio pašto kodo.",
+    "delivery_lookup_down": "Šiuo metu negalime patikrinti pašto kodų. Netrukus bandykite dar kartą.",
+    "delivery_minimum": "Pristatymui pridėkite dar {amount}",
+    "delivery_window_full": "Šis pristatymo laikas užimtas. Pasirinkite kitą laiką.",
+    "delivery_details": "Įveskite savo adresą ir telefono numerį.",
+    "delivery_outside_address": "Atsiprašome, šiuo adresu nepristatome.",
+    "delivery_address_not_found": "Neradome šio adreso. Patikrinkite jį ir bandykite dar kartą.",
+    "delivery_lookup_down_address": "Šiuo metu negalime patikrinti adresų. Netrukus bandykite dar kartą."
   },
   "deals": {
     "back": "← Atgal",
@@ -718,7 +730,13 @@
     "backButton": "Atgal",
     "cancel": "Atšaukti",
     "chooseRequired": "Pasirinkite privalomas parinktis",
-    "apply": "Pritaikyti rinkinį · {amount}"
+    "apply": "Pritaikyti rinkinį · {amount}",
+    "slotProgress": "{x} iš {n}",
+    "choosePick": "Pasirinkite {i} iš {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Įskaičiuota",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Sveiki 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Pridėkite renginio pavadinimą} times {Pridėkite pradžios ir pabaigos laiką} end {Pabaiga turi būti po pradžios} van {Pasirinkite furgoną} date {Čia sukurti renginiai galioja tik šiandien} other {Patikrinkite renginio duomenis}}",
     "event_overlaps": "Tai persidengia su kitu šiandienos renginiu.",
     "order_finished_edit": "Šis užsakymas užbaigtas, todėl jo pakeisti negalima.",
-    "order_finished_cancel": "Šis užsakymas užbaigtas, todėl jo atšaukti negalima."
+    "order_finished_cancel": "Šis užsakymas užbaigtas, todėl jo atšaukti negalima.",
+    "deal_pick_invalid": "{deal}: kai kurie pasirinkimai negalimi. Pasirinkite iš naujo.",
+    "delivery_unavailable": "Šiam renginiui pristatymas neįjungtas.",
+    "delivery_window_full": "Šis pusvalandis pristatymams pilnas. Pasirinkite kitą laiką.",
+    "delivery_details": "Pridėkite vardą, telefono numerį ir adresą bei patikrinkite pašto kodą.",
+    "delivery_no_time": "Šiame renginyje nebeliko laisvo pristatymo laiko. Pasirinkite laiką.",
+    "delivery_outside_address": "Šis adresas yra už jūsų pristatymo zonos. Pažymėkite „Vis tiek pristatyti“, kad priimtumėte užsakymą.",
+    "delivery_address_not_found": "Adresas nerastas. Patikrinkite jį arba pažymėkite „Vis tiek pristatyti“, kad priimtumėte užsakymą."
   },
   "kitchenModals": {
     "close": "Uždaryti",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · laisva: {free}",
       "windowShort": "{start}–{end} · {cat} · laisva: {free}, reikia: {share}",
       "kitchen": "Jūsų virtuvė vienu metu gamina daugiausia tiek patiekalų: {cap}. Nuo {start} iki {end} jau gaminama: {existing}, o šiam užsakymui reikia dar: {add}.",
-      "beforeOpen": "Kategorijos „{cat}“ patiekalus laikui {slot} reikėtų pradėti gaminti dar prieš prasidedant renginiui."
+      "beforeOpen": "Kategorijos „{cat}“ patiekalus laikui {slot} reikėtų pradėti gaminti dar prieš prasidedant renginiui.",
+      "tooSoon": "Kategorijos „{cat}“ patiekalus laikui {slot} jau per vėlu pradėti gaminti."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Išsaugoti rinkinį",
     "emptyBody": "Sukurkite rinkinį, pvz., „Pietų rinkinys — bet kokia pica + gėrimas + padažas už {price}“",
     "manualHelp": "Šis rinkinys renginiuose nebus rodomas, kol neįjungsite jo skirtuke „Tvarkaraštis“.",
-    "saving": "Išsaugoma…"
+    "saving": "Išsaugoma…",
+    "howMany": "Kiekis",
+    "slotPanelTitle": "Vieta {n} – ką klientai gali pasirinkti?",
+    "slotPanelHelp": "Pažymėkite visą kategoriją arba ją atidarykite ir pasirinkite subkategorijas ar atskirus patiekalus.",
+    "all": "visos",
+    "showsAs": "Rodoma: {label}",
+    "done": "Atlikta",
+    "summary": "{n, plural, one {Klientai pasirenka {count} patiekalą: {parts}} few {Klientai pasirenka {count} patiekalus: {parts}} many {Klientai pasirenka {count} patiekalo: {parts}} other {Klientai pasirenka {count} patiekalų: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Klientai pasirenka {count} patiekalą, o rinkinyje dar {inc} įskaičiuota: {parts} · {included} įskaičiuota} few {Klientai pasirenka {count} patiekalus, o rinkinyje dar {inc} įskaičiuota: {parts} · {included} įskaičiuota} many {Klientai pasirenka {count} patiekalo, o rinkinyje dar {inc} įskaičiuota: {parts} · {included} įskaičiuota} other {Klientai pasirenka {count} patiekalų, o rinkinyje dar {inc} įskaičiuota: {parts} · {included} įskaičiuota}}",
+    "summaryAllIncluded": "{n, plural, one {Rinkinyje įskaičiuota {count} patiekalas: {included}} few {Rinkinyje įskaičiuota {count} patiekalai: {included}} many {Rinkinyje įskaičiuota {count} patiekalo: {included}} other {Rinkinyje įskaičiuota {count} patiekalų: {included}}}",
+    "items": "{n, plural, one {{count} patiekalas} few {{count} patiekalai} many {{count} patiekalo} other {{count} patiekalų}}",
+    "close": "Uždaryti",
+    "fewer": "Mažiau",
+    "more": "Daugiau"
   },
   "eventTypes": {
     "title": "Renginių tipai",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Pasirinkite kategoriją",
       "itemAdded": "Patiekalas pridėtas",
       "itemRemoved": "Patiekalas pašalintas",
-      "categoryOrderUpdated": "Kategorijų tvarka atnaujinta"
+      "categoryOrderUpdated": "Kategorijų tvarka atnaujinta",
+      "itemOrderUpdated": "Patiekalų tvarka atnaujinta"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# patiekalas nerodomas} few {# patiekalai nerodomi} many {# patiekalų nerodoma} other {# patiekalų nerodoma}} klientams",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Skaitmeninės lojalumo kortelės su spaudais"
+      },
+      "delivery": {
+        "name": "Pristatymo užsakymai"
       }
     },
     "cardRegionOnline": "standartinės {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Dokumentai",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Pristatymas",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Automatiniai atsakymai į WhatsApp užklausas apie jūsų meniu ir tvarkaraštį.",
       "messenger_instagram_replies": "Tas pats, kas WhatsApp automatiniai atsakymai, tik Messenger ir Instagram užklausoms.",
       "sms_order_alerts": "Automatiškai praneškite klientams SMS žinute, kai jų užsakymas paruoštas.",
-      "loyalty_stamp_cards": "Apdovanokite nuolatinius klientus skaitmeninėmis lojalumo kortelėmis – spaudai renkami ir panaudojami automatiškai."
+      "loyalty_stamp_cards": "Apdovanokite nuolatinius klientus skaitmeninėmis lojalumo kortelėmis – spaudai renkami ir panaudojami automatiškai.",
+      "delivery": "Pristatykite netoliese esantiems klientams. Atstumą, pristatymo mokestį ir minimalų užsakymą pasirenkate jūs."
     },
     "metaTitle": "Planų ir funkcijų palyginimas – HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "„{quote}“"
+    }
+  },
+  "delivery": {
+    "pickup": "Atsiėmimas",
+    "orDelivery": "arba pristatymas",
+    "delivery": "Pristatymas",
+    "sheetTitle": "Atsiėmimas ar pristatymas",
+    "yourPostcode": "Jūsų pašto kodas",
+    "check": "Tikrinti",
+    "checking": "Tikrinama…",
+    "done": "Atlikta",
+    "available": "✓ Pristatymas galimas",
+    "feeFreeFrom": "Pristatymas {fee} · nemokamai nuo {freeFrom}",
+    "fee": "Pristatymas {fee}",
+    "freeDelivery": "Nemokamas pristatymas",
+    "minimum": "Minimalus užsakymas {amount}",
+    "cardPayment": "Mokėjimas kortele",
+    "outside": "Atsiprašome, pašto kodu {postcode} nepristatome.",
+    "pickupInstead": "Verčiau užsisakyti su atsiėmimu",
+    "notFound": "Neradome šio pašto kodo.",
+    "unavailable": "Šiuo metu negalime patikrinti pašto kodų. Netrukus bandykite dar kartą.",
+    "noDeliveryToday": "Šiandien pristatymo nėra.",
+    "addForMinimum": "Pristatymui pridėkite dar {amount}",
+    "addForFree": "Nemokamam pristatymui pridėkite dar {amount}",
+    "switchToDelivery": "Pasirinkti pristatymą",
+    "food": "Maistas",
+    "free": "Nemokamai",
+    "total": "Iš viso",
+    "deliveryTime": "Pristatymo laikas",
+    "asap": "Kuo greičiau",
+    "around": "Apie {time}",
+    "chooseTime": "Pasirinkti laiką",
+    "orLater": "{time} ar vėliau",
+    "deliveryAddress": "Pristatymo adresas",
+    "change": "Keisti",
+    "street": "Gatvė ir namo numeris",
+    "gbStreet": "Gatvė ir namo pavadinimas ar numeris",
+    "flat": "Butas ar pastatas",
+    "gbFlat": "Butas, pastatas ar kita",
+    "optional": "neprivaloma",
+    "town": "Miestelis ar kaimas",
+    "driverNote": "Pastaba kurjeriui",
+    "driverNotePlaceholder": "pvz., Skambinkite prie šoninių durų",
+    "phone": {
+      "pickup": "Atsiėmimas",
+      "delivery": "Pristatymas",
+      "feeRow": "Pristatymas {fee}",
+      "feeFree": "Pristatymas nemokamas",
+      "phone": "Telefono numeris",
+      "postcode": "Pašto kodas",
+      "check": "Tikrinti",
+      "inArea": "✓ Jūsų zonoje · {distance}",
+      "outside": "{distance} – už jūsų zonos ({radius})",
+      "deliverAnyway": "Vis tiek pristatyti",
+      "notFound": "Pašto kodas nerastas – patikrinkite",
+      "lookupDown": "Nepavyko patikrinti pašto kodo",
+      "street": "Gatvė ir namo numeris",
+      "flat": "Butas — neprivaloma",
+      "town": "Miestelis ar kaimas",
+      "driverNote": "Pastaba kurjeriui",
+      "addEmailNotes": "+ Pridėti el. paštą / pastabas",
+      "readyLine": "⚡ ~{n} min. · pristatymas apie {time}",
+      "windowFull": "Pilna",
+      "name": "Kliento vardas",
+      "windowFullTitle": "Pristatymo pusvalandis {time} pilnas",
+      "windowFullLine": "{n, plural, one {# pristatymas jau suplanuotas} few {# pristatymai jau suplanuoti} many {# pristatymo jau suplanuota} other {# pristatymų jau suplanuota}} šiam pusvalandžiui.",
+      "windowFullConfirm": "Pristatymo pusvalandis {time} pilnas. Vis tiek perkelti?",
+      "notFoundBy": {
+        "postcode": "Pašto kodas nerastas – patikrinkite",
+        "eircode": "Eircode nerastas – patikrinkite",
+        "zip": "ZIP kodas nerastas – patikrinkite",
+        "postalCode": "Pašto kodas nerastas – patikrinkite"
+      },
+      "lookupDownBy": {
+        "postcode": "Nepavyko patikrinti pašto kodo",
+        "eircode": "Nepavyko patikrinti Eircode",
+        "zip": "Nepavyko patikrinti ZIP kodo",
+        "postalCode": "Nepavyko patikrinti pašto kodo"
+      },
+      "addressNotFound": "Adresas nerastas – patikrinkite",
+      "addressLookupDown": "Nepavyko patikrinti adreso",
+      "details": "Pristatymo duomenys",
+      "detailsPrompt": "Pristatymo duomenys…",
+      "deliveringAnyway": "Vis tiek pristatoma",
+      "phoneOrder": "užsakymas telefonu",
+      "edited": "pakeista",
+      "addressHeading": "Adresas",
+      "customerHeading": "Klientas",
+      "detailsMissing": "Trūksta duomenų"
+    },
+    "payTotal": "Mokėti {total}",
+    "tag": "PRISTATYMAS",
+    "onItsWay": "Pakeliui",
+    "onItsWayLine": "Jūsų užsakymas jau pakeliui!",
+    "deliveringTo": "PRISTATOMA",
+    "fullTime": "Pilna",
+    "settings": {
+      "title": "Pristatymas",
+      "switch": "Pristatymas",
+      "switchHelp": "Leiskite klientams rinktis ne tik atsiėmimą, bet ir pristatymą.",
+      "distance": "Pristatymo atstumas",
+      "unit": "{unit, select, km {km} other {mylios}}",
+      "distanceHelp": "Tiesia linija nuo vietos, kurioje prekiaujate. Važiuojant paprastai būna šiek tiek toliau.",
+      "charge": "Pristatymo mokestis",
+      "chargeHelp": "Nemokamam pristatymui įveskite 0.",
+      "phoneChargeQ": "Kitas mokestis užsakymams telefonu?",
+      "phoneChargeQHelp": "Užsakymams, kuriuos priimate skiltyje „Pridėti užsakymą“.",
+      "phoneCharge": "Mokestis užsakymams telefonu",
+      "phoneChargeHelp": "Jei nemokamai, įveskite 0.",
+      "freeFrom": "Nemokamas pristatymas nuo",
+      "freeFromHelp": "Šios ar didesnės sumos maisto užsakymai. Palikite tuščią, jei mokestis taikomas visada.",
+      "minimum": "Minimalus užsakymas",
+      "minimumHelp": "Maisto suma be pristatymo mokesčio. Palikite tuščią, jei minimumo nėra.",
+      "takes": "Pristatymas užtrunka apie",
+      "mins": "{n} min.",
+      "takesHelp": "Pridedama prie jūsų virtuvės laiko, kad būtų gautas pristatymo laikas.",
+      "maxPer30": "Daugiausia pristatymų per 30 minučių",
+      "maxPer30Help": "Skaičiuojama pusvalandžiais (18:00, 18:30…), įskaitant telefoninius užsakymus. Pilni pusvalandžiai nesiūlomi. Palikite tuščią, jei ribos nėra.",
+      "cardWarning": "Internetiniam pristatymui reikia mokėjimų kortele. Iki tol pristatymas galimas tik telefoniniams užsakymams.",
+      "setUpCard": "Nustatyti mokėjimus kortele",
+      "turnOffConfirm": "Vis dar atvirų pristatymo užsakymų: {n}. Vis tiek išjungti?",
+      "turnOff": "Išjungti",
+      "cancel": "Atšaukti",
+      "save": "Išsaugoti",
+      "saved": "Išsaugota",
+      "saveFailed": "Nepavyko išsaugoti. Bandykite dar kartą.",
+      "invalid": "Patikrinkite šią reikšmę.",
+      "eventOn": "Įjungta šiam renginiui",
+      "eventOff": "Išjungta šiam renginiui",
+      "eventOffPickup": "Išjungta šiam renginiui. Atsiėmimas lieka atviras.",
+      "stillOpen": "Vis dar atvirų pristatymo užsakymų: {n} – jie vykdomi toliau.",
+      "notInCountryYet": "Jūsų šalyje pristatymas dar negalimas."
+    },
+    "card": {
+      "word": "PRISTATYMAS",
+      "arrives": "atvyks ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "už zonos",
+      "notChecked": "nepatikrinta",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "PRISTATYTI",
+      "outForDelivery": "Išvežta pristatyti",
+      "outToast": "Užsakymas #{id} {paidToo, select, yes {apmokėtas ir išvežtas pristatyti} other {išvežtas pristatyti}}",
+      "undoneNotOut": "Anuliuota — neišvežta pristatyti",
+      "markPaidAndOut": "Apmokėta ir išvežta",
+      "cashAndOut": "Grynaisiais, išvežta",
+      "cardAndOut": "Kortele, išvežta"
+    },
+    "ticket": {
+      "banner": "PRISTATYMAS",
+      "readyDeliver": "Paruošta {ready} - Pristatyti ~{time}",
+      "note": "PASTABA: {note}",
+      "tel": "Tel. {phone}"
+    },
+    "email": {
+      "tag": "PRISTATYMAS",
+      "around": "Apie {time}",
+      "deliveringTo": "Pristatoma adresu: {address}",
+      "onItsWaySubject": "Užsakymas #{id} jau pakeliui — {truck}",
+      "onItsWayHeading": "Jūsų užsakymas jau pakeliui!",
+      "onItsWayTo": "Adresas: {address}.",
+      "viewOrder": "Peržiūrėti užsakymą",
+      "operatorTag": "PRISTATYMAS",
+      "operatorTo": "Pristatyti adresu: {address}",
+      "operatorNote": "Pastaba: {note}",
+      "operatorTime": "Paruošta {ready} · Pristatyti ~{time}"
+    },
+    "timeChosen": "✓ Pristatymo laikas: {time}",
+    "yourPostal": {
+      "postcode": "Jūsų pašto kodas",
+      "eircode": "Jūsų Eircode",
+      "zip": "Jūsų ZIP kodas",
+      "postalCode": "Jūsų pašto kodas"
+    },
+    "yourAddress": "Jūsų adresas",
+    "notFoundBy": {
+      "postcode": "Neradome šio pašto kodo.",
+      "eircode": "Neradome šio Eircode.",
+      "zip": "Neradome šio ZIP kodo.",
+      "postalCode": "Neradome šio pašto kodo."
+    },
+    "notFoundAddress": "Neradome šio adreso. Patikrinkite jį ir bandykite dar kartą.",
+    "unavailableAddress": "Šiuo metu negalime patikrinti adresų. Netrukus bandykite dar kartą.",
+    "outsideAddress": "Atsiprašome, šiuo adresu nepristatome.",
+    "addressInside": "✓ Šiuo adresu pristatome.",
+    "townLabel": {
+      "area": "Miestelis ar kaimas",
+      "townOrArea": "Miestas ar vietovė",
+      "city": "Miestas",
+      "suburb": "Rajonas",
+      "townOrCity": "Miestas ar miestelis",
+      "district": "Rajonas"
     }
   }
 }

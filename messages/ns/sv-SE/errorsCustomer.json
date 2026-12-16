@@ -34,5 +34,16 @@
   "order_not_placed": "Tyvärr — vi kunde inte lägga din beställning. Inga pengar har dragits.",
   "truck_not_taking_orders": "Den här foodtrucken tar inte längre emot beställningar. Inga pengar har dragits.",
   "category_closed_paying": "Tyvärr — {category} stängde medan du betalade, så vi kunde inte lägga din beställning. Inga pengar har dragits.",
-  "pay_at_hatch_unavailable": "Den här foodtrucken tar inte emot onlinebeställningar med betalning på plats just nu. Betala med kort."
+  "pay_at_hatch_unavailable": "Den här foodtrucken tar inte emot onlinebeställningar med betalning på plats just nu. Betala med kort.",
+  "deal_pick_invalid": "Vissa val för {deal} är inte tillgängliga. Välj igen.",
+  "delivery_unavailable": "Leverans är inte tillgänglig för den här beställningen. Du kan beställa för upphämtning.",
+  "delivery_outside": "Tyvärr levererar vi inte till {postcode}.",
+  "delivery_not_found": "Vi kunde inte hitta det postnumret.",
+  "delivery_lookup_down": "Vi kan inte kontrollera postnummer just nu. Försök igen snart.",
+  "delivery_minimum": "Lägg till {amount} till för leverans",
+  "delivery_window_full": "Den leveranstiden är full. Välj en annan tid.",
+  "delivery_details": "Fyll i din adress och ditt telefonnummer.",
+  "delivery_outside_address": "Tyvärr levererar vi inte till den här adressen.",
+  "delivery_address_not_found": "Vi kunde inte hitta den adressen. Kontrollera den och försök igen.",
+  "delivery_lookup_down_address": "Vi kan inte kontrollera adresser just nu. Försök igen snart."
 }

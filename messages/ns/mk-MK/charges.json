@@ -15,5 +15,6 @@
     "companyNumber": "Бр. на компанија",
     "registrationNumber": "Регистарски бр.",
     "taxNumber": "{label} бр."
-  }
+  },
+  "delivery": "Надомест за достава"
 }

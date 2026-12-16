@@ -586,7 +586,8 @@
       "companyNumber": "Şirkət №",
       "registrationNumber": "Qeydiyyat №",
       "taxNumber": "{label} №"
-    }
+    },
+    "delivery": "Çatdırılma haqqı"
   },
   "menuBadges": {
     "soldOut": "bitib",
@@ -701,7 +702,18 @@
     "order_not_placed": "Bağışlayın — sifarişinizi göndərə bilmədik. Heç bir məbləğ tutulmayıb.",
     "truck_not_taking_orders": "Bu food truck artıq sifariş qəbul etmir. Heç bir məbləğ tutulmayıb.",
     "category_closed_paying": "Bağışlayın — siz ödəniş edərkən bu kateqoriya bağlandı: {category}, ona görə də sifarişinizi göndərə bilmədik. Heç bir məbləğ tutulmayıb.",
-    "pay_at_hatch_unavailable": "Bu food truck hazırda onlayn “Götürərkən ödəniş” sifarişləri qəbul etmir. Lütfən, kartla ödəyin."
+    "pay_at_hatch_unavailable": "Bu food truck hazırda onlayn “Götürərkən ödəniş” sifarişləri qəbul etmir. Lütfən, kartla ödəyin.",
+    "deal_pick_invalid": "“{deal}” üçün bəzi seçimlər mövcud deyil. Lütfən, yenidən seçin.",
+    "delivery_unavailable": "Bu sifariş üçün çatdırılma mümkün deyil. Götürmə üçün sifariş verə bilərsiniz.",
+    "delivery_outside": "Təəssüf ki, bu indeksə çatdırmırıq: {postcode}.",
+    "delivery_not_found": "Bu poçt indeksini tapa bilmədik.",
+    "delivery_lookup_down": "Hazırda poçt indekslərini yoxlaya bilmirik. Bir az sonra yenidən cəhd edin.",
+    "delivery_minimum": "Çatdırılma üçün daha {amount} əlavə edin",
+    "delivery_window_full": "Bu çatdırılma vaxtı doludur. Başqa vaxt seçin.",
+    "delivery_details": "Zəhmət olmasa, ünvanınızı və telefon nömrənizi daxil edin.",
+    "delivery_outside_address": "Təəssüf ki, bu ünvana çatdırmırıq.",
+    "delivery_address_not_found": "Bu ünvanı tapa bilmədik. Yoxlayıb yenidən cəhd edin.",
+    "delivery_lookup_down_address": "Hazırda ünvanları yoxlaya bilmirik. Bir az sonra yenidən cəhd edin."
   },
   "deals": {
     "back": "← Geri",
@@ -718,7 +730,13 @@
     "backButton": "Geri",
     "cancel": "Ləğv et",
     "chooseRequired": "Məcburi seçimləri edin",
-    "apply": "Kombonu tətbiq et · {amount}"
+    "apply": "Kombonu tətbiq et · {amount}",
+    "slotProgress": "{x}/{n}",
+    "choosePick": "Seçin: {i}/{n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Daxildir",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Salam 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Tədbirin adını əlavə edin} times {Başlama və bitmə vaxtını əlavə edin} end {Bitmə vaxtı başlamadan sonra olmalıdır} van {Furqon seçin} date {Burada yaradılan tədbirlər yalnız bu gün üçündür} other {Tədbirin məlumatlarını yoxlayın}}",
     "event_overlaps": "Bu, bu günkü başqa tədbirlə üst-üstə düşür.",
     "order_finished_edit": "Bu sifariş tamamlanıb, ona görə də onu dəyişmək olmaz.",
-    "order_finished_cancel": "Bu sifariş tamamlanıb, ona görə də onu ləğv etmək olmaz."
+    "order_finished_cancel": "Bu sifariş tamamlanıb, ona görə də onu ləğv etmək olmaz.",
+    "deal_pick_invalid": "“{deal}” üçün bəzi seçimlər mövcud deyil. Yenidən seçin.",
+    "delivery_unavailable": "Bu tədbirdə çatdırılma aktiv deyil.",
+    "delivery_window_full": "Bu yarım saat çatdırılmalar üçün doludur. Başqa vaxt seçin.",
+    "delivery_details": "Adı, telefon nömrəsini və ünvanı daxil edin, poçt indeksini yoxlayın.",
+    "delivery_no_time": "Bu tədbirdə çatdırılma üçün vaxt qalmayıb. Vaxt seçin.",
+    "delivery_outside_address": "Bu ünvan çatdırılma zonanızdan kənardadır. Sifarişi qəbul etmək üçün “Yenə də çatdır” xanasını işarələyin.",
+    "delivery_address_not_found": "Ünvan tapılmadı. Yoxlayın və ya sifarişi qəbul etmək üçün “Yenə də çatdır” xanasını işarələyin."
   },
   "kitchenModals": {
     "close": "Bağla",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · boş yer: {free}",
       "windowShort": "{start}–{end} · {cat} · boş yer: {free}, lazımdır: {share}",
       "kitchen": "Mətbəxiniz eyni anda ən çox {cap} məhsul hazırlayır. {start}–{end} aralığında artıq {existing} məhsul hazırlanır, bu sifariş isə daha {add} məhsul tələb edir.",
-      "beforeOpen": "{cat} ({slot} üçün) tədbiriniz açılmazdan əvvəl hazırlanmağa başlamalı olardı."
+      "beforeOpen": "{cat} ({slot} üçün) tədbiriniz açılmazdan əvvəl hazırlanmağa başlamalı olardı.",
+      "tooSoon": "{cat} ({slot} üçün) hazırlanmağa başlamaq üçün artıq gecdir."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Kombonu yadda saxla",
     "emptyBody": "“Nahar kombosu — istənilən pizza + içki + sous: {price}” kimi kombo yaradın",
     "manualHelp": "Cədvəl bölməsində aktivləşdirməsəniz, bu kombo tədbirlərdə görünməyəcək.",
-    "saving": "Yadda saxlanılır…"
+    "saving": "Yadda saxlanılır…",
+    "howMany": "Say",
+    "slotPanelTitle": "Yer {n} — müştərilər nə seçə bilər?",
+    "slotPanelHelp": "Bütün kateqoriyanı işarələyin və ya alt kateqoriyaları, yaxud ayrı-ayrı məhsulları seçmək üçün onu açın.",
+    "all": "hamısı",
+    "showsAs": "Belə görünəcək: {label}",
+    "done": "Hazırdır",
+    "summary": "{n, plural, one {Müştərilər {count} məhsul seçir: {parts}} other {Müştərilər {count} məhsul seçir: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Müştərilər {count} məhsul seçir, daha {inc} məhsul daxildir: {parts} · {included} daxildir} other {Müştərilər {count} məhsul seçir, daha {inc} məhsul daxildir: {parts} · {included} daxildir}}",
+    "summaryAllIncluded": "{n, plural, one {Kombo menyuya {count} məhsul daxildir: {included}} other {Kombo menyuya {count} məhsul daxildir: {included}}}",
+    "items": "{n, plural, one {{count} məhsul} other {{count} məhsul}}",
+    "close": "Bağla",
+    "fewer": "Azalt",
+    "more": "Artır"
   },
   "eventTypes": {
     "title": "Tədbir növləri",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Kateqoriya seçin",
       "itemAdded": "Məhsul əlavə edildi",
       "itemRemoved": "Məhsul silindi",
-      "categoryOrderUpdated": "Kateqoriyaların sırası yeniləndi"
+      "categoryOrderUpdated": "Kateqoriyaların sırası yeniləndi",
+      "itemOrderUpdated": "Məhsulların sırası yeniləndi"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# məhsul} other {# məhsul}} müştərilərə görünmür",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Rəqəmsal sadiqlik möhür kartları"
+      },
+      "delivery": {
+        "name": "Çatdırılma sifarişləri"
       }
     },
     "cardRegionOnline": "standart {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Sənədlər",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Çatdırılma",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Menyunuz və cədvəlinizlə bağlı WhatsApp sorğularına avtomatik cavab verin.",
       "messenger_instagram_replies": "WhatsApp-da avtomatik cavablar kimi, Messenger və Instagram sorğuları üçün.",
       "sms_order_alerts": "Sifariş hazır olanda müştərilərə avtomatik SMS göndərin.",
-      "loyalty_stamp_cards": "Daimi müştəriləri rəqəmsal möhür kartları ilə mükafatlandırın — möhürlər avtomatik toplanır və istifadə olunur."
+      "loyalty_stamp_cards": "Daimi müştəriləri rəqəmsal möhür kartları ilə mükafatlandırın — möhürlər avtomatik toplanır və istifadə olunur.",
+      "delivery": "Yaxınlıqdakı müştərilərə çatdırın. Çatdırılma məsafəsini, çatdırılma haqqını və minimum sifarişi siz seçirsiniz."
     },
     "metaTitle": "Planlar və funksiyaların müqayisəsi — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "“{quote}”"
+    }
+  },
+  "delivery": {
+    "pickup": "Götürmə",
+    "orDelivery": "və ya çatdırılma",
+    "delivery": "Çatdırılma",
+    "sheetTitle": "Götürmə və ya çatdırılma",
+    "yourPostcode": "Poçt indeksiniz",
+    "check": "Yoxla",
+    "checking": "Yoxlanılır…",
+    "done": "Hazırdır",
+    "available": "✓ Çatdırılma mövcuddur",
+    "feeFreeFrom": "Çatdırılma {fee} · {freeFrom} və daha çox olduqda pulsuz",
+    "fee": "Çatdırılma {fee}",
+    "freeDelivery": "Pulsuz çatdırılma",
+    "minimum": "Minimum sifariş: {amount}",
+    "cardPayment": "Kartla ödəniş",
+    "outside": "Təəssüf ki, bu indeksə çatdırmırıq: {postcode}.",
+    "pickupInstead": "Götürmə üçün sifariş ver",
+    "notFound": "Bu poçt indeksini tapa bilmədik.",
+    "unavailable": "Hazırda poçt indekslərini yoxlaya bilmirik. Bir az sonra yenidən cəhd edin.",
+    "noDeliveryToday": "Bu gün çatdırılma yoxdur.",
+    "addForMinimum": "Çatdırılma üçün daha {amount} əlavə edin",
+    "addForFree": "Pulsuz çatdırılma üçün daha {amount} əlavə edin",
+    "switchToDelivery": "Çatdırılmaya keç",
+    "food": "Yemək",
+    "free": "Pulsuz",
+    "total": "Cəmi",
+    "deliveryTime": "Çatdırılma vaxtı",
+    "asap": "Ən tez",
+    "around": "Təxminən {time}",
+    "chooseTime": "Vaxt seçin",
+    "orLater": "{time} və ya daha gec",
+    "deliveryAddress": "Çatdırılma ünvanı",
+    "change": "Dəyiş",
+    "street": "Küçə və ev nömrəsi",
+    "gbStreet": "Küçə və ev adı və ya nömrəsi",
+    "flat": "Mənzil və ya bina",
+    "gbFlat": "Mənzil, bina və ya digər",
+    "optional": "istəyə bağlı",
+    "town": "Qəsəbə və ya kənd",
+    "driverNote": "Kuryer üçün qeyd",
+    "driverNotePlaceholder": "Məsələn: yan qapının zəngini basın",
+    "phone": {
+      "pickup": "Götürmə",
+      "delivery": "Çatdırılma",
+      "feeRow": "Çatdırılma {fee}",
+      "feeFree": "Çatdırılma pulsuz",
+      "phone": "Telefon nömrəsi",
+      "postcode": "Poçt indeksi",
+      "check": "Yoxla",
+      "inArea": "✓ Çatdırılma zonasında · {distance}",
+      "outside": "{distance} – {radius} zonasından kənarda",
+      "deliverAnyway": "Yenə də çatdır",
+      "notFound": "Poçt indeksi tapılmadı – yoxlayın",
+      "lookupDown": "Poçt indeksini yoxlamaq mümkün olmadı",
+      "street": "Küçə və ev nömrəsi",
+      "flat": "Mənzil — istəyə bağlı",
+      "town": "Qəsəbə və ya kənd",
+      "driverNote": "Kuryer üçün qeyd",
+      "addEmailNotes": "+ E-poçt / qeyd əlavə et",
+      "readyLine": "⚡ ~{n} dəq · çatdırılma təxminən {time}",
+      "windowFull": "Dolu",
+      "name": "Müştərinin adı",
+      "windowFullTitle": "Çatdırılma yarım saatı doludur: {time}",
+      "windowFullLine": "{n, plural, one {Bu yarım saata artıq # çatdırılma planlaşdırılıb.} other {Bu yarım saata artıq # çatdırılma planlaşdırılıb.}}",
+      "windowFullConfirm": "Çatdırılma yarım saatı doludur ({time}). Yenə də köçürülsün?",
+      "notFoundBy": {
+        "postcode": "Poçt indeksi tapılmadı – yoxlayın",
+        "eircode": "Eircode kodu tapılmadı – yoxlayın",
+        "zip": "ZIP kod tapılmadı – yoxlayın",
+        "postalCode": "Poçt kodu tapılmadı – yoxlayın"
+      },
+      "lookupDownBy": {
+        "postcode": "Poçt indeksini yoxlamaq mümkün olmadı",
+        "eircode": "Eircode kodunu yoxlamaq mümkün olmadı",
+        "zip": "ZIP kodu yoxlamaq mümkün olmadı",
+        "postalCode": "Poçt kodunu yoxlamaq mümkün olmadı"
+      },
+      "addressNotFound": "Ünvan tapılmadı – yoxlayın",
+      "addressLookupDown": "Ünvanı yoxlamaq mümkün olmadı",
+      "details": "Çatdırılma məlumatları",
+      "detailsPrompt": "Çatdırılma məlumatları…",
+      "deliveringAnyway": "Yenə də çatdırılır",
+      "phoneOrder": "telefon sifarişi",
+      "edited": "dəyişdirilib",
+      "addressHeading": "Ünvan",
+      "customerHeading": "Müştəri",
+      "detailsMissing": "Məlumatlar çatışmır"
+    },
+    "payTotal": "{total} ödə",
+    "tag": "ÇATDIRILMA",
+    "onItsWay": "Yoldadır",
+    "onItsWayLine": "Sifarişiniz yoldadır!",
+    "deliveringTo": "ÇATDIRILMA ÜNVANI",
+    "fullTime": "Dolu",
+    "settings": {
+      "title": "Çatdırılma",
+      "switch": "Çatdırılma",
+      "switchHelp": "Müştərilər götürmə ilə yanaşı çatdırılmanı da seçə bilsin.",
+      "distance": "Çatdırılma məsafəsi",
+      "unit": "{unit, select, km {km} other {mil}}",
+      "distanceHelp": "Satış etdiyiniz yerdən düz xətt üzrə. Yolla adətən bir az daha uzaqdır.",
+      "charge": "Çatdırılma haqqı",
+      "chargeHelp": "Pulsuz çatdırılma üçün 0 yazın.",
+      "phoneChargeQ": "Telefon sifarişləri üçün fərqli haqq?",
+      "phoneChargeQHelp": "«Sifariş əlavə et» bölməsində qəbul etdiyiniz sifarişlər üçün.",
+      "phoneCharge": "Telefon sifarişi haqqı",
+      "phoneChargeHelp": "Pulsuz üçün 0 yazın.",
+      "freeFrom": "Pulsuz çatdırılma həddi",
+      "freeFromHelp": "Bu məbləğ və ya daha çox olan yemək sifarişləri. Həmişə haqq almaq üçün boş saxlayın.",
+      "minimum": "Minimum sifariş",
+      "minimumHelp": "Çatdırılma haqqından əvvəlki yemək məbləği. Minimum yoxdursa, boş saxlayın.",
+      "takes": "Çatdırılma vaxtı (təxminən)",
+      "mins": "{n} dəq",
+      "takesHelp": "Çatdırılma vaxtını hesablamaq üçün mətbəxdəki hazırlanma vaxtına əlavə olunur.",
+      "maxPer30": "30 dəqiqədə maksimum çatdırılma sayı",
+      "maxPer30Help": "Yarım saatlarla sayılır (18:00, 18:30…), telefon sifarişləri də daxildir. Dolu yarım saatlar təklif edilmir. Limit yoxdursa, boş saxlayın.",
+      "cardWarning": "Onlayn çatdırılma üçün kartla ödəniş lazımdır. O vaxta qədər çatdırılma yalnız telefon sifarişləri üçündür.",
+      "setUpCard": "Kartla ödənişi qur",
+      "turnOffConfirm": "Hələ açıq çatdırılma sifarişləri: {n}. Yenə də söndürülsün?",
+      "turnOff": "Söndür",
+      "cancel": "Ləğv et",
+      "save": "Yadda saxla",
+      "saved": "Yadda saxlanıldı",
+      "saveFailed": "Yadda saxlamaq mümkün olmadı. Yenidən cəhd edin.",
+      "invalid": "Bu dəyəri yoxlayın.",
+      "eventOn": "Bu tədbir üçün aktivdir",
+      "eventOff": "Bu tədbir üçün deaktivdir",
+      "eventOffPickup": "Bu tədbir üçün deaktivdir. Götürmə açıq qalır.",
+      "stillOpen": "Hələ açıq çatdırılma sifarişləri: {n} – onlar davam edir.",
+      "notInCountryYet": "Ölkənizdə çatdırılma hələ mövcud deyil."
+    },
+    "card": {
+      "word": "ÇATDIRILMA",
+      "arrives": "çatma vaxtı ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "zonadan kənarda",
+      "notChecked": "yoxlanılmayıb",
+      "distance": "{unit, select, km {{n} km} other {{n} mil}}",
+      "deliverTo": "ÇATDIRILMA ÜNVANI",
+      "outForDelivery": "Çatdırılmaya göndərildi",
+      "outToast": "Sifariş #{id} {paidToo, select, yes {ödənildi və çatdırılmaya göndərildi} other {çatdırılmaya göndərildi}}",
+      "undoneNotOut": "Geri alındı — çatdırılmaya göndərilməyib",
+      "markPaidAndOut": "Ödənildi və çatdırılmaya göndər",
+      "cashAndOut": "Nağd və çatdırılmaya göndər",
+      "cardAndOut": "Kart və çatdırılmaya göndər"
+    },
+    "ticket": {
+      "banner": "ÇATDIRILMA",
+      "readyDeliver": "Hazır {ready} - Çatdır ~{time}",
+      "note": "QEYD: {note}",
+      "tel": "Tel. {phone}"
+    },
+    "email": {
+      "tag": "ÇATDIRILMA",
+      "around": "Təxminən {time}",
+      "deliveringTo": "Çatdırılma ünvanı: {address}",
+      "onItsWaySubject": "Sifariş #{id} yoldadır — {truck}",
+      "onItsWayHeading": "Sifarişiniz yoldadır!",
+      "onItsWayTo": "Ünvan: {address}.",
+      "viewOrder": "Sifarişə bax",
+      "operatorTag": "ÇATDIRILMA",
+      "operatorTo": "Çatdırılma ünvanı: {address}",
+      "operatorNote": "Qeyd: {note}",
+      "operatorTime": "Hazır {ready} · Çatdır ~{time}"
+    },
+    "timeChosen": "✓ Çatdırılma vaxtı: {time}",
+    "yourPostal": {
+      "postcode": "Poçt indeksiniz",
+      "eircode": "Eircode kodunuz",
+      "zip": "ZIP kodunuz",
+      "postalCode": "Poçt kodunuz"
+    },
+    "yourAddress": "Ünvanınız",
+    "notFoundBy": {
+      "postcode": "Bu poçt indeksini tapa bilmədik.",
+      "eircode": "Bu Eircode kodunu tapa bilmədik.",
+      "zip": "Bu ZIP kodu tapa bilmədik.",
+      "postalCode": "Bu poçt kodunu tapa bilmədik."
+    },
+    "notFoundAddress": "Bu ünvanı tapa bilmədik. Yoxlayıb yenidən cəhd edin.",
+    "unavailableAddress": "Hazırda ünvanları yoxlaya bilmirik. Bir az sonra yenidən cəhd edin.",
+    "outsideAddress": "Təəssüf ki, bu ünvana çatdırmırıq.",
+    "addressInside": "✓ Bu ünvana çatdırırıq.",
+    "townLabel": {
+      "area": "Qəsəbə və ya kənd",
+      "townOrArea": "Qəsəbə və ya ərazi",
+      "city": "Şəhər",
+      "suburb": "Məhəllə",
+      "townOrCity": "Qəsəbə və ya şəhər",
+      "district": "Rayon"
     }
   }
 }

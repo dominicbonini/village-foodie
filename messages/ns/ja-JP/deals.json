@@ -13,5 +13,11 @@
   "backButton": "戻る",
   "cancel": "キャンセル",
   "chooseRequired": "必須オプションを選択してください",
-  "apply": "セットを適用 · {amount}"
+  "apply": "セットを適用 · {amount}",
+  "slotProgress": "{x}/{n}",
+  "choosePick": "{n}点中{i}点目を選択…",
+  "autoFilled": "{dish} × {n}",
+  "included": "セット込み",
+  "qtyLabel": "{label} {qty}点",
+  "subLabel": "{category} › {sub}"
 }

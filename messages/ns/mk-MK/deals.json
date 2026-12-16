@@ -13,5 +13,11 @@
   "backButton": "Назад",
   "cancel": "Откажи",
   "chooseRequired": "Изберете ги задолжителните опции",
-  "apply": "Примени комбо мени · {amount}"
+  "apply": "Примени комбо мени · {amount}",
+  "slotProgress": "{x} од {n}",
+  "choosePick": "Изберете {i} од {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Вклучено",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

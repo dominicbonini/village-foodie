@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "บัตรสะสมแต้มดิจิทัล"
+    },
+    "delivery": {
+      "name": "ออเดอร์เดลิเวอรี"
     }
   },
   "cardRegionOnline": "{region} มาตรฐาน",

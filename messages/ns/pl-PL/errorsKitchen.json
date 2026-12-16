@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Dodaj nazwę wydarzenia} times {Dodaj godzinę rozpoczęcia i zakończenia} end {Koniec musi być po rozpoczęciu} van {Wybierz food truck} date {Wydarzenia tworzone tutaj są tylko na dziś} other {Sprawdź dane wydarzenia}}",
   "event_overlaps": "To nakłada się na inne dzisiejsze wydarzenie.",
   "order_finished_edit": "To zamówienie jest zakończone, więc nie można go zmienić.",
-  "order_finished_cancel": "To zamówienie jest zakończone, więc nie można go anulować."
+  "order_finished_cancel": "To zamówienie jest zakończone, więc nie można go anulować.",
+  "deal_pick_invalid": "{deal}: niektóre opcje są niedostępne. Wybierz ponownie.",
+  "delivery_unavailable": "Dostawa nie jest włączona dla tego wydarzenia.",
+  "delivery_window_full": "To półgodzinne okno dostaw jest pełne. Wybierz inną godzinę.",
+  "delivery_details": "Dodaj imię, numer telefonu i adres oraz sprawdź kod pocztowy.",
+  "delivery_no_time": "Na tym wydarzeniu nie ma już wolnych godzin dostawy. Wybierz godzinę.",
+  "delivery_outside_address": "Ten adres jest poza twoim obszarem dostaw. Zaznacz „Dowieź mimo to”, aby przyjąć zamówienie.",
+  "delivery_address_not_found": "Nie znaleziono adresu. Sprawdź go lub zaznacz „Dowieź mimo to”, aby przyjąć zamówienie."
 }

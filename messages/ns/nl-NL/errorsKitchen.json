@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Vul een naam voor het evenement in} times {Vul een begin- en eindtijd in} end {De eindtijd moet na het begin liggen} van {Kies een wagen} date {Evenementen die je hier maakt zijn alleen voor vandaag} other {Controleer de gegevens van het evenement}}",
   "event_overlaps": "Dit overlapt vandaag met een ander evenement.",
   "order_finished_edit": "Deze bestelling is afgerond, dus je kunt hem niet meer wijzigen.",
-  "order_finished_cancel": "Deze bestelling is afgerond, dus je kunt hem niet meer annuleren."
+  "order_finished_cancel": "Deze bestelling is afgerond, dus je kunt hem niet meer annuleren.",
+  "deal_pick_invalid": "Sommige keuzes voor {deal} zijn niet beschikbaar. Kies opnieuw.",
+  "delivery_unavailable": "Bezorgen staat niet aan voor dit evenement.",
+  "delivery_window_full": "Dat halfuur zit vol met bezorgingen. Kies een andere tijd.",
+  "delivery_details": "Vul naam, telefoonnummer en adres in en controleer de postcode.",
+  "delivery_no_time": "Er is geen bezorgtijd meer vrij bij dit evenement. Kies een tijd.",
+  "delivery_outside_address": "Dit adres ligt buiten je bezorggebied. Vink ‘Toch bezorgen’ aan om de bestelling aan te nemen.",
+  "delivery_address_not_found": "Adres niet gevonden. Controleer het, of vink ‘Toch bezorgen’ aan om de bestelling aan te nemen."
 }

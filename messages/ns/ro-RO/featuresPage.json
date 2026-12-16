@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Răspunsuri automate la întrebările de pe WhatsApp despre meniu și program.",
     "messenger_instagram_replies": "La fel ca răspunsurile automate pe WhatsApp, pentru întrebările de pe Messenger și Instagram.",
     "sms_order_alerts": "Trimiteți automat un SMS clienților când comanda lor este gata.",
-    "loyalty_stamp_cards": "Recompensați clienții fideli cu carduri digitale de fidelitate cu ștampile — colectate și folosite automat."
+    "loyalty_stamp_cards": "Recompensați clienții fideli cu carduri digitale de fidelitate cu ștampile — colectate și folosite automat.",
+    "delivery": "Livrează clienților din apropiere. Tu alegi distanța, taxa de livrare și comanda minimă."
   },
   "metaTitle": "Planuri și funcții comparate — HatchGrab {country}"
 }

@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} livres",
     "windowShort": "{start}–{end} · {cat} · {free} livres, precisa de {share}",
     "kitchen": "Sua cozinha prepara até {cap} itens por vez. Entre {start} e {end} ela já está preparando {existing}, e este pedido precisa de mais {add}.",
-    "beforeOpen": "{cat} para {slot} precisaria começar a ser preparado antes de o evento abrir."
+    "beforeOpen": "{cat} para {slot} precisaria começar a ser preparado antes de o evento abrir.",
+    "tooSoon": "Já é tarde para começar a preparar {cat} para {slot}."
   }
 }

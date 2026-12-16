@@ -34,5 +34,16 @@
   "order_not_placed": "Samahani — hatukuweza kuweka oda yako. Hakuna pesa iliyokatwa.",
   "truck_not_taking_orders": "Food truck hii haipokei tena oda. Hakuna pesa iliyokatwa.",
   "category_closed_paying": "Samahani — kategoria hii ilifungwa ulipokuwa ukilipa, kwa hiyo hatukuweza kuweka oda yako: {category}. Hakuna pesa iliyokatwa.",
-  "pay_at_hatch_unavailable": "Food truck hii haipokei oda za “Lipa ukichukua” mtandaoni kwa sasa. Tafadhali lipa kwa kadi."
+  "pay_at_hatch_unavailable": "Food truck hii haipokei oda za “Lipa ukichukua” mtandaoni kwa sasa. Tafadhali lipa kwa kadi.",
+  "deal_pick_invalid": "Baadhi ya machaguo ya {deal} hayapatikani. Tafadhali chagua tena.",
+  "delivery_unavailable": "Usafirishaji haupatikani kwa oda hii. Unaweza kuagiza ili kuchukua oda mwenyewe.",
+  "delivery_outside": "Samahani, hatusafirishi kwenda postikodi {postcode}.",
+  "delivery_not_found": "Hatukuipata postikodi hiyo.",
+  "delivery_lookup_down": "Hatuwezi kukagua postikodi kwa sasa. Jaribu tena baada ya muda mfupi.",
+  "delivery_minimum": "Ongeza {amount} zaidi ili kupata usafirishaji",
+  "delivery_window_full": "Muda huo wa usafirishaji umejaa. Chagua muda mwingine.",
+  "delivery_details": "Tafadhali jaza anwani yako na namba yako ya simu.",
+  "delivery_outside_address": "Samahani, hatusafirishi kwenda anwani hii.",
+  "delivery_address_not_found": "Hatukuipata anwani hiyo. Ikague kisha ujaribu tena.",
+  "delivery_lookup_down_address": "Hatuwezi kukagua anwani kwa sasa. Jaribu tena baada ya muda mfupi."
 }

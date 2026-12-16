@@ -15,5 +15,6 @@
     "companyNumber": "Selskabsnr.",
     "registrationNumber": "Registreringsnr.",
     "taxNumber": "{label}-nr."
-  }
+  },
+  "delivery": "Leveringsgebyr"
 }

@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · פנויים: {free}",
     "windowShort": "{start}–{end} · {cat} · פנויים: {free}, נדרשים: {share}",
     "kitchen": "המטבח שלכם מבשל עד {cap} פריטים בבת אחת. בין {start} לבין {end} כבר בבישול: {existing}, וההזמנה הזו צריכה עוד {add}.",
-    "beforeOpen": "הבישול של {cat} עבור {slot} יצטרך להתחיל לפני שהאירוע נפתח."
+    "beforeOpen": "הבישול של {cat} עבור {slot} יצטרך להתחיל לפני שהאירוע נפתח.",
+    "tooSoon": "כבר מאוחר מדי להתחיל את הבישול של {cat} עבור {slot}."
   }
 }

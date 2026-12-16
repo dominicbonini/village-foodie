@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · nafasi wazi: {free}",
     "windowShort": "{start}–{end} · {cat} · nafasi wazi: {free}, inahitaji {share}",
     "kitchen": "Jiko lako linapika hadi bidhaa {cap} kwa wakati mmoja. Kati ya saa {start} na {end} tayari linapika {existing}, na oda hii inahitaji {add} zaidi.",
-    "beforeOpen": "{cat}: kwa {slot} ingehitaji kuanza kupikwa kabla ya tukio lako kufunguliwa."
+    "beforeOpen": "{cat}: kwa {slot} ingehitaji kuanza kupikwa kabla ya tukio lako kufunguliwa.",
+    "tooSoon": "{cat}: ni kuchelewa mno kuanza kupika kwa {slot}."
   }
 }

@@ -13,5 +13,11 @@
   "backButton": "பின்செல்லவும்",
   "cancel": "இரத்துச் செய்யவும்",
   "chooseRequired": "கட்டாயத் தெரிவுகளைத் தேர்ந்தெடுக்கவும்",
-  "apply": "செட் மெனுவைப் பயன்படுத்தவும் · {amount}"
+  "apply": "செட் மெனுவைப் பயன்படுத்தவும் · {amount}",
+  "slotProgress": "{n}இல் {x}",
+  "choosePick": "தேர்ந்தெடுக்கவும்: {n}இல் {i}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "உள்ளடங்கும்",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · boş yer: {free}",
     "windowShort": "{start}–{end} · {cat} · boş yer: {free}, lazımdır: {share}",
     "kitchen": "Mətbəxiniz eyni anda ən çox {cap} məhsul hazırlayır. {start}–{end} aralığında artıq {existing} məhsul hazırlanır, bu sifariş isə daha {add} məhsul tələb edir.",
-    "beforeOpen": "{cat} ({slot} üçün) tədbiriniz açılmazdan əvvəl hazırlanmağa başlamalı olardı."
+    "beforeOpen": "{cat} ({slot} üçün) tədbiriniz açılmazdan əvvəl hazırlanmağa başlamalı olardı.",
+    "tooSoon": "{cat} ({slot} üçün) hazırlanmağa başlamaq üçün artıq gecdir."
   }
 }

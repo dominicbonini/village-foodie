@@ -25,7 +25,8 @@
     "chooseCategory": "श्रेणी रोज्नुहोस्",
     "itemAdded": "आइटम थपियो",
     "itemRemoved": "आइटम हटाइयो",
-    "categoryOrderUpdated": "श्रेणीको क्रम अपडेट भयो"
+    "categoryOrderUpdated": "श्रेणीको क्रम अपडेट भयो",
+    "itemOrderUpdated": "आइटमको क्रम अपडेट भयो"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# आइटम} other {# आइटम}} ग्राहकहरूलाई देखिँदैन",

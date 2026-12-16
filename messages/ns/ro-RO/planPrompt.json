@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Documentele",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "Livrarea",
+      "many": "no"
     }
   }
 }

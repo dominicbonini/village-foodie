@@ -13,5 +13,11 @@
   "backButton": "Zpět",
   "cancel": "Zrušit",
   "chooseRequired": "Vyberte povinné možnosti",
-  "apply": "Použít menu · {amount}"
+  "apply": "Použít menu · {amount}",
+  "slotProgress": "{x} z {n}",
+  "choosePick": "Vyberte {i} z {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "V ceně",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

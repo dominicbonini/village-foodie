@@ -34,5 +34,16 @@
   "order_not_placed": "Žal vašega naročila nismo mogli oddati. Denar vam ni bil odtegnjen.",
   "truck_not_taking_orders": "Ta food truck ne sprejema več naročil. Denar vam ni bil odtegnjen.",
   "category_closed_paying": "Žal se je kategorija {category} med vašim plačilom zaprla, zato naročila nismo mogli oddati. Denar vam ni bil odtegnjen.",
-  "pay_at_hatch_unavailable": "Ta food truck trenutno ne sprejema spletnih naročil s plačilom ob prevzemu. Plačajte s kartico."
+  "pay_at_hatch_unavailable": "Ta food truck trenutno ne sprejema spletnih naročil s plačilom ob prevzemu. Plačajte s kartico.",
+  "deal_pick_invalid": "Nekatere izbire v ponudbi {deal} niso na voljo. Prosimo, izberite znova.",
+  "delivery_unavailable": "Dostava za to naročilo ni na voljo. Naročite lahko s prevzemom.",
+  "delivery_outside": "Žal ne dostavljamo na poštno številko {postcode}.",
+  "delivery_not_found": "Te poštne številke nismo našli.",
+  "delivery_lookup_down": "Poštnih številk trenutno ne moremo preveriti. Poskusite znova čez nekaj časa.",
+  "delivery_minimum": "Za dostavo dodajte še {amount}",
+  "delivery_window_full": "Ta čas dostave je že zaseden. Izberite drug čas.",
+  "delivery_details": "Vpišite naslov in telefonsko številko.",
+  "delivery_outside_address": "Žal na ta naslov ne dostavljamo.",
+  "delivery_address_not_found": "Tega naslova nismo našli. Preverite ga in poskusite znova.",
+  "delivery_lookup_down_address": "Naslovov trenutno ne moremo preveriti. Poskusite znova čez nekaj časa."
 }

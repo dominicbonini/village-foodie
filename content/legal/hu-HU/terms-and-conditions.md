@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Általános szerződési feltételek
 
 **Utolsó frissítés:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Ezek a korlátozások tükrözik a szolgáltatás árát, azt a tényt, hogy a c
 - A szolgáltatást nem másolhatja, nem fejtheti vissza, nem értékesítheti tovább és nem forgalmazhatja saját márkanév alatt, és nem használhatja versengő termék létrehozására.
 - A szolgáltatás használatára vonatkozó anonimizált, összesített adatokat felhasználhatjuk a szolgáltatás működtetésére és fejlesztésére. Ezek soha nem teszik azonosíthatóvá sem Önt, sem a vásárlóit.
 - Kereskedelmi nevét vagy logóját előzetes megkérdezése nélkül nem használjuk marketingünkben. Ha szeretnénk bemutatni Önt, engedélyért fordulunk Önhöz, és Ön szabadon nemet mondhat, vagy később visszavonhatja az engedélyét.
+- A HatchGrab a Google Térkép funkcióit és tartalmait használja a kiszállítási címek ellenőrzésére az Egyesült Királyságon kívül. Ezek használatára a [Google Térkép Általános Szerződési Feltételei](https://maps.google.com/help/terms_maps/) és a [Google Adatvédelmi irányelvei](https://policies.google.com/privacy) vonatkoznak.
 
 ---
 

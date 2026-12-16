@@ -586,7 +586,8 @@
       "companyNumber": "የኩባንያ ቁ.",
       "registrationNumber": "የምዝገባ ቁ.",
       "taxNumber": "የ{label} ቁ."
-    }
+    },
+    "delivery": "የማድረሻ ክፍያ"
   },
   "menuBadges": {
     "soldOut": "አልቋል",
@@ -701,7 +702,18 @@
     "order_not_placed": "ይቅርታ — ትዕዛዝዎን ማስገባት አልቻልንም። ምንም ገንዘብ አልተቀነሰም።",
     "truck_not_taking_orders": "ይህ የምግብ መኪና ከእንግዲህ ትዕዛዝ አይቀበልም። ምንም ገንዘብ አልተቀነሰም።",
     "category_closed_paying": "ይቅርታ — እየከፈሉ ሳሉ {category} ስለተዘጋ ትዕዛዝዎን ማስገባት አልቻልንም። ምንም ገንዘብ አልተቀነሰም።",
-    "pay_at_hatch_unavailable": "ይህ የምግብ መኪና በአሁኑ ጊዜ “ሲወስዱ ይክፈሉ” ትዕዛዞችን በኦንላይን እየተቀበለ አይደለም። እባክዎ በካርድ ይክፈሉ።"
+    "pay_at_hatch_unavailable": "ይህ የምግብ መኪና በአሁኑ ጊዜ “ሲወስዱ ይክፈሉ” ትዕዛዞችን በኦንላይን እየተቀበለ አይደለም። እባክዎ በካርድ ይክፈሉ።",
+    "deal_pick_invalid": "አንዳንድ የ{deal} ምርጫዎች አይገኙም። እባክዎ እንደገና ይምረጡ።",
+    "delivery_unavailable": "ለዚህ ትዕዛዝ ማድረስ አይገኝም። መጥተው ለመውሰድ ማዘዝ ይችላሉ።",
+    "delivery_outside": "ይቅርታ፣ ወደ ፖስትኮድ {postcode} አናደርስም።",
+    "delivery_not_found": "ያንን ፖስትኮድ ማግኘት አልቻልንም።",
+    "delivery_lookup_down": "አሁን ፖስትኮዶችን ማረጋገጥ አንችልም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
+    "delivery_minimum": "ለማድረስ ተጨማሪ {amount} ያክሉ",
+    "delivery_window_full": "ያ የማድረሻ ሰዓት ሞልቷል። ሌላ ሰዓት ይምረጡ።",
+    "delivery_details": "እባክዎ አድራሻዎን እና ስልክ ቁጥርዎን ይሙሉ።",
+    "delivery_outside_address": "ይቅርታ፣ ወደዚህ አድራሻ አናደርስም።",
+    "delivery_address_not_found": "ያንን አድራሻ ማግኘት አልቻልንም። ያረጋግጡትና እንደገና ይሞክሩ።",
+    "delivery_lookup_down_address": "አሁን አድራሻዎችን ማረጋገጥ አንችልም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።"
   },
   "deals": {
     "back": "← ወደ ኋላ",
@@ -718,7 +730,13 @@
     "backButton": "ወደ ኋላ",
     "cancel": "ይቅር",
     "chooseRequired": "ግዴታ የሆኑ አማራጮችን ይምረጡ",
-    "apply": "ጥምር ምግቡን ያክሉ · {amount}"
+    "apply": "ጥምር ምግቡን ያክሉ · {amount}",
+    "slotProgress": "{x}/{n}",
+    "choosePick": "ከ{n} ውስጥ {i}ኛውን ይምረጡ…",
+    "autoFilled": "{dish} × {n}",
+    "included": "የተካተተ",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "ሰላም 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {የዝግጅት ስም ያክሉ} times {የመጀመሪያና የማብቂያ ሰዓት ያክሉ} end {የማብቂያ ሰዓቱ ከመጀመሪያ ሰዓቱ በኋላ መሆን አለበት} van {ተሽከርካሪ ይምረጡ} date {እዚህ የሚፈጠሩ ዝግጅቶች ለዛሬ ብቻ ናቸው} other {የዝግጅቱን ዝርዝሮች ያረጋግጡ}}",
     "event_overlaps": "ይህ ዛሬ ካለ ሌላ ዝግጅት ጋር ይደራረባል።",
     "order_finished_edit": "ይህ ትዕዛዝ ተጠናቋል፣ ስለዚህ ሊቀየር አይችልም።",
-    "order_finished_cancel": "ይህ ትዕዛዝ ተጠናቋል፣ ስለዚህ ሊሰረዝ አይችልም።"
+    "order_finished_cancel": "ይህ ትዕዛዝ ተጠናቋል፣ ስለዚህ ሊሰረዝ አይችልም።",
+    "deal_pick_invalid": "አንዳንድ የ{deal} ምርጫዎች አይገኙም። እንደገና ይምረጡ።",
+    "delivery_unavailable": "ለዚህ ዝግጅት ማድረስ አልበራም።",
+    "delivery_window_full": "ያ ግማሽ ሰዓት ለማድረስ ሞልቷል። ሌላ ሰዓት ይምረጡ።",
+    "delivery_details": "ስሙን፣ ስልክ ቁጥሩን እና አድራሻውን ያክሉ፣ ፖስትኮዱንም ያረጋግጡ።",
+    "delivery_no_time": "በዚህ ዝግጅት ምንም የማድረሻ ሰዓት አልቀረም። ሰዓት ይምረጡ።",
+    "delivery_outside_address": "ይህ አድራሻ ከማድረሻ ክልልዎ ውጪ ነው። ትዕዛዙን ለመቀበል “ቢሆንም ያድርሱ”ን ምልክት ያድርጉ።",
+    "delivery_address_not_found": "አድራሻው አልተገኘም። ያረጋግጡት፣ ወይም ትዕዛዙን ለመቀበል “ቢሆንም ያድርሱ”ን ምልክት ያድርጉ።"
   },
   "kitchenModals": {
     "close": "ይዝጉ",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · {free} ነፃ",
       "windowShort": "{start}–{end} · {cat} · {free} ነፃ፣ የሚያስፈልገው {share}",
       "kitchen": "ኩሽናዎ በአንድ ጊዜ እስከ {cap} ንጥሎች ያበስላል። በዚህ ጊዜ ውስጥ ({start}–{end}) አስቀድሞ {existing} ንጥሎችን እያበሰለ ነው፤ ይህ ትዕዛዝ ደግሞ {add} ተጨማሪ ይፈልጋል።",
-      "beforeOpen": "{cat} — ለክፍለ ጊዜው {slot} ዝግጁ እንዲሆን ዝግጅትዎ ከመከፈቱ በፊት ማብሰል መጀመር ያስፈልጋል።"
+      "beforeOpen": "{cat} — ለክፍለ ጊዜው {slot} ዝግጁ እንዲሆን ዝግጅትዎ ከመከፈቱ በፊት ማብሰል መጀመር ያስፈልጋል።",
+      "tooSoon": "{cat} — ለክፍለ ጊዜው {slot} ማብሰል ለመጀመር ጊዜው አልፏል።"
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "ጥምር ምግቡን ያስቀምጡ",
     "emptyBody": "እንደ “የምሳ ጥምር ምግብ — ማንኛውም ፒዛ + መጠጥ + መጥመቂያ፣ ዋጋ፦ {price}” ያለ ጥምር ምግብ ይፍጠሩ",
     "manualHelp": "“የሥራ ፕሮግራም” በሚለው ትር ውስጥ ካላበሩት በስተቀር ይህ ጥምር ምግብ በዝግጅቶች ላይ አይታይም።",
-    "saving": "በማስቀመጥ ላይ…"
+    "saving": "በማስቀመጥ ላይ…",
+    "howMany": "ብዛት",
+    "slotPanelTitle": "ቦታ {n} – ደንበኞች ምን መምረጥ ይችላሉ?",
+    "slotPanelHelp": "ሙሉ ምድብን ምልክት ያድርጉ፣ ወይም ንዑስ ምድቦችን ወይም ነጠላ ንጥሎችን ለመምረጥ ይክፈቱት።",
+    "all": "ሁሉም",
+    "showsAs": "እንዲህ ይታያል፦ {label}",
+    "done": "ተጠናቋል",
+    "summary": "{n, plural, one {ደንበኞች {count} ንጥል ይመርጣሉ፦ {parts}} other {ደንበኞች {count} ንጥሎችን ይመርጣሉ፦ {parts}}}",
+    "summaryIncluded": "{n, plural, one {ደንበኞች {count} ንጥል ይመርጣሉ፤ ጥምር ምግቡ ተጨማሪ {inc} ያካትታል፦ {parts} · የተካተተ፦ {included}} other {ደንበኞች {count} ንጥሎችን ይመርጣሉ፤ ጥምር ምግቡ ተጨማሪ {inc} ያካትታል፦ {parts} · የተካተተ፦ {included}}}",
+    "summaryAllIncluded": "{n, plural, one {ጥምር ምግቡ {count} ንጥል ያካትታል፦ {included}} other {ጥምር ምግቡ {count} ንጥሎችን ያካትታል፦ {included}}}",
+    "items": "{n, plural, one {{count} ንጥል} other {{count} ንጥሎች}}",
+    "close": "ዝጋ",
+    "fewer": "ይቀንሱ",
+    "more": "ይጨምሩ"
   },
   "eventTypes": {
     "title": "የዝግጅት ዓይነቶች",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "ምድብ ይምረጡ",
       "itemAdded": "ንጥሉ ተጨምሯል",
       "itemRemoved": "ንጥሉ ተወግዷል",
-      "categoryOrderUpdated": "የምድቦቹ ቅደም ተከተል ተዘምኗል"
+      "categoryOrderUpdated": "የምድቦቹ ቅደም ተከተል ተዘምኗል",
+      "itemOrderUpdated": "የንጥሎቹ ቅደም ተከተል ተዘምኗል"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# ንጥል ለደንበኞች አይታይም} other {# ንጥሎች ለደንበኞች አይታዩም}}",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "ዲጂታል የታማኝነት ማኅተም ካርዶች"
+      },
+      "delivery": {
+        "name": "የማድረስ ትዕዛዞች"
       }
     },
     "cardRegionOnline": "መደበኛ {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "ሰነዶች",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "ማድረስ",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "ስለ ሜኑዎና ስለ ሥራ ፕሮግራምዎ ለሚጠየቁ ጥያቄዎች የWhatsApp ራስ-ሰር ምላሽ ይስጡ።",
       "messenger_instagram_replies": "ልክ የWhatsApp ራስ-ሰር ምላሽ እንደሚሠራው፣ ለMessenger እና ለInstagram ጥያቄዎች።",
       "sms_order_alerts": "ትዕዛዛቸው ዝግጁ ሲሆን ለደንበኞች በራስ-ሰር የጽሑፍ መልዕክት (SMS) ይላኩ።",
-      "loyalty_stamp_cards": "ተመልሰው የሚመጡ ደንበኞችን በዲጂታል የማኅተም ካርዶች ይሸልሙ — በራስ-ሰር ይሰበሰባሉ፣ በራስ-ሰር ጥቅም ላይ ይውላሉ።"
+      "loyalty_stamp_cards": "ተመልሰው የሚመጡ ደንበኞችን በዲጂታል የማኅተም ካርዶች ይሸልሙ — በራስ-ሰር ይሰበሰባሉ፣ በራስ-ሰር ጥቅም ላይ ይውላሉ።",
+      "delivery": "በአቅራቢያ ላሉ ደንበኞች ያድርሱ። የማድረሻ ርቀቱን፣ የማድረሻ ክፍያውን እና ዝቅተኛውን ትዕዛዝ እርስዎ ይመርጣሉ።"
     },
     "metaTitle": "የፓኬጆችና የአገልግሎቶች ንጽጽር — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "«{quote}»"
+    }
+  },
+  "delivery": {
+    "pickup": "መጥቶ መውሰድ",
+    "orDelivery": "ወይም ማድረስ",
+    "delivery": "ማድረስ",
+    "sheetTitle": "መጥቶ መውሰድ ወይም ማድረስ",
+    "yourPostcode": "የእርስዎ ፖስትኮድ",
+    "check": "ያረጋግጡ",
+    "checking": "በማረጋገጥ ላይ…",
+    "done": "ተጠናቋል",
+    "available": "✓ ማድረስ ይገኛል",
+    "feeFreeFrom": "ማድረስ {fee} · ነፃ፦ {freeFrom} እና ከዚያ በላይ",
+    "fee": "ማድረስ {fee}",
+    "freeDelivery": "ነፃ ማድረስ",
+    "minimum": "ዝቅተኛ ትዕዛዝ {amount}",
+    "cardPayment": "የካርድ ክፍያ",
+    "outside": "ይቅርታ፣ ወደ ፖስትኮድ {postcode} አናደርስም።",
+    "pickupInstead": "በምትኩ መጥተው ለመውሰድ ይዘዙ",
+    "notFound": "ያንን ፖስትኮድ ማግኘት አልቻልንም።",
+    "unavailable": "አሁን ፖስትኮዶችን ማረጋገጥ አንችልም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
+    "noDeliveryToday": "ዛሬ ማድረስ የለም።",
+    "addForMinimum": "ለማድረስ ተጨማሪ {amount} ያክሉ",
+    "addForFree": "ለነፃ ማድረስ ተጨማሪ {amount} ያክሉ",
+    "switchToDelivery": "ወደ ማድረስ ይቀይሩ",
+    "food": "ምግብ",
+    "free": "ነፃ",
+    "total": "ጠቅላላ ድምር",
+    "deliveryTime": "የማድረሻ ሰዓት",
+    "asap": "በተቻለ ፍጥነት",
+    "around": "{time} አካባቢ",
+    "chooseTime": "ሰዓት ይምረጡ",
+    "orLater": "{time} ወይም ከዚያ በኋላ",
+    "deliveryAddress": "የማድረሻ አድራሻ",
+    "change": "ይቀይሩ",
+    "street": "የቤት ቁጥር እና መንገድ",
+    "gbStreet": "የቤት ስም ወይም ቁጥር እና መንገድ",
+    "flat": "አፓርትመንት ወይም ሕንፃ",
+    "gbFlat": "አፓርትመንት፣ ሕንፃ ወይም ሌላ",
+    "optional": "አማራጭ",
+    "town": "ከተማ ወይም መንደር",
+    "driverNote": "ለአሽከርካሪው ማስታወሻ",
+    "driverNotePlaceholder": "ለምሳሌ፦ የጎን ደወሉን ይደውሉ",
+    "phone": {
+      "pickup": "መጥቶ መውሰድ",
+      "delivery": "ማድረስ",
+      "feeRow": "ማድረስ {fee}",
+      "feeFree": "ማድረስ ነፃ",
+      "phone": "ስልክ ቁጥር",
+      "postcode": "ፖስትኮድ",
+      "check": "ያረጋግጡ",
+      "inArea": "✓ በአካባቢዎ ውስጥ · {distance}",
+      "outside": "{distance} – ከክልልዎ ({radius}) ውጪ",
+      "deliverAnyway": "ቢሆንም ያድርሱ",
+      "notFound": "ፖስትኮዱ አልተገኘም – ያረጋግጡት",
+      "lookupDown": "ፖስትኮዱን ማረጋገጥ አልተቻለም",
+      "street": "የቤት ቁጥር እና መንገድ",
+      "flat": "አፓርትመንት — አማራጭ",
+      "town": "ከተማ ወይም መንደር",
+      "driverNote": "ለአሽከርካሪው ማስታወሻ",
+      "addEmailNotes": "+ ኢሜይል / ማስታወሻ ያክሉ",
+      "readyLine": "⚡ ~{n} ደቂቃ · ማድረስ {time} አካባቢ",
+      "windowFull": "ሞልቷል",
+      "name": "የደንበኛ ስም",
+      "windowFullTitle": "የማድረሻ ግማሽ ሰዓት ሞልቷል፦ {time}",
+      "windowFullLine": "{n, plural, one {በዚህ ግማሽ ሰዓት # ማድረስ አስቀድሞ ተይዟል።} other {በዚህ ግማሽ ሰዓት # ማድረሶች አስቀድመው ተይዘዋል።}}",
+      "windowFullConfirm": "የማድረሻ ግማሽ ሰዓት ({time}) ሞልቷል። ቢሆንም ይዛወር?",
+      "notFoundBy": {
+        "postcode": "ፖስትኮዱ አልተገኘም – ያረጋግጡት",
+        "eircode": "Eircode አልተገኘም – ያረጋግጡት",
+        "zip": "ZIP ኮዱ አልተገኘም – ያረጋግጡት",
+        "postalCode": "የፖስታ ኮዱ አልተገኘም – ያረጋግጡት"
+      },
+      "lookupDownBy": {
+        "postcode": "ፖስትኮዱን ማረጋገጥ አልተቻለም",
+        "eircode": "Eircodeን ማረጋገጥ አልተቻለም",
+        "zip": "ZIP ኮዱን ማረጋገጥ አልተቻለም",
+        "postalCode": "የፖስታ ኮዱን ማረጋገጥ አልተቻለም"
+      },
+      "addressNotFound": "አድራሻው አልተገኘም – ያረጋግጡት",
+      "addressLookupDown": "አድራሻውን ማረጋገጥ አልተቻለም",
+      "details": "የማድረስ ዝርዝሮች",
+      "detailsPrompt": "የማድረስ ዝርዝሮች…",
+      "deliveringAnyway": "ቢሆንም ይደርሳል",
+      "phoneOrder": "የስልክ ትዕዛዝ",
+      "edited": "ተስተካክሏል",
+      "addressHeading": "አድራሻ",
+      "customerHeading": "ደንበኛ",
+      "detailsMissing": "ዝርዝሮች ይጎድላሉ"
+    },
+    "payTotal": "{total} ይክፈሉ",
+    "tag": "ማድረስ",
+    "onItsWay": "በመንገድ ላይ ነው",
+    "onItsWayLine": "ትዕዛዝዎ በመንገድ ላይ ነው!",
+    "deliveringTo": "የሚደርስበት",
+    "fullTime": "ሞልቷል",
+    "settings": {
+      "title": "ማድረስ",
+      "switch": "ማድረስ",
+      "switchHelp": "ደንበኞች ከመጥቶ መውሰድ በተጨማሪ ማድረስን እንዲመርጡ ይፍቀዱ።",
+      "distance": "የማድረሻ ርቀት",
+      "unit": "{unit, select, km {ኪሜ} other {ማይል}}",
+      "distanceHelp": "ከሚሸጡበት ቦታ በቀጥታ መስመር። በመኪና ብዙውን ጊዜ ትንሽ ይርቃል።",
+      "charge": "የማድረሻ ክፍያ",
+      "chargeHelp": "ለነፃ ማድረስ 0 ያስገቡ።",
+      "phoneChargeQ": "ለስልክ ትዕዛዞች የተለየ ክፍያ?",
+      "phoneChargeQHelp": "በ«ትዕዛዝ ያክሉ» ለሚወስዷቸው ትዕዛዞች።",
+      "phoneCharge": "የስልክ ትዕዛዝ ክፍያ",
+      "phoneChargeHelp": "ለነፃ 0 ያስገቡ።",
+      "freeFrom": "ነፃ ማድረስ ከዚህ መጠን ጀምሮ",
+      "freeFromHelp": "የዚህ መጠን ወይም ከዚያ በላይ የሆኑ የምግብ ትዕዛዞች። ሁልጊዜ ለማስከፈል ባዶ ይተዉት።",
+      "minimum": "ዝቅተኛ ትዕዛዝ",
+      "minimumHelp": "ከማድረሻ ክፍያ በፊት ያለው የምግብ ድምር። ዝቅተኛ መጠን ከሌለ ባዶ ይተዉት።",
+      "takes": "ማድረስ የሚወስደው ጊዜ በግምት",
+      "mins": "{n} ደቂቃ",
+      "takesHelp": "የማድረሻ ሰዓቱን ለማግኘት በኩሽና ጊዜዎ ላይ ይደመራል።",
+      "maxPer30": "በ30 ደቂቃ ከፍተኛው የማድረስ ብዛት",
+      "maxPer30Help": "በግማሽ ሰዓት ይቆጠራል (18:00፣ 18:30…)፣ የስልክ ትዕዛዞችንም ጨምሮ። የሞሉ ግማሽ ሰዓቶች አይቀርቡም። ገደብ ከሌለ ባዶ ይተዉት።",
+      "cardWarning": "የኦንላይን ማድረስ የካርድ ክፍያ ይፈልጋል። እስከዚያ ድረስ ማድረስ ለስልክ ትዕዛዞች ብቻ ነው።",
+      "setUpCard": "የካርድ ክፍያን ያዘጋጁ",
+      "turnOffConfirm": "ገና ክፍት የሆኑ {n} የማድረስ ትዕዛዞች አሉዎት። ቢሆንም ይጥፋ?",
+      "turnOff": "ያጥፉ",
+      "cancel": "ይቅር",
+      "save": "ያስቀምጡ",
+      "saved": "ተቀምጧል",
+      "saveFailed": "ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።",
+      "invalid": "ይህን እሴት ያረጋግጡ።",
+      "eventOn": "ለዚህ ዝግጅት በርቷል",
+      "eventOff": "ለዚህ ዝግጅት ጠፍቷል",
+      "eventOffPickup": "ለዚህ ዝግጅት ጠፍቷል። መጥቶ መውሰድ ክፍት ሆኖ ይቆያል።",
+      "stillOpen": "{n} የማድረስ ትዕዛዞች ገና ክፍት ናቸው – ይቀጥላሉ።",
+      "notInCountryYet": "ማድረስ በአገርዎ ገና አይገኝም።"
+    },
+    "card": {
+      "word": "ማድረስ",
+      "arrives": "~{time} ይደርሳል",
+      "kitchen": "~{time}",
+      "outsideArea": "ከክልል ውጪ",
+      "notChecked": "አልተረጋገጠም",
+      "distance": "{unit, select, km {{n} ኪሜ} other {{n} ማይል}}",
+      "deliverTo": "የሚደርስበት",
+      "outForDelivery": "ለማድረስ ወጥቷል",
+      "outToast": "ትዕዛዝ #{id} {paidToo, select, yes {ተከፍሎ ለማድረስ ወጥቷል} other {ለማድረስ ወጥቷል}}",
+      "undoneNotOut": "ተቀልብሷል — ለማድረስ አልወጣም",
+      "markPaidAndOut": "ተከፍሎ ለማድረስ እንደወጣ ምልክት ያድርጉ",
+      "cashAndOut": "በጥሬ ገንዘብ ተከፍሎ ለማድረስ ወጥቷል",
+      "cardAndOut": "በካርድ ተከፍሎ ለማድረስ ወጥቷል"
+    },
+    "ticket": {
+      "banner": "ማድረስ",
+      "readyDeliver": "ዝግጁ {ready} - ማድረስ ~{time}",
+      "note": "ማስታወሻ፦ {note}",
+      "tel": "ስልክ {phone}"
+    },
+    "email": {
+      "tag": "ማድረስ",
+      "around": "{time} አካባቢ",
+      "deliveringTo": "የሚደርስበት፦ {address}",
+      "onItsWaySubject": "ትዕዛዝ #{id} በመንገድ ላይ ነው — {truck}",
+      "onItsWayHeading": "ትዕዛዝዎ በመንገድ ላይ ነው!",
+      "onItsWayTo": "አድራሻ፦ {address}።",
+      "viewOrder": "ትዕዛዙን ይመልከቱ",
+      "operatorTag": "ማድረስ",
+      "operatorTo": "የሚደርስበት፦ {address}",
+      "operatorNote": "ማስታወሻ፦ {note}",
+      "operatorTime": "ዝግጁ {ready} · ማድረስ ~{time}"
+    },
+    "timeChosen": "✓ የማድረሻ ሰዓት፦ {time}",
+    "yourPostal": {
+      "postcode": "የእርስዎ ፖስትኮድ",
+      "eircode": "የእርስዎ Eircode",
+      "zip": "የእርስዎ ZIP ኮድ",
+      "postalCode": "የእርስዎ የፖስታ ኮድ"
+    },
+    "yourAddress": "የእርስዎ አድራሻ",
+    "notFoundBy": {
+      "postcode": "ያንን ፖስትኮድ ማግኘት አልቻልንም።",
+      "eircode": "ያንን Eircode ማግኘት አልቻልንም።",
+      "zip": "ያንን ZIP ኮድ ማግኘት አልቻልንም።",
+      "postalCode": "ያንን የፖስታ ኮድ ማግኘት አልቻልንም።"
+    },
+    "notFoundAddress": "ያንን አድራሻ ማግኘት አልቻልንም። ያረጋግጡትና እንደገና ይሞክሩ።",
+    "unavailableAddress": "አሁን አድራሻዎችን ማረጋገጥ አንችልም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
+    "outsideAddress": "ይቅርታ፣ ወደዚህ አድራሻ አናደርስም።",
+    "addressInside": "✓ ወደዚህ አድራሻ እናደርሳለን።",
+    "townLabel": {
+      "area": "ከተማ ወይም መንደር",
+      "townOrArea": "ከተማ ወይም አካባቢ",
+      "city": "ከተማ",
+      "suburb": "ሰፈር",
+      "townOrCity": "ከተማ",
+      "district": "ወረዳ"
     }
   }
 }

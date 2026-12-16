@@ -13,5 +13,11 @@
   "backButton": "वापस",
   "cancel": "रद्द करें",
   "chooseRequired": "ज़रूरी विकल्प चुनें",
-  "apply": "कॉम्बो लगाएँ · {amount}"
+  "apply": "कॉम्बो लगाएँ · {amount}",
+  "slotProgress": "{n} में से {x}",
+  "choosePick": "चुनें: {n} में से {i}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "शामिल",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

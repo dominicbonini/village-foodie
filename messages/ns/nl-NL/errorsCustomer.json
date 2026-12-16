@@ -34,5 +34,16 @@
   "order_not_placed": "Sorry — we konden je bestelling niet plaatsen. Er is geen geld afgeschreven.",
   "truck_not_taking_orders": "Deze foodtruck neemt geen bestellingen meer aan. Er is geen geld afgeschreven.",
   "category_closed_paying": "Sorry — {category} ging dicht terwijl je aan het betalen was, dus we konden je bestelling niet plaatsen. Er is geen geld afgeschreven.",
-  "pay_at_hatch_unavailable": "Deze foodtruck neemt op dit moment geen online bestellingen met Betalen bij afhalen aan. Betaal met je kaart."
+  "pay_at_hatch_unavailable": "Deze foodtruck neemt op dit moment geen online bestellingen met Betalen bij afhalen aan. Betaal met je kaart.",
+  "deal_pick_invalid": "Sommige keuzes voor {deal} zijn niet beschikbaar. Kies opnieuw.",
+  "delivery_unavailable": "Bezorgen is niet mogelijk voor deze bestelling. Je kunt bestellen om af te halen.",
+  "delivery_outside": "Sorry, we bezorgen niet in {postcode}.",
+  "delivery_not_found": "We konden die postcode niet vinden.",
+  "delivery_lookup_down": "We kunnen postcodes nu niet controleren. Probeer het zo opnieuw.",
+  "delivery_minimum": "Voeg nog {amount} toe voor bezorging",
+  "delivery_window_full": "Die bezorgtijd is vol. Kies een andere tijd.",
+  "delivery_details": "Vul je adres en telefoonnummer in.",
+  "delivery_outside_address": "Sorry, we bezorgen niet op dit adres.",
+  "delivery_address_not_found": "We konden dat adres niet vinden. Controleer het en probeer het opnieuw.",
+  "delivery_lookup_down_address": "We kunnen adressen nu niet controleren. Probeer het zo opnieuw."
 }

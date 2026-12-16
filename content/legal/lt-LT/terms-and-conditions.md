@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Paslaugų teikimo sąlygos
 
 **Paskutinį kartą atnaujinta:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Atsižvelgiant į tai:
 - Negalite kopijuoti, dekompiliuoti (reverse engineer), perparduoti paslaugos ar platinti jos savo prekės ženklu (white-label), taip pat naudoti jos konkuruojančiam produktui kurti.
 - Galime naudoti nuasmenintus, apibendrintus duomenis apie tai, kaip naudojama paslauga, kad ją teiktume ir tobulintume. Pagal juos niekada nebus galima nustatyti jūsų ar jūsų klientų tapatybės.
 - Nenaudosime jūsų prekybinio pavadinimo ar logotipo savo rinkodaroje, prieš tai jūsų nepaklausę. Jei norėsime jus pristatyti, kreipsimės į jus dėl leidimo, ir jūs galite laisvai atsisakyti arba vėliau leidimą atšaukti.
+- HatchGrab naudoja Google Žemėlapių funkcijas ir turinį pristatymo adresams už JK ribų tikrinti. Jų naudojimui taikomos [Google Žemėlapių paslaugų teikimo sąlygos](https://maps.google.com/help/terms_maps/) ir [Google privatumo politika](https://policies.google.com/privacy).
 
 ---
 

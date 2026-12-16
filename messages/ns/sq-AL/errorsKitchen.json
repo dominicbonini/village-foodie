@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Shtoni emrin e eventit} times {Shtoni orën e fillimit dhe të mbarimit} end {Ora e mbarimit duhet të jetë pas orës së fillimit} van {Zgjidhni një furgon} date {Eventet e krijuara këtu janë vetëm për sot} other {Kontrolloni të dhënat e eventit}}",
   "event_overlaps": "Ky event mbivendoset me një event tjetër sot.",
   "order_finished_edit": "Kjo porosi ka përfunduar, ndaj nuk mund të ndryshohet.",
-  "order_finished_cancel": "Kjo porosi ka përfunduar, ndaj nuk mund të anulohet."
+  "order_finished_cancel": "Kjo porosi ka përfunduar, ndaj nuk mund të anulohet.",
+  "deal_pick_invalid": "{deal}: disa zgjedhje nuk janë të disponueshme. Zgjidhni përsëri.",
+  "delivery_unavailable": "Dorëzimi nuk është aktiv për këtë event.",
+  "delivery_window_full": "Kjo gjysmë ore është e plotë për dorëzime. Zgjidhni një orë tjetër.",
+  "delivery_details": "Shtoni emrin, numrin e telefonit dhe adresën, dhe kontrolloni kodin postar.",
+  "delivery_no_time": "Në këtë event nuk ka mbetur më orë dorëzimi. Zgjidhni një orë.",
+  "delivery_outside_address": "Kjo adresë është jashtë zonës suaj të dorëzimit. Shënoni “Dorëzo gjithsesi” për ta pranuar porosinë.",
+  "delivery_address_not_found": "Adresa nuk u gjet. Kontrollojeni ose shënoni “Dorëzo gjithsesi” për ta pranuar porosinë."
 }

@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Құжаттар",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "Жеткізу",
+      "many": "no"
     }
   }
 }

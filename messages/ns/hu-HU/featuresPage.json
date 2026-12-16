@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Automatikus válaszok az étlapjával és menetrendjével kapcsolatos WhatsApp-kérdésekre.",
     "messenger_instagram_replies": "Ugyanaz, mint a WhatsApp automatikus válaszok, csak a Messengeren és Instagramon érkező kérdésekre.",
     "sms_order_alerts": "Automatikus SMS a vásárlóknak, amikor elkészült a rendelésük.",
-    "loyalty_stamp_cards": "Jutalmazza a visszatérő vásárlókat digitális pecsétkártyákkal — a gyűjtés és a beváltás automatikus."
+    "loyalty_stamp_cards": "Jutalmazza a visszatérő vásárlókat digitális pecsétkártyákkal — a gyűjtés és a beváltás automatikus.",
+    "delivery": "Szállíts ki a közeli vásárlóknak. Te választod meg a távolságot, a kiszállítási díjat és a minimális rendelést."
   },
   "metaTitle": "Csomagok és funkciók összehasonlítása — HatchGrab {country}"
 }

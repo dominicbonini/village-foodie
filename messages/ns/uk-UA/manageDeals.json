@@ -40,5 +40,18 @@
   "save": "Зберегти комбо",
   "emptyBody": "Створіть комбо, як-от «Обід — будь-яка піца + напій + соус за {price}»",
   "manualHelp": "Це комбо не з’явиться на заходах, доки ви не ввімкнете його на вкладці «Графік».",
-  "saving": "Зберігаємо…"
+  "saving": "Зберігаємо…",
+  "howMany": "Кількість",
+  "slotPanelTitle": "Слот {n} — що можуть обрати клієнти?",
+  "slotPanelHelp": "Позначте всю категорію або відкрийте її, щоб вибрати підкатегорії чи окремі позиції.",
+  "all": "усі",
+  "showsAs": "Відображається як: {label}",
+  "done": "Готово",
+  "summary": "{n, plural, one {Клієнти обирають {count} позицію: {parts}} few {Клієнти обирають {count} позиції: {parts}} many {Клієнти обирають {count} позицій: {parts}} other {Клієнти обирають {count} позиції: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Клієнти обирають {count} позицію, ще {inc} — у комплекті: {parts} · {included} у комплекті} few {Клієнти обирають {count} позиції, ще {inc} — у комплекті: {parts} · {included} у комплекті} many {Клієнти обирають {count} позицій, ще {inc} — у комплекті: {parts} · {included} у комплекті} other {Клієнти обирають {count} позиції, ще {inc} — у комплекті: {parts} · {included} у комплекті}}",
+  "summaryAllIncluded": "{n, plural, one {Клієнти отримують {count} позицію у комплекті: {included}} few {Клієнти отримують {count} позиції у комплекті: {included}} many {Клієнти отримують {count} позицій у комплекті: {included}} other {Клієнти отримують {count} позиції у комплекті: {included}}}",
+  "items": "{n, plural, one {{count} позиція} few {{count} позиції} many {{count} позицій} other {{count} позиції}}",
+  "close": "Закрити",
+  "fewer": "Менше",
+  "more": "Більше"
 }

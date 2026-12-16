@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Política de privadesa
 
 **Última actualització:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Quan fas una comanda a través de la pàgina de comandes d’un food truck, reco
 
 - El teu nom.
 - La teva adreça de correu electrònic, si en facilites una, perquè el food truck et pugui enviar la confirmació i avisar-te quan la comanda estigui a punt.
-- El teu número de telèfon, si en facilites un.
-- La teva comanda: els productes, qualsevol nota o informació sobre al·lèrgies que hi afegeixis, l’hora de recollida i l’import.
+- El teu número de telèfon, si en facilites un. Per a una comanda amb lliurament a domicili cal un número de telèfon.
+- Per a una comanda amb lliurament a domicili: l’adreça de lliurament i qualsevol nota per al repartidor.
+- La teva comanda: els productes, qualsevol nota o informació sobre al·lèrgies que hi afegeixis, l’hora de recollida o de lliurament i l’import.
 
 **No venem aquestes dades, no les utilitzem per al nostre propi màrqueting i no les compartim amb altres food trucks.** Només les utilitzem per prestar el servei de comandes al food truck on has fet la comanda.
 
 El food truck decideix quant de temps conserva les teves dades i com es posa en contacte amb tu després. A això s’hi apliquen les seves pròpies pràctiques de privadesa. Si no saps segur de quin food truck es tracta, escriu-nos a privacy@hatchgrab.com i t’hi adreçarem.
 
 **Notes sobre al·lèrgies i dieta.** Les transmetem al food truck juntament amb la comanda i no les utilitzem per a res més. Les eliminem, juntament amb el teu nom i les teves dades de contacte, 12 mesos després de la comanda (consulta l’apartat 7).
+
+**Adreces de lliurament.** Per comprovar si un food truck fa lliuraments on ets, enviem el codi postal o l’adreça que introdueixes — i res més sobre tu — a un servei de cerca: postcodes.io al Regne Unit, Google a la resta de llocs. Només utilitzem la ubicació que retorna per saber si ets dins de l’àrea de lliurament del food truck.
 
 **Informació sobre al·lèrgens.** Quan un food truck publica informació sobre al·lèrgens, mostrem el que el food truck ha confirmat. No ho verifiquem pel nostre compte. Si tens una al·lèrgia greu, digues-ho sempre directament al food truck.
 
@@ -133,6 +136,8 @@ Utilitzem un nombre reduït de proveïdors de serveis, cadascun dels quals tract
 | Apple i Google | Lliurar notificacions push al teu dispositiu | Estats Units |
 | Meta (WhatsApp) | Transmetre els missatges de WhatsApp entre els teus clients i el número del teu negoci | Estats Units |
 | Stripe | Cobrar els pagaments dels teus clients i transferir-te’ls | Estats Units |
+| postcodes.io (Ideal Postcodes) | Trobar la ubicació d’un codi postal, per comprovar si un food truck hi fa lliuraments (només el codi postal) | Regne Unit / Unió Europea |
+| Google (Geocoding) | Trobar la ubicació d’un codi postal o d’una adreça de lliurament, fora del Regne Unit (només el codi postal o l’adreça) | Estats Units |
 | Anthropic (Claude) | Traduir els missatges que ens envies i ajudar a redactar les nostres respostes | Estats Units |
 | Namecheap | Les nostres bústies de correu electrònic | Estats Units |
 
@@ -140,7 +145,7 @@ També podem revelar dades quan la llei ens hi obligui, o per formular o defensa
 
 **No venem dades personals ni les compartim amb finalitats publicitàries.**
 
-**Transferències internacionals.** Les dades del teu compte i de les comandes es desen i es tracten al Regne Unit. Algunes coses es gestionen fora del Regne Unit: l’extracció de cartes i les respostes automàtiques de WhatsApp, que utilitzen un servei de Google als Estats Units; el lliurament de missatges de WhatsApp, que gestiona Meta als Estats Units; els pagaments, que gestiona Stripe als Estats Units; les notificacions push, que lliuren Apple i Google als Estats Units; la traducció de missatges i la redacció de respostes, que utilitzen Anthropic als Estats Units; i les nostres bústies de correu electrònic, que allotja Namecheap als Estats Units. Quan les dades surten del Regne Unit, la transferència està coberta per les normes d’adequació del Regne Unit o per l’International Data Transfer Agreement o l’Addendum i, quan la llei del teu país ho exigeix, per una garantia que aquesta llei reconeix. Ens pots demanar els detalls de les garanties que s’hi apliquen.
+**Transferències internacionals.** Les dades del teu compte i de les comandes es desen i es tracten al Regne Unit. Algunes coses es gestionen fora del Regne Unit: l’extracció de cartes, les respostes automàtiques de WhatsApp i la comprovació d’adreces de lliurament fora del Regne Unit, que utilitzen serveis de Google als Estats Units; el lliurament de missatges de WhatsApp, que gestiona Meta als Estats Units; els pagaments, que gestiona Stripe als Estats Units; les notificacions push, que lliuren Apple i Google als Estats Units; la traducció de missatges i la redacció de respostes, que utilitzen Anthropic als Estats Units; i les nostres bústies de correu electrònic, que allotja Namecheap als Estats Units. Quan les dades surten del Regne Unit, la transferència està coberta per les normes d’adequació del Regne Unit o per l’International Data Transfer Agreement o l’Addendum i, quan la llei del teu país ho exigeix, per una garantia que aquesta llei reconeix. Ens pots demanar els detalls de les garanties que s’hi apliquen.
 
 A mesura que el nostre servei creixi, podem afegir proveïdors, inclòs un proveïdor d’SMS. Actualitzarem aquesta llista abans que comencin a tractar les teves dades.
 
@@ -149,7 +154,8 @@ A mesura que el nostre servei creixi, podem afegir proveïdors, inclòs un prove
 ## 7. Quant de temps conservem les dades
 
 - **Comptes d’operador:** mentre el compte estigui actiu i durant 12 mesos després del tancament.
-- **Registres de comandes amb dades del client:** 12 mesos; després s’eliminen el nom, el correu electrònic i el telèfon del client, i qualsevol nota de la comanda (incloses les notes sobre al·lèrgies o dieta), i només en queden dades anonimitzades.
+- **Registres de comandes amb dades del client:** 12 mesos; després s’eliminen el nom, el correu electrònic i el telèfon del client, qualsevol adreça de lliurament i nota per al repartidor, i qualsevol nota de la comanda (incloses les notes sobre al·lèrgies o dieta), i només en queden dades anonimitzades.
+- **Ubicacions de lliurament obtingudes a través de Google** (fora del Regne Unit: la ubicació d’una adreça de lliurament i la seva distància fins al food truck): s’eliminen en un termini de 30 dies des de la comanda.
 - **Comandes en línia amb targeta no finalitzades** (iniciades però mai enviades): s’eliminen en un dia des que caduquen. Si encara hi havia un import retingut a la targeta, s’eliminen en un dia des que s’allibera la retenció.
 - **Missatges de WhatsApp que els teus clients envien a un food truck, i les nostres respostes automàtiques:** 12 mesos.
 - **Dades anonimitzades de comandes i vendes:** es conserven indefinidament, perquè els food trucks mantinguin el seu historial de vendes. Aquestes dades no es poden vincular amb cap persona.
@@ -180,7 +186,7 @@ La llei del país on vius et pot reconèixer aquests drets amb altres noms, o dr
 
 **Fer una sol·licitud.** Escriu a privacy@hatchgrab.com. Comprovarem que la sol·licitud és autèntica abans d’actuar. Pots demanar a una altra persona que faci la sol·licitud per tu, i no et tractarem de manera diferent per haver-ne fet una. Et respondrem en el termini d’un mes, o abans si la llei del teu país ho exigeix. Si has fet una comanda a un food truck, és possible que li transmetem la teva sol·licitud, perquè és el food truck qui decideix com s’utilitzen les dades de la teva comanda. Si rebutgem una sol·licitud, ens pots demanar que la tornem a examinar responent a la nostra resposta.
 
-**Eliminació del compte.** Els operadors poden sol·licitar l’eliminació del compte des de l’aplicació o escrivint a privacy@hatchgrab.com. Eliminarem el teu compte i les teves dades personals, excepte quan estiguem obligats a conservar registres per motius comptables o legals. Quan s’elimina el compte d’un operador, també eliminem els noms, les dades de contacte i les notes dels seus clients de les comandes que conservem.
+**Eliminació del compte.** Els operadors poden sol·licitar l’eliminació del compte des de l’aplicació o escrivint a privacy@hatchgrab.com. Eliminarem el teu compte i les teves dades personals, excepte quan estiguem obligats a conservar registres per motius comptables o legals. Quan s’elimina el compte d’un operador, també eliminem els noms, les dades de contacte, les adreces de lliurament i les notes dels seus clients de les comandes que conservem.
 
 **Correus electrònics de màrqueting.** Només enviem correus electrònics de màrqueting quan la llei del país on vius ho permet, cosa que en alguns països vol dir només amb el teu consentiment. Cadascun indica qui l’envia, inclou la nostra adreça postal i t’explica com deixar de rebre’ls. Si ens demanes que deixem d’enviar-te’ls, ho farem, sense cap cost i en un termini de 10 dies hàbils. Els correus electrònics sobre una comanda o sobre el teu compte no són màrqueting. Si nosaltres o un food truck oferim actualitzacions de la comanda per missatge de text, només les rebràs si acceptes rebre-les, i les pots aturar en qualsevol moment.
 

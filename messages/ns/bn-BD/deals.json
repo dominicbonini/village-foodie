@@ -13,5 +13,11 @@
   "backButton": "ফিরে যান",
   "cancel": "বাতিল",
   "chooseRequired": "প্রয়োজনীয় অপশনগুলো বেছে নিন",
-  "apply": "কম্বো যোগ করুন · {amount}"
+  "apply": "কম্বো যোগ করুন · {amount}",
+  "slotProgress": "{n}টির মধ্যে {x}",
+  "choosePick": "বেছে নিন: {n}টির মধ্যে {i}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "অন্তর্ভুক্ত",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} bakante",
     "windowShort": "{start}–{end} · {cat} · {free} bakante, kailangan ng {share}",
     "kitchen": "Hanggang {cap} item ang kayang lutuin ng kusina mo nang sabay. Mula {start} hanggang {end}, may niluluto na itong {existing}, at kailangan pa ng order na ito ng {add}.",
-    "beforeOpen": "{cat} para sa {slot}: kailangang simulang lutuin bago pa magbukas ang event mo."
+    "beforeOpen": "{cat} para sa {slot}: kailangang simulang lutuin bago pa magbukas ang event mo.",
+    "tooSoon": "Huli na para simulang lutuin ang {cat} para sa {slot}."
   }
 }

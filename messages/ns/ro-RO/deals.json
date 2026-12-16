@@ -13,5 +13,11 @@
   "backButton": "Înapoi",
   "cancel": "Anulare",
   "chooseRequired": "Alegeți opțiunile obligatorii",
-  "apply": "Aplicați combo-ul · {amount}"
+  "apply": "Aplicați combo-ul · {amount}",
+  "slotProgress": "{x} din {n}",
+  "choosePick": "Alegeți {i} din {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Inclus",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

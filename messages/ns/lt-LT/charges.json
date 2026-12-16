@@ -15,5 +15,6 @@
     "companyNumber": "Įmonės nr.",
     "registrationNumber": "Registracijos nr.",
     "taxNumber": "{label} kodas"
-  }
+  },
+  "delivery": "Pristatymo mokestis"
 }

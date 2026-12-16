@@ -25,7 +25,8 @@
     "chooseCategory": "Vali kategooria",
     "itemAdded": "Toode lisatud",
     "itemRemoved": "Toode eemaldatud",
-    "categoryOrderUpdated": "Kategooriate järjestus uuendatud"
+    "categoryOrderUpdated": "Kategooriate järjestus uuendatud",
+    "itemOrderUpdated": "Toodete järjestus uuendatud"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# toode on klientide eest peidetud} other {# toodet on klientide eest peidetud}}",

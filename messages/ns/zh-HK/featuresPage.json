@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "自動回覆關於你餐牌及出車時間表的 WhatsApp 查詢。",
     "messenger_instagram_replies": "與 WhatsApp 自動回覆相同，適用於 Messenger 及 Instagram 查詢。",
     "sms_order_alerts": "客人的訂單可取餐時，自動發短訊通知他們。",
-    "loyalty_stamp_cards": "用電子印花卡獎勵回頭客——自動儲印花及換領。"
+    "loyalty_stamp_cards": "用電子印花卡獎勵回頭客——自動儲印花及換領。",
+    "delivery": "為附近的顧客送遞。送遞距離、送遞費和最低消費都由你決定。"
   },
   "metaTitle": "計劃及功能比較 — HatchGrab {country}"
 }

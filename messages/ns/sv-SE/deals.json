@@ -13,5 +13,11 @@
   "backButton": "Tillbaka",
   "cancel": "Avbryt",
   "chooseRequired": "Välj obligatoriska alternativ",
-  "apply": "Lägg till måltid · {amount}"
+  "apply": "Lägg till måltid · {amount}",
+  "slotProgress": "{x} av {n}",
+  "choosePick": "Välj {i} av {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Ingår",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

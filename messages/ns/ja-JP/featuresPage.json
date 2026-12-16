@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "メニューや出店スケジュールに関するWhatsAppの問い合わせに自動で返信します。",
     "messenger_instagram_replies": "WhatsApp自動返信と同じ機能を、MessengerとInstagramの問い合わせにも。",
     "sms_order_alerts": "注文の準備ができたら、お客様にSMSで自動通知します。",
-    "loyalty_stamp_cards": "デジタルスタンプカードでリピーターに特典を。スタンプの付与も特典の利用も自動です。"
+    "loyalty_stamp_cards": "デジタルスタンプカードでリピーターに特典を。スタンプの付与も特典の利用も自動です。",
+    "delivery": "近くのお客さまに配達できます。配達距離、配達料、最低注文金額はご自身で決められます。"
   },
   "metaTitle": "プランと機能の比較 — HatchGrab {country}"
 }

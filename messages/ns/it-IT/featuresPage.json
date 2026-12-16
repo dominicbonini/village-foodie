@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Risposte automatiche WhatsApp alle domande sul tuo menu e sul tuo calendario.",
     "messenger_instagram_replies": "Come le risposte automatiche WhatsApp, per le domande da Messenger e Instagram.",
     "sms_order_alerts": "Avvisa automaticamente i clienti via SMS quando il loro ordine è pronto.",
-    "loyalty_stamp_cards": "Premia i clienti abituali con carte fedeltà digitali — timbri raccolti e premi riscattati in automatico."
+    "loyalty_stamp_cards": "Premia i clienti abituali con carte fedeltà digitali — timbri raccolti e premi riscattati in automatico.",
+    "delivery": "Consegna ai clienti nelle vicinanze. Scegli tu la distanza, il costo di consegna e l’ordine minimo."
   },
   "metaTitle": "Piani e funzioni a confronto — HatchGrab {country}"
 }

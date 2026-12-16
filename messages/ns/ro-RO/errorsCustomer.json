@@ -34,5 +34,16 @@
   "order_not_placed": "Ne pare rău — nu am putut plasa comanda. Nu v-am luat niciun ban.",
   "truck_not_taking_orders": "Acest food truck nu mai primește comenzi. Nu v-am luat niciun ban.",
   "category_closed_paying": "Ne pare rău — categoria {category} s-a închis în timp ce plăteați, așa că nu am putut plasa comanda. Nu v-am luat niciun ban.",
-  "pay_at_hatch_unavailable": "Acest food truck nu acceptă momentan comenzi online cu plata la ridicare. Vă rugăm să plătiți cu cardul."
+  "pay_at_hatch_unavailable": "Acest food truck nu acceptă momentan comenzi online cu plata la ridicare. Vă rugăm să plătiți cu cardul.",
+  "deal_pick_invalid": "{deal}: unele opțiuni nu sunt disponibile. Vă rugăm să alegeți din nou.",
+  "delivery_unavailable": "Livrarea nu este disponibilă pentru această comandă. Puteți comanda cu ridicare.",
+  "delivery_outside": "Ne pare rău, nu livrăm la codul poștal {postcode}.",
+  "delivery_not_found": "Nu am găsit acest cod poștal.",
+  "delivery_lookup_down": "Nu putem verifica acum codurile poștale. Încercați din nou în curând.",
+  "delivery_minimum": "Mai adăugați {amount} pentru livrare",
+  "delivery_window_full": "Această oră de livrare este completă. Alegeți altă oră.",
+  "delivery_details": "Completați adresa și numărul de telefon.",
+  "delivery_outside_address": "Ne pare rău, nu livrăm la această adresă.",
+  "delivery_address_not_found": "Nu am găsit această adresă. Verificați-o și încercați din nou.",
+  "delivery_lookup_down_address": "Nu putem verifica acum adresele. Încercați din nou în curând."
 }

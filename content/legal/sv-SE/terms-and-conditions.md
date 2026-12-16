@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Användarvillkor
 
 **Senast uppdaterad:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Dessa begränsningar återspeglar tjänstens pris, det faktum att abonnemang fin
 - Du får inte kopiera, bakåtkompilera, sälja vidare eller tillhandahålla tjänsten under eget varumärke, eller använda den för att bygga en konkurrerande produkt.
 - Vi får använda anonymiserade, aggregerade uppgifter om hur tjänsten används för att driva och förbättra den. Dessa kommer aldrig att identifiera dig eller dina kunder.
 - Vi använder inte ditt handelsnamn eller din logotyp i vår marknadsföring utan att först fråga dig. Om vi vill lyfta fram dig kontaktar vi dig för att få tillstånd, och du får säga nej eller återkalla tillståndet senare.
+- HatchGrab använder funktioner och innehåll från Google Maps för att kontrollera leveransadresser utanför Storbritannien. Användningen av dem omfattas av [Användarvillkoren för Google Maps](https://maps.google.com/help/terms_maps/) och [Googles integritetspolicy](https://policies.google.com/privacy).
 
 ---
 

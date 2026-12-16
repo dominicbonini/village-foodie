@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · brīvi: {free}",
     "windowShort": "{start}–{end} · {cat} · brīvi: {free}, vajag {share}",
     "kitchen": "Jūsu virtuves jauda vienlaikus: {cap}. No {start} līdz {end} tā jau gatavo {existing}, un šim pasūtījumam vajag vēl {add}.",
-    "beforeOpen": "{cat} uz {slot} būtu jāsāk gatavot pirms pasākuma atvēršanas."
+    "beforeOpen": "{cat} uz {slot} būtu jāsāk gatavot pirms pasākuma atvēršanas.",
+    "tooSoon": "{cat} uz {slot} ir par vēlu sākt gatavot."
   }
 }

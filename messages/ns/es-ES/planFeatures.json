@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Tarjetas de sellos digitales"
+    },
+    "delivery": {
+      "name": "Pedidos a domicilio"
     }
   },
   "cardRegionOnline": "{region} estándar",

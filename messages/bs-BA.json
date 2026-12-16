@@ -586,7 +586,8 @@
       "companyNumber": "Br. firme",
       "registrationNumber": "Reg. br.",
       "taxNumber": "{label} br."
-    }
+    },
+    "delivery": "Naknada za dostavu"
   },
   "menuBadges": {
     "soldOut": "rasprodano",
@@ -701,7 +702,18 @@
     "order_not_placed": "Žao nam je — nismo uspjeli poslati vašu narudžbu. Ništa vam nije naplaćeno.",
     "truck_not_taking_orders": "Ovaj food truck više ne prima narudžbe. Ništa vam nije naplaćeno.",
     "category_closed_paying": "Žao nam je — kategorija {category} je zatvorena dok ste plaćali, pa nismo mogli poslati vašu narudžbu. Ništa vam nije naplaćeno.",
-    "pay_at_hatch_unavailable": "Ovaj food truck trenutno ne prima online narudžbe s plaćanjem pri preuzimanju. Platite karticom."
+    "pay_at_hatch_unavailable": "Ovaj food truck trenutno ne prima online narudžbe s plaćanjem pri preuzimanju. Platite karticom.",
+    "deal_pick_invalid": "{deal}: neki izbori nisu dostupni. Molimo odaberite ponovo.",
+    "delivery_unavailable": "Dostava nije dostupna za ovu narudžbu. Možete naručiti uz preuzimanje.",
+    "delivery_outside": "Nažalost, ne dostavljamo na poštanski broj {postcode}.",
+    "delivery_not_found": "Nismo pronašli taj poštanski broj.",
+    "delivery_lookup_down": "Trenutno ne možemo provjeriti poštanske brojeve. Pokušajte ponovo malo kasnije.",
+    "delivery_minimum": "Dodajte još {amount} za dostavu",
+    "delivery_window_full": "To vrijeme dostave je popunjeno. Odaberite drugo vrijeme.",
+    "delivery_details": "Unesite svoju adresu i broj telefona.",
+    "delivery_outside_address": "Nažalost, ne dostavljamo na ovu adresu.",
+    "delivery_address_not_found": "Nismo pronašli tu adresu. Provjerite je i pokušajte ponovo.",
+    "delivery_lookup_down_address": "Trenutno ne možemo provjeriti adrese. Pokušajte ponovo malo kasnije."
   },
   "deals": {
     "back": "← Nazad",
@@ -718,7 +730,13 @@
     "backButton": "Nazad",
     "cancel": "Otkaži",
     "chooseRequired": "Odaberite obavezne opcije",
-    "apply": "Primijeni kombo meni · {amount}"
+    "apply": "Primijeni kombo meni · {amount}",
+    "slotProgress": "{x} od {n}",
+    "choosePick": "Odaberite {i} od {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Uključeno",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Zdravo 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Dodajte naziv događaja} times {Dodajte vrijeme početka i završetka} end {Vrijeme završetka mora biti nakon početka} van {Odaberite vozilo} date {Događaji napravljeni ovdje važe samo za danas} other {Provjerite detalje događaja}}",
     "event_overlaps": "Ovo se preklapa s drugim današnjim događajem.",
     "order_finished_edit": "Ova narudžba je završena, pa se ne može mijenjati.",
-    "order_finished_cancel": "Ova narudžba je završena, pa se ne može otkazati."
+    "order_finished_cancel": "Ova narudžba je završena, pa se ne može otkazati.",
+    "deal_pick_invalid": "{deal}: neki izbori nisu dostupni. Odaberite ponovo.",
+    "delivery_unavailable": "Dostava nije uključena za ovaj događaj.",
+    "delivery_window_full": "Taj je polusatni termin popunjen za dostave. Odaberite drugo vrijeme.",
+    "delivery_details": "Dodajte ime, broj telefona i adresu te provjerite poštanski broj.",
+    "delivery_no_time": "Na ovom događaju više nema slobodnog vremena dostave. Odaberite vrijeme.",
+    "delivery_outside_address": "Ova je adresa izvan vašeg područja dostave. Označite „Ipak dostavi“ da biste primili narudžbu.",
+    "delivery_address_not_found": "Adresa nije pronađena. Provjerite je ili označite „Ipak dostavi“ da biste primili narudžbu."
   },
   "kitchenModals": {
     "close": "Zatvori",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · slobodno: {free}",
       "windowShort": "{start}–{end} · {cat} · slobodno: {free}, potrebno: {share}",
       "kitchen": "Vaša kuhinja odjednom može pripremati najviše ovoliko artikala: {cap}. Između {start} i {end} već se priprema: {existing}, a ovoj narudžbi treba još: {add}.",
-      "beforeOpen": "{cat} za {slot}: priprema bi morala početi prije nego što se vaš događaj otvori."
+      "beforeOpen": "{cat} za {slot}: priprema bi morala početi prije nego što se vaš događaj otvori.",
+      "tooSoon": "{cat} za {slot}: prekasno je za početak pripreme."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Sačuvaj kombo meni",
     "emptyBody": "Napravite kombo meni, npr. „Kombo za ručak — bilo koja pizza + piće + dip za {price}“",
     "manualHelp": "Ovaj kombo meni neće se pojaviti na događajima ako ga ne uključite na kartici „Raspored“.",
-    "saving": "Čuvanje…"
+    "saving": "Čuvanje…",
+    "howMany": "Količina",
+    "slotPanelTitle": "Mjesto {n} – šta kupci mogu odabrati?",
+    "slotPanelHelp": "Označite cijelu kategoriju ili je otvorite da odaberete potkategorije ili pojedinačne artikle.",
+    "all": "sve",
+    "showsAs": "Prikazuje se kao: {label}",
+    "done": "Gotovo",
+    "summary": "{n, plural, one {Kupci biraju {count} artikal: {parts}} few {Kupci biraju {count} artikla: {parts}} other {Kupci biraju {count} artikala: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Kupci biraju {count} artikal, a kombo meni uključuje još {inc}: {parts} · Uključeno: {included}} few {Kupci biraju {count} artikla, a kombo meni uključuje još {inc}: {parts} · Uključeno: {included}} other {Kupci biraju {count} artikala, a kombo meni uključuje još {inc}: {parts} · Uključeno: {included}}}",
+    "summaryAllIncluded": "{n, plural, one {Kombo meni uključuje {count} artikal: {included}} few {Kombo meni uključuje {count} artikla: {included}} other {Kombo meni uključuje {count} artikala: {included}}}",
+    "items": "{n, plural, one {{count} artikal} few {{count} artikla} other {{count} artikala}}",
+    "close": "Zatvori",
+    "fewer": "Manje",
+    "more": "Više"
   },
   "eventTypes": {
     "title": "Vrste događaja",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Odaberite kategoriju",
       "itemAdded": "Artikal je dodan",
       "itemRemoved": "Artikal je uklonjen",
-      "categoryOrderUpdated": "Redoslijed kategorija je ažuriran"
+      "categoryOrderUpdated": "Redoslijed kategorija je ažuriran",
+      "itemOrderUpdated": "Redoslijed artikala je ažuriran"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# artikal nije vidljiv kupcima} few {# artikla nisu vidljiva kupcima} other {# artikala nije vidljivo kupcima}}",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Digitalne kartice vjernosti s pečatima"
+      },
+      "delivery": {
+        "name": "Narudžbe s dostavom"
       }
     },
     "cardRegionOnline": "standardne {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Dokumenti",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Dostava",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Automatski odgovarajte na upite na WhatsAppu o vašem meniju i rasporedu.",
       "messenger_instagram_replies": "Isto kao automatski odgovori na WhatsAppu, za upite na Messengeru i Instagramu.",
       "sms_order_alerts": "Automatski pošaljite kupcima SMS kada je njihova narudžba spremna.",
-      "loyalty_stamp_cards": "Nagradite stalne kupce digitalnim karticama s pečatima — pečati se automatski skupljaju i iskorištavaju."
+      "loyalty_stamp_cards": "Nagradite stalne kupce digitalnim karticama s pečatima — pečati se automatski skupljaju i iskorištavaju.",
+      "delivery": "Dostavljajte kupcima u blizini. Vi birate udaljenost, naknadu za dostavu i minimalnu narudžbu."
     },
     "metaTitle": "Poređenje paketa i funkcija — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "„{quote}”"
+    }
+  },
+  "delivery": {
+    "pickup": "Preuzimanje",
+    "orDelivery": "ili dostava",
+    "delivery": "Dostava",
+    "sheetTitle": "Preuzimanje ili dostava",
+    "yourPostcode": "Vaš poštanski broj",
+    "check": "Provjeri",
+    "checking": "Provjera…",
+    "done": "Gotovo",
+    "available": "✓ Dostava dostupna",
+    "feeFreeFrom": "Dostava {fee} · besplatno od {freeFrom}",
+    "fee": "Dostava {fee}",
+    "freeDelivery": "Besplatna dostava",
+    "minimum": "Minimalna narudžba {amount}",
+    "cardPayment": "Plaćanje karticom",
+    "outside": "Nažalost, ne dostavljamo na poštanski broj {postcode}.",
+    "pickupInstead": "Naručite za preuzimanje",
+    "notFound": "Nismo pronašli taj poštanski broj.",
+    "unavailable": "Trenutno ne možemo provjeriti poštanske brojeve. Pokušajte ponovo malo kasnije.",
+    "noDeliveryToday": "Danas nema dostave.",
+    "addForMinimum": "Dodajte još {amount} za dostavu",
+    "addForFree": "Dodajte još {amount} za besplatnu dostavu",
+    "switchToDelivery": "Prebaci na dostavu",
+    "food": "Hrana",
+    "free": "Besplatno",
+    "total": "Ukupno",
+    "deliveryTime": "Vrijeme dostave",
+    "asap": "Što prije",
+    "around": "Oko {time}",
+    "chooseTime": "Odaberite vrijeme",
+    "orLater": "{time} ili kasnije",
+    "deliveryAddress": "Adresa za dostavu",
+    "change": "Promijeni",
+    "street": "Ulica i kućni broj",
+    "gbStreet": "Ulica i naziv ili broj kuće",
+    "flat": "Stan ili zgrada",
+    "gbFlat": "Stan, zgrada ili drugo",
+    "optional": "neobavezno",
+    "town": "Mjesto ili selo",
+    "driverNote": "Napomena za dostavljača",
+    "driverNotePlaceholder": "npr. Pozvonite na bočno zvono",
+    "phone": {
+      "pickup": "Preuzimanje",
+      "delivery": "Dostava",
+      "feeRow": "Dostava {fee}",
+      "feeFree": "Dostava besplatna",
+      "phone": "Broj telefona",
+      "postcode": "Poštanski broj",
+      "check": "Provjeri",
+      "inArea": "✓ U vašem području · {distance}",
+      "outside": "{distance} – izvan vašeg područja od {radius}",
+      "deliverAnyway": "Ipak dostavi",
+      "notFound": "Poštanski broj nije pronađen – provjerite ga",
+      "lookupDown": "Provjera poštanskog broja nije uspjela",
+      "street": "Ulica i kućni broj",
+      "flat": "Stan — neobavezno",
+      "town": "Mjesto ili selo",
+      "driverNote": "Napomena za dostavljača",
+      "addEmailNotes": "+ Dodaj e-mail / napomene",
+      "readyLine": "⚡ ~{n} min · dostava oko {time}",
+      "windowFull": "Popunjeno",
+      "name": "Ime kupca",
+      "windowFullTitle": "Polusatni termin dostave u {time} je popunjen",
+      "windowFullLine": "{n, plural, one {# dostava je} few {# dostave su} other {# dostava je}} već na rasporedu u ovom polusatnom terminu.",
+      "windowFullConfirm": "Polusatni termin dostave u {time} je popunjen. Ipak premjestiti?",
+      "notFoundBy": {
+        "postcode": "Poštanski broj nije pronađen – provjerite ga",
+        "eircode": "Eircode nije pronađen – provjerite ga",
+        "zip": "ZIP kod nije pronađen – provjerite ga",
+        "postalCode": "Poštanski broj nije pronađen – provjerite ga"
+      },
+      "lookupDownBy": {
+        "postcode": "Provjera poštanskog broja nije uspjela",
+        "eircode": "Provjera Eircodea nije uspjela",
+        "zip": "Provjera ZIP koda nije uspjela",
+        "postalCode": "Provjera poštanskog broja nije uspjela"
+      },
+      "addressNotFound": "Adresa nije pronađena – provjerite je",
+      "addressLookupDown": "Provjera adrese nije uspjela",
+      "details": "Podaci za dostavu",
+      "detailsPrompt": "Podaci za dostavu…",
+      "deliveringAnyway": "Ipak se dostavlja",
+      "phoneOrder": "telefonska narudžba",
+      "edited": "izmijenjeno",
+      "addressHeading": "Adresa",
+      "customerHeading": "Kupac",
+      "detailsMissing": "Nedostaju podaci"
+    },
+    "payTotal": "Plati {total}",
+    "tag": "DOSTAVA",
+    "onItsWay": "Na putu",
+    "onItsWayLine": "Vaša je narudžba na putu!",
+    "deliveringTo": "DOSTAVA NA ADRESU",
+    "fullTime": "Popunjeno",
+    "settings": {
+      "title": "Dostava",
+      "switch": "Dostava",
+      "switchHelp": "Omogućite kupcima da uz preuzimanje odaberu i dostavu.",
+      "distance": "Udaljenost dostave",
+      "unit": "{unit, select, km {km} other {milje}}",
+      "distanceHelp": "Zračnom linijom od mjesta gdje radite. Vožnja je obično malo duža.",
+      "charge": "Naknada za dostavu",
+      "chargeHelp": "Unesite 0 za besplatnu dostavu.",
+      "phoneChargeQ": "Drugačija naknada za telefonske narudžbe?",
+      "phoneChargeQHelp": "Za narudžbe koje primate u „Dodaj narudžbu“.",
+      "phoneCharge": "Naknada za telefonske narudžbe",
+      "phoneChargeHelp": "Unesite 0 za besplatno.",
+      "freeFrom": "Besplatna dostava od",
+      "freeFromHelp": "Narudžbe hrane u ovom iznosu ili većem. Ostavite prazno da se dostava uvijek naplaćuje.",
+      "minimum": "Minimalna narudžba",
+      "minimumHelp": "Iznos hrane prije naknade za dostavu. Ostavite prazno ako nema minimuma.",
+      "takes": "Dostava traje otprilike",
+      "mins": "{n} min",
+      "takesHelp": "Dodaje se vremenu kuhinje kako bi se dobilo vrijeme dostave.",
+      "maxPer30": "Najviše dostava po 30 minuta",
+      "maxPer30Help": "Broji se po polusatnim terminima (18:00, 18:30…), uključujući telefonske narudžbe. Popunjeni termini se ne nude. Ostavite prazno ako nema ograničenja.",
+      "cardWarning": "Za online dostavu potrebno je plaćanje karticom. Do tada je dostava samo za telefonske narudžbe.",
+      "setUpCard": "Postavi plaćanje karticom",
+      "turnOffConfirm": "Još imate otvorenih narudžbi s dostavom: {n}. Ipak isključiti?",
+      "turnOff": "Isključi",
+      "cancel": "Otkaži",
+      "save": "Sačuvaj",
+      "saved": "Sačuvano",
+      "saveFailed": "Čuvanje nije uspjelo. Pokušajte ponovo.",
+      "invalid": "Provjerite ovu vrijednost.",
+      "eventOn": "Uključeno za ovaj događaj",
+      "eventOff": "Isključeno za ovaj događaj",
+      "eventOffPickup": "Isključeno za ovaj događaj. Preuzimanje ostaje otvoreno.",
+      "stillOpen": "Otvorenih narudžbi s dostavom: {n} – nastavljaju se normalno.",
+      "notInCountryYet": "Dostava još nije dostupna u vašoj zemlji."
+    },
+    "card": {
+      "word": "DOSTAVA",
+      "arrives": "stiže ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "izvan područja",
+      "notChecked": "nije provjereno",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "DOSTAVITI NA",
+      "outForDelivery": "Poslano na dostavu",
+      "outToast": "Narudžba #{id} {paidToo, select, yes {plaćena i poslana na dostavu} other {poslana na dostavu}}",
+      "undoneNotOut": "Poništeno — nije poslano na dostavu",
+      "markPaidAndOut": "Označi kao plaćeno i poslano na dostavu",
+      "cashAndOut": "Gotovina i poslano na dostavu",
+      "cardAndOut": "Kartica i poslano na dostavu"
+    },
+    "ticket": {
+      "banner": "DOSTAVA",
+      "readyDeliver": "Spremno {ready} - Dostava ~{time}",
+      "note": "NAPOMENA: {note}",
+      "tel": "Tel. {phone}"
+    },
+    "email": {
+      "tag": "DOSTAVA",
+      "around": "Oko {time}",
+      "deliveringTo": "Dostava na adresu: {address}",
+      "onItsWaySubject": "Narudžba #{id} je na putu — {truck}",
+      "onItsWayHeading": "Vaša je narudžba na putu!",
+      "onItsWayTo": "Na adresu: {address}.",
+      "viewOrder": "Pogledajte narudžbu",
+      "operatorTag": "DOSTAVA",
+      "operatorTo": "Dostaviti na: {address}",
+      "operatorNote": "Napomena: {note}",
+      "operatorTime": "Spremno {ready} · Dostava ~{time}"
+    },
+    "timeChosen": "✓ Vrijeme dostave: {time}",
+    "yourPostal": {
+      "postcode": "Vaš poštanski broj",
+      "eircode": "Vaš Eircode",
+      "zip": "Vaš ZIP kod",
+      "postalCode": "Vaš poštanski broj"
+    },
+    "yourAddress": "Vaša adresa",
+    "notFoundBy": {
+      "postcode": "Nismo pronašli taj poštanski broj.",
+      "eircode": "Nismo pronašli taj Eircode.",
+      "zip": "Nismo pronašli taj ZIP kod.",
+      "postalCode": "Nismo pronašli taj poštanski broj."
+    },
+    "notFoundAddress": "Nismo pronašli tu adresu. Provjerite je i pokušajte ponovo.",
+    "unavailableAddress": "Trenutno ne možemo provjeriti adrese. Pokušajte ponovo malo kasnije.",
+    "outsideAddress": "Nažalost, ne dostavljamo na ovu adresu.",
+    "addressInside": "✓ Dostavljamo na ovu adresu.",
+    "townLabel": {
+      "area": "Mjesto ili selo",
+      "townOrArea": "Mjesto ili područje",
+      "city": "Grad",
+      "suburb": "Naselje",
+      "townOrCity": "Mjesto ili grad",
+      "district": "Okrug"
     }
   }
 }

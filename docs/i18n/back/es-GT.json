@@ -69,5 +69,8 @@
  "socialPosts.socialTagPlaceholder": "@festivalantigua",
  "truckPage.meta.orderDescription": "Place your pre-order with {truck} and come and pick it up at the food truck.",
  "landingNew.strip.devicesLine": "Cell phone, tablet, laptop or POS (card terminal)",
- "landingNew.does.cardMachine": "POS (card terminal)"
+ "landingNew.does.cardMachine": "POS (card terminal)",
+ "delivery.flat": "Apartment or building",
+ "delivery.phone.flat": "Apartment — optional",
+ "delivery.gbFlat": "Apartment, building or other"
 }

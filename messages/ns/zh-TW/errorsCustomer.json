@@ -34,5 +34,16 @@
   "order_not_placed": "抱歉，無法送出你的訂單，並未扣取任何款項。",
   "truck_not_taking_orders": "這台餐車已停止接單，並未扣取任何款項。",
   "category_closed_paying": "抱歉，你付款時{category}已關閉，因此無法送出你的訂單，並未扣取任何款項。",
-  "pay_at_hatch_unavailable": "這台餐車目前不接受線上下單後現場付款，請改用信用卡付款。"
+  "pay_at_hatch_unavailable": "這台餐車目前不接受線上下單後現場付款，請改用信用卡付款。",
+  "deal_pick_invalid": "{deal} 中有部分品項目前無法供應，請重新選擇。",
+  "delivery_unavailable": "這筆訂單無法外送。你可以改為自取點餐。",
+  "delivery_outside": "抱歉，我們不外送到 {postcode}。",
+  "delivery_not_found": "找不到這個郵遞區號。",
+  "delivery_lookup_down": "目前無法查詢郵遞區號，請稍後再試。",
+  "delivery_minimum": "再加 {amount} 即可外送",
+  "delivery_window_full": "這個外送時段已滿，請選擇其他時間。",
+  "delivery_details": "請填寫你的地址和電話號碼。",
+  "delivery_outside_address": "抱歉，我們不外送到這個地址。",
+  "delivery_address_not_found": "找不到這個地址。請檢查後再試一次。",
+  "delivery_lookup_down_address": "目前無法查詢地址，請稍後再試。"
 }

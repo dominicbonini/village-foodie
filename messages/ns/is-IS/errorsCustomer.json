@@ -34,5 +34,16 @@
   "order_not_placed": "Því miður — ekki tókst að senda pöntunina. Engin greiðsla hefur verið tekin.",
   "truck_not_taking_orders": "Þessi matarvagn tekur ekki lengur við pöntunum. Engin greiðsla hefur verið tekin.",
   "category_closed_paying": "Því miður — flokknum {category} var lokað á meðan þú varst að greiða, svo ekki tókst að senda pöntunina. Engin greiðsla hefur verið tekin.",
-  "pay_at_hatch_unavailable": "Greiðsla við afhendingu er ekki í boði á netinu hjá þessum matarvagni eins og er. Greiddu með korti."
+  "pay_at_hatch_unavailable": "Greiðsla við afhendingu er ekki í boði á netinu hjá þessum matarvagni eins og er. Greiddu með korti.",
+  "deal_pick_invalid": "{deal}: sumir valkostir eru ekki í boði. Vinsamlegast veldu aftur.",
+  "delivery_unavailable": "Heimsending er ekki í boði fyrir þessa pöntun. Þú getur pantað og sótt.",
+  "delivery_outside": "Því miður sendum við ekki heim á póstnúmerið {postcode}.",
+  "delivery_not_found": "Við fundum ekki þetta póstnúmer.",
+  "delivery_lookup_down": "Við getum ekki athugað póstnúmer núna. Reyndu aftur fljótlega.",
+  "delivery_minimum": "Bættu við {amount} í viðbót fyrir heimsendingu",
+  "delivery_window_full": "Þessi heimsendingartími er fullur. Veldu annan tíma.",
+  "delivery_details": "Fylltu út heimilisfang og símanúmer.",
+  "delivery_outside_address": "Því miður sendum við ekki heim á þetta heimilisfang.",
+  "delivery_address_not_found": "Við fundum ekki þetta heimilisfang. Athugaðu það og reyndu aftur.",
+  "delivery_lookup_down_address": "Við getum ekki athugað heimilisföng núna. Reyndu aftur fljótlega."
 }

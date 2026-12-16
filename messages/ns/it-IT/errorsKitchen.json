@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Aggiungi un nome per l’evento} times {Aggiungi un orario di inizio e di fine} end {L’orario di fine deve essere dopo l’inizio} van {Scegli un furgone} date {Gli eventi creati qui valgono solo per oggi} other {Controlla i dettagli dell’evento}}",
   "event_overlaps": "Si sovrappone a un altro evento di oggi.",
   "order_finished_edit": "Questo ordine è concluso, quindi non si può modificare.",
-  "order_finished_cancel": "Questo ordine è concluso, quindi non si può annullare."
+  "order_finished_cancel": "Questo ordine è concluso, quindi non si può annullare.",
+  "deal_pick_invalid": "Alcune scelte di {deal} non sono disponibili: scegli di nuovo.",
+  "delivery_unavailable": "La consegna non è attiva per questo evento.",
+  "delivery_window_full": "Questa mezz’ora è al completo per le consegne. Scegli un altro orario.",
+  "delivery_details": "Aggiungi nome, numero di telefono e indirizzo, e controlla il CAP.",
+  "delivery_no_time": "Non ci sono più orari di consegna per questo evento. Scegli un orario.",
+  "delivery_outside_address": "Questo indirizzo è fuori dalla tua zona di consegna. Spunta «Consegna comunque» per accettare l’ordine.",
+  "delivery_address_not_found": "Indirizzo non trovato. Controllalo, oppure spunta «Consegna comunque» per accettare l’ordine."
 }

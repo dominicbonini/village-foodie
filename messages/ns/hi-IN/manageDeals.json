@@ -40,5 +40,18 @@
   "save": "कॉम्बो सेव करें",
   "emptyBody": "“लंच कॉम्बो — कोई भी पिज़्ज़ा + ड्रिंक + डिप, सिर्फ़ {price} में” जैसा कॉम्बो बनाएँ",
   "manualHelp": "जब तक आप शेड्यूल टैब में इसे चालू नहीं करते, यह कॉम्बो इवेंट पर नहीं दिखेगा।",
-  "saving": "सेव हो रहा है…"
+  "saving": "सेव हो रहा है…",
+  "howMany": "कितने",
+  "slotPanelTitle": "स्लॉट {n} — ग्राहक क्या चुन सकते हैं?",
+  "slotPanelHelp": "पूरी कैटेगरी पर टिक करें, या सब-कैटेगरी या अलग-अलग आइटम चुनने के लिए उसे खोलें।",
+  "all": "सभी",
+  "showsAs": "ऐसे दिखेगा: {label}",
+  "done": "हो गया",
+  "summary": "{n, plural, one {ग्राहक {count} आइटम चुनते हैं: {parts}} other {ग्राहक {count} आइटम चुनते हैं: {parts}}}",
+  "summaryIncluded": "{n, plural, one {ग्राहक {count} आइटम चुनते हैं और {inc} आइटम शामिल मिलते हैं: {parts} · {included} शामिल} other {ग्राहक {count} आइटम चुनते हैं और {inc} आइटम शामिल मिलते हैं: {parts} · {included} शामिल}}",
+  "summaryAllIncluded": "{n, plural, one {ग्राहकों को {count} आइटम शामिल मिलते हैं: {included}} other {ग्राहकों को {count} आइटम शामिल मिलते हैं: {included}}}",
+  "items": "{n, plural, one {{count} आइटम} other {{count} आइटम}}",
+  "close": "बंद करें",
+  "fewer": "कम करें",
+  "more": "बढ़ाएँ"
 }

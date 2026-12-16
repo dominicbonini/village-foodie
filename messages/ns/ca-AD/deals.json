@@ -13,5 +13,11 @@
   "backButton": "Enrere",
   "cancel": "Cancel·la",
   "chooseRequired": "Tria les opcions obligatòries",
-  "apply": "Aplica el menú · {amount}"
+  "apply": "Aplica el menú · {amount}",
+  "slotProgress": "{x} de {n}",
+  "choosePick": "Tria {i} de {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Inclòs",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

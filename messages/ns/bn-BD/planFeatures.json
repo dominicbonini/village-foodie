@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "ডিজিটাল লয়ালটি স্ট্যাম্প কার্ড"
+    },
+    "delivery": {
+      "name": "ডেলিভারি অর্ডার"
     }
   },
   "cardRegionOnline": "স্ট্যান্ডার্ড {region}",

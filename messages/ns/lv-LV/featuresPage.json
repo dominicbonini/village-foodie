@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Automātiskās atbildes uz WhatsApp jautājumiem par jūsu ēdienkarti un grafiku.",
     "messenger_instagram_replies": "Tāpat kā WhatsApp automātiskās atbildes, tikai jautājumiem Messenger un Instagram.",
     "sms_order_alerts": "Automātiski nosūtiet klientiem īsziņu, kad viņu pasūtījums ir gatavs.",
-    "loyalty_stamp_cards": "Atalgojiet pastāvīgos klientus ar digitālām zīmogu kartēm — zīmogi tiek krāti un izmantoti automātiski."
+    "loyalty_stamp_cards": "Atalgojiet pastāvīgos klientus ar digitālām zīmogu kartēm — zīmogi tiek krāti un izmantoti automātiski.",
+    "delivery": "Piegādājiet tuvumā esošiem klientiem. Attālumu, piegādes maksu un minimālo pasūtījumu izvēlaties jūs."
   },
   "metaTitle": "Plānu un funkciju salīdzinājums — HatchGrab {country}"
 }

@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Automatyczne odpowiedzi na pytania o menu i harmonogram zadawane na WhatsAppie.",
     "messenger_instagram_replies": "To samo co automatyczne odpowiedzi WhatsApp, dla pytań z Messengera i Instagrama.",
     "sms_order_alerts": "Automatycznie wysyłaj klientom SMS, gdy ich zamówienie jest gotowe.",
-    "loyalty_stamp_cards": "Nagradzaj stałych klientów cyfrowymi kartami z pieczątkami — zbieranymi i realizowanymi automatycznie."
+    "loyalty_stamp_cards": "Nagradzaj stałych klientów cyfrowymi kartami z pieczątkami — zbieranymi i realizowanymi automatycznie.",
+    "delivery": "Dowoź zamówienia klientom w okolicy. Ty wybierasz zasięg, opłatę za dostawę i minimalne zamówienie."
   },
   "metaTitle": "Porównanie planów i funkcji — HatchGrab {country}"
 }

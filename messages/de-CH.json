@@ -20,7 +20,8 @@
     }
   },
   "errorsKitchen": {
-    "refund_amount_invalid": "Geben Sie einen Betrag grösser als null ein."
+    "refund_amount_invalid": "Geben Sie einen Betrag grösser als null ein.",
+    "delivery_outside_address": "Diese Adresse liegt ausserhalb Ihres Liefergebiets. Setzen Sie das Häkchen bei „Trotzdem liefern“, um die Bestellung anzunehmen."
   },
   "kitchenModals": {
     "close": "Schliessen",
@@ -331,6 +332,17 @@
   "landingNew": {
     "does": {
       "placeStation": "Bahnhofstrasse"
+    }
+  },
+  "delivery": {
+    "street": "Strasse und Hausnummer",
+    "gbStreet": "Strasse und Hausname oder -nummer",
+    "phone": {
+      "outside": "{distance} – ausserhalb Ihres Gebiets von {radius}",
+      "street": "Strasse und Hausnummer"
+    },
+    "card": {
+      "outsideArea": "ausserhalb des Gebiets"
     }
   }
 }

@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Digital loyalty stamp cards"
+    },
+    "delivery": {
+      "name": "Delivery orders"
     }
   },
   "cardRegionOnline": "standard na {region}",

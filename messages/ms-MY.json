@@ -586,7 +586,8 @@
       "companyNumber": "No. syarikat",
       "registrationNumber": "No. pendaftaran",
       "taxNumber": "No. {label}"
-    }
+    },
+    "delivery": "Caj penghantaran"
   },
   "menuBadges": {
     "soldOut": "habis dijual",
@@ -701,7 +702,18 @@
     "order_not_placed": "Maaf — kami tidak dapat membuat pesanan anda. Tiada wang diambil.",
     "truck_not_taking_orders": "Trak ini tidak lagi menerima pesanan. Tiada wang diambil.",
     "category_closed_paying": "Maaf — {category} ditutup semasa anda membuat bayaran, jadi kami tidak dapat membuat pesanan anda. Tiada wang diambil.",
-    "pay_at_hatch_unavailable": "Trak ini tidak menerima pesanan dalam talian dengan Bayar semasa ambil buat masa ini. Sila bayar dengan kad."
+    "pay_at_hatch_unavailable": "Trak ini tidak menerima pesanan dalam talian dengan Bayar semasa ambil buat masa ini. Sila bayar dengan kad.",
+    "deal_pick_invalid": "Sesetengah pilihan untuk {deal} tidak tersedia. Sila pilih semula.",
+    "delivery_unavailable": "Penghantaran tidak tersedia untuk pesanan ini. Anda boleh pesan untuk ambil sendiri.",
+    "delivery_outside": "Maaf, kami tidak menghantar ke {postcode}.",
+    "delivery_not_found": "Kami tidak dapat menemui poskod itu.",
+    "delivery_lookup_down": "Kami tidak dapat menyemak poskod sekarang. Cuba lagi sebentar nanti.",
+    "delivery_minimum": "Tambah {amount} lagi untuk penghantaran",
+    "delivery_window_full": "Masa penghantaran itu sudah penuh. Pilih masa lain.",
+    "delivery_details": "Sila isi alamat dan nombor telefon anda.",
+    "delivery_outside_address": "Maaf, kami tidak menghantar ke alamat ini.",
+    "delivery_address_not_found": "Kami tidak dapat menemui alamat itu. Semak dan cuba lagi.",
+    "delivery_lookup_down_address": "Kami tidak dapat menyemak alamat sekarang. Cuba lagi sebentar nanti."
   },
   "deals": {
     "back": "← Kembali",
@@ -718,7 +730,13 @@
     "backButton": "Kembali",
     "cancel": "Batal",
     "chooseRequired": "Pilih pilihan wajib",
-    "apply": "Gunakan set · {amount}"
+    "apply": "Gunakan set · {amount}",
+    "slotProgress": "{x} daripada {n}",
+    "choosePick": "Pilih {i} daripada {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Termasuk",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Hai 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Tambah nama acara} times {Tambah masa mula dan tamat} end {Masa tamat mesti selepas mula} van {Pilih van} date {Acara yang dicipta di sini untuk hari ini sahaja} other {Semak butiran acara}}",
     "event_overlaps": "Ini bertindih dengan acara lain hari ini.",
     "order_finished_edit": "Pesanan ini sudah selesai, jadi ia tidak boleh diubah.",
-    "order_finished_cancel": "Pesanan ini sudah selesai, jadi ia tidak boleh dibatalkan."
+    "order_finished_cancel": "Pesanan ini sudah selesai, jadi ia tidak boleh dibatalkan.",
+    "deal_pick_invalid": "Sesetengah pilihan untuk {deal} tidak tersedia. Pilih semula.",
+    "delivery_unavailable": "Penghantaran tidak dihidupkan untuk acara ini.",
+    "delivery_window_full": "Setengah jam itu sudah penuh untuk penghantaran. Pilih masa lain.",
+    "delivery_details": "Tambah nama, nombor telefon dan alamat, dan semak poskod.",
+    "delivery_no_time": "Tiada lagi masa penghantaran di acara ini. Pilih masa.",
+    "delivery_outside_address": "Alamat ini di luar kawasan penghantaran anda. Tandakan “Hantar juga” untuk menerima pesanan.",
+    "delivery_address_not_found": "Alamat tidak ditemui. Semak semula, atau tandakan “Hantar juga” untuk menerima pesanan."
   },
   "kitchenModals": {
     "close": "Tutup",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · {free} kosong",
       "windowShort": "{start}–{end} · {cat} · {free} kosong, perlu {share}",
       "kitchen": "Dapur anda memasak sehingga {cap} item sekali gus. Antara {start} dan {end} ia sudah memasak {existing}, dan pesanan ini memerlukan {add} lagi.",
-      "beforeOpen": "{cat} untuk {slot} perlu mula dimasak sebelum acara anda dibuka."
+      "beforeOpen": "{cat} untuk {slot} perlu mula dimasak sebelum acara anda dibuka.",
+      "tooSoon": "Sudah terlambat untuk mula memasak {cat} untuk {slot}."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Simpan set",
     "emptyBody": "Cipta set kombo seperti “Set Makan Tengah Hari — mana-mana piza + minuman + sos celup pada harga {price}”",
     "manualHelp": "Set ini tidak akan muncul pada acara melainkan anda mengaktifkannya dalam tab Jadual.",
-    "saving": "Menyimpan…"
+    "saving": "Menyimpan…",
+    "howMany": "Bilangan",
+    "slotPanelTitle": "Slot {n} – apa yang pelanggan boleh pilih?",
+    "slotPanelHelp": "Tandakan seluruh kategori, atau bukanya untuk memilih subkategori atau item tunggal.",
+    "all": "semua",
+    "showsAs": "Dipaparkan sebagai: {label}",
+    "done": "Selesai",
+    "summary": "{n, plural, other {Pelanggan memilih {count} item: {parts}}}",
+    "summaryIncluded": "{n, plural, other {Pelanggan memilih {count} item dan mendapat {inc} item yang sudah termasuk: {parts} · {included} sudah termasuk}}",
+    "summaryAllIncluded": "{n, plural, other {Pelanggan mendapat {count} item yang sudah termasuk: {included}}}",
+    "items": "{n, plural, other {{count} item}}",
+    "close": "Tutup",
+    "fewer": "Kurangkan",
+    "more": "Tambah"
   },
   "eventTypes": {
     "title": "Jenis acara",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Pilih kategori",
       "itemAdded": "Item ditambah",
       "itemRemoved": "Item dibuang",
-      "categoryOrderUpdated": "Susunan kategori dikemas kini"
+      "categoryOrderUpdated": "Susunan kategori dikemas kini",
+      "itemOrderUpdated": "Susunan item dikemas kini"
     },
     "hiddenNotice": {
       "title": "{count, plural, other {# item}} tidak kelihatan kepada pelanggan",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Kad cop kesetiaan digital"
+      },
+      "delivery": {
+        "name": "Pesanan penghantaran"
       }
     },
     "cardRegionOnline": "{region} standard",
@@ -6376,6 +6419,10 @@
       "paperwork": {
         "name": "Dokumen",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Penghantaran",
+        "many": "no"
       }
     }
   },
@@ -6516,7 +6563,8 @@
       "whatsapp_auto_replies": "Balas pertanyaan WhatsApp tentang menu dan jadual anda secara automatik.",
       "messenger_instagram_replies": "Sama seperti balasan automatik WhatsApp, untuk pertanyaan di Messenger dan Instagram.",
       "sms_order_alerts": "Hantar SMS kepada pelanggan secara automatik apabila pesanan mereka siap.",
-      "loyalty_stamp_cards": "Ganjari pelanggan tetap dengan kad cop digital — dikumpul dan ditebus secara automatik."
+      "loyalty_stamp_cards": "Ganjari pelanggan tetap dengan kad cop digital — dikumpul dan ditebus secara automatik.",
+      "delivery": "Hantar kepada pelanggan berdekatan. Anda pilih jarak, caj penghantaran dan pesanan minimum."
     },
     "metaTitle": "Perbandingan pelan & ciri — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "“{quote}”"
+    }
+  },
+  "delivery": {
+    "pickup": "Ambil sendiri",
+    "orDelivery": "atau penghantaran",
+    "delivery": "Penghantaran",
+    "sheetTitle": "Ambil sendiri atau penghantaran",
+    "yourPostcode": "Poskod anda",
+    "check": "Semak",
+    "checking": "Menyemak…",
+    "done": "Selesai",
+    "available": "✓ Penghantaran tersedia",
+    "feeFreeFrom": "Penghantaran {fee} · percuma mulai {freeFrom}",
+    "fee": "Penghantaran {fee}",
+    "freeDelivery": "Penghantaran percuma",
+    "minimum": "Pesanan minimum {amount}",
+    "cardPayment": "Bayaran kad",
+    "outside": "Maaf, kami tidak menghantar ke {postcode}.",
+    "pickupInstead": "Pesan untuk ambil sendiri",
+    "notFound": "Kami tidak dapat menemui poskod itu.",
+    "unavailable": "Kami tidak dapat menyemak poskod sekarang. Cuba lagi sebentar nanti.",
+    "noDeliveryToday": "Tiada penghantaran hari ini.",
+    "addForMinimum": "Tambah {amount} lagi untuk penghantaran",
+    "addForFree": "Tambah {amount} lagi untuk penghantaran percuma",
+    "switchToDelivery": "Tukar kepada penghantaran",
+    "food": "Makanan",
+    "free": "Percuma",
+    "total": "Jumlah",
+    "deliveryTime": "Masa penghantaran",
+    "asap": "Segera",
+    "around": "Sekitar {time}",
+    "chooseTime": "Pilih masa",
+    "orLater": "{time} atau selepasnya",
+    "deliveryAddress": "Alamat penghantaran",
+    "change": "Tukar",
+    "street": "Nombor rumah dan jalan",
+    "gbStreet": "Nama atau nombor rumah dan jalan",
+    "flat": "Unit atau bangunan",
+    "gbFlat": "Unit, bangunan atau lain-lain",
+    "optional": "pilihan",
+    "town": "Pekan atau kampung",
+    "driverNote": "Nota untuk penghantar",
+    "driverNotePlaceholder": "cth. Tekan loceng di pintu sisi",
+    "phone": {
+      "pickup": "Ambil sendiri",
+      "delivery": "Penghantaran",
+      "feeRow": "Penghantaran {fee}",
+      "feeFree": "Penghantaran percuma",
+      "phone": "Nombor telefon",
+      "postcode": "Poskod",
+      "check": "Semak",
+      "inArea": "✓ Dalam kawasan anda · {distance}",
+      "outside": "{distance} – di luar kawasan {radius} anda",
+      "deliverAnyway": "Hantar juga",
+      "notFound": "Poskod tidak ditemui – semak semula",
+      "lookupDown": "Tidak dapat menyemak poskod",
+      "street": "Nombor rumah dan jalan",
+      "flat": "Unit — pilihan",
+      "town": "Pekan atau kampung",
+      "driverNote": "Nota untuk penghantar",
+      "addEmailNotes": "+ Tambah e-mel / nota",
+      "readyLine": "⚡ ~{n} min · penghantaran sekitar {time}",
+      "windowFull": "Penuh",
+      "name": "Nama pelanggan",
+      "windowFullTitle": "Setengah jam penghantaran penuh pada {time}",
+      "windowFullLine": "{n, plural, other {# penghantaran}} sudah dijadualkan dalam setengah jam ini.",
+      "windowFullConfirm": "Setengah jam penghantaran pada {time} sudah penuh. Alihkan juga?",
+      "notFoundBy": {
+        "postcode": "Poskod tidak ditemui – semak semula",
+        "eircode": "Eircode tidak ditemui – semak semula",
+        "zip": "Kod ZIP tidak ditemui – semak semula",
+        "postalCode": "Kod pos tidak ditemui – semak semula"
+      },
+      "lookupDownBy": {
+        "postcode": "Tidak dapat menyemak poskod",
+        "eircode": "Tidak dapat menyemak Eircode",
+        "zip": "Tidak dapat menyemak kod ZIP",
+        "postalCode": "Tidak dapat menyemak kod pos"
+      },
+      "addressNotFound": "Alamat tidak ditemui – semak semula",
+      "addressLookupDown": "Tidak dapat menyemak alamat",
+      "details": "Butiran penghantaran",
+      "detailsPrompt": "Butiran penghantaran…",
+      "deliveringAnyway": "Dihantar juga",
+      "phoneOrder": "pesanan telefon",
+      "edited": "diubah",
+      "addressHeading": "Alamat",
+      "customerHeading": "Pelanggan",
+      "detailsMissing": "Butiran tidak lengkap"
+    },
+    "payTotal": "Bayar {total}",
+    "tag": "PENGHANTARAN",
+    "onItsWay": "Dalam perjalanan",
+    "onItsWayLine": "Pesanan anda dalam perjalanan!",
+    "deliveringTo": "DIHANTAR KE",
+    "fullTime": "Penuh",
+    "settings": {
+      "title": "Penghantaran",
+      "switch": "Penghantaran",
+      "switchHelp": "Benarkan pelanggan memilih penghantaran selain ambil sendiri.",
+      "distance": "Jarak penghantaran",
+      "unit": "{unit, select, km {km} other {batu}}",
+      "distanceHelp": "Dalam garis lurus dari tempat anda berniaga. Jarak memandu biasanya lebih jauh sedikit.",
+      "charge": "Caj penghantaran",
+      "chargeHelp": "Masukkan 0 untuk penghantaran percuma.",
+      "phoneChargeQ": "Caj berbeza untuk pesanan telefon?",
+      "phoneChargeQHelp": "Untuk pesanan yang diambil dalam “Tambah pesanan”.",
+      "phoneCharge": "Caj pesanan telefon",
+      "phoneChargeHelp": "Masukkan 0 untuk percuma.",
+      "freeFrom": "Penghantaran percuma mulai",
+      "freeFromHelp": "Pesanan makanan sebanyak jumlah ini atau lebih. Biarkan kosong untuk sentiasa mengenakan caj.",
+      "minimum": "Pesanan minimum",
+      "minimumHelp": "Jumlah makanan sebelum caj penghantaran. Biarkan kosong jika tiada minimum.",
+      "takes": "Penghantaran mengambil masa kira-kira",
+      "mins": "{n} min",
+      "takesHelp": "Ditambah pada masa dapur anda untuk memberi masa penghantaran.",
+      "maxPer30": "Penghantaran maksimum setiap 30 minit",
+      "maxPer30Help": "Dikira mengikut setengah jam (18:00, 18:30…), termasuk pesanan telefon. Setengah jam yang penuh tidak ditawarkan. Biarkan kosong jika tiada had.",
+      "cardWarning": "Penghantaran dalam talian memerlukan pembayaran kad. Sehingga itu, penghantaran hanya untuk pesanan telefon.",
+      "setUpCard": "Sediakan pembayaran kad",
+      "turnOffConfirm": "Anda masih ada {n} pesanan penghantaran yang belum selesai. Matikan juga?",
+      "turnOff": "Matikan",
+      "cancel": "Batal",
+      "save": "Simpan",
+      "saved": "Disimpan",
+      "saveFailed": "Tidak dapat menyimpan. Cuba lagi.",
+      "invalid": "Semak nilai ini.",
+      "eventOn": "Hidup untuk acara ini",
+      "eventOff": "Mati untuk acara ini",
+      "eventOffPickup": "Mati untuk acara ini. Ambil sendiri kekal dibuka.",
+      "stillOpen": "{n} pesanan penghantaran masih belum selesai – ia diteruskan.",
+      "notInCountryYet": "Penghantaran belum tersedia di negara anda."
+    },
+    "card": {
+      "word": "PENGHANTARAN",
+      "arrives": "tiba ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "luar kawasan",
+      "notChecked": "belum disemak",
+      "distance": "{unit, select, km {{n} km} other {{n} batu}}",
+      "deliverTo": "HANTAR KE",
+      "outForDelivery": "Sedang dihantar",
+      "outToast": "Pesanan #{id} {paidToo, select, yes {dibayar dan sedang dihantar} other {sedang dihantar}}",
+      "undoneNotOut": "Dibuat asal — tidak sedang dihantar",
+      "markPaidAndOut": "Tandakan dibayar & sedang dihantar",
+      "cashAndOut": "Tunai & sedang dihantar",
+      "cardAndOut": "Kad & sedang dihantar"
+    },
+    "ticket": {
+      "banner": "PENGHANTARAN",
+      "readyDeliver": "Siap {ready} - Hantar ~{time}",
+      "note": "NOTA: {note}",
+      "tel": "Tel {phone}"
+    },
+    "email": {
+      "tag": "PENGHANTARAN",
+      "around": "Sekitar {time}",
+      "deliveringTo": "Dihantar ke {address}",
+      "onItsWaySubject": "Pesanan #{id} dalam perjalanan — {truck}",
+      "onItsWayHeading": "Pesanan anda dalam perjalanan!",
+      "onItsWayTo": "Ke {address}.",
+      "viewOrder": "Lihat pesanan",
+      "operatorTag": "PENGHANTARAN",
+      "operatorTo": "Hantar ke: {address}",
+      "operatorNote": "Nota: {note}",
+      "operatorTime": "Siap {ready} · Hantar ~{time}"
+    },
+    "timeChosen": "✓ Masa penghantaran: {time}",
+    "yourPostal": {
+      "postcode": "Poskod anda",
+      "eircode": "Eircode anda",
+      "zip": "Kod ZIP anda",
+      "postalCode": "Kod pos anda"
+    },
+    "yourAddress": "Alamat anda",
+    "notFoundBy": {
+      "postcode": "Kami tidak dapat menemui poskod itu.",
+      "eircode": "Kami tidak dapat menemui Eircode itu.",
+      "zip": "Kami tidak dapat menemui kod ZIP itu.",
+      "postalCode": "Kami tidak dapat menemui kod pos itu."
+    },
+    "notFoundAddress": "Kami tidak dapat menemui alamat itu. Semak dan cuba lagi.",
+    "unavailableAddress": "Kami tidak dapat menyemak alamat sekarang. Cuba lagi sebentar nanti.",
+    "outsideAddress": "Maaf, kami tidak menghantar ke alamat ini.",
+    "addressInside": "✓ Kami menghantar ke alamat ini.",
+    "townLabel": {
+      "area": "Pekan atau kampung",
+      "townOrArea": "Pekan atau kawasan",
+      "city": "Bandar",
+      "suburb": "Kawasan kejiranan",
+      "townOrCity": "Pekan atau bandar",
+      "district": "Daerah"
     }
   }
 }

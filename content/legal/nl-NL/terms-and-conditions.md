@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Gebruiksvoorwaarden
 
 **Laatst bijgewerkt:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Deze beperkingen weerspiegelen de prijs van de dienst, het feit dat abonnementen
 - U mag de dienst niet kopiëren, reverse-engineeren, doorverkopen of onder eigen merk (white-label) aanbieden, en hem niet gebruiken om een concurrerend product te bouwen.
 - Wij kunnen geanonimiseerde, geaggregeerde gegevens over het gebruik van de dienst gebruiken om de dienst te exploiteren en te verbeteren. Daarmee worden u of uw klanten nooit geïdentificeerd.
 - Wij gebruiken uw handelsnaam of logo niet in onze marketing zonder het u eerst te vragen. Als wij u graag willen uitlichten, vragen wij u om toestemming, en het staat u vrij om nee te zeggen of uw toestemming later in te trekken.
+- HatchGrab gebruikt functies en content van Google Maps om bezorgadressen buiten het Verenigd Koninkrijk te controleren. Het gebruik daarvan is onderworpen aan de [Servicevoorwaarden van Google Maps](https://maps.google.com/help/terms_maps/) en het [Privacybeleid van Google](https://policies.google.com/privacy).
 
 ---
 

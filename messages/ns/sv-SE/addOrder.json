@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} lediga",
     "windowShort": "{start}–{end} · {cat} · {free} lediga, behöver {share}",
     "kitchen": "Ditt kök tillagar upp till {cap} artiklar åt gången. Mellan {start} och {end} tillagas redan {existing}, och den här beställningen behöver {add} till.",
-    "beforeOpen": "{cat} till {slot} skulle behöva börja tillagas innan evenemanget öppnar."
+    "beforeOpen": "{cat} till {slot} skulle behöva börja tillagas innan evenemanget öppnar.",
+    "tooSoon": "Det är för sent att börja tillaga {cat} till {slot}."
   }
 }

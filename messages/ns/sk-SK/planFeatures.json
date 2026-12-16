@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Digitálne vernostné kartičky s pečiatkami"
+    },
+    "delivery": {
+      "name": "Objednávky s doručením"
     }
   },
   "cardRegionOnline": "štandardné {region}",

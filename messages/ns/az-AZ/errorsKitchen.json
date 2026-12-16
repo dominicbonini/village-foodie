@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Tədbirin adını əlavə edin} times {Başlama və bitmə vaxtını əlavə edin} end {Bitmə vaxtı başlamadan sonra olmalıdır} van {Furqon seçin} date {Burada yaradılan tədbirlər yalnız bu gün üçündür} other {Tədbirin məlumatlarını yoxlayın}}",
   "event_overlaps": "Bu, bu günkü başqa tədbirlə üst-üstə düşür.",
   "order_finished_edit": "Bu sifariş tamamlanıb, ona görə də onu dəyişmək olmaz.",
-  "order_finished_cancel": "Bu sifariş tamamlanıb, ona görə də onu ləğv etmək olmaz."
+  "order_finished_cancel": "Bu sifariş tamamlanıb, ona görə də onu ləğv etmək olmaz.",
+  "deal_pick_invalid": "“{deal}” üçün bəzi seçimlər mövcud deyil. Yenidən seçin.",
+  "delivery_unavailable": "Bu tədbirdə çatdırılma aktiv deyil.",
+  "delivery_window_full": "Bu yarım saat çatdırılmalar üçün doludur. Başqa vaxt seçin.",
+  "delivery_details": "Adı, telefon nömrəsini və ünvanı daxil edin, poçt indeksini yoxlayın.",
+  "delivery_no_time": "Bu tədbirdə çatdırılma üçün vaxt qalmayıb. Vaxt seçin.",
+  "delivery_outside_address": "Bu ünvan çatdırılma zonanızdan kənardadır. Sifarişi qəbul etmək üçün “Yenə də çatdır” xanasını işarələyin.",
+  "delivery_address_not_found": "Ünvan tapılmadı. Yoxlayın və ya sifarişi qəbul etmək üçün “Yenə də çatdır” xanasını işarələyin."
 }

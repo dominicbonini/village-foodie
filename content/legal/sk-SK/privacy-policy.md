@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Zásady ochrany osobných údajov
 
 **Naposledy aktualizované:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Keď zadáte objednávku cez objednávkovú stránku food trucku, zhromažďujem
 
 - Vaše meno.
 - Vašu e-mailovú adresu, ak ju uvediete, aby vám food truck mohol poslať potvrdenie a dať vám vedieť, že vaša objednávka je pripravená.
-- Vaše telefónne číslo, ak ho uvediete.
-- Vašu objednávku: položky, akékoľvek poznámky alebo informácie o alergiách, ktoré doplníte, čas vyzdvihnutia a sumu.
+- Vaše telefónne číslo, ak ho uvediete. Pri objednávke s doručením je telefónne číslo potrebné.
+- Pri objednávke s doručením: vašu adresu doručenia a prípadnú poznámku pre vodiča.
+- Vašu objednávku: položky, akékoľvek poznámky alebo informácie o alergiách, ktoré doplníte, čas vyzdvihnutia alebo doručenia a sumu.
 
 **Tieto údaje nepredávame, nepoužívame ich na vlastný marketing ani ich nezdieľame s inými food truckmi.** Používame ich len na poskytovanie služby objednávania food trucku, u ktorého ste si objednali.
 
 O tom, ako dlho si vaše údaje ponechá a ako vás bude neskôr kontaktovať, rozhoduje food truck. Vzťahujú sa na to jeho vlastné postupy ochrany súkromia. Ak si nie ste istí, o ktorý food truck ide, kontaktujte nás na privacy@hatchgrab.com a my vás na neho nasmerujeme.
 
 **Poznámky o alergiách a stravovaní.** Odovzdáme ich food trucku spolu s vašou objednávkou a na nič iné ich nepoužívame. Spolu s vaším menom a kontaktnými údajmi ich odstránime 12 mesiacov po objednávke (pozrite si oddiel 7).
+
+**Adresy pre doručenie.** Aby sme overili, či k vám food truck doručuje, odošleme PSČ alebo adresu, ktoré zadáte — a nič iné o vás — vyhľadávacej službe: postcodes.io v Spojenom kráľovstve, Google inde. Polohu, ktorú vráti, používame len na to, aby sme zistili, či sa nachádzate v oblasti doručovania food trucku.
 
 **Informácie o alergénoch.** Ak food truck zverejňuje informácie o alergénoch, zobrazujeme to, čo food truck potvrdil. Nezávisle to neoverujeme. O závažnej alergii vždy informujte priamo food truck.
 
@@ -133,6 +136,8 @@ Využívame malý počet poskytovateľov služieb, z ktorých každý spracúva 
 | Apple a Google | Doručovanie push notifikácií do vášho zariadenia | Spojené štáty |
 | Meta (WhatsApp) | Prenos správ WhatsApp medzi vašimi zákazníkmi a firemným číslom vášho podniku | Spojené štáty |
 | Stripe | Prijímanie platieb od vašich zákazníkov a ich odovzdávanie vám | Spojené štáty |
+| postcodes.io (Ideal Postcodes) | Zistenie polohy PSČ na overenie, či tam food truck doručuje (len PSČ) | Spojené kráľovstvo / Európska únia |
+| Google (Geocoding) | Zistenie polohy PSČ alebo adresy na doručenie mimo Spojeného kráľovstva (len PSČ alebo adresa) | Spojené štáty |
 | Anthropic (Claude) | Preklad správ, ktoré nám posielate, a pomoc pri príprave našich odpovedí | Spojené štáty |
 | Namecheap | Naše e-mailové schránky | Spojené štáty |
 
@@ -140,7 +145,7 @@ Využívame malý počet poskytovateľov služieb, z ktorých každý spracúva 
 
 **Osobné údaje nepredávame a nezdieľame ich na reklamné účely.**
 
-**Medzinárodné prenosy.** Údaje vášho účtu a údaje o objednávkach sa ukladajú a spracúvajú v Spojenom kráľovstve. Niektoré činnosti sa vykonávajú mimo neho: extrakcia jedálnych lístkov a automatické odpovede WhatsApp, ktoré využívajú službu Google v Spojených štátoch; doručovanie správ WhatsApp, ktoré zabezpečuje Meta v Spojených štátoch; platby, ktoré spracúva Stripe v Spojených štátoch; push notifikácie, ktoré doručujú Apple a Google v Spojených štátoch; preklad správ a príprava odpovedí, ktoré využívajú Anthropic v Spojených štátoch; a naše e-mailové schránky, ktoré hosťuje Namecheap v Spojených štátoch. Ak údaje opúšťajú Spojené kráľovstvo, prenos je pokrytý predpismi Spojeného kráľovstva o primeranosti alebo medzinárodnou dohodou o prenose údajov (International Data Transfer Agreement) alebo dodatkom (Addendum), a ak to vyžaduje právo vašej krajiny, aj zárukou, ktorú toto právo uznáva. Môžete nás požiadať o podrobnosti o zárukách, ktoré sa uplatňujú.
+**Medzinárodné prenosy.** Údaje vášho účtu a údaje o objednávkach sa ukladajú a spracúvajú v Spojenom kráľovstve. Niektoré činnosti sa vykonávajú mimo neho: extrakcia jedálnych lístkov, automatické odpovede WhatsApp a overovanie adries doručenia mimo Spojeného kráľovstva, ktoré využívajú služby Google v Spojených štátoch; doručovanie správ WhatsApp, ktoré zabezpečuje Meta v Spojených štátoch; platby, ktoré spracúva Stripe v Spojených štátoch; push notifikácie, ktoré doručujú Apple a Google v Spojených štátoch; preklad správ a príprava odpovedí, ktoré využívajú Anthropic v Spojených štátoch; a naše e-mailové schránky, ktoré hosťuje Namecheap v Spojených štátoch. Ak údaje opúšťajú Spojené kráľovstvo, prenos je pokrytý predpismi Spojeného kráľovstva o primeranosti alebo medzinárodnou dohodou o prenose údajov (International Data Transfer Agreement) alebo dodatkom (Addendum), a ak to vyžaduje právo vašej krajiny, aj zárukou, ktorú toto právo uznáva. Môžete nás požiadať o podrobnosti o zárukách, ktoré sa uplatňujú.
 
 S rastom našej služby môžeme pridať ďalších poskytovateľov vrátane poskytovateľa SMS. Tento zoznam aktualizujeme skôr, než začnú vaše údaje spracúvať.
 
@@ -149,7 +154,8 @@ S rastom našej služby môžeme pridať ďalších poskytovateľov vrátane pos
 ## 7. Ako dlho uchovávame údaje
 
 - **Účty prevádzkovateľov:** počas celého trvania aktívneho účtu a 12 mesiacov po jeho zrušení.
-- **Záznamy o objednávkach obsahujúce údaje zákazníkov:** 12 mesiacov, potom sa odstráni meno, e-mail a telefón zákazníka a všetky poznámky k objednávke (vrátane poznámok o alergiách alebo stravovaní) a zostanú len anonymizované údaje o objednávke.
+- **Záznamy o objednávkach obsahujúce údaje zákazníkov:** 12 mesiacov, potom sa odstráni meno, e-mail a telefón zákazníka, prípadná adresa doručenia a poznámka pre vodiča a všetky poznámky k objednávke (vrátane poznámok o alergiách alebo stravovaní) a zostanú len anonymizované údaje o objednávke.
+- **Polohy na doručenie zistené prostredníctvom Google** (mimo Spojeného kráľovstva: poloha adresy doručenia a jej vzdialenosť od food trucku): vymažú sa do 30 dní od objednávky.
 - **Nedokončené online objednávky s platbou kartou** (začaté, ale nikdy nezadané): vymažú sa do jedného dňa od uplynutia ich platnosti. Ak bola platba kartou ešte blokovaná, vymažú sa do jedného dňa od uvoľnenia tejto blokácie.
 - **Správy WhatsApp, ktoré vaši zákazníci posielajú food trucku, a naše automatické odpovede:** 12 mesiacov.
 - **Anonymizované údaje o objednávkach a predajoch:** uchovávajú sa neobmedzene, aby si food trucky zachovali históriu svojho predaja. Tieto údaje nemožno spätne priradiť konkrétnej osobe.
@@ -180,7 +186,7 @@ Právo krajiny, v ktorej žijete, vám môže tieto práva priznávať pod iným
 
 **Podanie žiadosti.** Napíšte na privacy@hatchgrab.com. Pred vybavením žiadosti overíme, či je pravá. Žiadosť za vás môže podať aj iná osoba, ktorú o to požiadate, a za podanie žiadosti s vami nebudeme zaobchádzať inak. Odpovieme do jedného mesiaca alebo skôr, ak to vyžaduje právo vašej krajiny. Ak ste si objednali z food trucku, môžeme vašu žiadosť postúpiť tomuto food trucku, pretože ten rozhoduje o tom, ako sa údaje o vašej objednávke používajú. Ak žiadosť zamietneme, môžete nás požiadať o jej opätovné posúdenie odpoveďou na našu odpoveď.
 
-**Zrušenie účtu.** Prevádzkovatelia môžu požiadať o zrušenie účtu priamo v aplikácii alebo e-mailom na privacy@hatchgrab.com. Váš účet a osobné údaje vymažeme, okrem prípadov, keď sme povinní uchovávať záznamy z účtovných alebo právnych dôvodov. Keď sa účet prevádzkovateľa zruší, z objednávok, ktoré uchovávame, odstránime aj mená, kontaktné údaje a poznámky jeho zákazníkov.
+**Zrušenie účtu.** Prevádzkovatelia môžu požiadať o zrušenie účtu priamo v aplikácii alebo e-mailom na privacy@hatchgrab.com. Váš účet a osobné údaje vymažeme, okrem prípadov, keď sme povinní uchovávať záznamy z účtovných alebo právnych dôvodov. Keď sa účet prevádzkovateľa zruší, z objednávok, ktoré uchovávame, odstránime aj mená, kontaktné údaje, adresy doručenia a poznámky jeho zákazníkov.
 
 **Marketingové e-maily.** Marketingové e-maily posielame len tam, kde to dovoľuje právo krajiny, v ktorej žijete, čo v niektorých krajinách znamená len s vaším súhlasom. Každý z nich uvádza, od koho je, obsahuje našu poštovú adresu a povie vám, ako ich prestať dostávať. Ak nás požiadate, aby sme prestali, prestaneme, a to bezplatne a do 10 pracovných dní. E-maily o objednávke alebo vašom účte nie sú marketingom. Ak my alebo food truck ponúkame informácie o objednávke prostredníctvom textových správ, dostanete ich, len ak s tým súhlasíte, a kedykoľvek ich môžete zastaviť.
 

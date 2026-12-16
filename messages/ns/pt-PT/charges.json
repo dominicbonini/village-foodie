@@ -15,5 +15,6 @@
     "companyNumber": "N.º de empresa",
     "registrationNumber": "N.º de registo",
     "taxNumber": "N.º {label}"
-  }
+  },
+  "delivery": "Taxa de entrega"
 }

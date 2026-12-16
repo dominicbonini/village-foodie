@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {出店名を入力してください} times {開始時刻と終了時刻を入力してください} end {終了時刻は開始より後にしてください} van {車両を選んでください} date {ここで作成する出店は本日分のみです} other {出店の内容を確認してください}}",
   "event_overlaps": "本日の別の出店と時間が重なっています。",
   "order_finished_edit": "この注文はすでに終了しているため、変更できません。",
-  "order_finished_cancel": "この注文はすでに終了しているため、キャンセルできません。"
+  "order_finished_cancel": "この注文はすでに終了しているため、キャンセルできません。",
+  "deal_pick_invalid": "{deal}で選んだ商品の一部が利用できません。もう一度選択してください。",
+  "delivery_unavailable": "この出店では配達がオフになっています。",
+  "delivery_window_full": "その30分枠は配達がいっぱいです。別の時間を選んでください。",
+  "delivery_details": "名前、電話番号、住所を入力し、郵便番号を確認してください。",
+  "delivery_no_time": "この出店で選べる配達時間が残っていません。時間を選んでください。",
+  "delivery_outside_address": "この住所は配達エリア外です。注文を受けるには「それでも配達する」にチェックを入れてください。",
+  "delivery_address_not_found": "住所が見つかりません。確認するか、「それでも配達する」にチェックを入れて注文を受けてください。"
 }

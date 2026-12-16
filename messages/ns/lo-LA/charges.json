@@ -15,5 +15,6 @@
     "companyNumber": "ເລກທະບຽນບໍລິສັດ",
     "registrationNumber": "ເລກທະບຽນ",
     "taxNumber": "ເລກ {label}"
-  }
+  },
+  "delivery": "ຄ່າສົ່ງ"
 }

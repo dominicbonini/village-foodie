@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} ledig",
     "windowShort": "{start}–{end} · {cat} · {free} ledig, trenger {share}",
     "kitchen": "Kjøkkenet ditt lager opptil {cap} varer om gangen. Mellom {start} og {end} lager det allerede {existing}, og denne bestillingen trenger {add} til.",
-    "beforeOpen": "{cat} til {slot} måtte ha blitt begynt på før arrangementet ditt åpner."
+    "beforeOpen": "{cat} til {slot} måtte ha blitt begynt på før arrangementet ditt åpner.",
+    "tooSoon": "Det er for sent å begynne å lage {cat} til {slot}."
   }
 }

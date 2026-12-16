@@ -9,5 +9,6 @@
   "rate": "{rate}%",
   "line": "{label}: {amount}",
   "lineWithRate": "{label} {rate}: {amount}",
-  "foldedCharges": "{parts, select, tax_fees_tip {टैक्स, शुल्क और टिप} tax_tip {टैक्स और टिप} fees_tip {शुल्क और टिप} fees {शुल्क} other {टैक्स और शुल्क}}"
+  "foldedCharges": "{parts, select, tax_fees_tip {टैक्स, शुल्क और टिप} tax_tip {टैक्स और टिप} fees_tip {शुल्क और टिप} fees {शुल्क} other {टैक्स और शुल्क}}",
+  "delivery": "डिलीवरी शुल्क"
 }

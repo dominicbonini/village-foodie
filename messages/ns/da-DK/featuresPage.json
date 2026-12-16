@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Automatiske svar på WhatsApp-henvendelser om dit menukort og din kalender.",
     "messenger_instagram_replies": "Ligesom de automatiske svar på WhatsApp, men til henvendelser på Messenger og Instagram.",
     "sms_order_alerts": "Send automatisk en sms til kunderne, når deres bestilling er klar.",
-    "loyalty_stamp_cards": "Beløn faste kunder med digitale stempelkort — stemplet og indløst automatisk."
+    "loyalty_stamp_cards": "Beløn faste kunder med digitale stempelkort — stemplet og indløst automatisk.",
+    "delivery": "Lever til kunder i nærheden. Du vælger afstanden, leveringsgebyret og mindstekøbet."
   },
   "metaTitle": "Abonnementer og funktioner sammenlignet — HatchGrab {country}"
 }

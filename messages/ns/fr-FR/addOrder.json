@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · libres : {free}",
     "windowShort": "{start}–{end} · {cat} · libres : {free}, besoin : {share}",
     "kitchen": "Votre cuisine prépare jusqu’à {cap} articles à la fois. Entre {start} et {end}, elle en prépare déjà {existing}, et cette commande en demande {add} de plus.",
-    "beforeOpen": "{cat} pour {slot} : la cuisson devrait commencer avant l’ouverture de votre événement."
+    "beforeOpen": "{cat} pour {slot} : la cuisson devrait commencer avant l’ouverture de votre événement.",
+    "tooSoon": "Il est trop tard pour commencer la cuisson de {cat} pour {slot}."
   }
 }

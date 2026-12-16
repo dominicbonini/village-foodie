@@ -40,5 +40,18 @@
   "save": "Guardar menu",
   "emptyBody": "Crie um menu como «Menu Almoço — qualquer pizza + bebida + molho por {price}»",
   "manualHelp": "Este menu não aparece nos eventos a menos que o ative no separador Agenda.",
-  "saving": "A guardar…"
+  "saving": "A guardar…",
+  "howMany": "Quantidade",
+  "slotPanelTitle": "Componente {n} — o que podem escolher?",
+  "slotPanelHelp": "Assinale uma categoria inteira ou abra-a para escolher subcategorias ou artigos individuais.",
+  "all": "todas",
+  "showsAs": "Aparece como: {label}",
+  "done": "Concluído",
+  "summary": "{n, plural, one {Os clientes escolhem {count} artigo: {parts}} other {Os clientes escolhem {count} artigos: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Os clientes escolhem {count} artigo e o menu inclui mais {inc}: {parts} · Incluído: {included}} other {Os clientes escolhem {count} artigos e o menu inclui mais {inc}: {parts} · Incluído: {included}}}",
+  "summaryAllIncluded": "{n, plural, one {O menu inclui {count} artigo: {included}} other {O menu inclui {count} artigos: {included}}}",
+  "items": "{n, plural, one {{count} artigo} other {{count} artigos}}",
+  "close": "Fechar",
+  "fewer": "Menos",
+  "more": "Mais"
 }

@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Die Dokumentenverwaltung",
       "many": "no"
+    },
+    "delivery": {
+      "name": "Die Lieferung",
+      "many": "no"
     }
   }
 }

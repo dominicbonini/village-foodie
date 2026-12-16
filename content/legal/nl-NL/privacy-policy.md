@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Privacybeleid
 
 **Laatst bijgewerkt:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Wanneer u een bestelling plaatst via de bestelpagina van een truck, verzamelen w
 
 - Uw naam.
 - Uw e-mailadres, als u dat opgeeft, zodat de truck u uw bevestiging kan sturen en u kan laten weten dat uw bestelling klaar is.
-- Uw telefoonnummer, als u dat opgeeft.
-- Uw bestelling: de artikelen, eventuele opmerkingen of allergie-informatie die u toevoegt, het afhaaltijdstip en het bedrag.
+- Uw telefoonnummer, als u dat opgeeft. Voor een bezorgbestelling is een telefoonnummer nodig.
+- Bij een bezorgbestelling: uw bezorgadres en een eventuele opmerking voor de chauffeur.
+- Uw bestelling: de artikelen, eventuele opmerkingen of allergie-informatie die u toevoegt, het afhaal- of bezorgtijdstip en het bedrag.
 
 **Wij verkopen deze gegevens niet, gebruiken ze niet voor onze eigen marketing en delen ze niet met andere trucks.** Wij gebruiken ze uitsluitend om de bestelservice te leveren aan de truck waarbij u hebt besteld.
 
 De truck bepaalt hoe lang uw gegevens worden bewaard en hoe hij daarna contact met u opneemt. Daarop is het eigen privacybeleid van de truck van toepassing. Als u niet zeker weet welke truck het is, neem dan contact met ons op via privacy@hatchgrab.com en wij verwijzen u naar de truck.
 
 **Opmerkingen over allergieën en dieetwensen.** Wij geven ze met uw bestelling door aan de truck en gebruiken ze nergens anders voor. Wij verwijderen ze, samen met uw naam en contactgegevens, 12 maanden na de bestelling (zie onderdeel 7).
+
+**Bezorgadressen.** Om te controleren of een truck bij u bezorgt, sturen wij de postcode of het adres dat u invoert — en verder niets over u — naar een opzoekdienst: postcodes.io in het Verenigd Koninkrijk, Google elders. Wij gebruiken de locatie die deze dienst teruggeeft alleen om vast te stellen of u zich binnen het bezorggebied van de truck bevindt.
 
 **Allergeneninformatie.** Waar een truck allergeneninformatie publiceert, tonen wij wat de truck heeft bevestigd. Wij controleren dit niet zelfstandig. Meld een ernstige allergie altijd rechtstreeks aan de truck.
 
@@ -133,6 +136,8 @@ Wij maken gebruik van een klein aantal dienstverleners, die elk uitsluitend volg
 | Apple en Google | Bezorgen van pushmeldingen op uw apparaat | Verenigde Staten |
 | Meta (WhatsApp) | Overbrengen van WhatsApp-berichten tussen uw klanten en uw zakelijke nummer | Verenigde Staten |
 | Stripe | Innen van betalingen van uw klanten en deze aan u doorbetalen | Verenigde Staten |
+| postcodes.io (Ideal Postcodes) | Vinden van de locatie van een postcode, om te controleren of een truck daar bezorgt (alleen de postcode) | Verenigd Koninkrijk / Europese Unie |
+| Google (Geocoding) | Vinden van de locatie van een bezorgpostcode of bezorgadres, buiten het Verenigd Koninkrijk (alleen de postcode of het adres) | Verenigde Staten |
 | Anthropic (Claude) | Vertalen van berichten die u ons stuurt en helpen bij het opstellen van onze antwoorden | Verenigde Staten |
 | Namecheap | Onze e-mailpostvakken | Verenigde Staten |
 
@@ -140,7 +145,7 @@ Wij kunnen gegevens ook verstrekken wanneer wij daartoe wettelijk verplicht zijn
 
 **Wij verkopen geen persoonsgegevens en delen ze niet voor advertentiedoeleinden.**
 
-**Internationale doorgiften.** Uw accountgegevens en bestelgegevens worden opgeslagen en verwerkt in het Verenigd Koninkrijk. Sommige zaken worden daarbuiten afgehandeld: het uitlezen van menu's en de automatische WhatsApp-antwoorden, waarvoor een dienst van Google in de Verenigde Staten wordt gebruikt; de bezorging van WhatsApp-berichten, die wordt afgehandeld door Meta in de Verenigde Staten; betalingen, die worden afgehandeld door Stripe in de Verenigde Staten; pushmeldingen, die worden bezorgd door Apple en Google in de Verenigde Staten; het vertalen van berichten en het opstellen van antwoorden, waarvoor Anthropic in de Verenigde Staten wordt gebruikt; en onze e-mailpostvakken, die worden gehost door Namecheap in de Verenigde Staten. Waar gegevens het VK verlaten, valt de doorgifte onder de UK adequacy regulations (Britse adequaatheidsregelgeving) of onder de International Data Transfer Agreement of het Addendum, en, waar het recht van uw land dat vereist, onder een waarborg die dat recht erkent. U kunt ons vragen naar de details van de waarborgen die van toepassing zijn.
+**Internationale doorgiften.** Uw accountgegevens en bestelgegevens worden opgeslagen en verwerkt in het Verenigd Koninkrijk. Sommige zaken worden daarbuiten afgehandeld: het uitlezen van menu's, de automatische WhatsApp-antwoorden en de controle van bezorgadressen buiten het Verenigd Koninkrijk, waarvoor diensten van Google in de Verenigde Staten worden gebruikt; de bezorging van WhatsApp-berichten, die wordt afgehandeld door Meta in de Verenigde Staten; betalingen, die worden afgehandeld door Stripe in de Verenigde Staten; pushmeldingen, die worden bezorgd door Apple en Google in de Verenigde Staten; het vertalen van berichten en het opstellen van antwoorden, waarvoor Anthropic in de Verenigde Staten wordt gebruikt; en onze e-mailpostvakken, die worden gehost door Namecheap in de Verenigde Staten. Waar gegevens het VK verlaten, valt de doorgifte onder de UK adequacy regulations (Britse adequaatheidsregelgeving) of onder de International Data Transfer Agreement of het Addendum, en, waar het recht van uw land dat vereist, onder een waarborg die dat recht erkent. U kunt ons vragen naar de details van de waarborgen die van toepassing zijn.
 
 Naarmate onze dienst groeit, kunnen wij aanbieders toevoegen, waaronder een sms-aanbieder. Wij werken deze lijst bij voordat zij uw gegevens gaan verwerken.
 
@@ -149,7 +154,8 @@ Naarmate onze dienst groeit, kunnen wij aanbieders toevoegen, waaronder een sms-
 ## 7. Hoe lang wij gegevens bewaren
 
 - **Accounts van exploitanten:** zolang het account actief is, en 12 maanden nadat het is opgeheven.
-- **Bestelgegevens met klantgegevens:** 12 maanden, waarna de naam, het e-mailadres en het telefoonnummer van de klant en eventuele opmerkingen bij de bestelling (inclusief opmerkingen over allergieën of dieetwensen) worden verwijderd en alleen geanonimiseerde bestelgegevens overblijven.
+- **Bestelgegevens met klantgegevens:** 12 maanden, waarna de naam, het e-mailadres en het telefoonnummer van de klant, het eventuele bezorgadres en de eventuele opmerking voor de chauffeur, en eventuele opmerkingen bij de bestelling (inclusief opmerkingen over allergieën of dieetwensen) worden verwijderd en alleen geanonimiseerde bestelgegevens overblijven.
+- **Via Google gevonden bezorglocaties** (buiten het Verenigd Koninkrijk: de locatie van een bezorgadres en de afstand ervan tot de truck): verwijderd binnen 30 dagen na de bestelling.
 - **Onvoltooide online kaartbestellingen** (gestart maar nooit geplaatst): verwijderd binnen een dag nadat ze zijn verlopen. Als een kaartbetaling nog werd vastgehouden, worden ze verwijderd binnen een dag nadat die blokkering is opgeheven.
 - **WhatsApp-berichten die uw klanten een truck sturen, en onze automatische antwoorden:** 12 maanden.
 - **Geanonimiseerde bestel- en verkoopgegevens:** voor onbepaalde tijd bewaard, zodat trucks hun verkoopgeschiedenis behouden. Deze gegevens kunnen niet aan een individu worden teruggekoppeld.
@@ -180,7 +186,7 @@ Het recht van het land waar u woont, kan u deze rechten onder andere namen geven
 
 **Een verzoek indienen.** E-mail naar privacy@hatchgrab.com. Wij controleren of het verzoek echt is voordat wij er gevolg aan geven. U kunt iemand vragen het verzoek namens u in te dienen, en wij behandelen u niet anders omdat u een verzoek indient. Wij antwoorden binnen één maand, of eerder als het recht van uw land dat vereist. Als u bij een truck hebt besteld, kunnen wij uw verzoek aan die truck doorgeven, omdat die bepaalt hoe uw bestelgegevens worden gebruikt. Als wij een verzoek afwijzen, kunt u ons vragen het opnieuw te bekijken door op ons antwoord te reageren.
 
-**Uw account verwijderen.** Exploitanten kunnen verwijdering van hun account aanvragen vanuit de app of door te e-mailen naar privacy@hatchgrab.com. Wij verwijderen uw account en persoonsgegevens, behalve waar wij verplicht zijn gegevens te bewaren om boekhoudkundige of wettelijke redenen. Wanneer het account van een exploitant wordt verwijderd, wissen wij ook de namen, contactgegevens en opmerkingen van diens klanten uit de bestellingen die wij bewaren.
+**Uw account verwijderen.** Exploitanten kunnen verwijdering van hun account aanvragen vanuit de app of door te e-mailen naar privacy@hatchgrab.com. Wij verwijderen uw account en persoonsgegevens, behalve waar wij verplicht zijn gegevens te bewaren om boekhoudkundige of wettelijke redenen. Wanneer het account van een exploitant wordt verwijderd, wissen wij ook de namen, contactgegevens, bezorgadressen en opmerkingen van diens klanten uit de bestellingen die wij bewaren.
 
 **Marketing-e-mails.** Wij versturen marketing-e-mails alleen waar het recht van het land waar u woont dat toestaat, wat in sommige landen betekent: alleen met uw toestemming. Elke e-mail vermeldt van wie hij afkomstig is, bevat ons postadres en vermeldt hoe u zich kunt afmelden. Als u ons vraagt te stoppen, doen wij dat, kosteloos en binnen 10 werkdagen. E-mails over een bestelling of uw account zijn geen marketing. Als wij of een truck bestelupdates per sms aanbieden, ontvangt u die alleen als u ermee instemt, en u kunt ze op elk moment stopzetten.
 

@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "დოკუმენტები",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "მიტანა",
+      "many": "no"
     }
   }
 }

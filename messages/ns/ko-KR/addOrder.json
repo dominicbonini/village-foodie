@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free}개 여유",
     "windowShort": "{start}–{end} · {cat} · {free}개 여유, {share}개 필요",
     "kitchen": "주방에서는 한 번에 메뉴를 최대 {cap}개까지 조리합니다. {start}–{end} 시간대에는 이미 {existing}개를 조리 중이며, 이 주문에는 {add}개가 더 필요합니다.",
-    "beforeOpen": "{slot} 시간대의 {cat} 카테고리는 영업 시작 전에 조리를 시작해야 합니다."
+    "beforeOpen": "{slot} 시간대의 {cat} 카테고리는 영업 시작 전에 조리를 시작해야 합니다.",
+    "tooSoon": "{slot} 시간대의 {cat} 카테고리는 지금 조리를 시작하기에 너무 늦었습니다."
   }
 }

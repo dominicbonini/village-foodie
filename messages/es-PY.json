@@ -190,7 +190,15 @@
     "busy_retry": "Estamos gestionando muchos pedidos en este momento — volvé a intentarlo",
     "try_again": "Algo ha fallado. Volvé a intentarlo.",
     "cancel_window_passed": "{n, plural, one {Los pedidos ya no se pueden cancelar a menos de {count} minuto del retiro} other {Los pedidos ya no se pueden cancelar a menos de {count} minutos del retiro}}",
-    "pay_at_hatch_unavailable": "Ahora mismo este food truck no acepta pedidos online con Pago al retirar. Pagá con tarjeta."
+    "pay_at_hatch_unavailable": "Ahora mismo este food truck no acepta pedidos online con Pago al retirar. Pagá con tarjeta.",
+    "deal_pick_invalid": "Algunas opciones de {deal} no están disponibles. Volvé a elegir, por favor.",
+    "delivery_unavailable": "El envío a domicilio no está disponible para este pedido. Podés pedir para retirar.",
+    "delivery_lookup_down": "Ahora mismo no podemos comprobar los códigos postales. Intentalo de nuevo en un rato.",
+    "delivery_minimum": "Agregá {amount} más para el envío a domicilio",
+    "delivery_window_full": "Ese horario de entrega está completo. Elegí otro horario.",
+    "delivery_details": "Completá tu dirección y tu teléfono.",
+    "delivery_address_not_found": "No hemos encontrado esa dirección. Comprobala e intentalo de nuevo.",
+    "delivery_lookup_down_address": "Ahora mismo no podemos comprobar direcciones. Intentalo de nuevo en un rato."
   },
   "deals": {
     "save": "Ahorrá {amount}",
@@ -198,7 +206,8 @@
     "choose": "Elegí: {category}…",
     "ruleHint": "· {rule, select, requiredOne {Obligatorio · elegí uno} required {Obligatorio} other {Elegí uno}}{unmet, select, yes { (obligatorio)} other {}}",
     "notePlaceholder": "Agregá una nota, p. ej., sin cebolla (opcional)",
-    "chooseRequired": "Elegí las opciones obligatorias"
+    "chooseRequired": "Elegí las opciones obligatorias",
+    "choosePick": "Elegí {i} de {n}…"
   },
   "whatsappCustomer": {
     "allergenRedirect": "{opener}Aquí podés ver nuestro menú completo y la información sobre alérgenos: {url} — {truck} {emoji}",
@@ -317,7 +326,13 @@
     "not_truck_member": "No sos miembro de ese negocio",
     "choose_group": "Elegí {group} para {item}.",
     "net_address_invalid": "Ingresá la dirección de la impresora como 192.168.1.50 o 192.168.1.50:9100.",
-    "slot_board_not_updated": "Pedido guardado, pero no se ha podido actualizar el panel de capacidad de cocina — comprobá la franja antes de fiarte de él."
+    "slot_board_not_updated": "Pedido guardado, pero no se ha podido actualizar el panel de capacidad de cocina — comprobá la franja antes de fiarte de él.",
+    "deal_pick_invalid": "Algunas opciones de {deal} no están disponibles. Volvé a elegir.",
+    "delivery_window_full": "Esa media hora está completa para entregas. Elegí otro horario.",
+    "delivery_details": "Agregá el nombre, el teléfono y la dirección, y comprobá el código postal.",
+    "delivery_no_time": "No queda ningún horario de entrega en este evento. Elegí un horario.",
+    "delivery_outside_address": "Esta dirección está fuera de tu zona de entrega. Marcá “Entregar igualmente” para aceptar el pedido.",
+    "delivery_address_not_found": "Dirección no encontrada. Comprobala o marcá “Entregar igualmente” para aceptar el pedido."
   },
   "kitchenModals": {
     "selectReason": "Elegí un motivo",
@@ -876,7 +891,8 @@
     "applyHelp": "Elegí si este combo se aplica automáticamente a tus eventos",
     "applyAllHelp": "Este combo estará activo en cada evento nuevo que crees. Podés desactivarlo para eventos específicos en Agenda.",
     "applyAllNote": "Este combo se agregará a los eventos nuevos. Para los eventos ya creados, andá a Agenda para administrar los combos de cada evento.",
-    "emptyBody": "Creá un combo como “Combo de mediodía — cualquier pizza + bebida + salsa por {price}”"
+    "emptyBody": "Creá un combo como “Combo de mediodía — cualquier pizza + bebida + salsa por {price}”",
+    "slotPanelHelp": "Marcá una categoría entera, o abrila para elegir subcategorías o productos sueltos."
   },
   "eventTypes": {
     "noTypes": "Aún no tenés tipos de evento, así que todos los eventos usan tu configuración normal.",
@@ -2282,5 +2298,43 @@
     "step2": "Agregá cuándo y dónde vendés.",
     "step3": "Descargá la app de HatchGrab para tu tableta o celular: {stores}",
     "questions": "Si tenés cualquier duda, respondé a este correo."
+  },
+  "delivery": {
+    "pickup": "Retiro",
+    "sheetTitle": "Retiro o a domicilio",
+    "pickupInstead": "Pedir para retirar",
+    "unavailable": "Ahora mismo no podemos comprobar los códigos postales. Intentalo de nuevo en un rato.",
+    "addForMinimum": "Agregá {amount} más para el envío a domicilio",
+    "addForFree": "Agregá {amount} más para el envío gratis",
+    "deliveryTime": "Horario de entrega",
+    "driverNotePlaceholder": "p. ej. Tocá el timbre lateral",
+    "phone": {
+      "pickup": "Retiro",
+      "notFound": "Código postal no encontrado – comprobalo",
+      "notFoundBy": {
+        "postcode": "Código postal no encontrado – comprobalo",
+        "eircode": "Eircode no encontrado – comprobalo",
+        "zip": "Código ZIP no encontrado – comprobalo",
+        "postalCode": "Código postal no encontrado – comprobalo"
+      },
+      "addressNotFound": "Dirección no encontrada – comprobala"
+    },
+    "settings": {
+      "switchHelp": "Dejá que los clientes elijan envío a domicilio además de retiro.",
+      "chargeHelp": "Poné 0 para envío gratis.",
+      "phoneChargeQHelp": "Para los pedidos que tomás en «Añadir pedido».",
+      "phoneChargeHelp": "Poné 0 para que sea gratis.",
+      "freeFromHelp": "Pedidos de comida de este importe o más. Dejalo vacío para cobrar siempre el envío.",
+      "minimumHelp": "Total de comida antes de los gastos de envío. Dejalo vacío para no poner mínimo.",
+      "takesHelp": "Se suma al tiempo de cocina para calcular el horario de entrega.",
+      "maxPer30Help": "Se cuenta por media hora (18:00, 18:30…), incluidos los pedidos por teléfono. Las medias horas completas no se ofrecen. Dejalo vacío para no poner límite.",
+      "turnOffConfirm": "Tenés {n} pedidos a domicilio todavía abiertos. ¿Desactivar de todos modos?",
+      "saveFailed": "No se ha podido guardar. Intentalo de nuevo.",
+      "invalid": "Comprobá este valor.",
+      "eventOffPickup": "Desactivado en este evento. El retiro sigue abierto."
+    },
+    "timeChosen": "✓ Horario de entrega: {time}",
+    "notFoundAddress": "No hemos encontrado esa dirección. Comprobala e intentalo de nuevo.",
+    "unavailableAddress": "Ahora mismo no podemos comprobar direcciones. Intentalo de nuevo en un rato."
   }
 }

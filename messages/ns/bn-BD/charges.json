@@ -15,5 +15,6 @@
     "companyNumber": "কোম্পানি নং",
     "registrationNumber": "নিবন্ধন নং",
     "taxNumber": "{label} নং"
-  }
+  },
+  "delivery": "ডেলিভারি চার্জ"
 }

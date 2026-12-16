@@ -34,5 +34,16 @@
   "order_not_placed": "Vabandust — me ei saanud sinu tellimust esitada. Raha ei võetud.",
   "truck_not_taking_orders": "See toiduauto ei võta enam tellimusi vastu. Raha ei võetud.",
   "category_closed_paying": "Vabandust — kategooria {category} suleti sel ajal, kui sa maksid, seega ei saanud me sinu tellimust esitada. Raha ei võetud.",
-  "pay_at_hatch_unavailable": "Tasumine kättesaamisel pole selle toiduauto veebitellimuste puhul praegu võimalik. Palun maksa kaardiga."
+  "pay_at_hatch_unavailable": "Tasumine kättesaamisel pole selle toiduauto veebitellimuste puhul praegu võimalik. Palun maksa kaardiga.",
+  "deal_pick_invalid": "{deal}: mõned valikud pole saadaval. Palun vali uuesti.",
+  "delivery_unavailable": "Kojuvedu pole selle tellimuse puhul saadaval. Saad tellida kättesaamisega kohapeal.",
+  "delivery_outside": "Vabandust, me ei too kohale postiindeksile {postcode}.",
+  "delivery_not_found": "Me ei leidnud seda postiindeksit.",
+  "delivery_lookup_down": "Me ei saa praegu postiindekseid kontrollida. Proovi varsti uuesti.",
+  "delivery_minimum": "Lisa kojuveo jaoks veel {amount}",
+  "delivery_window_full": "See kojuveo aeg on täis. Vali muu aeg.",
+  "delivery_details": "Palun sisesta oma aadress ja telefoninumber.",
+  "delivery_outside_address": "Vabandust, me ei too sellele aadressile kohale.",
+  "delivery_address_not_found": "Me ei leidnud seda aadressi. Kontrolli seda ja proovi uuesti.",
+  "delivery_lookup_down_address": "Me ei saa praegu aadresse kontrollida. Proovi varsti uuesti."
 }

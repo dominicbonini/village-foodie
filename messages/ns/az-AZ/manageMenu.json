@@ -25,7 +25,8 @@
     "chooseCategory": "Kateqoriya seçin",
     "itemAdded": "Məhsul əlavə edildi",
     "itemRemoved": "Məhsul silindi",
-    "categoryOrderUpdated": "Kateqoriyaların sırası yeniləndi"
+    "categoryOrderUpdated": "Kateqoriyaların sırası yeniləndi",
+    "itemOrderUpdated": "Məhsulların sırası yeniləndi"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# məhsul} other {# məhsul}} müştərilərə görünmür",

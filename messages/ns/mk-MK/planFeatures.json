@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Дигитални картички за лојалност со печати"
+    },
+    "delivery": {
+      "name": "Нарачки со достава"
     }
   },
   "cardRegionOnline": "стандардни {region}",

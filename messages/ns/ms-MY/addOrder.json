@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} kosong",
     "windowShort": "{start}–{end} · {cat} · {free} kosong, perlu {share}",
     "kitchen": "Dapur anda memasak sehingga {cap} item sekali gus. Antara {start} dan {end} ia sudah memasak {existing}, dan pesanan ini memerlukan {add} lagi.",
-    "beforeOpen": "{cat} untuk {slot} perlu mula dimasak sebelum acara anda dibuka."
+    "beforeOpen": "{cat} untuk {slot} perlu mula dimasak sebelum acara anda dibuka.",
+    "tooSoon": "Sudah terlambat untuk mula memasak {cat} untuk {slot}."
   }
 }

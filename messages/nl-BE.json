@@ -80,5 +80,10 @@
     "does": {
       "cardMachine": "Betaalterminal"
     }
+  },
+  "delivery": {
+    "card": {
+      "cardAndOut": "Kaart & onderweg"
+    }
   }
 }

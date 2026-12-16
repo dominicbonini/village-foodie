@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Regulamin
 
 **Ostatnia aktualizacja:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Powyższe ograniczenia odzwierciedlają cenę usługi, fakt, że plany są dost�
 - Nie wolno Państwu kopiować usługi, poddawać jej inżynierii wstecznej, odsprzedawać jej ani oferować jej pod własną marką (white-label), ani wykorzystywać jej do tworzenia konkurencyjnego produktu.
 - Możemy wykorzystywać zanonimizowane, zagregowane dane o sposobie korzystania z usługi w celu jej prowadzenia i ulepszania. Dane te nigdy nie pozwolą zidentyfikować Państwa ani Państwa klientów.
 - Nie będziemy wykorzystywać Państwa nazwy handlowej ani logo w naszych działaniach marketingowych bez uprzedniego zapytania Państwa. Jeśli zechcemy Państwa zaprezentować, zwrócimy się do Państwa o zgodę, a Państwo mogą odmówić lub później wycofać zgodę.
+- HatchGrab korzysta z funkcji i treści Map Google do sprawdzania adresów dostawy poza Wielką Brytanią. Korzystanie z nich podlega [Warunkom korzystania z Map Google](https://maps.google.com/help/terms_maps/) oraz [Polityce prywatności Google](https://policies.google.com/privacy).
 
 ---
 

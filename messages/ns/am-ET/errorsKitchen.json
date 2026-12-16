@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {የዝግጅት ስም ያክሉ} times {የመጀመሪያና የማብቂያ ሰዓት ያክሉ} end {የማብቂያ ሰዓቱ ከመጀመሪያ ሰዓቱ በኋላ መሆን አለበት} van {ተሽከርካሪ ይምረጡ} date {እዚህ የሚፈጠሩ ዝግጅቶች ለዛሬ ብቻ ናቸው} other {የዝግጅቱን ዝርዝሮች ያረጋግጡ}}",
   "event_overlaps": "ይህ ዛሬ ካለ ሌላ ዝግጅት ጋር ይደራረባል።",
   "order_finished_edit": "ይህ ትዕዛዝ ተጠናቋል፣ ስለዚህ ሊቀየር አይችልም።",
-  "order_finished_cancel": "ይህ ትዕዛዝ ተጠናቋል፣ ስለዚህ ሊሰረዝ አይችልም።"
+  "order_finished_cancel": "ይህ ትዕዛዝ ተጠናቋል፣ ስለዚህ ሊሰረዝ አይችልም።",
+  "deal_pick_invalid": "አንዳንድ የ{deal} ምርጫዎች አይገኙም። እንደገና ይምረጡ።",
+  "delivery_unavailable": "ለዚህ ዝግጅት ማድረስ አልበራም።",
+  "delivery_window_full": "ያ ግማሽ ሰዓት ለማድረስ ሞልቷል። ሌላ ሰዓት ይምረጡ።",
+  "delivery_details": "ስሙን፣ ስልክ ቁጥሩን እና አድራሻውን ያክሉ፣ ፖስትኮዱንም ያረጋግጡ።",
+  "delivery_no_time": "በዚህ ዝግጅት ምንም የማድረሻ ሰዓት አልቀረም። ሰዓት ይምረጡ።",
+  "delivery_outside_address": "ይህ አድራሻ ከማድረሻ ክልልዎ ውጪ ነው። ትዕዛዙን ለመቀበል “ቢሆንም ያድርሱ”ን ምልክት ያድርጉ።",
+  "delivery_address_not_found": "አድራሻው አልተገኘም። ያረጋግጡት፣ ወይም ትዕዛዙን ለመቀበል “ቢሆንም ያድርሱ”ን ምልክት ያድርጉ።"
 }

@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · voľné: {free}",
     "windowShort": "{start}–{end} · {cat} · voľné: {free}, treba {share}",
     "kitchen": "Kapacita kuchyne (položiek naraz): {cap}. Medzi {start} a {end} sa už pripravuje: {existing}, táto objednávka potrebuje ešte: {add}.",
-    "beforeOpen": "Kategóriu {cat} na {slot} by bolo treba začať pripravovať pred otvorením akcie."
+    "beforeOpen": "Kategóriu {cat} na {slot} by bolo treba začať pripravovať pred otvorením akcie.",
+    "tooSoon": "Kategóriu {cat} na {slot} je už neskoro začať pripravovať."
   }
 }

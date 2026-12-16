@@ -40,5 +40,18 @@
   "save": "Saglabāt komplektu",
   "emptyBody": "Izveidojiet komplektu, piemēram, “Pusdienu komplekts — jebkura pica + dzēriens + mērce par {price}”",
   "manualHelp": "Šis komplekts pasākumos neparādīsies, ja vien to neieslēgsiet cilnē “Grafiks”.",
-  "saving": "Saglabā…"
+  "saving": "Saglabā…",
+  "howMany": "Skaits",
+  "slotPanelTitle": "Izvēle {n} – ko klienti var izvēlēties?",
+  "slotPanelHelp": "Atzīmējiet visu kategoriju vai atveriet to, lai izvēlētos apakškategorijas vai atsevišķas pozīcijas.",
+  "all": "visas",
+  "showsAs": "Tiek rādīts: {label}",
+  "done": "Gatavs",
+  "summary": "{n, plural, zero {Klienti izvēlas {count} pozīcijas: {parts}} one {Klienti izvēlas {count} pozīciju: {parts}} other {Klienti izvēlas {count} pozīcijas: {parts}}}",
+  "summaryIncluded": "{n, plural, zero {Klienti izvēlas {count} pozīcijas, un komplektā ir vēl {inc}: {parts} · Iekļauts: {included}} one {Klienti izvēlas {count} pozīciju, un komplektā ir vēl {inc}: {parts} · Iekļauts: {included}} other {Klienti izvēlas {count} pozīcijas, un komplektā ir vēl {inc}: {parts} · Iekļauts: {included}}}",
+  "summaryAllIncluded": "{n, plural, zero {Komplektā ir {count} pozīcijas: {included}} one {Komplektā ir {count} pozīcija: {included}} other {Komplektā ir {count} pozīcijas: {included}}}",
+  "items": "{n, plural, zero {{count} pozīcijas} one {{count} pozīcija} other {{count} pozīcijas}}",
+  "close": "Aizvērt",
+  "fewer": "Mazāk",
+  "more": "Vairāk"
 }

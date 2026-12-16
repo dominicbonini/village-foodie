@@ -13,5 +13,11 @@
   "backButton": "Vissza",
   "cancel": "Mégse",
   "chooseRequired": "Válassza ki a kötelező opciókat",
-  "apply": "Menü kiválasztása · {amount}"
+  "apply": "Menü kiválasztása · {amount}",
+  "slotProgress": "{x}/{n}",
+  "choosePick": "Válasszon: {i}/{n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Jár hozzá",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

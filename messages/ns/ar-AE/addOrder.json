@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · المتاح {free}",
     "windowShort": "{start}–{end} · {cat} · المتاح {free}، والمطلوب {share}",
     "kitchen": "يطهو مطبخك ما يصل إلى {cap} من الأصناف في وقت واحد. ومن {start} إلى {end} يطهو بالفعل {existing}، ويحتاج هذا الطلب إلى {add} إضافية.",
-    "beforeOpen": "{cat} لفترة {slot}: يتطلب ذلك بدء الطهي قبل افتتاح فعاليتك."
+    "beforeOpen": "{cat} لفترة {slot}: يتطلب ذلك بدء الطهي قبل افتتاح فعاليتك.",
+    "tooSoon": "فات الأوان لبدء طهي {cat} لفترة {slot}."
   }
 }

@@ -40,5 +40,18 @@
   "save": "Tallenna ateria",
   "emptyBody": "Luo ateria, esimerkiksi ”Lounasateria — mikä tahansa pizza + juoma + dippi hintaan {price}”",
   "manualHelp": "Tämä ateria ei näy tapahtumissa, ellet ota sitä käyttöön Aikataulu-välilehdellä.",
-  "saving": "Tallennetaan…"
+  "saving": "Tallennetaan…",
+  "howMany": "Määrä",
+  "slotPanelTitle": "Kohta {n} – mitä asiakkaat voivat valita?",
+  "slotPanelHelp": "Valitse koko kategoria tai avaa se ja valitse alakategorioita tai yksittäisiä tuotteita.",
+  "all": "kaikki",
+  "showsAs": "Näkyy näin: {label}",
+  "done": "Valmis",
+  "summary": "{n, plural, one {Asiakkaat valitsevat {count} tuotteen: {parts}} other {Asiakkaat valitsevat {count} tuotetta: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Asiakkaat valitsevat {count} tuotteen, ja {inc} sisältyy ateriaan: {parts} · ateriaan sisältyy {included}} other {Asiakkaat valitsevat {count} tuotetta, ja {inc} sisältyy ateriaan: {parts} · ateriaan sisältyy {included}}}",
+  "summaryAllIncluded": "{n, plural, one {Ateriaan sisältyy {count} tuote: {included}} other {Ateriaan sisältyy {count} tuotetta: {included}}}",
+  "items": "{n, plural, one {{count} tuote} other {{count} tuotetta}}",
+  "close": "Sulje",
+  "fewer": "Vähemmän",
+  "more": "Enemmän"
 }

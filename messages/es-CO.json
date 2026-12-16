@@ -585,5 +585,17 @@
       "cardMachine": "Datáfono",
       "laptop": "Portátil"
     }
+  },
+  "delivery": {
+    "flat": "Apartamento o edificio",
+    "gbFlat": "Apartamento, edificio u otro",
+    "driverNote": "Nota para el domiciliario",
+    "phone": {
+      "flat": "Apartamento — opcional",
+      "driverNote": "Nota para el domiciliario"
+    },
+    "settings": {
+      "cardWarning": "El envío a domicilio en línea necesita pagos con tarjeta. Mientras tanto, el envío a domicilio es solo para pedidos por teléfono."
+    }
   }
 }

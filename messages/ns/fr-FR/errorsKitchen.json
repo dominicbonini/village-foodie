@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Ajoutez un nom d’événement} times {Ajoutez une heure de début et de fin} end {L’heure de fin doit être après le début} van {Choisissez un camion} date {Les événements créés ici sont pour aujourd’hui uniquement} other {Vérifiez les détails de l’événement}}",
   "event_overlaps": "Cet événement en chevauche un autre aujourd’hui.",
   "order_finished_edit": "Cette commande est terminée : elle ne peut plus être modifiée.",
-  "order_finished_cancel": "Cette commande est terminée : elle ne peut plus être annulée."
+  "order_finished_cancel": "Cette commande est terminée : elle ne peut plus être annulée.",
+  "deal_pick_invalid": "Certains choix pour {deal} ne sont pas disponibles. Choisissez à nouveau.",
+  "delivery_unavailable": "La livraison n’est pas activée pour cet événement.",
+  "delivery_window_full": "Cette demi-heure est complète pour les livraisons. Choisissez une autre heure.",
+  "delivery_details": "Ajoutez le nom, le numéro de téléphone et l’adresse, et vérifiez le code postal.",
+  "delivery_no_time": "Il ne reste plus d’heure de livraison pour cet événement. Choisissez une heure.",
+  "delivery_outside_address": "Cette adresse est hors de votre zone de livraison. Cochez « Livrer quand même » pour prendre la commande.",
+  "delivery_address_not_found": "Adresse introuvable. Vérifiez-la, ou cochez « Livrer quand même » pour prendre la commande."
 }

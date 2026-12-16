@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Cartes de fidélité à tampons numériques"
+    },
+    "delivery": {
+      "name": "Commandes en livraison"
     }
   },
   "cardRegionOnline": "{region} standard",

@@ -34,5 +34,16 @@
   "order_not_placed": "죄송합니다 — 주문하지 못했어요. 결제된 금액은 없어요.",
   "truck_not_taking_orders": "이 푸드트럭은 더 이상 주문을 받지 않아요. 결제된 금액은 없어요.",
   "category_closed_paying": "죄송합니다 — 결제하는 동안 카테고리가 마감되어 주문하지 못했어요: {category}. 결제된 금액은 없어요.",
-  "pay_at_hatch_unavailable": "이 푸드트럭은 지금 온라인에서 현장 결제 주문을 받지 않아요. 카드로 결제해 주세요."
+  "pay_at_hatch_unavailable": "이 푸드트럭은 지금 온라인에서 현장 결제 주문을 받지 않아요. 카드로 결제해 주세요.",
+  "deal_pick_invalid": "{deal}에서 고른 메뉴 중 일부를 주문할 수 없어요. 다시 골라 주세요.",
+  "delivery_unavailable": "이 주문은 배달이 안 돼요. 픽업으로 주문할 수 있어요.",
+  "delivery_outside": "죄송해요, {postcode} 지역은 배달하지 않아요.",
+  "delivery_not_found": "해당 우편번호를 찾지 못했어요.",
+  "delivery_lookup_down": "지금은 우편번호를 확인할 수 없어요. 잠시 후 다시 시도해 주세요.",
+  "delivery_minimum": "배달하려면 {amount} 더 담아 주세요",
+  "delivery_window_full": "해당 배달 시간은 마감되었어요. 다른 시간을 선택해 주세요.",
+  "delivery_details": "주소와 전화번호를 입력해 주세요.",
+  "delivery_outside_address": "죄송해요, 이 주소로는 배달하지 않아요.",
+  "delivery_address_not_found": "해당 주소를 찾지 못했어요. 확인 후 다시 시도해 주세요.",
+  "delivery_lookup_down_address": "지금은 주소를 확인할 수 없어요. 잠시 후 다시 시도해 주세요."
 }

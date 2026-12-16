@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Automaatvastused WhatsAppi päringutele sinu menüü ja ajakava kohta.",
     "messenger_instagram_replies": "Sama mis WhatsAppi automaatvastused, aga Messengeri ja Instagrami päringutele.",
     "sms_order_alerts": "Saada klientidele automaatselt SMS, kui nende tellimus on valmis.",
-    "loyalty_stamp_cards": "Premeeri püsikliente digitaalsete templikaartidega — templid kogutakse ja lunastatakse automaatselt."
+    "loyalty_stamp_cards": "Premeeri püsikliente digitaalsete templikaartidega — templid kogutakse ja lunastatakse automaatselt.",
+    "delivery": "Vii tellimused lähedal asuvatele klientidele. Kauguse, kojuveo tasu ja minimaalse tellimuse valid ise."
   },
   "metaTitle": "Paketid ja funktsioonid võrdluses — HatchGrab {country}"
 }

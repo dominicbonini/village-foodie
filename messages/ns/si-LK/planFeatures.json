@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "ඩිජිටල් ලෝයල්ටි ස්ටෑම්ප් කාඩ්පත්"
+    },
+    "delivery": {
+      "name": "ඩිලිවරි ඇණවුම්"
     }
   },
   "cardRegionOnline": "සාමාන්‍ය {region}",

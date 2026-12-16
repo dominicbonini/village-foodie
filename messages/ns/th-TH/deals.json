@@ -13,5 +13,11 @@
   "backButton": "ย้อนกลับ",
   "cancel": "ยกเลิก",
   "chooseRequired": "เลือกตัวเลือกที่ต้องเลือก",
-  "apply": "ใช้เซ็ต · {amount}"
+  "apply": "ใช้เซ็ต · {amount}",
+  "slotProgress": "{x} จาก {n}",
+  "choosePick": "เลือกรายการที่ {i} จาก {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "รวมในเซ็ต",
+  "qtyLabel": "{label} {qty} รายการ",
+  "subLabel": "{category} › {sub}"
 }

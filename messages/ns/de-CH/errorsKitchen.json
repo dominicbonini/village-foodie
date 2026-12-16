@@ -1,3 +1,4 @@
 {
-  "refund_amount_invalid": "Geben Sie einen Betrag grösser als null ein."
+  "refund_amount_invalid": "Geben Sie einen Betrag grösser als null ein.",
+  "delivery_outside_address": "Diese Adresse liegt ausserhalb Ihres Liefergebiets. Setzen Sie das Häkchen bei „Trotzdem liefern“, um die Bestellung anzunehmen."
 }

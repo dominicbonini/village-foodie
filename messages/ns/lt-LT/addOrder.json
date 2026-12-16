@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · laisva: {free}",
     "windowShort": "{start}–{end} · {cat} · laisva: {free}, reikia: {share}",
     "kitchen": "Jūsų virtuvė vienu metu gamina daugiausia tiek patiekalų: {cap}. Nuo {start} iki {end} jau gaminama: {existing}, o šiam užsakymui reikia dar: {add}.",
-    "beforeOpen": "Kategorijos „{cat}“ patiekalus laikui {slot} reikėtų pradėti gaminti dar prieš prasidedant renginiui."
+    "beforeOpen": "Kategorijos „{cat}“ patiekalus laikui {slot} reikėtų pradėti gaminti dar prieš prasidedant renginiui.",
+    "tooSoon": "Kategorijos „{cat}“ patiekalus laikui {slot} jau per vėlu pradėti gaminti."
   }
 }

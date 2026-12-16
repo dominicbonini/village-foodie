@@ -13,5 +13,11 @@
   "backButton": "Natrag",
   "cancel": "Odustani",
   "chooseRequired": "Odaberite obavezne opcije",
-  "apply": "Primijeni meni · {amount}"
+  "apply": "Primijeni meni · {amount}",
+  "slotProgress": "{x} od {n}",
+  "choosePick": "Odaberite {i} od {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Uključeno",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

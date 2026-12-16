@@ -34,5 +34,16 @@
   "order_not_placed": "Üzgünüz — siparişinizi veremedik. Sizden para çekilmedi.",
   "truck_not_taking_orders": "Bu food truck artık sipariş almıyor. Sizden para çekilmedi.",
   "category_closed_paying": "Üzgünüz — siz ödeme yaparken {category} kategorisi kapandı, bu yüzden siparişinizi veremedik. Sizden para çekilmedi.",
-  "pay_at_hatch_unavailable": "Bu food truck şu anda online siparişlerde Teslim alırken ödeme kabul etmiyor. Lütfen kartla ödeyin."
+  "pay_at_hatch_unavailable": "Bu food truck şu anda online siparişlerde Teslim alırken ödeme kabul etmiyor. Lütfen kartla ödeyin.",
+  "deal_pick_invalid": "{deal} için bazı seçimler mevcut değil. Lütfen yeniden seçin.",
+  "delivery_unavailable": "Bu sipariş için teslimat yok. Teslim almak üzere sipariş verebilirsiniz.",
+  "delivery_outside": "Üzgünüz, şu posta koduna teslimat yapmıyoruz: {postcode}.",
+  "delivery_not_found": "Bu posta kodunu bulamadık.",
+  "delivery_lookup_down": "Şu anda posta kodlarını kontrol edemiyoruz. Biraz sonra tekrar deneyin.",
+  "delivery_minimum": "Teslimat için {amount} daha ekleyin",
+  "delivery_window_full": "Bu teslimat saati dolu. Başka bir saat seçin.",
+  "delivery_details": "Lütfen adresinizi ve telefon numaranızı girin.",
+  "delivery_outside_address": "Üzgünüz, bu adrese teslimat yapmıyoruz.",
+  "delivery_address_not_found": "Bu adresi bulamadık. Kontrol edip tekrar deneyin.",
+  "delivery_lookup_down_address": "Şu anda adresleri kontrol edemiyoruz. Biraz sonra tekrar deneyin."
 }

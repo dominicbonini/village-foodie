@@ -13,5 +13,11 @@
   "backButton": "ត្រឡប់ក្រោយ",
   "cancel": "បោះបង់",
   "chooseRequired": "ជ្រើសរើសជម្រើសដែលចាំបាច់",
-  "apply": "ប្រើឈុតម្ហូប · {amount}"
+  "apply": "ប្រើឈុតម្ហូប · {amount}",
+  "slotProgress": "{x}/{n}",
+  "choosePick": "ជ្រើសរើសទី {i} ក្នុងចំណោម {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "រួមបញ្ចូល",
+  "qtyLabel": "{label} ចំនួន {qty}",
+  "subLabel": "{category} › {sub}"
 }

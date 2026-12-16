@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Digitalne kartice zvestobe z žigi"
+    },
+    "delivery": {
+      "name": "Naročila z dostavo"
     }
   },
   "cardRegionOnline": "standardne {region}",

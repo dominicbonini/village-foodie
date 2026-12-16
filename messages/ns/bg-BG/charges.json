@@ -15,5 +15,6 @@
     "companyNumber": "№ на дружеството",
     "registrationNumber": "Рег. №",
     "taxNumber": "{label} №"
-  }
+  },
+  "delivery": "Такса за доставка"
 }

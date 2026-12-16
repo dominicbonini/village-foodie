@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Podmienky používania
 
 **Naposledy aktualizované:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Tieto obmedzenia zohľadňujú cenu služby, skutočnosť, že plány sú dostup
 - Službu nesmiete kopírovať, spätne analyzovať (reverse engineering), ďalej predávať ani ponúkať pod vlastnou značkou (white-label), ani ju používať na vytvorenie konkurenčného produktu.
 - Anonymizované, agregované údaje o tom, ako sa služba používa, môžeme využívať na jej prevádzku a zlepšovanie. Nikdy z nich nebude možné identifikovať vás ani vašich zákazníkov.
 - Váš obchodný názov ani logo nepoužijeme v našom marketingu bez toho, aby sme sa vás najprv opýtali. Ak by sme vás chceli predstaviť, požiadame vás o povolenie a vy môžete odmietnuť alebo povolenie neskôr odvolať.
+- HatchGrab používa funkcie a obsah Máp Google na overovanie adries doručenia mimo Spojeného kráľovstva. Ich používanie sa riadi [Zmluvnými podmienkami Máp Google](https://maps.google.com/help/terms_maps/) a [Pravidlami ochrany súkromia Google](https://policies.google.com/privacy).
 
 ---
 

@@ -9,5 +9,6 @@
   "rate": "{rate}%",
   "line": "{label}: {amount}",
   "lineWithRate": "{label} {rate}: {amount}",
-  "foldedCharges": "{parts, select, tax_fees_tip {Thuế, phí & tiền tip} tax_tip {Thuế & tiền tip} fees_tip {Phí & tiền tip} fees {Phí} other {Thuế & phí}}"
+  "foldedCharges": "{parts, select, tax_fees_tip {Thuế, phí & tiền tip} tax_tip {Thuế & tiền tip} fees_tip {Phí & tiền tip} fees {Phí} other {Thuế & phí}}",
+  "delivery": "Phí giao hàng"
 }

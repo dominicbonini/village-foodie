@@ -15,5 +15,6 @@
     "companyNumber": "លេខក្រុមហ៊ុន",
     "registrationNumber": "លេខចុះបញ្ជី",
     "taxNumber": "លេខ {label}"
-  }
+  },
+  "delivery": "ថ្លៃដឹកជញ្ជូន"
 }

@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Automatski odgovori na upite na WhatsAppu o vašem jelovniku i rasporedu.",
     "messenger_instagram_replies": "Isto kao automatski odgovori na WhatsAppu, za upite na Messengeru i Instagramu.",
     "sms_order_alerts": "Automatski pošaljite kupcima SMS kad im je narudžba spremna.",
-    "loyalty_stamp_cards": "Nagradite stalne kupce digitalnim karticama vjernosti s pečatima — pečati se skupljaju i iskorištavaju automatski."
+    "loyalty_stamp_cards": "Nagradite stalne kupce digitalnim karticama vjernosti s pečatima — pečati se skupljaju i iskorištavaju automatski.",
+    "delivery": "Dostavljajte kupcima u blizini. Vi birate udaljenost, naknadu za dostavu i minimalnu narudžbu."
   },
   "metaTitle": "Usporedba paketa i značajki — HatchGrab {country}"
 }

@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Pakalpojuma noteikumi
 
 **Pēdējoreiz atjaunināts:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Ievērojot iepriekš minēto:
 - Jūs nedrīkstat kopēt, veikt apgriezto inženieriju, tālākpārdot vai piedāvāt pakalpojumu ar savu zīmolu (white-label), kā arī izmantot to, lai izveidotu konkurējošu produktu.
 - Mēs varam izmantot anonimizētus, apkopotus datus par to, kā pakalpojums tiek izmantots, lai to darbinātu un uzlabotu. Tie nekad neidentificēs jūs vai jūsu klientus.
 - Mēs neizmantosim jūsu tirdzniecības nosaukumu vai logotipu savā mārketingā, iepriekš nejautājot jums. Ja vēlēsimies jūs izcelt, mēs sazināsimies ar jums, lai saņemtu atļauju, un jūs varat brīvi atteikt vai vēlāk atsaukt atļauju.
+- HatchGrab izmanto Google Maps funkcijas un saturu, lai pārbaudītu piegādes adreses ārpus Apvienotās Karalistes. To izmantošanu reglamentē [Google Maps pakalpojumu sniegšanas noteikumi](https://maps.google.com/help/terms_maps/) un [Google konfidencialitātes politika](https://policies.google.com/privacy).
 
 ---
 

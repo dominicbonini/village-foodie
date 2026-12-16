@@ -586,7 +586,8 @@
       "companyNumber": "公司編號",
       "registrationNumber": "登記號碼",
       "taxNumber": "{label}號碼"
-    }
+    },
+    "delivery": "送遞費"
   },
   "menuBadges": {
     "soldOut": "售罄",
@@ -701,7 +702,18 @@
     "order_not_placed": "抱歉——未能為你落單，並沒有收取任何款項。",
     "truck_not_taking_orders": "這架美食車已停止接單，並沒有收取任何款項。",
     "category_closed_paying": "抱歉——你付款期間 {category} 已停止供應，因此未能為你落單，並沒有收取任何款項。",
-    "pay_at_hatch_unavailable": "這架美食車目前不接受網上選擇取餐時付款的訂單，請以信用卡付款。"
+    "pay_at_hatch_unavailable": "這架美食車目前不接受網上選擇取餐時付款的訂單，請以信用卡付款。",
+    "deal_pick_invalid": "{deal} 中有部分選擇暫時未能供應，請重新選擇。",
+    "delivery_unavailable": "此訂單未能提供送遞服務。你可以落單自取。",
+    "delivery_outside": "抱歉，我們不送遞到 {postcode}。",
+    "delivery_not_found": "找不到這個郵政編碼。",
+    "delivery_lookup_down": "暫時未能查詢郵政編碼，請稍後再試。",
+    "delivery_minimum": "再加 {amount} 即可送遞",
+    "delivery_window_full": "該送遞時間已滿，請選擇其他時間。",
+    "delivery_details": "請填寫你的地址和電話號碼。",
+    "delivery_outside_address": "抱歉，我們不送遞到這個地址。",
+    "delivery_address_not_found": "找不到這個地址。請檢查後再試一次。",
+    "delivery_lookup_down_address": "暫時未能查詢地址，請稍後再試。"
   },
   "deals": {
     "back": "← 返回",
@@ -718,7 +730,13 @@
     "backButton": "返回",
     "cancel": "取消",
     "chooseRequired": "請選擇必選項目",
-    "apply": "選用套餐 · {amount}"
+    "apply": "選用套餐 · {amount}",
+    "slotProgress": "{x}/{n}",
+    "choosePick": "選擇第 {i} 項（共 {n} 項）…",
+    "autoFilled": "{dish} × {n}",
+    "included": "已包括",
+    "qtyLabel": "{qty} 份{label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "你好 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {請輸入活動名稱} times {請輸入開始及結束時間} end {結束時間必須在開始之後} van {請選擇車輛} date {在這裡建立的活動只限今日} other {請檢查活動資料}}",
     "event_overlaps": "這與今日另一個活動時間重疊。",
     "order_finished_edit": "此訂單已結束，因此不能更改。",
-    "order_finished_cancel": "此訂單已結束，因此不能取消。"
+    "order_finished_cancel": "此訂單已結束，因此不能取消。",
+    "deal_pick_invalid": "{deal} 中有部分選擇未能供應，請重新選擇。",
+    "delivery_unavailable": "此活動未開啟送遞。",
+    "delivery_window_full": "該半小時的送遞已滿，請選擇其他時間。",
+    "delivery_details": "請加入姓名、電話號碼和地址，並檢查郵政編碼。",
+    "delivery_no_time": "此活動已沒有可選的送遞時間，請選擇時間。",
+    "delivery_outside_address": "此地址超出你的送遞範圍。如要接單，請剔選「仍然送遞」。",
+    "delivery_address_not_found": "找不到地址。請檢查，或剔選「仍然送遞」以接單。"
   },
   "kitchenModals": {
     "close": "關閉",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · 尚有 {free} 個空位",
       "windowShort": "{start}–{end} · {cat} · 尚有 {free} 個空位，需要 {share} 個",
       "kitchen": "你的廚房每次最多製作 {cap} 件食品。{start} 至 {end} 期間已在製作 {existing} 件，而此訂單還需要 {add} 件。",
-      "beforeOpen": "{slot} 的{cat}須在活動開始前便開始製作。"
+      "beforeOpen": "{slot} 的{cat}須在活動開始前便開始製作。",
+      "tooSoon": "{slot} 的{cat}已來不及開始製作。"
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "儲存套餐",
     "emptyBody": "建立組合套餐，例如「午市套餐：任何薄餅 + 飲品 + 蘸醬，只需 {price}」",
     "manualHelp": "除非你在「出車時間表」分頁啟用，否則這個套餐不會在活動中出現。",
-    "saving": "正在儲存…"
+    "saving": "正在儲存…",
+    "howMany": "數量",
+    "slotPanelTitle": "欄位 {n}：顧客可以選擇甚麼？",
+    "slotPanelHelp": "剔選整個類別，或打開類別揀選子類別或個別項目。",
+    "all": "全部",
+    "showsAs": "顯示為：{label}",
+    "done": "完成",
+    "summary": "{n, plural, other {顧客選擇 {count} 項：{parts}}}",
+    "summaryIncluded": "{n, plural, other {顧客選擇 {count} 項，另有 {inc} 項已包括：{parts} · {included} 已包括}}",
+    "summaryAllIncluded": "{n, plural, other {套餐已包括 {count} 項：{included}}}",
+    "items": "{n, plural, other {{count} 項}}",
+    "close": "收起",
+    "fewer": "減少",
+    "more": "增加"
   },
   "eventTypes": {
     "title": "活動類型",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "請選擇類別",
       "itemAdded": "已加入食品",
       "itemRemoved": "已移除食品",
-      "categoryOrderUpdated": "已更新類別次序"
+      "categoryOrderUpdated": "已更新類別次序",
+      "itemOrderUpdated": "已更新食品次序"
     },
     "hiddenNotice": {
       "title": "{count, plural, other {# 項食品}}未向顧客顯示",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "電子印花卡"
+      },
+      "delivery": {
+        "name": "送遞訂單"
       }
     },
     "cardRegionOnline": "標準{region}",
@@ -6376,6 +6419,10 @@
       "paperwork": {
         "name": "文件管理",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "送遞",
+        "many": "no"
       }
     }
   },
@@ -6516,7 +6563,8 @@
       "whatsapp_auto_replies": "自動回覆關於你餐牌及出車時間表的 WhatsApp 查詢。",
       "messenger_instagram_replies": "與 WhatsApp 自動回覆相同，適用於 Messenger 及 Instagram 查詢。",
       "sms_order_alerts": "客人的訂單可取餐時，自動發短訊通知他們。",
-      "loyalty_stamp_cards": "用電子印花卡獎勵回頭客——自動儲印花及換領。"
+      "loyalty_stamp_cards": "用電子印花卡獎勵回頭客——自動儲印花及換領。",
+      "delivery": "為附近的顧客送遞。送遞距離、送遞費和最低消費都由你決定。"
     },
     "metaTitle": "計劃及功能比較 — HatchGrab {country}"
   },
@@ -7169,7 +7217,7 @@
       "county": "郡",
       "prefecture": "都道府縣",
       "emirate": "酋長國",
-      "region": "地區",
+      "region": "區域",
       "area": "地區（鄉村、市鎮或城市）",
       "townOrArea": "市鎮或地區",
       "city": "城市",
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "「{quote}」"
+    }
+  },
+  "delivery": {
+    "pickup": "自取",
+    "orDelivery": "或送遞",
+    "delivery": "送遞",
+    "sheetTitle": "自取或送遞",
+    "yourPostcode": "你的郵政編碼",
+    "check": "查詢",
+    "checking": "查詢中…",
+    "done": "完成",
+    "available": "✓ 可以送遞",
+    "feeFreeFrom": "送遞費 {fee} · 滿 {freeFrom} 免費",
+    "fee": "送遞費 {fee}",
+    "freeDelivery": "免費送遞",
+    "minimum": "最低消費 {amount}",
+    "cardPayment": "信用卡付款",
+    "outside": "抱歉，我們不送遞到 {postcode}。",
+    "pickupInstead": "改為落單自取",
+    "notFound": "找不到這個郵政編碼。",
+    "unavailable": "暫時未能查詢郵政編碼，請稍後再試。",
+    "noDeliveryToday": "今日不設送遞。",
+    "addForMinimum": "再加 {amount} 即可送遞",
+    "addForFree": "再加 {amount} 即享免費送遞",
+    "switchToDelivery": "改為送遞",
+    "food": "食物",
+    "free": "免費",
+    "total": "總計",
+    "deliveryTime": "送遞時間",
+    "asap": "盡快",
+    "around": "約 {time}",
+    "chooseTime": "選擇時間",
+    "orLater": "{time} 或之後",
+    "deliveryAddress": "送遞地址",
+    "change": "更改",
+    "street": "街道及門牌號碼",
+    "gbStreet": "街道及屋名或門牌號碼",
+    "flat": "單位或大廈",
+    "gbFlat": "單位、大廈或其他",
+    "optional": "選填",
+    "town": "市鎮或鄉村",
+    "driverNote": "給送遞員的備註",
+    "driverNotePlaceholder": "例如：請按側門門鐘",
+    "phone": {
+      "pickup": "自取",
+      "delivery": "送遞",
+      "feeRow": "送遞費 {fee}",
+      "feeFree": "送遞費 免費",
+      "phone": "電話號碼",
+      "postcode": "郵政編碼",
+      "check": "查詢",
+      "inArea": "✓ 在你的送遞範圍內 · {distance}",
+      "outside": "{distance} – 超出你的 {radius} 範圍",
+      "deliverAnyway": "仍然送遞",
+      "notFound": "找不到郵政編碼 – 請檢查",
+      "lookupDown": "未能查詢郵政編碼",
+      "street": "街道及門牌號碼",
+      "flat": "單位 — 選填",
+      "town": "市鎮或鄉村",
+      "driverNote": "給送遞員的備註",
+      "addEmailNotes": "+ 加入電郵／備註",
+      "readyLine": "⚡ ~{n} 分鐘 · 約 {time} 送達",
+      "windowFull": "已滿",
+      "name": "顧客姓名",
+      "windowFullTitle": "{time} 的送遞半小時已滿",
+      "windowFullLine": "這個半小時內已有 {n, plural, other {# 張送遞訂單}}。",
+      "windowFullConfirm": "{time} 的送遞半小時已滿。仍要移到這個時間嗎？",
+      "notFoundBy": {
+        "postcode": "找不到郵政編碼 – 請檢查",
+        "eircode": "找不到 Eircode – 請檢查",
+        "zip": "找不到郵遞區號（ZIP code） – 請檢查",
+        "postalCode": "找不到郵政編碼 – 請檢查"
+      },
+      "lookupDownBy": {
+        "postcode": "未能查詢郵政編碼",
+        "eircode": "未能查詢 Eircode",
+        "zip": "未能查詢郵遞區號（ZIP code）",
+        "postalCode": "未能查詢郵政編碼"
+      },
+      "addressNotFound": "找不到地址 – 請檢查",
+      "addressLookupDown": "未能查詢地址",
+      "details": "送遞資料",
+      "detailsPrompt": "送遞資料…",
+      "deliveringAnyway": "仍然送遞",
+      "phoneOrder": "電話訂單",
+      "edited": "已修改",
+      "addressHeading": "地址",
+      "customerHeading": "顧客",
+      "detailsMissing": "資料不全"
+    },
+    "payTotal": "付款 {total}",
+    "tag": "送遞",
+    "onItsWay": "送遞中",
+    "onItsWayLine": "你的訂單正在送遞中！",
+    "deliveringTo": "送遞至",
+    "fullTime": "已滿",
+    "settings": {
+      "title": "送遞",
+      "switch": "送遞",
+      "switchHelp": "讓顧客除了自取，亦可以選擇送遞。",
+      "distance": "送遞距離",
+      "unit": "{unit, select, km {公里} other {英里}}",
+      "distanceHelp": "以你營業的地點計算直線距離。實際行車距離通常會稍遠一些。",
+      "charge": "送遞費",
+      "chargeHelp": "輸入 0 即免費送遞。",
+      "phoneChargeQ": "電話訂單另設送遞費？",
+      "phoneChargeQHelp": "適用於在「新增訂單」接的訂單。",
+      "phoneCharge": "電話訂單送遞費",
+      "phoneChargeHelp": "輸入 0 即免費。",
+      "freeFrom": "免費送遞門檻",
+      "freeFromHelp": "食物訂單達此金額或以上。留空則一律收取送遞費。",
+      "minimum": "最低消費",
+      "minimumHelp": "未計送遞費的食物總額。留空即不設最低消費。",
+      "takes": "送遞約需",
+      "mins": "{n} 分鐘",
+      "takesHelp": "會加到廚房時間上，計算出送遞時間。",
+      "maxPer30": "每 30 分鐘最多送遞單數",
+      "maxPer30Help": "按每半小時計算（18:00、18:30…），包括電話訂單。已滿的半小時不會供選擇。留空即不設上限。",
+      "cardWarning": "網上送遞需要信用卡付款。在此之前，送遞只適用於電話訂單。",
+      "setUpCard": "設定信用卡付款",
+      "turnOffConfirm": "你仍有 {n} 張送遞訂單未完成。仍要關閉嗎？",
+      "turnOff": "關閉",
+      "cancel": "取消",
+      "save": "儲存",
+      "saved": "已儲存",
+      "saveFailed": "未能儲存，請再試一次。",
+      "invalid": "請檢查此數值。",
+      "eventOn": "此活動已開啟",
+      "eventOff": "此活動已關閉",
+      "eventOffPickup": "此活動已關閉。自取照常開放。",
+      "stillOpen": "仍有 {n} 張送遞訂單未完成 – 會繼續處理。",
+      "notInCountryYet": "你所在的國家暫未提供送遞功能。"
+    },
+    "card": {
+      "word": "送遞",
+      "arrives": "約 {time} 送達",
+      "kitchen": "~{time}",
+      "outsideArea": "超出範圍",
+      "notChecked": "未查詢",
+      "distance": "{unit, select, km {{n} 公里} other {{n} 英里}}",
+      "deliverTo": "送遞至",
+      "outForDelivery": "已出發送遞",
+      "outToast": "訂單 #{id} {paidToo, select, yes {已付款並出發送遞} other {已出發送遞}}",
+      "undoneNotOut": "已復原 — 未出發送遞",
+      "markPaidAndOut": "標記已付款及出發送遞",
+      "cashAndOut": "現金及出發送遞",
+      "cardAndOut": "信用卡及出發送遞"
+    },
+    "ticket": {
+      "banner": "送遞",
+      "readyDeliver": "{ready} 完成 - 約 {time} 送達",
+      "note": "備註：{note}",
+      "tel": "電話 {phone}"
+    },
+    "email": {
+      "tag": "送遞",
+      "around": "約 {time}",
+      "deliveringTo": "送遞至 {address}",
+      "onItsWaySubject": "訂單 #{id} 正在送遞中 — {truck}",
+      "onItsWayHeading": "你的訂單正在送遞中！",
+      "onItsWayTo": "送往 {address}。",
+      "viewOrder": "查看訂單",
+      "operatorTag": "送遞",
+      "operatorTo": "送遞至：{address}",
+      "operatorNote": "備註：{note}",
+      "operatorTime": "{ready} 完成 · 約 {time} 送達"
+    },
+    "timeChosen": "✓ 送遞時間：{time}",
+    "yourPostal": {
+      "postcode": "你的郵政編碼",
+      "eircode": "你的 Eircode",
+      "zip": "你的郵遞區號（ZIP code）",
+      "postalCode": "你的郵政編碼"
+    },
+    "yourAddress": "你的地址",
+    "notFoundBy": {
+      "postcode": "找不到這個郵政編碼。",
+      "eircode": "找不到這個 Eircode。",
+      "zip": "找不到這個郵遞區號（ZIP code）。",
+      "postalCode": "找不到這個郵政編碼。"
+    },
+    "notFoundAddress": "找不到這個地址。請檢查後再試一次。",
+    "unavailableAddress": "暫時未能查詢地址，請稍後再試。",
+    "outsideAddress": "抱歉，我們不送遞到這個地址。",
+    "addressInside": "✓ 我們可送遞到這個地址。",
+    "townLabel": {
+      "area": "鄉村或市鎮",
+      "townOrArea": "市鎮或地區",
+      "city": "城市",
+      "suburb": "區域",
+      "townOrCity": "市鎮或城市",
+      "district": "地區"
     }
   }
 }

@@ -13,5 +13,11 @@
   "backButton": "뒤로",
   "cancel": "취소",
   "chooseRequired": "필수 옵션을 선택하세요",
-  "apply": "세트 메뉴 적용 · {amount}"
+  "apply": "세트 메뉴 적용 · {amount}",
+  "slotProgress": "{x}/{n}",
+  "choosePick": "{n}개 중 {i}번째 선택…",
+  "autoFilled": "{dish} × {n}",
+  "included": "포함",
+  "qtyLabel": "{label} {qty}개",
+  "subLabel": "{category} › {sub}"
 }

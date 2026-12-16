@@ -34,5 +34,16 @@
   "order_not_placed": "Bağışlayın — sifarişinizi göndərə bilmədik. Heç bir məbləğ tutulmayıb.",
   "truck_not_taking_orders": "Bu food truck artıq sifariş qəbul etmir. Heç bir məbləğ tutulmayıb.",
   "category_closed_paying": "Bağışlayın — siz ödəniş edərkən bu kateqoriya bağlandı: {category}, ona görə də sifarişinizi göndərə bilmədik. Heç bir məbləğ tutulmayıb.",
-  "pay_at_hatch_unavailable": "Bu food truck hazırda onlayn “Götürərkən ödəniş” sifarişləri qəbul etmir. Lütfən, kartla ödəyin."
+  "pay_at_hatch_unavailable": "Bu food truck hazırda onlayn “Götürərkən ödəniş” sifarişləri qəbul etmir. Lütfən, kartla ödəyin.",
+  "deal_pick_invalid": "“{deal}” üçün bəzi seçimlər mövcud deyil. Lütfən, yenidən seçin.",
+  "delivery_unavailable": "Bu sifariş üçün çatdırılma mümkün deyil. Götürmə üçün sifariş verə bilərsiniz.",
+  "delivery_outside": "Təəssüf ki, bu indeksə çatdırmırıq: {postcode}.",
+  "delivery_not_found": "Bu poçt indeksini tapa bilmədik.",
+  "delivery_lookup_down": "Hazırda poçt indekslərini yoxlaya bilmirik. Bir az sonra yenidən cəhd edin.",
+  "delivery_minimum": "Çatdırılma üçün daha {amount} əlavə edin",
+  "delivery_window_full": "Bu çatdırılma vaxtı doludur. Başqa vaxt seçin.",
+  "delivery_details": "Zəhmət olmasa, ünvanınızı və telefon nömrənizi daxil edin.",
+  "delivery_outside_address": "Təəssüf ki, bu ünvana çatdırmırıq.",
+  "delivery_address_not_found": "Bu ünvanı tapa bilmədik. Yoxlayıb yenidən cəhd edin.",
+  "delivery_lookup_down_address": "Hazırda ünvanları yoxlaya bilmirik. Bir az sonra yenidən cəhd edin."
 }

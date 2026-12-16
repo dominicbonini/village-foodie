@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Teenusetingimused
 
 **Viimati uuendatud:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Need piirangud kajastavad teenuse hinda, asjaolu, et paketid on saadaval tasuta,
 - Te ei tohi teenust kopeerida, pöördprojekteerida, edasi müüa ega oma kaubamärgi all pakkuda ega kasutada seda konkureeriva toote loomiseks.
 - Võime kasutada anonüümitud ja koondatud andmeid teenuse kasutamise kohta, et seda osutada ja täiustada. Need ei tuvasta kunagi teid ega teie kliente.
 - Me ei kasuta teie ärinime ega logo oma turunduses ilma teilt eelnevalt küsimata. Kui soovime teid esile tõsta, küsime teilt luba ning teil on vabadus keelduda või luba hiljem tagasi võtta.
+- HatchGrab kasutab Google Mapsi funktsioone ja sisu, et kontrollida kohaletoimetamise aadresse väljaspool Ühendkuningriiki. Nende kasutamise suhtes kehtivad [Google Mapsi teenusetingimused](https://maps.google.com/help/terms_maps/) ja [Google’i privaatsuseeskirjad](https://policies.google.com/privacy).
 
 ---
 

@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Podmínky služby
 
 **Poslední aktualizace:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Tato omezení odrážejí cenu služby, skutečnost, že tarify jsou k dispozici
 - Službu nesmíte kopírovat, zpětně analyzovat (reverse engineering), přeprodávat ani nabízet pod vlastní značkou (white-label) ani ji používat k vytvoření konkurenčního produktu.
 - Anonymizované, agregované údaje o tom, jak se služba používá, můžeme využívat k jejímu provozu a zlepšování. Nikdy z nich nebude možné identifikovat vás ani vaše zákazníky.
 - Váš obchodní název ani logo nepoužijeme v našem marketingu, aniž bychom se vás nejprve zeptali. Pokud bychom vás chtěli představit, požádáme vás o svolení a vy můžete odmítnout nebo svolení později odvolat.
+- HatchGrab používá funkce a obsah Map Google k ověřování doručovacích adres mimo Spojené království. Jejich používání se řídí [Smluvními podmínkami Map Google](https://maps.google.com/help/terms_maps/) a [Zásadami ochrany soukromí Google](https://policies.google.com/privacy).
 
 ---
 

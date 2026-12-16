@@ -25,7 +25,8 @@
     "chooseCategory": "請選擇分類",
     "itemAdded": "品項已新增",
     "itemRemoved": "品項已移除",
-    "categoryOrderUpdated": "分類順序已更新"
+    "categoryOrderUpdated": "分類順序已更新",
+    "itemOrderUpdated": "品項順序已更新"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# 個品項} other {# 個品項}}顧客看不到",

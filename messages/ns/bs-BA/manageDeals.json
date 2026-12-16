@@ -40,5 +40,18 @@
   "save": "Sačuvaj kombo meni",
   "emptyBody": "Napravite kombo meni, npr. „Kombo za ručak — bilo koja pizza + piće + dip za {price}“",
   "manualHelp": "Ovaj kombo meni neće se pojaviti na događajima ako ga ne uključite na kartici „Raspored“.",
-  "saving": "Čuvanje…"
+  "saving": "Čuvanje…",
+  "howMany": "Količina",
+  "slotPanelTitle": "Mjesto {n} – šta kupci mogu odabrati?",
+  "slotPanelHelp": "Označite cijelu kategoriju ili je otvorite da odaberete potkategorije ili pojedinačne artikle.",
+  "all": "sve",
+  "showsAs": "Prikazuje se kao: {label}",
+  "done": "Gotovo",
+  "summary": "{n, plural, one {Kupci biraju {count} artikal: {parts}} few {Kupci biraju {count} artikla: {parts}} other {Kupci biraju {count} artikala: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Kupci biraju {count} artikal, a kombo meni uključuje još {inc}: {parts} · Uključeno: {included}} few {Kupci biraju {count} artikla, a kombo meni uključuje još {inc}: {parts} · Uključeno: {included}} other {Kupci biraju {count} artikala, a kombo meni uključuje još {inc}: {parts} · Uključeno: {included}}}",
+  "summaryAllIncluded": "{n, plural, one {Kombo meni uključuje {count} artikal: {included}} few {Kombo meni uključuje {count} artikla: {included}} other {Kombo meni uključuje {count} artikala: {included}}}",
+  "items": "{n, plural, one {{count} artikal} few {{count} artikla} other {{count} artikala}}",
+  "close": "Zatvori",
+  "fewer": "Manje",
+  "more": "Više"
 }

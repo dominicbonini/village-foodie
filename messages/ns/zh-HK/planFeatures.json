@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "電子印花卡"
+    },
+    "delivery": {
+      "name": "送遞訂單"
     }
   },
   "cardRegionOnline": "標準{region}",

@@ -34,5 +34,16 @@
   "order_not_placed": "申し訳ありません。ご注文を確定できませんでした。代金はいただいていません。",
   "truck_not_taking_orders": "このキッチンカーは注文の受付を終了しました。代金はいただいていません。",
   "category_closed_paying": "申し訳ありません。お支払い中に{category}の受付が終了したため、ご注文を確定できませんでした。代金はいただいていません。",
-  "pay_at_hatch_unavailable": "このキッチンカーは現在、受け取り時のお支払いでのオンライン注文を受け付けていません。カードでお支払いください。"
+  "pay_at_hatch_unavailable": "このキッチンカーは現在、受け取り時のお支払いでのオンライン注文を受け付けていません。カードでお支払いください。",
+  "deal_pick_invalid": "{deal}で選んだ商品の一部がご利用いただけません。もう一度お選びください。",
+  "delivery_unavailable": "このご注文では配達をご利用いただけません。受け取りでご注文いただけます。",
+  "delivery_outside": "申し訳ありません。{postcode}へは配達しておりません。",
+  "delivery_not_found": "その郵便番号が見つかりませんでした。",
+  "delivery_lookup_down": "現在、郵便番号を確認できません。しばらくしてからもう一度お試しください。",
+  "delivery_minimum": "配達にはあと{amount}のご注文が必要です",
+  "delivery_window_full": "その配達時間はいっぱいです。別の時間をお選びください。",
+  "delivery_details": "住所と電話番号を入力してください。",
+  "delivery_outside_address": "申し訳ありません。この住所へは配達しておりません。",
+  "delivery_address_not_found": "その住所が見つかりませんでした。ご確認のうえ、もう一度お試しください。",
+  "delivery_lookup_down_address": "現在、住所を確認できません。しばらくしてからもう一度お試しください。"
 }

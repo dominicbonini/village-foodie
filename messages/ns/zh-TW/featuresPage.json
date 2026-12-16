@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "以 WhatsApp 自動回覆關於菜單和行程的詢問。",
     "messenger_instagram_replies": "和 WhatsApp 自動回覆一樣，但用於 Messenger 與 Instagram 的詢問。",
     "sms_order_alerts": "訂單完成時，自動傳簡訊通知顧客。",
-    "loyalty_stamp_cards": "用數位集點卡回饋回頭客——集點與兌換都自動完成。"
+    "loyalty_stamp_cards": "用數位集點卡回饋回頭客——集點與兌換都自動完成。",
+    "delivery": "為附近的顧客外送。外送距離、外送費和最低消費都由你決定。"
   },
   "metaTitle": "方案與功能比較 — HatchGrab {country}"
 }

@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Adăugați un nume pentru eveniment} times {Adăugați ora de început și de sfârșit} end {Ora de sfârșit trebuie să fie după început} van {Alegeți un vehicul} date {Evenimentele create aici sunt doar pentru azi} other {Verificați detaliile evenimentului}}",
   "event_overlaps": "Se suprapune cu alt eveniment de azi.",
   "order_finished_edit": "Această comandă este finalizată, deci nu mai poate fi modificată.",
-  "order_finished_cancel": "Această comandă este finalizată, deci nu mai poate fi anulată."
+  "order_finished_cancel": "Această comandă este finalizată, deci nu mai poate fi anulată.",
+  "deal_pick_invalid": "{deal}: unele opțiuni nu sunt disponibile. Alegeți din nou.",
+  "delivery_unavailable": "Livrarea nu este activată pentru acest eveniment.",
+  "delivery_window_full": "Această jumătate de oră este completă pentru livrări. Alegeți altă oră.",
+  "delivery_details": "Adăugați numele, numărul de telefon și adresa și verificați codul poștal.",
+  "delivery_no_time": "Nu mai este nicio oră de livrare liberă la acest eveniment. Alegeți o oră.",
+  "delivery_outside_address": "Această adresă este în afara zonei dumneavoastră de livrare. Bifați „Livrați oricum” pentru a prelua comanda.",
+  "delivery_address_not_found": "Adresă negăsită. Verificați-o sau bifați „Livrați oricum” pentru a prelua comanda."
 }

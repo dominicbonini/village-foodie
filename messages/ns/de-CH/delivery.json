@@ -1,0 +1,11 @@
+{
+  "street": "Strasse und Hausnummer",
+  "gbStreet": "Strasse und Hausname oder -nummer",
+  "phone": {
+    "outside": "{distance} – ausserhalb Ihres Gebiets von {radius}",
+    "street": "Strasse und Hausnummer"
+  },
+  "card": {
+    "outsideArea": "ausserhalb des Gebiets"
+  }
+}

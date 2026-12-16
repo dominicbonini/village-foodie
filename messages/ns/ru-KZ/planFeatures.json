@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Цифровые карты лояльности со штампами"
+    },
+    "delivery": {
+      "name": "Заказы с доставкой"
     }
   },
   "cardRegionOnline": "стандартные {region}",

@@ -586,7 +586,8 @@
       "companyNumber": "Yritysnro",
       "registrationNumber": "Rekisterinro",
       "taxNumber": "{label}-nro"
-    }
+    },
+    "delivery": "Toimitusmaksu"
   },
   "menuBadges": {
     "soldOut": "loppuunmyyty",
@@ -701,7 +702,18 @@
     "order_not_placed": "Valitettavasti tilaustasi ei voitu tehdä. Rahaa ei ole veloitettu.",
     "truck_not_taking_orders": "Tämä ruokarekka ei enää ota vastaan tilauksia. Rahaa ei ole veloitettu.",
     "category_closed_paying": "Valitettavasti {category} suljettiin kesken maksamisen, joten tilaustasi ei voitu tehdä. Rahaa ei ole veloitettu.",
-    "pay_at_hatch_unavailable": "Tämä ruokarekka ei juuri nyt ota vastaan verkkotilauksia, jotka maksetaan noudettaessa. Maksa kortilla."
+    "pay_at_hatch_unavailable": "Tämä ruokarekka ei juuri nyt ota vastaan verkkotilauksia, jotka maksetaan noudettaessa. Maksa kortilla.",
+    "deal_pick_invalid": "{deal}: osa valinnoista ei ole saatavilla. Valitse uudelleen.",
+    "delivery_unavailable": "Kotiinkuljetus ei ole saatavilla tähän tilaukseen. Voit tilata noudettavaksi.",
+    "delivery_outside": "Valitettavasti emme toimita postinumeroalueelle {postcode}.",
+    "delivery_not_found": "Emme löytäneet tätä postinumeroa.",
+    "delivery_lookup_down": "Emme voi tarkistaa postinumeroita juuri nyt. Yritä pian uudelleen.",
+    "delivery_minimum": "Lisää vielä {amount} kotiinkuljetusta varten",
+    "delivery_window_full": "Tämä toimitusaika on täynnä. Valitse toinen aika.",
+    "delivery_details": "Täytä osoitteesi ja puhelinnumerosi.",
+    "delivery_outside_address": "Valitettavasti emme toimita tähän osoitteeseen.",
+    "delivery_address_not_found": "Emme löytäneet tätä osoitetta. Tarkista se ja yritä uudelleen.",
+    "delivery_lookup_down_address": "Emme voi tarkistaa osoitteita juuri nyt. Yritä pian uudelleen."
   },
   "deals": {
     "back": "← Takaisin",
@@ -718,7 +730,13 @@
     "backButton": "Takaisin",
     "cancel": "Peruuta",
     "chooseRequired": "Tee pakolliset valinnat",
-    "apply": "Lisää ateria · {amount}"
+    "apply": "Lisää ateria · {amount}",
+    "slotProgress": "{x}/{n}",
+    "choosePick": "Valitse {i}/{n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Sisältyy",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Moikka 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Lisää tapahtuman nimi} times {Lisää alkamis- ja päättymisaika} end {Päättymisajan on oltava alkamisen jälkeen} van {Valitse auto} date {Täällä luodut tapahtumat ovat vain tälle päivälle} other {Tarkista tapahtuman tiedot}}",
     "event_overlaps": "Tämä menee päällekkäin toisen tämänpäiväisen tapahtuman kanssa.",
     "order_finished_edit": "Tämä tilaus on päättynyt, joten sitä ei voi muuttaa.",
-    "order_finished_cancel": "Tämä tilaus on päättynyt, joten sitä ei voi perua."
+    "order_finished_cancel": "Tämä tilaus on päättynyt, joten sitä ei voi perua.",
+    "deal_pick_invalid": "{deal}: osa valinnoista ei ole saatavilla. Valitse uudelleen.",
+    "delivery_unavailable": "Kotiinkuljetus ei ole käytössä tässä tapahtumassa.",
+    "delivery_window_full": "Tämä puolen tunnin jakso on täynnä kotiinkuljetuksia. Valitse toinen aika.",
+    "delivery_details": "Lisää nimi, puhelinnumero ja osoite ja tarkista postinumero.",
+    "delivery_no_time": "Tässä tapahtumassa ei ole enää toimitusaikoja jäljellä. Valitse aika.",
+    "delivery_outside_address": "Osoite on toimitusalueesi ulkopuolella. Valitse ”Toimita silti”, niin voit ottaa tilauksen vastaan.",
+    "delivery_address_not_found": "Osoitetta ei löytynyt. Tarkista se tai valitse ”Toimita silti”, niin voit ottaa tilauksen vastaan."
   },
   "kitchenModals": {
     "close": "Sulje",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · {free} vapaana",
       "windowShort": "{start}–{end} · {cat} · {free} vapaana, tarvitaan {share}",
       "kitchen": "Keittiösi valmistaa enintään {cap} tuotetta kerrallaan. Välillä {start}–{end} se valmistaa jo {existing} tuotetta, ja tämä tilaus tarvitsee {add} lisää.",
-      "beforeOpen": "{cat}: jotta se olisi valmis klo {slot}, valmistus pitäisi aloittaa ennen kuin tapahtumasi avautuu."
+      "beforeOpen": "{cat}: jotta se olisi valmis klo {slot}, valmistus pitäisi aloittaa ennen kuin tapahtumasi avautuu.",
+      "tooSoon": "{cat}: on liian myöhäistä aloittaa valmistus, jotta se olisi valmis klo {slot}."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Tallenna ateria",
     "emptyBody": "Luo ateria, esimerkiksi ”Lounasateria — mikä tahansa pizza + juoma + dippi hintaan {price}”",
     "manualHelp": "Tämä ateria ei näy tapahtumissa, ellet ota sitä käyttöön Aikataulu-välilehdellä.",
-    "saving": "Tallennetaan…"
+    "saving": "Tallennetaan…",
+    "howMany": "Määrä",
+    "slotPanelTitle": "Kohta {n} – mitä asiakkaat voivat valita?",
+    "slotPanelHelp": "Valitse koko kategoria tai avaa se ja valitse alakategorioita tai yksittäisiä tuotteita.",
+    "all": "kaikki",
+    "showsAs": "Näkyy näin: {label}",
+    "done": "Valmis",
+    "summary": "{n, plural, one {Asiakkaat valitsevat {count} tuotteen: {parts}} other {Asiakkaat valitsevat {count} tuotetta: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Asiakkaat valitsevat {count} tuotteen, ja {inc} sisältyy ateriaan: {parts} · ateriaan sisältyy {included}} other {Asiakkaat valitsevat {count} tuotetta, ja {inc} sisältyy ateriaan: {parts} · ateriaan sisältyy {included}}}",
+    "summaryAllIncluded": "{n, plural, one {Ateriaan sisältyy {count} tuote: {included}} other {Ateriaan sisältyy {count} tuotetta: {included}}}",
+    "items": "{n, plural, one {{count} tuote} other {{count} tuotetta}}",
+    "close": "Sulje",
+    "fewer": "Vähemmän",
+    "more": "Enemmän"
   },
   "eventTypes": {
     "title": "Tapahtumatyypit",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Valitse kategoria",
       "itemAdded": "Tuote lisätty",
       "itemRemoved": "Tuote poistettu",
-      "categoryOrderUpdated": "Kategorioiden järjestys päivitetty"
+      "categoryOrderUpdated": "Kategorioiden järjestys päivitetty",
+      "itemOrderUpdated": "Tuotteiden järjestys päivitetty"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# tuote ei näy} other {# tuotetta ei näy}} asiakkaille",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Digitaaliset kanta-asiakasleimakortit"
+      },
+      "delivery": {
+        "name": "Kotiinkuljetustilaukset"
       }
     },
     "cardRegionOnline": "tavalliset {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Asiakirjat",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Kotiinkuljetus",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Automaattiset vastaukset WhatsApp-kyselyihin ruokalistastasi ja aikataulustasi.",
       "messenger_instagram_replies": "Kuten WhatsAppin automaattiset vastaukset, mutta Messengerin ja Instagramin kyselyihin.",
       "sms_order_alerts": "Lähetä asiakkaille automaattisesti tekstiviesti, kun tilaus on valmis.",
-      "loyalty_stamp_cards": "Palkitse kanta-asiakkaat digitaalisilla leimakorteilla — leimat kerätään ja lunastetaan automaattisesti."
+      "loyalty_stamp_cards": "Palkitse kanta-asiakkaat digitaalisilla leimakorteilla — leimat kerätään ja lunastetaan automaattisesti.",
+      "delivery": "Toimita lähellä oleville asiakkaille. Sinä valitset etäisyyden, toimitusmaksun ja vähimmäistilauksen."
     },
     "metaTitle": "Paketit ja ominaisuudet vertailussa — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "”{quote}”"
+    }
+  },
+  "delivery": {
+    "pickup": "Nouto",
+    "orDelivery": "tai kotiinkuljetus",
+    "delivery": "Kotiinkuljetus",
+    "sheetTitle": "Nouto tai kotiinkuljetus",
+    "yourPostcode": "Postinumerosi",
+    "check": "Tarkista",
+    "checking": "Tarkistetaan…",
+    "done": "Valmis",
+    "available": "✓ Kotiinkuljetus saatavilla",
+    "feeFreeFrom": "Toimitus {fee} · maksuton alkaen {freeFrom}",
+    "fee": "Toimitus {fee}",
+    "freeDelivery": "Maksuton toimitus",
+    "minimum": "Vähimmäistilaus {amount}",
+    "cardPayment": "Korttimaksu",
+    "outside": "Valitettavasti emme toimita postinumeroalueelle {postcode}.",
+    "pickupInstead": "Tilaa sittenkin noudettavaksi",
+    "notFound": "Emme löytäneet tätä postinumeroa.",
+    "unavailable": "Emme voi tarkistaa postinumeroita juuri nyt. Yritä pian uudelleen.",
+    "noDeliveryToday": "Ei kotiinkuljetusta tänään.",
+    "addForMinimum": "Lisää vielä {amount} kotiinkuljetusta varten",
+    "addForFree": "Lisää vielä {amount}, niin toimitus on maksuton",
+    "switchToDelivery": "Vaihda kotiinkuljetukseen",
+    "food": "Ruoka",
+    "free": "Maksuton",
+    "total": "Yhteensä",
+    "deliveryTime": "Toimitusaika",
+    "asap": "Heti",
+    "around": "Noin klo {time}",
+    "chooseTime": "Valitse aika",
+    "orLater": "{time} tai myöhemmin",
+    "deliveryAddress": "Toimitusosoite",
+    "change": "Vaihda",
+    "street": "Katu ja talon numero",
+    "gbStreet": "Katu ja talon nimi tai numero",
+    "flat": "Asunto tai rakennus",
+    "gbFlat": "Asunto, rakennus tai muu",
+    "optional": "valinnainen",
+    "town": "Taajama tai kylä",
+    "driverNote": "Viesti kuljettajalle",
+    "driverNotePlaceholder": "esim. Soita sivuoven kelloa",
+    "phone": {
+      "pickup": "Nouto",
+      "delivery": "Kotiinkuljetus",
+      "feeRow": "Toimitus {fee}",
+      "feeFree": "Toimitus maksuton",
+      "phone": "Puhelinnumero",
+      "postcode": "Postinumero",
+      "check": "Tarkista",
+      "inArea": "✓ Alueellasi · {distance}",
+      "outside": "{distance} – alueesi ({radius}) ulkopuolella",
+      "deliverAnyway": "Toimita silti",
+      "notFound": "Postinumeroa ei löytynyt – tarkista se",
+      "lookupDown": "Postinumeroa ei voitu tarkistaa",
+      "street": "Katu ja talon numero",
+      "flat": "Asunto — valinnainen",
+      "town": "Taajama tai kylä",
+      "driverNote": "Viesti kuljettajalle",
+      "addEmailNotes": "+ Lisää sähköposti / huomautukset",
+      "readyLine": "⚡ ~{n} min · toimitus noin klo {time}",
+      "windowFull": "Täysi",
+      "name": "Asiakkaan nimi",
+      "windowFullTitle": "Toimitusjakso klo {time} on täynnä",
+      "windowFullLine": "{n, plural, one {# kotiinkuljetus on} other {# kotiinkuljetusta on}} jo ajoitettu tähän puolen tunnin jaksoon.",
+      "windowFullConfirm": "Toimitusjakso klo {time} on täynnä. Siirretäänkö silti?",
+      "notFoundBy": {
+        "postcode": "Postinumeroa ei löytynyt – tarkista se",
+        "eircode": "Eircodea ei löytynyt – tarkista se",
+        "zip": "ZIP-koodia ei löytynyt – tarkista se",
+        "postalCode": "Postinumeroa ei löytynyt – tarkista se"
+      },
+      "lookupDownBy": {
+        "postcode": "Postinumeroa ei voitu tarkistaa",
+        "eircode": "Eircodea ei voitu tarkistaa",
+        "zip": "ZIP-koodia ei voitu tarkistaa",
+        "postalCode": "Postinumeroa ei voitu tarkistaa"
+      },
+      "addressNotFound": "Osoitetta ei löytynyt – tarkista se",
+      "addressLookupDown": "Osoitetta ei voitu tarkistaa",
+      "details": "Toimitustiedot",
+      "detailsPrompt": "Toimitustiedot…",
+      "deliveringAnyway": "Toimitetaan silti",
+      "phoneOrder": "puhelintilaus",
+      "edited": "muokattu",
+      "addressHeading": "Osoite",
+      "customerHeading": "Asiakas",
+      "detailsMissing": "Tiedot puuttuvat"
+    },
+    "payTotal": "Maksa {total}",
+    "tag": "KOTIINKULJETUS",
+    "onItsWay": "Matkalla",
+    "onItsWayLine": "Tilauksesi on matkalla!",
+    "deliveringTo": "TOIMITUSOSOITE",
+    "fullTime": "Täysi",
+    "settings": {
+      "title": "Kotiinkuljetus",
+      "switch": "Kotiinkuljetus",
+      "switchHelp": "Anna asiakkaiden valita noudon lisäksi myös kotiinkuljetus.",
+      "distance": "Toimitusetäisyys",
+      "unit": "{unit, select, km {km} other {mailia}}",
+      "distanceHelp": "Linnuntietä siitä paikasta, jossa myyt. Ajomatka on yleensä hieman pidempi.",
+      "charge": "Toimitusmaksu",
+      "chargeHelp": "Syötä 0, jos toimitus on maksuton.",
+      "phoneChargeQ": "Eri toimitusmaksu puhelintilauksille?",
+      "phoneChargeQHelp": "Tilauksille, jotka otat vastaan kohdassa ”Lisää tilaus”.",
+      "phoneCharge": "Puhelintilausten toimitusmaksu",
+      "phoneChargeHelp": "Syötä 0, jos maksuton.",
+      "freeFrom": "Maksuton toimitus alkaen",
+      "freeFromHelp": "Ruokatilaukset, joiden summa on vähintään tämä. Jätä tyhjäksi, jos toimitus on aina maksullinen.",
+      "minimum": "Vähimmäistilaus",
+      "minimumHelp": "Ruoan summa ennen toimitusmaksua. Jätä tyhjäksi, jos vähimmäistilausta ei ole.",
+      "takes": "Toimitus kestää noin",
+      "mins": "{n} min",
+      "takesHelp": "Lisätään keittiöaikaasi, jotta saadaan toimitusaika.",
+      "maxPer30": "Kotiinkuljetuksia enintään 30 minuutissa",
+      "maxPer30Help": "Lasketaan puolen tunnin jaksoissa (18.00, 18.30…), puhelintilaukset mukaan lukien. Täysiä jaksoja ei tarjota. Jätä tyhjäksi, jos rajaa ei ole.",
+      "cardWarning": "Kotiinkuljetus verkossa vaatii korttimaksut. Siihen asti kotiinkuljetus on vain puhelintilauksille.",
+      "setUpCard": "Ota korttimaksut käyttöön",
+      "turnOffConfirm": "Avoimia kotiinkuljetustilauksia on vielä {n}. Poistetaanko käytöstä silti?",
+      "turnOff": "Poista käytöstä",
+      "cancel": "Peruuta",
+      "save": "Tallenna",
+      "saved": "Tallennettu",
+      "saveFailed": "Tallennus epäonnistui. Yritä uudelleen.",
+      "invalid": "Tarkista tämä arvo.",
+      "eventOn": "Käytössä tässä tapahtumassa",
+      "eventOff": "Pois käytöstä tässä tapahtumassa",
+      "eventOffPickup": "Pois käytöstä tässä tapahtumassa. Nouto pysyy avoinna.",
+      "stillOpen": "Avoimia kotiinkuljetustilauksia: {n} – ne hoidetaan loppuun.",
+      "notInCountryYet": "Kotiinkuljetus ei ole vielä saatavilla maassasi."
+    },
+    "card": {
+      "word": "KOTIINKULJETUS",
+      "arrives": "perillä ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "alueen ulkopuolella",
+      "notChecked": "ei tarkistettu",
+      "distance": "{unit, select, km {{n} km} other {{n} mi}}",
+      "deliverTo": "TOIMITUSOSOITE",
+      "outForDelivery": "Kuljetuksessa",
+      "outToast": "Tilaus #{id} {paidToo, select, yes {maksettu ja kuljetuksessa} other {kuljetuksessa}}",
+      "undoneNotOut": "Kumottu — ei kuljetuksessa",
+      "markPaidAndOut": "Merkitse maksetuksi ja kuljetukseen",
+      "cashAndOut": "Käteinen ja kuljetukseen",
+      "cardAndOut": "Kortti ja kuljetukseen"
+    },
+    "ticket": {
+      "banner": "KOTIINKULJETUS",
+      "readyDeliver": "Valmis {ready} - Toimitus ~{time}",
+      "note": "HUOM: {note}",
+      "tel": "Puh. {phone}"
+    },
+    "email": {
+      "tag": "KOTIINKULJETUS",
+      "around": "Noin klo {time}",
+      "deliveringTo": "Toimitusosoite: {address}",
+      "onItsWaySubject": "Tilaus #{id} on matkalla — {truck}",
+      "onItsWayHeading": "Tilauksesi on matkalla!",
+      "onItsWayTo": "Osoite: {address}.",
+      "viewOrder": "Näytä tilaus",
+      "operatorTag": "KOTIINKULJETUS",
+      "operatorTo": "Toimitusosoite: {address}",
+      "operatorNote": "Huomautus: {note}",
+      "operatorTime": "Valmis {ready} · Toimitus ~{time}"
+    },
+    "timeChosen": "✓ Toimitusaika: {time}",
+    "yourPostal": {
+      "postcode": "Postinumerosi",
+      "eircode": "Eircodesi",
+      "zip": "ZIP-koodisi",
+      "postalCode": "Postinumerosi"
+    },
+    "yourAddress": "Osoitteesi",
+    "notFoundBy": {
+      "postcode": "Emme löytäneet tätä postinumeroa.",
+      "eircode": "Emme löytäneet tätä Eircodea.",
+      "zip": "Emme löytäneet tätä ZIP-koodia.",
+      "postalCode": "Emme löytäneet tätä postinumeroa."
+    },
+    "notFoundAddress": "Emme löytäneet tätä osoitetta. Tarkista se ja yritä uudelleen.",
+    "unavailableAddress": "Emme voi tarkistaa osoitteita juuri nyt. Yritä pian uudelleen.",
+    "outsideAddress": "Valitettavasti emme toimita tähän osoitteeseen.",
+    "addressInside": "✓ Toimitamme tähän osoitteeseen.",
+    "townLabel": {
+      "area": "Taajama tai kylä",
+      "townOrArea": "Paikkakunta tai alue",
+      "city": "Kaupunki",
+      "suburb": "Kaupunginosa",
+      "townOrCity": "Paikkakunta",
+      "district": "Piiri"
     }
   }
 }

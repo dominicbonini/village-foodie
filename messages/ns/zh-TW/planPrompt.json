@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "文件",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "外送",
+      "many": "no"
     }
   }
 }

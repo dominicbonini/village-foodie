@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Ketentuan Layanan
 
 **Terakhir diperbarui:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Batasan-batasan ini mencerminkan harga layanan, fakta bahwa paket tersedia secar
 - Anda dilarang menyalin, melakukan rekayasa balik (reverse engineering), menjual kembali, atau menjual layanan dengan merek Anda sendiri (white-label), atau menggunakannya untuk membangun produk pesaing.
 - Kami dapat menggunakan data yang dianonimkan dan diagregasi tentang cara layanan digunakan untuk mengoperasikan dan meningkatkannya. Data ini tidak akan pernah mengidentifikasi Anda atau pelanggan Anda.
 - Kami tidak akan menggunakan nama dagang atau logo Anda dalam pemasaran kami tanpa meminta izin Anda terlebih dahulu. Jika kami ingin menampilkan Anda, kami akan menghubungi Anda untuk meminta izin, dan Anda bebas menolak atau menarik izin tersebut di kemudian hari.
+- HatchGrab menggunakan fitur dan konten Google Maps untuk memeriksa alamat pengantaran di luar Britania Raya. Penggunaannya tunduk pada [Persyaratan Layanan Google Maps](https://maps.google.com/help/terms_maps/) dan [Kebijakan Privasi Google](https://policies.google.com/privacy).
 
 ---
 

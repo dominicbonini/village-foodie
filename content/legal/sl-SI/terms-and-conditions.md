@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Pogoji storitve
 
 **Zadnja posodobitev:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Te omejitve odražajo ceno storitve, dejstvo, da so paketi na voljo brezplačno,
 - Storitve ne smete kopirati, povratno inženirsko razstavljati, preprodajati ali ponujati pod lastno blagovno znamko (white-label) ali je uporabiti za izdelavo konkurenčnega izdelka.
 - Anonimizirane, združene podatke o tem, kako se storitev uporablja, lahko uporabimo za njeno delovanje in izboljševanje. Ti podatki nikoli ne bodo identificirali vas ali vaših strank.
 - Vašega tržnega imena ali logotipa ne bomo uporabili v svojem trženju, ne da bi vas prej vprašali. Če bi vas radi predstavili, vas bomo prosili za dovoljenje, vi pa lahko zavrnete ali dovoljenje pozneje prekličete.
+- HatchGrab uporablja funkcije in vsebino Google Zemljevidov za preverjanje naslovov za dostavo zunaj Združenega kraljestva. Za njihovo uporabo veljajo [Pogoji storitve za Google Zemljevide](https://maps.google.com/help/terms_maps/) in [Googlov pravilnik o zasebnosti](https://policies.google.com/privacy).
 
 ---
 

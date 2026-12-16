@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "कागजात",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "डेलिभरी",
+      "many": "no"
     }
   }
 }

@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · còn trống {free}",
     "windowShort": "{start}–{end} · {cat} · còn trống {free}, cần {share}",
     "kitchen": "Bếp của bạn nấu tối đa {cap} món cùng lúc. Từ {start} đến {end}, bếp đã đang nấu {existing} món, và đơn này cần thêm {add} món.",
-    "beforeOpen": "{cat} cho {slot} sẽ phải bắt đầu nấu trước khi sự kiện của bạn mở."
+    "beforeOpen": "{cat} cho {slot} sẽ phải bắt đầu nấu trước khi sự kiện của bạn mở.",
+    "tooSoon": "Đã quá muộn để bắt đầu nấu {cat} cho {slot}."
   }
 }

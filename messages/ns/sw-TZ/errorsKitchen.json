@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Ongeza jina la tukio} times {Ongeza muda wa kuanza na wa kumalizika} end {Muda wa kumalizika lazima uwe baada ya muda wa kuanza} van {Chagua gari} date {Matukio yanayotengenezwa hapa ni ya leo tu} other {Angalia taarifa za tukio}}",
   "event_overlaps": "Tukio hili linagongana na tukio lingine la leo.",
   "order_finished_edit": "Oda hii imeshafungwa, kwa hiyo haiwezi kubadilishwa.",
-  "order_finished_cancel": "Oda hii imeshafungwa, kwa hiyo haiwezi kughairiwa."
+  "order_finished_cancel": "Oda hii imeshafungwa, kwa hiyo haiwezi kughairiwa.",
+  "deal_pick_invalid": "Baadhi ya machaguo ya {deal} hayapatikani. Chagua tena.",
+  "delivery_unavailable": "Usafirishaji haujawashwa kwa tukio hili.",
+  "delivery_window_full": "Nusu saa hiyo imejaa kwa usafirishaji. Chagua muda mwingine.",
+  "delivery_details": "Ongeza jina, namba ya simu na anwani, kisha kagua postikodi.",
+  "delivery_no_time": "Hakuna muda wa usafirishaji uliobaki kwenye tukio hili. Chagua muda.",
+  "delivery_outside_address": "Anwani hii iko nje ya eneo lako la usafirishaji. Weka alama kwenye “Safirisha hata hivyo” ili kupokea oda.",
+  "delivery_address_not_found": "Anwani haijapatikana. Ikague, au weka alama kwenye “Safirisha hata hivyo” ili kupokea oda."
 }

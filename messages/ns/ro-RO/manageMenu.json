@@ -25,7 +25,8 @@
     "chooseCategory": "Alegeți o categorie",
     "itemAdded": "Produs adăugat",
     "itemRemoved": "Produs eliminat",
-    "categoryOrderUpdated": "Ordinea categoriilor a fost actualizată"
+    "categoryOrderUpdated": "Ordinea categoriilor a fost actualizată",
+    "itemOrderUpdated": "Ordinea produselor a fost actualizată"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# produs nu este vizibil} few {# produse nu sunt vizibile} other {# de produse nu sunt vizibile}} pentru clienți",

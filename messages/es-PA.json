@@ -561,5 +561,15 @@
     "does": {
       "cardMachine": "POS"
     }
+  },
+  "delivery": {
+    "flat": "Apartamento o edificio",
+    "gbFlat": "Apartamento, edificio u otro",
+    "phone": {
+      "flat": "Apartamento — opcional"
+    },
+    "settings": {
+      "cardWarning": "El envío a domicilio en línea necesita pagos con tarjeta. Mientras tanto, el envío a domicilio es solo para pedidos por teléfono."
+    }
   }
 }

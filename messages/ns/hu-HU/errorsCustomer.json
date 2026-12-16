@@ -34,5 +34,16 @@
   "order_not_placed": "Sajnáljuk — nem tudtuk leadni a rendelését. Nem vontunk le pénzt.",
   "truck_not_taking_orders": "Ez a food truck már nem fogad rendeléseket. Nem vontunk le pénzt.",
   "category_closed_paying": "Sajnáljuk — amíg Ön fizetett, bezárt: {category}, így nem tudtuk leadni a rendelését. Nem vontunk le pénzt.",
-  "pay_at_hatch_unavailable": "Ez a food truck jelenleg nem fogad online „Fizetés átvételkor” rendeléseket. Kérjük, fizessen kártyával."
+  "pay_at_hatch_unavailable": "Ez a food truck jelenleg nem fogad online „Fizetés átvételkor” rendeléseket. Kérjük, fizessen kártyával.",
+  "deal_pick_invalid": "{deal}: néhány lehetőség nem érhető el. Kérjük, válasszon újra.",
+  "delivery_unavailable": "Ehhez a rendeléshez nem érhető el kiszállítás. Átvételre rendelhet.",
+  "delivery_outside": "Sajnáljuk, erre az irányítószámra nem szállítunk ki: {postcode}.",
+  "delivery_not_found": "Nem találjuk ezt az irányítószámot.",
+  "delivery_lookup_down": "Most nem tudjuk ellenőrizni az irányítószámokat. Próbálja újra kicsit később.",
+  "delivery_minimum": "Kiszállításhoz még {amount} hiányzik",
+  "delivery_window_full": "Ez a kiszállítási időpont már betelt. Válasszon másik időpontot.",
+  "delivery_details": "Kérjük, adja meg a címét és a telefonszámát.",
+  "delivery_outside_address": "Sajnáljuk, erre a címre nem szállítunk ki.",
+  "delivery_address_not_found": "Nem találjuk ezt a címet. Ellenőrizze, és próbálja újra.",
+  "delivery_lookup_down_address": "Most nem tudjuk ellenőrizni a címeket. Próbálja újra kicsit később."
 }

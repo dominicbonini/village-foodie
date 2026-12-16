@@ -40,5 +40,18 @@
   "save": "حفظ وجبة الكومبو",
   "emptyBody": "يمكنك إنشاء وجبة كومبو مثل «وجبة الغداء — أي بيتزا + مشروب + صلصة مقابل {price}»",
   "manualHelp": "لن تظهر وجبة الكومبو هذه في الفعاليات ما لم تُفعَّل من تبويب جدول المواقع.",
-  "saving": "جارٍ الحفظ…"
+  "saving": "جارٍ الحفظ…",
+  "howMany": "الكمية",
+  "slotPanelTitle": "الخانة {n} – ماذا يمكن للعملاء أن يختاروا؟",
+  "slotPanelHelp": "يمكن تحديد فئة كاملة، أو فتحها لاختيار فئات فرعية أو أصناف مفردة.",
+  "all": "الكل",
+  "showsAs": "تظهر كالتالي: {label}",
+  "done": "تم",
+  "summary": "{n, plural, zero {يختار العملاء {count} صنف: {parts}} one {يختار العملاء {count} صنف: {parts}} two {يختار العملاء {count} صنفين: {parts}} few {يختار العملاء {count} أصناف: {parts}} many {يختار العملاء {count} صنفًا: {parts}} other {يختار العملاء {count} صنف: {parts}}}",
+  "summaryIncluded": "{n, plural, zero {يختار العملاء {count} صنف، والمشمول {inc}: {parts} · مشمول: {included}} one {يختار العملاء {count} صنف، والمشمول {inc}: {parts} · مشمول: {included}} two {يختار العملاء {count} صنفين، والمشمول {inc}: {parts} · مشمول: {included}} few {يختار العملاء {count} أصناف، والمشمول {inc}: {parts} · مشمول: {included}} many {يختار العملاء {count} صنفًا، والمشمول {inc}: {parts} · مشمول: {included}} other {يختار العملاء {count} صنف، والمشمول {inc}: {parts} · مشمول: {included}}}",
+  "summaryAllIncluded": "{n, plural, zero {تشمل الوجبة {count} صنف: {included}} one {تشمل الوجبة {count} صنف: {included}} two {تشمل الوجبة {count} صنفين: {included}} few {تشمل الوجبة {count} أصناف: {included}} many {تشمل الوجبة {count} صنفًا: {included}} other {تشمل الوجبة {count} صنف: {included}}}",
+  "items": "{n, plural, zero {{count} صنف} one {{count} صنف} two {{count} صنفان} few {{count} أصناف} many {{count} صنفًا} other {{count} صنف}}",
+  "close": "إغلاق",
+  "fewer": "إنقاص",
+  "more": "زيادة"
 }

@@ -272,5 +272,11 @@
     "more": {
       "profitText": "See what you made at each site. Reports ready for your accountant."
     }
+  },
+  "delivery": {
+    "flat": "Unit or building",
+    "phone": {
+      "flat": "Unit — optional"
+    }
   }
 }

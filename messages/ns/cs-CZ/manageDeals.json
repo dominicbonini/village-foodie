@@ -40,5 +40,18 @@
   "save": "Uložit menu",
   "emptyBody": "Vytvořte zvýhodněné menu, např. „Polední menu — libovolná pizza + nápoj + dip za {price}“",
   "manualHelp": "Toto menu se u akcí nezobrazí, dokud ho nezapnete na kartě Rozpis.",
-  "saving": "Ukládání…"
+  "saving": "Ukládání…",
+  "howMany": "Počet",
+  "slotPanelTitle": "Pozice {n} — co si zákazníci mohou vybrat?",
+  "slotPanelHelp": "Zaškrtněte celou kategorii, nebo ji otevřete a vyberte podkategorie či jednotlivé položky.",
+  "all": "všechny",
+  "showsAs": "Zobrazí se jako: {label}",
+  "done": "Hotovo",
+  "summary": "{n, plural, one {Zákazníci si vyberou {count} položku: {parts}} few {Zákazníci si vyberou {count} položky: {parts}} other {Zákazníci si vyberou {count} položek: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Zákazníci si vyberou {count} položku a {inc} mají v ceně: {parts} · {included} v ceně} few {Zákazníci si vyberou {count} položky a {inc} mají v ceně: {parts} · {included} v ceně} other {Zákazníci si vyberou {count} položek a {inc} mají v ceně: {parts} · {included} v ceně}}",
+  "summaryAllIncluded": "{n, plural, one {Zákazníci mají v ceně {count} položku: {included}} few {Zákazníci mají v ceně {count} položky: {included}} other {Zákazníci mají v ceně {count} položek: {included}}}",
+  "items": "{n, plural, one {{count} položka} few {{count} položky} other {{count} položek}}",
+  "close": "Zavřít",
+  "fewer": "Méně",
+  "more": "Více"
 }

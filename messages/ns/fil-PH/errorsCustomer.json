@@ -34,5 +34,16 @@
   "order_not_placed": "Pasensya na — hindi namin na-place ang order mo. Walang perang nakuha.",
   "truck_not_taking_orders": "Hindi na tumatanggap ng order ang truck na ito. Walang perang nakuha.",
   "category_closed_paying": "Pasensya na — nagsara ang category habang nagbabayad ka ({category}), kaya hindi namin na-place ang order mo. Walang perang nakuha.",
-  "pay_at_hatch_unavailable": "Hindi tumatanggap ang truck na ito ng online order na Magbayad sa truck ngayon. Magbayad gamit ang card."
+  "pay_at_hatch_unavailable": "Hindi tumatanggap ang truck na ito ng online order na Magbayad sa truck ngayon. Magbayad gamit ang card.",
+  "deal_pick_invalid": "Hindi available ang ilang pinili sa {deal}. Pakipili ulit.",
+  "delivery_unavailable": "Hindi available ang delivery para sa order na ito. Puwede kang mag-order for pick-up.",
+  "delivery_outside": "Pasensya, hindi kami nagde-deliver sa {postcode}.",
+  "delivery_not_found": "Hindi namin mahanap ang postcode na iyan.",
+  "delivery_lookup_down": "Hindi namin ma-check ang mga postcode ngayon. Subukan ulit mamaya.",
+  "delivery_minimum": "Magdagdag ng {amount} pa para sa delivery",
+  "delivery_window_full": "Puno na ang oras ng delivery na iyan. Pumili ng ibang oras.",
+  "delivery_details": "Pakilagay ang address at mobile number mo.",
+  "delivery_outside_address": "Pasensya, hindi kami nagde-deliver sa address na ito.",
+  "delivery_address_not_found": "Hindi namin mahanap ang address na iyan. I-check ito at subukan ulit.",
+  "delivery_lookup_down_address": "Hindi namin ma-check ang mga address ngayon. Subukan ulit mamaya."
 }

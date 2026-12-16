@@ -240,5 +240,11 @@
  "landingNew.strip.devicesLine": "Cell phone, tablet, laptop or card terminal (datáfono)",
  "landingNew.does.cardMachine": "Card terminal (datáfono)",
  "landingNew.does.laptop": "Laptop",
- "landingNew.more.stockText": "Set a quantity. When a dish (plato) sells out, it can no longer be ordered."
+ "landingNew.more.stockText": "Set a quantity. When a dish (plato) sells out, it can no longer be ordered.",
+ "delivery.flat": "Apartment or building",
+ "delivery.driverNote": "Note for the delivery person",
+ "delivery.phone.flat": "Apartment — optional",
+ "delivery.phone.driverNote": "Note for the delivery person",
+ "delivery.settings.cardWarning": "Online home delivery needs card payments. In the meantime, home delivery is only for phone orders.",
+ "delivery.gbFlat": "Apartment, building or other"
 }

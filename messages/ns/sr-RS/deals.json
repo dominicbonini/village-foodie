@@ -13,5 +13,11 @@
   "backButton": "Nazad",
   "cancel": "Otkaži",
   "chooseRequired": "Izaberite obavezne opcije",
-  "apply": "Primeni akciju · {amount}"
+  "apply": "Primeni akciju · {amount}",
+  "slotProgress": "{x} od {n}",
+  "choosePick": "Izaberite {i} od {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Uključeno",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

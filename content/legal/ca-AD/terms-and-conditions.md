@@ -1,4 +1,4 @@
-<!-- translation-of: terms-and-conditions.md sha256:be9cdf1a752bb31e547cea16e0cc35527b94d079dcdae38bde46f83d3474ca75 -->
+<!-- translation-of: terms-and-conditions.md sha256:36e9ffda4dd9b226dca12cdc658d9f07ad3a00518d5b0b1b41378f0068826489 -->
 # Condicions del servei
 
 **Última actualització:** {{LAST_UPDATED}}
@@ -161,6 +161,7 @@ Aquests límits reflecteixen el preu del servei, el fet que hi ha plans disponib
 - No pots copiar el servei, aplicar-hi enginyeria inversa, revendre’l ni oferir-lo amb la teva pròpia marca (white-label), ni utilitzar-lo per crear un producte competidor.
 - Podem utilitzar dades anonimitzades i agregades sobre com s’utilitza el servei per fer-lo funcionar i millorar-lo. Aquestes dades mai no t’identificaran ni a tu ni als teus clients.
 - No utilitzarem el teu nom comercial ni el teu logotip en el nostre màrqueting sense demanar-t’ho abans. Si volem destacar-te, et demanarem permís, i ets lliure de dir que no o de retirar el permís més endavant.
+- HatchGrab utilitza funcions i contingut de Google Maps per comprovar adreces de lliurament fora del Regne Unit. El seu ús està subjecte a les [Condicions del servei de Google Maps](https://maps.google.com/help/terms_maps/) i a la [Política de privadesa de Google](https://policies.google.com/privacy).
 
 ---
 

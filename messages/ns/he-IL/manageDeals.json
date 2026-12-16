@@ -40,5 +40,18 @@
   "save": "שמירת המבצע",
   "emptyBody": "צרו מבצע חבילה כמו “עסקית צהריים — כל פיצה + שתייה + מטבל תמורת {price}”",
   "manualHelp": "המבצע הזה לא יופיע באירועים אלא אם תפעילו אותו בלשונית “לו״ז”.",
-  "saving": "שומרים…"
+  "saving": "שומרים…",
+  "howMany": "כמות",
+  "slotPanelTitle": "משבצת {n} – מה אפשר לבחור?",
+  "slotPanelHelp": "סמנו קטגוריה שלמה, או פתחו אותה כדי לבחור תתי-קטגוריות או פריטים בודדים.",
+  "all": "הכול",
+  "showsAs": "יוצג כך: {label}",
+  "done": "סיום",
+  "summary": "{n, plural, one {הלקוחות בוחרים {count} פריט: {parts}} two {הלקוחות בוחרים {count} פריטים: {parts}} other {הלקוחות בוחרים {count} פריטים: {parts}}}",
+  "summaryIncluded": "{n, plural, one {הלקוחות בוחרים {count} פריט והמבצע כולל עוד {inc}: {parts} · כלול במבצע: {included}} two {הלקוחות בוחרים {count} פריטים והמבצע כולל עוד {inc}: {parts} · כלול במבצע: {included}} other {הלקוחות בוחרים {count} פריטים והמבצע כולל עוד {inc}: {parts} · כלול במבצע: {included}}}",
+  "summaryAllIncluded": "{n, plural, one {המבצע כולל {count} פריט: {included}} two {המבצע כולל {count} פריטים: {included}} other {המבצע כולל {count} פריטים: {included}}}",
+  "items": "{n, plural, one {{count} פריט} two {{count} פריטים} other {{count} פריטים}}",
+  "close": "סגירה",
+  "fewer": "פחות",
+  "more": "עוד"
 }

@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Баримт бичиг",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "Хүргэлт",
+      "many": "no"
     }
   }
 }

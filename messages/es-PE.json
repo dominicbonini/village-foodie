@@ -772,5 +772,17 @@
       "dealsText": "Agrupa platos en combos y ofrece extras al pagar.",
       "stockText": "Fija una cantidad. Cuando un plato se agota, ya no se puede pedir."
     }
+  },
+  "delivery": {
+    "pickup": "Recojo",
+    "sheetTitle": "Recojo o a domicilio",
+    "phone": {
+      "pickup": "Recojo"
+    },
+    "settings": {
+      "switchHelp": "Deja que los clientes elijan envío a domicilio además de recojo.",
+      "freeFromHelp": "Pedidos de comida de este monto o más. Déjalo vacío para cobrar siempre el envío.",
+      "eventOffPickup": "Desactivado en este evento. El recojo sigue abierto."
+    }
   }
 }

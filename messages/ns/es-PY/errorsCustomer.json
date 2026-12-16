@@ -14,5 +14,13 @@
   "busy_retry": "Estamos gestionando muchos pedidos en este momento — volvé a intentarlo",
   "try_again": "Algo ha fallado. Volvé a intentarlo.",
   "cancel_window_passed": "{n, plural, one {Los pedidos ya no se pueden cancelar a menos de {count} minuto del retiro} other {Los pedidos ya no se pueden cancelar a menos de {count} minutos del retiro}}",
-  "pay_at_hatch_unavailable": "Ahora mismo este food truck no acepta pedidos online con Pago al retirar. Pagá con tarjeta."
+  "pay_at_hatch_unavailable": "Ahora mismo este food truck no acepta pedidos online con Pago al retirar. Pagá con tarjeta.",
+  "deal_pick_invalid": "Algunas opciones de {deal} no están disponibles. Volvé a elegir, por favor.",
+  "delivery_unavailable": "El envío a domicilio no está disponible para este pedido. Podés pedir para retirar.",
+  "delivery_lookup_down": "Ahora mismo no podemos comprobar los códigos postales. Intentalo de nuevo en un rato.",
+  "delivery_minimum": "Agregá {amount} más para el envío a domicilio",
+  "delivery_window_full": "Ese horario de entrega está completo. Elegí otro horario.",
+  "delivery_details": "Completá tu dirección y tu teléfono.",
+  "delivery_address_not_found": "No hemos encontrado esa dirección. Comprobala e intentalo de nuevo.",
+  "delivery_lookup_down_address": "Ahora mismo no podemos comprobar direcciones. Intentalo de nuevo en un rato."
 }

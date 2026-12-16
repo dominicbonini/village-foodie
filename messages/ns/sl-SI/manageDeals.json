@@ -40,5 +40,18 @@
   "save": "Shrani ponudbo",
   "emptyBody": "Ustvarite paketno ponudbo, na primer „Meni za kosilo — poljubna pica + pijača + omaka za {price}“",
   "manualHelp": "Ta ponudba ne bo prikazana na dogodkih, dokler je ne vklopite v zavihku Urnik.",
-  "saving": "Shranjevanje …"
+  "saving": "Shranjevanje …",
+  "howMany": "Količina",
+  "slotPanelTitle": "Mesto {n} – kaj lahko izberejo?",
+  "slotPanelHelp": "Označite celo kategorijo ali jo odprite in izberite podkategorije ali posamezne artikle.",
+  "all": "vse",
+  "showsAs": "Prikazano kot: {label}",
+  "done": "Končano",
+  "summary": "{n, plural, one {Stranke izberejo {count} artikel: {parts}} two {Stranke izberejo {count} artikla: {parts}} few {Stranke izberejo {count} artikle: {parts}} other {Stranke izberejo {count} artiklov: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Stranke izberejo {count} artikel, {inc} pa imajo v ceni: {parts} · {included} v ceni} two {Stranke izberejo {count} artikla, {inc} pa imajo v ceni: {parts} · {included} v ceni} few {Stranke izberejo {count} artikle, {inc} pa imajo v ceni: {parts} · {included} v ceni} other {Stranke izberejo {count} artiklov, {inc} pa imajo v ceni: {parts} · {included} v ceni}}",
+  "summaryAllIncluded": "{n, plural, one {Stranke imajo v ceni {count} artikel: {included}} two {Stranke imajo v ceni {count} artikla: {included}} few {Stranke imajo v ceni {count} artikle: {included}} other {Stranke imajo v ceni {count} artiklov: {included}}}",
+  "items": "{n, plural, one {{count} artikel} two {{count} artikla} few {{count} artikli} other {{count} artiklov}}",
+  "close": "Zapri",
+  "fewer": "Manj",
+  "more": "Več"
 }

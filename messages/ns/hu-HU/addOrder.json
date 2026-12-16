@@ -98,6 +98,7 @@
     "windowFree": "{start}–{end} · {cat} · {free} szabad",
     "windowShort": "{start}–{end} · {cat} · {free} szabad, kell: {share}",
     "kitchen": "Az Ön konyhája egyszerre legfeljebb {cap} tételt készít. {start} és {end} között már {existing} készül, és ennek a rendelésnek még {add} kellene.",
-    "beforeOpen": "{cat}: ehhez az idősávhoz ({slot}) a főzést az esemény nyitása előtt kellene elkezdeni."
+    "beforeOpen": "{cat}: ehhez az idősávhoz ({slot}) a főzést az esemény nyitása előtt kellene elkezdeni.",
+    "tooSoon": "{cat}: ehhez az idősávhoz ({slot}) már túl késő elkezdeni a főzést."
   }
 }

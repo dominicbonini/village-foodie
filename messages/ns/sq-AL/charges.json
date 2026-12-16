@@ -15,5 +15,6 @@
     "companyNumber": "Nr. i kompanisë",
     "registrationNumber": "Nr. i regjistrimit",
     "taxNumber": "Nr. {label}"
-  }
+  },
+  "delivery": "Tarifa e dorëzimit"
 }

@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Afegeix un nom per a l’esdeveniment} times {Afegeix una hora d’inici i una de final} end {L’hora de final ha de ser posterior a la d’inici} van {Tria un vehicle} date {Els esdeveniments que es creen aquí només són per a avui} other {Revisa els detalls de l’esdeveniment}}",
   "event_overlaps": "Se solapa amb un altre esdeveniment d’avui.",
   "order_finished_edit": "Aquesta comanda està finalitzada, així que no es pot modificar.",
-  "order_finished_cancel": "Aquesta comanda està finalitzada, així que no es pot cancel·lar."
+  "order_finished_cancel": "Aquesta comanda està finalitzada, així que no es pot cancel·lar.",
+  "deal_pick_invalid": "{deal}: algunes opcions no estan disponibles. Torna a triar.",
+  "delivery_unavailable": "L’enviament a domicili no està activat en aquest esdeveniment.",
+  "delivery_window_full": "Aquesta mitja hora és completa per a lliuraments. Tria una altra hora.",
+  "delivery_details": "Afegeix el nom, el número de telèfon i l’adreça, i comprova el codi postal.",
+  "delivery_no_time": "No queda cap hora de lliurament en aquest esdeveniment. Tria una hora.",
+  "delivery_outside_address": "Aquesta adreça és fora de la teva zona de lliurament. Marca «Lliura igualment» per acceptar la comanda.",
+  "delivery_address_not_found": "No s’ha trobat l’adreça. Comprova-la o marca «Lliura igualment» per acceptar la comanda."
 }

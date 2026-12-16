@@ -15,5 +15,6 @@
     "companyNumber": "公司編號",
     "registrationNumber": "登記號碼",
     "taxNumber": "{label}號碼"
-  }
+  },
+  "delivery": "送遞費"
 }

@@ -586,7 +586,8 @@
       "companyNumber": "Bedrijfsnr.",
       "registrationNumber": "Registratienr.",
       "taxNumber": "{label}-nr."
-    }
+    },
+    "delivery": "Bezorgkosten"
   },
   "menuBadges": {
     "soldOut": "uitverkocht",
@@ -701,7 +702,18 @@
     "order_not_placed": "Sorry — we konden je bestelling niet plaatsen. Er is geen geld afgeschreven.",
     "truck_not_taking_orders": "Deze foodtruck neemt geen bestellingen meer aan. Er is geen geld afgeschreven.",
     "category_closed_paying": "Sorry — {category} ging dicht terwijl je aan het betalen was, dus we konden je bestelling niet plaatsen. Er is geen geld afgeschreven.",
-    "pay_at_hatch_unavailable": "Deze foodtruck neemt op dit moment geen online bestellingen met Betalen bij afhalen aan. Betaal met je kaart."
+    "pay_at_hatch_unavailable": "Deze foodtruck neemt op dit moment geen online bestellingen met Betalen bij afhalen aan. Betaal met je kaart.",
+    "deal_pick_invalid": "Sommige keuzes voor {deal} zijn niet beschikbaar. Kies opnieuw.",
+    "delivery_unavailable": "Bezorgen is niet mogelijk voor deze bestelling. Je kunt bestellen om af te halen.",
+    "delivery_outside": "Sorry, we bezorgen niet in {postcode}.",
+    "delivery_not_found": "We konden die postcode niet vinden.",
+    "delivery_lookup_down": "We kunnen postcodes nu niet controleren. Probeer het zo opnieuw.",
+    "delivery_minimum": "Voeg nog {amount} toe voor bezorging",
+    "delivery_window_full": "Die bezorgtijd is vol. Kies een andere tijd.",
+    "delivery_details": "Vul je adres en telefoonnummer in.",
+    "delivery_outside_address": "Sorry, we bezorgen niet op dit adres.",
+    "delivery_address_not_found": "We konden dat adres niet vinden. Controleer het en probeer het opnieuw.",
+    "delivery_lookup_down_address": "We kunnen adressen nu niet controleren. Probeer het zo opnieuw."
   },
   "deals": {
     "back": "← Terug",
@@ -718,7 +730,13 @@
     "backButton": "Terug",
     "cancel": "Annuleren",
     "chooseRequired": "Verplichte opties kiezen",
-    "apply": "Combideal toepassen · {amount}"
+    "apply": "Combideal toepassen · {amount}",
+    "slotProgress": "{x} van {n}",
+    "choosePick": "Kies {i} van {n}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "Inbegrepen",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "Hoi 👋",
@@ -1016,7 +1034,14 @@
     "event_details_invalid": "{reason, select, name {Vul een naam voor het evenement in} times {Vul een begin- en eindtijd in} end {De eindtijd moet na het begin liggen} van {Kies een wagen} date {Evenementen die je hier maakt zijn alleen voor vandaag} other {Controleer de gegevens van het evenement}}",
     "event_overlaps": "Dit overlapt vandaag met een ander evenement.",
     "order_finished_edit": "Deze bestelling is afgerond, dus je kunt hem niet meer wijzigen.",
-    "order_finished_cancel": "Deze bestelling is afgerond, dus je kunt hem niet meer annuleren."
+    "order_finished_cancel": "Deze bestelling is afgerond, dus je kunt hem niet meer annuleren.",
+    "deal_pick_invalid": "Sommige keuzes voor {deal} zijn niet beschikbaar. Kies opnieuw.",
+    "delivery_unavailable": "Bezorgen staat niet aan voor dit evenement.",
+    "delivery_window_full": "Dat halfuur zit vol met bezorgingen. Kies een andere tijd.",
+    "delivery_details": "Vul naam, telefoonnummer en adres in en controleer de postcode.",
+    "delivery_no_time": "Er is geen bezorgtijd meer vrij bij dit evenement. Kies een tijd.",
+    "delivery_outside_address": "Dit adres ligt buiten je bezorggebied. Vink ‘Toch bezorgen’ aan om de bestelling aan te nemen.",
+    "delivery_address_not_found": "Adres niet gevonden. Controleer het, of vink ‘Toch bezorgen’ aan om de bestelling aan te nemen."
   },
   "kitchenModals": {
     "close": "Sluiten",
@@ -1779,7 +1804,8 @@
       "windowFree": "{start}–{end} · {cat} · {free} vrij",
       "windowShort": "{start}–{end} · {cat} · {free} vrij, nodig: {share}",
       "kitchen": "Je keuken bereidt maximaal {cap} items tegelijk. Tussen {start} en {end} worden er al {existing} bereid, en deze bestelling heeft er nog {add} nodig.",
-      "beforeOpen": "{cat} voor {slot} zou al bereid moeten worden voordat je evenement opent."
+      "beforeOpen": "{cat} voor {slot} zou al bereid moeten worden voordat je evenement opent.",
+      "tooSoon": "Het is te laat om nog met de bereiding van {cat} voor {slot} te beginnen."
     }
   },
   "emailOperator": {
@@ -2763,7 +2789,20 @@
     "save": "Combideal opslaan",
     "emptyBody": "Maak een combideal zoals ‘Lunchdeal — pizza naar keuze + drankje + dip voor {price}’",
     "manualHelp": "Deze combideal verschijnt alleen bij evenementen als je hem aanzet op het tabblad Planning.",
-    "saving": "Opslaan…"
+    "saving": "Opslaan…",
+    "howMany": "Aantal",
+    "slotPanelTitle": "Onderdeel {n} — wat kunnen ze kiezen?",
+    "slotPanelHelp": "Vink een hele categorie aan, of open hem om subcategorieën of losse items te kiezen.",
+    "all": "alle",
+    "showsAs": "Wordt weergegeven als: {label}",
+    "done": "Klaar",
+    "summary": "{n, plural, one {Klanten kiezen {count} item: {parts}} other {Klanten kiezen {count} items: {parts}}}",
+    "summaryIncluded": "{n, plural, one {Klanten kiezen {count} item, plus {inc} inbegrepen: {parts} · {included} inbegrepen} other {Klanten kiezen {count} items, plus {inc} inbegrepen: {parts} · {included} inbegrepen}}",
+    "summaryAllIncluded": "{n, plural, one {Klanten krijgen {count} item inbegrepen: {included}} other {Klanten krijgen {count} items inbegrepen: {included}}}",
+    "items": "{n, plural, one {{count} item} other {{count} items}}",
+    "close": "Sluiten",
+    "fewer": "Minder",
+    "more": "Meer"
   },
   "eventTypes": {
     "title": "Soorten evenementen",
@@ -2923,7 +2962,8 @@
       "chooseCategory": "Kies een categorie",
       "itemAdded": "Item toegevoegd",
       "itemRemoved": "Item verwijderd",
-      "categoryOrderUpdated": "Volgorde van categorieën bijgewerkt"
+      "categoryOrderUpdated": "Volgorde van categorieën bijgewerkt",
+      "itemOrderUpdated": "Volgorde van items bijgewerkt"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# item is} other {# items zijn}} niet zichtbaar voor klanten",
@@ -6219,6 +6259,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "Digitale spaarkaarten"
+      },
+      "delivery": {
+        "name": "Bezorgbestellingen"
       }
     },
     "cardRegionOnline": "standaard {region}",
@@ -6404,6 +6447,10 @@
       "paperwork": {
         "name": "Documenten",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "Bezorgen",
+        "many": "no"
       }
     }
   },
@@ -6544,7 +6591,8 @@
       "whatsapp_auto_replies": "Automatische antwoorden op WhatsApp-vragen over je menukaart en planning.",
       "messenger_instagram_replies": "Net als de automatische antwoorden via WhatsApp, maar voor vragen via Messenger en Instagram.",
       "sms_order_alerts": "Stuur klanten automatisch een sms als hun bestelling klaar is.",
-      "loyalty_stamp_cards": "Beloon vaste klanten met digitale spaarkaarten — stempels sparen en inwisselen gaat automatisch."
+      "loyalty_stamp_cards": "Beloon vaste klanten met digitale spaarkaarten — stempels sparen en inwisselen gaat automatisch.",
+      "delivery": "Bezorg bij klanten in de buurt. Jij kiest de afstand, de bezorgkosten en de minimale bestelling."
     },
     "metaTitle": "Abonnementen & functies vergeleken — HatchGrab {country}"
   },
@@ -7820,6 +7868,198 @@
     },
     "testimonial": {
       "quoted": "‘{quote}’"
+    }
+  },
+  "delivery": {
+    "pickup": "Afhalen",
+    "orDelivery": "of bezorgen",
+    "delivery": "Bezorgen",
+    "sheetTitle": "Afhalen of bezorgen",
+    "yourPostcode": "Je postcode",
+    "check": "Controleren",
+    "checking": "Controleren…",
+    "done": "Gereed",
+    "available": "✓ Bezorging mogelijk",
+    "feeFreeFrom": "{fee} bezorgkosten · gratis vanaf {freeFrom}",
+    "fee": "{fee} bezorgkosten",
+    "freeDelivery": "Gratis bezorging",
+    "minimum": "Minimale bestelling {amount}",
+    "cardPayment": "Kaartbetaling",
+    "outside": "Sorry, we bezorgen niet in {postcode}.",
+    "pickupInstead": "Bestel liever om af te halen",
+    "notFound": "We konden die postcode niet vinden.",
+    "unavailable": "We kunnen postcodes nu niet controleren. Probeer het zo opnieuw.",
+    "noDeliveryToday": "Vandaag geen bezorging.",
+    "addForMinimum": "Voeg nog {amount} toe voor bezorging",
+    "addForFree": "Voeg nog {amount} toe voor gratis bezorging",
+    "switchToDelivery": "Overstappen op bezorgen",
+    "food": "Eten",
+    "free": "Gratis",
+    "total": "Totaal",
+    "deliveryTime": "Bezorgtijd",
+    "asap": "Zo snel mogelijk",
+    "around": "Rond {time}",
+    "chooseTime": "Kies een tijd",
+    "orLater": "{time} of later",
+    "deliveryAddress": "Bezorgadres",
+    "change": "Wijzigen",
+    "street": "Straat en huisnummer",
+    "gbStreet": "Straat en huisnaam of -nummer",
+    "flat": "Appartement of gebouw",
+    "gbFlat": "Appartement, gebouw of anders",
+    "optional": "optioneel",
+    "town": "Plaats",
+    "driverNote": "Opmerking voor de bezorger",
+    "driverNotePlaceholder": "bijv. Bel aan bij de zijdeur",
+    "phone": {
+      "pickup": "Afhalen",
+      "delivery": "Bezorgen",
+      "feeRow": "Bezorging {fee}",
+      "feeFree": "Bezorging gratis",
+      "phone": "Telefoonnummer",
+      "postcode": "Postcode",
+      "check": "Controleren",
+      "inArea": "✓ In je bezorggebied · {distance}",
+      "outside": "{distance} – buiten je gebied van {radius}",
+      "deliverAnyway": "Toch bezorgen",
+      "notFound": "Postcode niet gevonden – controleer hem",
+      "lookupDown": "Kon de postcode niet controleren",
+      "street": "Straat en huisnummer",
+      "flat": "Appartement — optioneel",
+      "town": "Plaats",
+      "driverNote": "Opmerking voor de bezorger",
+      "addEmailNotes": "+ E-mail / opmerkingen toevoegen",
+      "readyLine": "⚡ ~{n} min · bezorging rond {time}",
+      "windowFull": "Vol",
+      "name": "Naam klant",
+      "windowFullTitle": "Bezorghalfuur om {time} is vol",
+      "windowFullLine": "{n, plural, one {# bezorging staat} other {# bezorgingen staan}} al gepland in dit halfuur.",
+      "windowFullConfirm": "Het bezorghalfuur om {time} is vol. Toch verplaatsen?",
+      "notFoundBy": {
+        "postcode": "Postcode niet gevonden – controleer hem",
+        "eircode": "Eircode niet gevonden – controleer hem",
+        "zip": "ZIP-code niet gevonden – controleer hem",
+        "postalCode": "Postcode niet gevonden – controleer hem"
+      },
+      "lookupDownBy": {
+        "postcode": "Kon de postcode niet controleren",
+        "eircode": "Kon de Eircode niet controleren",
+        "zip": "Kon de ZIP-code niet controleren",
+        "postalCode": "Kon de postcode niet controleren"
+      },
+      "addressNotFound": "Adres niet gevonden – controleer het",
+      "addressLookupDown": "Kon het adres niet controleren",
+      "details": "Bezorggegevens",
+      "detailsPrompt": "Bezorggegevens…",
+      "deliveringAnyway": "Wordt toch bezorgd",
+      "phoneOrder": "telefonische bestelling",
+      "edited": "aangepast",
+      "addressHeading": "Adres",
+      "customerHeading": "Klant",
+      "detailsMissing": "Gegevens ontbreken"
+    },
+    "payTotal": "{total} betalen",
+    "tag": "BEZORGEN",
+    "onItsWay": "Onderweg",
+    "onItsWayLine": "Je bestelling is onderweg!",
+    "deliveringTo": "BEZORGEN AAN",
+    "fullTime": "Vol",
+    "settings": {
+      "title": "Bezorgen",
+      "switch": "Bezorgen",
+      "switchHelp": "Laat klanten naast afhalen ook bezorgen kiezen.",
+      "distance": "Bezorgafstand",
+      "unit": "{unit, select, km {km} other {mijl}}",
+      "distanceHelp": "In een rechte lijn vanaf de plek waar je staat. Rijden is meestal iets verder.",
+      "charge": "Bezorgkosten",
+      "chargeHelp": "Vul 0 in voor gratis bezorging.",
+      "phoneChargeQ": "Andere bezorgkosten voor telefonische bestellingen?",
+      "phoneChargeQHelp": "Voor bestellingen die je opneemt via ‘Bestelling’.",
+      "phoneCharge": "Bezorgkosten telefonische bestelling",
+      "phoneChargeHelp": "Vul 0 in voor gratis.",
+      "freeFrom": "Gratis bezorging vanaf",
+      "freeFromHelp": "Bestellingen met minstens dit bedrag aan eten. Laat leeg om altijd kosten te rekenen.",
+      "minimum": "Minimale bestelling",
+      "minimumHelp": "Totaal voor eten vóór de bezorgkosten. Laat leeg voor geen minimum.",
+      "takes": "Bezorgen duurt ongeveer",
+      "mins": "{n} min",
+      "takesHelp": "Wordt bij je keukentijd opgeteld om de bezorgtijd te bepalen.",
+      "maxPer30": "Maximaal aantal bezorgingen per 30 minuten",
+      "maxPer30Help": "Geteld per halfuur (18:00, 18:30…), telefonische bestellingen inbegrepen. Volle halfuren worden niet aangeboden. Laat leeg voor geen limiet.",
+      "cardWarning": "Online bezorgen vraagt om kaartbetalingen. Tot die tijd is bezorgen alleen voor telefonische bestellingen.",
+      "setUpCard": "Kaartbetalingen instellen",
+      "turnOffConfirm": "Je hebt nog {n} openstaande bezorgbestellingen. Toch uitzetten?",
+      "turnOff": "Uitzetten",
+      "cancel": "Annuleren",
+      "save": "Opslaan",
+      "saved": "Opgeslagen",
+      "saveFailed": "Opslaan mislukt. Probeer het opnieuw.",
+      "invalid": "Controleer deze waarde.",
+      "eventOn": "Aan voor dit evenement",
+      "eventOff": "Uit voor dit evenement",
+      "eventOffPickup": "Uit voor dit evenement. Afhalen blijft open.",
+      "stillOpen": "{n} bezorgbestellingen staan nog open – die lopen gewoon door.",
+      "notInCountryYet": "Bezorgen is nog niet beschikbaar in jouw land."
+    },
+    "card": {
+      "word": "BEZORGEN",
+      "arrives": "komt ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "buiten gebied",
+      "notChecked": "niet gecontroleerd",
+      "distance": "{unit, select, km {{n} km} other {{n} mijl}}",
+      "deliverTo": "BEZORGEN AAN",
+      "outForDelivery": "Onderweg voor bezorging",
+      "outToast": "Bestelling #{id} {paidToo, select, yes {betaald en onderweg} other {onderweg}}",
+      "undoneNotOut": "Ongedaan — niet onderweg",
+      "markPaidAndOut": "Markeer betaald & onderweg",
+      "cashAndOut": "Contant & onderweg",
+      "cardAndOut": "Pin & onderweg"
+    },
+    "ticket": {
+      "banner": "BEZORGEN",
+      "readyDeliver": "Klaar {ready} - Bezorgen ~{time}",
+      "note": "OPMERKING: {note}",
+      "tel": "Tel. {phone}"
+    },
+    "email": {
+      "tag": "BEZORGEN",
+      "around": "Rond {time}",
+      "deliveringTo": "Bezorging aan {address}",
+      "onItsWaySubject": "Bestelling #{id} is onderweg — {truck}",
+      "onItsWayHeading": "Je bestelling is onderweg!",
+      "onItsWayTo": "Naar {address}.",
+      "viewOrder": "Bestelling bekijken",
+      "operatorTag": "BEZORGEN",
+      "operatorTo": "Bezorgen aan: {address}",
+      "operatorNote": "Opmerking: {note}",
+      "operatorTime": "Klaar {ready} · Bezorgen ~{time}"
+    },
+    "timeChosen": "✓ Bezorgtijd: {time}",
+    "yourPostal": {
+      "postcode": "Je postcode",
+      "eircode": "Je Eircode",
+      "zip": "Je ZIP-code",
+      "postalCode": "Je postcode"
+    },
+    "yourAddress": "Je adres",
+    "notFoundBy": {
+      "postcode": "We konden die postcode niet vinden.",
+      "eircode": "We konden die Eircode niet vinden.",
+      "zip": "We konden die ZIP-code niet vinden.",
+      "postalCode": "We konden die postcode niet vinden."
+    },
+    "notFoundAddress": "We konden dat adres niet vinden. Controleer het en probeer het opnieuw.",
+    "unavailableAddress": "We kunnen adressen nu niet controleren. Probeer het zo opnieuw.",
+    "outsideAddress": "Sorry, we bezorgen niet op dit adres.",
+    "addressInside": "✓ We bezorgen op dit adres.",
+    "townLabel": {
+      "area": "Plaats",
+      "townOrArea": "Plaats of regio",
+      "city": "Stad",
+      "suburb": "Wijk",
+      "townOrCity": "Plaats",
+      "district": "District"
     }
   }
 }

@@ -15,5 +15,6 @@
     "companyNumber": "Br. tvrtke",
     "registrationNumber": "Reg. br.",
     "taxNumber": "{label} br."
-  }
+  },
+  "delivery": "Naknada za dostavu"
 }

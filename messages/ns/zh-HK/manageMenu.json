@@ -25,7 +25,8 @@
     "chooseCategory": "請選擇類別",
     "itemAdded": "已加入食品",
     "itemRemoved": "已移除食品",
-    "categoryOrderUpdated": "已更新類別次序"
+    "categoryOrderUpdated": "已更新類別次序",
+    "itemOrderUpdated": "已更新食品次序"
   },
   "hiddenNotice": {
     "title": "{count, plural, other {# 項食品}}未向顧客顯示",

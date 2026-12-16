@@ -40,5 +40,18 @@
   "save": "Menü speichern",
   "emptyBody": "Erstellen Sie ein Spar-Menü wie „Mittagsmenü – beliebige Pizza + Getränk + Dip für {price}“",
   "manualHelp": "Dieses Menü erscheint nur bei Events, wenn Sie es im Tab „Termine“ aktivieren.",
-  "saving": "Wird gespeichert…"
+  "saving": "Wird gespeichert…",
+  "howMany": "Anzahl",
+  "slotPanelTitle": "Bestandteil {n} – was steht zur Auswahl?",
+  "slotPanelHelp": "Wählen Sie eine ganze Kategorie oder öffnen Sie sie, um Unterkategorien oder einzelne Artikel auszuwählen.",
+  "all": "alle",
+  "showsAs": "Anzeige: {label}",
+  "done": "Fertig",
+  "summary": "{n, plural, one {Kunden wählen {count} Artikel: {parts}} other {Kunden wählen {count} Artikel: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Kunden wählen {count} Artikel und erhalten {inc} inklusive: {parts} · {included} inklusive} other {Kunden wählen {count} Artikel und erhalten {inc} inklusive: {parts} · {included} inklusive}}",
+  "summaryAllIncluded": "{n, plural, one {Kunden erhalten {count} Artikel inklusive: {included}} other {Kunden erhalten {count} Artikel inklusive: {included}}}",
+  "items": "{n, plural, one {{count} Artikel} other {{count} Artikel}}",
+  "close": "Schließen",
+  "fewer": "Weniger",
+  "more": "Mehr"
 }

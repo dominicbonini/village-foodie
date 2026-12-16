@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Thẻ tích điểm điện tử"
+    },
+    "delivery": {
+      "name": "Đơn giao hàng"
     }
   },
   "cardRegionOnline": "{region} thông thường",

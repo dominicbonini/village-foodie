@@ -28,5 +28,11 @@
   "not_truck_member": "No sos miembro de ese negocio",
   "choose_group": "Elegí {group} para {item}.",
   "net_address_invalid": "Ingresá la dirección de la impresora como 192.168.1.50 o 192.168.1.50:9100.",
-  "slot_board_not_updated": "Pedido guardado, pero no se ha podido actualizar el panel de capacidad de cocina — comprobá la franja antes de fiarte de él."
+  "slot_board_not_updated": "Pedido guardado, pero no se ha podido actualizar el panel de capacidad de cocina — comprobá la franja antes de fiarte de él.",
+  "deal_pick_invalid": "Algunas opciones de {deal} no están disponibles. Volvé a elegir.",
+  "delivery_window_full": "Esa media hora está completa para entregas. Elegí otro horario.",
+  "delivery_details": "Agregá el nombre, el teléfono y la dirección, y comprobá el código postal.",
+  "delivery_no_time": "No queda ningún horario de entrega en este evento. Elegí un horario.",
+  "delivery_outside_address": "Esta dirección está fuera de tu zona de entrega. Marcá “Entregar igualmente” para aceptar el pedido.",
+  "delivery_address_not_found": "Dirección no encontrada. Comprobala o marcá “Entregar igualmente” para aceptar el pedido."
 }

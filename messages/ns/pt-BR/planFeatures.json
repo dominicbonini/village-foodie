@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Cartão fidelidade digital"
+    },
+    "delivery": {
+      "name": "Pedidos para entrega"
     }
   },
   "cardRegionOnline": "{region}, tarifa padrão",

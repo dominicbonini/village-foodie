@@ -101,6 +101,9 @@
     },
     "loyalty_stamp_cards": {
       "name": "Ψηφιακές κάρτες επιβράβευσης με σφραγίδες"
+    },
+    "delivery": {
+      "name": "Παραγγελίες για παράδοση"
     }
   },
   "cardRegionOnline": "τυπικές {region}",

@@ -40,5 +40,18 @@
   "save": "Desa el menú",
   "emptyBody": "Crea un menú com «Menú de migdia: qualsevol pizza + beguda + salsa per {price}»",
   "manualHelp": "Aquest menú no apareixerà als esdeveniments si no l’actives a la pestanya «Calendari».",
-  "saving": "S’està desant…"
+  "saving": "S’està desant…",
+  "howMany": "Quantitat",
+  "slotPanelTitle": "Apartat {n} – què poden triar els clients?",
+  "slotPanelHelp": "Marca una categoria sencera, o obre-la per triar subcategories o productes concrets.",
+  "all": "totes",
+  "showsAs": "Es mostra com: {label}",
+  "done": "Fet",
+  "summary": "{n, plural, one {Els clients trien {count} producte: {parts}} other {Els clients trien {count} productes: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Els clients trien {count} producte i el menú n’inclou {inc} més: {parts} · Inclòs: {included}} other {Els clients trien {count} productes i el menú n’inclou {inc} més: {parts} · Inclòs: {included}}}",
+  "summaryAllIncluded": "{n, plural, one {El menú inclou {count} producte: {included}} other {El menú inclou {count} productes: {included}}}",
+  "items": "{n, plural, one {{count} producte} other {{count} productes}}",
+  "close": "Tanca",
+  "fewer": "Menys",
+  "more": "Més"
 }

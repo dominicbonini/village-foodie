@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e17a209a49c8548d1e88e434afc9c98f59ec376f9902bd98c1979235f57cbba9 -->
+<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
 # Kebijakan Privasi
 
 **Terakhir diperbarui:** {{LAST_UPDATED}}
@@ -76,14 +76,17 @@ Saat Anda membuat pesanan melalui halaman pemesanan sebuah food truck, kami meng
 
 - Nama Anda.
 - Alamat email Anda, jika Anda memberikannya, agar food truck dapat mengirimkan konfirmasi dan memberi tahu Anda bahwa pesanan Anda sudah siap.
-- Nomor telepon Anda, jika Anda memberikannya.
-- Pesanan Anda: item yang dipesan, catatan atau informasi alergi yang Anda tambahkan, waktu pengambilan, dan jumlah pembayaran.
+- Nomor telepon Anda, jika Anda memberikannya. Nomor telepon diperlukan untuk pesanan pengantaran.
+- Untuk pesanan pengantaran: alamat pengantaran Anda dan catatan apa pun untuk pengemudi.
+- Pesanan Anda: item yang dipesan, catatan atau informasi alergi yang Anda tambahkan, waktu pengambilan atau pengantaran, dan jumlah pembayaran.
 
 **Kami tidak menjual data ini, tidak menggunakannya untuk pemasaran kami sendiri, dan tidak membagikannya kepada food truck lain.** Kami menggunakannya hanya untuk menyediakan layanan pemesanan kepada food truck tempat Anda memesan.
 
 Food truck tersebut yang menentukan berapa lama detail Anda disimpan dan bagaimana mereka menghubungi Anda setelahnya. Praktik privasi mereka sendiri berlaku untuk hal tersebut. Jika Anda tidak yakin food truck mana yang dimaksud, hubungi kami di privacy@hatchgrab.com dan kami akan mengarahkan Anda kepada mereka.
 
 **Catatan alergi dan diet.** Kami meneruskannya kepada food truck bersama pesanan Anda dan tidak menggunakannya untuk keperluan lain apa pun. Kami menghapusnya, beserta nama dan detail kontak Anda, 12 bulan setelah pesanan (lihat bagian 7).
+
+**Alamat pengantaran.** Untuk memeriksa apakah sebuah food truck melakukan pengantaran ke tempat Anda, kami mengirimkan kode pos atau alamat yang Anda masukkan — dan tidak ada informasi lain apa pun tentang Anda — ke layanan pencarian: postcodes.io di Britania Raya, Google di tempat lain. Kami menggunakan lokasi yang diberikan layanan tersebut hanya untuk menentukan apakah Anda berada di dalam area pengantaran food truck tersebut.
 
 **Informasi alergen.** Jika sebuah food truck memublikasikan informasi alergen, kami menampilkan apa yang telah dikonfirmasi oleh food truck tersebut. Kami tidak memverifikasinya secara independen. Selalu beri tahu food truck secara langsung tentang alergi yang serius.
 
@@ -133,6 +136,8 @@ Kami menggunakan sejumlah kecil penyedia layanan, yang masing-masing memproses d
 | Apple dan Google | Mengirimkan notifikasi push ke perangkat Anda | Amerika Serikat |
 | Meta (WhatsApp) | Menyampaikan pesan WhatsApp antara pelanggan Anda dan nomor usaha Anda | Amerika Serikat |
 | Stripe | Menerima pembayaran dari pelanggan Anda dan meneruskannya kepada Anda | Amerika Serikat |
+| postcodes.io (Ideal Postcodes) | Menemukan lokasi suatu kode pos, untuk memeriksa apakah sebuah food truck melakukan pengantaran ke sana (hanya kode posnya) | Britania Raya / Uni Eropa |
+| Google (Geocoding) | Menemukan lokasi suatu kode pos atau alamat pengantaran, di luar Britania Raya (hanya kode pos atau alamatnya) | Amerika Serikat |
 | Anthropic (Claude) | Menerjemahkan pesan yang Anda kirim kepada kami dan membantu menyusun draf balasan kami | Amerika Serikat |
 | Namecheap | Kotak surat email kami | Amerika Serikat |
 
@@ -140,7 +145,7 @@ Kami juga dapat mengungkapkan data jika diwajibkan oleh hukum, atau untuk meneta
 
 **Kami tidak menjual data pribadi, dan kami tidak membagikannya untuk keperluan iklan.**
 
-**Transfer internasional.** Data akun dan data pesanan Anda disimpan dan diproses di Britania Raya (United Kingdom). Beberapa hal ditangani di luar Britania Raya: ekstraksi menu dan balasan otomatis WhatsApp, yang menggunakan layanan Google di Amerika Serikat; pengiriman pesan WhatsApp, yang ditangani oleh Meta di Amerika Serikat; pembayaran, yang ditangani oleh Stripe di Amerika Serikat; notifikasi push, yang dikirimkan oleh Apple dan Google di Amerika Serikat; penerjemahan pesan dan penyusunan draf balasan, yang menggunakan Anthropic di Amerika Serikat; dan kotak surat email kami, yang di-hosting oleh Namecheap di Amerika Serikat. Jika data keluar dari Britania Raya, transfer tersebut dilindungi oleh regulasi kecukupan (adequacy regulations) Britania Raya atau oleh International Data Transfer Agreement (Perjanjian Transfer Data Internasional) atau Addendum, dan, apabila diwajibkan oleh hukum negara Anda, oleh pelindungan yang diakui oleh hukum tersebut. Anda dapat meminta kepada kami rincian pelindungan yang berlaku.
+**Transfer internasional.** Data akun dan data pesanan Anda disimpan dan diproses di Britania Raya (United Kingdom). Beberapa hal ditangani di luar Britania Raya: ekstraksi menu, balasan otomatis WhatsApp, dan pemeriksaan alamat pengantaran di luar Britania Raya, yang menggunakan layanan Google di Amerika Serikat; pengiriman pesan WhatsApp, yang ditangani oleh Meta di Amerika Serikat; pembayaran, yang ditangani oleh Stripe di Amerika Serikat; notifikasi push, yang dikirimkan oleh Apple dan Google di Amerika Serikat; penerjemahan pesan dan penyusunan draf balasan, yang menggunakan Anthropic di Amerika Serikat; dan kotak surat email kami, yang di-hosting oleh Namecheap di Amerika Serikat. Jika data keluar dari Britania Raya, transfer tersebut dilindungi oleh regulasi kecukupan (adequacy regulations) Britania Raya atau oleh International Data Transfer Agreement (Perjanjian Transfer Data Internasional) atau Addendum, dan, apabila diwajibkan oleh hukum negara Anda, oleh pelindungan yang diakui oleh hukum tersebut. Anda dapat meminta kepada kami rincian pelindungan yang berlaku.
 
 Seiring berkembangnya layanan kami, kami dapat menambahkan penyedia, termasuk penyedia SMS. Kami akan memperbarui daftar ini sebelum mereka mulai memproses data Anda.
 
@@ -149,7 +154,8 @@ Seiring berkembangnya layanan kami, kami dapat menambahkan penyedia, termasuk pe
 ## 7. Berapa lama kami menyimpan data
 
 - **Akun operator:** selama akun aktif, dan selama 12 bulan setelah akun ditutup.
-- **Catatan pesanan yang memuat detail pelanggan:** 12 bulan, setelah itu nama, email, dan nomor telepon pelanggan, serta catatan apa pun pada pesanan (termasuk catatan alergi atau diet), dihapus dan hanya data pesanan yang dianonimkan yang tersisa.
+- **Catatan pesanan yang memuat detail pelanggan:** 12 bulan, setelah itu nama, email, dan nomor telepon pelanggan, alamat pengantaran dan catatan untuk pengemudi jika ada, serta catatan apa pun pada pesanan (termasuk catatan alergi atau diet), dihapus dan hanya data pesanan yang dianonimkan yang tersisa.
+- **Lokasi pengantaran yang ditemukan melalui Google** (di luar Britania Raya: lokasi alamat pengantaran dan jaraknya dari food truck): dihapus dalam waktu 30 hari setelah pesanan.
 - **Pesanan kartu online yang belum selesai** (dimulai tetapi tidak pernah dikirim): dihapus dalam waktu satu hari setelah kedaluwarsa. Jika pembayaran kartu masih ditahan, pesanan tersebut dihapus dalam waktu satu hari setelah penahanan tersebut dilepaskan.
 - **Pesan WhatsApp yang dikirim pelanggan Anda kepada food truck, dan balasan otomatis kami:** 12 bulan.
 - **Data pesanan dan penjualan yang dianonimkan:** disimpan tanpa batas waktu, agar food truck tetap memiliki riwayat penjualannya. Data ini tidak dapat dikaitkan kembali dengan individu mana pun.
@@ -180,7 +186,7 @@ Hukum di tempat Anda tinggal dapat memberikan hak-hak ini kepada Anda dengan nam
 
 **Mengajukan permintaan.** Kirim email ke privacy@hatchgrab.com. Kami akan memeriksa keaslian permintaan tersebut sebelum menindaklanjutinya. Anda dapat meminta orang lain untuk mengajukan permintaan atas nama Anda, dan kami tidak akan memperlakukan Anda secara berbeda karena mengajukan permintaan. Kami akan menanggapi dalam waktu satu bulan, atau lebih cepat apabila diwajibkan oleh hukum negara Anda. Apabila Anda memesan dari food truck, kami dapat meneruskan permintaan Anda kepada food truck tersebut, karena food truck itulah yang menentukan cara penggunaan detail pesanan Anda. Apabila kami menolak suatu permintaan, Anda dapat meminta kami untuk meninjaunya kembali dengan membalas jawaban kami.
 
-**Menghapus akun Anda.** Operator dapat meminta penghapusan akun dari dalam aplikasi atau dengan mengirim email ke privacy@hatchgrab.com. Kami akan menghapus akun dan data pribadi Anda, kecuali jika kami diwajibkan menyimpan catatan untuk keperluan akuntansi atau hukum. Apabila akun seorang operator dihapus, kami juga menghapus nama, detail kontak, dan catatan pelanggannya dari pesanan yang kami simpan.
+**Menghapus akun Anda.** Operator dapat meminta penghapusan akun dari dalam aplikasi atau dengan mengirim email ke privacy@hatchgrab.com. Kami akan menghapus akun dan data pribadi Anda, kecuali jika kami diwajibkan menyimpan catatan untuk keperluan akuntansi atau hukum. Apabila akun seorang operator dihapus, kami juga menghapus nama, detail kontak, alamat pengantaran, dan catatan pelanggannya dari pesanan yang kami simpan.
 
 **Email pemasaran.** Kami mengirim email pemasaran hanya apabila diperbolehkan oleh hukum di tempat Anda tinggal, yang di beberapa negara berarti hanya dengan persetujuan Anda. Setiap email tersebut menyebutkan pengirimnya, mencantumkan alamat pos kami, dan memberi tahu Anda cara berhenti menerimanya. Apabila Anda meminta kami untuk berhenti, kami akan berhenti, tanpa biaya dan dalam waktu 10 hari kerja. Email mengenai pesanan atau akun Anda bukan merupakan pemasaran. Apabila kami atau food truck menawarkan informasi terbaru pesanan melalui pesan teks, Anda hanya akan menerimanya apabila Anda setuju, dan Anda dapat menghentikannya kapan saja.
 

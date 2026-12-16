@@ -13,5 +13,11 @@
   "backButton": "返回",
   "cancel": "取消",
   "chooseRequired": "請選擇必選項目",
-  "apply": "選用套餐 · {amount}"
+  "apply": "選用套餐 · {amount}",
+  "slotProgress": "{x}/{n}",
+  "choosePick": "選擇第 {i} 項（共 {n} 項）…",
+  "autoFilled": "{dish} × {n}",
+  "included": "已包括",
+  "qtyLabel": "{qty} 份{label}",
+  "subLabel": "{category} › {sub}"
 }

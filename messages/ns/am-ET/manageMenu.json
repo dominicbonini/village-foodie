@@ -25,7 +25,8 @@
     "chooseCategory": "ምድብ ይምረጡ",
     "itemAdded": "ንጥሉ ተጨምሯል",
     "itemRemoved": "ንጥሉ ተወግዷል",
-    "categoryOrderUpdated": "የምድቦቹ ቅደም ተከተል ተዘምኗል"
+    "categoryOrderUpdated": "የምድቦቹ ቅደም ተከተል ተዘምኗል",
+    "itemOrderUpdated": "የንጥሎቹ ቅደም ተከተል ተዘምኗል"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# ንጥል ለደንበኞች አይታይም} other {# ንጥሎች ለደንበኞች አይታዩም}}",

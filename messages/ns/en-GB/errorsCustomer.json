@@ -34,5 +34,16 @@
   "order_not_placed": "Sorry — we could not place your order. No money has been taken.",
   "truck_not_taking_orders": "This truck is no longer taking orders. No money has been taken.",
   "category_closed_paying": "Sorry — {category} closed while you were paying, so we could not place your order. No money has been taken.",
-  "pay_at_hatch_unavailable": "This truck isn’t taking pay-at-the-truck orders online right now. Please pay by card."
+  "pay_at_hatch_unavailable": "This truck isn’t taking pay-at-the-truck orders online right now. Please pay by card.",
+  "delivery_unavailable": "Delivery isn’t available for this order. You can order for pickup.",
+  "delivery_outside": "Sorry, we don’t deliver to {postcode}.",
+  "delivery_not_found": "We couldn’t find that postcode.",
+  "delivery_lookup_down": "We can’t check postcodes right now. Try again soon.",
+  "delivery_minimum": "Add {amount} more for delivery",
+  "delivery_window_full": "That delivery time is full. Choose another time.",
+  "delivery_details": "Please fill in your address and phone number.",
+  "deal_pick_invalid": "Some {deal} choices aren’t available. Please choose again.",
+  "delivery_outside_address": "Sorry, we don’t deliver to this address.",
+  "delivery_address_not_found": "We couldn’t find that address. Check it and try again.",
+  "delivery_lookup_down_address": "We can’t check addresses right now. Try again soon."
 }

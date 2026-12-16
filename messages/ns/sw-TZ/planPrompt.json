@@ -117,6 +117,10 @@
     "paperwork": {
       "name": "Hati",
       "many": "yes"
+    },
+    "delivery": {
+      "name": "Usafirishaji wa oda",
+      "many": "no"
     }
   }
 }

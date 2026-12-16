@@ -13,5 +13,11 @@
   "backButton": "Հետ",
   "cancel": "Չեղարկել",
   "chooseRequired": "Ընտրեք պարտադիր տարբերակները",
-  "apply": "Կիրառել կոմբոն · {amount}"
+  "apply": "Կիրառել կոմբոն · {amount}",
+  "slotProgress": "{n}-ից {x}",
+  "choosePick": "Ընտրություն {i}՝ {n}-ից…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Ներառված է",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

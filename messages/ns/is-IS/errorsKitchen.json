@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Bættu við heiti viðburðar} times {Bættu við upphafs- og lokatíma} end {Lokatími verður að vera eftir upphaf} van {Veldu bíl} date {Viðburðir búnir til hér gilda aðeins í dag} other {Athugaðu upplýsingar viðburðarins}}",
   "event_overlaps": "Þetta skarast við annan viðburð í dag.",
   "order_finished_edit": "Þessari pöntun er lokið, svo það er ekki hægt að breyta henni.",
-  "order_finished_cancel": "Þessari pöntun er lokið, svo það er ekki hægt að afpanta hana."
+  "order_finished_cancel": "Þessari pöntun er lokið, svo það er ekki hægt að afpanta hana.",
+  "deal_pick_invalid": "{deal}: sumir valkostir eru ekki í boði. Veldu aftur.",
+  "delivery_unavailable": "Heimsending er ekki virk fyrir þennan viðburð.",
+  "delivery_window_full": "Þessi hálftími er fullur af heimsendingum. Veldu annan tíma.",
+  "delivery_details": "Fylltu út nafn, símanúmer og heimilisfang og athugaðu póstnúmerið.",
+  "delivery_no_time": "Enginn heimsendingartími er eftir á þessum viðburði. Veldu tíma.",
+  "delivery_outside_address": "Þetta heimilisfang er utan heimsendingarsvæðisins þíns. Hakaðu við „Senda samt“ til að taka við pöntuninni.",
+  "delivery_address_not_found": "Heimilisfang fannst ekki. Athugaðu það eða hakaðu við „Senda samt“ til að taka við pöntuninni."
 }

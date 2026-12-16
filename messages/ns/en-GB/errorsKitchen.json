@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Add an event name} times {Add a start and end time} end {The end time must be after the start} van {Choose a van} date {Events made here are for today only} other {Check the event details}}",
   "event_overlaps": "This overlaps another event today.",
   "order_finished_edit": "This order is finished, so it can’t be changed.",
-  "order_finished_cancel": "This order is finished, so it can’t be cancelled."
+  "order_finished_cancel": "This order is finished, so it can’t be cancelled.",
+  "delivery_unavailable": "Delivery isn’t on for this event.",
+  "delivery_window_full": "That half-hour is full for deliveries. Choose another time.",
+  "delivery_details": "Add the name, phone number and address, and check the postcode.",
+  "delivery_no_time": "No delivery time is left at this event. Choose a time.",
+  "deal_pick_invalid": "Some {deal} choices aren’t available. Choose again.",
+  "delivery_outside_address": "This address is outside your delivery area. Tick “Deliver anyway” to take the order.",
+  "delivery_address_not_found": "Address not found. Check it, or tick “Deliver anyway” to take the order."
 }

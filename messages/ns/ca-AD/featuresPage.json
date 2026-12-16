@@ -34,7 +34,8 @@
     "whatsapp_auto_replies": "Respon automàticament les consultes de WhatsApp sobre la teva carta i el teu calendari.",
     "messenger_instagram_replies": "Com les respostes automàtiques de WhatsApp, per a les consultes de Messenger i Instagram.",
     "sms_order_alerts": "Envia automàticament un SMS als clients quan la comanda és a punt.",
-    "loyalty_stamp_cards": "Premia els clients habituals amb targetes de segells digitals, que s’acumulen i es bescanvien automàticament."
+    "loyalty_stamp_cards": "Premia els clients habituals amb targetes de segells digitals, que s’acumulen i es bescanvien automàticament.",
+    "delivery": "Porta les comandes als clients de la zona. Tu tries la distància, el cost d’enviament i la comanda mínima."
   },
   "metaTitle": "Plans i funcions comparats — HatchGrab {country}"
 }

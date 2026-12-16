@@ -13,5 +13,11 @@
   "backButton": "Wstecz",
   "cancel": "Anuluj",
   "chooseRequired": "Wybierz wymagane opcje",
-  "apply": "Zastosuj zestaw · {amount}"
+  "apply": "Zastosuj zestaw · {amount}",
+  "slotProgress": "{x} z {n}",
+  "choosePick": "Wybierz {i} z {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "W zestawie",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

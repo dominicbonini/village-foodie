@@ -75,5 +75,12 @@
   "event_details_invalid": "{reason, select, name {Dodajte ime dogodka} times {Dodajte čas začetka in konca} end {Konec mora biti po začetku} van {Izberite vozilo} date {Dogodki, ustvarjeni tukaj, veljajo samo za danes} other {Preverite podatke dogodka}}",
   "event_overlaps": "Prekriva se z drugim današnjim dogodkom.",
   "order_finished_edit": "To naročilo je zaključeno, zato ga ni mogoče spremeniti.",
-  "order_finished_cancel": "To naročilo je zaključeno, zato ga ni mogoče preklicati."
+  "order_finished_cancel": "To naročilo je zaključeno, zato ga ni mogoče preklicati.",
+  "deal_pick_invalid": "Nekatere izbire v ponudbi {deal} niso na voljo. Izberite znova.",
+  "delivery_unavailable": "Dostava za ta dogodek ni vklopljena.",
+  "delivery_window_full": "Ta polurni termin je za dostave poln. Izberite drug čas.",
+  "delivery_details": "Dodajte ime, telefonsko številko in naslov ter preverite poštno številko.",
+  "delivery_no_time": "Na tem dogodku ni več prostega časa za dostavo. Izberite čas.",
+  "delivery_outside_address": "Ta naslov je zunaj vašega območja dostave. Označite „Vseeno dostavi“, da sprejmete naročilo.",
+  "delivery_address_not_found": "Naslov ni najden. Preverite ga ali označite „Vseeno dostavi“, da sprejmete naročilo."
 }

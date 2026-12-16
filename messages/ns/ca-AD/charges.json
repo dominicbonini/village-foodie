@@ -15,5 +15,6 @@
     "companyNumber": "Núm. d’empresa",
     "registrationNumber": "Núm. de registre",
     "taxNumber": "Núm. {label}"
-  }
+  },
+  "delivery": "Cost d’enviament"
 }

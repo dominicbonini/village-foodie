@@ -580,7 +580,8 @@
     "rate": "{rate}%",
     "line": "{label}: {amount}",
     "lineWithRate": "{label} {rate}: {amount}",
-    "foldedCharges": "{parts, select, tax_fees_tip {टैक्स, शुल्क और टिप} tax_tip {टैक्स और टिप} fees_tip {शुल्क और टिप} fees {शुल्क} other {टैक्स और शुल्क}}"
+    "foldedCharges": "{parts, select, tax_fees_tip {टैक्स, शुल्क और टिप} tax_tip {टैक्स और टिप} fees_tip {शुल्क और टिप} fees {शुल्क} other {टैक्स और शुल्क}}",
+    "delivery": "डिलीवरी शुल्क"
   },
   "menuBadges": {
     "soldOut": "ख़त्म",
@@ -695,7 +696,18 @@
     "order_not_placed": "माफ़ करें — हम आपका ऑर्डर नहीं कर पाए। कोई पैसा नहीं कटा है।",
     "truck_not_taking_orders": "यह ट्रक अब ऑर्डर नहीं ले रहा है। कोई पैसा नहीं कटा है।",
     "category_closed_paying": "माफ़ करें — आपके भुगतान करते समय यह कैटेगरी बंद हो गई, इसलिए हम आपका ऑर्डर नहीं कर पाए: {category}। कोई पैसा नहीं कटा है।",
-    "pay_at_hatch_unavailable": "यह ट्रक अभी ऑनलाइन “पिकअप पर भुगतान” वाले ऑर्डर नहीं ले रहा है। कृपया कार्ड से भुगतान करें।"
+    "pay_at_hatch_unavailable": "यह ट्रक अभी ऑनलाइन “पिकअप पर भुगतान” वाले ऑर्डर नहीं ले रहा है। कृपया कार्ड से भुगतान करें।",
+    "deal_pick_invalid": "{deal} के कुछ विकल्प उपलब्ध नहीं हैं। कृपया फिर से चुनें।",
+    "delivery_unavailable": "इस ऑर्डर के लिए डिलीवरी उपलब्ध नहीं है। आप पिकअप के लिए ऑर्डर कर सकते हैं।",
+    "delivery_outside": "माफ़ कीजिए, हम {postcode} पर डिलीवरी नहीं करते।",
+    "delivery_not_found": "हमें यह PIN कोड नहीं मिला।",
+    "delivery_lookup_down": "हम अभी PIN कोड चेक नहीं कर पा रहे। थोड़ी देर में फिर से कोशिश करें।",
+    "delivery_minimum": "डिलीवरी के लिए {amount} और जोड़ें",
+    "delivery_window_full": "डिलीवरी का यह समय भर चुका है। कोई और समय चुनें।",
+    "delivery_details": "कृपया अपना पता और मोबाइल नंबर भरें।",
+    "delivery_outside_address": "माफ़ कीजिए, हम इस पते पर डिलीवरी नहीं करते।",
+    "delivery_address_not_found": "हमें यह पता नहीं मिला। इसे चेक करके फिर से कोशिश करें।",
+    "delivery_lookup_down_address": "हम अभी पते चेक नहीं कर पा रहे। थोड़ी देर में फिर से कोशिश करें।"
   },
   "deals": {
     "back": "← वापस",
@@ -712,7 +724,13 @@
     "backButton": "वापस",
     "cancel": "रद्द करें",
     "chooseRequired": "ज़रूरी विकल्प चुनें",
-    "apply": "कॉम्बो लगाएँ · {amount}"
+    "apply": "कॉम्बो लगाएँ · {amount}",
+    "slotProgress": "{n} में से {x}",
+    "choosePick": "चुनें: {n} में से {i}…",
+    "autoFilled": "{dish} × {n}",
+    "included": "शामिल",
+    "qtyLabel": "{qty} {label}",
+    "subLabel": "{category} › {sub}"
   },
   "whatsappCustomer": {
     "greeting": "नमस्ते 👋",
@@ -1008,7 +1026,14 @@
     "event_not_open": "{status, select, closed {यह इवेंट खत्म हो गया है। ऑर्डर लेने के लिए इसे फिर से शुरू करें।} cancelled {यह इवेंट रद्द हो गया है।} other {यह इवेंट खुला नहीं है।}}",
     "sign_in_to_create": "इवेंट बनाने के लिए टीम सदस्य के रूप में लॉग इन करें।",
     "event_details_invalid": "{reason, select, name {इवेंट का नाम जोड़ें} times {शुरू और खत्म होने का समय जोड़ें} end {खत्म होने का समय शुरू के बाद होना चाहिए} van {वैन चुनें} date {यहाँ बने इवेंट सिर्फ़ आज के लिए हैं} other {इवेंट की जानकारी जाँचें}}",
-    "event_overlaps": "यह आज के किसी दूसरे इवेंट से टकराता है।"
+    "event_overlaps": "यह आज के किसी दूसरे इवेंट से टकराता है।",
+    "deal_pick_invalid": "{deal} के कुछ विकल्प उपलब्ध नहीं हैं। फिर से चुनें।",
+    "delivery_unavailable": "इस इवेंट के लिए डिलीवरी चालू नहीं है।",
+    "delivery_window_full": "यह आधा घंटा डिलीवरी के लिए भर चुका है। कोई और समय चुनें।",
+    "delivery_details": "नाम, मोबाइल नंबर और पता जोड़ें, और PIN कोड चेक करें।",
+    "delivery_no_time": "इस इवेंट में डिलीवरी का कोई समय नहीं बचा। कोई समय चुनें।",
+    "delivery_outside_address": "यह पता आपके डिलीवरी इलाक़े से बाहर है। ऑर्डर लेने के लिए “फिर भी डिलीवर करें” पर टिक करें।",
+    "delivery_address_not_found": "पता नहीं मिला। इसे चेक करें, या ऑर्डर लेने के लिए “फिर भी डिलीवर करें” पर टिक करें।"
   },
   "kitchenModals": {
     "close": "बंद करें",
@@ -1771,7 +1796,8 @@
       "windowFree": "{start}–{end} · {cat} · {free} ख़ाली",
       "windowShort": "{start}–{end} · {cat} · {free} ख़ाली, चाहिए {share}",
       "kitchen": "आपका किचन एक बार में ज़्यादा से ज़्यादा {cap} आइटम बनाता है। {start} से {end} के बीच यह पहले से {existing} आइटम बना रहा है, और इस ऑर्डर को {add} और चाहिए।",
-      "beforeOpen": "{cat}: {slot} के लिए इसे इवेंट खुलने से पहले बनाना शुरू करना पड़ेगा।"
+      "beforeOpen": "{cat}: {slot} के लिए इसे इवेंट खुलने से पहले बनाना शुरू करना पड़ेगा।",
+      "tooSoon": "{cat}: {slot} के लिए इसे बनाना शुरू करने में अब बहुत देर हो चुकी है।"
     }
   },
   "emailOperator": {
@@ -2755,7 +2781,20 @@
     "save": "कॉम्बो सेव करें",
     "emptyBody": "“लंच कॉम्बो — कोई भी पिज़्ज़ा + ड्रिंक + डिप, सिर्फ़ {price} में” जैसा कॉम्बो बनाएँ",
     "manualHelp": "जब तक आप शेड्यूल टैब में इसे चालू नहीं करते, यह कॉम्बो इवेंट पर नहीं दिखेगा।",
-    "saving": "सेव हो रहा है…"
+    "saving": "सेव हो रहा है…",
+    "howMany": "कितने",
+    "slotPanelTitle": "स्लॉट {n} — ग्राहक क्या चुन सकते हैं?",
+    "slotPanelHelp": "पूरी कैटेगरी पर टिक करें, या सब-कैटेगरी या अलग-अलग आइटम चुनने के लिए उसे खोलें।",
+    "all": "सभी",
+    "showsAs": "ऐसे दिखेगा: {label}",
+    "done": "हो गया",
+    "summary": "{n, plural, one {ग्राहक {count} आइटम चुनते हैं: {parts}} other {ग्राहक {count} आइटम चुनते हैं: {parts}}}",
+    "summaryIncluded": "{n, plural, one {ग्राहक {count} आइटम चुनते हैं और {inc} आइटम शामिल मिलते हैं: {parts} · {included} शामिल} other {ग्राहक {count} आइटम चुनते हैं और {inc} आइटम शामिल मिलते हैं: {parts} · {included} शामिल}}",
+    "summaryAllIncluded": "{n, plural, one {ग्राहकों को {count} आइटम शामिल मिलते हैं: {included}} other {ग्राहकों को {count} आइटम शामिल मिलते हैं: {included}}}",
+    "items": "{n, plural, one {{count} आइटम} other {{count} आइटम}}",
+    "close": "बंद करें",
+    "fewer": "कम करें",
+    "more": "बढ़ाएँ"
   },
   "eventTypes": {
     "title": "इवेंट टाइप",
@@ -2915,7 +2954,8 @@
       "chooseCategory": "कैटेगरी चुनें",
       "itemAdded": "आइटम जोड़ दिया गया",
       "itemRemoved": "आइटम हटा दिया गया",
-      "categoryOrderUpdated": "कैटेगरी का क्रम अपडेट हो गया"
+      "categoryOrderUpdated": "कैटेगरी का क्रम अपडेट हो गया",
+      "itemOrderUpdated": "आइटम का क्रम अपडेट हो गया"
     },
     "hiddenNotice": {
       "title": "{count, plural, one {# आइटम ग्राहकों को नहीं दिख रहा} other {# आइटम ग्राहकों को नहीं दिख रहे}}",
@@ -6107,6 +6147,9 @@
       },
       "loyalty_stamp_cards": {
         "name": "डिजिटल लॉयल्टी स्टैम्प कार्ड"
+      },
+      "delivery": {
+        "name": "डिलीवरी ऑर्डर"
       }
     },
     "cardRegionOnline": "स्टैंडर्ड {region}",
@@ -6292,6 +6335,10 @@
       "paperwork": {
         "name": "दस्तावेज़",
         "many": "yes"
+      },
+      "delivery": {
+        "name": "डिलीवरी",
+        "many": "no"
       }
     }
   },
@@ -6432,7 +6479,8 @@
       "whatsapp_auto_replies": "आपके मेनू और शेड्यूल के बारे में WhatsApp पर आए सवालों का ऑटो-रिप्लाई।",
       "messenger_instagram_replies": "WhatsApp ऑटो-रिप्लाई जैसा ही, Messenger और Instagram पर आए सवालों के लिए।",
       "sms_order_alerts": "ऑर्डर तैयार होते ही ग्राहकों को अपने-आप SMS भेजें।",
-      "loyalty_stamp_cards": "बार-बार आने वाले ग्राहकों को डिजिटल स्टैम्प कार्ड से इनाम दें — स्टैम्प अपने-आप जुड़ते और रिडीम होते हैं।"
+      "loyalty_stamp_cards": "बार-बार आने वाले ग्राहकों को डिजिटल स्टैम्प कार्ड से इनाम दें — स्टैम्प अपने-आप जुड़ते और रिडीम होते हैं।",
+      "delivery": "पास के ग्राहकों तक डिलीवरी करें। दूरी, डिलीवरी शुल्क और न्यूनतम ऑर्डर आप ही चुनते हैं।"
     },
     "metaTitle": "प्लान और फ़ीचर की तुलना — HatchGrab {country}"
   },
@@ -7708,6 +7756,198 @@
     },
     "testimonial": {
       "quoted": "“{quote}”"
+    }
+  },
+  "delivery": {
+    "pickup": "पिकअप",
+    "orDelivery": "या डिलीवरी",
+    "delivery": "डिलीवरी",
+    "sheetTitle": "पिकअप या डिलीवरी",
+    "yourPostcode": "आपका PIN कोड",
+    "check": "चेक करें",
+    "checking": "चेक हो रहा है…",
+    "done": "हो गया",
+    "available": "✓ डिलीवरी उपलब्ध है",
+    "feeFreeFrom": "{fee} डिलीवरी · {freeFrom} से फ़्री",
+    "fee": "{fee} डिलीवरी",
+    "freeDelivery": "फ़्री डिलीवरी",
+    "minimum": "कम से कम {amount} का ऑर्डर",
+    "cardPayment": "कार्ड पेमेंट",
+    "outside": "माफ़ कीजिए, हम {postcode} पर डिलीवरी नहीं करते।",
+    "pickupInstead": "इसके बजाय पिकअप के लिए ऑर्डर करें",
+    "notFound": "हमें यह PIN कोड नहीं मिला।",
+    "unavailable": "हम अभी PIN कोड चेक नहीं कर पा रहे। थोड़ी देर में फिर से कोशिश करें।",
+    "noDeliveryToday": "आज डिलीवरी नहीं है।",
+    "addForMinimum": "डिलीवरी के लिए {amount} और जोड़ें",
+    "addForFree": "फ़्री डिलीवरी के लिए {amount} और जोड़ें",
+    "switchToDelivery": "डिलीवरी पर जाएँ",
+    "food": "खाना",
+    "free": "फ़्री",
+    "total": "कुल",
+    "deliveryTime": "डिलीवरी का समय",
+    "asap": "जल्द से जल्द",
+    "around": "लगभग {time}",
+    "chooseTime": "समय चुनें",
+    "orLater": "{time} या उसके बाद",
+    "deliveryAddress": "डिलीवरी का पता",
+    "change": "बदलें",
+    "street": "मकान नंबर और गली",
+    "gbStreet": "मकान का नाम या नंबर और गली",
+    "flat": "फ़्लैट या बिल्डिंग",
+    "gbFlat": "फ़्लैट, बिल्डिंग या अन्य",
+    "optional": "वैकल्पिक",
+    "town": "क़स्बा या गाँव",
+    "driverNote": "डिलीवरी करने वाले के लिए नोट",
+    "driverNotePlaceholder": "जैसे: साइड वाली घंटी बजाएँ",
+    "phone": {
+      "pickup": "पिकअप",
+      "delivery": "डिलीवरी",
+      "feeRow": "डिलीवरी {fee}",
+      "feeFree": "डिलीवरी फ़्री",
+      "phone": "मोबाइल नंबर",
+      "postcode": "PIN कोड",
+      "check": "चेक करें",
+      "inArea": "✓ आपके इलाक़े में · {distance}",
+      "outside": "{distance} – आपके {radius} इलाक़े से बाहर",
+      "deliverAnyway": "फिर भी डिलीवर करें",
+      "notFound": "PIN कोड नहीं मिला – चेक करें",
+      "lookupDown": "PIN कोड चेक नहीं हो सका",
+      "street": "मकान नंबर और गली",
+      "flat": "फ़्लैट — वैकल्पिक",
+      "town": "क़स्बा या गाँव",
+      "driverNote": "डिलीवरी करने वाले के लिए नोट",
+      "addEmailNotes": "+ ईमेल / नोट जोड़ें",
+      "readyLine": "⚡ ~{n} मिनट · डिलीवरी लगभग {time}",
+      "windowFull": "भरा हुआ",
+      "name": "ग्राहक का नाम",
+      "windowFullTitle": "{time} का डिलीवरी वाला आधा घंटा भरा हुआ है",
+      "windowFullLine": "इस आधे घंटे में पहले से {n, plural, one {# डिलीवरी तय है} other {# डिलीवरी तय हैं}}।",
+      "windowFullConfirm": "{time} का डिलीवरी वाला आधा घंटा भरा हुआ है। फिर भी बदलें?",
+      "notFoundBy": {
+        "postcode": "PIN कोड नहीं मिला – चेक करें",
+        "eircode": "Eircode नहीं मिला – चेक करें",
+        "zip": "ZIP कोड नहीं मिला – चेक करें",
+        "postalCode": "PIN कोड नहीं मिला – चेक करें"
+      },
+      "lookupDownBy": {
+        "postcode": "PIN कोड चेक नहीं हो सका",
+        "eircode": "Eircode चेक नहीं हो सका",
+        "zip": "ZIP कोड चेक नहीं हो सका",
+        "postalCode": "PIN कोड चेक नहीं हो सका"
+      },
+      "addressNotFound": "पता नहीं मिला – चेक करें",
+      "addressLookupDown": "पता चेक नहीं हो सका",
+      "details": "डिलीवरी की जानकारी",
+      "detailsPrompt": "डिलीवरी की जानकारी…",
+      "deliveringAnyway": "फिर भी डिलीवर हो रहा है",
+      "phoneOrder": "फ़ोन ऑर्डर",
+      "edited": "बदला गया",
+      "addressHeading": "पता",
+      "customerHeading": "ग्राहक",
+      "detailsMissing": "जानकारी अधूरी"
+    },
+    "payTotal": "{total} भुगतान करें",
+    "tag": "डिलीवरी",
+    "onItsWay": "रास्ते में है",
+    "onItsWayLine": "आपका ऑर्डर रास्ते में है!",
+    "deliveringTo": "डिलीवरी का पता",
+    "fullTime": "भरा हुआ",
+    "settings": {
+      "title": "डिलीवरी",
+      "switch": "डिलीवरी",
+      "switchHelp": "ग्राहकों को पिकअप के साथ-साथ डिलीवरी चुनने दें।",
+      "distance": "डिलीवरी की दूरी",
+      "unit": "{unit, select, km {किलोमीटर} other {मील}}",
+      "distanceHelp": "आप जहाँ बेच रहे हैं, वहाँ से सीधी रेखा में। गाड़ी से दूरी आमतौर पर थोड़ी ज़्यादा होती है।",
+      "charge": "डिलीवरी शुल्क",
+      "chargeHelp": "फ़्री डिलीवरी के लिए 0 डालें।",
+      "phoneChargeQ": "फ़ोन ऑर्डर के लिए अलग शुल्क?",
+      "phoneChargeQHelp": "“ऑर्डर जोड़ें” में लिए गए ऑर्डर के लिए।",
+      "phoneCharge": "फ़ोन ऑर्डर शुल्क",
+      "phoneChargeHelp": "फ़्री के लिए 0 डालें।",
+      "freeFrom": "फ़्री डिलीवरी इतने से",
+      "freeFromHelp": "इतने या इससे ज़्यादा के खाने के ऑर्डर। हमेशा शुल्क लेने के लिए ख़ाली छोड़ें।",
+      "minimum": "न्यूनतम ऑर्डर",
+      "minimumHelp": "डिलीवरी शुल्क से पहले खाने का कुल। कोई न्यूनतम न हो तो ख़ाली छोड़ें।",
+      "takes": "डिलीवरी में लगभग लगते हैं",
+      "mins": "{n} मिनट",
+      "takesHelp": "डिलीवरी का समय बताने के लिए आपके किचन के समय में जोड़ा जाता है।",
+      "maxPer30": "हर 30 मिनट में ज़्यादा से ज़्यादा डिलीवरी",
+      "maxPer30Help": "आधे घंटे के हिसाब से गिना जाता है (18:00, 18:30…), फ़ोन ऑर्डर भी शामिल। भरे हुए आधे घंटे नहीं दिखाए जाते। कोई सीमा न हो तो ख़ाली छोड़ें।",
+      "cardWarning": "ऑनलाइन डिलीवरी के लिए कार्ड पेमेंट ज़रूरी है। तब तक डिलीवरी सिर्फ़ फ़ोन ऑर्डर के लिए है।",
+      "setUpCard": "कार्ड पेमेंट सेट अप करें",
+      "turnOffConfirm": "आपके {n} डिलीवरी ऑर्डर अभी खुले हैं। फिर भी बंद करें?",
+      "turnOff": "बंद करें",
+      "cancel": "रद्द करें",
+      "save": "सेव करें",
+      "saved": "सेव हो गया",
+      "saveFailed": "सेव नहीं हो सका। फिर से कोशिश करें।",
+      "invalid": "यह वैल्यू चेक करें।",
+      "eventOn": "इस इवेंट के लिए चालू",
+      "eventOff": "इस इवेंट के लिए बंद",
+      "eventOffPickup": "इस इवेंट के लिए बंद। पिकअप खुला रहेगा।",
+      "stillOpen": "{n} डिलीवरी ऑर्डर अभी खुले हैं – वे जारी रहेंगे।",
+      "notInCountryYet": "आपके देश में डिलीवरी अभी उपलब्ध नहीं है।"
+    },
+    "card": {
+      "word": "डिलीवरी",
+      "arrives": "पहुँचेगा ~{time}",
+      "kitchen": "~{time}",
+      "outsideArea": "इलाक़े से बाहर",
+      "notChecked": "चेक नहीं हुआ",
+      "distance": "{unit, select, km {{n} किमी} other {{n} मील}}",
+      "deliverTo": "यहाँ डिलीवर करें",
+      "outForDelivery": "डिलीवरी के लिए निकला",
+      "outToast": "ऑर्डर #{id} {paidToo, select, yes {पेड और डिलीवरी के लिए निकला} other {डिलीवरी के लिए निकला}}",
+      "undoneNotOut": "पहले जैसा कर दिया गया — डिलीवरी के लिए नहीं निकला",
+      "markPaidAndOut": "पेड मार्क करें और डिलीवरी के लिए भेजें",
+      "cashAndOut": "कैश और डिलीवरी के लिए भेजें",
+      "cardAndOut": "कार्ड और डिलीवरी के लिए भेजें"
+    },
+    "ticket": {
+      "banner": "डिलीवरी",
+      "readyDeliver": "तैयार {ready} - डिलीवरी ~{time}",
+      "note": "नोट: {note}",
+      "tel": "फ़ोन {phone}"
+    },
+    "email": {
+      "tag": "डिलीवरी",
+      "around": "लगभग {time}",
+      "deliveringTo": "डिलीवरी का पता: {address}",
+      "onItsWaySubject": "ऑर्डर #{id} रास्ते में है — {truck}",
+      "onItsWayHeading": "आपका ऑर्डर रास्ते में है!",
+      "onItsWayTo": "पता: {address}।",
+      "viewOrder": "ऑर्डर देखें",
+      "operatorTag": "डिलीवरी",
+      "operatorTo": "यहाँ डिलीवर करें: {address}",
+      "operatorNote": "नोट: {note}",
+      "operatorTime": "तैयार {ready} · डिलीवरी ~{time}"
+    },
+    "timeChosen": "✓ डिलीवरी का समय: {time}",
+    "yourPostal": {
+      "postcode": "आपका PIN कोड",
+      "eircode": "आपका Eircode",
+      "zip": "आपका ZIP कोड",
+      "postalCode": "आपका PIN कोड"
+    },
+    "yourAddress": "आपका पता",
+    "notFoundBy": {
+      "postcode": "हमें यह PIN कोड नहीं मिला।",
+      "eircode": "हमें यह Eircode नहीं मिला।",
+      "zip": "हमें यह ZIP कोड नहीं मिला।",
+      "postalCode": "हमें यह PIN कोड नहीं मिला।"
+    },
+    "notFoundAddress": "हमें यह पता नहीं मिला। इसे चेक करके फिर से कोशिश करें।",
+    "unavailableAddress": "हम अभी पते चेक नहीं कर पा रहे। थोड़ी देर में फिर से कोशिश करें।",
+    "outsideAddress": "माफ़ कीजिए, हम इस पते पर डिलीवरी नहीं करते।",
+    "addressInside": "✓ हम इस पते पर डिलीवरी करते हैं।",
+    "townLabel": {
+      "area": "क़स्बा या गाँव",
+      "townOrArea": "क़स्बा या इलाक़ा",
+      "city": "शहर",
+      "suburb": "इलाक़ा",
+      "townOrCity": "क़स्बा या शहर",
+      "district": "ज़िला"
     }
   }
 }

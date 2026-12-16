@@ -25,7 +25,8 @@
     "chooseCategory": "აირჩიეთ კატეგორია",
     "itemAdded": "პოზიცია დაემატა",
     "itemRemoved": "პოზიცია წაიშალა",
-    "categoryOrderUpdated": "კატეგორიების თანმიმდევრობა განახლდა"
+    "categoryOrderUpdated": "კატეგორიების თანმიმდევრობა განახლდა",
+    "itemOrderUpdated": "პოზიციების თანმიმდევრობა განახლდა"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# პოზიცია მომხმარებლებისთვის არ ჩანს} other {# პოზიცია მომხმარებლებისთვის არ ჩანს}}",

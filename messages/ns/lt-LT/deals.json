@@ -13,5 +13,11 @@
   "backButton": "Atgal",
   "cancel": "Atšaukti",
   "chooseRequired": "Pasirinkite privalomas parinktis",
-  "apply": "Pritaikyti rinkinį · {amount}"
+  "apply": "Pritaikyti rinkinį · {amount}",
+  "slotProgress": "{x} iš {n}",
+  "choosePick": "Pasirinkite {i} iš {n}…",
+  "autoFilled": "{dish} × {n}",
+  "included": "Įskaičiuota",
+  "qtyLabel": "{qty} {label}",
+  "subLabel": "{category} › {sub}"
 }

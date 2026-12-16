@@ -15,5 +15,6 @@
     "companyNumber": "Nr. companie",
     "registrationNumber": "Nr. înregistrare",
     "taxNumber": "Cod {label}"
-  }
+  },
+  "delivery": "Taxă de livrare"
 }

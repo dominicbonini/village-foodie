@@ -25,7 +25,8 @@
     "chooseCategory": "کیٹیگری چنیں",
     "itemAdded": "آئٹم شامل ہو گیا",
     "itemRemoved": "آئٹم ہٹا دیا گیا",
-    "categoryOrderUpdated": "کیٹیگریز کی ترتیب اپ ڈیٹ ہو گئی"
+    "categoryOrderUpdated": "کیٹیگریز کی ترتیب اپ ڈیٹ ہو گئی",
+    "itemOrderUpdated": "آئٹمز کی ترتیب اپ ڈیٹ ہو گئی"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# آئٹم گاہکوں کو نظر نہیں آ رہا} other {# آئٹمز گاہکوں کو نظر نہیں آ رہے}}",

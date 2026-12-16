@@ -25,7 +25,8 @@
     "chooseCategory": "Válasszon kategóriát",
     "itemAdded": "Tétel hozzáadva",
     "itemRemoved": "Tétel eltávolítva",
-    "categoryOrderUpdated": "Kategóriasorrend frissítve"
+    "categoryOrderUpdated": "Kategóriasorrend frissítve",
+    "itemOrderUpdated": "Tételsorrend frissítve"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {# tétel nem látható} other {# tétel nem látható}} a vásárlók számára",

@@ -40,5 +40,18 @@
   "save": "Zapisz zestaw",
   "emptyBody": "Utwórz zestaw, np. „Zestaw lunchowy — dowolna pizza + napój + sos za {price}”",
   "manualHelp": "Ten zestaw nie pojawi się na wydarzeniach, dopóki nie włączysz go w zakładce Harmonogram.",
-  "saving": "Zapisywanie…"
+  "saving": "Zapisywanie…",
+  "howMany": "Liczba",
+  "slotPanelTitle": "Miejsce {n} — co mogą wybrać klienci?",
+  "slotPanelHelp": "Zaznacz całą kategorię albo otwórz ją, by wybrać podkategorie lub pojedyncze pozycje.",
+  "all": "wszystkie",
+  "showsAs": "Wyświetla się jako: {label}",
+  "done": "Gotowe",
+  "summary": "{n, plural, one {Klienci wybierają {count} pozycję: {parts}} few {Klienci wybierają {count} pozycje: {parts}} many {Klienci wybierają {count} pozycji: {parts}} other {Klienci wybierają {count} pozycji: {parts}}}",
+  "summaryIncluded": "{n, plural, one {Klienci wybierają {count} pozycję, a {inc} mają w zestawie: {parts} · {included} w zestawie} few {Klienci wybierają {count} pozycje, a {inc} mają w zestawie: {parts} · {included} w zestawie} many {Klienci wybierają {count} pozycji, a {inc} mają w zestawie: {parts} · {included} w zestawie} other {Klienci wybierają {count} pozycji, a {inc} mają w zestawie: {parts} · {included} w zestawie}}",
+  "summaryAllIncluded": "{n, plural, one {Klienci mają w zestawie {count} pozycję: {included}} few {Klienci mają w zestawie {count} pozycje: {included}} many {Klienci mają w zestawie {count} pozycji: {included}} other {Klienci mają w zestawie {count} pozycji: {included}}}",
+  "items": "{n, plural, one {{count} pozycja} few {{count} pozycje} many {{count} pozycji} other {{count} pozycji}}",
+  "close": "Zamknij",
+  "fewer": "Mniej",
+  "more": "Więcej"
 }

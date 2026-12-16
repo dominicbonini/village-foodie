@@ -25,7 +25,8 @@
     "chooseCategory": "בחרו קטגוריה",
     "itemAdded": "הפריט נוסף",
     "itemRemoved": "הפריט הוסר",
-    "categoryOrderUpdated": "סדר הקטגוריות עודכן"
+    "categoryOrderUpdated": "סדר הקטגוריות עודכן",
+    "itemOrderUpdated": "סדר הפריטים עודכן"
   },
   "hiddenNotice": {
     "title": "{count, plural, one {פריט אחד לא מוצג} two {2 פריטים לא מוצגים} other {# פריטים לא מוצגים}} ללקוחות",
