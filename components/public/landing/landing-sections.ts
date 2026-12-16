@@ -3,9 +3,14 @@
 // Each entry: an id (used in /dev/landing-preview's ?s=), a label (the preview toolbar's), and its variants:
 //   current — the live landing's section (today: dev-only copies, ./landing-current-sections.tsx, until the live page is built from here);
 //   new     — the redesign's section (./landing-new-sections.tsx).
-// The default order is the live landing's, with the new "What it does" in place of the live one and the chalkboard directly after the
-// hero; each entry's default variant is `new` where there is one. A Figma section arrives later by adding a `new` variant to its entry
-// (or a new entry with only `new`). Nothing here is used by a public page yet.
+// THE ORDER IS DOMINIC'S PAGE ORDER OF 9 DECEMBER 2026 (landing-page-2), with "And there's more built in" placed after What it does
+// (landing-page-7, same day): hero (the new header + hero), the four-icon feature strip, ordering ("Make ordering simple"), What it does,
+// more built in, Getting going, the chalkboard ("See your menu live"), the testimonial, pricing, the closing panel, the footer. Each
+// entry's default variant is `new` where there is one (the hero's written out). A new section arrives by adding a `new` variant to its
+// entry, or a new entry with only `new`.
+// 🔴 release-17 (16 December 2026, docs/release-17-report.md): THIS LIST IS THE LIVE LANDING. Its defaults (every section `new`, none
+// hidden) are what every country address renders (./landing-page.tsx LIVE_ARRANGEMENT); /dev/landing-preview starts from the same
+// defaults and can still try `current` / `hidden` per section. Changing a default here changes the live page.
 import { createElement, Fragment, type ComponentType } from 'react'
 import type { LandingContext } from './landing-current-sections'
 import { HeroSection, DoesSection, StepsSection, TestimonialSection, PricingBlock, FinalSection } from './landing-current-sections'

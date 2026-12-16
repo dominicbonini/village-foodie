@@ -13,7 +13,6 @@
 // goes to the same path on the HatchGrab dev host with ?look=new, which the dev toggle (SiteLookToggle.tsx) turns into that host's
 // cookie. A bare IP becomes hatchgrab.<IP>.nip.io (a bare IP is a 404 there too). Development only; on a HatchGrab host nothing changes.
 import { useEffect } from 'react'
-import { SITE_LOOK_COOKIE } from './site-look-names'
 
 /** The HatchGrab dev host for this one, or null when this already is one. */
 export function hatchGrabDevHost(loc: Pick<Location, 'hostname' | 'port'>): string | null {
@@ -27,7 +26,8 @@ let listening = false   // header and footer both render this: one listener
 export function SiteLookAutoOn() {
   useEffect(() => {
     if (process.env.NODE_ENV === 'production') return
-    if (!document.cookie.split('; ').includes(`${SITE_LOOK_COOKIE}=new`)) document.cookie = `${SITE_LOOK_COOKIE}=new; path=/; max-age=31536000; samesite=lax`
+    // release-17: the new look is the default (no cookie needed), so this no longer writes one — and no longer undoes the dev pill's
+    // `hg-look=old` when the landing is opened. Only the hop to the HatchGrab dev host (below) is left.
     const host = hatchGrabDevHost(location)
     if (!host || listening) return
     listening = true

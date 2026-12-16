@@ -11,18 +11,18 @@
 // The live page's root layout (PublicDocument) writes the country's lang / dir on <html> and its script font's class on <body>; the
 // preview, under the app's root layout, writes the same lang / dir (DocumentLang) and puts the script font class and face on a wrapper.
 // State in the URL (./state.ts): ?country=<segment> and ?s=<id>:<current|new|hidden>,… — the toolbar edits it.
+// 🔴 release-17 (16 December 2026, docs/release-17-report.md): THE LIVE LANDING IS THIS ARRANGEMENT'S DEFAULT. The page body is the live
+// landing's own component (components/public/landing/landing-page.tsx) with the URL's arrangement; with no ?s it is exactly the live
+// page. The notes above about the live page not being imported are from before release-17.
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { MarketingFrame } from '@/components/landing/MarketingFrame'
 import { loadLandingContext } from '@/components/public/landing/landing-current-sections'
 import { LANDING_SECTIONS } from '@/components/public/landing/landing-sections'
 import { countryOfSegment, COUNTRY_PATH_SEGMENTS } from '@/lib/marketing-country'
 import { scriptKeyOf, scriptClassOf, isRtlLang } from '@/lib/public-script'
 import { ScriptFont } from '@/components/public/ScriptFont'
 import { DocumentLang } from './DocumentLang'
-import { UploadPopupHost } from '@/components/public/landing/UploadPopupHost'
-import { UPLOAD_POPUP_COPY } from '@/components/public/landing/upload-popup-copy'
-import { pseudoCopy } from '@/components/public/landing/pseudo-locale'
+import { LandingPage } from '@/components/public/landing/landing-page'
 import { LandingPreviewToolbar } from './LandingPreviewToolbar'
 import { parseState, type SectionMeta } from './state'
 
@@ -41,12 +41,10 @@ export default async function LandingPreview({ searchParams }: { searchParams: P
   const ctx = { ...base, pseudo: one(q.pseudo) === '1', showTestimonial: base.showTestimonial || one(q.testimonial) === '1' }
   const meta: SectionMeta[] = LANDING_SECTIONS.map(e => ({ id: e.id, label: e.label, hasCurrent: !!e.variants.current, hasNew: !!e.variants.new, defaultVariant: e.defaultVariant, newLabel: e.newLabel }))
   const state = parseState(one(q.s), meta)
-  // landing-hero-1: "New header + hero" (the hero entry's new variant) brings its own header — the live one (MarketingFrame's nav, the
-  // chrome's direct child) is hidden while it is chosen.
+  // landing-hero-1 / landing-page-4: the frame's own header is drawn unless the hero is `new`, its own footer only with the footer
+  // row `current` (release-17: LandingPage passes that to the frame; the attributes stay for the harnesses that read them)
   const newHeader = state.some(x => x.id === 'hero' && x.variant === 'new')
-  // landing-page-4: the footer row — `current` is the frame's live footer; `new` or `hidden` hide it (the new one carries data-new-footer)
   const liveFooterHidden = state.some(x => x.id === 'footer' && x.variant !== 'current')
-  const byId = new Map(LANDING_SECTIONS.map(e => [e.id, e]))
   const locale = ctx.s.locale
   const dir = isRtlLang(locale) ? 'rtl' : 'ltr'
   const script = scriptKeyOf(locale)
@@ -58,19 +56,10 @@ export default async function LandingPreview({ searchParams }: { searchParams: P
 
   return (
     <div className={script ? scriptClassOf(script) : undefined} lang={locale} dir={dir} data-dev-landing-preview="" data-dev-new-header={newHeader ? '' : undefined} data-dev-live-footer-hidden={liveFooterHidden ? '' : undefined}>
-      {newHeader && <style>{'[data-dev-new-header] .hg-landing > nav { display: none !important; }'}</style>}
-      {liveFooterHidden && <style>{'[data-dev-live-footer-hidden] .hg-landing > footer:not([data-new-footer]) { display: none !important; }'}</style>}
       <DocumentLang lang={locale} dir={dir} />
       {script && <ScriptFont script={script} />}
-      {/* landing-page-5: the new sections' "Try free" / "Upload my menu" open the new, simpler pop-up (the current sections keep the live one);
-          mounted in the frame's `after` slot — INSIDE its language boundary, so the live keys it reuses are in the page's language */}
-      <MarketingFrame visitor={ctx.visitor} variant="landing"
-        after={<UploadPopupHost dir={dir} locale={locale} pseudo={ctx.pseudo} copy={ctx.pseudo ? pseudoCopy(UPLOAD_POPUP_COPY) : UPLOAD_POPUP_COPY} />}>
-        {state.map(({ id, variant }) => {
-          const Section = variant === 'hidden' ? undefined : byId.get(id)?.variants[variant]
-          return Section ? <Section key={id} ctx={ctx} /> : null
-        })}
-      </MarketingFrame>
+      {/* the live landing's component, with this URL's arrangement (the frame, the sections, the new pop-up, the JSON-LD) */}
+      <LandingPage ctx={ctx} arrangement={state} />
       <LandingPreviewToolbar meta={meta} state={state} country={segment} countries={countries} />
     </div>
   )

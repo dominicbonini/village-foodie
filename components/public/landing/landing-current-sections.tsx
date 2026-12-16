@@ -1,5 +1,9 @@
 // components/public/landing/landing-current-sections.tsx — landing-preview-1 (8 December 2026, docs/landing-preview-1-report.md)
-// 🔴 DEV-ONLY COPY FOR /dev/landing-preview — NOT USED BY ANY PUBLIC PAGE. THE LIVE LANDING'S SECTIONS, ONE COMPONENT EACH.
+// THE PRE-REDESIGN LANDING'S SECTIONS, ONE COMPONENT EACH — the `current` variants of ./landing-sections.ts.
+// 🔴 release-17 (16 December 2026, docs/release-17-report.md): the live landing is now BUILT FROM ./landing-sections.ts (./landing-page.tsx)
+// with every section on its `new` variant, so none of these sections is on a public page any more; they stay as the preview's
+// `current` choices. What the live page DOES use from here: landingContextOf (its data reads) and LandingJsonLd (its JSON-LD, which
+// the new hero does not carry). The notes below are from when these were copies of the then-live page.
 // The live landing (app/(public)/(site)/landing/page.tsx) builds every section as inline JSX inside one function, so the preview cannot
 // import a section on its own. Each block below is COPIED FROM app/(public)/(site)/landing/page.tsx@b4ff9145 — MAY DRIFT — with only
 // the wiring changed: the values the page computes at its top (`visitor`, `s`, `t`, `catalog`, `trialMonths`, …) come in as `ctx`
@@ -28,7 +32,7 @@ import { PRICE_WORD } from '@/lib/price-words'
 import '@/lib/i18n/catalog/pricing'
 import '@/lib/i18n/catalog/planPrompt'
 import { landingScreenshot } from '@/lib/landing-screens'
-import { resolveCountryAddress } from '@/lib/visitor-country'
+import { resolveCountryAddress, type VisitorCountry } from '@/lib/visitor-country'
 import { marketingCountry } from '@/lib/marketing-meta'
 import { landingGraph } from '@/lib/structured-data'
 import { aboutPhotoUrl } from '@/lib/about-server'
@@ -48,7 +52,12 @@ export type LandingContext = Awaited<ReturnType<typeof loadLandingContext>>
  *  page's resolveBuiltAheadCountry calls, minus its built-ahead marker (the preview is rendered per request, not built ahead). */
 export async function loadLandingContext(segment: string) {
   markMarketingRender()
-  const visitor = await resolveCountryAddress(segment, 'landing')
+  return landingContextOf(await resolveCountryAddress(segment, 'landing'))
+}
+
+/** release-17 (16 Dec 2026): the same reads for a visitor already resolved — the LIVE landing (app/(public)/(site)/landing/page.tsx)
+ *  resolves its own (resolveBuiltAheadCountry at a country address, the visitor's country at /landing) and hands it here. */
+export async function landingContextOf(visitor: VisitorCountry) {
   const seo = marketingCountry(visitor.settings)
   const s = visitor.settings
   const catalog = localizePlans(await getPlanCatalog(), s.locale)
@@ -66,9 +75,40 @@ function TileIcon({ icon: Icon }: { icon: typeof Clock }) {
   return <span className="does-ico" aria-hidden="true"><Icon /></span>
 }
 
+/** The page's JSON-LD (seo-fixes M5 + S9: Organization, WebSite, SoftwareApplication + Offers, built from data) — the live page's own
+ *  block, moved out of the hero (release-17) so the landing keeps it whichever hero it shows: the `current` hero renders it in place,
+ *  as before; with the NEW hero the landing renders it once at the top of the page (./landing-page.tsx). It draws nothing. */
+export function LandingJsonLd({ ctx }: { ctx: LandingContext }) {
+  const { visitor, seo, s, catalog, appFlags } = ctx
+  const t = translatorFor(s.locale, 'landing')
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(landingGraph({
+        countryCode: s.countryCode,
+        currency: s.currency,
+        pageUrl: HATCHGRAB_ORIGIN + (countryPagePath(s.countryCode, 'landing') ?? ''),
+        catalog,
+        founderImage: aboutPhotoUrl(),
+        pricesShown: s.enabled,
+        apps: { ios: appFlags.iosApp, android: appFlags.androidApp },
+        app: {
+          name: BRANDS.HATCHGRAB.name,
+          applicationCategory: 'BusinessApplication',
+          applicationSubCategory: t('jsonLd.subCategory'),
+          description: t('jsonLd.description', { country: seo.short }),
+          inLanguage: seo.lang,
+          countriesSupported: visitor.menu.options.map(o => o.code),
+          audience: { '@type': 'BusinessAudience', audienceType: t('jsonLd.audience') },
+        },
+      })) }}
+    />
+  )
+}
+
 /** HERO + TRUST STRIP (page.tsx 233–371). */
 export function HeroSection({ ctx }: { ctx: LandingContext }) {
-  const { visitor, seo, s, catalog, trialMonths, appFlags } = ctx
+  const { s, trialMonths } = ctx
   const t = translatorFor(s.locale, 'landing')
   const br = () => <br />
   const lean = (c: React.ReactNode) => <span className="lean">{c}</span>
@@ -77,27 +117,7 @@ export function HeroSection({ ctx }: { ctx: LandingContext }) {
       <header className="hero">
         <div className="wrap hero-grid">
           <div>
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(landingGraph({
-                countryCode: s.countryCode,
-                currency: s.currency,
-                pageUrl: HATCHGRAB_ORIGIN + (countryPagePath(s.countryCode, 'landing') ?? ''),
-                catalog,
-                founderImage: aboutPhotoUrl(),
-                pricesShown: s.enabled,
-                apps: { ios: appFlags.iosApp, android: appFlags.androidApp },
-                app: {
-                  name: BRANDS.HATCHGRAB.name,
-                  applicationCategory: 'BusinessApplication',
-                  applicationSubCategory: t('jsonLd.subCategory'),
-                  description: t('jsonLd.description', { country: seo.short }),
-                  inLanguage: seo.lang,
-                  countriesSupported: visitor.menu.options.map(o => o.code),
-                  audience: { '@type': 'BusinessAudience', audienceType: t('jsonLd.audience') },
-                },
-              })) }}
-            />
+            <LandingJsonLd ctx={ctx} />
             <h1>{t.rich('hero.title', { lean })}</h1>
             <p className="hero-sub-sm">{t.rich('hero.subSmall', { br })}</p>
             <div className="hero-cta-row">

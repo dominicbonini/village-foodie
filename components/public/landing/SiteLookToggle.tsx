@@ -17,15 +17,16 @@ export function SiteLookToggle({ on }: { on: boolean }) {
     const q = new URLSearchParams(location.search)
     let changed = false
     const look = q.get('look'), pseudo = q.get('pseudo')
-    if (look === 'new' && read(SITE_LOOK_COOKIE) !== 'new') { write(SITE_LOOK_COOKIE, 'new'); changed = true }
-    if ((look === 'old' || look === 'off') && read(SITE_LOOK_COOKIE) !== null) { write(SITE_LOOK_COOKIE, null); changed = true }
+    // release-17: ON is the default (no cookie, or `new`); OFF is the cookie `old`
+    if (look === 'new' && read(SITE_LOOK_COOKIE) === 'old') { write(SITE_LOOK_COOKIE, null); changed = true }
+    if ((look === 'old' || look === 'off') && read(SITE_LOOK_COOKIE) !== 'old') { write(SITE_LOOK_COOKIE, 'old'); changed = true }
     if (pseudo === '1' && read(SITE_LOOK_PSEUDO_COOKIE) !== '1') { write(SITE_LOOK_PSEUDO_COOKIE, '1'); changed = true }
     if (pseudo === '0' && read(SITE_LOOK_PSEUDO_COOKIE) !== null) { write(SITE_LOOK_PSEUDO_COOKIE, null); changed = true }
     if (changed) location.reload()
   }, [])
   return (
     <button type="button" data-dev-toolbar="" data-site-look-toggle={on ? 'on' : 'off'} aria-pressed={on}
-      onClick={() => { write(SITE_LOOK_COOKIE, on ? null : 'new'); location.reload() }}
+      onClick={() => { write(SITE_LOOK_COOKIE, on ? 'old' : null); location.reload() }}
       // pinned from the TOP-LEFT corner, just under the header: a fixed element pinned to the right or the bottom jumped (a layout shift)
       // on the comparison page, whose wide table briefly resizes the layout viewport while scrolling; the top-left corner never moves
       style={{ position: 'fixed', top: 84, left: 8, zIndex: 2147483000, padding: '6px 12px', borderRadius: 999,

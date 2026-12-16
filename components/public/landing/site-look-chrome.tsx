@@ -1,10 +1,10 @@
 // components/public/landing/site-look-chrome.tsx — site-look-1 (9 December 2026, docs/site-look-1-report.md)
-// THE "NEW LOOK" KIT FOR components/landing/MarketingFrame.tsx — imported by the frame ONLY OUTSIDE PRODUCTION (a dynamic import behind
-// `process.env.NODE_ENV !== 'production'`, so a production build never contains it, nor its CSS) and never on the landing.
-//   • siteLook() — the switch (site-look.ts: the dev cookie hg-look=new; default OFF);
+// THE "NEW LOOK" KIT FOR components/landing/MarketingFrame.tsx — imported by the frame on every page but the landing. release-17
+// (16 December 2026): in production too, where the switch is always ON (it was dev-only and OFF in production until then).
+//   • siteLook() — the switch (site-look.ts: ON in production; in development ON unless the cookie hg-look=old);
 //   • newChrome() — with the switch ON, the new landing header and footer in place of the live LandingNav / LandingFooter, the new
 //     header's pop-up ("Try free" → UploadPopup), and the chrome class for site-look.css;
-//   • toggle() — the dev-only on / off pill (SiteLookToggle.tsx), on every marketing page.
+//   • toggle() — the dev-only on / off pill (SiteLookToggle.tsx), on every marketing page (the frame calls it outside production only).
 // The header's targets are the live header's on a sub-page: the logo → the country's landing, Features → its /features, Pricing → the
 // landing's #pricing, Help → the country's FAQ page (else /contact), Log in → /login. The footer is fed exactly as the live one.
 import type { ReactNode } from 'react'

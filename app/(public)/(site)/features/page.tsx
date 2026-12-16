@@ -162,10 +162,11 @@ export default async function FeaturesPage({ params, searchParams }: { params?: 
   const tPage = translatorFor(settings.locale, 'featuresPage')
   // site-chrome-1 (5 November 2026): offline protection's description is again the one sentence it was before copy-truth-1 (Dominic).
   const details = Object.fromEntries(FEATURE_TABLE.map(r => [r.id, tPage(`detail.${r.id}` as never)]))
-  // site-look-1 (9 December 2026, docs/site-look-1-report.md): with the dev-only "new look" switch ON, the compact plan table
-  // (components/public/landing/FeaturesPlanTable.tsx — no trial column, a trial note above, compact rows on phones). 🔴 OUTSIDE
-  // PRODUCTION ONLY: `NODE_ENV !== 'production'` is false in a production build, so nothing is imported or read and the live table renders.
-  const kit = process.env.NODE_ENV !== 'production' ? await import('@/components/public/landing/features-look') : null
+  // site-look-1 (9 December 2026, docs/site-look-1-report.md): with the "new look" switch ON, the compact plan table
+  // (components/public/landing/FeaturesPlanTable.tsx — no trial column, a trial note above, compact rows on phones).
+  // 🔴 release-17 (16 December 2026, Dominic): the switch is ON in production (site-look.ts — read from nothing there), so this is the
+  // live table; the dev pill can still switch it off in development (cookie hg-look=old) to compare with the old one.
+  const kit = await import('@/components/public/landing/features-look')
   const look = kit ? await kit.siteLook() : null
   const highlight = plans.find(p => p.highlighted)?.plan.key ?? null
 

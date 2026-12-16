@@ -16,6 +16,8 @@
 // which on a sub-page would do nothing — so the nav gets the country's landing address (LandingNav.tsx's table).
 // The footer gets the country's comparison column, its app flags (store-badges-1) and, only where the country's FAQ page has a
 // question to show, the FAQ link (faq-4, lib/faq/public.ts faqHrefFor).
+// 🔴 release-17 (16 December 2026, Dominic): the header and footer drawn are the NEW ones (components/public/landing/LandingHeader.tsx /
+// LandingFooter.tsx, through site-look-chrome.tsx) on every 'page' and 'split' page; the landing draws its own (nav / footer false).
 // ⛔ NOT for the focused flows (signup, login, password, verify, setup, the demo: a logo-only header that links home, no footer), and
 // not for Manage, the dashboard, Admin, the KDS, ordering pages, embeds, custom domains or Village Foodie — nor for the legal pages
 // INSIDE THE NATIVE APP, which keep their logo-only, link-free header (App Review 2.1 / 3.1.1; app/(legal)/layout.tsx).
@@ -47,10 +49,14 @@ const publicSans = Public_Sans({ subsets: ['latin'], variable: '--font-public-sa
 const courierPrime = Courier_Prime({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-courier-prime', display: 'swap', preload: false })
 const CHROME = `hg-landing ${archivo.variable} ${publicSans.variable} ${courierPrime.variable}`
 
-export async function MarketingFrame({ visitor, children, variant = 'page', locale, after }: {
+export async function MarketingFrame({ visitor, children, variant = 'page', locale, after, nav: withNav = true, footer: withFooter = true }: {
   visitor: VisitorCountry
   children: ReactNode
   variant?: 'page' | 'landing' | 'split'
+  /** release-17 (16 Dec 2026), the LANDING only (components/public/landing/landing-page.tsx): false when the page brings its own header
+   *  (the new hero's LandingHeader) or its own footer (the new LandingFooter) — the frame then draws none. Every other page: always both. */
+  nav?: boolean
+  footer?: boolean
   /** The chrome's language when it is not the country's: the English legal documents (en-GB, the language they are written in). */
   locale?: AppLocale
   /** Rendered after the demo modal's provider, inside the language boundary — a page's own JSON-LD that sat there. */
@@ -64,15 +70,17 @@ export async function MarketingFrame({ visitor, children, variant = 'page', loca
   const landing = variant === 'landing'
   // The landing's own anchors are bare (`#pricing`); every other page links back to the country's landing.
   const landingHref = landing ? undefined : visitor.paths.landing
-  // site-look-1 (9 December 2026, docs/site-look-1-report.md): the dev-only "new look" switch (components/public/landing/site-look.ts).
-  // 🔴 OUTSIDE PRODUCTION ONLY, AND NEVER ON THE LANDING: `dev` is replaced by `false` in a production build, so the kit is never
-  // imported there (not even its CSS) and every line below takes its `: live` branch — exactly as before.
+  // site-look-1 (9 December 2026, docs/site-look-1-report.md): the "new look" switch (components/public/landing/site-look.ts).
+  // 🔴 release-17 (16 December 2026, Dominic): ON IN PRODUCTION — every 'page' and 'split' page draws the NEW header and footer (and
+  // site-look.css's one orange / one navy), read from nothing (no cookie, no request: the built-ahead pages stay static). Development:
+  // ON too, unless the dev pill switches it off (cookie hg-look=old). NEVER ON THE LANDING: the landing's new header and footer are its
+  // own sections (components/public/landing/landing-page.tsx), with `nav` / `footer` false here.
   const dev = process.env.NODE_ENV !== 'production'
-  const kit = dev && !landing ? await import('@/components/public/landing/site-look-chrome') : null
+  const kit = !landing ? await import('@/components/public/landing/site-look-chrome') : null
   const look = kit ? await kit.siteLook() : null
   const fresh = kit && look?.on ? kit.newChrome({ visitor, locale: words, landingHref, comparison, apps, faqHref, pseudo: look.pseudo }) : null
-  const nav = fresh ? fresh.nav : <LandingNav {...(landing ? { ctaFirst: true } : { landingHref })} featuresHref={visitor.paths.features} locale={words} />
-  const footer = fresh ? fresh.footer : (
+  const nav = !withNav ? null : fresh ? fresh.nav : <LandingNav {...(landing ? { ctaFirst: true } : { landingHref })} featuresHref={visitor.paths.features} locale={words} />
+  const footer = !withFooter ? null : fresh ? fresh.footer : (
     <LandingFooter {...(landing ? {} : { landingHref })} featuresHref={visitor.paths.features} country={visitor.menu} locale={words} comparison={comparison}
       apps={apps} faqHref={faqHref} />
   )
@@ -99,8 +107,9 @@ export async function MarketingFrame({ visitor, children, variant = 'page', loca
       : [createElement('div', { key: 'c', className: chrome }, nav, ...content, footer), modal]
   const provider = createElement(DemoModalProvider, null, ...(Array.isArray(body) ? body : [body]))
   const lang = { locale: locale ?? localeOfCountry(settings), ...pageSeedProps(words, 'marketing') }
-  // site-look-1: OUTSIDE PRODUCTION ONLY (and not on the landing), a later sibling inside the language boundary — the dev toggle
-  // (data-dev-toolbar) on every marketing page, and with the switch ON the new header's pop-up ("Try free"). Production: never reached.
-  if (kit) return <PageLocale {...lang}>{provider}{after}{fresh?.popup}{kit.toggle(!!look?.on)}</PageLocale>
+  // site-look-1: (not on the landing) later siblings inside the language boundary — with the switch ON the new header's pop-up ("Try
+  // free"); OUTSIDE PRODUCTION ONLY, the dev toggle (data-dev-toolbar) on every marketing page.
+  if (kit && dev) return <PageLocale {...lang}>{provider}{after}{fresh?.popup}{kit.toggle(!!look?.on)}</PageLocale>
+  if (fresh) return <PageLocale {...lang}>{provider}{after}{fresh.popup}</PageLocale>
   return after === undefined ? <PageLocale {...lang}>{provider}</PageLocale> : <PageLocale {...lang}>{provider}{after}</PageLocale>
 }
