@@ -67,6 +67,7 @@ document.getElementById('setup')!.addEventListener('click', () => {
   const init = /window\.FB!\.init\(\{([\s\S]*?)\}\)/.exec(lib)?.[1] ?? ''
   t('FB.init is called with autoLogAppEvents: false and xfbml: false', /autoLogAppEvents:\s*false/.test(init) && /xfbml:\s*false/.test(init) && !/:\s*true/.test(init), init.replace(/\s+/g, ' '))
   const files = execFileSync('git', ['ls-files', 'app', 'components', 'lib', 'public'], { cwd: REPO }).toString().split('\n').filter(f => /\.(tsx?|jsx?|html|mjs|cjs)$/.test(f))
+    .filter(f => fs.existsSync(path.join(REPO, f)))   // delivery-3: a file deleted in the working tree (lib/deal-utils.ts) stays in git ls-files until committed
   const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1')
   const loads = files.filter(f => /connect\.facebook\.net|fbevents\.js|\bfbq\(|facebook\.com\/tr\b/.test(strip(read(f))))
   t('the only browser code that loads anything from Meta is lib/whatsapp/embedded-signup.ts (no Meta Pixel, fbevents.js, fbq or facebook.com/tr)', JSON.stringify(loads) === JSON.stringify(['lib/whatsapp/embedded-signup.ts']), loads)

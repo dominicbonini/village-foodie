@@ -92,6 +92,7 @@ const CYRILLIC = /[Ѐ-ӿ]/
 
   head('2 · "everywhere": no date formatter is left on a raw locale')
   const files = git(['ls-files', 'app', 'components', 'lib']).trim().split('\n').filter(f => /\.(ts|tsx)$/.test(f))
+    .filter(f => fs.existsSync(path.join(REPO, f)))   // delivery-3: a file deleted in the working tree (lib/deal-utils.ts) stays in git ls-files until committed
   const bad = []
   const RE = /(new Intl\.(DateTimeFormat|RelativeTimeFormat)|\.toLocaleDateString|\.toLocaleTimeString|\.toLocaleString)\(([^)]*)/g
   for (const f of files) {

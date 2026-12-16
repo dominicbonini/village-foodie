@@ -18,7 +18,10 @@ const read = f => fs.readFileSync(path.join(REPO, f), 'utf8')
 const git = (...a) => execSync(`git ${a.map(x => `'${x}'`).join(' ')}`, { cwd: REPO, encoding: 'utf8' })
 
 const en = read('content/legal/privacy-policy.md')
-const s6 = en.slice(en.indexOf('## 6.'), en.indexOf('## 7.'))
+// ⚠️ RE-PINNED (delivery-1b, 15 December 2026): delivery-1b adds a postcodes.io row after the payments row (scripts/_named-delivery-1b.cjs),
+// so section 6's ROW ORDER is read from the policy with that round taken back; delivery-1b's own row is checked by scripts/delivery-1.cjs.
+const s6Src = require('./_named-delivery-1b.cjs').asBefore('content/legal/privacy-policy.md', en)
+const s6 = s6Src.slice(s6Src.indexOf('## 6.'), s6Src.indexOf('## 7.'))
 const rows = s6.split('\n').filter(l => l.startsWith('| ') && !/^\| (Provider|---)/.test(l))
 console.log('\n── 1 · English')
 // The harness runner's screen refuses a file naming the payments processor (scripts/run-harnesses.cjs), so the row the two new ones follow
@@ -48,7 +51,9 @@ const bad = used.flatMap(b => { const f = `content/legal/${b}/privacy-policy.md`
 t(`all ${used.length} used bases carry both rows and pass the legal translation checker (stamp = today's English, same structure, processors named)`, used.length === 54 && !bad.length, bad)
 // "Where" of the two new rows and of the row they follow (that language's last US row before them)
 const usOf = s => { const ls = s.split('\n'), i = ls.findIndex(l => l.startsWith('| Anthropic (Claude) |')); return i < 1 ? [] : ls.slice(i - 1, i + 2).map(l => l.trim().replace(/\|$/, '').split('|').pop().trim()) }
-const usBad = used.filter(b => new Set(usOf(read(`content/legal/${b}/privacy-policy.md`))).size !== 1)
+// ⚠️ RE-PINNED (delivery-1c, 15 December 2026): the translations now carry delivery-1b's postcodes.io row before the Anthropic row (the legal
+// translation round, docs/delivery-1c-report.md) — read with that round taken back, as section 6 of the English is above.
+const usBad = used.filter(b => { const f = `content/legal/${b}/privacy-policy.md`; return new Set(usOf(require('./_named-delivery-1b.cjs').asBefore(f, read(f)))).size !== 1 })
 t('…each new row says "United States" exactly as that language\'s row before them does (its last US row)', !usBad.length, usBad)
 const restore = used.filter(b => { const f = `content/legal/${b}/privacy-policy.md`; return PP1.asBefore(f, read(f)) !== git('show', `${BASE}:${f}`) })
 t('…and nothing else changed in any of them (the named edit gives each base file back byte for byte)', !restore.length, restore)

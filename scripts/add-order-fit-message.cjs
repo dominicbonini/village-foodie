@@ -151,6 +151,20 @@ console.log('\n── THE OTHER SHAPES ─────────────�
   check(p.lines.some(l => l === 'Pizza for 17:00 would need to start cooking before your event opens.'), `pre-open sentence: "${p.lines.find(l => l.includes('before your event opens'))}"`)
 }
 {
+  // delivery-5 (16 Dec 2026): TOO SOON, NOT BEFORE OPENING. The event opened at 17:00; it is now 18:00. 6 pizzas for 18:05 on the same
+  // 2-batch, 5-minute grill need windows from 17:50 — after the opening, but already in the past. NOW binds, so the popup must not
+  // blame the event's opening (the delivery-4 open item 4 sentence); an empty slot well inside the evening said "before your event opens".
+  const P2 = { pizza: { secs: 300, batch: 2, countsToCapacity: true } }
+  const cx = { units: {}, cfg: P2, start: 17 * 60, kc: null, order: { pizza: 6 }, iv: 5, end: 19 * 60, now: 18 * 60 }
+  const p = popup(cx, '18:05')
+  const w = p.fit.why.find(x => x.kind === 'preopen')
+  check(!!w && w.byNow === true, `too soon recorded as NOW binding (byNow ${w && w.byNow})`)
+  check(p.lines.some(l => l === 'It\u2019s too late to start cooking Pizza for 18:05.') && !p.lines.some(l => l.includes('before your event opens')), `too-soon sentence: "${p.lines.join(' / ')}"`)
+  // …and the true pre-open case above keeps its sentence: byNow is absent there.
+  const pre = popup({ units: {}, cfg: P2, start: 17 * 60, kc: null, order: { pizza: 6 }, iv: 5, end: 19 * 60 }, '17:00').fit.why.find(x => x.kind === 'preopen')
+  check(!!pre && pre.byNow === undefined, 'the opening-bound case carries no byNow (its sentence is unchanged)')
+}
+{
   // TWO REASONS, and the order must be batch → kitchen.
   const P2 = { pizza: { secs: 300, batch: 2, countsToCapacity: true } }
   const cx = { units: { '17:05': { pizza: 2 } }, cfg: P2, start: 17 * 60, kc: 2, order: { pizza: 2 }, iv: 5, end: 19 * 60 }

@@ -68,9 +68,16 @@ function badFetches(src) {
 //   compare-fix-2.cjs:288   the check that every importer connects through comparison-db.ts, with no createClient / service-role key / dotenv
 //   checker-prep-1.cjs:38   the check that the import step keeps its two REST secrets (it reads the workflow file as text)
 //   checker-prep-1.cjs:53   the check that the checker step keeps its REST store and gets no SUPABASE_DB_URL
+//   delivery-2.cjs:111      (delivery-4, 16 Dec 2026) the check that the address lookup asks Google's geocode URL — a stubbed fetch records
+//                           the URL and the harness compares it as a string; nothing leaves the machine (no real key, no real request)
+//   emails-i18n-1.cjs:414   (delivery-5, 16 Dec 2026) the check that the empty-schedule route returns 'switched off' BEFORE it creates a
+//                           database client — it reads the route as text and compares two indexOf positions; the harness itself connects
+//                           to nothing and sends no email (every email is rendered in-process)
 const SCREEN_EXEMPT_LINES = {
   'compare-fix-2.cjs': ['2e4644cc1eeef40d405d220ad0996f326bb7ff760e40f7b36ae5e673fc2bf11e'],
   'checker-prep-1.cjs': ['5bd59a01bd08d958fc42b8b3a2db1a032927583f97f94938c958d73af5945121', '998db4f527c8c1c3ca816c9b8da79f3584fb18e1f1edbe5f250768a8ca410bc2'],
+  'delivery-2.cjs': ['4e3681ad16ce3895e8f322f5531dd068ff1bededb87167bf1e30861ef7f725cd'],
+  'emails-i18n-1.cjs': ['94ac29261ecc4149edc4527f92c229a6bfec0a8c08a53ca861efc14f4d84cd4b'],
 }
 const lineHash = l => require('crypto').createHash('sha256').update(l.trim()).digest('hex')
 function screen(file, src) {

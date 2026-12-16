@@ -20,7 +20,7 @@ parts/calc|US|fracFree	code: US behaviour — COMPARE: ¢ minor-unit suffix, fee
 parts/calc|US|fracFreeYes	code: US behaviour — COMPARE: ¢ minor-unit suffix, feeLabel “2.9% + 30¢”, pctLabel / Intl percentages
 parts/contact|US|html	code: about-page-footer-link + contact-1-form + US behaviour — US behaviour (unclassified)
 parts/contact|US|meta	code: metadataBase-www + seo-s1-canonical + US behaviour — US behaviour (unclassified)
-parts/legal|US|chrome	code: legal-logo-country + legal-country-terms-link + site-chrome-1-legal-chrome
+parts/legal|US|chrome	code: legal-logo-country + legal-country-terms-link + site-chrome-1-legal-chrome + US behaviour — US LEGAL DRAFT (19 Oct 2026): the legal footer’s “Country terms” link (legal-country-terms-link, precise on GB)
 parts/legal|US|meta-privacy	code: metadataBase-www + legal-titles-absolute + seo-s1-canonical + gsc-index-2-legal-hreflang
 parts/legal|US|meta-terms	code: metadataBase-www + legal-titles-absolute + seo-s1-canonical + gsc-index-2-legal-hreflang
 parts/footer|US|html	code: US behaviour — TIDY: Village Foodie’s discovery prompts are hidden for a truck outside GB (the newsletter, the weekly-schedule button, Hire / Add my Business / Truck Directory, the claim links)

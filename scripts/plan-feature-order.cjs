@@ -138,9 +138,10 @@ head('2 · the same rows, the same words, the same gates')
 
   /* 🔴 NO ROW WAS LOST OR GAINED — 32 (the old 33 less 'Online ordering — Pay at Hatch', removed on Dominic's request,
      20 October 2026), whatever the WhatsApp flag (the flag decides "coming soon", not the row).
-     ⚠️ RE-PINNED (features-list-1, 4 November 2026): 34 — one row out (Advanced reporting), three in. */
-  t('🔴 the list is 34 rows, with no duplicate id and no duplicate name, and every row has its words (en-GB)',
-    FEATURE_TABLE.length === 34 && new Set(ids).size === ids.length && new Set(ids.map(nameOf)).size === ids.length
+     ⚠️ RE-PINNED (features-list-1, 4 November 2026): 34 — one row out (Advanced reporting), three in.
+     ⚠️ RE-PINNED (delivery-1, 15 December 2026): 35 — "Delivery orders" in (shown only where the country has delivery). */
+  t('🔴 the list is 35 rows, with no duplicate id and no duplicate name, and every row has its words (en-GB)',
+    FEATURE_TABLE.length === 35 && new Set(ids).size === ids.length && new Set(ids.map(nameOf)).size === ids.length
     && ids.every(id => typeof nameOf(id) === 'string' && nameOf(id).length > 0))
 
   /* ⛔ NO PLAN APPEARS IN THE LIST — no plan key and no per-plan cell. Which plan has a row is data. */
@@ -221,8 +222,9 @@ head('3 · one source, and nobody re-sorts it on the way to a screen')
   // ⚠️ RE-PINNED (plans-everywhere-1, 19 November 2026): the filter may also leave out the card-only rows (CARD_ONLY_ROWS) where trucks
   // can't take online card payments — still a FILTER of FEATURE_TABLE by group, so the order is untouched.
   // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): it filters by group, then orders with byAvailability.
+  // ⚠️ RE-PINNED (delivery-1, 15 December 2026): …and leaves out the delivery rows (DELIVERY_ROWS) unless `delivery` is true — still a filter.
   t('⚠️ tableGroups filters FEATURE_TABLE by group, then orders each group with byAvailability',
-    /rows: byAvailability\(FEATURE_TABLE\.filter\(r => r\.group === group && \(opts\.cards !== false \|\| !CARD_ONLY_ROWS\.includes\(r\.id\)\)\), r => r, opts\.catalog, opts\.plans\)/.test(read('lib/plan-offer.ts')))
+    /rows: byAvailability\(FEATURE_TABLE\.filter\(r => r\.group === group && \(opts\.cards !== false \|\| !CARD_ONLY_ROWS\.includes\(r\.id\)\) && \(opts\.delivery === true \|\| !DELIVERY_ROWS\.includes\(r\.id\)\)\), r => r, opts\.catalog, opts\.plans\)/.test(read('lib/plan-offer.ts')))
 }
 
 // ── SUMMARY ───────────────────────────────────────────────────────────────────────────────────────

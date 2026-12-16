@@ -131,7 +131,9 @@ function seed() {
 }
 const OP_DB = s => jsonDb(clone(s))
 const NOTE_FIELDS = ['notes', 'line_notes', 'items', 'deals']
-const strip = r => { const o = { ...r }; for (const k of NOTE_FIELDS) delete o[k]; return o }
+// ⚠️ RE-PINNED (delivery-1c, 15 December 2026, docs/delivery-1c-report.md): delivery-1's deletion step also writes the delivery columns'
+// no-delivery values (null) — set aside through the chain (scripts/_named-delivery-1.cjs rowAsBefore; a real delivery value would still show).
+const strip = r => { const o = { ...require('./_named-delivery-1.cjs').rowAsBefore(r) }; for (const k of NOTE_FIELDS) delete o[k]; return o }
 const linesNoNotes = v => (Array.isArray(v) ? v.map(l => { if (!l || typeof l !== 'object') return l; const { specialInstructions, slotNotes, ...rest } = l; void specialInstructions; void slotNotes; return rest }) : v)
 
 ;(async () => {
@@ -266,7 +268,8 @@ const linesNoNotes = v => (Array.isArray(v) ? v.map(l => { if (!l || typeof l !=
     const N = require('./_named-france-privacy-1.cjs')
     t('the named re-pin module gives START back byte for byte (both documents and lib/legal.ts), and is chained first by terms-postpay-1\'s', ['content/legal/privacy-policy.md', 'content/legal/country-specific-terms.md', 'lib/legal.ts'].every(f => N.asBefore(f, read(f)) === atStart(f))
       && require('./_named-terms-postpay-1.cjs').undoCode('content/legal/privacy-policy.md', PP) === PP0 && N.LANDED)
-    t('terms-and-conditions.md is unchanged', read('content/legal/terms-and-conditions.md') === atStart('content/legal/terms-and-conditions.md'))
+    // ⚠️ RE-PINNED (delivery-2, 16 December 2026): delivery-2's Google Maps sentence and date taken back first (scripts/_named-delivery-2.cjs).
+    t('terms-and-conditions.md is unchanged', require('./_named-delivery-2.cjs').asBefore('content/legal/terms-and-conditions.md', read('content/legal/terms-and-conditions.md')) === atStart('content/legal/terms-and-conditions.md'))
   }
 
   // ══ C ═════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -307,7 +310,8 @@ const linesNoNotes = v => (Array.isArray(v) ? v.map(l => { if (!l || typeof l !=
       if (/\]\(\/country-terms\)/.test(L.body(pp).slice(0, L.body(pp).indexOf('\n---\n')))) rest.push(`${l}: the privacy intro still links the country terms`)
     }
     for (const l of UNUSED) for (const f of ['privacy-policy.md', 'country-specific-terms.md', 'terms-and-conditions.md']) if (read(`content/legal/${l}/${f}`) !== atStart(`content/legal/${l}/${f}`)) unused.push(`${l}/${f}`)
-    for (const l of BASES) if (read(`content/legal/${l}/terms-and-conditions.md`) !== atStart(`content/legal/${l}/terms-and-conditions.md`)) tc.push(l)
+    // ⚠️ RE-PINNED (delivery-2, 16 December 2026): each terms file read through delivery-2's named undo (its Google Maps sentence, date, stamp).
+    for (const l of BASES) { const f = `content/legal/${l}/terms-and-conditions.md`; if (require('./_named-delivery-2.cjs').asBefore(f, read(f)) !== atStart(f)) tc.push(l) }
     t(`${USED.length} × 2 files stamped with today's English (none stale)`, stale.length === 0, stale.slice(0, 5))
     t(`…and structure-clean: headings, section numbers, bullets, tables, links, every number, email and web address, processors (scripts/_legal-translations.cjs)`, drift.length === 0, drift.slice(0, 5))
     t('no "Privacy, for everyone in …" part left in any used locale: each of the 16 country sections keeps exactly one ### part', h3.length === 0, h3)

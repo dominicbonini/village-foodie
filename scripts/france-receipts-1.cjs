@@ -185,14 +185,23 @@ const HEAD_EXTRA = "\nexport * as R from '@/lib/receipt'\nexport * as LG from '@
     const facts = factsOf(cc, rowH, business)
     // — the email —
     const eS = S.Mail.formatConfirmationEmail(emailParams(cc, rowS)), eH = H.Mail.formatConfirmationEmail({ ...emailParams(cc, rowH), receipt: facts })
-    let exp = eS.html.replace(/(letter-spacing:0\.06em">)([^<]*)(<\/p>)/, (_, a, b, c) => a + b + (facts.receiptNo ? ` · ${esc(facts.receiptNo)}` : '') + `<br><span style="font-size:12px;font-weight:400;letter-spacing:0;text-transform:none">${esc(facts.soldAt)}</span>` + c)
+    // ⚠️ RE-PINNED (delivery-6, 16 December 2026, docs/delivery-6-report.md): the receipt number left the order-number line for a small
+    // grey line at the BOTTOM of the receipt box, after the totals ("ORDER #8 · RECEIPT NO. 126" → "ORDER #8" … "Receipt no. 126").
+    let exp = eS.html.replace(/(letter-spacing:0\.06em">)([^<]*)(<\/p>)/, (_, a, b, c) => a + b + `<br><span style="font-size:12px;font-weight:400;letter-spacing:0;text-transform:none">${esc(facts.soldAt)}</span>` + c)
+    if (facts.receiptNo) { const at = exp.indexOf('</table>', exp.indexOf('letter-spacing:0.06em">')) + '</table>'.length; exp = exp.slice(0, at) + `\n    <p style="margin:10px 0 0;font-size:12px;color:#94a3b8">${esc(facts.receiptNo)}</p>` + exp.slice(at) }
     if (business) exp = insertAt(exp, '\n  <p style="text-align:center;margin-top:20px', `\n  <div style="margin-top:16px;padding-top:12px;border-top:1px solid #f1f5f9;font-size:11px;line-height:1.5;color:#94a3b8;text-align:center">\n    ${facts.business.map(esc).join('<br>')}\n  </div>\n`, true)
     if (exp !== eH.html) bad.email.push({ label, d: firstDiff(exp, eH.html) })
     if (eS.subject !== eH.subject) bad.email.push({ label, d: 'subject' })
     const tl = eS.text.split('\n')
     const pw = tl.lastIndexOf(tl.find(l => /HatchGrab/.test(l)))
-    const expText = [tl[0], ...(facts.receiptNo ? [facts.receiptNo] : []), facts.soldAt, ...tl.slice(1, pw), ...(business ? facts.business : []), ...tl.slice(pw)].join('\n')
-    if (expText !== eH.text) bad.text.push({ label, d: firstDiff(expText, eH.text) })
+    // ⚠️ RE-PINNED (delivery-6): the text part's receipt number moved likewise — from under the title to right after the total (and its
+    // tax lines). Checked as: the text without that one line is START's plus the date and business lines, and the line sits after the total block.
+    const expText = [tl[0], facts.soldAt, ...tl.slice(1, pw), ...(business ? facts.business : []), ...tl.slice(pw)].join('\n')
+    const hl = eH.text.split('\n'), ri = facts.receiptNo ? hl.indexOf(facts.receiptNo) : -1
+    const taxL = H.Mail.includedTaxTextLines(emailParams(cc, rowH).charges, emailParams(cc, rowH).money)
+    const hNoNo = ri >= 0 ? hl.filter((_, i) => i !== ri).join('\n') : eH.text
+    const placed = !facts.receiptNo || (ri > 1 && (taxL.length ? hl[ri - 1] === taxL[taxL.length - 1] : /\d/.test(hl[ri - 1])) && !taxL.includes(hl[ri + 1]) && hl.indexOf(facts.receiptNo, ri + 1) < 0)
+    if (expText !== hNoNo || !placed) bad.text.push({ label, d: expText !== hNoNo ? firstDiff(expText, hNoNo) : `receipt no. at line ${ri}: after "${hl[ri - 1]}"` })
     // — the truck's new-order email: byte-identical —
     const nS = S.Mail.formatNewOrderEmail(newOrderParams(cc, rowS)), nH = H.Mail.formatNewOrderEmail(newOrderParams(cc, rowH))
     if (J(nS) !== J(nH)) bad.neworder.push(label)
@@ -239,7 +248,8 @@ const HEAD_EXTRA = "\nexport * as R from '@/lib/receipt'\nexport * as LG from '@
     // 🔴 THE COMPARISON IS LIVE: a date one minute out, or a receipt part with no date, is caught.
     const p = priced(H, 'FR', BASKETS.single), row = rowOf('FR', p, { receipt_no: 142 }), f = factsOf('FR', row, false)
     const pS = priced(S, 'FR', BASKETS.single), eS = S.Mail.formatConfirmationEmail(emailParams('FR', rowOf('FR', pS, { receipt_no: 142 })))
-    const exp = eS.html.replace(/(letter-spacing:0\.06em">)([^<]*)(<\/p>)/, (_, a, b, c) => a + b + ` · ${esc(f.receiptNo)}<br><span style="font-size:12px;font-weight:400;letter-spacing:0;text-transform:none">${esc(f.soldAt)}</span>` + c)
+    let exp = eS.html.replace(/(letter-spacing:0\.06em">)([^<]*)(<\/p>)/, (_, a, b, c) => a + b + `<br><span style="font-size:12px;font-weight:400;letter-spacing:0;text-transform:none">${esc(f.soldAt)}</span>` + c)
+    { const at = exp.indexOf('</table>', exp.indexOf('letter-spacing:0.06em">')) + '</table>'.length; exp = exp.slice(0, at) + `\n    <p style="margin:10px 0 0;font-size:12px;color:#94a3b8">${esc(f.receiptNo)}</p>` + exp.slice(at) }   // ⚠️ RE-PINNED (delivery-6)
     const off = H.Mail.formatConfirmationEmail({ ...emailParams('FR', row), receipt: { ...f, soldAt: '24/11/2026 12:42' } }).html
     const noDate = H.Mail.formatConfirmationEmail({ ...emailParams('FR', row), receipt: { ...f, soldAt: null } }).html
     t('the comparison is live: a date of sale one minute out, or a receipt part without its date, does not match', off !== exp && noDate !== exp && H.Mail.formatConfirmationEmail({ ...emailParams('FR', row), receipt: f }).html === exp)

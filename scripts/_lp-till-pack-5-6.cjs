@@ -24,6 +24,10 @@ const FILES = [...new Set(COMMITS.flatMap(c => git(['show', '--name-only', '--fo
 
 /** The file's text with exactly till-pack-5-6's committed edits taken back out (null: till-pack-5-6 created it). */
 function asBefore(f, cur) {
+  // delivery-1c (15 December 2026): delivery-1's newer edits to account deletion and retention (scripts/_named-delivery-1.cjs) are taken
+  // back first, newest first, as the named chain does; a file delivery-1 did not touch is passed through unchanged.
+  // deals-1b (16 December 2026): through scripts/_named-deals-1.cjs, which takes delivery-1's chain back first, then deals-1's pairs.
+  if (typeof cur === 'string') { const d1 = require('./_named-deals-1.cjs').undoCode(f, cur); if (d1 === null) throw new Error(`[_lp-till-pack-5-6] ${f}: delivery-1's or deals-1's edits are not there exactly once`); cur = d1 }
   const mine = COMMITS.filter(c => git(['show', '--name-only', '--format=', c]).split('\n').includes(f))
   if (!mine.length) return cur
   const first = mine[0], last = mine[mine.length - 1]

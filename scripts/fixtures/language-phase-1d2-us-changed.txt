@@ -12,7 +12,7 @@ shell/US|shell|tab|settings	code: store-badges-1-settings-prop+paperwork-1-tab
 shell/US|shell|tab|payments	code: plans-payments-on-trial-prop+plans-a2-payments-features-prop+paperwork-1-tab
 shell/US|shell|tab|billing	code: paperwork-1-tab+billing-2-token-prop
 shell/US|shell|tab|menu|extras	code: paperwork-1-tab
-shell/US|shell|tab|menu|deals	code: paperwork-1-tab
+shell/US|shell|tab|menu|deals	code: paperwork-1-tab+deals-1-deals-tab-prop
 shell/US|shell|tab|social|locations	code: paperwork-1-tab
 shell/US|shell|tab|social|wide	code: paperwork-1-tab
 shell/US|shell|tab|schedule|eventTypes	code: paperwork-1-tab

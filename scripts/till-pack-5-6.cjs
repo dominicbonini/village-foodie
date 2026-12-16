@@ -420,7 +420,15 @@ export { POST as archivePOST } from '@/app/api/till/archive/route'`)
   t('H3 · its objects can never be changed or deleted: a BEFORE UPDATE OR DELETE trigger on storage.objects refuses (HGT01) any object of that bucket', /create trigger till_archive_objects_keep before update or delete on storage\.objects/.test(C) && /if old\.bucket_id = 'till-archives' then\s+raise exception/.test(C))
   t('H4 · and the code never overwrites (upload with upsert: false) nor deletes an archive (no remove call on the bucket anywhere)', /upsert: false/.test(read('lib/till/archive.ts')) && !/storage\.from\(ARCHIVE_BUCKET\)\.remove|till-archives['"]\)\.remove/.test(['lib/till/archive.ts', 'lib/account-deletion.ts', 'lib/delete-truck.ts'].map(read).join('\n')))
   t('H5 · nothing raises a new guard refusal (HGT02–HGT04 stay reserved); place_order_atomic_v2 not touched', !/errcode\s*=\s*'HGT0[234]'/.test(C) && !/place_order_atomic_v2/.test(C.replace(/md5\(pg_get_functiondef[^\n]*/g, '')))
-  const mine = git('log', '--format=', '--name-only', '--grep=^till-pack-5-6', `${START}..HEAD`).split('\n').concat(git('diff', '--name-only', 'HEAD').split('\n'), git('ls-files', '--others', '--exclude-standard').split('\n')).filter(Boolean)
+  // ⚠️ RE-PINNED (delivery-1c, 15 December 2026, docs/delivery-1c-report.md): "this work" counts every UNCOMMITTED file, so delivery-1/1b/1c's
+  // own screens and lib/email.ts (its "on its way" sender) read as till-pack-5-6's while they are uncommitted — set aside by name
+  // (scripts/_named-delivery-1.cjs WORKING_FILES; no effect once committed). Any other uncommitted file is still caught.
+  // ⚠️ RE-PINNED (deals-1b, 16 December 2026, docs/deals-1b-report.md): deals-1/1b's uncommitted screens, routes and the language files it
+  // added its 16 keys to are set aside the same way (scripts/_named-deals-1.cjs WORKING_FILES / isWorkingMessages; no effect once committed).
+  const DL = require('./_named-deals-1.cjs')
+  const D1W = new Set([...require('./_named-delivery-1.cjs').WORKING_FILES, ...DL.WORKING_FILES])
+  const working = f => D1W.has(f) || DL.isWorkingMessages(f)
+  const mine = git('log', '--format=', '--name-only', '--grep=^till-pack-5-6', `${START}..HEAD`).split('\n').concat(git('diff', '--name-only', 'HEAD').split('\n').filter(f => !working(f)), git('ls-files', '--others', '--exclude-standard').split('\n').filter(f => !working(f))).filter(Boolean)
   const screens = mine.filter(f => /^components\//.test(f) || /^app\/(?!api\/)/.test(f) || /\.tsx$/.test(f))
   t('H6 · NO SCREEN: no component, page or .tsx file is changed by this work', screens.length === 0, screens)
   const msgFiles = mine.filter(f => /^messages\/[^/]+\.json$/.test(f))

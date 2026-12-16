@@ -33,7 +33,7 @@ const SEEDS = require('./_country-settings-gb.cjs')
 const snake = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k.replace(/[A-Z]/g, c => '_' + c.toLowerCase()), v]))
 
 const STUBS = {
-  'next/font/google': ['Archivo', 'Public_Sans', 'Courier_Prime', 'Noto_Sans_JP', 'Noto_Sans_HK', 'Noto_Sans_Thai', 'Noto_Sans_Arabic'].map(n => `export const ${n} = () => ({ variable: 'font-${n}', className: 'font-${n}', style: {} })`).join('\n'),
+  'next/font/google': ['Archivo', 'Public_Sans', 'Courier_Prime', 'Caveat', 'Noto_Sans_JP', 'Noto_Sans_HK', 'Noto_Sans_Thai', 'Noto_Sans_Arabic'].map(n => `export const ${n} = () => ({ variable: 'font-${n}', className: 'font-${n}', style: {} })`).join('\n'),
   'next/headers': `
     const H = () => globalThis.__mcReq || { headers: {}, cookies: {} }
     export async function headers() { const r = H(); return { get: k => r.headers[k.toLowerCase()] ?? null, has: k => k.toLowerCase() in r.headers } }

@@ -127,7 +127,10 @@ function seed() {
 }
 const MINE = r => r.truck_id === 'tA' || r.truck_id === 'tB'
 const IDENT = ['customer_name', 'customer_email', 'customer_phone']
-const noIdent = r => { const o = { ...r }; for (const k of IDENT) delete o[k]; return o }
+// ⚠️ RE-PINNED (delivery-1c, 15 December 2026, docs/delivery-1c-report.md): delivery-1's deletion step also writes the delivery columns'
+// no-delivery values (null) on orders and drafts — set aside through the chain (scripts/_named-delivery-1.cjs rowAsBefore / rowsAsBefore).
+const D1 = require('./_named-delivery-1.cjs')
+const noIdent = r => { const o = { ...D1.rowAsBefore(r) }; for (const k of IDENT) delete o[k]; return o }
 const TABLES = ['operators', 'trucks', 'truck_users', 'orders', 'order_drafts', 'order_payments', 'whatsapp_logs', 'messages']
 
 ;(async () => {
@@ -154,7 +157,7 @@ const TABLES = ['operators', 'trucks', 'truck_users', 'orders', 'order_drafts', 
     t('…every other column of every draft byte-identical to START\'s result (notes cleared by 2b as before; totals, promoted_at, payment intent kept)',
       J(dbH.T.order_drafts.map(noIdent)) === J(dbS.T.order_drafts.map(noIdent)))
     t('…and the other account\'s draft untouched (name, email, phone and its note)', J(dbH.T.order_drafts.find(d => d.truck_id === 'tX')) === J(SEED.order_drafts.find(d => d.truck_id === 'tX')))
-    t('orders byte-identical to START\'s result — the identity step and france-privacy-1\'s notes step exactly as before', J(dbH.T.orders) === J(dbS.T.orders) && !NOTE_RE.test(J(dbH.T.orders.filter(MINE))))
+    t('orders byte-identical to START\'s result — the identity step and france-privacy-1\'s notes step exactly as before', J(D1.rowsAsBefore(dbH.T.orders)) === J(dbS.T.orders) && !NOTE_RE.test(J(dbH.T.orders.filter(MINE))))
     t('order_payments byte-identical to the seed and never written', J(dbH.T.order_payments) === J(SEED.order_payments) && !dbH.writes.some(([, tb]) => tb === 'order_payments'))
     t('operators, trucks and staff end exactly as START\'s run left them', ['operators', 'trucks', 'truck_users'].every(tb => J(dbH.T[tb]) === J(dbS.T[tb])))
     const counts = db => Object.fromEntries(TABLES.map(tb => [tb, db.T[tb].length]))
@@ -217,7 +220,9 @@ const TABLES = ['operators', 'trucks', 'truck_users', 'orders', 'order_drafts', 
     // the code, scripts/_named-till-pack-5-6.cjs for the policy — both throw if the edits are not there exactly) and compares every other byte.
     const LP56 = require('./_lp-till-pack-5-6.cjs'), N56 = require('./_named-till-pack-5-6.cjs')
     const asBefore56 = f => (f === 'content/legal/privacy-policy.md' ? N56.asBefore(f, read(f)) : LP56.asBefore(f, read(f)))
-    const src = read('lib/account-deletion.ts'), code = src.replace(/\/\/.*$/gm, '')
+    // ⚠️ RE-PINNED (delivery-1c, 15 December 2026): delivery-1 added the delivery columns to the orders step's update (one of the two 2d
+    // counts) — its edits taken back through the chain (scripts/_named-delivery-1.cjs) before the code is read; delivery-1.cjs proves its own.
+    const src = D1.asBefore('lib/account-deletion.ts', read('lib/account-deletion.ts')), code = src.replace(/\/\/.*$/gm, '')
     const at = re => code.search(re)
     const i2b = at(/notesPatch\(r\)/), i2c = at(/from\(table\)\.delete\(\)\.eq\('truck_id', truckId\)/), i2d = at(/\.from\('order_drafts'\)\s*\.update\(\{ customer_name: ANON_LABEL/), i3 = at(/\.from\('truck_users'\)/)
     t('the new steps come after 2b (the notes) and before 3 (staff): 2b → 2c WhatsApp → 2d drafts → 3', i2b > 0 && i2c > i2b && i2d > i2c && i3 > i2d, [i2b, i2c, i2d, i3])
@@ -234,7 +239,9 @@ const TABLES = ['operators', 'trucks', 'truck_users', 'orders', 'order_drafts', 
     const pp = read('content/legal/privacy-policy.md')
     t('the privacy policy still says what the new steps make true: WhatsApp kept 12 months at most, and account deletion removes personal data',
       /\*\*WhatsApp messages your customers send a truck, and our automatic replies:\*\* 12 months\./.test(pp) && /We will delete your account and personal data, except where we are required to retain records for accounting or legal reasons\./.test(pp)
-      && /When an operator's account is deleted, we also remove their customers' names, contact details and notes from the orders we keep\./.test(pp))
+      // ⚠️ RE-PINNED (delivery-1b, 15 December 2026): Dominic's approved delivery text adds "delivery addresses" to this sentence
+      // (scripts/_named-delivery-1b.cjs); what the steps make true is unchanged, and delivery-1's deletion step clears the address too.
+      && /When an operator's account is deleted, we also remove their customers' names, contact details, delivery addresses and notes from the orders we keep\./.test(pp))
   }
 
   console.log(`\n${pass} passed, ${fail} failed`)

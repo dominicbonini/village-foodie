@@ -1,0 +1,136 @@
+{
+ "lib/account-deletion.ts": [
+  [
+   "  // function exists to avoid.\n  // delivery-1 (15 December 2026): a delivery order's address, driver note and postcode point are identity too — they go with the name.\n  const DELIVERY_IDENTITY_CLEARED = { delivery_address: null, delivery_note: null, delivery_lat: null, delivery_lng: null }\n  let ordersAnonymised = 0",
+   "  // function exists to avoid.\n  let ordersAnonymised = 0"
+  ],
+  [
+   "      .from('orders')\n      .update({ customer_name: ANON_LABEL, customer_email: null, customer_phone: null, ...DELIVERY_IDENTITY_CLEARED })\n      .eq('truck_id', truckId)",
+   "      .from('orders')\n      .update({ customer_name: ANON_LABEL, customer_email: null, customer_phone: null })\n      .eq('truck_id', truckId)"
+  ],
+  [
+   "      .from('order_drafts')\n      .update({ customer_name: ANON_LABEL, customer_email: null, customer_phone: null, ...DELIVERY_IDENTITY_CLEARED })\n      .eq('truck_id', truckId)",
+   "      .from('order_drafts')\n      .update({ customer_name: ANON_LABEL, customer_email: null, customer_phone: null })\n      .eq('truck_id', truckId)"
+  ]
+ ],
+ "lib/order-retention.ts": [
+  [
+   "\ninterface Row {\n  order_key: string; customer_name?: string | null; customer_email?: string | null; customer_phone?: string | null; notes?: string | null; items?: Json; deals?: Json; line_notes?: Json\n  /** delivery-1: the delivery address, the driver note and the postcode's point. */\n  delivery_address?: Json; delivery_note?: string | null; delivery_lat?: number | null; delivery_lng?: number | null\n}\n",
+   "\ninterface Row { order_key: string; customer_name?: string | null; customer_email?: string | null; customer_phone?: string | null; notes?: string | null; items?: Json; deals?: Json; line_notes?: Json }\n"
+  ],
+  [
+   "  if (!blank(row.customer_phone)) patch.customer_phone = null\n  // delivery-1 (15 December 2026): a delivery order's address, driver note and postcode point go too. The distance, charge and\n  // times stay — they hold nothing about the person.\n  if (row.delivery_address != null) patch.delivery_address = null\n  if (!blank(row.delivery_note)) patch.delivery_note = null\n  if (row.delivery_lat != null) patch.delivery_lat = null\n  if (row.delivery_lng != null) patch.delivery_lng = null\n  Object.assign(patch, notesPatch(row))   // france-privacy-1: the notes half, shared with account deletion",
+   "  if (!blank(row.customer_phone)) patch.customer_phone = null\n  Object.assign(patch, notesPatch(row))   // france-privacy-1: the notes half, shared with account deletion"
+  ],
+  [
+   "\nconst COLS = 'order_key, created_at, customer_name, customer_email, customer_phone, notes, items, deals, line_notes, delivery_address, delivery_note, delivery_lat, delivery_lng'   // france-notes-1: + line_notes; delivery-1: + the delivery details\n",
+   "\nconst COLS = 'order_key, created_at, customer_name, customer_email, customer_phone, notes, items, deals, line_notes'   // france-notes-1: + line_notes\n"
+  ],
+  [
+   "    // Only rows that may still hold something: a name, email, phone or note — or anything in the recheck window.\n    q = q.or(`customer_name.neq.\"\",customer_email.not.is.null,customer_phone.not.is.null,notes.not.is.null,delivery_address.not.is.null,delivery_note.not.is.null,delivery_lat.not.is.null,created_at.gte.\"${recheckFromIso}\"`)\n    if (table === 'order_drafts') q = q.not('promoted_at', 'is', null)   // abandoned drafts are DELETED by purge_order_drafts",
+   "    // Only rows that may still hold something: a name, email, phone or note — or anything in the recheck window.\n    q = q.or(`customer_name.neq.\"\",customer_email.not.is.null,customer_phone.not.is.null,notes.not.is.null,created_at.gte.\"${recheckFromIso}\"`)\n    if (table === 'order_drafts') q = q.not('promoted_at', 'is', null)   // abandoned drafts are DELETED by purge_order_drafts"
+  ]
+ ],
+ "app/(app)/dashboard/[token]/kds/page.tsx": [
+  [
+   "  const { toasts, showToast, dismissToast } = useToasts()\n  const { scheduleReadyEmail, undoReady, scheduleOnItsWayEmail, cancelOnItsWayEmail } = useReadyEmailUndo({ token, pin, showToast, refetch: () => fetchAllRef.current() })\n",
+   "  const { toasts, showToast, dismissToast } = useToasts()\n  const { scheduleReadyEmail, undoReady } = useReadyEmailUndo({ token, pin, showToast, refetch: () => fetchAllRef.current() })\n"
+  ],
+  [
+   "    findOrder: (k) => orders.find(o => o.order_key === k),\n    refreshPendingStatus, dropOverlayEntry, scheduleReadyEmail, undoReady, scheduleOnItsWayEmail, cancelOnItsWayEmail,\n    // Through the REF, not a direct self-call: handleAction is a useCallback, and naming itself in its",
+   "    findOrder: (k) => orders.find(o => o.order_key === k),\n    refreshPendingStatus, dropOverlayEntry, scheduleReadyEmail, undoReady,\n    // Through the REF, not a direct self-call: handleAction is a useCallback, and naming itself in its"
+  ]
+ ],
+ "components/dashboard/OrderCard.tsx": [
+  [
+   "  const expanded = true\n  const tD = useT('delivery')   // delivery-1\n  const isDelivery = order.order_type === 'delivery'\n  const t = useT('orderCard')",
+   "  const expanded = true\n  const t = useT('orderCard')"
+  ],
+  [
+   "    if (effectivePaid || heldAuthorisation) {\n      // delivery-1: on a delivery order the same completion reads \"Out for delivery\" (Completed list, the same payment handling).\n      return <Btn label={isDelivery ? tD('card.outForDelivery') : t('collected')} colour=\"dark\" loading={isLoading('collected')} onClick={() => onAction('collected', order.order_key)} />\n    }",
+   "    if (effectivePaid || heldAuthorisation) {\n      return <Btn label={t('collected')} colour=\"dark\" loading={isLoading('collected')} onClick={() => onAction('collected', order.order_key)} />\n    }"
+  ],
+  [
+   "          <>\n            {/* delivery-1b: on a delivery order \"collected\" reads \"out for delivery\" — the same two actions underneath. */}\n            <Btn label={`${t('cashIcon')} ${isDelivery ? tD('card.cashAndOut') : t('cashAndCollected')}`} colour=\"money\" loading={isLoading('collected_cash')}\n              onClick={() => onAction('collected_cash', order.order_key)} />",
+   "          <>\n            <Btn label={`${t('cashIcon')} ${t('cashAndCollected')}`} colour=\"money\" loading={isLoading('collected_cash')}\n              onClick={() => onAction('collected_cash', order.order_key)} />"
+  ],
+  [
+   "              onClick={() => onAction('collected_cash', order.order_key)} />\n            <Btn label={`💳 ${isDelivery ? tD('card.cardAndOut') : t('cardAndCollected')}`} colour=\"money\" loading={isLoading('collected_card')}\n              onClick={() => onAction('collected_card', order.order_key)} />",
+   "              onClick={() => onAction('collected_cash', order.order_key)} />\n            <Btn label={`💳 ${t('cardAndCollected')}`} colour=\"money\" loading={isLoading('collected_card')}\n              onClick={() => onAction('collected_card', order.order_key)} />"
+  ],
+  [
+   "      // The CASH PAIR above is decided before this line; from here the label is the shared one.\n      // delivery-1b: a one-press delivery reads \"Mark paid & out for delivery\" (same action, same booking).\n      return <Btn label={isDelivery ? tD('card.markPaidAndOut') : completionLabel({ paid: effectivePaid, heldAuthorisation, completionPresses, partPaid: effectivePartPaid, balanceLabel: money(balance.balanceMinor), locale })}\n        colour=\"dark\" loading={isLoading('collected')} onClick={() => onAction('collected', order.order_key, { booksPayment: true })} />",
+   "      // The CASH PAIR above is decided before this line; from here the label is the shared one.\n      return <Btn label={completionLabel({ paid: effectivePaid, heldAuthorisation, completionPresses, partPaid: effectivePartPaid, balanceLabel: money(balance.balanceMinor), locale })}\n        colour=\"dark\" loading={isLoading('collected')} onClick={() => onAction('collected', order.order_key, { booksPayment: true })} />"
+  ],
+  [
+   "          same button, which would have made a third copy. Same order, same strings. */}\n      {isDelivery && (effectivePaid || heldAuthorisation) ? tD('card.outForDelivery') : isDelivery && completionPresses === 'one' ? tD('card.markPaidAndOut') : completionLabel({ paid: effectivePaid, heldAuthorisation, completionPresses, partPaid: effectivePartPaid, balanceLabel: money(balance.balanceMinor), locale })}\n    </button>",
+   "          same button, which would have made a third copy. Same order, same strings. */}\n      {completionLabel({ paid: effectivePaid, heldAuthorisation, completionPresses, partPaid: effectivePartPaid, balanceLabel: money(balance.balanceMinor), locale })}\n    </button>"
+  ],
+  [
+   "  // phone gets no glyph and nothing to tap — never an affordance that leads nowhere.\n  // ── delivery-1: THE DELIVERY STRIP — one dark-purple line under the header, the word DELIVERY always in it. Dashboard:\n  // \"DELIVERY · arrives ~18:20 · 1.4 mi ›\"; kitchen screen and Cook view: \"DELIVERY · ~18:20 ›\" (no distance). Red from the promised\n  // arrival until Out for delivery (never red once out). Tapping it opens the contact panel (the address lives there).\n  const deliveryAddr = isDelivery ? addressOf(order.delivery_address) : null\n  const deliveryClock = isDelivery ? deliveryTimeFor(order.slot, Number(order.delivery_mins ?? 0)) : null\n  const deliveryLate = isDelivery && !!order.delivery_due_at && order.status !== 'collected' && !['cancelled', 'rejected'].includes(String(order.status))\n    && Date.now() >= new Date(order.delivery_due_at).getTime()\n  // delivery-1c (Dominic's review, 15 Dec): the time is always kept; the distance is the first thing to go.\n  //   kitchen screen / Cook: \"DELIVERY · ~18:20\" (+ \" · outside area\" / \" · not checked\") — never a distance, never \"arrives\".\n  //   dashboard: \"DELIVERY · ~18:20\" + \" · 1.4 mi\" (the distance wraps out of sight when the card is too narrow, never an\n  //   ellipsis through the time); with an override \"DELIVERY · arrives ~18:20 · outside area\" (no distance).\n  //   No time at all (a legacy row): just \"DELIVERY\".\n  const deliveryStripParts = (() => {\n    if (!isDelivery) return { main: '', dist: '' }\n    const word = tD('card.word')\n    const time = deliveryClock ? formatTime(deliveryClock, cardTime) : null\n    const override = order.delivery_override === 'outside_area' ? tD('card.outsideArea') : order.delivery_override === 'not_checked' ? tD('card.notChecked') : ''\n    if (kdsMode || cardStyle === 'cook') return { main: [word, time ? tD('card.kitchen', { time }) : '', override].filter(Boolean).join(' · '), dist: '' }\n    if (override) return { main: [word, time ? tD('card.arrives', { time }) : '', override].filter(Boolean).join(' · '), dist: '' }\n    const unit = truck?.delivery?.unit ?? 'miles'\n    const dist = order.delivery_distance_m != null ? tD('card.distance', { unit, n: String(metresToUnit(order.delivery_distance_m, unit)) }) : ''\n    return { main: [word, time ? tD('card.kitchen', { time }) : ''].filter(Boolean).join(' · '), dist }\n  })()\n  const deliveryStrip = isDelivery ? (\n    <button type=\"button\" data-delivery-strip={deliveryLate ? 'late' : 'on-time'}\n      onClick={(e) => { e.stopPropagation(); setShowContact(v => !v) }}\n      style={{ background: deliveryLate ? '#DC2626' : '#4338CA', minHeight: kdsMode || cardStyle === 'cook' ? undefined : 44 }}\n      className=\"w-full text-left text-white text-xs font-black tracking-wide px-3 py-1.5 flex items-center gap-1\">\n      {/* One line high: when \" · 1.4 mi\" does not fit it wraps to a second line that is clipped, so it drops whole. */}\n      <span className=\"flex-1 min-w-0 flex flex-wrap overflow-hidden h-4 leading-4\" data-delivery-strip-text>\n        <span className=\"truncate max-w-full\">{deliveryStripParts.main}</span>\n        {deliveryStripParts.dist && <span className=\"whitespace-pre\" data-delivery-distance>{` · ${deliveryStripParts.dist}`}</span>}\n      </span><span aria-hidden className=\"flex-shrink-0\">›</span>\n    </button>\n  ) : null\n\n  const nameEl = (className: string) => (",
+   "  // phone gets no glyph and nothing to tap — never an affordance that leads nowhere.\n  const nameEl = (className: string) => ("
+  ],
+  [
+   "\n      {deliveryStrip}\n\n      {showContact && (",
+   "\n      {showContact && ("
+  ],
+  [
+   "        <div className=\"px-4 py-2 bg-white border-t border-slate-100 text-xs space-y-0.5\">\n          {/* delivery-1: the address only here, when the operator opens the panel — never on the card by default. No map link. */}\n          {isDelivery && deliveryAddr && (\n            <div className=\"pb-1\">\n              <p className=\"text-[10px] font-black tracking-wider text-slate-500\">{tD('card.deliverTo')}</p>\n              {addressLines(deliveryAddr).map((l, i) => <p key={i} className=\"text-sm font-semibold text-slate-800\">{l}</p>)}\n              {order.delivery_note && <p className=\"mt-1 text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded px-2 py-1\">📝 {order.delivery_note}</p>}\n            </div>\n          )}\n          {order.customer_email && (",
+   "        <div className=\"px-4 py-2 bg-white border-t border-slate-100 text-xs space-y-0.5\">\n          {order.customer_email && ("
+  ],
+  [
+   "                        <div className=\"flex items-baseline justify-between gap-2 text-sm\">\n                          <span className=\"flex-1 font-normal text-slate-900\">{count}× {itemName}</span>\n                          {/* ⚠️ THIS SPAN IS THE PRICE COLUMN, ALREADY EMPTY — a deal slot never carries",
+   "                        <div className=\"flex items-baseline justify-between gap-2 text-sm\">\n                          <span className=\"flex-1 font-normal text-slate-900\">1× {itemName}</span>\n                          {/* ⚠️ THIS SPAN IS THE PRICE COLUMN, ALREADY EMPTY — a deal slot never carries"
+  ],
+  [
+   "import '@/lib/i18n/catalog/orderCard'\nimport '@/lib/i18n/catalog/delivery'   // delivery-1\nimport { addressOf, addressLines, deliveryTimeFor, metresToUnit } from '@/lib/delivery/rules'\nimport { formatTime } from '@/lib/time-utils'\nimport { groupDealPicks } from '@/lib/deal-slots'   // deals-1\n",
+   "import '@/lib/i18n/catalog/orderCard'\nimport { groupDealPicks } from '@/lib/deal-slots'   // deals-1\n"
+  ]
+ ],
+ "lib/email.ts": [
+  [
+   "// Shared email formatting and sending for order confirmations\nimport '@/lib/i18n/catalog/delivery'   // delivery-1\nimport { phoneLinkDigits } from '@/lib/phone'",
+   "// Shared email formatting and sending for order confirmations\nimport { phoneLinkDigits } from '@/lib/phone'"
+  ],
+  [
+   "  receipt?: ReceiptFacts | null\n  /** delivery-1: a delivery order — the orange DELIVERY box (its time and address) replaces the collection box and the venue line.\n   *  `time` is the DELIVERY time (\"HH:MM\", ready + minutes) or null. Absent: exactly as before. */\n  delivery?: { time: string | null; address: string } | null\n}): { subject: string; html: string; text: string } {",
+   "  receipt?: ReceiptFacts | null\n}): { subject: string; html: string; text: string } {"
+  ],
+  [
+   "\n  // delivery-1: the DELIVERY box (orange tag, \"Around {time}\", \"Delivering to {address}\") in place of the collection box.\n  const dt = translatorFor(params.money.locale, 'delivery')\n  const deliveryTime = params.delivery?.time ? formatSlot(params.delivery.time, params.time) : null\n  const deliverySection = params.delivery && !isReady ? `\n    <div style=\"background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;padding:14px 16px;margin-bottom:12px;text-align:center\">\n      <span style=\"display:inline-block;background:#FFF7ED;color:#C2410C;border:1px solid #C2410C;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:800;letter-spacing:0.06em\">${dt('email.tag')}</span>\n      ${deliveryTime ? `<p style=\"margin:8px 0 0;font-size:17px;font-weight:800;color:#1e293b\">${dt('email.around', { time: deliveryTime })}</p>` : ''}\n      <p style=\"margin:6px 0 0;font-size:14px;color:#475569\">${escHtml(dt('email.deliveringTo', { address: params.delivery.address }))}</p>\n    </div>` : ''\n\n  const notesSection = params.notes ? `",
+   "\n  const notesSection = params.notes ? `"
+  ],
+  [
+   "  const venueOneLine = eventAddressLine({ venueName: params.venueName, town: params.venueTown, region: params.venueRegion, postcode: params.venuePostcode }, params.addressFormat)\n  const collectionSection = venueOneLine && !params.delivery\n    ? `<p style=\"margin:12px 0 0;font-size:14px;color:#475569\">📍 ${venueOneLine}</p>`",
+   "  const venueOneLine = eventAddressLine({ venueName: params.venueName, town: params.venueTown, region: params.venueRegion, postcode: params.venuePostcode }, params.addressFormat)\n  const collectionSection = venueOneLine\n    ? `<p style=\"margin:12px 0 0;font-size:14px;color:#475569\">📍 ${venueOneLine}</p>`"
+  ],
+  [
+   "\n  ${params.delivery ? deliverySection : slotSection}\n",
+   "\n  ${slotSection}\n"
+  ],
+  [
+   "      ? `${t('confirmation.textReady')}${payNote.readySuffix}`\n      : params.delivery\n      ? [dt('email.tag'), deliveryTime ? dt('email.around', { time: deliveryTime }) : '', dt('email.deliveringTo', { address: params.delivery.address })].filter(Boolean).join(' · ')\n      : params.slotAdjustedFrom && params.slot",
+   "      ? `${t('confirmation.textReady')}${payNote.readySuffix}`\n      : params.slotAdjustedFrom && params.slot"
+  ],
+  [
+   "    payNote.text,\n    venueOneLine && !params.delivery ? `📍 ${venueOneLine}` : '',\n    (() => {",
+   "    payNote.text,\n    venueOneLine ? `📍 ${venueOneLine}` : '',\n    (() => {"
+  ],
+  [
+   "\nconst escDelivery = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;')\n/** delivery-1: the operator email's DELIVERY block. */\nfunction deliveryOperatorHtml(d: { address: string; note: string | null }, locale: string | null | undefined): string {\n  const dt = translatorFor(locale, 'delivery')\n  return `<p style=\"margin:0 0 8px\"><span style=\"display:inline-block;background:#4338CA;color:#ffffff;border-radius:6px;padding:3px 10px;font-size:13px;font-weight:800;letter-spacing:0.06em\">${dt('email.operatorTag')}</span></p>\n            <p style=\"font-size:15px;margin:0 0 6px\"><strong>${escDelivery(dt('email.operatorTo', { address: d.address }))}</strong></p>\n            ${d.note ? `<p style=\"margin:0 0 8px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:6px 8px\">${escDelivery(dt('email.operatorNote', { note: d.note }))}</p>` : ''}`\n}\nfunction deliveryOperatorText(d: { address: string; note: string | null }, locale: string | null | undefined): string {\n  const dt = translatorFor(locale, 'delivery')\n  return [dt('email.operatorTag'), dt('email.operatorTo', { address: d.address }), d.note ? dt('email.operatorNote', { note: d.note }) : ''].filter(Boolean).join('\\n')\n}\n\n/** delivery-1: \"Order #{id} is on its way — {truck}\". Sent after the \"Out for delivery\" undo window, only to an order with an email. */\nexport function formatOnItsWayEmail(params: { orderId: string; truckName: string; address: string; viewUrl: string; money: MoneyFormat }): { subject: string; html: string; text: string } {\n  const dt = translatorFor(params.money.locale, 'delivery')\n  const t = emailT(params.money.locale)\n  const subject = dt('email.onItsWaySubject', { id: params.orderId, truck: params.truckName })\n  const html = `<!DOCTYPE html>\n<html${langAttrOf(params.money.locale)}>\n<body style=\"font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:480px;margin:0 auto;padding:20px;color:#1e293b;background:#ffffff\">\n  <div style=\"text-align:center;padding:20px 0 16px\">\n    <div style=\"width:56px;height:56px;background:#FFF7ED;border-radius:50%;margin:0 auto 12px;font-size:24px;line-height:56px\">🛵</div>\n    <h1 style=\"font-size:22px;font-weight:800;margin:0 0 6px\">${escDelivery(dt('email.onItsWayHeading'))}</h1>\n    <p style=\"color:#475569;margin:0;font-size:15px\">${escDelivery(dt('email.onItsWayTo', { address: params.address }))}</p>\n  </div>\n  <div style=\"text-align:center;margin:8px 0 20px\">\n    <a href=\"${params.viewUrl}\" style=\"display:inline-block;background:${HATCHGRAB_LOGO_ORANGE_HEX};color:#ffffff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 22px\">${escDelivery(dt('email.viewOrder'))}</a>\n  </div>\n  <p style=\"text-align:center;margin-top:20px;font-size:11px;color:#94a3b8\">\n    ${t.markup('confirmation.poweredBy', { brand: chunks => `<a href=\"https://hatchgrab.com\" style=\"color:${HATCHGRAB_LOGO_ORANGE_HEX};text-decoration:none;font-weight:700\">${chunks}</a>` })}${privacyFooterHtml(t as never)}\n  </p>\n</body>\n</html>`\n  const text = [dt('email.onItsWayHeading'), dt('email.onItsWayTo', { address: params.address }), '', `${dt('email.viewOrder')}: ${params.viewUrl}`, '', t('common.poweredByText'), privacyFooterText(t as never)].join('\\n')\n  return { subject, html: withEmailDirection(params.money.locale, html), text }\n}\n\n/**",
+   "\n/**"
+  ],
+  [
+   "  time: TimeSettings\n  /** delivery-1: a delivery order — \"DELIVERY\" and the address (and the driver's note) at the top. Absent: exactly as before. */\n  delivery?: { address: string; note: string | null; time: string | null } | null\n}): { subject: string; html: string; text: string } {",
+   "  time: TimeSettings\n}): { subject: string; html: string; text: string } {"
+  ],
+  [
+   "            <p>${t.markup('from', { id: orderId, name: customerName, b: strong })}</p>\n            ${params.delivery ? deliveryOperatorHtml(params.delivery, money.locale) : ''}\n            ${params.delivery && slot && params.delivery.time\n              ? `<p style=\"font-size:16px\"><strong>⏰ ${escDelivery(translatorFor(money.locale, 'delivery')('email.operatorTime', { ready: slot, time: formatSlot(params.delivery.time, params.time) ?? params.delivery.time }))}</strong></p>`\n              : slot ? `<p style=\"font-size:16px\"><strong>⏰ ${t('collection', { time: slot })}</strong></p>` : `<p>${t('asap')}</p>`}\n            ${(venueName || venueTown) ? `<p>📍 ${eventAddressLine({ venueName, town: venueTown, region: venueRegion, postcode: venuePostcode }, addressFormat)}</p>` : ''}",
+   "            <p>${t.markup('from', { id: orderId, name: customerName, b: strong })}</p>\n            ${slot ? `<p style=\"font-size:16px\"><strong>⏰ ${t('collection', { time: slot })}</strong></p>` : `<p>${t('asap')}</p>`}\n            ${(venueName || venueTown) ? `<p>📍 ${eventAddressLine({ venueName, town: venueTown, region: venueRegion, postcode: venuePostcode }, addressFormat)}</p>` : ''}"
+  ],
+  [
+   "  // joined by \". \" — a later phase can make them locale lists.\n  const text = (params.delivery ? deliveryOperatorText(params.delivery, money.locale) + '\\n' : '') + t('text', {\n    id: orderId, name: customerName,",
+   "  // joined by \". \" — a later phase can make them locale lists.\n  const text = t('text', {\n    id: orderId, name: customerName,"
+  ]
+ ]
+}

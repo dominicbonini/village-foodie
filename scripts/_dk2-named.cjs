@@ -30,7 +30,11 @@ const LAYERS = ['v32', 'eo2', 'v31', 'eo1']   // newest first (demo-v3-2 added v
 /** The newer rounds' edits taken back (newest first). IDEMPOTENT: an edit whose `after` is there once is put back, one not there is
  *  left alone (a tree from before that round), one there more than once → null. */
 function undoLater(file, text, only) {
-  let out = text
+  // delivery-1c (15 December 2026): delivery-1's edits to the kitchen screen and the order card (scripts/_named-delivery-1.cjs) are newer
+  // than every layer here — taken back first, as the chain does everywhere else.
+  // deals-1b (16 December 2026): deals-1's edits to the order card (scripts/_named-deals-1.cjs, which takes delivery-1's back first).
+  let out = only ? text : require('./_named-deals-1.cjs').undoCode(file, text)
+  if (out === null) return null
   for (const layer of only ? [only] : LAYERS) {
     for (const [before, after] of LATER[layer][file] || []) {
       const n = out.split(after).length - 1

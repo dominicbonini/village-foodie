@@ -233,7 +233,11 @@ const SUBMIT = (extra = {}) => ({ truckId: 'test-kitchen', ...CUSTOMER, slot: '1
   // ── the two trees ──
   const startDir = extract(START)
   const S = await bundleTree(startDir, 'start', ROUTES, { stubs: STUBS, patches: PATCHES })
-  const H = await bundleTree(REPO, 'head', ROUTES, { stubs: STUBS, patches: PATCHES })
+  // ⚠️ RE-PINNED (deals-1b, 16 December 2026, docs/deals-1b-report.md): deals-1b checks EVERY deal's picks, and this harness's "Meal Deal"
+  // (no slots, picks under named keys) predates deals — the check is taken back out of THIS tree's routes through the named chain
+  // (scripts/_named-deals-1.cjs patchesAsBefore: `if (false)` in place of the three guards — HEAD's code). START has no such guard.
+  const DL = require('./_named-deals-1.cjs')
+  const H = await bundleTree(REPO, 'head', ROUTES, { stubs: STUBS, patches: [...PATCHES, ...(DL.LANDED ? DL.patchesAsBefore() : [])] })
   const SM = await bundleTree(startDir, 'start-manage', MANAGE, { patches: [ACCESS('owner')] }), HM = await bundleTree(REPO, 'head-manage', MANAGE, { patches: [ACCESS('owner')] })
 
   // ══ B ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -295,8 +299,12 @@ const SUBMIT = (extra = {}) => ({ truckId: 'test-kitchen', ...CUSTOMER, slot: '1
     const rH = await run(H, async () => json(await H.SubmitPOST(post('/api/orders/submit', SUBMIT()))), tables())
     const prep = r => { const o = JSON.parse(J(rowsOf(r.db).find(x => x.order_key === 'ok-hatch-1'))); return { ...o, status: 'pending', order_key: 'ok-c1' } }
     const OLD = { ...prep(rS), line_notes: null }, NEW = prep(rH)
+    // ⚠️ RE-PINNED (delivery-1c, 15 December 2026, docs/delivery-1c-report.md): delivery-1 (20261163) gave orders delivery columns and the
+    // charge snapshot now stores delivery_fee_minor 0 on every order — set aside through the chain (scripts/_named-delivery-1.cjs
+    // rowAsBefore / deepRowsAsBefore: only the no-delivery values; a real delivery value would still show). The rows compared are unchanged.
+    const D1 = require('./_named-delivery-1.cjs'), D1row = D1.rowAsBefore, D1deep = D1.deepRowsAsBefore
     t('the fixture: two dish notes (one empty), a deal slot note and an order note — START stores them in items (old-style), this tree in line_notes (new-style); otherwise the same row', NOTE_RE.test(J(OLD.items)) && NOTE_RE.test(J(OLD.deals)) && !NOTE_RE.test(J(NEW.items) + J(NEW.deals)) && NOTE_RE.test(J(NEW.line_notes)) && OLD.notes === 'Ring twice'
-      && J(L.withLineNotes(NEW)) === J((({ line_notes, ...o }) => o)(OLD)), firstDiff(J((({ line_notes, ...o }) => o)(OLD)), J(L.withLineNotes(NEW))))
+      && J(D1row(L.withLineNotes(NEW))) === J((({ line_notes, ...o }) => o)(OLD)), firstDiff(J((({ line_notes, ...o }) => o)(OLD)), J(D1row(L.withLineNotes(NEW)))))
     const startRow = { ...OLD }; delete startRow.line_notes   // START's database has no such column
     const views = async (O, M, row) => {
       const out = {}
@@ -324,7 +332,8 @@ const SUBMIT = (extra = {}) => ({ truckId: 'test-kitchen', ...CUSTOMER, slot: '1
     const PARTS = [['confirmEmail', 'the customer confirmation email (HTML + text) the operator\'s confirm sends from the stored row'], ['statusApi', 'the status API (/api/orders/[id] — the order page\'s in-page confirmation reads it too)'], ['statusPage', 'the status page'],
       ['dashOrders', 'the dashboard API\'s orders (the dashboard, the KDS, the edit screens)'], ['dashKeys', 'the dashboard API\'s keys'], ['tickets', 'the ticket bytes, 58 and 80 mm'], ['report', 'Reports (get_report — its Orders and Items CSVs)']]
     for (const [k, label] of PARTS) {
-      t(`${label}: byte-identical to START — old-style AND new-style`, J(vS[k]) === J(vO[k]) && J(vS[k]) === J(vN[k]), J(vS[k]) !== J(vN[k]) ? firstDiff(J(vS[k]), J(vN[k])) : firstDiff(J(vS[k]), J(vO[k])))
+      const [cS, cO, cN] = [vS[k], vO[k], vN[k]].map(D1deep)   // delivery-1c: the delivery columns' no-delivery values set aside (above)
+      t(`${label}: byte-identical to START — old-style AND new-style`, J(cS) === J(cO) && J(cS) === J(cN), J(cS) !== J(cN) ? firstDiff(J(cS), J(cN)) : firstDiff(J(cS), J(cO)))
     }
     t('…and the comparison carries the notes (they are in what START shows: the email, the API, the dashboard rows, the tickets, Reports)', NOTE_RE.test(J(vS.confirmEmail)) && NOTE_RE.test(J(vS.statusApi)) && NOTE_RE.test(J(vS.dashOrders)) && NOTE_RE.test(J(vS.report)) && vS.tickets.length === 1 && vS.confirmEmail.length >= 1 && vS.report.status === 200 && vS.dashOrders.length === 1, { email: NOTE_RE.test(J(vS.confirmEmail)), api: NOTE_RE.test(J(vS.statusApi)), dash: NOTE_RE.test(J(vS.dashOrders)), report: NOTE_RE.test(J(vS.report)), tickets: vS.tickets.length, reportKeys: Object.keys(vS.report.report || {}) })
     // the emails sent while the order is placed: the customer's and the truck's new-order email, from the submit and from the walk-up
@@ -371,8 +380,11 @@ const SUBMIT = (extra = {}) => ({ truckId: 'test-kitchen', ...CUSTOMER, slot: '1
     // undo (scripts/_named-france-privacy-1.cjs) is START's, byte for byte.
     const legalChanged = execFileSync('git', ['diff', '--name-only', START, '--', 'content/legal'], { cwd: REPO, encoding: 'utf8' }).trim().split('\n').filter(Boolean)
     const FPU = f => require('./_named-france-privacy-1.cjs').asBefore(f, read(f))
-    t('the job reads line_notes with the rest (COLS) and the privacy text is not touched by france-notes-1 (france-privacy-1\'s later change aside)', /const COLS = '[^']*, line_notes'/.test(read('lib/order-retention.ts'))
-      && legalChanged.every(f => /(^|\/)(privacy-policy|country-specific-terms)\.md$/.test(f))
+    // ⚠️ RE-PINNED (delivery-1c, 15 December 2026): delivery-1 appended the delivery columns to COLS — taken back through the chain first.
+    t('the job reads line_notes with the rest (COLS) and the privacy text is not touched by france-notes-1 (france-privacy-1\'s later change aside)', /const COLS = '[^']*, line_notes'/.test(require('./_named-delivery-1.cjs').asBefore('lib/order-retention.ts', read('lib/order-retention.ts')))
+      // ⚠️ RE-PINNED (delivery-2, 16 December 2026): delivery-2 added the Google Maps sentence to every terms-and-conditions.md — a terms
+      // file counts as untouched when delivery-2's named undo (scripts/_named-delivery-2.cjs) gives START's text back.
+      && legalChanged.filter(f => !(/terms-and-conditions\.md$/.test(f) && require('./_named-delivery-2.cjs').asBefore(f, read(f)) === execFileSync('git', ['show', `${START}:${f}`], { cwd: REPO, encoding: 'utf8' }))).every(f => /(^|\/)(privacy-policy|country-specific-terms)\.md$/.test(f))
       && ['content/legal/privacy-policy.md', 'content/legal/country-specific-terms.md'].every(f => FPU(f) === execFileSync('git', ['show', `${START}:${f}`], { cwd: REPO, encoding: 'utf8' })), legalChanged.filter(f => !/(privacy-policy|country-specific-terms)\.md$/.test(f)))
   }
 

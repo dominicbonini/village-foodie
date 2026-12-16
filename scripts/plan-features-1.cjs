@@ -189,15 +189,19 @@ const PROD = { define: { 'process.env.NODE_ENV': '"production"' } }
   // …and with the two new rows taken away, the table is exactly the hand order again (the rule moves only what the data moves).
   const OLDCAT = { ...CATALOG, features: CATALOG.features.filter(f => !TWO.includes(f.feature)) }
   const oldRows = O.tableGroups({ catalog: OLDCAT, plans: O.tableColumns(OLDCAT, 'GB') }).flatMap(g => g.rows.map(r => r.id))
-  const handRows = L.FEATURE_GROUPS.flatMap(g => FT.filter(r => r.group === g).map(r => r.id))
+  // ⚠️ RE-PINNED (delivery-1, 15 December 2026): the hand order without the delivery rows — tableGroups leaves them out unless the
+  // country has delivery (`delivery: true`), and this call passes none.
+  const handRows = L.FEATURE_GROUPS.flatMap(g => FT.filter(r => r.group === g && !O.DELIVERY_ROWS.includes(r.id)).map(r => r.id))
   t('without this round\'s two rows the rendered order IS the hand order (nothing else moves today)', JSON.stringify(oldRows) === JSON.stringify(handRows), oldRows)
 
   // ══ §4 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
   head('§4 every list reaches the one helper; nobody else sorts')
   const SURFACES = [
-    ['components/pricing/PlanTable.tsx (/features, Manage › Billing — desktop table and phone rows)', /tableGroups\(\{ cards: offersOnlineCardPayments\(settings\), catalog, plans \}\)/],
-    ['components/public/landing/FeaturesPlanTable.tsx (the new look\'s compact table)', /tableGroups\(\{ cards: offersOnlineCardPayments\(settings\), catalog, plans \}\)/],
-    ['lib/plans-pdf.ts (the plans PDF)', /tableGroups\(\{ cards: cardsOn, catalog, plans: tcols \}\)/],
+    // ⚠️ RE-PINNED (delivery-1, 15 December 2026): each renderer also passes `delivery` (the country's delivery_available), so the
+    // "Delivery orders" row shows only where delivery is on. Still one call to tableGroups; the order is still byAvailability's.
+    ['components/pricing/PlanTable.tsx (/features, Manage › Billing — desktop table and phone rows)', /tableGroups\(\{ cards: offersOnlineCardPayments\(settings\), delivery: settings\.deliveryAvailable === true, catalog, plans \}\)/],
+    ['components/public/landing/FeaturesPlanTable.tsx (the new look\'s compact table)', /tableGroups\(\{ cards: offersOnlineCardPayments\(settings\), delivery: settings\.deliveryAvailable === true, catalog, plans \}\)/],
+    ['lib/plans-pdf.ts (the plans PDF)', /tableGroups\(\{ cards: cardsOn, delivery: s\.deliveryAvailable === true, catalog, plans: tcols \}\)/],
     ['lib/enquiries/answer-pack-server.ts (the enquiry answer pack)', /FEATURE_GROUPS\.flatMap\(g => byAvailability\(FEATURE_TABLE\.filter\(r => r\.group === g\), r => r, catalog, columns\)\)/],
   ]
   for (const [label, re] of SURFACES) { const f = label.split(' ')[0]; t(`${label}`, re.test(codeOf(read(f)))) }

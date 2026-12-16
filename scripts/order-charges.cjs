@@ -58,12 +58,17 @@ export async function stripeAccountForTruck() { return 'acct_harness' }`,
 }
 
 let M
+// ⚠️ RE-PINNED (deals-1b, 16 December 2026, docs/deals-1b-report.md): deals-1b checks EVERY deal's picks, and this harness's "Meal Deal" (no
+// slots, picks under named keys) predates deals — so its order would be refused (400 deal_pick_invalid). The check is taken back out of this
+// tree's routes through the named chain (scripts/_named-deals-1.cjs patchesAsBefore: `if (false)` in place of the three guards — HEAD's code).
+const DL = require('./_named-deals-1.cjs')
+const dealsBack = file => (DL.LANDED ? DL.patchesAsBefore().filter(p => p.file === file) : [])
 async function mods() {
   if (M) return M
   M = {
-    submit: await kit.bundle('submit', "export { POST } from '@/app/api/orders/submit/route'\nexport { clearCountrySettingsCache } from '@/lib/country-settings'", { stubs: STUBS, patches: [EMAIL_PATCH] }),
+    submit: await kit.bundle('submit', "export { POST } from '@/app/api/orders/submit/route'\nexport { clearCountrySettingsCache } from '@/lib/country-settings'", { stubs: STUBS, patches: [EMAIL_PATCH, ...dealsBack('app/api/orders/submit/route.ts')] }),
     promote: await kit.bundle('promote', "export { promoteDraft } from '@/lib/payments/promote-draft'\nexport { clearCountrySettingsCache } from '@/lib/country-settings'", { stubs: STUBS, patches: [EMAIL_PATCH] }),
-    action: await kit.bundle('action', "export { POST } from '@/app/api/dashboard/action/route'\nexport { clearCountrySettingsCache } from '@/lib/country-settings'", { stubs: STUBS, patches: [EMAIL_PATCH] }),
+    action: await kit.bundle('action', "export { POST } from '@/app/api/dashboard/action/route'\nexport { clearCountrySettingsCache } from '@/lib/country-settings'", { stubs: STUBS, patches: [EMAIL_PATCH, ...dealsBack('app/api/dashboard/action/route.ts')] }),
   }
   if (AFTER_CODE) {
     M.engine = await kit.bundle('engine', "export * as E from '@/lib/order-charges'\nexport * as R from '@/lib/order-charge-rules'\nexport { clearCountrySettingsCache } from '@/lib/country-settings'")

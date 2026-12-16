@@ -407,6 +407,42 @@ const LEGAL_RE = /\bUK law\b|\blaw requires\b|\bby law\b|\blegally\b|\blegal(ly)
   for (const k of Object.keys(enGB.emailOperator?.emptySchedule || {})) NEW_WORDING[`emailOperator.emptySchedule.${k}`] = 'emails-i18n-1c: the scraper\'s "No upcoming events" email moved from scripts/run-scraper.js (Dominic, 15 Dec: every operator email in their language)'
 }
 
+// delivery-1 (15 December 2026, docs/delivery-1-report.md): delivery orders — Dominic's approved wording (a new namespace, plus one
+// charge line, one /features row, the plan prompt and the delivery refusals). English only, behind country_settings.delivery_available.
+{
+  const enGB = JSON.parse(fs.readFileSync(path.join(REPO, 'messages/en-GB.json'), 'utf8'))
+  const flatKeys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? flatKeys(v, `${p}${k}.`) : [`${p}${k}`]))
+  const why = 'delivery-1: delivery orders (Dominic\'s approved wording, 15 Dec; English only, behind delivery_available)'
+  for (const k of flatKeys(enGB.delivery || {}, 'delivery.')) NEW_WORDING[k] = why
+  for (const k of Object.keys(enGB.errorsCustomer || {}).filter(k => k.startsWith('delivery_'))) NEW_WORDING[`errorsCustomer.${k}`] = why
+  for (const k of Object.keys(enGB.errorsKitchen || {}).filter(k => k.startsWith('delivery_'))) NEW_WORDING[`errorsKitchen.${k}`] = why
+  for (const k of ['charges.delivery', 'planFeatures.row.delivery.name', 'planPrompt.features.delivery.name', 'planPrompt.features.delivery.many']) NEW_WORDING[k] = why
+}
+
+// deals-1 (15 December 2026, docs/deals-1-report.md): deal slots with a quantity and sub-categories — Dominic's approved mockup
+// wording (Manage › Deals editor, the deal pop-up's progress and pickers) and the server's refusal of a pick outside a slot.
+{
+  const why = 'deals-1: deal slots with a quantity and sub-categories (Dominic approved the mockup, 15 Dec)'
+  for (const k of ['deals.slotProgress', 'deals.choosePick', 'deals.autoFilled', 'deals.qtyLabel', 'deals.subLabel',
+    'manageDeals.howMany', 'manageDeals.slotPanelTitle', 'manageDeals.slotPanelHelp', 'manageDeals.all', 'manageDeals.showsAs',
+    'manageDeals.done', 'manageDeals.summary', 'manageDeals.fewer', 'manageDeals.more',
+    'errorsCustomer.deal_pick_invalid', 'errorsKitchen.deal_pick_invalid']) NEW_WORDING[k] = why
+}
+
+// delivery-5 (16 December 2026, docs/delivery-5-report.md): the Add order "Can’t be ready by {slot}" pop-up names the real reason when
+// the slot is too SOON (cooking would have had to start already) instead of blaming the event's opening — Dominic's open item 4.
+// (The other delivery-5 keys are in the delivery namespace, named by the delivery-1 block above.)
+{
+  NEW_WORDING['addOrder.fitMessage.tooSoon'] = 'delivery-5: the too-soon reason in the Add order fit pop-up (delivery-4 open item 4, 16 Dec)'
+}
+
+// delivery-6 (16 December 2026, docs/delivery-6-report.md): a deal slot can hold single dishes (Manage › Deals: "N items ▸" / "Close ▾",
+// the help line now names single items, the summary names the included part) and a slot only one dish can fill reads "Included".
+{
+  const why = 'delivery-6: single dishes in a deal slot, and "Included" (Dominic approved the mockups, 16 Dec)'
+  for (const k of ['deals.included', 'manageDeals.items', 'manageDeals.close', 'manageDeals.summaryIncluded', 'manageDeals.summaryAllIncluded']) NEW_WORDING[k] = why
+}
+
 module.exports = function area({ t, head }) {
   head(`Phase 1e · the HatchGrab marketing words that moved into messages/ — BEFORE (${BEFORE_REF}) against AFTER`)
   const F = W.catalogues('F'), A = W.catalogues('A')

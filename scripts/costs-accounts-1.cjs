@@ -293,6 +293,7 @@ const stripComments = s => s.replace(/--.*$/gm, '')
   head('9 · the cost never reaches the public menu API, the order page, the KDS or tickets')
   {
     const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', 'app', 'lib', 'components', 'hooks', 'proxy.ts'], { cwd: REPO, encoding: 'utf8' }).split('\n').filter(f => /\.(ts|tsx|js|mjs)$/.test(f))
+      .filter(f => fs.existsSync(path.join(REPO, f)))   // delivery-3: a file deleted in the working tree (lib/deal-utils.ts) is still --cached until committed
     const naming = files.filter(f => read(f).includes('menu_item_costs'))
     t('only lib/accounts/costs-server.ts names the table (in code)', JSON.stringify(naming) === '["lib/accounts/costs-server.ts"]', naming)
     const importers = files.filter(f => /from '@\/lib\/accounts\/costs-server'/.test(read(f)))

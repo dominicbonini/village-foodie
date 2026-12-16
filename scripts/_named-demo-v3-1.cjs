@@ -14,8 +14,13 @@
 'use strict'
 const fs = require('fs'), path = require('path')
 const EDITS = require('./fixtures/demo-v3-1-legal-edits.json')
+// delivery-1b (15 December 2026) changed the same files after this round: taken back first, newest change first.
+const D1B = require('./_named-delivery-1b.cjs')
 
 function undoCode(file, src) {
+  // delivery-1c: delivery-1's code edits (scripts/_named-delivery-1.cjs, which takes delivery-1b's back first) — newest first.
+  // deals-1b (16 December 2026): deals-1's edits (scripts/_named-deals-1.cjs, which takes delivery-1's chain back first) — newest first.
+  src = require('./_named-deals-1.cjs').undoCode(file, src)
   const pairs = EDITS[file]
   if (!pairs || typeof src !== 'string') return src
   let out = src
@@ -33,14 +38,15 @@ function asBefore(file, text) {
   return r
 }
 /** True on a tree with this round's legal change. */
-const LANDED = (() => { try { return /export const PRIVACY_UPDATED = '14 December 2026'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
-const LASTMOD = { privacy: ['2026-12-08T00:00:00.000Z', '2026-12-14T00:00:00.000Z'] }
-const PRIVACY_DATE = ['8 December 2026', '14 December 2026']
-const TERMS_VERSION = ['2026-12-08', '2026-12-14']
+const LANDED = D1B.LANDED || (() => { try { return /export const PRIVACY_UPDATED = '14 December 2026'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
+// The "after" date is the tree's newest (delivery-1b's when landed), as demo-privacy-1 forwards this round's.
+const LASTMOD = { privacy: ['2026-12-08T00:00:00.000Z', D1B.LANDED ? D1B.LASTMOD.privacy[1] : '2026-12-14T00:00:00.000Z'] }
+const PRIVACY_DATE = ['8 December 2026', D1B.LANDED ? D1B.PRIVACY_DATE[1] : '14 December 2026']
+const TERMS_VERSION = ['2026-12-08', D1B.LANDED ? D1B.TERMS_VERSION[1] : '2026-12-14']
 /** The new demo-section sentences and figures, English. */
 const LINE_NO_EMAIL = 'You can try the demo without giving us your email address.'
 const LINE_IF_EMAIL = 'If you give us your email address in the demo, we use it to send you a link to your demo'
 const LIFE = '7 days after you build it'
 const RETENTION = '- **Demo data:** 7 days,'
 
-module.exports = { EDITED_FILES: Object.keys(EDITS), undoCode, asBefore, LANDED, LASTMOD, PRIVACY_DATE, TERMS_VERSION, LINE_NO_EMAIL, LINE_IF_EMAIL, LIFE, RETENTION }
+module.exports = { EDITED_FILES: [...new Set([...Object.keys(EDITS), ...D1B.EDITED_FILES])], undoCode, asBefore, LANDED, LASTMOD, PRIVACY_DATE, TERMS_VERSION, LINE_NO_EMAIL, LINE_IF_EMAIL, LIFE, RETENTION }

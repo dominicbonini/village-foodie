@@ -42,9 +42,14 @@ const REVERSALS = [
 } {`, `  spanFromMins: number | null
 } {`],
   // the pre-open recording
+  // delivery-5 (16 Dec 2026): the recording also names WHICH floor binds (byNow — NOW, not the opening): descriptive, as before.
   [`nowMins)) {
       runsOffFront = true
-      whyPreOpen.push({ kind: 'preopen', cat, eventStartMins })   // descriptive only — the flag above is the verdict
+      // delivery-5: name the floor that binds. If the combined load would clear the event's pre-open
+      // floor, it was NOW that refused it — "too late to start cooking", not "before your event opens".
+      const nwC = Math.ceil(((Number(existingAtSlot[cat]) || 0) + M) / batch)
+      const byNow = slotMins - nwC * prep >= eventStartMins - prep
+      whyPreOpen.push({ kind: 'preopen', cat, eventStartMins, ...(byNow ? { byNow: true } : {}) })   // descriptive only — the flag above is the verdict
     }`, `nowMins)) runsOffFront = true`],
   // the batch recording, back to the single combined read
   [`      const existing = categoryLoadOver(back.intervals, cat, ws, ws + prep)

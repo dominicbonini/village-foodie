@@ -9,6 +9,9 @@
   ],
   "generated": "2026-09-17",
   "harnesses": [
+    "delivery-1.cjs",
+    "delivery-2.cjs",
+    "delivery-3.cjs",
     "add-order-fit-message.cjs",
     "add-order-refresh-inputs.cjs",
     "add-order-refresh.cjs",
@@ -263,13 +266,22 @@
     "footer-1.cjs",
     "brand-register.cjs",
     "emails-i18n-1.cjs",
-    "partner-code-admin-1.cjs"
+    "partner-code-admin-1.cjs",
+    "deals-1.cjs",
+    "delivery-6.cjs",
+    "delivery-7.cjs",
+    "menu-order-1.cjs"
   ],
   "excluded": {
     "$comment": "Every other scripts/*.cjs file, with the reason it is NOT in the list above. The runner checks this covers the directory.",
     "operational_refused": {
       "$why": "Builds a real client and WRITES to production. The runner refuses these by source inspection even if someone lists one. ⚠️ perf-1 (5 November 2026): `revalidate-pages.cjs` is a MODULE that POSTs to the live site's /api/revalidate (db-migrate.cjs and the FAQ translation run use it); never run by a sweep — scripts/perf-1.cjs tests it against 127.0.0.1 only.",
       "files": [
+        "_delivery-1-live.cjs",
+        "_delivery-2-live.cjs",
+        "_delivery-6-live.cjs",
+        "_delivery-7-live.cjs",
+        "menu-order-1-screens.cjs",
         "migrate-from-sheets.cjs",
         "register-payment-domain.cjs",
         "db-migrate.cjs",
@@ -458,7 +470,7 @@
         "_named-admin-speed-1.cjs",
         "_lp-trial-column-1.cjs",
         "_lp-footer-1.cjs",
-        "_named-partners-2.cjs", "_dk2-named.cjs", "_named-demo-kitchen-2.cjs", "_named-demo-privacy-1.cjs", "_named-demo-v3-1.cjs"
+        "_named-partners-2.cjs", "_dk2-named.cjs", "_named-demo-kitchen-2.cjs", "_named-demo-privacy-1.cjs", "_named-demo-v3-1.cjs", "_named-delivery-1b.cjs", "_named-delivery-1.cjs", "_named-delivery-2.cjs", "_named-deals-1.cjs"
       ]
     },
     "fixture_generators": {
@@ -551,7 +563,7 @@
         "compare-ux-1-shots.cjs",
         "compare-ux-1-footer-shots.cjs",
         "jp-nav-1-shots.cjs",
-        "meta-sdk-1-live.cjs", "brand-logo-2-screens.cjs", "brand-logo-2-docs.cjs", "emails-i18n-1-screens.cjs", "partner-code-admin-1-screens.cjs"
+        "meta-sdk-1-live.cjs", "brand-logo-2-screens.cjs", "brand-logo-2-docs.cjs", "emails-i18n-1-screens.cjs", "partner-code-admin-1-screens.cjs", "delivery-1b-screens.cjs", "delivery-2-screens.cjs", "_deals-1-live.cjs", "deals-1-screens.cjs", "delivery-6-screens.cjs", "delivery-7-screens.cjs", "release-17-screens.cjs"
       ]
     },
     "names_payment_provider": {

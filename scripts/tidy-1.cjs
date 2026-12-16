@@ -151,6 +151,7 @@ if (process.argv[2] === 'capture') {
   // ══ 6 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
   head('6 · dead code — only what is provably unused')
   const tracked = execFileSync('git', ['ls-files'], { cwd: REPO, encoding: 'utf8' }).split('\n')
+    .filter(f => fs.existsSync(path.join(REPO, f)))   // delivery-3: a file deleted in the working tree (lib/deal-utils.ts) stays in git ls-files until committed
   t('"app/(app)/manage/[token]/page 2.tsx" does not exist (not on disk, not tracked) — already gone', !fs.existsSync(path.join(REPO, 'app/(app)/manage/[token]/page 2.tsx')) && !tracked.some(f => / 2\.tsx$/.test(f)))
   const code = f => read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
   const src = tracked.filter(f => /^(app|lib|components|hooks)\/.*\.(ts|tsx)$/.test(f) || f === 'proxy.ts')

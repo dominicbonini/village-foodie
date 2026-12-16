@@ -564,6 +564,15 @@ const NAMED = [
       views: id => /^(smoke-)?shell\/(GB|US)\|/.test(id),
       expect: b => mapStrings(b, x => stProps(stProps(x, 'MenuTab', require('./_named-capacity-one-source-1.cjs').menuProp), 'KitchenCapacitySection', require('./_named-capacity-one-source-1.cjs').capacityProp)) },
   ] : []),
+  // ── ⚠️ RE-PINNED (deals-1 / deals-1b, 16 December 2026, docs/deals-1b-report.md) ─────────────────────────────────────────
+  //    Manage hands DealsTab `subcategories` right after `categories` (the deal slot editor offers a category's sub-categories).
+  //    The shell stubs the tab, so its props record the new one. PRECISE (scripts/_named-deals-1.cjs dealsTabProp).
+  ...(require('./_named-deals-1.cjs').LANDED ? [
+    { id: 'deals-1-deals-tab-prop', country: 'both', agent: 'deals-1 (15–16 Dec 2026)',
+      what: '⚠️ RE-PINNED (deals-1 / deals-1b, 16 December 2026): Manage hands DealsTab `subcategories` right after `categories`. The shell stubs the tab, so its props record the new one. PRECISE.',
+      views: id => /^(smoke-)?shell\/(GB|US)\|/.test(id),
+      expect: b => mapStrings(b, x => stProps(x, 'DealsTab', require('./_named-deals-1.cjs').dealsTabProp)) },
+  ] : []),
   { id: 'seo-s7-badges-lazy', country: 'both', agent: 'seo-fixes (20 Oct 2026)', smokeOnly: true,
     what: '⚠️ RE-PINNED (seo-fixes S7, 20 October 2026): Manage › Settings — the App Store / Google Play badges load lazily: loading="lazy" on both <img>s (after height), their two <link rel="preload" as="image"> gone. PRECISE, GB and US.',
     views: id => /^smoke-settings\/(GB|US)\|[^|]+\|page$/.test(id),

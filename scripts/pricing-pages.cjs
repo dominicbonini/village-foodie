@@ -238,7 +238,7 @@ const withFourth = () => {
       descs.length === 34 && FT.length === 34 && JSON.stringify(descs) === JSON.stringify(FT.map(r => text(msgs.detail[r.id]))), { n: descs.length, first: descs.slice(0, 2) })
     const PLANISH = /\b(Starter|Max|Pro|Unlimited|Pay as you go|trial|plan|plans|tier)\b|[0-9£$€%]|first month|allowance|\bfee\b/i
     const bad = [...Object.entries(msgs.detail), ...Object.entries(usMsgs.detail)].filter(([, v]) => PLANISH.test(v))
-    t('restore: no description names a plan, a number, a price, an allowance or a fee (en-GB and en-US)', bad.length === 0 && Object.keys(msgs.detail).length === 34, bad)   // ⚠️ RE-PINNED (features-list-1): 34
+    t('restore: no description names a plan, a number, a price, an allowance or a fee (en-GB and en-US)', bad.length === 0 && Object.keys(msgs.detail).length === 35, bad)   // ⚠️ RE-PINNED (features-list-1): 34; ⚠️ RE-PINNED (delivery-3, 16 Dec 2026): 35 — featuresPage.detail.delivery, the Delivery orders row’s description (shown only where delivery is offered, so the restore view’s 34 rows are unchanged)
     t('restore: the old cell glyphs — a text ✓ (no drawn tick), the faint —, an italic "Coming soon"', tbl.includes('<span class="pt-yes" aria-label="Included">✓</span>') && !tbl.includes('<svg') && tbl.includes('class="pt-soon"'))
     const featUS = await page('features', 'US')
     t('restore: US — the en-US descriptions ("grays out", "pickup time slot", "inquiries")', /grays out for customers right away/.test(featUS) && /Customers choose a pickup time slot/.test(featUS) && /WhatsApp inquiries/.test(featUS) && !/greys out/.test(featUS))

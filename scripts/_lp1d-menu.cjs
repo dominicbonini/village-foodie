@@ -160,7 +160,9 @@ async function views(ctx) {
     out[`${cc}|upsell|empty`] = html({}, W(h(M.UpsellRulesSection, { initialRules: [], categories: CATS, api, showToast: noop, adding: false, setAdding: noop })))
 
     // ── deals ──
-    const dealProps = (o = {}) => ({ categories: CATS, bundles: BUNDLES, setBundles: noop, api, reload: noop, showToast: noop, ...o })
+    // ⚠️ RE-PINNED (deals-1 / deals-1b, 16 Dec 2026): DealsTab takes `subcategories` (the page always passes them); an empty list, as
+    // for a truck with none. Code before deals-1 ignores the extra prop.
+    const dealProps = (o = {}) => ({ categories: CATS, subcategories: [], bundles: BUNDLES, setBundles: noop, api, reload: noop, showToast: noop, ...o })
     out[`${cc}|deals|list`] = html({}, W(h(M.DealsTab, dealProps())))
     out[`${cc}|deals|empty`] = html({}, W(h(M.DealsTab, dealProps({ bundles: [] }))))
     out[`${cc}|deals|new`] = html({ editing: { name: '', bundle_price: 0, is_available: true, apply_to_new_events: true, slot_1_category: null } }, W(h(M.DealsTab, dealProps())))

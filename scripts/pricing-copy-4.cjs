@@ -114,6 +114,7 @@ function markRules(m) {
   }
   // Nothing else renders these keys or the footnote, and nothing reads the payment model for wording except the helper.
   const files = git(['ls-files', 'app', 'components', 'lib']).trim().split('\n').filter(f => /\.(ts|tsx)$/.test(f) && !f.startsWith('lib/i18n/catalog'))
+    .filter(f => fs.existsSync(path.join(REPO, f)))   // delivery-3: a file deleted in the working tree (lib/deal-utils.ts) stays in git ls-files until committed
   const renders = files.filter(f => /(['"])(fee\.feeOnly|fee\.included|banner\.body|banner\.bodyOnly|pay\.fee)\1|\b(t|tp|tPricing)\('footnote'/.test(read(f)))
   const stray = renders.filter(f => !Object.keys(users).includes(f))
   t('no other file renders the banner, the fee lines, the plan table\'s fee row or the footnote', stray.length === 0, stray)
