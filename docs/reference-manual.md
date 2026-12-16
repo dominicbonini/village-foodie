@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V16.53
+HatchGrab Engineering Reference Manual · V17.0
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 16.53**
+**Version 17.0**
 
 December 2026
 
@@ -142,12 +142,14 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V16.53, 15 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.0, 16 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
 
-**🔴 AFTER DOMINIC DEPLOYS batch-2 (V16.53) — in this order:**
+**🔴 AFTER DOMINIC DEPLOYS batch-2 (V16.53; steps 8–10 V16.54; steps 11–14 V17.0) — in this order:**
+**Run after deploy (V17.0, release-17 §B.2):** `20261160`, `20261161`, `20261162` are the ONLY files in `supabase/migrations` not
+applied, by design — steps 1–2. Every other migration of batch-2 (`20261155`–`20261159`, `20261163`, `20261170`–`20261174`) is run.
 1. **Run migration `20261160`** (plan features: printing and branded QR off for Pay as you go; the comparison "tickets" row reads the
    plan and keeps its note). Commit-alone rule already met (committed with V16.53, not run); `scripts/db-migrate.cjs`; then the
    read-only check in its header (6 `payg` rows, tickets = `plan:ticket_printing;note`). Real Thai Food loses branded QR at that moment
@@ -161,6 +163,28 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
 5. **Switch `EMPTY_SCHEDULE_EMAIL=on`** on the app — only once Dominic approves the English test copy sent 15 Dec (§18c).
 6. **Create partner codes** (Admin › Partners; there are 0 live), then attach by hand where needed (partner-code-admin-1 §4).
 7. **Re-authorise the Supabase connector and do the owed read-only check of migration `20261155`** (Open items 90).
+8. **Delivery and the new deal slots go live with this deploy** (V16.54). Their migrations are already run (`20261163`, `20261170`–
+   `20261174`; V17.0: `20261174` is delivery-7's phone charge and edited-charge flag). Check on test-truck only: a GB delivery order online and by phone, and a deal with quantities. Pizzeria Gusto and
+   Pizza Pasta Mondo On Tour stay `delivery_on = false` until their owners switch it on.
+9. **Delivery outside the UK: add `GOOGLE_MAPS_API_KEY`** (Vercel and `.env.local`), redeploy, then run
+   `scripts/_delivery-2-live.cjs --with-key`. Until then only GB offers delivery anywhere: Manage, the order paths, /features, Billing's
+   plan table, the plans PDF and the delivery FAQ all use one check (§8b).
+10. **The delivery FAQ's 61 translations** must be redone by the hourly translator on the `{plansWith.delivery}` source (16 Dec: 57
+    failed and 4 ok, all on the old source). Check after its next run; don't trigger it by hand.
+11. **(V17.0) The new landing and the new look go live with this deploy** (release-17, §48 'The new landing is live'). Check
+    `www.hatchgrab.com/uk` and one other country (e.g. `/fr`) at desktop and phone width: the new header, the hero animation once its
+    devices are in view, "Upload my menu" opening the pop-up, the plan prices, the new footer; then /uk/features, /uk/faq, /contact
+    with the new header and footer. View source once: one JSON-LD block, canonical and hreflang as before.
+12. **(V17.0) Pizza Pasta Mondo On Tour's four deals change on screen.** The database already holds dish choices and quantities for
+    them, which the deployed code ignores: Family Deal (4 Mains, 2 × Chips, 2 × Mozzarella Fritta, 4 Drinks), Italian Job (1 each
+    of Mains, Sides, Drinks, Desserts), Party Job (10 Mains, 5 Sides, 2 × Selection of Sicilian Cannoli), Share for two (2 Mains,
+    2 Sides, 2 Drinks). After the deploy the single-dish slots show "Included" and the quantities apply. Who saved these is not known
+    (most likely the dev Manage); look at the four deals on the live order page after the deploy and confirm with the owner if any
+    reads wrong. Pizzeria Gusto has no deals.
+13. **(V17.0) Vercel's environment:** the code now reads one name `main` did not, `EMPTY_SCHEDULE_EMAIL` (unset on purpose; step 5).
+    `GOOGLE_MAPS_API_KEY` is optional (step 9). Nothing else new is needed for this deploy (release-17 §B.3; names only).
+14. **(V17.0) Menus follow each truck's saved dish order, not A–Z** (menu-order-1; Dominic chose to let it change, 16 Dec 2026): 38 of
+    60 groups change order, Pizzeria Gusto 8 of 11, Pizza Pasta Mondo On Tour 7 of 7. Nothing to run; expect owners to notice.
 
 **Releases (in this order):**
 1. ~~🔴 **Deploy the website BEFORE releasing either app 1.1** (Dominic's order, 16 Nov). 22 local commits aren't pushed
@@ -649,6 +673,11 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
 75. **Build the live landing from `components/public/landing/landing-sections.ts`** and delete the dev-only copies in
     `landing-current-sections.tsx` (ends the drift risk; until then any edit to the live landing's sections must be mirrored there, and
     `scripts/landing-preview-1-screens.cjs` fails when they drift).
+    ✅ **V17.0 (release-17, 16 Dec): DONE.** The live landing is built from the list (`components/public/landing/landing-page.tsx`,
+    rendered by both the live page and the preview), so there is one copy of every section and nothing to mirror. The `current`
+    variants stay in `landing-current-sections.tsx` as the preview's alternatives (unused by the live arrangement). Checklist: **(a)
+    done** — the new look is ON in production for every frame page (Dominic, Q3 B); **(d) done** — `LandingJsonLd`, identical to the
+    deployed page's; **(b), (e), (f) and (k) stay open.**
     **GO-LIVE CHECKLIST for the new landing and the new look (V16.50):** ⛔ **V16.53 (Dominic, 15 Dec):** go-live is planned for
     **later this week, after the big feature now being built**; (g) and (h) are resolved; **(a), (b), (d), (e) and (f) stay open**.
     - (a) **Turning the new look on needs a code change** — the switch is stripped from production builds (`NODE_ENV !== 'production'`
@@ -701,7 +730,7 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
       in `next.config.ts` plus a dev-server restart (Dominic's OK); adding the bare IP alone would not help.
 77. **The new header + hero** (V16.49) — built standalone; when it goes on the landing: (a) ~~move `hero-copy.ts` words into the message
     files and add keys for 'Help' and the menu button 'Menu';~~ ⛔ V16.50: done (`landingNew.hero.*`, `header.help`, `header.menu`;
-    landing-i18n-1); (b) carry over the live hero's JSON-LD (the new hero has none); (c) fit to
+    landing-i18n-1); (b) ~~carry over the live hero's JSON-LD (the new hero has none)~~ ✅ V17.0 (`LandingJsonLd`); (c) fit to
     the designer's Figma (tokens `--hh-*`, `--hero-*`, `--hd-*`); (d) re-measure the island's JS on a production build (≈ 2 KB gz
     estimated); (e) the shorter Figma wording 'Cancel anytime' vs the live key — raise with the designer.
 78. **Contrast pairs deferred to the Figma stage** (V16.49; with item 72's three) — the header's "Try free" (15 px bold) and the hero's
@@ -846,8 +875,10 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
     counts toward max uses (partner-code-admin-1 §3).
 96. **Offline-protection heartbeat — an optional saving (not requested yet):** send it only while an event is live and pause it when
     the screen is hidden. Mockup / measurement first; offline order protection stays on every plan.
-97. **Delivery** (asked for by Pizza Pasta Mondo On Tour) — **being designed in a separate workstream; mockups come first, nothing is
-    built.** The comparison row `delivery` stays "No, collection only" until it ships.
+97. ~~**Delivery** (asked for by Pizza Pasta Mondo On Tour) — **being designed in a separate workstream; mockups come first, nothing is
+    built.**~~ ✅ **Built V16.54** (delivery-1, -1b, -1c, -2, -3; not deployed). Live in GB with this deploy; other countries once the
+    Google key is added (AFTER DOMINIC DEPLOYS steps 8–9). The comparison row `delivery` stays "No, collection only" until Dominic
+    changes it after go-live.
 98. **plan-features-1's live tests and screenshots** — step 2 of "AFTER DOMINIC DEPLOYS batch-2": Pay as you go, Pro, trial and
     just-ended-trial test trucks; printing (the Printing card in a Capacitor-stubbed page; real printing needs a device) and branded QR
     on each; a branded code printed before the downgrade scanned after it; pricing / features / plan table (desktop + phone rows) for
@@ -863,6 +894,12 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
       page (menu-import-pages-1 §7);
     - `scripts/_lp-site-chrome-1.cjs` and `landing-page-4-screens.cjs` still pin the deleted `hatchgrab-wordmark(-white).svg` as their
       "before" state (harness pins, not product code).
+101. **(V17.0) Lighthouse accessibility on /uk is 95, one below the old landing's 96** (release-17 §A.4): one audit, `heading-order` —
+    the feature strip's headings are `h3` straight after the hero's `h1`. Performance is better (mobile 79 → 85, desktop 98 → 99).
+    The fix is `h2` in `FeatureStrip.tsx` plus the three harnesses that select the strip's `h3` (landing-page-2, -11 and -14 screens);
+    the page's `.hg-landing h2` element rules must then be checked pixel for pixel. Dominic's call.
+102. **(V17.0) Harnesses that pin the old landing or the old frame** fail by design since release-17 — listed in
+    docs/release-17-report.md §B.5. Re-pin them to the live arrangement (or `?s=hero:current,…` on the preview) when next touched.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1125,6 +1162,95 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.0 — 16 December 2026 — **THE NEW LANDING GOES LIVE TOGETHER WITH DELIVERY: THE LIVE LANDING IS BUILT FROM THE SECTION LIST (EVERY SECTION "NEW"), THE NEW HEADER, FOOTER AND LOOK ON EVERY MARKETING PAGE THE FRAME SERVES; DELIVERY IN ADD ORDER AND CHECKOUT FINISHED (DELIVERY-4 TO -7, THE PHONE-ORDER CHARGE); SINGLE DISHES IN DEAL SLOTS WITH "INCLUDED"; DISHES REORDERED BY DRAG AND FOLLOWED EVERYWHERE; ALL OF BATCH-2 COMMITTED (NOT PUSHED, NOT DEPLOYED; MIGRATIONS 20261170–20261174 RUN; 20261160–20261162 RUN AFTER THE DEPLOY)**
+
+- **Why a major version:** the website's front door changes for every country, and delivery ships in the same deploy (Dominic,
+  release-17 brief). **Sources:** delivery-4, -5, -6, -7, menu-order-1 and release-17 (docs/<name>-report.md).
+- **Release summary (what the deploy brings):** the new landing at every country address (§48 'The new landing is live'); the new
+  header, footer and look on /features, /faq, /compare and the comparison pages, /about, /contact and the legal pages; GB delivery for
+  Pro and Unlimited trucks that switch it on (live trucks stay off); deal slots with quantities, categories, sub-categories and single
+  dishes; menus in each truck's saved order; the receipt number at the bottom of the receipt box; the V16.44–V16.53 work already on
+  `batch-2`. **Nothing pushed or deployed by Claude;** Dominic deploys by hand, then "AFTER DOMINIC DEPLOYS" steps 1–14.
+- **Landing go-live (release-17, §48):** `components/public/landing/landing-page.tsx` (new) renders the section list for both the
+  live page and `/dev/landing-preview`; `LIVE_ARRANGEMENT` = every section's default (all `new`, none hidden), in the 9 December order.
+  `MarketingFrame` gains `nav` / `footer` props (the landing passes `nav={false}`, `footer={false}` with the new hero and footer); the
+  JSON-LD moved out of the old hero into `LandingJsonLd`; metadata, SEO, noindex rules, analytics and the demo flow unchanged
+  (proved against the deployed page). Q2 A / Q3 B (Dominic): the new header and footer on the landing, and the whole new look on every
+  page the frame serves.
+- **Delivery (§8b, §10):** Add order's "Delivery details" panel, summary card and pinned buttons (delivery-5), panel order Address →
+  Customer, "Details missing" / "Required" (delivery-7); autofill off in Add order, on in checkout; GB address labels; checkout order
+  Address → Time → Your details → Pay; the phone-order charge and editing the charge (delivery-7); Settings tidy and the slate email box
+  (delivery-4); the test-only pay-at-truck bypass and the dev-only first-read fix (delivery-4); the "too late to start cooking" message
+  (delivery-5).
+- **Deals (§8):** single dishes as slot choices, collapsed categories with on / some / off ticks, the "Included" pill, deleted / sold-out
+  behaviour (delivery-6).
+- **Emails (§18):** "Receipt no. N" moved to the bottom of the receipt box (delivery-6).
+- **Menu (§17, §10):** drag a dish within its group in Manage › Menu; `sort_order` followed by /api/menu, the customer page, Add order,
+  Menu & Stock, the edit list and the deal pickers; "Item order updated" (menu-order-1). **Deploy note:** menus change from A–Z to each
+  truck's saved order (38 of 60 groups, incl. Pizzeria Gusto 8/11, Mondo 7/7); Dominic chose to let it change (16 Dec 2026).
+- **Migrations (all run and committed alone; none in release-17):**
+  - `20261170` (`7c99d349`) — deal slot quantity (`slot_N_qty`, 1–20) and choices (`slot_N_choices` jsonb).
+  - `20261171` (`4318e30b`) — every existing deal converted to the new slots.
+  - `20261172` (`6023578c`) — `country_settings.delivery_available` on for the enabled countries; the delivery FAQ's English answer.
+  - `20261173` (`d0d2fc2c`) — the delivery FAQ names its plans with `{plansWith.delivery}`.
+  - `20261174` (`8540d264`) — `trucks.delivery_phone_fee_minor` (NULL = as online, 0 = free) and `orders.delivery_fee_edited`.
+- **Harnesses (§59):** runner line-hash exemptions for `delivery-2.cjs:111` and `emails-i18n-1.cjs:414`; `deals-1-screens.cjs` makes
+  and removes its own fixture; new since V16.54: `delivery-6.cjs`, `delivery-7.cjs`, `menu-order-1.cjs`; live (test-truck
+  only) `_delivery-5/-6/-7-live.cjs`; screens `delivery-5/-6/-7-screens.cjs`, `menu-order-1-screens.cjs`, `release-17-screens.cjs`; the shared `next/font/google` stub (`_lp1e-fixtures.cjs`, and the own
+  copies in marketing-country-parity, language-phase-0, us-readiness, `_us-readiness-us`) gains `Caveat` — the live landing now
+  bundles the new sections (37 harnesses had stopped at a build error); `lib/delivery/geo.ts` typing fix (tsc clean).
+- **Still owed:** `GOOGLE_MAPS_API_KEY` in `.env.local` and Vercel before delivery outside the UK, then the real-call checks in
+  delivery-2 §6 (`_delivery-2-live.cjs --with-key`); Open items AFTER DOMINIC DEPLOYS 9, 101, 102.
+- **Open items:** 75 (a) and (d), 77 (b) done; AFTER DOMINIC DEPLOYS 11–14 and items 101–102 added.
+
+## V16.54 — 16 December 2026 — **DELIVERY ORDERS (UK NOW; OTHER COUNTRIES ONCE THE GOOGLE KEY IS ADDED) AND DEAL SLOTS WITH QUANTITIES, CATEGORIES AND SUB-CATEGORIES, EVERY DEAL CHECKED ON THE SERVER (ALL CODE ON `batch-2`, NOT DEPLOYED; MIGRATIONS 20261163, 20261170–20261173 RUN)**
+
+- **Why:** Pizza Pasta Mondo On Tour asked for delivery (Open items 97), and deals needed "4 pizzas, 2 sides" with a choice of
+  categories. **Sources:** delivery-1, -1b, -1c, -2 and -3; deals-1 and -1b (each report's manual notes).
+- **Nothing deployed.** Run and committed, each alone: `20261163` (`df88b6b8`, delivery columns, `order_type 'delivery'`, the order
+  snapshot, `place_order_atomic_v2`), `20261170` (`7c99d349`, deal slot quantity and choices), `20261171` (`4318e30b`, every existing
+  deal converted), `20261172` (`6023578c`, `delivery_available` on for the 210 enabled countries, the FAQ answer), `20261173`
+  (`d0d2fc2c`, the FAQ's `{plansWith.delivery}`).
+- **Delivery (§8b):**
+  - **Who:** Pro and Unlimited (`payg · delivery · off`). The truck switches it on in Manage › Settings › Delivery (distance,
+    charge, free-from, minimum, minutes, maximum per half-hour); each event can turn it off.
+  - **🔴 ONE GATE, `lib/delivery/server.ts` `deliveryGate`:** a country offers delivery only when `country_settings.delivery_available`
+    AND its address lookup is ready (`lib/delivery/geo.ts` `lookupReady`: GB → postcodes.io, always; every other country → Google,
+    only with `GOOGLE_MAPS_API_KEY`). With no key only GB offers delivery. Manage says "Delivery isn't available in your country yet."
+    where the country has it on but no lookup. **delivery-3:** everything that advertises delivery reads the same check through
+    `CountrySettings.deliveryOffered` (set by `lib/country-settings.ts`): /features and Billing's plan table, the plans PDF, the
+    'delivery' FAQ. Proved on /features for GB (row shown) and US, DE, HK (no row) with no key.
+  - **How it checks:** each address format has a `deliveryCheck` (`postcode`: gb, ie, sg; `address`: hk, ae, intl; otherwise
+    postcode then address). Distance is a straight line from the event (GB: its postcode; elsewhere its geocoded address; never
+    `truck_events` lat/lng). Google locations are deleted within 30 days.
+  - **Orders:** the slot is the kitchen ready time; delivery time = ready + `delivery_mins`, kept as `orders.delivery_due_at`. The
+    half-hour limit counts online and phone deliveries; online is hard-blocked, a phone order or edit can go over it only with the
+    operator's "Place it anyway" (`deliveryWindowAck`). The minimum is online only. Online needs card payments and a public event.
+  - **Completion:** "Out for delivery" is Collected (same payment and undo); the customer's confirmation reads "Your order is on its
+    way!" and the "on its way" email goes after the 7 s undo window. Late = red once now ≥ `delivery_due_at`.
+  - **Privacy:** address, driver's note and point are blanked at 12 months and on account deletion. The Privacy Policy and Terms
+    name postcodes.io and Google (Terms §8, the Google Maps notice).
+  - **Hong Kong (delivery-3):** the delivery form's locality reads "District" (`delivery.townLabel.district`, 地區 in zh-HK) through
+    `AddressFormat.delivery.localityLabel`; every other country and Manage's address words are unchanged.
+  - **/features:** the delivery row has its description (`featuresPage.detail.delivery`, delivery-3; it showed the raw key before).
+- **Deal slots (§8):**
+  - Each of the six slots has a **quantity** (1–20, `slot_N_qty`) and **choices** (`slot_N_choices`: whole categories, or
+    sub-categories of one). `slot_N_category` is still written (the first choice's slug) for older code.
+  - **🔴 ONE CODE PATH FOR EVERY DEAL (deals-1b):** `lib/deal-slots-resolve.ts` `resolveDealSlots`. A slot without choices reads the
+    category its `slot_N_category` names. A deal whose choice is a deleted category or sub-category is hidden from customers;
+    Manage names the deleted choice (struck through) and shows the stock warning. Saving the name or price keeps it; unticking it
+    removes it.
+  - **The server checks every pick of every deal** (`checkDealPicks`) on the customer page, a manual order and an edit, and refuses
+    a wrong one (`deal_pick_invalid`). Old orders with positional picks display as before.
+  - **Data:** every existing deal was converted (`20261171`). App Tester's "Dough Balls + Drink" points at its deleted category, so
+    it is hidden until its slot changes (Dominic). LE ROI DU CHURRASCO's three deals have no slots and are left as they are.
+  - **Tidy (delivery-3):** `lib/deal-utils.ts` deleted (its last use was a duplicate of `lib/order-calculations.ts`
+    `calculateDealOriginalPrice`).
+- **Harnesses:** `scripts/delivery-1.cjs`, `delivery-2.cjs`, `delivery-3.cjs`, `deals-1.cjs`; live `_delivery-1-live.cjs`,
+  `_delivery-2-live.cjs`, `_deals-1-live.cjs` (test-truck only); screens `delivery-1b-screens.cjs`, `delivery-2-screens.cjs`,
+  `deals-1-screens.cjs`. Named-undo chains `_named-deals-1` → `_named-delivery-1` → `_named-delivery-1b`, `_named-delivery-2`.
+- **Open items:** 97 struck (built); AFTER DOMINIC DEPLOYS steps 8–10 added.
 
 ## V16.53 — 15 December 2026 — **KITCHEN TICKET PRINTING AND BRANDED QR CODES ON PRO AND UNLIMITED ONLY, AND EVERY PLAN FEATURE LIST ORDERED BY AVAILABILITY (A STANDING RULE); EVERY EMAIL IN THE READER'S LANGUAGE, THE OPERATOR WELCOME EMAIL WITH ITS SEND LOG, ONE EMAIL ORANGE, AND THE "NO UPCOMING EVENTS" EMAIL MOVED INTO THE APP (SWITCHED OFF); THE LOGO IN #F26B1D FROM ONE SOURCE; UP TO 3 MENU PAGES WITH DUPLICATES LEFT OUT AND THE SECOND-IMPORT 413 FIXED; A TRUCK'S PARTNER CODE IN ADMIN (ALL CODE ON `batch-2`, NOT DEPLOYED; MIGRATIONS 20261157, 20261158, 20261159 RUN; 20261160–20261162 WRITTEN, NOT RUN)**
 
@@ -10811,7 +10937,7 @@ WhatsApp auto-reply safety + greeting fixes, customer order-row layout rebuild, 
 
 Customer order-screen UX overhaul, op order round-trip on a real device is LIVE-TEST PENDING and gates the trial (Section 26). The order-page logo fallback (Section 14), the false-404 `useVillageData` hardening (Section 25), and the measured Add-Order sticky tabs (Section 3) already landed as V7.5 notes — not repeated here. Status tags as prior.
 
-- **Customer order page — category TABS + subcategories (BUILT).** The customer menu keeps category tabs with subcategory section headers, in the truck's MENU ORDER — DELIBERATELY divergent from the operator's flat-alphabetical Add Order panel. A future chat must NOT unify them. Sticky subcategory headers (swap-not-stack), postcode on the event card, a compact event card on the chooser, a two-stage form bottom-sheet, a shared order-summary element, and a tab-switch scroll-to-menu. See Section 7.
+- **Customer order page — category TABS + subcategories (BUILT).** The customer menu keeps category tabs with subcategory section headers, in the truck's MENU ORDER — DELIBERATELY divergent from the operator's flat-alphabetical Add Order panel (⛔ V17.0: Add order follows the saved order now, still flat). A future chat must NOT unify them. Sticky subcategory headers (swap-not-stack), postcode on the event card, a compact event card on the chooser, a two-stage form bottom-sheet, a shared order-summary element, and a tab-switch scroll-to-menu. See Section 7.
 - **Quantity stepper regression FIXED (high severity).** A widened `opensModal` condition silently killed the +/− stepper on plain menu items (removal became impossible for upsell/notes items). Decouple: the quantity stepper gates on `hasModifiers`, modal-on-first-add gates on `opensModal && !hasModifiers`. See Section 7.
 - **Operator order card — deals render FIRST** (OrderCard window/solo branch only; cook view's deal-dissolving untouched). See Section 8.
 - **Price input string-buffer fix** (Manage → Extras & Upsells → Edit Option) — kills the stuck-leading-zero bug. See Section 23.
@@ -13061,7 +13187,7 @@ On the customer order page, ASAP is auto-selected by default (asapChosen initial
 
 ## Category tabs + subcategories — DELIBERATELY divergent from the operator (V7.6)
 
-> **DO-NOT-UNIFY (V7.6).** The customer order page (`app/trucks/[slug]/order/page.tsx`) shows category TABS with subcategory section headers, ordered by the truck's MENU ORDER (subcategories like Taste of the Month / Classics / Meat Lovers under Pizza). The operator Add Order panel is intentionally the OPPOSITE — flat ALPHABETICAL, no subcategory headers (Section 10). These two are deliberately divergent; do NOT unify them.
+> **DO-NOT-UNIFY (V7.6).** The customer order page (`app/trucks/[slug]/order/page.tsx`) shows category TABS with subcategory section headers, ordered by the truck's MENU ORDER (subcategories like Taste of the Month / Classics / Meat Lovers under Pizza). The operator Add Order panel is intentionally the OPPOSITE — flat ALPHABETICAL, no subcategory headers (Section 10). ⛔ **V17.0 (menu-order-1):** Add order now follows the truck's saved dish order too; it stays flat with no subcategory headers. These two are deliberately divergent; do NOT unify them.
 
 - **Sticky category tab bar** uses a robust hardcoded offset, deliberately NOT the operator's measured `--addorder-sticky-top` mechanism (which measures `#dashboard-event-bar`, a thing that doesn't exist on the customer page).
 - **Sticky subcategory headers (CONFIRMED WORKING)** pin at `top-[121px]` (60 header + 61 tab bar), z-20, as an opaque full-bleed white band (`-mx-4 px-4`). Swap-not-stack: each header lives in its own group `<div>`, the window is the scroll container, no transform/overflow trap. A single-category menu pins its header at `top-[60px]`. The header text is `text-sm`/`py-2`. NOTE: `top-[121px]` depends on what's ABOVE the header (header + tab bar), NOT on the header's own height — do not "recalculate" it when only the subcategory font changes.
@@ -13182,7 +13308,28 @@ All category lookups use lowercase keys. Prevents "Pizza" failing to match "pizz
 
 ## What is a deal
 
-A deal is a bundle grouping multiple menu items into a single purchase at a discounted price. Stored in bundles_db with up to six category slots.
+A deal is a bundle grouping multiple menu items into a single purchase at a discounted price. Stored in bundles_db with up to six slots.
+
+> **RULE (V16.54, deals-1 / deals-1b)** — each slot has a quantity (`slot_N_qty`, 1–20) and choices (`slot_N_choices`: whole
+> categories, or sub-categories of one); `slot_N_category` keeps the first choice's slug. Every deal goes through one resolver
+> (`lib/deal-slots-resolve.ts`): a slot without choices reads its `slot_N_category`'s category; a deleted choice hides the deal with
+> the stock warning. The server checks every pick of every deal on submit, the manual order and the edit (`deal_pick_invalid`).
+> Pick keys: the first pick of a slot is `"i"`, later ones `"i.01"`, `"i.02"`…; displays group them (`groupDealPicks`).
+
+> **RULE (V17.0, delivery-6) — a slot choice can be ONE DISH.** A choice is `{category_id, subcategory_id?, item_id?}` in the same
+> `slot_N_choices` jsonb (no migration; jsonb reorders keys, so compare by value). `upsert_bundle` rebuilds a dish choice from the dish
+> row and drops unknown dishes and dishes already covered by a ticked category or sub-category. A dish choice matches by id on the
+> server (by name + category in the browser, where items carry no id); several dishes in one slot read "A or B".
+> - **Editor (`DealSlotsEditor.tsx`):** categories collapsed ("N items ▸" / "Close ▾"); opened, each sub-category has its own "N
+>   items ▸" and each dish a tick box; tick states on / some (dash) / off; a ticked category or sub-category includes dishes added later;
+>   mixing is allowed. The summary line names fixed slots ("Customers choose 1 item and get 2 included: 1 Pizza · 2 Mozzarella fritta
+>   included").
+> - **"Included" (`DealsModal.tsx`, customer and Add order):** a slot only one dish can fill is a grey line ("Mozzarella fritta × 2")
+>   with a small slate pill `deals.included` (`data-deal-included`); nothing to tap; it counts as complete for Apply.
+> - **Deleted / sold out:** a deleted or switched-off chosen dish, or one whose category is gone, makes the slot "gone" — the deal is
+>   hidden from customers and Manage shows the stock warning naming the dish. **New in delivery-6:** a deal whose slot nothing can fill
+>   *for the chosen event* (event stock, event counts, a category cap) is left out of /api/menu too, not only for the dish's own switches.
+> - **Fixture:** `scripts/deals-1-screens.cjs` creates "Screens Fixture Duo" on test-truck and deletes it at start, end and on error.
 
 ## Deals on events
 
@@ -13238,6 +13385,65 @@ A deal reaches a customer through three columns that are frequently mistaken for
 > ⚠️ **The customer menu route does NOT filter on `bundles_db.is_available`, and does not need to.** A deal that fails the seeding gate never enters the set the route is filtering. Reading the absence of that filter as "Off does not hide a deal" is a WRONG conclusion this manual has now recorded twice - once as the finding and once as the retraction. See §35, "trace the WRITE layer".
 
 > **Upsell rules have no draft state, and that is the design.** `upsell_rules` is selected by `truck_id` with no visibility filter and emitted straight to the order page, so a rule is live on save. A rule is a suggestion, not a published object: it surfaces only items already on the menu and already available, and one pointing at an empty or deleted category degrades to nothing. **No `is_active` column is wanted here.**
+
+# 8b. Delivery orders (V16.54; delivery-4 to -7 V17.0)
+
+**Not deployed (batch-2).** Live in GB with the next deploy; other countries once `GOOGLE_MAPS_API_KEY` is set (AFTER DOMINIC DEPLOYS
+steps 8–9). Reports: docs/delivery-1, -1b, -1c, -2, -3-report.md.
+
+> **RULE — ONE GATE.** `lib/delivery/server.ts` `deliveryGate` decides everything: plan (Pro, Unlimited), the truck's switch and
+> area, the country (`country_settings.delivery_available` AND `lib/delivery/geo.ts` `lookupReady`), the event (`delivery_off`, a
+> place to measure from), and for online orders card payments and a public event. Anything that ADVERTISES delivery (/features,
+> Billing's plan table, the plans PDF, the 'delivery' FAQ) reads `CountrySettings.deliveryOffered`, the same country check. Never
+> read `deliveryAvailable` alone to offer delivery; Manage reads it only to say "not available in your country yet".
+
+- **Settings:** `trucks.delivery_on`, `delivery_radius_m`, `delivery_fee_minor`, `delivery_free_from_minor`, `delivery_min_order_minor`,
+  `delivery_mins`, `delivery_max_per_30`; per event `truck_events.delivery_off`. Distances show in the country's unit (miles / km).
+- **Lookup:** GB postcodes.io (postcode only); elsewhere Google Geocoding, server-side, by the format's `deliveryCheck`, 4 s timeout,
+  failures = unavailable; locations kept at most 30 days. Straight-line distance from the event.
+- **Address forms:** fields from `lib/delivery/address.ts` `deliveryFieldsOf` (street, flat, locality, a region where the format has
+  one; the postcode is asked by the sheet). The locality word is `delivery.townLabel.<label>`; a format may override it for delivery
+  only (`AddressFormat.delivery.localityLabel`; Hong Kong "District").
+- **Orders:** `order_type 'delivery'`; the slot is the ready time; `delivery_due_at` = ready + `delivery_mins`, never recomputed. The
+  charge is its own line (VAT split across the food's rates); free-from and the minimum use the food after discounts; the minimum is
+  online only. Half-hour limit by delivery time, under the event lock; a phone order or edit may exceed it only with
+  `deliveryWindowAck`.
+- **Kitchen and customer:** the purple DELIVERY strip (red when late); "Out for delivery" = Collected; the confirmation reads "Your
+  order is on its way!"; tickets and emails print the address in the country's format.
+- **Privacy:** address, note and point blanked at 12 months and on account deletion (lib/order-retention.ts).
+- **Settings layout (V17.0, delivery-4 / -7):** Manage › Settings › Delivery's inner box is white in every state; the "Delivered
+  from" and "Payment" rows are gone (their six keys removed everywhere); "Delivery charge", **"Different charge for phone orders?"**
+  and "Free delivery from" sit in one slate-50 panel (`data-delivery-charge-group`). Distance help: "In a straight line from where
+  you're trading. Driving is usually a bit further."
+- **The phone-order charge (V17.0, delivery-7; migration `20261174`):** `trucks.delivery_phone_fee_minor` — the switch (off by
+  default) shows "Phone order charge" (indented, "Put 0 for free."); switch off saves **NULL = phone orders charged as online**; **0 =
+  free**. `lib/delivery/rules.ts` `phoneDeliveryFeeFor`: the phone charge (or the online one when NULL), **free-from still applies**.
+  **Not capped** at the online charge (Dominic's decision, 16 Dec 2026). Add order (`manual`) charges it; `edit_order` re-derives a
+  phone order's charge from it (an online order's from the online one) and keeps an edited charge as it is. Online orders never use it.
+- **Editing the charge in Add order (V17.0, delivery-7):** the Delivery line has the item-price pencil (`InlinePriceEditor`, new
+  optional `display` / `freeLabel`): "Free" at £0, a one-tap "Free", "· phone order" when the phone charge applied, a small grey
+  "edited" tag once changed (staff only). The payload carries `delivery.feeMinor` only when edited; only the `manual` action reads it,
+  through `editedDeliveryFeeOf` (whole minor units, 0 … the larger of the food total, 10 × the online charge and 100 in the currency —
+  a typo guard, not a price rule; else 400). Stored as `orders.delivery_fee_minor` + **`orders.delivery_fee_edited = true`**; tickets,
+  dashboard and emails show the amount, never the word "edited". The checkout never reads a charge from the browser.
+- **Checkout (V17.0):** a delivery order renders **Delivery address → Delivery time → Your details → Pay** (delivery-7; pickup
+  unchanged). GB labels (delivery-5): "House name or number, and street" (`delivery.gbStreet`), "Flat, building or more — optional"
+  (`delivery.gbFlat`), flat and town one per line; other formats as before; stored fields unchanged. Autofill **on** in checkout
+  (`name`, `email`, `tel`, `address-line1/2`, `address-level2`, `postal-code`; name `off` in the demo walkthrough). The confirmation
+  screen shows the submitted address (`submittedDelivery`).
+- **Emails (V17.0, delivery-4):** the delivery box in the customer confirmation and the operator's new-order email is slate
+  (`#F8FAFC` / `#E2E8F0`), the DELIVERY badge solid `#F26B1D` (from `lib/brand`) with white text; "on its way" has a `#F1F5F9` 🛵
+  circle.
+- **🔴 Test only — pay at the truck (V17.0, delivery-4):** `lib/delivery/test-pay-at-truck.ts` `deliveryPayAtTruckForTesting` is true
+  only for `test-truck`, only when `NODE_ENV` is not production AND `VERCEL_ENV` is unset (test-truck has no card payments and
+  localhost uses the live Stripe keys). The gate returns `payAtTruck`; submit accepts a delivery without a card only then (charge
+  channel `online_pay_at_truck`). Every other truck still gets the `card` block; production can never reach it.
+- **Dev only — the dashboard's first read (V17.0, delivery-4):** in development StrictMode mounts twice; the first unmount aborted the
+  first `/api/dashboard` read without releasing its slot, so the second read was dropped and a fresh device showed "Can't take orders on
+  this device right now". The cleanup now marks the read superseded and releases it before aborting; the kitchen screen got the same fix.
+  Production (one mount) never had it.
+- **Lookup typing (V17.0, delivery-6):** `lib/delivery/geo.ts` has its own `FetchFn` type for the test fetch override (TS2556 gone;
+  `tsc --noEmit` clean).
 
 # 9. Kitchen Display System (KDS) rules
 
@@ -13480,7 +13686,7 @@ any future-dated row from any source reopens it.** Recorded OPEN in Section 27.
 
 For operators to manually enter orders — walk-ups at the hatch and phone/Facebook pre-orders. Used frequently; must be fast.
 
-- **The customer order page uses category TABS + subcategory headers in MENU order; the operator Add Order panel is flat ALPHABETICAL with no subcategory headers. These are deliberately divergent — do NOT unify them (Section 7 / Section 10). The customer sticky subcategory header pins at top-[121px] (header + tab bar above it), not by its own height.**
+- ⛔ **V17.0 (menu-order-1): Add order is no longer alphabetical** — it follows the truck's saved order (category → group → `sort_order` → name, `lib/menu-order.ts`), still flat with no subcategory headers; the divergence below is now only the layout. **The customer order page uses category TABS + subcategory headers in MENU order; the operator Add Order panel is flat ALPHABETICAL with no subcategory headers. These are deliberately divergent — do NOT unify them (Section 7 / Section 10). The customer sticky subcategory header pins at top-[121px] (header + tab bar above it), not by its own height.**
 
 ## Layout
 
@@ -13544,6 +13750,32 @@ Priority: (1) an event happening now today; (2) an upcoming event today; (3) the
 > **CAPACITY COPY SIMPLIFICATION PENDING (V6.8).** The `KITCHEN_CAPACITY_DESC` copy (lib/kitchen-capacity.ts) is to be shortened to plainer English ("the most items you can make at once, across the categories you tick", one short example, "leave blank for no limit"). Exact wording not yet finalised — when set, update the string AND this manual reference together so the quoted copy doesn't drift. The old "5-minute window" hardcode in the copy is WRONG post-V6.7 (the window is the configurable `capacity_window_mins`).
 
 > **RULE — operator dots and customer availability use different reads.** The operator dots (`buildSlotIndicators`, slot-display.ts) and ASAP placement run through the engine — `projectBackwardOccupancy` / `fitOrderBackward` — NOT a parallel calculation (Section 31). The pre-V6.7 `projectOvenOccupancy` name is superseded. The legacy `getSlotIndicator` / `lib/slot-indicator.ts` and `buildSlotAvailability`'s indicator path now serve ONLY the customer available/unavailable flags. Candidates for removal post-trial (Section 27).
+
+## Delivery in Add order (V17.0 — delivery-5, delivery-7)
+
+- **Pickup / Delivery switch:** Delivery opens the **"Delivery details" panel** at the first empty box; Pickup closes it and keeps
+  the details. Closing never clears anything; only a placed order does.
+- **The panel** (`deliveryPanelInner`): header "Delivery details" + ✕, a scrolling body, the orange **Done**. Drawn over the menu
+  (`data-delivery-panel="overlay"`, a 460 px card on a dim that closes on a tap) or as a full-screen sheet (`="sheet"`) when the menu
+  column is under 520 px. **Order (delivery-7):** heading **ADDRESS** — Postcode + Check → result ("✓ In your area · 1.9 mi", or the
+  distance outside the area with "Deliver anyway") → house / street → flat → town → note for the driver; a divider; heading
+  **CUSTOMER** — Name and Phone side by side (stacked below 480 px). The cursor starts in Postcode. Purple focus ring `#4338CA`.
+- **The summary card** (`deliverySummary`): purple DELIVERY tag and Change, "name · phone", the address on one line, the area line; one
+  red line **"Details missing"** while anything required is missing (postcode not checked, outside the area without "Deliver anyway",
+  street, town or phone); before anything is typed, the dashed "Delivery details…" card. Tapping it, or pressing Place order / Take
+  payment, opens the panel at the first missing field (nothing is sent); each missing box gets the red border and **"Required"**
+  (`manageExtras.required`); an unticked "Deliver anyway" gets a red outline only.
+- **Pinned buttons:** the right pane is one scroller (`data-add-order-scroller`: basket, switch, card, Delivery charge, Total, the
+  pickup name and time, "+ Add email / notes") with the buttons pinned below (`data-add-order-buttons`; a top rule and shadow only
+  when the scroller overflows). The phone sheet has the same split.
+- **Autofill off** in Add order (`noFill`): `autoComplete="off"`, `name="hg-search-<field>"`, no autocorrect or spellcheck, and the
+  password-manager opt-outs; phone and email are `type="text"` with `inputMode`, so the keyboard is unchanged. (Checkout keeps
+  autofill on, §8b.)
+- **GB labels** as in checkout (§8b); other formats keep flat + town side by side.
+- **"Too late to start cooking" (delivery-5 D2):** when an ASAP fit is refused because the kitchen can't start in time *now* (not
+  because the event hasn't opened), the message is `addOrder.fitMessage.tooSoon` ("It's too late to start cooking {cat} for {slot}.")
+  instead of the misleading "…before your event opens." (`FitWhyPreOpen.byNow`, descriptive only; placement unchanged).
+- **The charge:** the Delivery line, phone charge and editing are in §8b.
 
 ## The confirm bar — TAKING PAYMENT IS THE DEFAULT (V11.7)
 
@@ -16743,6 +16975,24 @@ without an email. See §27.
 - Category data returns name, prep_secs, batch_size, allow_notes.
 - Deal stock filtering — customers receive only available deals; ?operator=true returns all with stock_warning. Logo URL derived via deriveLogo to avoid flicker.
 
+## Dish order — the truck's saved order everywhere (V17.0 — menu-order-1, 16 December 2026)
+
+> **RULE** — dishes are listed in the truck's own order, never A–Z: category → group (dishes with no sub-category first, then each
+> sub-category in its order) → `menu_items_db.sort_order` (NULL last) → name. One helper, `lib/menu-order.ts`
+> `sortMenuItemsLikeManage`; `/api/menu` reads by `sort_order`, then name, and returns its items through it. The customer page, Add
+> order (tabs and scroll; `sortMenuItems` keeps the menu's order, a stable sort on the future "featured" priority only), Menu & Stock,
+> the edit-order "Add items" list and the deal pickers all read that order; Manage's GET breaks ties by name.
+
+- **Manage › Menu:** every dish row in an open category has the six-dot handle (`DragHandle`, `reorderRowProps` from
+  `components/manage/ReorderDrag.tsx`, the same component as categories and deals). A dish moves only within its own group; a drop
+  elsewhere does nothing. On a drop the group is renumbered 1, 2, 3 … through the new `/api/manage` action **`update_item_order`**
+  (writes `sort_order` only, on rows matching `id` AND `truck_id`; 0–100,000 whole numbers, else 400; another truck's dish 404), then
+  Manage reloads and shows **"Item order updated"** (`manageMenu.toast.itemOrderUpdated`, all languages); categories keep "Category
+  order updated". Each list answers only for its own rows (`draggingId`, `ours()`); the photo slot lets a row drag through
+  (`isReorderDragging()`), a dropped file still works.
+- **Deploy note:** menus change from A–Z to each truck's saved order (38 of 60 groups, incl. Pizzeria Gusto 8/11, Pizza Pasta Mondo
+  On Tour 7/7). Dominic chose to let it change (16 Dec 2026). The event price book (`lib/event-pricing/read.ts`) still reads by name.
+
 ## Dashboard flag (?dashboard=1) — V4
 
 - **Without flag (customer-facing)** — modifier options with available === false are filtered out; the available field is not included.
@@ -16969,6 +17219,9 @@ All Brevo sends must check the response and surface failures.
   `receiptForOrderKey`, one read of the four receipt columns by order key, where it has only the key (the customer submit, the card
   promotion, the walk-up and the slot change).
 - **Not on:** the "ready", cancellation and refund emails, or the truck's new-order email (byte-identical to before).
+- ⛔ **V17.0 (delivery-6) — the receipt number moved to the bottom of the receipt box.** The top line is now the order number and
+  date only ("Order #8" + date); **"Receipt no. N"** is a small grey line (12 px, `#94a3b8`) after the totals table, inside the
+  receipt box, in every country; the text part puts it after the total, franchise and tax lines.
 
 ### Customer cancel page (V5, updated V6.3)
 
@@ -33217,7 +33470,42 @@ Recorded so they are not briefed again.
   the Admin Countries, Billing and Pricing check saves; the admin preview through draft mode (`/api/compare/preview`); 404 on hosts other
   than hatchgrab.com. A new Admin screen that changes comparison data must call the same refresh.
 
-### "See your menu live" — the phone camera over the chalkboard (V16.45 section; phone-camera version V16.50, standalone, not on the landing)
+### The new landing is live (V17.0 — release-17, 16 December 2026)
+
+**What went live (on `batch-2`; live with Dominic's next deploy).** Every country address and host that served the old landing
+(`/[country]` → `app/(public)/(site)/landing/page.tsx`, the bare HatchGrab host through the same page) now renders the redesign
+exactly as `/dev/landing-preview` does with its defaults: **every section `new`, none hidden**, in the 9 December order — hero (new
+header + hero, trust strip) · feature strip · ordering · What it does · More · Getting going · See your menu live (chalkboard) ·
+testimonial · pricing · closing panel · new footer. The old markup is in git (`git show 8540d264:'app/(public)/(site)/landing/page.tsx'`).
+
+> **RULE — ONE COMPONENT FOR THE LIVE PAGE AND THE PREVIEW.** `components/public/landing/landing-page.tsx` `LandingPage({ ctx,
+> arrangement = LIVE_ARRANGEMENT })` renders the list in `landing-sections.ts`; `LIVE_ARRANGEMENT` is each section's
+> `defaultVariantOf`. The live page passes nothing; the preview passes its toolbar's state. **To change the live landing, change the
+> list's defaults** (or a section's component) — never the page. Preview first, then the default.
+
+- **The page** (`landing/page.tsx`, 140 lines): `generateMetadata` and `visitorOf` unchanged (title, description, canonical,
+  hreflang incl. x-default, Open Graph / Twitter, robots and the noindex rules); the default export is `markMarketingRender()`, then
+  `<LandingPage ctx={await landingContextOf(visitor)} />`. `landing-current-sections.tsx` now exports `landingContextOf(visitor)` (the
+  data reads: SEO, strings, catalogue, trial months, testimonial, app flags) and `loadLandingContext(segment)` for the preview.
+- **The frame** is the live `MarketingFrame` (variant "landing": fonts, the language boundary, the live DemoModal, analytics). New
+  props `nav` / `footer` (default true): the landing passes `nav={hero !== 'new'}` and `footer={footer === 'current'}`, so the new
+  header and footer replace the frame's (no CSS hiding). The new upload pop-up (`UploadPopupHost`) is mounted in the frame's `after`
+  slot, inside its language boundary.
+- **JSON-LD** (Organization, WebSite, SoftwareApplication + Offers) moved out of the old hero into `LandingJsonLd`, rendered once at
+  the top whenever the hero is not `current` — identical to the deployed page's (release-17 §A.4).
+- **Static as before:** the country landings stay ● SSG in the production build (1009 static pages); nothing reads a cookie in
+  production.
+- **Proved (release-17, GB, `scripts/release-17-screens.cjs`):** live `/uk` vs the preview — the same blocks, **0.000 % differing
+  pixels** at 1440 and 390; the hero animation plays at both widths (it waits until its device group has been fully in view for 400 ms,
+  so at 1440 × 1000 it plays once scrolled to); header "Try free" and the hero's "Upload my menu →" open "Upload your menu"; the plan
+  prices (£0, £29, £4, £69, £2, £8); `/fr` renders (fr-FR, new header and footer); title, description, robots, canonical, hreflang and
+  JSON-LD identical to the deployed `www.hatchgrab.com/uk` (share images differ only by brand-logo-2's `?v=4`); PostHog loads after idle.
+- **Lighthouse (production builds, `next start`, /uk, median of 3):** performance mobile **79 → 85**, desktop **98 → 99** (LCP mobile
+  5.2 s → 4.2 s; CLS 0 both); best practices and SEO 100 both; **accessibility 96 → 95** — one audit, `heading-order` (the strip's
+  `h3` after the hero's `h1`; Open items 101).
+- **The new look on every frame page (Dominic Q3 B):** §48 'The "new look" switch' — ON in production.
+
+### "See your menu live" — the phone camera over the chalkboard (V16.45 section; phone-camera version V16.50, standalone until V17.0, **live since V17.0**)
 
 *(V16.50 replaces this subsection's V16.45–V16.48 figures: the board turn, the separate camera, the arrow, the side menu card and the
 phone flip are gone, with every 3D transform.)*
@@ -33269,7 +33557,7 @@ phone flip are gone, with every 3D transform.)*
   `chalkboard-to-menu.module.css` (use exact module classes); `landing.css` scrolls smoothly, so timing checks force
   `scroll-behavior: auto`.
 
-### The new header and the animated hero (V16.49, standalone, not on the landing — updated V16.50)
+### The new header and the animated hero (V16.49, standalone until V17.0, **live since V17.0** — updated V16.50)
 
 - **Files:** `components/public/landing/LandingHeader.tsx` (+ `landing-header.module.css`, `landing-header-copy.ts`), `HeroOrderDemo.tsx`
   (server), `HeroIsland.tsx`, `hero-animator.ts`, `hero.module.css`, `hero-copy.ts`, `hero-photo-credits.ts`; images in
@@ -33327,7 +33615,7 @@ phone flip are gone, with every 3D transform.)*
   5pm–9pm** everywhere (the WhatsApp reply, the phone, the slots, the tablet).
 - **Checks:** `scripts/landing-hero-4-screens.cjs` (current; the hero-1/2/3 scripts are superseded records).
 
-### The animated feature cards — What it does (V16.47, standalone, not on the landing — current as of V16.48; sample data V16.49; order, heading and compact cards V16.50; two-line heading and arcs on phones V16.51)
+### The animated feature cards — What it does (V16.47, standalone until V17.0, **live since V17.0** — current as of V16.48; sample data V16.49; order, heading and compact cards V16.50; two-line heading and arcs on phones V16.51)
 
 - **Files:** `components/public/landing/WhatItDoes.tsx` (server), `WhatItDoesIsland.tsx`, `what-it-does-animator.ts` (arms the cards,
   hands them to the coordinator), `section-motion.ts` (the play rule and the coordinator, shared with the chalkboard),
@@ -33378,7 +33666,7 @@ phone flip are gone, with every 3D transform.)*
   "customers." 2.91:1 (large, V16.50); greyed 17:45 2.43:1 (an "unavailable" depiction); the sketch's orange dates 3.05:1 (decorative);
   the selected slot 3.05:1 (15 px). All in Open items 78.
 
-### The rest of the new landing (V16.50, standalone, not on the landing; brought closer to the Figma V16.51)
+### The rest of the new landing (V16.50, standalone until V17.0, **live since V17.0**; brought closer to the Figma V16.51)
 
 Built 9–10 Dec 2026 in `/dev/landing-preview` (landing-ordering-1, landing-page-2 … -10, landing-i18n-1, -2; V16.51: landing-page-11,
 -12, -13 — the Figma's feature strip, outlined step numbers and arcs, settled backgrounds). All server components in
@@ -33578,7 +33866,7 @@ apart, 40 px tall at their own ratios (`StoreBadges`, artwork untouched); Produc
 wrapping flex row (landing-i18n-2: a column moves to the next line instead of scrolling the page — Russian, French, Georgian,
 Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill centred; RTL mirrors the columns.
 
-### Decorative arcs (V16.51 — landing-page-13, standalone, not on the landing)
+### Decorative arcs (V16.51 — landing-page-13, standalone until V17.0, **live since V17.0**)
 
 - **Files:** `components/public/landing/decor-arcs.tsx` + `decor-arcs.module.css` (new). Thin arcs from the Figma, drawn as SVG.
 - **Every arc layer** is `aria-hidden` and `pointer-events: none`; covers its section (`position: absolute; inset: 0; overflow:
@@ -33595,7 +33883,18 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
 - **Checked:** every visible arc path sampled at 121 points — no point inside a text box not on an opaque card, in en / ng / de / fr /
   ar / eg at 1440 / 1024 / 390 / 320 (`scripts/landing-page-13-screens.cjs`).
 
-### The "new look" switch for the marketing pages (V16.50 — site-look-1, -2, landing-page-10; dev only, OFF in production)
+### The "new look" switch for the marketing pages (V16.50 — site-look-1, -2, landing-page-10; ON in production since V17.0)
+
+- ⛔ **V17.0 (release-17, Dominic Q3 B): the new look is ON in production** for every page `MarketingFrame` serves as 'page' or
+  'split' — /features, /faq, /compare and the comparison pages, /about, /contact, /terms, /privacy, /country-terms and the countries'
+  legal pages: the new header (`LandingHeader`) and footer, the new upload pop-up, `site-look.css` (one orange, one navy, the neutral
+  greys) and /features' compact table. `site-look.ts` returns ON in production without reading anything (static pages stay static);
+  `MarketingFrame` and the Features page import the kit unconditionally. **In development** it is ON unless the cookie
+  **`hg-look=old`** is set (the pill and `?look=old` / `?look=new` write / clear it; `SiteLookAutoOn` no longer writes a cookie, it
+  only hops to the HatchGrab dev host). **Never:** the dashboard, kitchen screen, Manage, admin, the customer order, truck and
+  schedule pages, the demo, the apps, `LegalChrome` pages, Village Foodie (proved on five of them). Proved in GB, release-17: 11
+  pages × 1440 / 390 with the new header and footer, no sideways scroll, no page errors; links between them, the logo home, the
+  country menu (→ /fr/features) and the pop-up (15/0). The bullets below are the V16.50 record.
 
 - **What it is:** a development-only cookie, `hg-look=new`, default OFF. **Turn it on** with the "Dev · new look: ON / OFF" pill
   (top-left of every marketing page, under the header; `SiteLookToggle.tsx`, marked `data-dev-toolbar`), `?look=new` / `?look=old` on
@@ -33610,7 +33909,7 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
   `hg-look-new`), `site-look.css`, `SiteLookToggle.tsx`, `SiteLookAutoOn.tsx`, `features-look.tsx`, `FeaturesPlanTable.tsx`,
   `FeaturesCompactRows.tsx`, `features-table.module.css`, `features-table-copy.ts`; edited live files `components/landing/MarketingFrame.tsx`
   and `app/(public)/(site)/features/page.tsx`.
-- **Production stripping:** both live files reach the switch only through `process.env.NODE_ENV !== 'production'` and a dynamic
+- ~~**Production stripping:**~~ ⛔ **V17.0: no longer true — the kit is in the production build.** Was: both live files reach the switch only through `process.env.NODE_ENV !== 'production'` and a dynamic
   import, which a production build removes — no cookie is read, the built-ahead country pages and 30-day cached comparison pages read no
   request, and the new header, footer, table and CSS are not in the build. Turning the look on for real is a code change (Open items
   75 (a)).
@@ -33627,10 +33926,10 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
   browser-rewritten forms). Left on purpose: creams, /compare's slate greys, the contact form's error #C2410C and greens, the
   comparison's red "no", the admin-only strip, photos and the store badges. No shared stylesheet is edited (`landing.css`,
   `plan-table.css`, `comparison.css`, `faq.css`, `contact-form.css`, `CostComparison.tsx` keep their bytes).
-- **Switch OFF:** every marketing page pixel-identical to before (site-look-1 / -2, landing-i18n-2, landing-page-10: 0 differing
+- **Switch OFF** (V17.0: development only, `hg-look=old`): every marketing page pixel-identical to before (site-look-1 / -2, landing-i18n-2, landing-page-10: 0 differing
   pixels; in development only the dev pill and React's internal ids differ).
 
-### The Features page with the new look (V16.50 — site-look-1, -2, landing-i18n-2, landing-page-10; switch ON only)
+### The Features page with the new look (V16.50 — site-look-1, -2, landing-i18n-2, landing-page-10; switch ON only — live since V17.0)
 
 - `FeaturesPlanTable.tsx` (server) + `FeaturesCompactRows.tsx` (client, opens rows); the same plan data, rules and messages as the
   live table. The shared `PlanTable` (also Manage › Billing) is **not** edited; `slashBreaks` / `amountBreaks` are copied from it; the
@@ -33688,7 +33987,11 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
   fixed (the last at 29 px below 360 px, landing-page-10). Checks: `scripts/landing-i18n-2-check.cjs` (`--static`, `--live`, or all)
   and `scripts/landing-page-10-screens.cjs`.
 
-### Sample data per country (V16.52 — landing-local-1, landing-local-1b, 14 December 2026; standalone, not on the landing)
+### Sample data per country (V16.52 — landing-local-1, landing-local-1b, 14 December 2026; standalone until V17.0, **live since V17.0**)
+
+- ⛔ **V17.0:** with the new landing live, every country's landing shows this sample data — the truck "Forno Lupo" and the native
+  sample prices, with the four overrides (JP, BR, AE, IN) below. GB was checked on the live page in release-17; the rest stand on
+  landing-local-1's 217-country check.
 
 *Detail, with the full 217-country price table and every name list, in `docs/landing-local-1-report.md` (§3, §4) and
 `docs/landing-local-1b-report.md`. The live landing is untouched (landing-hero-4's /uk pixel compare matches).*
@@ -33743,7 +34046,12 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
   0** (landing-local-1b). Not served: mx, ke, gh, ph, bb, ci, vn (switched off, redirected to /uk; Open items 89). Screenshots: 72 in
   `docs/landing-local-1/` (`<country>-<width>-<engine>-<hero|chalkboard>.png`).
 
-### The landing preview (dev only, V16.47)
+### The landing preview (dev only, V16.47; since V17.0 the live landing's own component plus a toolbar)
+
+- ⛔ **V17.0 (release-17):** the preview renders `<LandingPage ctx={ctx} arrangement={state} />` — the same component as the live
+  page — so its defaults ARE the live landing; "all defaults" = live `/uk` pixel for pixel (release-17-screens `parity`). It keeps its
+  `data-*` attributes for the checks; the CSS that hid the live header and footer is gone (the frame's `nav` / `footer` props do it).
+  Use it to try a change: set a section to a new variant here, approve, then make that the section's default in `landing-sections.ts`.
 
 - `/dev/landing-preview` renders the whole landing as the live page does, sections from `components/public/landing/landing-sections.ts`
   (id, label, `current` / `new` variants). ~~Default: the live order, with ChalkboardToMenu straight after the hero and the new WhatItDoes
@@ -33755,15 +34063,16 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
   `footer:current`. Open it at `http://hatchgrab.localhost:3000/dev/landing-preview` to see the HatchGrab contact page and to carry the
   new-look switch to the marketing pages (on `localhost:3000` the links hop to that host, §48 'The "new look" switch for the marketing pages'). A floating dev toolbar switches each section current / new / hidden, moves sections and picks
   the country; all state is in the address (`?country=xx&s=id:variant,…`). The "Hero" entry includes the trust strip.
-- The "current" sections are **dev-only copies** of the live page's JSX (`landing-current-sections.tsx`, from `page.tsx@b4ff9145`).
-  ⛔ Any edit to the live landing's sections must be mirrored there until the live page is built from the list;
+- ~~The "current" sections are **dev-only copies** of the live page's JSX (`landing-current-sections.tsx`, from `page.tsx@b4ff9145`).
+  ⛔ Any edit to the live landing's sections must be mirrored there until the live page is built from the list;~~ ⛔ **V17.0:** they
+  are the only copy now — the pre-redesign sections, kept as each row's `current` variant (unused by the live arrangement);
   `scripts/landing-preview-1-screens.cjs` (fidelity: "All current" = `/uk` pixel for pixel) fails when they drift.
 - Gated (`/dev`, notFound in production), noindex. It runs under the app layout (not PublicDocument), so its first-screen requests
   are not identical to `/uk`; the page sets `lang` / `dir` after hydration. Countries via `resolveCountryAddress(segment, 'landing')`.
   Russian is `?country=kg`, RTL `?country=ae`. The live `/uk` page answers only on `hatchgrab.localhost:3000`.
 - Future Figma sections are added as a `new` variant in the list and reviewed here before anything goes live.
 - **The hero row (V16.49)** offers current / **New header + hero** (default) / hidden; the new choice hides the live header
-  (MarketingFrame's nav) and shows `LandingHeader` in its place. Scripts that need the live hero pin `?s=hero:current,…`
+  (MarketingFrame's nav) and shows `LandingHeader` in its place (V17.0: through the frame's `nav={false}`, not CSS). Scripts that need the live hero pin `?s=hero:current,…`
   (`landing-sections-timing-1.cjs` does).
 - **Testing on a phone (V16.48):** `allowedDevOrigins` in `next.config.ts` (dev only) allows `hatchgrab.192.168.50.104.nip.io` — the
   Mac's current Wi-Fi address (OBSERVED: the delta said `*.nip.io`; only this one name is listed). Open
@@ -35831,6 +36140,13 @@ migration; a list can.** Run only `node scripts/run-harnesses.cjs`, or a file na
    `--yes-write-to-production` **as their first executable statement**, above any import, so the check
    cannot be reached after a client has been built. The flag is deliberately long and unguessable by a glob.
 3. Golden generators (`scripts/_*-generate.cjs`) are deliberately **NOT** in the harness list.
+
+**Line-hash exemptions (forecast-3; V17.0 delivery-4, delivery-5).** `run-harnesses.cjs` `SCREEN_EXEMPT_LINES` lets one exact
+line of a listed harness past the screen, keyed by the sha256 of its trimmed text, so any edit to that line is screened again:
+`delivery-2.cjs:111` (`4e3681ad…7f725cd`, compares a stubbed fetch's Google URL as text; nothing leaves the machine) and
+`emails-i18n-1.cjs:414` (`94ac2926…84cd4b`, compares two `indexOf` positions in the empty-schedule route's text; connects to nothing).
+Since delivery-5 `--dry-run` passes every listed file. Browser screens that drive the dev server (`*-screens.cjs`, incl.
+`release-17-screens.cjs`) are in the `needs_a_browser` excluded group and run by name only.
 
 **True exit codes.** An earlier sweep loop reported success even when a harness failed, which hid a WhatsApp
 parity failure introduced by a printing copy change. Every report since records `rc` per file.
