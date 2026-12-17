@@ -97,8 +97,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
     // next/font faces at module scope; a static import would attach their <link> tags to this route
     // for BOTH brands. Measured, not assumed — see the note in HatchGrabContact.tsx.
     const { HatchGrabContact } = await import('./HatchGrabContact');
-    // contact-1: ?topic= picks the form's first choice (lib/contact.ts topicFromParam — Tally's old values and anything
-    // unrecognised are the first topic); ?venue= / ?truck= are Village Foodie's and are not read here.
+    // contact-1: ?topic= picks the form's topic (lib/contact.ts topicFromParam — contact-1c: Tally's old values and anything
+    // unrecognised choose none, so the form opens on "Choose a topic…"); ?venue= / ?truck= are Village Foodie's and are not read here.
     // site-chrome-1 (5 November 2026): the visitor's country for the shared header and footer (components/landing/MarketingFrame.tsx),
     // resolved the way the marketing pages resolve it. Null if the country list cannot be read — the page still renders.
     const visitor = await resolveVisitorCountry((await searchParams)?.country).catch(() => null);

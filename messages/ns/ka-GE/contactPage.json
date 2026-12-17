@@ -11,6 +11,7 @@
   "formHeading": "ან გამოგვიგზავნეთ შეტყობინება",
   "form": {
     "topicLabel": "რას ეხება?",
+    "topicPlaceholder": "აირჩიეთ თემა…",
     "topics": {
       "signup": "რეგისტრაცია ან დაყენება",
       "question": "კითხვა HatchGrab-ის შესახებ",

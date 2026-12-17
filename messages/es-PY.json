@@ -1832,6 +1832,7 @@
     "emailUs": "Escribinos",
     "formHeading": "O envianos un mensaje",
     "form": {
+      "topicPlaceholder": "Elegí un tema…",
       "errors": {
         "nameRequired": "Escribí tu nombre.",
         "emailRequired": "Escribí tu dirección de email.",

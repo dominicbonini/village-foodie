@@ -6019,6 +6019,7 @@
     "formHeading": "Oppure inviaci un messaggio",
     "form": {
       "topicLabel": "Di cosa si tratta?",
+      "topicPlaceholder": "Scegli un argomento…",
       "topics": {
         "signup": "Registrazione o configurazione iniziale",
         "question": "Una domanda su HatchGrab",

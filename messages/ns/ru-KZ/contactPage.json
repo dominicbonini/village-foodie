@@ -11,6 +11,7 @@
   "formHeading": "Или отправьте нам сообщение",
   "form": {
     "topicLabel": "Тема обращения",
+    "topicPlaceholder": "Выберите тему…",
     "topics": {
       "signup": "Регистрация или начальная настройка",
       "question": "Вопрос о HatchGrab",

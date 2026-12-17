@@ -11,6 +11,7 @@
   "formHeading": "Au tutumie ujumbe",
   "form": {
     "topicLabel": "Ni kuhusu nini?",
+    "topicPlaceholder": "Chagua mada…",
     "topics": {
       "signup": "Kujisajili au kuanza kuweka mipangilio",
       "question": "Swali kuhusu HatchGrab",

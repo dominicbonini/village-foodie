@@ -11,6 +11,7 @@
   "formHeading": "Ili nam pošaljite poruku",
   "form": {
     "topicLabel": "O čemu se radi?",
+    "topicPlaceholder": "Odaberite temu…",
     "topics": {
       "signup": "Registracija ili početno podešavanje",
       "question": "Pitanje o HatchGrabu",

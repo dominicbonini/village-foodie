@@ -11,6 +11,7 @@
   "formHeading": "ወይም መልዕክት ይላኩልን",
   "form": {
     "topicLabel": "ስለ ምንድን ነው?",
+    "topicPlaceholder": "ርዕስ ይምረጡ…",
     "topics": {
       "signup": "መመዝገብ ወይም ማዋቀር",
       "question": "ስለ HatchGrab ጥያቄ",

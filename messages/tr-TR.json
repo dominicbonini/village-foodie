@@ -6019,6 +6019,7 @@
     "formHeading": "Ya da bize mesaj gönderin",
     "form": {
       "topicLabel": "Konu nedir?",
+      "topicPlaceholder": "Bir konu seçin…",
       "topics": {
         "signup": "Kayıt veya kurulum",
         "question": "HatchGrab hakkında bir soru",

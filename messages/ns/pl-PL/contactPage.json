@@ -11,6 +11,7 @@
   "formHeading": "Albo wyślij nam wiadomość",
   "form": {
     "topicLabel": "Czego dotyczy wiadomość?",
+    "topicPlaceholder": "Wybierz temat…",
     "topics": {
       "signup": "Rejestracja lub pierwsza konfiguracja",
       "question": "Pytanie dotyczące HatchGrab",

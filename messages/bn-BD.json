@@ -6019,6 +6019,7 @@
     "formHeading": "অথবা আমাদের মেসেজ পাঠান",
     "form": {
       "topicLabel": "কোন বিষয়ে?",
+      "topicPlaceholder": "একটি বিষয় বেছে নিন…",
       "topics": {
         "signup": "সাইন আপ বা সেটআপ",
         "question": "HatchGrab নিয়ে একটি প্রশ্ন",

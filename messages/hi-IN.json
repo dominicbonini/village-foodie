@@ -5907,6 +5907,7 @@
     "formHeading": "या हमें मैसेज भेजें",
     "form": {
       "topicLabel": "किस बारे में है?",
+      "topicPlaceholder": "विषय चुनें…",
       "topics": {
         "signup": "साइन अप या सेटअप",
         "question": "HatchGrab के बारे में सवाल",

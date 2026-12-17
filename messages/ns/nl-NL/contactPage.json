@@ -11,6 +11,7 @@
   "formHeading": "Of stuur ons een bericht",
   "form": {
     "topicLabel": "Waar gaat het over?",
+    "topicPlaceholder": "Kies een onderwerp…",
     "topics": {
       "signup": "Aanmelden of aan de slag gaan",
       "question": "Een vraag over HatchGrab",

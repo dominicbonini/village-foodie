@@ -11,6 +11,7 @@
   "formHeading": "Atau kirim pesan kepada kami",
   "form": {
     "topicLabel": "Tentang apa?",
+    "topicPlaceholder": "Pilih topik…",
     "topics": {
       "signup": "Mendaftar atau mulai menyiapkan",
       "question": "Pertanyaan tentang HatchGrab",

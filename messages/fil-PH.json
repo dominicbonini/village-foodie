@@ -5907,6 +5907,7 @@
     "formHeading": "O magpadala ng message",
     "form": {
       "topicLabel": "Tungkol saan ito?",
+      "topicPlaceholder": "Pumili ng paksa…",
       "topics": {
         "signup": "Pag-sign up o pag-set up",
         "question": "Tanong tungkol sa HatchGrab",

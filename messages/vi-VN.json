@@ -5907,6 +5907,7 @@
     "formHeading": "Hoặc gửi tin nhắn cho chúng tôi",
     "form": {
       "topicLabel": "Bạn cần hỏi về việc gì?",
+      "topicPlaceholder": "Chọn chủ đề…",
       "topics": {
         "signup": "Đăng ký hoặc thiết lập ban đầu",
         "question": "Câu hỏi về HatchGrab",

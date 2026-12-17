@@ -6019,6 +6019,7 @@
     "formHeading": "Або надішліть нам повідомлення",
     "form": {
       "topicLabel": "Тема звернення",
+      "topicPlaceholder": "Оберіть тему…",
       "topics": {
         "signup": "Реєстрація або початкове налаштування",
         "question": "Запитання про HatchGrab",

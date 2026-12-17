@@ -6019,6 +6019,7 @@
     "formHeading": "वा हामीलाई सन्देश पठाउनुहोस्",
     "form": {
       "topicLabel": "विषय के हो?",
+      "topicPlaceholder": "विषय छान्नुहोस्…",
       "topics": {
         "signup": "साइन अप वा सेटअप",
         "question": "HatchGrab बारे प्रश्न",

@@ -11,6 +11,7 @@
   "formHeading": "Vai nosūtiet mums ziņu",
   "form": {
     "topicLabel": "Par ko ir runa?",
+    "topicPlaceholder": "Izvēlieties tēmu…",
     "topics": {
       "signup": "Reģistrācija vai sākotnējā iestatīšana",
       "question": "Jautājums par HatchGrab",

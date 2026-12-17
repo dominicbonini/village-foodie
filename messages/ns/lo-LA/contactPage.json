@@ -11,6 +11,7 @@
   "formHeading": "ຫຼື ສົ່ງຂໍ້ຄວາມຫາພວກເຮົາ",
   "form": {
     "topicLabel": "ກ່ຽວກັບເລື່ອງຫຍັງ?",
+    "topicPlaceholder": "ເລືອກຫົວຂໍ້…",
     "topics": {
       "signup": "ການລົງທະບຽນ ຫຼື ການຕັ້ງຄ່າ",
       "question": "ຄຳຖາມກ່ຽວກັບ HatchGrab",

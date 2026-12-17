@@ -6019,6 +6019,7 @@
     "formHeading": "Eða sendu okkur skilaboð",
     "form": {
       "topicLabel": "Um hvað snýst þetta?",
+      "topicPlaceholder": "Veldu efni…",
       "topics": {
         "signup": "Nýskráning eða uppsetning",
         "question": "Spurning um HatchGrab",

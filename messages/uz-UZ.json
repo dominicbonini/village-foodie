@@ -6019,6 +6019,7 @@
     "formHeading": "Yoki bizga xabar yuboring",
     "form": {
       "topicLabel": "Xabar nima haqida?",
+      "topicPlaceholder": "Mavzuni tanlang…",
       "topics": {
         "signup": "Roʻyxatdan oʻtish yoki sozlash",
         "question": "HatchGrab haqida savol",

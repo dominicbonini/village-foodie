@@ -11,6 +11,7 @@
   "formHeading": "ឬផ្ញើសារមកយើង",
   "form": {
     "topicLabel": "តើវាអំពីអ្វី?",
+    "topicPlaceholder": "ជ្រើសរើសប្រធានបទ…",
     "topics": {
       "signup": "ការចុះឈ្មោះ ឬការរៀបចំ",
       "question": "សំណួរអំពី HatchGrab",

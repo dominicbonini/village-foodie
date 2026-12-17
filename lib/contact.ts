@@ -6,7 +6,9 @@
 // Lengths are counted in CHARACTERS (code points), as Postgres's char_length counts them in contact_messages' checks — not in
 // UTF-16 units, which would count an emoji twice.
 
-/** The topics, in the form's order. The first is the default. The ids are stored; the words are `contactPage.form.topics.*`.
+/** The topics, in the form's order. The ids are stored; the words are `contactPage.form.topics.*`.
+ *  contact-1c (17 Dec 2026): NO topic is pre-selected any more — the form opens on "Choose a topic…" (`contactPage.form.topicPlaceholder`,
+ *  not a value) unless the link names one of these ids (topicFromParam). Sending with none is refused: `topicRequired`.
  *  compare-autopublish-1 (20261080): 'comparison' — a correction to a comparison page (its "Report an error" link chooses it).
  *  contact-1b (20261175, 17 Dec 2026): 'signup' — "Signing up or getting set up", FIRST, so it is also the default (a page with no
  *  ?topic=, and every Tally-style link: the footer's "Contact", the cost comparison's). The comparison topic stays in the list. */
@@ -15,11 +17,12 @@ export type ContactTopic = (typeof CONTACT_TOPICS)[number]
 
 export const CONTACT_LIMITS = { name: 100, email: 254, business: 120, messageMin: 10, messageMax: 5000 } as const
 
-/** A ?topic= value → the form's topic. Existing links send Tally's values (lib/contact-topics.ts: "General Enquiry", "Cost
- *  Comparison" …): every one of them, and anything unrecognised, is the first topic. Only the form's own ids pick another. */
-export function topicFromParam(v: string | string[] | undefined | null): ContactTopic {
+/** A ?topic= value → the form's chosen topic, or null for none (the placeholder). Only the form's own ids choose one — e.g. the
+ *  comparison pages' "Report an error" link (?topic=comparison). Tally's values (lib/contact-topics.ts: "General Enquiry", "Cost
+ *  Comparison" …) and anything unrecognised choose none (contact-1c; until then they were the first topic). */
+export function topicFromParam(v: string | string[] | undefined | null): ContactTopic | null {
   const s = Array.isArray(v) ? v[0] : v
-  return (CONTACT_TOPICS as readonly string[]).includes(s ?? '') ? (s as ContactTopic) : CONTACT_TOPICS[0]
+  return (CONTACT_TOPICS as readonly string[]).includes(s ?? '') ? (s as ContactTopic) : null
 }
 
 /** The business name is required for account help (so we can find the truck); optional otherwise ('signup' included). */
@@ -29,18 +32,19 @@ export interface ContactFields { topic: ContactTopic; name: string; email: strin
 export type ContactField = 'topic' | 'name' | 'email' | 'business' | 'message'
 /** Each error is a key under `contactPage.form.errors`. */
 export type ContactFieldError = 'nameRequired' | 'nameTooLong' | 'emailRequired' | 'emailInvalid' | 'emailTooLong' | 'businessRequired' | 'businessTooLong'
-  | 'messageTooShort' | 'messageTooLong' | 'topicInvalid'
+  | 'messageTooShort' | 'messageTooLong' | 'topicInvalid' | 'topicRequired'
+// contact-1c: 'topicRequired' = no topic chosen (shown as "Required", manageExtras.required); 'topicInvalid' = a value that is not a topic
 
 export const charCount = (s: string) => [...s].length
 // One @, something before it, a dot in the domain, no spaces — the same test the signup and demo forms make, no stricter.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-/** Trimmed fields from anything (a form, a JSON body). Never throws. */
+/** Trimmed fields from anything (a form, a JSON body). Never throws. The topic is kept as sent (contact-1c), so validateContact can
+ *  tell none (`topicRequired`) from one that is not a topic (`topicInvalid`); either way nothing is saved. */
 export function contactFieldsFrom(raw: Record<string, unknown>): ContactFields {
   const str = (k: string) => (typeof raw[k] === 'string' ? (raw[k] as string).trim() : '')
-  const topic = str('topic')
   return {
-    topic: (CONTACT_TOPICS as readonly string[]).includes(topic) ? (topic as ContactTopic) : ('' as ContactTopic),
+    topic: str('topic') as ContactTopic,
     name: str('name'), email: str('email'), business: str('business'), message: str('message'),
   }
 }
@@ -48,7 +52,8 @@ export function contactFieldsFrom(raw: Record<string, unknown>): ContactFields {
 /** Every field's first problem; an empty object when the message can be sent. */
 export function validateContact(f: ContactFields): Partial<Record<ContactField, ContactFieldError>> {
   const e: Partial<Record<ContactField, ContactFieldError>> = {}
-  if (!(CONTACT_TOPICS as readonly string[]).includes(f.topic)) e.topic = 'topicInvalid'
+  if (!f.topic) e.topic = 'topicRequired'
+  else if (!(CONTACT_TOPICS as readonly string[]).includes(f.topic)) e.topic = 'topicInvalid'
   if (!f.name) e.name = 'nameRequired'
   else if (charCount(f.name) > CONTACT_LIMITS.name) e.name = 'nameTooLong'
   if (!f.email) e.email = 'emailRequired'

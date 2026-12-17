@@ -6019,6 +6019,7 @@
     "formHeading": "Ose na dërgoni një mesazh",
     "form": {
       "topicLabel": "Për çfarë bëhet fjalë?",
+      "topicPlaceholder": "Zgjidhni një temë…",
       "topics": {
         "signup": "Regjistrimi ose konfigurimi fillestar",
         "question": "Një pyetje për HatchGrab",

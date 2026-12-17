@@ -11,6 +11,7 @@
   "formHeading": "Eller skicka ett meddelande till oss",
   "form": {
     "topicLabel": "Vad gäller det?",
+    "topicPlaceholder": "Välj ett ämne…",
     "topics": {
       "signup": "Registrering eller komma igång",
       "question": "En fråga om HatchGrab",

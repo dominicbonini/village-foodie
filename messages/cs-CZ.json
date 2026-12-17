@@ -6019,6 +6019,7 @@
     "formHeading": "Nebo nám pošlete zprávu",
     "form": {
       "topicLabel": "Čeho se zpráva týká?",
+      "topicPlaceholder": "Vyberte téma…",
       "topics": {
         "signup": "Registrace nebo první nastavení",
         "question": "Dotaz týkající se HatchGrab",

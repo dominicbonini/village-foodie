@@ -110,8 +110,9 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
   const v = o => C.validateContact({ ...ok, ...o })
   // ⚠️ RE-PINNED (compare-autopublish-1, 7 November 2026): + "comparison" (a correction to a comparison page), before "other".
   // ⚠️ RE-PINNED (contact-1b, 17 December 2026): + 'signup' ("Signing up or getting set up"), FIRST and so the default; 'comparison' stays in the list
-  t('five topics in the agreed order, the first the default', JSON.stringify(C.CONTACT_TOPICS) === '["signup","question","account","comparison","other"]' && C.topicFromParam(undefined) === 'signup')
-  t('?topic=: Tally\'s values (General Enquiry, Cost Comparison, Add Business, Report Issue, ClaimVenue) and anything unrecognised → the first topic', ['General Enquiry', 'Cost Comparison', 'Add Business', 'Report Issue', 'ClaimVenue', 'nonsense', ''].every(x => C.topicFromParam(x) === 'signup'))   // contact-1b: the first topic is 'signup'
+  // ⚠️ RE-PINNED (contact-1c, 17 December 2026): NO topic is pre-selected — the form opens on "Choose a topic…" (form.topicPlaceholder); only the form's own ids choose one
+  t('five topics in the agreed order; no ?topic= chooses none (null: the placeholder)', JSON.stringify(C.CONTACT_TOPICS) === '["signup","question","account","comparison","other"]' && C.topicFromParam(undefined) === null)
+  t('?topic=: Tally\'s values (General Enquiry, Cost Comparison, Add Business, Report Issue, ClaimVenue) and anything unrecognised → no topic chosen (contact-1c)', ['General Enquiry', 'Cost Comparison', 'Add Business', 'Report Issue', 'ClaimVenue', 'nonsense', ''].every(x => C.topicFromParam(x) === null))
   t('…only the form\'s own ids pick another (account, other; an array takes its first)', C.topicFromParam('account') === 'account' && C.topicFromParam(['other', 'account']) === 'other')
   t('…and the comparison pages\' "Report an error" link still picks the comparison topic; ?topic=question picks the question (contact-1b)', C.topicFromParam('comparison') === 'comparison' && C.topicFromParam('question') === 'question')
   t('a complete message passes', Object.keys(v({})).length === 0)
@@ -123,6 +124,8 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
   t('message: 10 to 5,000 characters', v({ message: 'm'.repeat(9) }).message === 'messageTooShort' && !v({ message: 'm'.repeat(10) }).message && !v({ message: 'm'.repeat(5000) }).message && v({ message: 'm'.repeat(5001) }).message === 'messageTooLong')
   t('lengths are counted in characters, as Postgres counts them: ten emoji are 10, not 20; 5,000 emoji pass', !v({ message: '🍕'.repeat(10) }).message && !v({ message: '🍕'.repeat(5000) }).message && v({ message: '🍕'.repeat(9) }).message === 'messageTooShort')
   t('fields are trimmed; an unknown topic is refused', C.contactFieldsFrom({ name: '  Ana  ', topic: 'x' }).name === 'Ana' && v({ topic: 'x' }).topic === 'topicInvalid')
+  t('contact-1c: no topic → "topicRequired" (shown as "Required"); from a body: missing → topicRequired, not a topic → topicInvalid', v({ topic: '' }).topic === 'topicRequired'
+    && C.validateContact(C.contactFieldsFrom({ ...ok, topic: undefined })).topic === 'topicRequired' && C.validateContact(C.contactFieldsFrom({ ...ok, topic: 'pricing' })).topic === 'topicInvalid')
   t('the browser form validates with this very function (HatchGrabContactForm imports validateContact)', /import \{[^}]*validateContact[^}]*\} from '@\/lib\/contact'/.test(read('app/(app)/contact/HatchGrabContactForm.tsx')) && /validateContact\(f\)/.test(read('lib/contact-server.ts')))
 
   // ══ 2 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -191,6 +194,12 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
     const { d, st } = deps()
     const r = await C.submitContact(body({ name: '', business: '', message: 'short' }), '203.0.113.7', d)
     t('invalid fields: 400 with each field\'s error (the truck name required for account help); nothing stored, no limit spent', r.status === 400 && r.body.code === 'invalid' && r.body.fields.name === 'nameRequired' && r.body.fields.business === 'businessRequired' && r.body.fields.message === 'messageTooShort' && !st.rows.length && !st.ip.length, r)
+  }
+  // contact-1c: the server refuses a message with no topic, or one that is not a topic — before any limit, save or send
+  for (const [label, topic, code] of [['no topic', '', 'topicRequired'], ['no topic field at all', undefined, 'topicRequired'], ['a topic that is not one', 'pricing', 'topicInvalid']]) {
+    const { d, st } = deps()
+    const r = await C.submitContact(body({ topic }), '203.0.113.7', d)
+    t(`contact-1c: ${label} → 400 "invalid" (${code}); nothing stored, nothing sent, no limit spent`, r.status === 400 && r.body.code === 'invalid' && r.body.fields.topic === code && !st.rows.length && !st.sends.length && !st.ip.length && !st.em.length, r)
   }
   for (const [label, over] of [['the IP limit', { limitIp: async () => false }], ['the email limit', { limitEmail: async () => false }]]) {
     const { d, st } = deps(over)
@@ -343,7 +352,10 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
     const opts = [...html.matchAll(/<option value="(\w+)"[^>]*>([^<]*)<\/option>/g)].map(m => [m[1], ents(m[2])])
     // ⚠️ RE-PINNED (compare-autopublish-1, 7 November 2026): a fourth topic, "comparison" (a correction to a comparison page), before "other".
     // ⚠️ RE-PINNED (contact-1b, 17 December 2026): + 'signup' ("Signing up or getting set up"), FIRST and so the default; 'comparison' stays in the list
-    t(`${locale}: the five topics in order, in the page's words, the first selected`, JSON.stringify(opts) === JSON.stringify([['signup', W['form.topics.signup']], ['question', W['form.topics.question']], ['account', W['form.topics.account']], ['comparison', W['form.topics.comparison']], ['other', W['form.topics.other']]]) && /<option value="signup" selected=""/.test(html), opts)
+    // ⚠️ RE-PINNED (contact-1c, 17 December 2026): NO topic is pre-selected — the form opens on "Choose a topic…" (form.topicPlaceholder); only the form's own ids choose one
+    const ph = /<option value=""([^>]*)>([^<]*)<\/option>/.exec(html)
+    t(`${locale}: the placeholder first — "${W['form.topicPlaceholder']}", disabled, selected — and no topic chosen`, !!ph && ph.index < html.indexOf('<option value="signup"') && /disabled/.test(ph[1]) && /selected/.test(ph[1]) && ents(ph[2]) === W['form.topicPlaceholder'] && !/<option value="\w+"[^>]*selected/.test(html), ph && ph[0])
+    t(`${locale}: the five topics in order, in the page's words`, JSON.stringify(opts) === JSON.stringify([['signup', W['form.topics.signup']], ['question', W['form.topics.question']], ['account', W['form.topics.account']], ['comparison', W['form.topics.comparison']], ['other', W['form.topics.other']]]), opts)
     t(`${locale}: every label is tied to its field (for = id)`, ['topic', 'name', 'email', 'business', 'message'].every(k => html.includes(`for="cf-${k}"`) && html.includes(`id="cf-${k}"`)))
     t(`${locale}: heading "${W.formHeading}", the labels, "(optional)", placeholders, Send and the privacy line in its language`, [W.formHeading, W['form.topicLabel'], W['form.nameLabel'], W['form.emailLabel'], W['form.businessLabel'], W['form.optional'], W['form.messageLabel'], W['form.send'], W['form.privacyLine'], W['form.privacyLink']].every(w => text.includes(w))
       && html.includes(`placeholder="${W['form.businessPlaceholder'].replace(/"/g, '&quot;')}"`) && html.includes(`placeholder="${W['form.namePlaceholder']}"`))
@@ -358,7 +370,9 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
   }
   const acct = await render('GB', { topic: 'account' }), gen = await render('GB', { topic: 'General Enquiry' }), vt = await render('GB', { topic: 'Add Business', truck: 'X', venue: 'Y' })
   t('?topic=account selects "Help with my account" and the truck name loses "(optional)" (required)', /<option value="account" selected=""/.test(acct) && !/cf-optional/.test(acct) && /<input id="cf-business" type="text" autoComplete="organization" required=""/.test(acct))
-  t('?topic=General Enquiry (the footer links) and an unknown topic select the first topic', /<option value="signup" selected=""/.test(gen) && /<option value="signup" selected=""/.test(vt))   // contact-1b: 'signup'
+  t('?topic=General Enquiry (the footer links) and an unknown topic choose no topic: the placeholder shows (contact-1c)', [gen, vt].every(h => /<option value=""[^>]*selected/.test(h) && !/<option value="\w+"[^>]*selected/.test(h)))
+  const cmp = await render('GB', { topic: 'comparison' })
+  t('contact-1c: ?topic=comparison (a comparison page\'s "Report an error") arrives with "A correction to a comparison page" chosen', /<option value="comparison" selected=""/.test(cmp) && !/<option value=""[^>]*selected/.test(cmp))
   t('?truck= / ?venue= are ignored on HatchGrab (nothing of them in the page)', !/Add Business|truck=|venue=/.test(vt))
   t('the trap field is off-screen, hidden from assistive tech, out of the tab order', /<div class="cf-trap" aria-hidden="true"><input type="text" tabindex="-1" autoComplete="off" name="website" value=""\/><\/div>/.test(pages.GB), /<div class="cf-trap"[\s\S]{0,200}/.exec(pages.GB)?.[0])
   t('Arabic pages stay right to left (app/(app)/layout.tsx, as set) and the select\'s arrow moves to the left there', /\{\.\.\.\(isRtl\(lang\) \? \{ dir: 'rtl' \} : \{\}\)\}/.test(read('app/(app)/layout.tsx')) && /\[dir="rtl"\] \.hg-landing \.cf select \{ background-position: left 1rem center; \}/.test(read('app/(app)/contact/contact-form.css')))
@@ -464,6 +478,7 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
   const EF = flat(EN)
   const AGREED = {
     lede: 'Questions about signing up, or help with your account? Two ways to reach us — either way we’ll reply by email.', 'form.topics.signup': 'Signing up or getting set up',   // contact-1b
+    'form.topicPlaceholder': 'Choose a topic…',   // contact-1c
     formHeading: 'Or send us a message', 'form.topicLabel': 'What’s it about?', 'form.topics.question': 'A question about HatchGrab', 'form.topics.account': 'Help with my account', 'form.topics.other': 'Something else',
     'form.nameLabel': 'Your name', 'form.emailLabel': 'Email', 'form.businessLabel': 'Truck or business name', 'form.optional': '(optional)', 'form.businessPlaceholder': 'e.g. Pizza Kitchen', 'form.messageLabel': 'Your message',
     'form.send': 'Send message', 'form.privacyLine': 'We’ll use your details only to reply to you.', 'form.thanksTitle': 'Thanks — your message has arrived.', 'form.thanksBody': 'We’ll reply by email to the address you gave.',
@@ -472,7 +487,7 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
   const bad = Object.entries(AGREED).filter(([k, s]) => EF[k] !== s)
   t('en-GB: the brief\'s words exactly (typographic apostrophes, as the rest of en-GB)', !bad.length, bad)
   const FORM_KEYS = Object.keys(EF).filter(k => k === 'formHeading' || k.startsWith('form.'))
-  t(`${FORM_KEYS.length} form keys`, FORM_KEYS.length === 32)   // ⚠️ RE-PINNED (compare-autopublish-1): + form.topics.comparison; (contact-1b): + form.topics.signup
+  t(`${FORM_KEYS.length} form keys`, FORM_KEYS.length === 33)   // ⚠️ RE-PINNED (compare-autopublish-1): + form.topics.comparison; (contact-1b): + form.topics.signup; (contact-1c): + form.topicPlaceholder
   t('English variants only where the wording truly differs: en-US none (its old "fill out the form" heading gone); es-MX three Mexican sentences', !('form' in (JSON.parse(read('messages/en-US.json')).contactPage || {})) && !('formHeading' in JSON.parse(read('messages/en-US.json')).contactPage)
     && JSON.stringify(Object.keys(flat(JSON.parse(read('messages/es-MX.json')).contactPage)).sort()) === JSON.stringify(['form.errors.failed', 'form.errors.rateLimited', 'form.thanksTitle']))
   // ⚠️ RE-PINNED (pricing-copy-2, 11 November 2026): 28 bases at BASE (contact-1's), and every one of them still a base today.

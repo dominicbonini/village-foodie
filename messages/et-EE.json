@@ -6019,6 +6019,7 @@
     "formHeading": "Või saada meile sõnum",
     "form": {
       "topicLabel": "Millega on tegu?",
+      "topicPlaceholder": "Vali teema…",
       "topics": {
         "signup": "Registreerumine või seadistamine",
         "question": "Küsimus HatchGrabi kohta",

@@ -11,6 +11,7 @@
   "formHeading": "或傳訊息給我們",
   "form": {
     "topicLabel": "是關於什麼？",
+    "topicPlaceholder": "選擇主題…",
     "topics": {
       "signup": "註冊或開始設定",
       "question": "關於 HatchGrab 的問題",

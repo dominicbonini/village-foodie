@@ -11,6 +11,7 @@
   "formHeading": "Эсвэл бидэнд мессеж илгээгээрэй",
   "form": {
     "topicLabel": "Юуны талаар вэ?",
+    "topicPlaceholder": "Сэдвээ сонгоно уу…",
     "topics": {
       "signup": "Бүртгүүлэх эсвэл тохируулах",
       "question": "HatchGrab-ийн талаар асуулт",

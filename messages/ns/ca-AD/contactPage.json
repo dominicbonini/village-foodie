@@ -11,6 +11,7 @@
   "formHeading": "O envia’ns un missatge",
   "form": {
     "topicLabel": "De què es tracta?",
+    "topicPlaceholder": "Tria un tema…",
     "topics": {
       "signup": "Registre o primers passos",
       "question": "Una pregunta sobre HatchGrab",

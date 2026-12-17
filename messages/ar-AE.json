@@ -6019,6 +6019,7 @@
     "formHeading": "أو أرسل لنا رسالة",
     "form": {
       "topicLabel": "ما موضوع رسالتك؟",
+      "topicPlaceholder": "اختر موضوعًا…",
       "topics": {
         "signup": "التسجيل أو بدء الإعداد",
         "question": "سؤال عن HatchGrab",

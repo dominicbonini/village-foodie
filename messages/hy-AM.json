@@ -6019,6 +6019,7 @@
     "formHeading": "Կամ ուղարկեք մեզ հաղորդագրություն",
     "form": {
       "topicLabel": "Ինչի՞ մասին է",
+      "topicPlaceholder": "Ընտրեք թեմա…",
       "topics": {
         "signup": "Գրանցում կամ կարգավորում",
         "question": "Հարց HatchGrab-ի մասին",

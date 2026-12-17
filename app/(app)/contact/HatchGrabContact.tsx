@@ -33,6 +33,7 @@ import type { VisitorCountry } from '@/lib/visitor-country'
 // Log in; the landing's footer with its country menu, badges and links) — this page's own nav and three-link footer are gone.
 import { MarketingFrame } from '@/components/landing/MarketingFrame'
 import '@/lib/i18n/catalog/contactPage'
+import '@/lib/i18n/catalog/manageExtras'   // contact-1c: its "Required" (manageExtras.required), under an unchosen topic
 import '@/app/(public)/(site)/landing/landing.css'
 import './contact-form.css'
 
@@ -45,7 +46,7 @@ export function contactFormWords(locale: AppLocale): ContactFormWords {
   const t = translatorFor(locale, 'contactPage')
   const L = CONTACT_LIMITS
   return {
-    topicLabel: t('form.topicLabel'),
+    topicLabel: t('form.topicLabel'), topicPlaceholder: t('form.topicPlaceholder'),
     topics: Object.fromEntries(CONTACT_TOPICS.map(id => [id, t(`form.topics.${id}`)])) as Record<ContactTopic, string>,
     nameLabel: t('form.nameLabel'), namePlaceholder: t('form.namePlaceholder'), emailLabel: t('form.emailLabel'),
     businessLabel: t('form.businessLabel'), optional: t('form.optional'), businessPlaceholder: t('form.businessPlaceholder'),
@@ -57,14 +58,17 @@ export function contactFormWords(locale: AppLocale): ContactFormWords {
       businessRequired: t('form.errors.businessRequired'), businessTooLong: t('form.errors.businessTooLong', { max: L.business }),
       messageTooShort: t('form.errors.messageTooShort', { min: L.messageMin }), messageTooLong: t('form.errors.messageTooLong', { max: L.messageMax }),
       topicInvalid: t('form.errors.topicInvalid'),
+      // contact-1c: no topic chosen → "Required", the dashboard's existing word (manageExtras.required, translated everywhere)
+      topicRequired: translatorFor(locale, 'manageExtras')('required'),
       rateLimited: t('form.errors.rateLimited', { email: SUPPORT_EMAIL }), failed: t('form.errors.failed', { email: SUPPORT_EMAIL }),
     },
   }
 }
 
 /** Language Phase 1e: the words are `contactPage`, in the visitor's country's language (page.tsx resolves it).
- *  contact-1: `topic` is the form's first choice (page.tsx maps ?topic=, lib/contact.ts topicFromParam). */
-export function HatchGrabContact({ locale, country = null, topic = CONTACT_TOPICS[0], visitor = null }: { locale: AppLocale; country?: string | null; topic?: ContactTopic; visitor?: VisitorCountry | null }) {
+ *  contact-1: `topic` is the form's chosen topic (page.tsx maps ?topic=, lib/contact.ts topicFromParam); contact-1c: null = none
+ *  chosen, the form opens on "Choose a topic…". */
+export function HatchGrabContact({ locale, country = null, topic = null, visitor = null }: { locale: AppLocale; country?: string | null; topic?: ContactTopic | null; visitor?: VisitorCountry | null }) {
   const t = translatorFor(locale, 'contactPage')
   return (
     <Frame visitor={visitor}>
@@ -136,8 +140,8 @@ export function HatchGrabContact({ locale, country = null, topic = CONTACT_TOPIC
           </div>
 
           {/* ── 🔴 THE FORM (contact-1) ── HatchGrab's own: ./HatchGrabContactForm.tsx → /api/contact. It replaced the Tally embed
-              (form 7R2Ra2), which stays on Village Foodie only. ?topic= links pick the first topic unless they name one of the form's
-              own (page.tsx); ?venue= and ?truck= are Village Foodie's and are ignored here. The privacy line links the visitor's own
+              (form 7R2Ra2), which stays on Village Foodie only. ?topic= links choose no topic (contact-1c: "Choose a topic…") unless they name
+              one of the form's own (page.tsx); ?venue= and ?truck= are Village Foodie's and are ignored here. The privacy line links the visitor's own
               language's Privacy Policy (legalPath, as the footer does). The render timestamp is signed on the server
               (lib/contact-server.ts contactRenderToken) for the "under 3 seconds is a bot" check. */}
           <HatchGrabContactForm

@@ -1,0 +1,16 @@
+contact-1c GB check (production build of the changed tree, next start on port 3202 — the dev server was down after the 08:54 reboot, 17 Dec 2026; requests to /api/contact blocked in the browser)
+✓ 1440 /contact opens on "Choose a topic…" (value "", disabled: true); then Signing up or getting set up · A question about HatchGrab · Help with my account · A correction to a comparison page · Something else
+✓ 1440 Send with no topic: "Required" under the dropdown (rgb(180, 35, 24)), border rgb(242, 107, 29), aria-invalid true, focus on the dropdown true, other errors 0, requests to /api/contact 0
+✓ 1440 choosing "Signing up or getting set up" clears the error
+✓ 1440 GB comparison page: "Report an error" → /contact?topic=comparison
+✓ 1440 /contact?topic=comparison (same server) arrives with "A correction to a comparison page" chosen
+✓ 1440 page errors: 0
+✓ 390 /contact opens on "Choose a topic…" (value "", disabled: true); then Signing up or getting set up · A question about HatchGrab · Help with my account · A correction to a comparison page · Something else
+✓ 390 Send with no topic: "Required" under the dropdown (rgb(180, 35, 24)), border rgb(242, 107, 29), aria-invalid true, focus on the dropdown true, other errors 0, requests to /api/contact 0
+✓ 390 choosing "Signing up or getting set up" clears the error
+✓ 390 GB comparison page: "Report an error" → /contact?topic=comparison
+✓ 390 /contact?topic=comparison (same server) arrives with "A correction to a comparison page" chosen
+✓ 390 page errors: 0
+ALL OK
+✓ 1440 Send with everything empty, focus moved away: the dropdown's border rgb(194, 65, 12) — the same red as the empty name field (rgb(194, 65, 12)); "Required"; requests to /api/contact 0
+✓ 390 Send with everything empty, focus moved away: the dropdown's border rgb(194, 65, 12) — the same red as the empty name field (rgb(194, 65, 12)); "Required"; requests to /api/contact 0

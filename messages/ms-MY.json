@@ -6019,6 +6019,7 @@
     "formHeading": "Atau hantar mesej kepada kami",
     "form": {
       "topicLabel": "Apakah perkaranya?",
+      "topicPlaceholder": "Pilih topik…",
       "topics": {
         "signup": "Mendaftar atau mula menyediakan",
         "question": "Soalan tentang HatchGrab",

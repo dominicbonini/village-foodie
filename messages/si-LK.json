@@ -6019,6 +6019,7 @@
     "formHeading": "නැතහොත් අපට පණිවිඩයක් එවන්න",
     "form": {
       "topicLabel": "මෙය කුමක් ගැනද?",
+      "topicPlaceholder": "මාතෘකාවක් තෝරන්න…",
       "topics": {
         "signup": "ලියාපදිංචි වීම හෝ සැකසීම",
         "question": "HatchGrab ගැන ප්‍රශ්නයක්",

@@ -6019,6 +6019,7 @@
     "formHeading": "Arba parašykite mums žinutę",
     "form": {
       "topicLabel": "Dėl ko kreipiatės?",
+      "topicPlaceholder": "Pasirinkite temą…",
       "topics": {
         "signup": "Registracija ar pradinis nustatymas",
         "question": "Klausimas apie HatchGrab",

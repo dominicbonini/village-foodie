@@ -114,7 +114,16 @@ if (mode === 'capture' || mode === 'compare') {
     .map(l => l.split(':')[0]))]
   t('🔴 ONLY components/landing/MarketingFrame.tsx renders <LandingNav> and <LandingFooter> — no page has its own copy', JSON.stringify(navUsers) === '["components/landing/MarketingFrame.tsx"]', navUsers)
   const contact = read('app/(app)/contact/HatchGrabContact.tsx')
-  t('/contact\'s own nav and three-link footer are gone (its form and words are untouched)', !/<nav |<footer /.test(contact) && /<HatchGrabContactForm/.test(contact) && read('app/(app)/contact/HatchGrabContactForm.tsx') === git('show', `${BEFORE}:app/contact/HatchGrabContactForm.tsx`))
+  // ⚠️ RE-PINNED (contact-1c, 17 December 2026): contact-1c changed the form on purpose (the "Choose a topic…" placeholder). Its exact
+  // edits are reversed here and the result must still be byte-identical to BEFORE — any other change to the form still fails this.
+  const CONTACT_1C_UNDO = [
+    ["  /** contact-1c: topicPlaceholder — the select's first line, \"Choose a topic…\" (not a value). */\n  topicLabel: string; topicPlaceholder: string; topics: Record<ContactTopic, string>", '  topicLabel: string; topics: Record<ContactTopic, string>'],
+    ['initialTopic: ContactTopic | null; rendered:', 'initialTopic: ContactTopic; rendered:'],
+    ["  // contact-1c: '' = no topic chosen yet (the placeholder shows); a link naming a topic (?topic=comparison) arrives with it chosen\n  const [v, setV] = useState({ topic: initialTopic ?? '', ", '  const [v, setV] = useState({ topic: initialTopic, '],
+    ['          {/* contact-1c: the placeholder — shown until a topic is chosen, never a value (disabled: it cannot be picked back) */}\n          <option value="" disabled>{words.topicPlaceholder}</option>\n', ''],
+  ]
+  const formUndone = CONTACT_1C_UNDO.reduce((txt, [now, was]) => txt.split(now).join(was), read('app/(app)/contact/HatchGrabContactForm.tsx'))
+  t('/contact\'s own nav and three-link footer are gone (its form and words are untouched)', !/<nav |<footer /.test(contact) && /<HatchGrabContactForm/.test(contact) && formUndone === git('show', `${BEFORE}:app/contact/HatchGrabContactForm.tsx`))
   // ⚠️ RE-PINNED (cwv-2, 6 November 2026, docs/cwv-2-report.md §6): the shared modules moved into app/(public)/(site)/, so the country
   // addresses re-export '../(site)/landing/page' (the unlisted preview, beside it in (site), still '../landing/page').
   t('the A pages re-exporting a module (the country addresses, the unlisted landing preview) are the same modules, so they get the frame with them', ['app/(public)/[country]/page.tsx', 'app/(public)/[country]/features/page.tsx', 'app/(public)/[country]/faq/page.tsx', 'app/(public)/[country]/compare/page.tsx', 'app/(public)/(site)/1ng7n4p5omux2gdk9kqvwz/page.tsx'].every(f => /export \{ default, generateMetadata \} from '(\.\.\/)+(\(site\)\/)?(landing|features|faq|compare)\/page'/.test(read(f))))

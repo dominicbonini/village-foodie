@@ -11,6 +11,7 @@
   "formHeading": "Alebo nám pošlite správu",
   "form": {
     "topicLabel": "Čoho sa to týka?",
+    "topicPlaceholder": "Vyberte tému…",
     "topics": {
       "signup": "Registrácia alebo prvé nastavenie",
       "question": "Otázka týkajúca sa HatchGrab",

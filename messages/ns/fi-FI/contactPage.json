@@ -11,6 +11,7 @@
   "formHeading": "Tai lähetä meille viesti",
   "form": {
     "topicLabel": "Mitä asia koskee?",
+    "topicPlaceholder": "Valitse aihe…",
     "topics": {
       "signup": "Rekisteröityminen tai käyttöönotto",
       "question": "Kysymys HatchGrabista",

@@ -11,6 +11,7 @@
   "formHeading": "Və ya bizə mesaj göndərin",
   "form": {
     "topicLabel": "Mövzu nədir?",
+    "topicPlaceholder": "Mövzu seçin…",
     "topics": {
       "signup": "Qeydiyyat və ya quraşdırma",
       "question": "HatchGrab haqqında sual",

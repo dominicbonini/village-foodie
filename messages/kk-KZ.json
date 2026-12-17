@@ -6019,6 +6019,7 @@
     "formHeading": "Немесе бізге хабарлама жіберіңіз",
     "form": {
       "topicLabel": "Не туралы?",
+      "topicPlaceholder": "Тақырыпты таңдаңыз…",
       "topics": {
         "signup": "Тіркелу немесе баптау",
         "question": "HatchGrab туралы сұрақ",

@@ -6019,6 +6019,7 @@
     "formHeading": "Ali nam pošljite sporočilo",
     "form": {
       "topicLabel": "Za kaj gre?",
+      "topicPlaceholder": "Izberite temo…",
       "topics": {
         "signup": "Registracija ali začetna nastavitev",
         "question": "Vprašanje o storitvi HatchGrab",

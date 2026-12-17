@@ -11,6 +11,7 @@
   "formHeading": "またはメッセージを送る",
   "form": {
     "topicLabel": "お問い合わせの内容",
+    "topicPlaceholder": "トピックを選択…",
     "topics": {
       "signup": "登録・初期設定について",
       "question": "HatchGrabについての質問",

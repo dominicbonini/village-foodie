@@ -6019,6 +6019,7 @@
     "formHeading": "Eller send oss en melding",
     "form": {
       "topicLabel": "Hva gjelder det?",
+      "topicPlaceholder": "Velg et emne…",
       "topics": {
         "signup": "Registrering eller oppsett",
         "question": "Et spørsmål om HatchGrab",

@@ -33358,6 +33358,10 @@ Recorded so they are not briefed again.
     A business name is optional for `signup`. Migration `20261175` widened `contact_messages_topic_check` (run 17 Dec). The lede is
     now "Questions about signing up, or help with your account? Two ways to reach us — either way we’ll reply by email." — both
     translated into every language. The email to hello@ shows the label (`TOPIC_EN`); no admin view shows topics.
+  - **(V17.2, contact-1c, 17 Dec 2026) No topic is pre-selected:** the dropdown opens on "Choose a topic…"
+    (`contactPage.form.topicPlaceholder`, disabled, not a value; every language). Sending with none shows "Required"
+    (`manageExtras.required`, error `topicRequired`) and the server refuses it (400; an unknown topic is still `topicInvalid`).
+    Only a link naming a topic chooses one (`?topic=comparison` from "Report an error"); Tally-style links choose none.
   - Required: name (1–100 characters), email (3–254), message (10–5,000). The truck or business name (up to 120) is
     required only for account help.
   - Every word is in the page's language. An old Tally `?topic=` value maps to the first topic.

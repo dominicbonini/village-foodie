@@ -11,6 +11,7 @@
   "formHeading": "Vagy küldjön nekünk üzenetet",
   "form": {
     "topicLabel": "Miről van szó?",
+    "topicPlaceholder": "Válasszon témát…",
     "topics": {
       "signup": "Regisztráció vagy beállítás",
       "question": "Kérdés a HatchGrabbel kapcsolatban",

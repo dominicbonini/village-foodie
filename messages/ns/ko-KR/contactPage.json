@@ -11,6 +11,7 @@
   "formHeading": "또는 메시지 보내기",
   "form": {
     "topicLabel": "문의 유형",
+    "topicPlaceholder": "주제를 선택하세요…",
     "topics": {
       "signup": "가입 또는 초기 설정",
       "question": "HatchGrab에 관한 질문",
