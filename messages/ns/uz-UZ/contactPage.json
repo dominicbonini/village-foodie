@@ -6,12 +6,13 @@
   "logIn": "Kirish",
   "eyebrow": "Yordam",
   "title": "Qanday yordam bera olamiz?",
-  "lede": "Nimadir ishlamayaptimi yoki hisobingiz haqida savolingiz bormi? Biz bilan bogʻlanishning ikki yoʻli bor — har ikki holatda ham elektron pochta orqali javob beramiz.",
+  "lede": "Roʻyxatdan oʻtish haqida savollaringiz bormi yoki hisobingiz boʻyicha yordam kerakmi? Biz bilan bogʻlanishning ikki yoʻli bor — har ikki holatda ham elektron pochta orqali javob beramiz.",
   "emailUs": "Bizga elektron pochta orqali yozing",
   "formHeading": "Yoki bizga xabar yuboring",
   "form": {
     "topicLabel": "Xabar nima haqida?",
     "topics": {
+      "signup": "Roʻyxatdan oʻtish yoki sozlash",
       "question": "HatchGrab haqida savol",
       "account": "Hisobim boʻyicha yordam",
       "comparison": "Solishtirish sahifasiga tuzatish",

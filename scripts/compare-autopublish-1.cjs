@@ -245,7 +245,7 @@ const read = f => fs.readFileSync(path.join(REPO, f), 'utf8')
   t('the workflow passes REVALIDATE_SECRET (missing → a warning)', /REVALIDATE_SECRET: \$\{\{ secrets\.REVALIDATE_SECRET \}\}/.test(read('.github/workflows/competitor-check.yml')))
   const route = read('app/api/admin/countries/comparison/route.ts')
   t('Admin › Countries: an explicit Off is recorded (admin_off) and other statuses lift it; AE can never be switched to auto-publish', /admin_off: off/.test(route) && /never published automatically/.test(route))
-  t('the contact form has the "comparison" topic, chosen by ?topic=comparison', L.CONTACT_TOPICS.includes('comparison') && L.topicFromParam('comparison') === 'comparison' && L.topicFromParam('Cost Comparison') === 'question')
+  t('the contact form has the "comparison" topic, chosen by ?topic=comparison', L.CONTACT_TOPICS.includes('comparison') && L.topicFromParam('comparison') === 'comparison' && L.topicFromParam('Cost Comparison') === L.CONTACT_TOPICS[0])   // ⚠️ RE-PINNED (contact-1b, 17 Dec 2026): Tally's values → the FIRST topic, now 'signup' (was 'question')
   // ⚠️ RE-PINNED (languages-world-1, 10 November 2026): "29" was en-GB + the 28 bases of the day. The files with the contact form must
   // be exactly en-GB + lib/i18n/locales.ts's live LANGUAGE_BASES (36 then, more may follow), never a typed count.
   // ⚠️ RE-PINNED (languages-world-3, 22 November 2026): a base's language part may have three letters (fil-PH), so {2,3}.

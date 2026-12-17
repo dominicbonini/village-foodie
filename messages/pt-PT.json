@@ -6014,12 +6014,13 @@
     "logIn": "Iniciar sessão",
     "eyebrow": "Apoio",
     "title": "Como podemos ajudar?",
-    "lede": "Algo não está a funcionar, ou tem uma dúvida sobre a sua conta? Há duas formas de nos contactar — em ambos os casos, respondemos por email.",
+    "lede": "Dúvidas sobre o registo, ou precisa de ajuda com a sua conta? Há duas formas de nos contactar — em ambos os casos, respondemos por email.",
     "emailUs": "Envie-nos um email",
     "formHeading": "Ou envie-nos uma mensagem",
     "form": {
       "topicLabel": "Qual é o assunto?",
       "topics": {
+        "signup": "Registo ou configuração inicial",
         "question": "Uma pergunta sobre a HatchGrab",
         "account": "Ajuda com a minha conta",
         "comparison": "Uma correção a uma página de comparação",

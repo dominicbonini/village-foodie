@@ -6014,12 +6014,13 @@
     "logIn": "Přihlásit se",
     "eyebrow": "Podpora",
     "title": "Jak vám můžeme pomoci?",
-    "lede": "Něco nefunguje, nebo máte dotaz ke svému účtu? Ozvěte se nám jedním ze dvou způsobů — v obou případech vám odpovíme e-mailem.",
+    "lede": "Máte dotaz k registraci, nebo potřebujete pomoc se svým účtem? Ozvěte se nám jedním ze dvou způsobů — v obou případech vám odpovíme e-mailem.",
     "emailUs": "Napište nám",
     "formHeading": "Nebo nám pošlete zprávu",
     "form": {
       "topicLabel": "Čeho se zpráva týká?",
       "topics": {
+        "signup": "Registrace nebo první nastavení",
         "question": "Dotaz týkající se HatchGrab",
         "account": "Pomoc s mým účtem",
         "comparison": "Oprava srovnávací stránky",

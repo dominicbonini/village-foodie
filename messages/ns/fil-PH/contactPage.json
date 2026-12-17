@@ -6,12 +6,13 @@
   "logIn": "Mag-log in",
   "eyebrow": "Tulong",
   "title": "Paano ka namin matutulungan?",
-  "lede": "May hindi gumagana, o may tanong tungkol sa account mo? May dalawang paraan para maabot kami — alinman doon, sasagot kami sa iyo sa email.",
+  "lede": "May tanong tungkol sa pag-sign up, o kailangan ng tulong sa account mo? May dalawang paraan para maabot kami — alinman doon, sasagot kami sa iyo sa email.",
   "emailUs": "I-email kami",
   "formHeading": "O magpadala ng message",
   "form": {
     "topicLabel": "Tungkol saan ito?",
     "topics": {
+      "signup": "Pag-sign up o pag-set up",
       "question": "Tanong tungkol sa HatchGrab",
       "account": "Tulong sa account ko",
       "comparison": "Pagtatama sa isang comparison page",

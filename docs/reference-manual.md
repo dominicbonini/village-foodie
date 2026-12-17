@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.1
+HatchGrab Engineering Reference Manual · V17.2
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.1**
+**Version 17.2**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.1, 17 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.2, 17 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -1163,6 +1163,15 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.2 — 17 December 2026 — **A "SIGNING UP OR GETTING SET UP" TOPIC, FIRST ON THE CONTACT FORM, AND A NEW CONTACT-PAGE INTRO, IN EVERY LANGUAGE (ON `batch-2`, NOT DEPLOYED; MIGRATION 20261175 RUN)**
+
+- **Source:** docs/contact-1b-report.md. §48 "HatchGrab's own contact form" (the V17.2 line).
+- **What changed:** `lib/contact.ts` (`CONTACT_TOPICS` = signup, question, account, comparison, other), `lib/contact-server.ts`
+  (`TOPIC_EN.signup`), `contactPage.form.topics.signup` and `contactPage.lede` in every language (the en-US lede override dropped;
+  es-AR/PY/UY keep voseo), `scripts/contact-1.cjs` re-pinned plus a "signup" message through the test path.
+- **Migration `20261175_contact_1b_signup_topic.sql`** (approved by Dominic, Q1 A): the topic check gains 'signup'; no rows change.
+  Run on 17 Dec, before the deploy — today's live code never sends 'signup'.
 
 ## V17.1 — 17 December 2026 — **THE FEATURE STRIP'S HEADINGS ARE H2: LIGHTHOUSE ACCESSIBILITY ON /uk 95 → 97, PIXELS AND PERFORMANCE UNCHANGED (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
 
@@ -33343,6 +33352,12 @@ Recorded so they are not briefed again.
 - **The form:**
   - Three topics: `question` "A question about HatchGrab" (the default), `account` "Help with my account", `other`
     "Something else".
+  - **(V17.2, contact-1b, 17 Dec 2026) Five topics, in this order:** `signup` "Signing up or getting set up" (**first, so the
+    default** — also for every Tally-style `?topic=` link, e.g. the footer's "Contact"), `question`, `account`, `comparison` "A
+    correction to a comparison page" (kept in the list; the comparison pages' "Report an error" link still picks it), `other`.
+    A business name is optional for `signup`. Migration `20261175` widened `contact_messages_topic_check` (run 17 Dec). The lede is
+    now "Questions about signing up, or help with your account? Two ways to reach us — either way we’ll reply by email." — both
+    translated into every language. The email to hello@ shows the label (`TOPIC_EN`); no admin view shows topics.
   - Required: name (1–100 characters), email (3–254), message (10–5,000). The truck or business name (up to 120) is
     required only for account help.
   - Every word is in the page's language. An old Tally `?topic=` value maps to the first topic.

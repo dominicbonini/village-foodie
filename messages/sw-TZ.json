@@ -6014,12 +6014,13 @@
     "logIn": "Ingia",
     "eyebrow": "Msaada",
     "title": "Tunaweza kukusaidiaje?",
-    "lede": "Kuna kitu hakifanyi kazi, au una swali kuhusu akaunti yako? Kuna njia mbili za kutufikia — kwa njia yoyote ile tutakujibu kwa barua pepe.",
+    "lede": "Una maswali kuhusu kujisajili, au unahitaji msaada kuhusu akaunti yako? Kuna njia mbili za kutufikia — kwa njia yoyote ile tutakujibu kwa barua pepe.",
     "emailUs": "Tutumie barua pepe",
     "formHeading": "Au tutumie ujumbe",
     "form": {
       "topicLabel": "Ni kuhusu nini?",
       "topics": {
+        "signup": "Kujisajili au kuanza kuweka mipangilio",
         "question": "Swali kuhusu HatchGrab",
         "account": "Msaada kuhusu akaunti yangu",
         "comparison": "Marekebisho kwenye ukurasa wa ulinganisho",

@@ -6014,12 +6014,13 @@
     "logIn": "Prijava",
     "eyebrow": "Podrška",
     "title": "Kako možemo da pomognemo?",
-    "lede": "Nešto ne radi ili imate pitanje o nalogu? Možete nas kontaktirati na dva načina — u oba slučaja odgovaramo e-poštom.",
+    "lede": "Imate pitanja o registraciji ili vam treba pomoć oko naloga? Možete nas kontaktirati na dva načina — u oba slučaja odgovaramo e-poštom.",
     "emailUs": "Pišite nam e-poštom",
     "formHeading": "Ili nam pošaljite poruku",
     "form": {
       "topicLabel": "O čemu se radi?",
       "topics": {
+        "signup": "Registracija ili početno podešavanje",
         "question": "Pitanje o usluzi HatchGrab",
         "account": "Pomoć oko mog naloga",
         "comparison": "Ispravka na stranici sa poređenjem",

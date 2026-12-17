@@ -6,12 +6,13 @@
   "logIn": "Log masuk",
   "eyebrow": "Sokongan",
   "title": "Apa yang boleh kami bantu?",
-  "lede": "Ada sesuatu yang tidak berfungsi, atau soalan tentang akaun anda? Dua cara untuk menghubungi kami — kedua-duanya akan kami balas melalui e-mel.",
+  "lede": "Soalan tentang pendaftaran, atau perlukan bantuan dengan akaun anda? Dua cara untuk menghubungi kami — kedua-duanya akan kami balas melalui e-mel.",
   "emailUs": "E-mel kami",
   "formHeading": "Atau hantar mesej kepada kami",
   "form": {
     "topicLabel": "Apakah perkaranya?",
     "topics": {
+      "signup": "Mendaftar atau mula menyediakan",
       "question": "Soalan tentang HatchGrab",
       "account": "Bantuan dengan akaun saya",
       "comparison": "Pembetulan pada halaman perbandingan",

@@ -109,14 +109,16 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
   const ok = { topic: 'question', name: 'Ana', email: 'ana@example.de', business: '', message: 'Hello there, a question.' }
   const v = o => C.validateContact({ ...ok, ...o })
   // ⚠️ RE-PINNED (compare-autopublish-1, 7 November 2026): + "comparison" (a correction to a comparison page), before "other".
-  t('four topics in the agreed order, the first the default', JSON.stringify(C.CONTACT_TOPICS) === '["question","account","comparison","other"]' && C.topicFromParam(undefined) === 'question')
-  t('?topic=: Tally\'s values (General Enquiry, Cost Comparison, Add Business, Report Issue, ClaimVenue) and anything unrecognised → the first topic', ['General Enquiry', 'Cost Comparison', 'Add Business', 'Report Issue', 'ClaimVenue', 'nonsense', ''].every(x => C.topicFromParam(x) === 'question'))
+  // ⚠️ RE-PINNED (contact-1b, 17 December 2026): + 'signup' ("Signing up or getting set up"), FIRST and so the default; 'comparison' stays in the list
+  t('five topics in the agreed order, the first the default', JSON.stringify(C.CONTACT_TOPICS) === '["signup","question","account","comparison","other"]' && C.topicFromParam(undefined) === 'signup')
+  t('?topic=: Tally\'s values (General Enquiry, Cost Comparison, Add Business, Report Issue, ClaimVenue) and anything unrecognised → the first topic', ['General Enquiry', 'Cost Comparison', 'Add Business', 'Report Issue', 'ClaimVenue', 'nonsense', ''].every(x => C.topicFromParam(x) === 'signup'))   // contact-1b: the first topic is 'signup'
   t('…only the form\'s own ids pick another (account, other; an array takes its first)', C.topicFromParam('account') === 'account' && C.topicFromParam(['other', 'account']) === 'other')
+  t('…and the comparison pages\' "Report an error" link still picks the comparison topic; ?topic=question picks the question (contact-1b)', C.topicFromParam('comparison') === 'comparison' && C.topicFromParam('question') === 'question')
   t('a complete message passes', Object.keys(v({})).length === 0)
   t('name: required; 100 characters pass, 101 do not', v({ name: '' }).name === 'nameRequired' && !v({ name: 'n'.repeat(100) }).name && v({ name: 'n'.repeat(101) }).name === 'nameTooLong')
   t('email: required; one @, a dot in the domain, no spaces; 254 characters pass, 255 do not', v({ email: '' }).email === 'emailRequired' && ['a@b', 'a b@c.de', 'ab.de', '@c.de'].every(e => v({ email: e }).email === 'emailInvalid')
     && !v({ email: `${'a'.repeat(243)}@example.de` }).email && v({ email: `${'a'.repeat(244)}@example.de` }).email === 'emailTooLong')
-  t('truck or business name: optional for a question or something else', !v({ business: '' }).business && !v({ topic: 'other', business: '' }).business)
+  t('truck or business name: optional for a question, signing up (contact-1b) or something else', !v({ business: '' }).business && !v({ topic: 'other', business: '' }).business && !v({ topic: 'signup', business: '' }).business)
   t('…required for "Help with my account" (so we can find the truck); 120 characters pass, 121 do not', v({ topic: 'account', business: '' }).business === 'businessRequired' && !v({ topic: 'account', business: 'b'.repeat(120) }).business && v({ business: 'b'.repeat(121) }).business === 'businessTooLong')
   t('message: 10 to 5,000 characters', v({ message: 'm'.repeat(9) }).message === 'messageTooShort' && !v({ message: 'm'.repeat(10) }).message && !v({ message: 'm'.repeat(5000) }).message && v({ message: 'm'.repeat(5001) }).message === 'messageTooLong')
   t('lengths are counted in characters, as Postgres counts them: ten emoji are 10, not 20; 5,000 emoji pass', !v({ message: '🍕'.repeat(10) }).message && !v({ message: '🍕'.repeat(5000) }).message && v({ message: '🍕'.repeat(9) }).message === 'messageTooShort')
@@ -156,6 +158,16 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
       'Sent from: https://www.hatchgrab.com/contact?country=DE', 'Time: Monday, 2 November 2026 at 18:30:05 GMT', 'Message:\nMein Bestellbildschirm lädt seit heute Morgen nicht mehr.'].every(x => m.text.includes(x)), m.text)
     t('UK time in summer is BST', C.ukTime('2026-07-01T11:00:00Z') === 'Wednesday, 1 July 2026 at 12:00:00 BST', C.ukTime('2026-07-01T11:00:00Z'))
     t('no auto-reply: one email, to us', st.sends.length === 1)
+  }
+  {
+    // contact-1b (17 December 2026): one message on the new topic, through the same path (fake database, the send mocked — nothing
+    // reaches hello@); the rendered email is printed so the report can show it
+    const { d, st } = deps()
+    const r = await C.submitContact(body({ topic: 'signup', name: 'Sam Lee', email: 'sam@example.co.uk', business: '', message: 'How do I get my menu on before Saturday?', country: 'GB', locale: 'en-GB', page: '/contact' }), '203.0.113.9', d)
+    const row = st.rows[0], m = st.sends[0]
+    t('contact-1b: a "signup" message with no business name: answered "sent", saved as topic signup (business_name null), one email', r.status === 200 && r.body.ok === true && row?.topic === 'signup' && row.business_name === null && st.sends.length === 1, { r, row })
+    t('contact-1b: the email shows the topic\'s label — subject and body "Signing up or getting set up"', m?.subject.startsWith('[HatchGrab contact] Signing up or getting set up — Sam Lee (') && m.text.includes('Topic: Signing up or getting set up') && m.html.includes('Signing up or getting set up'), m && { subject: m.subject, text: m.text })
+    if (process.env.SHOW_SIGNUP_MAIL) console.log(`\n  ┌ the rendered email (contact-1b, signup)\n  │ To: ${m.to}\n  │ Reply-To: ${m.replyTo}\n  │ Subject: ${m.subject}\n  │\n${m.text.split('\n').map(l => `  │ ${l}`).join('\n')}\n  └ (HTML part: ${m.html.length} characters)`)
   }
   {
     const { d, st } = deps()
@@ -330,7 +342,8 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
       && /<input id="cf-business"[^>]* name="business"/.test(html) && /<textarea id="cf-message" name="message"/.test(html) && /<button type="submit" class="btn btn-primary btn-lg"/.test(html) && !/<iframe/.test(html))
     const opts = [...html.matchAll(/<option value="(\w+)"[^>]*>([^<]*)<\/option>/g)].map(m => [m[1], ents(m[2])])
     // ⚠️ RE-PINNED (compare-autopublish-1, 7 November 2026): a fourth topic, "comparison" (a correction to a comparison page), before "other".
-    t(`${locale}: the four topics in order, in the page's words, the first selected`, JSON.stringify(opts) === JSON.stringify([['question', W['form.topics.question']], ['account', W['form.topics.account']], ['comparison', W['form.topics.comparison']], ['other', W['form.topics.other']]]) && /<option value="question" selected=""/.test(html), opts)
+    // ⚠️ RE-PINNED (contact-1b, 17 December 2026): + 'signup' ("Signing up or getting set up"), FIRST and so the default; 'comparison' stays in the list
+    t(`${locale}: the five topics in order, in the page's words, the first selected`, JSON.stringify(opts) === JSON.stringify([['signup', W['form.topics.signup']], ['question', W['form.topics.question']], ['account', W['form.topics.account']], ['comparison', W['form.topics.comparison']], ['other', W['form.topics.other']]]) && /<option value="signup" selected=""/.test(html), opts)
     t(`${locale}: every label is tied to its field (for = id)`, ['topic', 'name', 'email', 'business', 'message'].every(k => html.includes(`for="cf-${k}"`) && html.includes(`id="cf-${k}"`)))
     t(`${locale}: heading "${W.formHeading}", the labels, "(optional)", placeholders, Send and the privacy line in its language`, [W.formHeading, W['form.topicLabel'], W['form.nameLabel'], W['form.emailLabel'], W['form.businessLabel'], W['form.optional'], W['form.messageLabel'], W['form.send'], W['form.privacyLine'], W['form.privacyLink']].every(w => text.includes(w))
       && html.includes(`placeholder="${W['form.businessPlaceholder'].replace(/"/g, '&quot;')}"`) && html.includes(`placeholder="${W['form.namePlaceholder']}"`))
@@ -345,7 +358,7 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
   }
   const acct = await render('GB', { topic: 'account' }), gen = await render('GB', { topic: 'General Enquiry' }), vt = await render('GB', { topic: 'Add Business', truck: 'X', venue: 'Y' })
   t('?topic=account selects "Help with my account" and the truck name loses "(optional)" (required)', /<option value="account" selected=""/.test(acct) && !/cf-optional/.test(acct) && /<input id="cf-business" type="text" autoComplete="organization" required=""/.test(acct))
-  t('?topic=General Enquiry (the footer links) and an unknown topic select the first topic', /<option value="question" selected=""/.test(gen) && /<option value="question" selected=""/.test(vt))
+  t('?topic=General Enquiry (the footer links) and an unknown topic select the first topic', /<option value="signup" selected=""/.test(gen) && /<option value="signup" selected=""/.test(vt))   // contact-1b: 'signup'
   t('?truck= / ?venue= are ignored on HatchGrab (nothing of them in the page)', !/Add Business|truck=|venue=/.test(vt))
   t('the trap field is off-screen, hidden from assistive tech, out of the tab order', /<div class="cf-trap" aria-hidden="true"><input type="text" tabindex="-1" autoComplete="off" name="website" value=""\/><\/div>/.test(pages.GB), /<div class="cf-trap"[\s\S]{0,200}/.exec(pages.GB)?.[0])
   t('Arabic pages stay right to left (app/(app)/layout.tsx, as set) and the select\'s arrow moves to the left there', /\{\.\.\.\(isRtl\(lang\) \? \{ dir: 'rtl' \} : \{\}\)\}/.test(read('app/(app)/layout.tsx')) && /\[dir="rtl"\] \.hg-landing \.cf select \{ background-position: left 1rem center; \}/.test(read('app/(app)/contact/contact-form.css')))
@@ -450,6 +463,7 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
   head('7 · the words — en-GB as agreed, 28 bases complete, translation-check')
   const EF = flat(EN)
   const AGREED = {
+    lede: 'Questions about signing up, or help with your account? Two ways to reach us — either way we’ll reply by email.', 'form.topics.signup': 'Signing up or getting set up',   // contact-1b
     formHeading: 'Or send us a message', 'form.topicLabel': 'What’s it about?', 'form.topics.question': 'A question about HatchGrab', 'form.topics.account': 'Help with my account', 'form.topics.other': 'Something else',
     'form.nameLabel': 'Your name', 'form.emailLabel': 'Email', 'form.businessLabel': 'Truck or business name', 'form.optional': '(optional)', 'form.businessPlaceholder': 'e.g. Pizza Kitchen', 'form.messageLabel': 'Your message',
     'form.send': 'Send message', 'form.privacyLine': 'We’ll use your details only to reply to you.', 'form.thanksTitle': 'Thanks — your message has arrived.', 'form.thanksBody': 'We’ll reply by email to the address you gave.',
@@ -458,7 +472,7 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
   const bad = Object.entries(AGREED).filter(([k, s]) => EF[k] !== s)
   t('en-GB: the brief\'s words exactly (typographic apostrophes, as the rest of en-GB)', !bad.length, bad)
   const FORM_KEYS = Object.keys(EF).filter(k => k === 'formHeading' || k.startsWith('form.'))
-  t(`${FORM_KEYS.length} form keys`, FORM_KEYS.length === 31)   // ⚠️ RE-PINNED (compare-autopublish-1): + form.topics.comparison
+  t(`${FORM_KEYS.length} form keys`, FORM_KEYS.length === 32)   // ⚠️ RE-PINNED (compare-autopublish-1): + form.topics.comparison; (contact-1b): + form.topics.signup
   t('English variants only where the wording truly differs: en-US none (its old "fill out the form" heading gone); es-MX three Mexican sentences', !('form' in (JSON.parse(read('messages/en-US.json')).contactPage || {})) && !('formHeading' in JSON.parse(read('messages/en-US.json')).contactPage)
     && JSON.stringify(Object.keys(flat(JSON.parse(read('messages/es-MX.json')).contactPage)).sort()) === JSON.stringify(['form.errors.failed', 'form.errors.rateLimited', 'form.thanksTitle']))
   // ⚠️ RE-PINNED (pricing-copy-2, 11 November 2026): 28 bases at BASE (contact-1's), and every one of them still a base today.
@@ -470,7 +484,7 @@ const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ??
     const missing = FORM_KEYS.filter(k => typeof W[k] !== 'string' || !W[k])
     t(`${l}: all ${FORM_KEYS.length} form keys ("${W.formHeading}"), structural 0, no flag on contactPage`, !missing.length && W.formHeading !== EF.formHeading && (/\*\*Structural: 0\*\*/.test(out) || require('./_lp-france-records-1.cjs').onlySetAside(l)) && !out.includes('contactPage'),   /* ⚠️ RE-PINNED (france-vat-1, 24 Nov 2026): a base no enabled country uses lacks exactly france-vat-1's 24 keys */ { missing, flags: out.split('\n').filter(x => /Structural|contactPage/.test(x)).join(' | ') })
   }
-  t('admin text and the email to us stay English (35.an-20): the topic names in the email are the English ones', JSON.stringify(C.TOPIC_EN) === JSON.stringify({ question: 'A question about HatchGrab', account: 'Help with my account', comparison: 'A correction to a comparison page', other: 'Something else' }))   // ⚠️ RE-PINNED (compare-autopublish-1)
+  t('admin text and the email to us stay English (35.an-20): the topic names in the email are the English ones', JSON.stringify(C.TOPIC_EN) === JSON.stringify({ signup: 'Signing up or getting set up', question: 'A question about HatchGrab', account: 'Help with my account', comparison: 'A correction to a comparison page', other: 'Something else' }))   // ⚠️ RE-PINNED (compare-autopublish-1)
 
   // ══ 8 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
   head('8 · the Privacy Policy, its dates, the retention job, the migration')

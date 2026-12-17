@@ -5902,12 +5902,13 @@
     "logIn": "Đăng nhập",
     "eyebrow": "Hỗ trợ",
     "title": "Chúng tôi có thể giúp gì?",
-    "lede": "Có gì đó không hoạt động, hay bạn có câu hỏi về tài khoản? Có hai cách liên hệ — cách nào chúng tôi cũng sẽ trả lời bạn qua email.",
+    "lede": "Có câu hỏi về việc đăng ký, hay cần trợ giúp về tài khoản? Có hai cách liên hệ — cách nào chúng tôi cũng sẽ trả lời bạn qua email.",
     "emailUs": "Gửi email cho chúng tôi",
     "formHeading": "Hoặc gửi tin nhắn cho chúng tôi",
     "form": {
       "topicLabel": "Bạn cần hỏi về việc gì?",
       "topics": {
+        "signup": "Đăng ký hoặc thiết lập ban đầu",
         "question": "Câu hỏi về HatchGrab",
         "account": "Trợ giúp về tài khoản",
         "comparison": "Đính chính trang so sánh",

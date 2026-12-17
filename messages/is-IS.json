@@ -6014,12 +6014,13 @@
     "logIn": "Skrá inn",
     "eyebrow": "Aðstoð",
     "title": "Hvernig getum við hjálpað?",
-    "lede": "Virkar eitthvað ekki, eða ertu með spurningu um aðganginn þinn? Tvær leiðir til að ná í okkur — hvor sem verður fyrir valinu svörum við þér í tölvupósti.",
+    "lede": "Spurningar um nýskráningu, eða þarftu aðstoð með aðganginn þinn? Tvær leiðir til að ná í okkur — hvor sem verður fyrir valinu svörum við þér í tölvupósti.",
     "emailUs": "Sendu okkur tölvupóst",
     "formHeading": "Eða sendu okkur skilaboð",
     "form": {
       "topicLabel": "Um hvað snýst þetta?",
       "topics": {
+        "signup": "Nýskráning eða uppsetning",
         "question": "Spurning um HatchGrab",
         "account": "Aðstoð með aðganginn minn",
         "comparison": "Leiðrétting á samanburðarsíðu",

@@ -6,12 +6,13 @@
   "logIn": "Log in",
   "eyebrow": "Support",
   "title": "How can we help?",
-  "lede": "Something not working, or a question about your account? Two ways to reach us — either way we will come back to you by email.",
+  "lede": "Questions about signing up, or help with your account? Two ways to reach us — either way we’ll reply by email.",
   "emailUs": "Email us",
   "formHeading": "Or send us a message",
   "form": {
     "topicLabel": "What’s it about?",
     "topics": {
+      "signup": "Signing up or getting set up",
       "question": "A question about HatchGrab",
       "account": "Help with my account",
       "comparison": "A correction to a comparison page",

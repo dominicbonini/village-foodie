@@ -6014,12 +6014,13 @@
     "logIn": "Daxil ol",
     "eyebrow": "Dəstək",
     "title": "Sizə necə kömək edə bilərik?",
-    "lede": "Nəsə işləmir və ya hesabınızla bağlı sualınız var? Bizimlə iki yolla əlaqə saxlaya bilərsiniz — hər halda sizə e-poçtla cavab verəcəyik.",
+    "lede": "Qeydiyyatla bağlı sualınız var, yoxsa hesabınızla bağlı köməyə ehtiyacınız var? Bizimlə iki yolla əlaqə saxlaya bilərsiniz — hər halda sizə e-poçtla cavab verəcəyik.",
     "emailUs": "Bizə e-poçt yazın",
     "formHeading": "Və ya bizə mesaj göndərin",
     "form": {
       "topicLabel": "Mövzu nədir?",
       "topics": {
+        "signup": "Qeydiyyat və ya quraşdırma",
         "question": "HatchGrab haqqında sual",
         "account": "Hesabımla bağlı kömək",
         "comparison": "Müqayisə səhifəsində düzəliş",

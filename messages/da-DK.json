@@ -6014,12 +6014,13 @@
     "logIn": "Log ind",
     "eyebrow": "Support",
     "title": "Hvordan kan vi hjælpe?",
-    "lede": "Virker noget ikke, eller har du et spørgsmål om din konto? Du kan kontakte os på to måder — uanset hvilken, svarer vi dig på e-mail.",
+    "lede": "Spørgsmål om tilmelding, eller brug for hjælp med din konto? Du kan kontakte os på to måder — uanset hvilken, svarer vi dig på e-mail.",
     "emailUs": "Skriv til os",
     "formHeading": "Eller send os en besked",
     "form": {
       "topicLabel": "Hvad drejer det sig om?",
       "topics": {
+        "signup": "Tilmelding eller opsætning",
         "question": "Et spørgsmål om HatchGrab",
         "account": "Hjælp med min konto",
         "comparison": "En rettelse til en sammenligningsside",

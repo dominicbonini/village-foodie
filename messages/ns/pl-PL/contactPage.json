@@ -6,12 +6,13 @@
   "logIn": "Zaloguj się",
   "eyebrow": "Pomoc",
   "title": "Jak możemy pomóc?",
-  "lede": "Coś nie działa albo masz pytanie o swoje konto? Są dwa sposoby, by się z nami skontaktować — w obu przypadkach odpowiemy e-mailem.",
+  "lede": "Pytania o rejestrację albo potrzebujesz pomocy z kontem? Są dwa sposoby, by się z nami skontaktować — w obu przypadkach odpowiemy e-mailem.",
   "emailUs": "Napisz e-mail",
   "formHeading": "Albo wyślij nam wiadomość",
   "form": {
     "topicLabel": "Czego dotyczy wiadomość?",
     "topics": {
+      "signup": "Rejestracja lub pierwsza konfiguracja",
       "question": "Pytanie dotyczące HatchGrab",
       "account": "Pomoc z moim kontem",
       "comparison": "Poprawka na stronie porównania",

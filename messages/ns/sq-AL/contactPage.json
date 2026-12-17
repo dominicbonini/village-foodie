@@ -6,12 +6,13 @@
   "logIn": "Hyr",
   "eyebrow": "Mbështetja",
   "title": "Si mund t’ju ndihmojmë?",
-  "lede": "Diçka nuk funksionon, apo keni një pyetje për llogarinë tuaj? Dy mënyra për të na kontaktuar — në të dyja rastet do t’ju përgjigjemi me email.",
+  "lede": "Pyetje për regjistrimin, apo keni nevojë për ndihmë me llogarinë tuaj? Dy mënyra për të na kontaktuar — në të dyja rastet do t’ju përgjigjemi me email.",
   "emailUs": "Na shkruani me email",
   "formHeading": "Ose na dërgoni një mesazh",
   "form": {
     "topicLabel": "Për çfarë bëhet fjalë?",
     "topics": {
+      "signup": "Regjistrimi ose konfigurimi fillestar",
       "question": "Një pyetje për HatchGrab",
       "account": "Ndihmë me llogarinë time",
       "comparison": "Një korrigjim për një faqe krahasimi",

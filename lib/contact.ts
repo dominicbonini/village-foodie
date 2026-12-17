@@ -7,8 +7,10 @@
 // UTF-16 units, which would count an emoji twice.
 
 /** The topics, in the form's order. The first is the default. The ids are stored; the words are `contactPage.form.topics.*`.
- *  compare-autopublish-1 (20261080): 'comparison' — a correction to a comparison page (its "Report an error" link chooses it). */
-export const CONTACT_TOPICS = ['question', 'account', 'comparison', 'other'] as const
+ *  compare-autopublish-1 (20261080): 'comparison' — a correction to a comparison page (its "Report an error" link chooses it).
+ *  contact-1b (20261175, 17 Dec 2026): 'signup' — "Signing up or getting set up", FIRST, so it is also the default (a page with no
+ *  ?topic=, and every Tally-style link: the footer's "Contact", the cost comparison's). The comparison topic stays in the list. */
+export const CONTACT_TOPICS = ['signup', 'question', 'account', 'comparison', 'other'] as const
 export type ContactTopic = (typeof CONTACT_TOPICS)[number]
 
 export const CONTACT_LIMITS = { name: 100, email: 254, business: 120, messageMin: 10, messageMax: 5000 } as const
@@ -20,7 +22,7 @@ export function topicFromParam(v: string | string[] | undefined | null): Contact
   return (CONTACT_TOPICS as readonly string[]).includes(s ?? '') ? (s as ContactTopic) : CONTACT_TOPICS[0]
 }
 
-/** The business name is required for account help (so we can find the truck); optional otherwise. */
+/** The business name is required for account help (so we can find the truck); optional otherwise ('signup' included). */
 export const businessRequired = (topic: ContactTopic) => topic === 'account'
 
 export interface ContactFields { topic: ContactTopic; name: string; email: string; business: string; message: string }

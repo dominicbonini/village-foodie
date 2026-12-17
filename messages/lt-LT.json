@@ -6014,12 +6014,13 @@
     "logIn": "Prisijungti",
     "eyebrow": "Pagalba",
     "title": "Kuo galime padėti?",
-    "lede": "Kažkas neveikia arba turite klausimą apie savo paskyrą? Susisiekti galite dviem būdais – bet kuriuo atveju atsakysime el. paštu.",
+    "lede": "Turite klausimų dėl registracijos ar reikia pagalbos dėl paskyros? Susisiekti galite dviem būdais – bet kuriuo atveju atsakysime el. paštu.",
     "emailUs": "Rašykite el. paštu",
     "formHeading": "Arba parašykite mums žinutę",
     "form": {
       "topicLabel": "Dėl ko kreipiatės?",
       "topics": {
+        "signup": "Registracija ar pradinis nustatymas",
         "question": "Klausimas apie HatchGrab",
         "account": "Pagalba dėl mano paskyros",
         "comparison": "Palyginimo puslapio pataisymas",

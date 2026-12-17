@@ -6,12 +6,13 @@
   "logIn": "Prijava",
   "eyebrow": "Podrška",
   "title": "Kako vam možemo pomoći?",
-  "lede": "Nešto ne radi ili imate pitanje o svom računu? Dva su načina da nas kontaktirate — u oba slučaja odgovorit ćemo vam e-poštom.",
+  "lede": "Imate pitanja o registraciji ili trebate pomoć sa svojim računom? Dva su načina da nas kontaktirate — u oba slučaja odgovorit ćemo vam e-poštom.",
   "emailUs": "Pošaljite nam e-poruku",
   "formHeading": "Ili nam pošaljite poruku",
   "form": {
     "topicLabel": "O čemu se radi?",
     "topics": {
+      "signup": "Registracija ili početno postavljanje",
       "question": "Pitanje o HatchGrabu",
       "account": "Pomoć s mojim računom",
       "comparison": "Ispravak stranice za usporedbu",

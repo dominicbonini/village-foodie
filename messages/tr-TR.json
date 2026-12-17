@@ -6014,12 +6014,13 @@
     "logIn": "Giriş yap",
     "eyebrow": "Destek",
     "title": "Size nasıl yardımcı olabiliriz?",
-    "lede": "Bir şey çalışmıyor mu, ya da hesabınızla ilgili bir sorunuz mu var? Bize iki şekilde ulaşabilirsiniz — her iki durumda da size e-postayla dönüş yaparız.",
+    "lede": "Kayıtla ilgili sorularınız mı var, ya da hesabınızla ilgili yardım mı gerekiyor? Bize iki şekilde ulaşabilirsiniz — her iki durumda da size e-postayla dönüş yaparız.",
     "emailUs": "Bize e-posta gönderin",
     "formHeading": "Ya da bize mesaj gönderin",
     "form": {
       "topicLabel": "Konu nedir?",
       "topics": {
+        "signup": "Kayıt veya kurulum",
         "question": "HatchGrab hakkında bir soru",
         "account": "Hesabımla ilgili yardım",
         "comparison": "Bir karşılaştırma sayfasında düzeltme",

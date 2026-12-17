@@ -6,12 +6,13 @@
   "logIn": "Masuk",
   "eyebrow": "Bantuan",
   "title": "Ada yang bisa kami bantu?",
-  "lede": "Ada yang tidak berfungsi, atau ada pertanyaan tentang akun Anda? Ada dua cara menghubungi kami — keduanya akan kami balas lewat email.",
+  "lede": "Ada pertanyaan soal pendaftaran, atau butuh bantuan dengan akun Anda? Ada dua cara menghubungi kami — keduanya akan kami balas lewat email.",
   "emailUs": "Kirim email",
   "formHeading": "Atau kirim pesan kepada kami",
   "form": {
     "topicLabel": "Tentang apa?",
     "topics": {
+      "signup": "Mendaftar atau mulai menyiapkan",
       "question": "Pertanyaan tentang HatchGrab",
       "account": "Bantuan untuk akun saya",
       "comparison": "Koreksi untuk halaman perbandingan",

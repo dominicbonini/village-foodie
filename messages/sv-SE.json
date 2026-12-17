@@ -6014,12 +6014,13 @@
     "logIn": "Logga in",
     "eyebrow": "Support",
     "title": "Hur kan vi hjälpa till?",
-    "lede": "Fungerar något inte, eller har du en fråga om ditt konto? Du kan nå oss på två sätt – oavsett vilket återkommer vi via e-post.",
+    "lede": "Frågor om registrering, eller behöver du hjälp med ditt konto? Du kan nå oss på två sätt – oavsett vilket återkommer vi via e-post.",
     "emailUs": "Mejla oss",
     "formHeading": "Eller skicka ett meddelande till oss",
     "form": {
       "topicLabel": "Vad gäller det?",
       "topics": {
+        "signup": "Registrering eller komma igång",
         "question": "En fråga om HatchGrab",
         "account": "Hjälp med mitt konto",
         "comparison": "En rättelse till en jämförelsesida",

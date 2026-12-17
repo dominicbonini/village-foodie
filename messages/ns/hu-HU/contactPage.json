@@ -6,12 +6,13 @@
   "logIn": "Bejelentkezés",
   "eyebrow": "Ügyfélszolgálat",
   "title": "Miben segíthetünk?",
-  "lede": "Valami nem működik, vagy kérdése van a fiókjával kapcsolatban? Kétféleképpen érhet el minket — mindkét esetben e-mailben válaszolunk.",
+  "lede": "Kérdése van a regisztrációval kapcsolatban, vagy segítség kell a fiókjához? Kétféleképpen érhet el minket — mindkét esetben e-mailben válaszolunk.",
   "emailUs": "Írjon e-mailt",
   "formHeading": "Vagy küldjön nekünk üzenetet",
   "form": {
     "topicLabel": "Miről van szó?",
     "topics": {
+      "signup": "Regisztráció vagy beállítás",
       "question": "Kérdés a HatchGrabbel kapcsolatban",
       "account": "Segítség a fiókommal",
       "comparison": "Javítás egy összehasonlító oldalhoz",

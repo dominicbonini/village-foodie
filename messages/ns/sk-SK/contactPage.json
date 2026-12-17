@@ -6,12 +6,13 @@
   "logIn": "Prihlásiť sa",
   "eyebrow": "Podpora",
   "title": "Ako vám môžeme pomôcť?",
-  "lede": "Niečo nefunguje alebo máte otázku k svojmu účtu? Ozvať sa nám môžete dvoma spôsobmi — v oboch prípadoch vám odpovieme e-mailom.",
+  "lede": "Máte otázky k registrácii alebo potrebujete pomoc so svojím účtom? Ozvať sa nám môžete dvoma spôsobmi — v oboch prípadoch vám odpovieme e-mailom.",
   "emailUs": "Napíšte nám e-mail",
   "formHeading": "Alebo nám pošlite správu",
   "form": {
     "topicLabel": "Čoho sa to týka?",
     "topics": {
+      "signup": "Registrácia alebo prvé nastavenie",
       "question": "Otázka týkajúca sa HatchGrab",
       "account": "Pomoc s mojím účtom",
       "comparison": "Oprava porovnávacej stránky",

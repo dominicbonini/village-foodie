@@ -6014,12 +6014,13 @@
     "logIn": "Autentificare",
     "eyebrow": "Asistență",
     "title": "Cu ce vă putem ajuta?",
-    "lede": "Ceva nu funcționează sau aveți o întrebare despre cont? Ne puteți contacta în două moduri — în ambele cazuri vă răspundem prin e-mail.",
+    "lede": "Întrebări despre înregistrare sau aveți nevoie de ajutor cu contul? Ne puteți contacta în două moduri — în ambele cazuri vă răspundem prin e-mail.",
     "emailUs": "Scrieți-ne un e-mail",
     "formHeading": "Sau trimiteți-ne un mesaj",
     "form": {
       "topicLabel": "Despre ce este vorba?",
       "topics": {
+        "signup": "Înregistrare sau configurare inițială",
         "question": "O întrebare despre HatchGrab",
         "account": "Ajutor cu contul meu",
         "comparison": "O corectură la o pagină de comparație",

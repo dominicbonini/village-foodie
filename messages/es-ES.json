@@ -6014,12 +6014,13 @@
     "logIn": "Entrar",
     "eyebrow": "Soporte",
     "title": "¿En qué podemos ayudarte?",
-    "lede": "¿Algo no funciona o tienes una pregunta sobre tu cuenta? Tienes dos formas de contactarnos — en ambos casos te responderemos por email.",
+    "lede": "¿Preguntas sobre cómo registrarte o necesitas ayuda con tu cuenta? Tienes dos formas de contactarnos — en ambos casos te responderemos por email.",
     "emailUs": "Escríbenos",
     "formHeading": "O envíanos un mensaje",
     "form": {
       "topicLabel": "¿De qué se trata?",
       "topics": {
+        "signup": "Registro o puesta en marcha",
         "question": "Una pregunta sobre HatchGrab",
         "account": "Ayuda con mi cuenta",
         "comparison": "Una corrección en una página de comparación",

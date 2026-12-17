@@ -6014,12 +6014,13 @@
     "logIn": "Kirjaudu sisään",
     "eyebrow": "Tuki",
     "title": "Miten voimme auttaa?",
-    "lede": "Eikö jokin toimi, tai onko sinulla kysyttävää tilistäsi? Tavoitat meidät kahdella tavalla — kummin tahansa vastaamme sähköpostitse.",
+    "lede": "Kysyttävää rekisteröitymisestä, tai tarvitsetko apua tilisi kanssa? Tavoitat meidät kahdella tavalla — kummin tahansa vastaamme sähköpostitse.",
     "emailUs": "Lähetä sähköpostia",
     "formHeading": "Tai lähetä meille viesti",
     "form": {
       "topicLabel": "Mitä asia koskee?",
       "topics": {
+        "signup": "Rekisteröityminen tai käyttöönotto",
         "question": "Kysymys HatchGrabista",
         "account": "Apua tilini kanssa",
         "comparison": "Korjaus vertailusivuun",

@@ -6014,12 +6014,13 @@
     "logIn": "Logi sisse",
     "eyebrow": "Tugi",
     "title": "Kuidas saame aidata?",
-    "lede": "Midagi ei tööta või on sul küsimus oma konto kohta? Meiega saab ühendust kahel viisil — mõlemal juhul vastame sulle e-posti teel.",
+    "lede": "Küsimusi registreerumise kohta või vajad abi oma kontoga? Meiega saab ühendust kahel viisil — mõlemal juhul vastame sulle e-posti teel.",
     "emailUs": "Kirjuta meile",
     "formHeading": "Või saada meile sõnum",
     "form": {
       "topicLabel": "Millega on tegu?",
       "topics": {
+        "signup": "Registreerumine või seadistamine",
         "question": "Küsimus HatchGrabi kohta",
         "account": "Abi minu kontoga",
         "comparison": "Parandus võrdluslehele",

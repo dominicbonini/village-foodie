@@ -6,12 +6,13 @@
   "logIn": "Inloggen",
   "eyebrow": "Klantenservice",
   "title": "Waarmee kunnen we helpen?",
-  "lede": "Werkt er iets niet, of heb je een vraag over je account? Je kunt ons op twee manieren bereiken — we reageren altijd per e-mail.",
+  "lede": "Vragen over aanmelden, of hulp nodig met je account? Je kunt ons op twee manieren bereiken — we reageren altijd per e-mail.",
   "emailUs": "Mail ons",
   "formHeading": "Of stuur ons een bericht",
   "form": {
     "topicLabel": "Waar gaat het over?",
     "topics": {
+      "signup": "Aanmelden of aan de slag gaan",
       "question": "Een vraag over HatchGrab",
       "account": "Hulp met mijn account",
       "comparison": "Een correctie op een vergelijkingspagina",
