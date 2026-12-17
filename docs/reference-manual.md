@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.2
+HatchGrab Engineering Reference Manual · V17.3
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.2**
+**Version 17.3**
 
 December 2026
 
@@ -142,19 +142,28 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.2, 17 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.3, 17 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
 
+**✅ DEPLOYED (V17.3, deploy-17):** `batch-2` fast-forwarded into `main` and pushed on **17 Dec 2026 at 09:15 GMT** — main =
+`f9c711fa` (from `3b6f8644`, 76 commits); `batch-2` also pushed to origin as a backup. Vercel production deployment `8627362284`
+**Ready at 09:19:04 GMT** (deployment id `dpl_bRp95KfVPnVjGfi4asi9cbwiuGZt`). Production smoke checks 20/20 (docs/deploy-17/smoke.txt).
+**What remains of the list below** (✅ = done in deploy-17; the rest is still to do): steps 2 (the live tests only), 3, 4, 5, 6, 7,
+8 (the test-truck order checks), 9, 10, 12 (the owner's confirmation). docs/deploy-17-report.md §6 has Dominic's click-by-click list.
+
 **🔴 AFTER DOMINIC DEPLOYS batch-2 (V16.53; steps 8–10 V16.54; steps 11–14 V17.0) — in this order:**
-**Run after deploy (V17.0, release-17 §B.2):** `20261160`, `20261161`, `20261162` are the ONLY files in `supabase/migrations` not
-applied, by design — steps 1–2. Every other migration of batch-2 (`20261155`–`20261159`, `20261163`, `20261170`–`20261174`) is run.
-1. **Run migration `20261160`** (plan features: printing and branded QR off for Pay as you go; the comparison "tickets" row reads the
+**Run after deploy (V17.0, release-17 §B.2):** ~~`20261160`, `20261161`, `20261162` are the ONLY files in `supabase/migrations` not
+applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after the deploy; every file in `supabase/migrations` is now applied.** Every other migration of batch-2 (`20261155`–`20261159`, `20261163`, `20261170`–`20261174`) is run.
+1. ✅ **(V17.3: run 17 Dec 09:20 GMT, self-check passed; /uk/features and the landing's Pay as you go card no longer list
+   printing or branded QR; Pro adds both.)** **Run migration `20261160`** (plan features: printing and branded QR off for Pay as you go; the comparison "tickets" row reads the
    plan and keeps its note). Commit-alone rule already met (committed with V16.53, not run); `scripts/db-migrate.cjs`; then the
    read-only check in its header (6 `payg` rows, tickets = `plan:ticket_printing;note`). Real Thai Food loses branded QR at that moment
    (by design; §81.9).
-2. **Run `20261161`** (test trucks: test-truck-2 → Pay as you go, test-truck-3 → Pro, tt3 → a trial that ended yesterday;
+2. ◐ **(V17.3: `20261161` run 09:25:28 and `20261162` run 09:25:51 GMT, both self-checks passed — the three test trucks are back on
+   Demo exactly as on 15 Dec. The live tests in between were NOT done: they need Manage access to the test trucks, which deploy-17 had
+   no read path for; Open items 98 stays open. Both files are guarded and can be re-run for that round.)** **Run `20261161`** (test trucks: test-truck-2 → Pay as you go, test-truck-3 → Pro, tt3 → a trial that ended yesterday;
    `--approved-by-dominic`), **then plan-features-1's live tests and screenshots** (docs/plan-features-1b-report.md §4 — first download
    tt3's branded code while it is still Demo, for the scan-after-downgrade test), **then `20261162`** (restore all three exactly, with its
    self-check). **Test trucks only** — never App Tester or a real truck. Report: plan-features-1c.
@@ -163,7 +172,9 @@ applied, by design — steps 1–2. Every other migration of batch-2 (`20261155`
 5. **Switch `EMPTY_SCHEDULE_EMAIL=on`** on the app — only once Dominic approves the English test copy sent 15 Dec (§18c).
 6. **Create partner codes** (Admin › Partners; there are 0 live), then attach by hand where needed (partner-code-admin-1 §4).
 7. **Re-authorise the Supabase connector and do the owed read-only check of migration `20261155`** (Open items 90).
-8. **Delivery and the new deal slots go live with this deploy** (V16.54). Their migrations are already run (`20261163`, `20261170`–
+8. ◐ **(V17.3: live; Pizzeria Gusto and Pizza Pasta Mondo On Tour checked read-only — `/api/menu` offers neither delivery and
+   Gusto's order page has no delivery choice. The test-truck orders below are still to do; an online one would take a real card
+   payment in production.)** **Delivery and the new deal slots go live with this deploy** (V16.54). Their migrations are already run (`20261163`, `20261170`–
    `20261174`; V17.0: `20261174` is delivery-7's phone charge and edited-charge flag). Check on test-truck only: a GB delivery order online and by phone, and a deal with quantities. Pizzeria Gusto and
    Pizza Pasta Mondo On Tour stay `delivery_on = false` until their owners switch it on.
 9. **Delivery outside the UK: add `GOOGLE_MAPS_API_KEY`** (Vercel and `.env.local`), redeploy, then run
@@ -171,19 +182,24 @@ applied, by design — steps 1–2. Every other migration of batch-2 (`20261155`
    plan table, the plans PDF and the delivery FAQ all use one check (§8b).
 10. **The delivery FAQ's 61 translations** must be redone by the hourly translator on the `{plansWith.delivery}` source (16 Dec: 57
     failed and 4 ok, all on the old source). Check after its next run; don't trigger it by hand.
-11. **(V17.0) The new landing and the new look go live with this deploy** (release-17, §48 'The new landing is live'). Check
+11. ✅ **(V17.3: checked 17 Dec — /uk and /fr new landing, header and footer; the pop-up opens from "Try free" and "Upload my menu" at
+    1440 and 390; £ prices; /uk/features, /uk/faq, /contact with the new header and footer; one JSON-LD block, canonical /uk,
+    hreflang present.)** **(V17.0) The new landing and the new look go live with this deploy** (release-17, §48 'The new landing is live'). Check
     `www.hatchgrab.com/uk` and one other country (e.g. `/fr`) at desktop and phone width: the new header, the hero animation once its
     devices are in view, "Upload my menu" opening the pop-up, the plan prices, the new footer; then /uk/features, /uk/faq, /contact
     with the new header and footer. View source once: one JSON-LD block, canonical and hreflang as before.
-12. **(V17.0) Pizza Pasta Mondo On Tour's four deals change on screen.** The database already holds dish choices and quantities for
+12. ◐ **(V17.3: the live `/api/menu` sends Family Deal Chips × 2 and Mozzarella Fritta × 2 and Party Job Selection of Sicilian
+    Cannoli × 2 as single-dish slots (the deal picker's "Included"). Mondo has no event in the next 2 weeks, so its order page shows no
+    menu yet: look at the deals on screen at its next event, and confirm with the owner.)** **(V17.0) Pizza Pasta Mondo On Tour's four deals change on screen.** The database already holds dish choices and quantities for
     them, which the deployed code ignores: Family Deal (4 Mains, 2 × Chips, 2 × Mozzarella Fritta, 4 Drinks), Italian Job (1 each
     of Mains, Sides, Drinks, Desserts), Party Job (10 Mains, 5 Sides, 2 × Selection of Sicilian Cannoli), Share for two (2 Mains,
     2 Sides, 2 Drinks). After the deploy the single-dish slots show "Included" and the quantities apply. Who saved these is not known
     (most likely the dev Manage); look at the four deals on the live order page after the deploy and confirm with the owner if any
     reads wrong. Pizzeria Gusto has no deals.
-13. **(V17.0) Vercel's environment:** the code now reads one name `main` did not, `EMPTY_SCHEDULE_EMAIL` (unset on purpose; step 5).
+13. ✅ **(V17.3: nothing to add — the build succeeded; `EMPTY_SCHEDULE_EMAIL` stays unset until step 5.)** **(V17.0) Vercel's environment:** the code now reads one name `main` did not, `EMPTY_SCHEDULE_EMAIL` (unset on purpose; step 5).
     `GOOGLE_MAPS_API_KEY` is optional (step 9). Nothing else new is needed for this deploy (release-17 §B.3; names only).
-14. **(V17.0) Menus follow each truck's saved dish order, not A–Z** (menu-order-1; Dominic chose to let it change, 16 Dec 2026): 38 of
+14. ✅ **(V17.3: observed live — Gusto's order page shows every group in its saved order, 4 of 5 groups not A–Z; Mondo's `/api/menu`
+    7 of 7 not A–Z.)** **(V17.0) Menus follow each truck's saved dish order, not A–Z** (menu-order-1; Dominic chose to let it change, 16 Dec 2026): 38 of
     60 groups change order, Pizzeria Gusto 8 of 11, Pizza Pasta Mondo On Tour 7 of 7. Nothing to run; expect owners to notice.
 
 **Releases (in this order):**
@@ -834,6 +850,11 @@ applied, by design — steps 1–2. Every other migration of batch-2 (`20261155`
     `demo_sessions_device_check`: null or 'phone' / 'laptop'), `companion_order_key`, `companion_after_key` (text, nullable), and
     `demo_events_event_check` lists `email_given` among its 13 values. The SQL is in demo-v3-2 §5. **Still owed at V16.53** — re-authorise
     the Supabase connector first (step 7 of "AFTER DOMINIC DEPLOYS batch-2").
+    **V17.3:** also owed once it connects — a read-only look at `20261160`–`20261162` (their in-transaction self-checks passed):
+    `select plan_key, feature, enabled from public.plan_features order by 1,2;` (6 payg rows, all false),
+    `select key, hatchgrab_source from public.comparison_features where key = 'tickets';` (`plan:ticket_printing;note`),
+    `select id, plan, trial_expires_at, qr_code_style, logo_storage_path, feature_overrides from public.trucks where id in
+    ('test-truck-2','test-truck-3','tt3');` (demo, null, standard, null, {"batch_reservations": true}).
 91. **Event bar follow-ups (event-once-1 / -2), all cosmetic, Dominic's call:**
     - on a 320 px phone the dashboard bar has 93 px for its line, so tomorrow's event reads "Tomorrow · …" with the date cut (later
       days fit) — showing just "Tomorrow" on phones is a one-word change;
@@ -1163,6 +1184,23 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.3 — 17 December 2026 — **BATCH-2 DEPLOYED: MAIN = `f9c711fa`, PRODUCTION READY 09:19 GMT; MIGRATIONS 20261160–20261162 APPLIED AFTER THE DEPLOY; PRODUCTION SMOKE CHECKS 20/20**
+
+- **Source:** docs/deploy-17-report.md (Dominic asked for this deploy; the one push of the session).
+- **Deploy:** `batch-2` fast-forwarded into `main` (no merge commit; `origin/main` had nothing `batch-2` lacked) and pushed 09:15:25 GMT;
+  `batch-2` pushed as a backup. Vercel production deployment `8627362284` Ready 09:19:04 GMT, serving `f9c711fa`.
+- **Migrations (approved by Dominic, `--approved-by-dominic`; all three committed in `dd20faf9`, unchanged):** `20261160` (09:20:21),
+  `20261161` (09:25:28), `20261162` (09:25:51) — "applied — one transaction, no error", each self-check passed, marketing caches
+  refreshed. Pay as you go has neither kitchen ticket printing nor branded QR; the tickets comparison row reads
+  `plan:ticket_printing;note` (the GB comparison page hides the kitchen rows until every competitor shown is checked, so it isn't on
+  the public page); the three test trucks are back on Demo. plan-features-1's live tests (Open items 98) were not done.
+- **Checked live (GB, read-only):** the landing, Features, FAQ and Contact with the new header and footer (1440, 390); the upload pop-up;
+  Contact opens on "Choose a topic…" with "Signing up or getting set up" first; Pizzeria Gusto's order page in its saved dish order, no
+  delivery; Mondo no delivery, no event in the next 2 weeks; Mondo's three single-dish deal slots in `/api/menu`.
+- **Open items:** AFTER DOMINIC DEPLOYS steps 1, 11, 13, 14 done; 2, 8, 12 partly; 3–7, 9, 10 remain. Item 90 gains the 20261160–62 look.
+- **This manual commit is not pushed:** the repository has no Vercel "skip build" setting (no `ignoreCommand` in `vercel.json`), so a
+  push would start another production build. It goes out with the next deploy.
 
 ## V17.2 — 17 December 2026 — **A "SIGNING UP OR GETTING SET UP" TOPIC, FIRST ON THE CONTACT FORM, AND A NEW CONTACT-PAGE INTRO, IN EVERY LANGUAGE (ON `batch-2`, NOT DEPLOYED; MIGRATION 20261175 RUN)**
 

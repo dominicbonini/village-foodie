@@ -1,0 +1,26 @@
+deploy-17 production smoke (2026-12-17T09:50:50.311Z), https://www.hatchgrab.com
+── pages: new header + footer (GB, 1440 and 390)
+  ✓ /uk @1440: 200, new header true, new footer true, new look n/a (own page, not the frame), sideways 0px, h1 "The ordering system built for food trucks.", page errors 0
+  ✓ /uk @390: 200, new header true, new footer true, new look n/a (own page, not the frame), sideways 0px, h1 "The ordering system built for food trucks.", page errors 0
+  ✓ /uk/features @1440: 200, new header true, new footer true, new look true, sideways 0px, h1 "Everything to run your service, on every plan.", page errors 0
+  ✓ /uk/features @390: 200, new header true, new footer true, new look true, sideways 0px, h1 "Everything to run your service, on every plan.", page errors 0
+  ✓ /uk/faq @1440: 200, new header true, new footer true, new look true, sideways 0px, h1 "Frequently asked questions", page errors 0
+  ✓ /uk/faq @390: 200, new header true, new footer true, new look true, sideways 0px, h1 "Frequently asked questions", page errors 0
+  ✓ /contact @1440: 200, new header true, new footer true, new look true, sideways 0px, h1 "How can we help?", page errors 0
+  ✓ /contact topics: Choose a topic… · Signing up or getting set up · A question about HatchGrab · Help with my account · A correction to a comparison page · Something else
+  ✓ /contact @390: 200, new header true, new footer true, new look true, sideways 0px, h1 "How can we help?", page errors 0
+── the pop-up from the landing (opened and closed only; nothing uploaded or sent)
+  ✓ @1440 header "Try free": pop-up opens ("Upload your menu"), Escape closes it; page errors 0; non-GET requests 0
+  ✓ @1440 hero "Upload my menu →": pop-up opens ("Upload your menu"), Escape closes it; page errors 0; non-GET requests 0
+  ✓ @390 hero "Upload my menu →": pop-up opens ("Upload your menu"), Escape closes it; page errors 0; non-GET requests 0
+── live trucks, read only (no basket, no order)
+  ✓ pizzeria-gusto: /api/menu offers no delivery (truck.delivery absent)
+  ✓ pizzeria-gusto: order page 200, menu shown (43/43 dishes found), each group in the saved order (= /api/menu)
+  ✓ pizzeria-gusto: no delivery choice on the page
+  ✓ pizzeria-gusto: nothing but GETs sent
+  ✓ pizza-pasta-mondo-on-tour: /api/menu offers no delivery (truck.delivery absent)
+  ✓ pizza-pasta-mondo-on-tour: order page 200, "No upcoming events in the next 2 weeks" — no menu to show; page errors 0
+  ✓ pizza-pasta-mondo-on-tour: nothing but GETs sent
+  ✓ Mondo's single-dish deal slots (shown as "Included" by the deployed deal picker): Family Deal: Chips × 2; Family Deal: Mozzarella Fritta × 2; Party Job: Selection of Sicilian Cannoli × 2
+
+20 passed, 0 failed
