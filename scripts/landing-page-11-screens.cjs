@@ -139,7 +139,7 @@ async function browserChecks() {
     return { dir: document.querySelector('[data-hg-section="more-built-in"], [data-hg-section="more"]')?.closest('[dir]')?.getAttribute('dir') || document.documentElement.dir || 'ltr',
       sections, order: [...document.querySelectorAll('[data-hg-section]')].map(e => e.dataset.hgSection),
       header: bg(header), footer: bg(footer), footBase: footer && getComputedStyle(footer.querySelector('.foot-base')).color,
-      strip: [...(sec('feature-strip')?.querySelectorAll('h3') || [])].map(h => ({ t: h.textContent, size: getComputedStyle(h).fontSize, weight: getComputedStyle(h).fontWeight, lines: lines(h) })),
+      strip: [...(sec('feature-strip')?.querySelectorAll('h2')   /* a11y-1: h2 (were h3) */ || [])].map(h => ({ t: h.textContent, size: getComputedStyle(h).fontSize, weight: getComputedStyle(h).fontWeight, lines: lines(h) })),
       pricingCreamClass: !!sec('pricing') && /\bcream\b|_cream_/.test(sec('pricing').className),
       gaps: [pad('feature-strip', 'paddingBottom'), pad('ordering', 'paddingTop'), pad('ordering', 'paddingBottom'), pad('what-it-does', 'paddingTop'),
         pad('what-it-does', 'paddingBottom'), pad('more-built-in', 'paddingTop'), pad('pricing', 'paddingBottom'), pad('closing', 'paddingTop')],

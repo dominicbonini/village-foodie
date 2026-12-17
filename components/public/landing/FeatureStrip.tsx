@@ -6,6 +6,9 @@
 //
 // 🔴 35.ap-1: a public-page SERVER component with no script at all (it does not animate); every word is real text in the HTML. The icons
 // are aria-hidden SVG. `locale` and `dir` go on the section; logical properties throughout.
+// 🔴 a11y-1 (17 December 2026, docs/a11y-1-report.md): the item headings are h2, NOT h3 — the strip sits straight after the hero's h1,
+// and an h3 there skipped a level (Lighthouse `heading-order`, accessibility 96 → 95). Same class, same pixels (the module's two-class
+// rules beat `.hg-landing h2`). Keep them h2 while the strip comes before the first section h2.
 // WORDS: three headings are the live landing's translated tile titles (landing.does.devicesTitle / whatsappTitle / offlineTitle,
 // featureStripCopyFor); the rest are landingNew.strip.* keys (feature-strip-copy.ts).
 import { translatorFor } from '@/lib/i18n/translator'
@@ -70,7 +73,7 @@ export function FeatureStrip({ locale = 'en-GB', dir = 'ltr', copy, id = 'featur
                 <div key={i} className={s.item} role="listitem" data-strip-icon={ICON_NAMES[i]}>
                   <span className={s.circle}><Icon /></span>
                   {/* landing-page-14: the inner span wraps the heading onto two balanced lines (feature-strip.module.css) */}
-                  <h3 className={s.heading}><span className={s.headingText}>{it.heading}</span></h3>
+                  <h2 className={s.heading}><span className={s.headingText}>{it.heading}</span></h2>
                   <p className={s.line}>{it.line}</p>
                 </div>
               )

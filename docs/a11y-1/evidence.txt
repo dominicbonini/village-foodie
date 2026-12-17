@@ -1,0 +1,31 @@
+a11y-1 evidence — 17 December 2026 (docs/a11y-1-report.md). GB, /uk, dev server (reduced motion, DPR 1).
+
+## Pixel comparison, before (h3) vs after (h2) — node cmp.cjs before after
+chromium 1440 strip 1440x269 differing pixels 0 (0.0000 %)
+chromium 1440 page 1440x8671 differing pixels 0 (0.0000 %)
+chromium 390 strip 390x154 differing pixels 0 (0.0000 %)
+chromium 390 page 390x10237 differing pixels 0 (0.0000 %)
+webkit 1440 strip 1440x269 differing pixels 0 (0.0000 %)
+webkit 1440 page 1440x9044 differing pixels 0 (0.0000 %)
+webkit 390 strip 390x154 differing pixels 0 (0.0000 %)
+webkit 390 page 390x11058 differing pixels 0 (0.0000 %)
+IDENTICAL
+
+## Noise check, before vs a second before run
+IDENTICAL
+
+## Computed styles (every property) and boxes of the four strip headings, before vs after
+chromium-1440 properties compared per heading: 733 — differences: 0 — tags H3,H3,H3,H3 → H2,H2,H2,H2
+chromium-390 properties compared per heading: 733 — differences: 0 — tags H3,H3,H3,H3 → H2,H2,H2,H2
+webkit-1440 properties compared per heading: 736 — differences: 0 — tags H3,H3,H3,H3 → H2,H2,H2,H2
+webkit-390 properties compared per heading: 736 — differences: 0 — tags H3,H3,H3,H3 → H2,H2,H2,H2
+
+## Heading order on /uk (chromium 1440)
+before: H1 H3 H3 H3 H3 H2 H2 H3 H3 H3 H3 H3 H3 H2 H3 H3 H3 H3 H3 H3 H3 H3 H2 H3 H3 H3 H2 H2 H2 H2 H2 H2 
+after:  H1 H2 H2 H2 H2 H2 H2 H3 H3 H3 H3 H3 H3 H2 H3 H3 H3 H3 H3 H3 H3 H3 H2 H3 H3 H3 H2 H2 H2 H2 H2 H2
+
+## Lighthouse 12.8.2 — production builds (next start), /uk; base = HEAD 00183d62, after = this change
+mobile base: perf 56/86/86/86/86 (median 86) · a11y 95/95/95/95/95 · best practices 100 · SEO 100 · median FCP 1.80 s, LCP 4.06 s, TBT 63 ms, CLS 0.000 · heading-order 0/0/0/0/0 · failing a11y audits: color-contrast, heading-order, label-content-name-mismatch
+mobile after: perf 96/86/86/86/86 (median 86) · a11y 97/97/97/97/97 · best practices 100 · SEO 100 · median FCP 1.81 s, LCP 4.06 s, TBT 62 ms, CLS 0.000 · heading-order 1/1/1/1/1 · failing a11y audits: color-contrast, label-content-name-mismatch
+desktop base: perf 99/99/99 (median 99) · a11y 95/95/95 · best practices 100 · SEO 100 · median FCP 0.41 s, LCP 0.85 s, TBT 0 ms, CLS 0.000 · heading-order 0/0/0 · failing a11y audits: color-contrast, heading-order, label-content-name-mismatch
+desktop after: perf 99/99/99 (median 99) · a11y 97/97/97 · best practices 100 · SEO 100 · median FCP 0.41 s, LCP 0.85 s, TBT 0 ms, CLS 0.000 · heading-order 1/1/1 · failing a11y audits: color-contrast, label-content-name-mismatch

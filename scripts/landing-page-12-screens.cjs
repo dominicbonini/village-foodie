@@ -132,7 +132,7 @@ async function browserChecks() {
     return {
       dir: getComputedStyle(list).direction, vw: document.documentElement.clientWidth, contentL, contentR, columns: lcs.gridTemplateColumns, colGap: parseFloat(lcs.columnGap),
       items: [...list.querySelectorAll('[data-strip-icon]')].map(li => {
-        const h = li.querySelector('h3'), p = li.querySelector('p'), c = li.querySelector('span'), svg = c?.querySelector('svg'), hcs = getComputedStyle(h)
+        const h = li.querySelector('h2') /* a11y-1: h2 (were h3) */, p = li.querySelector('p'), c = li.querySelector('span'), svg = c?.querySelector('svg'), hcs = getComputedStyle(h)
         const cr = c.getBoundingClientRect(), lir = li.getBoundingClientRect()
         return { icon: li.dataset.stripIcon || null, svg: svg?.innerHTML.slice(0, 80), heading: norm(h.textContent), line: p && getComputedStyle(p).display !== 'none' ? norm(p.textContent) : null,
           size: hcs.fontSize, weight: hcs.fontWeight, lh: +(parseFloat(hcs.lineHeight) / parseFloat(hcs.fontSize)).toFixed(2), family: hcs.fontFamily.split(',')[0].replace(/"/g, ''),

@@ -17,18 +17,18 @@ let pass = 0, fail = 0; const results = []
 const check = (scope, label, ok, detail) => { (ok ? pass++ : fail++); results.push({ scope, label, ok, detail }); console.log(`${ok ? '✅' : '❌'} [${scope}] ${label}${ok ? '' : ' — ' + JSON.stringify(detail)}`) }
 const ENGLISH = ['uk', 'us', 'ng']
 const OTHERS = ['de', 'fr', 'ae', 'eg', 'es', 'it', 'nl', 'pl', 'pt', 'br', 'jp', 'kr', 'th', 'ua', 'gr', 'tr', 'il', 'fi', 'se', 'cz', 'hu', 'ro', 'ge', 'am', 'id', 'bd', 'tw']
-const WIDTHS = [1440, 1024, 390, 360, 320]
-const OFF = '[data-hg-section="feature-strip"] h3{inline-size:auto!important;max-inline-size:none!important;margin-inline:0!important} [data-hg-section="feature-strip"] h3>span{max-inline-size:none!important}'
+const WIDTHS = [1440, 1024, 390, 360, 320]   // a11y-1 (17 Dec 2026): the strip's headings are h2 (were h3) — OFF and readStrip below
+const OFF = '[data-hg-section="feature-strip"] h2{inline-size:auto!important;max-inline-size:none!important;margin-inline:0!important} [data-hg-section="feature-strip"] h2>span{max-inline-size:none!important}'
 
 const readStrip = () => {
   const strip = document.querySelector('[data-hg-section="feature-strip"]'); if (!strip) return null
   // line count = the heading's height ÷ its line-height (WebKit's Range.getClientRects adds a rect for the block span, so counting rect
   // tops over-counts there)
   const lines = el => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight))
-  return { items: [...strip.querySelectorAll('[data-strip-icon]')].map(li => { const h = li.querySelector('h3'), c = li.querySelector('span'), svg = c.querySelector('svg'), sp = h.firstElementChild
+  return { items: [...strip.querySelectorAll('[data-strip-icon]')].map(li => { const h = li.querySelector('h2'), c = li.querySelector('span'), svg = c.querySelector('svg'), sp = h.firstElementChild
     const k = sp.cloneNode(true); Object.assign(k.style, { overflowWrap: 'normal', wordBreak: 'normal', position: 'absolute', width: sp.getBoundingClientRect().width + 'px', minWidth: '0', maxWidth: 'none' }); h.appendChild(k); const split = k.scrollWidth > Math.ceil(sp.getBoundingClientRect().width) + 1; k.remove()
     return { text: h.textContent, lines: lines(h), size: getComputedStyle(h).fontSize, weight: getComputedStyle(h).fontWeight, top: Math.round(li.getBoundingClientRect().top), split, circle: Math.round(c.getBoundingClientRect().width), icon: Math.round(svg.getBoundingClientRect().width), svg: svg.innerHTML, colW: li.getBoundingClientRect().width, hW: h.firstElementChild.getBoundingClientRect().width } }),
-    hscroll: document.documentElement.scrollWidth > innerWidth, stripRight: Math.max(...[...strip.querySelectorAll('h3 > span')].map(s => s.getBoundingClientRect().right)), stripLeft: Math.min(...[...strip.querySelectorAll('h3 > span')].map(s => s.getBoundingClientRect().left)) }
+    hscroll: document.documentElement.scrollWidth > innerWidth, stripRight: Math.max(...[...strip.querySelectorAll('h2 > span')].map(s => s.getBoundingClientRect().right)), stripLeft: Math.min(...[...strip.querySelectorAll('h2 > span')].map(s => s.getBoundingClientRect().left)) }
 }
 const readGoing = () => [...document.querySelectorAll('ol li')].filter(li => li.querySelector('[class*="number"]')).map(li => {
   const n = li.querySelector('[class*="number"]'), r = document.createRange(); r.selectNodeContents(n); const nb = r.getBoundingClientRect(), lb = li.getBoundingClientRect(), b = getComputedStyle(li, '::before')

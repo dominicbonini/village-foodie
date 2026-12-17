@@ -151,7 +151,7 @@ async function browserChecks() {
     return {
       dir: lcs.direction, vw: document.documentElement.clientWidth, contentL: lr.left + parseFloat(lcs.paddingLeft), contentR: lr.right - parseFloat(lcs.paddingRight), columns: lcs.gridTemplateColumns, colGap: parseFloat(lcs.columnGap),
       items: [...list.querySelectorAll('[data-strip-icon]')].map(li => {
-        const h = li.querySelector('h3'), p = li.querySelector('p'), c = li.querySelector('span'), hcs = getComputedStyle(h), pcs = getComputedStyle(p)
+        const h = li.querySelector('h2') /* a11y-1: h2 (were h3) */, p = li.querySelector('p'), c = li.querySelector('span'), hcs = getComputedStyle(h), pcs = getComputedStyle(p)
         const cr = c.getBoundingClientRect(), hr = h.getBoundingClientRect(), pr = p.getBoundingClientRect()
         return { icon: li.dataset.stripIcon || null, heading: n(h.textContent), headingColor: hcs.color, size: hcs.fontSize, weight: hcs.fontWeight, family: hcs.fontFamily.split(',')[0].replace(/"/g, ''),
           hyphens: hcs.hyphens, hLines: Math.round(hr.height / parseFloat(hcs.lineHeight)), top: Math.round(li.getBoundingClientRect().top), circle: Math.round(cr.width), iconX: cr.left + cr.width / 2,

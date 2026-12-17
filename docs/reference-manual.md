@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.0
+HatchGrab Engineering Reference Manual · V17.1
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.0**
+**Version 17.1**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.0, 16 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.1, 17 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -894,10 +894,11 @@ applied, by design — steps 1–2. Every other migration of batch-2 (`20261155`
       page (menu-import-pages-1 §7);
     - `scripts/_lp-site-chrome-1.cjs` and `landing-page-4-screens.cjs` still pin the deleted `hatchgrab-wordmark(-white).svg` as their
       "before" state (harness pins, not product code).
-101. **(V17.0) Lighthouse accessibility on /uk is 95, one below the old landing's 96** (release-17 §A.4): one audit, `heading-order` —
+101. ✅ **V17.1 (a11y-1, 17 Dec): DONE** — the strip's headings are `h2`; accessibility 97 on mobile and desktop, performance
+    unchanged, pixels identical (§48 'Feature strip', docs/a11y-1-report.md). ~~**(V17.0) Lighthouse accessibility on /uk is 95, one below the old landing's 96** (release-17 §A.4): one audit, `heading-order` —
     the feature strip's headings are `h3` straight after the hero's `h1`. Performance is better (mobile 79 → 85, desktop 98 → 99).
     The fix is `h2` in `FeatureStrip.tsx` plus the three harnesses that select the strip's `h3` (landing-page-2, -11 and -14 screens);
-    the page's `.hg-landing h2` element rules must then be checked pixel for pixel. Dominic's call.
+    the page's `.hg-landing h2` element rules must then be checked pixel for pixel. Dominic's call.~~
 102. **(V17.0) Harnesses that pin the old landing or the old frame** fail by design since release-17 — listed in
     docs/release-17-report.md §B.5. Re-pin them to the live arrangement (or `?s=hero:current,…` on the preview) when next touched.
 
@@ -1162,6 +1163,17 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.1 — 17 December 2026 — **THE FEATURE STRIP'S HEADINGS ARE H2: LIGHTHOUSE ACCESSIBILITY ON /uk 95 → 97, PIXELS AND PERFORMANCE UNCHANGED (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
+
+- **Source:** docs/a11y-1-report.md. Closes Open items 101 (release-17 flag 1).
+- **What changed:** `components/public/landing/FeatureStrip.tsx` — the four item headings `h3` → `h2` (same class, same words);
+  comments in `feature-strip.module.css`; the strip selectors in `scripts/landing-page-2, -9, -11, -12, -13, -14-screens.cjs`.
+- **Proved (GB):** Lighthouse 12.8.2 on production builds (`next start`, `/uk`): accessibility **95 → 97** on mobile (5 runs) and
+  desktop (3 runs), `heading-order` passes; performance medians unchanged (mobile 86 = 86, desktop 99 = 99). Pixels: 0 differing at
+  1440 and 390, strip and whole page, Chromium and WebKit; computed styles and boxes of the headings identical (§48 'Feature strip').
+- **Still failing (not touched, not heading-related):** `color-contrast` (orange buttons/pills and small grey text in the hero) and
+  `label-content-name-mismatch` (the country button's label) — the remaining accessibility points.
 
 ## V17.0 — 16 December 2026 — **THE NEW LANDING GOES LIVE TOGETHER WITH DELIVERY: THE LIVE LANDING IS BUILT FROM THE SECTION LIST (EVERY SECTION "NEW"), THE NEW HEADER, FOOTER AND LOOK ON EVERY MARKETING PAGE THE FRAME SERVES; DELIVERY IN ADD ORDER AND CHECKOUT FINISHED (DELIVERY-4 TO -7, THE PHONE-ORDER CHARGE); SINGLE DISHES IN DEAL SLOTS WITH "INCLUDED"; DISHES REORDERED BY DRAG AND FOLLOWED EVERYWHERE; ALL OF BATCH-2 COMMITTED (NOT PUSHED, NOT DEPLOYED; MIGRATIONS 20261170–20261174 RUN; 20261160–20261162 RUN AFTER THE DEPLOY)**
 
@@ -33502,7 +33514,8 @@ testimonial · pricing · closing panel · new footer. The old markup is in git 
   JSON-LD identical to the deployed `www.hatchgrab.com/uk` (share images differ only by brand-logo-2's `?v=4`); PostHog loads after idle.
 - **Lighthouse (production builds, `next start`, /uk, median of 3):** performance mobile **79 → 85**, desktop **98 → 99** (LCP mobile
   5.2 s → 4.2 s; CLS 0 both); best practices and SEO 100 both; **accessibility 96 → 95** — one audit, `heading-order` (the strip's
-  `h3` after the hero's `h1`; Open items 101).
+  `h3` after the hero's `h1`; Open items 101). **Fixed V17.1 (a11y-1):** the strip's headings are `h2` → accessibility **97**
+  (mobile and desktop), performance unchanged (median mobile 86 = 86, desktop 99 = 99).
 - **The new look on every frame page (Dominic Q3 B):** §48 'The "new look" switch' — ON in production.
 
 ### "See your menu live" — the phone camera over the chalkboard (V16.45 section; phone-camera version V16.50, standalone until V17.0, **live since V17.0**)
@@ -33720,6 +33733,14 @@ under the hero, on its cream with no band or borders. **The designer's four item
 **Why these four (Dominic):** generic claims ("set up in minutes", "paid upfront") blend in with every competitor; WhatsApp replies and
 social posts are concrete things a truck sees HatchGrab do. "Automate your social media" is kept on purpose because automatic posting is
 planned — when it ships, the line under it changes (Open items 75 (k)).
+
+**🔴 Headings are `h2` (V17.1, a11y-1, 17 Dec 2026).** The strip sits straight after the hero's `h1`, before the first section `h2`,
+so its item headings are `h2` — as `h3` they skipped a level (Lighthouse `heading-order`, accessibility 96 → 95 at V17.0). Same class
+(`.root .heading`), same pixels: the module's two-class rules set every property `.hg-landing h2` sets (font, size, weight, colour,
+letter-spacing, line-height, margin), proved 0 differing pixels at 1440 and 390 (Chromium and WebKit) and identical computed styles.
+The landing's heading order is now h1 (hero) → h2 × 4 (strip) → each section's h2 → its item h3s → the footer's column h2s. Harnesses
+select the strip's headings as `[data-strip-icon] > h2` (landing-page-2's section-title sizes exclude them). Keep them `h2` while the
+strip comes before the first section heading; if it ever moves below one, they go back to `h3`.
 
 **The Figma styling** (desktop; measured from the 1440 × 2 export, the rest matched by eye — Open items 81):
 

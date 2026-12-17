@@ -1,6 +1,7 @@
 /* components/public/landing/feature-strip.module.css — landing-ordering-1 (9 December 2026, docs/landing-ordering-1-report.md)
    The four-icon feature strip (FeatureStrip.tsx). Sizes as TOKENS for the Figma. 🔴 Scoped with two classes or more, so `.hg-landing`'s
-   element rules (`*`, `h3`, `section`) never win. Logical properties throughout. No animation. 
+   element rules (`*`, `h2`, `section`) never win (a11y-1, 17 Dec 2026: the headings are h2 — `.hg-landing h2` sets font, size, weight,
+   colour, letter-spacing, line-height and margin, every one of which `.root .heading` sets too). Logical properties throughout. No animation. 
    🔴 THE LANDING TYPE SCALE (Dominic, 9 Dec 2026 — landing-ordering-1): the hero's H1 is the ONLY display size; every other new section
    uses section title 46px (32px phones) · item title 22px (18px) · body 19px (16px) · eyebrow 13px (12px), letter-spaced 0.12em.
 */
@@ -34,13 +35,13 @@
 .root .heading { margin: 22px 0 0; font-family: var(--body, system-ui, sans-serif); font-size: var(--fs-heading); font-weight: var(--fs-heading-weight);
   line-height: var(--fs-heading-lh); letter-spacing: normal; color: var(--fs-heading-color); text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
 /* landing-page-14 (Dominic, 11 Dec 2026: "they should all be 2 rows" on desktop, the same on phones where necessary): a heading that
-   would fit on ONE line is made to break into two balanced lines, in every language, with no per-language widths. The h3 is sized to
+   would fit on ONE line is made to break into two balanced lines, in every language, with no per-language widths. The heading is sized to
    its one-line width W, capped by the column (max-content; the span's percentage max-width is cyclic there, so it counts as none); the
    span is then 2px narrower than that, so a heading with W ≤ the column cannot stay on one line and `text-wrap: balance` splits it
-   evenly ("Works on / any device", "WhatsApp / auto-replies", "No signal? / Keep serving"). The h3 may run 2px past the column (−1px
+   evenly ("Works on / any device", "WhatsApp / auto-replies", "No signal? / Keep serving"). The heading may run 2px past the column (−1px
    margins, so its fit-content width is min(W, column + 2px)), so a heading wider than its column still gets the FULL column width and
    wraps exactly as before — nothing goes from two lines to three (a plain column cap tipped pt-BR at 320 and Armenian at 1440 over).
-   Fit-content (not max-content) keeps the h3's MIN-content at its longest word, which the phone row below depends on; the span's
+   Fit-content (not max-content) keeps the heading's MIN-content at its longest word, which the phone row below depends on; the span's
    min-content floor keeps a single long word whole. */
 .root .heading { margin-inline: -1px; }
 .root .headingText { display: block; max-inline-size: calc(100% - 2px); min-inline-size: min-content; margin-inline: auto; }

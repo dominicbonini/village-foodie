@@ -66,7 +66,7 @@ function layout() {
   const widCard = qa('[class*="card"]', wid).find(c => /__card(\s|$)/.test(c.className))
   return {
     sw: document.documentElement.scrollWidth,
-    strip: { headings: stripItems.map(li => q('h3', li).textContent), line: cs(q('p', stripItems[0])).display === 'none' ? 'hidden' : cs(q('p', stripItems[0])).fontSize },
+    strip: { headings: stripItems.map(li => q('h2', li).textContent), line: cs(q('p', stripItems[0])).display === 'none' ? 'hidden' : cs(q('p', stripItems[0])).fontSize },
     widPad: widCard ? cs(widCard).paddingTop : null,
     gg: { bg: cs(gg).backgroundColor, steps: ggSteps.length, sameTop: new Set(ggSteps.map(li => Math.round(R(li).top))).size === 1,
       numberBeside: ggSteps.length ? R(q('[class*="number"]', ggSteps[0])).right <= R(q('h3', ggSteps[0])).left + 1 : false },
@@ -107,10 +107,10 @@ function colourAndType() {
   }
   const sizes = sel => [...document.querySelectorAll(sel)].map(el => getComputedStyle(el).fontSize)
   return { ORANGE, NAVY, strays: strays.slice(0, 20), strayCount: strays.length,
-    h2: [...new Set(sizes('.hg-brand h2'))], h3: [...new Set(sizes('.hg-brand h3'))],
+    h2: [...new Set(sizes('.hg-brand h2:not([data-strip-icon] > h2)'))], h3: [...new Set(sizes('.hg-brand h3'))],   // a11y-1 (17 Dec 2026): the strip's item headings are h2 — item titles, not section titles
     // landing-checks-refresh: item titles per section — More's card titles have their own size (landing-page-7: 16px; landing-page-8: 14.5px
     // on phones) and the feature strip's phone headings are 17px (landing-page-12); every other item title is on the 22 / 18 scale
-    h3By: Object.fromEntries([...document.querySelectorAll('.hg-brand')].map(sec => [sec.dataset.hgSection || sec.tagName, [...new Set([...sec.querySelectorAll('h3')].map(h => getComputedStyle(h).fontSize))]]).filter(([, v]) => v.length)),
+    h3By: Object.fromEntries([...document.querySelectorAll('.hg-brand')].map(sec => [sec.dataset.hgSection || sec.tagName, [...new Set([...sec.querySelectorAll('h3, [data-strip-icon] > h2')].map(h => getComputedStyle(h).fontSize))]]).filter(([, v]) => v.length)),
     eyebrows: [...new Set([...document.querySelectorAll('.hg-brand [class*="eyebrow"]')].map(e => `${getComputedStyle(e).fontSize} ${getComputedStyle(e).color}`))] }
 }
 

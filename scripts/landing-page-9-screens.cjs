@@ -54,7 +54,7 @@ function measure({ strip, order }) {
   const fam = e => cs(e).fontFamily
   const first = s => document.querySelector(s)
   const st = document.querySelector(strip)
-  const heads = [...st.querySelectorAll('h3')].map(h => { const s = cs(h); return { text: h.textContent.trim(), family: s.fontFamily, weight: +s.fontWeight, size: parseFloat(s.fontSize), ls: s.letterSpacing, lh: parseFloat(s.lineHeight) / parseFloat(s.fontSize) } })
+  const heads = [...st.querySelectorAll('h2') /* a11y-1 (17 Dec 2026): the strip's headings are h2 (were h3) */].map(h => { const s = cs(h); return { text: h.textContent.trim(), family: s.fontFamily, weight: +s.fontWeight, size: parseFloat(s.fontSize), ls: s.letterSpacing, lh: parseFloat(s.lineHeight) / parseFloat(s.fontSize) } })
   const lines = [...st.querySelectorAll('p')].map(p => { const s = cs(p); return { display: s.display, size: s.fontSize, color: s.color } })
   const more = first('[data-hg-section="more-built-in"] h3'), wid = first('[data-hg-section="what-it-does"] h3')
   const sec = document.querySelector(order), box = sec.querySelector('[data-photo]'), img = box && box.querySelector('img')
