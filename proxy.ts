@@ -235,6 +235,12 @@ export async function proxy(request: NextRequest) {
   // A BARE 404 FROM THE EDGE, like the custom-host one above.
   if (comparisonBlockedOnHost(host, pathname)) return new NextResponse('Not found', { status: 404 })
 
+  // ── site-accuracy-fixes (21 December 2026, docs/site-accuracy-fixes-report.md): EACH HOST'S SITEMAP ───────────────────────────────
+  // app/sitemap.ts is HatchGrab's, static (built ahead, no host read). Every other host's /sitemap.xml is Village Foodie's, served by
+  // app/sitemap-villagefoodie.xml — the split app/sitemap.ts made itself from the host before. A rewrite: the address stays /sitemap.xml.
+  if (pathname === '/sitemap.xml' && !isHatchGrab(host)) return NextResponse.rewrite(new URL('/sitemap-villagefoodie.xml', request.url))
+  if (pathname === '/sitemap-villagefoodie.xml' && isHatchGrab(host)) return new NextResponse('Not found', { status: 404 })
+
   const isVillageFoodie =
     host === 'villagefoodie.co.uk' ||
     host === 'www.villagefoodie.co.uk'

@@ -26,7 +26,8 @@ import { DemoCta } from '@/components/landing/DemoUpload'
 import { FaqDetails } from '@/components/faq/FaqDetails'   // faq-3: the FAQ markup, shared with the English landing pages
 import { resolveCountryAddress } from '@/lib/visitor-country'   // compare-cache-1: the address's country, no host read (proxy.ts has the host rule)
 import { resolveComparison, comparisonT, comparisonSuitsT, liveComparisonAlternates } from '@/lib/comparison-server'
-import { buildComparison, comparisonGraph, type Cell } from '@/lib/comparison'
+import { hreflangOf } from '@/lib/marketing-country'
+import { buildComparison, comparisonGraph, NO_CARD_FEE, type Cell } from '@/lib/comparison'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/comparison'
 import { StickyTableHead } from '@/components/StickyTableHead'   // compare-ux-1: the ONE sticky table header (shared with /features)
@@ -72,7 +73,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     alternates: {
       canonical: url,
       // compare-languages-1 §4: once live, hreflang names every live country's comparison page (this one included); never before.
-      ...(live ? { languages: { ...(await liveComparisonAlternates()), [r.input.settings.locale]: url } } : {}),
+      // site-accuracy-fixes: each page under its OWN code (hreflangOf) — this one always included, x-default the UK page.
+      ...(live ? { languages: { ...(await liveComparisonAlternates()), [hreflangOf(r.input.settings.locale, r.input.settings.countryCode)]: url } } : {}),
       types: { 'text/markdown': r.input.urls.md, 'application/json': r.input.urls.json },
     },
     openGraph: {
@@ -109,6 +111,8 @@ export default async function ComparisonPage({ params, searchParams }: { params:
   const verdict = (c: Cell) => {
     if (c.price && c.value === 'no') return <span className="cmp-v cmp-v-yes"><span aria-hidden="true">✓ </span>{t('cell.none')}</span>
     if (c.price && c.note && c.note.length <= 40) return <span className="cmp-v cmp-v-amt">{c.note}</span>
+    // site-accuracy-fixes: HatchGrab's card fee where customers pay at the truck — no figure, a plain "—" (not "doesn't say").
+    if (c.price && c.value === 'unknown' && c.text === NO_CARD_FEE) return <span className="cmp-v cmp-v-none">{NO_CARD_FEE}</span>
     // a feature that does not apply to the tool's kind (a market): "Doesn't apply" — not "—", which means their website doesn't say.
     // Which kind ("does not apply to a market") is the cell's note, behind its ⓘ.
     if (c.na) return <span className="cmp-v cmp-v-na">{t('cell.doesntApply')}</span>
@@ -288,7 +292,7 @@ export default async function ComparisonPage({ params, searchParams }: { params:
                   )}
                 </div>
               ))}
-              <p>{v.cardFee}</p>
+              {v.cardFee && <p>{v.cardFee}</p>}
               <p data-vat>{v.vat}</p>
             </section>
 

@@ -119,7 +119,7 @@ const sig = s => { const a = shape(parse(s, { ignoreTag: false })); return JSON.
   t('the JSON twin says its language is it-IT and carries the Italian words', js.language === 'it-IT' && js.method.includes(fr.method.prices), js.language)
   const sm = await R.sitemap({ status: 'admin', tables, enable: ['IT'] })
   const cmpUrls = sm.filter(e => /\/(vergleich|confronto)\//.test(e.url))
-  t('the sitemap lists the two live comparison pages, each with the whole live hreflang set', cmpUrls.length === 2 && cmpUrls.every(e => Object.keys(e.alternates?.languages ?? {}).sort().join() === 'de-DE,it-IT'), cmpUrls.map(e => [e.url, e.alternates]))
+  t('the sitemap lists the two live comparison pages, with no alternates (RE-PINNED site-accuracy-fixes: the hreflang set is in each page\'s <head> only)', cmpUrls.length === 2 && cmpUrls.every(e => !e.alternates), cmpUrls.map(e => [e.url, e.alternates]))
   const offTables = { ...tables, comparison_publish: [tables.comparison_publish[0]] }
   const off = await R.page({ status: 'admin', tables: offTables, params: FRP, enable: ['IT'] })
   const sm2 = await R.sitemap({ status: 'admin', tables: offTables, enable: ['IT'] })

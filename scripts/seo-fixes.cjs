@@ -203,10 +203,16 @@ export function permanentRedirect(to) { const e = new Error('redirect'); e.to = 
 
   // ══ 7 ════════════════════════════════════════════════════════════════════════════════════════════════════════════
   head('7 · S5 — the sitemap')
-  const SM = await ctx.bundle('seo-sitemap', "export { default } from '@/app/sitemap'", STUB)
+  // ⚠️ RE-PINNED (site-accuracy-fixes, 21 December 2026): Village Foodie's sitemap is its own route now (proxy.ts rewrites /sitemap.xml
+  // there on every host that is not HatchGrab; app/sitemap.ts is HatchGrab-only and static).
+  const SM = await ctx.bundle('seo-sitemap', "export { default } from '@/app/sitemap'\nexport { GET as vfGET } from '@/app/sitemap-villagefoodie.xml/route'", STUB)
   const smOn = await ctx.withReq({ host: HG, rows: ctx.ROWS.on(), tables: tablesAt() }, async () => SM.default())
   const smOff = await ctx.withReq({ host: HG, rows: ctx.ROWS.off(), tables: tablesAt() }, async () => SM.default())
-  const smVf = await ctx.withReq({ host: VF, rows: ctx.ROWS.off(), tables: tablesAt() }, async () => SM.default())
+  const smVf = await ctx.withReq({ host: VF, rows: ctx.ROWS.off(), tables: tablesAt() }, async () => {
+    const xml = await SM.vfGET().text()
+    return [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<changefreq>([^<]+)<\/changefreq>\s*<priority>([^<]+)<\/priority>\s*<\/url>/g)]
+      .map(m => ({ url: m[1], changeFrequency: m[2], priority: Number(m[3]) })).concat(/<lastmod>/.test(xml) ? [{ lastmod: true }] : [])
+  })
   const urls = s => s.map(e => e.url)
   t(`HatchGrab (US off): /uk, /uk/features, /privacy, /terms, /country-terms, /contact${AP.LANDED ? ', /about (about-page)' : ''}`, JSON.stringify(urls(smOff)) === JSON.stringify(['/uk', '/uk/features', '/privacy', '/terms', '/country-terms', '/contact', ...(AP.LANDED ? ['/about'] : [])].map(p => 'https://www.hatchgrab.com' + p)), urls(smOff))
   t('US on: /us and /us/features join', urls(smOn).includes('https://www.hatchgrab.com/us') && urls(smOn).includes('https://www.hatchgrab.com/us/features'))
@@ -225,7 +231,11 @@ export function permanentRedirect(to) { const e = new Error('redirect'); e.to = 
   t(`legal lastmod = the document's own "Last updated" (${lp})`, iso(smOff.find(e => e.url.endsWith('/privacy')).lastModified).startsWith(lpIso), [iso(smOff.find(e => e.url.endsWith('/privacy')).lastModified), lpIso])
   t('/contact has no lastmod (no content date exists) rather than request time', !('lastModified' in smOff.find(e => e.url.endsWith('/contact'))))
   t('no lastmod is the request time', smOn.every(e => !e.lastModified || iso(e.lastModified) !== new Date().toISOString()))
-  t('country pages carry xhtml alternates — the same set as their <head> (US on: en-GB, en-US, x-default)', JSON.stringify(ukE.alternates?.languages) === JSON.stringify({ 'en-GB': 'https://www.hatchgrab.com/uk', 'en-US': 'https://www.hatchgrab.com/us', 'x-default': 'https://www.hatchgrab.com/' }), ukE.alternates)
+  // ⚠️ RE-PINNED (site-accuracy-fixes, 21 December 2026): the hreflang sets are in each page's <head> only — the sitemap carries none
+  // (one source; it had made the sitemap 9.4 MB and 204 seconds). The head's set is proven by scripts/site-accuracy-fixes.cjs.
+  t('country pages carry NO xhtml alternates in the sitemap (their <head> holds the set; site-accuracy-fixes)', !!ukE && smOn.every(e => !e.alternates), ukE.alternates)
+  t('Village Foodie: proxy.ts rewrites /sitemap.xml on any host that is not HatchGrab to /sitemap-villagefoodie.xml',
+    /if \(pathname === '\/sitemap\.xml' && !isHatchGrab\(host\)\) return NextResponse\.rewrite\(new URL\('\/sitemap-villagefoodie\.xml', request\.url\)\)/.test(read('proxy.ts')))
   // ⚠️ RE-PINNED (compare-tidy F2, 20 October 2026): the VF sitemap also lists its self-canonical /contact (no lastmod).
   t('Village Foodie: its root and its /contact, on the www host (= its og:url host), no lastmod', JSON.stringify(smVf) === JSON.stringify([{ url: 'https://www.villagefoodie.co.uk/', changeFrequency: 'daily', priority: 1 }, { url: 'https://www.villagefoodie.co.uk/contact', changeFrequency: 'yearly', priority: 0.3 }]), smVf)
 

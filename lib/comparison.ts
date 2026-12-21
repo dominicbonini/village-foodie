@@ -81,6 +81,28 @@ export interface ComparisonInput {
   copy?: CountryCopy | null
 }
 
+/** site-accuracy-fixes (Dominic, 21 December 2026): HatchGrab's own source for a comparison row in a country — the delivery row is the
+ *  plan switch ('plan:delivery': "Yes, from Pro") where the country offers delivery (CountrySettings.deliveryOffered), else the row's own
+ *  source. Every other row is unchanged. */
+export function ourSourceFor<F extends Pick<ComparisonFeature, 'hatchgrabSource'> & { key?: string }>(f: F, deliveryOffered: boolean): F {
+  return f.key === 'delivery' && deliveryOffered ? { ...f, hatchgrabSource: 'plan:delivery' } : f
+}
+
+/** site-accuracy-fixes (21 December 2026): what a pay-at-truck country's card-fee cell shows — no figure, as the brief asks ("—"). */
+export const NO_CARD_FEE = '—'
+
+/** site-accuracy-fixes: faq.costA WITHOUT its Stripe sentence, from the translation itself, so no new wording. In every language
+ *  costA is "{plans}" + that language's full stop (., 。, ।, ։, ።, ۔, or none in Thai) + the Stripe sentence; this keeps the plans
+ *  and the full stop. */
+export function plansSentence(t: ComparisonT, plans: string): string {
+  const P = '\uE000', C = '\uE001'
+  const whole = t('faq.costA', { plans: P, cardFee: C })
+  const at = whole.indexOf(P)
+  if (at !== 0) return plans
+  const stop = /^[^\s\p{L}\p{N}]*/u.exec(whole.slice(P.length))?.[0] ?? ''
+  return plans + (stop.includes(C) ? '' : stop)
+}
+
 /** compare-suits-fix-2 (Dominic, 26 Nov 2026; docs/compare-suits-fix-2-report.md): the per-country words of "Which system suits whom?".
  *  fitOff hides the guide (every non-English country until a native speaker has checked its words); deliveryApps are named in the
  *  "Delivery apps" card (no rates anywhere); payMethodsMissing fills the online-payment line; collectWord is collection or pickup. */
@@ -201,7 +223,7 @@ const minDate = (ds: (string | null | undefined)[]) => ds.filter((d): d is strin
 
 /** compare-suits-fix-2: the guide for one country, or null when it is hidden — pure (the page, the .md twin and
  *  scripts/compare-suits-fix-2.cjs all use it). */
-export function buildFit(o: { settings: Parameters<typeof offersOnlineCardPayments>[0] & Pick<CountrySettings, 'locale'>; country: string; copy: CountryCopy | null; rivals: Fit['rivals'] }, t: ComparisonT): Fit | null {
+export function buildFit(o: { settings: Parameters<typeof offersOnlineCardPayments>[0] & Pick<CountrySettings, 'locale' | 'deliveryOffered'>; country: string; copy: CountryCopy | null; rivals: Fit['rivals'] }, t: ComparisonT): Fit | null {
   const { settings, country, copy } = o
   const fitShown = copy ? !copy.fitOff : /^en(-|$)/i.test(settings.locale)
   if (!fitShown) return null
@@ -213,7 +235,9 @@ export function buildFit(o: { settings: Parameters<typeof offersOnlineCardPaymen
     suits: [t('fit.suits.places'), t('fit.suits.ahead', { collect }), t('fit.suits.limit'), t('fit.suits.contract')],
     mayNot: t('fit.mayNot'),
     // The payment line follows the one answer to "can a truck here take online card payments?" (country_billing.payment_model).
-    notSuits: [t('fit.notSuit.delivery', { collect }), offersOnlineCardPayments(settings)
+    // site-accuracy-fixes: "HatchGrab is for collection only" only where the country does not offer delivery (deliveryOffered — the
+    // same check as the table's delivery row); where it does, the table says "Yes, from Pro" and this line is left out.
+    notSuits: [...(settings.deliveryOffered === true ? [] : [t('fit.notSuit.delivery', { collect })]), offersOnlineCardPayments(settings)
       ? t('fit.notSuit.payOnline', { methods: copy?.payMethodsMissing?.trim() || 'PayPal', collectVerb })
       : t('fit.notSuit.payAtTruck', { country, collectVerb })],
     rivals: o.rivals,
@@ -305,6 +329,11 @@ export function buildComparison(input: ComparisonInput, t: ComparisonT, opts: Vi
   }
 
   // ── HatchGrab's cells ──
+  // site-accuracy-fixes (Dominic, 21 December 2026): DELIVERY IS LIVE ON PRO AND UNLIMITED. Where the country offers it — the ONE check
+  // every delivery surface uses (settings.deliveryOffered: delivery_available AND the address lookup ready; the United Kingdom now, every
+  // other country once the Google key is in) — HatchGrab's delivery answer is the plan switch ("Yes, from Pro", cell.fromPlan: the
+  // words every language already has), never the row's "No, collection only". Elsewhere the row's own answer stands, which is true there.
+  const ourSourceOf = <F extends Pick<ComparisonFeature, 'hatchgrabSource'> & { key?: string }>(f: F): F => ourSourceFor(f, settings.deliveryOffered === true)
   const ourSource = (f: ComparisonFeature) => (f.groupKey === 'price_contract' ? `${urls.home}#pricing` : urls.features)
   const ourBase = (): string => {
     if (!offers.length) return t('table.unknown')
@@ -329,14 +358,18 @@ export function buildComparison(input: ComparisonInput, t: ComparisonT, opts: Vi
       // compare-ux-1: the plan prices and fees are `price` cells — the page shows the amount itself as the short value.
       case 'monthly': return { ...cell(offers.length ? 'yes' : 'unknown', offers.length ? ourBase() : null, src, input.today), price: true }
       case 'perorder': return { ...cell(offers.length ? (offers.every(o => o.shape === 'noFee') ? 'no' : 'yes') : 'unknown', offers.length ? ourOrderFee() : null, src, input.today), price: true }
-      case 'cardfee': return { ...cell('yes', t('cell.perCardPayment', { fee: cardFeeOnlineLabel(settings) }), src, input.today), price: true }
+      // site-accuracy-fixes (21 December 2026): where HatchGrab takes no card payments online (pay at the truck) there is no card fee
+      // to quote — "—", never "0% + MVR 0 per card payment".
+      case 'cardfee': return offersOnlineCardPayments(settings)
+        ? { ...cell('yes', t('cell.perCardPayment', { fee: cardFeeOnlineLabel(settings) }), src, input.today), price: true }
+        : { text: NO_CARD_FEE, value: 'unknown', word: NO_CARD_FEE, note: null, source: src, checkedOn: input.today, price: true }
       case 'term': return cell('no', null, src, input.today)    // no minimum contract (faq.termA)
       case 'setup': return { ...cell('no', null, src, input.today), price: true }   // plan_prices has no set-up fee (confirmed 29 Oct)
       case 'trial_months': return trialMonths ? cell('yes', t('cell.trial', { months: trialMonths }), src, input.today) : cell('no', null, src, input.today)
     }
   }
   const ourCell = (f: ComparisonFeature): Cell => {
-    const a = ourAnswer(f, { catalog, appFlags: { ios: flags.iosApp, android: flags.androidApp }, charges: input.charges })
+    const a = ourAnswer(ourSourceOf(f), { catalog, appFlags: { ios: flags.iosApp, android: flags.androidApp }, charges: input.charges })
     if (a.note?.kind === 'price') return ourPrice(a.note.price, f)
     const note = !a.note ? null
       : a.note.kind === 'plans' ? (a.note.message ? t('cell.fromPlanNote', { plan: a.note.plans[0], note: t(`features.${f.key}.ours`) }) : t('cell.fromPlan', { plan: a.note.plans[0] }))
@@ -431,7 +464,7 @@ export function buildComparison(input: ComparisonInput, t: ComparisonT, opts: Vi
   // partial, prices, app flags, a plan switch every plan has) · on fewer plans · on none (a "No") · coming soon last; the
   // group's own sort_order kept inside a tier.
   const featureOf = new Map(shownFeatures.map(f => [f.key, f]))
-  const groups: RowGroup[] = FEATURE_GROUPS.map(g => ({ key: g, label: t(`featureGroups.${g}`), rows: byAvailability(rows.filter(r => r.group === g), r => comparisonAvailability(featureOf.get(r.key)?.hatchgrabSource ?? ''), catalog, offers) })).filter(g => g.rows.length)
+  const groups: RowGroup[] = FEATURE_GROUPS.map(g => ({ key: g, label: t(`featureGroups.${g}`), rows: byAvailability(rows.filter(r => r.group === g), r => { const f = featureOf.get(r.key); return comparisonAvailability(f ? ourSourceOf(f).hatchgrabSource : '') }, catalog, offers) })).filter(g => g.rows.length)
   const explained = rows.map(r => ({ key: r.key, label: r.label, explain: r.explain })).filter(e => e.explain)
 
   // ── costs ──
@@ -451,7 +484,9 @@ export function buildComparison(input: ComparisonInput, t: ComparisonT, opts: Vi
     if (fee.value === 'yes' && fee.text) bits.push(fee.text)
     costs.push({ tool: col.name, us: false, lines: [t('costs.rivalPlan', { plan: p.planName, price: bits.join(', ') })], source: p.sourceUrl, checkedOn: p.checkedOn, unverified: !col.planVerified })
   }
-  const cardFee = t('costs.cardFee', { cardFee: cardFeeOnlineLabel(settings), country })
+  // site-accuracy-fixes: the Stripe sentence only where customers pay by card online; empty (not shown) where they pay at the truck.
+  const onlineCards = offersOnlineCardPayments(settings)
+  const cardFee = onlineCards ? t('costs.cardFee', { cardFee: cardFeeOnlineLabel(settings), country }) : ''
   const vat = t('costs.vat', { country })
 
   // ── fit ── compare-suits-fix-2 (Dominic, 26 Nov 2026): the country's own guide. Shown when its comparison_country_copy row says so
@@ -462,14 +497,17 @@ export function buildComparison(input: ComparisonInput, t: ComparisonT, opts: Vi
     rivals: columns.filter(c => !c.us && c.chooseWhen).map(c => ({ name: t('fit.rival', { name: c.name }), text: c.chooseWhen!, unverified: !c.entryVerified })) }, t)
 
   // ── FAQ (the cost answer from plan_prices and the trial from the plans) ──
-  const costA = t('faq.costA', { plans: offers.map(ourLine).join('; '), cardFee: cardFeeOnlineLabel(settings) })
+  const costA = onlineCards ? t('faq.costA', { plans: offers.map(ourLine).join('; '), cardFee: cardFeeOnlineLabel(settings) })
+    : plansSentence(t, offers.map(ourLine).join('; '))
   const faq = [
     { q: t('faq.whatQ'), a: t('faq.whatA') },
     { q: t('faq.costQ', { country }), a: trialMonths ? `${costA} ${t('faq.costTrial', { months: trialMonths })}` : costA },
     { q: t('faq.termQ'), a: t('faq.termA') },
     { q: t('faq.locationsQ'), a: t('faq.locationsA') },
     { q: t('faq.capacityQ'), a: t('faq.capacityA') },
-    { q: t('faq.tseQ'), a: t('faq.tseA') },
+    // site-accuracy-fixes (Dominic, 21 December 2026): the TSE question is Germany's alone (the KassenSichV) — not Austria's,
+    // Switzerland's or Liechtenstein's, and not any English page's. Left out of the list, it is out of the FAQPage JSON-LD too.
+    ...(settings.countryCode === 'DE' ? [{ q: t('faq.tseQ'), a: t('faq.tseA') }] : []),
     { q: t('faq.paymentsQ'), a: t('faq.paymentsA') },
   ]
 
@@ -482,7 +520,7 @@ export function buildComparison(input: ComparisonInput, t: ComparisonT, opts: Vi
 
   // ── the go-live checklist (admins) — every text the page can show is scanned for a placeholder ──
   const texts = [
-    ...rows.flatMap(r => [r.label, r.explain, ...r.cells.map(c => c.text)]), ...costs.flatMap(c => c.lines), cardFee, vat,
+    ...rows.flatMap(r => [r.label, r.explain, ...r.cells.map(c => c.text)]), ...costs.flatMap(c => c.lines), ...(cardFee ? [cardFee] : []), vat,
     ...(fit ? [...fit.suits, ...fit.notSuits, ...fit.rivals.map(r => r.text), fit.delivery.title, fit.delivery.body] : []),
     ...faq.flatMap(f => [f.q, f.a]), t('meta.title'), t('meta.description'), t('h1'),
   ]
@@ -508,7 +546,7 @@ export function buildComparison(input: ComparisonInput, t: ComparisonT, opts: Vi
       columns.forEach((col, i) => { if (col.us) return; const c = r.cells[i]
         cells[col.key] = { state: c.state ?? 'unknown', source: c.source, checkedOn: c.checkedOn, quote: c.quote ?? null, pages: c.pages ?? null, helpCentre: c.helpCentre ?? null } })
       // A price row's "yes" is the price itself — never a known yes or no about a feature.
-      const ours = f.groupKey === 'price_contract' ? { value: 'unknown' as const, fromPlan: null, soon: false } : ourState(f)
+      const ours = f.groupKey === 'price_contract' ? { value: 'unknown' as const, fromPlan: null, soon: false } : ourState(ourSourceOf(f))
       return { key: f.key, label: r.label, group: f.groupKey, neverStrength: f.neverCompetitorStrength === true, ours, cells }
     }
     const features = rows.map(feature)
@@ -640,7 +678,7 @@ export function comparisonMarkdown(v: ComparisonView, input: ComparisonInput, t:
     for (const l of c.lines) out.push(`- ${c.us ? '' : `${c.tool} – `}${l}`)
     if (c.source) out.push(`  - ${t('costs.source')}: ${c.source}${c.checkedOn ? ` (${t('costs.checked', { date: c.checkedOn })})` : ''}`)
   }
-  out.push('', v.cardFee, '', v.vat, '')
+  out.push('', ...(v.cardFee ? [v.cardFee, ''] : []), v.vat, '')
   // compare-suits-fix-2: the guide only where the page shows it (never for a fit_off country).
   if (v.fit) {
     out.push(`## ${t('fit.title')}`, '', `**${v.fit.ours}**`, '', ...v.fit.suits.map(l => `- ${l}`), '', `**${v.fit.mayNot}**`, '', ...v.fit.notSuits.map(l => `- ${l}`), '')
@@ -678,7 +716,7 @@ export function comparisonJson(v: ComparisonView, input: ComparisonInput, t: Com
     })),
     explained: v.explained.map(e => ({ feature: e.label, meaning: e.explain })),
     costs: v.costs.map(c => ({ tool: c.tool, lines: c.lines, source: c.source, checked: c.checkedOn })),
-    cardFees: v.cardFee,
+    ...(v.cardFee ? { cardFees: v.cardFee } : {}),   // site-accuracy-fixes: none where customers pay at the truck
     vat: v.vat,
     faq: v.faq.map(f => ({ question: f.q, answer: f.a })),
     method: [t('method.checked', { date: v.checkedLabel }), t('method.prices'), t('method.meaning'), t('method.vendor'), t('method.review'), ...(v.suitsWords?.method ?? [])],

@@ -137,8 +137,8 @@ const ROWS = { ieOn: () => [LP1E.GB(), LP1E.US_ON(), IE(true)], ieOff: () => [LP
   const sitemap = async rows => run(rows, async () => { SM.__c?.(); return SM.default() })
   const smOn = await sitemap(ROWS.ieOn())
   const ieEntry = smOn.find(e => e.url === 'https://www.hatchgrab.com/ie')
-  t('sitemap (IE on): /ie and /ie/features listed, each with en-GB / en-US / en-IE / x-default alternates',
-    !!ieEntry && smOn.some(e => e.url === 'https://www.hatchgrab.com/ie/features') && sameSet(ieEntry.alternates?.languages, want), ieEntry)
+  t('sitemap (IE on): /ie and /ie/features listed, with no alternates (RE-PINNED site-accuracy-fixes: the set is in each page\'s <head> only)',
+    !!ieEntry && smOn.some(e => e.url === 'https://www.hatchgrab.com/ie/features') && !ieEntry.alternates, ieEntry)
 
   // ══ 3 ════════════════════════════════════════════════════════════════════════════════════════════════════════════
   head('3 · IRELAND OFF — /uk and /us carry no trace of it')

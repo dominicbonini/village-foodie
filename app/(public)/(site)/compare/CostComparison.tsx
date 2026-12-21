@@ -36,7 +36,7 @@ import type { PlanCatalog } from '@/lib/plans'
 import { offerPlans, offerTrialMonths, cheapestAt, type OfferPlan, type FeeShape } from '@/lib/plan-offer'
 import type { CountrySettings } from '@/lib/country-settings-types'
 import { toMajor, formatMajor, formatWholeAmount, smallFeeLabel, minorDigits, roundsToZero, feeLabel, pctLabel, minorUnitSign, type MoneyFormat } from '@/lib/money-format'
-import { planMoneyFormatOf } from '@/lib/country-settings-types'
+import { planMoneyFormatOf, offersOnlineCardPayments } from '@/lib/country-settings-types'
 import { contactHref } from '@/lib/contact-topics'
 // Language Phase 1e: every word on this page is in messages (`compare`), read in the locale the PAGE passes in — the
 // visitor's country (app/compare/page.tsx, or the /uk and /us routes). Nothing here resolves a country itself.
@@ -266,6 +266,10 @@ export default function CostComparison({ settings, catalog, locale, freeMonthsOv
   // Card processing as one phrase ("1.5% + 20p", "2.9% + 30¢") and the overage rate ("0.99%") — lib/money-format's
   // own labels, so the coin ("p" / "¢") comes from its table and is never typed here.
   const cardFee = feeLabel({ pct: CARD_PCT, fixedMinor: CARD_PENCE }, fmt)
+  // site-accuracy-fixes (21 December 2026): where customers pay at the truck (no online card payments) there is no card fee to name —
+  // the page never shows "0% + WST 0": the two card notes and the Stripe inset are left out, and the small print is the one sentence
+  // that names no figure (smallPrint.no).
+  const cards = offersOnlineCardPayments(settings)
   const gbp = (n: number, dp = 0) => gbpIn(fmt, n, dp)
   const money = (n: number) => moneyIn(fmt, n)
   const isRealSaving = (n: number) => isRealSavingIn(fmt, n)
@@ -768,7 +772,7 @@ export default function CostComparison({ settings, catalog, locale, freeMonthsOv
                 ⚠️ THE TWO GATES DIFFER ON PURPOSE. Mode 1 needs `feePct > CARD_PCT` or there is no
                 subtraction worth narrating. Mode 2 has no such precondition — any non-zero rate has an
                 all-in total — so it is gated on the inputs being non-zero instead. */}
-            {feeMode === 'inclusive' && feePct > CARD_PCT && (
+            {cards && feeMode === 'inclusive' && feePct > CARD_PCT && (
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
                 {t.rich('fee.inclusiveNote', {
                   fee: cardFee, pct: pctFixed(fmt, m.theirPct, 1, 1),
@@ -778,7 +782,7 @@ export default function CostComparison({ settings, catalog, locale, freeMonthsOv
             )}
             {/* ⚠️ The all-in per-order figure is a coin amount through smallFeeLabel ("40p", "50¢"); from one whole
                 unit up it is written as money ("£1.20" where the old typed suffix printed "120p"). */}
-            {feeMode === 'ontop' && (feePct > 0 || feePence > 0) && (
+            {cards && feeMode === 'ontop' && (feePct > 0 || feePence > 0) && (
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
                 {t.rich('fee.onTopNote', {
                   fee: cardFee, pct: pctFixed(fmt, feePct + CARD_PCT, 1, 1), fixed: smallFeeLabel(feePence + CARD_PENCE, fmt),
@@ -954,7 +958,7 @@ export default function CostComparison({ settings, catalog, locale, freeMonthsOv
                     ⚠️ THE SECOND SENTENCE IS THE POINT OF SHOWING IT AT ALL: an operator comparing this
                     against "nothing" needs to know the fee is not new money, it is the money they already
                     pay at the window. */}
-                <div className="mt-4 rounded-xl px-4 py-3" style={{ backgroundColor: '#F8FAFC' }}>
+                {cards && <div className="mt-4 rounded-xl px-4 py-3" style={{ backgroundColor: '#F8FAFC' }}>
                   <div className="flex items-baseline justify-between gap-3 text-xs">
                     <span className="text-slate-500">
                       {t('breakdown.card', { fee: cardFee })}
@@ -963,7 +967,7 @@ export default function CostComparison({ settings, catalog, locale, freeMonthsOv
                       ~{money(fleet > 1 ? m.cardPerTruck * fleet : m.cardPerTruck)}
                     </span>
                   </div>
-                </div>
+                </div>}
               </div>
             </>
             ) : !rateTyped ? (
@@ -1374,7 +1378,7 @@ export default function CostComparison({ settings, catalog, locale, freeMonthsOv
             ⚠️ WHAT IT KEEPS is the only two things that are still true on this path — the average-order
             assumption the order COUNT is derived from, and that card processing is payable to Stripe
             whichever way they take the money. */}
-        {noSystem ? (
+        {noSystem || !cards ? (
           <p className="mt-5 text-xs leading-relaxed text-slate-500">
             {t('smallPrint.no', { aov: gbp(AOV) })}
           </p>

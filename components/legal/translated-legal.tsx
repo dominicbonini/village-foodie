@@ -14,7 +14,7 @@ import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 import { isHatchGrabHost } from '@/lib/brand'
-import { COUNTRY_PATH_SEGMENTS, countryOfSegment, countryPagePath, HATCHGRAB_ORIGIN } from '@/lib/marketing-country'
+import { COUNTRY_PATH_SEGMENTS, countryOfSegment, countryPagePath, HATCHGRAB_ORIGIN, hreflangOf } from '@/lib/marketing-country'
 import { listCountrySettingsCached } from '@/lib/country-settings'
 import { LEGAL_DOC_PATH, legalBaseOf, legalPath, type LegalDoc } from '@/lib/legal'
 import { legalDocumentSource } from '@/lib/legal-documents'
@@ -49,8 +49,8 @@ const DESCRIPTION = { privacy: 'meta.privacyDescription', terms: 'meta.termsDesc
 //   • a translation is listed only where its page actually serves one: the country is in COUNTRY_PATH_SEGMENTS, its row exists
 //     and is switched on, its language is not English (legalBaseOf), and the document has a translation file
 //     (legalDocumentSource …translatedInto). These are the same tests that make legalPlace / legalPage redirect to the English page.
-//   • one entry per locale. A later country with the same locale replaces an earlier one, the rule countryPageAlternates
-//     (lib/marketing-meta.ts) uses for the country pages.
+//   • one entry per COUNTRY, under its own code (site-accuracy-fixes, 21 December 2026: hreflangOf — fr-YT → /yt/privacy, fr-FR →
+//     /fr/privacy). Before, one entry per locale: a later country with the same locale replaced an earlier one.
 //   • en-GB and x-default → the English (governing) document.
 // ⚠️ If the country list cannot be read, the cluster is the English page alone. The translated pages redirect to it then anyway.
 /** A legal document's full hreflang set: locale → absolute address. */
@@ -62,7 +62,7 @@ export async function legalLanguages(doc: LegalDoc): Promise<Record<string, stri
     if (!row.enabled || !COUNTRY_PATH_SEGMENTS[row.countryCode]) continue
     const locale = localeOfCountry(row)
     if (!legalBaseOf(locale) || !legalDocumentSource(doc, { country: row.countryCode, locale }).translatedInto) continue
-    languages[locale] = HATCHGRAB_ORIGIN + legalPath(doc, { country: row.countryCode, locale })
+    languages[hreflangOf(locale, row.countryCode)] = HATCHGRAB_ORIGIN + legalPath(doc, { country: row.countryCode, locale })   // site-accuracy-fixes: its own code
   }
   languages['x-default'] = english
   return languages

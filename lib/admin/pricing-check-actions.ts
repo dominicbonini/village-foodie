@@ -71,6 +71,10 @@ export interface PricingStore {
   featureChecks?(code: string): Promise<Row[]>
   /** compare-suits-1: pending feature findings for a country (or every country) — their competitor and `found`. */
   pendingFeatureFindings?(code: string): Promise<Row[]>
+  /** site-accuracy-fixes (21 December 2026): the same two reads for EVERY country at once — a run over every live comparison page
+   *  (the sitemap, /llms.txt) filters them per country instead of reading the ~7,800 shared ('' country) rows again for each. */
+  allFeatureChecks?(): Promise<Row[]>
+  allPendingFeatureFindings?(): Promise<Row[]>
 }
 
 export type ActionResult<T> = { ok: true; data: T } | { ok: false; status: number; error: string }

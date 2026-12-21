@@ -150,19 +150,26 @@ export async function faqPage(settings: CountrySettings): Promise<FaqPageData | 
 /** perf-1: a country's FAQ page for the shared cache — by its code and locale only (its settings are read from the country list).
  *  Strict: a failed read THROWS (never kept), as does a country the list doesn't hold. */
 export async function computeFaqPage(code: string, locale: string): Promise<FaqPageData | null> {
+  const { countries, rows, w } = await strictFaqInputs()
+  const settings = countries.find(c => c.countryCode === code && c.locale === locale)
+  if (!settings) throw new Error(`[faq] ${code} (${locale}) is not in the country list`)
+  return resolveFaqPage(settings, rows, w)
+}
+
+/** Everything resolveFaqPage needs, for computeFaqPage and computeFaqCountries (site-accuracy-fixes: one function, so the two cannot
+ *  differ). */
+async function strictFaqInputs(): Promise<{ countries: CountrySettings[]; rows: Published; w: FaqWorld }> {
   // 🔴 EVERY input read STRICTLY (each throws on a failed read): through published()/world() a failure would come back as a degraded
   // answer (no translations, every comparison switch off) and the resolved page would be cached with it (proved by scripts/perf-1-local.cjs §5).
   const [mc, fc] = await Promise.all([import('@/lib/marketing-cache'), import('@/lib/faq/public-cache')])
   // faq-email-1: the mail aliases for {email}, read strictly too (a failure throws, so a page saying hello@ by mistake is never kept).
   const [countries, rows, catalog, flags, aliases] = await Promise.all([mc.marketingCountryList(), fc.marketingFaqRows(), mc.marketingPlanCatalog(), mc.marketingComparisonEntries(), readMailAliases()])
-  const settings = countries.find(c => c.countryCode === code && c.locale === locale)
-  if (!settings) throw new Error(`[faq] ${code} (${locale}) is not in the country list`)
   const byCode = new Map(flags)
   const w: FaqWorld = {
     catalog, aliases,
     countries: countries.filter(c => c.enabled).map(c => { const f = byCode.get(c.countryCode); return { settings: c, apps: !!f?.iosApp && !!f?.androidApp } }),
   }
-  return resolveFaqPage(settings, rows, w)
+  return { countries, rows, w }
 }
 
 /** The page itself from the rows and the world — the same lines as before perf-1, moved, so both reads share them. */
@@ -231,11 +238,13 @@ export async function faqCountries(): Promise<{ code: string; locale: string; up
 
 /** perf-1: the same list for the shared cache. Strict: a failed read of the countries or of any country's FAQ THROWS (never kept). */
 export async function computeFaqCountries(): Promise<{ code: string; locale: string; updatedAt: string | null }[]> {
-  const [{ marketingCountryList }, { marketingFaqPage }] = await Promise.all([import('@/lib/marketing-cache'), import('@/lib/faq/public-cache')])
-  const all = await marketingCountryList()
+  // site-accuracy-fixes (21 December 2026): the inputs read ONCE and every country resolved from them — the same answer computeFaqPage
+  // gives each country (the same reads, the same resolveFaqPage), without 210 reads of the mail aliases one country after another (the
+  // sitemap waited a minute on them).
+  const { countries, rows, w } = await strictFaqInputs()
   const out: { code: string; locale: string; updatedAt: string | null }[] = []
-  for (const c of all.filter(x => x.enabled && countryPagePath(x.countryCode, 'faq'))) {
-    const page = await marketingFaqPage(c.countryCode, c.locale)
+  for (const c of countries.filter(x => x.enabled && countryPagePath(x.countryCode, 'faq'))) {
+    const page = resolveFaqPage(c, rows, w)
     if (page) out.push({ code: c.countryCode, locale: c.locale, updatedAt: page.updatedAt })
   }
   return out

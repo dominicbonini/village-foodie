@@ -6,7 +6,7 @@
 // ⛔ scripts/cwv-2.cjs recomputes both lists from the filesystem and fails if a route or a public file is added without its name here.
 export const ONE_SEGMENT_ROUTES: readonly string[] = ['1ng7n4p5omux2gdk9kqvwz', 'about', 'admin', 'app', 'compare', 'contact', 'country-terms', 'dashboard',
   'domain', 'faq', 'features', 'forgot-password', 'hire', 'landing', 'llms.txt', 'login', 'manage', 'privacy', 'reset-password', 'robots.txt', 'setup',
-  'signup', 'sitemap.xml', 'terms', 'trucks', 'verify-email']
+  'signup', 'sitemap-villagefoodie.xml', 'sitemap.xml', 'terms', 'trucks', 'verify-email']
 export const PUBLIC_TOP_FILES: readonly string[] = ['07509b28087e749402ef79858216bd5a.txt', 'apple-touch-icon.png', 'favicon.ico', 'file.svg', 'globe.svg',
   'gusto-logo.png', 'manifest.json', 'next.svg', 'offline.html', 'og.image.png', 'sw.js', 'vercel.svg', 'window.svg']
 

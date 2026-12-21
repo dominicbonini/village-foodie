@@ -205,8 +205,8 @@ const ROWS = { on: () => [LP1E.GB(), LP1E.US_ON(), AU(true), NZ(true)], off: () 
   const sitemap = async rows => run(rows, async () => { SM.__c?.(); return SM.default() })
   const smOn = await sitemap(ROWS.on())
   const auEntry = smOn.find(e => e.url === 'https://www.hatchgrab.com/au')
-  t('sitemap (on): /au, /au/features, /nz, /nz/features listed, each with the five alternates',
-    !!auEntry && ['au', 'au/features', 'nz', 'nz/features'].every(p => smOn.some(e => e.url === `https://www.hatchgrab.com/${p}`)) && sameSet(auEntry.alternates?.languages, want), auEntry)
+  t('sitemap (on): /au, /au/features, /nz, /nz/features listed, with no alternates (RE-PINNED site-accuracy-fixes: the set is in each page\'s <head> only)',
+    !!auEntry && ['au', 'au/features', 'nz', 'nz/features'].every(p => smOn.some(e => e.url === `https://www.hatchgrab.com/${p}`)) && !auEntry.alternates, auEntry)
 
   // ══ 3 ════════════════════════════════════════════════════════════════════════════════════════════════════════════
   head('3 · AUSTRALIA AND NEW ZEALAND OFF — /uk and /us carry no trace of them')

@@ -95,6 +95,16 @@ export type MarketingPage = 'landing' | 'features' | 'compare' | 'faq'
  *  metadataBase now is). */
 export const HATCHGRAB_ORIGIN = 'https://www.hatchgrab.com'
 
+/**
+ * site-accuracy-fixes (21 December 2026, docs/site-accuracy-fixes-report.md): A COUNTRY PAGE'S hreflang CODE — the language of the
+ * country's locale and the page's OWN country: ('en-AU', 'WS') → 'en-WS', ('en-GB', 'MV') → 'en-MV', ('en-GB', 'GB') → 'en-GB',
+ * ('de-AT', 'AT') → 'de-AT'. 🔴 NEVER KEY hreflang BY THE LOCALE ITSELF: many countries share one (13 use en-AU, 12 en-GB), and a
+ * set keyed by locale kept only the last country of each, so en-AU named /vu and /au was in no set at all.
+ */
+export function hreflangOf(locale: string, countryCode: string): string {
+  return `${String(locale).split('-')[0].toLowerCase()}-${upper(countryCode)}`
+}
+
 /** The router (x-default) address of each page — what the page was served at before country addresses. */
 export const ROUTER_PATH: Readonly<Record<MarketingPage, string>> = { landing: '/', features: '/features', compare: '/compare', faq: '/faq' }
 

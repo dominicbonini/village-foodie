@@ -254,6 +254,22 @@ export const servicePricingStore: PricingStore = {
       if ((data ?? []).length < 1000) return out
     }
   },
+  // site-accuracy-fixes: every country's rows at once (the same columns and order as featureChecks).
+  async allFeatureChecks() {
+    const s = await db()
+    const { data, error } = await pageAll((a, z) => s.from('competitor_feature_checks').select('competitor_id, feature_key, country_code, checked_on, pages_checked')
+      .order('competitor_id').order('feature_key').order('country_code').range(a, z))
+    if (error) { if (tableMissing(error) || missingColumn(error)) return []; fail('read feature checks', error) }
+    return data
+  },
+  // site-accuracy-fixes: every country's pending feature findings at once (the same columns as pendingFeatureFindings).
+  async allPendingFeatureFindings() {
+    const s = await db()
+    const { data, error } = await pageAll((a, z) => s.from('competitor_check_findings').select('competitor_id, country_code, found')
+      .eq('field', 'feature').eq('review_status', 'pending').order('id').range(a, z))
+    if (error) { if (tableMissing(error)) return []; fail('read pending findings', error) }
+    return data
+  },
   // compare-suits-1: the feature findings still waiting for review in a country — an answer with one is never shown as "not listed".
   async pendingFeatureFindings(code) {
     const s = await db()

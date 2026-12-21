@@ -197,7 +197,7 @@ const SEG = Object.fromEntries([...read('lib/marketing-country.ts').matchAll(/\b
   t(`hreflang reciprocal: /uk and all ${ON.length} new pages list the same ${Object.keys(want).length} alternates (the live six, x-default and ${ON.length} new)`,
     [uk, ...Object.values(pages)].every(p => sorted(langsOf(p.meta)) === sorted(want)), { uk: langsOf(uk.meta) })
   const sm = await R.sitemap(rowsOn)
-  t(`sitemap: every new page listed with its own locale among the alternates`, ON.every(cc => sm.some(e => e.url === `https://www.hatchgrab.com/${SEG[cc]}` && e.alternates?.languages?.[rowsOn.find(r => r.countryCode === cc).locale] === `https://www.hatchgrab.com/${SEG[cc]}`)))
+  t(`sitemap: every new page listed, with no alternates (RE-PINNED site-accuracy-fixes: the hreflang set is in each page\'s <head> only)`, ON.every(cc => sm.some(e => e.url === `https://www.hatchgrab.com/${SEG[cc]}` && !e.alternates)))
   // switched off (the live state today)
   const offPages = await Promise.all(ON.map(cc => R.page('landing', SEG[cc], rowsOff)))
   const smOff = await R.sitemap(rowsOff)

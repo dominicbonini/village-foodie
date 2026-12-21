@@ -262,7 +262,7 @@ const UNLIMITED_ONLY = ['BR', 'MX', 'MY', 'SG', 'TH']
     t(`hreflang reciprocal: /uk and the ${BUILT.length} new pages list the same ${Object.keys(wantAlt).length} alternates, every new locale among them`,
       BUILT.every(L => wantAlt[L.locale] === `/${SEG[L.cc]}`) && Object.values(pages).every(p => sorted(langsOf(p.meta)) === sorted(wantAlt)), { uk: wantAlt })
     const sm = await RR.sitemap(rowsOn)
-    t('sitemap: every new page listed with its own locale among the alternates', ON.every(cc => sm.some(e => e.url === `https://www.hatchgrab.com/${SEG[cc]}` && e.alternates?.languages?.[rowsOn.find(r => r.countryCode === cc).locale] === `https://www.hatchgrab.com/${SEG[cc]}`)))
+    t('sitemap: every new page listed, with no alternates (RE-PINNED site-accuracy-fixes: the hreflang set is in each page\'s <head> only)', ON.every(cc => sm.some(e => e.url === `https://www.hatchgrab.com/${SEG[cc]}` && !e.alternates)))
     const llms = await RR.llms(rowsOn)
     t('/llms.txt: each new country listed; the free-trial sentence names Unlimited for the five, Pay as you go for the rest',
       BUILT.every(L => llms.includes(`/${SEG[L.cc]}`)) && (!BUILT.some(L => UNLIMITED_ONLY.includes(L.cc)) || /a truck moves to Unlimited\./.test(llms)) && /moves to Pay as you go/.test(llms), llms.slice(llms.indexOf('## Free trial'), llms.indexOf('## Free trial') + 500))

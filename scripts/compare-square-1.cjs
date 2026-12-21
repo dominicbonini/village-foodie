@@ -91,7 +91,9 @@ const read = f => fs.readFileSync(path.join(REPO, f), 'utf8')
   t('competitorOut maps food_truck_class A → "A", B → "B", null → null', L.competitorOut({ id: 'x', food_truck_class: 'A' }).foodTruckClass === 'A' && L.competitorOut({ id: 'x', food_truck_class: 'B' }).foodTruckClass === 'B' && L.competitorOut({ id: 'x', food_truck_class: null }).foodTruckClass === null)
   t('the competitors select includes food_truck_class', L.COLUMNS.competitors.split(', ').includes('food_truck_class'))
   t('the publish store (Postgres) selects COLUMNS.competitors and the run maps them through competitorOut', /select \$\{COLUMNS\.competitors\} from public\.competitors/.test(read('lib/comparison-publish-store-pg.ts')) && /competitors\.map\(competitorOut\)/.test(read('lib/comparison-publish-run.ts')))
-  const added = f => { try { return execSync(`git diff ${BASE} -- ${f}`, { cwd: REPO }).toString().split('\n').filter(l => /^[+-][^+-]/.test(l)) } catch { return ['error'] } }
+  // ⚠️ RE-PINNED (site-accuracy-fixes, 21 December 2026): compare-square-1's own commits only (BASE → c2387f92), like the app/components
+  // check below — site-accuracy-fixes later added two reads to the store interface in lib/admin/pricing-check-actions.ts, on purpose.
+  const added = f => { try { return execSync(`git diff ${BASE} c2387f92 -- ${f}`, { cwd: REPO }).toString().split('\n').filter(l => /^[+-][^+-]/.test(l)) } catch { return ['error'] } }
   const a1 = added('lib/pricing-check.ts'), a2 = added('lib/admin/pricing-check-actions.ts')
   t('lib/pricing-check.ts: only added lines — the foodTruckClass field and its comment', a1.length > 0 && a1.every(l => l.startsWith('+')) && a1.filter(l => !/^\+\s*(\/\*\*|\*)/.test(l)).every(l => /foodTruckClass\?: 'A' \| 'B' \| null/.test(l)), a1)
   t('lib/admin/pricing-check-actions.ts: only added lines — the column-map entry and its comment', a2.length > 0 && a2.every(l => l.startsWith('+')) && a2.filter(l => !/^\+\s*\/\//.test(l)).every(l => /foodTruckClass: \{ col: 'food_truck_class', kind: \{ oneOf: \['A', 'B'\], nullable: true \} \}/.test(l)), a2)

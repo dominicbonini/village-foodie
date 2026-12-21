@@ -18,7 +18,7 @@ import { localizePlans } from '@/lib/plan-names'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/comparison'
 import '@/lib/i18n/catalog/comparisonSuits'   // compare-suits-1: "Which suits your food truck?" (every language base)
-import { COUNTRY_PATH_SEGMENTS, HATCHGRAB_ORIGIN, countryPagePath } from '@/lib/marketing-country'
+import { COUNTRY_PATH_SEGMENTS, HATCHGRAB_ORIGIN, countryPagePath, hreflangOf } from '@/lib/marketing-country'
 import { servicePricingStore } from '@/lib/admin/pricing-check-store'
 import { competitorOut, planOut, entryOut } from '@/lib/admin/pricing-check-actions'
 import { buildComparison, type ComparisonFlags, type ComparisonInput, type ComparisonT, type CountryCopy } from '@/lib/comparison'
@@ -60,28 +60,57 @@ export function comparisonPath(code: string, locale: string): string | null {
   return `/${seg}/${t('path.section')}/${t('path.slug')}`
 }
 
-/** compare-languages-1 §4: the hreflang set of the comparison pages — every LIVE country's page, its locale → its address (absolute).
- *  Each country's page is that country's version of the same page (its own competitors, prices and language). Never throws. */
+/** compare-languages-1 §4: the hreflang set of the comparison pages — every LIVE country's page under ITS OWN code → its address
+ *  (absolute). Each country's page is that country's version of the same page (its own competitors, prices and language).
+ *  site-accuracy-fixes (21 December 2026): keyed by hreflangOf (the language + the page's own country: en-GB → /uk, en-MV → /mv,
+ *  en-GU → /gu, de-AT → /at), never by the shared locale — which kept only the last country of each (en-GB named /je on most pages,
+ *  en-US named /gu). x-default → the United Kingdom's page (English, the language of the router pages' x-default) while it is live.
+ *  Never throws. */
 export async function liveComparisonAlternates(): Promise<Record<string, string>> {
   const out: Record<string, string> = {}
   try {
     for (const code of await liveComparisonCodes()) {
       const s = await getCountrySettings(code)
       const p = comparisonPath(code, s.locale)
-      if (p) out[s.locale] = HATCHGRAB_ORIGIN + p
+      if (p) out[hreflangOf(s.locale, code)] = HATCHGRAB_ORIGIN + p
     }
+    const gb = out[hreflangOf('en-GB', 'GB')]
+    if (gb) out['x-default'] = gb
   } catch (e) { console.error('[comparison] the hreflang set could not be read:', e instanceof Error ? e.message : e) }
   return out
 }
 
 /** The comparison data: competitors, their plans and the country's entries. Never throws — a failed read is an empty
  *  page (HatchGrab alone), logged. */
-async function comparisonData(code: string): Promise<{ competitors: Competitor[]; plans: CompetitorPlan[]; entries: ComparisonEntry[]; features: ComparisonFeature[]; values: FeatureValueRow[]
+/** The four whole-table reads every country's comparison data starts from (competitors and plans, entries, the feature list, the
+ *  answers). site-accuracy-fixes (21 December 2026): read ONCE for a run over every live country (liveComparisonPages — the sitemap and
+ *  /llms.txt), where each country used to read all four again (94 countries × 4 whole tables). */
+function comparisonGlobals() {
+  return Promise.all([servicePricingStore.listAll(), servicePricingStore.listEntries(),
+    servicePricingStore.features?.() ?? Promise.resolve(null), servicePricingStore.featureValues?.() ?? Promise.resolve([])])
+}
+type ComparisonGlobals = ReturnType<typeof comparisonGlobals>
+/** site-accuracy-fixes: every country's feature checks and pending feature findings, read once for a run over every live page; each
+ *  country takes its own rows (a check for it or for every country, ''; a finding for it or for none, null) — exactly what the
+ *  per-country reads select. Null when the store has no such read (each country then reads its own). */
+type CountryRowsReader = { checks: (code: string) => Promise<Row[]>; pending: (code: string) => Promise<Row[]> }
+type Row = Record<string, unknown>
+function countryRowsOnce(): CountryRowsReader | undefined {
+  const st = servicePricingStore
+  if (!st.allFeatureChecks || !st.allPendingFeatureFindings) return undefined
+  const checks = st.allFeatureChecks(), pending = st.allPendingFeatureFindings()
+  checks.catch(() => { /* each country's comparisonData reports it */ }); pending.catch(() => {})
+  return {
+    checks: async code => (await checks).filter(r => r.country_code === code || r.country_code === ''),
+    pending: async code => (await pending).filter(r => r.country_code === code || r.country_code === null || r.country_code === undefined),
+  }
+}
+
+async function comparisonData(code: string, globals?: ComparisonGlobals, rowsOnce?: CountryRowsReader): Promise<{ competitors: Competitor[]; plans: CompetitorPlan[]; entries: ComparisonEntry[]; features: ComparisonFeature[]; values: FeatureValueRow[]
   featureChecks: FeatureCheckRow[]; pendingFindings: { competitorId: string; featureKey: string; countryCode: string | null }[]; benchmarks: Benchmark[] }> {
   try {
     // comparison-features-1: the master list (the file's until the importer has seeded the table) and the answers.
-    const [all, entries, featureRows, valueRows] = await Promise.all([servicePricingStore.listAll(), servicePricingStore.listEntries(),
-      servicePricingStore.features?.() ?? Promise.resolve(null), servicePricingStore.featureValues?.() ?? Promise.resolve([])])
+    const [all, entries, featureRows, valueRows] = await (globals ?? comparisonGlobals())
     // competitor-check-1: a competitor that is not counted (a candidate, closed, not relevant) is never on a page.
     // global-players-1: except that a 'pos' competitor's entry (added automatically, unverified) reaches the page data so an
     // ADMIN sees it — lib/comparison.ts still shows it publicly only once it is counted AND verified.
@@ -91,8 +120,8 @@ async function comparisonData(code: string): Promise<{ competitors: Competitor[]
     // compare-suits-1: the pages each feature's last check read, the feature findings waiting for review (never "not listed"),
     // and the benchmarks the price answers use. Each read is tolerant: a failure is logged and the page goes on without it.
     const [checkRows, pendingRows] = await Promise.all([
-      (servicePricingStore.featureChecks?.(code) ?? Promise.resolve([])).catch(e => { console.error('[comparison] feature checks:', e instanceof Error ? e.message : e); return [] }),
-      (servicePricingStore.pendingFeatureFindings?.(code) ?? Promise.resolve([])).catch(e => { console.error('[comparison] pending findings:', e instanceof Error ? e.message : e); return [] }),
+      ((rowsOnce ? rowsOnce.checks(code) : servicePricingStore.featureChecks?.(code)) ?? Promise.resolve([])).catch(e => { console.error('[comparison] feature checks:', e instanceof Error ? e.message : e); return [] }),
+      ((rowsOnce ? rowsOnce.pending(code) : servicePricingStore.pendingFeatureFindings?.(code)) ?? Promise.resolve([])).catch(e => { console.error('[comparison] pending findings:', e instanceof Error ? e.message : e); return [] }),
     ])
     const featureChecks = checkRows.map(featureCheckOut).filter(c => ids.has(c.competitorId))
     const pendingFindings = pendingRows.map(r => ({ competitorId: String(r.competitor_id), countryCode: typeof r.country_code === 'string' ? r.country_code : null,
@@ -128,12 +157,12 @@ async function countryCopy(code: string): Promise<CountryCopy | null> {
 }
 
 /** Everything lib/comparison.ts needs for one country, or null when the country has no comparison address. */
-export async function comparisonPage(code: string, flags?: ComparisonFlags): Promise<ComparisonInput | null> {
+export async function comparisonPage(code: string, flags?: ComparisonFlags, globals?: ComparisonGlobals, rowsOnce?: CountryRowsReader): Promise<ComparisonInput | null> {
   const key = code.toUpperCase()
   const settings = await getCountrySettings(key)
   const path = comparisonPath(key, settings.locale)
   if (!path) return null
-  const [catalog, data, f, copy] = await Promise.all([getPlanCatalog(), comparisonData(key), flags ? Promise.resolve(flags) : comparisonFlagsOf(key), countryCopy(key)])
+  const [catalog, data, f, copy] = await Promise.all([getPlanCatalog(), comparisonData(key, globals, rowsOnce), flags ? Promise.resolve(flags) : comparisonFlagsOf(key), countryCopy(key)])
   const page = HATCHGRAB_ORIGIN + path
   let countryName = settings.name
   countryName = regionNameIn(settings.locale, key) ?? settings.name   // world-countries-5: Serbian in Latin script (lib/region-name.ts)
@@ -219,15 +248,28 @@ export async function comparisonFooter(code: string, locale: string): Promise<im
  *  shows (lib/comparison.ts, public view). Never throws — a page that cannot be built is left out and logged. */
 export async function liveComparisonPages(): Promise<(import('@/lib/llms-text').LlmsComparison & { code: string; locale: string })[]> {
   const out: (import('@/lib/llms-text').LlmsComparison & { code: string; locale: string })[] = []
-  for (const code of await liveComparisonCodes()) {
-    try {
-      const input = await comparisonPage(code)
-      if (!input) continue
-      const v = buildComparison(input, comparisonT(input.settings.locale), { admin: false, publicView: true })
-      let language = input.settings.locale
-      try { language = new Intl.DisplayNames(['en'], { type: 'language' }).of(input.settings.locale.split('-')[0]) ?? language } catch { /* the code */ }
-      out.push({ code, locale: input.settings.locale, country: input.settings.name, language, url: input.urls.page, md: input.urls.md, json: input.urls.json, checked: v.checkedOn })
-    } catch (e) { console.error(`[comparison] ${code} left out of the sitemap and llms.txt:`, e instanceof Error ? e.message : e) }
+  const codes = await liveComparisonCodes()
+  const globals = codes.length ? comparisonGlobals() : undefined   // site-accuracy-fixes: the whole-table reads once for every country
+  globals?.catch(() => { /* each country's comparisonData reports it */ })
+  const rowsOnce = codes.length ? countryRowsOnce() : undefined
+  // site-accuracy-fixes: six countries at a time (each still makes its own three small reads), not one after another — the sitemap
+  // waited over a minute on 94 in a row. The list keeps the live list's order.
+  const built: (typeof out[number] | null)[] = new Array(codes.length).fill(null)
+  let next = 0
+  const worker = async () => {
+    for (let i = next++; i < codes.length; i = next++) {
+      const code = codes[i]
+      try {
+        const input = await comparisonPage(code, undefined, globals, rowsOnce)
+        if (!input) continue
+        const v = buildComparison(input, comparisonT(input.settings.locale), { admin: false, publicView: true })
+        let language = input.settings.locale
+        try { language = new Intl.DisplayNames(['en'], { type: 'language' }).of(input.settings.locale.split('-')[0]) ?? language } catch { /* the code */ }
+        built[i] = { code, locale: input.settings.locale, country: input.settings.name, language, url: input.urls.page, md: input.urls.md, json: input.urls.json, checked: v.checkedOn }
+      } catch (e) { console.error(`[comparison] ${code} left out of the sitemap and llms.txt:`, e instanceof Error ? e.message : e) }
+    }
   }
+  await Promise.all(Array.from({ length: Math.min(6, codes.length) }, worker))
+  for (const b of built) if (b) out.push(b)
   return out
 }

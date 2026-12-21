@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.3
+HatchGrab Engineering Reference Manual · V17.4
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.3**
+**Version 17.4**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.3, 17 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.4, 21 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -898,8 +898,10 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     the screen is hidden. Mockup / measurement first; offline order protection stays on every plan.
 97. ~~**Delivery** (asked for by Pizza Pasta Mondo On Tour) — **being designed in a separate workstream; mockups come first, nothing is
     built.**~~ ✅ **Built V16.54** (delivery-1, -1b, -1c, -2, -3; not deployed). Live in GB with this deploy; other countries once the
-    Google key is added (AFTER DOMINIC DEPLOYS steps 8–9). The comparison row `delivery` stays "No, collection only" until Dominic
-    changes it after go-live.
+    Google key is added (AFTER DOMINIC DEPLOYS steps 8–9). ~~The comparison row `delivery` stays "No, collection only" until Dominic
+    changes it after go-live.~~ **V17.4 (site-accuracy-fixes):** the comparison pages now follow the one delivery check — where
+    `deliveryOffered` is true HatchGrab's delivery answer is "Yes, from Pro" and the guide's "HatchGrab is for collection only" line is
+    left out; elsewhere the row's own "No, collection only" stands (true there). Other countries switch with the Google key, no edit.
 98. **plan-features-1's live tests and screenshots** — step 2 of "AFTER DOMINIC DEPLOYS batch-2": Pay as you go, Pro, trial and
     just-ended-trial test trucks; printing (the Printing card in a Capacitor-stubbed page; real printing needs a device) and branded QR
     on each; a branded code printed before the downgrade scanned after it; pricing / features / plan table (desktop + phone rows) for
@@ -1184,6 +1186,28 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.4 — 21 December 2026 — **SITE ACCURACY AND INDEXING: hreflang KEYED BY EACH PAGE'S OWN COUNTRY; A STATIC SITEMAP (204 s → MILLISECONDS); NO "0% + 0" CARD FEE WHERE CUSTOMERS PAY AT THE TRUCK; THE TSE QUESTION ON GERMANY'S COMPARISON PAGE ONLY; DELIVERY ON THE COMPARISON PAGES FOLLOWS THE DELIVERY CHECK (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
+
+- **Source:** docs/site-accuracy-fixes-report.md (the fixes for docs/gemini-claims-check-report.md).
+- **hreflang (§48):** every set names each country under **its language + its own country** — `hreflangOf(locale, code)` in
+  `lib/marketing-country.ts`: /uk = en-GB, /au = en-AU, /mv = en-MV, /ws = en-WS, /at = de-AT. ⛔ **Never key a set by the locale:**
+  13 countries share en-AU and 12 en-GB, and a locale-keyed set kept only the last (en-AU → /vu; /au in no set). Used by
+  `countryPageAlternates` (landing, /features, /faq, /compare), `liveComparisonAlternates` (+ x-default → the UK comparison page) and
+  `legalLanguages`. **The sets are in each page's `<head>` only; the sitemap carries none** (one source; ~3 KB gzipped per page).
+- **Sitemap:** `app/sitemap.ts` is HatchGrab-only and **static** (`revalidate` 1 day + the marketing tags), built by
+  `lib/sitemap-hatchgrab.ts`; `proxy.ts` rewrites `/sitemap.xml` on every other host to `app/sitemap-villagefoodie.xml` (Village
+  Foodie's two URLs). Building it: three plan-date reads in all, the FAQ inputs once (`lib/faq/public.ts strictFaqInputs`), and the
+  comparison pages from shared reads, six at a time (`liveComparisonPages`; the store's `allFeatureChecks` / `allPendingFeatureFindings`).
+- **Card fees where customers pay at the truck (`offersOnlineCardPayments` false):** the comparison table's HatchGrab card-fee cell is
+  "—" (`NO_CARD_FEE`), the card-processor sentence is left out, and the FAQ's cost answer is the plans alone (`plansSentence` — cut from
+  each language's own `faq.costA`, no new words); `/compare` leaves out its two card notes and the card-processing inset, and its small
+  print is `smallPrint.no`. The landing, /features, the FAQ, the plans PDF and /llms.txt were already gated.
+- **TSE:** `faq.tseQ` / `tseA` only on Germany's page (page, FAQPage JSON-LD, twins). The "Certified till for tax rules (TSE, …)" table
+  row is a feature row and is unchanged.
+- **Delivery:** `ourSourceFor` (lib/comparison.ts) — see Open items 97.
+- **Ticket printing:** already Pro and Unlimited only on the landing (since 20261160); no change.
+- **Harness:** `scripts/site-accuracy-fixes.cjs` (new, listed).
 
 ## V17.3 — 17 December 2026 — **BATCH-2 DEPLOYED: MAIN = `f9c711fa`, PRODUCTION READY 09:19 GMT; MIGRATIONS 20261160–20261162 APPLIED AFTER THE DEPLOY; PRODUCTION SMOKE CHECKS 20/20**
 

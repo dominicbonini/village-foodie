@@ -82,7 +82,7 @@ const at = (o, k) => k.split('.').reduce((x, p) => (x == null ? undefined : x[p]
   t('the plans PDF: French words, 29 € / 69 €, <html lang="fr-FR">', has(pdfTx, '29 €', '69 €', 'Illimité') && /<html lang="fr-FR"/.test(pdf), pdfTx.slice(0, 300))
   const sm = await R.sitemap(frOn)
   const frEntry = sm.find(e => e.url === 'https://www.hatchgrab.com/fr')
-  t('sitemap: /fr and /fr/features listed, /fr with fr-FR among its alternates', !!frEntry && sm.some(e => e.url === 'https://www.hatchgrab.com/fr/features') && frEntry.alternates?.languages?.['fr-FR'] === 'https://www.hatchgrab.com/fr', frEntry)
+  t('sitemap: /fr and /fr/features listed, with no alternates (RE-PINNED site-accuracy-fixes: the hreflang set is in each page\'s <head> only)', !!frEntry && sm.some(e => e.url === 'https://www.hatchgrab.com/fr/features') && !frEntry.alternates, frEntry)
   const llms = await R.llms(frOn)
   t('/llms.txt: a France (EUR) section with Pro and Illimité/Unlimited prices', /### France \(EUR\)/.test(llms) && /€29|29 €/.test(llms), llms.slice(llms.indexOf('### France'), llms.indexOf('### France') + 300))
 

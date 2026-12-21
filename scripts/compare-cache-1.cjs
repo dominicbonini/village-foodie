@@ -226,7 +226,9 @@ const PAGE = 'app/(public)/[country]/[section]/[slug]/page.tsx', TWIN = 'app/api
     t('…nothing refreshed when the save fails (an entry that is gone, 404) or the caller is not an admin (404)', gone.status === 404 && anonP.status === 404 && !gone.refreshed.length && !anonP.refreshed.length, [gone, anonP])
   }
   t('pricing-copy-4\'s rule holds: lib/comparison.ts names no paymentModel — buildFit takes the helper\'s own parameter type (offersOnlineCardPayments)',
-    !/paymentModel/.test(read('lib/comparison.ts')) && /settings: Parameters<typeof offersOnlineCardPayments>\[0\] & Pick<CountrySettings, 'locale'>/.test(read('lib/comparison.ts')))
+    // ⚠️ RE-PINNED (site-accuracy-fixes, 21 December 2026): buildFit also takes 'deliveryOffered' (the guide's delivery line follows the
+    // delivery check); the rule pinned here — no paymentModel named, the helper's own parameter type — is unchanged.
+    !/paymentModel/.test(read('lib/comparison.ts')) && /settings: Parameters<typeof offersOnlineCardPayments>\[0\] & Pick<CountrySettings, 'locale' \| 'deliveryOffered'>/.test(read('lib/comparison.ts')))
   t('both screens\' saves call the same refresh as Admin › Countries (revalidateComparison, lib/comparison-server.ts)',
     /revalidateComparison\(\[code as string\], 'admin\/billing country model'\)/.test(read('app/api/admin/billing/route.ts')) && /revalidateComparison\(codes, `admin\/pricing-check \$\{String\(body\.action\)\}`\)/.test(read('app/api/admin/pricing-check/route.ts')))
 

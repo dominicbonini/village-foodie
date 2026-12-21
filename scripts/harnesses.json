@@ -270,7 +270,8 @@
     "deals-1.cjs",
     "delivery-6.cjs",
     "delivery-7.cjs",
-    "menu-order-1.cjs"
+    "menu-order-1.cjs",
+    "site-accuracy-fixes.cjs"
   ],
   "excluded": {
     "$comment": "Every other scripts/*.cjs file, with the reason it is NOT in the list above. The runner checks this covers the directory.",

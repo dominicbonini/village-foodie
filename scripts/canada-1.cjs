@@ -75,7 +75,7 @@ const code = f => read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/
   t('the plans PDF: $39 / $99, the line once in the small print, "in Canada", no CA$', has(pdfTx, '$39', '$99', 'in Canada') && pdf.split('Prices in Canadian dollars (CAD)').length === 2 && !/CA\$\d/.test(pdfTx))
   const sm = await R.sitemap(caOn)
   const caEntry = sm.find(e => e.url === 'https://www.hatchgrab.com/ca')
-  t('sitemap: /ca and /ca/features listed, /ca with en-CA among its alternates', !!caEntry && sm.some(e => e.url === 'https://www.hatchgrab.com/ca/features') && caEntry.alternates?.languages?.['en-CA'] === 'https://www.hatchgrab.com/ca', caEntry)
+  t('sitemap: /ca and /ca/features listed, with no alternates (RE-PINNED site-accuracy-fixes: the hreflang set is in each page\'s <head> only)', !!caEntry && sm.some(e => e.url === 'https://www.hatchgrab.com/ca/features') && !caEntry.alternates, caEntry)
   const llms = await R.llms(caOn)
   t('/llms.txt: "### Canada (CAD)", Pro CA$39 and Unlimited CA$99 — the international form, as Admin', has(llms, '### Canada (CAD)', 'Pro: CA$39 per truck per month', 'Unlimited: CA$99 per truck per month'), llms.slice(llms.indexOf('### Canada'), llms.indexOf('### Canada') + 300))
 
