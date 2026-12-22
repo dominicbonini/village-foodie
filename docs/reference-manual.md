@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.6
+HatchGrab Engineering Reference Manual · V17.7
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.6**
+**Version 17.7**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.6, 22 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.7, 22 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -943,6 +943,18 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     key ('Zettle'). A later rename is one update to `display_name`, then revalidate the marketing pages. Recheck the lists now and then (a brand leaving a country is the risk).
 108. **(V17.6) The three search pages' own words:** when they change, move `SOLUTION_PAGES_UPDATED` (lib/solution-pages.ts) — their
     sitemap lastmod never goes below it.
+109. **(V17.7, repeat-events) Regular pitches ship with the next deploy** — migration `20261180` is already run (the table and three
+    nullable columns; nothing reads them in the deployed code). After the deploy: the daily cron `/api/cron/regular-pitches` (02:20 UTC,
+    `CRON_SECRET` as the other crons) appears in Vercel › Crons; run it once by hand as an admin and expect `{"pitches":0,"made":0}`
+    until an operator adds a pitch with no end date. On a test truck only: add a regular pitch, check the Events tags and the pill.
+110. **(V17.7) Native checks of the regular-pitch words** (translated by agents, 22 Dec): fi "vakiopaikka" sits close to "Vakio"
+    (Standard); hu's short weekday names from Intl are one letter ("K"); ka/hy's word for "week" is also a weekday's name; sr/mk use
+    "sedmica"/"седмица"; it/pt/el monthly rules read "{day} of the Nth week". Ask a native speaker before marketing in those languages.
+111. **(V17.7) Discovery feed: dates are capped per truck (100), not 200 across all trucks** (Q2 = A). The filters (active, hidden,
+    excluded, the site's show column, the Village Foodie country) are in the query. Watch the map and listing after the deploy.
+112. **(V17.7) Ended regular pitches stay listed** (faded, "Ended …", no buttons) — there is no delete. 24+ ended "RP …" test pitches
+    sit on test-truck from the repeat-events runs; harmless. A pitch stopped while a later date has orders still shows "Until <end>" with
+    "Next: <that date>" and both buttons (Stop then removes nothing) — a wording tidy-up, if wanted.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1153,6 +1165,54 @@ WhatsApp).
 Staff-facing words say **"Log in"**, never "Sign in" (`scripts/app-fixes-2.cjs` enforces it). Nepali keeps its own log-in word,
 which matches its own log-in button.
 
+# Regular pitches (V17.7)
+
+**What:** a truck that trades at the same place on the same days (weekly, every 2–4 weeks, or monthly on the 1st–4th or last
+weekday) adds it once from **Add event › Repeat this event**. Each date is an **ordinary `truck_events` row** (`source 'pitch'`,
+`regular_pitch_id`), authoritative once made: orders, the dashboard, discovery, the KDS and the scraper treat it like any event.
+Every plan. Spec: ~/Downloads/repeat-events-spec.md; review and defaults docs/repeat-events-report.md §3; build
+docs/repeat-events-build-report.md.
+
+**Data (migration `20261180`, run 22 Dec 2026):** `public.regular_pitches` (truck, van, place, times, `first_date`, `repeat_kind`
+weekly|monthly, `interval_weeks` 1–4, `days` ISO weekdays, `monthly_nth` 1–4|-1, `monthly_weekday`, `end_date` (null = no end),
+`skip_dates`, `generated_until`, the date defaults: `event_type_id`, `deal_bundle_ids`, `collection_interval_mins`, `delivery_off`,
+`notes`); RLS on, service role only; cascades with the truck. On `truck_events`: `regular_pitch_id`, `changed_for_date` (a date edited
+on its own — "Changed for this date"), `website_time` (the scraper's flag). Unique `(regular_pitch_id, event_date)` where not cancelled.
+
+**Rules (never break):**
+- **Orders win.** A date with orders, today's date and an open date are never changed or removed by a pitch edit or stop; the notice
+  names them ("Thu 14 Jan · 3 orders").
+- **The past is never touched** — no date is made, changed or removed before today (the truck's zone).
+- **Local wall-clock times.** Dates are calendar days; times are the truck's local times (a Saturday 22:00–01:00 stays 22:00–01:00
+  across the clock change).
+- **Same-van clashes are blocked everywhere in Manage** (Q1 = B: Add event, Copy, import, approval, regular pitches; no "anyway"):
+  `lib/event-clash.ts` (`vanClashes`, midnight-aware, confirmed/open only; a null van = the truck's only van) and
+  `lib/event-clash-server.ts` (`findVanClashes`, `clashRefusal` → `van_clash` / `_more` / `_unnamed` / `_unnamed_more`, HTTP 409 with
+  `clash_dates`; the Repeat section offers "Skip these dates"). Two vans never clash. **The dashboard keeps "Create anyway"** for
+  today's event, but its check is van-aware and ignores closed and cancelled events (`lib/event-conflicts.ts`).
+- **Event type (Q3 = B):** a pitch's type for future dates changes in "Edit future dates"; one date's type changes on the dashboard as
+  before and marks that date changed. Editing a pitch date's **times, place or van** in Manage asks "Only this date / This date and
+  future dates" (`pitch_scope`); other fields are this date only.
+- **No end date:** dates are made 12 weeks ahead (`TOP_UP_DAYS` 84) on save, then topped up by the daily cron
+  `/api/cron/regular-pitches` (vercel.json, 02:20 UTC). It never backfills and skips trucks that can't trade (inactive, excluded,
+  demo, no plan, billing-paused — `lib/regular-pitches/can-trade.ts`).
+- **Cancelling a pitch date** (Manage or dashboard) records it in `skip_dates`; "Add this date back" makes a fresh date with the
+  pitch's current settings.
+- **Scraper:** a website listing a pitch's skipped date at the pitch's place never queues it again; a website time that differs from an
+  existing event's is stored in `website_time` and shown on the event ("Your website says 17:00–20:00", dismissable), never written over.
+
+**Code:** `lib/regular-pitches/` — `dates.ts` (pure: `pitchDates`, `nthOfMonth`, `isoWeekday`), `server.ts` (create, top-up, future
+edit, stop, skip, add back, list), `scraper.ts`, `can-trade.ts`, `label.ts` (the tags and summaries, Intl weekday names and lists).
+Screens: `components/manage/RegularPitches.tsx` (RepeatSection, PitchTag, the pill's panel, Edit future dates, Stop, the scope
+question and the notice). Manage actions (`app/api/manage`): `list_pitches`, `create_pitch`, `update_pitch`, `stop_pitch`,
+`add_pitch_date_back`, `dismiss_website_time`; `upsert_event` takes `pitch_scope`. Words: the `regularPitches` namespace (en-GB master,
+every base; en-US says "regular spot") and `errorsManage.van_clash*` / `pitch_*`. **Never the word "series"** in operator words.
+
+**Events list:** the next 4 weeks show; later dates wait behind "Show later dates (n)". Pills: Events · Regular pitches (n) · Event types.
+
+**Harnesses:** `scripts/repeat-events.cjs` (offline, listed); `scripts/_repeat-events-live.cjs` (test-truck only, in-process routes,
+emails captured; KEEP=1 leaves the pitches for `scripts/repeat-events-screens.cjs`, UK screens into docs/repeat-events/).
+
 # Dashboard sign-in (V16.33)
 
 ### Dominic's rule (18 Nov 2026)
@@ -1205,6 +1265,23 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.7 — 22 December 2026 — **REGULAR PITCHES: ADD A PLACE ONCE AND ITS DATES ARE MADE (WEEKLY, EVERY 2–4 WEEKS, MONTHLY 1ST–4TH OR LAST WEEKDAY; AN END DATE OR NONE, TOPPED UP DAILY); EDIT ONE DATE OR ALL FUTURE ONES, STOP, SKIP, ADD BACK — ORDERS ALWAYS WIN; SAME-VAN CLASHES BLOCKED EVERYWHERE IN MANAGE; THE DISCOVERY FEED FILTERS IN THE QUERY AND CAPS PER TRUCK; EVERY LANGUAGE (ON `batch-2`, NOT DEPLOYED; MIGRATIONS 20261179 AND 20261180 RUN)**
+
+- **Source:** docs/repeat-events-build-report.md (decisions Q1 = B, Q2 = A, Q3 = B; review docs/repeat-events-report.md).
+- **New section:** "Regular pitches (V17.7)" — the data, the rules, the code.
+- **Step 0 (already in V17.6's items):** `card_terminal_brands.display_name` (20261179) — Zettle shows as "PayPal Point of Sale (Zettle)".
+- **Q2 = A:** `app/api/discovery/events` — active, hidden, excluded, show column and country filtered in the query (inner join on
+  `trucks`), paged, **100 dates per truck** instead of 200 overall. Same 438 events / 30 trucks on the Village Foodie feed on the day.
+  `lib/private-events/read.ts` and `lib/event-region-read.ts` read in chunks of 150 ids.
+- **Q1 = B:** the dashboard's approve/confirm "anyway" (`conflictAckId`) is gone from Manage; Approve and Confirm refuse a same-van
+  clash with the sentence. Dashboard "Create anyway" kept, van-aware.
+- **Inbound schedule:** reads a truck's pitch skips once per request (no `.contains`, so `_fake-pg` harnesses work).
+- **`scripts/_fake-pg.cjs`:** embedded-table filters (`trucks.active`), `.match()`, `.contains()` and the `is/eq/neq` forms of `.or()`
+  (with `referencedTable`) — additive; harnesses using it compared with the committed tree.
+- **`loadEvents(quiet)`** in Manage: a pitch change reloads the events without the spinner (the spinner unmounted the Stop result).
+- **Harnesses:** `scripts/repeat-events.cjs` (new, listed); re-pinned places-tab and schedule-graphics-places (the third pill).
+- **Open items:** 109–112.
 
 ## V17.6 — 22 December 2026 — **SEO AND AI WORDING v2: THE STANDARD DEFINITION; NEW HOME AND FAQ TITLES; THE PRODUCT INFORMATION PAGE RESTRUCTURED (WITH "WHICH PLAN IS CHEAPEST" SOLVED FROM PLAN DATA); THREE NEW SEARCH PAGES /<country>/food-truck-pre-order-system, -online-ordering, -kitchen-display-system IN EVERY COUNTRY AND LANGUAGE; FIVE FAQ ANSWERS; CARD TERMINAL BRANDS AS DATA (ON `batch-2`, NOT DEPLOYED; MIGRATION 20261177 RUN, 20261178 AFTER THE DEPLOY)**
 
