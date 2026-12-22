@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.7
+HatchGrab Engineering Reference Manual · V17.8
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.7**
+**Version 17.8**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.7, 22 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.8, 22 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -952,9 +952,22 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     "sedmica"/"седмица"; it/pt/el monthly rules read "{day} of the Nth week". Ask a native speaker before marketing in those languages.
 111. **(V17.7) Discovery feed: dates are capped per truck (100), not 200 across all trucks** (Q2 = A). The filters (active, hidden,
     excluded, the site's show column, the Village Foodie country) are in the query. Watch the map and listing after the deploy.
-112. **(V17.7) Ended regular pitches stay listed** (faded, "Ended …", no buttons) — there is no delete. 24+ ended "RP …" test pitches
-    sit on test-truck from the repeat-events runs; harmless. A pitch stopped while a later date has orders still shows "Until <end>" with
-    "Next: <that date>" and both buttons (Stop then removes nothing) — a wording tidy-up, if wanted.
+112. **(V17.7) Ended regular pitches stay listed** — there is no delete. 24+ ended "RP …" test pitches sit on test-truck from the
+    repeat-events runs; harmless. ~~A pitch stopped while a later date has orders still shows "Until <end>" with both buttons.~~ ✅ **V17.8
+    (website-content-v3):** that card says "Stopped" with "Next: <that date>" and no buttons; ended pitches are folded into "Ended (n)" at
+    the bottom of the pill.
+113. **(V17.8, website-content-v3) Native checks of the new words** (guide, footer, C1–C5, the pill; translated by agents 22 Dec):
+    is-IS least certain ("Fróðleikur" for Resources); nl "Hulpbronnen" stiff; fil-PH keeps "Resources" in English; bn-BD "Stopped" long for
+    a pill; el-GR "κατάλογος" (guide) vs "μενού" (search pages); es-EC "carta" vs its overrides' "menú"; hu "a(z) {tool}". Full list:
+    docs/website-content-v3-report.md §5.
+114. **(V17.8) HatchGrab's own changes are not in the comparison "Changes" list (C3)** — it is built from the competitor rows' version
+    history (`competitor_plans` / `competitor_feature_values`, superseded → current); HatchGrab's own plans and features keep no history.
+    The spec's example ("Added HatchGrab delivery") would need a hand-kept list or a history table — Dominic's call.
+115. **(V17.8) No guides index page yet:** the footer's "Guides" goes to the pre-orders guide (`lib/guides.ts` `GUIDES_HOME`). When an
+    index exists, point `GUIDES_HOME` / the footer's `RESOURCES` at it and add it to the sitemap.
+116. **(V17.8) The comparison page's .md / .json twins do not carry C1–C3** (the page does). Add them if AI tools should read them there.
+117. **(V17.8) The dev-only old-look footer** (components/landing/LandingFooter.tsx, cookie `hg-look=old`) was not given the Resources
+    column; landing.css now has four column areas, so its three columns leave the fourth empty. Production never shows it.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1165,6 +1178,42 @@ WhatsApp).
 Staff-facing words say **"Log in"**, never "Sign in" (`scripts/app-fixes-2.cjs` enforces it). Nepali keeps its own log-in word,
 which matches its own log-in button.
 
+# Website content v3 (V17.8)
+
+**What (22 Dec 2026, docs/website-content-v3-report.md; spec ~/Downloads/hatchgrab-website-content-v3.md, kept as
+`scripts/fixtures/website-content-v3-spec.md`):**
+- **The guide** `/<country>/guides/food-truck-pre-orders` in every live country and its language (`guides.preOrders.*`, written from
+  each market's own search terms, regional overrides for pickup/retiro/recojo/récupération and voseo). A `MarketingPage` like the search
+  pages: `lib/guides.ts`, `app/(public)/(site)/_guide/guide-page.tsx`, routed from `/guides/food-truck-pre-orders`, built ahead
+  (`BUILT_AHEAD_COUNTRIES`, `revalidate false`), canonical/hreflang by `countryPageAlternates`, Article + FAQPage JSON-LD
+  (`lib/structured-data.ts` `guideGraph`; the three owner questions = the visible ones), sitemap + /llms.txt. Linked from the three search
+  pages and the product information page. Inner blocks are `<div>`s: landing.css pads every `<section>` as a band.
+- **`/de/tse-kasse-foodtruck`** — Germany only, German only, word for word (`lib/tse-page.ts` `TSE_WORDS`); built for `de` only
+  (`dynamicParams false`), canonical itself, hreflang itself only, proxy.ts `countryShaped` lets it through. Linked from the German FAQ and
+  comparison page by `components/public/TseLink.tsx` (renders for DE only). Step 4 (the CSV) is true on every plan: Reports › For your
+  accountant › "Daily totals by VAT rate (CSV)" (`DailyTotalsCsv`), owner only, after choosing an event on plans without advanced reporting.
+- **The proxy:** `comparisonAddressOf` never matches `/<c>/guides/…` (else a guide would get the draft comparison's noindex / no-store).
+- **Comparison page:** C1 (`comparison.about.published`, the country's own address via `countryEmail` + the mail aliases, as the FAQ;
+  the tag is `<mail>`), C2 (`about.purpose`), C3 "Changes" (`lib/comparison-changes.ts` pure + `lib/comparison-changes-server.ts` read):
+  consecutive rows of one chain whose values differ — features only between yes/partial/no, prices only both shown, same currency —
+  the newer row verified (Admin or auto, not blocked), only the page's public columns and rows, dated by the check, newest first, at most
+  20, full month names (Intl). No section when empty. Refreshes with the page (30-day cache, tag `comparison-<CC>`).
+- **Landing:** C5 replaces `landingNew.hero.subtitle`; C4 `landingNew.does.allergens` (plural) is appended to the "what it does"
+  subtitle with the country's count (`allergenVocab(settings.allergenSet).length`: uk14 14, us9 9, anz 23, ca 13, jp 28, br 22, codex 9;
+  zh/ja without a space). Nothing else on the landing changed (checked against HEAD's build: text and element tree).
+- **Footer** (components/public/landing/LandingFooter.tsx — the one footer of the landing and every public page): **Resources** between
+  Product and Company — Pre-order system, Online ordering, Kitchen display (KDS), Product information, Guides — each the visitor's own
+  country's page (`countryPagePath`, none → UK). It took the first empty slot: `.foot-links` still has seven children, the country menu
+  seventh (React's ids unchanged). landing.css: areas c1–c4 (desktop `brand c1 c2 c3 c4`, tablet `c1 c2 c3 c4`, from 900px
+  `repeat(5, auto)`); footer.module.css below 760px: two by two (`flex: 1 1 calc(50% - .5rem)`, `min-width: min-content`), text at the
+  start. Product information is in the footer once.
+- **Regular pitches:** `listPitches` `halted` — stopped, with a later date that has orders still to come: "Stopped", "Next: …", no
+  buttons, not ended until that date passes. Ended pitches in a folded `<details>` "Ended (n)" at the bottom.
+
+**Harnesses:** `scripts/website-content-v3.cjs` (offline, listed); `scripts/website-content-v3-screens.cjs` (two production builds in
+APFS clones, this tree on :3111 and HEAD on :3112; reads only); `scripts/website-content-v3-pill.cjs` (test-truck only, after a
+`KEEP=1` live run; run the live script again without KEEP to clean up); `scripts/_repeat-events-live.cjs` gained the "Stopped" checks.
+
 # Regular pitches (V17.7)
 
 **What:** a truck that trades at the same place on the same days (weekly, every 2–4 weeks, or monthly on the 1st–4th or last
@@ -1265,6 +1314,28 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.8 — 22 December 2026 — **WEBSITE CONTENT V3: THE PRE-ORDERS GUIDE IN EVERY COUNTRY AND LANGUAGE; /de/tse-kasse-foodtruck (GERMANY ONLY); C1–C3 ON EVERY COMPARISON PAGE (WHO PUBLISHES IT, WHAT IT IS FOR, AN AUTOMATIC "CHANGES" LIST); C4–C5 ON THE LANDING; THE FOOTER'S RESOURCES COLUMN (FOUR COLUMNS, TWO BY TWO ON A PHONE); REGULAR PITCHES "STOPPED" AND A FOLDED "ENDED (n)" (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
+
+- **Source:** docs/website-content-v3-report.md.
+- **New section:** "Website content v3 (V17.8)".
+- **Messages:** new keys in every base (60) — `guides.preOrders.*`, `landingFooter.columns.resources` + five link names,
+  `comparison.about.*`, `comparison.changes.*`, `landingNew.does.allergens`, `regularPitches.panel.stopped` / `endedSection`; C5 replaces
+  `landingNew.hero.subtitle`. Regional overrides: the English pickup family (9), es-AR/PY/UY (voseo), es-CL/EC/PE, fr-CI/SN — each
+  that had its own old hero line now has the new one.
+- **Fixed before it shipped:** `lib/comparison-flags.ts` `comparisonAddressOf` took `/<c>/guides/<slug>` for a comparison address, so
+  proxy.ts marked the guide `noindex, nofollow` + `private, no-store` wherever the country's comparison page is not live (seen on the
+  build at /ae/guides/…). `guides` is now excluded like `features` and `compare`.
+- **Plural forms:** `landingNew.does.allergens` carries every CLDR category its language needs (ca many, de/en/fil one, he two — the
+  "other" wording; the count is 9–28) — translation-check 0 structural.
+- **en-SG** says "online and at the truck" in the guide's step 4 (en-SG never says "hatch"; 30 override keys).
+- **Back-translations** (docs/i18n/back) for the 7 new comparison keys in 58 bases.
+- **Harnesses:** `scripts/website-content-v3.cjs` (listed), `-screens.cjs`, `-pill.cjs`; `scripts/_lp-footer-1.cjs` gained the
+  website-content-v3 layer (Resources group and the four landing.css edits put back first — compare-ux-1, country-picker-1, cwv-1,
+  marketing-country-parity need no re-pin of their own). Re-pinned: seo-wording, seo-wording-2 (the footer now links to the search and
+  product pages, as the brief says), seo-fixes (the sitemap adds the guide), compare-suits-1 / compare-ux-1 (C1–C2 between the byline
+  and "Which suits"), world-countries-1 (en-SG 30 keys). The full run: 123 harnesses fail at HEAD as before; no new failure.
+- **Open items:** 112 done; 113–117.
 
 ## V17.7 — 22 December 2026 — **REGULAR PITCHES: ADD A PLACE ONCE AND ITS DATES ARE MADE (WEEKLY, EVERY 2–4 WEEKS, MONTHLY 1ST–4TH OR LAST WEEKDAY; AN END DATE OR NONE, TOPPED UP DAILY); EDIT ONE DATE OR ALL FUTURE ONES, STOP, SKIP, ADD BACK — ORDERS ALWAYS WIN; SAME-VAN CLASHES BLOCKED EVERYWHERE IN MANAGE; THE DISCOVERY FEED FILTERS IN THE QUERY AND CAPS PER TRUCK; EVERY LANGUAGE (ON `batch-2`, NOT DEPLOYED; MIGRATIONS 20261179 AND 20261180 RUN)**
 
