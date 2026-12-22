@@ -1,8 +1,8 @@
 # seo-wording — report (22 December 2026)
 
 Dominic's approved SEO and AI wording (`~/Downloads/hatchgrab-seo-wording.md`) is now on the site, on branch `batch-2`. It was
-tested on localhost only and **is not deployed**. Migration `20261176` is committed (b52d0692) and run. The code is committed in
-one commit after b52d0692 (not pushed). The reference manual is now **V17.5**.
+tested on localhost only and **is not deployed**. Migration `20261176` is committed (b52d0692) and run. The code is committed as
+**1a88e3db** (not pushed). The reference manual is now **V17.5**.
 
 No span of the brief arrived garbled, and no two instructions contradicted each other.
 
@@ -213,7 +213,7 @@ failed before this work. Every harness whose result differed was then rerun on i
 | faq-2, faq-3 | the 5 unused bases lack the 58 new keys | added to the existing set-aside list (`_lp-seo-wording.cjs`), as with the France keys |
 | faq-3, faq-4, compare-de-1, compare-languages-1 | comparison and FAQ titles now come from the `seo` namespace | re-pinned (see the note after this table) |
 | inbox-1, inbox-2, enquiries-backend-1 | they failed to compile, because the FAQ code imported `lib/comparison-server` (a JSX type) | **fixed in code**: `comparisonPath` moved to `lib/comparison-path.ts`; all three are back to their earlier results |
-| till-pack-4 I7 | counts any uncommitted change to `messages/`, so it clears once this work is committed | none |
+| till-pack-4 I7 | counts any uncommitted change to `messages/` | none: 56/0 after the commit |
 
 **Note on the re-pins:** a harness bundle cannot format a message that takes values (`INVALID_MESSAGE`; seo-fixes already hit this).
 Those checks now confirm that the page reads `seoMeta`. The words themselves are checked by `seo-wording.cjs` and on the built pages.
