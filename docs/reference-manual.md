@@ -938,9 +938,9 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     `{terminal.keep}`. The code deployed before seo-wording-2 does not know that token and its check would hide the question everywhere,
     so it waits. Until then the old answer stays live. (20261177 already ran: the brands table and four answers.)
 107. **(V17.6) Card terminal brands are data** — `public.card_terminal_brands` (brand, position, countries, source, checked_on): the FAQ
-    names a brand only in the countries its row lists. Checked 22 Dec 2026 (sources in each row). **Zettle by PayPal is being renamed
-    PayPal Point of Sale** (its reader is now "PayPal Reader"): change the row's `brand` when Dominic chooses — one update, then
-    revalidate the marketing pages. Recheck the lists now and then (a brand leaving a country is the risk).
+    names a brand only in the countries its row lists. Checked 22 Dec 2026 (sources in each row). **Zettle shows as "PayPal Point of Sale
+    (Zettle)"** (Dominic, 22 Dec 2026; migration `20261179`, run): the row's `display_name` is what customers read, and `brand` stays the
+    key ('Zettle'). A later rename is one update to `display_name`, then revalidate the marketing pages. Recheck the lists now and then (a brand leaving a country is the risk).
 108. **(V17.6) The three search pages' own words:** when they change, move `SOLUTION_PAGES_UPDATED` (lib/solution-pages.ts) — their
     sitemap lastmod never goes below it.
 
