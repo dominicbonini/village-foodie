@@ -130,7 +130,7 @@ const FIXED: Record<string, (world: FaqWorld, country: FaqCountry, locale: strin
   // seo-wording (22 December 2026): the country's comparison page while it is live — written as a link target, "[the comparison
   // page]({comparison.url})": the FAQ page shows the words as a link (lib/faq/links.ts), its JSON-LD the words alone.
   'comparison.url': (_w, country, _l, token) => (country.comparisonUrl ? { value: country.comparisonUrl } : { problem: { kind: 'empty', token } }),
-  // seo-wording-2 (22 December 2026): the brands named only where they are sold — "such as SumUp, Zettle or Square" in the UK.
+  // seo-wording-2 (22 December 2026): the brands named only where they are sold — "such as SumUp, PayPal Point of Sale (Zettle) or Square" in the UK (display names, 20261179).
   'terminal.keep': (world, country, locale) => {
     const brands = terminalBrandsIn(world.terminals, country.settings.countryCode)
     const t = translatorFor(locale, 'faq')

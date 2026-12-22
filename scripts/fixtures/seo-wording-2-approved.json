@@ -99,7 +99,7 @@
     "pagesTitle": "Official pages"
   },
   "cheapest": "Which plan is cheapest: Pay as you go below about £2,900 of online orders a month, Pro from about £2,900 to £8,000, and Unlimited above about £8,000.",
-  "terminalGB": "Keep using your existing card terminal, such as SumUp, Zettle or Square, for walk-up payments.",
+  "terminalGB": "Keep using your existing card terminal, such as SumUp, PayPal Point of Sale (Zettle) or Square, for walk-up payments.",
   "faq": {
     "5003": "Yes. HatchGrab isn't a till or card reader. {terminal.keep} Walk-up orders never carry a HatchGrab fee.",
     "5007": "Yes. The kitchen screen runs in the Android app from Google Play, the iPad app from the App Store, or any web browser.",

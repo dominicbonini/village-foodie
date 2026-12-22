@@ -10,7 +10,7 @@ const missingTable = (e: { message: string; code?: string }) => e.code === '42P0
 export async function readCardTerminalBrands(strict = false): Promise<TerminalBrand[]> {
   try {
     const { supabase } = await import('@/lib/supabase')
-    const { data, error } = await supabase.from('card_terminal_brands').select('brand, position, countries')
+    const { data, error } = await supabase.from('card_terminal_brands').select('brand, display_name, position, countries')
     if (error) {
       if (missingTable(error)) return []
       throw new Error(`card terminal brands: ${error.message}`)

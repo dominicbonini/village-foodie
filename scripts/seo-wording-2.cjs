@@ -120,10 +120,15 @@ const NEW_SEO = ['preOrder', 'onlineOrdering', 'kds']
   const m77 = read('supabase/migrations/20261177_seo_wording_2.sql')
   const rows = [...m77.matchAll(/\('(\w+)', (\d+),\s*array\[([^\]]+)\]/g)].map(m => ({ brand: m[1], position: Number(m[2]), countries: m[3].match(/[A-Z]{2}/g) }))
   t('20261177 seeds SumUp, Zettle and Square', rows.map(r => r.brand).join() === 'SumUp,Zettle,Square', rows.map(r => r.brand))
-  const brandsOf = cc => L.terminalBrandsIn(L.terminalBrandsOf(rows), cc)
+  // ⚠️ RE-PINNED (repeat-events step 0, 22 Dec 2026, Dominic): Zettle shows as "PayPal Point of Sale (Zettle)" — the row's display_name
+  // (migration 20261179); the key stays 'Zettle'.
+  const m79 = read('supabase/migrations/20261179_terminal_display_name.sql')
+  const shown = /set display_name = '([^']+)'[\s\S]*?where brand = 'Zettle'/.exec(m79)?.[1]
+  t('20261179: Zettle keeps its key and shows as "PayPal Point of Sale (Zettle)"', shown === 'PayPal Point of Sale (Zettle)' && /add column if not exists display_name text/.test(m79), shown)
+  const brandsOf = cc => L.terminalBrandsIn(L.terminalBrandsOf(rows.map(r => r.brand === 'Zettle' ? { ...r, display_name: shown } : r)), cc)
   const gbSentence = fill(en.faq.phrases.terminalBrands, { brands: new Intl.ListFormat('en-GB', { type: 'disjunction' }).format(brandsOf('GB')) })
   t(`GB: "${gbSentence}"`, quotes(gbSentence) === A.terminalGB, { gbSentence, want: A.terminalGB })
-  t('Zettle is not named in Brazil (closed 2023); Square not in Germany; no brand where none is sold (e.g. India)', !brandsOf('BR').includes('Zettle') && !brandsOf('DE').includes('Square') && brandsOf('IN').length === 0, { BR: brandsOf('BR'), DE: brandsOf('DE'), IN: brandsOf('IN') })
+  t('Zettle is not named in Brazil (closed 2023); Square not in Germany; no brand where none is sold (e.g. India)', !brandsOf('BR').some(b => /Zettle/.test(b)) && !brandsOf('DE').includes('Square') && brandsOf('IN').length === 0, { BR: brandsOf('BR'), DE: brandsOf('DE'), IN: brandsOf('IN') })
   const lv = read('lib/faq/live-values.ts')
   t("{terminal.keep}: the brand sentence where brands are sold, the plain one elsewhere", /'terminal\.keep': \(world, country, locale\) =>/.test(lv) && /brands\.length \? t\('phrases\.terminalBrands'/.test(lv) && /t\('phrases\.terminalNoBrands'\)/.test(lv))
   t('the three FAQ worlds read the brands (public, the cached public read strictly, Admin)', /readCardTerminalBrands\(\)\]\)/.test(read('lib/faq/public.ts')) && /readCardTerminalBrands\(true\)/.test(read('lib/faq/public.ts')) && /readCardTerminalBrands\(\)/.test(read('lib/admin/faq-store.ts')))
