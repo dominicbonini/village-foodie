@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "Matbil: bestillingssystem & forhåndsbestilling | HatchGrab",
-    "description": "Forhåndsbestilling på nett og klikk og hent for matbiler og street food. Hentetider, kjøkkenkapasitet og lager samlet på ett sted. Prøv gratis."
+    "description": "Programvare for nettbestilling for matbiler og street food. Forhåndsbestillinger, hentetider, kjøkkenbestillinger og lager på ett sted. Prøv gratis."
   },
   "features": {
     "title": "Funksjoner og abonnementer for matbiler | HatchGrab {country}",
@@ -12,8 +12,8 @@
   "faq": {
     "title": "Bestillingssystem for matbiler: FAQ | HatchGrab {country}",
     "titleNoCountry": "Bestillingssystem for matbiler: FAQ | HatchGrab",
-    "description": "Svar om priser, gebyrer, utstyr, betalingsterminaler, levering og hvordan forhåndsbestilling på nett fungerer for matbiler og street food.",
-    "descriptionNoDelivery": "Svar om priser, gebyrer, utstyr, betalingsterminaler og hvordan forhåndsbestilling på nett fungerer for matbiler og street food."
+    "description": "Svar om priser, gebyrer, utstyr, betalingsterminaler, levering og hvordan nettbestilling og forhåndsbestilling fungerer for matbiler og food trucks.",
+    "descriptionNoDelivery": "Svar om priser, gebyrer, utstyr, betalingsterminaler og hvordan nettbestilling og forhåndsbestilling fungerer for matbiler og food trucks."
   },
   "comparison": {
     "title": "Bestillingssystemer for matbiler ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab er programvare for nettbestilling og kjøkkenstyring for matbiler og mobil servering. Funksjoner, abonnementer og priser ({country}).",
     "descriptionNoCountry": "HatchGrab er programvare for nettbestilling og kjøkkenstyring, laget for matbiler og mobil servering. Funksjoner, abonnementer og priser."
   },
-  "appDescription": "HatchGrab er programvare for nettbestilling og kjøkkenstyring, laget for matbiler og mobil servering. Kundene bestiller på forhånd og velger en hentetid. Matbilen styrer kjøkkenkapasitet og lager, og håndterer nettbestillinger og bestillinger ved bilen fra én skjerm.",
-  "productInfoLink": "HatchGrab produktinformasjon: funksjoner, priser og selskapsopplysninger"
+  "appDescription": "HatchGrab er programvare for nettbestilling og kjøkkenstyring for matbiler og mobil servering. Kundene bestiller på forhånd fra mobilen, mens matbilen håndterer forhåndsbestillinger på nett og bestillinger ved bilen samlet på én kjøkkenskjerm.",
+  "productInfoLink": "HatchGrab produktinformasjon: funksjoner, priser og selskapsopplysninger",
+  "preOrder": {
+    "title": "Forhåndsbestilling for matbiler & klikk og hent | HatchGrab",
+    "titleShort": "Forhåndsbestilling for matbiler | HatchGrab",
+    "description": "La kundene forhåndsbestille fra matbilen din og velge en hentetid. Valgfrie grenser tilpasser bestillingene til det kjøkkenet rekker. Prøv gratis."
+  },
+  "onlineOrdering": {
+    "title": "Nettbestilling for matbiler | HatchGrab {country}",
+    "titleNoCountry": "Nettbestilling for matbiler | HatchGrab",
+    "description": "Gi matbilen din sin egen bestillingsside på nett. Kundene bestiller direkte fra mobilen uten app, via en lenke eller QR-kode. Prøv gratis."
+  },
+  "kds": {
+    "title": "Kjøkkenskjerm (KDS) for matbiler | HatchGrab {country}",
+    "titleNoCountry": "Kjøkkenskjerm (KDS) for matbiler | HatchGrab",
+    "description": "Én kjøkkenskjerm for forhåndsbestillinger på nett og bestillinger ved bilen, i nettleseren eller appene for iPad og Android. For matbiler. Prøv gratis.",
+    "descriptionWeb": "Én kjøkkenskjerm for forhåndsbestillinger på nett og bestillinger ved bilen, i hvilken som helst nettleser. Laget for matbiler. Prøv gratis."
+  }
 }

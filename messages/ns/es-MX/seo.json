@@ -1,18 +1,37 @@
 {
   "home": {
-    "description": "Pedidos anticipados para recoger en food trucks y puestos de comida. Hora para recoger, capacidad de cocina y stock en un solo lugar. Pruébalo gratis."
+    "description": "Software de pedidos online para food trucks y puestos de comida. Pedidos anticipados, hora para recoger, comandas y stock en un lugar. Pruébalo gratis.",
+    "title": "Pedidos online y anticipados para food trucks | HatchGrab"
   },
   "features": {
     "description": "Pedidos anticipados, hora para recoger, pantalla de cocina, stock, alérgenos, combos, entregas a domicilio e impresión de comandas. Compara los planes.",
     "descriptionNoDelivery": "Pedidos anticipados, hora para recoger, pantalla de cocina, stock, alérgenos, combos e impresión de comandas para food trucks. Compara los planes."
   },
   "faq": {
-    "description": "Respuestas sobre precios, comisiones, equipo, terminales, entregas a domicilio y cómo funcionan los pedidos anticipados online para food trucks.",
-    "descriptionNoDelivery": "Respuestas sobre precios, comisiones, equipo, terminales y cómo funcionan los pedidos anticipados online para food trucks y puestos de comida."
+    "description": "Respuestas sobre precios, comisiones, equipo, terminales, entregas a domicilio y cómo funcionan los pedidos online y anticipados para food trucks.",
+    "descriptionNoDelivery": "Respuestas sobre precios, comisiones, equipo, terminales y cómo funcionan los pedidos online y anticipados para food trucks y puestos de comida.",
+    "title": "FAQ: pedidos para food trucks | HatchGrab {country}",
+    "titleNoCountry": "FAQ: sistema de pedidos para food trucks | HatchGrab"
   },
   "comparison": {
     "description": "Precios, comisiones y funciones de los sistemas de pedidos para food trucks en {country}, con fuentes y la fecha en que se revisó cada uno.",
     "descriptionNamed": "Precios, comisiones y funciones de los sistemas de pedidos para food trucks en {country}, entre ellos {vendor}, con fuentes y la fecha en que se revisó cada uno."
   },
-  "appDescription": "HatchGrab es un software de pedidos online y gestión de cocina creado para food trucks y catering móvil. Los clientes piden por adelantado y eligen una hora para recoger. El food truck controla la capacidad de cocina y el stock, y gestiona los pedidos online y en ventanilla desde una sola pantalla."
+  "appDescription": "HatchGrab es un software de pedidos online y gestión de cocina para food trucks y catering móvil. Los clientes hacen pedidos anticipados desde su celular, y los food trucks gestionan juntos los pedidos anticipados online y los pedidos en ventanilla en una sola pantalla de cocina.",
+  "preOrder": {
+    "title": "Pedidos anticipados para recoger en food trucks | HatchGrab",
+    "titleShort": "Pedidos anticipados para food trucks | HatchGrab",
+    "description": "Tus clientes piden por anticipado a tu food truck y eligen hora para recoger. Límites opcionales según lo que tu cocina puede preparar. Pruébalo gratis."
+  },
+  "onlineOrdering": {
+    "title": "Pedidos online para food trucks | HatchGrab {country}",
+    "titleNoCountry": "Pedidos online para food trucks | HatchGrab",
+    "description": "Dale a tu food truck su propia página de pedidos online. Tus clientes piden desde su celular sin app, con un link o un código QR. Pruébalo gratis."
+  },
+  "kds": {
+    "title": "Pantalla de cocina KDS para food trucks | HatchGrab {country}",
+    "titleNoCountry": "Pantalla de cocina KDS para food trucks | HatchGrab",
+    "description": "Pantalla de cocina para food trucks: pedidos anticipados online y pedidos en ventanilla, en el navegador o en las apps de iPad y Android. Pruébalo gratis.",
+    "descriptionWeb": "Una pantalla de cocina para pedidos anticipados online y pedidos en ventanilla, en cualquier navegador. Hecha para food trucks. Pruébalo gratis."
+  }
 }

@@ -427,7 +427,8 @@ async function identityViews(tag) {
     'lib/faq/public-cache.ts'])
   t('only Admin › FAQ, its server code and the English landing page (faq-3) import lib/faq or the faq messages', importers.every(f => allowed.has(f)), importers.filter(f => !allowed.has(f)))
   t('the admin page mounts it as the last tab', /pricing:[^\n]*\n[\s\S]*demos:[^\n]*\n[^\n]*\n\s*faq:\s*\{ icon: '❓', label: 'FAQ' \},\n\} as const/.test(read('app/(app)/admin/page.tsx')))
-  t('faq.phrases.* is in en-GB only for now (Dominic, 1 Nov: English until approved)', (() => { const d = JSON.parse(read('messages/en-GB.json')).faq?.phrases; return d && Object.keys(d).join() === 'appsSentence,appsOffline,webOffline' })())
+  // ⚠️ RE-PINNED (seo-wording-2, 22 December 2026, docs/seo-wording-2-report.md): + terminalBrands / terminalNoBrands ({terminal.keep}).
+  t('faq.phrases.* is in en-GB only for now (Dominic, 1 Nov: English until approved)', (() => { const d = JSON.parse(read('messages/en-GB.json')).faq?.phrases; return d && Object.keys(d).join() === 'appsSentence,appsOffline,webOffline,terminalBrands,terminalNoBrands' })())
 
   // ══ 9 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
   // faq-1c-undo (2 November 2026): the six FAQ rows Dominic kept from faq-1c, as supabase/migrations/20261058_faq_1c_undo.sql leaves

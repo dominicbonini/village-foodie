@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "餐車預約點餐系統",
+    "onlineOrdering": "餐車線上點餐",
+    "kds": "餐車廚房顯示系統"
+  },
+  "links": {
+    "preOrder": "預約點餐與線上點餐自取",
+    "onlineOrdering": "你專屬的線上點餐頁面",
+    "kds": "廚房顯示系統"
+  },
+  "pricing": {
+    "noMonthly": "{plan} 無月費（線上訂單收取 {fee}）。",
+    "from": "{plan} 每月 {price} 起。",
+    "cardFees": "線上訂單需支付刷卡手續費。"
+  },
+  "withPlans": "{item}（{plans}）",
+  "preOrder": {
+    "intro": "讓你的餐車提供線上點餐自取。顧客在走到餐車前就先點餐並選好取餐時間，不用排隊。",
+    "howTitle": "運作方式",
+    "how": {
+      "share": "在社群媒體、你的網站或餐車上分享點餐連結或 QR code。",
+      "choose": "顧客選好餐點與取餐時間，不需下載 App。",
+      "screen": "訂單會和現場點餐一起出現在你的廚房畫面上。",
+      "collect": "顧客在選好的時間取餐。"
+    },
+    "controlTitle": "由你掌控",
+    "control": {
+      "capacity": "可選擇為每個時段設定廚房出餐上限，讓取餐時間配合廚房做得出來的量。例如披薩餐車可以依烤爐能烤多少個披薩來安排取餐時間。",
+      "spacing": "取餐時間之間的間隔",
+      "stock": "庫存：設定庫存數量的品項會自動標示為售完",
+      "events": "需要提前預訂的品項何時開放與截止預約點餐，適用於每場活動，包括音樂祭與私人活動"
+    },
+    "cta": "上傳一張菜單照片，60 秒內就能看到你的預約點餐頁面。"
+  },
+  "onlineOrdering": {
+    "intro": "為你的餐車打造專屬線上點餐頁面。顧客用手機直接向你點餐，不需下載 App，中間也沒有外送平台。",
+    "pageTitle": "你的點餐頁面",
+    "page": {
+      "menu": "你的菜單與價格",
+      "allergens": "過敏原資訊",
+      "deals": "自訂價格的套餐優惠",
+      "times": "取餐時間",
+      "delivery": "外送（{plans}）",
+      "deliveryAll": "外送"
+    },
+    "shareTitle": "隨處分享",
+    "share": {
+      "social": "你的社群貼文與個人簡介",
+      "website": "你的網站",
+      "qrBranded": "餐車上的 QR code（所有方案都有一般 QR code；{plans} 可用品牌 QR code）",
+      "qrAll": "餐車上的一般或品牌 QR code",
+      "qrPlain": "餐車上的 QR code",
+      "schedule": "你的出攤行程頁面，讓顧客知道你會在哪裡擺攤"
+    },
+    "builtTitle": "專為行動餐飲業者打造",
+    "built": {
+      "events": "每場活動都有自己的地點與時間",
+      "private": "只有受邀顧客才能點餐的私人活動",
+      "oneScreen": "線上與現場點餐在同一個廚房畫面",
+      "suits": "適合各種餐車，從披薩、漢堡、咖啡，到小吃攤與音樂祭外燴業者"
+    },
+    "cta": "上傳一張菜單照片，60 秒內就能看到你的點餐頁面。"
+  },
+  "kds": {
+    "introApps": "在同一個廚房畫面 (KDS) 一起管理線上預約點餐與現場點餐。可在網頁瀏覽器及 iPad、Android App 使用。",
+    "introWeb": "在同一個廚房畫面 (KDS) 一起管理線上預約點餐與現場點餐。可在網頁瀏覽器使用。",
+    "screenTitle": "畫面上會顯示",
+    "screen": {
+      "together": "線上預約點餐與現場點餐一起顯示",
+      "waiting": "等待製作的訂單",
+      "ready": "可以交給顧客的訂單"
+    },
+    "busyTitle": "專為忙碌出餐打造",
+    "busy": {
+      "walkUp": "點幾下就能新增現場點餐",
+      "printing": "在 iPad 與 Android App 中列印廚房出單",
+      "offlineApps": "開啟離線訂單保護，網路中斷時暫停線上點餐；現場點餐仍可在 iPad 與 Android App 中新增",
+      "offlineWeb": "開啟離線訂單保護，網路中斷時暫停線上點餐",
+      "terminal": "現場付款繼續使用你現有的刷卡機：HatchGrab 不是 POS 系統"
+    },
+    "cta": "上傳一張菜單照片，60 秒內就能看到你的廚房畫面。"
+  }
+}

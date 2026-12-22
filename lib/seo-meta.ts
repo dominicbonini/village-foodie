@@ -21,7 +21,8 @@ export const PRODUCT_INFO_UPDATED = '2026-12-22'
 export const TITLE_MAX = 59
 export const DESCRIPTION_MAX = 154
 
-export type SeoPage = 'home' | 'features' | 'faq' | 'comparison' | 'productInfo'
+// seo-wording-2 (22 December 2026, docs/seo-wording-2-report.md): + the three search pages (lib/solution-pages.ts SOLUTION_KEY).
+export type SeoPage = 'home' | 'features' | 'faq' | 'comparison' | 'productInfo' | 'preOrder' | 'onlineOrdering' | 'kds'
 
 const chars = (s: string) => [...s].length
 
@@ -30,8 +31,9 @@ export function fitTo(max: number, ...candidates: string[]): string {
   return candidates.find(c => chars(c) <= max) ?? candidates[candidates.length - 1]
 }
 
-/** A page's title and description in its country's language. `vendor`: comparison only — the competitor the description names. */
-export function seoMeta(page: SeoPage, s: Pick<CountrySettings, 'locale' | 'shortName' | 'name' | 'deliveryOffered'>, opts: { vendor?: string | null } = {}):
+/** A page's title and description in its country's language. `vendor`: comparison only — the competitor the description names.
+ *  `apps` (kds only): both apps are in the country's stores — the description names them only then (country_settings app flags). */
+export function seoMeta(page: SeoPage, s: Pick<CountrySettings, 'locale' | 'shortName' | 'name' | 'deliveryOffered'>, opts: { vendor?: string | null; apps?: boolean } = {}):
   { title: string; description: string } {
   const t = translatorFor(s.locale, 'seo')
   const country = marketingCountry(s).short
@@ -60,6 +62,19 @@ export function seoMeta(page: SeoPage, s: Pick<CountrySettings, 'locale' | 'shor
       return {
         title: fitTo(TITLE_MAX, t('productInfo.title', { country }), t('productInfo.titleNoCountry')),
         description: fitTo(DESCRIPTION_MAX, t('productInfo.description', { country }), t('productInfo.descriptionNoCountry')),
+      }    // seo-wording-2: the three search pages. The pre-order title names no country (the approved UK title has none); a language whose
+    // full title cannot fit uses its short one.
+    case 'preOrder':
+      return { title: fitTo(TITLE_MAX, t('preOrder.title'), t('preOrder.titleShort')), description: t('preOrder.description') }
+    case 'onlineOrdering':
+      return {
+        title: fitTo(TITLE_MAX, t('onlineOrdering.title', { country }), t('onlineOrdering.titleNoCountry')),
+        description: t('onlineOrdering.description'),
+      }
+    case 'kds':
+      return {
+        title: fitTo(TITLE_MAX, t('kds.title', { country }), t('kds.titleNoCountry')),
+        description: t(opts.apps ? 'kds.description' : 'kds.descriptionWeb'),
       }
   }
 }

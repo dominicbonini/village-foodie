@@ -2,6 +2,8 @@
   "phrases": {
     "appsSentence": "Es gibt zusätzlich eine App für iPad und Android, die Bestellungen vor Ort weiter annimmt, wenn Sie den Empfang verlieren.",
     "appsOffline": "Die App für iPad und Android nimmt Bestellungen vor Ort auch ohne Empfang an und sendet sie, sobald Sie wieder online sind; das Web-Dashboard braucht eine Verbindung.",
-    "webOffline": "Das Web-Dashboard braucht eine Verbindung, um neue Bestellungen anzuzeigen."
+    "webOffline": "Das Web-Dashboard braucht eine Verbindung, um neue Bestellungen anzuzeigen.",
+    "terminalBrands": "Nutzen Sie für Zahlungen vor Ort einfach weiter Ihr bisheriges Kartenterminal, etwa {brands}.",
+    "terminalNoBrands": "Nutzen Sie für Zahlungen vor Ort einfach weiter Ihr bisheriges Kartenterminal."
   }
 }

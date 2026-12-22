@@ -2,6 +2,8 @@
   "phrases": {
     "appsSentence": "Er is ook een app voor iPad en Android, die bestellingen aan de truck blijft aannemen als je geen verbinding hebt.",
     "appsOffline": "De app voor iPad en Android blijft bestellingen aan de truck aannemen zonder verbinding en verstuurt ze zodra je weer online bent; het webdashboard heeft een verbinding nodig.",
-    "webOffline": "Het webdashboard heeft een verbinding nodig om nieuwe bestellingen te tonen."
+    "webOffline": "Het webdashboard heeft een verbinding nodig om nieuwe bestellingen te tonen.",
+    "terminalBrands": "Blijf je huidige pinapparaat, zoals {brands}, gewoon gebruiken voor betalingen aan de truck.",
+    "terminalNoBrands": "Blijf je huidige pinapparaat gewoon gebruiken voor betalingen aan de truck."
   }
 }

@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab : informations produit",
-  "intro": "HatchGrab est un logiciel de commande en ligne et de gestion de cuisine conçu pour les food trucks et la restauration ambulante.",
   "company": "Société",
   "website": "Site web",
-  "doesTitle": "Ce que fait HatchGrab",
-  "does": {
-    "preorders": "Précommandes en ligne depuis le téléphone du client, sans application à télécharger",
-    "collectionTimes": "Les clients choisissent une heure de retrait, et vous pouvez limiter les horaires proposés à ce que la cuisine peut préparer",
-    "stock": "Suivi des stocks, avec les articles signalés comme épuisés",
-    "kitchenScreenApps": "Écran cuisine réunissant les commandes en ligne et au comptoir, dans un navigateur web et dans les applis iPad et Android",
-    "kitchenScreenWeb": "Écran cuisine réunissant les commandes en ligne et au comptoir, dans un navigateur web",
-    "schedulePage": "Page planning indiquant où le food truck s’installe",
-    "allergens": "Informations sur les allergènes de chaque plat",
-    "mealDeals": "Formules",
-    "privateEvents": "Événements privés",
-    "delivery": "Commandes en livraison",
-    "ticketPrinting": "Impression des tickets cuisine dans les applis iPad et Android",
-    "whatsapp": "Réponses automatiques WhatsApp",
-    "socialGraphics": "Visuels de planning pour les réseaux sociaux"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Prix ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "pas de frais HatchGrab sur les commandes en ligne"
   },
   "walkUpFree": "Les commandes au comptoir ne sont jamais soumises aux frais HatchGrab",
-  "cardFees": "Les frais de paiement par carte des commandes en ligne sont facturés séparément",
+  "cardFees": "Des frais de paiement par carte s’appliquent aux commandes en ligne",
   "trial": "Essai gratuit, sans carte bancaire",
   "notTitle": "Ce que HatchGrab n’est pas",
-  "notTill": "Ni une caisse ni un TPE : HatchGrab fonctionne avec le terminal de paiement que le food truck utilise déjà",
+  "notTill": "Ni une caisse enregistreuse ni un logiciel de caisse",
   "notMarketplace": "Pas une plateforme de livraison : les clients commandent directement auprès du food truck",
   "pagesTitle": "Pages officielles",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Questions fréquentes",
     "comparison": "Comparatif des logiciels de commande pour food trucks"
   },
-  "lastUpdated": "Dernière mise à jour : {date}"
+  "lastUpdated": "Dernière mise à jour : {date}",
+  "whoTitle": "À qui s’adresse HatchGrab",
+  "who": {
+    "trucks": "Food trucks et camions de restauration de toutes cuisines : pizza, burgers, café, street food et plus encore",
+    "markets": "Vendeurs de street food et stands de marché",
+    "caterers": "Traiteurs ambulants sur les festivals et les événements"
+  },
+  "bestFor": "Idéal pour les commerces de restauration mobile qui veulent que leurs clients commandent à l’avance et choisissent une heure de retrait, avec les commandes en ligne et au comptoir sur un seul écran cuisine.",
+  "notFor": "Pas fait pour : les restaurants avec service à table qui ont besoin de gérer leurs tables, ni les commerces qui cherchent une caisse ou un TPE.",
+  "customersTitle": "Ce que les clients peuvent faire",
+  "customers": {
+    "menu": "Ouvrir la carte du food truck sur leur téléphone, sans appli à télécharger",
+    "payOnline": "Commander et payer en ligne",
+    "collectionTime": "Choisir une heure de retrait",
+    "qr": "Commander en scannant un QR code au food truck",
+    "allergens": "Consulter les informations sur les allergènes avant de commander"
+  },
+  "truckTitle": "Ce que le food truck peut faire",
+  "truck": {
+    "kitchenScreenApps": "Gérer ensemble les précommandes en ligne et les commandes au comptoir sur un seul écran cuisine, dans un navigateur web ou les applis iPad et Android",
+    "kitchenScreenWeb": "Gérer ensemble les précommandes en ligne et les commandes au comptoir sur un seul écran cuisine, dans un navigateur web",
+    "capacity": "Limiter, en option, les heures de retrait à ce que la cuisine peut préparer",
+    "stock": "Suivre les stocks : un article avec un stock défini passe automatiquement en épuisé",
+    "schedule": "Indiquer où il s’installe sur une page planning",
+    "mealDeals": "Créer des formules aux prix qu’il fixe",
+    "privateEvents": "Créer des événements privés où seuls les clients invités peuvent commander",
+    "offlineApps": "Activer la protection hors ligne pour mettre en pause la commande en ligne si la connexion coupe ; les commandes au comptoir peuvent toujours être ajoutées dans les applis iPad et Android",
+    "offlineWeb": "Activer la protection hors ligne pour mettre en pause la commande en ligne si la connexion coupe",
+    "qrBranded": "Utiliser un QR code simple avec toutes les offres, ou un QR code à ses couleurs avec {plans}",
+    "qrAll": "Utiliser un QR code simple ou à ses couleurs avec toutes les offres",
+    "qrPlain": "Utiliser un QR code simple avec toutes les offres",
+    "delivery": "Prendre des commandes en livraison",
+    "printing": "Imprimer les tickets cuisine depuis les applis iPad et Android",
+    "whatsappGraphics": "Utiliser les réponses automatiques WhatsApp et les visuels de planning pour les réseaux sociaux",
+    "whatsapp": "Utiliser les réponses automatiques WhatsApp",
+    "graphics": "Utiliser les visuels de planning pour les réseaux sociaux"
+  },
+  "cheapest": {
+    "line": "L’offre la moins chère : {bands}.",
+    "first": "{plan} en dessous d’environ {amount} de commandes en ligne par mois",
+    "middle": "{plan} d’environ {from} à {to}",
+    "last": "{plan} au-delà d’environ {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} et {b}"
+  },
+  "notCardReader": "Pas un TPE : HatchGrab fonctionne avec le terminal de paiement que le food truck utilise déjà"
 }

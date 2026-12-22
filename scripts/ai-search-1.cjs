@@ -57,7 +57,8 @@ const ROWS = { ieOff: () => [LP1E.GB(), LP1E.US_ON(), IE(false)], ieOn: () => [L
   const getLlms = async (rows, host) => run({ rows, host }, async () => { LT.__p(); LT.__c?.(); const r = await LT.GET(); return { status: r.status, type: r.headers.get('content-type'), body: await r.text() } })
   const off = await getLlms(ROWS.ieOff(), 'www.hatchgrab.com')
   t('HatchGrab host: 200, text/markdown', off.status === 200 && /text\/markdown/.test(off.type || ''), off)
-  t('it opens with the H1 and a one-sentence summary (llmstxt.org shape)', /^# HatchGrab\n\n> HatchGrab is online ordering, pre-orders and a kitchen screen for food trucks and mobile catering: /.test(off.body), off.body.slice(0, 200))
+  // ⚠️ RE-PINNED (seo-wording-2, 22 December 2026, docs/seo-wording-2-report.md): the summary is the approved standard definition.
+  t('it opens with the H1 and the summary (llmstxt.org shape)', /^# HatchGrab\n\n> HatchGrab is online ordering and kitchen management software for food trucks and mobile caterers\. /.test(off.body), off.body.slice(0, 200))
   // ⚠️ RE-PINNED (pricing-copy-1, 11 November 2026): Pay as you go's line says "on online orders." (lib/llms-text.ts feeSentence).
   // ⚠️ RE-PINNED (pricing-copy-2, 11 November 2026): Pro's line and the general fee paragraph say "online orders" too.
   t('switched on: United Kingdom and United States, each with its own plans and prices from the data', /### United Kingdom \(GBP\)[\s\S]*- Pay as you go: £0 per truck per month\. 0\.99% on online orders\.[\s\S]*- Pro: £29 per truck per month\. First £4,000 of online orders included each month, then 0\.99% on online orders\.[\s\S]*- Unlimited: £69 per truck per month\. No HatchGrab fee on online orders\./.test(off.body)

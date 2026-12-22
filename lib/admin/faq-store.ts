@@ -75,7 +75,10 @@ export const serviceFaqStore: FaqStore = {
       const path = cmp.get(c.countryCode)?.status === 'live' ? comparisonPath(c.countryCode, c.locale) : null
       return path ? HATCHGRAB_ORIGIN + path : null
     }
-    return { catalog, aliases, countries: countries.filter(c => c.enabled).map(settings => ({ settings, apps: flags.get(settings.countryCode) === true, comparisonUrl: urlOf(settings) })) }
+    // seo-wording-2: the card terminal brands for {terminal.keep} (a failed read is logged and names none).
+    const { readCardTerminalBrands } = await import('@/lib/card-terminals-server')
+    const terminals = await readCardTerminalBrands()
+    return { catalog, aliases, terminals, countries: countries.filter(c => c.enabled).map(settings => ({ settings, apps: flags.get(settings.countryCode) === true, comparisonUrl: urlOf(settings) })) }
   },
   async insertSection(row) {
     const { data, error } = await (await db()).from('faq_sections').insert(columnsOf(row)).select(SECTION_COLUMNS).single()

@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "Foodtruck-Bestellsystem & Online-Vorbestellung | HatchGrab",
-    "description": "Online-Vorbestellung und Click & Collect für Foodtrucks und Imbisswagen. Abholzeiten, Küchenkapazität und Bestand an einem Ort. Jetzt kostenlos testen."
+    "description": "Online-Bestellsystem für Foodtrucks und Imbisswagen. Vorbestellungen, Abholzeiten, Küchenbestellungen und Bestand an einem Ort. Kostenlos testen."
   },
   "features": {
     "title": "Funktionen & Tarife für Foodtrucks | HatchGrab {country}",
@@ -10,10 +10,10 @@
     "descriptionNoDelivery": "Vorbestellung, Abholzeiten, Küchenmonitor, Bestand, Allergene, Menüs und Bondruck für Foodtrucks. Alle Tarife im Vergleich."
   },
   "faq": {
-    "title": "FAQ zum Foodtruck-Bestellsystem | HatchGrab {country}",
-    "titleNoCountry": "FAQ zum Foodtruck-Bestellsystem | HatchGrab",
-    "description": "Antworten zu Preisen, Gebühren, Geräten, Kartenterminals, Lieferung und dazu, wie Online-Vorbestellungen für Foodtrucks und Imbisswagen funktionieren.",
-    "descriptionNoDelivery": "Antworten zu Preisen, Gebühren, Geräten, Kartenterminals und dazu, wie Online-Vorbestellungen für Foodtrucks und Imbisswagen funktionieren."
+    "title": "FAQ zur Foodtruck-Bestellsoftware | HatchGrab {country}",
+    "titleNoCountry": "FAQ zur Foodtruck-Bestellsoftware | HatchGrab",
+    "description": "Antworten zu Preisen, Gebühren, Geräten, Kartenterminals, Lieferung und wie Online-Bestellung und Vorbestellung bei Foodtrucks funktionieren.",
+    "descriptionNoDelivery": "Antworten zu Preisen, Gebühren, Geräten, Kartenterminals und dazu, wie Online-Bestellung und Vorbestellung bei Foodtrucks funktionieren."
   },
   "comparison": {
     "title": "Foodtruck-Bestellsysteme: Vergleich {country} | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab ist Online-Bestell- und Küchensoftware, entwickelt für Foodtrucks und mobile Caterer. Funktionen, Tarife und Preise ({country}).",
     "descriptionNoCountry": "HatchGrab ist Online-Bestell- und Küchensoftware, entwickelt für Foodtrucks und mobile Caterer. Funktionen, Tarife und Preise."
   },
-  "appDescription": "HatchGrab ist Software für Online-Bestellungen und Küchenmanagement, entwickelt für Foodtrucks und mobile Caterer. Kunden bestellen vorab und wählen eine Abholzeit. Der Foodtruck steuert Küchenkapazität und Bestand und wickelt Online-Bestellungen und Bestellungen vor Ort auf einem Bildschirm ab.",
-  "productInfoLink": "HatchGrab Produktinformationen: Funktionen, Preise und Angaben zum Unternehmen"
+  "appDescription": "HatchGrab ist Software für Online-Bestellungen und Küchenmanagement für Foodtrucks und mobile Caterer. Kunden bestellen vorab per Smartphone, und Betreiber verwalten Online-Vorbestellungen und Bestellungen vor Ort zusammen auf einem Küchenmonitor.",
+  "productInfoLink": "HatchGrab Produktinformationen: Funktionen, Preise und Angaben zum Unternehmen",
+  "preOrder": {
+    "title": "Foodtruck-Vorbestellsystem & Click & Collect | HatchGrab",
+    "titleShort": "Vorbestellsystem für Foodtrucks | HatchGrab",
+    "description": "Lassen Sie Kunden bei Ihrem Foodtruck vorbestellen und eine Abholzeit wählen. Optionale Limits passen Bestellungen an Ihre Küche an. Kostenlos testen."
+  },
+  "onlineOrdering": {
+    "title": "Online-Bestellsystem für Foodtrucks | HatchGrab {country}",
+    "titleNoCountry": "Online-Bestellsystem für Foodtrucks | HatchGrab",
+    "description": "Ihr Foodtruck bekommt eine eigene Online-Bestellseite. Kunden bestellen direkt per Smartphone, ohne App, über einen Link oder QR-Code. Kostenlos testen."
+  },
+  "kds": {
+    "title": "Küchenmonitor (KDS) für Foodtrucks | HatchGrab {country}",
+    "titleNoCountry": "Küchenmonitor (KDS) für Foodtrucks | HatchGrab",
+    "description": "Ein Küchenmonitor für Online-Vorbestellungen und Bestellungen vor Ort, im Browser oder in den Apps für iPad und Android. Für Foodtrucks. Kostenlos testen.",
+    "descriptionWeb": "Ein Küchenmonitor für Online-Vorbestellungen und Bestellungen vor Ort, in jedem Webbrowser. Für Foodtrucks gemacht. Kostenlos testen."
+  }
 }

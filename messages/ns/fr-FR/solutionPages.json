@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Système de précommande pour food trucks",
+    "onlineOrdering": "Commande en ligne pour food trucks",
+    "kds": "Écran cuisine (KDS) pour food trucks"
+  },
+  "links": {
+    "preOrder": "précommandes et click and collect",
+    "onlineOrdering": "votre propre page de commande en ligne",
+    "kds": "écran cuisine (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Pas d’abonnement mensuel avec {plan} ({fee} sur les commandes en ligne).",
+    "from": "À partir de {price} par mois avec {plan}.",
+    "cardFees": "Des frais de paiement par carte s’appliquent aux commandes en ligne."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Proposez le click and collect depuis votre food truck. Les clients commandent avant d’arriver au comptoir et choisissent une heure de retrait : plus besoin de faire la queue.",
+    "howTitle": "Comment ça marche",
+    "how": {
+      "share": "Partagez votre lien de commande ou votre QR code sur les réseaux sociaux, sur votre site web ou au food truck.",
+      "choose": "Les clients choisissent leurs plats et une heure de retrait, sans appli à télécharger.",
+      "screen": "La commande s’affiche sur votre écran cuisine avec vos commandes au comptoir.",
+      "collect": "Les clients récupèrent leur commande à l’heure choisie."
+    },
+    "controlTitle": "Ce que vous maîtrisez",
+    "control": {
+      "capacity": "Une limite optionnelle sur ce que votre cuisine prépare par créneau, pour que les heures de retrait suivent ce qu’elle peut cuisiner. Par exemple, un camion pizza peut caler les heures de retrait sur le nombre de pizzas que son four peut cuire.",
+      "spacing": "L’écart entre les heures de retrait",
+      "stock": "Les stocks : un article avec un stock défini passe automatiquement en épuisé",
+      "events": "L’ouverture et la fermeture des précommandes pour les articles à commander à l’avance, à chaque événement, festivals et événements privés compris"
+    },
+    "cta": "Importez une photo de votre carte et voyez votre page de précommande en moins de 60 secondes."
+  },
+  "onlineOrdering": {
+    "intro": "Donnez à votre food truck sa propre page de commande en ligne. Les clients commandent directement chez vous sur leur téléphone, sans appli à télécharger et sans plateforme intermédiaire.",
+    "pageTitle": "Votre page de commande",
+    "page": {
+      "menu": "Votre carte et vos prix",
+      "allergens": "Les informations sur les allergènes",
+      "deals": "Des formules aux prix que vous fixez",
+      "times": "Les heures de retrait",
+      "delivery": "La livraison avec {plans}",
+      "deliveryAll": "La livraison"
+    },
+    "shareTitle": "Partagez-la partout",
+    "share": {
+      "social": "Vos publications et votre bio sur les réseaux sociaux",
+      "website": "Votre site web",
+      "qrBranded": "Un QR code sur le food truck (simple avec toutes les offres ; à vos couleurs avec {plans})",
+      "qrAll": "Un QR code simple ou à vos couleurs sur le food truck",
+      "qrPlain": "Un QR code sur le food truck",
+      "schedule": "Votre page planning, qui indique aux clients où vous vous installez"
+    },
+    "builtTitle": "Pensé pour la restauration mobile",
+    "built": {
+      "events": "Chaque événement a son propre lieu et ses propres horaires",
+      "private": "Des événements privés où seuls les clients invités peuvent commander",
+      "oneScreen": "Les commandes en ligne et au comptoir sur un seul écran cuisine",
+      "suits": "Convient à tous les food trucks et camions, de la pizza, des burgers et du café aux stands de street food et aux traiteurs de festival"
+    },
+    "cta": "Importez une photo de votre carte et voyez votre page de commande en moins de 60 secondes."
+  },
+  "kds": {
+    "introApps": "Gérez ensemble les précommandes en ligne et les commandes au comptoir sur un seul écran cuisine (KDS). Il fonctionne dans un navigateur web et dans les applis iPad et Android.",
+    "introWeb": "Gérez ensemble les précommandes en ligne et les commandes au comptoir sur un seul écran cuisine (KDS). Il fonctionne dans un navigateur web.",
+    "screenTitle": "À l’écran",
+    "screen": {
+      "together": "Les précommandes en ligne et les commandes au comptoir ensemble",
+      "waiting": "Les commandes à préparer",
+      "ready": "Les commandes prêtes à remettre"
+    },
+    "busyTitle": "Pensé pour les coups de feu",
+    "busy": {
+      "walkUp": "Ajoutez une commande au comptoir en quelques gestes",
+      "printing": "Imprimez les tickets cuisine depuis les applis iPad et Android",
+      "offlineApps": "Activez la protection hors ligne pour mettre en pause la commande en ligne si votre connexion coupe ; vous pouvez toujours ajouter des commandes au comptoir dans les applis iPad et Android",
+      "offlineWeb": "Activez la protection hors ligne pour mettre en pause la commande en ligne si votre connexion coupe",
+      "terminal": "Gardez votre TPE actuel pour les paiements au comptoir : HatchGrab n’est pas une caisse"
+    },
+    "cta": "Importez une photo de votre carte et voyez votre écran cuisine en moins de 60 secondes."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Forhåndsbestilling for matbiler",
+    "onlineOrdering": "Nettbestilling for matbiler",
+    "kds": "Kjøkkenskjerm for matbiler"
+  },
+  "links": {
+    "preOrder": "forhåndsbestilling og klikk og hent",
+    "onlineOrdering": "din egen bestillingsside på nett",
+    "kds": "kjøkkenskjerm (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Ingen månedsavgift på {plan} ({fee} på nettbestillinger).",
+    "from": "Fra {price} i måneden på {plan}.",
+    "cardFees": "Kortgebyrer kommer i tillegg på nettbestillinger."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Tilby klikk og hent fra matbilen din. Kundene bestiller før de kommer til luka og velger en hentetid, så de slipper køen.",
+    "howTitle": "Slik fungerer det",
+    "how": {
+      "share": "Del bestillingslenken eller QR-koden din på sosiale medier, på nettsiden din eller ved bilen.",
+      "choose": "Kundene velger mat og hentetid, uten app som må lastes ned.",
+      "screen": "Bestillingen dukker opp på kjøkkenskjermen sammen med bestillingene ved bilen.",
+      "collect": "Kundene henter til tiden de valgte."
+    },
+    "controlTitle": "Dette styrer du",
+    "control": {
+      "capacity": "En valgfri grense for hvor mye kjøkkenet ditt lager i hvert tidsvindu, slik at hentetidene passer med det det rekker. En pizzabil kan for eksempel tilpasse hentetidene til hvor mange pizzaer ovnen rekker å steke.",
+      "spacing": "Hvor tett hentetidene ligger",
+      "stock": "Lager: varer med lagerantall merkes automatisk som utsolgt",
+      "events": "Når forhåndsbestillingen åpner og stenger for varer som må bestilles i forveien, på hvert arrangement, også festivaler og private arrangementer"
+    },
+    "cta": "Last opp et bilde av menyen din og se forhåndsbestillingssiden din på under 60 sekunder."
+  },
+  "onlineOrdering": {
+    "intro": "Gi matbilen din sin egen bestillingsside på nett. Kundene bestiller direkte fra deg på mobilen, uten app som må lastes ned og uten noen plattform imellom.",
+    "pageTitle": "Bestillingssiden din",
+    "page": {
+      "menu": "Menyen og prisene dine",
+      "allergens": "Allergeninformasjon",
+      "deals": "Måltider til priser du bestemmer",
+      "times": "Hentetider",
+      "delivery": "Levering på {plans}",
+      "deliveryAll": "Levering"
+    },
+    "shareTitle": "Del den overalt",
+    "share": {
+      "social": "Innleggene og bioen din på sosiale medier",
+      "website": "Nettsiden din",
+      "qrBranded": "En QR-kode på bilen (vanlig på alle abonnementer; med egen logo på {plans})",
+      "qrAll": "En vanlig QR-kode eller en med egen logo på bilen",
+      "qrPlain": "En QR-kode på bilen",
+      "schedule": "Kalendersiden din, som viser kundene hvor du kommer til å stå"
+    },
+    "builtTitle": "Laget for mobile matbedrifter",
+    "built": {
+      "events": "Hvert arrangement har sitt eget sted og sine egne tider",
+      "private": "Private arrangementer der bare inviterte kunder kan bestille",
+      "oneScreen": "Nettbestillinger og bestillinger ved bilen på én kjøkkenskjerm",
+      "suits": "Passer for alle slags matbiler og matvogner, fra pizza, burgere og kaffe til street food-boder og festivalservering"
+    },
+    "cta": "Last opp et bilde av menyen din og se bestillingssiden din på under 60 sekunder."
+  },
+  "kds": {
+    "introApps": "Håndter forhåndsbestillinger på nett og bestillinger ved bilen samlet på én kjøkkenskjerm (KDS). Den kjører i nettleseren og i appene for iPad og Android.",
+    "introWeb": "Håndter forhåndsbestillinger på nett og bestillinger ved bilen samlet på én kjøkkenskjerm (KDS). Den kjører i nettleseren.",
+    "screenTitle": "På skjermen",
+    "screen": {
+      "together": "Forhåndsbestillinger på nett og bestillinger ved bilen samlet",
+      "waiting": "Bestillinger som venter på å bli laget",
+      "ready": "Bestillinger som er klare til å leveres ut"
+    },
+    "busyTitle": "Laget for travle vakter",
+    "busy": {
+      "walkUp": "Legg inn bestillinger ved bilen med noen få trykk",
+      "printing": "Skriv ut kjøkkenbonger fra appene for iPad og Android",
+      "offlineApps": "Slå på frakoblingsbeskyttelse for å sette nettbestillinger på pause hvis tilkoblingen din faller ut; bestillinger ved bilen kan fortsatt legges inn i appene for iPad og Android",
+      "offlineWeb": "Slå på frakoblingsbeskyttelse for å sette nettbestillinger på pause hvis tilkoblingen din faller ut",
+      "terminal": "Behold betalingsterminalen du har for betalinger ved bilen: HatchGrab er ikke et kassasystem"
+    },
+    "cta": "Last opp et bilde av menyen din og se kjøkkenskjermen din på under 60 sekunder."
+  }
+}

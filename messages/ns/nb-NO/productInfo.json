@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: produktinformasjon",
-  "intro": "HatchGrab er programvare for nettbestilling og kjøkkenstyring, laget for matbiler og mobil servering.",
   "company": "Selskap",
   "website": "Nettside",
-  "doesTitle": "Dette gjør HatchGrab",
-  "does": {
-    "preorders": "Forhåndsbestilling på nett fra kundens telefon, uten app som må lastes ned",
-    "collectionTimes": "Kundene velger en hentetid, og du kan begrense tidene som tilbys til det kjøkkenet rekker å lage",
-    "stock": "Lageroversikt, der varer merkes som utsolgt",
-    "kitchenScreenApps": "Kjøkkenskjerm for nettbestillinger og bestillinger ved bilen samlet, i nettleseren og i appene for iPad og Android",
-    "kitchenScreenWeb": "Kjøkkenskjerm for nettbestillinger og bestillinger ved bilen samlet, i nettleseren",
-    "schedulePage": "Kalenderside som viser hvor bilen står",
-    "allergens": "Allergeninformasjon for hver rett",
-    "mealDeals": "Måltider",
-    "privateEvents": "Private arrangementer",
-    "delivery": "Leveringsbestillinger",
-    "ticketPrinting": "Utskrift av kjøkkenbonger i appene for iPad og Android",
-    "whatsapp": "Automatiske svar på WhatsApp",
-    "socialGraphics": "Kalendergrafikk for sosiale medier"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Priser ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "ingen HatchGrab-gebyr på nettbestillinger"
   },
   "walkUpFree": "Bestillinger ved bilen har aldri HatchGrab-gebyr",
-  "cardFees": "Kortgebyrer for nettbestillinger belastes separat",
+  "cardFees": "Kortgebyrer kommer i tillegg på nettbestillinger",
   "trial": "Gratis prøveperiode, ikke behov for kort",
   "notTitle": "Dette er HatchGrab ikke",
-  "notTill": "Ikke et kassasystem eller en kortleser: det fungerer sammen med betalingsterminalen bilen allerede bruker",
+  "notTill": "Ikke et kassasystem",
   "notMarketplace": "Ikke en leveringsplattform: kundene bestiller direkte fra bilen",
   "pagesTitle": "Offisielle sider",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Ofte stilte spørsmål",
     "comparison": "Bestillingssystemer for matbiler sammenlignet"
   },
-  "lastUpdated": "Sist oppdatert: {date}"
+  "lastUpdated": "Sist oppdatert: {date}",
+  "whoTitle": "Hvem HatchGrab er for",
+  "who": {
+    "trucks": "Matbiler og matvogner som serverer all slags mat: pizza, burgere, kaffe, street food og mer",
+    "markets": "Street food-selgere og markedsboder",
+    "caterers": "Mobil servering på festivaler og arrangementer"
+  },
+  "bestFor": "Best for mobile matbedrifter som vil la kundene bestille på forhånd og velge en hentetid, med nettbestillinger og bestillinger ved bilen på én kjøkkenskjerm.",
+  "notFor": "Ikke for: restauranter med bordservering som trenger bordstyring, eller bedrifter som ser etter et kassasystem eller en kortleser.",
+  "customersTitle": "Dette kan kundene gjøre",
+  "customers": {
+    "menu": "Åpne menyen til bilen på mobilen, uten app som må lastes ned",
+    "payOnline": "Bestille og betale på nett",
+    "collectionTime": "Velge en hentetid",
+    "qr": "Bestille ved å skanne en QR-kode ved bilen",
+    "allergens": "Se allergeninformasjon før de bestiller"
+  },
+  "truckTitle": "Dette kan matbilen gjøre",
+  "truck": {
+    "kitchenScreenApps": "Håndtere forhåndsbestillinger på nett og bestillinger ved bilen samlet på én kjøkkenskjerm, i nettleseren eller i appene for iPad og Android",
+    "kitchenScreenWeb": "Håndtere forhåndsbestillinger på nett og bestillinger ved bilen samlet på én kjøkkenskjerm, i nettleseren",
+    "capacity": "Begrense hentetidene til det kjøkkenet rekker å lage, om ønskelig",
+    "stock": "Holde oversikt over lageret: varer med lagerantall merkes automatisk som utsolgt",
+    "schedule": "Vise hvor den står på en kalenderside",
+    "mealDeals": "Lage måltider til priser den selv bestemmer",
+    "privateEvents": "Sette opp private arrangementer der bare inviterte kunder kan bestille",
+    "offlineApps": "Slå på frakoblingsbeskyttelse for å sette nettbestillinger på pause hvis tilkoblingen faller ut; bestillinger ved bilen kan fortsatt legges inn i appene for iPad og Android",
+    "offlineWeb": "Slå på frakoblingsbeskyttelse for å sette nettbestillinger på pause hvis tilkoblingen faller ut",
+    "qrBranded": "Bruke en vanlig QR-kode på alle abonnementer, eller en QR-kode med egen logo på {plans}",
+    "qrAll": "Bruke en vanlig QR-kode eller en med egen logo på alle abonnementer",
+    "qrPlain": "Bruke en vanlig QR-kode på alle abonnementer",
+    "delivery": "Ta imot leveringsbestillinger",
+    "printing": "Skrive ut kjøkkenbonger fra appene for iPad og Android",
+    "whatsappGraphics": "Bruke automatiske svar på WhatsApp og kalendergrafikk for sosiale medier",
+    "whatsapp": "Bruke automatiske svar på WhatsApp",
+    "graphics": "Bruke kalendergrafikk for sosiale medier"
+  },
+  "cheapest": {
+    "line": "Hvilket abonnement som er billigst: {bands}.",
+    "first": "{plan} under omtrent {amount} i nettbestillinger i måneden",
+    "middle": "{plan} fra omtrent {from} til {to}",
+    "last": "{plan} over omtrent {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} og {b}"
+  },
+  "notCardReader": "Ikke en kortleser: det fungerer sammen med betalingsterminalen bilen allerede bruker"
 }

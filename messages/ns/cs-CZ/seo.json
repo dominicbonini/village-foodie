@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "Online objednávkový systém pro food trucky | HatchGrab",
-    "description": "Online předobjednávky s osobním vyzvednutím pro food trucky a street food. Časy vyzvednutí, kapacita kuchyně a zásoby na jednom místě. Vyzkoušejte zdarma."
+    "title": "Objednávky a předobjednávky pro food trucky | HatchGrab",
+    "description": "Online objednávky pro food trucky a street food. Předobjednávky, časy vyzvednutí, objednávky v kuchyni a zásoby na jednom místě. Vyzkoušejte zdarma."
   },
   "features": {
     "title": "Funkce a tarify pro food trucky | HatchGrab {country}",
@@ -10,10 +10,10 @@
     "descriptionNoDelivery": "Předobjednávky, časy vyzvednutí, kuchyňská obrazovka, zásoby, alergeny, menu a tisk lístků pro food trucky. Porovnejte všechny tarify."
   },
   "faq": {
-    "title": "Časté dotazy k objednávkovému systému | HatchGrab {country}",
-    "titleNoCountry": "Časté dotazy k objednávkovému systému | HatchGrab",
-    "description": "Odpovědi na ceny, poplatky, vybavení, platební terminály, rozvoz a fungování online předobjednávek pro food trucky a street food.",
-    "descriptionNoDelivery": "Odpovědi na ceny, poplatky, vybavení, platební terminály a fungování online předobjednávek pro food trucky a street food."
+    "title": "Objednávkový systém pro food trucky – FAQ | HatchGrab {country}",
+    "titleNoCountry": "Objednávkový systém pro food trucky – FAQ | HatchGrab",
+    "description": "Odpovědi na ceny, poplatky, vybavení, platební terminály, rozvoz a na to, jak fungují online objednávky a předobjednávky pro food trucky.",
+    "descriptionNoDelivery": "Odpovědi na ceny, poplatky, vybavení, platební terminály a na to, jak fungují online objednávky a předobjednávky pro food trucky."
   },
   "comparison": {
     "title": "Objednávkové systémy pro food trucky ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab je software pro online objednávky a řízení kuchyně, vytvořený pro food trucky a mobilní catering. Funkce, tarify a ceny ({country}).",
     "descriptionNoCountry": "HatchGrab je software pro online objednávky a řízení kuchyně, vytvořený pro food trucky a mobilní catering. Funkce, tarify a ceny."
   },
-  "appDescription": "HatchGrab je software pro online objednávky a řízení kuchyně, vytvořený pro food trucky a mobilní catering. Zákazníci si objednají předem a vyberou si čas vyzvednutí. Food truck řídí kapacitu kuchyně a zásoby a vyřizuje online objednávky i objednávky na místě z jedné obrazovky.",
-  "productInfoLink": "Informace o produktu HatchGrab: funkce, ceny a údaje o společnosti"
+  "appDescription": "HatchGrab je software pro online objednávky a řízení kuchyně pro food trucky a mobilní catering. Zákazníci si objednají předem ze svého telefonu a provozovatelé mají online předobjednávky i objednávky na místě pohromadě na jedné kuchyňské obrazovce.",
+  "productInfoLink": "Informace o produktu HatchGrab: funkce, ceny a údaje o společnosti",
+  "preOrder": {
+    "title": "Předobjednávky a osobní vyzvednutí pro food trucky | HatchGrab",
+    "titleShort": "Předobjednávky pro food trucky | HatchGrab",
+    "description": "Zákazníci si u vašeho food trucku objednají předem a vyberou si čas vyzvednutí. Volitelné limity sladí objednávky s kapacitou kuchyně. Vyzkoušejte zdarma."
+  },
+  "onlineOrdering": {
+    "title": "Online objednávky pro food trucky | HatchGrab {country}",
+    "titleNoCountry": "Online objednávky pro food trucky | HatchGrab",
+    "description": "Vlastní objednávková stránka pro váš food truck. Zákazníci objednávají přímo z telefonu, bez aplikace, přes odkaz nebo QR kód. Vyzkoušejte zdarma."
+  },
+  "kds": {
+    "title": "Kuchyňská obrazovka (KDS) pro food trucky | HatchGrab {country}",
+    "titleNoCountry": "Kuchyňská obrazovka (KDS) pro food trucky | HatchGrab",
+    "description": "Jedna kuchyňská obrazovka pro food trucky: online předobjednávky i objednávky na místě, v prohlížeči či v aplikacích pro iPad a Android. Zkuste zdarma.",
+    "descriptionWeb": "Jedna kuchyňská obrazovka pro online předobjednávky i objednávky na místě, v jakémkoli prohlížeči. Vytvořeno pro food trucky. Vyzkoušejte zdarma."
+  }
 }

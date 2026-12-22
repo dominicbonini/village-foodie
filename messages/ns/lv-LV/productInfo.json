@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: produkta informācija",
-  "intro": "HatchGrab ir tiešsaistes pasūtījumu un virtuves pārvaldības programmatūra, kas veidota food truck un izbraukuma ēdināšanas uzņēmumiem.",
   "company": "Uzņēmums",
   "website": "Tīmekļa vietne",
-  "doesTitle": "Ko dara HatchGrab",
-  "does": {
-    "preorders": "Iepriekšēji pasūtījumi tiešsaistē no klienta tālruņa, bez lietotnes lejupielādes",
-    "collectionTimes": "Klienti izvēlas saņemšanas laiku, un jūs varat ierobežot piedāvātos laikus atbilstoši tam, cik virtuve spēj pagatavot",
-    "stock": "Krājumu uzskaite ar preču atzīmēšanu kā izpārdotas",
-    "kitchenScreenApps": "Virtuves ekrāns tiešsaistes un uz vietas veiktajiem pasūtījumiem kopā, tīmekļa pārlūkprogrammā un iPad un Android lietotnēs",
-    "kitchenScreenWeb": "Virtuves ekrāns tiešsaistes un uz vietas veiktajiem pasūtījumiem kopā, tīmekļa pārlūkprogrammā",
-    "schedulePage": "Grafika lapa, kurā redzams, kur busiņš tirgojas",
-    "allergens": "Alergēnu informācija katram ēdienam",
-    "mealDeals": "Komplekti",
-    "privateEvents": "Privāti pasākumi",
-    "delivery": "Piegādes pasūtījumi",
-    "ticketPrinting": "Virtuves čeku drukāšana iPad un Android lietotnēs",
-    "whatsapp": "WhatsApp automātiskās atbildes",
-    "socialGraphics": "Darba grafika attēli sociālajiem tīkliem"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Cenas ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "bez HatchGrab komisijas par tiešsaistes pasūtījumiem"
   },
   "walkUpFree": "Par pasūtījumiem uz vietas HatchGrab komisiju neņem nekad",
-  "cardFees": "Karšu maksājumu apstrādes maksa par tiešsaistes pasūtījumiem tiek iekasēta atsevišķi",
+  "cardFees": "Tiešsaistes pasūtījumiem tiek piemērotas karšu maksājumu apstrādes maksas",
   "trial": "Bezmaksas izmēģinājums, karte nav vajadzīga",
   "notTitle": "Kas HatchGrab nav",
-  "notTill": "Nav kases sistēma vai karšu lasītājs: darbojas kopā ar maksājumu termināli, ko busiņš jau izmanto",
+  "notTill": "Nav kases sistēma",
   "notMarketplace": "Nav piegādes platforma: klienti pasūta tieši no busiņa",
   "pagesTitle": "Oficiālās lapas",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Biežāk uzdotie jautājumi",
     "comparison": "Food truck pasūtījumu sistēmu salīdzinājums"
   },
-  "lastUpdated": "Pēdējo reizi atjaunināts: {date}"
+  "lastUpdated": "Pēdējo reizi atjaunināts: {date}",
+  "whoTitle": "Kam paredzēts HatchGrab",
+  "who": {
+    "trucks": "Food truck un ēdiena busiņi, kas piedāvā jebkādu ēdienu: picas, burgerus, kafiju, ielu ēdienu un citu",
+    "markets": "Ielu ēdiena tirgotāji un tirgus stendi",
+    "caterers": "Izbraukuma ēdinātāji festivālos un pasākumos"
+  },
+  "bestFor": "Vislabāk piemērots mobilajiem ēdināšanas uzņēmumiem, kas vēlas, lai klienti pasūta iepriekš un izvēlas saņemšanas laiku, un lai tiešsaistes un uz vietas veiktie pasūtījumi būtu vienā virtuves ekrānā.",
+  "notFor": "Nav paredzēts: restorāniem ar galdu apkalpošanu, kam vajadzīga galdu pārvaldība, vai uzņēmumiem, kas meklē kases sistēmu vai karšu lasītāju.",
+  "customersTitle": "Ko var darīt klienti",
+  "customers": {
+    "menu": "Atvērt busiņa ēdienkarti savā tālrunī, bez lietotnes lejupielādes",
+    "payOnline": "Pasūtīt un samaksāt tiešsaistē",
+    "collectionTime": "Izvēlēties saņemšanas laiku",
+    "qr": "Pasūtīt, noskenējot QR kodu pie busiņa",
+    "allergens": "Pirms pasūtīšanas redzēt informāciju par alergēniem"
+  },
+  "truckTitle": "Ko var darīt busiņš",
+  "truck": {
+    "kitchenScreenApps": "Pārvaldīt iepriekšējos tiešsaistes pasūtījumus un pasūtījumus uz vietas kopā vienā virtuves ekrānā, tīmekļa pārlūkprogrammā vai iPad un Android lietotnēs",
+    "kitchenScreenWeb": "Pārvaldīt iepriekšējos tiešsaistes pasūtījumus un pasūtījumus uz vietas kopā vienā virtuves ekrānā, tīmekļa pārlūkprogrammā",
+    "capacity": "Pēc izvēles ierobežot saņemšanas laikus atbilstoši tam, cik virtuve spēj pagatavot",
+    "stock": "Uzskaitīt krājumus: preces ar norādītu krājumu daudzumu automātiski tiek atzīmētas kā izpārdotas",
+    "schedule": "Grafika lapā rādīt, kur tas tirgojas",
+    "mealDeals": "Veidot komplektus par paša noteiktām cenām",
+    "privateEvents": "Izveidot privātus pasākumus, kuros var pasūtīt tikai uzaicināti klienti",
+    "offlineApps": "Ieslēgt bezsaistes aizsardzību, lai apturētu tiešsaistes pasūtījumus, ja pazūd savienojums; pasūtījumus uz vietas joprojām var pievienot iPad un Android lietotnēs",
+    "offlineWeb": "Ieslēgt bezsaistes aizsardzību, lai apturētu tiešsaistes pasūtījumus, ja pazūd savienojums",
+    "qrBranded": "Izmantot parastu QR kodu jebkurā plānā vai zīmolotu QR kodu ({plans})",
+    "qrAll": "Izmantot parastu vai zīmolotu QR kodu jebkurā plānā",
+    "qrPlain": "Izmantot parastu QR kodu jebkurā plānā",
+    "delivery": "Pieņemt piegādes pasūtījumus",
+    "printing": "Drukāt virtuves čekus no iPad un Android lietotnēm",
+    "whatsappGraphics": "Izmantot WhatsApp automātiskās atbildes un darba grafika attēlus sociālajiem tīkliem",
+    "whatsapp": "Izmantot WhatsApp automātiskās atbildes",
+    "graphics": "Izmantot darba grafika attēlus sociālajiem tīkliem"
+  },
+  "cheapest": {
+    "line": "Izdevīgākais plāns: {bands}.",
+    "first": "{plan}, ja tiešsaistes pasūtījumu ir mazāk par aptuveni {amount} mēnesī",
+    "middle": "{plan} no aptuveni {from} līdz {to}",
+    "last": "{plan} virs aptuveni {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} un {b}"
+  },
+  "notCardReader": "Nav karšu lasītājs: darbojas kopā ar maksājumu termināli, ko busiņš jau izmanto"
 }

@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Fudtrak uchun oldindan buyurtma tizimi",
+    "onlineOrdering": "Fudtraklar uchun onlayn buyurtma",
+    "kds": "Fudtraklar uchun oshxona ekrani tizimi"
+  },
+  "links": {
+    "preOrder": "oldindan buyurtma va olib ketish",
+    "onlineOrdering": "oʻzingizning onlayn buyurtma sahifangiz",
+    "kds": "oshxona ekrani tizimi"
+  },
+  "pricing": {
+    "noMonthly": "{plan} tarifida oylik toʻlov yoʻq (onlayn buyurtmalardan {fee}).",
+    "from": "{plan} tarifida oyiga {price}dan.",
+    "cardFees": "Onlayn buyurtmalar uchun karta toʻlovlarini qayta ishlash komissiyalari olinadi."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Fudtrakingizda olib ketish xizmatini taklif qiling. Mijozlar oynaga yetib kelmasdan buyurtma beradi va olib ketish vaqtini tanlaydi, shuning uchun navbatda turmaydi.",
+    "howTitle": "Qanday ishlaydi",
+    "how": {
+      "share": "Buyurtma havolasi yoki QR-kodingizni ijtimoiy tarmoqlarda, saytingizda yoki fudtrak yonida ulashing.",
+      "choose": "Mijozlar ilova yuklab olmasdan taom va olib ketish vaqtini tanlaydi.",
+      "screen": "Buyurtma oshxona ekraningizda oyna oldidagi buyurtmalar bilan birga chiqadi.",
+      "collect": "Mijozlar buyurtmani oʻzlari tanlagan vaqtda olib ketadi."
+    },
+    "controlTitle": "Nimalarni siz boshqarasiz",
+    "control": {
+      "capacity": "Har bir vaqt oraligʻida oshxona qancha tayyorlashiga ixtiyoriy cheklov — shunda olib ketish vaqtlari oshxona imkoniyatiga mos keladi. Masalan, pitsa fudtraki olib ketish vaqtlarini pechi nechta pitsa pishira olishiga moslashi mumkin.",
+      "spacing": "Olib ketish vaqtlari orasidagi interval",
+      "stock": "Zaxira: zaxira soni kiritilgan taomlar avtomatik ravishda “tugadi” deb belgilanadi",
+      "events": "Oldindan buyurtma talab qiladigan taomlar uchun oldindan buyurtma qachon ochilishi va yopilishi — har bir tadbirda, jumladan festivallar va shaxsiy tadbirlarda"
+    },
+    "cta": "Menyuingiz rasmini yuklang va oldindan buyurtma sahifangizni 60 soniyadan kamroq vaqtda koʻring."
+  },
+  "onlineOrdering": {
+    "intro": "Fudtrakingizga alohida onlayn buyurtma sahifasini bering. Mijozlar ilova yuklab olmasdan va oradagi vositachi platformasiz telefonidan toʻgʻridan-toʻgʻri sizdan buyurtma beradi.",
+    "pageTitle": "Buyurtma sahifangiz",
+    "page": {
+      "menu": "Menyuingiz va narxlaringiz",
+      "allergens": "Allergenlar haqida maʼlumot",
+      "deals": "Siz belgilagan narxlardagi kombo takliflar",
+      "times": "Olib ketish vaqtlari",
+      "delivery": "{plans} tariflarida yetkazib berish",
+      "deliveryAll": "Yetkazib berish"
+    },
+    "shareTitle": "Istalgan joyda ulashing",
+    "share": {
+      "social": "Ijtimoiy tarmoqlardagi postlaringiz va profil tavsifi",
+      "website": "Saytingiz",
+      "qrBranded": "Fudtrakdagi QR-kod (har qanday tarifda oddiy; {plans} tariflarida brendli)",
+      "qrAll": "Fudtrakdagi oddiy yoki brendli QR-kod",
+      "qrPlain": "Fudtrakdagi QR-kod",
+      "schedule": "Mijozlarga qayerda savdo qilishingizni koʻrsatadigan jadval sahifangiz"
+    },
+    "builtTitle": "Koʻchma ovqatlanish biznesi uchun yaratilgan",
+    "built": {
+      "events": "Har bir tadbirning oʻz joyi va vaqti bor",
+      "private": "Faqat taklif qilingan mijozlar buyurtma bera oladigan shaxsiy tadbirlar",
+      "oneScreen": "Onlayn va oyna oldidagi buyurtmalar bitta oshxona ekranida",
+      "suits": "Pitsa, burger va qahvadan tortib koʻcha taomlari rastalari va festival keyteringigacha har qanday fudtrakka mos"
+    },
+    "cta": "Menyuingiz rasmini yuklang va buyurtma sahifangizni 60 soniyadan kamroq vaqtda koʻring."
+  },
+  "kds": {
+    "introApps": "Onlayn oldindan buyurtmalar va oyna oldidagi buyurtmalarni bitta oshxona ekranida (KDS) birga boshqaring. U brauzerda hamda iPad va Android ilovalarida ishlaydi.",
+    "introWeb": "Onlayn oldindan buyurtmalar va oyna oldidagi buyurtmalarni bitta oshxona ekranida (KDS) birga boshqaring. U brauzerda ishlaydi.",
+    "screenTitle": "Ekranda",
+    "screen": {
+      "together": "Onlayn oldindan buyurtmalar va oyna oldidagi buyurtmalar birga",
+      "waiting": "Tayyorlanishni kutayotgan buyurtmalar",
+      "ready": "Berishga tayyor buyurtmalar"
+    },
+    "busyTitle": "Gavjum ish vaqti uchun yaratilgan",
+    "busy": {
+      "walkUp": "Oyna oldidagi buyurtmalarni bir necha bosishda qoʻshing",
+      "printing": "iPad va Android ilovalaridan oshxona cheklarini chop eting",
+      "offlineApps": "Aloqa uzilsa, onlayn buyurtmalarni vaqtincha toʻxtatish uchun oflayn himoyani yoqing; oyna oldidagi buyurtmalarni iPad va Android ilovalarida qoʻshishda davom etish mumkin",
+      "offlineWeb": "Aloqa uzilsa, onlayn buyurtmalarni vaqtincha toʻxtatish uchun oflayn himoyani yoqing",
+      "terminal": "Oyna oldidagi toʻlovlar uchun hozirgi toʻlov terminalingizdan foydalanishda davom eting: HatchGrab kassa emas"
+    },
+    "cta": "Menyuingiz rasmini yuklang va oshxona ekraningizni 60 soniyadan kamroq vaqtda koʻring."
+  }
+}

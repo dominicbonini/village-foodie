@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "Sistem za online narudžbe za food truckove | HatchGrab",
-    "description": "Online narudžbe unaprijed i preuzimanje za food truckove i street food. Vrijeme preuzimanja, kapacitet kuhinje i zalihe na jednom mjestu. Besplatna proba."
+    "title": "Sistem za narudžbe unaprijed za food truckove | HatchGrab",
+    "description": "Online narudžbe za food truckove i street food. Narudžbe unaprijed, vrijeme preuzimanja, narudžbe u kuhinji i zalihe na jednom mjestu. Besplatna proba."
   },
   "features": {
     "title": "Funkcije i paketi za food truckove | HatchGrab {country}",
@@ -10,10 +10,10 @@
     "descriptionNoDelivery": "Narudžbe unaprijed, vrijeme preuzimanja, kuhinjski ekran, zalihe, alergeni, kombo meniji i štampanje listića za food truckove. Uporedite pakete."
   },
   "faq": {
-    "title": "Česta pitanja za food truck | HatchGrab {country}",
-    "titleNoCountry": "Česta pitanja o narudžbama za food truck | HatchGrab",
-    "description": "Odgovori o cijenama, naknadama, opremi, POS terminalima, dostavi i tome kako rade online narudžbe unaprijed za food truckove i street food.",
-    "descriptionNoDelivery": "Odgovori o cijenama, naknadama, opremi, POS terminalima i tome kako rade online narudžbe unaprijed za food truckove i street food."
+    "title": "Narudžbe za food truck: česta pitanja | HatchGrab {country}",
+    "titleNoCountry": "Narudžbe za food truck: česta pitanja | HatchGrab",
+    "description": "Odgovori o cijenama, naknadama, opremi, POS terminalima, dostavi i tome kako rade online narudžbe i narudžbe unaprijed za food truckove.",
+    "descriptionNoDelivery": "Odgovori o cijenama, naknadama, opremi, POS terminalima i tome kako rade online narudžbe i narudžbe unaprijed za food truckove."
   },
   "comparison": {
     "title": "Sistemi za narudžbe za food truck ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab je softver za online narudžbe i upravljanje kuhinjom za food truckove i mobilni ketering. Funkcije, paketi i cijene ({country}).",
     "descriptionNoCountry": "HatchGrab je softver za online narudžbe i upravljanje kuhinjom za food truckove i mobilni ketering. Funkcije, paketi i cijene."
   },
-  "appDescription": "HatchGrab je softver za online narudžbe i upravljanje kuhinjom, napravljen za food truckove i mobilni ketering. Kupci naručuju unaprijed i biraju vrijeme preuzimanja. Food truck upravlja kapacitetom kuhinje i zalihama te vodi online narudžbe i narudžbe na licu mjesta s jednog ekrana.",
-  "productInfoLink": "Informacije o proizvodu HatchGrab: funkcije, cijene i podaci o kompaniji"
+  "appDescription": "HatchGrab je softver za online narudžbe i upravljanje kuhinjom za food truckove i mobilni ketering. Kupci naručuju unaprijed sa svojih mobitela, a vlasnici online narudžbe unaprijed i narudžbe na licu mjesta vode zajedno na jednom kuhinjskom ekranu.",
+  "productInfoLink": "Informacije o proizvodu HatchGrab: funkcije, cijene i podaci o kompaniji",
+  "preOrder": {
+    "title": "Narudžbe unaprijed i preuzimanje za food truck | HatchGrab",
+    "titleShort": "Narudžbe unaprijed za food truck | HatchGrab",
+    "description": "Kupci naručuju unaprijed iz vašeg food trucka i biraju vrijeme preuzimanja. Neobavezna ograničenja usklađuju narudžbe s kuhinjom. Besplatna proba."
+  },
+  "onlineOrdering": {
+    "title": "Online narudžbe za food truckove | HatchGrab {country}",
+    "titleNoCountry": "Online narudžbe za food truckove | HatchGrab",
+    "description": "Vlastita stranica za online narudžbe za vaš food truck. Kupci naručuju direktno s mobitela, bez aplikacije, putem linka ili QR koda. Besplatna proba."
+  },
+  "kds": {
+    "title": "Kuhinjski ekran (KDS) za food truckove | HatchGrab {country}",
+    "titleNoCountry": "Kuhinjski ekran (KDS) za food truckove | HatchGrab",
+    "description": "Jedan kuhinjski ekran za food truckove: online narudžbe unaprijed i narudžbe na licu mjesta, u pregledniku ili aplikacijama za iPad i Android. Probajte.",
+    "descriptionWeb": "Jedan kuhinjski ekran za food truckove: online narudžbe unaprijed i narudžbe na licu mjesta, u bilo kojem web pregledniku. Besplatna proba."
+  }
 }

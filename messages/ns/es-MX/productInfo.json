@@ -1,13 +1,53 @@
 {
-  "does": {
-    "preorders": "Pedidos anticipados online desde el celular del cliente, sin descargar ninguna app",
-    "collectionTimes": "Los clientes eligen una hora para recoger, y puedes limitar los horarios ofrecidos a lo que la cocina puede preparar",
-    "allergens": "Información de alérgenos de cada platillo",
-    "mealDeals": "Combos"
-  },
   "price": {
     "noMonthly": "sin mensualidad"
   },
-  "notTill": "No es un punto de venta ni una terminal: funciona junto a la terminal que el food truck ya usa",
-  "notMarketplace": "No es una plataforma de entrega a domicilio: los clientes piden directamente al food truck"
+  "notTill": "No es una caja registradora ni un punto de venta",
+  "notMarketplace": "No es una plataforma de entrega a domicilio: los clientes piden directamente al food truck",
+  "whoTitle": "Para quién es HatchGrab",
+  "who": {
+    "trucks": "Food trucks y camiones de comida de cualquier tipo: pizza, hamburguesas, café, antojitos y mucho más",
+    "markets": "Puestos de comida callejera y de mercado",
+    "caterers": "Catering móvil en festivales y eventos"
+  },
+  "bestFor": "Ideal para negocios de comida sobre ruedas que quieren que sus clientes hagan pedidos anticipados y elijan la hora para recoger, con los pedidos online y en ventanilla en una sola pantalla de cocina.",
+  "notFor": "No es para: restaurantes con servicio a la mesa que necesitan gestionar mesas, ni negocios que buscan un punto de venta o una terminal.",
+  "customersTitle": "Qué pueden hacer los clientes",
+  "customers": {
+    "menu": "Abrir el menú del food truck en su celular, sin descargar ninguna app",
+    "payOnline": "Pedir y pagar online",
+    "collectionTime": "Elegir la hora para recoger",
+    "qr": "Pedir escaneando un código QR en el food truck",
+    "allergens": "Ver la información de alérgenos antes de pedir"
+  },
+  "truckTitle": "Qué puede hacer el food truck",
+  "truck": {
+    "kitchenScreenApps": "Gestionar juntos los pedidos anticipados online y los pedidos en ventanilla en una sola pantalla de cocina, en el navegador o en las apps para iPad y Android",
+    "kitchenScreenWeb": "Gestionar juntos los pedidos anticipados online y los pedidos en ventanilla en una sola pantalla de cocina, en el navegador",
+    "capacity": "Limitar, si quiere, los horarios para recoger a lo que la cocina puede preparar",
+    "stock": "Controlar el stock: los platillos con existencias se marcan como agotados automáticamente",
+    "schedule": "Mostrar dónde vende en una página de agenda",
+    "mealDeals": "Crear combos a los precios que decida",
+    "privateEvents": "Crear eventos privados en los que solo pueden pedir los clientes invitados",
+    "offlineApps": "Activar la protección sin conexión para pausar los pedidos online si se cae la conexión; los pedidos en ventanilla se pueden seguir agregando en las apps para iPad y Android",
+    "offlineWeb": "Activar la protección sin conexión para pausar los pedidos online si se cae la conexión",
+    "qrBranded": "Usar un código QR sencillo en todos los planes, o un código QR con su marca en {plans}",
+    "qrAll": "Usar un código QR sencillo o con su marca en todos los planes",
+    "qrPlain": "Usar un código QR sencillo en todos los planes",
+    "delivery": "Recibir pedidos con entrega a domicilio",
+    "printing": "Imprimir comandas desde las apps para iPad y Android",
+    "whatsappGraphics": "Usar respuestas automáticas de WhatsApp e imágenes de su agenda para redes sociales",
+    "whatsapp": "Usar respuestas automáticas de WhatsApp",
+    "graphics": "Usar imágenes de su agenda para redes sociales"
+  },
+  "cardFees": "Los pedidos online tienen comisiones por el procesamiento de pagos con tarjeta",
+  "cheapest": {
+    "line": "Qué plan sale más barato: {bands}.",
+    "first": "{plan} por debajo de unos {amount} en pedidos online al mes",
+    "middle": "{plan} de unos {from} a {to}",
+    "last": "{plan} por encima de unos {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} y {b}"
+  },
+  "notCardReader": "No es una terminal: funciona junto a la terminal que el food truck ya usa"
 }

@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Vooraf bestellen voor foodtrucks",
+    "onlineOrdering": "Online bestellen voor foodtrucks",
+    "kds": "Keukenscherm voor foodtrucks"
+  },
+  "links": {
+    "preOrder": "vooraf bestellen en click & collect",
+    "onlineOrdering": "je eigen online bestelpagina",
+    "kds": "keukenscherm (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Geen maandbedrag bij {plan} ({fee} op online bestellingen).",
+    "from": "Vanaf {price} per maand met {plan}.",
+    "cardFees": "Voor online bestellingen gelden kosten voor kaartbetalingen."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Bied click & collect aan bij je foodtruck. Klanten bestellen al voordat ze bij het luik staan en kiezen een afhaaltijd, zodat ze de rij overslaan.",
+    "howTitle": "Zo werkt het",
+    "how": {
+      "share": "Deel je bestellink of QR-code op social media, op je website of bij de truck.",
+      "choose": "Klanten kiezen hun eten en een afhaaltijd, zonder app te downloaden.",
+      "screen": "De bestelling verschijnt op je keukenscherm, samen met je bestellingen aan de truck.",
+      "collect": "Klanten halen hun bestelling op het gekozen tijdstip op."
+    },
+    "controlTitle": "Wat jij bepaalt",
+    "control": {
+      "capacity": "Een optionele limiet op hoeveel je keuken per tijdvak bereidt, zodat de afhaaltijden passen bij wat ze aankan. Een pizzawagen kan de afhaaltijden bijvoorbeeld afstemmen op hoeveel pizza’s de oven kan bakken.",
+      "spacing": "Hoe ver de afhaaltijden uit elkaar liggen",
+      "stock": "Voorraad: artikelen met een voorraadaantal worden automatisch als uitverkocht gemarkeerd",
+      "events": "Wanneer voorbestellingen openen en sluiten voor artikelen die vooraf besteld moeten worden, bij elk evenement, ook op festivals en privé-evenementen"
+    },
+    "cta": "Upload een foto van je menu en zie binnen 60 seconden je pagina voor vooraf bestellen."
+  },
+  "onlineOrdering": {
+    "intro": "Geef je foodtruck een eigen online bestelpagina. Klanten bestellen rechtstreeks bij jou via hun telefoon, zonder app te downloaden en zonder platform ertussen.",
+    "pageTitle": "Je bestelpagina",
+    "page": {
+      "menu": "Je menu en prijzen",
+      "allergens": "Allergeneninformatie",
+      "deals": "Combideals tegen prijzen die jij bepaalt",
+      "times": "Afhaaltijden",
+      "delivery": "Bezorging in {plans}",
+      "deliveryAll": "Bezorging"
+    },
+    "shareTitle": "Deel hem overal",
+    "share": {
+      "social": "Je social-mediaberichten en bio",
+      "website": "Je website",
+      "qrBranded": "Een QR-code op de truck (gewoon in elk abonnement; met eigen logo in {plans})",
+      "qrAll": "Een gewone QR-code of een QR-code met eigen logo op de truck",
+      "qrPlain": "Een QR-code op de truck",
+      "schedule": "Je planningspagina, die klanten laat zien waar je staat"
+    },
+    "builtTitle": "Gemaakt voor mobiele foodbedrijven",
+    "built": {
+      "events": "Elk evenement heeft een eigen plek en eigen tijden",
+      "private": "Privé-evenementen waar alleen uitgenodigde klanten kunnen bestellen",
+      "oneScreen": "Online bestellingen en bestellingen aan de truck op één keukenscherm",
+      "suits": "Geschikt voor elke foodtruck en snackwagen, van pizza, burgers en koffie tot streetfoodkramen en festivalcateraars"
+    },
+    "cta": "Upload een foto van je menu en zie binnen 60 seconden je bestelpagina."
+  },
+  "kds": {
+    "introApps": "Beheer online voorbestellingen en bestellingen aan de truck samen op één keukenscherm (KDS). Het werkt in een webbrowser en in de iPad- en Android-apps.",
+    "introWeb": "Beheer online voorbestellingen en bestellingen aan de truck samen op één keukenscherm (KDS). Het werkt in een webbrowser.",
+    "screenTitle": "Op het scherm",
+    "screen": {
+      "together": "Online voorbestellingen en bestellingen aan de truck samen",
+      "waiting": "Bestellingen die nog bereid moeten worden",
+      "ready": "Bestellingen die klaar zijn om mee te geven"
+    },
+    "busyTitle": "Gemaakt voor drukke diensten",
+    "busy": {
+      "walkUp": "Bestellingen aan de truck toevoegen met een paar tikken",
+      "printing": "Keukenbonnen printen vanuit de iPad- en Android-apps",
+      "offlineApps": "Offline-bescherming aanzetten om online bestellen te pauzeren als je verbinding wegvalt; bestellingen aan de truck kun je nog steeds toevoegen in de iPad- en Android-apps",
+      "offlineWeb": "Offline-bescherming aanzetten om online bestellen te pauzeren als je verbinding wegvalt",
+      "terminal": "Je huidige pinapparaat blijven gebruiken voor betalingen aan de truck: HatchGrab is geen kassasysteem"
+    },
+    "cta": "Upload een foto van je menu en zie binnen 60 seconden je keukenscherm."
+  }
+}

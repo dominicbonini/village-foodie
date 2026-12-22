@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: tooteinfo",
-  "intro": "HatchGrab on toiduautodele ja mobiilsele toitlustusele loodud veebitellimuste ja köögihalduse tarkvara.",
   "company": "Ettevõte",
   "website": "Veebileht",
-  "doesTitle": "Mida HatchGrab teeb",
-  "does": {
-    "preorders": "Veebis ettetellimused kliendi telefonist, ilma rakendust alla laadimata",
-    "collectionTimes": "Kliendid valivad kättesaamise aja ja sa saad pakutavad ajad piirata sellega, mida köök jõuab valmistada",
-    "stock": "Laoseisu jälgimine ja otsa saanud toodete märkimine",
-    "kitchenScreenApps": "Köögiekraan veebi- ja kohapealsetele tellimustele koos, veebibrauseris ning iPadi ja Androidi rakendustes",
-    "kitchenScreenWeb": "Köögiekraan veebi- ja kohapealsetele tellimustele koos, veebibrauseris",
-    "schedulePage": "Ajakava leht, mis näitab, kus toiduauto müüb",
-    "allergens": "Allergeeniteave iga roa kohta",
-    "mealDeals": "Komplektid",
-    "privateEvents": "Eraüritused",
-    "delivery": "Kojuveo tellimused",
-    "ticketPrinting": "Köögitšekkide printimine iPadi ja Androidi rakendustes",
-    "whatsapp": "WhatsAppi automaatvastused",
-    "socialGraphics": "Ajakavagraafika sotsiaalmeediasse"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Hinnad ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "HatchGrabi tasu veebitellimustelt pole"
   },
   "walkUpFree": "Kohapealsetelt tellimustelt ei võta HatchGrab kunagi tasu",
-  "cardFees": "Veebitellimuste kaardimaksete tasud arvestatakse eraldi",
+  "cardFees": "Veebitellimustele lisanduvad kaardimaksete tasud",
   "trial": "Tasuta prooviperiood, pangakaarti pole vaja",
   "notTitle": "Mis HatchGrab ei ole",
-  "notTill": "Ei ole kassasüsteem ega kaardilugeja: töötab koos makseterminaliga, mida toiduauto juba kasutab",
+  "notTill": "Ei ole kassasüsteem",
   "notMarketplace": "Ei ole kojuveoplatvorm: kliendid tellivad otse toiduautolt",
   "pagesTitle": "Ametlikud lehed",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Korduma kippuvad küsimused",
     "comparison": "Toiduauto tellimissüsteemide võrdlus"
   },
-  "lastUpdated": "Viimati uuendatud: {date}"
+  "lastUpdated": "Viimati uuendatud: {date}",
+  "whoTitle": "Kellele HatchGrab on mõeldud",
+  "who": {
+    "trucks": "Toiduautod ja toidukärud, mis pakuvad igasugust toitu: pitsat, burgereid, kohvi, tänavatoitu ja muud",
+    "markets": "Tänavatoidu müüjad ja turuletid",
+    "caterers": "Mobiilsed toitlustajad festivalidel ja üritustel"
+  },
+  "bestFor": "Sobib kõige paremini mobiilsetele toiduettevõtetele, kes soovivad, et kliendid tellivad ette ja valivad kättesaamise aja, ning et veebi- ja kohapealsed tellimused oleksid ühel köögiekraanil.",
+  "notFor": "Ei sobi: lauateenindusega restoranidele, mis vajavad laudade haldust, ega ettevõtetele, kes otsivad kassasüsteemi või kaardilugejat.",
+  "customersTitle": "Mida kliendid saavad teha",
+  "customers": {
+    "menu": "Avada toiduauto menüü oma telefonis, ilma rakendust alla laadimata",
+    "payOnline": "Tellida ja maksta veebis",
+    "collectionTime": "Valida kättesaamise aja",
+    "qr": "Tellida, skannides toiduauto juures QR-koodi",
+    "allergens": "Näha enne tellimist allergeeniteavet"
+  },
+  "truckTitle": "Mida toiduauto saab teha",
+  "truck": {
+    "kitchenScreenApps": "Hallata veebi ettetellimusi ja kohapealseid tellimusi koos ühel köögiekraanil, veebibrauseris või iPadi ja Androidi rakendustes",
+    "kitchenScreenWeb": "Hallata veebi ettetellimusi ja kohapealseid tellimusi koos ühel köögiekraanil, veebibrauseris",
+    "capacity": "Soovi korral piirata kättesaamise aegu sellega, mida köök jõuab valmistada",
+    "stock": "Jälgida laoseisu: laokogusega tooted märgitakse automaatselt läbimüüduks",
+    "schedule": "Näidata ajakava lehel, kus ta müüb",
+    "mealDeals": "Luua komplekte enda määratud hindadega",
+    "privateEvents": "Luua eraüritusi, kus saavad tellida ainult kutsutud kliendid",
+    "offlineApps": "Lülitada sisse võrguühenduseta kaitse, et veebitellimused peatuksid, kui ühendus katkeb; kohapealseid tellimusi saab endiselt lisada iPadi ja Androidi rakendustes",
+    "offlineWeb": "Lülitada sisse võrguühenduseta kaitse, et veebitellimused peatuksid, kui ühendus katkeb",
+    "qrBranded": "Kasutada igas paketis tavalist QR-koodi või oma logoga QR-koodi ({plans})",
+    "qrAll": "Kasutada igas paketis tavalist või oma logoga QR-koodi",
+    "qrPlain": "Kasutada igas paketis tavalist QR-koodi",
+    "delivery": "Võtta vastu kojuveo tellimusi",
+    "printing": "Printida köögitšekke iPadi ja Androidi rakendustest",
+    "whatsappGraphics": "Kasutada WhatsAppi automaatvastuseid ja ajakavagraafikat sotsiaalmeedia jaoks",
+    "whatsapp": "Kasutada WhatsAppi automaatvastuseid",
+    "graphics": "Kasutada ajakavagraafikat sotsiaalmeedia jaoks"
+  },
+  "cheapest": {
+    "line": "Kõige soodsam pakett: {bands}.",
+    "first": "{plan}, kui veebitellimusi on kuus alla umbes {amount}",
+    "middle": "{plan} umbes {from} kuni {to}",
+    "last": "{plan} üle umbes {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} ja {b}"
+  },
+  "notCardReader": "Ei ole kaardilugeja: töötab koos makseterminaliga, mida toiduauto juba kasutab"
 }

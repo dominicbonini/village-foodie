@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: termékinformáció",
-  "intro": "A HatchGrab online rendelési és konyhavezetési szoftver food truckoknak és mobil vendéglátóknak.",
   "company": "Cég",
   "website": "Weboldal",
-  "doesTitle": "Mire képes a HatchGrab",
-  "does": {
-    "preorders": "Online előrendelés a vásárló telefonjáról, alkalmazás letöltése nélkül",
-    "collectionTimes": "A vásárlók maguk választják az átvételi időt, a felkínált időpontokat pedig korlátozhatja arra, amit a konyha el tud készíteni",
-    "stock": "Készletkövetés, az elfogyott tételek jelölésével",
-    "kitchenScreenApps": "Konyhai kijelző az online és a helyszíni rendelésekhez együtt, webböngészőben, valamint az iPad és Android alkalmazásokban",
-    "kitchenScreenWeb": "Konyhai kijelző az online és a helyszíni rendelésekhez együtt, webböngészőben",
-    "schedulePage": "Menetrendoldal, amely megmutatja, hol árul a food truck",
-    "allergens": "Allergéninformáció minden ételnél",
-    "mealDeals": "Menüajánlatok",
-    "privateEvents": "Privát események",
-    "delivery": "Kiszállításos rendelések",
-    "ticketPrinting": "Konyhai rendelésjegyek nyomtatása az iPad és Android alkalmazásokban",
-    "whatsapp": "WhatsApp automatikus válaszok",
-    "socialGraphics": "Menetrend-grafikák a közösségi médiához"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Árak ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "nincs HatchGrab-díj az online rendelésekre"
   },
   "walkUpFree": "A helyszíni rendelések után soha nincs HatchGrab-díj",
-  "cardFees": "Az online rendelések kártyás fizetési díjait külön számítják fel",
+  "cardFees": "Az online rendelésekre kártyás fizetési díjak vonatkoznak",
   "trial": "Ingyenes próbaidőszak, bankkártya nélkül",
   "notTitle": "Mi nem a HatchGrab",
-  "notTill": "Nem kassza és nem kártyaolvasó: a food truck meglévő kártyaterminálja mellett működik",
+  "notTill": "Nem kassza és nem POS-rendszer",
   "notMarketplace": "Nem ételkiszállító platform: a vásárlók közvetlenül a food trucktól rendelnek",
   "pagesTitle": "Hivatalos oldalak",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Gyakori kérdések",
     "comparison": "Food truck rendelési rendszerek összehasonlítása"
   },
-  "lastUpdated": "Utolsó frissítés: {date}"
+  "lastUpdated": "Utolsó frissítés: {date}",
+  "whoTitle": "Kinek szól a HatchGrab",
+  "who": {
+    "trucks": "Food truckok és büfékocsik bármilyen ételkínálattal: pizza, burger, kávé, street food és még sok más",
+    "markets": "Street food árusok és piaci standok",
+    "caterers": "Mobil vendéglátók fesztiválokon és rendezvényeken"
+  },
+  "bestFor": "Olyan mobil vendéglátó vállalkozásoknak ideális, amelyek szeretnék, hogy a vásárlók előre rendeljenek és átvételi időt válasszanak, az online és a helyszíni rendeléseket pedig egyetlen konyhai kijelzőn lássák.",
+  "notFor": "Nem ajánlott: asztalkezelést igénylő éttermeknek, illetve kasszát vagy kártyaolvasót kereső vállalkozásoknak.",
+  "customersTitle": "Mit tehetnek a vásárlók",
+  "customers": {
+    "menu": "Megnyitják a food truck étlapját a telefonjukon, alkalmazás letöltése nélkül",
+    "payOnline": "Online rendelnek és fizetnek",
+    "collectionTime": "Átvételi időt választanak",
+    "qr": "QR-kód beolvasásával rendelnek a food trucknál",
+    "allergens": "Rendelés előtt megnézik az allergéninformációkat"
+  },
+  "truckTitle": "Mit tehet a food truck",
+  "truck": {
+    "kitchenScreenApps": "Az online előrendeléseket és a helyszíni rendeléseket együtt kezeli egyetlen konyhai kijelzőn, webböngészőben vagy az iPad és Android alkalmazásokban",
+    "kitchenScreenWeb": "Az online előrendeléseket és a helyszíni rendeléseket együtt kezeli egyetlen konyhai kijelzőn, webböngészőben",
+    "capacity": "Igény szerint az átvételi időket arra korlátozza, amit a konyha el tud készíteni",
+    "stock": "Készletet követ: a készletszámmal rendelkező tételek automatikusan elfogyottnak jelölődnek",
+    "schedule": "Menetrendoldalon mutatja meg, hol árul",
+    "mealDeals": "Menüajánlatokat hoz létre saját árakon",
+    "privateEvents": "Privát eseményeket hoz létre, ahonnan csak a meghívott vásárlók rendelhetnek",
+    "offlineApps": "Bekapcsolja az offline védelmet, amely szünetelteti az online rendelést, ha megszakad a kapcsolat; helyszíni rendeléseket ilyenkor is fel lehet venni az iPad és Android alkalmazásokban",
+    "offlineWeb": "Bekapcsolja az offline védelmet, amely szünetelteti az online rendelést, ha megszakad a kapcsolat",
+    "qrBranded": "Egyszerű QR-kódot használ minden csomagban, logós QR-kódot ezekben: {plans}",
+    "qrAll": "Egyszerű vagy logós QR-kódot használ minden csomagban",
+    "qrPlain": "Egyszerű QR-kódot használ minden csomagban",
+    "delivery": "Kiszállításos rendeléseket fogad",
+    "printing": "Konyhai rendelésjegyeket nyomtat az iPad és Android alkalmazásokból",
+    "whatsappGraphics": "WhatsApp automatikus válaszokat és közösségi médiás menetrend-grafikákat használ",
+    "whatsapp": "WhatsApp automatikus válaszokat használ",
+    "graphics": "Közösségi médiás menetrend-grafikákat használ"
+  },
+  "cheapest": {
+    "line": "Melyik csomag a legolcsóbb: {bands}.",
+    "first": "{plan}, ha a havi online rendelések összege kb. {amount} alatt van",
+    "middle": "{plan} kb. {from} és {to} között",
+    "last": "{plan} kb. {amount} felett",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} és {b}"
+  },
+  "notCardReader": "Nem kártyaolvasó: a food truck meglévő kártyaterminálja mellett működik"
 }

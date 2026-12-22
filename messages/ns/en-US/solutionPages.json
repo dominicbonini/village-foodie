@@ -1,0 +1,29 @@
+{
+  "links": {
+    "preOrder": "pre-orders and online pickup"
+  },
+  "preOrder": {
+    "intro": "Offer online ordering for pickup from your food truck. Customers order before they reach the window and choose a pickup time, so they skip the line.",
+    "how": {
+      "choose": "Customers choose their food and a pickup time, with no app to download.",
+      "collect": "Customers pick up at the time they chose."
+    },
+    "control": {
+      "capacity": "An optional limit on how much your kitchen cooks in each time window, so pickup times match what it can cook. For example, a pizza truck can match pickup times to how many pizzas its oven can cook.",
+      "spacing": "How far apart pickup times are"
+    }
+  },
+  "onlineOrdering": {
+    "page": {
+      "times": "Pickup times"
+    },
+    "built": {
+      "suits": "Suits every kind of food truck and food cart, from pizza, burgers and coffee to street food stands and festival caterers"
+    }
+  },
+  "kds": {
+    "busy": {
+      "terminal": "Keep your existing card terminal for walk-up payments: HatchGrab isn’t a POS"
+    }
+  }
+}

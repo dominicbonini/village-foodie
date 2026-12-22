@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Food truck iepriekšēju pasūtījumu sistēma",
+    "onlineOrdering": "Food truck pasūtījumi tiešsaistē",
+    "kds": "Food truck virtuves ekrāns"
+  },
+  "links": {
+    "preOrder": "iepriekšēji pasūtījumi un saņemšana uz vietas",
+    "onlineOrdering": "jūsu pašu tiešsaistes pasūtījumu lapa",
+    "kds": "virtuves ekrāns (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Plānā {plan} nav mēneša maksas ({fee} par tiešsaistes pasūtījumiem).",
+    "from": "No {price} mēnesī plānā {plan}.",
+    "cardFees": "Tiešsaistes pasūtījumiem tiek piemērotas karšu maksājumu apstrādes maksas."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Piedāvājiet savā food truck pasūtīšanu iepriekš ar saņemšanu uz vietas. Klienti pasūta, pirms nonāk pie lodziņa, un izvēlas saņemšanas laiku, tāpēc nav jāstāv rindā.",
+    "howTitle": "Kā tas darbojas",
+    "how": {
+      "share": "Kopīgojiet pasūtījumu saiti vai QR kodu sociālajos tīklos, savā tīmekļa vietnē vai pie busiņa.",
+      "choose": "Klienti izvēlas ēdienu un saņemšanas laiku, bez lietotnes lejupielādes.",
+      "screen": "Pasūtījums parādās jūsu virtuves ekrānā kopā ar pasūtījumiem uz vietas.",
+      "collect": "Klienti saņem pasūtījumu izvēlētajā laikā."
+    },
+    "controlTitle": "Ko nosakāt jūs",
+    "control": {
+      "capacity": "Neobligāts ierobežojums tam, cik daudz jūsu virtuve pagatavo katrā laika logā, lai saņemšanas laiki atbilstu tam, ko tā spēj. Piemēram, picu busiņš var pielāgot saņemšanas laikus tam, cik picu tā krāsns spēj izcept.",
+      "spacing": "Cik bieži ir pieejami saņemšanas laiki",
+      "stock": "Krājumi: preces ar norādītu krājumu daudzumu automātiski tiek atzīmētas kā izpārdotas",
+      "events": "Kad tiek atvērti un slēgti iepriekšēji pasūtījumi precēm, kas jāpasūta laikus, katrā pasākumā, arī festivālos un privātos pasākumos"
+    },
+    "cta": "Augšupielādējiet ēdienkartes fotoattēlu un skatiet savu iepriekšējo pasūtījumu lapu mazāk nekā 60 sekundēs."
+  },
+  "onlineOrdering": {
+    "intro": "Piešķiriet savam food truck savu tiešsaistes pasūtījumu lapu. Klienti pasūta tieši no jums savā tālrunī, bez lietotnes lejupielādes un bez starpnieku platformas.",
+    "pageTitle": "Jūsu pasūtījumu lapa",
+    "page": {
+      "menu": "Jūsu ēdienkarte un cenas",
+      "allergens": "Informācija par alergēniem",
+      "deals": "Komplekti par jūsu noteiktām cenām",
+      "times": "Saņemšanas laiki",
+      "delivery": "Piegāde ({plans})",
+      "deliveryAll": "Piegāde"
+    },
+    "shareTitle": "Kopīgojiet to visur",
+    "share": {
+      "social": "Jūsu ieraksti un apraksts sociālajos tīklos",
+      "website": "Jūsu tīmekļa vietne",
+      "qrBranded": "QR kods uz busiņa (parasts jebkurā plānā; zīmolots: {plans})",
+      "qrAll": "Parasts vai zīmolots QR kods uz busiņa",
+      "qrPlain": "QR kods uz busiņa",
+      "schedule": "Jūsu grafika lapa, kurā klienti redz, kur jūs tirgosieties"
+    },
+    "builtTitle": "Veidots mobilajiem ēdināšanas uzņēmumiem",
+    "built": {
+      "events": "Katram pasākumam ir sava vieta un laiki",
+      "private": "Privāti pasākumi, kuros var pasūtīt tikai uzaicināti klienti",
+      "oneScreen": "Tiešsaistes un uz vietas veiktie pasūtījumi vienā virtuves ekrānā",
+      "suits": "Piemērots jebkuram food truck un ēdiena busiņam, no picām, burgeriem un kafijas līdz ielu ēdiena stendiem un festivālu ēdinātājiem"
+    },
+    "cta": "Augšupielādējiet ēdienkartes fotoattēlu un skatiet savu pasūtījumu lapu mazāk nekā 60 sekundēs."
+  },
+  "kds": {
+    "introApps": "Pārvaldiet iepriekšējos tiešsaistes pasūtījumus un pasūtījumus uz vietas kopā vienā virtuves ekrānā (KDS). Tas darbojas tīmekļa pārlūkprogrammā un iPad un Android lietotnēs.",
+    "introWeb": "Pārvaldiet iepriekšējos tiešsaistes pasūtījumus un pasūtījumus uz vietas kopā vienā virtuves ekrānā (KDS). Tas darbojas tīmekļa pārlūkprogrammā.",
+    "screenTitle": "Ekrānā",
+    "screen": {
+      "together": "Iepriekšējie tiešsaistes pasūtījumi un pasūtījumi uz vietas kopā",
+      "waiting": "Pasūtījumi, kas gaida pagatavošanu",
+      "ready": "Pasūtījumi, kas gatavi izsniegšanai"
+    },
+    "busyTitle": "Veidots intensīvam darbam",
+    "busy": {
+      "walkUp": "Pievienojiet pasūtījumus uz vietas ar dažiem pieskārieniem",
+      "printing": "Drukājiet virtuves čekus no iPad un Android lietotnēm",
+      "offlineApps": "Ieslēdziet bezsaistes aizsardzību, lai apturētu tiešsaistes pasūtījumus, ja pazūd savienojums; pasūtījumus uz vietas joprojām var pievienot iPad un Android lietotnēs",
+      "offlineWeb": "Ieslēdziet bezsaistes aizsardzību, lai apturētu tiešsaistes pasūtījumus, ja pazūd savienojums",
+      "terminal": "Turpiniet izmantot savu esošo maksājumu termināli maksājumiem uz vietas: HatchGrab nav kases sistēma"
+    },
+    "cta": "Augšupielādējiet ēdienkartes fotoattēlu un skatiet savu virtuves ekrānu mazāk nekā 60 sekundēs."
+  }
+}

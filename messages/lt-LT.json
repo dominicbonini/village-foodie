@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "Taip pat yra programėlė „iPad“ ir „Android“ įrenginiams, kuri toliau priima užsakymus vietoje, net jei dingsta ryšys.",
       "appsOffline": "Programėlė „iPad“ ir „Android“ įrenginiams priima užsakymus vietoje ir be ryšio bei išsiunčia juos, kai vėl prisijungiate; internetiniam valdymo skydeliui reikia ryšio.",
-      "webOffline": "Internetiniam valdymo skydeliui reikia ryšio, kad būtų rodomi nauji užsakymai."
+      "webOffline": "Internetiniam valdymo skydeliui reikia ryšio, kad būtų rodomi nauji užsakymai.",
+      "terminalBrands": "Mokėjimams vietoje ir toliau naudokite savo mokėjimo terminalą, pavyzdžiui, {brands}.",
+      "terminalNoBrands": "Mokėjimams vietoje ir toliau naudokite savo mokėjimo terminalą."
     }
   },
   "paperwork": {
@@ -8067,7 +8069,7 @@
   "seo": {
     "home": {
       "title": "Food truck užsakymai internetu ir iš anksto | HatchGrab",
-      "description": "Išankstiniai užsakymai internetu ir atsiėmimas food truck ir gatvės maisto verslui. Atsiėmimo laikai, virtuvės pajėgumas ir atsargos vienoje vietoje."
+      "description": "Užsakymai internetu food truck ir gatvės maisto verslui. Išankstiniai užsakymai, atsiėmimo laikai, virtuvė ir atsargos vienoje vietoje. Išbandykite."
     },
     "features": {
       "title": "Food truck užsakymų funkcijos ir planai | HatchGrab {country}",
@@ -8078,8 +8080,8 @@
     "faq": {
       "title": "Food truck užsakymų sistema: DUK | HatchGrab {country}",
       "titleNoCountry": "Food truck užsakymų sistema: DUK | HatchGrab",
-      "description": "Atsakymai apie kainas, mokesčius, įrangą, mokėjimo terminalus, pristatymą ir išankstinius užsakymus internetu food truck ir gatvės maisto verslui.",
-      "descriptionNoDelivery": "Atsakymai apie kainas, mokesčius, įrangą, mokėjimo terminalus ir tai, kaip veikia išankstiniai užsakymai internetu food truck ir gatvės maisto verslui."
+      "description": "Atsakymai apie kainas, mokesčius, įrangą, mokėjimo terminalus, pristatymą ir tai, kaip veikia užsakymai internetu ir iš anksto food truck verslui.",
+      "descriptionNoDelivery": "Atsakymai apie kainas, mokesčius, įrangą, mokėjimo terminalus ir tai, kaip veikia užsakymai internetu ir iš anksto food truck verslui."
     },
     "comparison": {
       "title": "Food truck užsakymų sistemos ({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab – užsakymų internetu ir virtuvės valdymo programinė įranga food truck ir mobiliojo maitinimo verslui. Funkcijos, planai ir kainos ({country}).",
       "descriptionNoCountry": "HatchGrab – užsakymų internetu ir virtuvės valdymo programinė įranga food truck ir mobiliojo maitinimo verslui. Funkcijos, planai ir kainos."
     },
-    "appDescription": "HatchGrab – užsakymų internetu ir virtuvės valdymo programinė įranga, sukurta food truck ir mobiliojo maitinimo verslui. Klientai užsisako iš anksto ir pasirenka atsiėmimo laiką. Furgonas valdo virtuvės pajėgumą ir atsargas, o užsakymus internetu ir vietoje tvarko viename ekrane.",
-    "productInfoLink": "HatchGrab produkto informacija: funkcijos, kainos ir įmonės duomenys"
+    "appDescription": "HatchGrab – užsakymų internetu ir virtuvės valdymo programinė įranga food truck ir mobiliojo maitinimo verslui. Klientai užsisako iš anksto savo telefonais, o verslas išankstinius užsakymus internetu ir užsakymus vietoje tvarko kartu viename virtuvės ekrane.",
+    "productInfoLink": "HatchGrab produkto informacija: funkcijos, kainos ir įmonės duomenys",
+    "preOrder": {
+      "title": "Food truck išankstiniai užsakymai ir atsiėmimas | HatchGrab",
+      "titleShort": "Food truck išankstiniai užsakymai | HatchGrab",
+      "description": "Klientai užsisako iš jūsų food truck iš anksto ir pasirenka atsiėmimo laiką. Pasirenkami limitai suderina užsakymus su virtuve. Išbandykite nemokamai."
+    },
+    "onlineOrdering": {
+      "title": "Food truck užsakymai internetu | HatchGrab {country}",
+      "titleNoCountry": "Food truck užsakymai internetu | HatchGrab",
+      "description": "Savas užsakymų internetu puslapis jūsų food truck. Klientai užsisako tiesiai telefonu, be programėlės, per nuorodą ar QR kodą. Išbandykite nemokamai."
+    },
+    "kds": {
+      "title": "Food truck virtuvės ekranas (KDS) | HatchGrab {country}",
+      "titleNoCountry": "Food truck virtuvės ekranas (KDS) | HatchGrab",
+      "description": "Vienas virtuvės ekranas išankstiniams užsakymams internetu ir užsakymams vietoje, naršyklėje arba iPad ir Android programėlėse. Išbandykite nemokamai.",
+      "descriptionWeb": "Vienas virtuvės ekranas išankstiniams užsakymams internetu ir užsakymams vietoje, bet kurioje naršyklėje. Sukurta food truck. Išbandykite nemokamai."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: produkto informacija",
-    "intro": "HatchGrab – užsakymų internetu ir virtuvės valdymo programinė įranga, sukurta food truck ir mobiliojo maitinimo verslui.",
     "company": "Įmonė",
     "website": "Svetainė",
-    "doesTitle": "Ką daro HatchGrab",
-    "does": {
-      "preorders": "Išankstiniai užsakymai internetu iš kliento telefono, nereikia atsisiųsti programėlės",
-      "collectionTimes": "Klientai pasirenka atsiėmimo laiką, o jūs galite apriboti siūlomus laikus tuo, ką virtuvė spėja pagaminti",
-      "stock": "Atsargų sekimas, prekės pažymimos kaip išparduotos",
-      "kitchenScreenApps": "Virtuvės ekranas užsakymams internetu ir vietoje kartu, naršyklėje ir iPad bei Android programėlėse",
-      "kitchenScreenWeb": "Virtuvės ekranas užsakymams internetu ir vietoje kartu, naršyklėje",
-      "schedulePage": "Tvarkaraščio puslapis, rodantis, kur prekiauja furgonas",
-      "allergens": "Alergenų informacija apie kiekvieną patiekalą",
-      "mealDeals": "Rinkiniai",
-      "privateEvents": "Privatūs renginiai",
-      "delivery": "Pristatymo užsakymai",
-      "ticketPrinting": "Virtuvės kvitų spausdinimas iPad ir Android programėlėse",
-      "whatsapp": "WhatsApp automatiniai atsakymai",
-      "socialGraphics": "Tvarkaraščio grafika socialiniams tinklams"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Kainos ({country})",
     "price": {
@@ -8129,10 +8130,10 @@
       "noFee": "be HatchGrab komisinių už užsakymus internetu"
     },
     "walkUpFree": "Už užsakymus vietoje HatchGrab komisinių niekada neima",
-    "cardFees": "Kortelių mokėjimų apdorojimo mokesčiai už užsakymus internetu imami atskirai",
+    "cardFees": "Užsakymams internetu taikomi kortelių mokėjimų apdorojimo mokesčiai",
     "trial": "Nemokamas bandomasis laikotarpis, kortelės nereikia",
     "notTitle": "Kuo HatchGrab nėra",
-    "notTill": "Ne kasos sistema ir ne kortelių skaitytuvas: veikia kartu su mokėjimo terminalu, kurį furgonas jau naudoja",
+    "notTill": "Ne kasa ir ne kasos sistema",
     "notMarketplace": "Ne maisto pristatymo platforma: klientai užsisako tiesiai iš furgono",
     "pagesTitle": "Oficialūs puslapiai",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Dažniausiai užduodami klausimai",
       "comparison": "Food truck užsakymų sistemų palyginimas"
     },
-    "lastUpdated": "Paskutinį kartą atnaujinta: {date}"
+    "lastUpdated": "Paskutinį kartą atnaujinta: {date}",
+    "whoTitle": "Kam skirta HatchGrab",
+    "who": {
+      "trucks": "Food truck ir maisto furgonai su bet kokiu maistu: pica, mėsainiai, kava, gatvės maistas ir kt.",
+      "markets": "Gatvės maisto prekeiviai ir turgaus prekystaliai",
+      "caterers": "Mobilusis maitinimas festivaliuose ir renginiuose"
+    },
+    "bestFor": "Geriausiai tinka mobiliajam maitinimo verslui, kuris nori, kad klientai užsisakytų iš anksto ir pasirinktų atsiėmimo laiką, o užsakymai internetu ir vietoje būtų viename virtuvės ekrane.",
+    "notFor": "Netinka: restoranams su aptarnavimu prie staliukų, kuriems reikia staliukų valdymo, ir verslui, ieškančiam kasos ar kortelių skaitytuvo.",
+    "customersTitle": "Ką gali klientai",
+    "customers": {
+      "menu": "Atsidaryti furgono meniu telefone, nereikia atsisiųsti programėlės",
+      "payOnline": "Užsisakyti ir sumokėti internetu",
+      "collectionTime": "Pasirinkti atsiėmimo laiką",
+      "qr": "Užsisakyti nuskaitę QR kodą prie furgono",
+      "allergens": "Prieš užsisakant matyti alergenų informaciją"
+    },
+    "truckTitle": "Ką gali furgonas",
+    "truck": {
+      "kitchenScreenApps": "Tvarkyti išankstinius užsakymus internetu ir užsakymus vietoje kartu viename virtuvės ekrane, naršyklėje arba iPad ir Android programėlėse",
+      "kitchenScreenWeb": "Tvarkyti išankstinius užsakymus internetu ir užsakymus vietoje kartu viename virtuvės ekrane, naršyklėje",
+      "capacity": "Pasirinktinai apriboti atsiėmimo laikus tuo, ką virtuvė spėja pagaminti",
+      "stock": "Sekti atsargas: prekės su nurodytu kiekiu automatiškai pažymimos kaip išparduotos",
+      "schedule": "Tvarkaraščio puslapyje rodyti, kur prekiauja",
+      "mealDeals": "Kurti rinkinius savo nustatytomis kainomis",
+      "privateEvents": "Rengti privačius renginius, kuriuose užsisakyti gali tik pakviesti klientai",
+      "offlineApps": "Įjungti užsakymų apsaugą atsijungus, kuri sustabdo užsakymus internetu, jei nutrūksta ryšys; užsakymus vietoje vis tiek galima pridėti iPad ir Android programėlėse",
+      "offlineWeb": "Įjungti užsakymų apsaugą atsijungus, kuri sustabdo užsakymus internetu, jei nutrūksta ryšys",
+      "qrBranded": "Naudoti paprastą QR kodą bet kuriame plane arba QR kodą su logotipu planuose {plans}",
+      "qrAll": "Naudoti paprastą QR kodą arba QR kodą su logotipu bet kuriame plane",
+      "qrPlain": "Naudoti paprastą QR kodą bet kuriame plane",
+      "delivery": "Priimti pristatymo užsakymus",
+      "printing": "Spausdinti virtuvės kvitus iš iPad ir Android programėlių",
+      "whatsappGraphics": "Naudoti WhatsApp automatinius atsakymus ir tvarkaraščio grafiką socialiniams tinklams",
+      "whatsapp": "Naudoti WhatsApp automatinius atsakymus",
+      "graphics": "Naudoti tvarkaraščio grafiką socialiniams tinklams"
+    },
+    "cheapest": {
+      "line": "Kuris planas pigiausias: {bands}.",
+      "first": "{plan} – iki maždaug {amount} užsakymų internetu per mėnesį",
+      "middle": "{plan} – nuo maždaug {from} iki {to}",
+      "last": "{plan} – virš maždaug {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} ir {b}"
+    },
+    "notCardReader": "Ne kortelių skaitytuvas: veikia kartu su mokėjimo terminalu, kurį furgonas jau naudoja"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Food truck išankstinių užsakymų sistema",
+      "onlineOrdering": "Food truck užsakymai internetu",
+      "kds": "Food truck virtuvės ekranas (KDS)"
+    },
+    "links": {
+      "preOrder": "išankstiniai užsakymai ir atsiėmimas",
+      "onlineOrdering": "savas užsakymų internetu puslapis",
+      "kds": "virtuvės ekranas (KDS)"
+    },
+    "pricing": {
+      "noMonthly": "Plane {plan} nėra mėnesinio mokesčio ({fee} nuo užsakymų internetu).",
+      "from": "Nuo {price} per mėnesį plane {plan}.",
+      "cardFees": "Užsakymams internetu taikomi kortelių mokėjimų apdorojimo mokesčiai."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Leiskite klientams užsisakyti iš anksto ir atsiimti maistą prie jūsų food truck. Klientai užsisako dar neatėję prie langelio ir pasirenka atsiėmimo laiką, todėl nestovi eilėje.",
+      "howTitle": "Kaip tai veikia",
+      "how": {
+        "share": "Pasidalykite užsakymų nuoroda ar QR kodu socialiniuose tinkluose, savo svetainėje arba prie furgono.",
+        "choose": "Klientai pasirenka maistą ir atsiėmimo laiką, nereikia atsisiųsti programėlės.",
+        "screen": "Užsakymas atsiranda jūsų virtuvės ekrane kartu su užsakymais vietoje.",
+        "collect": "Klientai atsiima užsakymą pasirinktu laiku."
+      },
+      "controlTitle": "Ką valdote jūs",
+      "control": {
+        "capacity": "Pasirenkamas limitas, kiek virtuvė pagamina per kiekvieną laiko intervalą, kad atsiėmimo laikai atitiktų tai, ką ji spėja. Pavyzdžiui, picų furgonas gali suderinti atsiėmimo laikus su tuo, kiek picų spėja iškepti jo krosnis.",
+        "spacing": "Kokiais intervalais siūlomi atsiėmimo laikai",
+        "stock": "Atsargos: prekės su nurodytu kiekiu automatiškai pažymimos kaip išparduotos",
+        "events": "Kada atidaromi ir uždaromi išankstiniai užsakymai prekėms, kurias reikia užsakyti iš anksto, kiekviename renginyje, įskaitant festivalius ir privačius renginius"
+      },
+      "cta": "Įkelkite savo meniu nuotrauką ir greičiau nei per 60 sekundžių pamatysite savo išankstinių užsakymų puslapį."
+    },
+    "onlineOrdering": {
+      "intro": "Suteikite savo food truck atskirą užsakymų internetu puslapį. Klientai užsisako tiesiai iš jūsų telefonu, be programėlės ir be tarpininkų platformos.",
+      "pageTitle": "Jūsų užsakymų puslapis",
+      "page": {
+        "menu": "Jūsų meniu ir kainos",
+        "allergens": "Alergenų informacija",
+        "deals": "Rinkiniai jūsų nustatytomis kainomis",
+        "times": "Atsiėmimo laikai",
+        "delivery": "Pristatymas planuose {plans}",
+        "deliveryAll": "Pristatymas"
+      },
+      "shareTitle": "Dalykitės juo bet kur",
+      "share": {
+        "social": "Jūsų įrašai ir aprašymas socialiniuose tinkluose",
+        "website": "Jūsų svetainė",
+        "qrBranded": "QR kodas ant furgono (paprastas bet kuriame plane; su logotipu planuose {plans})",
+        "qrAll": "Paprastas QR kodas arba QR kodas su logotipu ant furgono",
+        "qrPlain": "QR kodas ant furgono",
+        "schedule": "Jūsų tvarkaraščio puslapis, rodantis klientams, kur prekiausite"
+      },
+      "builtTitle": "Sukurta mobiliajam maitinimui",
+      "built": {
+        "events": "Kiekvienas renginys turi savo vietą ir laikus",
+        "private": "Privatūs renginiai, kuriuose užsisakyti gali tik pakviesti klientai",
+        "oneScreen": "Užsakymai internetu ir vietoje viename virtuvės ekrane",
+        "suits": "Tinka bet kokiam food truck ir maisto furgonui – nuo picų, mėsainių ir kavos iki gatvės maisto prekystalių ir festivalių maitinimo"
+      },
+      "cta": "Įkelkite savo meniu nuotrauką ir greičiau nei per 60 sekundžių pamatysite savo užsakymų puslapį."
+    },
+    "kds": {
+      "introApps": "Tvarkykite išankstinius užsakymus internetu ir užsakymus vietoje kartu viename virtuvės ekrane (KDS). Jis veikia naršyklėje ir iPad bei Android programėlėse.",
+      "introWeb": "Tvarkykite išankstinius užsakymus internetu ir užsakymus vietoje kartu viename virtuvės ekrane (KDS). Jis veikia naršyklėje.",
+      "screenTitle": "Ekrane",
+      "screen": {
+        "together": "Išankstiniai užsakymai internetu ir užsakymai vietoje kartu",
+        "waiting": "Užsakymai, laukiantys gaminimo",
+        "ready": "Užsakymai, paruošti atiduoti"
+      },
+      "busyTitle": "Sukurta įtemptam darbui",
+      "busy": {
+        "walkUp": "Pridėkite užsakymus vietoje keliais palietimais",
+        "printing": "Spausdinkite virtuvės kvitus iš iPad ir Android programėlių",
+        "offlineApps": "Įjunkite užsakymų apsaugą atsijungus, kuri sustabdo užsakymus internetu, jei nutrūksta ryšys; užsakymus vietoje vis tiek galite pridėti iPad ir Android programėlėse",
+        "offlineWeb": "Įjunkite užsakymų apsaugą atsijungus, kuri sustabdo užsakymus internetu, jei nutrūksta ryšys",
+        "terminal": "Mokėjimams vietoje naudokite savo mokėjimo terminalą: HatchGrab nėra kasa"
+      },
+      "cta": "Įkelkite savo meniu nuotrauką ir greičiau nei per 60 sekundžių pamatysite savo virtuvės ekraną."
+    }
   }
 }

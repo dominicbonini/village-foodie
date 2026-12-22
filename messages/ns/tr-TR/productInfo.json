@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: ürün bilgileri",
-  "intro": "HatchGrab, food truck’lar ve seyyar yemek işletmeleri için geliştirilmiş online sipariş ve mutfak yönetimi yazılımıdır.",
   "company": "Şirket",
   "website": "Web sitesi",
-  "doesTitle": "HatchGrab ne yapar",
-  "does": {
-    "preorders": "Müşterinin telefonundan online ön sipariş, uygulama indirmeye gerek yok",
-    "collectionTimes": "Müşteriler teslim alma saatini seçer; sunulan saatleri mutfağın pişirebileceği kadarla sınırlayabilirsiniz",
-    "stock": "Stok takibi, biten ürünler tükendi olarak işaretlenir",
-    "kitchenScreenApps": "Online ve yerinde siparişler için tek mutfak ekranı; web tarayıcısında ve iPad ile Android uygulamalarında",
-    "kitchenScreenWeb": "Online ve yerinde siparişler için tek mutfak ekranı, web tarayıcısında",
-    "schedulePage": "Food truck’ın nerede satış yaptığını gösteren program sayfası",
-    "allergens": "Her yemek için alerjen bilgisi",
-    "mealDeals": "Menü kampanyaları",
-    "privateEvents": "Özel etkinlikler",
-    "delivery": "Teslimat siparişleri",
-    "ticketPrinting": "iPad ve Android uygulamalarında mutfak fişi yazdırma",
-    "whatsapp": "WhatsApp otomatik yanıtlar",
-    "socialGraphics": "Sosyal medya için program görselleri"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Fiyatlar ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "online siparişlerde HatchGrab ücreti yok"
   },
   "walkUpFree": "Yerinde siparişlerden hiçbir zaman HatchGrab ücreti alınmaz",
-  "cardFees": "Online siparişlerdeki kart işlem ücretleri ayrıca alınır",
+  "cardFees": "Online siparişlerde kart işlem ücretleri uygulanır",
   "trial": "Ücretsiz deneme, kart gerekmez",
   "notTitle": "HatchGrab ne değildir",
-  "notTill": "Yazarkasa veya kart okuyucu değildir: food truck’ın zaten kullandığı POS cihazıyla birlikte çalışır",
+  "notTill": "Yazarkasa veya POS sistemi değildir",
   "notMarketplace": "Bir teslimat platformu değildir: müşteriler doğrudan food truck’tan sipariş verir",
   "pagesTitle": "Resmi sayfalar",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Sıkça sorulan sorular",
     "comparison": "Food truck sipariş sistemleri karşılaştırması"
   },
-  "lastUpdated": "Son güncelleme: {date}"
+  "lastUpdated": "Son güncelleme: {date}",
+  "whoTitle": "HatchGrab kimler için",
+  "who": {
+    "trucks": "Her türlü yemek sunan food truck’lar ve yemek araçları: pizza, burger, kahve, sokak lezzetleri ve daha fazlası",
+    "markets": "Sokak yemeği satıcıları ve pazar tezgâhları",
+    "caterers": "Festival ve etkinliklerde hizmet veren seyyar catering işletmeleri"
+  },
+  "bestFor": "Müşterilerinin önceden sipariş verip teslim alma saati seçmesini, online ve yerinde siparişleri de tek mutfak ekranında görmek isteyen seyyar yemek işletmeleri için ideal.",
+  "notFor": "Uygun değildir: masa yönetimine ihtiyaç duyan restoranlar ya da yazarkasa veya kart okuyucu arayan işletmeler.",
+  "customersTitle": "Müşteriler neler yapabilir",
+  "customers": {
+    "menu": "Uygulama indirmeden food truck’ın menüsünü telefonda açmak",
+    "payOnline": "Online sipariş verip ödemek",
+    "collectionTime": "Teslim alma saati seçmek",
+    "qr": "Food truck’taki QR kodu okutarak sipariş vermek",
+    "allergens": "Sipariş vermeden önce alerjen bilgilerini görmek"
+  },
+  "truckTitle": "Food truck neler yapabilir",
+  "truck": {
+    "kitchenScreenApps": "Online ön siparişleri ve yerinde siparişleri tek mutfak ekranında birlikte yönetmek; web tarayıcısında veya iPad ve Android uygulamalarında",
+    "kitchenScreenWeb": "Online ön siparişleri ve yerinde siparişleri tek mutfak ekranında birlikte yönetmek; web tarayıcısında",
+    "capacity": "İsteğe bağlı olarak teslim alma saatlerini mutfağın pişirebileceği kadarla sınırlamak",
+    "stock": "Stok takibi yapmak: stok adedi girilen ürünler otomatik olarak tükendi olarak işaretlenir",
+    "schedule": "Nerede satış yaptığını bir program sayfasında göstermek",
+    "mealDeals": "Kendi belirlediği fiyatlarla menü kampanyaları oluşturmak",
+    "privateEvents": "Yalnızca davet edilen müşterilerin sipariş verebildiği özel etkinlikler oluşturmak",
+    "offlineApps": "Bağlantı koptuğunda online siparişleri duraklatan çevrimdışı korumayı açmak; yerinde siparişler iPad ve Android uygulamalarında eklenmeye devam edebilir",
+    "offlineWeb": "Bağlantı koptuğunda online siparişleri duraklatan çevrimdışı korumayı açmak",
+    "qrBranded": "Her pakette sade bir QR kod, {plans} paketlerinde logolu QR kod kullanmak",
+    "qrAll": "Her pakette sade veya logolu QR kod kullanmak",
+    "qrPlain": "Her pakette sade bir QR kod kullanmak",
+    "delivery": "Teslimat siparişleri almak",
+    "printing": "iPad ve Android uygulamalarından mutfak fişi yazdırmak",
+    "whatsappGraphics": "WhatsApp otomatik yanıtlarını ve sosyal medya için program görsellerini kullanmak",
+    "whatsapp": "WhatsApp otomatik yanıtlarını kullanmak",
+    "graphics": "Sosyal medya için program görsellerini kullanmak"
+  },
+  "cheapest": {
+    "line": "Hangi paket daha uygun: {bands}.",
+    "first": "aylık online siparişler yaklaşık {amount} altındaysa {plan}",
+    "middle": "yaklaşık {from} ile {to} arasındaysa {plan}",
+    "last": "yaklaşık {amount} üzerindeyse {plan}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} ve {b}"
+  },
+  "notCardReader": "Kart okuyucu değildir: food truck’ın zaten kullandığı POS cihazıyla birlikte çalışır"
 }

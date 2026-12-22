@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Sistem za prednaročila za food truck",
+    "onlineOrdering": "Spletno naročanje za food trucke",
+    "kds": "Kuhinjski zaslon (KDS) za food trucke"
+  },
+  "links": {
+    "preOrder": "prednaročila in osebni prevzem",
+    "onlineOrdering": "lastna stran za spletno naročanje",
+    "kds": "kuhinjski zaslon (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Brez mesečne naročnine v paketu {plan} ({fee} na spletna naročila).",
+    "from": "Od {price} na mesec v paketu {plan}.",
+    "cardFees": "Za spletna naročila veljajo stroški obdelave kartičnih plačil."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Ponudite naročanje vnaprej z osebnim prevzemom pri svojem food trucku. Kupci naročijo, preden pridejo do okenca, in izberejo čas prevzema, tako da preskočijo vrsto.",
+    "howTitle": "Kako deluje",
+    "how": {
+      "share": "Delite povezavo za naročanje ali QR kodo na družbenih omrežjih, na svoji spletni strani ali pri food trucku.",
+      "choose": "Kupci izberejo hrano in čas prevzema, brez nalaganja aplikacije.",
+      "screen": "Naročilo se prikaže na vašem kuhinjskem zaslonu skupaj z naročili na mestu.",
+      "collect": "Kupci naročilo prevzamejo ob času, ki so ga izbrali."
+    },
+    "controlTitle": "Kaj nastavite sami",
+    "control": {
+      "capacity": "Izbirna omejitev, koliko kuhinja pripravi v vsakem časovnem terminu, da se časi prevzema ujemajo s tem, kar zmore. Na primer, food truck s pico lahko čase prevzema uskladi s tem, koliko pic speče njegova peč.",
+      "spacing": "Kako daleč narazen so časi prevzema",
+      "stock": "Zaloga: izdelki z nastavljeno količino se samodejno označijo kot razprodani",
+      "events": "Kdaj se odprejo in zaprejo prednaročila za izdelke, ki jih je treba naročiti vnaprej, na vsakem dogodku, tudi na festivalih in zasebnih dogodkih"
+    },
+    "cta": "Naložite fotografijo svojega jedilnika in v manj kot 60 sekundah si oglejte svojo stran za prednaročila."
+  },
+  "onlineOrdering": {
+    "intro": "Dajte svojemu food trucku lastno stran za spletno naročanje. Kupci naročijo neposredno pri vas na telefonu, brez nalaganja aplikacije in brez posredniške platforme.",
+    "pageTitle": "Vaša stran za naročanje",
+    "page": {
+      "menu": "Vaš jedilnik in cene",
+      "allergens": "Podatki o alergenih",
+      "deals": "Meniji po cenah, ki jih določite sami",
+      "times": "Časi prevzema",
+      "delivery": "Dostava v paketih {plans}",
+      "deliveryAll": "Dostava"
+    },
+    "shareTitle": "Delite jo kjer koli",
+    "share": {
+      "social": "Vaše objave in opis profila na družbenih omrežjih",
+      "website": "Vaša spletna stran",
+      "qrBranded": "QR koda na food trucku (navadna v vsakem paketu; z blagovno znamko v paketih {plans})",
+      "qrAll": "Navadna QR koda ali QR koda z blagovno znamko na food trucku",
+      "qrPlain": "QR koda na food trucku",
+      "schedule": "Vaša stran z urnikom, ki kupcem pokaže, kje boste prodajali"
+    },
+    "builtTitle": "Narejeno za mobilno gostinstvo",
+    "built": {
+      "events": "Vsak dogodek ima svojo lokacijo in čase",
+      "private": "Zasebni dogodki, na katerih lahko naročajo samo povabljeni kupci",
+      "oneScreen": "Spletna naročila in naročila na mestu na enem kuhinjskem zaslonu",
+      "suits": "Primerno za vsak food truck in kombi s hrano, od pice, burgerjev in kave do stojnic s street foodom in festivalskega gostinstva"
+    },
+    "cta": "Naložite fotografijo svojega jedilnika in v manj kot 60 sekundah si oglejte svojo stran za naročanje."
+  },
+  "kds": {
+    "introApps": "Upravljajte spletna prednaročila in naročila na mestu skupaj na enem kuhinjskem zaslonu (KDS). Deluje v spletnem brskalniku ter v aplikacijah za iPad in Android.",
+    "introWeb": "Upravljajte spletna prednaročila in naročila na mestu skupaj na enem kuhinjskem zaslonu (KDS). Deluje v spletnem brskalniku.",
+    "screenTitle": "Na zaslonu",
+    "screen": {
+      "together": "Spletna prednaročila in naročila na mestu skupaj",
+      "waiting": "Naročila, ki čakajo na pripravo",
+      "ready": "Naročila, pripravljena za izdajo"
+    },
+    "busyTitle": "Narejeno za gnečo",
+    "busy": {
+      "walkUp": "Naročila na mestu dodate z nekaj dotiki",
+      "printing": "Tiskajte kuhinjske listke iz aplikacij za iPad in Android",
+      "offlineApps": "Vklopite zaščito naročil brez povezave, ki ustavi spletno naročanje, če povezava pade; naročila na mestu lahko še vedno dodajate v aplikacijah za iPad in Android",
+      "offlineWeb": "Vklopite zaščito naročil brez povezave, ki ustavi spletno naročanje, če povezava pade",
+      "terminal": "Za plačila na mestu obdržite svoj plačilni terminal: HatchGrab ni blagajna"
+    },
+    "cta": "Naložite fotografijo svojega jedilnika in v manj kot 60 sekundah si oglejte svoj kuhinjski zaslon."
+  }
+}

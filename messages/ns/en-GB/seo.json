@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "Food Truck Online Ordering & Pre-Order System | HatchGrab",
-    "description": "Online pre-orders and click and collect for food trucks and street food vans. Collection times, kitchen capacity and stock in one place. Try it free."
+    "title": "Food Truck Ordering System & Online Pre-Orders | HatchGrab",
+    "description": "Online ordering software for food trucks and street food vans. Pre-orders, collection times, kitchen orders and stock in one place. Free trial."
   },
   "features": {
     "title": "Food Truck Ordering Features & Plans | HatchGrab {country}",
@@ -10,10 +10,10 @@
     "descriptionNoDelivery": "Pre-orders, collection times, kitchen display, stock, allergens, meal deals and ticket printing for food trucks. Compare every plan."
   },
   "faq": {
-    "title": "Food Truck Ordering System FAQ | HatchGrab {country}",
-    "titleNoCountry": "Food Truck Ordering System FAQ | HatchGrab",
-    "description": "Answers on pricing, fees, equipment, card terminals, delivery and how online pre-orders work for food trucks and street food vans.",
-    "descriptionNoDelivery": "Answers on pricing, fees, equipment, card terminals and how online pre-orders work for food trucks and street food vans."
+    "title": "Food Truck Ordering Software FAQ | HatchGrab {country}",
+    "titleNoCountry": "Food Truck Ordering Software FAQ | HatchGrab",
+    "description": "Answers on pricing, fees, equipment, card terminals, delivery and how online ordering and pre-orders work for food trucks and food vans.",
+    "descriptionNoDelivery": "Answers on pricing, fees, equipment, card terminals and how online ordering and pre-orders work for food trucks and food vans."
   },
   "comparison": {
     "title": "Food Truck Ordering Systems Compared ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers. Features, plans and prices for HatchGrab {country}.",
     "descriptionNoCountry": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers. Features, plans and prices."
   },
-  "appDescription": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers. Customers order ahead and choose a collection time. The truck controls kitchen capacity and stock, and runs online and walk-up orders from one screen.",
-  "productInfoLink": "HatchGrab product information: features, prices and company details"
+  "appDescription": "HatchGrab is online ordering and kitchen management software for food trucks and mobile caterers. It lets customers order ahead from their phones, while operators manage online pre-orders and walk-up orders together on one kitchen screen.",
+  "productInfoLink": "HatchGrab product information: features, prices and company details",
+  "preOrder": {
+    "title": "Food Truck Pre-Order System & Click and Collect | HatchGrab",
+    "titleShort": "Food Truck Pre-Order System | HatchGrab",
+    "description": "Let customers pre-order from your food truck and choose a collection time. Optional limits match orders to what your kitchen can cook. Free trial."
+  },
+  "onlineOrdering": {
+    "title": "Online Ordering for Food Trucks | HatchGrab {country}",
+    "titleNoCountry": "Online Ordering for Food Trucks | HatchGrab",
+    "description": "Give your food truck its own online ordering page. Customers order direct from their phone with no app, from a link or QR code. Free trial."
+  },
+  "kds": {
+    "title": "Food Truck Kitchen Display System (KDS) | HatchGrab {country}",
+    "titleNoCountry": "Food Truck Kitchen Display System (KDS) | HatchGrab",
+    "description": "One kitchen screen for online pre-orders and walk-up orders, in a browser or the iPad and Android apps. Built for food trucks. Free trial.",
+    "descriptionWeb": "One kitchen screen for online pre-orders and walk-up orders, in any web browser. Built for food trucks. Free trial."
+  }
 }

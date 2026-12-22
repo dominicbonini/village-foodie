@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Food truck üçün əvvəlcədən sifariş sistemi",
+    "onlineOrdering": "Food truck üçün onlayn sifariş",
+    "kds": "Food truck üçün mətbəx ekranı sistemi"
+  },
+  "links": {
+    "preOrder": "əvvəlcədən sifariş və götürmə",
+    "onlineOrdering": "öz onlayn sifariş səhifəniz",
+    "kds": "mətbəx ekranı sistemi"
+  },
+  "pricing": {
+    "noMonthly": "{plan} planında aylıq ödəniş yoxdur (onlayn sifarişlərdə {fee}).",
+    "from": "{plan} planında qiymət ayda {price} məbləğindən başlayır.",
+    "cardFees": "Onlayn sifarişlərə kart emalı haqları tətbiq olunur."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Food truck-ınızda götürmə xidməti təklif edin. Müştərilər pəncərəyə çatmamış sifariş verir və götürmə vaxtını seçir, beləliklə növbədə dayanmırlar.",
+    "howTitle": "Necə işləyir",
+    "how": {
+      "share": "Sifariş linkinizi və ya QR kodunuzu sosial mediada, saytınızda və ya food truck-da paylaşın.",
+      "choose": "Müştərilər tətbiq yükləmədən yeməklərini və götürmə vaxtını seçir.",
+      "screen": "Sifariş yerində sifarişlərlə birlikdə mətbəx ekranınızda görünür.",
+      "collect": "Müştərilər sifarişi seçdikləri vaxtda götürür."
+    },
+    "controlTitle": "Nəyə siz nəzarət edirsiniz",
+    "control": {
+      "capacity": "Hər vaxt aralığında mətbəxin nə qədər hazırladığına istəyə görə limit — beləliklə götürmə vaxtları mətbəxin imkanına uyğun olur. Məsələn, pizza food truck-ı götürmə vaxtlarını sobasının neçə pizza bişirə bildiyinə uyğunlaşdıra bilər.",
+      "spacing": "Götürmə vaxtları arasındakı interval",
+      "stock": "Stok: stok sayı olan məhsullar avtomatik olaraq “bitib” kimi qeyd olunur",
+      "events": "Əvvəlcədən sifariş tələb edən məhsullar üçün əvvəlcədən sifarişin nə vaxt açılıb bağlanması — festivallar və özəl tədbirlər daxil, hər tədbirdə"
+    },
+    "cta": "Menyunuzun şəklini yükləyin və əvvəlcədən sifariş səhifənizi 60 saniyədən az vaxtda görün."
+  },
+  "onlineOrdering": {
+    "intro": "Food truck-ınıza öz onlayn sifariş səhifəsini verin. Müştərilər tətbiq yükləmədən və arada platforma olmadan telefonlarından birbaşa sizdən sifariş verir.",
+    "pageTitle": "Sifariş səhifəniz",
+    "page": {
+      "menu": "Menyunuz və qiymətləriniz",
+      "allergens": "Allergen məlumatı",
+      "deals": "Qiymətini sizin təyin etdiyiniz kombo menyular",
+      "times": "Götürmə vaxtları",
+      "delivery": "{plans} planlarında çatdırılma",
+      "deliveryAll": "Çatdırılma"
+    },
+    "shareTitle": "Hər yerdə paylaşın",
+    "share": {
+      "social": "Sosial media paylaşımlarınız və bio",
+      "website": "Saytınız",
+      "qrBranded": "Food truck-da QR kod (hər planda sadə; {plans} planlarında loqolu)",
+      "qrAll": "Food truck-da sadə və ya loqolu QR kod",
+      "qrPlain": "Food truck-da QR kod",
+      "schedule": "Müştərilərə harada satış edəcəyinizi göstərən cədvəl səhifəniz"
+    },
+    "builtTitle": "Səyyar yemək biznesləri üçün hazırlanıb",
+    "built": {
+      "events": "Hər tədbirin öz yeri və vaxtı var",
+      "private": "Yalnız dəvət olunmuş müştərilərin sifariş verə bildiyi özəl tədbirlər",
+      "oneScreen": "Onlayn və yerində sifarişlər bir mətbəx ekranında",
+      "suits": "Pizza, burger və qəhvədən küçə yeməyi piştaxtalarına və festival ketrinqinə qədər hər növ food truck üçün uyğundur"
+    },
+    "cta": "Menyunuzun şəklini yükləyin və sifariş səhifənizi 60 saniyədən az vaxtda görün."
+  },
+  "kds": {
+    "introApps": "Onlayn əvvəlcədən sifarişləri və yerində sifarişləri bir mətbəx ekranında (KDS) birlikdə idarə edin. Veb-brauzerdə, həmçinin iPad və Android tətbiqlərində işləyir.",
+    "introWeb": "Onlayn əvvəlcədən sifarişləri və yerində sifarişləri bir mətbəx ekranında (KDS) birlikdə idarə edin. Veb-brauzerdə işləyir.",
+    "screenTitle": "Ekranda",
+    "screen": {
+      "together": "Onlayn əvvəlcədən sifarişlər və yerində sifarişlər birlikdə",
+      "waiting": "Hazırlanmağı gözləyən sifarişlər",
+      "ready": "Təhvil verilməyə hazır sifarişlər"
+    },
+    "busyTitle": "Sıx iş saatları üçün hazırlanıb",
+    "busy": {
+      "walkUp": "Yerində sifarişləri bir neçə toxunuşla əlavə edin",
+      "printing": "iPad və Android tətbiqlərindən mətbəx çekləri çap edin",
+      "offlineApps": "Bağlantınız kəsilsə, onlayn sifarişləri müvəqqəti dayandırmaq üçün oflayn qorumanı yandırın; yerində sifarişləri iPad və Android tətbiqlərində əlavə etməyə davam etmək olar",
+      "offlineWeb": "Bağlantınız kəsilsə, onlayn sifarişləri müvəqqəti dayandırmaq üçün oflayn qorumanı yandırın",
+      "terminal": "Yerində ödənişlər üçün mövcud POS-terminalınızdan istifadə etməyə davam edin: HatchGrab kassa deyil"
+    },
+    "cta": "Menyunuzun şəklini yükləyin və mətbəx ekranınızı 60 saniyədən az vaxtda görün."
+  }
+}

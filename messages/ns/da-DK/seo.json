@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "Foodtruck: bestillingssystem & forudbestilling | HatchGrab",
-    "description": "Forudbestilling online og click and collect til foodtrucks og streetfood. Afhentningstider, køkkenkapacitet og lager samlet ét sted. Prøv gratis."
+    "description": "Software til onlinebestilling for foodtrucks og streetfoodvogne. Forudbestillinger, afhentningstider, køkkenbestillinger og lager ét sted. Prøv gratis."
   },
   "features": {
     "title": "Foodtruck-funktioner & abonnementer | HatchGrab {country}",
@@ -10,10 +10,10 @@
     "descriptionNoDelivery": "Forudbestilling, afhentningstider, køkkenskærm, lager, allergener, menuer og print af køkkenbonner til foodtrucks. Sammenlign alle abonnementer."
   },
   "faq": {
-    "title": "Bestillingssystem til foodtrucks: FAQ | HatchGrab {country}",
-    "titleNoCountry": "Bestillingssystem til foodtrucks: FAQ | HatchGrab",
-    "description": "Svar om priser, gebyrer, udstyr, kortterminaler, levering og hvordan forudbestilling online fungerer for foodtrucks og streetfood.",
-    "descriptionNoDelivery": "Svar om priser, gebyrer, udstyr, kortterminaler og hvordan forudbestilling online fungerer for foodtrucks og streetfood."
+    "title": "Bestillingssoftware til foodtrucks: FAQ | HatchGrab {country}",
+    "titleNoCountry": "Bestillingssoftware til foodtrucks: FAQ | HatchGrab",
+    "description": "Svar om priser, gebyrer, udstyr, kortterminaler, levering og hvordan onlinebestilling og forudbestilling fungerer for foodtrucks og streetfoodvogne.",
+    "descriptionNoDelivery": "Svar om priser, gebyrer, udstyr, kortterminaler og hvordan onlinebestilling og forudbestilling fungerer for foodtrucks og streetfoodvogne."
   },
   "comparison": {
     "title": "Bestillingssystemer til foodtrucks ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab er software til onlinebestilling og køkkenstyring, bygget til foodtrucks og mobil catering. Funktioner, abonnementer og priser ({country}).",
     "descriptionNoCountry": "HatchGrab er software til onlinebestilling og køkkenstyring, bygget til foodtrucks og mobil catering. Funktioner, abonnementer og priser."
   },
-  "appDescription": "HatchGrab er software til onlinebestilling og køkkenstyring, bygget til foodtrucks og mobil catering. Kunderne bestiller på forhånd og vælger en afhentningstid. Foodtrucken styrer køkkenkapacitet og lager og håndterer bestillinger online og ved vognen fra én skærm.",
-  "productInfoLink": "HatchGrab produktinformation: funktioner, priser og virksomhedsoplysninger"
+  "appDescription": "HatchGrab er software til onlinebestilling og køkkenstyring til foodtrucks og mobil catering. Kunderne bestiller på forhånd fra telefonen, mens foodtrucken håndterer forudbestillinger online og bestillinger ved vognen samlet på én køkkenskærm.",
+  "productInfoLink": "HatchGrab produktinformation: funktioner, priser og virksomhedsoplysninger",
+  "preOrder": {
+    "title": "Foodtruck: forudbestilling & click and collect | HatchGrab",
+    "titleShort": "Forudbestilling til foodtrucks | HatchGrab",
+    "description": "Lad kunderne forudbestille fra din foodtruck og vælge en afhentningstid. Valgfrie grænser tilpasser bestillingerne til det, køkkenet kan nå. Prøv gratis."
+  },
+  "onlineOrdering": {
+    "title": "Onlinebestilling til foodtrucks | HatchGrab {country}",
+    "titleNoCountry": "Onlinebestilling til foodtrucks | HatchGrab",
+    "description": "Giv din foodtruck sin egen bestillingsside online. Kunderne bestiller direkte fra telefonen uden app, via et link eller en QR-kode. Prøv gratis."
+  },
+  "kds": {
+    "title": "Køkkenskærm (KDS) til foodtrucks | HatchGrab {country}",
+    "titleNoCountry": "Køkkenskærm (KDS) til foodtrucks | HatchGrab",
+    "description": "Én køkkenskærm til forudbestillinger online og bestillinger ved vognen, i en browser eller i apps til iPad og Android. Bygget til foodtrucks. Prøv gratis.",
+    "descriptionWeb": "Én køkkenskærm til forudbestillinger online og bestillinger ved vognen, i enhver webbrowser. Bygget til foodtrucks. Prøv gratis."
+  }
 }

@@ -10,3 +10,11 @@
 .hg-landing .product-info dt { font-weight: 700; }
 .hg-landing .product-info a { color: var(--head); text-decoration: underline; text-underline-offset: 2px; }
 .hg-landing .product-info .updated { margin-top: 2.4rem; font-size: .85rem; color: var(--ink-soft); }
+/* seo-wording-2 (22 December 2026): the three search pages (app/(public)/(site)/_solution/solution-page.tsx) share this page's look,
+   plus a numbered "How it works", the pricing line, the demo button and the links to the other two pages. */
+.hg-landing .product-info ol { list-style: decimal; padding-inline-start: 1.4rem; display: grid; gap: .35rem; }
+.hg-landing .product-info ol li { color: var(--ink); line-height: 1.55; }
+.hg-landing .solution-page .solution-pricing { margin-top: 2.2rem; color: var(--ink); }
+.hg-landing .solution-page .solution-cta { margin-top: .6rem; color: var(--ink); }
+.hg-landing .solution-page .solution-links { list-style: none; padding: 0; margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.hg-landing .solution-page .solution-links li::first-letter { text-transform: uppercase; }

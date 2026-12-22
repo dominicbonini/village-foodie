@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "Logiciel de commande en ligne pour food truck | HatchGrab",
-    "description": "Précommande en ligne et click and collect pour food trucks et street food. Heures de retrait, capacité cuisine et stocks au même endroit. Essai gratuit."
+    "title": "Système de commande food truck et précommandes | HatchGrab",
+    "description": "Logiciel de commande en ligne pour food trucks et street food. Précommandes, heures de retrait, commandes cuisine et stocks réunis. Essai gratuit."
   },
   "features": {
     "title": "Fonctionnalités et offres food truck | HatchGrab {country}",
@@ -12,8 +12,8 @@
   "faq": {
     "title": "FAQ logiciel de commande food truck | HatchGrab {country}",
     "titleNoCountry": "FAQ logiciel de commande food truck | HatchGrab",
-    "description": "Réponses sur les tarifs, les frais, le matériel, les TPE, la livraison et le fonctionnement de la précommande en ligne pour food trucks et street food.",
-    "descriptionNoDelivery": "Réponses sur les tarifs, les frais, le matériel, les TPE et le fonctionnement de la précommande en ligne pour food trucks et street food."
+    "description": "Réponses sur les tarifs, les frais, le matériel, les TPE, la livraison, la commande en ligne et les précommandes pour food trucks et camions food.",
+    "descriptionNoDelivery": "Réponses sur les tarifs, les frais, le matériel, les TPE et le fonctionnement de la commande en ligne et des précommandes pour food trucks."
   },
   "comparison": {
     "title": "Comparatif logiciels food truck ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab : commande en ligne et gestion de cuisine pour food trucks et restauration ambulante. Fonctions, offres et prix ({country}).",
     "descriptionNoCountry": "HatchGrab : logiciel de commande en ligne et de gestion de cuisine pour food trucks et restauration ambulante. Fonctionnalités, offres et prix."
   },
-  "appDescription": "HatchGrab est un logiciel de commande en ligne et de gestion de cuisine conçu pour les food trucks et la restauration ambulante. Les clients commandent à l’avance et choisissent une heure de retrait. Le food truck maîtrise la capacité de sa cuisine et ses stocks, et gère les commandes en ligne et au comptoir sur un seul écran.",
-  "productInfoLink": "Informations produit HatchGrab : fonctionnalités, prix et informations sur l’entreprise"
+  "appDescription": "HatchGrab est un logiciel de commande en ligne et de gestion de cuisine pour les food trucks et la restauration ambulante. Les clients commandent à l’avance depuis leur téléphone, et les food trucks gèrent ensemble les précommandes en ligne et les commandes au comptoir sur un seul écran cuisine.",
+  "productInfoLink": "Informations produit HatchGrab : fonctionnalités, prix et informations sur l’entreprise",
+  "preOrder": {
+    "title": "Précommande food truck et click and collect | HatchGrab",
+    "titleShort": "Système de précommande food truck | HatchGrab",
+    "description": "Vos clients précommandent à votre food truck et choisissent leur heure de retrait. Limites en option selon ce que la cuisine peut préparer. Essai gratuit."
+  },
+  "onlineOrdering": {
+    "title": "Commande en ligne pour food truck | HatchGrab {country}",
+    "titleNoCountry": "Commande en ligne pour food truck | HatchGrab",
+    "description": "Donnez à votre food truck sa page de commande en ligne. Les clients commandent sur leur téléphone, sans appli, via un lien ou un QR code. Essai gratuit."
+  },
+  "kds": {
+    "title": "Écran cuisine (KDS) pour food truck | HatchGrab {country}",
+    "titleNoCountry": "Écran cuisine (KDS) pour food truck | HatchGrab",
+    "description": "Un écran cuisine pour food trucks : précommandes en ligne et commandes au comptoir, dans un navigateur ou les applis iPad et Android. Essai gratuit.",
+    "descriptionWeb": "Un écran cuisine pour food trucks : précommandes en ligne et commandes au comptoir, dans n’importe quel navigateur web. Essai gratuit."
+  }
 }

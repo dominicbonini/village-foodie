@@ -1,6 +1,14 @@
 {
-  "does": {
-    "collectionTimes": "Customers choose a pickup time, and you can limit the times offered to what the kitchen can cook"
+  "notTill": "Not a POS system",
+  "who": {
+    "trucks": "Food trucks and food carts serving any kind of food: pizza, burgers, coffee, street food and more"
   },
-  "notTill": "Not a POS or card reader: it works alongside the card terminal the truck already uses"
+  "bestFor": "Best for mobile food businesses that want customers to order ahead and choose a pickup time, with online and walk-up orders on one kitchen screen.",
+  "notFor": "Not for: sit-down restaurants that need table management, or businesses looking for a POS or card reader.",
+  "customers": {
+    "collectionTime": "Choose a pickup time"
+  },
+  "truck": {
+    "capacity": "Optionally limit pickup times to what the kitchen can cook"
+  }
 }

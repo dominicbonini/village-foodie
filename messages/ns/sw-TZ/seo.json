@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "Oda mtandaoni na oda za mapema kwa food truck | HatchGrab",
-    "description": "Oda za mapema mtandaoni kwa food truck na magari ya vyakula: agiza, kisha chukua. Muda wa kuchukua, uwezo wa jiko na stoku mahali pamoja. Jaribu bure."
+    "title": "Mfumo wa oda wa food truck na oda za mapema | HatchGrab",
+    "description": "Programu ya oda mtandaoni kwa food truck na magari ya vyakula. Oda za mapema, muda wa kuchukua, oda za jikoni na stoku mahali pamoja. Jaribu bure."
   },
   "features": {
     "title": "Oda za food truck: huduma na vifurushi | HatchGrab {country}",
@@ -10,10 +10,10 @@
     "descriptionNoDelivery": "Kwa food truck: oda za mapema, muda wa kuchukua, skrini ya jikoni, stoku, mzio, ofa za mlo na kuchapisha tiketi. Linganisha vifurushi vyote."
   },
   "faq": {
-    "title": "Maswali: mfumo wa oda wa food truck | HatchGrab {country}",
-    "titleNoCountry": "Maswali: mfumo wa oda wa food truck | HatchGrab",
-    "description": "Majibu kuhusu bei, ada, vifaa, mashine za kadi, usafirishaji na jinsi oda za mapema mtandaoni zinavyofanya kazi kwa food truck na magari ya vyakula.",
-    "descriptionNoDelivery": "Majibu kuhusu bei, ada, vifaa, mashine za kadi na jinsi oda za mapema mtandaoni zinavyofanya kazi kwa food truck na magari ya vyakula."
+    "title": "Maswali: programu ya oda ya food truck | HatchGrab {country}",
+    "titleNoCountry": "Maswali: programu ya oda ya food truck | HatchGrab",
+    "description": "Majibu kuhusu bei, ada, vifaa, mashine za kadi, usafirishaji na jinsi oda mtandaoni na oda za mapema zinavyofanya kazi kwa food truck.",
+    "descriptionNoDelivery": "Majibu kuhusu bei, ada, vifaa, mashine za kadi na jinsi oda mtandaoni na oda za mapema zinavyofanya kazi kwa food truck na magari ya vyakula."
   },
   "comparison": {
     "title": "Ulinganisho wa mifumo ya oda ya food truck ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab ni programu ya oda mtandaoni na usimamizi wa jiko kwa food truck na huduma za upishi zinazotembea. Huduma, vifurushi na bei za {country}.",
     "descriptionNoCountry": "HatchGrab ni programu ya oda mtandaoni na usimamizi wa jiko kwa food truck na huduma za upishi zinazotembea. Huduma, vifurushi na bei."
   },
-  "appDescription": "HatchGrab ni programu ya oda mtandaoni na usimamizi wa jiko, iliyotengenezwa kwa ajili ya food truck na huduma za upishi zinazotembea. Wateja wanaagiza mapema na kuchagua muda wa kuchukua oda. Food truck inadhibiti uwezo wa jiko na stoku, na inashughulikia oda za mtandaoni na za papo hapo kwenye skrini moja.",
-  "productInfoLink": "Taarifa za bidhaa ya HatchGrab: huduma, bei na taarifa za kampuni"
+  "appDescription": "HatchGrab ni programu ya oda mtandaoni na usimamizi wa jiko kwa food truck na huduma za upishi zinazotembea. Inawawezesha wateja kuagiza mapema kwenye simu zao, huku wafanyabiashara wakisimamia oda za mapema mtandaoni na oda za papo hapo pamoja kwenye skrini moja ya jikoni.",
+  "productInfoLink": "Taarifa za bidhaa ya HatchGrab: huduma, bei na taarifa za kampuni",
+  "preOrder": {
+    "title": "Oda za mapema za food truck: agiza na uchukue | HatchGrab",
+    "titleShort": "Mfumo wa oda za mapema wa food truck | HatchGrab",
+    "description": "Wateja waagize mapema kwenye food truck yako na kuchagua muda wa kuchukua. Vikomo vya hiari vinalinganisha oda na uwezo wa jiko lako. Jaribu bure."
+  },
+  "onlineOrdering": {
+    "title": "Oda mtandaoni kwa food truck | HatchGrab {country}",
+    "titleNoCountry": "Oda mtandaoni kwa food truck | HatchGrab",
+    "description": "Ipe food truck yako ukurasa wake wa oda mtandaoni. Wateja wanaagiza moja kwa moja kwenye simu bila programu, kupitia kiungo au QR. Jaribu bure."
+  },
+  "kds": {
+    "title": "Skrini ya jikoni (KDS) kwa food truck | HatchGrab {country}",
+    "titleNoCountry": "Skrini ya jikoni (KDS) kwa food truck | HatchGrab",
+    "description": "Skrini moja ya jikoni kwa oda za mapema mtandaoni na oda za papo hapo, kwenye kivinjari au programu za iPad na Android. Kwa food truck. Jaribu bure.",
+    "descriptionWeb": "Skrini moja ya jikoni kwa oda za mapema mtandaoni na oda za papo hapo, kwenye kivinjari chochote. Imetengenezwa kwa food truck. Jaribu bure."
+  }
 }

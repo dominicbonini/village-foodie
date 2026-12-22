@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Food truck pre-order system",
+    "onlineOrdering": "Online ordering for food trucks",
+    "kds": "Kitchen display system for food trucks"
+  },
+  "links": {
+    "preOrder": "pre-orders and click and collect",
+    "onlineOrdering": "your own online ordering page",
+    "kds": "kitchen display system"
+  },
+  "pricing": {
+    "noMonthly": "No monthly fee on {plan} ({fee} on online orders).",
+    "from": "From {price} a month on {plan}.",
+    "cardFees": "Card processing fees apply to online orders."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Offer click and collect from your food truck. Customers order before they reach the hatch and choose a collection time, so they skip the queue.",
+    "howTitle": "How it works",
+    "how": {
+      "share": "Share your ordering link or QR code on social media, your website or at the truck.",
+      "choose": "Customers choose their food and a collection time, with no app to download.",
+      "screen": "The order appears on your kitchen screen with your walk-up orders.",
+      "collect": "Customers collect at the time they chose."
+    },
+    "controlTitle": "What you control",
+    "control": {
+      "capacity": "An optional limit on how much your kitchen cooks in each time window, so collection times match what it can cook. For example, a pizza van can match collection times to how many pizzas its oven can cook.",
+      "spacing": "How far apart collection times are",
+      "stock": "Stock: items with a stock count are marked sold out automatically",
+      "events": "When pre-orders open and close for items that need notice, at every event including festivals and private events"
+    },
+    "cta": "Upload a photo of your menu and see your pre-order page in under 60 seconds."
+  },
+  "onlineOrdering": {
+    "intro": "Give your food truck its own online ordering page. Customers order direct from you on their phone, with no app to download and no marketplace in between.",
+    "pageTitle": "Your ordering page",
+    "page": {
+      "menu": "Your menu and prices",
+      "allergens": "Allergen information",
+      "deals": "Meal deals at prices you set",
+      "times": "Collection times",
+      "delivery": "Delivery on {plans}",
+      "deliveryAll": "Delivery"
+    },
+    "shareTitle": "Share it anywhere",
+    "share": {
+      "social": "Your social media posts and bio",
+      "website": "Your website",
+      "qrBranded": "A QR code on the truck (plain on every plan; branded on {plans})",
+      "qrAll": "A plain or branded QR code on the truck",
+      "qrPlain": "A QR code on the truck",
+      "schedule": "Your schedule page, which shows customers where you’ll be trading"
+    },
+    "builtTitle": "Built for mobile food businesses",
+    "built": {
+      "events": "Each event has its own place and times",
+      "private": "Private events that only invited customers can order from",
+      "oneScreen": "Online and walk-up orders on one kitchen screen",
+      "suits": "Suits every kind of food truck and van, from pizza, burgers and coffee to street food stalls and festival caterers"
+    },
+    "cta": "Upload a photo of your menu and see your ordering page in under 60 seconds."
+  },
+  "kds": {
+    "introApps": "Manage online pre-orders and walk-up orders together on one kitchen screen (KDS). It runs in a web browser and in the iPad and Android apps.",
+    "introWeb": "Manage online pre-orders and walk-up orders together on one kitchen screen (KDS). It runs in a web browser.",
+    "screenTitle": "On the screen",
+    "screen": {
+      "together": "Online pre-orders and walk-up orders together",
+      "waiting": "Orders waiting to be prepared",
+      "ready": "Orders ready to hand over"
+    },
+    "busyTitle": "Built for busy service",
+    "busy": {
+      "walkUp": "Add walk-up orders in a few taps",
+      "printing": "Print kitchen tickets from the iPad and Android apps",
+      "offlineApps": "Switch on offline protection to pause online ordering if your connection drops; walk-up orders can still be added in the iPad and Android apps",
+      "offlineWeb": "Switch on offline protection to pause online ordering if your connection drops",
+      "terminal": "Keep your existing card terminal for walk-up payments: HatchGrab isn’t a till"
+    },
+    "cta": "Upload a photo of your menu and see your kitchen screen in under 60 seconds."
+  }
+}

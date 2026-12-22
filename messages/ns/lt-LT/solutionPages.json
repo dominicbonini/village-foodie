@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Food truck išankstinių užsakymų sistema",
+    "onlineOrdering": "Food truck užsakymai internetu",
+    "kds": "Food truck virtuvės ekranas (KDS)"
+  },
+  "links": {
+    "preOrder": "išankstiniai užsakymai ir atsiėmimas",
+    "onlineOrdering": "savas užsakymų internetu puslapis",
+    "kds": "virtuvės ekranas (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Plane {plan} nėra mėnesinio mokesčio ({fee} nuo užsakymų internetu).",
+    "from": "Nuo {price} per mėnesį plane {plan}.",
+    "cardFees": "Užsakymams internetu taikomi kortelių mokėjimų apdorojimo mokesčiai."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Leiskite klientams užsisakyti iš anksto ir atsiimti maistą prie jūsų food truck. Klientai užsisako dar neatėję prie langelio ir pasirenka atsiėmimo laiką, todėl nestovi eilėje.",
+    "howTitle": "Kaip tai veikia",
+    "how": {
+      "share": "Pasidalykite užsakymų nuoroda ar QR kodu socialiniuose tinkluose, savo svetainėje arba prie furgono.",
+      "choose": "Klientai pasirenka maistą ir atsiėmimo laiką, nereikia atsisiųsti programėlės.",
+      "screen": "Užsakymas atsiranda jūsų virtuvės ekrane kartu su užsakymais vietoje.",
+      "collect": "Klientai atsiima užsakymą pasirinktu laiku."
+    },
+    "controlTitle": "Ką valdote jūs",
+    "control": {
+      "capacity": "Pasirenkamas limitas, kiek virtuvė pagamina per kiekvieną laiko intervalą, kad atsiėmimo laikai atitiktų tai, ką ji spėja. Pavyzdžiui, picų furgonas gali suderinti atsiėmimo laikus su tuo, kiek picų spėja iškepti jo krosnis.",
+      "spacing": "Kokiais intervalais siūlomi atsiėmimo laikai",
+      "stock": "Atsargos: prekės su nurodytu kiekiu automatiškai pažymimos kaip išparduotos",
+      "events": "Kada atidaromi ir uždaromi išankstiniai užsakymai prekėms, kurias reikia užsakyti iš anksto, kiekviename renginyje, įskaitant festivalius ir privačius renginius"
+    },
+    "cta": "Įkelkite savo meniu nuotrauką ir greičiau nei per 60 sekundžių pamatysite savo išankstinių užsakymų puslapį."
+  },
+  "onlineOrdering": {
+    "intro": "Suteikite savo food truck atskirą užsakymų internetu puslapį. Klientai užsisako tiesiai iš jūsų telefonu, be programėlės ir be tarpininkų platformos.",
+    "pageTitle": "Jūsų užsakymų puslapis",
+    "page": {
+      "menu": "Jūsų meniu ir kainos",
+      "allergens": "Alergenų informacija",
+      "deals": "Rinkiniai jūsų nustatytomis kainomis",
+      "times": "Atsiėmimo laikai",
+      "delivery": "Pristatymas planuose {plans}",
+      "deliveryAll": "Pristatymas"
+    },
+    "shareTitle": "Dalykitės juo bet kur",
+    "share": {
+      "social": "Jūsų įrašai ir aprašymas socialiniuose tinkluose",
+      "website": "Jūsų svetainė",
+      "qrBranded": "QR kodas ant furgono (paprastas bet kuriame plane; su logotipu planuose {plans})",
+      "qrAll": "Paprastas QR kodas arba QR kodas su logotipu ant furgono",
+      "qrPlain": "QR kodas ant furgono",
+      "schedule": "Jūsų tvarkaraščio puslapis, rodantis klientams, kur prekiausite"
+    },
+    "builtTitle": "Sukurta mobiliajam maitinimui",
+    "built": {
+      "events": "Kiekvienas renginys turi savo vietą ir laikus",
+      "private": "Privatūs renginiai, kuriuose užsisakyti gali tik pakviesti klientai",
+      "oneScreen": "Užsakymai internetu ir vietoje viename virtuvės ekrane",
+      "suits": "Tinka bet kokiam food truck ir maisto furgonui – nuo picų, mėsainių ir kavos iki gatvės maisto prekystalių ir festivalių maitinimo"
+    },
+    "cta": "Įkelkite savo meniu nuotrauką ir greičiau nei per 60 sekundžių pamatysite savo užsakymų puslapį."
+  },
+  "kds": {
+    "introApps": "Tvarkykite išankstinius užsakymus internetu ir užsakymus vietoje kartu viename virtuvės ekrane (KDS). Jis veikia naršyklėje ir iPad bei Android programėlėse.",
+    "introWeb": "Tvarkykite išankstinius užsakymus internetu ir užsakymus vietoje kartu viename virtuvės ekrane (KDS). Jis veikia naršyklėje.",
+    "screenTitle": "Ekrane",
+    "screen": {
+      "together": "Išankstiniai užsakymai internetu ir užsakymai vietoje kartu",
+      "waiting": "Užsakymai, laukiantys gaminimo",
+      "ready": "Užsakymai, paruošti atiduoti"
+    },
+    "busyTitle": "Sukurta įtemptam darbui",
+    "busy": {
+      "walkUp": "Pridėkite užsakymus vietoje keliais palietimais",
+      "printing": "Spausdinkite virtuvės kvitus iš iPad ir Android programėlių",
+      "offlineApps": "Įjunkite užsakymų apsaugą atsijungus, kuri sustabdo užsakymus internetu, jei nutrūksta ryšys; užsakymus vietoje vis tiek galite pridėti iPad ir Android programėlėse",
+      "offlineWeb": "Įjunkite užsakymų apsaugą atsijungus, kuri sustabdo užsakymus internetu, jei nutrūksta ryšys",
+      "terminal": "Mokėjimams vietoje naudokite savo mokėjimo terminalą: HatchGrab nėra kasa"
+    },
+    "cta": "Įkelkite savo meniu nuotrauką ir greičiau nei per 60 sekundžių pamatysite savo virtuvės ekraną."
+  }
+}

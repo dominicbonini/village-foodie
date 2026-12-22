@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Vorbestellsystem für Foodtrucks",
+    "onlineOrdering": "Online-Bestellsystem für Foodtrucks",
+    "kds": "Küchenmonitor für Foodtrucks"
+  },
+  "links": {
+    "preOrder": "Vorbestellung und Click & Collect",
+    "onlineOrdering": "Ihre eigene Online-Bestellseite",
+    "kds": "Küchenmonitor (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Keine Monatsgebühr bei {plan} ({fee} auf Online-Bestellungen).",
+    "from": "Ab {price} pro Monat mit {plan}.",
+    "cardFees": "Für Online-Bestellungen fallen Kartenzahlungsgebühren an."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Bieten Sie Click & Collect an Ihrem Foodtruck an. Kunden bestellen, bevor sie an der Ausgabe stehen, wählen eine Abholzeit und sparen sich die Schlange.",
+    "howTitle": "So funktioniert’s",
+    "how": {
+      "share": "Teilen Sie Ihren Bestelllink oder QR-Code in sozialen Medien, auf Ihrer Website oder am Foodtruck.",
+      "choose": "Kunden wählen ihr Essen und eine Abholzeit, ohne App-Download.",
+      "screen": "Die Bestellung erscheint auf Ihrem Küchenmonitor, zusammen mit den Bestellungen vor Ort.",
+      "collect": "Kunden holen ihre Bestellung zur gewählten Zeit ab."
+    },
+    "controlTitle": "Was Sie steuern",
+    "control": {
+      "capacity": "Ein optionales Limit dafür, wie viel Ihre Küche in jedem Zeitfenster zubereitet, damit die Abholzeiten zu dem passen, was sie schafft. Ein Pizzawagen kann die Abholzeiten zum Beispiel daran ausrichten, wie viele Pizzen sein Ofen backen kann.",
+      "spacing": "Wie weit die Abholzeiten auseinanderliegen",
+      "stock": "Bestand: Artikel mit Bestandszahl werden automatisch als ausverkauft markiert",
+      "events": "Wann Vorbestellungen für Artikel mit Vorlaufzeit starten und enden, bei jedem Event, auch auf Festivals und bei privaten Events"
+    },
+    "cta": "Laden Sie ein Foto Ihrer Speisekarte hoch und sehen Sie Ihre Vorbestellseite in unter 60 Sekunden."
+  },
+  "onlineOrdering": {
+    "intro": "Geben Sie Ihrem Foodtruck eine eigene Online-Bestellseite. Kunden bestellen direkt bei Ihnen per Smartphone, ohne App-Download und ohne Plattform dazwischen.",
+    "pageTitle": "Ihre Bestellseite",
+    "page": {
+      "menu": "Ihre Speisekarte und Preise",
+      "allergens": "Allergeninformationen",
+      "deals": "Menüs zu Preisen, die Sie festlegen",
+      "times": "Abholzeiten",
+      "delivery": "Lieferung in {plans}",
+      "deliveryAll": "Lieferung"
+    },
+    "shareTitle": "Überall teilen",
+    "share": {
+      "social": "Ihre Social-Media-Beiträge und Ihr Profil",
+      "website": "Ihre Website",
+      "qrBranded": "Ein QR-Code am Foodtruck (einfach in jedem Tarif; mit eigenem Logo in {plans})",
+      "qrAll": "Ein einfacher QR-Code oder einer mit eigenem Logo am Foodtruck",
+      "qrPlain": "Ein QR-Code am Foodtruck",
+      "schedule": "Ihre Terminseite, die Kunden zeigt, wo Sie stehen werden"
+    },
+    "builtTitle": "Gemacht für mobile Gastronomie",
+    "built": {
+      "events": "Jedes Event hat seinen eigenen Ort und seine eigenen Zeiten",
+      "private": "Private Events, bei denen nur eingeladene Kunden bestellen können",
+      "oneScreen": "Online-Bestellungen und Bestellungen vor Ort auf einem Küchenmonitor",
+      "suits": "Passt zu jeder Art von Foodtruck und Imbisswagen, von Pizza, Burgern und Kaffee bis zu Streetfood-Ständen und Festival-Caterern"
+    },
+    "cta": "Laden Sie ein Foto Ihrer Speisekarte hoch und sehen Sie Ihre Bestellseite in unter 60 Sekunden."
+  },
+  "kds": {
+    "introApps": "Verwalten Sie Online-Vorbestellungen und Bestellungen vor Ort zusammen auf einem Küchenmonitor (KDS). Er läuft im Webbrowser und in den Apps für iPad und Android.",
+    "introWeb": "Verwalten Sie Online-Vorbestellungen und Bestellungen vor Ort zusammen auf einem Küchenmonitor (KDS). Er läuft im Webbrowser.",
+    "screenTitle": "Auf dem Monitor",
+    "screen": {
+      "together": "Online-Vorbestellungen und Bestellungen vor Ort zusammen",
+      "waiting": "Bestellungen, die noch zubereitet werden müssen",
+      "ready": "Bestellungen, die zur Ausgabe bereit sind"
+    },
+    "busyTitle": "Gemacht für viel Betrieb",
+    "busy": {
+      "walkUp": "Bestellungen vor Ort mit wenigen Tipps erfassen",
+      "printing": "Küchenbons aus den Apps für iPad und Android drucken",
+      "offlineApps": "Offline-Schutz einschalten, um Online-Bestellungen zu pausieren, wenn Ihre Verbindung abbricht; Bestellungen vor Ort lassen sich in den Apps für iPad und Android weiter erfassen",
+      "offlineWeb": "Offline-Schutz einschalten, um Online-Bestellungen zu pausieren, wenn Ihre Verbindung abbricht",
+      "terminal": "Ihr bisheriges Kartenterminal für Zahlungen vor Ort weiter nutzen: HatchGrab ist kein Kassensystem"
+    },
+    "cta": "Laden Sie ein Foto Ihrer Speisekarte hoch und sehen Sie Ihren Küchenmonitor in unter 60 Sekunden."
+  }
+}

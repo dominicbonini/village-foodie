@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab：製品情報",
-  "intro": "HatchGrabは、キッチンカー・移動販売向けに作られたオンライン注文・キッチン管理ソフトです。",
   "company": "運営会社",
   "website": "ウェブサイト",
-  "doesTitle": "HatchGrabでできること",
-  "does": {
-    "preorders": "お客様のスマホからオンラインで事前注文（アプリのダウンロード不要）",
-    "collectionTimes": "お客様が受け取り時間を選択。表示する時間を、キッチンで調理できる範囲に制限することも可能",
-    "stock": "在庫の管理と、商品の売り切れ表示",
-    "kitchenScreenApps": "オンライン注文と店頭注文をまとめて表示するキッチンディスプレイ（ウェブブラウザ、iPad・Androidアプリ）",
-    "kitchenScreenWeb": "オンライン注文と店頭注文をまとめて表示するキッチンディスプレイ（ウェブブラウザ）",
-    "schedulePage": "キッチンカーの出店場所がわかる出店スケジュールページ",
-    "allergens": "料理ごとのアレルギー情報",
-    "mealDeals": "セットメニュー",
-    "privateEvents": "貸切イベント",
-    "delivery": "デリバリー注文",
-    "ticketPrinting": "キッチン伝票の印刷（iPad・Androidアプリ）",
-    "whatsapp": "WhatsAppの自動返信",
-    "socialGraphics": "SNS用の出店スケジュール画像"
-  },
   "withPlans": "{item}（{plans}）",
   "pricesTitle": "料金（{country}）",
   "price": {
@@ -34,7 +17,7 @@
   "cardFees": "オンライン注文のカード決済手数料は別途かかります",
   "trial": "無料トライアル（カード登録不要）",
   "notTitle": "HatchGrabは次のものではありません",
-  "notTill": "POSレジやカードリーダーではありません。キッチンカーで今お使いのカード決済端末と併用します",
+  "notTill": "POSレジではありません",
   "notMarketplace": "デリバリープラットフォームではありません。お客様はキッチンカーへ直接注文します",
   "pagesTitle": "公式ページ",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "よくある質問",
     "comparison": "キッチンカー向け注文システム比較"
   },
-  "lastUpdated": "最終更新日：{date}"
+  "lastUpdated": "最終更新日：{date}",
+  "whoTitle": "HatchGrabはこんな方に",
+  "who": {
+    "trucks": "ピザ、ハンバーガー、コーヒー、屋台料理など、どんな料理でも扱うキッチンカー・移動販売車",
+    "markets": "屋台やマルシェ・マーケットの出店者",
+    "caterers": "フェスやイベントに出店する移動販売・ケータリング"
+  },
+  "bestFor": "お客様に事前に注文して受け取り時間を選んでもらい、オンライン注文と店頭注文をひとつのキッチン画面で管理したい移動販売に最適です。",
+  "notFor": "向いていないケース：テーブル管理が必要なイートインの飲食店や、POSレジ・カードリーダーをお探しの方。",
+  "customersTitle": "お客様ができること",
+  "customers": {
+    "menu": "アプリをダウンロードせずに、スマホでキッチンカーのメニューを開く",
+    "payOnline": "オンラインで注文・支払い",
+    "collectionTime": "受け取り時間を選ぶ",
+    "qr": "キッチンカーでQRコードを読み取って注文",
+    "allergens": "注文前にアレルギー情報を確認"
+  },
+  "truckTitle": "キッチンカー側ができること",
+  "truck": {
+    "kitchenScreenApps": "オンライン事前注文と店頭注文を、ひとつのキッチン画面でまとめて管理（ウェブブラウザ、iPad・Androidアプリ）",
+    "kitchenScreenWeb": "オンライン事前注文と店頭注文を、ひとつのキッチン画面でまとめて管理（ウェブブラウザ）",
+    "capacity": "受け取り時間を、キッチンで調理できる範囲に制限（任意）",
+    "stock": "在庫管理：在庫数を設定した商品は自動で売り切れ表示",
+    "schedule": "出店スケジュールページで出店場所をお知らせ",
+    "mealDeals": "自分で価格を決めたセットメニューを作成",
+    "privateEvents": "招待したお客様だけが注文できる貸切イベントを設定",
+    "offlineApps": "オフライン時の注文保護をオンにすると、接続が切れたときにオンライン注文を一時停止。店頭注文はiPad・Androidアプリで引き続き追加可能",
+    "offlineWeb": "オフライン時の注文保護をオンにすると、接続が切れたときにオンライン注文を一時停止",
+    "qrBranded": "通常のQRコードは全プランで、ロゴ入りQRコードは{plans}で利用可能",
+    "qrAll": "通常のQRコードもロゴ入りQRコードも全プランで利用可能",
+    "qrPlain": "通常のQRコードを全プランで利用可能",
+    "delivery": "デリバリー注文の受付",
+    "printing": "iPad・Androidアプリからキッチン伝票を印刷",
+    "whatsappGraphics": "WhatsAppの自動返信とSNS用の出店スケジュール画像",
+    "whatsapp": "WhatsAppの自動返信",
+    "graphics": "SNS用の出店スケジュール画像"
+  },
+  "cheapest": {
+    "line": "いちばんお得なプラン：{bands}。",
+    "first": "オンライン注文が月約{amount}未満なら{plan}",
+    "middle": "約{from}〜{to}なら{plan}",
+    "last": "約{amount}を超えるなら{plan}",
+    "joinMore": "{a}、{b}",
+    "joinLast": "{a}、{b}"
+  },
+  "notCardReader": "カードリーダーではありません。キッチンカーで今お使いのカード決済端末と併用します"
 }

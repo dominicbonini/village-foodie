@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "Sistem de comenzi online pentru food truck | HatchGrab",
-    "description": "Precomenzi online și ridicare personală pentru food truck-uri. Ore de ridicare, capacitatea bucătăriei și stocul într-un singur loc. Încercați gratuit."
+    "title": "Comenzi online și precomenzi pentru food truck | HatchGrab",
+    "description": "Software de comenzi online pentru food truck-uri. Precomenzi, ore de ridicare, comenzi în bucătărie și stoc într-un singur loc. Încercați gratuit."
   },
   "features": {
     "title": "Funcții și planuri pentru food truck | HatchGrab {country}",
@@ -12,8 +12,8 @@
   "faq": {
     "title": "FAQ: comenzi online pentru food truck | HatchGrab {country}",
     "titleNoCountry": "FAQ: comenzi online pentru food truck | HatchGrab",
-    "description": "Răspunsuri despre prețuri, comisioane, echipamente, terminale de plată, livrare și cum funcționează precomenzile online pentru food truck-uri.",
-    "descriptionNoDelivery": "Răspunsuri despre prețuri, comisioane, echipamente, terminale de plată și cum funcționează precomenzile online pentru food truck-uri."
+    "description": "Răspunsuri despre prețuri, comisioane, echipamente, terminale de plată, livrare și cum funcționează comenzile online și precomenzile pentru food truck.",
+    "descriptionNoDelivery": "Răspunsuri despre prețuri, comisioane, echipamente, terminale de plată și cum funcționează comenzile online și precomenzile pentru food truck-uri."
   },
   "comparison": {
     "title": "Comparație: comenzi food truck ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab: software de comenzi online și gestionare a bucătăriei pentru food truck-uri și catering mobil. Funcții, planuri și prețuri ({country}).",
     "descriptionNoCountry": "HatchGrab este un software de comenzi online și de gestionare a bucătăriei creat pentru food truck-uri și catering mobil. Funcții, planuri și prețuri."
   },
-  "appDescription": "HatchGrab este un software de comenzi online și de gestionare a bucătăriei creat pentru food truck-uri și catering mobil. Clienții comandă în avans și aleg o oră de ridicare. Food truck-ul controlează capacitatea bucătăriei și stocul și gestionează comenzile online și pe cele de la fața locului pe un singur ecran.",
-  "productInfoLink": "Informații despre produsul HatchGrab: funcții, prețuri și datele companiei"
+  "appDescription": "HatchGrab este un software de comenzi online și de gestionare a bucătăriei pentru food truck-uri și catering mobil. Clienții comandă în avans de pe telefon, iar food truck-urile gestionează împreună precomenzile online și comenzile de la fața locului pe un singur ecran de bucătărie.",
+  "productInfoLink": "Informații despre produsul HatchGrab: funcții, prețuri și datele companiei",
+  "preOrder": {
+    "title": "Precomenzi cu ridicare personală pentru food truck | HatchGrab",
+    "titleShort": "Sistem de precomenzi pentru food truck | HatchGrab",
+    "description": "Clienții fac precomenzi la food truck-ul dumneavoastră și aleg ora de ridicare. Limite opționale după cât poate găti bucătăria. Încercați gratuit."
+  },
+  "onlineOrdering": {
+    "title": "Comenzi online pentru food truck | HatchGrab {country}",
+    "titleNoCountry": "Comenzi online pentru food truck | HatchGrab",
+    "description": "Oferiți food truck-ului propria pagină de comenzi online. Clienții comandă de pe telefon, fără aplicație, printr-un link sau un cod QR. Încercați gratuit."
+  },
+  "kds": {
+    "title": "Ecran de bucătărie KDS pentru food truck | HatchGrab {country}",
+    "titleNoCountry": "Ecran de bucătărie KDS pentru food truck | HatchGrab",
+    "description": "Ecran de bucătărie pentru food truck: precomenzi online și comenzi la fața locului, în browser sau în aplicațiile iPad și Android. Încercați gratuit.",
+    "descriptionWeb": "Ecran de bucătărie pentru food truck: precomenzi online și comenzi la fața locului, în orice browser. Încercați gratuit."
+  }
 }

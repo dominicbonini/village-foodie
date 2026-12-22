@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: produktinformation",
-  "intro": "HatchGrab er software til onlinebestilling og køkkenstyring, bygget til foodtrucks og mobil catering.",
   "company": "Virksomhed",
   "website": "Hjemmeside",
-  "doesTitle": "Det gør HatchGrab",
-  "does": {
-    "preorders": "Forudbestilling online fra kundens telefon, uden en app, der skal downloades",
-    "collectionTimes": "Kunderne vælger en afhentningstid, og du kan begrænse de tider, der tilbydes, til det, køkkenet kan nå at lave",
-    "stock": "Lagerstyring, hvor varer markeres som udsolgt",
-    "kitchenScreenApps": "Køkkenskærm til bestillinger online og ved vognen samlet, i en webbrowser og i apps til iPad og Android",
-    "kitchenScreenWeb": "Køkkenskærm til bestillinger online og ved vognen samlet, i en webbrowser",
-    "schedulePage": "Kalenderside, der viser, hvor vognen holder",
-    "allergens": "Allergenoplysninger for hver ret",
-    "mealDeals": "Menuer",
-    "privateEvents": "Private arrangementer",
-    "delivery": "Leveringsbestillinger",
-    "ticketPrinting": "Udskrivning af køkkenbonner i apps til iPad og Android",
-    "whatsapp": "Automatiske svar på WhatsApp",
-    "socialGraphics": "Kalendergrafik til sociale medier"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Priser ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "intet HatchGrab-gebyr på onlinebestillinger"
   },
   "walkUpFree": "Bestillinger ved vognen har aldrig et HatchGrab-gebyr",
-  "cardFees": "Kortgebyrer for onlinebestillinger opkræves separat",
+  "cardFees": "Der er kortgebyrer på onlinebestillinger",
   "trial": "Gratis prøveperiode, intet betalingskort nødvendigt",
   "notTitle": "Det er HatchGrab ikke",
-  "notTill": "Ikke et kassesystem eller en kortlæser: det fungerer sammen med den kortterminal, vognen allerede bruger",
+  "notTill": "Ikke et kassesystem",
   "notMarketplace": "Ikke en leveringsplatform: kunderne bestiller direkte fra vognen",
   "pagesTitle": "Officielle sider",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Ofte stillede spørgsmål",
     "comparison": "Bestillingssystemer til foodtrucks sammenlignet"
   },
-  "lastUpdated": "Senest opdateret: {date}"
+  "lastUpdated": "Senest opdateret: {date}",
+  "whoTitle": "Hvem HatchGrab er til",
+  "who": {
+    "trucks": "Foodtrucks og madvogne med alle slags mad: pizza, burgere, kaffe, streetfood og meget mere",
+    "markets": "Streetfoodsælgere og markedsboder",
+    "caterers": "Mobil catering på festivaler og arrangementer"
+  },
+  "bestFor": "Bedst til mobile madforretninger, der vil lade kunderne bestille på forhånd og vælge en afhentningstid, med bestillinger online og ved vognen på én køkkenskærm.",
+  "notFor": "Ikke til: restauranter med servering ved bordet, der har brug for bordstyring, eller virksomheder, der leder efter et kassesystem eller en kortlæser.",
+  "customersTitle": "Det kan kunderne",
+  "customers": {
+    "menu": "Åbne vognens menukort på telefonen, uden en app, der skal downloades",
+    "payOnline": "Bestille og betale online",
+    "collectionTime": "Vælge en afhentningstid",
+    "qr": "Bestille ved at scanne en QR-kode ved vognen",
+    "allergens": "Se allergenoplysninger, før de bestiller"
+  },
+  "truckTitle": "Det kan foodtrucken",
+  "truck": {
+    "kitchenScreenApps": "Håndtere forudbestillinger online og bestillinger ved vognen samlet på én køkkenskærm, i en webbrowser eller i apps til iPad og Android",
+    "kitchenScreenWeb": "Håndtere forudbestillinger online og bestillinger ved vognen samlet på én køkkenskærm, i en webbrowser",
+    "capacity": "Begrænse afhentningstiderne til det, køkkenet kan nå at lave, hvis man vil",
+    "stock": "Holde styr på lageret: varer med et lagerantal markeres automatisk som udsolgt",
+    "schedule": "Vise på en kalenderside, hvor den holder",
+    "mealDeals": "Lave menuer til priser, den selv fastsætter",
+    "privateEvents": "Oprette private arrangementer, hvor kun inviterede kunder kan bestille",
+    "offlineApps": "Slå offlinebeskyttelse til for at sætte onlinebestilling på pause, hvis forbindelsen falder ud; bestillinger ved vognen kan stadig tilføjes i apps til iPad og Android",
+    "offlineWeb": "Slå offlinebeskyttelse til for at sætte onlinebestilling på pause, hvis forbindelsen falder ud",
+    "qrBranded": "Bruge en almindelig QR-kode på alle abonnementer eller en QR-kode med eget logo på {plans}",
+    "qrAll": "Bruge en almindelig QR-kode eller en med eget logo på alle abonnementer",
+    "qrPlain": "Bruge en almindelig QR-kode på alle abonnementer",
+    "delivery": "Tage imod leveringsbestillinger",
+    "printing": "Udskrive køkkenbonner fra apps til iPad og Android",
+    "whatsappGraphics": "Bruge automatiske svar på WhatsApp og kalendergrafik til sociale medier",
+    "whatsapp": "Bruge automatiske svar på WhatsApp",
+    "graphics": "Bruge kalendergrafik til sociale medier"
+  },
+  "cheapest": {
+    "line": "Billigste abonnement: {bands}.",
+    "first": "{plan} under ca. {amount} i onlinebestillinger om måneden",
+    "middle": "{plan} fra ca. {from} til {to}",
+    "last": "{plan} over ca. {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} og {b}"
+  },
+  "notCardReader": "Ikke en kortlæser: det fungerer sammen med den kortterminal, vognen allerede bruger"
 }

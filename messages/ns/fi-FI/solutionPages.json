@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Ruokarekan ennakkotilausjärjestelmä",
+    "onlineOrdering": "Verkkotilaukset ruokarekoille",
+    "kds": "Ruokarekan keittiönäyttö"
+  },
+  "links": {
+    "preOrder": "ennakkotilaukset ja nouto",
+    "onlineOrdering": "oma verkkotilaussivu",
+    "kds": "keittiönäyttö (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Ei kuukausimaksua paketissa {plan} ({fee} verkkotilauksista).",
+    "from": "Alkaen {price} kuukaudessa paketissa {plan}.",
+    "cardFees": "Verkkotilauksista peritään korttimaksujen käsittelykulut."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Tarjoa ruokarekastasi ennakkotilaus ja nouto. Asiakkaat tilaavat ennen kuin tulevat luukulle ja valitsevat noutoajan, joten heidän ei tarvitse jonottaa.",
+    "howTitle": "Näin se toimii",
+    "how": {
+      "share": "Jaa tilauslinkkisi tai QR-koodisi sosiaalisessa mediassa, verkkosivuillasi tai ruokarekan luona.",
+      "choose": "Asiakkaat valitsevat ruokansa ja noutoajan ilman ladattavaa sovellusta.",
+      "screen": "Tilaus näkyy keittiönäytölläsi yhdessä paikan päällä tehtyjen tilausten kanssa.",
+      "collect": "Asiakkaat noutavat tilauksensa valitsemaansa aikaan."
+    },
+    "controlTitle": "Mitä sinä päätät",
+    "control": {
+      "capacity": "Valinnainen raja sille, paljonko keittiösi valmistaa kussakin aikaikkunassa, jotta noutoajat vastaavat sitä, mihin se pystyy. Esimerkiksi pizzarekka voi sovittaa noutoajat siihen, montako pizzaa sen uuni ehtii paistaa.",
+      "spacing": "Kuinka tiheästi noutoajat ovat",
+      "stock": "Varasto: tuotteet, joille on asetettu varastomäärä, merkitään automaattisesti loppuunmyydyiksi",
+      "events": "Milloin ennakkotilaukset avautuvat ja sulkeutuvat tuotteille, jotka pitää tilata etukäteen, jokaisessa tapahtumassa, myös festivaaleilla ja yksityistilaisuuksissa"
+    },
+    "cta": "Lataa kuva ruokalistastasi ja näe ennakkotilaussivusi alle 60 sekunnissa."
+  },
+  "onlineOrdering": {
+    "intro": "Anna ruokarekallesi oma verkkotilaussivu. Asiakkaat tilaavat suoraan sinulta puhelimellaan, ilman ladattavaa sovellusta ja ilman välissä olevaa alustaa.",
+    "pageTitle": "Tilaussivusi",
+    "page": {
+      "menu": "Ruokalistasi ja hintasi",
+      "allergens": "Allergeenitiedot",
+      "deals": "Ateriat itse päättämilläsi hinnoilla",
+      "times": "Noutoajat",
+      "delivery": "Kotiinkuljetus ({plans})",
+      "deliveryAll": "Kotiinkuljetus"
+    },
+    "shareTitle": "Jaa sitä missä vain",
+    "share": {
+      "social": "Sosiaalisen median julkaisusi ja profiilisi",
+      "website": "Verkkosivusi",
+      "qrBranded": "QR-koodi ruokarekassa (tavallinen kaikissa paketeissa; omalla logolla: {plans})",
+      "qrAll": "Tavallinen tai omalla logolla varustettu QR-koodi ruokarekassa",
+      "qrPlain": "QR-koodi ruokarekassa",
+      "schedule": "Aikataulusivusi, josta asiakkaat näkevät, missä myyt"
+    },
+    "builtTitle": "Tehty liikkuville ruokayrityksille",
+    "built": {
+      "events": "Jokaisella tapahtumalla on oma paikkansa ja aikansa",
+      "private": "Yksityistilaisuudet, joissa vain kutsutut asiakkaat voivat tilata",
+      "oneScreen": "Verkkotilaukset ja paikan päällä tehdyt tilaukset yhdellä keittiönäytöllä",
+      "suits": "Sopii kaikenlaisille ruokarekoille ja -vaunuille pizzasta, burgereista ja kahvista katuruokakojuihin ja festivaalien pitopalveluihin"
+    },
+    "cta": "Lataa kuva ruokalistastasi ja näe tilaussivusi alle 60 sekunnissa."
+  },
+  "kds": {
+    "introApps": "Hallitse verkon ennakkotilauksia ja paikan päällä tehtyjä tilauksia yhdessä yhdellä keittiönäytöllä (KDS). Se toimii verkkoselaimessa sekä iPad- ja Android-sovelluksissa.",
+    "introWeb": "Hallitse verkon ennakkotilauksia ja paikan päällä tehtyjä tilauksia yhdessä yhdellä keittiönäytöllä (KDS). Se toimii verkkoselaimessa.",
+    "screenTitle": "Näytöllä",
+    "screen": {
+      "together": "Verkon ennakkotilaukset ja paikan päällä tehdyt tilaukset yhdessä",
+      "waiting": "Valmistusta odottavat tilaukset",
+      "ready": "Luovutusvalmiit tilaukset"
+    },
+    "busyTitle": "Tehty kiireisiin hetkiin",
+    "busy": {
+      "walkUp": "Lisää paikan päällä tehdyt tilaukset muutamalla napautuksella",
+      "printing": "Tulosta keittiölappuja iPad- ja Android-sovelluksista",
+      "offlineApps": "Ota offline-suojaus käyttöön, jolloin verkkotilaukset keskeytyvät, jos yhteytesi katkeaa; paikan päällä tehtyjä tilauksia voi silti lisätä iPad- ja Android-sovelluksissa",
+      "offlineWeb": "Ota offline-suojaus käyttöön, jolloin verkkotilaukset keskeytyvät, jos yhteytesi katkeaa",
+      "terminal": "Käytä nykyistä maksupäätettäsi paikan päällä maksamiseen: HatchGrab ei ole kassajärjestelmä"
+    },
+    "cta": "Lataa kuva ruokalistastasi ja näe keittiönäyttösi alle 60 sekunnissa."
+  }
+}

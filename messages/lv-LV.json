@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "Ir arī iPad un Android lietotne, kas turpina pieņemt pasūtījumus uz vietas, ja pazūd signāls.",
       "appsOffline": "iPad un Android lietotne pieņem pasūtījumus uz vietas arī bez signāla un nosūta tos, kad atkal esat tiešsaistē; tīmekļa vadības panelim nepieciešams savienojums.",
-      "webOffline": "Tīmekļa vadības panelim nepieciešams savienojums, lai rādītu jaunus pasūtījumus."
+      "webOffline": "Tīmekļa vadības panelim nepieciešams savienojums, lai rādītu jaunus pasūtījumus.",
+      "terminalBrands": "Turpiniet izmantot savu esošo maksājumu termināli, piemēram, {brands}, maksājumiem uz vietas.",
+      "terminalNoBrands": "Turpiniet izmantot savu esošo maksājumu termināli maksājumiem uz vietas."
     }
   },
   "paperwork": {
@@ -8067,7 +8069,7 @@
   "seo": {
     "home": {
       "title": "Food truck pasūtījumi tiešsaistē un iepriekš | HatchGrab",
-      "description": "Iepriekšēji pasūtījumi tiešsaistē un saņemšana uz vietas food truck un ielu ēdiena tirgotājiem. Saņemšanas laiki, virtuves jauda un krājumi vienuviet."
+      "description": "Tiešsaistes pasūtījumi food truck busiņiem. Pasūtījumi iepriekš, saņemšanas laiki, virtuves pasūtījumi un krājumi vienuviet. Izmēģiniet bez maksas."
     },
     "features": {
       "title": "Food truck pasūtījumu funkcijas & plāni | HatchGrab {country}",
@@ -8078,8 +8080,8 @@
     "faq": {
       "title": "Food truck pasūtījumu sistēma: BUJ | HatchGrab {country}",
       "titleNoCountry": "Food truck pasūtījumu sistēma: BUJ | HatchGrab",
-      "description": "Atbildes par cenām, maksām, aprīkojumu, maksājumu termināliem, piegādi un iepriekšējiem pasūtījumiem tiešsaistē food truck un ielu ēdiena tirgotājiem.",
-      "descriptionNoDelivery": "Atbildes par cenām, maksām, aprīkojumu, maksājumu termināliem un iepriekšējiem pasūtījumiem tiešsaistē food truck un ielu ēdiena tirgotājiem."
+      "description": "Atbildes par cenām, maksām, aprīkojumu, maksājumu termināliem, piegādi un to, kā darbojas tiešsaistes un iepriekšēji pasūtījumi food truck busiņiem.",
+      "descriptionNoDelivery": "Atbildes par cenām, maksām, aprīkojumu, maksājumu termināliem un to, kā darbojas tiešsaistes un iepriekšēji pasūtījumi food truck busiņiem."
     },
     "comparison": {
       "title": "Food truck pasūtījumu sistēmas ({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab ir tiešsaistes pasūtījumu un virtuves pārvaldības programmatūra food truck un izbraukuma ēdināšanai. Funkcijas, plāni un cenas ({country}).",
       "descriptionNoCountry": "HatchGrab ir tiešsaistes pasūtījumu un virtuves pārvaldības programmatūra food truck un izbraukuma ēdināšanai. Funkcijas, plāni un cenas."
     },
-    "appDescription": "HatchGrab ir tiešsaistes pasūtījumu un virtuves pārvaldības programmatūra, kas veidota food truck un izbraukuma ēdināšanas uzņēmumiem. Klienti pasūta iepriekš un izvēlas saņemšanas laiku. Busiņš pārvalda virtuves jaudu un krājumus un apstrādā tiešsaistes un uz vietas veiktos pasūtījumus vienā ekrānā.",
-    "productInfoLink": "HatchGrab produkta informācija: funkcijas, cenas un uzņēmuma dati"
+    "appDescription": "HatchGrab ir tiešsaistes pasūtījumu un virtuves pārvaldības programmatūra food truck un izbraukuma ēdināšanas uzņēmumiem. Klienti pasūta iepriekš no saviem tālruņiem, bet uzņēmēji pārvalda iepriekšējos tiešsaistes pasūtījumus un pasūtījumus uz vietas kopā vienā virtuves ekrānā.",
+    "productInfoLink": "HatchGrab produkta informācija: funkcijas, cenas un uzņēmuma dati",
+    "preOrder": {
+      "title": "Food truck iepriekšēji pasūtījumi un saņemšana | HatchGrab",
+      "titleShort": "Food truck iepriekšēju pasūtījumu sistēma | HatchGrab",
+      "description": "Ļaujiet food truck klientiem pasūtīt iepriekš un izvēlēties saņemšanas laiku. Limiti pēc izvēles pielāgo pasūtījumus virtuvei. Izmēģiniet bez maksas."
+    },
+    "onlineOrdering": {
+      "title": "Food truck pasūtījumi tiešsaistē | HatchGrab {country}",
+      "titleNoCountry": "Food truck pasūtījumi tiešsaistē | HatchGrab",
+      "description": "Piešķiriet savam food truck savu tiešsaistes pasūtījumu lapu. Klienti pasūta tieši no tālruņa bez lietotnes, ar saiti vai QR kodu. Izmēģiniet bez maksas."
+    },
+    "kds": {
+      "title": "Food truck virtuves ekrāns (KDS) | HatchGrab {country}",
+      "titleNoCountry": "Food truck virtuves ekrāns (KDS) | HatchGrab",
+      "description": "Viens virtuves ekrāns iepriekšējiem tiešsaistes un uz vietas veiktiem pasūtījumiem, pārlūkā vai iPad un Android lietotnēs. Izmēģiniet bez maksas.",
+      "descriptionWeb": "Viens virtuves ekrāns iepriekšējiem tiešsaistes un uz vietas veiktiem pasūtījumiem jebkurā tīmekļa pārlūkā. Food truck busiņiem. Izmēģiniet bez maksas."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: produkta informācija",
-    "intro": "HatchGrab ir tiešsaistes pasūtījumu un virtuves pārvaldības programmatūra, kas veidota food truck un izbraukuma ēdināšanas uzņēmumiem.",
     "company": "Uzņēmums",
     "website": "Tīmekļa vietne",
-    "doesTitle": "Ko dara HatchGrab",
-    "does": {
-      "preorders": "Iepriekšēji pasūtījumi tiešsaistē no klienta tālruņa, bez lietotnes lejupielādes",
-      "collectionTimes": "Klienti izvēlas saņemšanas laiku, un jūs varat ierobežot piedāvātos laikus atbilstoši tam, cik virtuve spēj pagatavot",
-      "stock": "Krājumu uzskaite ar preču atzīmēšanu kā izpārdotas",
-      "kitchenScreenApps": "Virtuves ekrāns tiešsaistes un uz vietas veiktajiem pasūtījumiem kopā, tīmekļa pārlūkprogrammā un iPad un Android lietotnēs",
-      "kitchenScreenWeb": "Virtuves ekrāns tiešsaistes un uz vietas veiktajiem pasūtījumiem kopā, tīmekļa pārlūkprogrammā",
-      "schedulePage": "Grafika lapa, kurā redzams, kur busiņš tirgojas",
-      "allergens": "Alergēnu informācija katram ēdienam",
-      "mealDeals": "Komplekti",
-      "privateEvents": "Privāti pasākumi",
-      "delivery": "Piegādes pasūtījumi",
-      "ticketPrinting": "Virtuves čeku drukāšana iPad un Android lietotnēs",
-      "whatsapp": "WhatsApp automātiskās atbildes",
-      "socialGraphics": "Darba grafika attēli sociālajiem tīkliem"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Cenas ({country})",
     "price": {
@@ -8129,10 +8130,10 @@
       "noFee": "bez HatchGrab komisijas par tiešsaistes pasūtījumiem"
     },
     "walkUpFree": "Par pasūtījumiem uz vietas HatchGrab komisiju neņem nekad",
-    "cardFees": "Karšu maksājumu apstrādes maksa par tiešsaistes pasūtījumiem tiek iekasēta atsevišķi",
+    "cardFees": "Tiešsaistes pasūtījumiem tiek piemērotas karšu maksājumu apstrādes maksas",
     "trial": "Bezmaksas izmēģinājums, karte nav vajadzīga",
     "notTitle": "Kas HatchGrab nav",
-    "notTill": "Nav kases sistēma vai karšu lasītājs: darbojas kopā ar maksājumu termināli, ko busiņš jau izmanto",
+    "notTill": "Nav kases sistēma",
     "notMarketplace": "Nav piegādes platforma: klienti pasūta tieši no busiņa",
     "pagesTitle": "Oficiālās lapas",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Biežāk uzdotie jautājumi",
       "comparison": "Food truck pasūtījumu sistēmu salīdzinājums"
     },
-    "lastUpdated": "Pēdējo reizi atjaunināts: {date}"
+    "lastUpdated": "Pēdējo reizi atjaunināts: {date}",
+    "whoTitle": "Kam paredzēts HatchGrab",
+    "who": {
+      "trucks": "Food truck un ēdiena busiņi, kas piedāvā jebkādu ēdienu: picas, burgerus, kafiju, ielu ēdienu un citu",
+      "markets": "Ielu ēdiena tirgotāji un tirgus stendi",
+      "caterers": "Izbraukuma ēdinātāji festivālos un pasākumos"
+    },
+    "bestFor": "Vislabāk piemērots mobilajiem ēdināšanas uzņēmumiem, kas vēlas, lai klienti pasūta iepriekš un izvēlas saņemšanas laiku, un lai tiešsaistes un uz vietas veiktie pasūtījumi būtu vienā virtuves ekrānā.",
+    "notFor": "Nav paredzēts: restorāniem ar galdu apkalpošanu, kam vajadzīga galdu pārvaldība, vai uzņēmumiem, kas meklē kases sistēmu vai karšu lasītāju.",
+    "customersTitle": "Ko var darīt klienti",
+    "customers": {
+      "menu": "Atvērt busiņa ēdienkarti savā tālrunī, bez lietotnes lejupielādes",
+      "payOnline": "Pasūtīt un samaksāt tiešsaistē",
+      "collectionTime": "Izvēlēties saņemšanas laiku",
+      "qr": "Pasūtīt, noskenējot QR kodu pie busiņa",
+      "allergens": "Pirms pasūtīšanas redzēt informāciju par alergēniem"
+    },
+    "truckTitle": "Ko var darīt busiņš",
+    "truck": {
+      "kitchenScreenApps": "Pārvaldīt iepriekšējos tiešsaistes pasūtījumus un pasūtījumus uz vietas kopā vienā virtuves ekrānā, tīmekļa pārlūkprogrammā vai iPad un Android lietotnēs",
+      "kitchenScreenWeb": "Pārvaldīt iepriekšējos tiešsaistes pasūtījumus un pasūtījumus uz vietas kopā vienā virtuves ekrānā, tīmekļa pārlūkprogrammā",
+      "capacity": "Pēc izvēles ierobežot saņemšanas laikus atbilstoši tam, cik virtuve spēj pagatavot",
+      "stock": "Uzskaitīt krājumus: preces ar norādītu krājumu daudzumu automātiski tiek atzīmētas kā izpārdotas",
+      "schedule": "Grafika lapā rādīt, kur tas tirgojas",
+      "mealDeals": "Veidot komplektus par paša noteiktām cenām",
+      "privateEvents": "Izveidot privātus pasākumus, kuros var pasūtīt tikai uzaicināti klienti",
+      "offlineApps": "Ieslēgt bezsaistes aizsardzību, lai apturētu tiešsaistes pasūtījumus, ja pazūd savienojums; pasūtījumus uz vietas joprojām var pievienot iPad un Android lietotnēs",
+      "offlineWeb": "Ieslēgt bezsaistes aizsardzību, lai apturētu tiešsaistes pasūtījumus, ja pazūd savienojums",
+      "qrBranded": "Izmantot parastu QR kodu jebkurā plānā vai zīmolotu QR kodu ({plans})",
+      "qrAll": "Izmantot parastu vai zīmolotu QR kodu jebkurā plānā",
+      "qrPlain": "Izmantot parastu QR kodu jebkurā plānā",
+      "delivery": "Pieņemt piegādes pasūtījumus",
+      "printing": "Drukāt virtuves čekus no iPad un Android lietotnēm",
+      "whatsappGraphics": "Izmantot WhatsApp automātiskās atbildes un darba grafika attēlus sociālajiem tīkliem",
+      "whatsapp": "Izmantot WhatsApp automātiskās atbildes",
+      "graphics": "Izmantot darba grafika attēlus sociālajiem tīkliem"
+    },
+    "cheapest": {
+      "line": "Izdevīgākais plāns: {bands}.",
+      "first": "{plan}, ja tiešsaistes pasūtījumu ir mazāk par aptuveni {amount} mēnesī",
+      "middle": "{plan} no aptuveni {from} līdz {to}",
+      "last": "{plan} virs aptuveni {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} un {b}"
+    },
+    "notCardReader": "Nav karšu lasītājs: darbojas kopā ar maksājumu termināli, ko busiņš jau izmanto"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Food truck iepriekšēju pasūtījumu sistēma",
+      "onlineOrdering": "Food truck pasūtījumi tiešsaistē",
+      "kds": "Food truck virtuves ekrāns"
+    },
+    "links": {
+      "preOrder": "iepriekšēji pasūtījumi un saņemšana uz vietas",
+      "onlineOrdering": "jūsu pašu tiešsaistes pasūtījumu lapa",
+      "kds": "virtuves ekrāns (KDS)"
+    },
+    "pricing": {
+      "noMonthly": "Plānā {plan} nav mēneša maksas ({fee} par tiešsaistes pasūtījumiem).",
+      "from": "No {price} mēnesī plānā {plan}.",
+      "cardFees": "Tiešsaistes pasūtījumiem tiek piemērotas karšu maksājumu apstrādes maksas."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Piedāvājiet savā food truck pasūtīšanu iepriekš ar saņemšanu uz vietas. Klienti pasūta, pirms nonāk pie lodziņa, un izvēlas saņemšanas laiku, tāpēc nav jāstāv rindā.",
+      "howTitle": "Kā tas darbojas",
+      "how": {
+        "share": "Kopīgojiet pasūtījumu saiti vai QR kodu sociālajos tīklos, savā tīmekļa vietnē vai pie busiņa.",
+        "choose": "Klienti izvēlas ēdienu un saņemšanas laiku, bez lietotnes lejupielādes.",
+        "screen": "Pasūtījums parādās jūsu virtuves ekrānā kopā ar pasūtījumiem uz vietas.",
+        "collect": "Klienti saņem pasūtījumu izvēlētajā laikā."
+      },
+      "controlTitle": "Ko nosakāt jūs",
+      "control": {
+        "capacity": "Neobligāts ierobežojums tam, cik daudz jūsu virtuve pagatavo katrā laika logā, lai saņemšanas laiki atbilstu tam, ko tā spēj. Piemēram, picu busiņš var pielāgot saņemšanas laikus tam, cik picu tā krāsns spēj izcept.",
+        "spacing": "Cik bieži ir pieejami saņemšanas laiki",
+        "stock": "Krājumi: preces ar norādītu krājumu daudzumu automātiski tiek atzīmētas kā izpārdotas",
+        "events": "Kad tiek atvērti un slēgti iepriekšēji pasūtījumi precēm, kas jāpasūta laikus, katrā pasākumā, arī festivālos un privātos pasākumos"
+      },
+      "cta": "Augšupielādējiet ēdienkartes fotoattēlu un skatiet savu iepriekšējo pasūtījumu lapu mazāk nekā 60 sekundēs."
+    },
+    "onlineOrdering": {
+      "intro": "Piešķiriet savam food truck savu tiešsaistes pasūtījumu lapu. Klienti pasūta tieši no jums savā tālrunī, bez lietotnes lejupielādes un bez starpnieku platformas.",
+      "pageTitle": "Jūsu pasūtījumu lapa",
+      "page": {
+        "menu": "Jūsu ēdienkarte un cenas",
+        "allergens": "Informācija par alergēniem",
+        "deals": "Komplekti par jūsu noteiktām cenām",
+        "times": "Saņemšanas laiki",
+        "delivery": "Piegāde ({plans})",
+        "deliveryAll": "Piegāde"
+      },
+      "shareTitle": "Kopīgojiet to visur",
+      "share": {
+        "social": "Jūsu ieraksti un apraksts sociālajos tīklos",
+        "website": "Jūsu tīmekļa vietne",
+        "qrBranded": "QR kods uz busiņa (parasts jebkurā plānā; zīmolots: {plans})",
+        "qrAll": "Parasts vai zīmolots QR kods uz busiņa",
+        "qrPlain": "QR kods uz busiņa",
+        "schedule": "Jūsu grafika lapa, kurā klienti redz, kur jūs tirgosieties"
+      },
+      "builtTitle": "Veidots mobilajiem ēdināšanas uzņēmumiem",
+      "built": {
+        "events": "Katram pasākumam ir sava vieta un laiki",
+        "private": "Privāti pasākumi, kuros var pasūtīt tikai uzaicināti klienti",
+        "oneScreen": "Tiešsaistes un uz vietas veiktie pasūtījumi vienā virtuves ekrānā",
+        "suits": "Piemērots jebkuram food truck un ēdiena busiņam, no picām, burgeriem un kafijas līdz ielu ēdiena stendiem un festivālu ēdinātājiem"
+      },
+      "cta": "Augšupielādējiet ēdienkartes fotoattēlu un skatiet savu pasūtījumu lapu mazāk nekā 60 sekundēs."
+    },
+    "kds": {
+      "introApps": "Pārvaldiet iepriekšējos tiešsaistes pasūtījumus un pasūtījumus uz vietas kopā vienā virtuves ekrānā (KDS). Tas darbojas tīmekļa pārlūkprogrammā un iPad un Android lietotnēs.",
+      "introWeb": "Pārvaldiet iepriekšējos tiešsaistes pasūtījumus un pasūtījumus uz vietas kopā vienā virtuves ekrānā (KDS). Tas darbojas tīmekļa pārlūkprogrammā.",
+      "screenTitle": "Ekrānā",
+      "screen": {
+        "together": "Iepriekšējie tiešsaistes pasūtījumi un pasūtījumi uz vietas kopā",
+        "waiting": "Pasūtījumi, kas gaida pagatavošanu",
+        "ready": "Pasūtījumi, kas gatavi izsniegšanai"
+      },
+      "busyTitle": "Veidots intensīvam darbam",
+      "busy": {
+        "walkUp": "Pievienojiet pasūtījumus uz vietas ar dažiem pieskārieniem",
+        "printing": "Drukājiet virtuves čekus no iPad un Android lietotnēm",
+        "offlineApps": "Ieslēdziet bezsaistes aizsardzību, lai apturētu tiešsaistes pasūtījumus, ja pazūd savienojums; pasūtījumus uz vietas joprojām var pievienot iPad un Android lietotnēs",
+        "offlineWeb": "Ieslēdziet bezsaistes aizsardzību, lai apturētu tiešsaistes pasūtījumus, ja pazūd savienojums",
+        "terminal": "Turpiniet izmantot savu esošo maksājumu termināli maksājumiem uz vietas: HatchGrab nav kases sistēma"
+      },
+      "cta": "Augšupielādējiet ēdienkartes fotoattēlu un skatiet savu virtuves ekrānu mazāk nekā 60 sekundēs."
+    }
   }
 }

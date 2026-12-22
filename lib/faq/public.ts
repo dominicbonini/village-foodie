@@ -36,6 +36,7 @@ import { shownRow, type FaqTranslationRow } from '@/lib/faq/translation'
 import { itemSourceHash, sectionSourceHash } from '@/lib/faq/source-hash'
 import type { FaqPair } from '@/lib/structured-data'
 import { readMailAliases } from '@/lib/contact-address-server'   // faq-email-1: {email}
+import { readCardTerminalBrands } from '@/lib/card-terminals-server'   // seo-wording-2: {terminal.keep}
 import { isMarketingRender, isBuiltAheadRender } from '@/lib/marketing-render'   // perf-1: a marketing page's render reads the tagged shared cache
 
 /** One section as the page shows it: its title (a small label) and its visible questions. */
@@ -115,9 +116,9 @@ function liveComparisonUrl(settings: CountrySettings, f: { status: string } | un
 
 /** The switched-on countries and the plan catalogue — what the resolver and the check read (as Admin › FAQ's world). */
 async function world(): Promise<FaqWorld> {
-  const [catalog, countries, flags, aliases] = await Promise.all([getPlanCatalog(), listCountrySettingsCached(), comparisonFlags(), mailAliasesOrNone()])
+  const [catalog, countries, flags, aliases, terminals] = await Promise.all([getPlanCatalog(), listCountrySettingsCached(), comparisonFlags(), mailAliasesOrNone(), readCardTerminalBrands()])
   return {
-    catalog, aliases,
+    catalog, aliases, terminals,
     countries: countries.filter(c => c.enabled).map(settings => {
       const f = flags.get(settings.countryCode)
       return { settings, apps: !!f?.iosApp && !!f?.androidApp, comparisonUrl: liveComparisonUrl(settings, f) }
@@ -174,10 +175,10 @@ async function strictFaqInputs(): Promise<{ countries: CountrySettings[]; rows: 
   // answer (no translations, every comparison switch off) and the resolved page would be cached with it (proved by scripts/perf-1-local.cjs §5).
   const [mc, fc] = await Promise.all([import('@/lib/marketing-cache'), import('@/lib/faq/public-cache')])
   // faq-email-1: the mail aliases for {email}, read strictly too (a failure throws, so a page saying hello@ by mistake is never kept).
-  const [countries, rows, catalog, flags, aliases] = await Promise.all([mc.marketingCountryList(), fc.marketingFaqRows(), mc.marketingPlanCatalog(), mc.marketingComparisonEntries(), readMailAliases()])
+  const [countries, rows, catalog, flags, aliases, terminals] = await Promise.all([mc.marketingCountryList(), fc.marketingFaqRows(), mc.marketingPlanCatalog(), mc.marketingComparisonEntries(), readMailAliases(), readCardTerminalBrands(true)])
   const byCode = new Map(flags)
   const w: FaqWorld = {
-    catalog, aliases,
+    catalog, aliases, terminals,   // seo-wording-2: {terminal.keep}, read strictly like the aliases
     countries: countries.filter(c => c.enabled).map(c => { const f = byCode.get(c.countryCode); return { settings: c, apps: !!f?.iosApp && !!f?.androidApp, comparisonUrl: liveComparisonUrl(c, f) } }),
   }
   return { countries, rows, w }

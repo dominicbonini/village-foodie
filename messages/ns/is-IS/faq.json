@@ -2,6 +2,8 @@
   "phrases": {
     "appsSentence": "Einnig er til app fyrir iPad og Android sem heldur áfram að taka við pöntunum á staðnum ef sambandið dettur út.",
     "appsOffline": "Appið fyrir iPad og Android heldur áfram að taka við pöntunum á staðnum án sambands og sendir þær þegar netsamband kemst aftur á; vefstjórnborðið þarf nettengingu.",
-    "webOffline": "Vefstjórnborðið þarf nettengingu til að sýna nýjar pantanir."
+    "webOffline": "Vefstjórnborðið þarf nettengingu til að sýna nýjar pantanir.",
+    "terminalBrands": "Haltu áfram að nota posann sem þú ert með, til dæmis {brands}, fyrir greiðslur á staðnum.",
+    "terminalNoBrands": "Haltu áfram að nota posann sem þú ert með fyrir greiðslur á staðnum."
   }
 }

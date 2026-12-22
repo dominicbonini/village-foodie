@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "푸드트럭 온라인 주문·미리 주문 시스템 | HatchGrab",
-    "description": "푸드트럭과 출장 케이터링을 위한 온라인 미리 주문과 픽업 주문. 픽업 시간, 주방 처리 용량, 재고를 한곳에서 관리하세요. 무료로 체험해 보세요."
+    "title": "푸드트럭 주문 시스템 & 온라인 미리 주문 | HatchGrab",
+    "description": "푸드트럭과 출장 케이터링을 위한 온라인 주문 소프트웨어. 미리 주문, 픽업 시간, 주방 주문, 재고를 한곳에서 관리하세요. 무료로 체험해 보세요."
   },
   "features": {
     "title": "푸드트럭 주문 시스템 기능과 요금제 | HatchGrab {country}",
@@ -12,8 +12,8 @@
   "faq": {
     "title": "푸드트럭 주문 시스템 자주 묻는 질문 | HatchGrab {country}",
     "titleNoCountry": "푸드트럭 주문 시스템 자주 묻는 질문 | HatchGrab",
-    "description": "푸드트럭과 출장 케이터링 사장님을 위한 요금, 수수료, 필요한 장비, 카드 단말기, 배달, 온라인 미리 주문 방식에 대한 답변.",
-    "descriptionNoDelivery": "푸드트럭과 출장 케이터링 사장님을 위한 요금, 수수료, 필요한 장비, 카드 단말기, 온라인 미리 주문 방식에 대한 답변."
+    "description": "요금, 수수료, 필요한 장비, 카드 단말기, 배달, 그리고 푸드트럭의 온라인 주문과 미리 주문이 어떻게 작동하는지에 대한 답변.",
+    "descriptionNoDelivery": "요금, 수수료, 필요한 장비, 카드 단말기, 그리고 푸드트럭의 온라인 주문과 미리 주문이 어떻게 작동하는지에 대한 답변."
   },
   "comparison": {
     "title": "푸드트럭 주문 시스템 비교({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab은 푸드트럭과 출장 케이터링을 위해 만든 온라인 주문·주방 관리 소프트웨어입니다. {country} 기준 기능, 요금제, 가격을 확인하세요.",
     "descriptionNoCountry": "HatchGrab은 푸드트럭과 출장 케이터링을 위해 만든 온라인 주문·주방 관리 소프트웨어입니다. 기능, 요금제, 가격을 확인하세요."
   },
-  "appDescription": "HatchGrab은 푸드트럭과 출장 케이터링을 위해 만든 온라인 주문·주방 관리 소프트웨어입니다. 손님은 미리 주문하고 픽업 시간을 선택합니다. 푸드트럭은 주방 처리 용량과 재고를 관리하고, 온라인 주문과 현장 주문을 한 화면에서 처리합니다.",
-  "productInfoLink": "HatchGrab 제품 정보: 기능, 가격, 회사 정보"
+  "appDescription": "HatchGrab은 푸드트럭과 출장 케이터링을 위한 온라인 주문·주방 관리 소프트웨어입니다. 손님은 휴대폰으로 미리 주문하고, 사장님은 온라인 미리 주문과 현장 주문을 한 주방 화면에서 함께 관리합니다.",
+  "productInfoLink": "HatchGrab 제품 정보: 기능, 가격, 회사 정보",
+  "preOrder": {
+    "title": "푸드트럭 미리 주문 시스템 & 픽업 주문 | HatchGrab",
+    "titleShort": "푸드트럭 미리 주문 시스템 | HatchGrab",
+    "description": "손님이 푸드트럭에 미리 주문하고 픽업 시간을 고릅니다. 선택형 주문 한도로 주방에서 조리할 수 있는 만큼만 받으세요. 무료로 체험해 보세요."
+  },
+  "onlineOrdering": {
+    "title": "푸드트럭 온라인 주문 | HatchGrab {country}",
+    "titleNoCountry": "푸드트럭 온라인 주문 | HatchGrab",
+    "description": "푸드트럭만의 온라인 주문 페이지를 만드세요. 손님은 앱 설치 없이 링크나 QR 코드로 휴대폰에서 바로 주문합니다. 무료로 체험해 보세요."
+  },
+  "kds": {
+    "title": "푸드트럭 주방 디스플레이 시스템(KDS) | HatchGrab {country}",
+    "titleNoCountry": "푸드트럭 주방 디스플레이 시스템(KDS) | HatchGrab",
+    "description": "온라인 미리 주문과 현장 주문을 한 주방 화면에서. 브라우저나 iPad·Android 앱에서 사용하세요. 푸드트럭을 위해 만들었습니다. 무료 체험.",
+    "descriptionWeb": "온라인 미리 주문과 현장 주문을 한 주방 화면에서. 웹 브라우저에서 바로 사용하세요. 푸드트럭을 위해 만들었습니다. 무료 체험."
+  }
 }

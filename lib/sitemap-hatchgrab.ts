@@ -19,6 +19,7 @@ import { unstable_cache } from 'next/cache'
 import { HATCHGRAB_ORIGIN, MARKETING_COUNTRY, countryPagePath, routableCountries } from '@/lib/marketing-country'
 import { MARKETING_COPY_UPDATED } from '@/lib/marketing-meta'
 import { PRODUCT_INFO_UPDATED } from '@/lib/seo-meta'   // seo-wording
+import { SOLUTION_PAGES, SOLUTION_PAGES_UPDATED } from '@/lib/solution-pages'   // seo-wording-2
 import { PRIVACY_PATH, TERMS_PATH, COUNTRY_TERMS_PATH, PRIVACY_UPDATED, TERMS_UPDATED, COUNTRY_TERMS_UPDATED, legalUpdatedDate } from '@/lib/legal'
 import { ABOUT_PATH, ABOUT_UPDATED } from '@/lib/about'
 import { MARKETING_TAGS } from '@/lib/marketing-tags'
@@ -125,10 +126,13 @@ async function buildHatchgrabSitemap(reads: SitemapReads = STRICT): Promise<Site
     const lastModified = iso(copyAt, dates.shared, dates.byCountry.get(code), settingsAt ? Date.parse(settingsAt) : null)
     // seo-wording (22 December 2026): + the country's product information page — the same data, so the same rule, with its own words' date.
     const productAt = iso(productCopyAt, dates.shared, dates.byCountry.get(code), settingsAt ? Date.parse(settingsAt) : null)
+    const solutionAt = iso(Date.parse(SOLUTION_PAGES_UPDATED), dates.shared, dates.byCountry.get(code), settingsAt ? Date.parse(settingsAt) : null)
     return [
       { url: HATCHGRAB_ORIGIN + countryPagePath(code, 'landing'), lastModified, changeFrequency: 'weekly', priority: 1 },
       { url: HATCHGRAB_ORIGIN + countryPagePath(code, 'features'), lastModified, changeFrequency: 'monthly', priority: 0.8 },
       { url: HATCHGRAB_ORIGIN + countryPagePath(code, 'product-information'), lastModified: productAt, changeFrequency: 'monthly', priority: 0.6 },
+      // seo-wording-2 (22 December 2026): + the three search pages — the same data, so the same rule, with their own words' date.
+      ...SOLUTION_PAGES.map((p): SitemapEntry => ({ url: HATCHGRAB_ORIGIN + countryPagePath(code, p), lastModified: solutionAt, changeFrequency: 'monthly', priority: 0.7 })),
     ]
   })
   // faq-4: each country's FAQ page — ONLY where it has a question to show; lastmod = the newest publish or translation time it shows.

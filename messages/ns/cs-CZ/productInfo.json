@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: informace o produktu",
-  "intro": "HatchGrab je software pro online objednávky a řízení kuchyně, vytvořený pro food trucky a mobilní catering.",
   "company": "Společnost",
   "website": "Web",
-  "doesTitle": "Co HatchGrab umí",
-  "does": {
-    "preorders": "Online předobjednávky z telefonu zákazníka, bez stahování aplikace",
-    "collectionTimes": "Zákazníci si vyberou čas vyzvednutí a nabízené časy můžete omezit na to, co kuchyně stihne připravit",
-    "stock": "Sledování zásob s označením vyprodaných položek",
-    "kitchenScreenApps": "Kuchyňská obrazovka pro online objednávky i objednávky na místě dohromady, ve webovém prohlížeči a v aplikacích pro iPad a Android",
-    "kitchenScreenWeb": "Kuchyňská obrazovka pro online objednávky i objednávky na místě dohromady, ve webovém prohlížeči",
-    "schedulePage": "Stránka s rozpisem, kde food truck prodává",
-    "allergens": "Informace o alergenech u každého jídla",
-    "mealDeals": "Zvýhodněná menu",
-    "privateEvents": "Soukromé akce",
-    "delivery": "Objednávky s doručením",
-    "ticketPrinting": "Tisk kuchyňských lístků v aplikacích pro iPad a Android",
-    "whatsapp": "Automatické odpovědi na WhatsAppu",
-    "socialGraphics": "Grafika s rozpisem pro sociální sítě"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Ceny ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "bez poplatku HatchGrab z online objednávek"
   },
   "walkUpFree": "Z objednávek na místě se poplatek HatchGrab nikdy neplatí",
-  "cardFees": "Poplatky za zpracování karetních plateb u online objednávek se účtují zvlášť",
+  "cardFees": "U online objednávek se účtují poplatky za zpracování karetních plateb",
   "trial": "Zkušební období zdarma, bez platební karty",
   "notTitle": "Co HatchGrab není",
-  "notTill": "Není to pokladní systém ani čtečka karet: funguje vedle platebního terminálu, který food truck už používá",
+  "notTill": "Není to pokladna ani pokladní systém",
   "notMarketplace": "Není to rozvozová platforma: zákazníci objednávají přímo u food trucku",
   "pagesTitle": "Oficiální stránky",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Časté dotazy",
     "comparison": "Srovnání objednávkových systémů pro food trucky"
   },
-  "lastUpdated": "Naposledy aktualizováno: {date}"
+  "lastUpdated": "Naposledy aktualizováno: {date}",
+  "whoTitle": "Komu je HatchGrab určen",
+  "who": {
+    "trucks": "Food trucky s jakýmkoli jídlem: pizza, burgery, káva, street food a další",
+    "markets": "Prodejci street foodu a stánky na trzích",
+    "caterers": "Mobilní catering na festivalech a akcích"
+  },
+  "bestFor": "Nejlepší pro mobilní gastro podniky, které chtějí, aby si zákazníci objednávali předem a vybírali čas vyzvednutí, s online objednávkami i objednávkami na místě na jedné kuchyňské obrazovce.",
+  "notFor": "Není pro: restaurace s obsluhou u stolu, které potřebují správu stolů, ani pro podniky, které hledají pokladnu nebo čtečku karet.",
+  "customersTitle": "Co mohou zákazníci",
+  "customers": {
+    "menu": "Otevřít jídelní lístek food trucku v telefonu, bez stahování aplikace",
+    "payOnline": "Objednat a zaplatit online",
+    "collectionTime": "Vybrat si čas vyzvednutí",
+    "qr": "Objednat naskenováním QR kódu u food trucku",
+    "allergens": "Zobrazit si informace o alergenech před objednáním"
+  },
+  "truckTitle": "Co může food truck",
+  "truck": {
+    "kitchenScreenApps": "Spravovat online předobjednávky i objednávky na místě dohromady na jedné kuchyňské obrazovce, ve webovém prohlížeči nebo v aplikacích pro iPad a Android",
+    "kitchenScreenWeb": "Spravovat online předobjednávky i objednávky na místě dohromady na jedné kuchyňské obrazovce, ve webovém prohlížeči",
+    "capacity": "Volitelně omezit časy vyzvednutí na to, co kuchyně stihne připravit",
+    "stock": "Sledovat zásoby: položky s nastaveným počtem kusů se automaticky označí jako vyprodané",
+    "schedule": "Ukázat na stránce s rozpisem, kde prodává",
+    "mealDeals": "Vytvářet zvýhodněná menu za vlastní ceny",
+    "privateEvents": "Pořádat soukromé akce, na kterých mohou objednávat jen pozvaní zákazníci",
+    "offlineApps": "Zapnout ochranu objednávek při výpadku signálu, která pozastaví online objednávky, když vypadne připojení; objednávky na místě lze dál přidávat v aplikacích pro iPad a Android",
+    "offlineWeb": "Zapnout ochranu objednávek při výpadku signálu, která pozastaví online objednávky, když vypadne připojení",
+    "qrBranded": "Používat obyčejný QR kód v každém tarifu nebo QR kód s logem v tarifech {plans}",
+    "qrAll": "Používat obyčejný QR kód nebo QR kód s logem v každém tarifu",
+    "qrPlain": "Používat obyčejný QR kód v každém tarifu",
+    "delivery": "Přijímat objednávky s rozvozem",
+    "printing": "Tisknout kuchyňské lístky z aplikací pro iPad a Android",
+    "whatsappGraphics": "Používat automatické odpovědi na WhatsAppu a grafiku s rozpisem pro sociální sítě",
+    "whatsapp": "Používat automatické odpovědi na WhatsAppu",
+    "graphics": "Používat grafiku s rozpisem pro sociální sítě"
+  },
+  "cheapest": {
+    "line": "Který tarif je nejlevnější: {bands}.",
+    "first": "{plan} do zhruba {amount} online objednávek měsíčně",
+    "middle": "{plan} od zhruba {from} do {to}",
+    "last": "{plan} nad zhruba {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} a {b}"
+  },
+  "notCardReader": "Není to čtečka karet: funguje vedle platebního terminálu, který food truck už používá"
 }

@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: información de producto",
-  "intro": "HatchGrab es un software de pedidos online y gestión de cocina creado para food trucks y catering móvil.",
   "company": "Empresa",
   "website": "Sitio web",
-  "doesTitle": "Qué hace HatchGrab",
-  "does": {
-    "preorders": "Pedidos anticipados online desde el móvil del cliente, sin descargar ninguna app",
-    "collectionTimes": "Los clientes eligen una hora de recogida, y puedes limitar las horas ofrecidas a lo que la cocina puede preparar",
-    "stock": "Control de stock, con los productos marcados como agotados",
-    "kitchenScreenApps": "Pantalla de cocina con los pedidos online y en ventanilla juntos, en el navegador y en las apps para iPad y Android",
-    "kitchenScreenWeb": "Pantalla de cocina con los pedidos online y en ventanilla juntos, en el navegador",
-    "schedulePage": "Página de agenda que muestra dónde vende el food truck",
-    "allergens": "Información de alérgenos de cada plato",
-    "mealDeals": "Menús",
-    "privateEvents": "Eventos privados",
-    "delivery": "Pedidos a domicilio",
-    "ticketPrinting": "Impresión de comandas en las apps para iPad y Android",
-    "whatsapp": "Respuestas automáticas de WhatsApp",
-    "socialGraphics": "Imágenes de tu agenda para redes sociales"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Precios ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "sin comisión de HatchGrab en pedidos online"
   },
   "walkUpFree": "Los pedidos en ventanilla nunca pagan comisión de HatchGrab",
-  "cardFees": "Las comisiones por procesar los pagos con tarjeta de los pedidos online se cobran aparte",
+  "cardFees": "Los pedidos online tienen comisiones por el procesamiento de pagos con tarjeta",
   "trial": "Prueba gratis, sin tarjeta",
   "notTitle": "Qué no es HatchGrab",
-  "notTill": "No es un TPV ni un datáfono: funciona junto al datáfono que el food truck ya usa",
+  "notTill": "No es una caja registradora ni un TPV",
   "notMarketplace": "No es una plataforma de reparto: los clientes piden directamente al food truck",
   "pagesTitle": "Páginas oficiales",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Preguntas frecuentes",
     "comparison": "Comparativa de sistemas de pedidos para food trucks"
   },
-  "lastUpdated": "Última actualización: {date}"
+  "lastUpdated": "Última actualización: {date}",
+  "whoTitle": "Para quién es HatchGrab",
+  "who": {
+    "trucks": "Food trucks y furgonetas de comida de cualquier tipo: pizza, hamburguesas, café, street food y mucho más",
+    "markets": "Puestos de street food y de mercado",
+    "caterers": "Catering móvil en festivales y eventos"
+  },
+  "bestFor": "Ideal para negocios de comida sobre ruedas que quieren que sus clientes pidan por adelantado y elijan una hora de recogida, con los pedidos online y en ventanilla en una sola pantalla de cocina.",
+  "notFor": "No es para: restaurantes con servicio en mesa que necesitan gestionar mesas, ni negocios que buscan un TPV o un datáfono.",
+  "customersTitle": "Qué pueden hacer los clientes",
+  "customers": {
+    "menu": "Abrir la carta del food truck en el móvil, sin descargar ninguna app",
+    "payOnline": "Pedir y pagar online",
+    "collectionTime": "Elegir una hora de recogida",
+    "qr": "Pedir escaneando un código QR en el food truck",
+    "allergens": "Ver la información de alérgenos antes de pedir"
+  },
+  "truckTitle": "Qué puede hacer el food truck",
+  "truck": {
+    "kitchenScreenApps": "Gestionar juntos los pedidos anticipados online y los pedidos en ventanilla en una sola pantalla de cocina, en el navegador o en las apps para iPad y Android",
+    "kitchenScreenWeb": "Gestionar juntos los pedidos anticipados online y los pedidos en ventanilla en una sola pantalla de cocina, en el navegador",
+    "capacity": "Limitar, si quiere, las horas de recogida a lo que puede preparar la cocina",
+    "stock": "Controlar el stock: los productos con stock se marcan como agotados automáticamente",
+    "schedule": "Mostrar dónde vende en una página de agenda",
+    "mealDeals": "Crear menús a los precios que decida",
+    "privateEvents": "Crear eventos privados en los que solo pueden pedir los clientes invitados",
+    "offlineApps": "Activar la protección sin conexión para pausar los pedidos online si se cae la conexión; los pedidos en ventanilla se pueden seguir añadiendo en las apps para iPad y Android",
+    "offlineWeb": "Activar la protección sin conexión para pausar los pedidos online si se cae la conexión",
+    "qrBranded": "Usar un código QR sencillo en todos los planes, o un código QR con su marca en {plans}",
+    "qrAll": "Usar un código QR sencillo o con su marca en todos los planes",
+    "qrPlain": "Usar un código QR sencillo en todos los planes",
+    "delivery": "Recibir pedidos a domicilio",
+    "printing": "Imprimir comandas desde las apps para iPad y Android",
+    "whatsappGraphics": "Usar respuestas automáticas de WhatsApp e imágenes de su agenda para redes sociales",
+    "whatsapp": "Usar respuestas automáticas de WhatsApp",
+    "graphics": "Usar imágenes de su agenda para redes sociales"
+  },
+  "cheapest": {
+    "line": "Qué plan sale más barato: {bands}.",
+    "first": "{plan} por debajo de unos {amount} en pedidos online al mes",
+    "middle": "{plan} de unos {from} a {to}",
+    "last": "{plan} por encima de unos {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} y {b}"
+  },
+  "notCardReader": "No es un datáfono: funciona junto al datáfono que el food truck ya usa"
 }

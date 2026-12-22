@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Forpantanakerfi fyrir matarvagna",
+    "onlineOrdering": "Netpantanir fyrir matarvagna",
+    "kds": "Eldhússkjár fyrir matarvagna"
+  },
+  "links": {
+    "preOrder": "forpantanir og pantað og sótt",
+    "onlineOrdering": "þín eigin pöntunarsíða á netinu",
+    "kds": "eldhússkjár (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Ekkert mánaðargjald í {plan} ({fee} af netpöntunum).",
+    "from": "Frá {price} á mánuði í {plan}.",
+    "cardFees": "Kortagjöld leggjast á netpantanir."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Bjóddu upp á pantað og sótt frá matarvagninum þínum. Viðskiptavinir panta áður en þeir koma að lúgunni og velja afhendingartíma, svo þeir sleppa við röðina.",
+    "howTitle": "Svona virkar þetta",
+    "how": {
+      "share": "Deildu pöntunartenglinum eða QR-kóðanum á samfélagsmiðlum, á vefsíðunni þinni eða við vagninn.",
+      "choose": "Viðskiptavinir velja matinn og afhendingartíma, án þess að sækja app.",
+      "screen": "Pöntunin birtist á eldhússkjánum ásamt pöntunum á staðnum.",
+      "collect": "Viðskiptavinir sækja á tímanum sem þeir völdu."
+    },
+    "controlTitle": "Það sem þú stjórnar",
+    "control": {
+      "capacity": "Valfrjáls mörk á því hve mikið eldhúsið eldar á hverju tímabili, svo afhendingartímar passi við það sem það ræður við. Pítsuvagn getur til dæmis lagað afhendingartíma að því hve margar pítsur ofninn nær að baka.",
+      "spacing": "Hve langt er á milli afhendingartíma",
+      "stock": "Birgðir: vörur með skráðan birgðafjölda eru sjálfkrafa merktar uppseldar",
+      "events": "Hvenær opnað er og lokað fyrir forpantanir á vörum sem þarf að panta með fyrirvara, á hverjum viðburði, líka á hátíðum og einkaviðburðum"
+    },
+    "cta": "Hladdu upp mynd af matseðlinum þínum og sjáðu forpöntunarsíðuna þína á innan við 60 sekúndum."
+  },
+  "onlineOrdering": {
+    "intro": "Gefðu matarvagninum þínum eigin pöntunarsíðu á netinu. Viðskiptavinir panta beint frá þér í símanum, án þess að sækja app og án milliliðar.",
+    "pageTitle": "Pöntunarsíðan þín",
+    "page": {
+      "menu": "Matseðillinn og verðin þín",
+      "allergens": "Upplýsingar um ofnæmisvalda",
+      "deals": "Tilboð á verði sem þú ákveður",
+      "times": "Afhendingartímar",
+      "delivery": "Heimsending í {plans}",
+      "deliveryAll": "Heimsending"
+    },
+    "shareTitle": "Deildu henni hvar sem er",
+    "share": {
+      "social": "Færslurnar þínar og lýsingin á samfélagsmiðlum",
+      "website": "Vefsíðan þín",
+      "qrBranded": "QR-kóði á vagninum (venjulegur í öllum leiðum; með þínu merki í {plans})",
+      "qrAll": "Venjulegur QR-kóði eða QR-kóði með þínu merki á vagninum",
+      "qrPlain": "QR-kóði á vagninum",
+      "schedule": "Dagskrársíðan þín, sem sýnir viðskiptavinum hvar þú verður að selja"
+    },
+    "builtTitle": "Gert fyrir færanlega matsölu",
+    "built": {
+      "events": "Hver viðburður hefur sinn eigin stað og tíma",
+      "private": "Einkaviðburðir þar sem aðeins boðnir viðskiptavinir geta pantað",
+      "oneScreen": "Netpantanir og pantanir á staðnum á einum eldhússkjá",
+      "suits": "Hentar öllum gerðum matarvagna, frá pítsum, hamborgurum og kaffi til götubitabása og veitingaþjónustu á hátíðum"
+    },
+    "cta": "Hladdu upp mynd af matseðlinum þínum og sjáðu pöntunarsíðuna þína á innan við 60 sekúndum."
+  },
+  "kds": {
+    "introApps": "Haltu utan um forpantanir á netinu og pantanir á staðnum saman á einum eldhússkjá (KDS). Hann virkar í vafra og í iPad- og Android-öppunum.",
+    "introWeb": "Haltu utan um forpantanir á netinu og pantanir á staðnum saman á einum eldhússkjá (KDS). Hann virkar í vafra.",
+    "screenTitle": "Á skjánum",
+    "screen": {
+      "together": "Forpantanir á netinu og pantanir á staðnum saman",
+      "waiting": "Pantanir sem bíða þess að vera útbúnar",
+      "ready": "Pantanir sem eru tilbúnar til afhendingar"
+    },
+    "busyTitle": "Gert fyrir annasamar vaktir",
+    "busy": {
+      "walkUp": "Bættu við pöntunum á staðnum með nokkrum snertingum",
+      "printing": "Prentaðu eldhúsmiða úr iPad- og Android-öppunum",
+      "offlineApps": "Kveiktu á vörn án nettengingar til að gera hlé á netpöntunum ef sambandið rofnar; enn er hægt að bæta við pöntunum á staðnum í iPad- og Android-öppunum",
+      "offlineWeb": "Kveiktu á vörn án nettengingar til að gera hlé á netpöntunum ef sambandið rofnar",
+      "terminal": "Haltu áfram að nota posann þinn fyrir greiðslur á staðnum: HatchGrab er ekki afgreiðslukerfi"
+    },
+    "cta": "Hladdu upp mynd af matseðlinum þínum og sjáðu eldhússkjáinn þinn á innan við 60 sekúndum."
+  }
+}

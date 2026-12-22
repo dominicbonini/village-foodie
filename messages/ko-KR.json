@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "iPad와 Android 앱도 있어서, 신호가 끊겨도 현장 주문을 계속 받을 수 있습니다.",
       "appsOffline": "iPad와 Android 앱은 신호가 없어도 현장 주문을 계속 받고, 다시 연결되면 전송합니다. 웹 대시보드는 인터넷 연결이 필요합니다.",
-      "webOffline": "웹 대시보드에서 새 주문을 보려면 인터넷 연결이 필요합니다."
+      "webOffline": "웹 대시보드에서 새 주문을 보려면 인터넷 연결이 필요합니다.",
+      "terminalBrands": "현장 결제에는 {brands} 등 지금 쓰고 있는 카드 단말기를 계속 사용하세요.",
+      "terminalNoBrands": "현장 결제에는 지금 쓰고 있는 카드 단말기를 계속 사용하세요."
     }
   },
   "paperwork": {
@@ -8066,8 +8068,8 @@
   },
   "seo": {
     "home": {
-      "title": "푸드트럭 온라인 주문·미리 주문 시스템 | HatchGrab",
-      "description": "푸드트럭과 출장 케이터링을 위한 온라인 미리 주문과 픽업 주문. 픽업 시간, 주방 처리 용량, 재고를 한곳에서 관리하세요. 무료로 체험해 보세요."
+      "title": "푸드트럭 주문 시스템 & 온라인 미리 주문 | HatchGrab",
+      "description": "푸드트럭과 출장 케이터링을 위한 온라인 주문 소프트웨어. 미리 주문, 픽업 시간, 주방 주문, 재고를 한곳에서 관리하세요. 무료로 체험해 보세요."
     },
     "features": {
       "title": "푸드트럭 주문 시스템 기능과 요금제 | HatchGrab {country}",
@@ -8078,8 +8080,8 @@
     "faq": {
       "title": "푸드트럭 주문 시스템 자주 묻는 질문 | HatchGrab {country}",
       "titleNoCountry": "푸드트럭 주문 시스템 자주 묻는 질문 | HatchGrab",
-      "description": "푸드트럭과 출장 케이터링 사장님을 위한 요금, 수수료, 필요한 장비, 카드 단말기, 배달, 온라인 미리 주문 방식에 대한 답변.",
-      "descriptionNoDelivery": "푸드트럭과 출장 케이터링 사장님을 위한 요금, 수수료, 필요한 장비, 카드 단말기, 온라인 미리 주문 방식에 대한 답변."
+      "description": "요금, 수수료, 필요한 장비, 카드 단말기, 배달, 그리고 푸드트럭의 온라인 주문과 미리 주문이 어떻게 작동하는지에 대한 답변.",
+      "descriptionNoDelivery": "요금, 수수료, 필요한 장비, 카드 단말기, 그리고 푸드트럭의 온라인 주문과 미리 주문이 어떻게 작동하는지에 대한 답변."
     },
     "comparison": {
       "title": "푸드트럭 주문 시스템 비교({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab은 푸드트럭과 출장 케이터링을 위해 만든 온라인 주문·주방 관리 소프트웨어입니다. {country} 기준 기능, 요금제, 가격을 확인하세요.",
       "descriptionNoCountry": "HatchGrab은 푸드트럭과 출장 케이터링을 위해 만든 온라인 주문·주방 관리 소프트웨어입니다. 기능, 요금제, 가격을 확인하세요."
     },
-    "appDescription": "HatchGrab은 푸드트럭과 출장 케이터링을 위해 만든 온라인 주문·주방 관리 소프트웨어입니다. 손님은 미리 주문하고 픽업 시간을 선택합니다. 푸드트럭은 주방 처리 용량과 재고를 관리하고, 온라인 주문과 현장 주문을 한 화면에서 처리합니다.",
-    "productInfoLink": "HatchGrab 제품 정보: 기능, 가격, 회사 정보"
+    "appDescription": "HatchGrab은 푸드트럭과 출장 케이터링을 위한 온라인 주문·주방 관리 소프트웨어입니다. 손님은 휴대폰으로 미리 주문하고, 사장님은 온라인 미리 주문과 현장 주문을 한 주방 화면에서 함께 관리합니다.",
+    "productInfoLink": "HatchGrab 제품 정보: 기능, 가격, 회사 정보",
+    "preOrder": {
+      "title": "푸드트럭 미리 주문 시스템 & 픽업 주문 | HatchGrab",
+      "titleShort": "푸드트럭 미리 주문 시스템 | HatchGrab",
+      "description": "손님이 푸드트럭에 미리 주문하고 픽업 시간을 고릅니다. 선택형 주문 한도로 주방에서 조리할 수 있는 만큼만 받으세요. 무료로 체험해 보세요."
+    },
+    "onlineOrdering": {
+      "title": "푸드트럭 온라인 주문 | HatchGrab {country}",
+      "titleNoCountry": "푸드트럭 온라인 주문 | HatchGrab",
+      "description": "푸드트럭만의 온라인 주문 페이지를 만드세요. 손님은 앱 설치 없이 링크나 QR 코드로 휴대폰에서 바로 주문합니다. 무료로 체험해 보세요."
+    },
+    "kds": {
+      "title": "푸드트럭 주방 디스플레이 시스템(KDS) | HatchGrab {country}",
+      "titleNoCountry": "푸드트럭 주방 디스플레이 시스템(KDS) | HatchGrab",
+      "description": "온라인 미리 주문과 현장 주문을 한 주방 화면에서. 브라우저나 iPad·Android 앱에서 사용하세요. 푸드트럭을 위해 만들었습니다. 무료 체험.",
+      "descriptionWeb": "온라인 미리 주문과 현장 주문을 한 주방 화면에서. 웹 브라우저에서 바로 사용하세요. 푸드트럭을 위해 만들었습니다. 무료 체험."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: 제품 정보",
-    "intro": "HatchGrab은 푸드트럭과 출장 케이터링을 위해 만든 온라인 주문·주방 관리 소프트웨어입니다.",
     "company": "회사",
     "website": "웹사이트",
-    "doesTitle": "HatchGrab으로 할 수 있는 일",
-    "does": {
-      "preorders": "손님 휴대폰에서 바로 하는 온라인 미리 주문, 앱 설치 필요 없음",
-      "collectionTimes": "손님이 픽업 시간을 선택하며, 제공하는 시간을 주방에서 조리할 수 있는 만큼으로 제한할 수도 있음",
-      "stock": "재고 관리 및 품절 표시",
-      "kitchenScreenApps": "온라인 주문과 현장 주문을 함께 보는 주방 디스플레이(KDS), 웹 브라우저와 iPad·Android 앱에서 사용",
-      "kitchenScreenWeb": "온라인 주문과 현장 주문을 함께 보는 주방 디스플레이(KDS), 웹 브라우저에서 사용",
-      "schedulePage": "푸드트럭 영업 장소를 알려 주는 일정 페이지",
-      "allergens": "메뉴별 알레르기 유발물질 정보",
-      "mealDeals": "세트 메뉴",
-      "privateEvents": "단독 행사",
-      "delivery": "배달 주문",
-      "ticketPrinting": "iPad·Android 앱에서 주방 주문서 출력",
-      "whatsapp": "WhatsApp 자동 응답",
-      "socialGraphics": "SNS용 영업 일정 이미지"
-    },
     "withPlans": "{item}({plans})",
     "pricesTitle": "요금({country})",
     "price": {
@@ -8132,7 +8133,7 @@
     "cardFees": "온라인 주문의 카드 결제 수수료는 별도로 부과됨",
     "trial": "무료 체험, 카드 등록 필요 없음",
     "notTitle": "HatchGrab이 아닌 것",
-    "notTill": "포스(POS)나 카드 단말기가 아님: 푸드트럭에서 이미 쓰는 카드 단말기와 함께 사용",
+    "notTill": "포스(POS)나 계산대 시스템이 아님",
     "notMarketplace": "배달 플랫폼이 아님: 손님이 푸드트럭에 직접 주문",
     "pagesTitle": "공식 페이지",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "자주 묻는 질문",
       "comparison": "푸드트럭 주문 시스템 비교"
     },
-    "lastUpdated": "최종 업데이트: {date}"
+    "lastUpdated": "최종 업데이트: {date}",
+    "whoTitle": "HatchGrab이 필요한 분",
+    "who": {
+      "trucks": "피자, 버거, 커피, 길거리 음식 등 어떤 음식이든 파는 푸드트럭",
+      "markets": "길거리 음식 판매자와 플리마켓·야시장 매대",
+      "caterers": "축제와 행사에 나가는 출장 케이터링"
+    },
+    "bestFor": "손님이 미리 주문하고 픽업 시간을 고르게 하면서, 온라인 주문과 현장 주문을 한 주방 화면에서 처리하고 싶은 이동식 음식 사업에 가장 잘 맞습니다.",
+    "notFor": "맞지 않는 경우: 테이블 관리가 필요한 일반 매장 식당, 또는 포스(POS)나 카드 단말기를 찾는 사업자.",
+    "customersTitle": "손님이 할 수 있는 일",
+    "customers": {
+      "menu": "앱 설치 없이 휴대폰으로 푸드트럭 메뉴 보기",
+      "payOnline": "온라인으로 주문하고 결제하기",
+      "collectionTime": "픽업 시간 선택하기",
+      "qr": "푸드트럭에서 QR 코드를 스캔해 주문하기",
+      "allergens": "주문 전에 알레르기 유발물질 정보 확인하기"
+    },
+    "truckTitle": "푸드트럭이 할 수 있는 일",
+    "truck": {
+      "kitchenScreenApps": "온라인 미리 주문과 현장 주문을 한 주방 화면에서 함께 관리, 웹 브라우저와 iPad·Android 앱에서 사용",
+      "kitchenScreenWeb": "온라인 미리 주문과 현장 주문을 한 주방 화면에서 함께 관리, 웹 브라우저에서 사용",
+      "capacity": "필요하면 픽업 시간을 주방에서 조리할 수 있는 만큼으로 제한",
+      "stock": "재고 관리: 재고 수량을 설정한 메뉴는 자동으로 품절 표시",
+      "schedule": "일정 페이지로 영업 장소 알리기",
+      "mealDeals": "직접 정한 가격으로 세트 메뉴 만들기",
+      "privateEvents": "초대받은 손님만 주문할 수 있는 단독 행사 만들기",
+      "offlineApps": "오프라인 주문 보호를 켜면 연결이 끊길 때 온라인 주문을 일시 중지, 현장 주문은 iPad·Android 앱에서 계속 추가 가능",
+      "offlineWeb": "오프라인 주문 보호를 켜면 연결이 끊길 때 온라인 주문을 일시 중지",
+      "qrBranded": "기본 QR 코드는 모든 요금제에서, 로고 QR 코드는 {plans}에서 사용",
+      "qrAll": "모든 요금제에서 기본 QR 코드나 로고 QR 코드 사용",
+      "qrPlain": "모든 요금제에서 기본 QR 코드 사용",
+      "delivery": "배달 주문 받기",
+      "printing": "iPad·Android 앱에서 주방 주문서 출력",
+      "whatsappGraphics": "WhatsApp 자동 응답과 SNS용 영업 일정 이미지 사용",
+      "whatsapp": "WhatsApp 자동 응답 사용",
+      "graphics": "SNS용 영업 일정 이미지 사용"
+    },
+    "cheapest": {
+      "line": "가장 저렴한 요금제: {bands}.",
+      "first": "월 온라인 주문 약 {amount} 미만이면 {plan}",
+      "middle": "약 {from}~{to} 사이면 {plan}",
+      "last": "약 {amount} 초과면 {plan}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a}, {b}"
+    },
+    "notCardReader": "카드 단말기가 아님: 푸드트럭에서 이미 쓰는 카드 단말기와 함께 사용"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "푸드트럭 미리 주문 시스템",
+      "onlineOrdering": "푸드트럭 온라인 주문",
+      "kds": "푸드트럭용 주방 디스플레이 시스템"
+    },
+    "links": {
+      "preOrder": "미리 주문과 픽업 주문",
+      "onlineOrdering": "우리 가게만의 온라인 주문 페이지",
+      "kds": "주방 디스플레이 시스템"
+    },
+    "pricing": {
+      "noMonthly": "{plan} 요금제는 월 이용료 없음(온라인 주문 수수료 {fee}).",
+      "from": "{plan} 요금제는 월 {price}부터.",
+      "cardFees": "온라인 주문에는 카드 결제 수수료가 부과됩니다."
+    },
+    "withPlans": "{item}({plans})",
+    "preOrder": {
+      "intro": "푸드트럭에서 픽업 주문을 받아 보세요. 손님은 트럭에 도착하기 전에 주문하고 픽업 시간을 골라, 줄을 서지 않아도 됩니다.",
+      "howTitle": "이렇게 작동합니다",
+      "how": {
+        "share": "주문 링크나 QR 코드를 SNS, 웹사이트, 푸드트럭 앞에 공유하세요.",
+        "choose": "손님은 앱 설치 없이 음식과 픽업 시간을 고릅니다.",
+        "screen": "주문이 현장 주문과 함께 주방 화면에 표시됩니다.",
+        "collect": "손님은 고른 시간에 음식을 받아 갑니다."
+      },
+      "controlTitle": "직접 정할 수 있는 것",
+      "control": {
+        "capacity": "시간대별로 주방에서 조리할 양의 한도(선택 사항)를 정해 픽업 시간을 조리 가능한 양에 맞춥니다. 예를 들어 피자 트럭은 오븐에서 구울 수 있는 피자 수에 맞춰 픽업 시간을 조절할 수 있습니다.",
+        "spacing": "픽업 시간 간격",
+        "stock": "재고: 재고 수량을 설정한 메뉴는 자동으로 품절 표시",
+        "events": "미리 주문이 필요한 메뉴의 주문 접수 시작과 마감, 축제와 단독 행사를 포함한 모든 영업에서 설정"
+      },
+      "cta": "메뉴 사진을 올리면 60초 안에 미리 주문 페이지를 확인할 수 있습니다."
+    },
+    "onlineOrdering": {
+      "intro": "푸드트럭만의 온라인 주문 페이지를 만드세요. 손님은 휴대폰으로 사장님께 직접 주문합니다. 앱 설치도, 중간 플랫폼도 필요 없습니다.",
+      "pageTitle": "주문 페이지 구성",
+      "page": {
+        "menu": "메뉴와 가격",
+        "allergens": "알레르기 유발물질 정보",
+        "deals": "직접 정한 가격의 세트 메뉴",
+        "times": "픽업 시간",
+        "delivery": "배달({plans})",
+        "deliveryAll": "배달"
+      },
+      "shareTitle": "어디서나 공유하세요",
+      "share": {
+        "social": "SNS 게시물과 프로필",
+        "website": "웹사이트",
+        "qrBranded": "푸드트럭에 붙이는 QR 코드(기본 QR은 모든 요금제, 로고 QR은 {plans})",
+        "qrAll": "푸드트럭에 붙이는 기본 또는 로고 QR 코드",
+        "qrPlain": "푸드트럭에 붙이는 QR 코드",
+        "schedule": "영업 장소를 손님에게 알려 주는 일정 페이지"
+      },
+      "builtTitle": "이동식 음식 사업을 위해 만들었습니다",
+      "built": {
+        "events": "영업마다 장소와 시간을 따로 설정",
+        "private": "초대받은 손님만 주문할 수 있는 단독 행사",
+        "oneScreen": "온라인 주문과 현장 주문을 한 주방 화면에서",
+        "suits": "피자, 버거, 커피부터 길거리 음식 매대와 축제 케이터링까지 모든 푸드트럭에 적합"
+      },
+      "cta": "메뉴 사진을 올리면 60초 안에 주문 페이지를 확인할 수 있습니다."
+    },
+    "kds": {
+      "introApps": "온라인 미리 주문과 현장 주문을 한 주방 화면(KDS)에서 함께 관리하세요. 웹 브라우저와 iPad·Android 앱에서 사용할 수 있습니다.",
+      "introWeb": "온라인 미리 주문과 현장 주문을 한 주방 화면(KDS)에서 함께 관리하세요. 웹 브라우저에서 사용할 수 있습니다.",
+      "screenTitle": "화면에 보이는 것",
+      "screen": {
+        "together": "온라인 미리 주문과 현장 주문을 함께",
+        "waiting": "조리를 기다리는 주문",
+        "ready": "전달할 준비가 된 주문"
+      },
+      "busyTitle": "바쁜 영업 시간을 위해",
+      "busy": {
+        "walkUp": "몇 번만 눌러 현장 주문 추가",
+        "printing": "iPad·Android 앱에서 주방 주문서 출력",
+        "offlineApps": "오프라인 주문 보호를 켜면 연결이 끊길 때 온라인 주문을 일시 중지, 현장 주문은 iPad·Android 앱에서 계속 추가 가능",
+        "offlineWeb": "오프라인 주문 보호를 켜면 연결이 끊길 때 온라인 주문을 일시 중지",
+        "terminal": "현장 결제는 지금 쓰는 카드 단말기 그대로: HatchGrab은 포스(POS)가 아닙니다"
+      },
+      "cta": "메뉴 사진을 올리면 60초 안에 주방 화면을 확인할 수 있습니다."
+    }
   }
 }

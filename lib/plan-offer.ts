@@ -170,10 +170,18 @@ export interface CheapestBand { plan: OfferPlan; fromMinor: number | null; toMin
  * under 2,900 → the first plan; 2,900–8,000 → the second; over 8,000 → the third). A plan that is never cheapest is left
  * out; a band that rounding empties is dropped.
  */
-export function cheapestBands(plans: OfferPlan[], currency: string): CheapestBand[] {
+export function cheapestBands(plans: OfferPlan[], currency: string, rounding: 'hundred' | 'easy' = 'hundred'): CheapestBand[] {
   if (!plans.length) return []
   const unit = 10 ** minorDigits(currency)            // minor units in one whole unit
   const round = 100 * unit                            // round to the nearest 100 in the currency
+  // seo-wording-2 (22 December 2026): 'easy' — the product information page's "about" figures: two significant figures, never finer
+  // than 100 (GB: 2,929 → 2,900 and 8,040 → 8,000; JPY 474,747 → 470,000), so every currency reads as an easy number.
+  const roundAt = (minor: number): number => {
+    if (rounding !== 'easy') return Math.round(minor / round) * round
+    const major = minor / unit
+    const step = Math.max(100, 10 ** (Math.floor(Math.log10(Math.max(major, 1))) - 1))
+    return Math.round(major / step) * step * unit
+  }
   const finiteFees = plans.filter(p => p.includedMinor !== null && p.feeBps > 0)
   const maxMonthly = Math.max(...plans.map(p => p.monthlyMinor))
   const maxIncluded = Math.max(0, ...plans.map(p => p.includedMinor ?? 0))
@@ -196,7 +204,7 @@ export function cheapestBands(plans: OfferPlan[], currency: string): CheapestBan
   let from: number | null = null
   let who = first
   for (const c of changes) {
-    const at = Math.round(c.at / round) * round
+    const at = roundAt(c.at)
     if (from === null || at > from) bands.push({ plan: who, fromMinor: from, toMinor: at })
     from = at; who = c.to
   }

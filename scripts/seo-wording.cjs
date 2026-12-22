@@ -63,9 +63,11 @@ const chars = s => [...s].length
   head('1 · the UK wording, exactly as approved')
   const GB = { locale: 'en-GB', shortName: 'UK', name: 'United Kingdom', deliveryOffered: true }
   const want = {
-    home: ['Food Truck Online Ordering & Pre-Order System | HatchGrab', 'Online pre-orders and click and collect for food trucks and street food vans. Collection times, kitchen capacity and stock in one place. Try it free.'],
+    // ⚠️ RE-PINNED (seo-wording-2, 22 December 2026, docs/seo-wording-2-report.md): the home and FAQ words are the v2 wording's
+    // (section 2); scripts/seo-wording-2.cjs checks the three new pages.
+    home: ['Food Truck Ordering System & Online Pre-Orders | HatchGrab', 'Online ordering software for food trucks and street food vans. Pre-orders, collection times, kitchen orders and stock in one place. Free trial.'],
     features: ['Food Truck Ordering Features & Plans | HatchGrab UK', 'Pre-orders, collection times, kitchen display, stock, allergens, meal deals, delivery and ticket printing for food trucks. Compare every plan.'],
-    faq: ['Food Truck Ordering System FAQ | HatchGrab UK', 'Answers on pricing, fees, equipment, card terminals, delivery and how online pre-orders work for food trucks and street food vans.'],
+    faq: ['Food Truck Ordering Software FAQ | HatchGrab UK', 'Answers on pricing, fees, equipment, card terminals, delivery and how online ordering and pre-orders work for food trucks and food vans.'],
     comparison: ['Food Truck Ordering Systems Compared (UK) | HatchGrab', 'Prices, fees and features of UK food truck ordering systems, including Hatches Up, with sources and the date each was checked.'],
   }
   for (const [page, [title, description]] of Object.entries(want)) {
@@ -76,7 +78,8 @@ const chars = s => [...s].length
   t(`/uk/product-information: "${pi.title}" within the limits`, chars(pi.title) <= 59 && chars(pi.description) <= 154 && /HatchGrab/.test(pi.title), pi)
   t('no delivery where it is not offered: the features and FAQ descriptions drop it', !/delivery/i.test(L.seoMeta('features', { ...GB, deliveryOffered: false }).description) && !/delivery/i.test(L.seoMeta('faq', { ...GB, deliveryOffered: false }).description))
   t('the comparison description names no competitor without a vendor', !/Hatches Up/.test(L.seoMeta('comparison', GB).description))
-  t('the SoftwareApplication description is the approved short description', L.appDescriptionOf('en-GB') === 'HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers. Customers order ahead and choose a collection time. The truck controls kitchen capacity and stock, and runs online and walk-up orders from one screen.')
+  // ⚠️ RE-PINNED (seo-wording-2): the v2 standard definition (section 1) replaced the short description.
+  t('the SoftwareApplication description is the approved standard definition', L.appDescriptionOf('en-GB') === 'HatchGrab is online ordering and kitchen management software for food trucks and mobile caterers. It lets customers order ahead from their phones, while operators manage online pre-orders and walk-up orders together on one kitchen screen.')
 
   head('2 · every language: limits for every live country name')
   const names = JSON.parse(read('scripts/fixtures/seo-wording-names.json'))
@@ -117,7 +120,9 @@ const chars = s => [...s].length
     && !['components/public/landing/LandingFooter.tsx', 'components/landing/LandingFooter.tsx'].some(f => /product-information/.test(read(f))))
   for (const f of ['app/(public)/(site)/features/page.tsx', 'app/(public)/(site)/faq/page.tsx']) {
     const s = read(f)
-    t(`${f}: links to /<country>/product-information`, /<ProductInfoLink href=\{countryPagePath\(code, 'product-information'\)/.test(s) || /ProductInfoLink[\s\S]{0,200}product-information/.test(s))
+    // ⚠️ RE-PINNED (seo-wording-2): the link component now takes the country and builds the product-information address itself.
+    t(`${f}: links to /<country>/product-information`, /<ProductInfoLink code=\{settings\.countryCode\} locale=\{settings\.locale\} \/>/.test(s)
+      && /countryPagePath\(code, 'product-information'\)/.test(read('components/public/ProductInfoLink.tsx')))
   }
 
   head('5 · the product information page: a country page, no ratings')

@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "Postoji i aplikacija za iPad i Android, koja nastavlja da prima porudžbine na licu mesta i kada izgubite signal.",
       "appsOffline": "Aplikacija za iPad i Android prima porudžbine na licu mesta i bez signala i šalje ih kada se ponovo povežete; za veb kontrolnu tablu potrebna je veza.",
-      "webOffline": "Veb kontrolnoj tabli potrebna je veza da bi prikazala nove porudžbine."
+      "webOffline": "Veb kontrolnoj tabli potrebna je veza da bi prikazala nove porudžbine.",
+      "terminalBrands": "Za plaćanja na licu mesta i dalje koristite svoj POS terminal, na primer {brands}.",
+      "terminalNoBrands": "Za plaćanja na licu mesta i dalje koristite svoj POS terminal."
     }
   },
   "paperwork": {
@@ -8066,8 +8068,8 @@
   },
   "seo": {
     "home": {
-      "title": "Sistem za online poručivanje za food truckove | HatchGrab",
-      "description": "Online porudžbine unapred i preuzimanje za food truckove i street food. Vreme preuzimanja, kapacitet kuhinje i zalihe na jednom mestu. Probajte besplatno."
+      "title": "Food truck: poručivanje i porudžbine unapred | HatchGrab",
+      "description": "Online poručivanje za food truckove i street food. Porudžbine unapred, vreme preuzimanja, porudžbine u kuhinji i zalihe na jednom mestu. Besplatna proba."
     },
     "features": {
       "title": "Funkcije i paketi za food truckove | HatchGrab {country}",
@@ -8076,10 +8078,10 @@
       "descriptionNoDelivery": "Porudžbine unapred, vreme preuzimanja, kuhinjski ekran, zalihe, alergeni, kombo ponude i štampanje bonova za food truckove. Uporedite pakete."
     },
     "faq": {
-      "title": "Česta pitanja o online poručivanju | HatchGrab {country}",
-      "titleNoCountry": "Česta pitanja o online poručivanju | HatchGrab",
-      "description": "Odgovori o cenama, naknadama, opremi, POS terminalima, dostavi i tome kako rade online porudžbine unapred za food truckove i street food.",
-      "descriptionNoDelivery": "Odgovori o cenama, naknadama, opremi, POS terminalima i tome kako rade online porudžbine unapred za food truckove i street food."
+      "title": "Poručivanje za food truck: česta pitanja | HatchGrab {country}",
+      "titleNoCountry": "Poručivanje za food truck: česta pitanja | HatchGrab",
+      "description": "Odgovori o cenama, naknadama, opremi, POS terminalima, dostavi i tome kako rade online poručivanje i porudžbine unapred za food truckove.",
+      "descriptionNoDelivery": "Odgovori o cenama, naknadama, opremi, POS terminalima i tome kako rade online poručivanje i porudžbine unapred za food truckove."
     },
     "comparison": {
       "title": "Sistemi za poručivanje za food truck ({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab je softver za online poručivanje i upravljanje kuhinjom, napravljen za food truckove i mobilni ketering. Funkcije, paketi i cene ({country}).",
       "descriptionNoCountry": "HatchGrab je softver za online poručivanje i upravljanje kuhinjom, napravljen za food truckove i mobilni ketering. Funkcije, paketi i cene."
     },
-    "appDescription": "HatchGrab je softver za online poručivanje i upravljanje kuhinjom, napravljen za food truckove i mobilni ketering. Kupci poručuju unapred i biraju vreme preuzimanja. Food truck upravlja kapacitetom kuhinje i zalihama i vodi online porudžbine i porudžbine na licu mesta sa jednog ekrana.",
-    "productInfoLink": "Informacije o proizvodu HatchGrab: funkcije, cene i podaci o kompaniji"
+    "appDescription": "HatchGrab je softver za online poručivanje i upravljanje kuhinjom za food truckove i mobilni ketering. Kupci poručuju unapred sa svojih telefona, a vlasnici online porudžbine unapred i porudžbine na licu mesta vode zajedno na jednom kuhinjskom ekranu.",
+    "productInfoLink": "Informacije o proizvodu HatchGrab: funkcije, cene i podaci o kompaniji",
+    "preOrder": {
+      "title": "Porudžbine unapred i preuzimanje za food truck | HatchGrab",
+      "titleShort": "Porudžbine unapred za food truck | HatchGrab",
+      "description": "Kupci poručuju unapred iz vašeg food trucka i biraju vreme preuzimanja. Opciona ograničenja usklađuju porudžbine sa kuhinjom. Probajte besplatno."
+    },
+    "onlineOrdering": {
+      "title": "Online poručivanje za food truckove | HatchGrab {country}",
+      "titleNoCountry": "Online poručivanje za food truckove | HatchGrab",
+      "description": "Sopstvena stranica za online poručivanje za vaš food truck. Kupci poručuju sa telefona bez aplikacije, preko linka ili QR koda. Probajte besplatno."
+    },
+    "kds": {
+      "title": "Kuhinjski ekran (KDS) za food truckove | HatchGrab {country}",
+      "titleNoCountry": "Kuhinjski ekran (KDS) za food truckove | HatchGrab",
+      "description": "Jedan kuhinjski ekran za food truckove: online porudžbine unapred i porudžbine na licu mesta, u pregledaču ili aplikacijama za iPad i Android. Probajte.",
+      "descriptionWeb": "Jedan kuhinjski ekran za food truckove: online porudžbine unapred i porudžbine na licu mesta, u bilo kom veb-pregledaču. Probajte besplatno."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: informacije o proizvodu",
-    "intro": "HatchGrab je softver za online poručivanje i upravljanje kuhinjom, napravljen za food truckove i mobilni ketering.",
     "company": "Kompanija",
     "website": "Veb-sajt",
-    "doesTitle": "Šta HatchGrab radi",
-    "does": {
-      "preorders": "Online porudžbine unapred sa telefona kupca, bez preuzimanja aplikacije",
-      "collectionTimes": "Kupci biraju vreme preuzimanja, a ponuđena vremena možete ograničiti na ono što kuhinja stigne da pripremi",
-      "stock": "Praćenje zaliha, sa artiklima označenim kao rasprodato",
-      "kitchenScreenApps": "Kuhinjski ekran za online porudžbine i porudžbine na licu mesta zajedno, u veb-pregledaču i u aplikacijama za iPad i Android",
-      "kitchenScreenWeb": "Kuhinjski ekran za online porudžbine i porudžbine na licu mesta zajedno, u veb-pregledaču",
-      "schedulePage": "Stranica sa rasporedom koja pokazuje gde food truck radi",
-      "allergens": "Podaci o alergenima za svako jelo",
-      "mealDeals": "Kombo ponude",
-      "privateEvents": "Privatni događaji",
-      "delivery": "Porudžbine sa dostavom",
-      "ticketPrinting": "Štampanje kuhinjskih bonova u aplikacijama za iPad i Android",
-      "whatsapp": "Automatski odgovori na WhatsApp-u",
-      "socialGraphics": "Grafike sa rasporedom za društvene mreže"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Cene ({country})",
     "price": {
@@ -8129,10 +8130,10 @@
       "noFee": "bez naknade HatchGrab na online porudžbine"
     },
     "walkUpFree": "Na porudžbine na licu mesta nikad se ne plaća naknada HatchGrab",
-    "cardFees": "Naknade za obradu plaćanja karticom za online porudžbine naplaćuju se odvojeno",
+    "cardFees": "Za online porudžbine naplaćuju se naknade za obradu plaćanja karticom",
     "trial": "Besplatni probni period, kartica nije potrebna",
     "notTitle": "Šta HatchGrab nije",
-    "notTill": "Nije kasa ni čitač kartica: radi uz POS terminal koji food truck već koristi",
+    "notTill": "Nije kasa ni kasni sistem",
     "notMarketplace": "Nije platforma za dostavu: kupci poručuju direktno od food trucka",
     "pagesTitle": "Zvanične stranice",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Česta pitanja",
       "comparison": "Poređenje sistema za poručivanje za food truckove"
     },
-    "lastUpdated": "Poslednje ažuriranje: {date}"
+    "lastUpdated": "Poslednje ažuriranje: {date}",
+    "whoTitle": "Kome je HatchGrab namenjen",
+    "who": {
+      "trucks": "Food truckovi sa bilo kakvom hranom: pica, burgeri, kafa, street food i još mnogo toga",
+      "markets": "Prodavci street fooda i tezge na pijacama",
+      "caterers": "Mobilni ketering na festivalima i događajima"
+    },
+    "bestFor": "Najbolji za mobilne ugostitelje koji žele da kupci poručuju unapred i biraju vreme preuzimanja, sa online porudžbinama i porudžbinama na licu mesta na jednom kuhinjskom ekranu.",
+    "notFor": "Nije za: restorane sa posluživanjem za stolom kojima treba upravljanje stolovima, ni za firme koje traže kasu ili čitač kartica.",
+    "customersTitle": "Šta kupci mogu",
+    "customers": {
+      "menu": "Da otvore meni food trucka na telefonu, bez preuzimanja aplikacije",
+      "payOnline": "Da poruče i plate online",
+      "collectionTime": "Da izaberu vreme preuzimanja",
+      "qr": "Da poruče skeniranjem QR koda kod food trucka",
+      "allergens": "Da vide podatke o alergenima pre porudžbine"
+    },
+    "truckTitle": "Šta food truck može",
+    "truck": {
+      "kitchenScreenApps": "Da vodi online porudžbine unapred i porudžbine na licu mesta zajedno na jednom kuhinjskom ekranu, u veb-pregledaču ili u aplikacijama za iPad i Android",
+      "kitchenScreenWeb": "Da vodi online porudžbine unapred i porudžbine na licu mesta zajedno na jednom kuhinjskom ekranu, u veb-pregledaču",
+      "capacity": "Da po želji ograniči vremena preuzimanja na ono što kuhinja stigne da pripremi",
+      "stock": "Da prati zalihe: artikli sa unetom količinom automatski se označavaju kao rasprodati",
+      "schedule": "Da na stranici sa rasporedom pokaže gde radi",
+      "mealDeals": "Da pravi kombo ponude po cenama koje sam odredi",
+      "privateEvents": "Da postavi privatne događaje sa kojih mogu da poručuju samo pozvani kupci",
+      "offlineApps": "Da uključi zaštitu porudžbina bez interneta, koja pauzira online poručivanje ako veza padne; porudžbine na licu mesta i dalje mogu da se dodaju u aplikacijama za iPad i Android",
+      "offlineWeb": "Da uključi zaštitu porudžbina bez interneta, koja pauzira online poručivanje ako veza padne",
+      "qrBranded": "Da koristi običan QR kod u svakom paketu ili QR kod sa logom u paketima {plans}",
+      "qrAll": "Da koristi običan QR kod ili QR kod sa logom u svakom paketu",
+      "qrPlain": "Da koristi običan QR kod u svakom paketu",
+      "delivery": "Da prima porudžbine sa dostavom",
+      "printing": "Da štampa kuhinjske bonove iz aplikacija za iPad i Android",
+      "whatsappGraphics": "Da koristi automatske odgovore na WhatsApp-u i grafike sa rasporedom za društvene mreže",
+      "whatsapp": "Da koristi automatske odgovore na WhatsApp-u",
+      "graphics": "Da koristi grafike sa rasporedom za društvene mreže"
+    },
+    "cheapest": {
+      "line": "Koji je paket najjeftiniji: {bands}.",
+      "first": "{plan} ispod otprilike {amount} online porudžbina mesečno",
+      "middle": "{plan} od otprilike {from} do {to}",
+      "last": "{plan} iznad otprilike {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} i {b}"
+    },
+    "notCardReader": "Nije čitač kartica: radi uz POS terminal koji food truck već koristi"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Sistem za porudžbine unapred za food truck",
+      "onlineOrdering": "Online poručivanje za food truckove",
+      "kds": "Kuhinjski ekran (KDS) za food truckove"
+    },
+    "links": {
+      "preOrder": "porudžbine unapred i preuzimanje",
+      "onlineOrdering": "sopstvena stranica za online poručivanje",
+      "kds": "kuhinjski ekran (KDS)"
+    },
+    "pricing": {
+      "noMonthly": "Bez mesečne naknade u paketu {plan} ({fee} na online porudžbine).",
+      "from": "Od {price} mesečno u paketu {plan}.",
+      "cardFees": "Za online porudžbine naplaćuju se naknade za obradu plaćanja karticom."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Ponudite poručivanje unapred sa preuzimanjem na svom food trucku. Kupci poručuju pre nego što dođu do prozorčića i biraju vreme preuzimanja, pa preskaču red.",
+      "howTitle": "Kako funkcioniše",
+      "how": {
+        "share": "Podelite link za poručivanje ili QR kod na društvenim mrežama, na svom sajtu ili na food trucku.",
+        "choose": "Kupci biraju hranu i vreme preuzimanja, bez preuzimanja aplikacije.",
+        "screen": "Porudžbina se pojavljuje na vašem kuhinjskom ekranu zajedno sa porudžbinama na licu mesta.",
+        "collect": "Kupci preuzimaju porudžbinu u vreme koje su izabrali."
+      },
+      "controlTitle": "Šta vi određujete",
+      "control": {
+        "capacity": "Opciono ograničenje koliko kuhinja priprema u svakom terminu, kako bi vremena preuzimanja odgovarala onome što stigne. Na primer, food truck sa picama može da uskladi vremena preuzimanja sa tim koliko pica njegova peć može da ispeče.",
+        "spacing": "Razmak između vremena preuzimanja",
+        "stock": "Zalihe: artikli sa unetom količinom automatski se označavaju kao rasprodati",
+        "events": "Kada se otvaraju i zatvaraju porudžbine unapred za artikle koje treba poručiti ranije, na svakom događaju, uključujući festivale i privatne događaje"
+      },
+      "cta": "Otpremite fotografiju svog menija i za manje od 60 sekundi pogledajte svoju stranicu za porudžbine unapred."
+    },
+    "onlineOrdering": {
+      "intro": "Dajte svom food trucku sopstvenu stranicu za online poručivanje. Kupci poručuju direktno od vas na telefonu, bez preuzimanja aplikacije i bez platforme posrednika.",
+      "pageTitle": "Vaša stranica za poručivanje",
+      "page": {
+        "menu": "Vaš meni i cene",
+        "allergens": "Podaci o alergenima",
+        "deals": "Kombo ponude po cenama koje sami odredite",
+        "times": "Vremena preuzimanja",
+        "delivery": "Dostava u paketima {plans}",
+        "deliveryAll": "Dostava"
+      },
+      "shareTitle": "Podelite je bilo gde",
+      "share": {
+        "social": "Vaše objave i opis profila na društvenim mrežama",
+        "website": "Vaš sajt",
+        "qrBranded": "QR kod na food trucku (običan u svakom paketu; sa logom u paketima {plans})",
+        "qrAll": "Običan QR kod ili QR kod sa logom na food trucku",
+        "qrPlain": "QR kod na food trucku",
+        "schedule": "Vaša stranica sa rasporedom koja kupcima pokazuje gde ćete raditi"
+      },
+      "builtTitle": "Napravljeno za mobilne ugostitelje",
+      "built": {
+        "events": "Svaki događaj ima svoju lokaciju i vremena",
+        "private": "Privatni događaji sa kojih mogu da poručuju samo pozvani kupci",
+        "oneScreen": "Online porudžbine i porudžbine na licu mesta na jednom kuhinjskom ekranu",
+        "suits": "Odgovara svakom food trucku i kombiju sa hranom, od pice, burgera i kafe do tezgi sa street foodom i festivalskog keteringa"
+      },
+      "cta": "Otpremite fotografiju svog menija i za manje od 60 sekundi pogledajte svoju stranicu za poručivanje."
+    },
+    "kds": {
+      "introApps": "Vodite online porudžbine unapred i porudžbine na licu mesta zajedno na jednom kuhinjskom ekranu (KDS). Radi u veb-pregledaču i u aplikacijama za iPad i Android.",
+      "introWeb": "Vodite online porudžbine unapred i porudžbine na licu mesta zajedno na jednom kuhinjskom ekranu (KDS). Radi u veb-pregledaču.",
+      "screenTitle": "Na ekranu",
+      "screen": {
+        "together": "Online porudžbine unapred i porudžbine na licu mesta zajedno",
+        "waiting": "Porudžbine koje čekaju pripremu",
+        "ready": "Porudžbine spremne za predaju"
+      },
+      "busyTitle": "Napravljeno za gužvu",
+      "busy": {
+        "walkUp": "Dodajte porudžbine na licu mesta u nekoliko dodira",
+        "printing": "Štampajte kuhinjske bonove iz aplikacija za iPad i Android",
+        "offlineApps": "Uključite zaštitu porudžbina bez interneta, koja pauzira online poručivanje ako vam veza padne; porudžbine na licu mesta i dalje možete da dodajete u aplikacijama za iPad i Android",
+        "offlineWeb": "Uključite zaštitu porudžbina bez interneta, koja pauzira online poručivanje ako vam veza padne",
+        "terminal": "Za plaćanja na licu mesta zadržite svoj POS terminal: HatchGrab nije kasa"
+      },
+      "cta": "Otpremite fotografiju svog menija i za manje od 60 sekundi pogledajte svoj kuhinjski ekran."
+    }
   }
 }

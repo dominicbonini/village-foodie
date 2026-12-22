@@ -2,6 +2,8 @@
   "phrases": {
     "appsSentence": "Pia kuna programu ya iPad na Android, inayoendelea kupokea oda za papo hapo hata ukipoteza mtandao.",
     "appsOffline": "Programu ya iPad na Android inaendelea kupokea oda za papo hapo bila mtandao na kuzituma ukirudi mtandaoni; dashibodi ya wavuti inahitaji muunganisho.",
-    "webOffline": "Dashibodi ya wavuti inahitaji muunganisho ili kuonyesha oda mpya."
+    "webOffline": "Dashibodi ya wavuti inahitaji muunganisho ili kuonyesha oda mpya.",
+    "terminalBrands": "Endelea kutumia mashine yako ya kadi uliyonayo, kama {brands}, kwa malipo ya papo hapo.",
+    "terminalNoBrands": "Endelea kutumia mashine yako ya kadi uliyonayo kwa malipo ya papo hapo."
   }
 }

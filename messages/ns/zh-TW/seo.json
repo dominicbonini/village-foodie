@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "餐車線上點餐與預約點餐系統 | HatchGrab",
-    "description": "專為餐車與攤車打造的線上預約點餐、自取服務。取餐時間、廚房出餐量與庫存一次管理。免費試用。"
+    "title": "餐車點餐系統與線上預約點餐 | HatchGrab",
+    "description": "專為餐車與行動餐車打造的線上點餐軟體。預約點餐、取餐時間、廚房訂單與庫存一次管理。免費試用。"
   },
   "features": {
     "title": "餐車點餐系統功能與方案 | HatchGrab {country}",
@@ -10,10 +10,10 @@
     "descriptionNoDelivery": "專為餐車打造：預約點餐、取餐時間、廚房顯示系統、庫存、過敏原、套餐與廚房出單列印。比較所有方案。"
   },
   "faq": {
-    "title": "餐車點餐系統常見問題 | HatchGrab {country}",
-    "titleNoCountry": "餐車點餐系統常見問題 | HatchGrab",
-    "description": "為餐車與攤車業者解答價格、手續費、設備、刷卡機、外送，以及線上預約點餐如何運作等問題。",
-    "descriptionNoDelivery": "為餐車與攤車業者解答價格、手續費、設備、刷卡機，以及線上預約點餐如何運作等問題。"
+    "title": "餐車線上點餐系統常見問題 | HatchGrab {country}",
+    "titleNoCountry": "餐車線上點餐系統常見問題 | HatchGrab",
+    "description": "解答價格、手續費、設備、刷卡機、外送，以及餐車線上點餐與預約點餐如何運作等問題。",
+    "descriptionNoDelivery": "解答價格、手續費、設備、刷卡機，以及餐車線上點餐與預約點餐如何運作等問題。"
   },
   "comparison": {
     "title": "餐車點餐系統比較（{country}） | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab 是專為餐車與外燴打造的線上點餐與廚房管理軟體。{country}的功能、方案與價格一覽。",
     "descriptionNoCountry": "HatchGrab 是專為餐車與外燴打造的線上點餐與廚房管理軟體。功能、方案與價格一覽。"
   },
-  "appDescription": "HatchGrab 是專為餐車與外燴打造的線上點餐與廚房管理軟體。顧客可提前點餐並選擇取餐時間。餐車可控制廚房出餐量與庫存，並在同一個畫面處理線上與現場點餐。",
-  "productInfoLink": "HatchGrab 產品資訊：功能、價格與公司資料"
+  "appDescription": "HatchGrab 是專為餐車與外燴業者打造的線上點餐與廚房管理軟體。顧客可用手機提前點餐，業者則在同一個廚房畫面一起管理線上預約點餐與現場點餐。",
+  "productInfoLink": "HatchGrab 產品資訊：功能、價格與公司資料",
+  "preOrder": {
+    "title": "餐車預約點餐系統與線上點餐自取 | HatchGrab",
+    "titleShort": "餐車預約點餐系統 | HatchGrab",
+    "description": "讓顧客向你的餐車預約點餐並選擇取餐時間。可自選的訂單上限，讓訂單量配合廚房的出餐量。免費試用。"
+  },
+  "onlineOrdering": {
+    "title": "餐車線上點餐 | HatchGrab {country}",
+    "titleNoCountry": "餐車線上點餐 | HatchGrab",
+    "description": "為你的餐車打造專屬線上點餐頁面。顧客透過連結或 QR code 用手機直接點餐，不需下載 App。免費試用。"
+  },
+  "kds": {
+    "title": "餐車廚房顯示系統 (KDS) | HatchGrab {country}",
+    "titleNoCountry": "餐車廚房顯示系統 (KDS) | HatchGrab",
+    "description": "線上預約點餐與現場點餐在同一個廚房畫面處理，可用網頁瀏覽器或 iPad、Android App。專為餐車打造。免費試用。",
+    "descriptionWeb": "線上預約點餐與現場點餐在同一個廚房畫面處理，用任何網頁瀏覽器即可。專為餐車打造。免費試用。"
+  }
 }

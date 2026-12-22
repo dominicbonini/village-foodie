@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Előrendelési rendszer food truckoknak",
+    "onlineOrdering": "Online rendelés food truckoknak",
+    "kds": "Konyhai kijelzőrendszer food truckoknak"
+  },
+  "links": {
+    "preOrder": "előrendelés és személyes átvétel",
+    "onlineOrdering": "saját online rendelési oldal",
+    "kds": "konyhai kijelzőrendszer"
+  },
+  "pricing": {
+    "noMonthly": "{plan} csomag: nincs havidíj (online rendeléseknél {fee}).",
+    "from": "{plan} csomag: havi {price} összegtől.",
+    "cardFees": "Az online rendelésekre kártyás fizetési díjak vonatkoznak."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Kínáljon előrendelést személyes átvétellel a food truckjánál. A vásárlók már azelőtt rendelnek, hogy az ablakhoz érnének, és átvételi időt választanak, így nem kell sorban állniuk.",
+    "howTitle": "Hogyan működik",
+    "how": {
+      "share": "Ossza meg a rendelési linkjét vagy QR-kódját a közösségi médiában, a weboldalán vagy a food trucknál.",
+      "choose": "A vásárlók kiválasztják az ételt és az átvételi időt, alkalmazás letöltése nélkül.",
+      "screen": "A rendelés megjelenik a konyhai kijelzőn a helyszíni rendelések mellett.",
+      "collect": "A vásárlók a választott időpontban veszik át a rendelést."
+    },
+    "controlTitle": "Amit Ön szabályoz",
+    "control": {
+      "capacity": "Opcionális korlát arra, mennyit főz a konyha egy-egy idősávban, hogy az átvételi idők igazodjanak ahhoz, amit el tud készíteni. Egy pizzás food truck például az átvételi időket ahhoz igazíthatja, hány pizzát tud kisütni a kemencéje.",
+      "spacing": "Milyen sűrűn követik egymást az átvételi idők",
+      "stock": "Készlet: a készletszámmal rendelkező tételek automatikusan elfogyottnak jelölődnek",
+      "events": "Mikor nyílik és zárul az előrendelés az előre rendelendő tételekre, minden eseménynél, a fesztiválokat és a privát eseményeket is beleértve"
+    },
+    "cta": "Töltsön fel egy fotót az étlapjáról, és 60 másodpercen belül megnézheti az előrendelési oldalát."
+  },
+  "onlineOrdering": {
+    "intro": "Adjon a food truckjának saját online rendelési oldalt. A vásárlók közvetlenül Öntől rendelnek a telefonjukon, alkalmazás letöltése és közvetítő platform nélkül.",
+    "pageTitle": "Az Ön rendelési oldala",
+    "page": {
+      "menu": "Az étlapja és az árai",
+      "allergens": "Allergéninformációk",
+      "deals": "Menüajánlatok az Ön által megadott áron",
+      "times": "Átvételi idők",
+      "delivery": "Kiszállítás ezekben a csomagokban: {plans}",
+      "deliveryAll": "Kiszállítás"
+    },
+    "shareTitle": "Ossza meg bárhol",
+    "share": {
+      "social": "Közösségi médiás bejegyzései és bemutatkozása",
+      "website": "A weboldala",
+      "qrBranded": "QR-kód a food truckon (minden csomagban egyszerű; logós ezekben: {plans})",
+      "qrAll": "Egyszerű vagy logós QR-kód a food truckon",
+      "qrPlain": "QR-kód a food truckon",
+      "schedule": "A menetrendoldala, amely megmutatja a vásárlóknak, hol fog árulni"
+    },
+    "builtTitle": "Mobil vendéglátásra tervezve",
+    "built": {
+      "events": "Minden eseménynek saját helyszíne és időpontjai vannak",
+      "private": "Privát események, ahonnan csak a meghívott vásárlók rendelhetnek",
+      "oneScreen": "Online és helyszíni rendelések egyetlen konyhai kijelzőn",
+      "suits": "Bármilyen food truckhoz és büfékocsihoz illik, a pizzától, burgertől és kávétól a street food standokig és a fesztiválok vendéglátóiig"
+    },
+    "cta": "Töltsön fel egy fotót az étlapjáról, és 60 másodpercen belül megnézheti a rendelési oldalát."
+  },
+  "kds": {
+    "introApps": "Kezelje együtt az online előrendeléseket és a helyszíni rendeléseket egyetlen konyhai kijelzőn (KDS). Webböngészőben, valamint az iPad és Android alkalmazásokban működik.",
+    "introWeb": "Kezelje együtt az online előrendeléseket és a helyszíni rendeléseket egyetlen konyhai kijelzőn (KDS). Webböngészőben működik.",
+    "screenTitle": "A kijelzőn",
+    "screen": {
+      "together": "Online előrendelések és helyszíni rendelések együtt",
+      "waiting": "Elkészítésre váró rendelések",
+      "ready": "Átadásra kész rendelések"
+    },
+    "busyTitle": "Csúcsidőre tervezve",
+    "busy": {
+      "walkUp": "Helyszíni rendelések felvétele néhány koppintással",
+      "printing": "Konyhai rendelésjegyek nyomtatása az iPad és Android alkalmazásokból",
+      "offlineApps": "Offline védelem, amely szünetelteti az online rendelést, ha megszakad a kapcsolat; helyszíni rendeléseket ilyenkor is felvehet az iPad és Android alkalmazásokban",
+      "offlineWeb": "Offline védelem, amely szünetelteti az online rendelést, ha megszakad a kapcsolat",
+      "terminal": "Helyszíni fizetéshez maradhat a meglévő kártyaterminálja: a HatchGrab nem kassza"
+    },
+    "cta": "Töltsön fel egy fotót az étlapjáról, és 60 másodpercen belül megnézheti a konyhai kijelzőjét."
+  }
+}

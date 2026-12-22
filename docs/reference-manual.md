@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.5
+HatchGrab Engineering Reference Manual · V17.6
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.5**
+**Version 17.6**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.5, 22 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.6, 22 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -928,11 +928,21 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     many orders come in at once?" (…5002 ≈ …0012), "What happens if I lose signal?" (…5004 ≈ …0014), "Can I take delivery orders?"
     (…5005 ≈ …de01), "Does HatchGrab show allergens?" (…5006 ≈ …0016). Dominic's call: publish beside the old ones, replace the old
     ones, or keep the old ones (docs/seo-wording-report.md). Publish or archive in Admin › FAQ — no migration needed.
+    **Decided (V17.6, the v2 wording): the four drafts stay unpublished; the existing answers stay.** Nothing to do.
 104. **(V17.5) The product information page's own words:** when they change, move `PRODUCT_INFO_UPDATED` (lib/seo-meta.ts) — its
     "Last updated" and sitemap lastmod never go below that date (prices and features move them by themselves).
 105. **(V17.5) The FAQ translator translates every published item into every enabled language**, whatever its `show_in` — so the
     GB-only Hatches Up entry and the delivery-only entries are translated everywhere and shown only where their rule allows (a few
     cents a run; nothing visible). Narrow it only if the cost matters.
+106. **(V17.6, seo-wording-2) RUN MIGRATION `20261178` RIGHT AFTER THE DEPLOY** — the card machine answer (…5003) with
+    `{terminal.keep}`. The code deployed before seo-wording-2 does not know that token and its check would hide the question everywhere,
+    so it waits. Until then the old answer stays live. (20261177 already ran: the brands table and four answers.)
+107. **(V17.6) Card terminal brands are data** — `public.card_terminal_brands` (brand, position, countries, source, checked_on): the FAQ
+    names a brand only in the countries its row lists. Checked 22 Dec 2026 (sources in each row). **Zettle by PayPal is being renamed
+    PayPal Point of Sale** (its reader is now "PayPal Reader"): change the row's `brand` when Dominic chooses — one update, then
+    revalidate the marketing pages. Recheck the lists now and then (a brand leaving a country is the risk).
+108. **(V17.6) The three search pages' own words:** when they change, move `SOLUTION_PAGES_UPDATED` (lib/solution-pages.ts) — their
+    sitemap lastmod never goes below it.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1195,6 +1205,33 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.6 — 22 December 2026 — **SEO AND AI WORDING v2: THE STANDARD DEFINITION; NEW HOME AND FAQ TITLES; THE PRODUCT INFORMATION PAGE RESTRUCTURED (WITH "WHICH PLAN IS CHEAPEST" SOLVED FROM PLAN DATA); THREE NEW SEARCH PAGES /<country>/food-truck-pre-order-system, -online-ordering, -kitchen-display-system IN EVERY COUNTRY AND LANGUAGE; FIVE FAQ ANSWERS; CARD TERMINAL BRANDS AS DATA (ON `batch-2`, NOT DEPLOYED; MIGRATION 20261177 RUN, 20261178 AFTER THE DEPLOY)**
+
+- **Source:** docs/seo-wording-2-report.md (Dominic's final wording, ~/Downloads/hatchgrab-seo-wording-v2.md; every claim checked
+  against code and data first — the reworded items are listed in the report).
+- **Standard definition:** `seo.appDescription` — the product information page's opening, the SoftwareApplication description and the
+  first line of /llms.txt (UK English there).
+- **Titles (§48):** `seoMeta` gains 'preOrder' | 'onlineOrdering' | 'kds' (the pre-order title names no country and falls back to
+  `preOrder.titleShort`; the KDS description names the apps only where both app flags are on). New home and FAQ words. 54 bases +
+  en-US/es-MX written from local search terms (German per section 6: "kein Kassensystem", never "ohne Provision").
+- **The three search pages:** `lib/solution-pages.ts` (SOLUTION_PAGES, SOLUTION_KEY, SOLUTION_PAGES_UPDATED) +
+  `app/(public)/(site)/_solution/solution-page.tsx` (one module; six thin route files: the router and the `[country]` re-export,
+  `revalidate = false`, built ahead for BUILT_AHEAD_COUNTRIES). Every item from plan_features and the country gates; the pricing
+  line from `offerPlans`; the Upload my menu demo (`DemoCta`); links to the other two by `solutionPages.links.*`. They are
+  `MarketingPage`s: `ROUTER_PATH(S)`, `countryPageOf`, `proxy.ts countryShaped`, `ONE_SEGMENT_ROUTES`, `lib/visitor-country.ts` paths;
+  canonical + hreflang via `countryPageAlternates`; sitemap (monthly, 0.7) and /llms.txt. Linked from the product information page,
+  /features and /faq (`components/public/ProductInfoLink.tsx` now takes `code` + `locale`) — **never the landing or the footer**.
+- **Product information page:** restructured to section 4 (who it is for, customers, the truck, prices, which plan is cheapest, what it
+  is not, official pages incl. the three). `cheapestBands(plans, currency, 'easy')` — two significant figures, never finer than 100
+  (GB: 2,900 and 8,000); the pricing cards keep 'hundred'. Old `productInfo.intro/doesTitle/does.*` removed.
+- **FAQ:** migration `20261177` (run): `public.card_terminal_brands` (RLS on, service role only; SumUp, Zettle, Square with their
+  countries) and four English answers (Android, QR code with `{plansWith.branded_qr_code}`, Hatches Up from plan tokens, the business
+  types question and answer). Token **`{terminal.keep}`** (lib/faq/live-values.ts; brands from `lib/card-terminals.ts`, read by all three
+  FAQ worlds — strictly in the cached public read). Migration `20261178` (the card machine answer) runs after the deploy (Open items 106).
+- **Harness:** `scripts/seo-wording-2.cjs` (new, listed; fixture `scripts/fixtures/seo-wording-2-approved.json`). Re-pinned:
+  seo-wording (v2 home/FAQ words, the standard definition, the link component), `_lp-seo-wording.cjs` (148 keys the 5 unused bases
+  lack), and the harnesses listed in the report.
 
 ## V17.5 — 22 December 2026 — **SEO AND AI WORDING: APPROVED TITLES AND DESCRIPTIONS IN EVERY LANGUAGE (`seo` NAMESPACE); 12 NEW FAQ ENTRIES (9 PUBLISHED, 4 DRAFTS); /<country>/product-information FOR EVERY COUNTRY; SoftwareApplication + Organization + FAQPage JSON-LD (ON `batch-2`, NOT DEPLOYED; MIGRATION 20261176 RUN)**
 

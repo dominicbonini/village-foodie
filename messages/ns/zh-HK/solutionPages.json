@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "美食車預先落單系統",
+    "onlineOrdering": "美食車網上落單",
+    "kds": "美食車廚房顯示系統"
+  },
+  "links": {
+    "preOrder": "預先落單及網上落單自取",
+    "onlineOrdering": "你專屬的網上落單頁面",
+    "kds": "廚房顯示系統"
+  },
+  "pricing": {
+    "noMonthly": "{plan} 無月費（網上訂單收取 {fee}）。",
+    "from": "{plan} 每月 {price} 起。",
+    "cardFees": "網上訂單需支付信用卡手續費。"
+  },
+  "withPlans": "{item}（{plans}）",
+  "preOrder": {
+    "intro": "為你的美食車提供網上落單自取。客人未到車前已經落單並自選取餐時間，毋須排隊。",
+    "howTitle": "運作方式",
+    "how": {
+      "share": "在社交媒體、你的網站或美食車上分享你的落單連結或 QR 碼。",
+      "choose": "客人揀選食物及取餐時間，毋須下載 App。",
+      "screen": "訂單會連同現場訂單一併顯示在你的廚房畫面上。",
+      "collect": "客人在自選的時間取餐。"
+    },
+    "controlTitle": "由你控制",
+    "control": {
+      "capacity": "可選擇為每個時段設定廚房出餐上限，讓取餐時間配合廚房做得到的份量。例如薄餅車可以按焗爐能焗多少個薄餅來安排取餐時間。",
+      "spacing": "取餐時間之間相隔多久",
+      "stock": "存貨：設定了存貨數量的貨品會自動顯示售罄",
+      "events": "需要提早預訂的貨品何時開始及截止預先落單，適用於每個活動，包括節慶及私人活動"
+    },
+    "cta": "上載餐牌相片，60 秒內即可看到你的預先落單頁面。"
+  },
+  "onlineOrdering": {
+    "intro": "為你的美食車開設專屬網上落單頁面。客人用手機直接向你落單，毋須下載 App，中間亦沒有外賣平台。",
+    "pageTitle": "你的落單頁面",
+    "page": {
+      "menu": "你的餐牌及價格",
+      "allergens": "致敏原資料",
+      "deals": "自訂價格的套餐優惠",
+      "times": "取餐時間",
+      "delivery": "送遞（{plans}）",
+      "deliveryAll": "送遞"
+    },
+    "shareTitle": "隨處分享",
+    "share": {
+      "social": "你的社交媒體帖文及簡介",
+      "website": "你的網站",
+      "qrBranded": "美食車上的 QR 碼（所有計劃均有普通 QR 碼；{plans} 可用品牌 QR 碼）",
+      "qrAll": "美食車上的普通或品牌 QR 碼",
+      "qrPlain": "美食車上的 QR 碼",
+      "schedule": "你的出車時間表頁面，讓客人知道你會在哪裏開檔"
+    },
+    "builtTitle": "專為流動餐飲生意而設",
+    "built": {
+      "events": "每個活動都有自己的地點及時間",
+      "private": "只有受邀客人才能落單的私人活動",
+      "oneScreen": "網上及現場訂單在同一個廚房畫面",
+      "suits": "適合各類美食車及小食車，由薄餅、漢堡、咖啡，到街頭小食檔及節慶餐飲商"
+    },
+    "cta": "上載餐牌相片，60 秒內即可看到你的落單頁面。"
+  },
+  "kds": {
+    "introApps": "在同一個廚房畫面 (KDS) 一併管理網上預先落單及現場訂單。可在網頁瀏覽器及 iPad、Android App 使用。",
+    "introWeb": "在同一個廚房畫面 (KDS) 一併管理網上預先落單及現場訂單。可在網頁瀏覽器使用。",
+    "screenTitle": "畫面上顯示",
+    "screen": {
+      "together": "網上預先落單及現場訂單一併顯示",
+      "waiting": "等待製作的訂單",
+      "ready": "準備好交給客人的訂單"
+    },
+    "busyTitle": "專為繁忙時段而設",
+    "busy": {
+      "walkUp": "輕按幾下即可加入現場訂單",
+      "printing": "在 iPad 及 Android App 打印廚房單",
+      "offlineApps": "開啟離線訂單保護，網絡中斷時暫停網上落單；現場訂單仍可在 iPad 及 Android App 加入",
+      "offlineWeb": "開啟離線訂單保護，網絡中斷時暫停網上落單",
+      "terminal": "現場付款繼續用你現有的信用卡機：HatchGrab 不是收銀系統"
+    },
+    "cta": "上載餐牌相片，60 秒內即可看到你的廚房畫面。"
+  }
+}

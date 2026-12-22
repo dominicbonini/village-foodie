@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: vöruupplýsingar",
-  "intro": "HatchGrab er hugbúnaður fyrir netpantanir og eldhússtjórnun, gerður fyrir matarvagna og færanlega veitingaþjónustu.",
   "company": "Fyrirtæki",
   "website": "Vefsíða",
-  "doesTitle": "Hvað HatchGrab gerir",
-  "does": {
-    "preorders": "Forpantanir á netinu úr síma viðskiptavinarins, án þess að sækja app",
-    "collectionTimes": "Viðskiptavinir velja afhendingartíma og þú getur takmarkað tímana sem eru í boði við það sem eldhúsið nær að elda",
-    "stock": "Birgðahald, þar sem vörur eru merktar uppseldar",
-    "kitchenScreenApps": "Eldhússkjár fyrir netpantanir og pantanir á staðnum saman, í vafra og í iPad- og Android-öppunum",
-    "kitchenScreenWeb": "Eldhússkjár fyrir netpantanir og pantanir á staðnum saman, í vafra",
-    "schedulePage": "Dagskrársíða sem sýnir hvar vagninn er að selja",
-    "allergens": "Upplýsingar um ofnæmisvalda fyrir hvern rétt",
-    "mealDeals": "Tilboð",
-    "privateEvents": "Einkaviðburðir",
-    "delivery": "Heimsendingarpantanir",
-    "ticketPrinting": "Prentun eldhúsmiða í iPad- og Android-öppunum",
-    "whatsapp": "Sjálfvirk svör á WhatsApp",
-    "socialGraphics": "Dagskrármyndir fyrir samfélagsmiðla"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Verð ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "ekkert HatchGrab-gjald af netpöntunum"
   },
   "walkUpFree": "Aldrei er HatchGrab-gjald af pöntunum á staðnum",
-  "cardFees": "Kortagjöld af netpöntunum eru innheimt sérstaklega",
+  "cardFees": "Kortagjöld leggjast á netpantanir",
   "trial": "Ókeypis prufa, ekki þarf greiðslukort",
   "notTitle": "Hvað HatchGrab er ekki",
-  "notTill": "Ekki afgreiðslukerfi né kortalesari: virkar með posanum sem vagninn notar nú þegar",
+  "notTill": "Ekki afgreiðslukerfi",
   "notMarketplace": "Ekki heimsendingarmarkaðstorg: viðskiptavinir panta beint frá vagninum",
   "pagesTitle": "Opinberar síður",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Algengar spurningar",
     "comparison": "Pöntunarkerfi fyrir matarvagna borin saman"
   },
-  "lastUpdated": "Síðast uppfært: {date}"
+  "lastUpdated": "Síðast uppfært: {date}",
+  "whoTitle": "Fyrir hverja HatchGrab er",
+  "who": {
+    "trucks": "Matarvagnar sem bjóða upp á hvers kyns mat: pítsur, hamborgara, kaffi, götubita og fleira",
+    "markets": "Götubitasalar og markaðsbásar",
+    "caterers": "Færanleg veitingaþjónusta á hátíðum og viðburðum"
+  },
+  "bestFor": "Hentar best færanlegum matsölum sem vilja að viðskiptavinir panti fyrir fram og velji afhendingartíma, með netpantanir og pantanir á staðnum á einum eldhússkjá.",
+  "notFor": "Ekki fyrir: veitingastaði með borðþjónustu sem þurfa borðastjórnun, eða fyrirtæki sem leita að afgreiðslukerfi eða kortalesara.",
+  "customersTitle": "Hvað viðskiptavinir geta gert",
+  "customers": {
+    "menu": "Opnað matseðil vagnsins í símanum, án þess að sækja app",
+    "payOnline": "Pantað og greitt á netinu",
+    "collectionTime": "Valið afhendingartíma",
+    "qr": "Pantað með því að skanna QR-kóða við vagninn",
+    "allergens": "Séð upplýsingar um ofnæmisvalda áður en þeir panta"
+  },
+  "truckTitle": "Hvað vagninn getur gert",
+  "truck": {
+    "kitchenScreenApps": "Haldið utan um forpantanir á netinu og pantanir á staðnum saman á einum eldhússkjá, í vafra eða í iPad- og Android-öppunum",
+    "kitchenScreenWeb": "Haldið utan um forpantanir á netinu og pantanir á staðnum saman á einum eldhússkjá, í vafra",
+    "capacity": "Takmarkað afhendingartíma við það sem eldhúsið nær að elda, ef vill",
+    "stock": "Fylgst með birgðum: vörur með skráðan birgðafjölda eru sjálfkrafa merktar uppseldar",
+    "schedule": "Sýnt á dagskrársíðu hvar hann er að selja",
+    "mealDeals": "Búið til tilboð á verði sem hann ákveður sjálfur",
+    "privateEvents": "Sett upp einkaviðburði þar sem aðeins boðnir viðskiptavinir geta pantað",
+    "offlineApps": "Kveikt á vörn án nettengingar til að gera hlé á netpöntunum ef sambandið rofnar; enn er hægt að bæta við pöntunum á staðnum í iPad- og Android-öppunum",
+    "offlineWeb": "Kveikt á vörn án nettengingar til að gera hlé á netpöntunum ef sambandið rofnar",
+    "qrBranded": "Notað venjulegan QR-kóða í öllum leiðum, eða QR-kóða með eigin merki í {plans}",
+    "qrAll": "Notað venjulegan QR-kóða eða QR-kóða með eigin merki í öllum leiðum",
+    "qrPlain": "Notað venjulegan QR-kóða í öllum leiðum",
+    "delivery": "Tekið við heimsendingarpöntunum",
+    "printing": "Prentað eldhúsmiða úr iPad- og Android-öppunum",
+    "whatsappGraphics": "Notað sjálfvirk svör á WhatsApp og dagskrármyndir fyrir samfélagsmiðla",
+    "whatsapp": "Notað sjálfvirk svör á WhatsApp",
+    "graphics": "Notað dagskrármyndir fyrir samfélagsmiðla"
+  },
+  "cheapest": {
+    "line": "Hvaða leið er ódýrust: {bands}.",
+    "first": "{plan} undir um það bil {amount} í netpöntunum á mánuði",
+    "middle": "{plan} frá um það bil {from} til {to}",
+    "last": "{plan} yfir um það bil {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} og {b}"
+  },
+  "notCardReader": "Ekki kortalesari: virkar með posanum sem vagninn notar nú þegar"
 }

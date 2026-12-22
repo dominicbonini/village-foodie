@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "美食車網上落單及預先落單系統 | HatchGrab",
-    "description": "為美食車及流動餐飲而設的網上預先落單及自取服務。取餐時間、廚房容量及存貨，一站式管理。免費試用。"
+    "title": "美食車落單系統及網上預先落單 | HatchGrab",
+    "description": "為美食車及流動小食車而設的網上落單軟件。預先落單、取餐時間、廚房訂單及存貨，一站式管理。免費試用。"
   },
   "features": {
     "title": "美食車落單系統功能及計劃 | HatchGrab {country}",
@@ -10,10 +10,10 @@
     "descriptionNoDelivery": "為美食車而設：預先落單、取餐時間、廚房顯示屏、存貨、致敏原、套餐及打印廚房單。比較所有計劃。"
   },
   "faq": {
-    "title": "美食車落單系統常見問題 | HatchGrab {country}",
-    "titleNoCountry": "美食車落單系統常見問題 | HatchGrab",
-    "description": "為美食車及流動餐飲解答價格、收費、所需設備、信用卡機、送遞，以及網上預先落單如何運作等問題。",
-    "descriptionNoDelivery": "為美食車及流動餐飲解答價格、收費、所需設備、信用卡機，以及網上預先落單如何運作等問題。"
+    "title": "美食車網上落單系統常見問題 | HatchGrab {country}",
+    "titleNoCountry": "美食車網上落單系統常見問題 | HatchGrab",
+    "description": "解答價格、收費、所需設備、信用卡機、送遞，以及美食車網上落單及預先落單如何運作等問題。",
+    "descriptionNoDelivery": "解答價格、收費、所需設備、信用卡機，以及美食車網上落單及預先落單如何運作等問題。"
   },
   "comparison": {
     "title": "美食車落單系統比較（{country}） | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab 是專為美食車及流動餐飲而設的網上落單及廚房管理軟件。{country} 的功能、計劃及價格一覽。",
     "descriptionNoCountry": "HatchGrab 是專為美食車及流動餐飲而設的網上落單及廚房管理軟件。功能、計劃及價格一覽。"
   },
-  "appDescription": "HatchGrab 是專為美食車及流動餐飲而設的網上落單及廚房管理軟件。客人可預先落單並自選取餐時間。美食車可控制廚房容量及存貨，並在同一個畫面處理網上及現場訂單。",
-  "productInfoLink": "HatchGrab 產品資料：功能、價格及公司資料"
+  "appDescription": "HatchGrab 是為美食車及流動餐飲而設的網上落單及廚房管理軟件。客人可用手機預先落單，而經營者可在同一個廚房畫面一併管理網上預先落單及現場訂單。",
+  "productInfoLink": "HatchGrab 產品資料：功能、價格及公司資料",
+  "preOrder": {
+    "title": "美食車預先落單系統及網上落單自取 | HatchGrab",
+    "titleShort": "美食車預先落單系統 | HatchGrab",
+    "description": "讓客人向你的美食車預先落單並自選取餐時間。可選的訂單上限，讓訂單數量配合廚房做得到的份量。免費試用。"
+  },
+  "onlineOrdering": {
+    "title": "美食車網上落單 | HatchGrab {country}",
+    "titleNoCountry": "美食車網上落單 | HatchGrab",
+    "description": "為你的美食車開設專屬網上落單頁面。客人經連結或 QR 碼用手機直接向你落單，毋須下載 App。免費試用。"
+  },
+  "kds": {
+    "title": "美食車廚房顯示系統 (KDS) | HatchGrab {country}",
+    "titleNoCountry": "美食車廚房顯示系統 (KDS) | HatchGrab",
+    "description": "網上預先落單及現場訂單在同一個廚房畫面處理，可用網頁瀏覽器或 iPad、Android App。專為美食車而設。免費試用。",
+    "descriptionWeb": "網上預先落單及現場訂單在同一個廚房畫面處理，用任何網頁瀏覽器即可。專為美食車而設。免費試用。"
+  }
 }

@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Systém predobjednávok pre food trucky",
+    "onlineOrdering": "Online objednávky pre food trucky",
+    "kds": "Kuchynská obrazovka (KDS) pre food trucky"
+  },
+  "links": {
+    "preOrder": "predobjednávky a vyzdvihnutie",
+    "onlineOrdering": "vlastná stránka na online objednávky",
+    "kds": "kuchynská obrazovka (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Bez mesačného poplatku v pláne {plan} ({fee} z online objednávok).",
+    "from": "Od {price} mesačne v pláne {plan}.",
+    "cardFees": "Pri online objednávkach sa účtujú poplatky za spracovanie platieb kartou."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Ponúknite vo svojom food trucku objednávky vopred s vyzdvihnutím. Zákazníci si objednajú skôr, než prídu k okienku, vyberú si čas vyzdvihnutia a rad preskočia.",
+    "howTitle": "Ako to funguje",
+    "how": {
+      "share": "Zdieľajte odkaz na objednávky alebo QR kód na sociálnych sieťach, na svojom webe alebo pri food trucku.",
+      "choose": "Zákazníci si vyberú jedlo a čas vyzdvihnutia, bez sťahovania aplikácie.",
+      "screen": "Objednávka sa zobrazí na vašej kuchynskej obrazovke spolu s objednávkami na mieste.",
+      "collect": "Zákazníci si objednávku vyzdvihnú v čase, ktorý si vybrali."
+    },
+    "controlTitle": "Čo máte pod kontrolou",
+    "control": {
+      "capacity": "Voliteľný limit toho, koľko kuchyňa pripraví v každom časovom okne, aby časy vyzdvihnutia zodpovedali tomu, čo stihne. Napríklad pizza truck môže zladiť časy vyzdvihnutia s tým, koľko píz jeho pec upečie.",
+      "spacing": "Ako ďaleko od seba sú časy vyzdvihnutia",
+      "stock": "Zásoby: položky s nastaveným počtom kusov sa automaticky označia ako vypredané",
+      "events": "Kedy sa otvárajú a zatvárajú predobjednávky položiek, ktoré treba objednať vopred, na každej akcii vrátane festivalov a súkromných akcií"
+    },
+    "cta": "Nahrajte fotku svojho jedálneho lístka a za menej ako 60 sekúnd uvidíte svoju stránku na predobjednávky."
+  },
+  "onlineOrdering": {
+    "intro": "Dajte svojmu food trucku vlastnú stránku na online objednávky. Zákazníci objednávajú priamo u vás z telefónu, bez sťahovania aplikácie a bez sprostredkovateľskej platformy.",
+    "pageTitle": "Vaša objednávková stránka",
+    "page": {
+      "menu": "Váš jedálny lístok a ceny",
+      "allergens": "Informácie o alergénoch",
+      "deals": "Zvýhodnené menu za vaše ceny",
+      "times": "Časy vyzdvihnutia",
+      "delivery": "Donáška v plánoch {plans}",
+      "deliveryAll": "Donáška"
+    },
+    "shareTitle": "Zdieľajte ju kdekoľvek",
+    "share": {
+      "social": "Vaše príspevky a bio na sociálnych sieťach",
+      "website": "Váš web",
+      "qrBranded": "QR kód na food trucku (obyčajný v každom pláne; s logom v plánoch {plans})",
+      "qrAll": "Obyčajný QR kód alebo QR kód s logom na food trucku",
+      "qrPlain": "QR kód na food trucku",
+      "schedule": "Vaša stránka s harmonogramom, ktorá zákazníkom ukazuje, kde budete predávať"
+    },
+    "builtTitle": "Vytvorené pre mobilné gastro",
+    "built": {
+      "events": "Každá akcia má vlastné miesto a časy",
+      "private": "Súkromné akcie, na ktorých môžu objednávať len pozvaní zákazníci",
+      "oneScreen": "Online objednávky aj objednávky na mieste na jednej kuchynskej obrazovke",
+      "suits": "Hodí sa pre každý food truck aj pojazdný stánok, od pizze, burgerov a kávy po street food stánky a festivalové občerstvenie"
+    },
+    "cta": "Nahrajte fotku svojho jedálneho lístka a za menej ako 60 sekúnd uvidíte svoju objednávkovú stránku."
+  },
+  "kds": {
+    "introApps": "Spravujte online predobjednávky aj objednávky na mieste spolu na jednej kuchynskej obrazovke (KDS). Funguje vo webovom prehliadači aj v aplikáciách pre iPad a Android.",
+    "introWeb": "Spravujte online predobjednávky aj objednávky na mieste spolu na jednej kuchynskej obrazovke (KDS). Funguje vo webovom prehliadači.",
+    "screenTitle": "Na obrazovke",
+    "screen": {
+      "together": "Online predobjednávky aj objednávky na mieste spolu",
+      "waiting": "Objednávky čakajúce na prípravu",
+      "ready": "Objednávky pripravené na výdaj"
+    },
+    "busyTitle": "Vytvorené pre rušnú prevádzku",
+    "busy": {
+      "walkUp": "Pridávajte objednávky na mieste niekoľkými ťuknutiami",
+      "printing": "Tlačte kuchynské bločky z aplikácií pre iPad a Android",
+      "offlineApps": "Zapnite ochranu objednávok pri výpadku pripojenia, ktorá pozastaví online objednávky, keď vypadne pripojenie; objednávky na mieste môžete ďalej pridávať v aplikáciách pre iPad a Android",
+      "offlineWeb": "Zapnite ochranu objednávok pri výpadku pripojenia, ktorá pozastaví online objednávky, keď vypadne pripojenie",
+      "terminal": "Platby na mieste ďalej prijímajte na svojom platobnom termináli: HatchGrab nie je pokladnica"
+    },
+    "cta": "Nahrajte fotku svojho jedálneho lístka a za menej ako 60 sekúnd uvidíte svoju kuchynskú obrazovku."
+  }
+}

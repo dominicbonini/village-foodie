@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "Det finns också en app för iPad och Android, som fortsätter att ta emot beställningar på plats om du tappar täckningen.",
       "appsOffline": "Appen för iPad och Android tar emot beställningar på plats även utan täckning och skickar dem när du är online igen; webböversikten behöver en anslutning.",
-      "webOffline": "Webböversikten behöver en anslutning för att visa nya beställningar."
+      "webOffline": "Webböversikten behöver en anslutning för att visa nya beställningar.",
+      "terminalBrands": "Fortsätt använda din nuvarande kortterminal, till exempel {brands}, för betalningar på plats.",
+      "terminalNoBrands": "Fortsätt använda din nuvarande kortterminal för betalningar på plats."
     }
   },
   "paperwork": {
@@ -8067,7 +8069,7 @@
   "seo": {
     "home": {
       "title": "Foodtruck: beställningssystem & förbeställning | HatchGrab",
-      "description": "Förbeställning online med upphämtning för foodtruckar och streetfood. Upphämtningstider, kökskapacitet och lager på ett ställe. Prova gratis."
+      "description": "Beställningssystem online för foodtruckar och streetfood. Förbeställningar, upphämtningstider, köksbeställningar och lager på ett ställe. Prova gratis."
     },
     "features": {
       "title": "Funktioner & abonnemang för foodtruck | HatchGrab {country}",
@@ -8078,8 +8080,8 @@
     "faq": {
       "title": "Foodtruck-beställning: vanliga frågor | HatchGrab {country}",
       "titleNoCountry": "Foodtruck-beställning: vanliga frågor | HatchGrab",
-      "description": "Svar om priser, avgifter, utrustning, kortterminaler, leverans och hur förbeställning online fungerar för foodtruckar och streetfood.",
-      "descriptionNoDelivery": "Svar om priser, avgifter, utrustning, kortterminaler och hur förbeställning online fungerar för foodtruckar och streetfood."
+      "description": "Svar om priser, avgifter, utrustning, kortterminaler, leverans och hur onlinebeställning och förbeställning fungerar för foodtruckar och streetfood.",
+      "descriptionNoDelivery": "Svar om priser, avgifter, utrustning, kortterminaler och hur onlinebeställning och förbeställning fungerar för foodtruckar och streetfood."
     },
     "comparison": {
       "title": "Jämför beställningssystem foodtruck ({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab är programvara för onlinebeställning och kökshantering, byggd för foodtruckar och mobil catering. Funktioner, abonnemang och priser ({country}).",
       "descriptionNoCountry": "HatchGrab är programvara för onlinebeställning och kökshantering, byggd för foodtruckar och mobil catering. Funktioner, abonnemang och priser."
     },
-    "appDescription": "HatchGrab är programvara för onlinebeställning och kökshantering, byggd för foodtruckar och mobil catering. Kunderna beställer i förväg och väljer en upphämtningstid. Foodtrucken styr kökskapacitet och lager och hanterar beställningar online och på plats från en och samma skärm.",
-    "productInfoLink": "HatchGrab produktinformation: funktioner, priser och företagsuppgifter"
+    "appDescription": "HatchGrab är programvara för onlinebeställning och kökshantering för foodtruckar och mobil catering. Kunderna beställer i förväg från mobilen, medan foodtrucken hanterar förbeställningar online och beställningar på plats samlat på en köksskärm.",
+    "productInfoLink": "HatchGrab produktinformation: funktioner, priser och företagsuppgifter",
+    "preOrder": {
+      "title": "Förbeställning & upphämtning för foodtruckar | HatchGrab",
+      "titleShort": "Förbeställning för foodtruckar | HatchGrab",
+      "description": "Låt kunderna förbeställa från din foodtruck och välja en upphämtningstid. Valfria gränser anpassar beställningarna efter vad köket hinner. Prova gratis."
+    },
+    "onlineOrdering": {
+      "title": "Onlinebeställning för foodtruckar | HatchGrab {country}",
+      "titleNoCountry": "Onlinebeställning för foodtruckar | HatchGrab",
+      "description": "Ge din foodtruck en egen beställningssida online. Kunderna beställer direkt i mobilen utan app, via en länk eller QR-kod. Prova gratis."
+    },
+    "kds": {
+      "title": "Köksskärm (KDS) för foodtruckar | HatchGrab {country}",
+      "titleNoCountry": "Köksskärm (KDS) för foodtruckar | HatchGrab",
+      "description": "En köksskärm för förbeställningar online och beställningar på plats, i webbläsaren eller apparna för iPad och Android. För foodtruckar. Prova gratis.",
+      "descriptionWeb": "En köksskärm för förbeställningar online och beställningar på plats, i valfri webbläsare. Byggd för foodtruckar. Prova gratis."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: produktinformation",
-    "intro": "HatchGrab är programvara för onlinebeställning och kökshantering, byggd för foodtruckar och mobil catering.",
     "company": "Företag",
     "website": "Webbplats",
-    "doesTitle": "Det här gör HatchGrab",
-    "does": {
-      "preorders": "Förbeställning online från kundens mobil, utan någon app att ladda ner",
-      "collectionTimes": "Kunderna väljer en upphämtningstid, och du kan begränsa tiderna som erbjuds till vad köket hinner laga",
-      "stock": "Lagerhantering, där varor markeras som slutsålda",
-      "kitchenScreenApps": "Köksskärm för beställningar online och på plats samlat, i webbläsaren och i apparna för iPad och Android",
-      "kitchenScreenWeb": "Köksskärm för beställningar online och på plats samlat, i webbläsaren",
-      "schedulePage": "Schemasida som visar var foodtrucken står",
-      "allergens": "Allergeninformation för varje rätt",
-      "mealDeals": "Måltider",
-      "privateEvents": "Privata evenemang",
-      "delivery": "Leveransbeställningar",
-      "ticketPrinting": "Utskrift av köksbongar i apparna för iPad och Android",
-      "whatsapp": "Automatiska svar på WhatsApp",
-      "socialGraphics": "Schemagrafik för sociala medier"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Priser ({country})",
     "price": {
@@ -8129,10 +8130,10 @@
       "noFee": "ingen avgift till HatchGrab på onlinebeställningar"
     },
     "walkUpFree": "Beställningar på plats har aldrig någon avgift till HatchGrab",
-    "cardFees": "Kortavgifter för onlinebeställningar tas ut separat",
+    "cardFees": "Kortavgifter tillkommer för onlinebeställningar",
     "trial": "Gratis provperiod, inget kort behövs",
     "notTitle": "Det här är HatchGrab inte",
-    "notTill": "Inte ett kassasystem eller en kortläsare: det fungerar ihop med kortterminalen som foodtrucken redan använder",
+    "notTill": "Inte ett kassasystem",
     "notMarketplace": "Inte en leveransplattform: kunderna beställer direkt från foodtrucken",
     "pagesTitle": "Officiella sidor",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Vanliga frågor",
       "comparison": "Beställningssystem för foodtruckar – jämförelse"
     },
-    "lastUpdated": "Senast uppdaterad: {date}"
+    "lastUpdated": "Senast uppdaterad: {date}",
+    "whoTitle": "Vem HatchGrab är till för",
+    "who": {
+      "trucks": "Foodtruckar och matvagnar med all slags mat: pizza, burgare, kaffe, streetfood och mer",
+      "markets": "Streetfoodförsäljare och marknadsstånd",
+      "caterers": "Mobil catering på festivaler och evenemang"
+    },
+    "bestFor": "Passar bäst för mobila matföretag som vill att kunderna ska beställa i förväg och välja en upphämtningstid, med beställningar online och på plats på en köksskärm.",
+    "notFor": "Inte för: restauranger med bordsservering som behöver bordshantering, eller företag som letar efter ett kassasystem eller en kortläsare.",
+    "customersTitle": "Det här kan kunderna göra",
+    "customers": {
+      "menu": "Öppna foodtruckens meny i mobilen, utan någon app att ladda ner",
+      "payOnline": "Beställa och betala online",
+      "collectionTime": "Välja en upphämtningstid",
+      "qr": "Beställa genom att skanna en QR-kod vid foodtrucken",
+      "allergens": "Se allergeninformation innan de beställer"
+    },
+    "truckTitle": "Det här kan foodtrucken göra",
+    "truck": {
+      "kitchenScreenApps": "Hantera förbeställningar online och beställningar på plats samlat på en köksskärm, i webbläsaren eller i apparna för iPad och Android",
+      "kitchenScreenWeb": "Hantera förbeställningar online och beställningar på plats samlat på en köksskärm, i webbläsaren",
+      "capacity": "Begränsa upphämtningstiderna till vad köket hinner laga, om man vill",
+      "stock": "Hålla koll på lagret: varor med ett lagersaldo markeras automatiskt som slutsålda",
+      "schedule": "Visa var den står på en schemasida",
+      "mealDeals": "Skapa måltider till priser den själv sätter",
+      "privateEvents": "Lägga upp privata evenemang där bara inbjudna kunder kan beställa",
+      "offlineApps": "Slå på offlineskydd för att pausa onlinebeställningar om anslutningen bryts; beställningar på plats kan fortfarande läggas till i apparna för iPad och Android",
+      "offlineWeb": "Slå på offlineskydd för att pausa onlinebeställningar om anslutningen bryts",
+      "qrBranded": "Använda en vanlig QR-kod i alla abonnemang, eller en QR-kod med egen logga i {plans}",
+      "qrAll": "Använda en vanlig QR-kod eller en med egen logga i alla abonnemang",
+      "qrPlain": "Använda en vanlig QR-kod i alla abonnemang",
+      "delivery": "Ta emot leveransbeställningar",
+      "printing": "Skriva ut köksbongar från apparna för iPad och Android",
+      "whatsappGraphics": "Använda automatiska svar på WhatsApp och schemagrafik för sociala medier",
+      "whatsapp": "Använda automatiska svar på WhatsApp",
+      "graphics": "Använda schemagrafik för sociala medier"
+    },
+    "cheapest": {
+      "line": "Vilket abonnemang som är billigast: {bands}.",
+      "first": "{plan} under ungefär {amount} i onlinebeställningar i månaden",
+      "middle": "{plan} från ungefär {from} till {to}",
+      "last": "{plan} över ungefär {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} och {b}"
+    },
+    "notCardReader": "Inte en kortläsare: det fungerar ihop med kortterminalen som foodtrucken redan använder"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Förbeställning för foodtruckar",
+      "onlineOrdering": "Onlinebeställning för foodtruckar",
+      "kds": "Köksskärm för foodtruckar"
+    },
+    "links": {
+      "preOrder": "förbeställning och upphämtning",
+      "onlineOrdering": "din egen beställningssida online",
+      "kds": "köksskärm (KDS)"
+    },
+    "pricing": {
+      "noMonthly": "Ingen månadsavgift med {plan} ({fee} på onlinebeställningar).",
+      "from": "Från {price} i månaden med {plan}.",
+      "cardFees": "Kortavgifter tillkommer för onlinebeställningar."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Erbjud förbeställning med upphämtning från din foodtruck. Kunderna beställer innan de kommer fram till luckan och väljer en upphämtningstid, så slipper de kön.",
+      "howTitle": "Så fungerar det",
+      "how": {
+        "share": "Dela din beställningslänk eller QR-kod i sociala medier, på din webbplats eller vid foodtrucken.",
+        "choose": "Kunderna väljer mat och upphämtningstid, utan någon app att ladda ner.",
+        "screen": "Beställningen dyker upp på din köksskärm tillsammans med beställningarna på plats.",
+        "collect": "Kunderna hämtar vid den tid de valt."
+      },
+      "controlTitle": "Det här bestämmer du",
+      "control": {
+        "capacity": "En valfri gräns för hur mycket ditt kök lagar i varje tidsfönster, så att upphämtningstiderna matchar vad det hinner. En pizzavagn kan till exempel anpassa upphämtningstiderna efter hur många pizzor ugnen hinner grädda.",
+        "spacing": "Hur tätt upphämtningstiderna ligger",
+        "stock": "Lager: varor med ett lagersaldo markeras automatiskt som slutsålda",
+        "events": "När förbeställningen öppnar och stänger för varor som behöver beställas i förväg, vid varje evenemang, även festivaler och privata evenemang"
+      },
+      "cta": "Ladda upp ett foto av din meny och se din förbeställningssida på under 60 sekunder."
+    },
+    "onlineOrdering": {
+      "intro": "Ge din foodtruck en egen beställningssida online. Kunderna beställer direkt från dig i mobilen, utan någon app att ladda ner och utan någon plattform emellan.",
+      "pageTitle": "Din beställningssida",
+      "page": {
+        "menu": "Din meny och dina priser",
+        "allergens": "Allergeninformation",
+        "deals": "Måltider till priser du sätter",
+        "times": "Upphämtningstider",
+        "delivery": "Leverans i {plans}",
+        "deliveryAll": "Leverans"
+      },
+      "shareTitle": "Dela den överallt",
+      "share": {
+        "social": "Dina inlägg och din bio i sociala medier",
+        "website": "Din webbplats",
+        "qrBranded": "En QR-kod på foodtrucken (vanlig i alla abonnemang; med din logga i {plans})",
+        "qrAll": "En vanlig QR-kod eller en med din logga på foodtrucken",
+        "qrPlain": "En QR-kod på foodtrucken",
+        "schedule": "Din schemasida, som visar kunderna var du kommer att stå"
+      },
+      "builtTitle": "Byggt för mobila matföretag",
+      "built": {
+        "events": "Varje evenemang har sin egen plats och sina egna tider",
+        "private": "Privata evenemang där bara inbjudna kunder kan beställa",
+        "oneScreen": "Beställningar online och på plats på en köksskärm",
+        "suits": "Passar alla sorters foodtruckar och matvagnar, från pizza, burgare och kaffe till streetfoodstånd och festivalcatering"
+      },
+      "cta": "Ladda upp ett foto av din meny och se din beställningssida på under 60 sekunder."
+    },
+    "kds": {
+      "introApps": "Hantera förbeställningar online och beställningar på plats samlat på en köksskärm (KDS). Den fungerar i webbläsaren och i apparna för iPad och Android.",
+      "introWeb": "Hantera förbeställningar online och beställningar på plats samlat på en köksskärm (KDS). Den fungerar i webbläsaren.",
+      "screenTitle": "På skärmen",
+      "screen": {
+        "together": "Förbeställningar online och beställningar på plats samlat",
+        "waiting": "Beställningar som väntar på att lagas",
+        "ready": "Beställningar som är klara att lämnas ut"
+      },
+      "busyTitle": "Byggt för hektiska pass",
+      "busy": {
+        "walkUp": "Lägg till beställningar på plats med några tryck",
+        "printing": "Skriv ut köksbongar från apparna för iPad och Android",
+        "offlineApps": "Slå på offlineskydd för att pausa onlinebeställningar om din anslutning bryts; beställningar på plats kan fortfarande läggas till i apparna för iPad och Android",
+        "offlineWeb": "Slå på offlineskydd för att pausa onlinebeställningar om din anslutning bryts",
+        "terminal": "Behåll din nuvarande kortterminal för betalningar på plats: HatchGrab är inget kassasystem"
+      },
+      "cta": "Ladda upp ett foto av din meny och se din köksskärm på under 60 sekunder."
+    }
   }
 }

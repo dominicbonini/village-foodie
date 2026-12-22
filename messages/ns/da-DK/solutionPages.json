@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Forudbestilling til foodtrucks",
+    "onlineOrdering": "Onlinebestilling til foodtrucks",
+    "kds": "Køkkenskærm til foodtrucks"
+  },
+  "links": {
+    "preOrder": "forudbestilling og click and collect",
+    "onlineOrdering": "din egen bestillingsside online",
+    "kds": "køkkenskærm (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Intet månedsgebyr på {plan} ({fee} på onlinebestillinger).",
+    "from": "Fra {price} om måneden på {plan}.",
+    "cardFees": "Der er kortgebyrer på onlinebestillinger."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Tilbyd click and collect fra din foodtruck. Kunderne bestiller, før de når lugen, og vælger en afhentningstid, så de slipper for køen.",
+    "howTitle": "Sådan fungerer det",
+    "how": {
+      "share": "Del dit bestillingslink eller din QR-kode på sociale medier, på din hjemmeside eller ved vognen.",
+      "choose": "Kunderne vælger deres mad og en afhentningstid, uden en app, der skal downloades.",
+      "screen": "Bestillingen vises på din køkkenskærm sammen med bestillingerne ved vognen.",
+      "collect": "Kunderne henter på det tidspunkt, de har valgt."
+    },
+    "controlTitle": "Det bestemmer du",
+    "control": {
+      "capacity": "En valgfri grænse for, hvor meget dit køkken laver i hvert tidsrum, så afhentningstiderne passer til det, det kan nå. En pizzavogn kan for eksempel tilpasse afhentningstiderne til, hvor mange pizzaer ovnen kan bage.",
+      "spacing": "Hvor langt der er mellem afhentningstiderne",
+      "stock": "Lager: varer med et lagerantal markeres automatisk som udsolgt",
+      "events": "Hvornår forudbestilling åbner og lukker for varer, der kræver varsel, ved hvert arrangement, også festivaler og private arrangementer"
+    },
+    "cta": "Upload et foto af dit menukort, og se din side til forudbestilling på under 60 sekunder."
+  },
+  "onlineOrdering": {
+    "intro": "Giv din foodtruck sin egen bestillingsside online. Kunderne bestiller direkte hos dig fra telefonen, uden en app, der skal downloades, og uden en platform imellem.",
+    "pageTitle": "Din bestillingsside",
+    "page": {
+      "menu": "Dit menukort og dine priser",
+      "allergens": "Allergenoplysninger",
+      "deals": "Menuer til priser, du selv sætter",
+      "times": "Afhentningstider",
+      "delivery": "Levering på {plans}",
+      "deliveryAll": "Levering"
+    },
+    "shareTitle": "Del den overalt",
+    "share": {
+      "social": "Dine opslag og din bio på sociale medier",
+      "website": "Din hjemmeside",
+      "qrBranded": "En QR-kode på vognen (almindelig på alle abonnementer; med dit logo på {plans})",
+      "qrAll": "En almindelig QR-kode eller en med dit logo på vognen",
+      "qrPlain": "En QR-kode på vognen",
+      "schedule": "Din kalenderside, der viser kunderne, hvor du holder"
+    },
+    "builtTitle": "Bygget til mobile madforretninger",
+    "built": {
+      "events": "Hvert arrangement har sit eget sted og sine egne tider",
+      "private": "Private arrangementer, hvor kun inviterede kunder kan bestille",
+      "oneScreen": "Bestillinger online og ved vognen på én køkkenskærm",
+      "suits": "Passer til alle slags foodtrucks og madvogne, fra pizza, burgere og kaffe til streetfoodboder og festivalcatering"
+    },
+    "cta": "Upload et foto af dit menukort, og se din bestillingsside på under 60 sekunder."
+  },
+  "kds": {
+    "introApps": "Håndter forudbestillinger online og bestillinger ved vognen samlet på én køkkenskærm (KDS). Den kører i en webbrowser og i apps til iPad og Android.",
+    "introWeb": "Håndter forudbestillinger online og bestillinger ved vognen samlet på én køkkenskærm (KDS). Den kører i en webbrowser.",
+    "screenTitle": "På skærmen",
+    "screen": {
+      "together": "Forudbestillinger online og bestillinger ved vognen samlet",
+      "waiting": "Bestillinger, der venter på at blive lavet",
+      "ready": "Bestillinger, der er klar til udlevering"
+    },
+    "busyTitle": "Bygget til travle vagter",
+    "busy": {
+      "walkUp": "Tilføj bestillinger ved vognen med få tryk",
+      "printing": "Udskriv køkkenbonner fra apps til iPad og Android",
+      "offlineApps": "Slå offlinebeskyttelse til for at sætte onlinebestilling på pause, hvis din forbindelse falder ud; bestillinger ved vognen kan stadig tilføjes i apps til iPad og Android",
+      "offlineWeb": "Slå offlinebeskyttelse til for at sætte onlinebestilling på pause, hvis din forbindelse falder ud",
+      "terminal": "Behold din nuværende kortterminal til betalinger ved vognen: HatchGrab er ikke et kassesystem"
+    },
+    "cta": "Upload et foto af dit menukort, og se din køkkenskærm på under 60 sekunder."
+  }
+}

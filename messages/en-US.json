@@ -1107,22 +1107,62 @@
   },
   "seo": {
     "home": {
-      "description": "Online pre-orders and pickup for food trucks and food carts. Pickup times, kitchen capacity and stock in one place. Try it free."
+      "description": "Online ordering software for food trucks and food carts. Pre-orders, pickup times, kitchen orders and stock in one place. Free trial."
     },
     "features": {
       "description": "Pre-orders, pickup times, kitchen display, stock, allergens, meal deals, delivery and ticket printing for food trucks. Compare every plan.",
       "descriptionNoDelivery": "Pre-orders, pickup times, kitchen display, stock, allergens, meal deals and ticket printing for food trucks. Compare every plan."
     },
     "faq": {
-      "description": "Answers on pricing, fees, equipment, card terminals, delivery and how online pre-orders work for food trucks and food carts.",
-      "descriptionNoDelivery": "Answers on pricing, fees, equipment, card terminals and how online pre-orders work for food trucks and food carts."
+      "description": "Answers on pricing, fees, equipment, card terminals, delivery and how online ordering and pre-orders work for food trucks and food carts.",
+      "descriptionNoDelivery": "Answers on pricing, fees, equipment, card terminals and how online ordering and pre-orders work for food trucks and food carts."
     },
-    "appDescription": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers. Customers order ahead and choose a pickup time. The truck controls kitchen capacity and stock, and runs online and walk-up orders from one screen."
+    "preOrder": {
+      "title": "Food Truck Pre-Order System & Online Pickup | HatchGrab",
+      "description": "Let customers pre-order from your food truck and choose a pickup time. Optional limits match orders to what your kitchen can cook. Free trial."
+    }
   },
   "productInfo": {
-    "does": {
-      "collectionTimes": "Customers choose a pickup time, and you can limit the times offered to what the kitchen can cook"
+    "notTill": "Not a POS system",
+    "who": {
+      "trucks": "Food trucks and food carts serving any kind of food: pizza, burgers, coffee, street food and more"
     },
-    "notTill": "Not a POS or card reader: it works alongside the card terminal the truck already uses"
+    "bestFor": "Best for mobile food businesses that want customers to order ahead and choose a pickup time, with online and walk-up orders on one kitchen screen.",
+    "notFor": "Not for: sit-down restaurants that need table management, or businesses looking for a POS or card reader.",
+    "customers": {
+      "collectionTime": "Choose a pickup time"
+    },
+    "truck": {
+      "capacity": "Optionally limit pickup times to what the kitchen can cook"
+    }
+  },
+  "solutionPages": {
+    "links": {
+      "preOrder": "pre-orders and online pickup"
+    },
+    "preOrder": {
+      "intro": "Offer online ordering for pickup from your food truck. Customers order before they reach the window and choose a pickup time, so they skip the line.",
+      "how": {
+        "choose": "Customers choose their food and a pickup time, with no app to download.",
+        "collect": "Customers pick up at the time they chose."
+      },
+      "control": {
+        "capacity": "An optional limit on how much your kitchen cooks in each time window, so pickup times match what it can cook. For example, a pizza truck can match pickup times to how many pizzas its oven can cook.",
+        "spacing": "How far apart pickup times are"
+      }
+    },
+    "onlineOrdering": {
+      "page": {
+        "times": "Pickup times"
+      },
+      "built": {
+        "suits": "Suits every kind of food truck and food cart, from pizza, burgers and coffee to street food stands and festival caterers"
+      }
+    },
+    "kds": {
+      "busy": {
+        "terminal": "Keep your existing card terminal for walk-up payments: HatchGrab isn’t a POS"
+      }
+    }
   }
 }

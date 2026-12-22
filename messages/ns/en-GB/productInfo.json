@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: product information",
-  "intro": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers.",
   "company": "Company",
   "website": "Website",
-  "doesTitle": "What HatchGrab does",
-  "does": {
-    "preorders": "Online pre-orders from the customer’s phone, with no app to download",
-    "collectionTimes": "Customers choose a collection time, and you can limit the times offered to what the kitchen can cook",
-    "stock": "Stock tracking, with items marked sold out",
-    "kitchenScreenApps": "Kitchen screen for online and walk-up orders together, in a web browser and in the iPad and Android apps",
-    "kitchenScreenWeb": "Kitchen screen for online and walk-up orders together, in a web browser",
-    "schedulePage": "Schedule page showing where the truck trades",
-    "allergens": "Allergen information for each dish",
-    "mealDeals": "Meal deals",
-    "privateEvents": "Private events",
-    "delivery": "Delivery orders",
-    "ticketPrinting": "Kitchen ticket printing in the iPad and Android apps",
-    "whatsapp": "WhatsApp auto-replies",
-    "socialGraphics": "Social media schedule graphics"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Prices ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "no HatchGrab fee on online orders"
   },
   "walkUpFree": "Walk-up orders never carry a HatchGrab fee",
-  "cardFees": "Card processing fees for online orders are charged separately",
+  "cardFees": "Card processing fees apply to online orders",
   "trial": "Free trial, no card needed",
   "notTitle": "What HatchGrab is not",
-  "notTill": "Not a till or card reader: it works alongside the card terminal the truck already uses",
+  "notTill": "Not a till or EPOS system",
   "notMarketplace": "Not a delivery marketplace: customers order directly from the truck",
   "pagesTitle": "Official pages",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Frequently asked questions",
     "comparison": "Food truck ordering systems compared"
   },
-  "lastUpdated": "Last updated: {date}"
+  "lastUpdated": "Last updated: {date}",
+  "whoTitle": "Who HatchGrab is for",
+  "who": {
+    "trucks": "Food trucks and food vans serving any kind of food: pizza, burgers, coffee, street food and more",
+    "markets": "Street food traders and market stalls",
+    "caterers": "Mobile caterers at festivals and events"
+  },
+  "bestFor": "Best for mobile food businesses that want customers to order ahead and choose a collection time, with online and walk-up orders on one kitchen screen.",
+  "notFor": "Not for: sit-down restaurants that need table management, or businesses looking for a till or card reader.",
+  "customersTitle": "What customers can do",
+  "customers": {
+    "menu": "Open the truck’s menu on their phone, with no app to download",
+    "payOnline": "Order and pay online",
+    "collectionTime": "Choose a collection time",
+    "qr": "Order by scanning a QR code at the truck",
+    "allergens": "See allergen information before they order"
+  },
+  "truckTitle": "What the truck can do",
+  "truck": {
+    "kitchenScreenApps": "Manage online pre-orders and walk-up orders together on one kitchen screen, in a web browser or the iPad and Android apps",
+    "kitchenScreenWeb": "Manage online pre-orders and walk-up orders together on one kitchen screen, in a web browser",
+    "capacity": "Optionally limit collection times to what the kitchen can cook",
+    "stock": "Track stock: items with a stock count are marked sold out automatically",
+    "schedule": "Show where it’s trading on a schedule page",
+    "mealDeals": "Create meal deals at prices it sets",
+    "privateEvents": "Set up private events that only invited customers can order from",
+    "offlineApps": "Switch on offline protection to pause online ordering if the connection drops; walk-up orders can still be added in the iPad and Android apps",
+    "offlineWeb": "Switch on offline protection to pause online ordering if the connection drops",
+    "qrBranded": "Use a plain QR code on every plan, or a branded QR code on {plans}",
+    "qrAll": "Use a plain or branded QR code on every plan",
+    "qrPlain": "Use a plain QR code on every plan",
+    "delivery": "Take delivery orders",
+    "printing": "Print kitchen tickets from the iPad and Android apps",
+    "whatsappGraphics": "Use WhatsApp auto-replies and social media schedule graphics",
+    "whatsapp": "Use WhatsApp auto-replies",
+    "graphics": "Use social media schedule graphics"
+  },
+  "cheapest": {
+    "line": "Which plan is cheapest: {bands}.",
+    "first": "{plan} below about {amount} of online orders a month",
+    "middle": "{plan} from about {from} to {to}",
+    "last": "{plan} above about {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a}, and {b}"
+  },
+  "notCardReader": "Not a card reader: it works alongside the card terminal the truck already uses"
 }

@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Sistema de pedidos anticipados para food trucks",
+    "onlineOrdering": "Pedidos online para food trucks",
+    "kds": "Pantalla de cocina (KDS) para food trucks"
+  },
+  "links": {
+    "preOrder": "pedidos anticipados y click and collect",
+    "onlineOrdering": "tu propia página de pedidos online",
+    "kds": "pantalla de cocina (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Sin cuota mensual con {plan} ({fee} en pedidos online).",
+    "from": "Desde {price} al mes con {plan}.",
+    "cardFees": "Los pedidos online tienen comisiones por el procesamiento de pagos con tarjeta."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Ofrece click and collect en tu food truck. Los clientes piden antes de llegar a la ventanilla y eligen una hora de recogida, así que se ahorran la cola.",
+    "howTitle": "Cómo funciona",
+    "how": {
+      "share": "Comparte tu enlace de pedidos o tu código QR en redes sociales, en tu web o en el food truck.",
+      "choose": "Los clientes eligen su comida y una hora de recogida, sin descargar ninguna app.",
+      "screen": "El pedido aparece en tu pantalla de cocina junto a tus pedidos en ventanilla.",
+      "collect": "Los clientes recogen el pedido a la hora que eligieron."
+    },
+    "controlTitle": "Qué controlas tú",
+    "control": {
+      "capacity": "Un límite opcional de lo que cocina tu cocina en cada franja horaria, para que las horas de recogida se ajusten a lo que puede preparar. Por ejemplo, un food truck de pizzas puede ajustar las horas de recogida a las pizzas que puede hacer su horno.",
+      "spacing": "Cada cuánto tiempo hay una hora de recogida",
+      "stock": "El stock: los productos con stock se marcan como agotados automáticamente",
+      "events": "Cuándo se abren y se cierran los pedidos anticipados de los productos que necesitan antelación, en cada evento, festivales y eventos privados incluidos"
+    },
+    "cta": "Sube una foto de tu carta y mira tu página de pedidos anticipados en menos de 60 segundos."
+  },
+  "onlineOrdering": {
+    "intro": "Dale a tu food truck su propia página de pedidos online. Los clientes te piden directamente desde el móvil, sin descargar ninguna app y sin plataformas de por medio.",
+    "pageTitle": "Tu página de pedidos",
+    "page": {
+      "menu": "Tu carta y tus precios",
+      "allergens": "Información de alérgenos",
+      "deals": "Menús a los precios que tú decidas",
+      "times": "Horas de recogida",
+      "delivery": "Reparto a domicilio en {plans}",
+      "deliveryAll": "Reparto a domicilio"
+    },
+    "shareTitle": "Compártela en cualquier sitio",
+    "share": {
+      "social": "Tus publicaciones y tu bio en redes sociales",
+      "website": "Tu web",
+      "qrBranded": "Un código QR en el food truck (sencillo en todos los planes; con tu marca en {plans})",
+      "qrAll": "Un código QR sencillo o con tu marca en el food truck",
+      "qrPlain": "Un código QR en el food truck",
+      "schedule": "Tu página de agenda, que muestra a los clientes dónde vas a vender"
+    },
+    "builtTitle": "Pensada para negocios de comida sobre ruedas",
+    "built": {
+      "events": "Cada evento tiene su propio lugar y su horario",
+      "private": "Eventos privados en los que solo pueden pedir los clientes invitados",
+      "oneScreen": "Pedidos online y en ventanilla en una sola pantalla de cocina",
+      "suits": "Sirve para cualquier food truck o furgoneta de comida, desde pizza, hamburguesas y café hasta puestos de street food y catering para festivales"
+    },
+    "cta": "Sube una foto de tu carta y mira tu página de pedidos en menos de 60 segundos."
+  },
+  "kds": {
+    "introApps": "Gestiona juntos los pedidos anticipados online y los pedidos en ventanilla en una sola pantalla de cocina (KDS). Funciona en el navegador y en las apps para iPad y Android.",
+    "introWeb": "Gestiona juntos los pedidos anticipados online y los pedidos en ventanilla en una sola pantalla de cocina (KDS). Funciona en el navegador.",
+    "screenTitle": "En la pantalla",
+    "screen": {
+      "together": "Pedidos anticipados online y pedidos en ventanilla juntos",
+      "waiting": "Pedidos pendientes de preparar",
+      "ready": "Pedidos listos para entregar"
+    },
+    "busyTitle": "Pensada para los momentos de más trabajo",
+    "busy": {
+      "walkUp": "Añade pedidos en ventanilla con unos pocos toques",
+      "printing": "Imprime comandas desde las apps para iPad y Android",
+      "offlineApps": "Activa la protección sin conexión para pausar los pedidos online si se te cae la conexión; puedes seguir añadiendo pedidos en ventanilla en las apps para iPad y Android",
+      "offlineWeb": "Activa la protección sin conexión para pausar los pedidos online si se te cae la conexión",
+      "terminal": "Sigue usando tu datáfono para cobrar en ventanilla: HatchGrab no es un TPV"
+    },
+    "cta": "Sube una foto de tu carta y mira tu pantalla de cocina en menos de 60 segundos."
+  }
+}

@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "Olemas on ka iPadi ja Androidi rakendus, mis võtab kohapealseid tellimusi vastu ka siis, kui levi kaob.",
       "appsOffline": "iPadi ja Androidi rakendus võtab kohapealseid tellimusi vastu ka ilma levita ja saadab need, kui oled taas võrgus; veebitöölaud vajab ühendust.",
-      "webOffline": "Veebitöölaud vajab uute tellimuste näitamiseks ühendust."
+      "webOffline": "Veebitöölaud vajab uute tellimuste näitamiseks ühendust.",
+      "terminalBrands": "Kasuta kohapealsete maksete jaoks edasi oma praegust makseterminali, näiteks {brands}.",
+      "terminalNoBrands": "Kasuta kohapealsete maksete jaoks edasi oma praegust makseterminali."
     }
   },
   "paperwork": {
@@ -8067,7 +8069,7 @@
   "seo": {
     "home": {
       "title": "Toiduauto tellimissüsteem ja ettetellimused | HatchGrab",
-      "description": "Veebis ettetellimused ja kättesaamine toiduautodele ja tänavatoidu müüjatele. Kättesaamise ajad, köögi võimsus ja laoseis ühes kohas. Proovi tasuta."
+      "description": "Veebitellimuste tarkvara toiduautodele ja tänavatoidu müüjatele. Ettetellimused, kättesaamise ajad, köögi tellimused ja laoseis ühes kohas. Proovi tasuta."
     },
     "features": {
       "title": "Funktsioonid ja paketid toiduautodele | HatchGrab {country}",
@@ -8076,10 +8078,10 @@
       "descriptionNoDelivery": "Ettetellimused, kättesaamise ajad, köögiekraan, laoseis, allergeenid, komplektid ja köögitšekkide printimine toiduautodele. Võrdle kõiki pakette."
     },
     "faq": {
-      "title": "Toiduauto tellimissüsteem: KKK | HatchGrab {country}",
-      "titleNoCountry": "Toiduauto tellimissüsteem: KKK | HatchGrab",
-      "description": "Vastused hindade, tasude, seadmete, makseterminalide, kojuveo ja veebi ettetellimuste toimimise kohta toiduautodele ja tänavatoidu müüjatele.",
-      "descriptionNoDelivery": "Vastused hindade, tasude, seadmete, makseterminalide ja veebi ettetellimuste toimimise kohta toiduautodele ja tänavatoidu müüjatele."
+      "title": "Toiduauto tellimistarkvara: KKK | HatchGrab {country}",
+      "titleNoCountry": "Toiduauto tellimistarkvara: KKK | HatchGrab",
+      "description": "Vastused hindade, tasude, seadmete, makseterminalide, kojuveo ning veebi- ja ettetellimuste toimimise kohta toiduautodele ja tänavatoidu müüjatele.",
+      "descriptionNoDelivery": "Vastused hindade, tasude, seadmete, makseterminalide ning veebi- ja ettetellimuste toimimise kohta toiduautodele ja tänavatoidu müüjatele."
     },
     "comparison": {
       "title": "Toiduauto tellimissüsteemide võrdlus ({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab on toiduautodele ja mobiilsele toitlustusele loodud veebitellimuste ja köögihalduse tarkvara. Funktsioonid, paketid ja hinnad ({country}).",
       "descriptionNoCountry": "HatchGrab on toiduautodele ja mobiilsele toitlustusele loodud veebitellimuste ja köögihalduse tarkvara. Funktsioonid, paketid ja hinnad."
     },
-    "appDescription": "HatchGrab on toiduautodele ja mobiilsele toitlustusele loodud veebitellimuste ja köögihalduse tarkvara. Kliendid tellivad ette ja valivad kättesaamise aja. Toiduauto juhib köögi võimsust ja laoseisu ning haldab veebi- ja kohapealseid tellimusi ühelt ekraanilt.",
-    "productInfoLink": "HatchGrabi tooteinfo: funktsioonid, hinnad ja ettevõtte andmed"
+    "appDescription": "HatchGrab on veebitellimuste ja köögihalduse tarkvara toiduautodele ja mobiilsele toitlustusele. Kliendid tellivad oma telefonist ette ning ettevõtjad haldavad veebi ettetellimusi ja kohapealseid tellimusi koos ühel köögiekraanil.",
+    "productInfoLink": "HatchGrabi tooteinfo: funktsioonid, hinnad ja ettevõtte andmed",
+    "preOrder": {
+      "title": "Toiduauto ettetellimissüsteem ja kättesaamine | HatchGrab",
+      "titleShort": "Toiduauto ettetellimissüsteem | HatchGrab",
+      "description": "Lase klientidel oma toiduautost ette tellida ja kättesaamise aeg valida. Valikulised piirangud sobitavad tellimused köögi võimsusega. Proovi tasuta."
+    },
+    "onlineOrdering": {
+      "title": "Veebitellimused toiduautodele | HatchGrab {country}",
+      "titleNoCountry": "Veebitellimused toiduautodele | HatchGrab",
+      "description": "Anna oma toiduautole oma veebitellimuste leht. Kliendid tellivad otse telefonist ilma rakenduseta, lingi või QR-koodi kaudu. Proovi tasuta."
+    },
+    "kds": {
+      "title": "Toiduauto köögiekraan (KDS) | HatchGrab {country}",
+      "titleNoCountry": "Toiduauto köögiekraan (KDS) | HatchGrab",
+      "description": "Üks köögiekraan veebi ettetellimustele ja kohapealsetele tellimustele, brauseris või iPadi ja Androidi rakendustes. Loodud toiduautodele. Proovi tasuta.",
+      "descriptionWeb": "Üks köögiekraan veebi ettetellimustele ja kohapealsetele tellimustele, igas veebibrauseris. Loodud toiduautodele. Proovi tasuta."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: tooteinfo",
-    "intro": "HatchGrab on toiduautodele ja mobiilsele toitlustusele loodud veebitellimuste ja köögihalduse tarkvara.",
     "company": "Ettevõte",
     "website": "Veebileht",
-    "doesTitle": "Mida HatchGrab teeb",
-    "does": {
-      "preorders": "Veebis ettetellimused kliendi telefonist, ilma rakendust alla laadimata",
-      "collectionTimes": "Kliendid valivad kättesaamise aja ja sa saad pakutavad ajad piirata sellega, mida köök jõuab valmistada",
-      "stock": "Laoseisu jälgimine ja otsa saanud toodete märkimine",
-      "kitchenScreenApps": "Köögiekraan veebi- ja kohapealsetele tellimustele koos, veebibrauseris ning iPadi ja Androidi rakendustes",
-      "kitchenScreenWeb": "Köögiekraan veebi- ja kohapealsetele tellimustele koos, veebibrauseris",
-      "schedulePage": "Ajakava leht, mis näitab, kus toiduauto müüb",
-      "allergens": "Allergeeniteave iga roa kohta",
-      "mealDeals": "Komplektid",
-      "privateEvents": "Eraüritused",
-      "delivery": "Kojuveo tellimused",
-      "ticketPrinting": "Köögitšekkide printimine iPadi ja Androidi rakendustes",
-      "whatsapp": "WhatsAppi automaatvastused",
-      "socialGraphics": "Ajakavagraafika sotsiaalmeediasse"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Hinnad ({country})",
     "price": {
@@ -8129,10 +8130,10 @@
       "noFee": "HatchGrabi tasu veebitellimustelt pole"
     },
     "walkUpFree": "Kohapealsetelt tellimustelt ei võta HatchGrab kunagi tasu",
-    "cardFees": "Veebitellimuste kaardimaksete tasud arvestatakse eraldi",
+    "cardFees": "Veebitellimustele lisanduvad kaardimaksete tasud",
     "trial": "Tasuta prooviperiood, pangakaarti pole vaja",
     "notTitle": "Mis HatchGrab ei ole",
-    "notTill": "Ei ole kassasüsteem ega kaardilugeja: töötab koos makseterminaliga, mida toiduauto juba kasutab",
+    "notTill": "Ei ole kassasüsteem",
     "notMarketplace": "Ei ole kojuveoplatvorm: kliendid tellivad otse toiduautolt",
     "pagesTitle": "Ametlikud lehed",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Korduma kippuvad küsimused",
       "comparison": "Toiduauto tellimissüsteemide võrdlus"
     },
-    "lastUpdated": "Viimati uuendatud: {date}"
+    "lastUpdated": "Viimati uuendatud: {date}",
+    "whoTitle": "Kellele HatchGrab on mõeldud",
+    "who": {
+      "trucks": "Toiduautod ja toidukärud, mis pakuvad igasugust toitu: pitsat, burgereid, kohvi, tänavatoitu ja muud",
+      "markets": "Tänavatoidu müüjad ja turuletid",
+      "caterers": "Mobiilsed toitlustajad festivalidel ja üritustel"
+    },
+    "bestFor": "Sobib kõige paremini mobiilsetele toiduettevõtetele, kes soovivad, et kliendid tellivad ette ja valivad kättesaamise aja, ning et veebi- ja kohapealsed tellimused oleksid ühel köögiekraanil.",
+    "notFor": "Ei sobi: lauateenindusega restoranidele, mis vajavad laudade haldust, ega ettevõtetele, kes otsivad kassasüsteemi või kaardilugejat.",
+    "customersTitle": "Mida kliendid saavad teha",
+    "customers": {
+      "menu": "Avada toiduauto menüü oma telefonis, ilma rakendust alla laadimata",
+      "payOnline": "Tellida ja maksta veebis",
+      "collectionTime": "Valida kättesaamise aja",
+      "qr": "Tellida, skannides toiduauto juures QR-koodi",
+      "allergens": "Näha enne tellimist allergeeniteavet"
+    },
+    "truckTitle": "Mida toiduauto saab teha",
+    "truck": {
+      "kitchenScreenApps": "Hallata veebi ettetellimusi ja kohapealseid tellimusi koos ühel köögiekraanil, veebibrauseris või iPadi ja Androidi rakendustes",
+      "kitchenScreenWeb": "Hallata veebi ettetellimusi ja kohapealseid tellimusi koos ühel köögiekraanil, veebibrauseris",
+      "capacity": "Soovi korral piirata kättesaamise aegu sellega, mida köök jõuab valmistada",
+      "stock": "Jälgida laoseisu: laokogusega tooted märgitakse automaatselt läbimüüduks",
+      "schedule": "Näidata ajakava lehel, kus ta müüb",
+      "mealDeals": "Luua komplekte enda määratud hindadega",
+      "privateEvents": "Luua eraüritusi, kus saavad tellida ainult kutsutud kliendid",
+      "offlineApps": "Lülitada sisse võrguühenduseta kaitse, et veebitellimused peatuksid, kui ühendus katkeb; kohapealseid tellimusi saab endiselt lisada iPadi ja Androidi rakendustes",
+      "offlineWeb": "Lülitada sisse võrguühenduseta kaitse, et veebitellimused peatuksid, kui ühendus katkeb",
+      "qrBranded": "Kasutada igas paketis tavalist QR-koodi või oma logoga QR-koodi ({plans})",
+      "qrAll": "Kasutada igas paketis tavalist või oma logoga QR-koodi",
+      "qrPlain": "Kasutada igas paketis tavalist QR-koodi",
+      "delivery": "Võtta vastu kojuveo tellimusi",
+      "printing": "Printida köögitšekke iPadi ja Androidi rakendustest",
+      "whatsappGraphics": "Kasutada WhatsAppi automaatvastuseid ja ajakavagraafikat sotsiaalmeedia jaoks",
+      "whatsapp": "Kasutada WhatsAppi automaatvastuseid",
+      "graphics": "Kasutada ajakavagraafikat sotsiaalmeedia jaoks"
+    },
+    "cheapest": {
+      "line": "Kõige soodsam pakett: {bands}.",
+      "first": "{plan}, kui veebitellimusi on kuus alla umbes {amount}",
+      "middle": "{plan} umbes {from} kuni {to}",
+      "last": "{plan} üle umbes {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} ja {b}"
+    },
+    "notCardReader": "Ei ole kaardilugeja: töötab koos makseterminaliga, mida toiduauto juba kasutab"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Toiduauto ettetellimissüsteem",
+      "onlineOrdering": "Veebitellimused toiduautodele",
+      "kds": "Toiduauto köögiekraan"
+    },
+    "links": {
+      "preOrder": "ettetellimused ja kättesaamine",
+      "onlineOrdering": "sinu oma veebitellimuste leht",
+      "kds": "köögiekraan (KDS)"
+    },
+    "pricing": {
+      "noMonthly": "Paketiga {plan} kuutasu pole ({fee} veebitellimustelt).",
+      "from": "Alates {price} kuus paketiga {plan}.",
+      "cardFees": "Veebitellimustele lisanduvad kaardimaksete tasud."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Paku oma toiduautost ettetellimist ja kättesaamist. Kliendid tellivad enne, kui nad luugini jõuavad, ja valivad kättesaamise aja, nii et nad ei pea järjekorras seisma.",
+      "howTitle": "Kuidas see toimib",
+      "how": {
+        "share": "Jaga oma tellimislinki või QR-koodi sotsiaalmeedias, oma veebilehel või toiduauto juures.",
+        "choose": "Kliendid valivad toidu ja kättesaamise aja, ilma rakendust alla laadimata.",
+        "screen": "Tellimus ilmub sinu köögiekraanile koos kohapealsete tellimustega.",
+        "collect": "Kliendid tulevad tellimusele järele valitud ajal."
+      },
+      "controlTitle": "Mida sina määrad",
+      "control": {
+        "capacity": "Valikuline piirang sellele, kui palju sinu köök igas ajavahemikus valmistab, et kättesaamise ajad vastaksid sellele, mida see jõuab. Näiteks pitsaauto saab sobitada kättesaamise ajad sellega, mitu pitsat tema ahi jõuab küpsetada.",
+        "spacing": "Kui tihedalt kättesaamise ajad üksteisele järgnevad",
+        "stock": "Laoseis: laokogusega tooted märgitakse automaatselt läbimüüduks",
+        "events": "Millal ettetellimused avanevad ja sulguvad toodetele, mis vajavad ette teatamist, igal üritusel, sh festivalidel ja eraüritustel"
+      },
+      "cta": "Laadi üles foto oma menüüst ja näe oma ettetellimuste lehte vähem kui 60 sekundiga."
+    },
+    "onlineOrdering": {
+      "intro": "Anna oma toiduautole oma veebitellimuste leht. Kliendid tellivad otse sinult oma telefonis, ilma rakendust alla laadimata ja ilma vahendusplatvormita.",
+      "pageTitle": "Sinu tellimisleht",
+      "page": {
+        "menu": "Sinu menüü ja hinnad",
+        "allergens": "Allergeeniteave",
+        "deals": "Komplektid sinu määratud hindadega",
+        "times": "Kättesaamise ajad",
+        "delivery": "Kojuvedu ({plans})",
+        "deliveryAll": "Kojuvedu"
+      },
+      "shareTitle": "Jaga seda kõikjal",
+      "share": {
+        "social": "Sinu sotsiaalmeedia postitused ja profiilitutvustus",
+        "website": "Sinu veebileht",
+        "qrBranded": "QR-kood toiduautol (tavaline igas paketis; oma logoga: {plans})",
+        "qrAll": "Tavaline või oma logoga QR-kood toiduautol",
+        "qrPlain": "QR-kood toiduautol",
+        "schedule": "Sinu ajakava leht, mis näitab klientidele, kus sa müüd"
+      },
+      "builtTitle": "Loodud mobiilsetele toiduettevõtetele",
+      "built": {
+        "events": "Igal üritusel on oma koht ja ajad",
+        "private": "Eraüritused, kus saavad tellida ainult kutsutud kliendid",
+        "oneScreen": "Veebi- ja kohapealsed tellimused ühel köögiekraanil",
+        "suits": "Sobib igat tüüpi toiduautole ja -kärule, alates pitsast, burgeritest ja kohvist kuni tänavatoidu lettide ja festivalitoitlustajateni"
+      },
+      "cta": "Laadi üles foto oma menüüst ja näe oma tellimislehte vähem kui 60 sekundiga."
+    },
+    "kds": {
+      "introApps": "Halda veebi ettetellimusi ja kohapealseid tellimusi koos ühel köögiekraanil (KDS). See töötab veebibrauseris ning iPadi ja Androidi rakendustes.",
+      "introWeb": "Halda veebi ettetellimusi ja kohapealseid tellimusi koos ühel köögiekraanil (KDS). See töötab veebibrauseris.",
+      "screenTitle": "Ekraanil",
+      "screen": {
+        "together": "Veebi ettetellimused ja kohapealsed tellimused koos",
+        "waiting": "Valmistamist ootavad tellimused",
+        "ready": "Üleandmiseks valmis tellimused"
+      },
+      "busyTitle": "Loodud kiireks teeninduseks",
+      "busy": {
+        "walkUp": "Lisa kohapealseid tellimusi mõne puudutusega",
+        "printing": "Prindi köögitšekke iPadi ja Androidi rakendustest",
+        "offlineApps": "Lülita sisse võrguühenduseta kaitse, et veebitellimused peatuksid, kui ühendus katkeb; kohapealseid tellimusi saab endiselt lisada iPadi ja Androidi rakendustes",
+        "offlineWeb": "Lülita sisse võrguühenduseta kaitse, et veebitellimused peatuksid, kui ühendus katkeb",
+        "terminal": "Kasuta kohapealsete maksete jaoks edasi oma praegust makseterminali: HatchGrab ei ole kassasüsteem"
+      },
+      "cta": "Laadi üles foto oma menüüst ja näe oma köögiekraani vähem kui 60 sekundiga."
+    }
   }
 }

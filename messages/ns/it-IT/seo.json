@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "Ordini online e preordini per food truck | HatchGrab",
-    "description": "Preordini online e click and collect per food truck e street food. Orari di ritiro, capacità della cucina e scorte in un unico posto. Provalo gratis."
+    "title": "Sistema di ordini e preordini per food truck | HatchGrab",
+    "description": "Software per ordini online per food truck e street food. Preordini, orari di ritiro, ordini in cucina e scorte in un unico posto. Provalo gratis."
   },
   "features": {
     "title": "Funzioni e piani per food truck | HatchGrab {country}",
@@ -12,8 +12,8 @@
   "faq": {
     "title": "FAQ sistema di ordini per food truck | HatchGrab {country}",
     "titleNoCountry": "FAQ sistema di ordini per food truck | HatchGrab",
-    "description": "Risposte su prezzi, commissioni, attrezzatura, POS, consegna e come funzionano i preordini online per food truck e street food.",
-    "descriptionNoDelivery": "Risposte su prezzi, commissioni, attrezzatura, POS e come funzionano i preordini online per food truck e street food."
+    "description": "Risposte su prezzi, commissioni, attrezzatura, POS, consegna e come funzionano gli ordini online e i preordini per food truck e street food.",
+    "descriptionNoDelivery": "Risposte su prezzi, commissioni, attrezzatura, POS e come funzionano gli ordini online e i preordini per food truck e street food."
   },
   "comparison": {
     "title": "Confronto sistemi di ordini food truck ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab è un software di ordini online e gestione della cucina per food truck e ristorazione ambulante. Funzioni, piani e prezzi ({country}).",
     "descriptionNoCountry": "HatchGrab è un software di ordini online e gestione della cucina pensato per food truck e ristorazione ambulante. Funzioni, piani e prezzi."
   },
-  "appDescription": "HatchGrab è un software di ordini online e gestione della cucina pensato per food truck e ristorazione ambulante. I clienti ordinano in anticipo e scelgono un orario di ritiro. Il food truck controlla la capacità della cucina e le scorte, e gestisce gli ordini online e al banco da un unico schermo.",
-  "productInfoLink": "Informazioni sul prodotto HatchGrab: funzioni, prezzi e dati dell’azienda"
+  "appDescription": "HatchGrab è un software di ordini online e gestione della cucina per food truck e ristorazione ambulante. I clienti ordinano in anticipo dal telefono, mentre chi gestisce il food truck segue insieme preordini online e ordini al banco su un unico monitor cucina.",
+  "productInfoLink": "Informazioni sul prodotto HatchGrab: funzioni, prezzi e dati dell’azienda",
+  "preOrder": {
+    "title": "Preordini e click and collect per food truck | HatchGrab",
+    "titleShort": "Sistema di preordini per food truck | HatchGrab",
+    "description": "I clienti preordinano dal tuo food truck e scelgono un orario di ritiro. Limiti opzionali in base a quanto la cucina riesce a preparare. Provalo gratis."
+  },
+  "onlineOrdering": {
+    "title": "Ordini online per food truck | HatchGrab {country}",
+    "titleNoCountry": "Ordini online per food truck | HatchGrab",
+    "description": "Dai al tuo food truck la sua pagina per gli ordini online. I clienti ordinano dal telefono senza app, tramite link o QR code. Provalo gratis."
+  },
+  "kds": {
+    "title": "Monitor cucina (KDS) per food truck | HatchGrab {country}",
+    "titleNoCountry": "Monitor cucina (KDS) per food truck | HatchGrab",
+    "description": "Monitor cucina per food truck: preordini online e ordini al banco su un unico schermo, nel browser o nelle app per iPad e Android. Provalo gratis.",
+    "descriptionWeb": "Monitor cucina per food truck: preordini online e ordini al banco su un unico schermo, in qualsiasi browser. Provalo gratis."
+  }
 }

@@ -21,7 +21,10 @@ import '@/lib/i18n/catalog/landing'
 import type { PlanCatalog } from '@/lib/plans'
 import { offerPlans, offerTrialMonths, offerFallback, type OfferPlan } from '@/lib/plan-offer'
 import { formatAmount, formatWholeAmount, pctLabel } from '@/lib/money-format'
-import { HATCHGRAB_ORIGIN, MARKETING_COUNTRY, countryPagePath } from '@/lib/marketing-country'
+import { HATCHGRAB_ORIGIN, MARKETING_COUNTRY, countryPagePath, type MarketingPage } from '@/lib/marketing-country'
+import { appDescriptionOf } from '@/lib/seo-meta'   // seo-wording-2: the standard definition
+import { SOLUTION_PAGES, SOLUTION_KEY } from '@/lib/solution-pages'
+import '@/lib/i18n/catalog/solutionPages'
 import { TERMS_PATH, PRIVACY_PATH } from '@/lib/legal'
 import { BRANDS } from '@/lib/brand'
 import { COMPANY } from '@/lib/company'
@@ -50,11 +53,14 @@ function cardSentence(c: CountrySettings): string {
  *  as the UK page shows it, or nothing. */
 export function llmsText(countries: CountrySettings[], catalog: PlanCatalog, comparisons: LlmsComparison[] = [], faq: PublicFaq | null = null): string {
   const name = BRANDS.HATCHGRAB.name
-  const url = (cc: string, page: 'landing' | 'features' | 'compare' | 'faq' | 'product-information') => HATCHGRAB_ORIGIN + (countryPagePath(cc, page) ?? '')
+  const url = (cc: string, page: MarketingPage) => HATCHGRAB_ORIGIN + (countryPagePath(cc, page) ?? '')
+  const solutionT = translatorFor('en-GB', 'solutionPages')   // seo-wording-2: the three search pages' names, in English like every line here
   const months = offerTrialMonths(catalog)
   const L: string[] = []
   L.push(`# ${name}`, '')
-  L.push(`> ${name} is online ordering, pre-orders and a kitchen screen for food trucks and mobile catering: customers order ahead and choose a collection time, and the truck sees every order on one screen.`, '')
+  // seo-wording-2 (22 December 2026): the standard definition (seo.appDescription — the same words as the product information page and
+  // the SoftwareApplication JSON-LD), in UK English, the master.
+  L.push(`> ${appDescriptionOf('en-GB')}`, '')
   L.push('## Who it is for', '')
   L.push(`Food truck and mobile catering operators. Available in: ${countries.map(c => c.name).join(', ')}.`, '')
 
@@ -129,6 +135,7 @@ export function llmsText(countries: CountrySettings[], catalog: PlanCatalog, com
   for (const c of countries) {
     L.push(`- ${c.name} — features and plans compared: ${url(c.countryCode, 'features')}`)
     L.push(`- ${c.name} — product information (features, prices, company): ${url(c.countryCode, 'product-information')}`)   // seo-wording
+    for (const p of SOLUTION_PAGES) L.push(`- ${c.name} — ${solutionT(`names.${SOLUTION_KEY[p]}`).toLowerCase()}: ${url(c.countryCode, p)}`)   // seo-wording-2
     L.push(`- ${c.name} — cost calculator: ${url(c.countryCode, 'compare')}`)
   }
   L.push(`- Terms: ${HATCHGRAB_ORIGIN}${TERMS_PATH}`)

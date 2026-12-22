@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "Həmçinin iPad və Android tətbiqi var: siqnal itəndə də yerində sifarişləri qəbul etməyə davam edir.",
       "appsOffline": "iPad və Android tətbiqi siqnal olmadan da yerində sifarişləri qəbul edir və internet bərpa olunanda onları göndərir; veb sifarişlər paneli üçün internet bağlantısı lazımdır.",
-      "webOffline": "Yeni sifarişləri göstərmək üçün veb sifarişlər panelinə internet bağlantısı lazımdır."
+      "webOffline": "Yeni sifarişləri göstərmək üçün veb sifarişlər panelinə internet bağlantısı lazımdır.",
+      "terminalBrands": "Yerində ödənişlər üçün mövcud POS-terminalınızdan (məsələn, {brands}) istifadə etməyə davam edin.",
+      "terminalNoBrands": "Yerində ödənişlər üçün mövcud POS-terminalınızdan istifadə etməyə davam edin."
     }
   },
   "paperwork": {
@@ -8066,8 +8068,8 @@
   },
   "seo": {
     "home": {
-      "title": "Food truck üçün onlayn sifariş sistemi | HatchGrab",
-      "description": "Food truck və küçə yeməyi satışı üçün onlayn əvvəlcədən sifariş və yerində götürmə. Götürmə vaxtları, mətbəx tutumu və stok bir yerdə. Pulsuz sınayın."
+      "title": "Food truck üçün onlayn və əvvəlcədən sifariş | HatchGrab",
+      "description": "Food truck və küçə yeməyi satışı üçün onlayn sifariş proqramı. Əvvəlcədən sifariş, götürmə vaxtları, mətbəx sifarişləri və stok bir yerdə. Pulsuz sınayın."
     },
     "features": {
       "title": "Food truck: funksiyalar və planlar | HatchGrab {country}",
@@ -8076,10 +8078,10 @@
       "descriptionNoDelivery": "Food truck üçün əvvəlcədən sifariş, götürmə vaxtları, mətbəx ekranı, stok, allergenlər, kombo menyular və çek çapı. Bütün planları müqayisə edin."
     },
     "faq": {
-      "title": "Food truck sifarişləri: sual-cavab | HatchGrab {country}",
-      "titleNoCountry": "Food truck sifarişləri: sual-cavab | HatchGrab",
-      "description": "Food truck və küçə yeməyi satıcıları üçün qiymətlər, haqlar, avadanlıq, POS-terminallar, çatdırılma və onlayn əvvəlcədən sifarişin necə işlədiyi barədə.",
-      "descriptionNoDelivery": "Food truck və küçə yeməyi satıcıları üçün qiymətlər, haqlar, avadanlıq, POS-terminallar və onlayn əvvəlcədən sifarişin necə işlədiyi barədə cavablar."
+      "title": "Food truck sifariş proqramı: sual-cavab | HatchGrab {country}",
+      "titleNoCountry": "Food truck sifariş proqramı: sual-cavab | HatchGrab",
+      "description": "Food truck və küçə yeməyi satıcıları üçün qiymətlər, haqlar, avadanlıq, POS-terminallar, çatdırılma, onlayn və əvvəlcədən sifariş barədə cavablar.",
+      "descriptionNoDelivery": "Food truck və küçə yeməyi satıcıları üçün qiymətlər, haqlar, avadanlıq, POS-terminallar, onlayn və əvvəlcədən sifarişin necə işlədiyi barədə cavablar."
     },
     "comparison": {
       "title": "Food truck sifariş sistemləri ({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab food truck və səyyar ketrinq üçün hazırlanmış onlayn sifariş və mətbəx idarəetmə proqramıdır. Funksiyalar, planlar və qiymətlər ({country}).",
       "descriptionNoCountry": "HatchGrab food truck və səyyar ketrinq üçün hazırlanmış onlayn sifariş və mətbəx idarəetmə proqramıdır. Funksiyalar, planlar və qiymətlər."
     },
-    "appDescription": "HatchGrab food truck və səyyar ketrinq üçün hazırlanmış onlayn sifariş və mətbəx idarəetmə proqramıdır. Müştərilər əvvəlcədən sifariş verir və götürmə vaxtını seçir. Food truck mətbəx tutumuna və stoka nəzarət edir, onlayn və yerində sifarişləri bir ekrandan idarə edir.",
-    "productInfoLink": "HatchGrab məhsul məlumatı: funksiyalar, qiymətlər və şirkət məlumatları"
+    "appDescription": "HatchGrab food truck və səyyar ketrinq üçün onlayn sifariş və mətbəx idarəetmə proqramıdır. Müştərilər telefonlarından əvvəlcədən sifariş verir, sahibkarlar isə onlayn əvvəlcədən sifarişləri və yerində sifarişləri bir mətbəx ekranında birlikdə idarə edir.",
+    "productInfoLink": "HatchGrab məhsul məlumatı: funksiyalar, qiymətlər və şirkət məlumatları",
+    "preOrder": {
+      "title": "Food truck üçün əvvəlcədən sifariş və götürmə | HatchGrab",
+      "titleShort": "Food truck əvvəlcədən sifariş sistemi | HatchGrab",
+      "description": "Müştərilər food truck-ınızdan əvvəlcədən sifariş verib götürmə vaxtını seçsin. İstəyə görə limitlər sifarişləri mətbəxə uyğunlaşdırır. Pulsuz sınayın."
+    },
+    "onlineOrdering": {
+      "title": "Food truck üçün onlayn sifariş | HatchGrab {country}",
+      "titleNoCountry": "Food truck üçün onlayn sifariş | HatchGrab",
+      "description": "Food truck-ınıza öz onlayn sifariş səhifəsini verin. Müştərilər tətbiqsiz, link və ya QR kodla birbaşa telefondan sifariş verir. Pulsuz sınayın."
+    },
+    "kds": {
+      "title": "Food truck üçün mətbəx ekranı (KDS) | HatchGrab {country}",
+      "titleNoCountry": "Food truck üçün mətbəx ekranı (KDS) | HatchGrab",
+      "description": "Onlayn əvvəlcədən və yerində sifarişlər üçün bir mətbəx ekranı — veb-brauzerdə və ya iPad və Android tətbiqlərində. Food truck üçün. Pulsuz sınayın.",
+      "descriptionWeb": "Onlayn əvvəlcədən və yerində sifarişlər üçün bir mətbəx ekranı — istənilən veb-brauzerdə. Food truck üçün. Pulsuz sınayın."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: məhsul məlumatı",
-    "intro": "HatchGrab food truck və səyyar ketrinq üçün hazırlanmış onlayn sifariş və mətbəx idarəetmə proqramıdır.",
     "company": "Şirkət",
     "website": "Veb-sayt",
-    "doesTitle": "HatchGrab nə edir",
-    "does": {
-      "preorders": "Müştərinin telefonundan onlayn əvvəlcədən sifariş, tətbiq yükləməyə ehtiyac yoxdur",
-      "collectionTimes": "Müştərilər götürmə vaxtını seçir, siz isə təklif olunan vaxtları mətbəxin hazırlaya biləcəyi qədərlə məhdudlaşdıra bilərsiniz",
-      "stock": "Stokun izlənməsi, bitmiş məhsullar “satılıb qurtarıb” kimi qeyd olunur",
-      "kitchenScreenApps": "Onlayn və yerində sifarişlər üçün ortaq mətbəx ekranı — veb-brauzerdə, həmçinin iPad və Android tətbiqlərində",
-      "kitchenScreenWeb": "Onlayn və yerində sifarişlər üçün ortaq mətbəx ekranı — veb-brauzerdə",
-      "schedulePage": "Food truck-ın harada satış etdiyini göstərən cədvəl səhifəsi",
-      "allergens": "Hər yemək üçün allergen məlumatı",
-      "mealDeals": "Kombo menyular",
-      "privateEvents": "Özəl tədbirlər",
-      "delivery": "Çatdırılma sifarişləri",
-      "ticketPrinting": "iPad və Android tətbiqlərində mətbəx çeklərinin çapı",
-      "whatsapp": "WhatsApp-da avtomatik cavablar",
-      "socialGraphics": "Sosial media üçün cədvəl qrafikaları"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Qiymətlər ({country})",
     "price": {
@@ -8129,10 +8130,10 @@
       "noFee": "onlayn sifarişlərdə HatchGrab haqqı yoxdur"
     },
     "walkUpFree": "Yerində sifarişlərdən heç vaxt HatchGrab haqqı tutulmur",
-    "cardFees": "Onlayn sifarişlər üzrə kart emalı haqları ayrıca tutulur",
+    "cardFees": "Onlayn sifarişlərə kart emalı haqları tətbiq olunur",
     "trial": "Pulsuz sınaq, kart lazım deyil",
     "notTitle": "HatchGrab nə deyil",
-    "notTill": "Kassa və ya kart oxuyucu deyil: food truck-ın artıq istifadə etdiyi POS-terminalla birlikdə işləyir",
+    "notTill": "Kassa və ya POS sistemi deyil",
     "notMarketplace": "Çatdırılma platforması deyil: müştərilər birbaşa food truck-dan sifariş verir",
     "pagesTitle": "Rəsmi səhifələr",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Tez-tez verilən suallar",
       "comparison": "Food truck sifariş sistemlərinin müqayisəsi"
     },
-    "lastUpdated": "Son yenilənmə: {date}"
+    "lastUpdated": "Son yenilənmə: {date}",
+    "whoTitle": "HatchGrab kimlər üçündür",
+    "who": {
+      "trucks": "İstənilən yemək satan food truck-lar: pizza, burger, qəhvə, küçə yeməkləri və daha çoxu",
+      "markets": "Küçə yeməyi satıcıları və bazar piştaxtaları",
+      "caterers": "Festival və tədbirlərdə səyyar ketrinq"
+    },
+    "bestFor": "Müştərilərin əvvəlcədən sifariş verib götürmə vaxtı seçməsini, onlayn və yerində sifarişlərin isə bir mətbəx ekranında olmasını istəyən səyyar yemək biznesləri üçün ən uyğundur.",
+    "notFor": "Uyğun deyil: masa idarəetməsi tələb edən restoranlar və ya kassa, yaxud kart oxuyucu axtaran bizneslər üçün.",
+    "customersTitle": "Müştərilər nə edə bilər",
+    "customers": {
+      "menu": "Tətbiq yükləmədən food truck-ın menyusunu telefonda açmaq",
+      "payOnline": "Onlayn sifariş verib ödəmək",
+      "collectionTime": "Götürmə vaxtını seçmək",
+      "qr": "Food truck-dakı QR kodu skan edərək sifariş vermək",
+      "allergens": "Sifarişdən əvvəl allergen məlumatına baxmaq"
+    },
+    "truckTitle": "Food truck nə edə bilər",
+    "truck": {
+      "kitchenScreenApps": "Onlayn əvvəlcədən sifarişləri və yerində sifarişləri bir mətbəx ekranında birlikdə idarə etmək — veb-brauzerdə və ya iPad və Android tətbiqlərində",
+      "kitchenScreenWeb": "Onlayn əvvəlcədən sifarişləri və yerində sifarişləri bir mətbəx ekranında birlikdə idarə etmək — veb-brauzerdə",
+      "capacity": "İstəyə görə götürmə vaxtlarını mətbəxin hazırlaya biləcəyi qədərlə məhdudlaşdırmaq",
+      "stock": "Stoku izləmək: stok sayı olan məhsullar avtomatik olaraq “bitib” kimi qeyd olunur",
+      "schedule": "Harada satış etdiyini cədvəl səhifəsində göstərmək",
+      "mealDeals": "Öz qiymətləri ilə kombo menyular yaratmaq",
+      "privateEvents": "Yalnız dəvət olunmuş müştərilərin sifariş verə bildiyi özəl tədbirlər yaratmaq",
+      "offlineApps": "Bağlantı kəsiləndə onlayn sifarişləri müvəqqəti dayandıran oflayn qorumanı yandırmaq; yerində sifarişləri iPad və Android tətbiqlərində əlavə etməyə davam etmək olar",
+      "offlineWeb": "Bağlantı kəsiləndə onlayn sifarişləri müvəqqəti dayandıran oflayn qorumanı yandırmaq",
+      "qrBranded": "Hər planda sadə QR kod, {plans} planlarında isə loqolu QR kod istifadə etmək",
+      "qrAll": "Hər planda sadə və ya loqolu QR kod istifadə etmək",
+      "qrPlain": "Hər planda sadə QR kod istifadə etmək",
+      "delivery": "Çatdırılma sifarişləri qəbul etmək",
+      "printing": "iPad və Android tətbiqlərindən mətbəx çekləri çap etmək",
+      "whatsappGraphics": "WhatsApp-da avtomatik cavablardan və sosial media üçün cədvəl qrafikalarından istifadə etmək",
+      "whatsapp": "WhatsApp-da avtomatik cavablardan istifadə etmək",
+      "graphics": "Sosial media üçün cədvəl qrafikalarından istifadə etmək"
+    },
+    "cheapest": {
+      "line": "Hansı plan daha sərfəlidir: {bands}.",
+      "first": "aylıq onlayn sifarişlər təxminən {amount} məbləğindən azdırsa — {plan}",
+      "middle": "təxminən {from} ilə {to} arasında — {plan}",
+      "last": "təxminən {amount} məbləğindən çoxdursa — {plan}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} və {b}"
+    },
+    "notCardReader": "Kart oxuyucu deyil: food truck-ın artıq istifadə etdiyi POS-terminalla birlikdə işləyir"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Food truck üçün əvvəlcədən sifariş sistemi",
+      "onlineOrdering": "Food truck üçün onlayn sifariş",
+      "kds": "Food truck üçün mətbəx ekranı sistemi"
+    },
+    "links": {
+      "preOrder": "əvvəlcədən sifariş və götürmə",
+      "onlineOrdering": "öz onlayn sifariş səhifəniz",
+      "kds": "mətbəx ekranı sistemi"
+    },
+    "pricing": {
+      "noMonthly": "{plan} planında aylıq ödəniş yoxdur (onlayn sifarişlərdə {fee}).",
+      "from": "{plan} planında qiymət ayda {price} məbləğindən başlayır.",
+      "cardFees": "Onlayn sifarişlərə kart emalı haqları tətbiq olunur."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Food truck-ınızda götürmə xidməti təklif edin. Müştərilər pəncərəyə çatmamış sifariş verir və götürmə vaxtını seçir, beləliklə növbədə dayanmırlar.",
+      "howTitle": "Necə işləyir",
+      "how": {
+        "share": "Sifariş linkinizi və ya QR kodunuzu sosial mediada, saytınızda və ya food truck-da paylaşın.",
+        "choose": "Müştərilər tətbiq yükləmədən yeməklərini və götürmə vaxtını seçir.",
+        "screen": "Sifariş yerində sifarişlərlə birlikdə mətbəx ekranınızda görünür.",
+        "collect": "Müştərilər sifarişi seçdikləri vaxtda götürür."
+      },
+      "controlTitle": "Nəyə siz nəzarət edirsiniz",
+      "control": {
+        "capacity": "Hər vaxt aralığında mətbəxin nə qədər hazırladığına istəyə görə limit — beləliklə götürmə vaxtları mətbəxin imkanına uyğun olur. Məsələn, pizza food truck-ı götürmə vaxtlarını sobasının neçə pizza bişirə bildiyinə uyğunlaşdıra bilər.",
+        "spacing": "Götürmə vaxtları arasındakı interval",
+        "stock": "Stok: stok sayı olan məhsullar avtomatik olaraq “bitib” kimi qeyd olunur",
+        "events": "Əvvəlcədən sifariş tələb edən məhsullar üçün əvvəlcədən sifarişin nə vaxt açılıb bağlanması — festivallar və özəl tədbirlər daxil, hər tədbirdə"
+      },
+      "cta": "Menyunuzun şəklini yükləyin və əvvəlcədən sifariş səhifənizi 60 saniyədən az vaxtda görün."
+    },
+    "onlineOrdering": {
+      "intro": "Food truck-ınıza öz onlayn sifariş səhifəsini verin. Müştərilər tətbiq yükləmədən və arada platforma olmadan telefonlarından birbaşa sizdən sifariş verir.",
+      "pageTitle": "Sifariş səhifəniz",
+      "page": {
+        "menu": "Menyunuz və qiymətləriniz",
+        "allergens": "Allergen məlumatı",
+        "deals": "Qiymətini sizin təyin etdiyiniz kombo menyular",
+        "times": "Götürmə vaxtları",
+        "delivery": "{plans} planlarında çatdırılma",
+        "deliveryAll": "Çatdırılma"
+      },
+      "shareTitle": "Hər yerdə paylaşın",
+      "share": {
+        "social": "Sosial media paylaşımlarınız və bio",
+        "website": "Saytınız",
+        "qrBranded": "Food truck-da QR kod (hər planda sadə; {plans} planlarında loqolu)",
+        "qrAll": "Food truck-da sadə və ya loqolu QR kod",
+        "qrPlain": "Food truck-da QR kod",
+        "schedule": "Müştərilərə harada satış edəcəyinizi göstərən cədvəl səhifəniz"
+      },
+      "builtTitle": "Səyyar yemək biznesləri üçün hazırlanıb",
+      "built": {
+        "events": "Hər tədbirin öz yeri və vaxtı var",
+        "private": "Yalnız dəvət olunmuş müştərilərin sifariş verə bildiyi özəl tədbirlər",
+        "oneScreen": "Onlayn və yerində sifarişlər bir mətbəx ekranında",
+        "suits": "Pizza, burger və qəhvədən küçə yeməyi piştaxtalarına və festival ketrinqinə qədər hər növ food truck üçün uyğundur"
+      },
+      "cta": "Menyunuzun şəklini yükləyin və sifariş səhifənizi 60 saniyədən az vaxtda görün."
+    },
+    "kds": {
+      "introApps": "Onlayn əvvəlcədən sifarişləri və yerində sifarişləri bir mətbəx ekranında (KDS) birlikdə idarə edin. Veb-brauzerdə, həmçinin iPad və Android tətbiqlərində işləyir.",
+      "introWeb": "Onlayn əvvəlcədən sifarişləri və yerində sifarişləri bir mətbəx ekranında (KDS) birlikdə idarə edin. Veb-brauzerdə işləyir.",
+      "screenTitle": "Ekranda",
+      "screen": {
+        "together": "Onlayn əvvəlcədən sifarişlər və yerində sifarişlər birlikdə",
+        "waiting": "Hazırlanmağı gözləyən sifarişlər",
+        "ready": "Təhvil verilməyə hazır sifarişlər"
+      },
+      "busyTitle": "Sıx iş saatları üçün hazırlanıb",
+      "busy": {
+        "walkUp": "Yerində sifarişləri bir neçə toxunuşla əlavə edin",
+        "printing": "iPad və Android tətbiqlərindən mətbəx çekləri çap edin",
+        "offlineApps": "Bağlantınız kəsilsə, onlayn sifarişləri müvəqqəti dayandırmaq üçün oflayn qorumanı yandırın; yerində sifarişləri iPad və Android tətbiqlərində əlavə etməyə davam etmək olar",
+        "offlineWeb": "Bağlantınız kəsilsə, onlayn sifarişləri müvəqqəti dayandırmaq üçün oflayn qorumanı yandırın",
+        "terminal": "Yerində ödənişlər üçün mövcud POS-terminalınızdan istifadə etməyə davam edin: HatchGrab kassa deyil"
+      },
+      "cta": "Menyunuzun şəklini yükləyin və mətbəx ekranınızı 60 saniyədən az vaxtda görün."
+    }
   }
 }

@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Sistem porosish paraprake për food truck",
+    "onlineOrdering": "Porosi online për food truck",
+    "kds": "Ekran kuzhine (KDS) për food truck"
+  },
+  "links": {
+    "preOrder": "porosi paraprake me marrje personale",
+    "onlineOrdering": "faqja juaj e porosive online",
+    "kds": "ekran kuzhine (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Pa tarifë mujore me {plan} ({fee} për porositë online).",
+    "from": "Nga {price} në muaj me {plan}.",
+    "cardFees": "Për porositë online aplikohen tarifat e përpunimit të pagesave me kartë."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Ofroni marrje personale nga food truck-u juaj. Klientët porosisin para se të arrijnë te banaku dhe zgjedhin orën e marrjes, kështu nuk presin në radhë.",
+    "howTitle": "Si funksionon",
+    "how": {
+      "share": "Ndani lidhjen e porosive ose kodin QR në rrjetet sociale, në faqen tuaj të internetit ose te food truck-u.",
+      "choose": "Klientët zgjedhin ushqimin dhe orën e marrjes, pa shkarkuar aplikacion.",
+      "screen": "Porosia shfaqet në ekranin tuaj të kuzhinës bashkë me porositë në vend.",
+      "collect": "Klientët e marrin porosinë në orën që kanë zgjedhur."
+    },
+    "controlTitle": "Çfarë kontrolloni ju",
+    "control": {
+      "capacity": "Një kufi opsional për sa gatuan kuzhina juaj në çdo interval kohor, që oraret e marrjes të përputhen me atë që arrin të gatuajë. Për shembull, një food truck me pica mund t’i përshtatë oraret e marrjes me numrin e picave që piqen në furrë.",
+      "spacing": "Sa larg nga njëra-tjetra janë oraret e marrjes",
+      "stock": "Stoku: artikujt me sasi të caktuar shënohen automatikisht si të mbaruar",
+      "events": "Kur hapen dhe mbyllen porositë paraprake për artikujt që duan njoftim paraprak, në çdo event, përfshirë festivalet dhe eventet private"
+    },
+    "cta": "Ngarkoni një foto të menusë dhe shikoni faqen tuaj të porosive paraprake për më pak se 60 sekonda."
+  },
+  "onlineOrdering": {
+    "intro": "Jepini food truck-ut tuaj faqen e vet të porosive online. Klientët porosisin drejtpërdrejt te ju nga telefoni, pa shkarkuar aplikacion dhe pa ndonjë platformë në mes.",
+    "pageTitle": "Faqja juaj e porosive",
+    "page": {
+      "menu": "Menuja dhe çmimet tuaja",
+      "allergens": "Informacion për alergjenët",
+      "deals": "Menu kombo me çmimet që vendosni ju",
+      "times": "Oraret e marrjes",
+      "delivery": "Dorëzim me {plans}",
+      "deliveryAll": "Dorëzim"
+    },
+    "shareTitle": "Ndajeni kudo",
+    "share": {
+      "social": "Postimet dhe bio-ja juaj në rrjetet sociale",
+      "website": "Faqja juaj e internetit",
+      "qrBranded": "Një kod QR te food truck-u (i thjeshtë në çdo paketë; me logon tuaj me {plans})",
+      "qrAll": "Një kod QR i thjeshtë ose me logon tuaj te food truck-u",
+      "qrPlain": "Një kod QR te food truck-u",
+      "schedule": "Faqja juaj e orarit, që u tregon klientëve ku do të shisni"
+    },
+    "builtTitle": "I krijuar për bizneset e ushqimit të lëvizshëm",
+    "built": {
+      "events": "Çdo event ka vendin dhe oraret e veta",
+      "private": "Evente private ku mund të porosisin vetëm klientët e ftuar",
+      "oneScreen": "Porositë online dhe në vend në një ekran të vetëm kuzhine",
+      "suits": "I përshtatet çdo lloj food truck-u dhe furgoni, nga pica, burgerat dhe kafeja te tezgat e street food dhe kateringu në festivale"
+    },
+    "cta": "Ngarkoni një foto të menusë dhe shikoni faqen tuaj të porosive për më pak se 60 sekonda."
+  },
+  "kds": {
+    "introApps": "Menaxhoni së bashku porositë paraprake online dhe porositë në vend në një ekran të vetëm kuzhine (KDS). Funksionon në shfletues interneti dhe në aplikacionet për iPad dhe Android.",
+    "introWeb": "Menaxhoni së bashku porositë paraprake online dhe porositë në vend në një ekran të vetëm kuzhine (KDS). Funksionon në shfletues interneti.",
+    "screenTitle": "Në ekran",
+    "screen": {
+      "together": "Porositë paraprake online dhe porositë në vend së bashku",
+      "waiting": "Porositë që presin të përgatiten",
+      "ready": "Porositë gati për t’u dorëzuar"
+    },
+    "busyTitle": "I krijuar për oraret me shumë punë",
+    "busy": {
+      "walkUp": "Shtoni porosi në vend me disa prekje",
+      "printing": "Printoni tiketa kuzhine nga aplikacionet për iPad dhe Android",
+      "offlineApps": "Aktivizoni mbrojtjen offline për të vënë në pauzë porositë online nëse ju bie lidhja; porositë në vend mund t’i shtoni përsëri në aplikacionet për iPad dhe Android",
+      "offlineWeb": "Aktivizoni mbrojtjen offline për të vënë në pauzë porositë online nëse ju bie lidhja",
+      "terminal": "Mbani terminalin tuaj POS për pagesat në vend: HatchGrab nuk është arkë"
+    },
+    "cta": "Ngarkoni një foto të menusë dhe shikoni ekranin tuaj të kuzhinës për më pak se 60 sekonda."
+  }
+}

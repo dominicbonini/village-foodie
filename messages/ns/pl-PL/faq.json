@@ -2,6 +2,8 @@
   "phrases": {
     "appsSentence": "Jest też aplikacja na iPada i Androida, która dalej przyjmuje zamówienia na miejscu, gdy stracisz zasięg.",
     "appsOffline": "Aplikacja na iPada i Androida przyjmuje zamówienia na miejscu bez zasięgu i wysyła je, gdy znów będziesz online; panel w przeglądarce wymaga połączenia.",
-    "webOffline": "Panel w przeglądarce wymaga połączenia, aby pokazywać nowe zamówienia."
+    "webOffline": "Panel w przeglądarce wymaga połączenia, aby pokazywać nowe zamówienia.",
+    "terminalBrands": "Nadal korzystaj ze swojego terminala płatniczego, np. {brands}, do płatności na miejscu.",
+    "terminalNoBrands": "Nadal korzystaj ze swojego terminala płatniczego do płatności na miejscu."
   }
 }

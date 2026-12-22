@@ -57,7 +57,7 @@ import { marketingCountry, countryPageAlternates } from '@/lib/marketing-meta'
 import '../landing/landing.css'
 import { markMarketingRender } from '@/lib/marketing-render'   // perf-1
 import { hatchgrabShareCard } from '@/lib/brand'
-import { seoMeta, productInfoLinkText } from '@/lib/seo-meta'   // seo-wording
+import { seoMeta } from '@/lib/seo-meta'   // seo-wording
 import { countryPagePath } from '@/lib/marketing-country'
 import { ProductInfoLink } from '@/components/public/ProductInfoLink'
 import { softwareGraph, ldJson } from '@/lib/software-app-ld'
@@ -220,7 +220,7 @@ export default async function FeaturesPage({ params, searchParams }: { params?: 
             </div>
             {/* seo-wording (22 December 2026): the link to this country's product information page (/features and /faq only — never
                 the landing or the footer). */}
-            <ProductInfoLink href={countryPagePath(settings.countryCode, 'product-information')} text={productInfoLinkText(settings.locale)} />
+            <ProductInfoLink code={settings.countryCode} locale={settings.locale} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(graph) }} />
           </div>
         </section>

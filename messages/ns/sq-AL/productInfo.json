@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: informacion për produktin",
-  "intro": "HatchGrab është program për porosi online dhe menaxhim kuzhine, i krijuar për food truck dhe katering të lëvizshëm.",
   "company": "Kompania",
   "website": "Faqja e internetit",
-  "doesTitle": "Çfarë bën HatchGrab",
-  "does": {
-    "preorders": "Porosi paraprake online nga telefoni i klientit, pa shkarkuar aplikacion",
-    "collectionTimes": "Klientët zgjedhin orën e marrjes, dhe ju mund t’i kufizoni oraret e ofruara sipas asaj që kuzhina arrin të gatuajë",
-    "stock": "Ndjekja e stokut, me artikujt e shënuar si të mbaruar",
-    "kitchenScreenApps": "Ekran kuzhine për porositë online dhe porositë në vend së bashku, në shfletues interneti dhe në aplikacionet për iPad dhe Android",
-    "kitchenScreenWeb": "Ekran kuzhine për porositë online dhe porositë në vend së bashku, në shfletues interneti",
-    "schedulePage": "Faqja e orarit që tregon ku shet food truck-u",
-    "allergens": "Informacion për alergjenët për çdo pjatë",
-    "mealDeals": "Menu kombo",
-    "privateEvents": "Evente private",
-    "delivery": "Porosi me dorëzim",
-    "ticketPrinting": "Printimi i tiketave të kuzhinës në aplikacionet për iPad dhe Android",
-    "whatsapp": "Përgjigje automatike në WhatsApp",
-    "socialGraphics": "Grafika të orarit për rrjetet sociale"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Çmimet ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "pa tarifë HatchGrab për porositë online"
   },
   "walkUpFree": "Porositë në vend nuk kanë kurrë tarifë HatchGrab",
-  "cardFees": "Tarifat e përpunimit të pagesave me kartë për porositë online faturohen veçmas",
+  "cardFees": "Për porositë online aplikohen tarifat e përpunimit të pagesave me kartë",
   "trial": "Provë falas, nuk nevojitet kartë",
   "notTitle": "Çfarë nuk është HatchGrab",
-  "notTill": "Nuk është arkë apo lexues kartash: punon krahas terminalit POS që food truck-u përdor tashmë",
+  "notTill": "Nuk është arkë apo sistem POS",
   "notMarketplace": "Nuk është platformë dorëzimi: klientët porosisin drejtpërdrejt te food truck-u",
   "pagesTitle": "Faqet zyrtare",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Pyetje të shpeshta",
     "comparison": "Krahasimi i sistemeve të porosive për food truck"
   },
-  "lastUpdated": "Përditësuar së fundi: {date}"
+  "lastUpdated": "Përditësuar së fundi: {date}",
+  "whoTitle": "Për kë është HatchGrab",
+  "who": {
+    "trucks": "Food truck dhe furgonë ushqimi me çdo lloj ushqimi: picë, burgera, kafe, street food dhe të tjera",
+    "markets": "Shitës street food dhe tezga tregu",
+    "caterers": "Katering i lëvizshëm në festivale dhe evente"
+  },
+  "bestFor": "I përshtatshëm për biznese ushqimi të lëvizshme që duan që klientët të porosisin paraprakisht dhe të zgjedhin orën e marrjes, me porositë online dhe në vend në një ekran të vetëm kuzhine.",
+  "notFor": "Nuk është për: restorante me shërbim në tavolinë që kanë nevojë për menaxhim tavolinash, ose biznese që kërkojnë arkë apo lexues kartash.",
+  "customersTitle": "Çfarë mund të bëjnë klientët",
+  "customers": {
+    "menu": "Hapin menunë e food truck-ut në telefon, pa shkarkuar aplikacion",
+    "payOnline": "Porosisin dhe paguajnë online",
+    "collectionTime": "Zgjedhin orën e marrjes",
+    "qr": "Porosisin duke skanuar një kod QR te food truck-u",
+    "allergens": "Shohin informacionin për alergjenët para se të porosisin"
+  },
+  "truckTitle": "Çfarë mund të bëjë food truck-u",
+  "truck": {
+    "kitchenScreenApps": "Menaxhon së bashku porositë paraprake online dhe porositë në vend në një ekran të vetëm kuzhine, në shfletues interneti ose në aplikacionet për iPad dhe Android",
+    "kitchenScreenWeb": "Menaxhon së bashku porositë paraprake online dhe porositë në vend në një ekran të vetëm kuzhine, në shfletues interneti",
+    "capacity": "Sipas dëshirës, kufizon oraret e marrjes sipas asaj që arrin të gatuajë kuzhina",
+    "stock": "Ndjek stokun: artikujt me sasi të caktuar shënohen automatikisht si të mbaruar",
+    "schedule": "Tregon ku shet në një faqe orari",
+    "mealDeals": "Krijon menu kombo me çmimet që vendos vetë",
+    "privateEvents": "Krijon evente private ku mund të porosisin vetëm klientët e ftuar",
+    "offlineApps": "Aktivizon mbrojtjen offline për të vënë në pauzë porositë online nëse bie lidhja; porositë në vend mund të shtohen përsëri në aplikacionet për iPad dhe Android",
+    "offlineWeb": "Aktivizon mbrojtjen offline për të vënë në pauzë porositë online nëse bie lidhja",
+    "qrBranded": "Përdor një kod QR të thjeshtë në çdo paketë, ose një kod QR me logon e vet në {plans}",
+    "qrAll": "Përdor një kod QR të thjeshtë ose me logon e vet në çdo paketë",
+    "qrPlain": "Përdor një kod QR të thjeshtë në çdo paketë",
+    "delivery": "Merr porosi me dorëzim",
+    "printing": "Printon tiketa kuzhine nga aplikacionet për iPad dhe Android",
+    "whatsappGraphics": "Përdor përgjigje automatike në WhatsApp dhe grafika të orarit për rrjetet sociale",
+    "whatsapp": "Përdor përgjigje automatike në WhatsApp",
+    "graphics": "Përdor grafika të orarit për rrjetet sociale"
+  },
+  "cheapest": {
+    "line": "Cila paketë del më lirë: {bands}.",
+    "first": "{plan} nën rreth {amount} në porosi online në muaj",
+    "middle": "{plan} nga rreth {from} deri në {to}",
+    "last": "{plan} mbi rreth {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} dhe {b}"
+  },
+  "notCardReader": "Nuk është lexues kartash: punon krahas terminalit POS që food truck-u përdor tashmë"
 }

@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "Il existe aussi une app iPad et Android, qui continue de prendre les commandes au comptoir si vous perdez le réseau.",
       "appsOffline": "L’app iPad et Android continue de prendre les commandes au comptoir sans réseau et les envoie dès que vous êtes de nouveau en ligne ; le tableau de bord web a besoin d’une connexion.",
-      "webOffline": "Le tableau de bord web a besoin d’une connexion pour afficher les nouvelles commandes."
+      "webOffline": "Le tableau de bord web a besoin d’une connexion pour afficher les nouvelles commandes.",
+      "terminalBrands": "Continuez à utiliser votre TPE actuel, par exemple {brands}, pour les paiements au comptoir.",
+      "terminalNoBrands": "Continuez à utiliser votre TPE actuel pour les paiements au comptoir."
     }
   },
   "paperwork": {
@@ -8066,8 +8068,8 @@
   },
   "seo": {
     "home": {
-      "title": "Logiciel de commande en ligne pour food truck | HatchGrab",
-      "description": "Précommande en ligne et click and collect pour food trucks et street food. Heures de retrait, capacité cuisine et stocks au même endroit. Essai gratuit."
+      "title": "Système de commande food truck et précommandes | HatchGrab",
+      "description": "Logiciel de commande en ligne pour food trucks et street food. Précommandes, heures de retrait, commandes cuisine et stocks réunis. Essai gratuit."
     },
     "features": {
       "title": "Fonctionnalités et offres food truck | HatchGrab {country}",
@@ -8078,8 +8080,8 @@
     "faq": {
       "title": "FAQ logiciel de commande food truck | HatchGrab {country}",
       "titleNoCountry": "FAQ logiciel de commande food truck | HatchGrab",
-      "description": "Réponses sur les tarifs, les frais, le matériel, les TPE, la livraison et le fonctionnement de la précommande en ligne pour food trucks et street food.",
-      "descriptionNoDelivery": "Réponses sur les tarifs, les frais, le matériel, les TPE et le fonctionnement de la précommande en ligne pour food trucks et street food."
+      "description": "Réponses sur les tarifs, les frais, le matériel, les TPE, la livraison, la commande en ligne et les précommandes pour food trucks et camions food.",
+      "descriptionNoDelivery": "Réponses sur les tarifs, les frais, le matériel, les TPE et le fonctionnement de la commande en ligne et des précommandes pour food trucks."
     },
     "comparison": {
       "title": "Comparatif logiciels food truck ({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab : commande en ligne et gestion de cuisine pour food trucks et restauration ambulante. Fonctions, offres et prix ({country}).",
       "descriptionNoCountry": "HatchGrab : logiciel de commande en ligne et de gestion de cuisine pour food trucks et restauration ambulante. Fonctionnalités, offres et prix."
     },
-    "appDescription": "HatchGrab est un logiciel de commande en ligne et de gestion de cuisine conçu pour les food trucks et la restauration ambulante. Les clients commandent à l’avance et choisissent une heure de retrait. Le food truck maîtrise la capacité de sa cuisine et ses stocks, et gère les commandes en ligne et au comptoir sur un seul écran.",
-    "productInfoLink": "Informations produit HatchGrab : fonctionnalités, prix et informations sur l’entreprise"
+    "appDescription": "HatchGrab est un logiciel de commande en ligne et de gestion de cuisine pour les food trucks et la restauration ambulante. Les clients commandent à l’avance depuis leur téléphone, et les food trucks gèrent ensemble les précommandes en ligne et les commandes au comptoir sur un seul écran cuisine.",
+    "productInfoLink": "Informations produit HatchGrab : fonctionnalités, prix et informations sur l’entreprise",
+    "preOrder": {
+      "title": "Précommande food truck et click and collect | HatchGrab",
+      "titleShort": "Système de précommande food truck | HatchGrab",
+      "description": "Vos clients précommandent à votre food truck et choisissent leur heure de retrait. Limites en option selon ce que la cuisine peut préparer. Essai gratuit."
+    },
+    "onlineOrdering": {
+      "title": "Commande en ligne pour food truck | HatchGrab {country}",
+      "titleNoCountry": "Commande en ligne pour food truck | HatchGrab",
+      "description": "Donnez à votre food truck sa page de commande en ligne. Les clients commandent sur leur téléphone, sans appli, via un lien ou un QR code. Essai gratuit."
+    },
+    "kds": {
+      "title": "Écran cuisine (KDS) pour food truck | HatchGrab {country}",
+      "titleNoCountry": "Écran cuisine (KDS) pour food truck | HatchGrab",
+      "description": "Un écran cuisine pour food trucks : précommandes en ligne et commandes au comptoir, dans un navigateur ou les applis iPad et Android. Essai gratuit.",
+      "descriptionWeb": "Un écran cuisine pour food trucks : précommandes en ligne et commandes au comptoir, dans n’importe quel navigateur web. Essai gratuit."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab : informations produit",
-    "intro": "HatchGrab est un logiciel de commande en ligne et de gestion de cuisine conçu pour les food trucks et la restauration ambulante.",
     "company": "Société",
     "website": "Site web",
-    "doesTitle": "Ce que fait HatchGrab",
-    "does": {
-      "preorders": "Précommandes en ligne depuis le téléphone du client, sans application à télécharger",
-      "collectionTimes": "Les clients choisissent une heure de retrait, et vous pouvez limiter les horaires proposés à ce que la cuisine peut préparer",
-      "stock": "Suivi des stocks, avec les articles signalés comme épuisés",
-      "kitchenScreenApps": "Écran cuisine réunissant les commandes en ligne et au comptoir, dans un navigateur web et dans les applis iPad et Android",
-      "kitchenScreenWeb": "Écran cuisine réunissant les commandes en ligne et au comptoir, dans un navigateur web",
-      "schedulePage": "Page planning indiquant où le food truck s’installe",
-      "allergens": "Informations sur les allergènes de chaque plat",
-      "mealDeals": "Formules",
-      "privateEvents": "Événements privés",
-      "delivery": "Commandes en livraison",
-      "ticketPrinting": "Impression des tickets cuisine dans les applis iPad et Android",
-      "whatsapp": "Réponses automatiques WhatsApp",
-      "socialGraphics": "Visuels de planning pour les réseaux sociaux"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Prix ({country})",
     "price": {
@@ -8129,10 +8130,10 @@
       "noFee": "pas de frais HatchGrab sur les commandes en ligne"
     },
     "walkUpFree": "Les commandes au comptoir ne sont jamais soumises aux frais HatchGrab",
-    "cardFees": "Les frais de paiement par carte des commandes en ligne sont facturés séparément",
+    "cardFees": "Des frais de paiement par carte s’appliquent aux commandes en ligne",
     "trial": "Essai gratuit, sans carte bancaire",
     "notTitle": "Ce que HatchGrab n’est pas",
-    "notTill": "Ni une caisse ni un TPE : HatchGrab fonctionne avec le terminal de paiement que le food truck utilise déjà",
+    "notTill": "Ni une caisse enregistreuse ni un logiciel de caisse",
     "notMarketplace": "Pas une plateforme de livraison : les clients commandent directement auprès du food truck",
     "pagesTitle": "Pages officielles",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Questions fréquentes",
       "comparison": "Comparatif des logiciels de commande pour food trucks"
     },
-    "lastUpdated": "Dernière mise à jour : {date}"
+    "lastUpdated": "Dernière mise à jour : {date}",
+    "whoTitle": "À qui s’adresse HatchGrab",
+    "who": {
+      "trucks": "Food trucks et camions de restauration de toutes cuisines : pizza, burgers, café, street food et plus encore",
+      "markets": "Vendeurs de street food et stands de marché",
+      "caterers": "Traiteurs ambulants sur les festivals et les événements"
+    },
+    "bestFor": "Idéal pour les commerces de restauration mobile qui veulent que leurs clients commandent à l’avance et choisissent une heure de retrait, avec les commandes en ligne et au comptoir sur un seul écran cuisine.",
+    "notFor": "Pas fait pour : les restaurants avec service à table qui ont besoin de gérer leurs tables, ni les commerces qui cherchent une caisse ou un TPE.",
+    "customersTitle": "Ce que les clients peuvent faire",
+    "customers": {
+      "menu": "Ouvrir la carte du food truck sur leur téléphone, sans appli à télécharger",
+      "payOnline": "Commander et payer en ligne",
+      "collectionTime": "Choisir une heure de retrait",
+      "qr": "Commander en scannant un QR code au food truck",
+      "allergens": "Consulter les informations sur les allergènes avant de commander"
+    },
+    "truckTitle": "Ce que le food truck peut faire",
+    "truck": {
+      "kitchenScreenApps": "Gérer ensemble les précommandes en ligne et les commandes au comptoir sur un seul écran cuisine, dans un navigateur web ou les applis iPad et Android",
+      "kitchenScreenWeb": "Gérer ensemble les précommandes en ligne et les commandes au comptoir sur un seul écran cuisine, dans un navigateur web",
+      "capacity": "Limiter, en option, les heures de retrait à ce que la cuisine peut préparer",
+      "stock": "Suivre les stocks : un article avec un stock défini passe automatiquement en épuisé",
+      "schedule": "Indiquer où il s’installe sur une page planning",
+      "mealDeals": "Créer des formules aux prix qu’il fixe",
+      "privateEvents": "Créer des événements privés où seuls les clients invités peuvent commander",
+      "offlineApps": "Activer la protection hors ligne pour mettre en pause la commande en ligne si la connexion coupe ; les commandes au comptoir peuvent toujours être ajoutées dans les applis iPad et Android",
+      "offlineWeb": "Activer la protection hors ligne pour mettre en pause la commande en ligne si la connexion coupe",
+      "qrBranded": "Utiliser un QR code simple avec toutes les offres, ou un QR code à ses couleurs avec {plans}",
+      "qrAll": "Utiliser un QR code simple ou à ses couleurs avec toutes les offres",
+      "qrPlain": "Utiliser un QR code simple avec toutes les offres",
+      "delivery": "Prendre des commandes en livraison",
+      "printing": "Imprimer les tickets cuisine depuis les applis iPad et Android",
+      "whatsappGraphics": "Utiliser les réponses automatiques WhatsApp et les visuels de planning pour les réseaux sociaux",
+      "whatsapp": "Utiliser les réponses automatiques WhatsApp",
+      "graphics": "Utiliser les visuels de planning pour les réseaux sociaux"
+    },
+    "cheapest": {
+      "line": "L’offre la moins chère : {bands}.",
+      "first": "{plan} en dessous d’environ {amount} de commandes en ligne par mois",
+      "middle": "{plan} d’environ {from} à {to}",
+      "last": "{plan} au-delà d’environ {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} et {b}"
+    },
+    "notCardReader": "Pas un TPE : HatchGrab fonctionne avec le terminal de paiement que le food truck utilise déjà"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Système de précommande pour food trucks",
+      "onlineOrdering": "Commande en ligne pour food trucks",
+      "kds": "Écran cuisine (KDS) pour food trucks"
+    },
+    "links": {
+      "preOrder": "précommandes et click and collect",
+      "onlineOrdering": "votre propre page de commande en ligne",
+      "kds": "écran cuisine (KDS)"
+    },
+    "pricing": {
+      "noMonthly": "Pas d’abonnement mensuel avec {plan} ({fee} sur les commandes en ligne).",
+      "from": "À partir de {price} par mois avec {plan}.",
+      "cardFees": "Des frais de paiement par carte s’appliquent aux commandes en ligne."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Proposez le click and collect depuis votre food truck. Les clients commandent avant d’arriver au comptoir et choisissent une heure de retrait : plus besoin de faire la queue.",
+      "howTitle": "Comment ça marche",
+      "how": {
+        "share": "Partagez votre lien de commande ou votre QR code sur les réseaux sociaux, sur votre site web ou au food truck.",
+        "choose": "Les clients choisissent leurs plats et une heure de retrait, sans appli à télécharger.",
+        "screen": "La commande s’affiche sur votre écran cuisine avec vos commandes au comptoir.",
+        "collect": "Les clients récupèrent leur commande à l’heure choisie."
+      },
+      "controlTitle": "Ce que vous maîtrisez",
+      "control": {
+        "capacity": "Une limite optionnelle sur ce que votre cuisine prépare par créneau, pour que les heures de retrait suivent ce qu’elle peut cuisiner. Par exemple, un camion pizza peut caler les heures de retrait sur le nombre de pizzas que son four peut cuire.",
+        "spacing": "L’écart entre les heures de retrait",
+        "stock": "Les stocks : un article avec un stock défini passe automatiquement en épuisé",
+        "events": "L’ouverture et la fermeture des précommandes pour les articles à commander à l’avance, à chaque événement, festivals et événements privés compris"
+      },
+      "cta": "Importez une photo de votre carte et voyez votre page de précommande en moins de 60 secondes."
+    },
+    "onlineOrdering": {
+      "intro": "Donnez à votre food truck sa propre page de commande en ligne. Les clients commandent directement chez vous sur leur téléphone, sans appli à télécharger et sans plateforme intermédiaire.",
+      "pageTitle": "Votre page de commande",
+      "page": {
+        "menu": "Votre carte et vos prix",
+        "allergens": "Les informations sur les allergènes",
+        "deals": "Des formules aux prix que vous fixez",
+        "times": "Les heures de retrait",
+        "delivery": "La livraison avec {plans}",
+        "deliveryAll": "La livraison"
+      },
+      "shareTitle": "Partagez-la partout",
+      "share": {
+        "social": "Vos publications et votre bio sur les réseaux sociaux",
+        "website": "Votre site web",
+        "qrBranded": "Un QR code sur le food truck (simple avec toutes les offres ; à vos couleurs avec {plans})",
+        "qrAll": "Un QR code simple ou à vos couleurs sur le food truck",
+        "qrPlain": "Un QR code sur le food truck",
+        "schedule": "Votre page planning, qui indique aux clients où vous vous installez"
+      },
+      "builtTitle": "Pensé pour la restauration mobile",
+      "built": {
+        "events": "Chaque événement a son propre lieu et ses propres horaires",
+        "private": "Des événements privés où seuls les clients invités peuvent commander",
+        "oneScreen": "Les commandes en ligne et au comptoir sur un seul écran cuisine",
+        "suits": "Convient à tous les food trucks et camions, de la pizza, des burgers et du café aux stands de street food et aux traiteurs de festival"
+      },
+      "cta": "Importez une photo de votre carte et voyez votre page de commande en moins de 60 secondes."
+    },
+    "kds": {
+      "introApps": "Gérez ensemble les précommandes en ligne et les commandes au comptoir sur un seul écran cuisine (KDS). Il fonctionne dans un navigateur web et dans les applis iPad et Android.",
+      "introWeb": "Gérez ensemble les précommandes en ligne et les commandes au comptoir sur un seul écran cuisine (KDS). Il fonctionne dans un navigateur web.",
+      "screenTitle": "À l’écran",
+      "screen": {
+        "together": "Les précommandes en ligne et les commandes au comptoir ensemble",
+        "waiting": "Les commandes à préparer",
+        "ready": "Les commandes prêtes à remettre"
+      },
+      "busyTitle": "Pensé pour les coups de feu",
+      "busy": {
+        "walkUp": "Ajoutez une commande au comptoir en quelques gestes",
+        "printing": "Imprimez les tickets cuisine depuis les applis iPad et Android",
+        "offlineApps": "Activez la protection hors ligne pour mettre en pause la commande en ligne si votre connexion coupe ; vous pouvez toujours ajouter des commandes au comptoir dans les applis iPad et Android",
+        "offlineWeb": "Activez la protection hors ligne pour mettre en pause la commande en ligne si votre connexion coupe",
+        "terminal": "Gardez votre TPE actuel pour les paiements au comptoir : HatchGrab n’est pas une caisse"
+      },
+      "cta": "Importez une photo de votre carte et voyez votre écran cuisine en moins de 60 secondes."
+    }
   }
 }

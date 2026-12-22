@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "Terdapat juga aplikasi iPad dan Android, yang terus menerima pesanan walk-in jika anda hilang isyarat.",
       "appsOffline": "Aplikasi iPad dan Android terus menerima pesanan walk-in tanpa isyarat dan menghantarnya apabila anda kembali dalam talian; papan pemuka web memerlukan sambungan.",
-      "webOffline": "Papan pemuka web memerlukan sambungan untuk memaparkan pesanan baharu."
+      "webOffline": "Papan pemuka web memerlukan sambungan untuk memaparkan pesanan baharu.",
+      "terminalBrands": "Terus guna terminal kad sedia ada anda, seperti {brands}, untuk bayaran walk-in.",
+      "terminalNoBrands": "Terus guna terminal kad sedia ada anda untuk bayaran walk-in."
     }
   },
   "paperwork": {
@@ -8066,8 +8068,8 @@
   },
   "seo": {
     "home": {
-      "title": "Sistem Pesanan Online & Pre-order Food Truck | HatchGrab",
-      "description": "Pre-order dalam talian dan pesan & ambil sendiri untuk food truck dan trak makanan. Masa ambil, kapasiti dapur dan stok di satu tempat. Cuba percuma."
+      "title": "Sistem Pesanan Food Truck & Pre-order Online | HatchGrab",
+      "description": "Perisian pesanan dalam talian untuk food truck dan trak makanan. Pra-pesanan, masa ambil, pesanan dapur dan stok di satu tempat. Cuba percuma."
     },
     "features": {
       "title": "Ciri & Pelan Sistem Pesanan Food Truck | HatchGrab {country}",
@@ -8078,8 +8080,8 @@
     "faq": {
       "title": "Soalan Lazim Sistem Pesanan Food Truck | HatchGrab {country}",
       "titleNoCountry": "Soalan Lazim Sistem Pesanan Food Truck | HatchGrab",
-      "description": "Jawapan tentang harga, yuran, peralatan, terminal kad, penghantaran dan cara pra-pesanan dalam talian berfungsi untuk food truck dan trak makanan.",
-      "descriptionNoDelivery": "Jawapan tentang harga, yuran, peralatan, terminal kad dan cara pra-pesanan dalam talian berfungsi untuk food truck dan trak makanan."
+      "description": "Jawapan tentang harga, yuran, peralatan, terminal kad, penghantaran dan cara pesanan dalam talian dan pra-pesanan berfungsi untuk food truck.",
+      "descriptionNoDelivery": "Jawapan tentang harga, yuran, peralatan, terminal kad dan cara pesanan dalam talian dan pra-pesanan berfungsi untuk food truck dan trak makanan."
     },
     "comparison": {
       "title": "Bandingkan Sistem Pesanan Food Truck ({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab ialah perisian pesanan dalam talian dan pengurusan dapur untuk food truck dan katering bergerak. Ciri, pelan dan harga untuk {country}.",
       "descriptionNoCountry": "HatchGrab ialah perisian pesanan dalam talian dan pengurusan dapur untuk food truck dan katering bergerak. Ciri, pelan dan harga."
     },
-    "appDescription": "HatchGrab ialah perisian pesanan dalam talian dan pengurusan dapur yang dibina untuk food truck dan katering bergerak. Pelanggan membuat pesanan awal dan memilih masa ambil. Trak mengawal kapasiti dapur dan stok, serta mengurus pesanan dalam talian dan walk-in dari satu skrin.",
-    "productInfoLink": "Maklumat produk HatchGrab: ciri, harga dan butiran syarikat"
+    "appDescription": "HatchGrab ialah perisian pesanan dalam talian dan pengurusan dapur untuk food truck dan katering bergerak. Ia membolehkan pelanggan membuat pesanan awal dari telefon mereka, manakala peniaga mengurus pra-pesanan dalam talian dan pesanan walk-in bersama di satu skrin dapur.",
+    "productInfoLink": "Maklumat produk HatchGrab: ciri, harga dan butiran syarikat",
+    "preOrder": {
+      "title": "Sistem Pre-order Food Truck & Pesan dan Ambil | HatchGrab",
+      "titleShort": "Sistem Pre-order Food Truck | HatchGrab",
+      "description": "Biar pelanggan membuat pra-pesanan dari food truck anda dan memilih masa ambil. Had pilihan memadankan pesanan dengan kemampuan dapur. Cuba percuma."
+    },
+    "onlineOrdering": {
+      "title": "Pesanan Online untuk Food Truck | HatchGrab {country}",
+      "titleNoCountry": "Pesanan Online untuk Food Truck | HatchGrab",
+      "description": "Beri food truck anda halaman pesanan dalam talian sendiri. Pelanggan pesan terus dari telefon melalui pautan atau kod QR, tanpa aplikasi. Cuba percuma."
+    },
+    "kds": {
+      "title": "Sistem Paparan Dapur (KDS) Food Truck | HatchGrab {country}",
+      "titleNoCountry": "Sistem Paparan Dapur (KDS) Food Truck | HatchGrab",
+      "description": "Satu skrin dapur untuk pra-pesanan dalam talian dan pesanan walk-in, dalam pelayar atau aplikasi iPad dan Android. Untuk food truck. Cuba percuma.",
+      "descriptionWeb": "Satu skrin dapur untuk pra-pesanan dalam talian dan pesanan walk-in, dalam mana-mana pelayar web. Dibina untuk food truck. Cuba percuma."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: maklumat produk",
-    "intro": "HatchGrab ialah perisian pesanan dalam talian dan pengurusan dapur yang dibina untuk food truck dan katering bergerak.",
     "company": "Syarikat",
     "website": "Laman web",
-    "doesTitle": "Apa yang HatchGrab lakukan",
-    "does": {
-      "preorders": "Pra-pesanan dalam talian dari telefon pelanggan, tanpa perlu memuat turun aplikasi",
-      "collectionTimes": "Pelanggan memilih masa ambil, dan anda boleh mengehadkan masa yang ditawarkan mengikut kemampuan dapur memasak",
-      "stock": "Penjejakan stok, dengan item ditandakan habis dijual",
-      "kitchenScreenApps": "Skrin dapur untuk pesanan dalam talian dan walk-in bersama, dalam pelayar web dan dalam aplikasi iPad dan Android",
-      "kitchenScreenWeb": "Skrin dapur untuk pesanan dalam talian dan walk-in bersama, dalam pelayar web",
-      "schedulePage": "Halaman jadual yang menunjukkan lokasi trak berniaga",
-      "allergens": "Maklumat alergen untuk setiap hidangan",
-      "mealDeals": "Set kombo",
-      "privateEvents": "Acara peribadi",
-      "delivery": "Pesanan penghantaran",
-      "ticketPrinting": "Cetakan tiket dapur dalam aplikasi iPad dan Android",
-      "whatsapp": "Balasan automatik WhatsApp",
-      "socialGraphics": "Grafik jadual untuk media sosial"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Harga ({country})",
     "price": {
@@ -8132,7 +8133,7 @@
     "cardFees": "Yuran pemprosesan kad untuk pesanan dalam talian dikenakan secara berasingan",
     "trial": "Percubaan percuma, tidak perlu kad",
     "notTitle": "Apa yang bukan HatchGrab",
-    "notTill": "Bukan sistem POS atau pembaca kad: ia berfungsi bersama terminal kad yang sudah digunakan oleh trak",
+    "notTill": "Bukan mesin juruwang atau sistem POS",
     "notMarketplace": "Bukan platform penghantaran: pelanggan memesan terus daripada trak",
     "pagesTitle": "Halaman rasmi",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Soalan lazim",
       "comparison": "Perbandingan sistem pesanan food truck"
     },
-    "lastUpdated": "Kemas kini terakhir: {date}"
+    "lastUpdated": "Kemas kini terakhir: {date}",
+    "whoTitle": "Untuk siapa HatchGrab",
+    "who": {
+      "trucks": "Food truck dan trak makanan yang menjual apa-apa jenis makanan: piza, burger, kopi, makanan jalanan dan banyak lagi",
+      "markets": "Peniaga makanan jalanan dan gerai pasar malam",
+      "caterers": "Katering bergerak di festival dan acara"
+    },
+    "bestFor": "Paling sesuai untuk perniagaan makanan bergerak yang mahu pelanggan membuat pesanan awal dan memilih masa ambil, dengan pesanan dalam talian dan walk-in di satu skrin dapur.",
+    "notFor": "Tidak sesuai untuk: restoran makan di tempat yang perlukan pengurusan meja, atau perniagaan yang mencari sistem POS atau pembaca kad.",
+    "customersTitle": "Apa yang pelanggan boleh lakukan",
+    "customers": {
+      "menu": "Buka menu trak di telefon, tanpa perlu memuat turun aplikasi",
+      "payOnline": "Pesan dan bayar dalam talian",
+      "collectionTime": "Pilih masa ambil",
+      "qr": "Pesan dengan mengimbas kod QR di trak",
+      "allergens": "Lihat maklumat alergen sebelum membuat pesanan"
+    },
+    "truckTitle": "Apa yang trak boleh lakukan",
+    "truck": {
+      "kitchenScreenApps": "Urus pra-pesanan dalam talian dan pesanan walk-in bersama di satu skrin dapur, dalam pelayar web atau aplikasi iPad dan Android",
+      "kitchenScreenWeb": "Urus pra-pesanan dalam talian dan pesanan walk-in bersama di satu skrin dapur, dalam pelayar web",
+      "capacity": "Hadkan masa ambil mengikut kemampuan dapur memasak (pilihan)",
+      "stock": "Jejak stok: item yang ada kiraan stok ditandakan habis dijual secara automatik",
+      "schedule": "Tunjukkan lokasi berniaga di halaman jadual",
+      "mealDeals": "Cipta set kombo pada harga yang ditetapkan sendiri",
+      "privateEvents": "Sediakan acara peribadi yang hanya boleh dipesan oleh pelanggan yang dijemput",
+      "offlineApps": "Hidupkan perlindungan pesanan luar talian untuk menjeda pesanan dalam talian jika sambungan terputus; pesanan walk-in masih boleh ditambah dalam aplikasi iPad dan Android",
+      "offlineWeb": "Hidupkan perlindungan pesanan luar talian untuk menjeda pesanan dalam talian jika sambungan terputus",
+      "qrBranded": "Guna kod QR biasa pada semua pelan, atau kod QR berjenama pada {plans}",
+      "qrAll": "Guna kod QR biasa atau berjenama pada semua pelan",
+      "qrPlain": "Guna kod QR biasa pada semua pelan",
+      "delivery": "Terima pesanan penghantaran",
+      "printing": "Cetak tiket dapur dari aplikasi iPad dan Android",
+      "whatsappGraphics": "Guna balasan automatik WhatsApp dan grafik jadual untuk media sosial",
+      "whatsapp": "Guna balasan automatik WhatsApp",
+      "graphics": "Guna grafik jadual untuk media sosial"
+    },
+    "cheapest": {
+      "line": "Pelan paling jimat: {bands}.",
+      "first": "{plan} jika pesanan dalam talian bawah kira-kira {amount} sebulan",
+      "middle": "{plan} dari kira-kira {from} hingga {to}",
+      "last": "{plan} melebihi kira-kira {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} dan {b}"
+    },
+    "notCardReader": "Bukan pembaca kad: ia berfungsi bersama terminal kad yang sudah digunakan oleh trak"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Sistem pre-order food truck",
+      "onlineOrdering": "Pesanan dalam talian untuk food truck",
+      "kds": "Sistem paparan dapur untuk food truck"
+    },
+    "links": {
+      "preOrder": "pra-pesanan serta pesan dan ambil sendiri",
+      "onlineOrdering": "halaman pesanan dalam talian anda sendiri",
+      "kds": "sistem paparan dapur (KDS)"
+    },
+    "pricing": {
+      "noMonthly": "Tiada yuran bulanan pada {plan} ({fee} untuk pesanan dalam talian).",
+      "from": "Dari {price} sebulan pada {plan}.",
+      "cardFees": "Yuran pemprosesan kad dikenakan untuk pesanan dalam talian."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Tawarkan pesan dan ambil sendiri dari food truck anda. Pelanggan membuat pesanan sebelum tiba di trak dan memilih masa ambil, jadi mereka tidak perlu beratur.",
+      "howTitle": "Cara ia berfungsi",
+      "how": {
+        "share": "Kongsi pautan pesanan atau kod QR anda di media sosial, laman web anda atau di trak.",
+        "choose": "Pelanggan memilih makanan dan masa ambil, tanpa perlu memuat turun aplikasi.",
+        "screen": "Pesanan muncul di skrin dapur anda bersama pesanan walk-in.",
+        "collect": "Pelanggan datang mengambil pada masa yang mereka pilih."
+      },
+      "controlTitle": "Apa yang anda kawal",
+      "control": {
+        "capacity": "Had pilihan pada jumlah yang dimasak dapur dalam setiap slot masa, supaya masa ambil sepadan dengan kemampuan dapur. Contohnya, trak piza boleh memadankan masa ambil dengan jumlah piza yang mampu dibakar oleh ketuharnya.",
+        "spacing": "Jarak antara setiap masa ambil",
+        "stock": "Stok: item yang ada kiraan stok ditandakan habis dijual secara automatik",
+        "events": "Bila pra-pesanan dibuka dan ditutup untuk item yang perlu ditempah awal, di setiap acara termasuk festival dan acara peribadi"
+      },
+      "cta": "Muat naik gambar menu anda dan lihat halaman pra-pesanan anda dalam masa kurang 60 saat."
+    },
+    "onlineOrdering": {
+      "intro": "Beri food truck anda halaman pesanan dalam talian sendiri. Pelanggan memesan terus daripada anda di telefon mereka, tanpa perlu memuat turun aplikasi dan tanpa platform orang tengah.",
+      "pageTitle": "Halaman pesanan anda",
+      "page": {
+        "menu": "Menu dan harga anda",
+        "allergens": "Maklumat alergen",
+        "deals": "Set kombo pada harga yang anda tetapkan",
+        "times": "Masa ambil",
+        "delivery": "Penghantaran pada {plans}",
+        "deliveryAll": "Penghantaran"
+      },
+      "shareTitle": "Kongsi di mana-mana",
+      "share": {
+        "social": "Hantaran dan bio media sosial anda",
+        "website": "Laman web anda",
+        "qrBranded": "Kod QR di trak (biasa pada semua pelan; berjenama pada {plans})",
+        "qrAll": "Kod QR biasa atau berjenama di trak",
+        "qrPlain": "Kod QR di trak",
+        "schedule": "Halaman jadual anda, yang menunjukkan kepada pelanggan di mana anda akan berniaga"
+      },
+      "builtTitle": "Dibina untuk perniagaan makanan bergerak",
+      "built": {
+        "events": "Setiap acara ada lokasi dan masanya sendiri",
+        "private": "Acara peribadi yang hanya boleh dipesan oleh pelanggan yang dijemput",
+        "oneScreen": "Pesanan dalam talian dan walk-in di satu skrin dapur",
+        "suits": "Sesuai untuk semua jenis food truck dan van, daripada piza, burger dan kopi hingga gerai makanan jalanan dan katering festival"
+      },
+      "cta": "Muat naik gambar menu anda dan lihat halaman pesanan anda dalam masa kurang 60 saat."
+    },
+    "kds": {
+      "introApps": "Urus pra-pesanan dalam talian dan pesanan walk-in bersama di satu skrin dapur (KDS). Ia berjalan dalam pelayar web serta aplikasi iPad dan Android.",
+      "introWeb": "Urus pra-pesanan dalam talian dan pesanan walk-in bersama di satu skrin dapur (KDS). Ia berjalan dalam pelayar web.",
+      "screenTitle": "Pada skrin",
+      "screen": {
+        "together": "Pra-pesanan dalam talian dan pesanan walk-in bersama",
+        "waiting": "Pesanan yang menunggu untuk disediakan",
+        "ready": "Pesanan yang sedia untuk diserahkan"
+      },
+      "busyTitle": "Dibina untuk waktu sibuk",
+      "busy": {
+        "walkUp": "Tambah pesanan walk-in dengan beberapa ketikan",
+        "printing": "Cetak tiket dapur dari aplikasi iPad dan Android",
+        "offlineApps": "Hidupkan perlindungan pesanan luar talian untuk menjeda pesanan dalam talian jika sambungan anda terputus; pesanan walk-in masih boleh ditambah dalam aplikasi iPad dan Android",
+        "offlineWeb": "Hidupkan perlindungan pesanan luar talian untuk menjeda pesanan dalam talian jika sambungan anda terputus",
+        "terminal": "Terus guna terminal kad sedia ada untuk bayaran walk-in: HatchGrab bukan sistem POS"
+      },
+      "cta": "Muat naik gambar menu anda dan lihat skrin dapur anda dalam masa kurang 60 saat."
+    }
   }
 }

@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Mfumo wa oda za mapema kwa food truck",
+    "onlineOrdering": "Oda mtandaoni kwa food truck",
+    "kds": "Skrini ya jikoni (KDS) kwa food truck"
+  },
+  "links": {
+    "preOrder": "oda za mapema na agiza, kisha chukua",
+    "onlineOrdering": "ukurasa wako wa oda mtandaoni",
+    "kds": "skrini ya jikoni (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Hakuna ada ya kila mwezi kwenye {plan} ({fee} kwa oda za mtandaoni).",
+    "from": "Kuanzia {price} kwa mwezi kwenye {plan}.",
+    "cardFees": "Ada za kuchakata malipo ya kadi zinatumika kwa oda za mtandaoni."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Toa huduma ya agiza, kisha chukua kutoka food truck yako. Wateja wanaagiza kabla ya kufika dirishani na kuchagua muda wa kuchukua, hivyo hawapangi foleni.",
+    "howTitle": "Jinsi inavyofanya kazi",
+    "how": {
+      "share": "Shiriki kiungo chako cha oda au msimbo wa QR kwenye mitandao ya kijamii, tovuti yako au kwenye food truck.",
+      "choose": "Wateja wanachagua chakula na muda wa kuchukua, bila kupakua programu.",
+      "screen": "Oda inaonekana kwenye skrini yako ya jikoni pamoja na oda zako za papo hapo.",
+      "collect": "Wateja wanachukua oda kwa muda waliouchagua."
+    },
+    "controlTitle": "Unachodhibiti",
+    "control": {
+      "capacity": "Kikomo cha hiari cha kiasi jiko lako linapika katika kila nafasi ya muda, ili nyakati za kuchukua zilingane na kile linaweza kupika. Kwa mfano, food truck ya piza inaweza kulinganisha nyakati za kuchukua na idadi ya piza ambazo oveni yake inaweza kuoka.",
+      "spacing": "Muda kati ya nyakati za kuchukua",
+      "stock": "Stoku: bidhaa zenye idadi ya stoku zinaonyeshwa kuwa zimeisha zenyewe",
+      "events": "Lini oda za mapema zinafunguliwa na kufungwa kwa bidhaa zinazohitaji taarifa ya mapema, kwenye kila shughuli ikiwemo tamasha na shughuli binafsi"
+    },
+    "cta": "Pakia picha ya menyu yako na uone ukurasa wako wa oda za mapema kwa chini ya sekunde 60."
+  },
+  "onlineOrdering": {
+    "intro": "Ipe food truck yako ukurasa wake wa oda mtandaoni. Wateja wanaagiza moja kwa moja kutoka kwako kwenye simu zao, bila kupakua programu na bila jukwaa la kati.",
+    "pageTitle": "Ukurasa wako wa oda",
+    "page": {
+      "menu": "Menyu yako na bei zako",
+      "allergens": "Taarifa za mzio",
+      "deals": "Ofa za mlo kwa bei unazoweka",
+      "times": "Nyakati za kuchukua",
+      "delivery": "Usafirishaji kwenye {plans}",
+      "deliveryAll": "Usafirishaji"
+    },
+    "shareTitle": "Ushiriki popote",
+    "share": {
+      "social": "Machapisho yako na wasifu (bio) kwenye mitandao ya kijamii",
+      "website": "Tovuti yako",
+      "qrBranded": "Msimbo wa QR kwenye food truck (wa kawaida kwenye kila kifurushi; wenye nembo kwenye {plans})",
+      "qrAll": "Msimbo wa QR wa kawaida au wenye nembo kwenye food truck",
+      "qrPlain": "Msimbo wa QR kwenye food truck",
+      "schedule": "Ukurasa wako wa ratiba, unaowaonyesha wateja mahali utakapofanya biashara"
+    },
+    "builtTitle": "Imetengenezwa kwa biashara za vyakula zinazotembea",
+    "built": {
+      "events": "Kila shughuli ina mahali na nyakati zake",
+      "private": "Shughuli binafsi ambazo wateja walioalikwa tu wanaweza kuagiza",
+      "oneScreen": "Oda za mtandaoni na za papo hapo kwenye skrini moja ya jikoni",
+      "suits": "Inafaa kila aina ya food truck na gari la vyakula, kuanzia piza, baga na kahawa hadi vibanda vya vyakula vya mtaani na wapishi wa tamasha"
+    },
+    "cta": "Pakia picha ya menyu yako na uone ukurasa wako wa oda kwa chini ya sekunde 60."
+  },
+  "kds": {
+    "introApps": "Simamia oda za mapema mtandaoni na oda za papo hapo pamoja kwenye skrini moja ya jikoni (KDS). Inafanya kazi kwenye kivinjari na kwenye programu za iPad na Android.",
+    "introWeb": "Simamia oda za mapema mtandaoni na oda za papo hapo pamoja kwenye skrini moja ya jikoni (KDS). Inafanya kazi kwenye kivinjari.",
+    "screenTitle": "Kwenye skrini",
+    "screen": {
+      "together": "Oda za mapema mtandaoni na oda za papo hapo pamoja",
+      "waiting": "Oda zinazosubiri kuandaliwa",
+      "ready": "Oda zilizo tayari kukabidhiwa"
+    },
+    "busyTitle": "Imetengenezwa kwa huduma yenye shughuli nyingi",
+    "busy": {
+      "walkUp": "Ongeza oda za papo hapo kwa kugusa mara chache",
+      "printing": "Chapisha tiketi za jikoni kutoka programu za iPad na Android",
+      "offlineApps": "Washa ulinzi wa nje ya mtandao ili kusitisha oda mtandaoni mtandao wako ukikatika; oda za papo hapo bado zinaweza kuongezwa kwenye programu za iPad na Android",
+      "offlineWeb": "Washa ulinzi wa nje ya mtandao ili kusitisha oda mtandaoni mtandao wako ukikatika",
+      "terminal": "Endelea kutumia mashine yako ya kadi kwa malipo ya papo hapo: HatchGrab si mashine ya kuuzia (POS)"
+    },
+    "cta": "Pakia picha ya menyu yako na uone skrini yako ya jikoni kwa chini ya sekunde 60."
+  }
+}

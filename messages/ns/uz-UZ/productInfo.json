@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: mahsulot haqida maʼlumot",
-  "intro": "HatchGrab — fudtraklar va koʻchma keytering uchun yaratilgan onlayn buyurtma va oshxonani boshqarish dasturi.",
   "company": "Kompaniya",
   "website": "Veb-sayt",
-  "doesTitle": "HatchGrab nima qiladi",
-  "does": {
-    "preorders": "Mijozning telefonidan onlayn oldindan buyurtma, ilova yuklab olish shart emas",
-    "collectionTimes": "Mijozlar olib ketish vaqtini tanlaydi, siz esa taklif qilinadigan vaqtlarni oshxona tayyorlay oladigan hajm bilan cheklashingiz mumkin",
-    "stock": "Zaxirani hisobga olish, tugagan taomlar “tugadi” deb belgilanadi",
-    "kitchenScreenApps": "Onlayn va oyna oldida berilgan buyurtmalar uchun umumiy oshxona ekrani — brauzerda hamda iPad va Android ilovalarida",
-    "kitchenScreenWeb": "Onlayn va oyna oldida berilgan buyurtmalar uchun umumiy oshxona ekrani — brauzerda",
-    "schedulePage": "Fudtrak qayerda savdo qilishini koʻrsatadigan jadval sahifasi",
-    "allergens": "Har bir taom uchun allergenlar haqida maʼlumot",
-    "mealDeals": "Kombo takliflar",
-    "privateEvents": "Shaxsiy tadbirlar",
-    "delivery": "Yetkazib berish buyurtmalari",
-    "ticketPrinting": "iPad va Android ilovalarida oshxona cheklarini chop etish",
-    "whatsapp": "WhatsApp avtojavoblari",
-    "socialGraphics": "Ijtimoiy tarmoqlar uchun jadval rasmlari"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Narxlar ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "onlayn buyurtmalar uchun HatchGrab komissiyasi yoʻq"
   },
   "walkUpFree": "Oyna oldida berilgan buyurtmalar uchun HatchGrab komissiyasi hech qachon olinmaydi",
-  "cardFees": "Onlayn buyurtmalar boʻyicha karta toʻlovlarini qayta ishlash komissiyalari alohida olinadi",
+  "cardFees": "Onlayn buyurtmalar uchun karta toʻlovlarini qayta ishlash komissiyalari olinadi",
   "trial": "Bepul sinov muddati, karta kerak emas",
   "notTitle": "HatchGrab nima emas",
-  "notTill": "Kassa yoki karta oʻquvchi qurilma emas: fudtrak hozir foydalanayotgan toʻlov terminali bilan birga ishlaydi",
+  "notTill": "Kassa yoki POS tizimi emas",
   "notMarketplace": "Yetkazib berish agregatori emas: mijozlar toʻgʻridan-toʻgʻri fudtrakdan buyurtma beradi",
   "pagesTitle": "Rasmiy sahifalar",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Koʻp beriladigan savollar",
     "comparison": "Fudtrak buyurtma tizimlarini solishtirish"
   },
-  "lastUpdated": "Soʻnggi yangilanish: {date}"
+  "lastUpdated": "Soʻnggi yangilanish: {date}",
+  "whoTitle": "HatchGrab kimlar uchun",
+  "who": {
+    "trucks": "Har qanday taom sotadigan fudtraklar: pitsa, burger, qahva, koʻcha taomlari va boshqalar",
+    "markets": "Koʻcha taomlari sotuvchilari va bozordagi rastalar",
+    "caterers": "Festival va tadbirlardagi koʻchma keytering"
+  },
+  "bestFor": "Mijozlar oldindan buyurtma berib, olib ketish vaqtini tanlashini, onlayn va oyna oldidagi buyurtmalar esa bitta oshxona ekranida boʻlishini istagan koʻchma ovqatlanish bizneslari uchun eng mos.",
+  "notFor": "Mos emas: stollarni boshqarish kerak boʻlgan restoranlar yoki kassa yoxud karta oʻquvchi qurilma izlayotgan bizneslar uchun.",
+  "customersTitle": "Mijozlar nima qila oladi",
+  "customers": {
+    "menu": "Ilova yuklab olmasdan fudtrak menyusini telefonda ochish",
+    "payOnline": "Onlayn buyurtma berish va toʻlash",
+    "collectionTime": "Olib ketish vaqtini tanlash",
+    "qr": "Fudtrakdagi QR-kodni skanerlab buyurtma berish",
+    "allergens": "Buyurtma berishdan oldin allergenlar haqidagi maʼlumotni koʻrish"
+  },
+  "truckTitle": "Fudtrak nima qila oladi",
+  "truck": {
+    "kitchenScreenApps": "Onlayn oldindan buyurtmalar va oyna oldidagi buyurtmalarni bitta oshxona ekranida birga boshqarish — brauzerda yoki iPad va Android ilovalarida",
+    "kitchenScreenWeb": "Onlayn oldindan buyurtmalar va oyna oldidagi buyurtmalarni bitta oshxona ekranida birga boshqarish — brauzerda",
+    "capacity": "Xohlasa, olib ketish vaqtlarini oshxona tayyorlay oladigan hajm bilan cheklash",
+    "stock": "Zaxirani hisobga olish: zaxira soni kiritilgan taomlar avtomatik ravishda “tugadi” deb belgilanadi",
+    "schedule": "Qayerda savdo qilishini jadval sahifasida koʻrsatish",
+    "mealDeals": "Oʻzi belgilagan narxlarda kombo takliflar yaratish",
+    "privateEvents": "Faqat taklif qilingan mijozlar buyurtma bera oladigan shaxsiy tadbirlar yaratish",
+    "offlineApps": "Aloqa uzilsa, onlayn buyurtmalarni vaqtincha toʻxtatadigan oflayn himoyani yoqish; oyna oldidagi buyurtmalarni iPad va Android ilovalarida qoʻshishda davom etish mumkin",
+    "offlineWeb": "Aloqa uzilsa, onlayn buyurtmalarni vaqtincha toʻxtatadigan oflayn himoyani yoqish",
+    "qrBranded": "Har qanday tarifda oddiy QR-koddan, {plans} tariflarida esa brendli QR-koddan foydalanish",
+    "qrAll": "Har qanday tarifda oddiy yoki brendli QR-koddan foydalanish",
+    "qrPlain": "Har qanday tarifda oddiy QR-koddan foydalanish",
+    "delivery": "Yetkazib berish buyurtmalarini qabul qilish",
+    "printing": "iPad va Android ilovalaridan oshxona cheklarini chop etish",
+    "whatsappGraphics": "WhatsApp avtojavoblari va ijtimoiy tarmoqlar uchun jadval rasmlaridan foydalanish",
+    "whatsapp": "WhatsApp avtojavoblaridan foydalanish",
+    "graphics": "Ijtimoiy tarmoqlar uchun jadval rasmlaridan foydalanish"
+  },
+  "cheapest": {
+    "line": "Qaysi tarif arzonroq: {bands}.",
+    "first": "{plan} — oyiga onlayn buyurtmalar taxminan {amount}dan kam boʻlsa",
+    "middle": "{plan} — taxminan {from}dan {to}gacha",
+    "last": "{plan} — taxminan {amount}dan koʻp boʻlsa",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} va {b}"
+  },
+  "notCardReader": "Karta oʻquvchi qurilma emas: fudtrak hozir foydalanayotgan toʻlov terminali bilan birga ishlaydi"
 }

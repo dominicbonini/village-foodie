@@ -51,7 +51,10 @@ const PUBLIC_ROOTS = ['app/(public)/(site)/layout.tsx', 'app/(public)/[country]/
 t('the public root layouts are exactly (site) and [country]', J(appFiles.filter(f => /^app\/\(public\)\/[^/]+\/layout\.tsx$/.test(f) || f === 'app/(public)/layout.tsx').sort()) === J(PUBLIC_ROOTS.slice().sort()))
 const PUBLIC_PAGES = ['app/(public)/(site)/1ng7n4p5omux2gdk9kqvwz/page.tsx', 'app/(public)/(site)/about/page.tsx', 'app/(public)/(site)/compare/page.tsx',
   'app/(public)/(site)/faq/page.tsx', 'app/(public)/(site)/features/page.tsx', 'app/(public)/(site)/landing/page.tsx', 'app/(public)/(site)/product-information/page.tsx', 'app/(public)/[country]/[section]/[slug]/page.tsx',
-  'app/(public)/[country]/compare/page.tsx', 'app/(public)/[country]/faq/page.tsx', 'app/(public)/[country]/features/page.tsx', 'app/(public)/[country]/page.tsx', 'app/(public)/[country]/product-information/page.tsx']
+  'app/(public)/[country]/compare/page.tsx', 'app/(public)/[country]/faq/page.tsx', 'app/(public)/[country]/features/page.tsx', 'app/(public)/[country]/page.tsx', 'app/(public)/[country]/product-information/page.tsx',
+  // seo-wording-2 (22 December 2026): the three search pages, router and country address each.
+  'app/(public)/(site)/food-truck-pre-order-system/page.tsx', 'app/(public)/(site)/food-truck-online-ordering/page.tsx', 'app/(public)/(site)/food-truck-kitchen-display-system/page.tsx',
+  'app/(public)/[country]/food-truck-pre-order-system/page.tsx', 'app/(public)/[country]/food-truck-online-ordering/page.tsx', 'app/(public)/[country]/food-truck-kitchen-display-system/page.tsx'].sort()   // sorted, as the check compares a sorted list
 // ⚠️ RE-PINNED (seo-wording, 22 December 2026): + the product information page, (site) and its [country] re-export.
 t('the public pages are exactly group A minus /contact and the legal pages (Dominic\'s Q1 = B)', J(appFiles.filter(f => /^app\/\(public\)\/.*\/page\.tsx$/.test(f)).sort()) === J(PUBLIC_PAGES))
 t('/contact, /privacy, /terms, /country-terms and /<c>/ legal pages stay on the app\'s layout',
@@ -210,7 +213,8 @@ t('the [country] root layout and its 404 read nothing from the request (no next/
 const PX = read('proxy.ts')
 t('proxy.ts: a country-shaped address off HatchGrab or with no such country, and ANY one-segment address with no route or file of its own, get the app\'s own 404 (an unmatched rewrite) before anything else is read',
   // ⚠️ RE-PINNED (seo-wording, 22 December 2026): /<c>/product-information is a country page too.
-  PX.includes("const countryShaped = /^\\/([a-z]{2})(?:\\/(?:features|faq|compare|product-information)|\\/[a-z0-9-]+\\/[a-z0-9-]+)?$/.exec(pathname)")
+  // ⚠️ RE-PINNED (seo-wording-2, 22 December 2026): + the three search pages.
+  PX.includes("const countryShaped = /^\\/([a-z]{2})(?:\\/(?:features|faq|compare|product-information|food-truck-pre-order-system|food-truck-online-ordering|food-truck-kitchen-display-system)|\\/[a-z0-9-]+\\/[a-z0-9-]+)?$/.exec(pathname)")
   && PX.includes("const oneSegment = /^\\/([^/]+)$/.exec(pathname)")
   && PX.includes("  if ((countryShaped && (!countryOfSegment(countryShaped[1]) || !isHatchGrab(host)))\n    || (oneSegment && !countryOfSegment(oneSegment[1]) && !isOwnOneSegment(oneSegment[1]))) {\n    return NextResponse.rewrite(new URL('/__cwv2/no/such/country/page', request.url))")
   && PX.indexOf('const countryShaped') < PX.indexOf('request.headers.delete(PAGE_LANG_HEADER)') && PX.indexOf('const countryShaped') > PX.indexOf('export async function proxy('))

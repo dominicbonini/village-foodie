@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "Sistema de comandes en línia per a food trucks | HatchGrab",
-    "description": "Comandes anticipades en línia i per recollir per a food trucks. Hores de recollida, capacitat de cuina i estoc en un sol lloc. Prova-ho gratis."
+    "title": "Food trucks: comandes en línia i anticipades | HatchGrab",
+    "description": "Programari de comandes en línia per a food trucks i street food. Comandes anticipades, hores de recollida, cuina i estoc en un sol lloc. Prova-ho gratis."
   },
   "features": {
     "title": "Funcions i plans per a food trucks | HatchGrab {country}",
@@ -12,8 +12,8 @@
   "faq": {
     "title": "FAQ: comandes per a food trucks | HatchGrab {country}",
     "titleNoCountry": "FAQ: comandes en línia per a food trucks | HatchGrab",
-    "description": "Respostes sobre preus, comissions, equips, datàfons, comandes a domicili i com funcionen les comandes anticipades en línia per a food trucks.",
-    "descriptionNoDelivery": "Respostes sobre preus, comissions, equips, datàfons i com funcionen les comandes anticipades en línia per a food trucks i street food."
+    "description": "Respostes sobre preus, comissions, equips, datàfons, comandes a domicili i com funcionen les comandes en línia i anticipades per a food trucks.",
+    "descriptionNoDelivery": "Respostes sobre preus, comissions, equips, datàfons i com funcionen les comandes en línia i anticipades per a food trucks i street food."
   },
   "comparison": {
     "title": "Sistemes per a food trucks comparats ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab és un programari de comandes en línia i gestió de cuina creat per a food trucks i càtering mòbil. Funcions, plans i preus a {country}.",
     "descriptionNoCountry": "HatchGrab és un programari de comandes en línia i gestió de cuina creat per a food trucks i càtering mòbil. Funcions, plans i preus."
   },
-  "appDescription": "HatchGrab és un programari de comandes en línia i gestió de cuina creat per a food trucks i càtering mòbil. Els clients fan la comanda per endavant i trien una hora de recollida. El food truck controla la capacitat de la cuina i l’estoc, i gestiona les comandes en línia i presencials des d’una sola pantalla.",
-  "productInfoLink": "Informació de producte de HatchGrab: funcions, preus i dades de l’empresa"
+  "appDescription": "HatchGrab és un programari de comandes en línia i gestió de cuina per a food trucks i càtering mòbil. Els clients fan la comanda per endavant des del mòbil, i els food trucks gestionen juntes les comandes anticipades en línia i les comandes presencials en una sola pantalla de cuina.",
+  "productInfoLink": "Informació de producte de HatchGrab: funcions, preus i dades de l’empresa",
+  "preOrder": {
+    "title": "Comandes anticipades i recollida per a food trucks | HatchGrab",
+    "titleShort": "Comandes anticipades per a food trucks | HatchGrab",
+    "description": "Els clients fan la comanda per endavant al teu food truck i trien l’hora de recollida. Límits opcionals segons el que pot fer la cuina. Prova-ho gratis."
+  },
+  "onlineOrdering": {
+    "title": "Comandes en línia per a food trucks | HatchGrab {country}",
+    "titleNoCountry": "Comandes en línia per a food trucks | HatchGrab",
+    "description": "Dona al teu food truck la seva pàgina de comandes en línia. Els clients demanen des del mòbil sense app, amb un enllaç o un codi QR. Prova-ho gratis."
+  },
+  "kds": {
+    "title": "Pantalla de cuina KDS per a food trucks | HatchGrab {country}",
+    "titleNoCountry": "Pantalla de cuina KDS per a food trucks | HatchGrab",
+    "description": "Pantalla de cuina per a food trucks: comandes anticipades en línia i presencials, al navegador o a les apps per a iPad i Android. Prova-ho gratis.",
+    "descriptionWeb": "Pantalla de cuina per a food trucks: comandes anticipades en línia i presencials, en qualsevol navegador. Prova-ho gratis."
+  }
 }

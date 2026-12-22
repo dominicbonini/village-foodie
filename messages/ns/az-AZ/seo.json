@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "Food truck üçün onlayn sifariş sistemi | HatchGrab",
-    "description": "Food truck və küçə yeməyi satışı üçün onlayn əvvəlcədən sifariş və yerində götürmə. Götürmə vaxtları, mətbəx tutumu və stok bir yerdə. Pulsuz sınayın."
+    "title": "Food truck üçün onlayn və əvvəlcədən sifariş | HatchGrab",
+    "description": "Food truck və küçə yeməyi satışı üçün onlayn sifariş proqramı. Əvvəlcədən sifariş, götürmə vaxtları, mətbəx sifarişləri və stok bir yerdə. Pulsuz sınayın."
   },
   "features": {
     "title": "Food truck: funksiyalar və planlar | HatchGrab {country}",
@@ -10,10 +10,10 @@
     "descriptionNoDelivery": "Food truck üçün əvvəlcədən sifariş, götürmə vaxtları, mətbəx ekranı, stok, allergenlər, kombo menyular və çek çapı. Bütün planları müqayisə edin."
   },
   "faq": {
-    "title": "Food truck sifarişləri: sual-cavab | HatchGrab {country}",
-    "titleNoCountry": "Food truck sifarişləri: sual-cavab | HatchGrab",
-    "description": "Food truck və küçə yeməyi satıcıları üçün qiymətlər, haqlar, avadanlıq, POS-terminallar, çatdırılma və onlayn əvvəlcədən sifarişin necə işlədiyi barədə.",
-    "descriptionNoDelivery": "Food truck və küçə yeməyi satıcıları üçün qiymətlər, haqlar, avadanlıq, POS-terminallar və onlayn əvvəlcədən sifarişin necə işlədiyi barədə cavablar."
+    "title": "Food truck sifariş proqramı: sual-cavab | HatchGrab {country}",
+    "titleNoCountry": "Food truck sifariş proqramı: sual-cavab | HatchGrab",
+    "description": "Food truck və küçə yeməyi satıcıları üçün qiymətlər, haqlar, avadanlıq, POS-terminallar, çatdırılma, onlayn və əvvəlcədən sifariş barədə cavablar.",
+    "descriptionNoDelivery": "Food truck və küçə yeməyi satıcıları üçün qiymətlər, haqlar, avadanlıq, POS-terminallar, onlayn və əvvəlcədən sifarişin necə işlədiyi barədə cavablar."
   },
   "comparison": {
     "title": "Food truck sifariş sistemləri ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab food truck və səyyar ketrinq üçün hazırlanmış onlayn sifariş və mətbəx idarəetmə proqramıdır. Funksiyalar, planlar və qiymətlər ({country}).",
     "descriptionNoCountry": "HatchGrab food truck və səyyar ketrinq üçün hazırlanmış onlayn sifariş və mətbəx idarəetmə proqramıdır. Funksiyalar, planlar və qiymətlər."
   },
-  "appDescription": "HatchGrab food truck və səyyar ketrinq üçün hazırlanmış onlayn sifariş və mətbəx idarəetmə proqramıdır. Müştərilər əvvəlcədən sifariş verir və götürmə vaxtını seçir. Food truck mətbəx tutumuna və stoka nəzarət edir, onlayn və yerində sifarişləri bir ekrandan idarə edir.",
-  "productInfoLink": "HatchGrab məhsul məlumatı: funksiyalar, qiymətlər və şirkət məlumatları"
+  "appDescription": "HatchGrab food truck və səyyar ketrinq üçün onlayn sifariş və mətbəx idarəetmə proqramıdır. Müştərilər telefonlarından əvvəlcədən sifariş verir, sahibkarlar isə onlayn əvvəlcədən sifarişləri və yerində sifarişləri bir mətbəx ekranında birlikdə idarə edir.",
+  "productInfoLink": "HatchGrab məhsul məlumatı: funksiyalar, qiymətlər və şirkət məlumatları",
+  "preOrder": {
+    "title": "Food truck üçün əvvəlcədən sifariş və götürmə | HatchGrab",
+    "titleShort": "Food truck əvvəlcədən sifariş sistemi | HatchGrab",
+    "description": "Müştərilər food truck-ınızdan əvvəlcədən sifariş verib götürmə vaxtını seçsin. İstəyə görə limitlər sifarişləri mətbəxə uyğunlaşdırır. Pulsuz sınayın."
+  },
+  "onlineOrdering": {
+    "title": "Food truck üçün onlayn sifariş | HatchGrab {country}",
+    "titleNoCountry": "Food truck üçün onlayn sifariş | HatchGrab",
+    "description": "Food truck-ınıza öz onlayn sifariş səhifəsini verin. Müştərilər tətbiqsiz, link və ya QR kodla birbaşa telefondan sifariş verir. Pulsuz sınayın."
+  },
+  "kds": {
+    "title": "Food truck üçün mətbəx ekranı (KDS) | HatchGrab {country}",
+    "titleNoCountry": "Food truck üçün mətbəx ekranı (KDS) | HatchGrab",
+    "description": "Onlayn əvvəlcədən və yerində sifarişlər üçün bir mətbəx ekranı — veb-brauzerdə və ya iPad və Android tətbiqlərində. Food truck üçün. Pulsuz sınayın.",
+    "descriptionWeb": "Onlayn əvvəlcədən və yerində sifarişlər üçün bir mətbəx ekranı — istənilən veb-brauzerdə. Food truck üçün. Pulsuz sınayın."
+  }
 }

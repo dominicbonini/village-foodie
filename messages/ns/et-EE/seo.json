@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "Toiduauto tellimissüsteem ja ettetellimused | HatchGrab",
-    "description": "Veebis ettetellimused ja kättesaamine toiduautodele ja tänavatoidu müüjatele. Kättesaamise ajad, köögi võimsus ja laoseis ühes kohas. Proovi tasuta."
+    "description": "Veebitellimuste tarkvara toiduautodele ja tänavatoidu müüjatele. Ettetellimused, kättesaamise ajad, köögi tellimused ja laoseis ühes kohas. Proovi tasuta."
   },
   "features": {
     "title": "Funktsioonid ja paketid toiduautodele | HatchGrab {country}",
@@ -10,10 +10,10 @@
     "descriptionNoDelivery": "Ettetellimused, kättesaamise ajad, köögiekraan, laoseis, allergeenid, komplektid ja köögitšekkide printimine toiduautodele. Võrdle kõiki pakette."
   },
   "faq": {
-    "title": "Toiduauto tellimissüsteem: KKK | HatchGrab {country}",
-    "titleNoCountry": "Toiduauto tellimissüsteem: KKK | HatchGrab",
-    "description": "Vastused hindade, tasude, seadmete, makseterminalide, kojuveo ja veebi ettetellimuste toimimise kohta toiduautodele ja tänavatoidu müüjatele.",
-    "descriptionNoDelivery": "Vastused hindade, tasude, seadmete, makseterminalide ja veebi ettetellimuste toimimise kohta toiduautodele ja tänavatoidu müüjatele."
+    "title": "Toiduauto tellimistarkvara: KKK | HatchGrab {country}",
+    "titleNoCountry": "Toiduauto tellimistarkvara: KKK | HatchGrab",
+    "description": "Vastused hindade, tasude, seadmete, makseterminalide, kojuveo ning veebi- ja ettetellimuste toimimise kohta toiduautodele ja tänavatoidu müüjatele.",
+    "descriptionNoDelivery": "Vastused hindade, tasude, seadmete, makseterminalide ning veebi- ja ettetellimuste toimimise kohta toiduautodele ja tänavatoidu müüjatele."
   },
   "comparison": {
     "title": "Toiduauto tellimissüsteemide võrdlus ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab on toiduautodele ja mobiilsele toitlustusele loodud veebitellimuste ja köögihalduse tarkvara. Funktsioonid, paketid ja hinnad ({country}).",
     "descriptionNoCountry": "HatchGrab on toiduautodele ja mobiilsele toitlustusele loodud veebitellimuste ja köögihalduse tarkvara. Funktsioonid, paketid ja hinnad."
   },
-  "appDescription": "HatchGrab on toiduautodele ja mobiilsele toitlustusele loodud veebitellimuste ja köögihalduse tarkvara. Kliendid tellivad ette ja valivad kättesaamise aja. Toiduauto juhib köögi võimsust ja laoseisu ning haldab veebi- ja kohapealseid tellimusi ühelt ekraanilt.",
-  "productInfoLink": "HatchGrabi tooteinfo: funktsioonid, hinnad ja ettevõtte andmed"
+  "appDescription": "HatchGrab on veebitellimuste ja köögihalduse tarkvara toiduautodele ja mobiilsele toitlustusele. Kliendid tellivad oma telefonist ette ning ettevõtjad haldavad veebi ettetellimusi ja kohapealseid tellimusi koos ühel köögiekraanil.",
+  "productInfoLink": "HatchGrabi tooteinfo: funktsioonid, hinnad ja ettevõtte andmed",
+  "preOrder": {
+    "title": "Toiduauto ettetellimissüsteem ja kättesaamine | HatchGrab",
+    "titleShort": "Toiduauto ettetellimissüsteem | HatchGrab",
+    "description": "Lase klientidel oma toiduautost ette tellida ja kättesaamise aeg valida. Valikulised piirangud sobitavad tellimused köögi võimsusega. Proovi tasuta."
+  },
+  "onlineOrdering": {
+    "title": "Veebitellimused toiduautodele | HatchGrab {country}",
+    "titleNoCountry": "Veebitellimused toiduautodele | HatchGrab",
+    "description": "Anna oma toiduautole oma veebitellimuste leht. Kliendid tellivad otse telefonist ilma rakenduseta, lingi või QR-koodi kaudu. Proovi tasuta."
+  },
+  "kds": {
+    "title": "Toiduauto köögiekraan (KDS) | HatchGrab {country}",
+    "titleNoCountry": "Toiduauto köögiekraan (KDS) | HatchGrab",
+    "description": "Üks köögiekraan veebi ettetellimustele ja kohapealsetele tellimustele, brauseris või iPadi ja Androidi rakendustes. Loodud toiduautodele. Proovi tasuta.",
+    "descriptionWeb": "Üks köögiekraan veebi ettetellimustele ja kohapealsetele tellimustele, igas veebibrauseris. Loodud toiduautodele. Proovi tasuta."
+  }
 }

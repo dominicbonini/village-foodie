@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Sistema de comandes anticipades per a food trucks",
+    "onlineOrdering": "Comandes en línia per a food trucks",
+    "kds": "Pantalla de cuina (KDS) per a food trucks"
+  },
+  "links": {
+    "preOrder": "comandes anticipades per recollir",
+    "onlineOrdering": "la teva pròpia pàgina de comandes en línia",
+    "kds": "pantalla de cuina (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Sense quota mensual amb {plan} ({fee} en les comandes en línia).",
+    "from": "Des de {price} al mes amb {plan}.",
+    "cardFees": "Les comandes en línia tenen costos de processament dels pagaments amb targeta."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Ofereix comandes per recollir al teu food truck. Els clients fan la comanda abans d’arribar a la finestreta i trien una hora de recollida, així s’estalvien la cua.",
+    "howTitle": "Com funciona",
+    "how": {
+      "share": "Comparteix el teu enllaç de comandes o el codi QR a les xarxes socials, al teu web o al food truck.",
+      "choose": "Els clients trien el menjar i una hora de recollida, sense haver de baixar cap app.",
+      "screen": "La comanda apareix a la teva pantalla de cuina amb les comandes presencials.",
+      "collect": "Els clients recullen la comanda a l’hora que han triat."
+    },
+    "controlTitle": "Què controles tu",
+    "control": {
+      "capacity": "Un límit opcional del que prepara la cuina en cada franja horària, perquè les hores de recollida s’ajustin al que pot cuinar. Per exemple, un food truck de pizzes pot ajustar les hores de recollida a les pizzes que pot coure el forn.",
+      "spacing": "Cada quant hi ha una hora de recollida",
+      "stock": "L’estoc: els productes amb estoc definit es marquen com a esgotats automàticament",
+      "events": "Quan s’obren i es tanquen les comandes anticipades dels productes que necessiten antelació, a cada esdeveniment, festivals i esdeveniments privats inclosos"
+    },
+    "cta": "Puja una foto de la teva carta i mira la teva pàgina de comandes anticipades en menys de 60 segons."
+  },
+  "onlineOrdering": {
+    "intro": "Dona al teu food truck la seva pròpia pàgina de comandes en línia. Els clients et fan la comanda directament des del mòbil, sense baixar cap app i sense plataformes pel mig.",
+    "pageTitle": "La teva pàgina de comandes",
+    "page": {
+      "menu": "La teva carta i els teus preus",
+      "allergens": "Informació d’al·lèrgens",
+      "deals": "Menús als preus que tu decideixis",
+      "times": "Hores de recollida",
+      "delivery": "Comandes a domicili a {plans}",
+      "deliveryAll": "Comandes a domicili"
+    },
+    "shareTitle": "Comparteix-la on vulguis",
+    "share": {
+      "social": "Les teves publicacions i la teva bio a les xarxes socials",
+      "website": "El teu web",
+      "qrBranded": "Un codi QR al food truck (senzill en tots els plans; amb el teu logotip a {plans})",
+      "qrAll": "Un codi QR senzill o amb el teu logotip al food truck",
+      "qrPlain": "Un codi QR al food truck",
+      "schedule": "La teva pàgina de calendari, que mostra als clients on vendràs"
+    },
+    "builtTitle": "Pensat per a negocis de menjar sobre rodes",
+    "built": {
+      "events": "Cada esdeveniment té el seu lloc i el seu horari",
+      "private": "Esdeveniments privats on només poden demanar els clients convidats",
+      "oneScreen": "Comandes en línia i presencials en una sola pantalla de cuina",
+      "suits": "Serveix per a tota mena de food trucks i furgonetes, des de pizza, hamburgueses i cafè fins a parades de street food i càtering de festivals"
+    },
+    "cta": "Puja una foto de la teva carta i mira la teva pàgina de comandes en menys de 60 segons."
+  },
+  "kds": {
+    "introApps": "Gestiona juntes les comandes anticipades en línia i les comandes presencials en una sola pantalla de cuina (KDS). Funciona al navegador i a les apps per a iPad i Android.",
+    "introWeb": "Gestiona juntes les comandes anticipades en línia i les comandes presencials en una sola pantalla de cuina (KDS). Funciona al navegador.",
+    "screenTitle": "A la pantalla",
+    "screen": {
+      "together": "Comandes anticipades en línia i comandes presencials juntes",
+      "waiting": "Comandes pendents de preparar",
+      "ready": "Comandes llestes per entregar"
+    },
+    "busyTitle": "Pensat per als moments de més feina",
+    "busy": {
+      "walkUp": "Afegeix comandes presencials amb uns quants tocs",
+      "printing": "Imprimeix tiquets de cuina des de les apps per a iPad i Android",
+      "offlineApps": "Activa la protecció sense connexió per posar en pausa les comandes en línia si et cau la connexió; pots continuar afegint comandes presencials a les apps per a iPad i Android",
+      "offlineWeb": "Activa la protecció sense connexió per posar en pausa les comandes en línia si et cau la connexió",
+      "terminal": "Continua fent servir el teu datàfon per cobrar les comandes presencials: HatchGrab no és un TPV"
+    },
+    "cta": "Puja una foto de la teva carta i mira la teva pantalla de cuina en menys de 60 segons."
+  }
+}

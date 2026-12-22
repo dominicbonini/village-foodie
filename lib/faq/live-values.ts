@@ -14,6 +14,8 @@
 //   {trial.months}  {trialEnd.name}  {trialEnd.price}  {card.fee}  {payAtTruck}  {countries}  {plansWith.F}
 //   {apps.sentence}  {apps.offline}   phrases chosen by the country's app flags (faq.phrases.*)
 //   {email}   the country's email address (faq-email-1: lib/contact-address.ts countryEmail — its language's alias, else hello@)
+//   {terminal.keep}   seo-wording-2: "Keep using your existing card terminal, such as …, for walk-up payments." — the brands sold in the
+//                     country (public.card_terminal_brands, lib/card-terminals.ts); the sentence without "such as …" where none is listed
 import { regionNameIn } from '@/lib/region-name'
 import { offerPlans, offerTrialMonths, offerFallback } from '@/lib/plan-offer'
 import { planByKey, planPriceFor, planAllowsFeature, type PlanCatalog } from '@/lib/plans'
@@ -27,6 +29,7 @@ import { isFeature } from '@/lib/features'
 import { translatorFor } from '@/lib/i18n/translator'
 import { DEFAULT_LOCALE, isEnglish } from '@/lib/i18n/locales'
 import { countryEmail } from '@/lib/contact-address'
+import { terminalBrandsIn, type TerminalBrand } from '@/lib/card-terminals'
 import '@/lib/i18n/catalog/faq'
 
 /** One switched-on country, as the FAQ reads it. `apps`: the iPad AND the Android app are in this country's stores
@@ -36,7 +39,9 @@ export interface FaqCountry { settings: CountrySettings; apps: boolean
   comparisonUrl?: string | null }
 /** Everything a token can read: the plan catalogue and the SWITCHED-ON countries (a switched-off country is never checked).
  *  `aliases` (faq-email-1): the mail aliases list (outreach_settings 'mail_aliases') that {email} picks from; [] → hello@ everywhere. */
-export interface FaqWorld { catalog: PlanCatalog; countries: FaqCountry[]; aliases: readonly string[] }
+export interface FaqWorld { catalog: PlanCatalog; countries: FaqCountry[]; aliases: readonly string[]
+  /** seo-wording-2: the card terminal brands and where each is sold ({terminal.keep}); absent = none named anywhere. */
+  terminals?: readonly TerminalBrand[] }
 /** The stored text of one question (faq_items), as the resolver needs it. */
 export interface FaqText { questionEn: string; answerEn: string; answerSinglePlanEn: string | null; showIn: string }
 
@@ -125,6 +130,12 @@ const FIXED: Record<string, (world: FaqWorld, country: FaqCountry, locale: strin
   // seo-wording (22 December 2026): the country's comparison page while it is live — written as a link target, "[the comparison
   // page]({comparison.url})": the FAQ page shows the words as a link (lib/faq/links.ts), its JSON-LD the words alone.
   'comparison.url': (_w, country, _l, token) => (country.comparisonUrl ? { value: country.comparisonUrl } : { problem: { kind: 'empty', token } }),
+  // seo-wording-2 (22 December 2026): the brands named only where they are sold — "such as SumUp, Zettle or Square" in the UK.
+  'terminal.keep': (world, country, locale) => {
+    const brands = terminalBrandsIn(world.terminals, country.settings.countryCode)
+    const t = translatorFor(locale, 'faq')
+    return { value: brands.length ? t('phrases.terminalBrands', { brands: new Intl.ListFormat(locale, { type: 'disjunction' }).format(brands) }) : t('phrases.terminalNoBrands') }
+  },
 }
 
 /** All the token names the "i" lists, with what each one is. Plan tokens are listed per field (K = any plan key). */
@@ -145,6 +156,7 @@ export const TOKEN_HELP: [string, string][] = [
   ['{apps.offline}', 'What keeps working without signal (the app where it is in the stores, else the web dashboard)'],
   ['{email}', "Our email address for that country: its language's alias (hola@, bonjour@ …) where we have one, else hello@"],
   ['{comparison.url}', 'The country\'s comparison page, where it is live — write it as a link: [the comparison page]({comparison.url})'],
+  ['{terminal.keep}', '"Keep using your existing card terminal, such as …, for walk-up payments." — brands only where they are sold'],
 ]
 
 /** One token's value in one country, or why it has none. */

@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Sistema di preordini per food truck",
+    "onlineOrdering": "Ordini online per food truck",
+    "kds": "Monitor cucina (KDS) per food truck"
+  },
+  "links": {
+    "preOrder": "preordini e click and collect",
+    "onlineOrdering": "la tua pagina per gli ordini online",
+    "kds": "monitor cucina (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Nessun canone mensile con {plan} ({fee} sugli ordini online).",
+    "from": "Da {price} al mese con {plan}.",
+    "cardFees": "Sugli ordini online si applicano le commissioni dei pagamenti con carta."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Offri il click and collect dal tuo food truck. I clienti ordinano prima di arrivare al bancone e scelgono un orario di ritiro, così saltano la fila.",
+    "howTitle": "Come funziona",
+    "how": {
+      "share": "Condividi il tuo link per ordinare o il tuo QR code sui social, sul tuo sito o al food truck.",
+      "choose": "I clienti scelgono cosa mangiare e un orario di ritiro, senza app da scaricare.",
+      "screen": "L’ordine compare sul tuo monitor cucina insieme agli ordini al banco.",
+      "collect": "I clienti ritirano all’orario che hanno scelto."
+    },
+    "controlTitle": "Cosa controlli tu",
+    "control": {
+      "capacity": "Un limite facoltativo a quanto prepara la tua cucina in ogni fascia oraria, così gli orari di ritiro seguono quello che riesce a cucinare. Per esempio, un food truck di pizza può adattare gli orari di ritiro a quante pizze riesce a cuocere il suo forno.",
+      "spacing": "Ogni quanto ci sono gli orari di ritiro",
+      "stock": "Le scorte: gli articoli con una quantità impostata risultano esauriti in automatico",
+      "events": "Quando si aprono e si chiudono i preordini per gli articoli che richiedono preavviso, in ogni evento, festival ed eventi privati compresi"
+    },
+    "cta": "Carica una foto del tuo menu e guarda la tua pagina dei preordini in meno di 60 secondi."
+  },
+  "onlineOrdering": {
+    "intro": "Dai al tuo food truck la sua pagina per gli ordini online. I clienti ordinano direttamente da te sul telefono, senza app da scaricare e senza piattaforme in mezzo.",
+    "pageTitle": "La tua pagina degli ordini",
+    "page": {
+      "menu": "Il tuo menu e i tuoi prezzi",
+      "allergens": "Informazioni sugli allergeni",
+      "deals": "Menu combo ai prezzi che decidi tu",
+      "times": "Orari di ritiro",
+      "delivery": "Consegna con {plans}",
+      "deliveryAll": "Consegna"
+    },
+    "shareTitle": "Condividila ovunque",
+    "share": {
+      "social": "I tuoi post e la tua bio sui social",
+      "website": "Il tuo sito",
+      "qrBranded": "Un QR code sul food truck (semplice con tutti i piani; con il tuo marchio con {plans})",
+      "qrAll": "Un QR code semplice o con il tuo marchio sul food truck",
+      "qrPlain": "Un QR code sul food truck",
+      "schedule": "La tua pagina del calendario, che mostra ai clienti dove sarai"
+    },
+    "builtTitle": "Pensato per la ristorazione ambulante",
+    "built": {
+      "events": "Ogni evento ha il suo luogo e i suoi orari",
+      "private": "Eventi privati da cui possono ordinare solo i clienti invitati",
+      "oneScreen": "Ordini online e al banco su un unico monitor cucina",
+      "suits": "Adatto a ogni tipo di food truck e furgone, da pizza, hamburger e caffè ai banchi di street food e al catering per i festival"
+    },
+    "cta": "Carica una foto del tuo menu e guarda la tua pagina degli ordini in meno di 60 secondi."
+  },
+  "kds": {
+    "introApps": "Gestisci insieme preordini online e ordini al banco su un unico monitor cucina (KDS). Funziona nel browser e nelle app per iPad e Android.",
+    "introWeb": "Gestisci insieme preordini online e ordini al banco su un unico monitor cucina (KDS). Funziona nel browser.",
+    "screenTitle": "Sullo schermo",
+    "screen": {
+      "together": "Preordini online e ordini al banco insieme",
+      "waiting": "Ordini da preparare",
+      "ready": "Ordini pronti da consegnare"
+    },
+    "busyTitle": "Pensato per i momenti di punta",
+    "busy": {
+      "walkUp": "Aggiungi ordini al banco con pochi tocchi",
+      "printing": "Stampa le comande dalle app per iPad e Android",
+      "offlineApps": "Attiva la protezione offline per mettere in pausa gli ordini online se cade la connessione; puoi comunque aggiungere ordini al banco nelle app per iPad e Android",
+      "offlineWeb": "Attiva la protezione offline per mettere in pausa gli ordini online se cade la connessione",
+      "terminal": "Continua a usare il tuo POS per i pagamenti al banco: HatchGrab non è una cassa"
+    },
+    "cta": "Carica una foto del tuo menu e guarda il tuo monitor cucina in meno di 60 secondi."
+  }
+}

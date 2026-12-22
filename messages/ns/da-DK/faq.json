@@ -2,6 +2,8 @@
   "phrases": {
     "appsSentence": "Der er også en app til iPad og Android, som bliver ved med at tage imod bestillinger ved vognen, hvis du mister signalet.",
     "appsOffline": "Appen til iPad og Android tager imod bestillinger ved vognen uden signal og sender dem, når du er online igen; weboversigten kræver forbindelse.",
-    "webOffline": "Weboversigten kræver forbindelse for at vise nye bestillinger."
+    "webOffline": "Weboversigten kræver forbindelse for at vise nye bestillinger.",
+    "terminalBrands": "Bliv ved med at bruge din nuværende kortterminal, f.eks. {brands}, til betalinger ved vognen.",
+    "terminalNoBrands": "Bliv ved med at bruge din nuværende kortterminal til betalinger ved vognen."
   }
 }

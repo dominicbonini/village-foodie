@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "Online bestelsysteem voor foodtrucks | HatchGrab",
-    "description": "Vooraf bestellen en click & collect voor foodtrucks en snackwagens. Afhaaltijden, keukencapaciteit en voorraad op één plek. Probeer het gratis."
+    "title": "Foodtruck bestelsysteem & vooraf bestellen | HatchGrab",
+    "description": "Online bestelsoftware voor foodtrucks en snackwagens. Voorbestellingen, afhaaltijden, keukenbestellingen en voorraad op één plek. Probeer het gratis."
   },
   "features": {
     "title": "Foodtrucks: functies & abonnementen | HatchGrab {country}",
@@ -10,10 +10,10 @@
     "descriptionNoDelivery": "Vooraf bestellen, afhaaltijden, keukenscherm, voorraad, allergenen, combideals en bonnen printen voor foodtrucks. Vergelijk alle abonnementen."
   },
   "faq": {
-    "title": "FAQ bestelsysteem voor foodtrucks | HatchGrab {country}",
-    "titleNoCountry": "FAQ bestelsysteem voor foodtrucks | HatchGrab",
-    "description": "Antwoorden over prijzen, kosten, apparatuur, pinapparaten, bezorging en hoe online vooraf bestellen werkt voor foodtrucks en snackwagens.",
-    "descriptionNoDelivery": "Antwoorden over prijzen, kosten, apparatuur, pinapparaten en hoe online vooraf bestellen werkt voor foodtrucks en snackwagens."
+    "title": "FAQ bestelsoftware voor foodtrucks | HatchGrab {country}",
+    "titleNoCountry": "FAQ bestelsoftware voor foodtrucks | HatchGrab",
+    "description": "Antwoorden over prijzen, kosten, apparatuur, pinapparaten, bezorging en hoe online en vooraf bestellen werkt voor foodtrucks en snackwagens.",
+    "descriptionNoDelivery": "Antwoorden over prijzen, kosten, apparatuur, pinapparaten en hoe online en vooraf bestellen werkt voor foodtrucks en snackwagens."
   },
   "comparison": {
     "title": "Foodtruck-bestelsystemen vergeleken ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab is online bestel- en keukensoftware, gemaakt voor foodtrucks en mobiele cateraars. Functies, abonnementen en prijzen in {country}.",
     "descriptionNoCountry": "HatchGrab is software voor online bestellen en keukenbeheer, gemaakt voor foodtrucks en mobiele cateraars. Functies, abonnementen en prijzen."
   },
-  "appDescription": "HatchGrab is software voor online bestellen en keukenbeheer, gemaakt voor foodtrucks en mobiele cateraars. Klanten bestellen vooraf en kiezen een afhaaltijd. De truck regelt de keukencapaciteit en voorraad, en verwerkt online bestellingen en bestellingen aan de truck op één scherm.",
-  "productInfoLink": "HatchGrab productinformatie: functies, prijzen en bedrijfsgegevens"
+  "appDescription": "HatchGrab is software voor online bestellen en keukenbeheer voor foodtrucks en mobiele cateraars. Klanten bestellen vooraf via hun telefoon, terwijl ondernemers online voorbestellingen en bestellingen aan de truck samen op één keukenscherm beheren.",
+  "productInfoLink": "HatchGrab productinformatie: functies, prijzen en bedrijfsgegevens",
+  "preOrder": {
+    "title": "Foodtruck: vooraf bestellen & click & collect | HatchGrab",
+    "titleShort": "Vooraf bestellen voor foodtrucks | HatchGrab",
+    "description": "Laat klanten vooraf bestellen bij je foodtruck en een afhaaltijd kiezen. Optionele limieten stemmen bestellingen af op je keuken. Probeer gratis."
+  },
+  "onlineOrdering": {
+    "title": "Online bestellen voor foodtrucks | HatchGrab {country}",
+    "titleNoCountry": "Online bestellen voor foodtrucks | HatchGrab",
+    "description": "Geef je foodtruck een eigen online bestelpagina. Klanten bestellen rechtstreeks via hun telefoon, zonder app, via een link of QR-code. Probeer het gratis."
+  },
+  "kds": {
+    "title": "Keukenscherm (KDS) voor foodtrucks | HatchGrab {country}",
+    "titleNoCountry": "Keukenscherm (KDS) voor foodtrucks | HatchGrab",
+    "description": "Eén keukenscherm voor online voorbestellingen en bestellingen aan de truck, in een browser of de iPad- en Android-apps. Voor foodtrucks. Probeer gratis.",
+    "descriptionWeb": "Eén keukenscherm voor online voorbestellingen en bestellingen aan de truck, in elke webbrowser. Gemaakt voor foodtrucks. Probeer het gratis."
+  }
 }

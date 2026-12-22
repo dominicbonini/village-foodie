@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab：產品資訊",
-  "intro": "HatchGrab 是專為餐車與外燴打造的線上點餐與廚房管理軟體。",
   "company": "公司",
   "website": "網站",
-  "doesTitle": "HatchGrab 能做什麼",
-  "does": {
-    "preorders": "顧客用手機線上預約點餐，不需下載 App",
-    "collectionTimes": "顧客自選取餐時間，你也可以把可選時間限制在廚房做得出來的範圍內",
-    "stock": "庫存追蹤，並可將品項標示為售完",
-    "kitchenScreenApps": "廚房顯示系統同時顯示線上與現場點餐，可在網頁瀏覽器及 iPad、Android App 使用",
-    "kitchenScreenWeb": "廚房顯示系統同時顯示線上與現場點餐，可在網頁瀏覽器使用",
-    "schedulePage": "出攤行程頁面，顯示餐車在哪裡擺攤",
-    "allergens": "每道餐點的過敏原資訊",
-    "mealDeals": "套餐優惠",
-    "privateEvents": "私人活動",
-    "delivery": "外送訂單",
-    "ticketPrinting": "在 iPad 與 Android App 中列印廚房出單",
-    "whatsapp": "WhatsApp 自動回覆",
-    "socialGraphics": "社群貼文用的出攤行程圖片"
-  },
   "withPlans": "{item}（{plans}）",
   "pricesTitle": "價格（{country}）",
   "price": {
@@ -34,7 +17,7 @@
   "cardFees": "線上訂單的刷卡手續費另計",
   "trial": "免費試用，不需信用卡",
   "notTitle": "HatchGrab 不是什麼",
-  "notTill": "不是 POS 系統或刷卡機：可搭配餐車現有的刷卡機使用",
+  "notTill": "不是 POS 系統或收銀機",
   "notMarketplace": "不是外送平台：顧客直接向餐車點餐",
   "pagesTitle": "官方頁面",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "常見問題",
     "comparison": "餐車點餐系統比較"
   },
-  "lastUpdated": "最後更新：{date}"
+  "lastUpdated": "最後更新：{date}",
+  "whoTitle": "HatchGrab 適合誰",
+  "who": {
+    "trucks": "販售各種餐點的餐車與行動餐車：披薩、漢堡、咖啡、街頭小吃等",
+    "markets": "小吃攤與市集攤位",
+    "caterers": "在音樂祭與活動擺攤的外燴業者"
+  },
+  "bestFor": "最適合想讓顧客提前點餐並選擇取餐時間，並在同一個廚房畫面處理線上與現場點餐的行動餐飲業者。",
+  "notFor": "不適合：需要桌位管理的內用餐廳，或正在找 POS 系統、刷卡機的業者。",
+  "customersTitle": "顧客可以做什麼",
+  "customers": {
+    "menu": "用手機打開餐車的菜單，不需下載 App",
+    "payOnline": "線上點餐並付款",
+    "collectionTime": "選擇取餐時間",
+    "qr": "在餐車掃描 QR code 點餐",
+    "allergens": "點餐前查看過敏原資訊"
+  },
+  "truckTitle": "餐車可以做什麼",
+  "truck": {
+    "kitchenScreenApps": "在同一個廚房畫面一起管理線上預約點餐與現場點餐，可用網頁瀏覽器或 iPad、Android App",
+    "kitchenScreenWeb": "在同一個廚房畫面一起管理線上預約點餐與現場點餐，可用網頁瀏覽器",
+    "capacity": "可選擇把取餐時間限制在廚房做得出來的範圍內",
+    "stock": "追蹤庫存：設定庫存數量的品項會自動標示為售完",
+    "schedule": "用出攤行程頁面顯示在哪裡擺攤",
+    "mealDeals": "以自訂價格建立套餐優惠",
+    "privateEvents": "建立只有受邀顧客才能點餐的私人活動",
+    "offlineApps": "開啟離線訂單保護，網路中斷時暫停線上點餐；現場點餐仍可在 iPad 與 Android App 中新增",
+    "offlineWeb": "開啟離線訂單保護，網路中斷時暫停線上點餐",
+    "qrBranded": "所有方案都能使用一般 QR code，{plans} 可使用品牌 QR code",
+    "qrAll": "所有方案都能使用一般或品牌 QR code",
+    "qrPlain": "所有方案都能使用一般 QR code",
+    "delivery": "接外送訂單",
+    "printing": "在 iPad 與 Android App 中列印廚房出單",
+    "whatsappGraphics": "使用 WhatsApp 自動回覆與社群貼文用的出攤行程圖片",
+    "whatsapp": "使用 WhatsApp 自動回覆",
+    "graphics": "使用社群貼文用的出攤行程圖片"
+  },
+  "cheapest": {
+    "line": "哪個方案最划算：{bands}。",
+    "first": "每月線上訂單低於約 {amount} 選 {plan}",
+    "middle": "約 {from} 至 {to} 選 {plan}",
+    "last": "高於約 {amount} 選 {plan}",
+    "joinMore": "{a}，{b}",
+    "joinLast": "{a}，{b}"
+  },
+  "notCardReader": "不是刷卡機：可搭配餐車現有的刷卡機使用"
 }

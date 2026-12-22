@@ -2,6 +2,8 @@
   "phrases": {
     "appsSentence": "Há também uma app para iPad e Android, que continua a receber encomendas ao balcão se perder a rede.",
     "appsOffline": "A app para iPad e Android continua a receber encomendas ao balcão sem rede e envia-as quando voltar a estar online; o painel web precisa de ligação.",
-    "webOffline": "O painel web precisa de ligação para mostrar as novas encomendas."
+    "webOffline": "O painel web precisa de ligação para mostrar as novas encomendas.",
+    "terminalBrands": "Continue a usar o seu terminal de pagamento atual, como {brands}, para as encomendas ao balcão.",
+    "terminalNoBrands": "Continue a usar o seu terminal de pagamento atual para as encomendas ao balcão."
   }
 }

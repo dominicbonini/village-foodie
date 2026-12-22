@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: taarifa za bidhaa",
-  "intro": "HatchGrab ni programu ya oda mtandaoni na usimamizi wa jiko, iliyotengenezwa kwa ajili ya food truck na huduma za upishi zinazotembea.",
   "company": "Kampuni",
   "website": "Tovuti",
-  "doesTitle": "HatchGrab inafanya nini",
-  "does": {
-    "preorders": "Oda za mapema mtandaoni kutoka kwenye simu ya mteja, bila kupakua programu",
-    "collectionTimes": "Wateja wanachagua muda wa kuchukua oda, na unaweza kuweka kikomo cha nyakati zinazotolewa kulingana na kiasi ambacho jiko linaweza kupika",
-    "stock": "Ufuatiliaji wa stoku, bidhaa zikionyeshwa kuwa zimeisha",
-    "kitchenScreenApps": "Skrini ya jikoni kwa oda za mtandaoni na za papo hapo kwa pamoja, kwenye kivinjari na kwenye programu za iPad na Android",
-    "kitchenScreenWeb": "Skrini ya jikoni kwa oda za mtandaoni na za papo hapo kwa pamoja, kwenye kivinjari",
-    "schedulePage": "Ukurasa wa ratiba unaoonyesha mahali food truck inapofanya biashara",
-    "allergens": "Taarifa za viambato vinavyosababisha mzio kwa kila mlo",
-    "mealDeals": "Ofa za mlo (combo)",
-    "privateEvents": "Shughuli binafsi",
-    "delivery": "Oda za kusafirishwa",
-    "ticketPrinting": "Kuchapisha tiketi za jikoni kwenye programu za iPad na Android",
-    "whatsapp": "Majibu ya kiotomatiki ya WhatsApp",
-    "socialGraphics": "Picha za ratiba kwa mitandao ya kijamii"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Bei ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "hakuna ada ya HatchGrab kwa oda za mtandaoni"
   },
   "walkUpFree": "Oda za papo hapo hazitozwi ada ya HatchGrab kamwe",
-  "cardFees": "Ada za kuchakata malipo ya kadi kwa oda za mtandaoni hutozwa kando",
+  "cardFees": "Ada za kuchakata malipo ya kadi zinatumika kwa oda za mtandaoni",
   "trial": "Jaribio bila malipo, hakuna kadi inayohitajika",
   "notTitle": "Kile ambacho HatchGrab si",
-  "notTill": "Si POS wala mashine ya kadi: inafanya kazi pamoja na mashine ya kadi ambayo food truck tayari inatumia",
+  "notTill": "Si mashine ya kuuzia wala mfumo wa POS",
   "notMarketplace": "Si jukwaa la kusafirisha chakula: wateja wanaagiza moja kwa moja kutoka kwa food truck",
   "pagesTitle": "Kurasa rasmi",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Maswali yanayoulizwa mara kwa mara",
     "comparison": "Ulinganisho wa mifumo ya oda kwa food truck"
   },
-  "lastUpdated": "Ilisasishwa mwisho: {date}"
+  "lastUpdated": "Ilisasishwa mwisho: {date}",
+  "whoTitle": "HatchGrab ni kwa ajili ya nani",
+  "who": {
+    "trucks": "Food truck na magari ya vyakula yanayouza aina yoyote ya chakula: piza, baga, kahawa, vyakula vya mtaani na zaidi",
+    "markets": "Wauzaji wa vyakula vya mtaani na vibanda vya sokoni",
+    "caterers": "Huduma za upishi zinazotembea kwenye tamasha na shughuli"
+  },
+  "bestFor": "Inafaa zaidi kwa biashara za vyakula zinazotembea zinazotaka wateja waagize mapema na kuchagua muda wa kuchukua, huku oda za mtandaoni na za papo hapo zikiwa kwenye skrini moja ya jikoni.",
+  "notFor": "Haifai kwa: migahawa ya kukaa inayohitaji kusimamia meza, au biashara zinazotafuta mashine ya POS au mashine ya kadi.",
+  "customersTitle": "Wateja wanaweza kufanya nini",
+  "customers": {
+    "menu": "Kufungua menyu ya food truck kwenye simu, bila kupakua programu",
+    "payOnline": "Kuagiza na kulipa mtandaoni",
+    "collectionTime": "Kuchagua muda wa kuchukua",
+    "qr": "Kuagiza kwa kuskani msimbo wa QR kwenye food truck",
+    "allergens": "Kuona taarifa za mzio kabla ya kuagiza"
+  },
+  "truckTitle": "Food truck inaweza kufanya nini",
+  "truck": {
+    "kitchenScreenApps": "Kusimamia oda za mapema mtandaoni na oda za papo hapo pamoja kwenye skrini moja ya jikoni, kwenye kivinjari au programu za iPad na Android",
+    "kitchenScreenWeb": "Kusimamia oda za mapema mtandaoni na oda za papo hapo pamoja kwenye skrini moja ya jikoni, kwenye kivinjari",
+    "capacity": "Kwa hiari, kuweka kikomo cha nyakati za kuchukua kulingana na kile jiko linaweza kupika",
+    "stock": "Kufuatilia stoku: bidhaa zenye idadi ya stoku zinaonyeshwa kuwa zimeisha zenyewe",
+    "schedule": "Kuonyesha mahali inapofanya biashara kwenye ukurasa wa ratiba",
+    "mealDeals": "Kuunda ofa za mlo kwa bei inazoweka",
+    "privateEvents": "Kuandaa shughuli binafsi ambazo wateja walioalikwa tu wanaweza kuagiza",
+    "offlineApps": "Kuwasha ulinzi wa nje ya mtandao ili kusitisha oda mtandaoni mtandao ukikatika; oda za papo hapo bado zinaweza kuongezwa kwenye programu za iPad na Android",
+    "offlineWeb": "Kuwasha ulinzi wa nje ya mtandao ili kusitisha oda mtandaoni mtandao ukikatika",
+    "qrBranded": "Kutumia msimbo wa QR wa kawaida kwenye kila kifurushi, au msimbo wa QR wenye nembo kwenye {plans}",
+    "qrAll": "Kutumia msimbo wa QR wa kawaida au wenye nembo kwenye kila kifurushi",
+    "qrPlain": "Kutumia msimbo wa QR wa kawaida kwenye kila kifurushi",
+    "delivery": "Kupokea oda za kusafirishwa",
+    "printing": "Kuchapisha tiketi za jikoni kutoka programu za iPad na Android",
+    "whatsappGraphics": "Kutumia majibu ya kiotomatiki ya WhatsApp na picha za ratiba kwa mitandao ya kijamii",
+    "whatsapp": "Kutumia majibu ya kiotomatiki ya WhatsApp",
+    "graphics": "Kutumia picha za ratiba kwa mitandao ya kijamii"
+  },
+  "cheapest": {
+    "line": "Kifurushi kipi ni nafuu zaidi: {bands}.",
+    "first": "{plan} chini ya takriban {amount} za oda mtandaoni kwa mwezi",
+    "middle": "{plan} kuanzia takriban {from} hadi {to}",
+    "last": "{plan} zaidi ya takriban {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} na {b}"
+  },
+  "notCardReader": "Si mashine ya kadi: inafanya kazi pamoja na mashine ya kadi ambayo food truck tayari inatumia"
 }

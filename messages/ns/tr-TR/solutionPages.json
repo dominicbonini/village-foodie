@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Food truck ön sipariş sistemi",
+    "onlineOrdering": "Food truck’lar için online sipariş",
+    "kds": "Food truck’lar için mutfak ekranı sistemi"
+  },
+  "links": {
+    "preOrder": "ön sipariş ve gel al",
+    "onlineOrdering": "kendi online sipariş sayfanız",
+    "kds": "mutfak ekranı sistemi"
+  },
+  "pricing": {
+    "noMonthly": "{plan} paketinde aylık ücret yok (online siparişlerde {fee}).",
+    "from": "{plan} paketinde aylık başlangıç fiyatı {price}.",
+    "cardFees": "Online siparişlerde kart işlem ücretleri uygulanır."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Food truck’ınızda gel al hizmeti sunun. Müşteriler servis penceresine gelmeden önce sipariş verir ve teslim alma saatini seçer, böylece sıra beklemez.",
+    "howTitle": "Nasıl çalışır",
+    "how": {
+      "share": "Sipariş linkinizi veya QR kodunuzu sosyal medyada, web sitenizde ya da food truck’ta paylaşın.",
+      "choose": "Müşteriler uygulama indirmeden yemeklerini ve teslim alma saatini seçer.",
+      "screen": "Sipariş, yerinde siparişlerinizle birlikte mutfak ekranınızda görünür.",
+      "collect": "Müşteriler siparişlerini seçtikleri saatte teslim alır."
+    },
+    "controlTitle": "Neleri siz belirlersiniz",
+    "control": {
+      "capacity": "Her zaman diliminde mutfağınızın ne kadar pişireceğine isteğe bağlı bir sınır; böylece teslim alma saatleri mutfağın yetiştirebileceğine uyar. Örneğin bir pizza aracı, teslim alma saatlerini fırınının pişirebileceği pizza sayısına göre ayarlayabilir.",
+      "spacing": "Teslim alma saatleri arasındaki aralık",
+      "stock": "Stok: stok adedi girilen ürünler otomatik olarak tükendi olarak işaretlenir",
+      "events": "Önceden sipariş gerektiren ürünlerde ön siparişlerin ne zaman açılıp kapanacağı; festivaller ve özel etkinlikler dahil her etkinlikte"
+    },
+    "cta": "Menünüzün fotoğrafını yükleyin, ön sipariş sayfanızı 60 saniyeden kısa sürede görün."
+  },
+  "onlineOrdering": {
+    "intro": "Food truck’ınıza kendi online sipariş sayfasını verin. Müşteriler uygulama indirmeden ve arada bir platform olmadan, telefonlarından doğrudan sizden sipariş verir.",
+    "pageTitle": "Sipariş sayfanız",
+    "page": {
+      "menu": "Menünüz ve fiyatlarınız",
+      "allergens": "Alerjen bilgileri",
+      "deals": "Fiyatını sizin belirlediğiniz menü kampanyaları",
+      "times": "Teslim alma saatleri",
+      "delivery": "{plans} paketlerinde teslimat",
+      "deliveryAll": "Teslimat"
+    },
+    "shareTitle": "Her yerde paylaşın",
+    "share": {
+      "social": "Sosyal medya paylaşımlarınız ve biyografiniz",
+      "website": "Web siteniz",
+      "qrBranded": "Food truck’ta bir QR kod (her pakette sade; {plans} paketlerinde logolu)",
+      "qrAll": "Food truck’ta sade veya logolu bir QR kod",
+      "qrPlain": "Food truck’ta bir QR kod",
+      "schedule": "Müşterilere nerede satış yapacağınızı gösteren program sayfanız"
+    },
+    "builtTitle": "Seyyar yemek işletmeleri için tasarlandı",
+    "built": {
+      "events": "Her etkinliğin kendi yeri ve saatleri var",
+      "private": "Yalnızca davet edilen müşterilerin sipariş verebildiği özel etkinlikler",
+      "oneScreen": "Online ve yerinde siparişler tek mutfak ekranında",
+      "suits": "Pizza, burger ve kahveden sokak yemeği tezgâhlarına ve festival catering’ine kadar her türlü food truck ve yemek aracına uygun"
+    },
+    "cta": "Menünüzün fotoğrafını yükleyin, sipariş sayfanızı 60 saniyeden kısa sürede görün."
+  },
+  "kds": {
+    "introApps": "Online ön siparişleri ve yerinde siparişleri tek bir mutfak ekranında (KDS) birlikte yönetin. Web tarayıcısında ve iPad ile Android uygulamalarında çalışır.",
+    "introWeb": "Online ön siparişleri ve yerinde siparişleri tek bir mutfak ekranında (KDS) birlikte yönetin. Web tarayıcısında çalışır.",
+    "screenTitle": "Ekranda",
+    "screen": {
+      "together": "Online ön siparişler ve yerinde siparişler bir arada",
+      "waiting": "Hazırlanmayı bekleyen siparişler",
+      "ready": "Teslime hazır siparişler"
+    },
+    "busyTitle": "Yoğun servis için tasarlandı",
+    "busy": {
+      "walkUp": "Yerinde siparişleri birkaç dokunuşla ekleyin",
+      "printing": "iPad ve Android uygulamalarından mutfak fişi yazdırın",
+      "offlineApps": "Bağlantınız koparsa online siparişleri duraklatmak için çevrimdışı korumayı açın; yerinde siparişler iPad ve Android uygulamalarında eklenmeye devam edebilir",
+      "offlineWeb": "Bağlantınız koparsa online siparişleri duraklatmak için çevrimdışı korumayı açın",
+      "terminal": "Yerinde ödemeler için mevcut POS cihazınızı kullanmaya devam edin: HatchGrab bir yazarkasa değildir"
+    },
+    "cta": "Menünüzün fotoğrafını yükleyin, mutfak ekranınızı 60 saniyeden kısa sürede görün."
+  }
+}

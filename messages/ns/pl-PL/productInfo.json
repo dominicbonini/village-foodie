@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: informacje o produkcie",
-  "intro": "HatchGrab to oprogramowanie do zamówień online i zarządzania kuchnią, stworzone dla food trucków i gastronomii mobilnej.",
   "company": "Firma",
   "website": "Strona internetowa",
-  "doesTitle": "Co robi HatchGrab",
-  "does": {
-    "preorders": "Zamówienia online z wyprzedzeniem z telefonu klienta, bez pobierania aplikacji",
-    "collectionTimes": "Klienci wybierają godzinę odbioru, a ty możesz ograniczyć oferowane godziny do tego, co kuchnia zdąży przygotować",
-    "stock": "Śledzenie zapasów z oznaczaniem pozycji jako wyprzedane",
-    "kitchenScreenApps": "Ekran kuchenny dla zamówień online i na miejscu razem, w przeglądarce oraz w aplikacjach na iPad i Android",
-    "kitchenScreenWeb": "Ekran kuchenny dla zamówień online i na miejscu razem, w przeglądarce",
-    "schedulePage": "Strona z harmonogramem pokazująca, gdzie sprzedaje food truck",
-    "allergens": "Informacje o alergenach dla każdego dania",
-    "mealDeals": "Zestawy",
-    "privateEvents": "Wydarzenia prywatne",
-    "delivery": "Zamówienia z dostawą",
-    "ticketPrinting": "Drukowanie bonów kuchennych w aplikacjach na iPad i Android",
-    "whatsapp": "Automatyczne odpowiedzi WhatsApp",
-    "socialGraphics": "Grafiki z harmonogramem do mediów społecznościowych"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Ceny ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "bez prowizji HatchGrab od zamówień online"
   },
   "walkUpFree": "Od zamówień na miejscu HatchGrab nigdy nie pobiera prowizji",
-  "cardFees": "Opłaty za obsługę płatności kartą przy zamówieniach online są naliczane osobno",
+  "cardFees": "Za zamówienia online obowiązują opłaty za obsługę płatności kartą",
   "trial": "Bezpłatny okres próbny, karta niepotrzebna",
   "notTitle": "Czym HatchGrab nie jest",
-  "notTill": "To nie system POS ani czytnik kart: działa razem z terminalem płatniczym, którego food truck już używa",
+  "notTill": "To nie kasa fiskalna ani system POS",
   "notMarketplace": "To nie platforma dostaw jedzenia: klienci zamawiają bezpośrednio w food trucku",
   "pagesTitle": "Oficjalne strony",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Najczęściej zadawane pytania",
     "comparison": "Porównanie systemów zamówień dla food trucków"
   },
-  "lastUpdated": "Ostatnia aktualizacja: {date}"
+  "lastUpdated": "Ostatnia aktualizacja: {date}",
+  "whoTitle": "Dla kogo jest HatchGrab",
+  "who": {
+    "trucks": "Food trucki z każdym rodzajem jedzenia: pizza, burgery, kawa, street food i nie tylko",
+    "markets": "Sprzedawcy street foodu i stoiska na targach",
+    "caterers": "Gastronomia mobilna na festiwalach i wydarzeniach"
+  },
+  "bestFor": "Najlepszy dla mobilnych biznesów gastronomicznych, które chcą, by klienci zamawiali z wyprzedzeniem i wybierali godzinę odbioru, a zamówienia online i na miejscu trafiały na jeden ekran kuchenny.",
+  "notFor": "Nie dla: restauracji z obsługą przy stolikach, które potrzebują zarządzania stolikami, ani firm szukających kasy fiskalnej lub czytnika kart.",
+  "customersTitle": "Co mogą klienci",
+  "customers": {
+    "menu": "Otworzyć menu food trucka na telefonie, bez pobierania aplikacji",
+    "payOnline": "Zamówić i zapłacić online",
+    "collectionTime": "Wybrać godzinę odbioru",
+    "qr": "Zamówić, skanując kod QR przy food trucku",
+    "allergens": "Sprawdzić informacje o alergenach przed zamówieniem"
+  },
+  "truckTitle": "Co może food truck",
+  "truck": {
+    "kitchenScreenApps": "Obsługiwać zamówienia online z wyprzedzeniem i zamówienia na miejscu razem na jednym ekranie kuchennym, w przeglądarce lub w aplikacjach na iPad i Android",
+    "kitchenScreenWeb": "Obsługiwać zamówienia online z wyprzedzeniem i zamówienia na miejscu razem na jednym ekranie kuchennym, w przeglądarce",
+    "capacity": "Opcjonalnie ograniczyć godziny odbioru do tego, co kuchnia zdąży przygotować",
+    "stock": "Śledzić zapasy: pozycje z liczbą sztuk są automatycznie oznaczane jako wyprzedane",
+    "schedule": "Pokazywać na stronie z harmonogramem, gdzie sprzedaje",
+    "mealDeals": "Tworzyć zestawy w ustalonych przez siebie cenach",
+    "privateEvents": "Tworzyć wydarzenia prywatne, w których zamawiać mogą tylko zaproszeni klienci",
+    "offlineApps": "Włączyć ochronę zamówień offline, która wstrzymuje zamówienia online po utracie połączenia; zamówienia na miejscu można nadal dodawać w aplikacjach na iPad i Android",
+    "offlineWeb": "Włączyć ochronę zamówień offline, która wstrzymuje zamówienia online po utracie połączenia",
+    "qrBranded": "Używać zwykłego kodu QR w każdym planie lub kodu QR z logo w planach {plans}",
+    "qrAll": "Używać zwykłego kodu QR lub kodu QR z logo w każdym planie",
+    "qrPlain": "Używać zwykłego kodu QR w każdym planie",
+    "delivery": "Przyjmować zamówienia z dostawą",
+    "printing": "Drukować bony kuchenne z aplikacji na iPad i Android",
+    "whatsapp": "Korzystać z automatycznych odpowiedzi WhatsApp",
+    "whatsappGraphics": "Korzystać z automatycznych odpowiedzi WhatsApp i grafik z harmonogramem do mediów społecznościowych",
+    "graphics": "Korzystać z grafik z harmonogramem do mediów społecznościowych"
+  },
+  "cheapest": {
+    "line": "Który plan jest najtańszy: {bands}.",
+    "first": "{plan} poniżej ok. {amount} zamówień online miesięcznie",
+    "middle": "{plan} od ok. {from} do {to}",
+    "last": "{plan} powyżej ok. {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} i {b}"
+  },
+  "notCardReader": "To nie czytnik kart: działa razem z terminalem płatniczym, którego food truck już używa"
 }

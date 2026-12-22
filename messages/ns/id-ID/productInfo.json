@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: informasi produk",
-  "intro": "HatchGrab adalah software pemesanan online dan manajemen dapur yang dibuat untuk food truck dan usaha kuliner keliling.",
   "company": "Perusahaan",
   "website": "Situs web",
-  "doesTitle": "Yang dilakukan HatchGrab",
-  "does": {
-    "preorders": "Pre-order online dari ponsel pelanggan, tanpa perlu mengunduh aplikasi",
-    "collectionTimes": "Pelanggan memilih waktu pengambilan, dan Anda bisa membatasi waktu yang ditawarkan sesuai kemampuan dapur memasak",
-    "stock": "Pelacakan stok, dengan item yang ditandai habis",
-    "kitchenScreenApps": "Layar dapur untuk pesanan online dan pesanan langsung di tempat sekaligus, di browser web serta di aplikasi iPad dan Android",
-    "kitchenScreenWeb": "Layar dapur untuk pesanan online dan pesanan langsung di tempat sekaligus, di browser web",
-    "schedulePage": "Halaman jadwal yang menunjukkan lokasi truk berjualan",
-    "allergens": "Informasi alergen untuk setiap hidangan",
-    "mealDeals": "Promo dan bundel",
-    "privateEvents": "Acara pribadi",
-    "delivery": "Pesanan antar",
-    "ticketPrinting": "Cetak tiket dapur di aplikasi iPad dan Android",
-    "whatsapp": "Balasan otomatis WhatsApp",
-    "socialGraphics": "Grafis jadwal untuk media sosial"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Harga ({country})",
   "price": {
@@ -34,7 +17,7 @@
   "cardFees": "Biaya pemrosesan kartu untuk pesanan online dikenakan terpisah",
   "trial": "Uji coba gratis, tanpa kartu",
   "notTitle": "Yang bukan HatchGrab",
-  "notTill": "Bukan aplikasi kasir atau mesin EDC: HatchGrab bekerja berdampingan dengan mesin EDC yang sudah dipakai truk",
+  "notTill": "Bukan aplikasi kasir atau sistem POS",
   "notMarketplace": "Bukan platform pesan antar: pelanggan memesan langsung dari truk",
   "pagesTitle": "Halaman resmi",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Pertanyaan umum",
     "comparison": "Perbandingan aplikasi pemesanan food truck"
   },
-  "lastUpdated": "Terakhir diperbarui: {date}"
+  "lastUpdated": "Terakhir diperbarui: {date}",
+  "whoTitle": "Untuk siapa HatchGrab",
+  "who": {
+    "trucks": "Food truck dan gerobak makanan dengan menu apa pun: pizza, burger, kopi, jajanan kaki lima, dan lainnya",
+    "markets": "Pedagang kaki lima dan stan di pasar atau bazar",
+    "caterers": "Katering keliling di festival dan acara"
+  },
+  "bestFor": "Paling cocok untuk usaha kuliner keliling yang ingin pelanggan memesan lebih dulu dan memilih waktu pengambilan, dengan pesanan online dan pesanan langsung di tempat di satu layar dapur.",
+  "notFor": "Tidak cocok untuk: restoran makan di tempat yang butuh manajemen meja, atau usaha yang mencari aplikasi kasir atau mesin EDC.",
+  "customersTitle": "Yang bisa dilakukan pelanggan",
+  "customers": {
+    "menu": "Membuka menu truk di ponsel, tanpa perlu mengunduh aplikasi",
+    "payOnline": "Memesan dan membayar online",
+    "collectionTime": "Memilih waktu pengambilan",
+    "qr": "Memesan dengan memindai kode QR di truk",
+    "allergens": "Melihat informasi alergen sebelum memesan"
+  },
+  "truckTitle": "Yang bisa dilakukan truk",
+  "truck": {
+    "kitchenScreenApps": "Mengelola pre-order online dan pesanan langsung di tempat bersama-sama di satu layar dapur, di browser web atau aplikasi iPad dan Android",
+    "kitchenScreenWeb": "Mengelola pre-order online dan pesanan langsung di tempat bersama-sama di satu layar dapur, di browser web",
+    "capacity": "Membatasi waktu pengambilan sesuai kemampuan dapur memasak (opsional)",
+    "stock": "Melacak stok: item yang punya jumlah stok otomatis ditandai habis",
+    "schedule": "Menunjukkan lokasi berjualan di halaman jadwal",
+    "mealDeals": "Membuat promo dan bundel dengan harga yang ditentukan sendiri",
+    "privateEvents": "Membuat acara pribadi yang hanya bisa dipesan oleh pelanggan yang diundang",
+    "offlineApps": "Menyalakan perlindungan pesanan saat offline untuk menjeda pemesanan online jika koneksi putus; pesanan langsung di tempat tetap bisa ditambahkan di aplikasi iPad dan Android",
+    "offlineWeb": "Menyalakan perlindungan pesanan saat offline untuk menjeda pemesanan online jika koneksi putus",
+    "qrBranded": "Memakai kode QR biasa di semua paket, atau kode QR dengan logo di paket {plans}",
+    "qrAll": "Memakai kode QR biasa atau dengan logo di semua paket",
+    "qrPlain": "Memakai kode QR biasa di semua paket",
+    "delivery": "Menerima pesanan antar",
+    "printing": "Mencetak tiket dapur dari aplikasi iPad dan Android",
+    "whatsappGraphics": "Memakai balasan otomatis WhatsApp dan grafis jadwal untuk media sosial",
+    "whatsapp": "Memakai balasan otomatis WhatsApp",
+    "graphics": "Memakai grafis jadwal untuk media sosial"
+  },
+  "cheapest": {
+    "line": "Paket paling hemat: {bands}.",
+    "first": "{plan} jika pesanan online di bawah sekitar {amount} per bulan",
+    "middle": "{plan} dari sekitar {from} sampai {to}",
+    "last": "{plan} di atas sekitar {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a}, dan {b}"
+  },
+  "notCardReader": "Bukan mesin EDC: HatchGrab bekerja berdampingan dengan mesin EDC yang sudah dipakai truk"
 }

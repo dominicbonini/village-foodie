@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "Es gibt zusätzlich eine App für iPad und Android, die Bestellungen vor Ort weiter annimmt, wenn Sie den Empfang verlieren.",
       "appsOffline": "Die App für iPad und Android nimmt Bestellungen vor Ort auch ohne Empfang an und sendet sie, sobald Sie wieder online sind; das Web-Dashboard braucht eine Verbindung.",
-      "webOffline": "Das Web-Dashboard braucht eine Verbindung, um neue Bestellungen anzuzeigen."
+      "webOffline": "Das Web-Dashboard braucht eine Verbindung, um neue Bestellungen anzuzeigen.",
+      "terminalBrands": "Nutzen Sie für Zahlungen vor Ort einfach weiter Ihr bisheriges Kartenterminal, etwa {brands}.",
+      "terminalNoBrands": "Nutzen Sie für Zahlungen vor Ort einfach weiter Ihr bisheriges Kartenterminal."
     }
   },
   "paperwork": {
@@ -8067,7 +8069,7 @@
   "seo": {
     "home": {
       "title": "Foodtruck-Bestellsystem & Online-Vorbestellung | HatchGrab",
-      "description": "Online-Vorbestellung und Click & Collect für Foodtrucks und Imbisswagen. Abholzeiten, Küchenkapazität und Bestand an einem Ort. Jetzt kostenlos testen."
+      "description": "Online-Bestellsystem für Foodtrucks und Imbisswagen. Vorbestellungen, Abholzeiten, Küchenbestellungen und Bestand an einem Ort. Kostenlos testen."
     },
     "features": {
       "title": "Funktionen & Tarife für Foodtrucks | HatchGrab {country}",
@@ -8076,10 +8078,10 @@
       "descriptionNoDelivery": "Vorbestellung, Abholzeiten, Küchenmonitor, Bestand, Allergene, Menüs und Bondruck für Foodtrucks. Alle Tarife im Vergleich."
     },
     "faq": {
-      "title": "FAQ zum Foodtruck-Bestellsystem | HatchGrab {country}",
-      "titleNoCountry": "FAQ zum Foodtruck-Bestellsystem | HatchGrab",
-      "description": "Antworten zu Preisen, Gebühren, Geräten, Kartenterminals, Lieferung und dazu, wie Online-Vorbestellungen für Foodtrucks und Imbisswagen funktionieren.",
-      "descriptionNoDelivery": "Antworten zu Preisen, Gebühren, Geräten, Kartenterminals und dazu, wie Online-Vorbestellungen für Foodtrucks und Imbisswagen funktionieren."
+      "title": "FAQ zur Foodtruck-Bestellsoftware | HatchGrab {country}",
+      "titleNoCountry": "FAQ zur Foodtruck-Bestellsoftware | HatchGrab",
+      "description": "Antworten zu Preisen, Gebühren, Geräten, Kartenterminals, Lieferung und wie Online-Bestellung und Vorbestellung bei Foodtrucks funktionieren.",
+      "descriptionNoDelivery": "Antworten zu Preisen, Gebühren, Geräten, Kartenterminals und dazu, wie Online-Bestellung und Vorbestellung bei Foodtrucks funktionieren."
     },
     "comparison": {
       "title": "Foodtruck-Bestellsysteme: Vergleich {country} | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab ist Online-Bestell- und Küchensoftware, entwickelt für Foodtrucks und mobile Caterer. Funktionen, Tarife und Preise ({country}).",
       "descriptionNoCountry": "HatchGrab ist Online-Bestell- und Küchensoftware, entwickelt für Foodtrucks und mobile Caterer. Funktionen, Tarife und Preise."
     },
-    "appDescription": "HatchGrab ist Software für Online-Bestellungen und Küchenmanagement, entwickelt für Foodtrucks und mobile Caterer. Kunden bestellen vorab und wählen eine Abholzeit. Der Foodtruck steuert Küchenkapazität und Bestand und wickelt Online-Bestellungen und Bestellungen vor Ort auf einem Bildschirm ab.",
-    "productInfoLink": "HatchGrab Produktinformationen: Funktionen, Preise und Angaben zum Unternehmen"
+    "appDescription": "HatchGrab ist Software für Online-Bestellungen und Küchenmanagement für Foodtrucks und mobile Caterer. Kunden bestellen vorab per Smartphone, und Betreiber verwalten Online-Vorbestellungen und Bestellungen vor Ort zusammen auf einem Küchenmonitor.",
+    "productInfoLink": "HatchGrab Produktinformationen: Funktionen, Preise und Angaben zum Unternehmen",
+    "preOrder": {
+      "title": "Foodtruck-Vorbestellsystem & Click & Collect | HatchGrab",
+      "titleShort": "Vorbestellsystem für Foodtrucks | HatchGrab",
+      "description": "Lassen Sie Kunden bei Ihrem Foodtruck vorbestellen und eine Abholzeit wählen. Optionale Limits passen Bestellungen an Ihre Küche an. Kostenlos testen."
+    },
+    "onlineOrdering": {
+      "title": "Online-Bestellsystem für Foodtrucks | HatchGrab {country}",
+      "titleNoCountry": "Online-Bestellsystem für Foodtrucks | HatchGrab",
+      "description": "Ihr Foodtruck bekommt eine eigene Online-Bestellseite. Kunden bestellen direkt per Smartphone, ohne App, über einen Link oder QR-Code. Kostenlos testen."
+    },
+    "kds": {
+      "title": "Küchenmonitor (KDS) für Foodtrucks | HatchGrab {country}",
+      "titleNoCountry": "Küchenmonitor (KDS) für Foodtrucks | HatchGrab",
+      "description": "Ein Küchenmonitor für Online-Vorbestellungen und Bestellungen vor Ort, im Browser oder in den Apps für iPad und Android. Für Foodtrucks. Kostenlos testen.",
+      "descriptionWeb": "Ein Küchenmonitor für Online-Vorbestellungen und Bestellungen vor Ort, in jedem Webbrowser. Für Foodtrucks gemacht. Kostenlos testen."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: Produktinformationen",
-    "intro": "HatchGrab ist Software für Online-Bestellungen und Küchenmanagement, entwickelt für Foodtrucks und mobile Caterer.",
     "company": "Unternehmen",
     "website": "Website",
-    "doesTitle": "Was HatchGrab kann",
-    "does": {
-      "preorders": "Online-Vorbestellungen über das Smartphone der Kunden, ohne App-Download",
-      "collectionTimes": "Kunden wählen eine Abholzeit, und Sie können die angebotenen Zeiten auf das begrenzen, was die Küche schafft",
-      "stock": "Bestandsführung, ausverkaufte Artikel werden als ausverkauft gekennzeichnet",
-      "kitchenScreenApps": "Küchenmonitor für Online-Bestellungen und Bestellungen vor Ort zusammen, im Webbrowser und in den Apps für iPad und Android",
-      "kitchenScreenWeb": "Küchenmonitor für Online-Bestellungen und Bestellungen vor Ort zusammen, im Webbrowser",
-      "schedulePage": "Terminseite, die zeigt, wo der Foodtruck steht",
-      "allergens": "Allergeninformationen zu jedem Gericht",
-      "mealDeals": "Menüs",
-      "privateEvents": "Private Events",
-      "delivery": "Lieferbestellungen",
-      "ticketPrinting": "Druck von Küchenbons in den Apps für iPad und Android",
-      "whatsapp": "Automatische WhatsApp-Antworten",
-      "socialGraphics": "Social-Media-Grafiken mit Ihren Terminen"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Preise ({country})",
     "price": {
@@ -8129,10 +8130,10 @@
       "noFee": "keine HatchGrab-Gebühr auf Online-Bestellungen"
     },
     "walkUpFree": "Auf Bestellungen vor Ort fällt nie eine HatchGrab-Gebühr an",
-    "cardFees": "Gebühren für Kartenzahlungen bei Online-Bestellungen werden separat berechnet",
+    "cardFees": "Für Online-Bestellungen fallen Kartenzahlungsgebühren an",
     "trial": "Kostenlose Testphase, keine Kreditkarte nötig",
     "notTitle": "Was HatchGrab nicht ist",
-    "notTill": "Kein Kassensystem und kein Kartenlesegerät: HatchGrab arbeitet mit dem Kartenterminal, das der Foodtruck bereits nutzt",
+    "notTill": "Kein Kassensystem",
     "notMarketplace": "Keine Lieferplattform: Kunden bestellen direkt beim Foodtruck",
     "pagesTitle": "Offizielle Seiten",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Häufige Fragen",
       "comparison": "Foodtruck-Bestellsysteme im Vergleich"
     },
-    "lastUpdated": "Zuletzt aktualisiert: {date}"
+    "lastUpdated": "Zuletzt aktualisiert: {date}",
+    "whoTitle": "Für wen HatchGrab gemacht ist",
+    "who": {
+      "trucks": "Foodtrucks und Imbisswagen mit jeder Art von Essen: Pizza, Burger, Kaffee, Streetfood und mehr",
+      "markets": "Streetfood-Händler und Marktstände",
+      "caterers": "Mobile Caterer auf Festivals und Events"
+    },
+    "bestFor": "Ideal für mobile Gastronomie, deren Kunden vorab bestellen und eine Abholzeit wählen sollen, mit Online-Bestellungen und Bestellungen vor Ort auf einem Küchenmonitor.",
+    "notFor": "Nicht geeignet für: Restaurants mit Bedienung am Tisch, die eine Tischverwaltung brauchen, oder Betriebe, die ein Kassensystem oder Kartenlesegerät suchen.",
+    "customersTitle": "Was Kunden tun können",
+    "customers": {
+      "menu": "Die Speisekarte des Foodtrucks auf dem Smartphone öffnen, ohne App-Download",
+      "payOnline": "Online bestellen und bezahlen",
+      "collectionTime": "Eine Abholzeit wählen",
+      "qr": "Per QR-Code am Foodtruck bestellen",
+      "allergens": "Vor der Bestellung Allergeninformationen sehen"
+    },
+    "truckTitle": "Was der Foodtruck tun kann",
+    "truck": {
+      "kitchenScreenApps": "Online-Vorbestellungen und Bestellungen vor Ort zusammen auf einem Küchenmonitor verwalten, im Webbrowser oder in den Apps für iPad und Android",
+      "kitchenScreenWeb": "Online-Vorbestellungen und Bestellungen vor Ort zusammen auf einem Küchenmonitor verwalten, im Webbrowser",
+      "capacity": "Abholzeiten auf Wunsch auf das begrenzen, was die Küche schafft",
+      "stock": "Bestand verfolgen: Artikel mit Bestandszahl werden automatisch als ausverkauft markiert",
+      "schedule": "Auf einer Terminseite zeigen, wo er gerade steht",
+      "mealDeals": "Menüs zu selbst festgelegten Preisen anbieten",
+      "privateEvents": "Private Events anlegen, bei denen nur eingeladene Kunden bestellen können",
+      "offlineApps": "Offline-Schutz einschalten, um Online-Bestellungen zu pausieren, wenn die Verbindung abbricht; Bestellungen vor Ort lassen sich in den Apps für iPad und Android weiter erfassen",
+      "offlineWeb": "Offline-Schutz einschalten, um Online-Bestellungen zu pausieren, wenn die Verbindung abbricht",
+      "qrBranded": "Einen einfachen QR-Code in jedem Tarif nutzen oder einen QR-Code mit eigenem Logo in {plans}",
+      "qrAll": "Einen einfachen QR-Code oder einen mit eigenem Logo in jedem Tarif nutzen",
+      "qrPlain": "Einen einfachen QR-Code in jedem Tarif nutzen",
+      "delivery": "Lieferbestellungen annehmen",
+      "printing": "Küchenbons aus den Apps für iPad und Android drucken",
+      "whatsappGraphics": "Automatische WhatsApp-Antworten und Social-Media-Grafiken mit den Terminen nutzen",
+      "whatsapp": "Automatische WhatsApp-Antworten nutzen",
+      "graphics": "Social-Media-Grafiken mit den Terminen nutzen"
+    },
+    "cheapest": {
+      "line": "Welcher Tarif am günstigsten ist: {bands}.",
+      "first": "{plan} unter etwa {amount} Online-Bestellungen im Monat",
+      "middle": "{plan} von etwa {from} bis {to}",
+      "last": "{plan} über etwa {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} und {b}"
+    },
+    "notCardReader": "Kein Kartenlesegerät: HatchGrab arbeitet mit dem Kartenterminal, das der Foodtruck bereits nutzt"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Vorbestellsystem für Foodtrucks",
+      "onlineOrdering": "Online-Bestellsystem für Foodtrucks",
+      "kds": "Küchenmonitor für Foodtrucks"
+    },
+    "links": {
+      "preOrder": "Vorbestellung und Click & Collect",
+      "onlineOrdering": "Ihre eigene Online-Bestellseite",
+      "kds": "Küchenmonitor (KDS)"
+    },
+    "pricing": {
+      "noMonthly": "Keine Monatsgebühr bei {plan} ({fee} auf Online-Bestellungen).",
+      "from": "Ab {price} pro Monat mit {plan}.",
+      "cardFees": "Für Online-Bestellungen fallen Kartenzahlungsgebühren an."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Bieten Sie Click & Collect an Ihrem Foodtruck an. Kunden bestellen, bevor sie an der Ausgabe stehen, wählen eine Abholzeit und sparen sich die Schlange.",
+      "howTitle": "So funktioniert’s",
+      "how": {
+        "share": "Teilen Sie Ihren Bestelllink oder QR-Code in sozialen Medien, auf Ihrer Website oder am Foodtruck.",
+        "choose": "Kunden wählen ihr Essen und eine Abholzeit, ohne App-Download.",
+        "screen": "Die Bestellung erscheint auf Ihrem Küchenmonitor, zusammen mit den Bestellungen vor Ort.",
+        "collect": "Kunden holen ihre Bestellung zur gewählten Zeit ab."
+      },
+      "controlTitle": "Was Sie steuern",
+      "control": {
+        "capacity": "Ein optionales Limit dafür, wie viel Ihre Küche in jedem Zeitfenster zubereitet, damit die Abholzeiten zu dem passen, was sie schafft. Ein Pizzawagen kann die Abholzeiten zum Beispiel daran ausrichten, wie viele Pizzen sein Ofen backen kann.",
+        "spacing": "Wie weit die Abholzeiten auseinanderliegen",
+        "stock": "Bestand: Artikel mit Bestandszahl werden automatisch als ausverkauft markiert",
+        "events": "Wann Vorbestellungen für Artikel mit Vorlaufzeit starten und enden, bei jedem Event, auch auf Festivals und bei privaten Events"
+      },
+      "cta": "Laden Sie ein Foto Ihrer Speisekarte hoch und sehen Sie Ihre Vorbestellseite in unter 60 Sekunden."
+    },
+    "onlineOrdering": {
+      "intro": "Geben Sie Ihrem Foodtruck eine eigene Online-Bestellseite. Kunden bestellen direkt bei Ihnen per Smartphone, ohne App-Download und ohne Plattform dazwischen.",
+      "pageTitle": "Ihre Bestellseite",
+      "page": {
+        "menu": "Ihre Speisekarte und Preise",
+        "allergens": "Allergeninformationen",
+        "deals": "Menüs zu Preisen, die Sie festlegen",
+        "times": "Abholzeiten",
+        "delivery": "Lieferung in {plans}",
+        "deliveryAll": "Lieferung"
+      },
+      "shareTitle": "Überall teilen",
+      "share": {
+        "social": "Ihre Social-Media-Beiträge und Ihr Profil",
+        "website": "Ihre Website",
+        "qrBranded": "Ein QR-Code am Foodtruck (einfach in jedem Tarif; mit eigenem Logo in {plans})",
+        "qrAll": "Ein einfacher QR-Code oder einer mit eigenem Logo am Foodtruck",
+        "qrPlain": "Ein QR-Code am Foodtruck",
+        "schedule": "Ihre Terminseite, die Kunden zeigt, wo Sie stehen werden"
+      },
+      "builtTitle": "Gemacht für mobile Gastronomie",
+      "built": {
+        "events": "Jedes Event hat seinen eigenen Ort und seine eigenen Zeiten",
+        "private": "Private Events, bei denen nur eingeladene Kunden bestellen können",
+        "oneScreen": "Online-Bestellungen und Bestellungen vor Ort auf einem Küchenmonitor",
+        "suits": "Passt zu jeder Art von Foodtruck und Imbisswagen, von Pizza, Burgern und Kaffee bis zu Streetfood-Ständen und Festival-Caterern"
+      },
+      "cta": "Laden Sie ein Foto Ihrer Speisekarte hoch und sehen Sie Ihre Bestellseite in unter 60 Sekunden."
+    },
+    "kds": {
+      "introApps": "Verwalten Sie Online-Vorbestellungen und Bestellungen vor Ort zusammen auf einem Küchenmonitor (KDS). Er läuft im Webbrowser und in den Apps für iPad und Android.",
+      "introWeb": "Verwalten Sie Online-Vorbestellungen und Bestellungen vor Ort zusammen auf einem Küchenmonitor (KDS). Er läuft im Webbrowser.",
+      "screenTitle": "Auf dem Monitor",
+      "screen": {
+        "together": "Online-Vorbestellungen und Bestellungen vor Ort zusammen",
+        "waiting": "Bestellungen, die noch zubereitet werden müssen",
+        "ready": "Bestellungen, die zur Ausgabe bereit sind"
+      },
+      "busyTitle": "Gemacht für viel Betrieb",
+      "busy": {
+        "walkUp": "Bestellungen vor Ort mit wenigen Tipps erfassen",
+        "printing": "Küchenbons aus den Apps für iPad und Android drucken",
+        "offlineApps": "Offline-Schutz einschalten, um Online-Bestellungen zu pausieren, wenn Ihre Verbindung abbricht; Bestellungen vor Ort lassen sich in den Apps für iPad und Android weiter erfassen",
+        "offlineWeb": "Offline-Schutz einschalten, um Online-Bestellungen zu pausieren, wenn Ihre Verbindung abbricht",
+        "terminal": "Ihr bisheriges Kartenterminal für Zahlungen vor Ort weiter nutzen: HatchGrab ist kein Kassensystem"
+      },
+      "cta": "Laden Sie ein Foto Ihrer Speisekarte hoch und sehen Sie Ihren Küchenmonitor in unter 60 Sekunden."
+    }
   }
 }

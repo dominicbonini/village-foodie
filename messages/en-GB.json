@@ -7350,7 +7350,9 @@
     "phrases": {
       "appsSentence": "There’s also an iPad and Android app, which keeps taking walk-up orders if you lose signal.",
       "appsOffline": "The iPad and Android app keeps taking walk-up orders without signal and sends them when you’re back online; the web dashboard needs a connection.",
-      "webOffline": "The web dashboard needs a connection to show new orders."
+      "webOffline": "The web dashboard needs a connection to show new orders.",
+      "terminalBrands": "Keep using your existing card terminal, such as {brands}, for walk-up payments.",
+      "terminalNoBrands": "Keep using your existing card terminal for walk-up payments."
     }
   },
   "paperwork": {
@@ -8062,8 +8064,8 @@
   },
   "seo": {
     "home": {
-      "title": "Food Truck Online Ordering & Pre-Order System | HatchGrab",
-      "description": "Online pre-orders and click and collect for food trucks and street food vans. Collection times, kitchen capacity and stock in one place. Try it free."
+      "title": "Food Truck Ordering System & Online Pre-Orders | HatchGrab",
+      "description": "Online ordering software for food trucks and street food vans. Pre-orders, collection times, kitchen orders and stock in one place. Free trial."
     },
     "features": {
       "title": "Food Truck Ordering Features & Plans | HatchGrab {country}",
@@ -8072,10 +8074,10 @@
       "descriptionNoDelivery": "Pre-orders, collection times, kitchen display, stock, allergens, meal deals and ticket printing for food trucks. Compare every plan."
     },
     "faq": {
-      "title": "Food Truck Ordering System FAQ | HatchGrab {country}",
-      "titleNoCountry": "Food Truck Ordering System FAQ | HatchGrab",
-      "description": "Answers on pricing, fees, equipment, card terminals, delivery and how online pre-orders work for food trucks and street food vans.",
-      "descriptionNoDelivery": "Answers on pricing, fees, equipment, card terminals and how online pre-orders work for food trucks and street food vans."
+      "title": "Food Truck Ordering Software FAQ | HatchGrab {country}",
+      "titleNoCountry": "Food Truck Ordering Software FAQ | HatchGrab",
+      "description": "Answers on pricing, fees, equipment, card terminals, delivery and how online ordering and pre-orders work for food trucks and food vans.",
+      "descriptionNoDelivery": "Answers on pricing, fees, equipment, card terminals and how online ordering and pre-orders work for food trucks and food vans."
     },
     "comparison": {
       "title": "Food Truck Ordering Systems Compared ({country}) | HatchGrab",
@@ -8089,30 +8091,29 @@
       "description": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers. Features, plans and prices for HatchGrab {country}.",
       "descriptionNoCountry": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers. Features, plans and prices."
     },
-    "appDescription": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers. Customers order ahead and choose a collection time. The truck controls kitchen capacity and stock, and runs online and walk-up orders from one screen.",
-    "productInfoLink": "HatchGrab product information: features, prices and company details"
+    "appDescription": "HatchGrab is online ordering and kitchen management software for food trucks and mobile caterers. It lets customers order ahead from their phones, while operators manage online pre-orders and walk-up orders together on one kitchen screen.",
+    "productInfoLink": "HatchGrab product information: features, prices and company details",
+    "preOrder": {
+      "title": "Food Truck Pre-Order System & Click and Collect | HatchGrab",
+      "titleShort": "Food Truck Pre-Order System | HatchGrab",
+      "description": "Let customers pre-order from your food truck and choose a collection time. Optional limits match orders to what your kitchen can cook. Free trial."
+    },
+    "onlineOrdering": {
+      "title": "Online Ordering for Food Trucks | HatchGrab {country}",
+      "titleNoCountry": "Online Ordering for Food Trucks | HatchGrab",
+      "description": "Give your food truck its own online ordering page. Customers order direct from their phone with no app, from a link or QR code. Free trial."
+    },
+    "kds": {
+      "title": "Food Truck Kitchen Display System (KDS) | HatchGrab {country}",
+      "titleNoCountry": "Food Truck Kitchen Display System (KDS) | HatchGrab",
+      "description": "One kitchen screen for online pre-orders and walk-up orders, in a browser or the iPad and Android apps. Built for food trucks. Free trial.",
+      "descriptionWeb": "One kitchen screen for online pre-orders and walk-up orders, in any web browser. Built for food trucks. Free trial."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: product information",
-    "intro": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers.",
     "company": "Company",
     "website": "Website",
-    "doesTitle": "What HatchGrab does",
-    "does": {
-      "preorders": "Online pre-orders from the customer’s phone, with no app to download",
-      "collectionTimes": "Customers choose a collection time, and you can limit the times offered to what the kitchen can cook",
-      "stock": "Stock tracking, with items marked sold out",
-      "kitchenScreenApps": "Kitchen screen for online and walk-up orders together, in a web browser and in the iPad and Android apps",
-      "kitchenScreenWeb": "Kitchen screen for online and walk-up orders together, in a web browser",
-      "schedulePage": "Schedule page showing where the truck trades",
-      "allergens": "Allergen information for each dish",
-      "mealDeals": "Meal deals",
-      "privateEvents": "Private events",
-      "delivery": "Delivery orders",
-      "ticketPrinting": "Kitchen ticket printing in the iPad and Android apps",
-      "whatsapp": "WhatsApp auto-replies",
-      "socialGraphics": "Social media schedule graphics"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Prices ({country})",
     "price": {
@@ -8125,10 +8126,10 @@
       "noFee": "no HatchGrab fee on online orders"
     },
     "walkUpFree": "Walk-up orders never carry a HatchGrab fee",
-    "cardFees": "Card processing fees for online orders are charged separately",
+    "cardFees": "Card processing fees apply to online orders",
     "trial": "Free trial, no card needed",
     "notTitle": "What HatchGrab is not",
-    "notTill": "Not a till or card reader: it works alongside the card terminal the truck already uses",
+    "notTill": "Not a till or EPOS system",
     "notMarketplace": "Not a delivery marketplace: customers order directly from the truck",
     "pagesTitle": "Official pages",
     "pages": {
@@ -8136,6 +8137,135 @@
       "faq": "Frequently asked questions",
       "comparison": "Food truck ordering systems compared"
     },
-    "lastUpdated": "Last updated: {date}"
+    "lastUpdated": "Last updated: {date}",
+    "whoTitle": "Who HatchGrab is for",
+    "who": {
+      "trucks": "Food trucks and food vans serving any kind of food: pizza, burgers, coffee, street food and more",
+      "markets": "Street food traders and market stalls",
+      "caterers": "Mobile caterers at festivals and events"
+    },
+    "bestFor": "Best for mobile food businesses that want customers to order ahead and choose a collection time, with online and walk-up orders on one kitchen screen.",
+    "notFor": "Not for: sit-down restaurants that need table management, or businesses looking for a till or card reader.",
+    "customersTitle": "What customers can do",
+    "customers": {
+      "menu": "Open the truck’s menu on their phone, with no app to download",
+      "payOnline": "Order and pay online",
+      "collectionTime": "Choose a collection time",
+      "qr": "Order by scanning a QR code at the truck",
+      "allergens": "See allergen information before they order"
+    },
+    "truckTitle": "What the truck can do",
+    "truck": {
+      "kitchenScreenApps": "Manage online pre-orders and walk-up orders together on one kitchen screen, in a web browser or the iPad and Android apps",
+      "kitchenScreenWeb": "Manage online pre-orders and walk-up orders together on one kitchen screen, in a web browser",
+      "capacity": "Optionally limit collection times to what the kitchen can cook",
+      "stock": "Track stock: items with a stock count are marked sold out automatically",
+      "schedule": "Show where it’s trading on a schedule page",
+      "mealDeals": "Create meal deals at prices it sets",
+      "privateEvents": "Set up private events that only invited customers can order from",
+      "offlineApps": "Switch on offline protection to pause online ordering if the connection drops; walk-up orders can still be added in the iPad and Android apps",
+      "offlineWeb": "Switch on offline protection to pause online ordering if the connection drops",
+      "qrBranded": "Use a plain QR code on every plan, or a branded QR code on {plans}",
+      "qrAll": "Use a plain or branded QR code on every plan",
+      "qrPlain": "Use a plain QR code on every plan",
+      "delivery": "Take delivery orders",
+      "printing": "Print kitchen tickets from the iPad and Android apps",
+      "whatsappGraphics": "Use WhatsApp auto-replies and social media schedule graphics",
+      "whatsapp": "Use WhatsApp auto-replies",
+      "graphics": "Use social media schedule graphics"
+    },
+    "cheapest": {
+      "line": "Which plan is cheapest: {bands}.",
+      "first": "{plan} below about {amount} of online orders a month",
+      "middle": "{plan} from about {from} to {to}",
+      "last": "{plan} above about {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a}, and {b}"
+    },
+    "notCardReader": "Not a card reader: it works alongside the card terminal the truck already uses"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Food truck pre-order system",
+      "onlineOrdering": "Online ordering for food trucks",
+      "kds": "Kitchen display system for food trucks"
+    },
+    "links": {
+      "preOrder": "pre-orders and click and collect",
+      "onlineOrdering": "your own online ordering page",
+      "kds": "kitchen display system"
+    },
+    "pricing": {
+      "noMonthly": "No monthly fee on {plan} ({fee} on online orders).",
+      "from": "From {price} a month on {plan}.",
+      "cardFees": "Card processing fees apply to online orders."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Offer click and collect from your food truck. Customers order before they reach the hatch and choose a collection time, so they skip the queue.",
+      "howTitle": "How it works",
+      "how": {
+        "share": "Share your ordering link or QR code on social media, your website or at the truck.",
+        "choose": "Customers choose their food and a collection time, with no app to download.",
+        "screen": "The order appears on your kitchen screen with your walk-up orders.",
+        "collect": "Customers collect at the time they chose."
+      },
+      "controlTitle": "What you control",
+      "control": {
+        "capacity": "An optional limit on how much your kitchen cooks in each time window, so collection times match what it can cook. For example, a pizza van can match collection times to how many pizzas its oven can cook.",
+        "spacing": "How far apart collection times are",
+        "stock": "Stock: items with a stock count are marked sold out automatically",
+        "events": "When pre-orders open and close for items that need notice, at every event including festivals and private events"
+      },
+      "cta": "Upload a photo of your menu and see your pre-order page in under 60 seconds."
+    },
+    "onlineOrdering": {
+      "intro": "Give your food truck its own online ordering page. Customers order direct from you on their phone, with no app to download and no marketplace in between.",
+      "pageTitle": "Your ordering page",
+      "page": {
+        "menu": "Your menu and prices",
+        "allergens": "Allergen information",
+        "deals": "Meal deals at prices you set",
+        "times": "Collection times",
+        "delivery": "Delivery on {plans}",
+        "deliveryAll": "Delivery"
+      },
+      "shareTitle": "Share it anywhere",
+      "share": {
+        "social": "Your social media posts and bio",
+        "website": "Your website",
+        "qrBranded": "A QR code on the truck (plain on every plan; branded on {plans})",
+        "qrAll": "A plain or branded QR code on the truck",
+        "qrPlain": "A QR code on the truck",
+        "schedule": "Your schedule page, which shows customers where you’ll be trading"
+      },
+      "builtTitle": "Built for mobile food businesses",
+      "built": {
+        "events": "Each event has its own place and times",
+        "private": "Private events that only invited customers can order from",
+        "oneScreen": "Online and walk-up orders on one kitchen screen",
+        "suits": "Suits every kind of food truck and van, from pizza, burgers and coffee to street food stalls and festival caterers"
+      },
+      "cta": "Upload a photo of your menu and see your ordering page in under 60 seconds."
+    },
+    "kds": {
+      "introApps": "Manage online pre-orders and walk-up orders together on one kitchen screen (KDS). It runs in a web browser and in the iPad and Android apps.",
+      "introWeb": "Manage online pre-orders and walk-up orders together on one kitchen screen (KDS). It runs in a web browser.",
+      "screenTitle": "On the screen",
+      "screen": {
+        "together": "Online pre-orders and walk-up orders together",
+        "waiting": "Orders waiting to be prepared",
+        "ready": "Orders ready to hand over"
+      },
+      "busyTitle": "Built for busy service",
+      "busy": {
+        "walkUp": "Add walk-up orders in a few taps",
+        "printing": "Print kitchen tickets from the iPad and Android apps",
+        "offlineApps": "Switch on offline protection to pause online ordering if your connection drops; walk-up orders can still be added in the iPad and Android apps",
+        "offlineWeb": "Switch on offline protection to pause online ordering if your connection drops",
+        "terminal": "Keep your existing card terminal for walk-up payments: HatchGrab isn’t a till"
+      },
+      "cta": "Upload a photo of your menu and see your kitchen screen in under 60 seconds."
+    }
   }
 }

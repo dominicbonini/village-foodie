@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Sistem pre-order food truck",
+    "onlineOrdering": "Pesanan dalam talian untuk food truck",
+    "kds": "Sistem paparan dapur untuk food truck"
+  },
+  "links": {
+    "preOrder": "pra-pesanan serta pesan dan ambil sendiri",
+    "onlineOrdering": "halaman pesanan dalam talian anda sendiri",
+    "kds": "sistem paparan dapur (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Tiada yuran bulanan pada {plan} ({fee} untuk pesanan dalam talian).",
+    "from": "Dari {price} sebulan pada {plan}.",
+    "cardFees": "Yuran pemprosesan kad dikenakan untuk pesanan dalam talian."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Tawarkan pesan dan ambil sendiri dari food truck anda. Pelanggan membuat pesanan sebelum tiba di trak dan memilih masa ambil, jadi mereka tidak perlu beratur.",
+    "howTitle": "Cara ia berfungsi",
+    "how": {
+      "share": "Kongsi pautan pesanan atau kod QR anda di media sosial, laman web anda atau di trak.",
+      "choose": "Pelanggan memilih makanan dan masa ambil, tanpa perlu memuat turun aplikasi.",
+      "screen": "Pesanan muncul di skrin dapur anda bersama pesanan walk-in.",
+      "collect": "Pelanggan datang mengambil pada masa yang mereka pilih."
+    },
+    "controlTitle": "Apa yang anda kawal",
+    "control": {
+      "capacity": "Had pilihan pada jumlah yang dimasak dapur dalam setiap slot masa, supaya masa ambil sepadan dengan kemampuan dapur. Contohnya, trak piza boleh memadankan masa ambil dengan jumlah piza yang mampu dibakar oleh ketuharnya.",
+      "spacing": "Jarak antara setiap masa ambil",
+      "stock": "Stok: item yang ada kiraan stok ditandakan habis dijual secara automatik",
+      "events": "Bila pra-pesanan dibuka dan ditutup untuk item yang perlu ditempah awal, di setiap acara termasuk festival dan acara peribadi"
+    },
+    "cta": "Muat naik gambar menu anda dan lihat halaman pra-pesanan anda dalam masa kurang 60 saat."
+  },
+  "onlineOrdering": {
+    "intro": "Beri food truck anda halaman pesanan dalam talian sendiri. Pelanggan memesan terus daripada anda di telefon mereka, tanpa perlu memuat turun aplikasi dan tanpa platform orang tengah.",
+    "pageTitle": "Halaman pesanan anda",
+    "page": {
+      "menu": "Menu dan harga anda",
+      "allergens": "Maklumat alergen",
+      "deals": "Set kombo pada harga yang anda tetapkan",
+      "times": "Masa ambil",
+      "delivery": "Penghantaran pada {plans}",
+      "deliveryAll": "Penghantaran"
+    },
+    "shareTitle": "Kongsi di mana-mana",
+    "share": {
+      "social": "Hantaran dan bio media sosial anda",
+      "website": "Laman web anda",
+      "qrBranded": "Kod QR di trak (biasa pada semua pelan; berjenama pada {plans})",
+      "qrAll": "Kod QR biasa atau berjenama di trak",
+      "qrPlain": "Kod QR di trak",
+      "schedule": "Halaman jadual anda, yang menunjukkan kepada pelanggan di mana anda akan berniaga"
+    },
+    "builtTitle": "Dibina untuk perniagaan makanan bergerak",
+    "built": {
+      "events": "Setiap acara ada lokasi dan masanya sendiri",
+      "private": "Acara peribadi yang hanya boleh dipesan oleh pelanggan yang dijemput",
+      "oneScreen": "Pesanan dalam talian dan walk-in di satu skrin dapur",
+      "suits": "Sesuai untuk semua jenis food truck dan van, daripada piza, burger dan kopi hingga gerai makanan jalanan dan katering festival"
+    },
+    "cta": "Muat naik gambar menu anda dan lihat halaman pesanan anda dalam masa kurang 60 saat."
+  },
+  "kds": {
+    "introApps": "Urus pra-pesanan dalam talian dan pesanan walk-in bersama di satu skrin dapur (KDS). Ia berjalan dalam pelayar web serta aplikasi iPad dan Android.",
+    "introWeb": "Urus pra-pesanan dalam talian dan pesanan walk-in bersama di satu skrin dapur (KDS). Ia berjalan dalam pelayar web.",
+    "screenTitle": "Pada skrin",
+    "screen": {
+      "together": "Pra-pesanan dalam talian dan pesanan walk-in bersama",
+      "waiting": "Pesanan yang menunggu untuk disediakan",
+      "ready": "Pesanan yang sedia untuk diserahkan"
+    },
+    "busyTitle": "Dibina untuk waktu sibuk",
+    "busy": {
+      "walkUp": "Tambah pesanan walk-in dengan beberapa ketikan",
+      "printing": "Cetak tiket dapur dari aplikasi iPad dan Android",
+      "offlineApps": "Hidupkan perlindungan pesanan luar talian untuk menjeda pesanan dalam talian jika sambungan anda terputus; pesanan walk-in masih boleh ditambah dalam aplikasi iPad dan Android",
+      "offlineWeb": "Hidupkan perlindungan pesanan luar talian untuk menjeda pesanan dalam talian jika sambungan anda terputus",
+      "terminal": "Terus guna terminal kad sedia ada untuk bayaran walk-in: HatchGrab bukan sistem POS"
+    },
+    "cta": "Muat naik gambar menu anda dan lihat skrin dapur anda dalam masa kurang 60 saat."
+  }
+}

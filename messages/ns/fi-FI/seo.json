@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "Ruokarekan tilausjärjestelmä & ennakkotilaus | HatchGrab",
-    "description": "Ennakkotilaukset verkossa ja nouto ruokarekoille ja katuruokamyyjille. Noutoajat, keittiön kapasiteetti ja varasto yhdessä paikassa. Kokeile ilmaiseksi."
+    "description": "Verkkotilausohjelmisto ruokarekoille ja katuruokamyyjille. Ennakkotilaukset, noutoajat, keittiötilaukset ja varasto yhdessä paikassa. Kokeile ilmaiseksi."
   },
   "features": {
     "title": "Ominaisuudet ja paketit ruokarekoille | HatchGrab {country}",
@@ -12,8 +12,8 @@
   "faq": {
     "title": "Ruokarekan tilausjärjestelmä – UKK | HatchGrab {country}",
     "titleNoCountry": "Ruokarekan tilausjärjestelmä – UKK | HatchGrab",
-    "description": "Vastaukset hinnoista, maksuista, laitteista, maksupäätteistä, kotiinkuljetuksesta ja ennakkotilausten toiminnasta ruokarekoille ja katuruokamyyjille.",
-    "descriptionNoDelivery": "Vastaukset hinnoista, maksuista, laitteista, maksupäätteistä ja verkon ennakkotilausten toiminnasta ruokarekoille ja katuruokamyyjille."
+    "description": "Vastaukset hinnoista, maksuista, laitteista, maksupäätteistä, kotiinkuljetuksesta sekä verkko- ja ennakkotilausten toiminnasta ruokarekoille.",
+    "descriptionNoDelivery": "Vastaukset hinnoista, maksuista, laitteista, maksupäätteistä sekä verkko- ja ennakkotilausten toiminnasta ruokarekoille ja katuruokamyyjille."
   },
   "comparison": {
     "title": "Ruokarekan tilausjärjestelmät: vertailu ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab on ruokarekoille ja liikkuvaan ruokamyyntiin tehty verkkotilaus- ja keittiönhallintaohjelmisto. Ominaisuudet, paketit ja hinnat ({country}).",
     "descriptionNoCountry": "HatchGrab on ruokarekoille ja liikkuvaan ruokamyyntiin tehty verkkotilaus- ja keittiönhallintaohjelmisto. Ominaisuudet, paketit ja hinnat."
   },
-  "appDescription": "HatchGrab on ruokarekoille ja liikkuvaan ruokamyyntiin tehty verkkotilaus- ja keittiönhallintaohjelmisto. Asiakkaat tilaavat etukäteen ja valitsevat noutoajan. Ruokarekka hallitsee keittiön kapasiteettia ja varastoa sekä käsittelee verkkotilaukset ja paikan päällä tehdyt tilaukset yhdeltä näytöltä.",
-  "productInfoLink": "HatchGrabin tuotetiedot: ominaisuudet, hinnat ja yritystiedot"
+  "appDescription": "HatchGrab on verkkotilaus- ja keittiönhallintaohjelmisto ruokarekoille ja liikkuvaan ruokamyyntiin. Asiakkaat tilaavat etukäteen puhelimellaan, ja yrittäjä hallitsee verkon ennakkotilauksia ja paikan päällä tehtyjä tilauksia yhdessä yhdellä keittiönäytöllä.",
+  "productInfoLink": "HatchGrabin tuotetiedot: ominaisuudet, hinnat ja yritystiedot",
+  "preOrder": {
+    "title": "Ruokarekan ennakkotilausjärjestelmä & nouto | HatchGrab",
+    "titleShort": "Ruokarekan ennakkotilausjärjestelmä | HatchGrab",
+    "description": "Anna asiakkaiden tehdä ennakkotilaus ruokarekastasi ja valita noutoaika. Valinnaiset rajat sovittavat tilaukset keittiösi tahtiin. Kokeile ilmaiseksi."
+  },
+  "onlineOrdering": {
+    "title": "Verkkotilaukset ruokarekoille | HatchGrab {country}",
+    "titleNoCountry": "Verkkotilaukset ruokarekoille | HatchGrab",
+    "description": "Anna ruokarekallesi oma tilaussivu verkossa. Asiakkaat tilaavat suoraan puhelimella ilman sovellusta, linkin tai QR-koodin kautta. Kokeile ilmaiseksi."
+  },
+  "kds": {
+    "title": "Ruokarekan keittiönäyttö (KDS) | HatchGrab {country}",
+    "titleNoCountry": "Ruokarekan keittiönäyttö (KDS) | HatchGrab",
+    "description": "Yksi keittiönäyttö verkon ennakkotilauksille ja paikan päällä tehdyille tilauksille, selaimessa tai iPad- ja Android-sovelluksissa. Kokeile ilmaiseksi.",
+    "descriptionWeb": "Yksi keittiönäyttö verkon ennakkotilauksille ja paikan päällä tehdyille tilauksille, missä tahansa selaimessa. Tehty ruokarekoille. Kokeile ilmaiseksi."
+  }
 }

@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: Produktinformationen",
-  "intro": "HatchGrab ist Software für Online-Bestellungen und Küchenmanagement, entwickelt für Foodtrucks und mobile Caterer.",
   "company": "Unternehmen",
   "website": "Website",
-  "doesTitle": "Was HatchGrab kann",
-  "does": {
-    "preorders": "Online-Vorbestellungen über das Smartphone der Kunden, ohne App-Download",
-    "collectionTimes": "Kunden wählen eine Abholzeit, und Sie können die angebotenen Zeiten auf das begrenzen, was die Küche schafft",
-    "stock": "Bestandsführung, ausverkaufte Artikel werden als ausverkauft gekennzeichnet",
-    "kitchenScreenApps": "Küchenmonitor für Online-Bestellungen und Bestellungen vor Ort zusammen, im Webbrowser und in den Apps für iPad und Android",
-    "kitchenScreenWeb": "Küchenmonitor für Online-Bestellungen und Bestellungen vor Ort zusammen, im Webbrowser",
-    "schedulePage": "Terminseite, die zeigt, wo der Foodtruck steht",
-    "allergens": "Allergeninformationen zu jedem Gericht",
-    "mealDeals": "Menüs",
-    "privateEvents": "Private Events",
-    "delivery": "Lieferbestellungen",
-    "ticketPrinting": "Druck von Küchenbons in den Apps für iPad und Android",
-    "whatsapp": "Automatische WhatsApp-Antworten",
-    "socialGraphics": "Social-Media-Grafiken mit Ihren Terminen"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Preise ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "keine HatchGrab-Gebühr auf Online-Bestellungen"
   },
   "walkUpFree": "Auf Bestellungen vor Ort fällt nie eine HatchGrab-Gebühr an",
-  "cardFees": "Gebühren für Kartenzahlungen bei Online-Bestellungen werden separat berechnet",
+  "cardFees": "Für Online-Bestellungen fallen Kartenzahlungsgebühren an",
   "trial": "Kostenlose Testphase, keine Kreditkarte nötig",
   "notTitle": "Was HatchGrab nicht ist",
-  "notTill": "Kein Kassensystem und kein Kartenlesegerät: HatchGrab arbeitet mit dem Kartenterminal, das der Foodtruck bereits nutzt",
+  "notTill": "Kein Kassensystem",
   "notMarketplace": "Keine Lieferplattform: Kunden bestellen direkt beim Foodtruck",
   "pagesTitle": "Offizielle Seiten",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Häufige Fragen",
     "comparison": "Foodtruck-Bestellsysteme im Vergleich"
   },
-  "lastUpdated": "Zuletzt aktualisiert: {date}"
+  "lastUpdated": "Zuletzt aktualisiert: {date}",
+  "whoTitle": "Für wen HatchGrab gemacht ist",
+  "who": {
+    "trucks": "Foodtrucks und Imbisswagen mit jeder Art von Essen: Pizza, Burger, Kaffee, Streetfood und mehr",
+    "markets": "Streetfood-Händler und Marktstände",
+    "caterers": "Mobile Caterer auf Festivals und Events"
+  },
+  "bestFor": "Ideal für mobile Gastronomie, deren Kunden vorab bestellen und eine Abholzeit wählen sollen, mit Online-Bestellungen und Bestellungen vor Ort auf einem Küchenmonitor.",
+  "notFor": "Nicht geeignet für: Restaurants mit Bedienung am Tisch, die eine Tischverwaltung brauchen, oder Betriebe, die ein Kassensystem oder Kartenlesegerät suchen.",
+  "customersTitle": "Was Kunden tun können",
+  "customers": {
+    "menu": "Die Speisekarte des Foodtrucks auf dem Smartphone öffnen, ohne App-Download",
+    "payOnline": "Online bestellen und bezahlen",
+    "collectionTime": "Eine Abholzeit wählen",
+    "qr": "Per QR-Code am Foodtruck bestellen",
+    "allergens": "Vor der Bestellung Allergeninformationen sehen"
+  },
+  "truckTitle": "Was der Foodtruck tun kann",
+  "truck": {
+    "kitchenScreenApps": "Online-Vorbestellungen und Bestellungen vor Ort zusammen auf einem Küchenmonitor verwalten, im Webbrowser oder in den Apps für iPad und Android",
+    "kitchenScreenWeb": "Online-Vorbestellungen und Bestellungen vor Ort zusammen auf einem Küchenmonitor verwalten, im Webbrowser",
+    "capacity": "Abholzeiten auf Wunsch auf das begrenzen, was die Küche schafft",
+    "stock": "Bestand verfolgen: Artikel mit Bestandszahl werden automatisch als ausverkauft markiert",
+    "schedule": "Auf einer Terminseite zeigen, wo er gerade steht",
+    "mealDeals": "Menüs zu selbst festgelegten Preisen anbieten",
+    "privateEvents": "Private Events anlegen, bei denen nur eingeladene Kunden bestellen können",
+    "offlineApps": "Offline-Schutz einschalten, um Online-Bestellungen zu pausieren, wenn die Verbindung abbricht; Bestellungen vor Ort lassen sich in den Apps für iPad und Android weiter erfassen",
+    "offlineWeb": "Offline-Schutz einschalten, um Online-Bestellungen zu pausieren, wenn die Verbindung abbricht",
+    "qrBranded": "Einen einfachen QR-Code in jedem Tarif nutzen oder einen QR-Code mit eigenem Logo in {plans}",
+    "qrAll": "Einen einfachen QR-Code oder einen mit eigenem Logo in jedem Tarif nutzen",
+    "qrPlain": "Einen einfachen QR-Code in jedem Tarif nutzen",
+    "delivery": "Lieferbestellungen annehmen",
+    "printing": "Küchenbons aus den Apps für iPad und Android drucken",
+    "whatsappGraphics": "Automatische WhatsApp-Antworten und Social-Media-Grafiken mit den Terminen nutzen",
+    "whatsapp": "Automatische WhatsApp-Antworten nutzen",
+    "graphics": "Social-Media-Grafiken mit den Terminen nutzen"
+  },
+  "cheapest": {
+    "line": "Welcher Tarif am günstigsten ist: {bands}.",
+    "first": "{plan} unter etwa {amount} Online-Bestellungen im Monat",
+    "middle": "{plan} von etwa {from} bis {to}",
+    "last": "{plan} über etwa {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} und {b}"
+  },
+  "notCardReader": "Kein Kartenlesegerät: HatchGrab arbeitet mit dem Kartenterminal, das der Foodtruck bereits nutzt"
 }

@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "Sistem za online poručivanje za food truckove | HatchGrab",
-    "description": "Online porudžbine unapred i preuzimanje za food truckove i street food. Vreme preuzimanja, kapacitet kuhinje i zalihe na jednom mestu. Probajte besplatno."
+    "title": "Food truck: poručivanje i porudžbine unapred | HatchGrab",
+    "description": "Online poručivanje za food truckove i street food. Porudžbine unapred, vreme preuzimanja, porudžbine u kuhinji i zalihe na jednom mestu. Besplatna proba."
   },
   "features": {
     "title": "Funkcije i paketi za food truckove | HatchGrab {country}",
@@ -10,10 +10,10 @@
     "descriptionNoDelivery": "Porudžbine unapred, vreme preuzimanja, kuhinjski ekran, zalihe, alergeni, kombo ponude i štampanje bonova za food truckove. Uporedite pakete."
   },
   "faq": {
-    "title": "Česta pitanja o online poručivanju | HatchGrab {country}",
-    "titleNoCountry": "Česta pitanja o online poručivanju | HatchGrab",
-    "description": "Odgovori o cenama, naknadama, opremi, POS terminalima, dostavi i tome kako rade online porudžbine unapred za food truckove i street food.",
-    "descriptionNoDelivery": "Odgovori o cenama, naknadama, opremi, POS terminalima i tome kako rade online porudžbine unapred za food truckove i street food."
+    "title": "Poručivanje za food truck: česta pitanja | HatchGrab {country}",
+    "titleNoCountry": "Poručivanje za food truck: česta pitanja | HatchGrab",
+    "description": "Odgovori o cenama, naknadama, opremi, POS terminalima, dostavi i tome kako rade online poručivanje i porudžbine unapred za food truckove.",
+    "descriptionNoDelivery": "Odgovori o cenama, naknadama, opremi, POS terminalima i tome kako rade online poručivanje i porudžbine unapred za food truckove."
   },
   "comparison": {
     "title": "Sistemi za poručivanje za food truck ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab je softver za online poručivanje i upravljanje kuhinjom, napravljen za food truckove i mobilni ketering. Funkcije, paketi i cene ({country}).",
     "descriptionNoCountry": "HatchGrab je softver za online poručivanje i upravljanje kuhinjom, napravljen za food truckove i mobilni ketering. Funkcije, paketi i cene."
   },
-  "appDescription": "HatchGrab je softver za online poručivanje i upravljanje kuhinjom, napravljen za food truckove i mobilni ketering. Kupci poručuju unapred i biraju vreme preuzimanja. Food truck upravlja kapacitetom kuhinje i zalihama i vodi online porudžbine i porudžbine na licu mesta sa jednog ekrana.",
-  "productInfoLink": "Informacije o proizvodu HatchGrab: funkcije, cene i podaci o kompaniji"
+  "appDescription": "HatchGrab je softver za online poručivanje i upravljanje kuhinjom za food truckove i mobilni ketering. Kupci poručuju unapred sa svojih telefona, a vlasnici online porudžbine unapred i porudžbine na licu mesta vode zajedno na jednom kuhinjskom ekranu.",
+  "productInfoLink": "Informacije o proizvodu HatchGrab: funkcije, cene i podaci o kompaniji",
+  "preOrder": {
+    "title": "Porudžbine unapred i preuzimanje za food truck | HatchGrab",
+    "titleShort": "Porudžbine unapred za food truck | HatchGrab",
+    "description": "Kupci poručuju unapred iz vašeg food trucka i biraju vreme preuzimanja. Opciona ograničenja usklađuju porudžbine sa kuhinjom. Probajte besplatno."
+  },
+  "onlineOrdering": {
+    "title": "Online poručivanje za food truckove | HatchGrab {country}",
+    "titleNoCountry": "Online poručivanje za food truckove | HatchGrab",
+    "description": "Sopstvena stranica za online poručivanje za vaš food truck. Kupci poručuju sa telefona bez aplikacije, preko linka ili QR koda. Probajte besplatno."
+  },
+  "kds": {
+    "title": "Kuhinjski ekran (KDS) za food truckove | HatchGrab {country}",
+    "titleNoCountry": "Kuhinjski ekran (KDS) za food truckove | HatchGrab",
+    "description": "Jedan kuhinjski ekran za food truckove: online porudžbine unapred i porudžbine na licu mesta, u pregledaču ili aplikacijama za iPad i Android. Probajte.",
+    "descriptionWeb": "Jedan kuhinjski ekran za food truckove: online porudžbine unapred i porudžbine na licu mesta, u bilo kom veb-pregledaču. Probajte besplatno."
+  }
 }

@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "Există și o aplicație pentru iPad și Android, care continuă să preia comenzile la fața locului dacă pierdeți semnalul.",
       "appsOffline": "Aplicația pentru iPad și Android preia comenzile la fața locului și fără semnal și le trimite când reveniți online; panoul de control web are nevoie de conexiune.",
-      "webOffline": "Panoul de control web are nevoie de conexiune pentru a afișa comenzile noi."
+      "webOffline": "Panoul de control web are nevoie de conexiune pentru a afișa comenzile noi.",
+      "terminalBrands": "Folosiți în continuare terminalul de plată actual, de exemplu {brands}, pentru plățile la fața locului.",
+      "terminalNoBrands": "Folosiți în continuare terminalul de plată actual pentru plățile la fața locului."
     }
   },
   "paperwork": {
@@ -8066,8 +8068,8 @@
   },
   "seo": {
     "home": {
-      "title": "Sistem de comenzi online pentru food truck | HatchGrab",
-      "description": "Precomenzi online și ridicare personală pentru food truck-uri. Ore de ridicare, capacitatea bucătăriei și stocul într-un singur loc. Încercați gratuit."
+      "title": "Comenzi online și precomenzi pentru food truck | HatchGrab",
+      "description": "Software de comenzi online pentru food truck-uri. Precomenzi, ore de ridicare, comenzi în bucătărie și stoc într-un singur loc. Încercați gratuit."
     },
     "features": {
       "title": "Funcții și planuri pentru food truck | HatchGrab {country}",
@@ -8078,8 +8080,8 @@
     "faq": {
       "title": "FAQ: comenzi online pentru food truck | HatchGrab {country}",
       "titleNoCountry": "FAQ: comenzi online pentru food truck | HatchGrab",
-      "description": "Răspunsuri despre prețuri, comisioane, echipamente, terminale de plată, livrare și cum funcționează precomenzile online pentru food truck-uri.",
-      "descriptionNoDelivery": "Răspunsuri despre prețuri, comisioane, echipamente, terminale de plată și cum funcționează precomenzile online pentru food truck-uri."
+      "description": "Răspunsuri despre prețuri, comisioane, echipamente, terminale de plată, livrare și cum funcționează comenzile online și precomenzile pentru food truck.",
+      "descriptionNoDelivery": "Răspunsuri despre prețuri, comisioane, echipamente, terminale de plată și cum funcționează comenzile online și precomenzile pentru food truck-uri."
     },
     "comparison": {
       "title": "Comparație: comenzi food truck ({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab: software de comenzi online și gestionare a bucătăriei pentru food truck-uri și catering mobil. Funcții, planuri și prețuri ({country}).",
       "descriptionNoCountry": "HatchGrab este un software de comenzi online și de gestionare a bucătăriei creat pentru food truck-uri și catering mobil. Funcții, planuri și prețuri."
     },
-    "appDescription": "HatchGrab este un software de comenzi online și de gestionare a bucătăriei creat pentru food truck-uri și catering mobil. Clienții comandă în avans și aleg o oră de ridicare. Food truck-ul controlează capacitatea bucătăriei și stocul și gestionează comenzile online și pe cele de la fața locului pe un singur ecran.",
-    "productInfoLink": "Informații despre produsul HatchGrab: funcții, prețuri și datele companiei"
+    "appDescription": "HatchGrab este un software de comenzi online și de gestionare a bucătăriei pentru food truck-uri și catering mobil. Clienții comandă în avans de pe telefon, iar food truck-urile gestionează împreună precomenzile online și comenzile de la fața locului pe un singur ecran de bucătărie.",
+    "productInfoLink": "Informații despre produsul HatchGrab: funcții, prețuri și datele companiei",
+    "preOrder": {
+      "title": "Precomenzi cu ridicare personală pentru food truck | HatchGrab",
+      "titleShort": "Sistem de precomenzi pentru food truck | HatchGrab",
+      "description": "Clienții fac precomenzi la food truck-ul dumneavoastră și aleg ora de ridicare. Limite opționale după cât poate găti bucătăria. Încercați gratuit."
+    },
+    "onlineOrdering": {
+      "title": "Comenzi online pentru food truck | HatchGrab {country}",
+      "titleNoCountry": "Comenzi online pentru food truck | HatchGrab",
+      "description": "Oferiți food truck-ului propria pagină de comenzi online. Clienții comandă de pe telefon, fără aplicație, printr-un link sau un cod QR. Încercați gratuit."
+    },
+    "kds": {
+      "title": "Ecran de bucătărie KDS pentru food truck | HatchGrab {country}",
+      "titleNoCountry": "Ecran de bucătărie KDS pentru food truck | HatchGrab",
+      "description": "Ecran de bucătărie pentru food truck: precomenzi online și comenzi la fața locului, în browser sau în aplicațiile iPad și Android. Încercați gratuit.",
+      "descriptionWeb": "Ecran de bucătărie pentru food truck: precomenzi online și comenzi la fața locului, în orice browser. Încercați gratuit."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: informații despre produs",
-    "intro": "HatchGrab este un software de comenzi online și de gestionare a bucătăriei creat pentru food truck-uri și catering mobil.",
     "company": "Companie",
     "website": "Site web",
-    "doesTitle": "Ce face HatchGrab",
-    "does": {
-      "preorders": "Precomenzi online de pe telefonul clientului, fără nicio aplicație de descărcat",
-      "collectionTimes": "Clienții aleg o oră de ridicare, iar dumneavoastră puteți limita orele oferite la ce poate găti bucătăria",
-      "stock": "Urmărirea stocului, cu produsele marcate ca epuizate",
-      "kitchenScreenApps": "Ecran de bucătărie pentru comenzile online și cele de la fața locului împreună, în browser și în aplicațiile pentru iPad și Android",
-      "kitchenScreenWeb": "Ecran de bucătărie pentru comenzile online și cele de la fața locului împreună, în browser",
-      "schedulePage": "Pagină cu programul, care arată unde vinde food truck-ul",
-      "allergens": "Informații despre alergeni pentru fiecare preparat",
-      "mealDeals": "Combo-uri",
-      "privateEvents": "Evenimente private",
-      "delivery": "Comenzi cu livrare",
-      "ticketPrinting": "Tipărirea bonurilor de bucătărie în aplicațiile pentru iPad și Android",
-      "whatsapp": "Răspunsuri automate pe WhatsApp",
-      "socialGraphics": "Imagini cu programul pentru rețelele sociale"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Prețuri ({country})",
     "price": {
@@ -8129,10 +8130,10 @@
       "noFee": "fără comision HatchGrab la comenzile online"
     },
     "walkUpFree": "Comenzile la fața locului nu au niciodată comision HatchGrab",
-    "cardFees": "Comisioanele de procesare a plăților cu cardul pentru comenzile online se taxează separat",
+    "cardFees": "Comenzile online au costuri de procesare a plăților cu cardul",
     "trial": "Perioadă de probă gratuită, fără card",
     "notTitle": "Ce nu este HatchGrab",
-    "notTill": "Nu este casă de marcat sau terminal de plată: funcționează alături de terminalul de plată pe care food truck-ul îl folosește deja",
+    "notTill": "Nu este casă de marcat sau sistem POS",
     "notMarketplace": "Nu este o platformă de livrare: clienții comandă direct de la food truck",
     "pagesTitle": "Pagini oficiale",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Întrebări frecvente",
       "comparison": "Sisteme de comenzi pentru food truck-uri comparate"
     },
-    "lastUpdated": "Ultima actualizare: {date}"
+    "lastUpdated": "Ultima actualizare: {date}",
+    "whoTitle": "Pentru cine este HatchGrab",
+    "who": {
+      "trucks": "Food truck-uri și rulote care servesc orice fel de mâncare: pizza, burgeri, cafea, street food și altele",
+      "markets": "Comercianți de street food și tarabe din piețe",
+      "caterers": "Catering mobil la festivaluri și evenimente"
+    },
+    "bestFor": "Potrivit pentru afacerile de food mobil care vor ca clienții să comande în avans și să aleagă o oră de ridicare, cu comenzile online și cele de la fața locului pe un singur ecran de bucătărie.",
+    "notFor": "Nu este pentru: restaurante cu servire la masă care au nevoie de gestionarea meselor sau afaceri care caută o casă de marcat ori un terminal de plată.",
+    "customersTitle": "Ce pot face clienții",
+    "customers": {
+      "menu": "Deschid meniul food truck-ului pe telefon, fără nicio aplicație de descărcat",
+      "payOnline": "Comandă și plătesc online",
+      "collectionTime": "Aleg o oră de ridicare",
+      "qr": "Comandă scanând un cod QR la food truck",
+      "allergens": "Văd informațiile despre alergeni înainte să comande"
+    },
+    "truckTitle": "Ce poate face food truck-ul",
+    "truck": {
+      "kitchenScreenApps": "Gestionează împreună precomenzile online și comenzile de la fața locului pe un singur ecran de bucătărie, în browser sau în aplicațiile pentru iPad și Android",
+      "kitchenScreenWeb": "Gestionează împreună precomenzile online și comenzile de la fața locului pe un singur ecran de bucătărie, în browser",
+      "capacity": "Limitează opțional orele de ridicare la ce poate găti bucătăria",
+      "stock": "Urmărește stocul: produsele cu stoc setat sunt marcate automat ca epuizate",
+      "schedule": "Arată unde vinde pe o pagină cu programul",
+      "mealDeals": "Creează combo-uri la prețurile pe care le stabilește",
+      "privateEvents": "Creează evenimente private de la care pot comanda doar clienții invitați",
+      "offlineApps": "Activează protecția offline pentru a pune pe pauză comenzile online dacă pică conexiunea; comenzile de la fața locului se pot adăuga în continuare în aplicațiile pentru iPad și Android",
+      "offlineWeb": "Activează protecția offline pentru a pune pe pauză comenzile online dacă pică conexiunea",
+      "qrBranded": "Folosește un cod QR simplu în toate planurile sau un cod QR cu logoul propriu în {plans}",
+      "qrAll": "Folosește un cod QR simplu sau cu logoul propriu în toate planurile",
+      "qrPlain": "Folosește un cod QR simplu în toate planurile",
+      "delivery": "Primește comenzi cu livrare",
+      "printing": "Tipărește bonuri de bucătărie din aplicațiile pentru iPad și Android",
+      "whatsappGraphics": "Folosește răspunsuri automate pe WhatsApp și imagini cu programul pentru rețelele sociale",
+      "whatsapp": "Folosește răspunsuri automate pe WhatsApp",
+      "graphics": "Folosește imagini cu programul pentru rețelele sociale"
+    },
+    "cheapest": {
+      "line": "Cel mai avantajos plan: {bands}.",
+      "first": "{plan} sub aproximativ {amount} din comenzi online pe lună",
+      "middle": "{plan} între aproximativ {from} și {to}",
+      "last": "{plan} peste aproximativ {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} și {b}"
+    },
+    "notCardReader": "Nu este terminal de plată: funcționează alături de terminalul de plată pe care food truck-ul îl folosește deja"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Sistem de precomenzi pentru food truck-uri",
+      "onlineOrdering": "Comenzi online pentru food truck-uri",
+      "kds": "Ecran de bucătărie (KDS) pentru food truck-uri"
+    },
+    "links": {
+      "preOrder": "precomenzi și ridicare personală",
+      "onlineOrdering": "propria pagină de comenzi online",
+      "kds": "ecran de bucătărie (KDS)"
+    },
+    "pricing": {
+      "noMonthly": "Fără abonament lunar în planul {plan} ({fee} la comenzile online).",
+      "from": "De la {price} pe lună în planul {plan}.",
+      "cardFees": "Comenzile online au costuri de procesare a plăților cu cardul."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Oferiți ridicare personală de la food truck-ul dumneavoastră. Clienții comandă înainte să ajungă la geam și aleg o oră de ridicare, așa că nu mai stau la coadă.",
+      "howTitle": "Cum funcționează",
+      "how": {
+        "share": "Distribuiți linkul de comandă sau codul QR pe rețelele sociale, pe site-ul dumneavoastră sau la food truck.",
+        "choose": "Clienții își aleg mâncarea și ora de ridicare, fără nicio aplicație de descărcat.",
+        "screen": "Comanda apare pe ecranul de bucătărie, împreună cu comenzile de la fața locului.",
+        "collect": "Clienții ridică comanda la ora aleasă."
+      },
+      "controlTitle": "Ce controlați",
+      "control": {
+        "capacity": "O limită opțională pentru cât gătește bucătăria în fiecare interval orar, astfel încât orele de ridicare să se potrivească cu ce poate găti. De exemplu, un food truck cu pizza poate potrivi orele de ridicare cu numărul de pizza pe care le poate coace cuptorul.",
+        "spacing": "Cât de des sunt orele de ridicare",
+        "stock": "Stocul: produsele cu stoc setat sunt marcate automat ca epuizate",
+        "events": "Când se deschid și se închid precomenzile pentru produsele care cer comandă din timp, la fiecare eveniment, inclusiv festivaluri și evenimente private"
+      },
+      "cta": "Încărcați o fotografie a meniului și vedeți pagina de precomenzi în mai puțin de 60 de secunde."
+    },
+    "onlineOrdering": {
+      "intro": "Oferiți food truck-ului propria pagină de comenzi online. Clienții comandă direct de la dumneavoastră de pe telefon, fără aplicație de descărcat și fără vreo platformă la mijloc.",
+      "pageTitle": "Pagina dumneavoastră de comenzi",
+      "page": {
+        "menu": "Meniul și prețurile",
+        "allergens": "Informații despre alergeni",
+        "deals": "Combo-uri la prețurile pe care le stabiliți",
+        "times": "Ore de ridicare",
+        "delivery": "Livrare în {plans}",
+        "deliveryAll": "Livrare"
+      },
+      "shareTitle": "Distribuiți-o oriunde",
+      "share": {
+        "social": "Postările și descrierea de pe rețelele sociale",
+        "website": "Site-ul dumneavoastră",
+        "qrBranded": "Un cod QR pe food truck (simplu în toate planurile; cu logoul dumneavoastră în {plans})",
+        "qrAll": "Un cod QR simplu sau cu logoul dumneavoastră pe food truck",
+        "qrPlain": "Un cod QR pe food truck",
+        "schedule": "Pagina cu programul, care le arată clienților unde veți vinde"
+      },
+      "builtTitle": "Creat pentru afacerile de food mobil",
+      "built": {
+        "events": "Fiecare eveniment are locul și orele lui",
+        "private": "Evenimente private de la care pot comanda doar clienții invitați",
+        "oneScreen": "Comenzi online și de la fața locului pe un singur ecran de bucătărie",
+        "suits": "Potrivit pentru orice food truck sau rulotă, de la pizza, burgeri și cafea până la tarabe de street food și catering la festivaluri"
+      },
+      "cta": "Încărcați o fotografie a meniului și vedeți pagina de comenzi în mai puțin de 60 de secunde."
+    },
+    "kds": {
+      "introApps": "Gestionați împreună precomenzile online și comenzile de la fața locului pe un singur ecran de bucătărie (KDS). Funcționează în browser și în aplicațiile pentru iPad și Android.",
+      "introWeb": "Gestionați împreună precomenzile online și comenzile de la fața locului pe un singur ecran de bucătărie (KDS). Funcționează în browser.",
+      "screenTitle": "Pe ecran",
+      "screen": {
+        "together": "Precomenzi online și comenzi de la fața locului împreună",
+        "waiting": "Comenzi care așteaptă să fie pregătite",
+        "ready": "Comenzi gata de predat"
+      },
+      "busyTitle": "Creat pentru orele de vârf",
+      "busy": {
+        "walkUp": "Adăugați comenzi de la fața locului din câteva atingeri",
+        "printing": "Tipăriți bonuri de bucătărie din aplicațiile pentru iPad și Android",
+        "offlineApps": "Activați protecția offline pentru a pune pe pauză comenzile online dacă vă pică conexiunea; puteți adăuga în continuare comenzi de la fața locului în aplicațiile pentru iPad și Android",
+        "offlineWeb": "Activați protecția offline pentru a pune pe pauză comenzile online dacă vă pică conexiunea",
+        "terminal": "Păstrați terminalul de plată actual pentru plățile la fața locului: HatchGrab nu este casă de marcat"
+      },
+      "cta": "Încărcați o fotografie a meniului și vedeți ecranul de bucătărie în mai puțin de 60 de secunde."
+    }
   }
 }

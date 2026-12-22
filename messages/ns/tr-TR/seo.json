@@ -1,7 +1,7 @@
 {
   "home": {
-    "title": "Food truck online sipariş ve ön sipariş sistemi | HatchGrab",
-    "description": "Food truck’lar ve seyyar yemek araçları için online ön sipariş ve gel al. Teslim alma saatleri, mutfak kapasitesi ve stok tek yerde. Ücretsiz deneyin."
+    "title": "Food truck sipariş sistemi ve online ön sipariş | HatchGrab",
+    "description": "Food truck ve seyyar yemek araçları için online sipariş yazılımı. Ön sipariş, teslim saatleri, mutfak siparişleri ve stok tek yerde. Ücretsiz deneyin."
   },
   "features": {
     "title": "Food truck sipariş sistemi özellikleri | HatchGrab {country}",
@@ -10,10 +10,10 @@
     "descriptionNoDelivery": "Food truck’lar için ön sipariş, teslim alma saatleri, mutfak ekranı, stok, alerjenler, kampanyalar ve fiş yazdırma. Tüm paketleri karşılaştırın."
   },
   "faq": {
-    "title": "Food truck sipariş sistemi SSS | HatchGrab {country}",
-    "titleNoCountry": "Food truck sipariş sistemi SSS | HatchGrab",
-    "description": "Food truck ve seyyar yemek araçları için fiyatlar, ücretler, ekipman, POS cihazları, teslimat ve online ön siparişin nasıl çalıştığı hakkında yanıtlar.",
-    "descriptionNoDelivery": "Food truck ve seyyar yemek araçları için fiyatlar, ücretler, ekipman, POS cihazları ve online ön siparişin nasıl çalıştığı hakkında yanıtlar."
+    "title": "Food truck sipariş yazılımı SSS | HatchGrab {country}",
+    "titleNoCountry": "Food truck sipariş yazılımı SSS | HatchGrab",
+    "description": "Food truck ve seyyar yemek araçları için fiyatlar, ücretler, ekipman, POS cihazları, teslimat, online sipariş ve ön sipariş hakkında tüm yanıtlar.",
+    "descriptionNoDelivery": "Food truck ve seyyar yemek araçları için fiyatlar, ücretler, ekipman, POS cihazları, online sipariş ve ön sipariş hakkında tüm yanıtlar."
   },
   "comparison": {
     "title": "Food truck sipariş sistemleri ({country}) | HatchGrab",
@@ -27,6 +27,22 @@
     "description": "HatchGrab, food truck’lar ve seyyar yemek işletmeleri için online sipariş ve mutfak yönetimi yazılımıdır. {country} için özellikler, paketler ve fiyatlar.",
     "descriptionNoCountry": "HatchGrab, food truck’lar ve seyyar yemek işletmeleri için online sipariş ve mutfak yönetimi yazılımıdır. Özellikler, paketler ve fiyatlar."
   },
-  "appDescription": "HatchGrab, food truck’lar ve seyyar yemek işletmeleri için geliştirilmiş online sipariş ve mutfak yönetimi yazılımıdır. Müşteriler önceden sipariş verir ve bir teslim alma saati seçer. Food truck, mutfak kapasitesini ve stoku kontrol eder; online ve yerinde siparişleri tek ekrandan yönetir.",
-  "productInfoLink": "HatchGrab ürün bilgileri: özellikler, fiyatlar ve şirket bilgileri"
+  "appDescription": "HatchGrab, food truck’lar ve seyyar yemek işletmeleri için online sipariş ve mutfak yönetimi yazılımıdır. Müşteriler telefonlarından önceden sipariş verir; işletmeler ise online ön siparişleri ve yerinde siparişleri tek bir mutfak ekranında birlikte yönetir.",
+  "productInfoLink": "HatchGrab ürün bilgileri: özellikler, fiyatlar ve şirket bilgileri",
+  "preOrder": {
+    "title": "Food truck ön sipariş sistemi ve gel al | HatchGrab",
+    "titleShort": "Food truck ön sipariş sistemi | HatchGrab",
+    "description": "Müşteriler food truck’ınızdan ön sipariş verip teslim alma saatini seçsin. İsteğe bağlı limitler siparişleri mutfağınıza uydurur. Ücretsiz deneyin."
+  },
+  "onlineOrdering": {
+    "title": "Food truck’lar için online sipariş | HatchGrab {country}",
+    "titleNoCountry": "Food truck’lar için online sipariş | HatchGrab",
+    "description": "Food truck’ınıza kendi online sipariş sayfasını verin. Müşteriler uygulamasız, link veya QR kodla doğrudan telefondan sipariş verir. Ücretsiz deneyin."
+  },
+  "kds": {
+    "title": "Food truck mutfak ekranı sistemi (KDS) | HatchGrab {country}",
+    "titleNoCountry": "Food truck mutfak ekranı sistemi (KDS) | HatchGrab",
+    "description": "Online ön siparişler ve yerinde siparişler için tek mutfak ekranı; tarayıcıda veya iPad ve Android uygulamalarında. Food truck’lar için. Ücretsiz deneyin.",
+    "descriptionWeb": "Online ön siparişler ve yerinde siparişler için tek mutfak ekranı, herhangi bir web tarayıcısında. Food truck’lar için. Ücretsiz deneyin."
+  }
 }

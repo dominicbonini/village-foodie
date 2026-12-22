@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "També hi ha una aplicació per a iPad i Android, que continua rebent comandes presencials si et quedes sense cobertura.",
       "appsOffline": "L’aplicació per a iPad i Android continua rebent comandes presencials sense cobertura i les envia quan tornes a tenir connexió; el tauler web necessita connexió.",
-      "webOffline": "El tauler web necessita connexió per mostrar les comandes noves."
+      "webOffline": "El tauler web necessita connexió per mostrar les comandes noves.",
+      "terminalBrands": "Continua fent servir el datàfon que ja tens, com ara {brands}, per cobrar les comandes presencials.",
+      "terminalNoBrands": "Continua fent servir el datàfon que ja tens per cobrar les comandes presencials."
     }
   },
   "paperwork": {
@@ -8066,8 +8068,8 @@
   },
   "seo": {
     "home": {
-      "title": "Sistema de comandes en línia per a food trucks | HatchGrab",
-      "description": "Comandes anticipades en línia i per recollir per a food trucks. Hores de recollida, capacitat de cuina i estoc en un sol lloc. Prova-ho gratis."
+      "title": "Food trucks: comandes en línia i anticipades | HatchGrab",
+      "description": "Programari de comandes en línia per a food trucks i street food. Comandes anticipades, hores de recollida, cuina i estoc en un sol lloc. Prova-ho gratis."
     },
     "features": {
       "title": "Funcions i plans per a food trucks | HatchGrab {country}",
@@ -8078,8 +8080,8 @@
     "faq": {
       "title": "FAQ: comandes per a food trucks | HatchGrab {country}",
       "titleNoCountry": "FAQ: comandes en línia per a food trucks | HatchGrab",
-      "description": "Respostes sobre preus, comissions, equips, datàfons, comandes a domicili i com funcionen les comandes anticipades en línia per a food trucks.",
-      "descriptionNoDelivery": "Respostes sobre preus, comissions, equips, datàfons i com funcionen les comandes anticipades en línia per a food trucks i street food."
+      "description": "Respostes sobre preus, comissions, equips, datàfons, comandes a domicili i com funcionen les comandes en línia i anticipades per a food trucks.",
+      "descriptionNoDelivery": "Respostes sobre preus, comissions, equips, datàfons i com funcionen les comandes en línia i anticipades per a food trucks i street food."
     },
     "comparison": {
       "title": "Sistemes per a food trucks comparats ({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab és un programari de comandes en línia i gestió de cuina creat per a food trucks i càtering mòbil. Funcions, plans i preus a {country}.",
       "descriptionNoCountry": "HatchGrab és un programari de comandes en línia i gestió de cuina creat per a food trucks i càtering mòbil. Funcions, plans i preus."
     },
-    "appDescription": "HatchGrab és un programari de comandes en línia i gestió de cuina creat per a food trucks i càtering mòbil. Els clients fan la comanda per endavant i trien una hora de recollida. El food truck controla la capacitat de la cuina i l’estoc, i gestiona les comandes en línia i presencials des d’una sola pantalla.",
-    "productInfoLink": "Informació de producte de HatchGrab: funcions, preus i dades de l’empresa"
+    "appDescription": "HatchGrab és un programari de comandes en línia i gestió de cuina per a food trucks i càtering mòbil. Els clients fan la comanda per endavant des del mòbil, i els food trucks gestionen juntes les comandes anticipades en línia i les comandes presencials en una sola pantalla de cuina.",
+    "productInfoLink": "Informació de producte de HatchGrab: funcions, preus i dades de l’empresa",
+    "preOrder": {
+      "title": "Comandes anticipades i recollida per a food trucks | HatchGrab",
+      "titleShort": "Comandes anticipades per a food trucks | HatchGrab",
+      "description": "Els clients fan la comanda per endavant al teu food truck i trien l’hora de recollida. Límits opcionals segons el que pot fer la cuina. Prova-ho gratis."
+    },
+    "onlineOrdering": {
+      "title": "Comandes en línia per a food trucks | HatchGrab {country}",
+      "titleNoCountry": "Comandes en línia per a food trucks | HatchGrab",
+      "description": "Dona al teu food truck la seva pàgina de comandes en línia. Els clients demanen des del mòbil sense app, amb un enllaç o un codi QR. Prova-ho gratis."
+    },
+    "kds": {
+      "title": "Pantalla de cuina KDS per a food trucks | HatchGrab {country}",
+      "titleNoCountry": "Pantalla de cuina KDS per a food trucks | HatchGrab",
+      "description": "Pantalla de cuina per a food trucks: comandes anticipades en línia i presencials, al navegador o a les apps per a iPad i Android. Prova-ho gratis.",
+      "descriptionWeb": "Pantalla de cuina per a food trucks: comandes anticipades en línia i presencials, en qualsevol navegador. Prova-ho gratis."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: informació de producte",
-    "intro": "HatchGrab és un programari de comandes en línia i gestió de cuina creat per a food trucks i càtering mòbil.",
     "company": "Empresa",
     "website": "Lloc web",
-    "doesTitle": "Què fa HatchGrab",
-    "does": {
-      "preorders": "Comandes anticipades en línia des del mòbil del client, sense haver de baixar cap app",
-      "collectionTimes": "Els clients trien una hora de recollida, i pots limitar les hores oferides al que la cuina pot preparar",
-      "stock": "Control de l’estoc, amb els productes marcats com a esgotats",
-      "kitchenScreenApps": "Pantalla de cuina amb les comandes en línia i presencials juntes, al navegador i a les apps per a iPad i Android",
-      "kitchenScreenWeb": "Pantalla de cuina amb les comandes en línia i presencials juntes, al navegador",
-      "schedulePage": "Pàgina del calendari que mostra on ven el food truck",
-      "allergens": "Informació d’al·lèrgens de cada plat",
-      "mealDeals": "Menús",
-      "privateEvents": "Esdeveniments privats",
-      "delivery": "Comandes a domicili",
-      "ticketPrinting": "Impressió de tiquets de cuina a les apps per a iPad i Android",
-      "whatsapp": "Respostes automàtiques de WhatsApp",
-      "socialGraphics": "Imatges del calendari per a les xarxes socials"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Preus ({country})",
     "price": {
@@ -8129,10 +8130,10 @@
       "noFee": "sense comissió de HatchGrab en les comandes en línia"
     },
     "walkUpFree": "Les comandes presencials mai no paguen comissió de HatchGrab",
-    "cardFees": "Les comissions per processar els pagaments amb targeta de les comandes en línia es cobren a part",
+    "cardFees": "Les comandes en línia tenen costos de processament dels pagaments amb targeta",
     "trial": "Prova gratuïta, no cal targeta",
     "notTitle": "Què no és HatchGrab",
-    "notTill": "No és un TPV ni un datàfon: funciona amb el datàfon que el food truck ja fa servir",
+    "notTill": "No és una caixa enregistradora ni un TPV",
     "notMarketplace": "No és una plataforma de repartiment: els clients fan la comanda directament al food truck",
     "pagesTitle": "Pàgines oficials",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Preguntes freqüents",
       "comparison": "Sistemes de comandes per a food trucks comparats"
     },
-    "lastUpdated": "Darrera actualització: {date}"
+    "lastUpdated": "Darrera actualització: {date}",
+    "whoTitle": "Per a qui és HatchGrab",
+    "who": {
+      "trucks": "Food trucks i furgonetes de menjar de qualsevol mena: pizza, hamburgueses, cafè, street food i molt més",
+      "markets": "Parades de street food i de mercat",
+      "caterers": "Càtering mòbil en festivals i esdeveniments"
+    },
+    "bestFor": "Ideal per a negocis de menjar sobre rodes que volen que els clients facin la comanda per endavant i triïn una hora de recollida, amb les comandes en línia i presencials en una sola pantalla de cuina.",
+    "notFor": "No és per a: restaurants amb servei a taula que necessiten gestionar taules, ni negocis que busquen un TPV o un datàfon.",
+    "customersTitle": "Què poden fer els clients",
+    "customers": {
+      "menu": "Obrir la carta del food truck al mòbil, sense haver de baixar cap app",
+      "payOnline": "Fer la comanda i pagar en línia",
+      "collectionTime": "Triar una hora de recollida",
+      "qr": "Fer la comanda escanejant un codi QR al food truck",
+      "allergens": "Veure la informació d’al·lèrgens abans de demanar"
+    },
+    "truckTitle": "Què pot fer el food truck",
+    "truck": {
+      "kitchenScreenApps": "Gestionar juntes les comandes anticipades en línia i les comandes presencials en una sola pantalla de cuina, al navegador o a les apps per a iPad i Android",
+      "kitchenScreenWeb": "Gestionar juntes les comandes anticipades en línia i les comandes presencials en una sola pantalla de cuina, al navegador",
+      "capacity": "Limitar, si vol, les hores de recollida al que la cuina pot preparar",
+      "stock": "Controlar l’estoc: els productes amb estoc definit es marquen com a esgotats automàticament",
+      "schedule": "Mostrar on ven en una pàgina de calendari",
+      "mealDeals": "Crear menús als preus que decideixi",
+      "privateEvents": "Crear esdeveniments privats on només poden demanar els clients convidats",
+      "offlineApps": "Activar la protecció sense connexió per posar en pausa les comandes en línia si cau la connexió; les comandes presencials es poden continuar afegint a les apps per a iPad i Android",
+      "offlineWeb": "Activar la protecció sense connexió per posar en pausa les comandes en línia si cau la connexió",
+      "qrBranded": "Fer servir un codi QR senzill en tots els plans, o un codi QR amb el seu logotip a {plans}",
+      "qrAll": "Fer servir un codi QR senzill o amb el seu logotip en tots els plans",
+      "qrPlain": "Fer servir un codi QR senzill en tots els plans",
+      "delivery": "Rebre comandes a domicili",
+      "printing": "Imprimir tiquets de cuina des de les apps per a iPad i Android",
+      "whatsappGraphics": "Fer servir respostes automàtiques de WhatsApp i imatges del calendari per a les xarxes socials",
+      "whatsapp": "Fer servir respostes automàtiques de WhatsApp",
+      "graphics": "Fer servir imatges del calendari per a les xarxes socials"
+    },
+    "cheapest": {
+      "line": "Quin pla surt més barat: {bands}.",
+      "first": "{plan} per sota d’uns {amount} de comandes en línia al mes",
+      "middle": "{plan} d’uns {from} a {to}",
+      "last": "{plan} per sobre d’uns {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} i {b}"
+    },
+    "notCardReader": "No és un datàfon: funciona amb el datàfon que el food truck ja fa servir"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Sistema de comandes anticipades per a food trucks",
+      "onlineOrdering": "Comandes en línia per a food trucks",
+      "kds": "Pantalla de cuina (KDS) per a food trucks"
+    },
+    "links": {
+      "preOrder": "comandes anticipades per recollir",
+      "onlineOrdering": "la teva pròpia pàgina de comandes en línia",
+      "kds": "pantalla de cuina (KDS)"
+    },
+    "pricing": {
+      "noMonthly": "Sense quota mensual amb {plan} ({fee} en les comandes en línia).",
+      "from": "Des de {price} al mes amb {plan}.",
+      "cardFees": "Les comandes en línia tenen costos de processament dels pagaments amb targeta."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Ofereix comandes per recollir al teu food truck. Els clients fan la comanda abans d’arribar a la finestreta i trien una hora de recollida, així s’estalvien la cua.",
+      "howTitle": "Com funciona",
+      "how": {
+        "share": "Comparteix el teu enllaç de comandes o el codi QR a les xarxes socials, al teu web o al food truck.",
+        "choose": "Els clients trien el menjar i una hora de recollida, sense haver de baixar cap app.",
+        "screen": "La comanda apareix a la teva pantalla de cuina amb les comandes presencials.",
+        "collect": "Els clients recullen la comanda a l’hora que han triat."
+      },
+      "controlTitle": "Què controles tu",
+      "control": {
+        "capacity": "Un límit opcional del que prepara la cuina en cada franja horària, perquè les hores de recollida s’ajustin al que pot cuinar. Per exemple, un food truck de pizzes pot ajustar les hores de recollida a les pizzes que pot coure el forn.",
+        "spacing": "Cada quant hi ha una hora de recollida",
+        "stock": "L’estoc: els productes amb estoc definit es marquen com a esgotats automàticament",
+        "events": "Quan s’obren i es tanquen les comandes anticipades dels productes que necessiten antelació, a cada esdeveniment, festivals i esdeveniments privats inclosos"
+      },
+      "cta": "Puja una foto de la teva carta i mira la teva pàgina de comandes anticipades en menys de 60 segons."
+    },
+    "onlineOrdering": {
+      "intro": "Dona al teu food truck la seva pròpia pàgina de comandes en línia. Els clients et fan la comanda directament des del mòbil, sense baixar cap app i sense plataformes pel mig.",
+      "pageTitle": "La teva pàgina de comandes",
+      "page": {
+        "menu": "La teva carta i els teus preus",
+        "allergens": "Informació d’al·lèrgens",
+        "deals": "Menús als preus que tu decideixis",
+        "times": "Hores de recollida",
+        "delivery": "Comandes a domicili a {plans}",
+        "deliveryAll": "Comandes a domicili"
+      },
+      "shareTitle": "Comparteix-la on vulguis",
+      "share": {
+        "social": "Les teves publicacions i la teva bio a les xarxes socials",
+        "website": "El teu web",
+        "qrBranded": "Un codi QR al food truck (senzill en tots els plans; amb el teu logotip a {plans})",
+        "qrAll": "Un codi QR senzill o amb el teu logotip al food truck",
+        "qrPlain": "Un codi QR al food truck",
+        "schedule": "La teva pàgina de calendari, que mostra als clients on vendràs"
+      },
+      "builtTitle": "Pensat per a negocis de menjar sobre rodes",
+      "built": {
+        "events": "Cada esdeveniment té el seu lloc i el seu horari",
+        "private": "Esdeveniments privats on només poden demanar els clients convidats",
+        "oneScreen": "Comandes en línia i presencials en una sola pantalla de cuina",
+        "suits": "Serveix per a tota mena de food trucks i furgonetes, des de pizza, hamburgueses i cafè fins a parades de street food i càtering de festivals"
+      },
+      "cta": "Puja una foto de la teva carta i mira la teva pàgina de comandes en menys de 60 segons."
+    },
+    "kds": {
+      "introApps": "Gestiona juntes les comandes anticipades en línia i les comandes presencials en una sola pantalla de cuina (KDS). Funciona al navegador i a les apps per a iPad i Android.",
+      "introWeb": "Gestiona juntes les comandes anticipades en línia i les comandes presencials en una sola pantalla de cuina (KDS). Funciona al navegador.",
+      "screenTitle": "A la pantalla",
+      "screen": {
+        "together": "Comandes anticipades en línia i comandes presencials juntes",
+        "waiting": "Comandes pendents de preparar",
+        "ready": "Comandes llestes per entregar"
+      },
+      "busyTitle": "Pensat per als moments de més feina",
+      "busy": {
+        "walkUp": "Afegeix comandes presencials amb uns quants tocs",
+        "printing": "Imprimeix tiquets de cuina des de les apps per a iPad i Android",
+        "offlineApps": "Activa la protecció sense connexió per posar en pausa les comandes en línia si et cau la connexió; pots continuar afegint comandes presencials a les apps per a iPad i Android",
+        "offlineWeb": "Activa la protecció sense connexió per posar en pausa les comandes en línia si et cau la connexió",
+        "terminal": "Continua fent servir el teu datàfon per cobrar les comandes presencials: HatchGrab no és un TPV"
+      },
+      "cta": "Puja una foto de la teva carta i mira la teva pantalla de cuina en menys de 60 segons."
+    }
   }
 }

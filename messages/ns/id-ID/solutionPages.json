@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Sistem pre-order food truck",
+    "onlineOrdering": "Pemesanan online untuk food truck",
+    "kds": "Kitchen display system untuk food truck"
+  },
+  "links": {
+    "preOrder": "pre-order dan pesan ambil sendiri",
+    "onlineOrdering": "halaman pemesanan online milik Anda sendiri",
+    "kds": "kitchen display system (layar dapur)"
+  },
+  "pricing": {
+    "noMonthly": "Tanpa biaya bulanan di paket {plan} ({fee} untuk pesanan online).",
+    "from": "Mulai {price} per bulan di paket {plan}.",
+    "cardFees": "Biaya pemrosesan kartu berlaku untuk pesanan online."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Tawarkan pesan ambil sendiri dari food truck Anda. Pelanggan memesan sebelum sampai di truk dan memilih waktu ambil, jadi tidak perlu antre.",
+    "howTitle": "Cara kerjanya",
+    "how": {
+      "share": "Bagikan link pemesanan atau kode QR Anda di media sosial, website Anda, atau di truk.",
+      "choose": "Pelanggan memilih makanan dan waktu ambil, tanpa perlu mengunduh aplikasi.",
+      "screen": "Pesanan muncul di layar dapur Anda bersama pesanan langsung di tempat.",
+      "collect": "Pelanggan mengambil pesanan di waktu yang mereka pilih."
+    },
+    "controlTitle": "Yang Anda atur",
+    "control": {
+      "capacity": "Batas opsional untuk jumlah yang dimasak dapur di setiap slot waktu, agar waktu ambil sesuai kemampuan dapur. Misalnya, truk pizza bisa menyesuaikan waktu ambil dengan jumlah pizza yang bisa dipanggang ovennya.",
+      "spacing": "Jarak antar waktu ambil",
+      "stock": "Stok: item yang punya jumlah stok otomatis ditandai habis",
+      "events": "Kapan pre-order dibuka dan ditutup untuk item yang perlu dipesan lebih awal, di setiap acara termasuk festival dan acara pribadi"
+    },
+    "cta": "Unggah foto menu Anda dan lihat halaman pre-order Anda dalam waktu kurang dari 60 detik."
+  },
+  "onlineOrdering": {
+    "intro": "Beri food truck Anda halaman pemesanan online sendiri. Pelanggan memesan langsung ke Anda dari ponsel, tanpa perlu mengunduh aplikasi dan tanpa platform perantara.",
+    "pageTitle": "Halaman pemesanan Anda",
+    "page": {
+      "menu": "Menu dan harga Anda",
+      "allergens": "Informasi alergen",
+      "deals": "Promo dan bundel dengan harga yang Anda tentukan",
+      "times": "Waktu pengambilan",
+      "delivery": "Pesan antar di paket {plans}",
+      "deliveryAll": "Pesan antar"
+    },
+    "shareTitle": "Bagikan di mana saja",
+    "share": {
+      "social": "Postingan dan bio media sosial Anda",
+      "website": "Website Anda",
+      "qrBranded": "Kode QR di truk (biasa di semua paket; dengan logo di paket {plans})",
+      "qrAll": "Kode QR biasa atau dengan logo di truk",
+      "qrPlain": "Kode QR di truk",
+      "schedule": "Halaman jadwal Anda, yang menunjukkan ke pelanggan di mana Anda akan berjualan"
+    },
+    "builtTitle": "Dibuat untuk usaha kuliner keliling",
+    "built": {
+      "events": "Setiap acara punya lokasi dan waktunya sendiri",
+      "private": "Acara pribadi yang hanya bisa dipesan oleh pelanggan yang diundang",
+      "oneScreen": "Pesanan online dan langsung di tempat di satu layar dapur",
+      "suits": "Cocok untuk semua jenis food truck dan gerobak, dari pizza, burger, dan kopi hingga stan jajanan kaki lima dan katering festival"
+    },
+    "cta": "Unggah foto menu Anda dan lihat halaman pemesanan Anda dalam waktu kurang dari 60 detik."
+  },
+  "kds": {
+    "introApps": "Kelola pre-order online dan pesanan langsung di tempat bersama-sama di satu layar dapur (KDS). Bisa dipakai di browser web dan di aplikasi iPad dan Android.",
+    "introWeb": "Kelola pre-order online dan pesanan langsung di tempat bersama-sama di satu layar dapur (KDS). Bisa dipakai di browser web.",
+    "screenTitle": "Di layar",
+    "screen": {
+      "together": "Pre-order online dan pesanan langsung di tempat sekaligus",
+      "waiting": "Pesanan yang menunggu dibuat",
+      "ready": "Pesanan yang siap diserahkan"
+    },
+    "busyTitle": "Dibuat untuk jam sibuk",
+    "busy": {
+      "walkUp": "Tambah pesanan langsung di tempat dengan beberapa ketukan",
+      "printing": "Cetak tiket dapur dari aplikasi iPad dan Android",
+      "offlineApps": "Nyalakan perlindungan pesanan saat offline untuk menjeda pemesanan online jika koneksi Anda putus; pesanan langsung di tempat tetap bisa ditambahkan di aplikasi iPad dan Android",
+      "offlineWeb": "Nyalakan perlindungan pesanan saat offline untuk menjeda pemesanan online jika koneksi Anda putus",
+      "terminal": "Tetap pakai mesin EDC Anda untuk pembayaran di tempat: HatchGrab bukan aplikasi kasir"
+    },
+    "cta": "Unggah foto menu Anda dan lihat layar dapur Anda dalam waktu kurang dari 60 detik."
+  }
+}

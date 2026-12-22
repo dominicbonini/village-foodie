@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "Também há um app para iPad e Android, que continua recebendo pedidos no balcão se o sinal cair.",
       "appsOffline": "O app para iPad e Android recebe pedidos no balcão mesmo sem sinal e os envia quando você volta a ficar online; o painel web precisa de conexão.",
-      "webOffline": "O painel web precisa de conexão para mostrar os novos pedidos."
+      "webOffline": "O painel web precisa de conexão para mostrar os novos pedidos.",
+      "terminalBrands": "Continue usando a maquininha que você já tem, como {brands}, para os pagamentos no balcão.",
+      "terminalNoBrands": "Continue usando a maquininha que você já tem para os pagamentos no balcão."
     }
   },
   "paperwork": {
@@ -8066,8 +8068,8 @@
   },
   "seo": {
     "home": {
-      "title": "Sistema de pedidos online para food truck | HatchGrab",
-      "description": "Pedidos antecipados online com retirada para food trucks e trailers. Horário de retirada, capacidade da cozinha e estoque em um só lugar. Teste grátis."
+      "title": "Pedidos online e antecipados para food truck | HatchGrab",
+      "description": "Sistema de pedidos online para food trucks e trailers de lanche. Pedidos antecipados, horário de retirada, cozinha e estoque em um só lugar. Teste grátis."
     },
     "features": {
       "title": "Recursos e planos para food truck | HatchGrab {country}",
@@ -8076,10 +8078,10 @@
       "descriptionNoDelivery": "Pedidos antecipados, horários de retirada, tela da cozinha, estoque, alérgenos, combos e impressão de comandas para food trucks. Compare os planos."
     },
     "faq": {
-      "title": "FAQ: sistema de pedidos para food truck | HatchGrab {country}",
+      "title": "FAQ: sistema de pedidos food truck | HatchGrab {country}",
       "titleNoCountry": "FAQ: sistema de pedidos para food truck | HatchGrab",
-      "description": "Respostas sobre preços, taxas, equipamentos, maquininhas, entrega e como funcionam os pedidos antecipados online para food trucks e trailers de lanche.",
-      "descriptionNoDelivery": "Respostas sobre preços, taxas, equipamentos, maquininhas e como funcionam os pedidos antecipados online para food trucks e trailers de lanche."
+      "description": "Respostas sobre preços, taxas, equipamentos, maquininhas, entrega e como funcionam os pedidos online e antecipados para food trucks e trailers.",
+      "descriptionNoDelivery": "Respostas sobre preços, taxas, equipamentos, maquininhas e como funcionam os pedidos online e antecipados para food trucks e trailers de lanche."
     },
     "comparison": {
       "title": "Comparativo: pedidos para food truck ({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "O HatchGrab é um software de pedidos online e gestão de cozinha para food trucks e buffets itinerantes. Recursos, planos e preços ({country}).",
       "descriptionNoCountry": "O HatchGrab é um software de pedidos online e gestão de cozinha feito para food trucks e buffets itinerantes. Recursos, planos e preços."
     },
-    "appDescription": "O HatchGrab é um software de pedidos online e gestão de cozinha feito para food trucks e buffets itinerantes. Os clientes pedem com antecedência e escolhem um horário de retirada. O food truck controla a capacidade da cozinha e o estoque, e gerencia os pedidos online e no balcão em uma só tela.",
-    "productInfoLink": "Informações do produto HatchGrab: recursos, preços e dados da empresa"
+    "appDescription": "O HatchGrab é um software de pedidos online e gestão de cozinha para food trucks e buffets itinerantes. Os clientes pedem com antecedência pelo celular, e os food trucks gerenciam juntos os pedidos antecipados online e os pedidos no balcão em uma só tela da cozinha.",
+    "productInfoLink": "Informações do produto HatchGrab: recursos, preços e dados da empresa",
+    "preOrder": {
+      "title": "Pedidos antecipados e retirada para food truck | HatchGrab",
+      "titleShort": "Pedidos antecipados para food truck | HatchGrab",
+      "description": "Clientes pedem com antecedência ao seu food truck e escolhem o horário de retirada. Limites opcionais conforme o que a cozinha dá conta. Teste grátis."
+    },
+    "onlineOrdering": {
+      "title": "Pedidos online para food truck | HatchGrab {country}",
+      "titleNoCountry": "Pedidos online para food truck | HatchGrab",
+      "description": "Dê ao seu food truck uma página própria de pedidos online. Os clientes pedem direto pelo celular, sem app, por link ou QR code. Teste grátis."
+    },
+    "kds": {
+      "title": "Tela de cozinha (KDS) para food truck | HatchGrab {country}",
+      "titleNoCountry": "Tela de cozinha (KDS) para food truck | HatchGrab",
+      "description": "Tela de cozinha para food trucks: pedidos antecipados online e pedidos no balcão, no navegador ou nos apps para iPad e Android. Teste grátis.",
+      "descriptionWeb": "Tela de cozinha para food trucks: pedidos antecipados online e pedidos no balcão, em qualquer navegador. Teste grátis."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: informações do produto",
-    "intro": "O HatchGrab é um software de pedidos online e gestão de cozinha feito para food trucks e buffets itinerantes.",
     "company": "Empresa",
     "website": "Site",
-    "doesTitle": "O que o HatchGrab faz",
-    "does": {
-      "preorders": "Pedidos antecipados online pelo celular do cliente, sem precisar baixar app",
-      "collectionTimes": "Os clientes escolhem um horário de retirada, e você pode limitar os horários oferecidos ao que a cozinha consegue preparar",
-      "stock": "Controle de estoque, com itens marcados como esgotados",
-      "kitchenScreenApps": "Tela da cozinha com os pedidos online e no balcão juntos, no navegador e nos apps para iPad e Android",
-      "kitchenScreenWeb": "Tela da cozinha com os pedidos online e no balcão juntos, no navegador",
-      "schedulePage": "Página da agenda mostrando onde o food truck está vendendo",
-      "allergens": "Informações de alérgenos de cada prato",
-      "mealDeals": "Combos",
-      "privateEvents": "Eventos privados",
-      "delivery": "Pedidos para entrega",
-      "ticketPrinting": "Impressão de comandas da cozinha nos apps para iPad e Android",
-      "whatsapp": "Respostas automáticas no WhatsApp",
-      "socialGraphics": "Artes da agenda para redes sociais"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Preços ({country})",
     "price": {
@@ -8129,10 +8130,10 @@
       "noFee": "sem taxa HatchGrab nos pedidos online"
     },
     "walkUpFree": "Pedidos no balcão nunca pagam taxa HatchGrab",
-    "cardFees": "As taxas de processamento de cartão dos pedidos online são cobradas à parte",
+    "cardFees": "Os pedidos online têm taxas de processamento de cartão",
     "trial": "Teste grátis, sem precisar de cartão",
     "notTitle": "O que o HatchGrab não é",
-    "notTill": "Não é um PDV nem uma maquininha: funciona junto com a maquininha que o food truck já usa",
+    "notTill": "Não é um caixa nem um sistema PDV",
     "notMarketplace": "Não é um marketplace de delivery: os clientes pedem direto ao food truck",
     "pagesTitle": "Páginas oficiais",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Perguntas frequentes",
       "comparison": "Sistemas de pedidos para food truck comparados"
     },
-    "lastUpdated": "Última atualização: {date}"
+    "lastUpdated": "Última atualização: {date}",
+    "whoTitle": "Para quem é o HatchGrab",
+    "who": {
+      "trucks": "Food trucks e trailers de qualquer tipo de comida: pizza, hambúrguer, café, comida de rua e muito mais",
+      "markets": "Barracas de comida de rua e de feira",
+      "caterers": "Buffets itinerantes em festivais e eventos"
+    },
+    "bestFor": "Ideal para negócios de comida sobre rodas que querem que os clientes peçam com antecedência e escolham um horário de retirada, com os pedidos online e no balcão em uma só tela da cozinha.",
+    "notFor": "Não é para: restaurantes com serviço de mesa que precisam de gestão de mesas, nem negócios que procuram um PDV ou uma maquininha.",
+    "customersTitle": "O que os clientes podem fazer",
+    "customers": {
+      "menu": "Abrir o cardápio do food truck no celular, sem precisar baixar app",
+      "payOnline": "Pedir e pagar online",
+      "collectionTime": "Escolher um horário de retirada",
+      "qr": "Pedir escaneando um QR code no food truck",
+      "allergens": "Ver as informações de alérgenos antes de pedir"
+    },
+    "truckTitle": "O que o food truck pode fazer",
+    "truck": {
+      "kitchenScreenApps": "Gerenciar juntos os pedidos antecipados online e os pedidos no balcão em uma só tela da cozinha, no navegador ou nos apps para iPad e Android",
+      "kitchenScreenWeb": "Gerenciar juntos os pedidos antecipados online e os pedidos no balcão em uma só tela da cozinha, no navegador",
+      "capacity": "Limitar, se quiser, os horários de retirada ao que a cozinha consegue preparar",
+      "stock": "Controlar o estoque: itens com quantidade em estoque são marcados como esgotados automaticamente",
+      "schedule": "Mostrar onde está vendendo em uma página de agenda",
+      "mealDeals": "Criar combos com os preços que definir",
+      "privateEvents": "Criar eventos privados em que só clientes convidados podem pedir",
+      "offlineApps": "Ativar a proteção offline para pausar os pedidos online se a conexão cair; os pedidos no balcão continuam podendo ser adicionados nos apps para iPad e Android",
+      "offlineWeb": "Ativar a proteção offline para pausar os pedidos online se a conexão cair",
+      "qrBranded": "Usar um QR code simples em todos os planos, ou um QR code com a sua marca nos planos {plans}",
+      "qrAll": "Usar um QR code simples ou com a sua marca em todos os planos",
+      "qrPlain": "Usar um QR code simples em todos os planos",
+      "delivery": "Receber pedidos para entrega",
+      "printing": "Imprimir comandas da cozinha pelos apps para iPad e Android",
+      "whatsappGraphics": "Usar respostas automáticas no WhatsApp e artes da agenda para redes sociais",
+      "whatsapp": "Usar respostas automáticas no WhatsApp",
+      "graphics": "Usar artes da agenda para redes sociais"
+    },
+    "cheapest": {
+      "line": "Qual plano sai mais barato: {bands}.",
+      "first": "{plan} abaixo de cerca de {amount} em pedidos online por mês",
+      "middle": "{plan} de cerca de {from} a {to}",
+      "last": "{plan} acima de cerca de {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} e {b}"
+    },
+    "notCardReader": "Não é uma maquininha: funciona junto com a maquininha que o food truck já usa"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Sistema de pedidos antecipados para food truck",
+      "onlineOrdering": "Pedidos online para food truck",
+      "kds": "Tela de cozinha (KDS) para food truck"
+    },
+    "links": {
+      "preOrder": "pedidos antecipados com retirada",
+      "onlineOrdering": "sua própria página de pedidos online",
+      "kds": "tela de cozinha (KDS)"
+    },
+    "pricing": {
+      "noMonthly": "Sem mensalidade no plano {plan} ({fee} nos pedidos online).",
+      "from": "A partir de {price} por mês no plano {plan}.",
+      "cardFees": "Os pedidos online têm taxas de processamento de cartão."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Ofereça pedidos com retirada no seu food truck. Os clientes pedem antes de chegar ao balcão e escolhem um horário de retirada, assim não pegam fila.",
+      "howTitle": "Como funciona",
+      "how": {
+        "share": "Compartilhe seu link de pedidos ou QR code nas redes sociais, no seu site ou no food truck.",
+        "choose": "Os clientes escolhem a comida e um horário de retirada, sem precisar baixar app.",
+        "screen": "O pedido aparece na tela da cozinha junto com os pedidos no balcão.",
+        "collect": "Os clientes retiram o pedido no horário que escolheram."
+      },
+      "controlTitle": "O que você controla",
+      "control": {
+        "capacity": "Um limite opcional de quanto a sua cozinha prepara em cada intervalo de horário, para que os horários de retirada acompanhem o que ela dá conta. Por exemplo, um food truck de pizza pode ajustar os horários de retirada a quantas pizzas o forno consegue assar.",
+        "spacing": "O intervalo entre os horários de retirada",
+        "stock": "O estoque: itens com quantidade em estoque são marcados como esgotados automaticamente",
+        "events": "Quando os pedidos antecipados abrem e fecham para itens que precisam de antecedência, em cada evento, incluindo festivais e eventos privados"
+      },
+      "cta": "Envie uma foto do seu cardápio e veja sua página de pedidos antecipados em menos de 60 segundos."
+    },
+    "onlineOrdering": {
+      "intro": "Dê ao seu food truck uma página própria de pedidos online. Os clientes pedem direto com você pelo celular, sem precisar baixar app e sem marketplace no meio.",
+      "pageTitle": "Sua página de pedidos",
+      "page": {
+        "menu": "Seu cardápio e seus preços",
+        "allergens": "Informações de alérgenos",
+        "deals": "Combos com os preços que você define",
+        "times": "Horários de retirada",
+        "delivery": "Entrega nos planos {plans}",
+        "deliveryAll": "Entrega"
+      },
+      "shareTitle": "Compartilhe em qualquer lugar",
+      "share": {
+        "social": "Seus posts e sua bio nas redes sociais",
+        "website": "Seu site",
+        "qrBranded": "Um QR code no food truck (simples em todos os planos; com a sua marca nos planos {plans})",
+        "qrAll": "Um QR code simples ou com a sua marca no food truck",
+        "qrPlain": "Um QR code no food truck",
+        "schedule": "Sua página de agenda, que mostra aos clientes onde você vai estar vendendo"
+      },
+      "builtTitle": "Feito para negócios de comida sobre rodas",
+      "built": {
+        "events": "Cada evento tem seu próprio local e horário",
+        "private": "Eventos privados em que só clientes convidados podem pedir",
+        "oneScreen": "Pedidos online e no balcão em uma só tela da cozinha",
+        "suits": "Serve para todo tipo de food truck e trailer, de pizza, hambúrguer e café a barracas de comida de rua e buffets de festival"
+      },
+      "cta": "Envie uma foto do seu cardápio e veja sua página de pedidos em menos de 60 segundos."
+    },
+    "kds": {
+      "introApps": "Gerencie juntos os pedidos antecipados online e os pedidos no balcão em uma só tela de cozinha (KDS). Funciona no navegador e nos apps para iPad e Android.",
+      "introWeb": "Gerencie juntos os pedidos antecipados online e os pedidos no balcão em uma só tela de cozinha (KDS). Funciona no navegador.",
+      "screenTitle": "Na tela",
+      "screen": {
+        "together": "Pedidos antecipados online e pedidos no balcão juntos",
+        "waiting": "Pedidos aguardando preparo",
+        "ready": "Pedidos prontos para entregar"
+      },
+      "busyTitle": "Feito para os horários de pico",
+      "busy": {
+        "walkUp": "Adicione pedidos no balcão com poucos toques",
+        "printing": "Imprima comandas da cozinha pelos apps para iPad e Android",
+        "offlineApps": "Ative a proteção offline para pausar os pedidos online se a sua conexão cair; você continua podendo adicionar pedidos no balcão nos apps para iPad e Android",
+        "offlineWeb": "Ative a proteção offline para pausar os pedidos online se a sua conexão cair",
+        "terminal": "Continue usando sua maquininha para os pagamentos no balcão: o HatchGrab não é um PDV"
+      },
+      "cta": "Envie uma foto do seu cardápio e veja sua tela de cozinha em menos de 60 segundos."
+    }
   }
 }

@@ -2,6 +2,8 @@
   "phrases": {
     "appsSentence": "Olemas on ka iPadi ja Androidi rakendus, mis võtab kohapealseid tellimusi vastu ka siis, kui levi kaob.",
     "appsOffline": "iPadi ja Androidi rakendus võtab kohapealseid tellimusi vastu ka ilma levita ja saadab need, kui oled taas võrgus; veebitöölaud vajab ühendust.",
-    "webOffline": "Veebitöölaud vajab uute tellimuste näitamiseks ühendust."
+    "webOffline": "Veebitöölaud vajab uute tellimuste näitamiseks ühendust.",
+    "terminalBrands": "Kasuta kohapealsete maksete jaoks edasi oma praegust makseterminali, näiteks {brands}.",
+    "terminalNoBrands": "Kasuta kohapealsete maksete jaoks edasi oma praegust makseterminali."
   }
 }

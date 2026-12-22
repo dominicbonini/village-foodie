@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "C’è anche un’app per iPad e Android, che continua a ricevere gli ordini al banco se perdi il segnale.",
       "appsOffline": "L’app per iPad e Android continua a ricevere gli ordini al banco senza segnale e li invia quando torni online; la dashboard web ha bisogno di una connessione.",
-      "webOffline": "La dashboard web ha bisogno di una connessione per mostrare i nuovi ordini."
+      "webOffline": "La dashboard web ha bisogno di una connessione per mostrare i nuovi ordini.",
+      "terminalBrands": "Continua a usare il POS che hai già, come {brands}, per i pagamenti al banco.",
+      "terminalNoBrands": "Continua a usare il POS che hai già per i pagamenti al banco."
     }
   },
   "paperwork": {
@@ -8066,8 +8068,8 @@
   },
   "seo": {
     "home": {
-      "title": "Ordini online e preordini per food truck | HatchGrab",
-      "description": "Preordini online e click and collect per food truck e street food. Orari di ritiro, capacità della cucina e scorte in un unico posto. Provalo gratis."
+      "title": "Sistema di ordini e preordini per food truck | HatchGrab",
+      "description": "Software per ordini online per food truck e street food. Preordini, orari di ritiro, ordini in cucina e scorte in un unico posto. Provalo gratis."
     },
     "features": {
       "title": "Funzioni e piani per food truck | HatchGrab {country}",
@@ -8078,8 +8080,8 @@
     "faq": {
       "title": "FAQ sistema di ordini per food truck | HatchGrab {country}",
       "titleNoCountry": "FAQ sistema di ordini per food truck | HatchGrab",
-      "description": "Risposte su prezzi, commissioni, attrezzatura, POS, consegna e come funzionano i preordini online per food truck e street food.",
-      "descriptionNoDelivery": "Risposte su prezzi, commissioni, attrezzatura, POS e come funzionano i preordini online per food truck e street food."
+      "description": "Risposte su prezzi, commissioni, attrezzatura, POS, consegna e come funzionano gli ordini online e i preordini per food truck e street food.",
+      "descriptionNoDelivery": "Risposte su prezzi, commissioni, attrezzatura, POS e come funzionano gli ordini online e i preordini per food truck e street food."
     },
     "comparison": {
       "title": "Confronto sistemi di ordini food truck ({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab è un software di ordini online e gestione della cucina per food truck e ristorazione ambulante. Funzioni, piani e prezzi ({country}).",
       "descriptionNoCountry": "HatchGrab è un software di ordini online e gestione della cucina pensato per food truck e ristorazione ambulante. Funzioni, piani e prezzi."
     },
-    "appDescription": "HatchGrab è un software di ordini online e gestione della cucina pensato per food truck e ristorazione ambulante. I clienti ordinano in anticipo e scelgono un orario di ritiro. Il food truck controlla la capacità della cucina e le scorte, e gestisce gli ordini online e al banco da un unico schermo.",
-    "productInfoLink": "Informazioni sul prodotto HatchGrab: funzioni, prezzi e dati dell’azienda"
+    "appDescription": "HatchGrab è un software di ordini online e gestione della cucina per food truck e ristorazione ambulante. I clienti ordinano in anticipo dal telefono, mentre chi gestisce il food truck segue insieme preordini online e ordini al banco su un unico monitor cucina.",
+    "productInfoLink": "Informazioni sul prodotto HatchGrab: funzioni, prezzi e dati dell’azienda",
+    "preOrder": {
+      "title": "Preordini e click and collect per food truck | HatchGrab",
+      "titleShort": "Sistema di preordini per food truck | HatchGrab",
+      "description": "I clienti preordinano dal tuo food truck e scelgono un orario di ritiro. Limiti opzionali in base a quanto la cucina riesce a preparare. Provalo gratis."
+    },
+    "onlineOrdering": {
+      "title": "Ordini online per food truck | HatchGrab {country}",
+      "titleNoCountry": "Ordini online per food truck | HatchGrab",
+      "description": "Dai al tuo food truck la sua pagina per gli ordini online. I clienti ordinano dal telefono senza app, tramite link o QR code. Provalo gratis."
+    },
+    "kds": {
+      "title": "Monitor cucina (KDS) per food truck | HatchGrab {country}",
+      "titleNoCountry": "Monitor cucina (KDS) per food truck | HatchGrab",
+      "description": "Monitor cucina per food truck: preordini online e ordini al banco su un unico schermo, nel browser o nelle app per iPad e Android. Provalo gratis.",
+      "descriptionWeb": "Monitor cucina per food truck: preordini online e ordini al banco su un unico schermo, in qualsiasi browser. Provalo gratis."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: informazioni sul prodotto",
-    "intro": "HatchGrab è un software di ordini online e gestione della cucina pensato per food truck e ristorazione ambulante.",
     "company": "Azienda",
     "website": "Sito web",
-    "doesTitle": "Cosa fa HatchGrab",
-    "does": {
-      "preorders": "Preordini online dal telefono del cliente, senza app da scaricare",
-      "collectionTimes": "I clienti scelgono un orario di ritiro, e puoi limitare gli orari proposti a quanto la cucina riesce a preparare",
-      "stock": "Gestione delle scorte, con gli articoli segnati come esauriti",
-      "kitchenScreenApps": "Monitor cucina con gli ordini online e al banco insieme, nel browser e nelle app per iPad e Android",
-      "kitchenScreenWeb": "Monitor cucina con gli ordini online e al banco insieme, nel browser",
-      "schedulePage": "Pagina del calendario che mostra dove si trova il food truck",
-      "allergens": "Informazioni sugli allergeni di ogni piatto",
-      "mealDeals": "Menu combo",
-      "privateEvents": "Eventi privati",
-      "delivery": "Ordini con consegna",
-      "ticketPrinting": "Stampa delle comande nelle app per iPad e Android",
-      "whatsapp": "Risposte automatiche WhatsApp",
-      "socialGraphics": "Grafiche del calendario per i social"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Prezzi ({country})",
     "price": {
@@ -8129,10 +8130,10 @@
       "noFee": "nessuna commissione HatchGrab sugli ordini online"
     },
     "walkUpFree": "Sugli ordini al banco non c’è mai una commissione HatchGrab",
-    "cardFees": "Le commissioni per i pagamenti con carta degli ordini online sono addebitate a parte",
+    "cardFees": "Sugli ordini online si applicano le commissioni dei pagamenti con carta",
     "trial": "Prova gratuita, nessuna carta richiesta",
     "notTitle": "Cosa non è HatchGrab",
-    "notTill": "Non è una cassa né un POS: funziona insieme al POS che il food truck usa già",
+    "notTill": "Non è una cassa né un registratore di cassa",
     "notMarketplace": "Non è una piattaforma di consegne: i clienti ordinano direttamente dal food truck",
     "pagesTitle": "Pagine ufficiali",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Domande frequenti",
       "comparison": "Sistemi di ordini per food truck a confronto"
     },
-    "lastUpdated": "Ultimo aggiornamento: {date}"
+    "lastUpdated": "Ultimo aggiornamento: {date}",
+    "whoTitle": "Per chi è HatchGrab",
+    "who": {
+      "trucks": "Food truck e furgoni che servono qualsiasi tipo di cibo: pizza, hamburger, caffè, street food e altro",
+      "markets": "Venditori di street food e banchi del mercato",
+      "caterers": "Catering itinerante a festival ed eventi"
+    },
+    "bestFor": "Ideale per le attività di ristorazione ambulante che vogliono far ordinare i clienti in anticipo con la scelta dell’orario di ritiro, con gli ordini online e al banco su un unico monitor cucina.",
+    "notFor": "Non è adatto a: ristoranti con servizio al tavolo che hanno bisogno di gestire i tavoli, o attività che cercano una cassa o un POS.",
+    "customersTitle": "Cosa possono fare i clienti",
+    "customers": {
+      "menu": "Aprire il menu del food truck sul telefono, senza app da scaricare",
+      "payOnline": "Ordinare e pagare online",
+      "collectionTime": "Scegliere un orario di ritiro",
+      "qr": "Ordinare inquadrando un QR code al food truck",
+      "allergens": "Vedere le informazioni sugli allergeni prima di ordinare"
+    },
+    "truckTitle": "Cosa può fare il food truck",
+    "truck": {
+      "kitchenScreenApps": "Gestire insieme preordini online e ordini al banco su un unico monitor cucina, nel browser o nelle app per iPad e Android",
+      "kitchenScreenWeb": "Gestire insieme preordini online e ordini al banco su un unico monitor cucina, nel browser",
+      "capacity": "Limitare, se vuole, gli orari di ritiro a quanto la cucina riesce a preparare",
+      "stock": "Gestire le scorte: gli articoli con una quantità impostata risultano esauriti in automatico",
+      "schedule": "Mostrare dove si trova su una pagina del calendario",
+      "mealDeals": "Creare menu combo ai prezzi che decide",
+      "privateEvents": "Creare eventi privati da cui possono ordinare solo i clienti invitati",
+      "offlineApps": "Attivare la protezione offline per mettere in pausa gli ordini online se cade la connessione; gli ordini al banco si possono comunque aggiungere nelle app per iPad e Android",
+      "offlineWeb": "Attivare la protezione offline per mettere in pausa gli ordini online se cade la connessione",
+      "qrBranded": "Usare un QR code semplice con tutti i piani, o un QR code con il proprio marchio con {plans}",
+      "qrAll": "Usare un QR code semplice o con il proprio marchio con tutti i piani",
+      "qrPlain": "Usare un QR code semplice con tutti i piani",
+      "delivery": "Ricevere ordini con consegna",
+      "printing": "Stampare le comande dalle app per iPad e Android",
+      "whatsappGraphics": "Usare le risposte automatiche WhatsApp e le grafiche del calendario per i social",
+      "whatsapp": "Usare le risposte automatiche WhatsApp",
+      "graphics": "Usare le grafiche del calendario per i social"
+    },
+    "cheapest": {
+      "line": "Il piano più conveniente: {bands}.",
+      "first": "{plan} sotto circa {amount} di ordini online al mese",
+      "middle": "{plan} da circa {from} a {to}",
+      "last": "{plan} oltre circa {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} e {b}"
+    },
+    "notCardReader": "Non è un POS: funziona insieme al POS che il food truck usa già"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Sistema di preordini per food truck",
+      "onlineOrdering": "Ordini online per food truck",
+      "kds": "Monitor cucina (KDS) per food truck"
+    },
+    "links": {
+      "preOrder": "preordini e click and collect",
+      "onlineOrdering": "la tua pagina per gli ordini online",
+      "kds": "monitor cucina (KDS)"
+    },
+    "pricing": {
+      "noMonthly": "Nessun canone mensile con {plan} ({fee} sugli ordini online).",
+      "from": "Da {price} al mese con {plan}.",
+      "cardFees": "Sugli ordini online si applicano le commissioni dei pagamenti con carta."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Offri il click and collect dal tuo food truck. I clienti ordinano prima di arrivare al bancone e scelgono un orario di ritiro, così saltano la fila.",
+      "howTitle": "Come funziona",
+      "how": {
+        "share": "Condividi il tuo link per ordinare o il tuo QR code sui social, sul tuo sito o al food truck.",
+        "choose": "I clienti scelgono cosa mangiare e un orario di ritiro, senza app da scaricare.",
+        "screen": "L’ordine compare sul tuo monitor cucina insieme agli ordini al banco.",
+        "collect": "I clienti ritirano all’orario che hanno scelto."
+      },
+      "controlTitle": "Cosa controlli tu",
+      "control": {
+        "capacity": "Un limite facoltativo a quanto prepara la tua cucina in ogni fascia oraria, così gli orari di ritiro seguono quello che riesce a cucinare. Per esempio, un food truck di pizza può adattare gli orari di ritiro a quante pizze riesce a cuocere il suo forno.",
+        "spacing": "Ogni quanto ci sono gli orari di ritiro",
+        "stock": "Le scorte: gli articoli con una quantità impostata risultano esauriti in automatico",
+        "events": "Quando si aprono e si chiudono i preordini per gli articoli che richiedono preavviso, in ogni evento, festival ed eventi privati compresi"
+      },
+      "cta": "Carica una foto del tuo menu e guarda la tua pagina dei preordini in meno di 60 secondi."
+    },
+    "onlineOrdering": {
+      "intro": "Dai al tuo food truck la sua pagina per gli ordini online. I clienti ordinano direttamente da te sul telefono, senza app da scaricare e senza piattaforme in mezzo.",
+      "pageTitle": "La tua pagina degli ordini",
+      "page": {
+        "menu": "Il tuo menu e i tuoi prezzi",
+        "allergens": "Informazioni sugli allergeni",
+        "deals": "Menu combo ai prezzi che decidi tu",
+        "times": "Orari di ritiro",
+        "delivery": "Consegna con {plans}",
+        "deliveryAll": "Consegna"
+      },
+      "shareTitle": "Condividila ovunque",
+      "share": {
+        "social": "I tuoi post e la tua bio sui social",
+        "website": "Il tuo sito",
+        "qrBranded": "Un QR code sul food truck (semplice con tutti i piani; con il tuo marchio con {plans})",
+        "qrAll": "Un QR code semplice o con il tuo marchio sul food truck",
+        "qrPlain": "Un QR code sul food truck",
+        "schedule": "La tua pagina del calendario, che mostra ai clienti dove sarai"
+      },
+      "builtTitle": "Pensato per la ristorazione ambulante",
+      "built": {
+        "events": "Ogni evento ha il suo luogo e i suoi orari",
+        "private": "Eventi privati da cui possono ordinare solo i clienti invitati",
+        "oneScreen": "Ordini online e al banco su un unico monitor cucina",
+        "suits": "Adatto a ogni tipo di food truck e furgone, da pizza, hamburger e caffè ai banchi di street food e al catering per i festival"
+      },
+      "cta": "Carica una foto del tuo menu e guarda la tua pagina degli ordini in meno di 60 secondi."
+    },
+    "kds": {
+      "introApps": "Gestisci insieme preordini online e ordini al banco su un unico monitor cucina (KDS). Funziona nel browser e nelle app per iPad e Android.",
+      "introWeb": "Gestisci insieme preordini online e ordini al banco su un unico monitor cucina (KDS). Funziona nel browser.",
+      "screenTitle": "Sullo schermo",
+      "screen": {
+        "together": "Preordini online e ordini al banco insieme",
+        "waiting": "Ordini da preparare",
+        "ready": "Ordini pronti da consegnare"
+      },
+      "busyTitle": "Pensato per i momenti di punta",
+      "busy": {
+        "walkUp": "Aggiungi ordini al banco con pochi tocchi",
+        "printing": "Stampa le comande dalle app per iPad e Android",
+        "offlineApps": "Attiva la protezione offline per mettere in pausa gli ordini online se cade la connessione; puoi comunque aggiungere ordini al banco nelle app per iPad e Android",
+        "offlineWeb": "Attiva la protezione offline per mettere in pausa gli ordini online se cade la connessione",
+        "terminal": "Continua a usare il tuo POS per i pagamenti al banco: HatchGrab non è una cassa"
+      },
+      "cta": "Carica una foto del tuo menu e guarda il tuo monitor cucina in meno di 60 secondi."
+    }
   }
 }

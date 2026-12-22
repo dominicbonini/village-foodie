@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "System zamówień z wyprzedzeniem dla food trucków",
+    "onlineOrdering": "Zamówienia online dla food trucków",
+    "kds": "Ekran kuchenny (KDS) dla food trucków"
+  },
+  "links": {
+    "preOrder": "zamówienia z wyprzedzeniem i odbiór osobisty",
+    "onlineOrdering": "własna strona zamówień online",
+    "kds": "ekran kuchenny (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Bez opłaty miesięcznej w planie {plan} ({fee} od zamówień online).",
+    "from": "Od {price} miesięcznie w planie {plan}.",
+    "cardFees": "Za zamówienia online obowiązują opłaty za obsługę płatności kartą."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Oferuj odbiór osobisty ze swojego food trucka. Klienci zamawiają, zanim dojdą do okienka, i wybierają godzinę odbioru, więc omijają kolejkę.",
+    "howTitle": "Jak to działa",
+    "how": {
+      "share": "Udostępnij link do zamówień lub kod QR w mediach społecznościowych, na swojej stronie lub przy food trucku.",
+      "choose": "Klienci wybierają jedzenie i godzinę odbioru, bez pobierania aplikacji.",
+      "screen": "Zamówienie pojawia się na ekranie kuchennym razem z zamówieniami na miejscu.",
+      "collect": "Klienci odbierają zamówienie o wybranej godzinie."
+    },
+    "controlTitle": "Na co masz wpływ",
+    "control": {
+      "capacity": "Opcjonalny limit tego, ile kuchnia przygotowuje w każdym przedziale czasowym, aby godziny odbioru odpowiadały jej możliwościom. Na przykład food truck z pizzą może dopasować godziny odbioru do tego, ile pizz zdąży upiec jego piec.",
+      "spacing": "Odstępy między godzinami odbioru",
+      "stock": "Zapasy: pozycje z liczbą sztuk są automatycznie oznaczane jako wyprzedane",
+      "events": "Kiedy otwierają się i zamykają zamówienia z wyprzedzeniem na pozycje wymagające wcześniejszego zamówienia, na każdym wydarzeniu, także na festiwalach i wydarzeniach prywatnych"
+    },
+    "cta": "Prześlij zdjęcie swojego menu i zobacz swoją stronę zamówień z wyprzedzeniem w niecałe 60 sekund."
+  },
+  "onlineOrdering": {
+    "intro": "Daj swojemu food truckowi własną stronę zamówień online. Klienci zamawiają bezpośrednio u ciebie na telefonie, bez pobierania aplikacji i bez platformy pośredniczącej.",
+    "pageTitle": "Twoja strona zamówień",
+    "page": {
+      "menu": "Twoje menu i ceny",
+      "allergens": "Informacje o alergenach",
+      "deals": "Zestawy w ustalonych przez ciebie cenach",
+      "times": "Godziny odbioru",
+      "delivery": "Dostawa w planach {plans}",
+      "deliveryAll": "Dostawa"
+    },
+    "shareTitle": "Udostępniaj ją wszędzie",
+    "share": {
+      "social": "Twoje posty i bio w mediach społecznościowych",
+      "website": "Twoja strona internetowa",
+      "qrBranded": "Kod QR na food trucku (zwykły w każdym planie; z logo w planach {plans})",
+      "qrAll": "Zwykły kod QR lub kod QR z logo na food trucku",
+      "qrPlain": "Kod QR na food trucku",
+      "schedule": "Twoja strona z harmonogramem, która pokazuje klientom, gdzie będziesz sprzedawać"
+    },
+    "builtTitle": "Stworzone dla mobilnej gastronomii",
+    "built": {
+      "events": "Każde wydarzenie ma własne miejsce i godziny",
+      "private": "Wydarzenia prywatne, w których zamawiać mogą tylko zaproszeni klienci",
+      "oneScreen": "Zamówienia online i na miejscu na jednym ekranie kuchennym",
+      "suits": "Pasuje do każdego food trucka i przyczepy gastronomicznej, od pizzy, burgerów i kawy po stoiska ze street foodem i catering festiwalowy"
+    },
+    "cta": "Prześlij zdjęcie swojego menu i zobacz swoją stronę zamówień w niecałe 60 sekund."
+  },
+  "kds": {
+    "introApps": "Obsługuj zamówienia online z wyprzedzeniem i zamówienia na miejscu razem na jednym ekranie kuchennym (KDS). Działa w przeglądarce oraz w aplikacjach na iPad i Android.",
+    "introWeb": "Obsługuj zamówienia online z wyprzedzeniem i zamówienia na miejscu razem na jednym ekranie kuchennym (KDS). Działa w przeglądarce.",
+    "screenTitle": "Na ekranie",
+    "screen": {
+      "together": "Zamówienia online z wyprzedzeniem i zamówienia na miejscu razem",
+      "waiting": "Zamówienia czekające na przygotowanie",
+      "ready": "Zamówienia gotowe do wydania"
+    },
+    "busyTitle": "Stworzony na duży ruch",
+    "busy": {
+      "walkUp": "Dodawaj zamówienia na miejscu kilkoma dotknięciami",
+      "printing": "Drukuj bony kuchenne z aplikacji na iPad i Android",
+      "offlineApps": "Włącz ochronę zamówień offline, aby wstrzymać zamówienia online po utracie połączenia; zamówienia na miejscu nadal dodasz w aplikacjach na iPad i Android",
+      "offlineWeb": "Włącz ochronę zamówień offline, aby wstrzymać zamówienia online po utracie połączenia",
+      "terminal": "Zachowaj swój terminal płatniczy do płatności na miejscu: HatchGrab to nie kasa fiskalna"
+    },
+    "cta": "Prześlij zdjęcie swojego menu i zobacz swój ekran kuchenny w niecałe 60 sekund."
+  }
+}

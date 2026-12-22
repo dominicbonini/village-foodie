@@ -1,24 +1,7 @@
 {
   "h1": "HatchGrab: productinformatie",
-  "intro": "HatchGrab is software voor online bestellen en keukenbeheer, gemaakt voor foodtrucks en mobiele cateraars.",
   "company": "Bedrijf",
   "website": "Website",
-  "doesTitle": "Wat HatchGrab doet",
-  "does": {
-    "preorders": "Online vooraf bestellen via de telefoon van de klant, zonder app te downloaden",
-    "collectionTimes": "Klanten kiezen een afhaaltijd, en je kunt de aangeboden tijden beperken tot wat de keuken kan bereiden",
-    "stock": "Voorraad bijhouden, met artikelen die als uitverkocht worden gemarkeerd",
-    "kitchenScreenApps": "Keukenscherm voor online bestellingen en bestellingen aan de truck samen, in een webbrowser en in de iPad- en Android-apps",
-    "kitchenScreenWeb": "Keukenscherm voor online bestellingen en bestellingen aan de truck samen, in een webbrowser",
-    "schedulePage": "Planningspagina die laat zien waar de truck staat",
-    "allergens": "Allergeneninformatie per gerecht",
-    "mealDeals": "Combideals",
-    "privateEvents": "Privé-evenementen",
-    "delivery": "Bezorgbestellingen",
-    "ticketPrinting": "Keukenbonnen printen in de iPad- en Android-apps",
-    "whatsapp": "Automatische antwoorden via WhatsApp",
-    "socialGraphics": "Afbeeldingen van je planning voor social media"
-  },
   "withPlans": "{item} ({plans})",
   "pricesTitle": "Prijzen ({country})",
   "price": {
@@ -31,10 +14,10 @@
     "noFee": "geen HatchGrab-kosten op online bestellingen"
   },
   "walkUpFree": "Op bestellingen aan de truck rekent HatchGrab nooit kosten",
-  "cardFees": "Kosten voor kaartbetalingen bij online bestellingen worden apart in rekening gebracht",
+  "cardFees": "Voor online bestellingen gelden kosten voor kaartbetalingen",
   "trial": "Gratis proefperiode, geen creditcard nodig",
   "notTitle": "Wat HatchGrab niet is",
-  "notTill": "Geen kassasysteem of pinapparaat: het werkt naast het pinapparaat dat de truck al gebruikt",
+  "notTill": "Geen kassasysteem",
   "notMarketplace": "Geen bezorgplatform: klanten bestellen rechtstreeks bij de truck",
   "pagesTitle": "Officiële pagina’s",
   "pages": {
@@ -42,5 +25,50 @@
     "faq": "Veelgestelde vragen",
     "comparison": "Bestelsystemen voor foodtrucks vergeleken"
   },
-  "lastUpdated": "Laatst bijgewerkt: {date}"
+  "lastUpdated": "Laatst bijgewerkt: {date}",
+  "whoTitle": "Voor wie HatchGrab is",
+  "who": {
+    "trucks": "Foodtrucks en snackwagens met elk soort eten: pizza, burgers, koffie, streetfood en meer",
+    "markets": "Streetfoodverkopers en marktkramen",
+    "caterers": "Mobiele cateraars op festivals en evenementen"
+  },
+  "bestFor": "Het meest geschikt voor mobiele foodbedrijven die klanten vooraf willen laten bestellen en een afhaaltijd laten kiezen, met online bestellingen en bestellingen aan de truck op één keukenscherm.",
+  "notFor": "Niet voor: restaurants met bediening aan tafel die tafelbeheer nodig hebben, of bedrijven die een kassasysteem of pinapparaat zoeken.",
+  "customersTitle": "Wat klanten kunnen doen",
+  "customers": {
+    "menu": "Het menu van de truck openen op hun telefoon, zonder app te downloaden",
+    "payOnline": "Online bestellen en betalen",
+    "collectionTime": "Een afhaaltijd kiezen",
+    "qr": "Bestellen door een QR-code bij de truck te scannen",
+    "allergens": "Allergeneninformatie zien voordat ze bestellen"
+  },
+  "truckTitle": "Wat de truck kan doen",
+  "truck": {
+    "kitchenScreenApps": "Online voorbestellingen en bestellingen aan de truck samen beheren op één keukenscherm, in een webbrowser of de iPad- en Android-apps",
+    "kitchenScreenWeb": "Online voorbestellingen en bestellingen aan de truck samen beheren op één keukenscherm, in een webbrowser",
+    "capacity": "Afhaaltijden desgewenst beperken tot wat de keuken kan bereiden",
+    "stock": "Voorraad bijhouden: artikelen met een voorraadaantal worden automatisch als uitverkocht gemarkeerd",
+    "schedule": "Op een planningspagina laten zien waar de truck staat",
+    "mealDeals": "Combideals maken tegen zelfgekozen prijzen",
+    "privateEvents": "Privé-evenementen opzetten waar alleen uitgenodigde klanten kunnen bestellen",
+    "offlineApps": "Offline-bescherming aanzetten om online bestellen te pauzeren als de verbinding wegvalt; bestellingen aan de truck kunnen nog steeds worden toegevoegd in de iPad- en Android-apps",
+    "offlineWeb": "Offline-bescherming aanzetten om online bestellen te pauzeren als de verbinding wegvalt",
+    "qrBranded": "Een gewone QR-code gebruiken in elk abonnement, of een QR-code met eigen logo in {plans}",
+    "qrAll": "Een gewone QR-code of een QR-code met eigen logo gebruiken in elk abonnement",
+    "qrPlain": "Een gewone QR-code gebruiken in elk abonnement",
+    "delivery": "Bezorgbestellingen aannemen",
+    "printing": "Keukenbonnen printen vanuit de iPad- en Android-apps",
+    "whatsappGraphics": "Automatische antwoorden via WhatsApp en afbeeldingen van de planning voor social media gebruiken",
+    "whatsapp": "Automatische antwoorden via WhatsApp gebruiken",
+    "graphics": "Afbeeldingen van de planning voor social media gebruiken"
+  },
+  "cheapest": {
+    "line": "Welk abonnement het goedkoopst is: {bands}.",
+    "first": "{plan} onder ongeveer {amount} aan online bestellingen per maand",
+    "middle": "{plan} van ongeveer {from} tot {to}",
+    "last": "{plan} boven ongeveer {amount}",
+    "joinMore": "{a}, {b}",
+    "joinLast": "{a} en {b}"
+  },
+  "notCardReader": "Geen pinapparaat: het werkt naast het pinapparaat dat de truck al gebruikt"
 }

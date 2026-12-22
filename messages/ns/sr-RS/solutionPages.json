@@ -1,0 +1,84 @@
+{
+  "names": {
+    "preOrder": "Sistem za porudžbine unapred za food truck",
+    "onlineOrdering": "Online poručivanje za food truckove",
+    "kds": "Kuhinjski ekran (KDS) za food truckove"
+  },
+  "links": {
+    "preOrder": "porudžbine unapred i preuzimanje",
+    "onlineOrdering": "sopstvena stranica za online poručivanje",
+    "kds": "kuhinjski ekran (KDS)"
+  },
+  "pricing": {
+    "noMonthly": "Bez mesečne naknade u paketu {plan} ({fee} na online porudžbine).",
+    "from": "Od {price} mesečno u paketu {plan}.",
+    "cardFees": "Za online porudžbine naplaćuju se naknade za obradu plaćanja karticom."
+  },
+  "withPlans": "{item} ({plans})",
+  "preOrder": {
+    "intro": "Ponudite poručivanje unapred sa preuzimanjem na svom food trucku. Kupci poručuju pre nego što dođu do prozorčića i biraju vreme preuzimanja, pa preskaču red.",
+    "howTitle": "Kako funkcioniše",
+    "how": {
+      "share": "Podelite link za poručivanje ili QR kod na društvenim mrežama, na svom sajtu ili na food trucku.",
+      "choose": "Kupci biraju hranu i vreme preuzimanja, bez preuzimanja aplikacije.",
+      "screen": "Porudžbina se pojavljuje na vašem kuhinjskom ekranu zajedno sa porudžbinama na licu mesta.",
+      "collect": "Kupci preuzimaju porudžbinu u vreme koje su izabrali."
+    },
+    "controlTitle": "Šta vi određujete",
+    "control": {
+      "capacity": "Opciono ograničenje koliko kuhinja priprema u svakom terminu, kako bi vremena preuzimanja odgovarala onome što stigne. Na primer, food truck sa picama može da uskladi vremena preuzimanja sa tim koliko pica njegova peć može da ispeče.",
+      "spacing": "Razmak između vremena preuzimanja",
+      "stock": "Zalihe: artikli sa unetom količinom automatski se označavaju kao rasprodati",
+      "events": "Kada se otvaraju i zatvaraju porudžbine unapred za artikle koje treba poručiti ranije, na svakom događaju, uključujući festivale i privatne događaje"
+    },
+    "cta": "Otpremite fotografiju svog menija i za manje od 60 sekundi pogledajte svoju stranicu za porudžbine unapred."
+  },
+  "onlineOrdering": {
+    "intro": "Dajte svom food trucku sopstvenu stranicu za online poručivanje. Kupci poručuju direktno od vas na telefonu, bez preuzimanja aplikacije i bez platforme posrednika.",
+    "pageTitle": "Vaša stranica za poručivanje",
+    "page": {
+      "menu": "Vaš meni i cene",
+      "allergens": "Podaci o alergenima",
+      "deals": "Kombo ponude po cenama koje sami odredite",
+      "times": "Vremena preuzimanja",
+      "delivery": "Dostava u paketima {plans}",
+      "deliveryAll": "Dostava"
+    },
+    "shareTitle": "Podelite je bilo gde",
+    "share": {
+      "social": "Vaše objave i opis profila na društvenim mrežama",
+      "website": "Vaš sajt",
+      "qrBranded": "QR kod na food trucku (običan u svakom paketu; sa logom u paketima {plans})",
+      "qrAll": "Običan QR kod ili QR kod sa logom na food trucku",
+      "qrPlain": "QR kod na food trucku",
+      "schedule": "Vaša stranica sa rasporedom koja kupcima pokazuje gde ćete raditi"
+    },
+    "builtTitle": "Napravljeno za mobilne ugostitelje",
+    "built": {
+      "events": "Svaki događaj ima svoju lokaciju i vremena",
+      "private": "Privatni događaji sa kojih mogu da poručuju samo pozvani kupci",
+      "oneScreen": "Online porudžbine i porudžbine na licu mesta na jednom kuhinjskom ekranu",
+      "suits": "Odgovara svakom food trucku i kombiju sa hranom, od pice, burgera i kafe do tezgi sa street foodom i festivalskog keteringa"
+    },
+    "cta": "Otpremite fotografiju svog menija i za manje od 60 sekundi pogledajte svoju stranicu za poručivanje."
+  },
+  "kds": {
+    "introApps": "Vodite online porudžbine unapred i porudžbine na licu mesta zajedno na jednom kuhinjskom ekranu (KDS). Radi u veb-pregledaču i u aplikacijama za iPad i Android.",
+    "introWeb": "Vodite online porudžbine unapred i porudžbine na licu mesta zajedno na jednom kuhinjskom ekranu (KDS). Radi u veb-pregledaču.",
+    "screenTitle": "Na ekranu",
+    "screen": {
+      "together": "Online porudžbine unapred i porudžbine na licu mesta zajedno",
+      "waiting": "Porudžbine koje čekaju pripremu",
+      "ready": "Porudžbine spremne za predaju"
+    },
+    "busyTitle": "Napravljeno za gužvu",
+    "busy": {
+      "walkUp": "Dodajte porudžbine na licu mesta u nekoliko dodira",
+      "printing": "Štampajte kuhinjske bonove iz aplikacija za iPad i Android",
+      "offlineApps": "Uključite zaštitu porudžbina bez interneta, koja pauzira online poručivanje ako vam veza padne; porudžbine na licu mesta i dalje možete da dodajete u aplikacijama za iPad i Android",
+      "offlineWeb": "Uključite zaštitu porudžbina bez interneta, koja pauzira online poručivanje ako vam veza padne",
+      "terminal": "Za plaćanja na licu mesta zadržite svoj POS terminal: HatchGrab nije kasa"
+    },
+    "cta": "Otpremite fotografiju svog menija i za manje od 60 sekundi pogledajte svoj kuhinjski ekran."
+  }
+}

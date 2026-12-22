@@ -7354,7 +7354,9 @@
     "phrases": {
       "appsSentence": "Lisäksi on iPad- ja Android-sovellus, joka ottaa paikan päällä tehtyjä tilauksia vastaan, vaikka yhteys katkeaisi.",
       "appsOffline": "iPad- ja Android-sovellus ottaa paikan päällä tehtyjä tilauksia vastaan ilman yhteyttä ja lähettää ne, kun olet taas verkossa; selainpohjainen ohjauspaneeli tarvitsee yhteyden.",
-      "webOffline": "Selainpohjainen ohjauspaneeli tarvitsee yhteyden näyttääkseen uudet tilaukset."
+      "webOffline": "Selainpohjainen ohjauspaneeli tarvitsee yhteyden näyttääkseen uudet tilaukset.",
+      "terminalBrands": "Voit jatkaa nykyisen maksupäätteesi, kuten {brands}, käyttöä paikan päällä tehtyjen tilausten maksuissa.",
+      "terminalNoBrands": "Voit jatkaa nykyisen maksupäätteesi käyttöä paikan päällä tehtyjen tilausten maksuissa."
     }
   },
   "paperwork": {
@@ -8067,7 +8069,7 @@
   "seo": {
     "home": {
       "title": "Ruokarekan tilausjärjestelmä & ennakkotilaus | HatchGrab",
-      "description": "Ennakkotilaukset verkossa ja nouto ruokarekoille ja katuruokamyyjille. Noutoajat, keittiön kapasiteetti ja varasto yhdessä paikassa. Kokeile ilmaiseksi."
+      "description": "Verkkotilausohjelmisto ruokarekoille ja katuruokamyyjille. Ennakkotilaukset, noutoajat, keittiötilaukset ja varasto yhdessä paikassa. Kokeile ilmaiseksi."
     },
     "features": {
       "title": "Ominaisuudet ja paketit ruokarekoille | HatchGrab {country}",
@@ -8078,8 +8080,8 @@
     "faq": {
       "title": "Ruokarekan tilausjärjestelmä – UKK | HatchGrab {country}",
       "titleNoCountry": "Ruokarekan tilausjärjestelmä – UKK | HatchGrab",
-      "description": "Vastaukset hinnoista, maksuista, laitteista, maksupäätteistä, kotiinkuljetuksesta ja ennakkotilausten toiminnasta ruokarekoille ja katuruokamyyjille.",
-      "descriptionNoDelivery": "Vastaukset hinnoista, maksuista, laitteista, maksupäätteistä ja verkon ennakkotilausten toiminnasta ruokarekoille ja katuruokamyyjille."
+      "description": "Vastaukset hinnoista, maksuista, laitteista, maksupäätteistä, kotiinkuljetuksesta sekä verkko- ja ennakkotilausten toiminnasta ruokarekoille.",
+      "descriptionNoDelivery": "Vastaukset hinnoista, maksuista, laitteista, maksupäätteistä sekä verkko- ja ennakkotilausten toiminnasta ruokarekoille ja katuruokamyyjille."
     },
     "comparison": {
       "title": "Ruokarekan tilausjärjestelmät: vertailu ({country}) | HatchGrab",
@@ -8093,30 +8095,29 @@
       "description": "HatchGrab on ruokarekoille ja liikkuvaan ruokamyyntiin tehty verkkotilaus- ja keittiönhallintaohjelmisto. Ominaisuudet, paketit ja hinnat ({country}).",
       "descriptionNoCountry": "HatchGrab on ruokarekoille ja liikkuvaan ruokamyyntiin tehty verkkotilaus- ja keittiönhallintaohjelmisto. Ominaisuudet, paketit ja hinnat."
     },
-    "appDescription": "HatchGrab on ruokarekoille ja liikkuvaan ruokamyyntiin tehty verkkotilaus- ja keittiönhallintaohjelmisto. Asiakkaat tilaavat etukäteen ja valitsevat noutoajan. Ruokarekka hallitsee keittiön kapasiteettia ja varastoa sekä käsittelee verkkotilaukset ja paikan päällä tehdyt tilaukset yhdeltä näytöltä.",
-    "productInfoLink": "HatchGrabin tuotetiedot: ominaisuudet, hinnat ja yritystiedot"
+    "appDescription": "HatchGrab on verkkotilaus- ja keittiönhallintaohjelmisto ruokarekoille ja liikkuvaan ruokamyyntiin. Asiakkaat tilaavat etukäteen puhelimellaan, ja yrittäjä hallitsee verkon ennakkotilauksia ja paikan päällä tehtyjä tilauksia yhdessä yhdellä keittiönäytöllä.",
+    "productInfoLink": "HatchGrabin tuotetiedot: ominaisuudet, hinnat ja yritystiedot",
+    "preOrder": {
+      "title": "Ruokarekan ennakkotilausjärjestelmä & nouto | HatchGrab",
+      "titleShort": "Ruokarekan ennakkotilausjärjestelmä | HatchGrab",
+      "description": "Anna asiakkaiden tehdä ennakkotilaus ruokarekastasi ja valita noutoaika. Valinnaiset rajat sovittavat tilaukset keittiösi tahtiin. Kokeile ilmaiseksi."
+    },
+    "onlineOrdering": {
+      "title": "Verkkotilaukset ruokarekoille | HatchGrab {country}",
+      "titleNoCountry": "Verkkotilaukset ruokarekoille | HatchGrab",
+      "description": "Anna ruokarekallesi oma tilaussivu verkossa. Asiakkaat tilaavat suoraan puhelimella ilman sovellusta, linkin tai QR-koodin kautta. Kokeile ilmaiseksi."
+    },
+    "kds": {
+      "title": "Ruokarekan keittiönäyttö (KDS) | HatchGrab {country}",
+      "titleNoCountry": "Ruokarekan keittiönäyttö (KDS) | HatchGrab",
+      "description": "Yksi keittiönäyttö verkon ennakkotilauksille ja paikan päällä tehdyille tilauksille, selaimessa tai iPad- ja Android-sovelluksissa. Kokeile ilmaiseksi.",
+      "descriptionWeb": "Yksi keittiönäyttö verkon ennakkotilauksille ja paikan päällä tehdyille tilauksille, missä tahansa selaimessa. Tehty ruokarekoille. Kokeile ilmaiseksi."
+    }
   },
   "productInfo": {
     "h1": "HatchGrab: tuotetiedot",
-    "intro": "HatchGrab on ruokarekoille ja liikkuvaan ruokamyyntiin tehty verkkotilaus- ja keittiönhallintaohjelmisto.",
     "company": "Yritys",
     "website": "Verkkosivusto",
-    "doesTitle": "Mitä HatchGrab tekee",
-    "does": {
-      "preorders": "Ennakkotilaukset verkossa asiakkaan puhelimesta, ilman ladattavaa sovellusta",
-      "collectionTimes": "Asiakkaat valitsevat noutoajan, ja voit rajata tarjolla olevat ajat siihen, mitä keittiö ehtii valmistaa",
-      "stock": "Varastonseuranta ja tuotteiden merkintä loppuunmyydyiksi",
-      "kitchenScreenApps": "Keittiönäyttö verkkotilauksille ja paikan päällä tehdyille tilauksille yhdessä, verkkoselaimessa sekä iPad- ja Android-sovelluksissa",
-      "kitchenScreenWeb": "Keittiönäyttö verkkotilauksille ja paikan päällä tehdyille tilauksille yhdessä, verkkoselaimessa",
-      "schedulePage": "Aikataulusivu, josta näkee, missä ruokarekka myy",
-      "allergens": "Allergeenitiedot jokaisesta annoksesta",
-      "mealDeals": "Ateriat",
-      "privateEvents": "Yksityistilaisuudet",
-      "delivery": "Kotiinkuljetustilaukset",
-      "ticketPrinting": "Keittiölappujen tulostus iPad- ja Android-sovelluksissa",
-      "whatsapp": "WhatsAppin automaattiset vastaukset",
-      "socialGraphics": "Aikataulukuvat sosiaaliseen mediaan"
-    },
     "withPlans": "{item} ({plans})",
     "pricesTitle": "Hinnat ({country})",
     "price": {
@@ -8129,10 +8130,10 @@
       "noFee": "ei HatchGrabin maksua verkkotilauksista"
     },
     "walkUpFree": "Paikan päällä tehdyistä tilauksista ei koskaan peritä HatchGrabin maksua",
-    "cardFees": "Verkkotilausten korttimaksujen käsittelykulut veloitetaan erikseen",
+    "cardFees": "Verkkotilauksista peritään korttimaksujen käsittelykulut",
     "trial": "Ilmainen kokeilujakso, korttia ei tarvita",
     "notTitle": "Mitä HatchGrab ei ole",
-    "notTill": "Ei kassajärjestelmä eikä kortinlukija: toimii ruokarekan nykyisen maksupäätteen rinnalla",
+    "notTill": "Ei kassajärjestelmä",
     "notMarketplace": "Ei kotiinkuljetusalusta: asiakkaat tilaavat suoraan ruokarekalta",
     "pagesTitle": "Viralliset sivut",
     "pages": {
@@ -8140,6 +8141,135 @@
       "faq": "Usein kysytyt kysymykset",
       "comparison": "Ruokarekkojen tilausjärjestelmät vertailussa"
     },
-    "lastUpdated": "Päivitetty viimeksi: {date}"
+    "lastUpdated": "Päivitetty viimeksi: {date}",
+    "whoTitle": "Kenelle HatchGrab on tehty",
+    "who": {
+      "trucks": "Ruokarekat ja -vaunut, jotka myyvät mitä tahansa ruokaa: pizzaa, burgereita, kahvia, katuruokaa ja muuta",
+      "markets": "Katuruokamyyjät ja torikojut",
+      "caterers": "Liikkuvat pitopalvelut festivaaleilla ja tapahtumissa"
+    },
+    "bestFor": "Sopii parhaiten liikkuville ruokayrityksille, jotka haluavat asiakkaiden tilaavan etukäteen ja valitsevan noutoajan, ja verkkotilaukset sekä paikan päällä tehdyt tilaukset yhdelle keittiönäytölle.",
+    "notFor": "Ei sovi: pöytiin tarjoileville ravintoloille, jotka tarvitsevat pöytien hallintaa, eikä yrityksille, jotka etsivät kassajärjestelmää tai kortinlukijaa.",
+    "customersTitle": "Mitä asiakkaat voivat tehdä",
+    "customers": {
+      "menu": "Avata ruokarekan ruokalistan puhelimella ilman ladattavaa sovellusta",
+      "payOnline": "Tilata ja maksaa verkossa",
+      "collectionTime": "Valita noutoajan",
+      "qr": "Tilata skannaamalla QR-koodin ruokarekan luona",
+      "allergens": "Nähdä allergeenitiedot ennen tilaamista"
+    },
+    "truckTitle": "Mitä ruokarekka voi tehdä",
+    "truck": {
+      "kitchenScreenApps": "Hallita verkon ennakkotilauksia ja paikan päällä tehtyjä tilauksia yhdessä yhdellä keittiönäytöllä, verkkoselaimessa tai iPad- ja Android-sovelluksissa",
+      "kitchenScreenWeb": "Hallita verkon ennakkotilauksia ja paikan päällä tehtyjä tilauksia yhdessä yhdellä keittiönäytöllä, verkkoselaimessa",
+      "capacity": "Rajata halutessaan noutoajat siihen, mitä keittiö ehtii valmistaa",
+      "stock": "Seurata varastoa: tuotteet, joille on asetettu varastomäärä, merkitään automaattisesti loppuunmyydyiksi",
+      "schedule": "Näyttää aikataulusivulla, missä se myy",
+      "mealDeals": "Luoda aterioita itse päättämillään hinnoilla",
+      "privateEvents": "Järjestää yksityistilaisuuksia, joissa vain kutsutut asiakkaat voivat tilata",
+      "offlineApps": "Ottaa offline-suojauksen käyttöön, jolloin verkkotilaukset keskeytyvät, jos yhteys katkeaa; paikan päällä tehtyjä tilauksia voi silti lisätä iPad- ja Android-sovelluksissa",
+      "offlineWeb": "Ottaa offline-suojauksen käyttöön, jolloin verkkotilaukset keskeytyvät, jos yhteys katkeaa",
+      "qrBranded": "Käyttää tavallista QR-koodia kaikissa paketeissa tai omalla logolla varustettua QR-koodia ({plans})",
+      "qrAll": "Käyttää tavallista tai omalla logolla varustettua QR-koodia kaikissa paketeissa",
+      "qrPlain": "Käyttää tavallista QR-koodia kaikissa paketeissa",
+      "delivery": "Ottaa vastaan kotiinkuljetustilauksia",
+      "printing": "Tulostaa keittiölappuja iPad- ja Android-sovelluksista",
+      "whatsappGraphics": "Käyttää WhatsAppin automaattisia vastauksia ja aikataulukuvia sosiaaliseen mediaan",
+      "whatsapp": "Käyttää WhatsAppin automaattisia vastauksia",
+      "graphics": "Käyttää aikataulukuvia sosiaaliseen mediaan"
+    },
+    "cheapest": {
+      "line": "Edullisin paketti: {bands}.",
+      "first": "{plan} alle noin {amount} kuukausittaisilla verkkotilauksilla",
+      "middle": "{plan} noin {from}–{to}",
+      "last": "{plan} yli noin {amount}",
+      "joinMore": "{a}, {b}",
+      "joinLast": "{a} ja {b}"
+    },
+    "notCardReader": "Ei kortinlukija: toimii ruokarekan nykyisen maksupäätteen rinnalla"
+  },
+  "solutionPages": {
+    "names": {
+      "preOrder": "Ruokarekan ennakkotilausjärjestelmä",
+      "onlineOrdering": "Verkkotilaukset ruokarekoille",
+      "kds": "Ruokarekan keittiönäyttö"
+    },
+    "links": {
+      "preOrder": "ennakkotilaukset ja nouto",
+      "onlineOrdering": "oma verkkotilaussivu",
+      "kds": "keittiönäyttö (KDS)"
+    },
+    "pricing": {
+      "noMonthly": "Ei kuukausimaksua paketissa {plan} ({fee} verkkotilauksista).",
+      "from": "Alkaen {price} kuukaudessa paketissa {plan}.",
+      "cardFees": "Verkkotilauksista peritään korttimaksujen käsittelykulut."
+    },
+    "withPlans": "{item} ({plans})",
+    "preOrder": {
+      "intro": "Tarjoa ruokarekastasi ennakkotilaus ja nouto. Asiakkaat tilaavat ennen kuin tulevat luukulle ja valitsevat noutoajan, joten heidän ei tarvitse jonottaa.",
+      "howTitle": "Näin se toimii",
+      "how": {
+        "share": "Jaa tilauslinkkisi tai QR-koodisi sosiaalisessa mediassa, verkkosivuillasi tai ruokarekan luona.",
+        "choose": "Asiakkaat valitsevat ruokansa ja noutoajan ilman ladattavaa sovellusta.",
+        "screen": "Tilaus näkyy keittiönäytölläsi yhdessä paikan päällä tehtyjen tilausten kanssa.",
+        "collect": "Asiakkaat noutavat tilauksensa valitsemaansa aikaan."
+      },
+      "controlTitle": "Mitä sinä päätät",
+      "control": {
+        "capacity": "Valinnainen raja sille, paljonko keittiösi valmistaa kussakin aikaikkunassa, jotta noutoajat vastaavat sitä, mihin se pystyy. Esimerkiksi pizzarekka voi sovittaa noutoajat siihen, montako pizzaa sen uuni ehtii paistaa.",
+        "spacing": "Kuinka tiheästi noutoajat ovat",
+        "stock": "Varasto: tuotteet, joille on asetettu varastomäärä, merkitään automaattisesti loppuunmyydyiksi",
+        "events": "Milloin ennakkotilaukset avautuvat ja sulkeutuvat tuotteille, jotka pitää tilata etukäteen, jokaisessa tapahtumassa, myös festivaaleilla ja yksityistilaisuuksissa"
+      },
+      "cta": "Lataa kuva ruokalistastasi ja näe ennakkotilaussivusi alle 60 sekunnissa."
+    },
+    "onlineOrdering": {
+      "intro": "Anna ruokarekallesi oma verkkotilaussivu. Asiakkaat tilaavat suoraan sinulta puhelimellaan, ilman ladattavaa sovellusta ja ilman välissä olevaa alustaa.",
+      "pageTitle": "Tilaussivusi",
+      "page": {
+        "menu": "Ruokalistasi ja hintasi",
+        "allergens": "Allergeenitiedot",
+        "deals": "Ateriat itse päättämilläsi hinnoilla",
+        "times": "Noutoajat",
+        "delivery": "Kotiinkuljetus ({plans})",
+        "deliveryAll": "Kotiinkuljetus"
+      },
+      "shareTitle": "Jaa sitä missä vain",
+      "share": {
+        "social": "Sosiaalisen median julkaisusi ja profiilisi",
+        "website": "Verkkosivusi",
+        "qrBranded": "QR-koodi ruokarekassa (tavallinen kaikissa paketeissa; omalla logolla: {plans})",
+        "qrAll": "Tavallinen tai omalla logolla varustettu QR-koodi ruokarekassa",
+        "qrPlain": "QR-koodi ruokarekassa",
+        "schedule": "Aikataulusivusi, josta asiakkaat näkevät, missä myyt"
+      },
+      "builtTitle": "Tehty liikkuville ruokayrityksille",
+      "built": {
+        "events": "Jokaisella tapahtumalla on oma paikkansa ja aikansa",
+        "private": "Yksityistilaisuudet, joissa vain kutsutut asiakkaat voivat tilata",
+        "oneScreen": "Verkkotilaukset ja paikan päällä tehdyt tilaukset yhdellä keittiönäytöllä",
+        "suits": "Sopii kaikenlaisille ruokarekoille ja -vaunuille pizzasta, burgereista ja kahvista katuruokakojuihin ja festivaalien pitopalveluihin"
+      },
+      "cta": "Lataa kuva ruokalistastasi ja näe tilaussivusi alle 60 sekunnissa."
+    },
+    "kds": {
+      "introApps": "Hallitse verkon ennakkotilauksia ja paikan päällä tehtyjä tilauksia yhdessä yhdellä keittiönäytöllä (KDS). Se toimii verkkoselaimessa sekä iPad- ja Android-sovelluksissa.",
+      "introWeb": "Hallitse verkon ennakkotilauksia ja paikan päällä tehtyjä tilauksia yhdessä yhdellä keittiönäytöllä (KDS). Se toimii verkkoselaimessa.",
+      "screenTitle": "Näytöllä",
+      "screen": {
+        "together": "Verkon ennakkotilaukset ja paikan päällä tehdyt tilaukset yhdessä",
+        "waiting": "Valmistusta odottavat tilaukset",
+        "ready": "Luovutusvalmiit tilaukset"
+      },
+      "busyTitle": "Tehty kiireisiin hetkiin",
+      "busy": {
+        "walkUp": "Lisää paikan päällä tehdyt tilaukset muutamalla napautuksella",
+        "printing": "Tulosta keittiölappuja iPad- ja Android-sovelluksista",
+        "offlineApps": "Ota offline-suojaus käyttöön, jolloin verkkotilaukset keskeytyvät, jos yhteytesi katkeaa; paikan päällä tehtyjä tilauksia voi silti lisätä iPad- ja Android-sovelluksissa",
+        "offlineWeb": "Ota offline-suojaus käyttöön, jolloin verkkotilaukset keskeytyvät, jos yhteytesi katkeaa",
+        "terminal": "Käytä nykyistä maksupäätettäsi paikan päällä maksamiseen: HatchGrab ei ole kassajärjestelmä"
+      },
+      "cta": "Lataa kuva ruokalistastasi ja näe keittiönäyttösi alle 60 sekunnissa."
+    }
   }
 }

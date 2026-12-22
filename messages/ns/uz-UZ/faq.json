@@ -2,6 +2,8 @@
   "phrases": {
     "appsSentence": "Shuningdek, iPad va Android ilovasi ham bor — aloqa uzilganda ham oyna oldida berilgan buyurtmalarni qabul qilishda davom etadi.",
     "appsOffline": "iPad va Android ilovasi aloqasiz ham oyna oldida berilgan buyurtmalarni qabul qiladi va internet qaytganda ularni yuboradi; veb-panel esa internet aloqasini talab qiladi.",
-    "webOffline": "Yangi buyurtmalarni koʻrsatish uchun veb-panelga internet aloqasi kerak."
+    "webOffline": "Yangi buyurtmalarni koʻrsatish uchun veb-panelga internet aloqasi kerak.",
+    "terminalBrands": "Oyna oldidagi toʻlovlar uchun hozirgi toʻlov terminalingizdan (masalan, {brands}) foydalanishda davom eting.",
+    "terminalNoBrands": "Oyna oldidagi toʻlovlar uchun hozirgi toʻlov terminalingizdan foydalanishda davom eting."
   }
 }
