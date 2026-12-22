@@ -293,6 +293,17 @@ const GUSTO_SQL = `select 'events' k, count(*) n, md5(string_agg(md5((to_jsonb(e
     { status: stop.status, body: stop.body, left: af3.map(r => r.d), end: pr1c.ed })
   const stock = await ro(ORPHAN_STOCK)
   t('no stock rows are left behind for a removed date (stock rows with no event: as many as before the run)', stock[0].n === orphansBefore, { before: orphansBefore, after: stock[0].n })
+  // website-content-v3 (22 December 2026; Open items 112): stopped TODAY, so only the date with orders is left — the card says "Stopped",
+  // "Next: <that date>", and has no Edit / Stop buttons (`halted`); it is not in the folded "Ended" section (`stopped` false).
+  if (orderDate) {
+    const stop2 = await manage('stop_pitch', { pitch_id: P1, last_date: today })
+    const L2 = ((await manage('list_pitches')).body?.pitches || []).find(p => p.id === P1)
+    t(`stopped today with ${w3.d} (1 order) still to come: "Stopped", next ${w3.d}, not ended, no skipped dates (website-content-v3)`,
+      stop2.status === 200 && L2 && L2.halted === true && L2.stopped === false && L2.next?.id === w3.id && L2.upcoming === 1 && L2.skipped.length === 0,
+      L2 && { halted: L2.halted, stopped: L2.stopped, next: L2.next, upcoming: L2.upcoming, end: L2.end_date })
+    const others = ((await manage('list_pitches')).body?.pitches || []).filter(p => made.includes(p.id) && p.id !== P1 && !p.stopped)
+    t('…a running pitch is never "Stopped" (halted only after a stop)', others.length > 0 && others.every(p => p.halted === false), others.map(p => ({ id: p.id, halted: p.halted })))
+  }
 
   // ══ 7 · THE TOP-UP ═══════════════════════════════════════════════════════════════════════════════════════════════════════
   head('7 · the daily top-up (no end date): 12 weeks ahead, never backfilled, never twice')

@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Produs",
       "company": "Companie",
-      "legal": "Informații legale"
+      "legal": "Informații legale",
+      "resources": "Resurse"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "De la creatorii <b>Village Foodie</b>",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Descărcați din App Store",
       "googlePlayLink": "Obțineți HatchGrab pe Google Play",
       "googlePlayAlt": "Disponibil pe Google Play"
-    }
+    },
+    "preOrderSystem": "Sistem de precomenzi",
+    "onlineOrdering": "Comenzi online",
+    "kds": "Ecran de bucătărie (KDS)",
+    "productInfo": "Informații despre produs",
+    "guides": "Ghiduri"
   },
   "contactPage": {
     "meta": {
@@ -7130,6 +7136,17 @@
         "label": "Perioadă de probă gratuită",
         "explain": "Timp în care folosiți sistemul gratuit înainte de a plăti."
       }
+    },
+    "about": {
+      "published": "HatchGrab publică această comparație și este inclus în ea. Verificăm prețurile și funcțiile concurenților după informațiile publicate de aceștia, cu link și data fiecărei verificări. Ați observat o greșeală? Scrieți-ne la <mail>{email}</mail> și o corectăm.",
+      "purpose": "Folosiți-o ca să alegeți sistemul potrivit pentru food truck-ul dumneavoastră, chiar și atunci când acesta nu este HatchGrab."
+    },
+    "changes": {
+      "title": "Modificări",
+      "price": "{date}: {tool} ({plan}) și-a schimbat prețul lunar de la {from} la {to}.",
+      "featureYes": "{date}: {tool} are acum „{feature}”.",
+      "featurePartial": "{date}: {tool} are acum parțial „{feature}”.",
+      "featureNo": "{date}: {tool} nu mai are „{feature}”."
     }
   },
   "comparisonSuits": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Comenzi online",
       "pillSlots": "Ore de ridicare",
       "pillKitchen": "Control în bucătărie",
-      "subtitle": "Clienții comandă în avans și aleg ora de ridicare, iar dumneavoastră păstrați controlul — oriunde v-ați afla.",
+      "subtitle": "Precomenzi online și ridicare personală pentru food truck-uri și rulote de street food, cu ore de ridicare pe care le limitați la cât poate găti bucătăria.",
       "devicesLabel": "Un client comandă o Margherita pe telefon, iar comanda apare pe tableta din bucătărie.",
       "today": "Azi",
       "place": "Piața Mare",
@@ -7808,7 +7825,8 @@
       "whatsappText": "Mesajele de pe WhatsApp primesc răspuns în timp ce conduceți spre locație sau stați la grătar, pe baza propriului meniu și program.",
       "signalLost": "Fără semnal",
       "selected": "selectată",
-      "full": "ocupată"
+      "full": "ocupată",
+      "allergens": "{count, plural, one {Înregistrați # alergen major pentru fiecare preparat, ca clienții să verifice înainte să comande.} few {Înregistrați cei # alergeni majori pentru fiecare preparat, ca clienții să verifice înainte să comande.} other {Înregistrați cei # de alergeni majori pentru fiecare preparat, ca clienții să verifice înainte să comande.}}"
     },
     "chalkboard": {
       "eyebrow": "CONVERSIE INSTANT ÎN 60 DE SECUNDE",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Opriți datele viitoare",
       "skipped": "Date omise ({count})",
       "addBack": "Readăugați această dată",
-      "addedBack": "{date} a fost readăugată"
+      "addedBack": "{date} a fost readăugată",
+      "stopped": "Oprită",
+      "endedSection": "Încheiate ({count})"
     },
     "edit": {
       "title": "Editați datele viitoare",
@@ -8395,6 +8415,51 @@
       "stopping": "Se opresc…",
       "done": "{count, plural, =0 {Nu a fost eliminată nicio dată.} one {# dată eliminată.} few {# date eliminate.} other {# de date eliminate.}}",
       "kept": "{date} are {count, plural, one {# comandă} few {# comenzi} other {# de comenzi}}, așa că rămâne. Anulați-o separat dacă nu veți fi acolo. Clienții sunt anunțați."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Precomenzi online pentru food truck: ghid | HatchGrab",
+      "description": "Ghid practic pentru precomenzi la food truck: ore de ridicare, capacitatea bucătăriei, stoc, comenzi la fața locului și semnal slab, fără aplicație.",
+      "h1": "Cum să primiți precomenzi online pentru food truck-ul dumneavoastră",
+      "intro": "Precomenzile pentru food truck le permit clienților să comande online înainte să ajungă și să aleagă când își ridică mâncarea. Bine organizate, împrăștie aglomerația, scurtează coada și vă spun ce aveți de pregătit încă dinainte să începeți serviciul.",
+      "defQ": "Ce este un sistem de precomenzi pentru food truck?",
+      "defA": "Un sistem de precomenzi pentru food truck le permite clienților să comande mâncare online înainte să ajungă la food truck și să aleagă o oră de ridicare. Food truck-ul vede comanda pe un ecran de bucătărie și o pregătește pentru ridicare. Unele sisteme le permit clienților și să plătească online, limitează comenzile pentru fiecare oră de ridicare și marchează produsele ca epuizate când se termină stocul.",
+      "s1Title": "1. Oferiți-le clienților un singur loc de comandă",
+      "s1": "Folosiți un singur link de comandă și distribuiți-l peste tot: în postările și descrierea de pe rețelele sociale, pe site-ul dumneavoastră, în grupurile locale în ziua în care vindeți și ca cod QR pe food truck. Clienții deschid linkul pe telefon, își aleg mâncarea și ora de ridicare și plătesc online sau la food truck, în funcție de ce oferiți. N-ar trebui să fie nevoiți să descarce o aplicație, pentru că cei mai mulți n-o vor face.",
+      "s2Title": "2. Oferiți ore de ridicare, nu „cât mai repede”",
+      "s2": "Lăsați clienții să aleagă ora de ridicare. Potriviți intervalul dintre ore cu mâncarea dumneavoastră: la fiecare 5 minute pentru cafea, la fiecare 10 sau 15 pentru pizza sau burgeri.",
+      "s3Title": "3. Limitați comenzile la ce poate găti bucătăria",
+      "s3": "Dacă bucătăria nu mai face față la orele de vârf, limitați câte comenzi pot rezerva clienții pentru fiecare oră de ridicare. De exemplu, permiteți într-un interval de 10 minute doar atâtea pizza câte poate coace cuptorul. Ajustați limitele în funcție de meniu și de echipament.",
+      "s4Title": "4. Țineți stocul la zi",
+      "s4": "Dacă aduceți 60 de burgeri, introduceți 60, ca clienții să nu poată comanda mai mult decât aveți. Când stocul unui produs ajunge la zero, acesta ar trebui marcat automat ca epuizat, atât online, cât și la geam.",
+      "s5Title": "5. Gestionați împreună precomenzile și comenzile de la fața locului",
+      "s5": "Precomenzile și comenzile de la fața locului se pregătesc în aceeași bucătărie. Alegeți un sistem care le arată pe toate pe un singur ecran de bucătărie, ca echipa să vadă tot ce trebuie pregătit, iar comenzile de la fața locului să nu-i lase pe clienții cu precomandă să aștepte. Nu aveți nevoie de echipament special: un browser web, un iPad sau o tabletă Android sunt suficiente.",
+      "s6Title": "6. Decideți cum plătesc clienții",
+      "s6": "Clienții pot plăti online când comandă sau la food truck când ridică comanda. Plata online înseamnă mai puțini clienți care nu se mai prezintă, dar se aplică costuri de procesare a plăților cu cardul. Plata la food truck folosește terminalul de plată pe care îl aveți deja, iar furnizorul dumneavoastră de plăți cu cardul percepe comisioanele obișnuite. Arătați clar opțiunile de plată înainte de comandă și decideți cât timp păstrați o comandă dacă cineva întârzie la ridicare.",
+      "s7Title": "7. Spuneți-le clienților unde veți fi",
+      "s7": "Precomenzile funcționează doar dacă clienții știu unde și când vă găsesc. Țineți la zi o pagină cu programul și puneți un link către ea pe rețelele sociale.",
+      "s8Title": "8. Pregătiți-vă pentru pierderea semnalului",
+      "s8": "Pe câmpuri, la festivaluri și la evenimentele în aer liber, semnalul e adesea slab. Verificați ce face sistemul când pică conexiunea: dacă poate pune pe pauză comenzile online, ca să nu sosească comenzi pe care nu le vedeți, și dacă echipa poate primi în continuare comenzi la fața locului offline.",
+      "lookTitle": "Ce să urmăriți la un sistem de precomenzi pentru food truck",
+      "look1": "Clienții pot comanda fără să descarce o aplicație",
+      "look2": "Clienții pot alege ora de ridicare",
+      "look3": "Puteți limita comenzile pe interval orar când bucătăria are nevoie",
+      "look4": "Produsele sunt marcate automat ca epuizate când se termină stocul",
+      "look5": "Comenzile online și cele de la fața locului apar pe același ecran de bucătărie",
+      "look6": "Funcționează alături de terminalul de plată pe care îl aveți deja",
+      "look7": "Este clar ce se întâmplă când pică conexiunea",
+      "look8": "Costurile sunt clare, inclusiv orice comision la comenzile de la fața locului",
+      "look9": "Puteți descărca totalurile vânzărilor",
+      "faqTitle": "Întrebări pe care le pun proprietarii",
+      "q1": "Au nevoie clienții de o aplicație ca să facă o precomandă?",
+      "a1": "Nu. Un sistem bun funcționează în browserul telefonului, dintr-un link sau un cod QR.",
+      "q2": "Pot primi precomenzi fără să-mi schimb terminalul de plată?",
+      "a2": "Da, dacă sistemul funcționează alături de terminalul existent pentru plățile la fața locului.",
+      "q3": "Ce se întâmplă dacă rămân fără semnal pe un câmp?",
+      "a3": "Depinde de sistem. Căutați unul care poate pune pe pauză comenzile online și vă permite în continuare să primiți comenzi la fața locului offline.",
+      "closing": "HatchGrab reunește precomenzile online și gestionarea bucătăriei într-un singur sistem creat pentru food truck-uri și afacerile de food mobil. Clienții aleg când ridică mâncarea, iar echipa dumneavoastră vede comenzile online și pe cele de la fața locului pe un singur ecran de bucătărie. Încercați gratuit, fără card.",
+      "linkText": "Cum să primiți precomenzi online pentru food truck-ul dumneavoastră"
     }
   }
 }

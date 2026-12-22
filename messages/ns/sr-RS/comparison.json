@@ -392,5 +392,16 @@
       "label": "Besplatni probni period",
       "explain": "Vreme za besplatno korišćenje sistema pre plaćanja."
     }
+  },
+  "about": {
+    "published": "HatchGrab objavljuje ovo poređenje i i sam je uključen u njega. Cene i funkcije konkurenata proveravamo prema informacijama koje su sami objavili, uz link i datum svake provere. Primetili ste grešku? Pišite na <mail>{email}</mail> i ispravićemo je.",
+    "purpose": "Koristite ga da izaberete pravi sistem za svoj food truck, čak i kada to nije HatchGrab."
+  },
+  "changes": {
+    "title": "Izmene",
+    "price": "{date}: {tool} ({plan}) – mesečna cena promenjena je sa {from} na {to}.",
+    "featureYes": "{date}: {tool} sada ima „{feature}“.",
+    "featurePartial": "{date}: {tool} sada delimično ima „{feature}“.",
+    "featureNo": "{date}: {tool} više nema „{feature}“."
   }
 }

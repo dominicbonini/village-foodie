@@ -392,5 +392,16 @@
       "label": "Ingyenes próbaidőszak",
       "explain": "Időszak, amíg fizetés előtt ingyen használhatja a rendszert."
     }
+  },
+  "about": {
+    "published": "Ezt az összehasonlítást a HatchGrab teszi közzé, és maga is szerepel benne. A versenytársak árait és funkcióit a nyilvánosan közzétett információik alapján ellenőrizzük, minden ellenőrzés linkjével és dátumával. Hibát talált? Írjon a(z) <mail>{email}</mail> címre, és kijavítjuk.",
+    "purpose": "Használja arra, hogy kiválassza a food truckjához illő rendszert, akkor is, ha az nem a HatchGrab."
+  },
+  "changes": {
+    "title": "Változások",
+    "price": "{date}: a(z) {tool} ({plan}) havidíja {from} helyett {to} lett.",
+    "featureYes": "{date}: a(z) {tool} már tudja ezt: „{feature}”.",
+    "featurePartial": "{date}: a(z) {tool} már részben tudja ezt: „{feature}”.",
+    "featureNo": "{date}: a(z) {tool} már nem tudja ezt: „{feature}”."
   }
 }

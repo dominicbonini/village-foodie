@@ -9,7 +9,8 @@
   "columns": {
     "product": "Производ",
     "company": "Компанија",
-    "legal": "Правни информации"
+    "legal": "Правни информации",
+    "resources": "Ресурси"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "Од луѓето што стојат зад <b>Village Foodie</b>",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Преземете од App Store",
     "googlePlayLink": "Преземете го HatchGrab од Google Play",
     "googlePlayAlt": "Достапно на Google Play"
-  }
+  },
+  "preOrderSystem": "Нарачки однапред",
+  "onlineOrdering": "Онлајн нарачки",
+  "kds": "Кујнски екран (KDS)",
+  "productInfo": "Информации за производот",
+  "guides": "Водичи"
 }

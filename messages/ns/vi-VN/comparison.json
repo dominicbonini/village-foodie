@@ -392,5 +392,16 @@
       "label": "Dùng thử miễn phí",
       "explain": "Thời gian dùng phần mềm miễn phí trước khi trả tiền."
     }
+  },
+  "about": {
+    "published": "HatchGrab thực hiện bảng so sánh này và cũng có mặt trong đó. Chúng tôi kiểm tra giá và tính năng của đối thủ dựa trên thông tin họ công bố, kèm link và ngày của mỗi lần kiểm tra. Bạn thấy chỗ nào sai? Hãy email đến <mail>{email}</mail> và chúng tôi sẽ sửa.",
+    "purpose": "Hãy dùng nó để chọn phần mềm phù hợp với xe của bạn, kể cả khi đó không phải HatchGrab."
+  },
+  "changes": {
+    "title": "Thay đổi",
+    "price": "{date}: {tool} ({plan}) đã đổi giá hằng tháng từ {from} thành {to}.",
+    "featureYes": "{date}: {tool} nay đã có “{feature}”.",
+    "featurePartial": "{date}: {tool} nay đã có một phần “{feature}”.",
+    "featureNo": "{date}: {tool} không còn “{feature}”."
   }
 }

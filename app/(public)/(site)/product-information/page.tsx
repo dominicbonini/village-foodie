@@ -44,6 +44,8 @@ import { faqHrefFor } from '@/lib/faq/public'
 import { productInfoUpdatedAt } from '@/lib/sitemap-hatchgrab'
 import { seoMeta, appDescriptionOf } from '@/lib/seo-meta'
 import { SOLUTION_PAGES, SOLUTION_KEY } from '@/lib/solution-pages'   // seo-wording-2: the three search pages in "Official pages"
+import { GUIDE_PAGES, GUIDE_KEY } from '@/lib/guides'   // website-content-v3: the guide in "Official pages"
+import '@/lib/i18n/catalog/guides'
 import '@/lib/i18n/catalog/solutionPages'
 import { softwareGraph, ldJson } from '@/lib/software-app-ld'
 import { translatorFor } from '@/lib/i18n/translator'
@@ -210,6 +212,7 @@ export default async function ProductInformationPage(props: Props) {
     { href: faqHref ?? null, text: t('pages.faq') },
     { href: comparison, text: t('pages.comparison') },
     ...SOLUTION_PAGES.map(p => ({ href: countryPagePath(s.countryCode, p), text: sp(`names.${SOLUTION_KEY[p]}`) })),   // seo-wording-2
+    ...GUIDE_PAGES.map(p => ({ href: countryPagePath(s.countryCode, p), text: translatorFor(s.locale, 'guides')(`${GUIDE_KEY[p]}.linkText`) })),   // website-content-v3
   ].filter((p): p is { href: string; text: string } => !!p.href)
 
   return (

@@ -24,6 +24,9 @@ import { formatAmount, formatWholeAmount, pctLabel } from '@/lib/money-format'
 import { HATCHGRAB_ORIGIN, MARKETING_COUNTRY, countryPagePath, type MarketingPage } from '@/lib/marketing-country'
 import { appDescriptionOf } from '@/lib/seo-meta'   // seo-wording-2: the standard definition
 import { SOLUTION_PAGES, SOLUTION_KEY } from '@/lib/solution-pages'
+import { GUIDE_PAGES, GUIDE_KEY } from '@/lib/guides'   // website-content-v3
+import { TSE_COUNTRY, TSE_PATH, TSE_WORDS } from '@/lib/tse-page'   // website-content-v3
+import '@/lib/i18n/catalog/guides'
 import '@/lib/i18n/catalog/solutionPages'
 import { TERMS_PATH, PRIVACY_PATH } from '@/lib/legal'
 import { BRANDS } from '@/lib/brand'
@@ -54,7 +57,8 @@ function cardSentence(c: CountrySettings): string {
 export function llmsText(countries: CountrySettings[], catalog: PlanCatalog, comparisons: LlmsComparison[] = [], faq: PublicFaq | null = null): string {
   const name = BRANDS.HATCHGRAB.name
   const url = (cc: string, page: MarketingPage) => HATCHGRAB_ORIGIN + (countryPagePath(cc, page) ?? '')
-  const solutionT = translatorFor('en-GB', 'solutionPages')   // seo-wording-2: the three search pages' names, in English like every line here
+  const solutionT = translatorFor('en-GB', 'solutionPages')
+  const guideT = translatorFor('en-GB', 'guides')   // website-content-v3   // seo-wording-2: the three search pages' names, in English like every line here
   const months = offerTrialMonths(catalog)
   const L: string[] = []
   L.push(`# ${name}`, '')
@@ -136,6 +140,9 @@ export function llmsText(countries: CountrySettings[], catalog: PlanCatalog, com
     L.push(`- ${c.name} — features and plans compared: ${url(c.countryCode, 'features')}`)
     L.push(`- ${c.name} — product information (features, prices, company): ${url(c.countryCode, 'product-information')}`)   // seo-wording
     for (const p of SOLUTION_PAGES) L.push(`- ${c.name} — ${solutionT(`names.${SOLUTION_KEY[p]}`).toLowerCase()}: ${url(c.countryCode, p)}`)   // seo-wording-2
+    // website-content-v3 (22 December 2026): the guide, named by its English h1 like every line here; and Germany's TSE page (German only).
+    for (const p of GUIDE_PAGES) L.push(`- ${c.name} — guide: ${guideT(`${GUIDE_KEY[p]}.linkText`).toLowerCase()}: ${url(c.countryCode, p)}`)
+    if (c.countryCode === TSE_COUNTRY) L.push(`- ${c.name} — HatchGrab next to a TSE till (in German: ${TSE_WORDS.title}): ${HATCHGRAB_ORIGIN}${TSE_PATH}`)
     L.push(`- ${c.name} — cost calculator: ${url(c.countryCode, 'compare')}`)
   }
   L.push(`- Terms: ${HATCHGRAB_ORIGIN}${TERMS_PATH}`)

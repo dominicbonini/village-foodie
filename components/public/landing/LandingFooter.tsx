@@ -63,6 +63,17 @@ import { ABOUT_PATH } from '@/lib/about'
 import { AdminOnly } from '@/components/landing/AdminOnly'
 import s from './footer.module.css'
 import { HatchGrabWordmark } from '@/components/brand/HatchGrabWordmark'
+import { countryPagePath, ROUTER_PATH, type MarketingPage } from '@/lib/marketing-country'
+
+/** website-content-v3: the Resources column, in Dominic's order — page and its link name (landingFooter.*). */
+const RESOURCES = [
+  ['food-truck-pre-order-system', 'preOrderSystem'],
+  ['food-truck-online-ordering', 'onlineOrdering'],
+  ['food-truck-kitchen-display-system', 'kds'],
+  ['product-information', 'productInfo'],
+  ['guides/food-truck-pre-orders', 'guides'],
+] as const satisfies readonly (readonly [MarketingPage, string])[]
+const resourceHref = (code: string | undefined, page: MarketingPage) => countryPagePath(code ?? 'GB', page) ?? countryPagePath('GB', page) ?? ROUTER_PATH[page]
 
 /** The footer's wordmark: the live HatchGrabWordmark's "dark" (white) one — the same component and size (brand-logo-2: one orange everywhere). */
 function LandingWordmark({ className }: { className: string }) {
@@ -117,8 +128,8 @@ export function LandingFooter({ landingHref = '', featuresHref = '/features', co
         </div>
         {/* 🔴 EMPTY SLOTS THAT KEEP REACT'S GENERATED IDS (the country menu's useId: aria-controls, the box's and the region tabs' ids)
             EXACTLY AS BEFORE on every page. A useId follows the element tree's shape — each parent's child count and the child's index —
-            so this {null} (compare-ux-1's old column slot) stays, and the three nulls below keep the country menu the SEVENTH child of
-            .foot-links, as it was when the row held seven items. They render nothing. Removing them renumbers every page's ids. */}
+            so this {null} (compare-ux-1's old column slot) stays, and the two nulls below (three until website-content-v3's Resources column took the
+            first) keep the country menu the SEVENTH child of .foot-links, as it was when the row held seven items. They render nothing. Removing them renumbers every page's ids. */}
         {null}
         <div className="foot-right">
           <div className="foot-links">
@@ -130,6 +141,14 @@ export function LandingFooter({ landingHref = '', featuresHref = '/features', co
               <a href={`${landingHref}#pricing`}>{t('pricing')}</a>
               {faqHref && <a href={faqHref}>{t('faq')}</a>}
               {compareLink}
+            </div>
+            {/* RESOURCES — website-content-v3 (Dominic, 22 December 2026; docs/website-content-v3-report.md): the three solution pages, the product
+                information page and the guides, each the visitor's OWN country's page (the menu's current country; none → the UK's). "Guides"
+                is the pre-orders guide until a guides index page exists. Product information is here only — nowhere else in the footer.
+                It takes the old first empty slot, so the country menu is still the seventh child of .foot-links (React's ids unchanged). */}
+            <div className="foot-group" data-footer-resources="">
+              <h2 className="foot-h">{t('columns.resources')}</h2>
+              {RESOURCES.map(([page, key]) => <a key={key} href={resourceHref(country?.current.code, page)}>{t(key)}</a>)}
             </div>
             {/* COMPANY — the founder's page (about-page) and /contact, whose `?topic=` opens the form on General Enquiry. */}
             <div className="foot-group">
@@ -143,7 +162,7 @@ export function LandingFooter({ landingHref = '', featuresHref = '/features', co
               <a href={legalPath('privacy', { country: country?.current.code, locale })}>{t('privacy')}</a>
               <a href={legalPath('terms', { country: country?.current.code, locale })}>{t('terms')}</a>
             </div>
-            {null}{null}{null}
+            {null}{null}
             {/* country-picker-1: the trigger — a pill (globe + code): centred under the bottom line on a phone, at its end from 721px. */}
             {country && <CountryMenu menu={country} />}
           </div>

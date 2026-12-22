@@ -392,5 +392,16 @@
       "label": "Nemokamas bandomasis laikotarpis",
       "explain": "Laikas sistemą naudoti nemokamai prieš pradedant mokėti."
     }
+  },
+  "about": {
+    "published": "Šį palyginimą skelbia HatchGrab, kuri ir pati jame dalyvauja. Konkurentų kainas ir funkcijas tikriname pagal jų paskelbtą informaciją, prie kiekvieno patikrinimo nurodydami nuorodą ir datą. Pastebėjote klaidą? Rašykite <mail>{email}</mail>, ir mes ją ištaisysime.",
+    "purpose": "Naudokite jį, kad išsirinktumėte savo food truck tinkamą sistemą, net jei tai ne HatchGrab."
+  },
+  "changes": {
+    "title": "Pakeitimai",
+    "price": "{date}: {tool} ({plan}) pakeitė mėnesio kainą iš {from} į {to}.",
+    "featureYes": "{date}: {tool} dabar turi funkciją „{feature}“.",
+    "featurePartial": "{date}: {tool} dabar iš dalies turi funkciją „{feature}“.",
+    "featureNo": "{date}: {tool} nebeturi funkcijos „{feature}“."
   }
 }

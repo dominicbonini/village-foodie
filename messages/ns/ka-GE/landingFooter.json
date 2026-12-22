@@ -9,7 +9,8 @@
   "columns": {
     "product": "პროდუქტი",
     "company": "კომპანია",
-    "legal": "სამართლებრივი ინფორმაცია"
+    "legal": "სამართლებრივი ინფორმაცია",
+    "resources": "რესურსები"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b>-ს შემქმნელებისგან",
@@ -18,5 +19,10 @@
     "appStoreAlt": "ჩამოტვირთეთ App Store-დან",
     "googlePlayLink": "ჩამოტვირთეთ HatchGrab Google Play-დან",
     "googlePlayAlt": "მიიღეთ Google Play-ზე"
-  }
+  },
+  "preOrderSystem": "წინასწარი შეკვეთების სისტემა",
+  "onlineOrdering": "ონლაინ შეკვეთა",
+  "kds": "სამზარეულოს ეკრანი (KDS)",
+  "productInfo": "ინფორმაცია პროდუქტზე",
+  "guides": "გზამკვლევები"
 }

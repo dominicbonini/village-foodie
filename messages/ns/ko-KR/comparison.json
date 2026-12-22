@@ -392,5 +392,16 @@
       "label": "무료 체험",
       "explain": "결제 전에 시스템을 무료로 써 볼 수 있는 기간."
     }
+  },
+  "about": {
+    "published": "이 비교는 HatchGrab이 작성했으며 HatchGrab도 비교 대상에 포함됩니다. 경쟁 업체의 요금과 기능은 각 업체가 공개한 정보로 확인하며, 확인할 때마다 링크와 날짜를 함께 표시합니다. 잘못된 내용을 발견하셨나요? <mail>{email}</mail>로 이메일을 보내 주시면 바로잡겠습니다.",
+    "purpose": "HatchGrab이 아니더라도 내 트럭에 맞는 시스템을 고르는 데 활용하세요."
+  },
+  "changes": {
+    "title": "변경 내역",
+    "price": "{date}: {tool}({plan})의 월 요금이 {from}에서 {to}(으)로 바뀌었습니다.",
+    "featureYes": "{date}: {tool}에서 이제 “{feature}”을(를) 지원합니다.",
+    "featurePartial": "{date}: {tool}에서 이제 “{feature}”을(를) 일부 지원합니다.",
+    "featureNo": "{date}: {tool}에서 더 이상 “{feature}”을(를) 지원하지 않습니다."
   }
 }

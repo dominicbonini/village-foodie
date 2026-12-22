@@ -392,5 +392,16 @@
       "label": "Tasuta prooviperiood",
       "explain": "Aeg süsteemi tasuta kasutamiseks enne maksmist."
     }
+  },
+  "about": {
+    "published": "HatchGrab avaldab selle võrdluse ja on ka ise selles esindatud. Kontrollime konkurentide hindu ja funktsioone nende avaldatud teabe põhjal ning lisame iga kontrolli juurde lingi ja kuupäeva. Märkasid viga? Kirjuta aadressil <mail>{email}</mail> ja me parandame selle.",
+    "purpose": "Kasuta seda oma toiduautole õige süsteemi valimiseks, isegi kui see pole HatchGrab."
+  },
+  "changes": {
+    "title": "Muudatused",
+    "price": "{date}: {tool} ({plan}) muutis kuuhinda – varem {from}, nüüd {to}.",
+    "featureYes": "{date}: {tool} pakub nüüd funktsiooni „{feature}“.",
+    "featurePartial": "{date}: {tool} pakub nüüd osaliselt funktsiooni „{feature}“.",
+    "featureNo": "{date}: {tool} ei paku enam funktsiooni „{feature}“."
   }
 }

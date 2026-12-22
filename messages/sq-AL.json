@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Produkti",
       "company": "Kompania",
-      "legal": "Ligjore"
+      "legal": "Ligjore",
+      "resources": "Burime"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "Nga ekipi që qëndron pas <b>Village Foodie</b>",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Shkarkoje nga App Store",
       "googlePlayLink": "Merrni HatchGrab në Google Play",
       "googlePlayAlt": "Shkarkoje nga Google Play"
-    }
+    },
+    "preOrderSystem": "Sistem porosish paraprake",
+    "onlineOrdering": "Porosi online",
+    "kds": "Ekran kuzhine (KDS)",
+    "productInfo": "Informacion për produktin",
+    "guides": "Udhëzues"
   },
   "contactPage": {
     "meta": {
@@ -7199,6 +7205,17 @@
         "label": "Provë falas",
         "explain": "Kohë për ta përdorur sistemin falas përpara pagesës."
       }
+    },
+    "about": {
+      "published": "Këtë krahasim e publikon HatchGrab, i cili është edhe pjesë e tij. Çmimet dhe funksionet e konkurrentëve i kontrollojmë sipas informacionit që ata publikojnë, me lidhjen dhe datën e çdo kontrolli. Keni gjetur një gabim? Na shkruani në <mail>{email}</mail> dhe do ta korrigjojmë.",
+      "purpose": "Përdoreni për të zgjedhur sistemin e duhur për food truck-un tuaj, edhe kur ai nuk është HatchGrab."
+    },
+    "changes": {
+      "title": "Ndryshimet",
+      "price": "{date}: {tool} ({plan}) e ndryshoi çmimin mujor nga {from} në {to}.",
+      "featureYes": "{date}: {tool} tani ka “{feature}”.",
+      "featurePartial": "{date}: {tool} tani ka pjesërisht “{feature}”.",
+      "featureNo": "{date}: {tool} nuk ka më “{feature}”."
     }
   },
   "comparisonSuits": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Porosi online",
       "pillSlots": "Orët e marrjes",
       "pillKitchen": "Kontroll i kuzhinës",
-      "subtitle": "Lërini klientët të porositin paraprakisht, të zgjedhin orën e marrjes dhe t’ju ndihmojnë të keni gjithçka nën kontroll — kudo që të jeni.",
+      "subtitle": "Porosi paraprake online dhe marrje personale për food truck-e dhe furgonë ushqimi rrugor, me orë marrjeje që i kufizoni sa mund të gatuajë kuzhina juaj.",
       "devicesLabel": "Një klient porosit një pica Margarita në telefon dhe ajo shfaqet në tabletin e kuzhinës.",
       "today": "Sot",
       "place": "Sheshi i Tregut",
@@ -7808,7 +7825,8 @@
       "whatsappText": "Mesazhet tuaja në WhatsApp marrin përgjigje ndërsa jeni rrugës për te vendi i shitjes ose te skara, me menunë dhe orarin tuaj.",
       "signalLost": "Nuk ka sinjal",
       "selected": "e zgjedhur",
-      "full": "e plotë"
+      "full": "e plotë",
+      "allergens": "{count, plural, one {Shënoni # alergjenin kryesor për çdo pjatë, që klientët ta kontrollojnë para se të porosisin.} other {Shënoni # alergjenët kryesorë për çdo pjatë, që klientët t’i kontrollojnë para se të porosisin.}}"
     },
     "chalkboard": {
       "eyebrow": "KONVERTIM I MENJËHERSHËM NË 60 SEKONDA",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Ndalo datat e ardhshme",
       "skipped": "Data të kapërcyera ({count})",
       "addBack": "Ktheje këtë datë",
-      "addedBack": "{date} u rikthye"
+      "addedBack": "{date} u rikthye",
+      "stopped": "Ndalur",
+      "endedSection": "Përfunduar ({count})"
     },
     "edit": {
       "title": "Ndrysho datat e ardhshme",
@@ -8395,6 +8415,51 @@
       "stopping": "Po ndalohet…",
       "done": "{count, plural, =0 {Nuk u hoq asnjë datë.} one {U hoq # datë.} other {U hoqën # data.}}",
       "kept": "{date} ka {count, plural, one {# porosi} other {# porosi}}, ndaj mbetet. Anulojeni më vete nëse nuk do të jeni atje. Klientët e saj njoftohen."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Porosi paraprake për food truck: si t’i merrni | HatchGrab",
+      "description": "Udhëzues praktik për porositë paraprake në food truck: orët e marrjes, kufijtë e kuzhinës, stoku, porositë në vend dhe sinjali i dobët, pa aplikacion.",
+      "h1": "Si të merrni porosi paraprake online për food truck-un tuaj",
+      "intro": "Me porositë paraprake, klientët e food truck-ut porosisin online para se të vijnë dhe zgjedhin kur ta marrin ushqimin. Kur bëhen mirë, e shpërndajnë fluksin, e shkurtojnë radhën dhe ju tregojnë çfarë të përgatitni para se të nisë shërbimi.",
+      "defQ": "Çfarë është një sistem porosish paraprake për food truck?",
+      "defA": "Një sistem porosish paraprake për food truck u lejon klientëve të porosisin ushqim online para se të arrijnë te food truck-u dhe të zgjedhin orën e marrjes. Food truck-u e sheh porosinë në ekranin e kuzhinës dhe e përgatit për marrje. Disa sisteme u lejojnë klientëve edhe të paguajnë online, kufizojnë porositë për çdo orë marrjeje dhe i shënojnë artikujt si të mbaruar kur mbaron stoku.",
+      "s1Title": "1. Jepuni klientëve një vend të vetëm për të porositur",
+      "s1": "Përdorni një lidhje të vetme porosish dhe ndajeni kudo: në postimet dhe bio-n tuaj në rrjetet sociale, në faqen tuaj të internetit, në grupet e komunitetit lokal ditën kur shisni dhe me një kod QR te food truck-u. Klientët e hapin lidhjen në telefon, zgjedhin ushqimin dhe orën e marrjes, dhe paguajnë online ose te food truck-u, sipas asaj që ofroni. Nuk duhet të shkarkojnë aplikacion, sepse shumica nuk do ta bëjnë.",
+      "s2Title": "2. Ofroni orë marrjeje, jo “sa më shpejt të jetë e mundur”",
+      "s2": "Lërini klientët të zgjedhin orën e marrjes. Ndajini oraret sipas ushqimit tuaj: çdo 5 minuta për kafenë, çdo 10 ose 15 për picat ose burgerat.",
+      "s3Title": "3. Kufizoni porositë sa mund të gatuajë kuzhina juaj",
+      "s3": "Nëse kuzhina juaj mbingarkohet në oraret me shumë punë, kufizoni sa porosi mund të rezervojnë klientët në çdo orë marrjeje. Për shembull, lejoni në një interval 10-minutësh vetëm aq pica sa mund të pjekë furra juaj. Përshtatini kufijtë sipas menusë dhe pajisjeve tuaja.",
+      "s4Title": "4. Mbajeni stokun të përditësuar",
+      "s4": "Nëse sillni 60 burgera, shkruani 60, që klientët të mos porosisin më shumë se sa keni. Kur stoku i një artikulli arrin zero, ai duhet të shënohet automatikisht si i mbaruar, online dhe te banaku.",
+      "s5Title": "5. Menaxhoni së bashku porositë paraprake dhe porositë në vend",
+      "s5": "Porositë paraprake dhe porositë në vend dalin nga e njëjta kuzhinë. Zgjidhni një sistem që i shfaq të dyja në një ekran të vetëm kuzhine, që ekipi juaj të shohë gjithçka që duhet përgatitur dhe porositë në vend të mos i lënë në pritje klientët me porosi paraprake. Nuk ju duhen pajisje të veçanta: mjafton një shfletues interneti, një iPad ose një tablet Android.",
+      "s6Title": "6. Vendosni si paguajnë klientët",
+      "s6": "Klientët mund të paguajnë online kur porosisin, ose te food truck-u kur e marrin porosinë. Pagesa online do të thotë më pak klientë që nuk vijnë, por aplikohen tarifat e përpunimit të pagesave me kartë. Pagesa te food truck-u bëhet me terminalin POS që keni tashmë, dhe ofruesi juaj i kartave merr tarifat e zakonshme. Bëjini të qarta mënyrat e pagesës para se klientët të porosisin dhe vendosni sa kohë do ta mbani një porosi nëse dikush vjen vonë për ta marrë.",
+      "s7Title": "7. Tregojuni klientëve ku do të jeni",
+      "s7": "Porositë paraprake funksionojnë vetëm nëse klientët e dinë ku dhe kur t’ju gjejnë. Mbajeni të përditësuar një faqe me orarin tuaj dhe vendosni lidhjen e saj në rrjetet sociale.",
+      "s8Title": "8. Përgatituni për humbjen e sinjalit",
+      "s8": "Fushat, festivalet dhe eventet në natyrë shpesh kanë sinjal të dobët. Kontrolloni çfarë bën sistemi juaj kur bie lidhja: nëse mund t’i vërë në pauzë porositë online që të mos vijnë porosi pa u parë, dhe nëse ekipi juaj mund të marrë ende porosi në vend offline.",
+      "lookTitle": "Çfarë të kërkoni te një sistem porosish paraprake për food truck",
+      "look1": "Klientët mund të porosisin pa shkarkuar aplikacion",
+      "look2": "Klientët mund të zgjedhin orën e marrjes",
+      "look3": "Mund të kufizoni porositë për çdo interval kohor kur kuzhina juaj e ka të nevojshme",
+      "look4": "Artikujt shënohen automatikisht si të mbaruar kur u mbaron stoku",
+      "look5": "Porositë online dhe porositë në vend shfaqen në të njëjtin ekran kuzhine",
+      "look6": "Funksionon krahas terminalit tuaj POS ekzistues",
+      "look7": "Është e qartë çfarë ndodh kur ju bie lidhja",
+      "look8": "Tarifat janë të qarta, përfshirë çdo tarifë për porositë në vend",
+      "look9": "Mund t’i shkarkoni totalet e shitjeve",
+      "faqTitle": "Pyetje që bëjnë pronarët",
+      "q1": "A u duhet klientëve një aplikacion për të porositur paraprakisht?",
+      "a1": "Jo. Një sistem i mirë funksionon në shfletuesin e telefonit, nga një lidhje ose kod QR.",
+      "q2": "A mund të marr porosi paraprake pa ndërruar terminalin tim POS?",
+      "a2": "Po, nëse sistemi funksionon krahas terminalit tuaj ekzistues për pagesat e porosive në vend.",
+      "q3": "Çfarë ndodh nëse më bie sinjali në një fushë?",
+      "a3": "Varet nga sistemi. Kërkoni një që mund t’i vërë në pauzë porositë online dhe t’ju lejojë ende të merrni porosi në vend offline.",
+      "closing": "HatchGrab bashkon porositë paraprake online dhe menaxhimin e kuzhinës në një sistem të vetëm, të krijuar për food truck-et dhe kateringun e lëvizshëm. Klientët zgjedhin kur ta marrin porosinë, dhe ekipi juaj sheh porositë online dhe porositë në vend në një ekran të vetëm kuzhine. Provojeni falas, pa kartë.",
+      "linkText": "Si të merrni porosi paraprake online për food truck-un tuaj"
     }
   }
 }

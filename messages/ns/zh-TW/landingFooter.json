@@ -9,7 +9,8 @@
   "columns": {
     "product": "產品",
     "company": "公司",
-    "legal": "法律資訊"
+    "legal": "法律資訊",
+    "resources": "資源"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "來自 <b>Village Foodie</b> 的團隊",
@@ -18,5 +19,10 @@
     "appStoreAlt": "在 App Store 下載",
     "googlePlayLink": "在 Google Play 取得 HatchGrab",
     "googlePlayAlt": "立即前往 Google Play 下載"
-  }
+  },
+  "preOrderSystem": "預約點餐系統",
+  "onlineOrdering": "線上點餐",
+  "kds": "廚房顯示系統（KDS）",
+  "productInfo": "產品資訊",
+  "guides": "指南"
 }

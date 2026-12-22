@@ -392,5 +392,16 @@
       "label": "Ücretsiz deneme",
       "explain": "Ödeme yapmadan önce sistemi ücretsiz kullanabileceğiniz süre."
     }
+  },
+  "about": {
+    "published": "Bu karşılaştırmayı HatchGrab yayınlıyor ve HatchGrab de karşılaştırmada yer alıyor. Rakiplerin fiyatlarını ve özelliklerini, her kontrolün linki ve tarihiyle birlikte, yayınladıkları bilgilere göre kontrol ediyoruz. Bir hata mı fark ettiniz? <mail>{email}</mail> adresine e-posta gönderin, düzeltelim.",
+    "purpose": "Bu karşılaştırmayı food truck’ınıza uygun sistemi seçmek için kullanın; o sistem HatchGrab olmasa bile."
+  },
+  "changes": {
+    "title": "Değişiklikler",
+    "price": "{date}: {tool} ({plan}) aylık fiyatını {from} yerine {to} olarak değiştirdi.",
+    "featureYes": "{date}: {tool} artık “{feature}” özelliğini sunuyor.",
+    "featurePartial": "{date}: {tool} artık “{feature}” özelliğini kısmen sunuyor.",
+    "featureNo": "{date}: {tool} artık “{feature}” özelliğini sunmuyor."
   }
 }

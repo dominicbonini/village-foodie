@@ -9,7 +9,8 @@
   "columns": {
     "product": "Արտադրանք",
     "company": "Ընկերություն",
-    "legal": "Իրավական տեղեկատվություն"
+    "legal": "Իրավական տեղեկատվություն",
+    "resources": "Ռեսուրսներ"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b>-ի ստեղծողներից",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Ներբեռնել App Store-ից",
     "googlePlayLink": "Ստանալ HatchGrab-ը Google Play-ում",
     "googlePlayAlt": "Հասանելի է Google Play-ում"
-  }
+  },
+  "preOrderSystem": "Նախնական պատվերների համակարգ",
+  "onlineOrdering": "Առցանց պատվերներ",
+  "kds": "Խոհանոցի էկրան (KDS)",
+  "productInfo": "Տեղեկություններ արտադրանքի մասին",
+  "guides": "Ուղեցույցներ"
 }

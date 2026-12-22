@@ -392,5 +392,16 @@
       "label": "Jaribio bila malipo",
       "explain": "Muda wa kutumia mfumo bure kabla ya kulipa."
     }
+  },
+  "about": {
+    "published": "HatchGrab inachapisha ulinganisho huu na imejumuishwa ndani yake. Tunahakiki bei na vipengele vya washindani kwa kutumia taarifa wanazochapisha, pamoja na kiungo na tarehe ya kila uhakiki. Umeona kosa? Tutumie barua pepe kwa <mail>{email}</mail> nasi tutalirekebisha.",
+    "purpose": "Utumie kuchagua mfumo unaofaa food truck yako, hata kama si HatchGrab."
+  },
+  "changes": {
+    "title": "Mabadiliko",
+    "price": "{date}: {tool} ({plan}) ilibadilisha bei yake ya kila mwezi kutoka {from} hadi {to}.",
+    "featureYes": "{date}: {tool} sasa ina “{feature}”.",
+    "featurePartial": "{date}: {tool} sasa ina “{feature}” kwa sehemu.",
+    "featureNo": "{date}: {tool} haina tena “{feature}”."
   }
 }

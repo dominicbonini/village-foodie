@@ -66,7 +66,9 @@
     "stopFuture": "Прекратить будущие даты",
     "skipped": "Пропущенные даты ({count})",
     "addBack": "Вернуть эту дату",
-    "addedBack": "{date} возвращена"
+    "addedBack": "{date} возвращена",
+    "stopped": "Прекращено",
+    "endedSection": "Завершённые ({count})"
   },
   "edit": {
     "title": "Изменить будущие даты",

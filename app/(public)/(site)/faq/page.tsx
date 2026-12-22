@@ -21,6 +21,7 @@ import { marketingCountry, countryPageAlternates } from '@/lib/marketing-meta'
 import { HATCHGRAB_ORIGIN, ROUTER_PATH } from '@/lib/marketing-country'
 import { seoMeta } from '@/lib/seo-meta'   // seo-wording
 import { ProductInfoLink } from '@/components/public/ProductInfoLink'
+import { TseLink } from '@/components/public/TseLink'   // website-content-v3
 import { organizationLd, websiteLd, faqPageLd } from '@/lib/structured-data'
 import { faqPage, faqCountries } from '@/lib/faq/public'
 import { aboutPhotoUrl } from '@/lib/about-server'
@@ -96,6 +97,8 @@ export default async function FaqPage(props: Props) {
           </div>
           {/* seo-wording: the link to this country's product information page (/features and /faq only). */}
           <ProductInfoLink code={settings.countryCode} locale={settings.locale} />
+          {/* website-content-v3: Germany only — the TSE page (/de/tse-kasse-foodtruck). */}
+          <TseLink code={settings.countryCode} centred />
         </div>
       </section>
       {/* The FAQPage, the visible questions and answers exactly (no rating, no review: 35.ak-7). */}

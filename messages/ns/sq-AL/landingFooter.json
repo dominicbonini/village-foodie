@@ -9,7 +9,8 @@
   "columns": {
     "product": "Produkti",
     "company": "Kompania",
-    "legal": "Ligjore"
+    "legal": "Ligjore",
+    "resources": "Burime"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "Nga ekipi që qëndron pas <b>Village Foodie</b>",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Shkarkoje nga App Store",
     "googlePlayLink": "Merrni HatchGrab në Google Play",
     "googlePlayAlt": "Shkarkoje nga Google Play"
-  }
+  },
+  "preOrderSystem": "Sistem porosish paraprake",
+  "onlineOrdering": "Porosi online",
+  "kds": "Ekran kuzhine (KDS)",
+  "productInfo": "Informacion për produktin",
+  "guides": "Udhëzues"
 }

@@ -392,5 +392,16 @@
       "label": "Bezmaksas izmēģinājums",
       "explain": "Laiks, kurā sistēmu var lietot bez maksas, pirms sākt maksāt."
     }
+  },
+  "about": {
+    "published": "Šo salīdzinājumu publicē HatchGrab, un tas ir iekļauts arī pašā salīdzinājumā. Mēs pārbaudām konkurentu cenas un funkcijas pēc viņu publicētās informācijas, katrai pārbaudei norādot saiti un datumu. Pamanījāt kļūdu? Rakstiet uz <mail>{email}</mail>, un mēs to izlabosim.",
+    "purpose": "Izmantojiet to, lai izvēlētos savam food truck piemērotāko sistēmu, pat ja tā nav HatchGrab."
+  },
+  "changes": {
+    "title": "Izmaiņas",
+    "price": "{date}: {tool} ({plan}) mainīja mēneša cenu no {from} uz {to}.",
+    "featureYes": "{date}: {tool} tagad piedāvā “{feature}”.",
+    "featurePartial": "{date}: {tool} tagad daļēji piedāvā “{feature}”.",
+    "featureNo": "{date}: {tool} vairs nepiedāvā “{feature}”."
   }
 }

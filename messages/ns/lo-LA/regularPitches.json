@@ -66,7 +66,9 @@
     "stopFuture": "ຢຸດວັນທີຕໍ່ໄປ",
     "skipped": "ວັນທີທີ່ຂ້າມ ({count})",
     "addBack": "ເພີ່ມວັນທີນີ້ຄືນ",
-    "addedBack": "ເພີ່ມ {date} ຄືນແລ້ວ"
+    "addedBack": "ເພີ່ມ {date} ຄືນແລ້ວ",
+    "stopped": "ຢຸດແລ້ວ",
+    "endedSection": "ສິ້ນສຸດແລ້ວ ({count})"
   },
   "edit": {
     "title": "ແກ້ໄຂວັນທີຕໍ່ໄປ",

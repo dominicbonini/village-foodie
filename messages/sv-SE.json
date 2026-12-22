@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Produkt",
       "company": "Företag",
-      "legal": "Juridiskt"
+      "legal": "Juridiskt",
+      "resources": "Resurser"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "Från teamet bakom <b>Village Foodie</b>",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Ladda ner på App Store",
       "googlePlayLink": "Hämta HatchGrab på Google Play",
       "googlePlayAlt": "Ladda ned på Google Play"
-    }
+    },
+    "preOrderSystem": "Förbeställning",
+    "onlineOrdering": "Onlinebeställning",
+    "kds": "Köksskärm (KDS)",
+    "productInfo": "Produktinformation",
+    "guides": "Guider"
   },
   "contactPage": {
     "meta": {
@@ -7130,6 +7136,17 @@
         "label": "Gratis provperiod",
         "explain": "Tid att använda systemet gratis innan du betalar."
       }
+    },
+    "about": {
+      "published": "HatchGrab publicerar den här jämförelsen och är själva med i den. Vi kontrollerar konkurrenternas priser och funktioner mot deras publicerade information, med en länk och datum för varje kontroll. Hittat ett fel? Mejla <mail>{email}</mail> så rättar vi det.",
+      "purpose": "Använd den för att välja rätt system för din foodtruck, även när det inte är HatchGrab."
+    },
+    "changes": {
+      "title": "Ändringar",
+      "price": "{date}: {tool} ({plan}) ändrade sitt månadspris från {from} till {to}.",
+      "featureYes": "{date}: {tool} har nu ”{feature}”.",
+      "featurePartial": "{date}: {tool} har nu ”{feature}” delvis.",
+      "featureNo": "{date}: {tool} har inte längre ”{feature}”."
     }
   },
   "comparisonSuits": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Onlinebeställning",
       "pillSlots": "Upphämtningstider",
       "pillKitchen": "Koll på köket",
-      "subtitle": "Låt kunderna förbeställa och välja upphämtningstid, och behåll kontrollen – var du än står.",
+      "subtitle": "Förbeställning online och beställ och hämta för foodtrucks och street food-vagnar, med upphämtningstider som du kan begränsa till vad ditt kök hinner laga.",
       "devicesLabel": "En kund beställer en Margherita i mobilen och den dyker upp på surfplattan i köket.",
       "today": "Idag",
       "place": "Stortorget",
@@ -7808,7 +7825,8 @@
       "whatsappText": "Din WhatsApp svarar medan du kör till ställplatsen eller står vid grillen, utifrån din egen meny och ditt schema.",
       "signalLost": "Ingen täckning",
       "selected": "vald",
-      "full": "fullbokad"
+      "full": "fullbokad",
+      "allergens": "{count, plural, one {Ange de # vanligaste allergenen för varje rätt, så att kunderna kan kolla innan de beställer.} other {Ange de # vanligaste allergenerna för varje rätt, så att kunderna kan kolla innan de beställer.}}"
     },
     "chalkboard": {
       "eyebrow": "OMVANDLING PÅ 60 SEKUNDER",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Stoppa framtida datum",
       "skipped": "Överhoppade datum ({count})",
       "addBack": "Lägg tillbaka datumet",
-      "addedBack": "{date} har lagts tillbaka"
+      "addedBack": "{date} har lagts tillbaka",
+      "stopped": "Stoppad",
+      "endedSection": "Avslutade ({count})"
     },
     "edit": {
       "title": "Redigera framtida datum",
@@ -8395,6 +8415,51 @@
       "stopping": "Stoppar …",
       "done": "{count, plural, =0 {Inga datum togs bort.} one {# datum togs bort.} other {# datum togs bort.}}",
       "kept": "{date} har {count, plural, one {# beställning} other {# beställningar}}, så det är kvar. Ställ in det för sig om du inte kommer. Kunderna får besked."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Förbeställning online för foodtrucks – guide | HatchGrab",
+      "description": "Praktisk guide till förbeställning för foodtrucks: upphämtningstider, kökskapacitet, lager, beställningar på plats och svag täckning – utan app för kunden.",
+      "h1": "Så tar du emot förbeställningar online till din foodtruck",
+      "intro": "Med förbeställning kan kunderna beställa online innan de kommer till din foodtruck och välja när de vill hämta maten. Rätt skött sprider det ut rusningen, kortar kön och talar om för dig vad du ska förbereda innan serveringen börjar.",
+      "defQ": "Vad är ett förbeställningssystem för foodtrucks?",
+      "defA": "Ett förbeställningssystem för foodtrucks låter kunderna beställa mat online innan de kommer till foodtrucken och välja en upphämtningstid. Foodtrucken ser beställningen på en köksskärm och lagar den till upphämtning. I vissa system kan kunderna också betala online, du kan begränsa antalet beställningar per upphämtningstid och varor kan markeras som slutsålda när lagret tar slut.",
+      "s1Title": "1. Ge kunderna ett ställe att beställa på",
+      "s1": "Använd en enda beställningslänk och dela den överallt: i dina inlägg och din bio i sociala medier, på din webbplats, i lokala grupper den dag du står ute och som QR-kod på foodtrucken. Kunderna öppnar länken i mobilen, väljer mat och upphämtningstid och betalar online eller vid foodtrucken, beroende på vad du erbjuder. De ska inte behöva ladda ner en app, för de flesta gör inte det.",
+      "s2Title": "2. Erbjud upphämtningstider, inte ”så snart som möjligt”",
+      "s2": "Låt kunderna välja en upphämtningstid. Lägg tiderna med ett avstånd som passar din mat: var 5:e minut för kaffe, var 10:e eller 15:e minut för pizza eller burgare.",
+      "s3Title": "3. Begränsa beställningarna till vad ditt kök hinner laga",
+      "s3": "Om köket blir överbelastat när det är mycket folk, begränsa hur många beställningar kunderna kan boka in på varje upphämtningstid. Tillåt till exempel bara så många pizzor i en tidslucka på 10 minuter som ugnen hinner grädda. Anpassa gränserna efter din meny och din utrustning.",
+      "s4Title": "4. Håll lagret uppdaterat",
+      "s4": "Har du med dig 60 burgare, lägg in 60 så att kunderna inte kan beställa fler än du har. När lagersaldot för en vara når noll ska den automatiskt markeras som slutsåld, både online och i luckan.",
+      "s5Title": "5. Kör förbeställningar och beställningar på plats tillsammans",
+      "s5": "Förbeställningar och beställningar på plats lagas i samma kök. Välj ett system som visar båda på en köksskärm, så att teamet ser allt som ska lagas och kunderna på plats inte får förbeställarna att vänta. Du behöver ingen särskild utrustning: en webbläsare, en iPad eller en Android-surfplatta räcker.",
+      "s6Title": "6. Bestäm hur kunderna betalar",
+      "s6": "Kunderna kan betala online när de beställer eller vid foodtrucken när de hämtar. Med betalning online blir det färre som inte dyker upp, men det tillkommer kortavgifter. Betalning vid foodtrucken sker med den kortterminal du redan har, och din kortleverantör tar ut sina vanliga avgifter. Gör betalningsalternativen tydliga innan kunderna beställer, och bestäm hur länge du håller en beställning om någon kommer sent.",
+      "s7Title": "7. Berätta för kunderna var du står",
+      "s7": "Förbeställning fungerar bara om kunderna vet var och när de hittar dig. Håll en schemasida uppdaterad och länka till den från dina sociala medier.",
+      "s8Title": "8. Planera för dålig täckning",
+      "s8": "På fält, festivaler och utomhusevenemang är täckningen ofta dålig. Kolla vad ditt system gör när anslutningen bryts: om det kan pausa onlinebeställningar så att inga beställningar kommer in utan att någon ser dem, och om teamet fortfarande kan ta beställningar på plats offline.",
+      "lookTitle": "Det här ska du leta efter i ett förbeställningssystem för foodtrucks",
+      "look1": "Kunderna kan beställa utan att ladda ner en app",
+      "look2": "Kunderna kan välja en upphämtningstid",
+      "look3": "Du kan begränsa antalet beställningar per tidslucka när köket behöver det",
+      "look4": "Varor markeras automatiskt som slutsålda när lagret tar slut",
+      "look5": "Onlinebeställningar och beställningar på plats syns på samma köksskärm",
+      "look6": "Det fungerar ihop med din nuvarande kortterminal",
+      "look7": "Det är tydligt vad som händer när anslutningen bryts",
+      "look8": "Avgifterna är tydliga, även eventuell avgift på beställningar på plats",
+      "look9": "Du kan ladda ner dina försäljningssummor",
+      "faqTitle": "Frågor som foodtruckägare ställer",
+      "q1": "Behöver kunderna en app för att förbeställa?",
+      "a1": "Nej. Ett bra system fungerar i mobilens webbläsare via en länk eller QR-kod.",
+      "q2": "Kan jag ta emot förbeställningar utan att byta kortläsare?",
+      "a2": "Ja, om systemet fungerar ihop med din nuvarande kortterminal för betalningar på plats.",
+      "q3": "Vad händer om jag tappar täckningen ute på ett fält?",
+      "a3": "Det beror på systemet. Välj ett som kan pausa onlinebeställningar och ändå låter dig ta beställningar på plats offline.",
+      "closing": "HatchGrab samlar förbeställning online och kökshantering i ett system byggt för foodtrucks och mobila cateringföretag. Kunderna väljer när de vill hämta, och teamet ser onlinebeställningar och beställningar på plats på en köksskärm. Prova gratis, inget kort behövs.",
+      "linkText": "Så tar du emot förbeställningar online till din foodtruck"
     }
   }
 }

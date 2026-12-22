@@ -66,7 +66,9 @@
     "stopFuture": "停止之後的日期",
     "skipped": "已略過的日期（{count}）",
     "addBack": "加回這個日期",
-    "addedBack": "已加回 {date}"
+    "addedBack": "已加回 {date}",
+    "stopped": "已停止",
+    "endedSection": "已結束（{count}）"
   },
   "edit": {
     "title": "編輯之後的日期",

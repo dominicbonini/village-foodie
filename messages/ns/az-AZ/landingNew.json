@@ -7,7 +7,7 @@
     "pillOrdering": "Onlayn sifariş",
     "pillSlots": "Götürmə vaxtı",
     "pillKitchen": "Mətbəx nəzarəti",
-    "subtitle": "Müştərilər əvvəlcədən sifariş edir və götürmə vaxtını seçir, siz isə harada olursunuzsa olun, hər şeyə nəzarət edirsiniz.",
+    "subtitle": "Food truck-lar və küçə yeməyi satan səyyar kafelər üçün onlayn əvvəlcədən sifariş və özün götür; götürmə vaxtlarını mətbəxinizin imkanına görə məhdudlaşdırın.",
     "devicesLabel": "Müştəri telefonda Marqarita sifariş edir və sifariş mətbəx planşetində görünür.",
     "today": "Bu gün",
     "place": "Bazar meydanı",
@@ -73,7 +73,8 @@
     "whatsappText": "Siz ticarət yerinə gedərkən və ya manqalın başında olarkən WhatsApp-ınıza öz menyunuz və cədvəliniz əsasında cavab verilir.",
     "signalLost": "Siqnal yoxdur",
     "selected": "seçilib",
-    "full": "dolub"
+    "full": "dolub",
+    "allergens": "{count, plural, one {Hər yemək üçün # əsas allergeni qeyd edin ki, müştərilər sifarişdən əvvəl yoxlaya bilsin.} other {Hər yemək üçün # əsas allergeni qeyd edin ki, müştərilər sifarişdən əvvəl yoxlaya bilsin.}}"
   },
   "chalkboard": {
     "eyebrow": "60 SANİYƏDƏ ANİ ÇEVİRMƏ",

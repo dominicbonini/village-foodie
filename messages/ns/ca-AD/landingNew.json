@@ -7,7 +7,7 @@
     "pillOrdering": "Comandes en línia",
     "pillSlots": "Hores de recollida",
     "pillKitchen": "Control de la cuina",
-    "subtitle": "Els clients fan la comanda per endavant i trien l’hora de recollida, i tu ho tens tot sota control, siguis on siguis.",
+    "subtitle": "Comandes anticipades en línia i recollida per a food trucks i parades de menjar de carrer, amb hores de recollida que pots limitar al que pot cuinar la teva cuina.",
     "devicesLabel": "Un client demana una pizza margarita al mòbil i la comanda apareix a la tauleta de la cuina.",
     "today": "Avui",
     "place": "Plaça del Poble",
@@ -73,7 +73,8 @@
     "whatsappText": "El teu WhatsApp respon mentre condueixes cap a la parada o ets a la planxa, amb la teva carta i el teu calendari.",
     "signalLost": "Sense cobertura",
     "selected": "seleccionada",
-    "full": "plena"
+    "full": "plena",
+    "allergens": "{count, plural, one {Indica # al·lergen principal de cada plat, perquè els clients ho puguin comprovar abans de fer la comanda.} many {Indica els # al·lèrgens principals de cada plat, perquè els clients ho puguin comprovar abans de fer la comanda.} other {Indica els # al·lèrgens principals de cada plat, perquè els clients ho puguin comprovar abans de fer la comanda.}}"
   },
   "chalkboard": {
     "eyebrow": "DE LA FOTO A LA CARTA EN 60 SEGONS",

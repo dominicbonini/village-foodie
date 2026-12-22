@@ -392,5 +392,16 @@
       "label": "Perioadă de probă gratuită",
       "explain": "Timp în care folosiți sistemul gratuit înainte de a plăti."
     }
+  },
+  "about": {
+    "published": "HatchGrab publică această comparație și este inclus în ea. Verificăm prețurile și funcțiile concurenților după informațiile publicate de aceștia, cu link și data fiecărei verificări. Ați observat o greșeală? Scrieți-ne la <mail>{email}</mail> și o corectăm.",
+    "purpose": "Folosiți-o ca să alegeți sistemul potrivit pentru food truck-ul dumneavoastră, chiar și atunci când acesta nu este HatchGrab."
+  },
+  "changes": {
+    "title": "Modificări",
+    "price": "{date}: {tool} ({plan}) și-a schimbat prețul lunar de la {from} la {to}.",
+    "featureYes": "{date}: {tool} are acum „{feature}”.",
+    "featurePartial": "{date}: {tool} are acum parțial „{feature}”.",
+    "featureNo": "{date}: {tool} nu mai are „{feature}”."
   }
 }

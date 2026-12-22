@@ -56,7 +56,8 @@ const get = (o, k) => k.split('.').reduce((a, p) => (a == null ? a : a[p]), o)
   const html = live.html || ''
   t('the page renders for an anonymous visitor', !live.notFound && !!html)
   t('no "In short" (no .cmp-tldr, no heading)', !/cmp-tldr/.test(html) && !html.includes('Kurz gesagt'))
-  t('"Which suits your food truck?" comes straight under the title and checked-date line, before the table', /<\/h1><p class="cmp-byline">(?:(?!<\/p>)[\s\S])*<\/p><section aria-labelledby="suits" class="cmp-suits" data-suits="true">/.test(html) && html.indexOf('data-suits') < html.indexOf('data-table'))
+  // ⚠️ RE-PINNED (website-content-v3, 22 December 2026): C1 and C2 now sit between the checked-date line and "Which suits".
+  t('"Which suits your food truck?" comes straight under the title, the checked-date line and C1–C2, before the table', /<\/h1><p class="cmp-byline">(?:(?!<\/p>)[\s\S])*<\/p><p class="cmp-about" data-about="true">(?:(?!<\/p>)[\s\S])*<\/p><p class="cmp-about" data-purpose="true">(?:(?!<\/p>)[\s\S])*<\/p><section aria-labelledby="suits" class="cmp-suits" data-suits="true">/.test(html) && html.indexOf('data-suits') < html.indexOf('data-table'))
   const table = /<table[^>]*data-table[\s\S]*?<\/table>/.exec(html)?.[0] ?? ''
   t('the table keeps its caption and th scope (col for products, row for features)', /<caption>/.test(table) && /<th scope="col"/.test(table) && /<th scope="row"/.test(table))
   const tds = table.match(/<td[\s\S]*?<\/td>/g) || []

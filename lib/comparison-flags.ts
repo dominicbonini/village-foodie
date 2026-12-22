@@ -95,6 +95,8 @@ export function comparisonBlockedOnHost(host: string, pathname: string): boolean
 export function comparisonAddressOf(pathname: string): { code: string; section: string; slug: string; format: 'html' | 'md' | 'json' } | null {
   const m = /^\/([a-z]{2})\/([a-z0-9-]+)\/([a-z0-9-]+?)(?:\.(md|json))?$/.exec(pathname)
   const code = m && countryOfSegment(m[1])
-  if (!m || !code || m[2] === 'features' || m[2] === 'compare') return null
+  // website-content-v3 (22 December 2026): /<c>/guides/<slug> is a guide (lib/guides.ts), never a comparison address — without this the
+  // proxy would mark every guide noindex / no-store wherever the country's comparison page is not live.
+  if (!m || !code || m[2] === 'features' || m[2] === 'compare' || m[2] === 'guides') return null
   return { code, section: m[2], slug: m[3], format: (m[4] as 'md' | 'json' | undefined) ?? 'html' }
 }

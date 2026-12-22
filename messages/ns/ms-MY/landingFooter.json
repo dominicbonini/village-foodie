@@ -9,7 +9,8 @@
   "columns": {
     "product": "Produk",
     "company": "Syarikat",
-    "legal": "Perundangan"
+    "legal": "Perundangan",
+    "resources": "Sumber"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "Daripada pasukan di sebalik <b>Village Foodie</b>",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Muat turun di App Store",
     "googlePlayLink": "Dapatkan HatchGrab di Google Play",
     "googlePlayAlt": "Dapatkannya di Google Play"
-  }
+  },
+  "preOrderSystem": "Sistem pre-order",
+  "onlineOrdering": "Pesanan dalam talian",
+  "kds": "Skrin dapur (KDS)",
+  "productInfo": "Maklumat produk",
+  "guides": "Panduan"
 }

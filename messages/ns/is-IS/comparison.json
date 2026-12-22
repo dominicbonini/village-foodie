@@ -392,5 +392,16 @@
       "label": "Ókeypis prufa",
       "explain": "Tími til að nota kerfið ókeypis áður en greitt er."
     }
+  },
+  "about": {
+    "published": "HatchGrab gefur út þennan samanburð og er sjálft hluti af honum. Við berum verð og eiginleika samkeppnisaðila saman við upplýsingarnar sem þeir hafa birt, með tengli og dagsetningu hverrar athugunar. Fannstu villu? Sendu tölvupóst á <mail>{email}</mail> og við leiðréttum hana.",
+    "purpose": "Notaðu hann til að velja rétta kerfið fyrir vagninn þinn, líka þegar það er ekki HatchGrab."
+  },
+  "changes": {
+    "title": "Breytingar",
+    "price": "{date}: {tool} ({plan}) breytti mánaðarverðinu úr {from} í {to}.",
+    "featureYes": "{date}: {tool} býður nú upp á „{feature}“.",
+    "featurePartial": "{date}: {tool} býður nú að hluta upp á „{feature}“.",
+    "featureNo": "{date}: {tool} býður ekki lengur upp á „{feature}“."
   }
 }

@@ -7,7 +7,7 @@
     "pillOrdering": "Comenzi online",
     "pillSlots": "Ore de ridicare",
     "pillKitchen": "Control în bucătărie",
-    "subtitle": "Clienții comandă în avans și aleg ora de ridicare, iar dumneavoastră păstrați controlul — oriunde v-ați afla.",
+    "subtitle": "Precomenzi online și ridicare personală pentru food truck-uri și rulote de street food, cu ore de ridicare pe care le limitați la cât poate găti bucătăria.",
     "devicesLabel": "Un client comandă o Margherita pe telefon, iar comanda apare pe tableta din bucătărie.",
     "today": "Azi",
     "place": "Piața Mare",
@@ -73,7 +73,8 @@
     "whatsappText": "Mesajele de pe WhatsApp primesc răspuns în timp ce conduceți spre locație sau stați la grătar, pe baza propriului meniu și program.",
     "signalLost": "Fără semnal",
     "selected": "selectată",
-    "full": "ocupată"
+    "full": "ocupată",
+    "allergens": "{count, plural, one {Înregistrați # alergen major pentru fiecare preparat, ca clienții să verifice înainte să comande.} few {Înregistrați cei # alergeni majori pentru fiecare preparat, ca clienții să verifice înainte să comande.} other {Înregistrați cei # de alergeni majori pentru fiecare preparat, ca clienții să verifice înainte să comande.}}"
   },
   "chalkboard": {
     "eyebrow": "CONVERSIE INSTANT ÎN 60 DE SECUNDE",

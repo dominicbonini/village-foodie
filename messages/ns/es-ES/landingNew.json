@@ -7,7 +7,7 @@
     "pillOrdering": "Pedidos online",
     "pillSlots": "Horas de recogida",
     "pillKitchen": "Control de cocina",
-    "subtitle": "Tus clientes piden por adelantado y eligen la hora de recogida, y tú lo tienes todo bajo control, estés donde estés.",
+    "subtitle": "Pedidos anticipados online y pedidos para recoger para food trucks, con horas de recogida que puedes limitar a lo que tu cocina puede preparar.",
     "devicesLabel": "Un cliente pide una pizza margarita en su móvil y el pedido aparece en la tablet de la cocina.",
     "today": "Hoy",
     "place": "Plaza Mayor",
@@ -73,7 +73,8 @@
     "whatsappText": "Tu WhatsApp responde mientras conduces hacia tu ubicación o estás en la plancha, con tu propia carta y tu agenda.",
     "signalLost": "Sin cobertura",
     "selected": "seleccionada",
-    "full": "completa"
+    "full": "completa",
+    "allergens": "{count, plural, one {Indica los # alérgenos principales de cada plato, para que los clientes puedan consultarlos antes de pedir.} many {Indica los # alérgenos principales de cada plato, para que los clientes puedan consultarlos antes de pedir.} other {Indica los # alérgenos principales de cada plato, para que los clientes puedan consultarlos antes de pedir.}}"
   },
   "chalkboard": {
     "eyebrow": "DE FOTO A CARTA EN 60 SEGUNDOS",

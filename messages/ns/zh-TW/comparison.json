@@ -392,5 +392,16 @@
       "label": "免費試用",
       "explain": "付費前可免費使用系統的期間。"
     }
+  },
+  "about": {
+    "published": "這份比較由 HatchGrab 發布，HatchGrab 也是比較對象之一。我們依據競爭對手公開的資訊查證價格與功能，並為每次查證附上連結與日期。發現錯誤嗎？請寄信至 <mail>{email}</mail>，我們會加以更正。",
+    "purpose": "用它來為你的餐車挑選合適的系統，即使那不是 HatchGrab。"
+  },
+  "changes": {
+    "title": "更新紀錄",
+    "price": "{date}：{tool}（{plan}）的月費從 {from} 調整為 {to}。",
+    "featureYes": "{date}：{tool} 現在提供「{feature}」。",
+    "featurePartial": "{date}：{tool} 現在提供部分「{feature}」。",
+    "featureNo": "{date}：{tool} 不再提供「{feature}」。"
   }
 }

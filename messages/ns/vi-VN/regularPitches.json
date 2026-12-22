@@ -66,7 +66,9 @@
     "stopFuture": "Dừng các ngày sắp tới",
     "skipped": "Ngày đã bỏ qua ({count})",
     "addBack": "Thêm lại ngày này",
-    "addedBack": "Đã thêm lại {date}"
+    "addedBack": "Đã thêm lại {date}",
+    "stopped": "Đã dừng",
+    "endedSection": "Đã kết thúc ({count})"
   },
   "edit": {
     "title": "Sửa các ngày sắp tới",

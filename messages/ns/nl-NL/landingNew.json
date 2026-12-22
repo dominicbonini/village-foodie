@@ -7,7 +7,7 @@
     "pillOrdering": "Online bestellen",
     "pillSlots": "Afhaaltijden",
     "pillKitchen": "Grip op je keuken",
-    "subtitle": "Laat klanten vooraf bestellen en een afhaaltijd kiezen, en houd zelf de touwtjes in handen — waar je ook staat.",
+    "subtitle": "Online vooraf bestellen en afhalen voor foodtrucks en streetfoodwagens, met afhaaltijden die je kunt beperken tot wat je keuken aankan.",
     "devicesLabel": "Een klant bestelt een margherita op zijn telefoon en die verschijnt op de tablet in de keuken.",
     "today": "Vandaag",
     "place": "Marktplein",
@@ -73,7 +73,8 @@
     "whatsappText": "Je WhatsApp wordt beantwoord terwijl jij naar je standplaats rijdt of achter de grill staat, op basis van je eigen menukaart en planning.",
     "signalLost": "Geen bereik",
     "selected": "geselecteerd",
-    "full": "vol"
+    "full": "vol",
+    "allergens": "{count, plural, one {Leg per gerecht de # belangrijkste allergenen vast, zodat klanten ze kunnen checken voordat ze bestellen.} other {Leg per gerecht de # belangrijkste allergenen vast, zodat klanten ze kunnen checken voordat ze bestellen.}}"
   },
   "chalkboard": {
     "eyebrow": "DIRECT OMGEZET IN 60 SECONDEN",

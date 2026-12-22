@@ -415,5 +415,16 @@
       "label": "Free trial",
       "explain": "Time to use the system for free before paying."
     }
+  },
+  "about": {
+    "published": "HatchGrab publishes this comparison and is included in it. We check competitor prices and features against their published information, with a link and the date of each check. Spotted a mistake? Email <mail>{email}</mail> and we’ll correct it.",
+    "purpose": "Use it to choose the right system for your truck, even when that isn’t HatchGrab."
+  },
+  "changes": {
+    "title": "Changes",
+    "price": "{date}: {tool} ({plan}) changed its monthly price from {from} to {to}.",
+    "featureYes": "{date}: {tool} now has “{feature}”.",
+    "featurePartial": "{date}: {tool} now has “{feature}” in part.",
+    "featureNo": "{date}: {tool} no longer has “{feature}”."
   }
 }

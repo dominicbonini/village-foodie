@@ -392,5 +392,16 @@
       "label": "ነፃ ሙከራ",
       "explain": "ከመክፈልዎ በፊት ስርዓቱን በነፃ የሚጠቀሙበት ጊዜ።"
     }
+  },
+  "about": {
+    "published": "ይህን ንጽጽር የሚያወጣው HatchGrab ነው፤ HatchGrab ራሱም በንጽጽሩ ውስጥ ተካትቷል። የተወዳዳሪዎችን ዋጋና ባህሪያት ራሳቸው ካወጡት መረጃ ጋር እናረጋግጣለን፤ የእያንዳንዱን ማረጋገጫ ሊንክና ቀን እናሳያለን። ስህተት አግኝተዋል? ወደ <mail>{email}</mail> ኢሜይል ይላኩልን፤ እናስተካክለዋለን።",
+    "purpose": "ለምግብ መኪናዎ ትክክለኛውን ስርዓት ለመምረጥ ይጠቀሙበት፤ ያ ስርዓት HatchGrab ባይሆንም እንኳ።"
+  },
+  "changes": {
+    "title": "ለውጦች",
+    "price": "{date}፦ {tool} ({plan}) ወርሃዊ ዋጋውን ከ{from} ወደ {to} ቀይሯል።",
+    "featureYes": "{date}፦ {tool} አሁን “{feature}” አለው።",
+    "featurePartial": "{date}፦ {tool} አሁን “{feature}” በከፊል አለው።",
+    "featureNo": "{date}፦ {tool} ከአሁን በኋላ “{feature}” የለውም።"
   }
 }

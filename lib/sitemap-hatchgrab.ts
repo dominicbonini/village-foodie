@@ -20,6 +20,8 @@ import { HATCHGRAB_ORIGIN, MARKETING_COUNTRY, countryPagePath, routableCountries
 import { MARKETING_COPY_UPDATED } from '@/lib/marketing-meta'
 import { PRODUCT_INFO_UPDATED } from '@/lib/seo-meta'   // seo-wording
 import { SOLUTION_PAGES, SOLUTION_PAGES_UPDATED } from '@/lib/solution-pages'   // seo-wording-2
+import { GUIDE_PAGES, GUIDES_UPDATED } from '@/lib/guides'   // website-content-v3
+import { TSE_COUNTRY, TSE_PATH, TSE_PAGE_UPDATED } from '@/lib/tse-page'   // website-content-v3
 import { PRIVACY_PATH, TERMS_PATH, COUNTRY_TERMS_PATH, PRIVACY_UPDATED, TERMS_UPDATED, COUNTRY_TERMS_UPDATED, legalUpdatedDate } from '@/lib/legal'
 import { ABOUT_PATH, ABOUT_UPDATED } from '@/lib/about'
 import { MARKETING_TAGS } from '@/lib/marketing-tags'
@@ -133,6 +135,9 @@ async function buildHatchgrabSitemap(reads: SitemapReads = STRICT): Promise<Site
       { url: HATCHGRAB_ORIGIN + countryPagePath(code, 'product-information'), lastModified: productAt, changeFrequency: 'monthly', priority: 0.6 },
       // seo-wording-2 (22 December 2026): + the three search pages — the same data, so the same rule, with their own words' date.
       ...SOLUTION_PAGES.map((p): SitemapEntry => ({ url: HATCHGRAB_ORIGIN + countryPagePath(code, p), lastModified: solutionAt, changeFrequency: 'monthly', priority: 0.7 })),
+      // website-content-v3 (22 December 2026): + the guide (its own words only, so its own date) and, in Germany, the TSE page.
+      ...GUIDE_PAGES.map((p): SitemapEntry => ({ url: HATCHGRAB_ORIGIN + countryPagePath(code, p), lastModified: new Date(GUIDES_UPDATED).toISOString(), changeFrequency: 'monthly', priority: 0.6 })),
+      ...(code === TSE_COUNTRY ? [{ url: HATCHGRAB_ORIGIN + TSE_PATH, lastModified: new Date(TSE_PAGE_UPDATED).toISOString(), changeFrequency: 'monthly', priority: 0.6 } satisfies SitemapEntry] : []),
     ]
   })
   // faq-4: each country's FAQ page — ONLY where it has a question to show; lastmod = the newest publish or translation time it shows.

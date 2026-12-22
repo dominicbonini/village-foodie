@@ -392,5 +392,16 @@
       "label": "Teste grátis",
       "explain": "Um período para usar o sistema de graça antes de pagar."
     }
+  },
+  "about": {
+    "published": "O HatchGrab publica este comparativo e faz parte dele. Conferimos os preços e recursos dos concorrentes com base nas informações que eles publicam, com o link e a data de cada verificação. Encontrou um erro? Mande um e-mail para <mail>{email}</mail> e a gente corrige.",
+    "purpose": "Use este comparativo para escolher o sistema certo para o seu food truck, mesmo que não seja o HatchGrab."
+  },
+  "changes": {
+    "title": "Alterações",
+    "price": "{date}: {tool} ({plan}) mudou o preço mensal de {from} para {to}.",
+    "featureYes": "{date}: {tool} agora tem “{feature}”.",
+    "featurePartial": "{date}: {tool} agora tem “{feature}” em parte.",
+    "featureNo": "{date}: {tool} não tem mais “{feature}”."
   }
 }

@@ -9,7 +9,8 @@
   "columns": {
     "product": "Bidhaa",
     "company": "Kampuni",
-    "legal": "Kisheria"
+    "legal": "Kisheria",
+    "resources": "Rasilimali"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "Kutoka kwa watu walio nyuma ya <b>Village Foodie</b>",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Pakua kwenye App Store",
     "googlePlayLink": "Pata HatchGrab kwenye Google Play",
     "googlePlayAlt": "Ipate kwenye Google Play"
-  }
+  },
+  "preOrderSystem": "Mfumo wa oda za mapema",
+  "onlineOrdering": "Oda mtandaoni",
+  "kds": "Skrini ya jikoni (KDS)",
+  "productInfo": "Taarifa za bidhaa",
+  "guides": "Miongozo"
 }

@@ -7,7 +7,7 @@
     "pillOrdering": "Online rendelés",
     "pillSlots": "Átvételi idősávok",
     "pillKitchen": "Konyhai irányítás",
-    "subtitle": "Vásárlói előre rendelhetnek és átvételi időt választhatnak, Ön pedig mindent kézben tarthat — bárhol is legyen.",
+    "subtitle": "Online előrendelés és személyes átvétel food truckoknak és street food büféknek, olyan átvételi időkkel, amelyeket a konyhai kapacitásához igazíthat.",
     "devicesLabel": "Egy vásárló a telefonján rendel egy Margheritát, és a rendelés megjelenik a konyhai tableten.",
     "today": "Ma",
     "place": "Piac tér",
@@ -73,7 +73,8 @@
     "whatsappText": "A WhatsAppon érkező kérdésekre akkor is születik válasz, amikor Ön éppen a helyszínre vezet vagy a grill mellett áll — a saját étlapja és menetrendje alapján.",
     "signalLost": "Nincs térerő",
     "selected": "kiválasztva",
-    "full": "betelt"
+    "full": "betelt",
+    "allergens": "{count, plural, one {Rögzítse ételenként mind a # fő allergént, hogy a vásárlók rendelés előtt ellenőrizhessék.} other {Rögzítse ételenként mind a # fő allergént, hogy a vásárlók rendelés előtt ellenőrizhessék.}}"
   },
   "chalkboard": {
     "eyebrow": "AZONNALI ÁTALAKÍTÁS 60 MÁSODPERC ALATT",

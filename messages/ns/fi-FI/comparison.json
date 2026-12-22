@@ -392,5 +392,16 @@
       "label": "Ilmainen kokeilujakso",
       "explain": "Aika käyttää järjestelmää ilmaiseksi ennen maksamista."
     }
+  },
+  "about": {
+    "published": "HatchGrab julkaisee tämän vertailun ja on itse mukana siinä. Tarkistamme kilpailijoiden hinnat ja ominaisuudet niiden julkaisemista tiedoista, ja jokaisen tarkistuksen kohdalla on linkki ja päivämäärä. Huomasitko virheen? Lähetä sähköpostia osoitteeseen <mail>{email}</mail>, niin korjaamme sen.",
+    "purpose": "Käytä vertailua löytääksesi ruokarekallesi sopivan järjestelmän, vaikka se ei olisikaan HatchGrab."
+  },
+  "changes": {
+    "title": "Muutokset",
+    "price": "{date}: {tool} ({plan}) muutti kuukausihintaa: aiemmin {from}, nyt {to}.",
+    "featureYes": "{date}: {tool} tarjoaa nyt ominaisuuden ”{feature}”.",
+    "featurePartial": "{date}: {tool} tarjoaa nyt osittain ominaisuuden ”{feature}”.",
+    "featureNo": "{date}: {tool} ei enää tarjoa ominaisuutta ”{feature}”."
   }
 }

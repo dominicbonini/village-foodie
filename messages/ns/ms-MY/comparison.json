@@ -392,5 +392,16 @@
       "label": "Percubaan percuma",
       "explain": "Tempoh untuk menggunakan sistem secara percuma sebelum membayar."
     }
+  },
+  "about": {
+    "published": "HatchGrab menerbitkan perbandingan ini dan turut disenaraikan di dalamnya. Kami menyemak harga dan ciri pesaing berdasarkan maklumat yang mereka terbitkan, dengan pautan dan tarikh setiap semakan. Jumpa kesilapan? E-mel <mail>{email}</mail> dan kami akan membetulkannya.",
+    "purpose": "Gunakannya untuk memilih sistem yang sesuai untuk trak anda, walaupun sistem itu bukan HatchGrab."
+  },
+  "changes": {
+    "title": "Perubahan",
+    "price": "{date}: {tool} ({plan}) menukar harga bulanannya daripada {from} kepada {to}.",
+    "featureYes": "{date}: {tool} kini mempunyai “{feature}”.",
+    "featurePartial": "{date}: {tool} kini mempunyai “{feature}” sebahagiannya.",
+    "featureNo": "{date}: {tool} tidak lagi mempunyai “{feature}”."
   }
 }

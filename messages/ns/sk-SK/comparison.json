@@ -392,5 +392,16 @@
       "label": "Skúšobné obdobie zadarmo",
       "explain": "Čas, keď môžete systém používať zadarmo, kým začnete platiť."
     }
+  },
+  "about": {
+    "published": "HatchGrab toto porovnanie zverejňuje a sám je jeho súčasťou. Ceny a funkcie konkurencie overujeme podľa informácií, ktoré sami zverejňujú, a pri každom overení uvádzame odkaz a dátum. Našli ste chybu? Napíšte na <mail>{email}</mail> a opravíme ju.",
+    "purpose": "Použite ho na výber správneho systému pre svoj food truck, aj keď to nebude HatchGrab."
+  },
+  "changes": {
+    "title": "Zmeny",
+    "price": "{date}: {tool} ({plan}) – mesačná cena sa zmenila z {from} na {to}.",
+    "featureYes": "{date}: {tool} odteraz ponúka „{feature}“.",
+    "featurePartial": "{date}: {tool} odteraz ponúka „{feature}“ čiastočne.",
+    "featureNo": "{date}: {tool} už neponúka „{feature}“."
   }
 }

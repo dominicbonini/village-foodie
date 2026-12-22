@@ -392,5 +392,16 @@
       "label": "Bepul sinov muddati",
       "explain": "Toʻlashdan oldin tizimdan bepul foydalanish vaqti."
     }
+  },
+  "about": {
+    "published": "HatchGrab bu solishtirishni nashr etadi va oʻzi ham unga kiritilgan. Raqobatchilarning narxlari va imkoniyatlarini ular eʼlon qilgan maʼlumotlar bilan solishtirib tekshiramiz hamda har bir tekshiruvning havolasi va sanasini koʻrsatamiz. Xato topdingizmi? <mail>{email}</mail> manziliga yozing, biz uni tuzatamiz.",
+    "purpose": "Undan fudtrakingiz uchun toʻgʻri tizimni tanlashda foydalaning, hatto u HatchGrab boʻlmasa ham."
+  },
+  "changes": {
+    "title": "Oʻzgarishlar",
+    "price": "{date}: {tool} ({plan}) oylik narxini {from} oʻrniga {to} qilib oʻzgartirdi.",
+    "featureYes": "{date}: {tool} tizimida endi “{feature}” bor.",
+    "featurePartial": "{date}: {tool} tizimida endi “{feature}” qisman bor.",
+    "featureNo": "{date}: {tool} tizimida endi “{feature}” yoʻq."
   }
 }

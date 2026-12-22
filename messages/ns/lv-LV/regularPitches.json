@@ -66,7 +66,9 @@
     "stopFuture": "Pārtraukt nākamos datumus",
     "skipped": "Izlaistie datumi ({count})",
     "addBack": "Atjaunot šo datumu",
-    "addedBack": "{date} atjaunots"
+    "addedBack": "{date} atjaunots",
+    "stopped": "Apturēta",
+    "endedSection": "Beigušās ({count})"
   },
   "edit": {
     "title": "Rediģēt nākamos datumus",

@@ -35,6 +35,15 @@ import { StickyTableHead } from '@/components/StickyTableHead'   // compare-ux-1
 import '../../../(site)/landing/landing.css'
 import './comparison.css'
 import { hatchgrabShareCard } from '@/lib/brand'
+// website-content-v3 (22 December 2026, docs/website-content-v3-report.md): C1 (who publishes it, the country's own address), C2 (what it is for),
+// C3 (the "Changes" list, from the comparison data's own version history) and, in Germany, the link to /de/tse-kasse-foodtruck.
+import { comparisonChanges, changeDate } from '@/lib/comparison-changes'
+import { comparisonVersions } from '@/lib/comparison-changes-server'
+import { countryEmail } from '@/lib/contact-address'
+import { readMailAliases } from '@/lib/contact-address-server'
+import { formatAmount } from '@/lib/money-format'
+import { planMoneyFormatOf } from '@/lib/country-settings-types'
+import { TseLink } from '@/components/public/TseLink'
 
 // ── compare-cache-1 (Dominic, 27 November 2026; docs/compare-cache-1-report.md): CACHED FOR 30 DAYS, REFRESHED ON DEMAND ──────────
 // No longer force-dynamic. Each country's page renders on its first visit (no page is built ahead) and is then kept for 30 days, unless
@@ -109,6 +118,20 @@ export default async function ComparisonPage({ params, searchParams }: { params:
   const visitor = await resolveCountryAddress(p.country, 'landing')
   const graph = comparisonGraph(v, input, t)
   const live = flags.status === 'live'
+  // C1: the country's own HatchGrab address (its language's alias when that inbox exists, else hello@) — lib/contact-address.ts, as the FAQ.
+  const email = countryEmail(settings.locale, await readMailAliases().catch(e => { console.error('[comparison] mail aliases:', e instanceof Error ? e.message : e); return [] }))
+  // C3: what the public columns and rows show, nothing else (an admin's full view lists the same as the public one).
+  const publicCols = v.columns.filter(c => !c.us && (c.verified || c.autoVerified))
+  const versions = await comparisonVersions(settings.countryCode, publicCols.map(c => c.key))
+  const changes = comparisonChanges({ countryCode: settings.countryCode, ...versions, competitors: new Set(publicCols.map(c => c.key)), features: new Set(v.rows.map(r => r.key)) })
+  const nameOf = new Map(publicCols.map(c => [c.key, c.name]))
+  const labelOf = new Map(v.rows.map(r => [r.key, r.label]))
+  const money = planMoneyFormatOf(settings)
+  const changeLine = (c: (typeof changes)[number]) => {
+    const date = changeDate(c.date, settings.locale), tool = nameOf.get(c.competitorId) ?? c.competitorId
+    if (c.kind === 'price') return t('changes.price', { date, tool, plan: c.plan ?? '', from: formatAmount(c.from ?? 0, { ...money, currency: c.currency ?? '' }), to: formatAmount(c.to ?? 0, { ...money, currency: c.currency ?? '' }) })
+    return t(`changes.${c.kind}`, { date, tool, feature: labelOf.get(c.featureKey ?? '') ?? c.featureKey ?? '' })
+  }
   const badge = <span className="cmp-badge">{t('admin.unverified')}</span>
   // ── compare-ux-1 (8 November 2026): each cell is ONE short verdict from one word set — "✓ Yes", "◐ Partly", "✗ No", "Not listed",
   // "—" (doesn't say), "Doesn't apply" (that kind of service, e.g. a market, has no such feature; 9 November 2026); a plan price or fee
@@ -207,6 +230,9 @@ export default async function ComparisonPage({ params, searchParams }: { params:
             {/* 2 · h1 and byline */}
             <h1>{t('h1')}</h1>
             <p className="cmp-byline">{rich.rich('byline', { date: v.checkedLabel, link: (c: React.ReactNode) => <a href="#methodik">{c}</a> })}</p>
+            {/* website-content-v3 C1 + C2 */}
+            <p className="cmp-about" data-about>{rich.rich('about.published', { email, mail: (c: React.ReactNode) => <a href={`mailto:${email}`}>{c}</a> })}</p>
+            <p className="cmp-about" data-purpose>{t('about.purpose')}</p>
 
             {/* 3 · compare-ux-1: "Which suits your food truck?" is the page's short direct answer, directly under the title (the "In short"
                 section is gone). Questions and answers generated from checked data only (lib/comparison-suits.ts): question, short
@@ -324,6 +350,9 @@ export default async function ComparisonPage({ params, searchParams }: { params:
               <FaqDetails items={v.faq} className="cmp-faq" />
             </section>
 
+            {/* website-content-v3: the German page on TSE and the till (Germany only; nothing elsewhere) */}
+            <TseLink code={settings.countryCode} />
+
             {/* 8 · method */}
             <section id="methodik" aria-labelledby="methodik-h">
               <h2 id="methodik-h">{t('method.title')}</h2>
@@ -342,6 +371,15 @@ export default async function ComparisonPage({ params, searchParams }: { params:
                 json: (c: React.ReactNode) => <a href={new URL(input.urls.json).pathname + (v.publicView ? '' : '?view=admin')} type="application/json">{c}</a>,
               })}</p>
             </section>
+
+            {/* website-content-v3 C3: "Changes" — built from the comparison data's own history (lib/comparison-changes.ts), newest first;
+                no section when there is nothing to list. */}
+            {changes.length > 0 && (
+              <section aria-labelledby="changes-h" data-changes>
+                <h2 id="changes-h">{t('changes.title')}</h2>
+                <ul className="cmp-changes">{changes.map((c, i) => <li key={i}>{changeLine(c)}</li>)}</ul>
+              </section>
+            )}
 
             {/* 9 · CTA — the trial from the plans; "no card" and "cancel monthly" as the terms and signup say (STEP 0d). */}
             <section className="cmp-cta" aria-labelledby="cta">

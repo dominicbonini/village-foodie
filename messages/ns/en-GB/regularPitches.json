@@ -66,7 +66,9 @@
     "stopFuture": "Stop future dates",
     "skipped": "Skipped dates ({count})",
     "addBack": "Add this date back",
-    "addedBack": "{date} added back"
+    "addedBack": "{date} added back",
+    "stopped": "Stopped",
+    "endedSection": "Ended ({count})"
   },
   "edit": {
     "title": "Edit future dates",

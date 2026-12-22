@@ -66,7 +66,9 @@
     "stopFuture": "Алдағы күндерді тоқтату",
     "skipped": "Өткізілген күндер ({count})",
     "addBack": "Бұл күнді қайтару",
-    "addedBack": "{date} қайтарылды"
+    "addedBack": "{date} қайтарылды",
+    "stopped": "Тоқтатылды",
+    "endedSection": "Аяқталғандар ({count})"
   },
   "edit": {
     "title": "Алдағы күндерді өзгерту",

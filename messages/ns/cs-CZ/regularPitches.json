@@ -66,7 +66,9 @@
     "stopFuture": "Ukončit budoucí data",
     "skipped": "Vynechaná data ({count})",
     "addBack": "Vrátit toto datum",
-    "addedBack": "{date} vráceno zpět"
+    "addedBack": "{date} vráceno zpět",
+    "stopped": "Ukončeno",
+    "endedSection": "Skončená ({count})"
   },
   "edit": {
     "title": "Upravit budoucí data",

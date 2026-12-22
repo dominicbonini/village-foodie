@@ -66,7 +66,9 @@
     "stopFuture": "Ndalo datat e ardhshme",
     "skipped": "Data të kapërcyera ({count})",
     "addBack": "Ktheje këtë datë",
-    "addedBack": "{date} u rikthye"
+    "addedBack": "{date} u rikthye",
+    "stopped": "Ndalur",
+    "endedSection": "Përfunduar ({count})"
   },
   "edit": {
     "title": "Ndrysho datat e ardhshme",

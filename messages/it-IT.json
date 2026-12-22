@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Prodotto",
       "company": "Azienda",
-      "legal": "Note legali"
+      "legal": "Note legali",
+      "resources": "Risorse"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "Dal team di <b>Village Foodie</b>",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Scarica su App Store",
       "googlePlayLink": "Scarica HatchGrab su Google Play",
       "googlePlayAlt": "Disponibile su Google Play"
-    }
+    },
+    "preOrderSystem": "Preordini",
+    "onlineOrdering": "Ordini online",
+    "kds": "Monitor cucina (KDS)",
+    "productInfo": "Info prodotto",
+    "guides": "Guide"
   },
   "contactPage": {
     "meta": {
@@ -7130,6 +7136,17 @@
         "label": "Prova gratuita",
         "explain": "Un periodo per usare il sistema gratis prima di pagare."
       }
+    },
+    "about": {
+      "published": "HatchGrab pubblica questo confronto ed è tra i sistemi confrontati. Verifichiamo prezzi e funzionalità dei concorrenti in base alle informazioni che pubblicano, con un link e la data di ogni verifica. Hai trovato un errore? Scrivi a <mail>{email}</mail> e lo correggeremo.",
+      "purpose": "Usalo per scegliere il sistema giusto per il tuo food truck, anche quando non è HatchGrab."
+    },
+    "changes": {
+      "title": "Modifiche",
+      "price": "{date}: {tool} ({plan}) ha cambiato il prezzo mensile da {from} a {to}.",
+      "featureYes": "{date}: {tool} ora offre «{feature}».",
+      "featurePartial": "{date}: {tool} ora offre «{feature}» in parte.",
+      "featureNo": "{date}: {tool} non offre più «{feature}»."
     }
   },
   "comparisonSuits": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Ordini online",
       "pillSlots": "Orari di ritiro",
       "pillKitchen": "Controllo cucina",
-      "subtitle": "I clienti ordinano in anticipo e scelgono l’orario di ritiro, e tu mantieni il controllo, ovunque tu sia.",
+      "subtitle": "Preordini online e click and collect per food truck e street food, con orari di ritiro che puoi limitare a quello che la tua cucina riesce a preparare.",
       "devicesLabel": "Un cliente ordina una Margherita dal telefono e l’ordine compare sul tablet della cucina.",
       "today": "Oggi",
       "place": "Piazza del Mercato",
@@ -7808,7 +7825,8 @@
       "whatsappText": "Il tuo WhatsApp risponde mentre guidi verso la postazione o sei alla piastra, usando il tuo menu e il tuo calendario.",
       "signalLost": "Segnale perso",
       "selected": "selezionato",
-      "full": "pieno"
+      "full": "pieno",
+      "allergens": "{count, plural, one {Indica i # allergeni principali di ogni piatto, così i clienti possono controllarli prima di ordinare.} many {Indica i # allergeni principali di ogni piatto, così i clienti possono controllarli prima di ordinare.} other {Indica i # allergeni principali di ogni piatto, così i clienti possono controllarli prima di ordinare.}}"
     },
     "chalkboard": {
       "eyebrow": "CONVERSIONE ISTANTANEA IN 60 SECONDI",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Interrompi le date future",
       "skipped": "Date saltate ({count})",
       "addBack": "Ripristina questa data",
-      "addedBack": "{date} ripristinata"
+      "addedBack": "{date} ripristinata",
+      "stopped": "Interrotta",
+      "endedSection": "Terminate ({count})"
     },
     "edit": {
       "title": "Modifica le date future",
@@ -8395,6 +8415,51 @@
       "stopping": "Interruzione…",
       "done": "{count, plural, =0 {Nessuna data eliminata.} one {# data eliminata.} other {# date eliminate.}}",
       "kept": "{date} ha {count, plural, one {# ordine} other {# ordini}}, quindi resta. Annullala singolarmente se non ci sarai. I suoi clienti vengono avvisati."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Preordini online per food truck: guida pratica | HatchGrab",
+      "description": "Guida pratica ai preordini per food truck: orari di ritiro, limiti della cucina, scorte, ordini al banco e segnale debole, senza app per i clienti.",
+      "h1": "Come ricevere preordini online per il tuo food truck",
+      "intro": "Con i preordini, i clienti del tuo food truck ordinano online prima di arrivare e scelgono quando ritirare. Se gestiti bene, distribuiscono i picchi di lavoro, accorciano la fila e ti dicono cosa preparare prima che inizi il servizio.",
+      "defQ": "Che cos’è un sistema di preordini per food truck?",
+      "defA": "Un sistema di preordini per food truck permette ai clienti di ordinare online prima di arrivare al food truck e di scegliere un orario di ritiro. Il food truck vede l’ordine su un monitor cucina e lo prepara per il ritiro. Alcuni sistemi permettono anche ai clienti di pagare online, limitano gli ordini per orario di ritiro e segnano gli articoli come esauriti quando finiscono le scorte.",
+      "s1Title": "1. Dai ai clienti un solo posto dove ordinare",
+      "s1": "Usa un solo link per ordinare e condividilo ovunque: nei tuoi post e nella bio sui social, sul tuo sito, nei gruppi locali il giorno in cui sei in postazione e con un QR code sul food truck. I clienti aprono il link sul telefono, scelgono cosa mangiare e un orario di ritiro, e pagano online o al food truck, a seconda di cosa offri. Non dovrebbero dover scaricare un’app, perché la maggior parte non lo farà.",
+      "s2Title": "2. Offri orari di ritiro, non «il prima possibile»",
+      "s2": "Lascia che i clienti scelgano un orario di ritiro. Distanzia gli orari in base a cosa servi: ogni 5 minuti per il caffè, ogni 10 o 15 per pizze o hamburger.",
+      "s3Title": "3. Limita gli ordini a quello che la tua cucina riesce a preparare",
+      "s3": "Se nei momenti di punta la cucina va in affanno, limita quanti ordini i clienti possono prenotare per ogni orario di ritiro. Per esempio, in una fascia di 10 minuti accetta solo le pizze che il tuo forno riesce a cuocere. Adatta i limiti al tuo menu e alla tua attrezzatura.",
+      "s4Title": "4. Tieni aggiornate le scorte",
+      "s4": "Se porti 60 hamburger, inserisci 60 così i clienti non possono ordinarne più di quanti ne hai. Quando la quantità di un articolo arriva a zero, dovrebbe risultare esaurito in automatico, online e al banco.",
+      "s5Title": "5. Gestisci insieme preordini e ordini al banco",
+      "s5": "Preordini e ordini al banco escono dalla stessa cucina. Scegli un sistema che li mostri entrambi su un unico monitor cucina, così il tuo team vede tutto quello che c’è da preparare e gli ordini al banco non fanno aspettare chi ha preordinato. Non ti serve un’attrezzatura speciale: bastano un browser, un iPad o un tablet Android.",
+      "s6Title": "6. Decidi come pagano i clienti",
+      "s6": "I clienti possono pagare online quando ordinano oppure al food truck quando ritirano. Il pagamento online riduce gli ordini non ritirati, ma si applicano le commissioni dei pagamenti con carta. Il pagamento al food truck usa il POS che hai già, e il tuo fornitore applica le sue solite commissioni. Rendi chiare le modalità di pagamento prima che i clienti ordinino e decidi per quanto tempo tieni da parte un ordine se qualcuno arriva in ritardo.",
+      "s7Title": "7. Fai sapere ai clienti dove trovarti",
+      "s7": "I preordini funzionano solo se i clienti sanno dove e quando trovarti. Tieni aggiornata una pagina con il calendario e mettila in link sui tuoi social.",
+      "s8Title": "8. Preparati a restare senza segnale",
+      "s8": "Su prati, festival ed eventi all’aperto il segnale è spesso debole. Controlla cosa fa il tuo sistema quando cade la connessione: se può mettere in pausa gli ordini online così non arrivano ordini senza che tu li veda, e se il tuo team può continuare a prendere ordini al banco offline.",
+      "lookTitle": "Cosa cercare in un sistema di preordini per food truck",
+      "look1": "I clienti possono ordinare senza scaricare un’app",
+      "look2": "I clienti possono scegliere un orario di ritiro",
+      "look3": "Puoi limitare gli ordini per fascia oraria quando la tua cucina ne ha bisogno",
+      "look4": "Gli articoli risultano esauriti in automatico quando finiscono le scorte",
+      "look5": "Gli ordini online e al banco compaiono sullo stesso monitor cucina",
+      "look6": "Funziona insieme al POS che hai già",
+      "look7": "È chiaro cosa succede quando cade la connessione",
+      "look8": "Le commissioni sono chiare, comprese quelle sugli ordini al banco",
+      "look9": "Puoi scaricare i totali delle vendite",
+      "faqTitle": "Le domande di chi ha un food truck",
+      "q1": "I clienti hanno bisogno di un’app per preordinare?",
+      "a1": "No. Un buon sistema funziona nel browser del telefono, da un link o un QR code.",
+      "q2": "Posso ricevere preordini senza cambiare il mio POS?",
+      "a2": "Sì, se il sistema funziona insieme al tuo terminale per i pagamenti al banco.",
+      "q3": "Cosa succede se resto senza segnale in un prato?",
+      "a3": "Dipende dal sistema. Cercane uno che possa mettere in pausa gli ordini online e ti lasci comunque prendere ordini al banco offline.",
+      "closing": "HatchGrab unisce preordini online e gestione della cucina in un unico sistema pensato per food truck e ristorazione ambulante. I clienti scelgono quando ritirare e il tuo team vede gli ordini online e al banco su un unico monitor cucina. Provalo gratis, senza carta.",
+      "linkText": "Come ricevere preordini online per il tuo food truck"
     }
   }
 }

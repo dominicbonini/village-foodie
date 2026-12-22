@@ -9,7 +9,8 @@
   "columns": {
     "product": "Ürün",
     "company": "Şirket",
-    "legal": "Yasal"
+    "legal": "Yasal",
+    "resources": "Kaynaklar"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b> ekibinden",
@@ -18,5 +19,10 @@
     "appStoreAlt": "App Store’dan indirin",
     "googlePlayLink": "HatchGrab’i Google Play’den edinin",
     "googlePlayAlt": "Google Play’den alın"
-  }
+  },
+  "preOrderSystem": "Ön sipariş sistemi",
+  "onlineOrdering": "Online sipariş",
+  "kds": "Mutfak ekranı (KDS)",
+  "productInfo": "Ürün bilgileri",
+  "guides": "Rehberler"
 }

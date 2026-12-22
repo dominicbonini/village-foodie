@@ -153,8 +153,12 @@ const NEW_SEO = ['preOrder', 'onlineOrdering', 'kds']
   t('the product information page, /features and /faq link to the three pages', /SOLUTION_PAGES\.map\(p => \(\{ href: countryPagePath\(s\.countryCode, p\)/.test(read('app/(public)/(site)/product-information/page.tsx'))
     && /SOLUTION_PAGES\.map\(p => \(\{ href: countryPagePath\(code, p\)/.test(read('components/public/ProductInfoLink.tsx')))
   const landing = read('app/(public)/(site)/landing/page.tsx') + read('components/public/landing/landing-current-sections.tsx')
-  const footers = ['components/public/landing/LandingFooter.tsx', 'components/landing/LandingFooter.tsx'].map(read).join('\n')
-  t('no link to them from the landing or any footer', !PAGES.some(p => landing.includes(p) || footers.includes(p)) && !/SOLUTION_PAGES|ProductInfoLink/.test(landing + footers))
+  // ⚠️ RE-PINNED (website-content-v3, 22 December 2026): Dominic's footer change — the shared footer's "Resources" column now links to the three
+  // pages (and the product information page and the guide), each the visitor's own country's. The landing page itself still does not;
+  // the dev-only old-look footer (components/landing/LandingFooter.tsx) still does not.
+  const newFooter = read('components/public/landing/LandingFooter.tsx'), oldFooter = read('components/landing/LandingFooter.tsx')
+  t('no link to them from the landing page or the old-look footer; the shared footer links to all three (Resources, website-content-v3)', !PAGES.some(p => landing.includes(p) || oldFooter.includes(p)) && !/SOLUTION_PAGES|ProductInfoLink/.test(landing + oldFooter)
+    && PAGES.every(p => newFooter.includes(`['${p}',`)) && /countryPagePath\(code \?\? 'GB', page\)/.test(newFooter))
   t('no rating or review in the pages\' JSON-LD', !/aggregateRating|reviewCount|ratingValue|'@type': '(Review|AggregateRating)'/.test(sol))
 
   head('6 · the migrations')

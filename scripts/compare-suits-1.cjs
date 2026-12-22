@@ -270,7 +270,9 @@ const CARD_WORDS = require('./_compare-suits-1-words.cjs')
   t('the table says "Nicht aufgeführt" for A\'s WhatsApp (raw answer not_mentioned; absence means no; features and pricing read)', /data-row="whatsapp"[\s\S]*?data-value="not_listed"[^>]*><span class="cmp-v cmp-v-not_listed">Nicht aufgeführt/.test(html)) // 🔁 compare-ux-1: the short verdict's class
   const iTable = html.indexOf('data-table'), iSuits = html.indexOf('data-suits'), iMethod = html.indexOf('id="methodik"')
   // 🔁 RE-PINNED (compare-ux-1, 8 November 2026): "Which suits" moved up, directly under the title and the checked-date line.
-  t('"Which suits" sits above the table, straight under the byline (when it has an answer)', iSuits === -1 || (iSuits < iTable && iTable < iMethod && /<p class="cmp-byline">(?:(?!<\/p>)[\s\S])*<\/p><section aria-labelledby="suits"/.test(html)), { iTable, iSuits, iMethod })
+  // ⚠️ RE-PINNED (website-content-v3, 22 December 2026): C1 and C2 (who publishes the comparison, what it is for) now sit between the byline
+  // and "Which suits" — Dominic's approved wording, "at the top", C2 under C1.
+  t('"Which suits" sits above the table, straight under the byline and C1–C2 (when it has an answer)', iSuits === -1 || (iSuits < iTable && iTable < iMethod && /<p class="cmp-byline">(?:(?!<\/p>)[\s\S])*<\/p><p class="cmp-about" data-about="true">(?:(?!<\/p>)[\s\S])*<\/p><p class="cmp-about" data-purpose="true">(?:(?!<\/p>)[\s\S])*<\/p><section aria-labelledby="suits"/.test(html)), { iTable, iSuits, iMethod })
   t('no QAPage, and the only FAQPage is the existing FAQ\'s (one)', !/QAPage/.test(html) && (html.match(/"FAQPage"/g) || []).length === 1)
   const deSuits = JSON.parse(read('messages/de-DE.json')).comparisonSuits ?? {}, deCmp = JSON.parse(read('messages/de-DE.json')).comparison
   const esc = x => String(x ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

@@ -7,7 +7,7 @@
     "pillOrdering": "線上點餐",
     "pillSlots": "取餐時段",
     "pillKitchen": "廚房管理",
-    "subtitle": "讓顧客提前點餐、選擇取餐時間，不管你在哪裡，都能掌握一切。",
+    "subtitle": "專為餐車與行動餐車打造的線上預約點餐與自取服務，每個取餐時間的訂單數量可以限制在廚房做得出來的量。",
     "devicesLabel": "顧客用手機點了一份瑪格麗特披薩，訂單隨即出現在廚房的平板上。",
     "today": "今天",
     "place": "市集廣場",
@@ -73,7 +73,8 @@
     "whatsappText": "不管你正開車前往擺攤地點，還是在烤台前忙，WhatsApp 都會依照你的菜單和行程自動回覆。",
     "signalLost": "沒有訊號",
     "selected": "已選取",
-    "full": "額滿"
+    "full": "額滿",
+    "allergens": "{count, plural, other {為每道餐點記錄 # 種主要過敏原，讓顧客點餐前先確認。}}"
   },
   "chalkboard": {
     "eyebrow": "60 秒立即轉換",

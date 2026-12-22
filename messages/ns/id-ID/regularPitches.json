@@ -66,7 +66,9 @@
     "stopFuture": "Hentikan tanggal mendatang",
     "skipped": "Tanggal yang dilewati ({count})",
     "addBack": "Kembalikan tanggal ini",
-    "addedBack": "{date} dikembalikan"
+    "addedBack": "{date} dikembalikan",
+    "stopped": "Dihentikan",
+    "endedSection": "Berakhir ({count})"
   },
   "edit": {
     "title": "Ubah tanggal mendatang",

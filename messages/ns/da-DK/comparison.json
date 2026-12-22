@@ -392,5 +392,16 @@
       "label": "Gratis prøveperiode",
       "explain": "Tid til at bruge systemet gratis, før man betaler."
     }
+  },
+  "about": {
+    "published": "HatchGrab udgiver denne sammenligning og er selv med i den. Vi tjekker konkurrenternes priser og funktioner op mod deres offentliggjorte oplysninger, med et link og en dato for hvert tjek. Har du fundet en fejl? Skriv til <mail>{email}</mail>, så retter vi den.",
+    "purpose": "Brug den til at vælge det rigtige system til din foodtruck, også når det ikke er HatchGrab."
+  },
+  "changes": {
+    "title": "Ændringer",
+    "price": "{date}: {tool} ({plan}) ændrede sin månedspris fra {from} til {to}.",
+    "featureYes": "{date}: {tool} har nu »{feature}«.",
+    "featurePartial": "{date}: {tool} har nu delvist »{feature}«.",
+    "featureNo": "{date}: {tool} har ikke længere »{feature}«."
   }
 }

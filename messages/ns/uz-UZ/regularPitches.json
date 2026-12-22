@@ -66,7 +66,9 @@
     "stopFuture": "Kelgusi sanalarni toʻxtatish",
     "skipped": "Oʻtkazib yuborilgan sanalar ({count})",
     "addBack": "Bu sanani qaytarish",
-    "addedBack": "{date} qaytarildi"
+    "addedBack": "{date} qaytarildi",
+    "stopped": "Toʻxtatilgan",
+    "endedSection": "Tugaganlar ({count})"
   },
   "edit": {
     "title": "Kelgusi sanalarni tahrirlash",

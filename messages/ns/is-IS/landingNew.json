@@ -7,7 +7,7 @@
     "pillOrdering": "Netpantanir",
     "pillSlots": "Afhendingartímar",
     "pillKitchen": "Stjórn á eldhúsinu",
-    "subtitle": "Leyfðu viðskiptavinum að panta fyrir fram og velja afhendingartíma, og haltu stjórninni — hvar sem þú ert.",
+    "subtitle": "Forpantanir á netinu og pantað og sótt fyrir matarvagna og götubitavagna, með afhendingartímum sem þú getur takmarkað við það sem eldhúsið ræður við.",
     "devicesLabel": "Viðskiptavinur pantar Margherita í símanum og pöntunin birtist á spjaldtölvunni í eldhúsinu.",
     "today": "Í dag",
     "place": "Markaðstorg",
@@ -73,7 +73,8 @@
     "whatsappText": "WhatsApp-skilaboðum er svarað á meðan þú keyrir á söluplássið eða stendur við grillið, út frá þínum eigin matseðli og dagskrá.",
     "signalLost": "Ekkert samband",
     "selected": "valið",
-    "full": "fullt"
+    "full": "fullt",
+    "allergens": "{count, plural, one {Skráðu # helsta ofnæmisvaldinn fyrir hvern rétt, svo viðskiptavinir geti kannað hann áður en þeir panta.} other {Skráðu # helstu ofnæmisvaldana fyrir hvern rétt, svo viðskiptavinir geti kannað þá áður en þeir panta.}}"
   },
   "chalkboard": {
     "eyebrow": "BREYTT Á 60 SEKÚNDUM",

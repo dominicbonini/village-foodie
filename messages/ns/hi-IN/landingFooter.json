@@ -9,7 +9,8 @@
   "columns": {
     "product": "प्रोडक्ट",
     "company": "कंपनी",
-    "legal": "क़ानूनी"
+    "legal": "क़ानूनी",
+    "resources": "रिसोर्स"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b> बनाने वाली टीम की ओर से",
@@ -18,5 +19,10 @@
     "appStoreAlt": "App Store से डाउनलोड करें",
     "googlePlayLink": "Google Play पर HatchGrab पाएँ",
     "googlePlayAlt": "Google Play पर पाएँ"
-  }
+  },
+  "preOrderSystem": "प्री-ऑर्डर सिस्टम",
+  "onlineOrdering": "ऑनलाइन ऑर्डरिंग",
+  "kds": "किचन डिस्प्ले (KDS)",
+  "productInfo": "प्रोडक्ट की जानकारी",
+  "guides": "गाइड"
 }

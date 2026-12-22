@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Producto",
       "company": "Empresa",
-      "legal": "Legal"
+      "legal": "Legal",
+      "resources": "Recursos"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "De los creadores de <b>Village Foodie</b>",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Descargar en el App Store",
       "googlePlayLink": "Consigue HatchGrab en Google Play",
       "googlePlayAlt": "Disponible en Google Play"
-    }
+    },
+    "preOrderSystem": "Pedidos anticipados",
+    "onlineOrdering": "Pedidos online",
+    "kds": "Pantalla de cocina (KDS)",
+    "productInfo": "Información del producto",
+    "guides": "Guías"
   },
   "contactPage": {
     "meta": {
@@ -7130,6 +7136,17 @@
         "label": "Prueba gratis",
         "explain": "Tiempo para usar el sistema gratis antes de pagar."
       }
+    },
+    "about": {
+      "published": "HatchGrab publica esta comparativa y aparece en ella. Comprobamos los precios y las funciones de la competencia con la información que publican, con un enlace y la fecha de cada comprobación. ¿Has visto un error? Escribe a <mail>{email}</mail> y lo corregiremos.",
+      "purpose": "Úsala para elegir el sistema adecuado para tu food truck, aunque no sea HatchGrab."
+    },
+    "changes": {
+      "title": "Cambios",
+      "price": "{date}: {tool} ({plan}) cambió su precio mensual de {from} a {to}.",
+      "featureYes": "{date}: {tool} ya tiene “{feature}”.",
+      "featurePartial": "{date}: {tool} ya tiene “{feature}” en parte.",
+      "featureNo": "{date}: {tool} ya no tiene “{feature}”."
     }
   },
   "comparisonSuits": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Pedidos online",
       "pillSlots": "Horas de recogida",
       "pillKitchen": "Control de cocina",
-      "subtitle": "Tus clientes piden por adelantado y eligen la hora de recogida, y tú lo tienes todo bajo control, estés donde estés.",
+      "subtitle": "Pedidos anticipados online y pedidos para recoger para food trucks, con horas de recogida que puedes limitar a lo que tu cocina puede preparar.",
       "devicesLabel": "Un cliente pide una pizza margarita en su móvil y el pedido aparece en la tablet de la cocina.",
       "today": "Hoy",
       "place": "Plaza Mayor",
@@ -7808,7 +7825,8 @@
       "whatsappText": "Tu WhatsApp responde mientras conduces hacia tu ubicación o estás en la plancha, con tu propia carta y tu agenda.",
       "signalLost": "Sin cobertura",
       "selected": "seleccionada",
-      "full": "completa"
+      "full": "completa",
+      "allergens": "{count, plural, one {Indica los # alérgenos principales de cada plato, para que los clientes puedan consultarlos antes de pedir.} many {Indica los # alérgenos principales de cada plato, para que los clientes puedan consultarlos antes de pedir.} other {Indica los # alérgenos principales de cada plato, para que los clientes puedan consultarlos antes de pedir.}}"
     },
     "chalkboard": {
       "eyebrow": "DE FOTO A CARTA EN 60 SEGUNDOS",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Detener fechas futuras",
       "skipped": "Fechas saltadas ({count})",
       "addBack": "Recuperar esta fecha",
-      "addedBack": "{date} recuperada"
+      "addedBack": "{date} recuperada",
+      "stopped": "Detenida",
+      "endedSection": "Terminadas ({count})"
     },
     "edit": {
       "title": "Editar fechas futuras",
@@ -8395,6 +8415,51 @@
       "stopping": "Deteniendo…",
       "done": "{count, plural, =0 {No se ha eliminado ninguna fecha.} one {# fecha eliminada.} other {# fechas eliminadas.}}",
       "kept": "{date} tiene {count, plural, one {# pedido} other {# pedidos}}, así que se mantiene. Cancélala por separado si no vas a estar. Se avisará a sus clientes."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Pedidos anticipados para food trucks: guía | HatchGrab",
+      "description": "Guía práctica de pedidos anticipados para food trucks: horas de recogida, capacidad de cocina, stock, pedidos en ventanilla y mala cobertura, sin app.",
+      "h1": "Cómo aceptar pedidos anticipados online en tu food truck",
+      "intro": "Con los pedidos anticipados, los clientes de tu food truck piden online antes de llegar y eligen cuándo recoger la comida. Bien hechos, reparten los picos de trabajo, acortan la cola y te dicen qué preparar antes de empezar el servicio.",
+      "defQ": "¿Qué es un sistema de pedidos anticipados para food trucks?",
+      "defA": "Un sistema de pedidos anticipados para food trucks permite a los clientes pedir comida online antes de llegar al food truck y elegir una hora de recogida. El food truck ve el pedido en una pantalla de cocina y lo prepara para que lo recojan. Algunos sistemas también permiten a los clientes pagar online, limitan los pedidos por hora de recogida y marcan los productos como agotados cuando se acaba el stock.",
+      "s1Title": "1. Da a tus clientes un único sitio para pedir",
+      "s1": "Usa un solo enlace de pedidos y compártelo en todas partes: en tus publicaciones y tu bio de redes sociales, en tu web, en los grupos locales el día que vendes y con un código QR en el food truck. Los clientes abren el enlace en el móvil, eligen su comida y una hora de recogida, y pagan online o en el food truck, según lo que ofrezcas. No deberían tener que descargar una app, porque la mayoría no lo hará.",
+      "s2Title": "2. Ofrece horas de recogida, no “lo antes posible”",
+      "s2": "Deja que los clientes elijan una hora de recogida. Espacia las horas según tu comida: cada 5 minutos para el café, cada 10 o 15 para pizzas o hamburguesas.",
+      "s3Title": "3. Limita los pedidos a lo que tu cocina puede preparar",
+      "s3": "Si tu cocina se satura en las horas punta, limita cuántos pedidos pueden reservar los clientes en cada hora de recogida. Por ejemplo, permite en una franja de 10 minutos solo las pizzas que tu horno puede hacer. Ajusta los límites a tu carta y a tu equipo.",
+      "s4Title": "4. Mantén el stock al día",
+      "s4": "Si llevas 60 hamburguesas, pon 60 para que los clientes no puedan pedir más de las que tienes. Cuando el stock de un producto llega a cero, debería marcarse como agotado automáticamente, online y en la ventanilla.",
+      "s5Title": "5. Gestiona juntos los pedidos anticipados y en ventanilla",
+      "s5": "Los pedidos anticipados y los pedidos en ventanilla salen de la misma cocina. Elige un sistema que muestre los dos en una sola pantalla de cocina, para que tu equipo vea todo lo que hay que preparar y los pedidos en ventanilla no dejen esperando a quien pidió por adelantado. No necesitas equipo especial: basta con un navegador, un iPad o una tablet Android.",
+      "s6Title": "6. Decide cómo pagan los clientes",
+      "s6": "Los clientes pueden pagar online al hacer el pedido o en el food truck al recogerlo. El pago online reduce los pedidos que nadie recoge, pero tiene comisiones por el procesamiento de pagos con tarjeta. El pago en el food truck usa el datáfono que ya tienes, y tu proveedor de pagos cobra sus comisiones habituales. Deja claras las formas de pago antes de que los clientes pidan y decide cuánto tiempo guardarás un pedido si alguien llega tarde a recogerlo.",
+      "s7Title": "7. Di a tus clientes dónde vas a estar",
+      "s7": "Los pedidos anticipados solo funcionan si los clientes saben dónde y cuándo encontrarte. Mantén al día una página de agenda y enlázala desde tus redes sociales.",
+      "s8Title": "8. Prepárate para quedarte sin cobertura",
+      "s8": "En descampados, festivales y eventos al aire libre suele haber mala cobertura. Comprueba qué hace tu sistema cuando se cae la conexión: si puede pausar los pedidos online para que no lleguen pedidos sin que los veas, y si tu equipo puede seguir tomando pedidos en ventanilla sin conexión.",
+      "lookTitle": "Qué buscar en un sistema de pedidos anticipados para food trucks",
+      "look1": "Los clientes pueden pedir sin descargar ninguna app",
+      "look2": "Los clientes pueden elegir una hora de recogida",
+      "look3": "Puedes limitar los pedidos por franja horaria cuando tu cocina lo necesite",
+      "look4": "Los productos se marcan como agotados automáticamente cuando se acaba su stock",
+      "look5": "Los pedidos online y en ventanilla aparecen en la misma pantalla de cocina",
+      "look6": "Funciona junto a tu datáfono actual",
+      "look7": "Está claro qué pasa cuando se cae la conexión",
+      "look8": "Las comisiones están claras, incluida cualquier comisión sobre los pedidos en ventanilla",
+      "look9": "Puedes descargar los totales de tus ventas",
+      "faqTitle": "Preguntas de los dueños de food trucks",
+      "q1": "¿Necesitan los clientes una app para hacer pedidos anticipados?",
+      "a1": "No. Un buen sistema funciona en el navegador del móvil, desde un enlace o un código QR.",
+      "q2": "¿Puedo aceptar pedidos anticipados sin cambiar de datáfono?",
+      "a2": "Sí, si el sistema funciona junto a tu terminal actual para los cobros en ventanilla.",
+      "q3": "¿Qué pasa si me quedo sin cobertura en un descampado?",
+      "a3": "Depende del sistema. Busca uno que pueda pausar los pedidos online y te siga dejando tomar pedidos en ventanilla sin conexión.",
+      "closing": "HatchGrab reúne los pedidos anticipados online y la gestión de cocina en un solo sistema pensado para food trucks y negocios de comida sobre ruedas. Los clientes eligen cuándo recoger y tu equipo ve los pedidos online y en ventanilla en una sola pantalla de cocina. Pruébalo gratis, sin tarjeta.",
+      "linkText": "Cómo aceptar pedidos anticipados online en tu food truck"
     }
   }
 }

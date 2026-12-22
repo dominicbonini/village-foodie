@@ -7,7 +7,7 @@
     "pillOrdering": "Onlinebestilling",
     "pillSlots": "Afhentningstider",
     "pillKitchen": "Styr på køkkenet",
-    "subtitle": "Lad kunderne bestille på forhånd og vælge afhentningstid, og bevar kontrollen – uanset hvor du holder.",
+    "subtitle": "Forudbestilling online og bestil og hent til foodtrucks og street food-vogne, med afhentningstider, du kan begrænse til det, dit køkken kan nå.",
     "devicesLabel": "En kunde bestiller en Margherita på telefonen, og den dukker op på tabletten i køkkenet.",
     "today": "I dag",
     "place": "Torvet",
@@ -73,7 +73,8 @@
     "whatsappText": "Din WhatsApp bliver besvaret, mens du kører til stadepladsen eller står ved grillen, ud fra dit eget menukort og din egen kalender.",
     "signalLost": "Intet signal",
     "selected": "valgt",
-    "full": "fuld"
+    "full": "fuld",
+    "allergens": "{count, plural, one {Angiv de # vigtigste allergener for hver ret, så kunderne kan tjekke, før de bestiller.} other {Angiv de # vigtigste allergener for hver ret, så kunderne kan tjekke, før de bestiller.}}"
   },
   "chalkboard": {
     "eyebrow": "LYNHURTIG OMDANNELSE PÅ 60 SEKUNDER",

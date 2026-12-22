@@ -66,7 +66,9 @@
     "stopFuture": "Parar datas futuras",
     "skipped": "Datas saltadas ({count})",
     "addBack": "Repor esta data",
-    "addedBack": "{date} reposta"
+    "addedBack": "{date} reposta",
+    "stopped": "Parado",
+    "endedSection": "Terminados ({count})"
   },
   "edit": {
     "title": "Editar datas futuras",

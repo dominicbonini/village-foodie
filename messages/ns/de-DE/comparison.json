@@ -392,5 +392,16 @@
       "label": "Kostenloser Test",
       "explain": "Zeit, das System kostenlos zu nutzen, bevor etwas fällig wird."
     }
+  },
+  "about": {
+    "published": "HatchGrab veröffentlicht diesen Vergleich und ist selbst darin enthalten. Wir prüfen Preise und Funktionen der Mitbewerber anhand ihrer veröffentlichten Angaben, mit Link und Datum jeder Prüfung. Sie haben einen Fehler entdeckt? Schreiben Sie an <mail>{email}</mail>, und wir korrigieren ihn.",
+    "purpose": "Nutzen Sie ihn, um das richtige System für Ihren Foodtruck zu finden, auch wenn das nicht HatchGrab ist."
+  },
+  "changes": {
+    "title": "Änderungen",
+    "price": "{date}: {tool} ({plan}) hat seinen Monatspreis von {from} auf {to} geändert.",
+    "featureYes": "{date}: {tool} bietet jetzt „{feature}“.",
+    "featurePartial": "{date}: {tool} bietet jetzt teilweise „{feature}“.",
+    "featureNo": "{date}: {tool} bietet „{feature}“ nicht mehr."
   }
 }

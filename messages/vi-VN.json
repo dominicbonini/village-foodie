@@ -5894,7 +5894,8 @@
     "columns": {
       "product": "Sản phẩm",
       "company": "Công ty",
-      "legal": "Pháp lý"
+      "legal": "Pháp lý",
+      "resources": "Tài nguyên"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "Từ đội ngũ đứng sau <b>Village Foodie</b>",
@@ -5903,7 +5904,12 @@
       "appStoreAlt": "Tải về trên App Store",
       "googlePlayLink": "Tải HatchGrab trên Google Play",
       "googlePlayAlt": "Tải nội dung trên Google Play"
-    }
+    },
+    "preOrderSystem": "Đặt món trước",
+    "onlineOrdering": "Đặt món online",
+    "kds": "Màn hình bếp (KDS)",
+    "productInfo": "Thông tin sản phẩm",
+    "guides": "Hướng dẫn"
   },
   "contactPage": {
     "meta": {
@@ -7087,6 +7093,17 @@
         "label": "Dùng thử miễn phí",
         "explain": "Thời gian dùng phần mềm miễn phí trước khi trả tiền."
       }
+    },
+    "about": {
+      "published": "HatchGrab thực hiện bảng so sánh này và cũng có mặt trong đó. Chúng tôi kiểm tra giá và tính năng của đối thủ dựa trên thông tin họ công bố, kèm link và ngày của mỗi lần kiểm tra. Bạn thấy chỗ nào sai? Hãy email đến <mail>{email}</mail> và chúng tôi sẽ sửa.",
+      "purpose": "Hãy dùng nó để chọn phần mềm phù hợp với xe của bạn, kể cả khi đó không phải HatchGrab."
+    },
+    "changes": {
+      "title": "Thay đổi",
+      "price": "{date}: {tool} ({plan}) đã đổi giá hằng tháng từ {from} thành {to}.",
+      "featureYes": "{date}: {tool} nay đã có “{feature}”.",
+      "featurePartial": "{date}: {tool} nay đã có một phần “{feature}”.",
+      "featureNo": "{date}: {tool} không còn “{feature}”."
     }
   },
   "comparisonSuits": {
@@ -7628,7 +7645,7 @@
       "pillOrdering": "Đặt món online",
       "pillSlots": "Chọn giờ nhận món",
       "pillKitchen": "Quản lý bếp",
-      "subtitle": "Cho khách đặt món trước, chọn giờ nhận món và giúp bạn luôn làm chủ mọi việc — dù bạn ở đâu.",
+      "subtitle": "Đặt món trước online và nhận món tại xe cho food truck và xe bán đồ ăn lưu động, với giờ nhận món mà bạn giới hạn được theo sức bếp.",
       "devicesLabel": "Một khách hàng đặt pizza Margherita trên điện thoại và đơn hiện lên máy tính bảng trong bếp.",
       "today": "Hôm nay",
       "place": "Quảng trường Trung tâm",
@@ -7694,7 +7711,8 @@
       "whatsappText": "WhatsApp của bạn được trả lời tự động khi bạn đang lái xe đến điểm bán hay đang đứng bếp, dựa trên chính thực đơn và lịch bán của bạn.",
       "signalLost": "Mất sóng",
       "selected": "đã chọn",
-      "full": "đã kín"
+      "full": "đã kín",
+      "allergens": "{count, plural, other {Ghi lại # chất gây dị ứng chính cho từng món, để khách kiểm tra trước khi đặt.}}"
     },
     "chalkboard": {
       "eyebrow": "CHUYỂN ĐỔI TỨC THÌ TRONG 60 GIÂY",
@@ -8031,7 +8049,9 @@
       "stopFuture": "Dừng các ngày sắp tới",
       "skipped": "Ngày đã bỏ qua ({count})",
       "addBack": "Thêm lại ngày này",
-      "addedBack": "Đã thêm lại {date}"
+      "addedBack": "Đã thêm lại {date}",
+      "stopped": "Đã dừng",
+      "endedSection": "Đã kết thúc ({count})"
     },
     "edit": {
       "title": "Sửa các ngày sắp tới",
@@ -8075,6 +8095,51 @@
       "stopping": "Đang dừng…",
       "done": "{count, plural, =0 {Không có ngày nào bị xóa.} other {Đã xóa # ngày.}}",
       "kept": "{date} có {count, plural, other {# đơn hàng}} nên vẫn được giữ. Nếu bạn không đến, hãy hủy riêng ngày đó. Khách của ngày đó sẽ được báo."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Cách nhận đặt món trước online cho food truck | HatchGrab",
+      "description": "Hướng dẫn đặt món trước cho food truck: giờ nhận món, giới hạn theo sức bếp, tồn kho, đơn mua tại chỗ và sóng yếu. Khách không cần tải app.",
+      "h1": "Cách nhận đặt món trước online cho food truck của bạn",
+      "intro": "Đặt món trước cho food truck giúp khách đặt online trước khi đến và tự chọn giờ nhận món. Làm tốt, bạn sẽ dàn đều giờ cao điểm, rút ngắn hàng chờ và biết trước cần chuẩn bị gì trước khi bắt đầu bán.",
+      "defQ": "Phần mềm đặt món trước cho food truck là gì?",
+      "defA": "Phần mềm đặt món trước cho food truck cho phép khách đặt món online trước khi đến xe và chọn giờ nhận món. Xe thấy đơn trên màn hình bếp và chuẩn bị sẵn để khách đến lấy. Một số phần mềm còn cho khách thanh toán online, giới hạn số đơn theo từng giờ nhận món và tự đánh dấu hết hàng khi món hết tồn kho.",
+      "s1Title": "1. Cho khách một nơi duy nhất để đặt món",
+      "s1": "Dùng một link đặt món duy nhất và chia sẻ ở khắp nơi: bài đăng và phần giới thiệu trên mạng xã hội, website của bạn, các nhóm cộng đồng địa phương vào ngày bạn bán, và mã QR dán trên xe. Khách mở link trên điện thoại, chọn món và giờ nhận món, rồi thanh toán online hoặc tại xe, tùy cách bạn cung cấp. Đừng bắt khách tải app, vì phần lớn sẽ không tải.",
+      "s2Title": "2. Cho chọn giờ nhận món, không phải “càng sớm càng tốt”",
+      "s2": "Để khách tự chọn giờ nhận món. Chia khoảng cách giờ cho hợp với món của bạn: 5 phút một lượt cho cà phê, 10 hoặc 15 phút một lượt cho pizza hay burger.",
+      "s3Title": "3. Giới hạn đơn theo sức bếp của bạn",
+      "s3": "Nếu bếp bị quá tải vào giờ đông khách, hãy giới hạn số đơn khách có thể đặt vào mỗi giờ nhận món. Ví dụ, trong mỗi khung 10 phút chỉ nhận số pizza mà lò của bạn nướng kịp. Điều chỉnh giới hạn cho hợp với thực đơn và thiết bị của bạn.",
+      "s4Title": "4. Luôn cập nhật tồn kho",
+      "s4": "Nếu bạn mang theo 60 cái burger, hãy nhập 60 để khách không đặt quá số bạn có. Khi tồn kho của một món về 0, món đó nên tự động hiện hết hàng, cả trên online lẫn tại xe.",
+      "s5Title": "5. Xử lý đơn đặt trước và đơn mua tại chỗ cùng lúc",
+      "s5": "Đơn đặt trước và đơn mua tại chỗ đều ra từ cùng một bếp. Hãy chọn phần mềm hiển thị cả hai trên một màn hình bếp, để đội của bạn thấy mọi món cần làm và khách mua tại chỗ không làm khách đặt trước phải chờ. Bạn không cần thiết bị đặc biệt: một trình duyệt web, một iPad hoặc một máy tính bảng Android là đủ.",
+      "s6Title": "6. Quyết định cách khách thanh toán",
+      "s6": "Khách có thể thanh toán online khi đặt, hoặc trả tại xe khi nhận món. Thanh toán online giúp giảm khách đặt rồi không đến, nhưng sẽ mất phí xử lý thẻ. Trả tại xe thì dùng máy POS bạn đang có, và bên cung cấp dịch vụ thẻ thu phí như bình thường. Hãy nói rõ các cách thanh toán trước khi khách đặt, và quyết định bạn giữ đơn bao lâu nếu khách đến nhận trễ.",
+      "s7Title": "7. Cho khách biết bạn bán ở đâu",
+      "s7": "Đặt món trước chỉ hiệu quả khi khách biết tìm bạn ở đâu và lúc nào. Luôn cập nhật trang lịch bán và gắn link từ mạng xã hội của bạn.",
+      "s8Title": "8. Chuẩn bị cho lúc mất sóng",
+      "s8": "Bãi đất trống, lễ hội và sự kiện ngoài trời thường có sóng yếu. Hãy kiểm tra phần mềm của bạn làm gì khi mất kết nối: có thể tạm dừng đặt món online để đơn không đến mà không ai thấy hay không, và đội của bạn có thể tiếp tục nhận đơn mua tại chỗ khi offline hay không.",
+      "lookTitle": "Cần xem gì khi chọn phần mềm đặt món trước cho food truck",
+      "look1": "Khách đặt món được mà không cần tải app",
+      "look2": "Khách chọn được giờ nhận món",
+      "look3": "Bạn giới hạn được số đơn theo khung giờ khi bếp cần",
+      "look4": "Món tự động hiện hết hàng khi hết tồn kho",
+      "look5": "Đơn online và đơn mua tại chỗ hiện trên cùng một màn hình bếp",
+      "look6": "Dùng được cùng máy POS bạn đang có",
+      "look7": "Nói rõ chuyện gì xảy ra khi mất kết nối",
+      "look8": "Phí rõ ràng, kể cả phí (nếu có) cho đơn mua tại chỗ",
+      "look9": "Bạn tải về được tổng doanh thu",
+      "faqTitle": "Câu hỏi chủ xe hay hỏi",
+      "q1": "Khách có cần app để đặt món trước không?",
+      "a1": "Không. Một phần mềm tốt chạy trên trình duyệt web của điện thoại qua link hoặc mã QR.",
+      "q2": "Tôi có nhận đặt món trước được mà không cần thay máy POS không?",
+      "a2": "Có, nếu phần mềm dùng được cùng máy POS bạn đang có để thu tiền đơn mua tại chỗ.",
+      "q3": "Chuyện gì xảy ra nếu tôi mất sóng giữa bãi đất trống?",
+      "a3": "Tùy phần mềm. Hãy chọn phần mềm có thể tạm dừng đặt món online mà vẫn cho bạn nhận đơn mua tại chỗ khi offline.",
+      "closing": "HatchGrab gộp đặt món trước online và quản lý bếp vào một phần mềm, làm riêng cho food truck và dịch vụ ăn uống lưu động. Khách tự chọn giờ nhận món, còn đội của bạn thấy đơn online và đơn mua tại chỗ trên một màn hình bếp. Dùng thử miễn phí, không cần thẻ.",
+      "linkText": "Cách nhận đặt món trước online cho food truck của bạn"
     }
   }
 }

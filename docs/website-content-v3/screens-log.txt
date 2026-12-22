@@ -1,0 +1,101 @@
+
+── /uk/guides/food-truck-pre-orders ────────────────────────────────────────────────────────────────────
+  ✓ 200, every approved string on the page word for word (38)
+  ✓ the title and meta description as approved
+  ✓ canonical is itself; hreflang: 211 (en-GB → itself, x-default)
+  ✓ JSON-LD parses; Article (headline = the h1) and FAQPage with the three visible questions and answers
+  ✓ 1280px: no sideways scroll
+  ✓ the closing call to action is the Upload my menu demo
+  ✓ no browser errors
+  · shot guide-uk-laptop.png
+  ✓ 390px: no sideways scroll
+  · shot guide-uk-390.png
+  ✓ /uk/guides/food-truck-pre-orders: 200, no X-Robots-Tag, not private / no-store
+  ✓ /ie/guides/food-truck-pre-orders: 200, no X-Robots-Tag, not private / no-store
+  ✓ /us/guides/food-truck-pre-orders: 200, no X-Robots-Tag, not private / no-store
+  ✓ /fr/guides/food-truck-pre-orders: 200, no X-Robots-Tag, not private / no-store
+  ✓ /jp/guides/food-truck-pre-orders: 200, no X-Robots-Tag, not private / no-store
+  ✓ /ae/guides/food-truck-pre-orders: 200, no X-Robots-Tag, not private / no-store
+  ✓ /de/guides/food-truck-pre-orders: 200, no X-Robots-Tag, not private / no-store
+  ✓ pre-order system page links to the guide ("How to take online pre-orders for your food truck")
+  ✓ online ordering page links to the guide ("How to take online pre-orders for your food truck")
+  ✓ KDS page links to the guide ("How to take online pre-orders for your food truck")
+  ✓ product information page links to the guide ("How to take online pre-orders for your food truck")
+
+── /de/tse-kasse-foodtruck (Germany only) ──────────────────────────────────────────────────────────────
+  ✓ 200, every approved German line on the page word for word (19)
+  ✓ title and meta as approved
+  ✓ canonical itself; hreflang names itself only (de-DE)
+  ✓ JSON-LD parses (1 block(s))
+  ✓ no browser errors
+  · shot tse-de-laptop.png
+  ✓ /uk/tse-kasse-foodtruck is a 404
+  ✓ /de/faq (200) links to it
+  ✓ /de/vergleich/foodtruck-bestellsystem (200) links to it
+  ✓ the UK FAQ has no TSE link
+
+── the UK comparison page — C1, C2, C3 ─────────────────────────────────────────────────────────────────
+  ✓ C1 word for word, with the UK's address (hello@) as a mailto link
+  ✓ C2 word for word, under C1
+  ✓ C3 "Changes": 3 line(s), newest first, full month names
+  · 26 November 2026: What The Truck now has "Card fee".
+  · 24 November 2026: Ordea now has "Pre-orders with a chosen collection time" in part.
+  · 7 November 2026: What The Truck now has "Sold-out and stock limits per event" in part.
+  · shot comparison-uk-changes.png
+  ✓ no TSE link outside Germany
+  ✓ no browser errors
+  · shot comparison-uk-c1-c2.png
+
+── /uk — C4, C5, and otherwise unchanged (compared with HEAD) ──────────────────────────────────────────
+  ✓ both 200 (this tree 200, HEAD 200)
+  ✓ C5 under the headline
+  ✓ C4 after the "what it does" subtitle (14, the UK's count)
+  ✓ the rest of the landing's visible text is identical to HEAD's
+  ✓ the landing's element tree (tags and classes, outside the footer) is identical to HEAD's
+  ✓ no browser errors
+  · shot landing-uk-hero.png
+  · shot landing-uk-laptop.png
+  · shot landing-uk-laptop-HEAD.png
+
+── the footer — laptop (1280px) ────────────────────────────────────────────────────────────────────────
+  ✓ columns Product · Resources · Company · Legal
+  ✓ Resources: Pre-order system, Online ordering, Kitchen display (KDS), Product information, Guides — the UK pages
+  ✓ Product information appears once in the footer
+  ✓ one row, in the order Product, Resources, Company, Legal
+  ✓ no sideways scroll; no word split (every column at least its longest word)
+  · country button at 1103,833
+  · shot footer-laptop.png
+  · shot footer-laptop-viewport.png
+  · shot footer-laptop-HEAD.png (before)
+
+── the footer — phone-390 (390px) ──────────────────────────────────────────────────────────────────────
+  ✓ columns Product · Resources · Company · Legal
+  ✓ Resources: Pre-order system, Online ordering, Kitchen display (KDS), Product information, Guides — the UK pages
+  ✓ Product information appears once in the footer
+  ✓ two by two: Product and Resources, then Company and Legal
+  ✓ no sideways scroll; no word split (every column at least its longest word)
+  · country button at 161,780
+  · shot footer-phone-390.png
+  · shot footer-phone-390-viewport.png
+  · shot footer-phone-390-HEAD.png (before)
+
+── the footer — phone-320 (320px) ──────────────────────────────────────────────────────────────────────
+  ✓ columns Product · Resources · Company · Legal
+  ✓ Resources: Pre-order system, Online ordering, Kitchen display (KDS), Product information, Guides — the UK pages
+  ✓ Product information appears once in the footer
+  ✓ two by two: Product and Resources, then Company and Legal
+  ✓ no sideways scroll; no word split (every column at least its longest word)
+  · country button at 126,636
+  · shot footer-phone-320.png
+  · shot footer-phone-320-viewport.png
+  ✓ /de at 390px: no sideways scroll, no column narrower than its words
+  · shot footer-de-390.png
+  ✓ /kz at 390px: no sideways scroll, no column narrower than its words
+  · shot footer-kz-390.png
+
+── the sitemap — under 2 seconds ───────────────────────────────────────────────────────────────────────
+  ✓ first request: 200, 21 ms, 2181 URLs; has /uk/guides/food-truck-pre-orders and /de/tse-kasse-foodtruck
+  ✓ second request: 200, 4 ms, 2181 URLs; has /uk/guides/food-truck-pre-orders and /de/tse-kasse-foodtruck
+  ✓ /llms.txt names the UK guide and the German TSE page
+
+✅ website-content-v3 screens: 59 passed, 0 failed

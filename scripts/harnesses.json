@@ -274,7 +274,8 @@
     "site-accuracy-fixes.cjs",
     "seo-wording.cjs",
     "seo-wording-2.cjs",
-    "repeat-events.cjs"
+    "repeat-events.cjs",
+    "website-content-v3.cjs"
   ],
   "excluded": {
     "$comment": "Every other scripts/*.cjs file, with the reason it is NOT in the list above. The runner checks this covers the directory.",

@@ -7,7 +7,7 @@
     "pillOrdering": "Online poručivanje",
     "pillSlots": "Termini preuzimanja",
     "pillKitchen": "Kontrola kuhinje",
-    "subtitle": "Neka kupci poručuju unapred, biraju vreme preuzimanja i pomognu vam da sve držite pod kontrolom — gde god da ste.",
+    "subtitle": "Online porudžbine unapred sa ličnim preuzimanjem za food truckove i street food kombije, uz vremena preuzimanja koja ograničavate prema kapacitetu kuhinje.",
     "devicesLabel": "Kupac poručuje picu Margarita na telefonu i ona se pojavljuje na tabletu u kuhinji.",
     "today": "Danas",
     "place": "Glavni trg",
@@ -73,7 +73,8 @@
     "whatsappText": "Vaš WhatsApp dobija odgovore dok vozite do lokacije ili stojite za roštiljem, na osnovu vašeg menija i rasporeda.",
     "signalLost": "Nema signala",
     "selected": "izabrano",
-    "full": "popunjeno"
+    "full": "popunjeno",
+    "allergens": "{count, plural, one {Za svako jelo označite # glavni alergen, kako bi kupci mogli da provere pre nego što poruče.} few {Za svako jelo označite # glavna alergena, kako bi kupci mogli da provere pre nego što poruče.} other {Za svako jelo označite # glavnih alergena, kako bi kupci mogli da provere pre nego što poruče.}}"
   },
   "chalkboard": {
     "eyebrow": "TRENUTNO PRETVARANJE ZA 60 SEKUNDI",

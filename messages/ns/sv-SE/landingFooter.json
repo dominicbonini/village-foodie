@@ -9,7 +9,8 @@
   "columns": {
     "product": "Produkt",
     "company": "Företag",
-    "legal": "Juridiskt"
+    "legal": "Juridiskt",
+    "resources": "Resurser"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "Från teamet bakom <b>Village Foodie</b>",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Ladda ner på App Store",
     "googlePlayLink": "Hämta HatchGrab på Google Play",
     "googlePlayAlt": "Ladda ned på Google Play"
-  }
+  },
+  "preOrderSystem": "Förbeställning",
+  "onlineOrdering": "Onlinebeställning",
+  "kds": "Köksskärm (KDS)",
+  "productInfo": "Produktinformation",
+  "guides": "Guider"
 }

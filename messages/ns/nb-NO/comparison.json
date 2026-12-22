@@ -392,5 +392,16 @@
       "label": "Gratis prøveperiode",
       "explain": "Tid til å bruke systemet gratis før du betaler."
     }
+  },
+  "about": {
+    "published": "HatchGrab publiserer denne sammenligningen og er selv med i den. Vi sjekker konkurrentenes priser og funksjoner mot informasjonen de har publisert, med en lenke og datoen for hver sjekk. Har du funnet en feil? Send e-post til <mail>{email}</mail>, så retter vi den.",
+    "purpose": "Bruk den til å velge riktig system for matbilen din, også når det ikke er HatchGrab."
+  },
+  "changes": {
+    "title": "Endringer",
+    "price": "{date}: {tool} ({plan}) endret månedsprisen fra {from} til {to}.",
+    "featureYes": "{date}: {tool} har nå «{feature}».",
+    "featurePartial": "{date}: {tool} har nå «{feature}» delvis.",
+    "featureNo": "{date}: {tool} har ikke lenger «{feature}»."
   }
 }

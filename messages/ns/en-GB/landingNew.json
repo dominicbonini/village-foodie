@@ -7,7 +7,7 @@
     "pillOrdering": "Online ordering",
     "pillSlots": "Collection slots",
     "pillKitchen": "Kitchen control",
-    "subtitle": "Let customers order ahead, choose collection times and help you stay in control — wherever you are.",
+    "subtitle": "Online pre-orders and click and collect for food trucks and street food vans, with collection times you can limit to what your kitchen can cook.",
     "devicesLabel": "A customer orders a Margherita on their phone and it appears on the kitchen tablet.",
     "today": "Today",
     "place": "Market Square",
@@ -73,7 +73,8 @@
     "whatsappText": "Your WhatsApp gets answered while you’re driving to the pitch or at the grill, using your own menu and schedule.",
     "signalLost": "Signal lost",
     "selected": "selected",
-    "full": "full"
+    "full": "full",
+    "allergens": "{count, plural, one {Record the # major allergens for each dish, so customers can check before they order.} other {Record the # major allergens for each dish, so customers can check before they order.}}"
   },
   "chalkboard": {
     "eyebrow": "INSTANT 60-SECOND CONVERSION",

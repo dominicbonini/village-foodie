@@ -7,7 +7,7 @@
     "pillOrdering": "Online-Bestellung",
     "pillSlots": "Abholzeiten",
     "pillKitchen": "Küchensteuerung",
-    "subtitle": "Lassen Sie Kunden vorbestellen und ihre Abholzeit wählen – und behalten Sie die Kontrolle, wo auch immer Sie stehen.",
+    "subtitle": "Online-Vorbestellung und Click & Collect für Foodtrucks und Imbisswagen, mit Abholzeiten, die Sie an die Kapazität Ihrer Küche anpassen.",
     "devicesLabel": "Ein Kunde bestellt auf seinem Smartphone eine Margherita, und sie erscheint auf dem Tablet in der Küche.",
     "today": "Heute",
     "place": "Marktplatz",
@@ -73,7 +73,8 @@
     "whatsappText": "Ihre WhatsApp-Nachrichten werden beantwortet, während Sie zum Standort fahren oder am Grill stehen – mit Ihrer eigenen Speisekarte und Ihren Terminen.",
     "signalLost": "Kein Empfang",
     "selected": "ausgewählt",
-    "full": "ausgebucht"
+    "full": "ausgebucht",
+    "allergens": "{count, plural, one {Erfassen Sie für jedes Gericht die # Hauptallergene, damit Kunden sie vor der Bestellung prüfen können.} other {Erfassen Sie für jedes Gericht die # Hauptallergene, damit Kunden sie vor der Bestellung prüfen können.}}"
   },
   "chalkboard": {
     "eyebrow": "SOFORTIGE UMWANDLUNG IN 60 SEKUNDEN",

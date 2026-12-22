@@ -7,7 +7,7 @@
     "pillOrdering": "Encomendas online",
     "pillSlots": "Horas de levantamento",
     "pillKitchen": "Controlo da cozinha",
-    "subtitle": "Os clientes encomendam com antecedência e escolhem a hora de levantamento, e o controlo continua nas suas mãos, esteja onde estiver.",
+    "subtitle": "Encomendas antecipadas online e levantamento no local para food trucks e roulottes, com horas de levantamento limitadas ao que a sua cozinha consegue preparar.",
     "devicesLabel": "Um cliente encomenda uma Margherita no telemóvel e a encomenda aparece no tablet da cozinha.",
     "today": "Hoje",
     "place": "Praça do Mercado",
@@ -73,7 +73,8 @@
     "whatsappText": "O seu WhatsApp responde enquanto conduz até ao local ou está à grelha, com base na sua ementa e na sua agenda.",
     "signalLost": "Sem rede",
     "selected": "selecionada",
-    "full": "cheia"
+    "full": "cheia",
+    "allergens": "{count, plural, one {Registe os # alergénios principais de cada prato, para que os clientes possam verificar antes de encomendar.} many {Registe os # alergénios principais de cada prato, para que os clientes possam verificar antes de encomendar.} other {Registe os # alergénios principais de cada prato, para que os clientes possam verificar antes de encomendar.}}"
   },
   "chalkboard": {
     "eyebrow": "CONVERSÃO INSTANTÂNEA EM 60 SEGUNDOS",

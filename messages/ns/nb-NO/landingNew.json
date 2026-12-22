@@ -7,7 +7,7 @@
     "pillOrdering": "Nettbestilling",
     "pillSlots": "Hentetider",
     "pillKitchen": "Styr på kjøkkenet",
-    "subtitle": "La kundene forhåndsbestille og velge hentetid, og behold kontrollen – uansett hvor du står.",
+    "subtitle": "Forhåndsbestilling på nett og bestill og hent for matbiler og street food-vogner, med hentetider du kan begrense til det kjøkkenet ditt rekker å lage.",
     "devicesLabel": "En kunde bestiller en Margherita på telefonen, og den dukker opp på nettbrettet på kjøkkenet.",
     "today": "I dag",
     "place": "Torget",
@@ -73,7 +73,8 @@
     "whatsappText": "WhatsApp-meldingene dine blir besvart mens du kjører til standplassen eller står ved grillen, ut fra din egen meny og kalender.",
     "signalLost": "Ingen dekning",
     "selected": "valgt",
-    "full": "fullt"
+    "full": "fullt",
+    "allergens": "{count, plural, one {Registrer de # viktigste allergenene for hver rett, slik at kundene kan sjekke før de bestiller.} other {Registrer de # viktigste allergenene for hver rett, slik at kundene kan sjekke før de bestiller.}}"
   },
   "chalkboard": {
     "eyebrow": "KONVERTERING PÅ 60 SEKUNDER",

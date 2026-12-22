@@ -66,7 +66,9 @@
     "stopFuture": "Stop fremtidige datoer",
     "skipped": "Oversprungne datoer ({count})",
     "addBack": "Tilføj denne dato igen",
-    "addedBack": "{date} er tilføjet igen"
+    "addedBack": "{date} er tilføjet igen",
+    "stopped": "Stoppet",
+    "endedSection": "Afsluttede ({count})"
   },
   "edit": {
     "title": "Rediger fremtidige datoer",

@@ -9,7 +9,8 @@
   "columns": {
     "product": "প্রোডাক্ট",
     "company": "কোম্পানি",
-    "legal": "আইনি"
+    "legal": "আইনি",
+    "resources": "রিসোর্স"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b>-এর নির্মাতাদের কাছ থেকে",
@@ -18,5 +19,10 @@
     "appStoreAlt": "App Store থেকে ডাউনলোড করুন",
     "googlePlayLink": "Google Play থেকে HatchGrab নিন",
     "googlePlayAlt": "Google Play-তে পাবেন"
-  }
+  },
+  "preOrderSystem": "প্রি-অর্ডার সিস্টেম",
+  "onlineOrdering": "অনলাইন অর্ডার",
+  "kds": "কিচেন ডিসপ্লে (KDS)",
+  "productInfo": "প্রোডাক্টের তথ্য",
+  "guides": "গাইড"
 }

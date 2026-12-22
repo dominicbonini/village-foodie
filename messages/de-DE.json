@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Produkt",
       "company": "Unternehmen",
-      "legal": "Rechtliches"
+      "legal": "Rechtliches",
+      "resources": "Ressourcen"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "Von den Machern von <b>Village Foodie</b>",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Laden im App Store",
       "googlePlayLink": "HatchGrab bei Google Play herunterladen",
       "googlePlayAlt": "Jetzt bei Google Play"
-    }
+    },
+    "preOrderSystem": "Vorbestellsystem",
+    "onlineOrdering": "Online-Bestellung",
+    "kds": "Küchenmonitor (KDS)",
+    "productInfo": "Produktinformationen",
+    "guides": "Ratgeber"
   },
   "contactPage": {
     "meta": {
@@ -7301,6 +7307,17 @@
         "label": "Kostenloser Test",
         "explain": "Zeit, das System kostenlos zu nutzen, bevor etwas fällig wird."
       }
+    },
+    "about": {
+      "published": "HatchGrab veröffentlicht diesen Vergleich und ist selbst darin enthalten. Wir prüfen Preise und Funktionen der Mitbewerber anhand ihrer veröffentlichten Angaben, mit Link und Datum jeder Prüfung. Sie haben einen Fehler entdeckt? Schreiben Sie an <mail>{email}</mail>, und wir korrigieren ihn.",
+      "purpose": "Nutzen Sie ihn, um das richtige System für Ihren Foodtruck zu finden, auch wenn das nicht HatchGrab ist."
+    },
+    "changes": {
+      "title": "Änderungen",
+      "price": "{date}: {tool} ({plan}) hat seinen Monatspreis von {from} auf {to} geändert.",
+      "featureYes": "{date}: {tool} bietet jetzt „{feature}“.",
+      "featurePartial": "{date}: {tool} bietet jetzt teilweise „{feature}“.",
+      "featureNo": "{date}: {tool} bietet „{feature}“ nicht mehr."
     }
   },
   "demoLinkEmail": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Online-Bestellung",
       "pillSlots": "Abholzeiten",
       "pillKitchen": "Küchensteuerung",
-      "subtitle": "Lassen Sie Kunden vorbestellen und ihre Abholzeit wählen – und behalten Sie die Kontrolle, wo auch immer Sie stehen.",
+      "subtitle": "Online-Vorbestellung und Click & Collect für Foodtrucks und Imbisswagen, mit Abholzeiten, die Sie an die Kapazität Ihrer Küche anpassen.",
       "devicesLabel": "Ein Kunde bestellt auf seinem Smartphone eine Margherita, und sie erscheint auf dem Tablet in der Küche.",
       "today": "Heute",
       "place": "Marktplatz",
@@ -7808,7 +7825,8 @@
       "whatsappText": "Ihre WhatsApp-Nachrichten werden beantwortet, während Sie zum Standort fahren oder am Grill stehen – mit Ihrer eigenen Speisekarte und Ihren Terminen.",
       "signalLost": "Kein Empfang",
       "selected": "ausgewählt",
-      "full": "ausgebucht"
+      "full": "ausgebucht",
+      "allergens": "{count, plural, one {Erfassen Sie für jedes Gericht die # Hauptallergene, damit Kunden sie vor der Bestellung prüfen können.} other {Erfassen Sie für jedes Gericht die # Hauptallergene, damit Kunden sie vor der Bestellung prüfen können.}}"
     },
     "chalkboard": {
       "eyebrow": "SOFORTIGE UMWANDLUNG IN 60 SEKUNDEN",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Künftige Termine beenden",
       "skipped": "Ausgelassene Termine ({count})",
       "addBack": "Diesen Termin wieder hinzufügen",
-      "addedBack": "{date} wieder hinzugefügt"
+      "addedBack": "{date} wieder hinzugefügt",
+      "stopped": "Gestoppt",
+      "endedSection": "Beendet ({count})"
     },
     "edit": {
       "title": "Künftige Termine bearbeiten",
@@ -8395,6 +8415,51 @@
       "stopping": "Wird beendet…",
       "done": "{count, plural, =0 {Es wurden keine Termine entfernt.} one {# Termin entfernt.} other {# Termine entfernt.}}",
       "kept": "{date} hat {count, plural, one {# Bestellung} other {# Bestellungen}} und bleibt daher. Sagen Sie diesen Termin einzeln ab, wenn Sie nicht da sein werden. Die Kunden werden dann benachrichtigt."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Online-Vorbestellung für Foodtrucks: Anleitung | HatchGrab",
+      "description": "Praxisleitfaden zur Vorbestellung am Foodtruck: Abholzeiten, Küchenkapazität, Bestand, Bestellungen vor Ort und schlechter Empfang – ohne App für Kunden.",
+      "h1": "So nehmen Sie Online-Vorbestellungen für Ihren Foodtruck an",
+      "intro": "Mit Vorbestellungen am Foodtruck bestellen Kunden online, bevor sie kommen, und wählen, wann sie ihr Essen abholen. Gut umgesetzt verteilen Vorbestellungen den Andrang, verkürzen die Schlange und zeigen Ihnen schon vor dem Service, was Sie vorbereiten müssen.",
+      "defQ": "Was ist ein Vorbestellsystem für Foodtrucks?",
+      "defA": "Mit einem Vorbestellsystem für Foodtrucks bestellen Kunden ihr Essen online, bevor sie zum Foodtruck kommen, und wählen eine Abholzeit. Der Foodtruck sieht die Bestellung auf einem Küchenmonitor und bereitet sie zur Abholung vor. Bei manchen Systemen können Kunden auch online bezahlen, die Bestellungen pro Abholzeit lassen sich begrenzen, und Artikel werden als ausverkauft markiert, wenn der Bestand aufgebraucht ist.",
+      "s1Title": "1. Geben Sie Kunden einen einzigen Ort zum Bestellen",
+      "s1": "Nutzen Sie einen Bestelllink und teilen Sie ihn überall: in Ihren Social-Media-Beiträgen und Ihrem Profil, auf Ihrer Website, in lokalen Gruppen am Tag Ihres Einsatzes und als QR-Code am Foodtruck. Kunden öffnen den Link auf dem Smartphone, wählen ihr Essen und eine Abholzeit und bezahlen online oder am Foodtruck, je nachdem, was Sie anbieten. Sie sollten keine App herunterladen müssen, denn die meisten tun es nicht.",
+      "s2Title": "2. Bieten Sie Abholzeiten an statt „so schnell wie möglich“",
+      "s2": "Lassen Sie Kunden eine Abholzeit wählen. Legen Sie die Abstände passend zu Ihrem Essen fest: alle 5 Minuten für Kaffee, alle 10 oder 15 Minuten für Pizzen oder Burger.",
+      "s3Title": "3. Begrenzen Sie die Bestellungen auf das, was Ihre Küche schafft",
+      "s3": "Wenn Ihre Küche zu Stoßzeiten überlastet ist, begrenzen Sie, wie viele Bestellungen Kunden pro Abholzeit buchen können. Erlauben Sie zum Beispiel in einem 10-Minuten-Zeitfenster nur so viele Pizzen, wie Ihr Ofen backen kann. Passen Sie die Limits an Ihre Speisekarte und Ihre Ausstattung an.",
+      "s4Title": "4. Halten Sie den Bestand aktuell",
+      "s4": "Wenn Sie 60 Burger dabeihaben, tragen Sie 60 ein, damit Kunden nicht mehr bestellen können, als Sie haben. Erreicht der Bestand eines Artikels null, sollte er automatisch als ausverkauft markiert werden, online und an der Ausgabe.",
+      "s5Title": "5. Vorbestellungen und Bestellungen vor Ort gemeinsam abwickeln",
+      "s5": "Vorbestellungen und Bestellungen vor Ort kommen aus derselben Küche. Wählen Sie ein System, das beide auf einem Küchenmonitor zeigt, damit Ihr Team alles sieht, was zubereitet werden muss, und Kunden mit Vorbestellung nicht wegen der Bestellungen vor Ort warten müssen. Sie brauchen keine besondere Ausstattung: Ein Webbrowser, ein iPad oder ein Android-Tablet genügt.",
+      "s6Title": "6. Legen Sie fest, wie Kunden bezahlen",
+      "s6": "Kunden können online bei der Bestellung bezahlen oder bei der Abholung am Foodtruck. Online-Zahlung bedeutet weniger nicht abgeholte Bestellungen, dafür fallen Kartenzahlungsgebühren an. Bei Zahlung am Foodtruck nutzen Sie Ihr vorhandenes Kartenterminal, und Ihr Zahlungsanbieter berechnet seine üblichen Gebühren. Machen Sie die Zahlungsmöglichkeiten vor der Bestellung klar und legen Sie fest, wie lange Sie eine Bestellung aufheben, wenn jemand zu spät kommt.",
+      "s7Title": "7. Sagen Sie Kunden, wo Sie stehen",
+      "s7": "Vorbestellungen funktionieren nur, wenn Kunden wissen, wo und wann sie Sie finden. Halten Sie eine Terminseite aktuell und verlinken Sie sie in Ihren sozialen Medien.",
+      "s8Title": "8. Planen Sie für den Fall ohne Empfang",
+      "s8": "Auf Wiesen, Festivals und Veranstaltungen im Freien ist der Empfang oft schlecht. Prüfen Sie, was Ihr System macht, wenn die Verbindung abbricht: ob es die Online-Bestellung pausieren kann, damit keine Bestellungen unbemerkt eingehen, und ob Ihr Team Bestellungen vor Ort weiter offline erfassen kann.",
+      "lookTitle": "Worauf Sie bei einem Vorbestellsystem für Foodtrucks achten sollten",
+      "look1": "Kunden können ohne App-Download bestellen",
+      "look2": "Kunden können eine Abholzeit wählen",
+      "look3": "Sie können die Bestellungen pro Zeitfenster begrenzen, wenn Ihre Küche es braucht",
+      "look4": "Artikel werden automatisch als ausverkauft markiert, wenn ihr Bestand aufgebraucht ist",
+      "look5": "Online-Bestellungen und Bestellungen vor Ort erscheinen auf demselben Küchenmonitor",
+      "look6": "Es funktioniert zusammen mit Ihrem vorhandenen Kartenterminal",
+      "look7": "Es ist klar, was passiert, wenn Ihre Verbindung abbricht",
+      "look8": "Die Gebühren sind klar, auch etwaige Gebühren auf Bestellungen vor Ort",
+      "look9": "Sie können Ihre Umsatzsummen herunterladen",
+      "faqTitle": "Häufige Fragen von Betreibern",
+      "q1": "Brauchen Kunden eine App, um vorzubestellen?",
+      "a1": "Nein. Ein gutes System funktioniert im Webbrowser des Smartphones, über einen Link oder QR-Code.",
+      "q2": "Kann ich Vorbestellungen annehmen, ohne mein Kartenlesegerät zu ersetzen?",
+      "a2": "Ja, wenn das System für Zahlungen vor Ort zusammen mit Ihrem vorhandenen Kartenterminal funktioniert.",
+      "q3": "Was passiert, wenn ich auf einer Wiese keinen Empfang habe?",
+      "a3": "Das hängt vom System ab. Achten Sie auf eines, das die Online-Bestellung pausieren kann und Ihnen trotzdem erlaubt, Bestellungen vor Ort offline zu erfassen.",
+      "closing": "HatchGrab verbindet Online-Vorbestellungen und Küchensteuerung in einem System, das für Foodtrucks und mobile Gastronomie gemacht ist. Kunden wählen, wann sie abholen, und Ihr Team sieht Online-Bestellungen und Bestellungen vor Ort auf einem Küchenmonitor. Kostenlos testen, ohne Karte.",
+      "linkText": "So nehmen Sie Online-Vorbestellungen für Ihren Foodtruck an"
     }
   }
 }

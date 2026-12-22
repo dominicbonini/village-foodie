@@ -7,7 +7,7 @@
     "pillOrdering": "Commande en ligne",
     "pillSlots": "Créneaux de retrait",
     "pillKitchen": "Gestion de la cuisine",
-    "subtitle": "Vos clients commandent à l’avance et choisissent leur heure de retrait, et vous gardez le contrôle, où que vous soyez.",
+    "subtitle": "Précommande en ligne et click and collect pour food trucks et camions de street food, avec des heures de retrait limitées à ce que votre cuisine peut préparer.",
     "devicesLabel": "Un client commande une Margherita sur son téléphone et elle s’affiche sur la tablette de la cuisine.",
     "today": "Aujourd’hui",
     "place": "Place du Marché",
@@ -73,7 +73,8 @@
     "whatsappText": "Votre WhatsApp répond pendant que vous roulez vers votre emplacement ou que vous êtes au grill, à partir de votre propre carte et de votre planning.",
     "signalLost": "Réseau perdu",
     "selected": "sélectionné",
-    "full": "complet"
+    "full": "complet",
+    "allergens": "{count, plural, one {Indiquez les # allergènes majeurs de chaque plat, pour que les clients puissent vérifier avant de commander.} many {Indiquez les # allergènes majeurs de chaque plat, pour que les clients puissent vérifier avant de commander.} other {Indiquez les # allergènes majeurs de chaque plat, pour que les clients puissent vérifier avant de commander.}}"
   },
   "chalkboard": {
     "eyebrow": "CONVERSION INSTANTANÉE EN 60 SECONDES",

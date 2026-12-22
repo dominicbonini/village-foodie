@@ -426,7 +426,7 @@ export async function addDateBack(db: SupabaseClient, truck: PitchTruck, pitch: 
 }
 
 /** The truck's pitches with what the Regular pitches screen shows: the next real date, how many future dates, the skipped dates. */
-export async function listPitches(db: SupabaseClient, truckId: string, today: string): Promise<(PitchRow & { next: { id: string; date: string; start_time: string | null; end_time: string | null } | null; upcoming: number; skipped: string[]; stopped: boolean; ended_on: string | null })[]> {
+export async function listPitches(db: SupabaseClient, truckId: string, today: string): Promise<(PitchRow & { next: { id: string; date: string; start_time: string | null; end_time: string | null } | null; upcoming: number; skipped: string[]; stopped: boolean; halted: boolean; ended_on: string | null })[]> {
   const { data, error } = await db.from('regular_pitches').select(PITCH_COLUMNS).eq('truck_id', truckId).order('created_at', { ascending: true })
   if (error) throw new Error(`regular pitches: ${error.message}`)
   const pitches = (data ?? []) as unknown as PitchRow[]
@@ -443,18 +443,24 @@ export async function listPitches(db: SupabaseClient, truckId: string, today: st
      * date kept, earlier than end_date only when the pitch was stopped before its first date) and has no date left. A pitch whose dates
      * were each cancelled on its own is NOT ended: its skipped dates can still be added back. */
     const stoppedEarly = !!p.end_date && mine.length === 0 && !!p.generated_until && p.generated_until < p.end_date
-    const stopped = (!!p.end_date && p.end_date < today) || stoppedEarly
+    /* website-content-v3 (22 December 2026; Open items 112): HALTED — stopped, but a later date with orders was kept (Stop future dates keeps
+     * a date that has orders, after the new end date; or, stopped before its first date, nothing is made after the stop day, which is then
+     * before the first date). Its card says "Stopped" with "Next: <that date>" and has no Edit / Stop buttons: nothing is left for them to
+     * change. It is not ended while that date is to come (it was "Ended" from the day after the stop day). */
+    const halted = !!p.end_date && mine.length > 0 && (mine.every(r => r.event_date > p.end_date!) || (!!p.generated_until && p.generated_until < p.first_date))
+    const stopped = !halted && ((!!p.end_date && p.end_date < today) || stoppedEarly)
     return {
       ...p,
       next: n ? { id: n.id, date: n.event_date, start_time: n.start_time, end_time: n.end_time } : null,
       upcoming: mine.length,
-      skipped: stopped ? [] : (p.skip_dates ?? []).filter(d => d >= today && (!p.end_date || d <= p.end_date)).sort(),
+      skipped: stopped || halted ? [] : (p.skip_dates ?? []).filter(d => d >= today && (!p.end_date || d <= p.end_date)).sort(),
       stopped,
+      halted,
       /** The day it ended, for "Ended …". */
       ended_on: stopped ? (stoppedEarly ? p.generated_until : p.end_date) : null,
     }
   })
-  // Running pitches first, ended ones after (each group in the order they were made).
+  // Running pitches first, ended ones after (each group in the order they were made) — the screen folds the ended ones away.
   return [...out.filter(p => !p.stopped), ...out.filter(p => p.stopped)]
 }
 

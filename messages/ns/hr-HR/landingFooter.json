@@ -9,7 +9,8 @@
   "columns": {
     "product": "Proizvod",
     "company": "Tvrtka",
-    "legal": "Pravne informacije"
+    "legal": "Pravne informacije",
+    "resources": "Resursi"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "Od tvoraca platforme <b>Village Foodie</b>",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Preuzmite na App Storeu",
     "googlePlayLink": "Nabavite HatchGrab na Google Playu",
     "googlePlayAlt": "Nabavite na Google Playu"
-  }
+  },
+  "preOrderSystem": "Prednarudžbe",
+  "onlineOrdering": "Online naručivanje",
+  "kds": "Kuhinjski zaslon (KDS)",
+  "productInfo": "Informacije o proizvodu",
+  "guides": "Vodiči"
 }

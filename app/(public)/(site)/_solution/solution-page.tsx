@@ -36,6 +36,8 @@ import { comparisonFlagsOf } from '@/lib/comparison-flags'
 import { seoMeta } from '@/lib/seo-meta'
 import { softwareGraph, ldJson } from '@/lib/software-app-ld'
 import { SOLUTION_PAGES, SOLUTION_KEY, type SolutionPage } from '@/lib/solution-pages'
+import { GUIDE_PAGES, GUIDE_KEY } from '@/lib/guides'   // website-content-v3
+import '@/lib/i18n/catalog/guides'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/solutionPages'
 import '@/lib/i18n/catalog/landingNav'
@@ -169,6 +171,9 @@ export function solutionPage(page: SolutionPage) {
     const pricing = pricingLine(s, plans, t)
     const others = SOLUTION_PAGES.filter(p => p !== page).map(p => ({ href: countryPagePath(s.countryCode, p), text: t(`links.${SOLUTION_KEY[p]}`) }))
       .filter((l): l is { href: string; text: string } => !!l.href)
+    // website-content-v3 (22 December 2026): + the guide, after the other two pages (its own link words, guides.<key>.linkText).
+    const guideT = translatorFor(s.locale, 'guides')
+    for (const g of GUIDE_PAGES) { const href = countryPagePath(s.countryCode, g); if (href) others.push({ href, text: guideT(`${GUIDE_KEY[g]}.linkText`) }) }
     const infoPath = countryPagePath(s.countryCode, 'product-information') ?? ROUTER_PATH['product-information']
     const graph = softwareGraph({ visitor, catalog, apps: { ios: flags.iosApp, android: flags.androidApp }, offerUrl: `${HATCHGRAB_ORIGIN}${infoPath}#pricing` })
 

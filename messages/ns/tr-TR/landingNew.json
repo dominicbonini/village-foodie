@@ -7,7 +7,7 @@
     "pillOrdering": "Online sipariş",
     "pillSlots": "Teslim alma saati",
     "pillKitchen": "Mutfak kontrolü",
-    "subtitle": "Müşterileriniz önceden sipariş versin, teslim alma saatini seçsin; siz de nerede olursanız olun kontrolü elinizde tutun.",
+    "subtitle": "Food truck’lar ve seyyar yemek araçları için online ön sipariş ve gel al; teslim alma saatlerini mutfağınızın yetiştirebileceği kadarla sınırlayabilirsiniz.",
     "devicesLabel": "Bir müşteri telefonundan Margarita sipariş eder ve sipariş mutfaktaki tablette görünür.",
     "today": "Bugün",
     "place": "Pazar Meydanı",
@@ -73,7 +73,8 @@
     "whatsappText": "Siz satış noktasına giderken ya da ızgaranın başındayken WhatsApp mesajlarınız kendi menünüz ve programınızla yanıtlanır.",
     "signalLost": "Sinyal yok",
     "selected": "seçili",
-    "full": "dolu"
+    "full": "dolu",
+    "allergens": "{count, plural, one {Her yemek için # temel alerjeni kaydedin; böylece müşteriler sipariş vermeden önce kontrol edebilir.} other {Her yemek için # temel alerjeni kaydedin; böylece müşteriler sipariş vermeden önce kontrol edebilir.}}"
   },
   "chalkboard": {
     "eyebrow": "60 SANİYEDE ANINDA DÖNÜŞÜM",

@@ -9,7 +9,8 @@
   "columns": {
     "product": "Produktas",
     "company": "Įmonė",
-    "legal": "Teisinė informacija"
+    "legal": "Teisinė informacija",
+    "resources": "Ištekliai"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "Iš <b>Village Foodie</b> kūrėjų",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Atsisiųskite iš App Store",
     "googlePlayLink": "Gaukite HatchGrab per Google Play",
     "googlePlayAlt": "Gaukite per Google Play"
-  }
+  },
+  "preOrderSystem": "Išankstinių užsakymų sistema",
+  "onlineOrdering": "Užsakymai internetu",
+  "kds": "Virtuvės ekranas (KDS)",
+  "productInfo": "Informacija apie produktą",
+  "guides": "Gidai"
 }

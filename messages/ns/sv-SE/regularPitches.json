@@ -66,7 +66,9 @@
     "stopFuture": "Stoppa framtida datum",
     "skipped": "Överhoppade datum ({count})",
     "addBack": "Lägg tillbaka datumet",
-    "addedBack": "{date} har lagts tillbaka"
+    "addedBack": "{date} har lagts tillbaka",
+    "stopped": "Stoppad",
+    "endedSection": "Avslutade ({count})"
   },
   "edit": {
     "title": "Redigera framtida datum",

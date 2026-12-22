@@ -66,7 +66,9 @@
     "stopFuture": "이후 날짜 중단",
     "skipped": "건너뛴 날짜 ({count})",
     "addBack": "이 날짜 다시 추가",
-    "addedBack": "{date} 다시 추가됨"
+    "addedBack": "{date} 다시 추가됨",
+    "stopped": "중단됨",
+    "endedSection": "종료됨 ({count})"
   },
   "edit": {
     "title": "이후 날짜 수정",

@@ -22,6 +22,11 @@
 //     It is put back FIRST of all, the newest, by every function above — so cssAsBefore, cssBefore1b and cssBefore1c still return the
 //     stylesheet before footer-1 / footer-1b / footer-1c, and every harness that calls them needs no re-pin of its own. footer-mobile-1
 //     changed no markup (LandingFooter.tsx: comments only), so asBefore is unchanged.
+//   website-content-v3 (22 December 2026, docs/website-content-v3-report.md): Dominic's fourth column, "Resources", between Product and
+//     Company. Put back FIRST of all, the newest, by every function here: asBefore drops the Resources group (it took one of the empty id
+//     slots, so React's ids did not move), and every css* function first puts back its four landing.css edits (WC3_HUNKS — written out here,
+//     exactly: the four column areas, c4, the tablet row and the wide block's five tracks). So no harness that calls this module needs a
+//     re-pin of its own.
 //   LANDED — footer-1 is in this tree (so a harness run on an older worktree leaves its input alone).
 const fs = require('fs'), path = require('path')
 const { execFileSync } = require('child_process')
@@ -36,11 +41,13 @@ const LANDED = /className="foot-group"/.test(fs.readFileSync(path.join(REPO, 'co
 const A = '<a [^>]*>[^<]*</a>'
 const G = '<div class="foot-group"><h2 class="foot-h">[^<]*</h2>'
 const GROUPS = new RegExp(`${G}((?:${A})*)</div>${G}((?:${A})*)</div>${G}((?:${A})*)</div>`, 'g')
+// website-content-v3: the Resources group (components/public/landing/LandingFooter.tsx — the shared footer; the old-look one has none)
+const RESOURCES = new RegExp(`<div class="foot-group" data-footer-resources=""><h2 class="foot-h">[^<]*</h2>(?:${A})*</div>`, 'g')
 const GLOBE = /<svg class="cc-globe"[^>]*>[\s\S]*?<\/svg>/g
 const HOME = /<div class="foot-brand"><a href="[^"]*" class="foot-home" aria-label="[^"]*">(<img [^>]*\/?>)<\/a>/g
 
 function asBefore(html) {
-  html = String(html)
+  html = String(html).replace(RESOURCES, '')
   if (!LANDED || !html.includes('class="foot-group"')) return html
   const footers = (html.match(/<div class="wrap foot-wrap">/g) || []).length
   const groups = (html.match(GROUPS) || []).length
@@ -74,7 +81,24 @@ const LANDED_1B = () => /\n@media not all and \(max-width:899\.5px\)\{\n/.test(f
 const LANDED_1C = () => /\n\.hg-landing \.foot-home \{ display: block; width: fit-content; text-decoration: none; \}\n/.test(fs.readFileSync(path.join(REPO, CSS_FILE), 'utf8'))
 // footer-mobile-1 is in this tree when its phone block is.
 const LANDED_M1 = () => /\n\/\* ── 🔴 footer-mobile-1 \(7 December 2026, Dominic's phone design\)/.test(fs.readFileSync(path.join(REPO, CSS_FILE), 'utf8'))
-function cssBeforeM1(css) { return LANDED_M1() ? undo(css, FOOTERM1) : String(css) }
+// website-content-v3's landing.css edits, exactly (the after text replaced by the before text; throws when one is not there)
+const WC3_HUNKS = [
+  { before: "  .hg-landing .foot-wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr auto;\n    grid-template-areas: \"brand c1 c2 c3\" \"apps c1 c2 c3\" \"base base base base\"; column-gap: 2rem; }\n", after: "  /* website-content-v3 (22 December 2026): FOUR columns — Product, Resources, Company, Legal (c1–c4). The live-look-off footer\n     (components/landing/LandingFooter.tsx, dev only) still has three: its c4 stays empty. */\n  .hg-landing .foot-wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); grid-template-rows: auto 1fr auto;\n    grid-template-areas: \"brand c1 c2 c3 c4\" \"apps c1 c2 c3 c4\" \"base base base base base\"; column-gap: 2rem; }\n" },
+  { before: "", after: "  .hg-landing .foot-group:nth-child(4) { grid-area: c4; }\n" },
+  { before: "  .hg-landing .foot-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none;\n    grid-template-areas: \"brand brand brand\" \"apps apps apps\" \"c1 c2 c3\" \"base base base\"; }\n", after: "  .hg-landing .foot-wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none;\n    grid-template-areas: \"brand brand brand brand\" \"apps apps apps apps\" \"c1 c2 c3 c4\" \"base base base base\"; }\n" },
+  { before: "  .hg-landing .foot-wrap { grid-template-columns: repeat(4, auto); justify-content: space-between; }\n", after: "  .hg-landing .foot-wrap { grid-template-columns: repeat(5, auto); justify-content: space-between; }   /* website-content-v3: badges + four columns */\n" },
+]
+const LANDED_WC3 = () => /"brand c1 c2 c3 c4" "apps c1 c2 c3 c4"/.test(fs.readFileSync(path.join(REPO, CSS_FILE), 'utf8'))
+function cssBeforeWC3(css) {
+  let out = String(css)
+  if (!LANDED_WC3()) return out
+  for (const h of WC3_HUNKS) {
+    if (!out.includes(h.after)) throw new Error('_lp-footer-1 cssBeforeWC3: a website-content-v3 edit is not in the file: ' + h.after.slice(0, 80))
+    out = out.replace(h.after, () => h.before)
+  }
+  return out
+}
+function cssBeforeM1(css) { const c = cssBeforeWC3(css); return LANDED_M1() ? undo(c, FOOTERM1) : c }
 function cssBefore1c(css) { const c = cssBeforeM1(css); return LANDED_1C() ? undo(c, FOOTER1C) : c }
 function cssBefore1b(css) { const c = cssBefore1c(css); return LANDED_1B() ? undo(c, FOOTER1B) : c }
 function cssAsBefore(css) {
@@ -82,4 +106,4 @@ function cssAsBefore(css) {
   return undo(cssBefore1b(css), FOOTER1)
 }
 
-module.exports = { asBefore, cssAsBefore, cssBefore1b, cssBefore1c, cssBeforeM1, LANDED, FOOTER1, FOOTER1B, FOOTER1C, FOOTERM1 }
+module.exports = { asBefore, cssAsBefore, cssBefore1b, cssBefore1c, cssBeforeM1, cssBeforeWC3, LANDED, FOOTER1, FOOTER1B, FOOTER1C, FOOTERM1 }

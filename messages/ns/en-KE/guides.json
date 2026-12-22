@@ -1,0 +1,14 @@
+{
+  "preOrders": {
+    "description": "A practical guide to food truck pre-orders: pick-up times, kitchen limits, stock, walk-ups and poor signal, with no app for customers.",
+    "intro": "Food truck pre-orders let customers order online before they arrive and choose when to pick up their food. Done well, they spread the rush, shorten the queue and tell you what to prepare before service starts.",
+    "defA": "A food truck pre-order system lets customers order food online before arriving at the truck and choose a pick-up time. The truck sees the order on a kitchen screen and prepares it for pick-up. Some systems also let customers pay online, limit orders per pick-up time and mark items sold out when stock runs out.",
+    "s1": "Use one ordering link and share it everywhere: your social media posts and bio, your website, local community groups on the day you trade, and a QR code on the truck. Customers open the link on their phone, choose their food and a pick-up time, and pay online or at the truck, depending on what you offer. They shouldn’t need to download an app, because most won’t.",
+    "s2Title": "2. Offer pick-up times, not “as soon as possible”",
+    "s2": "Let customers choose a pick-up time. Space the times to suit your food: every 5 minutes for coffee, every 10 or 15 for pizzas or burgers.",
+    "s3": "If your kitchen gets overwhelmed at busy times, limit how many orders customers can book into each pick-up time. For example, allow only as many pizzas in a 10-minute slot as your oven can bake. Adjust the limits to suit your menu and equipment.",
+    "s6": "Customers can pay online when they order, or at the truck when they pick up. Online payment means fewer no-shows, but card processing fees apply. Paying at the truck uses the card terminal you already have, and your card provider charges its usual fees. Make the payment options clear before customers order, and decide how long you’ll hold an order if someone picks up late.",
+    "look2": "Customers can choose a pick-up time",
+    "closing": "HatchGrab combines online pre-orders and kitchen management in one system built for food trucks and mobile caterers. Customers choose when to pick up, and your team sees online and walk-up orders on one kitchen screen. Try it free, no card needed."
+  }
+}

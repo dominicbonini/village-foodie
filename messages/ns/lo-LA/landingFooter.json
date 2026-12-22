@@ -9,7 +9,8 @@
   "columns": {
     "product": "ຜະລິດຕະພັນ",
     "company": "ບໍລິສັດ",
-    "legal": "ກົດໝາຍ"
+    "legal": "ກົດໝາຍ",
+    "resources": "ແຫຼ່ງຂໍ້ມູນ"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "ຈາກທີມງານຜູ້ສ້າງ <b>Village Foodie</b>",
@@ -18,5 +19,10 @@
     "appStoreAlt": "ດາວໂຫຼດໃນ App Store",
     "googlePlayLink": "ຮັບ HatchGrab ໃນ Google Play",
     "googlePlayAlt": "ມີໃຫ້ດາວໂຫຼດໃນ Google Play"
-  }
+  },
+  "preOrderSystem": "ລະບົບສັ່ງລ່ວງໜ້າ",
+  "onlineOrdering": "ສັ່ງອາຫານອອນລາຍ",
+  "kds": "ໜ້າຈໍຄົວ (KDS)",
+  "productInfo": "ຂໍ້ມູນຜະລິດຕະພັນ",
+  "guides": "ຄູ່ມື"
 }

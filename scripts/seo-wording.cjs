@@ -116,8 +116,10 @@ const chars = s => [...s].length
   head('4 · the landing: head only; links from /features and /faq')
   const landing = read('app/(public)/(site)/landing/page.tsx')
   t("the landing's metadata comes from seoMeta('home')", /seoMeta\('home'/.test(landing))
-  t('the landing page, its sections and the footers carry no product-information link', !/ProductInfoLink|href=[^>]*product-information|countryPagePath\([^)]*'product-information'/.test(landing + read('components/public/landing/landing-current-sections.tsx'))
-    && !['components/public/landing/LandingFooter.tsx', 'components/landing/LandingFooter.tsx'].some(f => /product-information/.test(read(f))))
+  // ⚠️ RE-PINNED (website-content-v3, 22 December 2026): the shared footer's "Resources" column links to the visitor's country's product
+  // information page (Dominic's footer change) — once, nowhere else in the footer. The landing page and the dev-only old-look footer still don't.
+  t('the landing page and its sections carry no product-information link; the shared footer has it once (Resources)', !/ProductInfoLink|href=[^>]*product-information|countryPagePath\([^)]*'product-information'/.test(landing + read('components/public/landing/landing-current-sections.tsx'))
+    && !/product-information/.test(read('components/landing/LandingFooter.tsx')) && (read('components/public/landing/LandingFooter.tsx').match(/'product-information'/g) || []).length === 1)
   for (const f of ['app/(public)/(site)/features/page.tsx', 'app/(public)/(site)/faq/page.tsx']) {
     const s = read(f)
     // ⚠️ RE-PINNED (seo-wording-2): the link component now takes the country and builds the product-information address itself.

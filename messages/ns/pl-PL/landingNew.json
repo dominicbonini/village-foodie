@@ -7,7 +7,7 @@
     "pillOrdering": "Zamówienia online",
     "pillSlots": "Godziny odbioru",
     "pillKitchen": "Kontrola kuchni",
-    "subtitle": "Klienci zamawiają z wyprzedzeniem i wybierają godzinę odbioru, a ty zachowujesz kontrolę — gdziekolwiek jesteś.",
+    "subtitle": "Zamówienia online z wyprzedzeniem i odbiór osobisty dla food trucków i stoisk ze street foodem, z godzinami odbioru dopasowanymi do tego, co zdąży przygotować twoja kuchnia.",
     "devicesLabel": "Klient zamawia Margheritę na telefonie, a zamówienie pojawia się na tablecie w kuchni.",
     "today": "Dziś",
     "place": "Rynek",
@@ -73,7 +73,8 @@
     "whatsappText": "Twój WhatsApp odpowiada, gdy jedziesz na miejsce albo stoisz przy grillu — na podstawie twojego menu i harmonogramu.",
     "signalLost": "Brak zasięgu",
     "selected": "wybrana",
-    "full": "zapełniona"
+    "full": "zapełniona",
+    "allergens": "{count, plural, one {Zapisuj przy każdym daniu informacje o # głównym alergenie, aby klienci mogli je sprawdzić przed zamówieniem.} few {Zapisuj przy każdym daniu informacje o # głównych alergenach, aby klienci mogli je sprawdzić przed zamówieniem.} many {Zapisuj przy każdym daniu informacje o # głównych alergenach, aby klienci mogli je sprawdzić przed zamówieniem.} other {Zapisuj przy każdym daniu informacje o # głównych alergenach, aby klienci mogli je sprawdzić przed zamówieniem.}}"
   },
   "chalkboard": {
     "eyebrow": "BŁYSKAWICZNA ZAMIANA W 60 SEKUND",

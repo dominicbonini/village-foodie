@@ -392,5 +392,16 @@
       "label": "Coba gratis",
       "explain": "Waktu untuk memakai sistem secara gratis sebelum membayar."
     }
+  },
+  "about": {
+    "published": "HatchGrab menerbitkan perbandingan ini dan termasuk di dalamnya. Kami mengecek harga dan fitur pesaing berdasarkan informasi yang mereka publikasikan, lengkap dengan link dan tanggal setiap pengecekan. Menemukan kesalahan? Kirim email ke <mail>{email}</mail> dan kami akan memperbaikinya.",
+    "purpose": "Gunakan perbandingan ini untuk memilih sistem yang tepat bagi truk Anda, meskipun itu bukan HatchGrab."
+  },
+  "changes": {
+    "title": "Perubahan",
+    "price": "{date}: {tool} ({plan}) mengubah harga bulanannya dari {from} menjadi {to}.",
+    "featureYes": "{date}: {tool} kini memiliki “{feature}”.",
+    "featurePartial": "{date}: {tool} kini memiliki “{feature}” sebagian.",
+    "featureNo": "{date}: {tool} tidak lagi memiliki “{feature}”."
   }
 }

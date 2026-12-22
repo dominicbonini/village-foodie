@@ -66,7 +66,9 @@
     "stopFuture": "آئندہ تاریخیں روکیں",
     "skipped": "چھوڑی گئی تاریخیں ({count})",
     "addBack": "یہ تاریخ واپس شامل کریں",
-    "addedBack": "{date} واپس شامل ہو گئی"
+    "addedBack": "{date} واپس شامل ہو گئی",
+    "stopped": "روکی گئی",
+    "endedSection": "ختم شدہ ({count})"
   },
   "edit": {
     "title": "آئندہ تاریخوں میں ترمیم کریں",

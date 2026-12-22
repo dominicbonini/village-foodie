@@ -392,5 +392,16 @@
       "label": "Free trial",
       "explain": "Panahon para magamit nang libre ang system bago magbayad."
     }
+  },
+  "about": {
+    "published": "Ang HatchGrab ang naglalathala ng comparison na ito at kasama rin kami rito. Sinusuri namin ang mga presyo at feature ng competitors batay sa impormasyong inilathala nila, kasama ang link at petsa ng bawat pagsusuri. May nakitang mali? Mag-email sa <mail>{email}</mail> at itatama namin ito.",
+    "purpose": "Gamitin ito para piliin ang tamang system para sa truck mo, kahit hindi HatchGrab ang mapili mo."
+  },
+  "changes": {
+    "title": "Mga pagbabago",
+    "price": "{date}: Binago ng {tool} ({plan}) ang buwanang presyo nito mula {from} at naging {to}.",
+    "featureYes": "{date}: May “{feature}” na ang {tool}.",
+    "featurePartial": "{date}: Bahagyang may “{feature}” na ang {tool}.",
+    "featureNo": "{date}: Wala nang “{feature}” ang {tool}."
   }
 }

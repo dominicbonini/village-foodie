@@ -7,7 +7,7 @@
     "pillOrdering": "Spletno naročanje",
     "pillSlots": "Časi prevzema",
     "pillKitchen": "Nadzor kuhinje",
-    "subtitle": "Kupci naročijo vnaprej in izberejo čas prevzema, vi pa ohranite nadzor — kjerkoli ste.",
+    "subtitle": "Spletna prednaročila in osebni prevzem za food trucke in stojnice s street foodom, s časi prevzema, ki jih omejite na to, kar vaša kuhinja zmore pripraviti.",
     "devicesLabel": "Kupec na telefonu naroči margherito, naročilo pa se prikaže na kuhinjski tablici.",
     "today": "Danes",
     "place": "Glavni trg",
@@ -73,7 +73,8 @@
     "whatsappText": "Na sporočila v WhatsAppu se odgovarja namesto vas, medtem ko se peljete na prodajno mesto ali stojite za žarom — z vašim jedilnikom in urnikom.",
     "signalLost": "Ni signala",
     "selected": "izbrano",
-    "full": "zasedeno"
+    "full": "zasedeno",
+    "allergens": "{count, plural, one {Za vsako jed zabeležite podatke o # glavnem alergenu, da jih lahko kupci preverijo pred naročilom.} two {Za vsako jed zabeležite podatke o # glavnih alergenih, da jih lahko kupci preverijo pred naročilom.} few {Za vsako jed zabeležite podatke o # glavnih alergenih, da jih lahko kupci preverijo pred naročilom.} other {Za vsako jed zabeležite podatke o # glavnih alergenih, da jih lahko kupci preverijo pred naročilom.}}"
   },
   "chalkboard": {
     "eyebrow": "TAKOJŠNJA PRETVORBA V 60 SEKUNDAH",

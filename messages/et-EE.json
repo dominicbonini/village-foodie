@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Toode",
       "company": "Ettevõte",
-      "legal": "Õiguslik teave"
+      "legal": "Õiguslik teave",
+      "resources": "Ressursid"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "<b>Village Foodie</b> loojatelt",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Laadi alla App Store’ist",
       "googlePlayLink": "Hangi HatchGrab Google Playst",
       "googlePlayAlt": "Hangi see Google Playst"
-    }
+    },
+    "preOrderSystem": "Ettetellimissüsteem",
+    "onlineOrdering": "Veebitellimine",
+    "kds": "Köögiekraan (KDS)",
+    "productInfo": "Tooteinfo",
+    "guides": "Juhendid"
   },
   "contactPage": {
     "meta": {
@@ -7130,6 +7136,17 @@
         "label": "Tasuta prooviperiood",
         "explain": "Aeg süsteemi tasuta kasutamiseks enne maksmist."
       }
+    },
+    "about": {
+      "published": "HatchGrab avaldab selle võrdluse ja on ka ise selles esindatud. Kontrollime konkurentide hindu ja funktsioone nende avaldatud teabe põhjal ning lisame iga kontrolli juurde lingi ja kuupäeva. Märkasid viga? Kirjuta aadressil <mail>{email}</mail> ja me parandame selle.",
+      "purpose": "Kasuta seda oma toiduautole õige süsteemi valimiseks, isegi kui see pole HatchGrab."
+    },
+    "changes": {
+      "title": "Muudatused",
+      "price": "{date}: {tool} ({plan}) muutis kuuhinda – varem {from}, nüüd {to}.",
+      "featureYes": "{date}: {tool} pakub nüüd funktsiooni „{feature}“.",
+      "featurePartial": "{date}: {tool} pakub nüüd osaliselt funktsiooni „{feature}“.",
+      "featureNo": "{date}: {tool} ei paku enam funktsiooni „{feature}“."
     }
   },
   "comparisonSuits": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Veebitellimine",
       "pillSlots": "Kättesaamise ajad",
       "pillKitchen": "Köögi kontroll",
-      "subtitle": "Lase klientidel ette tellida ja kättesaamise aeg valida ning hoia kõik kontrolli all — kus iganes sa ka oled.",
+      "subtitle": "Ettetellimused veebis ja kättesaamine toiduautodele ja tänavatoidu müüjatele, kättesaamise aegadega, mida saad piirata sellega, mida su köök jõuab valmistada.",
       "devicesLabel": "Klient tellib telefonis Margherita pitsa ja see ilmub köögi tahvelarvutisse.",
       "today": "Täna",
       "place": "Turuplats",
@@ -7808,7 +7825,8 @@
       "whatsappText": "Sinu WhatsAppi sõnumitele vastatakse sel ajal, kui sõidad müügikohta või seisad grilli taga — sinu enda menüü ja ajakava põhjal.",
       "signalLost": "Levi kadus",
       "selected": "valitud",
-      "full": "täis"
+      "full": "täis",
+      "allergens": "{count, plural, one {Märgi iga toidu juurde # peamist allergeeni, et kliendid saaksid enne tellimist kontrollida.} other {Märgi iga toidu juurde # peamist allergeeni, et kliendid saaksid enne tellimist kontrollida.}}"
     },
     "chalkboard": {
       "eyebrow": "KOHENE TEISENDUS 60 SEKUNDIGA",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Lõpeta tulevad kuupäevad",
       "skipped": "Vahele jäetud kuupäevad ({count})",
       "addBack": "Lisa see kuupäev tagasi",
-      "addedBack": "{date} lisati tagasi"
+      "addedBack": "{date} lisati tagasi",
+      "stopped": "Peatatud",
+      "endedSection": "Lõppenud ({count})"
     },
     "edit": {
       "title": "Muuda tulevasi kuupäevi",
@@ -8395,6 +8415,51 @@
       "stopping": "Lõpetamine…",
       "done": "{count, plural, =0 {Ühtegi kuupäeva ei eemaldatud.} one {# kuupäev eemaldati.} other {# kuupäeva eemaldati.}}",
       "kept": "{date}: {count, plural, one {# tellimus} other {# tellimust}}, seega jääb see alles. Kui sa ei saa kohal olla, tühista see eraldi. Selle kliente teavitatakse."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Toiduauto ettetellimused veebis: juhend | HatchGrab",
+      "description": "Praktiline juhend toiduauto ettetellimusteks: kättesaamise ajad, köögi piirangud, laoseis, kohapealsed tellimused ja nõrk levi. Klient ei vaja rakendust.",
+      "h1": "Kuidas võtta oma toiduautole veebis ettetellimusi",
+      "intro": "Toiduauto ettetellimused lasevad klientidel enne kohale tulekut veebis tellida ja valida, millal nad toidule järele tulevad. Hästi korraldatuna hajutavad need tipptunni, lühendavad järjekorda ja näitavad juba enne teeninduse algust, mida valmistada.",
+      "defQ": "Mis on toiduauto ettetellimissüsteem?",
+      "defA": "Toiduauto ettetellimissüsteem laseb klientidel enne toiduauto juurde jõudmist veebis toitu tellida ja valida kättesaamise aja. Toiduauto näeb tellimust köögiekraanil ja valmistab selle kättesaamiseks ette. Mõni süsteem laseb klientidel ka veebis maksta, piirata tellimuste arvu iga kättesaamise aja kohta ja märkida tooted läbimüüduks, kui laoseis otsa saab.",
+      "s1Title": "1. Anna klientidele üks koht tellimiseks",
+      "s1": "Kasuta üht tellimislinki ja jaga seda kõikjal: oma sotsiaalmeedia postitustes ja profiilitutvustuses, oma veebilehel, kohalikes kogukonnagruppides sel päeval, kui müüd, ning QR-koodina toiduautol. Kliendid avavad lingi telefonis, valivad toidu ja kättesaamise aja ning maksavad veebis või toiduauto juures, olenevalt sellest, mida sa pakud. Nad ei peaks rakendust alla laadima, sest enamik seda ei tee.",
+      "s2Title": "2. Paku kättesaamise aegu, mitte „esimesel võimalusel“",
+      "s2": "Lase klientidel valida kättesaamise aeg. Sea ajad oma toidule sobiva vahega: kohvi puhul iga 5 minuti tagant, pitsade või burgerite puhul iga 10 või 15 minuti tagant.",
+      "s3Title": "3. Piira tellimusi sellega, mida su köök jõuab valmistada",
+      "s3": "Kui su köök jääb kiirel ajal jalgu, piira, mitu tellimust saavad kliendid iga kättesaamise aja peale broneerida. Näiteks luba 10-minutilisse ajavahemikku ainult nii palju pitsasid, kui su ahi jõuab küpsetada. Kohanda piiranguid oma menüü ja varustuse järgi.",
+      "s4Title": "4. Hoia laoseis ajakohane",
+      "s4": "Kui võtad kaasa 60 burgerit, sisesta 60, et kliendid ei saaks tellida rohkem, kui sul on. Kui toote laokogus jõuab nullini, peaks see automaatselt läbimüüduks märgitama nii veebis kui ka luugi juures.",
+      "s5Title": "5. Halda ettetellimusi ja kohapealseid tellimusi koos",
+      "s5": "Ettetellimused ja kohapealsed tellimused tulevad samast köögist. Vali süsteem, mis näitab mõlemaid ühel köögiekraanil, et su meeskond näeks kõike, mis on vaja valmistada, ja kohapealsed tellimused ei paneks ette tellinud kliente ootama. Erivarustust pole vaja: piisab veebibrauserist, iPadist või Androidi tahvelarvutist.",
+      "s6Title": "6. Otsusta, kuidas kliendid maksavad",
+      "s6": "Kliendid saavad maksta veebis tellimisel või toiduauto juures kättesaamisel. Veebimakse tähendab vähem järele tulemata tellimusi, kuid lisanduvad kaardimaksete töötlemise tasud. Toiduauto juures makstes kasutad oma olemasolevat makseterminali ja su kaardimakse teenusepakkuja võtab tavapärased tasud. Tee makseviisid selgeks enne, kui kliendid tellivad, ja otsusta, kui kaua hoiad tellimust alles, kui keegi hilineb.",
+      "s7Title": "7. Anna klientidele teada, kus sa oled",
+      "s7": "Ettetellimused toimivad ainult siis, kui kliendid teavad, kus ja millal sind leida. Hoia oma ajakava leht ajakohane ja lisa sellele link oma sotsiaalmeediast.",
+      "s8Title": "8. Valmistu levi kadumiseks",
+      "s8": "Põldudel, festivalidel ja välisüritustel on levi sageli nõrk. Kontrolli, mida su süsteem teeb, kui ühendus katkeb: kas see saab veebitellimused peatada, et tellimused ei saabuks märkamatult, ja kas su meeskond saab kohapealseid tellimusi edasi võtta ka võrguühenduseta.",
+      "lookTitle": "Millele toiduauto ettetellimissüsteemi juures tähelepanu pöörata",
+      "look1": "Kliendid saavad tellida ilma rakendust alla laadimata",
+      "look2": "Kliendid saavad valida kättesaamise aja",
+      "look3": "Saad piirata tellimusi ajavahemiku kohta, kui su köök seda vajab",
+      "look4": "Tooted märgitakse automaatselt läbimüüduks, kui nende laoseis otsa saab",
+      "look5": "Veebi- ja kohapealsed tellimused ilmuvad samale köögiekraanile",
+      "look6": "See töötab koos sinu olemasoleva makseterminaliga",
+      "look7": "On selge, mis juhtub, kui ühendus katkeb",
+      "look8": "Tasud on selged, sh võimalik tasu kohapealsetelt tellimustelt",
+      "look9": "Saad oma müügi kogusummad alla laadida",
+      "faqTitle": "Küsimused, mida omanikud küsivad",
+      "q1": "Kas kliendid vajavad ette tellimiseks rakendust?",
+      "a1": "Ei. Hea süsteem töötab telefoni veebibrauseris lingi või QR-koodi kaudu.",
+      "q2": "Kas saan võtta ettetellimusi ilma oma makseterminali välja vahetamata?",
+      "a2": "Jah, kui süsteem töötab kohapealsete maksete jaoks koos sinu olemasoleva terminaliga.",
+      "q3": "Mis juhtub, kui põllul levi kaob?",
+      "a3": "See oleneb süsteemist. Otsi sellist, mis saab veebitellimused peatada ja laseb sul ikkagi kohapealseid tellimusi võrguühenduseta vastu võtta.",
+      "closing": "HatchGrab ühendab veebi ettetellimused ja köögi haldamise ühes süsteemis, mis on loodud toiduautodele ja mobiilsetele toitlustajatele. Kliendid valivad ise, millal tellimusele järele tulla, ja su meeskond näeb veebi- ja kohapealseid tellimusi ühel köögiekraanil. Proovi tasuta, kaarti pole vaja.",
+      "linkText": "Kuidas võtta oma toiduautole veebis ettetellimusi"
     }
   }
 }

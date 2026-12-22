@@ -7,7 +7,7 @@
     "pillOrdering": "Onlayn buyurtma",
     "pillSlots": "Olib ketish vaqti",
     "pillKitchen": "Oshxona nazorati",
-    "subtitle": "Mijozlar oldindan buyurtma beradi va olib ketish vaqtini tanlaydi, siz esa qayerda boʻlmang, hamma narsani nazorat qilasiz.",
+    "subtitle": "Fudtraklar va koʻcha taomlari nuqtalari uchun onlayn oldindan buyurtma va oʻzi olib ketish — olib ketish vaqtlarini oshxona ulgura oladigan miqdor bilan cheklashingiz mumkin.",
     "devicesLabel": "Mijoz telefonda “Margarita” pitsasiga buyurtma beradi va u oshxonadagi planshetda paydo boʻladi.",
     "today": "Bugun",
     "place": "Bozor maydoni",
@@ -73,7 +73,8 @@
     "whatsappText": "Savdo joyiga ketayotganingizda yoki mangal yonida turganingizda WhatsApp xabarlaringizga oʻz menyuingiz va jadvalingiz asosida javob beriladi.",
     "signalLost": "Aloqa yoʻq",
     "selected": "tanlangan",
-    "full": "toʻlgan"
+    "full": "toʻlgan",
+    "allergens": "{count, plural, one {Mijozlar buyurtma berishdan oldin tekshira olishi uchun har bir taomda # ta asosiy allergendan qaysilari borligini belgilang.} other {Mijozlar buyurtma berishdan oldin tekshira olishi uchun har bir taomda # ta asosiy allergendan qaysilari borligini belgilang.}}"
   },
   "chalkboard": {
     "eyebrow": "60 SONIYADA TEZKOR AYLANTIRISH",

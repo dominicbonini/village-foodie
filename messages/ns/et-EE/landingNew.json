@@ -7,7 +7,7 @@
     "pillOrdering": "Veebitellimine",
     "pillSlots": "Kättesaamise ajad",
     "pillKitchen": "Köögi kontroll",
-    "subtitle": "Lase klientidel ette tellida ja kättesaamise aeg valida ning hoia kõik kontrolli all — kus iganes sa ka oled.",
+    "subtitle": "Ettetellimused veebis ja kättesaamine toiduautodele ja tänavatoidu müüjatele, kättesaamise aegadega, mida saad piirata sellega, mida su köök jõuab valmistada.",
     "devicesLabel": "Klient tellib telefonis Margherita pitsa ja see ilmub köögi tahvelarvutisse.",
     "today": "Täna",
     "place": "Turuplats",
@@ -73,7 +73,8 @@
     "whatsappText": "Sinu WhatsAppi sõnumitele vastatakse sel ajal, kui sõidad müügikohta või seisad grilli taga — sinu enda menüü ja ajakava põhjal.",
     "signalLost": "Levi kadus",
     "selected": "valitud",
-    "full": "täis"
+    "full": "täis",
+    "allergens": "{count, plural, one {Märgi iga toidu juurde # peamist allergeeni, et kliendid saaksid enne tellimist kontrollida.} other {Märgi iga toidu juurde # peamist allergeeni, et kliendid saaksid enne tellimist kontrollida.}}"
   },
   "chalkboard": {
     "eyebrow": "KOHENE TEISENDUS 60 SEKUNDIGA",

@@ -66,7 +66,9 @@
     "stopFuture": "Encerrar datas futuras",
     "skipped": "Datas puladas ({count})",
     "addBack": "Restaurar esta data",
-    "addedBack": "{date} restaurada"
+    "addedBack": "{date} restaurada",
+    "stopped": "Encerrado",
+    "endedSection": "Terminados ({count})"
   },
   "edit": {
     "title": "Editar datas futuras",

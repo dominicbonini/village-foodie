@@ -281,7 +281,9 @@ export async function proxy(request: NextRequest) {
   // the card, its words in the visitor's language and the 404 status exactly as before.
   // seo-wording (22 December 2026): + /<country>/product-information, built ahead like /faq, so the same host gate applies.
   // seo-wording-2 (22 December 2026): + the three search pages (lib/solution-pages.ts), built ahead the same way.
-  const countryShaped = /^\/([a-z]{2})(?:\/(?:features|faq|compare|product-information|food-truck-pre-order-system|food-truck-online-ordering|food-truck-kitchen-display-system)|\/[a-z0-9-]+\/[a-z0-9-]+)?$/.exec(pathname)
+  // website-content-v3 (22 December 2026): + /de/tse-kasse-foodtruck (Germany only; built ahead). The guide (/<country>/guides/…) is
+  // already the two-segment shape.
+  const countryShaped = /^\/([a-z]{2})(?:\/(?:features|faq|compare|product-information|food-truck-pre-order-system|food-truck-online-ordering|food-truck-kitchen-display-system|tse-kasse-foodtruck)|\/[a-z0-9-]+\/[a-z0-9-]+)?$/.exec(pathname)
   // …and ANY one-segment address with no route or file of its own (/wp-admin): app/(public)/[country] would catch it, and its built-ahead
   // pages cannot word a 404 for the visitor or the host (lib/top-level-routes.ts).
   const oneSegment = /^\/([^/]+)$/.exec(pathname)

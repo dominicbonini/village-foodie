@@ -9,7 +9,8 @@
   "columns": {
     "product": "Toode",
     "company": "Ettevõte",
-    "legal": "Õiguslik teave"
+    "legal": "Õiguslik teave",
+    "resources": "Ressursid"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b> loojatelt",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Laadi alla App Store’ist",
     "googlePlayLink": "Hangi HatchGrab Google Playst",
     "googlePlayAlt": "Hangi see Google Playst"
-  }
+  },
+  "preOrderSystem": "Ettetellimissüsteem",
+  "onlineOrdering": "Veebitellimine",
+  "kds": "Köögiekraan (KDS)",
+  "productInfo": "Tooteinfo",
+  "guides": "Juhendid"
 }

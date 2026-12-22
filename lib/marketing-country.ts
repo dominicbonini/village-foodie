@@ -94,6 +94,8 @@ export const COUNTRY_PATH_SEGMENTS: Readonly<Record<string, string>> = { GB: 'uk
 // seo-wording-2 (22 December 2026, docs/seo-wording-2-report.md): + the three search pages (lib/solution-pages.ts) — the same rules.
 export type MarketingPage = 'landing' | 'features' | 'compare' | 'faq' | 'product-information'
   | 'food-truck-pre-order-system' | 'food-truck-online-ordering' | 'food-truck-kitchen-display-system'
+  // website-content-v3 (22 December 2026): + the guide (lib/guides.ts) — the same rules; its name is its path, so it has two segments.
+  | 'guides/food-truck-pre-orders'
 
 /** The host every canonical, og:url, hreflang and sitemap URL names — one host, the www one (as app/layout.tsx's
  *  metadataBase now is). */
@@ -112,7 +114,8 @@ export function hreflangOf(locale: string, countryCode: string): string {
 /** The router (x-default) address of each page — what the page was served at before country addresses. */
 export const ROUTER_PATH: Readonly<Record<MarketingPage, string>> = { landing: '/', features: '/features', compare: '/compare', faq: '/faq', 'product-information': '/product-information',
   'food-truck-pre-order-system': '/food-truck-pre-order-system', 'food-truck-online-ordering': '/food-truck-online-ordering',
-  'food-truck-kitchen-display-system': '/food-truck-kitchen-display-system' }
+  'food-truck-kitchen-display-system': '/food-truck-kitchen-display-system',
+  'guides/food-truck-pre-orders': '/guides/food-truck-pre-orders' }   // website-content-v3
 
 /**
  * The paths the router answers on a HatchGrab host, and which page each one means. Exact paths only.
@@ -123,6 +126,7 @@ export const ROUTER_PATHS: Readonly<Record<string, MarketingPage>> = {
   '/features': 'features', '/compare': 'compare', '/faq': 'faq', '/product-information': 'product-information',
   '/food-truck-pre-order-system': 'food-truck-pre-order-system', '/food-truck-online-ordering': 'food-truck-online-ordering',
   '/food-truck-kitchen-display-system': 'food-truck-kitchen-display-system',   // seo-wording-2
+  '/guides/food-truck-pre-orders': 'guides/food-truck-pre-orders',   // website-content-v3
 }
 
 const upper = (v: unknown) => (typeof v === 'string' ? v.trim().toUpperCase() : '')
@@ -142,7 +146,7 @@ export function countryPagePath(code: string, page: MarketingPage): string | nul
 
 /** Which country page a pathname is: '/us/compare' → { code: 'US', page: 'compare' }; anything else → null. */
 export function countryPageOf(pathname: string): { code: string; page: MarketingPage } | null {
-  const m = /^\/([a-z]+)(?:\/(features|compare|faq|product-information|food-truck-pre-order-system|food-truck-online-ordering|food-truck-kitchen-display-system))?$/.exec(pathname)
+  const m = /^\/([a-z]+)(?:\/(features|compare|faq|product-information|food-truck-pre-order-system|food-truck-online-ordering|food-truck-kitchen-display-system|guides\/food-truck-pre-orders))?$/.exec(pathname)
   const code = m && countryOfSegment(m[1])
   return code ? { code, page: (m![2] as MarketingPage | undefined) ?? 'landing' } : null
 }

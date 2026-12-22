@@ -9,7 +9,8 @@
   "columns": {
     "product": "Өнім",
     "company": "Компания",
-    "legal": "Құқықтық ақпарат"
+    "legal": "Құқықтық ақпарат",
+    "resources": "Ресурстар"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b> жобасының авторларынан",
@@ -18,5 +19,10 @@
     "appStoreAlt": "App Store дүкенінен жүктеп алыңыз",
     "googlePlayLink": "HatchGrab қосымшасын Google Play дүкенінен алыңыз",
     "googlePlayAlt": "Google Play дүкенінен алыңыз"
-  }
+  },
+  "preOrderSystem": "Алдын ала тапсырыс жүйесі",
+  "onlineOrdering": "Онлайн тапсырыс",
+  "kds": "Ас үй экраны (KDS)",
+  "productInfo": "Өнім туралы",
+  "guides": "Нұсқаулықтар"
 }

@@ -19,6 +19,7 @@ import '@/lib/i18n/catalog/landing'
 import '@/lib/i18n/catalog/order'
 import { formatSlot, type TimeSettings } from '@/lib/time-utils'
 import { landingNewT, accentPartsOf, ACCENT_TAG, isEnglishLocale, noHyphenBreak } from './landing-new-words'
+import { allergenVocab, type AllergenSet } from '@/lib/allergens'
 
 /** One piece of the capacity line: words, or one of the two rolling number boxes. */
 export type CapacityPart = { text: string } | { count: true } | { minutes: true }
@@ -60,7 +61,12 @@ const ENGLISH_POST_ROWS = [
   { date: 'Tue 8 Dec', detail: '5–9pm' }, { date: 'Thu 10 Dec', detail: '12–3pm' }, { date: 'Sat 12 Dec', detail: '10am–2pm' },
 ] as const
 
-export function whatItDoesCopyFor(locale: string, time?: TimeSettings | null): WhatItDoesCopy {
+// website-content-v3 (22 December 2026, docs/website-content-v3-report.md) C4: the subtitle ends with the allergen sentence — the page
+// country's own count (its allergen set, lib/allergens.ts: 14 in the UK, 9 in the US, 23 in Australia…). No set given (the dev preview) →
+// no sentence. Chinese and Japanese join sentences without a space.
+const joinSentences = (locale: string, a: string, b: string) => (/^(zh|ja)\b/.test(locale) ? `${a}${b}` : `${a} ${b}`)
+
+export function whatItDoesCopyFor(locale: string, time?: TimeSettings | null, allergenSet?: AllergenSet | null): WhatItDoesCopy {
   const t = landingNewT(locale), live = translatorFor(locale, 'landing'), order = translatorFor(locale, 'order')
   const english = isEnglishLocale(locale)
   const count = 4, minutes = 10
@@ -77,7 +83,7 @@ export function whatItDoesCopyFor(locale: string, time?: TimeSettings | null): W
   return {
     eyebrow: live('does.eyebrow'),
     heading: accentPartsOf(t.markup('does.heading', ACCENT_TAG)),
-    subtitle: t('does.subtitle'),
+    subtitle: allergenSet ? joinSentences(locale, t('does.subtitle'), t('does.allergens', { count: allergenVocab(allergenSet).length })) : t('does.subtitle'),
     times: {
       title: live('does.slotsTitle'),
       text: live('does.slotsBody'),

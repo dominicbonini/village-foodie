@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Product",
       "company": "Bedrijf",
-      "legal": "Juridisch"
+      "legal": "Juridisch",
+      "resources": "Hulpbronnen"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "Van de makers van <b>Village Foodie</b>",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Download in de App Store",
       "googlePlayLink": "Download HatchGrab via Google Play",
       "googlePlayAlt": "Ontdek het op Google Play"
-    }
+    },
+    "preOrderSystem": "Vooraf bestellen",
+    "onlineOrdering": "Online bestellen",
+    "kds": "Keukenscherm (KDS)",
+    "productInfo": "Productinformatie",
+    "guides": "Gidsen"
   },
   "contactPage": {
     "meta": {
@@ -7130,6 +7136,17 @@
         "label": "Gratis proefperiode",
         "explain": "Tijd om het systeem gratis te gebruiken voordat je betaalt."
       }
+    },
+    "about": {
+      "published": "HatchGrab publiceert deze vergelijking en staat er zelf in. We controleren de prijzen en functies van concurrenten aan de hand van hun gepubliceerde informatie, met een link en de datum van elke controle. Een fout gezien? Mail naar <mail>{email}</mail> en we passen het aan.",
+      "purpose": "Gebruik hem om het juiste systeem voor je foodtruck te kiezen, ook als dat niet HatchGrab is."
+    },
+    "changes": {
+      "title": "Wijzigingen",
+      "price": "{date}: {tool} ({plan}) heeft de maandprijs gewijzigd van {from} naar {to}.",
+      "featureYes": "{date}: {tool} heeft nu ‘{feature}’.",
+      "featurePartial": "{date}: {tool} heeft nu deels ‘{feature}’.",
+      "featureNo": "{date}: {tool} heeft niet langer ‘{feature}’."
     }
   },
   "comparisonSuits": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Online bestellen",
       "pillSlots": "Afhaaltijden",
       "pillKitchen": "Grip op je keuken",
-      "subtitle": "Laat klanten vooraf bestellen en een afhaaltijd kiezen, en houd zelf de touwtjes in handen — waar je ook staat.",
+      "subtitle": "Online vooraf bestellen en afhalen voor foodtrucks en streetfoodwagens, met afhaaltijden die je kunt beperken tot wat je keuken aankan.",
       "devicesLabel": "Een klant bestelt een margherita op zijn telefoon en die verschijnt op de tablet in de keuken.",
       "today": "Vandaag",
       "place": "Marktplein",
@@ -7808,7 +7825,8 @@
       "whatsappText": "Je WhatsApp wordt beantwoord terwijl jij naar je standplaats rijdt of achter de grill staat, op basis van je eigen menukaart en planning.",
       "signalLost": "Geen bereik",
       "selected": "geselecteerd",
-      "full": "vol"
+      "full": "vol",
+      "allergens": "{count, plural, one {Leg per gerecht de # belangrijkste allergenen vast, zodat klanten ze kunnen checken voordat ze bestellen.} other {Leg per gerecht de # belangrijkste allergenen vast, zodat klanten ze kunnen checken voordat ze bestellen.}}"
     },
     "chalkboard": {
       "eyebrow": "DIRECT OMGEZET IN 60 SECONDEN",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Toekomstige datums stoppen",
       "skipped": "Overgeslagen datums ({count})",
       "addBack": "Deze datum terugzetten",
-      "addedBack": "{date} teruggezet"
+      "addedBack": "{date} teruggezet",
+      "stopped": "Gestopt",
+      "endedSection": "Afgelopen ({count})"
     },
     "edit": {
       "title": "Toekomstige datums bewerken",
@@ -8395,6 +8415,51 @@
       "stopping": "Stoppen…",
       "done": "{count, plural, =0 {Er zijn geen datums verwijderd.} one {# datum verwijderd.} other {# datums verwijderd.}}",
       "kept": "{date} heeft {count, plural, one {# bestelling} other {# bestellingen}} en blijft dus staan. Annuleer deze datum los als je er niet bent. De klanten krijgen dan bericht."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Online vooraf bestellen voor foodtrucks: gids | HatchGrab",
+      "description": "Praktische gids voor vooraf bestellen bij je foodtruck: afhaaltijden, keukencapaciteit, voorraad, bestellingen aan de truck en slecht bereik, zonder app.",
+      "h1": "Zo neem je online voorbestellingen aan voor je foodtruck",
+      "intro": "Met voorbestellingen bestellen klanten van je foodtruck online voordat ze komen en kiezen ze wanneer ze hun eten ophalen. Goed geregeld spreiden voorbestellingen de drukte, maken ze de rij korter en weet je al voor de dienst begint wat je moet klaarzetten.",
+      "defQ": "Wat is een systeem voor vooraf bestellen bij een foodtruck?",
+      "defA": "Met een systeem voor vooraf bestellen bij een foodtruck bestellen klanten hun eten online voordat ze bij de truck komen en kiezen ze een afhaaltijd. De truck ziet de bestelling op een keukenscherm en maakt die klaar om af te halen. Bij sommige systemen kunnen klanten ook online betalen, kun je het aantal bestellingen per afhaaltijd beperken en worden artikelen als uitverkocht gemarkeerd als de voorraad op is.",
+      "s1Title": "1. Geef klanten één plek om te bestellen",
+      "s1": "Gebruik één bestellink en deel die overal: in je social media posts en bio, op je website, in lokale groepen op de dag dat je staat, en als QR-code op de truck. Klanten openen de link op hun telefoon, kiezen hun eten en een afhaaltijd, en betalen online of bij de truck, afhankelijk van wat jij aanbiedt. Ze zouden geen app hoeven te downloaden, want de meesten doen dat niet.",
+      "s2Title": "2. Bied afhaaltijden aan, niet ‘zo snel mogelijk’",
+      "s2": "Laat klanten een afhaaltijd kiezen. Stem de tijd tussen de afhaaltijden af op je eten: elke 5 minuten voor koffie, elke 10 of 15 minuten voor pizza’s of burgers.",
+      "s3Title": "3. Beperk bestellingen tot wat je keuken aankan",
+      "s3": "Raakt je keuken op drukke momenten overbelast, beperk dan hoeveel bestellingen klanten per afhaaltijd kunnen plaatsen. Sta bijvoorbeeld in een tijdslot van 10 minuten maar zoveel pizza’s toe als je oven kan bakken. Pas de limieten aan op je menukaart en je apparatuur.",
+      "s4Title": "4. Houd je voorraad bij",
+      "s4": "Neem je 60 burgers mee, vul dan 60 in, zodat klanten niet meer kunnen bestellen dan je hebt. Staat de voorraad van een artikel op nul, dan hoort het automatisch als uitverkocht te worden gemarkeerd, online en aan het luik.",
+      "s5Title": "5. Combineer voorbestellingen en bestellingen aan de truck",
+      "s5": "Voorbestellingen en bestellingen aan de truck komen uit dezelfde keuken. Kies een systeem dat ze allebei op één keukenscherm laat zien, zodat je team alles ziet wat gemaakt moet worden en klanten met een voorbestelling niet hoeven te wachten door de bestellingen aan de truck. Je hebt geen speciale apparatuur nodig: een webbrowser, een iPad of een Android-tablet is genoeg.",
+      "s6Title": "6. Bepaal hoe klanten betalen",
+      "s6": "Klanten kunnen online betalen bij het bestellen, of bij de truck bij het afhalen. Online betalen betekent minder bestellingen die niet worden opgehaald, maar er gelden kosten voor kaartbetalingen. Betalen bij de truck gaat via het pinapparaat dat je al hebt, en je betaalprovider rekent zijn gewone kosten. Maak de betaalmogelijkheden duidelijk voordat klanten bestellen, en bepaal hoe lang je een bestelling bewaart als iemand te laat komt.",
+      "s7Title": "7. Laat klanten weten waar je staat",
+      "s7": "Vooraf bestellen werkt alleen als klanten weten waar en wanneer ze je kunnen vinden. Houd een planningspagina bij en link ernaar vanaf je social media.",
+      "s8Title": "8. Houd rekening met slecht bereik",
+      "s8": "Op weilanden, festivals en buitenevenementen is het bereik vaak slecht. Check wat je systeem doet als de verbinding wegvalt: of het online bestellen kan pauzeren zodat er geen bestellingen ongezien binnenkomen, en of je team offline bestellingen aan de truck kan blijven opnemen.",
+      "lookTitle": "Waar je op let bij een systeem voor vooraf bestellen voor je foodtruck",
+      "look1": "Klanten kunnen bestellen zonder een app te downloaden",
+      "look2": "Klanten kunnen een afhaaltijd kiezen",
+      "look3": "Je kunt het aantal bestellingen per tijdslot beperken als je keuken dat nodig heeft",
+      "look4": "Artikelen worden automatisch als uitverkocht gemarkeerd als hun voorraad op is",
+      "look5": "Online bestellingen en bestellingen aan de truck verschijnen op hetzelfde keukenscherm",
+      "look6": "Het werkt samen met je huidige pinapparaat",
+      "look7": "Het is duidelijk wat er gebeurt als je verbinding wegvalt",
+      "look8": "De kosten zijn duidelijk, ook eventuele kosten op bestellingen aan de truck",
+      "look9": "Je kunt je verkooptotalen downloaden",
+      "faqTitle": "Vragen van foodtruckondernemers",
+      "q1": "Hebben klanten een app nodig om vooraf te bestellen?",
+      "a1": "Nee. Een goed systeem werkt in de webbrowser van de telefoon, via een link of QR-code.",
+      "q2": "Kan ik voorbestellingen aannemen zonder mijn pinapparaat te vervangen?",
+      "a2": "Ja, als het systeem voor betalingen aan de truck samenwerkt met je huidige betaalterminal.",
+      "q3": "Wat gebeurt er als ik in een weiland geen bereik heb?",
+      "a3": "Dat hangt af van het systeem. Kies er een dat online bestellen kan pauzeren en waarmee je toch offline bestellingen aan de truck kunt blijven opnemen.",
+      "closing": "HatchGrab combineert online vooraf bestellen en keukenbeheer in één systeem, gemaakt voor foodtrucks en mobiele cateraars. Klanten kiezen wanneer ze afhalen, en je team ziet online bestellingen en bestellingen aan de truck op één keukenscherm. Probeer het gratis, zonder creditcard.",
+      "linkText": "Zo neem je online voorbestellingen aan voor je foodtruck"
     }
   }
 }

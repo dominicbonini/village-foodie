@@ -392,5 +392,16 @@
       "label": "Prova gratuïta",
       "explain": "Temps per fer servir el sistema gratis abans de pagar."
     }
+  },
+  "about": {
+    "published": "HatchGrab publica aquesta comparativa i també hi apareix. Comprovem els preus i les funcions de la competència amb la informació que publiquen, amb un enllaç i la data de cada comprovació. Has vist algun error? Escriu-nos a <mail>{email}</mail> i el corregirem.",
+    "purpose": "Fes-la servir per triar el sistema adequat per al teu food truck, encara que no sigui HatchGrab."
+  },
+  "changes": {
+    "title": "Canvis",
+    "price": "{date}: {tool} ({plan}) ha canviat el preu mensual de {from} a {to}.",
+    "featureYes": "{date}: {tool} ara ofereix «{feature}».",
+    "featurePartial": "{date}: {tool} ara ofereix «{feature}» en part.",
+    "featureNo": "{date}: {tool} ja no ofereix «{feature}»."
   }
 }

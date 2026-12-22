@@ -66,7 +66,9 @@
     "stopFuture": "Запри идни датуми",
     "skipped": "Прескокнати датуми ({count})",
     "addBack": "Врати го овој датум",
-    "addedBack": "{date} е повторно додаден"
+    "addedBack": "{date} е повторно додаден",
+    "stopped": "Запрено",
+    "endedSection": "Завршени ({count})"
   },
   "edit": {
     "title": "Уреди идни датуми",

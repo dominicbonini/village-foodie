@@ -392,5 +392,16 @@
       "label": "Pulsuz sınaq",
       "explain": "Ödəməzdən əvvəl sistemdən pulsuz istifadə müddəti."
     }
+  },
+  "about": {
+    "published": "HatchGrab bu müqayisəni dərc edir və özü də ona daxildir. Rəqiblərin qiymətlərini və funksiyalarını onların dərc etdiyi məlumatlarla yoxlayırıq; hər yoxlamanın linki və tarixi göstərilir. Səhv görmüsünüz? <mail>{email}</mail> ünvanına yazın, düzəldək.",
+    "purpose": "Food truck-ınız üçün doğru sistemi seçmək üçün ondan istifadə edin, hətta bu HatchGrab olmasa belə."
+  },
+  "changes": {
+    "title": "Dəyişikliklər",
+    "price": "{date}: {tool} ({plan}) aylıq qiymətini {from} məbləğindən {to} məbləğinə dəyişdi.",
+    "featureYes": "{date}: {tool} artıq “{feature}” funksiyasını təklif edir.",
+    "featurePartial": "{date}: {tool} artıq “{feature}” funksiyasını qismən təklif edir.",
+    "featureNo": "{date}: {tool} artıq “{feature}” funksiyasını təklif etmir."
   }
 }

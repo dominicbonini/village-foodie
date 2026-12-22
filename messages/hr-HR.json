@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Proizvod",
       "company": "Tvrtka",
-      "legal": "Pravne informacije"
+      "legal": "Pravne informacije",
+      "resources": "Resursi"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "Od tvoraca platforme <b>Village Foodie</b>",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Preuzmite na App Storeu",
       "googlePlayLink": "Nabavite HatchGrab na Google Playu",
       "googlePlayAlt": "Nabavite na Google Playu"
-    }
+    },
+    "preOrderSystem": "Prednarudžbe",
+    "onlineOrdering": "Online naručivanje",
+    "kds": "Kuhinjski zaslon (KDS)",
+    "productInfo": "Informacije o proizvodu",
+    "guides": "Vodiči"
   },
   "contactPage": {
     "meta": {
@@ -7130,6 +7136,17 @@
         "label": "Besplatno probno razdoblje",
         "explain": "Vrijeme za besplatno korištenje sustava prije plaćanja."
       }
+    },
+    "about": {
+      "published": "HatchGrab objavljuje ovu usporedbu i također je uključen u nju. Cijene i značajke konkurenata provjeravamo prema podacima koje sami objavljuju, uz poveznicu i datum svake provjere. Pronašli ste pogrešku? Pišite na <mail>{email}</mail> i ispravit ćemo je.",
+      "purpose": "Koristite je da odaberete pravi sustav za svoj food truck, čak i ako to nije HatchGrab."
+    },
+    "changes": {
+      "title": "Promjene",
+      "price": "{date}: {tool} ({plan}) – mjesečna cijena prije {from}, sada {to}.",
+      "featureYes": "{date}: {tool} sada nudi „{feature}“.",
+      "featurePartial": "{date}: {tool} sada djelomično nudi „{feature}“.",
+      "featureNo": "{date}: {tool} više ne nudi „{feature}“."
     }
   },
   "comparisonSuits": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Online naručivanje",
       "pillSlots": "Termini preuzimanja",
       "pillKitchen": "Kontrola kuhinje",
-      "subtitle": "Kupci naručuju unaprijed i biraju vrijeme preuzimanja, a vi zadržavate kontrolu — gdje god bili.",
+      "subtitle": "Online prednarudžbe i osobno preuzimanje za food truckove i štandove s uličnom hranom, s vremenima preuzimanja koja ograničite na ono što vaša kuhinja stigne pripremiti.",
       "devicesLabel": "Kupac naručuje Margheritu na telefonu, a narudžba se pojavljuje na kuhinjskom tabletu.",
       "today": "Danas",
       "place": "Glavni trg",
@@ -7808,7 +7825,8 @@
       "whatsappText": "Poruke na vašem WhatsAppu dobivaju odgovor dok vozite prema lokaciji ili stojite za roštiljem, na temelju vašeg jelovnika i rasporeda.",
       "signalLost": "Nema signala",
       "selected": "odabrano",
-      "full": "popunjeno"
+      "full": "popunjeno",
+      "allergens": "{count, plural, one {Za svako jelo označite sadrži li # glavni alergen, kako bi ga kupci mogli provjeriti prije narudžbe.} few {Za svako jelo označite koje od # glavna alergena sadrži, kako bi ih kupci mogli provjeriti prije narudžbe.} other {Za svako jelo označite koje od # glavnih alergena sadrži, kako bi ih kupci mogli provjeriti prije narudžbe.}}"
     },
     "chalkboard": {
       "eyebrow": "TRENUTNA PRETVORBA ZA 60 SEKUNDI",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Zaustavi buduće datume",
       "skipped": "Preskočeni datumi ({count})",
       "addBack": "Vrati ovaj datum",
-      "addedBack": "{date} ponovno dodan"
+      "addedBack": "{date} ponovno dodan",
+      "stopped": "Zaustavljeno",
+      "endedSection": "Završene ({count})"
     },
     "edit": {
       "title": "Uredi buduće datume",
@@ -8395,6 +8415,51 @@
       "stopping": "Zaustavljanje…",
       "done": "{count, plural, =0 {Nijedan datum nije uklonjen.} one {Uklonjen je # datum.} few {Uklonjena su # datuma.} other {Uklonjeno je # datuma.}}",
       "kept": "{date} ima {count, plural, one {# narudžbu} few {# narudžbe} other {# narudžbi}} pa ostaje. Ako nećete biti ondje, otkažite ga zasebno. Kupci će dobiti obavijest."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Online prednarudžbe za food truck: kako početi | HatchGrab",
+      "description": "Praktični vodič za prednarudžbe u food trucku: vrijeme preuzimanja, kapacitet kuhinje, zalihe, narudžbe na licu mjesta i slab signal. Bez aplikacije.",
+      "h1": "Kako primati online prednarudžbe za vaš food truck",
+      "intro": "Prednarudžbe omogućuju kupcima da naruče online prije nego što stignu i odaberu kada će preuzeti hranu. Ako ih dobro postavite, raspoređuju navalu, skraćuju red i prije početka prodaje govore vam što trebate pripremiti.",
+      "defQ": "Što je sustav za prednarudžbe za food truck?",
+      "defA": "Sustav za prednarudžbe za food truck omogućuje kupcima da naruče hranu online prije dolaska do food trucka i odaberu vrijeme preuzimanja. Food truck vidi narudžbu na kuhinjskom zaslonu i priprema je za preuzimanje. Neki sustavi kupcima omogućuju i online plaćanje, ograničavaju broj narudžbi po vremenu preuzimanja i označavaju artikle kao rasprodane kad zalihe nestanu.",
+      "s1Title": "1. Dajte kupcima jedno mjesto za naručivanje",
+      "s1": "Koristite jednu poveznicu za narudžbe i dijelite je posvuda: u objavama i opisu profila na društvenim mrežama, na svojoj web-stranici, u lokalnim grupama na dan kad prodajete i kao QR kod na food trucku. Kupci otvore poveznicu na telefonu, odaberu hranu i vrijeme preuzimanja te plate online ili na food trucku, ovisno o tome što nudite. Ne bi trebali morati preuzimati aplikaciju, jer većina to neće učiniti.",
+      "s2Title": "2. Nudite vremena preuzimanja, a ne „što prije“",
+      "s2": "Pustite kupce da odaberu vrijeme preuzimanja. Razmak između termina prilagodite svojoj hrani: svakih 5 minuta za kavu, svakih 10 ili 15 za pizze ili burgere.",
+      "s3Title": "3. Ograničite narudžbe na ono što vaša kuhinja stigne skuhati",
+      "s3": "Ako vaša kuhinja u gužvi ne stiže, ograničite koliko narudžbi kupci mogu rezervirati za svako vrijeme preuzimanja. Na primjer, u terminu od 10 minuta dopustite samo onoliko pizza koliko vaša peć može ispeći. Ograničenja prilagodite svom jelovniku i opremi.",
+      "s4Title": "4. Održavajte zalihe ažurnima",
+      "s4": "Ako ponesete 60 burgera, upišite 60 kako kupci ne bi mogli naručiti više nego što imate. Kad količina artikla padne na nulu, on bi se trebao automatski označiti kao rasprodan, online i na prozorčiću.",
+      "s5Title": "5. Vodite prednarudžbe i narudžbe na licu mjesta zajedno",
+      "s5": "Prednarudžbe i narudžbe na licu mjesta dolaze iz iste kuhinje. Odaberite sustav koji oboje prikazuje na jednom kuhinjskom zaslonu, kako bi vaš tim vidio sve što treba pripremiti i kako narudžbe na licu mjesta ne bi ostavile kupce s prednarudžbama da čekaju. Ne treba vam posebna oprema: dovoljni su web-preglednik, iPad ili Android tablet.",
+      "s6Title": "6. Odlučite kako će kupci plaćati",
+      "s6": "Kupci mogu platiti online pri narudžbi ili na food trucku pri preuzimanju. Online plaćanje znači manje nepreuzetih narudžbi, ali uz njega idu naknade za obradu kartičnih plaćanja. Za plaćanje na food trucku koristite POS uređaj koji već imate, a vaš pružatelj kartičnih plaćanja naplaćuje uobičajene naknade. Jasno navedite načine plaćanja prije nego što kupci naruče i odlučite koliko ćete dugo čuvati narudžbu ako je netko kasno preuzme.",
+      "s7Title": "7. Recite kupcima gdje ćete biti",
+      "s7": "Prednarudžbe funkcioniraju samo ako kupci znaju gdje i kada vas mogu pronaći. Redovito ažurirajte stranicu s rasporedom i stavite poveznicu na nju na svoje društvene mreže.",
+      "s8Title": "8. Pripremite se za gubitak signala",
+      "s8": "Na livadama, festivalima i događajima na otvorenom signal je često slab. Provjerite što vaš sustav radi kad veza padne: može li pauzirati online narudžbe kako ne bi stizale neopaženo i može li vaš tim i dalje primati narudžbe na licu mjesta izvan mreže.",
+      "lookTitle": "Na što paziti kod sustava za prednarudžbe za food truck",
+      "look1": "Kupci mogu naručiti bez preuzimanja aplikacije",
+      "look2": "Kupci mogu odabrati vrijeme preuzimanja",
+      "look3": "Možete ograničiti broj narudžbi po terminu kad to vašoj kuhinji treba",
+      "look4": "Artikli se automatski označavaju kao rasprodani kad im nestane zaliha",
+      "look5": "Online narudžbe i narudžbe na licu mjesta prikazuju se na istom kuhinjskom zaslonu",
+      "look6": "Radi zajedno s vašim postojećim POS uređajem",
+      "look7": "Jasno je što se događa kad veza padne",
+      "look8": "Naknade su jasne, uključujući eventualnu naknadu za narudžbe na licu mjesta",
+      "look9": "Možete preuzeti ukupne iznose prodaje",
+      "faqTitle": "Pitanja vlasnika",
+      "q1": "Trebaju li kupci aplikaciju za prednarudžbu?",
+      "a1": "Ne. Dobar sustav radi u web-pregledniku na telefonu putem poveznice ili QR koda.",
+      "q2": "Mogu li primati prednarudžbe bez zamjene POS uređaja?",
+      "a2": "Da, ako sustav radi zajedno s vašim postojećim uređajem za plaćanja na licu mjesta.",
+      "q3": "Što ako na livadi izgubim signal?",
+      "a3": "Ovisi o sustavu. Potražite onaj koji može pauzirati online narudžbe i i dalje vam omogućuje primanje narudžbi na licu mjesta izvan mreže.",
+      "closing": "HatchGrab spaja online prednarudžbe i upravljanje kuhinjom u jednom sustavu izrađenom za food truckove i mobilni catering. Kupci biraju kada će preuzeti hranu, a vaš tim vidi online narudžbe i narudžbe na licu mjesta na jednom kuhinjskom zaslonu. Isprobajte besplatno, bez kartice.",
+      "linkText": "Kako primati online prednarudžbe za vaš food truck"
     }
   }
 }

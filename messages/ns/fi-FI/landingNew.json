@@ -7,7 +7,7 @@
     "pillOrdering": "Verkkotilaukset",
     "pillSlots": "Noutoajat",
     "pillKitchen": "Keittiö hallussa",
-    "subtitle": "Anna asiakkaiden tilata etukäteen ja valita noutoaika – ja pidä homma hallussa, missä ikinä oletkin.",
+    "subtitle": "Verkon ennakkotilaukset ja nouto ruokarekoille ja katuruokakojuille – noutoajat, jotka voit rajata siihen, mitä keittiösi ehtii valmistaa.",
     "devicesLabel": "Asiakas tilaa Margheritan puhelimellaan, ja tilaus ilmestyy keittiön tabletille.",
     "today": "Tänään",
     "place": "Kauppatori",
@@ -73,7 +73,8 @@
     "whatsappText": "WhatsAppiisi vastataan, kun ajat myyntipaikalle tai seisot grillin ääressä — oman ruokalistasi ja aikataulusi pohjalta.",
     "signalLost": "Ei kenttää",
     "selected": "valittu",
-    "full": "täynnä"
+    "full": "täynnä",
+    "allergens": "{count, plural, one {Merkitse jokaiselle annokselle # pääallergeenin tiedot, jotta asiakkaat voivat tarkistaa ne ennen tilaamista.} other {Merkitse jokaiselle annokselle # pääallergeenin tiedot, jotta asiakkaat voivat tarkistaa ne ennen tilaamista.}}"
   },
   "chalkboard": {
     "eyebrow": "MUUNNOS 60 SEKUNNISSA",

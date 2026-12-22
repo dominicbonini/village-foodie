@@ -2237,7 +2237,7 @@
   "landingNew": {
     "hero": {
       "pillSlots": "Horarios de retiro",
-      "subtitle": "Tus clientes piden por adelantado y eligen el horario de retiro, y vos tenés todo bajo control, estés donde estés."
+      "subtitle": "Pedidos anticipados online y pedidos para retirar para food trucks, con horarios de retiro que podés limitar a lo que tu cocina puede preparar."
     },
     "strip": {
       "devicesLine": "Celular, tablet, notebook o POS",
@@ -2337,5 +2337,37 @@
     "timeChosen": "✓ Horario de entrega: {time}",
     "notFoundAddress": "No hemos encontrado esa dirección. Comprobala e intentalo de nuevo.",
     "unavailableAddress": "Ahora mismo no podemos comprobar direcciones. Intentalo de nuevo en un rato."
+  },
+  "guides": {
+    "preOrders": {
+      "description": "Guía práctica de pedidos anticipados para food trucks: horarios de retiro, capacidad de cocina, stock, pedidos en ventanilla y mala señal, sin app.",
+      "intro": "Con los pedidos anticipados, los clientes de tu food truck piden online antes de llegar y eligen cuándo retirar la comida. Bien hechos, reparten los picos de trabajo, acortan la fila y te dicen qué preparar antes de empezar el servicio.",
+      "defA": "Un sistema de pedidos anticipados para food trucks permite a los clientes pedir comida online antes de llegar al food truck y elegir un horario de retiro. El food truck ve el pedido en una pantalla de cocina y lo prepara para que lo retiren. Algunos sistemas también permiten a los clientes pagar online, limitan los pedidos por horario de retiro y marcan los productos como agotados cuando se acaba el stock.",
+      "s1Title": "1. Dales a tus clientes un único lugar para pedir",
+      "s1": "Usá un solo enlace de pedidos y compartilo en todas partes: en tus publicaciones y tu bio de redes sociales, en tu web, en los grupos locales el día que vendés y con un código QR en el food truck. Los clientes abren el enlace en el celular, eligen su comida y un horario de retiro, y pagan online o en el food truck, según lo que ofrezcas. No deberían tener que descargar una app, porque la mayoría no lo va a hacer.",
+      "s2Title": "2. Ofrecé horarios de retiro, no “lo antes posible”",
+      "s2": "Dejá que los clientes elijan un horario de retiro. Espaciá los horarios según tu comida: cada 5 minutos para el café, cada 10 o 15 para pizzas o hamburguesas.",
+      "s3Title": "3. Limitá los pedidos a lo que tu cocina puede preparar",
+      "s3": "Si tu cocina se satura en las horas pico, limitá cuántos pedidos pueden reservar los clientes en cada horario de retiro. Por ejemplo, permití en una franja de 10 minutos solo las pizzas que tu horno puede hacer. Ajustá los límites a tu menú y a tu equipo.",
+      "s4Title": "4. Mantené el stock al día",
+      "s4": "Si llevás 60 hamburguesas, poné 60 para que los clientes no puedan pedir más de las que tenés. Cuando el stock de un producto llega a cero, debería marcarse como agotado automáticamente, online y en la ventanilla.",
+      "s5Title": "5. Gestioná juntos los pedidos anticipados y en ventanilla",
+      "s5": "Los pedidos anticipados y los pedidos en ventanilla salen de la misma cocina. Elegí un sistema que muestre los dos en una sola pantalla de cocina, para que tu equipo vea todo lo que hay que preparar y los pedidos en ventanilla no dejen esperando a quien pidió por adelantado. No necesitás equipo especial: alcanza con un navegador, un iPad o una tablet Android.",
+      "s6Title": "6. Decidí cómo pagan los clientes",
+      "s6": "Los clientes pueden pagar online al hacer el pedido o en el food truck al retirarlo. El pago online reduce los pedidos que nadie retira, pero tiene comisiones por el procesamiento de pagos con tarjeta. El pago en el food truck usa el POS que ya tenés, y tu proveedor de pagos cobra sus comisiones habituales. Dejá claras las formas de pago antes de que los clientes pidan y decidí cuánto tiempo vas a guardar un pedido si alguien llega tarde a retirarlo.",
+      "s7Title": "7. Contales a tus clientes dónde vas a estar",
+      "s7": "Los pedidos anticipados solo funcionan si los clientes saben dónde y cuándo encontrarte. Mantené al día una página de agenda y enlazala desde tus redes sociales.",
+      "s8Title": "8. Preparate para quedarte sin señal",
+      "s8": "En descampados, festivales y eventos al aire libre suele haber mala señal. Revisá qué hace tu sistema cuando se cae la conexión: si puede pausar los pedidos online para que no lleguen pedidos sin que los veas, y si tu equipo puede seguir tomando pedidos en ventanilla sin conexión.",
+      "look2": "Los clientes pueden elegir un horario de retiro",
+      "look3": "Podés limitar los pedidos por franja horaria cuando tu cocina lo necesite",
+      "look6": "Funciona junto a tu POS actual",
+      "look9": "Podés descargar los totales de tus ventas",
+      "a1": "No. Un buen sistema funciona en el navegador del celular, desde un enlace o un código QR.",
+      "q2": "¿Puedo aceptar pedidos anticipados sin cambiar de POS?",
+      "q3": "¿Qué pasa si me quedo sin señal en un descampado?",
+      "a3": "Depende del sistema. Buscá uno que pueda pausar los pedidos online y te siga dejando tomar pedidos en ventanilla sin conexión.",
+      "closing": "HatchGrab reúne los pedidos anticipados online y la gestión de cocina en un solo sistema pensado para food trucks y negocios de comida sobre ruedas. Los clientes eligen cuándo retirar y tu equipo ve los pedidos online y en ventanilla en una sola pantalla de cocina. Probalo gratis, sin tarjeta."
+    }
   }
 }

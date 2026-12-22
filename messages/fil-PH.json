@@ -5894,7 +5894,8 @@
     "columns": {
       "product": "Produkto",
       "company": "Kompanya",
-      "legal": "Legal"
+      "legal": "Legal",
+      "resources": "Resources"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "Mula sa mga gumawa ng <b>Village Foodie</b>",
@@ -5903,7 +5904,12 @@
       "appStoreAlt": "I-download sa App Store",
       "googlePlayLink": "Kunin ang HatchGrab sa Google Play",
       "googlePlayAlt": "Kunin ito sa Google Play"
-    }
+    },
+    "preOrderSystem": "Pre-order system",
+    "onlineOrdering": "Online na pag-order",
+    "kds": "Kitchen display (KDS)",
+    "productInfo": "Impormasyon ng produkto",
+    "guides": "Mga gabay"
   },
   "contactPage": {
     "meta": {
@@ -7087,6 +7093,17 @@
         "label": "Free trial",
         "explain": "Panahon para magamit nang libre ang system bago magbayad."
       }
+    },
+    "about": {
+      "published": "Ang HatchGrab ang naglalathala ng comparison na ito at kasama rin kami rito. Sinusuri namin ang mga presyo at feature ng competitors batay sa impormasyong inilathala nila, kasama ang link at petsa ng bawat pagsusuri. May nakitang mali? Mag-email sa <mail>{email}</mail> at itatama namin ito.",
+      "purpose": "Gamitin ito para piliin ang tamang system para sa truck mo, kahit hindi HatchGrab ang mapili mo."
+    },
+    "changes": {
+      "title": "Mga pagbabago",
+      "price": "{date}: Binago ng {tool} ({plan}) ang buwanang presyo nito mula {from} at naging {to}.",
+      "featureYes": "{date}: May “{feature}” na ang {tool}.",
+      "featurePartial": "{date}: Bahagyang may “{feature}” na ang {tool}.",
+      "featureNo": "{date}: Wala nang “{feature}” ang {tool}."
     }
   },
   "comparisonSuits": {
@@ -7628,7 +7645,7 @@
       "pillOrdering": "Online na pag-order",
       "pillSlots": "Oras ng pick-up",
       "pillKitchen": "Kontrol sa kusina",
-      "subtitle": "Hayaang mag-pre-order ang customers, pumili ng oras ng pick-up, at manatili kang may kontrol — nasaan ka man.",
+      "subtitle": "Online pre-order at pick-up para sa food truck at street food stalls, na may oras ng pick-up na puwede mong limitahan sa kayang lutuin ng kusina mo.",
       "devicesLabel": "Umo-order ang isang customer ng Margherita sa phone niya at lumalabas ito sa tablet sa kusina.",
       "today": "Ngayon",
       "place": "Plaza Rizal",
@@ -7694,7 +7711,8 @@
       "whatsappText": "Nasasagot ang WhatsApp mo habang nagmamaneho ka papunta sa pwesto o nasa grill ka, gamit ang sarili mong menu at schedule.",
       "signalLost": "Nawalan ng signal",
       "selected": "napili",
-      "full": "puno"
+      "full": "puno",
+      "allergens": "{count, plural, one {Itala ang # pangunahing allergens sa bawat pagkain, para ma-check ito ng customers bago sila mag-order.} other {Itala ang # pangunahing allergens sa bawat pagkain, para ma-check ito ng customers bago sila mag-order.}}"
     },
     "chalkboard": {
       "eyebrow": "INSTANT NA PAG-CONVERT SA 60 SEGUNDO",
@@ -8031,7 +8049,9 @@
       "stopFuture": "Itigil ang mga susunod na petsa",
       "skipped": "Mga nilaktawang petsa ({count})",
       "addBack": "Ibalik ang petsang ito",
-      "addedBack": "Naibalik ang {date}"
+      "addedBack": "Naibalik ang {date}",
+      "stopped": "Itinigil",
+      "endedSection": "Natapos na ({count})"
     },
     "edit": {
       "title": "I-edit ang mga susunod na petsa",
@@ -8075,6 +8095,51 @@
       "stopping": "Itinitigil…",
       "done": "{count, plural, =0 {Walang petsang inalis.} one {# petsa ang inalis.} other {# petsa ang inalis.}}",
       "kept": "May {count, plural, one {# order} other {# order}} ang {date}, kaya mananatili ito. I-cancel ito nang hiwalay kung hindi ka pupunta. Sasabihan ang mga customer nito."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Paano tumanggap ng food truck pre-order online | HatchGrab",
+      "description": "Praktikal na gabay sa food truck pre-order: oras ng pick-up, limit ng kusina, stock, walk-in orders at mahinang signal, nang walang app para sa customers.",
+      "h1": "Paano tumanggap ng online pre-order para sa food truck mo",
+      "intro": "Sa food truck pre-order, puwedeng mag-order online ang customers bago sila dumating at pumili kung kailan nila kukunin ang pagkain. Kapag maayos ang setup, nahahati ang dagsa ng tao, umiikli ang pila at alam mo na ang ihahanda bago ka magbukas.",
+      "defQ": "Ano ang food truck pre-order system?",
+      "defA": "Ang food truck pre-order system ay nagbibigay-daan sa customers na mag-order ng pagkain online bago dumating sa truck at pumili ng oras ng pick-up. Nakikita ng truck ang order sa kitchen display at inihahanda ito para sa pick-up. May mga system din na nagpapabayad online sa customers, naglilimita ng order kada oras ng pick-up at kusang nagmamarka ng item na sold out kapag naubos ang stock.",
+      "s1Title": "1. Bigyan ang customers ng iisang lugar para mag-order",
+      "s1": "Gumamit ng iisang ordering link at i-share ito kahit saan: sa social media posts at bio mo, sa website mo, sa mga local community group sa araw na nagtitinda ka, at sa QR code sa truck. Bubuksan ng customers ang link sa phone nila, pipili ng pagkain at oras ng pick-up, at magbabayad online o sa truck, depende sa inaalok mo. Hindi na nila kailangang mag-download ng app, dahil karamihan ay hindi rin gagawa nito.",
+      "s2Title": "2. Mag-alok ng oras ng pick-up, hindi “sa lalong madaling panahon”",
+      "s2": "Hayaang pumili ang customers ng oras ng pick-up. Itakda ang pagitan ng mga oras ayon sa pagkain mo: tuwing 5 minuto para sa kape, tuwing 10 o 15 minuto para sa pizza o burger.",
+      "s3Title": "3. Limitahan ang order sa kayang lutuin ng kusina mo",
+      "s3": "Kung natatambakan ang kusina mo kapag rush hour, limitahan kung ilang order ang puwedeng i-book ng customers sa bawat oras ng pick-up. Halimbawa, payagan lang sa isang 10-minutong slot ang dami ng pizza na kayang i-bake ng oven mo. I-adjust ang mga limit ayon sa menu at gamit mo.",
+      "s4Title": "4. Panatilihing updated ang stock",
+      "s4": "Kung 60 burger ang dala mo, ilagay ang 60 para hindi makapag-order ang customers nang higit sa meron ka. Kapag umabot sa zero ang stock ng isang item, dapat kusa itong mamarkahang sold out, online man o sa truck.",
+      "s5Title": "5. Pagsabayin ang pre-orders at walk-in orders",
+      "s5": "Iisang kusina ang gumagawa ng pre-orders at walk-in orders. Pumili ng system na nagpapakita ng dalawa sa iisang kitchen display, para makita ng team mo ang lahat ng kailangang gawin at hindi mapaghintay ng walk-in customers ang mga nag-pre-order. Hindi mo kailangan ng espesyal na gamit: sapat na ang web browser, iPad o Android tablet.",
+      "s6Title": "6. Pagpasyahan kung paano magbabayad ang customers",
+      "s6": "Puwedeng magbayad online ang customers pag-order, o sa truck pag-pick-up. Mas kaunti ang hindi sumisipot kapag bayad online, pero may card processing fees. Ang pagbabayad sa truck ay gumagamit ng card reader na meron ka na, at sisingilin ka ng card provider mo ng karaniwang fees nito. Linawin ang mga paraan ng pagbabayad bago mag-order ang customers, at pagpasyahan kung gaano katagal mo itatabi ang order kapag late kumuha ang isang customer.",
+      "s7Title": "7. Sabihin sa customers kung nasaan ka",
+      "s7": "Gumagana lang ang pre-orders kapag alam ng customers kung saan at kailan ka mahahanap. Panatilihing updated ang schedule page mo at i-link ito sa social media mo.",
+      "s8Title": "8. Maghanda kung mawalan ng signal",
+      "s8": "Madalas mahina ang signal sa mga open field, festival at outdoor event. Alamin kung ano ang ginagawa ng system mo kapag nawala ang connection: kung kaya nitong i-pause ang online ordering para walang order na pumasok nang hindi nakikita, at kung puwede pa ring tumanggap ang team mo ng walk-in orders offline.",
+      "lookTitle": "Ano ang hahanapin sa food truck pre-order system",
+      "look1": "Makakapag-order ang customers nang hindi nagda-download ng app",
+      "look2": "Makakapili ang customers ng oras ng pick-up",
+      "look3": "Puwede mong limitahan ang order kada time slot kapag kailangan ng kusina mo",
+      "look4": "Kusang namamarkahang sold out ang mga item kapag naubos ang stock",
+      "look5": "Lumalabas sa iisang kitchen display ang online at walk-in orders",
+      "look6": "Gumagana ito kasabay ng card reader na meron ka na",
+      "look7": "Malinaw kung ano ang nangyayari kapag nawala ang connection mo",
+      "look8": "Malinaw ang fees, kasama ang anumang fee sa walk-in orders",
+      "look9": "Puwede mong i-download ang sales totals mo",
+      "faqTitle": "Mga tanong ng may-ari ng food truck",
+      "q1": "Kailangan ba ng customers ng app para mag-pre-order?",
+      "a1": "Hindi. Gumagana ang magandang system sa web browser ng phone, mula sa link o QR code.",
+      "q2": "Puwede ba akong tumanggap ng pre-orders nang hindi pinapalitan ang card reader ko?",
+      "a2": "Oo, kung gumagana ang system kasabay ng card reader mo ngayon para sa bayad ng walk-in orders.",
+      "q3": "Ano ang mangyayari kapag nawalan ako ng signal sa open field?",
+      "a3": "Depende sa system. Maghanap ng system na kayang i-pause ang online ordering at hinahayaan ka pa ring tumanggap ng walk-in orders offline.",
+      "closing": "Pinagsasama ng HatchGrab ang online pre-orders at pamamahala ng kusina sa iisang system na ginawa para sa food truck at mobile caterers. Pinipili ng customers kung kailan nila kukunin ang order, at nakikita ng team mo ang online at walk-in orders sa iisang kitchen display. Subukan nang libre, walang card na kailangan.",
+      "linkText": "Paano tumanggap ng online pre-order para sa food truck mo"
     }
   }
 }

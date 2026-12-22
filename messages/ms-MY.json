@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Produk",
       "company": "Syarikat",
-      "legal": "Perundangan"
+      "legal": "Perundangan",
+      "resources": "Sumber"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "Daripada pasukan di sebalik <b>Village Foodie</b>",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Muat turun di App Store",
       "googlePlayLink": "Dapatkan HatchGrab di Google Play",
       "googlePlayAlt": "Dapatkannya di Google Play"
-    }
+    },
+    "preOrderSystem": "Sistem pre-order",
+    "onlineOrdering": "Pesanan dalam talian",
+    "kds": "Skrin dapur (KDS)",
+    "productInfo": "Maklumat produk",
+    "guides": "Panduan"
   },
   "contactPage": {
     "meta": {
@@ -7102,6 +7108,17 @@
         "label": "Percubaan percuma",
         "explain": "Tempoh untuk menggunakan sistem secara percuma sebelum membayar."
       }
+    },
+    "about": {
+      "published": "HatchGrab menerbitkan perbandingan ini dan turut disenaraikan di dalamnya. Kami menyemak harga dan ciri pesaing berdasarkan maklumat yang mereka terbitkan, dengan pautan dan tarikh setiap semakan. Jumpa kesilapan? E-mel <mail>{email}</mail> dan kami akan membetulkannya.",
+      "purpose": "Gunakannya untuk memilih sistem yang sesuai untuk trak anda, walaupun sistem itu bukan HatchGrab."
+    },
+    "changes": {
+      "title": "Perubahan",
+      "price": "{date}: {tool} ({plan}) menukar harga bulanannya daripada {from} kepada {to}.",
+      "featureYes": "{date}: {tool} kini mempunyai “{feature}”.",
+      "featurePartial": "{date}: {tool} kini mempunyai “{feature}” sebahagiannya.",
+      "featureNo": "{date}: {tool} tidak lagi mempunyai “{feature}”."
     }
   },
   "comparisonSuits": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Pesanan dalam talian",
       "pillSlots": "Slot masa ambil",
       "pillKitchen": "Kawalan dapur",
-      "subtitle": "Biar pelanggan membuat pesanan awal, memilih masa ambil dan bantu anda kekal terkawal — di mana sahaja anda berada.",
+      "subtitle": "Pra-pesanan dalam talian serta pesan dan ambil sendiri untuk food truck dan van makanan jalanan, dengan masa ambil yang boleh anda hadkan mengikut kemampuan dapur.",
       "devicesLabel": "Seorang pelanggan memesan Margherita di telefonnya dan ia muncul pada tablet dapur.",
       "today": "Hari ini",
       "place": "Dataran Bandar",
@@ -7808,7 +7825,8 @@
       "whatsappText": "WhatsApp anda dijawab semasa anda memandu ke tapak niaga atau sibuk di depan dapur, menggunakan menu dan jadual anda sendiri.",
       "signalLost": "Isyarat hilang",
       "selected": "dipilih",
-      "full": "penuh"
+      "full": "penuh",
+      "allergens": "{count, plural, other {Rekodkan # alergen utama bagi setiap hidangan, supaya pelanggan boleh menyemaknya sebelum memesan.}}"
     },
     "chalkboard": {
       "eyebrow": "PENUKARAN SEGERA 60 SAAT",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Hentikan tarikh akan datang",
       "skipped": "Tarikh dilangkau ({count})",
       "addBack": "Tambah semula tarikh ini",
-      "addedBack": "{date} ditambah semula"
+      "addedBack": "{date} ditambah semula",
+      "stopped": "Dihentikan",
+      "endedSection": "Tamat ({count})"
     },
     "edit": {
       "title": "Edit tarikh akan datang",
@@ -8395,6 +8415,51 @@
       "stopping": "Menghentikan…",
       "done": "{count, plural, =0 {Tiada tarikh dibuang.} other {# tarikh dibuang.}}",
       "kept": "{date} mempunyai {count, plural, other {# pesanan}}, jadi ia kekal. Batalkan tarikh itu secara berasingan jika anda tidak akan berada di sana. Pelanggannya akan dimaklumkan."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Cara terima pre-order food truck dalam talian | HatchGrab",
+      "description": "Panduan praktikal pre-order food truck: masa ambil, had dapur, stok, pesanan walk-in dan isyarat lemah, tanpa aplikasi untuk pelanggan.",
+      "h1": "Cara menerima pre-order dalam talian untuk food truck anda",
+      "intro": "Dengan pra-pesanan, pelanggan food truck boleh memesan dalam talian sebelum tiba dan memilih bila mahu mengambil makanan mereka. Jika dibuat dengan betul, pra-pesanan meratakan waktu puncak, memendekkan barisan dan memberitahu anda apa yang perlu disediakan sebelum mula berniaga.",
+      "defQ": "Apakah sistem pre-order food truck?",
+      "defA": "Sistem pre-order food truck membolehkan pelanggan memesan makanan dalam talian sebelum tiba di trak dan memilih masa ambil. Trak melihat pesanan di skrin dapur dan menyediakannya untuk diambil. Sesetengah sistem juga membolehkan pelanggan membayar dalam talian, mengehadkan pesanan bagi setiap masa ambil dan menandakan item habis dijual apabila stok habis.",
+      "s1Title": "1. Beri pelanggan satu tempat untuk memesan",
+      "s1": "Guna satu pautan pesanan dan kongsi di mana-mana: hantaran dan bio media sosial anda, laman web anda, kumpulan komuniti setempat pada hari anda berniaga, dan kod QR di trak. Pelanggan membuka pautan di telefon, memilih makanan dan masa ambil, kemudian membayar dalam talian atau di trak, bergantung pada pilihan yang anda tawarkan. Mereka tidak perlu memuat turun aplikasi, kerana kebanyakan orang tidak akan berbuat demikian.",
+      "s2Title": "2. Tawarkan masa ambil, bukan “secepat mungkin”",
+      "s2": "Biar pelanggan memilih masa ambil. Tetapkan jarak antara setiap masa mengikut makanan anda: setiap 5 minit untuk kopi, setiap 10 atau 15 minit untuk piza atau burger.",
+      "s3Title": "3. Hadkan pesanan mengikut kemampuan dapur anda",
+      "s3": "Jika dapur anda kelam-kabut pada waktu sibuk, hadkan jumlah pesanan yang boleh ditempah pelanggan bagi setiap masa ambil. Contohnya, benarkan piza dalam satu slot 10 minit hanya sebanyak yang mampu dibakar oleh ketuhar anda. Laraskan had mengikut menu dan peralatan anda.",
+      "s4Title": "4. Pastikan stok sentiasa terkini",
+      "s4": "Jika anda membawa 60 burger, masukkan 60 supaya pelanggan tidak boleh memesan lebih daripada yang anda ada. Apabila kiraan stok sesuatu item mencapai sifar, item itu sepatutnya ditandakan habis dijual secara automatik, dalam talian dan di trak.",
+      "s5Title": "5. Jalankan pra-pesanan dan pesanan walk-in bersama",
+      "s5": "Pra-pesanan dan pesanan walk-in disediakan di dapur yang sama. Pilih sistem yang menunjukkan kedua-duanya di satu skrin dapur, supaya pasukan anda nampak semua yang perlu disediakan dan pelanggan walk-in tidak membuat pelanggan pra-pesanan menunggu. Anda tidak perlu peralatan khas: pelayar web, iPad atau tablet Android sudah memadai.",
+      "s6Title": "6. Tentukan cara pelanggan membayar",
+      "s6": "Pelanggan boleh membayar dalam talian semasa memesan, atau di trak semasa mengambil. Bayaran dalam talian bermakna lebih sedikit pesanan yang tidak diambil, tetapi yuran pemprosesan kad dikenakan. Bayaran di trak menggunakan terminal kad sedia ada anda, dan penyedia kad anda mengenakan yuran biasanya. Jelaskan pilihan bayaran sebelum pelanggan memesan, dan tentukan berapa lama anda akan menyimpan pesanan jika seseorang lambat datang mengambil.",
+      "s7Title": "7. Beritahu pelanggan di mana anda berniaga",
+      "s7": "Pra-pesanan hanya berkesan jika pelanggan tahu di mana dan bila boleh mencari anda. Pastikan halaman jadual anda sentiasa terkini dan letakkan pautannya di media sosial anda.",
+      "s8Title": "8. Bersedia jika isyarat hilang",
+      "s8": "Padang, festival dan acara luar sering kali mempunyai isyarat yang lemah. Semak apa yang dilakukan sistem anda apabila sambungan terputus: sama ada ia boleh menjeda pesanan dalam talian supaya tiada pesanan masuk tanpa disedari, dan sama ada pasukan anda masih boleh menerima pesanan walk-in di luar talian.",
+      "lookTitle": "Apa yang perlu dicari dalam sistem pre-order food truck",
+      "look1": "Pelanggan boleh memesan tanpa memuat turun aplikasi",
+      "look2": "Pelanggan boleh memilih masa ambil",
+      "look3": "Anda boleh mengehadkan pesanan bagi setiap slot masa apabila dapur anda memerlukannya",
+      "look4": "Item ditandakan habis dijual secara automatik apabila stoknya habis",
+      "look5": "Pesanan dalam talian dan walk-in muncul di skrin dapur yang sama",
+      "look6": "Ia boleh digunakan bersama terminal kad sedia ada anda",
+      "look7": "Jelas apa yang berlaku apabila sambungan anda terputus",
+      "look8": "Yurannya jelas, termasuk sebarang yuran untuk pesanan walk-in",
+      "look9": "Anda boleh memuat turun jumlah jualan anda",
+      "faqTitle": "Soalan daripada pemilik food truck",
+      "q1": "Adakah pelanggan perlu aplikasi untuk membuat pra-pesanan?",
+      "a1": "Tidak. Sistem yang baik berfungsi dalam pelayar web telefon, melalui pautan atau kod QR.",
+      "q2": "Bolehkah saya menerima pra-pesanan tanpa menukar terminal kad saya?",
+      "a2": "Boleh, jika sistem itu berfungsi bersama terminal kad sedia ada anda untuk bayaran walk-in.",
+      "q3": "Apa yang berlaku jika isyarat hilang ketika berniaga di padang?",
+      "a3": "Bergantung pada sistemnya. Cari sistem yang boleh menjeda pesanan dalam talian dan masih membolehkan anda menerima pesanan walk-in di luar talian.",
+      "closing": "HatchGrab menggabungkan pra-pesanan dalam talian dan pengurusan dapur dalam satu sistem yang dibina untuk food truck dan katering bergerak. Pelanggan memilih bila mahu mengambil, dan pasukan anda melihat pesanan dalam talian dan walk-in di satu skrin dapur. Cuba percuma, tanpa kad.",
+      "linkText": "Cara menerima pre-order dalam talian untuk food truck anda"
     }
   }
 }

@@ -392,5 +392,16 @@
       "label": "Provë falas",
       "explain": "Kohë për ta përdorur sistemin falas përpara pagesës."
     }
+  },
+  "about": {
+    "published": "Këtë krahasim e publikon HatchGrab, i cili është edhe pjesë e tij. Çmimet dhe funksionet e konkurrentëve i kontrollojmë sipas informacionit që ata publikojnë, me lidhjen dhe datën e çdo kontrolli. Keni gjetur një gabim? Na shkruani në <mail>{email}</mail> dhe do ta korrigjojmë.",
+    "purpose": "Përdoreni për të zgjedhur sistemin e duhur për food truck-un tuaj, edhe kur ai nuk është HatchGrab."
+  },
+  "changes": {
+    "title": "Ndryshimet",
+    "price": "{date}: {tool} ({plan}) e ndryshoi çmimin mujor nga {from} në {to}.",
+    "featureYes": "{date}: {tool} tani ka “{feature}”.",
+    "featurePartial": "{date}: {tool} tani ka pjesërisht “{feature}”.",
+    "featureNo": "{date}: {tool} nuk ka më “{feature}”."
   }
 }

@@ -7,7 +7,7 @@
     "pillOrdering": "Online narudžbe",
     "pillSlots": "Termini preuzimanja",
     "pillKitchen": "Kontrola kuhinje",
-    "subtitle": "Kupci naručuju unaprijed i biraju vrijeme preuzimanja, a vi zadržavate kontrolu — gdje god da ste.",
+    "subtitle": "Online narudžbe unaprijed s preuzimanjem za food truckove i kombije s uličnom hranom, uz vremena preuzimanja koja ograničavate prema kapacitetu kuhinje.",
     "devicesLabel": "Kupac naručuje Margheritu na telefonu, a narudžba se pojavljuje na kuhinjskom tabletu.",
     "today": "Danas",
     "place": "Gradski trg",
@@ -73,7 +73,8 @@
     "whatsappText": "Poruke na vašem WhatsAppu dobijaju odgovor dok vozite prema prodajnom mjestu ili stojite za roštiljem, na osnovu vašeg menija i rasporeda.",
     "signalLost": "Nema signala",
     "selected": "odabrano",
-    "full": "popunjeno"
+    "full": "popunjeno",
+    "allergens": "{count, plural, one {Za svako jelo označite # glavni alergen, kako bi kupci mogli provjeriti prije nego što naruče.} few {Za svako jelo označite # glavna alergena, kako bi kupci mogli provjeriti prije nego što naruče.} other {Za svako jelo označite # glavnih alergena, kako bi kupci mogli provjeriti prije nego što naruče.}}"
   },
   "chalkboard": {
     "eyebrow": "TRENUTNA KONVERZIJA ZA 60 SEKUNDI",

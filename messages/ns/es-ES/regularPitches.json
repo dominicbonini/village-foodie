@@ -66,7 +66,9 @@
     "stopFuture": "Detener fechas futuras",
     "skipped": "Fechas saltadas ({count})",
     "addBack": "Recuperar esta fecha",
-    "addedBack": "{date} recuperada"
+    "addedBack": "{date} recuperada",
+    "stopped": "Detenida",
+    "endedSection": "Terminadas ({count})"
   },
   "edit": {
     "title": "Editar fechas futuras",

@@ -7,7 +7,7 @@
     "pillOrdering": "Pesan online",
     "pillSlots": "Waktu pengambilan",
     "pillKitchen": "Kendali dapur",
-    "subtitle": "Biarkan pelanggan pesan dulu, memilih waktu pengambilan, dan bantu Anda tetap memegang kendali — di mana pun Anda berada.",
+    "subtitle": "Pre-order online dan ambil sendiri untuk food truck dan pedagang kuliner jalanan, dengan waktu pengambilan yang bisa Anda batasi sesuai kemampuan dapur.",
     "devicesLabel": "Pelanggan memesan Margherita di ponselnya dan pesanan muncul di tablet dapur.",
     "today": "Hari ini",
     "place": "Alun-Alun Kota",
@@ -73,7 +73,8 @@
     "whatsappText": "WhatsApp Anda tetap terjawab saat Anda menyetir ke lokasi jualan atau sibuk di depan panggangan, berdasarkan menu dan jadwal Anda sendiri.",
     "signalLost": "Sinyal hilang",
     "selected": "dipilih",
-    "full": "penuh"
+    "full": "penuh",
+    "allergens": "{count, plural, other {Catat # alergen utama untuk setiap menu, agar pelanggan bisa mengeceknya sebelum memesan.}}"
   },
   "chalkboard": {
     "eyebrow": "KONVERSI INSTAN 60 DETIK",

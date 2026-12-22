@@ -7,7 +7,7 @@
     "pillOrdering": "Pasūtīšana tiešsaistē",
     "pillSlots": "Saņemšanas laiki",
     "pillKitchen": "Virtuves kontrole",
-    "subtitle": "Ļaujiet klientiem pasūtīt iepriekš un izvēlēties saņemšanas laiku, un saglabājiet kontroli — lai kur jūs atrastos.",
+    "subtitle": "Iepriekšēji tiešsaistes pasūtījumi un saņemšana uz vietas food truck un ielas ēdiena busiņiem, ar saņemšanas laikiem, ko varat ierobežot atbilstoši virtuves jaudai.",
     "devicesLabel": "Klients tālrunī pasūta picu Margarita, un tā parādās virtuves planšetdatorā.",
     "today": "Šodien",
     "place": "Tirgus laukums",
@@ -73,7 +73,8 @@
     "whatsappText": "Kamēr jūs braucat uz tirdzniecības vietu vai stāvat pie grila, jūsu WhatsApp saņem atbildes, kas balstītas uz jūsu ēdienkarti un grafiku.",
     "signalLost": "Nav signāla",
     "selected": "izvēlēts",
-    "full": "aizpildīts"
+    "full": "aizpildīts",
+    "allergens": "{count, plural, zero {Norādiet katram ēdienam # galvenos alergēnus, lai klienti tos varētu pārbaudīt pirms pasūtīšanas.} one {Norādiet katram ēdienam # galveno alergēnu, lai klienti to varētu pārbaudīt pirms pasūtīšanas.} other {Norādiet katram ēdienam # galvenos alergēnus, lai klienti tos varētu pārbaudīt pirms pasūtīšanas.}}"
   },
   "chalkboard": {
     "eyebrow": "TŪLĪTĒJA PĀRVĒRŠANA 60 SEKUNDĒS",

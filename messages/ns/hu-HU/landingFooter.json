@@ -9,7 +9,8 @@
   "columns": {
     "product": "Termék",
     "company": "Cég",
-    "legal": "Jogi információk"
+    "legal": "Jogi információk",
+    "resources": "Források"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "A <b>Village Foodie</b> készítőitől",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Letölthető az App Store-ból",
     "googlePlayLink": "Töltse le a HatchGrabet a Google Playről",
     "googlePlayAlt": "Szerezd meg: Google Play"
-  }
+  },
+  "preOrderSystem": "Előrendelési rendszer",
+  "onlineOrdering": "Online rendelés",
+  "kds": "Konyhai kijelző (KDS)",
+  "productInfo": "Termékinformációk",
+  "guides": "Útmutatók"
 }

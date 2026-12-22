@@ -9,7 +9,8 @@
   "columns": {
     "product": "Бүтээгдэхүүн",
     "company": "Компани",
-    "legal": "Хууль эрх зүй"
+    "legal": "Хууль эрх зүй",
+    "resources": "Нөөц материал"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b>-г бүтээсэн багаас",
@@ -18,5 +19,10 @@
     "appStoreAlt": "App Store-оос татах",
     "googlePlayLink": "HatchGrab-ийг Google Play-ээс авах",
     "googlePlayAlt": "Google Play-ээс авах"
-  }
+  },
+  "preOrderSystem": "Урьдчилсан захиалгын систем",
+  "onlineOrdering": "Онлайн захиалга",
+  "kds": "Гал тогооны дэлгэц (KDS)",
+  "productInfo": "Бүтээгдэхүүний мэдээлэл",
+  "guides": "Заавар"
 }

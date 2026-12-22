@@ -9,7 +9,8 @@
   "columns": {
     "product": "Mahsulot",
     "company": "Kompaniya",
-    "legal": "Huquqiy maʼlumot"
+    "legal": "Huquqiy maʼlumot",
+    "resources": "Resurslar"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b> jamoasidan",
@@ -18,5 +19,10 @@
     "appStoreAlt": "App Store orqali yuklab oling",
     "googlePlayLink": "HatchGrab ilovasini Google Play orqali oling",
     "googlePlayAlt": "Google Play orqali oling"
-  }
+  },
+  "preOrderSystem": "Oldindan buyurtma tizimi",
+  "onlineOrdering": "Onlayn buyurtma",
+  "kds": "Oshxona ekrani (KDS)",
+  "productInfo": "Mahsulot haqida",
+  "guides": "Qoʻllanmalar"
 }

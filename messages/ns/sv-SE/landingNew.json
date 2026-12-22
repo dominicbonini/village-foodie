@@ -7,7 +7,7 @@
     "pillOrdering": "Onlinebeställning",
     "pillSlots": "Upphämtningstider",
     "pillKitchen": "Koll på köket",
-    "subtitle": "Låt kunderna förbeställa och välja upphämtningstid, och behåll kontrollen – var du än står.",
+    "subtitle": "Förbeställning online och beställ och hämta för foodtrucks och street food-vagnar, med upphämtningstider som du kan begränsa till vad ditt kök hinner laga.",
     "devicesLabel": "En kund beställer en Margherita i mobilen och den dyker upp på surfplattan i köket.",
     "today": "Idag",
     "place": "Stortorget",
@@ -73,7 +73,8 @@
     "whatsappText": "Din WhatsApp svarar medan du kör till ställplatsen eller står vid grillen, utifrån din egen meny och ditt schema.",
     "signalLost": "Ingen täckning",
     "selected": "vald",
-    "full": "fullbokad"
+    "full": "fullbokad",
+    "allergens": "{count, plural, one {Ange de # vanligaste allergenen för varje rätt, så att kunderna kan kolla innan de beställer.} other {Ange de # vanligaste allergenerna för varje rätt, så att kunderna kan kolla innan de beställer.}}"
   },
   "chalkboard": {
     "eyebrow": "OMVANDLING PÅ 60 SEKUNDER",

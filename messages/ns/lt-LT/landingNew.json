@@ -7,7 +7,7 @@
     "pillOrdering": "Užsakymai internetu",
     "pillSlots": "Atsiėmimo laikai",
     "pillKitchen": "Virtuvės valdymas",
-    "subtitle": "Leiskite klientams užsisakyti iš anksto ir pasirinkti atsiėmimo laiką, o patys viską kontroliuokite — kad ir kur būtumėte.",
+    "subtitle": "Išankstiniai užsakymai internetu ir atsiėmimas food truck bei gatvės maisto furgonams, su atsiėmimo laikais, kuriuos galite riboti pagal virtuvės pajėgumą.",
     "devicesLabel": "Klientas telefonu užsisako picą Margarita, ir ji atsiranda virtuvės planšetėje.",
     "today": "Šiandien",
     "place": "Turgaus aikštė",
@@ -73,7 +73,8 @@
     "whatsappText": "Į žinutes WhatsApp atsakoma, kol vairuojate į prekybos vietą ar stovite prie grilio, – pagal jūsų meniu ir tvarkaraštį.",
     "signalLost": "Nėra ryšio",
     "selected": "pasirinktas",
-    "full": "užpildytas"
+    "full": "užpildytas",
+    "allergens": "{count, plural, one {Kiekvienam patiekalui pažymėkite # pagrindinį alergeną, kad klientai galėtų pasitikrinti prieš užsisakydami.} few {Kiekvienam patiekalui pažymėkite # pagrindinius alergenus, kad klientai galėtų pasitikrinti prieš užsisakydami.} many {Kiekvienam patiekalui pažymėkite # pagrindinio alergeno, kad klientai galėtų pasitikrinti prieš užsisakydami.} other {Kiekvienam patiekalui pažymėkite # pagrindinių alergenų, kad klientai galėtų pasitikrinti prieš užsisakydami.}}"
   },
   "chalkboard": {
     "eyebrow": "MOMENTINIS PAVERTIMAS PER 60 SEKUNDŽIŲ",

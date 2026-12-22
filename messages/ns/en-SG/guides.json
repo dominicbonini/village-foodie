@@ -1,0 +1,5 @@
+{
+  "preOrders": {
+    "s4": "If you bring 60 burgers, enter 60 so customers can’t order more than you have. When an item’s stock count reaches zero, it should be marked sold out automatically, online and at the truck."
+  }
+}

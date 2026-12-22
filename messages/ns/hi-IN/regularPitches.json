@@ -66,7 +66,9 @@
     "stopFuture": "आगे की तारीख़ें रोकें",
     "skipped": "छोड़ी गई तारीख़ें ({count})",
     "addBack": "यह तारीख़ वापस जोड़ें",
-    "addedBack": "{date} वापस जोड़ दी गई"
+    "addedBack": "{date} वापस जोड़ दी गई",
+    "stopped": "रोकी गई",
+    "endedSection": "ख़त्म हो चुकी ({count})"
   },
   "edit": {
     "title": "आगे की तारीख़ें बदलें",

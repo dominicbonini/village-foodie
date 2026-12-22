@@ -149,3 +149,35 @@ export function aboutGraph(opts: { countryCode: string; pageUrl: string; name: s
     ],
   }
 }
+
+/** website-content-v3 (22 December 2026): a GUIDE's graph — Organization (the publisher and author), WebSite, the Article (its headline
+ *  and description are the page's own h1 and meta description, in its language) and the FAQPage of the questions the page shows, word for
+ *  word. No rating, no review. */
+export function guideGraph(opts: {
+  countryCode: string; pageUrl: string; headline: string; description: string; inLanguage: string; image: string
+  datePublished: string; dateModified: string; faq: FaqPair[]
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationLd(opts.countryCode),
+      websiteLd(),
+      {
+        '@type': 'Article',
+        '@id': `${opts.pageUrl}#article`,
+        headline: opts.headline,
+        description: opts.description,
+        inLanguage: opts.inLanguage,
+        url: opts.pageUrl,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': opts.pageUrl },
+        image: opts.image,
+        datePublished: opts.datePublished,
+        dateModified: opts.dateModified,
+        author: { '@id': ORG_ID },
+        publisher: { '@id': ORG_ID },
+        isPartOf: { '@id': SITE_ID },
+      },
+      faqPageLd(`${opts.pageUrl}#faq`, opts.faq),
+    ],
+  }
+}

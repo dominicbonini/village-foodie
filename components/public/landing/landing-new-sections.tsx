@@ -26,5 +26,5 @@ export function ChalkboardNew({ ctx }: { ctx: LandingContext }) {
 }
 
 export function WhatItDoesNew({ ctx }: { ctx: LandingContext }) {
-  return <WhatItDoes locale={ctx.s.locale} dir={dirOf(ctx.s.locale)} href={ctx.visitor.paths.features} copy={isPseudo(ctx) ? pseudoCopy(whatItDoesCopyFor(ctx.s.locale, heroTimeOf(ctx.s))) : whatItDoesCopyFor(ctx.s.locale, heroTimeOf(ctx.s))} />
+  return <WhatItDoes locale={ctx.s.locale} dir={dirOf(ctx.s.locale)} href={ctx.visitor.paths.features} copy={isPseudo(ctx) ? pseudoCopy(whatItDoesCopyFor(ctx.s.locale, heroTimeOf(ctx.s), ctx.s.allergenSet)) : whatItDoesCopyFor(ctx.s.locale, heroTimeOf(ctx.s), ctx.s.allergenSet)} />
 }

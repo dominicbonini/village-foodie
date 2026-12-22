@@ -7,7 +7,7 @@
     "pillOrdering": "網上落單",
     "pillSlots": "取餐時段",
     "pillKitchen": "廚房管理",
-    "subtitle": "讓顧客預先落單、選擇取餐時間，無論你身在何處，都能掌控一切。",
+    "subtitle": "為美食車及流動小食車而設的網上預先落單及自取服務，每個取餐時間的訂單數量可限制在廚房做得到的份量。",
     "devicesLabel": "顧客用手機點了一個瑪格麗特薄餅，訂單隨即顯示在廚房的平板電腦上。",
     "today": "今日",
     "place": "市集廣場",
@@ -73,7 +73,8 @@
     "whatsappText": "你駕車前往開檔地點或忙於燒烤時，你的 WhatsApp 會根據你的餐牌及出車時間表自動回覆。",
     "signalLost": "沒有訊號",
     "selected": "已選取",
-    "full": "額滿"
+    "full": "額滿",
+    "allergens": "{count, plural, other {為每款食物記錄 # 種主要致敏原，讓客人落單前先查看。}}"
   },
   "chalkboard": {
     "eyebrow": "60 秒即時轉換",

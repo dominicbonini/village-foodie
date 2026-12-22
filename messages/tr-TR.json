@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Ürün",
       "company": "Şirket",
-      "legal": "Yasal"
+      "legal": "Yasal",
+      "resources": "Kaynaklar"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "<b>Village Foodie</b> ekibinden",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "App Store’dan indirin",
       "googlePlayLink": "HatchGrab’i Google Play’den edinin",
       "googlePlayAlt": "Google Play’den alın"
-    }
+    },
+    "preOrderSystem": "Ön sipariş sistemi",
+    "onlineOrdering": "Online sipariş",
+    "kds": "Mutfak ekranı (KDS)",
+    "productInfo": "Ürün bilgileri",
+    "guides": "Rehberler"
   },
   "contactPage": {
     "meta": {
@@ -7199,6 +7205,17 @@
         "label": "Ücretsiz deneme",
         "explain": "Ödeme yapmadan önce sistemi ücretsiz kullanabileceğiniz süre."
       }
+    },
+    "about": {
+      "published": "Bu karşılaştırmayı HatchGrab yayınlıyor ve HatchGrab de karşılaştırmada yer alıyor. Rakiplerin fiyatlarını ve özelliklerini, her kontrolün linki ve tarihiyle birlikte, yayınladıkları bilgilere göre kontrol ediyoruz. Bir hata mı fark ettiniz? <mail>{email}</mail> adresine e-posta gönderin, düzeltelim.",
+      "purpose": "Bu karşılaştırmayı food truck’ınıza uygun sistemi seçmek için kullanın; o sistem HatchGrab olmasa bile."
+    },
+    "changes": {
+      "title": "Değişiklikler",
+      "price": "{date}: {tool} ({plan}) aylık fiyatını {from} yerine {to} olarak değiştirdi.",
+      "featureYes": "{date}: {tool} artık “{feature}” özelliğini sunuyor.",
+      "featurePartial": "{date}: {tool} artık “{feature}” özelliğini kısmen sunuyor.",
+      "featureNo": "{date}: {tool} artık “{feature}” özelliğini sunmuyor."
     }
   },
   "comparisonSuits": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Online sipariş",
       "pillSlots": "Teslim alma saati",
       "pillKitchen": "Mutfak kontrolü",
-      "subtitle": "Müşterileriniz önceden sipariş versin, teslim alma saatini seçsin; siz de nerede olursanız olun kontrolü elinizde tutun.",
+      "subtitle": "Food truck’lar ve seyyar yemek araçları için online ön sipariş ve gel al; teslim alma saatlerini mutfağınızın yetiştirebileceği kadarla sınırlayabilirsiniz.",
       "devicesLabel": "Bir müşteri telefonundan Margarita sipariş eder ve sipariş mutfaktaki tablette görünür.",
       "today": "Bugün",
       "place": "Pazar Meydanı",
@@ -7808,7 +7825,8 @@
       "whatsappText": "Siz satış noktasına giderken ya da ızgaranın başındayken WhatsApp mesajlarınız kendi menünüz ve programınızla yanıtlanır.",
       "signalLost": "Sinyal yok",
       "selected": "seçili",
-      "full": "dolu"
+      "full": "dolu",
+      "allergens": "{count, plural, one {Her yemek için # temel alerjeni kaydedin; böylece müşteriler sipariş vermeden önce kontrol edebilir.} other {Her yemek için # temel alerjeni kaydedin; böylece müşteriler sipariş vermeden önce kontrol edebilir.}}"
     },
     "chalkboard": {
       "eyebrow": "60 SANİYEDE ANINDA DÖNÜŞÜM",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Gelecek tarihleri durdur",
       "skipped": "Atlanan tarihler ({count})",
       "addBack": "Bu tarihi geri ekle",
-      "addedBack": "{date} geri eklendi"
+      "addedBack": "{date} geri eklendi",
+      "stopped": "Durduruldu",
+      "endedSection": "Sona erenler ({count})"
     },
     "edit": {
       "title": "Gelecek tarihleri düzenle",
@@ -8395,6 +8415,51 @@
       "stopping": "Durduruluyor…",
       "done": "{count, plural, =0 {Hiç tarih kaldırılmadı.} one {# tarih kaldırıldı.} other {# tarih kaldırıldı.}}",
       "kept": "{date} tarihinde {count, plural, one {# sipariş} other {# sipariş}} var, bu yüzden kalıyor. Orada olmayacaksanız bu tarihi ayrıca iptal edin. Müşterilerine haber verilir."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Food truck için online ön sipariş rehberi | HatchGrab",
+      "description": "Food truck’lar için ön sipariş rehberi: teslim alma saatleri, mutfak sınırları, stok, yerinde siparişler ve zayıf sinyal; müşteriye uygulama gerekmez.",
+      "h1": "Food truck’ınızda online ön sipariş nasıl alınır",
+      "intro": "Food truck ön siparişleri, müşterilerin gelmeden önce online sipariş vermesini ve yemeklerini ne zaman teslim alacaklarını seçmesini sağlar. Doğru kurulduğunda yoğunluğu yayar, sırayı kısaltır ve servis başlamadan ne hazırlamanız gerektiğini size gösterir.",
+      "defQ": "Food truck ön sipariş sistemi nedir?",
+      "defA": "Food truck ön sipariş sistemi, müşterilerin food truck’a gelmeden önce online yemek siparişi vermesini ve bir teslim alma saati seçmesini sağlar. Food truck siparişi mutfak ekranında görür ve teslim için hazırlar. Bazı sistemler ayrıca müşterilerin online ödeme yapmasına izin verir, her teslim alma saatindeki sipariş sayısını sınırlar ve stok bittiğinde ürünleri tükendi olarak işaretler.",
+      "s1Title": "1. Müşterilere sipariş verebilecekleri tek bir yer sunun",
+      "s1": "Tek bir sipariş linki kullanın ve her yerde paylaşın: sosyal medya paylaşımlarınızda ve biyografinizde, web sitenizde, satış yaptığınız gün yerel mahalle gruplarında ve food truck’taki bir QR kodda. Müşteriler linki telefonlarında açar, yemeklerini ve teslim alma saatini seçer, sunduğunuz seçeneğe göre online ya da food truck’ta öder. Uygulama indirmeleri gerekmemeli, çünkü çoğu indirmez.",
+      "s2Title": "2. “En kısa sürede” yerine teslim alma saatleri sunun",
+      "s2": "Müşterilerin bir teslim alma saati seçmesine izin verin. Saat aralıklarını yemeğinize göre ayarlayın: kahve için 5 dakikada bir, pizza veya burger için 10 ya da 15 dakikada bir.",
+      "s3Title": "3. Siparişleri mutfağınızın yetiştirebileceği kadarla sınırlayın",
+      "s3": "Mutfağınız yoğun saatlerde yetişemiyorsa, müşterilerin her teslim alma saatine kaç sipariş verebileceğini sınırlayın. Örneğin 10 dakikalık bir zaman diliminde yalnızca fırınınızın pişirebileceği kadar pizzaya izin verin. Sınırları menünüze ve ekipmanınıza göre ayarlayın.",
+      "s4Title": "4. Stoku güncel tutun",
+      "s4": "Yanınızda 60 burger getirdiyseniz 60 girin; böylece müşteriler elinizdekinden fazlasını sipariş edemez. Bir ürünün stok adedi sıfıra indiğinde hem online hem de servis penceresinde otomatik olarak tükendi olarak işaretlenmelidir.",
+      "s5Title": "5. Ön siparişleri ve yerinde siparişleri birlikte yönetin",
+      "s5": "Ön siparişler ve yerinde siparişler aynı mutfaktan çıkar. İkisini de tek bir mutfak ekranında gösteren bir sistem seçin; böylece ekibiniz hazırlanması gereken her şeyi görür ve yerinde siparişler ön sipariş veren müşterileri bekletmez. Özel bir ekipmana gerek yok: bir web tarayıcısı, bir iPad veya bir Android tablet yeterli.",
+      "s6Title": "6. Müşterilerin nasıl ödeyeceğine karar verin",
+      "s6": "Müşteriler sipariş verirken online ya da teslim alırken food truck’ta ödeyebilir. Online ödeme, gelmeyen müşteri sayısını azaltır ancak kart işlem ücretleri uygulanır. Food truck’ta ödemede zaten sahip olduğunuz POS cihazı kullanılır ve kart sağlayıcınız her zamanki ücretlerini alır. Ödeme seçeneklerini müşteriler sipariş vermeden önce açıkça belirtin ve biri geç gelirse siparişi ne kadar bekleteceğinize karar verin.",
+      "s7Title": "7. Müşterilere nerede olacağınızı söyleyin",
+      "s7": "Ön siparişler ancak müşteriler sizi nerede ve ne zaman bulacaklarını bilirse işe yarar. Bir program sayfasını güncel tutun ve sosyal medyanızdan bu sayfaya link verin.",
+      "s8Title": "8. Sinyal kaybına hazırlıklı olun",
+      "s8": "Tarlalarda, festivallerde ve açık hava etkinliklerinde sinyal çoğu zaman zayıftır. Bağlantı koptuğunda sisteminizin ne yaptığını kontrol edin: siparişler fark edilmeden gelmesin diye online siparişleri duraklatabiliyor mu ve ekibiniz çevrimdışıyken yerinde sipariş almaya devam edebiliyor mu?",
+      "lookTitle": "Bir food truck ön sipariş sisteminde nelere dikkat etmeli",
+      "look1": "Müşteriler uygulama indirmeden sipariş verebilir",
+      "look2": "Müşteriler teslim alma saati seçebilir",
+      "look3": "Mutfağınız gerektirdiğinde her zaman dilimindeki siparişleri sınırlayabilirsiniz",
+      "look4": "Stoku biten ürünler otomatik olarak tükendi olarak işaretlenir",
+      "look5": "Online ve yerinde siparişler aynı mutfak ekranında görünür",
+      "look6": "Mevcut POS cihazınızla birlikte çalışır",
+      "look7": "Bağlantı koptuğunda ne olacağı açıktır",
+      "look8": "Yerinde siparişlerdeki ücretler dahil, tüm ücretler açıktır",
+      "look9": "Satış toplamlarınızı indirebilirsiniz",
+      "faqTitle": "İşletme sahiplerinin sorduğu sorular",
+      "q1": "Müşterilerin ön sipariş vermek için uygulamaya ihtiyacı var mı?",
+      "a1": "Hayır. İyi bir sistem, bir link veya QR kod üzerinden telefonun web tarayıcısında çalışır.",
+      "q2": "POS cihazımı değiştirmeden ön sipariş alabilir miyim?",
+      "a2": "Evet, sistem yerinde ödemeler için mevcut POS cihazınızla birlikte çalışıyorsa.",
+      "q3": "Tarlada sinyal kesilirse ne olur?",
+      "a3": "Sisteme bağlı. Online siparişleri duraklatabilen ve çevrimdışıyken de yerinde sipariş almanıza izin veren bir sistem arayın.",
+      "closing": "HatchGrab, online ön siparişleri ve mutfak yönetimini food truck’lar ve seyyar yemek işletmeleri için tasarlanmış tek bir sistemde birleştirir. Müşteriler ne zaman teslim alacaklarını seçer, ekibiniz de online ve yerinde siparişleri tek bir mutfak ekranında görür. Ücretsiz deneyin, kart gerekmez.",
+      "linkText": "Food truck’ınızda online ön sipariş nasıl alınır"
     }
   }
 }

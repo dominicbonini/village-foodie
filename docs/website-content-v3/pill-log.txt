@@ -1,0 +1,24 @@
+  · test-truck: 7 active (1 stopped with a later order date), 38 ended
+  ✓ a halted pitch to show (KEEP=1 live run)
+
+── the Regular pitches pill — laptop ───────────────────────────────────────────────────────────────────
+  ✓ the stopped card: "Standard · Stopped / Next: Tue 12 Jan, 17:00" — "Stopped", "Next: <date>", no Edit / Stop buttons
+  ✓ active pitches first; every ended pitch inside the folded section
+  ✓ "Ended (38)" at the bottom, folded
+  · shot pill-laptop-stopped.png
+  · shot pill-laptop-folded.png
+  ✓ opening it lists the ended pitches ("Ended <date>", no buttons)
+  · shot pill-laptop-ended-open.png
+  ✓ no browser errors
+
+── the Regular pitches pill — phone-390 ────────────────────────────────────────────────────────────────
+  ✓ the stopped card: "Standard · Stopped / Next: Tue 12 Jan, 17:00" — "Stopped", "Next: <date>", no Edit / Stop buttons
+  ✓ active pitches first; every ended pitch inside the folded section
+  ✓ "Ended (38)" at the bottom, folded
+  · shot pill-phone-390-stopped.png
+  · shot pill-phone-390-folded.png
+  ✓ opening it lists the ended pitches ("Ended <date>", no buttons)
+  · shot pill-phone-390-ended-open.png
+  ✓ no browser errors
+
+✅ website-content-v3 pill: 11 passed, 0 failed (6 screens)

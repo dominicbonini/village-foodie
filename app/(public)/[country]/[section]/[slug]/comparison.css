@@ -16,6 +16,11 @@
 .hg-landing .cmp-crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; font-size: .85rem; color: var(--ink-soft); }
 .hg-landing .cmp-crumbs li + li::before { content: '›'; margin-right: .4rem; color: var(--ink-faint); }
 .hg-landing .cmp-byline { font-size: .9rem; color: var(--ink-soft); }
+/* website-content-v3 (22 December 2026): C1 and C2 under the byline, and the "Changes" list (C3) — plain text, the byline's colour. */
+.hg-landing .cmp-about { font-size: .95rem; color: var(--ink-soft); max-width: 72ch; }
+.hg-landing .cmp-about a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
+.hg-landing .cmp-changes { padding-left: 1.2em; }
+.hg-landing .cmp-changes li { margin: .35em 0; }
 
 
 /* compare-ux-1 (8 November 2026): THE TABLE, EASY TO SCAN. Phones and tablets: the box scrolls sideways; the feature column stays on

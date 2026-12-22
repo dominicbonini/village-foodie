@@ -9,7 +9,8 @@
   "columns": {
     "product": "Produkts",
     "company": "Uzņēmums",
-    "legal": "Juridiskā informācija"
+    "legal": "Juridiskā informācija",
+    "resources": "Resursi"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "No <b>Village Foodie</b> veidotājiem",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Lejupielādēt no App Store",
     "googlePlayLink": "Iegūstiet HatchGrab pakalpojumā Google Play",
     "googlePlayAlt": "Iegūt pakalpojumā Google Play"
-  }
+  },
+  "preOrderSystem": "Iepriekšējo pasūtījumu sistēma",
+  "onlineOrdering": "Pasūtīšana tiešsaistē",
+  "kds": "Virtuves ekrāns (KDS)",
+  "productInfo": "Informācija par produktu",
+  "guides": "Ceļveži"
 }

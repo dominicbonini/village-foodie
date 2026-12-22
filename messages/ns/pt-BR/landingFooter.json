@@ -9,7 +9,8 @@
   "columns": {
     "product": "Produto",
     "company": "Empresa",
-    "legal": "Legal"
+    "legal": "Legal",
+    "resources": "Conteúdos"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "Dos criadores do <b>Village Foodie</b>",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Baixar na App Store",
     "googlePlayLink": "Baixe o HatchGrab no Google Play",
     "googlePlayAlt": "Disponível no Google Play"
-  }
+  },
+  "preOrderSystem": "Pedidos antecipados",
+  "onlineOrdering": "Pedidos online",
+  "kds": "Tela de cozinha (KDS)",
+  "productInfo": "Informações do produto",
+  "guides": "Guias"
 }

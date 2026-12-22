@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Bidhaa",
       "company": "Kampuni",
-      "legal": "Kisheria"
+      "legal": "Kisheria",
+      "resources": "Rasilimali"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "Kutoka kwa watu walio nyuma ya <b>Village Foodie</b>",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Pakua kwenye App Store",
       "googlePlayLink": "Pata HatchGrab kwenye Google Play",
       "googlePlayAlt": "Ipate kwenye Google Play"
-    }
+    },
+    "preOrderSystem": "Mfumo wa oda za mapema",
+    "onlineOrdering": "Oda mtandaoni",
+    "kds": "Skrini ya jikoni (KDS)",
+    "productInfo": "Taarifa za bidhaa",
+    "guides": "Miongozo"
   },
   "contactPage": {
     "meta": {
@@ -7199,6 +7205,17 @@
         "label": "Jaribio bila malipo",
         "explain": "Muda wa kutumia mfumo bure kabla ya kulipa."
       }
+    },
+    "about": {
+      "published": "HatchGrab inachapisha ulinganisho huu na imejumuishwa ndani yake. Tunahakiki bei na vipengele vya washindani kwa kutumia taarifa wanazochapisha, pamoja na kiungo na tarehe ya kila uhakiki. Umeona kosa? Tutumie barua pepe kwa <mail>{email}</mail> nasi tutalirekebisha.",
+      "purpose": "Utumie kuchagua mfumo unaofaa food truck yako, hata kama si HatchGrab."
+    },
+    "changes": {
+      "title": "Mabadiliko",
+      "price": "{date}: {tool} ({plan}) ilibadilisha bei yake ya kila mwezi kutoka {from} hadi {to}.",
+      "featureYes": "{date}: {tool} sasa ina “{feature}”.",
+      "featurePartial": "{date}: {tool} sasa ina “{feature}” kwa sehemu.",
+      "featureNo": "{date}: {tool} haina tena “{feature}”."
     }
   },
   "comparisonSuits": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Oda mtandaoni",
       "pillSlots": "Muda wa kuchukua",
       "pillKitchen": "Udhibiti wa jiko",
-      "subtitle": "Waruhusu wateja waagize mapema, wachague muda wa kuchukua oda na ubaki ukiwa na udhibiti — popote ulipo.",
+      "subtitle": "Oda za mapema mtandaoni na huduma ya agiza, kisha chukua kwa food truck na magari ya chakula cha mtaani, na muda wa kuchukua unaoweza kuuwekea kikomo kulingana na uwezo wa jiko lako.",
       "devicesLabel": "Mteja anaagiza pizza ya Margherita kwenye simu yake na inaonekana kwenye kishikwambi cha jikoni.",
       "today": "Leo",
       "place": "Uwanja wa Soko",
@@ -7808,7 +7825,8 @@
       "whatsappText": "WhatsApp yako inajibiwa ukiwa unaendesha gari kuelekea eneo lako la kuuzia au ukiwa kwenye jiko la kuchomea, kwa kutumia menyu na ratiba yako mwenyewe.",
       "signalLost": "Mtandao umekatika",
       "selected": "imechaguliwa",
-      "full": "imejaa"
+      "full": "imejaa",
+      "allergens": "{count, plural, one {Rekodi kiambato # kikuu kinachosababisha mzio kwa kila mlo, ili wateja waangalie kabla ya kuagiza.} other {Rekodi viambato vikuu # vinavyosababisha mzio kwa kila mlo, ili wateja waangalie kabla ya kuagiza.}}"
     },
     "chalkboard": {
       "eyebrow": "UBADILISHAJI WA PAPO HAPO NDANI YA SEKUNDE 60",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Simamisha tarehe zijazo",
       "skipped": "Tarehe zilizorukwa ({count})",
       "addBack": "Rudisha tarehe hii",
-      "addedBack": "{date} imerudishwa"
+      "addedBack": "{date} imerudishwa",
+      "stopped": "Kimesimamishwa",
+      "endedSection": "Vilivyoisha ({count})"
     },
     "edit": {
       "title": "Hariri tarehe zijazo",
@@ -8395,6 +8415,51 @@
       "stopping": "Inasimamisha…",
       "done": "{count, plural, =0 {Hakuna tarehe iliyoondolewa.} one {Tarehe # imeondolewa.} other {Tarehe # zimeondolewa.}}",
       "kept": "{date} ina {count, plural, one {oda #} other {oda #}}, kwa hiyo itabaki. Ighairi peke yake kama hutakuwepo. Wateja wake wanaarifiwa."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Oda za mapema mtandaoni kwa food truck: mwongozo | HatchGrab",
+      "description": "Mwongozo wa vitendo wa oda za mapema kwa food truck: muda wa kuchukua, uwezo wa jiko, stoku, oda za papo hapo na mtandao dhaifu, bila programu kwa wateja.",
+      "h1": "Jinsi ya kupokea oda za mapema mtandaoni kwa food truck yako",
+      "intro": "Oda za mapema huwaruhusu wateja kuagiza mtandaoni kabla ya kufika na kuchagua muda wa kuchukua chakula chao. Zikifanywa vizuri, zinapunguza msongamano, zinafupisha foleni na zinakuonyesha cha kuandaa kabla huduma haijaanza.",
+      "defQ": "Mfumo wa oda za mapema kwa food truck ni nini?",
+      "defA": "Mfumo wa oda za mapema kwa food truck huwaruhusu wateja kuagiza chakula mtandaoni kabla ya kufika kwenye food truck na kuchagua muda wa kuchukua oda. Food truck inaona oda kwenye skrini ya jikoni na kuiandaa ili ichukuliwe. Baadhi ya mifumo pia huwaruhusu wateja kulipa mtandaoni, huweka kikomo cha oda kwa kila muda wa kuchukua na huonyesha bidhaa kuwa zimeisha stoku inapomalizika.",
+      "s1Title": "1. Wape wateja sehemu moja ya kuagiza",
+      "s1": "Tumia kiungo kimoja cha oda na ukishiriki kila mahali: kwenye machapisho yako na wasifu (bio) kwenye mitandao ya kijamii, kwenye tovuti yako, kwenye vikundi vya jamii vya eneo lako siku unayofanya biashara, na kwa msimbo wa QR kwenye food truck. Wateja wanafungua kiungo kwenye simu zao, wanachagua chakula na muda wa kuchukua, kisha wanalipa mtandaoni au kwenye food truck, kulingana na unachotoa. Hawapaswi kuhitaji kupakua programu, kwa sababu wengi hawatapakua.",
+      "s2Title": "2. Toa muda maalum wa kuchukua, si “haraka iwezekanavyo”",
+      "s2": "Waruhusu wateja wachague muda wa kuchukua. Panga nafasi kati ya nyakati kulingana na chakula chako: kila dakika 5 kwa kahawa, kila dakika 10 au 15 kwa piza au baga.",
+      "s3Title": "3. Weka kikomo cha oda kulingana na uwezo wa jiko lako",
+      "s3": "Ikiwa jiko lako linazidiwa wakati wa shughuli nyingi, weka kikomo cha oda ambazo wateja wanaweza kuweka kwa kila muda wa kuchukua. Kwa mfano, ruhusu katika nafasi ya dakika 10 piza nyingi tu kadiri oveni yako inavyoweza kuoka. Rekebisha vikomo kulingana na menyu na vifaa vyako.",
+      "s4Title": "4. Hakikisha stoku iko sahihi",
+      "s4": "Ukija na baga 60, weka 60 ili wateja wasiweze kuagiza zaidi ya ulizonazo. Stoku ya bidhaa ikifika sifuri, inapaswa kuonyeshwa kuwa imeisha yenyewe, mtandaoni na dirishani.",
+      "s5Title": "5. Simamia oda za mapema na oda za papo hapo pamoja",
+      "s5": "Oda za mapema na oda za papo hapo zinatoka jiko lilelile. Chagua mfumo unaoonyesha zote kwenye skrini moja ya jikoni, ili timu yako ione kila kinachohitaji kuandaliwa na oda za papo hapo zisiwaache wateja wa oda za mapema wakisubiri. Huhitaji vifaa maalum: kivinjari, iPad au kishikwambi cha Android vinatosha.",
+      "s6Title": "6. Amua jinsi wateja watakavyolipa",
+      "s6": "Wateja wanaweza kulipa mtandaoni wanapoagiza, au kwenye food truck wanapochukua. Malipo ya mtandaoni yanamaanisha wateja wachache wasiofika, lakini ada za kuchakata malipo ya kadi zinatumika. Malipo kwenye food truck hutumia mashine ya kadi uliyonayo tayari, na mtoa huduma wako wa kadi hutoza ada zake za kawaida. Weka wazi njia za malipo kabla wateja hawajaagiza, na uamue utashikilia oda kwa muda gani mtu akichelewa kuichukua.",
+      "s7Title": "7. Waambie wateja mahali utakapokuwa",
+      "s7": "Oda za mapema hufanya kazi tu ikiwa wateja wanajua wapi na lini watakupata. Weka ukurasa wa ratiba ukiwa wa kisasa na uuwekee kiungo kwenye mitandao yako ya kijamii.",
+      "s8Title": "8. Jiandae kwa kukosa mtandao",
+      "s8": "Viwanja, matamasha na shughuli za nje mara nyingi huwa na mtandao dhaifu. Angalia mfumo wako hufanya nini mtandao ukikatika: kama unaweza kusitisha oda za mtandaoni kwa muda ili oda zisiingie bila kuonekana, na kama timu yako bado inaweza kupokea oda za papo hapo bila mtandao.",
+      "lookTitle": "Unachopaswa kutafuta katika mfumo wa oda za mapema kwa food truck",
+      "look1": "Wateja wanaweza kuagiza bila kupakua programu",
+      "look2": "Wateja wanaweza kuchagua muda wa kuchukua",
+      "look3": "Unaweza kuweka kikomo cha oda kwa kila nafasi ya muda jiko lako linapohitaji",
+      "look4": "Bidhaa zinaonyeshwa kuwa zimeisha zenyewe stoku yake inapomalizika",
+      "look5": "Oda za mtandaoni na za papo hapo zinaonekana kwenye skrini moja ya jikoni",
+      "look6": "Unafanya kazi sambamba na mashine yako ya kadi iliyopo",
+      "look7": "Ni wazi kinachotokea mtandao ukikatika",
+      "look8": "Ada ziko wazi, ikiwemo ada yoyote kwa oda za papo hapo",
+      "look9": "Unaweza kupakua jumla za mauzo yako",
+      "faqTitle": "Maswali ambayo wamiliki huuliza",
+      "q1": "Je, wateja wanahitaji programu ili kuagiza mapema?",
+      "a1": "Hapana. Mfumo mzuri unafanya kazi kwenye kivinjari cha simu kupitia kiungo au msimbo wa QR.",
+      "q2": "Je, naweza kupokea oda za mapema bila kubadilisha mashine yangu ya kadi?",
+      "a2": "Ndiyo, ikiwa mfumo unafanya kazi sambamba na mashine yako iliyopo kwa malipo ya oda za papo hapo.",
+      "q3": "Nini kitatokea nikikosa mtandao uwanjani?",
+      "a3": "Inategemea mfumo. Tafuta mfumo unaoweza kusitisha oda za mtandaoni kwa muda na bado ukuruhusu kupokea oda za papo hapo bila mtandao.",
+      "closing": "HatchGrab inaunganisha oda za mapema mtandaoni na usimamizi wa jiko katika mfumo mmoja uliotengenezwa kwa ajili ya food truck na wapishi wa shughuli wanaotembea. Wateja wanachagua muda wa kuchukua, na timu yako inaona oda za mtandaoni na za papo hapo kwenye skrini moja ya jikoni. Jaribu bila malipo, bila kadi.",
+      "linkText": "Jinsi ya kupokea oda za mapema mtandaoni kwa food truck yako"
     }
   }
 }

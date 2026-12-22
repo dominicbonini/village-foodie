@@ -66,7 +66,9 @@
     "stopFuture": "إيقاف التواريخ القادمة",
     "skipped": "التواريخ المتخطاة ({count})",
     "addBack": "إعادة هذا التاريخ",
-    "addedBack": "تمت إعادة {date}"
+    "addedBack": "تمت إعادة {date}",
+    "stopped": "متوقف",
+    "endedSection": "المنتهية ({count})"
   },
   "edit": {
     "title": "تعديل التواريخ القادمة",

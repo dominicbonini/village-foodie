@@ -9,7 +9,8 @@
   "columns": {
     "product": "Producte",
     "company": "Empresa",
-    "legal": "Legal"
+    "legal": "Legal",
+    "resources": "Recursos"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "Dels creadors de <b>Village Foodie</b>",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Disponible a l’App Store",
     "googlePlayLink": "Aconsegueix HatchGrab a Google Play",
     "googlePlayAlt": "Disponible a Google Play"
-  }
+  },
+  "preOrderSystem": "Comandes anticipades",
+  "onlineOrdering": "Comandes en línia",
+  "kds": "Pantalla de cuina (KDS)",
+  "productInfo": "Informació del producte",
+  "guides": "Guies"
 }

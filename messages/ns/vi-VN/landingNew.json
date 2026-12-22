@@ -7,7 +7,7 @@
     "pillOrdering": "Đặt món online",
     "pillSlots": "Chọn giờ nhận món",
     "pillKitchen": "Quản lý bếp",
-    "subtitle": "Cho khách đặt món trước, chọn giờ nhận món và giúp bạn luôn làm chủ mọi việc — dù bạn ở đâu.",
+    "subtitle": "Đặt món trước online và nhận món tại xe cho food truck và xe bán đồ ăn lưu động, với giờ nhận món mà bạn giới hạn được theo sức bếp.",
     "devicesLabel": "Một khách hàng đặt pizza Margherita trên điện thoại và đơn hiện lên máy tính bảng trong bếp.",
     "today": "Hôm nay",
     "place": "Quảng trường Trung tâm",
@@ -73,7 +73,8 @@
     "whatsappText": "WhatsApp của bạn được trả lời tự động khi bạn đang lái xe đến điểm bán hay đang đứng bếp, dựa trên chính thực đơn và lịch bán của bạn.",
     "signalLost": "Mất sóng",
     "selected": "đã chọn",
-    "full": "đã kín"
+    "full": "đã kín",
+    "allergens": "{count, plural, other {Ghi lại # chất gây dị ứng chính cho từng món, để khách kiểm tra trước khi đặt.}}"
   },
   "chalkboard": {
     "eyebrow": "CHUYỂN ĐỔI TỨC THÌ TRONG 60 GIÂY",

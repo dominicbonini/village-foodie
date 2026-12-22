@@ -392,5 +392,16 @@
       "label": "無料トライアル",
       "explain": "支払いを始める前に、システムを無料で使える期間。"
     }
+  },
+  "about": {
+    "published": "この比較はHatchGrabが作成しており、HatchGrab自身も比較対象に含まれています。競合サービスの料金と機能は各社の公開情報で確認し、確認ごとにリンクと日付を掲載しています。誤りを見つけた場合は<mail>{email}</mail>までメールでお知らせください。訂正いたします。",
+    "purpose": "HatchGrab以外のサービスになったとしても、ご自身のキッチンカーに合ったシステム選びにお役立てください。"
+  },
+  "changes": {
+    "title": "変更履歴",
+    "price": "{date}：{tool}（{plan}）の月額料金が{from}から{to}に変わりました。",
+    "featureYes": "{date}：{tool}が「{feature}」に対応しました。",
+    "featurePartial": "{date}：{tool}が「{feature}」に一部対応しました。",
+    "featureNo": "{date}：{tool}は「{feature}」に対応しなくなりました。"
   }
 }

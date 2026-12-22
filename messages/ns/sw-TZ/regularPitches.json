@@ -66,7 +66,9 @@
     "stopFuture": "Simamisha tarehe zijazo",
     "skipped": "Tarehe zilizorukwa ({count})",
     "addBack": "Rudisha tarehe hii",
-    "addedBack": "{date} imerudishwa"
+    "addedBack": "{date} imerudishwa",
+    "stopped": "Kimesimamishwa",
+    "endedSection": "Vilivyoisha ({count})"
   },
   "edit": {
     "title": "Hariri tarehe zijazo",

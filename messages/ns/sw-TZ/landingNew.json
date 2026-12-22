@@ -7,7 +7,7 @@
     "pillOrdering": "Oda mtandaoni",
     "pillSlots": "Muda wa kuchukua",
     "pillKitchen": "Udhibiti wa jiko",
-    "subtitle": "Waruhusu wateja waagize mapema, wachague muda wa kuchukua oda na ubaki ukiwa na udhibiti — popote ulipo.",
+    "subtitle": "Oda za mapema mtandaoni na huduma ya agiza, kisha chukua kwa food truck na magari ya chakula cha mtaani, na muda wa kuchukua unaoweza kuuwekea kikomo kulingana na uwezo wa jiko lako.",
     "devicesLabel": "Mteja anaagiza pizza ya Margherita kwenye simu yake na inaonekana kwenye kishikwambi cha jikoni.",
     "today": "Leo",
     "place": "Uwanja wa Soko",
@@ -73,7 +73,8 @@
     "whatsappText": "WhatsApp yako inajibiwa ukiwa unaendesha gari kuelekea eneo lako la kuuzia au ukiwa kwenye jiko la kuchomea, kwa kutumia menyu na ratiba yako mwenyewe.",
     "signalLost": "Mtandao umekatika",
     "selected": "imechaguliwa",
-    "full": "imejaa"
+    "full": "imejaa",
+    "allergens": "{count, plural, one {Rekodi kiambato # kikuu kinachosababisha mzio kwa kila mlo, ili wateja waangalie kabla ya kuagiza.} other {Rekodi viambato vikuu # vinavyosababisha mzio kwa kila mlo, ili wateja waangalie kabla ya kuagiza.}}"
   },
   "chalkboard": {
     "eyebrow": "UBADILISHAJI WA PAPO HAPO NDANI YA SEKUNDE 60",

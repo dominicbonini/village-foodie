@@ -28,6 +28,7 @@ import {
   pickMarketingCountry, routableCountries, type MarketingPage,
 } from '@/lib/marketing-country'
 import { SOLUTION_PAGES, type SolutionPage } from '@/lib/solution-pages'   // seo-wording-2
+import { GUIDE_PAGES, type GuidePage } from '@/lib/guides'   // website-content-v3
 import { VISITOR_COUNTRY_COOKIE, type VisitorCountryMenu, type VisitorCountryOption } from '@/lib/visitor-country-types'
 
 export interface VisitorCountry {
@@ -132,6 +133,7 @@ export async function resolveCountryAddress(segment: string, page: MarketingPage
       landing: countryPagePath(code, 'landing')!, features: countryPagePath(code, 'features')!, compare: countryPagePath(code, 'compare')!, faq: countryPagePath(code, 'faq')!,
       'product-information': countryPagePath(code, 'product-information')!,   // seo-wording
       ...Object.fromEntries(SOLUTION_PAGES.map(p => [p, countryPagePath(code, p)!])) as Record<SolutionPage, string>,   // seo-wording-2
+      ...Object.fromEntries(GUIDE_PAGES.map(p => [p, countryPagePath(code, p)!])) as Record<GuidePage, string>,   // website-content-v3
     },
     countryPage: { alternates: live.map(c => ({ code: c.countryCode, locale: c.locale })) },
   }

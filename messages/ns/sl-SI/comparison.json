@@ -392,5 +392,16 @@
       "label": "Brezplačni preizkus",
       "explain": "Čas, ko sistem uporabljate brezplačno, preden plačate."
     }
+  },
+  "about": {
+    "published": "HatchGrab objavlja to primerjavo in je tudi sam vključen vanjo. Cene in funkcije konkurentov preverjamo v podatkih, ki jih objavljajo sami, ob vsaki preverbi pa navedemo povezavo in datum. Ste našli napako? Pišite na <mail>{email}</mail> in jo bomo popravili.",
+    "purpose": "Uporabite jo, da izberete pravi sistem za svoj food truck, tudi če to ni HatchGrab."
+  },
+  "changes": {
+    "title": "Spremembe",
+    "price": "{date}: {tool} ({plan}) – mesečna cena prej {from}, zdaj {to}.",
+    "featureYes": "{date}: {tool} zdaj ponuja „{feature}“.",
+    "featurePartial": "{date}: {tool} zdaj delno ponuja „{feature}“.",
+    "featureNo": "{date}: {tool} ne ponuja več „{feature}“."
   }
 }

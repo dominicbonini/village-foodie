@@ -7,7 +7,7 @@
     "pillOrdering": "Ordini online",
     "pillSlots": "Orari di ritiro",
     "pillKitchen": "Controllo cucina",
-    "subtitle": "I clienti ordinano in anticipo e scelgono l’orario di ritiro, e tu mantieni il controllo, ovunque tu sia.",
+    "subtitle": "Preordini online e click and collect per food truck e street food, con orari di ritiro che puoi limitare a quello che la tua cucina riesce a preparare.",
     "devicesLabel": "Un cliente ordina una Margherita dal telefono e l’ordine compare sul tablet della cucina.",
     "today": "Oggi",
     "place": "Piazza del Mercato",
@@ -73,7 +73,8 @@
     "whatsappText": "Il tuo WhatsApp risponde mentre guidi verso la postazione o sei alla piastra, usando il tuo menu e il tuo calendario.",
     "signalLost": "Segnale perso",
     "selected": "selezionato",
-    "full": "pieno"
+    "full": "pieno",
+    "allergens": "{count, plural, one {Indica i # allergeni principali di ogni piatto, così i clienti possono controllarli prima di ordinare.} many {Indica i # allergeni principali di ogni piatto, così i clienti possono controllarli prima di ordinare.} other {Indica i # allergeni principali di ogni piatto, così i clienti possono controllarli prima di ordinare.}}"
   },
   "chalkboard": {
     "eyebrow": "CONVERSIONE ISTANTANEA IN 60 SECONDI",

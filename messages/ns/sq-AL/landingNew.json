@@ -7,7 +7,7 @@
     "pillOrdering": "Porosi online",
     "pillSlots": "Orët e marrjes",
     "pillKitchen": "Kontroll i kuzhinës",
-    "subtitle": "Lërini klientët të porositin paraprakisht, të zgjedhin orën e marrjes dhe t’ju ndihmojnë të keni gjithçka nën kontroll — kudo që të jeni.",
+    "subtitle": "Porosi paraprake online dhe marrje personale për food truck-e dhe furgonë ushqimi rrugor, me orë marrjeje që i kufizoni sa mund të gatuajë kuzhina juaj.",
     "devicesLabel": "Një klient porosit një pica Margarita në telefon dhe ajo shfaqet në tabletin e kuzhinës.",
     "today": "Sot",
     "place": "Sheshi i Tregut",
@@ -73,7 +73,8 @@
     "whatsappText": "Mesazhet tuaja në WhatsApp marrin përgjigje ndërsa jeni rrugës për te vendi i shitjes ose te skara, me menunë dhe orarin tuaj.",
     "signalLost": "Nuk ka sinjal",
     "selected": "e zgjedhur",
-    "full": "e plotë"
+    "full": "e plotë",
+    "allergens": "{count, plural, one {Shënoni # alergjenin kryesor për çdo pjatë, që klientët ta kontrollojnë para se të porosisin.} other {Shënoni # alergjenët kryesorë për çdo pjatë, që klientët t’i kontrollojnë para se të porosisin.}}"
   },
   "chalkboard": {
     "eyebrow": "KONVERTIM I MENJËHERSHËM NË 60 SEKONDA",

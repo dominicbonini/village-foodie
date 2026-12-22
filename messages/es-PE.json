@@ -737,7 +737,7 @@
   "landingNew": {
     "hero": {
       "pillSlots": "Horas de recojo",
-      "subtitle": "Tus clientes piden por adelantado y eligen la hora de recojo, y tú lo tienes todo bajo control, estés donde estés."
+      "subtitle": "Pedidos anticipados online y pedidos para recoger para food trucks, con horas de recojo que puedes limitar a lo que tu cocina puede preparar."
     },
     "does": {
       "subtitle": "Dales a tus clientes la libertad de ver tu carta, hacer pedidos anticipados y elegir la hora de recojo que más les convenga. HatchGrab les facilita los pedidos a los clientes y ayuda a los dueños de food trucks a llevar el servicio con más fluidez.",
@@ -783,6 +783,23 @@
       "switchHelp": "Deja que los clientes elijan envío a domicilio además de recojo.",
       "freeFromHelp": "Pedidos de comida de este monto o más. Déjalo vacío para cobrar siempre el envío.",
       "eventOffPickup": "Desactivado en este evento. El recojo sigue abierto."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "description": "Guía práctica de pedidos anticipados para food trucks: horas de recojo, capacidad de cocina, stock, pedidos en ventanilla y mala cobertura, sin app.",
+      "intro": "Con los pedidos anticipados, los clientes de tu food truck piden online antes de llegar y eligen cuándo recoger la comida. Bien hechos, reparten los picos de trabajo, acortan la fila y te dicen qué preparar antes de empezar el servicio.",
+      "defA": "Un sistema de pedidos anticipados para food trucks permite a los clientes pedir comida online antes de llegar al food truck y elegir una hora de recojo. El food truck ve el pedido en una pantalla de cocina y lo prepara para que lo recojan. Algunos sistemas también permiten a los clientes pagar online, limitan los pedidos por hora de recojo y marcan los productos como agotados cuando se acaba el stock.",
+      "s1": "Usa un solo enlace de pedidos y compártelo en todas partes: en tus publicaciones y tu bio de redes sociales, en tu web, en los grupos locales el día que vendes y con un código QR en el food truck. Los clientes abren el enlace en el celular, eligen su comida y una hora de recojo, y pagan online o en el food truck, según lo que ofrezcas. No deberían tener que descargar una app, porque la mayoría no lo hará.",
+      "s2Title": "2. Ofrece horas de recojo, no “lo antes posible”",
+      "s2": "Deja que los clientes elijan una hora de recojo. Espacia las horas según tu comida: cada 5 minutos para el café, cada 10 o 15 para pizzas o hamburguesas.",
+      "s3": "Si tu cocina se satura en las horas punta, limita cuántos pedidos pueden reservar los clientes en cada hora de recojo. Por ejemplo, permite en una franja de 10 minutos solo las pizzas que tu horno puede hacer. Ajusta los límites a tu carta y a tu equipo.",
+      "s6": "Los clientes pueden pagar online al hacer el pedido o en el food truck al recogerlo. El pago online reduce los pedidos que nadie recoge, pero tiene comisiones por el procesamiento de pagos con tarjeta. El pago en el food truck usa el POS que ya tienes, y tu proveedor de pagos cobra sus comisiones habituales. Deja claras las formas de pago antes de que los clientes pidan y decide cuánto tiempo guardarás un pedido si alguien llega tarde a recogerlo.",
+      "look2": "Los clientes pueden elegir una hora de recojo",
+      "look6": "Funciona junto a tu POS actual",
+      "q2": "¿Puedo aceptar pedidos anticipados sin cambiar de POS?",
+      "a1": "No. Un buen sistema funciona en el navegador del celular, desde un enlace o un código QR.",
+      "closing": "HatchGrab reúne los pedidos anticipados online y la gestión de cocina en un solo sistema pensado para food trucks y negocios de comida sobre ruedas. Los clientes eligen cuándo recoger y tu equipo ve los pedidos online y en ventanilla en una sola pantalla de cocina. Pruébalo gratis, sin tarjeta."
     }
   }
 }

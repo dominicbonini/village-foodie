@@ -268,6 +268,8 @@ export interface PitchListRow extends PitchRule {
   collection_interval_mins: number | null; delivery_off: boolean; notes: string | null; truck_place_id: string | null
   next: { id: string; date: string; start_time: string | null; end_time: string | null } | null
   upcoming: number; skipped: string[]; stopped: boolean; ended_on: string | null
+  /** website-content-v3: stopped, with a later date that has orders still to come (lib/regular-pitches/server.ts listPitches). */
+  halted?: boolean
 }
 
 /** Screen 2 — the tags on an Events list card. */
@@ -413,6 +415,55 @@ export function RegularPitchesPanel(props: PitchPanelProps) {
     finally { setBusy(null) }
   }
 
+  // website-content-v3: one pitch's card (the active list and the folded "Ended (n)" section draw the same card).
+  const card = (p: PitchListRow) => {
+    const vanName = vans.length > 1 && p.van_id ? vans.find(v => v.id === p.van_id)?.name ?? '' : ''
+    const typeName = p.event_type_id ? typeChoices.find(x => x.id === p.event_type_id)?.name ?? '' : ''
+    return (
+      <div key={p.id} className={`bg-white border border-slate-200 rounded-2xl px-4 py-3 ${p.stopped ? 'opacity-60' : ''}`} data-pitch-card data-ended={p.stopped ? '' : undefined}>
+        <div className="flex items-start justify-between gap-3 max-sm:flex-col">
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-slate-900">{p.venue_name}</p>
+            {(p.town || p.postcode) && <p className="text-xs text-slate-500 mt-0.5">{[p.town, p.postcode].filter(Boolean).join(' ')}</p>}
+            <p className="text-sm font-semibold text-slate-700 mt-1">
+              {pitchSummary(p, ts.locale, t)} · {formatTime(p.start_time, ts)}–{formatTime(p.end_time, ts)}{vanName ? ` · ${vanName}` : ''}
+            </p>
+            <p className="text-xs text-slate-500 mt-0.5">
+              {[typeName || (typeChoices.length ? t('panel.standard') : ''),
+                p.stopped ? t('panel.ended', { date: dayDate(p.ended_on ?? p.end_date!, ts) }) : p.halted ? t('panel.stopped') : p.end_date ? t('panel.until', { date: dayDate(p.end_date, ts) }) : t('panel.noEnd')]
+                .filter(Boolean).join(' · ')}
+            </p>
+            {!p.stopped && <p className="text-xs font-semibold text-slate-700 mt-0.5">
+              {p.next ? t('panel.next', { date: dayDate(p.next.date, ts), time: p.next.start_time ? formatTime(p.next.start_time, ts) : '' }) : t('panel.noNext')}
+            </p>}
+          </div>
+          {!p.stopped && !p.halted && (
+            <div className="flex gap-2 flex-shrink-0">
+              <button type="button" onClick={() => setEditing(p)} className="text-xs font-semibold text-slate-600 border border-slate-200 bg-white rounded-lg px-2.5 py-1.5 hover:bg-slate-50">{t('panel.editFuture')}</button>
+              <button type="button" onClick={() => setStopping(p)} className="text-xs font-semibold text-red-600 border border-red-200 bg-white rounded-lg px-2.5 py-1.5 hover:bg-red-50">{t('panel.stopFuture')}</button>
+            </div>
+          )}
+        </div>
+        {p.skipped.length > 0 && (
+          <div className="mt-2 border-t border-slate-100 pt-2">
+            <button type="button" onClick={() => setOpenSkips(m => ({ ...m, [p.id]: !m[p.id] }))} className="flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-700">
+              <span className={`inline-block transition-transform ${openSkips[p.id] ? 'rotate-90' : ''}`}>▶</span>{t('panel.skipped', { count: p.skipped.length })}
+            </button>
+            {openSkips[p.id] && (
+              <ul className="mt-1.5 space-y-1" data-skipped-list>
+                {p.skipped.map(d => (
+                  <li key={d} className="flex items-center justify-between gap-2 text-sm text-slate-700">
+                    <span>{dayDate(d, ts)}</span>
+                    <button type="button" disabled={busy === `${p.id}:${d}`} onClick={() => void addBack(p, d)} className="text-xs font-semibold text-orange-600 hover:underline disabled:opacity-50">{t('panel.addBack')}</button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
+    )
+  }
   if (pitches === null) return <div className="py-12 text-center text-sm text-slate-400">…</div>
   return (
     <div className="space-y-4" data-pitches-panel>
@@ -425,54 +476,16 @@ export function RegularPitchesPanel(props: PitchPanelProps) {
           <p className="text-sm text-slate-500">{t('panel.empty')}</p>
         </div>
       )}
-      {pitches.map(p => {
-        const vanName = vans.length > 1 && p.van_id ? vans.find(v => v.id === p.van_id)?.name ?? '' : ''
-        const typeName = p.event_type_id ? typeChoices.find(x => x.id === p.event_type_id)?.name ?? '' : ''
-        return (
-          <div key={p.id} className={`bg-white border border-slate-200 rounded-2xl px-4 py-3 ${p.stopped ? 'opacity-60' : ''}`} data-pitch-card data-ended={p.stopped ? '' : undefined}>
-            <div className="flex items-start justify-between gap-3 max-sm:flex-col">
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-slate-900">{p.venue_name}</p>
-                {(p.town || p.postcode) && <p className="text-xs text-slate-500 mt-0.5">{[p.town, p.postcode].filter(Boolean).join(' ')}</p>}
-                <p className="text-sm font-semibold text-slate-700 mt-1">
-                  {pitchSummary(p, ts.locale, t)} · {formatTime(p.start_time, ts)}–{formatTime(p.end_time, ts)}{vanName ? ` · ${vanName}` : ''}
-                </p>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  {[typeName || (typeChoices.length ? t('panel.standard') : ''),
-                    p.stopped ? t('panel.ended', { date: dayDate(p.ended_on ?? p.end_date!, ts) }) : p.end_date ? t('panel.until', { date: dayDate(p.end_date, ts) }) : t('panel.noEnd')]
-                    .filter(Boolean).join(' · ')}
-                </p>
-                {!p.stopped && <p className="text-xs font-semibold text-slate-700 mt-0.5">
-                  {p.next ? t('panel.next', { date: dayDate(p.next.date, ts), time: p.next.start_time ? formatTime(p.next.start_time, ts) : '' }) : t('panel.noNext')}
-                </p>}
-              </div>
-              {!p.stopped && (
-                <div className="flex gap-2 flex-shrink-0">
-                  <button type="button" onClick={() => setEditing(p)} className="text-xs font-semibold text-slate-600 border border-slate-200 bg-white rounded-lg px-2.5 py-1.5 hover:bg-slate-50">{t('panel.editFuture')}</button>
-                  <button type="button" onClick={() => setStopping(p)} className="text-xs font-semibold text-red-600 border border-red-200 bg-white rounded-lg px-2.5 py-1.5 hover:bg-red-50">{t('panel.stopFuture')}</button>
-                </div>
-              )}
-            </div>
-            {p.skipped.length > 0 && (
-              <div className="mt-2 border-t border-slate-100 pt-2">
-                <button type="button" onClick={() => setOpenSkips(m => ({ ...m, [p.id]: !m[p.id] }))} className="flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-700">
-                  <span className={`inline-block transition-transform ${openSkips[p.id] ? 'rotate-90' : ''}`}>▶</span>{t('panel.skipped', { count: p.skipped.length })}
-                </button>
-                {openSkips[p.id] && (
-                  <ul className="mt-1.5 space-y-1" data-skipped-list>
-                    {p.skipped.map(d => (
-                      <li key={d} className="flex items-center justify-between gap-2 text-sm text-slate-700">
-                        <span>{dayDate(d, ts)}</span>
-                        <button type="button" disabled={busy === `${p.id}:${d}`} onClick={() => void addBack(p, d)} className="text-xs font-semibold text-orange-600 hover:underline disabled:opacity-50">{t('panel.addBack')}</button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            )}
-          </div>
-        )
-      })}
+      {/* website-content-v3 (22 December 2026; Open items 112): active pitches first; the ended ones folded into "Ended (n)" at the bottom. */}
+      {pitches.filter(p => !p.stopped).map(card)}
+      {pitches.some(p => p.stopped) && (
+        <details className="group" data-ended-section>
+          <summary className="flex items-center gap-1.5 cursor-pointer list-none text-sm font-bold text-slate-500 hover:text-slate-700 [&::-webkit-details-marker]:hidden">
+            <span className="inline-block transition-transform group-open:rotate-90">▶</span>{t('panel.endedSection', { count: pitches.filter(p => p.stopped).length })}
+          </summary>
+          <div className="space-y-4 mt-3">{pitches.filter(p => p.stopped).map(card)}</div>
+        </details>
+      )}
       {editing && <EditFutureModal {...props} pitch={editing} onClose={() => setEditing(null)} onSaved={n => { setEditing(null); setNotice(n) }} />}
       {stopping && <StopModal {...props} pitch={stopping} onClose={() => setStopping(null)} />}
       {notice && <PitchNotice notice={notice} ts={ts} onOpen={id => { setNotice(null); props.onOpenEvent(id) }} onClose={() => setNotice(null)} />}

@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Product",
       "company": "Company",
-      "legal": "Legal"
+      "legal": "Legal",
+      "resources": "Resources"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "From the people behind <b>Village Foodie</b>",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Download on the App Store",
       "googlePlayLink": "Get HatchGrab on Google Play",
       "googlePlayAlt": "Get it on Google Play"
-    }
+    },
+    "preOrderSystem": "Pre-order system",
+    "onlineOrdering": "Online ordering",
+    "kds": "Kitchen display (KDS)",
+    "productInfo": "Product information",
+    "guides": "Guides"
   },
   "contactPage": {
     "meta": {
@@ -7195,6 +7201,17 @@
         "label": "Free trial",
         "explain": "Time to use the system for free before paying."
       }
+    },
+    "about": {
+      "published": "HatchGrab publishes this comparison and is included in it. We check competitor prices and features against their published information, with a link and the date of each check. Spotted a mistake? Email <mail>{email}</mail> and we’ll correct it.",
+      "purpose": "Use it to choose the right system for your truck, even when that isn’t HatchGrab."
+    },
+    "changes": {
+      "title": "Changes",
+      "price": "{date}: {tool} ({plan}) changed its monthly price from {from} to {to}.",
+      "featureYes": "{date}: {tool} now has “{feature}”.",
+      "featurePartial": "{date}: {tool} now has “{feature}” in part.",
+      "featureNo": "{date}: {tool} no longer has “{feature}”."
     }
   },
   "comparisonSuits": {
@@ -7738,7 +7755,7 @@
       "pillOrdering": "Online ordering",
       "pillSlots": "Collection slots",
       "pillKitchen": "Kitchen control",
-      "subtitle": "Let customers order ahead, choose collection times and help you stay in control — wherever you are.",
+      "subtitle": "Online pre-orders and click and collect for food trucks and street food vans, with collection times you can limit to what your kitchen can cook.",
       "devicesLabel": "A customer orders a Margherita on their phone and it appears on the kitchen tablet.",
       "today": "Today",
       "place": "Market Square",
@@ -7804,7 +7821,8 @@
       "whatsappText": "Your WhatsApp gets answered while you’re driving to the pitch or at the grill, using your own menu and schedule.",
       "signalLost": "Signal lost",
       "selected": "selected",
-      "full": "full"
+      "full": "full",
+      "allergens": "{count, plural, one {Record the # major allergens for each dish, so customers can check before they order.} other {Record the # major allergens for each dish, so customers can check before they order.}}"
     },
     "chalkboard": {
       "eyebrow": "INSTANT 60-SECOND CONVERSION",
@@ -8347,7 +8365,9 @@
       "stopFuture": "Stop future dates",
       "skipped": "Skipped dates ({count})",
       "addBack": "Add this date back",
-      "addedBack": "{date} added back"
+      "addedBack": "{date} added back",
+      "stopped": "Stopped",
+      "endedSection": "Ended ({count})"
     },
     "edit": {
       "title": "Edit future dates",
@@ -8391,6 +8411,51 @@
       "stopping": "Stopping…",
       "done": "{count, plural, =0 {No dates were removed.} one {# date removed.} other {# dates removed.}}",
       "kept": "{date} has {count, plural, one {# order} other {# orders}}, so it stays. Cancel it on its own if you won’t be there. Its customers are told."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "How to Take Online Pre-Orders for a Food Truck | HatchGrab",
+      "description": "A practical guide to food truck pre-orders: collection times, kitchen limits, stock, walk-ups and poor signal, with no app for customers.",
+      "h1": "How to take online pre-orders for your food truck",
+      "intro": "Food truck pre-orders let customers order online before they arrive and choose when to collect their food. Done well, they spread the rush, shorten the queue and tell you what to prepare before service starts.",
+      "defQ": "What is a food truck pre-order system?",
+      "defA": "A food truck pre-order system lets customers order food online before arriving at the truck and choose a collection time. The truck sees the order on a kitchen screen and prepares it for collection. Some systems also let customers pay online, limit orders per collection time and mark items sold out when stock runs out.",
+      "s1Title": "1. Give customers one place to order",
+      "s1": "Use one ordering link and share it everywhere: your social media posts and bio, your website, local community groups on the day you trade, and a QR code on the truck. Customers open the link on their phone, choose their food and a collection time, and pay online or at the truck, depending on what you offer. They shouldn’t need to download an app, because most won’t.",
+      "s2Title": "2. Offer collection times, not “as soon as possible”",
+      "s2": "Let customers pick a collection time. Space the times to suit your food: every 5 minutes for coffee, every 10 or 15 for pizzas or burgers.",
+      "s3Title": "3. Limit orders to what your kitchen can cook",
+      "s3": "If your kitchen gets overwhelmed at busy times, limit how many orders customers can book into each collection time. For example, allow only as many pizzas in a 10-minute slot as your oven can bake. Adjust the limits to suit your menu and equipment.",
+      "s4Title": "4. Keep stock up to date",
+      "s4": "If you bring 60 burgers, enter 60 so customers can’t order more than you have. When an item’s stock count reaches zero, it should be marked sold out automatically, online and at the hatch.",
+      "s5Title": "5. Run pre-orders and walk-ups together",
+      "s5": "Pre-orders and walk-up orders come from the same kitchen. Choose a system that shows both on one kitchen screen, so your team can see everything that needs making and walk-ups don’t leave pre-order customers waiting. You don’t need special kit: a web browser, an iPad or an Android tablet is enough.",
+      "s6Title": "6. Decide how customers pay",
+      "s6": "Customers can pay online when they order, or at the truck when they collect. Online payment means fewer no-shows, but card processing fees apply. Paying at the truck uses the card terminal you already have, and your card provider charges its usual fees. Make the payment options clear before customers order, and decide how long you’ll hold an order if someone collects late.",
+      "s7Title": "7. Tell customers where you’ll be",
+      "s7": "Pre-orders only work if customers know where and when to find you. Keep a schedule page up to date and link to it from your social media.",
+      "s8Title": "8. Plan for losing signal",
+      "s8": "Fields, festivals and outdoor events often have poor signal. Check what your system does when the connection drops: whether it can pause online ordering so orders don’t arrive unseen, and whether your team can still take walk-up orders offline.",
+      "lookTitle": "What to look for in a food truck pre-order system",
+      "look1": "Customers can order without downloading an app",
+      "look2": "Customers can choose a collection time",
+      "look3": "You can limit orders per time slot when your kitchen needs it",
+      "look4": "Items are marked sold out automatically when their stock runs out",
+      "look5": "Online and walk-up orders appear on the same kitchen screen",
+      "look6": "It works alongside your existing card terminal",
+      "look7": "It’s clear what happens when your connection drops",
+      "look8": "Fees are clear, including any fee on walk-up orders",
+      "look9": "You can download your sales totals",
+      "faqTitle": "Questions owners ask",
+      "q1": "Do customers need an app to pre-order?",
+      "a1": "No. A good system works in the phone’s web browser from a link or QR code.",
+      "q2": "Can I take pre-orders without replacing my card reader?",
+      "a2": "Yes, if the system works alongside your existing terminal for walk-up payments.",
+      "q3": "What happens if I lose signal in a field?",
+      "a3": "It depends on the system. Look for one that can pause online ordering and still let you take walk-up orders offline.",
+      "closing": "HatchGrab combines online pre-orders and kitchen management in one system built for food trucks and mobile caterers. Customers choose when to collect, and your team sees online and walk-up orders on one kitchen screen. Try it free, no card needed.",
+      "linkText": "How to take online pre-orders for your food truck"
     }
   }
 }

@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Produto",
       "company": "Empresa",
-      "legal": "Legal"
+      "legal": "Legal",
+      "resources": "Recursos"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "Da equipa por detrás do <b>Village Foodie</b>",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Descarregar na App Store",
       "googlePlayLink": "Obter a HatchGrab no Google Play",
       "googlePlayAlt": "Disponível no Google Play"
-    }
+    },
+    "preOrderSystem": "Encomendas antecipadas",
+    "onlineOrdering": "Encomendas online",
+    "kds": "Ecrã de cozinha (KDS)",
+    "productInfo": "Informação do produto",
+    "guides": "Guias"
   },
   "contactPage": {
     "meta": {
@@ -7130,6 +7136,17 @@
         "label": "Período experimental grátis",
         "explain": "Tempo para usar o sistema gratuitamente antes de pagar."
       }
+    },
+    "about": {
+      "published": "A HatchGrab publica esta comparação e está incluída nela. Verificamos os preços e as funcionalidades da concorrência com base na informação que publicam, com um link e a data de cada verificação. Encontrou um erro? Envie um email para <mail>{email}</mail> e corrigimos.",
+      "purpose": "Use-a para escolher o sistema certo para o seu food truck, mesmo que não seja a HatchGrab."
+    },
+    "changes": {
+      "title": "Alterações",
+      "price": "{date}: {tool} ({plan}) alterou o preço mensal de {from} para {to}.",
+      "featureYes": "{date}: {tool} passou a ter «{feature}».",
+      "featurePartial": "{date}: {tool} passou a ter «{feature}» em parte.",
+      "featureNo": "{date}: {tool} deixou de ter «{feature}»."
     }
   },
   "comparisonSuits": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Encomendas online",
       "pillSlots": "Horas de levantamento",
       "pillKitchen": "Controlo da cozinha",
-      "subtitle": "Os clientes encomendam com antecedência e escolhem a hora de levantamento, e o controlo continua nas suas mãos, esteja onde estiver.",
+      "subtitle": "Encomendas antecipadas online e levantamento no local para food trucks e roulottes, com horas de levantamento limitadas ao que a sua cozinha consegue preparar.",
       "devicesLabel": "Um cliente encomenda uma Margherita no telemóvel e a encomenda aparece no tablet da cozinha.",
       "today": "Hoje",
       "place": "Praça do Mercado",
@@ -7808,7 +7825,8 @@
       "whatsappText": "O seu WhatsApp responde enquanto conduz até ao local ou está à grelha, com base na sua ementa e na sua agenda.",
       "signalLost": "Sem rede",
       "selected": "selecionada",
-      "full": "cheia"
+      "full": "cheia",
+      "allergens": "{count, plural, one {Registe os # alergénios principais de cada prato, para que os clientes possam verificar antes de encomendar.} many {Registe os # alergénios principais de cada prato, para que os clientes possam verificar antes de encomendar.} other {Registe os # alergénios principais de cada prato, para que os clientes possam verificar antes de encomendar.}}"
     },
     "chalkboard": {
       "eyebrow": "CONVERSÃO INSTANTÂNEA EM 60 SEGUNDOS",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Parar datas futuras",
       "skipped": "Datas saltadas ({count})",
       "addBack": "Repor esta data",
-      "addedBack": "{date} reposta"
+      "addedBack": "{date} reposta",
+      "stopped": "Parado",
+      "endedSection": "Terminados ({count})"
     },
     "edit": {
       "title": "Editar datas futuras",
@@ -8395,6 +8415,51 @@
       "stopping": "A parar…",
       "done": "{count, plural, =0 {Nenhuma data foi removida.} one {# data removida.} other {# datas removidas.}}",
       "kept": "{date} tem {count, plural, one {# encomenda} other {# encomendas}}, por isso mantém-se. Cancele-a individualmente se não for estar lá. Os clientes dessa data são avisados."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Encomendas antecipadas para food trucks: guia | HatchGrab",
+      "description": "Guia prático de encomendas antecipadas para food trucks: horas de levantamento, limites da cozinha, stock, encomendas ao balcão e falta de rede, sem app.",
+      "h1": "Como receber encomendas antecipadas online no seu food truck",
+      "intro": "Com as encomendas antecipadas, os clientes do seu food truck encomendam online antes de chegar e escolhem quando levantar a comida. Bem feitas, distribuem os picos de movimento, encurtam a fila e mostram-lhe o que preparar antes de o serviço começar.",
+      "defQ": "O que é um sistema de encomendas antecipadas para food trucks?",
+      "defA": "Um sistema de encomendas antecipadas para food trucks permite aos clientes encomendar comida online antes de chegarem ao food truck e escolher uma hora de levantamento. O food truck vê a encomenda num ecrã de cozinha e prepara-a para levantamento. Alguns sistemas também permitem aos clientes pagar online, limitam as encomendas por hora de levantamento e marcam os artigos como esgotados quando o stock acaba.",
+      "s1Title": "1. Dê aos clientes um só sítio para encomendar",
+      "s1": "Use um só link de encomendas e partilhe-o em todo o lado: nas suas publicações e na bio das redes sociais, no seu site, nos grupos locais no dia em que está a vender e num código QR no food truck. Os clientes abrem o link no telemóvel, escolhem a comida e uma hora de levantamento, e pagam online ou no food truck, conforme o que oferecer. Não deviam ter de descarregar uma app, porque a maioria não o fará.",
+      "s2Title": "2. Ofereça horas de levantamento, não «o mais depressa possível»",
+      "s2": "Deixe os clientes escolher uma hora de levantamento. Espace as horas de acordo com a sua comida: a cada 5 minutos para café, a cada 10 ou 15 para pizzas ou hambúrgueres.",
+      "s3Title": "3. Limite as encomendas ao que a sua cozinha consegue preparar",
+      "s3": "Se a cozinha fica sobrecarregada nas horas de maior movimento, limite quantas encomendas os clientes podem marcar para cada hora de levantamento. Por exemplo, num intervalo de 10 minutos aceite só as pizzas que o seu forno consegue cozer. Ajuste os limites à sua ementa e ao seu equipamento.",
+      "s4Title": "4. Mantenha o stock atualizado",
+      "s4": "Se levar 60 hambúrgueres, introduza 60 para que os clientes não possam encomendar mais do que tem. Quando o stock de um artigo chega a zero, deve ficar esgotado automaticamente, online e ao balcão.",
+      "s5Title": "5. Gira em conjunto as encomendas antecipadas e as encomendas ao balcão",
+      "s5": "As encomendas antecipadas e as encomendas ao balcão saem da mesma cozinha. Escolha um sistema que mostre ambas num só ecrã de cozinha, para que a sua equipa veja tudo o que há para preparar e as encomendas ao balcão não deixem à espera quem encomendou antes. Não precisa de equipamento especial: basta um navegador, um iPad ou um tablet Android.",
+      "s6Title": "6. Decida como os clientes pagam",
+      "s6": "Os clientes podem pagar online quando encomendam, ou no food truck quando levantam. O pagamento online significa menos encomendas por levantar, mas aplicam-se taxas de processamento de pagamentos com cartão. O pagamento no food truck usa o terminal de pagamento que já tem, e o seu fornecedor cobra as taxas habituais. Deixe claras as formas de pagamento antes de os clientes encomendarem, e decida durante quanto tempo guarda uma encomenda se alguém chegar atrasado.",
+      "s7Title": "7. Diga aos clientes onde vai estar",
+      "s7": "As encomendas antecipadas só funcionam se os clientes souberem onde e quando o encontrar. Mantenha uma página de agenda atualizada e ponha o link nas suas redes sociais.",
+      "s8Title": "8. Prepare-se para ficar sem rede",
+      "s8": "Em campos, festivais e eventos ao ar livre, a rede é muitas vezes fraca. Verifique o que o seu sistema faz quando a ligação falha: se consegue pausar as encomendas online para que não cheguem encomendas sem ninguém as ver, e se a sua equipa consegue continuar a registar encomendas ao balcão offline.",
+      "lookTitle": "O que procurar num sistema de encomendas antecipadas para food trucks",
+      "look1": "Os clientes podem encomendar sem descarregar uma app",
+      "look2": "Os clientes podem escolher uma hora de levantamento",
+      "look3": "Pode limitar as encomendas por intervalo de tempo quando a cozinha precisa",
+      "look4": "Os artigos ficam esgotados automaticamente quando o stock acaba",
+      "look5": "As encomendas online e ao balcão aparecem no mesmo ecrã de cozinha",
+      "look6": "Funciona em conjunto com o seu terminal de pagamento atual",
+      "look7": "É claro o que acontece quando a ligação falha",
+      "look8": "As taxas são claras, incluindo qualquer taxa sobre as encomendas ao balcão",
+      "look9": "Pode descarregar os totais das suas vendas",
+      "faqTitle": "Perguntas dos donos de food trucks",
+      "q1": "Os clientes precisam de uma app para encomendar com antecedência?",
+      "a1": "Não. Um bom sistema funciona no navegador do telemóvel, a partir de um link ou código QR.",
+      "q2": "Posso receber encomendas antecipadas sem trocar de terminal de pagamento?",
+      "a2": "Sim, se o sistema funcionar em conjunto com o seu terminal atual para os pagamentos ao balcão.",
+      "q3": "O que acontece se ficar sem rede num campo?",
+      "a3": "Depende do sistema. Procure um que consiga pausar as encomendas online e que continue a deixá-lo registar encomendas ao balcão offline.",
+      "closing": "A HatchGrab junta encomendas antecipadas online e gestão da cozinha num só sistema feito para food trucks e restauração móvel. Os clientes escolhem quando levantar, e a sua equipa vê as encomendas online e ao balcão num só ecrã de cozinha. Experimente grátis, sem cartão.",
+      "linkText": "Como receber encomendas antecipadas online no seu food truck"
     }
   }
 }

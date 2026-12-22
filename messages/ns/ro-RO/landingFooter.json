@@ -9,7 +9,8 @@
   "columns": {
     "product": "Produs",
     "company": "Companie",
-    "legal": "Informații legale"
+    "legal": "Informații legale",
+    "resources": "Resurse"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "De la creatorii <b>Village Foodie</b>",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Descărcați din App Store",
     "googlePlayLink": "Obțineți HatchGrab pe Google Play",
     "googlePlayAlt": "Disponibil pe Google Play"
-  }
+  },
+  "preOrderSystem": "Sistem de precomenzi",
+  "onlineOrdering": "Comenzi online",
+  "kds": "Ecran de bucătărie (KDS)",
+  "productInfo": "Informații despre produs",
+  "guides": "Ghiduri"
 }

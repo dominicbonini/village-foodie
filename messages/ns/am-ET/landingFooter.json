@@ -9,7 +9,8 @@
   "columns": {
     "product": "ምርት",
     "company": "ድርጅት",
-    "legal": "ሕጋዊ"
+    "legal": "ሕጋዊ",
+    "resources": "መረጃዎች"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "ከ<b>Village Foodie</b> ፈጣሪዎች",
@@ -18,5 +19,10 @@
     "appStoreAlt": "ከApp Store ያውርዱ",
     "googlePlayLink": "HatchGrab — ከGoogle Play ያግኙ",
     "googlePlayAlt": "ከGoogle Play ያግኙ"
-  }
+  },
+  "preOrderSystem": "የቅድመ-ትዕዛዝ ስርዓት",
+  "onlineOrdering": "ኦንላይን ትዕዛዝ",
+  "kds": "የኩሽና ማሳያ (KDS)",
+  "productInfo": "የምርት መረጃ",
+  "guides": "መመሪያዎች"
 }

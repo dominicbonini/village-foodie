@@ -66,7 +66,9 @@
     "stopFuture": "Ukončiť budúce dátumy",
     "skipped": "Vynechané dátumy ({count})",
     "addBack": "Vrátiť tento dátum",
-    "addedBack": "{date} je opäť pridaný"
+    "addedBack": "{date} je opäť pridaný",
+    "stopped": "Ukončené",
+    "endedSection": "Skončené ({count})"
   },
   "edit": {
     "title": "Upraviť budúce dátumy",

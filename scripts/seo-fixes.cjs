@@ -215,7 +215,8 @@ export function permanentRedirect(to) { const e = new Error('redirect'); e.to = 
   })
   const urls = s => s.map(e => e.url)
   // ⚠️ RE-PINNED (seo-wording-2, 22 December 2026): + the three search pages after /uk/product-information.
-  t(`HatchGrab (US off): /uk, /uk/features, /uk/product-information (seo-wording), the three search pages (seo-wording-2), /privacy, /terms, /country-terms, /contact${AP.LANDED ? ', /about (about-page)' : ''}`, JSON.stringify(urls(smOff)) === JSON.stringify(['/uk', '/uk/features', '/uk/product-information', '/uk/food-truck-pre-order-system', '/uk/food-truck-online-ordering', '/uk/food-truck-kitchen-display-system', '/privacy', '/terms', '/country-terms', '/contact', ...(AP.LANDED ? ['/about'] : [])].map(p => 'https://www.hatchgrab.com' + p)), urls(smOff))
+  // ⚠️ RE-PINNED (website-content-v3, 22 December 2026): + the pre-orders guide after them (the TSE page is Germany's only).
+  t(`HatchGrab (US off): /uk, /uk/features, /uk/product-information (seo-wording), the three search pages (seo-wording-2), the guide (website-content-v3), /privacy, /terms, /country-terms, /contact${AP.LANDED ? ', /about (about-page)' : ''}`, JSON.stringify(urls(smOff)) === JSON.stringify(['/uk', '/uk/features', '/uk/product-information', '/uk/food-truck-pre-order-system', '/uk/food-truck-online-ordering', '/uk/food-truck-kitchen-display-system', '/uk/guides/food-truck-pre-orders', '/privacy', '/terms', '/country-terms', '/contact', ...(AP.LANDED ? ['/about'] : [])].map(p => 'https://www.hatchgrab.com' + p)), urls(smOff))
   t('US on: /us and /us/features join', urls(smOn).includes('https://www.hatchgrab.com/us') && urls(smOn).includes('https://www.hatchgrab.com/us/features'))
   const iso = d => (d instanceof Date ? d.toISOString() : d)
   const ukE = smOn.find(e => e.url.endsWith('/uk')), usE = smOn.find(e => e.url.endsWith('/us'))

@@ -9,7 +9,8 @@
   "columns": {
     "product": "Məhsul",
     "company": "Şirkət",
-    "legal": "Hüquqi məlumat"
+    "legal": "Hüquqi məlumat",
+    "resources": "Resurslar"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "<b>Village Foodie</b> komandasından",
@@ -18,5 +19,10 @@
     "appStoreAlt": "App Store-dan yükləyin",
     "googlePlayLink": "HatchGrab-ı Google Play-dən əldə edin",
     "googlePlayAlt": "Google Play-dən əldə edin"
-  }
+  },
+  "preOrderSystem": "Əvvəlcədən sifariş sistemi",
+  "onlineOrdering": "Onlayn sifariş",
+  "kds": "Mətbəx ekranı (KDS)",
+  "productInfo": "Məhsul haqqında məlumat",
+  "guides": "Bələdçilər"
 }

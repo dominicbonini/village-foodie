@@ -1,0 +1,12 @@
+{
+  "preOrders": {
+    "description": "Guide pratique de la précommande en food truck : heures de récupération, capacité cuisine, stocks, commandes au comptoir et réseau faible, sans appli.",
+    "defA": "Un système de précommande pour food truck permet aux clients de commander en ligne avant d’arriver au camion et de choisir une heure de récupération. Le food truck voit la commande sur un écran cuisine et la prépare pour que le client la récupère. Certains systèmes permettent aussi aux clients de payer en ligne, de limiter le nombre de commandes par heure de récupération et de passer les articles en épuisé quand le stock est écoulé.",
+    "s1": "Utilisez un seul lien de commande et partagez-le partout : dans vos publications et votre bio sur les réseaux sociaux, sur votre site web, dans les groupes locaux le jour où vous êtes installé, et avec un QR code sur le food truck. Les clients ouvrent le lien sur leur téléphone, choisissent leurs plats et une heure de récupération, puis paient en ligne ou au camion, selon ce que vous proposez. Ils ne devraient pas avoir à télécharger une appli, car la plupart ne le feront pas.",
+    "s2Title": "2. Proposez des heures de récupération, pas « dès que possible »",
+    "s2": "Laissez les clients choisir une heure de récupération. Espacez les créneaux selon ce que vous servez : toutes les 5 minutes pour le café, toutes les 10 ou 15 minutes pour les pizzas ou les burgers.",
+    "s3": "Si votre cuisine est débordée aux heures de pointe, limitez le nombre de commandes que les clients peuvent réserver sur chaque heure de récupération. Par exemple, n’acceptez sur un créneau de 10 minutes que le nombre de pizzas que votre four peut cuire. Adaptez les limites à votre carte et à votre équipement.",
+    "s6": "Les clients peuvent payer en ligne au moment de commander, ou au camion en venant récupérer leur commande. Le paiement en ligne réduit les commandes non récupérées, mais des frais de paiement par carte s’appliquent. Le paiement au camion passe par le TPE que vous avez déjà, et votre fournisseur de paiement prélève ses frais habituels. Indiquez clairement les moyens de paiement avant la commande, et décidez combien de temps vous gardez une commande si quelqu’un arrive en retard.",
+    "look2": "Les clients choisissent une heure de récupération"
+  }
+}

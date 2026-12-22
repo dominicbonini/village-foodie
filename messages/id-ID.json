@@ -6006,7 +6006,8 @@
     "columns": {
       "product": "Produk",
       "company": "Perusahaan",
-      "legal": "Legal"
+      "legal": "Legal",
+      "resources": "Sumber daya"
     },
     "copyright": "© {year} HatchGrab",
     "credit": "Dari tim di balik <b>Village Foodie</b>",
@@ -6015,7 +6016,12 @@
       "appStoreAlt": "Download di App Store",
       "googlePlayLink": "Dapatkan HatchGrab di Google Play",
       "googlePlayAlt": "Temukan di Google Play"
-    }
+    },
+    "preOrderSystem": "Sistem pre-order",
+    "onlineOrdering": "Pemesanan online",
+    "kds": "Layar dapur (KDS)",
+    "productInfo": "Informasi produk",
+    "guides": "Panduan"
   },
   "contactPage": {
     "meta": {
@@ -7199,6 +7205,17 @@
         "label": "Coba gratis",
         "explain": "Waktu untuk memakai sistem secara gratis sebelum membayar."
       }
+    },
+    "about": {
+      "published": "HatchGrab menerbitkan perbandingan ini dan termasuk di dalamnya. Kami mengecek harga dan fitur pesaing berdasarkan informasi yang mereka publikasikan, lengkap dengan link dan tanggal setiap pengecekan. Menemukan kesalahan? Kirim email ke <mail>{email}</mail> dan kami akan memperbaikinya.",
+      "purpose": "Gunakan perbandingan ini untuk memilih sistem yang tepat bagi truk Anda, meskipun itu bukan HatchGrab."
+    },
+    "changes": {
+      "title": "Perubahan",
+      "price": "{date}: {tool} ({plan}) mengubah harga bulanannya dari {from} menjadi {to}.",
+      "featureYes": "{date}: {tool} kini memiliki “{feature}”.",
+      "featurePartial": "{date}: {tool} kini memiliki “{feature}” sebagian.",
+      "featureNo": "{date}: {tool} tidak lagi memiliki “{feature}”."
     }
   },
   "comparisonSuits": {
@@ -7742,7 +7759,7 @@
       "pillOrdering": "Pesan online",
       "pillSlots": "Waktu pengambilan",
       "pillKitchen": "Kendali dapur",
-      "subtitle": "Biarkan pelanggan pesan dulu, memilih waktu pengambilan, dan bantu Anda tetap memegang kendali — di mana pun Anda berada.",
+      "subtitle": "Pre-order online dan ambil sendiri untuk food truck dan pedagang kuliner jalanan, dengan waktu pengambilan yang bisa Anda batasi sesuai kemampuan dapur.",
       "devicesLabel": "Pelanggan memesan Margherita di ponselnya dan pesanan muncul di tablet dapur.",
       "today": "Hari ini",
       "place": "Alun-Alun Kota",
@@ -7808,7 +7825,8 @@
       "whatsappText": "WhatsApp Anda tetap terjawab saat Anda menyetir ke lokasi jualan atau sibuk di depan panggangan, berdasarkan menu dan jadwal Anda sendiri.",
       "signalLost": "Sinyal hilang",
       "selected": "dipilih",
-      "full": "penuh"
+      "full": "penuh",
+      "allergens": "{count, plural, other {Catat # alergen utama untuk setiap menu, agar pelanggan bisa mengeceknya sebelum memesan.}}"
     },
     "chalkboard": {
       "eyebrow": "KONVERSI INSTAN 60 DETIK",
@@ -8351,7 +8369,9 @@
       "stopFuture": "Hentikan tanggal mendatang",
       "skipped": "Tanggal yang dilewati ({count})",
       "addBack": "Kembalikan tanggal ini",
-      "addedBack": "{date} dikembalikan"
+      "addedBack": "{date} dikembalikan",
+      "stopped": "Dihentikan",
+      "endedSection": "Berakhir ({count})"
     },
     "edit": {
       "title": "Ubah tanggal mendatang",
@@ -8395,6 +8415,51 @@
       "stopping": "Menghentikan…",
       "done": "{count, plural, =0 {Tidak ada tanggal yang dihapus.} other {# tanggal dihapus.}}",
       "kept": "{date} punya {count, plural, other {# pesanan}}, jadi tetap ada. Batalkan tanggal itu secara terpisah jika Anda tidak datang. Pelanggannya akan diberi tahu."
+    }
+  },
+  "guides": {
+    "preOrders": {
+      "title": "Cara menerima pre-order online untuk food truck | HatchGrab",
+      "description": "Panduan praktis pre-order food truck: waktu pengambilan, batas dapur, stok, pesanan langsung di tempat, dan sinyal lemah, tanpa aplikasi untuk pelanggan.",
+      "h1": "Cara menerima pre-order online untuk food truck Anda",
+      "intro": "Dengan pre-order, pelanggan food truck bisa memesan online sebelum datang dan memilih kapan mengambil makanannya. Jika dijalankan dengan baik, pre-order meratakan jam sibuk, memperpendek antrean, dan memberi tahu Anda apa yang perlu disiapkan sebelum mulai berjualan.",
+      "defQ": "Apa itu sistem pre-order food truck?",
+      "defA": "Sistem pre-order food truck memungkinkan pelanggan memesan makanan secara online sebelum tiba di truk dan memilih waktu pengambilan. Truk melihat pesanan di layar dapur dan menyiapkannya untuk diambil. Beberapa sistem juga memungkinkan pelanggan membayar online, membatasi jumlah pesanan per waktu pengambilan, dan menandai item habis saat stoknya habis.",
+      "s1Title": "1. Beri pelanggan satu tempat untuk memesan",
+      "s1": "Pakai satu link pemesanan dan bagikan di mana saja: postingan dan bio media sosial Anda, website Anda, grup komunitas lokal pada hari Anda berjualan, dan kode QR di truk. Pelanggan membuka link di ponselnya, memilih makanan dan waktu pengambilan, lalu membayar online atau di truk, tergantung pilihan yang Anda tawarkan. Mereka tidak perlu mengunduh aplikasi, karena kebanyakan orang memang tidak mau.",
+      "s2Title": "2. Tawarkan waktu pengambilan, bukan “secepatnya”",
+      "s2": "Biarkan pelanggan memilih waktu pengambilan. Atur jarak antar waktu sesuai makanan Anda: setiap 5 menit untuk kopi, setiap 10 atau 15 menit untuk pizza atau burger.",
+      "s3Title": "3. Batasi pesanan sesuai kemampuan dapur Anda",
+      "s3": "Jika dapur Anda kewalahan di jam sibuk, batasi jumlah pesanan yang bisa dipesan pelanggan di setiap waktu pengambilan. Misalnya, izinkan pizza dalam satu slot 10 menit hanya sebanyak yang bisa dipanggang oven Anda. Sesuaikan batasnya dengan menu dan peralatan Anda.",
+      "s4Title": "4. Selalu perbarui stok",
+      "s4": "Jika Anda membawa 60 burger, masukkan 60 agar pelanggan tidak bisa memesan lebih dari yang Anda punya. Saat jumlah stok sebuah item mencapai nol, item itu seharusnya otomatis ditandai habis, baik online maupun di truk.",
+      "s5Title": "5. Jalankan pre-order dan pesanan langsung di tempat bersama-sama",
+      "s5": "Pre-order dan pesanan langsung di tempat dibuat di dapur yang sama. Pilih sistem yang menampilkan keduanya di satu layar dapur, agar tim Anda bisa melihat semua yang perlu dibuat dan pembeli yang datang langsung tidak membuat pelanggan pre-order menunggu. Anda tidak perlu perangkat khusus: browser web, iPad, atau tablet Android sudah cukup.",
+      "s6Title": "6. Tentukan cara pelanggan membayar",
+      "s6": "Pelanggan bisa membayar online saat memesan, atau di truk saat mengambil. Pembayaran online berarti lebih sedikit pesanan yang tidak diambil, tetapi ada biaya pemrosesan kartu. Pembayaran di truk memakai mesin EDC yang sudah Anda punya, dan penyedia kartu Anda mengenakan biaya seperti biasa. Jelaskan pilihan pembayaran sebelum pelanggan memesan, dan tentukan berapa lama Anda menyimpan pesanan jika ada yang datang terlambat.",
+      "s7Title": "7. Beri tahu pelanggan di mana Anda berjualan",
+      "s7": "Pre-order hanya berjalan jika pelanggan tahu di mana dan kapan bisa menemukan Anda. Selalu perbarui halaman jadwal Anda dan pasang link-nya di media sosial Anda.",
+      "s8Title": "8. Bersiaplah jika sinyal hilang",
+      "s8": "Lapangan, festival, dan acara luar ruangan sering kali sinyalnya lemah. Cek apa yang dilakukan sistem Anda saat koneksi putus: apakah sistem bisa menjeda pemesanan online agar tidak ada pesanan masuk tanpa terlihat, dan apakah tim Anda tetap bisa menerima pesanan langsung di tempat secara offline.",
+      "lookTitle": "Yang perlu dicari dalam sistem pre-order food truck",
+      "look1": "Pelanggan bisa memesan tanpa mengunduh aplikasi",
+      "look2": "Pelanggan bisa memilih waktu pengambilan",
+      "look3": "Anda bisa membatasi pesanan per slot waktu saat dapur Anda membutuhkannya",
+      "look4": "Item otomatis ditandai habis saat stoknya habis",
+      "look5": "Pesanan online dan langsung di tempat muncul di layar dapur yang sama",
+      "look6": "Bisa dipakai bersama mesin EDC yang sudah Anda punya",
+      "look7": "Jelas apa yang terjadi saat koneksi Anda putus",
+      "look8": "Biayanya jelas, termasuk biaya untuk pesanan langsung di tempat",
+      "look9": "Anda bisa mengunduh total penjualan Anda",
+      "faqTitle": "Pertanyaan dari pemilik food truck",
+      "q1": "Apakah pelanggan perlu aplikasi untuk pre-order?",
+      "a1": "Tidak. Sistem yang baik berjalan di browser web ponsel, dari link atau kode QR.",
+      "q2": "Bisakah saya menerima pre-order tanpa mengganti mesin EDC saya?",
+      "a2": "Ya, jika sistemnya bisa dipakai bersama mesin EDC Anda yang sekarang untuk pembayaran pesanan langsung di tempat.",
+      "q3": "Apa yang terjadi jika sinyal hilang saat berjualan di lapangan?",
+      "a3": "Tergantung sistemnya. Cari sistem yang bisa menjeda pemesanan online dan tetap memungkinkan Anda menerima pesanan langsung di tempat secara offline.",
+      "closing": "HatchGrab menggabungkan pre-order online dan pengelolaan dapur dalam satu sistem yang dibuat untuk food truck dan katering keliling. Pelanggan memilih kapan mengambil pesanan, dan tim Anda melihat pesanan online dan langsung di tempat di satu layar dapur. Coba gratis, tanpa kartu.",
+      "linkText": "Cara menerima pre-order online untuk food truck Anda"
     }
   }
 }

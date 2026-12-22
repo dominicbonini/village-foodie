@@ -7,7 +7,7 @@
     "pillOrdering": "Online objednávky",
     "pillSlots": "Časy vyzdvihnutia",
     "pillKitchen": "Riadenie kuchyne",
-    "subtitle": "Zákazníci si objednajú vopred, vyberú si čas vyzdvihnutia a vy máte všetko pod kontrolou — nech ste kdekoľvek.",
+    "subtitle": "Online predobjednávky a osobné vyzdvihnutie pre food trucky a stánky so street foodom, s časmi vyzdvihnutia, ktoré obmedzíte podľa toho, čo vaša kuchyňa stihne pripraviť.",
     "devicesLabel": "Zákazník si na telefóne objedná Margheritu a objednávka sa zobrazí na tablete v kuchyni.",
     "today": "Dnes",
     "place": "Trhové námestie",
@@ -73,7 +73,8 @@
     "whatsappText": "Na správy cez WhatsApp sa odpovedá, kým šoférujete na stanovište alebo stojíte pri grile — podľa vášho vlastného jedálneho lístka a harmonogramu.",
     "signalLost": "Bez signálu",
     "selected": "vybrané",
-    "full": "obsadené"
+    "full": "obsadené",
+    "allergens": "{count, plural, one {Ku každému jedlu zaznamenajte údaje o # hlavnom alergéne, aby si ich zákazníci mohli pred objednaním skontrolovať.} few {Ku každému jedlu zaznamenajte údaje o # hlavných alergénoch, aby si ich zákazníci mohli pred objednaním skontrolovať.} many {Ku každému jedlu zaznamenajte údaje o # hlavných alergénoch, aby si ich zákazníci mohli pred objednaním skontrolovať.} other {Ku každému jedlu zaznamenajte údaje o # hlavných alergénoch, aby si ich zákazníci mohli pred objednaním skontrolovať.}}"
   },
   "chalkboard": {
     "eyebrow": "OKAMŽITÝ PREVOD ZA 60 SEKÚND",

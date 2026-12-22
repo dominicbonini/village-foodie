@@ -66,7 +66,9 @@
     "stopFuture": "ඉදිරි දින නවත්වන්න",
     "skipped": "මඟ හැරි දින ({count})",
     "addBack": "මෙම දිනය නැවත එක් කරන්න",
-    "addedBack": "{date} නැවත එක් කළා"
+    "addedBack": "{date} නැවත එක් කළා",
+    "stopped": "නවත්වා ඇත",
+    "endedSection": "අවසන් වූ ({count})"
   },
   "edit": {
     "title": "ඉදිරි දින වෙනස් කරන්න",

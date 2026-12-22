@@ -9,7 +9,8 @@
   "columns": {
     "product": "Produkt",
     "company": "Společnost",
-    "legal": "Právní informace"
+    "legal": "Právní informace",
+    "resources": "Zdroje"
   },
   "copyright": "© {year} HatchGrab",
   "credit": "Od tvůrců <b>Village Foodie</b>",
@@ -18,5 +19,10 @@
     "appStoreAlt": "Stáhněte si v App Store",
     "googlePlayLink": "Stáhnout HatchGrab z Google Play",
     "googlePlayAlt": "Nyní na Google Play"
-  }
+  },
+  "preOrderSystem": "Předobjednávky",
+  "onlineOrdering": "Online objednávky",
+  "kds": "Kuchyňská obrazovka (KDS)",
+  "productInfo": "Informace o produktu",
+  "guides": "Návody"
 }

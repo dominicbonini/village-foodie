@@ -7,7 +7,7 @@
     "pillOrdering": "Pedidos online",
     "pillSlots": "Horários de retirada",
     "pillKitchen": "Controle da cozinha",
-    "subtitle": "Os clientes pedem antecipado e escolhem o horário de retirada, e você continua no controle, onde estiver.",
+    "subtitle": "Pedidos antecipados online e retirada no local para food trucks e barracas de comida de rua, com horários de retirada limitados ao que a sua cozinha dá conta.",
     "devicesLabel": "Um cliente pede uma Marguerita no celular e o pedido aparece no tablet da cozinha.",
     "today": "Hoje",
     "place": "Praça da Matriz",
@@ -73,7 +73,8 @@
     "whatsappText": "Seu WhatsApp é respondido enquanto você dirige até o ponto ou está na chapa, usando seu próprio cardápio e sua agenda.",
     "signalLost": "Sem sinal",
     "selected": "selecionado",
-    "full": "lotado"
+    "full": "lotado",
+    "allergens": "{count, plural, one {Registre o # principal alérgeno de cada prato, para que os clientes possam conferir antes de pedir.} many {Registre os # principais alérgenos de cada prato, para que os clientes possam conferir antes de pedir.} other {Registre os # principais alérgenos de cada prato, para que os clientes possam conferir antes de pedir.}}"
   },
   "chalkboard": {
     "eyebrow": "CONVERSÃO INSTANTÂNEA EM 60 SEGUNDOS",
