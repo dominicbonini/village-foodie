@@ -8063,5 +8063,83 @@
       "townOrCity": "Mjesto ili grad",
       "district": "Okrug"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Sistem za online narudžbe za food truckove | HatchGrab",
+      "description": "Online narudžbe unaprijed i preuzimanje za food truckove i street food. Vrijeme preuzimanja, kapacitet kuhinje i zalihe na jednom mjestu. Besplatna proba."
+    },
+    "features": {
+      "title": "Funkcije i paketi za food truckove | HatchGrab {country}",
+      "titleNoCountry": "Funkcije i paketi za food truckove | HatchGrab",
+      "description": "Narudžbe unaprijed, vrijeme preuzimanja, kuhinjski ekran, zalihe, alergeni, kombo meniji, dostava i štampanje listića za food truckove. Uporedite pakete.",
+      "descriptionNoDelivery": "Narudžbe unaprijed, vrijeme preuzimanja, kuhinjski ekran, zalihe, alergeni, kombo meniji i štampanje listića za food truckove. Uporedite pakete."
+    },
+    "faq": {
+      "title": "Česta pitanja za food truck | HatchGrab {country}",
+      "titleNoCountry": "Česta pitanja o narudžbama za food truck | HatchGrab",
+      "description": "Odgovori o cijenama, naknadama, opremi, POS terminalima, dostavi i tome kako rade online narudžbe unaprijed za food truckove i street food.",
+      "descriptionNoDelivery": "Odgovori o cijenama, naknadama, opremi, POS terminalima i tome kako rade online narudžbe unaprijed za food truckove i street food."
+    },
+    "comparison": {
+      "title": "Sistemi za narudžbe za food truck ({country}) | HatchGrab",
+      "titleNoCountry": "Poređenje sistema za narudžbe za food truckove | HatchGrab",
+      "description": "Poređenje cijena, naknada i funkcija sistema za narudžbe za food truckove ({country}), s izvorima i datumom provjere za svaki.",
+      "descriptionNamed": "Poređenje cijena, naknada i funkcija sistema za narudžbe za food truckove ({country}), uključujući {vendor}, s izvorima i datumom provjere."
+    },
+    "productInfo": {
+      "title": "HatchGrab – informacije o proizvodu ({country})",
+      "titleNoCountry": "HatchGrab – informacije o proizvodu",
+      "description": "HatchGrab je softver za online narudžbe i upravljanje kuhinjom za food truckove i mobilni ketering. Funkcije, paketi i cijene ({country}).",
+      "descriptionNoCountry": "HatchGrab je softver za online narudžbe i upravljanje kuhinjom za food truckove i mobilni ketering. Funkcije, paketi i cijene."
+    },
+    "appDescription": "HatchGrab je softver za online narudžbe i upravljanje kuhinjom, napravljen za food truckove i mobilni ketering. Kupci naručuju unaprijed i biraju vrijeme preuzimanja. Food truck upravlja kapacitetom kuhinje i zalihama te vodi online narudžbe i narudžbe na licu mjesta s jednog ekrana.",
+    "productInfoLink": "Informacije o proizvodu HatchGrab: funkcije, cijene i podaci o kompaniji"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: informacije o proizvodu",
+    "intro": "HatchGrab je softver za online narudžbe i upravljanje kuhinjom, napravljen za food truckove i mobilni ketering.",
+    "company": "Kompanija",
+    "website": "Web stranica",
+    "doesTitle": "Šta HatchGrab radi",
+    "does": {
+      "preorders": "Online narudžbe unaprijed s kupčevog mobitela, bez preuzimanja aplikacije",
+      "collectionTimes": "Kupci biraju vrijeme preuzimanja, a ponuđena vremena možete ograničiti na ono što kuhinja stigne pripremiti",
+      "stock": "Praćenje zaliha, s artiklima označenim kao rasprodano",
+      "kitchenScreenApps": "Kuhinjski ekran za online narudžbe i narudžbe na licu mjesta zajedno, u web pregledniku te u aplikacijama za iPad i Android",
+      "kitchenScreenWeb": "Kuhinjski ekran za online narudžbe i narudžbe na licu mjesta zajedno, u web pregledniku",
+      "schedulePage": "Stranica s rasporedom koja pokazuje gdje food truck radi",
+      "allergens": "Podaci o alergenima za svako jelo",
+      "mealDeals": "Kombo meniji",
+      "privateEvents": "Privatni događaji",
+      "delivery": "Narudžbe s dostavom",
+      "ticketPrinting": "Štampanje kuhinjskih listića u aplikacijama za iPad i Android",
+      "whatsapp": "Automatski odgovori na WhatsAppu",
+      "socialGraphics": "Grafike s rasporedom za društvene mreže"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Cijene ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "bez mjesečne naknade",
+      "monthly": "{price} mjesečno",
+      "fee": "naknada HatchGrab od {fee} na online narudžbe",
+      "includedThen": "online narudžbe do {included} mjesečno uključene, zatim {fee}",
+      "noFee": "bez naknade HatchGrab na online narudžbe"
+    },
+    "walkUpFree": "Na narudžbe na licu mjesta nikad se ne plaća naknada HatchGrab",
+    "cardFees": "Naknade za obradu plaćanja karticom za online narudžbe naplaćuju se odvojeno",
+    "trial": "Besplatni probni period, kartica nije potrebna",
+    "notTitle": "Šta HatchGrab nije",
+    "notTill": "Nije kasa ni čitač kartica: radi uz POS terminal koji food truck već koristi",
+    "notMarketplace": "Nije platforma za dostavu: kupci naručuju direktno od food trucka",
+    "pagesTitle": "Zvanične stranice",
+    "pages": {
+      "features": "Funkcije i paketi",
+      "faq": "Često postavljana pitanja",
+      "comparison": "Poređenje sistema za narudžbe za food truckove"
+    },
+    "lastUpdated": "Posljednje ažuriranje: {date}"
   }
 }

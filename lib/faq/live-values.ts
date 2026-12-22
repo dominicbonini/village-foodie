@@ -31,7 +31,9 @@ import '@/lib/i18n/catalog/faq'
 
 /** One switched-on country, as the FAQ reads it. `apps`: the iPad AND the Android app are in this country's stores
  *  (country_settings.ios_app_available AND android_app_available — the flags the comparison pages read; Dominic, faq-1 Q1). */
-export interface FaqCountry { settings: CountrySettings; apps: boolean }
+export interface FaqCountry { settings: CountrySettings; apps: boolean
+  /** seo-wording (22 December 2026): the country's comparison page, absolute, while it is live — `{comparison.url}`; absent elsewhere. */
+  comparisonUrl?: string | null }
 /** Everything a token can read: the plan catalogue and the SWITCHED-ON countries (a switched-off country is never checked).
  *  `aliases` (faq-email-1): the mail aliases list (outreach_settings 'mail_aliases') that {email} picks from; [] → hello@ everywhere. */
 export interface FaqWorld { catalog: PlanCatalog; countries: FaqCountry[]; aliases: readonly string[] }
@@ -64,11 +66,14 @@ export const SHOW_IN_PAY_AT_TRUCK = 'pay_at_truck'
 /** delivery-1 (15 December 2026): 'delivery' = the country offers delivery orders. delivery-3 (16 Dec): settings.deliveryOffered —
  *  delivery_available AND the country's lookup ready, the check Manage and the order paths make (lib/delivery/server.ts deliveryGate). */
 export const SHOW_IN_DELIVERY = 'delivery'
+/** seo-wording (22 December 2026): 'country:<ISO code>' = that country only (the Hatches Up question: 'country:GB'). */
+export const SHOW_IN_COUNTRY = /^country:([A-Z]{2})$/
 
-/** Is a show_in value well formed? 'all' | 'apps' | 'card_payments' | 'pay_at_truck' | 'delivery' | 'plan:<plan key>' — the database
+/** Is a show_in value well formed? 'all' | 'apps' | 'card_payments' | 'pay_at_truck' | 'delivery' | 'plan:<plan key>' | 'country:<CC>' — the database
  *  CHECK holds the same rule. */
 export const isShowIn = (v: unknown): v is string => typeof v === 'string'
-  && (v === 'all' || v === 'apps' || v === SHOW_IN_CARD_PAYMENTS || v === SHOW_IN_PAY_AT_TRUCK || v === SHOW_IN_DELIVERY || /^plan:[a-z][a-z0-9_]*$/.test(v))
+  && (v === 'all' || v === 'apps' || v === SHOW_IN_CARD_PAYMENTS || v === SHOW_IN_PAY_AT_TRUCK || v === SHOW_IN_DELIVERY || /^plan:[a-z][a-z0-9_]*$/.test(v)
+    || SHOW_IN_COUNTRY.test(v))
 
 /** The language the words of a preview are in until faq-2: the country's own when it is English, else en-GB. */
 export const previewLocaleOf = (s: Pick<CountrySettings, 'locale'>): string => (isEnglish(s.locale) ? s.locale : DEFAULT_LOCALE)
@@ -117,6 +122,9 @@ const FIXED: Record<string, (world: FaqWorld, country: FaqCountry, locale: strin
   'apps.offline': (_w, country, locale) => ({ value: translatorFor(locale, 'faq')(country.apps ? 'phrases.appsOffline' : 'phrases.webOffline') }),
   // faq-email-1: by the COUNTRY's locale (not the page's words), so the UK's page and /llms.txt say hello@, Spain's hola@.
   'email': (world, country) => ({ value: countryEmail(country.settings.locale, world.aliases) }),
+  // seo-wording (22 December 2026): the country's comparison page while it is live — written as a link target, "[the comparison
+  // page]({comparison.url})": the FAQ page shows the words as a link (lib/faq/links.ts), its JSON-LD the words alone.
+  'comparison.url': (_w, country, _l, token) => (country.comparisonUrl ? { value: country.comparisonUrl } : { problem: { kind: 'empty', token } }),
 }
 
 /** All the token names the "i" lists, with what each one is. Plan tokens are listed per field (K = any plan key). */
@@ -136,6 +144,7 @@ export const TOKEN_HELP: [string, string][] = [
   ['{apps.sentence}', 'A sentence about the iPad and Android app where they are in the stores; nothing elsewhere'],
   ['{apps.offline}', 'What keeps working without signal (the app where it is in the stores, else the web dashboard)'],
   ['{email}', "Our email address for that country: its language's alias (hola@, bonjour@ …) where we have one, else hello@"],
+  ['{comparison.url}', 'The country\'s comparison page, where it is live — write it as a link: [the comparison page]({comparison.url})'],
 ]
 
 /** One token's value in one country, or why it has none. */
@@ -165,7 +174,8 @@ export function tokenValue(token: string, world: FaqWorld, country: FaqCountry, 
 }
 
 /** Does the question appear in this country at all? 'apps' = the apps are in its stores; 'card_payments' / 'pay_at_truck' = trucks
- *  there do / don't take online card payments (data: the country's payment model); 'plan:K' = K is offered there. */
+ *  there do / don't take online card payments (data: the country's payment model); 'plan:K' = K is offered there; 'country:CC' = that
+ *  country only (seo-wording). */
 export function shownIn(showIn: string, country: FaqCountry, world: FaqWorld): boolean {
   if (showIn === 'all') return true
   if (showIn === 'apps') return country.apps
@@ -173,6 +183,8 @@ export function shownIn(showIn: string, country: FaqCountry, world: FaqWorld): b
   if (showIn === SHOW_IN_PAY_AT_TRUCK) return !offersOnlineCardPayments(country.settings)
   if (showIn === SHOW_IN_DELIVERY) return country.settings.deliveryOffered === true   // delivery-1; delivery-3: the deliveryGate check
   if (showIn.startsWith('plan:')) return offerPlans(world.catalog, country.settings.countryCode).some(p => p.plan.key === showIn.slice(5))
+  const only = SHOW_IN_COUNTRY.exec(showIn)   // seo-wording
+  if (only) return country.settings.countryCode === only[1]
   return false
 }
 

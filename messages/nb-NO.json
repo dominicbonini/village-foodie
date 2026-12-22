@@ -8063,5 +8063,83 @@
       "townOrCity": "By eller tettsted",
       "district": "Distrikt"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Matbil: bestillingssystem & forhåndsbestilling | HatchGrab",
+      "description": "Forhåndsbestilling på nett og klikk og hent for matbiler og street food. Hentetider, kjøkkenkapasitet og lager samlet på ett sted. Prøv gratis."
+    },
+    "features": {
+      "title": "Funksjoner og abonnementer for matbiler | HatchGrab {country}",
+      "titleNoCountry": "Funksjoner og abonnementer for matbiler | HatchGrab",
+      "description": "Forhåndsbestilling, hentetider, kjøkkenskjerm, lager, allergener, måltider, levering og utskrift av kjøkkenbonger for matbiler. Sammenlign abonnementene.",
+      "descriptionNoDelivery": "Forhåndsbestilling, hentetider, kjøkkenskjerm, lager, allergener, måltider og utskrift av kjøkkenbonger for matbiler. Sammenlign alle abonnementer."
+    },
+    "faq": {
+      "title": "Bestillingssystem for matbiler: FAQ | HatchGrab {country}",
+      "titleNoCountry": "Bestillingssystem for matbiler: FAQ | HatchGrab",
+      "description": "Svar om priser, gebyrer, utstyr, betalingsterminaler, levering og hvordan forhåndsbestilling på nett fungerer for matbiler og street food.",
+      "descriptionNoDelivery": "Svar om priser, gebyrer, utstyr, betalingsterminaler og hvordan forhåndsbestilling på nett fungerer for matbiler og street food."
+    },
+    "comparison": {
+      "title": "Bestillingssystemer for matbiler ({country}) | HatchGrab",
+      "titleNoCountry": "Bestillingssystemer for matbiler sammenlignet | HatchGrab",
+      "description": "Priser, gebyrer og funksjoner i bestillingssystemer for matbiler ({country}), med kilder og datoen hvert punkt ble sjekket.",
+      "descriptionNamed": "Priser, gebyrer og funksjoner i bestillingssystemer for matbiler ({country}), bl.a. {vendor}, med kilder og datoen hvert punkt ble sjekket."
+    },
+    "productInfo": {
+      "title": "HatchGrab produktinformasjon ({country})",
+      "titleNoCountry": "HatchGrab produktinformasjon",
+      "description": "HatchGrab er programvare for nettbestilling og kjøkkenstyring for matbiler og mobil servering. Funksjoner, abonnementer og priser ({country}).",
+      "descriptionNoCountry": "HatchGrab er programvare for nettbestilling og kjøkkenstyring, laget for matbiler og mobil servering. Funksjoner, abonnementer og priser."
+    },
+    "appDescription": "HatchGrab er programvare for nettbestilling og kjøkkenstyring, laget for matbiler og mobil servering. Kundene bestiller på forhånd og velger en hentetid. Matbilen styrer kjøkkenkapasitet og lager, og håndterer nettbestillinger og bestillinger ved bilen fra én skjerm.",
+    "productInfoLink": "HatchGrab produktinformasjon: funksjoner, priser og selskapsopplysninger"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: produktinformasjon",
+    "intro": "HatchGrab er programvare for nettbestilling og kjøkkenstyring, laget for matbiler og mobil servering.",
+    "company": "Selskap",
+    "website": "Nettside",
+    "doesTitle": "Dette gjør HatchGrab",
+    "does": {
+      "preorders": "Forhåndsbestilling på nett fra kundens telefon, uten app som må lastes ned",
+      "collectionTimes": "Kundene velger en hentetid, og du kan begrense tidene som tilbys til det kjøkkenet rekker å lage",
+      "stock": "Lageroversikt, der varer merkes som utsolgt",
+      "kitchenScreenApps": "Kjøkkenskjerm for nettbestillinger og bestillinger ved bilen samlet, i nettleseren og i appene for iPad og Android",
+      "kitchenScreenWeb": "Kjøkkenskjerm for nettbestillinger og bestillinger ved bilen samlet, i nettleseren",
+      "schedulePage": "Kalenderside som viser hvor bilen står",
+      "allergens": "Allergeninformasjon for hver rett",
+      "mealDeals": "Måltider",
+      "privateEvents": "Private arrangementer",
+      "delivery": "Leveringsbestillinger",
+      "ticketPrinting": "Utskrift av kjøkkenbonger i appene for iPad og Android",
+      "whatsapp": "Automatiske svar på WhatsApp",
+      "socialGraphics": "Kalendergrafikk for sosiale medier"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Priser ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "ingen månedsavgift",
+      "monthly": "{price} i måneden",
+      "fee": "HatchGrab-gebyr på {fee} på nettbestillinger",
+      "includedThen": "nettbestillinger opptil {included} i måneden er inkludert, deretter {fee}",
+      "noFee": "ingen HatchGrab-gebyr på nettbestillinger"
+    },
+    "walkUpFree": "Bestillinger ved bilen har aldri HatchGrab-gebyr",
+    "cardFees": "Kortgebyrer for nettbestillinger belastes separat",
+    "trial": "Gratis prøveperiode, ikke behov for kort",
+    "notTitle": "Dette er HatchGrab ikke",
+    "notTill": "Ikke et kassasystem eller en kortleser: det fungerer sammen med betalingsterminalen bilen allerede bruker",
+    "notMarketplace": "Ikke en leveringsplattform: kundene bestiller direkte fra bilen",
+    "pagesTitle": "Offisielle sider",
+    "pages": {
+      "features": "Funksjoner og abonnementer",
+      "faq": "Ofte stilte spørsmål",
+      "comparison": "Bestillingssystemer for matbiler sammenlignet"
+    },
+    "lastUpdated": "Sist oppdatert: {date}"
   }
 }

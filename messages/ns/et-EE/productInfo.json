@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: tooteinfo",
+  "intro": "HatchGrab on toiduautodele ja mobiilsele toitlustusele loodud veebitellimuste ja köögihalduse tarkvara.",
+  "company": "Ettevõte",
+  "website": "Veebileht",
+  "doesTitle": "Mida HatchGrab teeb",
+  "does": {
+    "preorders": "Veebis ettetellimused kliendi telefonist, ilma rakendust alla laadimata",
+    "collectionTimes": "Kliendid valivad kättesaamise aja ja sa saad pakutavad ajad piirata sellega, mida köök jõuab valmistada",
+    "stock": "Laoseisu jälgimine ja otsa saanud toodete märkimine",
+    "kitchenScreenApps": "Köögiekraan veebi- ja kohapealsetele tellimustele koos, veebibrauseris ning iPadi ja Androidi rakendustes",
+    "kitchenScreenWeb": "Köögiekraan veebi- ja kohapealsetele tellimustele koos, veebibrauseris",
+    "schedulePage": "Ajakava leht, mis näitab, kus toiduauto müüb",
+    "allergens": "Allergeeniteave iga roa kohta",
+    "mealDeals": "Komplektid",
+    "privateEvents": "Eraüritused",
+    "delivery": "Kojuveo tellimused",
+    "ticketPrinting": "Köögitšekkide printimine iPadi ja Androidi rakendustes",
+    "whatsapp": "WhatsAppi automaatvastused",
+    "socialGraphics": "Ajakavagraafika sotsiaalmeediasse"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Hinnad ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "kuutasu pole",
+    "monthly": "{price} kuus",
+    "fee": "HatchGrabi tasu {fee} veebitellimustelt",
+    "includedThen": "veebitellimused kuni {included} kuus hinnas, seejärel {fee}",
+    "noFee": "HatchGrabi tasu veebitellimustelt pole"
+  },
+  "walkUpFree": "Kohapealsetelt tellimustelt ei võta HatchGrab kunagi tasu",
+  "cardFees": "Veebitellimuste kaardimaksete tasud arvestatakse eraldi",
+  "trial": "Tasuta prooviperiood, pangakaarti pole vaja",
+  "notTitle": "Mis HatchGrab ei ole",
+  "notTill": "Ei ole kassasüsteem ega kaardilugeja: töötab koos makseterminaliga, mida toiduauto juba kasutab",
+  "notMarketplace": "Ei ole kojuveoplatvorm: kliendid tellivad otse toiduautolt",
+  "pagesTitle": "Ametlikud lehed",
+  "pages": {
+    "features": "Funktsioonid ja paketid",
+    "faq": "Korduma kippuvad küsimused",
+    "comparison": "Toiduauto tellimissüsteemide võrdlus"
+  },
+  "lastUpdated": "Viimati uuendatud: {date}"
+}

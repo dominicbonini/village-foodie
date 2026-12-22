@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: informasi produk",
+  "intro": "HatchGrab adalah software pemesanan online dan manajemen dapur yang dibuat untuk food truck dan usaha kuliner keliling.",
+  "company": "Perusahaan",
+  "website": "Situs web",
+  "doesTitle": "Yang dilakukan HatchGrab",
+  "does": {
+    "preorders": "Pre-order online dari ponsel pelanggan, tanpa perlu mengunduh aplikasi",
+    "collectionTimes": "Pelanggan memilih waktu pengambilan, dan Anda bisa membatasi waktu yang ditawarkan sesuai kemampuan dapur memasak",
+    "stock": "Pelacakan stok, dengan item yang ditandai habis",
+    "kitchenScreenApps": "Layar dapur untuk pesanan online dan pesanan langsung di tempat sekaligus, di browser web serta di aplikasi iPad dan Android",
+    "kitchenScreenWeb": "Layar dapur untuk pesanan online dan pesanan langsung di tempat sekaligus, di browser web",
+    "schedulePage": "Halaman jadwal yang menunjukkan lokasi truk berjualan",
+    "allergens": "Informasi alergen untuk setiap hidangan",
+    "mealDeals": "Promo dan bundel",
+    "privateEvents": "Acara pribadi",
+    "delivery": "Pesanan antar",
+    "ticketPrinting": "Cetak tiket dapur di aplikasi iPad dan Android",
+    "whatsapp": "Balasan otomatis WhatsApp",
+    "socialGraphics": "Grafis jadwal untuk media sosial"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Harga ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "tanpa biaya bulanan",
+    "monthly": "{price} per bulan",
+    "fee": "biaya HatchGrab {fee} untuk pesanan online",
+    "includedThen": "{included} pertama pesanan online per bulan sudah termasuk, selebihnya {fee}",
+    "noFee": "tanpa biaya HatchGrab untuk pesanan online"
+  },
+  "walkUpFree": "Pesanan langsung di tempat tidak pernah dikenai biaya HatchGrab",
+  "cardFees": "Biaya pemrosesan kartu untuk pesanan online dikenakan terpisah",
+  "trial": "Uji coba gratis, tanpa kartu",
+  "notTitle": "Yang bukan HatchGrab",
+  "notTill": "Bukan aplikasi kasir atau mesin EDC: HatchGrab bekerja berdampingan dengan mesin EDC yang sudah dipakai truk",
+  "notMarketplace": "Bukan platform pesan antar: pelanggan memesan langsung dari truk",
+  "pagesTitle": "Halaman resmi",
+  "pages": {
+    "features": "Fitur dan paket",
+    "faq": "Pertanyaan umum",
+    "comparison": "Perbandingan aplikasi pemesanan food truck"
+  },
+  "lastUpdated": "Terakhir diperbarui: {date}"
+}

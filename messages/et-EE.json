@@ -8063,5 +8063,83 @@
       "townOrCity": "Linn või alev",
       "district": "Piirkond"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Toiduauto tellimissüsteem ja ettetellimused | HatchGrab",
+      "description": "Veebis ettetellimused ja kättesaamine toiduautodele ja tänavatoidu müüjatele. Kättesaamise ajad, köögi võimsus ja laoseis ühes kohas. Proovi tasuta."
+    },
+    "features": {
+      "title": "Funktsioonid ja paketid toiduautodele | HatchGrab {country}",
+      "titleNoCountry": "Funktsioonid ja paketid toiduautodele | HatchGrab",
+      "description": "Ettetellimused, kättesaamise ajad, köögiekraan, laoseis, allergeenid, komplektid, kojuvedu ja köögitšekkide printimine toiduautodele. Võrdle pakette.",
+      "descriptionNoDelivery": "Ettetellimused, kättesaamise ajad, köögiekraan, laoseis, allergeenid, komplektid ja köögitšekkide printimine toiduautodele. Võrdle kõiki pakette."
+    },
+    "faq": {
+      "title": "Toiduauto tellimissüsteem: KKK | HatchGrab {country}",
+      "titleNoCountry": "Toiduauto tellimissüsteem: KKK | HatchGrab",
+      "description": "Vastused hindade, tasude, seadmete, makseterminalide, kojuveo ja veebi ettetellimuste toimimise kohta toiduautodele ja tänavatoidu müüjatele.",
+      "descriptionNoDelivery": "Vastused hindade, tasude, seadmete, makseterminalide ja veebi ettetellimuste toimimise kohta toiduautodele ja tänavatoidu müüjatele."
+    },
+    "comparison": {
+      "title": "Toiduauto tellimissüsteemide võrdlus ({country}) | HatchGrab",
+      "titleNoCountry": "Toiduauto tellimissüsteemide võrdlus | HatchGrab",
+      "description": "Toiduauto tellimissüsteemide hinnad, tasud ja funktsioonid ({country}) koos allikate ja iga kontrolli kuupäevaga.",
+      "descriptionNamed": "Toiduauto tellimissüsteemide, sh {vendor}, hinnad, tasud ja funktsioonid ({country}) koos allikate ja iga kontrolli kuupäevaga."
+    },
+    "productInfo": {
+      "title": "HatchGrabi tooteinfo ({country})",
+      "titleNoCountry": "HatchGrabi tooteinfo",
+      "description": "HatchGrab on toiduautodele ja mobiilsele toitlustusele loodud veebitellimuste ja köögihalduse tarkvara. Funktsioonid, paketid ja hinnad ({country}).",
+      "descriptionNoCountry": "HatchGrab on toiduautodele ja mobiilsele toitlustusele loodud veebitellimuste ja köögihalduse tarkvara. Funktsioonid, paketid ja hinnad."
+    },
+    "appDescription": "HatchGrab on toiduautodele ja mobiilsele toitlustusele loodud veebitellimuste ja köögihalduse tarkvara. Kliendid tellivad ette ja valivad kättesaamise aja. Toiduauto juhib köögi võimsust ja laoseisu ning haldab veebi- ja kohapealseid tellimusi ühelt ekraanilt.",
+    "productInfoLink": "HatchGrabi tooteinfo: funktsioonid, hinnad ja ettevõtte andmed"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: tooteinfo",
+    "intro": "HatchGrab on toiduautodele ja mobiilsele toitlustusele loodud veebitellimuste ja köögihalduse tarkvara.",
+    "company": "Ettevõte",
+    "website": "Veebileht",
+    "doesTitle": "Mida HatchGrab teeb",
+    "does": {
+      "preorders": "Veebis ettetellimused kliendi telefonist, ilma rakendust alla laadimata",
+      "collectionTimes": "Kliendid valivad kättesaamise aja ja sa saad pakutavad ajad piirata sellega, mida köök jõuab valmistada",
+      "stock": "Laoseisu jälgimine ja otsa saanud toodete märkimine",
+      "kitchenScreenApps": "Köögiekraan veebi- ja kohapealsetele tellimustele koos, veebibrauseris ning iPadi ja Androidi rakendustes",
+      "kitchenScreenWeb": "Köögiekraan veebi- ja kohapealsetele tellimustele koos, veebibrauseris",
+      "schedulePage": "Ajakava leht, mis näitab, kus toiduauto müüb",
+      "allergens": "Allergeeniteave iga roa kohta",
+      "mealDeals": "Komplektid",
+      "privateEvents": "Eraüritused",
+      "delivery": "Kojuveo tellimused",
+      "ticketPrinting": "Köögitšekkide printimine iPadi ja Androidi rakendustes",
+      "whatsapp": "WhatsAppi automaatvastused",
+      "socialGraphics": "Ajakavagraafika sotsiaalmeediasse"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Hinnad ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "kuutasu pole",
+      "monthly": "{price} kuus",
+      "fee": "HatchGrabi tasu {fee} veebitellimustelt",
+      "includedThen": "veebitellimused kuni {included} kuus hinnas, seejärel {fee}",
+      "noFee": "HatchGrabi tasu veebitellimustelt pole"
+    },
+    "walkUpFree": "Kohapealsetelt tellimustelt ei võta HatchGrab kunagi tasu",
+    "cardFees": "Veebitellimuste kaardimaksete tasud arvestatakse eraldi",
+    "trial": "Tasuta prooviperiood, pangakaarti pole vaja",
+    "notTitle": "Mis HatchGrab ei ole",
+    "notTill": "Ei ole kassasüsteem ega kaardilugeja: töötab koos makseterminaliga, mida toiduauto juba kasutab",
+    "notMarketplace": "Ei ole kojuveoplatvorm: kliendid tellivad otse toiduautolt",
+    "pagesTitle": "Ametlikud lehed",
+    "pages": {
+      "features": "Funktsioonid ja paketid",
+      "faq": "Korduma kippuvad küsimused",
+      "comparison": "Toiduauto tellimissüsteemide võrdlus"
+    },
+    "lastUpdated": "Viimati uuendatud: {date}"
   }
 }

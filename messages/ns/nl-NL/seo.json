@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Online bestelsysteem voor foodtrucks | HatchGrab",
+    "description": "Vooraf bestellen en click & collect voor foodtrucks en snackwagens. Afhaaltijden, keukencapaciteit en voorraad op één plek. Probeer het gratis."
+  },
+  "features": {
+    "title": "Foodtrucks: functies & abonnementen | HatchGrab {country}",
+    "titleNoCountry": "Foodtrucks: functies & abonnementen | HatchGrab",
+    "description": "Vooraf bestellen, afhaaltijden, keukenscherm, voorraad, allergenen, combideals, bezorging en bonnen printen voor foodtrucks. Vergelijk alle abonnementen.",
+    "descriptionNoDelivery": "Vooraf bestellen, afhaaltijden, keukenscherm, voorraad, allergenen, combideals en bonnen printen voor foodtrucks. Vergelijk alle abonnementen."
+  },
+  "faq": {
+    "title": "FAQ bestelsysteem voor foodtrucks | HatchGrab {country}",
+    "titleNoCountry": "FAQ bestelsysteem voor foodtrucks | HatchGrab",
+    "description": "Antwoorden over prijzen, kosten, apparatuur, pinapparaten, bezorging en hoe online vooraf bestellen werkt voor foodtrucks en snackwagens.",
+    "descriptionNoDelivery": "Antwoorden over prijzen, kosten, apparatuur, pinapparaten en hoe online vooraf bestellen werkt voor foodtrucks en snackwagens."
+  },
+  "comparison": {
+    "title": "Foodtruck-bestelsystemen vergeleken ({country}) | HatchGrab",
+    "titleNoCountry": "Bestelsystemen voor foodtrucks vergeleken | HatchGrab",
+    "description": "Prijzen, kosten en functies van bestelsystemen voor foodtrucks in {country}, met bronnen en de datum van elke controle.",
+    "descriptionNamed": "Prijzen, kosten en functies van bestelsystemen voor foodtrucks in {country}, waaronder {vendor}, met bronnen en de datum van elke controle."
+  },
+  "productInfo": {
+    "title": "HatchGrab productinformatie ({country})",
+    "titleNoCountry": "HatchGrab productinformatie",
+    "description": "HatchGrab is online bestel- en keukensoftware, gemaakt voor foodtrucks en mobiele cateraars. Functies, abonnementen en prijzen in {country}.",
+    "descriptionNoCountry": "HatchGrab is software voor online bestellen en keukenbeheer, gemaakt voor foodtrucks en mobiele cateraars. Functies, abonnementen en prijzen."
+  },
+  "appDescription": "HatchGrab is software voor online bestellen en keukenbeheer, gemaakt voor foodtrucks en mobiele cateraars. Klanten bestellen vooraf en kiezen een afhaaltijd. De truck regelt de keukencapaciteit en voorraad, en verwerkt online bestellingen en bestellingen aan de truck op één scherm.",
+  "productInfoLink": "HatchGrab productinformatie: functies, prijzen en bedrijfsgegevens"
+}

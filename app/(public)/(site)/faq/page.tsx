@@ -18,7 +18,9 @@ import { MarketingFrame } from '@/components/landing/MarketingFrame'
 import { FaqDetails } from '@/components/faq/FaqDetails'
 import { resolveVisitorCountry, resolveBuiltAheadCountry } from '@/lib/visitor-country'
 import { marketingCountry, countryPageAlternates } from '@/lib/marketing-meta'
-import { HATCHGRAB_ORIGIN, ROUTER_PATH } from '@/lib/marketing-country'
+import { HATCHGRAB_ORIGIN, ROUTER_PATH, countryPagePath } from '@/lib/marketing-country'
+import { seoMeta, productInfoLinkText } from '@/lib/seo-meta'   // seo-wording
+import { ProductInfoLink } from '@/components/public/ProductInfoLink'
 import { organizationLd, websiteLd, faqPageLd } from '@/lib/structured-data'
 import { faqPage, faqCountries } from '@/lib/faq/public'
 import { aboutPhotoUrl } from '@/lib/about-server'
@@ -53,8 +55,9 @@ async function load({ params, searchParams }: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   markMarketingRender()   // perf-1: this render reads the marketing pages' tagged shared cache (lib/marketing-render.ts)
   const { visitor, at, canonical } = await load(props)
-  const t = translatorFor(visitor.settings.locale, 'landing')
-  const title = t('faq.metaTitle'), description = t('faq.metaDescription')
+  // seo-wording (22 December 2026, docs/seo-wording-report.md): Dominic's approved title and description, the `seo.faq` messages in the
+  // page's language (lib/seo-meta.ts) — delivery named only where the country offers it. `landing.faq.meta*` is no longer read.
+  const { title, description } = seoMeta('faq', visitor.settings)
   return {
     title: { absolute: title },
     description,
@@ -91,6 +94,8 @@ export default async function FaqPage(props: Props) {
               </div>
             ))}
           </div>
+          {/* seo-wording: the link to this country's product information page (/features and /faq only). */}
+          <ProductInfoLink href={countryPagePath(settings.countryCode, 'product-information')} text={productInfoLinkText(settings.locale)} />
         </div>
       </section>
       {/* The FAQPage, the visible questions and answers exactly (no rating, no review: 35.ak-7). */}

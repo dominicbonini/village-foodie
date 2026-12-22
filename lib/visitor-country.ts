@@ -80,7 +80,7 @@ export async function resolveVisitorCountry(
   return {
     settings,
     menu: { current: optionOf(settings), options, remember: picked.fromQuery ? settings.countryCode : null },
-    paths: { landing: '/landing', features: '/features', compare: '/compare', faq: '/faq' },
+    paths: { landing: '/landing', features: '/features', compare: '/compare', faq: '/faq', 'product-information': '/product-information' },
     countryPage: null,
   }
 }
@@ -129,6 +129,7 @@ export async function resolveCountryAddress(segment: string, page: MarketingPage
     menu: { current: optionOf(settings), options, remember: null },
     paths: {
       landing: countryPagePath(code, 'landing')!, features: countryPagePath(code, 'features')!, compare: countryPagePath(code, 'compare')!, faq: countryPagePath(code, 'faq')!,
+      'product-information': countryPagePath(code, 'product-information')!,   // seo-wording
     },
     countryPage: { alternates: live.map(c => ({ code: c.countryCode, locale: c.locale })) },
   }

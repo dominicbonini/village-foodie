@@ -279,7 +279,8 @@ export async function proxy(request: NextRequest) {
   // An address SHAPED like a country page whose first segment is no country (/zz, /zz/faq, /zz/x/y) gets the same answer on every host:
   // it was a 404 from the page before; the page's 404 now knows only real countries' languages, so the app's own 404 answers it here —
   // the card, its words in the visitor's language and the 404 status exactly as before.
-  const countryShaped = /^\/([a-z]{2})(?:\/(?:features|faq|compare)|\/[a-z0-9-]+\/[a-z0-9-]+)?$/.exec(pathname)
+  // seo-wording (22 December 2026): + /<country>/product-information, built ahead like /faq, so the same host gate applies.
+  const countryShaped = /^\/([a-z]{2})(?:\/(?:features|faq|compare|product-information)|\/[a-z0-9-]+\/[a-z0-9-]+)?$/.exec(pathname)
   // …and ANY one-segment address with no route or file of its own (/wp-admin): app/(public)/[country] would catch it, and its built-ahead
   // pages cannot word a 404 for the visitor or the host (lib/top-level-routes.ts).
   const oneSegment = /^\/([^/]+)$/.exec(pathname)

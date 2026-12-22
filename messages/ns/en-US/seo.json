@@ -1,0 +1,14 @@
+{
+  "home": {
+    "description": "Online pre-orders and pickup for food trucks and food carts. Pickup times, kitchen capacity and stock in one place. Try it free."
+  },
+  "features": {
+    "description": "Pre-orders, pickup times, kitchen display, stock, allergens, meal deals, delivery and ticket printing for food trucks. Compare every plan.",
+    "descriptionNoDelivery": "Pre-orders, pickup times, kitchen display, stock, allergens, meal deals and ticket printing for food trucks. Compare every plan."
+  },
+  "faq": {
+    "description": "Answers on pricing, fees, equipment, card terminals, delivery and how online pre-orders work for food trucks and food carts.",
+    "descriptionNoDelivery": "Answers on pricing, fees, equipment, card terminals and how online pre-orders work for food trucks and food carts."
+  },
+  "appDescription": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers. Customers order ahead and choose a pickup time. The truck controls kitchen capacity and stock, and runs online and walk-up orders from one screen."
+}

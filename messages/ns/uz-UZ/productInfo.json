@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: mahsulot haqida maʼlumot",
+  "intro": "HatchGrab — fudtraklar va koʻchma keytering uchun yaratilgan onlayn buyurtma va oshxonani boshqarish dasturi.",
+  "company": "Kompaniya",
+  "website": "Veb-sayt",
+  "doesTitle": "HatchGrab nima qiladi",
+  "does": {
+    "preorders": "Mijozning telefonidan onlayn oldindan buyurtma, ilova yuklab olish shart emas",
+    "collectionTimes": "Mijozlar olib ketish vaqtini tanlaydi, siz esa taklif qilinadigan vaqtlarni oshxona tayyorlay oladigan hajm bilan cheklashingiz mumkin",
+    "stock": "Zaxirani hisobga olish, tugagan taomlar “tugadi” deb belgilanadi",
+    "kitchenScreenApps": "Onlayn va oyna oldida berilgan buyurtmalar uchun umumiy oshxona ekrani — brauzerda hamda iPad va Android ilovalarida",
+    "kitchenScreenWeb": "Onlayn va oyna oldida berilgan buyurtmalar uchun umumiy oshxona ekrani — brauzerda",
+    "schedulePage": "Fudtrak qayerda savdo qilishini koʻrsatadigan jadval sahifasi",
+    "allergens": "Har bir taom uchun allergenlar haqida maʼlumot",
+    "mealDeals": "Kombo takliflar",
+    "privateEvents": "Shaxsiy tadbirlar",
+    "delivery": "Yetkazib berish buyurtmalari",
+    "ticketPrinting": "iPad va Android ilovalarida oshxona cheklarini chop etish",
+    "whatsapp": "WhatsApp avtojavoblari",
+    "socialGraphics": "Ijtimoiy tarmoqlar uchun jadval rasmlari"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Narxlar ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "oylik toʻlovsiz",
+    "monthly": "oyiga {price}",
+    "fee": "onlayn buyurtmalar uchun {fee} HatchGrab komissiyasi",
+    "includedThen": "har oy onlayn buyurtmalarning dastlabki {included} miqdori kiritilgan, keyin {fee}",
+    "noFee": "onlayn buyurtmalar uchun HatchGrab komissiyasi yoʻq"
+  },
+  "walkUpFree": "Oyna oldida berilgan buyurtmalar uchun HatchGrab komissiyasi hech qachon olinmaydi",
+  "cardFees": "Onlayn buyurtmalar boʻyicha karta toʻlovlarini qayta ishlash komissiyalari alohida olinadi",
+  "trial": "Bepul sinov muddati, karta kerak emas",
+  "notTitle": "HatchGrab nima emas",
+  "notTill": "Kassa yoki karta oʻquvchi qurilma emas: fudtrak hozir foydalanayotgan toʻlov terminali bilan birga ishlaydi",
+  "notMarketplace": "Yetkazib berish agregatori emas: mijozlar toʻgʻridan-toʻgʻri fudtrakdan buyurtma beradi",
+  "pagesTitle": "Rasmiy sahifalar",
+  "pages": {
+    "features": "Imkoniyatlar va tariflar",
+    "faq": "Koʻp beriladigan savollar",
+    "comparison": "Fudtrak buyurtma tizimlarini solishtirish"
+  },
+  "lastUpdated": "Soʻnggi yangilanish: {date}"
+}

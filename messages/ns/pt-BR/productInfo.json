@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: informações do produto",
+  "intro": "O HatchGrab é um software de pedidos online e gestão de cozinha feito para food trucks e buffets itinerantes.",
+  "company": "Empresa",
+  "website": "Site",
+  "doesTitle": "O que o HatchGrab faz",
+  "does": {
+    "preorders": "Pedidos antecipados online pelo celular do cliente, sem precisar baixar app",
+    "collectionTimes": "Os clientes escolhem um horário de retirada, e você pode limitar os horários oferecidos ao que a cozinha consegue preparar",
+    "stock": "Controle de estoque, com itens marcados como esgotados",
+    "kitchenScreenApps": "Tela da cozinha com os pedidos online e no balcão juntos, no navegador e nos apps para iPad e Android",
+    "kitchenScreenWeb": "Tela da cozinha com os pedidos online e no balcão juntos, no navegador",
+    "schedulePage": "Página da agenda mostrando onde o food truck está vendendo",
+    "allergens": "Informações de alérgenos de cada prato",
+    "mealDeals": "Combos",
+    "privateEvents": "Eventos privados",
+    "delivery": "Pedidos para entrega",
+    "ticketPrinting": "Impressão de comandas da cozinha nos apps para iPad e Android",
+    "whatsapp": "Respostas automáticas no WhatsApp",
+    "socialGraphics": "Artes da agenda para redes sociais"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Preços ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "sem mensalidade",
+    "monthly": "{price} por mês",
+    "fee": "taxa HatchGrab de {fee} nos pedidos online",
+    "includedThen": "os primeiros {included} em pedidos online por mês incluídos, depois {fee}",
+    "noFee": "sem taxa HatchGrab nos pedidos online"
+  },
+  "walkUpFree": "Pedidos no balcão nunca pagam taxa HatchGrab",
+  "cardFees": "As taxas de processamento de cartão dos pedidos online são cobradas à parte",
+  "trial": "Teste grátis, sem precisar de cartão",
+  "notTitle": "O que o HatchGrab não é",
+  "notTill": "Não é um PDV nem uma maquininha: funciona junto com a maquininha que o food truck já usa",
+  "notMarketplace": "Não é um marketplace de delivery: os clientes pedem direto ao food truck",
+  "pagesTitle": "Páginas oficiais",
+  "pages": {
+    "features": "Recursos e planos",
+    "faq": "Perguntas frequentes",
+    "comparison": "Sistemas de pedidos para food truck comparados"
+  },
+  "lastUpdated": "Última atualização: {date}"
+}

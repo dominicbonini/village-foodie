@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: produktinformasjon",
+  "intro": "HatchGrab er programvare for nettbestilling og kjøkkenstyring, laget for matbiler og mobil servering.",
+  "company": "Selskap",
+  "website": "Nettside",
+  "doesTitle": "Dette gjør HatchGrab",
+  "does": {
+    "preorders": "Forhåndsbestilling på nett fra kundens telefon, uten app som må lastes ned",
+    "collectionTimes": "Kundene velger en hentetid, og du kan begrense tidene som tilbys til det kjøkkenet rekker å lage",
+    "stock": "Lageroversikt, der varer merkes som utsolgt",
+    "kitchenScreenApps": "Kjøkkenskjerm for nettbestillinger og bestillinger ved bilen samlet, i nettleseren og i appene for iPad og Android",
+    "kitchenScreenWeb": "Kjøkkenskjerm for nettbestillinger og bestillinger ved bilen samlet, i nettleseren",
+    "schedulePage": "Kalenderside som viser hvor bilen står",
+    "allergens": "Allergeninformasjon for hver rett",
+    "mealDeals": "Måltider",
+    "privateEvents": "Private arrangementer",
+    "delivery": "Leveringsbestillinger",
+    "ticketPrinting": "Utskrift av kjøkkenbonger i appene for iPad og Android",
+    "whatsapp": "Automatiske svar på WhatsApp",
+    "socialGraphics": "Kalendergrafikk for sosiale medier"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Priser ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "ingen månedsavgift",
+    "monthly": "{price} i måneden",
+    "fee": "HatchGrab-gebyr på {fee} på nettbestillinger",
+    "includedThen": "nettbestillinger opptil {included} i måneden er inkludert, deretter {fee}",
+    "noFee": "ingen HatchGrab-gebyr på nettbestillinger"
+  },
+  "walkUpFree": "Bestillinger ved bilen har aldri HatchGrab-gebyr",
+  "cardFees": "Kortgebyrer for nettbestillinger belastes separat",
+  "trial": "Gratis prøveperiode, ikke behov for kort",
+  "notTitle": "Dette er HatchGrab ikke",
+  "notTill": "Ikke et kassasystem eller en kortleser: det fungerer sammen med betalingsterminalen bilen allerede bruker",
+  "notMarketplace": "Ikke en leveringsplattform: kundene bestiller direkte fra bilen",
+  "pagesTitle": "Offisielle sider",
+  "pages": {
+    "features": "Funksjoner og abonnementer",
+    "faq": "Ofte stilte spørsmål",
+    "comparison": "Bestillingssystemer for matbiler sammenlignet"
+  },
+  "lastUpdated": "Sist oppdatert: {date}"
+}

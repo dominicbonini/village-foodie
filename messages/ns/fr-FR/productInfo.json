@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab : informations produit",
+  "intro": "HatchGrab est un logiciel de commande en ligne et de gestion de cuisine conçu pour les food trucks et la restauration ambulante.",
+  "company": "Société",
+  "website": "Site web",
+  "doesTitle": "Ce que fait HatchGrab",
+  "does": {
+    "preorders": "Précommandes en ligne depuis le téléphone du client, sans application à télécharger",
+    "collectionTimes": "Les clients choisissent une heure de retrait, et vous pouvez limiter les horaires proposés à ce que la cuisine peut préparer",
+    "stock": "Suivi des stocks, avec les articles signalés comme épuisés",
+    "kitchenScreenApps": "Écran cuisine réunissant les commandes en ligne et au comptoir, dans un navigateur web et dans les applis iPad et Android",
+    "kitchenScreenWeb": "Écran cuisine réunissant les commandes en ligne et au comptoir, dans un navigateur web",
+    "schedulePage": "Page planning indiquant où le food truck s’installe",
+    "allergens": "Informations sur les allergènes de chaque plat",
+    "mealDeals": "Formules",
+    "privateEvents": "Événements privés",
+    "delivery": "Commandes en livraison",
+    "ticketPrinting": "Impression des tickets cuisine dans les applis iPad et Android",
+    "whatsapp": "Réponses automatiques WhatsApp",
+    "socialGraphics": "Visuels de planning pour les réseaux sociaux"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Prix ({country})",
+  "price": {
+    "line": "{plan} : {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "pas d’abonnement mensuel",
+    "monthly": "{price} par mois",
+    "fee": "{fee} de frais HatchGrab sur les commandes en ligne",
+    "includedThen": "les premiers {included} de commandes en ligne inclus chaque mois, puis {fee}",
+    "noFee": "pas de frais HatchGrab sur les commandes en ligne"
+  },
+  "walkUpFree": "Les commandes au comptoir ne sont jamais soumises aux frais HatchGrab",
+  "cardFees": "Les frais de paiement par carte des commandes en ligne sont facturés séparément",
+  "trial": "Essai gratuit, sans carte bancaire",
+  "notTitle": "Ce que HatchGrab n’est pas",
+  "notTill": "Ni une caisse ni un TPE : HatchGrab fonctionne avec le terminal de paiement que le food truck utilise déjà",
+  "notMarketplace": "Pas une plateforme de livraison : les clients commandent directement auprès du food truck",
+  "pagesTitle": "Pages officielles",
+  "pages": {
+    "features": "Fonctionnalités et offres",
+    "faq": "Questions fréquentes",
+    "comparison": "Comparatif des logiciels de commande pour food trucks"
+  },
+  "lastUpdated": "Dernière mise à jour : {date}"
+}

@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "キッチンカーのモバイルオーダー・事前注文システム | HatchGrab",
+    "description": "キッチンカー・移動販売のモバイルオーダーとテイクアウト事前注文。受け取り時間、調理キャパシティ、在庫をまとめて管理。無料でお試しいただけます。"
+  },
+  "features": {
+    "title": "キッチンカー注文システムの機能・プラン | HatchGrab {country}",
+    "titleNoCountry": "キッチンカー注文システムの機能・プラン | HatchGrab",
+    "description": "キッチンカー向けの事前注文、受け取り時間、キッチンディスプレイ、在庫、アレルギー表示、セットメニュー、デリバリー、伝票印刷。全プランを比較できます。",
+    "descriptionNoDelivery": "キッチンカー向けの事前注文、受け取り時間、キッチンディスプレイ、在庫、アレルギー表示、セットメニュー、伝票印刷。全プランを比較できます。"
+  },
+  "faq": {
+    "title": "キッチンカー注文システムのよくある質問 | HatchGrab {country}",
+    "titleNoCountry": "キッチンカー注文システムのよくある質問 | HatchGrab",
+    "description": "料金、手数料、必要な機器、カード決済端末、デリバリー、オンライン事前注文の仕組みなど、キッチンカー・移動販売の疑問にお答えします。",
+    "descriptionNoDelivery": "料金、手数料、必要な機器、カード決済端末、オンライン事前注文の仕組みなど、キッチンカー・移動販売の疑問にお答えします。"
+  },
+  "comparison": {
+    "title": "キッチンカー注文システム比較（{country}） | HatchGrab",
+    "titleNoCountry": "キッチンカー注文システム比較 | HatchGrab",
+    "description": "{country}のキッチンカー向け注文システムの料金、手数料、機能を比較。出典と各社の確認日を掲載しています。",
+    "descriptionNamed": "{vendor}を含む、{country}のキッチンカー向け注文システムの料金、手数料、機能を比較。出典と各社の確認日を掲載しています。"
+  },
+  "productInfo": {
+    "title": "HatchGrab 製品情報（{country}）",
+    "titleNoCountry": "HatchGrab 製品情報",
+    "description": "HatchGrabは、キッチンカー・移動販売向けに作られたオンライン注文・キッチン管理ソフトです。{country}での機能、プラン、料金をご紹介します。",
+    "descriptionNoCountry": "HatchGrabは、キッチンカー・移動販売向けに作られたオンライン注文・キッチン管理ソフトです。機能、プラン、料金をご紹介します。"
+  },
+  "appDescription": "HatchGrabは、キッチンカー・移動販売向けに作られたオンライン注文・キッチン管理ソフトです。お客様は事前に注文し、受け取り時間を選べます。キッチンカー側は調理キャパシティと在庫を管理し、オンライン注文と店頭注文をひとつの画面で処理できます。",
+  "productInfoLink": "HatchGrab 製品情報：機能、料金、会社情報"
+}

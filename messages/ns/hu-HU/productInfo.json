@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: termékinformáció",
+  "intro": "A HatchGrab online rendelési és konyhavezetési szoftver food truckoknak és mobil vendéglátóknak.",
+  "company": "Cég",
+  "website": "Weboldal",
+  "doesTitle": "Mire képes a HatchGrab",
+  "does": {
+    "preorders": "Online előrendelés a vásárló telefonjáról, alkalmazás letöltése nélkül",
+    "collectionTimes": "A vásárlók maguk választják az átvételi időt, a felkínált időpontokat pedig korlátozhatja arra, amit a konyha el tud készíteni",
+    "stock": "Készletkövetés, az elfogyott tételek jelölésével",
+    "kitchenScreenApps": "Konyhai kijelző az online és a helyszíni rendelésekhez együtt, webböngészőben, valamint az iPad és Android alkalmazásokban",
+    "kitchenScreenWeb": "Konyhai kijelző az online és a helyszíni rendelésekhez együtt, webböngészőben",
+    "schedulePage": "Menetrendoldal, amely megmutatja, hol árul a food truck",
+    "allergens": "Allergéninformáció minden ételnél",
+    "mealDeals": "Menüajánlatok",
+    "privateEvents": "Privát események",
+    "delivery": "Kiszállításos rendelések",
+    "ticketPrinting": "Konyhai rendelésjegyek nyomtatása az iPad és Android alkalmazásokban",
+    "whatsapp": "WhatsApp automatikus válaszok",
+    "socialGraphics": "Menetrend-grafikák a közösségi médiához"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Árak ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "nincs havidíj",
+    "monthly": "havi {price}",
+    "fee": "{fee} HatchGrab-díj az online rendelésekre",
+    "includedThen": "havonta {included} értékű online rendelés benne van, utána {fee}",
+    "noFee": "nincs HatchGrab-díj az online rendelésekre"
+  },
+  "walkUpFree": "A helyszíni rendelések után soha nincs HatchGrab-díj",
+  "cardFees": "Az online rendelések kártyás fizetési díjait külön számítják fel",
+  "trial": "Ingyenes próbaidőszak, bankkártya nélkül",
+  "notTitle": "Mi nem a HatchGrab",
+  "notTill": "Nem kassza és nem kártyaolvasó: a food truck meglévő kártyaterminálja mellett működik",
+  "notMarketplace": "Nem ételkiszállító platform: a vásárlók közvetlenül a food trucktól rendelnek",
+  "pagesTitle": "Hivatalos oldalak",
+  "pages": {
+    "features": "Funkciók és csomagok",
+    "faq": "Gyakori kérdések",
+    "comparison": "Food truck rendelési rendszerek összehasonlítása"
+  },
+  "lastUpdated": "Utolsó frissítés: {date}"
+}

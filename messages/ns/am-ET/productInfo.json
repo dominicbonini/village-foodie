@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab፦ የምርት መረጃ",
+  "intro": "HatchGrab ለምግብ መኪናዎችና ለተንቀሳቃሽ የምግብ አገልግሎቶች የተሠራ የኦንላይን ትዕዛዝና የኩሽና አስተዳደር ሶፍትዌር ነው።",
+  "company": "ኩባንያ",
+  "website": "ድረ-ገጽ",
+  "doesTitle": "HatchGrab የሚሠራው",
+  "does": {
+    "preorders": "ከደንበኛው ስልክ ኦንላይን ቅድመ-ትዕዛዝ፣ መተግበሪያ ማውረድ ሳያስፈልግ",
+    "collectionTimes": "ደንበኞች የመውሰጃ ሰዓት ይመርጣሉ፤ የሚቀርቡትን ሰዓቶች ኩሽናው ማብሰል በሚችለው መጠን መገደብም ይችላሉ",
+    "stock": "የክምችት ክትትል፣ ያለቁ ምግቦች “አልቋል” ተብለው ይታያሉ",
+    "kitchenScreenApps": "የኦንላይንና በቦታው የሚሰጡ ትዕዛዞችን አንድ ላይ የሚያሳይ የኩሽና ማሳያ፣ በድር አሳሽና በiPad እና Android መተግበሪያዎች",
+    "kitchenScreenWeb": "የኦንላይንና በቦታው የሚሰጡ ትዕዛዞችን አንድ ላይ የሚያሳይ የኩሽና ማሳያ፣ በድር አሳሽ",
+    "schedulePage": "የምግብ መኪናው የት እንደሚሠራ የሚያሳይ የሥራ ፕሮግራም ገጽ",
+    "allergens": "ለእያንዳንዱ ምግብ የአለርጂ መረጃ",
+    "mealDeals": "ጥምር ምግቦች (ኮምቦ)",
+    "privateEvents": "የግል ዝግጅቶች",
+    "delivery": "የማድረስ ትዕዛዞች",
+    "ticketPrinting": "በiPad እና Android መተግበሪያዎች የኩሽና የትዕዛዝ ወረቀት ማተም",
+    "whatsapp": "የWhatsApp ራስ-ሰር ምላሽ",
+    "socialGraphics": "ለማኅበራዊ ሚዲያ የሥራ ፕሮግራም ምስሎች"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "ዋጋዎች ({country})",
+  "price": {
+    "line": "{plan}፦ {terms}",
+    "join": "{a}፣ {b}",
+    "noMonthly": "ወርሃዊ ክፍያ የለም",
+    "monthly": "በወር {price}",
+    "fee": "በኦንላይን ትዕዛዞች ላይ {fee} የHatchGrab ክፍያ",
+    "includedThen": "በየወሩ እስከ {included} የሚደርስ የኦንላይን ትዕዛዝ ተካቷል፤ ከዚያ በኋላ {fee}",
+    "noFee": "በኦንላይን ትዕዛዞች ላይ የHatchGrab ክፍያ የለም"
+  },
+  "walkUpFree": "በቦታው በሚሰጡ ትዕዛዞች ላይ የHatchGrab ክፍያ በጭራሽ የለም",
+  "cardFees": "የኦንላይን ትዕዛዞች የካርድ ክፍያ ማስኬጃ ወጪ ለብቻው ይከፈላል",
+  "trial": "ነፃ ሙከራ፣ ካርድ አያስፈልግም",
+  "notTitle": "HatchGrab ያልሆነው",
+  "notTill": "የገንዘብ መመዝገቢያ (POS) ወይም የካርድ ማሽን አይደለም፦ የምግብ መኪናው አሁን ከሚጠቀምበት የካርድ ማሽን ጋር አብሮ ይሠራል",
+  "notMarketplace": "የምግብ ማድረሻ መድረክ አይደለም፦ ደንበኞች በቀጥታ ከምግብ መኪናው ያዝዛሉ",
+  "pagesTitle": "ይፋዊ ገጾች",
+  "pages": {
+    "features": "አገልግሎቶችና ፓኬጆች",
+    "faq": "ተደጋግመው የሚጠየቁ ጥያቄዎች",
+    "comparison": "የምግብ መኪና ትዕዛዝ ስርዓቶች ንጽጽር"
+  },
+  "lastUpdated": "ለመጨረሻ ጊዜ የተሻሻለው፦ {date}"
+}

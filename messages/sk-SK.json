@@ -8063,5 +8063,83 @@
       "townOrCity": "Mesto alebo obec",
       "district": "Obvod"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Online objednávkový systém pre food trucky | HatchGrab",
+      "description": "Online predobjednávky s vyzdvihnutím pre food trucky a street food. Časy vyzdvihnutia, kapacita kuchyne a zásoby na jednom mieste. Vyskúšajte zdarma."
+    },
+    "features": {
+      "title": "Funkcie a plány pre food trucky | HatchGrab {country}",
+      "titleNoCountry": "Funkcie a plány pre food trucky | HatchGrab",
+      "description": "Predobjednávky, časy vyzdvihnutia, kuchynská obrazovka, zásoby, alergény, menu, donáška a tlač bločkov pre food trucky. Porovnajte všetky plány.",
+      "descriptionNoDelivery": "Predobjednávky, časy vyzdvihnutia, kuchynská obrazovka, zásoby, alergény, menu a tlač bločkov pre food trucky. Porovnajte všetky plány."
+    },
+    "faq": {
+      "title": "Časté otázky k objednávkovému systému | HatchGrab {country}",
+      "titleNoCountry": "Časté otázky k objednávkovému systému | HatchGrab",
+      "description": "Odpovede o cenách, poplatkoch, vybavení, platobných termináloch, donáške a fungovaní online predobjednávok pre food trucky a street food.",
+      "descriptionNoDelivery": "Odpovede o cenách, poplatkoch, vybavení, platobných termináloch a fungovaní online predobjednávok pre food trucky a street food."
+    },
+    "comparison": {
+      "title": "Objednávkové systémy pre food truck ({country}) | HatchGrab",
+      "titleNoCountry": "Objednávkové systémy pre food truck: porovnanie | HatchGrab",
+      "description": "Porovnanie cien, poplatkov a funkcií objednávkových systémov pre food trucky ({country}), so zdrojmi a dátumom overenia pri každom z nich.",
+      "descriptionNamed": "Porovnanie cien, poplatkov a funkcií objednávkových systémov pre food trucky ({country}) vrátane {vendor}, so zdrojmi a dátumom overenia pri každom."
+    },
+    "productInfo": {
+      "title": "HatchGrab – informácie o produkte ({country})",
+      "titleNoCountry": "HatchGrab – informácie o produkte",
+      "description": "HatchGrab je softvér na online objednávky a riadenie kuchyne, vytvorený pre food trucky a mobilné občerstvenie. Funkcie, plány a ceny ({country}).",
+      "descriptionNoCountry": "HatchGrab je softvér na online objednávky a riadenie kuchyne, vytvorený pre food trucky a mobilné občerstvenie. Funkcie, plány a ceny."
+    },
+    "appDescription": "HatchGrab je softvér na online objednávky a riadenie kuchyne, vytvorený pre food trucky a mobilné občerstvenie. Zákazníci si objednajú vopred a vyberú si čas vyzdvihnutia. Food truck riadi kapacitu kuchyne a zásoby a vybavuje online objednávky aj objednávky na mieste z jednej obrazovky.",
+    "productInfoLink": "Informácie o produkte HatchGrab: funkcie, ceny a údaje o spoločnosti"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: informácie o produkte",
+    "intro": "HatchGrab je softvér na online objednávky a riadenie kuchyne, vytvorený pre food trucky a mobilné občerstvenie.",
+    "company": "Spoločnosť",
+    "website": "Web",
+    "doesTitle": "Čo HatchGrab robí",
+    "does": {
+      "preorders": "Online predobjednávky z telefónu zákazníka, bez sťahovania aplikácie",
+      "collectionTimes": "Zákazníci si vyberú čas vyzdvihnutia a ponúkané časy môžete obmedziť na to, čo kuchyňa stihne pripraviť",
+      "stock": "Sledovanie zásob s označením vypredaných položiek",
+      "kitchenScreenApps": "Kuchynská obrazovka pre online objednávky aj objednávky na mieste spolu, vo webovom prehliadači a v aplikáciách pre iPad a Android",
+      "kitchenScreenWeb": "Kuchynská obrazovka pre online objednávky aj objednávky na mieste spolu, vo webovom prehliadači",
+      "schedulePage": "Stránka s harmonogramom, kde food truck predáva",
+      "allergens": "Informácie o alergénoch pri každom jedle",
+      "mealDeals": "Zvýhodnené menu",
+      "privateEvents": "Súkromné akcie",
+      "delivery": "Objednávky s doručením",
+      "ticketPrinting": "Tlač kuchynských bločkov v aplikáciách pre iPad a Android",
+      "whatsapp": "Automatické odpovede pre WhatsApp",
+      "socialGraphics": "Grafika s harmonogramom pre sociálne siete"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Ceny ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "bez mesačného poplatku",
+      "monthly": "{price} mesačne",
+      "fee": "poplatok HatchGrab {fee} z online objednávok",
+      "includedThen": "online objednávky do {included} mesačne v cene, potom {fee}",
+      "noFee": "bez poplatku HatchGrab z online objednávok"
+    },
+    "walkUpFree": "Z objednávok na mieste sa poplatok HatchGrab nikdy neplatí",
+    "cardFees": "Poplatky za spracovanie platieb kartou pri online objednávkach sa účtujú zvlášť",
+    "trial": "Skúšobné obdobie zdarma, netreba platobnú kartu",
+    "notTitle": "Čo HatchGrab nie je",
+    "notTill": "Nie je to pokladničný systém ani čítačka kariet: funguje popri platobnom termináli, ktorý food truck už používa",
+    "notMarketplace": "Nie je to donášková platforma: zákazníci si objednávajú priamo od food trucku",
+    "pagesTitle": "Oficiálne stránky",
+    "pages": {
+      "features": "Funkcie a plány",
+      "faq": "Časté otázky",
+      "comparison": "Porovnanie objednávkových systémov pre food trucky"
+    },
+    "lastUpdated": "Naposledy aktualizované: {date}"
   }
 }

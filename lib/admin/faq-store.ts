@@ -66,7 +66,16 @@ export const serviceFaqStore: FaqStore = {
         return new Map(((data ?? []) as Row[]).map(r => [String(r.country_code), r.ios_app_available === true && r.android_app_available === true]))
       })(),
     ])
-    return { catalog, aliases, countries: countries.filter(c => c.enabled).map(settings => ({ settings, apps: flags.get(settings.countryCode) === true })) }
+    // seo-wording (22 December 2026): each country's live comparison page, for {comparison.url} (the same rule as the public page).
+    const { comparisonFlags } = await import('@/lib/comparison-flags')
+    const { comparisonPath } = await import('@/lib/comparison-path')   // seo-wording: the address only (no server graph)
+    const { HATCHGRAB_ORIGIN } = await import('@/lib/marketing-country')
+    const cmp = await comparisonFlags()
+    const urlOf = (c: { countryCode: string; locale: string }) => {
+      const path = cmp.get(c.countryCode)?.status === 'live' ? comparisonPath(c.countryCode, c.locale) : null
+      return path ? HATCHGRAB_ORIGIN + path : null
+    }
+    return { catalog, aliases, countries: countries.filter(c => c.enabled).map(settings => ({ settings, apps: flags.get(settings.countryCode) === true, comparisonUrl: urlOf(settings) })) }
   },
   async insertSection(row) {
     const { data, error } = await (await db()).from('faq_sections').insert(columnsOf(row)).select(SECTION_COLUMNS).single()

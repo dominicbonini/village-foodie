@@ -8063,5 +8063,83 @@
       "townOrCity": "By",
       "district": "Distrikt"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Foodtruck: bestillingssystem & forudbestilling | HatchGrab",
+      "description": "Forudbestilling online og click and collect til foodtrucks og streetfood. Afhentningstider, køkkenkapacitet og lager samlet ét sted. Prøv gratis."
+    },
+    "features": {
+      "title": "Foodtruck-funktioner & abonnementer | HatchGrab {country}",
+      "titleNoCountry": "Foodtruck-funktioner & abonnementer | HatchGrab",
+      "description": "Forudbestilling, afhentningstider, køkkenskærm, lager, allergener, menuer, levering og print af køkkenbonner til foodtrucks. Sammenlign alle abonnementer.",
+      "descriptionNoDelivery": "Forudbestilling, afhentningstider, køkkenskærm, lager, allergener, menuer og print af køkkenbonner til foodtrucks. Sammenlign alle abonnementer."
+    },
+    "faq": {
+      "title": "Bestillingssystem til foodtrucks: FAQ | HatchGrab {country}",
+      "titleNoCountry": "Bestillingssystem til foodtrucks: FAQ | HatchGrab",
+      "description": "Svar om priser, gebyrer, udstyr, kortterminaler, levering og hvordan forudbestilling online fungerer for foodtrucks og streetfood.",
+      "descriptionNoDelivery": "Svar om priser, gebyrer, udstyr, kortterminaler og hvordan forudbestilling online fungerer for foodtrucks og streetfood."
+    },
+    "comparison": {
+      "title": "Bestillingssystemer til foodtrucks ({country}) | HatchGrab",
+      "titleNoCountry": "Bestillingssystemer til foodtrucks sammenlignet | HatchGrab",
+      "description": "Priser, gebyrer og funktioner i bestillingssystemer til foodtrucks ({country}), med kilder og datoen for hvert tjek.",
+      "descriptionNamed": "Priser, gebyrer og funktioner i bestillingssystemer til foodtrucks ({country}), bl.a. {vendor}, med kilder og datoen for hvert tjek."
+    },
+    "productInfo": {
+      "title": "HatchGrab produktinformation ({country})",
+      "titleNoCountry": "HatchGrab produktinformation",
+      "description": "HatchGrab er software til onlinebestilling og køkkenstyring, bygget til foodtrucks og mobil catering. Funktioner, abonnementer og priser ({country}).",
+      "descriptionNoCountry": "HatchGrab er software til onlinebestilling og køkkenstyring, bygget til foodtrucks og mobil catering. Funktioner, abonnementer og priser."
+    },
+    "appDescription": "HatchGrab er software til onlinebestilling og køkkenstyring, bygget til foodtrucks og mobil catering. Kunderne bestiller på forhånd og vælger en afhentningstid. Foodtrucken styrer køkkenkapacitet og lager og håndterer bestillinger online og ved vognen fra én skærm.",
+    "productInfoLink": "HatchGrab produktinformation: funktioner, priser og virksomhedsoplysninger"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: produktinformation",
+    "intro": "HatchGrab er software til onlinebestilling og køkkenstyring, bygget til foodtrucks og mobil catering.",
+    "company": "Virksomhed",
+    "website": "Hjemmeside",
+    "doesTitle": "Det gør HatchGrab",
+    "does": {
+      "preorders": "Forudbestilling online fra kundens telefon, uden en app, der skal downloades",
+      "collectionTimes": "Kunderne vælger en afhentningstid, og du kan begrænse de tider, der tilbydes, til det, køkkenet kan nå at lave",
+      "stock": "Lagerstyring, hvor varer markeres som udsolgt",
+      "kitchenScreenApps": "Køkkenskærm til bestillinger online og ved vognen samlet, i en webbrowser og i apps til iPad og Android",
+      "kitchenScreenWeb": "Køkkenskærm til bestillinger online og ved vognen samlet, i en webbrowser",
+      "schedulePage": "Kalenderside, der viser, hvor vognen holder",
+      "allergens": "Allergenoplysninger for hver ret",
+      "mealDeals": "Menuer",
+      "privateEvents": "Private arrangementer",
+      "delivery": "Leveringsbestillinger",
+      "ticketPrinting": "Udskrivning af køkkenbonner i apps til iPad og Android",
+      "whatsapp": "Automatiske svar på WhatsApp",
+      "socialGraphics": "Kalendergrafik til sociale medier"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Priser ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "intet månedsgebyr",
+      "monthly": "{price} om måneden",
+      "fee": "HatchGrab-gebyr på {fee} på onlinebestillinger",
+      "includedThen": "onlinebestillinger op til {included} om måneden er inkluderet, derefter {fee}",
+      "noFee": "intet HatchGrab-gebyr på onlinebestillinger"
+    },
+    "walkUpFree": "Bestillinger ved vognen har aldrig et HatchGrab-gebyr",
+    "cardFees": "Kortgebyrer for onlinebestillinger opkræves separat",
+    "trial": "Gratis prøveperiode, intet betalingskort nødvendigt",
+    "notTitle": "Det er HatchGrab ikke",
+    "notTill": "Ikke et kassesystem eller en kortlæser: det fungerer sammen med den kortterminal, vognen allerede bruger",
+    "notMarketplace": "Ikke en leveringsplatform: kunderne bestiller direkte fra vognen",
+    "pagesTitle": "Officielle sider",
+    "pages": {
+      "features": "Funktioner og abonnementer",
+      "faq": "Ofte stillede spørgsmål",
+      "comparison": "Bestillingssystemer til foodtrucks sammenlignet"
+    },
+    "lastUpdated": "Senest opdateret: {date}"
   }
 }

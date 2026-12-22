@@ -69,8 +69,12 @@ const { A, B, C, PA, PB, PC, comp, plan, entry } = F
   t('live: 200 for everyone, indexable, self-canonical, hreflang = itself only (de-DE)', !live.notFound && live.meta.robots.index === true
     && live.meta.alternates.canonical === URL_ && JSON.stringify(live.meta.alternates.languages) === JSON.stringify({ 'de-DE': URL_ }), live.meta.alternates)
   t('live: no admin banner for an anonymous visitor', !/data-admin-banner/.test(live.html))
-  t('meta: the title (≤ 60 characters), the German description (~150), Open Graph, the Markdown and JSON alternates',
-    live.meta.title.absolute.length <= 60 && live.meta.description.length >= 130 && live.meta.description.length <= 165 && live.meta.openGraph.locale === 'de_DE'
+  // ⚠️ RE-PINNED (seo-wording, 22 December 2026, docs/seo-wording-report.md): the title and description now come from lib/seo-meta.ts
+  // (seoMeta('comparison') — the `seo` namespace, with the country's name); scripts/seo-wording.cjs proves the words and their limits
+  // (≤ 59 / ≤ 154) in every language. A harness bundle cannot format a message that takes values (INVALID_MESSAGE), so here: the page
+  // reads seoMeta, and Open Graph and the alternates are as before.
+  t('meta: from seoMeta(\'comparison\') (words: seo-wording.cjs), Open Graph, the Markdown and JSON alternates',
+    /seoMeta\('comparison', /.test(read('app/(public)/[country]/[section]/[slug]/page.tsx')) && live.meta.openGraph.locale === 'de_DE'
     && live.meta.alternates.types['text/markdown'] === URL_ + '.md' && live.meta.alternates.types['application/json'] === URL_ + '.json', [live.meta.title.absolute.length, live.meta.description.length])
   t('a wrong slug or section is a 404 even when live', (await page({ status: 'live', params: { ...SEG, slug: 'x' } })).notFound && (await page({ status: 'live', params: { ...SEG, section: 'compare' } })).notFound)
   const smLive = await sitemap({ status: 'live' }), smAdmin = await sitemap({ status: 'admin' }), smOff = await sitemap({ status: 'off' })

@@ -8063,5 +8063,83 @@
       "townOrCity": "Pekan atau bandar",
       "district": "Daerah"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Sistem Pesanan Online & Pre-order Food Truck | HatchGrab",
+      "description": "Pre-order dalam talian dan pesan & ambil sendiri untuk food truck dan trak makanan. Masa ambil, kapasiti dapur dan stok di satu tempat. Cuba percuma."
+    },
+    "features": {
+      "title": "Ciri & Pelan Sistem Pesanan Food Truck | HatchGrab {country}",
+      "titleNoCountry": "Ciri & Pelan Sistem Pesanan Food Truck | HatchGrab",
+      "description": "Pra-pesanan, masa ambil, skrin dapur, stok, alergen, set kombo, penghantaran dan cetakan tiket untuk food truck. Bandingkan setiap pelan.",
+      "descriptionNoDelivery": "Pra-pesanan, masa ambil, skrin dapur, stok, alergen, set kombo dan cetakan tiket untuk food truck. Bandingkan setiap pelan."
+    },
+    "faq": {
+      "title": "Soalan Lazim Sistem Pesanan Food Truck | HatchGrab {country}",
+      "titleNoCountry": "Soalan Lazim Sistem Pesanan Food Truck | HatchGrab",
+      "description": "Jawapan tentang harga, yuran, peralatan, terminal kad, penghantaran dan cara pra-pesanan dalam talian berfungsi untuk food truck dan trak makanan.",
+      "descriptionNoDelivery": "Jawapan tentang harga, yuran, peralatan, terminal kad dan cara pra-pesanan dalam talian berfungsi untuk food truck dan trak makanan."
+    },
+    "comparison": {
+      "title": "Bandingkan Sistem Pesanan Food Truck ({country}) | HatchGrab",
+      "titleNoCountry": "Bandingkan Sistem Pesanan Food Truck | HatchGrab",
+      "description": "Harga, yuran dan ciri sistem pesanan food truck di {country}, dengan sumber dan tarikh setiap satu disemak.",
+      "descriptionNamed": "Harga, yuran dan ciri sistem pesanan food truck di {country}, termasuk {vendor}, dengan sumber dan tarikh setiap satu disemak."
+    },
+    "productInfo": {
+      "title": "Maklumat produk HatchGrab ({country})",
+      "titleNoCountry": "Maklumat produk HatchGrab",
+      "description": "HatchGrab ialah perisian pesanan dalam talian dan pengurusan dapur untuk food truck dan katering bergerak. Ciri, pelan dan harga untuk {country}.",
+      "descriptionNoCountry": "HatchGrab ialah perisian pesanan dalam talian dan pengurusan dapur untuk food truck dan katering bergerak. Ciri, pelan dan harga."
+    },
+    "appDescription": "HatchGrab ialah perisian pesanan dalam talian dan pengurusan dapur yang dibina untuk food truck dan katering bergerak. Pelanggan membuat pesanan awal dan memilih masa ambil. Trak mengawal kapasiti dapur dan stok, serta mengurus pesanan dalam talian dan walk-in dari satu skrin.",
+    "productInfoLink": "Maklumat produk HatchGrab: ciri, harga dan butiran syarikat"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: maklumat produk",
+    "intro": "HatchGrab ialah perisian pesanan dalam talian dan pengurusan dapur yang dibina untuk food truck dan katering bergerak.",
+    "company": "Syarikat",
+    "website": "Laman web",
+    "doesTitle": "Apa yang HatchGrab lakukan",
+    "does": {
+      "preorders": "Pra-pesanan dalam talian dari telefon pelanggan, tanpa perlu memuat turun aplikasi",
+      "collectionTimes": "Pelanggan memilih masa ambil, dan anda boleh mengehadkan masa yang ditawarkan mengikut kemampuan dapur memasak",
+      "stock": "Penjejakan stok, dengan item ditandakan habis dijual",
+      "kitchenScreenApps": "Skrin dapur untuk pesanan dalam talian dan walk-in bersama, dalam pelayar web dan dalam aplikasi iPad dan Android",
+      "kitchenScreenWeb": "Skrin dapur untuk pesanan dalam talian dan walk-in bersama, dalam pelayar web",
+      "schedulePage": "Halaman jadual yang menunjukkan lokasi trak berniaga",
+      "allergens": "Maklumat alergen untuk setiap hidangan",
+      "mealDeals": "Set kombo",
+      "privateEvents": "Acara peribadi",
+      "delivery": "Pesanan penghantaran",
+      "ticketPrinting": "Cetakan tiket dapur dalam aplikasi iPad dan Android",
+      "whatsapp": "Balasan automatik WhatsApp",
+      "socialGraphics": "Grafik jadual untuk media sosial"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Harga ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "tiada yuran bulanan",
+      "monthly": "{price} sebulan",
+      "fee": "yuran HatchGrab {fee} untuk pesanan dalam talian",
+      "includedThen": "{included} pertama pesanan dalam talian setiap bulan termasuk, kemudian {fee}",
+      "noFee": "tiada yuran HatchGrab untuk pesanan dalam talian"
+    },
+    "walkUpFree": "Pesanan walk-in tidak pernah dikenakan yuran HatchGrab",
+    "cardFees": "Yuran pemprosesan kad untuk pesanan dalam talian dikenakan secara berasingan",
+    "trial": "Percubaan percuma, tidak perlu kad",
+    "notTitle": "Apa yang bukan HatchGrab",
+    "notTill": "Bukan sistem POS atau pembaca kad: ia berfungsi bersama terminal kad yang sudah digunakan oleh trak",
+    "notMarketplace": "Bukan platform penghantaran: pelanggan memesan terus daripada trak",
+    "pagesTitle": "Halaman rasmi",
+    "pages": {
+      "features": "Ciri dan pelan",
+      "faq": "Soalan lazim",
+      "comparison": "Perbandingan sistem pesanan food truck"
+    },
+    "lastUpdated": "Kemas kini terakhir: {date}"
   }
 }

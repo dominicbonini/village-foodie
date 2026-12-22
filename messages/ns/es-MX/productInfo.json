@@ -1,0 +1,13 @@
+{
+  "does": {
+    "preorders": "Pedidos anticipados online desde el celular del cliente, sin descargar ninguna app",
+    "collectionTimes": "Los clientes eligen una hora para recoger, y puedes limitar los horarios ofrecidos a lo que la cocina puede preparar",
+    "allergens": "Información de alérgenos de cada platillo",
+    "mealDeals": "Combos"
+  },
+  "price": {
+    "noMonthly": "sin mensualidad"
+  },
+  "notTill": "No es un punto de venta ni una terminal: funciona junto a la terminal que el food truck ya usa",
+  "notMarketplace": "No es una plataforma de entrega a domicilio: los clientes piden directamente al food truck"
+}

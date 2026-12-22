@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Online rendelési rendszer food truckoknak | HatchGrab",
+    "description": "Online előrendelés és elvitel food truckoknak és street food büféknek. Átvételi idők, konyhai kapacitás és készlet egy helyen. Próbálja ki ingyen."
+  },
+  "features": {
+    "title": "Funkciók és csomagok food truckhoz | HatchGrab {country}",
+    "titleNoCountry": "Funkciók és csomagok food truckhoz | HatchGrab",
+    "description": "Előrendelés, átvételi idők, konyhai kijelző, készlet, allergének, menük, kiszállítás és rendelésjegy-nyomtatás food truckoknak. Csomagok összevetése.",
+    "descriptionNoDelivery": "Előrendelés, átvételi idők, konyhai kijelző, készlet, allergének, menük és rendelésjegy-nyomtatás food truckoknak. Csomagok összevetése."
+  },
+  "faq": {
+    "title": "Food truck rendelési rendszer GYIK | HatchGrab {country}",
+    "titleNoCountry": "Food truck rendelési rendszer GYIK | HatchGrab",
+    "description": "Válaszok árakról, díjakról, eszközökről, kártyaterminálokról, kiszállításról és az online előrendelésről food truckoknak és street food büféknek.",
+    "descriptionNoDelivery": "Válaszok árakról, díjakról, eszközökről, kártyaterminálokról és az online előrendelésről food truckoknak és street food büféknek."
+  },
+  "comparison": {
+    "title": "Food truck rendelési rendszerek ({country}) | HatchGrab",
+    "titleNoCountry": "Food truck rendelési rendszerek összehasonlítva | HatchGrab",
+    "description": "Food truck rendelési rendszerek árai, díjai és funkciói ({country}) összehasonlítva, forrásokkal és az ellenőrzés dátumával.",
+    "descriptionNamed": "Food truck rendelési rendszerek ({country}), köztük {vendor}: árak, díjak és funkciók összehasonlítva, forrásokkal és az ellenőrzés dátumával."
+  },
+  "productInfo": {
+    "title": "HatchGrab termékinformáció ({country})",
+    "titleNoCountry": "HatchGrab termékinformáció",
+    "description": "A HatchGrab online rendelési és konyhavezetési szoftver food truckoknak és mobil vendéglátóknak. Funkciók, csomagok és árak ({country}).",
+    "descriptionNoCountry": "A HatchGrab online rendelési és konyhavezetési szoftver food truckoknak és mobil vendéglátóknak. Funkciók, csomagok és árak."
+  },
+  "appDescription": "A HatchGrab online rendelési és konyhavezetési szoftver food truckoknak és mobil vendéglátóknak. A vásárlók előre rendelnek, és kiválasztják az átvételi időt. A food truck kezeli a konyhai kapacitást és a készletet, az online és a helyszíni rendeléseket pedig egyetlen képernyőről intézi.",
+  "productInfoLink": "HatchGrab termékinformáció: funkciók, árak és cégadatok"
+}

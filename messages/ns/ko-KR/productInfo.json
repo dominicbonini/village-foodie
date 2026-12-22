@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: 제품 정보",
+  "intro": "HatchGrab은 푸드트럭과 출장 케이터링을 위해 만든 온라인 주문·주방 관리 소프트웨어입니다.",
+  "company": "회사",
+  "website": "웹사이트",
+  "doesTitle": "HatchGrab으로 할 수 있는 일",
+  "does": {
+    "preorders": "손님 휴대폰에서 바로 하는 온라인 미리 주문, 앱 설치 필요 없음",
+    "collectionTimes": "손님이 픽업 시간을 선택하며, 제공하는 시간을 주방에서 조리할 수 있는 만큼으로 제한할 수도 있음",
+    "stock": "재고 관리 및 품절 표시",
+    "kitchenScreenApps": "온라인 주문과 현장 주문을 함께 보는 주방 디스플레이(KDS), 웹 브라우저와 iPad·Android 앱에서 사용",
+    "kitchenScreenWeb": "온라인 주문과 현장 주문을 함께 보는 주방 디스플레이(KDS), 웹 브라우저에서 사용",
+    "schedulePage": "푸드트럭 영업 장소를 알려 주는 일정 페이지",
+    "allergens": "메뉴별 알레르기 유발물질 정보",
+    "mealDeals": "세트 메뉴",
+    "privateEvents": "단독 행사",
+    "delivery": "배달 주문",
+    "ticketPrinting": "iPad·Android 앱에서 주방 주문서 출력",
+    "whatsapp": "WhatsApp 자동 응답",
+    "socialGraphics": "SNS용 영업 일정 이미지"
+  },
+  "withPlans": "{item}({plans})",
+  "pricesTitle": "요금({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "월 이용료 없음",
+    "monthly": "월 {price}",
+    "fee": "온라인 주문에 HatchGrab 수수료 {fee}",
+    "includedThen": "매월 온라인 주문 {included}까지 포함, 이후 {fee}",
+    "noFee": "온라인 주문에 HatchGrab 수수료 없음"
+  },
+  "walkUpFree": "현장 주문에는 HatchGrab 수수료가 부과되지 않음",
+  "cardFees": "온라인 주문의 카드 결제 수수료는 별도로 부과됨",
+  "trial": "무료 체험, 카드 등록 필요 없음",
+  "notTitle": "HatchGrab이 아닌 것",
+  "notTill": "포스(POS)나 카드 단말기가 아님: 푸드트럭에서 이미 쓰는 카드 단말기와 함께 사용",
+  "notMarketplace": "배달 플랫폼이 아님: 손님이 푸드트럭에 직접 주문",
+  "pagesTitle": "공식 페이지",
+  "pages": {
+    "features": "기능과 요금제",
+    "faq": "자주 묻는 질문",
+    "comparison": "푸드트럭 주문 시스템 비교"
+  },
+  "lastUpdated": "최종 업데이트: {date}"
+}

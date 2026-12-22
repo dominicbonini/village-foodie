@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: produktinformation",
+  "intro": "HatchGrab är programvara för onlinebeställning och kökshantering, byggd för foodtruckar och mobil catering.",
+  "company": "Företag",
+  "website": "Webbplats",
+  "doesTitle": "Det här gör HatchGrab",
+  "does": {
+    "preorders": "Förbeställning online från kundens mobil, utan någon app att ladda ner",
+    "collectionTimes": "Kunderna väljer en upphämtningstid, och du kan begränsa tiderna som erbjuds till vad köket hinner laga",
+    "stock": "Lagerhantering, där varor markeras som slutsålda",
+    "kitchenScreenApps": "Köksskärm för beställningar online och på plats samlat, i webbläsaren och i apparna för iPad och Android",
+    "kitchenScreenWeb": "Köksskärm för beställningar online och på plats samlat, i webbläsaren",
+    "schedulePage": "Schemasida som visar var foodtrucken står",
+    "allergens": "Allergeninformation för varje rätt",
+    "mealDeals": "Måltider",
+    "privateEvents": "Privata evenemang",
+    "delivery": "Leveransbeställningar",
+    "ticketPrinting": "Utskrift av köksbongar i apparna för iPad och Android",
+    "whatsapp": "Automatiska svar på WhatsApp",
+    "socialGraphics": "Schemagrafik för sociala medier"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Priser ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "ingen månadsavgift",
+    "monthly": "{price} i månaden",
+    "fee": "HatchGrabs avgift {fee} på onlinebeställningar",
+    "includedThen": "onlinebeställningar upp till {included} i månaden ingår, därefter {fee}",
+    "noFee": "ingen avgift till HatchGrab på onlinebeställningar"
+  },
+  "walkUpFree": "Beställningar på plats har aldrig någon avgift till HatchGrab",
+  "cardFees": "Kortavgifter för onlinebeställningar tas ut separat",
+  "trial": "Gratis provperiod, inget kort behövs",
+  "notTitle": "Det här är HatchGrab inte",
+  "notTill": "Inte ett kassasystem eller en kortläsare: det fungerar ihop med kortterminalen som foodtrucken redan använder",
+  "notMarketplace": "Inte en leveransplattform: kunderna beställer direkt från foodtrucken",
+  "pagesTitle": "Officiella sidor",
+  "pages": {
+    "features": "Funktioner och abonnemang",
+    "faq": "Vanliga frågor",
+    "comparison": "Beställningssystem för foodtruckar – jämförelse"
+  },
+  "lastUpdated": "Senast uppdaterad: {date}"
+}

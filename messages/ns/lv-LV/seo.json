@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Food truck pasūtījumi tiešsaistē un iepriekš | HatchGrab",
+    "description": "Iepriekšēji pasūtījumi tiešsaistē un saņemšana uz vietas food truck un ielu ēdiena tirgotājiem. Saņemšanas laiki, virtuves jauda un krājumi vienuviet."
+  },
+  "features": {
+    "title": "Food truck pasūtījumu funkcijas & plāni | HatchGrab {country}",
+    "titleNoCountry": "Food truck pasūtījumu funkcijas & plāni | HatchGrab",
+    "description": "Pasūtījumi iepriekš, saņemšanas laiki, virtuves ekrāns, krājumi, alergēni, komplekti, piegāde un virtuves čeku drukāšana food truck. Salīdziniet plānus.",
+    "descriptionNoDelivery": "Pasūtījumi iepriekš, saņemšanas laiki, virtuves ekrāns, krājumi, alergēni, komplekti un virtuves čeku drukāšana food truck. Salīdziniet visus plānus."
+  },
+  "faq": {
+    "title": "Food truck pasūtījumu sistēma: BUJ | HatchGrab {country}",
+    "titleNoCountry": "Food truck pasūtījumu sistēma: BUJ | HatchGrab",
+    "description": "Atbildes par cenām, maksām, aprīkojumu, maksājumu termināliem, piegādi un iepriekšējiem pasūtījumiem tiešsaistē food truck un ielu ēdiena tirgotājiem.",
+    "descriptionNoDelivery": "Atbildes par cenām, maksām, aprīkojumu, maksājumu termināliem un iepriekšējiem pasūtījumiem tiešsaistē food truck un ielu ēdiena tirgotājiem."
+  },
+  "comparison": {
+    "title": "Food truck pasūtījumu sistēmas ({country}) | HatchGrab",
+    "titleNoCountry": "Food truck pasūtījumu sistēmu salīdzinājums | HatchGrab",
+    "description": "Food truck pasūtījumu sistēmu cenas, maksas un funkcijas ({country}) ar avotiem un katras pārbaudes datumu.",
+    "descriptionNamed": "Food truck pasūtījumu sistēmu, tostarp {vendor}, cenas, maksas un funkcijas ({country}) ar avotiem un katras pārbaudes datumu."
+  },
+  "productInfo": {
+    "title": "HatchGrab produkta informācija ({country})",
+    "titleNoCountry": "HatchGrab produkta informācija",
+    "description": "HatchGrab ir tiešsaistes pasūtījumu un virtuves pārvaldības programmatūra food truck un izbraukuma ēdināšanai. Funkcijas, plāni un cenas ({country}).",
+    "descriptionNoCountry": "HatchGrab ir tiešsaistes pasūtījumu un virtuves pārvaldības programmatūra food truck un izbraukuma ēdināšanai. Funkcijas, plāni un cenas."
+  },
+  "appDescription": "HatchGrab ir tiešsaistes pasūtījumu un virtuves pārvaldības programmatūra, kas veidota food truck un izbraukuma ēdināšanas uzņēmumiem. Klienti pasūta iepriekš un izvēlas saņemšanas laiku. Busiņš pārvalda virtuves jaudu un krājumus un apstrādā tiešsaistes un uz vietas veiktos pasūtījumus vienā ekrānā.",
+  "productInfoLink": "HatchGrab produkta informācija: funkcijas, cenas un uzņēmuma dati"
+}

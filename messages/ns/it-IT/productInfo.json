@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: informazioni sul prodotto",
+  "intro": "HatchGrab è un software di ordini online e gestione della cucina pensato per food truck e ristorazione ambulante.",
+  "company": "Azienda",
+  "website": "Sito web",
+  "doesTitle": "Cosa fa HatchGrab",
+  "does": {
+    "preorders": "Preordini online dal telefono del cliente, senza app da scaricare",
+    "collectionTimes": "I clienti scelgono un orario di ritiro, e puoi limitare gli orari proposti a quanto la cucina riesce a preparare",
+    "stock": "Gestione delle scorte, con gli articoli segnati come esauriti",
+    "kitchenScreenApps": "Monitor cucina con gli ordini online e al banco insieme, nel browser e nelle app per iPad e Android",
+    "kitchenScreenWeb": "Monitor cucina con gli ordini online e al banco insieme, nel browser",
+    "schedulePage": "Pagina del calendario che mostra dove si trova il food truck",
+    "allergens": "Informazioni sugli allergeni di ogni piatto",
+    "mealDeals": "Menu combo",
+    "privateEvents": "Eventi privati",
+    "delivery": "Ordini con consegna",
+    "ticketPrinting": "Stampa delle comande nelle app per iPad e Android",
+    "whatsapp": "Risposte automatiche WhatsApp",
+    "socialGraphics": "Grafiche del calendario per i social"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Prezzi ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "nessun canone mensile",
+    "monthly": "{price} al mese",
+    "fee": "{fee} di commissione HatchGrab sugli ordini online",
+    "includedThen": "i primi {included} di ordini online inclusi ogni mese, poi {fee}",
+    "noFee": "nessuna commissione HatchGrab sugli ordini online"
+  },
+  "walkUpFree": "Sugli ordini al banco non c’è mai una commissione HatchGrab",
+  "cardFees": "Le commissioni per i pagamenti con carta degli ordini online sono addebitate a parte",
+  "trial": "Prova gratuita, nessuna carta richiesta",
+  "notTitle": "Cosa non è HatchGrab",
+  "notTill": "Non è una cassa né un POS: funziona insieme al POS che il food truck usa già",
+  "notMarketplace": "Non è una piattaforma di consegne: i clienti ordinano direttamente dal food truck",
+  "pagesTitle": "Pagine ufficiali",
+  "pages": {
+    "features": "Funzioni e piani",
+    "faq": "Domande frequenti",
+    "comparison": "Sistemi di ordini per food truck a confronto"
+  },
+  "lastUpdated": "Ultimo aggiornamento: {date}"
+}

@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: Produktinformationen",
+  "intro": "HatchGrab ist Software für Online-Bestellungen und Küchenmanagement, entwickelt für Foodtrucks und mobile Caterer.",
+  "company": "Unternehmen",
+  "website": "Website",
+  "doesTitle": "Was HatchGrab kann",
+  "does": {
+    "preorders": "Online-Vorbestellungen über das Smartphone der Kunden, ohne App-Download",
+    "collectionTimes": "Kunden wählen eine Abholzeit, und Sie können die angebotenen Zeiten auf das begrenzen, was die Küche schafft",
+    "stock": "Bestandsführung, ausverkaufte Artikel werden als ausverkauft gekennzeichnet",
+    "kitchenScreenApps": "Küchenmonitor für Online-Bestellungen und Bestellungen vor Ort zusammen, im Webbrowser und in den Apps für iPad und Android",
+    "kitchenScreenWeb": "Küchenmonitor für Online-Bestellungen und Bestellungen vor Ort zusammen, im Webbrowser",
+    "schedulePage": "Terminseite, die zeigt, wo der Foodtruck steht",
+    "allergens": "Allergeninformationen zu jedem Gericht",
+    "mealDeals": "Menüs",
+    "privateEvents": "Private Events",
+    "delivery": "Lieferbestellungen",
+    "ticketPrinting": "Druck von Küchenbons in den Apps für iPad und Android",
+    "whatsapp": "Automatische WhatsApp-Antworten",
+    "socialGraphics": "Social-Media-Grafiken mit Ihren Terminen"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Preise ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "keine Monatsgebühr",
+    "monthly": "{price} pro Monat",
+    "fee": "{fee} HatchGrab-Gebühr auf Online-Bestellungen",
+    "includedThen": "Online-Bestellungen im Wert von {included} pro Monat inklusive, danach {fee}",
+    "noFee": "keine HatchGrab-Gebühr auf Online-Bestellungen"
+  },
+  "walkUpFree": "Auf Bestellungen vor Ort fällt nie eine HatchGrab-Gebühr an",
+  "cardFees": "Gebühren für Kartenzahlungen bei Online-Bestellungen werden separat berechnet",
+  "trial": "Kostenlose Testphase, keine Kreditkarte nötig",
+  "notTitle": "Was HatchGrab nicht ist",
+  "notTill": "Kein Kassensystem und kein Kartenlesegerät: HatchGrab arbeitet mit dem Kartenterminal, das der Foodtruck bereits nutzt",
+  "notMarketplace": "Keine Lieferplattform: Kunden bestellen direkt beim Foodtruck",
+  "pagesTitle": "Offizielle Seiten",
+  "pages": {
+    "features": "Funktionen und Tarife",
+    "faq": "Häufige Fragen",
+    "comparison": "Foodtruck-Bestellsysteme im Vergleich"
+  },
+  "lastUpdated": "Zuletzt aktualisiert: {date}"
+}

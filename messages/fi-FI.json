@@ -8063,5 +8063,83 @@
       "townOrCity": "Paikkakunta",
       "district": "Piiri"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Ruokarekan tilausjärjestelmä & ennakkotilaus | HatchGrab",
+      "description": "Ennakkotilaukset verkossa ja nouto ruokarekoille ja katuruokamyyjille. Noutoajat, keittiön kapasiteetti ja varasto yhdessä paikassa. Kokeile ilmaiseksi."
+    },
+    "features": {
+      "title": "Ominaisuudet ja paketit ruokarekoille | HatchGrab {country}",
+      "titleNoCountry": "Ominaisuudet ja paketit ruokarekoille | HatchGrab",
+      "description": "Ennakkotilaukset, noutoajat, keittiönäyttö, varasto, allergeenit, ateriat, kotiinkuljetus ja keittiölappujen tulostus ruokarekoille. Vertaa paketteja.",
+      "descriptionNoDelivery": "Ennakkotilaukset, noutoajat, keittiönäyttö, varasto, allergeenit, ateriat ja keittiölappujen tulostus ruokarekoille. Vertaa kaikkia paketteja."
+    },
+    "faq": {
+      "title": "Ruokarekan tilausjärjestelmä – UKK | HatchGrab {country}",
+      "titleNoCountry": "Ruokarekan tilausjärjestelmä – UKK | HatchGrab",
+      "description": "Vastaukset hinnoista, maksuista, laitteista, maksupäätteistä, kotiinkuljetuksesta ja ennakkotilausten toiminnasta ruokarekoille ja katuruokamyyjille.",
+      "descriptionNoDelivery": "Vastaukset hinnoista, maksuista, laitteista, maksupäätteistä ja verkon ennakkotilausten toiminnasta ruokarekoille ja katuruokamyyjille."
+    },
+    "comparison": {
+      "title": "Ruokarekan tilausjärjestelmät: vertailu ({country}) | HatchGrab",
+      "titleNoCountry": "Ruokarekan tilausjärjestelmät: vertailu | HatchGrab",
+      "description": "Ruokarekkojen tilausjärjestelmien hinnat, maksut ja ominaisuudet ({country}) lähteineen ja tarkistuspäivineen.",
+      "descriptionNamed": "Ruokarekkojen tilausjärjestelmien, myös {vendor}, hinnat, maksut ja ominaisuudet ({country}) lähteineen ja tarkistuspäivineen."
+    },
+    "productInfo": {
+      "title": "HatchGrabin tuotetiedot ({country})",
+      "titleNoCountry": "HatchGrabin tuotetiedot",
+      "description": "HatchGrab on ruokarekoille ja liikkuvaan ruokamyyntiin tehty verkkotilaus- ja keittiönhallintaohjelmisto. Ominaisuudet, paketit ja hinnat ({country}).",
+      "descriptionNoCountry": "HatchGrab on ruokarekoille ja liikkuvaan ruokamyyntiin tehty verkkotilaus- ja keittiönhallintaohjelmisto. Ominaisuudet, paketit ja hinnat."
+    },
+    "appDescription": "HatchGrab on ruokarekoille ja liikkuvaan ruokamyyntiin tehty verkkotilaus- ja keittiönhallintaohjelmisto. Asiakkaat tilaavat etukäteen ja valitsevat noutoajan. Ruokarekka hallitsee keittiön kapasiteettia ja varastoa sekä käsittelee verkkotilaukset ja paikan päällä tehdyt tilaukset yhdeltä näytöltä.",
+    "productInfoLink": "HatchGrabin tuotetiedot: ominaisuudet, hinnat ja yritystiedot"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: tuotetiedot",
+    "intro": "HatchGrab on ruokarekoille ja liikkuvaan ruokamyyntiin tehty verkkotilaus- ja keittiönhallintaohjelmisto.",
+    "company": "Yritys",
+    "website": "Verkkosivusto",
+    "doesTitle": "Mitä HatchGrab tekee",
+    "does": {
+      "preorders": "Ennakkotilaukset verkossa asiakkaan puhelimesta, ilman ladattavaa sovellusta",
+      "collectionTimes": "Asiakkaat valitsevat noutoajan, ja voit rajata tarjolla olevat ajat siihen, mitä keittiö ehtii valmistaa",
+      "stock": "Varastonseuranta ja tuotteiden merkintä loppuunmyydyiksi",
+      "kitchenScreenApps": "Keittiönäyttö verkkotilauksille ja paikan päällä tehdyille tilauksille yhdessä, verkkoselaimessa sekä iPad- ja Android-sovelluksissa",
+      "kitchenScreenWeb": "Keittiönäyttö verkkotilauksille ja paikan päällä tehdyille tilauksille yhdessä, verkkoselaimessa",
+      "schedulePage": "Aikataulusivu, josta näkee, missä ruokarekka myy",
+      "allergens": "Allergeenitiedot jokaisesta annoksesta",
+      "mealDeals": "Ateriat",
+      "privateEvents": "Yksityistilaisuudet",
+      "delivery": "Kotiinkuljetustilaukset",
+      "ticketPrinting": "Keittiölappujen tulostus iPad- ja Android-sovelluksissa",
+      "whatsapp": "WhatsAppin automaattiset vastaukset",
+      "socialGraphics": "Aikataulukuvat sosiaaliseen mediaan"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Hinnat ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "ei kuukausimaksua",
+      "monthly": "{price} kuukaudessa",
+      "fee": "HatchGrabin maksu {fee} verkkotilauksista",
+      "includedThen": "verkkotilaukset {included} asti kuukaudessa sisältyvät, sen jälkeen {fee}",
+      "noFee": "ei HatchGrabin maksua verkkotilauksista"
+    },
+    "walkUpFree": "Paikan päällä tehdyistä tilauksista ei koskaan peritä HatchGrabin maksua",
+    "cardFees": "Verkkotilausten korttimaksujen käsittelykulut veloitetaan erikseen",
+    "trial": "Ilmainen kokeilujakso, korttia ei tarvita",
+    "notTitle": "Mitä HatchGrab ei ole",
+    "notTill": "Ei kassajärjestelmä eikä kortinlukija: toimii ruokarekan nykyisen maksupäätteen rinnalla",
+    "notMarketplace": "Ei kotiinkuljetusalusta: asiakkaat tilaavat suoraan ruokarekalta",
+    "pagesTitle": "Viralliset sivut",
+    "pages": {
+      "features": "Ominaisuudet ja paketit",
+      "faq": "Usein kysytyt kysymykset",
+      "comparison": "Ruokarekkojen tilausjärjestelmät vertailussa"
+    },
+    "lastUpdated": "Päivitetty viimeksi: {date}"
   }
 }

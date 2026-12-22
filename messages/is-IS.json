@@ -8063,5 +8063,83 @@
       "townOrCity": "Bær eða borg",
       "district": "Hverfi"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Pöntunarkerfi og forpantanir fyrir matarvagna | HatchGrab",
+      "description": "Forpantanir á netinu og pantað og sótt fyrir matarvagna og götubitasölu. Afhendingartímar, afköst eldhúss og birgðir á einum stað. Prófaðu frítt."
+    },
+    "features": {
+      "title": "Matarvagnar: eiginleikar og verðleiðir | HatchGrab {country}",
+      "titleNoCountry": "Matarvagnar: eiginleikar og verðleiðir | HatchGrab",
+      "description": "Forpantanir, afhendingartímar, eldhússkjár, birgðir, ofnæmisvaldar, tilboð, heimsending og prentun eldhúsmiða fyrir matarvagna. Berðu saman allar leiðir.",
+      "descriptionNoDelivery": "Forpantanir, afhendingartímar, eldhússkjár, birgðir, ofnæmisvaldar, tilboð og prentun eldhúsmiða fyrir matarvagna. Berðu saman allar leiðir."
+    },
+    "faq": {
+      "title": "Pöntunarkerfi matarvagna: spurningar | HatchGrab {country}",
+      "titleNoCountry": "Pöntunarkerfi matarvagna: spurningar | HatchGrab",
+      "description": "Svör um verð, gjöld, búnað, posa, heimsendingu og hvernig forpantanir á netinu virka fyrir matarvagna og götubitasölu.",
+      "descriptionNoDelivery": "Svör um verð, gjöld, búnað, posa og hvernig forpantanir á netinu virka fyrir matarvagna og götubitasölu."
+    },
+    "comparison": {
+      "title": "Pöntunarkerfi matarvagna borin saman ({country}) | HatchGrab",
+      "titleNoCountry": "Pöntunarkerfi matarvagna borin saman | HatchGrab",
+      "description": "Verð, gjöld og eiginleikar pöntunarkerfa fyrir matarvagna ({country}), með heimildum og dagsetningu hverrar könnunar.",
+      "descriptionNamed": "Verð, gjöld og eiginleikar pöntunarkerfa fyrir matarvagna ({country}), meðal annars {vendor}, með heimildum og dagsetningu hverrar könnunar."
+    },
+    "productInfo": {
+      "title": "HatchGrab – vöruupplýsingar ({country})",
+      "titleNoCountry": "HatchGrab – vöruupplýsingar",
+      "description": "HatchGrab er hugbúnaður fyrir netpantanir og eldhússtjórnun, gerður fyrir matarvagna og færanlega veitingaþjónustu. Eiginleikar, leiðir og verð ({country}).",
+      "descriptionNoCountry": "HatchGrab er hugbúnaður fyrir netpantanir og eldhússtjórnun, gerður fyrir matarvagna og færanlega veitingaþjónustu. Eiginleikar, leiðir og verð."
+    },
+    "appDescription": "HatchGrab er hugbúnaður fyrir netpantanir og eldhússtjórnun, gerður fyrir matarvagna og færanlega veitingaþjónustu. Viðskiptavinir panta fyrir fram og velja afhendingartíma. Vagninn stýrir afköstum eldhússins og birgðum og afgreiðir netpantanir og pantanir á staðnum á einum skjá.",
+    "productInfoLink": "Vöruupplýsingar um HatchGrab: eiginleikar, verð og upplýsingar um fyrirtækið"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: vöruupplýsingar",
+    "intro": "HatchGrab er hugbúnaður fyrir netpantanir og eldhússtjórnun, gerður fyrir matarvagna og færanlega veitingaþjónustu.",
+    "company": "Fyrirtæki",
+    "website": "Vefsíða",
+    "doesTitle": "Hvað HatchGrab gerir",
+    "does": {
+      "preorders": "Forpantanir á netinu úr síma viðskiptavinarins, án þess að sækja app",
+      "collectionTimes": "Viðskiptavinir velja afhendingartíma og þú getur takmarkað tímana sem eru í boði við það sem eldhúsið nær að elda",
+      "stock": "Birgðahald, þar sem vörur eru merktar uppseldar",
+      "kitchenScreenApps": "Eldhússkjár fyrir netpantanir og pantanir á staðnum saman, í vafra og í iPad- og Android-öppunum",
+      "kitchenScreenWeb": "Eldhússkjár fyrir netpantanir og pantanir á staðnum saman, í vafra",
+      "schedulePage": "Dagskrársíða sem sýnir hvar vagninn er að selja",
+      "allergens": "Upplýsingar um ofnæmisvalda fyrir hvern rétt",
+      "mealDeals": "Tilboð",
+      "privateEvents": "Einkaviðburðir",
+      "delivery": "Heimsendingarpantanir",
+      "ticketPrinting": "Prentun eldhúsmiða í iPad- og Android-öppunum",
+      "whatsapp": "Sjálfvirk svör á WhatsApp",
+      "socialGraphics": "Dagskrármyndir fyrir samfélagsmiðla"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Verð ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "ekkert mánaðargjald",
+      "monthly": "{price} á mánuði",
+      "fee": "{fee} HatchGrab-gjald af netpöntunum",
+      "includedThen": "netpantanir fyrir allt að {included} á mánuði innifaldar, síðan {fee}",
+      "noFee": "ekkert HatchGrab-gjald af netpöntunum"
+    },
+    "walkUpFree": "Aldrei er HatchGrab-gjald af pöntunum á staðnum",
+    "cardFees": "Kortagjöld af netpöntunum eru innheimt sérstaklega",
+    "trial": "Ókeypis prufa, ekki þarf greiðslukort",
+    "notTitle": "Hvað HatchGrab er ekki",
+    "notTill": "Ekki afgreiðslukerfi né kortalesari: virkar með posanum sem vagninn notar nú þegar",
+    "notMarketplace": "Ekki heimsendingarmarkaðstorg: viðskiptavinir panta beint frá vagninum",
+    "pagesTitle": "Opinberar síður",
+    "pages": {
+      "features": "Eiginleikar og verðleiðir",
+      "faq": "Algengar spurningar",
+      "comparison": "Pöntunarkerfi fyrir matarvagna borin saman"
+    },
+    "lastUpdated": "Síðast uppfært: {date}"
   }
 }

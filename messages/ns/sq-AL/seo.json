@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Sistem porosish online për food truck | HatchGrab",
+    "description": "Porosi paraprake online me marrje personale për food truck dhe street food. Orari i marrjes, kapaciteti i kuzhinës dhe stoku në një vend. Provojeni falas."
+  },
+  "features": {
+    "title": "Funksionet dhe paketat për food truck | HatchGrab {country}",
+    "titleNoCountry": "Funksionet dhe paketat për food truck | HatchGrab",
+    "description": "Porosi paraprake, oraret e marrjes, ekran kuzhine, stoku, alergjenët, menu kombo, dorëzimi dhe printimi i tiketave për food truck. Krahasoni paketat.",
+    "descriptionNoDelivery": "Porosi paraprake, oraret e marrjes, ekran kuzhine, stoku, alergjenët, menu kombo dhe printimi i tiketave për food truck. Krahasoni paketat."
+  },
+  "faq": {
+    "title": "Pyetje të shpeshta për porosi online | HatchGrab {country}",
+    "titleNoCountry": "Pyetje të shpeshta për porosi online | HatchGrab",
+    "description": "Përgjigje për çmimet, tarifat, pajisjet, terminalet POS, dorëzimin dhe si funksionojnë porositë paraprake online për food truck dhe street food.",
+    "descriptionNoDelivery": "Përgjigje për çmimet, tarifat, pajisjet, terminalet POS dhe si funksionojnë porositë paraprake online për food truck dhe street food."
+  },
+  "comparison": {
+    "title": "Sisteme porosish për food truck ({country}) | HatchGrab",
+    "titleNoCountry": "Sisteme porosish për food truck: krahasim | HatchGrab",
+    "description": "Krahasim i çmimeve, tarifave dhe funksioneve të sistemeve të porosive për food truck ({country}), me burime dhe datën e verifikimit për secilin.",
+    "descriptionNamed": "Krahasim i çmimeve, tarifave dhe funksioneve të sistemeve të porosive për food truck ({country}), përfshirë {vendor}, me burime dhe datën e verifikimit."
+  },
+  "productInfo": {
+    "title": "HatchGrab – informacion për produktin ({country})",
+    "titleNoCountry": "HatchGrab – informacion për produktin",
+    "description": "HatchGrab është program për porosi online dhe menaxhim kuzhine për food truck dhe katering të lëvizshëm. Funksionet, paketat dhe çmimet ({country}).",
+    "descriptionNoCountry": "HatchGrab është program për porosi online dhe menaxhim kuzhine për food truck dhe katering të lëvizshëm. Funksionet, paketat dhe çmimet."
+  },
+  "appDescription": "HatchGrab është program për porosi online dhe menaxhim kuzhine, i krijuar për food truck dhe katering të lëvizshëm. Klientët porosisin paraprakisht dhe zgjedhin orën e marrjes. Food truck-u kontrollon kapacitetin e kuzhinës dhe stokun, dhe menaxhon porositë online dhe porositë në vend nga një ekran i vetëm.",
+  "productInfoLink": "Informacion për produktin HatchGrab: funksionet, çmimet dhe të dhënat e kompanisë"
+}

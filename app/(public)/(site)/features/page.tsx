@@ -57,6 +57,12 @@ import { marketingCountry, countryPageAlternates } from '@/lib/marketing-meta'
 import '../landing/landing.css'
 import { markMarketingRender } from '@/lib/marketing-render'   // perf-1
 import { hatchgrabShareCard } from '@/lib/brand'
+import { seoMeta, productInfoLinkText } from '@/lib/seo-meta'   // seo-wording
+import { countryPagePath } from '@/lib/marketing-country'
+import { ProductInfoLink } from '@/components/public/ProductInfoLink'
+import { softwareGraph, ldJson } from '@/lib/software-app-ld'
+import { comparisonFlagsOf } from '@/lib/comparison-server'
+import { HATCHGRAB_ORIGIN } from '@/lib/marketing-country'
 
 export const dynamic = 'force-dynamic'
 
@@ -77,13 +83,10 @@ export async function generateMetadata({ params, searchParams }: { params?: Prom
   const at = visitor.countryPage && countryPageAlternates('features', visitor.settings.countryCode, visitor.countryPage.alternates)
   // 🔴 STAGE B: the description named the retired tiers ("Starter, Pro and Max") and "your first month". It now names
   // the public plans and the trial length from the data — the one SEO change on this page (the title is unchanged).
-  const catalog = localizePlans(await getPlanCatalog(), visitor.settings.locale)
-  // languages-1: the title's words in the page's language (`featuresPage.metaTitle`; en-GB exactly as before).
-  const title = translatorFor(visitor.settings.locale, 'featuresPage')('metaTitle', { country: c.short })
-  const description = translatorFor(visitor.settings.locale, 'planTable')('meta.description', {
-    plans: new Intl.ListFormat(visitor.settings.locale, { type: 'conjunction' }).format(offerPlans(catalog, visitor.settings.countryCode).map(p => p.plan.name)),
-    months: offerTrialMonths(catalog) ?? 0,
-  })
+  // ⛔ seo-wording (22 December 2026, docs/seo-wording-report.md): the title and description are Dominic's approved wording, the
+  // `seo.features` messages in the page's language (lib/seo-meta.ts) — delivery named only where the country offers it.
+  // `featuresPage.metaTitle` and `planTable.meta.description` are no longer read here.
+  const { title, description } = seoMeta('features', visitor.settings)
   return {
     // ── TITLE. Its own, in the landing's style: terms first, brand last, under Google's ~60 chars.
     // 🔴 `absolute`, NOT a bare string — app/layout.tsx declares `title: { template: '%s | HatchGrab' }`,
@@ -169,6 +172,11 @@ export default async function FeaturesPage({ params, searchParams }: { params?: 
   const kit = await import('@/components/public/landing/features-look')
   const look = kit ? await kit.siteLook() : null
   const highlight = plans.find(p => p.highlighted)?.plan.key ?? null
+  // seo-wording (22 December 2026): the SoftwareApplication graph (Organization, WebSite, an Offer per plan shown in the table below —
+  // the same catalogue), as the landing carries it, with the Offers pointing at this page (lib/software-app-ld.ts).
+  const appFlags = await comparisonFlagsOf(settings.countryCode)
+  const graph = softwareGraph({ visitor, catalog, apps: { ios: appFlags.iosApp, android: appFlags.androidApp },
+    offerUrl: HATCHGRAB_ORIGIN + (countryPagePath(settings.countryCode, 'features') ?? '/features') })
 
   // faq-4 (2 November 2026): the page frame (fonts, chrome, nav, footer, demo modal) is components/landing/MarketingFrame.tsx — moved
   // from here, not rewritten, and shared with /<country>/faq. This page renders byte-identically through it.
@@ -210,6 +218,10 @@ export default async function FeaturesPage({ params, searchParams }: { params?: 
               {offersOnlineCardPayments(settings) && <p>{tPricing('footnote', { cardFee: cardFeeOnlineLabel(settings), country: settings.shortName ?? settings.name })}</p>}
               {planTableNotes(settings.locale).map(n => <p key={n.marker}><sup>{n.marker}</sup> {n.text}</p>)}
             </div>
+            {/* seo-wording (22 December 2026): the link to this country's product information page (/features and /faq only — never
+                the landing or the footer). */}
+            <ProductInfoLink href={countryPagePath(settings.countryCode, 'product-information')} text={productInfoLinkText(settings.locale)} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(graph) }} />
           </div>
         </section>
         {/* ══ ⛔ THE "See prices and plans →" LINK AND ITS SECTION ARE GONE — 6 October 2026 ══════════

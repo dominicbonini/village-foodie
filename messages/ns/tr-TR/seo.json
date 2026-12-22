@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Food truck online sipariş ve ön sipariş sistemi | HatchGrab",
+    "description": "Food truck’lar ve seyyar yemek araçları için online ön sipariş ve gel al. Teslim alma saatleri, mutfak kapasitesi ve stok tek yerde. Ücretsiz deneyin."
+  },
+  "features": {
+    "title": "Food truck sipariş sistemi özellikleri | HatchGrab {country}",
+    "titleNoCountry": "Food truck sipariş özellikleri ve paketler | HatchGrab",
+    "description": "Food truck’lar için ön sipariş, teslim alma saatleri, mutfak ekranı, stok, alerjenler, kampanyalar, teslimat ve fiş yazdırma. Tüm paketleri karşılaştırın.",
+    "descriptionNoDelivery": "Food truck’lar için ön sipariş, teslim alma saatleri, mutfak ekranı, stok, alerjenler, kampanyalar ve fiş yazdırma. Tüm paketleri karşılaştırın."
+  },
+  "faq": {
+    "title": "Food truck sipariş sistemi SSS | HatchGrab {country}",
+    "titleNoCountry": "Food truck sipariş sistemi SSS | HatchGrab",
+    "description": "Food truck ve seyyar yemek araçları için fiyatlar, ücretler, ekipman, POS cihazları, teslimat ve online ön siparişin nasıl çalıştığı hakkında yanıtlar.",
+    "descriptionNoDelivery": "Food truck ve seyyar yemek araçları için fiyatlar, ücretler, ekipman, POS cihazları ve online ön siparişin nasıl çalıştığı hakkında yanıtlar."
+  },
+  "comparison": {
+    "title": "Food truck sipariş sistemleri ({country}) | HatchGrab",
+    "titleNoCountry": "Food truck sipariş sistemleri karşılaştırması | HatchGrab",
+    "description": "{country} için food truck sipariş sistemlerinin fiyatları, ücretleri ve özellikleri; kaynaklarıyla ve her birinin kontrol edildiği tarihle.",
+    "descriptionNamed": "{country} için {vendor} dahil food truck sipariş sistemlerinin fiyatları, ücretleri ve özellikleri; kaynaklarıyla ve kontrol tarihleriyle."
+  },
+  "productInfo": {
+    "title": "HatchGrab ürün bilgileri ({country})",
+    "titleNoCountry": "HatchGrab ürün bilgileri",
+    "description": "HatchGrab, food truck’lar ve seyyar yemek işletmeleri için online sipariş ve mutfak yönetimi yazılımıdır. {country} için özellikler, paketler ve fiyatlar.",
+    "descriptionNoCountry": "HatchGrab, food truck’lar ve seyyar yemek işletmeleri için online sipariş ve mutfak yönetimi yazılımıdır. Özellikler, paketler ve fiyatlar."
+  },
+  "appDescription": "HatchGrab, food truck’lar ve seyyar yemek işletmeleri için geliştirilmiş online sipariş ve mutfak yönetimi yazılımıdır. Müşteriler önceden sipariş verir ve bir teslim alma saati seçer. Food truck, mutfak kapasitesini ve stoku kontrol eder; online ve yerinde siparişleri tek ekrandan yönetir.",
+  "productInfoLink": "HatchGrab ürün bilgileri: özellikler, fiyatlar ve şirket bilgileri"
+}

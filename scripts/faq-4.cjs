@@ -193,7 +193,11 @@ const navOf = html => (/<nav[\s\S]*?<\/nav>/.exec(String(html)) || [''])[0]
     const pairs = pairsOf(r.html), ld = faqLd(r.html)
     const heading = M.translatorFor(locale, 'landing')('faq.title')
     t(`/${seg}/faq: heading "${heading}" (landing.faq.title), ${pairs.length} questions`, r.html.includes(`<h1>${heading}</h1>`) && pairs.length === (seg === 'uk' ? 24 : 3))
-    t(`/${seg}/faq: title "${M.translatorFor(locale, 'landing')('faq.metaTitle')}" and its description (the new keys)`, r.meta.title.absolute === M.translatorFor(locale, 'landing')('faq.metaTitle') && r.meta.description === M.translatorFor(locale, 'landing')('faq.metaDescription'))
+    // ⚠️ RE-PINNED (seo-wording, 22 December 2026): the FAQ page's title and description now come from the seo namespace
+    // (lib/seo-meta.ts seoMeta('faq')): the description is seo.faq.description (descriptionNoDelivery where delivery is not offered);
+    // the title takes the country's name, which a harness bundle cannot format (INVALID_MESSAGE) — scripts/seo-wording.cjs proves it.
+    const SEO = M.translatorFor(locale, 'seo')
+    t(`/${seg}/faq: metadata from seoMeta('faq'); the description is seo.faq's (seo-wording)`, /seoMeta\('faq', /.test(read('app/(public)/(site)/faq/page.tsx')) && [SEO('faq.description'), SEO('faq.descriptionNoDelivery')].includes(r.meta.description), [r.meta.title?.absolute, r.meta.description])
     t(`/${seg}/faq: self-canonical`, r.meta.alternates.canonical === `https://www.hatchgrab.com/${seg}/faq`)
     t(`/${seg}/faq: FAQPage "<canonical>#faq", its questions and answers the visible text exactly`, !!ld && ld['@id'] === `https://www.hatchgrab.com/${seg}/faq#faq` && JSON.stringify(ld.mainEntity.map(e => ({ q: e.name, a: e.acceptedAnswer.text }))) === JSON.stringify(pairs))
     const langs = r.meta.alternates.languages

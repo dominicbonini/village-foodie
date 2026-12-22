@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: información de producto",
+  "intro": "HatchGrab es un software de pedidos online y gestión de cocina creado para food trucks y catering móvil.",
+  "company": "Empresa",
+  "website": "Sitio web",
+  "doesTitle": "Qué hace HatchGrab",
+  "does": {
+    "preorders": "Pedidos anticipados online desde el móvil del cliente, sin descargar ninguna app",
+    "collectionTimes": "Los clientes eligen una hora de recogida, y puedes limitar las horas ofrecidas a lo que la cocina puede preparar",
+    "stock": "Control de stock, con los productos marcados como agotados",
+    "kitchenScreenApps": "Pantalla de cocina con los pedidos online y en ventanilla juntos, en el navegador y en las apps para iPad y Android",
+    "kitchenScreenWeb": "Pantalla de cocina con los pedidos online y en ventanilla juntos, en el navegador",
+    "schedulePage": "Página de agenda que muestra dónde vende el food truck",
+    "allergens": "Información de alérgenos de cada plato",
+    "mealDeals": "Menús",
+    "privateEvents": "Eventos privados",
+    "delivery": "Pedidos a domicilio",
+    "ticketPrinting": "Impresión de comandas en las apps para iPad y Android",
+    "whatsapp": "Respuestas automáticas de WhatsApp",
+    "socialGraphics": "Imágenes de tu agenda para redes sociales"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Precios ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "sin cuota mensual",
+    "monthly": "{price} al mes",
+    "fee": "{fee} de comisión de HatchGrab en pedidos online",
+    "includedThen": "los primeros {included} en pedidos online incluidos cada mes, después {fee}",
+    "noFee": "sin comisión de HatchGrab en pedidos online"
+  },
+  "walkUpFree": "Los pedidos en ventanilla nunca pagan comisión de HatchGrab",
+  "cardFees": "Las comisiones por procesar los pagos con tarjeta de los pedidos online se cobran aparte",
+  "trial": "Prueba gratis, sin tarjeta",
+  "notTitle": "Qué no es HatchGrab",
+  "notTill": "No es un TPV ni un datáfono: funciona junto al datáfono que el food truck ya usa",
+  "notMarketplace": "No es una plataforma de reparto: los clientes piden directamente al food truck",
+  "pagesTitle": "Páginas oficiales",
+  "pages": {
+    "features": "Funciones y planes",
+    "faq": "Preguntas frecuentes",
+    "comparison": "Comparativa de sistemas de pedidos para food trucks"
+  },
+  "lastUpdated": "Última actualización: {date}"
+}

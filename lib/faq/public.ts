@@ -26,7 +26,9 @@ import 'server-only'
 import type { CountrySettings } from '@/lib/country-settings-types'
 import { listCountrySettingsCached } from '@/lib/country-settings'
 import { getPlanCatalog } from '@/lib/plans-server'
-import { countryPagePath } from '@/lib/marketing-country'
+import { countryPagePath, HATCHGRAB_ORIGIN } from '@/lib/marketing-country'
+import { answerLinks } from '@/lib/faq/links'
+import { comparisonPath } from '@/lib/comparison-path'   // seo-wording: {comparison.url}
 import { comparisonFlags } from '@/lib/comparison-flags'
 import { resolveItem, shownIn, type FaqWorld, type FaqCountry } from '@/lib/faq/live-values'
 import { checkItem } from '@/lib/faq/check'
@@ -102,6 +104,15 @@ export async function readPublished(strict: boolean): Promise<Published> {
   return value
 }
 
+/** seo-wording (22 December 2026): `{comparison.url}` — the country's comparison page, absolute, only while it is live. */
+// seo-wording: {comparison.url} — the country's comparison page while it is live (lib/comparison-path.ts, not lib/comparison-server:
+// that module's graph would reach every plain-tsc compile of this file — inbox-1, enquiries-backend-1).
+function liveComparisonUrl(settings: CountrySettings, f: { status: string } | undefined): string | null {
+  if (f?.status !== 'live') return null
+  const path = comparisonPath(settings.countryCode, settings.locale)
+  return path ? HATCHGRAB_ORIGIN + path : null
+}
+
 /** The switched-on countries and the plan catalogue — what the resolver and the check read (as Admin › FAQ's world). */
 async function world(): Promise<FaqWorld> {
   const [catalog, countries, flags, aliases] = await Promise.all([getPlanCatalog(), listCountrySettingsCached(), comparisonFlags(), mailAliasesOrNone()])
@@ -109,7 +120,7 @@ async function world(): Promise<FaqWorld> {
     catalog, aliases,
     countries: countries.filter(c => c.enabled).map(settings => {
       const f = flags.get(settings.countryCode)
-      return { settings, apps: !!f?.iosApp && !!f?.androidApp }
+      return { settings, apps: !!f?.iosApp && !!f?.androidApp, comparisonUrl: liveComparisonUrl(settings, f) }
     }),
   }
 }
@@ -167,7 +178,7 @@ async function strictFaqInputs(): Promise<{ countries: CountrySettings[]; rows: 
   const byCode = new Map(flags)
   const w: FaqWorld = {
     catalog, aliases,
-    countries: countries.filter(c => c.enabled).map(c => { const f = byCode.get(c.countryCode); return { settings: c, apps: !!f?.iosApp && !!f?.androidApp } }),
+    countries: countries.filter(c => c.enabled).map(c => { const f = byCode.get(c.countryCode); return { settings: c, apps: !!f?.iosApp && !!f?.androidApp, comparisonUrl: liveComparisonUrl(c, f) } }),
   }
   return { countries, rows, w }
 }
@@ -194,7 +205,9 @@ function resolveFaqPage(settings: CountrySettings, rows: Published, w: FaqWorld)
       const text = pick === 'english' ? item : { ...item, questionEn: pick.question ?? '', answerEn: pick.answer ?? '', answerSinglePlanEn: pick.answerSinglePlan }
       const r = resolveItem(text, w, country, locale)
       if (!r.shown || r.problems.length) { console.warn(`[faq] ${code}: "${item.questionEn}" (${item.id}) is left out — its ${locale} text does not resolve here`); continue }
-      items.push({ q: text.questionEn, a: r.text })
+      // seo-wording: a link in the answer ("[the comparison page]({comparison.url})") — the visible words in `a`, the pieces in `parts`.
+      const { plain, parts } = answerLinks(r.text)
+      items.push(parts ? { q: text.questionEn, a: plain, parts } : { q: text.questionEn, a: plain })
       newer(item.publishedAt); if (pick !== 'english') newer(pick.translatedAt)
     }
     if (!items.length) continue

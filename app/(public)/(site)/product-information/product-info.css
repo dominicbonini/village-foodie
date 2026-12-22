@@ -1,0 +1,12 @@
+/* app/(public)/(site)/product-information/product-info.css — seo-wording (22 December 2026, docs/seo-wording-report.md): THE PRODUCT
+   INFORMATION PAGE. The frame, .wrap, .band and the heading are /features' and /faq's own (landing.css .features-page); this file adds
+   only the page's headed lists, in landing.css's tokens. Imported by the page only. */
+.hg-landing .product-info { max-width: 46rem; margin-inline: auto; }
+.hg-landing .product-info .lede { max-width: 60ch; }
+.hg-landing .product-info h2 { font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--head); margin: 2.2rem 0 .7rem; letter-spacing: -.01em; }
+.hg-landing .product-info ul { list-style: disc; padding-inline-start: 1.25rem; display: grid; gap: .35rem; }
+.hg-landing .product-info li, .hg-landing .product-info dd, .hg-landing .product-info dt { color: var(--ink); line-height: 1.55; }
+.hg-landing .product-info dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; }
+.hg-landing .product-info dt { font-weight: 700; }
+.hg-landing .product-info a { color: var(--head); text-decoration: underline; text-underline-offset: 2px; }
+.hg-landing .product-info .updated { margin-top: 2.4rem; font-size: .85rem; color: var(--ink-soft); }

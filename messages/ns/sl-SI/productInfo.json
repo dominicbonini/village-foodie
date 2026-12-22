@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: informacije o izdelku",
+  "intro": "HatchGrab je programska oprema za spletno naročanje in upravljanje kuhinje, narejena za food trucke in mobilno gostinstvo.",
+  "company": "Podjetje",
+  "website": "Spletna stran",
+  "doesTitle": "Kaj HatchGrab omogoča",
+  "does": {
+    "preorders": "Spletna prednaročila s kupčevega telefona, brez nalaganja aplikacije",
+    "collectionTimes": "Kupci izberejo čas prevzema, ponujene čase pa lahko omejite na to, kar kuhinja zmore pripraviti",
+    "stock": "Spremljanje zaloge, z izdelki, označenimi kot razprodano",
+    "kitchenScreenApps": "Kuhinjski zaslon za spletna naročila in naročila na mestu skupaj, v spletnem brskalniku ter v aplikacijah za iPad in Android",
+    "kitchenScreenWeb": "Kuhinjski zaslon za spletna naročila in naročila na mestu skupaj, v spletnem brskalniku",
+    "schedulePage": "Stran z urnikom, ki kaže, kje food truck prodaja",
+    "allergens": "Podatki o alergenih za vsako jed",
+    "mealDeals": "Meniji po ugodni ceni",
+    "privateEvents": "Zasebni dogodki",
+    "delivery": "Naročila z dostavo",
+    "ticketPrinting": "Tiskanje kuhinjskih listkov v aplikacijah za iPad in Android",
+    "whatsapp": "Samodejni odgovori v WhatsAppu",
+    "socialGraphics": "Grafike z urnikom za družbena omrežja"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Cene ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "brez mesečne naročnine",
+    "monthly": "{price} na mesec",
+    "fee": "provizija HatchGrab {fee} na spletna naročila",
+    "includedThen": "spletna naročila do {included} na mesec vključena, nato {fee}",
+    "noFee": "brez provizije HatchGrab na spletna naročila"
+  },
+  "walkUpFree": "Za naročila na mestu se provizija HatchGrab nikoli ne zaračuna",
+  "cardFees": "Stroški obdelave kartičnih plačil za spletna naročila se zaračunajo ločeno",
+  "trial": "Brezplačni preizkus, kartica ni potrebna",
+  "notTitle": "Kaj HatchGrab ni",
+  "notTill": "Ni blagajna ali čitalnik kartic: deluje ob plačilnem terminalu, ki ga food truck že uporablja",
+  "notMarketplace": "Ni platforma za dostavo: kupci naročajo neposredno pri food trucku",
+  "pagesTitle": "Uradne strani",
+  "pages": {
+    "features": "Funkcije in paketi",
+    "faq": "Pogosta vprašanja",
+    "comparison": "Primerjava sistemov za naročanje za food trucke"
+  },
+  "lastUpdated": "Zadnja posodobitev: {date}"
+}

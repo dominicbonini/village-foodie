@@ -8063,5 +8063,83 @@
       "townOrCity": "Paese o città",
       "district": "Distretto"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Ordini online e preordini per food truck | HatchGrab",
+      "description": "Preordini online e click and collect per food truck e street food. Orari di ritiro, capacità della cucina e scorte in un unico posto. Provalo gratis."
+    },
+    "features": {
+      "title": "Funzioni e piani per food truck | HatchGrab {country}",
+      "titleNoCountry": "Funzioni e piani per food truck | HatchGrab",
+      "description": "Preordini, orari di ritiro, monitor cucina, scorte, allergeni, menu combo, consegna e stampa delle comande per food truck. Confronta tutti i piani.",
+      "descriptionNoDelivery": "Preordini, orari di ritiro, monitor cucina, scorte, allergeni, menu combo e stampa delle comande per food truck. Confronta tutti i piani."
+    },
+    "faq": {
+      "title": "FAQ sistema di ordini per food truck | HatchGrab {country}",
+      "titleNoCountry": "FAQ sistema di ordini per food truck | HatchGrab",
+      "description": "Risposte su prezzi, commissioni, attrezzatura, POS, consegna e come funzionano i preordini online per food truck e street food.",
+      "descriptionNoDelivery": "Risposte su prezzi, commissioni, attrezzatura, POS e come funzionano i preordini online per food truck e street food."
+    },
+    "comparison": {
+      "title": "Confronto sistemi di ordini food truck ({country}) | HatchGrab",
+      "titleNoCountry": "Confronto tra sistemi di ordini per food truck | HatchGrab",
+      "description": "Prezzi, commissioni e funzioni dei sistemi di ordini per food truck ({country}), con le fonti e la data di ogni verifica.",
+      "descriptionNamed": "Prezzi, commissioni e funzioni dei sistemi di ordini per food truck ({country}), tra cui {vendor}, con le fonti e la data di ogni verifica."
+    },
+    "productInfo": {
+      "title": "Informazioni sul prodotto HatchGrab ({country})",
+      "titleNoCountry": "Informazioni sul prodotto HatchGrab",
+      "description": "HatchGrab è un software di ordini online e gestione della cucina per food truck e ristorazione ambulante. Funzioni, piani e prezzi ({country}).",
+      "descriptionNoCountry": "HatchGrab è un software di ordini online e gestione della cucina pensato per food truck e ristorazione ambulante. Funzioni, piani e prezzi."
+    },
+    "appDescription": "HatchGrab è un software di ordini online e gestione della cucina pensato per food truck e ristorazione ambulante. I clienti ordinano in anticipo e scelgono un orario di ritiro. Il food truck controlla la capacità della cucina e le scorte, e gestisce gli ordini online e al banco da un unico schermo.",
+    "productInfoLink": "Informazioni sul prodotto HatchGrab: funzioni, prezzi e dati dell’azienda"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: informazioni sul prodotto",
+    "intro": "HatchGrab è un software di ordini online e gestione della cucina pensato per food truck e ristorazione ambulante.",
+    "company": "Azienda",
+    "website": "Sito web",
+    "doesTitle": "Cosa fa HatchGrab",
+    "does": {
+      "preorders": "Preordini online dal telefono del cliente, senza app da scaricare",
+      "collectionTimes": "I clienti scelgono un orario di ritiro, e puoi limitare gli orari proposti a quanto la cucina riesce a preparare",
+      "stock": "Gestione delle scorte, con gli articoli segnati come esauriti",
+      "kitchenScreenApps": "Monitor cucina con gli ordini online e al banco insieme, nel browser e nelle app per iPad e Android",
+      "kitchenScreenWeb": "Monitor cucina con gli ordini online e al banco insieme, nel browser",
+      "schedulePage": "Pagina del calendario che mostra dove si trova il food truck",
+      "allergens": "Informazioni sugli allergeni di ogni piatto",
+      "mealDeals": "Menu combo",
+      "privateEvents": "Eventi privati",
+      "delivery": "Ordini con consegna",
+      "ticketPrinting": "Stampa delle comande nelle app per iPad e Android",
+      "whatsapp": "Risposte automatiche WhatsApp",
+      "socialGraphics": "Grafiche del calendario per i social"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Prezzi ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "nessun canone mensile",
+      "monthly": "{price} al mese",
+      "fee": "{fee} di commissione HatchGrab sugli ordini online",
+      "includedThen": "i primi {included} di ordini online inclusi ogni mese, poi {fee}",
+      "noFee": "nessuna commissione HatchGrab sugli ordini online"
+    },
+    "walkUpFree": "Sugli ordini al banco non c’è mai una commissione HatchGrab",
+    "cardFees": "Le commissioni per i pagamenti con carta degli ordini online sono addebitate a parte",
+    "trial": "Prova gratuita, nessuna carta richiesta",
+    "notTitle": "Cosa non è HatchGrab",
+    "notTill": "Non è una cassa né un POS: funziona insieme al POS che il food truck usa già",
+    "notMarketplace": "Non è una piattaforma di consegne: i clienti ordinano direttamente dal food truck",
+    "pagesTitle": "Pagine ufficiali",
+    "pages": {
+      "features": "Funzioni e piani",
+      "faq": "Domande frequenti",
+      "comparison": "Sistemi di ordini per food truck a confronto"
+    },
+    "lastUpdated": "Ultimo aggiornamento: {date}"
   }
 }

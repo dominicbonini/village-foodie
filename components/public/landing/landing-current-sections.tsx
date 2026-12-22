@@ -34,10 +34,7 @@ import '@/lib/i18n/catalog/planPrompt'
 import { landingScreenshot } from '@/lib/landing-screens'
 import { resolveCountryAddress, type VisitorCountry } from '@/lib/visitor-country'
 import { marketingCountry } from '@/lib/marketing-meta'
-import { landingGraph } from '@/lib/structured-data'
-import { aboutPhotoUrl } from '@/lib/about-server'
-import { HATCHGRAB_ORIGIN, countryPagePath } from '@/lib/marketing-country'
-import { BRANDS } from '@/lib/brand'
+import { softwareGraph } from '@/lib/software-app-ld'   // seo-wording
 import { WHATSAPP_LIVE } from '@/lib/whatsapp-live'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/landing'
@@ -79,29 +76,13 @@ function TileIcon({ icon: Icon }: { icon: typeof Clock }) {
  *  block, moved out of the hero (release-17) so the landing keeps it whichever hero it shows: the `current` hero renders it in place,
  *  as before; with the NEW hero the landing renders it once at the top of the page (./landing-page.tsx). It draws nothing. */
 export function LandingJsonLd({ ctx }: { ctx: LandingContext }) {
-  const { visitor, seo, s, catalog, appFlags } = ctx
-  const t = translatorFor(s.locale, 'landing')
+  const { visitor, catalog, appFlags } = ctx
+  // seo-wording (22 December 2026): built by lib/software-app-ld.ts softwareGraph — the same graph as before, its description now the
+  // approved standard description (`seo.appDescription`); /features and /<country>/product-information render the same graph.
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(landingGraph({
-        countryCode: s.countryCode,
-        currency: s.currency,
-        pageUrl: HATCHGRAB_ORIGIN + (countryPagePath(s.countryCode, 'landing') ?? ''),
-        catalog,
-        founderImage: aboutPhotoUrl(),
-        pricesShown: s.enabled,
-        apps: { ios: appFlags.iosApp, android: appFlags.androidApp },
-        app: {
-          name: BRANDS.HATCHGRAB.name,
-          applicationCategory: 'BusinessApplication',
-          applicationSubCategory: t('jsonLd.subCategory'),
-          description: t('jsonLd.description', { country: seo.short }),
-          inLanguage: seo.lang,
-          countriesSupported: visitor.menu.options.map(o => o.code),
-          audience: { '@type': 'BusinessAudience', audienceType: t('jsonLd.audience') },
-        },
-      })) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareGraph({ visitor, catalog, apps: { ios: appFlags.iosApp, android: appFlags.androidApp } })) }}
     />
   )
 }

@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Online objednávkový systém pre food trucky | HatchGrab",
+    "description": "Online predobjednávky s vyzdvihnutím pre food trucky a street food. Časy vyzdvihnutia, kapacita kuchyne a zásoby na jednom mieste. Vyskúšajte zdarma."
+  },
+  "features": {
+    "title": "Funkcie a plány pre food trucky | HatchGrab {country}",
+    "titleNoCountry": "Funkcie a plány pre food trucky | HatchGrab",
+    "description": "Predobjednávky, časy vyzdvihnutia, kuchynská obrazovka, zásoby, alergény, menu, donáška a tlač bločkov pre food trucky. Porovnajte všetky plány.",
+    "descriptionNoDelivery": "Predobjednávky, časy vyzdvihnutia, kuchynská obrazovka, zásoby, alergény, menu a tlač bločkov pre food trucky. Porovnajte všetky plány."
+  },
+  "faq": {
+    "title": "Časté otázky k objednávkovému systému | HatchGrab {country}",
+    "titleNoCountry": "Časté otázky k objednávkovému systému | HatchGrab",
+    "description": "Odpovede o cenách, poplatkoch, vybavení, platobných termináloch, donáške a fungovaní online predobjednávok pre food trucky a street food.",
+    "descriptionNoDelivery": "Odpovede o cenách, poplatkoch, vybavení, platobných termináloch a fungovaní online predobjednávok pre food trucky a street food."
+  },
+  "comparison": {
+    "title": "Objednávkové systémy pre food truck ({country}) | HatchGrab",
+    "titleNoCountry": "Objednávkové systémy pre food truck: porovnanie | HatchGrab",
+    "description": "Porovnanie cien, poplatkov a funkcií objednávkových systémov pre food trucky ({country}), so zdrojmi a dátumom overenia pri každom z nich.",
+    "descriptionNamed": "Porovnanie cien, poplatkov a funkcií objednávkových systémov pre food trucky ({country}) vrátane {vendor}, so zdrojmi a dátumom overenia pri každom."
+  },
+  "productInfo": {
+    "title": "HatchGrab – informácie o produkte ({country})",
+    "titleNoCountry": "HatchGrab – informácie o produkte",
+    "description": "HatchGrab je softvér na online objednávky a riadenie kuchyne, vytvorený pre food trucky a mobilné občerstvenie. Funkcie, plány a ceny ({country}).",
+    "descriptionNoCountry": "HatchGrab je softvér na online objednávky a riadenie kuchyne, vytvorený pre food trucky a mobilné občerstvenie. Funkcie, plány a ceny."
+  },
+  "appDescription": "HatchGrab je softvér na online objednávky a riadenie kuchyne, vytvorený pre food trucky a mobilné občerstvenie. Zákazníci si objednajú vopred a vyberú si čas vyzdvihnutia. Food truck riadi kapacitu kuchyne a zásoby a vybavuje online objednávky aj objednávky na mieste z jednej obrazovky.",
+  "productInfoLink": "Informácie o produkte HatchGrab: funkcie, ceny a údaje o spoločnosti"
+}

@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "美食車網上落單及預先落單系統 | HatchGrab",
+    "description": "為美食車及流動餐飲而設的網上預先落單及自取服務。取餐時間、廚房容量及存貨，一站式管理。免費試用。"
+  },
+  "features": {
+    "title": "美食車落單系統功能及計劃 | HatchGrab {country}",
+    "titleNoCountry": "美食車落單系統功能及計劃 | HatchGrab",
+    "description": "為美食車而設：預先落單、取餐時間、廚房顯示屏、存貨、致敏原、套餐、送遞及打印廚房單。比較所有計劃。",
+    "descriptionNoDelivery": "為美食車而設：預先落單、取餐時間、廚房顯示屏、存貨、致敏原、套餐及打印廚房單。比較所有計劃。"
+  },
+  "faq": {
+    "title": "美食車落單系統常見問題 | HatchGrab {country}",
+    "titleNoCountry": "美食車落單系統常見問題 | HatchGrab",
+    "description": "為美食車及流動餐飲解答價格、收費、所需設備、信用卡機、送遞，以及網上預先落單如何運作等問題。",
+    "descriptionNoDelivery": "為美食車及流動餐飲解答價格、收費、所需設備、信用卡機，以及網上預先落單如何運作等問題。"
+  },
+  "comparison": {
+    "title": "美食車落單系統比較（{country}） | HatchGrab",
+    "titleNoCountry": "美食車落單系統比較 | HatchGrab",
+    "description": "比較 {country} 美食車落單系統的價格、收費及功能，附資料來源及每項的查核日期。",
+    "descriptionNamed": "比較 {country} 美食車落單系統（包括 {vendor}）的價格、收費及功能，附資料來源及每項的查核日期。"
+  },
+  "productInfo": {
+    "title": "HatchGrab 產品資料（{country}）",
+    "titleNoCountry": "HatchGrab 產品資料",
+    "description": "HatchGrab 是專為美食車及流動餐飲而設的網上落單及廚房管理軟件。{country} 的功能、計劃及價格一覽。",
+    "descriptionNoCountry": "HatchGrab 是專為美食車及流動餐飲而設的網上落單及廚房管理軟件。功能、計劃及價格一覽。"
+  },
+  "appDescription": "HatchGrab 是專為美食車及流動餐飲而設的網上落單及廚房管理軟件。客人可預先落單並自選取餐時間。美食車可控制廚房容量及存貨，並在同一個畫面處理網上及現場訂單。",
+  "productInfoLink": "HatchGrab 產品資料：功能、價格及公司資料"
+}

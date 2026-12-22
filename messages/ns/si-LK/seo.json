@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Food truck ඔන්ලයින් ඇණවුම් සහ pre-order පද්ධතිය | HatchGrab",
+    "description": "food truck සහ ජංගම කෑම වාහන සඳහා ඔන්ලයින් පූර්ව ඇණවුම් සහ ඇණවුම් කර ලබා ගැනීම. ලබා ගන්නා වේලාව, කුස්සියේ ධාරිතාව සහ තොග එකම තැනක. නොමිලේ උත්සාහ කරන්න."
+  },
+  "features": {
+    "title": "Food truck ඇණවුම් විශේෂාංග සහ පැකේජ | HatchGrab {country}",
+    "titleNoCountry": "Food truck ඇණවුම් විශේෂාංග සහ පැකේජ | HatchGrab",
+    "description": "food truck සඳහා පූර්ව ඇණවුම්, ලබා ගන්නා වේලාව, කුස්සියේ තිරය, තොග, ඇලර්ජි කාරක, සෙට් මෙනු, ඩිලිවරි සහ ටිකට්පත් මුද්‍රණය. සියලු පැකේජ සසඳන්න.",
+    "descriptionNoDelivery": "food truck සඳහා පූර්ව ඇණවුම්, ලබා ගන්නා වේලාව, කුස්සියේ තිරය, තොග, ඇලර්ජි කාරක, සෙට් මෙනු සහ ටිකට්පත් මුද්‍රණය. සියලු පැකේජ සසඳන්න."
+  },
+  "faq": {
+    "title": "Food truck ඇණවුම් පද්ධතිය FAQ | HatchGrab {country}",
+    "titleNoCountry": "Food truck ඇණවුම් පද්ධතිය FAQ | HatchGrab",
+    "description": "food truck සහ ජංගම කෑම වාහන සඳහා මිල, ගාස්තු, උපකරණ, කාඩ් යන්ත්‍ර, ඩිලිවරි සහ ඔන්ලයින් පූර්ව ඇණවුම් ක්‍රියා කරන ආකාරය ගැන පිළිතුරු.",
+    "descriptionNoDelivery": "food truck සහ ජංගම කෑම වාහන සඳහා මිල, ගාස්තු, උපකරණ, කාඩ් යන්ත්‍ර සහ ඔන්ලයින් පූර්ව ඇණවුම් ක්‍රියා කරන ආකාරය ගැන පිළිතුරු."
+  },
+  "comparison": {
+    "title": "Food truck ඇණවුම් පද්ධති සංසන්දනය ({country}) | HatchGrab",
+    "titleNoCountry": "Food truck ඇණවුම් පද්ධති සංසන්දනය | HatchGrab",
+    "description": "food truck ඇණවුම් පද්ධතිවල මිල, ගාස්තු සහ විශේෂාංග ({country}), මූලාශ්‍ර සහ එක් එක් පරීක්ෂා කළ දිනය සමඟ.",
+    "descriptionNamed": "{vendor} ඇතුළු food truck ඇණවුම් පද්ධතිවල මිල, ගාස්තු සහ විශේෂාංග ({country}), මූලාශ්‍ර සහ එක් එක් පරීක්ෂා කළ දිනය සමඟ."
+  },
+  "productInfo": {
+    "title": "HatchGrab නිෂ්පාදන තොරතුරු ({country})",
+    "titleNoCountry": "HatchGrab නිෂ්පාදන තොරතුරු",
+    "description": "HatchGrab යනු food truck සහ ජංගම කේටරින් සඳහා සැදූ ඔන්ලයින් ඇණවුම් සහ කුස්සි කළමනාකරණ මෘදුකාංගයකි. විශේෂාංග, පැකේජ සහ මිල ({country}).",
+    "descriptionNoCountry": "HatchGrab යනු food truck සහ ජංගම කේටරින් සඳහා සැදූ ඔන්ලයින් ඇණවුම් සහ කුස්සි කළමනාකරණ මෘදුකාංගයකි. විශේෂාංග, පැකේජ සහ මිල."
+  },
+  "appDescription": "HatchGrab යනු food truck සහ ජංගම කේටරින් සඳහා සැදූ ඔන්ලයින් ඇණවුම් සහ කුස්සි කළමනාකරණ මෘදුකාංගයකි. පාරිභෝගිකයන් කලින් ඇණවුම් කර ලබා ගන්නා වේලාව තෝරයි. Food truck එක කුස්සියේ ධාරිතාව සහ තොග පාලනය කරන අතර, ඔන්ලයින් සහ ස්ථානයේදී ඇණවුම් එකම තිරයකින් කළමනාකරණය කරයි.",
+  "productInfoLink": "HatchGrab නිෂ්පාදන තොරතුරු: විශේෂාංග, මිල සහ සමාගම් විස්තර"
+}

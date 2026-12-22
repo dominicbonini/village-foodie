@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab：產品資料",
+  "intro": "HatchGrab 是專為美食車及流動餐飲而設的網上落單及廚房管理軟件。",
+  "company": "公司",
+  "website": "網站",
+  "doesTitle": "HatchGrab 能做甚麼",
+  "does": {
+    "preorders": "客人用手機網上預先落單，毋須下載 App",
+    "collectionTimes": "客人自選取餐時間，你亦可將可選時間限制在廚房做得到的範圍內",
+    "stock": "存貨追蹤，並可將貨品設為售罄",
+    "kitchenScreenApps": "廚房顯示屏同時顯示網上及現場訂單，可在網頁瀏覽器及 iPad、Android App 使用",
+    "kitchenScreenWeb": "廚房顯示屏同時顯示網上及現場訂單，可在網頁瀏覽器使用",
+    "schedulePage": "出車時間表頁面，顯示美食車在哪裏開檔",
+    "allergens": "每款菜式的致敏原資料",
+    "mealDeals": "套餐優惠",
+    "privateEvents": "私人活動",
+    "delivery": "送遞訂單",
+    "ticketPrinting": "在 iPad 及 Android App 打印廚房單",
+    "whatsapp": "WhatsApp 自動回覆",
+    "socialGraphics": "社交媒體用的出車時間表圖片"
+  },
+  "withPlans": "{item}（{plans}）",
+  "pricesTitle": "價格（{country}）",
+  "price": {
+    "line": "{plan}：{terms}",
+    "join": "{a}，{b}",
+    "noMonthly": "無月費",
+    "monthly": "每月 {price}",
+    "fee": "網上訂單收取 {fee} HatchGrab 費用",
+    "includedThen": "每月首 {included} 網上訂單已包含在內，其後收取 {fee}",
+    "noFee": "網上訂單不收 HatchGrab 費用"
+  },
+  "walkUpFree": "現場訂單一律不收 HatchGrab 費用",
+  "cardFees": "網上訂單的信用卡手續費另計",
+  "trial": "免費試用，毋須信用卡",
+  "notTitle": "HatchGrab 不是甚麼",
+  "notTill": "不是收銀系統或信用卡機：可配合美食車現有的信用卡機使用",
+  "notMarketplace": "不是外賣平台：客人直接向美食車落單",
+  "pagesTitle": "官方網頁",
+  "pages": {
+    "features": "功能及計劃",
+    "faq": "常見問題",
+    "comparison": "美食車落單系統比較"
+  },
+  "lastUpdated": "最後更新：{date}"
+}

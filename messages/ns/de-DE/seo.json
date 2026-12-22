@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Foodtruck-Bestellsystem & Online-Vorbestellung | HatchGrab",
+    "description": "Online-Vorbestellung und Click & Collect für Foodtrucks und Imbisswagen. Abholzeiten, Küchenkapazität und Bestand an einem Ort. Jetzt kostenlos testen."
+  },
+  "features": {
+    "title": "Funktionen & Tarife für Foodtrucks | HatchGrab {country}",
+    "titleNoCountry": "Foodtruck-Bestellsystem: Funktionen & Tarife | HatchGrab",
+    "description": "Vorbestellung, Abholzeiten, Küchenmonitor, Bestand, Allergene, Menüs, Lieferung und Bondruck für Foodtrucks. Alle Tarife im Vergleich.",
+    "descriptionNoDelivery": "Vorbestellung, Abholzeiten, Küchenmonitor, Bestand, Allergene, Menüs und Bondruck für Foodtrucks. Alle Tarife im Vergleich."
+  },
+  "faq": {
+    "title": "FAQ zum Foodtruck-Bestellsystem | HatchGrab {country}",
+    "titleNoCountry": "FAQ zum Foodtruck-Bestellsystem | HatchGrab",
+    "description": "Antworten zu Preisen, Gebühren, Geräten, Kartenterminals, Lieferung und dazu, wie Online-Vorbestellungen für Foodtrucks und Imbisswagen funktionieren.",
+    "descriptionNoDelivery": "Antworten zu Preisen, Gebühren, Geräten, Kartenterminals und dazu, wie Online-Vorbestellungen für Foodtrucks und Imbisswagen funktionieren."
+  },
+  "comparison": {
+    "title": "Foodtruck-Bestellsysteme: Vergleich {country} | HatchGrab",
+    "titleNoCountry": "Foodtruck-Bestellsysteme im Vergleich | HatchGrab",
+    "description": "Preise, Gebühren und Funktionen von Foodtruck-Bestellsystemen ({country}), jeweils mit Quelle und Datum der Prüfung.",
+    "descriptionNamed": "Preise, Gebühren und Funktionen von Foodtruck-Bestellsystemen ({country}), darunter {vendor}, jeweils mit Quelle und Datum der Prüfung."
+  },
+  "productInfo": {
+    "title": "HatchGrab Produktinformationen ({country})",
+    "titleNoCountry": "HatchGrab Produktinformationen",
+    "description": "HatchGrab ist Online-Bestell- und Küchensoftware, entwickelt für Foodtrucks und mobile Caterer. Funktionen, Tarife und Preise ({country}).",
+    "descriptionNoCountry": "HatchGrab ist Online-Bestell- und Küchensoftware, entwickelt für Foodtrucks und mobile Caterer. Funktionen, Tarife und Preise."
+  },
+  "appDescription": "HatchGrab ist Software für Online-Bestellungen und Küchenmanagement, entwickelt für Foodtrucks und mobile Caterer. Kunden bestellen vorab und wählen eine Abholzeit. Der Foodtruck steuert Küchenkapazität und Bestand und wickelt Online-Bestellungen und Bestellungen vor Ort auf einem Bildschirm ab.",
+  "productInfoLink": "HatchGrab Produktinformationen: Funktionen, Preise und Angaben zum Unternehmen"
+}

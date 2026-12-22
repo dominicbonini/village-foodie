@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Food truck užsakymai internetu ir iš anksto | HatchGrab",
+    "description": "Išankstiniai užsakymai internetu ir atsiėmimas food truck ir gatvės maisto verslui. Atsiėmimo laikai, virtuvės pajėgumas ir atsargos vienoje vietoje."
+  },
+  "features": {
+    "title": "Food truck užsakymų funkcijos ir planai | HatchGrab {country}",
+    "titleNoCountry": "Food truck užsakymų funkcijos ir planai | HatchGrab",
+    "description": "Užsakymai iš anksto, atsiėmimo laikai, virtuvės ekranas, atsargos, alergenai, rinkiniai, pristatymas ir virtuvės kvitų spausdinimas. Palyginkite planus.",
+    "descriptionNoDelivery": "Užsakymai iš anksto, atsiėmimo laikai, virtuvės ekranas, atsargos, alergenai, rinkiniai ir virtuvės kvitų spausdinimas food truck. Palyginkite planus."
+  },
+  "faq": {
+    "title": "Food truck užsakymų sistema: DUK | HatchGrab {country}",
+    "titleNoCountry": "Food truck užsakymų sistema: DUK | HatchGrab",
+    "description": "Atsakymai apie kainas, mokesčius, įrangą, mokėjimo terminalus, pristatymą ir išankstinius užsakymus internetu food truck ir gatvės maisto verslui.",
+    "descriptionNoDelivery": "Atsakymai apie kainas, mokesčius, įrangą, mokėjimo terminalus ir tai, kaip veikia išankstiniai užsakymai internetu food truck ir gatvės maisto verslui."
+  },
+  "comparison": {
+    "title": "Food truck užsakymų sistemos ({country}) | HatchGrab",
+    "titleNoCountry": "Food truck užsakymų sistemų palyginimas | HatchGrab",
+    "description": "Food truck užsakymų sistemų kainos, mokesčiai ir funkcijos ({country}) su šaltiniais ir kiekvieno patikrinimo data.",
+    "descriptionNamed": "Food truck užsakymų sistemų, įskaitant {vendor}, kainos, mokesčiai ir funkcijos ({country}) su šaltiniais ir kiekvieno patikrinimo data."
+  },
+  "productInfo": {
+    "title": "HatchGrab produkto informacija ({country})",
+    "titleNoCountry": "HatchGrab produkto informacija",
+    "description": "HatchGrab – užsakymų internetu ir virtuvės valdymo programinė įranga food truck ir mobiliojo maitinimo verslui. Funkcijos, planai ir kainos ({country}).",
+    "descriptionNoCountry": "HatchGrab – užsakymų internetu ir virtuvės valdymo programinė įranga food truck ir mobiliojo maitinimo verslui. Funkcijos, planai ir kainos."
+  },
+  "appDescription": "HatchGrab – užsakymų internetu ir virtuvės valdymo programinė įranga, sukurta food truck ir mobiliojo maitinimo verslui. Klientai užsisako iš anksto ir pasirenka atsiėmimo laiką. Furgonas valdo virtuvės pajėgumą ir atsargas, o užsakymus internetu ir vietoje tvarko viename ekrane.",
+  "productInfoLink": "HatchGrab produkto informacija: funkcijos, kainos ir įmonės duomenys"
+}

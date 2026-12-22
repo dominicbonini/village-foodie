@@ -111,7 +111,9 @@ const sig = s => { const a = shape(parse(s, { ignoreTag: false })); return JSON.
   const meta = page.meta ?? {}
   const langs = meta.alternates?.languages ?? {}
   t('hreflang names every live comparison page — de-DE and it-IT — and nothing else', Object.keys(langs).sort().join() === 'de-DE,it-IT' && langs['it-IT'].endsWith(`/it/${fr.path.section}/${fr.path.slug}`) && langs['de-DE'].endsWith('/de/vergleich/foodtruck-bestellsystem'), langs)
-  t('…canonical is the page itself; the title and description are Italian', meta.alternates?.canonical?.endsWith(`/it/${fr.path.section}/${fr.path.slug}`) && meta.title?.absolute === fr.meta.title && meta.description === fr.meta.description, { c: meta.alternates?.canonical, title: meta.title })
+  // ⚠️ RE-PINNED (seo-wording, 22 December 2026, docs/seo-wording-report.md): the title and description now come from lib/seo-meta.ts
+  // (the `seo` namespace — Italian words proved by scripts/seo-wording.cjs; a harness bundle cannot format their {country}).
+  t('…canonical is the page itself; the title and description come from seoMeta (the seo namespace, Italian: seo-wording.cjs)', meta.alternates?.canonical?.endsWith(`/it/${fr.path.section}/${fr.path.slug}`) && /seoMeta\('comparison', /.test(fs.readFileSync(path.join(REPO, 'app/(public)/[country]/[section]/[slug]/page.tsx'), 'utf8')), { c: meta.alternates?.canonical, title: meta.title })
   const { NextRequest } = require(path.join(REPO, 'node_modules/next/server'))
   const twin = format => R.req({ status: 'admin', tables, enable: ['IT'] }, async () => (await R.M.twinGET(new NextRequest(`http://hatchgrab.localhost:3000/it/${FRP.section}/${FRP.slug}.${format}`, { headers: { host: 'hatchgrab.localhost:3000' } }), { params: Promise.resolve({ ...FRP, format }) })).text())
   const md = await twin('md'), js = JSON.parse(await twin('json'))

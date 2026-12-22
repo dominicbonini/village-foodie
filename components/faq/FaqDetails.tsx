@@ -12,7 +12,8 @@ export function FaqDetails({ items, className }: { items: FaqPair[]; className: 
       {items.map(f => (
         <details key={f.q} className={className}>
           <summary>{f.q}</summary>
-          <p>{f.a}</p>
+          {/* seo-wording (22 December 2026): an answer with a link (lib/faq/links.ts) draws its pieces; the text is `a` exactly. */}
+          <p>{f.parts ? f.parts.map((p, i) => (p.href ? <a key={i} href={p.href}>{p.text}</a> : <span key={i}>{p.text}</span>)) : f.a}</p>
         </details>
       ))}
     </>

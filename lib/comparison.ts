@@ -106,7 +106,10 @@ export function plansSentence(t: ComparisonT, plans: string): string {
 /** compare-suits-fix-2 (Dominic, 26 Nov 2026; docs/compare-suits-fix-2-report.md): the per-country words of "Which system suits whom?".
  *  fitOff hides the guide (every non-English country until a native speaker has checked its words); deliveryApps are named in the
  *  "Delivery apps" card (no rates anywhere); payMethodsMissing fills the online-payment line; collectWord is collection or pickup. */
-export interface CountryCopy { fitOff: boolean; deliveryApps: string[] | null; payMethodsMissing: string | null; collectWord: 'collection' | 'pickup' | null }
+export interface CountryCopy { fitOff: boolean; deliveryApps: string[] | null; payMethodsMissing: string | null; collectWord: 'collection' | 'pickup' | null
+  /** seo-wording (20261176): the competitor the page's meta description names ("…, including Hatches Up, …") — named only while it is a
+   *  column the public page shows. Optional: rows read before the column existed have none. */
+  metaVendorId?: string | null }
 
 /** compare-suits-fix-2: the guide as the page, its .md twin and the checklist use it — null when hidden (fit_off, or a non-English
  *  country with no row). Two lists, then the competitors' own "fits if …" lines (choose_when), then the "Delivery apps" card. No

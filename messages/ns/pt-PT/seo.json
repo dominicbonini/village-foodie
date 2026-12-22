@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Sistema de encomendas online para food trucks | HatchGrab",
+    "description": "Encomendas antecipadas e take away para food trucks e roulottes. Horas de levantamento, capacidade da cozinha e stock num só sítio. Experimente grátis."
+  },
+  "features": {
+    "title": "Food trucks: funcionalidades e planos | HatchGrab {country}",
+    "titleNoCountry": "Food trucks: funcionalidades e planos | HatchGrab",
+    "description": "Encomendas antecipadas, horas de levantamento, ecrã da cozinha, stock, alergénios, menus, entregas e impressão de talões para food trucks. Compare planos.",
+    "descriptionNoDelivery": "Encomendas antecipadas, horas de levantamento, ecrã da cozinha, stock, alergénios, menus e impressão de talões para food trucks. Compare os planos."
+  },
+  "faq": {
+    "title": "FAQ: encomendas para food trucks | HatchGrab {country}",
+    "titleNoCountry": "FAQ: encomendas online para food trucks | HatchGrab",
+    "description": "Respostas sobre preços, taxas, equipamento, terminais de pagamento, entregas e como funcionam as encomendas antecipadas online para food trucks.",
+    "descriptionNoDelivery": "Respostas sobre preços, taxas, equipamento, terminais de pagamento e como funcionam as encomendas antecipadas online para food trucks e roulottes."
+  },
+  "comparison": {
+    "title": "Comparativo: encomendas food truck ({country}) | HatchGrab",
+    "titleNoCountry": "Comparativo de sistemas para food trucks | HatchGrab",
+    "description": "Preços, taxas e funcionalidades dos sistemas de encomendas para food trucks ({country}), com as fontes e a data de cada verificação.",
+    "descriptionNamed": "Preços, taxas e funcionalidades dos sistemas de encomendas para food trucks ({country}), incluindo {vendor}, com as fontes e a data de cada verificação."
+  },
+  "productInfo": {
+    "title": "Informação sobre o produto HatchGrab ({country})",
+    "titleNoCountry": "Informação sobre o produto HatchGrab",
+    "description": "A HatchGrab é um software de encomendas online e gestão da cozinha para food trucks e restauração móvel. Funções, planos e preços ({country}).",
+    "descriptionNoCountry": "A HatchGrab é um software de encomendas online e gestão da cozinha criado para food trucks e restauração móvel. Funcionalidades, planos e preços."
+  },
+  "appDescription": "A HatchGrab é um software de encomendas online e gestão da cozinha criado para food trucks e restauração móvel. Os clientes encomendam com antecedência e escolhem uma hora de levantamento. O food truck controla a capacidade da cozinha e o stock, e gere as encomendas online e ao balcão num só ecrã.",
+  "productInfoLink": "Informação sobre o produto HatchGrab: funcionalidades, preços e dados da empresa"
+}

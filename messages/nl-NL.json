@@ -8063,5 +8063,83 @@
       "townOrCity": "Plaats",
       "district": "District"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Online bestelsysteem voor foodtrucks | HatchGrab",
+      "description": "Vooraf bestellen en click & collect voor foodtrucks en snackwagens. Afhaaltijden, keukencapaciteit en voorraad op één plek. Probeer het gratis."
+    },
+    "features": {
+      "title": "Foodtrucks: functies & abonnementen | HatchGrab {country}",
+      "titleNoCountry": "Foodtrucks: functies & abonnementen | HatchGrab",
+      "description": "Vooraf bestellen, afhaaltijden, keukenscherm, voorraad, allergenen, combideals, bezorging en bonnen printen voor foodtrucks. Vergelijk alle abonnementen.",
+      "descriptionNoDelivery": "Vooraf bestellen, afhaaltijden, keukenscherm, voorraad, allergenen, combideals en bonnen printen voor foodtrucks. Vergelijk alle abonnementen."
+    },
+    "faq": {
+      "title": "FAQ bestelsysteem voor foodtrucks | HatchGrab {country}",
+      "titleNoCountry": "FAQ bestelsysteem voor foodtrucks | HatchGrab",
+      "description": "Antwoorden over prijzen, kosten, apparatuur, pinapparaten, bezorging en hoe online vooraf bestellen werkt voor foodtrucks en snackwagens.",
+      "descriptionNoDelivery": "Antwoorden over prijzen, kosten, apparatuur, pinapparaten en hoe online vooraf bestellen werkt voor foodtrucks en snackwagens."
+    },
+    "comparison": {
+      "title": "Foodtruck-bestelsystemen vergeleken ({country}) | HatchGrab",
+      "titleNoCountry": "Bestelsystemen voor foodtrucks vergeleken | HatchGrab",
+      "description": "Prijzen, kosten en functies van bestelsystemen voor foodtrucks in {country}, met bronnen en de datum van elke controle.",
+      "descriptionNamed": "Prijzen, kosten en functies van bestelsystemen voor foodtrucks in {country}, waaronder {vendor}, met bronnen en de datum van elke controle."
+    },
+    "productInfo": {
+      "title": "HatchGrab productinformatie ({country})",
+      "titleNoCountry": "HatchGrab productinformatie",
+      "description": "HatchGrab is online bestel- en keukensoftware, gemaakt voor foodtrucks en mobiele cateraars. Functies, abonnementen en prijzen in {country}.",
+      "descriptionNoCountry": "HatchGrab is software voor online bestellen en keukenbeheer, gemaakt voor foodtrucks en mobiele cateraars. Functies, abonnementen en prijzen."
+    },
+    "appDescription": "HatchGrab is software voor online bestellen en keukenbeheer, gemaakt voor foodtrucks en mobiele cateraars. Klanten bestellen vooraf en kiezen een afhaaltijd. De truck regelt de keukencapaciteit en voorraad, en verwerkt online bestellingen en bestellingen aan de truck op één scherm.",
+    "productInfoLink": "HatchGrab productinformatie: functies, prijzen en bedrijfsgegevens"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: productinformatie",
+    "intro": "HatchGrab is software voor online bestellen en keukenbeheer, gemaakt voor foodtrucks en mobiele cateraars.",
+    "company": "Bedrijf",
+    "website": "Website",
+    "doesTitle": "Wat HatchGrab doet",
+    "does": {
+      "preorders": "Online vooraf bestellen via de telefoon van de klant, zonder app te downloaden",
+      "collectionTimes": "Klanten kiezen een afhaaltijd, en je kunt de aangeboden tijden beperken tot wat de keuken kan bereiden",
+      "stock": "Voorraad bijhouden, met artikelen die als uitverkocht worden gemarkeerd",
+      "kitchenScreenApps": "Keukenscherm voor online bestellingen en bestellingen aan de truck samen, in een webbrowser en in de iPad- en Android-apps",
+      "kitchenScreenWeb": "Keukenscherm voor online bestellingen en bestellingen aan de truck samen, in een webbrowser",
+      "schedulePage": "Planningspagina die laat zien waar de truck staat",
+      "allergens": "Allergeneninformatie per gerecht",
+      "mealDeals": "Combideals",
+      "privateEvents": "Privé-evenementen",
+      "delivery": "Bezorgbestellingen",
+      "ticketPrinting": "Keukenbonnen printen in de iPad- en Android-apps",
+      "whatsapp": "Automatische antwoorden via WhatsApp",
+      "socialGraphics": "Afbeeldingen van je planning voor social media"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Prijzen ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "geen maandbedrag",
+      "monthly": "{price} per maand",
+      "fee": "{fee} HatchGrab-kosten op online bestellingen",
+      "includedThen": "eerste {included} aan online bestellingen per maand inbegrepen, daarna {fee}",
+      "noFee": "geen HatchGrab-kosten op online bestellingen"
+    },
+    "walkUpFree": "Op bestellingen aan de truck rekent HatchGrab nooit kosten",
+    "cardFees": "Kosten voor kaartbetalingen bij online bestellingen worden apart in rekening gebracht",
+    "trial": "Gratis proefperiode, geen creditcard nodig",
+    "notTitle": "Wat HatchGrab niet is",
+    "notTill": "Geen kassasysteem of pinapparaat: het werkt naast het pinapparaat dat de truck al gebruikt",
+    "notMarketplace": "Geen bezorgplatform: klanten bestellen rechtstreeks bij de truck",
+    "pagesTitle": "Officiële pagina’s",
+    "pages": {
+      "features": "Functies en abonnementen",
+      "faq": "Veelgestelde vragen",
+      "comparison": "Bestelsystemen voor foodtrucks vergeleken"
+    },
+    "lastUpdated": "Laatst bijgewerkt: {date}"
   }
 }

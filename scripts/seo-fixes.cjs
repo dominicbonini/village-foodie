@@ -214,7 +214,7 @@ export function permanentRedirect(to) { const e = new Error('redirect'); e.to = 
       .map(m => ({ url: m[1], changeFrequency: m[2], priority: Number(m[3]) })).concat(/<lastmod>/.test(xml) ? [{ lastmod: true }] : [])
   })
   const urls = s => s.map(e => e.url)
-  t(`HatchGrab (US off): /uk, /uk/features, /privacy, /terms, /country-terms, /contact${AP.LANDED ? ', /about (about-page)' : ''}`, JSON.stringify(urls(smOff)) === JSON.stringify(['/uk', '/uk/features', '/privacy', '/terms', '/country-terms', '/contact', ...(AP.LANDED ? ['/about'] : [])].map(p => 'https://www.hatchgrab.com' + p)), urls(smOff))
+  t(`HatchGrab (US off): /uk, /uk/features, /uk/product-information (seo-wording), /privacy, /terms, /country-terms, /contact${AP.LANDED ? ', /about (about-page)' : ''}`, JSON.stringify(urls(smOff)) === JSON.stringify(['/uk', '/uk/features', '/uk/product-information', '/privacy', '/terms', '/country-terms', '/contact', ...(AP.LANDED ? ['/about'] : [])].map(p => 'https://www.hatchgrab.com' + p)), urls(smOff))
   t('US on: /us and /us/features join', urls(smOn).includes('https://www.hatchgrab.com/us') && urls(smOn).includes('https://www.hatchgrab.com/us/features'))
   const iso = d => (d instanceof Date ? d.toISOString() : d)
   const ukE = smOn.find(e => e.url.endsWith('/uk')), usE = smOn.find(e => e.url.endsWith('/us'))

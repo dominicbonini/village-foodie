@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: produktinformation",
+  "intro": "HatchGrab er software til onlinebestilling og køkkenstyring, bygget til foodtrucks og mobil catering.",
+  "company": "Virksomhed",
+  "website": "Hjemmeside",
+  "doesTitle": "Det gør HatchGrab",
+  "does": {
+    "preorders": "Forudbestilling online fra kundens telefon, uden en app, der skal downloades",
+    "collectionTimes": "Kunderne vælger en afhentningstid, og du kan begrænse de tider, der tilbydes, til det, køkkenet kan nå at lave",
+    "stock": "Lagerstyring, hvor varer markeres som udsolgt",
+    "kitchenScreenApps": "Køkkenskærm til bestillinger online og ved vognen samlet, i en webbrowser og i apps til iPad og Android",
+    "kitchenScreenWeb": "Køkkenskærm til bestillinger online og ved vognen samlet, i en webbrowser",
+    "schedulePage": "Kalenderside, der viser, hvor vognen holder",
+    "allergens": "Allergenoplysninger for hver ret",
+    "mealDeals": "Menuer",
+    "privateEvents": "Private arrangementer",
+    "delivery": "Leveringsbestillinger",
+    "ticketPrinting": "Udskrivning af køkkenbonner i apps til iPad og Android",
+    "whatsapp": "Automatiske svar på WhatsApp",
+    "socialGraphics": "Kalendergrafik til sociale medier"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Priser ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "intet månedsgebyr",
+    "monthly": "{price} om måneden",
+    "fee": "HatchGrab-gebyr på {fee} på onlinebestillinger",
+    "includedThen": "onlinebestillinger op til {included} om måneden er inkluderet, derefter {fee}",
+    "noFee": "intet HatchGrab-gebyr på onlinebestillinger"
+  },
+  "walkUpFree": "Bestillinger ved vognen har aldrig et HatchGrab-gebyr",
+  "cardFees": "Kortgebyrer for onlinebestillinger opkræves separat",
+  "trial": "Gratis prøveperiode, intet betalingskort nødvendigt",
+  "notTitle": "Det er HatchGrab ikke",
+  "notTill": "Ikke et kassesystem eller en kortlæser: det fungerer sammen med den kortterminal, vognen allerede bruger",
+  "notMarketplace": "Ikke en leveringsplatform: kunderne bestiller direkte fra vognen",
+  "pagesTitle": "Officielle sider",
+  "pages": {
+    "features": "Funktioner og abonnementer",
+    "faq": "Ofte stillede spørgsmål",
+    "comparison": "Bestillingssystemer til foodtrucks sammenlignet"
+  },
+  "lastUpdated": "Senest opdateret: {date}"
+}

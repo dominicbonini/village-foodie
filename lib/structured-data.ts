@@ -57,15 +57,16 @@ export function websiteLd() {
   return { '@type': 'WebSite', '@id': SITE_ID, name: BRANDS.HATCHGRAB.name, url: `${HATCHGRAB_ORIGIN}/`, publisher: { '@id': ORG_ID } }
 }
 
-/** An Offer per public plan priced in the country — monthly, in its currency. Empty unless `pricesShown`. */
-export function planOffersLd(catalog: PlanCatalog, countryCode: string, currency: string, pageUrl: string, pricesShown: boolean) {
+/** An Offer per public plan priced in the country — monthly, in its currency. Empty unless `pricesShown`.
+ *  seo-wording (22 December 2026): `offerUrl` — where the prices are shown; the landing's own "<page>#pricing" when omitted. */
+export function planOffersLd(catalog: PlanCatalog, countryCode: string, currency: string, pageUrl: string, pricesShown: boolean, offerUrl?: string) {
   if (!pricesShown) return []
   return offerPlans(catalog, countryCode).map(p => {
     const price = schemaPrice(p.monthlyMinor, currency)
     return {
       '@type': 'Offer',
       name: p.plan.name,
-      url: `${pageUrl}#pricing`,
+      url: offerUrl ?? `${pageUrl}#pricing`,
       price,
       priceCurrency: currency,
       priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: currency, unitCode: 'MON' },
@@ -81,7 +82,10 @@ export function operatingSystemsOf(apps: { ios: boolean; android: boolean }): st
 }
 
 /** An FAQ question and its answer, as the page shows them (components/faq/FaqDetails.tsx renders the same pairs). */
-export interface FaqPair { q: string; a: string }
+export interface FaqPair { q: string; a: string
+  /** seo-wording (22 December 2026): the answer in pieces when it carries a link (lib/faq/links.ts) — `a` is still the visible text
+   *  exactly, words only, and is what faqPageLd writes. */
+  parts?: { text: string; href?: string }[] | null }
 
 /** schema.org FAQPage: one Question per pair, its acceptedAnswer the visible answer's text. `id` is "<page URL>#faq". */
 export function faqPageLd(id: string, items: FaqPair[]) {
@@ -91,7 +95,9 @@ export function faqPageLd(id: string, items: FaqPair[]) {
   }
 }
 
-/** The landing page's whole graph. `app` is the SoftwareApplication's own fields (its words are the page's messages). */
+/** The landing page's whole graph. `app` is the SoftwareApplication's own fields (its words are the page's messages).
+ *  seo-wording (22 December 2026): the same graph on /features and /<country>/product-information (lib/software-app-ld.ts), with
+ *  `offerUrl` the page itself; the description is the approved standard description (`seo.appDescription`). No rating, no review. */
 export function landingGraph(opts: {
   countryCode: string
   currency: string
@@ -103,8 +109,10 @@ export function landingGraph(opts: {
   founderImage?: string | null
   /** faq-2-seo-geo-2 B3: the country's app flags (country_settings.ios_app_available / android_app_available). */
   apps: { ios: boolean; android: boolean }
+  /** seo-wording: the page that shows the prices (the Offers' url) — omitted on the landing ("<pageUrl>#pricing"). */
+  offerUrl?: string
 }) {
-  const offers = planOffersLd(opts.catalog, opts.countryCode, opts.currency, opts.pageUrl, opts.pricesShown)
+  const offers = planOffersLd(opts.catalog, opts.countryCode, opts.currency, opts.pageUrl, opts.pricesShown, opts.offerUrl)
   return {
     '@context': 'https://schema.org',
     '@graph': [

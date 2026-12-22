@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Aplikasi Order Online & Pre-Order Food Truck | HatchGrab",
+    "description": "Pre-order online dan pickup (ambil sendiri) untuk food truck dan kuliner keliling. Waktu ambil, kapasitas dapur, dan stok di satu tempat. Coba gratis."
+  },
+  "features": {
+    "title": "Fitur & Paket Sistem Order Food Truck | HatchGrab {country}",
+    "titleNoCountry": "Fitur & Paket Sistem Order Food Truck | HatchGrab",
+    "description": "Pre-order, waktu pengambilan, layar dapur, stok, alergen, promo bundel, pesan antar, dan cetak tiket dapur untuk food truck. Bandingkan semua paket.",
+    "descriptionNoDelivery": "Pre-order, waktu pengambilan, layar dapur, stok, alergen, promo bundel, dan cetak tiket dapur untuk food truck. Bandingkan semua paket."
+  },
+  "faq": {
+    "title": "FAQ Aplikasi Pemesanan Food Truck | HatchGrab {country}",
+    "titleNoCountry": "FAQ Aplikasi Pemesanan Food Truck | HatchGrab",
+    "description": "Jawaban soal harga, biaya, perangkat, mesin EDC, pesan antar, dan cara kerja pre-order online untuk food truck dan usaha kuliner keliling.",
+    "descriptionNoDelivery": "Jawaban soal harga, biaya, perangkat, mesin EDC, dan cara kerja pre-order online untuk food truck dan usaha kuliner keliling."
+  },
+  "comparison": {
+    "title": "Bandingkan Sistem Order Food Truck ({country}) | HatchGrab",
+    "titleNoCountry": "Bandingkan Sistem Order Food Truck | HatchGrab",
+    "description": "Harga, biaya, dan fitur aplikasi pemesanan food truck di {country}, lengkap dengan sumber dan tanggal pengecekan masing-masing.",
+    "descriptionNamed": "Harga, biaya, dan fitur aplikasi pemesanan food truck di {country}, termasuk {vendor}, lengkap dengan sumber dan tanggal pengecekan masing-masing."
+  },
+  "productInfo": {
+    "title": "Informasi produk HatchGrab ({country})",
+    "titleNoCountry": "Informasi produk HatchGrab",
+    "description": "HatchGrab adalah software pemesanan online dan manajemen dapur untuk food truck dan usaha kuliner keliling. Fitur, paket, dan harga untuk {country}.",
+    "descriptionNoCountry": "HatchGrab adalah software pemesanan online dan manajemen dapur untuk food truck dan usaha kuliner keliling. Fitur, paket, dan harga."
+  },
+  "appDescription": "HatchGrab adalah software pemesanan online dan manajemen dapur yang dibuat untuk food truck dan usaha kuliner keliling. Pelanggan memesan lebih dulu dan memilih waktu pengambilan. Truk mengatur kapasitas dapur dan stok, serta menjalankan pesanan online dan pesanan langsung di tempat dari satu layar.",
+  "productInfoLink": "Informasi produk HatchGrab: fitur, harga, dan detail perusahaan"
+}

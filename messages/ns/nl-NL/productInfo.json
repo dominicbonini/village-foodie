@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: productinformatie",
+  "intro": "HatchGrab is software voor online bestellen en keukenbeheer, gemaakt voor foodtrucks en mobiele cateraars.",
+  "company": "Bedrijf",
+  "website": "Website",
+  "doesTitle": "Wat HatchGrab doet",
+  "does": {
+    "preorders": "Online vooraf bestellen via de telefoon van de klant, zonder app te downloaden",
+    "collectionTimes": "Klanten kiezen een afhaaltijd, en je kunt de aangeboden tijden beperken tot wat de keuken kan bereiden",
+    "stock": "Voorraad bijhouden, met artikelen die als uitverkocht worden gemarkeerd",
+    "kitchenScreenApps": "Keukenscherm voor online bestellingen en bestellingen aan de truck samen, in een webbrowser en in de iPad- en Android-apps",
+    "kitchenScreenWeb": "Keukenscherm voor online bestellingen en bestellingen aan de truck samen, in een webbrowser",
+    "schedulePage": "Planningspagina die laat zien waar de truck staat",
+    "allergens": "Allergeneninformatie per gerecht",
+    "mealDeals": "Combideals",
+    "privateEvents": "Privé-evenementen",
+    "delivery": "Bezorgbestellingen",
+    "ticketPrinting": "Keukenbonnen printen in de iPad- en Android-apps",
+    "whatsapp": "Automatische antwoorden via WhatsApp",
+    "socialGraphics": "Afbeeldingen van je planning voor social media"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Prijzen ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "geen maandbedrag",
+    "monthly": "{price} per maand",
+    "fee": "{fee} HatchGrab-kosten op online bestellingen",
+    "includedThen": "eerste {included} aan online bestellingen per maand inbegrepen, daarna {fee}",
+    "noFee": "geen HatchGrab-kosten op online bestellingen"
+  },
+  "walkUpFree": "Op bestellingen aan de truck rekent HatchGrab nooit kosten",
+  "cardFees": "Kosten voor kaartbetalingen bij online bestellingen worden apart in rekening gebracht",
+  "trial": "Gratis proefperiode, geen creditcard nodig",
+  "notTitle": "Wat HatchGrab niet is",
+  "notTill": "Geen kassasysteem of pinapparaat: het werkt naast het pinapparaat dat de truck al gebruikt",
+  "notMarketplace": "Geen bezorgplatform: klanten bestellen rechtstreeks bij de truck",
+  "pagesTitle": "Officiële pagina’s",
+  "pages": {
+    "features": "Functies en abonnementen",
+    "faq": "Veelgestelde vragen",
+    "comparison": "Bestelsystemen voor foodtrucks vergeleken"
+  },
+  "lastUpdated": "Laatst bijgewerkt: {date}"
+}

@@ -175,7 +175,8 @@ async function identityViews(tag) {
   // ⚠️ RE-PINNED (faq-2): + translation.ts, source-hash.ts and translator.ts (the FAQ in every language) — the same grep covers them.
   // ⚠️ RE-PINNED (perf-1, 5 November 2026, docs/perf-1-report.md): + public-cache.ts, the public FAQ's reads in the marketing pages' tagged
   // shared cache (read only by public.ts, only during a marketing render) — the same grep above covers it (it names no plan).
-  t('eight files in lib/faq (faq-3: public.ts; faq-2: translation.ts, source-hash.ts, translator.ts; perf-1: public-cache.ts)', faqFiles.length === 8 && ['lib/faq/public.ts', 'lib/faq/translation.ts', 'lib/faq/source-hash.ts', 'lib/faq/translator.ts', 'lib/faq/public-cache.ts'].every(f => faqFiles.includes(f)), faqFiles)
+  // ⚠️ RE-PINNED (seo-wording, 22 December 2026): + lib/faq/links.ts (answer links), nine files.
+  t('nine files in lib/faq (faq-3: public.ts; faq-2: translation.ts, source-hash.ts, translator.ts; perf-1: public-cache.ts; seo-wording: links.ts)', faqFiles.length === 9 && ['lib/faq/links.ts', 'lib/faq/public.ts', 'lib/faq/translation.ts', 'lib/faq/source-hash.ts', 'lib/faq/translator.ts', 'lib/faq/public-cache.ts'].every(f => faqFiles.includes(f)), faqFiles)
 
   // ══ 4 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
   head('4 · Copy feedback for Claude')

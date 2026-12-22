@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "餐車線上點餐與預約點餐系統 | HatchGrab",
+    "description": "專為餐車與攤車打造的線上預約點餐、自取服務。取餐時間、廚房出餐量與庫存一次管理。免費試用。"
+  },
+  "features": {
+    "title": "餐車點餐系統功能與方案 | HatchGrab {country}",
+    "titleNoCountry": "餐車點餐系統功能與方案 | HatchGrab",
+    "description": "專為餐車打造：預約點餐、取餐時間、廚房顯示系統、庫存、過敏原、套餐、外送與廚房出單列印。比較所有方案。",
+    "descriptionNoDelivery": "專為餐車打造：預約點餐、取餐時間、廚房顯示系統、庫存、過敏原、套餐與廚房出單列印。比較所有方案。"
+  },
+  "faq": {
+    "title": "餐車點餐系統常見問題 | HatchGrab {country}",
+    "titleNoCountry": "餐車點餐系統常見問題 | HatchGrab",
+    "description": "為餐車與攤車業者解答價格、手續費、設備、刷卡機、外送，以及線上預約點餐如何運作等問題。",
+    "descriptionNoDelivery": "為餐車與攤車業者解答價格、手續費、設備、刷卡機，以及線上預約點餐如何運作等問題。"
+  },
+  "comparison": {
+    "title": "餐車點餐系統比較（{country}） | HatchGrab",
+    "titleNoCountry": "餐車點餐系統比較 | HatchGrab",
+    "description": "比較{country}餐車點餐系統的價格、手續費與功能，附資料來源與各項查證日期。",
+    "descriptionNamed": "比較{country}餐車點餐系統（包括 {vendor}）的價格、手續費與功能，附資料來源與各項查證日期。"
+  },
+  "productInfo": {
+    "title": "HatchGrab 產品資訊（{country}）",
+    "titleNoCountry": "HatchGrab 產品資訊",
+    "description": "HatchGrab 是專為餐車與外燴打造的線上點餐與廚房管理軟體。{country}的功能、方案與價格一覽。",
+    "descriptionNoCountry": "HatchGrab 是專為餐車與外燴打造的線上點餐與廚房管理軟體。功能、方案與價格一覽。"
+  },
+  "appDescription": "HatchGrab 是專為餐車與外燴打造的線上點餐與廚房管理軟體。顧客可提前點餐並選擇取餐時間。餐車可控制廚房出餐量與庫存，並在同一個畫面處理線上與現場點餐。",
+  "productInfoLink": "HatchGrab 產品資訊：功能、價格與公司資料"
+}

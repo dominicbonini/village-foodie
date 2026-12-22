@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: produkto informacija",
+  "intro": "HatchGrab – užsakymų internetu ir virtuvės valdymo programinė įranga, sukurta food truck ir mobiliojo maitinimo verslui.",
+  "company": "Įmonė",
+  "website": "Svetainė",
+  "doesTitle": "Ką daro HatchGrab",
+  "does": {
+    "preorders": "Išankstiniai užsakymai internetu iš kliento telefono, nereikia atsisiųsti programėlės",
+    "collectionTimes": "Klientai pasirenka atsiėmimo laiką, o jūs galite apriboti siūlomus laikus tuo, ką virtuvė spėja pagaminti",
+    "stock": "Atsargų sekimas, prekės pažymimos kaip išparduotos",
+    "kitchenScreenApps": "Virtuvės ekranas užsakymams internetu ir vietoje kartu, naršyklėje ir iPad bei Android programėlėse",
+    "kitchenScreenWeb": "Virtuvės ekranas užsakymams internetu ir vietoje kartu, naršyklėje",
+    "schedulePage": "Tvarkaraščio puslapis, rodantis, kur prekiauja furgonas",
+    "allergens": "Alergenų informacija apie kiekvieną patiekalą",
+    "mealDeals": "Rinkiniai",
+    "privateEvents": "Privatūs renginiai",
+    "delivery": "Pristatymo užsakymai",
+    "ticketPrinting": "Virtuvės kvitų spausdinimas iPad ir Android programėlėse",
+    "whatsapp": "WhatsApp automatiniai atsakymai",
+    "socialGraphics": "Tvarkaraščio grafika socialiniams tinklams"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Kainos ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "be mėnesinio mokesčio",
+    "monthly": "{price} per mėnesį",
+    "fee": "HatchGrab komisiniai {fee} už užsakymus internetu",
+    "includedThen": "užsakymai internetu iki {included} per mėnesį įskaičiuoti, vėliau {fee}",
+    "noFee": "be HatchGrab komisinių už užsakymus internetu"
+  },
+  "walkUpFree": "Už užsakymus vietoje HatchGrab komisinių niekada neima",
+  "cardFees": "Kortelių mokėjimų apdorojimo mokesčiai už užsakymus internetu imami atskirai",
+  "trial": "Nemokamas bandomasis laikotarpis, kortelės nereikia",
+  "notTitle": "Kuo HatchGrab nėra",
+  "notTill": "Ne kasos sistema ir ne kortelių skaitytuvas: veikia kartu su mokėjimo terminalu, kurį furgonas jau naudoja",
+  "notMarketplace": "Ne maisto pristatymo platforma: klientai užsisako tiesiai iš furgono",
+  "pagesTitle": "Oficialūs puslapiai",
+  "pages": {
+    "features": "Funkcijos ir planai",
+    "faq": "Dažniausiai užduodami klausimai",
+    "comparison": "Food truck užsakymų sistemų palyginimas"
+  },
+  "lastUpdated": "Paskutinį kartą atnaujinta: {date}"
+}

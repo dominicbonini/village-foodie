@@ -12,12 +12,13 @@
 //   • 🔴 NO hreflang IN THE SITEMAP. Each page declares its own set in its <head> (lib/marketing-meta.ts countryPageAlternates,
 //     lib/comparison-server.ts liveComparisonAlternates, components/legal/translated-legal.tsx legalLanguages) — ONE source, which
 //     Google accepts as fully as the sitemap form. The report says why the head and not the sitemap.
-// The URL list itself is unchanged: every live country's landing and /features, every FAQ page with content, every live comparison
+// The URL list itself is unchanged (seo-wording, 22 December 2026: + every live country's /product-information): every live country's landing and /features, every FAQ page with content, every live comparison
 // page, the legal pages and their translations, /contact and /about. /compare (noindex) and the router addresses (302s) stay out.
 import 'server-only'
 import { unstable_cache } from 'next/cache'
 import { HATCHGRAB_ORIGIN, MARKETING_COUNTRY, countryPagePath, routableCountries } from '@/lib/marketing-country'
 import { MARKETING_COPY_UPDATED } from '@/lib/marketing-meta'
+import { PRODUCT_INFO_UPDATED } from '@/lib/seo-meta'   // seo-wording
 import { PRIVACY_PATH, TERMS_PATH, COUNTRY_TERMS_PATH, PRIVACY_UPDATED, TERMS_UPDATED, COUNTRY_TERMS_UPDATED, legalUpdatedDate } from '@/lib/legal'
 import { ABOUT_PATH, ABOUT_UPDATED } from '@/lib/about'
 import { MARKETING_TAGS } from '@/lib/marketing-tags'
@@ -64,6 +65,28 @@ async function planDates(): Promise<{ shared: number | null; byCountry: Map<stri
   return { shared: shared.length ? Math.max(...shared) : null, byCountry }
 }
 
+/** seo-wording (22 December 2026): the plan dates as JSON, through Next's data cache (expired by the marketing tags) — for the
+ *  product information page's "Last updated", so its 210 built-ahead pages share one set of three reads instead of three each. */
+const cachedPlanDates = unstable_cache(async () => {
+  const d = await planDates()
+  return { shared: d.shared, byCountry: Object.fromEntries(d.byCountry) as Record<string, number> }
+}, ['seo-wording', 'plan-dates', DEPLOYMENT_KEY], { tags: [MARKETING_TAGS.countries, MARKETING_TAGS.plans], revalidate: false })
+// ⚠️ revalidate FALSE, not a day: a timer here would give every built-ahead product page a one-day ISR timer (Next takes the shortest),
+// which vercel-cost-1 took off the country pages. The tags expire it whenever plans, prices or countries change.
+
+/** seo-wording: when a country's product information page last changed — the latest of its words' date (PRODUCT_INFO_UPDATED), the
+ *  plans and plan features every country shows, the country's plan prices and its settings row (the sitemap's lastmod, the same rule). */
+export async function productInfoUpdatedAt(code: string, settingsUpdatedAt: string | null | undefined): Promise<Date> {
+  let d: { shared: number | null; byCountry: Record<string, number> }
+  try { d = await cachedPlanDates() } catch (e) {
+    if (!(e instanceof Error && /incrementalCache missing/.test(e.message))) throw e
+    const raw = await planDates()   // a harness: no data cache
+    d = { shared: raw.shared, byCountry: Object.fromEntries(raw.byCountry) }
+  }
+  const ts = [Date.parse(PRODUCT_INFO_UPDATED), d.shared, d.byCountry[code.toUpperCase()], settingsUpdatedAt ? Date.parse(settingsUpdatedAt) : null]
+  return new Date(Math.max(...ts.filter((t): t is number => typeof t === 'number' && Number.isFinite(t))))
+}
+
 /** Three of the lists the sitemap is built from. STRICT is the tagged shared cache (lib/marketing-cache.ts — each read throws on a failure).
  *  LOOSE is the same data through the ordinary readers, for a run outside Next's runtime (a harness: no data cache there). */
 interface SitemapReads {
@@ -94,14 +117,18 @@ async function buildHatchgrabSitemap(reads: SitemapReads = STRICT): Promise<Site
   if (!live.includes(MARKETING_COUNTRY)) live = [MARKETING_COUNTRY, ...live]   // GB's address never redirects
   const iso = (...ts: (number | null | undefined)[]) => new Date(Math.max(...ts.filter((t): t is number => typeof t === 'number' && Number.isFinite(t)))).toISOString()
   const copyAt = Date.parse(MARKETING_COPY_UPDATED)
+  const productCopyAt = Date.parse(PRODUCT_INFO_UPDATED)
 
   const countryPages = live.flatMap((code): SitemapEntry[] => {
     const settingsAt = rows.find(r => r.countryCode === code)?.updatedAt
     // lastmod as before (seo-fixes S5): the latest of the pages' copy date, the plan data they show and the country's settings row.
     const lastModified = iso(copyAt, dates.shared, dates.byCountry.get(code), settingsAt ? Date.parse(settingsAt) : null)
+    // seo-wording (22 December 2026): + the country's product information page — the same data, so the same rule, with its own words' date.
+    const productAt = iso(productCopyAt, dates.shared, dates.byCountry.get(code), settingsAt ? Date.parse(settingsAt) : null)
     return [
       { url: HATCHGRAB_ORIGIN + countryPagePath(code, 'landing'), lastModified, changeFrequency: 'weekly', priority: 1 },
       { url: HATCHGRAB_ORIGIN + countryPagePath(code, 'features'), lastModified, changeFrequency: 'monthly', priority: 0.8 },
+      { url: HATCHGRAB_ORIGIN + countryPagePath(code, 'product-information'), lastModified: productAt, changeFrequency: 'monthly', priority: 0.6 },
     ]
   })
   // faq-4: each country's FAQ page — ONLY where it has a question to show; lastmod = the newest publish or translation time it shows.

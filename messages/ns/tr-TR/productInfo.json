@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: ürün bilgileri",
+  "intro": "HatchGrab, food truck’lar ve seyyar yemek işletmeleri için geliştirilmiş online sipariş ve mutfak yönetimi yazılımıdır.",
+  "company": "Şirket",
+  "website": "Web sitesi",
+  "doesTitle": "HatchGrab ne yapar",
+  "does": {
+    "preorders": "Müşterinin telefonundan online ön sipariş, uygulama indirmeye gerek yok",
+    "collectionTimes": "Müşteriler teslim alma saatini seçer; sunulan saatleri mutfağın pişirebileceği kadarla sınırlayabilirsiniz",
+    "stock": "Stok takibi, biten ürünler tükendi olarak işaretlenir",
+    "kitchenScreenApps": "Online ve yerinde siparişler için tek mutfak ekranı; web tarayıcısında ve iPad ile Android uygulamalarında",
+    "kitchenScreenWeb": "Online ve yerinde siparişler için tek mutfak ekranı, web tarayıcısında",
+    "schedulePage": "Food truck’ın nerede satış yaptığını gösteren program sayfası",
+    "allergens": "Her yemek için alerjen bilgisi",
+    "mealDeals": "Menü kampanyaları",
+    "privateEvents": "Özel etkinlikler",
+    "delivery": "Teslimat siparişleri",
+    "ticketPrinting": "iPad ve Android uygulamalarında mutfak fişi yazdırma",
+    "whatsapp": "WhatsApp otomatik yanıtlar",
+    "socialGraphics": "Sosyal medya için program görselleri"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Fiyatlar ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "aylık ücret yok",
+    "monthly": "aylık {price}",
+    "fee": "online siparişlerde {fee} HatchGrab ücreti",
+    "includedThen": "her ay online siparişlerin ilk {included} tutarı dahil, sonrasında {fee}",
+    "noFee": "online siparişlerde HatchGrab ücreti yok"
+  },
+  "walkUpFree": "Yerinde siparişlerden hiçbir zaman HatchGrab ücreti alınmaz",
+  "cardFees": "Online siparişlerdeki kart işlem ücretleri ayrıca alınır",
+  "trial": "Ücretsiz deneme, kart gerekmez",
+  "notTitle": "HatchGrab ne değildir",
+  "notTill": "Yazarkasa veya kart okuyucu değildir: food truck’ın zaten kullandığı POS cihazıyla birlikte çalışır",
+  "notMarketplace": "Bir teslimat platformu değildir: müşteriler doğrudan food truck’tan sipariş verir",
+  "pagesTitle": "Resmi sayfalar",
+  "pages": {
+    "features": "Özellikler ve paketler",
+    "faq": "Sıkça sorulan sorular",
+    "comparison": "Food truck sipariş sistemleri karşılaştırması"
+  },
+  "lastUpdated": "Son güncelleme: {date}"
+}

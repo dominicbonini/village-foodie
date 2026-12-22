@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Sistem Pesanan Online & Pre-order Food Truck | HatchGrab",
+    "description": "Pre-order dalam talian dan pesan & ambil sendiri untuk food truck dan trak makanan. Masa ambil, kapasiti dapur dan stok di satu tempat. Cuba percuma."
+  },
+  "features": {
+    "title": "Ciri & Pelan Sistem Pesanan Food Truck | HatchGrab {country}",
+    "titleNoCountry": "Ciri & Pelan Sistem Pesanan Food Truck | HatchGrab",
+    "description": "Pra-pesanan, masa ambil, skrin dapur, stok, alergen, set kombo, penghantaran dan cetakan tiket untuk food truck. Bandingkan setiap pelan.",
+    "descriptionNoDelivery": "Pra-pesanan, masa ambil, skrin dapur, stok, alergen, set kombo dan cetakan tiket untuk food truck. Bandingkan setiap pelan."
+  },
+  "faq": {
+    "title": "Soalan Lazim Sistem Pesanan Food Truck | HatchGrab {country}",
+    "titleNoCountry": "Soalan Lazim Sistem Pesanan Food Truck | HatchGrab",
+    "description": "Jawapan tentang harga, yuran, peralatan, terminal kad, penghantaran dan cara pra-pesanan dalam talian berfungsi untuk food truck dan trak makanan.",
+    "descriptionNoDelivery": "Jawapan tentang harga, yuran, peralatan, terminal kad dan cara pra-pesanan dalam talian berfungsi untuk food truck dan trak makanan."
+  },
+  "comparison": {
+    "title": "Bandingkan Sistem Pesanan Food Truck ({country}) | HatchGrab",
+    "titleNoCountry": "Bandingkan Sistem Pesanan Food Truck | HatchGrab",
+    "description": "Harga, yuran dan ciri sistem pesanan food truck di {country}, dengan sumber dan tarikh setiap satu disemak.",
+    "descriptionNamed": "Harga, yuran dan ciri sistem pesanan food truck di {country}, termasuk {vendor}, dengan sumber dan tarikh setiap satu disemak."
+  },
+  "productInfo": {
+    "title": "Maklumat produk HatchGrab ({country})",
+    "titleNoCountry": "Maklumat produk HatchGrab",
+    "description": "HatchGrab ialah perisian pesanan dalam talian dan pengurusan dapur untuk food truck dan katering bergerak. Ciri, pelan dan harga untuk {country}.",
+    "descriptionNoCountry": "HatchGrab ialah perisian pesanan dalam talian dan pengurusan dapur untuk food truck dan katering bergerak. Ciri, pelan dan harga."
+  },
+  "appDescription": "HatchGrab ialah perisian pesanan dalam talian dan pengurusan dapur yang dibina untuk food truck dan katering bergerak. Pelanggan membuat pesanan awal dan memilih masa ambil. Trak mengawal kapasiti dapur dan stok, serta mengurus pesanan dalam talian dan walk-in dari satu skrin.",
+  "productInfoLink": "Maklumat produk HatchGrab: ciri, harga dan butiran syarikat"
+}

@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.4
+HatchGrab Engineering Reference Manual · V17.5
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.4**
+**Version 17.5**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.4, 21 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.5, 22 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -924,6 +924,15 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     the page's `.hg-landing h2` element rules must then be checked pixel for pixel. Dominic's call.~~
 102. **(V17.0) Harnesses that pin the old landing or the old frame** fail by design since release-17 — listed in
     docs/release-17-report.md §B.5. Re-pin them to the live arrangement (or `?s=hero:current,…` on the preview) when next touched.
+103. **(V17.5, seo-wording) Four approved FAQ entries are DRAFTS** because each repeats a question already published: "Can I limit how
+    many orders come in at once?" (…5002 ≈ …0012), "What happens if I lose signal?" (…5004 ≈ …0014), "Can I take delivery orders?"
+    (…5005 ≈ …de01), "Does HatchGrab show allergens?" (…5006 ≈ …0016). Dominic's call: publish beside the old ones, replace the old
+    ones, or keep the old ones (docs/seo-wording-report.md). Publish or archive in Admin › FAQ — no migration needed.
+104. **(V17.5) The product information page's own words:** when they change, move `PRODUCT_INFO_UPDATED` (lib/seo-meta.ts) — its
+    "Last updated" and sitemap lastmod never go below that date (prices and features move them by themselves).
+105. **(V17.5) The FAQ translator translates every published item into every enabled language**, whatever its `show_in` — so the
+    GB-only Hatches Up entry and the delivery-only entries are translated everywhere and shown only where their rule allows (a few
+    cents a run; nothing visible). Narrow it only if the cost matters.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1186,6 +1195,40 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.5 — 22 December 2026 — **SEO AND AI WORDING: APPROVED TITLES AND DESCRIPTIONS IN EVERY LANGUAGE (`seo` NAMESPACE); 12 NEW FAQ ENTRIES (9 PUBLISHED, 4 DRAFTS); /<country>/product-information FOR EVERY COUNTRY; SoftwareApplication + Organization + FAQPage JSON-LD (ON `batch-2`, NOT DEPLOYED; MIGRATION 20261176 RUN)**
+
+- **Source:** docs/seo-wording-report.md (Dominic's approved wording, ~/Downloads/hatchgrab-seo-wording.md; every fact in its §5
+  checked against code and live data first — changed wording listed in the report).
+- **Titles and descriptions (§48):** `lib/seo-meta.ts seoMeta(page, settings, { vendor })` for the landing, /features, /faq, the
+  comparison page and the product information page, from the **`seo` namespace** (en-GB approved; 54 language bases + en-US and es-MX
+  overrides written from local search terms, not word for word). `{country}` = the country's short name; a title of 60+ characters
+  falls back to `titleNoCountry`; the features/FAQ descriptions name delivery only where `deliveryOffered`; the comparison description
+  names a competitor only where `comparison_country_copy.meta_vendor_id` names a column the page shows (GB: Hatches Up). Titles ≤ 59,
+  descriptions ≤ 154 characters for every live country name (`scripts/seo-wording.cjs`). **The landing's visible page is unchanged**
+  — head only. The `landing.meta.*` keys are no longer read.
+- **FAQ (§ FAQ):** migration `20261176` (committed b52d0692, run): `faq_items.show_in` accepts **`country:<CC>`** (one country only;
+  `lib/faq/live-values.ts SHOW_IN_COUNTRY`, Admin › FAQ "Only in <country>"); 13 rows — 9 published, 4 drafts (Open items 103). An
+  answer may hold a `[words](https://www.hatchgrab.com/…)` link (`lib/faq/links.ts answerLinks`): the page shows a link, the FAQPage
+  JSON-LD the plain words. Token `{comparison.url}` = the country's live comparison page (an empty value hides the item).
+- **Product information page:** `app/(public)/(site)/product-information/page.tsx` (+ the `[country]` re-export), built ahead like
+  /features (`revalidate = false`, the marketing tags). Prices from `offerPlans` (the pricing cards' rows); each feature gated on
+  `plan_features` and its country gate (delivery, WhatsApp, apps); a feature only some plans have names them. Linked from /features and
+  /faq (`components/public/ProductInfoLink.tsx`), **not** the landing or the footer. In the sitemap (monthly, 0.6; lastmod = the
+  latest of its prices, features and `PRODUCT_INFO_UPDATED`) and /llms.txt. Routing: `MarketingPage`, `proxy.ts countryShaped`,
+  `ONE_SEGMENT_ROUTES`, `lib/visitor-country.ts`.
+- **Structured data:** `lib/software-app-ld.ts softwareGraph` — Organization (HatchGrab Ltd) + SoftwareApplication with the approved
+  short description (`seo.appDescription`) and the country's plans as Offers — on the landing, /features and the product page;
+  FAQPage on /faq equals the visible text. ⛔ No ratings, no review counts.
+- **Load:** every new page is static (no per-request database read); the plan dates behind the product page's lastmod are cached with
+  `revalidate: false` + the countries/plans tags.
+- **Harness:** `scripts/seo-wording.cjs` (new, listed); `_lp-seo-wording.cjs` names the 58 new keys the 5 unused bases lack (the
+  france set-aside). Re-pinned: seo-fixes, cwv-2, faq-1, faq-3, faq-4, compare-de-1, compare-languages-1.
+- **`comparisonPath` moved to `lib/comparison-path.ts`** (re-exported by `lib/comparison-server.ts`): the FAQ modules need only the
+  address, and importing comparison-server pulled its graph (a JSX component's type) into plain-tsc compiles (inbox-1, inbox-2,
+  enquiries-backend-1 failed to compile until it moved).
+- ⚠️ **Harness bundles cannot format a message that takes values** (`INVALID_MESSAGE` from the precompiled translator; seo-fixes
+  already met it): check such words from messages/*.json directly (scripts/seo-wording.cjs does) and on a built page.
 
 ## V17.4 — 21 December 2026 — **SITE ACCURACY AND INDEXING: hreflang KEYED BY EACH PAGE'S OWN COUNTRY; A STATIC SITEMAP (204 s → MILLISECONDS); NO "0% + 0" CARD FEE WHERE CUSTOMERS PAY AT THE TRUCK; THE TSE QUESTION ON GERMANY'S COMPARISON PAGE ONLY; DELIVERY ON THE COMPARISON PAGES FOLLOWS THE DELIVERY CHECK (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
 

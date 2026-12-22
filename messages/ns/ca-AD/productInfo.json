@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: informació de producte",
+  "intro": "HatchGrab és un programari de comandes en línia i gestió de cuina creat per a food trucks i càtering mòbil.",
+  "company": "Empresa",
+  "website": "Lloc web",
+  "doesTitle": "Què fa HatchGrab",
+  "does": {
+    "preorders": "Comandes anticipades en línia des del mòbil del client, sense haver de baixar cap app",
+    "collectionTimes": "Els clients trien una hora de recollida, i pots limitar les hores oferides al que la cuina pot preparar",
+    "stock": "Control de l’estoc, amb els productes marcats com a esgotats",
+    "kitchenScreenApps": "Pantalla de cuina amb les comandes en línia i presencials juntes, al navegador i a les apps per a iPad i Android",
+    "kitchenScreenWeb": "Pantalla de cuina amb les comandes en línia i presencials juntes, al navegador",
+    "schedulePage": "Pàgina del calendari que mostra on ven el food truck",
+    "allergens": "Informació d’al·lèrgens de cada plat",
+    "mealDeals": "Menús",
+    "privateEvents": "Esdeveniments privats",
+    "delivery": "Comandes a domicili",
+    "ticketPrinting": "Impressió de tiquets de cuina a les apps per a iPad i Android",
+    "whatsapp": "Respostes automàtiques de WhatsApp",
+    "socialGraphics": "Imatges del calendari per a les xarxes socials"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Preus ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "sense quota mensual",
+    "monthly": "{price} al mes",
+    "fee": "{fee} de comissió de HatchGrab en les comandes en línia",
+    "includedThen": "els primers {included} de comandes en línia inclosos cada mes, després {fee}",
+    "noFee": "sense comissió de HatchGrab en les comandes en línia"
+  },
+  "walkUpFree": "Les comandes presencials mai no paguen comissió de HatchGrab",
+  "cardFees": "Les comissions per processar els pagaments amb targeta de les comandes en línia es cobren a part",
+  "trial": "Prova gratuïta, no cal targeta",
+  "notTitle": "Què no és HatchGrab",
+  "notTill": "No és un TPV ni un datàfon: funciona amb el datàfon que el food truck ja fa servir",
+  "notMarketplace": "No és una plataforma de repartiment: els clients fan la comanda directament al food truck",
+  "pagesTitle": "Pàgines oficials",
+  "pages": {
+    "features": "Funcions i plans",
+    "faq": "Preguntes freqüents",
+    "comparison": "Sistemes de comandes per a food trucks comparats"
+  },
+  "lastUpdated": "Darrera actualització: {date}"
+}

@@ -72,7 +72,10 @@ const NEW = new Set(KEYS)
 // ⚠️ RE-PINNED (france-receipts-1, 24 November 2026, docs/france-receipts-1-report.md): the 5 unused bases also lack france-receipts-1's
 // 4 receipt words (scripts/_lp-france-receipts-1.cjs) — named here too, so every harness reading this set-aside allows exactly those.
 const RECEIPTS = require('./_lp-france-receipts-1.cjs').NEW_KEYS
-const ALL = new Set([...FV1.NEW_KEYS, ...KEYS, ...RECEIPTS])
+// ⚠️ RE-PINNED (seo-wording, 22 December 2026, docs/seo-wording-report.md): and seo-wording's `seo` + `productInfo` keys
+// (scripts/_lp-seo-wording.cjs), likewise not translated into the 5 unused bases.
+const SEO_WORDING = require('./_lp-seo-wording.cjs').NEW_KEYS
+const ALL = new Set([...FV1.NEW_KEYS, ...KEYS, ...RECEIPTS, ...SEO_WORDING])
 /** One key, one locale: france-vat-1's, france-records-1's or france-receipts-1's named set-aside? */
 const setAside = (locale, key) => FV1.UNUSED_BASES.includes(locale) && ALL.has(key)
 /** The base lacks EXACTLY france-vat-1's 24, france-records-1's 60 and france-receipts-1's 4 keys, nothing else. */

@@ -8063,5 +8063,83 @@
       "townOrCity": "Població o ciutat",
       "district": "Districte"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Sistema de comandes en línia per a food trucks | HatchGrab",
+      "description": "Comandes anticipades en línia i per recollir per a food trucks. Hores de recollida, capacitat de cuina i estoc en un sol lloc. Prova-ho gratis."
+    },
+    "features": {
+      "title": "Funcions i plans per a food trucks | HatchGrab {country}",
+      "titleNoCountry": "Funcions i plans per a food trucks | HatchGrab",
+      "description": "Comandes anticipades, hores de recollida, pantalla de cuina, estoc, al·lèrgens, menús, comandes a domicili i impressió de tiquets. Compara els plans.",
+      "descriptionNoDelivery": "Comandes anticipades, hores de recollida, pantalla de cuina, estoc, al·lèrgens, menús i impressió de tiquets per a food trucks. Compara els plans."
+    },
+    "faq": {
+      "title": "FAQ: comandes per a food trucks | HatchGrab {country}",
+      "titleNoCountry": "FAQ: comandes en línia per a food trucks | HatchGrab",
+      "description": "Respostes sobre preus, comissions, equips, datàfons, comandes a domicili i com funcionen les comandes anticipades en línia per a food trucks.",
+      "descriptionNoDelivery": "Respostes sobre preus, comissions, equips, datàfons i com funcionen les comandes anticipades en línia per a food trucks i street food."
+    },
+    "comparison": {
+      "title": "Sistemes per a food trucks comparats ({country}) | HatchGrab",
+      "titleNoCountry": "Comparativa de sistemes per a food trucks | HatchGrab",
+      "description": "Preus, comissions i funcions dels sistemes de comandes per a food trucks a {country}, amb les fonts i la data de cada comprovació.",
+      "descriptionNamed": "Preus, comissions i funcions dels sistemes de comandes per a food trucks a {country}, entre ells {vendor}, amb les fonts i la data de cada comprovació."
+    },
+    "productInfo": {
+      "title": "Informació de producte de HatchGrab ({country})",
+      "titleNoCountry": "Informació de producte de HatchGrab",
+      "description": "HatchGrab és un programari de comandes en línia i gestió de cuina creat per a food trucks i càtering mòbil. Funcions, plans i preus a {country}.",
+      "descriptionNoCountry": "HatchGrab és un programari de comandes en línia i gestió de cuina creat per a food trucks i càtering mòbil. Funcions, plans i preus."
+    },
+    "appDescription": "HatchGrab és un programari de comandes en línia i gestió de cuina creat per a food trucks i càtering mòbil. Els clients fan la comanda per endavant i trien una hora de recollida. El food truck controla la capacitat de la cuina i l’estoc, i gestiona les comandes en línia i presencials des d’una sola pantalla.",
+    "productInfoLink": "Informació de producte de HatchGrab: funcions, preus i dades de l’empresa"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: informació de producte",
+    "intro": "HatchGrab és un programari de comandes en línia i gestió de cuina creat per a food trucks i càtering mòbil.",
+    "company": "Empresa",
+    "website": "Lloc web",
+    "doesTitle": "Què fa HatchGrab",
+    "does": {
+      "preorders": "Comandes anticipades en línia des del mòbil del client, sense haver de baixar cap app",
+      "collectionTimes": "Els clients trien una hora de recollida, i pots limitar les hores oferides al que la cuina pot preparar",
+      "stock": "Control de l’estoc, amb els productes marcats com a esgotats",
+      "kitchenScreenApps": "Pantalla de cuina amb les comandes en línia i presencials juntes, al navegador i a les apps per a iPad i Android",
+      "kitchenScreenWeb": "Pantalla de cuina amb les comandes en línia i presencials juntes, al navegador",
+      "schedulePage": "Pàgina del calendari que mostra on ven el food truck",
+      "allergens": "Informació d’al·lèrgens de cada plat",
+      "mealDeals": "Menús",
+      "privateEvents": "Esdeveniments privats",
+      "delivery": "Comandes a domicili",
+      "ticketPrinting": "Impressió de tiquets de cuina a les apps per a iPad i Android",
+      "whatsapp": "Respostes automàtiques de WhatsApp",
+      "socialGraphics": "Imatges del calendari per a les xarxes socials"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Preus ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "sense quota mensual",
+      "monthly": "{price} al mes",
+      "fee": "{fee} de comissió de HatchGrab en les comandes en línia",
+      "includedThen": "els primers {included} de comandes en línia inclosos cada mes, després {fee}",
+      "noFee": "sense comissió de HatchGrab en les comandes en línia"
+    },
+    "walkUpFree": "Les comandes presencials mai no paguen comissió de HatchGrab",
+    "cardFees": "Les comissions per processar els pagaments amb targeta de les comandes en línia es cobren a part",
+    "trial": "Prova gratuïta, no cal targeta",
+    "notTitle": "Què no és HatchGrab",
+    "notTill": "No és un TPV ni un datàfon: funciona amb el datàfon que el food truck ja fa servir",
+    "notMarketplace": "No és una plataforma de repartiment: els clients fan la comanda directament al food truck",
+    "pagesTitle": "Pàgines oficials",
+    "pages": {
+      "features": "Funcions i plans",
+      "faq": "Preguntes freqüents",
+      "comparison": "Sistemes de comandes per a food trucks comparats"
+    },
+    "lastUpdated": "Darrera actualització: {date}"
   }
 }

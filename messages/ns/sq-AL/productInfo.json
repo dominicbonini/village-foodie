@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: informacion për produktin",
+  "intro": "HatchGrab është program për porosi online dhe menaxhim kuzhine, i krijuar për food truck dhe katering të lëvizshëm.",
+  "company": "Kompania",
+  "website": "Faqja e internetit",
+  "doesTitle": "Çfarë bën HatchGrab",
+  "does": {
+    "preorders": "Porosi paraprake online nga telefoni i klientit, pa shkarkuar aplikacion",
+    "collectionTimes": "Klientët zgjedhin orën e marrjes, dhe ju mund t’i kufizoni oraret e ofruara sipas asaj që kuzhina arrin të gatuajë",
+    "stock": "Ndjekja e stokut, me artikujt e shënuar si të mbaruar",
+    "kitchenScreenApps": "Ekran kuzhine për porositë online dhe porositë në vend së bashku, në shfletues interneti dhe në aplikacionet për iPad dhe Android",
+    "kitchenScreenWeb": "Ekran kuzhine për porositë online dhe porositë në vend së bashku, në shfletues interneti",
+    "schedulePage": "Faqja e orarit që tregon ku shet food truck-u",
+    "allergens": "Informacion për alergjenët për çdo pjatë",
+    "mealDeals": "Menu kombo",
+    "privateEvents": "Evente private",
+    "delivery": "Porosi me dorëzim",
+    "ticketPrinting": "Printimi i tiketave të kuzhinës në aplikacionet për iPad dhe Android",
+    "whatsapp": "Përgjigje automatike në WhatsApp",
+    "socialGraphics": "Grafika të orarit për rrjetet sociale"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Çmimet ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "pa tarifë mujore",
+    "monthly": "{price} në muaj",
+    "fee": "tarifë HatchGrab prej {fee} për porositë online",
+    "includedThen": "porositë online deri në {included} në muaj të përfshira, pastaj {fee}",
+    "noFee": "pa tarifë HatchGrab për porositë online"
+  },
+  "walkUpFree": "Porositë në vend nuk kanë kurrë tarifë HatchGrab",
+  "cardFees": "Tarifat e përpunimit të pagesave me kartë për porositë online faturohen veçmas",
+  "trial": "Provë falas, nuk nevojitet kartë",
+  "notTitle": "Çfarë nuk është HatchGrab",
+  "notTill": "Nuk është arkë apo lexues kartash: punon krahas terminalit POS që food truck-u përdor tashmë",
+  "notMarketplace": "Nuk është platformë dorëzimi: klientët porosisin drejtpërdrejt te food truck-u",
+  "pagesTitle": "Faqet zyrtare",
+  "pages": {
+    "features": "Funksionet dhe paketat",
+    "faq": "Pyetje të shpeshta",
+    "comparison": "Krahasimi i sistemeve të porosive për food truck"
+  },
+  "lastUpdated": "Përditësuar së fundi: {date}"
+}

@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Fudtraklar uchun onlayn buyurtma tizimi | HatchGrab",
+    "description": "Fudtraklar va koʻcha taomlari uchun onlayn oldindan buyurtma va olib ketish. Olib ketish vaqti, oshxona quvvati va zaxira bir joyda. Bepul sinab koʻring."
+  },
+  "features": {
+    "title": "Fudtrak: imkoniyatlar va tariflar | HatchGrab {country}",
+    "titleNoCountry": "Fudtraklar uchun imkoniyatlar va tariflar | HatchGrab",
+    "description": "Fudtrak uchun oldindan buyurtma, olib ketish vaqti, oshxona ekrani, zaxira, allergenlar, kombolar, yetkazib berish, chek chop etish. Tariflarni qiyoslang.",
+    "descriptionNoDelivery": "Fudtrak uchun oldindan buyurtma, olib ketish vaqti, oshxona ekrani, zaxira, allergenlar, kombolar va chek chop etish. Barcha tariflarni solishtiring."
+  },
+  "faq": {
+    "title": "Fudtrak buyurtmalari: savol-javob | HatchGrab {country}",
+    "titleNoCountry": "Fudtrak buyurtmalari: savol-javob | HatchGrab",
+    "description": "Fudtraklar va koʻcha taomlari uchun narxlar, komissiyalar, uskunalar, toʻlov terminallari, yetkazib berish va onlayn oldindan buyurtma haqida javoblar.",
+    "descriptionNoDelivery": "Fudtraklar va koʻcha taomlari uchun narxlar, komissiyalar, uskunalar, toʻlov terminallari va onlayn oldindan buyurtma qanday ishlashi haqida javoblar."
+  },
+  "comparison": {
+    "title": "Fudtrak buyurtma tizimlari ({country}) | HatchGrab",
+    "titleNoCountry": "Fudtrak buyurtma tizimlarini solishtirish | HatchGrab",
+    "description": "Fudtrak buyurtma tizimlarining narxlari, komissiyalari va imkoniyatlari ({country}), manbalari va har biri tekshirilgan sana bilan.",
+    "descriptionNamed": "Fudtrak buyurtma tizimlari ({country}), jumladan {vendor}: narxlar, komissiyalar va imkoniyatlar, manbalari va tekshirilgan sanasi bilan."
+  },
+  "productInfo": {
+    "title": "HatchGrab mahsuloti haqida maʼlumot ({country})",
+    "titleNoCountry": "HatchGrab mahsuloti haqida maʼlumot",
+    "description": "HatchGrab — fudtraklar va koʻchma keytering uchun onlayn buyurtma va oshxonani boshqarish dasturi. Imkoniyatlar, tariflar va narxlar ({country}).",
+    "descriptionNoCountry": "HatchGrab — fudtraklar va koʻchma keytering uchun onlayn buyurtma va oshxonani boshqarish dasturi. Imkoniyatlar, tariflar va narxlar."
+  },
+  "appDescription": "HatchGrab — fudtraklar va koʻchma keytering uchun yaratilgan onlayn buyurtma va oshxonani boshqarish dasturi. Mijozlar oldindan buyurtma berib, olib ketish vaqtini tanlaydi. Fudtrak oshxona quvvati va zaxirani nazorat qiladi hamda onlayn va oyna oldida berilgan buyurtmalarni bitta ekrandan boshqaradi.",
+  "productInfoLink": "HatchGrab mahsuloti haqida maʼlumot: imkoniyatlar, narxlar va kompaniya maʼlumotlari"
+}

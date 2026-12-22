@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: informații despre produs",
+  "intro": "HatchGrab este un software de comenzi online și de gestionare a bucătăriei creat pentru food truck-uri și catering mobil.",
+  "company": "Companie",
+  "website": "Site web",
+  "doesTitle": "Ce face HatchGrab",
+  "does": {
+    "preorders": "Precomenzi online de pe telefonul clientului, fără nicio aplicație de descărcat",
+    "collectionTimes": "Clienții aleg o oră de ridicare, iar dumneavoastră puteți limita orele oferite la ce poate găti bucătăria",
+    "stock": "Urmărirea stocului, cu produsele marcate ca epuizate",
+    "kitchenScreenApps": "Ecran de bucătărie pentru comenzile online și cele de la fața locului împreună, în browser și în aplicațiile pentru iPad și Android",
+    "kitchenScreenWeb": "Ecran de bucătărie pentru comenzile online și cele de la fața locului împreună, în browser",
+    "schedulePage": "Pagină cu programul, care arată unde vinde food truck-ul",
+    "allergens": "Informații despre alergeni pentru fiecare preparat",
+    "mealDeals": "Combo-uri",
+    "privateEvents": "Evenimente private",
+    "delivery": "Comenzi cu livrare",
+    "ticketPrinting": "Tipărirea bonurilor de bucătărie în aplicațiile pentru iPad și Android",
+    "whatsapp": "Răspunsuri automate pe WhatsApp",
+    "socialGraphics": "Imagini cu programul pentru rețelele sociale"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Prețuri ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "fără abonament lunar",
+    "monthly": "{price} pe lună",
+    "fee": "comision HatchGrab de {fee} la comenzile online",
+    "includedThen": "comenzi online în valoare de {included} incluse lunar, apoi {fee}",
+    "noFee": "fără comision HatchGrab la comenzile online"
+  },
+  "walkUpFree": "Comenzile la fața locului nu au niciodată comision HatchGrab",
+  "cardFees": "Comisioanele de procesare a plăților cu cardul pentru comenzile online se taxează separat",
+  "trial": "Perioadă de probă gratuită, fără card",
+  "notTitle": "Ce nu este HatchGrab",
+  "notTill": "Nu este casă de marcat sau terminal de plată: funcționează alături de terminalul de plată pe care food truck-ul îl folosește deja",
+  "notMarketplace": "Nu este o platformă de livrare: clienții comandă direct de la food truck",
+  "pagesTitle": "Pagini oficiale",
+  "pages": {
+    "features": "Funcții și planuri",
+    "faq": "Întrebări frecvente",
+    "comparison": "Sisteme de comenzi pentru food truck-uri comparate"
+  },
+  "lastUpdated": "Ultima actualizare: {date}"
+}

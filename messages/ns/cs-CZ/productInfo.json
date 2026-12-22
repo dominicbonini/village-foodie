@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: informace o produktu",
+  "intro": "HatchGrab je software pro online objednávky a řízení kuchyně, vytvořený pro food trucky a mobilní catering.",
+  "company": "Společnost",
+  "website": "Web",
+  "doesTitle": "Co HatchGrab umí",
+  "does": {
+    "preorders": "Online předobjednávky z telefonu zákazníka, bez stahování aplikace",
+    "collectionTimes": "Zákazníci si vyberou čas vyzvednutí a nabízené časy můžete omezit na to, co kuchyně stihne připravit",
+    "stock": "Sledování zásob s označením vyprodaných položek",
+    "kitchenScreenApps": "Kuchyňská obrazovka pro online objednávky i objednávky na místě dohromady, ve webovém prohlížeči a v aplikacích pro iPad a Android",
+    "kitchenScreenWeb": "Kuchyňská obrazovka pro online objednávky i objednávky na místě dohromady, ve webovém prohlížeči",
+    "schedulePage": "Stránka s rozpisem, kde food truck prodává",
+    "allergens": "Informace o alergenech u každého jídla",
+    "mealDeals": "Zvýhodněná menu",
+    "privateEvents": "Soukromé akce",
+    "delivery": "Objednávky s doručením",
+    "ticketPrinting": "Tisk kuchyňských lístků v aplikacích pro iPad a Android",
+    "whatsapp": "Automatické odpovědi na WhatsAppu",
+    "socialGraphics": "Grafika s rozpisem pro sociální sítě"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Ceny ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "bez měsíčního poplatku",
+    "monthly": "{price} měsíčně",
+    "fee": "poplatek HatchGrab {fee} z online objednávek",
+    "includedThen": "online objednávky do {included} měsíčně v ceně, poté {fee}",
+    "noFee": "bez poplatku HatchGrab z online objednávek"
+  },
+  "walkUpFree": "Z objednávek na místě se poplatek HatchGrab nikdy neplatí",
+  "cardFees": "Poplatky za zpracování karetních plateb u online objednávek se účtují zvlášť",
+  "trial": "Zkušební období zdarma, bez platební karty",
+  "notTitle": "Co HatchGrab není",
+  "notTill": "Není to pokladní systém ani čtečka karet: funguje vedle platebního terminálu, který food truck už používá",
+  "notMarketplace": "Není to rozvozová platforma: zákazníci objednávají přímo u food trucku",
+  "pagesTitle": "Oficiální stránky",
+  "pages": {
+    "features": "Funkce a tarify",
+    "faq": "Časté dotazy",
+    "comparison": "Srovnání objednávkových systémů pro food trucky"
+  },
+  "lastUpdated": "Naposledy aktualizováno: {date}"
+}

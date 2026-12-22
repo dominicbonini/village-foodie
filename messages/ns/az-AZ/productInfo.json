@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: məhsul məlumatı",
+  "intro": "HatchGrab food truck və səyyar ketrinq üçün hazırlanmış onlayn sifariş və mətbəx idarəetmə proqramıdır.",
+  "company": "Şirkət",
+  "website": "Veb-sayt",
+  "doesTitle": "HatchGrab nə edir",
+  "does": {
+    "preorders": "Müştərinin telefonundan onlayn əvvəlcədən sifariş, tətbiq yükləməyə ehtiyac yoxdur",
+    "collectionTimes": "Müştərilər götürmə vaxtını seçir, siz isə təklif olunan vaxtları mətbəxin hazırlaya biləcəyi qədərlə məhdudlaşdıra bilərsiniz",
+    "stock": "Stokun izlənməsi, bitmiş məhsullar “satılıb qurtarıb” kimi qeyd olunur",
+    "kitchenScreenApps": "Onlayn və yerində sifarişlər üçün ortaq mətbəx ekranı — veb-brauzerdə, həmçinin iPad və Android tətbiqlərində",
+    "kitchenScreenWeb": "Onlayn və yerində sifarişlər üçün ortaq mətbəx ekranı — veb-brauzerdə",
+    "schedulePage": "Food truck-ın harada satış etdiyini göstərən cədvəl səhifəsi",
+    "allergens": "Hər yemək üçün allergen məlumatı",
+    "mealDeals": "Kombo menyular",
+    "privateEvents": "Özəl tədbirlər",
+    "delivery": "Çatdırılma sifarişləri",
+    "ticketPrinting": "iPad və Android tətbiqlərində mətbəx çeklərinin çapı",
+    "whatsapp": "WhatsApp-da avtomatik cavablar",
+    "socialGraphics": "Sosial media üçün cədvəl qrafikaları"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Qiymətlər ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "aylıq ödəniş yoxdur",
+    "monthly": "ayda {price}",
+    "fee": "onlayn sifarişlərdə {fee} HatchGrab haqqı",
+    "includedThen": "hər ay onlayn sifarişlərin ilk {included} məbləği daxildir, sonra {fee}",
+    "noFee": "onlayn sifarişlərdə HatchGrab haqqı yoxdur"
+  },
+  "walkUpFree": "Yerində sifarişlərdən heç vaxt HatchGrab haqqı tutulmur",
+  "cardFees": "Onlayn sifarişlər üzrə kart emalı haqları ayrıca tutulur",
+  "trial": "Pulsuz sınaq, kart lazım deyil",
+  "notTitle": "HatchGrab nə deyil",
+  "notTill": "Kassa və ya kart oxuyucu deyil: food truck-ın artıq istifadə etdiyi POS-terminalla birlikdə işləyir",
+  "notMarketplace": "Çatdırılma platforması deyil: müştərilər birbaşa food truck-dan sifariş verir",
+  "pagesTitle": "Rəsmi səhifələr",
+  "pages": {
+    "features": "Funksiyalar və planlar",
+    "faq": "Tez-tez verilən suallar",
+    "comparison": "Food truck sifariş sistemlərinin müqayisəsi"
+  },
+  "lastUpdated": "Son yenilənmə: {date}"
+}

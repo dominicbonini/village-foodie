@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: maklumat produk",
+  "intro": "HatchGrab ialah perisian pesanan dalam talian dan pengurusan dapur yang dibina untuk food truck dan katering bergerak.",
+  "company": "Syarikat",
+  "website": "Laman web",
+  "doesTitle": "Apa yang HatchGrab lakukan",
+  "does": {
+    "preorders": "Pra-pesanan dalam talian dari telefon pelanggan, tanpa perlu memuat turun aplikasi",
+    "collectionTimes": "Pelanggan memilih masa ambil, dan anda boleh mengehadkan masa yang ditawarkan mengikut kemampuan dapur memasak",
+    "stock": "Penjejakan stok, dengan item ditandakan habis dijual",
+    "kitchenScreenApps": "Skrin dapur untuk pesanan dalam talian dan walk-in bersama, dalam pelayar web dan dalam aplikasi iPad dan Android",
+    "kitchenScreenWeb": "Skrin dapur untuk pesanan dalam talian dan walk-in bersama, dalam pelayar web",
+    "schedulePage": "Halaman jadual yang menunjukkan lokasi trak berniaga",
+    "allergens": "Maklumat alergen untuk setiap hidangan",
+    "mealDeals": "Set kombo",
+    "privateEvents": "Acara peribadi",
+    "delivery": "Pesanan penghantaran",
+    "ticketPrinting": "Cetakan tiket dapur dalam aplikasi iPad dan Android",
+    "whatsapp": "Balasan automatik WhatsApp",
+    "socialGraphics": "Grafik jadual untuk media sosial"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Harga ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "tiada yuran bulanan",
+    "monthly": "{price} sebulan",
+    "fee": "yuran HatchGrab {fee} untuk pesanan dalam talian",
+    "includedThen": "{included} pertama pesanan dalam talian setiap bulan termasuk, kemudian {fee}",
+    "noFee": "tiada yuran HatchGrab untuk pesanan dalam talian"
+  },
+  "walkUpFree": "Pesanan walk-in tidak pernah dikenakan yuran HatchGrab",
+  "cardFees": "Yuran pemprosesan kad untuk pesanan dalam talian dikenakan secara berasingan",
+  "trial": "Percubaan percuma, tidak perlu kad",
+  "notTitle": "Apa yang bukan HatchGrab",
+  "notTill": "Bukan sistem POS atau pembaca kad: ia berfungsi bersama terminal kad yang sudah digunakan oleh trak",
+  "notMarketplace": "Bukan platform penghantaran: pelanggan memesan terus daripada trak",
+  "pagesTitle": "Halaman rasmi",
+  "pages": {
+    "features": "Ciri dan pelan",
+    "faq": "Soalan lazim",
+    "comparison": "Perbandingan sistem pesanan food truck"
+  },
+  "lastUpdated": "Kemas kini terakhir: {date}"
+}

@@ -8063,5 +8063,83 @@
       "townOrCity": "Miejscowość",
       "district": "Dzielnica"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "System zamówień online dla food trucków | HatchGrab",
+      "description": "Zamówienia online i odbiór osobisty dla food trucków i street foodu. Godziny odbioru, wydajność kuchni i zapasy w jednym miejscu. Wypróbuj za darmo."
+    },
+    "features": {
+      "title": "Funkcje i plany dla food trucków | HatchGrab {country}",
+      "titleNoCountry": "Funkcje i plany dla food trucków | HatchGrab",
+      "description": "Zamówienia z wyprzedzeniem, godziny odbioru, ekran kuchenny, zapasy, alergeny, zestawy, dostawa i druk bonów kuchennych dla food trucków. Porównaj plany.",
+      "descriptionNoDelivery": "Zamówienia z wyprzedzeniem, godziny odbioru, ekran kuchenny, zapasy, alergeny, zestawy i druk bonów kuchennych dla food trucków. Porównaj wszystkie plany."
+    },
+    "faq": {
+      "title": "System zamówień dla food trucków – FAQ | HatchGrab {country}",
+      "titleNoCountry": "System zamówień dla food trucków – FAQ | HatchGrab",
+      "description": "Odpowiedzi o cenach, opłatach, sprzęcie, terminalach płatniczych, dostawie i działaniu zamówień online z wyprzedzeniem dla food trucków i street foodu.",
+      "descriptionNoDelivery": "Odpowiedzi o cenach, opłatach, sprzęcie, terminalach płatniczych i działaniu zamówień online z wyprzedzeniem dla food trucków i street foodu."
+    },
+    "comparison": {
+      "title": "Systemy zamówień dla food trucków ({country}) | HatchGrab",
+      "titleNoCountry": "Porównanie systemów zamówień dla food trucków | HatchGrab",
+      "description": "Ceny, opłaty i funkcje systemów zamówień dla food trucków ({country}), ze źródłami i datą sprawdzenia każdej informacji.",
+      "descriptionNamed": "Ceny, opłaty i funkcje systemów zamówień dla food trucków ({country}), w tym {vendor}, ze źródłami i datą sprawdzenia każdej informacji."
+    },
+    "productInfo": {
+      "title": "HatchGrab – informacje o produkcie ({country})",
+      "titleNoCountry": "HatchGrab – informacje o produkcie",
+      "description": "HatchGrab to oprogramowanie do zamówień online i zarządzania kuchnią, stworzone dla food trucków i gastronomii mobilnej. Funkcje, plany i ceny ({country}).",
+      "descriptionNoCountry": "HatchGrab to oprogramowanie do zamówień online i zarządzania kuchnią, stworzone dla food trucków i gastronomii mobilnej. Funkcje, plany i ceny."
+    },
+    "appDescription": "HatchGrab to oprogramowanie do zamówień online i zarządzania kuchnią, stworzone dla food trucków i gastronomii mobilnej. Klienci zamawiają z wyprzedzeniem i wybierają godzinę odbioru. Food truck kontroluje wydajność kuchni i zapasy oraz obsługuje zamówienia online i na miejscu z jednego ekranu.",
+    "productInfoLink": "HatchGrab – informacje o produkcie: funkcje, ceny i dane firmy"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: informacje o produkcie",
+    "intro": "HatchGrab to oprogramowanie do zamówień online i zarządzania kuchnią, stworzone dla food trucków i gastronomii mobilnej.",
+    "company": "Firma",
+    "website": "Strona internetowa",
+    "doesTitle": "Co robi HatchGrab",
+    "does": {
+      "preorders": "Zamówienia online z wyprzedzeniem z telefonu klienta, bez pobierania aplikacji",
+      "collectionTimes": "Klienci wybierają godzinę odbioru, a ty możesz ograniczyć oferowane godziny do tego, co kuchnia zdąży przygotować",
+      "stock": "Śledzenie zapasów z oznaczaniem pozycji jako wyprzedane",
+      "kitchenScreenApps": "Ekran kuchenny dla zamówień online i na miejscu razem, w przeglądarce oraz w aplikacjach na iPad i Android",
+      "kitchenScreenWeb": "Ekran kuchenny dla zamówień online i na miejscu razem, w przeglądarce",
+      "schedulePage": "Strona z harmonogramem pokazująca, gdzie sprzedaje food truck",
+      "allergens": "Informacje o alergenach dla każdego dania",
+      "mealDeals": "Zestawy",
+      "privateEvents": "Wydarzenia prywatne",
+      "delivery": "Zamówienia z dostawą",
+      "ticketPrinting": "Drukowanie bonów kuchennych w aplikacjach na iPad i Android",
+      "whatsapp": "Automatyczne odpowiedzi WhatsApp",
+      "socialGraphics": "Grafiki z harmonogramem do mediów społecznościowych"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Ceny ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "bez opłaty miesięcznej",
+      "monthly": "{price} miesięcznie",
+      "fee": "prowizja HatchGrab {fee} od zamówień online",
+      "includedThen": "zamówienia online do {included} miesięcznie w cenie, potem {fee}",
+      "noFee": "bez prowizji HatchGrab od zamówień online"
+    },
+    "walkUpFree": "Od zamówień na miejscu HatchGrab nigdy nie pobiera prowizji",
+    "cardFees": "Opłaty za obsługę płatności kartą przy zamówieniach online są naliczane osobno",
+    "trial": "Bezpłatny okres próbny, karta niepotrzebna",
+    "notTitle": "Czym HatchGrab nie jest",
+    "notTill": "To nie system POS ani czytnik kart: działa razem z terminalem płatniczym, którego food truck już używa",
+    "notMarketplace": "To nie platforma dostaw jedzenia: klienci zamawiają bezpośrednio w food trucku",
+    "pagesTitle": "Oficjalne strony",
+    "pages": {
+      "features": "Funkcje i plany",
+      "faq": "Najczęściej zadawane pytania",
+      "comparison": "Porównanie systemów zamówień dla food trucków"
+    },
+    "lastUpdated": "Ostatnia aktualizacja: {date}"
   }
 }

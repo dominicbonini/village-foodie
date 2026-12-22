@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Pöntunarkerfi og forpantanir fyrir matarvagna | HatchGrab",
+    "description": "Forpantanir á netinu og pantað og sótt fyrir matarvagna og götubitasölu. Afhendingartímar, afköst eldhúss og birgðir á einum stað. Prófaðu frítt."
+  },
+  "features": {
+    "title": "Matarvagnar: eiginleikar og verðleiðir | HatchGrab {country}",
+    "titleNoCountry": "Matarvagnar: eiginleikar og verðleiðir | HatchGrab",
+    "description": "Forpantanir, afhendingartímar, eldhússkjár, birgðir, ofnæmisvaldar, tilboð, heimsending og prentun eldhúsmiða fyrir matarvagna. Berðu saman allar leiðir.",
+    "descriptionNoDelivery": "Forpantanir, afhendingartímar, eldhússkjár, birgðir, ofnæmisvaldar, tilboð og prentun eldhúsmiða fyrir matarvagna. Berðu saman allar leiðir."
+  },
+  "faq": {
+    "title": "Pöntunarkerfi matarvagna: spurningar | HatchGrab {country}",
+    "titleNoCountry": "Pöntunarkerfi matarvagna: spurningar | HatchGrab",
+    "description": "Svör um verð, gjöld, búnað, posa, heimsendingu og hvernig forpantanir á netinu virka fyrir matarvagna og götubitasölu.",
+    "descriptionNoDelivery": "Svör um verð, gjöld, búnað, posa og hvernig forpantanir á netinu virka fyrir matarvagna og götubitasölu."
+  },
+  "comparison": {
+    "title": "Pöntunarkerfi matarvagna borin saman ({country}) | HatchGrab",
+    "titleNoCountry": "Pöntunarkerfi matarvagna borin saman | HatchGrab",
+    "description": "Verð, gjöld og eiginleikar pöntunarkerfa fyrir matarvagna ({country}), með heimildum og dagsetningu hverrar könnunar.",
+    "descriptionNamed": "Verð, gjöld og eiginleikar pöntunarkerfa fyrir matarvagna ({country}), meðal annars {vendor}, með heimildum og dagsetningu hverrar könnunar."
+  },
+  "productInfo": {
+    "title": "HatchGrab – vöruupplýsingar ({country})",
+    "titleNoCountry": "HatchGrab – vöruupplýsingar",
+    "description": "HatchGrab er hugbúnaður fyrir netpantanir og eldhússtjórnun, gerður fyrir matarvagna og færanlega veitingaþjónustu. Eiginleikar, leiðir og verð ({country}).",
+    "descriptionNoCountry": "HatchGrab er hugbúnaður fyrir netpantanir og eldhússtjórnun, gerður fyrir matarvagna og færanlega veitingaþjónustu. Eiginleikar, leiðir og verð."
+  },
+  "appDescription": "HatchGrab er hugbúnaður fyrir netpantanir og eldhússtjórnun, gerður fyrir matarvagna og færanlega veitingaþjónustu. Viðskiptavinir panta fyrir fram og velja afhendingartíma. Vagninn stýrir afköstum eldhússins og birgðum og afgreiðir netpantanir og pantanir á staðnum á einum skjá.",
+  "productInfoLink": "Vöruupplýsingar um HatchGrab: eiginleikar, verð og upplýsingar um fyrirtækið"
+}

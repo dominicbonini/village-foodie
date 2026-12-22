@@ -271,7 +271,8 @@
     "delivery-6.cjs",
     "delivery-7.cjs",
     "menu-order-1.cjs",
-    "site-accuracy-fixes.cjs"
+    "site-accuracy-fixes.cjs",
+    "seo-wording.cjs"
   ],
   "excluded": {
     "$comment": "Every other scripts/*.cjs file, with the reason it is NOT in the list above. The runner checks this covers the directory.",
@@ -327,6 +328,7 @@
         "_named-france-vat-1.cjs",
         "_lp-france-records-1.cjs",
         "_lp-france-receipts-1.cjs",
+        "_lp-seo-wording.cjs",
         "_named-france-privacy-1.cjs",
         "_named-till-pack-5-6.cjs",
         "_batch-rolling-snapshot.cjs",

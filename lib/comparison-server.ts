@@ -49,16 +49,9 @@ export function comparisonSuitsT(locale: string): (key: string, values?: Record<
   return translatorFor(locale, 'comparisonSuits' as never) as unknown as (key: string, values?: Record<string, string | number>) => string
 }
 
-/** The address of a country's comparison page — '/de/vergleich/foodtruck-bestellsystem', '/fr/comparatif/…' — or null when the
- *  country has no address, or is one that never has a comparison page (AE). compare-languages-1 (8 November 2026): the `comparison`
- *  namespace is in every language base now, so the address words come from the country's own language (comparison.path). */
-export function comparisonPath(code: string, locale: string): string | null {
-  const key = code.toUpperCase()
-  const seg = COUNTRY_PATH_SEGMENTS[key]
-  if (!seg || NO_COMPARISON_PAGE.includes(key)) return null
-  const t = comparisonT(locale)
-  return `/${seg}/${t('path.section')}/${t('path.slug')}`
-}
+// seo-wording: comparisonPath lives in lib/comparison-path.ts (no server graph), re-exported here for every existing import.
+export { comparisonPath } from '@/lib/comparison-path'
+import { comparisonPath } from '@/lib/comparison-path'
 
 /** compare-languages-1 §4: the hreflang set of the comparison pages — every LIVE country's page under ITS OWN code → its address
  *  (absolute). Each country's page is that country's version of the same page (its own competitors, prices and language).
@@ -146,13 +139,16 @@ async function comparisonData(code: string, globals?: ComparisonGlobals, rowsOnc
 async function countryCopy(code: string): Promise<CountryCopy | null> {
   try {
     const db = (await import('@/lib/supabase')).supabase
-    const { data, error } = await db.from('comparison_country_copy').select('fit_off, delivery_apps, pay_methods_missing, collect_word').eq('country_code', code).maybeSingle()
+    // seo-wording (22 December 2026): '*' so the read works before and after 20261176 adds meta_vendor_id (a named column that does not
+    // exist yet would fail the whole read and hide the guide).
+    const { data, error } = await db.from('comparison_country_copy').select('*').eq('country_code', code).maybeSingle()
     if (error) { if (!/does not exist|schema cache|42P01|PGRST205/i.test(`${error.code ?? ''} ${error.message}`)) console.error('[comparison] the guide words could not be read:', error.message); return null }
     if (!data) return null
     const r = data as Record<string, unknown>
     const apps = Array.isArray(r.delivery_apps) ? (r.delivery_apps as unknown[]).filter((a): a is string => typeof a === 'string') : null
     const word = r.collect_word === 'collection' || r.collect_word === 'pickup' ? r.collect_word : null
-    return { fitOff: r.fit_off === true, deliveryApps: apps, payMethodsMissing: typeof r.pay_methods_missing === 'string' ? r.pay_methods_missing : null, collectWord: word }
+    return { fitOff: r.fit_off === true, deliveryApps: apps, payMethodsMissing: typeof r.pay_methods_missing === 'string' ? r.pay_methods_missing : null, collectWord: word,
+      metaVendorId: typeof r.meta_vendor_id === 'string' ? r.meta_vendor_id : null }
   } catch (e) { console.error('[comparison] the guide words could not be read:', e instanceof Error ? e.message : e); return null }
 }
 

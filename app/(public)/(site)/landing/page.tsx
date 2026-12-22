@@ -31,8 +31,8 @@ import type { Metadata } from 'next'
 import { resolveVisitorCountry, resolveBuiltAheadCountry } from '@/lib/visitor-country'
 import { marketingCountry, countryPageAlternates } from '@/lib/marketing-meta'
 // Language Phase 1e: every word on this page is a `landing` message, read in the visitor's country's locale.
-import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/landing'
+import { seoMeta } from '@/lib/seo-meta'   // seo-wording
 import { markMarketingRender } from '@/lib/marketing-render'   // perf-1
 import { hatchgrabShareCard } from '@/lib/brand'
 import { landingContextOf } from '@/components/public/landing/landing-current-sections'
@@ -58,9 +58,11 @@ export async function generateMetadata({ params, searchParams }: { params?: Prom
   const at = visitor.countryPage && countryPageAlternates('landing', visitor.settings.countryCode, visitor.countryPage.alternates)
   // Language Phase 1e: the title and description are `landing.meta.*` in the page's country language (GB byte-identical;
   // US "Food truck & catering…", "from your spot without the line"). One title and one description, used three times.
-  const tm = translatorFor(visitor.settings.locale, 'landing')
-  const metaTitle = tm('meta.title', { country: c.short })
-  const metaDescription = tm('meta.description', { country: c.short })
+  // ⛔ seo-wording (22 December 2026, docs/seo-wording-report.md): the title and description are now Dominic's approved wording, the
+  // `seo.home` messages in the page's language (lib/seo-meta.ts) — HEAD ONLY: nothing visible on the landing changes. `landing.meta.*`
+  // is no longer read. The notes below on "no POS" and "no street food" in the title were written for the old wording; the approved
+  // title keeps both out, and its description names street food vans because operators search for them (section 1 of the wording).
+  const { title: metaTitle, description: metaDescription } = seoMeta('home', visitor.settings)
   return {
     // ── TITLE. Terms first, brand last, because the job of this string is to be FOUND, not to be
     // recognised — nobody is searching the brand yet. "food truck" and "mobile catering" are the two

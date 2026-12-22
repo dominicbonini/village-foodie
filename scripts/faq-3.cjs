@@ -339,8 +339,11 @@ const sectionOrder = html => [...html.matchAll(/<section(?: id="([a-z-]+)")?(?: 
     // "Which suits your food truck?" and two methodology sentences (docs/compare-suits-1-report.md; scripts/compare-suits-1.cjs and
     // compare-de-1.cjs prove what they now say). Here they must still render; a 404 (off, an anonymous visitor on an admin page) and every other page stay byte-identical to the capture.
     for (const [k, v] of Object.entries(want.pages)) {
-      if (k.startsWith('comparison:') && !v.notFound) t(`${k}: changed on purpose by compare-suits-1 — still renders (status and metadata as captured)`, !!got[k] && !got[k].empty && got[k].notFound === v.notFound
-        && (v.meta === undefined || got[k].meta === v.meta) && (v.status === undefined || got[k].status === v.status), { want: v, got: got[k] })
+      // ⚠️ RE-PINNED (seo-wording, 22 December 2026, docs/seo-wording-report.md): the comparison pages' title and description now come
+      // from the seo namespace (lib/seo-meta.ts — proved by scripts/seo-wording.cjs), so their metadata changes ON PURPOSE too; they
+      // must still render with the captured status.
+      if (k.startsWith('comparison:') && !v.notFound) t(`${k}: changed on purpose by compare-suits-1 (and its metadata by seo-wording) — still renders (status as captured)`, !!got[k] && !got[k].empty && got[k].notFound === v.notFound
+        && (v.status === undefined || got[k].status === v.status), { want: v, got: got[k] })
       else t(`${k} identical to ${want.commit}`, JSON.stringify(got[k]) === JSON.stringify(v), { want: v, got: got[k] })
     }
     t('the comparison pages really rendered (live DE, admin DE, GB) — not empty on both sides', !want.pages['comparison:de:live'].empty && !want.pages['comparison:de:admin:admin'].empty && want.pages['comparison:gb:live'].html !== sha('null'))

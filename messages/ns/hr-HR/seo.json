@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Online narudžbe i prednarudžbe za food truckove | HatchGrab",
+    "description": "Online prednarudžbe s preuzimanjem za food truckove i street food. Vrijeme preuzimanja, kapacitet kuhinje i zalihe na jednom mjestu. Isprobajte besplatno."
+  },
+  "features": {
+    "title": "Značajke i paketi za food truckove | HatchGrab {country}",
+    "titleNoCountry": "Značajke i paketi za food truckove | HatchGrab",
+    "description": "Prednarudžbe, vrijeme preuzimanja, kuhinjski zaslon, zalihe, alergeni, meniji, dostava i ispis listića za food truckove. Usporedite sve pakete.",
+    "descriptionNoDelivery": "Prednarudžbe, vrijeme preuzimanja, kuhinjski zaslon, zalihe, alergeni, meniji i ispis listića za food truckove. Usporedite sve pakete."
+  },
+  "faq": {
+    "title": "Narudžbe za food truck: česta pitanja | HatchGrab {country}",
+    "titleNoCountry": "Narudžbe za food truck: česta pitanja | HatchGrab",
+    "description": "Odgovori o cijenama, naknadama, opremi, POS uređajima, dostavi i tome kako rade online prednarudžbe za food truckove i street food.",
+    "descriptionNoDelivery": "Odgovori o cijenama, naknadama, opremi, POS uređajima i tome kako rade online prednarudžbe za food truckove i street food."
+  },
+  "comparison": {
+    "title": "Sustavi za narudžbe za food truckove ({country}) | HatchGrab",
+    "titleNoCountry": "Usporedba sustava za narudžbe za food truckove | HatchGrab",
+    "description": "Usporedba cijena, naknada i značajki sustava za narudžbe za food truckove ({country}), s izvorima i datumom provjere za svaki.",
+    "descriptionNamed": "Usporedba cijena, naknada i značajki sustava za narudžbe za food truckove ({country}), uključujući {vendor}, s izvorima i datumom provjere za svaki."
+  },
+  "productInfo": {
+    "title": "HatchGrab – informacije o proizvodu ({country})",
+    "titleNoCountry": "HatchGrab – informacije o proizvodu",
+    "description": "HatchGrab je softver za online narudžbe i upravljanje kuhinjom, izrađen za food truckove i mobilni catering. Značajke, paketi i cijene ({country}).",
+    "descriptionNoCountry": "HatchGrab je softver za online narudžbe i upravljanje kuhinjom, izrađen za food truckove i mobilni catering. Značajke, paketi i cijene."
+  },
+  "appDescription": "HatchGrab je softver za online narudžbe i upravljanje kuhinjom, izrađen za food truckove i mobilni catering. Kupci naručuju unaprijed i biraju vrijeme preuzimanja. Food truck upravlja kapacitetom kuhinje i zalihama te vodi online narudžbe i narudžbe na licu mjesta s jednog zaslona.",
+  "productInfoLink": "Informacije o proizvodu HatchGrab: značajke, cijene i podaci o tvrtki"
+}

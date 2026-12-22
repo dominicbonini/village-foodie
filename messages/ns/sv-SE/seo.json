@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Foodtruck: beställningssystem & förbeställning | HatchGrab",
+    "description": "Förbeställning online med upphämtning för foodtruckar och streetfood. Upphämtningstider, kökskapacitet och lager på ett ställe. Prova gratis."
+  },
+  "features": {
+    "title": "Funktioner & abonnemang för foodtruck | HatchGrab {country}",
+    "titleNoCountry": "Funktioner & abonnemang för foodtruck | HatchGrab",
+    "description": "Förbeställning, upphämtningstider, köksskärm, lager, allergener, måltider, leverans och utskrift av köksbongar för foodtruckar. Jämför alla abonnemang.",
+    "descriptionNoDelivery": "Förbeställning, upphämtningstider, köksskärm, lager, allergener, måltider och utskrift av köksbongar för foodtruckar. Jämför alla abonnemang."
+  },
+  "faq": {
+    "title": "Foodtruck-beställning: vanliga frågor | HatchGrab {country}",
+    "titleNoCountry": "Foodtruck-beställning: vanliga frågor | HatchGrab",
+    "description": "Svar om priser, avgifter, utrustning, kortterminaler, leverans och hur förbeställning online fungerar för foodtruckar och streetfood.",
+    "descriptionNoDelivery": "Svar om priser, avgifter, utrustning, kortterminaler och hur förbeställning online fungerar för foodtruckar och streetfood."
+  },
+  "comparison": {
+    "title": "Jämför beställningssystem foodtruck ({country}) | HatchGrab",
+    "titleNoCountry": "Jämför beställningssystem för foodtruck | HatchGrab",
+    "description": "Beställningssystem för foodtruckar ({country}): priser, avgifter och funktioner, med källor och datum för när varje uppgift kontrollerades.",
+    "descriptionNamed": "Beställningssystem för foodtruckar ({country}), bland annat {vendor}: priser, avgifter och funktioner, med källor och datum för varje kontroll."
+  },
+  "productInfo": {
+    "title": "HatchGrab produktinformation ({country})",
+    "titleNoCountry": "HatchGrab produktinformation",
+    "description": "HatchGrab är programvara för onlinebeställning och kökshantering, byggd för foodtruckar och mobil catering. Funktioner, abonnemang och priser ({country}).",
+    "descriptionNoCountry": "HatchGrab är programvara för onlinebeställning och kökshantering, byggd för foodtruckar och mobil catering. Funktioner, abonnemang och priser."
+  },
+  "appDescription": "HatchGrab är programvara för onlinebeställning och kökshantering, byggd för foodtruckar och mobil catering. Kunderna beställer i förväg och väljer en upphämtningstid. Foodtrucken styr kökskapacitet och lager och hanterar beställningar online och på plats från en och samma skärm.",
+  "productInfoLink": "HatchGrab produktinformation: funktioner, priser och företagsuppgifter"
+}

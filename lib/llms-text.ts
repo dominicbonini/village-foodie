@@ -50,7 +50,7 @@ function cardSentence(c: CountrySettings): string {
  *  as the UK page shows it, or nothing. */
 export function llmsText(countries: CountrySettings[], catalog: PlanCatalog, comparisons: LlmsComparison[] = [], faq: PublicFaq | null = null): string {
   const name = BRANDS.HATCHGRAB.name
-  const url = (cc: string, page: 'landing' | 'features' | 'compare' | 'faq') => HATCHGRAB_ORIGIN + (countryPagePath(cc, page) ?? '')
+  const url = (cc: string, page: 'landing' | 'features' | 'compare' | 'faq' | 'product-information') => HATCHGRAB_ORIGIN + (countryPagePath(cc, page) ?? '')
   const months = offerTrialMonths(catalog)
   const L: string[] = []
   L.push(`# ${name}`, '')
@@ -128,6 +128,7 @@ export function llmsText(countries: CountrySettings[], catalog: PlanCatalog, com
   L.push('## Links', '')
   for (const c of countries) {
     L.push(`- ${c.name} — features and plans compared: ${url(c.countryCode, 'features')}`)
+    L.push(`- ${c.name} — product information (features, prices, company): ${url(c.countryCode, 'product-information')}`)   // seo-wording
     L.push(`- ${c.name} — cost calculator: ${url(c.countryCode, 'compare')}`)
   }
   L.push(`- Terms: ${HATCHGRAB_ORIGIN}${TERMS_PATH}`)

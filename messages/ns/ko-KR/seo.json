@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "푸드트럭 온라인 주문·미리 주문 시스템 | HatchGrab",
+    "description": "푸드트럭과 출장 케이터링을 위한 온라인 미리 주문과 픽업 주문. 픽업 시간, 주방 처리 용량, 재고를 한곳에서 관리하세요. 무료로 체험해 보세요."
+  },
+  "features": {
+    "title": "푸드트럭 주문 시스템 기능과 요금제 | HatchGrab {country}",
+    "titleNoCountry": "푸드트럭 주문 시스템 기능과 요금제 | HatchGrab",
+    "description": "푸드트럭을 위한 미리 주문, 픽업 시간, 주방 디스플레이(KDS), 재고, 알레르기 유발물질, 세트 메뉴, 배달, 주문서 출력. 모든 요금제를 비교하세요.",
+    "descriptionNoDelivery": "푸드트럭을 위한 미리 주문, 픽업 시간, 주방 디스플레이(KDS), 재고, 알레르기 유발물질, 세트 메뉴, 주문서 출력. 모든 요금제를 비교하세요."
+  },
+  "faq": {
+    "title": "푸드트럭 주문 시스템 자주 묻는 질문 | HatchGrab {country}",
+    "titleNoCountry": "푸드트럭 주문 시스템 자주 묻는 질문 | HatchGrab",
+    "description": "푸드트럭과 출장 케이터링 사장님을 위한 요금, 수수료, 필요한 장비, 카드 단말기, 배달, 온라인 미리 주문 방식에 대한 답변.",
+    "descriptionNoDelivery": "푸드트럭과 출장 케이터링 사장님을 위한 요금, 수수료, 필요한 장비, 카드 단말기, 온라인 미리 주문 방식에 대한 답변."
+  },
+  "comparison": {
+    "title": "푸드트럭 주문 시스템 비교({country}) | HatchGrab",
+    "titleNoCountry": "푸드트럭 주문 시스템 비교 | HatchGrab",
+    "description": "{country} 푸드트럭 주문 시스템의 요금, 수수료, 기능을 비교합니다. 출처와 업체별 확인 날짜를 함께 표시합니다.",
+    "descriptionNamed": "{vendor} 등 {country} 푸드트럭 주문 시스템의 요금, 수수료, 기능을 비교합니다. 출처와 업체별 확인 날짜를 함께 표시합니다."
+  },
+  "productInfo": {
+    "title": "HatchGrab 제품 정보({country})",
+    "titleNoCountry": "HatchGrab 제품 정보",
+    "description": "HatchGrab은 푸드트럭과 출장 케이터링을 위해 만든 온라인 주문·주방 관리 소프트웨어입니다. {country} 기준 기능, 요금제, 가격을 확인하세요.",
+    "descriptionNoCountry": "HatchGrab은 푸드트럭과 출장 케이터링을 위해 만든 온라인 주문·주방 관리 소프트웨어입니다. 기능, 요금제, 가격을 확인하세요."
+  },
+  "appDescription": "HatchGrab은 푸드트럭과 출장 케이터링을 위해 만든 온라인 주문·주방 관리 소프트웨어입니다. 손님은 미리 주문하고 픽업 시간을 선택합니다. 푸드트럭은 주방 처리 용량과 재고를 관리하고, 온라인 주문과 현장 주문을 한 화면에서 처리합니다.",
+  "productInfoLink": "HatchGrab 제품 정보: 기능, 가격, 회사 정보"
+}

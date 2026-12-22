@@ -8063,5 +8063,83 @@
       "townOrCity": "Qyteti",
       "district": "Rrethi"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Sistem porosish online për food truck | HatchGrab",
+      "description": "Porosi paraprake online me marrje personale për food truck dhe street food. Orari i marrjes, kapaciteti i kuzhinës dhe stoku në një vend. Provojeni falas."
+    },
+    "features": {
+      "title": "Funksionet dhe paketat për food truck | HatchGrab {country}",
+      "titleNoCountry": "Funksionet dhe paketat për food truck | HatchGrab",
+      "description": "Porosi paraprake, oraret e marrjes, ekran kuzhine, stoku, alergjenët, menu kombo, dorëzimi dhe printimi i tiketave për food truck. Krahasoni paketat.",
+      "descriptionNoDelivery": "Porosi paraprake, oraret e marrjes, ekran kuzhine, stoku, alergjenët, menu kombo dhe printimi i tiketave për food truck. Krahasoni paketat."
+    },
+    "faq": {
+      "title": "Pyetje të shpeshta për porosi online | HatchGrab {country}",
+      "titleNoCountry": "Pyetje të shpeshta për porosi online | HatchGrab",
+      "description": "Përgjigje për çmimet, tarifat, pajisjet, terminalet POS, dorëzimin dhe si funksionojnë porositë paraprake online për food truck dhe street food.",
+      "descriptionNoDelivery": "Përgjigje për çmimet, tarifat, pajisjet, terminalet POS dhe si funksionojnë porositë paraprake online për food truck dhe street food."
+    },
+    "comparison": {
+      "title": "Sisteme porosish për food truck ({country}) | HatchGrab",
+      "titleNoCountry": "Sisteme porosish për food truck: krahasim | HatchGrab",
+      "description": "Krahasim i çmimeve, tarifave dhe funksioneve të sistemeve të porosive për food truck ({country}), me burime dhe datën e verifikimit për secilin.",
+      "descriptionNamed": "Krahasim i çmimeve, tarifave dhe funksioneve të sistemeve të porosive për food truck ({country}), përfshirë {vendor}, me burime dhe datën e verifikimit."
+    },
+    "productInfo": {
+      "title": "HatchGrab – informacion për produktin ({country})",
+      "titleNoCountry": "HatchGrab – informacion për produktin",
+      "description": "HatchGrab është program për porosi online dhe menaxhim kuzhine për food truck dhe katering të lëvizshëm. Funksionet, paketat dhe çmimet ({country}).",
+      "descriptionNoCountry": "HatchGrab është program për porosi online dhe menaxhim kuzhine për food truck dhe katering të lëvizshëm. Funksionet, paketat dhe çmimet."
+    },
+    "appDescription": "HatchGrab është program për porosi online dhe menaxhim kuzhine, i krijuar për food truck dhe katering të lëvizshëm. Klientët porosisin paraprakisht dhe zgjedhin orën e marrjes. Food truck-u kontrollon kapacitetin e kuzhinës dhe stokun, dhe menaxhon porositë online dhe porositë në vend nga një ekran i vetëm.",
+    "productInfoLink": "Informacion për produktin HatchGrab: funksionet, çmimet dhe të dhënat e kompanisë"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: informacion për produktin",
+    "intro": "HatchGrab është program për porosi online dhe menaxhim kuzhine, i krijuar për food truck dhe katering të lëvizshëm.",
+    "company": "Kompania",
+    "website": "Faqja e internetit",
+    "doesTitle": "Çfarë bën HatchGrab",
+    "does": {
+      "preorders": "Porosi paraprake online nga telefoni i klientit, pa shkarkuar aplikacion",
+      "collectionTimes": "Klientët zgjedhin orën e marrjes, dhe ju mund t’i kufizoni oraret e ofruara sipas asaj që kuzhina arrin të gatuajë",
+      "stock": "Ndjekja e stokut, me artikujt e shënuar si të mbaruar",
+      "kitchenScreenApps": "Ekran kuzhine për porositë online dhe porositë në vend së bashku, në shfletues interneti dhe në aplikacionet për iPad dhe Android",
+      "kitchenScreenWeb": "Ekran kuzhine për porositë online dhe porositë në vend së bashku, në shfletues interneti",
+      "schedulePage": "Faqja e orarit që tregon ku shet food truck-u",
+      "allergens": "Informacion për alergjenët për çdo pjatë",
+      "mealDeals": "Menu kombo",
+      "privateEvents": "Evente private",
+      "delivery": "Porosi me dorëzim",
+      "ticketPrinting": "Printimi i tiketave të kuzhinës në aplikacionet për iPad dhe Android",
+      "whatsapp": "Përgjigje automatike në WhatsApp",
+      "socialGraphics": "Grafika të orarit për rrjetet sociale"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Çmimet ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "pa tarifë mujore",
+      "monthly": "{price} në muaj",
+      "fee": "tarifë HatchGrab prej {fee} për porositë online",
+      "includedThen": "porositë online deri në {included} në muaj të përfshira, pastaj {fee}",
+      "noFee": "pa tarifë HatchGrab për porositë online"
+    },
+    "walkUpFree": "Porositë në vend nuk kanë kurrë tarifë HatchGrab",
+    "cardFees": "Tarifat e përpunimit të pagesave me kartë për porositë online faturohen veçmas",
+    "trial": "Provë falas, nuk nevojitet kartë",
+    "notTitle": "Çfarë nuk është HatchGrab",
+    "notTill": "Nuk është arkë apo lexues kartash: punon krahas terminalit POS që food truck-u përdor tashmë",
+    "notMarketplace": "Nuk është platformë dorëzimi: klientët porosisin drejtpërdrejt te food truck-u",
+    "pagesTitle": "Faqet zyrtare",
+    "pages": {
+      "features": "Funksionet dhe paketat",
+      "faq": "Pyetje të shpeshta",
+      "comparison": "Krahasimi i sistemeve të porosive për food truck"
+    },
+    "lastUpdated": "Përditësuar së fundi: {date}"
   }
 }

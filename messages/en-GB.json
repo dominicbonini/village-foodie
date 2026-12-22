@@ -8059,5 +8059,83 @@
       "townOrCity": "Town or city",
       "district": "District"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Food Truck Online Ordering & Pre-Order System | HatchGrab",
+      "description": "Online pre-orders and click and collect for food trucks and street food vans. Collection times, kitchen capacity and stock in one place. Try it free."
+    },
+    "features": {
+      "title": "Food Truck Ordering Features & Plans | HatchGrab {country}",
+      "titleNoCountry": "Food Truck Ordering Features & Plans | HatchGrab",
+      "description": "Pre-orders, collection times, kitchen display, stock, allergens, meal deals, delivery and ticket printing for food trucks. Compare every plan.",
+      "descriptionNoDelivery": "Pre-orders, collection times, kitchen display, stock, allergens, meal deals and ticket printing for food trucks. Compare every plan."
+    },
+    "faq": {
+      "title": "Food Truck Ordering System FAQ | HatchGrab {country}",
+      "titleNoCountry": "Food Truck Ordering System FAQ | HatchGrab",
+      "description": "Answers on pricing, fees, equipment, card terminals, delivery and how online pre-orders work for food trucks and street food vans.",
+      "descriptionNoDelivery": "Answers on pricing, fees, equipment, card terminals and how online pre-orders work for food trucks and street food vans."
+    },
+    "comparison": {
+      "title": "Food Truck Ordering Systems Compared ({country}) | HatchGrab",
+      "titleNoCountry": "Food Truck Ordering Systems Compared | HatchGrab",
+      "description": "Prices, fees and features of food truck ordering systems in {country}, with sources and the date each was checked.",
+      "descriptionNamed": "Prices, fees and features of {country} food truck ordering systems, including {vendor}, with sources and the date each was checked."
+    },
+    "productInfo": {
+      "title": "HatchGrab product information ({country})",
+      "titleNoCountry": "HatchGrab product information",
+      "description": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers. Features, plans and prices for HatchGrab {country}.",
+      "descriptionNoCountry": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers. Features, plans and prices."
+    },
+    "appDescription": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers. Customers order ahead and choose a collection time. The truck controls kitchen capacity and stock, and runs online and walk-up orders from one screen.",
+    "productInfoLink": "HatchGrab product information: features, prices and company details"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: product information",
+    "intro": "HatchGrab is online ordering and kitchen management software built for food trucks and mobile caterers.",
+    "company": "Company",
+    "website": "Website",
+    "doesTitle": "What HatchGrab does",
+    "does": {
+      "preorders": "Online pre-orders from the customer’s phone, with no app to download",
+      "collectionTimes": "Customers choose a collection time, and you can limit the times offered to what the kitchen can cook",
+      "stock": "Stock tracking, with items marked sold out",
+      "kitchenScreenApps": "Kitchen screen for online and walk-up orders together, in a web browser and in the iPad and Android apps",
+      "kitchenScreenWeb": "Kitchen screen for online and walk-up orders together, in a web browser",
+      "schedulePage": "Schedule page showing where the truck trades",
+      "allergens": "Allergen information for each dish",
+      "mealDeals": "Meal deals",
+      "privateEvents": "Private events",
+      "delivery": "Delivery orders",
+      "ticketPrinting": "Kitchen ticket printing in the iPad and Android apps",
+      "whatsapp": "WhatsApp auto-replies",
+      "socialGraphics": "Social media schedule graphics"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Prices ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "no monthly fee",
+      "monthly": "{price} a month",
+      "fee": "{fee} HatchGrab fee on online orders",
+      "includedThen": "first {included} of online orders a month included, then {fee}",
+      "noFee": "no HatchGrab fee on online orders"
+    },
+    "walkUpFree": "Walk-up orders never carry a HatchGrab fee",
+    "cardFees": "Card processing fees for online orders are charged separately",
+    "trial": "Free trial, no card needed",
+    "notTitle": "What HatchGrab is not",
+    "notTill": "Not a till or card reader: it works alongside the card terminal the truck already uses",
+    "notMarketplace": "Not a delivery marketplace: customers order directly from the truck",
+    "pagesTitle": "Official pages",
+    "pages": {
+      "features": "Features and plans",
+      "faq": "Frequently asked questions",
+      "comparison": "Food truck ordering systems compared"
+    },
+    "lastUpdated": "Last updated: {date}"
   }
 }

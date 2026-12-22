@@ -108,7 +108,10 @@ export function showInChoices(world: FaqWorld): [string, string][] {
   return [['all', 'All countries'], ['apps', 'Where the iPad and Android apps are in the stores'],
     ['card_payments', 'Where trucks take online card payments'], ['pay_at_truck', 'Where customers pay at the truck (no online card payments)'],
     ['delivery', 'Where delivery orders are switched on'],   // delivery-1
-    ...plans.map(p => [`plan:${p.key}`, `Where ${p.name} is offered`] as [string, string])]
+    ...plans.map(p => [`plan:${p.key}`, `Where ${p.name} is offered`] as [string, string]),
+    // seo-wording (22 December 2026): one country only, for every switched-on country, by name.
+    ...[...world.countries].sort((a, b) => a.settings.name.localeCompare(b.settings.name, 'en-GB'))
+      .map(c => [`country:${c.settings.countryCode}`, `Only in ${c.settings.name}`] as [string, string])]
 }
 
 /** How many switched-on countries a question appears in, and in which it reads the single-plan answer. */

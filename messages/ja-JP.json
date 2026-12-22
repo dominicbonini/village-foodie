@@ -8063,5 +8063,83 @@
       "townOrCity": "市区町村",
       "district": "地区"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "キッチンカーのモバイルオーダー・事前注文システム | HatchGrab",
+      "description": "キッチンカー・移動販売のモバイルオーダーとテイクアウト事前注文。受け取り時間、調理キャパシティ、在庫をまとめて管理。無料でお試しいただけます。"
+    },
+    "features": {
+      "title": "キッチンカー注文システムの機能・プラン | HatchGrab {country}",
+      "titleNoCountry": "キッチンカー注文システムの機能・プラン | HatchGrab",
+      "description": "キッチンカー向けの事前注文、受け取り時間、キッチンディスプレイ、在庫、アレルギー表示、セットメニュー、デリバリー、伝票印刷。全プランを比較できます。",
+      "descriptionNoDelivery": "キッチンカー向けの事前注文、受け取り時間、キッチンディスプレイ、在庫、アレルギー表示、セットメニュー、伝票印刷。全プランを比較できます。"
+    },
+    "faq": {
+      "title": "キッチンカー注文システムのよくある質問 | HatchGrab {country}",
+      "titleNoCountry": "キッチンカー注文システムのよくある質問 | HatchGrab",
+      "description": "料金、手数料、必要な機器、カード決済端末、デリバリー、オンライン事前注文の仕組みなど、キッチンカー・移動販売の疑問にお答えします。",
+      "descriptionNoDelivery": "料金、手数料、必要な機器、カード決済端末、オンライン事前注文の仕組みなど、キッチンカー・移動販売の疑問にお答えします。"
+    },
+    "comparison": {
+      "title": "キッチンカー注文システム比較（{country}） | HatchGrab",
+      "titleNoCountry": "キッチンカー注文システム比較 | HatchGrab",
+      "description": "{country}のキッチンカー向け注文システムの料金、手数料、機能を比較。出典と各社の確認日を掲載しています。",
+      "descriptionNamed": "{vendor}を含む、{country}のキッチンカー向け注文システムの料金、手数料、機能を比較。出典と各社の確認日を掲載しています。"
+    },
+    "productInfo": {
+      "title": "HatchGrab 製品情報（{country}）",
+      "titleNoCountry": "HatchGrab 製品情報",
+      "description": "HatchGrabは、キッチンカー・移動販売向けに作られたオンライン注文・キッチン管理ソフトです。{country}での機能、プラン、料金をご紹介します。",
+      "descriptionNoCountry": "HatchGrabは、キッチンカー・移動販売向けに作られたオンライン注文・キッチン管理ソフトです。機能、プラン、料金をご紹介します。"
+    },
+    "appDescription": "HatchGrabは、キッチンカー・移動販売向けに作られたオンライン注文・キッチン管理ソフトです。お客様は事前に注文し、受け取り時間を選べます。キッチンカー側は調理キャパシティと在庫を管理し、オンライン注文と店頭注文をひとつの画面で処理できます。",
+    "productInfoLink": "HatchGrab 製品情報：機能、料金、会社情報"
+  },
+  "productInfo": {
+    "h1": "HatchGrab：製品情報",
+    "intro": "HatchGrabは、キッチンカー・移動販売向けに作られたオンライン注文・キッチン管理ソフトです。",
+    "company": "運営会社",
+    "website": "ウェブサイト",
+    "doesTitle": "HatchGrabでできること",
+    "does": {
+      "preorders": "お客様のスマホからオンラインで事前注文（アプリのダウンロード不要）",
+      "collectionTimes": "お客様が受け取り時間を選択。表示する時間を、キッチンで調理できる範囲に制限することも可能",
+      "stock": "在庫の管理と、商品の売り切れ表示",
+      "kitchenScreenApps": "オンライン注文と店頭注文をまとめて表示するキッチンディスプレイ（ウェブブラウザ、iPad・Androidアプリ）",
+      "kitchenScreenWeb": "オンライン注文と店頭注文をまとめて表示するキッチンディスプレイ（ウェブブラウザ）",
+      "schedulePage": "キッチンカーの出店場所がわかる出店スケジュールページ",
+      "allergens": "料理ごとのアレルギー情報",
+      "mealDeals": "セットメニュー",
+      "privateEvents": "貸切イベント",
+      "delivery": "デリバリー注文",
+      "ticketPrinting": "キッチン伝票の印刷（iPad・Androidアプリ）",
+      "whatsapp": "WhatsAppの自動返信",
+      "socialGraphics": "SNS用の出店スケジュール画像"
+    },
+    "withPlans": "{item}（{plans}）",
+    "pricesTitle": "料金（{country}）",
+    "price": {
+      "line": "{plan}：{terms}",
+      "join": "{a}、{b}",
+      "noMonthly": "月額料金なし",
+      "monthly": "月額{price}",
+      "fee": "オンライン注文にHatchGrab手数料{fee}",
+      "includedThen": "毎月オンライン注文{included}分までは込み、それを超えると{fee}",
+      "noFee": "オンライン注文のHatchGrab手数料なし"
+    },
+    "walkUpFree": "店頭注文にHatchGrabの手数料がかかることはありません",
+    "cardFees": "オンライン注文のカード決済手数料は別途かかります",
+    "trial": "無料トライアル（カード登録不要）",
+    "notTitle": "HatchGrabは次のものではありません",
+    "notTill": "POSレジやカードリーダーではありません。キッチンカーで今お使いのカード決済端末と併用します",
+    "notMarketplace": "デリバリープラットフォームではありません。お客様はキッチンカーへ直接注文します",
+    "pagesTitle": "公式ページ",
+    "pages": {
+      "features": "機能とプラン",
+      "faq": "よくある質問",
+      "comparison": "キッチンカー向け注文システム比較"
+    },
+    "lastUpdated": "最終更新日：{date}"
   }
 }

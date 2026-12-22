@@ -27,6 +27,7 @@ import { FaqDetails } from '@/components/faq/FaqDetails'   // faq-3: the FAQ mar
 import { resolveCountryAddress } from '@/lib/visitor-country'   // compare-cache-1: the address's country, no host read (proxy.ts has the host rule)
 import { resolveComparison, comparisonT, comparisonSuitsT, liveComparisonAlternates } from '@/lib/comparison-server'
 import { hreflangOf } from '@/lib/marketing-country'
+import { seoMeta } from '@/lib/seo-meta'   // seo-wording
 import { buildComparison, comparisonGraph, NO_CARD_FEE, type Cell } from '@/lib/comparison'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/comparison'
@@ -61,10 +62,17 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const p = await params
   const r = await resolve(p.country, p.section, p.slug)
   if (!r) notFound()
-  const t = comparisonT(r.input.settings.locale)
   const live = r.flags.status === 'live'
   const url = r.input.urls.page
-  const title = t('meta.title'), description = t('meta.description')
+  // seo-wording (22 December 2026, docs/seo-wording-report.md): Dominic's approved title and description, the `seo.comparison` messages in
+  // the page's language (lib/seo-meta.ts). The description names a competitor only when the country's comparison_country_copy.meta_vendor_id
+  // names one AND the public page shows it as a column (today: GB, Hatches Up). `comparison.meta.*` is no longer read for the head.
+  const vendorId = r.input.copy?.metaVendorId ?? null
+  const vendor = vendorId
+    ? buildComparison(r.input, comparisonT(r.input.settings.locale), { admin: false, publicView: true }, comparisonSuitsT(r.input.settings.locale))
+        .columns.find(c => !c.us && c.key === vendorId)?.name ?? null
+    : null
+  const { title, description } = seoMeta('comparison', r.input.settings, { vendor })
   return {
     // `absolute`: app/layout.tsx's template would add the brand a second time.
     title: { absolute: title },

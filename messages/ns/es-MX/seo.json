@@ -1,0 +1,18 @@
+{
+  "home": {
+    "description": "Pedidos anticipados para recoger en food trucks y puestos de comida. Hora para recoger, capacidad de cocina y stock en un solo lugar. Pruébalo gratis."
+  },
+  "features": {
+    "description": "Pedidos anticipados, hora para recoger, pantalla de cocina, stock, alérgenos, combos, entregas a domicilio e impresión de comandas. Compara los planes.",
+    "descriptionNoDelivery": "Pedidos anticipados, hora para recoger, pantalla de cocina, stock, alérgenos, combos e impresión de comandas para food trucks. Compara los planes."
+  },
+  "faq": {
+    "description": "Respuestas sobre precios, comisiones, equipo, terminales, entregas a domicilio y cómo funcionan los pedidos anticipados online para food trucks.",
+    "descriptionNoDelivery": "Respuestas sobre precios, comisiones, equipo, terminales y cómo funcionan los pedidos anticipados online para food trucks y puestos de comida."
+  },
+  "comparison": {
+    "description": "Precios, comisiones y funciones de los sistemas de pedidos para food trucks en {country}, con fuentes y la fecha en que se revisó cada uno.",
+    "descriptionNamed": "Precios, comisiones y funciones de los sistemas de pedidos para food trucks en {country}, entre ellos {vendor}, con fuentes y la fecha en que se revisó cada uno."
+  },
+  "appDescription": "HatchGrab es un software de pedidos online y gestión de cocina creado para food trucks y catering móvil. Los clientes piden por adelantado y eligen una hora para recoger. El food truck controla la capacidad de cocina y el stock, y gestiona los pedidos online y en ventanilla desde una sola pantalla."
+}

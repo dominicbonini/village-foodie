@@ -8063,5 +8063,83 @@
       "townOrCity": "Ort eller stad",
       "district": "Distrikt"
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Foodtruck: beställningssystem & förbeställning | HatchGrab",
+      "description": "Förbeställning online med upphämtning för foodtruckar och streetfood. Upphämtningstider, kökskapacitet och lager på ett ställe. Prova gratis."
+    },
+    "features": {
+      "title": "Funktioner & abonnemang för foodtruck | HatchGrab {country}",
+      "titleNoCountry": "Funktioner & abonnemang för foodtruck | HatchGrab",
+      "description": "Förbeställning, upphämtningstider, köksskärm, lager, allergener, måltider, leverans och utskrift av köksbongar för foodtruckar. Jämför alla abonnemang.",
+      "descriptionNoDelivery": "Förbeställning, upphämtningstider, köksskärm, lager, allergener, måltider och utskrift av köksbongar för foodtruckar. Jämför alla abonnemang."
+    },
+    "faq": {
+      "title": "Foodtruck-beställning: vanliga frågor | HatchGrab {country}",
+      "titleNoCountry": "Foodtruck-beställning: vanliga frågor | HatchGrab",
+      "description": "Svar om priser, avgifter, utrustning, kortterminaler, leverans och hur förbeställning online fungerar för foodtruckar och streetfood.",
+      "descriptionNoDelivery": "Svar om priser, avgifter, utrustning, kortterminaler och hur förbeställning online fungerar för foodtruckar och streetfood."
+    },
+    "comparison": {
+      "title": "Jämför beställningssystem foodtruck ({country}) | HatchGrab",
+      "titleNoCountry": "Jämför beställningssystem för foodtruck | HatchGrab",
+      "description": "Beställningssystem för foodtruckar ({country}): priser, avgifter och funktioner, med källor och datum för när varje uppgift kontrollerades.",
+      "descriptionNamed": "Beställningssystem för foodtruckar ({country}), bland annat {vendor}: priser, avgifter och funktioner, med källor och datum för varje kontroll."
+    },
+    "productInfo": {
+      "title": "HatchGrab produktinformation ({country})",
+      "titleNoCountry": "HatchGrab produktinformation",
+      "description": "HatchGrab är programvara för onlinebeställning och kökshantering, byggd för foodtruckar och mobil catering. Funktioner, abonnemang och priser ({country}).",
+      "descriptionNoCountry": "HatchGrab är programvara för onlinebeställning och kökshantering, byggd för foodtruckar och mobil catering. Funktioner, abonnemang och priser."
+    },
+    "appDescription": "HatchGrab är programvara för onlinebeställning och kökshantering, byggd för foodtruckar och mobil catering. Kunderna beställer i förväg och väljer en upphämtningstid. Foodtrucken styr kökskapacitet och lager och hanterar beställningar online och på plats från en och samma skärm.",
+    "productInfoLink": "HatchGrab produktinformation: funktioner, priser och företagsuppgifter"
+  },
+  "productInfo": {
+    "h1": "HatchGrab: produktinformation",
+    "intro": "HatchGrab är programvara för onlinebeställning och kökshantering, byggd för foodtruckar och mobil catering.",
+    "company": "Företag",
+    "website": "Webbplats",
+    "doesTitle": "Det här gör HatchGrab",
+    "does": {
+      "preorders": "Förbeställning online från kundens mobil, utan någon app att ladda ner",
+      "collectionTimes": "Kunderna väljer en upphämtningstid, och du kan begränsa tiderna som erbjuds till vad köket hinner laga",
+      "stock": "Lagerhantering, där varor markeras som slutsålda",
+      "kitchenScreenApps": "Köksskärm för beställningar online och på plats samlat, i webbläsaren och i apparna för iPad och Android",
+      "kitchenScreenWeb": "Köksskärm för beställningar online och på plats samlat, i webbläsaren",
+      "schedulePage": "Schemasida som visar var foodtrucken står",
+      "allergens": "Allergeninformation för varje rätt",
+      "mealDeals": "Måltider",
+      "privateEvents": "Privata evenemang",
+      "delivery": "Leveransbeställningar",
+      "ticketPrinting": "Utskrift av köksbongar i apparna för iPad och Android",
+      "whatsapp": "Automatiska svar på WhatsApp",
+      "socialGraphics": "Schemagrafik för sociala medier"
+    },
+    "withPlans": "{item} ({plans})",
+    "pricesTitle": "Priser ({country})",
+    "price": {
+      "line": "{plan}: {terms}",
+      "join": "{a}, {b}",
+      "noMonthly": "ingen månadsavgift",
+      "monthly": "{price} i månaden",
+      "fee": "HatchGrabs avgift {fee} på onlinebeställningar",
+      "includedThen": "onlinebeställningar upp till {included} i månaden ingår, därefter {fee}",
+      "noFee": "ingen avgift till HatchGrab på onlinebeställningar"
+    },
+    "walkUpFree": "Beställningar på plats har aldrig någon avgift till HatchGrab",
+    "cardFees": "Kortavgifter för onlinebeställningar tas ut separat",
+    "trial": "Gratis provperiod, inget kort behövs",
+    "notTitle": "Det här är HatchGrab inte",
+    "notTill": "Inte ett kassasystem eller en kortläsare: det fungerar ihop med kortterminalen som foodtrucken redan använder",
+    "notMarketplace": "Inte en leveransplattform: kunderna beställer direkt från foodtrucken",
+    "pagesTitle": "Officiella sidor",
+    "pages": {
+      "features": "Funktioner och abonnemang",
+      "faq": "Vanliga frågor",
+      "comparison": "Beställningssystem för foodtruckar – jämförelse"
+    },
+    "lastUpdated": "Senast uppdaterad: {date}"
   }
 }

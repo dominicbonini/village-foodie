@@ -1,0 +1,46 @@
+{
+  "h1": "HatchGrab: taarifa za bidhaa",
+  "intro": "HatchGrab ni programu ya oda mtandaoni na usimamizi wa jiko, iliyotengenezwa kwa ajili ya food truck na huduma za upishi zinazotembea.",
+  "company": "Kampuni",
+  "website": "Tovuti",
+  "doesTitle": "HatchGrab inafanya nini",
+  "does": {
+    "preorders": "Oda za mapema mtandaoni kutoka kwenye simu ya mteja, bila kupakua programu",
+    "collectionTimes": "Wateja wanachagua muda wa kuchukua oda, na unaweza kuweka kikomo cha nyakati zinazotolewa kulingana na kiasi ambacho jiko linaweza kupika",
+    "stock": "Ufuatiliaji wa stoku, bidhaa zikionyeshwa kuwa zimeisha",
+    "kitchenScreenApps": "Skrini ya jikoni kwa oda za mtandaoni na za papo hapo kwa pamoja, kwenye kivinjari na kwenye programu za iPad na Android",
+    "kitchenScreenWeb": "Skrini ya jikoni kwa oda za mtandaoni na za papo hapo kwa pamoja, kwenye kivinjari",
+    "schedulePage": "Ukurasa wa ratiba unaoonyesha mahali food truck inapofanya biashara",
+    "allergens": "Taarifa za viambato vinavyosababisha mzio kwa kila mlo",
+    "mealDeals": "Ofa za mlo (combo)",
+    "privateEvents": "Shughuli binafsi",
+    "delivery": "Oda za kusafirishwa",
+    "ticketPrinting": "Kuchapisha tiketi za jikoni kwenye programu za iPad na Android",
+    "whatsapp": "Majibu ya kiotomatiki ya WhatsApp",
+    "socialGraphics": "Picha za ratiba kwa mitandao ya kijamii"
+  },
+  "withPlans": "{item} ({plans})",
+  "pricesTitle": "Bei ({country})",
+  "price": {
+    "line": "{plan}: {terms}",
+    "join": "{a}, {b}",
+    "noMonthly": "hakuna ada ya kila mwezi",
+    "monthly": "{price} kwa mwezi",
+    "fee": "ada ya HatchGrab ya {fee} kwa oda za mtandaoni",
+    "includedThen": "oda za mtandaoni za hadi {included} zimejumuishwa kila mwezi, kisha {fee}",
+    "noFee": "hakuna ada ya HatchGrab kwa oda za mtandaoni"
+  },
+  "walkUpFree": "Oda za papo hapo hazitozwi ada ya HatchGrab kamwe",
+  "cardFees": "Ada za kuchakata malipo ya kadi kwa oda za mtandaoni hutozwa kando",
+  "trial": "Jaribio bila malipo, hakuna kadi inayohitajika",
+  "notTitle": "Kile ambacho HatchGrab si",
+  "notTill": "Si POS wala mashine ya kadi: inafanya kazi pamoja na mashine ya kadi ambayo food truck tayari inatumia",
+  "notMarketplace": "Si jukwaa la kusafirisha chakula: wateja wanaagiza moja kwa moja kutoka kwa food truck",
+  "pagesTitle": "Kurasa rasmi",
+  "pages": {
+    "features": "Huduma na vifurushi",
+    "faq": "Maswali yanayoulizwa mara kwa mara",
+    "comparison": "Ulinganisho wa mifumo ya oda kwa food truck"
+  },
+  "lastUpdated": "Ilisasishwa mwisho: {date}"
+}
