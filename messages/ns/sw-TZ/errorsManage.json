@@ -235,5 +235,16 @@
   "cost_invalid": "Weka gharama ya 0 au zaidi, au acha kisanduku wazi.",
   "event_cannot_start": "{status, select, unconfirmed {Huwezi kuanzisha tukio hili (halijaidhinishwa).} open {Huwezi kuanzisha tukio hili (tayari limeanza).} cancelled {Huwezi kuanzisha tukio hili (limeghairiwa).} other {Huwezi kuanzisha tukio hili (hali: {status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Huwezi kumaliza tukio hili (halijaidhinishwa).} confirmed {Huwezi kumaliza tukio hili (halijaanza).} closed {Huwezi kumaliza tukio hili (tayari limekwisha).} cancelled {Huwezi kumaliza tukio hili (limeghairiwa).} other {Huwezi kumaliza tukio hili (hali: {status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Tukio hili halihitaji idhini tena (tayari limeidhinishwa).} open {Tukio hili halihitaji idhini tena (tayari limeanza).} closed {Tukio hili halihitaji idhini tena (tayari limekwisha).} cancelled {Tukio hili halihitaji idhini tena (limeghairiwa).} other {Tukio hili halihitaji idhini tena (hali: {status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Tukio hili halihitaji idhini tena (tayari limeidhinishwa).} open {Tukio hili halihitaji idhini tena (tayari limeanza).} closed {Tukio hili halihitaji idhini tena (tayari limekwisha).} cancelled {Tukio hili halihitaji idhini tena (limeghairiwa).} other {Tukio hili halihitaji idhini tena (hali: {status}).}}",
+  "van_clash": "{van} tayari lina tukio tarehe {date} kuanzia {start} hadi {end}.",
+  "van_clash_more": "{van} tayari lina tukio tarehe {date} kuanzia {start} hadi {end} (na {count, plural, one {tarehe # nyingine} other {tarehe # nyingine}}).",
+  "van_clash_unnamed": "Gari lako tayari lina tukio tarehe {date} kuanzia {start} hadi {end}.",
+  "van_clash_unnamed_more": "Gari lako tayari lina tukio tarehe {date} kuanzia {start} hadi {end} (na {count, plural, one {tarehe # nyingine} other {tarehe # nyingine}}).",
+  "pitch_invalid": "Kagua kituo cha kudumu: mahali, muda, siku na tarehe.",
+  "pitch_no_dates": "Machaguo haya hayaleti tarehe yoyote. Kagua siku na tarehe ya mwisho.",
+  "pitch_past_date": "Tarehe ya kwanza haiwezi kuwa iliyopita.",
+  "pitch_not_found": "Kituo hicho cha kudumu hakikupatikana. Pakia ukurasa upya.",
+  "pitch_date_not_skipped": "Tarehe hiyo si mojawapo ya tarehe zilizorukwa za kituo hiki cha kudumu.",
+  "pitch_date_past": "Tarehe hiyo imeshapita.",
+  "pitch_date_after_end": "Tarehe hiyo iko baada ya tarehe ya mwisho ya kituo hiki cha kudumu."
 }

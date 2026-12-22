@@ -235,5 +235,16 @@
   "cost_invalid": "0 ወይም ከዚያ በላይ የሆነ ወጪ ያስገቡ፤ ወይም ሳጥኑን ባዶ ይተዉት።",
   "event_cannot_start": "{status, select, unconfirmed {ይህን ዝግጅት መጀመር አይቻልም (አልጸደቀም)።} open {ይህን ዝግጅት መጀመር አይቻልም (አስቀድሞ ተጀምሯል)።} cancelled {ይህን ዝግጅት መጀመር አይቻልም (ተሰርዟል)።} other {ይህን ዝግጅት መጀመር አይቻልም ({status})።}}",
   "event_cannot_finish": "{status, select, unconfirmed {ይህን ዝግጅት ማጠናቀቅ አይቻልም (አልጸደቀም)።} confirmed {ይህን ዝግጅት ማጠናቀቅ አይቻልም (አልተጀመረም)።} closed {ይህን ዝግጅት ማጠናቀቅ አይቻልም (አስቀድሞ ተጠናቋል)።} cancelled {ይህን ዝግጅት ማጠናቀቅ አይቻልም (ተሰርዟል)።} other {ይህን ዝግጅት ማጠናቀቅ አይቻልም ({status})።}}",
-  "event_cannot_dismiss": "{status, select, confirmed {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (አስቀድሞ ጸድቋል)።} open {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (አስቀድሞ ተጀምሯል)።} closed {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (አስቀድሞ ተጠናቋል)።} cancelled {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (ተሰርዟል)።} other {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም ({status})።}}"
+  "event_cannot_dismiss": "{status, select, confirmed {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (አስቀድሞ ጸድቋል)።} open {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (አስቀድሞ ተጀምሯል)።} closed {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (አስቀድሞ ተጠናቋል)።} cancelled {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (ተሰርዟል)።} other {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም ({status})።}}",
+  "van_clash": "{van} በ{date} ከ{start} እስከ {end} ቀድሞውኑ ዝግጅት አለው።",
+  "van_clash_more": "{van} በ{date} ከ{start} እስከ {end} ቀድሞውኑ ዝግጅት አለው (እና {count, plural, one {ሌላ # ቀን} other {ሌሎች # ቀናት}})።",
+  "van_clash_unnamed": "ተሽከርካሪዎ በ{date} ከ{start} እስከ {end} ቀድሞውኑ ዝግጅት አለው።",
+  "van_clash_unnamed_more": "ተሽከርካሪዎ በ{date} ከ{start} እስከ {end} ቀድሞውኑ ዝግጅት አለው (እና {count, plural, one {ሌላ # ቀን} other {ሌሎች # ቀናት}})።",
+  "pitch_invalid": "ቋሚ ቦታውን ይፈትሹ፦ ቦታውን፣ ሰዓቶቹን፣ ቀናቱን እና ቀኖቹን።",
+  "pitch_no_dates": "እነዚህ ምርጫዎች ምንም ቀን አይፈጥሩም። ቀናቱን እና የማብቂያ ቀኑን ይፈትሹ።",
+  "pitch_past_date": "የመጀመሪያው ቀን ያለፈ ሊሆን አይችልም።",
+  "pitch_not_found": "ያ ቋሚ ቦታ አልተገኘም። ገጹን እንደገና ይጫኑ።",
+  "pitch_date_not_skipped": "ያ ቀን ከዚህ ቋሚ ቦታ የተዘለሉ ቀናት አንዱ አይደለም።",
+  "pitch_date_past": "ያ ቀን አልፏል።",
+  "pitch_date_after_end": "ያ ቀን ከዚህ ቋሚ ቦታ የመጨረሻ ቀን በኋላ ነው።"
 }

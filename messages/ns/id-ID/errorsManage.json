@@ -235,5 +235,16 @@
   "cost_invalid": "Masukkan biaya 0 atau lebih, atau kosongkan kolomnya.",
   "event_cannot_start": "{status, select, unconfirmed {Acara ini tidak bisa dimulai (belum disetujui).} open {Acara ini tidak bisa dimulai (sudah dimulai).} cancelled {Acara ini tidak bisa dimulai (dibatalkan).} other {Acara ini tidak bisa dimulai ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Acara ini tidak bisa diselesaikan (belum disetujui).} confirmed {Acara ini tidak bisa diselesaikan (belum dimulai).} closed {Acara ini tidak bisa diselesaikan (sudah selesai).} cancelled {Acara ini tidak bisa diselesaikan (dibatalkan).} other {Acara ini tidak bisa diselesaikan ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Acara ini tidak perlu disetujui lagi (sudah disetujui).} open {Acara ini tidak perlu disetujui lagi (sudah dimulai).} closed {Acara ini tidak perlu disetujui lagi (sudah selesai).} cancelled {Acara ini tidak perlu disetujui lagi (dibatalkan).} other {Acara ini tidak perlu disetujui lagi ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Acara ini tidak perlu disetujui lagi (sudah disetujui).} open {Acara ini tidak perlu disetujui lagi (sudah dimulai).} closed {Acara ini tidak perlu disetujui lagi (sudah selesai).} cancelled {Acara ini tidak perlu disetujui lagi (dibatalkan).} other {Acara ini tidak perlu disetujui lagi ({status}).}}",
+  "van_clash": "{van} sudah punya acara pada {date} dari {start} sampai {end}.",
+  "van_clash_more": "{van} sudah punya acara pada {date} dari {start} sampai {end} (dan {count, plural, other {# tanggal lain}}).",
+  "van_clash_unnamed": "Kendaraan Anda sudah punya acara pada {date} dari {start} sampai {end}.",
+  "van_clash_unnamed_more": "Kendaraan Anda sudah punya acara pada {date} dari {start} sampai {end} (dan {count, plural, other {# tanggal lain}}).",
+  "pitch_invalid": "Periksa lokasi rutin: tempat, jam, hari, dan tanggalnya.",
+  "pitch_no_dates": "Pilihan ini tidak menghasilkan tanggal apa pun. Periksa hari dan tanggal akhirnya.",
+  "pitch_past_date": "Tanggal pertama tidak boleh sudah lewat.",
+  "pitch_not_found": "Lokasi rutin itu tidak ditemukan. Muat ulang halaman.",
+  "pitch_date_not_skipped": "Tanggal itu tidak termasuk tanggal yang dilewati di lokasi rutin ini.",
+  "pitch_date_past": "Tanggal itu sudah lewat.",
+  "pitch_date_after_end": "Tanggal itu setelah tanggal terakhir lokasi rutin ini."
 }

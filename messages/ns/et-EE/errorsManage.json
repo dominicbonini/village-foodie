@@ -235,5 +235,16 @@
   "cost_invalid": "Sisesta kulu 0 või rohkem või jäta väli tühjaks.",
   "event_cannot_start": "{status, select, unconfirmed {Üritust ei saa alustada (pole kinnitatud).} open {Üritust ei saa alustada (juba alustatud).} cancelled {Üritust ei saa alustada (tühistatud).} other {Üritust ei saa alustada ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Üritust ei saa lõpetada (pole kinnitatud).} confirmed {Üritust ei saa lõpetada (pole alustatud).} closed {Üritust ei saa lõpetada (juba lõppenud).} cancelled {Üritust ei saa lõpetada (tühistatud).} other {Üritust ei saa lõpetada ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {See üritus ei vaja enam kinnitamist (juba kinnitatud).} open {See üritus ei vaja enam kinnitamist (juba alustatud).} closed {See üritus ei vaja enam kinnitamist (juba lõppenud).} cancelled {See üritus ei vaja enam kinnitamist (tühistatud).} other {See üritus ei vaja enam kinnitamist ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {See üritus ei vaja enam kinnitamist (juba kinnitatud).} open {See üritus ei vaja enam kinnitamist (juba alustatud).} closed {See üritus ei vaja enam kinnitamist (juba lõppenud).} cancelled {See üritus ei vaja enam kinnitamist (tühistatud).} other {See üritus ei vaja enam kinnitamist ({status}).}}",
+  "van_clash": "{van} on juba hõivatud: üritus {date} kell {start}–{end}.",
+  "van_clash_more": "{van} on juba hõivatud: üritus {date} kell {start}–{end} (ja veel {count, plural, one {# kuupäeval} other {# kuupäeval}}).",
+  "van_clash_unnamed": "Sinu toiduauto on juba hõivatud: üritus {date} kell {start}–{end}.",
+  "van_clash_unnamed_more": "Sinu toiduauto on juba hõivatud: üritus {date} kell {start}–{end} (ja veel {count, plural, one {# kuupäeval} other {# kuupäeval}}).",
+  "pitch_invalid": "Kontrolli püsikohta: koht, kellaajad, päevad ja kuupäevad.",
+  "pitch_no_dates": "Nende valikutega ei teki ühtegi kuupäeva. Kontrolli päevi ja lõppkuupäeva.",
+  "pitch_past_date": "Esimene kuupäev ei saa olla minevikus.",
+  "pitch_not_found": "Seda püsikohta ei leitud. Laadi leht uuesti.",
+  "pitch_date_not_skipped": "See kuupäev ei ole selle püsikoha vahele jäetud kuupäevade hulgas.",
+  "pitch_date_past": "See kuupäev on möödas.",
+  "pitch_date_after_end": "See kuupäev on pärast selle püsikoha viimast kuupäeva."
 }

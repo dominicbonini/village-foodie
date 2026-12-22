@@ -235,5 +235,16 @@
   "cost_invalid": "Skriv inn en kostpris på 0 eller mer, eller la feltet stå tomt.",
   "event_cannot_start": "{status, select, unconfirmed {Kan ikke starte arrangementet (ikke godkjent).} open {Kan ikke starte arrangementet (allerede startet).} cancelled {Kan ikke starte arrangementet (avlyst).} other {Kan ikke starte arrangementet ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Kan ikke avslutte arrangementet (ikke godkjent).} confirmed {Kan ikke avslutte arrangementet (ikke startet).} closed {Kan ikke avslutte arrangementet (allerede ferdig).} cancelled {Kan ikke avslutte arrangementet (avlyst).} other {Kan ikke avslutte arrangementet ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Arrangementet trenger ikke godkjenning lenger (allerede godkjent).} open {Arrangementet trenger ikke godkjenning lenger (allerede startet).} closed {Arrangementet trenger ikke godkjenning lenger (allerede ferdig).} cancelled {Arrangementet trenger ikke godkjenning lenger (avlyst).} other {Arrangementet trenger ikke godkjenning lenger ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Arrangementet trenger ikke godkjenning lenger (allerede godkjent).} open {Arrangementet trenger ikke godkjenning lenger (allerede startet).} closed {Arrangementet trenger ikke godkjenning lenger (allerede ferdig).} cancelled {Arrangementet trenger ikke godkjenning lenger (avlyst).} other {Arrangementet trenger ikke godkjenning lenger ({status}).}}",
+  "van_clash": "{van} har allerede et arrangement {date} fra {start} til {end}.",
+  "van_clash_more": "{van} har allerede et arrangement {date} fra {start} til {end} (og på {count, plural, one {# dato til} other {# datoer til}}).",
+  "van_clash_unnamed": "Matbilen din har allerede et arrangement {date} fra {start} til {end}.",
+  "van_clash_unnamed_more": "Matbilen din har allerede et arrangement {date} fra {start} til {end} (og på {count, plural, one {# dato til} other {# datoer til}}).",
+  "pitch_invalid": "Sjekk den faste standplassen: stedet, tidene, dagene og datoene.",
+  "pitch_no_dates": "Disse valgene gir ingen datoer. Sjekk dagene og sluttdatoen.",
+  "pitch_past_date": "Den første datoen kan ikke være tilbake i tid.",
+  "pitch_not_found": "Fant ikke den faste standplassen. Last inn siden på nytt.",
+  "pitch_date_not_skipped": "Den datoen er ikke blant datoene som hoppes over for denne faste standplassen.",
+  "pitch_date_past": "Den datoen har allerede vært.",
+  "pitch_date_after_end": "Den datoen er etter den siste datoen for denne faste standplassen."
 }

@@ -1,0 +1,23 @@
+{
+  "pill": "Regular spots ({count})",
+  "pillPlain": "Regular spots",
+  "repeat": {
+    "helper": "Make this a regular spot: same place and times on the days you choose",
+    "hoursHelper": "Different hours on different days? Add a second regular spot.",
+    "add": "Add regular spot",
+    "added": "Regular spot added · {count, plural, one {# date} other {# dates}}",
+    "spacing": "Pickup time spacing"
+  },
+  "tag": {
+    "weekly": "Regular spot · {days}",
+    "everyN": "Regular spot · every {n} weeks · {days}",
+    "monthly": "Regular spot · {nth, select, first {1st} second {2nd} third {3rd} fourth {4th} other {last}} {day}"
+  },
+  "panel": {
+    "title": "Regular spots",
+    "empty": "No regular spots yet. Switch on “Repeat this event” when you add an event."
+  },
+  "scope": {
+    "body": "This date is part of a regular spot ({label})."
+  }
+}

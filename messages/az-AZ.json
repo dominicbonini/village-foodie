@@ -3564,7 +3564,18 @@
     "cost_invalid": "0 və ya daha çox dəyər daxil edin, ya da xananı boş saxlayın.",
     "event_cannot_start": "{status, select, unconfirmed {Tədbiri başlatmaq olmur (təsdiqlənməyib).} open {Tədbiri başlatmaq olmur (artıq başlayıb).} cancelled {Tədbiri başlatmaq olmur (ləğv edilib).} other {Tədbiri başlatmaq olmur ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Tədbiri bitirmək olmur (təsdiqlənməyib).} confirmed {Tədbiri bitirmək olmur (başlamayıb).} closed {Tədbiri bitirmək olmur (artıq bitib).} cancelled {Tədbiri bitirmək olmur (ləğv edilib).} other {Tədbiri bitirmək olmur ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Bu tədbirə artıq təsdiq lazım deyil (artıq təsdiqlənib).} open {Bu tədbirə artıq təsdiq lazım deyil (artıq başlayıb).} closed {Bu tədbirə artıq təsdiq lazım deyil (artıq bitib).} cancelled {Bu tədbirə artıq təsdiq lazım deyil (ləğv edilib).} other {Bu tədbirə artıq təsdiq lazım deyil ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Bu tədbirə artıq təsdiq lazım deyil (artıq təsdiqlənib).} open {Bu tədbirə artıq təsdiq lazım deyil (artıq başlayıb).} closed {Bu tədbirə artıq təsdiq lazım deyil (artıq bitib).} cancelled {Bu tədbirə artıq təsdiq lazım deyil (ləğv edilib).} other {Bu tədbirə artıq təsdiq lazım deyil ({status}).}}",
+    "van_clash": "{van} maşınının {date} tarixində {start}–{end} arası artıq tədbiri var.",
+    "van_clash_more": "{van} maşınının {date} tarixində {start}–{end} arası artıq tədbiri var (və daha {count, plural, one {# tarix} other {# tarix}}).",
+    "van_clash_unnamed": "Maşınınızın {date} tarixində {start}–{end} arası artıq tədbiri var.",
+    "van_clash_unnamed_more": "Maşınınızın {date} tarixində {start}–{end} arası artıq tədbiri var (və daha {count, plural, one {# tarix} other {# tarix}}).",
+    "pitch_invalid": "Daimi məkanı yoxlayın: yeri, vaxtları, günləri və tarixləri.",
+    "pitch_no_dates": "Bu seçimlərlə heç bir tarix alınmır. Günləri və bitmə tarixini yoxlayın.",
+    "pitch_past_date": "İlk tarix keçmişdə ola bilməz.",
+    "pitch_not_found": "Bu daimi məkan tapılmadı. Səhifəni yeniləyin.",
+    "pitch_date_not_skipped": "Bu tarix bu daimi məkanın buraxılmış tarixləri arasında deyil.",
+    "pitch_date_past": "Bu tarix artıq keçib.",
+    "pitch_date_after_end": "Bu tarix bu daimi məkanın son tarixindən sonradır."
   },
   "tradeArea": {
     "country_missing": "Food truck-ınızın yerləşdiyi ölkəni seçin.",
@@ -8270,6 +8281,120 @@
         "terminal": "Yerində ödənişlər üçün mövcud POS-terminalınızdan istifadə etməyə davam edin: HatchGrab kassa deyil"
       },
       "cta": "Menyunuzun şəklini yükləyin və mətbəx ekranınızı 60 saniyədən az vaxtda görün."
+    }
+  },
+  "regularPitches": {
+    "pill": "Daimi məkanlar ({count})",
+    "pillPlain": "Daimi məkanlar",
+    "repeat": {
+      "switch": "Bu tədbiri təkrarla",
+      "helper": "Bunu daimi məkan edin: seçdiyiniz günlərdə eyni yer və eyni vaxt",
+      "repeatLabel": "Təkrar",
+      "every1": "Hər həftə",
+      "everyN": "Hər {n} həftədən bir",
+      "monthly": "Ayda bir dəfə: {nth, select, first {1-ci həftə} second {2-ci həftə} third {3-cü həftə} fourth {4-cü həftə} other {son həftə}}, {day}",
+      "pickDateFirst": "Ayda bir dəfə təkrarlamaq üçün əvvəlcə yuxarıda ilk tarixi seçin.",
+      "daysLabel": "Günlər",
+      "hoursHelper": "Müxtəlif günlərdə müxtəlif saatlar? İkinci daimi məkan əlavə edin.",
+      "untilLabel": "Nə vaxtadək təkrarlansın",
+      "untilDate": "Tarixədək",
+      "noEnd": "Bitmə tarixi yoxdur",
+      "noEndHelper": "Bitmə tarixi olmadıqda yeni tarixlər avtomatik əlavə olunmağa davam edir.",
+      "addSkip": "+ Buraxılacaq tarixlər əlavə et",
+      "skipPick": "Buraxılacaq tarixi seçin",
+      "removeSkip": "{date} tarixini buraxılacaq tarixlərdən çıxar",
+      "skippedLabel": "Buraxılacaq tarixlər",
+      "previewCount": "{summary} · {count, plural, one {# tarix} other {# tarix}}",
+      "anyDate": "Sonra istənilən tarixi ayrıca dəyişə və ya ləğv edə bilərsiniz.",
+      "noDates": "İlk tarixlə bitmə tarixi arasında heç bir tarix düşmür.",
+      "box": "Hər tarix bu ayarlarla başlayır",
+      "boxAbove": "Yuxarıda seçilmiş tədbir növü, müştərilər üçün qeydlər və çatdırılma da hər tarixə tətbiq olunur.",
+      "deals": "Kombo menyular",
+      "noDeals": "Hələ kombo menyunuz yoxdur.",
+      "spacing": "Götürmə vaxtları arasındakı interval",
+      "spacingUsual": "Maşın üçün ayarlandığı kimi",
+      "spacingMins": "Hər {n} dəqiqədən bir",
+      "add": "Daimi məkan əlavə et",
+      "adding": "Əlavə edilir…",
+      "added": "Daimi məkan əlavə edildi · {count, plural, one {# tarix} other {# tarix}}",
+      "skipClashes": "{count, plural, one {Bu tarixi} other {Bu # tarixi}} burax"
+    },
+    "tag": {
+      "weekly": "Daimi məkan · {days}",
+      "everyN": "Daimi məkan · hər {n} həftədən bir · {days}",
+      "monthly": "Daimi məkan · {nth, select, first {1-ci həftə} second {2-ci həftə} third {3-cü həftə} fourth {4-cü həftə} other {son həftə}}, {day}"
+    },
+    "summary": {
+      "weekly": "Hər həftə: {days}",
+      "everyN": "Hər {n} həftədən bir: {days}",
+      "monthly": "Hər ay: ayın {nth, select, first {1-ci həftəsi} second {2-ci həftəsi} third {3-cü həftəsi} fourth {4-cü həftəsi} other {son həftəsi}}, {day}"
+    },
+    "list": {
+      "changed": "Bu tarix üçün dəyişdirilib",
+      "showLater": "Sonrakı tarixləri göstər",
+      "showLaterCount": "Sonrakı tarixləri göstər ({count})",
+      "hideLater": "Sonrakı tarixləri gizlət",
+      "websiteTime": "Saytınız bu tarix üçün {time} göstərir.",
+      "dismiss": "Bağla"
+    },
+    "panel": {
+      "title": "Daimi məkanlar",
+      "intro": "Hər həftə və ya hər ay eyni günlərdə getdiyiniz yerlər. Hər tarix ayrıca dəyişə və ya ləğv edə biləcəyiniz adi tədbirdir.",
+      "empty": "Hələ daimi məkan yoxdur. Tədbir əlavə edərkən “Bu tədbiri təkrarla” düyməsini açın.",
+      "until": "{date} tarixinədək",
+      "noEnd": "Bitmə tarixi yoxdur",
+      "ended": "{date} tarixində bitib",
+      "next": "Növbəti: {date}, {time}",
+      "noNext": "Qarşıda tarix yoxdur",
+      "standard": "Standart",
+      "editFuture": "Gələcək tarixləri dəyiş",
+      "stopFuture": "Gələcək tarixləri dayandır",
+      "skipped": "Buraxılmış tarixlər ({count})",
+      "addBack": "Bu tarixi geri qaytar",
+      "addedBack": "{date} geri qaytarıldı"
+    },
+    "edit": {
+      "title": "Gələcək tarixləri dəyiş",
+      "intro": "Dəyişikliklər bu gündən sonrakı tarixlərə tətbiq olunur. Sifarişi olan tarixlər, bugünkü tarix və ayrıca dəyişdirilmiş tarixlər olduğu kimi qalır.",
+      "start": "Başlama vaxtı",
+      "end": "Bitmə vaxtı",
+      "van": "Maşın",
+      "venue": "Məkanın adı",
+      "type": "Tədbir növü",
+      "delivery": "Çatdırılma",
+      "notes": "Müştərilər üçün qeydlər",
+      "cancel": "Ləğv et",
+      "save": "Gələcək tarixləri yadda saxla",
+      "saving": "Yadda saxlanılır…"
+    },
+    "scope": {
+      "title": "Hansı tarixlər dəyişsin?",
+      "body": "Bu tarix daimi məkanın bir hissəsidir ({label}).",
+      "onlyThis": "Yalnız bu tarix",
+      "onlyThisHelp": "Digər tarixlər olduğu kimi qalır. Bu tarix “Bu tarix üçün dəyişdirilib” kimi işarələnir.",
+      "thisAndFuture": "Bu və gələcək tarixlər",
+      "thisAndFutureHelp": "Sifarişi olan tarixlər və ayrıca dəyişdirilmiş tarixlər olduğu kimi qalır.",
+      "back": "Geri"
+    },
+    "notice": {
+      "title": "Gələcək tarixlər yeniləndi",
+      "updated": "{count, plural, =0 {Başqa tarixlərin dəyişməsinə ehtiyac olmadı.} one {# tarix yeniləndi.} other {# tarix yeniləndi.}}",
+      "withOrders": "{count, plural, one {Bu tarixdə sifarişlər var, ona görə olduğu kimi qaldı:} other {Bu tarixlərdə sifarişlər var, ona görə olduğu kimi qaldılar:}}",
+      "orders": "{date} · {count, plural, one {# sifariş} other {# sifariş}}",
+      "open": "Aç",
+      "keptOwn": "{count, plural, one {# tarix öz dəyişikliklərini saxladı.} other {# tarix öz dəyişikliklərini saxladı.}}",
+      "close": "Hazırdır"
+    },
+    "stop": {
+      "title": "Gələcək tarixləri dayandır",
+      "body": "Saxlanılacaq son tarixi seçin. Ondan sonrakı tarixlər silinir.",
+      "lastKeep": "Saxlanılacaq son tarix",
+      "none": "Bu gündən sonra heç biri",
+      "ordersStay": "Artıq sifarişi olan tarixlər qalır.",
+      "confirm": "Gələcək tarixləri dayandır",
+      "stopping": "Dayandırılır…",
+      "done": "{count, plural, =0 {Heç bir tarix silinmədi.} one {# tarix silindi.} other {# tarix silindi.}}",
+      "kept": "{date} tarixində {count, plural, one {# sifariş} other {# sifariş}} var, ona görə qalır. Orada olmayacaqsınızsa, onu ayrıca ləğv edin. Müştərilərə xəbər verilir."
     }
   }
 }

@@ -160,6 +160,9 @@ import { SETTING_COPY } from '@/lib/settings-copy'   // Billing's not-started wo
 import { resolveVanTakesCash } from '@/lib/event-types/resolve'
 import { Walkthrough, WalkthroughIntro } from '@/components/manage/Walkthrough'
 import { WALKTHROUGH_STOPS, readWalkthroughState, writeWalkthroughState, type WalkthroughState } from '@/lib/walkthrough'
+// repeat-events (22 December 2026): regular pitches — the Repeat part of Add event, the pill, the date question and notice, the list's tags.
+import { RepeatSection, RegularPitchesPanel, PitchTag, WebsiteTimeLine, PitchScopeQuestion, PitchNotice, usePitches, blankRepeat, repeatPayload, SHOW_WEEKS_DAYS, type RepeatState, type PitchNoticeData } from '@/components/manage/RegularPitches'
+import { pitchLabel, type LabelT } from '@/lib/regular-pitches/label'
 import { VanFilter, matchesVanFilter, vanFilterLabel, vanFilterFilenameSuffix, VAN_FILTER_ALL, type VanFilterValue } from '@/components/manage/VanFilter'
 import { isNativeApp } from '@/lib/native/device'
 // Both store badges, from one component — the order and the colour are vendor rules. See the card below.
@@ -515,6 +518,9 @@ const LEGACY_TAB_TO_MENU_SECTION: Record<string, MenuSection> = {
  */
 const SCHEDULE_SECTIONS: { id: ScheduleSection; label: string }[] = [
   { id: 'events', label: 'Events' },
+  /* repeat-events (22 December 2026): Regular pitches, between Events and Event types (spec: "Events · Regular pitches (count) · Event
+   * types"). Every plan. */
+  { id: 'regular-pitches', label: 'Regular pitches' },
   /* ⚠️ THE ID IS HYPHENATED, matching `?section=event-types`. It is not `eventTypes`: every other id
    * here is what appears in the URL, and a camelCase one would need a mapping nothing else needs. */
   { id: 'event-types', label: 'Event types' },
@@ -1234,7 +1240,8 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
       body: JSON.stringify({ token, action, ...extra }),
     })
     const data = await res.json()
-    if (!res.ok) throw new Error(data.error || tRef.current('requestFailed'))
+    // repeat-events: the refusal's body rides on the error (a same-van clash names its dates, so Add event can offer to skip them).
+    if (!res.ok) throw Object.assign(new Error(data.error || tRef.current('requestFailed')), { data })
     return data
   }, [token])
 
@@ -7972,6 +7979,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
   const tDelivery = useT('delivery')   // delivery-1: the Edit event Delivery row
   const tI = useT('manageScheduleImport')
   const tP = useT('privateEvents')
+  const tR = useT('regularPitches')   // repeat-events
   const addrFormat = addressFormatOrDefault(tabSettings.addressFormat)   // address-formats-2: the truck's address format — every form below reads it
   const addrWords = useAddressWords(addrFormat)
   const pcUpper = upperCasesPostcode(addrFormat)
@@ -8062,6 +8070,17 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
   const [cancellingEvent, setCancellingEvent] = useState<TruckEvent | null>(null)
   const [affectedOrderCount, setAffectedOrderCount] = useState(0)
   const [editingEvent, setEditingEvent] = useState<EditingEvent | null>(null)
+  /* ══ repeat-events (22 December 2026): REGULAR PITCHES ══════════════════════════════════════════════════════════════════
+   * The truck's pitches (the pill's count, the list's tags), the Repeat part of Add event, a same-van clash refused on save, the
+   * "Only this date / This date and future dates" question, and the notice after a future-dates change. */
+  const { pitches, reload: reloadPitches } = usePitches(api, isActive)
+  useEffect(() => { if (isActive && section === 'regular-pitches') void reloadPitches() }, [isActive, section, reloadPitches])
+  const pitchById = useMemo(() => new Map((pitches ?? []).map(p => [p.id, p])), [pitches])
+  const [repeat, setRepeat] = useState<RepeatState>(blankRepeat)
+  const [repeatClash, setRepeatClash] = useState<{ message: string; dates: string[] } | null>(null)
+  const [scopeAsk, setScopeAsk] = useState<{ label: string } | null>(null)
+  const [pitchNotice, setPitchNotice] = useState<PitchNoticeData | null>(null)
+  const [showLater, setShowLater] = useState(false)
   /* ══ 🔴 THE TYPE LIST LOADS WHEN THE TAB OPENS **AND** WHEN THE MODAL DOES (5 October 2026) ══════
    * REPORTED: opening Add event shows the pill row as "Standard" alone for a moment before the
    * truck's own types appear, so the first thing the operator sees is a row that is missing Private.
@@ -8163,8 +8182,9 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
     ['image/*', '.pdf']
   )
 
-  const loadEvents = useCallback(async () => {
-    setLoadingEvents(true)
+  // quiet = no spinner: a spinner unmounts the open Regular pitches dialogs (their result notice).
+  const loadEvents = useCallback(async (quiet = false) => {
+    if (!quiet) setLoadingEvents(true)
     try {
       const res = await fetch(`/api/events/manage?token=${token}`)
       const data = await res.json()
@@ -8563,6 +8583,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
 
   const closeAddModal = () => {
     setEditingEvent(null)
+    setRepeat(blankRepeat()); setRepeatClash(null); setScopeAsk(null)   // repeat-events
     setEditingEventConfirmOnSave(false)
     setFormErrors({})
     // ⚠️ THE PICKER IS RESET HERE, so the next opening re-reads (and re-seeds) rather than showing a
@@ -8594,11 +8615,28 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
     setFocusedEventIds(new Set())
   }
 
-  const saveEdit = async () => {
+  const saveEdit = async (pitchScope?: 'date' | 'future') => {
     if (!editingEvent) return
     const errors = validateEventForm(editingEvent)
     if (Object.keys(errors).length > 0) { setFormErrors(errors); return }
     setFormErrors({})
+    /* ══ repeat-events (spec screen 4, Q3 = B): A REGULAR PITCH'S DATE WHOSE TIMES, PLACE OR VAN CHANGED asks "Only this date" / "This
+     * date and future dates" before saving. Anything else (notes, delivery, privacy) saves for this date alone, as before. */
+    const origEv = editingEvent.id ? events.find(e => e.id === editingEvent.id) : undefined
+    const origPitchId = (origEv as { regular_pitch_id?: string | null } | undefined)?.regular_pitch_id ?? null
+    if (origEv && origPitchId && !pitchScope && (origEv.status === 'confirmed' || origEv.status === 'open')) {
+      const hm5 = (x: unknown) => String(x ?? '').slice(0, 5)
+      const moved = hm5(editingEvent.start_time) !== hm5(origEv.start_time) || hm5(editingEvent.end_time) !== hm5(origEv.end_time)
+        || (editingEvent.van_id ?? null) !== (origEv.van_id ?? null)
+        || (editingEvent.venue_name ?? '') !== (origEv.venue_name ?? '') || (editingEvent.town ?? '') !== (origEv.town ?? '')
+        || (editingEvent.postcode ?? '') !== (origEv.postcode ?? '') || (editingEvent.address ?? '') !== (origEv.address ?? '')
+      if (moved) {
+        const p = pitchById.get(origPitchId)
+        setScopeAsk({ label: p ? pitchLabel(p, ts.locale, tR as unknown as LabelT) : origEv.venue_name })
+        return
+      }
+    }
+    setScopeAsk(null)
     setEditSaving(true)
     try {
       const { lat, lng } = await geocodeLocation(
@@ -8633,7 +8671,30 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
        * destructures a fixed list that does not name it, and changing a live event's type needs the
        * dashboard card's confirm. PRIVACY is the exception, and it goes through the writer. */
       const chosenPrivate = !!privateTypeId && eventTypeId === privateTypeId
-      await api('upsert_event', {
+      /* ══ repeat-events (spec screen 1): "Repeat this event" ON — a regular pitch, and its dates made now (create_pitch). Never a
+       * private event (not in this version). A date that clashes with the same van is refused with the dates, which the Repeat part
+       * offers to skip. */
+      const repeatOn = !editingEvent.id && repeat.on && !chosenPrivate
+      if (repeatOn) {
+        try {
+          const made = await api('create_pitch', {
+            venue_name: editingEvent.venue_name, town: editingEvent.town, address: editingEvent.address,
+            postcode: postalCodeForSave(addrFormat, editingEvent.postcode),
+            region: fieldOf(addrFormat, 'region') ? normaliseRegion(editingEvent.region, addrFormat.key) : null,
+            suburb: fieldOf(addrFormat, 'suburb') ? (editingEvent.suburb ?? '') : null,
+            latitude: lat, longitude: lng, truck_place_id: editingEvent.truck_place_id ?? null, van_id: editingEvent.van_id ?? null,
+            start_time: editingEvent.start_time, end_time: editingEvent.end_time, notes: editingEvent.notes,
+            delivery_off: editingEvent.delivery_off === true, event_type_id: eventTypeId,
+            ...repeatPayload(repeat, editingEvent.event_date),
+          })
+          showToast(tR('repeat.added', { count: Number(made.made ?? 0) }))
+        } catch (e: unknown) {
+          const dates = (e as { data?: { clash_dates?: string[] } }).data?.clash_dates
+          if (Array.isArray(dates)) { setRepeatClash({ message: e instanceof Error ? e.message : '', dates }); return }
+          throw e
+        }
+      } else {
+      const saved = await api('upsert_event', {
         ...editingEvent, latitude: lat, longitude: lng,
         // The region (19 October 2026; address-formats-2): sent only by a form whose format has the field (the US state,
         // an Australian state, an Irish county) — the key is absent on every GB save. Checked against the format's list.
@@ -8645,7 +8706,10 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
         is_private: chosenPrivate,
         private_name: chosenPrivate ? (editingEvent.private_name ?? '') : '',
         ...(editingEvent.id ? {} : { event_type_id: chosenPrivate ? null : eventTypeId }),
+        ...(pitchScope ? { pitch_scope: pitchScope } : {}),   // repeat-events: the answer to "Only this date / This date and future dates"
       })
+      if (saved?.event?.pitch_notice) setPitchNotice(saved.event.pitch_notice as PitchNoticeData)
+      }
       /* ══ 🔴 "Always use <Type> at <Place>" — WRITTEN **AFTER** THE EVENT, AND ONLY IF IT SAVED ══════
        * ⛔ THE ORDER IS THE WHOLE RULE. The event is what the operator came to do; the place's usual
        * type is a convenience they ticked on the way past. Writing the place first would mean a form
@@ -8676,11 +8740,12 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
       if (editingEventConfirmOnSave && editingEvent.id) {
         await handleConfirmEvent(editingEvent.id)
         setEditingEventConfirmOnSave(false)
-      } else {
+      } else if (!repeatOn) {
         showToast(editingEvent.id ? tS('toast.eventUpdated') : tS('toast.eventAdded'))
       }
       closeAddModal()
       await loadEvents()
+      if (repeatOn || origPitchId) void reloadPitches()
     } catch (e: any) { showToast(e.message, 'error') }
     finally { setEditSaving(false) }
   }
@@ -8863,9 +8928,15 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
     finally { setSaving(false) }
   }
 
-  // Conflict acknowledge gate: the event id whose Approve has been clicked while a conflict exists,
-  // so the card shows the explicit "approve anyway" acknowledgement (warn-with-friction, not block).
-  const [conflictAckId, setConflictAckId] = useState<string | null>(null)
+  // ⛔ THE "approve anyway" GATE IS GONE (repeat-events, Q1 = B): Approve confirms; the server refuses a same-van clash.
+
+  /** repeat-events: "Dismiss" on the website-time flag. */
+  const dismissWebsiteTime = async (id: string) => {
+    try {
+      await api('dismiss_website_time', { id })
+      setEvents(prev => prev.map(e => e.id === id ? ({ ...e, website_time: null } as TruckEvent) : e))
+    } catch (e: any) { showToast(e.message, 'error') }
+  }
 
   // Reject is now ONE click (no inline confirm) — immediate reject + a 5s undo toast. The rejected event
   // object is held in the toast closure so undo can re-insert it + call restore_rejected.
@@ -8994,7 +9065,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
     const chooserShown = pending && !isPast
     const pendingButtons = (
               <div className="flex gap-2 sm:justify-end">
-                <button disabled={needsTimes} title={needsTimes ? tS('card.setTimeFirst') : undefined} onClick={() => { if (conflicts.length > 0 && conflictAckId !== event.id) { setConflictAckId(event.id) } else { handleConfirmEvent(event.id) } }} className="flex-1 sm:flex-none text-center text-base sm:text-xs font-semibold text-green-700 border border-green-300 bg-white rounded-lg px-3 py-2 sm:py-1.5 hover:bg-green-50 disabled:opacity-50 disabled:cursor-not-allowed">{tS('card.approve')}</button>
+                <button disabled={needsTimes} title={needsTimes ? tS('card.setTimeFirst') : undefined} onClick={() => handleConfirmEvent(event.id)} className="flex-1 sm:flex-none text-center text-base sm:text-xs font-semibold text-green-700 border border-green-300 bg-white rounded-lg px-3 py-2 sm:py-1.5 hover:bg-green-50 disabled:opacity-50 disabled:cursor-not-allowed">{tS('card.approve')}</button>
                 {!isPast && (
                   <button onClick={() => { setEditingEventConfirmOnSave(true); setFormErrors({}); setEditingEvent(editFormFor(event)); seedTypePill(event) }} className="flex-1 sm:flex-none text-center text-base sm:text-xs font-semibold text-slate-600 border border-slate-200 bg-white rounded-lg px-3 py-2 sm:py-1.5 hover:bg-slate-50">{tS('card.edit')}</button>
                 )}
@@ -9035,6 +9106,11 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
                   </span>
                 )}
                 <EventStatusBadge status={event.status} event_date={event.event_date} start_time={event.start_time} end_time={event.end_time} />
+                {/* repeat-events (spec screen 2): "Regular pitch · Tue and Thu" and "Changed for this date". */}
+                {(event as { regular_pitch_id?: string | null }).regular_pitch_id && (
+                  <PitchTag pitch={pitchById.get((event as { regular_pitch_id?: string | null }).regular_pitch_id as string) ?? null}
+                    changed={(event as { changed_for_date?: boolean }).changed_for_date === true} ts={ts} />
+                )}
               </div>
               {/* ── 🔴 THE EVENT'S NAME, OR AN INVITATION TO GIVE IT ONE (20261014, decision 5) ────
                 * "Sarah & Tom's wedding" is what the guests see at the top of their order page, so an
@@ -9075,6 +9151,10 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
               {/* Fix 3: on a phone, a card with action icons gives the van its own line under the time. */}
               {!pending && vanName !== null && <p className="sm:hidden text-xs font-semibold text-slate-600 mt-0.5" data-van-line>{vanName}</p>}
               {event.notes && <p className="text-xs text-slate-400 mt-0.5 truncate">📝 {event.notes}</p>}
+              {/* repeat-events: the scraper found another time for this date on the truck's website — shown, never written over. */}
+              {!isPast && (event as { website_time?: string | null }).website_time && (
+                <WebsiteTimeLine time={(event as { website_time?: string | null }).website_time as string} onDismiss={() => void dismissWebsiteTime(event.id)} />
+              )}
             </div>
 
             {/* Actions — confirmed cards keep their compact icon buttons right-aligned here.
@@ -9087,7 +9167,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
                     // SAME acknowledge gate as the scraper Approve button: with a conflict the first
                     // click reveals "confirm anyway" in the banner below (warn-with-friction); no
                     // conflict → confirms immediately. Keyed on event.id so cards don't collide.
-                    <button disabled={!event.start_time || !event.end_time} title={(!event.start_time || !event.end_time) ? tS('card.setTimeFirst') : undefined} onClick={() => { if (conflicts.length > 0 && conflictAckId !== event.id) { setConflictAckId(event.id) } else { handleConfirmEvent(event.id) } }} className="text-xs font-semibold text-green-700 border border-green-300 bg-white rounded-lg px-2 py-1.5 hover:bg-green-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <button disabled={!event.start_time || !event.end_time} title={(!event.start_time || !event.end_time) ? tS('card.setTimeFirst') : undefined} onClick={() => handleConfirmEvent(event.id)} className="text-xs font-semibold text-green-700 border border-green-300 bg-white rounded-lg px-2 py-1.5 hover:bg-green-50 disabled:opacity-50 disabled:cursor-not-allowed">
                       <span className="sm:hidden">✓</span>
                       <span className="hidden sm:inline">{tS('card.confirm')}</span>
                     </button>
@@ -9269,12 +9349,8 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
                   </div>
                 ))}
               </div>
-              {conflictAckId === event.id && (
-                <div className="flex flex-wrap gap-2 mt-2.5">
-                  <button onClick={() => { handleConfirmEvent(event.id); setConflictAckId(null) }} className="text-xs font-semibold px-3 py-1.5 bg-amber-600 text-white rounded-lg hover:bg-amber-700">{tS('conflict.ack', { pending: pending ? 'yes' : 'no' })}</button>
-                  <button onClick={() => setConflictAckId(null)} className="text-xs font-medium px-3 py-1.5 border border-amber-300 bg-white rounded-lg hover:bg-amber-100">{tS('conflict.cancel')}</button>
-                </div>
-              )}
+              {/* repeat-events (Q1 = B, 22 December 2026): no "approve anyway". A same-van clash is refused by the server (409, the
+                * clash sentence); a possible duplicate at another van or place stays a warning above. */}
             </div>
           )}
 
@@ -9483,6 +9559,10 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
   const scraperUnconfirmed = unconfirmedEvents.filter(e => e.source === 'scraper')
   const operatorUnconfirmed = unconfirmedEvents.filter(e => e.source !== 'scraper')
   const confirmedEvents = upcoming.filter(e => e.status === 'confirmed')
+  // repeat-events (spec screen 2): confirmed dates in the next 4 weeks show; later ones wait behind "Show later dates".
+  const laterCut = addDaysYmd(todayYmd, SHOW_WEEKS_DAYS)
+  const confirmedSoon = confirmedEvents.filter(e => e.event_date <= laterCut)
+  const confirmedLater = confirmedEvents.filter(e => e.event_date > laterCut)
   const openEvents = upcoming.filter(e => e.status === 'open')
   const otherUpcoming = upcoming.filter(e => !['unconfirmed', 'confirmed', 'open'].includes(e.status))
 
@@ -10109,7 +10189,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
               onClick={() => onSectionChange(sec.id)}
               className={subtabBtn(litPill === sec.id)}>
               {/* The pill's words from messages, by id (Language Phase 1d) — `sec.label` is the English the list carries. */}
-              {sec.id === 'events' ? tS('sections.events') : tS('sections.eventTypes')}
+              {sec.id === 'events' ? tS('sections.events') : sec.id === 'regular-pitches' ? (pitches?.length ? tR('pill', { count: pitches.length }) : tR('pillPlain')) : tS('sections.eventTypes')}
             </button>
           ))}
       </SubTabBar>
@@ -10207,7 +10287,17 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
       {confirmedEvents.length > 0 && (
         <div className="space-y-2">
           <p className="text-xs font-bold text-slate-400 uppercase tracking-wide">{tS('list.confirmed')}</p>
-          {confirmedEvents.map(e => renderEvent(e))}
+          {/* repeat-events (spec screen 2): the next 4 weeks, then "Show later dates" — a regular pitch makes months of dates. */}
+          {confirmedSoon.map(e => renderEvent(e))}
+          {confirmedLater.length > 0 && (
+            <>
+              {showLater && confirmedLater.map(e => renderEvent(e))}
+              <button type="button" onClick={() => setShowLater(v => !v)} data-show-later
+                className="w-full text-center text-sm font-semibold text-orange-600 border border-orange-200 bg-white rounded-xl py-2 hover:bg-orange-50">
+                {showLater ? tR('list.hideLater') : tR('list.showLaterCount', { count: confirmedLater.length })}
+              </button>
+            </>
+          )}
         </div>
       )}
 
@@ -10660,6 +10750,12 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
                     <Toggle on={editingEvent.delivery_off !== true} onToggle={() => setEditingEvent(p => ({ ...p!, delivery_off: p?.delivery_off !== true }))} ariaLabel={tDelivery('settings.switch')} />
                   </div>
                 )}
+                {/* ══ repeat-events (spec screen 1): "Repeat this event" — new events only, never a private one. */}
+                {!editingEvent.id && !(privateTypeId && eventTypeId === privateTypeId) && (
+                  <RepeatSection value={repeat} onChange={next => { setRepeat(next); setRepeatClash(null) }} firstDate={editingEvent.event_date}
+                    today={getLocalDateInTz(tz)} ts={ts} bundles={bundles} clash={repeatClash}
+                    onSkipClashes={() => { if (repeatClash) setRepeat(r => ({ ...r, skips: [...new Set([...r.skips, ...repeatClash.dates])].sort() })); setRepeatClash(null) }} />
+                )}
                 {/* ══ 🔴 THE LIVE PREVIEW — IN THE FORM PANE, BELOW NOTES ════════════════════════
                     🔴 MOVED OUT OF THE STICKY FOOTER (5 October 2026). In the footer it had to be
                     capped at `max-h-[4.75rem]` and share a row with the buttons, so a long venue name
@@ -10791,7 +10887,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
                     anyone looks for "Add event". */}
                 <div className="shrink-0 ml-auto flex gap-2">
                   <Btn label={tE('cancel')} colour="slate" onClick={closeAddModal} />
-                  <Btn label={editSaving ? tE('saving') : editingEvent.id ? tE('saveChanges') : tE('addEvent')} loading={editSaving} onClick={saveEdit} />
+                  <Btn label={editSaving ? tE('saving') : editingEvent.id ? tE('saveChanges') : (repeat.on && !(privateTypeId && eventTypeId === privateTypeId)) ? tR('repeat.add') : tE('addEvent')} loading={editSaving} onClick={() => void saveEdit()} />
                 </div>
               </div>
             )}
@@ -10849,6 +10945,29 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
       * `nativeAuthHeader()` already on it. A fetch written inside the component would 401 in the native
       * app. Unchanged from the overlay mount it replaces. */}
     {isActive && shownSection === 'event-types' && <EventTypesPanel token={token} manageApi={api} inline />}
+    {/* ══ repeat-events (spec screens 3 and 5): the Regular pitches pill. Every plan. */}
+    {isActive && shownSection === 'regular-pitches' && (
+      <RegularPitchesPanel api={api} ts={ts} today={todayYmd} vans={vans} bundles={bundles}
+        typeChoices={features.can('event_types') ? placeTypeChoices.filter(x => x.kind !== 'private') : []}
+        deliveryShown={truck.delivery_on === true}
+        datesOf={id => events.filter(e => (e as { regular_pitch_id?: string | null }).regular_pitch_id === id && e.status !== 'cancelled')}
+        timeField={(value, onChange, label, notSameAs) => (
+          <EventTimeSelect label={label} value={value} onChange={onChange} notSameAs={notSameAs ?? null} placeholder="--"
+            className="w-full border rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white border-slate-200"
+            phoneClassName="w-full [&>select]:rounded-xl [&>select]:text-slate-900" phoneHeight={42} />
+        )}
+        placeLabels={{ town: addrWords.locality, postcode: addrWords.postal }}
+        geocode={place => geocodeLocation(place.venue_name, place.town, postalCodeForSave(addrFormat, place.postcode), tabSettings.shortName || tabSettings.name, { addressFormat: addrFormat.key, region: null, suburb: null })}
+        showToast={showToast}
+        onOpenEvent={id => { const ev = events.find(e => e.id === id); onSectionChange('events'); if (ev) { setFormErrors({}); setEditingEvent(editFormFor(ev)); seedTypePill(ev) } }}
+        onChanged={() => void loadEvents(true)} pitches={pitches} reload={reloadPitches} />
+    )}
+    {/* repeat-events (spec screen 4): the date question, and the notice after a future-dates change. */}
+    {scopeAsk && <PitchScopeQuestion label={scopeAsk.label} saving={editSaving} onBack={() => setScopeAsk(null)} onChoose={scope => void saveEdit(scope)} />}
+    {pitchNotice && (
+      <PitchNotice notice={pitchNotice} ts={ts} onClose={() => setPitchNotice(null)}
+        onOpen={id => { setPitchNotice(null); const ev = events.find(e => e.id === id); onSectionChange('events'); if (ev) { setFormErrors({}); setEditingEvent(editFormFor(ev)); seedTypePill(ev) } }} />
+    )}
     {/* Import modal — rendered outside the isActive gate so it can open from any tab */}
     {showImportModal && (
       <div className="fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-4">

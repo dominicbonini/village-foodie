@@ -1549,13 +1549,18 @@ export async function POST(req: NextRequest) {
       const { event_id, start_time, end_time } = body
       if (event_id) {
         // LIVE-TIME GATE: never leave a LIVE event (confirmed/open) timeless. A draft may still be cleared.
-        const { data: cur } = await supabase.from('truck_events').select('status').eq('id', event_id).eq('truck_id', truck.id).single()
+        const { data: cur } = await supabase.from('truck_events').select('status, start_time, end_time, regular_pitch_id, website_time').eq('id', event_id).eq('truck_id', truck.id).single()
         const isLive = cur?.status === 'confirmed' || cur?.status === 'open'
         if (isLive && !hasValidEventTimes(start_time, end_time)) {
           return NextResponse.json(await kErr('live_event_needs_times'), { status: 400 })
         }
+        // repeat-events: a regular pitch's date whose times change here is "Changed for this date"; the scraper's flag goes with it.
+        const moved = String(start_time ?? '').slice(0, 5) !== String(cur?.start_time ?? '').slice(0, 5) || String(end_time ?? '').slice(0, 5) !== String(cur?.end_time ?? '').slice(0, 5)
+        const pitchCols: Record<string, unknown> = {}
+        if (moved && cur?.regular_pitch_id) pitchCols.changed_for_date = true
+        if (moved && cur?.website_time) pitchCols.website_time = null
         await supabase.from('truck_events')
-          .update({ start_time, end_time, updated_at: new Date().toISOString() })
+          .update({ start_time, end_time, updated_at: new Date().toISOString(), ...pitchCols })
           .eq('id', event_id)
           .eq('truck_id', truck.id)
       } else {
@@ -1647,7 +1652,8 @@ export async function POST(req: NextRequest) {
       if (body.confirm_overlap !== true) {
         const { data: near, error: nearErr } = await supabase.from('truck_events')
           .select('id, status, event_date, start_time, end_time, venue_name, postcode, van_id')
-          .eq('truck_id', truck.id).in('event_date', [addDaysYmd(today, -1), today, addDaysYmd(today, 1)]).neq('status', 'cancelled')
+          // repeat-events (Q1 = B): closed events never clash either — only cancelled ones were left out before.
+          .eq('truck_id', truck.id).in('event_date', [addDaysYmd(today, -1), today, addDaysYmd(today, 1)]).not('status', 'in', '(cancelled,closed)')
         if (nearErr) return NextResponse.json(await kErr('service_unavailable', {}, { retryable: true }), { status: 503 })
         const rows = (near ?? []) as ConflictEvent[]
         const candidate: ConflictEvent = { id: '__new__', status: 'unconfirmed', event_date: today, start_time: start, end_time: end, venue_name: name, postcode, van_id: vanId }
@@ -1662,7 +1668,8 @@ export async function POST(req: NextRequest) {
           const t = overlapTarget(approved, counts)!
           overlap = { kind: 'approved', id: t.id, name: String(t.venue_name ?? ''), start: t.start_time, end: t.end_time }
         } else {
-          const pending = rows.filter(r => r.status === 'unconfirmed' && timesOverlap(candidate, r))
+          // repeat-events (Q1 = B): van-aware — a suggestion with a different van never clashes (one with no van might be this one).
+          const pending = rows.filter(r => r.status === 'unconfirmed' && (!vanId || !r.van_id || r.van_id === vanId) && timesOverlap(candidate, r))
             .sort((a, b) => (clockMins(a.start_time) ?? 0) - (clockMins(b.start_time) ?? 0))
           if (pending[0]) overlap = { kind: 'unapproved', id: pending[0].id, name: String(pending[0].venue_name ?? ''), start: pending[0].start_time, end: pending[0].end_time }
         }

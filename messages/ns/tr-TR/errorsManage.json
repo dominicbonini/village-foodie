@@ -235,5 +235,16 @@
   "cost_invalid": "0 veya daha yüksek bir maliyet girin ya da kutuyu boş bırakın.",
   "event_cannot_start": "{status, select, unconfirmed {Bu etkinlik başlatılamıyor (onaylanmadı).} open {Bu etkinlik başlatılamıyor (zaten başladı).} cancelled {Bu etkinlik başlatılamıyor (iptal edildi).} other {Bu etkinlik başlatılamıyor ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Bu etkinlik bitirilemiyor (onaylanmadı).} confirmed {Bu etkinlik bitirilemiyor (başlamadı).} closed {Bu etkinlik bitirilemiyor (zaten bitti).} cancelled {Bu etkinlik bitirilemiyor (iptal edildi).} other {Bu etkinlik bitirilemiyor ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Bu etkinliğin artık onaya ihtiyacı yok (zaten onaylandı).} open {Bu etkinliğin artık onaya ihtiyacı yok (zaten başladı).} closed {Bu etkinliğin artık onaya ihtiyacı yok (zaten bitti).} cancelled {Bu etkinliğin artık onaya ihtiyacı yok (iptal edildi).} other {Bu etkinliğin artık onaya ihtiyacı yok ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Bu etkinliğin artık onaya ihtiyacı yok (zaten onaylandı).} open {Bu etkinliğin artık onaya ihtiyacı yok (zaten başladı).} closed {Bu etkinliğin artık onaya ihtiyacı yok (zaten bitti).} cancelled {Bu etkinliğin artık onaya ihtiyacı yok (iptal edildi).} other {Bu etkinliğin artık onaya ihtiyacı yok ({status}).}}",
+  "van_clash": "{van} için {date} tarihinde {start}–{end} saatleri arasında zaten bir etkinlik var.",
+  "van_clash_more": "{van} için {date} tarihinde {start}–{end} saatleri arasında zaten bir etkinlik var (ve {count, plural, one {# tarih daha} other {# tarih daha}}).",
+  "van_clash_unnamed": "Aracınızın {date} tarihinde {start}–{end} saatleri arasında zaten bir etkinliği var.",
+  "van_clash_unnamed_more": "Aracınızın {date} tarihinde {start}–{end} saatleri arasında zaten bir etkinliği var (ve {count, plural, one {# tarih daha} other {# tarih daha}}).",
+  "pitch_invalid": "Düzenli noktayı kontrol edin: yer, saatler, günler ve tarihler.",
+  "pitch_no_dates": "Bu seçimlerle hiç tarih oluşmuyor. Günleri ve bitiş tarihini kontrol edin.",
+  "pitch_past_date": "İlk tarih geçmişte olamaz.",
+  "pitch_not_found": "Bu düzenli nokta bulunamadı. Sayfayı yeniden yükleyin.",
+  "pitch_date_not_skipped": "Bu tarih, bu düzenli noktanın atlanan tarihlerinden biri değil.",
+  "pitch_date_past": "Bu tarih geçti.",
+  "pitch_date_after_end": "Bu tarih, bu düzenli noktanın son tarihinden sonra."
 }

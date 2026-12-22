@@ -235,5 +235,16 @@
   "cost_invalid": "Informe um custo de 0 ou mais, ou deixe o campo em branco.",
   "event_cannot_start": "{status, select, unconfirmed {Não dá para iniciar este evento (não aprovado).} open {Não dá para iniciar este evento (já iniciado).} cancelled {Não dá para iniciar este evento (cancelado).} other {Não dá para iniciar este evento ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Não dá para encerrar este evento (não aprovado).} confirmed {Não dá para encerrar este evento (não iniciado).} closed {Não dá para encerrar este evento (já encerrado).} cancelled {Não dá para encerrar este evento (cancelado).} other {Não dá para encerrar este evento ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Este evento não precisa mais de aprovação (já aprovado).} open {Este evento não precisa mais de aprovação (já iniciado).} closed {Este evento não precisa mais de aprovação (já encerrado).} cancelled {Este evento não precisa mais de aprovação (cancelado).} other {Este evento não precisa mais de aprovação ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Este evento não precisa mais de aprovação (já aprovado).} open {Este evento não precisa mais de aprovação (já iniciado).} closed {Este evento não precisa mais de aprovação (já encerrado).} cancelled {Este evento não precisa mais de aprovação (cancelado).} other {Este evento não precisa mais de aprovação ({status}).}}",
+  "van_clash": "{van} já tem um evento em {date} das {start} às {end}.",
+  "van_clash_more": "{van} já tem um evento em {date} das {start} às {end} (e {count, plural, one {mais # data} other {mais # datas}}).",
+  "van_clash_unnamed": "Sua van já tem um evento em {date} das {start} às {end}.",
+  "van_clash_unnamed_more": "Sua van já tem um evento em {date} das {start} às {end} (e {count, plural, one {mais # data} other {mais # datas}}).",
+  "pitch_invalid": "Confira o ponto fixo: o lugar, os horários, os dias e as datas.",
+  "pitch_no_dates": "Essas escolhas não geram nenhuma data. Confira os dias e a data de término.",
+  "pitch_past_date": "A data de início não pode estar no passado.",
+  "pitch_not_found": "Esse ponto fixo não foi encontrado. Recarregue a página.",
+  "pitch_date_not_skipped": "Essa data não é uma das datas puladas deste ponto fixo.",
+  "pitch_date_past": "Essa data já passou.",
+  "pitch_date_after_end": "Essa data é depois da última data deste ponto fixo."
 }

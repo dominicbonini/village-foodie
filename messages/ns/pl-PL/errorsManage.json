@@ -235,5 +235,16 @@
   "cost_invalid": "Wpisz koszt równy 0 lub wyższy albo zostaw pole puste.",
   "event_cannot_start": "{status, select, unconfirmed {Nie można rozpocząć tego wydarzenia (niezatwierdzone).} open {Nie można rozpocząć tego wydarzenia (już rozpoczęte).} cancelled {Nie można rozpocząć tego wydarzenia (odwołane).} other {Nie można rozpocząć tego wydarzenia ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Nie można zakończyć tego wydarzenia (niezatwierdzone).} confirmed {Nie można zakończyć tego wydarzenia (nierozpoczęte).} closed {Nie można zakończyć tego wydarzenia (już zakończone).} cancelled {Nie można zakończyć tego wydarzenia (odwołane).} other {Nie można zakończyć tego wydarzenia ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {To wydarzenie nie wymaga już zatwierdzenia (już zatwierdzone).} open {To wydarzenie nie wymaga już zatwierdzenia (już rozpoczęte).} closed {To wydarzenie nie wymaga już zatwierdzenia (już zakończone).} cancelled {To wydarzenie nie wymaga już zatwierdzenia (odwołane).} other {To wydarzenie nie wymaga już zatwierdzenia ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {To wydarzenie nie wymaga już zatwierdzenia (już zatwierdzone).} open {To wydarzenie nie wymaga już zatwierdzenia (już rozpoczęte).} closed {To wydarzenie nie wymaga już zatwierdzenia (już zakończone).} cancelled {To wydarzenie nie wymaga już zatwierdzenia (odwołane).} other {To wydarzenie nie wymaga już zatwierdzenia ({status}).}}",
+  "van_clash": "{van} ma już wydarzenie w dniu {date} od {start} do {end}.",
+  "van_clash_more": "{van} ma już wydarzenie w dniu {date} od {start} do {end} (i jeszcze {count, plural, one {# data} few {# daty} many {# dat} other {# daty}}).",
+  "van_clash_unnamed": "Twój food truck ma już wydarzenie w dniu {date} od {start} do {end}.",
+  "van_clash_unnamed_more": "Twój food truck ma już wydarzenie w dniu {date} od {start} do {end} (i jeszcze {count, plural, one {# data} few {# daty} many {# dat} other {# daty}}).",
+  "pitch_invalid": "Sprawdź stałe miejsce: miejsce, godziny, dni i daty.",
+  "pitch_no_dates": "Te ustawienia nie dają żadnych dat. Sprawdź dni i datę końcową.",
+  "pitch_past_date": "Pierwsza data nie może być w przeszłości.",
+  "pitch_not_found": "Nie znaleziono tego stałego miejsca. Odśwież stronę.",
+  "pitch_date_not_skipped": "Ta data nie jest jedną z pominiętych dat tego stałego miejsca.",
+  "pitch_date_past": "Ta data już minęła.",
+  "pitch_date_after_end": "Ta data przypada po ostatniej dacie tego stałego miejsca."
 }

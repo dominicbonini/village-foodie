@@ -22,6 +22,8 @@ import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2:
 import { logOrderEvent } from '@/lib/audit/order-audit'   // france-records-1
 import { refundCounterOnCancel } from '@/lib/payments/refund'   // till-pack-2 (Q5)
 import { tillHeadSeq, noteTillActor } from '@/lib/till/actor-role'   // till-pack-2
+import { findVanClashes, clashRefusal, clashDates } from '@/lib/event-clash-server'   // repeat-events: the same-van clash on approval
+import { markDateSkipped } from '@/lib/regular-pitches/server'   // repeat-events: a cancelled pitch date becomes a skipped one
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -86,7 +88,7 @@ export async function POST(req: NextRequest) {
     // truck has exactly one active van, assign it. Don't override an existing choice.
     const { data: ev } = await supabase
       .from('truck_events')
-      .select('van_id, start_time, end_time')
+      .select('van_id, start_time, end_time, event_date')
       .eq('id', eventId)
       .eq('truck_id', truck.id)
       .single()
@@ -138,6 +140,17 @@ export async function POST(req: NextRequest) {
       // Zero active vans falls THROUGH deliberately: there is nothing to choose, so blocking would
       // strand a truck that has not set a van up yet — the same posture the time gate takes toward
       // drafts. Capacity is unenforced for such an event, which is what having no van means.
+    }
+
+    /* ══ repeat-events (Q1 = B): APPROVAL IS BLOCKED WHEN THE SAME VAN IS ALREADY OUT THEN — no "anyway" (Manage's second click to
+     * approve anyway is gone, and this is the rule behind it, for every caller). Different vans never clash; cancelled and closed events
+     * never do (lib/event-clash.ts). */
+    {
+      const check = await findVanClashes(supabase, truck.id, [{ id: eventId, event_date: String(ev?.event_date ?? ''), start_time: ev?.start_time ?? null, end_time: ev?.end_time ?? null, van_id: (ev?.van_id ?? soleVanId) ?? null, status: 'confirmed' }])
+      if (check.hits.length) {
+        const r = clashRefusal(check, await truckTimeSettings(truck as { timezone?: string | null; country?: string | null }))
+        return refuse(r.code, 409, r.params, { clash_dates: clashDates(check) })
+      }
     }
 
     const { error } = await supabase
@@ -279,13 +292,21 @@ export async function POST(req: NextRequest) {
     // is accepted; an end EQUAL to the start is refused. A draft may still hold a missing time — only a pair is judged.
     // The refusal names the case: `event_times_same` when both are clock times and equal; anything malformed keeps
     // `live_event_needs_times`. The response shape is every other refusal's here.
+    const pitchCols: Record<string, unknown> = {}
     if ('start_time' in safe || 'end_time' in safe) {
       const { data: cur } = await supabase
         .from('truck_events')
-        .select('start_time, end_time')
+        .select('start_time, end_time, regular_pitch_id, website_time')
         .eq('id', eventId)
         .eq('truck_id', truck.id)
         .maybeSingle()
+      // repeat-events: a regular pitch's date whose times change here (the dashboard, the kitchen screen) is "Changed for this date";
+      // the scraper's "different time" flag goes once the times are changed.
+      const moved = (k: 'start_time' | 'end_time') => k in safe && String(safe[k] ?? '').slice(0, 5) !== String(cur?.[k] ?? '').slice(0, 5)
+      if (moved('start_time') || moved('end_time')) {
+        if (cur?.regular_pitch_id) pitchCols.changed_for_date = true
+        if (cur?.website_time) pitchCols.website_time = null
+      }
       const start = ('start_time' in safe ? safe.start_time : cur?.start_time) as string | null | undefined
       const end = ('end_time' in safe ? safe.end_time : cur?.end_time) as string | null | undefined
       if (start != null && end != null && !hasValidEventTimes(start, end)) {
@@ -295,7 +316,7 @@ export async function POST(req: NextRequest) {
 
     const { error } = await supabase
       .from('truck_events')
-      .update({ ...safe, updated_at: now })
+      .update({ ...safe, ...pitchCols, updated_at: now })
       .eq('id', eventId)
       .eq('truck_id', truck.id)
 
@@ -341,7 +362,7 @@ export async function POST(req: NextRequest) {
     // unreadable row fell through and the branch carried on writing.
     const { data: eventRow, error: eventRowErr } = await supabase
       .from('truck_events')
-      .select('truck_id, venue_name, town, event_date, scraped_signature')
+      .select('truck_id, venue_name, town, event_date, scraped_signature, regular_pitch_id')
       .eq('id', eventId)
       .single()
     if (eventRowErr) console.warn('[cancel] event detail fetch failed — suppression, email locality and slot-usage rebuild will be skipped:', eventRowErr.message)
@@ -357,6 +378,13 @@ export async function POST(req: NextRequest) {
       .eq('truck_id', truck.id)
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+    /* repeat-events: cancelling a regular pitch's date works exactly as before (its orders cancelled, customers told — below); the date
+     * also becomes one of the pitch's skipped dates, so it is listed with "Add this date back" and the scraper leaves it alone.
+     * Best-effort: a failure here never undoes the cancel. */
+    if (eventRow.regular_pitch_id && eventRow.event_date) {
+      try { await markDateSkipped(supabase, truck.id, String(eventRow.regular_pitch_id), String(eventRow.event_date)) }
+      catch (e) { console.warn('[cancel] pitch skip date not recorded:', e instanceof Error ? e.message : e) }
+    }
 
     // Reject-memory (Stage 3): when rejecting a scraped pending event (suppress flag), store its
     // IMMUTABLE scraped signature so the bridge never re-creates it. Independent of this row, so it

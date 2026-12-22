@@ -235,5 +235,16 @@
   "cost_invalid": "Vendosni një kosto 0 ose më shumë, ose lëreni kutinë bosh.",
   "event_cannot_start": "{status, select, unconfirmed {Ky event nuk mund të fillojë (nuk është miratuar).} open {Ky event nuk mund të fillojë (ka filluar tashmë).} cancelled {Ky event nuk mund të fillojë (është anuluar).} other {Ky event nuk mund të fillojë ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Ky event nuk mund të përfundojë (nuk është miratuar).} confirmed {Ky event nuk mund të përfundojë (nuk ka filluar).} closed {Ky event nuk mund të përfundojë (ka përfunduar tashmë).} cancelled {Ky event nuk mund të përfundojë (është anuluar).} other {Ky event nuk mund të përfundojë ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Ky event nuk ka më nevojë për miratim (është miratuar tashmë).} open {Ky event nuk ka më nevojë për miratim (ka filluar tashmë).} closed {Ky event nuk ka më nevojë për miratim (ka përfunduar tashmë).} cancelled {Ky event nuk ka më nevojë për miratim (është anuluar).} other {Ky event nuk ka më nevojë për miratim ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Ky event nuk ka më nevojë për miratim (është miratuar tashmë).} open {Ky event nuk ka më nevojë për miratim (ka filluar tashmë).} closed {Ky event nuk ka më nevojë për miratim (ka përfunduar tashmë).} cancelled {Ky event nuk ka më nevojë për miratim (është anuluar).} other {Ky event nuk ka më nevojë për miratim ({status}).}}",
+  "van_clash": "{van} ka tashmë një event më {date} nga {start} deri në {end}.",
+  "van_clash_more": "{van} ka tashmë një event më {date} nga {start} deri në {end} (dhe {count, plural, one {# datë tjetër} other {# data të tjera}}).",
+  "van_clash_unnamed": "Furgoni juaj ka tashmë një event më {date} nga {start} deri në {end}.",
+  "van_clash_unnamed_more": "Furgoni juaj ka tashmë një event më {date} nga {start} deri në {end} (dhe {count, plural, one {# datë tjetër} other {# data të tjera}}).",
+  "pitch_invalid": "Kontrolloni vendin e rregullt: vendndodhjen, oraret, ditët dhe datat.",
+  "pitch_no_dates": "Këto zgjedhje nuk japin asnjë datë. Kontrolloni ditët dhe datën e mbarimit.",
+  "pitch_past_date": "Data e fillimit nuk mund të jetë në të kaluarën.",
+  "pitch_not_found": "Ky vend i rregullt nuk u gjet. Ringarkoni faqen.",
+  "pitch_date_not_skipped": "Kjo datë nuk është ndër datat e kapërcyera të këtij vendi të rregullt.",
+  "pitch_date_past": "Kjo datë ka kaluar.",
+  "pitch_date_after_end": "Kjo datë është pas datës së fundit të këtij vendi të rregullt."
 }

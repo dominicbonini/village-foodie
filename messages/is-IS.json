@@ -3564,7 +3564,18 @@
     "cost_invalid": "Sláðu inn kostnað sem er 0 eða meira, eða skildu reitinn eftir auðan.",
     "event_cannot_start": "{status, select, unconfirmed {Ekki er hægt að hefja viðburðinn (ekki samþykktur).} open {Ekki er hægt að hefja viðburðinn (þegar hafinn).} cancelled {Ekki er hægt að hefja viðburðinn (aflýst).} other {Ekki er hægt að hefja viðburðinn ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Ekki er hægt að ljúka viðburðinum (ekki samþykktur).} confirmed {Ekki er hægt að ljúka viðburðinum (ekki hafinn).} closed {Ekki er hægt að ljúka viðburðinum (þegar lokið).} cancelled {Ekki er hægt að ljúka viðburðinum (aflýst).} other {Ekki er hægt að ljúka viðburðinum ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Þessi viðburður þarf ekki lengur samþykki (þegar samþykktur).} open {Þessi viðburður þarf ekki lengur samþykki (þegar hafinn).} closed {Þessi viðburður þarf ekki lengur samþykki (þegar lokið).} cancelled {Þessi viðburður þarf ekki lengur samþykki (aflýst).} other {Þessi viðburður þarf ekki lengur samþykki ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Þessi viðburður þarf ekki lengur samþykki (þegar samþykktur).} open {Þessi viðburður þarf ekki lengur samþykki (þegar hafinn).} closed {Þessi viðburður þarf ekki lengur samþykki (þegar lokið).} cancelled {Þessi viðburður þarf ekki lengur samþykki (aflýst).} other {Þessi viðburður þarf ekki lengur samþykki ({status}).}}",
+    "van_clash": "{van} er þegar með viðburð {date} frá {start} til {end}.",
+    "van_clash_more": "{van} er þegar með viðburð {date} frá {start} til {end} (og á {count, plural, one {# annarri dagsetningu} other {# öðrum dagsetningum}}).",
+    "van_clash_unnamed": "Vagninn þinn er þegar með viðburð {date} frá {start} til {end}.",
+    "van_clash_unnamed_more": "Vagninn þinn er þegar með viðburð {date} frá {start} til {end} (og á {count, plural, one {# annarri dagsetningu} other {# öðrum dagsetningum}}).",
+    "pitch_invalid": "Athugaðu fasta sölustaðinn: staðinn, tímana, dagana og dagsetningarnar.",
+    "pitch_no_dates": "Þetta val gefur engar dagsetningar. Athugaðu dagana og lokadagsetninguna.",
+    "pitch_past_date": "Fyrsta dagsetningin má ekki vera liðin.",
+    "pitch_not_found": "Þessi fasti sölustaður fannst ekki. Endurhlaðaðu síðunni.",
+    "pitch_date_not_skipped": "Þessi dagsetning er ekki ein af slepptum dagsetningum þessa fasta sölustaðar.",
+    "pitch_date_past": "Þessi dagsetning er liðin.",
+    "pitch_date_after_end": "Þessi dagsetning er eftir síðustu dagsetningu þessa fasta sölustaðar."
   },
   "tradeArea": {
     "country_missing": "Veldu landið þar sem vagninn þinn er staðsettur.",
@@ -8270,6 +8281,120 @@
         "terminal": "Haltu áfram að nota posann þinn fyrir greiðslur á staðnum: HatchGrab er ekki afgreiðslukerfi"
       },
       "cta": "Hladdu upp mynd af matseðlinum þínum og sjáðu eldhússkjáinn þinn á innan við 60 sekúndum."
+    }
+  },
+  "regularPitches": {
+    "pill": "Fastir sölustaðir ({count})",
+    "pillPlain": "Fastir sölustaðir",
+    "repeat": {
+      "switch": "Endurtaka þennan viðburð",
+      "helper": "Gerðu þetta að föstum sölustað: sami staður og tímar þá daga sem þú velur",
+      "repeatLabel": "Endurtaka",
+      "every1": "Í hverri viku",
+      "everyN": "Á {n} vikna fresti",
+      "monthly": "Einu sinni í mánuði: {nth, select, first {1.} second {2.} third {3.} fourth {4.} other {síðasti}} {day}",
+      "pickDateFirst": "Veldu fyrstu dagsetninguna hér að ofan til að endurtaka mánaðarlega.",
+      "daysLabel": "Dagar",
+      "hoursHelper": "Annar tími á öðrum dögum? Bættu við öðrum föstum sölustað.",
+      "untilLabel": "Endurtaka til",
+      "untilDate": "Ákveðin dagsetning",
+      "noEnd": "Engin lokadagsetning",
+      "noEndHelper": "Án lokadagsetningar bætast nýjar dagsetningar sjálfkrafa við.",
+      "addSkip": "+ Sleppa dagsetningum",
+      "skipPick": "Veldu dagsetningu til að sleppa",
+      "removeSkip": "Fjarlægja {date} úr dagsetningum sem er sleppt",
+      "skippedLabel": "Dagsetningar sem er sleppt",
+      "previewCount": "{summary} · {count, plural, one {# dagsetning} other {# dagsetningar}}",
+      "anyDate": "Þú getur síðar breytt eða aflýst hverri dagsetningu fyrir sig.",
+      "noDates": "Engar dagsetningar eru á milli fyrstu dagsetningar og lokadagsetningar.",
+      "box": "Hver dagsetning byrjar með þessum stillingum",
+      "boxAbove": "Viðburðategundin, athugasemdir til viðskiptavina og heimsendingin sem þú valdir hér að ofan gilda líka fyrir hverja dagsetningu.",
+      "deals": "Tilboð",
+      "noDeals": "Þú ert ekki með nein tilboð enn.",
+      "spacing": "Bil milli afhendingartíma",
+      "spacingUsual": "Eins og stillt er fyrir vagninn",
+      "spacingMins": "Á {n} mín. fresti",
+      "add": "Bæta við föstum sölustað",
+      "adding": "Bætir við…",
+      "added": "Föstum sölustað bætt við · {count, plural, one {# dagsetning} other {# dagsetningar}}",
+      "skipClashes": "Sleppa {count, plural, one {þessari dagsetningu} other {þessum # dagsetningum}}"
+    },
+    "tag": {
+      "weekly": "Fastur sölustaður · {days}",
+      "everyN": "Fastur sölustaður · á {n} vikna fresti · {days}",
+      "monthly": "Fastur sölustaður · {nth, select, first {1.} second {2.} third {3.} fourth {4.} other {síðasti}} {day}"
+    },
+    "summary": {
+      "weekly": "Í hverri viku: {days}",
+      "everyN": "Á {n} vikna fresti: {days}",
+      "monthly": "{nth, select, first {1.} second {2.} third {3.} fourth {4.} other {Síðasti}} {day} hvers mánaðar"
+    },
+    "list": {
+      "changed": "Breytt fyrir þessa dagsetningu",
+      "showLater": "Sýna síðari dagsetningar",
+      "showLaterCount": "Sýna síðari dagsetningar ({count})",
+      "hideLater": "Fela síðari dagsetningar",
+      "websiteTime": "Vefsíðan þín sýnir {time} fyrir þessa dagsetningu.",
+      "dismiss": "Fela"
+    },
+    "panel": {
+      "title": "Fastir sölustaðir",
+      "intro": "Staðir sem þú ferð á sömu daga í hverri viku eða mánuði. Hver dagsetning er venjulegur viðburður sem þú getur breytt eða aflýst sérstaklega.",
+      "empty": "Engir fastir sölustaðir enn. Kveiktu á „Endurtaka þennan viðburð“ þegar þú bætir við viðburði.",
+      "until": "Til {date}",
+      "noEnd": "Engin lokadagsetning",
+      "ended": "Lauk {date}",
+      "next": "Næst: {date}, {time}",
+      "noNext": "Engar dagsetningar fram undan",
+      "standard": "Staðlað",
+      "editFuture": "Breyta komandi dagsetningum",
+      "stopFuture": "Stöðva komandi dagsetningar",
+      "skipped": "Slepptar dagsetningar ({count})",
+      "addBack": "Bæta þessari dagsetningu aftur við",
+      "addedBack": "{date} bætt aftur við"
+    },
+    "edit": {
+      "title": "Breyta komandi dagsetningum",
+      "intro": "Breytingar gilda um dagsetningar eftir daginn í dag. Dagsetningar með pöntunum, dagurinn í dag og dagsetningar sem var breytt sérstaklega haldast óbreyttar.",
+      "start": "Byrjar",
+      "end": "Lýkur",
+      "van": "Vagn",
+      "venue": "Heiti staðar",
+      "type": "Viðburðategund",
+      "delivery": "Heimsending",
+      "notes": "Athugasemdir til viðskiptavina",
+      "cancel": "Hætta við",
+      "save": "Vista komandi dagsetningar",
+      "saving": "Vistar…"
+    },
+    "scope": {
+      "title": "Hvaða dagsetningum á að breyta?",
+      "body": "Þessi dagsetning tilheyrir föstum sölustað ({label}).",
+      "onlyThis": "Aðeins þessari dagsetningu",
+      "onlyThisHelp": "Hinar dagsetningarnar haldast óbreyttar. Þessi dagsetning er merkt „Breytt fyrir þessa dagsetningu“.",
+      "thisAndFuture": "Þessari og komandi dagsetningum",
+      "thisAndFutureHelp": "Dagsetningar með pöntunum og dagsetningar sem var breytt sérstaklega haldast óbreyttar.",
+      "back": "Til baka"
+    },
+    "notice": {
+      "title": "Komandi dagsetningar uppfærðar",
+      "updated": "{count, plural, =0 {Engum öðrum dagsetningum þurfti að breyta.} one {# dagsetning uppfærð.} other {# dagsetningar uppfærðar.}}",
+      "withOrders": "{count, plural, one {Þessi dagsetning er með pantanir og hélst því óbreytt:} other {Þessar dagsetningar eru með pantanir og héldust því óbreyttar:}}",
+      "orders": "{date} · {count, plural, one {# pöntun} other {# pantanir}}",
+      "open": "Opna",
+      "keptOwn": "{count, plural, one {# dagsetning hélt eigin breytingum.} other {# dagsetningar héldu eigin breytingum.}}",
+      "close": "Lokið"
+    },
+    "stop": {
+      "title": "Stöðva komandi dagsetningar",
+      "body": "Veldu síðustu dagsetninguna sem á að halda. Dagsetningarnar á eftir henni eru fjarlægðar.",
+      "lastKeep": "Síðasta dagsetning sem helst",
+      "none": "Engin eftir daginn í dag",
+      "ordersStay": "Dagsetningar sem eru þegar með pantanir haldast.",
+      "confirm": "Stöðva komandi dagsetningar",
+      "stopping": "Stöðvar…",
+      "done": "{count, plural, =0 {Engar dagsetningar voru fjarlægðar.} one {# dagsetning fjarlægð.} other {# dagsetningar fjarlægðar.}}",
+      "kept": "{date} er með {count, plural, one {# pöntun} other {# pantanir}} og helst því. Aflýstu henni sérstaklega ef þú verður ekki á staðnum. Viðskiptavinirnir fá að vita af því."
     }
   }
 }

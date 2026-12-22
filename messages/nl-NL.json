@@ -3564,7 +3564,18 @@
     "cost_invalid": "Vul een kostprijs van 0 of meer in, of laat het vak leeg.",
     "event_cannot_start": "{status, select, unconfirmed {Kan dit evenement niet starten (niet goedgekeurd).} open {Kan dit evenement niet starten (al gestart).} cancelled {Kan dit evenement niet starten (geannuleerd).} other {Kan dit evenement niet starten ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Kan dit evenement niet beëindigen (niet goedgekeurd).} confirmed {Kan dit evenement niet beëindigen (niet gestart).} closed {Kan dit evenement niet beëindigen (al afgelopen).} cancelled {Kan dit evenement niet beëindigen (geannuleerd).} other {Kan dit evenement niet beëindigen ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Dit evenement hoeft niet meer goedgekeurd te worden (al goedgekeurd).} open {Dit evenement hoeft niet meer goedgekeurd te worden (al gestart).} closed {Dit evenement hoeft niet meer goedgekeurd te worden (al afgelopen).} cancelled {Dit evenement hoeft niet meer goedgekeurd te worden (geannuleerd).} other {Dit evenement hoeft niet meer goedgekeurd te worden ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Dit evenement hoeft niet meer goedgekeurd te worden (al goedgekeurd).} open {Dit evenement hoeft niet meer goedgekeurd te worden (al gestart).} closed {Dit evenement hoeft niet meer goedgekeurd te worden (al afgelopen).} cancelled {Dit evenement hoeft niet meer goedgekeurd te worden (geannuleerd).} other {Dit evenement hoeft niet meer goedgekeurd te worden ({status}).}}",
+    "van_clash": "{van} heeft op {date} al een evenement van {start} tot {end}.",
+    "van_clash_more": "{van} heeft op {date} al een evenement van {start} tot {end} (en op {count, plural, one {# andere datum} other {# andere datums}}).",
+    "van_clash_unnamed": "Je foodtruck heeft op {date} al een evenement van {start} tot {end}.",
+    "van_clash_unnamed_more": "Je foodtruck heeft op {date} al een evenement van {start} tot {end} (en op {count, plural, one {# andere datum} other {# andere datums}}).",
+    "pitch_invalid": "Controleer de vaste standplaats: de plek, de tijden, de dagen en de datums.",
+    "pitch_no_dates": "Met deze keuzes ontstaan geen datums. Controleer de dagen en de einddatum.",
+    "pitch_past_date": "De eerste datum kan niet in het verleden liggen.",
+    "pitch_not_found": "Die vaste standplaats is niet gevonden. Laad de pagina opnieuw.",
+    "pitch_date_not_skipped": "Die datum is geen overgeslagen datum van deze vaste standplaats.",
+    "pitch_date_past": "Die datum is al voorbij.",
+    "pitch_date_after_end": "Die datum valt na de laatste datum van deze vaste standplaats."
   },
   "tradeArea": {
     "country_missing": "Kies het land waar je foodtruck gevestigd is.",
@@ -8270,6 +8281,120 @@
         "terminal": "Je huidige pinapparaat blijven gebruiken voor betalingen aan de truck: HatchGrab is geen kassasysteem"
       },
       "cta": "Upload een foto van je menu en zie binnen 60 seconden je keukenscherm."
+    }
+  },
+  "regularPitches": {
+    "pill": "Vaste standplaatsen ({count})",
+    "pillPlain": "Vaste standplaatsen",
+    "repeat": {
+      "switch": "Dit evenement herhalen",
+      "helper": "Maak hier een vaste standplaats van: dezelfde plek en tijden op de dagen die je kiest",
+      "repeatLabel": "Herhalen",
+      "every1": "Elke week",
+      "everyN": "Elke {n} weken",
+      "monthly": "Eén keer per maand op de {nth, select, first {1e} second {2e} third {3e} fourth {4e} other {laatste}} {day}",
+      "pickDateFirst": "Kies hierboven eerst de eerste datum om maandelijks te herhalen.",
+      "daysLabel": "Dagen",
+      "hoursHelper": "Andere tijden op andere dagen? Voeg een tweede vaste standplaats toe.",
+      "untilLabel": "Herhalen tot",
+      "untilDate": "Een datum",
+      "noEnd": "Geen einddatum",
+      "noEndHelper": "Zonder einddatum worden er automatisch nieuwe datums toegevoegd.",
+      "addSkip": "+ Datums overslaan",
+      "skipPick": "Kies een datum om over te slaan",
+      "removeSkip": "{date} verwijderen uit de datums om over te slaan",
+      "skippedLabel": "Datums om over te slaan",
+      "previewCount": "{summary} · {count, plural, one {# datum} other {# datums}}",
+      "anyDate": "Je kunt elke datum later los wijzigen of annuleren.",
+      "noDates": "Er vallen geen datums tussen de eerste datum en de einddatum.",
+      "box": "Elke datum begint met deze instellingen",
+      "boxAbove": "Het soort evenement, de opmerkingen voor klanten en de bezorging die je hierboven kiest, gelden ook voor elke datum.",
+      "deals": "Deals",
+      "noDeals": "Je hebt nog geen deals.",
+      "spacing": "Tijd tussen afhaaltijden",
+      "spacingUsual": "Zoals ingesteld voor de foodtruck",
+      "spacingMins": "Elke {n} minuten",
+      "add": "Vaste standplaats toevoegen",
+      "adding": "Toevoegen…",
+      "added": "Vaste standplaats toegevoegd · {count, plural, one {# datum} other {# datums}}",
+      "skipClashes": "{count, plural, one {Deze datum} other {Deze # datums}} overslaan"
+    },
+    "tag": {
+      "weekly": "Vaste standplaats · {days}",
+      "everyN": "Vaste standplaats · elke {n} weken · {days}",
+      "monthly": "Vaste standplaats · {nth, select, first {1e} second {2e} third {3e} fourth {4e} other {laatste}} {day}"
+    },
+    "summary": {
+      "weekly": "Elke {days}",
+      "everyN": "Elke {n} weken op {days}",
+      "monthly": "Elke {nth, select, first {1e} second {2e} third {3e} fourth {4e} other {laatste}} {day} van de maand"
+    },
+    "list": {
+      "changed": "Gewijzigd voor deze datum",
+      "showLater": "Latere datums tonen",
+      "showLaterCount": "Latere datums tonen ({count})",
+      "hideLater": "Latere datums verbergen",
+      "websiteTime": "Je website toont {time} voor deze datum.",
+      "dismiss": "Sluiten"
+    },
+    "panel": {
+      "title": "Vaste standplaatsen",
+      "intro": "Plekken waar je elke week of maand op dezelfde dagen staat. Elke datum is een gewoon evenement dat je los kunt wijzigen of annuleren.",
+      "empty": "Nog geen vaste standplaatsen. Zet ‘Dit evenement herhalen’ aan wanneer je een evenement toevoegt.",
+      "until": "Tot {date}",
+      "noEnd": "Geen einddatum",
+      "ended": "Gestopt op {date}",
+      "next": "Volgende: {date}, {time}",
+      "noNext": "Geen komende datums",
+      "standard": "Standaard",
+      "editFuture": "Toekomstige datums bewerken",
+      "stopFuture": "Toekomstige datums stoppen",
+      "skipped": "Overgeslagen datums ({count})",
+      "addBack": "Deze datum terugzetten",
+      "addedBack": "{date} teruggezet"
+    },
+    "edit": {
+      "title": "Toekomstige datums bewerken",
+      "intro": "Wijzigingen gelden voor datums na vandaag. Datums met bestellingen, de datum van vandaag en los gewijzigde datums houden wat ze hebben.",
+      "start": "Begintijd",
+      "end": "Eindtijd",
+      "van": "Foodtruck",
+      "venue": "Naam van de locatie",
+      "type": "Soort evenement",
+      "delivery": "Bezorgen",
+      "notes": "Opmerkingen voor klanten",
+      "cancel": "Annuleren",
+      "save": "Toekomstige datums opslaan",
+      "saving": "Opslaan…"
+    },
+    "scope": {
+      "title": "Welke datums wijzigen?",
+      "body": "Deze datum hoort bij een vaste standplaats ({label}).",
+      "onlyThis": "Alleen deze datum",
+      "onlyThisHelp": "De andere datums blijven zoals ze zijn. Deze datum krijgt het label ‘Gewijzigd voor deze datum’.",
+      "thisAndFuture": "Deze en toekomstige datums",
+      "thisAndFutureHelp": "Datums met bestellingen en los gewijzigde datums houden wat ze hebben.",
+      "back": "Terug"
+    },
+    "notice": {
+      "title": "Toekomstige datums bijgewerkt",
+      "updated": "{count, plural, =0 {Er hoefden geen andere datums te veranderen.} one {# datum bijgewerkt.} other {# datums bijgewerkt.}}",
+      "withOrders": "{count, plural, one {Deze datum heeft bestellingen en heeft dus gehouden wat hij had:} other {Deze datums hebben bestellingen en hebben dus gehouden wat ze hadden:}}",
+      "orders": "{date} · {count, plural, one {# bestelling} other {# bestellingen}}",
+      "open": "Openen",
+      "keptOwn": "{count, plural, one {# datum heeft zijn eigen wijzigingen gehouden.} other {# datums hebben hun eigen wijzigingen gehouden.}}",
+      "close": "Gereed"
+    },
+    "stop": {
+      "title": "Toekomstige datums stoppen",
+      "body": "Kies de laatste datum die blijft. De datums daarna worden verwijderd.",
+      "lastKeep": "Laatste datum die blijft",
+      "none": "Geen na vandaag",
+      "ordersStay": "Datums die al bestellingen hebben, blijven staan.",
+      "confirm": "Toekomstige datums stoppen",
+      "stopping": "Stoppen…",
+      "done": "{count, plural, =0 {Er zijn geen datums verwijderd.} one {# datum verwijderd.} other {# datums verwijderd.}}",
+      "kept": "{date} heeft {count, plural, one {# bestelling} other {# bestellingen}} en blijft dus staan. Annuleer deze datum los als je er niet bent. De klanten krijgen dan bericht."
     }
   }
 }

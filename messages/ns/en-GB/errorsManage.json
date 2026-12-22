@@ -235,5 +235,16 @@
   "cost_invalid": "Enter a cost of 0 or more, or leave the box empty.",
   "event_cannot_start": "{status, select, unconfirmed {Can’t start this event (not approved).} open {Can’t start this event (already started).} cancelled {Can’t start this event (cancelled).} other {Can’t start this event ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Can’t finish this event (not approved).} confirmed {Can’t finish this event (not started).} closed {Can’t finish this event (already finished).} cancelled {Can’t finish this event (cancelled).} other {Can’t finish this event ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {This event no longer needs approval (already approved).} open {This event no longer needs approval (already started).} closed {This event no longer needs approval (already finished).} cancelled {This event no longer needs approval (cancelled).} other {This event no longer needs approval ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {This event no longer needs approval (already approved).} open {This event no longer needs approval (already started).} closed {This event no longer needs approval (already finished).} cancelled {This event no longer needs approval (cancelled).} other {This event no longer needs approval ({status}).}}",
+  "van_clash": "{van} already has an event on {date} from {start} to {end}.",
+  "van_clash_more": "{van} already has an event on {date} from {start} to {end} (and {count, plural, one {# more date} other {# more dates}}).",
+  "van_clash_unnamed": "Your van already has an event on {date} from {start} to {end}.",
+  "van_clash_unnamed_more": "Your van already has an event on {date} from {start} to {end} (and {count, plural, one {# more date} other {# more dates}}).",
+  "pitch_invalid": "Check the regular pitch: the place, the times, the days and the dates.",
+  "pitch_no_dates": "These choices don’t make any dates. Check the days and the end date.",
+  "pitch_past_date": "The first date can’t be in the past.",
+  "pitch_not_found": "That regular pitch wasn’t found. Reload the page.",
+  "pitch_date_not_skipped": "That date isn’t one of this regular pitch’s skipped dates.",
+  "pitch_date_past": "That date has passed.",
+  "pitch_date_after_end": "That date is after this regular pitch’s last date."
 }

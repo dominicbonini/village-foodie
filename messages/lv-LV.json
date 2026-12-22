@@ -3564,7 +3564,18 @@
     "cost_invalid": "Ievadiet izmaksas 0 vai vairāk vai atstājiet lauku tukšu.",
     "event_cannot_start": "{status, select, unconfirmed {Pasākumu nevar sākt (nav apstiprināts).} open {Pasākumu nevar sākt (jau sākts).} cancelled {Pasākumu nevar sākt (atcelts).} other {Pasākumu nevar sākt ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Pasākumu nevar beigt (nav apstiprināts).} confirmed {Pasākumu nevar beigt (nav sākts).} closed {Pasākumu nevar beigt (jau beidzies).} cancelled {Pasākumu nevar beigt (atcelts).} other {Pasākumu nevar beigt ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Šim pasākumam vairs nav vajadzīgs apstiprinājums (jau apstiprināts).} open {Šim pasākumam vairs nav vajadzīgs apstiprinājums (jau sākts).} closed {Šim pasākumam vairs nav vajadzīgs apstiprinājums (jau beidzies).} cancelled {Šim pasākumam vairs nav vajadzīgs apstiprinājums (atcelts).} other {Šim pasākumam vairs nav vajadzīgs apstiprinājums ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Šim pasākumam vairs nav vajadzīgs apstiprinājums (jau apstiprināts).} open {Šim pasākumam vairs nav vajadzīgs apstiprinājums (jau sākts).} closed {Šim pasākumam vairs nav vajadzīgs apstiprinājums (jau beidzies).} cancelled {Šim pasākumam vairs nav vajadzīgs apstiprinājums (atcelts).} other {Šim pasākumam vairs nav vajadzīgs apstiprinājums ({status}).}}",
+    "van_clash": "{van} jau ir aizņemts: pasākums {date} no {start} līdz {end}.",
+    "van_clash_more": "{van} jau ir aizņemts: pasākums {date} no {start} līdz {end} (un vēl {count, plural, zero {# datumos} one {# datumā} other {# datumos}}).",
+    "van_clash_unnamed": "Jūsu busiņš jau ir aizņemts: pasākums {date} no {start} līdz {end}.",
+    "van_clash_unnamed_more": "Jūsu busiņš jau ir aizņemts: pasākums {date} no {start} līdz {end} (un vēl {count, plural, zero {# datumos} one {# datumā} other {# datumos}}).",
+    "pitch_invalid": "Pārbaudiet pastāvīgo vietu: vietu, laikus, dienas un datumus.",
+    "pitch_no_dates": "Ar šīm izvēlēm nerodas neviens datums. Pārbaudiet dienas un beigu datumu.",
+    "pitch_past_date": "Pirmais datums nevar būt pagātnē.",
+    "pitch_not_found": "Šī pastāvīgā vieta netika atrasta. Pārlādējiet lapu.",
+    "pitch_date_not_skipped": "Šis datums nav starp šīs pastāvīgās vietas izlaistajiem datumiem.",
+    "pitch_date_past": "Šis datums jau ir pagājis.",
+    "pitch_date_after_end": "Šis datums ir pēc šīs pastāvīgās vietas pēdējā datuma."
   },
   "tradeArea": {
     "country_missing": "Izvēlieties valsti, kurā atrodas jūsu food truck.",
@@ -8270,6 +8281,120 @@
         "terminal": "Turpiniet izmantot savu esošo maksājumu termināli maksājumiem uz vietas: HatchGrab nav kases sistēma"
       },
       "cta": "Augšupielādējiet ēdienkartes fotoattēlu un skatiet savu virtuves ekrānu mazāk nekā 60 sekundēs."
+    }
+  },
+  "regularPitches": {
+    "pill": "Pastāvīgās vietas ({count})",
+    "pillPlain": "Pastāvīgās vietas",
+    "repeat": {
+      "switch": "Atkārtot šo pasākumu",
+      "helper": "Padariet to par pastāvīgu vietu: tā pati vieta un laiki jūsu izvēlētajās dienās",
+      "repeatLabel": "Atkārtot",
+      "every1": "Katru nedēļu",
+      "everyN": "Ik pēc {n} nedēļām",
+      "monthly": "Reizi mēnesī: {nth, select, first {1.} second {2.} third {3.} fourth {4.} other {pēdējā}} {day}",
+      "pickDateFirst": "Vispirms augstāk izvēlieties pirmo datumu, lai atkārtotu reizi mēnesī.",
+      "daysLabel": "Dienas",
+      "hoursHelper": "Citās dienās citi laiki? Pievienojiet vēl vienu pastāvīgo vietu.",
+      "untilLabel": "Atkārtot līdz",
+      "untilDate": "Noteiktam datumam",
+      "noEnd": "Bez beigu datuma",
+      "noEndHelper": "Bez beigu datuma jauni datumi tiek pievienoti automātiski.",
+      "addSkip": "+ Pievienot izlaižamos datumus",
+      "skipPick": "Izvēlieties izlaižamo datumu",
+      "removeSkip": "Noņemt {date} no izlaižamajiem datumiem",
+      "skippedLabel": "Izlaižamie datumi",
+      "previewCount": "{summary} · {count, plural, zero {# datumi} one {# datums} other {# datumi}}",
+      "anyDate": "Katru datumu vēlāk varēsiet mainīt vai atcelt atsevišķi.",
+      "noDates": "Starp pirmo datumu un beigu datumu nav neviena datuma.",
+      "box": "Katrs datums sākas ar šiem iestatījumiem",
+      "boxAbove": "Augstāk izvēlētais pasākuma veids, piezīmes klientiem un piegāde attiecas arī uz katru datumu.",
+      "deals": "Komplekti",
+      "noDeals": "Jums vēl nav komplektu.",
+      "spacing": "Saņemšanas laiku intervāls",
+      "spacingUsual": "Kā iestatīts busiņam",
+      "spacingMins": "Ik pēc {n} minūtēm",
+      "add": "Pievienot pastāvīgo vietu",
+      "adding": "Pievieno…",
+      "added": "Pastāvīgā vieta pievienota · {count, plural, zero {# datumi} one {# datums} other {# datumi}}",
+      "skipClashes": "Izlaist {count, plural, zero {šos # datumus} one {šo datumu} other {šos # datumus}}"
+    },
+    "tag": {
+      "weekly": "Pastāvīgā vieta · {days}",
+      "everyN": "Pastāvīgā vieta · ik pēc {n} nedēļām · {days}",
+      "monthly": "Pastāvīgā vieta · {nth, select, first {1.} second {2.} third {3.} fourth {4.} other {pēdējā}} {day}"
+    },
+    "summary": {
+      "weekly": "Katru nedēļu: {days}",
+      "everyN": "Ik pēc {n} nedēļām: {days}",
+      "monthly": "Katra mēneša {nth, select, first {1.} second {2.} third {3.} fourth {4.} other {pēdējā}} {day}"
+    },
+    "list": {
+      "changed": "Mainīts šim datumam",
+      "showLater": "Rādīt vēlākos datumus",
+      "showLaterCount": "Rādīt vēlākos datumus ({count})",
+      "hideLater": "Paslēpt vēlākos datumus",
+      "websiteTime": "Jūsu tīmekļa vietnē šim datumam norādīts {time}.",
+      "dismiss": "Aizvērt"
+    },
+    "panel": {
+      "title": "Pastāvīgās vietas",
+      "intro": "Vietas, kur esat tajās pašās dienās katru nedēļu vai mēnesi. Katrs datums ir parasts pasākums, ko varat mainīt vai atcelt atsevišķi.",
+      "empty": "Pastāvīgo vietu vēl nav. Pievienojot pasākumu, ieslēdziet “Atkārtot šo pasākumu”.",
+      "until": "Līdz {date}",
+      "noEnd": "Bez beigu datuma",
+      "ended": "Beidzās {date}",
+      "next": "Nākamais: {date}, {time}",
+      "noNext": "Nav gaidāmu datumu",
+      "standard": "Standarta",
+      "editFuture": "Rediģēt nākamos datumus",
+      "stopFuture": "Pārtraukt nākamos datumus",
+      "skipped": "Izlaistie datumi ({count})",
+      "addBack": "Atjaunot šo datumu",
+      "addedBack": "{date} atjaunots"
+    },
+    "edit": {
+      "title": "Rediģēt nākamos datumus",
+      "intro": "Izmaiņas attiecas uz datumiem pēc šodienas. Datumi ar pasūtījumiem, šodienas datums un atsevišķi mainītie datumi paliek nemainīti.",
+      "start": "Sākuma laiks",
+      "end": "Beigu laiks",
+      "van": "Busiņš",
+      "venue": "Norises vietas nosaukums",
+      "type": "Pasākuma veids",
+      "delivery": "Piegāde",
+      "notes": "Piezīmes klientiem",
+      "cancel": "Atcelt",
+      "save": "Saglabāt nākamos datumus",
+      "saving": "Saglabā…"
+    },
+    "scope": {
+      "title": "Kurus datumus mainīt?",
+      "body": "Šis datums ir daļa no pastāvīgās vietas ({label}).",
+      "onlyThis": "Tikai šo datumu",
+      "onlyThisHelp": "Pārējie datumi paliek nemainīti. Šim datumam tiek pievienota atzīme “Mainīts šim datumam”.",
+      "thisAndFuture": "Šo un nākamos datumus",
+      "thisAndFutureHelp": "Datumi ar pasūtījumiem un atsevišķi mainītie datumi paliek nemainīti.",
+      "back": "Atpakaļ"
+    },
+    "notice": {
+      "title": "Nākamie datumi atjaunināti",
+      "updated": "{count, plural, =0 {Citus datumus nevajadzēja mainīt.} zero {Atjaunināti # datumi.} one {Atjaunināts # datums.} other {Atjaunināti # datumi.}}",
+      "withOrders": "{count, plural, zero {Šiem datumiem ir pasūtījumi, tāpēc tie palika nemainīti:} one {Šim datumam ir pasūtījumi, tāpēc tas palika nemainīts:} other {Šiem datumiem ir pasūtījumi, tāpēc tie palika nemainīti:}}",
+      "orders": "{date} · {count, plural, zero {# pasūtījumi} one {# pasūtījums} other {# pasūtījumi}}",
+      "open": "Atvērt",
+      "keptOwn": "{count, plural, zero {# datumi saglabāja savas izmaiņas.} one {# datums saglabāja savas izmaiņas.} other {# datumi saglabāja savas izmaiņas.}}",
+      "close": "Gatavs"
+    },
+    "stop": {
+      "title": "Pārtraukt nākamos datumus",
+      "body": "Izvēlieties pēdējo datumu, kas paliek. Datumi pēc tā tiek noņemti.",
+      "lastKeep": "Pēdējais datums, kas paliek",
+      "none": "Neviens pēc šodienas",
+      "ordersStay": "Datumi, kuriem jau ir pasūtījumi, paliek.",
+      "confirm": "Pārtraukt nākamos datumus",
+      "stopping": "Pārtrauc…",
+      "done": "{count, plural, =0 {Neviens datums netika noņemts.} zero {Noņemti # datumi.} one {Noņemts # datums.} other {Noņemti # datumi.}}",
+      "kept": "{date}: {count, plural, zero {# pasūtījumi} one {# pasūtījums} other {# pasūtījumi}}, tāpēc tas paliek. Ja jūs tur nebūsiet, atceliet to atsevišķi. Klienti tiks informēti."
     }
   }
 }

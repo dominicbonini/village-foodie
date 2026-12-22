@@ -40,7 +40,8 @@ export type ManageTab =
  * a legacy id only ever moved within Schedule. `resolveManageLocation` is what carries that, and it is
  * the only thing that should.
  */
-export type ScheduleSection = 'events' | 'event-types'
+/** repeat-events (22 December 2026): `regular-pitches` — Schedule › Regular pitches, between Events and Event types. */
+export type ScheduleSection = 'events' | 'regular-pitches' | 'event-types'
 
 /** Social media's sub-tabs. It opens on `create`. */
 export type SocialSection = 'create' | 'designs' | 'locations'
@@ -71,7 +72,7 @@ const LEGACY_SCHEDULE_SECTION: Record<LegacyScheduleSection, SocialSection> = {
   places: 'locations',
 }
 
-const LIVE_SCHEDULE_SECTIONS: readonly ScheduleSection[] = ['events', 'event-types']
+const LIVE_SCHEDULE_SECTIONS: readonly ScheduleSection[] = ['events', 'regular-pitches', 'event-types']
 const LIVE_SOCIAL_SECTIONS: readonly SocialSection[] = ['create', 'designs', 'locations']
 
 /** Where a (tab, section) pair actually belongs. */
@@ -140,7 +141,7 @@ export type MenuSection = 'items' | 'capacity' | 'extras' | 'deals'
  * a caller names a section and cannot get the tab wrong, because it does not supply it.
  */
 const TAB_FOR_SECTION: Record<ScheduleSection | SocialSection | MenuSection, ManageTab> = {
-  events: 'schedule', 'event-types': 'schedule',
+  events: 'schedule', 'regular-pitches': 'schedule', 'event-types': 'schedule',
   /* 🔴 THE THREE SOCIAL SECTIONS NAME THEIR OWN TAB, which is what lets `manageSectionHref('locations')`
    * emit `?tab=social&section=locations` without the call site knowing the tab moved. */
   create: 'social', designs: 'social', locations: 'social',

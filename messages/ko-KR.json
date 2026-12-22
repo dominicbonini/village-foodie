@@ -3564,7 +3564,18 @@
     "cost_invalid": "원가를 0 이상으로 입력하거나 칸을 비워 두세요.",
     "event_cannot_start": "{status, select, unconfirmed {이 영업을 시작할 수 없어요 (미승인).} open {이 영업을 시작할 수 없어요 (이미 시작됨).} cancelled {이 영업을 시작할 수 없어요 (취소됨).} other {이 영업을 시작할 수 없어요 ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {이 영업을 끝낼 수 없어요 (미승인).} confirmed {이 영업을 끝낼 수 없어요 (시작 전).} closed {이 영업을 끝낼 수 없어요 (이미 종료됨).} cancelled {이 영업을 끝낼 수 없어요 (취소됨).} other {이 영업을 끝낼 수 없어요 ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {이 영업 일정은 더 이상 승인이 필요 없어요 (이미 승인됨).} open {이 영업 일정은 더 이상 승인이 필요 없어요 (이미 시작됨).} closed {이 영업 일정은 더 이상 승인이 필요 없어요 (이미 종료됨).} cancelled {이 영업 일정은 더 이상 승인이 필요 없어요 (취소됨).} other {이 영업 일정은 더 이상 승인이 필요 없어요 ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {이 영업 일정은 더 이상 승인이 필요 없어요 (이미 승인됨).} open {이 영업 일정은 더 이상 승인이 필요 없어요 (이미 시작됨).} closed {이 영업 일정은 더 이상 승인이 필요 없어요 (이미 종료됨).} cancelled {이 영업 일정은 더 이상 승인이 필요 없어요 (취소됨).} other {이 영업 일정은 더 이상 승인이 필요 없어요 ({status}).}}",
+    "van_clash": "{van}은(는) {date} {start}~{end}에 이미 영업 일정이 있습니다.",
+    "van_clash_more": "{van}은(는) {date} {start}~{end}에 이미 영업 일정이 있습니다(외 {count, plural, other {#일}}).",
+    "van_clash_unnamed": "내 차량은 {date} {start}~{end}에 이미 영업 일정이 있습니다.",
+    "van_clash_unnamed_more": "내 차량은 {date} {start}~{end}에 이미 영업 일정이 있습니다(외 {count, plural, other {#일}}).",
+    "pitch_invalid": "정기 영업의 장소, 시간, 요일, 날짜를 확인하세요.",
+    "pitch_no_dates": "이 설정으로는 날짜가 만들어지지 않습니다. 요일과 종료일을 확인하세요.",
+    "pitch_past_date": "첫 날짜는 과거 날짜일 수 없습니다.",
+    "pitch_not_found": "해당 정기 영업을 찾을 수 없습니다. 페이지를 새로고침하세요.",
+    "pitch_date_not_skipped": "해당 날짜는 이 정기 영업의 건너뛴 날짜가 아닙니다.",
+    "pitch_date_past": "해당 날짜는 이미 지났습니다.",
+    "pitch_date_after_end": "해당 날짜는 이 정기 영업의 마지막 날짜 이후입니다."
   },
   "tradeArea": {
     "country_missing": "푸드트럭이 있는 나라를 선택하세요.",
@@ -8270,6 +8281,120 @@
         "terminal": "현장 결제는 지금 쓰는 카드 단말기 그대로: HatchGrab은 포스(POS)가 아닙니다"
       },
       "cta": "메뉴 사진을 올리면 60초 안에 주방 화면을 확인할 수 있습니다."
+    }
+  },
+  "regularPitches": {
+    "pill": "정기 영업 ({count})",
+    "pillPlain": "정기 영업",
+    "repeat": {
+      "switch": "이 영업 일정 반복",
+      "helper": "정기 영업으로 만들기: 선택한 요일마다 같은 장소, 같은 시간",
+      "repeatLabel": "반복",
+      "every1": "매주",
+      "everyN": "{n}주마다",
+      "monthly": "매월 {nth, select, first {첫째} second {둘째} third {셋째} fourth {넷째} other {마지막}} {day}",
+      "pickDateFirst": "매월 반복하려면 위에서 첫 날짜를 먼저 선택하세요.",
+      "daysLabel": "요일",
+      "hoursHelper": "요일마다 시간이 다른가요? 정기 영업을 하나 더 추가하세요.",
+      "untilLabel": "반복 종료",
+      "untilDate": "날짜 지정",
+      "noEnd": "종료일 없음",
+      "noEndHelper": "종료일이 없으면 새 날짜가 자동으로 계속 추가됩니다.",
+      "addSkip": "+ 건너뛸 날짜 추가",
+      "skipPick": "건너뛸 날짜 선택",
+      "removeSkip": "건너뛸 날짜에서 {date} 삭제",
+      "skippedLabel": "건너뛸 날짜",
+      "previewCount": "{summary} · {count, plural, other {#회}}",
+      "anyDate": "나중에 각 날짜를 따로 변경하거나 취소할 수 있습니다.",
+      "noDates": "첫 날짜와 종료일 사이에 해당하는 날짜가 없습니다.",
+      "box": "각 날짜는 처음에 이 설정을 사용합니다",
+      "boxAbove": "위에서 선택한 영업 일정 유형, 고객 안내 메모, 배달 설정도 모든 날짜에 적용됩니다.",
+      "deals": "세트 메뉴",
+      "noDeals": "아직 세트 메뉴가 없습니다.",
+      "spacing": "픽업 시간 간격",
+      "spacingUsual": "차량 설정대로",
+      "spacingMins": "{n}분마다",
+      "add": "정기 영업 추가",
+      "adding": "추가 중…",
+      "added": "정기 영업 추가됨 · {count, plural, other {#회}}",
+      "skipClashes": "{count, plural, =1 {이 날짜 건너뛰기} other {이 날짜 #개 건너뛰기}}"
+    },
+    "tag": {
+      "weekly": "정기 영업 · {days}",
+      "everyN": "정기 영업 · {n}주마다 · {days}",
+      "monthly": "정기 영업 · 매월 {nth, select, first {첫째} second {둘째} third {셋째} fourth {넷째} other {마지막}} {day}요일"
+    },
+    "summary": {
+      "weekly": "매주 {days}",
+      "everyN": "{n}주마다 {days}",
+      "monthly": "매월 {nth, select, first {첫째} second {둘째} third {셋째} fourth {넷째} other {마지막}} {day}"
+    },
+    "list": {
+      "changed": "이 날짜만 변경됨",
+      "showLater": "이후 날짜 보기",
+      "showLaterCount": "이후 날짜 보기 ({count})",
+      "hideLater": "이후 날짜 숨기기",
+      "websiteTime": "웹사이트에는 이 날짜의 시간이 {time}(으)로 표시됩니다.",
+      "dismiss": "닫기"
+    },
+    "panel": {
+      "title": "정기 영업",
+      "intro": "매주 또는 매월 같은 요일에 가는 장소입니다. 각 날짜는 일반 영업 일정이라 따로 변경하거나 취소할 수 있습니다.",
+      "empty": "아직 정기 영업이 없습니다. 영업 일정을 추가할 때 “이 영업 일정 반복”을 켜세요.",
+      "until": "{date}까지",
+      "noEnd": "종료일 없음",
+      "ended": "{date}에 종료됨",
+      "next": "다음: {date}, {time}",
+      "noNext": "예정된 날짜 없음",
+      "standard": "기본",
+      "editFuture": "이후 날짜 수정",
+      "stopFuture": "이후 날짜 중단",
+      "skipped": "건너뛴 날짜 ({count})",
+      "addBack": "이 날짜 다시 추가",
+      "addedBack": "{date} 다시 추가됨"
+    },
+    "edit": {
+      "title": "이후 날짜 수정",
+      "intro": "변경 사항은 내일부터의 날짜에 적용됩니다. 주문이 있는 날짜, 오늘 날짜, 따로 변경한 날짜는 그대로 유지됩니다.",
+      "start": "시작 시간",
+      "end": "종료 시간",
+      "van": "차량",
+      "venue": "영업 장소 이름",
+      "type": "영업 일정 유형",
+      "delivery": "배달",
+      "notes": "고객 안내 메모",
+      "cancel": "취소",
+      "save": "이후 날짜 저장",
+      "saving": "저장 중…"
+    },
+    "scope": {
+      "title": "어떤 날짜를 변경할까요?",
+      "body": "이 날짜는 정기 영업({label})에 포함되어 있습니다.",
+      "onlyThis": "이 날짜만",
+      "onlyThisHelp": "다른 날짜는 그대로 유지됩니다. 이 날짜에는 “이 날짜만 변경됨”이 표시됩니다.",
+      "thisAndFuture": "이 날짜와 이후 날짜",
+      "thisAndFutureHelp": "주문이 있는 날짜와 따로 변경한 날짜는 그대로 유지됩니다.",
+      "back": "뒤로"
+    },
+    "notice": {
+      "title": "이후 날짜가 업데이트됨",
+      "updated": "{count, plural, =0 {변경할 다른 날짜가 없었습니다.} other {날짜 #개를 업데이트했습니다.}}",
+      "withOrders": "{count, plural, =1 {이 날짜에는 주문이 있어 그대로 유지했습니다:} other {다음 날짜에는 주문이 있어 그대로 유지했습니다:}}",
+      "orders": "{date} · {count, plural, other {주문 #건}}",
+      "open": "열기",
+      "keptOwn": "{count, plural, other {날짜 #개는 따로 변경한 내용을 유지했습니다.}}",
+      "close": "완료"
+    },
+    "stop": {
+      "title": "이후 날짜 중단",
+      "body": "유지할 마지막 날짜를 선택하세요. 그 이후 날짜는 삭제됩니다.",
+      "lastKeep": "유지할 마지막 날짜",
+      "none": "오늘 이후 없음",
+      "ordersStay": "이미 주문이 있는 날짜는 유지됩니다.",
+      "confirm": "이후 날짜 중단",
+      "stopping": "중단 중…",
+      "done": "{count, plural, =0 {삭제된 날짜가 없습니다.} other {날짜 #개를 삭제했습니다.}}",
+      "kept": "{date}에는 {count, plural, other {주문 #건}}이 있어 유지됩니다. 영업하지 않는다면 이 날짜를 따로 취소하세요. 고객에게 알림이 갑니다."
     }
   }
 }

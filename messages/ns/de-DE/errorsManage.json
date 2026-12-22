@@ -235,5 +235,16 @@
   "cost_invalid": "Geben Sie Kosten von 0 oder mehr ein oder lassen Sie das Feld leer.",
   "event_cannot_start": "{status, select, unconfirmed {Event kann nicht gestartet werden (nicht freigegeben).} open {Event kann nicht gestartet werden (schon gestartet).} cancelled {Event kann nicht gestartet werden (abgesagt).} other {Event kann nicht gestartet werden ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Event kann nicht beendet werden (nicht freigegeben).} confirmed {Event kann nicht beendet werden (nicht gestartet).} closed {Event kann nicht beendet werden (schon beendet).} cancelled {Event kann nicht beendet werden (abgesagt).} other {Event kann nicht beendet werden ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Dieses Event braucht keine Freigabe mehr (schon freigegeben).} open {Dieses Event braucht keine Freigabe mehr (schon gestartet).} closed {Dieses Event braucht keine Freigabe mehr (schon beendet).} cancelled {Dieses Event braucht keine Freigabe mehr (abgesagt).} other {Dieses Event braucht keine Freigabe mehr ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Dieses Event braucht keine Freigabe mehr (schon freigegeben).} open {Dieses Event braucht keine Freigabe mehr (schon gestartet).} closed {Dieses Event braucht keine Freigabe mehr (schon beendet).} cancelled {Dieses Event braucht keine Freigabe mehr (abgesagt).} other {Dieses Event braucht keine Freigabe mehr ({status}).}}",
+  "van_clash": "{van} hat am {date} schon ein Event von {start} bis {end}.",
+  "van_clash_more": "{van} hat am {date} schon ein Event von {start} bis {end} (und an {count, plural, one {# weiteren Termin} other {# weiteren Terminen}}).",
+  "van_clash_unnamed": "Ihr Foodtruck hat am {date} schon ein Event von {start} bis {end}.",
+  "van_clash_unnamed_more": "Ihr Foodtruck hat am {date} schon ein Event von {start} bis {end} (und an {count, plural, one {# weiteren Termin} other {# weiteren Terminen}}).",
+  "pitch_invalid": "Prüfen Sie den festen Standort: Ort, Zeiten, Tage und Termine.",
+  "pitch_no_dates": "Mit dieser Auswahl entstehen keine Termine. Prüfen Sie die Tage und das Enddatum.",
+  "pitch_past_date": "Der erste Termin darf nicht in der Vergangenheit liegen.",
+  "pitch_not_found": "Dieser feste Standort wurde nicht gefunden. Laden Sie die Seite neu.",
+  "pitch_date_not_skipped": "Dieser Termin gehört nicht zu den ausgelassenen Terminen dieses festen Standorts.",
+  "pitch_date_past": "Dieser Termin ist schon vorbei.",
+  "pitch_date_after_end": "Dieser Termin liegt nach dem letzten Termin dieses festen Standorts."
 }

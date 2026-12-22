@@ -3564,7 +3564,18 @@
     "cost_invalid": "Vendosni një kosto 0 ose më shumë, ose lëreni kutinë bosh.",
     "event_cannot_start": "{status, select, unconfirmed {Ky event nuk mund të fillojë (nuk është miratuar).} open {Ky event nuk mund të fillojë (ka filluar tashmë).} cancelled {Ky event nuk mund të fillojë (është anuluar).} other {Ky event nuk mund të fillojë ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Ky event nuk mund të përfundojë (nuk është miratuar).} confirmed {Ky event nuk mund të përfundojë (nuk ka filluar).} closed {Ky event nuk mund të përfundojë (ka përfunduar tashmë).} cancelled {Ky event nuk mund të përfundojë (është anuluar).} other {Ky event nuk mund të përfundojë ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Ky event nuk ka më nevojë për miratim (është miratuar tashmë).} open {Ky event nuk ka më nevojë për miratim (ka filluar tashmë).} closed {Ky event nuk ka më nevojë për miratim (ka përfunduar tashmë).} cancelled {Ky event nuk ka më nevojë për miratim (është anuluar).} other {Ky event nuk ka më nevojë për miratim ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Ky event nuk ka më nevojë për miratim (është miratuar tashmë).} open {Ky event nuk ka më nevojë për miratim (ka filluar tashmë).} closed {Ky event nuk ka më nevojë për miratim (ka përfunduar tashmë).} cancelled {Ky event nuk ka më nevojë për miratim (është anuluar).} other {Ky event nuk ka më nevojë për miratim ({status}).}}",
+    "van_clash": "{van} ka tashmë një event më {date} nga {start} deri në {end}.",
+    "van_clash_more": "{van} ka tashmë një event më {date} nga {start} deri në {end} (dhe {count, plural, one {# datë tjetër} other {# data të tjera}}).",
+    "van_clash_unnamed": "Furgoni juaj ka tashmë një event më {date} nga {start} deri në {end}.",
+    "van_clash_unnamed_more": "Furgoni juaj ka tashmë një event më {date} nga {start} deri në {end} (dhe {count, plural, one {# datë tjetër} other {# data të tjera}}).",
+    "pitch_invalid": "Kontrolloni vendin e rregullt: vendndodhjen, oraret, ditët dhe datat.",
+    "pitch_no_dates": "Këto zgjedhje nuk japin asnjë datë. Kontrolloni ditët dhe datën e mbarimit.",
+    "pitch_past_date": "Data e fillimit nuk mund të jetë në të kaluarën.",
+    "pitch_not_found": "Ky vend i rregullt nuk u gjet. Ringarkoni faqen.",
+    "pitch_date_not_skipped": "Kjo datë nuk është ndër datat e kapërcyera të këtij vendi të rregullt.",
+    "pitch_date_past": "Kjo datë ka kaluar.",
+    "pitch_date_after_end": "Kjo datë është pas datës së fundit të këtij vendi të rregullt."
   },
   "tradeArea": {
     "country_missing": "Zgjidhni vendin ku ka bazën food truck-u juaj.",
@@ -8270,6 +8281,120 @@
         "terminal": "Mbani terminalin tuaj POS për pagesat në vend: HatchGrab nuk është arkë"
       },
       "cta": "Ngarkoni një foto të menusë dhe shikoni ekranin tuaj të kuzhinës për më pak se 60 sekonda."
+    }
+  },
+  "regularPitches": {
+    "pill": "Vende të rregullta ({count})",
+    "pillPlain": "Vende të rregullta",
+    "repeat": {
+      "switch": "Përsërite këtë event",
+      "helper": "Bëjeni vend të rregullt: i njëjti vend dhe të njëjtat orare në ditët që zgjidhni",
+      "repeatLabel": "Përsëritja",
+      "every1": "Çdo javë",
+      "everyN": "Çdo {n} javë",
+      "monthly": "Një herë në muaj: {day} {nth, select, first {e parë} second {e dytë} third {e tretë} fourth {e katërt} other {e fundit}}",
+      "pickDateFirst": "Zgjidhni më parë datën e fillimit më sipër për ta përsëritur një herë në muaj.",
+      "daysLabel": "Ditët",
+      "hoursHelper": "Orare të ndryshme në ditë të ndryshme? Shtoni një vend të dytë të rregullt.",
+      "untilLabel": "Përsërite deri më",
+      "untilDate": "Një datë",
+      "noEnd": "Pa datë mbarimi",
+      "noEndHelper": "Pa datë mbarimi, data të reja shtohen vazhdimisht automatikisht.",
+      "addSkip": "+ Shto data për t’u kapërcyer",
+      "skipPick": "Zgjidhni një datë për ta kapërcyer",
+      "removeSkip": "Hiq {date} nga datat për t’u kapërcyer",
+      "skippedLabel": "Data për t’u kapërcyer",
+      "previewCount": "{summary} · {count, plural, one {# datë} other {# data}}",
+      "anyDate": "Më vonë mund ta ndryshoni ose anuloni secilën datë më vete.",
+      "noDates": "Nuk ka asnjë datë mes datës së fillimit dhe datës së mbarimit.",
+      "box": "Çdo datë fillon me këto cilësime",
+      "boxAbove": "Lloji i eventit, shënimet për klientët dhe dorëzimi të zgjedhur më sipër vlejnë edhe për çdo datë.",
+      "deals": "Menu kombo",
+      "noDeals": "Ende nuk keni menu kombo.",
+      "spacing": "Intervali mes orareve të marrjes",
+      "spacingUsual": "Si te furgoni",
+      "spacingMins": "Çdo {n} minuta",
+      "add": "Shto vendin e rregullt",
+      "adding": "Po shtohet…",
+      "added": "Vendi i rregullt u shtua · {count, plural, one {# datë} other {# data}}",
+      "skipClashes": "Kapërce {count, plural, one {këtë datë} other {këto # data}}"
+    },
+    "tag": {
+      "weekly": "Vend i rregullt · {days}",
+      "everyN": "Vend i rregullt · çdo {n} javë · {days}",
+      "monthly": "Vend i rregullt · {day} {nth, select, first {e parë} second {e dytë} third {e tretë} fourth {e katërt} other {e fundit}}"
+    },
+    "summary": {
+      "weekly": "Çdo {days}",
+      "everyN": "Çdo {n} javë: {days}",
+      "monthly": "{day} {nth, select, first {e parë} second {e dytë} third {e tretë} fourth {e katërt} other {e fundit}} e çdo muaji"
+    },
+    "list": {
+      "changed": "Ndryshuar për këtë datë",
+      "showLater": "Shfaq datat e mëvonshme",
+      "showLaterCount": "Shfaq datat e mëvonshme ({count})",
+      "hideLater": "Fshih datat e mëvonshme",
+      "websiteTime": "Faqja juaj e internetit shfaq {time} për këtë datë.",
+      "dismiss": "Mbyll"
+    },
+    "panel": {
+      "title": "Vende të rregullta",
+      "intro": "Vendet ku shkoni në të njëjtat ditë çdo javë ose çdo muaj. Çdo datë është një event i zakonshëm që mund ta ndryshoni ose anuloni më vete.",
+      "empty": "Ende nuk ka vende të rregullta. Aktivizoni “Përsërite këtë event” kur shtoni një event.",
+      "until": "Deri më {date}",
+      "noEnd": "Pa datë mbarimi",
+      "ended": "Përfundoi më {date}",
+      "next": "Tjetra: {date}, {time}",
+      "noNext": "Asnjë datë në vijim",
+      "standard": "Standard",
+      "editFuture": "Ndrysho datat e ardhshme",
+      "stopFuture": "Ndalo datat e ardhshme",
+      "skipped": "Data të kapërcyera ({count})",
+      "addBack": "Ktheje këtë datë",
+      "addedBack": "{date} u rikthye"
+    },
+    "edit": {
+      "title": "Ndrysho datat e ardhshme",
+      "intro": "Ndryshimet vlejnë për datat pas sotit. Datat me porosi, data e sotme dhe datat e ndryshuara më vete mbeten siç janë.",
+      "start": "Ora e fillimit",
+      "end": "Ora e mbarimit",
+      "van": "Furgoni",
+      "venue": "Emri i vendit",
+      "type": "Lloji i eventit",
+      "delivery": "Dorëzim",
+      "notes": "Shënime për klientët",
+      "cancel": "Anulo",
+      "save": "Ruaj datat e ardhshme",
+      "saving": "Po ruhet…"
+    },
+    "scope": {
+      "title": "Cilat data të ndryshohen?",
+      "body": "Kjo datë është pjesë e një vendi të rregullt ({label}).",
+      "onlyThis": "Vetëm këtë datë",
+      "onlyThisHelp": "Datat e tjera mbeten siç janë. Kjo datë shënohet “Ndryshuar për këtë datë”.",
+      "thisAndFuture": "Këtë datë dhe datat e ardhshme",
+      "thisAndFutureHelp": "Datat me porosi dhe datat e ndryshuara më vete mbeten siç janë.",
+      "back": "Kthehu"
+    },
+    "notice": {
+      "title": "Datat e ardhshme u përditësuan",
+      "updated": "{count, plural, =0 {Nuk u desh të ndryshohej asnjë datë tjetër.} one {U përditësua # datë.} other {U përditësuan # data.}}",
+      "withOrders": "{count, plural, one {Kjo datë ka porosi, ndaj mbeti siç ishte:} other {Këto data kanë porosi, ndaj mbetën siç ishin:}}",
+      "orders": "{date} · {count, plural, one {# porosi} other {# porosi}}",
+      "open": "Hap",
+      "keptOwn": "{count, plural, one {# datë i mbajti ndryshimet e veta.} other {# data i mbajtën ndryshimet e veta.}}",
+      "close": "U krye"
+    },
+    "stop": {
+      "title": "Ndalo datat e ardhshme",
+      "body": "Zgjidhni datën e fundit që do të mbahet. Datat pas saj hiqen.",
+      "lastKeep": "Data e fundit që mbahet",
+      "none": "Asnjë pas sotit",
+      "ordersStay": "Datat që kanë tashmë porosi mbeten.",
+      "confirm": "Ndalo datat e ardhshme",
+      "stopping": "Po ndalohet…",
+      "done": "{count, plural, =0 {Nuk u hoq asnjë datë.} one {U hoq # datë.} other {U hoqën # data.}}",
+      "kept": "{date} ka {count, plural, one {# porosi} other {# porosi}}, ndaj mbetet. Anulojeni më vete nëse nuk do të jeni atje. Klientët e saj njoftohen."
     }
   }
 }

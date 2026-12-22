@@ -235,5 +235,16 @@
   "cost_invalid": "Unesite trošak od 0 ili više, ili ostavite polje prazno.",
   "event_cannot_start": "{status, select, unconfirmed {Događaj ne može da se pokrene (nije odobren).} open {Događaj ne može da se pokrene (već pokrenut).} cancelled {Događaj ne može da se pokrene (otkazan).} other {Događaj ne može da se pokrene ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Događaj ne može da se završi (nije odobren).} confirmed {Događaj ne može da se završi (nije pokrenut).} closed {Događaj ne može da se završi (već završen).} cancelled {Događaj ne može da se završi (otkazan).} other {Događaj ne može da se završi ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Ovom događaju više ne treba odobrenje (već odobren).} open {Ovom događaju više ne treba odobrenje (već pokrenut).} closed {Ovom događaju više ne treba odobrenje (već završen).} cancelled {Ovom događaju više ne treba odobrenje (otkazan).} other {Ovom događaju više ne treba odobrenje ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Ovom događaju više ne treba odobrenje (već odobren).} open {Ovom događaju više ne treba odobrenje (već pokrenut).} closed {Ovom događaju više ne treba odobrenje (već završen).} cancelled {Ovom događaju više ne treba odobrenje (otkazan).} other {Ovom događaju više ne treba odobrenje ({status}).}}",
+  "van_clash": "{van} već ima događaj {date} od {start} do {end}.",
+  "van_clash_more": "{van} već ima događaj {date} od {start} do {end} (i još {count, plural, one {# datum} few {# datuma} other {# datuma}}).",
+  "van_clash_unnamed": "Vaše vozilo već ima događaj {date} od {start} do {end}.",
+  "van_clash_unnamed_more": "Vaše vozilo već ima događaj {date} od {start} do {end} (i još {count, plural, one {# datum} few {# datuma} other {# datuma}}).",
+  "pitch_invalid": "Proverite stalnu lokaciju: mesto, vreme, dane i datume.",
+  "pitch_no_dates": "Ovim izborom ne dobija se nijedan datum. Proverite dane i krajnji datum.",
+  "pitch_past_date": "Prvi datum ne može biti u prošlosti.",
+  "pitch_not_found": "Ta stalna lokacija nije pronađena. Ponovo učitajte stranicu.",
+  "pitch_date_not_skipped": "Taj datum nije među preskočenim datumima ove stalne lokacije.",
+  "pitch_date_past": "Taj datum je prošao.",
+  "pitch_date_after_end": "Taj datum je posle poslednjeg datuma ove stalne lokacije."
 }

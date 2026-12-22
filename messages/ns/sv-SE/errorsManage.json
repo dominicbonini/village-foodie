@@ -235,5 +235,16 @@
   "cost_invalid": "Ange en kostnad på 0 eller mer, eller lämna rutan tom.",
   "event_cannot_start": "{status, select, unconfirmed {Det går inte att starta evenemanget (inte godkänt).} open {Det går inte att starta evenemanget (redan startat).} cancelled {Det går inte att starta evenemanget (inställt).} other {Det går inte att starta evenemanget ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Det går inte att avsluta evenemanget (inte godkänt).} confirmed {Det går inte att avsluta evenemanget (inte startat).} closed {Det går inte att avsluta evenemanget (redan avslutat).} cancelled {Det går inte att avsluta evenemanget (inställt).} other {Det går inte att avsluta evenemanget ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Evenemanget behöver inte längre godkännas (redan godkänt).} open {Evenemanget behöver inte längre godkännas (redan startat).} closed {Evenemanget behöver inte längre godkännas (redan avslutat).} cancelled {Evenemanget behöver inte längre godkännas (inställt).} other {Evenemanget behöver inte längre godkännas ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Evenemanget behöver inte längre godkännas (redan godkänt).} open {Evenemanget behöver inte längre godkännas (redan startat).} closed {Evenemanget behöver inte längre godkännas (redan avslutat).} cancelled {Evenemanget behöver inte längre godkännas (inställt).} other {Evenemanget behöver inte längre godkännas ({status}).}}",
+  "van_clash": "{van} har redan ett evenemang {date} från {start} till {end}.",
+  "van_clash_more": "{van} har redan ett evenemang {date} från {start} till {end} (och {count, plural, one {# datum till} other {# datum till}}).",
+  "van_clash_unnamed": "Din foodtruck har redan ett evenemang {date} från {start} till {end}.",
+  "van_clash_unnamed_more": "Din foodtruck har redan ett evenemang {date} från {start} till {end} (och {count, plural, one {# datum till} other {# datum till}}).",
+  "pitch_invalid": "Kontrollera den fasta ställplatsen: platsen, tiderna, dagarna och datumen.",
+  "pitch_no_dates": "De här valen ger inga datum. Kontrollera dagarna och slutdatumet.",
+  "pitch_past_date": "Det första datumet kan inte vara bakåt i tiden.",
+  "pitch_not_found": "Den fasta ställplatsen hittades inte. Ladda om sidan.",
+  "pitch_date_not_skipped": "Det datumet är inte ett av den här fasta ställplatsens överhoppade datum.",
+  "pitch_date_past": "Det datumet har redan passerat.",
+  "pitch_date_after_end": "Det datumet ligger efter den här fasta ställplatsens sista datum."
 }

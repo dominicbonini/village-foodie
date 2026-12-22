@@ -235,5 +235,16 @@
   "cost_invalid": "원가를 0 이상으로 입력하거나 칸을 비워 두세요.",
   "event_cannot_start": "{status, select, unconfirmed {이 영업을 시작할 수 없어요 (미승인).} open {이 영업을 시작할 수 없어요 (이미 시작됨).} cancelled {이 영업을 시작할 수 없어요 (취소됨).} other {이 영업을 시작할 수 없어요 ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {이 영업을 끝낼 수 없어요 (미승인).} confirmed {이 영업을 끝낼 수 없어요 (시작 전).} closed {이 영업을 끝낼 수 없어요 (이미 종료됨).} cancelled {이 영업을 끝낼 수 없어요 (취소됨).} other {이 영업을 끝낼 수 없어요 ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {이 영업 일정은 더 이상 승인이 필요 없어요 (이미 승인됨).} open {이 영업 일정은 더 이상 승인이 필요 없어요 (이미 시작됨).} closed {이 영업 일정은 더 이상 승인이 필요 없어요 (이미 종료됨).} cancelled {이 영업 일정은 더 이상 승인이 필요 없어요 (취소됨).} other {이 영업 일정은 더 이상 승인이 필요 없어요 ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {이 영업 일정은 더 이상 승인이 필요 없어요 (이미 승인됨).} open {이 영업 일정은 더 이상 승인이 필요 없어요 (이미 시작됨).} closed {이 영업 일정은 더 이상 승인이 필요 없어요 (이미 종료됨).} cancelled {이 영업 일정은 더 이상 승인이 필요 없어요 (취소됨).} other {이 영업 일정은 더 이상 승인이 필요 없어요 ({status}).}}",
+  "van_clash": "{van}은(는) {date} {start}~{end}에 이미 영업 일정이 있습니다.",
+  "van_clash_more": "{van}은(는) {date} {start}~{end}에 이미 영업 일정이 있습니다(외 {count, plural, other {#일}}).",
+  "van_clash_unnamed": "내 차량은 {date} {start}~{end}에 이미 영업 일정이 있습니다.",
+  "van_clash_unnamed_more": "내 차량은 {date} {start}~{end}에 이미 영업 일정이 있습니다(외 {count, plural, other {#일}}).",
+  "pitch_invalid": "정기 영업의 장소, 시간, 요일, 날짜를 확인하세요.",
+  "pitch_no_dates": "이 설정으로는 날짜가 만들어지지 않습니다. 요일과 종료일을 확인하세요.",
+  "pitch_past_date": "첫 날짜는 과거 날짜일 수 없습니다.",
+  "pitch_not_found": "해당 정기 영업을 찾을 수 없습니다. 페이지를 새로고침하세요.",
+  "pitch_date_not_skipped": "해당 날짜는 이 정기 영업의 건너뛴 날짜가 아닙니다.",
+  "pitch_date_past": "해당 날짜는 이미 지났습니다.",
+  "pitch_date_after_end": "해당 날짜는 이 정기 영업의 마지막 날짜 이후입니다."
 }

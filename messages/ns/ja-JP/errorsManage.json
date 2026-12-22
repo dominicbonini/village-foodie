@@ -235,5 +235,16 @@
   "cost_invalid": "0以上の原価を入力するか、空欄のままにしてください。",
   "event_cannot_start": "{status, select, unconfirmed {この出店を開始できません（未承認）。} open {この出店を開始できません（開始済み）。} cancelled {この出店を開始できません（キャンセル済み）。} other {この出店を開始できません（{status}）。}}",
   "event_cannot_finish": "{status, select, unconfirmed {この出店を終了できません（未承認）。} confirmed {この出店を終了できません（未開始）。} closed {この出店を終了できません（終了済み）。} cancelled {この出店を終了できません（キャンセル済み）。} other {この出店を終了できません（{status}）。}}",
-  "event_cannot_dismiss": "{status, select, confirmed {この出店はもう承認不要です（承認済み）。} open {この出店はもう承認不要です（開始済み）。} closed {この出店はもう承認不要です（終了済み）。} cancelled {この出店はもう承認不要です（キャンセル済み）。} other {この出店はもう承認不要です（{status}）。}}"
+  "event_cannot_dismiss": "{status, select, confirmed {この出店はもう承認不要です（承認済み）。} open {この出店はもう承認不要です（開始済み）。} closed {この出店はもう承認不要です（終了済み）。} cancelled {この出店はもう承認不要です（キャンセル済み）。} other {この出店はもう承認不要です（{status}）。}}",
+  "van_clash": "{van}には、{date}の{start}〜{end}にすでに出店があります。",
+  "van_clash_more": "{van}には、{date}の{start}〜{end}にすでに出店があります（ほか{count, plural, other {#日}}）。",
+  "van_clash_unnamed": "お使いの車両には、{date}の{start}〜{end}にすでに出店があります。",
+  "van_clash_unnamed_more": "お使いの車両には、{date}の{start}〜{end}にすでに出店があります（ほか{count, plural, other {#日}}）。",
+  "pitch_invalid": "定期出店の内容（場所、時間、曜日、日付）を確認してください。",
+  "pitch_no_dates": "この設定では日程が1つもできません。曜日と終了日を確認してください。",
+  "pitch_past_date": "最初の日付に過去の日付は指定できません。",
+  "pitch_not_found": "その定期出店が見つかりませんでした。ページを再読み込みしてください。",
+  "pitch_date_not_skipped": "その日付は、この定期出店のスキップした日付ではありません。",
+  "pitch_date_past": "その日付はすでに過ぎています。",
+  "pitch_date_after_end": "その日付は、この定期出店の最終日より後です。"
 }

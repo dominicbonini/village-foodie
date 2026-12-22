@@ -3564,7 +3564,18 @@
     "cost_invalid": "Introduceți un cost de 0 sau mai mult ori lăsați câmpul gol.",
     "event_cannot_start": "{status, select, unconfirmed {Evenimentul nu poate fi pornit (neaprobat).} open {Evenimentul nu poate fi pornit (deja pornit).} cancelled {Evenimentul nu poate fi pornit (anulat).} other {Evenimentul nu poate fi pornit ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Evenimentul nu poate fi încheiat (neaprobat).} confirmed {Evenimentul nu poate fi încheiat (nepornit).} closed {Evenimentul nu poate fi încheiat (deja încheiat).} cancelled {Evenimentul nu poate fi încheiat (anulat).} other {Evenimentul nu poate fi încheiat ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Acest eveniment nu mai are nevoie de aprobare (deja aprobat).} open {Acest eveniment nu mai are nevoie de aprobare (deja pornit).} closed {Acest eveniment nu mai are nevoie de aprobare (deja încheiat).} cancelled {Acest eveniment nu mai are nevoie de aprobare (anulat).} other {Acest eveniment nu mai are nevoie de aprobare ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Acest eveniment nu mai are nevoie de aprobare (deja aprobat).} open {Acest eveniment nu mai are nevoie de aprobare (deja pornit).} closed {Acest eveniment nu mai are nevoie de aprobare (deja încheiat).} cancelled {Acest eveniment nu mai are nevoie de aprobare (anulat).} other {Acest eveniment nu mai are nevoie de aprobare ({status}).}}",
+    "van_clash": "{van} are deja un eveniment pe {date}, între {start} și {end}.",
+    "van_clash_more": "{van} are deja un eveniment pe {date}, între {start} și {end} (și {count, plural, one {încă # dată} few {încă # date} other {încă # de date}}).",
+    "van_clash_unnamed": "Food truck-ul dumneavoastră are deja un eveniment pe {date}, între {start} și {end}.",
+    "van_clash_unnamed_more": "Food truck-ul dumneavoastră are deja un eveniment pe {date}, între {start} și {end} (și {count, plural, one {încă # dată} few {încă # date} other {încă # de date}}).",
+    "pitch_invalid": "Verificați locația fixă: locul, orele, zilele și datele.",
+    "pitch_no_dates": "Aceste opțiuni nu dau nicio dată. Verificați zilele și data de final.",
+    "pitch_past_date": "Data de început nu poate fi în trecut.",
+    "pitch_not_found": "Locația fixă nu a fost găsită. Reîncărcați pagina.",
+    "pitch_date_not_skipped": "Data respectivă nu se numără printre datele omise ale acestei locații fixe.",
+    "pitch_date_past": "Data respectivă a trecut.",
+    "pitch_date_after_end": "Data respectivă este după ultima dată a acestei locații fixe."
   },
   "tradeArea": {
     "country_missing": "Alegeți țara în care își are sediul food truck-ul dumneavoastră.",
@@ -8270,6 +8281,120 @@
         "terminal": "Păstrați terminalul de plată actual pentru plățile la fața locului: HatchGrab nu este casă de marcat"
       },
       "cta": "Încărcați o fotografie a meniului și vedeți ecranul de bucătărie în mai puțin de 60 de secunde."
+    }
+  },
+  "regularPitches": {
+    "pill": "Locații fixe ({count})",
+    "pillPlain": "Locații fixe",
+    "repeat": {
+      "switch": "Repetați acest eveniment",
+      "helper": "Faceți din el o locație fixă: același loc și același program în zilele alese",
+      "repeatLabel": "Repetare",
+      "every1": "În fiecare săptămână",
+      "everyN": "La fiecare {n} săptămâni",
+      "monthly": "Lunar, în {nth, select, first {prima} second {a doua} third {a treia} fourth {a patra} other {ultima}} {day}",
+      "pickDateFirst": "Alegeți mai întâi data de început de mai sus pentru repetarea lunară.",
+      "daysLabel": "Zile",
+      "hoursHelper": "Alt program în alte zile? Adăugați o a doua locație fixă.",
+      "untilLabel": "Repetați până la",
+      "untilDate": "O dată",
+      "noEnd": "Fără dată de final",
+      "noEndHelper": "Fără dată de final, se adaugă automat date noi în continuare.",
+      "addSkip": "+ Adăugați date de omis",
+      "skipPick": "Alegeți o dată de omis",
+      "removeSkip": "Scoateți {date} din datele de omis",
+      "skippedLabel": "Date de omis",
+      "previewCount": "{summary} · {count, plural, one {# dată} few {# date} other {# de date}}",
+      "anyDate": "Ulterior puteți modifica sau anula orice dată separat.",
+      "noDates": "Nu există nicio dată între data de început și data de final.",
+      "box": "Fiecare dată începe cu aceste setări",
+      "boxAbove": "Tipul de eveniment, notele pentru clienți și livrarea alese mai sus se aplică și fiecărei date.",
+      "deals": "Combo-uri",
+      "noDeals": "Nu aveți încă niciun combo.",
+      "spacing": "Interval între orele de ridicare",
+      "spacingUsual": "Ca la food truck",
+      "spacingMins": "La fiecare {n} minute",
+      "add": "Adăugați locația fixă",
+      "adding": "Se adaugă…",
+      "added": "Locație fixă adăugată · {count, plural, one {# dată} few {# date} other {# de date}}",
+      "skipClashes": "Omiteți {count, plural, one {această dată} few {aceste # date} other {aceste # de date}}"
+    },
+    "tag": {
+      "weekly": "Locație fixă · {days}",
+      "everyN": "Locație fixă · la fiecare {n} săptămâni · {days}",
+      "monthly": "Locație fixă · {nth, select, first {prima} second {a doua} third {a treia} fourth {a patra} other {ultima}} {day}"
+    },
+    "summary": {
+      "weekly": "În fiecare {days}",
+      "everyN": "La fiecare {n} săptămâni: {days}",
+      "monthly": "În {nth, select, first {prima} second {a doua} third {a treia} fourth {a patra} other {ultima}} {day} din fiecare lună"
+    },
+    "list": {
+      "changed": "Modificat pentru această dată",
+      "showLater": "Afișați datele următoare",
+      "showLaterCount": "Afișați datele următoare ({count})",
+      "hideLater": "Ascundeți datele următoare",
+      "websiteTime": "Site-ul dumneavoastră afișează {time} pentru această dată.",
+      "dismiss": "Ignorați"
+    },
+    "panel": {
+      "title": "Locații fixe",
+      "intro": "Locurile în care mergeți în aceleași zile în fiecare săptămână sau lună. Fiecare dată este un eveniment obișnuit pe care îl puteți modifica sau anula separat.",
+      "empty": "Nicio locație fixă încă. Activați „Repetați acest eveniment” când adăugați un eveniment.",
+      "until": "Până la {date}",
+      "noEnd": "Fără dată de final",
+      "ended": "Încheiată la {date}",
+      "next": "Următoarea: {date}, {time}",
+      "noNext": "Nicio dată viitoare",
+      "standard": "Standard",
+      "editFuture": "Editați datele viitoare",
+      "stopFuture": "Opriți datele viitoare",
+      "skipped": "Date omise ({count})",
+      "addBack": "Readăugați această dată",
+      "addedBack": "{date} a fost readăugată"
+    },
+    "edit": {
+      "title": "Editați datele viitoare",
+      "intro": "Modificările se aplică datelor de după azi. Datele cu comenzi, data de azi și datele modificate separat rămân neschimbate.",
+      "start": "Ora de început",
+      "end": "Ora de sfârșit",
+      "van": "Food truck",
+      "venue": "Numele locației",
+      "type": "Tip de eveniment",
+      "delivery": "Livrare",
+      "notes": "Note pentru clienți",
+      "cancel": "Anulați",
+      "save": "Salvați datele viitoare",
+      "saving": "Se salvează…"
+    },
+    "scope": {
+      "title": "Ce date modificați?",
+      "body": "Această dată face parte dintr-o locație fixă ({label}).",
+      "onlyThis": "Doar această dată",
+      "onlyThisHelp": "Celelalte date rămân neschimbate. Această dată este marcată „Modificat pentru această dată”.",
+      "thisAndFuture": "Această dată și cele viitoare",
+      "thisAndFutureHelp": "Datele cu comenzi și datele modificate separat rămân neschimbate.",
+      "back": "Înapoi"
+    },
+    "notice": {
+      "title": "Datele viitoare au fost actualizate",
+      "updated": "{count, plural, =0 {Nu a fost nevoie să se modifice alte date.} one {# dată actualizată.} few {# date actualizate.} other {# de date actualizate.}}",
+      "withOrders": "{count, plural, one {Această dată are comenzi, așa că a rămas neschimbată:} other {Aceste date au comenzi, așa că au rămas neschimbate:}}",
+      "orders": "{date} · {count, plural, one {# comandă} few {# comenzi} other {# de comenzi}}",
+      "open": "Deschideți",
+      "keptOwn": "{count, plural, one {# dată și-a păstrat propriile modificări.} few {# date și-au păstrat propriile modificări.} other {# de date și-au păstrat propriile modificări.}}",
+      "close": "Gata"
+    },
+    "stop": {
+      "title": "Opriți datele viitoare",
+      "body": "Alegeți ultima dată pe care o păstrați. Datele de după ea sunt eliminate.",
+      "lastKeep": "Ultima dată păstrată",
+      "none": "Niciuna după azi",
+      "ordersStay": "Datele care au deja comenzi rămân.",
+      "confirm": "Opriți datele viitoare",
+      "stopping": "Se opresc…",
+      "done": "{count, plural, =0 {Nu a fost eliminată nicio dată.} one {# dată eliminată.} few {# date eliminate.} other {# de date eliminate.}}",
+      "kept": "{date} are {count, plural, one {# comandă} few {# comenzi} other {# de comenzi}}, așa că rămâne. Anulați-o separat dacă nu veți fi acolo. Clienții sunt anunțați."
     }
   }
 }

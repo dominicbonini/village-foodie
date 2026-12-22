@@ -1191,7 +1191,7 @@ function runWiringSuite(lib) {
        * unmapped and the page would switch on a section no pane renders. */
       /* ⛔ AND THE LEGACY IDS ARE **NOT** LIVE SECTIONS OF EITHER TAB, or a resolver would return one
        * unmapped and the page would switch on a section no pane renders. */
-      && /const LIVE_SCHEDULE_SECTIONS: readonly ScheduleSection\[\] = \['events', 'event-types'\]/.test(links)
+      && /const LIVE_SCHEDULE_SECTIONS: readonly ScheduleSection\[\] = \['events', 'regular-pitches', 'event-types'\]/.test(links)   // + regular-pitches (repeat-events, 22 Dec 2026)
       && /const LIVE_SOCIAL_SECTIONS: readonly SocialSection\[\] = \['create', 'designs', 'locations'\]/.test(links)
       /* ⚠️ `codeOnly` FIRST. The doc comment above those two anchors spells out
        * "`'places'` → Social media › Locations" — which is the prose that EXPLAINS the mapping

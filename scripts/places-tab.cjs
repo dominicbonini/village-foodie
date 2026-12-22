@@ -98,8 +98,9 @@ head('1 · two pills — and all four retired section ids still resolve')
    * Places was a pill for one day; Social posts was the third pill for one more. Everything social is
    * its own TOP TAB now, with three pills of its own, so Schedule is back to the two things it has
    * always actually been about. */
-  t(`🔴 Schedule's pills are Events · Event types (${ids.map(i => i[1]).join(' · ')})`,
-    JSON.stringify(ids.map(i => i[1])) === JSON.stringify(['Events', 'Event types']))
+  // repeat-events (22 Dec 2026): "Regular pitches" sits between them (spec: Events · Regular pitches (n) · Event types).
+  t(`🔴 Schedule's pills are Events · Regular pitches · Event types (${ids.map(i => i[1]).join(' · ')})`,
+    JSON.stringify(ids.map(i => i[1])) === JSON.stringify(['Events', 'Regular pitches', 'Event types']))
   /* 🔴 AND THE SOCIAL TAB'S OWN THREE, READ OUT OF `SOCIAL_SECTIONS` — the array that IS that bar. */
   t('🔴 …and the social tab\'s pills are Create a post · Designs · Location settings', (() => {
     const b = MANAGE.slice(MANAGE.indexOf('const SOCIAL_SECTIONS'),

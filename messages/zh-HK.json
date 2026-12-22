@@ -3564,7 +3564,18 @@
     "cost_invalid": "請輸入 0 或以上的成本，或者留空。",
     "event_cannot_start": "{status, select, unconfirmed {無法開始此活動（未批准）。} open {無法開始此活動（已開始）。} cancelled {無法開始此活動（已取消）。} other {無法開始此活動（{status}）。}}",
     "event_cannot_finish": "{status, select, unconfirmed {無法結束此活動（未批准）。} confirmed {無法結束此活動（未開始）。} closed {無法結束此活動（已結束）。} cancelled {無法結束此活動（已取消）。} other {無法結束此活動（{status}）。}}",
-    "event_cannot_dismiss": "{status, select, confirmed {此活動已不需要批准（已批准）。} open {此活動已不需要批准（已開始）。} closed {此活動已不需要批准（已結束）。} cancelled {此活動已不需要批准（已取消）。} other {此活動已不需要批准（{status}）。}}"
+    "event_cannot_dismiss": "{status, select, confirmed {此活動已不需要批准（已批准）。} open {此活動已不需要批准（已開始）。} closed {此活動已不需要批准（已結束）。} cancelled {此活動已不需要批准（已取消）。} other {此活動已不需要批准（{status}）。}}",
+    "van_clash": "{van} 在 {date} {start} 至 {end} 已有活動。",
+    "van_clash_more": "{van} 在 {date} {start} 至 {end} 已有活動（另有 {count, plural, other {# 個日期}}）。",
+    "van_clash_unnamed": "你的車輛在 {date} {start} 至 {end} 已有活動。",
+    "van_clash_unnamed_more": "你的車輛在 {date} {start} 至 {end} 已有活動（另有 {count, plural, other {# 個日期}}）。",
+    "pitch_invalid": "請檢查固定出車的地點、時間、星期和日期。",
+    "pitch_no_dates": "這些選擇不會產生任何日期。請檢查星期和結束日期。",
+    "pitch_past_date": "第一個日期不可以是過去的日期。",
+    "pitch_not_found": "找不到這個固定出車，請重新載入頁面。",
+    "pitch_date_not_skipped": "這個日期不是這個固定出車已略過的日期。",
+    "pitch_date_past": "這個日期已經過去。",
+    "pitch_date_after_end": "這個日期在這個固定出車的最後一個日期之後。"
   },
   "tradeArea": {
     "country_missing": "請選擇你的美食車所在的國家。",
@@ -8270,6 +8281,120 @@
         "terminal": "現場付款繼續用你現有的信用卡機：HatchGrab 不是收銀系統"
       },
       "cta": "上載餐牌相片，60 秒內即可看到你的廚房畫面。"
+    }
+  },
+  "regularPitches": {
+    "pill": "固定出車（{count}）",
+    "pillPlain": "固定出車",
+    "repeat": {
+      "switch": "重複這個活動",
+      "helper": "設為固定出車：在你選擇的日子，於同一地點、同一時間營業",
+      "repeatLabel": "重複",
+      "every1": "每星期",
+      "everyN": "每 {n} 星期",
+      "monthly": "每月一次，{nth, select, first {第 1 個} second {第 2 個} third {第 3 個} fourth {第 4 個} other {最後一個}}{day}",
+      "pickDateFirst": "請先在上面選擇第一個日期，才可以每月重複一次。",
+      "daysLabel": "星期",
+      "hoursHelper": "不同日子時間不同？請另外加入一個固定出車。",
+      "untilLabel": "重複至",
+      "untilDate": "指定日期",
+      "noEnd": "沒有結束日期",
+      "noEndHelper": "沒有結束日期的話，系統會一直自動加入新日期。",
+      "addSkip": "+ 加入要略過的日期",
+      "skipPick": "選擇要略過的日期",
+      "removeSkip": "從要略過的日期中移除 {date}",
+      "skippedLabel": "要略過的日期",
+      "previewCount": "{summary} · {count, plural, other {共 # 個日期}}",
+      "anyDate": "之後你可以個別更改或取消任何一個日期。",
+      "noDates": "第一個日期至結束日期之間沒有符合的日期。",
+      "box": "每個日期開始時都使用這些設定",
+      "boxAbove": "上面選擇的活動類型、給顧客的備註和送遞設定，亦會用於每個日期。",
+      "deals": "套餐優惠",
+      "noDeals": "你暫時未有套餐優惠。",
+      "spacing": "取餐時間間隔",
+      "spacingUsual": "按車輛的設定",
+      "spacingMins": "每 {n} 分鐘",
+      "add": "加入固定出車",
+      "adding": "加入中…",
+      "added": "已加入固定出車 · {count, plural, other {共 # 個日期}}",
+      "skipClashes": "{count, plural, =1 {略過這個日期} other {略過這 # 個日期}}"
+    },
+    "tag": {
+      "weekly": "固定出車 · {days}",
+      "everyN": "固定出車 · 每 {n} 星期 · {days}",
+      "monthly": "固定出車 · 每月{nth, select, first {第 1 個} second {第 2 個} third {第 3 個} fourth {第 4 個} other {最後一個}}{day}"
+    },
+    "summary": {
+      "weekly": "逢{days}",
+      "everyN": "每 {n} 星期的{days}",
+      "monthly": "每月{nth, select, first {第 1 個} second {第 2 個} third {第 3 個} fourth {第 4 個} other {最後一個}}{day}"
+    },
+    "list": {
+      "changed": "只更改了這個日期",
+      "showLater": "顯示之後的日期",
+      "showLaterCount": "顯示之後的日期（{count}）",
+      "hideLater": "隱藏之後的日期",
+      "websiteTime": "你的網站在這個日期顯示 {time}。",
+      "dismiss": "關閉"
+    },
+    "panel": {
+      "title": "固定出車",
+      "intro": "你每星期或每月在相同日子前往的地點。每個日期都是一般活動，可以個別更改或取消。",
+      "empty": "暫時未有固定出車。新增活動時，開啟「重複這個活動」即可。",
+      "until": "至 {date}",
+      "noEnd": "沒有結束日期",
+      "ended": "已於 {date} 結束",
+      "next": "下次：{date} {time}",
+      "noNext": "沒有即將舉行的日期",
+      "standard": "標準",
+      "editFuture": "編輯之後的日期",
+      "stopFuture": "停止之後的日期",
+      "skipped": "已略過的日期（{count}）",
+      "addBack": "加回這個日期",
+      "addedBack": "已加回 {date}"
+    },
+    "edit": {
+      "title": "編輯之後的日期",
+      "intro": "更改會套用至今天之後的日期。有訂單的日期、今天的日期，以及個別更改過的日期都會保持不變。",
+      "start": "開始時間",
+      "end": "結束時間",
+      "van": "車輛",
+      "venue": "場地名稱",
+      "type": "活動類型",
+      "delivery": "送遞",
+      "notes": "給顧客的備註",
+      "cancel": "取消",
+      "save": "儲存之後的日期",
+      "saving": "儲存中…"
+    },
+    "scope": {
+      "title": "要更改哪些日期？",
+      "body": "這個日期屬於一個固定出車（{label}）。",
+      "onlyThis": "只限這個日期",
+      "onlyThisHelp": "其他日期保持不變。這個日期會標示為「只更改了這個日期」。",
+      "thisAndFuture": "這個日期及之後的日期",
+      "thisAndFutureHelp": "有訂單的日期和個別更改過的日期會保持不變。",
+      "back": "返回"
+    },
+    "notice": {
+      "title": "已更新之後的日期",
+      "updated": "{count, plural, =0 {沒有其他日期需要更改。} other {已更新 # 個日期。}}",
+      "withOrders": "{count, plural, =1 {這個日期已有訂單，所以保持不變：} other {這些日期已有訂單，所以保持不變：}}",
+      "orders": "{date} · {count, plural, other {# 張訂單}}",
+      "open": "開啟",
+      "keptOwn": "{count, plural, other {有 # 個日期保留了個別的更改。}}",
+      "close": "完成"
+    },
+    "stop": {
+      "title": "停止之後的日期",
+      "body": "請選擇要保留的最後一個日期，之後的日期會被移除。",
+      "lastKeep": "要保留的最後一個日期",
+      "none": "今天之後一個都不保留",
+      "ordersStay": "已有訂單的日期會保留。",
+      "confirm": "停止之後的日期",
+      "stopping": "停止中…",
+      "done": "{count, plural, =0 {沒有移除任何日期。} other {已移除 # 個日期。}}",
+      "kept": "{date} 有 {count, plural, other {# 張訂單}}，所以會保留。如果你不會到場，請個別取消這個日期，系統會通知顧客。"
     }
   }
 }

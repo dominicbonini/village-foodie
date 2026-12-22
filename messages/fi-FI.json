@@ -3564,7 +3564,18 @@
     "cost_invalid": "Anna kustannus, joka on 0 tai enemmän, tai jätä kenttä tyhjäksi.",
     "event_cannot_start": "{status, select, unconfirmed {Tapahtumaa ei voi aloittaa (ei hyväksytty).} open {Tapahtumaa ei voi aloittaa (jo aloitettu).} cancelled {Tapahtumaa ei voi aloittaa (peruttu).} other {Tapahtumaa ei voi aloittaa ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Tapahtumaa ei voi päättää (ei hyväksytty).} confirmed {Tapahtumaa ei voi päättää (ei aloitettu).} closed {Tapahtumaa ei voi päättää (jo päättynyt).} cancelled {Tapahtumaa ei voi päättää (peruttu).} other {Tapahtumaa ei voi päättää ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Tapahtuma ei enää tarvitse hyväksyntää (jo hyväksytty).} open {Tapahtuma ei enää tarvitse hyväksyntää (jo aloitettu).} closed {Tapahtuma ei enää tarvitse hyväksyntää (jo päättynyt).} cancelled {Tapahtuma ei enää tarvitse hyväksyntää (peruttu).} other {Tapahtuma ei enää tarvitse hyväksyntää ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Tapahtuma ei enää tarvitse hyväksyntää (jo hyväksytty).} open {Tapahtuma ei enää tarvitse hyväksyntää (jo aloitettu).} closed {Tapahtuma ei enää tarvitse hyväksyntää (jo päättynyt).} cancelled {Tapahtuma ei enää tarvitse hyväksyntää (peruttu).} other {Tapahtuma ei enää tarvitse hyväksyntää ({status}).}}",
+    "van_clash": "{van} on jo varattu tapahtumaan {date} klo {start}–{end}.",
+    "van_clash_more": "{van} on jo varattu tapahtumaan {date} klo {start}–{end} (ja {count, plural, one {# muuna päivänä} other {# muuna päivänä}}).",
+    "van_clash_unnamed": "Ruokarekkasi on jo varattu tapahtumaan {date} klo {start}–{end}.",
+    "van_clash_unnamed_more": "Ruokarekkasi on jo varattu tapahtumaan {date} klo {start}–{end} (ja {count, plural, one {# muuna päivänä} other {# muuna päivänä}}).",
+    "pitch_invalid": "Tarkista vakiopaikka: paikka, ajat, viikonpäivät ja päivämäärät.",
+    "pitch_no_dates": "Näillä valinnoilla ei synny yhtään päivää. Tarkista viikonpäivät ja päättymispäivä.",
+    "pitch_past_date": "Ensimmäinen päivä ei voi olla menneisyydessä.",
+    "pitch_not_found": "Vakiopaikkaa ei löytynyt. Lataa sivu uudelleen.",
+    "pitch_date_not_skipped": "Tämä päivä ei ole tämän vakiopaikan ohitettujen päivien joukossa.",
+    "pitch_date_past": "Tämä päivä on jo mennyt.",
+    "pitch_date_after_end": "Tämä päivä on tämän vakiopaikan viimeisen päivän jälkeen."
   },
   "tradeArea": {
     "country_missing": "Valitse maa, jossa ruokarekkasi toimii.",
@@ -8270,6 +8281,120 @@
         "terminal": "Käytä nykyistä maksupäätettäsi paikan päällä maksamiseen: HatchGrab ei ole kassajärjestelmä"
       },
       "cta": "Lataa kuva ruokalistastasi ja näe keittiönäyttösi alle 60 sekunnissa."
+    }
+  },
+  "regularPitches": {
+    "pill": "Vakiopaikat ({count})",
+    "pillPlain": "Vakiopaikat",
+    "repeat": {
+      "switch": "Toista tämä tapahtuma",
+      "helper": "Tee tästä vakiopaikka: sama paikka ja ajat valitseminasi päivinä",
+      "repeatLabel": "Toisto",
+      "every1": "Joka viikko",
+      "everyN": "{n} viikon välein",
+      "monthly": "Kerran kuussa: kuun {nth, select, first {1.} second {2.} third {3.} fourth {4.} other {viimeinen}} {day}",
+      "pickDateFirst": "Valitse ensin ensimmäinen päivä yllä, niin voit toistaa kerran kuussa.",
+      "daysLabel": "Viikonpäivät",
+      "hoursHelper": "Eri ajat eri päivinä? Lisää toinen vakiopaikka.",
+      "untilLabel": "Toisto päättyy",
+      "untilDate": "Tiettynä päivänä",
+      "noEnd": "Ei päättymispäivää",
+      "noEndHelper": "Ilman päättymispäivää uusia päiviä lisätään jatkuvasti automaattisesti.",
+      "addSkip": "+ Lisää ohitettavia päiviä",
+      "skipPick": "Valitse ohitettava päivä",
+      "removeSkip": "Poista {date} ohitettavista päivistä",
+      "skippedLabel": "Ohitettavat päivät",
+      "previewCount": "{summary} · {count, plural, one {# päivä} other {# päivää}}",
+      "anyDate": "Voit myöhemmin muuttaa tai perua minkä tahansa päivän erikseen.",
+      "noDates": "Ensimmäisen päivän ja päättymispäivän väliin ei osu yhtään päivää.",
+      "box": "Jokainen päivä alkaa näillä asetuksilla",
+      "boxAbove": "Yllä valitut tapahtumatyyppi, lisätiedot asiakkaille ja kotiinkuljetus koskevat myös jokaista päivää.",
+      "deals": "Ateriat",
+      "noDeals": "Sinulla ei ole vielä aterioita.",
+      "spacing": "Noutoaikojen väli",
+      "spacingUsual": "Kuten ruokarekalle on asetettu",
+      "spacingMins": "{n} min välein",
+      "add": "Lisää vakiopaikka",
+      "adding": "Lisätään…",
+      "added": "Vakiopaikka lisätty · {count, plural, one {# päivä} other {# päivää}}",
+      "skipClashes": "Ohita {count, plural, one {tämä päivä} other {nämä # päivää}}"
+    },
+    "tag": {
+      "weekly": "Vakiopaikka · {days}",
+      "everyN": "Vakiopaikka · {n} viikon välein · {days}",
+      "monthly": "Vakiopaikka · kuun {nth, select, first {1.} second {2.} third {3.} fourth {4.} other {viimeinen}} {day}"
+    },
+    "summary": {
+      "weekly": "Joka {days}",
+      "everyN": "{n} viikon välein: {days}",
+      "monthly": "Joka kuun {nth, select, first {1.} second {2.} third {3.} fourth {4.} other {viimeinen}} {day}"
+    },
+    "list": {
+      "changed": "Muutettu tälle päivälle",
+      "showLater": "Näytä myöhemmät päivät",
+      "showLaterCount": "Näytä myöhemmät päivät ({count})",
+      "hideLater": "Piilota myöhemmät päivät",
+      "websiteTime": "Verkkosivusi näyttää tälle päivälle ajan {time}.",
+      "dismiss": "Sulje"
+    },
+    "panel": {
+      "title": "Vakiopaikat",
+      "intro": "Paikat, joissa olet samoina päivinä joka viikko tai kuukausi. Jokainen päivä on tavallinen tapahtuma, jota voit muuttaa tai jonka voit perua erikseen.",
+      "empty": "Ei vielä vakiopaikkoja. Kytke ”Toista tämä tapahtuma” päälle, kun lisäät tapahtuman.",
+      "until": "{date} asti",
+      "noEnd": "Ei päättymispäivää",
+      "ended": "Päättyi {date}",
+      "next": "Seuraava: {date}, {time}",
+      "noNext": "Ei tulevia päiviä",
+      "standard": "Vakio",
+      "editFuture": "Muokkaa tulevia päiviä",
+      "stopFuture": "Lopeta tulevat päivät",
+      "skipped": "Ohitetut päivät ({count})",
+      "addBack": "Palauta tämä päivä",
+      "addedBack": "{date} palautettu"
+    },
+    "edit": {
+      "title": "Muokkaa tulevia päiviä",
+      "intro": "Muutokset koskevat tämän päivän jälkeisiä päiviä. Päivät, joilla on tilauksia, tämä päivä ja erikseen muutetut päivät pysyvät ennallaan.",
+      "start": "Alkamisaika",
+      "end": "Päättymisaika",
+      "van": "Ruokarekka",
+      "venue": "Paikan nimi",
+      "type": "Tapahtumatyyppi",
+      "delivery": "Kotiinkuljetus",
+      "notes": "Lisätiedot asiakkaille",
+      "cancel": "Peru",
+      "save": "Tallenna tulevat päivät",
+      "saving": "Tallennetaan…"
+    },
+    "scope": {
+      "title": "Mitä päiviä muutetaan?",
+      "body": "Tämä päivä kuuluu vakiopaikkaan ({label}).",
+      "onlyThis": "Vain tämä päivä",
+      "onlyThisHelp": "Muut päivät pysyvät ennallaan. Tähän päivään tulee merkintä ”Muutettu tälle päivälle”.",
+      "thisAndFuture": "Tämä ja tulevat päivät",
+      "thisAndFutureHelp": "Päivät, joilla on tilauksia, ja erikseen muutetut päivät pysyvät ennallaan.",
+      "back": "Takaisin"
+    },
+    "notice": {
+      "title": "Tulevat päivät päivitetty",
+      "updated": "{count, plural, =0 {Muita päiviä ei tarvinnut muuttaa.} one {# päivä päivitetty.} other {# päivää päivitetty.}}",
+      "withOrders": "{count, plural, one {Tällä päivällä on tilauksia, joten se pysyi ennallaan:} other {Näillä päivillä on tilauksia, joten ne pysyivät ennallaan:}}",
+      "orders": "{date} · {count, plural, one {# tilaus} other {# tilausta}}",
+      "open": "Avaa",
+      "keptOwn": "{count, plural, one {# päivä säilytti omat muutoksensa.} other {# päivää säilytti omat muutoksensa.}}",
+      "close": "Valmis"
+    },
+    "stop": {
+      "title": "Lopeta tulevat päivät",
+      "body": "Valitse viimeinen päivä, joka jää. Sen jälkeiset päivät poistetaan.",
+      "lastKeep": "Viimeinen päivä, joka jää",
+      "none": "Ei yhtään tämän päivän jälkeen",
+      "ordersStay": "Päivät, joilla on jo tilauksia, jäävät.",
+      "confirm": "Lopeta tulevat päivät",
+      "stopping": "Lopetetaan…",
+      "done": "{count, plural, =0 {Päiviä ei poistettu.} one {# päivä poistettu.} other {# päivää poistettu.}}",
+      "kept": "{date}: {count, plural, one {# tilaus} other {# tilausta}}, joten päivä jää. Peru se erikseen, jos et pääse paikalle. Asiakkaille ilmoitetaan."
     }
   }
 }

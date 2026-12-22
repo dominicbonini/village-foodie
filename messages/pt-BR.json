@@ -3564,7 +3564,18 @@
     "cost_invalid": "Informe um custo de 0 ou mais, ou deixe o campo em branco.",
     "event_cannot_start": "{status, select, unconfirmed {Não dá para iniciar este evento (não aprovado).} open {Não dá para iniciar este evento (já iniciado).} cancelled {Não dá para iniciar este evento (cancelado).} other {Não dá para iniciar este evento ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Não dá para encerrar este evento (não aprovado).} confirmed {Não dá para encerrar este evento (não iniciado).} closed {Não dá para encerrar este evento (já encerrado).} cancelled {Não dá para encerrar este evento (cancelado).} other {Não dá para encerrar este evento ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Este evento não precisa mais de aprovação (já aprovado).} open {Este evento não precisa mais de aprovação (já iniciado).} closed {Este evento não precisa mais de aprovação (já encerrado).} cancelled {Este evento não precisa mais de aprovação (cancelado).} other {Este evento não precisa mais de aprovação ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Este evento não precisa mais de aprovação (já aprovado).} open {Este evento não precisa mais de aprovação (já iniciado).} closed {Este evento não precisa mais de aprovação (já encerrado).} cancelled {Este evento não precisa mais de aprovação (cancelado).} other {Este evento não precisa mais de aprovação ({status}).}}",
+    "van_clash": "{van} já tem um evento em {date} das {start} às {end}.",
+    "van_clash_more": "{van} já tem um evento em {date} das {start} às {end} (e {count, plural, one {mais # data} other {mais # datas}}).",
+    "van_clash_unnamed": "Sua van já tem um evento em {date} das {start} às {end}.",
+    "van_clash_unnamed_more": "Sua van já tem um evento em {date} das {start} às {end} (e {count, plural, one {mais # data} other {mais # datas}}).",
+    "pitch_invalid": "Confira o ponto fixo: o lugar, os horários, os dias e as datas.",
+    "pitch_no_dates": "Essas escolhas não geram nenhuma data. Confira os dias e a data de término.",
+    "pitch_past_date": "A data de início não pode estar no passado.",
+    "pitch_not_found": "Esse ponto fixo não foi encontrado. Recarregue a página.",
+    "pitch_date_not_skipped": "Essa data não é uma das datas puladas deste ponto fixo.",
+    "pitch_date_past": "Essa data já passou.",
+    "pitch_date_after_end": "Essa data é depois da última data deste ponto fixo."
   },
   "tradeArea": {
     "country_missing": "Escolha o país onde fica seu food truck.",
@@ -8270,6 +8281,120 @@
         "terminal": "Continue usando sua maquininha para os pagamentos no balcão: o HatchGrab não é um PDV"
       },
       "cta": "Envie uma foto do seu cardápio e veja sua tela de cozinha em menos de 60 segundos."
+    }
+  },
+  "regularPitches": {
+    "pill": "Pontos fixos ({count})",
+    "pillPlain": "Pontos fixos",
+    "repeat": {
+      "switch": "Repetir este evento",
+      "helper": "Transforme em um ponto fixo: mesmo lugar e mesmo horário nos dias que você escolher",
+      "repeatLabel": "Repetir",
+      "every1": "Toda semana",
+      "everyN": "A cada {n} semanas",
+      "monthly": "Uma vez por mês: {day} da {nth, select, first {primeira} second {segunda} third {terceira} fourth {quarta} other {última}} semana",
+      "pickDateFirst": "Escolha primeiro a data de início acima para repetir uma vez por mês.",
+      "daysLabel": "Dias",
+      "hoursHelper": "Horários diferentes em dias diferentes? Adicione um segundo ponto fixo.",
+      "untilLabel": "Repetir até",
+      "untilDate": "Uma data",
+      "noEnd": "Sem data de término",
+      "noEndHelper": "Sem data de término, novas datas continuam sendo adicionadas automaticamente.",
+      "addSkip": "+ Adicionar datas para pular",
+      "skipPick": "Escolha uma data para pular",
+      "removeSkip": "Remover {date} das datas para pular",
+      "skippedLabel": "Datas para pular",
+      "previewCount": "{summary} · {count, plural, one {# data} other {# datas}}",
+      "anyDate": "Depois você pode alterar ou cancelar qualquer data separadamente.",
+      "noDates": "Não há nenhuma data entre a data de início e a data de término.",
+      "box": "Cada data começa com estas configurações",
+      "boxAbove": "O tipo de evento, as observações para os clientes e a entrega escolhidos acima também valem para cada data.",
+      "deals": "Combos",
+      "noDeals": "Você ainda não tem combos.",
+      "spacing": "Intervalo entre horários de retirada",
+      "spacingUsual": "Como definido para a van",
+      "spacingMins": "A cada {n} minutos",
+      "add": "Adicionar ponto fixo",
+      "adding": "Adicionando…",
+      "added": "Ponto fixo adicionado · {count, plural, one {# data} other {# datas}}",
+      "skipClashes": "Pular {count, plural, one {esta data} other {estas # datas}}"
+    },
+    "tag": {
+      "weekly": "Ponto fixo · {days}",
+      "everyN": "Ponto fixo · a cada {n} semanas · {days}",
+      "monthly": "Ponto fixo · {day}, {nth, select, first {1ª} second {2ª} third {3ª} fourth {4ª} other {última}} semana"
+    },
+    "summary": {
+      "weekly": "Toda semana: {days}",
+      "everyN": "A cada {n} semanas: {days}",
+      "monthly": "Todo mês: {day} da {nth, select, first {primeira} second {segunda} third {terceira} fourth {quarta} other {última}} semana"
+    },
+    "list": {
+      "changed": "Alterado para esta data",
+      "showLater": "Mostrar datas seguintes",
+      "showLaterCount": "Mostrar datas seguintes ({count})",
+      "hideLater": "Ocultar datas seguintes",
+      "websiteTime": "Seu site mostra {time} para esta data.",
+      "dismiss": "Dispensar"
+    },
+    "panel": {
+      "title": "Pontos fixos",
+      "intro": "Lugares onde você vai nos mesmos dias toda semana ou todo mês. Cada data é um evento normal que você pode alterar ou cancelar separadamente.",
+      "empty": "Nenhum ponto fixo ainda. Ative “Repetir este evento” ao adicionar um evento.",
+      "until": "Até {date}",
+      "noEnd": "Sem data de término",
+      "ended": "Terminou em {date}",
+      "next": "Próxima: {date}, {time}",
+      "noNext": "Nenhuma data por vir",
+      "standard": "Padrão",
+      "editFuture": "Editar datas futuras",
+      "stopFuture": "Encerrar datas futuras",
+      "skipped": "Datas puladas ({count})",
+      "addBack": "Restaurar esta data",
+      "addedBack": "{date} restaurada"
+    },
+    "edit": {
+      "title": "Editar datas futuras",
+      "intro": "As alterações valem para as datas depois de hoje. Datas com pedidos, a data de hoje e datas alteradas separadamente ficam como estão.",
+      "start": "Horário de início",
+      "end": "Horário de término",
+      "van": "Van",
+      "venue": "Nome do local",
+      "type": "Tipo de evento",
+      "delivery": "Entrega",
+      "notes": "Observações para os clientes",
+      "cancel": "Cancelar",
+      "save": "Salvar datas futuras",
+      "saving": "Salvando…"
+    },
+    "scope": {
+      "title": "Alterar quais datas?",
+      "body": "Esta data faz parte de um ponto fixo ({label}).",
+      "onlyThis": "Só esta data",
+      "onlyThisHelp": "As outras datas ficam como estão. Esta data fica marcada como “Alterado para esta data”.",
+      "thisAndFuture": "Esta data e as futuras",
+      "thisAndFutureHelp": "Datas com pedidos e datas alteradas separadamente ficam como estão.",
+      "back": "Voltar"
+    },
+    "notice": {
+      "title": "Datas futuras atualizadas",
+      "updated": "{count, plural, =0 {Nenhuma outra data precisou ser alterada.} one {# data atualizada.} other {# datas atualizadas.}}",
+      "withOrders": "{count, plural, one {Esta data tem pedidos, então ficou como estava:} other {Estas datas têm pedidos, então ficaram como estavam:}}",
+      "orders": "{date} · {count, plural, one {# pedido} other {# pedidos}}",
+      "open": "Abrir",
+      "keptOwn": "{count, plural, one {# data manteve as próprias alterações.} other {# datas mantiveram as próprias alterações.}}",
+      "close": "Concluído"
+    },
+    "stop": {
+      "title": "Encerrar datas futuras",
+      "body": "Escolha a última data que vai ficar. As datas depois dela são removidas.",
+      "lastKeep": "Última data que fica",
+      "none": "Nenhuma depois de hoje",
+      "ordersStay": "Datas que já têm pedidos ficam.",
+      "confirm": "Encerrar datas futuras",
+      "stopping": "Encerrando…",
+      "done": "{count, plural, =0 {Nenhuma data foi removida.} one {# data removida.} other {# datas removidas.}}",
+      "kept": "{date} tem {count, plural, one {# pedido} other {# pedidos}}, então fica. Cancele separadamente se você não for estar lá. Os clientes dela são avisados."
     }
   }
 }

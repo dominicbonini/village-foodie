@@ -16,5 +16,9 @@
   "domain_send_unavailable": "We could not send that just now. Try again shortly — or copy the details on this screen and email them over yourself, which works just as well.",
   "wp_licence_required": "Please check the box to confirm you own or have a license to use this font.",
   "wp_last_toggle": "Keep either Location or Time switched on. A canceled event shows its place crossed out and the word CANCELED, so with both off there would be nothing to say it is canceled.",
-  "sg_merge_cycle": "Those two are already merged the other way around."
+  "sg_merge_cycle": "Those two are already merged the other way around.",
+  "pitch_invalid": "Check the regular spot: the place, the times, the days and the dates.",
+  "pitch_not_found": "That regular spot wasn’t found. Reload the page.",
+  "pitch_date_not_skipped": "That date isn’t one of this regular spot’s skipped dates.",
+  "pitch_date_after_end": "That date is after this regular spot’s last date."
 }

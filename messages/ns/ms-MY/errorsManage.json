@@ -235,5 +235,16 @@
   "cost_invalid": "Masukkan kos 0 atau lebih, atau biarkan kotak kosong.",
   "event_cannot_start": "{status, select, unconfirmed {Acara ini tidak boleh dimulakan (belum diluluskan).} open {Acara ini tidak boleh dimulakan (sudah bermula).} cancelled {Acara ini tidak boleh dimulakan (dibatalkan).} other {Acara ini tidak boleh dimulakan ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Acara ini tidak boleh ditamatkan (belum diluluskan).} confirmed {Acara ini tidak boleh ditamatkan (belum bermula).} closed {Acara ini tidak boleh ditamatkan (sudah tamat).} cancelled {Acara ini tidak boleh ditamatkan (dibatalkan).} other {Acara ini tidak boleh ditamatkan ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Acara ini tidak perlu kelulusan lagi (sudah diluluskan).} open {Acara ini tidak perlu kelulusan lagi (sudah bermula).} closed {Acara ini tidak perlu kelulusan lagi (sudah tamat).} cancelled {Acara ini tidak perlu kelulusan lagi (dibatalkan).} other {Acara ini tidak perlu kelulusan lagi ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Acara ini tidak perlu kelulusan lagi (sudah diluluskan).} open {Acara ini tidak perlu kelulusan lagi (sudah bermula).} closed {Acara ini tidak perlu kelulusan lagi (sudah tamat).} cancelled {Acara ini tidak perlu kelulusan lagi (dibatalkan).} other {Acara ini tidak perlu kelulusan lagi ({status}).}}",
+  "van_clash": "{van} sudah ada acara pada {date} dari {start} hingga {end}.",
+  "van_clash_more": "{van} sudah ada acara pada {date} dari {start} hingga {end} (dan {count, plural, other {# tarikh lagi}}).",
+  "van_clash_unnamed": "Van anda sudah ada acara pada {date} dari {start} hingga {end}.",
+  "van_clash_unnamed_more": "Van anda sudah ada acara pada {date} dari {start} hingga {end} (dan {count, plural, other {# tarikh lagi}}).",
+  "pitch_invalid": "Semak tapak tetap: tempat, masa, hari dan tarikh.",
+  "pitch_no_dates": "Pilihan ini tidak menghasilkan sebarang tarikh. Semak hari dan tarikh akhir.",
+  "pitch_past_date": "Tarikh pertama tidak boleh pada masa lalu.",
+  "pitch_not_found": "Tapak tetap itu tidak ditemui. Muat semula halaman.",
+  "pitch_date_not_skipped": "Tarikh itu bukan salah satu tarikh yang dilangkau bagi tapak tetap ini.",
+  "pitch_date_past": "Tarikh itu sudah berlalu.",
+  "pitch_date_after_end": "Tarikh itu selepas tarikh terakhir tapak tetap ini."
 }

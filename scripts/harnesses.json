@@ -273,7 +273,8 @@
     "menu-order-1.cjs",
     "site-accuracy-fixes.cjs",
     "seo-wording.cjs",
-    "seo-wording-2.cjs"
+    "seo-wording-2.cjs",
+    "repeat-events.cjs"
   ],
   "excluded": {
     "$comment": "Every other scripts/*.cjs file, with the reason it is NOT in the list above. The runner checks this covers the directory.",
@@ -285,6 +286,8 @@
         "_delivery-6-live.cjs",
         "_delivery-7-live.cjs",
         "menu-order-1-screens.cjs",
+        "_repeat-events-live.cjs",
+        "repeat-events-screens.cjs",
         "migrate-from-sheets.cjs",
         "register-payment-domain.cjs",
         "db-migrate.cjs",

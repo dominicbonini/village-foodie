@@ -3564,7 +3564,18 @@
     "cost_invalid": "Masukkan kos 0 atau lebih, atau biarkan kotak kosong.",
     "event_cannot_start": "{status, select, unconfirmed {Acara ini tidak boleh dimulakan (belum diluluskan).} open {Acara ini tidak boleh dimulakan (sudah bermula).} cancelled {Acara ini tidak boleh dimulakan (dibatalkan).} other {Acara ini tidak boleh dimulakan ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Acara ini tidak boleh ditamatkan (belum diluluskan).} confirmed {Acara ini tidak boleh ditamatkan (belum bermula).} closed {Acara ini tidak boleh ditamatkan (sudah tamat).} cancelled {Acara ini tidak boleh ditamatkan (dibatalkan).} other {Acara ini tidak boleh ditamatkan ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Acara ini tidak perlu kelulusan lagi (sudah diluluskan).} open {Acara ini tidak perlu kelulusan lagi (sudah bermula).} closed {Acara ini tidak perlu kelulusan lagi (sudah tamat).} cancelled {Acara ini tidak perlu kelulusan lagi (dibatalkan).} other {Acara ini tidak perlu kelulusan lagi ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Acara ini tidak perlu kelulusan lagi (sudah diluluskan).} open {Acara ini tidak perlu kelulusan lagi (sudah bermula).} closed {Acara ini tidak perlu kelulusan lagi (sudah tamat).} cancelled {Acara ini tidak perlu kelulusan lagi (dibatalkan).} other {Acara ini tidak perlu kelulusan lagi ({status}).}}",
+    "van_clash": "{van} sudah ada acara pada {date} dari {start} hingga {end}.",
+    "van_clash_more": "{van} sudah ada acara pada {date} dari {start} hingga {end} (dan {count, plural, other {# tarikh lagi}}).",
+    "van_clash_unnamed": "Van anda sudah ada acara pada {date} dari {start} hingga {end}.",
+    "van_clash_unnamed_more": "Van anda sudah ada acara pada {date} dari {start} hingga {end} (dan {count, plural, other {# tarikh lagi}}).",
+    "pitch_invalid": "Semak tapak tetap: tempat, masa, hari dan tarikh.",
+    "pitch_no_dates": "Pilihan ini tidak menghasilkan sebarang tarikh. Semak hari dan tarikh akhir.",
+    "pitch_past_date": "Tarikh pertama tidak boleh pada masa lalu.",
+    "pitch_not_found": "Tapak tetap itu tidak ditemui. Muat semula halaman.",
+    "pitch_date_not_skipped": "Tarikh itu bukan salah satu tarikh yang dilangkau bagi tapak tetap ini.",
+    "pitch_date_past": "Tarikh itu sudah berlalu.",
+    "pitch_date_after_end": "Tarikh itu selepas tarikh terakhir tapak tetap ini."
   },
   "tradeArea": {
     "country_missing": "Pilih negara tempat trak anda berpangkalan.",
@@ -8270,6 +8281,120 @@
         "terminal": "Terus guna terminal kad sedia ada untuk bayaran walk-in: HatchGrab bukan sistem POS"
       },
       "cta": "Muat naik gambar menu anda dan lihat skrin dapur anda dalam masa kurang 60 saat."
+    }
+  },
+  "regularPitches": {
+    "pill": "Tapak tetap ({count})",
+    "pillPlain": "Tapak tetap",
+    "repeat": {
+      "switch": "Ulang acara ini",
+      "helper": "Jadikan tapak tetap: tempat dan masa yang sama pada hari yang anda pilih",
+      "repeatLabel": "Ulang",
+      "every1": "Setiap minggu",
+      "everyN": "Setiap {n} minggu",
+      "monthly": "Sebulan sekali pada {day} {nth, select, first {pertama} second {kedua} third {ketiga} fourth {keempat} other {terakhir}}",
+      "pickDateFirst": "Pilih tarikh pertama di atas untuk mengulang sebulan sekali.",
+      "daysLabel": "Hari",
+      "hoursHelper": "Waktu berbeza pada hari berlainan? Tambah tapak tetap kedua.",
+      "untilLabel": "Ulang hingga",
+      "untilDate": "Tarikh tertentu",
+      "noEnd": "Tiada tarikh akhir",
+      "noEndHelper": "Tanpa tarikh akhir, tarikh baharu terus ditambah secara automatik.",
+      "addSkip": "+ Tambah tarikh untuk dilangkau",
+      "skipPick": "Pilih tarikh untuk dilangkau",
+      "removeSkip": "Buang {date} daripada tarikh yang dilangkau",
+      "skippedLabel": "Tarikh untuk dilangkau",
+      "previewCount": "{summary} · {count, plural, other {# tarikh}}",
+      "anyDate": "Anda boleh menukar atau membatalkan mana-mana tarikh secara berasingan kemudian.",
+      "noDates": "Tiada tarikh antara tarikh pertama dan tarikh akhir.",
+      "box": "Setiap tarikh bermula dengan tetapan ini",
+      "boxAbove": "Jenis acara, nota untuk pelanggan dan penghantaran yang dipilih di atas juga digunakan untuk setiap tarikh.",
+      "deals": "Set kombo",
+      "noDeals": "Anda belum mempunyai set kombo.",
+      "spacing": "Jarak masa ambil",
+      "spacingUsual": "Seperti tetapan van",
+      "spacingMins": "Setiap {n} minit",
+      "add": "Tambah tapak tetap",
+      "adding": "Menambah…",
+      "added": "Tapak tetap ditambah · {count, plural, other {# tarikh}}",
+      "skipClashes": "{count, plural, =1 {Langkau tarikh ini} other {Langkau # tarikh ini}}"
+    },
+    "tag": {
+      "weekly": "Tapak tetap · {days}",
+      "everyN": "Tapak tetap · setiap {n} minggu · {days}",
+      "monthly": "Tapak tetap · {day} {nth, select, first {pertama} second {kedua} third {ketiga} fourth {keempat} other {terakhir}} setiap bulan"
+    },
+    "summary": {
+      "weekly": "Setiap {days}",
+      "everyN": "Setiap {n} minggu pada {days}",
+      "monthly": "{day} {nth, select, first {pertama} second {kedua} third {ketiga} fourth {keempat} other {terakhir}} setiap bulan"
+    },
+    "list": {
+      "changed": "Ditukar untuk tarikh ini",
+      "showLater": "Tunjuk tarikh kemudian",
+      "showLaterCount": "Tunjuk tarikh kemudian ({count})",
+      "hideLater": "Sembunyikan tarikh kemudian",
+      "websiteTime": "Laman web anda menunjukkan {time} untuk tarikh ini.",
+      "dismiss": "Abaikan"
+    },
+    "panel": {
+      "title": "Tapak tetap",
+      "intro": "Tempat yang anda pergi pada hari yang sama setiap minggu atau bulan. Setiap tarikh ialah acara biasa yang boleh anda tukar atau batalkan secara berasingan.",
+      "empty": "Belum ada tapak tetap. Hidupkan “Ulang acara ini” semasa anda menambah acara.",
+      "until": "Hingga {date}",
+      "noEnd": "Tiada tarikh akhir",
+      "ended": "Tamat {date}",
+      "next": "Seterusnya: {date}, {time}",
+      "noNext": "Tiada tarikh akan datang",
+      "standard": "Standard",
+      "editFuture": "Edit tarikh akan datang",
+      "stopFuture": "Hentikan tarikh akan datang",
+      "skipped": "Tarikh dilangkau ({count})",
+      "addBack": "Tambah semula tarikh ini",
+      "addedBack": "{date} ditambah semula"
+    },
+    "edit": {
+      "title": "Edit tarikh akan datang",
+      "intro": "Perubahan digunakan pada tarikh selepas hari ini. Tarikh yang mempunyai pesanan, tarikh hari ini dan tarikh yang ditukar secara berasingan kekal seperti sedia ada.",
+      "start": "Masa mula",
+      "end": "Masa tamat",
+      "van": "Van",
+      "venue": "Nama tempat",
+      "type": "Jenis acara",
+      "delivery": "Penghantaran",
+      "notes": "Nota untuk pelanggan",
+      "cancel": "Batal",
+      "save": "Simpan tarikh akan datang",
+      "saving": "Menyimpan…"
+    },
+    "scope": {
+      "title": "Tukar tarikh yang mana?",
+      "body": "Tarikh ini sebahagian daripada tapak tetap ({label}).",
+      "onlyThis": "Tarikh ini sahaja",
+      "onlyThisHelp": "Tarikh lain kekal seperti sedia ada. Tarikh ini ditanda “Ditukar untuk tarikh ini”.",
+      "thisAndFuture": "Tarikh ini dan tarikh akan datang",
+      "thisAndFutureHelp": "Tarikh yang mempunyai pesanan dan tarikh yang ditukar secara berasingan kekal seperti sedia ada.",
+      "back": "Kembali"
+    },
+    "notice": {
+      "title": "Tarikh akan datang dikemas kini",
+      "updated": "{count, plural, =0 {Tiada tarikh lain yang perlu ditukar.} other {# tarikh dikemas kini.}}",
+      "withOrders": "{count, plural, =1 {Tarikh ini mempunyai pesanan, jadi ia kekal seperti sedia ada:} other {Tarikh-tarikh ini mempunyai pesanan, jadi ia kekal seperti sedia ada:}}",
+      "orders": "{date} · {count, plural, other {# pesanan}}",
+      "open": "Buka",
+      "keptOwn": "{count, plural, other {# tarikh mengekalkan perubahannya sendiri.}}",
+      "close": "Selesai"
+    },
+    "stop": {
+      "title": "Hentikan tarikh akan datang",
+      "body": "Pilih tarikh terakhir untuk disimpan. Tarikh selepasnya akan dibuang.",
+      "lastKeep": "Tarikh terakhir untuk disimpan",
+      "none": "Tiada selepas hari ini",
+      "ordersStay": "Tarikh yang sudah mempunyai pesanan kekal.",
+      "confirm": "Hentikan tarikh akan datang",
+      "stopping": "Menghentikan…",
+      "done": "{count, plural, =0 {Tiada tarikh dibuang.} other {# tarikh dibuang.}}",
+      "kept": "{date} mempunyai {count, plural, other {# pesanan}}, jadi ia kekal. Batalkan tarikh itu secara berasingan jika anda tidak akan berada di sana. Pelanggannya akan dimaklumkan."
     }
   }
 }

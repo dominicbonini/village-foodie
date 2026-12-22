@@ -109,10 +109,10 @@ export function detectEventConflicts(
     const dayOff = sameDate ? 0 : daysBetween(candidate.event_date, ex.event_date)
     if (!sameDate && !(Math.abs(dayOff) === 1 && (crossesMidnight(candidate.start_time, candidate.end_time) || crossesMidnight(ex.start_time, ex.end_time)))) continue
     if (ex.status !== 'confirmed' && ex.status !== 'open') continue
-    // VAN NOTE — one-van assumption: flag ALL same-day overlaps. When multi-van lands, add here:
-    //   if (candidate.van_id && ex.van_id && candidate.van_id !== ex.van_id) continue
-    // (two DIFFERENT vans can legitimately be in two places at once → not a conflict). Do NOT add
-    // this predicate now — single-van trucks must flag every same-day time overlap.
+    // VAN NOTE — repeat-events (22 December 2026, Dominic Q1 = B / spec "Clashes and duplicates"): two DIFFERENT vans can be in two
+    // places — or at one place — at once, so that is not a conflict. Only when BOTH events name a van and they differ: an event with
+    // no van on a single-van truck is that van, so a single-van truck still flags every same-day time overlap exactly as before.
+    if (candidate.van_id && ex.van_id && candidate.van_id !== ex.van_id) continue
 
     const exStart = onTimeline(ex, 'start_time', dayOff)
     const exEnd = onTimeline(ex, 'end_time', dayOff)

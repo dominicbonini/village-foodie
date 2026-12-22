@@ -3564,7 +3564,18 @@
     "cost_invalid": "Ange en kostnad på 0 eller mer, eller lämna rutan tom.",
     "event_cannot_start": "{status, select, unconfirmed {Det går inte att starta evenemanget (inte godkänt).} open {Det går inte att starta evenemanget (redan startat).} cancelled {Det går inte att starta evenemanget (inställt).} other {Det går inte att starta evenemanget ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Det går inte att avsluta evenemanget (inte godkänt).} confirmed {Det går inte att avsluta evenemanget (inte startat).} closed {Det går inte att avsluta evenemanget (redan avslutat).} cancelled {Det går inte att avsluta evenemanget (inställt).} other {Det går inte att avsluta evenemanget ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Evenemanget behöver inte längre godkännas (redan godkänt).} open {Evenemanget behöver inte längre godkännas (redan startat).} closed {Evenemanget behöver inte längre godkännas (redan avslutat).} cancelled {Evenemanget behöver inte längre godkännas (inställt).} other {Evenemanget behöver inte längre godkännas ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Evenemanget behöver inte längre godkännas (redan godkänt).} open {Evenemanget behöver inte längre godkännas (redan startat).} closed {Evenemanget behöver inte längre godkännas (redan avslutat).} cancelled {Evenemanget behöver inte längre godkännas (inställt).} other {Evenemanget behöver inte längre godkännas ({status}).}}",
+    "van_clash": "{van} har redan ett evenemang {date} från {start} till {end}.",
+    "van_clash_more": "{van} har redan ett evenemang {date} från {start} till {end} (och {count, plural, one {# datum till} other {# datum till}}).",
+    "van_clash_unnamed": "Din foodtruck har redan ett evenemang {date} från {start} till {end}.",
+    "van_clash_unnamed_more": "Din foodtruck har redan ett evenemang {date} från {start} till {end} (och {count, plural, one {# datum till} other {# datum till}}).",
+    "pitch_invalid": "Kontrollera den fasta ställplatsen: platsen, tiderna, dagarna och datumen.",
+    "pitch_no_dates": "De här valen ger inga datum. Kontrollera dagarna och slutdatumet.",
+    "pitch_past_date": "Det första datumet kan inte vara bakåt i tiden.",
+    "pitch_not_found": "Den fasta ställplatsen hittades inte. Ladda om sidan.",
+    "pitch_date_not_skipped": "Det datumet är inte ett av den här fasta ställplatsens överhoppade datum.",
+    "pitch_date_past": "Det datumet har redan passerat.",
+    "pitch_date_after_end": "Det datumet ligger efter den här fasta ställplatsens sista datum."
   },
   "tradeArea": {
     "country_missing": "Välj landet där din foodtruck har sin bas.",
@@ -8270,6 +8281,120 @@
         "terminal": "Behåll din nuvarande kortterminal för betalningar på plats: HatchGrab är inget kassasystem"
       },
       "cta": "Ladda upp ett foto av din meny och se din köksskärm på under 60 sekunder."
+    }
+  },
+  "regularPitches": {
+    "pill": "Fasta ställplatser ({count})",
+    "pillPlain": "Fasta ställplatser",
+    "repeat": {
+      "switch": "Upprepa evenemanget",
+      "helper": "Gör det till en fast ställplats: samma plats och tider på de dagar du väljer",
+      "repeatLabel": "Upprepa",
+      "every1": "Varje vecka",
+      "everyN": "{n, plural, =2 {Varannan vecka} other {Var #:e vecka}}",
+      "monthly": "En gång i månaden, {nth, select, first {1:a} second {2:a} third {3:e} fourth {4:e} other {sista}} {day}",
+      "pickDateFirst": "Välj det första datumet ovan för att upprepa en gång i månaden.",
+      "daysLabel": "Dagar",
+      "hoursHelper": "Olika tider olika dagar? Lägg till en fast ställplats till.",
+      "untilLabel": "Upprepa till",
+      "untilDate": "Ett datum",
+      "noEnd": "Inget slutdatum",
+      "noEndHelper": "Utan slutdatum läggs nya datum till automatiskt hela tiden.",
+      "addSkip": "+ Hoppa över datum",
+      "skipPick": "Välj ett datum att hoppa över",
+      "removeSkip": "Ta bort {date} från datumen som hoppas över",
+      "skippedLabel": "Datum som hoppas över",
+      "previewCount": "{summary} · {count, plural, one {# datum} other {# datum}}",
+      "anyDate": "Du kan ändra eller ställa in varje datum för sig senare.",
+      "noDates": "Det finns inga datum mellan det första datumet och slutdatumet.",
+      "box": "Varje datum börjar med de här inställningarna",
+      "boxAbove": "Evenemangstypen, anteckningarna till kunderna och leveransen som du valt ovan gäller också för varje datum.",
+      "deals": "Måltider",
+      "noDeals": "Du har inga måltider än.",
+      "spacing": "Tid mellan upphämtningstider",
+      "spacingUsual": "Som inställt för foodtrucken",
+      "spacingMins": "Var {n} min",
+      "add": "Lägg till fast ställplats",
+      "adding": "Lägger till …",
+      "added": "Fast ställplats tillagd · {count, plural, one {# datum} other {# datum}}",
+      "skipClashes": "Hoppa över {count, plural, one {det här datumet} other {de här # datumen}}"
+    },
+    "tag": {
+      "weekly": "Fast ställplats · {days}",
+      "everyN": "Fast ställplats · {n, plural, =2 {varannan vecka} other {var #:e vecka}} · {days}",
+      "monthly": "Fast ställplats · {nth, select, first {1:a} second {2:a} third {3:e} fourth {4:e} other {sista}} {day}"
+    },
+    "summary": {
+      "weekly": "Varje {days}",
+      "everyN": "{n, plural, =2 {Varannan vecka} other {Var #:e vecka}}, {days}",
+      "monthly": "{nth, select, first {1:a} second {2:a} third {3:e} fourth {4:e} other {Sista}} {day} i varje månad"
+    },
+    "list": {
+      "changed": "Ändrat för det här datumet",
+      "showLater": "Visa senare datum",
+      "showLaterCount": "Visa senare datum ({count})",
+      "hideLater": "Dölj senare datum",
+      "websiteTime": "Din webbplats visar {time} för det här datumet.",
+      "dismiss": "Stäng"
+    },
+    "panel": {
+      "title": "Fasta ställplatser",
+      "intro": "Platser du står på samma dagar varje vecka eller månad. Varje datum är ett vanligt evenemang som du kan ändra eller ställa in för sig.",
+      "empty": "Inga fasta ställplatser än. Slå på ”Upprepa evenemanget” när du lägger till ett evenemang.",
+      "until": "Till {date}",
+      "noEnd": "Inget slutdatum",
+      "ended": "Avslutad {date}",
+      "next": "Nästa: {date}, {time}",
+      "noNext": "Inga kommande datum",
+      "standard": "Standard",
+      "editFuture": "Redigera framtida datum",
+      "stopFuture": "Stoppa framtida datum",
+      "skipped": "Överhoppade datum ({count})",
+      "addBack": "Lägg tillbaka datumet",
+      "addedBack": "{date} har lagts tillbaka"
+    },
+    "edit": {
+      "title": "Redigera framtida datum",
+      "intro": "Ändringarna gäller datum efter i dag. Datum med beställningar, dagens datum och datum som ändrats för sig behåller det de har.",
+      "start": "Starttid",
+      "end": "Sluttid",
+      "van": "Foodtruck",
+      "venue": "Platsens namn",
+      "type": "Evenemangstyp",
+      "delivery": "Leverans",
+      "notes": "Anteckningar till kunderna",
+      "cancel": "Avbryt",
+      "save": "Spara framtida datum",
+      "saving": "Sparar …"
+    },
+    "scope": {
+      "title": "Vilka datum ska ändras?",
+      "body": "Det här datumet hör till en fast ställplats ({label}).",
+      "onlyThis": "Bara det här datumet",
+      "onlyThisHelp": "De andra datumen förblir som de är. Det här datumet märks ”Ändrat för det här datumet”.",
+      "thisAndFuture": "Det här och framtida datum",
+      "thisAndFutureHelp": "Datum med beställningar och datum som ändrats för sig behåller det de har.",
+      "back": "Tillbaka"
+    },
+    "notice": {
+      "title": "Framtida datum uppdaterade",
+      "updated": "{count, plural, =0 {Inga andra datum behövde ändras.} one {# datum uppdaterat.} other {# datum uppdaterade.}}",
+      "withOrders": "{count, plural, one {Det här datumet har beställningar, så det behöll det det hade:} other {De här datumen har beställningar, så de behöll det de hade:}}",
+      "orders": "{date} · {count, plural, one {# beställning} other {# beställningar}}",
+      "open": "Öppna",
+      "keptOwn": "{count, plural, one {# datum behöll sina egna ändringar.} other {# datum behöll sina egna ändringar.}}",
+      "close": "Klar"
+    },
+    "stop": {
+      "title": "Stoppa framtida datum",
+      "body": "Välj det sista datumet som ska vara kvar. Datumen efter det tas bort.",
+      "lastKeep": "Sista datum som är kvar",
+      "none": "Inget efter i dag",
+      "ordersStay": "Datum som redan har beställningar är kvar.",
+      "confirm": "Stoppa framtida datum",
+      "stopping": "Stoppar …",
+      "done": "{count, plural, =0 {Inga datum togs bort.} one {# datum togs bort.} other {# datum togs bort.}}",
+      "kept": "{date} har {count, plural, one {# beställning} other {# beställningar}}, så det är kvar. Ställ in det för sig om du inte kommer. Kunderna får besked."
     }
   }
 }

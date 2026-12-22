@@ -14,11 +14,14 @@ export async function readEventRegions(supabase: SupabaseClient, eventIds: (stri
   const ids = Array.from(new Set(eventIds.filter((x): x is string => !!x)))
   if (!ids.length) return out
   try {
-    const { data, error } = await supabase.from('truck_events').select('id, region').in('id', ids)
-    if (error) return out
-    for (const r of (data || []) as { id: string; region?: unknown }[]) {
-      const region = normaliseRegion(r.region, typeof format === 'function' ? (format as (id: string) => unknown)(r.id) : format)
-      if (region) out.set(r.id, region)
+    // repeat-events: in chunks of 150 ids (a long list never makes one over-long request); a failed chunk is "no states", as before.
+    for (let i = 0; i < ids.length; i += 150) {
+      const { data, error } = await supabase.from('truck_events').select('id, region').in('id', ids.slice(i, i + 150))
+      if (error) return new Map<string, string>()
+      for (const r of (data || []) as { id: string; region?: unknown }[]) {
+        const region = normaliseRegion(r.region, typeof format === 'function' ? (format as (id: string) => unknown)(r.id) : format)
+        if (region) out.set(r.id, region)
+      }
     }
   } catch {
     // no states — the lines read as before

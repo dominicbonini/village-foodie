@@ -235,5 +235,16 @@
   "cost_invalid": "Zadejte náklady 0 nebo více, nebo pole nechte prázdné.",
   "event_cannot_start": "{status, select, unconfirmed {Tuto akci nelze spustit (neschválená).} open {Tuto akci nelze spustit (už spuštěná).} cancelled {Tuto akci nelze spustit (zrušená).} other {Tuto akci nelze spustit ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Tuto akci nelze ukončit (neschválená).} confirmed {Tuto akci nelze ukončit (nespuštěná).} closed {Tuto akci nelze ukončit (už skončila).} cancelled {Tuto akci nelze ukončit (zrušená).} other {Tuto akci nelze ukončit ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Tato akce už schválení nepotřebuje (už schválená).} open {Tato akce už schválení nepotřebuje (už spuštěná).} closed {Tato akce už schválení nepotřebuje (už skončila).} cancelled {Tato akce už schválení nepotřebuje (zrušená).} other {Tato akce už schválení nepotřebuje ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Tato akce už schválení nepotřebuje (už schválená).} open {Tato akce už schválení nepotřebuje (už spuštěná).} closed {Tato akce už schválení nepotřebuje (už skončila).} cancelled {Tato akce už schválení nepotřebuje (zrušená).} other {Tato akce už schválení nepotřebuje ({status}).}}",
+  "van_clash": "{van} už má akci {date} od {start} do {end}.",
+  "van_clash_more": "{van} už má akci {date} od {start} do {end} (a {count, plural, one {# další datum} few {# další data} many {# dalšího data} other {# dalších dat}}).",
+  "van_clash_unnamed": "Váš food truck už má akci {date} od {start} do {end}.",
+  "van_clash_unnamed_more": "Váš food truck už má akci {date} od {start} do {end} (a {count, plural, one {# další datum} few {# další data} many {# dalšího data} other {# dalších dat}}).",
+  "pitch_invalid": "Zkontrolujte pravidelné místo: místo, časy, dny a data.",
+  "pitch_no_dates": "Z této volby nevychází žádná data. Zkontrolujte dny a datum konce.",
+  "pitch_past_date": "První datum nemůže být v minulosti.",
+  "pitch_not_found": "Toto pravidelné místo se nenašlo. Načtěte stránku znovu.",
+  "pitch_date_not_skipped": "Toto datum nepatří mezi vynechaná data tohoto pravidelného místa.",
+  "pitch_date_past": "Toto datum už uplynulo.",
+  "pitch_date_after_end": "Toto datum je po posledním datu tohoto pravidelného místa."
 }

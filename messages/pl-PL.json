@@ -3564,7 +3564,18 @@
     "cost_invalid": "Wpisz koszt równy 0 lub wyższy albo zostaw pole puste.",
     "event_cannot_start": "{status, select, unconfirmed {Nie można rozpocząć tego wydarzenia (niezatwierdzone).} open {Nie można rozpocząć tego wydarzenia (już rozpoczęte).} cancelled {Nie można rozpocząć tego wydarzenia (odwołane).} other {Nie można rozpocząć tego wydarzenia ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Nie można zakończyć tego wydarzenia (niezatwierdzone).} confirmed {Nie można zakończyć tego wydarzenia (nierozpoczęte).} closed {Nie można zakończyć tego wydarzenia (już zakończone).} cancelled {Nie można zakończyć tego wydarzenia (odwołane).} other {Nie można zakończyć tego wydarzenia ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {To wydarzenie nie wymaga już zatwierdzenia (już zatwierdzone).} open {To wydarzenie nie wymaga już zatwierdzenia (już rozpoczęte).} closed {To wydarzenie nie wymaga już zatwierdzenia (już zakończone).} cancelled {To wydarzenie nie wymaga już zatwierdzenia (odwołane).} other {To wydarzenie nie wymaga już zatwierdzenia ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {To wydarzenie nie wymaga już zatwierdzenia (już zatwierdzone).} open {To wydarzenie nie wymaga już zatwierdzenia (już rozpoczęte).} closed {To wydarzenie nie wymaga już zatwierdzenia (już zakończone).} cancelled {To wydarzenie nie wymaga już zatwierdzenia (odwołane).} other {To wydarzenie nie wymaga już zatwierdzenia ({status}).}}",
+    "van_clash": "{van} ma już wydarzenie w dniu {date} od {start} do {end}.",
+    "van_clash_more": "{van} ma już wydarzenie w dniu {date} od {start} do {end} (i jeszcze {count, plural, one {# data} few {# daty} many {# dat} other {# daty}}).",
+    "van_clash_unnamed": "Twój food truck ma już wydarzenie w dniu {date} od {start} do {end}.",
+    "van_clash_unnamed_more": "Twój food truck ma już wydarzenie w dniu {date} od {start} do {end} (i jeszcze {count, plural, one {# data} few {# daty} many {# dat} other {# daty}}).",
+    "pitch_invalid": "Sprawdź stałe miejsce: miejsce, godziny, dni i daty.",
+    "pitch_no_dates": "Te ustawienia nie dają żadnych dat. Sprawdź dni i datę końcową.",
+    "pitch_past_date": "Pierwsza data nie może być w przeszłości.",
+    "pitch_not_found": "Nie znaleziono tego stałego miejsca. Odśwież stronę.",
+    "pitch_date_not_skipped": "Ta data nie jest jedną z pominiętych dat tego stałego miejsca.",
+    "pitch_date_past": "Ta data już minęła.",
+    "pitch_date_after_end": "Ta data przypada po ostatniej dacie tego stałego miejsca."
   },
   "tradeArea": {
     "country_missing": "Wybierz kraj, w którym stacjonuje twój food truck.",
@@ -8270,6 +8281,120 @@
         "terminal": "Zachowaj swój terminal płatniczy do płatności na miejscu: HatchGrab to nie kasa fiskalna"
       },
       "cta": "Prześlij zdjęcie swojego menu i zobacz swój ekran kuchenny w niecałe 60 sekund."
+    }
+  },
+  "regularPitches": {
+    "pill": "Stałe miejsca ({count})",
+    "pillPlain": "Stałe miejsca",
+    "repeat": {
+      "switch": "Powtarzaj to wydarzenie",
+      "helper": "Zrób z tego stałe miejsce: to samo miejsce i godziny w wybrane dni",
+      "repeatLabel": "Powtarzaj",
+      "every1": "Co tydzień",
+      "everyN": "Co {n, plural, one {# tydzień} few {# tygodnie} many {# tygodni} other {# tygodnia}}",
+      "monthly": "Raz w miesiącu: {nth, select, first {1. {day}} second {2. {day}} third {3. {day}} fourth {4. {day}} other {{day} w ostatnim tygodniu}}",
+      "pickDateFirst": "Najpierw wybierz pierwszą datę powyżej, aby powtarzać raz w miesiącu.",
+      "daysLabel": "Dni",
+      "hoursHelper": "Różne godziny w różne dni? Dodaj drugie stałe miejsce.",
+      "untilLabel": "Powtarzaj do",
+      "untilDate": "Wybranej daty",
+      "noEnd": "Bez daty końcowej",
+      "noEndHelper": "Bez daty końcowej nowe daty są dodawane automatycznie.",
+      "addSkip": "+ Dodaj daty do pominięcia",
+      "skipPick": "Wybierz datę do pominięcia",
+      "removeSkip": "Usuń {date} z dat do pominięcia",
+      "skippedLabel": "Daty do pominięcia",
+      "previewCount": "{summary} · {count, plural, one {# data} few {# daty} many {# dat} other {# daty}}",
+      "anyDate": "Każdą datę możesz później osobno zmienić lub odwołać.",
+      "noDates": "Między pierwszą datą a datą końcową nie ma żadnych dat.",
+      "box": "Każda data zaczyna z tymi ustawieniami",
+      "boxAbove": "Typ wydarzenia, uwagi dla klientów i dostawa wybrane powyżej też obowiązują dla każdej daty.",
+      "deals": "Zestawy",
+      "noDeals": "Nie masz jeszcze zestawów.",
+      "spacing": "Odstęp godzin odbioru",
+      "spacingUsual": "Jak w ustawieniach food trucka",
+      "spacingMins": "Co {n, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}}",
+      "add": "Dodaj stałe miejsce",
+      "adding": "Dodawanie…",
+      "added": "Dodano stałe miejsce · {count, plural, one {# data} few {# daty} many {# dat} other {# daty}}",
+      "skipClashes": "Pomiń {count, plural, one {tę datę} few {te # daty} many {te # dat} other {te # daty}}"
+    },
+    "tag": {
+      "weekly": "Stałe miejsce · {days}",
+      "everyN": "Stałe miejsce · co {n, plural, one {# tydzień} few {# tygodnie} many {# tygodni} other {# tygodnia}} · {days}",
+      "monthly": "Stałe miejsce · {nth, select, first {1. {day}} second {2. {day}} third {3. {day}} fourth {4. {day}} other {ost. {day}}}"
+    },
+    "summary": {
+      "weekly": "Co tydzień: {days}",
+      "everyN": "Co {n, plural, one {# tydzień} few {# tygodnie} many {# tygodni} other {# tygodnia}}: {days}",
+      "monthly": "Co miesiąc: {nth, select, first {1. {day}} second {2. {day}} third {3. {day}} fourth {4. {day}} other {{day} w ostatnim tygodniu miesiąca}}"
+    },
+    "list": {
+      "changed": "Zmienione dla tej daty",
+      "showLater": "Pokaż późniejsze daty",
+      "showLaterCount": "Pokaż późniejsze daty ({count})",
+      "hideLater": "Ukryj późniejsze daty",
+      "websiteTime": "Twoja strona internetowa podaje dla tej daty godzinę {time}.",
+      "dismiss": "Zamknij"
+    },
+    "panel": {
+      "title": "Stałe miejsca",
+      "intro": "Miejsca, w które jeździsz w te same dni co tydzień lub co miesiąc. Każda data to zwykłe wydarzenie, które możesz osobno zmienić lub odwołać.",
+      "empty": "Nie masz jeszcze stałych miejsc. Włącz „Powtarzaj to wydarzenie”, gdy dodajesz wydarzenie.",
+      "until": "Do {date}",
+      "noEnd": "Bez daty końcowej",
+      "ended": "Zakończone {date}",
+      "next": "Następne: {date}, {time}",
+      "noNext": "Brak nadchodzących dat",
+      "standard": "Standard",
+      "editFuture": "Edytuj przyszłe daty",
+      "stopFuture": "Zatrzymaj przyszłe daty",
+      "skipped": "Pominięte daty ({count})",
+      "addBack": "Przywróć tę datę",
+      "addedBack": "Przywrócono {date}"
+    },
+    "edit": {
+      "title": "Edytuj przyszłe daty",
+      "intro": "Zmiany dotyczą dat po dzisiejszym dniu. Daty z zamówieniami, dzisiejsza data i daty zmienione osobno zostają bez zmian.",
+      "start": "Godzina rozpoczęcia",
+      "end": "Godzina zakończenia",
+      "van": "Food truck",
+      "venue": "Nazwa miejsca",
+      "type": "Typ wydarzenia",
+      "delivery": "Dostawa",
+      "notes": "Uwagi dla klientów",
+      "cancel": "Anuluj",
+      "save": "Zapisz przyszłe daty",
+      "saving": "Zapisywanie…"
+    },
+    "scope": {
+      "title": "Które daty zmienić?",
+      "body": "Ta data należy do stałego miejsca ({label}).",
+      "onlyThis": "Tylko ta data",
+      "onlyThisHelp": "Pozostałe daty zostają bez zmian. Ta data zostanie oznaczona jako „Zmienione dla tej daty”.",
+      "thisAndFuture": "Ta data i przyszłe daty",
+      "thisAndFutureHelp": "Daty z zamówieniami i daty zmienione osobno zostają bez zmian.",
+      "back": "Wróć"
+    },
+    "notice": {
+      "title": "Przyszłe daty zaktualizowane",
+      "updated": "{count, plural, =0 {Żadne inne daty nie wymagały zmian.} one {Zaktualizowano # datę.} few {Zaktualizowano # daty.} many {Zaktualizowano # dat.} other {Zaktualizowano # daty.}}",
+      "withOrders": "{count, plural, one {Ta data ma zamówienia, więc została bez zmian:} few {Te daty mają zamówienia, więc zostały bez zmian:} many {Te daty mają zamówienia, więc zostały bez zmian:} other {Te daty mają zamówienia, więc zostały bez zmian:}}",
+      "orders": "{date} · {count, plural, one {# zamówienie} few {# zamówienia} many {# zamówień} other {# zamówienia}}",
+      "open": "Otwórz",
+      "keptOwn": "{count, plural, one {# data zachowała własne zmiany.} few {# daty zachowały własne zmiany.} many {# dat zachowało własne zmiany.} other {# daty zachowały własne zmiany.}}",
+      "close": "Gotowe"
+    },
+    "stop": {
+      "title": "Zatrzymaj przyszłe daty",
+      "body": "Wybierz ostatnią datę, którą chcesz zachować. Daty po niej zostaną usunięte.",
+      "lastKeep": "Ostatnia zachowana data",
+      "none": "Żadna po dzisiejszym dniu",
+      "ordersStay": "Daty, które mają już zamówienia, zostają.",
+      "confirm": "Zatrzymaj przyszłe daty",
+      "stopping": "Zatrzymywanie…",
+      "done": "{count, plural, =0 {Nie usunięto żadnych dat.} one {Usunięto # datę.} few {Usunięto # daty.} many {Usunięto # dat.} other {Usunięto # daty.}}",
+      "kept": "{date}: {count, plural, one {# zamówienie} few {# zamówienia} many {# zamówień} other {# zamówienia}}, więc ta data zostaje. Jeśli cię tam nie będzie, odwołaj ją osobno. Klienci zostaną powiadomieni."
     }
   }
 }

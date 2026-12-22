@@ -3564,7 +3564,18 @@
     "cost_invalid": "Saisissez un coût de 0 ou plus, ou laissez la case vide.",
     "event_cannot_start": "{status, select, unconfirmed {Impossible de démarrer cet événement (non approuvé).} open {Impossible de démarrer cet événement (déjà démarré).} cancelled {Impossible de démarrer cet événement (annulé).} other {Impossible de démarrer cet événement ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Impossible de terminer cet événement (non approuvé).} confirmed {Impossible de terminer cet événement (pas démarré).} closed {Impossible de terminer cet événement (déjà terminé).} cancelled {Impossible de terminer cet événement (annulé).} other {Impossible de terminer cet événement ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Cet événement n’attend plus d’approbation (déjà approuvé).} open {Cet événement n’attend plus d’approbation (déjà démarré).} closed {Cet événement n’attend plus d’approbation (déjà terminé).} cancelled {Cet événement n’attend plus d’approbation (annulé).} other {Cet événement n’attend plus d’approbation ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Cet événement n’attend plus d’approbation (déjà approuvé).} open {Cet événement n’attend plus d’approbation (déjà démarré).} closed {Cet événement n’attend plus d’approbation (déjà terminé).} cancelled {Cet événement n’attend plus d’approbation (annulé).} other {Cet événement n’attend plus d’approbation ({status}).}}",
+    "van_clash": "{van} a déjà un événement le {date} de {start} à {end}.",
+    "van_clash_more": "{van} a déjà un événement le {date} de {start} à {end} (et {count, plural, one {# autre date} other {# autres dates}}).",
+    "van_clash_unnamed": "Votre camion a déjà un événement le {date} de {start} à {end}.",
+    "van_clash_unnamed_more": "Votre camion a déjà un événement le {date} de {start} à {end} (et {count, plural, one {# autre date} other {# autres dates}}).",
+    "pitch_invalid": "Vérifiez l’emplacement régulier : le lieu, les horaires, les jours et les dates.",
+    "pitch_no_dates": "Ces choix ne donnent aucune date. Vérifiez les jours et la date de fin.",
+    "pitch_past_date": "La première date ne peut pas être dans le passé.",
+    "pitch_not_found": "Cet emplacement régulier est introuvable. Rechargez la page.",
+    "pitch_date_not_skipped": "Cette date ne fait pas partie des dates sautées de cet emplacement régulier.",
+    "pitch_date_past": "Cette date est passée.",
+    "pitch_date_after_end": "Cette date est postérieure à la dernière date de cet emplacement régulier."
   },
   "tradeArea": {
     "country_missing": "Choisissez le pays où votre food truck est basé.",
@@ -8270,6 +8281,120 @@
         "terminal": "Gardez votre TPE actuel pour les paiements au comptoir : HatchGrab n’est pas une caisse"
       },
       "cta": "Importez une photo de votre carte et voyez votre écran cuisine en moins de 60 secondes."
+    }
+  },
+  "regularPitches": {
+    "pill": "Emplacements réguliers ({count})",
+    "pillPlain": "Emplacements réguliers",
+    "repeat": {
+      "switch": "Répéter cet événement",
+      "helper": "En faire un emplacement régulier : même lieu et mêmes horaires les jours choisis",
+      "repeatLabel": "Répétition",
+      "every1": "Chaque semaine",
+      "everyN": "Toutes les {n} semaines",
+      "monthly": "Une fois par mois, le {nth, select, first {1er} second {2e} third {3e} fourth {4e} other {dernier}} {day}",
+      "pickDateFirst": "Choisissez d’abord la première date ci-dessus pour répéter une fois par mois.",
+      "daysLabel": "Jours",
+      "hoursHelper": "Horaires différents selon les jours ? Ajoutez un deuxième emplacement régulier.",
+      "untilLabel": "Répéter jusqu’au",
+      "untilDate": "Une date",
+      "noEnd": "Sans date de fin",
+      "noEndHelper": "Sans date de fin, de nouvelles dates sont ajoutées automatiquement.",
+      "addSkip": "+ Ajouter des dates à sauter",
+      "skipPick": "Choisissez une date à sauter",
+      "removeSkip": "Retirer {date} des dates à sauter",
+      "skippedLabel": "Dates à sauter",
+      "previewCount": "{summary} · {count, plural, one {# date} other {# dates}}",
+      "anyDate": "Vous pourrez ensuite modifier ou annuler chaque date séparément.",
+      "noDates": "Aucune date entre la première date et la date de fin.",
+      "box": "Chaque date démarre avec ces réglages",
+      "boxAbove": "Le type d’événement, les notes pour les clients et la livraison choisis plus haut s’appliquent aussi à chaque date.",
+      "deals": "Formules",
+      "noDeals": "Vous n’avez pas encore de formule.",
+      "spacing": "Intervalle entre les heures de retrait",
+      "spacingUsual": "Comme réglé pour le camion",
+      "spacingMins": "Toutes les {n} minutes",
+      "add": "Ajouter l’emplacement régulier",
+      "adding": "Ajout…",
+      "added": "Emplacement régulier ajouté · {count, plural, one {# date} other {# dates}}",
+      "skipClashes": "Sauter {count, plural, one {cette date} other {ces # dates}}"
+    },
+    "tag": {
+      "weekly": "Emplacement régulier · {days}",
+      "everyN": "Emplacement régulier · toutes les {n} semaines · {days}",
+      "monthly": "Emplacement régulier · {nth, select, first {1er} second {2e} third {3e} fourth {4e} other {dernier}} {day}"
+    },
+    "summary": {
+      "weekly": "Chaque {days}",
+      "everyN": "Toutes les {n} semaines : {days}",
+      "monthly": "Le {nth, select, first {1er} second {2e} third {3e} fourth {4e} other {dernier}} {day} de chaque mois"
+    },
+    "list": {
+      "changed": "Modifié pour cette date",
+      "showLater": "Afficher les dates suivantes",
+      "showLaterCount": "Afficher les dates suivantes ({count})",
+      "hideLater": "Masquer les dates suivantes",
+      "websiteTime": "Votre site web indique {time} pour cette date.",
+      "dismiss": "Ignorer"
+    },
+    "panel": {
+      "title": "Emplacements réguliers",
+      "intro": "Les lieux où vous allez les mêmes jours chaque semaine ou chaque mois. Chaque date est un événement ordinaire, que vous pouvez modifier ou annuler séparément.",
+      "empty": "Aucun emplacement régulier pour l’instant. Activez « Répéter cet événement » quand vous ajoutez un événement.",
+      "until": "Jusqu’au {date}",
+      "noEnd": "Sans date de fin",
+      "ended": "Terminé le {date}",
+      "next": "Prochaine date : {date}, {time}",
+      "noNext": "Aucune date à venir",
+      "standard": "Standard",
+      "editFuture": "Modifier les dates à venir",
+      "stopFuture": "Arrêter les dates à venir",
+      "skipped": "Dates sautées ({count})",
+      "addBack": "Rétablir cette date",
+      "addedBack": "Date du {date} rétablie"
+    },
+    "edit": {
+      "title": "Modifier les dates à venir",
+      "intro": "Les modifications s’appliquent aux dates après aujourd’hui. Les dates avec des commandes, la date du jour et les dates modifiées séparément restent inchangées.",
+      "start": "Heure de début",
+      "end": "Heure de fin",
+      "van": "Camion",
+      "venue": "Nom du lieu",
+      "type": "Type d’événement",
+      "delivery": "Livraison",
+      "notes": "Notes pour les clients",
+      "cancel": "Annuler",
+      "save": "Enregistrer les dates à venir",
+      "saving": "Enregistrement…"
+    },
+    "scope": {
+      "title": "Quelles dates modifier ?",
+      "body": "Cette date fait partie d’un emplacement régulier ({label}).",
+      "onlyThis": "Cette date uniquement",
+      "onlyThisHelp": "Les autres dates restent inchangées. Cette date est marquée « Modifié pour cette date ».",
+      "thisAndFuture": "Cette date et les suivantes",
+      "thisAndFutureHelp": "Les dates avec des commandes et les dates modifiées séparément restent inchangées.",
+      "back": "Retour"
+    },
+    "notice": {
+      "title": "Dates à venir mises à jour",
+      "updated": "{count, plural, =0 {Aucune autre date à modifier.} one {# date mise à jour.} other {# dates mises à jour.}}",
+      "withOrders": "{count, plural, one {Cette date a des commandes, elle reste donc inchangée :} other {Ces dates ont des commandes, elles restent donc inchangées :}}",
+      "orders": "{date} · {count, plural, one {# commande} other {# commandes}}",
+      "open": "Ouvrir",
+      "keptOwn": "{count, plural, one {# date a gardé ses propres modifications.} other {# dates ont gardé leurs propres modifications.}}",
+      "close": "Terminé"
+    },
+    "stop": {
+      "title": "Arrêter les dates à venir",
+      "body": "Choisissez la dernière date à garder. Les dates suivantes sont supprimées.",
+      "lastKeep": "Dernière date à garder",
+      "none": "Aucune après aujourd’hui",
+      "ordersStay": "Les dates qui ont déjà des commandes sont conservées.",
+      "confirm": "Arrêter les dates à venir",
+      "stopping": "Arrêt…",
+      "done": "{count, plural, =0 {Aucune date supprimée.} one {# date supprimée.} other {# dates supprimées.}}",
+      "kept": "{date} a {count, plural, one {# commande} other {# commandes}}, cette date est donc conservée. Annulez-la séparément si vous n’y serez pas. Ses clients sont prévenus."
     }
   }
 }

@@ -3564,7 +3564,18 @@
     "cost_invalid": "Unesite trošak od 0 ili više ili ostavite polje prazno.",
     "event_cannot_start": "{status, select, unconfirmed {Događaj se ne može pokrenuti (nije odobren).} open {Događaj se ne može pokrenuti (već pokrenut).} cancelled {Događaj se ne može pokrenuti (otkazan).} other {Događaj se ne može pokrenuti ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Događaj se ne može završiti (nije odobren).} confirmed {Događaj se ne može završiti (nije pokrenut).} closed {Događaj se ne može završiti (već završen).} cancelled {Događaj se ne može završiti (otkazan).} other {Događaj se ne može završiti ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Ovom događaju više ne treba odobrenje (već odobren).} open {Ovom događaju više ne treba odobrenje (već pokrenut).} closed {Ovom događaju više ne treba odobrenje (već završen).} cancelled {Ovom događaju više ne treba odobrenje (otkazan).} other {Ovom događaju više ne treba odobrenje ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Ovom događaju više ne treba odobrenje (već odobren).} open {Ovom događaju više ne treba odobrenje (već pokrenut).} closed {Ovom događaju više ne treba odobrenje (već završen).} cancelled {Ovom događaju više ne treba odobrenje (otkazan).} other {Ovom događaju više ne treba odobrenje ({status}).}}",
+    "van_clash": "{van} već ima događaj {date} od {start} do {end}.",
+    "van_clash_more": "{van} već ima događaj {date} od {start} do {end} (i još {count, plural, one {# datum} few {# datuma} other {# datuma}}).",
+    "van_clash_unnamed": "Vaš food truck već ima događaj {date} od {start} do {end}.",
+    "van_clash_unnamed_more": "Vaš food truck već ima događaj {date} od {start} do {end} (i još {count, plural, one {# datum} few {# datuma} other {# datuma}}).",
+    "pitch_invalid": "Provjerite stalnu lokaciju: mjesto, vrijeme, dane i datume.",
+    "pitch_no_dates": "Ovim odabirom ne dobiva se nijedan datum. Provjerite dane i završni datum.",
+    "pitch_past_date": "Prvi datum ne može biti u prošlosti.",
+    "pitch_not_found": "Ta stalna lokacija nije pronađena. Ponovno učitajte stranicu.",
+    "pitch_date_not_skipped": "Taj datum nije među preskočenim datumima ove stalne lokacije.",
+    "pitch_date_past": "Taj je datum prošao.",
+    "pitch_date_after_end": "Taj je datum nakon zadnjeg datuma ove stalne lokacije."
   },
   "tradeArea": {
     "country_missing": "Odaberite zemlju u kojoj je sjedište vašeg food trucka.",
@@ -8270,6 +8281,120 @@
         "terminal": "Za plaćanja na licu mjesta zadržite svoj POS uređaj: HatchGrab nije blagajna"
       },
       "cta": "Prenesite fotografiju svog jelovnika i za manje od 60 sekundi pogledajte svoj kuhinjski zaslon."
+    }
+  },
+  "regularPitches": {
+    "pill": "Stalne lokacije ({count})",
+    "pillPlain": "Stalne lokacije",
+    "repeat": {
+      "switch": "Ponavljaj ovaj događaj",
+      "helper": "Neka ovo bude stalna lokacija: isto mjesto i isto vrijeme u dane koje odaberete",
+      "repeatLabel": "Ponavljanje",
+      "every1": "Svaki tjedan",
+      "everyN": "{n, plural, one {Svaki # tjedan} few {Svaka # tjedna} other {Svakih # tjedana}}",
+      "monthly": "Jednom mjesečno: {nth, select, first {1. {day}} second {2. {day}} third {3. {day}} fourth {4. {day}} other {{day} u zadnjem tjednu}}",
+      "pickDateFirst": "Za mjesečno ponavljanje najprije gore odaberite prvi datum.",
+      "daysLabel": "Dani",
+      "hoursHelper": "Različito vrijeme u različite dane? Dodajte drugu stalnu lokaciju.",
+      "untilLabel": "Ponavljaj do",
+      "untilDate": "Određenog datuma",
+      "noEnd": "Bez završnog datuma",
+      "noEndHelper": "Bez završnog datuma novi se datumi dodaju automatski.",
+      "addSkip": "+ Dodaj datume za preskakanje",
+      "skipPick": "Odaberite datum za preskakanje",
+      "removeSkip": "Ukloni {date} iz datuma za preskakanje",
+      "skippedLabel": "Datumi za preskakanje",
+      "previewCount": "{summary} · {count, plural, one {# datum} few {# datuma} other {# datuma}}",
+      "anyDate": "Svaki datum kasnije možete zasebno promijeniti ili otkazati.",
+      "noDates": "Između prvog i završnog datuma nema nijednog datuma.",
+      "box": "Svaki datum počinje s ovim postavkama",
+      "boxAbove": "Tip događaja, napomene za kupce i dostava odabrani gore vrijede i za svaki datum.",
+      "deals": "Meniji",
+      "noDeals": "Još nemate menija.",
+      "spacing": "Razmak vremena preuzimanja",
+      "spacingUsual": "Kako je postavljeno za food truck",
+      "spacingMins": "{n, plural, one {Svake # minute} few {Svake # minute} other {Svakih # minuta}}",
+      "add": "Dodaj stalnu lokaciju",
+      "adding": "Dodavanje…",
+      "added": "Stalna lokacija dodana · {count, plural, one {# datum} few {# datuma} other {# datuma}}",
+      "skipClashes": "Preskoči {count, plural, one {ovaj datum} few {ova # datuma} other {ovih # datuma}}"
+    },
+    "tag": {
+      "weekly": "Stalna lokacija · {days}",
+      "everyN": "Stalna lokacija · {n, plural, one {svaki # tjedan} few {svaka # tjedna} other {svakih # tjedana}} · {days}",
+      "monthly": "Stalna lokacija · {nth, select, first {1. {day}} second {2. {day}} third {3. {day}} fourth {4. {day}} other {{day}, zadnji tjedan}}"
+    },
+    "summary": {
+      "weekly": "Svaki tjedan: {days}",
+      "everyN": "{n, plural, one {Svaki # tjedan} few {Svaka # tjedna} other {Svakih # tjedana}}: {days}",
+      "monthly": "Svaki mjesec: {nth, select, first {1. {day}} second {2. {day}} third {3. {day}} fourth {4. {day}} other {{day} u zadnjem tjednu mjeseca}}"
+    },
+    "list": {
+      "changed": "Promijenjeno za ovaj datum",
+      "showLater": "Prikaži kasnije datume",
+      "showLaterCount": "Prikaži kasnije datume ({count})",
+      "hideLater": "Sakrij kasnije datume",
+      "websiteTime": "Vaša web-stranica za ovaj datum navodi {time}.",
+      "dismiss": "Odbaci"
+    },
+    "panel": {
+      "title": "Stalne lokacije",
+      "intro": "Mjesta na koja dolazite istih dana svaki tjedan ili mjesec. Svaki datum je običan događaj koji možete zasebno promijeniti ili otkazati.",
+      "empty": "Još nema stalnih lokacija. Kad dodajete događaj, uključite „Ponavljaj ovaj događaj“.",
+      "until": "Do {date}",
+      "noEnd": "Bez završnog datuma",
+      "ended": "Završeno {date}",
+      "next": "Sljedeće: {date}, {time}",
+      "noNext": "Nema nadolazećih datuma",
+      "standard": "Standard",
+      "editFuture": "Uredi buduće datume",
+      "stopFuture": "Zaustavi buduće datume",
+      "skipped": "Preskočeni datumi ({count})",
+      "addBack": "Vrati ovaj datum",
+      "addedBack": "{date} ponovno dodan"
+    },
+    "edit": {
+      "title": "Uredi buduće datume",
+      "intro": "Promjene vrijede za datume nakon današnjeg. Datumi s narudžbama, današnji datum i zasebno promijenjeni datumi ostaju kakvi jesu.",
+      "start": "Vrijeme početka",
+      "end": "Vrijeme završetka",
+      "van": "Food truck",
+      "venue": "Naziv lokacije",
+      "type": "Tip događaja",
+      "delivery": "Dostava",
+      "notes": "Napomene za kupce",
+      "cancel": "Odustani",
+      "save": "Spremi buduće datume",
+      "saving": "Spremanje…"
+    },
+    "scope": {
+      "title": "Koje datume promijeniti?",
+      "body": "Ovaj datum dio je stalne lokacije ({label}).",
+      "onlyThis": "Samo ovaj datum",
+      "onlyThisHelp": "Ostali datumi ostaju kakvi jesu. Ovaj se datum označava kao „Promijenjeno za ovaj datum“.",
+      "thisAndFuture": "Ovaj i budući datumi",
+      "thisAndFutureHelp": "Datumi s narudžbama i zasebno promijenjeni datumi ostaju kakvi jesu.",
+      "back": "Natrag"
+    },
+    "notice": {
+      "title": "Budući datumi ažurirani",
+      "updated": "{count, plural, =0 {Nijedan drugi datum nije trebalo mijenjati.} one {Ažuriran je # datum.} few {Ažurirana su # datuma.} other {Ažurirano je # datuma.}}",
+      "withOrders": "{count, plural, one {Ovaj datum ima narudžbe pa je ostao nepromijenjen:} few {Ovi datumi imaju narudžbe pa su ostali nepromijenjeni:} other {Ovi datumi imaju narudžbe pa su ostali nepromijenjeni:}}",
+      "orders": "{date} · {count, plural, one {# narudžba} few {# narudžbe} other {# narudžbi}}",
+      "open": "Otvori",
+      "keptOwn": "{count, plural, one {# datum zadržao je svoje promjene.} few {# datuma zadržala su svoje promjene.} other {# datuma zadržalo je svoje promjene.}}",
+      "close": "Gotovo"
+    },
+    "stop": {
+      "title": "Zaustavi buduće datume",
+      "body": "Odaberite zadnji datum koji želite zadržati. Datumi nakon njega uklanjaju se.",
+      "lastKeep": "Zadnji datum koji ostaje",
+      "none": "Nijedan nakon današnjeg",
+      "ordersStay": "Datumi koji već imaju narudžbe ostaju.",
+      "confirm": "Zaustavi buduće datume",
+      "stopping": "Zaustavljanje…",
+      "done": "{count, plural, =0 {Nijedan datum nije uklonjen.} one {Uklonjen je # datum.} few {Uklonjena su # datuma.} other {Uklonjeno je # datuma.}}",
+      "kept": "{date} ima {count, plural, one {# narudžbu} few {# narudžbe} other {# narudžbi}} pa ostaje. Ako nećete biti ondje, otkažite ga zasebno. Kupci će dobiti obavijest."
     }
   }
 }

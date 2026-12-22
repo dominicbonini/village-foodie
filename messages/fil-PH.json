@@ -3547,7 +3547,18 @@
     "cost_invalid": "Maglagay ng gastos na 0 o higit pa, o iwanang blangko ang box.",
     "event_cannot_start": "{status, select, unconfirmed {Hindi masimulan ang event na ito (hindi pa approved).} open {Hindi masimulan ang event na ito (nagsimula na).} cancelled {Hindi masimulan ang event na ito (na-cancel).} other {Hindi masimulan ang event na ito ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Hindi matapos ang event na ito (hindi pa approved).} confirmed {Hindi matapos ang event na ito (hindi pa nagsisimula).} closed {Hindi matapos ang event na ito (tapos na).} cancelled {Hindi matapos ang event na ito (na-cancel).} other {Hindi matapos ang event na ito ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Hindi na kailangan ng approval ng event na ito (approved na).} open {Hindi na kailangan ng approval ng event na ito (nagsimula na).} closed {Hindi na kailangan ng approval ng event na ito (tapos na).} cancelled {Hindi na kailangan ng approval ng event na ito (na-cancel).} other {Hindi na kailangan ng approval ng event na ito ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Hindi na kailangan ng approval ng event na ito (approved na).} open {Hindi na kailangan ng approval ng event na ito (nagsimula na).} closed {Hindi na kailangan ng approval ng event na ito (tapos na).} cancelled {Hindi na kailangan ng approval ng event na ito (na-cancel).} other {Hindi na kailangan ng approval ng event na ito ({status}).}}",
+    "van_clash": "May event na ang {van} sa {date} mula {start} hanggang {end}.",
+    "van_clash_more": "May event na ang {van} sa {date} mula {start} hanggang {end} (at {count, plural, one {# pang petsa} other {# pang petsa}}).",
+    "van_clash_unnamed": "May event na ang van mo sa {date} mula {start} hanggang {end}.",
+    "van_clash_unnamed_more": "May event na ang van mo sa {date} mula {start} hanggang {end} (at {count, plural, one {# pang petsa} other {# pang petsa}}).",
+    "pitch_invalid": "Tingnan ang regular na pwesto: ang lugar, oras, mga araw at mga petsa.",
+    "pitch_no_dates": "Walang nabubuong petsa sa mga piniling ito. Tingnan ang mga araw at ang huling petsa.",
+    "pitch_past_date": "Hindi puwedeng nakalipas na ang unang petsa.",
+    "pitch_not_found": "Hindi nakita ang regular na pwestong iyon. I-reload ang page.",
+    "pitch_date_not_skipped": "Hindi kasama ang petsang iyon sa mga nilaktawang petsa ng regular na pwestong ito.",
+    "pitch_date_past": "Lumipas na ang petsang iyon.",
+    "pitch_date_after_end": "Lampas na ang petsang iyon sa huling petsa ng regular na pwestong ito."
   },
   "tradeArea": {
     "country_missing": "Piliin ang bansa kung saan naka-base ang truck mo.",
@@ -7950,6 +7961,120 @@
       "suburb": "Suburb",
       "townOrCity": "Bayan o lungsod",
       "district": "Distrito"
+    }
+  },
+  "regularPitches": {
+    "pill": "Mga regular na pwesto ({count})",
+    "pillPlain": "Mga regular na pwesto",
+    "repeat": {
+      "switch": "Ulitin ang event na ito",
+      "helper": "Gawin itong regular na pwesto: parehong lugar at oras sa mga araw na pipiliin mo",
+      "repeatLabel": "Ulitin",
+      "every1": "Linggo-linggo",
+      "everyN": "Tuwing {n} linggo",
+      "monthly": "Isang beses kada buwan, tuwing {nth, select, first {unang} second {ikalawang} third {ikatlong} fourth {ikaapat na} other {huling}} {day}",
+      "pickDateFirst": "Pumili muna ng unang petsa sa itaas para maulit ito buwan-buwan.",
+      "daysLabel": "Mga araw",
+      "hoursHelper": "Iba-iba ang oras sa bawat araw? Magdagdag ng isa pang regular na pwesto.",
+      "untilLabel": "Ulitin hanggang",
+      "untilDate": "Isang petsa",
+      "noEnd": "Walang huling petsa",
+      "noEndHelper": "Kung walang huling petsa, kusang madadagdagan ng mga bagong petsa.",
+      "addSkip": "+ Magdagdag ng petsang lalaktawan",
+      "skipPick": "Pumili ng petsang lalaktawan",
+      "removeSkip": "Alisin ang {date} sa mga petsang lalaktawan",
+      "skippedLabel": "Mga petsang lalaktawan",
+      "previewCount": "{summary} · {count, plural, one {# petsa} other {# petsa}}",
+      "anyDate": "Puwede mong baguhin o i-cancel ang kahit anong petsa nang hiwalay mamaya.",
+      "noDates": "Walang petsang pasok sa pagitan ng unang petsa at huling petsa.",
+      "box": "Nagsisimula ang bawat petsa sa mga setting na ito",
+      "boxAbove": "Ang uri ng event, notes para sa customer at delivery na pinili sa itaas ay gagamitin din sa bawat petsa.",
+      "deals": "Combo meals",
+      "noDeals": "Wala ka pang combo meal.",
+      "spacing": "Pagitan ng mga pick-up time",
+      "spacingUsual": "Gaya ng naka-set sa van",
+      "spacingMins": "Tuwing {n} minuto",
+      "add": "Idagdag ang regular na pwesto",
+      "adding": "Idinadagdag…",
+      "added": "Naidagdag ang regular na pwesto · {count, plural, one {# petsa} other {# petsa}}",
+      "skipClashes": "{count, plural, one {Laktawan ang petsang ito} other {Laktawan ang # petsang ito}}"
+    },
+    "tag": {
+      "weekly": "Regular na pwesto · {days}",
+      "everyN": "Regular na pwesto · tuwing {n} linggo · {days}",
+      "monthly": "Regular na pwesto · {nth, select, first {unang} second {ikalawang} third {ikatlong} fourth {ikaapat na} other {huling}} {day}"
+    },
+    "summary": {
+      "weekly": "Tuwing {days}",
+      "everyN": "Tuwing {n} linggo, sa {days}",
+      "monthly": "Tuwing {nth, select, first {unang} second {ikalawang} third {ikatlong} fourth {ikaapat na} other {huling}} {day} ng buwan"
+    },
+    "list": {
+      "changed": "Binago para sa petsang ito",
+      "showLater": "Ipakita ang mga susunod na petsa",
+      "showLaterCount": "Ipakita ang mga susunod na petsa ({count})",
+      "hideLater": "Itago ang mga susunod na petsa",
+      "websiteTime": "{time} ang nakalagay sa website mo para sa petsang ito.",
+      "dismiss": "Isara"
+    },
+    "panel": {
+      "title": "Mga regular na pwesto",
+      "intro": "Mga lugar na pinupuntahan mo sa parehong mga araw bawat linggo o buwan. Ang bawat petsa ay isang ordinaryong event na puwede mong baguhin o i-cancel nang hiwalay.",
+      "empty": "Wala pang regular na pwesto. I-on ang “Ulitin ang event na ito” kapag nagdagdag ka ng event.",
+      "until": "Hanggang {date}",
+      "noEnd": "Walang huling petsa",
+      "ended": "Natapos noong {date}",
+      "next": "Susunod: {date}, {time}",
+      "noNext": "Walang paparating na petsa",
+      "standard": "Standard",
+      "editFuture": "I-edit ang mga susunod na petsa",
+      "stopFuture": "Itigil ang mga susunod na petsa",
+      "skipped": "Mga nilaktawang petsa ({count})",
+      "addBack": "Ibalik ang petsang ito",
+      "addedBack": "Naibalik ang {date}"
+    },
+    "edit": {
+      "title": "I-edit ang mga susunod na petsa",
+      "intro": "Sa mga petsa pagkatapos ngayong araw lang ang mga pagbabago. Hindi gagalawin ang mga petsang may order, ang petsa ngayon at ang mga petsang hiwalay na binago.",
+      "start": "Start time",
+      "end": "End time",
+      "van": "Van",
+      "venue": "Pangalan ng venue",
+      "type": "Uri ng event",
+      "delivery": "Delivery",
+      "notes": "Notes para sa customer",
+      "cancel": "Kanselahin",
+      "save": "I-save ang mga susunod na petsa",
+      "saving": "Sine-save…"
+    },
+    "scope": {
+      "title": "Aling mga petsa ang babaguhin?",
+      "body": "Bahagi ang petsang ito ng isang regular na pwesto ({label}).",
+      "onlyThis": "Ang petsang ito lang",
+      "onlyThisHelp": "Hindi gagalawin ang ibang petsa. Mamarkahan ang petsang ito ng “Binago para sa petsang ito”.",
+      "thisAndFuture": "Ito at ang mga susunod na petsa",
+      "thisAndFutureHelp": "Hindi gagalawin ang mga petsang may order at ang mga petsang hiwalay na binago.",
+      "back": "Bumalik"
+    },
+    "notice": {
+      "title": "Na-update ang mga susunod na petsa",
+      "updated": "{count, plural, =0 {Walang ibang petsang kailangang baguhin.} one {# petsa ang na-update.} other {# petsa ang na-update.}}",
+      "withOrders": "{count, plural, one {May order ang petsang ito, kaya hindi ito ginalaw:} other {May order ang mga petsang ito, kaya hindi ginalaw ang mga ito:}}",
+      "orders": "{date} · {count, plural, one {# order} other {# order}}",
+      "open": "Buksan",
+      "keptOwn": "{count, plural, one {# petsa ang nagpanatili ng sarili nitong mga pagbabago.} other {# petsa ang nagpanatili ng sarili nilang mga pagbabago.}}",
+      "close": "Tapos na"
+    },
+    "stop": {
+      "title": "Itigil ang mga susunod na petsa",
+      "body": "Piliin ang huling petsang itatabi. Aalisin ang mga petsang kasunod nito.",
+      "lastKeep": "Huling petsang itatabi",
+      "none": "Wala pagkatapos ngayong araw",
+      "ordersStay": "Mananatili ang mga petsang may order na.",
+      "confirm": "Itigil ang mga susunod na petsa",
+      "stopping": "Itinitigil…",
+      "done": "{count, plural, =0 {Walang petsang inalis.} one {# petsa ang inalis.} other {# petsa ang inalis.}}",
+      "kept": "May {count, plural, one {# order} other {# order}} ang {date}, kaya mananatili ito. I-cancel ito nang hiwalay kung hindi ka pupunta. Sasabihan ang mga customer nito."
     }
   }
 }

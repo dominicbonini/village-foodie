@@ -95,6 +95,8 @@ export const NAMESPACES = {
     'manageSchedule', 'manageScheduleEvent', 'manageScheduleImport', 'manageScheduleVerify', 'schedulePlaces',
     // Language Phase 1d (Schedule B): the Event types grid and picker, the private-event words and link panel, the van filter.
     'eventTypes', 'privateEvents', 'vanFilter',
+    // repeat-events (22 December 2026): regular pitches — the Repeat part of Add event, the pill, its dialogs and the list's tags.
+    'regularPitches',
     // Language Phase 1d (Settings): the Settings tab, the copy modules it reads, Kitchen capacity, Where you trade.
     'manageSettings', 'serviceSettings', 'offlineProtection', 'kitchenCapacity', 'settingsCopy', 'whereYouTrade',
     'stockCopy', 'managePrimitives',

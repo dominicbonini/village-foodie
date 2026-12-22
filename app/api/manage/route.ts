@@ -21,7 +21,14 @@ import { HATCHGRAB_SENDER } from '@/lib/email-config'
 import { teamInviteEmail } from '@/lib/account-emails'   // emails-i18n-1: the team invite email itself
 import { rebuildProductionSlotUsage } from '@/lib/slot-bookings'
 // events-create-2: the add-event insert, deals seeding and capacity refresh, shared with the dashboard's "Create event now"
-import { insertTruckEvent, seedEventDeals, refreshEventCapacity } from '@/lib/events/create-event'
+import { insertTruckEvent, seedEventDeals, refreshEventCapacity, resolveEventPlaceId } from '@/lib/events/create-event'
+// repeat-events (22 December 2026): the same-van clash check (Q1 = B: blocked in Manage, no "anyway") and regular pitches.
+import { findVanClashes, clashRefusal, clashDates, type ClashCheck } from '@/lib/event-clash-server'
+import {
+  pitchInputOf, createPitch, applyFutureChange, stopFutureDates, addDateBack, listPitches, readPitch,
+  type PitchRefusal, type PitchPatch,
+} from '@/lib/regular-pitches/server'
+import { isYmd } from '@/lib/regular-pitches/dates'
 import { generateSlots } from '@/lib/slots'   // EXTRACTED from this file — now shared with the demo provisioner
 import { hasValidEventTimes, getLocalDateInTz, getNowMinsInTz, addDaysYmd, instantOfLocal } from '@/lib/time-utils'
 import { truckTimeZone, truckTimeSettings } from '@/lib/truck-time'
@@ -241,6 +248,8 @@ const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   'upsert_bundle', 'delete_bundle', 'update_bundle_default', 'update_bundle_order',
   // Schedule
   'private_link', 'private_new_link', 'upsert_event', 'update_event_deal', 'delete_event',
+  // repeat-events: regular pitches and the scraper's "different time" flag — refusals are `errorsManage` codes.
+  'list_pitches', 'create_pitch', 'update_pitch', 'stop_pitch', 'add_pitch_date_back', 'dismiss_website_time',
   'get_exclusion_terms', 'add_exclusion_term', 'remove_exclusion_term', 'sg_places', 'sg_upsert_place',
   // Settings
   'update_trade_area', 'update_settings', 'get_upload_url', 'update_truck', 'get_vans', 'update_van_settings', 'delivery_status',
@@ -575,6 +584,26 @@ export async function POST(req: NextRequest) {
   const gateFeature = async (feature: Feature) => {
     const r = await featureRefusal(truck, feature, await truckLocale())
     return r ? refuse(r.code, 403, r.params) : null
+  }
+  /** repeat-events: a same-van clash, refused in the truck's words ("Van 1 already has an event on Tue 12 Jan from 17:00 to 20:30."),
+   *  with the clashing dates for a screen that can skip them. 409, as the dashboard's overlap refusal. */
+  const refuseClash = async (check: ClashCheck) => {
+    const r = clashRefusal(check, await truckTimeSettings(truck as { timezone?: string | null; country?: string | null }))
+    return refuse(r.code, 409, r.params, { clash_dates: clashDates(check) })
+  }
+  const refusePitch = async (r: PitchRefusal) => r.code === 'van_clash' && r.clash ? refuseClash(r.clash) : refuse(r.code, 400, r.params ?? {})
+  /** The truck's today in its own zone (Phase 2B) — regular pitches never touch a date before it. */
+  const truckToday = async () => getLocalDateInTz(await truckTimeZone(truck))
+  /** An event type for a regular pitch: this truck's, not Private; null for Standard. Gated by the plan's event types. */
+  const pitchTypeOf = async (raw: unknown): Promise<{ ok: true; id: string | null } | { ok: false; res: NextResponse }> => {
+    const id = typeof raw === 'string' && raw.trim() ? raw.trim() : null
+    if (!id) return { ok: true, id: null }
+    const refused = await gateFeature('event_types' as Feature)
+    if (refused) return { ok: false, res: refused }
+    const { data } = await supabase.from('event_types').select('id, kind').eq('id', id).eq('truck_id', truck.id).maybeSingle()
+    const row = data as { id: string; kind: string | null } | null
+    if (!row || row.kind === 'private') return { ok: false, res: await refuse('pitch_invalid', 400) }
+    return { ok: true, id: row.id }
   }
 
   // ── 🔴 DENY BY DEFAULT. Was: `let requestingUserRole = 'owner'` narrowed only on a resolved
@@ -1270,14 +1299,54 @@ export async function POST(req: NextRequest) {
     if (id) {
       // LIVE-TIME GATE (edit): a DRAFT (unconfirmed) may keep null times — the operator is editing to add
       // them. But a LIVE event (confirmed/open) must never be left timeless, so block clearing times on one.
-      const { data: cur } = await supabase.from('truck_events').select('status').eq('id', id).eq('truck_id', targetTruckId).single()
+      const { data: cur } = await supabase.from('truck_events').select('status, regular_pitch_id, event_date, start_time, end_time, van_id, venue_name, town, postcode, address, website_time').eq('id', id).eq('truck_id', targetTruckId).single()
       const isLive = cur?.status === 'confirmed' || cur?.status === 'open'
       if (isLive && !hasValidEventTimes(start_time, end_time)) {
         return await refuse('live_event_needs_times', 400)
       }
-      const { data, error } = await supabase.from('truck_events').update({ venue_name, town: town ?? null, postcode: postcode ?? null, address, event_date, start_time, end_time, notes, latitude: latitude ?? null, longitude: longitude ?? null, van_id: van_id ?? null, updated_at: new Date().toISOString() }).eq('id', id).eq('truck_id', targetTruckId).select().single()
+      /* ══ repeat-events: THE SAME-VAN CLASH (Q1 = B) — a live event's new times or van, against the van's other events. Blocked, no
+       * "anyway". A suggestion being edited (unconfirmed) is checked when it is approved instead. */
+      if (isLive) {
+        const check = await findVanClashes(supabase, targetTruckId, [{ id: String(id), event_date: String(event_date), start_time: start_time ?? null, end_time: end_time ?? null, van_id: van_id ?? null, status: 'confirmed' }])
+        if (check.hits.length) return await refuseClash(check)
+      }
+      /* ══ repeat-events: A REGULAR PITCH'S DATE — "Only this date" / "This date and future dates" (spec screen 4; Q3 = B: times, place
+       * and van only). The screen asks only when one of those changed and sends `pitch_scope`; anything else saves for this date only.
+       *   • 'date'   → this date is "Changed for this date" (future-date changes leave it alone);
+       *   • 'future' → the pitch and its future dates (lib/regular-pitches/server.ts applyFutureChange: never dates with orders, today's,
+       *                open or changed ones), then this date as usual. */
+      const curRow = (cur ?? {}) as { regular_pitch_id?: string | null; event_date?: string; start_time?: string | null; end_time?: string | null; van_id?: string | null; venue_name?: string | null; town?: string | null; postcode?: string | null; address?: string | null; website_time?: string | null }
+      const hm = (t: unknown) => String(t ?? '').slice(0, 5)
+      const timesMoved = hm(start_time) !== hm(curRow.start_time) || hm(end_time) !== hm(curRow.end_time)
+      const placeMoved = String(venue_name ?? '') !== String(curRow.venue_name ?? '') || String(town ?? '') !== String(curRow.town ?? '')
+        || String(postcode ?? '') !== String(curRow.postcode ?? '') || String(address ?? '') !== String(curRow.address ?? '')
+      const vanMoved = (van_id ?? null) !== (curRow.van_id ?? null)
+      const pitchTouched = !!curRow.regular_pitch_id && (timesMoved || placeMoved || vanMoved || String(event_date) !== String(curRow.event_date))
+      const pitchScope = body.pitch_scope === 'future' ? 'future' : 'date'
+      let pitchNotice: unknown = undefined
+      let futurePlaceId: string | null | undefined = undefined
+      if (pitchTouched && pitchScope === 'future') {
+        const pitch = await readPitch(supabase, targetTruckId, curRow.regular_pitch_id)
+        if (!pitch) return await refuse('pitch_not_found', 404)
+        const patch: PitchPatch = {}
+        if (timesMoved) { patch.start_time = hm(start_time); patch.end_time = hm(end_time) }
+        if (vanMoved) patch.van_id = van_id ?? null
+        if (placeMoved) {
+          futurePlaceId = await resolveEventPlaceId(supabase, targetTruckId, pickedPlaceId, venue_name, town)
+          patch.place = { truck_place_id: futurePlaceId, venue_name: String(venue_name ?? ''), town: town ?? null, postcode: postcode ?? null, address: address ?? null, region: pitch.region, suburb: pitch.suburb, latitude: latitude ?? null, longitude: longitude ?? null }
+        }
+        const after = [await truckToday(), String(event_date)].sort().pop()!
+        const r = await applyFutureChange(supabase, truck, pitch, patch, after, String(id))
+        if (!r.ok) return await refusePitch(r.refusal)
+        pitchNotice = r.result
+      }
+      const pitchCols: Record<string, unknown> = {}
+      if (pitchTouched && pitchScope === 'date') pitchCols.changed_for_date = true
+      if (futurePlaceId !== undefined) pitchCols.truck_place_id = futurePlaceId
+      if (curRow.website_time && timesMoved) pitchCols.website_time = null
+      const { data, error } = await supabase.from('truck_events').update({ venue_name, town: town ?? null, postcode: postcode ?? null, address, event_date, start_time, end_time, notes, latitude: latitude ?? null, longitude: longitude ?? null, van_id: van_id ?? null, updated_at: new Date().toISOString(), ...pitchCols }).eq('id', id).eq('truck_id', targetTruckId).select().single()
       if (error) return NextResponse.json({ error: error.message }, { status: 400 })
-      savedEvent = data
+      savedEvent = pitchNotice ? { ...data, pitch_notice: pitchNotice } : data
 
       /* ══ 🔴 THE PRIVATE TICK ON AN EDIT — BOTH DIRECTIONS (20261014) ════════════════════════════
        * ⛔ ONLY WHEN THE CLIENT ACTUALLY SENT THE KEY. `body.is_private === undefined` means "this
@@ -1311,6 +1380,17 @@ export async function POST(req: NextRequest) {
       // LIVE-TIME GATE (create): manual events auto-confirm (go live immediately) → both times required.
       if (!hasValidEventTimes(start_time, end_time)) {
         return await refuse('event_needs_times', 400)
+      }
+      // repeat-events: a private event off the truck's plan is refused BEFORE anything else is checked or written (the plan's
+      // answer, as before; the same gate below stays for the tick's own path).
+      if (body.is_private === true) {
+        const refused = await gateFeature('private_events')
+        if (refused) return refused
+      }
+      // repeat-events: THE SAME-VAN CLASH (Q1 = B) — Add event, Copy and the importer all arrive here. Blocked, no "anyway".
+      {
+        const check = await findVanClashes(supabase, targetTruckId, [{ event_date: String(event_date), start_time: start_time ?? null, end_time: end_time ?? null, van_id: van_id ?? null, status: 'confirmed' }])
+        if (check.hits.length) return await refuseClash(check)
       }
       /* ══ events-create-2 (17 November 2026): THE INSERT LIVES IN lib/events/create-event.ts NOW ═══════════════════════
        * The same statement, the same van auto-assign, order-ready seed and place link, moved so the dashboard's "Create
@@ -1391,6 +1471,86 @@ export async function POST(req: NextRequest) {
     await refreshEventCapacity(supabase, targetTruckId, savedEvent as { van_id?: unknown } | null, event_date, start_time, end_time)
 
     return NextResponse.json({ event: savedEvent })
+  }
+
+  /* ══ repeat-events (22 December 2026): REGULAR PITCHES — lib/regular-pitches/server.ts does the work; these are its doors. Every plan
+   * (spec principle 5): no gate, except a pitch's default event type, which needs the plan's event types as Add event's type does. */
+  if (action === 'list_pitches') {
+    return NextResponse.json({ pitches: await listPitches(supabase, truck.id, await truckToday()) })
+  }
+
+  if (action === 'create_pitch') {
+    const input = pitchInputOf(body)
+    if (!input) return await refuse('pitch_invalid', 400)
+    const type = await pitchTypeOf(body.event_type_id)
+    if (!type.ok) return type.res
+    input.event_type_id = type.id
+    const r = await createPitch(supabase, truck, input, await truckToday())
+    if (!r.ok) return await refusePitch(r.refusal)
+    return NextResponse.json({ pitch: r.pitch, made: r.made })
+  }
+
+  if (action === 'update_pitch') {
+    const pitch = await readPitch(supabase, truck.id, body.pitch_id)
+    if (!pitch) return await refuse('pitch_not_found', 404)
+    const patch: PitchPatch = {}
+    const hm = (t: unknown) => (typeof t === 'string' && /^\d{1,2}:\d{2}/.test(t) ? t.slice(0, 5).padStart(5, '0') : null)
+    if (body.start_time !== undefined || body.end_time !== undefined) {
+      const st = hm(body.start_time), en = hm(body.end_time)
+      if (!st || !en || st === en) return await refuse('pitch_invalid', 400)
+      patch.start_time = st; patch.end_time = en
+    }
+    if (body.van_id !== undefined) patch.van_id = typeof body.van_id === 'string' && body.van_id ? body.van_id : null
+    if (body.venue_name !== undefined) {
+      const name = typeof body.venue_name === 'string' ? body.venue_name.trim() : ''
+      if (!name) return await refuse('pitch_invalid', 400)
+      const s = (v: unknown, n: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : null)
+      const picked = typeof body.truck_place_id === 'string' && body.truck_place_id ? body.truck_place_id : null
+      const n = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null)
+      patch.place = {
+        truck_place_id: await resolveEventPlaceId(supabase, truck.id, picked, name, body.town),
+        venue_name: name.slice(0, 200), town: s(body.town, 120), postcode: s(body.postcode, 20), address: s(body.address, 300),
+        region: s(body.region, 60) ?? pitch.region, suburb: s(body.suburb, 120) ?? pitch.suburb, latitude: n(body.latitude), longitude: n(body.longitude),
+      }
+    }
+    if (body.event_type_id !== undefined) {
+      const type = await pitchTypeOf(body.event_type_id)
+      if (!type.ok) return type.res
+      patch.event_type_id = type.id
+    }
+    if (body.deal_bundle_ids !== undefined) patch.deal_bundle_ids = Array.isArray(body.deal_bundle_ids) ? body.deal_bundle_ids.filter((x: unknown) => typeof x === 'string') : null
+    if (body.collection_interval_mins !== undefined) {
+      const ci = body.collection_interval_mins == null || body.collection_interval_mins === '' ? null : Number(body.collection_interval_mins)
+      if (ci != null && ![5, 10, 15, 20, 30, 45, 60].includes(ci)) return await refuse('pitch_invalid', 400)
+      patch.collection_interval_mins = ci
+    }
+    if (body.delivery_off !== undefined) patch.delivery_off = body.delivery_off === true
+    if (body.notes !== undefined) patch.notes = typeof body.notes === 'string' && body.notes.trim() ? body.notes.trim().slice(0, 2000) : null
+    const r = await applyFutureChange(supabase, truck, pitch, patch, await truckToday())
+    if (!r.ok) return await refusePitch(r.refusal)
+    return NextResponse.json({ pitch: r.pitch, notice: r.result })
+  }
+
+  if (action === 'stop_pitch') {
+    const pitch = await readPitch(supabase, truck.id, body.pitch_id)
+    if (!pitch) return await refuse('pitch_not_found', 404)
+    if (!isYmd(body.last_date)) return await refuse('pitch_invalid', 400)
+    return NextResponse.json(await stopFutureDates(supabase, truck, pitch, body.last_date, await truckToday()))
+  }
+
+  if (action === 'add_pitch_date_back') {
+    const pitch = await readPitch(supabase, truck.id, body.pitch_id)
+    if (!pitch) return await refuse('pitch_not_found', 404)
+    const r = await addDateBack(supabase, truck, pitch, String(body.date ?? ''), await truckToday())
+    if (!r.ok) return await refusePitch(r.refusal)
+    return NextResponse.json({ ok: true, event_id: r.eventId })
+  }
+
+  // The scraper's flag (repeat-events): "Your website shows 17:00 – 20:00 for this date" — dismissed by the operator.
+  if (action === 'dismiss_website_time') {
+    const { error } = await supabase.from('truck_events').update({ website_time: null }).eq('id', String(body.id ?? '')).eq('truck_id', truck.id)
+    if (error) return NextResponse.json({ error: error.message }, { status: 400 })
+    return NextResponse.json({ ok: true })
   }
 
   if (action === 'update_event_deal') {

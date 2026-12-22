@@ -235,5 +235,16 @@
   "cost_invalid": "Inserisci un costo pari o superiore a 0, oppure lascia vuoto il campo.",
   "event_cannot_start": "{status, select, unconfirmed {Impossibile avviare questo evento (non approvato).} open {Impossibile avviare questo evento (già avviato).} cancelled {Impossibile avviare questo evento (annullato).} other {Impossibile avviare questo evento ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Impossibile terminare questo evento (non approvato).} confirmed {Impossibile terminare questo evento (non avviato).} closed {Impossibile terminare questo evento (già terminato).} cancelled {Impossibile terminare questo evento (annullato).} other {Impossibile terminare questo evento ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Questo evento non ha più bisogno di approvazione (già approvato).} open {Questo evento non ha più bisogno di approvazione (già avviato).} closed {Questo evento non ha più bisogno di approvazione (già terminato).} cancelled {Questo evento non ha più bisogno di approvazione (annullato).} other {Questo evento non ha più bisogno di approvazione ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Questo evento non ha più bisogno di approvazione (già approvato).} open {Questo evento non ha più bisogno di approvazione (già avviato).} closed {Questo evento non ha più bisogno di approvazione (già terminato).} cancelled {Questo evento non ha più bisogno di approvazione (annullato).} other {Questo evento non ha più bisogno di approvazione ({status}).}}",
+  "van_clash": "{van} ha già un evento il {date} dalle {start} alle {end}.",
+  "van_clash_more": "{van} ha già un evento il {date} dalle {start} alle {end} (e {count, plural, one {# altra data} other {altre # date}}).",
+  "van_clash_unnamed": "Il tuo food truck ha già un evento il {date} dalle {start} alle {end}.",
+  "van_clash_unnamed_more": "Il tuo food truck ha già un evento il {date} dalle {start} alle {end} (e {count, plural, one {# altra data} other {altre # date}}).",
+  "pitch_invalid": "Controlla la postazione fissa: il posto, gli orari, i giorni e le date.",
+  "pitch_no_dates": "Con queste scelte non risulta nessuna data. Controlla i giorni e la data di fine.",
+  "pitch_past_date": "La data d’inizio non può essere nel passato.",
+  "pitch_not_found": "Postazione fissa non trovata. Ricarica la pagina.",
+  "pitch_date_not_skipped": "Quella data non è tra le date saltate di questa postazione fissa.",
+  "pitch_date_past": "Quella data è già passata.",
+  "pitch_date_after_end": "Quella data è dopo l’ultima data di questa postazione fissa."
 }

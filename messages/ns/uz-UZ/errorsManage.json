@@ -235,5 +235,16 @@
   "cost_invalid": "0 yoki undan katta xarajatni kiriting yoki maydonni boʻsh qoldiring.",
   "event_cannot_start": "{status, select, unconfirmed {Tadbirni boshlab bo‘lmaydi (tasdiqlanmagan).} open {Tadbirni boshlab bo‘lmaydi (allaqachon boshlangan).} cancelled {Tadbirni boshlab bo‘lmaydi (bekor qilingan).} other {Tadbirni boshlab bo‘lmaydi ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Tadbirni tugatib bo‘lmaydi (tasdiqlanmagan).} confirmed {Tadbirni tugatib bo‘lmaydi (boshlanmagan).} closed {Tadbirni tugatib bo‘lmaydi (allaqachon tugagan).} cancelled {Tadbirni tugatib bo‘lmaydi (bekor qilingan).} other {Tadbirni tugatib bo‘lmaydi ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Bu tadbirga endi tasdiq kerak emas (allaqachon tasdiqlangan).} open {Bu tadbirga endi tasdiq kerak emas (allaqachon boshlangan).} closed {Bu tadbirga endi tasdiq kerak emas (allaqachon tugagan).} cancelled {Bu tadbirga endi tasdiq kerak emas (bekor qilingan).} other {Bu tadbirga endi tasdiq kerak emas ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Bu tadbirga endi tasdiq kerak emas (allaqachon tasdiqlangan).} open {Bu tadbirga endi tasdiq kerak emas (allaqachon boshlangan).} closed {Bu tadbirga endi tasdiq kerak emas (allaqachon tugagan).} cancelled {Bu tadbirga endi tasdiq kerak emas (bekor qilingan).} other {Bu tadbirga endi tasdiq kerak emas ({status}).}}",
+  "van_clash": "{van} furgonida {date} kuni {start} dan {end} gacha tadbir bor.",
+  "van_clash_more": "{van} furgonida {date} kuni {start} dan {end} gacha tadbir bor (va yana {count, plural, one {# ta sana} other {# ta sana}}).",
+  "van_clash_unnamed": "Furgoningizda {date} kuni {start} dan {end} gacha tadbir bor.",
+  "van_clash_unnamed_more": "Furgoningizda {date} kuni {start} dan {end} gacha tadbir bor (va yana {count, plural, one {# ta sana} other {# ta sana}}).",
+  "pitch_invalid": "Doimiy joyni tekshiring: joy, vaqt, kunlar va sanalar.",
+  "pitch_no_dates": "Bu tanlovlar boʻyicha birorta ham sana chiqmaydi. Kunlar va tugash sanasini tekshiring.",
+  "pitch_past_date": "Birinchi sana oʻtgan kun boʻlishi mumkin emas.",
+  "pitch_not_found": "Bu doimiy joy topilmadi. Sahifani qayta yuklang.",
+  "pitch_date_not_skipped": "Bu sana ushbu doimiy joyning oʻtkazib yuborilgan sanalari orasida yoʻq.",
+  "pitch_date_past": "Bu sana oʻtib ketgan.",
+  "pitch_date_after_end": "Bu sana ushbu doimiy joyning oxirgi sanasidan keyin."
 }

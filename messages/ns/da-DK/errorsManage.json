@@ -235,5 +235,16 @@
   "cost_invalid": "Angiv en kostpris på 0 eller mere, eller lad feltet stå tomt.",
   "event_cannot_start": "{status, select, unconfirmed {Arrangementet kan ikke startes (ikke godkendt).} open {Arrangementet kan ikke startes (allerede startet).} cancelled {Arrangementet kan ikke startes (aflyst).} other {Arrangementet kan ikke startes ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Arrangementet kan ikke afsluttes (ikke godkendt).} confirmed {Arrangementet kan ikke afsluttes (ikke startet).} closed {Arrangementet kan ikke afsluttes (allerede slut).} cancelled {Arrangementet kan ikke afsluttes (aflyst).} other {Arrangementet kan ikke afsluttes ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Arrangementet skal ikke længere godkendes (allerede godkendt).} open {Arrangementet skal ikke længere godkendes (allerede startet).} closed {Arrangementet skal ikke længere godkendes (allerede slut).} cancelled {Arrangementet skal ikke længere godkendes (aflyst).} other {Arrangementet skal ikke længere godkendes ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Arrangementet skal ikke længere godkendes (allerede godkendt).} open {Arrangementet skal ikke længere godkendes (allerede startet).} closed {Arrangementet skal ikke længere godkendes (allerede slut).} cancelled {Arrangementet skal ikke længere godkendes (aflyst).} other {Arrangementet skal ikke længere godkendes ({status}).}}",
+  "van_clash": "{van} har allerede et arrangement {date} fra {start} til {end}.",
+  "van_clash_more": "{van} har allerede et arrangement {date} fra {start} til {end} (og på {count, plural, one {# dato mere} other {# datoer mere}}).",
+  "van_clash_unnamed": "Din foodtruck har allerede et arrangement {date} fra {start} til {end}.",
+  "van_clash_unnamed_more": "Din foodtruck har allerede et arrangement {date} fra {start} til {end} (og på {count, plural, one {# dato mere} other {# datoer mere}}).",
+  "pitch_invalid": "Tjek den faste stadeplads: stedet, tiderne, dagene og datoerne.",
+  "pitch_no_dates": "Disse valg giver ingen datoer. Tjek dagene og slutdatoen.",
+  "pitch_past_date": "Den første dato kan ikke ligge i fortiden.",
+  "pitch_not_found": "Den faste stadeplads blev ikke fundet. Genindlæs siden.",
+  "pitch_date_not_skipped": "Den dato er ikke en af denne faste stadeplads’ oversprungne datoer.",
+  "pitch_date_past": "Den dato er allerede passeret.",
+  "pitch_date_after_end": "Den dato ligger efter denne faste stadeplads’ sidste dato."
 }

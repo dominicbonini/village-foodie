@@ -235,5 +235,16 @@
   "cost_invalid": "Introduce un coste de 0 o más, o deja la casilla vacía.",
   "event_cannot_start": "{status, select, unconfirmed {No se puede iniciar este evento (no aprobado).} open {No se puede iniciar este evento (ya iniciado).} cancelled {No se puede iniciar este evento (cancelado).} other {No se puede iniciar este evento ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {No se puede terminar este evento (no aprobado).} confirmed {No se puede terminar este evento (no iniciado).} closed {No se puede terminar este evento (ya terminado).} cancelled {No se puede terminar este evento (cancelado).} other {No se puede terminar este evento ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Este evento ya no necesita aprobación (ya aprobado).} open {Este evento ya no necesita aprobación (ya iniciado).} closed {Este evento ya no necesita aprobación (ya terminado).} cancelled {Este evento ya no necesita aprobación (cancelado).} other {Este evento ya no necesita aprobación ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Este evento ya no necesita aprobación (ya aprobado).} open {Este evento ya no necesita aprobación (ya iniciado).} closed {Este evento ya no necesita aprobación (ya terminado).} cancelled {Este evento ya no necesita aprobación (cancelado).} other {Este evento ya no necesita aprobación ({status}).}}",
+  "van_clash": "{van} ya tiene un evento el {date} de {start} a {end}.",
+  "van_clash_more": "{van} ya tiene un evento el {date} de {start} a {end} (y {count, plural, one {# fecha más} other {# fechas más}}).",
+  "van_clash_unnamed": "Tu food truck ya tiene un evento el {date} de {start} a {end}.",
+  "van_clash_unnamed_more": "Tu food truck ya tiene un evento el {date} de {start} a {end} (y {count, plural, one {# fecha más} other {# fechas más}}).",
+  "pitch_invalid": "Revisa la ubicación habitual: el lugar, el horario, los días y las fechas.",
+  "pitch_no_dates": "Con estas opciones no sale ninguna fecha. Revisa los días y la fecha de fin.",
+  "pitch_past_date": "La fecha de inicio no puede ser pasada.",
+  "pitch_not_found": "No se ha encontrado esa ubicación habitual. Vuelve a cargar la página.",
+  "pitch_date_not_skipped": "Esa fecha no es una de las fechas saltadas de esta ubicación habitual.",
+  "pitch_date_past": "Esa fecha ya ha pasado.",
+  "pitch_date_after_end": "Esa fecha es posterior a la última fecha de esta ubicación habitual."
 }

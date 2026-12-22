@@ -235,5 +235,16 @@
   "cost_invalid": "Įveskite 0 arba didesnę savikainą arba palikite laukelį tuščią.",
   "event_cannot_start": "{status, select, unconfirmed {Renginio pradėti negalima (nepatvirtintas).} open {Renginio pradėti negalima (jau pradėtas).} cancelled {Renginio pradėti negalima (atšauktas).} other {Renginio pradėti negalima ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Renginio baigti negalima (nepatvirtintas).} confirmed {Renginio baigti negalima (nepradėtas).} closed {Renginio baigti negalima (jau baigėsi).} cancelled {Renginio baigti negalima (atšauktas).} other {Renginio baigti negalima ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Šiam renginiui patvirtinimo nebereikia (jau patvirtintas).} open {Šiam renginiui patvirtinimo nebereikia (jau pradėtas).} closed {Šiam renginiui patvirtinimo nebereikia (jau baigėsi).} cancelled {Šiam renginiui patvirtinimo nebereikia (atšauktas).} other {Šiam renginiui patvirtinimo nebereikia ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Šiam renginiui patvirtinimo nebereikia (jau patvirtintas).} open {Šiam renginiui patvirtinimo nebereikia (jau pradėtas).} closed {Šiam renginiui patvirtinimo nebereikia (jau baigėsi).} cancelled {Šiam renginiui patvirtinimo nebereikia (atšauktas).} other {Šiam renginiui patvirtinimo nebereikia ({status}).}}",
+  "van_clash": "{van} jau užimtas: renginys {date} nuo {start} iki {end}.",
+  "van_clash_more": "{van} jau užimtas: renginys {date} nuo {start} iki {end} (ir dar {count, plural, one {# datą} few {# datas} many {# datos} other {# datų}}).",
+  "van_clash_unnamed": "Jūsų furgonas jau užimtas: renginys {date} nuo {start} iki {end}.",
+  "van_clash_unnamed_more": "Jūsų furgonas jau užimtas: renginys {date} nuo {start} iki {end} (ir dar {count, plural, one {# datą} few {# datas} many {# datos} other {# datų}}).",
+  "pitch_invalid": "Patikrinkite nuolatinę vietą: vietą, laiką, dienas ir datas.",
+  "pitch_no_dates": "Pagal šiuos pasirinkimus nesusidaro jokių datų. Patikrinkite dienas ir pabaigos datą.",
+  "pitch_past_date": "Pirmoji data negali būti praeityje.",
+  "pitch_not_found": "Ši nuolatinė vieta nerasta. Įkelkite puslapį iš naujo.",
+  "pitch_date_not_skipped": "Ši data nėra tarp šios nuolatinės vietos praleistų datų.",
+  "pitch_date_past": "Ši data jau praėjo.",
+  "pitch_date_after_end": "Ši data yra po šios nuolatinės vietos paskutinės datos."
 }

@@ -235,5 +235,16 @@
   "cost_invalid": "Sláðu inn kostnað sem er 0 eða meira, eða skildu reitinn eftir auðan.",
   "event_cannot_start": "{status, select, unconfirmed {Ekki er hægt að hefja viðburðinn (ekki samþykktur).} open {Ekki er hægt að hefja viðburðinn (þegar hafinn).} cancelled {Ekki er hægt að hefja viðburðinn (aflýst).} other {Ekki er hægt að hefja viðburðinn ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Ekki er hægt að ljúka viðburðinum (ekki samþykktur).} confirmed {Ekki er hægt að ljúka viðburðinum (ekki hafinn).} closed {Ekki er hægt að ljúka viðburðinum (þegar lokið).} cancelled {Ekki er hægt að ljúka viðburðinum (aflýst).} other {Ekki er hægt að ljúka viðburðinum ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Þessi viðburður þarf ekki lengur samþykki (þegar samþykktur).} open {Þessi viðburður þarf ekki lengur samþykki (þegar hafinn).} closed {Þessi viðburður þarf ekki lengur samþykki (þegar lokið).} cancelled {Þessi viðburður þarf ekki lengur samþykki (aflýst).} other {Þessi viðburður þarf ekki lengur samþykki ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Þessi viðburður þarf ekki lengur samþykki (þegar samþykktur).} open {Þessi viðburður þarf ekki lengur samþykki (þegar hafinn).} closed {Þessi viðburður þarf ekki lengur samþykki (þegar lokið).} cancelled {Þessi viðburður þarf ekki lengur samþykki (aflýst).} other {Þessi viðburður þarf ekki lengur samþykki ({status}).}}",
+  "van_clash": "{van} er þegar með viðburð {date} frá {start} til {end}.",
+  "van_clash_more": "{van} er þegar með viðburð {date} frá {start} til {end} (og á {count, plural, one {# annarri dagsetningu} other {# öðrum dagsetningum}}).",
+  "van_clash_unnamed": "Vagninn þinn er þegar með viðburð {date} frá {start} til {end}.",
+  "van_clash_unnamed_more": "Vagninn þinn er þegar með viðburð {date} frá {start} til {end} (og á {count, plural, one {# annarri dagsetningu} other {# öðrum dagsetningum}}).",
+  "pitch_invalid": "Athugaðu fasta sölustaðinn: staðinn, tímana, dagana og dagsetningarnar.",
+  "pitch_no_dates": "Þetta val gefur engar dagsetningar. Athugaðu dagana og lokadagsetninguna.",
+  "pitch_past_date": "Fyrsta dagsetningin má ekki vera liðin.",
+  "pitch_not_found": "Þessi fasti sölustaður fannst ekki. Endurhlaðaðu síðunni.",
+  "pitch_date_not_skipped": "Þessi dagsetning er ekki ein af slepptum dagsetningum þessa fasta sölustaðar.",
+  "pitch_date_past": "Þessi dagsetning er liðin.",
+  "pitch_date_after_end": "Þessi dagsetning er eftir síðustu dagsetningu þessa fasta sölustaðar."
 }

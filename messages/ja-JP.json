@@ -3564,7 +3564,18 @@
     "cost_invalid": "0以上の原価を入力するか、空欄のままにしてください。",
     "event_cannot_start": "{status, select, unconfirmed {この出店を開始できません（未承認）。} open {この出店を開始できません（開始済み）。} cancelled {この出店を開始できません（キャンセル済み）。} other {この出店を開始できません（{status}）。}}",
     "event_cannot_finish": "{status, select, unconfirmed {この出店を終了できません（未承認）。} confirmed {この出店を終了できません（未開始）。} closed {この出店を終了できません（終了済み）。} cancelled {この出店を終了できません（キャンセル済み）。} other {この出店を終了できません（{status}）。}}",
-    "event_cannot_dismiss": "{status, select, confirmed {この出店はもう承認不要です（承認済み）。} open {この出店はもう承認不要です（開始済み）。} closed {この出店はもう承認不要です（終了済み）。} cancelled {この出店はもう承認不要です（キャンセル済み）。} other {この出店はもう承認不要です（{status}）。}}"
+    "event_cannot_dismiss": "{status, select, confirmed {この出店はもう承認不要です（承認済み）。} open {この出店はもう承認不要です（開始済み）。} closed {この出店はもう承認不要です（終了済み）。} cancelled {この出店はもう承認不要です（キャンセル済み）。} other {この出店はもう承認不要です（{status}）。}}",
+    "van_clash": "{van}には、{date}の{start}〜{end}にすでに出店があります。",
+    "van_clash_more": "{van}には、{date}の{start}〜{end}にすでに出店があります（ほか{count, plural, other {#日}}）。",
+    "van_clash_unnamed": "お使いの車両には、{date}の{start}〜{end}にすでに出店があります。",
+    "van_clash_unnamed_more": "お使いの車両には、{date}の{start}〜{end}にすでに出店があります（ほか{count, plural, other {#日}}）。",
+    "pitch_invalid": "定期出店の内容（場所、時間、曜日、日付）を確認してください。",
+    "pitch_no_dates": "この設定では日程が1つもできません。曜日と終了日を確認してください。",
+    "pitch_past_date": "最初の日付に過去の日付は指定できません。",
+    "pitch_not_found": "その定期出店が見つかりませんでした。ページを再読み込みしてください。",
+    "pitch_date_not_skipped": "その日付は、この定期出店のスキップした日付ではありません。",
+    "pitch_date_past": "その日付はすでに過ぎています。",
+    "pitch_date_after_end": "その日付は、この定期出店の最終日より後です。"
   },
   "tradeArea": {
     "country_missing": "キッチンカーの拠点がある国を選んでください。",
@@ -8270,6 +8281,120 @@
         "terminal": "店頭での支払いには今お使いのカード決済端末をそのまま。HatchGrabはPOSレジではありません"
       },
       "cta": "メニューの写真をアップロードすれば、60秒以内にキッチン画面をご覧いただけます。"
+    }
+  },
+  "regularPitches": {
+    "pill": "定期出店（{count}）",
+    "pillPlain": "定期出店",
+    "repeat": {
+      "switch": "この出店を繰り返す",
+      "helper": "定期出店にします：選んだ曜日に、同じ場所・同じ時間で出店します",
+      "repeatLabel": "繰り返し",
+      "every1": "毎週",
+      "everyN": "{n}週間ごと",
+      "monthly": "毎月1回、{nth, select, first {第1} second {第2} third {第3} fourth {第4} other {最終}}{day}",
+      "pickDateFirst": "毎月1回繰り返すには、先に上で最初の日付を選んでください。",
+      "daysLabel": "曜日",
+      "hoursHelper": "曜日によって時間が違いますか？定期出店をもう1つ追加してください。",
+      "untilLabel": "繰り返しの終了",
+      "untilDate": "日付を指定",
+      "noEnd": "終了日なし",
+      "noEndHelper": "終了日がない場合、新しい日程が自動で追加され続けます。",
+      "addSkip": "+ スキップする日付を追加",
+      "skipPick": "スキップする日付を選択",
+      "removeSkip": "{date}をスキップする日付から外す",
+      "skippedLabel": "スキップする日付",
+      "previewCount": "{summary} · {count, plural, other {#回}}",
+      "anyDate": "どの日程も、あとから個別に変更・中止できます。",
+      "noDates": "最初の日付と終了日の間に該当する日付がありません。",
+      "box": "各日程の初期設定",
+      "boxAbove": "上で選んだ出店タイプ、お客様へのメモ、デリバリーもすべての日程に使われます。",
+      "deals": "セット",
+      "noDeals": "セットはまだありません。",
+      "spacing": "受け取り時間の間隔",
+      "spacingUsual": "車両の設定どおり",
+      "spacingMins": "{n}分ごと",
+      "add": "定期出店を追加",
+      "adding": "追加中…",
+      "added": "定期出店を追加しました · {count, plural, other {#回}}",
+      "skipClashes": "{count, plural, =1 {この日付をスキップ} other {この#日をスキップ}}"
+    },
+    "tag": {
+      "weekly": "定期出店 · {days}",
+      "everyN": "定期出店 · {n}週間ごと · {days}",
+      "monthly": "定期出店 · 毎月{nth, select, first {第1} second {第2} third {第3} fourth {第4} other {最終}}{day}曜"
+    },
+    "summary": {
+      "weekly": "毎週{days}",
+      "everyN": "{n}週間ごとの{days}",
+      "monthly": "毎月{nth, select, first {第1} second {第2} third {第3} fourth {第4} other {最終}}{day}"
+    },
+    "list": {
+      "changed": "この日付のみ変更済み",
+      "showLater": "以降の日程を表示",
+      "showLaterCount": "以降の日程を表示（{count}）",
+      "hideLater": "以降の日程を隠す",
+      "websiteTime": "Webサイトでは、この日付は{time}と表示されています。",
+      "dismiss": "閉じる"
+    },
+    "panel": {
+      "title": "定期出店",
+      "intro": "毎週または毎月、同じ曜日に出店する場所です。各日程は通常の出店なので、個別に変更・中止できます。",
+      "empty": "定期出店はまだありません。出店を追加するときに「この出店を繰り返す」をオンにしてください。",
+      "until": "{date}まで",
+      "noEnd": "終了日なし",
+      "ended": "{date}に終了",
+      "next": "次回：{date} {time}",
+      "noNext": "今後の日程はありません",
+      "standard": "標準",
+      "editFuture": "今後の日程を編集",
+      "stopFuture": "今後の日程を終了",
+      "skipped": "スキップした日付（{count}）",
+      "addBack": "この日付を戻す",
+      "addedBack": "{date}を戻しました"
+    },
+    "edit": {
+      "title": "今後の日程を編集",
+      "intro": "変更は明日以降の日程に適用されます。注文がある日程、今日の日程、個別に変更した日程はそのまま残ります。",
+      "start": "開始時間",
+      "end": "終了時間",
+      "van": "車両",
+      "venue": "会場名",
+      "type": "出店タイプ",
+      "delivery": "デリバリー",
+      "notes": "お客様へのメモ",
+      "cancel": "キャンセル",
+      "save": "今後の日程を保存",
+      "saving": "保存中…"
+    },
+    "scope": {
+      "title": "どの日程を変更しますか？",
+      "body": "この日付は定期出店（{label}）の一部です。",
+      "onlyThis": "この日付のみ",
+      "onlyThisHelp": "他の日程はそのままです。この日付には「この日付のみ変更済み」と表示されます。",
+      "thisAndFuture": "この日付と今後の日程",
+      "thisAndFutureHelp": "注文がある日程と、個別に変更した日程はそのまま残ります。",
+      "back": "戻る"
+    },
+    "notice": {
+      "title": "今後の日程を更新しました",
+      "updated": "{count, plural, =0 {変更が必要な日程はほかにありませんでした。} other {#件の日程を更新しました。}}",
+      "withOrders": "{count, plural, =1 {この日程には注文があるため、変更せずに残しました：} other {次の日程には注文があるため、変更せずに残しました：}}",
+      "orders": "{date} · {count, plural, other {注文#件}}",
+      "open": "開く",
+      "keptOwn": "{count, plural, other {#件の日程は、個別の変更をそのまま残しました。}}",
+      "close": "完了"
+    },
+    "stop": {
+      "title": "今後の日程を終了",
+      "body": "残す最後の日付を選んでください。それより後の日程は削除されます。",
+      "lastKeep": "残す最後の日付",
+      "none": "今日より後は残さない",
+      "ordersStay": "すでに注文がある日程は残ります。",
+      "confirm": "今後の日程を終了",
+      "stopping": "終了中…",
+      "done": "{count, plural, =0 {削除された日程はありません。} other {#件の日程を削除しました。}}",
+      "kept": "{date}には{count, plural, other {注文が#件}}あるため、残します。出店しない場合は、この日程を個別に中止してください。お客様には通知されます。"
     }
   }
 }

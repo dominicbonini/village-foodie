@@ -285,7 +285,19 @@ export async function GET(req: NextRequest) {
   // the leak the audit flagged). order_link_vf/order_link_hg drive the per-site Order CTA in the listing.
   let mappedOperatorEvents: any[] = []
   try {
-    const opResult = await supabase
+    /* ══ repeat-events (22 December 2026, Dominic Q2 = A): THE TRUCK FILTERS ARE IN THE QUERY, AND THE CAP IS PER TRUCK ═══════════
+     * This read took every truck's confirmed future events in date order, cut them at the database's 1,000 rows and then at 200 ACROSS
+     * ALL TRUCKS — before the active / hidden / country / site filters below. With regular pitches (12 weeks of dates each) the first
+     * 200 rows platform-wide would have won, and later dates, then whole trucks, would have dropped off the map, the listing, the
+     * venue pages and the truck pages (docs/repeat-events-report.md §2 Q2). Now:
+     *   • the query reads only trucks that can appear here — active, not excluded, shown on this site, and (Village Foodie) in its
+     *     country — through an inner join, so a hidden or test truck takes no places;
+     *   • it is read in pages of 1,000 (up to OPERATOR_PAGES), so the database's row cap cannot cut a truck off;
+     *   • each truck keeps its next OPERATOR_PER_TRUCK dates (after the "upcoming" filter), so every truck keeps its next dates.
+     * ⚠️ THE FILTERS BELOW STAY, UNCHANGED — the query narrowing is an addition, never a replacement; the payload's shape (every key
+     * of every row) is unchanged. */
+    const OPERATOR_PER_TRUCK = 100, OPERATOR_PAGES = 10, PAGE = 1000
+    const opQuery = (from: number) => supabase
       .from('truck_events')
       .select(`
         id,
@@ -299,7 +311,7 @@ export async function GET(req: NextRequest) {
         longitude,
         notes,
         status,
-        trucks!truck_id (
+        trucks!truck_id!inner (
           id,
           name,
           cuisine_type,
@@ -323,15 +335,34 @@ export async function GET(req: NextRequest) {
       // From two days before the UTC date — every zone's yesterday — so an overnight event from the truck's yesterday is
       // read; `upcomingOperatorRows` below keeps exactly the old set plus the ones still running (lib/event-window.ts).
       .gte('event_date', addDaysYmd(today, -2))
+      .eq('trucks.active', true)
+      .or('excluded.is.null,excluded.eq.false', { referencedTable: 'trucks' })
+      .eq(`trucks.${showCol}`, true)
+      .match(isHG ? {} : { 'trucks.country': VILLAGE_FOODIE_COUNTRY })
       .order('event_date', { ascending: true })
       .order('start_time', { ascending: true })
+      .order('id', { ascending: true })
+      .range(from, from + PAGE - 1)
+    const opResult: { data: any[] | null; error: { message: string } | null } = { data: [], error: null }
+    for (let page = 0; page < OPERATOR_PAGES; page++) {
+      const r = await opQuery(page * PAGE)
+      if (r.error) { opResult.error = r.error; break }
+      opResult.data!.push(...(r.data ?? []))
+      if (!r.data || r.data.length < PAGE) break
+    }
 
     if (opResult.error) {
       console.error('[Discovery] Operator events query failed:', opResult.error.message)
     } else {
-      // 🔴 THE LIMIT (200) AFTER THE FILTER, NEVER IN THE QUERY (lib/event-window.ts "UPCOMING"): yesterday's rows must
-      // not take places in it.
-      const opRows = (await upcomingOperatorRows(opResult.data || [], today)).slice(0, 200)
+      // 🔴 THE LIMIT AFTER THE FILTER, NEVER IN THE QUERY (lib/event-window.ts "UPCOMING"): yesterday's rows must not take places
+      // in it. repeat-events (Q2 = A): PER TRUCK — each truck's next OPERATOR_PER_TRUCK dates (the rows are in date order).
+      const perTruck = new Map<string, number>()
+      const opRows = (await upcomingOperatorRows(opResult.data || [], today)).filter((e: any) => {
+        const k = String(e.trucks?.id ?? '')
+        const n = (perTruck.get(k) ?? 0) + 1
+        perTruck.set(k, n)
+        return n <= OPERATOR_PER_TRUCK
+      })
       // READ-THROUGH (Option D): fetch each operator truck's LINKED discovery_trucks row once (keyed by
       // hatchgrab_truck_id) so the mapping below can fill profile gaps (photo/logo/cuisine/contact) from the
       // truck's own discovery record. NOTHING is copied/moved — the discovery row stays source-of-truth, so a

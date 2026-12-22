@@ -11,6 +11,7 @@ import { normalizeVenue, venuesFuzzyMatch } from '@/lib/venue-signature'
 import { findVenue, normName, type VenueRow } from '@/lib/venue-matcher'
 import { admitDiscoveryEvents, type TruckRow } from '@/lib/discovery-gate'
 import { getVanOrderReadyDefault } from '@/lib/van-utils'
+import { pitchSkipsDate, websiteTimeFlag } from '@/lib/regular-pitches/scraper'   // repeat-events: the scraper's two pitch rules
 /* 🔴 PRIVATE EVENTS (20261014): the ONE place the "is it private?" decision lives. */
 import { scrapedPrivacyFields } from '@/lib/private-events/write'
 // Phase 2D-2: the batch's country, and the rule that nothing is matched, bridged or emailed across countries.
@@ -147,6 +148,7 @@ export async function POST(req: NextRequest) {
   // new events start matching the Settings default). One van lookup per truck, not per row.
   const orderReadyDefaultCache = new Map<string, boolean | null>()
 
+  const pitchSkipsByTruck = new Map<string, { venue_name: string; skip_dates: string[] | null }[]>()   // repeat-events
   for (const row of rows) {
     if (!row.truck_name) continue
 
@@ -194,6 +196,21 @@ export async function POST(req: NextRequest) {
     )
     if (isSuppressed) continue
 
+    /* ══ repeat-events (22 December 2026): A REGULAR PITCH'S SKIPPED DATE IS NEVER QUEUED AGAIN (spec "Clashes and duplicates"). The
+     * operator skipped it (or cancelled it — a cancel records the date as skipped) at this place; the website still listing it changes
+     * nothing. A cancelled date's own row also stops it below, as for every cancelled event. */
+    {
+      // Read once per truck per request (a truck has a handful of pitches); pitchSkipsDate checks the date itself.
+      let pitchSkips = pitchSkipsByTruck.get(truckId)
+      if (!pitchSkips) {
+        const { data } = await supabase.from('regular_pitches').select('venue_name, skip_dates').eq('truck_id', truckId)
+        pitchSkips = (data ?? []) as { venue_name: string; skip_dates: string[] | null }[]
+        pitchSkipsByTruck.set(truckId, pitchSkips)
+      }
+      if (pitchSkipsDate(pitchSkips, row.event_date!, incomingVenue,
+        (a, b) => venueNameDedupMatch(a, b) || venuesFuzzyMatch(a, b))) continue
+    }
+
     // Dedup (Stage 2): fetch this truck's events on this date (date is exact-equality — so the same venue
     // on a DIFFERENT date is never a dupe; recurring events stay distinct by construction), then decide
     // "already exists" by TWO complementary rules:
@@ -209,14 +226,24 @@ export async function POST(req: NextRequest) {
     // to venue_name for legacy rows with no signature).
     const { data: sameDay } = await supabase
       .from('truck_events')
-      .select('id, venue_name, scraped_signature, venue_id')
+      .select('id, venue_name, scraped_signature, venue_id, status, start_time, end_time, website_time')
       .eq('truck_id', truckId)
       .eq('event_date', row.event_date!)
-    const isDup = (sameDay || []).some(r => {
+    const dup = (sameDay || []).find(r => {
       if (incomingVenueId && r.venue_id && r.venue_id === incomingVenueId) return true   // PRIMARY: venue_id
       return venueNameDedupMatch(normalizeVenue(r.scraped_signature || r.venue_name || ''), incomingVenue)
     })
-    if (isDup) continue
+    if (dup) {
+      /* repeat-events: THE SAME PLACE AND DATE AT A DIFFERENT TIME IS FLAGGED, never ignored and never written over (spec). The existing
+       * event — a regular pitch's date or any other — keeps every field; only `website_time` records what the website shows, and the
+       * event card says so until the operator changes the times or dismisses it. */
+      const flag = websiteTimeFlag(dup as { status: string; start_time: string | null; end_time: string | null; website_time: string | null }, row.start_time ?? null, row.end_time ?? null)
+      if (flag !== undefined) {
+        const { error: flagErr } = await supabase.from('truck_events').update({ website_time: flag }).eq('id', dup.id).eq('truck_id', truckId)
+        if (flagErr) console.warn('[inbound-schedule] website time not flagged:', flagErr.message)
+      }
+      continue
+    }
 
     // Reuse the single venue match resolved once per row above (coords + postcode + the anchor/
     // confidence stamps all come from the same VenueMatch — never resolved twice).

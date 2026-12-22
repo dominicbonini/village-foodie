@@ -170,6 +170,10 @@
     {
       "path": "/api/cron/till-close",
       "schedule": "15 * * * *"
+    },
+    {
+      "path": "/api/cron/regular-pitches",
+      "schedule": "20 2 * * *"
     }
   ]
 }

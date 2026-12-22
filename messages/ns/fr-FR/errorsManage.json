@@ -235,5 +235,16 @@
   "cost_invalid": "Saisissez un coût de 0 ou plus, ou laissez la case vide.",
   "event_cannot_start": "{status, select, unconfirmed {Impossible de démarrer cet événement (non approuvé).} open {Impossible de démarrer cet événement (déjà démarré).} cancelled {Impossible de démarrer cet événement (annulé).} other {Impossible de démarrer cet événement ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Impossible de terminer cet événement (non approuvé).} confirmed {Impossible de terminer cet événement (pas démarré).} closed {Impossible de terminer cet événement (déjà terminé).} cancelled {Impossible de terminer cet événement (annulé).} other {Impossible de terminer cet événement ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Cet événement n’attend plus d’approbation (déjà approuvé).} open {Cet événement n’attend plus d’approbation (déjà démarré).} closed {Cet événement n’attend plus d’approbation (déjà terminé).} cancelled {Cet événement n’attend plus d’approbation (annulé).} other {Cet événement n’attend plus d’approbation ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Cet événement n’attend plus d’approbation (déjà approuvé).} open {Cet événement n’attend plus d’approbation (déjà démarré).} closed {Cet événement n’attend plus d’approbation (déjà terminé).} cancelled {Cet événement n’attend plus d’approbation (annulé).} other {Cet événement n’attend plus d’approbation ({status}).}}",
+  "van_clash": "{van} a déjà un événement le {date} de {start} à {end}.",
+  "van_clash_more": "{van} a déjà un événement le {date} de {start} à {end} (et {count, plural, one {# autre date} other {# autres dates}}).",
+  "van_clash_unnamed": "Votre camion a déjà un événement le {date} de {start} à {end}.",
+  "van_clash_unnamed_more": "Votre camion a déjà un événement le {date} de {start} à {end} (et {count, plural, one {# autre date} other {# autres dates}}).",
+  "pitch_invalid": "Vérifiez l’emplacement régulier : le lieu, les horaires, les jours et les dates.",
+  "pitch_no_dates": "Ces choix ne donnent aucune date. Vérifiez les jours et la date de fin.",
+  "pitch_past_date": "La première date ne peut pas être dans le passé.",
+  "pitch_not_found": "Cet emplacement régulier est introuvable. Rechargez la page.",
+  "pitch_date_not_skipped": "Cette date ne fait pas partie des dates sautées de cet emplacement régulier.",
+  "pitch_date_past": "Cette date est passée.",
+  "pitch_date_after_end": "Cette date est postérieure à la dernière date de cet emplacement régulier."
 }

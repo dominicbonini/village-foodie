@@ -3564,7 +3564,18 @@
     "cost_invalid": "Introduce un coste de 0 o más, o deja la casilla vacía.",
     "event_cannot_start": "{status, select, unconfirmed {No se puede iniciar este evento (no aprobado).} open {No se puede iniciar este evento (ya iniciado).} cancelled {No se puede iniciar este evento (cancelado).} other {No se puede iniciar este evento ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {No se puede terminar este evento (no aprobado).} confirmed {No se puede terminar este evento (no iniciado).} closed {No se puede terminar este evento (ya terminado).} cancelled {No se puede terminar este evento (cancelado).} other {No se puede terminar este evento ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Este evento ya no necesita aprobación (ya aprobado).} open {Este evento ya no necesita aprobación (ya iniciado).} closed {Este evento ya no necesita aprobación (ya terminado).} cancelled {Este evento ya no necesita aprobación (cancelado).} other {Este evento ya no necesita aprobación ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Este evento ya no necesita aprobación (ya aprobado).} open {Este evento ya no necesita aprobación (ya iniciado).} closed {Este evento ya no necesita aprobación (ya terminado).} cancelled {Este evento ya no necesita aprobación (cancelado).} other {Este evento ya no necesita aprobación ({status}).}}",
+    "van_clash": "{van} ya tiene un evento el {date} de {start} a {end}.",
+    "van_clash_more": "{van} ya tiene un evento el {date} de {start} a {end} (y {count, plural, one {# fecha más} other {# fechas más}}).",
+    "van_clash_unnamed": "Tu food truck ya tiene un evento el {date} de {start} a {end}.",
+    "van_clash_unnamed_more": "Tu food truck ya tiene un evento el {date} de {start} a {end} (y {count, plural, one {# fecha más} other {# fechas más}}).",
+    "pitch_invalid": "Revisa la ubicación habitual: el lugar, el horario, los días y las fechas.",
+    "pitch_no_dates": "Con estas opciones no sale ninguna fecha. Revisa los días y la fecha de fin.",
+    "pitch_past_date": "La fecha de inicio no puede ser pasada.",
+    "pitch_not_found": "No se ha encontrado esa ubicación habitual. Vuelve a cargar la página.",
+    "pitch_date_not_skipped": "Esa fecha no es una de las fechas saltadas de esta ubicación habitual.",
+    "pitch_date_past": "Esa fecha ya ha pasado.",
+    "pitch_date_after_end": "Esa fecha es posterior a la última fecha de esta ubicación habitual."
   },
   "tradeArea": {
     "country_missing": "Elige el país donde tiene su base tu food truck.",
@@ -8270,6 +8281,120 @@
         "terminal": "Sigue usando tu datáfono para cobrar en ventanilla: HatchGrab no es un TPV"
       },
       "cta": "Sube una foto de tu carta y mira tu pantalla de cocina en menos de 60 segundos."
+    }
+  },
+  "regularPitches": {
+    "pill": "Ubicaciones habituales ({count})",
+    "pillPlain": "Ubicaciones habituales",
+    "repeat": {
+      "switch": "Repetir este evento",
+      "helper": "Conviértelo en una ubicación habitual: mismo lugar y mismo horario los días que elijas",
+      "repeatLabel": "Repetir",
+      "every1": "Cada semana",
+      "everyN": "Cada {n} semanas",
+      "monthly": "Una vez al mes, el {nth, select, first {primer} second {segundo} third {tercer} fourth {cuarto} other {último}} {day}",
+      "pickDateFirst": "Elige primero la fecha de inicio arriba para repetir una vez al mes.",
+      "daysLabel": "Días",
+      "hoursHelper": "¿Horarios distintos según el día? Añade una segunda ubicación habitual.",
+      "untilLabel": "Repetir hasta",
+      "untilDate": "Una fecha",
+      "noEnd": "Sin fecha de fin",
+      "noEndHelper": "Sin fecha de fin, se siguen añadiendo fechas nuevas automáticamente.",
+      "addSkip": "+ Añadir fechas que saltar",
+      "skipPick": "Elige una fecha que saltar",
+      "removeSkip": "Quitar {date} de las fechas que saltar",
+      "skippedLabel": "Fechas que saltar",
+      "previewCount": "{summary} · {count, plural, one {# fecha} other {# fechas}}",
+      "anyDate": "Luego puedes cambiar o cancelar cualquier fecha por separado.",
+      "noDates": "No hay ninguna fecha entre la fecha de inicio y la de fin.",
+      "box": "Cada fecha empieza con estos ajustes",
+      "boxAbove": "El tipo de evento, las notas para los clientes y el reparto a domicilio elegidos arriba también se usan en cada fecha.",
+      "deals": "Menús",
+      "noDeals": "Aún no tienes menús.",
+      "spacing": "Intervalo entre horas de recogida",
+      "spacingUsual": "Como en el food truck",
+      "spacingMins": "Cada {n} minutos",
+      "add": "Añadir ubicación habitual",
+      "adding": "Añadiendo…",
+      "added": "Ubicación habitual añadida · {count, plural, one {# fecha} other {# fechas}}",
+      "skipClashes": "Saltar {count, plural, one {esta fecha} other {estas # fechas}}"
+    },
+    "tag": {
+      "weekly": "Ubicación habitual · {days}",
+      "everyN": "Ubicación habitual · cada {n} semanas · {days}",
+      "monthly": "Ubicación habitual · {nth, select, first {primer} second {segundo} third {tercer} fourth {cuarto} other {último}} {day}"
+    },
+    "summary": {
+      "weekly": "Cada {days}",
+      "everyN": "Cada {n} semanas: {days}",
+      "monthly": "El {nth, select, first {primer} second {segundo} third {tercer} fourth {cuarto} other {último}} {day} de cada mes"
+    },
+    "list": {
+      "changed": "Cambiado para esta fecha",
+      "showLater": "Ver fechas posteriores",
+      "showLaterCount": "Ver fechas posteriores ({count})",
+      "hideLater": "Ocultar fechas posteriores",
+      "websiteTime": "Tu web muestra {time} para esta fecha.",
+      "dismiss": "Descartar"
+    },
+    "panel": {
+      "title": "Ubicaciones habituales",
+      "intro": "Lugares a los que vas los mismos días cada semana o cada mes. Cada fecha es un evento normal que puedes cambiar o cancelar por separado.",
+      "empty": "Aún no tienes ubicaciones habituales. Activa “Repetir este evento” al añadir un evento.",
+      "until": "Hasta el {date}",
+      "noEnd": "Sin fecha de fin",
+      "ended": "Terminó el {date}",
+      "next": "Próxima: {date}, {time}",
+      "noNext": "No hay fechas próximas",
+      "standard": "Estándar",
+      "editFuture": "Editar fechas futuras",
+      "stopFuture": "Detener fechas futuras",
+      "skipped": "Fechas saltadas ({count})",
+      "addBack": "Recuperar esta fecha",
+      "addedBack": "{date} recuperada"
+    },
+    "edit": {
+      "title": "Editar fechas futuras",
+      "intro": "Los cambios se aplican a las fechas posteriores a hoy. Las fechas con pedidos, la de hoy y las cambiadas por separado se quedan como están.",
+      "start": "Hora de inicio",
+      "end": "Hora de fin",
+      "van": "Food truck",
+      "venue": "Nombre del lugar",
+      "type": "Tipo de evento",
+      "delivery": "A domicilio",
+      "notes": "Notas para los clientes",
+      "cancel": "Cancelar",
+      "save": "Guardar fechas futuras",
+      "saving": "Guardando…"
+    },
+    "scope": {
+      "title": "¿Qué fechas quieres cambiar?",
+      "body": "Esta fecha forma parte de una ubicación habitual ({label}).",
+      "onlyThis": "Solo esta fecha",
+      "onlyThisHelp": "Las demás fechas se quedan como están. Esta fecha se marca como “Cambiado para esta fecha”.",
+      "thisAndFuture": "Esta fecha y las siguientes",
+      "thisAndFutureHelp": "Las fechas con pedidos y las cambiadas por separado se quedan como están.",
+      "back": "Volver"
+    },
+    "notice": {
+      "title": "Fechas futuras actualizadas",
+      "updated": "{count, plural, =0 {No hacía falta cambiar ninguna otra fecha.} one {# fecha actualizada.} other {# fechas actualizadas.}}",
+      "withOrders": "{count, plural, one {Esta fecha tiene pedidos, así que se ha quedado como estaba:} other {Estas fechas tienen pedidos, así que se han quedado como estaban:}}",
+      "orders": "{date} · {count, plural, one {# pedido} other {# pedidos}}",
+      "open": "Abrir",
+      "keptOwn": "{count, plural, one {# fecha ha mantenido sus propios cambios.} other {# fechas han mantenido sus propios cambios.}}",
+      "close": "Listo"
+    },
+    "stop": {
+      "title": "Detener fechas futuras",
+      "body": "Elige la última fecha que quieres mantener. Las fechas posteriores se eliminan.",
+      "lastKeep": "Última fecha que mantener",
+      "none": "Ninguna después de hoy",
+      "ordersStay": "Las fechas que ya tienen pedidos se mantienen.",
+      "confirm": "Detener fechas futuras",
+      "stopping": "Deteniendo…",
+      "done": "{count, plural, =0 {No se ha eliminado ninguna fecha.} one {# fecha eliminada.} other {# fechas eliminadas.}}",
+      "kept": "{date} tiene {count, plural, one {# pedido} other {# pedidos}}, así que se mantiene. Cancélala por separado si no vas a estar. Se avisará a sus clientes."
     }
   }
 }

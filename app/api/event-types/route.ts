@@ -953,7 +953,7 @@ export async function POST(req: NextRequest) {
     /* The event must be this truck's. ⚠️ Checked by a read rather than trusted, because `eventId`
      * arrives from a client. */
     const { data: ev } = await supabase
-      .from('truck_events').select('id').eq('id', eventId).eq('truck_id', truck.id).maybeSingle()
+      .from('truck_events').select('id, regular_pitch_id, event_type_id').eq('id', eventId).eq('truck_id', truck.id).maybeSingle()
     if (!ev) return await refuse('event_not_found', 404)
 
     let typeId: string | null = null
@@ -968,6 +968,10 @@ export async function POST(req: NextRequest) {
      * nothing was copied onto the event, so there is nothing to re-apply and nothing to unwind, and
      * every hand change the truck made on this event is still there and still wins. */
     const patch: Record<string, unknown> = { event_type_id: typeId, updated_at: new Date().toISOString() }
+    /* repeat-events (Q3 = B, Dominic): one date's type changes here, on the dashboard, as before — and a regular pitch's date whose type
+     * changes is "Changed for this date", so "Edit future dates" leaves it alone. */
+    const evRow = ev as { regular_pitch_id?: string | null; event_type_id?: string | null }
+    if (evRow.regular_pitch_id && (evRow.event_type_id ?? null) !== typeId) patch.changed_for_date = true
 
     /* ── "CLEAR MY CHANGES AND USE <TYPE> EXACTLY" (decision 2) ──────────────────────────────────
      * 🔴 IT CLEARS EXACTLY THE COLUMNS A TYPE CAN SET, derived from SERVICE_KEYS so it cannot fall out

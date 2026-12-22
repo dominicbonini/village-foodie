@@ -235,5 +235,16 @@
   "cost_invalid": "Unesite trošak od 0 ili više ili ostavite polje prazno.",
   "event_cannot_start": "{status, select, unconfirmed {Događaj se ne može pokrenuti (nije odobren).} open {Događaj se ne može pokrenuti (već pokrenut).} cancelled {Događaj se ne može pokrenuti (otkazan).} other {Događaj se ne može pokrenuti ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Događaj se ne može završiti (nije odobren).} confirmed {Događaj se ne može završiti (nije pokrenut).} closed {Događaj se ne može završiti (već završen).} cancelled {Događaj se ne može završiti (otkazan).} other {Događaj se ne može završiti ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Ovom događaju više ne treba odobrenje (već odobren).} open {Ovom događaju više ne treba odobrenje (već pokrenut).} closed {Ovom događaju više ne treba odobrenje (već završen).} cancelled {Ovom događaju više ne treba odobrenje (otkazan).} other {Ovom događaju više ne treba odobrenje ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Ovom događaju više ne treba odobrenje (već odobren).} open {Ovom događaju više ne treba odobrenje (već pokrenut).} closed {Ovom događaju više ne treba odobrenje (već završen).} cancelled {Ovom događaju više ne treba odobrenje (otkazan).} other {Ovom događaju više ne treba odobrenje ({status}).}}",
+  "van_clash": "{van} već ima događaj {date} od {start} do {end}.",
+  "van_clash_more": "{van} već ima događaj {date} od {start} do {end} (i još {count, plural, one {# datum} few {# datuma} other {# datuma}}).",
+  "van_clash_unnamed": "Vaš food truck već ima događaj {date} od {start} do {end}.",
+  "van_clash_unnamed_more": "Vaš food truck već ima događaj {date} od {start} do {end} (i još {count, plural, one {# datum} few {# datuma} other {# datuma}}).",
+  "pitch_invalid": "Provjerite stalnu lokaciju: mjesto, vrijeme, dane i datume.",
+  "pitch_no_dates": "Ovim odabirom ne dobiva se nijedan datum. Provjerite dane i završni datum.",
+  "pitch_past_date": "Prvi datum ne može biti u prošlosti.",
+  "pitch_not_found": "Ta stalna lokacija nije pronađena. Ponovno učitajte stranicu.",
+  "pitch_date_not_skipped": "Taj datum nije među preskočenim datumima ove stalne lokacije.",
+  "pitch_date_past": "Taj je datum prošao.",
+  "pitch_date_after_end": "Taj je datum nakon zadnjeg datuma ove stalne lokacije."
 }

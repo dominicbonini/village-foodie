@@ -235,5 +235,16 @@
   "cost_invalid": "請輸入 0 或以上的成本，或者留空。",
   "event_cannot_start": "{status, select, unconfirmed {無法開始此活動（未批准）。} open {無法開始此活動（已開始）。} cancelled {無法開始此活動（已取消）。} other {無法開始此活動（{status}）。}}",
   "event_cannot_finish": "{status, select, unconfirmed {無法結束此活動（未批准）。} confirmed {無法結束此活動（未開始）。} closed {無法結束此活動（已結束）。} cancelled {無法結束此活動（已取消）。} other {無法結束此活動（{status}）。}}",
-  "event_cannot_dismiss": "{status, select, confirmed {此活動已不需要批准（已批准）。} open {此活動已不需要批准（已開始）。} closed {此活動已不需要批准（已結束）。} cancelled {此活動已不需要批准（已取消）。} other {此活動已不需要批准（{status}）。}}"
+  "event_cannot_dismiss": "{status, select, confirmed {此活動已不需要批准（已批准）。} open {此活動已不需要批准（已開始）。} closed {此活動已不需要批准（已結束）。} cancelled {此活動已不需要批准（已取消）。} other {此活動已不需要批准（{status}）。}}",
+  "van_clash": "{van} 在 {date} {start} 至 {end} 已有活動。",
+  "van_clash_more": "{van} 在 {date} {start} 至 {end} 已有活動（另有 {count, plural, other {# 個日期}}）。",
+  "van_clash_unnamed": "你的車輛在 {date} {start} 至 {end} 已有活動。",
+  "van_clash_unnamed_more": "你的車輛在 {date} {start} 至 {end} 已有活動（另有 {count, plural, other {# 個日期}}）。",
+  "pitch_invalid": "請檢查固定出車的地點、時間、星期和日期。",
+  "pitch_no_dates": "這些選擇不會產生任何日期。請檢查星期和結束日期。",
+  "pitch_past_date": "第一個日期不可以是過去的日期。",
+  "pitch_not_found": "找不到這個固定出車，請重新載入頁面。",
+  "pitch_date_not_skipped": "這個日期不是這個固定出車已略過的日期。",
+  "pitch_date_past": "這個日期已經過去。",
+  "pitch_date_after_end": "這個日期在這個固定出車的最後一個日期之後。"
 }

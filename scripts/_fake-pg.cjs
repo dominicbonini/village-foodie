@@ -49,9 +49,19 @@ function makeFakePg(seed = {}, opts = {}) {
     let op = 'select', payload = null, single = null, limitN = null, orderBy = [], range = null
     let conflict = null, ignoreDup = false, wantRows = false
     const str = v => (v == null ? v : String(v))
+    // repeat-events (22 Dec 2026): a filter on an embedded table's column ('trucks.active') reads the row's embedded object, as
+    // PostgREST does; a plain column is read exactly as before.
+    const get = (r, k) => {
+      if (k in r || !k.includes('.')) return r[k]
+      const [head, ...rest] = k.split('.')
+      const o = r[head]
+      return o && typeof o === 'object' ? o[rest.join('.')] : undefined
+    }
     const c = {
       select() { if (op !== 'select') wantRows = true; return c },
-      eq(k, v) { filters.push(r => str(r[k]) === str(v)); return c },
+      eq(k, v) { filters.push(r => str(get(r, k)) === str(v)); return c },
+      match(obj) { for (const [k, v] of Object.entries(obj || {})) c.eq(k, v); return c },
+      contains(k, vs) { const want = (Array.isArray(vs) ? vs : [vs]).map(String); filters.push(r => Array.isArray(get(r, k)) && want.every(w => get(r, k).map(String).includes(w))); return c },
       neq(k, v) { filters.push(r => str(r[k]) !== str(v)); return c },
       in(k, vs) { const s = vs.map(String); filters.push(r => s.includes(String(r[k]))); return c },
       is(k, v) { filters.push(r => (r[k] ?? null) === v); return c },
@@ -61,7 +71,19 @@ function makeFakePg(seed = {}, opts = {}) {
       lte(k, v) { filters.push(r => r[k] != null && String(r[k]) <= String(v)); return c },
       gt(k, v) { filters.push(r => r[k] != null && String(r[k]) > String(v)); return c },
       lt(k, v) { filters.push(r => r[k] != null && String(r[k]) < String(v)); return c },
-      or() { return c },
+      // or('a.is.null,a.eq.false', { referencedTable: 'trucks' }) — the is/eq/neq forms only; anything else stays a no-op, as before.
+      or(expr, o = {}) {
+        const parts = String(expr || '').split(',').map(x => /^([a-z_]+)\.(is|eq|neq)\.(.*)$/.exec(x.trim()))
+        if (!parts.length || parts.some(m => !m)) return c
+        const pre = o.referencedTable || o.foreignTable ? `${o.referencedTable || o.foreignTable}.` : ''
+        const lit = v => (v === 'null' ? null : v === 'true' ? true : v === 'false' ? false : v)
+        filters.push(r => parts.some(([, k, op2, v]) => {
+          const got = get(r, pre + k), want = lit(v)
+          if (op2 === 'is') return (got ?? null) === want
+          return op2 === 'eq' ? str(got) === str(want) : str(got) !== str(want)
+        }))
+        return c
+      },
       order(k, o) { orderBy.push({ k, asc: !o || o.ascending !== false }); return c },
       limit(n) { limitN = n; return c },
       range(a, b) { range = [a, b]; return c },

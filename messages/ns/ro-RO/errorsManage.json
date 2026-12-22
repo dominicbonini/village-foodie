@@ -235,5 +235,16 @@
   "cost_invalid": "Introduceți un cost de 0 sau mai mult ori lăsați câmpul gol.",
   "event_cannot_start": "{status, select, unconfirmed {Evenimentul nu poate fi pornit (neaprobat).} open {Evenimentul nu poate fi pornit (deja pornit).} cancelled {Evenimentul nu poate fi pornit (anulat).} other {Evenimentul nu poate fi pornit ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Evenimentul nu poate fi încheiat (neaprobat).} confirmed {Evenimentul nu poate fi încheiat (nepornit).} closed {Evenimentul nu poate fi încheiat (deja încheiat).} cancelled {Evenimentul nu poate fi încheiat (anulat).} other {Evenimentul nu poate fi încheiat ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Acest eveniment nu mai are nevoie de aprobare (deja aprobat).} open {Acest eveniment nu mai are nevoie de aprobare (deja pornit).} closed {Acest eveniment nu mai are nevoie de aprobare (deja încheiat).} cancelled {Acest eveniment nu mai are nevoie de aprobare (anulat).} other {Acest eveniment nu mai are nevoie de aprobare ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Acest eveniment nu mai are nevoie de aprobare (deja aprobat).} open {Acest eveniment nu mai are nevoie de aprobare (deja pornit).} closed {Acest eveniment nu mai are nevoie de aprobare (deja încheiat).} cancelled {Acest eveniment nu mai are nevoie de aprobare (anulat).} other {Acest eveniment nu mai are nevoie de aprobare ({status}).}}",
+  "van_clash": "{van} are deja un eveniment pe {date}, între {start} și {end}.",
+  "van_clash_more": "{van} are deja un eveniment pe {date}, între {start} și {end} (și {count, plural, one {încă # dată} few {încă # date} other {încă # de date}}).",
+  "van_clash_unnamed": "Food truck-ul dumneavoastră are deja un eveniment pe {date}, între {start} și {end}.",
+  "van_clash_unnamed_more": "Food truck-ul dumneavoastră are deja un eveniment pe {date}, între {start} și {end} (și {count, plural, one {încă # dată} few {încă # date} other {încă # de date}}).",
+  "pitch_invalid": "Verificați locația fixă: locul, orele, zilele și datele.",
+  "pitch_no_dates": "Aceste opțiuni nu dau nicio dată. Verificați zilele și data de final.",
+  "pitch_past_date": "Data de început nu poate fi în trecut.",
+  "pitch_not_found": "Locația fixă nu a fost găsită. Reîncărcați pagina.",
+  "pitch_date_not_skipped": "Data respectivă nu se numără printre datele omise ale acestei locații fixe.",
+  "pitch_date_past": "Data respectivă a trecut.",
+  "pitch_date_after_end": "Data respectivă este după ultima dată a acestei locații fixe."
 }

@@ -3564,7 +3564,18 @@
     "cost_invalid": "Zadajte náklady 0 alebo viac, alebo pole nechajte prázdne.",
     "event_cannot_start": "{status, select, unconfirmed {Túto akciu nemožno spustiť (neschválená).} open {Túto akciu nemožno spustiť (už spustená).} cancelled {Túto akciu nemožno spustiť (zrušená).} other {Túto akciu nemožno spustiť ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Túto akciu nemožno ukončiť (neschválená).} confirmed {Túto akciu nemožno ukončiť (nespustená).} closed {Túto akciu nemožno ukončiť (už skončila).} cancelled {Túto akciu nemožno ukončiť (zrušená).} other {Túto akciu nemožno ukončiť ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Táto akcia už nepotrebuje schválenie (už schválená).} open {Táto akcia už nepotrebuje schválenie (už spustená).} closed {Táto akcia už nepotrebuje schválenie (už skončila).} cancelled {Táto akcia už nepotrebuje schválenie (zrušená).} other {Táto akcia už nepotrebuje schválenie ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Táto akcia už nepotrebuje schválenie (už schválená).} open {Táto akcia už nepotrebuje schválenie (už spustená).} closed {Táto akcia už nepotrebuje schválenie (už skončila).} cancelled {Táto akcia už nepotrebuje schválenie (zrušená).} other {Táto akcia už nepotrebuje schválenie ({status}).}}",
+    "van_clash": "{van} už má akciu {date} od {start} do {end}.",
+    "van_clash_more": "{van} už má akciu {date} od {start} do {end} (a {count, plural, one {# ďalší dátum} few {# ďalšie dátumy} many {# ďalšieho dátumu} other {# ďalších dátumov}}).",
+    "van_clash_unnamed": "Váš food truck už má akciu {date} od {start} do {end}.",
+    "van_clash_unnamed_more": "Váš food truck už má akciu {date} od {start} do {end} (a {count, plural, one {# ďalší dátum} few {# ďalšie dátumy} many {# ďalšieho dátumu} other {# ďalších dátumov}}).",
+    "pitch_invalid": "Skontrolujte pravidelné miesto: miesto, časy, dni a dátumy.",
+    "pitch_no_dates": "Z týchto volieb nevychádzajú žiadne dátumy. Skontrolujte dni a dátum konca.",
+    "pitch_past_date": "Prvý dátum nemôže byť v minulosti.",
+    "pitch_not_found": "Toto pravidelné miesto sa nenašlo. Načítajte stránku znova.",
+    "pitch_date_not_skipped": "Tento dátum nepatrí medzi vynechané dátumy tohto pravidelného miesta.",
+    "pitch_date_past": "Tento dátum už uplynul.",
+    "pitch_date_after_end": "Tento dátum je po poslednom dátume tohto pravidelného miesta."
   },
   "tradeArea": {
     "country_missing": "Vyberte krajinu, v ktorej má váš food truck sídlo.",
@@ -8270,6 +8281,120 @@
         "terminal": "Platby na mieste ďalej prijímajte na svojom platobnom termináli: HatchGrab nie je pokladnica"
       },
       "cta": "Nahrajte fotku svojho jedálneho lístka a za menej ako 60 sekúnd uvidíte svoju kuchynskú obrazovku."
+    }
+  },
+  "regularPitches": {
+    "pill": "Pravidelné miesta ({count})",
+    "pillPlain": "Pravidelné miesta",
+    "repeat": {
+      "switch": "Opakovať túto akciu",
+      "helper": "Urobte z nej pravidelné miesto: rovnaké miesto a časy vo vybrané dni",
+      "repeatLabel": "Opakovať",
+      "every1": "Každý týždeň",
+      "everyN": "{n, plural, one {Každý # týždeň} few {Každé # týždne} many {Každých # týždňa} other {Každých # týždňov}}",
+      "monthly": "Raz mesačne: {nth, select, first {1. {day}} second {2. {day}} third {3. {day}} fourth {4. {day}} other {{day} v poslednom týždni}}",
+      "pickDateFirst": "Ak chcete opakovať raz mesačne, najprv vyberte vyššie prvý dátum.",
+      "daysLabel": "Dni",
+      "hoursHelper": "Iné časy v iné dni? Pridajte druhé pravidelné miesto.",
+      "untilLabel": "Opakovať do",
+      "untilDate": "Určitého dátumu",
+      "noEnd": "Bez dátumu konca",
+      "noEndHelper": "Bez dátumu konca sa nové dátumy pridávajú automaticky.",
+      "addSkip": "+ Pridať dátumy na vynechanie",
+      "skipPick": "Vyberte dátum na vynechanie",
+      "removeSkip": "Odstrániť {date} z dátumov na vynechanie",
+      "skippedLabel": "Dátumy na vynechanie",
+      "previewCount": "{summary} · {count, plural, one {# dátum} few {# dátumy} many {# dátumu} other {# dátumov}}",
+      "anyDate": "Každý dátum môžete neskôr samostatne zmeniť alebo zrušiť.",
+      "noDates": "Medzi prvým dátumom a dátumom konca nevychádza žiadny dátum.",
+      "box": "Každý dátum začína s týmito nastaveniami",
+      "boxAbove": "Typ akcie, poznámky pre zákazníkov a doručenie zvolené vyššie platia aj pre každý dátum.",
+      "deals": "Menu",
+      "noDeals": "Zatiaľ nemáte žiadne menu.",
+      "spacing": "Rozostup časov vyzdvihnutia",
+      "spacingUsual": "Podľa nastavenia food trucku",
+      "spacingMins": "{n, plural, one {Každú # minútu} few {Každé # minúty} many {Každých # minúty} other {Každých # minút}}",
+      "add": "Pridať pravidelné miesto",
+      "adding": "Pridáva sa…",
+      "added": "Pravidelné miesto pridané · {count, plural, one {# dátum} few {# dátumy} many {# dátumu} other {# dátumov}}",
+      "skipClashes": "Vynechať {count, plural, one {tento dátum} few {tieto # dátumy} many {týchto # dátumu} other {týchto # dátumov}}"
+    },
+    "tag": {
+      "weekly": "Pravidelné miesto · {days}",
+      "everyN": "Pravidelné miesto · {n, plural, one {každý # týždeň} few {každé # týždne} many {každých # týždňa} other {každých # týždňov}} · {days}",
+      "monthly": "Pravidelné miesto · {nth, select, first {1.} second {2.} third {3.} fourth {4.} other {posl.}} {day}"
+    },
+    "summary": {
+      "weekly": "Každý týždeň: {days}",
+      "everyN": "{n, plural, one {Každý # týždeň} few {Každé # týždne} many {Každých # týždňa} other {Každých # týždňov}}: {days}",
+      "monthly": "Každý mesiac: {nth, select, first {1. {day}} second {2. {day}} third {3. {day}} fourth {4. {day}} other {{day} v poslednom týždni mesiaca}}"
+    },
+    "list": {
+      "changed": "Zmenené pre tento dátum",
+      "showLater": "Zobraziť neskoršie dátumy",
+      "showLaterCount": "Zobraziť neskoršie dátumy ({count})",
+      "hideLater": "Skryť neskoršie dátumy",
+      "websiteTime": "Váš web pre tento dátum uvádza {time}.",
+      "dismiss": "Zavrieť"
+    },
+    "panel": {
+      "title": "Pravidelné miesta",
+      "intro": "Miesta, kam chodíte v rovnaké dni každý týždeň alebo mesiac. Každý dátum je bežná akcia, ktorú môžete samostatne zmeniť alebo zrušiť.",
+      "empty": "Zatiaľ žiadne pravidelné miesta. Pri pridávaní akcie zapnite „Opakovať túto akciu“.",
+      "until": "Do {date}",
+      "noEnd": "Bez dátumu konca",
+      "ended": "Skončilo {date}",
+      "next": "Ďalší: {date}, {time}",
+      "noNext": "Žiadne nadchádzajúce dátumy",
+      "standard": "Štandard",
+      "editFuture": "Upraviť budúce dátumy",
+      "stopFuture": "Ukončiť budúce dátumy",
+      "skipped": "Vynechané dátumy ({count})",
+      "addBack": "Vrátiť tento dátum",
+      "addedBack": "{date} je opäť pridaný"
+    },
+    "edit": {
+      "title": "Upraviť budúce dátumy",
+      "intro": "Zmeny platia pre dátumy po dnešku. Dátumy s objednávkami, dnešný dátum a samostatne zmenené dátumy zostanú tak, ako sú.",
+      "start": "Čas začiatku",
+      "end": "Čas konca",
+      "van": "Food truck",
+      "venue": "Názov miesta",
+      "type": "Typ akcie",
+      "delivery": "Doručenie",
+      "notes": "Poznámky pre zákazníkov",
+      "cancel": "Zrušiť",
+      "save": "Uložiť budúce dátumy",
+      "saving": "Ukladá sa…"
+    },
+    "scope": {
+      "title": "Ktoré dátumy zmeniť?",
+      "body": "Tento dátum patrí k pravidelnému miestu ({label}).",
+      "onlyThis": "Len tento dátum",
+      "onlyThisHelp": "Ostatné dátumy zostanú tak, ako sú. Tento dátum sa označí ako „Zmenené pre tento dátum“.",
+      "thisAndFuture": "Tento a budúce dátumy",
+      "thisAndFutureHelp": "Dátumy s objednávkami a samostatne zmenené dátumy zostanú tak, ako sú.",
+      "back": "Späť"
+    },
+    "notice": {
+      "title": "Budúce dátumy aktualizované",
+      "updated": "{count, plural, =0 {Žiadne ďalšie dátumy nebolo treba meniť.} one {Aktualizovaný # dátum.} few {Aktualizované # dátumy.} many {Aktualizovaných # dátumu.} other {Aktualizovaných # dátumov.}}",
+      "withOrders": "{count, plural, one {Tento dátum má objednávky, preto zostal bez zmeny:} few {Tieto dátumy majú objednávky, preto zostali bez zmeny:} many {Tieto dátumy majú objednávky, preto zostali bez zmeny:} other {Tieto dátumy majú objednávky, preto zostali bez zmeny:}}",
+      "orders": "{date} · {count, plural, one {# objednávka} few {# objednávky} many {# objednávky} other {# objednávok}}",
+      "open": "Otvoriť",
+      "keptOwn": "{count, plural, one {# dátum si ponechal vlastné zmeny.} few {# dátumy si ponechali vlastné zmeny.} many {# dátumu si ponechalo vlastné zmeny.} other {# dátumov si ponechalo vlastné zmeny.}}",
+      "close": "Hotovo"
+    },
+    "stop": {
+      "title": "Ukončiť budúce dátumy",
+      "body": "Vyberte posledný dátum, ktorý chcete ponechať. Dátumy po ňom sa odstránia.",
+      "lastKeep": "Posledný ponechaný dátum",
+      "none": "Žiadny po dnešku",
+      "ordersStay": "Dátumy, ktoré už majú objednávky, zostanú.",
+      "confirm": "Ukončiť budúce dátumy",
+      "stopping": "Ukončuje sa…",
+      "done": "{count, plural, =0 {Neodstránil sa žiadny dátum.} one {Odstránený # dátum.} few {Odstránené # dátumy.} many {Odstránených # dátumu.} other {Odstránených # dátumov.}}",
+      "kept": "{date} má {count, plural, one {# objednávku} few {# objednávky} many {# objednávky} other {# objednávok}}, preto zostáva. Ak tam nebudete, zrušte ho samostatne. Zákazníci dostanú správu."
     }
   }
 }

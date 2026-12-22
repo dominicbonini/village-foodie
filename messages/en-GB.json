@@ -3564,7 +3564,18 @@
     "cost_invalid": "Enter a cost of 0 or more, or leave the box empty.",
     "event_cannot_start": "{status, select, unconfirmed {Can’t start this event (not approved).} open {Can’t start this event (already started).} cancelled {Can’t start this event (cancelled).} other {Can’t start this event ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Can’t finish this event (not approved).} confirmed {Can’t finish this event (not started).} closed {Can’t finish this event (already finished).} cancelled {Can’t finish this event (cancelled).} other {Can’t finish this event ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {This event no longer needs approval (already approved).} open {This event no longer needs approval (already started).} closed {This event no longer needs approval (already finished).} cancelled {This event no longer needs approval (cancelled).} other {This event no longer needs approval ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {This event no longer needs approval (already approved).} open {This event no longer needs approval (already started).} closed {This event no longer needs approval (already finished).} cancelled {This event no longer needs approval (cancelled).} other {This event no longer needs approval ({status}).}}",
+    "van_clash": "{van} already has an event on {date} from {start} to {end}.",
+    "van_clash_more": "{van} already has an event on {date} from {start} to {end} (and {count, plural, one {# more date} other {# more dates}}).",
+    "van_clash_unnamed": "Your van already has an event on {date} from {start} to {end}.",
+    "van_clash_unnamed_more": "Your van already has an event on {date} from {start} to {end} (and {count, plural, one {# more date} other {# more dates}}).",
+    "pitch_invalid": "Check the regular pitch: the place, the times, the days and the dates.",
+    "pitch_no_dates": "These choices don’t make any dates. Check the days and the end date.",
+    "pitch_past_date": "The first date can’t be in the past.",
+    "pitch_not_found": "That regular pitch wasn’t found. Reload the page.",
+    "pitch_date_not_skipped": "That date isn’t one of this regular pitch’s skipped dates.",
+    "pitch_date_past": "That date has passed.",
+    "pitch_date_after_end": "That date is after this regular pitch’s last date."
   },
   "tradeArea": {
     "country_missing": "Choose the country your truck is based in.",
@@ -8266,6 +8277,120 @@
         "terminal": "Keep your existing card terminal for walk-up payments: HatchGrab isn’t a till"
       },
       "cta": "Upload a photo of your menu and see your kitchen screen in under 60 seconds."
+    }
+  },
+  "regularPitches": {
+    "pill": "Regular pitches ({count})",
+    "pillPlain": "Regular pitches",
+    "repeat": {
+      "switch": "Repeat this event",
+      "helper": "Make this a regular pitch: same place and times on the days you choose",
+      "repeatLabel": "Repeat",
+      "every1": "Every week",
+      "everyN": "Every {n} weeks",
+      "monthly": "Once a month on the {nth, select, first {1st} second {2nd} third {3rd} fourth {4th} other {last}} {day}",
+      "pickDateFirst": "Choose the first date above to repeat once a month.",
+      "daysLabel": "Days",
+      "hoursHelper": "Different hours on different days? Add a second regular pitch.",
+      "untilLabel": "Repeat until",
+      "untilDate": "A date",
+      "noEnd": "No end date",
+      "noEndHelper": "With no end date, new dates keep being added automatically.",
+      "addSkip": "+ Add dates to skip",
+      "skipPick": "Choose a date to skip",
+      "removeSkip": "Remove {date} from the dates to skip",
+      "skippedLabel": "Dates to skip",
+      "previewCount": "{summary} · {count, plural, one {# date} other {# dates}}",
+      "anyDate": "You can change or cancel any date on its own later.",
+      "noDates": "No dates fall between the first date and the end date.",
+      "box": "Each date starts with these settings",
+      "boxAbove": "The event type, notes for customers and delivery chosen above are used for every date too.",
+      "deals": "Deals",
+      "noDeals": "You have no deals yet.",
+      "spacing": "Collection time spacing",
+      "spacingUsual": "As set for the van",
+      "spacingMins": "Every {n} minutes",
+      "add": "Add regular pitch",
+      "adding": "Adding…",
+      "added": "Regular pitch added · {count, plural, one {# date} other {# dates}}",
+      "skipClashes": "Skip {count, plural, one {this date} other {these # dates}}"
+    },
+    "tag": {
+      "weekly": "Regular pitch · {days}",
+      "everyN": "Regular pitch · every {n} weeks · {days}",
+      "monthly": "Regular pitch · {nth, select, first {1st} second {2nd} third {3rd} fourth {4th} other {last}} {day}"
+    },
+    "summary": {
+      "weekly": "Every {days}",
+      "everyN": "Every {n} weeks on {days}",
+      "monthly": "The {nth, select, first {1st} second {2nd} third {3rd} fourth {4th} other {last}} {day} of every month"
+    },
+    "list": {
+      "changed": "Changed for this date",
+      "showLater": "Show later dates",
+      "showLaterCount": "Show later dates ({count})",
+      "hideLater": "Hide later dates",
+      "websiteTime": "Your website shows {time} for this date.",
+      "dismiss": "Dismiss"
+    },
+    "panel": {
+      "title": "Regular pitches",
+      "intro": "Places you go to on the same days each week or month. Each date is an ordinary event that you can change or cancel on its own.",
+      "empty": "No regular pitches yet. Switch on “Repeat this event” when you add an event.",
+      "until": "Until {date}",
+      "noEnd": "No end date",
+      "ended": "Ended {date}",
+      "next": "Next: {date}, {time}",
+      "noNext": "No dates coming up",
+      "standard": "Standard",
+      "editFuture": "Edit future dates",
+      "stopFuture": "Stop future dates",
+      "skipped": "Skipped dates ({count})",
+      "addBack": "Add this date back",
+      "addedBack": "{date} added back"
+    },
+    "edit": {
+      "title": "Edit future dates",
+      "intro": "Changes apply to dates after today. Dates with orders, today’s date and dates changed on their own keep what they have.",
+      "start": "Start time",
+      "end": "End time",
+      "van": "Van",
+      "venue": "Venue name",
+      "type": "Event type",
+      "delivery": "Delivery",
+      "notes": "Notes for customers",
+      "cancel": "Cancel",
+      "save": "Save future dates",
+      "saving": "Saving…"
+    },
+    "scope": {
+      "title": "Change which dates?",
+      "body": "This date is part of a regular pitch ({label}).",
+      "onlyThis": "Only this date",
+      "onlyThisHelp": "The other dates stay as they are. This date is marked “Changed for this date”.",
+      "thisAndFuture": "This date and future dates",
+      "thisAndFutureHelp": "Dates with orders and dates changed on their own keep what they have.",
+      "back": "Back"
+    },
+    "notice": {
+      "title": "Future dates updated",
+      "updated": "{count, plural, =0 {No other dates needed changing.} one {# date updated.} other {# dates updated.}}",
+      "withOrders": "{count, plural, one {This date has orders, so it kept what it had:} other {These dates have orders, so they kept what they had:}}",
+      "orders": "{date} · {count, plural, one {# order} other {# orders}}",
+      "open": "Open",
+      "keptOwn": "{count, plural, one {# date kept its own changes.} other {# dates kept their own changes.}}",
+      "close": "Done"
+    },
+    "stop": {
+      "title": "Stop future dates",
+      "body": "Choose the last date to keep. The dates after it are removed.",
+      "lastKeep": "Last date to keep",
+      "none": "None after today",
+      "ordersStay": "Dates that already have orders stay.",
+      "confirm": "Stop future dates",
+      "stopping": "Stopping…",
+      "done": "{count, plural, =0 {No dates were removed.} one {# date removed.} other {# dates removed.}}",
+      "kept": "{date} has {count, plural, one {# order} other {# orders}}, so it stays. Cancel it on its own if you won’t be there. Its customers are told."
     }
   }
 }

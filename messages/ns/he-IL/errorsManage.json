@@ -235,5 +235,16 @@
   "cost_invalid": "הזינו עלות של 0 או יותר, או השאירו את השדה ריק.",
   "event_cannot_start": "{status, select, unconfirmed {אי אפשר להתחיל את האירוע (לא אושר).} open {אי אפשר להתחיל את האירוע (כבר התחיל).} cancelled {אי אפשר להתחיל את האירוע (בוטל).} other {אי אפשר להתחיל את האירוע ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {אי אפשר לסיים את האירוע (לא אושר).} confirmed {אי אפשר לסיים את האירוע (לא התחיל).} closed {אי אפשר לסיים את האירוע (כבר הסתיים).} cancelled {אי אפשר לסיים את האירוע (בוטל).} other {אי אפשר לסיים את האירוע ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {האירוע כבר לא צריך אישור (כבר אושר).} open {האירוע כבר לא צריך אישור (כבר התחיל).} closed {האירוע כבר לא צריך אישור (כבר הסתיים).} cancelled {האירוע כבר לא צריך אישור (בוטל).} other {האירוע כבר לא צריך אישור ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {האירוע כבר לא צריך אישור (כבר אושר).} open {האירוע כבר לא צריך אישור (כבר התחיל).} closed {האירוע כבר לא צריך אישור (כבר הסתיים).} cancelled {האירוע כבר לא צריך אישור (בוטל).} other {האירוע כבר לא צריך אישור ({status}).}}",
+  "van_clash": "ל-{van} כבר יש אירוע ב-{date} בין {start} ל-{end}.",
+  "van_clash_more": "ל-{van} כבר יש אירוע ב-{date} בין {start} ל-{end} (ועוד {count, plural, one {תאריך אחד} two {2 תאריכים} other {# תאריכים}}).",
+  "van_clash_unnamed": "לרכב שלכם כבר יש אירוע ב-{date} בין {start} ל-{end}.",
+  "van_clash_unnamed_more": "לרכב שלכם כבר יש אירוע ב-{date} בין {start} ל-{end} (ועוד {count, plural, one {תאריך אחד} two {2 תאריכים} other {# תאריכים}}).",
+  "pitch_invalid": "בדקו את המקום הקבוע: המקום, השעות, הימים והתאריכים.",
+  "pitch_no_dates": "הבחירות האלה לא יוצרות אף תאריך. בדקו את הימים ואת תאריך הסיום.",
+  "pitch_past_date": "התאריך הראשון לא יכול להיות בעבר.",
+  "pitch_not_found": "המקום הקבוע הזה לא נמצא. טענו את הדף מחדש.",
+  "pitch_date_not_skipped": "התאריך הזה אינו אחד מהתאריכים שדולגו במקום הקבוע הזה.",
+  "pitch_date_past": "התאריך הזה כבר עבר.",
+  "pitch_date_after_end": "התאריך הזה אחרי התאריך האחרון של המקום הקבוע הזה."
 }

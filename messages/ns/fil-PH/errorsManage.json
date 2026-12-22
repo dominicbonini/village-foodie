@@ -226,5 +226,16 @@
   "cost_invalid": "Maglagay ng gastos na 0 o higit pa, o iwanang blangko ang box.",
   "event_cannot_start": "{status, select, unconfirmed {Hindi masimulan ang event na ito (hindi pa approved).} open {Hindi masimulan ang event na ito (nagsimula na).} cancelled {Hindi masimulan ang event na ito (na-cancel).} other {Hindi masimulan ang event na ito ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Hindi matapos ang event na ito (hindi pa approved).} confirmed {Hindi matapos ang event na ito (hindi pa nagsisimula).} closed {Hindi matapos ang event na ito (tapos na).} cancelled {Hindi matapos ang event na ito (na-cancel).} other {Hindi matapos ang event na ito ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Hindi na kailangan ng approval ng event na ito (approved na).} open {Hindi na kailangan ng approval ng event na ito (nagsimula na).} closed {Hindi na kailangan ng approval ng event na ito (tapos na).} cancelled {Hindi na kailangan ng approval ng event na ito (na-cancel).} other {Hindi na kailangan ng approval ng event na ito ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Hindi na kailangan ng approval ng event na ito (approved na).} open {Hindi na kailangan ng approval ng event na ito (nagsimula na).} closed {Hindi na kailangan ng approval ng event na ito (tapos na).} cancelled {Hindi na kailangan ng approval ng event na ito (na-cancel).} other {Hindi na kailangan ng approval ng event na ito ({status}).}}",
+  "van_clash": "May event na ang {van} sa {date} mula {start} hanggang {end}.",
+  "van_clash_more": "May event na ang {van} sa {date} mula {start} hanggang {end} (at {count, plural, one {# pang petsa} other {# pang petsa}}).",
+  "van_clash_unnamed": "May event na ang van mo sa {date} mula {start} hanggang {end}.",
+  "van_clash_unnamed_more": "May event na ang van mo sa {date} mula {start} hanggang {end} (at {count, plural, one {# pang petsa} other {# pang petsa}}).",
+  "pitch_invalid": "Tingnan ang regular na pwesto: ang lugar, oras, mga araw at mga petsa.",
+  "pitch_no_dates": "Walang nabubuong petsa sa mga piniling ito. Tingnan ang mga araw at ang huling petsa.",
+  "pitch_past_date": "Hindi puwedeng nakalipas na ang unang petsa.",
+  "pitch_not_found": "Hindi nakita ang regular na pwestong iyon. I-reload ang page.",
+  "pitch_date_not_skipped": "Hindi kasama ang petsang iyon sa mga nilaktawang petsa ng regular na pwestong ito.",
+  "pitch_date_past": "Lumipas na ang petsang iyon.",
+  "pitch_date_after_end": "Lampas na ang petsang iyon sa huling petsa ng regular na pwestong ito."
 }

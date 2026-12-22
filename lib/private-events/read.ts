@@ -82,18 +82,23 @@ export async function readPrivateEventIds(
   const unique = Array.from(new Set(ids.filter(Boolean)))
   if (unique.length === 0) return NONE
 
-  const { data, error } = await supabase
-    .from('truck_events')
-    .select('id')
-    .in('id', unique)
-    .eq('is_private', true)
+  // repeat-events (22 December 2026): IN CHUNKS of 150 ids, so a long list (the discovery feed now keeps each truck's next dates)
+  // never makes one over-long request; any chunk failing fails the whole read closed, exactly as one read did.
+  const set = new Set<string>()
+  for (let i = 0; i < unique.length; i += 150) {
+    const { data, error } = await supabase
+      .from('truck_events')
+      .select('id')
+      .in('id', unique.slice(i, i + 150))
+      .eq('is_private', true)
 
-  if (error) {
-    warnOnce(where, error.code)
-    return ALL
+    if (error) {
+      warnOnce(where, error.code)
+      return ALL
+    }
+    for (const r of (data || []) as { id: string }[]) set.add(r.id)
   }
 
-  const set = new Set((data || []).map((r: { id: string }) => r.id))
   if (set.size === 0) return NONE
   return { ok: true, ids: set, isPrivate: (id: string) => set.has(id) }
 }

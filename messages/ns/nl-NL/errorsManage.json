@@ -235,5 +235,16 @@
   "cost_invalid": "Vul een kostprijs van 0 of meer in, of laat het vak leeg.",
   "event_cannot_start": "{status, select, unconfirmed {Kan dit evenement niet starten (niet goedgekeurd).} open {Kan dit evenement niet starten (al gestart).} cancelled {Kan dit evenement niet starten (geannuleerd).} other {Kan dit evenement niet starten ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Kan dit evenement niet beëindigen (niet goedgekeurd).} confirmed {Kan dit evenement niet beëindigen (niet gestart).} closed {Kan dit evenement niet beëindigen (al afgelopen).} cancelled {Kan dit evenement niet beëindigen (geannuleerd).} other {Kan dit evenement niet beëindigen ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Dit evenement hoeft niet meer goedgekeurd te worden (al goedgekeurd).} open {Dit evenement hoeft niet meer goedgekeurd te worden (al gestart).} closed {Dit evenement hoeft niet meer goedgekeurd te worden (al afgelopen).} cancelled {Dit evenement hoeft niet meer goedgekeurd te worden (geannuleerd).} other {Dit evenement hoeft niet meer goedgekeurd te worden ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Dit evenement hoeft niet meer goedgekeurd te worden (al goedgekeurd).} open {Dit evenement hoeft niet meer goedgekeurd te worden (al gestart).} closed {Dit evenement hoeft niet meer goedgekeurd te worden (al afgelopen).} cancelled {Dit evenement hoeft niet meer goedgekeurd te worden (geannuleerd).} other {Dit evenement hoeft niet meer goedgekeurd te worden ({status}).}}",
+  "van_clash": "{van} heeft op {date} al een evenement van {start} tot {end}.",
+  "van_clash_more": "{van} heeft op {date} al een evenement van {start} tot {end} (en op {count, plural, one {# andere datum} other {# andere datums}}).",
+  "van_clash_unnamed": "Je foodtruck heeft op {date} al een evenement van {start} tot {end}.",
+  "van_clash_unnamed_more": "Je foodtruck heeft op {date} al een evenement van {start} tot {end} (en op {count, plural, one {# andere datum} other {# andere datums}}).",
+  "pitch_invalid": "Controleer de vaste standplaats: de plek, de tijden, de dagen en de datums.",
+  "pitch_no_dates": "Met deze keuzes ontstaan geen datums. Controleer de dagen en de einddatum.",
+  "pitch_past_date": "De eerste datum kan niet in het verleden liggen.",
+  "pitch_not_found": "Die vaste standplaats is niet gevonden. Laad de pagina opnieuw.",
+  "pitch_date_not_skipped": "Die datum is geen overgeslagen datum van deze vaste standplaats.",
+  "pitch_date_past": "Die datum is al voorbij.",
+  "pitch_date_after_end": "Die datum valt na de laatste datum van deze vaste standplaats."
 }

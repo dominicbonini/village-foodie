@@ -235,5 +235,16 @@
   "cost_invalid": "Adjon meg 0 vagy nagyobb költséget, vagy hagyja üresen a mezőt.",
   "event_cannot_start": "{status, select, unconfirmed {Az esemény nem indítható (nincs jóváhagyva).} open {Az esemény nem indítható (már elindult).} cancelled {Az esemény nem indítható (lemondva).} other {Az esemény nem indítható ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Az esemény nem zárható le (nincs jóváhagyva).} confirmed {Az esemény nem zárható le (nem indult el).} closed {Az esemény nem zárható le (már véget ért).} cancelled {Az esemény nem zárható le (lemondva).} other {Az esemény nem zárható le ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Ennek az eseménynek már nem kell jóváhagyás (már jóváhagyva).} open {Ennek az eseménynek már nem kell jóváhagyás (már elindult).} closed {Ennek az eseménynek már nem kell jóváhagyás (már véget ért).} cancelled {Ennek az eseménynek már nem kell jóváhagyás (lemondva).} other {Ennek az eseménynek már nem kell jóváhagyás ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Ennek az eseménynek már nem kell jóváhagyás (már jóváhagyva).} open {Ennek az eseménynek már nem kell jóváhagyás (már elindult).} closed {Ennek az eseménynek már nem kell jóváhagyás (már véget ért).} cancelled {Ennek az eseménynek már nem kell jóváhagyás (lemondva).} other {Ennek az eseménynek már nem kell jóváhagyás ({status}).}}",
+  "van_clash": "{van} már rendelkezik eseménnyel ekkor: {date}, {start}–{end}.",
+  "van_clash_more": "{van} már rendelkezik eseménnyel ekkor: {date}, {start}–{end} (és még {count, plural, one {# dátumon} other {# dátumon}}).",
+  "van_clash_unnamed": "A food truckjának már van eseménye ekkor: {date}, {start}–{end}.",
+  "van_clash_unnamed_more": "A food truckjának már van eseménye ekkor: {date}, {start}–{end} (és még {count, plural, one {# dátumon} other {# dátumon}}).",
+  "pitch_invalid": "Ellenőrizze az állandó helyszínt: a helyet, az időpontokat, a napokat és a dátumokat.",
+  "pitch_no_dates": "Ezekkel a beállításokkal egyetlen dátum sem jön létre. Ellenőrizze a napokat és a záró dátumot.",
+  "pitch_past_date": "Az első dátum nem lehet a múltban.",
+  "pitch_not_found": "Ez az állandó helyszín nem található. Töltse újra az oldalt.",
+  "pitch_date_not_skipped": "Ez a dátum nem tartozik az állandó helyszín kihagyott dátumai közé.",
+  "pitch_date_past": "Ez a dátum már elmúlt.",
+  "pitch_date_after_end": "Ez a dátum az állandó helyszín utolsó dátuma utáni."
 }

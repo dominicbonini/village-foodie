@@ -3564,7 +3564,18 @@
     "cost_invalid": "0 ወይም ከዚያ በላይ የሆነ ወጪ ያስገቡ፤ ወይም ሳጥኑን ባዶ ይተዉት።",
     "event_cannot_start": "{status, select, unconfirmed {ይህን ዝግጅት መጀመር አይቻልም (አልጸደቀም)።} open {ይህን ዝግጅት መጀመር አይቻልም (አስቀድሞ ተጀምሯል)።} cancelled {ይህን ዝግጅት መጀመር አይቻልም (ተሰርዟል)።} other {ይህን ዝግጅት መጀመር አይቻልም ({status})።}}",
     "event_cannot_finish": "{status, select, unconfirmed {ይህን ዝግጅት ማጠናቀቅ አይቻልም (አልጸደቀም)።} confirmed {ይህን ዝግጅት ማጠናቀቅ አይቻልም (አልተጀመረም)።} closed {ይህን ዝግጅት ማጠናቀቅ አይቻልም (አስቀድሞ ተጠናቋል)።} cancelled {ይህን ዝግጅት ማጠናቀቅ አይቻልም (ተሰርዟል)።} other {ይህን ዝግጅት ማጠናቀቅ አይቻልም ({status})።}}",
-    "event_cannot_dismiss": "{status, select, confirmed {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (አስቀድሞ ጸድቋል)።} open {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (አስቀድሞ ተጀምሯል)።} closed {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (አስቀድሞ ተጠናቋል)።} cancelled {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (ተሰርዟል)።} other {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም ({status})።}}"
+    "event_cannot_dismiss": "{status, select, confirmed {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (አስቀድሞ ጸድቋል)።} open {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (አስቀድሞ ተጀምሯል)።} closed {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (አስቀድሞ ተጠናቋል)።} cancelled {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም (ተሰርዟል)።} other {ይህ ዝግጅት ከአሁን በኋላ መጽደቅ አያስፈልገውም ({status})።}}",
+    "van_clash": "{van} በ{date} ከ{start} እስከ {end} ቀድሞውኑ ዝግጅት አለው።",
+    "van_clash_more": "{van} በ{date} ከ{start} እስከ {end} ቀድሞውኑ ዝግጅት አለው (እና {count, plural, one {ሌላ # ቀን} other {ሌሎች # ቀናት}})።",
+    "van_clash_unnamed": "ተሽከርካሪዎ በ{date} ከ{start} እስከ {end} ቀድሞውኑ ዝግጅት አለው።",
+    "van_clash_unnamed_more": "ተሽከርካሪዎ በ{date} ከ{start} እስከ {end} ቀድሞውኑ ዝግጅት አለው (እና {count, plural, one {ሌላ # ቀን} other {ሌሎች # ቀናት}})።",
+    "pitch_invalid": "ቋሚ ቦታውን ይፈትሹ፦ ቦታውን፣ ሰዓቶቹን፣ ቀናቱን እና ቀኖቹን።",
+    "pitch_no_dates": "እነዚህ ምርጫዎች ምንም ቀን አይፈጥሩም። ቀናቱን እና የማብቂያ ቀኑን ይፈትሹ።",
+    "pitch_past_date": "የመጀመሪያው ቀን ያለፈ ሊሆን አይችልም።",
+    "pitch_not_found": "ያ ቋሚ ቦታ አልተገኘም። ገጹን እንደገና ይጫኑ።",
+    "pitch_date_not_skipped": "ያ ቀን ከዚህ ቋሚ ቦታ የተዘለሉ ቀናት አንዱ አይደለም።",
+    "pitch_date_past": "ያ ቀን አልፏል።",
+    "pitch_date_after_end": "ያ ቀን ከዚህ ቋሚ ቦታ የመጨረሻ ቀን በኋላ ነው።"
   },
   "tradeArea": {
     "country_missing": "የምግብ መኪናዎ የሚገኝበትን አገር ይምረጡ።",
@@ -8270,6 +8281,120 @@
         "terminal": "በቦታው ለሚከፈሉ ክፍያዎች ያለዎትን የካርድ ማሽን መጠቀም ይቀጥሉ፦ HatchGrab የገንዘብ መመዝገቢያ (POS) አይደለም"
       },
       "cta": "የሜኑዎን ፎቶ ይጫኑና የኩሽና ማሳያዎን ከ60 ሰከንድ ባነሰ ጊዜ ይመልከቱ።"
+    }
+  },
+  "regularPitches": {
+    "pill": "ቋሚ ቦታዎች ({count})",
+    "pillPlain": "ቋሚ ቦታዎች",
+    "repeat": {
+      "switch": "ይህን ዝግጅት ይድገሙ",
+      "helper": "ይህን ቋሚ ቦታ ያድርጉት፦ በመረጧቸው ቀናት ያው ቦታ እና ያው ሰዓት",
+      "repeatLabel": "ድግግሞሽ",
+      "every1": "በየሳምንቱ",
+      "everyN": "በየ{n} ሳምንቱ",
+      "monthly": "በወር አንድ ጊዜ፣ {nth, select, first {የመጀመሪያው} second {ሁለተኛው} third {ሦስተኛው} fourth {አራተኛው} other {የመጨረሻው}} {day}",
+      "pickDateFirst": "በወር አንድ ጊዜ ለመድገም ከላይ የመጀመሪያውን ቀን ይምረጡ።",
+      "daysLabel": "ቀናት",
+      "hoursHelper": "በተለያዩ ቀናት የተለያየ ሰዓት? ሌላ ቋሚ ቦታ ያክሉ።",
+      "untilLabel": "እስከ መቼ ይደገም",
+      "untilDate": "አንድ ቀን",
+      "noEnd": "የማብቂያ ቀን የለም",
+      "noEndHelper": "የማብቂያ ቀን ከሌለ፣ አዳዲስ ቀናት በራሳቸው መጨመራቸውን ይቀጥላሉ።",
+      "addSkip": "+ የሚዘለሉ ቀናት ያክሉ",
+      "skipPick": "የሚዘለል ቀን ይምረጡ",
+      "removeSkip": "{date}ን ከሚዘለሉ ቀናት ያስወግዱ",
+      "skippedLabel": "የሚዘለሉ ቀናት",
+      "previewCount": "{summary} · {count, plural, one {# ቀን} other {# ቀናት}}",
+      "anyDate": "በኋላ ማንኛውንም ቀን ለብቻው መቀየር ወይም መሰረዝ ይችላሉ።",
+      "noDates": "በመጀመሪያው ቀን እና በማብቂያው ቀን መካከል ምንም ቀን የለም።",
+      "box": "እያንዳንዱ ቀን በእነዚህ ቅንብሮች ይጀምራል",
+      "boxAbove": "ከላይ የተመረጡት የዝግጅት ዓይነት፣ ለደንበኞች የሚሆኑ ማስታወሻዎች እና ማድረስ ለእያንዳንዱ ቀንም ያገለግላሉ።",
+      "deals": "ጥምር ምግቦች (ኮምቦ)",
+      "noDeals": "እስካሁን ምንም ጥምር ምግብ (ኮምቦ) የለዎትም።",
+      "spacing": "በመውሰጃ ሰዓቶች መካከል ያለው ልዩነት",
+      "spacingUsual": "ለተሽከርካሪው እንደተዘጋጀው",
+      "spacingMins": "በየ{n} ደቂቃው",
+      "add": "ቋሚ ቦታ ያክሉ",
+      "adding": "በማከል ላይ…",
+      "added": "ቋሚ ቦታ ታክሏል · {count, plural, one {# ቀን} other {# ቀናት}}",
+      "skipClashes": "{count, plural, one {ይህን ቀን ይዝለሉ} other {እነዚህን # ቀናት ይዝለሉ}}"
+    },
+    "tag": {
+      "weekly": "ቋሚ ቦታ · {days}",
+      "everyN": "ቋሚ ቦታ · በየ{n} ሳምንቱ · {days}",
+      "monthly": "ቋሚ ቦታ · {nth, select, first {የመጀመሪያው} second {ሁለተኛው} third {ሦስተኛው} fourth {አራተኛው} other {የመጨረሻው}} {day}"
+    },
+    "summary": {
+      "weekly": "በየ{days}",
+      "everyN": "በየ{n} ሳምንቱ {days}",
+      "monthly": "በየወሩ {nth, select, first {የመጀመሪያው} second {ሁለተኛው} third {ሦስተኛው} fourth {አራተኛው} other {የመጨረሻው}} {day}"
+    },
+    "list": {
+      "changed": "ለዚህ ቀን ተቀይሯል",
+      "showLater": "ቀጣይ ቀናትን አሳይ",
+      "showLaterCount": "ቀጣይ ቀናትን አሳይ ({count})",
+      "hideLater": "ቀጣይ ቀናትን ደብቅ",
+      "websiteTime": "ድር ጣቢያዎ ለዚህ ቀን {time} ያሳያል።",
+      "dismiss": "ይዝጉ"
+    },
+    "panel": {
+      "title": "ቋሚ ቦታዎች",
+      "intro": "በየሳምንቱ ወይም በየወሩ በተመሳሳይ ቀናት የሚሄዱባቸው ቦታዎች። እያንዳንዱ ቀን ለብቻው መቀየር ወይም መሰረዝ የሚችሉት ተራ ዝግጅት ነው።",
+      "empty": "እስካሁን ምንም ቋሚ ቦታ የለም። ዝግጅት ሲያክሉ “ይህን ዝግጅት ይድገሙ” የሚለውን ያብሩ።",
+      "until": "እስከ {date}",
+      "noEnd": "የማብቂያ ቀን የለም",
+      "ended": "{date} ላይ አብቅቷል",
+      "next": "ቀጣይ፦ {date}፣ {time}",
+      "noNext": "የሚመጡ ቀናት የሉም",
+      "standard": "መደበኛ",
+      "editFuture": "ቀጣይ ቀናትን ያስተካክሉ",
+      "stopFuture": "ቀጣይ ቀናትን ያቁሙ",
+      "skipped": "የተዘለሉ ቀናት ({count})",
+      "addBack": "ይህን ቀን መልሰው ያክሉ",
+      "addedBack": "{date} ተመልሶ ታክሏል"
+    },
+    "edit": {
+      "title": "ቀጣይ ቀናትን ያስተካክሉ",
+      "intro": "ለውጦቹ ከዛሬ በኋላ ባሉ ቀናት ላይ ይተገበራሉ። ትዕዛዝ ያላቸው ቀናት፣ የዛሬው ቀን እና ለብቻቸው የተቀየሩ ቀናት እንዳሉ ይቆያሉ።",
+      "start": "የመጀመሪያ ሰዓት",
+      "end": "የማብቂያ ሰዓት",
+      "van": "ተሽከርካሪ",
+      "venue": "የዝግጅት ቦታው ስም",
+      "type": "የዝግጅት ዓይነት",
+      "delivery": "ማድረስ",
+      "notes": "ለደንበኞች ማስታወሻዎች",
+      "cancel": "ይቅር",
+      "save": "ቀጣይ ቀናትን ያስቀምጡ",
+      "saving": "በማስቀመጥ ላይ…"
+    },
+    "scope": {
+      "title": "የትኞቹን ቀናት ይቀይሩ?",
+      "body": "ይህ ቀን የአንድ ቋሚ ቦታ ({label}) አካል ነው።",
+      "onlyThis": "ይህን ቀን ብቻ",
+      "onlyThisHelp": "ሌሎቹ ቀናት እንዳሉ ይቆያሉ። ይህ ቀን “ለዚህ ቀን ተቀይሯል” ተብሎ ምልክት ይደረግበታል።",
+      "thisAndFuture": "ይህን እና ቀጣይ ቀናትን",
+      "thisAndFutureHelp": "ትዕዛዝ ያላቸው ቀናት እና ለብቻቸው የተቀየሩ ቀናት እንዳሉ ይቆያሉ።",
+      "back": "ወደ ኋላ"
+    },
+    "notice": {
+      "title": "ቀጣይ ቀናት ተዘምነዋል",
+      "updated": "{count, plural, =0 {ሌላ መቀየር የሚያስፈልገው ቀን አልነበረም።} one {# ቀን ተዘምኗል።} other {# ቀናት ተዘምነዋል።}}",
+      "withOrders": "{count, plural, one {ይህ ቀን ትዕዛዞች ስላሉት እንደነበረ ቀርቷል፦} other {እነዚህ ቀናት ትዕዛዞች ስላሏቸው እንደነበሩ ቀርተዋል፦}}",
+      "orders": "{date} · {count, plural, one {# ትዕዛዝ} other {# ትዕዛዞች}}",
+      "open": "ይክፈቱ",
+      "keptOwn": "{count, plural, one {# ቀን የራሱን ለውጦች ይዞ ቆይቷል።} other {# ቀናት የራሳቸውን ለውጦች ይዘው ቆይተዋል።}}",
+      "close": "ጨርሰዋል"
+    },
+    "stop": {
+      "title": "ቀጣይ ቀናትን ያቁሙ",
+      "body": "የሚቆየውን የመጨረሻ ቀን ይምረጡ። ከእሱ በኋላ ያሉት ቀናት ይወገዳሉ።",
+      "lastKeep": "የሚቆየው የመጨረሻ ቀን",
+      "none": "ከዛሬ በኋላ ምንም",
+      "ordersStay": "ትዕዛዝ ያላቸው ቀናት ይቆያሉ።",
+      "confirm": "ቀጣይ ቀናትን ያቁሙ",
+      "stopping": "በማቆም ላይ…",
+      "done": "{count, plural, =0 {ምንም ቀን አልተወገደም።} one {# ቀን ተወግዷል።} other {# ቀናት ተወግደዋል።}}",
+      "kept": "{date} {count, plural, one {# ትዕዛዝ} other {# ትዕዛዞች}} ስላሉት ይቆያል። እዚያ የማይገኙ ከሆነ ለብቻው ይሰርዙት። ደንበኞቹ እንዲያውቁ ይደረጋል።"
     }
   }
 }

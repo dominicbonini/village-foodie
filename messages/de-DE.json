@@ -3564,7 +3564,18 @@
     "cost_invalid": "Geben Sie Kosten von 0 oder mehr ein oder lassen Sie das Feld leer.",
     "event_cannot_start": "{status, select, unconfirmed {Event kann nicht gestartet werden (nicht freigegeben).} open {Event kann nicht gestartet werden (schon gestartet).} cancelled {Event kann nicht gestartet werden (abgesagt).} other {Event kann nicht gestartet werden ({status}).}}",
     "event_cannot_finish": "{status, select, unconfirmed {Event kann nicht beendet werden (nicht freigegeben).} confirmed {Event kann nicht beendet werden (nicht gestartet).} closed {Event kann nicht beendet werden (schon beendet).} cancelled {Event kann nicht beendet werden (abgesagt).} other {Event kann nicht beendet werden ({status}).}}",
-    "event_cannot_dismiss": "{status, select, confirmed {Dieses Event braucht keine Freigabe mehr (schon freigegeben).} open {Dieses Event braucht keine Freigabe mehr (schon gestartet).} closed {Dieses Event braucht keine Freigabe mehr (schon beendet).} cancelled {Dieses Event braucht keine Freigabe mehr (abgesagt).} other {Dieses Event braucht keine Freigabe mehr ({status}).}}"
+    "event_cannot_dismiss": "{status, select, confirmed {Dieses Event braucht keine Freigabe mehr (schon freigegeben).} open {Dieses Event braucht keine Freigabe mehr (schon gestartet).} closed {Dieses Event braucht keine Freigabe mehr (schon beendet).} cancelled {Dieses Event braucht keine Freigabe mehr (abgesagt).} other {Dieses Event braucht keine Freigabe mehr ({status}).}}",
+    "van_clash": "{van} hat am {date} schon ein Event von {start} bis {end}.",
+    "van_clash_more": "{van} hat am {date} schon ein Event von {start} bis {end} (und an {count, plural, one {# weiteren Termin} other {# weiteren Terminen}}).",
+    "van_clash_unnamed": "Ihr Foodtruck hat am {date} schon ein Event von {start} bis {end}.",
+    "van_clash_unnamed_more": "Ihr Foodtruck hat am {date} schon ein Event von {start} bis {end} (und an {count, plural, one {# weiteren Termin} other {# weiteren Terminen}}).",
+    "pitch_invalid": "Prüfen Sie den festen Standort: Ort, Zeiten, Tage und Termine.",
+    "pitch_no_dates": "Mit dieser Auswahl entstehen keine Termine. Prüfen Sie die Tage und das Enddatum.",
+    "pitch_past_date": "Der erste Termin darf nicht in der Vergangenheit liegen.",
+    "pitch_not_found": "Dieser feste Standort wurde nicht gefunden. Laden Sie die Seite neu.",
+    "pitch_date_not_skipped": "Dieser Termin gehört nicht zu den ausgelassenen Terminen dieses festen Standorts.",
+    "pitch_date_past": "Dieser Termin ist schon vorbei.",
+    "pitch_date_after_end": "Dieser Termin liegt nach dem letzten Termin dieses festen Standorts."
   },
   "tradeArea": {
     "country_missing": "Wählen Sie das Land, in dem Ihr Foodtruck ansässig ist.",
@@ -8270,6 +8281,120 @@
         "terminal": "Ihr bisheriges Kartenterminal für Zahlungen vor Ort weiter nutzen: HatchGrab ist kein Kassensystem"
       },
       "cta": "Laden Sie ein Foto Ihrer Speisekarte hoch und sehen Sie Ihren Küchenmonitor in unter 60 Sekunden."
+    }
+  },
+  "regularPitches": {
+    "pill": "Feste Standorte ({count})",
+    "pillPlain": "Feste Standorte",
+    "repeat": {
+      "switch": "Dieses Event wiederholen",
+      "helper": "Als festen Standort anlegen: gleicher Ort und gleiche Zeiten an den Tagen Ihrer Wahl",
+      "repeatLabel": "Wiederholen",
+      "every1": "Jede Woche",
+      "everyN": "Alle {n} Wochen",
+      "monthly": "Einmal im Monat am {nth, select, first {1.} second {2.} third {3.} fourth {4.} other {letzten}} {day}",
+      "pickDateFirst": "Wählen Sie oben den ersten Termin, um monatlich zu wiederholen.",
+      "daysLabel": "Tage",
+      "hoursHelper": "Andere Zeiten an anderen Tagen? Legen Sie einen zweiten festen Standort an.",
+      "untilLabel": "Wiederholen bis",
+      "untilDate": "Zu einem Datum",
+      "noEnd": "Kein Enddatum",
+      "noEndHelper": "Ohne Enddatum kommen automatisch immer neue Termine hinzu.",
+      "addSkip": "+ Termine auslassen",
+      "skipPick": "Termin zum Auslassen wählen",
+      "removeSkip": "{date} aus den ausgelassenen Terminen entfernen",
+      "skippedLabel": "Ausgelassene Termine",
+      "previewCount": "{summary} · {count, plural, one {# Termin} other {# Termine}}",
+      "anyDate": "Jeden Termin können Sie später einzeln ändern oder absagen.",
+      "noDates": "Zwischen dem ersten Termin und dem Enddatum liegen keine Termine.",
+      "box": "Jeder Termin startet mit diesen Einstellungen",
+      "boxAbove": "Eventtyp, Hinweise für Kunden und Lieferung von oben gelten ebenfalls für jeden Termin.",
+      "deals": "Menüs",
+      "noDeals": "Sie haben noch keine Menüs.",
+      "spacing": "Abstand der Abholzeiten",
+      "spacingUsual": "Wie beim Foodtruck eingestellt",
+      "spacingMins": "Alle {n} Minuten",
+      "add": "Festen Standort hinzufügen",
+      "adding": "Wird hinzugefügt…",
+      "added": "Fester Standort hinzugefügt · {count, plural, one {# Termin} other {# Termine}}",
+      "skipClashes": "{count, plural, one {Diesen Termin} other {Diese # Termine}} auslassen"
+    },
+    "tag": {
+      "weekly": "Fester Standort · {days}",
+      "everyN": "Fester Standort · alle {n} Wochen · {days}",
+      "monthly": "Fester Standort · {nth, select, first {1.} second {2.} third {3.} fourth {4.} other {letzter}} {day}"
+    },
+    "summary": {
+      "weekly": "Jeden {days}",
+      "everyN": "Alle {n} Wochen am {days}",
+      "monthly": "Jeden {nth, select, first {1.} second {2.} third {3.} fourth {4.} other {letzten}} {day} im Monat"
+    },
+    "list": {
+      "changed": "Für diesen Termin geändert",
+      "showLater": "Spätere Termine anzeigen",
+      "showLaterCount": "Spätere Termine anzeigen ({count})",
+      "hideLater": "Spätere Termine ausblenden",
+      "websiteTime": "Ihre Website zeigt für diesen Termin {time} an.",
+      "dismiss": "Ausblenden"
+    },
+    "panel": {
+      "title": "Feste Standorte",
+      "intro": "Orte, an denen Sie jede Woche oder jeden Monat an denselben Tagen stehen. Jeder Termin ist ein normales Event, das Sie einzeln ändern oder absagen können.",
+      "empty": "Noch keine festen Standorte. Schalten Sie „Dieses Event wiederholen“ ein, wenn Sie ein Event hinzufügen.",
+      "until": "Bis {date}",
+      "noEnd": "Kein Enddatum",
+      "ended": "Beendet am {date}",
+      "next": "Nächster Termin: {date}, {time}",
+      "noNext": "Keine anstehenden Termine",
+      "standard": "Standard",
+      "editFuture": "Künftige Termine bearbeiten",
+      "stopFuture": "Künftige Termine beenden",
+      "skipped": "Ausgelassene Termine ({count})",
+      "addBack": "Diesen Termin wieder hinzufügen",
+      "addedBack": "{date} wieder hinzugefügt"
+    },
+    "edit": {
+      "title": "Künftige Termine bearbeiten",
+      "intro": "Änderungen gelten für Termine nach heute. Termine mit Bestellungen, der heutige Termin und einzeln geänderte Termine bleiben, wie sie sind.",
+      "start": "Startzeit",
+      "end": "Endzeit",
+      "van": "Foodtruck",
+      "venue": "Name des Veranstaltungsorts",
+      "type": "Eventtyp",
+      "delivery": "Lieferung",
+      "notes": "Hinweise für Kunden",
+      "cancel": "Abbrechen",
+      "save": "Künftige Termine speichern",
+      "saving": "Wird gespeichert…"
+    },
+    "scope": {
+      "title": "Welche Termine ändern?",
+      "body": "Dieser Termin gehört zu einem festen Standort ({label}).",
+      "onlyThis": "Nur diesen Termin",
+      "onlyThisHelp": "Die anderen Termine bleiben, wie sie sind. Dieser Termin wird als „Für diesen Termin geändert“ markiert.",
+      "thisAndFuture": "Diesen und künftige Termine",
+      "thisAndFutureHelp": "Termine mit Bestellungen und einzeln geänderte Termine bleiben, wie sie sind.",
+      "back": "Zurück"
+    },
+    "notice": {
+      "title": "Künftige Termine aktualisiert",
+      "updated": "{count, plural, =0 {Keine weiteren Termine mussten geändert werden.} one {# Termin aktualisiert.} other {# Termine aktualisiert.}}",
+      "withOrders": "{count, plural, one {Dieser Termin hat Bestellungen und bleibt daher, wie er war:} other {Diese Termine haben Bestellungen und bleiben daher, wie sie waren:}}",
+      "orders": "{date} · {count, plural, one {# Bestellung} other {# Bestellungen}}",
+      "open": "Öffnen",
+      "keptOwn": "{count, plural, one {# Termin hat seine eigenen Änderungen behalten.} other {# Termine haben ihre eigenen Änderungen behalten.}}",
+      "close": "Fertig"
+    },
+    "stop": {
+      "title": "Künftige Termine beenden",
+      "body": "Wählen Sie den letzten Termin, der bleiben soll. Die Termine danach werden entfernt.",
+      "lastKeep": "Letzter Termin, der bleibt",
+      "none": "Keiner nach heute",
+      "ordersStay": "Termine, die schon Bestellungen haben, bleiben.",
+      "confirm": "Künftige Termine beenden",
+      "stopping": "Wird beendet…",
+      "done": "{count, plural, =0 {Es wurden keine Termine entfernt.} one {# Termin entfernt.} other {# Termine entfernt.}}",
+      "kept": "{date} hat {count, plural, one {# Bestellung} other {# Bestellungen}} und bleibt daher. Sagen Sie diesen Termin einzeln ab, wenn Sie nicht da sein werden. Die Kunden werden dann benachrichtigt."
     }
   }
 }

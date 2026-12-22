@@ -107,7 +107,11 @@ export interface NewEventFields {
   /** An event type ALREADY validated as this truck's, or null for Standard. */
   event_type_id?: string | null
   status: 'confirmed' | 'open'
-  source: 'manual' | 'dashboard'
+  /** repeat-events: 'pitch' for a regular pitch's date (lib/regular-pitches/server.ts). */
+  source: 'manual' | 'dashboard' | 'pitch'
+  /** repeat-events: the date's regular pitch. Only a pitch's date sends it, so Manage's and the dashboard's inserts are unchanged; it is
+   *  IN the insert (not a second write) so the unique key (pitch, date) guards the insert itself. */
+  regular_pitch_id?: string | null
   auto_open: boolean
   auto_close: boolean
   /** Set when the event is created already started (the dashboard); null from Manage. */
@@ -124,7 +128,7 @@ export async function insertTruckEvent(
   truckId: string,
   f: NewEventFields,
   now: string = new Date().toISOString(),
-): Promise<{ data: Record<string, unknown> | null; error: { message: string } | null }> {
+): Promise<{ data: Record<string, unknown> | null; error: { message: string; code?: string } | null }> {
   const { venue_name, town, postcode, address, event_date, start_time, end_time, notes, latitude, longitude, van_id } = f
   const targetTruckId = truckId
   const eventStatus = f.status
@@ -135,8 +139,8 @@ export async function insertTruckEvent(
   const seededOrderReady = await getVanOrderReadyDefault(supabase, targetTruckId, resolvedVanId)
   const resolvedPlaceId = await resolveEventPlaceId(supabase, targetTruckId, f.picked_place_id ?? null, venue_name, town)
   const typedEventTypeId = f.event_type_id ?? null
-  const { data, error } = await supabase.from('truck_events').insert({ truck_id: targetTruckId, venue_name, town: town ?? null, postcode: postcode ?? null, address, event_date, start_time, end_time, notes, latitude: latitude ?? null, longitude: longitude ?? null, van_id: resolvedVanId ?? null, order_ready_override: typedEventTypeId ? null : seededOrderReady, order_ready_source: typedEventTypeId ? null : 'seed', event_type_id: typedEventTypeId, source: f.source, status: eventStatus, confirmed_at: now, auto_open: f.auto_open, auto_close: f.auto_close, truck_place_id: resolvedPlaceId, opened_at: f.opened_at ?? null }).select().single()
-  return { data: (data as Record<string, unknown> | null) ?? null, error: error ? { message: error.message } : null }
+  const { data, error } = await supabase.from('truck_events').insert({ truck_id: targetTruckId, venue_name, town: town ?? null, postcode: postcode ?? null, address, event_date, start_time, end_time, notes, latitude: latitude ?? null, longitude: longitude ?? null, van_id: resolvedVanId ?? null, order_ready_override: typedEventTypeId ? null : seededOrderReady, order_ready_source: typedEventTypeId ? null : 'seed', event_type_id: typedEventTypeId, source: f.source, status: eventStatus, confirmed_at: now, auto_open: f.auto_open, auto_close: f.auto_close, truck_place_id: resolvedPlaceId, opened_at: f.opened_at ?? null, ...(f.regular_pitch_id ? { regular_pitch_id: f.regular_pitch_id } : {}) }).select().single()
+  return { data: (data as Record<string, unknown> | null) ?? null, error: error ? { message: error.message, code: (error as { code?: string }).code } : null }
 }
 
 /** Auto-create event_deals from the truck's current bundle defaults (unchanged from Manage). */

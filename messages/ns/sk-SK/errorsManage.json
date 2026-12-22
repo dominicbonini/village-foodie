@@ -235,5 +235,16 @@
   "cost_invalid": "Zadajte náklady 0 alebo viac, alebo pole nechajte prázdne.",
   "event_cannot_start": "{status, select, unconfirmed {Túto akciu nemožno spustiť (neschválená).} open {Túto akciu nemožno spustiť (už spustená).} cancelled {Túto akciu nemožno spustiť (zrušená).} other {Túto akciu nemožno spustiť ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {Túto akciu nemožno ukončiť (neschválená).} confirmed {Túto akciu nemožno ukončiť (nespustená).} closed {Túto akciu nemožno ukončiť (už skončila).} cancelled {Túto akciu nemožno ukončiť (zrušená).} other {Túto akciu nemožno ukončiť ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Táto akcia už nepotrebuje schválenie (už schválená).} open {Táto akcia už nepotrebuje schválenie (už spustená).} closed {Táto akcia už nepotrebuje schválenie (už skončila).} cancelled {Táto akcia už nepotrebuje schválenie (zrušená).} other {Táto akcia už nepotrebuje schválenie ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Táto akcia už nepotrebuje schválenie (už schválená).} open {Táto akcia už nepotrebuje schválenie (už spustená).} closed {Táto akcia už nepotrebuje schválenie (už skončila).} cancelled {Táto akcia už nepotrebuje schválenie (zrušená).} other {Táto akcia už nepotrebuje schválenie ({status}).}}",
+  "van_clash": "{van} už má akciu {date} od {start} do {end}.",
+  "van_clash_more": "{van} už má akciu {date} od {start} do {end} (a {count, plural, one {# ďalší dátum} few {# ďalšie dátumy} many {# ďalšieho dátumu} other {# ďalších dátumov}}).",
+  "van_clash_unnamed": "Váš food truck už má akciu {date} od {start} do {end}.",
+  "van_clash_unnamed_more": "Váš food truck už má akciu {date} od {start} do {end} (a {count, plural, one {# ďalší dátum} few {# ďalšie dátumy} many {# ďalšieho dátumu} other {# ďalších dátumov}}).",
+  "pitch_invalid": "Skontrolujte pravidelné miesto: miesto, časy, dni a dátumy.",
+  "pitch_no_dates": "Z týchto volieb nevychádzajú žiadne dátumy. Skontrolujte dni a dátum konca.",
+  "pitch_past_date": "Prvý dátum nemôže byť v minulosti.",
+  "pitch_not_found": "Toto pravidelné miesto sa nenašlo. Načítajte stránku znova.",
+  "pitch_date_not_skipped": "Tento dátum nepatrí medzi vynechané dátumy tohto pravidelného miesta.",
+  "pitch_date_past": "Tento dátum už uplynul.",
+  "pitch_date_after_end": "Tento dátum je po poslednom dátume tohto pravidelného miesta."
 }

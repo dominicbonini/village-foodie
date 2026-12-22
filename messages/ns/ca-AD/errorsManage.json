@@ -235,5 +235,16 @@
   "cost_invalid": "Introdueix un cost de 0 o més, o deixa la casella buida.",
   "event_cannot_start": "{status, select, unconfirmed {No es pot iniciar aquest esdeveniment (no s’ha aprovat).} open {No es pot iniciar aquest esdeveniment (ja s’ha iniciat).} cancelled {No es pot iniciar aquest esdeveniment (està cancel·lat).} other {No es pot iniciar aquest esdeveniment ({status}).}}",
   "event_cannot_finish": "{status, select, unconfirmed {No es pot acabar aquest esdeveniment (no s’ha aprovat).} confirmed {No es pot acabar aquest esdeveniment (no s’ha iniciat).} closed {No es pot acabar aquest esdeveniment (ja s’ha acabat).} cancelled {No es pot acabar aquest esdeveniment (està cancel·lat).} other {No es pot acabar aquest esdeveniment ({status}).}}",
-  "event_cannot_dismiss": "{status, select, confirmed {Aquest esdeveniment ja no s’ha d’aprovar (ja està aprovat).} open {Aquest esdeveniment ja no s’ha d’aprovar (ja s’ha iniciat).} closed {Aquest esdeveniment ja no s’ha d’aprovar (ja s’ha acabat).} cancelled {Aquest esdeveniment ja no s’ha d’aprovar (està cancel·lat).} other {Aquest esdeveniment ja no s’ha d’aprovar ({status}).}}"
+  "event_cannot_dismiss": "{status, select, confirmed {Aquest esdeveniment ja no s’ha d’aprovar (ja està aprovat).} open {Aquest esdeveniment ja no s’ha d’aprovar (ja s’ha iniciat).} closed {Aquest esdeveniment ja no s’ha d’aprovar (ja s’ha acabat).} cancelled {Aquest esdeveniment ja no s’ha d’aprovar (està cancel·lat).} other {Aquest esdeveniment ja no s’ha d’aprovar ({status}).}}",
+  "van_clash": "{van} ja té un esdeveniment el {date} de {start} a {end}.",
+  "van_clash_more": "{van} ja té un esdeveniment el {date} de {start} a {end} (i {count, plural, one {# data més} other {# dates més}}).",
+  "van_clash_unnamed": "El teu vehicle ja té un esdeveniment el {date} de {start} a {end}.",
+  "van_clash_unnamed_more": "El teu vehicle ja té un esdeveniment el {date} de {start} a {end} (i {count, plural, one {# data més} other {# dates més}}).",
+  "pitch_invalid": "Revisa la parada habitual: el lloc, l’horari, els dies i les dates.",
+  "pitch_no_dates": "Amb aquestes opcions no surt cap data. Revisa els dies i la data de final.",
+  "pitch_past_date": "La data d’inici no pot ser passada.",
+  "pitch_not_found": "No s’ha trobat aquesta parada habitual. Torna a carregar la pàgina.",
+  "pitch_date_not_skipped": "Aquesta data no és una de les dates omeses d’aquesta parada habitual.",
+  "pitch_date_past": "Aquesta data ja ha passat.",
+  "pitch_date_after_end": "Aquesta data és posterior a l’última data d’aquesta parada habitual."
 }
