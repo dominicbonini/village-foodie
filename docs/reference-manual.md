@@ -1279,6 +1279,7 @@ board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings 
 - **Inbound schedule:** reads a truck's pitch skips once per request (no `.contains`, so `_fake-pg` harnesses work).
 - **`scripts/_fake-pg.cjs`:** embedded-table filters (`trucks.active`), `.match()`, `.contains()` and the `is/eq/neq` forms of `.or()`
   (with `referencedTable`) — additive; harnesses using it compared with the committed tree.
+- **A private event off the truck's plan is refused before anything is written** (`upsert_event` create): before, the plan's refusal came after the insert, so a public event was saved anyway.
 - **`loadEvents(quiet)`** in Manage: a pitch change reloads the events without the spinner (the spinner unmounted the Stop result).
 - **Harnesses:** `scripts/repeat-events.cjs` (new, listed); re-pinned places-tab and schedule-graphics-places (the third pill).
 - **Open items:** 109–112.

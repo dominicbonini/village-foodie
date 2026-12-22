@@ -1,0 +1,67 @@
+  · Pizzeria Gusto before: events 110 df7b2f7fbef4fe26e7a09f3d5aa3ae17 · orders 1029 a3dbb9853ec87f95f93837ce98c6cab5 · pitches 0 
+  · stopped 24 pitch(es) left by an earlier run
+  · cancelled 2 "RP" date(s) left by an earlier run
+
+── 1 · weekly, every 2 weeks, monthly 1st and last — with and without an end date, with skipped dates ──
+  ✓ every week, Tue and Thu, until a date, one date skipped: created
+  ✓ …13 dates made, one per date, the skipped Tuesday left out, each an ordinary confirmed event (source 'pitch', van 1, 17:00–20:30)
+  ✓ every 2 weeks, no end date: dates every 14 days up to 12 weeks ahead, generated_until = today + 84
+  ✓ monthly, the 1st Saturday, until a date: one date a month, each the first Saturday
+  ✓ monthly, the last Friday, no end date: each date the last Friday of its month, none past 12 weeks
+  ✓ a first date in the past is refused (no past dates are made)
+
+── 2 · a Saturday 22:00–01:00 pitch across the UK clock change (Sun 28 Mar 2027) ───────────────────────
+  ✓ 20 Mar, 27 Mar (the clocks go forward that night), 3 Apr — each 22:00–01:00 wall clock, no date moved
+  ✓ the same van at 00:30 on Sunday 28 Mar clashes with the Saturday-night date (one timeline across midnight and the change)
+
+── 3 · the same-van clash — blocked everywhere in Manage, never across two vans ────────────────────────
+  ✓ a regular pitch on van 1 over "RP Weekly Green"'s Tuesdays is refused, naming the van and the date, with the clashing dates
+  · the sentence: "Van1 already has an event on Tue 29 Dec from 17:00 to 20:30 (and 2 more dates)."
+  ✓ …with those dates skipped ("Skip these dates" on the screen), it is made: one date, the Tuesday "RP Weekly Green" skips
+  ✓ the same place and times on van 2: allowed (two vans never clash)
+  ✓ Add event / Copy / import (upsert_event, create) on van 1 over the first Tuesday: refused 409, no "anyway"
+  ✓ …back to back (20:30 after 17:00–20:30) is fine
+
+── 4 · editing one date vs future dates — with a date that has orders and a date changed on its own ────
+  ✓ "Only this date": that date moves to 18:00 and is marked "Changed for this date"; no other date moves
+  · a pre-order on 2027-01-12 (null) for Caprese Panini: placed
+  ✓ a date of the pitch has an order (placed through /api/orders/submit, the customer route)
+  ✓ "This date and future dates": this date and every later date without orders or its own change move to 17:30–21:00
+  ✓ …the date changed on its own keeps 18:00; the date with an order keeps 17:00–20:30; the earlier date is untouched
+  ✓ …the notice: 9 dates updated, "2027-01-12 · 1 order", 1 kept its own changes
+  ✓ …and the pitch itself now starts at 17:30 (new dates follow it)
+  ✓ a date whose notes were changed on their own (notes alone never ask the question)
+  ✓ "Edit future dates" › notes: every later date that still had the pitch's old notes gets the new ones; the date with its own notes and the date with an order keep theirs
+  ✓ "Edit future dates" › van 2 over van 2's own pitch at the same times: refused, the clash sentence names van 2
+
+── 5 · cancel one date (it becomes a skipped date), then "Add this date back" ──────────────────────────
+  ✓ cancelling a date works as before and records it as skipped
+  ✓ the Regular pitches pill lists it under "Skipped dates", with the next date and the count
+  ✓ "Add this date back": a fresh date, with the pitch's current times (17:30–21:00) and notes; no longer skipped
+  ✓ …a date that was never skipped cannot be "added back"
+
+── 6 · "Stop future dates" with a later date that has orders ───────────────────────────────────────────
+  ✓ stop after 2026-12-31: the later dates without orders are removed; 2027-01-12 (1 order) stays and is named
+  ✓ no stock rows are left behind for a removed date (stock rows with no event: as many as before the run)
+
+── 7 · the daily top-up (no end date): 12 weeks ahead, never backfilled, never twice ───────────────────
+  ✓ run as if two weeks on: the dates up to that day + 84 are added (one more fortnight), generated_until moves with it
+  ✓ …and run again: nothing more (a date is never made twice)
+  ✓ the cron route (Vercel's Bearer secret): 200, nothing due today (every open pitch is already 12 weeks ahead)
+  ✓ …and without it: 401
+
+── 8 · the discovery feed: filters in the query, dates capped per truck — compared with the committed route 
+  ✓ www.hatchgrab.com: 200 both, same shape (keys of an event), every event the committed route listed is still listed (0 → 0)
+  · www.hatchgrab.com: trucks 0 → 0; most dates for one truck 0
+  ✓ www.villagefoodie.co.uk: 200 both, same shape (keys of an event), every event the committed route listed is still listed (438 → 438)
+  · www.villagefoodie.co.uk: trucks 30 → 30; most dates for one truck 65
+
+── 9 · Pizzeria Gusto ──────────────────────────────────────────────────────────────────────────────────
+  ✓ Pizzeria Gusto: events and orders byte-identical (hash of every column but the three new ones), no pitch, no new column set
+
+── clean-up: every "RP" pitch stopped today; the order date and the one-off cancelled through the app ──
+  ✓ no future "RP" date is left live on test-truck (1 cancelled with their test orders; emails captured, not sent)
+  ✓ the temporary second van is removed again (Manage's soft delete); test-truck is back to one active van
+  · outbound requests answered here, never sent: 3 (api.brevo.com)
+
+✅ repeat-events live: 37 passed, 0 failed

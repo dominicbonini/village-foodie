@@ -1,0 +1,30 @@
+
+── screens 3 and 5 · the Regular pitches pill — laptop ─────────────────────────────────────────────────
+  ✓ the pill: "Regular pitches (18)" (between Events and Event types)
+  ✓ one card per pitch (18)
+  · shot s3-laptop-01-cards.png
+  ✓ a card: place, days and times, van, "Until …", "Next: …", both buttons
+  ✓ "Skipped dates (1)" opens to the date and "Add this date back"
+  · shot s3-laptop-02-card-skipped.png
+  ✓ "Edit future dates" opens with the pitch's times, place and the settings each date starts with
+  · shot s3-laptop-03-edit-future.png
+  · stopping: RP Weekly Green
+  · shot s5-laptop-01-stop.png
+  ✓ stopped: "No dates were removed."
+  · shot s5-laptop-02-stop-result.png
+  · "RP Weekly Green" (stopped by the live run, one date kept for its order): RP Weekly Green |  | Ridgewell CO9 4PT |  | Every Tuesday and Thursday · 17:30–21:00 · Van1 |  | Standard · Until Tue 29 Dec |  | Next: Tue 12 Jan, 17:00 |  | Edit future dates | Stop future dates
+  ✓ no page errors (laptop)
+
+── screens 3 and 5 · the Regular pitches pill — phone ──────────────────────────────────────────────────
+  ✓ the pill: "Regular pitches (18)" (between Events and Event types)
+  ✓ one card per pitch (18)
+  · shot s3-phone-01-cards.png
+  ✓ a card: place, days and times, van, "Until …", "Next: …", both buttons
+  ✓ "Skipped dates (1)" opens to the date and "Add this date back"
+  · shot s3-phone-02-card-skipped.png
+  ✓ "Edit future dates" opens with the pitch's times, place and the settings each date starts with
+  · shot s3-phone-03-edit-future.png
+  ✓ no page errors (phone)
+  · /api/manage posts sent to the in-process route: list_pitches, get_vans, get_exclusion_terms, stop_pitch
+
+✅ repeat-events screens: 13 passed, 0 failed, 8 shots
