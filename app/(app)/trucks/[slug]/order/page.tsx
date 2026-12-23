@@ -8,6 +8,10 @@ import { isPlausiblePhone, phonePlaceholder, type PhoneCopy } from '@/lib/phone'
 import { phoneErrorMessage } from '@/lib/phone-message'
 import { isDemoIdentifier, displayTruckName } from '@/lib/demo'
 import { DemoGetStarted } from '@/components/DemoGetStarted'
+import dynamic from 'next/dynamic'
+import { useServerAdmin } from '@/components/admin/admin-presence'   // admin-access-refresh
+// admin-access-refresh: the admin's menu loads only when an admin is on a demo order page — never in a customer's bundle.
+const DemoAdminMenu = dynamic(() => import('@/components/admin/DemoAdminMenu'), { ssr: false })
 import { addDemoWalkOrder } from '@/lib/demo-board-build'
 import '@/lib/i18n/catalog/demoWalk'
 import '@/lib/i18n/catalog/demo'
@@ -5177,6 +5181,16 @@ function Hdr({ slug, truck, scrolled, showBack = true, bannerRef }: { slug: stri
   }, [isDemo, slug])
   // Customer-facing name — trailing "(code)" stripped for display only. See lib/demo.ts.
   const truckName = displayTruckName(truck?.name)
+  // admin-access-refresh (23 December 2026): on a DEMO order page, an admin's menu with its Admin entry (components/admin/DemoAdminMenu.tsx,
+  // the existing UserMenu) beside Back — asked of /api/auth/me on a demo only; a real truck's order page asks nothing new. Not inside
+  // the walkthrough's laptop phone frame (its top bar has the menu). For everyone else the right-hand side is exactly as before.
+  const adminMe = useServerAdmin(isDemo)
+  const adminMenu = adminMe.admin && !demoInFrame
+  const backLink = showBack && truck ? (
+    <a href={`/trucks/${slug}/order`} className="text-slate-400 hover:text-white text-xs font-bold transition-colors shrink-0 z-20">
+      {t('back')}
+    </a>
+  ) : null
   return (
     <>
     <header className="bg-slate-900 text-white py-3 px-4 sticky top-0 z-50 shadow-md h-[60px] flex items-center">
@@ -5219,11 +5233,9 @@ function Hdr({ slug, truck, scrolled, showBack = true, bannerRef }: { slug: stri
            own order page by slug (Manual s.7) — /trucks/[slug] is the discovery profile
            and 404s for a HatchGrab-only tenant. Full navigation (<a>) so it lands on a
            fresh menu even from the error/unavailable states (same URL otherwise). */}
-        {showBack && truck && (
-          <a href={`/trucks/${slug}/order`} className="text-slate-400 hover:text-white text-xs font-bold transition-colors shrink-0 z-20">
-            {t('back')}
-          </a>
-        )}
+        {adminMenu
+          ? <div className="flex items-center gap-3 shrink-0 z-20">{backLink}<DemoAdminMenu token={slug} admin name={adminMe.name} email={adminMe.email} /></div>
+          : backLink}
 
       </div>
     </header>

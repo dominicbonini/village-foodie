@@ -12,6 +12,8 @@
 // ⚠️ THE RULES ARE IN lib/partners.ts (pure, proven by scripts/partners-1.cjs); this file renders their answers.
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import InlineField from '@/components/admin/InlineField'
+import { useAdminRefresh } from '@/components/admin/admin-refresh'   // admin-access-refresh
+import { nativeAuthHeader } from '@/lib/native/session'
 import ComposeWindow, { type ComposeSnapshot, type ReplyTarget } from '@/components/admin/ComposeWindow'
 import EmailReadingPanel, { PAGE_HEADER_ID } from '@/components/admin/EmailReadingPanel'
 import { getPartnerOutbox } from '@/components/admin/partner-outbox'
@@ -68,10 +70,12 @@ export default function PartnersTab() {
   const [error, setError] = useState<string | null>(null)
   const today = londonToday(new Date())
 
-  const loadList = useCallback(async () => {
-    const r = await fetch('/api/admin/partners').catch(() => null)
+  // admin-access-refresh (23 December 2026): `silent === true` = Admin's automatic / Refresh reload — a failure keeps the list.
+  const loadList = useCallback(async (silent?: boolean) => {
+    // admin-access-refresh: no-store, and the native app's Bearer (it sent none, so the app could not read the list).
+    const r = await fetch('/api/admin/partners', { cache: 'no-store', headers: await nativeAuthHeader() }).catch(() => null)
     const j = (await r?.json().catch(() => null)) as { ok?: boolean; partners?: Partner[]; refusal?: string } | null
-    if (!j || j.ok !== true) { setLoaded(j?.refusal ?? 'The partner list could not be read.'); return }
+    if (!j || j.ok !== true) { if (silent !== true) setLoaded(j?.refusal ?? 'The partner list could not be read.'); return }
     setPartners(j.partners ?? [])
     setLoaded('ok')
   }, [])
@@ -82,11 +86,13 @@ export default function PartnersTab() {
     setDetail({ partner: j.partner, messages: j.messages, events: j.events })
   }, [])
   const loadOverview = useCallback(async () => {
-    const r = await fetch('/api/admin/partners/programme?view=overview').catch(() => null)
+    const r = await fetch('/api/admin/partners/programme?view=overview', { cache: 'no-store', headers: await nativeAuthHeader() }).catch(() => null)
     const j = (await r?.json().catch(() => null)) as (Overview & { ok?: boolean }) | null
     if (j?.ok) setOverview(j)
   }, [])
-  useEffect(() => { void Promise.resolve().then(loadList); void Promise.resolve().then(loadOverview) }, [loadList, loadOverview])
+  useEffect(() => { void Promise.resolve().then(() => loadList()); void Promise.resolve().then(loadOverview) }, [loadList, loadOverview])
+  // admin-access-refresh: the list and the programme overview. NOT the open partner's detail — its drafts and panels stay as they are.
+  useAdminRefresh('partners', () => Promise.all([loadList(true), loadOverview()]))
   useEffect(() => { if (selectedId) void Promise.resolve().then(() => loadDetail(selectedId)) }, [selectedId, loadDetail])
 
   /** One partner row changed on the server: put it in the list and the detail. */

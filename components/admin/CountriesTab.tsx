@@ -22,6 +22,7 @@
 // columns sent before this layout.
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useAdminRefresh } from '@/components/admin/admin-refresh'   // admin-access-refresh
 import { createPortal } from 'react-dom'
 import { nativeAuthHeader } from '@/lib/native/session'
 import { ComparisonStatusPanel } from '@/components/admin/ComparisonStatusPanel'
@@ -89,7 +90,7 @@ const BADGE: Record<Status, string> = {
 
 async function call(method: 'GET' | 'PUT' | 'POST' | 'DELETE', body?: unknown): Promise<{ ok: boolean; status: number; data: Record<string, unknown> }> {
   const res = await fetch('/api/admin/countries', {
-    method,
+    method, cache: 'no-store',   // admin-access-refresh: never a stored answer
     headers: { 'Content-Type': 'application/json', ...(await nativeAuthHeader()) },
     body: body === undefined ? undefined : JSON.stringify(body),
   })
@@ -168,6 +169,28 @@ export default function CountriesTab() {
     }).catch(() => { if (!cancelled) { setLoadError('The countries could not be loaded.'); setLoaded(true) } })
     return () => { cancelled = true }
   }, [])
+
+  // admin-access-refresh (23 December 2026): Admin's automatic / Refresh reload. A row being edited (its form differs from the row it
+  // was seeded from) keeps its form and its column state; every other row takes the server's values, and a new country gets a form.
+  // A failure changes nothing. The search, the filter, the add form and the scroll position are separate state and stay.
+  const rowsRef = useRef(rows)
+  useEffect(() => { rowsRef.current = rows })
+  useAdminRefresh('countries', async () => {
+    const r = await call('GET').catch(() => null)
+    if (!r || !r.ok) return
+    const list = r.data.countries as CountrySettings[]
+    const before = new Map(rowsRef.current.map(c => [c.countryCode, c]))
+    setForms(prev => Object.fromEntries(list.map(c => {
+      const old = before.get(c.countryCode), f = prev[c.countryCode]
+      const editing = !!(old && f && JSON.stringify(f) !== JSON.stringify(rowToForm(old)))
+      return [c.countryCode, editing ? f : rowToForm(c)]
+    })))
+    setCols(prev => Object.fromEntries(list.map(c => [c.countryCode, prev[c.countryCode] ?? IDLE])))
+    setRows(list)
+    setCounts(r.data.truckCounts as Record<string, number>)
+    setUnreadable(Array.isArray(r.data.unreadable) ? r.data.unreadable as { code: string; reason: string }[] : [])
+    setLoadError(null)
+  })
 
   const setField = <K extends Field>(code: string, field: K, value: CountryForm[K]) => {
     setForms(prev => ({ ...prev, [code]: { ...prev[code], [field]: value } }))

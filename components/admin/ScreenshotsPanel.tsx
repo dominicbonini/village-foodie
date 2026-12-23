@@ -38,6 +38,7 @@
 // defers to /api/admin/screenshot-events, which calls verifyAdmin. A non-admin POST returns 401.
 
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react'
+import { useAdminRefresh } from '@/components/admin/admin-refresh'   // admin-access-refresh
 import { nativeAuthHeader } from '@/lib/native/session'
 import { prospectPath } from '@/lib/outreach-queue'
 import {
@@ -130,7 +131,7 @@ export default function ScreenshotsPanel() {
 
   const loadLog = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/screenshot-events', { headers: { ...await nativeAuthHeader() } })
+      const res = await fetch('/api/admin/screenshot-events', { headers: { ...await nativeAuthHeader() }, cache: 'no-store' })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) return
       setLogRows(Array.isArray(data?.rows) ? data.rows : [])
@@ -143,6 +144,9 @@ export default function ScreenshotsPanel() {
   }, [])
 
   useEffect(() => { void loadLog() }, [loadLog])
+  // admin-access-refresh (23 December 2026): the processing log reloads with Admin's refresh (already quiet on failure). The upload
+  // queue and the chosen country are separate state and stay.
+  useAdminRefresh('screenshots', () => loadLog())
 
   // 🔴 THE ONE GUARD: drop, pick and paste all come through here, and none is accepted until a country is
   // chosen (Phase 2D-2). Each file is stamped with the country at this moment.

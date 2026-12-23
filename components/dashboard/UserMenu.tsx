@@ -32,6 +32,12 @@ interface UserMenuProps {
   /** Identity block (name + email). Passed false by the DEMO dashboard: an anonymous visitor has no
    *  account, so it rendered a bare "—" placeholder — a profile row for a profile that doesn't exist. */
   showIdentity?: boolean
+  /** admin-access-refresh: the native-only device items (van chooser, "This device"). Defaults TRUE — every existing caller unchanged;
+   *  components/admin/DemoAdminMenu.tsx passes false (an admin's way back to Admin from a demo screen configures no device). */
+  deviceItems?: boolean
+  /** admin-access-refresh: which edge of the button the dropdown lines up with. Defaults 'right' (every existing caller unchanged); the
+   *  demo kitchen screen's admin menu sits near the LEFT edge of a phone, so it opens to the right ('left'). */
+  align?: 'left' | 'right'
   // Screen toggle — BINARY: `keepScreenOn` carries the ACTUAL held-state (green on / grey off). Failure copy
   // is a toast raised by the parent's onToggleScreenOn, not a label here.
   keepScreenOn?: boolean
@@ -59,6 +65,8 @@ export default function UserMenu({
   isAdmin,
   showSignOut = true,
   showIdentity = true,
+  deviceItems = true,
+  align = 'right',
   keepScreenOn = false,
   onToggleScreenOn,
   soundEnabled = true,
@@ -113,7 +121,7 @@ export default function UserMenu({
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
 
           {/* Dropdown */}
-          <div className="absolute right-0 mt-2 w-60 bg-white rounded-xl shadow-lg border border-slate-100 z-50 overflow-hidden">
+          <div className={`absolute ${align === 'left' ? 'left-0' : 'right-0'} mt-2 w-60 bg-white rounded-xl shadow-lg border border-slate-100 z-50 overflow-hidden`}>
 
             {/* Identity block — the LOGGED-IN USER (not the viewed truck). Line 1 = their name
                 (or email if no name), line 2 = their email (omitted when it would duplicate line 1). */}
@@ -195,11 +203,11 @@ export default function UserMenu({
             {/* Van chooser (native only) — always shows the CURRENT van; switchable when the truck has >1
                 van (any truck member may switch — permission note lives in VanMenuChooser). Self-guards on
                 isNativeApp + renders null until the van state loads. */}
-            <VanMenuChooser token={token} />
+            {deviceItems && <VanMenuChooser token={token} />}
 
             {/* This device (native app only) — per-device/user config, NOT role-gated and NOT sm:hidden so
                 a staff member who can't reach Manage can still configure their own device on the iPad. */}
-            {isNativeApp() && (
+            {deviceItems && isNativeApp() && (
               <button
                 onClick={() => { setDeviceOpen(true); setOpen(false) }}
                 className="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 w-full text-left"

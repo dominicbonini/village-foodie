@@ -24,6 +24,7 @@
 // entry, its plan and its features verified. Until all three are, the page shows that competitor to admins only.
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useAdminRefresh } from '@/components/admin/admin-refresh'   // admin-access-refresh
 // competitor-check-1: the "Automatic checks" view (what the competitor checker found, to accept or reject).
 import AutomaticChecks from '@/components/admin/AutomaticChecks'
 import { nativeAuthHeader } from '@/lib/native/session'
@@ -62,7 +63,7 @@ type Feat = ComparisonFeature & { label: string; explain: string; ours: string |
 
 async function call(method: 'GET' | 'POST', body?: unknown): Promise<{ ok: boolean; status: number; data: Record<string, unknown> }> {
   const res = await fetch('/api/admin/pricing-check', {
-    method,
+    method, cache: 'no-store',   // admin-access-refresh: never a stored answer
     headers: { 'Content-Type': 'application/json', ...(await nativeAuthHeader()) },
     body: body === undefined ? undefined : JSON.stringify(body),
   })
@@ -122,12 +123,16 @@ export default function PricingCheckTab() {
     return () => { off = true }
   }, [])
 
-  const load = async () => {
-    const r = await call('GET')
-    if (!r.ok) { setLoadError(typeof r.data.error === 'string' ? r.data.error : 'The pricing check could not be loaded.'); return }
+  // admin-access-refresh (23 December 2026): `silent` = Admin's automatic / Refresh reload — a failure keeps what is shown. The same
+  // reload every save already does: the chosen country, filters, view and any open editor are separate state and stay.
+  const load = async (silent = false) => {
+    const r = await call('GET').catch(() => null)
+    if (!r) { if (!silent) setLoadError('The pricing check could not be loaded.'); return }
+    if (!r.ok) { if (!silent) setLoadError(typeof r.data.error === 'string' ? r.data.error : 'The pricing check could not be loaded.'); return }
     setLoadError(null)
     setState(r.data as unknown as State)
   }
+  useAdminRefresh('pricing', () => load(true))
   useEffect(() => {
     let cancelled = false
     call('GET').then(r => {

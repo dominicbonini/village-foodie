@@ -28,6 +28,7 @@
 import { useEffect, useMemo, useState, useCallback, useRef, memo } from 'react'
 import { useRouter } from 'next/navigation'
 import { nativeAuthHeader } from '@/lib/native/session'
+import { useAdminRefresh } from '@/components/admin/admin-refresh'   // admin-access-refresh
 import ScheduleEventsPopup from '@/components/admin/ScheduleEventsPopup'
 import type { MailImportResult, MailImportResponse } from '@/lib/outreach-mail-import-result'
 // Only the two GATING helpers are needed here now; the picker, the renderer, the footer and the
@@ -502,12 +503,16 @@ export default function OutreachPanel() {
   }, [openProspect])
   const openSchedule = useCallback((pr: Prospect) => setSchedFor(pr), [])
 
-  const load = useCallback(async () => {
+  // admin-access-refresh (23 December 2026): `silent === true` = Admin's automatic / Refresh reload. A refusal or failure keeps the list
+  // as it is (no "denied", no error); success is the same as ever (the rows, then the nonce, so Today re-reads too). Filters, the
+  // scroll position and an open prospect are separate state and stay.
+  const load = useCallback(async (silent?: boolean) => {
+    const quiet = silent === true
     try {
       const h = await nativeAuthHeader()
-      const res = await fetch('/api/admin/outreach', { headers: h, credentials: 'same-origin' })
-      if (res.status === 404 || res.status === 401) { setDenied(true); setChecking(false); return }
-      if (!res.ok) { setError(`Could not load (${res.status})`); setChecking(false); return }
+      const res = await fetch('/api/admin/outreach', { headers: h, credentials: 'same-origin', cache: 'no-store' })
+      if (res.status === 404 || res.status === 401) { if (quiet) return; setDenied(true); setChecking(false); return }
+      if (!res.ok) { if (quiet) return; setError(`Could not load (${res.status})`); setChecking(false); return }
       const data = await res.json()
       setProspects(data.prospects || [])
       // 🔴 BUMPED ONLY ON A SUCCESSFUL READ, AND AFTER THE ROWS ARE SET. Every early return above leaves
@@ -517,12 +522,14 @@ export default function OutreachPanel() {
       setRefreshNonce(x => x + 1)
       setChecking(false)
     } catch {
+      if (quiet) return
       setError('Could not reach the server')
       setChecking(false)
     }
   }, [])
 
   useEffect(() => { load() }, [load])
+  useAdminRefresh('outreach', () => load(true))
 
   /**
    * 🔴 BACK PUTS THE LIST WHERE IT WAS. A modal left the page underneath it untouched; a route change

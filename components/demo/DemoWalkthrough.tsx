@@ -40,6 +40,7 @@
 //   The email moved here from before the upload: "Email me the link" (EmailLinkBox) → /api/demo/walkthrough 'email' — stored on the
 //   demo, the existing link email sent, remembered in this tab for the Start free prefill and Questions?, then "Sent".
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import DemoAdminMenu from '@/components/admin/DemoAdminMenu'   // admin-access-refresh
 import { DemoBoard, type WalkStatus } from '@/components/demo/DemoBoard'   // demo-kitchen-3: the real dashboard (was the kitchen screen)
 import { DemoGetStarted } from '@/components/DemoGetStarted'
 import { DemoQuestion } from '@/components/demo/DemoQuestion'   // demo-kitchen-4: "Questions?"
@@ -257,6 +258,8 @@ export function DemoWalkthrough({ slug, kitchenToken = null, questionToken = nul
           <div className="ml-auto">
             {startFree('whitespace-nowrap bg-orange-600 hover:bg-orange-700 text-white text-sm font-black px-4 py-2 rounded-full', `${t('startFreeMonths', { months })} →`, startSignup)}
           </div>
+          {/* admin-access-refresh (23 December 2026): an admin's way back to Admin (nothing for anyone else). */}
+          <DemoAdminMenu token={slug} />
         </header>
         <div className="flex-1 w-full max-w-[1440px] mx-auto px-6 py-6 grid grid-cols-[400px_1fr] gap-8 items-start">
           <div>
@@ -311,6 +314,8 @@ export function DemoWalkthrough({ slug, kitchenToken = null, questionToken = nul
       <div className="shrink-0 flex items-center justify-center gap-3 h-11 px-3 bg-orange-50 border-b border-orange-200 shadow-sm" data-demo-slim data-demo-screen-banner>
         <p className="min-w-0 truncate text-sm font-bold text-orange-700" data-demo-slim-text>{demoBannerLabel(bannerLocale, tDemo('marker'), t('yourScreen'))}</p>
         {startFree('shrink-0 whitespace-nowrap bg-orange-600 hover:bg-orange-700 text-white text-sm font-black leading-none px-3.5 py-2 rounded-full', t('bannerStart'))}
+        {/* admin-access-refresh: an admin's way back to Admin (nothing for anyone else). */}
+        <DemoAdminMenu token={slug} />
       </div>
       <div className="flex-1 min-h-0 relative bg-slate-50" data-kitchen>
         {kitchenToken

@@ -38,6 +38,7 @@ import WelcomeEmailStatus, { type WelcomeAttemptView } from '@/components/admin/
 import { TruckPartnerCode } from '@/components/admin/TruckPartnerCode'   // partner-code-admin-1: Edit › Partner code
 import FaqTab from '@/components/admin/FaqTab'                       // faq-1: the FAQ's sections, questions, check and notes
 import InboxTab from '@/components/admin/InboxTab'                   // inbox-1: every incoming email, read and answered side by side
+import { AdminRefreshProvider, AdminRefreshButton, useAdminRefreshHost, useRegisterAdminRefresh } from '@/components/admin/admin-refresh'   // admin-access-refresh
 import { OPEN_INBOX_EVENT, INBOX_COUNT_EVENT } from '@/lib/inbox/open'
 import { useSignupCountries } from '@/components/setup/WhereBasedStep'  // switched-on countries (create-truck)
 
@@ -322,6 +323,10 @@ export default function AdminPage() {
     if (t && Object.prototype.hasOwnProperty.call(ADMIN_TABS, t)) setAdminTab(t as AdminTab)
   }, [])
 
+  // admin-access-refresh (23 December 2026): the current tab's list reloads on return to the page, on selecting the tab, every 60 s
+  // while visible, and from the header's Refresh button — components/admin/admin-refresh.tsx. Each list tab registers its own quiet loader.
+  const refresh = useAdminRefreshHost(adminTab)
+
   const [truckSearch, setTruckSearch] = useState('')
   const [planFilter, setPlanFilter] = useState<PlanKey | 'discovery' | ''>('')
   const [customersOnly, setCustomersOnly] = useState(false)   // Customers = non-Discovery (operator trucks)
@@ -449,16 +454,19 @@ export default function AdminPage() {
   // /api/admin + discovery, wait, then ask demo_cleanup. Now the main payload, discovery and demo_cleanup leave together: the
   // main request IS the admin check (401 → "access denied"; every section re-checks admin on the server, so nothing leaks to
   // a non-admin). `initial` = the first open of the page; a refresh after an edit passes nothing and behaves as before.
-  const load = async (opts: { initial?: boolean; headers?: Record<string, string> } = {}) => {
-    setLoading(true)
+  // admin-access-refresh: `silent` = Admin's automatic or Refresh-button reload — no loading flag, and a failure keeps the table as it is
+  // (no alert); the same three requests otherwise, so the table, the discovery rows and the cleanup line are all current.
+  const load = async (opts: { initial?: boolean; headers?: Record<string, string>; silent?: boolean } = {}) => {
+    if (!opts.silent) setLoading(true)
     try {
       const h = opts.headers ?? await nativeAuthHeader()
-      const mainP = fetch('/api/admin', { headers: h })
-      const discP = fetch('/api/admin?section=discovery', { headers: h })
+      // admin-access-refresh: no-store, so a refresh is never answered from a stored copy.
+      const mainP = fetch('/api/admin', { headers: h, cache: 'no-store' })
+      const discP = fetch('/api/admin?section=discovery', { headers: h, cache: 'no-store' })
       // Best-effort: never let a missing cleanup log break the admin page. Applied whenever it lands.
       // demo-kitchen-4 (7 December 2026): "never run" ONLY when the log answered and holds no run. A refused or failed request, or
       // an answer without `lastRun`, is 'unreadable' — it used to fall through to null and read "never run", which is not what it knew.
-      fetch('/api/admin?section=demo_cleanup', { headers: h })
+      fetch('/api/admin?section=demo_cleanup', { headers: h, cache: 'no-store' })
         .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
         .then(d => setCleanupRun(d && !d.unreadable && 'lastRun' in d ? (d.lastRun ?? null) : 'unreadable')).catch(() => setCleanupRun('unreadable'))
       let res: Response
@@ -495,9 +503,13 @@ export default function AdminPage() {
         setDiscoveryTrucks(discData.discoveryTrucks || [])
       }
       setCheckingSession(false)
-    } catch (e: any) { alert(e.message || 'Failed to load') }
-    finally { setLoading(false) }
+    } catch (e: any) { if (!opts.silent) alert(e.message || 'Failed to load') }
+    finally { if (!opts.silent) setLoading(false) }
   }
+  // Trucks, Features and Domains all read the trucks this page loads.
+  useRegisterAdminRefresh(refresh.registry, 'trucks', () => checkingSession || denied ? undefined : load({ silent: true }))
+  useRegisterAdminRefresh(refresh.registry, 'features', () => checkingSession || denied ? undefined : load({ silent: true }))
+  useRegisterAdminRefresh(refresh.registry, 'domains', () => checkingSession || denied ? undefined : load({ silent: true }))
 
   useEffect(() => {
     // Thread the native Bearer (if any) through every request so the app can reach the console; on web nativeAuthHeader()
@@ -931,6 +943,7 @@ export default function AdminPage() {
   const trialExtendedEnd = modalEdits.trial_expires_at && modalTruckZone ? extendTrialEnd(modalEdits.trial_expires_at, 1, modalTruckZone) : null
 
   return (
+    <AdminRefreshProvider value={refresh.registry}>
     <div className="min-h-screen bg-slate-50">
       <AppHeader truckName="Admin" truckLogoUrl={null} subtitle="Platform admin" fullWidth>
         {/* ⚠️ THE OUTREACH HEADER BUTTON THAT SAT HERE IS GONE — outreach is a TAB in the row below now,
@@ -938,6 +951,8 @@ export default function AdminPage() {
             "faking a tab that navigates away"; that was resolved by moving the console itself into
             components/admin/OutreachPanel.tsx, so the tab renders it rather than navigating.
             /admin/outreach still exists and redirects here with ?tab=outreach. */}
+        {/* admin-access-refresh: reloads the current tab now (the page itself is admin-only). */}
+        <AdminRefreshButton busy={refresh.busy} onClick={() => { void refresh.refreshNow() }} />
         <UserMenu
           truckName={null}
           operatorName={operatorName}
@@ -2724,5 +2739,6 @@ export default function AdminPage() {
         </div>
       )}
     </div>
+    </AdminRefreshProvider>
   )
 }

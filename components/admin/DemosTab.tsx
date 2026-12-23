@@ -9,9 +9,10 @@
 // demo-kitchen-2 (7 December 2026): CREATED and COUNTRY come first, so both are visible without scrolling — the date AND time
 // on UK time (Europe/London, whatever the viewer's own clock), the country by NAME with its code beside it; and the
 // founder's follow-up email (sent time) with its funnel tile.
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 // demo-kitchen-3 (7 December 2026): the native app's sign-in, as every other admin tab sends it (lib/native/session).
 import { nativeAuthHeader } from '@/lib/native/session'
+import { useAdminRefresh } from '@/components/admin/admin-refresh'   // admin-access-refresh
 import { whenUK, whenUKShort, countryName } from '@/lib/admin-format'   // demo-kitchen-3: shared with Admin › Trucks
 
 type Source = 'all' | 'landing' | 'outreach'
@@ -81,18 +82,28 @@ export default function DemosTab() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
-  const load = useCallback(async () => {
-    setLoading(true); setError(null)
+  // admin-access-refresh (23 December 2026): `silent` = Admin's automatic / Refresh reload — the table stays while it asks, and a failure
+  // leaves it as it was (no error line). The first load and a filter change behave as before.
+  const load = useCallback(async (silent = false) => {
+    if (!silent) { setLoading(true); setError(null) }
     try {
       // 🔴 demo-kitchen-3: WITH the native app's Bearer. Without it the app (no cookie) was refused (404) by verifyAdmin, and the
       // tiles, which drew `?? 0` while there was no answer, showed 0 everywhere. {} on the web, where the cookie signs in.
       const res = await fetch(`/api/admin/demos?from=${from}&to=${to}&source=${source}`, { cache: 'no-store', headers: await nativeAuthHeader() })
       const body = await res.json().catch(() => null)
-      if (!res.ok || !body?.demos) { setError(body?.error ?? 'Could not load the demos.'); return }
-      setData(body as Payload)
-    } catch { setError('Could not reach the server.') } finally { setLoading(false) }
+      if (!res.ok || !body?.demos) { if (!silent) setError(body?.error ?? 'Could not load the demos.'); return }
+      setData(body as Payload); if (silent) setError(null)
+    } catch { if (!silent) setError('Could not reach the server.') } finally { if (!silent) setLoading(false) }
   }, [from, to, source])
   useEffect(() => { void load() }, [load])
+  // "To" opens on today; left untouched, it follows today on a refresh, so a page left open past midnight still shows the new demos.
+  // (A changed "To" date reloads through the effect above; one the admin picked is never moved.)
+  const toTouched = useRef(false)
+  useAdminRefresh('demos', () => {
+    const today = ymd(new Date())
+    if (!toTouched.current && to !== today) { setTo(today); return }
+    return load(true)
+  })
 
   const openFile = async (path: string, download: boolean) => {
     const res = await fetch(`/api/admin/demos?file=${encodeURIComponent(path)}${download ? '&download=1' : ''}`, { cache: 'no-store', headers: await nativeAuthHeader() })
@@ -117,7 +128,7 @@ export default function DemosTab() {
       <div className="flex flex-wrap items-end gap-3 mb-4">
         <h2 className="text-xl font-black text-slate-900 mr-auto">Demos</h2>
         <label className="text-xs font-bold text-slate-600">From<input type="date" value={from} max={to} onChange={e => setFrom(e.target.value)} className="block mt-0.5 border border-slate-200 rounded-lg px-2 py-1.5 text-sm" /></label>
-        <label className="text-xs font-bold text-slate-600">To<input type="date" value={to} min={from} onChange={e => setTo(e.target.value)} className="block mt-0.5 border border-slate-200 rounded-lg px-2 py-1.5 text-sm" /></label>
+        <label className="text-xs font-bold text-slate-600">To<input type="date" value={to} min={from} onChange={e => { toTouched.current = true; setTo(e.target.value) }} className="block mt-0.5 border border-slate-200 rounded-lg px-2 py-1.5 text-sm" /></label>
         <label className="text-xs font-bold text-slate-600">Source
           <select value={source} onChange={e => setSource(e.target.value as Source)} className="block mt-0.5 border border-slate-200 rounded-lg px-2 py-1.5 text-sm bg-white">
             <option value="all">All</option><option value="landing">Landing page</option><option value="outreach">Outreach</option>

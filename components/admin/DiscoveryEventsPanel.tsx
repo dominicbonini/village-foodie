@@ -15,6 +15,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { nativeAuthHeader } from '@/lib/native/session'
+import { useAdminRefresh } from '@/components/admin/admin-refresh'   // admin-access-refresh
 import InlineField from '@/components/admin/InlineField'
 import ConfirmDeleteDialog from '@/components/admin/ConfirmDeleteDialog'
 import { EventRowCells, UpsertWarning, postEventUpdate, byDateThenTime, fmtEventDate as fmtDate, hhmm } from '@/components/admin/EventRowCells'
@@ -110,20 +111,23 @@ export default function DiscoveryEventsPanel() {
   // state and so only one can ever be open.
   const [pendingDelete, setPendingDelete] = useState<DiscoveryEvent | null>(null)
 
-  const load = useCallback(async (s: 'future' | 'all') => {
-    setLoading(true); setError(null)
+  // admin-access-refresh (23 December 2026): `silent` = Admin's automatic / Refresh reload — no "Loading…" line, and a refusal or failure
+  // keeps the rows as they are. The filters, the held order and an open delete dialog are separate state and stay.
+  const load = useCallback(async (s: 'future' | 'all', silent = false) => {
+    if (!silent) { setLoading(true); setError(null) }
     try {
       const h = await nativeAuthHeader()
-      const res = await fetch(`/api/admin/discovery-events?scope=${s}`, { headers: h, credentials: 'same-origin' })
-      if (res.status === 404 || res.status === 401) { setDenied(true); setLoading(false); return }
-      if (!res.ok) { setError(`Could not load (${res.status})`); setLoading(false); return }
+      const res = await fetch(`/api/admin/discovery-events?scope=${s}`, { headers: h, credentials: 'same-origin', cache: 'no-store' })
+      if (res.status === 404 || res.status === 401) { if (silent) return; setDenied(true); setLoading(false); return }
+      if (!res.ok) { if (silent) return; setError(`Could not load (${res.status})`); setLoading(false); return }
       const data = await res.json()
       setEvents(data.events || [])
       setServerToday(typeof data.today === 'string' ? data.today : null)
-    } catch { setError('Could not load') }
-    setLoading(false)
+    } catch { if (!silent) setError('Could not load') }
+    if (!silent) setLoading(false)
   }, [])
   useEffect(() => { load(scope) }, [load, scope])
+  useAdminRefresh('events', () => load(scope, true))
 
   // 🔴 SAME SINGLE WRITER FOR EVERY EDITABLE COLUMN — one action on one route. No optimistic write before
   // the response: a failed amend must not look like a success.

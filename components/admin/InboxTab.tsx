@@ -11,6 +11,7 @@
 // The same layout on a 16in laptop and a 27in monitor — full width, three columns each scrolling on its own; stacked on a phone.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { nativeAuthHeader } from '@/lib/native/session'
+import { useAdminRefresh } from '@/components/admin/admin-refresh'   // admin-access-refresh
 import { uploadRefusal, MAX_ATTACHMENT_BYTES, mb, type OutboundAttachment } from '@/lib/outreach-attachments'
 import { SNOOZE_OPTIONS, SNOOZE_LABELS, type SnoozeOption } from '@/lib/outreach-attention'
 import { languageName, isEnglish } from '@/lib/inbox/language'
@@ -52,7 +53,7 @@ function whenLong(iso: string | null | undefined): string {
 async function api(method: 'GET' | 'POST', qs: string, body?: Record<string, unknown>): Promise<Record<string, unknown>> {
   try {
     const r = await fetch(`/api/admin/inbox${qs}`, {
-      method, credentials: 'same-origin',
+      method, credentials: 'same-origin', cache: 'no-store',   // admin-access-refresh: never a stored answer
       headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...(await nativeAuthHeader()) },
       ...(body ? { body: JSON.stringify(body) } : {}),
     })
@@ -134,19 +135,25 @@ export default function InboxTab({ onCount }: { onCount?: (n: number) => void })
     }
   }, [])
 
-  const load = useCallback(async () => {
+  // admin-access-refresh (23 December 2026): `silent` = Admin's automatic / Refresh reload of the LIST (and the count). A failure keeps the
+  // list on screen; the open conversation, its reply drafts (`replies`), the filter and the search are never touched.
+  const deepLinked = useRef(false)
+  const load = useCallback(async (silent = false) => {
     const j = await api('GET', '?view=list')
-    if (j.ok !== true) { setLoaded(String(j.refusal ?? j.error ?? 'The inbox could not be read.')); return }
+    if (j.ok !== true) { if (!silent) setLoaded(String(j.refusal ?? j.error ?? 'The inbox could not be read.')); return }
     const list = (j.conversations ?? []) as InboxConversation[]
     setConversations(list); setCounts((j.counts ?? EMPTY_COUNTS) as InboxCounts); setDrafting(j.drafting === true); setLoaded('ok')
     onCount?.(((j.counts ?? EMPTY_COUNTS) as InboxCounts).all)
-    // a deep link (?c=) selects its conversation on the first load
+    // a deep link (?c=) selects its conversation on the first load (only the first — a refresh never re-opens it)
+    if (deepLinked.current) return
+    deepLinked.current = true
     if (!wanted.current && typeof window !== 'undefined') {
       const c = new URLSearchParams(window.location.search).get('c')
       if (c && parseKey(c)) void openThread(c)
     }
   }, [onCount, openThread])
-  useEffect(() => { void Promise.resolve().then(load) }, [load])   // deferred, as PartnersTab does
+  useEffect(() => { void Promise.resolve().then(() => load()) }, [load])   // deferred, as PartnersTab does
+  useAdminRefresh('inbox', () => load(true))
 
   // "Open in Inbox" from Today or a partner's drawer selects the conversation.
   useEffect(() => {

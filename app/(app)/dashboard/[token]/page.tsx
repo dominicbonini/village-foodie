@@ -76,6 +76,7 @@ import { readSoundConfig, writeSoundConfig, seedSoundConfig, effectiveSoundConfi
 const OFFLINE_NOTICE_MAX_AGE_MS=24*60*60*1000
 import { DayLoadStrip } from '@/components/dashboard/DayLoadStrip'
 import UserMenu from '@/components/dashboard/UserMenu'
+import { useInFrame } from '@/components/admin/admin-presence'   // admin-access-refresh
 import { AppLink } from '@/components/native/AppLink'   // internal-route anchor: soft-nav in native, plain <a> on web
 // The ONE event-cancel gate, shared with manage and the KDS. Replaces a window.confirm whose safe
 // button was labelled "Cancel" on the operation that cancels every live order. See the component.
@@ -845,6 +846,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
   const[currentUserFirstName,setCurrentUserFirstName]=useState<string|null>(null)
   const[currentUserEmail,setCurrentUserEmail]=useState<string|null>(null)
   const[isAdmin,setIsAdmin]=useState(false)
+  const inFrame=useInFrame()   // admin-access-refresh: the walkthrough's laptop frame (its top bar has the admin's menu)
   const[userRole,setUserRole]=useState<'owner'|'manager'|'staff'|null>(null)
   const[showScreenOffWarning,setShowScreenOffWarning]=useState(false)
   const[vansWithAutoPause,setVansWithAutoPause]=useState<string[]>([])
@@ -4360,7 +4362,11 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
             An avatar that opens a blank panel reads as a broken profile setting, which a demo visitor has
             no business seeing at all. Mobile still needs it, so it's hidden by breakpoint, not removed. */}
         {/* demo-kitchen-3: no user menu in the walkthrough — it carries the kitchen-screen link (with the token) and device settings. */}
-        {!inWalk&&<span className={isDemo ? 'sm:hidden' : undefined}>
+        {/* admin-access-refresh (23 December 2026): an ADMIN (isAdmin — only ever from /api/auth/me's is_admin) gets this menu and its
+            Admin entry on a demo at EVERY width, and in the walkthrough's own dashboard page too — except inside the walkthrough's
+            laptop frame, whose top bar carries the admin's menu (components/admin/DemoAdminMenu.tsx). For everyone else every
+            expression below is what it was: `!inWalk`, `sm:hidden` on a demo, and the Admin entry only off a demo (isAdmin is false). */}
+        {(!inWalk||(isAdmin&&!inFrame))&&<span className={isDemo&&!isAdmin ? 'sm:hidden' : undefined}>
         <UserMenu
           showIdentity={!isDemo}
           operatorName={currentUserName || currentUserFirstName || ''}
@@ -4369,7 +4375,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
           showScreenToggle
           showOrderUtilities
           showManageLink={!isDemo&&(userRole==='owner'||userRole==='manager')}
-          isAdmin={!isDemo&&isAdmin}
+          isAdmin={isAdmin}
           showSignOut={!isDemo}
           keepScreenOn={screenHeld}
           onToggleScreenOn={toggleKeepScreenOn}

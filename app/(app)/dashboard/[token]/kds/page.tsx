@@ -21,6 +21,9 @@ import { StartEventDialog } from '@/components/shared/EventGateDialogs'   // eve
 import { ExtraWaitModal } from '@/components/shared/ExtraWaitModal'
 import { RejectOrderModal } from '@/components/shared/RejectOrderModal'
 import { isDemoIdentifier } from '@/lib/demo'
+import dynamic from 'next/dynamic'
+// admin-access-refresh: the admin's menu loads only when an admin is on a demo kitchen screen — never in an operator's bundle.
+const DemoAdminMenu = dynamic(() => import('@/components/admin/DemoAdminMenu'), { ssr: false })
 import { DemoModeBanner } from '@/components/DemoModeBanner'
 import { DemoGetStarted } from '@/components/DemoGetStarted'
 import { useToasts } from '@/lib/useToasts'
@@ -2079,6 +2082,10 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
           <span aria-hidden>←</span>
           <span className="hidden sm:inline">{t('header.dashboard')}</span>
         </AppLink>
+        {/* admin-access-refresh (23 December 2026): on a DEMO kitchen screen, an admin's menu with its Admin entry (the existing UserMenu,
+            components/admin/DemoAdminMenu.tsx) — `isAdmin` is the server's answer this page already asks for on a demo. Renders nothing
+            for anyone else, and nothing on an operator's kitchen screen (isDemo false). */}
+        {isDemo && isAdmin && <DemoAdminMenu token={token} admin align="left" />}
         {/* ── 🔴 FIX 2 — THE NAME IS THE ONLY THING ON THIS ROW ALLOWED TO GIVE WAY ────────────────
             The collapsed row wrapped when a long truck+van name met three state badges, and collapsed is
             the state the operator is in all service. Every other item here is `shrink-0`: the badges are

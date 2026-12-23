@@ -553,7 +553,10 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
       (dash.match(/mergeOrders\(prev,keepWalkOrders\(/g) || []).length === 2 && (dash.match(/effectiveOrderReady=\{inWalk\|\|effectiveOrderReady\}/g) || []).length === 2
       && /if\(!isDemo\|\|inWalk\)return/.test(dash) && /if\(typeof window==='undefined'\|\|inWalk\)return/.test(dash) && /const demoFirstOpenPending=!!\(isDemo&&!inWalk&&/.test(dash) && /if\(!w\)return list/.test(dash))
     const hidden = ['{!inWalk&&<AppLockGate />}', '{isDemo&&!inWalk&&<DemoModeBanner', '{!inWalk&&<KeepAwakePrompt', "{!inWalk&&<AppLink href={`/manage/${token}`}", '{inWalk?null:isDemo?(',
-      "{!inWalk&&<span className={isDemo ? 'sm:hidden' : undefined}>", '{!inWalk&&<button onClick={handleOpenKDS}', "filter(([tab])=>!(inWalk&&(tab==='settings'||tab==='stock')))", '{!inWalk&&<button onClick={toggleKeepScreenOn}']
+      // ⚠️ RE-PINNED (admin-access-refresh, 23 December 2026, docs/admin-access-refresh-report.md): an ADMIN (the server's is_admin) also
+      // gets the menu in the walkthrough's own dashboard page and at every width on a demo — never inside the laptop frame. For every
+      // visitor the gate is what it was: `!inWalk`, and `sm:hidden` on a demo.
+      "{(!inWalk||(isAdmin&&!inFrame))&&<span className={isDemo&&!isAdmin ? 'sm:hidden' : undefined}>", '{!inWalk&&<button onClick={handleOpenKDS}', "filter(([tab])=>!(inWalk&&(tab==='settings'||tab==='stock')))", '{!inWalk&&<button onClick={toggleKeepScreenOn}']
     t('…and hides what would end the demo or leave the dashboard: the app lock, its demo banner, the keep-awake prompt, the Manage link (token), the event controls (finish / cancel), the user menu (kitchen-screen link with the token), the kitchen-screen button, Settings and (demo-v3-1) Menu & Stock, the screen and sound toggles',
       hidden.every(h => dash.includes(h)), JSON.stringify(hidden.filter(h => !dash.includes(h))))
     t('…with a small "Demo" marker in its own HatchGrab header in place of the banner', /\{inWalk&&<span className="[^"]*" data-demo-marker>\{walk\?\.marker\?\?'Demo'\}<\/span>\}/.test(dash))

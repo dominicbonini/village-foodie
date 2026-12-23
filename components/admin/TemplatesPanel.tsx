@@ -11,6 +11,7 @@
 //
 // 🔴 IT NEVER READS OR WRITES `truck_events`, `discovery_events` or `discovery_trucks`.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useAdminRefresh } from '@/components/admin/admin-refresh'   // admin-access-refresh
 import { nativeAuthHeader } from '@/lib/native/session'
 import { createSlug } from '@/lib/utils'
 import {
@@ -468,7 +469,7 @@ export default function TemplatesPanel() {
     setLoading(true); setLoadError(null)
     try {
       const h = await nativeAuthHeader()
-      const res = await fetch('/api/admin/outreach-templates', { headers: h, credentials: 'same-origin' })
+      const res = await fetch('/api/admin/outreach-templates', { headers: h, credentials: 'same-origin', cache: 'no-store' })
       if (res.status === 404 || res.status === 401) { setDenied(true); setLoading(false); return }
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
@@ -483,7 +484,7 @@ export default function TemplatesPanel() {
       // the route answers 200 with `hasSnippets: false`, so the tab keeps working and every field
       // simply prompts — which is what the `[[…]]` tier has always done.
       try {
-        const rs = await fetch('/api/admin/outreach-snippets', { headers: h, credentials: 'same-origin' })
+        const rs = await fetch('/api/admin/outreach-snippets', { headers: h, credentials: 'same-origin', cache: 'no-store' })
         if (rs.ok) {
           const ds = await rs.json()
           setSnippets(ds.snippets ?? [])
@@ -519,7 +520,7 @@ export default function TemplatesPanel() {
   const loadProspects = useCallback(async () => {
     try {
       const h = await nativeAuthHeader()
-      const res = await fetch('/api/admin/outreach', { headers: h, credentials: 'same-origin' })
+      const res = await fetch('/api/admin/outreach', { headers: h, credentials: 'same-origin', cache: 'no-store' })
       if (!res.ok) return
       const data = await res.json()
       setProspects(data.rows || data.prospects || [])
@@ -554,6 +555,40 @@ export default function TemplatesPanel() {
   }, [])
 
   useEffect(() => { void load(); void loadProspects() }, [load, loadProspects])
+
+  // admin-access-refresh (23 December 2026): Admin's automatic / Refresh reload, QUIET — no "Loading…", and a failure changes nothing.
+  // 🔴 WHILE A TEMPLATE IS OPEN ITS ROWS ARE NOT RELOADED: the editor is seeded from the selected row's object (the effect on
+  // `selected` below), so a fresh copy of the rows would re-seed it and lose what is being typed. Only the preview's prospects reload
+  // then. A snippet box keeps its text when it differs from the stored value (being edited); the others follow the server.
+  const quiet = useRef({ selId, snippets })
+  useEffect(() => { quiet.current = { selId, snippets } })
+  useAdminRefresh('templates', async () => {
+    void loadProspects()
+    if (quiet.current.selId !== null) return
+    try {
+      const h = await nativeAuthHeader()
+      const res = await fetch('/api/admin/outreach-templates', { headers: h, credentials: 'same-origin', cache: 'no-store' })
+      if (!res.ok) return
+      const data = await res.json().catch(() => null)
+      if (!data || quiet.current.selId !== null) return
+      setRows(data.templates || [])
+      setSlots((data.slots || []) as SequenceSlot[])
+      setHasSequence(!!data.hasSequence)
+      setLeadLabels((data.leadTypeLabels ?? null) as Record<string, string> | null)
+      const rs = await fetch('/api/admin/outreach-snippets', { headers: h, credentials: 'same-origin', cache: 'no-store' }).catch(() => null)
+      if (!rs || !rs.ok) return
+      const ds = await rs.json().catch(() => null)
+      if (!ds) return
+      const stored = new Map(quiet.current.snippets.map(x => [x.name, x.value ?? '']))
+      setSnippets(ds.snippets ?? [])
+      setHasSnippets(!!ds.hasSnippets)
+      setSnippetDraft(prev => Object.fromEntries((ds.snippets ?? []).map((x: Snippet) => {
+        const typed = prev[x.name]
+        const editing = typed !== undefined && typed !== (stored.get(x.name) ?? '')
+        return [x.name, editing ? typed : (x.value ?? '')]
+      })))
+    } catch { /* a quiet reload: the tab stays as it is */ }
+  })
 
   const selected = useMemo(() => rows.find(r => r.id === selId) ?? null, [rows, selId])
 

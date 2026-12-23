@@ -20,6 +20,7 @@
 // translationSummaries); refreshed after every save. The translator is .github/workflows/faq-translate.yml (hourly).
 
 import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type ReactNode } from 'react'
+import { useAdminRefresh } from '@/components/admin/admin-refresh'   // admin-access-refresh
 import { nativeAuthHeader } from '@/lib/native/session'
 import { attemptCopy } from '@/lib/clipboard'
 import ConfirmDeleteDialog from '@/components/admin/ConfirmDeleteDialog'
@@ -37,7 +38,7 @@ type Patch = Partial<Pick<FaqItemRow, 'questionEn' | 'answerEn' | 'answerSingleP
 
 async function call(method: 'GET' | 'POST', body?: unknown): Promise<{ ok: boolean; status: number; data: Record<string, unknown> }> {
   const res = await fetch('/api/admin/faq', {
-    method,
+    method, cache: 'no-store',   // admin-access-refresh: never a stored answer
     headers: { 'Content-Type': 'application/json', ...(await nativeAuthHeader()) },
     body: body === undefined ? undefined : JSON.stringify(body),
   })
@@ -340,6 +341,15 @@ export default function FaqTab() {
   // The preview country's language words (plan names, the apps sentence) — loaded in the browser only when asked for.
   const previewLocale = world?.countries.find(c => c.settings.countryCode === previewCode)?.settings.locale
   useEffect(() => { if (previewLocale && !isEnglish(previewLocale)) void ensureLanguage(previewLocale) }, [previewLocale])
+  // admin-access-refresh (23 December 2026): Admin's automatic / Refresh reload — the sections, the questions and the translation
+  // indicators. A question's draft follows its row only where the SAVED value changed (the `seen` rule in the item), so what is being
+  // typed stays; the preview country and the open dialogs are separate state. A failure changes nothing.
+  useAdminRefresh('faq', async () => {
+    const r = await call('GET').catch(() => null)
+    if (!r || !r.ok) return
+    setSections(r.data.sections as FaqSectionRow[]); setItems(r.data.items as FaqItemRow[])
+    setTranslations((r.data.translations ?? {}) as Record<string, TranslationSummary>)
+  })
   /** faq-2: after a save, the indicators again (an English edit makes every translation of it out of date). */
   const refreshTranslations = () => { void call('GET').then(r => { if (r.ok) setTranslations((r.data.translations ?? {}) as Record<string, TranslationSummary>) }).catch(() => {}) }
 
