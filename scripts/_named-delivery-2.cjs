@@ -41,12 +41,14 @@ function asBefore(file, text) {
 }
 /** True on a tree with this round's legal change. */
 // privacy-country (23 December 2026) is newer: once it has landed this round has too, and the Privacy "after" dates are the tree's
-// newest (privacy-country's). The Terms date and TERMS_VERSION did not move in privacy-country.
+// newest (privacy-country's). The Terms date did not move; TERMS_VERSION moved later, in terms-version (23 December 2026), and its
+// "after" is forwarded the same way.
 const PC = require('./_named-privacy-country.cjs')
 const LANDED = PC.LANDED || (() => { try { return /export const PRIVACY_UPDATED = '16 December 2026'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
 const LASTMOD = { privacy: ['2026-12-15T00:00:00.000Z', PC.LANDED ? PC.LASTMOD.privacy[1] : '2026-12-16T00:00:00.000Z'], terms: ['2026-11-19T00:00:00.000Z', '2026-12-16T00:00:00.000Z'] }
 const PRIVACY_DATE = ['15 December 2026', PC.LANDED ? PC.PRIVACY_DATE[1] : '16 December 2026']
 const TERMS_DATE = ['19 November 2026', '16 December 2026']
-const TERMS_VERSION = ['2026-12-15', '2026-12-16']
+const TV = require('./_named-terms-version.cjs')
+const TERMS_VERSION = ['2026-12-15', TV.LANDED ? TV.TERMS_VERSION[1] : '2026-12-16']
 
 module.exports = { EDITED_FILES: Object.keys(EDITS), undoCode, asBefore, LANDED, LASTMOD, PRIVACY_DATE, TERMS_DATE, TERMS_VERSION }

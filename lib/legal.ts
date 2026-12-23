@@ -103,7 +103,8 @@ export function legalUpdatedDate(written: string): Date {
 
 /** The version of the terms a signup accepts, recorded as `operators.terms_version` beside `terms_accepted_at`
  *  (app/api/signup). 🔴 MOVE IT WITH THE DOCUMENTS: it names the Terms of Service, Privacy Policy and Country-specific
- *  terms dated above — the latest of them; 16 December 2026 since the Privacy Policy and the Terms name Google as the delivery address
+ *  terms dated above — the latest of them; 23 December 2026 since the Privacy Policy names country detection, the demo reminder and
+ *  14 days with an email (privacy-country; moved by terms-version), 16 December 2026 before that, since the Privacy Policy and the Terms name Google as the delivery address
  *  lookup outside the UK (the postcode or address only, its locations deleted within 30 days; the Terms' §8 Google Maps notice — delivery-2),
  *  15 December 2026 before that, since the Privacy Policy names delivery orders (the delivery address and
  *  driver's note, the postcode sent to postcodes.io, removed after 12 months and on account deletion — delivery-1b), 14 December 2026 before that, since the Privacy Policy's demo section said the demo no longer asks for an email
@@ -125,7 +126,7 @@ export function legalUpdatedDate(written: string): Date {
  *  'holding-2026-07-23', typed in the route, and stayed there while the documents moved twice (legal follow-ups,
  *  19 October 2026). ⚠️ It is only WRITTEN, at signup: nothing reads or compares it, so moving it asks no existing truck
  *  to re-accept anything (checked 20 October 2026 — app, edge functions, database functions and triggers). */
-export const TERMS_VERSION = '2026-12-16'
+export const TERMS_VERSION = '2026-12-23'
 
 /** Both documents, for anywhere that renders the pair (footers, consent lines). */
 export const LEGAL_LINKS = [

@@ -4,7 +4,8 @@
 //     "Showing the right country" paragraph after Cookies, the section 7 bullet for country records, the date 16 → 23 December 2026;
 //   • content/legal/<locale>/privacy-policy.md, the 54 language bases an enabled country uses — the same edits translated, and the new
 //     source stamps (the 5 unused bases untouched, as every round has left them);
-//   • lib/legal.ts — PRIVACY_UPDATED '23 December 2026' (TERMS_VERSION left at '2026-12-16': the brief named only the two dates).
+//   • lib/legal.ts — PRIVACY_UPDATED '23 December 2026' (TERMS_VERSION left at '2026-12-16' here; moved to
+//     '2026-12-23' afterwards by terms-version, scripts/_named-terms-version.cjs).
 // Pairs [now, before] in scripts/fixtures/privacy-country-legal-edits.json give HEAD 28df456d's text back byte for byte.
 // CHAINED FIRST by scripts/_named-delivery-2.cjs undoCode (newest change first), so every older `_named-*` chain includes it.
 // IDEMPOTENT, the chain's rule: a pair whose `now` is there exactly once is put back; not there → left alone; more than once → null.
@@ -14,6 +15,8 @@ const fs = require('fs'), path = require('path')
 const EDITS = require('./fixtures/privacy-country-legal-edits.json')
 
 function undoCode(file, src) {
+  // terms-version (23 December 2026): TERMS_VERSION's later move (scripts/_named-terms-version.cjs) is taken back first, newest first.
+  if (typeof src === 'string') { src = require('./_named-terms-version.cjs').undoCode(file, src); if (src === null) return null }
   const pairs = EDITS[file]
   if (!pairs || typeof src !== 'string') return src
   let out = src

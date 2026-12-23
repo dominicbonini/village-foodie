@@ -212,9 +212,12 @@ const json = (status, body) => ({ ok: status >= 200 && status < 300, status, jso
   t('privacy: Google-derived locations deleted within 30 days', /\*\*Delivery locations found through Google\*\*[^\n]*deleted within 30 days/.test(pp))
   t('terms: the Google Maps notice with both links, in §8', (() => { const s8 = tc.slice(tc.indexOf('## 8.'), tc.indexOf('## 9.')); return s8.includes('HatchGrab uses Google Maps features and content to check delivery addresses outside the UK. Their use is subject to the [Google Maps Terms of Service](https://maps.google.com/help/terms_maps/) and [Google\'s Privacy Policy](https://policies.google.com/privacy).') })())
   // ⚠️ RE-PINNED (privacy-country, 23 December 2026, docs/privacy-country-report.md): the Privacy Policy's date moved on to
-  // 23 December 2026 (scripts/_named-privacy-country.cjs); the Terms date and TERMS_VERSION stayed delivery-2's.
+  // 23 December 2026 (scripts/_named-privacy-country.cjs); the Terms date stayed delivery-2's.
+  // ⚠️ RE-PINNED (terms-version, 23 December 2026, docs/terms-version-report.md): TERMS_VERSION moved on to '2026-12-23'
+  // (scripts/_named-terms-version.cjs).
   const ppDate = require('./_named-privacy-country.cjs').LANDED ? '23 December 2026' : '16 December 2026'
-  t(`dates: the Privacy Policy ${ppDate}, the Terms 16 December 2026, mirrored by PRIVACY_UPDATED, TERMS_UPDATED and TERMS_VERSION 2026-12-16`, pp.includes(`**Last updated:** ${ppDate}\n`) && /\*\*Last updated:\*\* 16 December 2026\n/.test(tc) && lg.includes(`PRIVACY_UPDATED = '${ppDate}'`) && /TERMS_UPDATED = '16 December 2026'/.test(lg) && /TERMS_VERSION = '2026-12-16'/.test(lg))
+  const tvNow = require('./_named-terms-version.cjs').LANDED ? '2026-12-23' : '2026-12-16'
+  t(`dates: the Privacy Policy ${ppDate}, the Terms 16 December 2026, mirrored by PRIVACY_UPDATED, TERMS_UPDATED and TERMS_VERSION ${tvNow}`, pp.includes(`**Last updated:** ${ppDate}\n`) && /\*\*Last updated:\*\* 16 December 2026\n/.test(tc) && lg.includes(`PRIVACY_UPDATED = '${ppDate}'`) && /TERMS_UPDATED = '16 December 2026'/.test(lg) && lg.includes(`TERMS_VERSION = '${tvNow}'`))
   {
     const D2 = require('./_named-delivery-2.cjs')
     t('the named undo gives the 15 December policy, terms and lib/legal.ts back', D2.asBefore('content/legal/privacy-policy.md', pp).includes('**Delivery postcodes.**') && D2.asBefore('content/legal/terms-and-conditions.md', tc).includes('**Last updated:** 19 November 2026') && /TERMS_VERSION = '2026-12-15'/.test(D2.asBefore('lib/legal.ts', lg)))

@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.14
+HatchGrab Engineering Reference Manual · V17.15
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.14**
+**Version 17.15**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.14, 23 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.15, 23 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -1521,6 +1521,19 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.15 — 23 December 2026 — **TERMS_VERSION '2026-12-16' → '2026-12-23', TO MATCH THE PRIVACY POLICY'S 23 DECEMBER UPDATE (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
+
+- **Source:** docs/terms-version-report.md (Dominic's answer to V17.14's open point).
+- **Code:** `lib/legal.ts` `TERMS_VERSION = '2026-12-23'`, plus the newest line of its doc comment ("the latest of them; 23 December 2026
+  since …privacy-country…, 16 December 2026 before that"). It is write-only (`operators.terms_version` at signup, `app/api/signup`):
+  no existing truck is asked to re-accept. No document, date or other value changed.
+- **Harnesses:** `scripts/_named-terms-version.cjs` + `scripts/fixtures/terms-version-edits.json` (2 pairs, lib/legal.ts undone byte
+  for byte), chained FIRST by `_named-privacy-country.cjs`; `_named-delivery-2.cjs` forwards its TERMS_VERSION "after" when landed;
+  `scripts/delivery-2.cjs` dates check re-pinned (75/75). Same results as before: anz-terms, canada-2, delivery-1, france-privacy-1,
+  ireland-3, privacy-processors-1, tidy-1, us-legal-draft, world-countries-2/3, europe-settings, france-1, legal-languages-1
+  211/197, legal-follow-ups 31/3.
+- **Undo (only if Dominic asks):** revert the terms-version commit.
 
 ## V17.14 — 23 December 2026 — **PRIVACY POLICY: COUNTRY DETECTION, THE DEMO REMINDER AND "14 DAYS IF YOU GIVE US YOUR EMAIL ADDRESS" — ENGLISH + THE 54 USED LANGUAGE BASES; LAST UPDATED 23 DECEMBER 2026 (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
 
