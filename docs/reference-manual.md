@@ -1043,6 +1043,11 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
 141. **(V17.12) The signup wizard was not reachable on localhost** (public signup off, not an admin), so its pre-fill was checked
     through the same `/api/setup/countries?tz=…&page=…` request the wizard's hook makes (NC / GB / GB). After the deploy, an admin
     should open the demo sign-up once from `/fr` with a Pacific/Noumea device zone and see New Caledonia pre-filled.
+142. **(V17.13) After the deploy, confirm the zone map reaches the page:** view the source of `/nc` (and one statically built page,
+    e.g. `/uk/features`) and find exactly one `<script>self.__hgz="…"</script>` in the `<head>`, and no `data-z` on the strip. The
+    map passes from the server-component render to the HTML render through a process-wide slot (`lib/location-zones-handoff.ts`);
+    that holds in dev and in Next's own rendering, but a production build was not run here. If it is missing, the strip loses only its
+    time-zone opinion (rule c still works); the fix would be to fall back to the attribute.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1525,7 +1530,7 @@ board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings 
   demos deleted. `/uk` HTML identical for FR / NC / GB IPs. `/nc` HTML −4,699 bytes.
 - **Harnesses:** `scripts/country-detection.cjs` 75/75 (new section 9); `scripts/demo-email.cjs` 60/60 (one re-pin). Related: see
   the report §6.
-- **Open items:** 134, 135, 139 done.
+- **Open items:** 134, 135, 139 done; 142 added (after the deploy, find the `<head>` map on `/nc`).
 - **Undo (only if Dominic asks):** revert the code commit (no migration, no data).
 
 ## V17.12 — 23 December 2026 — **COUNTRY DETECTION: THE DEVICE TIME ZONE AS A SECOND OPINION — THE "IN {COUNTRY}?" STRIP AND THE SIGNUP'S PRE-FILLED COUNTRY FOLLOW A TIME ZONE THAT BELONGS TO ONE OTHER SWITCHED-ON COUNTRY 3+ HOURS AWAY; THE IP COOKIE A SESSION COOKIE SET ONLY ON A MISMATCH; × REMEMBERED 90 DAYS; WHAT EACH DEMO BUILD AND SIGNUP SAW RECORDED (COUNTRY CODES ONLY) AND SHOWN IN ADMIN › DEMOS (ON `batch-2`, NOT DEPLOYED; MIGRATION 20261182 RUN)**
