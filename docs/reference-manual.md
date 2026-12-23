@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.15
+HatchGrab Engineering Reference Manual · V17.16
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.15**
+**Version 17.16**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.15, 23 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.16, 23 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -1050,6 +1050,14 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     map passes from the server-component render to the HTML render through a process-wide slot (`lib/location-zones-handoff.ts`);
     that holds in dev and in Next's own rendering, but a production build was not run here. If it is missing, the strip loses only its
     time-zone opinion (rule c still works); the fix would be to fall back to the attribute.
+143. **(V17.16) After the deploy, on the iPhone app as an admin:** open a demo from Admin › Demos (dashboard, kitchen screen and
+    the order page), open the account menu and tap Admin; then leave the app on Admin › Demos, build a demo on another device,
+    switch back to the app and see it listed without pulling to refresh (app resume). Localhost checks stubbed `/api/auth/me`;
+    the native `appStateChange` path was not exercised.
+144. **(V17.16) Admin refresh gaps left as they were:** Partners' POST/mail requests still send no `Authorization` header (only its
+    two list reads gained it); the Inbox auto-refresh reloads the conversation list, not the open thread's messages; Templates skip
+    their rows while a template is open. The real (non-demo) kitchen screen has no account menu: Admin is one tap further, via
+    "← Dashboard" → menu → Admin.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1299,6 +1307,37 @@ which matches its own log-in button.
   reminder, quieten; by hand) and `scripts/_demo-email-rescan.cjs` (read-only rescan) excluded. Fixtures
   `scripts/fixtures/demo-menu-plain.txt`, `demo-menu-plain-nc.txt`.
 
+# Admin access and refresh (V17.16)
+
+**What (23 Dec 2026, docs/admin-access-refresh-report.md).** Admin-only. Visitors and operators see what they saw before.
+
+- **Admin link on demos.** `components/admin/DemoAdminMenu.tsx` wraps the existing `UserMenu` (`isAdmin`, `showIdentity={false}`,
+  `showSignOut={false}`, `deviceItems={false}`). It renders nothing unless `/api/auth/me` (no-store, native auth header) says
+  `is_admin === true`, and never inside an iframe. The hooks live in `components/admin/admin-presence.ts` (`useServerAdmin`,
+  `useInFrame`) so customer bundles import no menu code: the order page and the KDS load the menu with `next/dynamic` (ssr off).
+  - Demo dashboard: the existing menu, `isAdmin={isAdmin}` (was `!isDemo&&isAdmin`); shown at every width for an admin, inside the
+    laptop walkthrough too when not framed; non-admins keep `sm:hidden` and nothing in the walkthrough.
+  - Demo KDS: the menu after "← Dashboard" when `isDemo && isAdmin`, `align="left"` (a right-aligned dropdown clipped at 390 px).
+  - Demo order page: the menu beside the back link only for an admin; non-admin markup is byte-identical.
+  - Walkthrough (`DemoWalkthrough.tsx`): in the wide top bar and in the phone banner.
+  - `UserMenu` gained `deviceItems` (default true: van chooser + "This device") and `align` (default `'right'`).
+- **Admin lists refresh.** `components/admin/admin-refresh.tsx`: `useAdminRefreshHost(activeTab)` keeps one loader per tab and
+  reloads the current tab on visibility → visible (then restarts the 60 s timer; the timer stops while hidden), `pageshow`
+  (persisted), native `onAppResume`, a tab switch (skipped when the tab mounted < 1.5 s ago) and the header **Refresh** button
+  (`data-admin-refresh`, spinner, ≥ 400 ms busy). Tabs register with `useAdminRefresh(tab, fn)`; the page registers trucks /
+  features / domains (`load({silent:true})`).
+  - A registered loader is silent: no loading flag, no error banner, the list kept on failure, filters / selection / drafts untouched.
+  - Demos (the "To" date rolls to today only if never touched), Inbox (list only; `?c=` opens on the first load only), Outreach,
+    Partners (list + overview; now with the native header), Events, Screenshots, Pricing, Countries (a form you changed is kept),
+    FAQ (edited items kept), Templates (rows skipped while a template is open; typed snippet drafts kept).
+  - Every admin list read is `cache: 'no-store'` with `nativeAuthHeader()`. Before this, only Demos used no-store and Partners sent
+    no Bearer.
+  - Dev only: StrictMode runs a mount twice, so a freshly opened tab makes two requests on localhost.
+- **Harnesses:** `scripts/_admin-access-refresh-live.cjs` (localhost; builds one sample-menu demo from another context, checks the
+  menus at 390/1280 as admin and visitor with `/api/auth/me` stubbed, the 60 s appearance on Admin › Demos, an inbox draft surviving
+  Refresh / visibility / tab switch / the timer, then deletes the demo; by hand, excluded in `scripts/harnesses.json`). `scripts/demo-2.cjs`
+  walkthrough-menu pin moved to the new gate.
+
 # Country detection (V17.12; V17.13 fixes)
 
 **What (23 Dec 2026, docs/country-detection-report.md).** The device time zone is a second opinion beside the IP country, so a
@@ -1521,6 +1560,18 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.16 — 23 December 2026 — **ADMIN LINK ON DEMO SCREENS FOR ADMINS; ADMIN LISTS REFRESH ON RETURN, TAB SWITCH, EVERY 60 S AND A REFRESH BUTTON (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
+
+- **Source:** docs/admin-access-refresh-report.md. Details in **# Admin access and refresh (V17.16)**.
+- **Code:** new `components/admin/{DemoAdminMenu.tsx, admin-presence.ts, admin-refresh.tsx}`; `UserMenu` props `deviceItems`,
+  `align`; demo dashboard / KDS / order page / walkthrough show the existing menu with Admin to a server-checked admin only; Admin
+  page header Refresh button; 13 admin loaders made silent and registered; admin list reads no-store with the native header.
+- **Checks:** `_admin-access-refresh-live.cjs` 69/69 (demo appeared after 53 s on the timer; test demos deleted); tsc clean; lint no
+  new findings; 95 related listed harnesses one at a time — 51 fail on HEAD too, no new failures (demo-2 184/6 and messages-split
+  243/5, same lines as HEAD).
+- **Open items:** 143 (iPhone app after deploy), 144 (gaps left as they were).
+- **Undo (only if Dominic asks):** revert the admin-access-refresh commits.
 
 ## V17.15 — 23 December 2026 — **TERMS_VERSION '2026-12-16' → '2026-12-23', TO MATCH THE PRIVACY POLICY'S 23 DECEMBER UPDATE (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
 
