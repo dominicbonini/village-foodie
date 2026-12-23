@@ -443,6 +443,25 @@ const LEGAL_RE = /\bUK law\b|\blaw requires\b|\bby law\b|\blegally\b|\blegal(ly)
   for (const k of ['deals.included', 'manageDeals.items', 'manageDeals.close', 'manageDeals.summaryIncluded', 'manageDeals.summaryAllIncluded']) NEW_WORDING[k] = why
 }
 
+// ⚠️ RE-PINNED (release-batch-2, 23 December 2026, docs/release-batch-2-report.md): batch-2's new English, named here so the area
+// tells new wording from a lost string. Four namespaces are wholly new on batch-2 (none exists at origin/main f9c711fa): `seo` and
+// `productInfo` (seo-wording 1a88e3db, seo-wording-2 484fadbe — the approved titles, descriptions and the product page),
+// `solutionPages` (seo-wording-2's three solution pages, website-content-v3's edits) and `guides` (website-content-v3 694750af: the
+// pre-orders guide and the German TSE page). Plus repeat-events' (9225d43a) pitch refusals and demo-email's (6a345f11) pop-up words.
+{
+  const flatKeys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? flatKeys(v, `${p}${k}.`) : [`${p}${k}`]))
+  const enGB = JSON.parse(fs.readFileSync(path.join(REPO, 'messages/en-GB.json'), 'utf8'))
+  for (const [ns, why] of [
+    ['seo', 'seo-wording / seo-wording-2: approved page titles and descriptions (a new namespace)'],
+    ['productInfo', 'seo-wording / seo-wording-2: /<country>/product-information (a new namespace)'],
+    ['solutionPages', 'seo-wording-2 / website-content-v3: the three solution pages (a new namespace)'],
+    ['guides', 'website-content-v3: the pre-orders guide and /de/tse-kasse-foodtruck (a new namespace)'],
+  ]) for (const k of flatKeys(enGB[ns] || {}, `${ns}.`)) NEW_WORDING[k] = why
+  for (const k of Object.keys(enGB.errorsManage || {}).filter(k => k.startsWith('pitch_'))) NEW_WORDING[`errorsManage.${k}`] = 'repeat-events: a regular-pitch refusal'
+  for (const k of ['emailAsk', 'emailOptional', 'emailHint', 'building', 'emailFinePrint', 'readyTitle', 'readyItems', 'readySee', 'openDemo', 'noSignup'])
+    NEW_WORDING[`landingNew.upload.${k}`] = 'demo-email: the upload pop-up\'s optional email and ready screen'
+}
+
 module.exports = function area({ t, head }) {
   head(`Phase 1e · the HatchGrab marketing words that moved into messages/ — BEFORE (${BEFORE_REF}) against AFTER`)
   const F = W.catalogues('F'), A = W.catalogues('A')
