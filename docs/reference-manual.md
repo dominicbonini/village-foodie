@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.16
+HatchGrab Engineering Reference Manual · V17.17
 
 **HatchGrab**
 
@@ -142,10 +142,15 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.16, 23 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.17, 23 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
+
+**✅ DEPLOYED (V17.17, release-batch-2):** `batch-2` fast-forwarded into `main` and pushed on **23 Dec 2026 at 21:30:57 GMT** —
+main = `33f540c3` (from `f9c711fa`, 51 commits; batch-2 not pushed). GitHub/Vercel production deployment `8804206115` **success at
+21:34:32 GMT**. Migration `20261178` run at 21:35. **🔴 Then the production database stalled (~21:37–22:05 GMT; restarted by Dominic
+22:05)** — see **# Database outage, 23 December 2026 (V17.17)** and items 146–148. docs/release-batch-2-report.md, docs/db-outage-23dec-report.md.
 
 **✅ DEPLOYED (V17.3, deploy-17):** `batch-2` fast-forwarded into `main` and pushed on **17 Dec 2026 at 09:15 GMT** — main =
 `f9c711fa` (from `3b6f8644`, 76 commits); `batch-2` also pushed to origin as a backup. Vercel production deployment `8627362284`
@@ -934,7 +939,7 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
 105. **(V17.5) The FAQ translator translates every published item into every enabled language**, whatever its `show_in` — so the
     GB-only Hatches Up entry and the delivery-only entries are translated everywhere and shown only where their rule allows (a few
     cents a run; nothing visible). Narrow it only if the cost matters.
-106. **(V17.6, seo-wording-2) RUN MIGRATION `20261178` RIGHT AFTER THE DEPLOY** — the card machine answer (…5003) with
+106. ✅ **DONE V17.17: run 23 Dec 21:35 GMT, right after the deploy; /uk/faq and /us/faq name the brands. The other languages show the question again once the FAQ translator re-translates it (item 147).** Was: **(V17.6, seo-wording-2) RUN MIGRATION `20261178` RIGHT AFTER THE DEPLOY** — the card machine answer (…5003) with
     `{terminal.keep}`. The code deployed before seo-wording-2 does not know that token and its check would hide the question everywhere,
     so it waits. Until then the old answer stays live. (20261177 already ran: the brands table and four answers.)
 107. **(V17.6) Card terminal brands are data** — `public.card_terminal_brands` (brand, position, countries, source, checked_on): the FAQ
@@ -943,7 +948,7 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     key ('Zettle'). A later rename is one update to `display_name`, then revalidate the marketing pages. Recheck the lists now and then (a brand leaving a country is the risk).
 108. **(V17.6) The three search pages' own words:** when they change, move `SOLUTION_PAGES_UPDATED` (lib/solution-pages.ts) — their
     sitemap lastmod never goes below it.
-109. **(V17.7, repeat-events) Regular pitches ship with the next deploy** — migration `20261180` is already run (the table and three
+109. ✅ **PARTLY DONE V17.17: deployed; the cron was called once with the secret → 200 `{"pitches":0,"made":0}`. Still to do: the test-truck check at the end of this item.** Was: **(V17.7, repeat-events) Regular pitches ship with the next deploy** — migration `20261180` is already run (the table and three
     nullable columns; nothing reads them in the deployed code). After the deploy: the daily cron `/api/cron/regular-pitches` (02:20 UTC,
     `CRON_SECRET` as the other crons) appears in Vercel › Crons; run it once by hand as an admin and expect `{"pitches":0,"made":0}`
     until an operator adds a pitch with no end date. On a test truck only: add a regular pitch, check the Events tags and the pill.
@@ -1001,12 +1006,12 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     link is lost (the demo is cleaned up at expiry). Hide the × on the ready screen if wanted.~~
 130. ✅ **DONE V17.11: the prompt lists "FCFA" / "F CFA" / "CFA" as XOF or XAF only; us-readiness undoes it through `_named-demo-currency.cjs`.** ~~**(V17.10) The menu reader's prompt still lists "FCFA" among the bare francs** (lib/menu-extract.ts). Harmless, because
     `classifyPrinted` decides, and changing it would break the us-readiness prompt pins. Tidy with the next prompt change.~~
-131. **(V17.10) New English waits for the translator run:** the pop-up's email/ready words, `demoWalk.pricesBlank`,
+131. ✅ **DONE V17.17 (release-batch-2, c003e79c / 14d02a65): the 22 keys in the 54 used bases + regional overrides; live /fr strip and pop-up words French. The 5 unused bases stay without them (messages-keys-used fails on those 5 only — known and allowed).** Was: **(V17.10) New English waits for the translator run:** the pop-up's email/ready words, `demoWalk.pricesBlank`,
     `demoExpiryReminder`, `locationBanner`. Until then other languages show English, e.g. "In Allemagne?" on `/fr` (country names
     are already localised).
 132. **(V17.10) ICU messages with arguments don't format inside the render harnesses** (INVALID_MESSAGE outside Next; the existing
     `demoSaveEmail.deletion` too), so harness runs print the raw key. In Next they format (the dev server showed "7 items added").
-133. **(V17.10; V17.12: the cookie is now a SESSION cookie set only when the IP country differs from the page, cleared when they match) After the deploy, check the location strip's cookie on Vercel:** the proxy adds `Set-Cookie: hg_ipc=…` on a country
+133. ✅ **DONE V17.17 (checked on production): /uk PRERENDER then HIT with no Set-Cookie; /ae from a GB IP is a HIT and still carries `set-cookie: hg_ipc=GB` — the cached page keeps the cookie. Nothing to change.** Was: **(V17.10; V17.12: the cookie is now a SESSION cookie set only when the IP country differs from the page, cleared when they match) After the deploy, check the location strip's cookie on Vercel:** the proxy adds `Set-Cookie: hg_ipc=…` on a country
     page when the IP country is new or changed. Locally the pages' Cache-Control is unchanged, but whether Vercel's CDN keeps
     serving the static page from cache on a response that also carries the proxy's Set-Cookie can only be seen there. Check `x-vercel-cache` on `/uk` from a fresh browser (first visit MISS
     expected, the next HIT) and that a visitor served from the cache still receives the cookie. If not, set the cookie from the
@@ -1045,7 +1050,7 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
 141. **(V17.12) The signup wizard was not reachable on localhost** (public signup off, not an admin), so its pre-fill was checked
     through the same `/api/setup/countries?tz=…&page=…` request the wizard's hook makes (NC / GB / GB). After the deploy, an admin
     should open the demo sign-up once from `/fr` with a Pacific/Noumea device zone and see New Caledonia pre-filled.
-142. **(V17.13) After the deploy, confirm the zone map reaches the page:** view the source of `/nc` (and one statically built page,
+142. ✅ **DONE V17.17: exactly one `<script>self.__hgz="…"` in the `<head>` on /uk, /nc and /uk/features; no `data-z`.** Was: **(V17.13) After the deploy, confirm the zone map reaches the page:** view the source of `/nc` (and one statically built page,
     e.g. `/uk/features`) and find exactly one `<script>self.__hgz="…"</script>` in the `<head>`, and no `data-z` on the strip. The
     map passes from the server-component render to the HTML render through a process-wide slot (`lib/location-zones-handoff.ts`);
     that holds in dev and in Next's own rendering, but a production build was not run here. If it is missing, the strip loses only its
@@ -1058,6 +1063,18 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     two list reads gained it); the Inbox auto-refresh reloads the conversation list, not the open thread's messages; Templates skip
     their rows while a template is open. The real (non-demo) kitchen screen has no account menu: Admin is one tap further, via
     "← Dashboard" → menu → Admin.
+145. **(V17.17) Resubmit the sitemap** (https://www.hatchgrab.com/sitemap.xml, 2,181 URLs, now with /nc, the guides and the solution pages)
+    in **Google Search Console** and **Bing Webmaster Tools** — Dominic, by hand.
+146. **(V17.17) 🔴 Stop the next deploy from stalling the database** (docs/db-outage-23dec-report.md §5, not built): (a) never run
+    db-migrate's revalidate in the minutes after a deploy, and make it stale-while-revalidate rather than `expire: 0`; (b) read
+    `faq_translations` for ONE locale per render instead of the whole table (2,679 rows, ~1.9 MB JSON, 87 locales); (c) pre-warm the
+    country pages gradually after a deploy, or keep the shared cache across deploys for data-only entries; (d) consider a compute size
+    above Micro (1 GB RAM, 60 connections). Until (a)/(b) are in, deploy at a quiet hour and run post-deploy migrations later.
+147. **(V17.17) The card machine answer (…5003) is hidden on every non-English page** until the FAQ translator (GitHub workflow
+    `faq-translate`, hourly at :25 — GitHub fires it irregularly) re-translates it: all 71 translations carry the old English's hash.
+    That run also revalidates `marketing-faq` — the same kind of expiry that started the outage (item 146).
+148. **(V17.17) The 22:00 demo sweep failed** (522 while the database was down; logged 22:05:27, its alert email went to the team).
+    Check that the 23:00 run on the new code is ok (`demo_cleanup_log`).
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1306,6 +1323,21 @@ which matches its own log-in button.
 - **Harnesses:** `scripts/demo-email.cjs` (offline, listed); `scripts/_demo-email-live.cjs` (localhost pop-up runs, carry,
   reminder, quieten; by hand) and `scripts/_demo-email-rescan.cjs` (read-only rescan) excluded. Fixtures
   `scripts/fixtures/demo-menu-plain.txt`, `demo-menu-plain-nc.txt`.
+
+# Database outage, 23 December 2026 (V17.17)
+
+- **What:** 4 minutes after the release-batch-2 deploy went live (21:34 GMT) and 2 minutes after migration `20261178` (21:35, whose
+  db-migrate run revalidated `marketing-countries`, `marketing-plans` and `marketing-faq` with `expire: 0`), Supabase traffic jumped to
+  662 requests in one minute (21:37; 350 `country_settings`, ~55 full FAQ reads of five queries each). 5xx began, trivial reads hit
+  statement timeouts from 21:38, Postgres wrote nothing from 21:44 to 21:59, and the REST edge returned 522 until Dominic restarted the
+  project at 22:05. The site's pages hung meanwhile (static files served).
+- **Why (best reading — pg_stat_statements was reset by the restart):** every marketing read (`lib/marketing-cache.ts` `shared()`) is
+  keyed by the deployment (DEPLOYMENT_KEY), so a deploy starts with every entry cold; the tag expiry a minute later made every page
+  render read the database again, with no coalescing of concurrent misses; the FAQ read pulls the whole `faq_translations` table
+  (2,679 rows, ~1.9 MB as JSON, every locale) per miss; the instance is Micro (1 GB RAM, 60 connections). No single new query — batch-2
+  added pages (guides, solution pages, product information × every country) and 591 FAQ translation rows (22 Dec), which made the
+  stampede larger. Its FAQ value is ~2.07 MB double-encoded — at Vercel's 2 MB data-cache item limit (unconfirmed whether it is stored).
+- **Fixes proposed, not built:** item 146.
 
 # Admin access and refresh (V17.16)
 
@@ -1560,6 +1592,20 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.17 — 23 December 2026 — **BATCH-2 DEPLOYED AGAIN (RELEASE-BATCH-2): MAIN = `33f540c3`, PRODUCTION READY 21:34 GMT; MIGRATION 20261178 RUN; THE PRODUCTION DATABASE STALLED 21:37–22:05 GMT AND WAS RESTARTED**
+
+- **Source:** docs/release-batch-2-report.md (the release), docs/db-outage-23dec-report.md (the outage, read-only diagnosis).
+- **Release:** open item 131 translated (c003e79c, 14d02a65); harness fixes d2ebafec (messages-split catalog imports and real
+  namespaces in lib/comparison-server.ts), c9f11505 (demo-2, footer-1, site-chrome-1 re-pins), 33f540c3 (messages-parity NEW_WORDING);
+  every gate harness failed only what origin/main failed; main fast-forwarded and pushed 21:30:57; deployment 8804206115 success 21:34:32.
+- **After the deploy (production):** 20261178 run (brands on /uk and /us); regular-pitches cron 200 `{"pitches":0,"made":0}`;
+  /ae guide 200, cacheable, no x-robots-tag; /uk HIT with no Set-Cookie; zone map once; /nc lists fr-NC; sitemap 2,181 URLs with /nc;
+  live /fr strip and pop-up words French.
+- **Outage:** **# Database outage, 23 December 2026 (V17.17)**.
+- **Open items:** 106, 131, 133, 142 done; 109 partly; new 145–148.
+- **Not pushed:** this manual commit stays on local `main` (no ignoreCommand — a push would build and deploy).
+- **Undo (only if Dominic asks):** Vercel Instant Rollback to deployment 8627362284 (`f9c711fa`); 20261178's undo is in docs/release-batch-2-report.md.
 
 ## V17.16 — 23 December 2026 — **ADMIN LINK ON DEMO SCREENS FOR ADMINS; ADMIN LISTS REFRESH ON RETURN, TAB SWITCH, EVERY 60 S AND A REFRESH BUTTON (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
 
