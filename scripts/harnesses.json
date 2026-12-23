@@ -295,6 +295,7 @@
         "_demo-currency-fix-pnksj3.cjs",
         "_demo-email-live.cjs",
         "_demo-email-rescan.cjs",
+        "_demo-email-fixes-delete-test-demos.cjs",
         "migrate-from-sheets.cjs",
         "register-payment-domain.cjs",
         "db-migrate.cjs",
