@@ -6,6 +6,8 @@
 // button). New keys, not the live demoUpload ones, where the wording differs (paste placeholder, email note, "or drag it here").
 // The pop-up builds them in the browser in the page's language (UploadPopup.tsx: useT('landingNew') → uploadPopupCopyOf).
 import { landingNewT, type LandingNewT } from './landing-new-words'
+// release-batch-2 (messages-split): this file reads landingNew itself, so it registers the namespace itself
+import '@/lib/i18n/catalog/landingNew'
 export interface UploadPopupCopy {
   /** Under the title. */
   lead: string

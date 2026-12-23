@@ -36,7 +36,8 @@ import { MenuUploadFields } from '@/components/menu/MenuUploadFields'
 import { MENU_UPLOAD_TOTAL_BYTES } from '@/lib/menu-pages'
 import { useT } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/demoUpload'
-import '@/lib/i18n/catalog/landingNew'   // demo-v3-1: "Privacy policy" (landingNew.upload.privacy, reused)
+// demo-v3-1: "Privacy policy" (landingNew.upload.privacy, reused)
+import '@/lib/i18n/catalog/landingNew'
 import { errorText } from '@/lib/i18n/customer-errors'
 import '@/lib/i18n/catalog/errorsOnboarding'
 import { countryPageOf } from '@/lib/marketing-country'   // demo-email (open item 118): the page's own country goes with the build

@@ -67,7 +67,8 @@ import { ThisDeviceSettings } from '@/components/native/OperatorDeviceConfig'
 import { AppLockGate } from '@/components/native/AppLockGate'
 import { useT, useTruckLocale } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/kds'
-import '@/lib/i18n/catalog/privateEvents'   // event-once-1: the bar's "Private event" label, the dashboard bar's own words
+// event-once-1: the bar's "Private event" label, the dashboard bar's own words
+import '@/lib/i18n/catalog/privateEvents'
 import { PRIVATE_PUBLIC_NAME } from '@/lib/private-events/copy'
 import { privateDisplayName } from '@/lib/private-events/resolve'
 import { errorText } from '@/lib/i18n/customer-errors'

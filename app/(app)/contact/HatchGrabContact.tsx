@@ -33,7 +33,8 @@ import type { VisitorCountry } from '@/lib/visitor-country'
 // Log in; the landing's footer with its country menu, badges and links) — this page's own nav and three-link footer are gone.
 import { MarketingFrame } from '@/components/landing/MarketingFrame'
 import '@/lib/i18n/catalog/contactPage'
-import '@/lib/i18n/catalog/manageExtras'   // contact-1c: its "Required" (manageExtras.required), under an unchosen topic
+// contact-1c: its "Required" (manageExtras.required), under an unchosen topic
+import '@/lib/i18n/catalog/manageExtras'
 import '@/app/(public)/(site)/landing/landing.css'
 import './contact-form.css'
 

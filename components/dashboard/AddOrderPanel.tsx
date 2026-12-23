@@ -48,10 +48,12 @@ import { DEFAULT_CATEGORY_KEY } from '@/lib/category-key'
 import { useT, useAppLocale } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/addOrder'
 import '@/lib/i18n/catalog/deals'
-import '@/lib/i18n/catalog/manageExtras'   // delivery-7: its "Required" (manageExtras.required), reused under a missing box
+// delivery-7: its "Required" (manageExtras.required), reused under a missing box
+import '@/lib/i18n/catalog/manageExtras'
 import { errorText } from '@/lib/i18n/customer-errors'
 import '@/lib/i18n/catalog/errorsKitchen'
-import '@/lib/i18n/catalog/kitchenModals'   // event-once-1: "Change event" (actions.changeEvent)
+// event-once-1: "Change event" (actions.changeEvent)
+import '@/lib/i18n/catalog/kitchenModals'
 import { staffFetch } from '@/lib/native/staffFetch'   // dashboard-auth-2: staff calls carry the sign-in, read at send time
 // delivery-1: phone delivery orders — the SAME pure rules the order page and the server run (charge, free-from, half-hours).
 import '@/lib/i18n/catalog/delivery'

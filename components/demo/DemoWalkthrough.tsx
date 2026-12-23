@@ -51,8 +51,10 @@ import { demoWalkOrders, addDemoWalkOrder, clearDemoWalkOrders, demoEmailFor, re
 import { isDemoEmail } from '@/lib/demo-session'
 import '@/lib/i18n/catalog/demoWalk'
 import '@/lib/i18n/catalog/demo'
-import '@/lib/i18n/catalog/demoUpload'   // demo-v3-1: the email box's placeholder and "Please enter a valid email address."
-import '@/lib/i18n/catalog/landing'      // demo-v3-1: "No card needed" (landing.trust.noCard, reused)
+// demo-v3-1: the email box's placeholder and "Please enter a valid email address."
+import '@/lib/i18n/catalog/demoUpload'
+// demo-v3-1: "No card needed" (landing.trust.noCard, reused)
+import '@/lib/i18n/catalog/landing'
 import { FlowLogo } from '@/components/shared/FlowLogo'   // site-chrome-1: the focused flows' logo, linking home (inert in the app)
 
 /** The side-by-side layout from this width. demo-v3-1 B1 (measured, docs/demo-v3-1-report.md): kept at 1024 — at 1024 (iPad landscape)

@@ -17,7 +17,8 @@ import { getPlanCatalog } from '@/lib/plans-server'
 import { localizePlans } from '@/lib/plan-names'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/comparison'
-import '@/lib/i18n/catalog/comparisonSuits'   // compare-suits-1: "Which suits your food truck?" (every language base)
+// compare-suits-1: "Which suits your food truck?" (every language base)
+import '@/lib/i18n/catalog/comparisonSuits'
 import { COUNTRY_PATH_SEGMENTS, HATCHGRAB_ORIGIN, countryPagePath, hreflangOf } from '@/lib/marketing-country'
 import { servicePricingStore } from '@/lib/admin/pricing-check-store'
 import { competitorOut, planOut, entryOut } from '@/lib/admin/pricing-check-actions'
@@ -41,12 +42,12 @@ export async function liveComparisonCodes(): Promise<string[]> {
 
 /** The page's translator in the country's language. */
 export function comparisonT(locale: string): ComparisonT & { has(key: string): boolean } {
-  return translatorFor(locale, 'comparison' as never) as unknown as ComparisonT & { has(key: string): boolean }
+  return translatorFor(locale, 'comparison') as unknown as ComparisonT & { has(key: string): boolean }
 }
 
 /** compare-suits-1: the "Which suits your food truck?" words in the page's language (comparisonSuits — every language base). */
 export function comparisonSuitsT(locale: string): (key: string, values?: Record<string, string | number>) => string {
-  return translatorFor(locale, 'comparisonSuits' as never) as unknown as (key: string, values?: Record<string, string | number>) => string
+  return translatorFor(locale, 'comparisonSuits') as unknown as (key: string, values?: Record<string, string | number>) => string
 }
 
 // seo-wording: comparisonPath lives in lib/comparison-path.ts (no server graph), re-exported here for every existing import.
