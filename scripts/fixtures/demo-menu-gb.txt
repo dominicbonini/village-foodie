@@ -1,0 +1,15 @@
+PIZZA
+Margherita - tomato, mozzarella, basil  £9.00
+Pepperoni - tomato, mozzarella, pepperoni  £10.50
+Nduja & Honey - spicy nduja, mozzarella, hot honey  £12.00
+Four Cheese - mozzarella, gorgonzola, parmesan, goat's cheese  £11.50
+Garden Veg - peppers, courgette, red onion, olives  £10.00
+
+SIDES
+Garlic Bread  £5.00
+Rocket & Parmesan  £4.50
+Olives  £3.50
+
+DRINKS
+San Pellegrino  £2.50
+Coke  £2.00

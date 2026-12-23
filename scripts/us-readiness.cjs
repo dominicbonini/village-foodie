@@ -176,6 +176,10 @@ async function main() {
   // never puts a "may contain" note into a dish — one menu-level may_contain list instead. The importer prompt is compared with
   // exactly that edit taken out (found exactly once); any other change still fails.
   const AK1 = require('./_named-allergen-kitchen-1.cjs')
+  // ⚠️ RE-PINNED (demo-currency, 23 December 2026; scripts/_named-demo-currency.cjs): the reader's prompt gained one block of rules (prices
+  // as printed, the menu's currency, a country hint, glued names, section headings) and two response keys — taken out exactly first.
+  const DC = require('./_named-demo-currency.cjs')
+  if (typeof got.menuPrompt === 'string') { const d = DC.undoMenuPrompt(got.menuPrompt); if (d !== null) got.menuPrompt = d }
   if (typeof got.menuPrompt === 'string') { const u = AK1.undoMenuPrompt(got.menuPrompt); if (u !== null) got.menuPrompt = u }
   for (const [k, b] of Object.entries(before)) {
     if (k === 'placeholders') continue   // compared in §4 against the copy module (the page reads them from it now)

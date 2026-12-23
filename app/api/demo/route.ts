@@ -160,7 +160,15 @@ export async function POST(req: NextRequest) {
     // hg_country cookie → where the request comes from), switched-on countries only, else GB. While the US is
     // switched off this is always GB. provisionDemo falls back to GB again for anything it cannot use.
     const country = await visitorCountryCodeOf(req)
-    const result = await provisionDemo(supabase, { files, text, template, country })
+    // 🔴 demo-currency (23 December 2026): the menu's own currency may move the demo to a country that uses it (prices
+    // kept as printed), or keep this country and show the dishes unpriced — lib/menu-currency.ts. The IP country is
+    // passed on its own: the franc rule and the move both look at where the visitor actually is, not at a cookie.
+    const result = await provisionDemo(supabase, {
+      files, text, template, country, followMenuCurrency: true, ipCountry: req.headers.get('x-vercel-ip-country'),
+    })
+    if (result.menuCurrency && result.menuCurrency.plan.action !== 'keep') {
+      console.warn(`[demo] ${result.truckId} built in ${country}: ${result.menuCurrency.note}`)
+    }
 
     // demo-2: whatever the outcome, the demo's session exists now — file the email, the menu and the counts on it.
     if (givenEmail) await recordDemoVisitorEmail(supabase, result.truckId, givenEmail, false)

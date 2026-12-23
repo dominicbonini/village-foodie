@@ -1,0 +1,83 @@
+
+── demo-currency live — http://localhost:3121 ──────────────────────────────────────────────────────────
+
+── CFP menu, ?country=FR ───────────────────────────────────────────────────────────────────────────────
+  · built in 8.2s · demo demo-n9dke6defmwsmwxv2mjxzemrzd · NC / XPF / Pacific/Noumea · 21 items
+  · menu reader: {"code":null,"printed":"F","evidence":"prices end in 'F', values 2 200–3 400","countryHint":"NC"}
+  · decision: menu in XPF (country_hint) printed "F" hint NC — prices end in 'F', values 2 200–3 400 · truck FR/EUR · median 2400 vs typical 9.67 → moved to NC (XPF)
+  ·   Margharita — 2200 XPF · Coulis de Tomate ; mozzarella, huile olive, origan
+  ·   Anchois — 2200 XPF · Tomate ; mozzarella, anchois olive noire, origan
+  ·   Jambon — 2200 XPF · Tomate ; mozzarella, jambon, olive noire, origan
+  ·   Reine — 2200 XPF · Tomate ; mozzarella, jambon, champignons, olive noire, origan
+  ·   Royale — 2200 XPF · Tomate mozza, jambon,poivrons,champignons,courgette olive,origan
+  ✓ currency XPF, country in NC/PF
+  ✓ every price as printed, 2200–3400
+  ✓ the stored extraction keeps the same prices (nothing converted)
+  ✓ no section heading as a dish ("Pizza Creme")
+  ✓ glued names split ("Margharita"/"Margherita" + "Coulis de Tomate…")
+  ✓ the reader saw a franc ("F") and the hint NC
+
+── CFP menu, ?country=NC ───────────────────────────────────────────────────────────────────────────────
+  · built in 7.8s · demo demo-8zkehyzmec2ksw5dg6qk0wecqf · NC / XPF / Pacific/Noumea · 21 items
+  · menu reader: {"code":null,"printed":"F","evidence":"prices end in 'F', values 2 200–3 400","countryHint":"NC"}
+  · decision: menu in XPF (country_hint) printed "F" hint NC — prices end in 'F', values 2 200–3 400 · truck NC/XPF · median 2400 vs typical 1163.33 → kept
+  ·   Margharita — 2200 XPF · Coulis de Tomate ; mozzarella, huile olive, origan
+  ·   Anchois — 2200 XPF · Tomate ; mozzarella, anchois olive noire, origan
+  ·   Jambon — 2200 XPF · Tomate ; mozzarella, jambon, olive noire, origan
+  ·   Reine — 2200 XPF · Tomate ; mozzarella, jambon, champignons, olive noire, origan
+  ·   Royale — 2200 XPF · Tomate mozza, jambon,poivrons,champignons,courgette olive,origan
+  ✓ currency XPF, country in NC
+  ✓ every price as printed, 2200–3400
+  ✓ the stored extraction keeps the same prices (nothing converted)
+  ✓ no section heading as a dish ("Pizza Creme")
+  ✓ glued names split ("Margharita"/"Margherita" + "Coulis de Tomate…")
+  ✓ the reader saw a franc ("F") and the hint NC
+
+── CFP menu, no country (loopback → GB) ────────────────────────────────────────────────────────────────
+  · built in 7.5s · demo demo-9wqbfcs69g8wpa3jt6fdmthj5y · NC / XPF / Pacific/Noumea · 21 items
+  · menu reader: {"code":null,"printed":"F","evidence":"prices end in 'F', values 2 200–3 400","countryHint":"NC"}
+  · decision: menu in XPF (country_hint) printed "F" hint NC — prices end in 'F', values 2 200–3 400 · truck GB/GBP · median 2400 vs typical 9.67 → moved to NC (XPF)
+  ·   Margharita — 2200 XPF · Coulis de Tomate ; mozzarella, huile olive, origan
+  ·   Anchois — 2200 XPF · Tomate ; mozzarella, anchois olive noire, origan
+  ·   Jambon — 2200 XPF · Tomate ; mozzarella, jambon, olive noire, origan
+  ·   Reine — 2200 XPF · Tomate ; mozzarella, jambon, champignons, olive noire, origan
+  ·   Royale — 2200 XPF · Tomate mozza, jambon,poivrons,champignons,courgette olive,origan
+  ✓ currency XPF, country in NC/PF
+  ✓ every price as printed, 2200–3400
+  ✓ the stored extraction keeps the same prices (nothing converted)
+  ✓ no section heading as a dish ("Pizza Creme")
+  ✓ glued names split ("Margharita"/"Margherita" + "Coulis de Tomate…")
+  ✓ the reader saw a franc ("F") and the hint NC
+
+── GB menu, no country ─────────────────────────────────────────────────────────────────────────────────
+  · built in 4.4s · demo demo-92paxjfvsww7xzatfw8hk7q99n · GB / GBP / Europe/London · 10 items
+  · menu reader: {"code":"GBP","printed":"£","evidence":"prices preceded by '£'","countryHint":null}
+  · decision: menu in GBP (model) printed "£" — prices preceded by '£' · truck GB/GBP · median 7 vs typical 9.67 → kept
+  ·   Garlic Bread — 5 GBP
+  ·   Margherita — 9 GBP · tomato, mozzarella, basil
+  ·   San Pellegrino — 2.5 GBP
+  ·   Coke — 2 GBP
+  ·   Pepperoni — 10.5 GBP · tomato, mozzarella, pepperoni
+  ✓ currency GBP, country in GB
+  ✓ every price as printed, 2–12
+  ✓ the stored extraction keeps the same prices (nothing converted)
+  ✓ kept as built (plan keep)
+
+── euro menu, ?country=FR ──────────────────────────────────────────────────────────────────────────────
+  · built in 4.3s · demo demo-ww9gwbwz74hcqt98afc7vggs3v · FR / EUR / Europe/Paris · 10 items
+  · menu reader: {"code":"EUR","printed":"€","evidence":"prices end with '€'","countryHint":null}
+  · decision: menu in EUR (model) printed "€" — prices end with '€' · truck FR/EUR · median 7 vs typical 9.67 → kept
+  ·   Margherita — 9 EUR · sauce tomate, mozzarella, basilic
+  ·   Pain à l'ail — 5 EUR
+  ·   San Pellegrino — 2.5 EUR
+  ·   Coca-Cola — 2 EUR
+  ·   Pepperoni — 10.5 EUR · sauce tomate, mozzarella, pepperoni
+  ✓ currency EUR, country in FR
+  ✓ every price as printed, 2–12
+  ✓ the stored extraction keeps the same prices (nothing converted)
+  ✓ kept as built (plan keep)
+
+── Summary ─────────────────────────────────────────────────────────────────────────────────────────────
+  · demo trucks made (left for the demo cleanup sweep): demo-n9dke6defmwsmwxv2mjxzemrzd, demo-8zkehyzmec2ksw5dg6qk0wecqf, demo-9wqbfcs69g8wpa3jt6fdmthj5y, demo-92paxjfvsww7xzatfw8hk7q99n, demo-ww9gwbwz74hcqt98afc7vggs3v
+
+✅ demo-currency live: 26 passed, 0 failed

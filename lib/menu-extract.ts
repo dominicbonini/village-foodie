@@ -11,6 +11,9 @@
 // The PROMPT below is lifted BYTE-FOR-BYTE from the route. It is heavily tuned (variant collapsing, the
 // anti-over-merge guard, allergens-are-stated-data-only). Do not tidy it — behaviour changes silently and
 // only surfaces as a worse import weeks later.
+// demo-currency (23 December 2026, Dominic's brief): the ONE deliberate addition since — the "PRICES AS PRINTED",
+// "menu_currency", "country_hint", glued-name and section-heading rules after "If price is unclear or missing, use 0",
+// and the two top-level keys in the response format. Nothing else in the prompt changed.
 
 // US readiness (D35): the truck's country's allergen list (absent ⇒ the UK 14, byte-identical).
 import { menuExtractAllergenLines, menuExtractAllergenExample, localiseExampleAllergens, type AllergenSet } from '@/lib/allergens'
@@ -19,6 +22,8 @@ import { currencySymbol, type MoneyFormat } from '@/lib/money-format'
 // menu-import-pages-1: up to 3 pages in ONE extraction; the same dish twice becomes one item; categories go under the
 // truck's existing ones (lib/menu-match.ts).
 import { canonicaliseCategories, mergeRepeatedDishes } from '@/lib/menu-match'
+// demo-currency (23 December 2026): the menu's own currency as printed, and a country hint (lib/menu-currency.ts).
+import { placeHintOf, type MenuCurrencyRead, type MenuCurrencyCheck, type DemoCurrencyPlan } from '@/lib/menu-currency'
 
 /** 🔴 The standard menu categories, each with a CODE ID (Language Phase 0, 14 October 2026). The value is the
  *  category NAME the importer writes into a truck's menu (stored data, in this order); code that needs to
@@ -71,6 +76,13 @@ export interface MenuExtraction {
   existing_items?: { id: string; name: string; category: string; price: number }[]
   /** menu-import-pages-1: how many repeated dishes (the same dish on two pages) were folded into one. */
   repeats_merged?: number
+  /** demo-currency (23 December 2026): the currency the MENU prints and the country hint, as the model read them
+   *  (lib/menu-currency.ts MenuCurrencyRead). The extractor always sets it (all null when the menu shows nothing); a
+   *  hand-built or older stored extraction has none. 🔴 The prices are never converted: this only says what they are in. */
+  menu_currency_read?: MenuCurrencyRead
+  /** demo-currency: what the demo provisioner decided from it (lib/menu-currency-server.ts) — kept on the stored demo
+   *  extraction for Admin › Demos. Absent on a Manage import (which only logs a mismatch). */
+  menu_currency?: { check: MenuCurrencyCheck; plan: DemoCurrencyPlan; note: string; at: string }
 }
 
 /** Raised when the model could not be reached or returned something unparseable. Language Phase 1d: it carries the
@@ -171,6 +183,26 @@ ${menuExtractAllergenLines(truck.allergenSet)}
   Wording: "mild" = 1; "medium" = 2; "hot"/"very spicy"/"extra hot" = 3; "spice level N" = N (clamp to 1-3).
   If there is NO clear spice signal, OMIT the field (or set it null) — do NOT guess. Most items have no spiciness.
 - If price is unclear or missing, use 0
+- PRICES AS PRINTED — NEVER CONVERT: return each price exactly as the menu writes it. Thousands are often grouped with a
+  space, a narrow space, a dot or a comma: "2 200" = 2200, "12 500" = 12500; in a currency with no decimals (a franc,
+  yen, won, rupiah…) "2.200" or "2,200" = 2200. A decimal comma is a decimal: "9,50" = 9.50. Ignore stray dashes, dots
+  or leaders before or after a price ("—2 200 F", "origan—-2 500 F" → 2200 and 2500). NEVER convert a price from one
+  currency to another and never rescale it to suit the truck — the number printed on the menu is the number you return.
+- "menu_currency" (top level): the currency the MENU ITSELF prints, as { "code", "printed", "evidence" }:
+  • "printed": the currency symbol or word exactly as printed beside the prices ("F", "€", "FCFP", "$", "kr"), or null
+    when the menu shows none;
+  • "code": an ISO 4217 code ONLY when the menu shows it unambiguously ("€" → "EUR", "£" → "GBP", "XPF"/"FCFP"/"CFP" →
+    "XPF", "CHF"/"SFr."/"Fr." → "CHF"). A bare franc — "F", "FCFA", "F CFA", "CFA", "Fr", "francs" — can be the CFP,
+    West African or Central African franc: set "code" null and put the symbol in "printed". A shared symbol on its own
+    ("$", "kr") is also null. No currency shown: both null;
+  • "evidence": one short phrase saying what you saw, e.g. "prices end in 'F', values 2 200–3 400".
+- "country_hint" (top level): an ISO 3166 country code ONLY when the menu itself names a place, or a dish clearly tied to
+  one place ("Calédonienne" → "NC", "Tahitienne" → "PF"); otherwise null. The word may be part of a dish name, even glued
+  to another letter ("PCALEDONIENNE", "La Tahitienne") — it still counts. Never guess a country from the language alone.
+- NAMES GLUED TO DESCRIPTIONS: when a dish name runs straight into its description ("MARGHARITACoulis de Tomate ;
+  mozzarella…"), split it — name "Margharita", description "Coulis de Tomate ; mozzarella…".
+- SECTION HEADINGS: a line with a name but no price that introduces the dishes after it ("PIZZA CREME") is a SECTION
+  HEADING, not an item — never return it as an item and never add it to a dish's name.
 - Group items logically — don't create more than 8 categories
 - Return ONLY valid JSON, no markdown
 
@@ -220,6 +252,8 @@ Response format:
 {
   "categories": ["Mains", "Sides", "Drinks"],
   "may_contain": [],
+  "menu_currency": { "code": null, "printed": "F", "evidence": "prices end in 'F', values 2 200–3 400" },
+  "country_hint": null,
   "items": [
     {
       "name": "Tiramisu",
@@ -393,10 +427,27 @@ Response format:
       may_contain: Array.isArray(parsed.may_contain) ? parsed.may_contain.filter((a: unknown): a is string => typeof a === 'string') : [],
       existing_items: (existingItems || []).map(i => ({ id: String(i.id), name: String(i.name), category: catNameById[i.category_id as string] ?? '', price: Number(i.price) || 0 })),
       repeats_merged: merged,
+      menu_currency_read: readMenuCurrency(parsed, [text, ...(deduped.items as ExtractedItem[]).flatMap(i => [i.name, typeof i.description === 'string' ? i.description : null])]),
     }
   } catch (err) {
     if (err instanceof MenuExtractionError) throw err
     console.error('[menu-extract] JSON parse error:', err)
     throw new MenuExtractionError('Failed to process menu')
+  }
+}
+
+/** demo-currency: the model's `menu_currency` and `country_hint`, shape-checked (strings or null, codes upper-cased). */
+function readMenuCurrency(parsedIn: unknown, menuWords: (string | null | undefined)[]): MenuCurrencyRead {
+  const parsed = (parsedIn && typeof parsedIn === 'object' ? parsedIn : {}) as { menu_currency?: unknown; country_hint?: unknown }
+  const mc = (parsed.menu_currency && typeof parsed.menu_currency === 'object' ? parsed.menu_currency : {}) as { code?: unknown; printed?: unknown; evidence?: unknown }
+  const str = (v: unknown, max: number): string | null => typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null
+  const code = str(mc.code, 8)?.toUpperCase() ?? null
+  const hint = str(parsed.country_hint, 8)?.toUpperCase() ?? null
+  return {
+    code: code && /^[A-Z]{3}$/.test(code) ? code : null,
+    printed: str(mc.printed, 16),
+    evidence: str(mc.evidence, 160),
+    // The model's hint; else the place-word backstop over the menu's own words (lib/menu-currency.ts PLACE_WORDS).
+    countryHint: hint && /^[A-Z]{2}$/.test(hint) ? hint : placeHintOf(menuWords),
   }
 }

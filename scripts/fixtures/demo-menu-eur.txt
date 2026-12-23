@@ -1,0 +1,15 @@
+PIZZAS
+Margherita — sauce tomate, mozzarella, basilic  9,00 €
+Pepperoni — sauce tomate, mozzarella, pepperoni  10,50 €
+Nduja & miel — nduja épicée, mozzarella, miel pimenté  12,00 €
+Quatre fromages — mozzarella, gorgonzola, parmesan, chèvre  11,50 €
+Végétarienne — poivrons, courgette, oignon rouge, olives  10,00 €
+
+ACCOMPAGNEMENTS
+Pain à l'ail  5,00 €
+Roquette & parmesan  4,50 €
+Olives  3,50 €
+
+BOISSONS
+San Pellegrino  2,50 €
+Coca-Cola  2,00 €

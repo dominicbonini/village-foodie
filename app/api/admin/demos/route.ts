@@ -29,6 +29,9 @@ export interface AdminDemoRow {
   questions: number               // demo-kitchen-4: questions sent with "Questions?" (demo_events 'question_sent', admins not counted)
   device: 'phone' | 'laptop' | null   // demo-v3-1: how the walkthrough was first opened (demo_sessions.device)
   emailGivenAt: string | null         // demo-v3-1: when the visitor gave their email ("Email me the link"; before 14 Dec 2026, at the build)
+  /** demo-currency (23 December 2026): the menu's currency check when it did something — the demo moved to a country that
+   *  uses the menu's currency, or kept its country with the dishes unpriced (demo_sessions.extraction.menu_currency). */
+  currency: { action: 'move' | 'unprice'; label: string; note: string } | null
   files: { path: string; name: string; size: number | null }[]
   ordered: boolean; finishedWalkthrough: boolean; startedSignup: boolean; signedUp: boolean
 }
@@ -106,6 +109,7 @@ export async function GET(req: NextRequest) {
       questions: questions.get(id) ?? 0,
       device: s.device === 'phone' || s.device === 'laptop' ? s.device : null,
       emailGivenAt: (s.email_given_at as string | null | undefined) ?? null,
+      currency: currencyFlagOf(s.extraction),
       files: files[i].map(f => ({ path: f.path, name: f.name, size: f.size })),
       ordered: has('order_placed'), finishedWalkthrough: has('ready_pressed'), startedSignup: has('signup_started'),
       signedUp: has('signup_done') || !!s.claimed_by_operator_id,
@@ -119,4 +123,16 @@ export async function GET(req: NextRequest) {
     // Before 20261052 the table does not exist; the tab says so rather than showing zeros as if they were counts.
     funnelAvailable: !funnelRows.error,
   })
+}
+
+/** demo-currency: Admin's short label for a demo whose menu currency did something (none when it was kept as read). */
+function currencyFlagOf(extraction: unknown): AdminDemoRow['currency'] {
+  const mc = (extraction && typeof extraction === 'object' ? (extraction as { menu_currency?: unknown }).menu_currency : null) as
+    { plan?: { action?: string; country?: string; currency?: string; flag?: string }; note?: string } | null | undefined
+  const plan = mc?.plan
+  if (!plan || (plan.action !== 'move' && plan.action !== 'unprice')) return null
+  const note = String(mc?.note ?? '')
+  if (plan.action === 'move') return { action: 'move', label: `Moved: menu in ${plan.currency ?? '?'}`, note }
+  const why = plan.flag === 'price_suspect' ? 'price currency suspect' : plan.flag === 'currency_unusable' ? 'menu currency not usable' : 'menu in another currency'
+  return { action: 'unprice', label: `Prices hidden: ${why}`, note }
 }

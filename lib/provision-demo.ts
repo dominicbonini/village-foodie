@@ -35,6 +35,10 @@ import { rebuildProductionSlotUsage } from '@/lib/slot-bookings'
 import { createDemoSession, touchDemoSession, DemoSessionError, rearmDemoFirstOpen } from '@/lib/demo-session'
 import { copyDemoLogo } from '@/lib/demo-logo'
 import type { Actor } from '@/lib/allergen-audit'
+// demo-currency (23 December 2026): the menu's own currency decides the demo's country (lib/menu-currency.ts).
+import { checkExtractionCurrency, planDemoCurrencyFor, describeCurrencyCheck } from '@/lib/menu-currency-server'
+import { allergensIn, type DemoCurrencyPlan } from '@/lib/menu-currency'
+import { moveDemoTruckCountry } from '@/lib/demo-move-country'
 
 const DEMO_ACTOR: Actor = { actor_user_id: null, actor_role: null, auth_method: 'token' }
 // FIX 6 — no VAN-level total. The demo's only ceiling is the MAINS category batch (4 per 5 min, set by
@@ -74,6 +78,9 @@ export interface ProvisionDemoResult {
    *  list of incidental notes, and an unbranded demo went out silently because the reason was in there
    *  with them. This is the one the UI puts on screen. */
   logoNote: string | null
+  /** demo-currency (23 December 2026): what the menu's currency check found and did, in one line for the logs and
+   *  Admin, with the plan ('keep' | 'move' | 'unprice'). null when no upload was read (a sample, a return visit). */
+  menuCurrency: { note: string; plan: DemoCurrencyPlan } | null
 }
 
 export interface ProvisionDemoInput {
@@ -116,6 +123,14 @@ export interface ProvisionDemoInput {
    *  GB (the marketing country), so a demo is never refused for its country. Ignored with `existingTruckId`: a
    *  rebuilt demo keeps the country it was built in. */
   country?: string | null
+  /** 🔴 demo-currency (23 December 2026): THE VISITOR'S IP COUNTRY (x-vercel-ip-country; null on localhost). Only the
+   *  currency rule reads it: a bare "F" franc is the visitor's IP country's franc when its currency is one, and a moved demo
+   *  goes to the IP country first when it uses the menu's currency. */
+  ipCountry?: string | null
+  /** demo-currency: may a NEW demo move to a country that uses the menu's currency? /api/demo (the landing page) says yes.
+   *  Absent (the outreach builder, where the admin chose the prospect's country; a rebuild) → never moved: a mismatch is
+   *  flagged and the dishes are shown unpriced. */
+  followMenuCurrency?: boolean
 }
 
 /** The country a NEW demo truck is built in: `code` when it names a switched-on country, else GB. Never throws —
@@ -306,6 +321,8 @@ export async function provisionDemo(
   const newMenu = !!(input.file || input.files?.length || (input.text && input.text.trim()) || input.template)
   if (input.existingTruckId && (newMenu || input.replaceBoard)) await assertDemoTruck(supabase, truckId)
   let menu: MenuOutcome
+  // demo-currency: filled by buildMenu when an upload was read.
+  const currencyOut: { value: { note: string; plan: DemoCurrencyPlan } | null } = { value: null }
   if (input.existingTruckId && !newMenu) {
     const { count } = await supabase
       .from('menu_items_db').select('*', { count: 'exact', head: true })
@@ -322,8 +339,9 @@ export async function provisionDemo(
     const replaceOld = input.existingTruckId
       ? async () => { await clearDemoBoard(supabase, truckId); await clearDemoMenu(supabase, truckId) }
       : undefined
-    menu = await buildMenu(supabase, truckId, input, warnings, replaceOld)
+    menu = await buildMenu(supabase, truckId, input, warnings, replaceOld, currencyOut)
   }
+  const menuCurrency = currencyOut.value
 
   // 🔴 STOP if the menu failed — do NOT provision an event/slot grid for a truck with zero items. Doing so
   // produced the items=0/events=1 orphan signature in the live data (an event + capacity grid over an empty
@@ -332,7 +350,7 @@ export async function provisionDemo(
   // leaves items=0/events=0 → the orphan sweep gate `if (hasMenu && hasEvent) continue` is false → reclaimed
   // (and the 24h expiry sweep catches it regardless, since a failed demo is never claimed).
   if (menu.kind === 'failed') {
-    return { truckId, slug, dashboardToken, vanId, event: null, menu, seededOrders: 0, warnings, publicRef, logoStoragePath, logoNote }
+    return { truckId, slug, dashboardToken, vanId, event: null, menu, seededOrders: 0, warnings, publicRef, logoStoragePath, logoNote, menuCurrency }
   }
 
   // ── 4. Live event + slot grid ─────────────────────────────────────────────────────────────────────
@@ -363,7 +381,7 @@ export async function provisionDemo(
   // `seededOrders` stays in the result (always 0) so every caller and the admin modal keep their shape.
   const seededOrders = 0
 
-  return { truckId, slug, dashboardToken, vanId, event, menu, seededOrders, warnings, publicRef, logoStoragePath, logoNote }
+  return { truckId, slug, dashboardToken, vanId, event, menu, seededOrders, warnings, publicRef, logoStoragePath, logoNote, menuCurrency }
 }
 
 // ── Menu: extract → assume → commit, with the honest three-outcome handling ──────────────────────────
@@ -423,6 +441,8 @@ async function buildMenu(
   warnings: string[],
   /** A rebuild's "clear the old demo" — run ONCE, after a menu has been read and just before it is committed. */
   beforeCommit?: () => Promise<void>,
+  /** demo-currency: receives what the currency check found and did. */
+  currencyOut?: { value: { note: string; plan: DemoCurrencyPlan } | null },
 ): Promise<MenuOutcome> {
   let cleared = false
   const readyToCommit = async () => { if (beforeCommit && !cleared) { cleared = true; await beforeCommit() } }
@@ -446,8 +466,13 @@ async function buildMenu(
     }
 
     if (extraction && extraction.items.length > 0) {
+      // 🔴 demo-currency (23 December 2026): WHAT THE MENU IS PRICED IN, before anything is committed. The prices are never
+      // converted: the demo moves to a country that uses the menu's currency (new landing demos only), or keeps its country
+      // and shows the dishes unpriced (0 — the reader's own "price unclear") when the currency cannot be used or the prices
+      // are wildly out of range for the truck's currency. The stored extraction keeps the prices AS PRINTED.
+      const toCommit = await applyMenuCurrency(supabase, truckId, truckRow, extraction, input, warnings, currencyOut)
       await readyToCommit()
-      const result = await commitExtraction(supabase, truck, extraction, warnings, input.kitchen)
+      const result = await commitExtraction(supabase, truck, toCommit, warnings, input.kitchen)
       // OUTCOME 1: nothing landed → treat as an extraction failure so the caller can offer the honest
       // "we couldn't read that menu" + template choice (§11). NEVER silently substitute a stock menu.
       if (result.inserted === 0) {
@@ -506,6 +531,82 @@ async function buildMenu(
   }
 
   return { kind: 'failed', reason: 'Menu extraction produced nothing and no template was supplied' }
+}
+
+// ── 🔴 THE MENU'S CURRENCY (demo-currency, 23 December 2026) ──────────────────────────────────────────────────────
+/**
+ * Check the extraction's currency against the demo truck's and act on it (lib/menu-currency.ts planDemoCurrency):
+ *   • keep    — the extraction is committed exactly as before;
+ *   • move    — the truck moves to the chosen country (lib/demo-move-country.ts) and the dishes' allergens are put in that
+ *               country's list; the prices are committed AS PRINTED;
+ *   • unprice — the truck keeps its country and every price (and option up-charge) is committed as 0, the reader's own
+ *               "price unclear", so a demo never shows a price 100× too high. A warning names it.
+ * The RAW extraction (prices as printed) gets `menu_currency` and is what persistExtraction stores; the returned copy is
+ * what is committed. Never throws: a check that fails leaves the menu exactly as it was read.
+ */
+async function applyMenuCurrency(
+  supabase: SupabaseClient,
+  truckId: string,
+  truckRow: { country?: unknown; currency?: unknown } | null,
+  extraction: MenuExtraction,
+  input: ProvisionDemoInput,
+  warnings: string[],
+  currencyOut?: { value: { note: string; plan: DemoCurrencyPlan } | null },
+): Promise<MenuExtraction> {
+  try {
+    const country = String(truckRow?.country ?? MARKETING_COUNTRY)
+    const currency = String(truckRow?.currency ?? '')
+    const check = await checkExtractionCurrency(supabase, extraction, { country, currency }, input.ipCountry)
+    const allowMove = !!input.followMenuCurrency && !input.existingTruckId && !input.discoveryTruckId
+    const plan = await planDemoCurrencyFor(supabase, check, { allowMove, ipCountry: input.ipCountry })
+    let note = describeCurrencyCheck(check, plan)
+    let out: MenuExtraction = extraction
+    if (plan.action === 'move') {
+      try {
+        const moved = await moveDemoTruckCountry(supabase, truckId, plan.country)
+        out = {
+          ...extraction,
+          items: extraction.items.map(it => ({
+            ...it,
+            allergens: allergensIn(it.allergens ?? [], moved.allergenSet),
+            ...(Array.isArray(it.modifierGroups) ? { modifierGroups: it.modifierGroups.map(g => ({ ...g, options: g.options.map(o => ({ ...o, allergens: allergensIn(o.allergens ?? [], moved.allergenSet) })) })) } : {}),
+          })),
+          may_contain: extraction.may_contain ? allergensIn(extraction.may_contain, moved.allergenSet) : extraction.may_contain,
+        }
+        warnings.push(`Menu currency: ${note}`)
+      } catch (err) {
+        // The move failed: never show the numbers in the wrong currency — unprice instead.
+        const fallback: DemoCurrencyPlan = { action: 'unprice', flag: 'currency_not_moved' }
+        note = `${describeCurrencyCheck(check, fallback)} (move to ${plan.country} failed: ${err instanceof Error ? err.message : 'unknown'})`
+        out = unpriced(extraction)
+        warnings.push(`Menu currency: ${note}`)
+        extraction.menu_currency = { check, plan: fallback, note, at: new Date().toISOString() }
+        if (currencyOut) currencyOut.value = { note, plan: fallback }
+        return out
+      }
+    } else if (plan.action === 'unprice') {
+      out = unpriced(extraction)
+      warnings.push(`Menu currency: ${note}`)
+    }
+    extraction.menu_currency = { check, plan, note, at: new Date().toISOString() }
+    if (currencyOut) currencyOut.value = { note, plan }
+    if (plan.action !== 'keep') console.warn(`[demo] menu currency for ${truckId}: ${note}`)
+    return out
+  } catch (err) {
+    warnings.push(`Menu currency check failed (menu kept as read): ${err instanceof Error ? err.message : 'unknown'}`)
+    return extraction
+  }
+}
+
+/** Every price and option up-charge as 0 (unclear) — never a number in the wrong currency. */
+function unpriced(extraction: MenuExtraction): MenuExtraction {
+  return {
+    ...extraction,
+    items: extraction.items.map(it => ({
+      ...it, price: 0, price_missing: true,
+      ...(Array.isArray(it.modifierGroups) ? { modifierGroups: it.modifierGroups.map(g => ({ ...g, options: g.options.map(o => ({ ...o, price: 0 })) })) } : {}),
+    })),
+  }
 }
 
 // ── 🔴 CLEARING A DEMO FOR A REBUILD (14 October 2026) ────────────────────────────────────────────────

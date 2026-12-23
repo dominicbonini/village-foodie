@@ -17,6 +17,9 @@ import { localeForTruck } from '@/lib/i18n/server-locale'
 import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)
 import { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2
 import { readMenuPages, menuPagesRefusal } from '@/lib/menu-pages-server'   // menu-import-pages-1
+// demo-currency (23 December 2026): the same currency check as the demo, LOG ONLY here — a real truck's currency is never
+// changed and nothing is converted; an operator-visible warning is an open item (docs/demo-currency-report.md).
+import { checkExtractionCurrency, describeCurrencyCheck } from '@/lib/menu-currency-server'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -52,6 +55,15 @@ export async function POST(req: NextRequest) {
   try {
     // US readiness (D35): the prompt names the truck's country's allergen list (UK 14 / US 9).
     const result = await extractMenu(supabase, { id: truck.id, name: truck.name, money: await moneyFormatForTruck(truck), allergenSet: (await countrySettingsForTruck(truck)).allergenSet }, { files: pages.files, text })
+    // demo-currency: a menu priced in another currency, an unresolved franc or prices far out of range is logged
+    // server-side (Vercel logs, tag [menu-currency]). The response is unchanged apart from the reader's own
+    // `menu_currency_read`, which the review screen ignores.
+    try {
+      const check = await checkExtractionCurrency(supabase, result, { country: String(truck.country ?? 'GB'), currency: String(truck.currency ?? '') }, req.headers.get('x-vercel-ip-country'))
+      if (check.mismatch || check.suspect || check.resolved.uncertain) {
+        console.warn(`[menu-currency] import on ${truck.id}: ${describeCurrencyCheck(check)}`)
+      }
+    } catch { /* a log line must never fail an import */ }
     return NextResponse.json(result)
   } catch (err) {
     // Same 500 + message the inline implementation returned — now as the extractor's code (lib/menu-extract.ts).
