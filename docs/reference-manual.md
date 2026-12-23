@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.10
+HatchGrab Engineering Reference Manual · V17.11
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.10**
+**Version 17.11**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.10, 23 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.11, 23 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -987,20 +987,20 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     its own: demo-currency counts discovery trucks + real trucks per country, then alphabetical. Confirm or name the data meant.
 124. ✅ **DONE V17.10: "FCFA"/"F CFA"/"CFA" = XOF or XAF only; "FCFP"/"CFP" = XPF.** ~~**(V17.9) Franc symbols:** "FCFP"/"CFP" are taken as the CFP franc's own code (XPF, explicit); "FCFA"/"F CFA" stay in the full
     family (XPF/XOF/XAF) as the brief listed them, though they are never XPF. Confirm either.~~
-125. **(V17.10, demo-email) A MOVED demo carried into a truck in another currency brings its printed numbers.** Item 121's rule
+125. ✅ **DONE V17.11 (demo-email-fixes): the demo's prices carry only when the demo truck's currency = the new truck's; otherwise every price and up-charge is 0.** ~~**(V17.10, demo-email) A MOVED demo carried into a truck in another currency brings its printed numbers.** Item 121's rule
     as approved: a demo moved to New Caledonia (XPF, 2,200–3,400) carried into a EUR truck carries its current prices, which ARE the
-    printed ones, so the wizard shows €2,200. Suggest 0 whenever the demo's currency differs from the new truck's. Dominic's call.
-126. **(V17.10) save-email did not start the founder email** (the brief said it did): `saveDemoEmail` writes `email` / `expires_at`;
+    printed ones, so the wizard shows €2,200. Suggest 0 whenever the demo's currency differs from the new truck's. Dominic's call.~~
+126. ✅ **DONE V17.11: every email save (pop-up, DemoGetStarted's "Just email me a link" / Save my menu, end-of-demo "Email me the link") keeps 14 days, records the visitor email and an event.** ~~**(V17.10) save-email did not start the founder email** (the brief said it did): `saveDemoEmail` writes `email` / `expires_at`;
     the founder email keys on `visitor_email` + `email_given_at`. Now, only when the upload pop-up sends `source`, save-email also
-    calls `recordDemoVisitorEmail` and counts the event. DemoGetStarted's own save path is unchanged, so it still doesn't start it.
-127. **(V17.10) The day-11 reminder also reaches 7-day demos** whose visitor gave an email at the end of the demo ("Email me the
-    link" sets `visitor_email`): they get it about day 4 (72 h before deletion). Narrow it to 14-day demos if wanted.
+    calls `recordDemoVisitorEmail` and counts the event. DemoGetStarted's own save path is unchanged, so it still doesn't start it.~~
+127. ✅ **DONE V17.11: every demo with a visitor email is now on the 14-day tier, so the reminder lands ~3 days before a 14-day expiry.** ~~**(V17.10) The day-11 reminder also reaches 7-day demos** whose visitor gave an email at the end of the demo ("Email me the
+    link" sets `visitor_email`): they get it about day 4 (72 h before deletion). Narrow it to 14-day demos if wanted.~~
 128. **(V17.10) The sign-up pre-fill is same-browser only** (sessionStorage, then localStorage). The address is never served back
     from the server, because the demo's slug is public on its order page. On another device the field starts empty.
-129. **(V17.10) The pop-up's ready screen keeps its ×.** Closing it there leaves the built demo unopened, and without an email its
-    link is lost (the demo is cleaned up at expiry). Hide the × on the ready screen if wanted.
-130. **(V17.10) The menu reader's prompt still lists "FCFA" among the bare francs** (lib/menu-extract.ts). Harmless, because
-    `classifyPrinted` decides, and changing it would break the us-readiness prompt pins. Tidy with the next prompt change.
+129. ✅ **DONE V17.11: no × on the ready screen, and Escape / a click outside do nothing there (as while building).** ~~**(V17.10) The pop-up's ready screen keeps its ×.** Closing it there leaves the built demo unopened, and without an email its
+    link is lost (the demo is cleaned up at expiry). Hide the × on the ready screen if wanted.~~
+130. ✅ **DONE V17.11: the prompt lists "FCFA" / "F CFA" / "CFA" as XOF or XAF only; us-readiness undoes it through `_named-demo-currency.cjs`.** ~~**(V17.10) The menu reader's prompt still lists "FCFA" among the bare francs** (lib/menu-extract.ts). Harmless, because
+    `classifyPrinted` decides, and changing it would break the us-readiness prompt pins. Tidy with the next prompt change.~~
 131. **(V17.10) New English waits for the translator run:** the pop-up's email/ready words, `demoWalk.pricesBlank`,
     `demoExpiryReminder`, `locationBanner`. Until then other languages show English, e.g. "In Allemagne?" on `/fr` (country names
     are already localised).
@@ -1228,19 +1228,22 @@ which matches its own log-in button.
   link? (optional)" field sits under the progress; the footer button is disabled ("Building your demo…") over the small print. It
   never delays the build. When the build returns: a valid email → `POST /api/demo/save-email {slug, email, source:'building'}`, then
   the demo opens as before. No email → a **ready screen** ("Your demo is ready", "{count} items added" from `itemsImported`,
-  "Open my demo →", "No signup needed"); an email typed there is saved with `source:'ready_screen'` first, and an invalid one blocks
+  "Open my demo →", "No signup needed"; no ×, and Escape / an outside click do nothing — V17.11); an email typed there is saved with `source:'ready_screen'` first, and an invalid one blocks
   until fixed or cleared (`isDemoEmail`). A failed save never stops the demo opening (logged). Both pop-ups (also
   `components/landing/DemoModalBody.tsx`) post `pageCountry` (from the address).
 - **`/api/demo`**: `visitorCountryCodeOf(req, { pageCountry })`: a switched-on page country first, then `?country` → `hg_country`
   → IP → GB. The menu-currency rule still moves or unprices after that.
-- **save-email** (`app/api/demo/save-email/route.ts`): unchanged for callers without `source`. With `source` it also records the
-  visitor email (founder email, reminder) and the event `email_building` / `email_ready_screen`. Admin › Demos counts both and
-  `expiry_reminder_sent`.
+- **Every email save is the same (V17.11):** `app/api/demo/save-email` (the pop-up, DemoGetStarted's "Just email me a link" / Save my
+  menu) and the end-of-demo "Email me the link" (`/api/demo/walkthrough` action `email`) all keep the demo 14 days (`saveDemoEmail`,
+  extend only), record the visitor email (`recordDemoVisitorEmail` — the founder's one-hour email starts) and count an event:
+  `email_building` / `email_ready_screen` (pop-up), `email_given` (DemoGetStarted and the end of the demo). Each sends its one
+  existing email (save-email's, or the link email stating the new date). Admin › Demos counts them and `expiry_reminder_sent`.
 - **Sign-up pre-fill** (`components/DemoGetStarted.tsx`): opening the sign-up with an empty email fills it from the address
   remembered in this browser (`lib/demo-board-build.ts` `demoEmailFor`: sessionStorage, then localStorage). Never from the server.
   `/try/<slug>?start=1` opens the sign-up directly (laptop top bar; on a phone carried to `/trucks/<slug>/order?start=1`).
-- **Signup carry** (`lib/demo-menu-carry.ts` `carryPricesOf`, used by the server carry and `/api/setup` GET): printed prices only
-  when the new truck's currency = `extraction.menu_currency.check.resolved.code`; else the demo's own prices; an unpriced demo → 0.
+- **Signup carry** (`lib/demo-menu-carry.ts` `carryPricesOf(extraction, demoCurrency, truckCurrency)`, used by the server carry and
+  `/api/setup` GET; V17.11): the demo's prices only when the DEMO truck's currency (`demoTruckCurrency`) = the new truck's; otherwise
+  every price and option up-charge 0 (committed hidden). An unpriced demo stays 0. Never converted.
 - **Blank prices line**: `/api/demo/walkthrough?info=1` returns `pricesBlank` (stored plan = unprice); the order page shows
   `demoWalk.pricesBlank` under the demo strip (not sticky).
 - **Day-11 reminder** (`lib/demo-expiry-reminder.ts`, step 4 of the hourly `/api/cron/demo-cleanup`): once per landing demo with a
@@ -1429,6 +1432,20 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.11 — 23 December 2026 — **DEMO EMAIL FIXES: THE CARRY BRINGS THE DEMO'S PRICES ONLY INTO A TRUCK IN THE DEMO'S CURRENCY (ELSE 0); EVERY DEMO EMAIL SAVE KEEPS 14 DAYS, STARTS THE FOUNDER EMAIL AND IS COUNTED; NO × ON THE READY SCREEN; "FCFA" XOF/XAF ONLY IN THE READER'S PROMPT; CLAUDE'S 16 TEST DEMOS DELETED (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
+
+- **Source:** docs/demo-email-fixes-report.md.
+- **Code:** `lib/demo-menu-carry.ts` (`carryPricesOf` 3 arguments, `demoTruckCurrency`), `app/api/setup/route.ts`,
+  `app/api/demo/save-email/route.ts`, `app/api/demo/walkthrough/route.ts`, `components/public/landing/UploadPopup.tsx`, `lib/menu-extract.ts`.
+  No wording changed.
+- **Data:** the 16 demo trucks Claude's localhost runs built (demo-currency, demo-email, demo-email-fixes) deleted with the sweep's own
+  calls, plus their 23 `demo_events` count rows (`scripts/_demo-email-fixes-delete-test-demos.cjs`, committed, by hand). Visitors'
+  demos untouched.
+- **Harnesses:** `scripts/demo-email.cjs` 60/60; `demo-2` re-pinned ("Email me the link" now keeps 14 days); `demo-currency` re-pinned
+  (the prompt sentence); `demo-claim-2`'s fake trucks given the currency every real truck has; `_named-demo-currency.cjs` takes the CFA
+  edit back for us-readiness. 20 related harnesses vs HEAD: no new failure.
+- **Open items:** 125, 126, 127, 129, 130 done.
 
 ## V17.10 — 23 December 2026 — **DEMO EMAIL: AN OPTIONAL EMAIL WHILE THE DEMO BUILDS AND A "YOUR DEMO IS READY" SCREEN; SAVED THROUGH SAVE-EMAIL AND COUNTED BY SOURCE; THE SIGN-UP EMAIL PRE-FILLED; A DAY-11 "WILL BE DELETED" REMINDER IN THE HOURLY SWEEP; A "SEE LOCAL PRICES" STRIP ABOVE THE NAV ON COUNTRY PAGES; CURRENCY FOLLOW-UPS 118/120/121/124 (ON `batch-2`, NOT DEPLOYED; MIGRATION 20261181 RUN)**
 
