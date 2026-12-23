@@ -6,6 +6,9 @@
 //   node scripts/_country-detection-live.cjs banner <base>        Step 5.1 — the strip's rules (simulated IP + emulated time zone)
 //   node scripts/_country-detection-live.cjs cache <base>         Step 5.2 — one browser, two contexts in different countries, same page
 //   node scripts/_country-detection-live.cjs layout <base>        Step 5.5 — /uk at 390 and 1280, with and without the strip
+//   node scripts/_country-detection-live.cjs fixes <base>         country-detection-fixes (docs/country-detection-fixes-report.md §5): item 134
+//        (/nc FR IP + Pacific/Noumea → no strip; /nc FR IP + Europe/Paris → still "En France ?"), /fr FR IP + Pacific/Noumea unchanged,
+//        and item 139 (the map is in the <head> once as self.__hgz, the strip carries no data-z / data-hz)
 //   npx -y -p pg@8.13.1 node --env-file=.env.local scripts/_country-detection-live.cjs demo <base>
 //        Step 5.3 + 5.4 — two sample-menu demo builds through the upload pop-up (/fr FR IP + Pacific/Noumea; /uk GB IP + Europe/Paris), the
 //        country_signals rows they left, then the signup's pre-filled country on each demo (and GB IP + Europe/London on the UK one)
@@ -107,6 +110,34 @@ async function banner(base) {
     }
   })
   fs.writeFileSync(path.join(OUT, 'cd-banner.json'), JSON.stringify(out, null, 1))
+}
+
+// ── fixes (country-detection-fixes) ───────────────────────────────────────────────────────────────────────────────────────────────
+async function fixes(base) {
+  const out = []
+  const log = (label, v) => { out.push({ label, ...v }); console.log(label, JSON.stringify(v)) }
+  const where = p => p.evaluate(() => {
+    const b = document.querySelector('[data-hg-locbar]'), z = typeof self.__hgz === 'string' ? self.__hgz : null
+    const sc = [...document.querySelectorAll('script')].filter(x => x.textContent.startsWith('self.__hgz='))
+    return { mapChars: z ? z.length : null, mapScripts: sc.length, mapInHead: sc.length === 1 && sc[0].parentElement === document.head,
+      stripHasDataZ: !!b && (b.hasAttribute('data-z') || b.hasAttribute('data-hz')) }
+  })
+  await withBrowser(async browser => {
+    for (const [label, at, ip, tz] of [
+      ['134 /nc FR IP + Pacific/Noumea (expect none)', '/nc', 'FR', 'Pacific/Noumea'],
+      ['134 guard /nc FR IP + Europe/Paris (expect rule c, "France")', '/nc', 'FR', 'Europe/Paris'],
+      ['unchanged /fr FR IP + Pacific/Noumea (expect rule d, Nouvelle-Calédonie)', '/fr', 'FR', 'Pacific/Noumea'],
+      ['unchanged /uk FR IP + Europe/London (expect rule c, France)', '/uk', 'FR', 'Europe/London'],
+    ]) {
+      const { ctx, p, beacons } = await visitor(browser, { ip, tz })
+      const errors = []; p.on('console', m => { if (m.type() === 'error') errors.push(m.text().slice(0, 160)) }); p.on('pageerror', e => errors.push(String(e).slice(0, 160)))
+      await go(p, base + at); await sleep(500)
+      const ck = await cookiesOf(p)
+      log(label, { bar: await bar(p), hg_ipc: ck.hg_ipc ? { value: ck.hg_ipc.value, session: ck.hg_ipc.session } : null, map: await where(p), beacons, errors })
+      await ctx.close()
+    }
+  })
+  fs.writeFileSync(path.join(OUT, 'cdf-banner.json'), JSON.stringify(out, null, 1))
 }
 
 // ── cache (5.2) ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -296,6 +327,7 @@ async function del(ids, apply) {
   if (mode === 'banner') return banner(base)
   if (mode === 'cache') return cache(base)
   if (mode === 'layout') return layout(base)
+  if (mode === 'fixes') return fixes(base)
   if (mode === 'demo') return demo(base)
   if (mode === 'delete') return del(args.filter(a => a !== '--apply'), args.includes('--apply'))
   console.error('usage: banner | cache | layout | demo <base> | delete <id…> [--apply]'); process.exit(2)

@@ -3,6 +3,7 @@
 // opinion — the zone map (lib/timezone-country.ts), the location strip's rule a–e (its ES5 inline script, run as the parser runs it, and
 // checked against the TypeScript rule), the signup guess (lib/signup-countries.ts), the recorded signals (lib/country-signals.ts), the
 // banner-shown log line, and the wiring (proxy session cookie, the callers, create_truck, /api/demo, the sweep, Admin › Demos, 20261182).
+// country-detection-fixes (23 December 2026, docs/country-detection-fixes-report.md): section 9 — items 134, 135, 139.
 // No network, no database: pure functions, a vm page, a fake client, and the source.
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS harness, like every scripts/*.cjs */
 require('./_harness-tmp.cjs')
@@ -60,8 +61,8 @@ const JAN = new Date('2027-01-15T12:00:00Z'), JUL = new Date('2027-07-15T12:00:0
     && Z.cleanCountry(' nc ') === 'NC' && Z.cleanCountry('NCL') === null && Z.firstAcceptLanguage('fr-NC,fr;q=0.9,en;q=0.8') === 'fr-NC' && Z.firstAcceptLanguage('') === null && Z.firstAcceptLanguage('<script>') === null)
 
   head('4 · the location strip — rule a–e, its ES5 script run as the parser runs it')
-  const LB = await kit.bundle('cd-locbar', "export { LOCATION_BANNER_SCRIPT, locationBannerAttrs } from '@/components/public/landing/LocationBanner'", {
-    stubs: { '@/lib/i18n/catalog/locationBanner': 'export {}', './location-banner.module.css': 'export default {}' },
+  const LB = await kit.bundle('cd-locbar', "export { LOCATION_BANNER_SCRIPT, locationBannerAttrs, locationBannerZoneText } from '@/components/public/landing/LocationBanner'", {
+    stubs: { '@/lib/i18n/catalog/locationBanner': 'export {}', './location-banner.module.css': 'export default {}', './LocationZones': 'export function LocationZones() { return null }' },
   })
   const withPage = ROWS.filter(r => r.enabled !== false && ['GB', 'FR', 'NC', 'PF', 'RE', 'GP', 'IE', 'DE', 'IN', 'US', 'AU', 'AE'].includes(r.countryCode))
   const NAMES = { GB: 'United Kingdom', FR: 'France', NC: 'New Caledonia', PF: 'French Polynesia', RE: 'Réunion', GP: 'Guadeloupe', IE: 'Ireland', DE: 'Germany', IN: 'India', US: 'United States', AU: 'Australia', AE: 'United Arab Emirates', OM: 'Oman' }
@@ -71,11 +72,12 @@ const JAN = new Date('2027-01-15T12:00:00Z'), JUL = new Date('2027-07-15T12:00:0
     countryPage: { alternates: [], zones: Object.fromEntries(ROWS.filter(r => r.enabled !== false).map(r => [r.countryCode, r.timezones])) },
   })
   const RealIntl = Intl
-  /** A page: the strip with the attributes the server writes (locationBannerAttrs, English names), cookies, the device zone, the clock. */
-  const page = ({ at, cookie = '', zone = 'Europe/London', ua = 'Mozilla/5.0 harness', nowShift = 0 }) => {
+  /** A page: the strip with the attributes the server writes (locationBannerAttrs, English names), the <head>'s zone map (self.__hgz —
+   *  country-detection-fixes, item 139; `noMap` leaves it out), cookies, the device zone, the clock. */
+  const page = ({ at, cookie = '', zone = 'Europe/London', ua = 'Mozilla/5.0 harness', nowShift = 0, noMap = false }) => {
     const here = Object.entries({ uk: 'GB', fr: 'FR', nc: 'NC', us: 'US', de: 'DE', re: 'RE' }).find(([seg]) => at === '/' + seg || at.startsWith('/' + seg + '/'))?.[1] ?? 'GB'
     const a = LB.locationBannerAttrs(visitorFor(here), 'en-GB')
-    const attrs = { 'data-hg-locbar': '', 'data-here': here, 'data-c': a.c, 'data-s': a.s, 'data-z': a.z, 'data-hz': a.hz, 'data-q': 'In %%C%%?', 'data-l': 'See local prices →' }
+    const attrs = { 'data-hg-locbar': '', 'data-here': here, 'data-c': a.c, 'data-s': a.s, 'data-q': 'In %%C%%?', 'data-l': 'See local prices →' }
     const el = () => ({ attrs: {}, textContent: '', listeners: {}, setAttribute(k, v) { this.attrs[k] = v }, getAttribute(k) { return this.attrs[k] ?? null }, addEventListener(e, f) { this.listeners[e] = f } })
     const text = el(), link = el(), close = el()
     const bar = { attrs, hasAttribute: k => k in attrs, getAttribute: k => attrs[k] ?? null, setAttribute: (k, v) => { attrs[k] = v }, removeAttribute: k => { delete attrs[k] },
@@ -86,7 +88,7 @@ const JAN = new Date('2027-01-15T12:00:00Z'), JUL = new Date('2027-07-15T12:00:0
     const FakeIntl = { DateTimeFormat: function (l, o) { const opts = Object.assign({}, o); if (!opts.timeZone) opts.timeZone = zone; return new RealIntl.DateTimeFormat(l, opts) } }
     const RealDate = Date
     const FakeDate = class extends RealDate { constructor(...x) { super(...(x.length ? x : [RealDate.now() + nowShift])) } static now() { return RealDate.now() + nowShift } }
-    const ctx = vm.createContext({ document: doc, location: { pathname: at }, navigator: { userAgent: ua, sendBeacon: (u, b) => { beacons.push({ u, b: JSON.parse(b) }); return true } }, Intl: FakeIntl, Date: FakeDate, JSON, Object, Math, RegExp, parseInt, decodeURIComponent, encodeURIComponent })
+    const ctx = vm.createContext({ ...(noMap ? {} : { self: { __hgz: LB.locationBannerZoneText(visitorFor(here)) } }), document: doc, location: { pathname: at }, navigator: { userAgent: ua, sendBeacon: (u, b) => { beacons.push({ u, b: JSON.parse(b) }); return true } }, Intl: FakeIntl, Date: FakeDate, JSON, Object, Math, RegExp, parseInt, decodeURIComponent, encodeURIComponent })
     vm.runInContext(LB.LOCATION_BANNER_SCRIPT, ctx)
     return { shown: 'data-show' in attrs, text: text.textContent, href: link.attrs.href, link, close, writes, beacons, attrs }
   }
@@ -126,11 +128,12 @@ const JAN = new Date('2027-01-15T12:00:00Z'), JUL = new Date('2027-07-15T12:00:0
     }
     t('the inline script\'s rule d = lib/timezone-country.ts timezoneSuggestion, 6 pages × 12 zones (today\'s offsets)', mismatches.length === 0, mismatches)
   }
-  const attrs = LB.locationBannerAttrs(visitorFor('FR'), 'en-GB')
-  t('data-z: one-country zones only (no shared Asia/Dubai; OM keeps Asia/Muscat), no switched-off zone; data-hz: this page\'s zones', /(^|\|)NC:Pacific\/Noumea(\||$)/.test(attrs.z) && !attrs.z.includes('Asia/Dubai') && /(^|\|)OM:Asia\/Muscat(\||$)/.test(attrs.z) && !attrs.z.includes('Asia/Tokyo') && attrs.hz === 'Europe/Paris')
-  t('a fixture without zones (older VisitorCountry) → empty maps, so only rule c can show', (a => a.z === '' && a.hz === '')(LB.locationBannerAttrs({ ...visitorFor('FR'), countryPage: { alternates: [] } }, 'en-GB')))
+  const zt = LB.locationBannerZoneText(visitorFor('FR'))
+  t('the <head> map (item 139): every switched-on country with ALL its zones (shared Asia/Dubai under both AE and OM — the script works out uniqueness), no switched-off zone; the same text on every page',
+    /(^|\|)NC:Pacific\/Noumea(\||$)/.test(zt) && /(^|\|)OM:Asia\/Dubai,Asia\/Muscat(\||$)/.test(zt) && /(^|\|)AE:Asia\/Dubai(\||$)/.test(zt) && !zt.includes('Asia/Tokyo') && zt === LB.locationBannerZoneText(visitorFor('GB')), zt)
+  t('a fixture without zones (older VisitorCountry) → no map, so only rule c can show', LB.locationBannerZoneText({ ...visitorFor('FR'), countryPage: { alternates: [] } }) === '' && page({ at: '/uk', cookie: 'hg_ipc=FR', noMap: true }).text === 'In France?' && !page({ at: '/fr', zone: 'Pacific/Noumea', noMap: true }).shown)
   const lbx = read('components/public/landing/LocationBanner.tsx')
-  t('the strip carries data-z / data-hz; still hidden by default and country pages only', /data-z=\{attrs\.z\} data-hz=\{attrs\.hz\}/.test(lbx) && /if \(!visitor\.countryPage\) return null/.test(lbx) && /\.bar \{ display: none;/.test(read('components/public/landing/location-banner.module.css')))
+  t('the strip carries no data-z / data-hz any more; still hidden by default and country pages only', !/data-z=|data-hz=|getAttribute\('data-z'\)|getAttribute\('data-hz'\)/.test(lbx) && /if \(!visitor\.countryPage\) return null/.test(lbx) && /\.bar \{ display: none;/.test(read('components/public/landing/location-banner.module.css')))
   t('the zones come from the one configuration: resolveCountryAddress fills countryPage.zones from the switched-on settings rows', /zones: Object\.fromEntries\(all\.filter\(c => c\.enabled\)\.map\(c => \[c\.countryCode, \[\.\.\.c\.timezones\]\]\)\)/.test(read('lib/visitor-country.ts')))
 
   head('5 · the banner-shown log — two codes and the rule, nothing about the visitor')
@@ -146,7 +149,10 @@ const JAN = new Date('2027-01-15T12:00:00Z'), JUL = new Date('2027-07-15T12:00:0
   t('FR IP + Pacific/Noumea on /fr (page FR) → NC, from location, by the time zone', (r => r.code === 'NC' && r.fromLocation && r.by === 'timezone')(g('FR', { pageCountry: 'FR', timezone: 'Pacific/Noumea' })))
   t('GB IP + Europe/Paris on /uk → GB (1 hour); GB IP + Europe/London → GB', g('GB', { pageCountry: 'GB', timezone: 'Europe/Paris' }).code === 'GB' && g('GB', { pageCountry: 'GB', timezone: 'Europe/London' }).code === 'GB')
   t('no page / demo country, or no zone → the IP country, exactly as before', g('FR', { timezone: 'Pacific/Noumea' }).code === 'FR' && g('FR', { pageCountry: 'FR' }).code === 'FR' && (r => r.code === 'FR' && r.by === 'ip')(SC.guessSignupCountry(list, 'FR')))
-  t('the IP differs from the page (FR IP on an NC demo) → the IP country (the time zone only speaks when IP = page)', g('FR', { pageCountry: 'NC', timezone: 'Pacific/Noumea' }).code === 'FR')
+  t('the IP differs from the page and the zone is not the page\'s (FR IP on an NC demo, Europe/Paris) → the IP country', (r => r.code === 'FR' && r.by === 'ip')(g('FR', { pageCountry: 'NC', timezone: 'Europe/Paris' })))
+  t('country-detection-fixes (134\'s rule): FR IP on an NC demo with Pacific/Noumea → NC (the zone is the demo\'s country, 9–10 h from France), by the time zone',
+    (r => r.code === 'NC' && r.fromLocation && r.by === 'timezone')(g('FR', { pageCountry: 'NC', timezone: 'Pacific/Noumea' })))
+  t('…but not within 3 hours: GB IP on an FR demo with Europe/Paris → GB (1 hour)', g('GB', { pageCountry: 'FR', timezone: 'Europe/Paris' }).code === 'GB')
   t('IP not switched on / missing → GB, not from location (whatever the zone)', (r => r.code === 'GB' && !r.fromLocation && r.by === 'default')(g('JP', { pageCountry: 'JP', timezone: 'Pacific/Noumea' })) && g(null, { timezone: 'Pacific/Noumea' }).code === 'GB')
   const ws = read('components/setup/WhereBasedStep.tsx'), dgs = read('components/DemoGetStarted.tsx'), setupPage = read('app/(app)/setup/page.tsx'), cr = read('app/api/setup/countries/route.ts')
   t('the hook sends ?tz= (the device zone) and ?page= (or ctx=setup); the admin create-truck sends neither', /if \(zone\) q\.set\('tz', zone\)/.test(ws) && /if \(pageCountry\) q\.set\('page', pageCountry\)\s*else if \(setup\) q\.set\('ctx', 'setup'\)/.test(ws)
@@ -195,7 +201,65 @@ const JAN = new Date('2027-01-15T12:00:00Z'), JUL = new Date('2027-07-15T12:00:0
   t('the 30-day max age is gone; the dismissal is its own 90-day preference', !/IP_COUNTRY_MAX_AGE/.test(px + types) && /LOCATION_BANNER_CLOSED_DAYS = 90/.test(types))
   t('no other header is touched on country pages (no Cache-Control / Vary from this block)', !/Cache-Control|Vary|headers\.set/.test(px.slice(px.indexOf("THE VISITOR'S IP COUNTRY"), px.indexOf('return supabaseResponse', px.indexOf("THE VISITOR'S IP COUNTRY"))).replace(/^\s*\/\/.*$/gm, '')))
 
-  head('9 · registry')
+  head('9 · country-detection-fixes — item 134 (rule c steps aside), 135 (the demo\'s country), 139 (the map once)')
+  t('134 · /nc, hg_ipc=FR, Pacific/Noumea → no strip, no ping (the zone is the page\'s, 9–10 h from France)', (r => !r.shown && r.beacons.length === 0)(page({ at: '/nc', cookie: 'hg_ipc=FR', zone: 'Pacific/Noumea' })))
+  t('134 · /nc, hg_ipc=FR, Europe/Paris → still "In France?" (rule c)', (r => r.shown && r.text === 'In France?' && r.beacons[0]?.b.rule === 'c')(page({ at: '/nc', cookie: 'hg_ipc=FR', zone: 'Europe/Paris' })))
+  t('134 · /uk, hg_ipc=FR, Europe/London → still "In France?" (London is the page\'s zone but 1 hour from Paris)', page({ at: '/uk', cookie: 'hg_ipc=FR', zone: 'Europe/London' }).text === 'In France?')
+  t('134 · /re, hg_ipc=FR, Indian/Reunion → none in January (3 h), "In France?" in July (2 h)', (() => {
+    const RD = Date, at = d => { const sh = d.getTime() - RD.now(); return page({ at: '/re', cookie: 'hg_ipc=FR', zone: 'Indian/Reunion', nowShift: sh }) }
+    const jan = new Date(Math.max(JAN.getTime(), RD.now() + 864e5)); jan.setUTCMonth(0, 15); if (jan.getTime() < RD.now()) jan.setUTCFullYear(jan.getUTCFullYear() + 1)
+    const jul = new Date(jan); jul.setUTCMonth(6, 15)
+    return !at(jan).shown && at(jul).text === 'In France?'
+  })())
+  {
+    // the ES5 copy of the exception against lib/timezone-country.ts timezoneKeepsPage, over pages × IP countries × zones
+    const zones = ['Pacific/Noumea', 'Europe/Paris', 'Europe/London', 'America/New_York', 'Asia/Calcutta', 'Pacific/Tahiti', 'Australia/Perth', 'Asia/Dubai', 'Asia/Muscat', 'Indian/Reunion', 'Pacific/Honolulu', 'America/Detroit']
+    const mismatches = []
+    for (const [at, here] of [['/fr', 'FR'], ['/uk', 'GB'], ['/nc', 'NC'], ['/us', 'US'], ['/de', 'DE'], ['/re', 'RE']]) for (const ip of ['FR', 'GB', 'NC', 'US', 'DE', 'OM']) for (const zone of zones) {
+      if (ip === here) continue
+      const want = Z.timezoneKeepsPage({ zone, page: here, ip, rows: ROWS }) ? null : ip
+      const got = page({ at, cookie: `hg_ipc=${ip}`, zone }); const gotCode = got.shown ? got.beacons[0].b.to : null
+      if (want !== gotCode) mismatches.push({ at, ip, zone, want, got: gotCode })
+    }
+    t('134 · the inline script = timezoneKeepsPage, 6 pages × 5 IP countries × 12 zones (today\'s offsets)', mismatches.length === 0, mismatches)
+  }
+  t('134 · timezoneKeepsPage: NC zone on NC vs FR → true; Paris on NC vs FR → false; Noumea on FR vs NC → false (zone not the page\'s); same page and IP → false; unknown zone → false',
+    Z.timezoneKeepsPage({ zone: 'Pacific/Noumea', page: 'NC', ip: 'FR', rows: ROWS, at: JAN }) && !Z.timezoneKeepsPage({ zone: 'Europe/Paris', page: 'NC', ip: 'FR', rows: ROWS, at: JAN })
+    && !Z.timezoneKeepsPage({ zone: 'Pacific/Noumea', page: 'FR', ip: 'NC', rows: ROWS, at: JAN }) && !Z.timezoneKeepsPage({ zone: 'Pacific/Noumea', page: 'NC', ip: 'NC', rows: ROWS, at: JAN })
+    && !Z.timezoneKeepsPage({ zone: 'Mars/Olympus', page: 'NC', ip: 'FR', rows: ROWS, at: JAN }) && !Z.timezoneKeepsPage({ zone: 'Asia/Dubai', page: 'AE', ip: 'FR', rows: ROWS, at: JAN }))
+  {
+    // 135: the demo's country — visitorCountryCodeOf with the settings stubbed
+    const SETTINGS = ROWS.map(r => ({ countryCode: r.countryCode, enabled: r.enabled !== false, timezones: r.timezones }))
+    const VC = await kit.bundle('cd-visitor-country', "export { visitorCountryCodeOf } from '@/lib/visitor-country'", {
+      stubs: { '@/lib/country-settings': `export async function listCountrySettingsCached() { return ${JSON.stringify(SETTINGS)} }` },
+    })
+    const rq = (ip, cookie = {}) => ({ nextUrl: { searchParams: new URLSearchParams() }, cookies: { get: k => (k in cookie ? { value: cookie[k] } : undefined) }, headers: { get: k => (k.toLowerCase() === 'x-vercel-ip-country' ? ip : null) } })
+    const vcc = (ip, o, cookie) => VC.visitorCountryCodeOf(rq(ip, cookie), o)
+    t('135 · from /fr, FR IP, Pacific/Noumea → NC (page chosen, IP = page, zone in one other switched-on country 9–10 h away)', await vcc('FR', { pageCountry: 'FR', timezone: 'Pacific/Noumea' }) === 'NC')
+    t('135 · from /uk, GB IP, Europe/Paris → GB (1 hour); GB IP, no zone → GB', await vcc('GB', { pageCountry: 'GB', timezone: 'Europe/Paris' }) === 'GB' && await vcc('GB', { pageCountry: 'GB' }) === 'GB')
+    t('135 · only when IP = page: from /fr with a DE IP + Noumea → FR; no page country (cookie / IP path) + Noumea → unchanged',
+      await vcc('DE', { pageCountry: 'FR', timezone: 'Pacific/Noumea' }) === 'FR' && await vcc('FR', { timezone: 'Pacific/Noumea' }) === 'FR' && await vcc('FR', { timezone: 'Pacific/Noumea' }, { hg_country: 'DE' }) === 'DE')
+    t('135 · a shared or unlisted zone, or a switched-off one, never moves it (Asia/Dubai, America/Detroit, Asia/Tokyo from /fr)', (await Promise.all(['Asia/Dubai', 'America/Detroit', 'Asia/Tokyo', '../x'].map(z => vcc('FR', { pageCountry: 'FR', timezone: z })))).every(c => c === 'FR'))
+    t('135 · /api/demo passes the zone the pop-up sent; the menu currency still decides after (followMenuCurrency) and the signals row is unchanged',
+      /visitorCountryCodeOf\(req, \{ pageCountry, timezone: deviceZone \}\)/.test(dr) && dr.indexOf('visitorCountryCodeOf(req, { pageCountry, timezone: deviceZone })') < dr.indexOf('followMenuCurrency: true') && /recordCountrySignals\(supabase, req, \{ kind: 'demo_build'/.test(dr))
+  }
+  {
+    // 139: the hand-over and the <head> script
+    const H = await kit.bundle('cd-handoff', "export * from '@/lib/location-zones-handoff'")
+    const k1 = H.putZoneText('NC:Pacific/Noumea|FR:Europe/Paris')
+    t('139 · hand-over: a short stable key, the same text back, an unknown key → null', k1 === H.zoneTextKey('NC:Pacific/Noumea|FR:Europe/Paris') && k1.length < 20 && H.takeZoneText(k1) === 'NC:Pacific/Noumea|FR:Europe/Paris' && H.takeZoneText('nope') === null)
+    for (let i = 0; i < 12; i++) H.putZoneText('X' + i)
+    t('139 · the slot keeps the last 8 maps only (one process-wide slot on globalThis)', H.takeZoneText(k1) === null && H.takeZoneText(H.zoneTextKey('X11')) === 'X11' && H.takeZoneText(H.zoneTextKey('X3')) === null && globalThis[Symbol.for('hatchgrab.locationZones')].size === 8)
+    const body = H.zoneScriptBody('a</script><b')
+    t('139 · the <head> script body: self.__hgz = a JSON string with "<" escaped (cannot close the script)', body === 'self.__hgz="a\\u003c/script>\\u003cb"' && (() => { const c = vm.createContext({ self: {} }); vm.runInContext(body, c); return c.self.__hgz === 'a</script><b' })(), body)
+    const lz = read('components/public/landing/LocationZones.tsx')
+    t('139 · LocationZones: a client component that renders nothing and inserts the script ONCE through useServerInsertedHTML (HTML only — never in the RSC payload)',
+      /^'use client'/.test(lz) && /useServerInsertedHTML\(\(\) => \{/.test(lz) && /if \(sent\.current\) return null/.test(lz) && /takeZoneText\(k\)/.test(lz) && /return null\n\}/.test(lz))
+    t('139 · the strip passes only the key: <LocationZones k={putZoneText(zoneText)} /> right before the strip, and its script reads self.__hgz',
+      /\{zoneText \? <LocationZones k=\{putZoneText\(zoneText\)\} \/> : null\}\s*<div className=\{s\.bar\}/.test(lbx) && /self\.__hgz/.test(LB.LOCATION_BANNER_SCRIPT) && /typeof self!=='undefined'/.test(LB.LOCATION_BANNER_SCRIPT))
+  }
+
+  head('10 · registry')
   const reg = JSON.parse(read('scripts/harnesses.json'))
   t('this harness is registered; the live script is operational (never swept)', reg.harnesses.includes('country-detection.cjs') && reg.excluded.operational_refused.files.includes('_country-detection-live.cjs'))
 

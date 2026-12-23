@@ -73,7 +73,7 @@ globalThis.fetch = async () => { throw new Error('no network in this harness') }
   head('4 · the page\'s country goes with the build (open item 118)')
   const popup = read('components/public/landing/UploadPopup.tsx'), oldPopup = read('components/landing/DemoModalBody.tsx'), route = read('app/api/demo/route.ts'), vc = read('lib/visitor-country.ts')
   t('both pop-ups send pageCountry from the address (countryPageOf)', [popup, oldPopup].every(s => /countryPageOf\(window\.location\.pathname\)\?\.code/.test(s) && /fd\.append\('pageCountry', pageCountry\)/.test(s)))
-  t('/api/demo reads it (two letters) and passes it first; the menu currency still decides after', /pageCountry = typeof pc === 'string' && \/\^\[A-Za-z\]\{2\}\$\/\.test/.test(route) && /visitorCountryCodeOf\(req, \{ pageCountry \}\)/.test(route) && /followMenuCurrency: true/.test(route))
+  t('/api/demo reads it (two letters) and passes it first; the menu currency still decides after', /pageCountry = typeof pc === 'string' && \/\^\[A-Za-z\]\{2\}\$\/\.test/.test(route) && /visitorCountryCodeOf\(req, \{ pageCountry, timezone: deviceZone \}\)/.test(route) /* country-detection-fixes (item 135): + the device zone */ && /followMenuCurrency: true/.test(route))
   t('visitorCountryCodeOf: the page country in the first slot only when switched on, else ?country → cookie → IP → GB', /query: page && enabled\.includes\(page\) \? page : req\.nextUrl\.searchParams\.get\('country'\)/.test(vc))
 
   head('5 · the blank-prices line (open item 120)')

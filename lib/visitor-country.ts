@@ -30,6 +30,7 @@ import {
 import { SOLUTION_PAGES, type SolutionPage } from '@/lib/solution-pages'   // seo-wording-2
 import { GUIDE_PAGES, type GuidePage } from '@/lib/guides'   // website-content-v3
 import { VISITOR_COUNTRY_COOKIE, type VisitorCountryMenu, type VisitorCountryOption } from '@/lib/visitor-country-types'
+import { cleanZone, timezoneSuggestion } from '@/lib/timezone-country'   // country-detection-fixes (open item 135)
 
 export interface VisitorCountry {
   settings: CountrySettings
@@ -158,16 +159,30 @@ export async function visitorCountryCodeOf(req: {
   /** demo-email (23 December 2026, open item 118): the country of the PAGE the upload pop-up was opened on (/fr/features → FR) — used
    *  first when it is switched on, in the ?country slot; anything else falls through to the cookie → IP → GB order, as before. */
   pageCountry?: string | null
+  /** country-detection-fixes (23 December 2026, open item 135; docs/country-detection-fixes-report.md §3): the DEVICE time zone the pop-up
+   *  sends with a demo build. Only when the PAGE's country was chosen AND the IP country equals it: if this zone belongs to exactly one
+   *  OTHER switched-on country 3+ hours from every zone of the page's country, the answer is that country — the signup guess's own
+   *  exception (lib/signup-countries.ts guessSignupCountry, lib/timezone-country.ts timezoneSuggestion). Otherwise ignored. */
+  timezone?: string | null
 } = {}): Promise<string> {
   try {
     const all = await listCountrySettingsCached()
     const enabled = all.filter(c => c.enabled).map(c => c.countryCode)
     const page = typeof opts.pageCountry === 'string' ? opts.pageCountry.trim().toUpperCase() : ''
-    return pickVisitorCountry(enabled, {
+    const ip = (req.headers.get('x-vercel-ip-country') ?? '').trim().toUpperCase()
+    const pick = pickVisitorCountry(enabled, {
       query: page && enabled.includes(page) ? page : req.nextUrl.searchParams.get('country'),
       cookie: req.cookies.get(VISITOR_COUNTRY_COOKIE)?.value,
       ip: req.headers.get('x-vercel-ip-country'),
     }).code
+    if (page && pick === page && ip === page) {
+      const tc = timezoneSuggestion({
+        zone: cleanZone(opts.timezone), against: page,
+        rows: all.filter(c => c.enabled).map(c => ({ countryCode: c.countryCode, timezones: c.timezones })),
+      })
+      if (tc && enabled.includes(tc)) return tc
+    }
+    return pick
   } catch {
     return MARKETING_COUNTRY
   }

@@ -100,6 +100,27 @@ export function timezoneSuggestion(o: {
   return isFarFrom(o.zone, own.timezones, o.at) ? tc : null
 }
 
+/**
+ * country-detection-fixes (23 December 2026, open item 134): RULE C STEPS ASIDE FOR THE PAGE'S OWN TIME ZONE — true when the device zone
+ * belongs to exactly one switched-on country, that country IS the page's, and the zone is 3+ hours from every zone of the IP country. An NC
+ * device on /nc behind a French IP: true, so the strip does not ask "In France?". Unknown zone, shared zone, or an IP country with no known
+ * zone → false (rule c stands, as before). The strip's inline script carries the ES5 copy; scripts/country-detection.cjs checks they agree.
+ */
+export function timezoneKeepsPage(o: {
+  zone: string | null | undefined
+  page: string
+  ip: string
+  rows: readonly ZoneCountryRow[]
+  at?: Date
+}): boolean {
+  const page = String(o.page ?? '').toUpperCase(), ip = String(o.ip ?? '').toUpperCase()
+  if (!o.zone || !page || !ip || page === ip) return false
+  const ipRow = o.rows.find(r => r.countryCode.toUpperCase() === ip && r.enabled !== false)
+  if (!ipRow) return false
+  if (timezoneCountryOf(o.zone, uniqueZoneMap(o.rows)) !== page) return false
+  return isFarFrom(o.zone, ipRow.timezones, o.at)
+}
+
 /** A device zone as sent by a browser: an IANA-looking name, at most 64 characters, else null. */
 export function cleanZone(v: unknown): string | null {
   if (typeof v !== 'string') return null

@@ -169,7 +169,9 @@ export async function POST(req: NextRequest) {
     // switched off this is always GB. provisionDemo falls back to GB again for anything it cannot use.
     // demo-email (23 December 2026, open item 118): the PAGE's country first (the pop-up sends it), when it is switched on; then the
     // same ?country → cookie → IP → GB order. The menu's own currency below still overrides it when the two differ.
-    const country = await visitorCountryCodeOf(req, { pageCountry })
+    // country-detection-fixes (open item 135): then the device time zone, as the signup guess does — page chosen, IP = page, zone in exactly
+    // one OTHER switched-on country 3+ hours away → that country (an NC device building from /fr behind a French IP gets an NC demo).
+    const country = await visitorCountryCodeOf(req, { pageCountry, timezone: deviceZone })
     // 🔴 demo-currency (23 December 2026): the menu's own currency may move the demo to a country that uses it (prices
     // kept as printed), or keep this country and show the dishes unpriced — lib/menu-currency.ts. The IP country is
     // passed on its own: the franc rule and the move both look at where the visitor actually is, not at a cookie.
