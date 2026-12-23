@@ -37,7 +37,22 @@ globalThis.fetch = async () => { throw new Error('no network in this harness') }
     && r.openDemo === 'Or open your demo' && r.signoffName === 'Dominic' && r.signoffTeam === 'HatchGrab' && !/%|discount|off\b|free month/i.test(JSON.stringify(r).replace('Start free', '')))
   t('location strip: question, link, Close', en.locationBanner.question === 'In {country}?' && en.locationBanner.link === 'See local prices →' && en.locationBanner.close === 'Close')
   const other = fs.readdirSync(path.join(REPO, 'messages')).filter(f => /^[a-z]{2,3}-[A-Z]{2}\.json$/.test(f) && f !== 'en-GB.json' && f !== 'en-US.json')
-  t('no other language hand-edited (the translator\'s run adds them)', other.every(f => { const m = JSON.parse(read('messages/' + f)); return !m.demoExpiryReminder && !m.locationBanner && !m.landingNew?.upload?.emailAsk }), other.length)
+  // ⚠️ RE-PINNED (release-batch-2, 23 Dec 2026 — the translator's run, docs/release-batch-2-report.md). Was: "no other language
+  // hand-edited (the translator's run adds them)" — every other messages file without these keys. Now: the 54 language bases an
+  // enabled country uses carry all of them; the 5 unused bases (fil-PH, hi-IN, ur-PK, ta-LK, vi-VN) none (standing rule); a regional
+  // or English file carries only release-batch-2's overrides (es-MX/CL/PE/AR/PY/UY, pt-AO, de-CH) or nothing.
+  const UNUSED = ['fil-PH', 'hi-IN', 'ur-PK', 'ta-LK', 'vi-VN']
+  const BASES = JSON.parse(read('lib/i18n/locales.ts').match(/export const LANGUAGE_BASES[^=]*=\s*(\[[^\]]*\])/)[1].replace(/'/g, '"'))
+  const UP = ['emailAsk', 'emailOptional', 'emailHint', 'building', 'emailFinePrint', 'readyTitle', 'readyItems', 'readySee', 'openDemo', 'noSignup']
+  const OVERRIDES = new Set(['es-MX', 'es-CL', 'es-PE', 'es-AR', 'es-PY', 'es-UY', 'pt-AO', 'de-CH'])
+  const bad = other.filter(f => {
+    const l = f.slice(0, -5), m = JSON.parse(read('messages/' + f)), has = !!(m.demoExpiryReminder || m.locationBanner || m.landingNew?.upload?.emailAsk || m.demoWalk?.pricesBlank)
+    if (UNUSED.includes(l)) return has
+    if (BASES.includes(l)) return !(UP.every(k => m.landingNew?.upload?.[k]) && m.demoWalk?.pricesBlank && Object.keys(r).every(k => m.demoExpiryReminder?.[k])
+      && ['question', 'link', 'close'].every(k => m.locationBanner?.[k]) && m.locationBanner.question.includes('{country}') && m.locationBanner.question !== en.locationBanner.question)
+    return has && !OVERRIDES.has(l)
+  })
+  t('the translator\'s run (release-batch-2): every used language base carries the words, the 5 unused bases none, regional files only their overrides', bad.length === 0, bad)
 
   head('2 · the signup carry\'s prices — demo-email-fixes (open item 125): the demo\'s prices only into a truck in the demo\'s currency, else 0')
   const C = await kit.bundle('demo-email-carry-125', "export { carryPricesOf } from '@/lib/demo-menu-carry'")
