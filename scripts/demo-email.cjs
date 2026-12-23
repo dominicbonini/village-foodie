@@ -39,25 +39,36 @@ globalThis.fetch = async () => { throw new Error('no network in this harness') }
   const other = fs.readdirSync(path.join(REPO, 'messages')).filter(f => /^[a-z]{2,3}-[A-Z]{2}\.json$/.test(f) && f !== 'en-GB.json' && f !== 'en-US.json')
   t('no other language hand-edited (the translator\'s run adds them)', other.every(f => { const m = JSON.parse(read('messages/' + f)); return !m.demoExpiryReminder && !m.locationBanner && !m.landingNew?.upload?.emailAsk }), other.length)
 
-  head('2 · the signup carry\'s prices (open item 121) — never converted')
-  const C = await kit.bundle('demo-email-carry', "export { carryPricesOf } from '@/lib/demo-menu-carry'")
+  head('2 · the signup carry\'s prices — demo-email-fixes (open item 125): the demo\'s prices only into a truck in the demo\'s currency, else 0')
+  const C = await kit.bundle('demo-email-carry-125', "export { carryPricesOf } from '@/lib/demo-menu-carry'")
   const ex = (code, action) => ({ items: [{ name: 'A', price: 2200, modifierGroups: [{ options: [{ name: 'x', price: 300 }] }] }, { name: 'B', price: 3400 }], menu_currency: { check: { resolved: { code } }, plan: { action } } })
   const p = (o) => o.extraction.items.map(i => i.price).join(',') + '|' + (o.extraction.items[0].modifierGroups?.[0].options[0].price ?? '')
-  t('menu XPF into an XPF truck → printed (2200, 3400, +300)', (o => o.rule === 'printed_same_currency' && p(o) === '2200,3400|300')(C.carryPricesOf(ex('XPF', 'move'), 'XPF')))
-  t('an unpriced demo (no currency detected) into a EUR truck → 0 everywhere, flagged unpriced', (o => o.rule === 'demo_unpriced' && p(o) === '0,0|0' && o.extraction.items.every(i => i.price_missing))(C.carryPricesOf(ex(null, 'unprice'), 'EUR')))
-  t('an unpriced demo whose menu IS the new truck\'s currency → printed', C.carryPricesOf(ex('XOF', 'unprice'), 'XOF').rule === 'printed_same_currency')
-  t('a kept demo into another currency → the demo\'s own prices (= printed, as the demo showed them)', (o => o.rule === 'demo_prices' && p(o) === '2200,3400|300')(C.carryPricesOf(ex('GBP', 'keep'), 'EUR')))
-  t('⚠️ as written: a MOVED demo (XPF) into a EUR truck carries the demo\'s prices, 2200 — open item in the report', C.carryPricesOf(ex('XPF', 'move'), 'EUR').rule === 'demo_prices')
-  t('a demo built before demo-currency (no check) → the demo\'s own prices', C.carryPricesOf({ items: [{ name: 'A', price: 9 }] }, 'GBP').rule === 'demo_prices')
-  t('the input is never changed', (() => { const e = ex(null, 'unprice'); C.carryPricesOf(e, 'EUR'); return e.items[0].price === 2200 })())
+  const zero = o => p(o) === '0,0|0' && o.extraction.items.every(i => i.price_missing === true)
+  t('a moved NC demo (XPF) into an XPF truck → the demo\'s prices, as printed (2200, 3400, +300)', (o => o.rule === 'demo_prices' && p(o) === '2200,3400|300')(C.carryPricesOf(ex('XPF', 'move'), 'XPF', 'XPF')))
+  t('the same moved NC demo into a EUR truck → every price and up-charge 0 (was 2200 under item 121)', (o => o.rule === 'other_currency' && zero(o))(C.carryPricesOf(ex('XPF', 'move'), 'XPF', 'EUR')))
+  t('a kept GB demo into a EUR truck → 0; into a GBP truck → its prices', (o => o.rule === 'other_currency' && zero(o))(C.carryPricesOf(ex('GBP', 'keep'), 'GBP', 'EUR'))
+    && (o => o.rule === 'demo_prices' && p(o) === '2200,3400|300')(C.carryPricesOf(ex('GBP', 'keep'), 'gbp', 'GBP')))
+  t('an unpriced demo into a truck in its own currency → 0 (what the demo showed), flagged unpriced', (o => o.rule === 'demo_unpriced' && zero(o))(C.carryPricesOf(ex(null, 'unprice'), 'GBP', 'GBP')))
+  t('the menu\'s detected currency no longer decides: menu XOF on a XOF truck, demo truck in EUR → 0', zero(C.carryPricesOf(ex('XOF', 'keep'), 'EUR', 'XOF')))
+  t('a demo built before demo-currency (no check) → its prices in the same currency, 0 in another; no currency known → 0',
+    C.carryPricesOf({ items: [{ name: 'A', price: 9 }] }, 'GBP', 'GBP').extraction.items[0].price === 9 && C.carryPricesOf({ items: [{ name: 'A', price: 9 }] }, 'GBP', 'EUR').extraction.items[0].price === 0
+    && C.carryPricesOf({ items: [{ name: 'A', price: 9 }] }, null, 'GBP').extraction.items[0].price === 0)
+  t('the input is never changed', (() => { const e = ex('XPF', 'move'); C.carryPricesOf(e, 'XPF', 'EUR'); return e.items[0].price === 2200 })())
   const carry = read('lib/demo-menu-carry.ts'), setup = read('app/api/setup/route.ts')
-  t('the server-side carry and /api/setup GET (?import=demo) both apply it, with the target truck\'s currency', /carryPricesOf\(session\.extraction, \(target as \{ currency\?: string \| null \}\)\.currency\)/.test(carry) && /select\('id, setup_step, currency'\)/.test(carry)
-    && /carryPricesOf\(session\.extraction, \(targetRow/.test(setup))
+  t('the server-side carry and /api/setup GET (?import=demo) both apply it with the DEMO truck\'s currency and the new truck\'s',
+    /carryPricesOf\(session\.extraction, await demoTruckCurrency\(supabase, demoTruckId\), \(target as \{ currency\?: string \| null \}\)\.currency\)/.test(carry) && /select\('id, setup_step, currency'\)/.test(carry)
+    && /carryPricesOf\(session\.extraction, await demoTruckCurrency\(supabase, String\(session\.truck_id\)\), \(targetRow/.test(setup)
+    && /from\('trucks'\)\.select\('currency'\)\.eq\('id', demoTruckId\)/.test(carry))
 
   head('3 · "FCFA" / "F CFA" are XOF or XAF only (open item 124)')
   const L = await kit.bundle('demo-email-cur', "export * from '@/lib/menu-currency'")
   t('FCFA, F CFA, CFA, francs CFA → [XOF, XAF]; F → the three; FCFP → XPF', ['FCFA', 'F CFA', 'CFA', 'francs CFA'].every(x => JSON.stringify(L.classifyPrinted(x).family) === '["XOF","XAF"]')
     && L.classifyPrinted('F').family.length === 3 && L.classifyPrinted('FCFP').explicit === 'XPF')
+
+  const mx = read('lib/menu-extract.ts')
+  t('demo-email-fixes (130): the reader\'s prompt lists "FCFA" / "F CFA" / "CFA" as XOF or XAF only — never among the francs that can be the CFP',
+    mx.includes('A bare franc — "F", "Fr", "francs" — can be the CFP, West African or Central') && mx.includes('"FCFA", "F CFA" and "CFA" are the West or Central\n    African franc only (XOF or XAF), never the CFP franc')
+    && !/A bare franc — [^\n]*FCFA/.test(mx) && require('./_named-demo-currency.cjs').undoMenuPrompt(mx) !== null)
 
   head('4 · the page\'s country goes with the build (open item 118)')
   const popup = read('components/public/landing/UploadPopup.tsx'), oldPopup = read('components/landing/DemoModalBody.tsx'), route = read('app/api/demo/route.ts'), vc = read('lib/visitor-country.ts')
@@ -77,12 +88,47 @@ globalThis.fetch = async () => { throw new Error('no network in this harness') }
   t('none → the ready screen with the REAL count (itemsImported), plural rules', /items: Number\(data\.itemsImported \?\? 0\)/.test(popup) && /tUp\('readyItems', \{ count: built\.items \}\)/.test(popup))
   t('"Open my demo →": invalid shows the error and waits; valid saves first (ready_screen); empty just opens', /if \(typed && !isDemoEmail\(typed\)\) \{ setEmailBad\(true\); return \}/.test(popup) && /if \(typed\) await saveDemoEmailFor\(built\.slug, typed, 'ready_screen'\)/.test(popup))
   t('a failed save never stops the demo opening (logged)', /if \(!res\.ok\) console\.warn\('\[upload-popup\] demo email not saved:'/.test(popup) && /catch \(err\) \{\s*console\.warn\('\[upload-popup\] demo email not saved:'/.test(popup))
+  t('demo-email-fixes (129): no × on the ready screen (as while building), and Escape / a click outside do nothing there either',
+    /\{phase !== 'working' && phase !== 'ready' && \(\s*<button type="button" className=\{s\.close\}/.test(popup) && /if \(phase === 'working'\) return[^\n]*\n\s*if \(phase === 'ready'\) return/.test(popup)
+    && (popup.match(/className=\{s\.close\}/g) || []).length === 1)
   t('the slow message, the sample offer and the "couldn\'t read that menu" screen are untouched', /\{slowPrompt && \(/.test(popup) && /sampleOffer && SAMPLE_TEMPLATE/.test(popup) && /phase === 'menu_failed' && \(/.test(popup))
 
   head('7 · saving: the existing path, counted by where it came from')
   const se = read('app/api/demo/save-email/route.ts'), ev = read('lib/demo-events.ts'), mig = read('supabase/migrations/20261181_demo_email.sql')
-  t('save-email: source building | ready_screen → also the visitor email (founder follow-up, reminder, pre-fill) and the count; no source → unchanged', /source = body\.source === 'building' \|\| body\.source === 'ready_screen' \? body\.source : null/.test(se)
-    && /if \(source\) \{\s*await recordDemoVisitorEmail\(supabase, truck\.id as string, email, false\)\s*await recordDemoEvent\(supabase, \{ demoId: truck\.id as string, event: source === 'building' \? 'email_building' : 'email_ready_screen'/.test(se))
+  t('save-email: EVERY save also records the visitor email and an event — building / ready_screen from the pop-up, email_given otherwise (demo-email-fixes, 126)',
+    /source = body\.source === 'building' \|\| body\.source === 'ready_screen' \? body\.source : null/.test(se)
+    && /\n  await recordDemoVisitorEmail\(supabase, truck\.id as string, email, false\)\n  await recordDemoEvent\(supabase, \{/.test(se)
+    && /event: source === 'building' \? 'email_building' : source === 'ready_screen' \? 'email_ready_screen' : 'email_given'/.test(se) && !/if \(source\) \{/.test(se))
+  {
+    // The real route on an in-memory database; Brevo is a recorder (nothing leaves the harness).
+    const S = await kit.bundle('demo-email-save', "export { POST } from '@/app/api/demo/save-email/route'\nexport { NextRequest } from 'next/server'\nexport { clearCountrySettingsCache } from '@/lib/country-settings'", {
+      stubs: { '@/lib/auth/admin': 'export async function verifyAdmin() { return false }' },
+    })
+    const mails = []
+    const realFetch = globalThis.fetch
+    globalThis.fetch = async (url, init) => { if (String(url).includes('api.brevo.com')) { mails.push(JSON.parse(init.body)); return new Response('{}', { status: 201 }) } throw new Error('no network') }
+    process.env.BREVO_API_KEY = 'harness-not-a-key'
+    const run = async (body) => {
+      const pg = makeFakePg({ country_settings: [snake(SEEDS.gbFromSeed())], trucks: [{ id: 'demo-t1', slug: 'demo-s1', country: 'GB', timezone: null }],
+        demo_sessions: [{ truck_id: 'demo-t1', expires_at: new Date(Date.now() + 7 * 86_400_000).toISOString(), visitor_email: null, email_given_at: null }], demo_events: [] }, { keys: { demo_sessions: [['truck_id']] } })
+      globalThis.__harnessDb = pg; S.clearCountrySettingsCache?.(); mails.length = 0
+      const res = await kit.quietAsync(() => S.POST(new S.NextRequest('http://hatchgrab.localhost:3000/api/demo/save-email', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })))
+      const row = pg.tables.demo_sessions.find(r => r.truck_id === 'demo-t1')
+      return { status: res.status, row, days: Math.round((new Date(row.expires_at).getTime() - Date.now()) / 86_400_000), events: pg.tables.demo_events.map(e => e.event), mails: mails.length, rows: pg.tables.demo_sessions.length }
+    }
+    const g = await run({ slug: 'demo-s1', email: 'Kim@Example.com' })
+    t('DemoGetStarted\'s "Just email me a link" / Save my menu (no source): 14 days kept, visitor email + email_given_at set (founder email due), email_given counted, one email',
+      g.status === 200 && g.days === 14 && g.row.email === 'kim@example.com' && g.row.visitor_email === 'kim@example.com' && !!g.row.email_given_at && JSON.stringify(g.events) === '["email_given"]' && g.mails === 1 && g.rows === 1, JSON.stringify(g))
+    const b = await run({ slug: 'demo-s1', email: 'kim@example.com', source: 'building' })
+    const r2 = await run({ slug: 'demo-s1', email: 'kim@example.com', source: 'ready_screen' })
+    t('the pop-up: the same, counted email_building / email_ready_screen', b.days === 14 && !!b.row.email_given_at && JSON.stringify(b.events) === '["email_building"]' && b.mails === 1
+      && r2.days === 14 && JSON.stringify(r2.events) === '["email_ready_screen"]', JSON.stringify({ b, r2 }))
+    globalThis.fetch = realFetch; delete process.env.BREVO_API_KEY
+  }
+  const wr2 = read('app/api/demo/walkthrough/route.ts')
+  t('"Email me the link" (end of the demo) also keeps it 14 days (saveDemoEmail), then the visitor email, email_given and its ONE link email, stating the new date',
+    /const saved = await saveDemoEmail\(supabase, truck\.id, email\)\s*if \(!saved\.ok\) return refuse\(500, 'save_failed'\)\s*const stored = await recordDemoVisitorEmail/.test(wr2)
+    && /expiresAt: saved\.expiresAt \?\? /.test(wr2) && !/api\/demo\/save-email/.test(wr2))
   t('the save emails are unchanged (demoSaveEmail, demoLinkEmail, demoFollowup words untouched)', JSON.stringify(en.demoSaveEmail) === JSON.stringify(JSON.parse(require('child_process').execSync('git show HEAD:messages/en-GB.json', { cwd: REPO, maxBuffer: 1 << 26 }).toString()).demoSaveEmail)
     && JSON.stringify(en.demoFollowup) === JSON.stringify(JSON.parse(require('child_process').execSync('git show HEAD:messages/en-GB.json', { cwd: REPO, maxBuffer: 1 << 26 }).toString()).demoFollowup))
   t('the three new events in DEMO_EVENTS and the migration\'s CHECK, with expiry_reminder_sent_at', ['email_building', 'email_ready_screen', 'expiry_reminder_sent'].every(e => ev.includes(`'${e}'`) && mig.includes(`'${e}'`)) && /add column if not exists expiry_reminder_sent_at timestamptz/.test(mig))

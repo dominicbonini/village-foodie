@@ -85,13 +85,17 @@ export async function POST(req: NextRequest) {
     // Honest failure — the visitor asked us to keep something and we couldn't. Do not pretend otherwise.
     return NextResponse.json(onboardingErrorBody(locale, 'demo_save_failed'), { status: 500 })
   }
-  // demo-email: a pop-up email is ALSO the demo's visitor email (visitor_email + email_given_at), as "Email me the link" stores it —
-  // that is what starts the founder's one-hour follow-up (lib/demo-followup.ts), makes the day-11 reminder due later
-  // (lib/demo-expiry-reminder.ts) and pre-fills sign-up — and it is counted by where it was typed. Best-effort: never fails the save.
-  if (source) {
-    await recordDemoVisitorEmail(supabase, truck.id as string, email, false)
-    await recordDemoEvent(supabase, { demoId: truck.id as string, event: source === 'building' ? 'email_building' : 'email_ready_screen', byAdmin: await isAdminRequest(req) })
-  }
+  // demo-email-fixes (23 December 2026, open items 126–127): EVERY save is ALSO the demo's visitor email (visitor_email +
+  // email_given_at), as "Email me the link" stores it — that is what starts the founder's one-hour follow-up (lib/demo-followup.ts) and
+  // makes the day-11 reminder due ~3 days before this 14-day expiry (lib/demo-expiry-reminder.ts) — and it is counted: the pop-up by
+  // where it was typed (email_building / email_ready_screen), DemoGetStarted's "Just email me a link" / Save my menu as email_given (the
+  // same "email me the link" ask as the end of the demo). Best-effort: never fails the save.
+  await recordDemoVisitorEmail(supabase, truck.id as string, email, false)
+  await recordDemoEvent(supabase, {
+    demoId: truck.id as string,
+    event: source === 'building' ? 'email_building' : source === 'ready_screen' ? 'email_ready_screen' : 'email_given',
+    byAdmin: await isAdminRequest(req),
+  })
 
   // A country the loader refuses falls back to the UK's settings (timeSettingsOr logs it), as the words fall back to en-GB.
   const time = timeSettingsOr(await truckTimeSettings(truck).catch(() => null), 'demo save-email')

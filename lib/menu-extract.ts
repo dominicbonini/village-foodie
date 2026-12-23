@@ -192,8 +192,9 @@ ${menuExtractAllergenLines(truck.allergenSet)}
   • "printed": the currency symbol or word exactly as printed beside the prices ("F", "€", "FCFP", "$", "kr"), or null
     when the menu shows none;
   • "code": an ISO 4217 code ONLY when the menu shows it unambiguously ("€" → "EUR", "£" → "GBP", "XPF"/"FCFP"/"CFP" →
-    "XPF", "CHF"/"SFr."/"Fr." → "CHF"). A bare franc — "F", "FCFA", "F CFA", "CFA", "Fr", "francs" — can be the CFP,
-    West African or Central African franc: set "code" null and put the symbol in "printed". A shared symbol on its own
+    "XPF", "CHF"/"SFr."/"Fr." → "CHF"). A bare franc — "F", "Fr", "francs" — can be the CFP, West African or Central
+    African franc: set "code" null and put the symbol in "printed". "FCFA", "F CFA" and "CFA" are the West or Central
+    African franc only (XOF or XAF), never the CFP franc: set "code" null and put the symbol in "printed". A shared symbol on its own
     ("$", "kr") is also null. No currency shown: both null;
   • "evidence": one short phrase saying what you saw, e.g. "prices end in 'F', values 2 200–3 400".
 - "country_hint" (top level): an ISO 3166 country code ONLY when the menu itself names a place, or a dish clearly tied to

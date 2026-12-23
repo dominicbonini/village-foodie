@@ -65,7 +65,12 @@ async function ui(base, withSlow) {
     if (outcome === 'ready') {
       readyScreen = await p.evaluate(() => ({ title: document.getElementById('upload-popup-title')?.textContent, count: document.querySelector('[data-upload-ready-count]')?.textContent,
         button: document.querySelector('[data-upload-open]')?.textContent, enabled: !document.querySelector('[data-upload-open]')?.disabled,
-        text: document.querySelector('[data-upload-ready]')?.innerText.replace(/\n+/g, ' | ') }))
+        text: document.querySelector('[data-upload-ready]')?.innerText.replace(/\n+/g, ' | '),
+        // demo-email-fixes (129): no × on the ready screen
+        closeButton: [...document.querySelectorAll('[data-upload-popup] button')].some(b => b.textContent.trim() === '×') }))
+      await p.keyboard.press('Escape'); await new Promise(r => setTimeout(r, 400))
+      await p.mouse.click(5, 5); await new Promise(r => setTimeout(r, 400))
+      readyScreen.afterEscapeAndOutsideClick = await p.evaluate(() => !!document.querySelector('[data-upload-ready]'))
       if (ready?.invalid) {
         await p.type('#upload-demo-email', ready.invalid); await p.click('[data-upload-open]'); await new Promise(r => setTimeout(r, 1500))
         readyScreen.invalid = await p.evaluate(() => ({ stillHere: !!document.querySelector('[data-upload-ready]'), error: document.querySelector('#upload-demo-email-error')?.textContent ?? null }))
@@ -144,12 +149,14 @@ async function carry() {
     show(sql, ids)
     for (const r of (await c.query(sql, [ids])).rows) {
       const plan = r.extraction.menu_currency?.plan?.action, detected = r.extraction.menu_currency?.check?.resolved?.code ?? null
-      for (const into of [...new Set([detected, r.currency, 'EUR', 'GBP'].filter(Boolean))]) {
-        const priced = C.carryPricesOf(r.extraction, into)
+      // demo-email-fixes (open item 125): the demo truck's currency against the new truck's.
+      for (const into of [...new Set([r.currency, 'EUR', 'GBP', 'XPF'].filter(Boolean))]) {
+        const priced = C.carryPricesOf(r.extraction, r.currency, into)
         const pay = C.acceptReviewDefaults(priced.extraction)
         const prices = pay.items.map(i => Number(i.price) || 0)
         console.log(JSON.stringify({ demo: r.id, demo_now: `${r.country}/${r.currency}`, plan, detected, into, rule: priced.rule,
-          prices: `${Math.min(...prices)}–${Math.max(...prices)}`, hidden_unpriced: pay.unpricedNames.length, items: pay.items.length }))
+          prices: `${Math.min(...prices)}–${Math.max(...prices)}`, upcharges: [...new Set(pay.items.flatMap(i => (i.modifierGroups || []).flatMap(g => (g.options || []).map(o => Number(o.price) || 0))))].join(',') || '-',
+          hidden_unpriced: pay.unpricedNames.length, items: pay.items.length }))
       }
     }
   })
@@ -201,10 +208,47 @@ async function quiet(ids) {
   })
 }
 
+// ── justemail (demo-email-fixes, open items 126–127) ──────────────────────────────────────────────────────────────────────────────
+// DemoGetStarted's "Just email me a link" / "Send me the link" on a demo's order page, in a real browser, then the demo's row read back.
+// A demo truck only; the address is a demo-email-test-…@example.com one; the server under test runs with BREVO_API_KEY blank.
+async function justemail(base, slug) {
+  if (!/^demo-/.test(slug || '')) throw new Error('justemail needs a demo- slug')
+  const puppeteer = require(path.join(REPO, 'node_modules/puppeteer'))
+  const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] })
+  const email = 'demo-email-test-justemail@example.com'
+  let answer = null, sentBody = null
+  try {
+    const p = await browser.newPage()
+    await p.setViewport({ width: 1280, height: 900 })
+    p.on('request', r => { if (r.url().includes('/api/demo/save-email')) sentBody = JSON.parse(r.postData() || '{}') })
+    p.on('response', async r => { if (r.url().includes('/api/demo/save-email')) answer = await r.json().catch(() => null) })
+    await p.goto(`${base}/trucks/${slug}/order`, { waitUntil: 'networkidle2', timeout: 240000 })
+    await p.waitForSelector('[data-demo-slim] button', { timeout: 60000 })
+    await p.click('[data-demo-slim] button')
+    await p.waitForSelector('input[type="email"]', { timeout: 30000 })
+    const el = await p.$('input[type="email"]'); await el.click({ clickCount: 3 }); await p.keyboard.press('Backspace'); await p.type('input[type="email"]', email)
+    const label = await p.evaluate(() => {
+      const b = [...document.querySelectorAll('button')].find(x => /Just email me a link|Send me the link/.test(x.textContent || ''))
+      if (!b) return null; b.click(); return b.textContent.trim()
+    })
+    for (let i = 0; i < 60 && !answer; i++) await new Promise(r => setTimeout(r, 500))
+    console.log(JSON.stringify({ pressed: label, sent: sentBody ? { ...sentBody, email: '(typed)' } : null, answer }, null, 1))
+  } finally { await browser.close() }
+  await withDb(async c => {
+    const sql = `select t.id, s.email is not null as saved_email, s.visitor_email = $2 as visitor_email_set, s.email_given_at is not null as founder_email_queued,
+        s.followup_sent_at is not null as followup_sent, round(extract(epoch from (s.expires_at - now())) / 86400.0, 1) as days_left,
+        (select array_agg(e.event order by e.at) from public.demo_events e where e.demo_id = t.id) as events
+      from public.trucks t join public.demo_sessions s on s.truck_id = t.id where t.slug = $1 and t.id like 'demo-%'`
+    show(sql, [slug, email])
+    console.log(JSON.stringify((await c.query(sql, [slug, email])).rows, null, 1))
+  })
+}
+
 ;(async () => {
+  if (mode === 'justemail') return justemail(args[0] || 'http://hatchgrab.127.0.0.1.nip.io:3121', args[1])
   if (mode === 'ui') return ui(args[0] || 'http://hatchgrab.127.0.0.1.nip.io:3121', args[1] === 'slow')
   if (mode === 'carry') return carry()
   if (mode === 'reminder') return reminder(args[0])
   if (mode === 'quiet') return quiet(args)
-  console.error('usage: ui <base> [slow] | carry [ids…] | reminder <demo id> | quiet <demo ids…>'); process.exit(2)
+  console.error('usage: ui <base> [slow] | carry [ids…] | justemail <base> <demo slug> | reminder <demo id> | quiet <demo ids…>'); process.exit(2)
 })().catch(e => { console.error(e.message); process.exit(1) })

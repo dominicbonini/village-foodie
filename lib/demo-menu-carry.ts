@@ -41,26 +41,34 @@ import { commitMenu, clearMenu, type CommitMenuResult } from '@/lib/menu-commit'
 import { acceptReviewDefaults } from '@/lib/menu-import-review'
 import type { Actor } from '@/lib/allergen-audit'
 
-// ── 🔴 demo-email (23 December 2026, open item 121): WHICH PRICES A CARRIED DEMO MENU BRINGS ──────────────────────────────────────
-// The stored extraction holds the prices AS PRINTED. They come across only when the new truck's currency IS the menu's detected
-// currency (extraction.menu_currency.check.resolved.code, demo-currency). Otherwise the demo's CURRENT prices come across: as printed
-// where the demo showed them (kept, or moved to the menu's currency), 0 where the demo left them unpriced — the same 0 the demo showed,
-// which the price gate below then commits HIDDEN for the operator to price. NEVER CONVERTED. Pure; used by the server-side carry here
-// and by /api/setup GET (the ?import=demo offer), so both paths bring the same numbers.
-export type CarryPriceRule = 'printed_same_currency' | 'demo_prices' | 'demo_unpriced'
-export function carryPricesOf<T>(extraction: T, truckCurrency: string | null | undefined): { extraction: T; rule: CarryPriceRule } {
-  const ex = extraction as unknown as { menu_currency?: { check?: { resolved?: { code?: string | null } }; plan?: { action?: string } }; items?: unknown[] } | null
-  const detected = ex?.menu_currency?.check?.resolved?.code ?? null
+// ── 🔴 demo-email-fixes (23 December 2026, open item 125): WHICH PRICES A CARRIED DEMO MENU BRINGS ─────────────────────────────────
+// The demo's prices come across ONLY when the demo truck's currency IS the new truck's currency. Otherwise every price and option
+// up-charge comes across as 0 (price_missing), which the price gate below commits HIDDEN for the operator to price. NEVER CONVERTED.
+// "The demo's prices" = what the demo showed: the stored extraction's prices (as printed), except where the demo left them unpriced
+// (demo-currency plan 'unprice'), which come across as 0 too. (Replaces open item 121's rule, which compared the menu's detected
+// currency and let a moved demo's printed numbers into a truck in another currency.) Pure; used by the server-side carry here and by
+// /api/setup GET (the ?import=demo offer), so both paths bring the same numbers.
+export type CarryPriceRule = 'demo_prices' | 'demo_unpriced' | 'other_currency'
+export function carryPricesOf<T>(extraction: T, demoCurrency: string | null | undefined, truckCurrency: string | null | undefined): { extraction: T; rule: CarryPriceRule } {
+  const ex = extraction as unknown as { menu_currency?: { plan?: { action?: string } }; items?: unknown[] } | null
+  const demo = String(demoCurrency ?? '').toUpperCase()
   const cur = String(truckCurrency ?? '').toUpperCase()
-  if (detected && cur && detected.toUpperCase() === cur) return { extraction, rule: 'printed_same_currency' }
-  if (ex?.menu_currency?.plan?.action !== 'unprice' || !Array.isArray(ex?.items)) return { extraction, rule: 'demo_prices' }
+  const same = !!demo && demo === cur
+  const unpriced = ex?.menu_currency?.plan?.action === 'unprice'
+  if ((same && !unpriced) || !Array.isArray(ex?.items)) return { extraction, rule: same ? 'demo_prices' : 'other_currency' }
   type Opt = { price?: number }
   type Item = { price?: number; price_missing?: boolean; modifierGroups?: { options?: Opt[] }[] }
   const items = (ex.items as Item[]).map(it => ({
     ...it, price: 0, price_missing: true,
     ...(Array.isArray(it.modifierGroups) ? { modifierGroups: it.modifierGroups.map(g => ({ ...g, options: Array.isArray(g.options) ? g.options.map(o => ({ ...o, price: 0 })) : g.options })) } : {}),
   }))
-  return { extraction: { ...(ex as object), items } as unknown as T, rule: 'demo_unpriced' }
+  return { extraction: { ...(ex as object), items } as unknown as T, rule: same ? 'demo_unpriced' : 'other_currency' }
+}
+
+/** The demo truck's own currency (what its prices were shown in). Null when it can't be read — then nothing priced is carried. */
+export async function demoTruckCurrency(supabase: SupabaseClient, demoTruckId: string): Promise<string | null> {
+  const { data } = await supabase.from('trucks').select('currency').eq('id', demoTruckId).maybeSingle()
+  return (data as { currency?: string | null } | null)?.currency ?? null
 }
 
 export type CarrySkipReason =
@@ -161,8 +169,8 @@ export async function carryClaimedDemoMenu(
     if (await hasItems()) { await finish(null, null); return { status: 'skipped', reason: 'truck_has_menu', demoTruckId } }
 
     // ── 4. THE REVIEW, ACCEPTED WITHOUT CHANGES ────────────────────────────────────────────────────────────────
-    // demo-email (open item 121): printed prices only into a truck in the menu's own currency; else the demo's own (0 where unpriced).
-    const priced = carryPricesOf(session.extraction, (target as { currency?: string | null }).currency)
+    // demo-email-fixes (open item 125): the demo's prices only into a truck in the demo truck's currency; else every price 0.
+    const priced = carryPricesOf(session.extraction, await demoTruckCurrency(supabase, demoTruckId), (target as { currency?: string | null }).currency)
     const payload = acceptReviewDefaults(priced.extraction)
     if (payload.items.length === 0) { await finish(null, null); return { status: 'skipped', reason: 'empty', demoTruckId } }
 

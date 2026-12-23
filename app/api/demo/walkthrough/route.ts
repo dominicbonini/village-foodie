@@ -30,7 +30,7 @@ import { displayTruckName } from '@/lib/demo'
 // demo-v3-1 (14 December 2026, docs/demo-v3-1-report.md): the device the walkthrough opened on, "Email me the link" at the end, and
 // the one extra order ("Sam").
 import { createHash } from 'node:crypto'
-import { isDemoEmail, recordDemoVisitorEmail } from '@/lib/demo-session'
+import { isDemoEmail, recordDemoVisitorEmail, saveDemoEmail } from '@/lib/demo-session'
 import { sendDemoLinkEmail } from '@/lib/demo-link-email'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { demoLinkEmailRatelimit, demoLinkDemoRatelimit } from '@/lib/ratelimit'
@@ -190,8 +190,10 @@ export async function POST(req: NextRequest) {
 
   // ── demo-v3-1: "Email me the link" — the end of the demo (phone sheet, laptop band). The existing email rule (isDemoEmail), stored
   //    on the demo (visitor_email, email_given_at; no tips choice — marketing_opt_in false), the existing link email
-  //    (lib/demo-link-email), counted (email_given). Limited per address (3 a day) and per demo (5 an hour). It does not keep the demo
-  //    longer: that is still "Start free" / Save my menu.
+  //    (lib/demo-link-email), counted (email_given). Limited per address (3 a day) and per demo (5 an hour).
+  //    demo-email-fixes (23 December 2026, open items 126–127): like every other email save it ALSO keeps the demo 14 days
+  //    (saveDemoEmail — extend only), so the day-11 reminder lands ~3 days before a 14-day expiry; the link email states that date.
+  //    Still ONE email: the link email here, never save-email's as well.
   if (action === 'email') {
     const email = typeof body.email === 'string' ? body.email.trim() : ''
     if (!isDemoEmail(email)) return refuse(400, 'email_not_valid')
@@ -201,13 +203,15 @@ export async function POST(req: NextRequest) {
     }
     const { data: session } = await supabase.from('demo_sessions').select('expires_at').eq('truck_id', truck.id).maybeSingle()
     if (!session) return refuse(410, 'demo_gone')
+    const saved = await saveDemoEmail(supabase, truck.id, email)
+    if (!saved.ok) return refuse(500, 'save_failed')
     const stored = await recordDemoVisitorEmail(supabase, truck.id, email, false)
     if (!stored) return refuse(500, 'save_failed')
     await recordDemoEvent(supabase, { demoId: truck.id, event: 'email_given', byAdmin })
     const locale = await localeForTruck(truck)
     const time = await truckTimeSettings(truck).catch(() => null)
     const base = process.env.NEXT_PUBLIC_HATCHGRAB_URL || new URL(req.url).origin
-    const r = await sendDemoLinkEmail({ to: email, slug: truck.slug, expiresAt: (session as { expires_at?: string | null }).expires_at ?? null, locale, time, base })
+    const r = await sendDemoLinkEmail({ to: email, slug: truck.slug, expiresAt: saved.expiresAt ?? (session as { expires_at?: string | null }).expires_at ?? null, locale, time, base })
     if (!r.sent) console.warn(`[demo/walkthrough] link email not sent for ${truck.id}: ${r.reason}`)
     return NextResponse.json({ ok: true, sent: r.sent })
   }

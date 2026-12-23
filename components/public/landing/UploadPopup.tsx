@@ -161,6 +161,7 @@ export default function UploadPopup({ open, handedFile, seq, copy: given, dir = 
 
   const close = useCallback(() => {
     if (phase === 'working') return          // never yank the pop-up mid-build (as the live one)
+    if (phase === 'ready') return            // demo-email-fixes (open item 129): nor once it's built — "Open my demo →" is the way on
     timers.current.forEach(clearTimeout)
     closeUploadPopup()
     abortRef.current?.abort()
@@ -344,7 +345,7 @@ export default function UploadPopup({ open, handedFile, seq, copy: given, dir = 
         {/* ── header ── */}
         <div className={s.head}>
           <h2 id="upload-popup-title" className={s.title}>{phase === 'menu_failed' ? t('failedHeading') : phase === 'ready' ? tUp('readyTitle') : t('dialogLabel')}</h2>
-          {phase !== 'working' && (
+          {phase !== 'working' && phase !== 'ready' && (
             <button type="button" className={s.close} onClick={close} aria-label={t('close')}>×</button>
           )}
           {(phase === 'idle' || phase === 'error') && <p className={s.lead}>{copy.lead}</p>}

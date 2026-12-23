@@ -969,7 +969,8 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
       /const COMPANION_DELAY_MS = 4000/.test(walk) && /action: 'companion'/.test(walk) && /clearDemoCompanion\(slug\)/.test(walk) && /export function clearDemoCompanion/.test(bb))
 
     // (D) "Email me the link" — the walkthrough route, real code, in-memory database, fetch a recorder.
-    const pgE = db({ ...demoSeed({ demo_sessions: [{ truck_id: TRUCK, public_ref: 'tacoman', discovery_truck_id: null, first_opened_at: null, expires_at: '2026-11-06T12:00:00Z', device: null }] }), plans, plan_prices: [], plan_features: [] })
+    // demo-email-fixes: the truck_id key, so saveDemoEmail's upsert (now called here too) updates the one row, as in the database.
+    const pgE = db({ ...demoSeed({ demo_sessions: [{ truck_id: TRUCK, public_ref: 'tacoman', discovery_truck_id: null, first_opened_at: null, expires_at: '2026-11-06T12:00:00Z', device: null }] }), plans, plan_prices: [], plan_features: [] }, { keys: { demo_sessions: [['truck_id']] } })
     W.clearCountrySettingsCache?.(); W.clearPlanCatalogCache?.()
     globalThis.__isAdmin = false
     sent.length = 0
@@ -981,7 +982,11 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     t('(D) a valid one: saved (visitor_email, email_given_at), an email_given count, the existing link email sent to it (/try/<slug>, the 7-day wording) — answer { ok, sent }',
       okE.status === 200 && okB.ok && okB.sent === true && sE.visitor_email === 'kim@example.com' && !!sE.email_given_at && sE.marketing_opt_in === false
       && rows(pgE, 'demo_events').some(e => e.event === 'email_given' && e.demo_id === TRUCK) && !!mailE && mailE.body.to[0].email === 'Kim@Example.com' && mailE.body.htmlContent.includes(`/try/${SLUG}`), JSON.stringify({ okB, sE }))
-    t('(D) …the expiry is NOT moved (the 7-day demo keeps its date; "Email me the link" is not "keep my demo")', sE.expires_at === '2026-11-06T12:00:00Z')
+    // ⚠️ RE-PINNED (demo-email-fixes, 23 December 2026, open items 126–127, Dominic's decision): every email save keeps the demo 14 days
+    // (saveDemoEmail, extend only), so the day-11 reminder lands ~3 days before a 14-day expiry. Still one row and one email.
+    t('(D) …the demo is now kept 14 days from the save (saveDemoEmail, extend only); one session row, one email',
+      Math.round((new Date(sE.expires_at).getTime() - Date.now()) / 86_400_000) === 14 && sE.email === 'kim@example.com' && rows(pgE, 'demo_sessions').length === 1
+      && sent.filter(x => x.url.includes('api.brevo.com')).length === 1, JSON.stringify(sE))
     t('(D) a slug that is not a demo is refused', (await kit.quietAsync(() => wpost({ slug: 'pizzeria-gusto', action: 'email', email: 'kim@example.com' }))).status === 404)
     t('(D) abuse limits without a build email: per address (3 a day, keyed on its sha256) and per demo (5 an hour), on top of the 5-an-hour build limit per IP',
       /demoLinkEmailRatelimit\.limit\(addressKey\)/.test(wr) && /demoLinkDemoRatelimit\.limit\(truck\.id\)/.test(wr) && /refuse\(429, 'rate_limited'\)/.test(wr)

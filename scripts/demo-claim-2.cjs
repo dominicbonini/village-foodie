@@ -69,7 +69,8 @@ export async function sendOperatorWelcomeEmail(a) { ;(globalThis.__mail ||= []).
   // The real truck is written into the in-memory database, as provisionTruck writes it (operator_id and setup_step come after).
   '@/lib/provision-truck': `export async function provisionTruck(db, opts) {
   const id = opts.slug, token = 'tok-' + opts.slug
-  await db.from('trucks').insert({ id, slug: id, name: opts.name, dashboard_token: token, operator_id: null, setup_step: null, country: opts.country, timezone: opts.timezone })
+  // demo-email-fixes: the currency too, as the real provisionTruck writes it from the country's settings (GB → GBP).
+  await db.from('trucks').insert({ id, slug: id, name: opts.name, dashboard_token: token, operator_id: null, setup_step: null, country: opts.country, currency: ({ GB: 'GBP' })[opts.country] ?? null, timezone: opts.timezone })
   return { truck: { id, dashboard_token: token, name: opts.name }, warnings: [] }
 }`,
   '@/lib/self-serve-discovery-link': 'export async function linkDiscoveryRowForSelfServe() { return null }',
@@ -83,9 +84,11 @@ function seed(extra = {}) {
     plans: [], plan_prices: [], plan_features: [],
     operators: [{ id: 'op-admin', auth_user_id: 'u-admin', email: 'admin@example.test', name: 'Ada Admin', is_admin: true }],
     truck_users: [], operator_email_verifications: [], operator_email_changes: [], demo_events: [], allergen_audit_log: [],
+    // ⚠️ demo-email-fixes (23 December 2026, open item 125): the demo trucks carry `currency` as every real truck does (trucks.currency is
+    // NOT NULL, default 'GBP') — the carry now brings the demo's prices only when the demo truck's currency equals the new truck's.
     trucks: [
-      { id: 'demo-fix1', slug: 'demo-slugfix1', name: 'Demo Kitchen (fix1)', dashboard_token: 'demo-tokfix1', country: 'GB', timezone: 'Europe/London', setup_step: null, operator_id: null },
-      { id: 'demo-fix2', slug: 'demo-slugfix2', name: 'Demo Kitchen (fix2)', dashboard_token: 'demo-tokfix2', country: 'GB', timezone: 'Europe/London', setup_step: null, operator_id: null },
+      { id: 'demo-fix1', slug: 'demo-slugfix1', name: 'Demo Kitchen (fix1)', dashboard_token: 'demo-tokfix1', country: 'GB', currency: 'GBP', timezone: 'Europe/London', setup_step: null, operator_id: null },
+      { id: 'demo-fix2', slug: 'demo-slugfix2', name: 'Demo Kitchen (fix2)', dashboard_token: 'demo-tokfix2', country: 'GB', currency: 'GBP', timezone: 'Europe/London', setup_step: null, operator_id: null },
     ],
     demo_sessions: [
       { truck_id: 'demo-fix1', created_at: '2026-11-09T19:00:00Z', expires_at: '2026-11-10T19:00:00Z', extraction: EXTRACTION, extraction_source: 'upload', claimed_by_operator_id: null, discovery_truck_id: null },

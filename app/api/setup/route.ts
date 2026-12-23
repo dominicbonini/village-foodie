@@ -15,7 +15,7 @@ import { isPlausiblePhone } from '@/lib/phone'
 import { phoneCopyOf } from '@/lib/phone-copy'
 import { resolveOperatorTruck } from '@/lib/resolve-operator-truck'
 // demo-claim-2: the claimed demo's OWN menu is committed to the real truck here, in the request that creates it.
-import { carryClaimedDemoMenu, carryClaimedDemoLogo, carryPricesOf } from '@/lib/demo-menu-carry'
+import { carryClaimedDemoMenu, carryClaimedDemoLogo, carryPricesOf, demoTruckCurrency } from '@/lib/demo-menu-carry'
 import { getCountrySettings } from '@/lib/country-settings'
 import type { CountrySettings } from '@/lib/country-settings-types'
 import { checkSignupCountry, checkTradeArea } from '@/lib/trade-area'
@@ -323,13 +323,13 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ ok: true, extraction: null, reason: 'template_withheld' })
   }
 
-  // demo-email (23 December 2026, open item 121): the same price rule as the server-side carry — the printed prices only into a truck in
-  // the menu's own currency, else the demo's own (0 where it left them unpriced). The truck is the one this operator is sent to.
+  // demo-email-fixes (23 December 2026, open item 125): the same price rule as the server-side carry — the demo's prices only into a truck
+  // in the demo truck's currency, else every price 0. The truck is the one this operator is sent to.
   const target = await resolveOperatorTruck(supabase, operator.id)
   const { data: targetRow } = target
     ? await supabase.from('trucks').select('currency').eq('dashboard_token', target.dashboard_token).maybeSingle()
     : { data: null }
-  const priced = carryPricesOf(session.extraction, (targetRow as { currency?: string | null } | null)?.currency ?? null)
+  const priced = carryPricesOf(session.extraction, await demoTruckCurrency(supabase, String(session.truck_id)), (targetRow as { currency?: string | null } | null)?.currency ?? null)
   return NextResponse.json({ ok: true, extraction: priced.extraction })
 }
 
