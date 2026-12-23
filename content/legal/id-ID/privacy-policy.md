@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Kebijakan Privasi
 
 **Terakhir diperbarui:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Kami mengumpulkan data teknis dasar secara otomatis: alamat IP, jenis browser, j
 
 **Cookie dan penyimpanan browser.** Kami menggunakan cookie dan penyimpanan lokal browser Anda hanya jika benar-benar diperlukan agar situs dapat berfungsi — untuk memasukkan Anda ke akun, menyimpan keranjang Anda, mengingat preferensi Anda, seperti negara dan kode pos Anda, dan, selama Anda mencoba demo, pesanan demo mana yang telah Anda buat. Kami tidak menggunakan cookie iklan atau pelacakan, dan kami tidak melacak Anda di situs web lain.
 
+**Menampilkan negara yang tepat.** Untuk menampilkan harga dan mata uang yang tepat, kami menggunakan negara asal koneksi Anda yang terdeteksi dan zona waktu perangkat Anda. Jika koneksi Anda menunjukkan negara yang berbeda dari negara halaman yang sedang Anda buka, kami menyimpan kode negara tersebut dalam cookie hingga Anda menutup browser. Saat Anda membuat demo atau mendaftar, kami mencatat negara-negara yang terkait (negara halaman yang Anda buka, negara asal koneksi Anda yang terdeteksi, negara yang Anda pilih, jika ada, dan negara yang kami gunakan), zona waktu perangkat Anda, dan setelan bahasa browser Anda. Kami tidak menyimpan alamat IP Anda dalam catatan ini.
+
 **Analitik produk.** Kami menggunakan PostHog untuk memahami halaman dan fitur mana yang digunakan: halaman yang dilihat dan klik, beserta detail dasar browser dan perangkat. PostHog tidak menyimpan apa pun di browser Anda — tanpa cookie dan tanpa penyimpanan lokal — sehingga tidak dapat mengenali Anda dari satu kunjungan ke kunjungan berikutnya. PostHog tidak berjalan di dashboard operator, layar dapur, atau halaman pengelolaan, maupun di halaman food truck yang ditampilkan di situs web milik operator sendiri. PostHog berjalan di demo HatchGrab, yang menampilkan contoh layar dapur.
 
 Anda dapat memblokir atau menghapus cookie melalui pengaturan browser Anda, meskipun sebagian situs mungkin berhenti berfungsi jika Anda memblokir cookie yang diperlukan.
@@ -106,11 +108,13 @@ Anda dapat memblokir atau menghapus cookie melalui pengaturan browser Anda, mesk
 
 Anda dapat mencoba demo tanpa memberikan alamat email Anda kepada kami. Jika Anda memberikan alamat email Anda di demo, kami menggunakannya untuk mengirimkan link ke demo Anda dan mungkin menghubungi Anda terkait penyiapan HatchGrab; kami melakukannya karena kami memiliki kepentingan yang sah untuk menindaklanjuti demo yang Anda minta.
 
+Jika Anda memberikan alamat email Anda kepada kami, kami juga mengirimkan satu pengingat sebelum demo Anda dihapus.
+
 Setelah Anda mencoba demo, pendiri kami mungkin akan mengirimkan satu email kepada Anda untuk menanyakan apakah Anda memiliki pertanyaan.
 
 Kami juga menyimpan menu yang Anda unggah (foto, PDF, atau teks yang ditempel) dan menu yang kami baca darinya. Kami mengirimkannya ke layanan Gemini milik Google agar layanan tersebut dapat membaca hidangan dan harganya, dan kami menyimpannya agar kami dapat memeriksa seberapa baik hasilnya dan membantu Anda jika Anda kemudian menyiapkan HatchGrab. Menu tersebut disimpan secara privat; hanya staf HatchGrab yang dapat membukanya.
 
-Kami menghapus email demo Anda, file menu, dan demo itu sendiri saat demo berakhir: 7 hari setelah Anda membuatnya, atau 14 hari jika Anda meminta kami menyimpannya. Jika Anda mengirimkan pertanyaan kepada kami dari demo, kami menyimpannya beserta email Anda sama seperti pesan apa pun yang dikirim melalui formulir kontak. Jika Anda mendaftar, menu Anda dipindahkan ke akun Anda dan ketentuan privasi akun Anda berlaku sejak saat itu; kami menyimpan catatan demo hingga 30 hari agar menu dapat dipindahkan, lalu menghapusnya.
+Kami menghapus email demo Anda, file menu, dan demo itu sendiri saat demo berakhir: 7 hari setelah Anda membuatnya, atau 14 hari jika Anda memberikan alamat email Anda kepada kami. Jika Anda mengirimkan pertanyaan kepada kami dari demo, kami menyimpannya beserta email Anda sama seperti pesan apa pun yang dikirim melalui formulir kontak. Jika Anda mendaftar, menu Anda dipindahkan ke akun Anda dan ketentuan privasi akun Anda berlaku sejak saat itu; kami menyimpan catatan demo hingga 30 hari agar menu dapat dipindahkan, lalu menghapusnya.
 
 Kami menyimpan hitungan sederhana tentang sejauh mana demo digunakan, seperti "sebuah demo telah dibuat" atau "sebuah pesanan telah dibuat". Hitungan ini tidak memuat alamat email, dan setelah demo Anda dihapus, hitungan tersebut tidak dapat lagi dikaitkan dengan Anda.
 
@@ -162,7 +166,8 @@ Seiring berkembangnya layanan kami, kami dapat menambahkan penyedia, termasuk pe
 - **Catatan akuntansi:** sekurang-kurangnya enam tahun sejak akhir tahun buku yang bersangkutan, dan sepuluh tahun apabila diwajibkan oleh hukum.
 - **Korespondensi dukungan:** 24 bulan.
 - **Log teknis dan keamanan:** 90 hari.
-- **Data demo:** 7 hari, atau 14 hari jika Anda meminta kami menyimpan demo Anda; hingga 30 hari jika Anda mendaftar dari demo tersebut, atau untuk demo yang kami siapkan untuk food truck yang telah kami hubungi (lihat bagian 5).
+- **Data demo:** 7 hari, atau 14 hari jika Anda memberikan alamat email Anda kepada kami; hingga 30 hari jika Anda mendaftar dari demo tersebut, atau untuk demo yang kami siapkan untuk food truck yang telah kami hubungi (lihat bagian 5).
+- **Catatan negara dari demo dan pendaftaran:** dihapus bersama demo; untuk pendaftaran, setelah 12 bulan.
 
 Penyedia email kami menyimpan log pengiriman untuk jangka waktu terbatas berdasarkan kebijakan retensinya sendiri.
 

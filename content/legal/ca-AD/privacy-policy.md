@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Política de privadesa
 
 **Última actualització:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Recollim automàticament dades tècniques bàsiques: adreça IP, tipus de navega
 
 **Galetes i emmagatzematge del navegador.** Utilitzem galetes i l’emmagatzematge local del navegador només quan són estrictament necessaris perquè els llocs web funcionin — per iniciar la sessió, conservar la cistella, recordar les teves preferències, com ara el país i el codi postal, i, mentre proves la demostració, quines comandes de demostració has fet. No utilitzem galetes publicitàries ni de seguiment, i no et seguim per altres llocs web.
 
+**Mostrar el país correcte.** Per mostrar-te els preus i la moneda correctes, utilitzem el país d’on sembla que prové la teva connexió i la zona horària del teu dispositiu. Si la teva connexió indica un país diferent del de la pàgina on ets, conservem aquest codi de país en una galeta fins que tanquis el navegador. Quan crees una demostració o et registres, registrem els països implicats (el de la pàgina on eres, el d’on sembla que prové la teva connexió, el país que hagis triat, si és el cas, i el que hem utilitzat), la zona horària del teu dispositiu i la configuració d’idioma del teu navegador. No conservem la teva adreça IP en aquests registres.
+
 **Analítica del producte.** Utilitzem PostHog per entendre quines pàgines i funcions s’utilitzen: pàgines visitades i clics, amb dades bàsiques del navegador i del dispositiu. No desa res al teu navegador — ni galetes ni emmagatzematge local —, de manera que no et pot reconèixer d’una visita a la següent. No funciona al tauler de l’operador, a la pantalla de cuina ni a les pàgines de gestió, ni a les pàgines de food trucks que es mostren al lloc web propi d’un operador. Sí que funciona a la demostració de HatchGrab, que mostra una pantalla de cuina de mostra.
 
 Pots bloquejar o eliminar les galetes a la configuració del navegador, tot i que algunes parts del lloc web poden deixar de funcionar si bloqueges les necessàries.
@@ -106,11 +108,13 @@ Pots bloquejar o eliminar les galetes a la configuració del navegador, tot i qu
 
 Pots provar la demostració sense donar-nos la teva adreça de correu electrònic. Si ens dones la teva adreça de correu electrònic a la demostració, la utilitzem per enviar-te un enllaç a la teva demostració i és possible que ens posem en contacte amb tu per configurar HatchGrab; ho fem perquè tenim un interès legítim a fer el seguiment d’una demostració que has demanat.
 
+Si ens dones la teva adreça de correu electrònic, també t’enviem un recordatori abans que s’elimini la teva demostració.
+
 Després de la demostració, és possible que el nostre fundador t’enviï un correu electrònic per preguntar-te si tens cap pregunta.
 
 També conservem la carta que puges (una foto, un PDF o text enganxat) i la carta que n’extraiem. L’enviem al servei Gemini de Google perquè en pugui llegir els plats i els preus, i la conservem per poder comprovar si ha funcionat bé i ajudar-te si després configures HatchGrab. Es desa de manera privada; només el personal de HatchGrab la pot obrir.
 
-Eliminem el correu electrònic de la demostració, el fitxer de la carta i la demostració mateixa quan la demostració caduca: 7 dies després de crear-la, o 14 dies si ens demanes que la conservem. Si ens envies una pregunta des de la demostració, la conservem juntament amb el teu correu electrònic com qualsevol missatge del formulari de contacte. Si et registres, la teva carta passa al teu compte i, a partir d’aleshores, s’hi apliquen les condicions de privadesa del compte; conservem el registre de la demostració fins a 30 dies perquè la carta s’hi pugui traspassar, i després l’eliminem.
+Eliminem el correu electrònic de la demostració, el fitxer de la carta i la demostració mateixa quan la demostració caduca: 7 dies després de crear-la, o 14 dies si ens dones la teva adreça de correu electrònic. Si ens envies una pregunta des de la demostració, la conservem juntament amb el teu correu electrònic com qualsevol missatge del formulari de contacte. Si et registres, la teva carta passa al teu compte i, a partir d’aleshores, s’hi apliquen les condicions de privadesa del compte; conservem el registre de la demostració fins a 30 dies perquè la carta s’hi pugui traspassar, i després l’eliminem.
 
 Conservem recomptes simples de fins on arriben les demostracions, com ara «s’ha creat una demostració» o «s’ha fet una comanda». No contenen cap adreça de correu electrònic i, un cop eliminada la teva demostració, ja no es poden vincular amb tu.
 
@@ -162,7 +166,8 @@ A mesura que el nostre servei creixi, podem afegir proveïdors, inclòs un prove
 - **Registres comptables:** almenys sis anys des del final de l’exercici corresponent, i deu anys quan la llei ho exigeixi.
 - **Correspondència d’assistència:** 24 mesos.
 - **Registres tècnics i de seguretat:** 90 dies.
-- **Dades de demostració:** 7 dies, o 14 dies si ens demanes que conservem la teva demostració; fins a 30 dies si et registres des de la demostració, o en el cas de les demostracions que preparem per a un food truck amb qui hem contactat (consulta l’apartat 5).
+- **Dades de demostració:** 7 dies, o 14 dies si ens dones la teva adreça de correu electrònic; fins a 30 dies si et registres des de la demostració, o en el cas de les demostracions que preparem per a un food truck amb qui hem contactat (consulta l’apartat 5).
+- **Registres de país de les demostracions i les altes:** s’eliminen amb la demostració; en el cas de les altes, al cap de 12 mesos.
 
 El nostre proveïdor de correu electrònic conserva registres de lliurament durant un temps limitat, d’acord amb la seva pròpia política de conservació.
 

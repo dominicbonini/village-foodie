@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Tietosuojaseloste
 
 **Päivitetty viimeksi:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Keräämme automaattisesti perustason teknisiä tietoja: IP-osoitteen, selaimen 
 
 **Evästeet ja selaimen tallennustila.** Käytämme evästeitä ja selaimesi paikallista tallennustilaa vain silloin, kun ne ovat ehdottoman välttämättömiä sivustojen toiminnan kannalta — sisäänkirjautumiseen, ostoskorisi säilyttämiseen, asetustesi, kuten maasi ja postinumerosi, muistamiseen sekä esittelyä kokeillessasi sen muistamiseen, mitkä esittelytilaukset olet tehnyt. Emme käytä mainos- tai seurantaevästeitä emmekä seuraa sinua muilla verkkosivustoilla.
 
+**Oikean maan näyttäminen.** Jotta voimme näyttää sinulle oikeat hinnat ja valuutan, käytämme maata, josta yhteytesi näyttää tulevan, ja laitteesi aikavyöhykettä. Jos yhteytesi viittaa eri maahan kuin sivu, jolla olet, tallennamme kyseisen maatunnuksen evästeeseen, kunnes suljet selaimesi. Kun luot esittelyn tai rekisteröidyt, kirjaamme asiaan liittyvät maat (sen sivun maan, jolla olit, maan, josta yhteytesi näyttää tulevan, mahdollisesti valitsemasi maan ja käyttämämme maan), laitteesi aikavyöhykkeen ja selaimesi kieliasetuksen. Emme tallenna IP-osoitettasi näihin tietoihin.
+
 **Tuoteanalytiikka.** Käytämme PostHogia ymmärtääksemme, mitä sivuja ja ominaisuuksia käytetään: katsotut sivut ja klikkaukset sekä perustiedot selaimesta ja laitteesta. Se ei tallenna selaimeesi mitään — ei evästeitä eikä paikallista tallennustilaa — joten se ei voi tunnistaa sinua käynnistä toiseen. Se ei ole käytössä yrittäjän ohjauspaneelissa, keittiönäytössä tai hallintasivuilla eikä ruokarekkojen sivuilla, jotka näytetään yrittäjän omalla verkkosivustolla. Se on käytössä HatchGrabin esittelyssä, jossa näytetään esimerkkikeittiönäyttö.
 
 Voit estää tai poistaa evästeitä selaimesi asetuksista, mutta osa sivustosta voi lakata toimimasta, jos estät välttämättömät evästeet.
@@ -106,11 +108,13 @@ Voit estää tai poistaa evästeitä selaimesi asetuksista, mutta osa sivustosta
 
 Voit kokeilla esittelyä antamatta meille sähköpostiosoitettasi. Jos annat meille sähköpostiosoitteesi esittelyssä, käytämme sitä lähettääksemme sinulle linkin esittelyysi, ja voimme ottaa sinuun yhteyttä HatchGrabin käyttöönotosta; teemme näin, koska meillä on oikeutettu etu seurata pyytämääsi esittelyä.
 
+Jos annat meille sähköpostiosoitteesi, lähetämme sinulle myös yhden muistutuksen ennen kuin esittelysi poistetaan.
+
 Esittelysi jälkeen perustajamme voi lähettää sinulle yhden sähköpostin kysyäkseen, onko sinulla kysyttävää.
 
 Säilytämme myös lataamasi ruokalistan (valokuvan, PDF-tiedoston tai liitetyn tekstin) ja siitä lukemamme ruokalistan. Lähetämme sen Googlen Gemini-palveluun, jotta se voi lukea ruokalajit ja hinnat, ja säilytämme sen voidaksemme tarkistaa, miten hyvin tämä onnistui, ja auttaaksemme sinua, jos päätät ottaa HatchGrabin käyttöön. Se tallennetaan yksityisesti; vain HatchGrabin henkilöstö voi avata sen.
 
-Poistamme esittelyä varten antamasi sähköpostiosoitteen, ruokalistatiedoston ja itse esittelyn, kun esittely vanhenee: 7 päivää sen luomisen jälkeen tai 14 päivän kuluttua, jos pyydät meitä säilyttämään sen. Jos lähetät meille kysymyksen esittelyn kautta, säilytämme sen ja sähköpostiosoitteesi samoin kuin minkä tahansa yhteydenottolomakkeella lähetetyn viestin. Jos rekisteröidyt, ruokalistasi siirtyy tiliisi, ja siitä lähtien sovelletaan tilisi tietosuojaehtoja; säilytämme esittelyn tietueen enintään 30 päivää, jotta ruokalista voidaan siirtää, ja poistamme sen sitten.
+Poistamme esittelyä varten antamasi sähköpostiosoitteen, ruokalistatiedoston ja itse esittelyn, kun esittely vanhenee: 7 päivää sen luomisen jälkeen tai 14 päivän kuluttua, jos annat meille sähköpostiosoitteesi. Jos lähetät meille kysymyksen esittelyn kautta, säilytämme sen ja sähköpostiosoitteesi samoin kuin minkä tahansa yhteydenottolomakkeella lähetetyn viestin. Jos rekisteröidyt, ruokalistasi siirtyy tiliisi, ja siitä lähtien sovelletaan tilisi tietosuojaehtoja; säilytämme esittelyn tietueen enintään 30 päivää, jotta ruokalista voidaan siirtää, ja poistamme sen sitten.
 
 Säilytämme yksinkertaisia laskureita siitä, kuinka pitkälle esittelyissä edetään, kuten ”esittely luotiin” tai ”tilaus tehtiin”. Ne eivät sisällä sähköpostiosoitetta, eikä niitä voida enää yhdistää sinuun sen jälkeen, kun esittelysi on poistettu.
 
@@ -162,7 +166,8 @@ Palvelumme kasvaessa voimme ottaa käyttöön uusia palveluntarjoajia, mukaan lu
 - **Kirjanpitoaineisto:** vähintään kuusi vuotta kyseisen tilikauden päättymisestä ja kymmenen vuotta, jos laki sitä edellyttää.
 - **Tukeen liittyvä viestinvaihto:** 24 kuukautta.
 - **Tekniset ja tietoturvalokit:** 90 päivää.
-- **Esittelytiedot:** 7 päivää tai 14 päivää, jos pyydät meitä säilyttämään esittelysi; enintään 30 päivää, jos rekisteröidyt sen kautta, tai esittelyissä, jotka valmistelemme ruokarekalle, johon olemme ottaneet yhteyttä (katso kohta 5).
+- **Esittelytiedot:** 7 päivää tai 14 päivää, jos annat meille sähköpostiosoitteesi; enintään 30 päivää, jos rekisteröidyt sen kautta, tai esittelyissä, jotka valmistelemme ruokarekalle, johon olemme ottaneet yhteyttä (katso kohta 5).
+- **Esittelyjen ja rekisteröitymisten maatiedot:** poistetaan esittelyn mukana; rekisteröitymisten osalta 12 kuukauden kuluttua.
 
 Sähköpostipalveluntarjoajamme säilyttää toimituslokeja rajoitetun ajan oman säilytyskäytäntönsä mukaisesti.
 

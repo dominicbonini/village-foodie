@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Gizlilik Politikası
 
 **Son güncelleme:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Temel teknik verileri otomatik olarak toplarız: IP adresi, tarayıcı türü, c
 
 **Çerezler ve tarayıcı depolaması.** Çerezleri ve tarayıcınızın yerel depolama alanını yalnızca sitelerin çalışması için kesinlikle gerekli olduğu durumlarda kullanırız — oturumunuzu açmak, sepetinizi korumak, ülkeniz ve posta kodunuz gibi tercihlerinizi hatırlamak ve demoyu denerken hangi demo siparişlerini verdiğinizi hatırlamak için. Reklam veya izleme çerezleri kullanmayız ve sizi başka web sitelerinde izlemeyiz.
 
+**Doğru ülkeyi göstermek.** Size doğru fiyatları ve para birimini göstermek için bağlantınızın geliyor göründüğü ülkeyi ve cihazınızın saat dilimini kullanırız. Bağlantınız bulunduğunuz sayfanınkinden farklı bir ülkeyi gösteriyorsa, o ülke kodunu tarayıcınızı kapatana kadar bir çerezde saklarız. Bir demo oluşturduğunuzda veya kaydolduğunuzda ilgili ülkeleri (bulunduğunuz sayfanın ülkesini, bağlantınızın geliyor göründüğü ülkeyi, seçtiyseniz seçtiğiniz ülkeyi ve kullandığımız ülkeyi), cihazınızın saat dilimini ve tarayıcınızın dil ayarını kaydederiz. IP adresinizi bu kayıtlarda saklamayız.
+
 **Ürün analitiği.** Hangi sayfaların ve özelliklerin kullanıldığını anlamak için PostHog kullanırız: görüntülenen sayfalar ve tıklamalar ile temel tarayıcı ve cihaz bilgileri. PostHog tarayıcınızda hiçbir şey saklamaz — çerez de yerel depolama da kullanmaz —; bu nedenle sizi bir ziyaretten diğerine tanıyamaz. İşletmeci kontrol panelinde, mutfak ekranında veya yönetim sayfalarında ya da bir işletmecinin kendi web sitesinde gösterilen food truck sayfalarında çalışmaz. Örnek bir mutfak ekranı gösteren HatchGrab demosunda ise çalışır.
 
 Çerezleri tarayıcı ayarlarınızdan engelleyebilir veya silebilirsiniz; ancak gerekli çerezleri engellerseniz sitenin bazı bölümleri çalışmayabilir.
@@ -106,11 +108,13 @@ Temel teknik verileri otomatik olarak toplarız: IP adresi, tarayıcı türü, c
 
 Demoyu e-posta adresinizi bize vermeden deneyebilirsiniz. Demoda bize e-posta adresinizi verirseniz bu adresi size demonuzun bağlantısını göndermek için kullanırız ve HatchGrab’in kurulumu konusunda sizinle iletişime geçebiliriz; bunu, talep ettiğiniz bir demonun takibini yapmak meşru menfaatimiz olduğu için yaparız.
 
+Bize e-posta adresinizi verirseniz, demonuz silinmeden önce size ayrıca bir hatırlatma göndeririz.
+
 Demonuzdan sonra kurucumuz, sorularınız olup olmadığını sormak için size tek bir e-posta gönderebilir.
 
 Yüklediğiniz menüyü (bir fotoğraf, PDF veya yapıştırılmış metin) ve bu menüden okuduğumuz içeriği de saklarız. Yemekleri ve fiyatları okuyabilmesi için menüyü Google’ın Gemini hizmetine göndeririz; bu işlemin ne kadar iyi çalıştığını kontrol edebilmek ve HatchGrab’i kurmaya karar verirseniz size yardımcı olabilmek için de saklarız. Menü gizli olarak saklanır; yalnızca HatchGrab çalışanları açabilir.
 
-Demo e-postanızı, menü dosyasını ve demonun kendisini, demonun süresi dolduğunda sileriz: demoyu oluşturmanızdan 7 gün sonra veya saklamamızı isterseniz 14 gün sonra. Demodan bize bir soru gönderirseniz, bu soruyu ve e-posta adresinizi iletişim formu aracılığıyla gönderilen her mesaj gibi saklarız. Kaydolursanız menünüz hesabınıza aktarılır ve o andan itibaren hesabınıza ilişkin gizlilik koşulları geçerli olur; menünün aktarılabilmesi için demo kaydını en fazla 30 gün saklar, ardından sileriz.
+Demo e-postanızı, menü dosyasını ve demonun kendisini, demonun süresi dolduğunda sileriz: demoyu oluşturmanızdan 7 gün sonra veya bize e-posta adresinizi verirseniz 14 gün sonra. Demodan bize bir soru gönderirseniz, bu soruyu ve e-posta adresinizi iletişim formu aracılığıyla gönderilen her mesaj gibi saklarız. Kaydolursanız menünüz hesabınıza aktarılır ve o andan itibaren hesabınıza ilişkin gizlilik koşulları geçerli olur; menünün aktarılabilmesi için demo kaydını en fazla 30 gün saklar, ardından sileriz.
 
 Demoların ne kadar ilerlediğine ilişkin, “bir demo oluşturuldu” veya “bir sipariş verildi” gibi basit sayımlar tutarız. Bu sayımlar hiçbir e-posta adresi içermez ve demonuz silindikten sonra artık sizinle ilişkilendirilemez.
 
@@ -162,7 +166,8 @@ Hizmetimiz büyüdükçe bir SMS sağlayıcısı da dâhil olmak üzere yeni sa�
 - **Muhasebe kayıtları:** ilgili mali yılın sonundan itibaren en az altı yıl, kanunun gerektirdiği durumlarda ise on yıl.
 - **Destek yazışmaları:** 24 ay.
 - **Teknik ve güvenlik kayıtları (log):** 90 gün.
-- **Demo verileri:** 7 gün veya demonuzu saklamamızı isterseniz 14 gün; demodan kaydolursanız veya iletişime geçtiğimiz bir food truck için hazırladığımız demolarda en fazla 30 gün (bkz. 5. bölüm).
+- **Demo verileri:** 7 gün veya bize e-posta adresinizi verirseniz 14 gün; demodan kaydolursanız veya iletişime geçtiğimiz bir food truck için hazırladığımız demolarda en fazla 30 gün (bkz. 5. bölüm).
+- **Demolardan ve kayıtlardan elde edilen ülke kayıtları:** demoyla birlikte silinir; kayıtlarda 12 ay sonra.
 
 E-posta hizmeti sağlayıcımız, iletim kayıtlarını kendi saklama politikası kapsamında sınırlı bir süre tutar.
 

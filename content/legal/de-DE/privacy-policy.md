@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Datenschutzerklärung
 
 **Zuletzt aktualisiert:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Wir erheben automatisch grundlegende technische Daten: IP-Adresse, Browsertyp, G
 
 **Cookies und Browserspeicher.** Wir verwenden Cookies und den lokalen Speicher Ihres Browsers nur, soweit sie unbedingt erforderlich sind, damit die Websites funktionieren – für Ihre Anmeldung, Ihren Warenkorb, das Speichern Ihrer Einstellungen, etwa Ihres Landes und Ihrer Postleitzahl, und, während Sie die Demo ausprobieren, welche Demo-Bestellungen Sie aufgegeben haben. Wir verwenden keine Werbe- oder Tracking-Cookies und verfolgen Sie nicht über andere Websites hinweg.
 
+**Das richtige Land anzeigen.** Um Ihnen die richtigen Preise und die richtige Währung anzuzeigen, verwenden wir das Land, aus dem Ihre Verbindung zu kommen scheint, und die Zeitzone Ihres Geräts. Wenn Ihre Verbindung auf ein anderes Land hinweist als die Seite, auf der Sie sich befinden, speichern wir dieses Länderkürzel in einem Cookie, bis Sie Ihren Browser schließen. Wenn Sie eine Demo erstellen oder sich registrieren, erfassen wir die beteiligten Länder (das Land der Seite, auf der Sie waren, das Land, aus dem Ihre Verbindung zu kommen scheint, ein gegebenenfalls von Ihnen gewähltes Land und das von uns verwendete), die Zeitzone Ihres Geräts und die Spracheinstellung Ihres Browsers. Ihre IP-Adresse speichern wir in diesen Datensätzen nicht.
+
 **Produktanalyse.** Wir verwenden PostHog, um zu verstehen, welche Seiten und Funktionen genutzt werden: aufgerufene Seiten und Klicks, mit grundlegenden Browser- und Geräteangaben. PostHog speichert nichts in Ihrem Browser – keine Cookies und keinen lokalen Speicher – und kann Sie daher von einem Besuch zum nächsten nicht wiedererkennen. Es läuft nicht im Betreiber-Dashboard, auf dem Küchenmonitor oder den Verwaltungsseiten und nicht auf Foodtruck-Seiten, die auf der eigenen Website eines Betreibers angezeigt werden. Es läuft in der HatchGrab-Demo, die einen Beispiel-Küchenmonitor zeigt.
 
 Sie können Cookies in Ihren Browsereinstellungen blockieren oder löschen; Teile der Website funktionieren dann jedoch möglicherweise nicht mehr, wenn Sie die erforderlichen blockieren.
@@ -106,11 +108,13 @@ Sie können Cookies in Ihren Browsereinstellungen blockieren oder löschen; Teil
 
 Sie können die Demo ausprobieren, ohne uns Ihre E-Mail-Adresse zu geben. Wenn Sie uns in der Demo Ihre E-Mail-Adresse geben, verwenden wir sie, um Ihnen einen Link zu Ihrer Demo zu senden, und können Sie wegen der Einrichtung von HatchGrab kontaktieren; das tun wir, weil es in unserem berechtigten Interesse liegt, bei einer von Ihnen angeforderten Demo nachzufassen.
 
+Wenn Sie uns Ihre E-Mail-Adresse geben, senden wir Ihnen außerdem eine Erinnerung, bevor Ihre Demo gelöscht wird.
+
 Nach Ihrer Demo sendet Ihnen unser Gründer möglicherweise eine einzige E-Mail, um sich zu erkundigen, ob Sie noch Fragen haben.
 
 Wir speichern außerdem die Speisekarte, die Sie hochladen (ein Foto, ein PDF oder eingefügter Text), und die Speisekarte, die wir daraus auslesen. Wir senden sie an den Gemini-Dienst von Google, damit dieser die Gerichte und Preise auslesen kann, und wir bewahren sie auf, um prüfen zu können, wie gut das funktioniert hat, und um Ihnen zu helfen, wenn Sie HatchGrab anschließend einrichten. Sie wird vertraulich gespeichert; nur HatchGrab-Mitarbeiter können sie öffnen.
 
-Wir löschen Ihre Demo-E-Mail-Adresse, die Speisekartendatei und die Demo selbst, wenn die Demo abläuft: 7 Tage nach ihrer Erstellung oder nach 14 Tagen, wenn Sie uns bitten, sie aufzubewahren. Wenn Sie uns aus der Demo eine Frage senden, bewahren wir sie und Ihre E-Mail-Adresse wie jede Nachricht über das Kontaktformular auf. Wenn Sie sich registrieren, wird Ihre Speisekarte in Ihr Konto übernommen, und ab dann gelten die Datenschutzbestimmungen Ihres Kontos; den Demo-Datensatz bewahren wir bis zu 30 Tage lang auf, damit die Speisekarte übernommen werden kann, und löschen ihn dann.
+Wir löschen Ihre Demo-E-Mail-Adresse, die Speisekartendatei und die Demo selbst, wenn die Demo abläuft: 7 Tage nach ihrer Erstellung oder nach 14 Tagen, wenn Sie uns Ihre E-Mail-Adresse geben. Wenn Sie uns aus der Demo eine Frage senden, bewahren wir sie und Ihre E-Mail-Adresse wie jede Nachricht über das Kontaktformular auf. Wenn Sie sich registrieren, wird Ihre Speisekarte in Ihr Konto übernommen, und ab dann gelten die Datenschutzbestimmungen Ihres Kontos; den Demo-Datensatz bewahren wir bis zu 30 Tage lang auf, damit die Speisekarte übernommen werden kann, und löschen ihn dann.
 
 Wir führen einfache Zählungen darüber, wie weit Demos kommen, etwa „eine Demo wurde erstellt“ oder „eine Bestellung wurde aufgegeben“. Sie enthalten keine E-Mail-Adresse und können, sobald Ihre Demo gelöscht ist, nicht mehr mit Ihnen in Verbindung gebracht werden.
 
@@ -162,7 +166,8 @@ Wenn unser Dienst wächst, können wir weitere Anbieter hinzufügen, darunter ei
 - **Buchhaltungsunterlagen:** mindestens sechs Jahre ab dem Ende des betreffenden Geschäftsjahres und zehn Jahre, soweit das Gesetz dies vorschreibt.
 - **Support-Korrespondenz:** 24 Monate.
 - **Technische und Sicherheitsprotokolle:** 90 Tage.
-- **Demo-Daten:** 7 Tage oder 14 Tage, wenn Sie uns bitten, Ihre Demo aufzubewahren; bis zu 30 Tage, wenn Sie sich daraus registrieren, oder bei Demos, die wir für einen von uns kontaktierten Foodtruck vorbereiten (siehe Abschnitt 5).
+- **Demo-Daten:** 7 Tage oder 14 Tage, wenn Sie uns Ihre E-Mail-Adresse geben; bis zu 30 Tage, wenn Sie sich daraus registrieren, oder bei Demos, die wir für einen von uns kontaktierten Foodtruck vorbereiten (siehe Abschnitt 5).
+- **Länderdaten aus Demos und Registrierungen:** werden mit der Demo gelöscht; bei Registrierungen nach 12 Monaten.
 
 Unser E-Mail-Anbieter bewahrt Zustellprotokolle nach seiner eigenen Aufbewahrungsrichtlinie für eine begrenzte Zeit auf.
 

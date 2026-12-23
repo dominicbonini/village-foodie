@@ -20,6 +20,9 @@ const fs = require('fs'), path = require('path')
 const EDITS = require('./fixtures/delivery-2-edits.json')
 
 function undoCode(file, src) {
+  // privacy-country (23 December 2026): the newer Privacy Policy edits (scripts/_named-privacy-country.cjs) are taken back first,
+  // newest first.
+  if (typeof src === 'string') { src = require('./_named-privacy-country.cjs').undoCode(file, src); if (src === null) return null }
   const pairs = EDITS[file]
   if (!pairs || typeof src !== 'string') return src
   let out = src
@@ -37,9 +40,12 @@ function asBefore(file, text) {
   return r
 }
 /** True on a tree with this round's legal change. */
-const LANDED = (() => { try { return /export const PRIVACY_UPDATED = '16 December 2026'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
-const LASTMOD = { privacy: ['2026-12-15T00:00:00.000Z', '2026-12-16T00:00:00.000Z'], terms: ['2026-11-19T00:00:00.000Z', '2026-12-16T00:00:00.000Z'] }
-const PRIVACY_DATE = ['15 December 2026', '16 December 2026']
+// privacy-country (23 December 2026) is newer: once it has landed this round has too, and the Privacy "after" dates are the tree's
+// newest (privacy-country's). The Terms date and TERMS_VERSION did not move in privacy-country.
+const PC = require('./_named-privacy-country.cjs')
+const LANDED = PC.LANDED || (() => { try { return /export const PRIVACY_UPDATED = '16 December 2026'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
+const LASTMOD = { privacy: ['2026-12-15T00:00:00.000Z', PC.LANDED ? PC.LASTMOD.privacy[1] : '2026-12-16T00:00:00.000Z'], terms: ['2026-11-19T00:00:00.000Z', '2026-12-16T00:00:00.000Z'] }
+const PRIVACY_DATE = ['15 December 2026', PC.LANDED ? PC.PRIVACY_DATE[1] : '16 December 2026']
 const TERMS_DATE = ['19 November 2026', '16 December 2026']
 const TERMS_VERSION = ['2026-12-15', '2026-12-16']
 

@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Dasar Privasi
 
 **Kemas kini terakhir:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Kami mengumpul data teknikal asas secara automatik: alamat IP, jenis pelayar, je
 
 **Kuki dan storan pelayar.** Kami menggunakan kuki dan storan setempat pelayar anda hanya apabila ia benar-benar perlu untuk membolehkan laman berfungsi — melog masuk anda, menyimpan bakul anda, mengingati pilihan anda, seperti negara dan poskod anda, dan, semasa anda mencuba demo, pesanan demo yang telah anda buat. Kami tidak menggunakan kuki pengiklanan atau penjejakan, dan kami tidak menjejaki anda merentasi laman web lain.
 
+**Memaparkan negara yang betul.** Untuk menunjukkan harga dan mata wang yang betul kepada anda, kami menggunakan negara asal sambungan anda yang kelihatan dan zon waktu peranti anda. Jika sambungan anda menunjukkan negara yang berbeza daripada negara halaman yang anda lawati, kami menyimpan kod negara itu dalam kuki sehingga anda menutup pelayar anda. Apabila anda membina demo atau mendaftar, kami merekodkan negara yang terlibat (negara halaman yang anda lawati, negara asal sambungan anda yang kelihatan, mana-mana negara yang anda pilih dan negara yang kami gunakan), zon waktu peranti anda dan tetapan bahasa pelayar anda. Kami tidak menyimpan alamat IP anda dalam rekod ini.
+
 **Analitik produk.** Kami menggunakan PostHog untuk memahami halaman dan ciri yang digunakan: halaman yang dilihat dan klik, dengan butiran asas pelayar dan peranti. Ia tidak menyimpan apa-apa dalam pelayar anda — tiada kuki dan tiada storan setempat — maka ia tidak dapat mengecam anda dari satu lawatan ke lawatan seterusnya. Ia tidak berjalan pada papan pemuka pengusaha, skrin dapur atau halaman pengurusan, atau pada halaman trak yang dipaparkan di laman web pengusaha sendiri. Ia berjalan pada demo HatchGrab, yang memaparkan contoh skrin dapur.
 
 Anda boleh menyekat atau memadam kuki dalam tetapan pelayar anda, walaupun sebahagian laman mungkin berhenti berfungsi jika anda menyekat kuki yang perlu.
@@ -106,11 +108,13 @@ Anda boleh menyekat atau memadam kuki dalam tetapan pelayar anda, walaupun sebah
 
 Anda boleh mencuba demo tanpa memberikan alamat e-mel anda kepada kami. Jika anda memberikan alamat e-mel anda dalam demo, kami menggunakannya untuk menghantar pautan ke demo anda dan mungkin menghubungi anda tentang penyediaan HatchGrab; kami berbuat demikian kerana ia adalah kepentingan sah kami untuk membuat susulan terhadap demo yang anda minta.
 
+Jika anda memberikan alamat e-mel anda kepada kami, kami juga menghantar satu peringatan kepada anda sebelum demo anda dipadam.
+
 Selepas demo anda, pengasas kami mungkin menghantar satu e-mel kepada anda untuk bertanya sama ada anda mempunyai sebarang soalan.
 
 Kami juga menyimpan menu yang anda muat naik (foto, PDF atau teks yang ditampal) dan menu yang kami baca daripadanya. Kami menghantarnya kepada perkhidmatan Gemini Google supaya ia dapat membaca hidangan dan harga, dan kami menyimpannya supaya kami dapat menyemak sejauh mana proses itu berjaya dan membantu anda jika anda seterusnya menyediakan HatchGrab. Ia disimpan secara peribadi; hanya kakitangan HatchGrab boleh membukanya.
 
-Kami memadam e-mel demo anda, fail menu dan demo itu sendiri apabila demo tamat tempoh: 7 hari selepas anda membinanya, atau 14 hari jika anda meminta kami menyimpannya. Jika anda menghantar soalan kepada kami daripada demo, kami menyimpannya bersama e-mel anda sama seperti mana-mana mesej melalui borang hubungan. Jika anda mendaftar, menu anda dipindahkan ke dalam akaun anda dan terma privasi akaun anda terpakai mulai saat itu; kami menyimpan rekod demo sehingga 30 hari supaya menu itu dapat dipindahkan, kemudian memadamnya.
+Kami memadam e-mel demo anda, fail menu dan demo itu sendiri apabila demo tamat tempoh: 7 hari selepas anda membinanya, atau 14 hari jika anda memberikan alamat e-mel anda kepada kami. Jika anda menghantar soalan kepada kami daripada demo, kami menyimpannya bersama e-mel anda sama seperti mana-mana mesej melalui borang hubungan. Jika anda mendaftar, menu anda dipindahkan ke dalam akaun anda dan terma privasi akaun anda terpakai mulai saat itu; kami menyimpan rekod demo sehingga 30 hari supaya menu itu dapat dipindahkan, kemudian memadamnya.
 
 Kami menyimpan kiraan ringkas tentang sejauh mana demo berjalan, seperti "demo telah dibina" atau "pesanan telah dibuat". Kiraan ini tidak mengandungi alamat e-mel, dan setelah demo anda dipadam, kiraan ini tidak lagi boleh dikaitkan dengan anda.
 
@@ -162,7 +166,8 @@ Seiring dengan perkembangan perkhidmatan kami, kami mungkin menambah pembekal, t
 - **Rekod perakaunan:** sekurang-kurangnya enam tahun dari akhir tahun kewangan yang berkenaan, dan sepuluh tahun jika dikehendaki oleh undang-undang.
 - **Surat-menyurat sokongan:** 24 bulan.
 - **Log teknikal dan keselamatan:** 90 hari.
-- **Data demo:** 7 hari, atau 14 hari jika anda meminta kami menyimpan demo anda; sehingga 30 hari jika anda mendaftar daripadanya, atau bagi demo yang kami sediakan untuk food truck yang telah kami hubungi (lihat seksyen 5).
+- **Data demo:** 7 hari, atau 14 hari jika anda memberikan alamat e-mel anda kepada kami; sehingga 30 hari jika anda mendaftar daripadanya, atau bagi demo yang kami sediakan untuk food truck yang telah kami hubungi (lihat seksyen 5).
+- **Rekod negara daripada demo dan pendaftaran:** dipadam bersama demo; bagi pendaftaran, selepas 12 bulan.
 
 Pembekal e-mel kami menyimpan log penghantaran untuk tempoh yang terhad di bawah dasar penyimpanannya sendiri.
 

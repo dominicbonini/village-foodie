@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Sera ya Faragha
 
 **Ilisasishwa mwisho:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Tunakusanya kiotomatiki data za msingi za kiufundi: anwani ya IP, aina ya kivinj
 
 **Vidakuzi (cookies) na hifadhi ya kivinjari.** Tunatumia vidakuzi na hifadhi ya ndani ya kivinjari chako pale tu ambapo ni lazima kabisa ili tovuti zifanye kazi — kukuingiza kwenye akaunti, kuhifadhi kikapu chako, kukumbuka mapendeleo yako, kama vile nchi yako na postikodi, na, unapotumia majaribio (demo), oda za majaribio ulizoweka. Hatutumii vidakuzi vya matangazo wala vya ufuatiliaji, na hatukufuatilii kwenye tovuti nyingine.
 
+**Kuonyesha nchi sahihi.** Ili kukuonyesha bei na sarafu sahihi, tunatumia nchi ambayo muunganisho wako unaonekana kutoka, na saa za eneo za kifaa chako. Ikiwa muunganisho wako unaonyesha nchi tofauti na ile ya ukurasa ulioko, tunahifadhi msimbo wa nchi hiyo kwenye kidakuzi hadi utakapofunga kivinjari chako. Unapotengeneza majaribio au kujisajili, tunarekodi nchi zinazohusika (nchi ya ukurasa uliokuwa, nchi ambayo muunganisho wako unaonekana kutoka, nchi yoyote uliyochagua na ile tuliyotumia), saa za eneo za kifaa chako na mpangilio wa lugha wa kivinjari chako. Hatuhifadhi anwani yako ya IP katika rekodi hizi.
+
 **Takwimu za bidhaa.** Tunatumia PostHog kuelewa ni kurasa na huduma zipi zinatumika: kurasa zilizotazamwa na mibofyo, pamoja na taarifa za msingi za kivinjari na kifaa. Haihifadhi chochote kwenye kivinjari chako — hakuna vidakuzi na hakuna hifadhi ya ndani — kwa hiyo haiwezi kukutambua kutoka ziara moja hadi nyingine. Haifanyi kazi kwenye dashibodi ya mwendeshaji, skrini ya jikoni (KDS) au kurasa za usimamizi, wala kwenye kurasa za food truck zinazoonyeshwa kwenye tovuti ya mwendeshaji mwenyewe. Inafanya kazi kwenye majaribio ya HatchGrab (demo), ambayo yanaonyesha mfano wa skrini ya jikoni (KDS).
 
 Unaweza kuzuia au kufuta vidakuzi kwenye mipangilio ya kivinjari chako, ingawa sehemu za tovuti zinaweza kuacha kufanya kazi ukizuia vile vilivyo vya lazima.
@@ -106,11 +108,13 @@ Unaweza kuzuia au kufuta vidakuzi kwenye mipangilio ya kivinjari chako, ingawa s
 
 Unaweza kutumia majaribio bila kutupa anwani yako ya barua pepe. Ukitupa anwani yako ya barua pepe kwenye majaribio, tunaitumia kukutumia kiungo cha majaribio yako na tunaweza kuwasiliana nawe kuhusu kuanza kutumia HatchGrab; tunafanya hivyo kwa sababu ni maslahi yetu halali kufuatilia majaribio uliyoomba.
 
+Ukitupa anwani yako ya barua pepe, tunakutumia pia kikumbusho kimoja kabla majaribio yako hayajafutwa.
+
 Baada ya majaribio yako, mwanzilishi wetu anaweza kukutumia barua pepe moja kukuuliza kama una maswali yoyote.
 
 Tunahifadhi pia menyu unayopakia (picha, PDF au maandishi uliyobandika) na menyu tunayoisoma kutoka kwayo. Tunaituma kwa huduma ya Gemini ya Google ili iweze kusoma vyakula na bei, na tunaihifadhi ili tuweze kukagua jinsi hilo lilivyofanya kazi na kukusaidia ukiendelea kuanza kutumia HatchGrab. Inahifadhiwa kwa faragha; ni wafanyakazi wa HatchGrab pekee wanaoweza kuifungua.
 
-Tunafuta barua pepe yako ya majaribio, faili la menyu na majaribio yenyewe muda wa majaribio unapoisha: siku 7 baada ya kuyatengeneza, au siku 14 ukiomba tuyahifadhi. Ukitutumia swali kutoka kwenye majaribio, tunalihifadhi pamoja na barua pepe yako kama ujumbe wowote wa fomu ya mawasiliano. Ukijisajili, menyu yako inahamia kwenye akaunti yako na masharti ya faragha ya akaunti yako yanatumika kuanzia hapo; tunahifadhi rekodi ya majaribio kwa hadi siku 30 ili menyu iweze kuhamishwa, kisha tunaifuta.
+Tunafuta barua pepe yako ya majaribio, faili la menyu na majaribio yenyewe muda wa majaribio unapoisha: siku 7 baada ya kuyatengeneza, au siku 14 ukitupa anwani yako ya barua pepe. Ukitutumia swali kutoka kwenye majaribio, tunalihifadhi pamoja na barua pepe yako kama ujumbe wowote wa fomu ya mawasiliano. Ukijisajili, menyu yako inahamia kwenye akaunti yako na masharti ya faragha ya akaunti yako yanatumika kuanzia hapo; tunahifadhi rekodi ya majaribio kwa hadi siku 30 ili menyu iweze kuhamishwa, kisha tunaifuta.
 
 Tunahifadhi hesabu rahisi za jinsi majaribio yanavyofika mbali, kama vile “majaribio yametengenezwa” au “oda imewekwa”. Hazina anwani ya barua pepe, na majaribio yako yakishafutwa haziwezi tena kuhusishwa nawe.
 
@@ -162,7 +166,8 @@ Huduma yetu inapokua tunaweza kuongeza watoa huduma, akiwemo mtoa huduma wa SMS.
 - **Rekodi za kihasibu:** angalau miaka sita kuanzia mwisho wa mwaka wa fedha husika, na miaka kumi pale sheria inapotaka hivyo.
 - **Mawasiliano ya usaidizi:** miezi 24.
 - **Kumbukumbu za kiufundi na za usalama (logs):** siku 90.
-- **Data za majaribio (demo):** siku 7, au siku 14 ukiomba tuhifadhi majaribio yako; hadi siku 30 ukijisajili kutoka kwayo, au kwa majaribio tunayoandaa kwa ajili ya food truck tuliyowasiliana nayo (tazama sehemu ya 5).
+- **Data za majaribio (demo):** siku 7, au siku 14 ukitupa anwani yako ya barua pepe; hadi siku 30 ukijisajili kutoka kwayo, au kwa majaribio tunayoandaa kwa ajili ya food truck tuliyowasiliana nayo (tazama sehemu ya 5).
+- **Rekodi za nchi kutoka kwenye majaribio na usajili:** zinafutwa pamoja na majaribio; kwa usajili, baada ya miezi 12.
 
 Mtoa huduma wetu wa barua pepe huhifadhi kumbukumbu za ufikishaji kwa muda mfupi chini ya sera yake mwenyewe ya uhifadhi.
 

@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Məxfilik siyasəti
 
 **Son yenilənmə:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Məlumatlarınızı nə qədər saxlamağa və sonra sizinlə necə əlaqə saxl
 
 **Kukilər və brauzer yaddaşı.** Kukilərdən və brauzerinizin lokal yaddaşından yalnız saytların işləməsi üçün ciddi zəruri olduqda istifadə edirik — sistemə daxil olmağınız, səbətinizin saxlanılması, ölkəniz və poçt indeksiniz kimi seçimlərinizin yadda saxlanılması, demonu sınayarkən isə hansı demo sifarişləri verdiyinizin yadda saxlanılması üçün. Reklam və ya izləmə kukilərindən istifadə etmirik və sizi digər veb-saytlarda izləmirik.
 
+**Düzgün ölkənin göstərilməsi.** Sizə düzgün qiymətləri və valyutanı göstərmək üçün bağlantınızın gəldiyi görünən ölkədən və cihazınızın saat qurşağından istifadə edirik. Bağlantınız olduğunuz səhifənin ölkəsindən fərqli bir ölkəni göstərirsə, həmin ölkənin kodunu brauzerinizi bağlayana qədər kukidə saxlayırıq. Demo yaratdıqda və ya qeydiyyatdan keçdikdə müvafiq ölkələri (olduğunuz səhifənin ölkəsini, bağlantınızın gəldiyi görünən ölkəni, seçmisinizsə, seçdiyiniz ölkəni və istifadə etdiyimiz ölkəni), cihazınızın saat qurşağını və brauzerinizin dil ayarını qeydə alırıq. Bu qeydlərdə IP ünvanınızı saxlamırıq.
+
 **Məhsul analitikası.** Hansı səhifələrdən və funksiyalardan istifadə olunduğunu anlamaq üçün PostHog-dan istifadə edirik: baxılan səhifələr və kliklər, brauzer və cihaz haqqında əsas məlumatlarla birlikdə. O, brauzerinizdə heç nə saxlamır — nə kuki, nə də lokal yaddaş — ona görə də sizi bir ziyarətdən digərinə tanıya bilmir. O, food truck sahibinin sifarişlər panelində, mətbəx ekranında (KDS) və ya idarəetmə səhifələrində, həmçinin food truck sahibinin öz veb-saytında göstərilən food truck səhifələrində işləmir. O, nümunəvi mətbəx ekranını göstərən HatchGrab demosunda işləyir.
 
 Kukiləri brauzer ayarlarında bloklaya və ya silə bilərsiniz, lakin zəruri kukiləri bloklasanız, saytın bəzi hissələri işləməyə bilər.
@@ -106,11 +108,13 @@ Kukiləri brauzer ayarlarında bloklaya və ya silə bilərsiniz, lakin zəruri 
 
 Demonu e-poçt ünvanınızı bizə vermədən sınaya bilərsiniz. Demoda bizə e-poçt ünvanınızı versəniz, ondan sizə demonuzun keçidini göndərmək üçün istifadə edirik və HatchGrab-ın qurulması ilə bağlı sizinlə əlaqə saxlaya bilərik; bunu istədiyiniz demo ilə bağlı əlaqəni davam etdirmək qanuni marağımıza uyğun olduğu üçün edirik.
 
+Bizə e-poçt ünvanınızı versəniz, demonuz silinməzdən əvvəl sizə həmçinin bir xatırlatma göndəririk.
+
 Demodan sonra təsisçimiz suallarınızın olub-olmadığını soruşmaq üçün sizə bir e-poçt göndərə bilər.
 
 Həmçinin yüklədiyiniz menyunu (şəkil, PDF və ya yapışdırılmış mətn) və ondan oxuduğumuz menyunu saxlayırıq. Yeməkləri və qiymətləri oxuması üçün onu Google Gemini xidmətinə göndəririk və bunun nə dərəcədə yaxşı işlədiyini yoxlamaq, həmçinin HatchGrab-ı qurmağa keçsəniz sizə kömək etmək üçün saxlayırıq. O, məxfi saxlanılır; onu yalnız HatchGrab əməkdaşları aça bilər.
 
-Demonun müddəti bitdikdə demo e-poçtunuzu, menyu faylını və demonun özünü silirik: yaradıldıqdan 7 gün sonra və ya saxlamağımızı xahiş etsəniz, 14 gün sonra. Demodan bizə sual göndərsəniz, onu və e-poçt ünvanınızı əlaqə forması ilə göndərilən istənilən mesaj kimi saxlayırıq. Qeydiyyatdan keçsəniz, menyunuz hesabınıza köçür və həmin andan hesabınızın məxfilik şərtləri tətbiq olunur; menyunun köçməsi üçün demo qeydini 30 günə qədər saxlayırıq, sonra silirik.
+Demonun müddəti bitdikdə demo e-poçtunuzu, menyu faylını və demonun özünü silirik: yaradıldıqdan 7 gün sonra və ya bizə e-poçt ünvanınızı versəniz, 14 gün sonra. Demodan bizə sual göndərsəniz, onu və e-poçt ünvanınızı əlaqə forması ilə göndərilən istənilən mesaj kimi saxlayırıq. Qeydiyyatdan keçsəniz, menyunuz hesabınıza köçür və həmin andan hesabınızın məxfilik şərtləri tətbiq olunur; menyunun köçməsi üçün demo qeydini 30 günə qədər saxlayırıq, sonra silirik.
 
 Demoların hansı mərhələyə çatdığına dair sadə saylar saxlayırıq, məsələn «demo yaradıldı» və ya «sifariş verildi». Onlarda e-poçt ünvanı yoxdur və demonuz silindikdən sonra onları artıq sizinlə əlaqələndirmək mümkün deyil.
 
@@ -162,7 +166,8 @@ Xidmətimiz böyüdükcə SMS provayderi də daxil olmaqla yeni provayderlər ə
 - **Mühasibat qeydləri:** müvafiq maliyyə ilinin sonundan ən azı altı il, qanunun tələb etdiyi hallarda isə on il.
 - **Dəstək yazışmaları:** 24 ay.
 - **Texniki və təhlükəsizlik jurnalları:** 90 gün.
-- **Demo məlumatları:** 7 gün və ya demonuzu saxlamağımızı xahiş etsəniz, 14 gün; ondan qeydiyyatdan keçsəniz və ya əlaqə saxladığımız food truck üçün hazırladığımız demolar üçün 30 günə qədər (5-ci bölməyə baxın).
+- **Demo məlumatları:** 7 gün və ya bizə e-poçt ünvanınızı versəniz, 14 gün; ondan qeydiyyatdan keçsəniz və ya əlaqə saxladığımız food truck üçün hazırladığımız demolar üçün 30 günə qədər (5-ci bölməyə baxın).
+- **Demolardan və qeydiyyatlardan ölkə qeydləri:** demo ilə birlikdə silinir; qeydiyyatlar üçün 12 aydan sonra.
 
 E-poçt provayderimiz çatdırılma jurnallarını öz saxlama siyasətinə uyğun olaraq məhdud müddət saxlayır.
 

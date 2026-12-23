@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Integritetspolicy
 
 **Senast uppdaterad:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Vi samlar automatiskt in grundläggande tekniska uppgifter: IP-adress, webbläsa
 
 **Cookies och lagring i webbläsaren.** Vi använder cookies och din webbläsares lokala lagring endast där det är absolut nödvändigt för att webbplatserna ska fungera – för att logga in dig, behålla din varukorg, komma ihåg dina inställningar, till exempel ditt land och ditt postnummer, och, medan du provar demon, vilka demobeställningar du har gjort. Vi använder inte cookies för annonsering eller spårning, och vi spårar dig inte på andra webbplatser.
 
+**Att visa rätt land.** För att visa dig rätt priser och valuta använder vi det land som din anslutning verkar komma från och tidszonen på din enhet. Om din anslutning pekar på ett annat land än sidan du befinner dig på sparar vi den landskoden i en cookie tills du stänger webbläsaren. När du skapar en demo eller registrerar dig registrerar vi de berörda länderna (landet för sidan du var på, landet som din anslutning verkar komma från, ett land som du eventuellt har valt och det land vi använde), tidszonen på din enhet och webbläsarens språkinställning. Vi sparar inte din IP-adress i dessa uppgifter.
+
 **Produktanalys.** Vi använder PostHog för att förstå vilka sidor och funktioner som används: visade sidor och klick, med grundläggande uppgifter om webbläsare och enhet. Det lagrar ingenting i din webbläsare – inga cookies och ingen lokal lagring – så det kan inte känna igen dig från ett besök till nästa. Det körs inte i företagarens översikt, på köksskärmen eller på administrationssidorna, och inte heller på foodtrucksidor som visas på en företagares egen webbplats. Det körs däremot i HatchGrabs demo, som visar ett exempel på en köksskärm.
 
 Du kan blockera eller radera cookies i webbläsarens inställningar, men delar av webbplatsen kan sluta fungera om du blockerar de nödvändiga.
@@ -106,11 +108,13 @@ Du kan blockera eller radera cookies i webbläsarens inställningar, men delar a
 
 Du kan prova demon utan att ge oss din e-postadress. Om du ger oss din e-postadress i demon använder vi den för att skicka dig en länk till din demo och kan komma att kontakta dig om att sätta upp HatchGrab; vi gör detta eftersom det ligger i vårt berättigade intresse att följa upp en demo som du har bett om.
 
+Om du ger oss din e-postadress skickar vi också en påminnelse till dig innan din demo raderas.
+
 Efter din demo kan vår grundare skicka ett enda e-postmeddelande till dig för att höra om du har några frågor.
 
 Vi sparar också den meny du laddar upp (ett foto, en PDF eller inklistrad text) och den meny vi läser ut ur den. Vi skickar den till Googles tjänst Gemini så att den kan läsa av rätterna och priserna, och vi sparar den så att vi kan kontrollera hur väl det fungerade och hjälpa dig om du sedan går vidare och sätter upp HatchGrab. Den lagras privat; endast HatchGrabs personal kan öppna den.
 
-Vi raderar din e-postadress för demon, menyfilen och själva demon när demon löper ut: 7 dagar efter att du har skapat den, eller 14 dagar om du ber oss att spara den. Om du skickar en fråga till oss från demon sparar vi den och din e-postadress på samma sätt som alla meddelanden via kontaktformuläret. Om du registrerar dig flyttas din meny in i ditt konto, och ditt kontos integritetsvillkor gäller från och med då; vi sparar demouppgifterna i upp till 30 dagar så att menyn kan flyttas in, och raderar dem sedan.
+Vi raderar din e-postadress för demon, menyfilen och själva demon när demon löper ut: 7 dagar efter att du har skapat den, eller 14 dagar om du ger oss din e-postadress. Om du skickar en fråga till oss från demon sparar vi den och din e-postadress på samma sätt som alla meddelanden via kontaktformuläret. Om du registrerar dig flyttas din meny in i ditt konto, och ditt kontos integritetsvillkor gäller från och med då; vi sparar demouppgifterna i upp till 30 dagar så att menyn kan flyttas in, och raderar dem sedan.
 
 Vi sparar enkla räkningar av hur långt demor kommer, till exempel ”en demo skapades” eller ”en beställning gjordes”. De innehåller ingen e-postadress, och när din demo har raderats kan de inte längre kopplas till dig.
 
@@ -162,7 +166,8 @@ I takt med att vår tjänst växer kan vi lägga till leverantörer, bland annat
 - **Bokföringsunderlag:** minst sex år från utgången av det aktuella räkenskapsåret, och tio år där lagen kräver det.
 - **Supportkorrespondens:** 24 månader.
 - **Tekniska loggar och säkerhetsloggar:** 90 dagar.
-- **Demouppgifter:** 7 dagar, eller 14 dagar om du ber oss att spara din demo; upp till 30 dagar om du registrerar dig utifrån den, eller för demor som vi förbereder för en foodtruck som vi har kontaktat (se avsnitt 5).
+- **Demouppgifter:** 7 dagar, eller 14 dagar om du ger oss din e-postadress; upp till 30 dagar om du registrerar dig utifrån den, eller för demor som vi förbereder för en foodtruck som vi har kontaktat (se avsnitt 5).
+- **Landsuppgifter från demor och registreringar:** raderas tillsammans med demon; för registreringar efter 12 månader.
 
 Vår e-postleverantör sparar leveransloggar under en begränsad tid enligt sin egen policy för lagring.
 

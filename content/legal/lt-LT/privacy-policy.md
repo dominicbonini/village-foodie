@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Privatumo politika
 
 **Paskutinį kartą atnaujinta:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Automatiškai renkame pagrindinius techninius duomenis: IP adresą, naršyklės 
 
 **Slapukai ir naršyklės saugykla.** Slapukus ir jūsų naršyklės vietinę saugyklą naudojame tik tais atvejais, kai jie būtini svetainėms veikti — kad galėtumėte prisijungti, kad būtų išsaugotas jūsų krepšelis, kad būtų įsimintos jūsų nuostatos, pavyzdžiui, jūsų šalis ir pašto kodas, ir, kol bandote demonstracinę versiją, kokius demonstracinius užsakymus pateikėte. Nenaudojame reklaminių ar sekimo slapukų ir nesekame jūsų kitose svetainėse.
 
+**Tinkamos šalies rodymas.** Kad parodytume jums tinkamas kainas ir valiutą, naudojame šalį, iš kurios, atrodo, ateina jūsų ryšys, ir jūsų įrenginio laiko juostą. Jei jūsų ryšys nurodo kitą šalį nei puslapis, kuriame esate, tos šalies kodą saugome slapuke, kol uždarote naršyklę. Kai sukuriate demonstracinę versiją arba užsiregistruojate, įrašome susijusias šalis (puslapio, kuriame buvote, šalį, šalį, iš kurios, atrodo, ateina jūsų ryšys, jūsų pasirinktą šalį, jei pasirinkote, ir šalį, kurią panaudojome), jūsų įrenginio laiko juostą ir jūsų naršyklės kalbos nustatymą. Šiuose įrašuose jūsų IP adreso nesaugome.
+
 **Produkto analitika.** PostHog naudojame tam, kad suprastume, kurie puslapiai ir funkcijos naudojami: peržiūrėti puslapiai ir paspaudimai, kartu su pagrindiniais naršyklės ir įrenginio duomenimis. Jūsų naršyklėje jis nieko nesaugo — nei slapukų, nei vietinėje saugykloje — todėl negali jūsų atpažinti nuo vieno apsilankymo iki kito. Jis neveikia operatoriaus valdymo skydelyje, virtuvės ekrane ar valdymo puslapiuose, taip pat furgonų puslapiuose, rodomuose paties operatoriaus svetainėje. Jis veikia HatchGrab demonstracinėje versijoje, kurioje rodomas virtuvės ekrano pavyzdys.
 
 Slapukus galite blokuoti ar ištrinti savo naršyklės nustatymuose, tačiau užblokavus būtinuosius kai kurios svetainės dalys gali nustoti veikti.
@@ -106,11 +108,13 @@ Slapukus galite blokuoti ar ištrinti savo naršyklės nustatymuose, tačiau už
 
 Demonstracinę versiją galite išbandyti nepateikę mums savo el. pašto adreso. Jei demonstracinėje versijoje pateikiate mums savo el. pašto adresą, jį naudojame tam, kad atsiųstume jums nuorodą į jūsų demonstracinę versiją, ir galime susisiekti su jumis dėl HatchGrab nustatymo; tai darome todėl, kad mūsų teisėtas interesas yra pratęsti bendravimą dėl demonstracinės versijos, kurios paprašėte.
 
+Jei pateikiate mums savo el. pašto adresą, prieš ištrindami jūsų demonstracinę versiją taip pat atsiunčiame jums vieną priminimą.
+
 Išbandę demonstracinę versiją, galite gauti vieną mūsų įkūrėjo el. laišką, kuriame jis paklaus, ar turite klausimų.
 
 Taip pat saugome jūsų įkeltą meniu (nuotrauką, PDF ar įklijuotą tekstą) ir iš jo nuskaitytą meniu. Jį siunčiame Google Gemini paslaugai, kad ji nuskaitytų patiekalus ir kainas, o saugome tam, kad galėtume patikrinti, kaip tai pavyko, ir padėti jums, jei vėliau nuspręsite nustatyti HatchGrab. Jis saugomas privačiai; jį atidaryti gali tik HatchGrab darbuotojai.
 
-Jūsų demonstracinės versijos el. pašto adresą, meniu failą ir pačią demonstracinę versiją ištriname, kai baigiasi demonstracinės versijos galiojimas: praėjus 7 dienoms nuo jos sukūrimo arba po 14 dienų, jei paprašote ją išsaugoti. Jei iš demonstracinės versijos atsiunčiate mums klausimą, jį ir jūsų el. pašto adresą saugome taip pat, kaip bet kurią per kontaktinę formą atsiųstą žinutę. Jei užsiregistruojate, jūsų meniu perkeliamas į jūsų paskyrą ir nuo tada taikomos jūsų paskyros privatumo sąlygos; demonstracinės versijos įrašą saugome iki 30 dienų, kad meniu galėtų būti perkeltas, o tada jį ištriname.
+Jūsų demonstracinės versijos el. pašto adresą, meniu failą ir pačią demonstracinę versiją ištriname, kai baigiasi demonstracinės versijos galiojimas: praėjus 7 dienoms nuo jos sukūrimo arba po 14 dienų, jei pateikiate mums savo el. pašto adresą. Jei iš demonstracinės versijos atsiunčiate mums klausimą, jį ir jūsų el. pašto adresą saugome taip pat, kaip bet kurią per kontaktinę formą atsiųstą žinutę. Jei užsiregistruojate, jūsų meniu perkeliamas į jūsų paskyrą ir nuo tada taikomos jūsų paskyros privatumo sąlygos; demonstracinės versijos įrašą saugome iki 30 dienų, kad meniu galėtų būti perkeltas, o tada jį ištriname.
 
 Saugome paprastus skaičiavimus, kaip toli pažengia demonstracinės versijos, pavyzdžiui, „sukurta demonstracinė versija“ arba „pateiktas užsakymas“. Juose nėra el. pašto adreso, o ištrynus jūsų demonstracinę versiją jų nebegalima susieti su jumis.
 
@@ -162,7 +166,8 @@ Plečiantis mūsų paslaugai, galime pridėti naujų teikėjų, įskaitant SMS p
 - **Apskaitos įrašai:** ne trumpiau kaip šešerius metus nuo atitinkamų finansinių metų pabaigos ir dešimt metų, kai to reikalauja įstatymai.
 - **Susirašinėjimas su pagalbos tarnyba:** 24 mėnesius.
 - **Techniniai ir saugumo žurnalai:** 90 dienų.
-- **Demonstracinės versijos duomenys:** 7 dienas arba 14 dienų, jei paprašote išsaugoti savo demonstracinę versiją; iki 30 dienų, jei iš jos užsiregistruojate, arba demonstracinių versijų, kurias parengiame food truck, su kuriuo susisiekėme, atveju (žr. 5 skyrių).
+- **Demonstracinės versijos duomenys:** 7 dienas arba 14 dienų, jei pateikiate mums savo el. pašto adresą; iki 30 dienų, jei iš jos užsiregistruojate, arba demonstracinių versijų, kurias parengiame food truck, su kuriuo susisiekėme, atveju (žr. 5 skyrių).
+- **Šalies įrašai iš demonstracinių versijų ir registracijų:** ištrinami kartu su demonstracine versija; registracijų atveju – po 12 mėnesių.
 
 Mūsų el. pašto paslaugų teikėjas pristatymo žurnalus saugo ribotą laiką pagal savo saugojimo politiką.
 

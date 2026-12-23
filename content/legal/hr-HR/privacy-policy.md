@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Pravila o privatnosti
 
 **Posljednje ažuriranje:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Automatski prikupljamo osnovne tehničke podatke: IP adresu, vrstu preglednika, 
 
 **Kolačići i pohrana u pregledniku.** Kolačiće i lokalnu pohranu vašeg preglednika upotrebljavamo samo ako su nužno potrebni za rad stranica — za vašu prijavu, čuvanje vaše košarice, pamćenje vaših postavki, kao što su vaša zemlja i poštanski broj, te, dok isprobavate demo, koje ste demo narudžbe predali. Ne upotrebljavamo oglašivačke kolačiće ni kolačiće za praćenje i ne pratimo vas na drugim web-stranicama.
 
+**Prikaz prave zemlje.** Kako bismo vam prikazali prave cijene i valutu, upotrebljavamo zemlju iz koje se čini da dolazi vaša veza i vremensku zonu vašeg uređaja. Ako vaša veza upućuje na drugu zemlju od one stranice na kojoj se nalazite, kôd te zemlje čuvamo u kolačiću dok ne zatvorite preglednik. Kada izradite demo ili se registrirate, bilježimo zemlje o kojima je riječ (zemlju stranice na kojoj ste bili, zemlju iz koje se čini da dolazi vaša veza, zemlju koju ste eventualno odabrali i zemlju koju smo upotrijebili), vremensku zonu vašeg uređaja i jezičnu postavku vašeg preglednika. Vašu IP adresu ne čuvamo u tim zapisima.
+
 **Analitika proizvoda.** PostHog upotrebljavamo kako bismo razumjeli koje se stranice i značajke upotrebljavaju: pregledane stranice i klikove, s osnovnim podacima o pregledniku i uređaju. On ništa ne pohranjuje u vašem pregledniku — ni kolačiće ni lokalnu pohranu — pa vas ne može prepoznati od jednog posjeta do drugog. Ne radi na nadzornoj ploči za operatere, kuhinjskom zaslonu ni stranicama za upravljanje, kao ni na stranicama food truckova prikazanima na vlastitoj web-stranici operatera. Radi na HatchGrab demu, koji prikazuje ogledni kuhinjski zaslon.
 
 Kolačiće možete blokirati ili izbrisati u postavkama preglednika, no dijelovi stranice mogu prestati raditi ako blokirate one nužne.
@@ -106,11 +108,13 @@ Kolačiće možete blokirati ili izbrisati u postavkama preglednika, no dijelovi
 
 Demo možete isprobati bez davanja svoje adrese e-pošte. Ako nam u demu date svoju adresu e-pošte, upotrebljavamo je kako bismo vam poslali poveznicu na vaš demo i možemo vam se javiti u vezi s postavljanjem HatchGraba; to činimo jer je u našem legitimnom interesu nastaviti komunikaciju o demu koji ste zatražili.
 
+Ako nam date svoju adresu e-pošte, poslat ćemo vam i jedan podsjetnik prije nego što se vaš demo izbriše.
+
 Nakon isprobavanja dema naš osnivač može vam poslati jednu poruku e-pošte kako bi provjerio imate li kakvih pitanja.
 
 Čuvamo i jelovnik koji učitate (fotografiju, PDF ili zalijepljeni tekst) te jelovnik koji iz njega očitamo. Šaljemo ga Googleovoj usluzi Gemini kako bi očitala jela i cijene, a čuvamo ga kako bismo mogli provjeriti koliko je to dobro uspjelo i pomoći vam ako nastavite s postavljanjem HatchGraba. Pohranjen je privatno; otvoriti ga može samo osoblje HatchGraba.
 
-Vašu e-poštu za demo, datoteku jelovnika i sam demo brišemo kada demo istekne: 7 dana nakon što ga izradite ili 14 dana ako zatražite da ga zadržimo. Ako nam iz dema pošaljete pitanje, čuvamo ga zajedno s vašom e-poštom kao i svaku poruku poslanu putem obrasca za kontakt. Ako se registrirate, vaš se jelovnik prenosi u vaš račun i od tada se primjenjuju uvjeti privatnosti vašeg računa; zapis o demu čuvamo do 30 dana kako bi se jelovnik mogao prenijeti, a zatim ga brišemo.
+Vašu e-poštu za demo, datoteku jelovnika i sam demo brišemo kada demo istekne: 7 dana nakon što ga izradite ili 14 dana ako nam date svoju adresu e-pošte. Ako nam iz dema pošaljete pitanje, čuvamo ga zajedno s vašom e-poštom kao i svaku poruku poslanu putem obrasca za kontakt. Ako se registrirate, vaš se jelovnik prenosi u vaš račun i od tada se primjenjuju uvjeti privatnosti vašeg računa; zapis o demu čuvamo do 30 dana kako bi se jelovnik mogao prenijeti, a zatim ga brišemo.
 
 Čuvamo jednostavne brojače o tome dokle demo stigne, kao što su „izrađen je demo” ili „predana je narudžba”. Oni ne sadržavaju adresu e-pošte i nakon brisanja vašeg dema više se ne mogu povezati s vama.
 
@@ -162,7 +166,8 @@ Kako naša usluga raste, možemo dodati pružatelje, uključujući pružatelja S
 - **Računovodstvena evidencija:** najmanje šest godina od kraja odnosne financijske godine, a deset godina kada to zahtijeva zakon.
 - **Korespondencija s podrškom:** 24 mjeseca.
 - **Tehnički i sigurnosni zapisi:** 90 dana.
-- **Podaci o demu:** 7 dana ili 14 dana ako zatražite da zadržimo vaš demo; do 30 dana ako se iz njega registrirate ili za demo verzije koje pripremamo za food truck kojem smo se obratili (vidjeti odjeljak 5).
+- **Podaci o demu:** 7 dana ili 14 dana ako nam date svoju adresu e-pošte; do 30 dana ako se iz njega registrirate ili za demo verzije koje pripremamo za food truck kojem smo se obratili (vidjeti odjeljak 5).
+- **Zapisi o zemlji iz dema i registracija:** brišu se zajedno s demom; za registracije nakon 12 mjeseci.
 
 Naš pružatelj usluga e-pošte čuva zapise o dostavi ograničeno vrijeme prema vlastitim pravilima o čuvanju.
 

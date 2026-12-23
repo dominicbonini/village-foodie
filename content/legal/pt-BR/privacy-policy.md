@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Política de Privacidade
 
 **Última atualização:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Coletamos automaticamente dados técnicos básicos: endereço IP, tipo de navega
 
 **Cookies e armazenamento do navegador.** Utilizamos cookies e o armazenamento local do seu navegador apenas quando são estritamente necessários para o funcionamento dos sites — para fazer o seu login, manter a sua sacola, lembrar as suas preferências, como o seu país e código postal, e, enquanto você experimenta a demonstração, quais pedidos de demonstração você fez. Não utilizamos cookies de publicidade nem de rastreamento e não rastreamos você em outros sites.
 
+**Mostrar o país certo.** Para mostrar a você os preços e a moeda certos, usamos o país de onde a sua conexão parece vir e o fuso horário do seu dispositivo. Se a sua conexão indicar um país diferente do da página em que você está, guardamos esse código de país em um cookie até você fechar o navegador. Quando você cria uma demonstração ou se cadastra, registramos os países envolvidos (o da página em que você estava, o de onde a sua conexão parece vir, o país que você tenha escolhido e o que usamos), o fuso horário do seu dispositivo e a configuração de idioma do seu navegador. Não guardamos o seu endereço IP nesses registros.
+
 **Análise de produto.** Utilizamos o PostHog para entender quais páginas e recursos são utilizados: páginas visualizadas e cliques, com dados básicos do navegador e do dispositivo. Ele não armazena nada no seu navegador — nem cookies, nem armazenamento local —, por isso não consegue reconhecer você de uma visita para a outra. Ele não é executado no painel do operador, na tela da cozinha nem nas páginas de gerenciamento, nem nas páginas de food trucks exibidas no próprio site de um operador. Ele é executado na demonstração do HatchGrab, que mostra um exemplo de tela da cozinha.
 
 Você pode bloquear ou excluir cookies nas configurações do seu navegador, mas partes do site podem deixar de funcionar se você bloquear os necessários.
@@ -106,11 +108,13 @@ Você pode bloquear ou excluir cookies nas configurações do seu navegador, mas
 
 Você pode experimentar a demonstração sem nos informar o seu endereço de e-mail. Se você nos informar o seu endereço de e-mail na demonstração, nós o utilizamos para enviar a você um link para a sua demonstração e podemos entrar em contato com você sobre a configuração do HatchGrab; fazemos isso porque é do nosso legítimo interesse dar seguimento a uma demonstração que você pediu.
 
+Se você nos informar o seu endereço de e-mail, também enviamos a você um lembrete antes de a sua demonstração ser excluída.
+
 Depois da sua demonstração, nosso fundador poderá enviar a você um e-mail para perguntar se você tem alguma dúvida.
 
 Também guardamos o cardápio que você envia (uma foto, um PDF ou um texto colado) e o cardápio que extraímos dele. Nós o enviamos ao serviço Gemini do Google para que ele possa ler os pratos e os preços, e o guardamos para podermos verificar se isso funcionou bem e ajudar você caso decida configurar o HatchGrab. Ele é armazenado de forma privada; somente a equipe do HatchGrab pode abri-lo.
 
-Excluímos o e-mail da sua demonstração, o arquivo do cardápio e a própria demonstração quando a demonstração expira: 7 dias depois de você criá-la, ou 14 dias se você pedir que a mantenhamos. Se você nos enviar uma pergunta pela demonstração, guardamos a pergunta e o seu e-mail como qualquer mensagem do formulário de contato. Se você se cadastrar, o seu cardápio é transferido para a sua conta e os termos de privacidade da sua conta se aplicam a partir de então; mantemos o registro da demonstração por até 30 dias para que o cardápio possa ser transferido e, depois, o excluímos.
+Excluímos o e-mail da sua demonstração, o arquivo do cardápio e a própria demonstração quando a demonstração expira: 7 dias depois de você criá-la, ou 14 dias se você nos informar o seu endereço de e-mail. Se você nos enviar uma pergunta pela demonstração, guardamos a pergunta e o seu e-mail como qualquer mensagem do formulário de contato. Se você se cadastrar, o seu cardápio é transferido para a sua conta e os termos de privacidade da sua conta se aplicam a partir de então; mantemos o registro da demonstração por até 30 dias para que o cardápio possa ser transferido e, depois, o excluímos.
 
 Mantemos contagens simples de até onde as demonstrações avançam, como “uma demonstração foi criada” ou “um pedido foi feito”. Elas não contêm nenhum endereço de e-mail e, depois que a sua demonstração é excluída, não podem mais ser associadas a você.
 
@@ -162,7 +166,8 @@ Também podemos divulgar dados quando formos obrigados por lei, ou para estabele
 - **Registros contábeis:** no mínimo seis anos a partir do fim do exercício financeiro correspondente, e dez anos quando a lei exigir.
 - **Correspondência de suporte:** 24 meses.
 - **Registros (logs) técnicos e de segurança:** 90 dias.
-- **Dados de demonstração:** 7 dias, ou 14 dias se você pedir que mantenhamos a sua demonstração; até 30 dias se você se cadastrar a partir dela, ou no caso de demonstrações que preparamos para um food truck com o qual entramos em contato (consulte a seção 5).
+- **Dados de demonstração:** 7 dias, ou 14 dias se você nos informar o seu endereço de e-mail; até 30 dias se você se cadastrar a partir dela, ou no caso de demonstrações que preparamos para um food truck com o qual entramos em contato (consulte a seção 5).
+- **Registros de país de demonstrações e cadastros:** excluídos com a demonstração; no caso dos cadastros, após 12 meses.
 
 O nosso provedor de e-mail mantém registros de entrega por um período limitado, de acordo com a sua própria política de retenção.
 

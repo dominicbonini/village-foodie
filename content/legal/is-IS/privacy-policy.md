@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Persónuverndarstefna
 
 **Síðast uppfært:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Við söfnum sjálfkrafa grunntæknilegum upplýsingum: IP-tölu, gerð vafra, g
 
 **Vafrakökur og geymsla í vafra.** Við notum vafrakökur og staðbundna geymslu vafrans þíns eingöngu þar sem það er bráðnauðsynlegt til að vefsíðurnar virki — til að skrá þig inn, halda utan um körfuna þína, muna stillingar þínar, svo sem land og póstnúmer, og, á meðan þú prófar sýnidæmið, hvaða sýnipantanir þú lagðir inn. Við notum ekki auglýsinga- eða rakningarkökur og við rekjum ekki ferðir þínar á öðrum vefsíðum.
 
+**Rétt land sýnt.** Til að sýna þér rétt verð og gjaldmiðil notum við landið sem tengingin þín virðist koma frá og tímabeltið í tækinu þínu. Ef tengingin þín bendir á annað land en síðan sem þú ert á geymum við landskóðann í vafraköku þar til þú lokar vafranum. Þegar þú býrð til sýnidæmi eða skráir þig skráum við löndin sem um ræðir (land síðunnar sem þú varst á, landið sem tengingin þín virðist koma frá, land sem þú hefur valið, ef eitthvert, og landið sem við notuðum), tímabeltið í tækinu þínu og tungumálastillingu vafrans. Við geymum ekki IP-töluna þína í þessum færslum.
+
 **Vörugreining.** Við notum PostHog til að skilja hvaða síður og eiginleikar eru notaðir: síður sem skoðaðar eru og smelli, ásamt grunnupplýsingum um vafra og tæki. Það geymir ekkert í vafranum þínum — engar vafrakökur og enga staðbundna geymslu — og getur því ekki þekkt þig frá einni heimsókn til annarrar. Það keyrir ekki á stjórnborði rekstraraðila, eldhússkjánum eða umsýslusíðum, né á síðum matarvagna sem birtar eru á eigin vefsíðu rekstraraðila. Það keyrir hins vegar á sýnidæmi HatchGrab, sem sýnir dæmi um eldhússkjá.
 
 Þú getur lokað á eða eytt vafrakökum í stillingum vafrans, en hlutar vefsíðunnar kunna að hætta að virka ef þú lokar á þær sem eru nauðsynlegar.
@@ -106,11 +108,13 @@ Við söfnum sjálfkrafa grunntæknilegum upplýsingum: IP-tölu, gerð vafra, g
 
 Þú getur prófað sýnidæmið án þess að gefa okkur upp netfangið þitt. Ef þú gefur okkur upp netfangið þitt í sýnidæminu notum við það til að senda þér tengil á sýnidæmið þitt og kunnum að hafa samband við þig varðandi uppsetningu HatchGrab; það gerum við vegna þess að það eru lögmætir hagsmunir okkar að fylgja eftir sýnidæmi sem þú baðst um.
 
+Ef þú gefur okkur upp netfangið þitt sendum við þér einnig eina áminningu áður en sýnidæminu þínu er eytt.
+
 Eftir að þú hefur prófað sýnidæmið kann stofnandi okkar að senda þér einn tölvupóst til að spyrja hvort þú hafir einhverjar spurningar.
 
 Við geymum einnig matseðilinn sem þú hleður upp (mynd, PDF-skjal eða innlímdan texta) og matseðilinn sem við lesum úr honum. Við sendum hann til Gemini-þjónustu Google svo hún geti lesið réttina og verðin, og við geymum hann svo að við getum athugað hversu vel það tókst og aðstoðað þig ef þú setur HatchGrab upp í framhaldinu. Hann er geymdur með lokuðum aðgangi; aðeins starfsfólk HatchGrab getur opnað hann.
 
-Við eyðum netfanginu sem þú gafst upp fyrir sýnidæmið, matseðilsskránni og sýnidæminu sjálfu þegar sýnidæmið rennur út: 7 dögum eftir að þú býrð það til, eða eftir 14 daga ef þú biður okkur um að geyma það. Ef þú sendir okkur spurningu úr sýnidæminu geymum við hana og netfangið þitt eins og hver önnur skilaboð sem berast í gegnum samskiptaformið. Ef þú skráir þig flyst matseðillinn þinn yfir í aðganginn þinn og persónuverndarskilmálar aðgangsins gilda upp frá því; við geymum færslu sýnidæmisins í allt að 30 daga svo hægt sé að flytja matseðilinn yfir og eyðum henni síðan.
+Við eyðum netfanginu sem þú gafst upp fyrir sýnidæmið, matseðilsskránni og sýnidæminu sjálfu þegar sýnidæmið rennur út: 7 dögum eftir að þú býrð það til, eða eftir 14 daga ef þú gefur okkur upp netfangið þitt. Ef þú sendir okkur spurningu úr sýnidæminu geymum við hana og netfangið þitt eins og hver önnur skilaboð sem berast í gegnum samskiptaformið. Ef þú skráir þig flyst matseðillinn þinn yfir í aðganginn þinn og persónuverndarskilmálar aðgangsins gilda upp frá því; við geymum færslu sýnidæmisins í allt að 30 daga svo hægt sé að flytja matseðilinn yfir og eyðum henni síðan.
 
 Við höldum einfaldar talningar á því hversu langt sýnidæmi komast, svo sem „sýnidæmi var búið til“ eða „pöntun var lögð inn“. Þær innihalda ekkert netfang og eftir að sýnidæminu þínu hefur verið eytt er ekki lengur hægt að tengja þær við þig.
 
@@ -162,7 +166,8 @@ Eftir því sem þjónusta okkar vex kunnum við að bæta við veitendum, þar 
 - **Bókhaldsgögn:** að minnsta kosti sex ár frá lokum viðkomandi fjárhagsárs og tíu ár þar sem lög krefjast þess.
 - **Samskipti við þjónustuver:** 24 mánuðir.
 - **Tækni- og öryggisannálar:** 90 dagar.
-- **Gögn sýnidæma:** 7 dagar, eða 14 dagar ef þú biður okkur um að geyma sýnidæmið; allt að 30 dagar ef þú skráir þig í gegnum það, eða fyrir sýnidæmi sem við útbúum fyrir matarvagn sem við höfum haft samband við (sjá 5. kafla).
+- **Gögn sýnidæma:** 7 dagar, eða 14 dagar ef þú gefur okkur upp netfangið þitt; allt að 30 dagar ef þú skráir þig í gegnum það, eða fyrir sýnidæmi sem við útbúum fyrir matarvagn sem við höfum haft samband við (sjá 5. kafla).
+- **Landaskráningar úr sýnidæmum og nýskráningum:** eytt með sýnidæminu; fyrir nýskráningar eftir 12 mánuði.
 
 Tölvupóstveitan okkar geymir afhendingarannála í takmarkaðan tíma samkvæmt eigin varðveislustefnu.
 

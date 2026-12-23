@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Polityka prywatności
 
 **Ostatnia aktualizacja:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Automatycznie zbieramy podstawowe dane techniczne: adres IP, typ przeglądarki, 
 
 **Pliki cookie i pamięć przeglądarki.** Korzystamy z plików cookie i pamięci lokalnej Państwa przeglądarki wyłącznie wtedy, gdy jest to bezwzględnie niezbędne do działania stron — aby Państwa zalogować, zachować zawartość koszyka, zapamiętać Państwa preferencje, takie jak kraj i kod pocztowy, a w trakcie wypróbowywania demo — zapamiętać, które zamówienia demonstracyjne Państwo złożyli. Nie używamy reklamowych ani śledzących plików cookie i nie śledzimy Państwa na innych stronach internetowych.
 
+**Wyświetlanie właściwego kraju.** Aby pokazać Państwu właściwe ceny i walutę, korzystamy z kraju, z którego wydaje się pochodzić Państwa połączenie, oraz ze strefy czasowej Państwa urządzenia. Jeśli Państwa połączenie wskazuje inny kraj niż strona, na której się Państwo znajdują, przechowujemy kod tego kraju w pliku cookie do czasu zamknięcia przeglądarki. Gdy tworzą Państwo demo lub rejestrują się, zapisujemy kraje, których to dotyczy (kraj strony, na której Państwo byli, kraj, z którego wydaje się pochodzić Państwa połączenie, kraj wybrany przez Państwa, jeśli taki był, oraz kraj, którego użyliśmy), strefę czasową Państwa urządzenia i ustawienie języka Państwa przeglądarki. Nie przechowujemy w tych zapisach Państwa adresu IP.
+
 **Analityka produktu.** Korzystamy z PostHog, aby zrozumieć, które strony i funkcje są używane: wyświetlenia stron i kliknięcia wraz z podstawowymi informacjami o przeglądarce i urządzeniu. Narzędzie to niczego nie zapisuje w Państwa przeglądarce — ani plików cookie, ani danych w pamięci lokalnej — dlatego nie może rozpoznać Państwa przy kolejnej wizycie. Nie działa w panelu operatora, na ekranie kuchennym ani na stronach zarządzania, ani na stronach food trucków wyświetlanych na własnej stronie internetowej operatora. Działa natomiast w demo HatchGrab, które pokazuje przykładowy ekran kuchenny.
 
 Mogą Państwo blokować lub usuwać pliki cookie w ustawieniach przeglądarki, jednak jeśli zablokują Państwo niezbędne pliki cookie, część strony może przestać działać.
@@ -106,11 +108,13 @@ Mogą Państwo blokować lub usuwać pliki cookie w ustawieniach przeglądarki, 
 
 Mogą Państwo wypróbować demo bez podawania nam adresu e-mail. Jeśli podadzą nam Państwo adres e-mail w demo, wykorzystujemy go, aby wysłać Państwu link do demo, i możemy kontaktować się z Państwem w sprawie uruchomienia HatchGrab; robimy to, ponieważ w naszym prawnie uzasadnionym interesie leży nawiązanie kontaktu w sprawie demo, o które Państwo poprosili.
 
+Jeśli podadzą nam Państwo adres e-mail, wyślemy Państwu również jedno przypomnienie przed usunięciem demo.
+
 Po zakończeniu demo nasz założyciel może wysłać Państwu jedną wiadomość e-mail, aby dowiedzieć się, czy mają Państwo jakieś pytania.
 
 Przechowujemy również przesłane przez Państwa menu (zdjęcie, plik PDF lub wklejony tekst) oraz menu, które z niego odczytaliśmy. Przesyłamy je do usługi Gemini firmy Google, aby mogła odczytać dania i ceny, i przechowujemy je, aby sprawdzić, jak dobrze to zadziałało, oraz pomóc Państwu, jeśli zdecydują się Państwo następnie uruchomić HatchGrab. Jest ono przechowywane w sposób niepubliczny; dostęp do niego mają wyłącznie pracownicy HatchGrab.
 
-Usuwamy podany przy demo adres e-mail, plik menu i samo demo, gdy demo wygaśnie: 7 dni po jego utworzeniu albo po 14 dniach, jeśli poproszą Państwo o jego zachowanie. Jeśli wyślą nam Państwo pytanie z demo, przechowujemy je wraz z Państwa adresem e-mail tak jak każdą wiadomość z formularza kontaktowego. Jeśli zarejestrują się Państwo, Państwa menu zostaje przeniesione na Państwa konto i od tej chwili obowiązują zasady prywatności dotyczące konta; rekord demo przechowujemy przez maksymalnie 30 dni, aby menu mogło zostać przeniesione, a następnie go usuwamy.
+Usuwamy podany przy demo adres e-mail, plik menu i samo demo, gdy demo wygaśnie: 7 dni po jego utworzeniu albo po 14 dniach, jeśli podadzą nam Państwo adres e-mail. Jeśli wyślą nam Państwo pytanie z demo, przechowujemy je wraz z Państwa adresem e-mail tak jak każdą wiadomość z formularza kontaktowego. Jeśli zarejestrują się Państwo, Państwa menu zostaje przeniesione na Państwa konto i od tej chwili obowiązują zasady prywatności dotyczące konta; rekord demo przechowujemy przez maksymalnie 30 dni, aby menu mogło zostać przeniesione, a następnie go usuwamy.
 
 Prowadzimy proste statystyki tego, jak daleko zachodzą poszczególne demo, np. „utworzono demo” lub „złożono zamówienie”. Nie zawierają one adresu e-mail, a po usunięciu Państwa demo nie można ich już powiązać z Państwem.
 
@@ -162,7 +166,8 @@ Wraz z rozwojem naszej usługi możemy dodawać kolejnych dostawców, w tym dost
 - **Dokumentacja księgowa:** co najmniej sześć lat od końca danego roku obrotowego, a dziesięć lat, jeżeli wymaga tego prawo.
 - **Korespondencja z obsługą klienta:** 24 miesiące.
 - **Logi techniczne i logi bezpieczeństwa:** 90 dni.
-- **Dane demo:** 7 dni lub 14 dni, jeśli poproszą Państwo o zachowanie demo; do 30 dni, jeśli zarejestrują się Państwo z jego poziomu, lub w przypadku demo, które przygotowujemy dla food trucka, z którym nawiązaliśmy kontakt (zob. sekcja 5).
+- **Dane demo:** 7 dni lub 14 dni, jeśli podadzą nam Państwo adres e-mail; do 30 dni, jeśli zarejestrują się Państwo z jego poziomu, lub w przypadku demo, które przygotowujemy dla food trucka, z którym nawiązaliśmy kontakt (zob. sekcja 5).
+- **Zapisy dotyczące kraju z demo i rejestracji:** usuwane wraz z demo; w przypadku rejestracji po 12 miesiącach.
 
 Nasz dostawca poczty e-mail przechowuje logi doręczeń przez ograniczony czas zgodnie z własną polityką przechowywania danych.
 

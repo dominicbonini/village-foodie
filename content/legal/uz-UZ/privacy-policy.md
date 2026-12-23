@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Maxfiylik siyosati
 
 **Oxirgi yangilanish:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Biz asosiy texnik maʼlumotlarni avtomatik ravishda yigʻamiz: IP manzil, brauze
 
 **Cookie fayllari va brauzer xotirasi.** Biz cookie fayllari va brauzeringizning lokal xotirasidan faqat saytlar ishlashi uchun qatʼiy zarur boʻlgan hollarda foydalanamiz — tizimga kirishingiz, savatingizni saqlash, mamlakatingiz va pochta indeksingiz kabi afzalliklaringizni eslab qolish, demoni sinab koʻrayotganingizda esa qaysi demo buyurtmalarni berganingizni eslab qolish uchun. Biz reklama yoki kuzatuv cookie fayllaridan foydalanmaymiz va sizni boshqa veb-saytlarda kuzatmaymiz.
 
+**Toʻgʻri mamlakatni koʻrsatish.** Sizga toʻgʻri narxlar va valyutani koʻrsatish uchun ulanishingiz kelayotganga oʻxshagan mamlakatdan va qurilmangizning vaqt mintaqasidan foydalanamiz. Agar ulanishingiz siz turgan sahifadagidan boshqa mamlakatni koʻrsatsa, oʻsha mamlakat kodini brauzeringizni yopguningizcha cookie faylida saqlaymiz. Demo yaratganingizda yoki roʻyxatdan oʻtganingizda tegishli mamlakatlarni (siz boʻlgan sahifaning mamlakatini, ulanishingiz kelayotganga oʻxshagan mamlakatni, agar tanlagan boʻlsangiz, siz tanlagan mamlakatni va biz foydalangan mamlakatni), qurilmangizning vaqt mintaqasini va brauzeringizning til sozlamasini qayd etamiz. Bu yozuvlarda IP manzilingizni saqlamaymiz.
+
 **Mahsulot analitikasi.** Qaysi sahifalar va funksiyalardan foydalanilishini tushunish uchun PostHog dan foydalanamiz: koʻrilgan sahifalar va bosishlar, brauzer va qurilma haqidagi asosiy maʼlumotlar bilan. U brauzeringizda hech narsa saqlamaydi — cookie fayllari ham, lokal xotira ham yoʻq — shuning uchun u sizni bir tashrifdan keyingisiga taniy olmaydi. U fudtrak egasining ish panelida, oshxona ekranida (KDS) yoki boshqaruv sahifalarida, shuningdek fudtrak egasining oʻz veb-saytida koʻrsatiladigan fudtrak sahifalarida ishlamaydi. U namunaviy oshxona ekranini koʻrsatadigan HatchGrab demosida ishlaydi.
 
 Cookie fayllarini brauzer sozlamalarida bloklashingiz yoki oʻchirishingiz mumkin, biroq zarur cookie fayllarini bloklasangiz, saytning baʼzi qismlari ishlamay qolishi mumkin.
@@ -106,11 +108,13 @@ Cookie fayllarini brauzer sozlamalarida bloklashingiz yoki oʻchirishingiz mumki
 
 Demoni e-pochta manzilingizni bermasdan ham sinab koʻrishingiz mumkin. Agar demoda e-pochta manzilingizni bersangiz, undan sizga demongiz havolasini yuborish uchun foydalanamiz va HatchGrab ni sozlash boʻyicha siz bilan bogʻlanishimiz mumkin; buni siz soʻragan demo yuzasidan aloqani davom ettirish bizning qonuniy manfaatimizga mos kelgani uchun qilamiz.
 
+Agar e-pochta manzilingizni bersangiz, demongiz oʻchirilishidan oldin sizga bitta eslatma ham yuboramiz.
+
 Demodan soʻng asoschimiz sizga savollaringiz bor-yoʻqligini soʻrash uchun bitta e-pochta xabari yuborishi mumkin.
 
 Shuningdek, siz yuklagan menyuni (rasm, PDF yoki joylashtirilgan matn) va biz undan oʻqigan menyuni saqlaymiz. Taomlar va narxlarni oʻqishi uchun uni Google Gemini xizmatiga yuboramiz va bu qanchalik yaxshi ishlaganini tekshirish hamda HatchGrab ni sozlashga oʻtsangiz sizga yordam berish uchun saqlaymiz. U maxfiy saqlanadi; uni faqat HatchGrab xodimlari ocha oladi.
 
-Demo muddati tugaganda demo e-pochtangizni, menyu faylini va demoning oʻzini oʻchiramiz: u yaratilganidan 7 kun oʻtib yoki saqlab qolishimizni soʻrasangiz, 14 kundan keyin. Agar demodan bizga savol yuborsangiz, uni va e-pochtangizni aloqa shakli orqali yuborilgan har qanday xabar kabi saqlaymiz. Agar roʻyxatdan oʻtsangiz, menyungiz hisobingizga koʻchadi va shu paytdan boshlab hisobingizning maxfiylik shartlari amal qiladi; menyu koʻchishi uchun demo yozuvini 30 kungacha saqlaymiz, soʻng uni oʻchiramiz.
+Demo muddati tugaganda demo e-pochtangizni, menyu faylini va demoning oʻzini oʻchiramiz: u yaratilganidan 7 kun oʻtib yoki e-pochta manzilingizni bersangiz, 14 kundan keyin. Agar demodan bizga savol yuborsangiz, uni va e-pochtangizni aloqa shakli orqali yuborilgan har qanday xabar kabi saqlaymiz. Agar roʻyxatdan oʻtsangiz, menyungiz hisobingizga koʻchadi va shu paytdan boshlab hisobingizning maxfiylik shartlari amal qiladi; menyu koʻchishi uchun demo yozuvini 30 kungacha saqlaymiz, soʻng uni oʻchiramiz.
 
 Demolar qay darajagacha yetib borishi haqida oddiy hisoblarni saqlaymiz, masalan «demo yaratildi» yoki «buyurtma berildi». Ularda e-pochta manzili boʻlmaydi va demongiz oʻchirilgach, ularni endi siz bilan bogʻlab boʻlmaydi.
 
@@ -162,7 +166,8 @@ Xizmatimiz oʻsgani sari yangi provayderlar, jumladan SMS provayderini qoʻshish
 - **Buxgalteriya yozuvlari:** tegishli moliya yili tugaganidan keyin kamida olti yil, qonun talab qilgan hollarda esa oʻn yil.
 - **Qoʻllab-quvvatlash yozishmalari:** 24 oy.
 - **Texnik va xavfsizlik jurnallari:** 90 kun.
-- **Demo maʼlumotlari:** 7 kun yoki demongizni saqlab qolishimizni soʻrasangiz, 14 kun; undan roʻyxatdan oʻtsangiz yoki biz bogʻlangan fudtrak uchun tayyorlagan demolar uchun 30 kungacha (5-boʻlimga qarang).
+- **Demo maʼlumotlari:** 7 kun yoki e-pochta manzilingizni bersangiz, 14 kun; undan roʻyxatdan oʻtsangiz yoki biz bogʻlangan fudtrak uchun tayyorlagan demolar uchun 30 kungacha (5-boʻlimga qarang).
+- **Demolar va roʻyxatdan oʻtishlardagi mamlakat yozuvlari:** demo bilan birga oʻchiriladi; roʻyxatdan oʻtishlar uchun 12 oydan keyin.
 
 E-pochta provayderimiz yetkazish jurnallarini oʻzining saqlash siyosatiga muvofiq cheklangan muddat saqlaydi.
 

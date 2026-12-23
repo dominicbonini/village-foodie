@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Zásady ochrany osobních údajů
 
 **Poslední aktualizace:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Automaticky shromažďujeme základní technické údaje: IP adresu, typ prohlí
 
 **Cookies a úložiště prohlížeče.** Cookies a místní úložiště vašeho prohlížeče používáme pouze tam, kde jsou nezbytně nutné pro fungování webů — k přihlášení, k uchování vašeho košíku, k zapamatování vašich preferencí, například vaší země a PSČ, a během vyzkoušení dema k zapamatování ukázkových objednávek, které jste zadali. Nepoužíváme reklamní ani sledovací cookies a nesledujeme vás na jiných webových stránkách.
 
+**Zobrazení správné země.** Abychom vám zobrazili správné ceny a měnu, používáme zemi, ze které vaše připojení zřejmě pochází, a časové pásmo vašeho zařízení. Pokud vaše připojení ukazuje na jinou zemi než stránka, na které jste, uchováme kód této země v souboru cookie, dokud nezavřete prohlížeč. Když vytvoříte demo nebo se zaregistrujete, zaznamenáme dotčené země (zemi stránky, na které jste byli, zemi, ze které vaše připojení zřejmě pochází, zemi, kterou jste případně zvolili, a zemi, kterou jsme použili), časové pásmo vašeho zařízení a jazykové nastavení vašeho prohlížeče. Vaši IP adresu v těchto záznamech neuchováváme.
+
 **Produktová analytika.** Službu PostHog používáme k pochopení, které stránky a funkce se používají: zobrazené stránky a kliknutí, se základními údaji o prohlížeči a zařízení. Ve vašem prohlížeči nic neukládá — žádné cookies a žádné místní úložiště — takže vás nemůže rozpoznat při další návštěvě. Neběží na přehledu pro provozovatele, kuchyňské obrazovce ani na stránkách správy, ani na stránkách food trucků zobrazených na vlastním webu provozovatele. Běží na demu HatchGrab, které ukazuje vzorovou kuchyňskou obrazovku.
 
 Cookies můžete v nastavení prohlížeče zablokovat nebo smazat, ale pokud zablokujete ty nezbytné, mohou části webu přestat fungovat.
@@ -106,11 +108,13 @@ Cookies můžete v nastavení prohlížeče zablokovat nebo smazat, ale pokud za
 
 Demo si můžete vyzkoušet, aniž byste nám sdělili svou e-mailovou adresu. Pokud nám v demu e-mailovou adresu sdělíte, použijeme ji k zaslání odkazu na vaše demo a můžeme vás kontaktovat ohledně zřízení HatchGrab; činíme tak proto, že je v našem oprávněném zájmu navázat na demo, o které jste požádali.
 
+Pokud nám sdělíte svou e-mailovou adresu, pošleme vám také jedno upozornění předtím, než vaše demo smažeme.
+
 Po vyzkoušení dema vám náš zakladatel může poslat jeden e-mail s dotazem, zda máte nějaké otázky.
 
 Uchováváme také jídelní lístek, který nahrajete (fotografii, PDF nebo vložený text), a jídelní lístek, který z něj načteme. Posíláme ho do služby Gemini od společnosti Google, aby mohla načíst jídla a ceny, a uchováváme ho, abychom mohli ověřit, jak dobře to fungovalo, a pomoci vám, pokud se rozhodnete HatchGrab zřídit. Je uložen soukromě; otevřít ho mohou pouze zaměstnanci HatchGrab.
 
-Váš e-mail k demu, soubor s jídelním lístkem i samotné demo smažeme, jakmile platnost dema vyprší: 7 dnů po jeho vytvoření, nebo po 14 dnech, pokud nás požádáte o jeho uchování. Pokud nám z dema pošlete dotaz, uchováme ho spolu s vaším e-mailem stejně jako jakoukoli zprávu z kontaktního formuláře. Pokud se zaregistrujete, váš jídelní lístek se přesune do vašeho účtu a od té doby se uplatní podmínky ochrany osobních údajů vašeho účtu; záznam dema uchováme po dobu až 30 dnů, aby se jídelní lístek mohl přesunout, a poté ho smažeme.
+Váš e-mail k demu, soubor s jídelním lístkem i samotné demo smažeme, jakmile platnost dema vyprší: 7 dnů po jeho vytvoření, nebo po 14 dnech, pokud nám sdělíte svou e-mailovou adresu. Pokud nám z dema pošlete dotaz, uchováme ho spolu s vaším e-mailem stejně jako jakoukoli zprávu z kontaktního formuláře. Pokud se zaregistrujete, váš jídelní lístek se přesune do vašeho účtu a od té doby se uplatní podmínky ochrany osobních údajů vašeho účtu; záznam dema uchováme po dobu až 30 dnů, aby se jídelní lístek mohl přesunout, a poté ho smažeme.
 
 Uchováváme jednoduché počty toho, jak daleko se dema dostanou, například „demo bylo vytvořeno“ nebo „byla zadána objednávka“. Neobsahují žádnou e-mailovou adresu a po smazání vašeho dema je již nelze s vámi spojit.
 
@@ -162,7 +166,8 @@ S růstem naší služby můžeme přidat další poskytovatele, včetně poskyt
 - **Účetní záznamy:** nejméně šest let od konce příslušného účetního roku a deset let tam, kde to vyžaduje zákon.
 - **Korespondence s podporou:** 24 měsíců.
 - **Technické a bezpečnostní záznamy:** 90 dnů.
-- **Údaje dema:** 7 dnů, nebo 14 dnů, pokud nás požádáte o uchování vašeho dema; až 30 dnů, pokud se z něj zaregistrujete, nebo u dem, která připravíme pro food truck, který jsme oslovili (viz oddíl 5).
+- **Údaje dema:** 7 dnů, nebo 14 dnů, pokud nám sdělíte svou e-mailovou adresu; až 30 dnů, pokud se z něj zaregistrujete, nebo u dem, která připravíme pro food truck, který jsme oslovili (viz oddíl 5).
+- **Záznamy o zemi z dem a registrací:** smažou se spolu s demem; u registrací po 12 měsících.
 
 Náš poskytovatel e-mailových služeb uchovává záznamy o doručení po omezenou dobu podle svých vlastních pravidel uchovávání.
 

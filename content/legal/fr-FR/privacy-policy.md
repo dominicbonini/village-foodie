@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Politique de confidentialité
 
 **Dernière mise à jour :** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Nous collectons automatiquement des données techniques de base : adresse IP, t
 
 **Cookies et stockage du navigateur.** Nous utilisons des cookies et le stockage local de votre navigateur uniquement lorsqu’ils sont strictement nécessaires au fonctionnement des sites — pour vous connecter, conserver votre panier, mémoriser vos préférences, comme votre pays et votre code postal, et, pendant que vous essayez la démo, les commandes de démonstration que vous avez passées. Nous n’utilisons pas de cookies publicitaires ou de traçage, et nous ne vous suivons pas sur d’autres sites web.
 
+**Afficher le bon pays.** Pour vous montrer les bons prix et la bonne devise, nous utilisons le pays d’où votre connexion semble provenir et le fuseau horaire de votre appareil. Si votre connexion indique un autre pays que celui de la page que vous consultez, nous conservons le code de ce pays dans un cookie jusqu’à ce que vous fermiez votre navigateur. Lorsque vous créez une démo ou vous inscrivez, nous enregistrons les pays concernés (celui de la page que vous consultiez, celui d’où votre connexion semble provenir, le pays que vous avez éventuellement choisi et celui que nous avons utilisé), le fuseau horaire de votre appareil et le réglage de langue de votre navigateur. Nous ne conservons pas votre adresse IP dans ces enregistrements.
+
 **Mesure d’audience du produit.** Nous utilisons PostHog pour comprendre quelles pages et quelles fonctionnalités sont utilisées : pages consultées et clics, avec des informations de base sur le navigateur et l’appareil. Il ne stocke rien dans votre navigateur — ni cookies ni stockage local — et ne peut donc pas vous reconnaître d’une visite à l’autre. Il ne fonctionne pas sur le tableau de bord de l’exploitant, l’écran cuisine ou les pages de gestion, ni sur les pages de food trucks affichées sur le propre site web d’un exploitant. Il fonctionne en revanche sur la démo HatchGrab, qui présente un exemple d’écran cuisine.
 
 Vous pouvez bloquer ou supprimer les cookies dans les paramètres de votre navigateur, mais certaines parties du site risquent de ne plus fonctionner si vous bloquez ceux qui sont nécessaires.
@@ -106,11 +108,13 @@ Vous pouvez bloquer ou supprimer les cookies dans les paramètres de votre navig
 
 Vous pouvez essayer la démo sans nous communiquer votre adresse e-mail. Si vous nous communiquez votre adresse e-mail dans la démo, nous l’utilisons pour vous envoyer un lien vers votre démo et nous pouvons vous contacter au sujet de la mise en place de HatchGrab ; nous le faisons parce qu’il est dans notre intérêt légitime de donner suite à une démo que vous avez demandée.
 
+Si vous nous communiquez votre adresse e-mail, nous vous envoyons également un rappel avant la suppression de votre démo.
+
 Après votre démo, notre fondateur peut vous envoyer un seul e-mail pour vous demander si vous avez des questions.
 
 Nous conservons également la carte que vous téléversez (une photo, un PDF ou un texte collé) ainsi que la carte que nous en extrayons. Nous l’envoyons au service Gemini de Google afin qu’il puisse lire les plats et les prix, et nous la conservons afin de vérifier la qualité de ce résultat et de vous aider si vous décidez ensuite de mettre en place HatchGrab. Elle est stockée de manière privée ; seul le personnel de HatchGrab peut l’ouvrir.
 
-Nous supprimons l’e-mail de votre démo, le fichier de la carte et la démo elle-même à l’expiration de la démo : 7 jours après sa création, ou 14 jours si vous nous demandez de la conserver. Si vous nous envoyez une question depuis la démo, nous la conservons, ainsi que votre e-mail, comme tout message envoyé via le formulaire de contact. Si vous vous inscrivez, votre carte est transférée dans votre compte et les conditions de confidentialité de votre compte s’appliquent dès lors ; nous conservons l’enregistrement de la démo pendant 30 jours au maximum afin que la carte puisse être transférée, puis nous le supprimons.
+Nous supprimons l’e-mail de votre démo, le fichier de la carte et la démo elle-même à l’expiration de la démo : 7 jours après sa création, ou 14 jours si vous nous communiquez votre adresse e-mail. Si vous nous envoyez une question depuis la démo, nous la conservons, ainsi que votre e-mail, comme tout message envoyé via le formulaire de contact. Si vous vous inscrivez, votre carte est transférée dans votre compte et les conditions de confidentialité de votre compte s’appliquent dès lors ; nous conservons l’enregistrement de la démo pendant 30 jours au maximum afin que la carte puisse être transférée, puis nous le supprimons.
 
 Nous conservons des décomptes simples de l’avancement des démos, tels que « une démo a été créée » ou « une commande a été passée ». Ils ne contiennent aucune adresse e-mail et, une fois votre démo supprimée, ils ne peuvent plus être rattachés à vous.
 
@@ -162,7 +166,8 @@ Nous pouvons également communiquer des données lorsque la loi nous y oblige, o
 - **Documents comptables :** au moins six ans à compter de la fin de l’exercice concerné, et dix ans lorsque la loi l’exige.
 - **Correspondance avec l’assistance :** 24 mois.
 - **Journaux techniques et de sécurité :** 90 jours.
-- **Données de démo :** 7 jours, ou 14 jours si vous nous demandez de conserver votre démo ; 30 jours au maximum si vous vous inscrivez à partir de celle-ci, ou pour les démos que nous préparons pour un food truck que nous avons contacté (voir la section 5).
+- **Données de démo :** 7 jours, ou 14 jours si vous nous communiquez votre adresse e-mail ; 30 jours au maximum si vous vous inscrivez à partir de celle-ci, ou pour les démos que nous préparons pour un food truck que nous avons contacté (voir la section 5).
+- **Enregistrements de pays des démos et des inscriptions :** supprimés avec la démo ; pour les inscriptions, au bout de 12 mois.
 
 Notre prestataire d’e-mails conserve les journaux d’envoi pendant une durée limitée, conformément à sa propre politique de conservation.
 

@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** 16 December 2026
+**Last updated:** 23 December 2026
 
 This policy explains how HatchGrab Ltd ("we", "us", "our") collects and uses personal data across two connected services:
 
@@ -98,6 +98,8 @@ We collect basic technical data automatically: IP address, browser type, device 
 
 **Cookies and browser storage.** We use cookies and your browser's local storage only where they are strictly necessary to make the sites work — signing you in, keeping your basket, remembering your preferences, such as your country and postcode, and, while you try the demo, which demo orders you placed. We do not use advertising or tracking cookies, and we do not track you across other websites.
 
+**Showing the right country.** To show you the right prices and currency, we use the country your connection appears to come from and your device's time zone. If your connection points to a different country from the page you're on, we keep that country code in a cookie until you close your browser. When you build a demo or sign up, we record the countries involved (the page you were on, where your connection seems to come from, any country you chose and the one we used), your device's time zone and your browser's language setting. We don't keep your IP address in these records.
+
 **Product analytics.** We use PostHog to understand which pages and features are used: pages viewed and clicks, with basic browser and device details. It stores nothing in your browser — no cookies and no local storage — so it cannot recognise you from one visit to the next. It does not run on the operator dashboard, kitchen screen or management pages, or on truck pages shown on an operator's own website. It does run on the HatchGrab demo, which shows a sample kitchen screen.
 
 You can block or delete cookies in your browser settings, though parts of the site may stop working if you block the necessary ones.
@@ -106,11 +108,13 @@ You can block or delete cookies in your browser settings, though parts of the si
 
 You can try the demo without giving us your email address. If you give us your email address in the demo, we use it to send you a link to your demo and may contact you about setting up HatchGrab; we do this because it is in our legitimate interest to follow up on a demo you asked for.
 
+If you give us your email address, we also send you one reminder before your demo is deleted.
+
 After your demo, our founder may send you one email to ask if you have any questions.
 
 We also keep the menu you upload (a photo, PDF or pasted text) and the menu we read from it. We send it to Google's Gemini service so it can read the dishes and prices, and we keep it so we can check how well that worked and help you if you go on to set up HatchGrab. It is stored privately; only HatchGrab staff can open it.
 
-We delete your demo email, the menu file and the demo itself when the demo expires: 7 days after you build it, or 14 days if you ask us to keep it. If you send us a question from the demo, we keep it and your email like any contact-form message. If you sign up, your menu moves into your account and your account's privacy terms apply from then on; we keep the demo record for up to 30 days so the menu can move across, then delete it.
+We delete your demo email, the menu file and the demo itself when the demo expires: 7 days after you build it, or 14 days if you give us your email address. If you send us a question from the demo, we keep it and your email like any contact-form message. If you sign up, your menu moves into your account and your account's privacy terms apply from then on; we keep the demo record for up to 30 days so the menu can move across, then delete it.
 
 We keep simple counts of how far demos get, such as "a demo was built" or "an order was placed". They contain no email address, and once your demo is deleted they can no longer be linked to you.
 
@@ -162,7 +166,8 @@ As our service grows we may add providers, including an SMS provider. We will up
 - **Accounting records:** at least six years from the end of the relevant financial year, and ten years where the law requires it.
 - **Support correspondence:** 24 months.
 - **Technical and security logs:** 90 days.
-- **Demo data:** 7 days, or 14 days if you ask us to keep your demo; up to 30 days if you sign up from it, or for demos we prepare for a food truck we have contacted (see section 5).
+- **Demo data:** 7 days, or 14 days if you give us your email address; up to 30 days if you sign up from it, or for demos we prepare for a food truck we have contacted (see section 5).
+- **Country records from demos and sign-ups:** deleted with the demo; for sign-ups, after 12 months.
 
 Our email provider keeps delivery logs for a limited time under its own retention policy.
 

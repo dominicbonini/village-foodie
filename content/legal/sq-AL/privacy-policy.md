@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Politika e privatësisë
 
 **Përditësuar së fundi:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Ne mbledhim automatikisht të dhëna teknike bazë: adresën IP, llojin e shflet
 
 **Cookies dhe ruajtja në shfletues.** Ne përdorim cookies dhe ruajtjen lokale të shfletuesit tuaj vetëm kur janë rreptësisht të nevojshme që faqet të funksionojnë — për t’ju identifikuar, për të ruajtur shportën tuaj, për të mbajtur mend preferencat tuaja, si shteti dhe kodi postar, dhe, ndërsa provoni demon, cilat porosi demo keni dërguar. Ne nuk përdorim cookies reklamash ose gjurmimi dhe nuk ju gjurmojmë në faqe të tjera interneti.
 
+**Shfaqja e vendit të duhur.** Për t’ju treguar çmimet dhe monedhën e duhur, përdorim vendin nga i cili duket se vjen lidhja juaj dhe zonën kohore të pajisjes suaj. Nëse lidhja juaj tregon një vend tjetër nga ai i faqes ku ndodheni, e mbajmë kodin e atij vendi në një cookie derisa ta mbyllni shfletuesin. Kur krijoni një demo ose regjistroheni, regjistrojmë vendet përkatëse (vendin e faqes ku ishit, vendin nga i cili duket se vjen lidhja juaj, vendin që keni zgjedhur, nëse keni zgjedhur, dhe vendin që përdorëm), zonën kohore të pajisjes suaj dhe cilësimin e gjuhës së shfletuesit tuaj. Nuk e mbajmë adresën tuaj IP në këto regjistrime.
+
 **Analitika e produktit.** Ne përdorim PostHog për të kuptuar cilat faqe dhe funksione përdoren: faqet e shikuara dhe klikimet, me të dhëna bazë për shfletuesin dhe pajisjen. Ai nuk ruan asgjë në shfletuesin tuaj — as cookies, as ruajtje lokale — prandaj nuk mund t’ju njohë nga një vizitë te tjetra. Ai nuk funksionon në panelin e operatorit, në ekranin e kuzhinës (KDS) apo në faqet e menaxhimit, as në faqet e food truck-eve të shfaqura në faqen e internetit të vetë operatorit. Ai funksionon në demon e HatchGrab, e cila tregon një ekran kuzhine shembull.
 
 Mund t’i bllokoni ose t’i fshini cookies në cilësimet e shfletuesit, megjithëse disa pjesë të faqes mund të mos funksionojnë më nëse bllokoni ato të nevojshmet.
@@ -106,11 +108,13 @@ Mund t’i bllokoni ose t’i fshini cookies në cilësimet e shfletuesit, megji
 
 Demon mund ta provoni pa na dhënë adresën tuaj të email-it. Nëse na jepni adresën e email-it në demo, e përdorim për t’ju dërguar një lidhje për demon tuaj dhe mund t’ju kontaktojmë për konfigurimin e HatchGrab; këtë e bëjmë sepse është në interesin tonë legjitim të ndjekim një demo që keni kërkuar.
 
+Nëse na jepni adresën e email-it, ju dërgojmë gjithashtu një kujtesë para se demoja juaj të fshihet.
+
 Pas demos suaj, themeluesi ynë mund t’ju dërgojë një email për t’ju pyetur nëse keni ndonjë pyetje.
 
 Ne mbajmë gjithashtu menunë që ngarkoni (një foto, PDF ose tekst të ngjitur) dhe menunë që lexojmë prej saj. Ia dërgojmë shërbimit Gemini të Google që të lexojë pjatat dhe çmimet, dhe e mbajmë që të kontrollojmë sa mirë funksionoi kjo dhe t’ju ndihmojmë nëse vazhdoni ta konfiguroni HatchGrab. Ajo ruhet në mënyrë private; vetëm stafi i HatchGrab mund ta hapë.
 
-Ne e fshijmë email-in e demos, skedarin e menusë dhe vetë demon kur demoja skadon: 7 ditë pasi e krijoni, ose 14 ditë nëse na kërkoni ta mbajmë. Nëse na dërgoni një pyetje nga demoja, e mbajmë atë dhe email-in tuaj si çdo mesazh të formularit të kontaktit. Nëse regjistroheni, menuja juaj kalon në llogarinë tuaj dhe që nga ai moment zbatohen kushtet e privatësisë së llogarisë suaj; e mbajmë regjistrimin e demos deri në 30 ditë që menuja të mund të kalojë, pastaj e fshijmë.
+Ne e fshijmë email-in e demos, skedarin e menusë dhe vetë demon kur demoja skadon: 7 ditë pasi e krijoni, ose 14 ditë nëse na jepni adresën e email-it. Nëse na dërgoni një pyetje nga demoja, e mbajmë atë dhe email-in tuaj si çdo mesazh të formularit të kontaktit. Nëse regjistroheni, menuja juaj kalon në llogarinë tuaj dhe që nga ai moment zbatohen kushtet e privatësisë së llogarisë suaj; e mbajmë regjistrimin e demos deri në 30 ditë që menuja të mund të kalojë, pastaj e fshijmë.
 
 Ne mbajmë numërime të thjeshta se sa larg arrijnë demot, si “u krijua një demo” ose “u dërgua një porosi”. Ato nuk përmbajnë asnjë adresë email-i dhe, pasi demoja juaj fshihet, nuk mund të lidhen më me ju.
 
@@ -162,7 +166,8 @@ Ndërsa shërbimi ynë rritet, mund të shtojmë ofrues, përfshirë një ofrues
 - **Regjistrimet kontabël:** të paktën gjashtë vjet nga fundi i vitit financiar përkatës, dhe dhjetë vjet kur e kërkon ligji.
 - **Korrespondenca e mbështetjes:** 24 muaj.
 - **Regjistrat teknikë dhe të sigurisë:** 90 ditë.
-- **Të dhënat e demos:** 7 ditë, ose 14 ditë nëse na kërkoni ta mbajmë demon tuaj; deri në 30 ditë nëse regjistroheni prej saj, ose për demot që përgatisim për një food truck që kemi kontaktuar (shihni seksionin 5).
+- **Të dhënat e demos:** 7 ditë, ose 14 ditë nëse na jepni adresën e email-it; deri në 30 ditë nëse regjistroheni prej saj, ose për demot që përgatisim për një food truck që kemi kontaktuar (shihni seksionin 5).
+- **Regjistrimet e vendit nga demot dhe regjistrimet e llogarive:** fshihen bashkë me demon; për regjistrimet e llogarive, pas 12 muajsh.
 
 Ofruesi ynë i email-it mban regjistrat e dërgimit për një kohë të kufizuar sipas politikës së vet të ruajtjes.
 

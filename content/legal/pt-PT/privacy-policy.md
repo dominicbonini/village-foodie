@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Política de Privacidade
 
 **Última atualização:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Recolhemos automaticamente dados técnicos básicos: endereço IP, tipo de naveg
 
 **Cookies e armazenamento do navegador.** Utilizamos cookies e o armazenamento local do seu navegador apenas quando são estritamente necessários para o funcionamento dos sites — para iniciar a sua sessão, manter o seu cesto, memorizar as suas preferências, como o seu país e código postal, e, enquanto experimenta a demonstração, as encomendas de demonstração que fez. Não utilizamos cookies de publicidade ou de rastreamento e não o seguimos noutros websites.
 
+**Mostrar o país certo.** Para lhe mostrar os preços e a moeda certos, utilizamos o país de onde a sua ligação parece vir e o fuso horário do seu dispositivo. Se a sua ligação indicar um país diferente do da página em que se encontra, guardamos esse código de país num cookie até fechar o navegador. Quando cria uma demonstração ou se regista, registamos os países envolvidos (o da página em que estava, o de onde a sua ligação parece vir, o país que tenha escolhido e o que utilizámos), o fuso horário do seu dispositivo e a definição de idioma do seu navegador. Não guardamos o seu endereço IP nestes registos.
+
 **Análise do produto.** Utilizamos o PostHog para perceber que páginas e funcionalidades são utilizadas: páginas visitadas e cliques, com dados básicos do navegador e do dispositivo. Não guarda nada no seu navegador — nem cookies, nem armazenamento local —, pelo que não o consegue reconhecer de uma visita para a seguinte. Não funciona no painel de operador, no ecrã da cozinha nem nas páginas de gestão, nem nas páginas de food trucks apresentadas no website do próprio operador. Funciona na demonstração do HatchGrab, que mostra um ecrã da cozinha de exemplo.
 
 Pode bloquear ou apagar cookies nas definições do seu navegador, embora partes do site possam deixar de funcionar se bloquear os que são necessários.
@@ -106,11 +108,13 @@ Pode bloquear ou apagar cookies nas definições do seu navegador, embora partes
 
 Pode experimentar a demonstração sem nos dar o seu endereço de email. Se nos der o seu endereço de email na demonstração, utilizamo-lo para lhe enviar um link para a sua demonstração e podemos contactá-lo sobre a configuração do HatchGrab; fazemo-lo porque é do nosso interesse legítimo dar seguimento a uma demonstração que pediu.
 
+Se nos der o seu endereço de email, também lhe enviamos um lembrete antes de a sua demonstração ser apagada.
+
 Após a sua demonstração, o nosso fundador poderá enviar-lhe um único email a perguntar se tem alguma dúvida.
 
 Guardamos também a ementa que carregar (uma fotografia, um PDF ou texto colado) e a ementa que lemos a partir dela. Enviamo-la para o serviço Gemini da Google para que este possa ler os pratos e os preços, e guardamo-la para podermos verificar se isso funcionou bem e ajudá-lo caso venha a configurar o HatchGrab. É guardada de forma privada; só o pessoal do HatchGrab a pode abrir.
 
-Apagamos o seu email da demonstração, o ficheiro da ementa e a própria demonstração quando a demonstração expira: 7 dias depois de a criar, ou 14 dias se nos pedir que a guardemos. Se nos enviar uma pergunta a partir da demonstração, guardamo-la, juntamente com o seu email, como qualquer mensagem do formulário de contacto. Se se registar, a sua ementa passa para a sua conta e, a partir desse momento, aplicam-se os termos de privacidade da sua conta; guardamos o registo da demonstração durante um máximo de 30 dias para que a ementa possa passar, e depois apagamo-lo.
+Apagamos o seu email da demonstração, o ficheiro da ementa e a própria demonstração quando a demonstração expira: 7 dias depois de a criar, ou 14 dias se nos der o seu endereço de email. Se nos enviar uma pergunta a partir da demonstração, guardamo-la, juntamente com o seu email, como qualquer mensagem do formulário de contacto. Se se registar, a sua ementa passa para a sua conta e, a partir desse momento, aplicam-se os termos de privacidade da sua conta; guardamos o registo da demonstração durante um máximo de 30 dias para que a ementa possa passar, e depois apagamo-lo.
 
 Mantemos contagens simples de até onde chegam as demonstrações, como «foi criada uma demonstração» ou «foi feita uma encomenda». Não contêm nenhum endereço de email e, depois de a sua demonstração ser apagada, deixam de poder ser associadas a si.
 
@@ -162,7 +166,8 @@ Podemos também divulgar dados quando a lei o exija, ou para declarar ou defende
 - **Registos contabilísticos:** pelo menos seis anos a contar do fim do exercício financeiro em causa, e dez anos quando a lei o exija.
 - **Correspondência de apoio:** 24 meses.
 - **Registos técnicos e de segurança:** 90 dias.
-- **Dados da demonstração:** 7 dias, ou 14 dias se nos pedir que guardemos a sua demonstração; até 30 dias se se registar a partir dela, ou no caso de demonstrações que preparamos para um food truck que contactámos (consulte a secção 5).
+- **Dados da demonstração:** 7 dias, ou 14 dias se nos der o seu endereço de email; até 30 dias se se registar a partir dela, ou no caso de demonstrações que preparamos para um food truck que contactámos (consulte a secção 5).
+- **Registos de país das demonstrações e das inscrições:** apagados com a demonstração; no caso das inscrições, após 12 meses.
 
 O nosso prestador de serviços de email conserva registos de entrega durante um período limitado, ao abrigo da sua própria política de conservação.
 

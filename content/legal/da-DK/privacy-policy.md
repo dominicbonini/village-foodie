@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Privatlivspolitik
 
 **Senest opdateret:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Vi indsamler automatisk grundlæggende tekniske data: IP-adresse, browsertype, e
 
 **Cookies og lagring i browseren.** Vi bruger kun cookies og din browsers lokale lagring, hvor det er strengt nødvendigt for at få webstederne til at fungere — for at logge dig ind, bevare din kurv, huske dine præferencer, såsom dit land og postnummer, og, mens du afprøver demoen, hvilke demobestillinger du har afgivet. Vi bruger ikke cookies til annoncering eller sporing, og vi sporer dig ikke på tværs af andre websteder.
 
+**Visning af det rigtige land.** For at vise dig de rigtige priser og den rigtige valuta bruger vi det land, din forbindelse ser ud til at komme fra, og tidszonen på din enhed. Hvis din forbindelse peger på et andet land end den side, du er på, gemmer vi den landekode i en cookie, indtil du lukker din browser. Når du bygger en demo eller tilmelder dig, registrerer vi de involverede lande (landet for den side, du var på, det land, din forbindelse ser ud til at komme fra, et land, du eventuelt har valgt, og det land, vi brugte), tidszonen på din enhed og din browsers sprogindstilling. Vi gemmer ikke din IP-adresse i disse registreringer.
+
 **Produktanalyse.** Vi bruger PostHog til at forstå, hvilke sider og funktioner der bruges: viste sider og klik med grundlæggende oplysninger om browser og enhed. Det gemmer intet i din browser — ingen cookies og ingen lokal lagring — så det kan ikke genkende dig fra det ene besøg til det næste. Det kører ikke på operatørens oversigt, køkkenskærmen eller administrationssiderne eller på foodtruck-sider, der vises på en operatørs eget websted. Det kører på HatchGrab-demoen, som viser en eksempelkøkkenskærm.
 
 Du kan blokere eller slette cookies i dine browserindstillinger, men dele af webstedet kan holde op med at fungere, hvis du blokerer de nødvendige.
@@ -106,11 +108,13 @@ Du kan blokere eller slette cookies i dine browserindstillinger, men dele af web
 
 Du kan prøve demoen uden at give os din e-mailadresse. Hvis du giver os din e-mailadresse i demoen, bruger vi den til at sende dig et link til din demo og kan kontakte dig om opsætning af HatchGrab; det gør vi, fordi vi har en legitim interesse i at følge op på en demo, du har bedt om.
 
+Hvis du giver os din e-mailadresse, sender vi dig også én påmindelse, før din demo bliver slettet.
+
 Efter din demo kan vores stifter sende dig én e-mail for at høre, om du har spørgsmål.
 
 Vi gemmer også det menukort, du uploader (et foto, en PDF eller indsat tekst), og det menukort, vi læser ud af det. Vi sender det til Googles Gemini-tjeneste, så den kan læse retterne og priserne, og vi gemmer det, så vi kan kontrollere, hvor godt det fungerede, og hjælpe dig, hvis du går videre og opsætter HatchGrab. Det opbevares privat; kun HatchGrabs medarbejdere kan åbne det.
 
-Vi sletter din demo-e-mail, menukortfilen og selve demoen, når demoen udløber: 7 dage efter, at du har bygget den, eller 14 dage, hvis du beder os om at beholde den. Hvis du sender os et spørgsmål fra demoen, gemmer vi det og din e-mail på samme måde som enhver besked via kontaktformularen. Hvis du tilmelder dig, flyttes dit menukort over i din konto, og din kontos privatlivsvilkår gælder fra da af; vi beholder demoregistreringen i op til 30 dage, så menukortet kan flyttes over, og sletter den derefter.
+Vi sletter din demo-e-mail, menukortfilen og selve demoen, når demoen udløber: 7 dage efter, at du har bygget den, eller 14 dage, hvis du giver os din e-mailadresse. Hvis du sender os et spørgsmål fra demoen, gemmer vi det og din e-mail på samme måde som enhver besked via kontaktformularen. Hvis du tilmelder dig, flyttes dit menukort over i din konto, og din kontos privatlivsvilkår gælder fra da af; vi beholder demoregistreringen i op til 30 dage, så menukortet kan flyttes over, og sletter den derefter.
 
 Vi fører enkle optællinger af, hvor langt demoer kommer, såsom "en demo blev bygget" eller "en bestilling blev afgivet". De indeholder ingen e-mailadresse, og når din demo er slettet, kan de ikke længere knyttes til dig.
 
@@ -162,7 +166,8 @@ Efterhånden som vores tjeneste vokser, kan vi tilføje udbydere, herunder en SM
 - **Regnskabsmateriale:** mindst seks år fra udgangen af det pågældende regnskabsår og ti år, hvor loven kræver det.
 - **Supportkorrespondance:** 24 måneder.
 - **Tekniske logfiler og sikkerhedslogfiler:** 90 dage.
-- **Demodata:** 7 dage eller 14 dage, hvis du beder os om at beholde din demo; op til 30 dage, hvis du tilmelder dig fra den, eller for demoer, som vi forbereder til en foodtruck, vi har kontaktet (se afsnit 5).
+- **Demodata:** 7 dage eller 14 dage, hvis du giver os din e-mailadresse; op til 30 dage, hvis du tilmelder dig fra den, eller for demoer, som vi forbereder til en foodtruck, vi har kontaktet (se afsnit 5).
+- **Landeregistreringer fra demoer og tilmeldinger:** slettes sammen med demoen; for tilmeldinger efter 12 måneder.
 
 Vores e-mailudbyder opbevarer leveringslogfiler i en begrænset periode i henhold til sin egen opbevaringspolitik.
 

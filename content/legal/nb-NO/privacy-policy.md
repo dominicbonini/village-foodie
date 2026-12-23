@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Personvernerklæring
 
 **Sist oppdatert:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Vi samler automatisk inn grunnleggende tekniske data: IP-adresse, nettlesertype,
 
 **Informasjonskapsler og lagring i nettleseren.** Vi bruker informasjonskapsler og nettleserens lokale lagring bare der det er strengt nødvendig for at nettstedene skal fungere — for å logge deg inn, ta vare på handlekurven din, huske innstillingene dine, som land og postnummer, og, mens du prøver demoen, hvilke demobestillinger du har lagt inn. Vi bruker ikke informasjonskapsler for annonsering eller sporing, og vi sporer deg ikke på tvers av andre nettsteder.
 
+**Riktig land.** For å vise deg riktige priser og riktig valuta bruker vi landet tilkoblingen din ser ut til å komme fra, og tidssonen på enheten din. Hvis tilkoblingen din peker mot et annet land enn siden du er på, lagrer vi den landskoden i en informasjonskapsel til du lukker nettleseren. Når du lager en demo eller registrerer deg, registrerer vi landene det gjelder (landet til siden du var på, landet tilkoblingen din ser ut til å komme fra, et land du eventuelt har valgt, og landet vi brukte), tidssonen på enheten din og språkinnstillingen i nettleseren din. Vi lagrer ikke IP-adressen din i disse opplysningene.
+
 **Produktanalyse.** Vi bruker PostHog til å forstå hvilke sider og funksjoner som brukes: viste sider og klikk, med grunnleggende opplysninger om nettleser og enhet. Det lagrer ingenting i nettleseren din — ingen informasjonskapsler og ingen lokal lagring — så det kan ikke kjenne deg igjen fra ett besøk til det neste. Det kjører ikke på operatørens kontrollpanel, kjøkkenskjermen eller administrasjonssidene, eller på matbilsider som vises på en operatørs eget nettsted. Det kjører på HatchGrab-demoen, som viser en eksempelkjøkkenskjerm.
 
 Du kan blokkere eller slette informasjonskapsler i nettleserinnstillingene, men deler av nettstedet kan slutte å fungere hvis du blokkerer de nødvendige.
@@ -106,11 +108,13 @@ Du kan blokkere eller slette informasjonskapsler i nettleserinnstillingene, men 
 
 Du kan prøve demoen uten å gi oss e-postadressen din. Hvis du gir oss e-postadressen din i demoen, bruker vi den til å sende deg en lenke til demoen din og kan kontakte deg om å sette opp HatchGrab; dette gjør vi fordi det er i vår berettigede interesse å følge opp en demo du har bedt om.
 
+Hvis du gir oss e-postadressen din, sender vi deg også én påminnelse før demoen din slettes.
+
 Etter demoen din kan gründeren vår sende deg én e-post for å høre om du har noen spørsmål.
 
 Vi tar også vare på menyen du laster opp (et bilde, en PDF eller innlimt tekst) og menyen vi leser ut av den. Vi sender den til Googles tjeneste Gemini, slik at den kan lese rettene og prisene, og vi tar vare på den slik at vi kan kontrollere hvor godt det fungerte, og hjelpe deg hvis du går videre og setter opp HatchGrab. Den lagres privat; bare HatchGrabs ansatte kan åpne den.
 
-Vi sletter demo-e-postadressen din, menyfilen og selve demoen når demoen utløper: 7 dager etter at du har laget den, eller 14 dager hvis du ber oss om å ta vare på den. Hvis du sender oss et spørsmål fra demoen, oppbevarer vi det og e-postadressen din på samme måte som alle andre meldinger via kontaktskjemaet. Hvis du registrerer deg, flyttes menyen din over til kontoen din, og personvernvilkårene for kontoen din gjelder fra da av; vi tar vare på demooppføringen i opptil 30 dager slik at menyen kan flyttes over, og deretter sletter vi den.
+Vi sletter demo-e-postadressen din, menyfilen og selve demoen når demoen utløper: 7 dager etter at du har laget den, eller 14 dager hvis du gir oss e-postadressen din. Hvis du sender oss et spørsmål fra demoen, oppbevarer vi det og e-postadressen din på samme måte som alle andre meldinger via kontaktskjemaet. Hvis du registrerer deg, flyttes menyen din over til kontoen din, og personvernvilkårene for kontoen din gjelder fra da av; vi tar vare på demooppføringen i opptil 30 dager slik at menyen kan flyttes over, og deretter sletter vi den.
 
 Vi fører enkle tellinger av hvor langt demoer kommer, for eksempel «en demo ble laget» eller «en bestilling ble lagt inn». De inneholder ingen e-postadresse, og når demoen din er slettet, kan de ikke lenger knyttes til deg.
 
@@ -162,7 +166,8 @@ Etter hvert som tjenesten vår vokser, kan vi legge til leverandører, blant ann
 - **Regnskapsmateriale:** minst seks år fra utgangen av det aktuelle regnskapsåret, og ti år der loven krever det.
 - **Korrespondanse med kundestøtte:** 24 måneder.
 - **Tekniske logger og sikkerhetslogger:** 90 dager.
-- **Demodata:** 7 dager, eller 14 dager hvis du ber oss om å ta vare på demoen din; opptil 30 dager hvis du registrerer deg fra den, eller for demoer vi lager for en matbil vi har kontaktet (se punkt 5).
+- **Demodata:** 7 dager, eller 14 dager hvis du gir oss e-postadressen din; opptil 30 dager hvis du registrerer deg fra den, eller for demoer vi lager for en matbil vi har kontaktet (se punkt 5).
+- **Landopplysninger fra demoer og registreringer:** slettes sammen med demoen; for registreringer etter 12 måneder.
 
 E-postleverandøren vår oppbevarer leveringslogger i en begrenset periode etter sine egne retningslinjer for oppbevaring.
 

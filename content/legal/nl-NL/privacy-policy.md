@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Privacybeleid
 
 **Laatst bijgewerkt:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Wij verzamelen automatisch technische basisgegevens: IP-adres, type browser, typ
 
 **Cookies en browseropslag.** Wij gebruiken cookies en de lokale opslag van uw browser alleen waar dat strikt noodzakelijk is om de websites te laten werken — om u in te loggen, uw winkelmandje te bewaren, uw voorkeuren te onthouden, zoals uw land en postcode, en, terwijl u de demo uitprobeert, welke demobestellingen u hebt geplaatst. Wij gebruiken geen advertentie- of trackingcookies en wij volgen u niet op andere websites.
 
+**Het juiste land tonen.** Om u de juiste prijzen en valuta te tonen, gebruiken wij het land waar uw verbinding vandaan lijkt te komen en de tijdzone van uw apparaat. Als uw verbinding wijst op een ander land dan dat van de pagina waarop u bent, bewaren wij die landcode in een cookie totdat u uw browser sluit. Wanneer u een demo maakt of zich aanmeldt, leggen wij de betrokken landen vast (dat van de pagina waarop u was, het land waar uw verbinding vandaan lijkt te komen, een eventueel door u gekozen land en het land dat wij hebben gebruikt), de tijdzone van uw apparaat en de taalinstelling van uw browser. Wij bewaren uw IP-adres niet in deze gegevens.
+
 **Productanalyse.** Wij gebruiken PostHog om te begrijpen welke pagina's en functies worden gebruikt: bekeken pagina's en klikken, met basisgegevens over browser en apparaat. PostHog slaat niets op in uw browser — geen cookies en geen lokale opslag — en kan u dus niet van het ene bezoek op het volgende herkennen. Het draait niet op het dashboard voor exploitanten, het keukenscherm of de beheerpagina's, en ook niet op truckpagina's die op de eigen website van een exploitant worden getoond. Het draait wel op de HatchGrab-demo, die een voorbeeld van een keukenscherm toont.
 
 U kunt cookies blokkeren of verwijderen in uw browserinstellingen, al kunnen delen van de website dan niet meer werken als u de noodzakelijke cookies blokkeert.
@@ -106,11 +108,13 @@ U kunt cookies blokkeren of verwijderen in uw browserinstellingen, al kunnen del
 
 U kunt de demo uitproberen zonder ons uw e-mailadres te geven. Als u ons in de demo uw e-mailadres geeft, gebruiken wij dit om u een link naar uw demo te sturen en kunnen wij contact met u opnemen over het instellen van HatchGrab; wij doen dit omdat het in ons gerechtvaardigd belang is om op te volgen dat u om een demo hebt gevraagd.
 
+Als u ons uw e-mailadres geeft, sturen wij u ook één herinnering voordat uw demo wordt verwijderd.
+
 Na uw demo kan onze oprichter u één e-mail sturen om te horen of u nog vragen hebt.
 
 Wij bewaren ook het menu dat u uploadt (een foto, pdf of geplakte tekst) en het menu dat wij daaruit uitlezen. Wij sturen het naar de Gemini-dienst van Google, zodat die de gerechten en prijzen kan uitlezen, en wij bewaren het zodat wij kunnen nagaan hoe goed dat heeft gewerkt en u kunnen helpen als u vervolgens HatchGrab instelt. Het wordt privé opgeslagen; alleen medewerkers van HatchGrab kunnen het openen.
 
-Wij verwijderen uw demo-e-mailadres, het menubestand en de demo zelf wanneer de demo verloopt: 7 dagen nadat u hem hebt gemaakt, of 14 dagen als u ons vraagt hem te bewaren. Als u ons vanuit de demo een vraag stuurt, bewaren wij die en uw e-mailadres zoals elk bericht via het contactformulier. Als u zich aanmeldt, wordt uw menu naar uw account overgezet en zijn vanaf dat moment de privacyvoorwaarden van uw account van toepassing; wij bewaren het demorecord maximaal 30 dagen, zodat het menu kan worden overgezet, en verwijderen het daarna.
+Wij verwijderen uw demo-e-mailadres, het menubestand en de demo zelf wanneer de demo verloopt: 7 dagen nadat u hem hebt gemaakt, of 14 dagen als u ons uw e-mailadres geeft. Als u ons vanuit de demo een vraag stuurt, bewaren wij die en uw e-mailadres zoals elk bericht via het contactformulier. Als u zich aanmeldt, wordt uw menu naar uw account overgezet en zijn vanaf dat moment de privacyvoorwaarden van uw account van toepassing; wij bewaren het demorecord maximaal 30 dagen, zodat het menu kan worden overgezet, en verwijderen het daarna.
 
 Wij houden eenvoudige tellingen bij van hoe ver demo's komen, zoals "er is een demo gemaakt" of "er is een bestelling geplaatst". Deze bevatten geen e-mailadres en kunnen, zodra uw demo is verwijderd, niet meer aan u worden gekoppeld.
 
@@ -162,7 +166,8 @@ Naarmate onze dienst groeit, kunnen wij aanbieders toevoegen, waaronder een sms-
 - **Boekhoudkundige gegevens:** ten minste zes jaar vanaf het einde van het betreffende boekjaar, en tien jaar waar de wet dat vereist.
 - **Supportcorrespondentie:** 24 maanden.
 - **Technische en beveiligingslogs:** 90 dagen.
-- **Demogegevens:** 7 dagen, of 14 dagen als u ons vraagt uw demo te bewaren; maximaal 30 dagen als u zich vanuit de demo aanmeldt, of voor demo's die wij voorbereiden voor een foodtruck waarmee wij contact hebben opgenomen (zie onderdeel 5).
+- **Demogegevens:** 7 dagen, of 14 dagen als u ons uw e-mailadres geeft; maximaal 30 dagen als u zich vanuit de demo aanmeldt, of voor demo's die wij voorbereiden voor een foodtruck waarmee wij contact hebben opgenomen (zie onderdeel 5).
+- **Landgegevens van demo's en aanmeldingen:** verwijderd met de demo; bij aanmeldingen na 12 maanden.
 
 Onze e-mailaanbieder bewaart bezorglogs gedurende een beperkte tijd volgens zijn eigen bewaarbeleid.
 

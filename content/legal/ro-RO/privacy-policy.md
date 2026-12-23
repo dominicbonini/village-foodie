@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:4db98784d10367e03dddedf0a8ab8354e39e6943f5b1210dd27ecd0ce49afe5c -->
+<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
 # Politica de confidențialitate
 
 **Ultima actualizare:** {{LAST_UPDATED}}
@@ -98,6 +98,8 @@ Colectăm automat date tehnice de bază: adresa IP, tipul de browser, tipul de d
 
 **Cookie-uri și stocarea în browser.** Utilizăm cookie-uri și stocarea locală a browserului dumneavoastră doar acolo unde sunt strict necesare pentru funcționarea site-urilor — pentru a vă conecta, a vă păstra coșul, a vă reține preferințele, cum ar fi țara și codul poștal, și, cât timp încercați demo-ul, comenzile demo pe care le-ați plasat. Nu utilizăm cookie-uri de publicitate sau de urmărire și nu vă urmărim pe alte site-uri.
 
+**Afișarea țării potrivite.** Pentru a vă arăta prețurile și moneda potrivite, folosim țara din care pare să provină conexiunea dumneavoastră și fusul orar al dispozitivului dumneavoastră. Dacă conexiunea dumneavoastră indică o altă țară decât cea a paginii pe care vă aflați, păstrăm codul acelei țări într-un cookie până când închideți browserul. Când construiți un demo sau vă înregistrați, înregistrăm țările implicate (țara paginii pe care vă aflați, țara din care pare să provină conexiunea dumneavoastră, țara pe care ați ales-o, dacă este cazul, și țara pe care am folosit-o), fusul orar al dispozitivului dumneavoastră și setarea de limbă a browserului dumneavoastră. Nu păstrăm adresa dumneavoastră IP în aceste înregistrări.
+
 **Analiza produsului.** Utilizăm PostHog pentru a înțelege care pagini și funcții sunt utilizate: paginile vizualizate și clicurile, cu detalii de bază despre browser și dispozitiv. PostHog nu stochează nimic în browserul dumneavoastră — nici cookie-uri, nici date în stocarea locală — așa că nu vă poate recunoaște de la o vizită la alta. Nu rulează în panoul de control pentru operatori, pe ecranul de bucătărie sau în paginile de administrare și nici pe paginile food truck-urilor afișate pe site-ul propriu al unui operator. Rulează însă în demo-ul HatchGrab, care prezintă un exemplu de ecran de bucătărie.
 
 Puteți bloca sau șterge cookie-urile din setările browserului, deși unele părți ale site-ului pot înceta să funcționeze dacă le blocați pe cele necesare.
@@ -106,11 +108,13 @@ Puteți bloca sau șterge cookie-urile din setările browserului, deși unele p�
 
 Puteți încerca demo-ul fără să ne dați adresa de e-mail. Dacă ne dați adresa de e-mail în demo, o utilizăm pentru a vă trimite un link către demo-ul dumneavoastră și vă putem contacta în legătură cu configurarea HatchGrab; facem acest lucru deoarece avem un interes legitim să dăm curs unui demo pe care l-ați solicitat.
 
+Dacă ne dați adresa de e-mail, vă trimitem și un memento înainte ca demo-ul dumneavoastră să fie șters.
+
 După demo, fondatorul nostru vă poate trimite un singur e-mail pentru a afla dacă aveți întrebări.
 
 Păstrăm, de asemenea, meniul pe care îl încărcați (o fotografie, un PDF sau un text lipit) și meniul pe care îl citim din acesta. Îl trimitem serviciului Gemini al Google, pentru ca acesta să poată citi preparatele și prețurile, și îl păstrăm pentru a putea verifica cât de bine a funcționat acest lucru și pentru a vă ajuta dacă veți configura ulterior HatchGrab. Este stocat în mod privat; doar personalul HatchGrab îl poate deschide.
 
-Ștergem adresa de e-mail folosită pentru demo, fișierul meniului și demo-ul propriu-zis la expirarea demo-ului: la 7 zile după ce îl construiți sau la 14 zile, dacă ne cereți să îl păstrăm. Dacă ne trimiteți o întrebare din demo, o păstrăm, împreună cu adresa dumneavoastră de e-mail, ca pe orice mesaj trimis prin formularul de contact. Dacă vă înregistrați, meniul dumneavoastră este mutat în contul dumneavoastră, iar de atunci încolo se aplică termenii de confidențialitate ai contului dumneavoastră; păstrăm înregistrarea demo-ului timp de până la 30 de zile, pentru ca meniul să poată fi mutat, apoi o ștergem.
+Ștergem adresa de e-mail folosită pentru demo, fișierul meniului și demo-ul propriu-zis la expirarea demo-ului: la 7 zile după ce îl construiți sau la 14 zile, dacă ne dați adresa de e-mail. Dacă ne trimiteți o întrebare din demo, o păstrăm, împreună cu adresa dumneavoastră de e-mail, ca pe orice mesaj trimis prin formularul de contact. Dacă vă înregistrați, meniul dumneavoastră este mutat în contul dumneavoastră, iar de atunci încolo se aplică termenii de confidențialitate ai contului dumneavoastră; păstrăm înregistrarea demo-ului timp de până la 30 de zile, pentru ca meniul să poată fi mutat, apoi o ștergem.
 
 Păstrăm numărători simple privind cât de departe ajung demo-urile, cum ar fi „a fost construit un demo” sau „a fost plasată o comandă”. Acestea nu conțin nicio adresă de e-mail și, odată ce demo-ul dumneavoastră este șters, nu mai pot fi asociate cu dumneavoastră.
 
@@ -162,7 +166,8 @@ Pe măsură ce serviciul nostru se extinde, putem adăuga furnizori, inclusiv un
 - **Evidențele contabile:** cel puțin șase ani de la sfârșitul exercițiului financiar respectiv și zece ani în cazurile în care legea impune acest lucru.
 - **Corespondența de asistență:** 24 de luni.
 - **Jurnalele tehnice și de securitate:** 90 de zile.
-- **Datele demo-ului:** 7 zile sau 14 zile, dacă ne cereți să vă păstrăm demo-ul; până la 30 de zile, dacă vă înregistrați pornind de la acesta, sau pentru demo-urile pe care le pregătim pentru un food truck pe care l-am contactat (consultați secțiunea 5).
+- **Datele demo-ului:** 7 zile sau 14 zile, dacă ne dați adresa de e-mail; până la 30 de zile, dacă vă înregistrați pornind de la acesta, sau pentru demo-urile pe care le pregătim pentru un food truck pe care l-am contactat (consultați secțiunea 5).
+- **Înregistrările privind țara din demo-uri și înregistrări de cont:** se șterg odată cu demo-ul; pentru înregistrările de cont, după 12 luni.
 
 Furnizorul nostru de e-mail păstrează jurnalele de livrare pentru o perioadă limitată, conform propriei politici de păstrare.
 
