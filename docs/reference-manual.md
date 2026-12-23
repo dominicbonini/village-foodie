@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.9
+HatchGrab Engineering Reference Manual · V17.10
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.9**
+**Version 17.10**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.9, 23 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.10, 23 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -968,25 +968,49 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
 116. **(V17.8) The comparison page's .md / .json twins do not carry C1–C3** (the page does). Add them if AI tools should read them there.
 117. **(V17.8) The dev-only old-look footer** (components/landing/LandingFooter.tsx, cookie `hg-look=old`) was not given the Resources
     column; landing.css now has four column areas, so its three columns leave the fourth empty. Production never shows it.
-118. **(V17.9, demo-currency) The demo is built in the visitor's cookie / IP country, never the country page it was started
+118. ✅ **DONE V17.10 (demo-email): both pop-ups send the page's country; `/api/demo` uses it first.** ~~**(V17.9, demo-currency) The demo is built in the visitor's cookie / IP country, never the country page it was started
     from.** `/api/demo` reads `?country` → `hg_country` → `x-vercel-ip-country` (`visitorCountryCodeOf`); the pop-ups post no
     country, so a visitor on `/nc` with a French IP (or a France cookie) gets a French demo. Fix: the landing pop-ups send the page's
-    country with the upload — a landing-component change, left out of demo-currency (no landing changes). Dominic's call.
+    country with the upload — a landing-component change, left out of demo-currency (no landing changes). Dominic's call.~~
 119. **(V17.9) Manage › Import menu only LOGS a currency mismatch** (`[menu-currency] import on …` in the Vercel logs) — the operator
     sees nothing. Suggested review-screen line (not built, needs translating): **"These prices look like {menuCurrency}, not
     {truckCurrency}. Check them before saving — we never convert prices."**
-120. **(V17.9) An unpriced demo says nothing about why.** When the menu's currency can't be used or the prices are "suspect", the
+120. ✅ **DONE V17.10: the approved line shows on the first walkthrough step of an unpriced demo.** ~~**(V17.9) An unpriced demo says nothing about why.** When the menu's currency can't be used or the prices are "suspect", the
     demo shows the dishes at 0 (the reader's own "price unclear"). Suggested walkthrough line (not built): **"We couldn't tell which
-    currency your menu is in, so prices are left blank in this demo."**
-121. **(V17.9) Signup carry of a flagged demo:** the stored extraction keeps the prices AS PRINTED (and `menu_currency`). If that
+    currency your menu is in, so prices are left blank in this demo."**~~
+121. ✅ **DONE V17.10 (as approved): printed prices only into a truck in the menu's detected currency; otherwise the demo's own prices (0 where unpriced). See 125.** ~~**(V17.9) Signup carry of a flagged demo:** the stored extraction keeps the prices AS PRINTED (and `menu_currency`). If that
     visitor signs up in a country with another currency, the wizard shows those numbers as the new truck's currency. Suggest the
-    wizard reads `extraction.menu_currency` and shows the line in item 119.
+    wizard reads `extraction.menu_currency` and shows the line in item 119.~~
 122. **(V17.9) Prices far BELOW range are not flagged** (a euro menu "12 €" read on an XPF/JPY truck with no symbol seen). Only "too
     high" was asked for; a lower bound (median < typical ÷ 100) would catch it.
 123. **(V17.9) "HatchGrab demand data"** (the tie-break when several switched-on countries use the menu's currency) has no table of
     its own: demo-currency counts discovery trucks + real trucks per country, then alphabetical. Confirm or name the data meant.
-124. **(V17.9) Franc symbols:** "FCFP"/"CFP" are taken as the CFP franc's own code (XPF, explicit); "FCFA"/"F CFA" stay in the full
-    family (XPF/XOF/XAF) as the brief listed them, though they are never XPF. Confirm either.
+124. ✅ **DONE V17.10: "FCFA"/"F CFA"/"CFA" = XOF or XAF only; "FCFP"/"CFP" = XPF.** ~~**(V17.9) Franc symbols:** "FCFP"/"CFP" are taken as the CFP franc's own code (XPF, explicit); "FCFA"/"F CFA" stay in the full
+    family (XPF/XOF/XAF) as the brief listed them, though they are never XPF. Confirm either.~~
+125. **(V17.10, demo-email) A MOVED demo carried into a truck in another currency brings its printed numbers.** Item 121's rule
+    as approved: a demo moved to New Caledonia (XPF, 2,200–3,400) carried into a EUR truck carries its current prices, which ARE the
+    printed ones, so the wizard shows €2,200. Suggest 0 whenever the demo's currency differs from the new truck's. Dominic's call.
+126. **(V17.10) save-email did not start the founder email** (the brief said it did): `saveDemoEmail` writes `email` / `expires_at`;
+    the founder email keys on `visitor_email` + `email_given_at`. Now, only when the upload pop-up sends `source`, save-email also
+    calls `recordDemoVisitorEmail` and counts the event. DemoGetStarted's own save path is unchanged, so it still doesn't start it.
+127. **(V17.10) The day-11 reminder also reaches 7-day demos** whose visitor gave an email at the end of the demo ("Email me the
+    link" sets `visitor_email`): they get it about day 4 (72 h before deletion). Narrow it to 14-day demos if wanted.
+128. **(V17.10) The sign-up pre-fill is same-browser only** (sessionStorage, then localStorage). The address is never served back
+    from the server, because the demo's slug is public on its order page. On another device the field starts empty.
+129. **(V17.10) The pop-up's ready screen keeps its ×.** Closing it there leaves the built demo unopened, and without an email its
+    link is lost (the demo is cleaned up at expiry). Hide the × on the ready screen if wanted.
+130. **(V17.10) The menu reader's prompt still lists "FCFA" among the bare francs** (lib/menu-extract.ts). Harmless, because
+    `classifyPrinted` decides, and changing it would break the us-readiness prompt pins. Tidy with the next prompt change.
+131. **(V17.10) New English waits for the translator run:** the pop-up's email/ready words, `demoWalk.pricesBlank`,
+    `demoExpiryReminder`, `locationBanner`. Until then other languages show English, e.g. "In Allemagne?" on `/fr` (country names
+    are already localised).
+132. **(V17.10) ICU messages with arguments don't format inside the render harnesses** (INVALID_MESSAGE outside Next; the existing
+    `demoSaveEmail.deletion` too), so harness runs print the raw key. In Next they format (the dev server showed "7 items added").
+133. **(V17.10) After the deploy, check the location strip's cookie on Vercel:** the proxy adds `Set-Cookie: hg_ipc=…` on a country
+    page when the IP country is new or changed. Locally the pages' Cache-Control is unchanged, but whether Vercel's CDN keeps
+    serving the static page from cache on a response that also carries the proxy's Set-Cookie can only be seen there. Check `x-vercel-cache` on `/uk` from a fresh browser (first visit MISS
+    expected, the next HIT) and that a visitor served from the cache still receives the cookie. If not, set the cookie from the
+    inline script instead (it can't see the IP) or accept a first-visit miss. Dominic's call after the check.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1197,6 +1221,45 @@ WhatsApp).
 Staff-facing words say **"Log in"**, never "Sign in" (`scripts/app-fixes-2.cjs` enforces it). Nepali keeps its own log-in word,
 which matches its own log-in button.
 
+# Demo email and the location strip (V17.10)
+
+**What (23 Dec 2026, docs/demo-email-report.md).**
+- **Upload pop-up** (`components/public/landing/UploadPopup.tsx`): while the demo builds, an optional "Where should we send your demo
+  link? (optional)" field sits under the progress; the footer button is disabled ("Building your demo…") over the small print. It
+  never delays the build. When the build returns: a valid email → `POST /api/demo/save-email {slug, email, source:'building'}`, then
+  the demo opens as before. No email → a **ready screen** ("Your demo is ready", "{count} items added" from `itemsImported`,
+  "Open my demo →", "No signup needed"); an email typed there is saved with `source:'ready_screen'` first, and an invalid one blocks
+  until fixed or cleared (`isDemoEmail`). A failed save never stops the demo opening (logged). Both pop-ups (also
+  `components/landing/DemoModalBody.tsx`) post `pageCountry` (from the address).
+- **`/api/demo`**: `visitorCountryCodeOf(req, { pageCountry })`: a switched-on page country first, then `?country` → `hg_country`
+  → IP → GB. The menu-currency rule still moves or unprices after that.
+- **save-email** (`app/api/demo/save-email/route.ts`): unchanged for callers without `source`. With `source` it also records the
+  visitor email (founder email, reminder) and the event `email_building` / `email_ready_screen`. Admin › Demos counts both and
+  `expiry_reminder_sent`.
+- **Sign-up pre-fill** (`components/DemoGetStarted.tsx`): opening the sign-up with an empty email fills it from the address
+  remembered in this browser (`lib/demo-board-build.ts` `demoEmailFor`: sessionStorage, then localStorage). Never from the server.
+  `/try/<slug>?start=1` opens the sign-up directly (laptop top bar; on a phone carried to `/trucks/<slug>/order?start=1`).
+- **Signup carry** (`lib/demo-menu-carry.ts` `carryPricesOf`, used by the server carry and `/api/setup` GET): printed prices only
+  when the new truck's currency = `extraction.menu_currency.check.resolved.code`; else the demo's own prices; an unpriced demo → 0.
+- **Blank prices line**: `/api/demo/walkthrough?info=1` returns `pricesBlank` (stored plan = unprice); the order page shows
+  `demoWalk.pricesBlank` under the demo strip (not sticky).
+- **Day-11 reminder** (`lib/demo-expiry-reminder.ts`, step 4 of the hourly `/api/cron/demo-cleanup`): once per landing demo with a
+  `visitor_email`, unclaimed, with an active menu item, `expires_at` within 72 h (current value). Quiet hours and sender as
+  `lib/demo-followup.ts`; skipped in the sweep that sent that demo's founder email (`sentIds`). Claimed by a conditional update on
+  `demo_sessions.expiry_reminder_sent_at` (migration 20261181), un-marked if Brevo refuses. Button → `/try/<slug>?start=1`, small
+  link → `/try/<slug>`. Words `demoExpiryReminder.*`, date = the country's long date on the demo's clock.
+- **Location strip** (`components/public/landing/LocationBanner.tsx` + `location-banner.module.css`): a navy strip ABOVE the sticky
+  header on every country page of the new chrome (landing via `landing-sections.ts`, others via `site-look-chrome.tsx`), in the
+  HTML for every visitor but `display:none`. `proxy.ts` sets the first-party cookie `hg_ipc` (= `x-vercel-ip-country`, 30 days) on
+  HatchGrab country pages when it's missing or different. An inline ES5 script right after the strip shows it (`data-show`) before
+  first paint only if: `hg_ipc` is a switched-on country with a page (the map in `data-c`/`data-s`), ≠ the page's country, no
+  `hg_country` (an explicit choice), no `hg_locbar=closed`. The link is the same page in that country; × sets `hg_locbar=closed`
+  for a year. Not sticky; nav, `--nav-h` headers, anchors and the pop-up unchanged; the dev look pill hides while it shows.
+  Measured CLS 0 with and without at 390 and 1280. Pages stay static; see Open item 133 for the Vercel cache check.
+- **Harnesses:** `scripts/demo-email.cjs` (offline, listed); `scripts/_demo-email-live.cjs` (localhost pop-up runs, carry,
+  reminder, quieten; by hand) and `scripts/_demo-email-rescan.cjs` (read-only rescan) excluded. Fixtures
+  `scripts/fixtures/demo-menu-plain.txt`, `demo-menu-plain-nc.txt`.
+
 # Menu currency (V17.9)
 
 **What (23 Dec 2026, docs/demo-currency-report.md):** a menu priced in another currency is no longer read as the truck's.
@@ -1208,7 +1271,7 @@ The demo that started it: a New Caledonian pizza menu ("2 200 F" = 2,200 CFP fra
   small place-word list over the menu's own words (`PLACE_WORDS` — franc countries only, e.g. "caledoni" → NC) when the model gives
   none (it missed the glued "PCALEDONIENNE").
 - **The rules** (`lib/menu-currency.ts`, pure; server half `lib/menu-currency-server.ts`):
-  - a bare franc ("F", "Fr", "FCFA", "F CFA", "CFA", "francs") is XPF / XOF / XAF → explicit code on the menu ("XPF", "FCFP", "XOF",
+  - a bare franc ("F", "Fr", "francs") is XPF / XOF / XAF; "FCFA", "F CFA", "CFA" are XOF / XAF only (V17.10) → explicit code on the menu ("XPF", "FCFP", "XOF",
     "XAF") → the visitor's **IP** country if its currency is one → the menu's country hint if its currency is one → none
     (uncertain, no guess). "CHF", "SFr", "Fr." → CHF. Other symbols: the model's code (a model's code for a bare franc is ignored).
   - **"price currency suspect"**: no currency detected AND the median dish price is above **100 × a typical dish**, a typical dish
@@ -1366,6 +1429,22 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.10 — 23 December 2026 — **DEMO EMAIL: AN OPTIONAL EMAIL WHILE THE DEMO BUILDS AND A "YOUR DEMO IS READY" SCREEN; SAVED THROUGH SAVE-EMAIL AND COUNTED BY SOURCE; THE SIGN-UP EMAIL PRE-FILLED; A DAY-11 "WILL BE DELETED" REMINDER IN THE HOURLY SWEEP; A "SEE LOCAL PRICES" STRIP ABOVE THE NAV ON COUNTRY PAGES; CURRENCY FOLLOW-UPS 118/120/121/124 (ON `batch-2`, NOT DEPLOYED; MIGRATION 20261181 RUN)**
+
+- **Source:** docs/demo-email-report.md.
+- **New section:** "Demo email and the location strip (V17.10)"; "Menu currency (V17.9)" updated for the CFA francs.
+- **Code:** `components/public/landing/UploadPopup.tsx` (+ css), `components/landing/DemoModalBody.tsx`, `lib/visitor-country.ts`,
+  `app/api/demo/route.ts`, `app/api/demo/save-email/route.ts`, `lib/demo-events.ts`, `components/admin/DemosTab.tsx`,
+  `components/DemoGetStarted.tsx`, `lib/demo-board-build.ts`, `components/demo/DemoWalkthrough.tsx`,
+  `app/(app)/trucks/[slug]/order/page.tsx`, `app/api/demo/walkthrough/route.ts`, `lib/demo-menu-carry.ts`, `app/api/setup/route.ts`,
+  `lib/menu-currency.ts`, `lib/demo-expiry-reminder.ts` (new), `lib/demo-followup.ts` (`sentIds`), `app/api/cron/demo-cleanup/route.ts`,
+  `components/public/landing/LocationBanner.tsx` + `location-banner.module.css` (new), `site-look-chrome.tsx`, `landing-sections.ts`,
+  `site-look.css`, `lib/visitor-country-types.ts`, `proxy.ts`; English in `messages/en-GB.json` (other languages at the translator run).
+- **Data:** migration `20261181_demo_email.sql` RUN (`demo_sessions.expiry_reminder_sent_at`; three demo events). Part 0.5 rescan of
+  the two pre-fix active landing demos: both kept (no change). Test writes on demo rows only (see the report).
+- **Harnesses:** `scripts/demo-email.cjs` 55/55 (listed); live/rescan scripts excluded; demo-2 re-pinned for the approved changes (four checks, dated notes). Related harnesses vs a clean HEAD clone: 104 run, 38 pass in both, 65 fail in both with the same failing checks (differences only from the strip's HTML / `hg_ipc` cookie, the untranslated new keys and two new namespaces), till-pack-4/-5-6 count uncommitted files (clear once committed); see the report §9.4.
+- **Open items:** 118, 120, 121, 124 done; 125–133 added.
 
 ## V17.9 — 23 December 2026 — **DEMO CURRENCY: THE MENU READER RETURNS THE MENU'S OWN CURRENCY AND A COUNTRY HINT; A DEMO MOVES TO A COUNTRY THAT USES IT (PRICES AS PRINTED) OR SHOWS THE DISHES UNPRICED; MANAGE'S IMPORT LOGS A MISMATCH; DEMO pnksj3 MOVED TO NEW CALEDONIA (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
 
