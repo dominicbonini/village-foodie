@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.13
+HatchGrab Engineering Reference Manual · V17.14
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.13**
+**Version 17.14**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.13, 23 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.14, 23 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -1021,9 +1021,11 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     timezone })`: when the page's country was chosen and the IP country equals it, a device zone in exactly one OTHER switched-on
     country 3+ hours away builds the demo there (from `/fr`, FR IP, Pacific/Noumea → an NC demo). The menu-currency rule still decides
     after. The pop-ups already sent the zone; `country_signals` records it as before (country_used = the country built in).
-136. **(V17.12) Privacy wording:** `country_signals` keeps, per demo build and signup, country codes, the device time zone and the
-    Accept-Language first entry (no IP address); signup rows 12 months. The privacy policy was not changed (no wording changes were
-    in scope). Decide whether it should mention these diagnosis fields.
+136. ~~**(V17.12) Privacy wording:** `country_signals` keeps, per demo build and signup, country codes, the device time zone and the
+    Accept-Language first entry (no IP address); signup rows 12 months. Decide whether the privacy policy should mention them.~~
+    **DONE V17.14 (privacy-country):** the Privacy Policy's "Showing the right country" paragraph (after Cookies) and a section 7
+    bullet ("Country records from demos and sign-ups: deleted with the demo; for sign-ups, after 12 months"); Last updated
+    23 December 2026, English + the 54 used bases.
 137. **(V17.12) Country menu (report only, nothing built):** every switched-on country is listed (210, incl. NC, PF, RE, GP) and
     switching keeps the same page (`switchCountryPath`). But the French territories sit in their geographic regions — NC/PF/WF in Asia
     Pacific, RE/YT in Africa, GP/MQ/GF/BL/MF/PM in Americas — and the menu opens on the current page's region (Europe on `/fr`), so
@@ -1341,6 +1343,11 @@ redirect; the router (`/` and the other un-prefixed paths) is unchanged (explici
   changed_country (signup only), country_used, demo_id (the claimed demo). Country codes only, never an IP address. `truck_id` →
   trucks ON DELETE CASCADE (a demo's row goes with the demo); signup rows older than 12 months are purged by step 5 of the hourly
   `/api/cron/demo-cleanup`. RLS on, no policy. Admin › Demos shows both rows on hover over the country (dotted underline).
+- **In the Privacy Policy (V17.14, privacy-country):** "Showing the right country" (section 5, after Cookies) names the IP country,
+  the device time zone, the session cookie `hg_ipc` (set only when the IP country ≠ the page's), and the record kept at a demo build
+  or signup (page, connection, chosen and used countries, the device zone, the browser language; no IP address); section 7's
+  retention bullet matches the cascade and the 12-month purge. `guessed_country` / `changed_country` are not named (both derived
+  from the listed fields). **If a field is added to `country_signals`, check that paragraph first.**
 - **Harnesses:** `scripts/country-detection.cjs` (offline, listed); `scripts/_country-detection-live.cjs` (localhost browser checks and
   the guarded test-demo delete; by hand; V17.13 mode `fixes`) excluded. `scripts/demo-email.cjs` re-pinned (90-day close; the session
   cookie; V17.13 the demo call's zone). `scripts/_render-kit.cjs`'s `next/navigation` stub gained a no-op `useServerInsertedHTML`.
@@ -1514,6 +1521,29 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.14 — 23 December 2026 — **PRIVACY POLICY: COUNTRY DETECTION, THE DEMO REMINDER AND "14 DAYS IF YOU GIVE US YOUR EMAIL ADDRESS" — ENGLISH + THE 54 USED LANGUAGE BASES; LAST UPDATED 23 DECEMBER 2026 (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
+
+- **Source:** docs/privacy-country-report.md. Dominic's choices: Q1 A, Q2 A, Q3 A (wording in the report §2); section 11 —
+  "not material, no notice".
+- **English (`content/legal/privacy-policy.md`):** the demo paragraph gains "If you give us your email address, we also send you one
+  reminder before your demo is deleted."; section 5 and section 7 say "7 days … or 14 days if you give us your email address"; a new
+  paragraph **Showing the right country** after Cookies (IP country + device time zone; the `hg_ipc` session cookie only on a
+  mismatch; the countries, device zone and browser language recorded at a demo build or signup; no IP address in those records); a
+  new section 7 bullet **Country records from demos and sign-ups** (with the demo; sign-ups 12 months). Last updated
+  **23 December 2026**; `lib/legal.ts` `PRIVACY_UPDATED` '23 December 2026'. **`TERMS_VERSION` left at '2026-12-16'** (the brief
+  named only the two dates; it is write-only; flagged in the report).
+- **Translations:** the same edits in the 54 language bases an enabled country uses, each checked by
+  `scripts/_legal-translations.cjs` (structure, numbers, names) and re-stamped; the page shows the English date. The 5 unused bases
+  (fil-PH, hi-IN, ur-PK, ta-LK, vi-VN) untouched, as every round has left them (no enabled country uses them; re-checked by SQL).
+- **Harnesses:** `scripts/_named-privacy-country.cjs` + `scripts/fixtures/privacy-country-legal-edits.json` (56 files, 276 pairs,
+  undone byte for byte to 28df456d), chained FIRST by `_named-delivery-2.cjs` (its Privacy "after" dates forwarded when landed);
+  `scripts/delivery-2.cjs` dates check re-pinned (75/75). Every other harness run gives the same results as on HEAD:
+  legal-languages-1 211/197 (the 197 are page renders that need a server), legal-follow-ups 31/3, anz-terms, canada-2,
+  france-privacy-1/2, ireland-3, privacy-processors-1, seo-fixes, tidy-1, us-legal-draft, world-countries-2/3, delivery-1,
+  order-charges (details in the report §6).
+- **Open items:** 136 done.
+- **Undo (only if Dominic asks):** revert the privacy-country commit (no migration, no data).
 
 ## V17.13 — 23 December 2026 — **COUNTRY DETECTION FIXES: RULE C STEPS ASIDE FOR THE PAGE'S OWN TIME ZONE (134); THE DEMO IS BUILT IN THE TIME ZONE'S COUNTRY WHEN IP = PAGE (135); THE ZONE MAP SENT ONCE, IN THE <HEAD> (139) (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
 
