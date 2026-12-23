@@ -11,7 +11,7 @@
 //        country_signals rows they left, then the signup's pre-filled country on each demo (and GB IP + Europe/London on the UK one)
 //   npx -y -p pg@8.13.1 node --env-file=.env.local scripts/_country-detection-live.cjs delete <id…> [--apply]
 //        deletes the test demos named (dry run by default): demo- ids only, unclaimed, landing, built today — the sweep's own deletion
-// <base> = the dev server on a HatchGrab host name, e.g. http://hatchgrab.127.0.0.1.nip.io:3000.
+// <base> = the dev server on a HatchGrab host name, default http://hatchgrab.localhost:3000 (nip.io hosts are not allowed dev origins, so the page never hydrates there).
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS operational script, like every scripts/*.cjs */
 'use strict'
 const fs = require('fs')
@@ -292,7 +292,7 @@ async function del(ids, apply) {
 }
 
 ;(async () => {
-  const base = args[0] || 'http://hatchgrab.127.0.0.1.nip.io:3000'
+  const base = args[0] || 'http://hatchgrab.localhost:3000' // **.localhost is an allowed dev origin, so the page hydrates (nip.io does not)
   if (mode === 'banner') return banner(base)
   if (mode === 'cache') return cache(base)
   if (mode === 'layout') return layout(base)
