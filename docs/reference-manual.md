@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.8
+HatchGrab Engineering Reference Manual · V17.9
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.8**
+**Version 17.9**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.8, 22 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.9, 23 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -968,6 +968,25 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
 116. **(V17.8) The comparison page's .md / .json twins do not carry C1–C3** (the page does). Add them if AI tools should read them there.
 117. **(V17.8) The dev-only old-look footer** (components/landing/LandingFooter.tsx, cookie `hg-look=old`) was not given the Resources
     column; landing.css now has four column areas, so its three columns leave the fourth empty. Production never shows it.
+118. **(V17.9, demo-currency) The demo is built in the visitor's cookie / IP country, never the country page it was started
+    from.** `/api/demo` reads `?country` → `hg_country` → `x-vercel-ip-country` (`visitorCountryCodeOf`); the pop-ups post no
+    country, so a visitor on `/nc` with a French IP (or a France cookie) gets a French demo. Fix: the landing pop-ups send the page's
+    country with the upload — a landing-component change, left out of demo-currency (no landing changes). Dominic's call.
+119. **(V17.9) Manage › Import menu only LOGS a currency mismatch** (`[menu-currency] import on …` in the Vercel logs) — the operator
+    sees nothing. Suggested review-screen line (not built, needs translating): **"These prices look like {menuCurrency}, not
+    {truckCurrency}. Check them before saving — we never convert prices."**
+120. **(V17.9) An unpriced demo says nothing about why.** When the menu's currency can't be used or the prices are "suspect", the
+    demo shows the dishes at 0 (the reader's own "price unclear"). Suggested walkthrough line (not built): **"We couldn't tell which
+    currency your menu is in, so prices are left blank in this demo."**
+121. **(V17.9) Signup carry of a flagged demo:** the stored extraction keeps the prices AS PRINTED (and `menu_currency`). If that
+    visitor signs up in a country with another currency, the wizard shows those numbers as the new truck's currency. Suggest the
+    wizard reads `extraction.menu_currency` and shows the line in item 119.
+122. **(V17.9) Prices far BELOW range are not flagged** (a euro menu "12 €" read on an XPF/JPY truck with no symbol seen). Only "too
+    high" was asked for; a lower bound (median < typical ÷ 100) would catch it.
+123. **(V17.9) "HatchGrab demand data"** (the tie-break when several switched-on countries use the menu's currency) has no table of
+    its own: demo-currency counts discovery trucks + real trucks per country, then alphabetical. Confirm or name the data meant.
+124. **(V17.9) Franc symbols:** "FCFP"/"CFP" are taken as the CFP franc's own code (XPF, explicit); "FCFA"/"F CFA" stay in the full
+    family (XPF/XOF/XAF) as the brief listed them, though they are never XPF. Confirm either.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1178,6 +1197,39 @@ WhatsApp).
 Staff-facing words say **"Log in"**, never "Sign in" (`scripts/app-fixes-2.cjs` enforces it). Nepali keeps its own log-in word,
 which matches its own log-in button.
 
+# Menu currency (V17.9)
+
+**What (23 Dec 2026, docs/demo-currency-report.md):** a menu priced in another currency is no longer read as the truck's.
+The demo that started it: a New Caledonian pizza menu ("2 200 F" = 2,200 CFP francs ≈ €18), built as a French demo, showed
+€2,200 a pizza. **Prices are never converted, anywhere.**
+- **The reader** (`lib/menu-extract.ts`) also returns `menu_currency_read`: `{ code, printed, evidence, countryHint }` (the prompt
+  gained one block of rules after "If price is unclear or missing, use 0": prices as printed with space/dot thousands and stray dashes,
+  never convert, `menu_currency`, `country_hint`, glued names split, a priceless line is a section heading). The hint falls back to a
+  small place-word list over the menu's own words (`PLACE_WORDS` — franc countries only, e.g. "caledoni" → NC) when the model gives
+  none (it missed the glued "PCALEDONIENNE").
+- **The rules** (`lib/menu-currency.ts`, pure; server half `lib/menu-currency-server.ts`):
+  - a bare franc ("F", "Fr", "FCFA", "F CFA", "CFA", "francs") is XPF / XOF / XAF → explicit code on the menu ("XPF", "FCFP", "XOF",
+    "XAF") → the visitor's **IP** country if its currency is one → the menu's country hint if its currency is one → none
+    (uncertain, no guess). "CHF", "SFr", "Fr." → CHF. Other symbols: the model's code (a model's code for a bare franc is ignored).
+  - **"price currency suspect"**: no currency detected AND the median dish price is above **100 × a typical dish**, a typical dish
+    being **⅓ of the Pro plan's monthly price in the truck's country** (FR €29 → €9.67, so suspect above €967; NC 3,490 F →
+    1,163 F; JP ¥1,980 → ¥660).
+  - **The demo's plan** (`planDemoCurrency`): the menu's currency is known and differs → **move** to a switched-on country using it
+    (the visitor's IP country → the hint → the most "demand data" (discovery + real trucks) → alphabetical), new landing demos
+    only (`followMenuCurrency`, `/api/demo`); not usable, or an outreach demo / rebuild → **unprice**; suspect → **unprice**;
+    else keep.
+- **Move** = `lib/demo-move-country.ts` (demo trucks with a session only): `trucks.country`, `.currency` (menu currency),
+  `.timezone`; the first van's default name follows the language; dish allergens re-labelled into the new list (`allergensIn`:
+  "Dairy" → "Milk", a label with no counterpart kept). Done between extraction and commit.
+- **Unprice** = every price and option up-charge committed as 0 (the reader's existing "price unclear"), so a demo never shows a
+  100× price. The STORED extraction (`demo_sessions.extraction`) keeps the prices as printed plus `menu_currency` {check, plan, note}.
+- **Admin › Demos** shows it under the country: "Moved: menu in XPF" (blue) or "Prices hidden: …" (amber), the full line on hover.
+- **Manage › Import menu** runs the same check and only **logs** (`[menu-currency]`); the truck's currency is never changed.
+- **Harnesses:** `scripts/demo-currency.cjs` (offline, listed); `scripts/_demo-currency-live.cjs` (real builds on a localhost server,
+  demo trucks only, by hand). Fixtures: `scripts/fixtures/demo-menu-cfp-francs.txt`, `demo-menu-gb.txt`, `demo-menu-eur.txt`.
+- **Corrected by hand (23 Dec):** demo `demo-pnksj3gkv1t4ppgvwn7x9zfdwb` moved FR/EUR → NC/XPF, prices kept
+  (`scripts/_demo-currency-fix-pnksj3.cjs`).
+
 # Website content v3 (V17.8)
 
 **What (22 Dec 2026, docs/website-content-v3-report.md; spec ~/Downloads/hatchgrab-website-content-v3.md, kept as
@@ -1314,6 +1366,19 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.9 — 23 December 2026 — **DEMO CURRENCY: THE MENU READER RETURNS THE MENU'S OWN CURRENCY AND A COUNTRY HINT; A DEMO MOVES TO A COUNTRY THAT USES IT (PRICES AS PRINTED) OR SHOWS THE DISHES UNPRICED; MANAGE'S IMPORT LOGS A MISMATCH; DEMO pnksj3 MOVED TO NEW CALEDONIA (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
+
+- **Source:** docs/demo-currency-report.md.
+- **New section:** "Menu currency (V17.9)".
+- **Code:** `lib/menu-currency.ts`, `lib/menu-currency-server.ts`, `lib/demo-move-country.ts` (new); `lib/menu-extract.ts` (prompt
+  block + `menu_currency_read`), `lib/provision-demo.ts` (`applyMenuCurrency`, `ipCountry`, `followMenuCurrency`, result
+  `menuCurrency`), `app/api/demo/route.ts`, `app/api/manage/process-menu/route.ts` (log only), `app/api/admin/demos/route.ts` +
+  `components/admin/DemosTab.tsx` (the flag).
+- **Data:** demo `demo-pnksj3gkv1t4ppgvwn7x9zfdwb` → NC / XPF / Pacific/Noumea, its 2 orders' currency XPF, "Dairy" → "Milk",
+  `extraction.menu_currency` added. No migration, no customer or operator wording.
+- **Harnesses:** `scripts/demo-currency.cjs` (listed); `scripts/_demo-currency-live.cjs` and `_demo-currency-fix-pnksj3.cjs` (by hand, excluded); us-readiness re-pinned through `scripts/_named-demo-currency.cjs` (the prompt's two edits, taken out exactly).
+- **Open items:** 118–124 added.
 
 ## V17.8 — 22 December 2026 — **WEBSITE CONTENT V3: THE PRE-ORDERS GUIDE IN EVERY COUNTRY AND LANGUAGE; /de/tse-kasse-foodtruck (GERMANY ONLY); C1–C3 ON EVERY COMPARISON PAGE (WHO PUBLISHES IT, WHAT IT IS FOR, AN AUTOMATIC "CHANGES" LIST); C4–C5 ON THE LANDING; THE FOOTER'S RESOURCES COLUMN (FOUR COLUMNS, TWO BY TWO ON A PHONE); REGULAR PITCHES "STOPPED" AND A FOLDED "ENDED (n)" (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
 
