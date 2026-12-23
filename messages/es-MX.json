@@ -1001,6 +1001,7 @@
   },
   "demoWalk": {
     "backToMenu": "Volver al menú",
+    "pricesBlank": "No pudimos saber la moneda de tu menú, así que los precios aparecen vacíos en esta demo.",
     "phoneLabel": "Celular del cliente",
     "failed": "Algo salió mal. Inténtalo de nuevo."
   },
@@ -1263,6 +1264,10 @@
       },
       "cta": "Sube una foto de tu menú y mira tu pantalla de cocina en menos de 60 segundos."
     }
+  },
+  "demoExpiryReminder": {
+    "body": "Tu menú ya está configurado en tu demo. Empieza gratis para conservarlo y empezar a recibir pedidos.",
+    "button": "Empezar gratis y conservar mi menú"
   },
   "faq": {
     "phrases": {

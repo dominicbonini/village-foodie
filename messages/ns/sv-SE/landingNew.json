@@ -110,7 +110,17 @@
     "modeLabel": "Hur du lägger till din meny",
     "dragHere": "eller dra den hit",
     "pastePlaceholder": "Klistra in din meny här – rätter och priser",
-    "privacy": "Integritetspolicy"
+    "privacy": "Integritetspolicy",
+    "emailAsk": "Vart ska vi skicka länken till din demo?",
+    "emailOptional": "(valfritt)",
+    "emailHint": "Kom tillbaka till din demo när du vill.",
+    "building": "Din demo skapas…",
+    "emailFinePrint": "Vi mejlar länken till din demo och påminner dig innan den raderas.",
+    "readyTitle": "Din demo är klar",
+    "readyItems": "{count, plural, one {# artikel tillagd} other {# artiklar tillagda}}",
+    "readySee": "Se din beställningssida och din köksskärm.",
+    "openDemo": "Öppna min demo →",
+    "noSignup": "Ingen registrering behövs"
   },
   "more": {
     "eyebrow": "Allt annat du behöver",

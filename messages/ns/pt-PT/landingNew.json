@@ -110,7 +110,17 @@
     "modeLabel": "Como adicionar a sua ementa",
     "dragHere": "ou arraste-a para aqui",
     "pastePlaceholder": "Cole aqui a sua ementa — pratos e preços",
-    "privacy": "Política de privacidade"
+    "privacy": "Política de privacidade",
+    "emailAsk": "Para onde devemos enviar o link da sua demonstração?",
+    "emailOptional": "(opcional)",
+    "emailHint": "Volte à sua demonstração sempre que quiser.",
+    "building": "A criar a sua demonstração…",
+    "emailFinePrint": "Vamos enviar-lhe o link da sua demonstração por email e lembrá-lo antes de ser eliminada.",
+    "readyTitle": "A sua demonstração está pronta",
+    "readyItems": "{count, plural, one {# artigo adicionado} other {# artigos adicionados}}",
+    "readySee": "Veja a sua página de encomendas e o ecrã da cozinha.",
+    "openDemo": "Abrir a demonstração →",
+    "noSignup": "Sem registo"
   },
   "more": {
     "eyebrow": "Tudo o mais de que precisa",

@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Anza bila malipo} one {Anza bila malipo – mwezi # bila malipo} other {Anza bila malipo – miezi # bila malipo}}",
     "emailLink": "Nitumie kiungo kwa barua pepe",
     "linkSent": "Imetumwa",
-    "waitingFirst": "Tunasubiri oda yako ya kwanza"
+    "waitingFirst": "Tunasubiri oda yako ya kwanza",
+    "pricesBlank": "Hatukuweza kutambua sarafu ya menyu yako, kwa hiyo bei hazijajazwa katika majaribio haya."
   },
   "errorPage": {
     "notFoundTitle": "Ukurasa haukupatikana",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Jinsi ya kuongeza menyu yako",
       "dragHere": "au iburute hapa",
       "pastePlaceholder": "Bandika menyu yako hapa — vyakula na bei",
-      "privacy": "Sera ya Faragha"
+      "privacy": "Sera ya Faragha",
+      "emailAsk": "Tukutumie kiungo cha majaribio yako wapi?",
+      "emailOptional": "(si lazima)",
+      "emailHint": "Rudi kwenye majaribio yako wakati wowote.",
+      "building": "Tunaandaa majaribio yako…",
+      "emailFinePrint": "Tutakutumia kiungo cha majaribio kwa barua pepe na kukukumbusha kabla hayajafutwa.",
+      "readyTitle": "Majaribio yako yameandaliwa",
+      "readyItems": "{count, plural, one {Bidhaa # imeongezwa} other {Bidhaa # zimeongezwa}}",
+      "readySee": "Tazama ukurasa wako wa oda na skrini ya jikoni.",
+      "openDemo": "Fungua majaribio yangu →",
+      "noSignup": "Hakuna haja ya kujisajili"
     },
     "more": {
       "eyebrow": "Kila kitu kingine unachohitaji",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab inaunganisha oda za mapema mtandaoni na usimamizi wa jiko katika mfumo mmoja uliotengenezwa kwa ajili ya food truck na wapishi wa shughuli wanaotembea. Wateja wanachagua muda wa kuchukua, na timu yako inaona oda za mtandaoni na za papo hapo kwenye skrini moja ya jikoni. Jaribu bila malipo, bila kadi.",
       "linkText": "Jinsi ya kupokea oda za mapema mtandaoni kwa food truck yako"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Majaribio yako ya HatchGrab yatafutwa tarehe {date}",
+    "heading": "Majaribio yako yatafutwa tarehe {date}",
+    "body": "Menyu yako tayari imewekwa katika majaribio. Anza bila malipo ili uihifadhi na uanze kupokea oda.",
+    "button": "Anza bila malipo, hifadhi menyu yangu",
+    "noCard": "Hakuna kadi inayohitajika.",
+    "openDemo": "Au fungua majaribio yako",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Uko {country}?",
+    "link": "Tazama bei za ndani →",
+    "close": "Funga"
   }
 }

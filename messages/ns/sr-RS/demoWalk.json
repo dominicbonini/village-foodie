@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Počnite besplatno} one {Počnite besplatno – # mesec besplatno} few {Počnite besplatno – # meseca besplatno} other {Počnite besplatno – # meseci besplatno}}",
   "emailLink": "Pošaljite mi link e-poštom",
   "linkSent": "Poslato",
-  "waitingFirst": "Čeka se vaša prva porudžbina"
+  "waitingFirst": "Čeka se vaša prva porudžbina",
+  "pricesBlank": "Nismo mogli da utvrdimo valutu vašeg menija, pa su cene u ovom demu prazne."
 }

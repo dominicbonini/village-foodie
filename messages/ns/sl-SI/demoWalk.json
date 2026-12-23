@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Začnite brezplačno} one {Začnite brezplačno – # mesec brezplačno} two {Začnite brezplačno – # meseca brezplačno} few {Začnite brezplačno – # mesece brezplačno} other {Začnite brezplačno – # mesecev brezplačno}}",
   "emailLink": "Pošljite mi povezavo po e-pošti",
   "linkSent": "Poslano",
-  "waitingFirst": "Čakanje na vaše prvo naročilo"
+  "waitingFirst": "Čakanje na vaše prvo naročilo",
+  "pricesBlank": "Valute vašega jedilnika nismo mogli ugotoviti, zato so cene v tej predstavitvi prazne."
 }

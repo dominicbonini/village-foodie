@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Empezar gratis} one {Empezar gratis – # mes gratis} many {Empezar gratis – # de meses gratis} other {Empezar gratis – # meses gratis}}",
   "emailLink": "Enviarme el enlace por correo",
   "linkSent": "Enviado",
-  "waitingFirst": "Esperando tu primer pedido"
+  "waitingFirst": "Esperando tu primer pedido",
+  "pricesBlank": "No hemos podido saber la moneda de tu carta, así que los precios aparecen vacíos en esta demo."
 }

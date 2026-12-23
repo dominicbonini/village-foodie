@@ -110,7 +110,17 @@
     "modeLabel": "Kā pievienot ēdienkarti",
     "dragHere": "vai ievelciet to šeit",
     "pastePlaceholder": "Ielīmējiet ēdienkarti šeit — ēdienus un cenas",
-    "privacy": "Privātuma politika"
+    "privacy": "Privātuma politika",
+    "emailAsk": "Kur nosūtīt saiti uz jūsu demo versiju?",
+    "emailOptional": "(neobligāti)",
+    "emailHint": "Atgriezieties savā demo versijā jebkurā laikā.",
+    "building": "Veidojam jūsu demo versiju…",
+    "emailFinePrint": "Mēs nosūtīsim saiti uz jūsu demo versiju e-pastā un atgādināsim pirms tās dzēšanas.",
+    "readyTitle": "Jūsu demo versija ir gatava",
+    "readyItems": "{count, plural, zero {# pozīcijas pievienotas} one {# pozīcija pievienota} other {# pozīcijas pievienotas}}",
+    "readySee": "Apskatiet savu pasūtīšanas lapu un virtuves ekrānu.",
+    "openDemo": "Atvērt manu demo →",
+    "noSignup": "Bez reģistrācijas"
   },
   "more": {
     "eyebrow": "Viss pārējais, kas vajadzīgs",

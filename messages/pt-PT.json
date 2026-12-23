@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Começar grátis} one {Começar grátis – # mês grátis} many {Começar grátis – # de meses grátis} other {Começar grátis – # meses grátis}}",
     "emailLink": "Enviar-me o link por email",
     "linkSent": "Enviado",
-    "waitingFirst": "À espera da sua primeira encomenda"
+    "waitingFirst": "À espera da sua primeira encomenda",
+    "pricesBlank": "Não conseguimos identificar a moeda da sua ementa, por isso os preços estão em branco nesta demonstração."
   },
   "errorPage": {
     "notFoundTitle": "Página não encontrada",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Como adicionar a sua ementa",
       "dragHere": "ou arraste-a para aqui",
       "pastePlaceholder": "Cole aqui a sua ementa — pratos e preços",
-      "privacy": "Política de privacidade"
+      "privacy": "Política de privacidade",
+      "emailAsk": "Para onde devemos enviar o link da sua demonstração?",
+      "emailOptional": "(opcional)",
+      "emailHint": "Volte à sua demonstração sempre que quiser.",
+      "building": "A criar a sua demonstração…",
+      "emailFinePrint": "Vamos enviar-lhe o link da sua demonstração por email e lembrá-lo antes de ser eliminada.",
+      "readyTitle": "A sua demonstração está pronta",
+      "readyItems": "{count, plural, one {# artigo adicionado} other {# artigos adicionados}}",
+      "readySee": "Veja a sua página de encomendas e o ecrã da cozinha.",
+      "openDemo": "Abrir a demonstração →",
+      "noSignup": "Sem registo"
     },
     "more": {
       "eyebrow": "Tudo o mais de que precisa",
@@ -8461,5 +8472,20 @@
       "closing": "A HatchGrab junta encomendas antecipadas online e gestão da cozinha num só sistema feito para food trucks e restauração móvel. Os clientes escolhem quando levantar, e a sua equipa vê as encomendas online e ao balcão num só ecrã de cozinha. Experimente grátis, sem cartão.",
       "linkText": "Como receber encomendas antecipadas online no seu food truck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "A sua demonstração HatchGrab será eliminada a {date}",
+    "heading": "A sua demonstração será eliminada a {date}",
+    "body": "A sua ementa já está configurada na demonstração. Comece grátis para a manter e começar a receber encomendas.",
+    "button": "Começar grátis e manter a minha ementa",
+    "noCard": "Não precisa de cartão.",
+    "openDemo": "Ou abra a sua demonstração",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "O seu país: {country}?",
+    "link": "Ver preços locais →",
+    "close": "Fechar"
   }
 }

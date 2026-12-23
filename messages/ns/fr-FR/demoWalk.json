@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Essai gratuit} one {Essai gratuit – # mois offert} many {Essai gratuit – # de mois offerts} other {Essai gratuit – # mois offerts}}",
   "emailLink": "M’envoyer le lien par e-mail",
   "linkSent": "Envoyé",
-  "waitingFirst": "En attente de votre première commande"
+  "waitingFirst": "En attente de votre première commande",
+  "pricesBlank": "Nous n’avons pas pu déterminer la devise de votre carte : les prix sont donc vides dans cette démo."
 }

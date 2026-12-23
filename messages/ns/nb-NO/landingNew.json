@@ -110,7 +110,17 @@
     "modeLabel": "Slik legger du til menyen",
     "dragHere": "eller dra den hit",
     "pastePlaceholder": "Lim inn menyen her — retter og priser",
-    "privacy": "Personvernerklæring"
+    "privacy": "Personvernerklæring",
+    "emailAsk": "Hvor skal vi sende lenken til demoen din?",
+    "emailOptional": "(valgfritt)",
+    "emailHint": "Kom tilbake til demoen din når du vil.",
+    "building": "Lager demoen din…",
+    "emailFinePrint": "Vi sender deg lenken til demoen på e-post og minner deg på det før den slettes.",
+    "readyTitle": "Demoen din er klar",
+    "readyItems": "{count, plural, one {# vare lagt til} other {# varer lagt til}}",
+    "readySee": "Se bestillingssiden og kjøkkenskjermen din.",
+    "openDemo": "Åpne demoen min →",
+    "noSignup": "Uten registrering"
   },
   "more": {
     "eyebrow": "Alt annet du trenger",

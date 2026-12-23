@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Počni besplatno} one {Počni besplatno – # mjesec besplatno} few {Počni besplatno – # mjeseca besplatno} other {Počni besplatno – # mjeseci besplatno}}",
     "emailLink": "Pošalji mi link e-mailom",
     "linkSent": "Poslano",
-    "waitingFirst": "Čeka se vaša prva narudžba"
+    "waitingFirst": "Čeka se vaša prva narudžba",
+    "pricesBlank": "Nismo mogli utvrditi valutu vašeg menija, pa su cijene u ovoj demo verziji prazne."
   },
   "errorPage": {
     "notFoundTitle": "Stranica nije pronađena",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Kako dodati meni",
       "dragHere": "ili ga prevucite ovdje",
       "pastePlaceholder": "Ovdje zalijepite svoj meni — jela i cijene",
-      "privacy": "Politika privatnosti"
+      "privacy": "Politika privatnosti",
+      "emailAsk": "Gdje da vam pošaljemo link na demo verziju?",
+      "emailOptional": "(neobavezno)",
+      "emailHint": "Vratite se svojoj demo verziji kad god želite.",
+      "building": "Pravimo vašu demo verziju…",
+      "emailFinePrint": "Poslat ćemo vam link na demo verziju e-mailom i podsjetiti vas prije nego što je izbrišemo.",
+      "readyTitle": "Vaša demo verzija je spremna",
+      "readyItems": "{count, plural, one {# artikal je dodan} few {# artikla su dodana} other {# artikala je dodano}}",
+      "readySee": "Pogledajte svoju stranicu za narudžbe i kuhinjski ekran.",
+      "openDemo": "Otvori moju demo verziju →",
+      "noSignup": "Bez registracije"
     },
     "more": {
       "eyebrow": "Sve ostalo što vam treba",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab objedinjuje online narudžbe unaprijed i upravljanje kuhinjom u jednom sistemu napravljenom za food truckove i mobilne ugostitelje. Kupci biraju kada će preuzeti narudžbu, a vaš tim vidi online narudžbe i narudžbe na licu mjesta na jednom kuhinjskom ekranu. Isprobajte besplatno, bez kartice.",
       "linkText": "Kako primati online narudžbe unaprijed za svoj food truck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Vaša HatchGrab demo verzija bit će izbrisana {date}",
+    "heading": "Vaša demo verzija bit će izbrisana {date}",
+    "body": "Vaš meni je već postavljen u demo verziji. Počnite besplatno da ga zadržite i počnete primati narudžbe.",
+    "button": "Počnite besplatno i zadržite meni",
+    "noCard": "Kartica nije potrebna.",
+    "openDemo": "Ili otvorite svoju demo verziju",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Vaša zemlja: {country}?",
+    "link": "Pogledajte lokalne cijene →",
+    "close": "Zatvori"
   }
 }

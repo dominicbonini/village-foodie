@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Sākt bez maksas} zero {Sākt bez maksas – # mēneši bez maksas} one {Sākt bez maksas – # mēnesis bez maksas} other {Sākt bez maksas – # mēneši bez maksas}}",
   "emailLink": "Nosūtīt saiti uz e-pastu",
   "linkSent": "Nosūtīts",
-  "waitingFirst": "Gaida jūsu pirmo pasūtījumu"
+  "waitingFirst": "Gaida jūsu pirmo pasūtījumu",
+  "pricesBlank": "Mēs nevarējām noteikt jūsu ēdienkartes valūtu, tāpēc cenas šajā demo versijā ir tukšas."
 }

@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {무료로 시작하기} one {무료로 시작하기 – #개월 무료} other {무료로 시작하기 – #개월 무료}}",
     "emailLink": "링크를 이메일로 받기",
     "linkSent": "전송 완료",
-    "waitingFirst": "첫 주문을 기다리는 중"
+    "waitingFirst": "첫 주문을 기다리는 중",
+    "pricesBlank": "메뉴의 통화를 확인할 수 없어 이 데모에서는 가격이 비어 있습니다."
   },
   "errorPage": {
     "notFoundTitle": "페이지를 찾을 수 없습니다",
@@ -7862,7 +7863,17 @@
       "modeLabel": "메뉴 추가 방법",
       "dragHere": "또는 여기로 끌어다 놓기",
       "pastePlaceholder": "메뉴를 여기에 붙여 넣으세요 — 메뉴 이름과 가격",
-      "privacy": "개인정보 처리방침"
+      "privacy": "개인정보 처리방침",
+      "emailAsk": "데모 링크를 어디로 보내드릴까요?",
+      "emailOptional": "(선택)",
+      "emailHint": "언제든지 데모로 돌아올 수 있습니다.",
+      "building": "데모를 만드는 중…",
+      "emailFinePrint": "데모 링크를 이메일로 보내드리고, 삭제되기 전에 알려드립니다.",
+      "readyTitle": "데모가 준비되었습니다",
+      "readyItems": "{count, plural, other {#개 항목 추가됨}}",
+      "readySee": "주문 페이지와 주방 디스플레이를 확인하세요.",
+      "openDemo": "내 데모 열기 →",
+      "noSignup": "가입 필요 없음"
     },
     "more": {
       "eyebrow": "그 밖에 필요한 모든 것",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab은 온라인 미리 주문과 주방 관리를 하나로 묶은, 푸드트럭과 출장 케이터링을 위한 시스템입니다. 손님은 받아 갈 시간을 고르고, 직원은 온라인 주문과 현장 주문을 한 주방 화면에서 봅니다. 카드 등록 없이 무료로 체험해 보세요.",
       "linkText": "푸드트럭에서 온라인 미리 주문을 받는 방법"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "HatchGrab 데모가 {date}에 삭제됩니다",
+    "heading": "데모가 {date}에 삭제됩니다",
+    "body": "메뉴는 이미 데모에 설정되어 있습니다. 무료로 시작하면 메뉴를 그대로 유지하고 주문을 받을 수 있습니다.",
+    "button": "무료로 시작하고 메뉴 유지하기",
+    "noCard": "카드 정보가 필요 없습니다.",
+    "openDemo": "또는 데모 열기",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "{country}에 계신가요?",
+    "link": "현지 요금 보기 →",
+    "close": "닫기"
   }
 }

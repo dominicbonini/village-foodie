@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Comença gratis} one {Comença gratis – # mes gratis} other {Comença gratis – # mesos gratis}}",
     "emailLink": "Envia’m l’enllaç per correu",
     "linkSent": "Enviat",
-    "waitingFirst": "Esperant la teva primera comanda"
+    "waitingFirst": "Esperant la teva primera comanda",
+    "pricesBlank": "No hem pogut saber la moneda de la teva carta, així que els preus surten buits en aquesta demostració."
   },
   "errorPage": {
     "notFoundTitle": "No s’ha trobat la pàgina",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Com vols afegir la carta",
       "dragHere": "o arrossega-la aquí",
       "pastePlaceholder": "Enganxa aquí la teva carta: plats i preus",
-      "privacy": "Política de privadesa"
+      "privacy": "Política de privadesa",
+      "emailAsk": "On t’enviem l’enllaç de la teva demostració?",
+      "emailOptional": "(opcional)",
+      "emailHint": "Torna a la teva demostració quan vulguis.",
+      "building": "Creant la teva demostració…",
+      "emailFinePrint": "T’enviarem l’enllaç de la demostració per correu i t’avisarem abans d’eliminar-la.",
+      "readyTitle": "La teva demostració està a punt",
+      "readyItems": "{count, plural, one {# producte afegit} other {# productes afegits}}",
+      "readySee": "Mira la teva pàgina de comandes i la pantalla de cuina.",
+      "openDemo": "Obre la meva demostració →",
+      "noSignup": "Sense registre"
     },
     "more": {
       "eyebrow": "Tota la resta que necessites",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab combina les comandes anticipades en línia i la gestió de la cuina en un sol sistema pensat per a food trucks i càterings mòbils. Els clients trien quan recullen la comanda, i el teu equip veu les comandes en línia i les presencials en una sola pantalla de cuina. Prova-ho gratis, no cal targeta.",
       "linkText": "Com acceptar comandes anticipades en línia al teu food truck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "La teva demostració de HatchGrab s’eliminarà el {date}",
+    "heading": "La teva demostració s’eliminarà el {date}",
+    "body": "La teva carta ja està configurada a la demostració. Comença gratis per conservar-la i començar a rebre comandes.",
+    "button": "Començar gratis i conservar la carta",
+    "noCard": "No cal targeta.",
+    "openDemo": "O obre la teva demostració",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "El teu país: {country}?",
+    "link": "Mira els preus locals →",
+    "close": "Tanca"
   }
 }

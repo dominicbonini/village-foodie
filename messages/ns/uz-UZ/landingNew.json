@@ -110,7 +110,17 @@
     "modeLabel": "Menyuni qanday qoʻshish",
     "dragHere": "yoki shu yerga sudrang",
     "pastePlaceholder": "Menyuingizni shu yerga joylang — taomlar va narxlar",
-    "privacy": "Maxfiylik siyosati"
+    "privacy": "Maxfiylik siyosati",
+    "emailAsk": "Demo havolasini qayerga yuboraylik?",
+    "emailOptional": "(ixtiyoriy)",
+    "emailHint": "Demongizga istalgan vaqtda qayting.",
+    "building": "Demongiz yaratilmoqda…",
+    "emailFinePrint": "Demo havolasini e-pochtangizga yuboramiz va u oʻchirilishidan oldin eslatamiz.",
+    "readyTitle": "Demongiz tayyor",
+    "readyItems": "{count, plural, one {# ta mahsulot qoʻshildi} other {# ta mahsulot qoʻshildi}}",
+    "readySee": "Buyurtma sahifangiz va oshxona ekranini koʻring.",
+    "openDemo": "Demoni ochish →",
+    "noSignup": "Roʻyxatdan oʻtish shart emas"
   },
   "more": {
     "eyebrow": "Kerakli boshqa hamma narsa",

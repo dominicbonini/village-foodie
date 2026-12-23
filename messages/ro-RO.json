@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Start gratuit} one {Start gratuit – # lună gratuită} few {Start gratuit – # luni gratuite} other {Start gratuit – # de luni gratuite}}",
     "emailLink": "Trimiteți-mi linkul pe e-mail",
     "linkSent": "Trimis",
-    "waitingFirst": "În așteptarea primei comenzi"
+    "waitingFirst": "În așteptarea primei comenzi",
+    "pricesBlank": "Nu am putut identifica moneda meniului dumneavoastră, așa că prețurile sunt goale în acest demo."
   },
   "errorPage": {
     "notFoundTitle": "Pagina nu a fost găsită",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Cum adăugați meniul",
       "dragHere": "sau trageți-l aici",
       "pastePlaceholder": "Lipiți meniul aici — preparate și prețuri",
-      "privacy": "Politica de confidențialitate"
+      "privacy": "Politica de confidențialitate",
+      "emailAsk": "Unde să vă trimitem linkul către demo?",
+      "emailOptional": "(opțional)",
+      "emailHint": "Reveniți la demo oricând doriți.",
+      "building": "Se creează demo-ul…",
+      "emailFinePrint": "Vă trimitem linkul către demo pe e-mail și vă reamintim înainte să fie șters.",
+      "readyTitle": "Demo-ul este gata",
+      "readyItems": "{count, plural, one {# produs adăugat} few {# produse adăugate} other {# de produse adăugate}}",
+      "readySee": "Vedeți pagina de comenzi și ecranul de bucătărie.",
+      "openDemo": "Deschideți demo-ul →",
+      "noSignup": "Fără înregistrare"
     },
     "more": {
       "eyebrow": "Tot ce vă mai trebuie",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab reunește precomenzile online și gestionarea bucătăriei într-un singur sistem creat pentru food truck-uri și afacerile de food mobil. Clienții aleg când ridică mâncarea, iar echipa dumneavoastră vede comenzile online și pe cele de la fața locului pe un singur ecran de bucătărie. Încercați gratuit, fără card.",
       "linkText": "Cum să primiți precomenzi online pentru food truck-ul dumneavoastră"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Demo-ul HatchGrab va fi șters pe {date}",
+    "heading": "Demo-ul va fi șters pe {date}",
+    "body": "Meniul este deja configurat în demo. Începeți gratuit ca să-l păstrați și să începeți să primiți comenzi.",
+    "button": "Începeți gratuit și păstrați meniul",
+    "noCard": "Nu este nevoie de card.",
+    "openDemo": "Sau deschideți demo-ul",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Țara dumneavoastră: {country}?",
+    "link": "Vedeți prețurile locale →",
+    "close": "Închideți"
   }
 }

@@ -110,7 +110,17 @@
     "modeLabel": "Hoe je je menukaart toevoegt",
     "dragHere": "of sleep hem hierheen",
     "pastePlaceholder": "Plak je menukaart hier — gerechten en prijzen",
-    "privacy": "Privacybeleid"
+    "privacy": "Privacybeleid",
+    "emailAsk": "Waar sturen we de link naar je demo heen?",
+    "emailOptional": "(optioneel)",
+    "emailHint": "Kom terug naar je demo wanneer je wilt.",
+    "building": "Je demo wordt gemaakt…",
+    "emailFinePrint": "We mailen je de link naar je demo en sturen een herinnering voordat hij wordt verwijderd.",
+    "readyTitle": "Je demo staat klaar",
+    "readyItems": "{count, plural, one {# item toegevoegd} other {# items toegevoegd}}",
+    "readySee": "Bekijk je bestelpagina en je keukenscherm.",
+    "openDemo": "Mijn demo openen →",
+    "noSignup": "Geen account nodig"
   },
   "more": {
     "eyebrow": "Alles wat je verder nodig hebt",

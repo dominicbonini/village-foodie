@@ -1,0 +1,10 @@
+{
+  "subject": "Vaš HatchGrab demo bit će izbrisan {date}",
+  "heading": "Vaš demo bit će izbrisan {date}",
+  "body": "Vaš jelovnik već je postavljen u demu. Počnite gratis kako biste ga zadržali i počeli primati narudžbe.",
+  "button": "Počnite gratis i zadržite jelovnik",
+  "noCard": "Kartica nije potrebna.",
+  "openDemo": "Ili otvorite svoj demo",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

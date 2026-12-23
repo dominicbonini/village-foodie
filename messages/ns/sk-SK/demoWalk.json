@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Začať zadarmo} one {Začať zadarmo – # mesiac zadarmo} few {Začať zadarmo – # mesiace zadarmo} many {Začať zadarmo – # mesiaca zadarmo} other {Začať zadarmo – # mesiacov zadarmo}}",
   "emailLink": "Poslať odkaz e-mailom",
   "linkSent": "Odoslané",
-  "waitingFirst": "Čaká sa na vašu prvú objednávku"
+  "waitingFirst": "Čaká sa na vašu prvú objednávku",
+  "pricesBlank": "Nepodarilo sa nám zistiť menu vášho jedálneho lístka, preto sú ceny v tejto ukážke prázdne."
 }

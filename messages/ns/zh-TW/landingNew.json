@@ -110,7 +110,17 @@
     "modeLabel": "新增菜單的方式",
     "dragHere": "或拖曳到這裡",
     "pastePlaceholder": "在這裡貼上你的菜單：品項和價格",
-    "privacy": "隱私權政策"
+    "privacy": "隱私權政策",
+    "emailAsk": "示範版連結要寄到哪裡？",
+    "emailOptional": "（選填）",
+    "emailHint": "隨時都能回到你的示範版。",
+    "building": "正在建立你的示範版…",
+    "emailFinePrint": "我們會用電子郵件寄出示範版連結，並在刪除前提醒你。",
+    "readyTitle": "你的示範版準備好了",
+    "readyItems": "{count, plural, other {已加入 # 個品項}}",
+    "readySee": "看看你的點餐頁面和廚房顯示系統。",
+    "openDemo": "開啟我的示範版 →",
+    "noSignup": "不用註冊"
   },
   "more": {
     "eyebrow": "其他你需要的，一應俱全",

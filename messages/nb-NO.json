@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Start gratis} one {Start gratis – # måned gratis} other {Start gratis – # måneder gratis}}",
     "emailLink": "Send meg lenken på e-post",
     "linkSent": "Sendt",
-    "waitingFirst": "Venter på den første bestillingen din"
+    "waitingFirst": "Venter på den første bestillingen din",
+    "pricesBlank": "Vi klarte ikke å finne ut hvilken valuta menyen din har, så prisene er tomme i denne demoen."
   },
   "errorPage": {
     "notFoundTitle": "Fant ikke siden",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Slik legger du til menyen",
       "dragHere": "eller dra den hit",
       "pastePlaceholder": "Lim inn menyen her — retter og priser",
-      "privacy": "Personvernerklæring"
+      "privacy": "Personvernerklæring",
+      "emailAsk": "Hvor skal vi sende lenken til demoen din?",
+      "emailOptional": "(valgfritt)",
+      "emailHint": "Kom tilbake til demoen din når du vil.",
+      "building": "Lager demoen din…",
+      "emailFinePrint": "Vi sender deg lenken til demoen på e-post og minner deg på det før den slettes.",
+      "readyTitle": "Demoen din er klar",
+      "readyItems": "{count, plural, one {# vare lagt til} other {# varer lagt til}}",
+      "readySee": "Se bestillingssiden og kjøkkenskjermen din.",
+      "openDemo": "Åpne demoen min →",
+      "noSignup": "Uten registrering"
     },
     "more": {
       "eyebrow": "Alt annet du trenger",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab samler forhåndsbestilling på nett og kjøkkenstyring i ett system laget for matbiler og mobile cateringfirmaer. Kundene velger når de vil hente, og teamet ser nettbestillinger og bestillinger ved bilen på én kjøkkenskjerm. Prøv gratis, ikke behov for kort.",
       "linkText": "Slik tar du imot forhåndsbestillinger på nett til matbilen din"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "HatchGrab-demoen din slettes {date}",
+    "heading": "Demoen din slettes {date}",
+    "body": "Menyen din er allerede satt opp i demoen. Start gratis for å beholde den og begynne å ta imot bestillinger.",
+    "button": "Start gratis og behold menyen min",
+    "noCard": "Du trenger ikke kort.",
+    "openDemo": "Eller åpne demoen din",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "I {country}?",
+    "link": "Se lokale priser →",
+    "close": "Lukk"
   }
 }

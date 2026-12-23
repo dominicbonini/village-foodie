@@ -110,7 +110,17 @@
     "modeLabel": "Kako dodati jedilnik",
     "dragHere": "ali ga povlecite sem",
     "pastePlaceholder": "Sem prilepite jedilnik — jedi in cene",
-    "privacy": "Pravilnik o zasebnosti"
+    "privacy": "Pravilnik o zasebnosti",
+    "emailAsk": "Kam naj vam pošljemo povezavo do predstavitve?",
+    "emailOptional": "(neobvezno)",
+    "emailHint": "K predstavitvi se lahko vrnete kadar koli.",
+    "building": "Pripravljamo vašo predstavitev…",
+    "emailFinePrint": "Povezavo do predstavitve vam pošljemo po e-pošti in vas opomnimo, preden jo izbrišemo.",
+    "readyTitle": "Vaša predstavitev je nared",
+    "readyItems": "{count, plural, one {# artikel dodan} two {# artikla dodana} few {# artikli dodani} other {# artiklov dodanih}}",
+    "readySee": "Oglejte si svojo stran za naročanje in kuhinjski zaslon.",
+    "openDemo": "Odpri predstavitev →",
+    "noSignup": "Brez registracije"
   },
   "more": {
     "eyebrow": "Vse drugo, kar potrebujete",

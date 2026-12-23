@@ -110,7 +110,17 @@
     "modeLabel": "Cómo añadir tu carta",
     "dragHere": "o arrástrala aquí",
     "pastePlaceholder": "Pega aquí tu carta: platos y precios",
-    "privacy": "Política de privacidad"
+    "privacy": "Política de privacidad",
+    "emailAsk": "¿A dónde te enviamos el enlace de tu demo?",
+    "emailOptional": "(opcional)",
+    "emailHint": "Podrás volver a tu demo cuando quieras.",
+    "building": "Creando tu demo…",
+    "emailFinePrint": "Te enviaremos el enlace de tu demo por correo y te avisaremos antes de borrarla.",
+    "readyTitle": "Tu demo está lista",
+    "readyItems": "{count, plural, one {# producto añadido} other {# productos añadidos}}",
+    "readySee": "Mira tu página de pedidos y tu pantalla de cocina.",
+    "openDemo": "Abrir mi demo →",
+    "noSignup": "Sin registro"
   },
   "more": {
     "eyebrow": "Todo lo demás que necesitas",

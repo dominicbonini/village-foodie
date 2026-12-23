@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Comença gratis} one {Comença gratis – # mes gratis} other {Comença gratis – # mesos gratis}}",
   "emailLink": "Envia’m l’enllaç per correu",
   "linkSent": "Enviat",
-  "waitingFirst": "Esperant la teva primera comanda"
+  "waitingFirst": "Esperant la teva primera comanda",
+  "pricesBlank": "No hem pogut saber la moneda de la teva carta, així que els preus surten buits en aquesta demostració."
 }

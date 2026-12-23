@@ -110,7 +110,17 @@
     "modeLabel": "メニューの追加方法",
     "dragHere": "またはここにドラッグ",
     "pastePlaceholder": "ここにメニューを貼り付けてください（料理名と価格）",
-    "privacy": "プライバシーポリシー"
+    "privacy": "プライバシーポリシー",
+    "emailAsk": "デモのリンクをどこに送りますか？",
+    "emailOptional": "（任意）",
+    "emailHint": "いつでもデモに戻れます。",
+    "building": "デモを作成しています…",
+    "emailFinePrint": "デモのリンクをメールでお送りし、削除前にもお知らせします。",
+    "readyTitle": "デモの準備ができました",
+    "readyItems": "{count, plural, other {#件の商品を追加しました}}",
+    "readySee": "注文ページとキッチンディスプレイをご覧ください。",
+    "openDemo": "デモを開く →",
+    "noSignup": "登録不要"
   },
   "more": {
     "eyebrow": "ほかに必要な機能もすべて",

@@ -159,6 +159,7 @@
  "demoUpload.steps.reading": "Reading your menu…",
  "demoUpload.templateSteps.menu": "Setting up the menu…",
  "demoWalk.backToMenu": "Back to the menu",
+ "demoWalk.pricesBlank": "We could not identify your menu’s currency, so the prices are blank in this demo.",
  "demoWalk.bandTitle": "That’s HatchGrab. Your menu is already set up.",
  "demoWalk.goneBody": "Demos are deleted after a day. You can build a new one from your menu in under a minute.",
  "designEditor.effects.bandDaysOffHint": "Used instead of the band above on a day with no trading.",
@@ -575,5 +576,7 @@
  "delivery.settings.turnOff": "Turn off",
  "delivery.settings.eventOn": "On at this event",
  "delivery.settings.eventOff": "Off at this event",
- "delivery.settings.eventOffPickup": "Off at this event. Pickup stays open."
+ "delivery.settings.eventOffPickup": "Off at this event. Pickup stays open.",
+ "demoExpiryReminder.body": "Your menu is already set up in the demo. Start free to keep it and start receiving orders.",
+ "demoExpiryReminder.button": "Start free and keep my menu"
 }

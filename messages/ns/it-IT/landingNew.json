@@ -110,7 +110,17 @@
     "modeLabel": "Come aggiungere il tuo menu",
     "dragHere": "oppure trascinalo qui",
     "pastePlaceholder": "Incolla qui il tuo menu — piatti e prezzi",
-    "privacy": "Informativa sulla privacy"
+    "privacy": "Informativa sulla privacy",
+    "emailAsk": "Dove ti inviamo il link della tua demo?",
+    "emailOptional": "(facoltativo)",
+    "emailHint": "Torna alla tua demo quando vuoi.",
+    "building": "Stiamo creando la tua demo…",
+    "emailFinePrint": "Ti invieremo via email il link della tua demo e un promemoria prima che venga eliminata.",
+    "readyTitle": "La tua demo è pronta",
+    "readyItems": "{count, plural, one {# prodotto aggiunto} other {# prodotti aggiunti}}",
+    "readySee": "Guarda la tua pagina degli ordini e il monitor cucina.",
+    "openDemo": "Apri la mia demo →",
+    "noSignup": "Senza registrazione"
   },
   "more": {
     "eyebrow": "Tutto il resto che ti serve",

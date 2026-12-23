@@ -1,0 +1,10 @@
+{
+  "subject": "你的 HatchGrab 示範將於 {date} 刪除",
+  "heading": "你的示範將於 {date} 刪除",
+  "body": "你的餐牌已在示範中設定好。免費開始即可保留餐牌，並開始接單。",
+  "button": "免費開始，保留我的餐牌",
+  "noCard": "無需信用卡。",
+  "openDemo": "或打開你的示範",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

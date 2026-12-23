@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Bepul boshlash} one {Bepul boshlash – # oy bepul} other {Bepul boshlash – # oy bepul}}",
     "emailLink": "Havolani e-pochtamga yuborish",
     "linkSent": "Yuborildi",
-    "waitingFirst": "Birinchi buyurtmangiz kutilmoqda"
+    "waitingFirst": "Birinchi buyurtmangiz kutilmoqda",
+    "pricesBlank": "Menyuingiz valyutasini aniqlay olmadik, shuning uchun bu demoda narxlar boʻsh."
   },
   "errorPage": {
     "notFoundTitle": "Sahifa topilmadi",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Menyuni qanday qoʻshish",
       "dragHere": "yoki shu yerga sudrang",
       "pastePlaceholder": "Menyuingizni shu yerga joylang — taomlar va narxlar",
-      "privacy": "Maxfiylik siyosati"
+      "privacy": "Maxfiylik siyosati",
+      "emailAsk": "Demo havolasini qayerga yuboraylik?",
+      "emailOptional": "(ixtiyoriy)",
+      "emailHint": "Demongizga istalgan vaqtda qayting.",
+      "building": "Demongiz yaratilmoqda…",
+      "emailFinePrint": "Demo havolasini e-pochtangizga yuboramiz va u oʻchirilishidan oldin eslatamiz.",
+      "readyTitle": "Demongiz tayyor",
+      "readyItems": "{count, plural, one {# ta mahsulot qoʻshildi} other {# ta mahsulot qoʻshildi}}",
+      "readySee": "Buyurtma sahifangiz va oshxona ekranini koʻring.",
+      "openDemo": "Demoni ochish →",
+      "noSignup": "Roʻyxatdan oʻtish shart emas"
     },
     "more": {
       "eyebrow": "Kerakli boshqa hamma narsa",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab onlayn oldindan buyurtmalar va oshxona boshqaruvini fudtraklar va koʻchma keytering uchun yaratilgan bitta tizimda birlashtiradi. Mijozlar qachon olib ketishni tanlaydi, jamoangiz esa onlayn va oyna oldidagi buyurtmalarni bitta oshxona ekranida koʻradi. Bepul sinab koʻring, karta kerak emas.",
       "linkText": "Fudtrakingizda onlayn oldindan buyurtmalarni qanday qabul qilish mumkin"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "HatchGrab demongiz {date} sanasida oʻchiriladi",
+    "heading": "Demongiz {date} sanasida oʻchiriladi",
+    "body": "Menyuingiz demoda allaqachon sozlangan. Uni saqlab qolish va buyurtmalar qabul qilishni boshlash uchun bepul boshlang.",
+    "button": "Bepul boshlash va menyuni saqlab qolish",
+    "noCard": "Karta talab qilinmaydi.",
+    "openDemo": "Yoki demongizni oching",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Mamlakatingiz: {country}?",
+    "link": "Mahalliy narxlarni koʻrish →",
+    "close": "Yopish"
   }
 }

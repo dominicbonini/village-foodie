@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Kezdje ingyen} one {Kezdje ingyen – # hónap ingyen} other {Kezdje ingyen – # hónap ingyen}}",
   "emailLink": "Link küldése e-mailben",
   "linkSent": "Elküldve",
-  "waitingFirst": "Várakozás az első rendelésére"
+  "waitingFirst": "Várakozás az első rendelésére",
+  "pricesBlank": "Nem tudtuk megállapítani az étlapja pénznemét, ezért ebben a demóban az árak üresek."
 }

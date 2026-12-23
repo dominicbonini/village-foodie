@@ -344,5 +344,8 @@
     "card": {
       "outsideArea": "ausserhalb des Gebiets"
     }
+  },
+  "locationBanner": {
+    "close": "Schliessen"
   }
 }

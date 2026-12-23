@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Byrja frítt} one {Byrja frítt – # frír mánuður} other {Byrja frítt – # fríir mánuðir}}",
   "emailLink": "Senda mér tengilinn í tölvupósti",
   "linkSent": "Sent",
-  "waitingFirst": "Bíður eftir fyrstu pöntuninni þinni"
+  "waitingFirst": "Bíður eftir fyrstu pöntuninni þinni",
+  "pricesBlank": "Við gátum ekki greint gjaldmiðil matseðilsins þíns, svo verðin eru auð í þessari kynningu."
 }

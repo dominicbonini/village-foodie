@@ -1,0 +1,10 @@
+{
+  "subject": "你的 HatchGrab 示範版將於 {date} 刪除",
+  "heading": "你的示範版將於 {date} 刪除",
+  "body": "你的菜單已經在示範版中設定好了。免費開始就能保留菜單，並開始接單。",
+  "button": "免費開始，保留我的菜單",
+  "noCard": "不需要信用卡。",
+  "openDemo": "或開啟你的示範版",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Gratis starten} one {Gratis starten – # Monat gratis} other {Gratis starten – # Monate gratis}}",
   "emailLink": "Link per E-Mail senden",
   "linkSent": "Gesendet",
-  "waitingFirst": "Warten auf Ihre erste Bestellung"
+  "waitingFirst": "Warten auf Ihre erste Bestellung",
+  "pricesBlank": "Wir konnten die Währung Ihrer Speisekarte nicht erkennen, deshalb sind die Preise in dieser Demo leer."
 }

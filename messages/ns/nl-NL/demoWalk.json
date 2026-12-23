@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Begin gratis} one {Begin gratis – # maand gratis} other {Begin gratis – # maanden gratis}}",
   "emailLink": "Mail mij de link",
   "linkSent": "Verstuurd",
-  "waitingFirst": "Wachten op je eerste bestelling"
+  "waitingFirst": "Wachten op je eerste bestelling",
+  "pricesBlank": "We konden de valuta van je menukaart niet bepalen, dus de prijzen zijn leeg in deze demo."
 }

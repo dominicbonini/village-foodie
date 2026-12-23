@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Alusta tasuta} one {Alusta tasuta – # kuu tasuta} other {Alusta tasuta – # kuud tasuta}}",
   "emailLink": "Saada link mulle e-postiga",
   "linkSent": "Saadetud",
-  "waitingFirst": "Ootame sinu esimest tellimust"
+  "waitingFirst": "Ootame sinu esimest tellimust",
+  "pricesBlank": "Me ei suutnud sinu menüü valuutat kindlaks teha, seega on hinnad selles demos tühjad."
 }

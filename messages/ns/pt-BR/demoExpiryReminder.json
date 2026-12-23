@@ -1,0 +1,10 @@
+{
+  "subject": "Sua demo da HatchGrab será excluída em {date}",
+  "heading": "Sua demo será excluída em {date}",
+  "body": "Seu cardápio já está configurado na sua demo. Comece grátis para mantê-lo e começar a receber pedidos.",
+  "button": "Começar grátis e manter meu cardápio",
+  "noCard": "Sem precisar de cartão.",
+  "openDemo": "Ou abra sua demo",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

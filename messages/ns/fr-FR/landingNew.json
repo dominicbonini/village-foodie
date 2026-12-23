@@ -110,7 +110,17 @@
     "modeLabel": "Comment ajouter votre carte",
     "dragHere": "ou glissez-la ici",
     "pastePlaceholder": "Collez votre carte ici — plats et prix",
-    "privacy": "Politique de confidentialité"
+    "privacy": "Politique de confidentialité",
+    "emailAsk": "Où devons-nous envoyer le lien de votre démo ?",
+    "emailOptional": "(facultatif)",
+    "emailHint": "Revenez à votre démo quand vous voulez.",
+    "building": "Création de votre démo…",
+    "emailFinePrint": "Nous vous enverrons le lien de votre démo par e-mail et un rappel avant sa suppression.",
+    "readyTitle": "Votre démo est prête",
+    "readyItems": "{count, plural, one {# article ajouté} other {# articles ajoutés}}",
+    "readySee": "Découvrez votre page de commande et votre écran cuisine.",
+    "openDemo": "Ouvrir ma démo →",
+    "noSignup": "Sans inscription"
   },
   "more": {
     "eyebrow": "Tout ce qu’il vous faut en plus",

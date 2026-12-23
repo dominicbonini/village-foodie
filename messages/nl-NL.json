@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Begin gratis} one {Begin gratis – # maand gratis} other {Begin gratis – # maanden gratis}}",
     "emailLink": "Mail mij de link",
     "linkSent": "Verstuurd",
-    "waitingFirst": "Wachten op je eerste bestelling"
+    "waitingFirst": "Wachten op je eerste bestelling",
+    "pricesBlank": "We konden de valuta van je menukaart niet bepalen, dus de prijzen zijn leeg in deze demo."
   },
   "errorPage": {
     "notFoundTitle": "Pagina niet gevonden",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Hoe je je menukaart toevoegt",
       "dragHere": "of sleep hem hierheen",
       "pastePlaceholder": "Plak je menukaart hier — gerechten en prijzen",
-      "privacy": "Privacybeleid"
+      "privacy": "Privacybeleid",
+      "emailAsk": "Waar sturen we de link naar je demo heen?",
+      "emailOptional": "(optioneel)",
+      "emailHint": "Kom terug naar je demo wanneer je wilt.",
+      "building": "Je demo wordt gemaakt…",
+      "emailFinePrint": "We mailen je de link naar je demo en sturen een herinnering voordat hij wordt verwijderd.",
+      "readyTitle": "Je demo staat klaar",
+      "readyItems": "{count, plural, one {# item toegevoegd} other {# items toegevoegd}}",
+      "readySee": "Bekijk je bestelpagina en je keukenscherm.",
+      "openDemo": "Mijn demo openen →",
+      "noSignup": "Geen account nodig"
     },
     "more": {
       "eyebrow": "Alles wat je verder nodig hebt",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab combineert online vooraf bestellen en keukenbeheer in één systeem, gemaakt voor foodtrucks en mobiele cateraars. Klanten kiezen wanneer ze afhalen, en je team ziet online bestellingen en bestellingen aan de truck op één keukenscherm. Probeer het gratis, zonder creditcard.",
       "linkText": "Zo neem je online voorbestellingen aan voor je foodtruck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Je HatchGrab-demo wordt verwijderd op {date}",
+    "heading": "Je demo wordt verwijderd op {date}",
+    "body": "Je menukaart staat al klaar in je demo. Begin gratis om hem te houden en bestellingen te ontvangen.",
+    "button": "Begin gratis en houd mijn menukaart",
+    "noCard": "Geen betaalkaart nodig.",
+    "openDemo": "Of open je demo",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Je land: {country}?",
+    "link": "Bekijk lokale prijzen →",
+    "close": "Sluiten"
   }
 }

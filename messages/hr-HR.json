@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Počnite gratis} one {Počnite gratis – # mjesec besplatno} few {Počnite gratis – # mjeseca besplatno} other {Počnite gratis – # mjeseci besplatno}}",
     "emailLink": "Pošaljite mi poveznicu e-poštom",
     "linkSent": "Poslano",
-    "waitingFirst": "Čeka se vaša prva narudžba"
+    "waitingFirst": "Čeka se vaša prva narudžba",
+    "pricesBlank": "Nismo mogli utvrditi valutu vašeg jelovnika pa su cijene u ovom demu prazne."
   },
   "errorPage": {
     "notFoundTitle": "Stranica nije pronađena",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Kako dodati jelovnik",
       "dragHere": "ili ga povucite ovamo",
       "pastePlaceholder": "Zalijepite jelovnik ovdje – jela i cijene",
-      "privacy": "Pravila privatnosti"
+      "privacy": "Pravila privatnosti",
+      "emailAsk": "Kamo da vam pošaljemo poveznicu na demo?",
+      "emailOptional": "(neobavezno)",
+      "emailHint": "Vratite se svom demu kad god želite.",
+      "building": "Izrađujemo vaš demo…",
+      "emailFinePrint": "Poveznicu na demo poslat ćemo vam e-poštom i podsjetiti vas prije nego što ga izbrišemo.",
+      "readyTitle": "Vaš demo je spreman",
+      "readyItems": "{count, plural, one {# artikl dodan} few {# artikla dodana} other {# artikala dodano}}",
+      "readySee": "Pogledajte svoju stranicu za narudžbe i kuhinjski zaslon.",
+      "openDemo": "Otvori moj demo →",
+      "noSignup": "Bez registracije"
     },
     "more": {
       "eyebrow": "Sve ostalo što vam treba",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab spaja online prednarudžbe i upravljanje kuhinjom u jednom sustavu izrađenom za food truckove i mobilni catering. Kupci biraju kada će preuzeti hranu, a vaš tim vidi online narudžbe i narudžbe na licu mjesta na jednom kuhinjskom zaslonu. Isprobajte besplatno, bez kartice.",
       "linkText": "Kako primati online prednarudžbe za vaš food truck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Vaš HatchGrab demo bit će izbrisan {date}",
+    "heading": "Vaš demo bit će izbrisan {date}",
+    "body": "Vaš jelovnik već je postavljen u demu. Počnite gratis kako biste ga zadržali i počeli primati narudžbe.",
+    "button": "Počnite gratis i zadržite jelovnik",
+    "noCard": "Kartica nije potrebna.",
+    "openDemo": "Ili otvorite svoj demo",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Vaša zemlja: {country}?",
+    "link": "Pogledajte lokalne cijene →",
+    "close": "Zatvori"
   }
 }

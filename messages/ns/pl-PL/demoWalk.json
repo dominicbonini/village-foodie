@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Zacznij gratis} one {Zacznij gratis – # miesiąc gratis} few {Zacznij gratis – # miesiące gratis} many {Zacznij gratis – # miesięcy gratis} other {Zacznij gratis – # miesiąca gratis}}",
   "emailLink": "Wyślij mi link e-mailem",
   "linkSent": "Wysłano",
-  "waitingFirst": "Oczekiwanie na pierwsze zamówienie"
+  "waitingFirst": "Oczekiwanie na pierwsze zamówienie",
+  "pricesBlank": "Nie udało się ustalić waluty twojego menu, więc ceny w tym demo są puste."
 }

@@ -110,7 +110,17 @@
     "modeLabel": "Miten lisäät ruokalistasi",
     "dragHere": "tai vedä se tähän",
     "pastePlaceholder": "Liitä ruokalistasi tähän — annokset ja hinnat",
-    "privacy": "Tietosuojaseloste"
+    "privacy": "Tietosuojaseloste",
+    "emailAsk": "Mihin lähetämme demosi linkin?",
+    "emailOptional": "(valinnainen)",
+    "emailHint": "Palaa demoosi milloin vain.",
+    "building": "Demoasi luodaan…",
+    "emailFinePrint": "Lähetämme demosi linkin sähköpostiisi ja muistutamme ennen kuin se poistetaan.",
+    "readyTitle": "Demosi on valmis",
+    "readyItems": "{count, plural, one {# tuote lisätty} other {# tuotetta lisätty}}",
+    "readySee": "Katso tilaussivusi ja keittiönäyttösi.",
+    "openDemo": "Avaa demoni →",
+    "noSignup": "Ei rekisteröitymistä"
   },
   "more": {
     "eyebrow": "Kaikki muu, mitä tarvitset",

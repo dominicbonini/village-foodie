@@ -110,7 +110,17 @@
     "modeLabel": "Jak dodać menu",
     "dragHere": "lub przeciągnij je tutaj",
     "pastePlaceholder": "Wklej tu swoje menu — dania i ceny",
-    "privacy": "Polityka prywatności"
+    "privacy": "Polityka prywatności",
+    "emailAsk": "Gdzie wysłać link do twojego demo?",
+    "emailOptional": "(opcjonalnie)",
+    "emailHint": "Wróć do swojego demo, kiedy chcesz.",
+    "building": "Tworzymy twoje demo…",
+    "emailFinePrint": "Wyślemy ci link do demo e-mailem i przypomnimy, zanim zostanie usunięte.",
+    "readyTitle": "Twoje demo jest gotowe",
+    "readyItems": "{count, plural, one {# pozycja dodana} few {# pozycje dodane} many {# pozycji dodanych} other {# pozycji dodanych}}",
+    "readySee": "Zobacz swoją stronę zamówień i ekran kuchenny.",
+    "openDemo": "Otwórz moje demo →",
+    "noSignup": "Bez rejestracji"
   },
   "more": {
     "eyebrow": "Wszystko inne, czego potrzebujesz",

@@ -110,7 +110,17 @@
     "modeLabel": "ሜኑዎን እንዴት እንደሚያክሉ",
     "dragHere": "ወይም ወደዚህ ይጎትቱት",
     "pastePlaceholder": "ሜኑዎን እዚህ ይለጥፉ — ምግቦችና ዋጋዎች",
-    "privacy": "የግላዊነት ፖሊሲ"
+    "privacy": "የግላዊነት ፖሊሲ",
+    "emailAsk": "የዲሞዎን ሊንክ ወዴት እንላክ?",
+    "emailOptional": "(አማራጭ)",
+    "emailHint": "በማንኛውም ጊዜ ወደ ዲሞዎ ይመለሱ።",
+    "building": "ዲሞዎን እየገነባን ነው…",
+    "emailFinePrint": "የዲሞዎን ሊንክ በኢሜይል እንልካለን፤ ከመሰረዙም በፊት እናስታውስዎታለን።",
+    "readyTitle": "ዲሞዎ ዝግጁ ነው",
+    "readyItems": "{count, plural, one {# ንጥል ተጨምሯል} other {# ንጥሎች ተጨምረዋል}}",
+    "readySee": "የትዕዛዝ ገጽዎን እና የኩሽና ማሳያውን ይመልከቱ።",
+    "openDemo": "ዲሞውን ይክፈቱ →",
+    "noSignup": "መመዝገብ አያስፈልግም"
   },
   "more": {
     "eyebrow": "የሚያስፈልግዎ ሌላው ሁሉ",

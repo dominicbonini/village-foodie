@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Start gratis} one {Start gratis – # måned gratis} other {Start gratis – # måneder gratis}}",
     "emailLink": "Send mig linket på e-mail",
     "linkSent": "Sendt",
-    "waitingFirst": "Venter på din første bestilling"
+    "waitingFirst": "Venter på din første bestilling",
+    "pricesBlank": "Vi kunne ikke se, hvilken valuta dit menukort har, så priserne er tomme i denne demo."
   },
   "errorPage": {
     "notFoundTitle": "Siden blev ikke fundet",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Sådan tilføjer du dit menukort",
       "dragHere": "eller træk det hertil",
       "pastePlaceholder": "Indsæt dit menukort her – retter og priser",
-      "privacy": "Privatlivspolitik"
+      "privacy": "Privatlivspolitik",
+      "emailAsk": "Hvor skal vi sende linket til din demo?",
+      "emailOptional": "(valgfrit)",
+      "emailHint": "Vend tilbage til din demo, når du vil.",
+      "building": "Din demo bliver lavet…",
+      "emailFinePrint": "Vi sender dig linket til din demo på e-mail og minder dig om det, før den slettes.",
+      "readyTitle": "Din demo er klar",
+      "readyItems": "{count, plural, one {# vare tilføjet} other {# varer tilføjet}}",
+      "readySee": "Se din bestillingsside og din køkkenskærm.",
+      "openDemo": "Åbn min demo →",
+      "noSignup": "Uden tilmelding"
     },
     "more": {
       "eyebrow": "Alt det andet, du har brug for",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab samler forudbestilling online og køkkenstyring i ét system, der er bygget til foodtrucks og mobile cateringfirmaer. Kunderne vælger, hvornår de vil hente, og holdet ser onlinebestillinger og bestillinger ved vognen på én køkkenskærm. Prøv gratis, intet betalingskort nødvendigt.",
       "linkText": "Sådan tager du imod forudbestillinger online til din foodtruck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Din HatchGrab-demo slettes den {date}",
+    "heading": "Din demo slettes den {date}",
+    "body": "Dit menukort er allerede sat op i din demo. Start gratis for at beholde det og begynde at modtage bestillinger.",
+    "button": "Start gratis og behold mit menukort",
+    "noCard": "Intet kort nødvendigt.",
+    "openDemo": "Eller åbn din demo",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "I {country}?",
+    "link": "Se lokale priser →",
+    "close": "Luk"
   }
 }

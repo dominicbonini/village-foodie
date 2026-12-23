@@ -1,0 +1,10 @@
+{
+  "subject": "Tu demo de HatchGrab se borrará el {date}",
+  "heading": "Tu demo se borrará el {date}",
+  "body": "Tu carta ya está configurada en tu demo. Empieza gratis para conservarla y empezar a recibir pedidos.",
+  "button": "Empezar gratis y conservar mi carta",
+  "noCard": "Sin tarjeta.",
+  "openDemo": "O abre tu demo",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

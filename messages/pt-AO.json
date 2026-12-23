@@ -1080,7 +1080,8 @@
     "deletionWeek": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com o menu que carregou, ao fim de 7 dias. Para manter o seu menu, toque em «Começar grátis» na demonstração antes de ser eliminada."
   },
   "demoWalk": {
-    "backToMenu": "Voltar ao menu"
+    "backToMenu": "Voltar ao menu",
+    "pricesBlank": "Não conseguimos identificar a moeda do seu menu, por isso os preços estão em branco nesta demonstração."
   },
   "paperwork": {
     "select": "Seleccionar {document}",
@@ -1144,5 +1145,9 @@
       "eventOff": "Desactivadas neste evento",
       "eventOffPickup": "Desactivadas neste evento. O levantamento continua aberto."
     }
+  },
+  "demoExpiryReminder": {
+    "body": "O seu menu já está configurado na demonstração. Comece grátis para o manter e começar a receber encomendas.",
+    "button": "Começar grátis e manter o meu menu"
   }
 }

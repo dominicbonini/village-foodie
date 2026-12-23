@@ -1,0 +1,10 @@
+{
+  "subject": "Ihre HatchGrab-Demo wird am {date} gelöscht",
+  "heading": "Ihre Demo wird am {date} gelöscht",
+  "body": "Ihre Speisekarte ist in Ihrer Demo schon eingerichtet. Starten Sie gratis, um sie zu behalten und Bestellungen anzunehmen.",
+  "button": "Gratis starten und Speisekarte behalten",
+  "noCard": "Keine Kreditkarte nötig.",
+  "openDemo": "Oder öffnen Sie Ihre Demo",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {無料で始める} other {無料で始める – #か月無料}}",
   "emailLink": "リンクをメールで送る",
   "linkSent": "送信しました",
-  "waitingFirst": "最初の注文を待っています"
+  "waitingFirst": "最初の注文を待っています",
+  "pricesBlank": "メニューの通貨を判別できなかったため、このデモでは価格が空欄になっています。"
 }

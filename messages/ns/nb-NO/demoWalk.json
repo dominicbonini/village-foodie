@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Start gratis} one {Start gratis – # måned gratis} other {Start gratis – # måneder gratis}}",
   "emailLink": "Send meg lenken på e-post",
   "linkSent": "Sendt",
-  "waitingFirst": "Venter på den første bestillingen din"
+  "waitingFirst": "Venter på den første bestillingen din",
+  "pricesBlank": "Vi klarte ikke å finne ut hvilken valuta menyen din har, så prisene er tomme i denne demoen."
 }

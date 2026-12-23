@@ -1,0 +1,10 @@
+{
+  "subject": "Vaša predstavitev HatchGrab bo izbrisana dne {date}",
+  "heading": "Vaša predstavitev bo izbrisana dne {date}",
+  "body": "Vaš jedilnik je v predstavitvi že nastavljen. Začnite brezplačno, da ga obdržite in začnete sprejemati naročila.",
+  "button": "Začnite brezplačno in obdržite jedilnik",
+  "noCard": "Kartica ni potrebna.",
+  "openDemo": "Ali odprite svojo predstavitev",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

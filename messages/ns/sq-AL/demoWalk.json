@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Fillo falas} one {Fillo falas – # muaj falas} other {Fillo falas – # muaj falas}}",
   "emailLink": "Ma dërgo lidhjen me email",
   "linkSent": "U dërgua",
-  "waitingFirst": "Në pritje të porosisë suaj të parë"
+  "waitingFirst": "Në pritje të porosisë suaj të parë",
+  "pricesBlank": "Nuk arritëm ta përcaktojmë monedhën e menusë suaj, ndaj çmimet në këtë demo janë bosh."
 }

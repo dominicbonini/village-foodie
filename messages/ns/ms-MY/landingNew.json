@@ -110,7 +110,17 @@
     "modeLabel": "Cara menambah menu anda",
     "dragHere": "atau seret ke sini",
     "pastePlaceholder": "Tampal menu anda di sini — hidangan dan harga",
-    "privacy": "Dasar privasi"
+    "privacy": "Dasar privasi",
+    "emailAsk": "Ke mana kami patut hantar pautan demo anda?",
+    "emailOptional": "(pilihan)",
+    "emailHint": "Kembali ke demo anda bila-bila masa.",
+    "building": "Sedang membina demo anda…",
+    "emailFinePrint": "Kami akan e-melkan pautan demo anda dan mengingatkan anda sebelum ia dipadam.",
+    "readyTitle": "Demo anda sudah sedia",
+    "readyItems": "{count, plural, other {# item ditambah}}",
+    "readySee": "Lihat halaman pesanan dan skrin dapur anda.",
+    "openDemo": "Buka demo saya →",
+    "noSignup": "Tidak perlu mendaftar"
   },
   "more": {
     "eyebrow": "Semua keperluan lain anda",

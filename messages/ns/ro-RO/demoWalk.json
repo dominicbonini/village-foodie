@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Start gratuit} one {Start gratuit – # lună gratuită} few {Start gratuit – # luni gratuite} other {Start gratuit – # de luni gratuite}}",
   "emailLink": "Trimiteți-mi linkul pe e-mail",
   "linkSent": "Trimis",
-  "waitingFirst": "În așteptarea primei comenzi"
+  "waitingFirst": "În așteptarea primei comenzi",
+  "pricesBlank": "Nu am putut identifica moneda meniului dumneavoastră, așa că prețurile sunt goale în acest demo."
 }

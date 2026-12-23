@@ -1,0 +1,10 @@
+{
+  "subject": "HatchGrab-kynningunni þinni verður eytt þann {date}",
+  "heading": "Kynningunni þinni verður eytt þann {date}",
+  "body": "Matseðillinn þinn er þegar tilbúinn í kynningunni. Byrjaðu frítt til að halda honum og byrja að taka við pöntunum.",
+  "button": "Byrja frítt og halda matseðlinum",
+  "noCard": "Ekkert greiðslukort þarf.",
+  "openDemo": "Eða opnaðu kynninguna þína",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

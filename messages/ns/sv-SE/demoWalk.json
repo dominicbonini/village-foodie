@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Börja gratis} one {Börja gratis – # månad gratis} other {Börja gratis – # månader gratis}}",
   "emailLink": "Mejla mig länken",
   "linkSent": "Skickat",
-  "waitingFirst": "Väntar på din första beställning"
+  "waitingFirst": "Väntar på din första beställning",
+  "pricesBlank": "Vi kunde inte avgöra vilken valuta din meny har, så priserna är tomma i den här demon."
 }

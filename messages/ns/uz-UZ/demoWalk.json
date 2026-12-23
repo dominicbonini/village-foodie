@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Bepul boshlash} one {Bepul boshlash – # oy bepul} other {Bepul boshlash – # oy bepul}}",
   "emailLink": "Havolani e-pochtamga yuborish",
   "linkSent": "Yuborildi",
-  "waitingFirst": "Birinchi buyurtmangiz kutilmoqda"
+  "waitingFirst": "Birinchi buyurtmangiz kutilmoqda",
+  "pricesBlank": "Menyuingiz valyutasini aniqlay olmadik, shuning uchun bu demoda narxlar boʻsh."
 }

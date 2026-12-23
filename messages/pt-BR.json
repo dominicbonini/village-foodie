@@ -7337,7 +7337,8 @@
     "startFreeMonths": "{months, plural, =0 {Começar grátis} one {Começar grátis – # mês grátis} other {Começar grátis – # meses grátis}}",
     "emailLink": "Me envie o link por e-mail",
     "linkSent": "Enviado",
-    "waitingFirst": "Aguardando seu primeiro pedido"
+    "waitingFirst": "Aguardando seu primeiro pedido",
+    "pricesBlank": "Não conseguimos identificar a moeda do seu cardápio, então os preços estão em branco nesta demo."
   },
   "planNames": {
     "payg": {
@@ -7862,7 +7863,17 @@
       "modeLabel": "Como adicionar seu cardápio",
       "dragHere": "ou arraste para cá",
       "pastePlaceholder": "Cole seu cardápio aqui — pratos e preços",
-      "privacy": "Política de privacidade"
+      "privacy": "Política de privacidade",
+      "emailAsk": "Para onde devemos enviar o link da sua demo?",
+      "emailOptional": "(opcional)",
+      "emailHint": "Volte para a sua demo quando quiser.",
+      "building": "Criando sua demo…",
+      "emailFinePrint": "Vamos enviar o link da sua demo por e-mail e avisar antes de ela ser excluída.",
+      "readyTitle": "Sua demo está pronta",
+      "readyItems": "{count, plural, one {# item adicionado} other {# itens adicionados}}",
+      "readySee": "Veja sua página de pedidos e a tela da cozinha.",
+      "openDemo": "Abrir minha demo →",
+      "noSignup": "Sem cadastro"
     },
     "more": {
       "eyebrow": "Tudo o mais que você precisa",
@@ -8461,5 +8472,20 @@
       "closing": "O HatchGrab reúne pedidos antecipados online e a gestão da cozinha num só sistema feito para food trucks e buffets itinerantes. Os clientes escolhem quando retirar, e a sua equipe vê os pedidos online e no balcão numa só tela da cozinha. Experimente grátis, sem cartão.",
       "linkText": "Como receber pedidos antecipados online no seu food truck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Sua demo da HatchGrab será excluída em {date}",
+    "heading": "Sua demo será excluída em {date}",
+    "body": "Seu cardápio já está configurado na sua demo. Comece grátis para mantê-lo e começar a receber pedidos.",
+    "button": "Começar grátis e manter meu cardápio",
+    "noCard": "Sem precisar de cartão.",
+    "openDemo": "Ou abra sua demo",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Seu país: {country}?",
+    "link": "Ver preços locais →",
+    "close": "Fechar"
   }
 }

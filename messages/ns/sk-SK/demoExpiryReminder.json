@@ -1,0 +1,10 @@
+{
+  "subject": "Vaša ukážka HatchGrab bude zmazaná {date}",
+  "heading": "Vaša ukážka bude zmazaná {date}",
+  "body": "Váš jedálny lístok je v ukážke už nastavený. Začnite zadarmo, aby ste si ho ponechali a mohli prijímať objednávky.",
+  "button": "Začať zadarmo a ponechať si jedálny lístok",
+  "noCard": "Karta nie je potrebná.",
+  "openDemo": "Alebo otvorte svoju ukážku",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Inizia gratis} one {Inizia gratis – # mese gratis} many {Inizia gratis – # di mesi gratis} other {Inizia gratis – # mesi gratis}}",
     "emailLink": "Inviami il link via email",
     "linkSent": "Inviato",
-    "waitingFirst": "In attesa del tuo primo ordine"
+    "waitingFirst": "In attesa del tuo primo ordine",
+    "pricesBlank": "Non siamo riusciti a capire la valuta del tuo menu, quindi in questa demo i prezzi sono vuoti."
   },
   "errorPage": {
     "notFoundTitle": "Pagina non trovata",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Come aggiungere il tuo menu",
       "dragHere": "oppure trascinalo qui",
       "pastePlaceholder": "Incolla qui il tuo menu — piatti e prezzi",
-      "privacy": "Informativa sulla privacy"
+      "privacy": "Informativa sulla privacy",
+      "emailAsk": "Dove ti inviamo il link della tua demo?",
+      "emailOptional": "(facoltativo)",
+      "emailHint": "Torna alla tua demo quando vuoi.",
+      "building": "Stiamo creando la tua demo…",
+      "emailFinePrint": "Ti invieremo via email il link della tua demo e un promemoria prima che venga eliminata.",
+      "readyTitle": "La tua demo è pronta",
+      "readyItems": "{count, plural, one {# prodotto aggiunto} other {# prodotti aggiunti}}",
+      "readySee": "Guarda la tua pagina degli ordini e il monitor cucina.",
+      "openDemo": "Apri la mia demo →",
+      "noSignup": "Senza registrazione"
     },
     "more": {
       "eyebrow": "Tutto il resto che ti serve",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab unisce preordini online e gestione della cucina in un unico sistema pensato per food truck e ristorazione ambulante. I clienti scelgono quando ritirare e il tuo team vede gli ordini online e al banco su un unico monitor cucina. Provalo gratis, senza carta.",
       "linkText": "Come ricevere preordini online per il tuo food truck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "La tua demo HatchGrab verrà eliminata il {date}",
+    "heading": "La tua demo verrà eliminata il {date}",
+    "body": "Il tuo menu è già pronto nella tua demo. Inizia gratis per tenerlo e iniziare a ricevere ordini.",
+    "button": "Inizia gratis e tieni il mio menu",
+    "noCard": "Nessuna carta richiesta.",
+    "openDemo": "Oppure apri la tua demo",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Il tuo Paese: {country}?",
+    "link": "Vedi i prezzi locali →",
+    "close": "Chiudi"
   }
 }

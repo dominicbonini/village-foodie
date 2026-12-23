@@ -1,5 +1,6 @@
 {
   "backToMenu": "Volver al menú",
+  "pricesBlank": "No pudimos saber la moneda de tu menú, así que los precios aparecen vacíos en esta demo.",
   "phoneLabel": "Celular del cliente",
   "failed": "Algo salió mal. Inténtalo de nuevo."
 }

@@ -110,7 +110,17 @@
     "modeLabel": "So fügen Sie Ihre Speisekarte hinzu",
     "dragHere": "oder hierher ziehen",
     "pastePlaceholder": "Fügen Sie Ihre Speisekarte hier ein – Gerichte und Preise",
-    "privacy": "Datenschutzerklärung"
+    "privacy": "Datenschutzerklärung",
+    "emailAsk": "Wohin sollen wir den Link zu Ihrer Demo senden?",
+    "emailOptional": "(optional)",
+    "emailHint": "Sie können jederzeit zu Ihrer Demo zurückkehren.",
+    "building": "Ihre Demo wird erstellt…",
+    "emailFinePrint": "Wir senden Ihnen den Link zu Ihrer Demo per E-Mail und erinnern Sie, bevor sie gelöscht wird.",
+    "readyTitle": "Ihre Demo ist fertig",
+    "readyItems": "{count, plural, one {# Artikel hinzugefügt} other {# Artikel hinzugefügt}}",
+    "readySee": "Sehen Sie sich Ihre Bestellseite und Ihren Küchenmonitor an.",
+    "openDemo": "Meine Demo öffnen →",
+    "noSignup": "Ohne Registrierung"
   },
   "more": {
     "eyebrow": "Alles, was Sie sonst brauchen",

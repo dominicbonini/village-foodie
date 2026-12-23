@@ -1,0 +1,10 @@
+{
+  "subject": "Jūsu HatchGrab demo versija tiks dzēsta {date}",
+  "heading": "Jūsu demo versija tiks dzēsta {date}",
+  "body": "Jūsu ēdienkarte jau ir iestatīta demo versijā. Sāciet bez maksas, lai to paturētu un sāktu pieņemt pasūtījumus.",
+  "button": "Sākt bez maksas un paturēt ēdienkarti",
+  "noCard": "Karte nav vajadzīga.",
+  "openDemo": "Vai atveriet savu demo versiju",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

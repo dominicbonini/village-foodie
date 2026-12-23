@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Ücretsiz başla} one {Ücretsiz başla – # ay ücretsiz} other {Ücretsiz başla – # ay ücretsiz}}",
     "emailLink": "Bağlantıyı bana e-postayla gönder",
     "linkSent": "Gönderildi",
-    "waitingFirst": "İlk siparişiniz bekleniyor"
+    "waitingFirst": "İlk siparişiniz bekleniyor",
+    "pricesBlank": "Menünüzün para birimini belirleyemedik, bu yüzden bu demoda fiyatlar boş."
   },
   "errorPage": {
     "notFoundTitle": "Sayfa bulunamadı",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Menünüzü nasıl ekleyeceksiniz",
       "dragHere": "ya da buraya sürükleyin",
       "pastePlaceholder": "Menünüzü buraya yapıştırın — yemekler ve fiyatlar",
-      "privacy": "Gizlilik politikası"
+      "privacy": "Gizlilik politikası",
+      "emailAsk": "Demo bağlantınızı nereye gönderelim?",
+      "emailOptional": "(isteğe bağlı)",
+      "emailHint": "Demonuza istediğiniz zaman geri dönün.",
+      "building": "Demonuz hazırlanıyor…",
+      "emailFinePrint": "Demo bağlantınızı e-postayla göndereceğiz ve silinmeden önce size hatırlatacağız.",
+      "readyTitle": "Demonuz hazır",
+      "readyItems": "{count, plural, one {# ürün eklendi} other {# ürün eklendi}}",
+      "readySee": "Sipariş sayfanızı ve mutfak ekranınızı görün.",
+      "openDemo": "Demomu aç →",
+      "noSignup": "Kayıt gerekmez"
     },
     "more": {
       "eyebrow": "İhtiyacınız olan diğer her şey",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab, online ön siparişleri ve mutfak yönetimini food truck’lar ve seyyar yemek işletmeleri için tasarlanmış tek bir sistemde birleştirir. Müşteriler ne zaman teslim alacaklarını seçer, ekibiniz de online ve yerinde siparişleri tek bir mutfak ekranında görür. Ücretsiz deneyin, kart gerekmez.",
       "linkText": "Food truck’ınızda online ön sipariş nasıl alınır"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "HatchGrab demonuz {date} tarihinde silinecek",
+    "heading": "Demonuz {date} tarihinde silinecek",
+    "body": "Menünüz demoda zaten hazır. Saklamak ve sipariş almaya başlamak için ücretsiz başlayın.",
+    "button": "Ücretsiz başla, menümü sakla",
+    "noCard": "Kart gerekmez.",
+    "openDemo": "Ya da demonuzu açın",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Ülkeniz: {country}?",
+    "link": "Yerel fiyatları görün →",
+    "close": "Kapat"
   }
 }

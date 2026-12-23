@@ -110,7 +110,17 @@
     "modeLabel": "Kako dodati meni",
     "dragHere": "ili ga prevucite ovdje",
     "pastePlaceholder": "Ovdje zalijepite svoj meni — jela i cijene",
-    "privacy": "Politika privatnosti"
+    "privacy": "Politika privatnosti",
+    "emailAsk": "Gdje da vam pošaljemo link na demo verziju?",
+    "emailOptional": "(neobavezno)",
+    "emailHint": "Vratite se svojoj demo verziji kad god želite.",
+    "building": "Pravimo vašu demo verziju…",
+    "emailFinePrint": "Poslat ćemo vam link na demo verziju e-mailom i podsjetiti vas prije nego što je izbrišemo.",
+    "readyTitle": "Vaša demo verzija je spremna",
+    "readyItems": "{count, plural, one {# artikal je dodan} few {# artikla su dodana} other {# artikala je dodano}}",
+    "readySee": "Pogledajte svoju stranicu za narudžbe i kuhinjski ekran.",
+    "openDemo": "Otvori moju demo verziju →",
+    "noSignup": "Bez registracije"
   },
   "more": {
     "eyebrow": "Sve ostalo što vam treba",

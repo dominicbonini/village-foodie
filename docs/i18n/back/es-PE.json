@@ -115,6 +115,7 @@
  "demoUpload.steps.reading": "Reading your menu…",
  "demoUpload.templateSteps.menu": "Setting up the menu…",
  "demoWalk.backToMenu": "Back to the menu",
+ "demoWalk.pricesBlank": "We could not tell your menu’s currency, so the prices appear empty in this demo.",
  "demoWalk.bandTitle": "That’s HatchGrab. Your menu is already set up.",
  "demoWalk.bubbleArrived": "The order you just placed arrived here instantly, with the collection time. Tap Start cooking.",
  "demoWalk.goneBody": "Demos are deleted after a day. You can build a new one from your menu in under a minute.",
@@ -380,5 +381,7 @@
  "delivery.phone.pickup": "Pickup",
  "delivery.settings.switchHelp": "Let customers choose home delivery as well as pickup.",
  "delivery.settings.freeFromHelp": "Food orders of this amount or more. Leave it empty to always charge for delivery.",
- "delivery.settings.eventOffPickup": "Off at this event. Pickup stays open."
+ "delivery.settings.eventOffPickup": "Off at this event. Pickup stays open.",
+ "demoExpiryReminder.body": "Your menu is already set up in your demo. Start free to keep it and start receiving orders.",
+ "demoExpiryReminder.button": "Start free and keep my menu"
 }

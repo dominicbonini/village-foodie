@@ -110,7 +110,17 @@
     "modeLabel": "Kaip pridėti meniu",
     "dragHere": "arba nuvilkite jį čia",
     "pastePlaceholder": "Įklijuokite meniu čia — patiekalus ir kainas",
-    "privacy": "Privatumo politika"
+    "privacy": "Privatumo politika",
+    "emailAsk": "Kur išsiųsti nuorodą į jūsų demonstraciją?",
+    "emailOptional": "(neprivaloma)",
+    "emailHint": "Grįžkite į savo demonstraciją bet kada.",
+    "building": "Kuriame jūsų demonstraciją…",
+    "emailFinePrint": "Nuorodą į demonstraciją atsiųsime el. paštu ir priminsime prieš ją ištrindami.",
+    "readyTitle": "Jūsų demonstracija paruošta",
+    "readyItems": "{count, plural, one {Pridėtas # patiekalas} few {Pridėti # patiekalai} many {Pridėta # patiekalo} other {Pridėta # patiekalų}}",
+    "readySee": "Peržiūrėkite savo užsakymų puslapį ir virtuvės ekraną.",
+    "openDemo": "Atverti demonstraciją →",
+    "noSignup": "Registruotis nereikia"
   },
   "more": {
     "eyebrow": "Visa kita, ko jums reikia",

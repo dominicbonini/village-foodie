@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Mulai gratis} one {Mulai gratis – # bulan gratis} other {Mulai gratis – # bulan gratis}}",
     "emailLink": "Kirim link ke email saya",
     "linkSent": "Terkirim",
-    "waitingFirst": "Menunggu pesanan pertama Anda"
+    "waitingFirst": "Menunggu pesanan pertama Anda",
+    "pricesBlank": "Kami tidak dapat mengenali mata uang menu Anda, jadi harga dikosongkan di demo ini."
   },
   "errorPage": {
     "notFoundTitle": "Halaman tidak ditemukan",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Cara menambahkan menu Anda",
       "dragHere": "atau seret ke sini",
       "pastePlaceholder": "Tempel menu Anda di sini — hidangan dan harga",
-      "privacy": "Kebijakan privasi"
+      "privacy": "Kebijakan privasi",
+      "emailAsk": "Ke mana kami harus mengirim link demo Anda?",
+      "emailOptional": "(opsional)",
+      "emailHint": "Kembali ke demo Anda kapan saja.",
+      "building": "Membuat demo Anda…",
+      "emailFinePrint": "Kami akan mengirim link demo ke email Anda dan mengingatkan Anda sebelum demo dihapus.",
+      "readyTitle": "Demo Anda sudah siap",
+      "readyItems": "{count, plural, one {# item ditambahkan} other {# item ditambahkan}}",
+      "readySee": "Lihat halaman pemesanan dan layar dapur Anda.",
+      "openDemo": "Buka demo saya →",
+      "noSignup": "Tanpa perlu daftar"
     },
     "more": {
       "eyebrow": "Semua kebutuhan lainnya",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab menggabungkan pre-order online dan pengelolaan dapur dalam satu sistem yang dibuat untuk food truck dan katering keliling. Pelanggan memilih kapan mengambil pesanan, dan tim Anda melihat pesanan online dan langsung di tempat di satu layar dapur. Coba gratis, tanpa kartu.",
       "linkText": "Cara menerima pre-order online untuk food truck Anda"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Demo HatchGrab Anda akan dihapus pada {date}",
+    "heading": "Demo Anda akan dihapus pada {date}",
+    "body": "Menu Anda sudah siap di demo. Mulai gratis untuk menyimpannya dan mulai menerima pesanan.",
+    "button": "Mulai gratis, simpan menu saya",
+    "noCard": "Tanpa kartu.",
+    "openDemo": "Atau buka demo Anda",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Di {country}?",
+    "link": "Lihat harga lokal →",
+    "close": "Tutup"
   }
 }

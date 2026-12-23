@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {免費開始} other {免費開始 – # 個月免費}}",
   "emailLink": "用電郵寄連結給我",
   "linkSent": "已傳送",
-  "waitingFirst": "正等待你的第一張訂單"
+  "waitingFirst": "正等待你的第一張訂單",
+  "pricesBlank": "我們無法判斷你餐牌的貨幣，所以這個示範中的價錢留空。"
 }

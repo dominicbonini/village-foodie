@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Empezar gratis} one {Empezar gratis – # mes gratis} many {Empezar gratis – # de meses gratis} other {Empezar gratis – # meses gratis}}",
     "emailLink": "Enviarme el enlace por correo",
     "linkSent": "Enviado",
-    "waitingFirst": "Esperando tu primer pedido"
+    "waitingFirst": "Esperando tu primer pedido",
+    "pricesBlank": "No hemos podido saber la moneda de tu carta, así que los precios aparecen vacíos en esta demo."
   },
   "errorPage": {
     "notFoundTitle": "Página no encontrada",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Cómo añadir tu carta",
       "dragHere": "o arrástrala aquí",
       "pastePlaceholder": "Pega aquí tu carta: platos y precios",
-      "privacy": "Política de privacidad"
+      "privacy": "Política de privacidad",
+      "emailAsk": "¿A dónde te enviamos el enlace de tu demo?",
+      "emailOptional": "(opcional)",
+      "emailHint": "Podrás volver a tu demo cuando quieras.",
+      "building": "Creando tu demo…",
+      "emailFinePrint": "Te enviaremos el enlace de tu demo por correo y te avisaremos antes de borrarla.",
+      "readyTitle": "Tu demo está lista",
+      "readyItems": "{count, plural, one {# producto añadido} other {# productos añadidos}}",
+      "readySee": "Mira tu página de pedidos y tu pantalla de cocina.",
+      "openDemo": "Abrir mi demo →",
+      "noSignup": "Sin registro"
     },
     "more": {
       "eyebrow": "Todo lo demás que necesitas",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab reúne los pedidos anticipados online y la gestión de cocina en un solo sistema pensado para food trucks y negocios de comida sobre ruedas. Los clientes eligen cuándo recoger y tu equipo ve los pedidos online y en ventanilla en una sola pantalla de cocina. Pruébalo gratis, sin tarjeta.",
       "linkText": "Cómo aceptar pedidos anticipados online en tu food truck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Tu demo de HatchGrab se borrará el {date}",
+    "heading": "Tu demo se borrará el {date}",
+    "body": "Tu carta ya está configurada en tu demo. Empieza gratis para conservarla y empezar a recibir pedidos.",
+    "button": "Empezar gratis y conservar mi carta",
+    "noCard": "Sin tarjeta.",
+    "openDemo": "O abre tu demo",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "¿Estás en {country}?",
+    "link": "Ver precios locales →",
+    "close": "Cerrar"
   }
 }

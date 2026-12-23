@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Začať zadarmo} one {Začať zadarmo – # mesiac zadarmo} few {Začať zadarmo – # mesiace zadarmo} many {Začať zadarmo – # mesiaca zadarmo} other {Začať zadarmo – # mesiacov zadarmo}}",
     "emailLink": "Poslať odkaz e-mailom",
     "linkSent": "Odoslané",
-    "waitingFirst": "Čaká sa na vašu prvú objednávku"
+    "waitingFirst": "Čaká sa na vašu prvú objednávku",
+    "pricesBlank": "Nepodarilo sa nám zistiť menu vášho jedálneho lístka, preto sú ceny v tejto ukážke prázdne."
   },
   "errorPage": {
     "notFoundTitle": "Stránka sa nenašla",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Ako pridať jedálny lístok",
       "dragHere": "alebo ho pretiahnite sem",
       "pastePlaceholder": "Sem vložte jedálny lístok — jedlá a ceny",
-      "privacy": "Zásady ochrany súkromia"
+      "privacy": "Zásady ochrany súkromia",
+      "emailAsk": "Kam vám máme poslať odkaz na ukážku?",
+      "emailOptional": "(nepovinné)",
+      "emailHint": "K ukážke sa môžete kedykoľvek vrátiť.",
+      "building": "Vytvárame vašu ukážku…",
+      "emailFinePrint": "Odkaz na ukážku vám pošleme e-mailom a pred jej zmazaním vám pripomenieme.",
+      "readyTitle": "Vaša ukážka je pripravená",
+      "readyItems": "{count, plural, one {# položka pridaná} few {# položky pridané} many {# položky pridanej} other {# položiek pridaných}}",
+      "readySee": "Pozrite si svoju objednávkovú stránku a kuchynskú obrazovku.",
+      "openDemo": "Otvoriť moju ukážku →",
+      "noSignup": "Bez registrácie"
     },
     "more": {
       "eyebrow": "Všetko ostatné, čo potrebujete",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab spája online predobjednávky a riadenie kuchyne v jednom systéme vytvorenom pre food trucky a mobilný catering. Zákazníci si vyberú, kedy si jedlo vyzdvihnú, a váš tím vidí online objednávky aj objednávky na mieste na jednej kuchynskej obrazovke. Vyskúšajte zadarmo, bez platobnej karty.",
       "linkText": "Ako prijímať online predobjednávky pre váš food truck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Vaša ukážka HatchGrab bude zmazaná {date}",
+    "heading": "Vaša ukážka bude zmazaná {date}",
+    "body": "Váš jedálny lístok je v ukážke už nastavený. Začnite zadarmo, aby ste si ho ponechali a mohli prijímať objednávky.",
+    "button": "Začať zadarmo a ponechať si jedálny lístok",
+    "noCard": "Karta nie je potrebná.",
+    "openDemo": "Alebo otvorte svoju ukážku",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Vaša krajina: {country}?",
+    "link": "Zobraziť miestne ceny →",
+    "close": "Zavrieť"
   }
 }

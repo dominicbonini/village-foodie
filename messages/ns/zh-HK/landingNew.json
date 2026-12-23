@@ -110,7 +110,17 @@
     "modeLabel": "加入餐牌的方式",
     "dragHere": "或拖放到這裡",
     "pastePlaceholder": "在此貼上你的餐牌——食品及價錢",
-    "privacy": "私隱政策"
+    "privacy": "私隱政策",
+    "emailAsk": "示範連結要寄到哪裏？",
+    "emailOptional": "（選填）",
+    "emailHint": "隨時返回你的示範。",
+    "building": "正在建立你的示範…",
+    "emailFinePrint": "我們會用電郵寄出示範連結，並在刪除前提醒你。",
+    "readyTitle": "你的示範已準備好",
+    "readyItems": "{count, plural, other {已加入 # 項}}",
+    "readySee": "看看你的落單頁面和廚房顯示屏。",
+    "openDemo": "打開我的示範 →",
+    "noSignup": "毋須註冊"
   },
   "more": {
     "eyebrow": "其他所需功能，一應俱全",

@@ -110,7 +110,17 @@
     "modeLabel": "Menünüzü nasıl ekleyeceksiniz",
     "dragHere": "ya da buraya sürükleyin",
     "pastePlaceholder": "Menünüzü buraya yapıştırın — yemekler ve fiyatlar",
-    "privacy": "Gizlilik politikası"
+    "privacy": "Gizlilik politikası",
+    "emailAsk": "Demo bağlantınızı nereye gönderelim?",
+    "emailOptional": "(isteğe bağlı)",
+    "emailHint": "Demonuza istediğiniz zaman geri dönün.",
+    "building": "Demonuz hazırlanıyor…",
+    "emailFinePrint": "Demo bağlantınızı e-postayla göndereceğiz ve silinmeden önce size hatırlatacağız.",
+    "readyTitle": "Demonuz hazır",
+    "readyItems": "{count, plural, one {# ürün eklendi} other {# ürün eklendi}}",
+    "readySee": "Sipariş sayfanızı ve mutfak ekranınızı görün.",
+    "openDemo": "Demomu aç →",
+    "noSignup": "Kayıt gerekmez"
   },
   "more": {
     "eyebrow": "İhtiyacınız olan diğer her şey",

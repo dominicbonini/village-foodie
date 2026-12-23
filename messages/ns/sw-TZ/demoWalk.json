@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Anza bila malipo} one {Anza bila malipo – mwezi # bila malipo} other {Anza bila malipo – miezi # bila malipo}}",
   "emailLink": "Nitumie kiungo kwa barua pepe",
   "linkSent": "Imetumwa",
-  "waitingFirst": "Tunasubiri oda yako ya kwanza"
+  "waitingFirst": "Tunasubiri oda yako ya kwanza",
+  "pricesBlank": "Hatukuweza kutambua sarafu ya menyu yako, kwa hiyo bei hazijajazwa katika majaribio haya."
 }

@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Essai gratuit} one {Essai gratuit – # mois offert} many {Essai gratuit – # de mois offerts} other {Essai gratuit – # mois offerts}}",
     "emailLink": "M’envoyer le lien par e-mail",
     "linkSent": "Envoyé",
-    "waitingFirst": "En attente de votre première commande"
+    "waitingFirst": "En attente de votre première commande",
+    "pricesBlank": "Nous n’avons pas pu déterminer la devise de votre carte : les prix sont donc vides dans cette démo."
   },
   "errorPage": {
     "notFoundTitle": "Page introuvable",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Comment ajouter votre carte",
       "dragHere": "ou glissez-la ici",
       "pastePlaceholder": "Collez votre carte ici — plats et prix",
-      "privacy": "Politique de confidentialité"
+      "privacy": "Politique de confidentialité",
+      "emailAsk": "Où devons-nous envoyer le lien de votre démo ?",
+      "emailOptional": "(facultatif)",
+      "emailHint": "Revenez à votre démo quand vous voulez.",
+      "building": "Création de votre démo…",
+      "emailFinePrint": "Nous vous enverrons le lien de votre démo par e-mail et un rappel avant sa suppression.",
+      "readyTitle": "Votre démo est prête",
+      "readyItems": "{count, plural, one {# article ajouté} other {# articles ajoutés}}",
+      "readySee": "Découvrez votre page de commande et votre écran cuisine.",
+      "openDemo": "Ouvrir ma démo →",
+      "noSignup": "Sans inscription"
     },
     "more": {
       "eyebrow": "Tout ce qu’il vous faut en plus",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab réunit la précommande en ligne et la gestion de la cuisine dans un seul système, pensé pour les food trucks et la restauration mobile. Les clients choisissent quand récupérer leur commande, et votre équipe voit les commandes en ligne et au comptoir sur un seul écran cuisine. Essayez gratuitement, sans carte bancaire.",
       "linkText": "Comment prendre des précommandes en ligne pour votre food truck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Votre démo HatchGrab sera supprimée le {date}",
+    "heading": "Votre démo sera supprimée le {date}",
+    "body": "Votre carte est déjà configurée dans votre démo. Commencez l’essai gratuit pour la garder et recevoir des commandes.",
+    "button": "Démarrer l’essai gratuit et garder ma carte",
+    "noCard": "Sans carte bancaire.",
+    "openDemo": "Ou ouvrez votre démo",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Votre pays : {country} ?",
+    "link": "Voir les prix locaux →",
+    "close": "Fermer"
   }
 }

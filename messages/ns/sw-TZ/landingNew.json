@@ -110,7 +110,17 @@
     "modeLabel": "Jinsi ya kuongeza menyu yako",
     "dragHere": "au iburute hapa",
     "pastePlaceholder": "Bandika menyu yako hapa — vyakula na bei",
-    "privacy": "Sera ya Faragha"
+    "privacy": "Sera ya Faragha",
+    "emailAsk": "Tukutumie kiungo cha majaribio yako wapi?",
+    "emailOptional": "(si lazima)",
+    "emailHint": "Rudi kwenye majaribio yako wakati wowote.",
+    "building": "Tunaandaa majaribio yako…",
+    "emailFinePrint": "Tutakutumia kiungo cha majaribio kwa barua pepe na kukukumbusha kabla hayajafutwa.",
+    "readyTitle": "Majaribio yako yameandaliwa",
+    "readyItems": "{count, plural, one {Bidhaa # imeongezwa} other {Bidhaa # zimeongezwa}}",
+    "readySee": "Tazama ukurasa wako wa oda na skrini ya jikoni.",
+    "openDemo": "Fungua majaribio yangu →",
+    "noSignup": "Hakuna haja ya kujisajili"
   },
   "more": {
     "eyebrow": "Kila kitu kingine unachohitaji",

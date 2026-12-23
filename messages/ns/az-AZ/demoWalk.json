@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Pulsuz başla} one {Pulsuz başla – # ay pulsuz} other {Pulsuz başla – # ay pulsuz}}",
   "emailLink": "Keçidi e-poçtuma göndərin",
   "linkSent": "Göndərildi",
-  "waitingFirst": "İlk sifarişiniz gözlənilir"
+  "waitingFirst": "İlk sifarişiniz gözlənilir",
+  "pricesBlank": "Menyunuzun valyutasını müəyyən edə bilmədik, buna görə bu demoda qiymətlər boşdur."
 }

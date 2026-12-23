@@ -110,7 +110,17 @@
     "modeLabel": "Ako pridať jedálny lístok",
     "dragHere": "alebo ho pretiahnite sem",
     "pastePlaceholder": "Sem vložte jedálny lístok — jedlá a ceny",
-    "privacy": "Zásady ochrany súkromia"
+    "privacy": "Zásady ochrany súkromia",
+    "emailAsk": "Kam vám máme poslať odkaz na ukážku?",
+    "emailOptional": "(nepovinné)",
+    "emailHint": "K ukážke sa môžete kedykoľvek vrátiť.",
+    "building": "Vytvárame vašu ukážku…",
+    "emailFinePrint": "Odkaz na ukážku vám pošleme e-mailom a pred jej zmazaním vám pripomenieme.",
+    "readyTitle": "Vaša ukážka je pripravená",
+    "readyItems": "{count, plural, one {# položka pridaná} few {# položky pridané} many {# položky pridanej} other {# položiek pridaných}}",
+    "readySee": "Pozrite si svoju objednávkovú stránku a kuchynskú obrazovku.",
+    "openDemo": "Otvoriť moju ukážku →",
+    "noSignup": "Bez registrácie"
   },
   "more": {
     "eyebrow": "Všetko ostatné, čo potrebujete",

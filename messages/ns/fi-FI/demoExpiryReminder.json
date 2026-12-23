@@ -1,0 +1,10 @@
+{
+  "subject": "HatchGrab-demosi poistetaan {date}",
+  "heading": "Demosi poistetaan {date}",
+  "body": "Ruokalistasi on jo valmiina demossasi. Aloita ilmaiseksi, niin säilytät sen ja voit alkaa ottaa vastaan tilauksia.",
+  "button": "Aloita ilmaiseksi ja säilytä ruokalistani",
+  "noCard": "Korttia ei tarvita.",
+  "openDemo": "Tai avaa demosi",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

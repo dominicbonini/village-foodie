@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Gratis starten} one {Gratis starten – # Monat gratis} other {Gratis starten – # Monate gratis}}",
     "emailLink": "Link per E-Mail senden",
     "linkSent": "Gesendet",
-    "waitingFirst": "Warten auf Ihre erste Bestellung"
+    "waitingFirst": "Warten auf Ihre erste Bestellung",
+    "pricesBlank": "Wir konnten die Währung Ihrer Speisekarte nicht erkennen, deshalb sind die Preise in dieser Demo leer."
   },
   "errorPage": {
     "notFoundTitle": "Seite nicht gefunden",
@@ -7862,7 +7863,17 @@
       "modeLabel": "So fügen Sie Ihre Speisekarte hinzu",
       "dragHere": "oder hierher ziehen",
       "pastePlaceholder": "Fügen Sie Ihre Speisekarte hier ein – Gerichte und Preise",
-      "privacy": "Datenschutzerklärung"
+      "privacy": "Datenschutzerklärung",
+      "emailAsk": "Wohin sollen wir den Link zu Ihrer Demo senden?",
+      "emailOptional": "(optional)",
+      "emailHint": "Sie können jederzeit zu Ihrer Demo zurückkehren.",
+      "building": "Ihre Demo wird erstellt…",
+      "emailFinePrint": "Wir senden Ihnen den Link zu Ihrer Demo per E-Mail und erinnern Sie, bevor sie gelöscht wird.",
+      "readyTitle": "Ihre Demo ist fertig",
+      "readyItems": "{count, plural, one {# Artikel hinzugefügt} other {# Artikel hinzugefügt}}",
+      "readySee": "Sehen Sie sich Ihre Bestellseite und Ihren Küchenmonitor an.",
+      "openDemo": "Meine Demo öffnen →",
+      "noSignup": "Ohne Registrierung"
     },
     "more": {
       "eyebrow": "Alles, was Sie sonst brauchen",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab verbindet Online-Vorbestellungen und Küchensteuerung in einem System, das für Foodtrucks und mobile Gastronomie gemacht ist. Kunden wählen, wann sie abholen, und Ihr Team sieht Online-Bestellungen und Bestellungen vor Ort auf einem Küchenmonitor. Kostenlos testen, ohne Karte.",
       "linkText": "So nehmen Sie Online-Vorbestellungen für Ihren Foodtruck an"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Ihre HatchGrab-Demo wird am {date} gelöscht",
+    "heading": "Ihre Demo wird am {date} gelöscht",
+    "body": "Ihre Speisekarte ist in Ihrer Demo schon eingerichtet. Starten Sie gratis, um sie zu behalten und Bestellungen anzunehmen.",
+    "button": "Gratis starten und Speisekarte behalten",
+    "noCard": "Keine Kreditkarte nötig.",
+    "openDemo": "Oder öffnen Sie Ihre Demo",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Ihr Land: {country}?",
+    "link": "Lokale Preise ansehen →",
+    "close": "Schließen"
   }
 }

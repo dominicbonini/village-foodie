@@ -7337,7 +7337,8 @@
     "startFreeMonths": "{months, plural, =0 {無料で始める} other {無料で始める – #か月無料}}",
     "emailLink": "リンクをメールで送る",
     "linkSent": "送信しました",
-    "waitingFirst": "最初の注文を待っています"
+    "waitingFirst": "最初の注文を待っています",
+    "pricesBlank": "メニューの通貨を判別できなかったため、このデモでは価格が空欄になっています。"
   },
   "planNames": {
     "payg": {
@@ -7862,7 +7863,17 @@
       "modeLabel": "メニューの追加方法",
       "dragHere": "またはここにドラッグ",
       "pastePlaceholder": "ここにメニューを貼り付けてください（料理名と価格）",
-      "privacy": "プライバシーポリシー"
+      "privacy": "プライバシーポリシー",
+      "emailAsk": "デモのリンクをどこに送りますか？",
+      "emailOptional": "（任意）",
+      "emailHint": "いつでもデモに戻れます。",
+      "building": "デモを作成しています…",
+      "emailFinePrint": "デモのリンクをメールでお送りし、削除前にもお知らせします。",
+      "readyTitle": "デモの準備ができました",
+      "readyItems": "{count, plural, other {#件の商品を追加しました}}",
+      "readySee": "注文ページとキッチンディスプレイをご覧ください。",
+      "openDemo": "デモを開く →",
+      "noSignup": "登録不要"
     },
     "more": {
       "eyebrow": "ほかに必要な機能もすべて",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrabは、オンライン事前注文とキッチン管理をひとつにまとめた、キッチンカー・移動販売のためのシステムです。お客様は受け取り時間を選べて、スタッフはオンライン注文と店頭注文をひとつのキッチン画面で確認できます。カード登録不要で無料でお試しいただけます。",
       "linkText": "キッチンカーでオンライン事前注文を受け付ける方法"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "HatchGrabのデモは{date}に削除されます",
+    "heading": "デモは{date}に削除されます",
+    "body": "メニューはすでにデモに設定されています。無料で始めると、メニューをそのまま使って注文の受け付けを始められます。",
+    "button": "無料で始めてメニューを引き継ぐ",
+    "noCard": "カード登録は不要です。",
+    "openDemo": "またはデモを開く",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "{country}からご覧ですか？",
+    "link": "現地の料金を見る →",
+    "close": "閉じる"
   }
 }

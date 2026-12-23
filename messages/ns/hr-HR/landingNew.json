@@ -110,7 +110,17 @@
     "modeLabel": "Kako dodati jelovnik",
     "dragHere": "ili ga povucite ovamo",
     "pastePlaceholder": "Zalijepite jelovnik ovdje – jela i cijene",
-    "privacy": "Pravila privatnosti"
+    "privacy": "Pravila privatnosti",
+    "emailAsk": "Kamo da vam pošaljemo poveznicu na demo?",
+    "emailOptional": "(neobavezno)",
+    "emailHint": "Vratite se svom demu kad god želite.",
+    "building": "Izrađujemo vaš demo…",
+    "emailFinePrint": "Poveznicu na demo poslat ćemo vam e-poštom i podsjetiti vas prije nego što ga izbrišemo.",
+    "readyTitle": "Vaš demo je spreman",
+    "readyItems": "{count, plural, one {# artikl dodan} few {# artikla dodana} other {# artikala dodano}}",
+    "readySee": "Pogledajte svoju stranicu za narudžbe i kuhinjski zaslon.",
+    "openDemo": "Otvori moj demo →",
+    "noSignup": "Bez registracije"
   },
   "more": {
     "eyebrow": "Sve ostalo što vam treba",

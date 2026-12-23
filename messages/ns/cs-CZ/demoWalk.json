@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Začít zdarma} one {Začít zdarma – # měsíc zdarma} few {Začít zdarma – # měsíce zdarma} many {Začít zdarma – # měsíce zdarma} other {Začít zdarma – # měsíců zdarma}}",
   "emailLink": "Poslat odkaz e-mailem",
   "linkSent": "Odesláno",
-  "waitingFirst": "Čeká se na vaši první objednávku"
+  "waitingFirst": "Čeká se na vaši první objednávku",
+  "pricesBlank": "Nepodařilo se nám zjistit měnu vašeho jídelního lístku, proto jsou ceny v tomto demu prázdné."
 }

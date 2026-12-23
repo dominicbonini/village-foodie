@@ -110,7 +110,17 @@
     "modeLabel": "Si ta shtoni menunë",
     "dragHere": "ose tërhiqeni këtu",
     "pastePlaceholder": "Ngjitni menunë këtu — pjatat dhe çmimet",
-    "privacy": "Politika e privatësisë"
+    "privacy": "Politika e privatësisë",
+    "emailAsk": "Ku t’jua dërgojmë lidhjen e demos?",
+    "emailOptional": "(opsionale)",
+    "emailHint": "Kthehuni te demoja juaj kurdo që të doni.",
+    "building": "Po krijojmë demon tuaj…",
+    "emailFinePrint": "Do t’jua dërgojmë lidhjen e demos me email dhe do t’ju kujtojmë para se të fshihet.",
+    "readyTitle": "Demoja juaj është gati",
+    "readyItems": "{count, plural, one {# artikull u shtua} other {# artikuj u shtuan}}",
+    "readySee": "Shikoni faqen tuaj të porosive dhe ekranin e kuzhinës.",
+    "openDemo": "Hap demon time →",
+    "noSignup": "Pa regjistrim"
   },
   "more": {
     "eyebrow": "Çdo gjë tjetër që ju duhet",

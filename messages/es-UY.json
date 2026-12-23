@@ -2275,7 +2275,8 @@
     "upload": {
       "lead": "Miralo como página de pedidos en menos de 60 segundos.",
       "dragHere": "o arrastralo aquí",
-      "pastePlaceholder": "Pegá aquí tu menú: platos y precios"
+      "pastePlaceholder": "Pegá aquí tu menú: platos y precios",
+      "readySee": "Mirá tu página de pedidos y tu pantalla de cocina."
     },
     "more": {
       "dealsText": "Agrupá platos en combos y ofrecé extras al pagar.",
@@ -2371,5 +2372,9 @@
       "a3": "Depende del sistema. Buscá uno que pueda pausar los pedidos online y te siga dejando tomar pedidos en ventanilla sin conexión.",
       "closing": "HatchGrab reúne los pedidos anticipados online y la gestión de cocina en un solo sistema pensado para food trucks y negocios de comida sobre ruedas. Los clientes eligen cuándo retirar y tu equipo ve los pedidos online y en ventanilla en una sola pantalla de cocina. Probalo gratis, sin tarjeta."
     }
+  },
+  "demoExpiryReminder": {
+    "body": "Tu menú ya está configurado en tu demo. Empezá gratis para conservarlo y empezar a recibir pedidos.",
+    "openDemo": "O abrí tu demo"
   }
 }

@@ -110,7 +110,17 @@
     "modeLabel": "Como adicionar seu cardápio",
     "dragHere": "ou arraste para cá",
     "pastePlaceholder": "Cole seu cardápio aqui — pratos e preços",
-    "privacy": "Política de privacidade"
+    "privacy": "Política de privacidade",
+    "emailAsk": "Para onde devemos enviar o link da sua demo?",
+    "emailOptional": "(opcional)",
+    "emailHint": "Volte para a sua demo quando quiser.",
+    "building": "Criando sua demo…",
+    "emailFinePrint": "Vamos enviar o link da sua demo por e-mail e avisar antes de ela ser excluída.",
+    "readyTitle": "Sua demo está pronta",
+    "readyItems": "{count, plural, one {# item adicionado} other {# itens adicionados}}",
+    "readySee": "Veja sua página de pedidos e a tela da cozinha.",
+    "openDemo": "Abrir minha demo →",
+    "noSignup": "Sem cadastro"
   },
   "more": {
     "eyebrow": "Tudo o mais que você precisa",

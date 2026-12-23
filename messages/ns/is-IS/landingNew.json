@@ -110,7 +110,17 @@
     "modeLabel": "Hvernig þú bætir matseðlinum við",
     "dragHere": "eða dragðu hana hingað",
     "pastePlaceholder": "Límdu matseðilinn hér — rétti og verð",
-    "privacy": "Persónuverndarstefna"
+    "privacy": "Persónuverndarstefna",
+    "emailAsk": "Hvert eigum við að senda tengilinn á kynninguna þína?",
+    "emailOptional": "(valfrjálst)",
+    "emailHint": "Komdu aftur í kynninguna þína hvenær sem er.",
+    "building": "Kynningin þín er í smíðum…",
+    "emailFinePrint": "Við sendum þér tengilinn á kynninguna í tölvupósti og minnum þig á áður en henni er eytt.",
+    "readyTitle": "Kynningin þín er tilbúin",
+    "readyItems": "{count, plural, one {# vöru bætt við} other {# vörum bætt við}}",
+    "readySee": "Skoðaðu pöntunarsíðuna þína og eldhússkjáinn.",
+    "openDemo": "Opna kynninguna mína →",
+    "noSignup": "Engin nýskráning"
   },
   "more": {
     "eyebrow": "Allt hitt sem þú þarft",

@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Pulsuz başla} one {Pulsuz başla – # ay pulsuz} other {Pulsuz başla – # ay pulsuz}}",
     "emailLink": "Keçidi e-poçtuma göndərin",
     "linkSent": "Göndərildi",
-    "waitingFirst": "İlk sifarişiniz gözlənilir"
+    "waitingFirst": "İlk sifarişiniz gözlənilir",
+    "pricesBlank": "Menyunuzun valyutasını müəyyən edə bilmədik, buna görə bu demoda qiymətlər boşdur."
   },
   "errorPage": {
     "notFoundTitle": "Səhifə tapılmadı",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Menyunu necə əlavə etmək",
       "dragHere": "və ya bura sürüşdürün",
       "pastePlaceholder": "Menyunuzu bura yapışdırın — yeməklər və qiymətlər",
-      "privacy": "Məxfilik siyasəti"
+      "privacy": "Məxfilik siyasəti",
+      "emailAsk": "Demonuzun keçidini hara göndərək?",
+      "emailOptional": "(istəyə bağlı)",
+      "emailHint": "İstədiyiniz vaxt demonuza qayıdın.",
+      "building": "Demonuz yaradılır…",
+      "emailFinePrint": "Demo keçidini e-poçtunuza göndərəcəyik və silinməzdən əvvəl xatırladacağıq.",
+      "readyTitle": "Demonuz hazırdır",
+      "readyItems": "{count, plural, one {# məhsul əlavə edildi} other {# məhsul əlavə edildi}}",
+      "readySee": "Sifariş səhifənizə və mətbəx ekranına baxın.",
+      "openDemo": "Demomu aç →",
+      "noSignup": "Qeydiyyat lazım deyil"
     },
     "more": {
       "eyebrow": "Lazım olan digər hər şey",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab onlayn əvvəlcədən sifarişi və mətbəx idarəetməsini food truck-lar və səyyar ketrinq biznesləri üçün hazırlanmış bir sistemdə birləşdirir. Müştərilər götürmə vaxtını özləri seçir, komandanız isə onlayn və yerində sifarişləri bir mətbəx ekranında görür. Pulsuz sınayın, kart tələb olunmur.",
       "linkText": "Food truck-ınız üçün onlayn əvvəlcədən sifarişləri necə qəbul etməli"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "HatchGrab demonuz {date} tarixində silinəcək",
+    "heading": "Demonuz {date} tarixində silinəcək",
+    "body": "Menyunuz demoda artıq qurulub. Onu saxlamaq və sifariş qəbul etməyə başlamaq üçün pulsuz başlayın.",
+    "button": "Pulsuz başla və menyunu saxla",
+    "noCard": "Kart tələb olunmur.",
+    "openDemo": "Və ya demonuzu açın",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Ölkəniz: {country}?",
+    "link": "Yerli qiymətlərə baxın →",
+    "close": "Bağla"
   }
 }

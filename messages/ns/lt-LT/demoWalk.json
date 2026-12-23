@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Pradėti nemokamai} one {Pradėti nemokamai – # mėnuo nemokamai} few {Pradėti nemokamai – # mėnesiai nemokamai} many {Pradėti nemokamai – # mėnesio nemokamai} other {Pradėti nemokamai – # mėnesių nemokamai}}",
   "emailLink": "Atsiųsti nuorodą el. paštu",
   "linkSent": "Išsiųsta",
-  "waitingFirst": "Laukiama pirmojo jūsų užsakymo"
+  "waitingFirst": "Laukiama pirmojo jūsų užsakymo",
+  "pricesBlank": "Nepavyko nustatyti jūsų meniu valiutos, todėl šioje demonstracijoje kainos tuščios."
 }

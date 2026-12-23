@@ -110,7 +110,17 @@
     "modeLabel": "Com vols afegir la carta",
     "dragHere": "o arrossega-la aquí",
     "pastePlaceholder": "Enganxa aquí la teva carta: plats i preus",
-    "privacy": "Política de privadesa"
+    "privacy": "Política de privadesa",
+    "emailAsk": "On t’enviem l’enllaç de la teva demostració?",
+    "emailOptional": "(opcional)",
+    "emailHint": "Torna a la teva demostració quan vulguis.",
+    "building": "Creant la teva demostració…",
+    "emailFinePrint": "T’enviarem l’enllaç de la demostració per correu i t’avisarem abans d’eliminar-la.",
+    "readyTitle": "La teva demostració està a punt",
+    "readyItems": "{count, plural, one {# producte afegit} other {# productes afegits}}",
+    "readySee": "Mira la teva pàgina de comandes i la pantalla de cuina.",
+    "openDemo": "Obre la meva demostració →",
+    "noSignup": "Sense registre"
   },
   "more": {
     "eyebrow": "Tota la resta que necessites",

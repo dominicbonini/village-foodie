@@ -37,7 +37,8 @@
   "upload": {
     "lead": "Miralo como página de pedidos en menos de 60 segundos.",
     "dragHere": "o arrastralo aquí",
-    "pastePlaceholder": "Pegá aquí tu menú: platos y precios"
+    "pastePlaceholder": "Pegá aquí tu menú: platos y precios",
+    "readySee": "Mirá tu página de pedidos y tu pantalla de cocina."
   },
   "more": {
     "dealsText": "Agrupá platos en combos y ofrecé extras al pagar.",

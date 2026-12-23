@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {በነፃ ይጀምሩ} one {በነፃ ይጀምሩ – # ወር በነፃ} other {በነፃ ይጀምሩ – # ወራት በነፃ}}",
   "emailLink": "ሊንኩን በኢሜይል ይላኩልኝ",
   "linkSent": "ተልኳል",
-  "waitingFirst": "የመጀመሪያ ትዕዛዝዎን በመጠበቅ ላይ"
+  "waitingFirst": "የመጀመሪያ ትዕዛዝዎን በመጠበቅ ላይ",
+  "pricesBlank": "የሜኑዎን ገንዘብ ዓይነት ማወቅ አልቻልንም፤ ስለዚህ በዚህ ዲሞ ውስጥ ዋጋዎቹ ባዶ ናቸው።"
 }

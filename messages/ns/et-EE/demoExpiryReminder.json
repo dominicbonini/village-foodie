@@ -1,0 +1,10 @@
+{
+  "subject": "Sinu HatchGrabi demo kustutatakse kuupäeval {date}",
+  "heading": "Sinu demo kustutatakse kuupäeval {date}",
+  "body": "Sinu menüü on demos juba seadistatud. Alusta tasuta, et see alles jätta ja tellimusi vastu võtma hakata.",
+  "button": "Alusta tasuta ja jäta menüü alles",
+  "noCard": "Kaarti pole vaja.",
+  "openDemo": "Või ava oma demo",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

@@ -110,7 +110,17 @@
     "modeLabel": "Sådan tilføjer du dit menukort",
     "dragHere": "eller træk det hertil",
     "pastePlaceholder": "Indsæt dit menukort her – retter og priser",
-    "privacy": "Privatlivspolitik"
+    "privacy": "Privatlivspolitik",
+    "emailAsk": "Hvor skal vi sende linket til din demo?",
+    "emailOptional": "(valgfrit)",
+    "emailHint": "Vend tilbage til din demo, når du vil.",
+    "building": "Din demo bliver lavet…",
+    "emailFinePrint": "Vi sender dig linket til din demo på e-mail og minder dig om det, før den slettes.",
+    "readyTitle": "Din demo er klar",
+    "readyItems": "{count, plural, one {# vare tilføjet} other {# varer tilføjet}}",
+    "readySee": "Se din bestillingsside og din køkkenskærm.",
+    "openDemo": "Åbn min demo →",
+    "noSignup": "Uden tilmelding"
   },
   "more": {
     "eyebrow": "Alt det andet, du har brug for",

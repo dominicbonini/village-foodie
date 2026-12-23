@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Kezdje ingyen} one {Kezdje ingyen – # hónap ingyen} other {Kezdje ingyen – # hónap ingyen}}",
     "emailLink": "Link küldése e-mailben",
     "linkSent": "Elküldve",
-    "waitingFirst": "Várakozás az első rendelésére"
+    "waitingFirst": "Várakozás az első rendelésére",
+    "pricesBlank": "Nem tudtuk megállapítani az étlapja pénznemét, ezért ebben a demóban az árak üresek."
   },
   "errorPage": {
     "notFoundTitle": "Az oldal nem található",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Hogyan adja hozzá az étlapot",
       "dragHere": "vagy húzza ide",
       "pastePlaceholder": "Illessze be ide az étlapját — ételek és árak",
-      "privacy": "Adatvédelmi tájékoztató"
+      "privacy": "Adatvédelmi tájékoztató",
+      "emailAsk": "Hová küldjük a demója linkjét?",
+      "emailOptional": "(nem kötelező)",
+      "emailHint": "Bármikor visszatérhet a demójához.",
+      "building": "Készül a demója…",
+      "emailFinePrint": "E-mailben elküldjük a demója linkjét, és a törlése előtt emlékeztetjük.",
+      "readyTitle": "Elkészült a demója",
+      "readyItems": "{count, plural, one {# tétel hozzáadva} other {# tétel hozzáadva}}",
+      "readySee": "Nézze meg a rendelési oldalát és a konyhai kijelzőt.",
+      "openDemo": "Demóm megnyitása →",
+      "noSignup": "Regisztráció nélkül"
     },
     "more": {
       "eyebrow": "Minden más, amire szüksége van",
@@ -8461,5 +8472,20 @@
       "closing": "A HatchGrab egyetlen, food truckoknak és mobil vendéglátóknak készült rendszerben egyesíti az online előrendelést és a konyhai munka kezelését. A vásárlók maguk választják meg az átvétel idejét, a csapata pedig egyetlen konyhai kijelzőn látja az online és a helyszíni rendeléseket. Próbálja ki ingyen, bankkártya nélkül.",
       "linkText": "Hogyan fogadjon online előrendeléseket a food truckjánál"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "HatchGrab-demóját töröljük: {date}",
+    "heading": "Demóját töröljük: {date}",
+    "body": "Az étlapja már be van állítva a demóban. Kezdje ingyen, hogy megtartsa, és rendeléseket fogadhasson.",
+    "button": "Kezdje ingyen, és tartsa meg az étlapját",
+    "noCard": "Bankkártya nem szükséges.",
+    "openDemo": "Vagy nyissa meg a demóját",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Az Ön országa: {country}?",
+    "link": "Helyi árak megtekintése →",
+    "close": "Bezárás"
   }
 }

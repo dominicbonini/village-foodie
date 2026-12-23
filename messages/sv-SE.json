@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Börja gratis} one {Börja gratis – # månad gratis} other {Börja gratis – # månader gratis}}",
     "emailLink": "Mejla mig länken",
     "linkSent": "Skickat",
-    "waitingFirst": "Väntar på din första beställning"
+    "waitingFirst": "Väntar på din första beställning",
+    "pricesBlank": "Vi kunde inte avgöra vilken valuta din meny har, så priserna är tomma i den här demon."
   },
   "errorPage": {
     "notFoundTitle": "Sidan hittades inte",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Hur du lägger till din meny",
       "dragHere": "eller dra den hit",
       "pastePlaceholder": "Klistra in din meny här – rätter och priser",
-      "privacy": "Integritetspolicy"
+      "privacy": "Integritetspolicy",
+      "emailAsk": "Vart ska vi skicka länken till din demo?",
+      "emailOptional": "(valfritt)",
+      "emailHint": "Kom tillbaka till din demo när du vill.",
+      "building": "Din demo skapas…",
+      "emailFinePrint": "Vi mejlar länken till din demo och påminner dig innan den raderas.",
+      "readyTitle": "Din demo är klar",
+      "readyItems": "{count, plural, one {# artikel tillagd} other {# artiklar tillagda}}",
+      "readySee": "Se din beställningssida och din köksskärm.",
+      "openDemo": "Öppna min demo →",
+      "noSignup": "Ingen registrering behövs"
     },
     "more": {
       "eyebrow": "Allt annat du behöver",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab samlar förbeställning online och kökshantering i ett system byggt för foodtrucks och mobila cateringföretag. Kunderna väljer när de vill hämta, och teamet ser onlinebeställningar och beställningar på plats på en köksskärm. Prova gratis, inget kort behövs.",
       "linkText": "Så tar du emot förbeställningar online till din foodtruck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Din HatchGrab-demo raderas den {date}",
+    "heading": "Din demo raderas den {date}",
+    "body": "Din meny är redan klar i din demo. Börja gratis för att behålla den och börja ta emot beställningar.",
+    "button": "Börja gratis och behåll min meny",
+    "noCard": "Inget kort behövs.",
+    "openDemo": "Eller öppna din demo",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "I {country}?",
+    "link": "Se lokala priser →",
+    "close": "Stäng"
   }
 }

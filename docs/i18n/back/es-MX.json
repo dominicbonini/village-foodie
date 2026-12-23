@@ -92,6 +92,7 @@
  "demoUpload.steps.reading": "Reading your menu…",
  "demoUpload.templateSteps.menu": "Setting up the menu…",
  "demoWalk.backToMenu": "Back to the menu",
+ "demoWalk.pricesBlank": "We could not tell your menu’s currency, so the prices appear empty in this demo.",
  "demoWalk.bandTitle": "That is HatchGrab. Your menu is already set up.",
  "demoWalk.bubbleArrived": "The order you just placed arrived here instantly, with the collection time. Tap Cook.",
  "demoWalk.bubbleReady": "When the food is ready, tap Ready. Your customer gets the alert straight away.",
@@ -490,5 +491,7 @@
  "delivery.phone.flat": "Apartment — optional",
  "delivery.driverNotePlaceholder": "e.g. Ring (press) the side bell",
  "delivery.settings.distanceHelp": "In a straight line from where you sell. Driving it is usually a bit more.",
+ "demoExpiryReminder.body": "Your menu is already set up in your demo. Start free to keep it and start receiving orders.",
+ "demoExpiryReminder.button": "Start free and keep my menu",
  "delivery.gbFlat": "Apartment, building or other"
 }

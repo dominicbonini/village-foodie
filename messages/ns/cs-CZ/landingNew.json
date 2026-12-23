@@ -110,7 +110,17 @@
     "modeLabel": "Jak přidat jídelní lístek",
     "dragHere": "nebo ho přetáhněte sem",
     "pastePlaceholder": "Sem vložte jídelní lístek — jídla a ceny",
-    "privacy": "Zásady ochrany osobních údajů"
+    "privacy": "Zásady ochrany osobních údajů",
+    "emailAsk": "Kam vám máme poslat odkaz na demo?",
+    "emailOptional": "(nepovinné)",
+    "emailHint": "K demu se můžete kdykoli vrátit.",
+    "building": "Vytváříme vaše demo…",
+    "emailFinePrint": "Odkaz na demo vám pošleme e-mailem a před jeho smazáním vám připomeneme.",
+    "readyTitle": "Vaše demo je připravené",
+    "readyItems": "{count, plural, one {# položka přidána} few {# položky přidány} many {# položky přidáno} other {# položek přidáno}}",
+    "readySee": "Prohlédněte si svou objednávkovou stránku a kuchyňskou obrazovku.",
+    "openDemo": "Otevřít moje demo →",
+    "noSignup": "Bez registrace"
   },
   "more": {
     "eyebrow": "Vše ostatní, co potřebujete",

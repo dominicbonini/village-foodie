@@ -1,0 +1,10 @@
+{
+  "subject": "የእርስዎ HatchGrab ዲሞ በ{date} ይሰረዛል",
+  "heading": "ዲሞዎ በ{date} ይሰረዛል",
+  "body": "ሜኑዎ በዲሞው ውስጥ አስቀድሞ ተዘጋጅቷል። እንዲቆይልዎት እና ትዕዛዞችን መቀበል ለመጀመር በነፃ ይጀምሩ።",
+  "button": "በነፃ ይጀምሩ፣ ሜኑዎን ያቆዩ",
+  "noCard": "ካርድ አያስፈልግም።",
+  "openDemo": "ወይም ዲሞዎን ይክፈቱ",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

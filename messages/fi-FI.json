@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Aloita ilmaiseksi} one {Aloita ilmaiseksi – # kuukausi maksutta} other {Aloita ilmaiseksi – # kuukautta maksutta}}",
     "emailLink": "Lähetä linkki sähköpostiini",
     "linkSent": "Lähetetty",
-    "waitingFirst": "Odotetaan ensimmäistä tilaustasi"
+    "waitingFirst": "Odotetaan ensimmäistä tilaustasi",
+    "pricesBlank": "Emme pystyneet päättelemään ruokalistasi valuuttaa, joten hinnat ovat tässä demossa tyhjiä."
   },
   "errorPage": {
     "notFoundTitle": "Sivua ei löytynyt",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Miten lisäät ruokalistasi",
       "dragHere": "tai vedä se tähän",
       "pastePlaceholder": "Liitä ruokalistasi tähän — annokset ja hinnat",
-      "privacy": "Tietosuojaseloste"
+      "privacy": "Tietosuojaseloste",
+      "emailAsk": "Mihin lähetämme demosi linkin?",
+      "emailOptional": "(valinnainen)",
+      "emailHint": "Palaa demoosi milloin vain.",
+      "building": "Demoasi luodaan…",
+      "emailFinePrint": "Lähetämme demosi linkin sähköpostiisi ja muistutamme ennen kuin se poistetaan.",
+      "readyTitle": "Demosi on valmis",
+      "readyItems": "{count, plural, one {# tuote lisätty} other {# tuotetta lisätty}}",
+      "readySee": "Katso tilaussivusi ja keittiönäyttösi.",
+      "openDemo": "Avaa demoni →",
+      "noSignup": "Ei rekisteröitymistä"
     },
     "more": {
       "eyebrow": "Kaikki muu, mitä tarvitset",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab yhdistää verkon ennakkotilaukset ja keittiön hallinnan yhteen järjestelmään, joka on tehty ruokarekoille ja liikkuville pitopalveluille. Asiakkaat valitsevat noutoajan, ja tiimisi näkee verkkotilaukset ja paikan päällä tehdyt tilaukset yhdellä keittiönäytöllä. Kokeile ilmaiseksi, korttia ei tarvita.",
       "linkText": "Näin otat vastaan ennakkotilauksia verkossa ruokarekallesi"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "HatchGrab-demosi poistetaan {date}",
+    "heading": "Demosi poistetaan {date}",
+    "body": "Ruokalistasi on jo valmiina demossasi. Aloita ilmaiseksi, niin säilytät sen ja voit alkaa ottaa vastaan tilauksia.",
+    "button": "Aloita ilmaiseksi ja säilytä ruokalistani",
+    "noCard": "Korttia ei tarvita.",
+    "openDemo": "Tai avaa demosi",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Maasi: {country}?",
+    "link": "Katso paikalliset hinnat →",
+    "close": "Sulje"
   }
 }

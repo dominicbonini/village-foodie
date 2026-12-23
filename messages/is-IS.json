@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Byrja frítt} one {Byrja frítt – # frír mánuður} other {Byrja frítt – # fríir mánuðir}}",
     "emailLink": "Senda mér tengilinn í tölvupósti",
     "linkSent": "Sent",
-    "waitingFirst": "Bíður eftir fyrstu pöntuninni þinni"
+    "waitingFirst": "Bíður eftir fyrstu pöntuninni þinni",
+    "pricesBlank": "Við gátum ekki greint gjaldmiðil matseðilsins þíns, svo verðin eru auð í þessari kynningu."
   },
   "errorPage": {
     "notFoundTitle": "Síða fannst ekki",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Hvernig þú bætir matseðlinum við",
       "dragHere": "eða dragðu hana hingað",
       "pastePlaceholder": "Límdu matseðilinn hér — rétti og verð",
-      "privacy": "Persónuverndarstefna"
+      "privacy": "Persónuverndarstefna",
+      "emailAsk": "Hvert eigum við að senda tengilinn á kynninguna þína?",
+      "emailOptional": "(valfrjálst)",
+      "emailHint": "Komdu aftur í kynninguna þína hvenær sem er.",
+      "building": "Kynningin þín er í smíðum…",
+      "emailFinePrint": "Við sendum þér tengilinn á kynninguna í tölvupósti og minnum þig á áður en henni er eytt.",
+      "readyTitle": "Kynningin þín er tilbúin",
+      "readyItems": "{count, plural, one {# vöru bætt við} other {# vörum bætt við}}",
+      "readySee": "Skoðaðu pöntunarsíðuna þína og eldhússkjáinn.",
+      "openDemo": "Opna kynninguna mína →",
+      "noSignup": "Engin nýskráning"
     },
     "more": {
       "eyebrow": "Allt hitt sem þú þarft",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab sameinar forpantanir á netinu og eldhússtjórnun í einu kerfi sem er gert fyrir matarvagna og veisluþjónustur á ferðinni. Viðskiptavinir velja hvenær þeir sækja og teymið sér netpantanir og pantanir á staðnum á einum eldhússkjá. Prófaðu ókeypis, ekkert greiðslukort þarf.",
       "linkText": "Svona tekur þú við forpöntunum á netinu fyrir matarvagninn þinn"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "HatchGrab-kynningunni þinni verður eytt þann {date}",
+    "heading": "Kynningunni þinni verður eytt þann {date}",
+    "body": "Matseðillinn þinn er þegar tilbúinn í kynningunni. Byrjaðu frítt til að halda honum og byrja að taka við pöntunum.",
+    "button": "Byrja frítt og halda matseðlinum",
+    "noCard": "Ekkert greiðslukort þarf.",
+    "openDemo": "Eða opnaðu kynninguna þína",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Landið þitt: {country}?",
+    "link": "Sjá staðbundið verð →",
+    "close": "Loka"
   }
 }

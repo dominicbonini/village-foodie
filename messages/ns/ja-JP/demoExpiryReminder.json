@@ -1,0 +1,10 @@
+{
+  "subject": "HatchGrabのデモは{date}に削除されます",
+  "heading": "デモは{date}に削除されます",
+  "body": "メニューはすでにデモに設定されています。無料で始めると、メニューをそのまま使って注文の受け付けを始められます。",
+  "button": "無料で始めてメニューを引き継ぐ",
+  "noCard": "カード登録は不要です。",
+  "openDemo": "またはデモを開く",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

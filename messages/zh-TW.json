@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {免費開始} one {免費開始 – 免費 # 個月} other {免費開始 – 免費 # 個月}}",
     "emailLink": "用電子郵件寄連結給我",
     "linkSent": "已送出",
-    "waitingFirst": "正在等待你的第一筆訂單"
+    "waitingFirst": "正在等待你的第一筆訂單",
+    "pricesBlank": "我們無法判斷你菜單的幣別，所以這個示範版的價格是空白的。"
   },
   "errorPage": {
     "notFoundTitle": "找不到頁面",
@@ -7862,7 +7863,17 @@
       "modeLabel": "新增菜單的方式",
       "dragHere": "或拖曳到這裡",
       "pastePlaceholder": "在這裡貼上你的菜單：品項和價格",
-      "privacy": "隱私權政策"
+      "privacy": "隱私權政策",
+      "emailAsk": "示範版連結要寄到哪裡？",
+      "emailOptional": "（選填）",
+      "emailHint": "隨時都能回到你的示範版。",
+      "building": "正在建立你的示範版…",
+      "emailFinePrint": "我們會用電子郵件寄出示範版連結，並在刪除前提醒你。",
+      "readyTitle": "你的示範版準備好了",
+      "readyItems": "{count, plural, other {已加入 # 個品項}}",
+      "readySee": "看看你的點餐頁面和廚房顯示系統。",
+      "openDemo": "開啟我的示範版 →",
+      "noSignup": "不用註冊"
     },
     "more": {
       "eyebrow": "其他你需要的，一應俱全",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab 把線上預約點餐與廚房管理整合在同一個系統，專為餐車與外燴業者打造。顧客自己選取餐時間，你的團隊在同一個廚房畫面看到線上點餐和現場點餐。免費試用，不需信用卡。",
       "linkText": "餐車如何接受線上預約點餐"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "你的 HatchGrab 示範版將於 {date} 刪除",
+    "heading": "你的示範版將於 {date} 刪除",
+    "body": "你的菜單已經在示範版中設定好了。免費開始就能保留菜單，並開始接單。",
+    "button": "免費開始，保留我的菜單",
+    "noCard": "不需要信用卡。",
+    "openDemo": "或開啟你的示範版",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "在{country}嗎？",
+    "link": "查看當地價格 →",
+    "close": "關閉"
   }
 }

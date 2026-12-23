@@ -110,7 +110,17 @@
     "modeLabel": "Hogyan adja hozzá az étlapot",
     "dragHere": "vagy húzza ide",
     "pastePlaceholder": "Illessze be ide az étlapját — ételek és árak",
-    "privacy": "Adatvédelmi tájékoztató"
+    "privacy": "Adatvédelmi tájékoztató",
+    "emailAsk": "Hová küldjük a demója linkjét?",
+    "emailOptional": "(nem kötelező)",
+    "emailHint": "Bármikor visszatérhet a demójához.",
+    "building": "Készül a demója…",
+    "emailFinePrint": "E-mailben elküldjük a demója linkjét, és a törlése előtt emlékeztetjük.",
+    "readyTitle": "Elkészült a demója",
+    "readyItems": "{count, plural, one {# tétel hozzáadva} other {# tétel hozzáadva}}",
+    "readySee": "Nézze meg a rendelési oldalát és a konyhai kijelzőt.",
+    "openDemo": "Demóm megnyitása →",
+    "noSignup": "Regisztráció nélkül"
   },
   "more": {
     "eyebrow": "Minden más, amire szüksége van",

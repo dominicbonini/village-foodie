@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Pradėti nemokamai} one {Pradėti nemokamai – # mėnuo nemokamai} few {Pradėti nemokamai – # mėnesiai nemokamai} many {Pradėti nemokamai – # mėnesio nemokamai} other {Pradėti nemokamai – # mėnesių nemokamai}}",
     "emailLink": "Atsiųsti nuorodą el. paštu",
     "linkSent": "Išsiųsta",
-    "waitingFirst": "Laukiama pirmojo jūsų užsakymo"
+    "waitingFirst": "Laukiama pirmojo jūsų užsakymo",
+    "pricesBlank": "Nepavyko nustatyti jūsų meniu valiutos, todėl šioje demonstracijoje kainos tuščios."
   },
   "errorPage": {
     "notFoundTitle": "Puslapis nerastas",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Kaip pridėti meniu",
       "dragHere": "arba nuvilkite jį čia",
       "pastePlaceholder": "Įklijuokite meniu čia — patiekalus ir kainas",
-      "privacy": "Privatumo politika"
+      "privacy": "Privatumo politika",
+      "emailAsk": "Kur išsiųsti nuorodą į jūsų demonstraciją?",
+      "emailOptional": "(neprivaloma)",
+      "emailHint": "Grįžkite į savo demonstraciją bet kada.",
+      "building": "Kuriame jūsų demonstraciją…",
+      "emailFinePrint": "Nuorodą į demonstraciją atsiųsime el. paštu ir priminsime prieš ją ištrindami.",
+      "readyTitle": "Jūsų demonstracija paruošta",
+      "readyItems": "{count, plural, one {Pridėtas # patiekalas} few {Pridėti # patiekalai} many {Pridėta # patiekalo} other {Pridėta # patiekalų}}",
+      "readySee": "Peržiūrėkite savo užsakymų puslapį ir virtuvės ekraną.",
+      "openDemo": "Atverti demonstraciją →",
+      "noSignup": "Registruotis nereikia"
     },
     "more": {
       "eyebrow": "Visa kita, ko jums reikia",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab sujungia išankstinius užsakymus internetu ir virtuvės valdymą vienoje sistemoje, sukurtoje food truck ir mobiliajam maitinimui. Klientai patys renkasi, kada atsiimti, o jūsų komanda mato užsakymus internetu ir vietoje viename virtuvės ekrane. Išbandykite nemokamai, kortelės nereikia.",
       "linkText": "Kaip priimti išankstinius užsakymus internetu jūsų food truck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Jūsų HatchGrab demonstracija bus ištrinta {date}",
+    "heading": "Jūsų demonstracija bus ištrinta {date}",
+    "body": "Jūsų meniu jau paruoštas demonstracijoje. Pradėkite nemokamai, kad jį išsaugotumėte ir pradėtumėte priimti užsakymus.",
+    "button": "Pradėti nemokamai ir išsaugoti meniu",
+    "noCard": "Kortelės nereikia.",
+    "openDemo": "Arba atverkite savo demonstraciją",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Jūsų šalis: {country}?",
+    "link": "Žiūrėti vietines kainas →",
+    "close": "Uždaryti"
   }
 }

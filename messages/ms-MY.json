@@ -7337,7 +7337,8 @@
     "startFreeMonths": "{months, plural, =0 {Mula percuma} other {Mula percuma – # bulan percuma}}",
     "emailLink": "E-melkan pautan kepada saya",
     "linkSent": "Dihantar",
-    "waitingFirst": "Menunggu pesanan pertama anda"
+    "waitingFirst": "Menunggu pesanan pertama anda",
+    "pricesBlank": "Kami tidak dapat mengenal pasti mata wang menu anda, jadi harga dibiarkan kosong dalam demo ini."
   },
   "planNames": {
     "payg": {
@@ -7862,7 +7863,17 @@
       "modeLabel": "Cara menambah menu anda",
       "dragHere": "atau seret ke sini",
       "pastePlaceholder": "Tampal menu anda di sini — hidangan dan harga",
-      "privacy": "Dasar privasi"
+      "privacy": "Dasar privasi",
+      "emailAsk": "Ke mana kami patut hantar pautan demo anda?",
+      "emailOptional": "(pilihan)",
+      "emailHint": "Kembali ke demo anda bila-bila masa.",
+      "building": "Sedang membina demo anda…",
+      "emailFinePrint": "Kami akan e-melkan pautan demo anda dan mengingatkan anda sebelum ia dipadam.",
+      "readyTitle": "Demo anda sudah sedia",
+      "readyItems": "{count, plural, other {# item ditambah}}",
+      "readySee": "Lihat halaman pesanan dan skrin dapur anda.",
+      "openDemo": "Buka demo saya →",
+      "noSignup": "Tidak perlu mendaftar"
     },
     "more": {
       "eyebrow": "Semua keperluan lain anda",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab menggabungkan pra-pesanan dalam talian dan pengurusan dapur dalam satu sistem yang dibina untuk food truck dan katering bergerak. Pelanggan memilih bila mahu mengambil, dan pasukan anda melihat pesanan dalam talian dan walk-in di satu skrin dapur. Cuba percuma, tanpa kad.",
       "linkText": "Cara menerima pre-order dalam talian untuk food truck anda"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Demo HatchGrab anda akan dipadam pada {date}",
+    "heading": "Demo anda akan dipadam pada {date}",
+    "body": "Menu anda sudah disediakan dalam demo. Mula percuma untuk menyimpannya dan mula menerima pesanan.",
+    "button": "Mula percuma, simpan menu saya",
+    "noCard": "Tidak perlu kad.",
+    "openDemo": "Atau buka demo anda",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Di {country}?",
+    "link": "Lihat harga tempatan →",
+    "close": "Tutup"
   }
 }

@@ -110,7 +110,17 @@
     "modeLabel": "Kuidas menüü lisada",
     "dragHere": "või lohista see siia",
     "pastePlaceholder": "Kleebi oma menüü siia — toidud ja hinnad",
-    "privacy": "Privaatsuspoliitika"
+    "privacy": "Privaatsuspoliitika",
+    "emailAsk": "Kuhu me sinu demo lingi saadame?",
+    "emailOptional": "(valikuline)",
+    "emailHint": "Tule oma demo juurde tagasi millal tahes.",
+    "building": "Sinu demot luuakse…",
+    "emailFinePrint": "Saadame sulle demo lingi e-postiga ja tuletame meelde, enne kui see kustutatakse.",
+    "readyTitle": "Sinu demo on valmis",
+    "readyItems": "{count, plural, one {# toode lisatud} other {# toodet lisatud}}",
+    "readySee": "Vaata oma tellimislehte ja köögiekraani.",
+    "openDemo": "Ava minu demo →",
+    "noSignup": "Registreerumist pole vaja"
   },
   "more": {
     "eyebrow": "Kõik muu, mida vajad",

@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Sākt bez maksas} zero {Sākt bez maksas – # mēneši bez maksas} one {Sākt bez maksas – # mēnesis bez maksas} other {Sākt bez maksas – # mēneši bez maksas}}",
     "emailLink": "Nosūtīt saiti uz e-pastu",
     "linkSent": "Nosūtīts",
-    "waitingFirst": "Gaida jūsu pirmo pasūtījumu"
+    "waitingFirst": "Gaida jūsu pirmo pasūtījumu",
+    "pricesBlank": "Mēs nevarējām noteikt jūsu ēdienkartes valūtu, tāpēc cenas šajā demo versijā ir tukšas."
   },
   "errorPage": {
     "notFoundTitle": "Lapa nav atrasta",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Kā pievienot ēdienkarti",
       "dragHere": "vai ievelciet to šeit",
       "pastePlaceholder": "Ielīmējiet ēdienkarti šeit — ēdienus un cenas",
-      "privacy": "Privātuma politika"
+      "privacy": "Privātuma politika",
+      "emailAsk": "Kur nosūtīt saiti uz jūsu demo versiju?",
+      "emailOptional": "(neobligāti)",
+      "emailHint": "Atgriezieties savā demo versijā jebkurā laikā.",
+      "building": "Veidojam jūsu demo versiju…",
+      "emailFinePrint": "Mēs nosūtīsim saiti uz jūsu demo versiju e-pastā un atgādināsim pirms tās dzēšanas.",
+      "readyTitle": "Jūsu demo versija ir gatava",
+      "readyItems": "{count, plural, zero {# pozīcijas pievienotas} one {# pozīcija pievienota} other {# pozīcijas pievienotas}}",
+      "readySee": "Apskatiet savu pasūtīšanas lapu un virtuves ekrānu.",
+      "openDemo": "Atvērt manu demo →",
+      "noSignup": "Bez reģistrācijas"
     },
     "more": {
       "eyebrow": "Viss pārējais, kas vajadzīgs",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab apvieno iepriekšējos tiešsaistes pasūtījumus un virtuves pārvaldību vienā sistēmā, kas veidota food truck un mobilajiem ēdinātājiem. Klienti paši izvēlas, kad saņemt pasūtījumu, un jūsu komanda redz tiešsaistes un uz vietas veiktos pasūtījumus vienā virtuves ekrānā. Izmēģiniet bez maksas, karte nav vajadzīga.",
       "linkText": "Kā pieņemt iepriekšējus tiešsaistes pasūtījumus savam food truck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Jūsu HatchGrab demo versija tiks dzēsta {date}",
+    "heading": "Jūsu demo versija tiks dzēsta {date}",
+    "body": "Jūsu ēdienkarte jau ir iestatīta demo versijā. Sāciet bez maksas, lai to paturētu un sāktu pieņemt pasūtījumus.",
+    "button": "Sākt bez maksas un paturēt ēdienkarti",
+    "noCard": "Karte nav vajadzīga.",
+    "openDemo": "Vai atveriet savu demo versiju",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Jūsu valsts: {country}?",
+    "link": "Skatīt vietējās cenas →",
+    "close": "Aizvērt"
   }
 }

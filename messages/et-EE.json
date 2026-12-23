@@ -7365,7 +7365,8 @@
     "startFreeMonths": "{months, plural, =0 {Alusta tasuta} one {Alusta tasuta – # kuu tasuta} other {Alusta tasuta – # kuud tasuta}}",
     "emailLink": "Saada link mulle e-postiga",
     "linkSent": "Saadetud",
-    "waitingFirst": "Ootame sinu esimest tellimust"
+    "waitingFirst": "Ootame sinu esimest tellimust",
+    "pricesBlank": "Me ei suutnud sinu menüü valuutat kindlaks teha, seega on hinnad selles demos tühjad."
   },
   "errorPage": {
     "notFoundTitle": "Lehte ei leitud",
@@ -7862,7 +7863,17 @@
       "modeLabel": "Kuidas menüü lisada",
       "dragHere": "või lohista see siia",
       "pastePlaceholder": "Kleebi oma menüü siia — toidud ja hinnad",
-      "privacy": "Privaatsuspoliitika"
+      "privacy": "Privaatsuspoliitika",
+      "emailAsk": "Kuhu me sinu demo lingi saadame?",
+      "emailOptional": "(valikuline)",
+      "emailHint": "Tule oma demo juurde tagasi millal tahes.",
+      "building": "Sinu demot luuakse…",
+      "emailFinePrint": "Saadame sulle demo lingi e-postiga ja tuletame meelde, enne kui see kustutatakse.",
+      "readyTitle": "Sinu demo on valmis",
+      "readyItems": "{count, plural, one {# toode lisatud} other {# toodet lisatud}}",
+      "readySee": "Vaata oma tellimislehte ja köögiekraani.",
+      "openDemo": "Ava minu demo →",
+      "noSignup": "Registreerumist pole vaja"
     },
     "more": {
       "eyebrow": "Kõik muu, mida vajad",
@@ -8461,5 +8472,20 @@
       "closing": "HatchGrab ühendab veebi ettetellimused ja köögi haldamise ühes süsteemis, mis on loodud toiduautodele ja mobiilsetele toitlustajatele. Kliendid valivad ise, millal tellimusele järele tulla, ja su meeskond näeb veebi- ja kohapealseid tellimusi ühel köögiekraanil. Proovi tasuta, kaarti pole vaja.",
       "linkText": "Kuidas võtta oma toiduautole veebis ettetellimusi"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Sinu HatchGrabi demo kustutatakse kuupäeval {date}",
+    "heading": "Sinu demo kustutatakse kuupäeval {date}",
+    "body": "Sinu menüü on demos juba seadistatud. Alusta tasuta, et see alles jätta ja tellimusi vastu võtma hakata.",
+    "button": "Alusta tasuta ja jäta menüü alles",
+    "noCard": "Kaarti pole vaja.",
+    "openDemo": "Või ava oma demo",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "Sinu riik: {country}?",
+    "link": "Vaata kohalikke hindu →",
+    "close": "Sulge"
   }
 }

@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Mulai gratis} one {Mulai gratis – # bulan gratis} other {Mulai gratis – # bulan gratis}}",
   "emailLink": "Kirim link ke email saya",
   "linkSent": "Terkirim",
-  "waitingFirst": "Menunggu pesanan pertama Anda"
+  "waitingFirst": "Menunggu pesanan pertama Anda",
+  "pricesBlank": "Kami tidak dapat mengenali mata uang menu Anda, jadi harga dikosongkan di demo ini."
 }

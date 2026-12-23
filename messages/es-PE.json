@@ -727,7 +727,8 @@
     "deletionWeek": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, en 7 días. Para conservar tu carta, toca “Empezar gratis” en la demo antes de que se elimine."
   },
   "demoWalk": {
-    "backToMenu": "Volver a la carta"
+    "backToMenu": "Volver a la carta",
+    "pricesBlank": "No pudimos saber la moneda de tu carta, así que los precios aparecen vacíos en esta demo."
   },
   "paperwork": {
     "check": {
@@ -801,5 +802,9 @@
       "a1": "No. Un buen sistema funciona en el navegador del celular, desde un enlace o un código QR.",
       "closing": "HatchGrab reúne los pedidos anticipados online y la gestión de cocina en un solo sistema pensado para food trucks y negocios de comida sobre ruedas. Los clientes eligen cuándo recoger y tu equipo ve los pedidos online y en ventanilla en una sola pantalla de cocina. Pruébalo gratis, sin tarjeta."
     }
+  },
+  "demoExpiryReminder": {
+    "body": "Tu carta ya está configurada en tu demo. Empieza gratis para conservarla y empezar a recibir pedidos.",
+    "button": "Empezar gratis y conservar mi carta"
   }
 }
