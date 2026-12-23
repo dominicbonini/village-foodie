@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.11
+HatchGrab Engineering Reference Manual · V17.12
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.11**
+**Version 17.12**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.11, 23 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.12, 23 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -1006,11 +1006,39 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     are already localised).
 132. **(V17.10) ICU messages with arguments don't format inside the render harnesses** (INVALID_MESSAGE outside Next; the existing
     `demoSaveEmail.deletion` too), so harness runs print the raw key. In Next they format (the dev server showed "7 items added").
-133. **(V17.10) After the deploy, check the location strip's cookie on Vercel:** the proxy adds `Set-Cookie: hg_ipc=…` on a country
+133. **(V17.10; V17.12: the cookie is now a SESSION cookie set only when the IP country differs from the page, cleared when they match) After the deploy, check the location strip's cookie on Vercel:** the proxy adds `Set-Cookie: hg_ipc=…` on a country
     page when the IP country is new or changed. Locally the pages' Cache-Control is unchanged, but whether Vercel's CDN keeps
     serving the static page from cache on a response that also carries the proxy's Set-Cookie can only be seen there. Check `x-vercel-cache` on `/uk` from a fresh browser (first visit MISS
     expected, the next HIT) and that a visitor served from the cache still receives the cookie. If not, set the cookie from the
     inline script instead (it can't see the IP) or accept a first-visit miss. Dominic's call after the check.
+
+134. **(V17.12, country-detection) Rule c can point a visitor AWAY from their own page.** An NC visitor whose IP geolocates to France
+    who lands on `/nc` straight from a search (no `hg_country` yet) sees "In France?" — rule c (IP ≠ page) comes before the time
+    zone, as the brief ordered. Arriving through the strip's own link is fine (it sets `hg_country`). **Decision for Dominic:** skip
+    rule c when the device time zone belongs to the PAGE's country and is 3+ hours from the IP country (a one-line change in the
+    inline script and `lib/timezone-country.ts`)? Recommended: yes.
+135. **(V17.12) The demo's country does not use the time zone.** `/api/demo` stays page → `?country` → `hg_country` → IP → GB, then
+    the menu's currency. An NC visitor with a French IP who builds from `/fr` gets a French demo (the signup then pre-fills NC by
+    the time zone). Decision: should the build apply the same time-zone exception as the signup guess?
+136. **(V17.12) Privacy wording:** `country_signals` keeps, per demo build and signup, country codes, the device time zone and the
+    Accept-Language first entry (no IP address); signup rows 12 months. The privacy policy was not changed (no wording changes were
+    in scope). Decide whether it should mention these diagnosis fields.
+137. **(V17.12) Country menu (report only, nothing built):** every switched-on country is listed (210, incl. NC, PF, RE, GP) and
+    switching keeps the same page (`switchCountryPath`). But the French territories sit in their geographic regions — NC/PF/WF in Asia
+    Pacific, RE/YT in Africa, GP/MQ/GF/BL/MF/PM in Americas — and the menu opens on the current page's region (Europe on `/fr`), so
+    a French-speaking visitor has to guess the region. Suggestions: a search box (name in English and in its own language, plus big
+    cities: "Nouméa", "Papeete"); an "Outre-mer" shortcut under France; open on the IP / time-zone country's region.
+138. **(V17.12) NC copy notes (report only):** `/nc` and `/nc/features` show only NC's three plans in FCFP and say customers pay at
+    pickup — nothing offers online card payment. Wording that loosely implies paying online, left as is: the sample phone's button
+    "Commander avec obligation de paiement" (the French legal order-button wording), "proposez des suppléments au moment du
+    paiement", "Ventes, taxes et remboursements" (refunds). Decide whether billed-at-truck countries should get their own wording.
+139. **(V17.12) Page weight:** the strip's zone map (`data-z`, ≈5 KB) is in every country page's HTML twice (the element and the RSC
+    payload, ≈10 KB before gzip). Could be shortened (area prefixes) if it matters.
+140. **(V17.12) No IP header = "IP is the page's":** without `x-vercel-ip-country` (localhost; on Vercel it is always sent) the strip
+    reads "no `hg_ipc`" as "the IP country is this page's", so rule d can fire on the time zone alone.
+141. **(V17.12) The signup wizard was not reachable on localhost** (public signup off, not an admin), so its pre-fill was checked
+    through the same `/api/setup/countries?tz=…&page=…` request the wizard's hook makes (NC / GB / GB). After the deploy, an admin
+    should open the demo sign-up once from `/fr` with a Pacific/Noumea device zone and see New Caledonia pre-filled.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1253,15 +1281,51 @@ which matches its own log-in button.
   link → `/try/<slug>`. Words `demoExpiryReminder.*`, date = the country's long date on the demo's clock.
 - **Location strip** (`components/public/landing/LocationBanner.tsx` + `location-banner.module.css`): a navy strip ABOVE the sticky
   header on every country page of the new chrome (landing via `landing-sections.ts`, others via `site-look-chrome.tsx`), in the
-  HTML for every visitor but `display:none`. `proxy.ts` sets the first-party cookie `hg_ipc` (= `x-vercel-ip-country`, 30 days) on
-  HatchGrab country pages when it's missing or different. An inline ES5 script right after the strip shows it (`data-show`) before
-  first paint only if: `hg_ipc` is a switched-on country with a page (the map in `data-c`/`data-s`), ≠ the page's country, no
-  `hg_country` (an explicit choice), no `hg_locbar=closed`. The link is the same page in that country; × sets `hg_locbar=closed`
-  for a year. Not sticky; nav, `--nav-h` headers, anchors and the pop-up unchanged; the dev look pill hides while it shows.
-  Measured CLS 0 with and without at 390 and 1280. Pages stay static; see Open item 133 for the Vercel cache check.
+  HTML for every visitor but `display:none`. The rule, the IP cookie and the dismissal changed in V17.12 — see **Country detection
+  (V17.12)** below. The link is the same page in that country. Not sticky; nav, `--nav-h` headers, anchors and the pop-up unchanged;
+  the dev look pill hides while it shows. Measured CLS 0 with and without at 390 and 1280. Pages stay static; see Open item 133.
 - **Harnesses:** `scripts/demo-email.cjs` (offline, listed); `scripts/_demo-email-live.cjs` (localhost pop-up runs, carry,
   reminder, quieten; by hand) and `scripts/_demo-email-rescan.cjs` (read-only rescan) excluded. Fixtures
   `scripts/fixtures/demo-menu-plain.txt`, `demo-menu-plain-nc.txt`.
+
+# Country detection (V17.12)
+
+**What (23 Dec 2026, docs/country-detection-report.md).** The device time zone is a second opinion beside the IP country, so a
+visitor whose IP points to the wrong country (an NC visitor on a French IP) is offered their own page. Country pages still never
+redirect; the router (`/` and the other un-prefixed paths) is unchanged (explicit choice → IP → GB).
+- **The zone map** (`lib/timezone-country.ts`, pure): from `country_settings.timezones` of the switched-on countries only — no
+  hand-kept list. A zone counts only if exactly ONE switched-on country lists it (Pacific/Noumea → NC; a shared zone is ignored). It
+  "points elsewhere" only when its CURRENT UTC offset is 3+ hours from EVERY zone of the country it is compared with (Paris vs the UK
+  ignored; Noumea vs France counts). Browser aliases (Chrome's "Asia/Calcutta") match through the runtime's canonical names.
+- **The strip's rule** (the inline ES5 script, before first paint; the first that decides wins): **a** `hg_country` set → none;
+  **b** closed in the last 90 days (`hg_locbar` = the close time in ms, 90-day cookie) → none; **c** `hg_ipc` is a switched-on country
+  with a page ≠ the page's → "In {it}?"; **d** no `hg_ipc` (the IP country IS the page's) but the device zone's one country is another
+  switched-on country with a page, 3+ hours away → "In {it}?"; **e** none. Bot user agents never get it. Same words. The page carries
+  `data-z` (zone → country, one-country zones, countries with a page) and `data-hz` (the page's zones), from
+  `VisitorCountry.countryPage.zones` (`lib/visitor-country.ts`).
+- **"See local prices →"** sets `hg_country` exactly as the country menu does (a year, lax) and opens the same page there. **×** only
+  records the dismissal (90 days); it never sets `hg_country`.
+- **The IP cookie** (`proxy.ts`): `hg_ipc` is a SESSION cookie (no Max-Age / Expires) holding just the code, set only on a country page
+  whose country differs from the IP's, cleared (Max-Age 0) when they match; an unknown IP leaves it alone. Why a cookie and not a
+  cookie-free request: the strip must decide before first paint with the HTML identical for everyone; a per-visitor request would
+  either block rendering for every visitor or show the strip after paint (a layout shift). The time zone is read in the browser and
+  stored nowhere.
+- **Banner shown → one log line:** the script POSTs `{page, to, rule}` to `/api/location-banner`, which logs
+  `[location-banner] shown rule=c|d page=XX suggested=YY` (`lib/location-banner-log.ts`) — codes only, nothing stored, no cookie or
+  header read.
+- **Signup guess** (`lib/signup-countries.ts` `guessSignupCountry(list, ip, { pageCountry, timezone })`): the IP country if switched on;
+  but if it equals the page's / demo's country and the device zone's one country is another switched-on country 3+ hours away, that
+  country (`by: 'timezone'`); else GB. `useSignupCountries` (`components/setup/WhereBasedStep.tsx`) sends `?tz=` and `?page=`:
+  DemoGetStarted the demo truck's country (`phone.phoneCountry`), /setup `ctx=setup` (the route uses the signed-in operator's claimed
+  demo's country); Admin's create-truck sends neither (unchanged). Still pre-filled, editable, same words.
+- **What was seen** (`public.country_signals`, migration 20261182; `lib/country-signals.ts`): one row per landing demo build
+  (`/api/demo`, the pop-ups send `timezone`) and per signup (`/api/setup` create_truck, the body's `signals`): page_country,
+  ip_country, chosen_country (`hg_country`), device_timezone, timezone_country, accept_language (first entry), guessed_country and
+  changed_country (signup only), country_used, demo_id (the claimed demo). Country codes only, never an IP address. `truck_id` →
+  trucks ON DELETE CASCADE (a demo's row goes with the demo); signup rows older than 12 months are purged by step 5 of the hourly
+  `/api/cron/demo-cleanup`. RLS on, no policy. Admin › Demos shows both rows on hover over the country (dotted underline).
+- **Harnesses:** `scripts/country-detection.cjs` (offline, listed); `scripts/_country-detection-live.cjs` (localhost browser checks and
+  the guarded test-demo delete; by hand) excluded. `scripts/demo-email.cjs` re-pinned (90-day close; the session cookie).
 
 # Menu currency (V17.9)
 
@@ -1432,6 +1496,23 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.12 — 23 December 2026 — **COUNTRY DETECTION: THE DEVICE TIME ZONE AS A SECOND OPINION — THE "IN {COUNTRY}?" STRIP AND THE SIGNUP'S PRE-FILLED COUNTRY FOLLOW A TIME ZONE THAT BELONGS TO ONE OTHER SWITCHED-ON COUNTRY 3+ HOURS AWAY; THE IP COOKIE A SESSION COOKIE SET ONLY ON A MISMATCH; × REMEMBERED 90 DAYS; WHAT EACH DEMO BUILD AND SIGNUP SAW RECORDED (COUNTRY CODES ONLY) AND SHOWN IN ADMIN › DEMOS (ON `batch-2`, NOT DEPLOYED; MIGRATION 20261182 RUN)**
+
+- **Source:** docs/country-detection-report.md.
+- **Code:** `lib/timezone-country.ts` (new), `components/public/landing/LocationBanner.tsx`, `lib/visitor-country.ts` (`countryPage.zones`),
+  `lib/visitor-country-types.ts`, `proxy.ts`, `app/api/location-banner/route.ts` + `lib/location-banner-log.ts` (new),
+  `lib/signup-countries.ts`, `app/api/setup/countries/route.ts`, `components/setup/WhereBasedStep.tsx`, `components/DemoGetStarted.tsx`,
+  `app/(app)/setup/page.tsx`, `lib/country-signals.ts` (new), `app/api/demo/route.ts`, `app/api/setup/route.ts`,
+  `components/public/landing/UploadPopup.tsx`, `components/landing/DemoModalBody.tsx`, `app/api/cron/demo-cleanup/route.ts`,
+  `app/api/admin/demos/route.ts`, `components/admin/DemosTab.tsx`. No wording changed; the landing layout is unchanged.
+- **Data:** migration **20261182** (`public.country_signals`, additive) run through `scripts/db-migrate.cjs`. The two test demos the
+  localhost checks built were deleted with the sweep's own calls.
+- **Harnesses:** `scripts/country-detection.cjs` 57/57 (new, listed); `scripts/demo-email.cjs` 60/60 (two re-pins). Related harnesses
+  vs HEAD: see the report §10.
+- **Open items:** 133 updated; 134–141 added.
+- **Undo (only if Dominic asks):** revert the code commit; then, through a committed migration file run with `scripts/db-migrate.cjs`:
+  `drop table if exists public.country_signals;` (it holds only diagnosis rows; nothing else references it).
 
 ## V17.11 — 23 December 2026 — **DEMO EMAIL FIXES: THE CARRY BRINGS THE DEMO'S PRICES ONLY INTO A TRUCK IN THE DEMO'S CURRENCY (ELSE 0); EVERY DEMO EMAIL SAVE KEEPS 14 DAYS, STARTS THE FOUNDER EMAIL AND IS COUNTED; NO × ON THE READY SCREEN; "FCFA" XOF/XAF ONLY IN THE READER'S PROMPT; CLAUDE'S 16 TEST DEMOS DELETED (ON `batch-2`, NOT DEPLOYED; NO MIGRATION)**
 
