@@ -3,22 +3,34 @@
 // its header). A SERVER COMPONENT with no React state, so the page stays exactly as cacheable as before: the HTML is the same for every
 // visitor, and the strip in it is HIDDEN (display: none) — crawlers and no-JS visitors never see it.
 //
-// THE INLINE SCRIPT right after it decides, while the page is still being parsed (before the header below it exists, so before any paint
-// that could move): shown only when ALL of
-//   • the visitor's IP country — the `hg_ipc` cookie proxy.ts copies from x-vercel-ip-country — is a switched-on country with a page
-//     (in the map below);
-//   • it is not this page's country;
-//   • the visitor has not chosen a country (no `hg_country` cookie — set only by an explicit choice);
-//   • they have not closed it before (`hg_locbar=closed`, a year; closing hides it for good on that browser).
-// It then writes "In {country}?" (the country's name in the page's language, from the map), the link's words and its address — the same
-// page in the visitor's country, by the country menu's rule (lib/marketing-country.ts switchCountryPath: the address's first segment
-// swapped; re-read at click time) — and reveals it. The elements it writes into carry suppressHydrationWarning, so React keeps what the
-// script wrote. Not sticky: it scrolls away, and the header after it pins at top: 0 as before.
+// 🔴 country-detection (23 December 2026, docs/country-detection-report.md): THE RULE, in this order — the first that decides wins:
+//   a. the visitor chose a country (`hg_country`, set only by an explicit choice) → no strip;
+//   b. they closed the strip in the last 90 days (`hg_locbar` = when, in ms; 90 days) → no strip;
+//   c. their IP country (`hg_ipc` — proxy.ts sets it, for the browser session only, ONLY when it differs from this page's country) is a
+//      switched-on country with a page → "In {that country}?" (as before);
+//   d. no `hg_ipc` (the IP country IS this page's), but the DEVICE time zone belongs to exactly one OTHER switched-on country and is 3+
+//      hours from every zone of this page's country (lib/timezone-country.ts — the same rule; this script carries its ES5 copy) →
+//      "In {the time zone's country}?";
+//   e. otherwise no strip. Crawlers (a bot user agent) never get one.
+// The time zone is read in the browser and stored nowhere. The zone map (`data-z`: zone → country, only zones that belong to ONE switched-on
+// country, only countries with a page) and this page's zones (`data-hz`) come from country_settings.timezones — the same for every visitor.
+//
+// THE INLINE SCRIPT right after it decides while the page is still being parsed (before the header below it exists, so before any paint
+// that could move). It then writes "In {country}?" (the country's name in the page's language, from the map), the link's words and its
+// address — the same page in that country, by the country menu's rule (lib/marketing-country.ts switchCountryPath: the address's first
+// segment swapped; re-read at click time) — and reveals it. The elements it writes into carry suppressHydrationWarning, so React keeps what
+// the script wrote. Not sticky: it scrolls away, and the header after it pins at top: 0 as before.
+//   • "See local prices →" sets `hg_country` exactly as the country menu does (components/landing/CountryMenu.tsx: name, path, a year, lax)
+//     and goes to that page.
+//   • × only records the dismissal (90 days); it never sets `hg_country`.
+//   • Each time it is shown, one POST to /api/location-banner says which rule (c or d), the page's country and the suggested one — country
+//     codes only, nothing about the visitor — and the server logs it.
 import { translatorFor } from '@/lib/i18n/translator'
 import { regionNameIn } from '@/lib/region-name'
 import { isRtlLang } from '@/lib/public-script'
 import { COUNTRY_PATH_SEGMENTS } from '@/lib/marketing-country'
-import { IP_COUNTRY_COOKIE, LOCATION_BANNER_CLOSED_COOKIE, VISITOR_COUNTRY_COOKIE } from '@/lib/visitor-country-types'
+import { IP_COUNTRY_COOKIE, LOCATION_BANNER_CLOSED_COOKIE, LOCATION_BANNER_CLOSED_DAYS, VISITOR_COUNTRY_COOKIE, VISITOR_COUNTRY_MAX_AGE } from '@/lib/visitor-country-types'
+import { FAR_MINUTES, uniqueZoneMap } from '@/lib/timezone-country'   // country-detection
 import type { VisitorCountry } from '@/lib/visitor-country'
 import '@/lib/i18n/catalog/locationBanner'
 import s from './location-banner.module.css'
@@ -29,19 +41,33 @@ const NAME_SLOT = '%%C%%'
 /** The decision and the writing — ES5, no dependencies, wrapped so a failure only leaves the strip hidden. */
 export const LOCATION_BANNER_SCRIPT = `(function(){try{
 var b=document.currentScript&&document.currentScript.previousElementSibling;if(!b||!b.hasAttribute('data-hg-locbar'))return;
+if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent||''))return;
 function k(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):''}
-if(k('${VISITOR_COUNTRY_COOKIE}')||k('${LOCATION_BANNER_CLOSED_COOKIE}'))return;
-var ip=k('${IP_COUNTRY_COOKIE}').toUpperCase(),here=b.getAttribute('data-here'),sg=JSON.parse(b.getAttribute('data-s')||'{}'),c={};
+if(k('${VISITOR_COUNTRY_COOKIE}'))return;
+var cl=k('${LOCATION_BANNER_CLOSED_COOKIE}'),now=new Date().getTime();if(cl){var cd=parseInt(cl,10);if(!(cd>0)||now-cd<${LOCATION_BANNER_CLOSED_DAYS}*864e5)return}
+var here=b.getAttribute('data-here'),sg=JSON.parse(b.getAttribute('data-s')||'{}'),c={};
 (b.getAttribute('data-c')||'').split('|').forEach(function(e){var i=e.indexOf(':');if(i>0){var cc=e.slice(0,i);c[cc]=[e.slice(i+1),sg[cc]||cc.toLowerCase()]}});
-var me=c[here],to=c[ip];
-if(!ip||ip===here||!me||!to)return;
-var h=function(){var p=location.pathname,pre='/'+me[1];if(p!==pre&&p.indexOf(pre+'/')!==0)return null;return '/'+to[1]+p.slice(pre.length)};
+var me=c[here];if(!me)return;
+function cn(z){try{return new Intl.DateTimeFormat('en-US',{timeZone:z}).resolvedOptions().timeZone}catch(e){return null}}
+function off(z,d){try{var p=new Intl.DateTimeFormat('en-US',{timeZone:z,hour12:false,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(d),o={};for(var i=0;i<p.length;i++)o[p[i].type]=+p[i].value;return Math.round((Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute)-Math.floor(d.getTime()/6e4)*6e4)/6e4)}catch(e){return null}}
+function far(z,zs){var d=new Date(),m=off(z,d),n=0;if(m===null)return false;for(var i=0;i<zs.length;i++){if(!zs[i])continue;var t=off(zs[i],d);if(t===null)continue;n++;if(Math.abs(m-t)<${FAR_MINUTES})return false}return n>0}
+function zc(z){var m={},s=(b.getAttribute('data-z')||'').split('|');for(var i=0;i<s.length;i++){var j=s[i].indexOf(':');if(j>0){var zs=s[i].slice(j+1).split(',');for(var q=0;q<zs.length;q++)m[zs[q]]=s[i].slice(0,j)}}
+if(Object.prototype.hasOwnProperty.call(m,z))return m[z];var w=cn(z);if(!w)return null;var sl=z.indexOf('/'),ar=sl>0?z.slice(0,sl+1):'';
+for(var x in m)if(Object.prototype.hasOwnProperty.call(m,x)&&(!ar||x.indexOf(ar)===0)&&cn(x)===w)return m[x];return null}
+var ip=k('${IP_COUNTRY_COOKIE}').toUpperCase(),to='',rule='';
+if(ip&&ip!==here){if(c[ip]){to=ip;rule='c'}}
+else{var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+if(tz&&far(tz,(b.getAttribute('data-hz')||'').split(','))){var tc=zc(tz);if(tc&&tc!==here&&c[tc]){to=tc;rule='d'}}}
+if(!to)return;
+var h=function(){var p=location.pathname,pre='/'+me[1];if(p!==pre&&p.indexOf(pre+'/')!==0)return null;return '/'+c[to][1]+p.slice(pre.length)};
 var u=h();if(!u)return;
 var t=b.querySelector('[data-hg-locbar-text]'),a=b.querySelector('[data-hg-locbar-link]'),x=b.querySelector('[data-hg-locbar-close]');
-t.textContent=b.getAttribute('data-q').replace('${NAME_SLOT}',to[0]);a.textContent=b.getAttribute('data-l');a.setAttribute('href',u);
-a.addEventListener('click',function(){var n=h();if(n)a.setAttribute('href',n)});
-x.addEventListener('click',function(){document.cookie='${LOCATION_BANNER_CLOSED_COOKIE}=closed; path=/; max-age=31536000; samesite=lax';b.removeAttribute('data-show')});
-b.setAttribute('data-show','')}catch(e){}})()`
+t.textContent=b.getAttribute('data-q').replace('${NAME_SLOT}',c[to][0]);a.textContent=b.getAttribute('data-l');a.setAttribute('href',u);
+a.addEventListener('click',function(){var n=h();if(n)a.setAttribute('href',n);try{document.cookie='${VISITOR_COUNTRY_COOKIE}='+encodeURIComponent(to)+'; path=/; max-age=${VISITOR_COUNTRY_MAX_AGE}; samesite=lax'}catch(e){}});
+x.addEventListener('click',function(){document.cookie='${LOCATION_BANNER_CLOSED_COOKIE}='+new Date().getTime()+'; path=/; max-age=${LOCATION_BANNER_CLOSED_DAYS * 86400}; samesite=lax';b.removeAttribute('data-show')});
+b.setAttribute('data-show','');
+try{var lg=JSON.stringify({page:here,to:to,rule:rule});if(navigator.sendBeacon)navigator.sendBeacon('/api/location-banner',lg);else if(window.fetch)fetch('/api/location-banner',{method:'POST',body:lg,keepalive:true})}catch(e){}
+}catch(e){}})()`
 
 /** The map the script reads: every switched-on country with a page → [its name in the page's language, its address segment]. */
 export function locationBannerMap(visitor: VisitorCountry, locale: string): Record<string, [string, string]> {
@@ -55,11 +81,25 @@ export function locationBannerMap(visitor: VisitorCountry, locale: string): Reco
 
 /** The map as the page carries it, compact (≈200 countries on every page): `data-c` "AL:Albania|AD:Andorra|…" (a name never holds
  *  "|"), and `data-s` only the address segments that are not the code in lower case ({"GB":"uk"}). */
-export function locationBannerAttrs(visitor: VisitorCountry, locale: string): { c: string; s: string } {
+export function locationBannerAttrs(visitor: VisitorCountry, locale: string): { c: string; s: string; z: string; hz: string } {
   const map = locationBannerMap(visitor, locale)
   const segs: Record<string, string> = {}
   for (const [code, [, seg]] of Object.entries(map)) if (seg !== code.toLowerCase()) segs[code] = seg
-  return { c: Object.entries(map).map(([code, [name]]) => `${code}:${name.replace(/\|/g, ' ')}`).join('|'), s: JSON.stringify(segs) }
+  const { z, hz } = locationBannerZones(visitor, map)
+  return { c: Object.entries(map).map(([code, [name]]) => `${code}:${name.replace(/\|/g, ' ')}`).join('|'), s: JSON.stringify(segs), z, hz }
+}
+
+/** country-detection: the zone map as the page carries it — `data-z` "NC:Pacific/Noumea|PF:Pacific/Tahiti,Pacific/Marquesas,…" (zones that
+ *  belong to exactly ONE switched-on country, for the countries with a page), and `data-hz` this page's country's own zones, comma-joined. */
+export function locationBannerZones(visitor: VisitorCountry, map: Record<string, [string, string]>): { z: string; hz: string } {
+  const zones = visitor.countryPage?.zones ?? {}
+  const unique = uniqueZoneMap(Object.entries(zones).map(([countryCode, timezones]) => ({ countryCode, timezones })))
+  const byCountry: Record<string, string[]> = {}
+  for (const [zone, code] of Object.entries(unique)) if (map[code] && !/[|:,]/.test(zone)) (byCountry[code] ??= []).push(zone)
+  return {
+    z: Object.entries(byCountry).map(([code, zs]) => `${code}:${zs.join(',')}`).join('|'),
+    hz: (zones[visitor.settings.countryCode] ?? []).filter(zone => !/[|:,]/.test(zone)).join(','),
+  }
 }
 
 /** The strip and its script, or nothing on a page that is not a country page (no country address to swap). */
@@ -72,7 +112,7 @@ export function LocationBanner({ visitor, locale }: { visitor: VisitorCountry; l
   return (
     <>
       <div className={s.bar} lang={locale} dir={isRtlLang(locale) ? 'rtl' : 'ltr'} data-hg-locbar="" data-here={here}
-        data-c={attrs.c} data-s={attrs.s} data-q={t('question', { country: NAME_SLOT })} data-l={t('link')}
+        data-c={attrs.c} data-s={attrs.s} data-z={attrs.z} data-hz={attrs.hz} data-q={t('question', { country: NAME_SLOT })} data-l={t('link')}
         suppressHydrationWarning>
         <div className={s.inner}>
           <p className={s.text} data-hg-locbar-text="" suppressHydrationWarning>{''}</p>

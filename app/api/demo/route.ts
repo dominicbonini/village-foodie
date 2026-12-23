@@ -24,6 +24,8 @@ import { demoRatelimit } from '@/lib/ratelimit'
 import { onboardingErrorBody } from '@/lib/i18n/onboarding-errors'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
 import { visitorCountryCodeOf } from '@/lib/visitor-country'
+import { recordCountrySignals } from '@/lib/country-signals'   // country-detection
+import { cleanZone } from '@/lib/timezone-country'
 // demo-2 (30 Oct 2026, docs/demo-2-report.md): the email asked before the build, the menu kept for Admin, the counts,
 // and the link sent once the build is done. The visitor is sent to the walkthrough (/try/<slug>), never to a URL that
 // carries the dashboard token.
@@ -77,6 +79,7 @@ export async function POST(req: NextRequest) {
   let templateId: string | null = null
   let email = ''
   let pageCountry: string | null = null
+  let deviceZone: string | null = null   // country-detection: the device time zone the pop-up sends (stored only in country_signals)
 
   try {
     const form = await req.formData()
@@ -92,6 +95,7 @@ export async function POST(req: NextRequest) {
     // demo-email (open item 118): the country of the page the pop-up was opened on — two letters, or nothing.
     const pc = form.get('pageCountry')
     pageCountry = typeof pc === 'string' && /^[A-Za-z]{2}$/.test(pc.trim()) ? pc.trim().toUpperCase() : null
+    deviceZone = cleanZone(form.get('timezone'))
     // demo-v3-1: the tips tick box is gone and the Privacy Policy no longer offers it — a 'marketing' field from an old pop-up is ignored.
   } catch {
     return NextResponse.json(onboardingErrorBody(DEFAULT_LOCALE, 'upload_unreadable'), { status: 400 })
@@ -179,6 +183,13 @@ export async function POST(req: NextRequest) {
     // demo-2: whatever the outcome, the demo's session exists now — file the email, the menu and the counts on it.
     if (givenEmail) await recordDemoVisitorEmail(supabase, result.truckId, givenEmail, false)
     if (files.length || text) await saveDemoMenuFiles(supabase, result.truckId, { files, text })
+    // country-detection (23 December 2026, docs/country-detection-report.md §7): the country signals this build saw — page, IP, the hg_country
+    // choice, the device zone and its country, Accept-Language's first entry — and the country it was built in (after the menu-currency move).
+    // Country codes only; deleted with the demo (trucks ON DELETE CASCADE); never fails the build.
+    {
+      const { data: built } = await supabase.from('trucks').select('country').eq('id', result.truckId).maybeSingle()
+      await recordCountrySignals(supabase, req, { kind: 'demo_build', truckId: result.truckId, pageCountry, timezone: deviceZone, countryUsed: (built as { country?: string } | null)?.country ?? country })
+    }
     if (template) await recordDemoEvent(supabase, { demoId: result.truckId, event: 'sample_used', source: 'landing', byAdmin })
     await recordDemoEvent(supabase, { demoId: result.truckId, event: result.menu.kind === 'failed' ? 'build_failed' : 'build_ok', source: 'landing', byAdmin })
 

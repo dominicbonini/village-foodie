@@ -28,6 +28,7 @@ import { onboardingErrorBody, type OnboardingErrorCode, type OnboardingErrorPara
 import { tradeAreaErrorBody } from '@/lib/i18n/manage-errors'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { applyPartnerDeal } from '@/lib/partner-codes-server'   // partners-2
+import { recordCountrySignals, claimedDemoOf } from '@/lib/country-signals'   // country-detection
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
 
 // 🔴 THE COUNTRY IS THE OPERATOR'S ANSWER (Phase 2D-1) — "Where's your truck based?", the wizard's first step.
@@ -209,6 +210,14 @@ export async function POST(req: NextRequest) {
       const menuCarry = await carryClaimedDemoMenu(supabase, operator.id, { id: result.truck.id }, ownerActor)
       // …and the one other thing a demo can hold that is the truck's own: a branded demo's logo (only into a truck with none).
       await carryClaimedDemoLogo(supabase, operator.id, { id: result.truck.id })
+      // country-detection (23 December 2026, docs/country-detection-report.md §7): what the signup saw — the IP country, the hg_country choice,
+      // the device zone and its country, Accept-Language's first entry, the page's / demo's country, the pre-filled country and the one
+      // chosen (this truck's), and so whether it was changed. Country codes only; never fails this request (lib/country-signals.ts).
+      const signals = body.signals && typeof body.signals === 'object' ? body.signals as Record<string, unknown> : {}
+      await recordCountrySignals(supabase, req, {
+        kind: 'signup', truckId: String(result.truck.id), demoId: (await claimedDemoOf(supabase, operator.id))?.demoId ?? null,
+        pageCountry: signals.page_country, timezone: signals.device_timezone, guessedCountry: signals.guessed_country, countryUsed: countryCode,
+      })
 
       return NextResponse.json({ ok: true, truck: result.truck, warnings: result.warnings, menuCarry: menuCarry.status, ...(discoveryLink ? { discoveryLink } : {}) })
     } catch (e) {

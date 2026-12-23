@@ -32,9 +32,27 @@ export interface AdminDemoRow {
   /** demo-currency (23 December 2026): the menu's currency check when it did something — the demo moved to a country that
    *  uses the menu's currency, or kept its country with the dishes unpriced (demo_sessions.extraction.menu_currency). */
   currency: { action: 'move' | 'unprice'; label: string; note: string } | null
+  /** country-detection (23 December 2026): what was seen at this demo's build and, when it led to a signup, at the signup
+   *  (public.country_signals) — country codes only. Shown on hover next to the country. */
+  signals: { build: AdminCountrySignals | null; signup: AdminCountrySignals | null }
   files: { path: string; name: string; size: number | null }[]
   ordered: boolean; finishedWalkthrough: boolean; startedSignup: boolean; signedUp: boolean
 }
+
+/** country-detection: one row of public.country_signals, as Admin › Demos shows it. */
+export interface AdminCountrySignals {
+  pageCountry: string | null; ipCountry: string | null; chosenCountry: string | null; deviceTimezone: string | null
+  timezoneCountry: string | null; acceptLanguage: string | null; guessedCountry: string | null; countryUsed: string | null
+  changedCountry: boolean | null
+}
+const SIGNAL_COLUMNS = 'kind, truck_id, demo_id, created_at, page_country, ip_country, chosen_country, device_timezone, timezone_country, accept_language, guessed_country, country_used, changed_country'
+const signalsOf = (r: Record<string, unknown>): AdminCountrySignals => ({
+  pageCountry: (r.page_country as string | null) ?? null, ipCountry: (r.ip_country as string | null) ?? null,
+  chosenCountry: (r.chosen_country as string | null) ?? null, deviceTimezone: (r.device_timezone as string | null) ?? null,
+  timezoneCountry: (r.timezone_country as string | null) ?? null, acceptLanguage: (r.accept_language as string | null) ?? null,
+  guessedCountry: (r.guessed_country as string | null) ?? null, countryUsed: (r.country_used as string | null) ?? null,
+  changedCountry: typeof r.changed_country === 'boolean' ? r.changed_country : null,
+})
 
 export async function GET(req: NextRequest) {
   if (!(await verifyAdmin(req).catch(() => false))) return NextResponse.json({ error: 'Not found' }, { status: 404 })
@@ -72,12 +90,25 @@ export async function GET(req: NextRequest) {
     .filter(s => source === 'all' || (source === 'outreach') === !!s.discovery_truck_id)
   const ids = rows.map(s => String(s.truck_id))
 
-  const [trucksRes, itemsRes, eventsRes, funnelRes] = await Promise.all([
+  const [trucksRes, itemsRes, eventsRes, funnelRes, buildSignalsRes, signupSignalsRes] = await Promise.all([
     ids.length ? supabase.from('trucks').select('id, name, country').in('id', ids) : Promise.resolve({ data: [] as unknown[] }),
     ids.length ? supabase.from('menu_items_db').select('truck_id').in('truck_id', ids).eq('is_active', true) : Promise.resolve({ data: [] as unknown[] }),
     ids.length ? supabase.from('demo_events').select('demo_id, event').in('demo_id', ids) : Promise.resolve({ data: [] as unknown[] }),
     supabase.from('demo_events').select('demo_id, event, source').gte('at', fromIso).lt('at', toIso).limit(50_000),
+    // country-detection: before 20261182 the table does not exist — the read fails and every row simply shows no signals.
+    ids.length ? supabase.from('country_signals').select(SIGNAL_COLUMNS).eq('kind', 'demo_build').in('truck_id', ids) : Promise.resolve({ data: [] as unknown[] }),
+    ids.length ? supabase.from('country_signals').select(SIGNAL_COLUMNS).eq('kind', 'signup').in('demo_id', ids) : Promise.resolve({ data: [] as unknown[] }),
   ])
+  const newestBy = (res: { data?: unknown[] | null }, key: 'truck_id' | 'demo_id') => {
+    const m = new Map<string, Record<string, unknown>>()
+    for (const r of (res.data ?? []) as Record<string, unknown>[]) {
+      const id = String(r[key]); const had = m.get(id)
+      if (!had || String(r.created_at) > String(had.created_at)) m.set(id, r)
+    }
+    return m
+  }
+  const buildSignals = newestBy(buildSignalsRes as { data?: unknown[] | null }, 'truck_id')
+  const signupSignals = newestBy(signupSignalsRes as { data?: unknown[] | null }, 'demo_id')
   const trucks = new Map(((trucksRes.data ?? []) as { id: string; name: string | null; country: string | null }[]).map(t => [t.id, t]))
   const items = new Map<string, number>()
   for (const r of (itemsRes.data ?? []) as { truck_id: string }[]) items.set(r.truck_id, (items.get(r.truck_id) ?? 0) + 1)
@@ -110,6 +141,7 @@ export async function GET(req: NextRequest) {
       device: s.device === 'phone' || s.device === 'laptop' ? s.device : null,
       emailGivenAt: (s.email_given_at as string | null | undefined) ?? null,
       currency: currencyFlagOf(s.extraction),
+      signals: { build: buildSignals.has(id) ? signalsOf(buildSignals.get(id)!) : null, signup: signupSignals.has(id) ? signalsOf(signupSignals.get(id)!) : null },
       files: files[i].map(f => ({ path: f.path, name: f.name, size: f.size })),
       ordered: has('order_placed'), finishedWalkthrough: has('ready_pressed'), startedSignup: has('signup_started'),
       signedUp: has('signup_done') || !!s.claimed_by_operator_id,

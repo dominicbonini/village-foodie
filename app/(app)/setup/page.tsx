@@ -30,7 +30,7 @@ import { FlowLogo } from '@/components/shared/FlowLogo'   // site-chrome-1: the 
 import { isPlausiblePhone, phonePlaceholder, type PhoneCopy } from '@/lib/phone'
 import { phoneErrorMessage } from '@/lib/phone-message'
 // Phase 2D-1: "Where's your truck based?" comes FIRST — the same step the demo modal shows.
-import { WhereBasedStep, useSignupCountries, initialBaseAnswer, baseAnswerBody, baseAnswerErrors, type BaseAnswer, type BaseErrors } from '@/components/setup/WhereBasedStep'
+import { WhereBasedStep, useSignupCountries, signupSignalsBody, initialBaseAnswer, baseAnswerBody, baseAnswerErrors, type BaseAnswer, type BaseErrors } from '@/components/setup/WhereBasedStep'
 // languages-1: the step's heading and button in the truck's language (were the en-GB WHERE_YOU_TRADE_COPY)
 import '@/lib/i18n/catalog/whereYouTrade'
 import { useT, useTruckLocale } from '@/lib/i18n/use-t'
@@ -87,7 +87,7 @@ function SetupWizard() {
   // Phase 2D-1: the copy is now the CHOSEN country's (it rides in the countries list), so the phone field —
   // which comes after the country is chosen — checks and words the number for that country.
   const [stage, setStage] = useState<'based' | 'identity'>('based')
-  const signupCountries = useSignupCountries()
+  const signupCountries = useSignupCountries(true, { setup: true })   // country-detection: the claimed demo's country, server-side
   // The answer starts as the pre-fill (derived, not copied into state) until the operator changes something.
   const [baseChoice, setBase] = useState<BaseAnswer | null>(null)
   const base = baseChoice ?? (signupCountries.data ? initialBaseAnswer(signupCountries.data.countries, signupCountries.data.guess.code) : null)
@@ -183,6 +183,7 @@ function SetupWizard() {
           contact_phone: contactPhone.trim(),
           phone_is_whatsapp: phoneIsWhatsapp,
           ...(base ? baseAnswerBody(base) : {}),
+          ...signupSignalsBody(signupCountries.data),   // country-detection
         }),
       })
       const data = await res.json()

@@ -75,28 +75,50 @@ export function baseAnswerErrors(a: BaseAnswer, countries: SignupCountry[]): Bas
 }
 
 /** The switched-on countries and the guess, for a signup surface. Fetched once `enabled` turns true (the
- *  demo modal waits until the wizard is entered, so a demo page view costs no request). */
-export function useSignupCountries(enabled = true) {
+ *  demo modal waits until the wizard is entered, so a demo page view costs no request).
+ *  country-detection (23 December 2026): the request carries the device time zone (?tz) and the page's / demo's country (?page — the demo
+ *  modal passes the demo truck's); /setup passes `setup` instead (the server then uses the operator's claimed demo). The admin's create-truck
+ *  passes neither, and its guess is exactly as before. */
+export function useSignupCountries(enabled = true, ctx: { pageCountry?: string | null; setup?: boolean } = {}) {
   const t = useT('whereBased')
   const tErr = useT('errorsOnboarding')
-  const [state, setState] = useState<{ countries: SignupCountry[]; guess: { code: string; fromLocation: boolean } } | null>(null)
+  const [state, setState] = useState<{ countries: SignupCountry[]; guess: { code: string; fromLocation: boolean; by?: string }; pageCountry: string | null; timezone: string | null } | null>(null)
   // Language Phase 1c: set inside the effect, so it holds the server's own words or null — the render supplies
   // ours (`whereBased.countriesFailed`), in the language of the moment.
   // US polish batch (19 October 2026): it now holds the server's BODY, so the render words it from its code
   // (errorsOnboarding) in the language of the moment, its English `error` the fallback.
   // (A plain string — the server's words as they came — still reads as it always did.)
   const [error, setError] = useState<{ server: string | { error?: unknown; code?: unknown; params?: unknown } | null } | null>(null)
+  const pageCountry = ctx.pageCountry ?? null
+  const setup = !!ctx.setup
   useEffect(() => {
     if (!enabled || state) return
     let cancelled = false
-    fetch('/api/setup/countries').then(r => r.json()).then(d => {
+    const zone = deviceZone()
+    const q = new URLSearchParams()
+    if (zone) q.set('tz', zone)
+    if (pageCountry) q.set('page', pageCountry)
+    else if (setup) q.set('ctx', 'setup')
+    const qs = q.toString()
+    fetch(`/api/setup/countries${qs ? `?${qs}` : ''}`).then(r => r.json()).then(d => {
       if (cancelled) return
-      if (d?.ok && Array.isArray(d.countries) && d.countries.length) setState({ countries: d.countries, guess: d.guess })
+      if (d?.ok && Array.isArray(d.countries) && d.countries.length) setState({ countries: d.countries, guess: d.guess, pageCountry: typeof d.pageCountry === 'string' ? d.pageCountry : null, timezone: zone || null })
       else setError({ server: d ?? null })
     }).catch(() => { if (!cancelled) setError({ server: null }) })
     return () => { cancelled = true }
-  }, [enabled, state])
+  }, [enabled, state, pageCountry, setup])
   return { data: state, error: error ? (typeof error.server === 'string' ? (error.server || t('countriesFailed')) : errorText(tErr, error.server, t('countriesFailed'))) : null }
+}
+
+/** The device's IANA time zone, or ''. Read in the browser only; sent with the countries request and the signup, stored nowhere else. */
+function deviceZone(): string {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch { return '' }
+}
+
+/** country-detection: what create_truck records about the guess (lib/country-signals.ts) — the device zone, the page's / demo's country the
+ *  guess was made from, and the pre-filled country. Spread into the create_truck body beside baseAnswerBody. */
+export function signupSignalsBody(data: { guess: { code: string }; pageCountry: string | null; timezone: string | null } | null) {
+  return data ? { signals: { device_timezone: data.timezone, page_country: data.pageCountry, guessed_country: data.guess.code } } : {}
 }
 
 const newSession = () => { try { return crypto.randomUUID() } catch { return `${Date.now()}-${Math.random().toString(36).slice(2)}` } }

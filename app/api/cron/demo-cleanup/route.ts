@@ -30,6 +30,7 @@ import { HATCHGRAB_SENDER } from '@/lib/email-config'
 import { retryContactEmails, brevoSend, CONTACT_MAX_ATTEMPTS, CONTACT_RETRY_BATCH, type ContactRow } from '@/lib/contact-server'
 import { sendDueFollowups, brevoFollowupSender, type FollowupRun } from '@/lib/demo-followup'   // demo-kitchen-2
 import { sendDueExpiryReminders, type ReminderRun } from '@/lib/demo-expiry-reminder'   // demo-email: the day-11 reminder
+import { purgeOldSignupSignals } from '@/lib/country-signals'   // country-detection: signup signals kept 12 months
 import { HATCHGRAB_ORIGIN } from '@/lib/marketing-country'
 
 const supabase = createClient(
@@ -233,6 +234,15 @@ async function run(): Promise<NextResponse> {
     console.error('[demo-cleanup] expiry reminders failed:', err instanceof Error ? err.message : err)
   }
 
+  // ── 5. country-detection (23 December 2026): A SIGNUP'S COUNTRY SIGNALS ARE KEPT NO LONGER THAN 12 MONTHS (lib/country-signals.ts) ────
+  // A demo's go with the demo (the truck delete above cascades to them). Its own try/catch: it never changes this run's result.
+  let signalsPurged: number | null = null
+  try {
+    signalsPurged = await purgeOldSignupSignals(supabase)
+  } catch (err) {
+    console.error('[demo-cleanup] country signals purge failed:', err instanceof Error ? err.message : err)
+  }
+
   const durationMs = Date.now() - startedAt
   const ok = !hardError && failures.length === 0
 
@@ -264,10 +274,10 @@ async function run(): Promise<NextResponse> {
       `<p>Ran successfully, but the previous successful run was <strong>${gapMins} minutes</strong> ago (expected hourly). The job may have been failing silently.</p>`)
   }
 
-  console.log(`[demo-cleanup] ok=${ok} expired=${expiredDeleted} orphans=${orphansDeleted} files=${filesDeleted} failures=${failures.length} gap=${gapMins ?? 'n/a'}m ${durationMs}ms followups=${followups ? `${followups.sent} sent/${followups.held} held/${followups.failed} failed` : 'n/a'} reminders=${reminders ? `${reminders.sent} sent/${reminders.held} held/${reminders.failed} failed` : 'n/a'}`)
+  console.log(`[demo-cleanup] ok=${ok} expired=${expiredDeleted} orphans=${orphansDeleted} files=${filesDeleted} failures=${failures.length} gap=${gapMins ?? 'n/a'}m ${durationMs}ms followups=${followups ? `${followups.sent} sent/${followups.held} held/${followups.failed} failed` : 'n/a'} reminders=${reminders ? `${reminders.sent} sent/${reminders.held} held/${reminders.failed} failed` : 'n/a'} signals_purged=${signalsPurged ?? 'n/a'}`)
 
   return NextResponse.json(
-    { ok, expiredDeleted, orphansDeleted, filesDeleted, failures, error: hardError, durationMs, gapMins, followups, reminders },
+    { ok, expiredDeleted, orphansDeleted, filesDeleted, failures, error: hardError, durationMs, gapMins, followups, reminders, signalsPurged },
     { status: ok ? 200 : 500 },
   )
 }

@@ -54,7 +54,7 @@ import { CuisinePicker, resolveCuisines, type CuisineSlot } from '@/components/s
 import { isPlausiblePhone, phonePlaceholder, type PhoneCopy } from '@/lib/phone'
 import { phoneErrorMessage } from '@/lib/phone-message'
 // Phase 2D-1: the wizard's FIRST step, "Where's your truck based?" — shared with /setup.
-import { WhereBasedStep, useSignupCountries, initialBaseAnswer, baseAnswerBody, baseAnswerErrors, type BaseAnswer, type BaseErrors } from '@/components/setup/WhereBasedStep'
+import { WhereBasedStep, useSignupCountries, signupSignalsBody, initialBaseAnswer, baseAnswerBody, baseAnswerErrors, type BaseAnswer, type BaseErrors } from '@/components/setup/WhereBasedStep'
 import '@/lib/i18n/catalog/whereYouTrade'
 import { useT, useAppLocale, useTIn } from '@/lib/i18n/use-t'
 import PartnerCodeField from '@/components/PartnerCodeField'   // partners-2
@@ -242,7 +242,8 @@ export function DemoGetStarted({ token, slug, eventSlug = null, label, className
   const [step, setStep] = useState<Step>('landing')
   // 🔴 THE COUNTRY DECIDES THE PHONE. The step comes before the phone field, so the phone check and its
   // wording follow the chosen country (its copy rides in the countries list) — never the demo truck's.
-  const signupCountries = useSignupCountries(step !== 'landing')
+  // country-detection (23 December 2026): the demo's country (its truck's — the phone copy's country) beside the device time zone, for the guess.
+  const signupCountries = useSignupCountries(step !== 'landing', { pageCountry: phone?.phoneCountry ?? null })
   // The answer starts as the pre-fill (derived, not copied into state) until the operator changes something.
   const [baseChoice, setBase] = useState<BaseAnswer | null>(null)
   const base = baseChoice ?? (signupCountries.data ? initialBaseAnswer(signupCountries.data.countries, signupCountries.data.guess.code) : null)
@@ -631,6 +632,7 @@ export function DemoGetStarted({ token, slug, eventSlug = null, label, className
           contact_phone: contactPhone.trim(),
           phone_is_whatsapp: phoneIsWhatsapp,
           ...(base ? baseAnswerBody(base) : {}),
+          ...signupSignalsBody(signupCountries.data),   // country-detection
         }),
       })
       const data = await res.json().catch(() => ({}))

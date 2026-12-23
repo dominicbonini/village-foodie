@@ -199,7 +199,8 @@ globalThis.fetch = async () => { throw new Error('no network in this harness') }
     const bar = { attrs, hasAttribute: k => k in attrs, getAttribute: k => attrs[k] ?? null, setAttribute: (k, v) => { attrs[k] = v }, removeAttribute: k => { delete attrs[k] },
       querySelector: s => (s.includes('text') ? text : s.includes('link') ? link : close) }
     const doc = { cookie, currentScript: { previousElementSibling: bar } }
-    const ctx = vm.createContext({ document: doc, location: { pathname: pth } })
+    // country-detection (23 December 2026): the script also reads navigator.userAgent (crawlers get no strip)
+    const ctx = vm.createContext({ document: doc, location: { pathname: pth }, navigator: { userAgent: 'harness' } })
     vm.runInContext(LB.LOCATION_BANNER_SCRIPT, ctx)
     return { shown: 'data-show' in attrs, text: text.textContent, href: link.attrs.href, linkText: link.textContent, close, doc, attrs }
   }
@@ -208,14 +209,16 @@ globalThis.fetch = async () => { throw new Error('no network in this harness') }
   t('/fr/guides/food-truck-pre-orders from Germany → /de/guides/food-truck-pre-orders', fakePage({ path: '/fr/guides/food-truck-pre-orders', here: 'FR', cookie: 'hg_ipc=DE' }).href === '/de/guides/food-truck-pre-orders')
   t('hidden: own country, no IP cookie, a country not switched on, a chosen country (hg_country), closed before, not a country address',
     ['hg_ipc=GB', '', 'hg_ipc=XX', 'hg_ipc=FR; hg_country=GB', 'hg_ipc=FR; hg_locbar=closed'].every(c => !fakePage({ path: '/uk', cookie: c }).shown) && !fakePage({ path: '/landing', cookie: 'hg_ipc=FR' }).shown)
-  t('× hides it and remembers it for good on this browser (a year)', (r => { r.close.listeners.click(); return !('data-show' in r.attrs) && /hg_locbar=closed; path=\/; max-age=31536000/.test(r.doc.cookie) })(fakePage({ path: '/uk', cookie: 'hg_ipc=FR' })))
+  // country-detection (23 December 2026, Dominic's brief): × now remembers it for 90 days (the time it was closed), not a year — re-pinned
+  t('× hides it and remembers it for 90 days on this browser (country-detection; was a year)', (r => { r.close.listeners.click(); return !('data-show' in r.attrs) && /hg_locbar=\d{13}; path=\/; max-age=7776000/.test(r.doc.cookie) })(fakePage({ path: '/uk', cookie: 'hg_ipc=FR' })))
   const lbx = read('components/public/landing/LocationBanner.tsx'), css = read('components/public/landing/location-banner.module.css'), px = read('proxy.ts')
   t('hidden by default (display: none) — revealed only by [data-show]; not sticky; navy / orange / #C3CAD8; 44px ×', /\.bar \{ display: none;[^}]*background: #0F2440/.test(css) && /\.bar\[data-show\] \{ display: block; \}/.test(css) && !/sticky|fixed/.test(css.replace(/\/\*[\s\S]*?\*\//g, ''))
     && /#F26B1D/.test(css) && /#C3CAD8/.test(css) && /width: 44px; height: 44px/.test(css))
   t('the strip and its script are one slot before the header (fragment), on the landing and on every page of the new chrome', /nav: <><LocationBanner visitor=\{visitor\} locale=\{locale\} \/><LandingHeader/.test(read('components/public/landing/site-look-chrome.tsx'))
     && /createElement\(Fragment, null,\s*createElement\(LocationBanner, \{ visitor: ctx\.visitor, locale \}\),\s*createElement\(LandingHeader/.test(read('components/public/landing/landing-sections.ts')))
   t('country pages only (visitor.countryPage); React keeps what the script wrote (suppressHydrationWarning on the written elements)', /if \(!visitor\.countryPage\) return null/.test(lbx) && (lbx.replace(/^\s*\/\/.*$/gm, '').match(/suppressHydrationWarning/g) || []).length === 3)
-  t('proxy: hg_ipc from x-vercel-ip-country on country pages only, only when missing or different; no other header touched', /if \(isHatchGrab\(host\) && countryPageOf\(pathname\)\) \{/.test(px) && /request\.cookies\.get\(IP_COUNTRY_COOKIE\)\?\.value !== ip/.test(px)
+  // country-detection (23 December 2026): hg_ipc is now a session cookie set only when the IP country differs from the page's — re-pinned
+  t('proxy: hg_ipc from x-vercel-ip-country on country pages only, only when it differs from the page (session cookie; country-detection); no other header touched', /const page = countryPageOf\(pathname\)/.test(px) && /if \(ip !== page\.code\) \{ if \(had !== ip\) supabaseResponse\.cookies\.set\(IP_COUNTRY_COOKIE, ip, \{ path: '\/', sameSite: 'lax' \}\) \}/.test(px)
     && !/IP_COUNTRY[\s\S]{0,400}(Cache-Control|X-Robots)/.test(px.slice(px.indexOf('THE VISITOR\'S IP COUNTRY'))))
   t('the dev look pill is hidden while the strip shows', /html:has\(\[data-hg-locbar\]\[data-show\]\) \[data-site-look-toggle\] \{ display: none; \}/.test(read('components/public/landing/site-look.css')))
 

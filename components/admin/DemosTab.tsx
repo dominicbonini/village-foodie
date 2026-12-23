@@ -26,6 +26,13 @@ interface DemoRow {
   device?: 'phone' | 'laptop' | null   // demo-v3-1: how the walkthrough was first opened
   emailGivenAt?: string | null         // demo-v3-1: "Email me the link" (at the end of the demo)
   currency?: { action: 'move' | 'unprice'; label: string; note: string } | null   // demo-currency: the menu currency check
+  signals?: { build: Signals | null; signup: Signals | null }   // country-detection: what was seen at the build / the signup
+}
+/** country-detection (23 December 2026): one row of public.country_signals (app/api/admin/demos AdminCountrySignals). */
+interface Signals {
+  pageCountry: string | null; ipCountry: string | null; chosenCountry: string | null; deviceTimezone: string | null
+  timezoneCountry: string | null; acceptLanguage: string | null; guessedCountry: string | null; countryUsed: string | null
+  changedCountry: boolean | null
 }
 interface Payload { from: string; to: string; source: Source; demos: DemoRow[]; funnel: Record<string, number>; funnelAvailable: boolean }
 
@@ -44,6 +51,23 @@ const ymd = (d: Date) => d.toISOString().slice(0, 10)
 const currencyFlag = (d: DemoRow) => d.currency
   ? <span className={`block text-[11px] font-normal ${d.currency.action === 'move' ? 'text-sky-700' : 'text-amber-700'}`} title={d.currency.note} data-demo-currency={d.currency.action}>{d.currency.label}</span>
   : null
+// country-detection (23 December 2026): the country signals on hover — detected (IP, time zone, Accept-Language) vs selected (page, the
+// hg_country choice, the signup's pre-fill) vs the business country (built in / signed up in). Country codes only.
+const dash = (v: string | null) => v ?? '—'
+const signalLines = (label: string, g: Signals, signup: boolean) => [
+  `${label}`,
+  `  detected: IP ${dash(g.ipCountry)} · time zone ${g.deviceTimezone ? `${g.deviceTimezone}${g.timezoneCountry ? ` (${g.timezoneCountry})` : ''}` : '—'} · Accept-Language ${dash(g.acceptLanguage)}`,
+  `  selected: page ${dash(g.pageCountry)} · chosen (hg_country) ${dash(g.chosenCountry)}${signup ? ` · pre-filled ${dash(g.guessedCountry)}${g.changedCountry === true ? ' (changed)' : g.changedCountry === false ? ' (kept)' : ''}` : ''}`,
+  `  ${signup ? 'signed up in' : 'built in'}: ${dash(g.countryUsed)}`,
+].join('\n')
+const signalsTitle = (d: DemoRow): string | undefined => {
+  const parts = [d.signals?.build ? signalLines('Demo build', d.signals.build, false) : null, d.signals?.signup ? signalLines('Signup', d.signals.signup, true) : null].filter(Boolean)
+  return parts.length ? parts.join('\n') : undefined
+}
+const countryLabel = (d: DemoRow) => {
+  const title = signalsTitle(d)
+  return <span title={title} data-demo-signals={title ? '' : undefined} className={title ? 'cursor-help underline decoration-dotted decoration-slate-300 underline-offset-2' : undefined}>{countryName(d.country) ?? '—'}</span>
+}
 // demo-kitchen-2: UK time, always, and the country by name — demo-kitchen-3 moved both into lib/admin-format, shared with Admin › Trucks.
 const when = (iso: string | null) => whenUK(iso)
 const whenShort = (iso: string) => whenUKShort(iso)
@@ -136,7 +160,7 @@ export default function DemosTab() {
               {data.demos.map(d => (
                 <tr key={d.truckId} className="align-top" data-demo-row={d.source}>
                   <td className="px-2 py-2 whitespace-nowrap" data-demo-created>{when(d.createdAt)}</td>
-                  <td className="px-2 py-2 whitespace-nowrap" data-demo-country>{countryName(d.country) ?? '—'}{d.country && <span className="ml-1 font-mono text-[11px] text-slate-400">{d.country}</span>}{currencyFlag(d)}</td>
+                  <td className="px-2 py-2 whitespace-nowrap" data-demo-country>{countryLabel(d)}{d.country && <span className="ml-1 font-mono text-[11px] text-slate-400">{d.country}</span>}{currencyFlag(d)}</td>
                   <td className="px-2 py-2">{d.source === 'outreach' ? 'Outreach' : 'Landing'}{d.extraction === 'template' && <span className="block text-[11px] text-slate-500">sample</span>}</td>
                   <td className="px-2 py-2 whitespace-nowrap" data-demo-device>{d.device === 'laptop' ? 'Laptop' : d.device === 'phone' ? 'Phone' : <span className="text-slate-400">—</span>}</td>
                   <td className="px-2 py-2 break-all">{d.email ?? <span className="text-slate-400">—</span>}</td>
@@ -166,7 +190,7 @@ export default function DemosTab() {
             <div key={d.truckId} className="bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm" data-demo-card={d.source}>
               <div className="flex justify-between gap-2">
                 <span className="text-xs font-bold text-slate-700 whitespace-nowrap" data-demo-created>{when(d.createdAt)} <span className="font-normal text-slate-500">UK</span></span>
-                <span className="text-xs font-bold text-slate-700 text-right" data-demo-country>{countryName(d.country) ?? '—'}{currencyFlag(d)}</span>
+                <span className="text-xs font-bold text-slate-700 text-right" data-demo-country>{countryLabel(d)}{currencyFlag(d)}</span>
               </div>
               <p className="font-bold text-slate-900 mt-0.5">{d.truckName ?? (d.source === 'outreach' ? 'Outreach demo' : 'Landing demo')}</p>
               <p className="text-xs text-slate-600 break-all mt-0.5">{d.email ?? 'no email'}{d.emailGivenAt && <span data-demo-email-given> (given {whenShort(d.emailGivenAt)})</span>} · tips {d.marketingOptIn ? 'yes' : 'no'} · {d.itemsFound} items · <span data-demo-device>{d.device === 'laptop' ? 'laptop' : d.device === 'phone' ? 'phone' : 'device —'}</span></p>

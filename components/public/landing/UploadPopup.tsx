@@ -209,6 +209,8 @@ export default function UploadPopup({ open, handedFile, seq, copy: given, dir = 
       // demo-email (open item 118): the country of the page the pop-up was opened on; /api/demo uses it first when it is switched on.
       const pageCountry = countryPageOf(window.location.pathname)?.code
       if (pageCountry) fd.append('pageCountry', pageCountry)
+      // country-detection (23 December 2026): the device time zone, recorded with the build's country signals (never stored elsewhere).
+      try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if (tz) fd.append('timezone', tz) } catch { /* no Intl zone */ }
       const res = await fetch('/api/demo', { method: 'POST', body: fd, signal: ac.signal })
       // menu-import-pages-1: Vercel's own 413 (a body over 4.5 MB) is plain text — read it as "too big", not "can't reach the server".
       const data = await res.json().catch(() => (res.status === 413 ? { code: 'file_too_big', params: { mb: Math.floor(MENU_UPLOAD_TOTAL_BYTES / 1_000_000) } } : {}))

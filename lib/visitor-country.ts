@@ -39,8 +39,10 @@ export interface VisitorCountry {
    *  ('/landing', '/features', '/compare'), byte-identical. */
   paths: Record<MarketingPage, string>
   /** Set on a COUNTRY page only: every switched-on country that has an address, with its locale — the hreflang set
-   *  (lib/marketing-meta.ts countryPageAlternates). Null on the un-prefixed addresses. */
-  countryPage: { alternates: { code: string; locale: string }[] } | null
+   *  (lib/marketing-meta.ts countryPageAlternates). Null on the un-prefixed addresses.
+   *  country-detection (23 December 2026): `zones` — every SWITCHED-ON country's country_settings.timezones (code → zones), the one
+   *  configuration the location strip's time-zone opinion is built from (lib/timezone-country.ts). Optional: a fixture without it has none. */
+  countryPage: { alternates: { code: string; locale: string }[]; zones?: Record<string, readonly string[]> } | null
 }
 
 /** Pure: pick the country from the four sources, given the switched-on list. Exported for the harness.
@@ -135,7 +137,10 @@ export async function resolveCountryAddress(segment: string, page: MarketingPage
       ...Object.fromEntries(SOLUTION_PAGES.map(p => [p, countryPagePath(code, p)!])) as Record<SolutionPage, string>,   // seo-wording-2
       ...Object.fromEntries(GUIDE_PAGES.map(p => [p, countryPagePath(code, p)!])) as Record<GuidePage, string>,   // website-content-v3
     },
-    countryPage: { alternates: live.map(c => ({ code: c.countryCode, locale: c.locale })) },
+    countryPage: {
+      alternates: live.map(c => ({ code: c.countryCode, locale: c.locale })),
+      zones: Object.fromEntries(all.filter(c => c.enabled).map(c => [c.countryCode, [...c.timezones]])),   // country-detection
+    },
   }
 }
 
