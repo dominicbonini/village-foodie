@@ -29,6 +29,8 @@ import { isDemoIdentifier, DEMO_PREFIX } from '@/lib/demo'
 import { HATCHGRAB_SENDER } from '@/lib/email-config'
 import { retryContactEmails, brevoSend, CONTACT_MAX_ATTEMPTS, CONTACT_RETRY_BATCH, type ContactRow } from '@/lib/contact-server'
 import { sendDueFollowups, brevoFollowupSender, type FollowupRun } from '@/lib/demo-followup'   // demo-kitchen-2
+import { sendDueExpiryReminders, type ReminderRun } from '@/lib/demo-expiry-reminder'   // demo-email: the day-11 reminder
+import { HATCHGRAB_ORIGIN } from '@/lib/marketing-country'
 
 const supabase = createClient(
   (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL)!,
@@ -218,6 +220,19 @@ async function run(): Promise<NextResponse> {
     console.error('[demo-cleanup] follow-ups failed:', err instanceof Error ? err.message : err)
   }
 
+  // ── 4. demo-email (23 December 2026): THE DAY-11 "WILL BE DELETED ON …" REMINDER (lib/demo-expiry-reminder.ts) ────────────────────
+  // Same run, after the follow-up — a demo sent the follow-up just now waits for the next run. Its own try/catch, as above.
+  let reminders: ReminderRun | null = null
+  try {
+    const apiKey = process.env.BREVO_API_KEY
+    reminders = await sendDueExpiryReminders(supabase, new Date(), apiKey ? brevoFollowupSender(apiKey) : null, {
+      base: process.env.NEXT_PUBLIC_HATCHGRAB_URL || HATCHGRAB_ORIGIN,
+      skipIds: new Set(followups?.sentIds ?? []),
+    })
+  } catch (err) {
+    console.error('[demo-cleanup] expiry reminders failed:', err instanceof Error ? err.message : err)
+  }
+
   const durationMs = Date.now() - startedAt
   const ok = !hardError && failures.length === 0
 
@@ -249,10 +264,10 @@ async function run(): Promise<NextResponse> {
       `<p>Ran successfully, but the previous successful run was <strong>${gapMins} minutes</strong> ago (expected hourly). The job may have been failing silently.</p>`)
   }
 
-  console.log(`[demo-cleanup] ok=${ok} expired=${expiredDeleted} orphans=${orphansDeleted} files=${filesDeleted} failures=${failures.length} gap=${gapMins ?? 'n/a'}m ${durationMs}ms followups=${followups ? `${followups.sent} sent/${followups.held} held/${followups.failed} failed` : 'n/a'}`)
+  console.log(`[demo-cleanup] ok=${ok} expired=${expiredDeleted} orphans=${orphansDeleted} files=${filesDeleted} failures=${failures.length} gap=${gapMins ?? 'n/a'}m ${durationMs}ms followups=${followups ? `${followups.sent} sent/${followups.held} held/${followups.failed} failed` : 'n/a'} reminders=${reminders ? `${reminders.sent} sent/${reminders.held} held/${reminders.failed} failed` : 'n/a'}`)
 
   return NextResponse.json(
-    { ok, expiredDeleted, orphansDeleted, filesDeleted, failures, error: hardError, durationMs, gapMins, followups },
+    { ok, expiredDeleted, orphansDeleted, filesDeleted, failures, error: hardError, durationMs, gapMins, followups, reminders },
     { status: ok ? 200 : 500 },
   )
 }

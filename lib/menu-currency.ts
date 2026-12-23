@@ -10,8 +10,9 @@
 // either moves to a country that uses the menu's currency (the numbers are then right as printed), or keeps its country
 // and shows the dishes with no price (0, the reader's own "price unclear") — never a converted or 100× number.
 //
-// THE FRANC FAMILY. "F", "FCFA", "F CFA", "CFA", "Fr", "francs" can each be the CFP franc (XPF: New Caledonia, French
-// Polynesia, Wallis & Futuna), the West African CFA franc (XOF) or the Central African one (XAF). Resolved in this order
+// THE FRANC FAMILY. "F", "Fr", "francs" can each be the CFP franc (XPF: New Caledonia, French
+// Polynesia, Wallis & Futuna), the West African CFA franc (XOF) or the Central African one (XAF); "FCFA" / "F CFA" / "CFA" only the two
+// CFA francs (demo-email, open item 124). Resolved in this order
 // (Dominic, 23 Dec): an explicit code on the menu → the visitor's IP country, if its currency is one of them → the menu's
 // country hint, if its currency is one of them → none (uncertain; no guess). "CHF", "SFr" and "Fr." are the Swiss franc.
 import { currencyInfo } from '@/lib/currencies'
@@ -30,6 +31,8 @@ export interface MenuCurrencyRead {
 }
 
 export const FRANC_FAMILY = ['XPF', 'XOF', 'XAF'] as const
+/** demo-email (open item 124): what "FCFA" / "F CFA" / "CFA" can mean — the two CFA francs, never XPF. */
+export const CFA_FAMILY = ['XOF', 'XAF'] as const
 
 /** How the printed symbol narrows the currency: one code for sure, a family of candidates, or nothing. */
 export function classifyPrinted(printed: string | null | undefined): { explicit?: string; family?: readonly string[] } {
@@ -43,8 +46,11 @@ export function classifyPrinted(printed: string | null | undefined): { explicit?
   if (bare === 'FCFP' || bare === 'CFP' || bare === 'CFPF') return { explicit: 'XPF' }
   // The Swiss franc: "CHF" (caught above), "SFr", "Fr." (with its dot, as the Swiss write it).
   if (bare === 'SFR' || /^FR\.$/.test(p)) return { explicit: 'CHF' }
-  // A bare franc: F, FR, FRS, FCFA, F CFA, CFA, FRANC(S), FRANCS CFA …
-  if (/^(F|FR|FRS|FCFA|CFA|FRANCS?|FRANCSCFA|FRANCCFA)$/.test(bare)) return { family: FRANC_FAMILY }
+  // 🔴 demo-email (23 December 2026, open item 124): "FCFA", "F CFA", "CFA", "francs CFA" are the CFA francs ONLY — West African
+  // (XOF) or Central African (XAF), never the CFP franc (XPF writes "FCFP" / "CFP", above). The IP / hint order then picks between the two.
+  if (/^(FCFA|CFA|CFAF|FRCFA|FRSCFA|FRANCSCFA|FRANCCFA)$/.test(bare)) return { family: CFA_FAMILY }
+  // A bare franc: F, FR, FRS, FRANC(S) — any of the three.
+  if (/^(F|FR|FRS|FRANCS?)$/.test(bare)) return { family: FRANC_FAMILY }
   return {}
 }
 

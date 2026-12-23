@@ -76,8 +76,12 @@ export async function GET(req: NextRequest) {
   // G11 (demo-2b): `?info=1` — the demo ORDER PAGE asks once which signup-button variant to show (its extraction
   // source), so its banner button says what the dashboard's and the kitchen screen's say. Nothing else is read.
   if (url.searchParams.get('info') === '1') {
-    const { data: session } = await supabase.from('demo_sessions').select('extraction_source').eq('truck_id', truck.id).maybeSingle()
-    return NextResponse.json({ ok: true, extractionSource: (session as { extraction_source?: string | null } | null)?.extraction_source ?? null })
+    // demo-email (23 December 2026, open item 120): + whether the demo's prices were left blank (any unprice reason — demo-currency's
+    // plan, kept on the stored extraction), so the order page can say so in one line. Only the plan's action is read, never the menu.
+    const { data: session } = await supabase.from('demo_sessions').select('extraction_source, currency_action:extraction->menu_currency->plan->>action')
+      .eq('truck_id', truck.id).maybeSingle()
+    const row = session as { extraction_source?: string | null; currency_action?: string | null } | null
+    return NextResponse.json({ ok: true, extractionSource: row?.extraction_source ?? null, pricesBlank: row?.currency_action === 'unprice' })
   }
   if (!keys.length) return NextResponse.json({ ok: true, orders: [] })
   const { data, error } = await supabase.from('orders')

@@ -1,0 +1,10 @@
+{
+  "subject": "Your HatchGrab demo will be deleted on {date}",
+  "heading": "Your demo will be deleted on {date}",
+  "body": "Your menu is already set up in your demo. Start free to keep it and start taking orders.",
+  "button": "Start free, keep my menu",
+  "noCard": "No card needed.",
+  "openDemo": "Or open your demo",
+  "signoffName": "Dominic",
+  "signoffTeam": "HatchGrab"
+}

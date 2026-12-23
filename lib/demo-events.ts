@@ -27,6 +27,10 @@ export const DEMO_EVENTS = [
   // demo-v3-1 (14 December 2026): "Email me the link" at the end of the demo (app/api/demo/walkthrough, action 'email'). Migration
   // 20261155_demo_v3_1.sql adds it to the table's CHECK.
   'email_given',
+  // demo-email (23 December 2026): an email typed in the upload pop-up — while building ('email_building') or on its ready screen
+  // ('email_ready_screen'), saved through /api/demo/save-email — and the day-11 reminder sent by the hourly sweep
+  // (lib/demo-expiry-reminder.ts). Migration 20261181_demo_email.sql adds them to the table's CHECK.
+  'email_building', 'email_ready_screen', 'expiry_reminder_sent',
 ] as const
 export type DemoEvent = (typeof DEMO_EVENTS)[number]
 export type DemoSource = 'landing' | 'outreach'

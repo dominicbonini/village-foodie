@@ -35,6 +35,9 @@ const FUNNEL: [string, string][] = [
   ['signup_started', 'Started signup'], ['signup_done', 'Signed up'], ['followup_sent', 'Follow-up sent'],
   ['question_sent', 'Questions sent'],   // demo-kitchen-4: demos with at least one question from "Questions?" (admins not counted)
   ['email_given', 'Emails given'],      // demo-v3-1: demos where the visitor gave their email ("Email me the link", admins not counted)
+  // demo-email (23 December 2026): where else an email came from — the upload pop-up while building, or its ready screen — and the
+  // day-11 "will be deleted on …" reminder (lib/demo-expiry-reminder.ts)
+  ['email_building', 'Email while building'], ['email_ready_screen', 'Email on ready screen'], ['expiry_reminder_sent', 'Expiry reminder sent'],
 ]
 const ymd = (d: Date) => d.toISOString().slice(0, 10)
 // demo-currency (23 December 2026): what the menu currency check did — moved (blue) or prices hidden (amber); the full line on hover.

@@ -19,6 +19,7 @@ import { UploadPopupHost } from './UploadPopupHost'
 import { UPLOAD_POPUP_COPY } from './upload-popup-copy'
 import { pseudoCopy } from './pseudo-locale'
 import { SiteLookToggle } from './SiteLookToggle'
+import { LocationBanner } from './LocationBanner'   // demo-email, Part 5
 import './site-look.css'
 
 export { siteLook } from './site-look'
@@ -36,7 +37,9 @@ export function newChrome({ visitor, locale, landingHref, comparison, apps, faqH
   const dir = isRtlLang(locale) ? 'rtl' : 'ltr'
   const hrefs = { home: landingHref || '#', features: visitor.paths.features, pricing: `${landingHref ?? ''}#pricing`, help: faqHref ?? contactHref('general'), login: '/login' }
   return {
-    nav: <LandingHeader locale={locale} dir={dir} hrefs={hrefs} words={ps(landingHeaderWordsFor(locale))} copy={ps(landingHeaderCopyFor(locale))} />,
+    // demo-email (23 December 2026, Part 5): the location strip ABOVE the header (hidden unless its script shows it). One slot: the header
+    // and the strip are a fragment in the nav's place, so the page's other children keep their positions (and their React ids).
+    nav: <><LocationBanner visitor={visitor} locale={locale} /><LandingHeader locale={locale} dir={dir} hrefs={hrefs} words={ps(landingHeaderWordsFor(locale))} copy={ps(landingHeaderCopyFor(locale))} /></>,
     footer: <NewLandingFooter landingHref={landingHref} featuresHref={visitor.paths.features} country={visitor.menu} locale={locale}
       comparison={comparison} apps={apps} faqHref={faqHref ?? undefined} />,
     popup: <UploadPopupHost dir={dir} locale={locale} pseudo={pseudo} copy={ps(UPLOAD_POPUP_COPY)} />,

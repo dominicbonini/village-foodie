@@ -10,7 +10,7 @@ import { isCustomHost, isAllowedOnCustomHost, isAcmeChallenge } from '@/lib/cust
 // server layer, where `server-only` resolves to its empty module.
 import { listCountrySettingsCached } from '@/lib/country-settings'
 import { MARKETING_COUNTRY, ROUTER_PATHS, countryPageOf, countryOfSegment, marketingRedirect, pickMarketingCountry, routableCountries } from '@/lib/marketing-country'
-import { VISITOR_COUNTRY_COOKIE, VISITOR_COUNTRY_MAX_AGE } from '@/lib/visitor-country-types'
+import { VISITOR_COUNTRY_COOKIE, VISITOR_COUNTRY_MAX_AGE, IP_COUNTRY_COOKIE, IP_COUNTRY_MAX_AGE } from '@/lib/visitor-country-types'
 import { PAGE_LANG_HEADER } from '@/lib/page-lang'
 import { DEFAULT_LOCALE, LOCALES, isEnglish } from '@/lib/i18n/locales'
 import { PRIVACY_PATH, TERMS_PATH, COUNTRY_TERMS_PATH, legalAddressOf } from '@/lib/legal'
@@ -656,6 +656,17 @@ export async function proxy(request: NextRequest) {
     if (cmp && (await comparisonFlagsOf(cmp.code)).status !== 'live') {
       supabaseResponse.headers.set('X-Robots-Tag', 'noindex, nofollow')
       supabaseResponse.headers.set('Cache-Control', 'private, no-store')
+    }
+  }
+
+  // ── demo-email (23 December 2026, Part 5): THE VISITOR'S IP COUNTRY, FOR THE LOCATION STRIP ──────────────────────────────────────────
+  // On a COUNTRY page (HatchGrab host), x-vercel-ip-country is copied into the small first-party cookie hg_ipc, which the strip's inline
+  // script (components/public/landing/LocationBanner.tsx) reads before the first paint. Set only when it is missing or different, so
+  // nearly every response is untouched; no header but Set-Cookie is added — the page's Cache-Control, noindex and routing are unchanged.
+  if (isHatchGrab(host) && countryPageOf(pathname)) {
+    const ip = (request.headers.get('x-vercel-ip-country') ?? '').trim().toUpperCase()
+    if (/^[A-Z]{2}$/.test(ip) && request.cookies.get(IP_COUNTRY_COOKIE)?.value !== ip) {
+      supabaseResponse.cookies.set(IP_COUNTRY_COOKIE, ip, { path: '/', maxAge: IP_COUNTRY_MAX_AGE, sameSite: 'lax' })
     }
   }
 

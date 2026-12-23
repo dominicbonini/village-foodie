@@ -106,14 +106,17 @@ export function brevoFollowupSender(apiKey: string): FollowupSend {
   }
 }
 
-export interface FollowupRun { due: number; sent: number; held: number; skipped: number; failed: number }
+export interface FollowupRun { due: number; sent: number; held: number; skipped: number; failed: number
+  /** demo-email (23 December 2026): the demos sent the follow-up in this run — the day-11 reminder (lib/demo-expiry-reminder.ts) waits a
+   *  sweep for them, so one demo never gets two emails in the same hour. */
+  sentIds?: string[] }
 
 /**
  * Sends every follow-up that is due now. Never throws for one demo: each is decided on its own. `send` is the Brevo sender
  * in production and a recorder in the harness; with no sender at all nothing is claimed and nothing is sent.
  */
 export async function sendDueFollowups(supabase: SupabaseClient, now: Date, send: FollowupSend | null): Promise<FollowupRun> {
-  const run: FollowupRun = { due: 0, sent: 0, held: 0, skipped: 0, failed: 0 }
+  const run: FollowupRun = { due: 0, sent: 0, held: 0, skipped: 0, failed: 0, sentIds: [] }
   if (!send) return run
   const latest = new Date(now.getTime() - FOLLOWUP_AFTER_MINS * 60_000).toISOString()
   const earliest = new Date(now.getTime() - FOLLOWUP_MAX_AGE_HOURS * 3_600_000).toISOString()
@@ -150,6 +153,7 @@ export async function sendDueFollowups(supabase: SupabaseClient, now: Date, send
       const outcome = await send({ to, ...msg })
       if (outcome === 'sent') {
         run.sent++
+        run.sentIds?.push(truckId)
         await recordDemoEvent(supabase, { demoId: truckId, event: 'followup_sent', source: 'landing' })
       } else {
         run.failed++

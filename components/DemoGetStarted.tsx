@@ -61,6 +61,7 @@ import PartnerCodeField from '@/components/PartnerCodeField'   // partners-2
 import { resolveLocale } from '@/lib/i18n/locales'
 import '@/lib/i18n/catalog/demoGetStarted'
 import { errorTextIn } from '@/lib/i18n/customer-errors'
+import { demoEmailFor } from '@/lib/demo-board-build'   // demo-email: the sign-up email pre-fill
 import '@/lib/i18n/catalog/errorsOnboarding'
 import '@/lib/i18n/catalog/tradeArea'
 
@@ -114,7 +115,10 @@ type DemoError = string | { code: DemoErrorCode } | { server: { error?: unknown;
 /** A field's problem, held as a code (`demoGetStarted.fieldError.<code>`; 'phoneInvalid' is the shared phone sentence). */
 type FieldErrorCode = 'firstName' | 'lastName' | 'truck' | 'cuisine' | 'phoneMissing' | 'phoneInvalid' | 'email' | 'password' | 'terms'
 
-export function DemoGetStarted({ token, slug, eventSlug = null, label, className, isAdmin = false, extractionSource = null, phone = null, setupLabel, prefillEmail, onOpen, trialMonths = null }: {
+export function DemoGetStarted({ token, slug, eventSlug = null, label, className, isAdmin = false, extractionSource = null, phone = null, setupLabel, prefillEmail, onOpen, trialMonths = null, autoOpen = false }: {
+  /** demo-email (23 December 2026): open the sign-up as soon as this mounts — the day-11 reminder's "Start free, keep my menu" link
+   *  (/try/<slug>?start=1, carried to the order page on a phone). Once per mount. */
+  autoOpen?: boolean
   token?: string
   slug?: string
   /** demo-2 (30 Oct 2026): the trigger's words WHEN SIGN-UP IS OFFERED ("Start free for {months} months, keep my menu", the length read from plans.trial_months).
@@ -193,6 +197,13 @@ export function DemoGetStarted({ token, slug, eventSlug = null, label, className
   // SIGN-UP form (canSetup — not the save-my-menu-only form), it is counted here through the walkthrough route's
   // existing, slug-keyed, demo-only `event` action. Best-effort, never blocks the modal.
   const setOpen = (v: boolean) => {
+    // demo-email (23 December 2026, Part 3): the demo already has the visitor's email (typed in the upload pop-up or "Email me the link",
+    // remembered in this browser — lib/demo-board-build) → the sign-up's email field starts with it, still editable. Never read from the
+    // server: the slug is public on the order page, so the address is never sent back to whoever holds it.
+    if (v && !open && !email.trim()) {
+      const known = prefillEmail || (slug ? demoEmailFor(slug) : '')
+      if (known) setEmail(known)
+    }
     if (v && !open) {
       if (onOpen) onOpen()
       else {
@@ -387,6 +398,15 @@ export function DemoGetStarted({ token, slug, eventSlug = null, label, className
   // a demo nobody has claimed yet), so the walkthrough and the customer order page — which hold the slug only — can
   // offer sign-up too. Before demo-2 this required the token, and the order page always fell back to "Save my menu".
   const canSetup = (process.env.NEXT_PUBLIC_SIGNUP_PUBLIC === 'true' || isAdmin) && !!(token || slug)
+
+  // demo-email: the reminder's sign-up link — opened once, after mount (so the pre-fill in setOpen has its browser memory to read).
+  const autoOpened = useRef(false)
+  useEffect(() => {
+    if (!autoOpen || autoOpened.current) return
+    autoOpened.current = true
+    const t = setTimeout(() => setOpen(true), 0)
+    return () => clearTimeout(t)
+  }, [autoOpen])   // eslint-disable-line react-hooks/exhaustive-deps -- setOpen is this render's; it is called once
 
   // ── THE ONE PLACE THE VARIANT IS DECIDED ────────────────────────────────────────────────────────
   // Order matters. `saveOnly` wins first: when there is no setup path on offer, the upload/sample

@@ -20,6 +20,16 @@
 // redirect (rememberDemoEmail, then the walkthrough). Size and type limits live on the server, as before. The words of all of that are the
 // live keys (`demoUpload.*`). The one difference in what is sent: only the CHOSEN mode's input (a photo in Photo mode, the text in Paste
 // mode) — the live pop-up has no switch and sends whichever it holds.
+//
+// ⛔ demo-email (23 December 2026, docs/demo-email-report.md — Dominic's approved mockups): THE OPTIONAL EMAIL IS BACK, BUT NEVER IN
+// THE WAY. While the demo builds, under the progress: a divider and "Where should we send your demo link? (optional)" (the field never
+// delays or blocks the build); the footer button reads "Building your demo…" (disabled) over "We'll email your demo link and remind you
+// before it's deleted." + the privacy link. The build answers with the slug only when it is done, so the typed email is HELD here and saved
+// right after it returns (POST /api/demo/save-email, source 'building' — the existing save path: 14 days, the link email, the founder's
+// follow-up), then the demo opens exactly as before. A failed save is logged and the demo opens anyway. No (valid) email when the build
+// returns → the "Your demo is ready" screen: the real item count, the same optional field, "Open my demo →" (always enabled; with a valid
+// email it saves first, source 'ready_screen'; empty just opens; invalid shows the error and waits) and "No signup needed".
+// open item 118: the page's own country goes with the build (countryPageOf — /fr/features → FR); /api/demo uses it first.
 import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { DEMO_TEMPLATES } from '@/lib/demo-templates'
@@ -34,11 +44,14 @@ import '@/lib/i18n/catalog/errorsOnboarding'
 import '@/lib/i18n/catalog/landingNew'
 import { errorText } from '@/lib/i18n/customer-errors'
 import { closeUploadPopup, isMenuFile } from './upload-popup-store'
+import { isDemoEmail } from '@/lib/demo-session'
+import { rememberDemoEmail } from '@/lib/demo-board-build'
+import { countryPageOf } from '@/lib/marketing-country'
 import { pseudoString } from './pseudo-locale'
 import { uploadPopupCopyOf, type UploadPopupCopy } from './upload-popup-copy'
 import s from './upload-popup.module.css'
 
-type Phase = 'idle' | 'working' | 'menu_failed' | 'error'
+type Phase = 'idle' | 'working' | 'ready' | 'menu_failed' | 'error'
 type Mode = 'photo' | 'paste'
 type UploadMessageCode = 'somethingWrong' | 'serverUnreachable' | 'sendFailed'
 type UploadMessage = string | { code: UploadMessageCode } | { server: { error?: unknown; code?: unknown; params?: unknown }; code: UploadMessageCode }
@@ -117,7 +130,13 @@ export default function UploadPopup({ open, handedFile, seq, copy: given, dir = 
   const [buildSent, setBuildSent] = useState(false)
   const [buildBusy, setBuildBusy] = useState(false)
   const [dragging, setDragging] = useState(false)
-  // demo-v3-1 (14 December 2026, Dominic): no email field here any more — the visitor can give one at the end of the demo.
+  // demo-v3-1 (14 December 2026, Dominic): no email field before the build — the visitor can give one at the end of the demo.
+  // demo-email (23 December 2026): an OPTIONAL one while it builds and on the ready screen (see the header).
+  const [demoEmail, setDemoEmail] = useState('')
+  const demoEmailRef = useRef('')
+  const [emailBad, setEmailBad] = useState(false)
+  const [built, setBuilt] = useState<{ slug: string; redirectTo: string; items: number } | null>(null)
+  const [opening, setOpening] = useState(false)
 
   // A photo handed over by the drop zone on a later open: take it (in Photo mode), unless a build is under way.
   const [seenSeq, setSeenSeq] = useState(seq)
@@ -147,6 +166,7 @@ export default function UploadPopup({ open, handedFile, seq, copy: given, dir = 
     abortRef.current?.abort()
     setPhase('idle'); setMode('photo'); setFiles([]); setText(''); setMessage(null); setSlowPrompt(false); setSampleOffer(false); setTemplateRun(false)
     setBuildEmail(''); setBuildSent(false); setFailedTruckId(null)
+    setDemoEmail(''); demoEmailRef.current = ''; setEmailBad(false); setBuilt(null); setOpening(false)
   }, [phase])
 
   useEffect(() => {
@@ -185,6 +205,9 @@ export default function UploadPopup({ open, handedFile, seq, copy: given, dir = 
       if (opts.templateId) fd.append('template', opts.templateId)
       else if (mode === 'photo') { for (const f of files) fd.append('file', f) }
       else if (text.trim()) fd.append('text', text.trim())
+      // demo-email (open item 118): the country of the page the pop-up was opened on; /api/demo uses it first when it is switched on.
+      const pageCountry = countryPageOf(window.location.pathname)?.code
+      if (pageCountry) fd.append('pageCountry', pageCountry)
       const res = await fetch('/api/demo', { method: 'POST', body: fd, signal: ac.signal })
       // menu-import-pages-1: Vercel's own 413 (a body over 4.5 MB) is plain text — read it as "too big", not "can't reach the server".
       const data = await res.json().catch(() => (res.status === 413 ? { code: 'file_too_big', params: { mb: Math.floor(MENU_UPLOAD_TOTAL_BYTES / 1_000_000) } } : {}))
@@ -201,7 +224,17 @@ export default function UploadPopup({ open, handedFile, seq, copy: given, dir = 
             advanceStep(i)
           }
         }
-        window.location.assign(data.redirectTo)
+        // demo-email: an email typed while it built (read now — the visitor may have typed it in the last second) → save, then open as
+        // before; none (or not valid) → the ready screen, where the same field stays.
+        const typed = demoEmailRef.current.trim()
+        if (typed && isDemoEmail(typed) && typeof data.slug === 'string') {
+          await saveDemoEmailFor(data.slug, typed, 'building')
+          window.location.assign(data.redirectTo)
+          return
+        }
+        setBuilt({ slug: String(data.slug ?? ''), redirectTo: data.redirectTo, items: Number(data.itemsImported ?? 0) })
+        setEmailBad(!!typed && !isDemoEmail(typed))
+        setPhase('ready')
         return
       }
       if (data.outcome === 'menu_failed') {
@@ -215,6 +248,31 @@ export default function UploadPopup({ open, handedFile, seq, copy: given, dir = 
       setMessage({ code: 'serverUnreachable' })
       setPhase('error')
     }
+  }
+
+  /** demo-email: the existing save path (14 days, the link email, the founder's follow-up), counted by where the email was typed. Never
+   *  stops the demo opening: a failure is logged and the caller opens it anyway. The address is remembered in this browser for the
+   *  sign-up pre-fill (components/DemoGetStarted.tsx). */
+  const saveDemoEmailFor = async (slug: string, email: string, source: 'building' | 'ready_screen') => {
+    rememberDemoEmail(slug, email)
+    try {
+      const res = await fetch('/api/demo/save-email', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug, email, source }),
+      })
+      if (!res.ok) console.warn('[upload-popup] demo email not saved:', res.status)
+    } catch (err) {
+      console.warn('[upload-popup] demo email not saved:', err)
+    }
+  }
+
+  /** The ready screen's "Open my demo →": a valid email is saved first; an empty field just opens; an invalid one shows the error. */
+  const openDemo = async () => {
+    if (!built || opening) return
+    const typed = demoEmail.trim()
+    if (typed && !isDemoEmail(typed)) { setEmailBad(true); return }
+    setOpening(true)
+    if (typed) await saveDemoEmailFor(built.slug, typed, 'ready_screen')
+    window.location.assign(built.redirectTo)
   }
 
   const sendBuildRequest = async () => {
@@ -252,6 +310,28 @@ export default function UploadPopup({ open, handedFile, seq, copy: given, dir = 
   const messageText = message == null ? null : typeof message === 'string' ? message
     : 'server' in message ? errorText(tErrKeys, message.server, t(`error.${message.code}`)) : t(`error.${message.code}`)
   const standIn = tKeys.rich('standIn', { b: c => <strong>{c}</strong> })
+  // demo-email: the pop-up's new words (landingNew.upload.*, en-GB until the translator's run) — pseudo-localised under dev ?pseudo=1
+  const tUp = (k: string, v?: Record<string, string | number>) => {
+    const w = tNew(`upload.${k}` as Parameters<typeof tNew>[0], v as never)
+    return pseudo ? pseudoString(w) : w
+  }
+  const emailField = (
+    <div className={s.emailBlock} data-upload-email="">
+      <label htmlFor="upload-demo-email" className={s.fieldLabel}>
+        {tUp('emailAsk')} <span className={s.optional}>{tUp('emailOptional')}</span>
+      </label>
+      <input id="upload-demo-email" type="email" inputMode="email" autoComplete="email" className={emailBad ? `${s.input} ${s.inputBad}` : s.input}
+        value={demoEmail} placeholder={t('emailPlaceholder')} aria-invalid={emailBad || undefined}
+        aria-describedby={emailBad ? 'upload-demo-email-hint upload-demo-email-error' : 'upload-demo-email-hint'}
+        onChange={e => { setDemoEmail(e.target.value); demoEmailRef.current = e.target.value; if (emailBad) setEmailBad(false) }}
+        onKeyDown={e => { if (e.key === 'Enter' && phase === 'ready') { e.preventDefault(); void openDemo() } }} />
+      {emailBad && <p id="upload-demo-email-error" className={s.error} role="alert">{t('emailInvalid')}</p>}
+      <p id="upload-demo-email-hint" className={s.emailHint}>{tUp('emailHint')}</p>
+    </div>
+  )
+  const emailNote = (
+    <p className={s.note}>{tUp('emailFinePrint')} <a href={privacyHref} target="_blank" rel="noopener noreferrer">{copy.privacy}</a></p>
+  )
   if (!open || typeof document === 'undefined') return null
   const sample = () => {
     if (!SAMPLE_TEMPLATE) return
@@ -263,7 +343,7 @@ export default function UploadPopup({ open, handedFile, seq, copy: given, dir = 
       <div ref={dialogRef} className={s.card} role="dialog" aria-modal="true" aria-labelledby="upload-popup-title" tabIndex={-1} onClick={e => e.stopPropagation()}>
         {/* ── header ── */}
         <div className={s.head}>
-          <h2 id="upload-popup-title" className={s.title}>{phase === 'menu_failed' ? t('failedHeading') : t('dialogLabel')}</h2>
+          <h2 id="upload-popup-title" className={s.title}>{phase === 'menu_failed' ? t('failedHeading') : phase === 'ready' ? tUp('readyTitle') : t('dialogLabel')}</h2>
           {phase !== 'working' && (
             <button type="button" className={s.close} onClick={close} aria-label={t('close')}>×</button>
           )}
@@ -294,6 +374,16 @@ export default function UploadPopup({ open, handedFile, seq, copy: given, dir = 
                   )}
                 </div>
               )}
+              {emailField}
+            </div>
+          )}
+
+          {phase === 'ready' && built && (
+            <div className={s.ready} data-upload-ready="">
+              <div className={s.readyTick} aria-hidden="true">✓</div>
+              <p className={s.readyCount} data-upload-ready-count={built.items}>{tUp('readyItems', { count: built.items })}</p>
+              <p className={s.readySee}>{tUp('readySee')}</p>
+              {emailField}
             </div>
           )}
 
@@ -382,6 +472,19 @@ export default function UploadPopup({ open, handedFile, seq, copy: given, dir = 
         </div>
 
         {/* ── footer ── */}
+        {phase === 'working' && (
+          <div className={s.foot}>
+            <button type="button" className={s.primary} disabled data-upload-building="">{tUp('building')}</button>
+            {emailNote}
+          </div>
+        )}
+        {phase === 'ready' && (
+          <div className={s.foot}>
+            <button type="button" className={s.primary} onClick={() => void openDemo()} data-upload-open="">{tUp('openDemo')}</button>
+            <p className={s.noSignup}>{tUp('noSignup')}</p>
+            {emailNote}
+          </div>
+        )}
         {(phase === 'idle' || phase === 'error') && (
           <div className={s.foot}>
             <button type="button" className={s.primary} onClick={() => submit()} disabled={!canSubmit} data-upload-build="">{t('build')}</button>

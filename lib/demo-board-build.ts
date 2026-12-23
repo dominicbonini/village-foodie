@@ -78,14 +78,16 @@ export function clearDemoCompanion(slug: string): void {
   setDemoCompanion(slug, { after: rec.after, key: null })
 }
 
-/** The email this browser typed before building this demo (for the "Start free" prefill), or ''. */
+/** The email this browser gave for this demo (for the "Start free" prefill), or ''. demo-email (23 December 2026): this tab first, then
+ *  this browser (localStorage) — so the demo link opened from the email, in a new tab, still pre-fills sign-up. */
 export function demoEmailFor(slug: string): string {
-  if (typeof window === 'undefined') return ''
-  try { return sessionStorage.getItem(emailKey(slug)) ?? '' } catch { return '' }
+  if (typeof window === 'undefined' || !slug) return ''
+  try { return sessionStorage.getItem(emailKey(slug)) || localStorage.getItem(emailKey(slug)) || '' } catch { return '' }
 }
 export function rememberDemoEmail(slug: string, email: string): void {
   if (typeof window === 'undefined' || !slug || !email) return
   try { sessionStorage.setItem(emailKey(slug), email.trim()) } catch { /* private mode — no prefill */ }
+  try { localStorage.setItem(emailKey(slug), email.trim()) } catch { /* private mode — no prefill */ }
 }
 
 /** Clears the two retired flags for a dashboard token (the old welcome / baseline). Safe anywhere. */

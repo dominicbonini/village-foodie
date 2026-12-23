@@ -105,8 +105,13 @@ export function DemoWalkthrough({ slug, kitchenToken = null, questionToken = nul
   const bannerLocale = useAppLocale()   // demo-v3-2: the 18 languages whose banner reads only "Demo" (lib/demo-banner.ts)
 
   // `?view=kitchen` — read after mount (no Suspense boundary for one optional string, as app/admin does).
+  // demo-email (23 December 2026): `?start=1` — the day-11 reminder's "Start free, keep my menu": the sign-up opens straight away (the
+  // laptop's top-bar button; on a phone the order page's banner button, the flag carried there).
+  const [startSignup, setStartSignup] = useState(false)
   useEffect(() => {
-    const v = new URLSearchParams(window.location.search).get('view')
+    const q = new URLSearchParams(window.location.search)
+    const v = q.get('view')
+    if (q.get('start') === '1') setStartSignup(true)
     if (v === 'kitchen') setView('kitchen')
     setExtraKey(demoCompanion(slug)?.key ?? null)
   }, [slug])
@@ -135,8 +140,8 @@ export function DemoWalkthrough({ slug, kitchenToken = null, questionToken = nul
 
   // A phone that is not on the kitchen step goes to the real order page (step 1).
   useEffect(() => {
-    if (phase === 'ready' && !wide && view === 'order') window.location.replace(`/trucks/${encodeURIComponent(slug)}/order`)
-  }, [phase, wide, view, slug])
+    if (phase === 'ready' && !wide && view === 'order') window.location.replace(`/trucks/${encodeURIComponent(slug)}/order${startSignup ? '?start=1' : ''}`)
+  }, [phase, wide, view, slug, startSignup])
 
   const tellBoard = useCallback(() => {
     try { kitchenFrame.current?.contentWindow?.postMessage({ type: 'hg-demo-refresh' }, window.location.origin) } catch { /* it polls */ }
@@ -202,10 +207,11 @@ export function DemoWalkthrough({ slug, kitchenToken = null, questionToken = nul
   const endRun = () => { clearDemoCompanion(slug); setExtraKey(null); companionAsked.current = null }
 
   const months = info?.trialMonths ?? 0
-  const startFree = (className: string, label = t('startFreeMonths', { months })) => (
+  const startFree = (className: string, label = t('startFreeMonths', { months }), autoOpen = false) => (
     <DemoGetStarted
       slug={slug}
       prefillEmail={demoEmailFor(slug)}
+      autoOpen={autoOpen}
       extractionSource={info?.extractionSource ?? null}
       setupLabel={label}
       trialMonths={months}
@@ -249,7 +255,7 @@ export function DemoWalkthrough({ slug, kitchenToken = null, questionToken = nul
           <FlowLogo variant="header" />
           <span className="bg-orange-100 text-orange-700 text-[11px] font-black uppercase tracking-wide px-2 py-0.5 rounded-full" data-demo-pill>{tDemo('marker')}</span>
           <div className="ml-auto">
-            {startFree('whitespace-nowrap bg-orange-600 hover:bg-orange-700 text-white text-sm font-black px-4 py-2 rounded-full', `${t('startFreeMonths', { months })} →`)}
+            {startFree('whitespace-nowrap bg-orange-600 hover:bg-orange-700 text-white text-sm font-black px-4 py-2 rounded-full', `${t('startFreeMonths', { months })} →`, startSignup)}
           </div>
         </header>
         <div className="flex-1 w-full max-w-[1440px] mx-auto px-6 py-6 grid grid-cols-[400px_1fr] gap-8 items-start">

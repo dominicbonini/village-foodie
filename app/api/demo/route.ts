@@ -76,6 +76,7 @@ export async function POST(req: NextRequest) {
   let text: string | null = null
   let templateId: string | null = null
   let email = ''
+  let pageCountry: string | null = null
 
   try {
     const form = await req.formData()
@@ -88,6 +89,9 @@ export async function POST(req: NextRequest) {
     templateId = typeof tpl === 'string' && tpl.trim() ? tpl.trim() : null
     const em = form.get('email')
     email = typeof em === 'string' ? em.trim() : ''
+    // demo-email (open item 118): the country of the page the pop-up was opened on — two letters, or nothing.
+    const pc = form.get('pageCountry')
+    pageCountry = typeof pc === 'string' && /^[A-Za-z]{2}$/.test(pc.trim()) ? pc.trim().toUpperCase() : null
     // demo-v3-1: the tips tick box is gone and the Privacy Policy no longer offers it — a 'marketing' field from an old pop-up is ignored.
   } catch {
     return NextResponse.json(onboardingErrorBody(DEFAULT_LOCALE, 'upload_unreadable'), { status: 400 })
@@ -159,7 +163,9 @@ export async function POST(req: NextRequest) {
     // 🔴 THE DEMO IS BUILT IN THE VISITOR'S COUNTRY (Language Phase 2) — the marketing pages' rule (?country → the
     // hg_country cookie → where the request comes from), switched-on countries only, else GB. While the US is
     // switched off this is always GB. provisionDemo falls back to GB again for anything it cannot use.
-    const country = await visitorCountryCodeOf(req)
+    // demo-email (23 December 2026, open item 118): the PAGE's country first (the pop-up sends it), when it is switched on; then the
+    // same ?country → cookie → IP → GB order. The menu's own currency below still overrides it when the two differ.
+    const country = await visitorCountryCodeOf(req, { pageCountry })
     // 🔴 demo-currency (23 December 2026): the menu's own currency may move the demo to a country that uses it (prices
     // kept as printed), or keep this country and show the dishes unpriced — lib/menu-currency.ts. The IP country is
     // passed on its own: the franc rule and the move both look at where the visitor actually is, not at a cookie.

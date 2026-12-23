@@ -16,6 +16,7 @@ import type { LandingContext } from './landing-current-sections'
 import { HeroSection, DoesSection, StepsSection, TestimonialSection, PricingBlock, FinalSection } from './landing-current-sections'
 import { ChalkboardNew, WhatItDoesNew } from './landing-new-sections'
 import { LandingHeader } from './LandingHeader'
+import { LocationBanner } from './LocationBanner'   // demo-email, Part 5
 import { HeroOrderDemo, heroTimeOf } from './HeroOrderDemo'
 import { FeatureStrip } from './FeatureStrip'
 import { OrderingSection } from './OrderingSection'
@@ -78,7 +79,11 @@ const HeroNew = (async ({ ctx }: { ctx: LandingContext }) => {
   // landing-local-1: the page country's sample prices (its currency and price level) and customers' names — ./sample-data.ts
   const heroCopy = heroCopyFor(locale, landingSampleFor(ctx.s.countryCode, locale, moneyFormatOf(ctx.s)))
   return createElement(Fragment, null,
-    createElement(LandingHeader, { locale, dir, hrefs, words: ps(ctx, landingHeaderWordsFor(locale)), copy: ps(ctx, landingHeaderCopyFor(locale)) }),
+    // demo-email (23 December 2026, Part 5): the location strip above the header — in the header's own slot (a nested fragment), so the
+    // hero's and every later element's position (and React id) is unchanged.
+    createElement(Fragment, null,
+      createElement(LocationBanner, { visitor: ctx.visitor, locale }),
+      createElement(LandingHeader, { locale, dir, hrefs, words: ps(ctx, landingHeaderWordsFor(locale)), copy: ps(ctx, landingHeaderCopyFor(locale)) })),
     createElement(SiteLookAutoOn),
     createElement(HeroOrderDemo, { locale, dir, trialMonths: ctx.trialMonths, time: heroTimeOf(ctx.s),
       words: ps(ctx, heroWordsFor(locale, ctx.trialMonths)), copy: pseudo ? pseudoHero(heroCopy) : heroCopy }))

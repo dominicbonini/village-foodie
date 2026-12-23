@@ -276,7 +276,8 @@
     "seo-wording-2.cjs",
     "repeat-events.cjs",
     "website-content-v3.cjs",
-    "demo-currency.cjs"
+    "demo-currency.cjs",
+    "demo-email.cjs"
   ],
   "excluded": {
     "$comment": "Every other scripts/*.cjs file, with the reason it is NOT in the list above. The runner checks this covers the directory.",
@@ -292,6 +293,8 @@
         "repeat-events-screens.cjs",
         "_demo-currency-live.cjs",
         "_demo-currency-fix-pnksj3.cjs",
+        "_demo-email-live.cjs",
+        "_demo-email-rescan.cjs",
         "migrate-from-sheets.cjs",
         "register-payment-domain.cjs",
         "db-migrate.cjs",

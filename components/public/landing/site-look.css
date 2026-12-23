@@ -71,3 +71,7 @@ body:has(.hg-look-new) .hg-range::-webkit-slider-thumb { background: var(--hg-or
 body:has(.hg-look-new) .hg-range::-moz-range-thumb { background: var(--hg-orange); }
 body:has(.hg-look-new) .hg-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(242, 107, 29, .45), 0 1px 6px rgba(0, 0, 0, .22); }
 body:has(.hg-look-new) .hg-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(242, 107, 29, .45), 0 1px 6px rgba(0, 0, 0, .22); }
+
+/* demo-email (23 December 2026, Part 5): the DEV-ONLY look pill (SiteLookToggle, fixed at top: 84px) is hidden while the location strip
+   shows, so it never sits over it. Production never draws the pill. */
+html:has([data-hg-locbar][data-show]) [data-site-look-toggle] { display: none; }

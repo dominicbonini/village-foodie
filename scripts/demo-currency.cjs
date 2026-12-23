@@ -24,7 +24,9 @@ const read = f => fs.readFileSync(path.join(REPO, f), 'utf8')
 
   head('1 · the printed symbol')
   const cls = p => JSON.stringify(L.classifyPrinted(p))
-  t('"F", "Fr", "FCFA", "F CFA", "CFA", "francs" → the franc family (XPF/XOF/XAF)', ['F', 'Fr', 'FCFA', 'F CFA', 'CFA', 'francs', 'FRS'].every(p => cls(p) === JSON.stringify({ family: ['XPF', 'XOF', 'XAF'] })), ['F', 'FCFA'].map(cls))
+  t('"F", "Fr", "francs" → the franc family (XPF/XOF/XAF)', ['F', 'Fr', 'francs', 'FRS'].every(p => cls(p) === JSON.stringify({ family: ['XPF', 'XOF', 'XAF'] })), ['F', 'Fr'].map(cls))
+  // demo-email (open item 124): the CFA abbreviations are XOF or XAF only — never XPF
+  t('"FCFA", "F CFA", "CFA", "francs CFA" → XOF/XAF only, never XPF', ['FCFA', 'F CFA', 'CFA', 'francs CFA', 'F.CFA'].every(p => cls(p) === JSON.stringify({ family: ['XOF', 'XAF'] })), ['FCFA', 'F CFA', 'francs CFA'].map(cls))
   t('"XPF", "FCFP", "CFP" → XPF; "XOF" → XOF; "XAF" → XAF (explicit)', cls('XPF') === '{"explicit":"XPF"}' && cls('FCFP') === '{"explicit":"XPF"}' && cls('F CFP') === '{"explicit":"XPF"}' && cls('XOF') === '{"explicit":"XOF"}' && cls('XAF') === '{"explicit":"XAF"}')
   t('"CHF", "SFr", "Fr." → CHF', cls('CHF') === '{"explicit":"CHF"}' && cls('SFr') === '{"explicit":"CHF"}' && cls('Fr.') === '{"explicit":"CHF"}')
   t('"€", "$", none → nothing of its own (the model\'s code decides)', cls('€') === '{}' && cls('$') === '{}' && cls(null) === '{}')
@@ -39,6 +41,11 @@ const read = f => fs.readFileSync(path.join(REPO, f), 'utf8')
   t('a model that "knows" a bare F is XPF is not believed', res(read1('F', null, 'XPF'), null).code === null)
   t('"€" with the model\'s EUR → EUR (model)', (r => r.code === 'EUR' && r.via === 'model')(res(read1('€', null, 'EUR'), null)))
   t('nothing printed, no code → none, not uncertain', (r => r.code === null && !r.uncertain)(res(read1(null), null)))
+  // demo-email (open item 124): "FCFA" is never the CFP franc, even from a New Caledonian IP or with an NC hint
+  t('"FCFA" from an NC IP → none, uncertain between XOF/XAF only (never XPF)', (r => r.code === null && r.uncertain && JSON.stringify(r.candidates) === '["XOF","XAF"]')(res(read1('FCFA'), 'NC')))
+  t('"F CFA" with the hint NC and a French IP → none (the hint is not a CFA country)', res(read1('F CFA', 'NC'), 'FR').code === null)
+  t('"FCFA" from a Senegal IP → XOF; from a Gabon IP → XAF', res(read1('FCFA'), 'SN').code === 'XOF' && res(read1('FCFA'), 'GA').code === 'XAF')
+  t('"FCFP" from a Senegal IP → XPF (explicit, unchanged)', res(read1('FCFP'), 'SN').code === 'XPF')
 
   head('3 · "price currency suspect" — median above 100 × (Pro monthly ÷ 3)')
   t('median of the priced dishes (0s left out)', L.medianPrice([0, 2200, 2400, 3400]) === 2400 && L.medianPrice([0]) === null && L.medianPrice([2, 4]) === 3)

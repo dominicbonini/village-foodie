@@ -8,7 +8,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { isDemoIdentifier } from '@/lib/demo'
-import { saveDemoEmail, markReturnEmailSent } from '@/lib/demo-session'
+import { saveDemoEmail, markReturnEmailSent, recordDemoVisitorEmail } from '@/lib/demo-session'
+import { recordDemoEvent } from '@/lib/demo-events'   // demo-email: where a pop-up email came from
+import { isAdminRequest } from '@/lib/demo-guard'
 import { HATCHGRAB_SENDER } from '@/lib/email-config'
 import { demoSaveEmail } from '@/lib/account-emails'   // emails-i18n-1: the email itself (its logo comes from lib/brand there)
 // Language Phase 1c (docs/language-phase-1c-report.md): a refusal of ours is `{ error, code, params }`
@@ -41,8 +43,12 @@ export async function POST(req: NextRequest) {
   let token = ''
   let slug = ''
   let email = ''
+  // demo-email (23 December 2026): the upload pop-up says where the email was typed — 'building' (while the demo was building) or
+  // 'ready_screen' (its "Your demo is ready" screen). Any other caller sends none and is handled exactly as before.
+  let source: 'building' | 'ready_screen' | null = null
   try {
     const body = await req.json()
+    source = body.source === 'building' || body.source === 'ready_screen' ? body.source : null
     token = typeof body.token === 'string' ? body.token.trim() : ''
     slug = typeof body.slug === 'string' ? body.slug.trim() : ''
     email = typeof body.email === 'string' ? body.email.trim() : ''
@@ -78,6 +84,13 @@ export async function POST(req: NextRequest) {
   if (!saved.ok || !saved.expiresAt) {
     // Honest failure — the visitor asked us to keep something and we couldn't. Do not pretend otherwise.
     return NextResponse.json(onboardingErrorBody(locale, 'demo_save_failed'), { status: 500 })
+  }
+  // demo-email: a pop-up email is ALSO the demo's visitor email (visitor_email + email_given_at), as "Email me the link" stores it —
+  // that is what starts the founder's one-hour follow-up (lib/demo-followup.ts), makes the day-11 reminder due later
+  // (lib/demo-expiry-reminder.ts) and pre-fills sign-up — and it is counted by where it was typed. Best-effort: never fails the save.
+  if (source) {
+    await recordDemoVisitorEmail(supabase, truck.id as string, email, false)
+    await recordDemoEvent(supabase, { demoId: truck.id as string, event: source === 'building' ? 'email_building' : 'email_ready_screen', byAdmin: await isAdminRequest(req) })
   }
 
   // A country the loader refuses falls back to the UK's settings (timeSettingsOr logs it), as the words fall back to en-GB.

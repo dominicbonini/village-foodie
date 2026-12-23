@@ -118,3 +118,20 @@
 /* menu-import-pages-1 (14 December 2026): Photo mode once a page is chosen — the page cards (components/menu/MenuPageCards.tsx) in the
    area's frame, at their own height (no 196px minimum). */
 .pagesArea { margin-top: 16px; padding: 16px; border: 1.5px solid #E5DDD4; border-radius: 16px; background: #FFFFFF; }
+
+/* demo-email (23 December 2026, Dominic's approved mockups): the optional email — under the build's progress (a divider, then the field),
+   and on the "Your demo is ready" screen. The field is the pop-up's own .input; the error is its .error. */
+.emailBlock { width: 100%; margin-top: 18px; padding-top: 18px; border-top: 1px solid #F1ECE6; text-align: start; }
+.optional { font-weight: 400; color: #6B7280; }
+.inputBad { border-color: #F87171; }
+.emailHint { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: #6B7280; }
+.ready { padding: 8px 0 20px; text-align: center; }
+.readyTick { width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, #10B981 14%, #FFFFFF); color: #047857; font-size: 26px; font-weight: 800; }
+.readyCount { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.35; color: var(--hg-navy); }
+.readySee { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: #4A5568; }
+.noSignup { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: #4A5568; }
+@media (max-width: 759.98px) {
+  .emailHint { font-size: 12px; }
+  .emailBlock { margin-top: 14px; padding-top: 14px; }
+}

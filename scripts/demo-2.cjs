@@ -133,8 +133,11 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     t('the live pop-up: no email field or tips box; Build and "See sample menu" need only a menu; the privacy line is just the link',
       !/data-demo-email|emailOk|setMarketing|fd\.append\('email'|fd\.append\('marketing'/.test(up) && /const canSubmit = !!file \|\| !!text\.trim\(\)/.test(up)
       && !/disabled=\{!emailOk\}/.test(up) && /const privacyHref = useLegalPath\('privacy'\)/.test(up) && /data-demo-privacy>\s*<a href=\{privacyHref\}[^>]*>\{tNew\('upload\.privacy'\)\}<\/a>\s*<\/p>/.test(up))
-    t('the new landing\'s pop-up: the same (no email field, no tips box, only the Privacy policy link)',
-      !/emailOk|askEmail|setMarketing|fd\.append\('email'|fd\.append\('marketing'|emailNote/.test(np) && /const canSubmit = hasMenu/.test(np))
+    // ⚠️ RE-PINNED (demo-email, 23 December 2026, Dominic's approved mockup): the new landing's pop-up asks for an OPTIONAL email while
+    // building / on the ready screen, saved through save-email after the build (scripts/demo-email.cjs §6). Still: no tips box, the
+    // build never sends or waits for an email, Build needs only a menu.
+    t('the new landing\'s pop-up: no tips box; the build posts no email and needs only a menu (the optional email is demo-email\'s)',
+      !/askEmail|setMarketing|fd\.append\('email'|fd\.append\('marketing'/.test(np) && /const canSubmit = hasMenu/.test(np))
     const en = JSON.parse(read('messages/en-GB.json'))
     t('…and their words are gone from the messages (demoUpload.emailNote / marketing, landingNew.upload.emailNote)',
       en.demoUpload.emailNote === undefined && en.demoUpload.marketing === undefined && en.landingNew.upload.emailNote === undefined && en.landingNew.upload.privacy === 'Privacy policy', en.landingNew.upload.privacy)
@@ -322,7 +325,8 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     t('an operator truck\'s id is never recorded', rows(pg, 'demo_events').length === 0)
     // ⚠️ RE-PINNED (demo-kitchen-2, 7 December 2026): an eleventh step, 'followup_sent' — the founder's one follow-up email.
     // ⚠️ RE-PINNED (demo-v3-1, 14 December 2026): a thirteenth step, 'email_given' — "Email me the link" at the end of the demo.
-    t('the thirteen steps: demo-2\'s ten, plus followup_sent (demo-kitchen-2), question_sent (demo-kitchen-4) and email_given (demo-v3-1)', JSON.stringify(F.DEMO_EVENTS) === JSON.stringify(['build_started', 'build_ok', 'build_failed', 'sample_used', 'menu_viewed', 'order_placed', 'cooking_started', 'ready_pressed', 'signup_started', 'signup_done', 'followup_sent', 'question_sent', 'email_given']))
+    // ⚠️ RE-PINNED (demo-email, 23 December 2026): sixteen — email_building, email_ready_screen, expiry_reminder_sent (migration 20261181).
+    t('the sixteen steps: demo-2\'s ten, plus followup_sent (demo-kitchen-2), question_sent (demo-kitchen-4), email_given (demo-v3-1) and demo-email\'s three', JSON.stringify(F.DEMO_EVENTS) === JSON.stringify(['build_started', 'build_ok', 'build_failed', 'sample_used', 'menu_viewed', 'order_placed', 'cooking_started', 'ready_pressed', 'signup_started', 'signup_done', 'followup_sent', 'question_sent', 'email_given', 'email_building', 'email_ready_screen', 'expiry_reminder_sent']))
     const f = F.demoFunnel([
       { demo_id: null, event: 'build_started', source: 'landing' }, { demo_id: null, event: 'build_started', source: 'landing' },
       { demo_id: 'demo-a', event: 'menu_viewed', source: 'landing' }, { demo_id: 'demo-a', event: 'menu_viewed', source: 'landing' },
@@ -379,7 +383,8 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     db({ ...demoSeed({ demo_sessions: [{ truck_id: TRUCK, public_ref: 'tacoman', discovery_truck_id: null, first_opened_at: null, extraction_source: 'template', expires_at: '2026-11-29T12:00:00Z' }] }), plans, plan_prices: [], plan_features: [] })
     W.clearCountrySettingsCache?.(); W.clearPlanCatalogCache?.()
     const info = await (await kit.quietAsync(() => wget(`slug=${SLUG}&info=1`))).json()
-    t('/api/demo/walkthrough?info=1 answers the extraction source, and no token', info.ok === true && info.extractionSource === 'template' && Object.keys(info).sort().join() === 'extractionSource,ok', JSON.stringify(info))
+    // ⚠️ RE-PINNED (demo-email, 23 December 2026): it also says pricesBlank (the stored currency plan is "unprice"; open item 120).
+    t('/api/demo/walkthrough?info=1 answers the extraction source and pricesBlank, and no token', info.ok === true && info.extractionSource === 'template' && info.pricesBlank === false && Object.keys(info).sort().join() === 'extractionSource,ok,pricesBlank', JSON.stringify(info))
     const ob = await (await kit.quietAsync(() => wpost({ slug: SLUG, action: 'open' }))).json()
     t('…and open carries it for the walkthrough', ob.extractionSource === 'template', JSON.stringify(ob))
     // Rendered with signup ON: a SAMPLE demo reads the sample button on every surface; an uploaded one the upload button.

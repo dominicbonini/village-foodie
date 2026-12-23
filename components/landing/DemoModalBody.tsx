@@ -39,6 +39,7 @@ import '@/lib/i18n/catalog/demoUpload'
 import '@/lib/i18n/catalog/landingNew'   // demo-v3-1: "Privacy policy" (landingNew.upload.privacy, reused)
 import { errorText } from '@/lib/i18n/customer-errors'
 import '@/lib/i18n/catalog/errorsOnboarding'
+import { countryPageOf } from '@/lib/marketing-country'   // demo-email (open item 118): the page's own country goes with the build
 
 type Phase = 'idle' | 'working' | 'menu_failed' | 'error'
 /** A message this modal words itself (`demoUpload.error.<code>`), held in state as a code; a route's own words are
@@ -202,6 +203,9 @@ export default function DemoModalBody({ open, setOpen }: { open: boolean; setOpe
         for (const f of files) fd.append('file', f)
         if (text.trim()) fd.append('text', text.trim())
       }
+      // demo-email (open item 118): the country of the page the pop-up was opened on (/fr/features → FR); /api/demo uses it first.
+      const pageCountry = countryPageOf(window.location.pathname)?.code
+      if (pageCountry) fd.append('pageCountry', pageCountry)
       const res = await fetch('/api/demo', { method: 'POST', body: fd, signal: ac.signal })
       // menu-import-pages-1: Vercel's own 413 (a body over 4.5 MB) is plain text — read it as "too big", not "can't reach the server".
       const data = await res.json().catch(() => (res.status === 413 ? { code: 'file_too_big', params: { mb: Math.floor(MENU_UPLOAD_TOTAL_BYTES / 1_000_000) } } : {}))

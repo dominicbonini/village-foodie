@@ -110,7 +110,17 @@
     "modeLabel": "How to add your menu",
     "dragHere": "or drag it here",
     "pastePlaceholder": "Paste your menu here — dishes and prices",
-    "privacy": "Privacy policy"
+    "privacy": "Privacy policy",
+    "emailAsk": "Where should we send your demo link?",
+    "emailOptional": "(optional)",
+    "emailHint": "Come back to your demo anytime.",
+    "building": "Building your demo…",
+    "emailFinePrint": "We’ll email your demo link and remind you before it’s deleted.",
+    "readyTitle": "Your demo is ready",
+    "readyItems": "{count, plural, one {# item added} other {# items added}}",
+    "readySee": "See your ordering page and kitchen screen.",
+    "openDemo": "Open my demo →",
+    "noSignup": "No signup needed"
   },
   "more": {
     "eyebrow": "Everything else you need",

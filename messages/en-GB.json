@@ -7361,7 +7361,8 @@
     "startFreeMonths": "{months, plural, =0 {Start free} one {Start free – # month free} other {Start free – # months free}}",
     "emailLink": "Email me the link",
     "linkSent": "Sent",
-    "waitingFirst": "Waiting for your first order"
+    "waitingFirst": "Waiting for your first order",
+    "pricesBlank": "We couldn’t tell your menu’s currency, so prices are blank in this demo."
   },
   "errorPage": {
     "notFoundTitle": "Page not found",
@@ -7858,7 +7859,17 @@
       "modeLabel": "How to add your menu",
       "dragHere": "or drag it here",
       "pastePlaceholder": "Paste your menu here — dishes and prices",
-      "privacy": "Privacy policy"
+      "privacy": "Privacy policy",
+      "emailAsk": "Where should we send your demo link?",
+      "emailOptional": "(optional)",
+      "emailHint": "Come back to your demo anytime.",
+      "building": "Building your demo…",
+      "emailFinePrint": "We’ll email your demo link and remind you before it’s deleted.",
+      "readyTitle": "Your demo is ready",
+      "readyItems": "{count, plural, one {# item added} other {# items added}}",
+      "readySee": "See your ordering page and kitchen screen.",
+      "openDemo": "Open my demo →",
+      "noSignup": "No signup needed"
     },
     "more": {
       "eyebrow": "Everything else you need",
@@ -8457,5 +8468,20 @@
       "closing": "HatchGrab combines online pre-orders and kitchen management in one system built for food trucks and mobile caterers. Customers choose when to collect, and your team sees online and walk-up orders on one kitchen screen. Try it free, no card needed.",
       "linkText": "How to take online pre-orders for your food truck"
     }
+  },
+  "demoExpiryReminder": {
+    "subject": "Your HatchGrab demo will be deleted on {date}",
+    "heading": "Your demo will be deleted on {date}",
+    "body": "Your menu is already set up in your demo. Start free to keep it and start taking orders.",
+    "button": "Start free, keep my menu",
+    "noCard": "No card needed.",
+    "openDemo": "Or open your demo",
+    "signoffName": "Dominic",
+    "signoffTeam": "HatchGrab"
+  },
+  "locationBanner": {
+    "question": "In {country}?",
+    "link": "See local prices →",
+    "close": "Close"
   }
 }

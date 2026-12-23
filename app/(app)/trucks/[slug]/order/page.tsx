@@ -5163,11 +5163,16 @@ function Hdr({ slug, truck, scrolled, showBack = true, bannerRef }: { slug: stri
   // variant the dashboard and kitchen screen show (a SAMPLE demo never reads "your menu"). Demo only — a real truck's
   // order page fetches nothing new.
   const [demoExtractionSource, setDemoExtractionSource] = useState<string | null>(null)
+  // demo-email (23 December 2026, open item 120, Dominic's approved wording): a demo whose prices were left blank (the menu's currency
+  // could not be used — demo-currency) says so in ONE line on this, the walkthrough's first step. Every other demo: nothing.
+  const [demoPricesBlank, setDemoPricesBlank] = useState(false)
+  // demo-email: `?start=1` (the day-11 reminder's sign-up link, carried here from /try/<slug> on a phone) opens the banner's sign-up.
+  const demoStartSignup = useSyncExternalStore(noFrameSubscribe, () => isDemo && new URLSearchParams(window.location.search).get('start') === '1', () => false)
   useEffect(() => {
     if (!isDemo) return
     let cancelled = false
     fetch(`/api/demo/walkthrough?slug=${encodeURIComponent(slug)}&info=1`).then(r => r.json())
-      .then(d => { if (!cancelled && d?.ok) setDemoExtractionSource(d.extractionSource ?? null) }).catch(() => null)
+      .then(d => { if (!cancelled && d?.ok) { setDemoExtractionSource(d.extractionSource ?? null); setDemoPricesBlank(d.pricesBlank === true) } }).catch(() => null)
     return () => { cancelled = true }
   }, [isDemo, slug])
   // Customer-facing name — trailing "(code)" stripped for display only. See lib/demo.ts.
@@ -5239,10 +5244,15 @@ function Hdr({ slug, truck, scrolled, showBack = true, bannerRef }: { slug: stri
       <div ref={bannerRef} className="sticky top-[60px] z-40 shadow-sm" data-demo-strip>
         <div className="flex items-center justify-center gap-3 h-11 px-3 bg-orange-50 border-b border-orange-200" data-demo-slim>
           <p className="min-w-0 truncate text-sm font-bold text-orange-700" data-demo-slim-text>{demoBannerLabel(bannerLocale, tDemo('marker'), tWalkBanner('customerView'))}</p>
-          <DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} setupLabel={tWalkBanner('bannerStart')}
+          <DemoGetStarted slug={slug} extractionSource={demoExtractionSource} phone={truck?.phone ?? null} autoOpen={demoStartSignup} setupLabel={tWalkBanner('bannerStart')}
             className="shrink-0 whitespace-nowrap bg-orange-600 hover:bg-orange-700 text-white text-sm font-black leading-none px-3.5 py-2 rounded-full" />
         </div>
       </div>
+    )}
+    {/* demo-email (open item 120): the one line, under the banner (or at the top of the laptop's phone frame), scrolling with the page —
+        not sticky, so the sticky menu bar's offset (header + banner) is unchanged. */}
+    {isDemo && demoPricesBlank && (
+      <p className="px-4 py-2 text-center text-xs font-semibold text-slate-600 bg-slate-50 border-b border-slate-200" data-demo-prices-blank>{tWalkBanner('pricesBlank')}</p>
     )}
     </>
   )

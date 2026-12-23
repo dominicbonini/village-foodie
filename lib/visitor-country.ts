@@ -149,11 +149,17 @@ export async function visitorCountryCodeOf(req: {
   nextUrl: { searchParams: URLSearchParams }
   cookies: { get(name: string): { value: string } | undefined }
   headers: { get(name: string): string | null }
-}): Promise<string> {
+}, opts: {
+  /** demo-email (23 December 2026, open item 118): the country of the PAGE the upload pop-up was opened on (/fr/features → FR) — used
+   *  first when it is switched on, in the ?country slot; anything else falls through to the cookie → IP → GB order, as before. */
+  pageCountry?: string | null
+} = {}): Promise<string> {
   try {
     const all = await listCountrySettingsCached()
-    return pickVisitorCountry(all.filter(c => c.enabled).map(c => c.countryCode), {
-      query: req.nextUrl.searchParams.get('country'),
+    const enabled = all.filter(c => c.enabled).map(c => c.countryCode)
+    const page = typeof opts.pageCountry === 'string' ? opts.pageCountry.trim().toUpperCase() : ''
+    return pickVisitorCountry(enabled, {
+      query: page && enabled.includes(page) ? page : req.nextUrl.searchParams.get('country'),
       cookie: req.cookies.get(VISITOR_COUNTRY_COOKIE)?.value,
       ip: req.headers.get('x-vercel-ip-country'),
     }).code

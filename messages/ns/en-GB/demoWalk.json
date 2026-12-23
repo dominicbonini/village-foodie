@@ -26,5 +26,6 @@
   "startFreeMonths": "{months, plural, =0 {Start free} one {Start free – # month free} other {Start free – # months free}}",
   "emailLink": "Email me the link",
   "linkSent": "Sent",
-  "waitingFirst": "Waiting for your first order"
+  "waitingFirst": "Waiting for your first order",
+  "pricesBlank": "We couldn’t tell your menu’s currency, so prices are blank in this demo."
 }

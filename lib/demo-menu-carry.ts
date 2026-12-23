@@ -41,6 +41,28 @@ import { commitMenu, clearMenu, type CommitMenuResult } from '@/lib/menu-commit'
 import { acceptReviewDefaults } from '@/lib/menu-import-review'
 import type { Actor } from '@/lib/allergen-audit'
 
+// ── 🔴 demo-email (23 December 2026, open item 121): WHICH PRICES A CARRIED DEMO MENU BRINGS ──────────────────────────────────────
+// The stored extraction holds the prices AS PRINTED. They come across only when the new truck's currency IS the menu's detected
+// currency (extraction.menu_currency.check.resolved.code, demo-currency). Otherwise the demo's CURRENT prices come across: as printed
+// where the demo showed them (kept, or moved to the menu's currency), 0 where the demo left them unpriced — the same 0 the demo showed,
+// which the price gate below then commits HIDDEN for the operator to price. NEVER CONVERTED. Pure; used by the server-side carry here
+// and by /api/setup GET (the ?import=demo offer), so both paths bring the same numbers.
+export type CarryPriceRule = 'printed_same_currency' | 'demo_prices' | 'demo_unpriced'
+export function carryPricesOf<T>(extraction: T, truckCurrency: string | null | undefined): { extraction: T; rule: CarryPriceRule } {
+  const ex = extraction as unknown as { menu_currency?: { check?: { resolved?: { code?: string | null } }; plan?: { action?: string } }; items?: unknown[] } | null
+  const detected = ex?.menu_currency?.check?.resolved?.code ?? null
+  const cur = String(truckCurrency ?? '').toUpperCase()
+  if (detected && cur && detected.toUpperCase() === cur) return { extraction, rule: 'printed_same_currency' }
+  if (ex?.menu_currency?.plan?.action !== 'unprice' || !Array.isArray(ex?.items)) return { extraction, rule: 'demo_prices' }
+  type Opt = { price?: number }
+  type Item = { price?: number; price_missing?: boolean; modifierGroups?: { options?: Opt[] }[] }
+  const items = (ex.items as Item[]).map(it => ({
+    ...it, price: 0, price_missing: true,
+    ...(Array.isArray(it.modifierGroups) ? { modifierGroups: it.modifierGroups.map(g => ({ ...g, options: Array.isArray(g.options) ? g.options.map(o => ({ ...o, price: 0 })) : g.options })) } : {}),
+  }))
+  return { extraction: { ...(ex as object), items } as unknown as T, rule: 'demo_unpriced' }
+}
+
 export type CarrySkipReason =
   | 'no_claim'          // the operator did not come from a demo
   | 'not_upload'        // a sample (template) demo — never carried
@@ -105,7 +127,7 @@ export async function carryClaimedDemoMenu(
     if (session.menu_carry_status === 'done') return { status: 'skipped', reason: 'already_carried', demoTruckId }
 
     // ── 2. THE TARGET — in setup, and no menu items at all ──────────────────────────────────────────────────────
-    const { data: target } = await supabase.from('trucks').select('id, setup_step').eq('id', truck.id).maybeSingle()
+    const { data: target } = await supabase.from('trucks').select('id, setup_step, currency').eq('id', truck.id).maybeSingle()
     if (!target || target.setup_step == null || target.setup_step === 'done') return { status: 'skipped', reason: 'not_in_setup', demoTruckId }
     const hasItems = async () => {
       const { data, count } = await supabase.from('menu_items_db').select('id', { count: 'exact', head: true }).eq('truck_id', truck.id)
@@ -139,7 +161,9 @@ export async function carryClaimedDemoMenu(
     if (await hasItems()) { await finish(null, null); return { status: 'skipped', reason: 'truck_has_menu', demoTruckId } }
 
     // ── 4. THE REVIEW, ACCEPTED WITHOUT CHANGES ────────────────────────────────────────────────────────────────
-    const payload = acceptReviewDefaults(session.extraction)
+    // demo-email (open item 121): printed prices only into a truck in the menu's own currency; else the demo's own (0 where unpriced).
+    const priced = carryPricesOf(session.extraction, (target as { currency?: string | null }).currency)
+    const payload = acceptReviewDefaults(priced.extraction)
     if (payload.items.length === 0) { await finish(null, null); return { status: 'skipped', reason: 'empty', demoTruckId } }
 
     // ── 5. COMMIT through the one commit path ──────────────────────────────────────────────────────────────────
@@ -168,7 +192,7 @@ export async function carryClaimedDemoMenu(
       if (hErr) warn(`could not hide ${hidden.length} unpriced item(s) on ${truck.id}: ${hErr.message}`)
     }
 
-    const note = `carried ${result!.inserted} item(s)${hidden.length ? `, ${hidden.length} hidden (no price)` : ''}`
+    const note = `carried ${result!.inserted} item(s)${hidden.length ? `, ${hidden.length} hidden (no price)` : ''}; prices: ${priced.rule}`
     await finish('done', note)
     log(`${demoTruckId} → ${truck.id}: ${note}`)
     return { status: 'carried', demoTruckId, inserted: result!.inserted, hidden, groups: result!.groupsCreated }
