@@ -241,8 +241,19 @@ if (mode === 'capture' || mode === 'compare') {
   }
   t(`the ${newFiles.length} message files new since 7e1effa7^: each language base among them has both offline values, and every offline value they set names the iPhone, iPad and Android app`, newFiles.length > 0 && !newBad.length, newBad)
   t('the en-GB words as briefed', get(JSON.parse(read('messages/en-GB.json')), 'landing.does.offlineBody') === 'If you lose signal, online ordering pauses automatically so customers can’t place orders you won’t see. Carry on taking orders with the iPhone, iPad and Android app.')
-  t('no language has landing.does.offlineApps or featuresPage.offlineApps; no code appends them', files.every(f => { const d = JSON.parse(read(`messages/${f}`)); return get(d, 'landing.does.offlineApps') === undefined && get(d, 'featuresPage.offlineApps') === undefined })
-    && (() => { try { return execFileSync('git', ['grep', '--untracked', '-l', 'offlineApps', '--', 'app', 'components', 'lib'], { cwd: REPO, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() === '' } catch (e) { return e.status === 1 } })())
+  // ⚠️ RE-PINNED (release-batch-2, 23 Dec 2026): seo-wording-2 added two NEW keys of the same name in other namespaces —
+  // productInfo.truck.offlineApps (app/(public)/(site)/product-information/page.tsx, translatorFor 'productInfo') and
+  // solutionPages.kds.busy.offlineApps (app/(public)/(site)/_solution/solution-page.tsx, translatorFor 'solutionPages'), each chosen only
+  // when the country has the apps (`apps ? …Apps : …Web`). Those two lines, exactly, are allowed; the OLD claim still fails the check:
+  // landing.does.offlineApps / featuresPage.offlineApps in any language, or any other code line naming offlineApps (catalog files excluded,
+  // they are generated from messages, which the first half already checks).
+  const OFFLINE_APPS_ALLOWED = [
+    "app/(public)/(site)/_solution/solution-page.tsx:          gated(t(apps ? 'kds.busy.offlineApps' : 'kds.busy.offlineWeb'), 'offline_protection', catalog, plans, L, t),",
+    "app/(public)/(site)/product-information/page.tsx:    { key: apps ? 'offlineApps' : 'offlineWeb', feature: 'offline_protection', available: true },",
+  ]
+  const offlineAppsLines = (() => { try { return execFileSync('git', ['grep', '--untracked', '-h', '--no-line-number', '-H', 'offlineApps', '--', 'app', 'components', 'lib', ':!lib/i18n/catalog'], { cwd: REPO, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split('\n').filter(Boolean) } catch (e) { return e.status === 1 ? [] : null } })()
+  t('no language has landing.does.offlineApps or featuresPage.offlineApps; no code appends them (only productInfo\'s and solutionPages\' own offlineApps lines, re-pinned)', files.every(f => { const d = JSON.parse(read(`messages/${f}`)); return get(d, 'landing.does.offlineApps') === undefined && get(d, 'featuresPage.offlineApps') === undefined })
+    && Array.isArray(offlineAppsLines) && offlineAppsLines.every(l => OFFLINE_APPS_ALLOWED.includes(l)), (offlineAppsLines || []).filter(l => !OFFLINE_APPS_ALLOWED.includes(l)))
   // ⚠️ RE-PINNED (pricing-copy-2, 11 November 2026): only the files that existed at BEFORE can be compared with it (git ls-tree, read live).
   // The files added since (languages-world-1 and later) were not there for site-chrome-1 to touch; their wording is copy-truth-1's
   // question (scripts/copy-truth-1.cjs reads every messages file) — here each language base among them must simply carry all three keys.

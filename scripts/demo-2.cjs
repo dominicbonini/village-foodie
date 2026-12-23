@@ -403,9 +403,12 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     const num = (src, name) => Number((new RegExp(`const ${name} = (\\d+)`).exec(src) || [])[1])
     // ⚠️ RE-PINNED (demo-v3-1, 14 December 2026): a demo with no email lives 7 days (168 hours), not 24 hours — the policy says so in
     // section 5 and in the retention list, and no longer says the demo asks for an email.
+    // ⚠️ RE-PINNED (release-batch-2, 23 December 2026 — privacy-country's Q1–Q3 wording, docs/privacy-country-report.md): "if you ask us
+    // to keep it" / "if you ask us to keep your demo" became "if you give us your email address" (sections 5 and 7); the periods and the
+    // constants are unchanged.
     t('7 days / 14 days / 30 days for a contacted truck — the policy\'s periods are the retention constants',
       num(ses, 'RETENTION_NO_EMAIL_HOURS') === 168 && num(ses, 'RETENTION_WITH_EMAIL_DAYS') === 14 && num(ses, 'RETENTION_OUTREACH_DAYS') === 30
-      && pol.includes('7 days after you build it, or 14 days if you ask us to keep it') && pol.includes('- **Demo data:** 7 days, or 14 days if you ask us to keep your demo;')
+      && pol.includes('7 days after you build it, or 14 days if you give us your email address') && pol.includes('- **Demo data:** 7 days, or 14 days if you give us your email address;')
       && pol.includes('kept for up to 30 days and do not ask for an email') && !/24 hours after you build|\*\*Demo data:\*\* 24 hours/.test(pol))
     t('"You can try the demo without giving us your email address. If you give us your email address in the demo, we use it…" — the build needs none (§1); the tips sentence is gone with the tick box',
       pol.includes('You can try the demo without giving us your email address. If you give us your email address in the demo, we use it to send you a link to your demo')
@@ -434,7 +437,8 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     const qRoute = read('app/api/demo/question/route.ts'), ret = read('lib/order-retention.ts'), cascade = read('lib/delete-truck.ts')
     const qLine = 'If you send us a question from the demo, we keep it and your email like any contact-form message.'
     t('"If you send us a question from the demo, we keep it and your email like any contact-form message." — right after the deletion sentence; a question is a contact_messages row, kept and deleted by the contact form\'s 24-month rule, and no demo deletion touches it',
-      pol.includes('or 14 days if you ask us to keep it. ' + qLine + ' If you sign up,') && /from\('contact_messages'\)\.insert\(row\)/.test(qRoute)
+      // ⚠️ RE-PINNED (release-batch-2): the sentence before it now ends "…or 14 days if you give us your email address." (privacy-country)
+      pol.includes('or 14 days if you give us your email address. ' + qLine + ' If you sign up,') && /from\('contact_messages'\)\.insert\(row\)/.test(qRoute)
       && /deleteOld\(supabase, 'contact_messages', retentionCutoff\(now, CONTACT_RETENTION_MONTHS\)/.test(ret)
       && !/from\('contact_messages'\)\.delete/.test(sweep) && !/contact_messages/.test(cascade))
   }

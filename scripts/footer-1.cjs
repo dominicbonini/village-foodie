@@ -89,7 +89,8 @@ const GLOBE = /<svg class="cc-globe"[^>]*>[\s\S]*?<\/svg>/g
   t(`landingFooter.columns.{product, company, legal} in en-GB and all ${BASES.length} language bases (non-empty, ≤ 40 characters)`, BASES.length >= 59 && !missing.length, missing)
   const others = ALL.filter(l => l !== 'en-GB' && !BASES.includes(l)).filter(l => JSON.parse(read(`messages/${l}.json`)).landingFooter?.columns)
   t('no regional variant or other English locale overrides them (each reads its base, or en-GB)', !others.length, others)
-  t('en-GB: "Product", "Company", "Legal"', JSON.stringify(words('en-GB').columns) === '{"product":"Product","company":"Company","legal":"Legal"}')
+  // ⚠️ RE-PINNED (release-batch-2, 23 Dec 2026): website-content-v3 (694750af) added the Resources column — four link columns (c1–c4), so the grids gained one column; nothing else in these blocks changed.
+  t('en-GB: "Product", "Company", "Legal" (+ "Resources", website-content-v3)', JSON.stringify(words('en-GB').columns) === '{"product":"Product","company":"Company","legal":"Legal","resources":"Resources"}')
   t('the generated per-namespace files carry them (messages/ns/<base>/landingFooter.json)', ['en-GB', ...BASES].every(l => JSON.stringify(JSON.parse(read(`messages/ns/${l}/landingFooter.json`)).columns) === JSON.stringify(words(l).columns)))
 
   // ══ 3 ══
@@ -106,21 +107,25 @@ const GLOBE = /<svg class="cc-globe"[^>]*>[\s\S]*?<\/svg>/g
   const tab = (css.match(/@media \(min-width:720\.015625px\) and \(max-width:899\.5px\)\{\n[\s\S]*?\n\}\n/) || [''])[0]
   const wide = (css.match(/@media not all and \(max-width:899\.5px\)\{\n[\s\S]*?\n\}\n/) || [''])[0]
   t('desktop: from 721px exactly (`not all and (max-width:720px)`, the phone block\'s complement)', !!desk)
-  t('desktop: one grid on .foot-wrap — "brand c1 c2 c3" / "apps c1 c2 c3" / "base base base base"; .foot-grid, .foot-right, .foot-links dissolve', /grid-template-areas: "brand c1 c2 c3" "apps c1 c2 c3" "base base base base"/.test(desk) && /\.hg-landing \.foot-grid, \.hg-landing \.foot-right, \.hg-landing \.foot-links \{ display: contents; \}/.test(desk) && /grid-template-columns: minmax\(0, 1\.5fr\) repeat\(3, minmax\(0, 1fr\)\)/.test(desk))
+  // ⚠️ RE-PINNED (release-batch-2, 23 Dec 2026): website-content-v3 (694750af) added the Resources column — four link columns (c1–c4), so the grids gained one column; nothing else in these blocks changed.
+  t('desktop: one grid on .foot-wrap — "brand c1 c2 c3 c4" / "apps c1 c2 c3 c4" / "base base base base base"; .foot-grid, .foot-right, .foot-links dissolve', /grid-template-areas: "brand c1 c2 c3 c4" "apps c1 c2 c3 c4" "base base base base base"/.test(desk) && /\.hg-landing \.foot-grid, \.hg-landing \.foot-right, \.hg-landing \.foot-links \{ display: contents; \}/.test(desk) && /grid-template-columns: minmax\(0, 1\.5fr\) repeat\(4, minmax\(0, 1fr\)\)/.test(desk) && /\.foot-group:nth-child\(4\) \{ grid-area: c4; \}/.test(desk))
   t('desktop: labels wrap inside their column (min-width 0, break-word), never overflow', /\.foot-group \{ display: flex; flex-direction: column; align-items: flex-start; gap: \.75rem; min-width: 0; \}/.test(desk) && /\.foot-group > a \{[^}]*overflow-wrap: break-word/.test(desk) && /\.foot-h \{[^}]*overflow-wrap: break-word/.test(desk))
   t('desktop: the badges under the wordmark with 20px between (Apple\'s clear space is 10px)', /\.foot-apps \{ grid-area: apps; align-self: start; margin-top: 1\.25rem; \}/.test(desk) && /\.hg-landing \.foot-apps \{ display: flex; flex-wrap: wrap; gap: 1\.25rem; \}/.test(css))
   t('desktop: the bottom line — © start, the Village Foodie line centred, the pill at the end (grid-area: base) — a 2rem pill, no z-index', /\.foot-base \{ grid-area: base; display: grid; grid-template-columns: minmax\(0, 1fr\) auto minmax\(5\.5rem, 1fr\);/.test(desk) && /\.foot-links > \.cc \{ grid-area: base; justify-self: end; align-self: start; margin-top: calc\(2\.4rem \+ 1\.4rem \+ 1px\); position: relative; \}/.test(desk) && !/z-index/.test(desk.replace(/\/\*[\s\S]*?\*\//g, '')))
   t('desktop: the pill — rounded, outlined, globe + code (the flag and chevron hidden); the globe hidden below 721px', /\.hg-landing footer \.cc-btn \{ height: 2rem; padding: 0 \.8rem; gap: \.4rem; border: 1px solid rgba\(255,255,255,\.18\); border-radius: 999px; \}/.test(desk) && /\.cc-btn \.cc-flag, \.hg-landing \.cc-btn \.cc-chev \{ display: none; \}/.test(desk) && /\n\.hg-landing \.cc-globe \{ display: none; \}\n/.test(css) && css.indexOf('\n.hg-landing .cc-globe { display: none; }\n') < css.indexOf('\n@media not all and (max-width:720px){\n'))
-  t('tablet (721–899px): the brand row above the three columns', /grid-template-areas: "brand brand brand" "apps apps apps" "c1 c2 c3" "base base base"/.test(tab))
+  // ⚠️ RE-PINNED (release-batch-2, 23 Dec 2026): website-content-v3 (694750af) added the Resources column — four link columns (c1–c4), so the grids gained one column; nothing else in these blocks changed.
+  t('tablet (721–899px): the brand row above the four columns', /grid-template-areas: "brand brand brand brand" "apps apps apps apps" "c1 c2 c3 c4" "base base base base"/.test(tab))
   const colours = [...(desk + tab + wide).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/#[0-9A-Fa-f]{3,6}\b|rgba?\([^)]*\)/g)].map(m => m[0])
   t(`only today's footer colours (${[...new Set(colours)].join(', ')}): #fff and the flags' rgba(255,255,255,.18) — no background`, colours.every(c => ['#fff', 'rgba(255,255,255,.18)'].includes(c)) && !/background/.test((desk + tab + wide).replace(/\/\*[\s\S]*?\*\//g, '')))
   t('cssAsBefore(today) === the stylesheet at FOOTER1~1, byte for byte (footer-1b hunks first, then footer-1 hunks — the change is exactly the named hunks)', FT1.cssAsBefore(css) === git('show', `${FT1.FOOTER1}~1:${CSS_FILE}`))
 
   head('3b · footer-1b: the 40px wordmark and balanced columns')
   t('the wordmark is 40px tall from 721px, its width from its own proportions (desktop block only; the phone and the header untouched)', /\.hg-landing \.foot-brand \.foot-logo \{ height: 40px; width: auto; \}/.test(desk) && !/foot-logo \{[^}]*height/.test(phone) && !/\.nav-logo[^{]*\{[^}]*height: 40px/.test(desk))
-  t('the tablet block is exact (720.015625px–899.5px) and still the brand row above the three columns', !!tab && /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/.test(tab))
+  // ⚠️ RE-PINNED (release-batch-2, 23 Dec 2026): website-content-v3 (694750af) added the Resources column — four link columns (c1–c4), so the grids gained one column; nothing else in these blocks changed.
+  t('the tablet block is exact (720.015625px–899.5px) and still the brand row above the (now four) columns', !!tab && /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/.test(tab))
   t('from 900px — the tablet block\'s complement (`not all and (max-width:899.5px)`), so every width gets one arrangement', !!wide)
-  t('from 900px: four content-wide columns spread by space-between — three equal gaps, the last column ending at the grid\'s end (the divider\'s and the pill\'s)', /\.hg-landing \.foot-wrap \{ grid-template-columns: repeat\(4, auto\); justify-content: space-between; \}/.test(wide) && /column-gap: 2rem/.test(desk))
+  // ⚠️ RE-PINNED (release-batch-2, 23 Dec 2026): website-content-v3 (694750af) added the Resources column — four link columns (c1–c4), so the grids gained one column; nothing else in these blocks changed.
+  t('from 900px: five content-wide columns (badges + four) spread by space-between — equal gaps, the last column ending at the grid\'s end (the divider\'s and the pill\'s)', /\.hg-landing \.foot-wrap \{ grid-template-columns: repeat\(5, auto\); justify-content: space-between; \}/.test(wide) && /column-gap: 2rem/.test(desk))
   t('from 900px the badges stay side by side (nowrap), so the first column is exactly their width', /\.hg-landing \.foot-apps \{ flex-wrap: nowrap; \}/.test(wide))
   t('text stays start-aligned in each column (flex-start; no right / end alignment added)', /\.foot-group \{ display: flex; flex-direction: column; align-items: flex-start;/.test(desk) && !/text-align: (right|end)|justify-items/.test(wide))
   t('cssBefore1b(today) === the stylesheet at FOOTER1B~1, byte for byte (footer-1b is exactly its hunks)', FT1.cssBefore1b(css) === git('show', `${FT1.FOOTER1B}~1:${CSS_FILE}`))
@@ -174,7 +179,17 @@ const GLOBE = /<svg class="cc-globe"[^>]*>[\s\S]*?<\/svg>/g
   const prevCss = git('show', `${FT1.FOOTERM1}~1:${CSS_FILE}`)
   const blk = (c, re) => (c.match(re) || [''])[0]
   const DESK = /@media not all and \(max-width:720px\)\{\n[\s\S]*?\n\}\n/, TAB = /@media \(min-width:720\.015625px\) and \(max-width:899\.5px\)\{\n[\s\S]*?\n\}\n/, WIDE = /@media not all and \(max-width:899\.5px\)\{\n[\s\S]*?\n\}\n/
-  t('the desktop (721px+), tablet and wide blocks are byte-identical to FOOTERM1~1\'s', [DESK, TAB, WIDE].every(re => blk(css, re) && blk(css, re) === blk(prevCss, re)))
+  // ⚠️ RE-PINNED (release-batch-2, 23 Dec 2026): website-content-v3 (694750af) added the Resources column — four link columns (c1–c4), so the grids gained one column; nothing else in these blocks changed. The check now undoes exactly website-content-v3's four footer hunks (its diff, verbatim) and still demands byte-identity.
+  const V3 = 'website-content-v3'
+  const undoV3 = c => c
+    .replace('  /* ' + V3 + ' (22 December 2026): FOUR columns — Product, Resources, Company, Legal (c1–c4). The live-look-off footer\n     (components/landing/LandingFooter.tsx, dev only) still has three: its c4 stays empty. */\n  .hg-landing .foot-wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); grid-template-rows: auto 1fr auto;\n    grid-template-areas: "brand c1 c2 c3 c4" "apps c1 c2 c3 c4" "base base base base base"; column-gap: 2rem; }',
+      '  .hg-landing .foot-wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr auto;\n    grid-template-areas: "brand c1 c2 c3" "apps c1 c2 c3" "base base base base"; column-gap: 2rem; }')
+    .replace('\n  .hg-landing .foot-group:nth-child(4) { grid-area: c4; }', '')
+    .replace('  .hg-landing .foot-wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none;\n    grid-template-areas: "brand brand brand brand" "apps apps apps apps" "c1 c2 c3 c4" "base base base base"; }',
+      '  .hg-landing .foot-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none;\n    grid-template-areas: "brand brand brand" "apps apps apps" "c1 c2 c3" "base base base"; }')
+    .replace('  .hg-landing .foot-wrap { grid-template-columns: repeat(5, auto); justify-content: space-between; }   /* ' + V3 + ': badges + four columns */',
+      '  .hg-landing .foot-wrap { grid-template-columns: repeat(4, auto); justify-content: space-between; }')
+  t('the desktop (721px+), tablet and wide blocks are byte-identical to FOOTERM1~1\'s once website-content-v3\'s four footer hunks are undone', [DESK, TAB, WIDE].every(re => blk(css, re) && blk(undoV3(css), re) === blk(prevCss, re)))
   t('footer-mobile-1 changed only landing.css and LandingFooter.tsx', git('show', '--name-only', '--format=', FT1.FOOTERM1).trim().split('\n').sort().join() === [CSS_FILE, 'components/landing/LandingFooter.tsx'].sort().join())
   const PREV = await kit.bundle('ft1-prev-m1', git('show', `${FT1.FOOTERM1}~1:components/landing/LandingFooter.tsx`))
   const diffM1 = combos.filter(p => kit.renderStatic(kit.h(NOW.LandingFooter, p)) !== kit.renderStatic(kit.h(PREV.LandingFooter, p)))
