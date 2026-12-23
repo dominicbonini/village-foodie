@@ -1,0 +1,9 @@
+BURGER SHACK
+
+Classic Burger 9.50
+Cheese Burger 10.50
+Chicken Burger 9.95
+Veggie Burger 9.00
+Fries 3.50
+Onion Rings 4.00
+Cola 2.20
