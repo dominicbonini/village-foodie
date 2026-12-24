@@ -135,6 +135,9 @@ export const ADDED_FEATURE_BULLETS: readonly { feature: Feature; under?: Feature
   // delivery-1 (15 December 2026): delivery is offered by country (delivery_available), so it is never a pricing-card bullet — the
   // cards are the same in every country and the landing is unchanged. It shows as a /features row where the country has it.
   { feature: 'delivery', hidden: true },
+  // forecast-ui-1 (24 December 2026): the forecast is on Pro and Unlimited only (20261184, run after the deploy). It is never a pricing-card
+  // bullet — the pricing and features pages stay as they are (Dominic); what they say about forecasting is an open item.
+  { feature: 'forecasting', hidden: true },
   { feature: 'schedule_graphics' },
   { feature: 'event_types' },
 ]

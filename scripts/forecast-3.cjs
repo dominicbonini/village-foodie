@@ -296,7 +296,10 @@ function applyingDb(seed) {
   t('owner, no arguments: the upcoming market within 7 days (not the one in 40 days, not another truck\'s, not a cancelled one)', ow.status === 200 && ow.body.markets.length === 1 && m0.event.id === EV.up && J(ow.body.withheld) === '[]' && ow.body.forecastOff === false, ow)
   if (!m0) { console.log('  (stopping: no market)'); process.exit(1) }
   t('…its prep: 3 counted, 1 pending apart, the order and line notes', m0.prep.units === 3 && m0.prep.counts.pending === 1 && m0.prep.pending.units === 1 && J(m0.prep.notes.map(n => n.note)) === J(['allergy: nuts', 'Call on arrival']))
-  t('…its forecast: the place level (4 past markets at the same truck place), 3 ahead now, Margherita expected ≥ 3 with Olives', m0.forecast.status === 'ok' && m0.forecast.level === 'place' && m0.forecast.marketsUsed.count === 4 && m0.forecast.aheadNow === 3 && m0.forecast.dishes[0].dish === 'Margherita' && m0.forecast.dishes[0].options[0].option === 'Olives', m0.forecast)
+  // ⚠️ RE-PINNED (forecast-ui-1, 24 Dec 2026): the outlook now runs model 2 (lib/forecast/forecast2.ts, outlook.ts MODEL = 'v2'): the level is
+  //    kind_place (a regular pitch at the same place), the markets are in `compared`, the ahead count in units.aheadNow, and model 2 forecasts
+  //    dishes only (model 1's per-option split of past markets, Olives, is not forecast).
+  t('…its forecast: the place level (4 past markets at the same truck place), 3 ahead now, Margherita expected ≥ 3 (model 2: dishes, no option split)', m0.forecast.status === 'ok' && m0.forecast.model === 'v2' && m0.forecast.level === 'kind_place' && m0.forecast.compared.length === 4 && m0.forecast.units.aheadNow === 3 && m0.forecast.dishes[0].dish === 'Margherita' && m0.forecast.dishes[0].expected >= 3, m0.forecast)
   t('…its weather (MET\'s numbers, with the credit "Weather data from MET Norway (CC BY 4.0)") and its notes', m0.weather.credit === 'Weather data from MET Norway (CC BY 4.0)' && m0.weather.readings[0].tempMeanC === 7 && m0.weather.readings[0].symbol === 'cloudy' && m0.notes.length === 1 && m0.notes[0].body === 'School fair next door')
   t('only reads: nothing written', db.writes.length === 0, db.writes)
   const mgr = await call('manager', { eventIds: [EV.up] })
@@ -334,15 +337,18 @@ function applyingDb(seed) {
   const n1 = await NT.addEventNote(ndb, st1, { eventId: '11111111-1111-4111-8111-111111111111', body: 'mine' }), n2 = await NT.addEventNote(ndb, st2, { eventId: '11111111-1111-4111-8111-111111111111', body: 'theirs' })
   const dOther = await NT.deleteEventNote(ndb, st1, { noteId: n2.note.id }), dOwn = await NT.deleteEventNote(ndb, st1, { noteId: n1.note.id })
   t('notes (Dominic, 30 Nov): staff soft-delete their OWN note; another person\'s → insufficient_permissions', !a.ok && dOwn.ok && ndb.T.event_notes.find(n => n.id === n1.note.id).deleted_at && !dOther.ok && dOther.code === 'insufficient_permissions' && !ndb.T.event_notes.find(n => n.id === n2.note.id).deleted_at)
+  // ⚠️ RE-PINNED (forecast-ui-1, 24 Dec 2026): forecasting became Pro / Unlimited — ONE migration writes it (20261184, payg false, run after the
+  //    deploy), and the pricing cards list it only as a HIDDEN added-feature bullet (lib/feature-table.ts ADDED_FEATURE_BULLETS).
   t('\'forecasting\' is in lib/features.ts FEATURES; no plan_features row is written anywhere (no migration in this work); it is in no pricing table or card list',
-    L.FEATURES.includes('forecasting') && !fs.readdirSync(path.join(REPO, 'supabase/migrations')).some(f => /plan_features[^;]*'forecasting'/.test(read(`supabase/migrations/${f}`)))
-    && !/forecasting/.test(read('lib/feature-table.ts')) && !/forecasting/.test(read('lib/plan-offer.ts')))
+    L.FEATURES.includes('forecasting') && fs.readdirSync(path.join(REPO, 'supabase/migrations')).filter(f => /plan_features[^;]*'forecasting'/.test(read(`supabase/migrations/${f}`))).join() === '20261184_forecast_ui_1_plans.sql'
+    && (read('lib/feature-table.ts').match(/forecasting/g) || []).length === (read('lib/feature-table.ts').match(/\{ feature: 'forecasting', hidden: true \}/g) || []).length + (read('lib/feature-table.ts').match(/\/\/[^\n]*forecasting/g) || []).length && !/forecasting/.test(read('lib/plan-offer.ts')))
   const route = read('app/api/manage/route.ts')
   t('the route: get_market_outlook in MANAGE_TAB_ACTIONS, one block handing it to lib/forecast/outlook.ts, after the access check; not in the staff-blocked list',
     /'get_market_outlook',\n\]\)/.test(route) && (route.match(/@\/lib\/forecast\/outlook/g) || []).length === 1 && route.indexOf("action === 'get_market_outlook'") > route.indexOf('const access = await resolveTruckAccess(req, truck)', 1000)
     && !route.slice(route.indexOf('const staffBlockedActions'), route.indexOf('if (staffBlockedActions.includes')).includes('market_outlook'))
   const NOTES_OR_FC = /lib\/forecast\/|get_market_outlook/
-  t('no screen, message file or order-path file uses the new code', !fs.readdirSync(path.join(REPO, 'components'), { recursive: true }).some(f => /\.(tsx?|jsx?)$/.test(String(f)) && NOTES_OR_FC.test(read(path.join('components', String(f)))))
+  // ⚠️ RE-PINNED (forecast-ui-1, 24 Dec 2026): the dashboard's Next market panel is the agreed screen for the outlook; no other component.
+  t('no screen, message file or order-path file uses the new code', !fs.readdirSync(path.join(REPO, 'components'), { recursive: true }).some(f => /\.(tsx?|jsx?)$/.test(String(f)) && String(f) !== path.join('dashboard', 'NextMarketPanel.tsx') && NOTES_OR_FC.test(read(path.join('components', String(f)))))
     && !NOTES_OR_FC.test(read('messages/en-GB.json')) && !NOTES_OR_FC.test(read('lib/stock-availability.ts') + read('lib/slot-bookings.ts') + read('app/api/orders/submit/route.ts')))
 
   console.log(`\n${fail ? '🔴' : '✅'} forecast-3: ${pass} passed, ${fail} failed`)

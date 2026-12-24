@@ -48,5 +48,8 @@
   },
   "eventBar": {
     "status": "{tone, select, paused {⏸ Paused} live {● Live} finished {● Finished} cancelled {Canceled} other {Not started}}"
+  },
+  "nextMarket": {
+    "needMarkets": "We need a few markets here first. Your forecast starts after your third market at this spot."
   }
 }

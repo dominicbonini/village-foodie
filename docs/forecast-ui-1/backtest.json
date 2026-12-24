@@ -1,0 +1,784 @@
+{
+  "summary": {
+    "markets": 70,
+    "withStartAndOrders": 52,
+    "soldOutLogged": 8,
+    "onPitch": 0
+  },
+  "calibration": {
+    "orders": {
+      "multiplier": 2.45,
+      "smallFactor": 1.1
+    },
+    "dishes": {
+      "multiplier": 0.9,
+      "smallFactor": 1.3
+    }
+  },
+  "rows": {
+    "gusto": [
+      {
+        "lead": 72,
+        "model": "hist_avg",
+        "measure": "orders",
+        "n": 49,
+        "mae": 10.92,
+        "bias": -1.2,
+        "coverage": 53,
+        "width": 18.98,
+        "relWidth": 94
+      },
+      {
+        "lead": 72,
+        "model": "hist_avg",
+        "measure": "dishes",
+        "n": 1542,
+        "mae": 1.26,
+        "bias": -0.07,
+        "coverage": 78,
+        "width": 2.12,
+        "relWidth": 135
+      },
+      {
+        "lead": 72,
+        "model": "v1",
+        "measure": "orders",
+        "n": 49,
+        "mae": 10.51,
+        "bias": -0.84,
+        "coverage": 76,
+        "width": 27.76,
+        "relWidth": 137
+      },
+      {
+        "lead": 72,
+        "model": "v1",
+        "measure": "dishes",
+        "n": 1542,
+        "mae": 1.21,
+        "bias": -0.08,
+        "coverage": 74,
+        "width": 2.17,
+        "relWidth": 139
+      },
+      {
+        "lead": 72,
+        "model": "v2",
+        "measure": "orders",
+        "n": 49,
+        "mae": 8.96,
+        "bias": 1.82,
+        "coverage": 76,
+        "width": 28.53,
+        "relWidth": 141
+      },
+      {
+        "lead": 72,
+        "model": "v2",
+        "measure": "dishes",
+        "n": 1542,
+        "mae": 1.18,
+        "bias": -0.18,
+        "coverage": 71,
+        "width": 1.75,
+        "relWidth": 112
+      },
+      {
+        "lead": 24,
+        "model": "hist_avg",
+        "measure": "orders",
+        "n": 49,
+        "mae": 10.92,
+        "bias": -1.2,
+        "coverage": 53,
+        "width": 18.98,
+        "relWidth": 94
+      },
+      {
+        "lead": 24,
+        "model": "hist_avg",
+        "measure": "dishes",
+        "n": 1542,
+        "mae": 1.26,
+        "bias": -0.07,
+        "coverage": 78,
+        "width": 2.12,
+        "relWidth": 135
+      },
+      {
+        "lead": 24,
+        "model": "v1",
+        "measure": "orders",
+        "n": 49,
+        "mae": 10.49,
+        "bias": -0.86,
+        "coverage": 76,
+        "width": 27.49,
+        "relWidth": 136
+      },
+      {
+        "lead": 24,
+        "model": "v1",
+        "measure": "dishes",
+        "n": 1542,
+        "mae": 1.21,
+        "bias": -0.07,
+        "coverage": 73,
+        "width": 2.14,
+        "relWidth": 137
+      },
+      {
+        "lead": 24,
+        "model": "v2",
+        "measure": "orders",
+        "n": 49,
+        "mae": 8.96,
+        "bias": 1.82,
+        "coverage": 76,
+        "width": 28.35,
+        "relWidth": 140
+      },
+      {
+        "lead": 24,
+        "model": "v2",
+        "measure": "dishes",
+        "n": 1542,
+        "mae": 1.17,
+        "bias": -0.18,
+        "coverage": 71,
+        "width": 1.74,
+        "relWidth": 111
+      },
+      {
+        "lead": 3,
+        "model": "hist_avg",
+        "measure": "orders",
+        "n": 49,
+        "mae": 10.92,
+        "bias": -1.2,
+        "coverage": 53,
+        "width": 18.98,
+        "relWidth": 94
+      },
+      {
+        "lead": 3,
+        "model": "hist_avg",
+        "measure": "dishes",
+        "n": 1542,
+        "mae": 1.26,
+        "bias": -0.07,
+        "coverage": 78,
+        "width": 2.12,
+        "relWidth": 135
+      },
+      {
+        "lead": 3,
+        "model": "v1",
+        "measure": "orders",
+        "n": 49,
+        "mae": 9.37,
+        "bias": -2.71,
+        "coverage": 67,
+        "width": 23.45,
+        "relWidth": 116
+      },
+      {
+        "lead": 3,
+        "model": "v1",
+        "measure": "dishes",
+        "n": 1542,
+        "mae": 1.03,
+        "bias": 0.01,
+        "coverage": 74,
+        "width": 1.98,
+        "relWidth": 126
+      },
+      {
+        "lead": 3,
+        "model": "v2",
+        "measure": "orders",
+        "n": 49,
+        "mae": 8.08,
+        "bias": -0.08,
+        "coverage": 78,
+        "width": 26.02,
+        "relWidth": 128
+      },
+      {
+        "lead": 3,
+        "model": "v2",
+        "measure": "dishes",
+        "n": 1542,
+        "mae": 0.99,
+        "bias": -0.02,
+        "coverage": 78,
+        "width": 1.86,
+        "relWidth": 119
+      },
+      {
+        "lead": 0,
+        "model": "hist_avg",
+        "measure": "orders",
+        "n": 49,
+        "mae": 10.92,
+        "bias": -1.2,
+        "coverage": 53,
+        "width": 18.98,
+        "relWidth": 94
+      },
+      {
+        "lead": 0,
+        "model": "hist_avg",
+        "measure": "dishes",
+        "n": 1542,
+        "mae": 1.26,
+        "bias": -0.07,
+        "coverage": 78,
+        "width": 2.12,
+        "relWidth": 135
+      },
+      {
+        "lead": 0,
+        "model": "v1",
+        "measure": "orders",
+        "n": 49,
+        "mae": 8.65,
+        "bias": -1.92,
+        "coverage": 71,
+        "width": 23.08,
+        "relWidth": 114
+      },
+      {
+        "lead": 0,
+        "model": "v1",
+        "measure": "dishes",
+        "n": 1542,
+        "mae": 0.93,
+        "bias": 0.12,
+        "coverage": 72,
+        "width": 1.6,
+        "relWidth": 102
+      },
+      {
+        "lead": 0,
+        "model": "v2",
+        "measure": "orders",
+        "n": 49,
+        "mae": 7.67,
+        "bias": 0.45,
+        "coverage": 80,
+        "width": 27.78,
+        "relWidth": 137
+      },
+      {
+        "lead": 0,
+        "model": "v2",
+        "measure": "dishes",
+        "n": 1542,
+        "mae": 0.9,
+        "bias": 0.09,
+        "coverage": 82,
+        "width": 1.76,
+        "relWidth": 113
+      }
+    ],
+    "madeUp": [
+      {
+        "lead": 72,
+        "model": "hist_avg",
+        "measure": "orders",
+        "n": 17,
+        "mae": 10.71,
+        "bias": 0.35,
+        "coverage": 71,
+        "width": 22.41,
+        "relWidth": 78
+      },
+      {
+        "lead": 72,
+        "model": "hist_avg",
+        "measure": "dishes",
+        "n": 74,
+        "mae": 3.05,
+        "bias": 0.19,
+        "coverage": 55,
+        "width": 5.12,
+        "relWidth": 78
+      },
+      {
+        "lead": 72,
+        "model": "v1",
+        "measure": "orders",
+        "n": 17,
+        "mae": 5.76,
+        "bias": 2.47,
+        "coverage": 76,
+        "width": 22.12,
+        "relWidth": 77
+      },
+      {
+        "lead": 72,
+        "model": "v1",
+        "measure": "dishes",
+        "n": 74,
+        "mae": 2.32,
+        "bias": 0.59,
+        "coverage": 54,
+        "width": 5.24,
+        "relWidth": 80
+      },
+      {
+        "lead": 72,
+        "model": "v2",
+        "measure": "orders",
+        "n": 17,
+        "mae": 5.82,
+        "bias": 2.53,
+        "coverage": 82,
+        "width": 25.59,
+        "relWidth": 90
+      },
+      {
+        "lead": 72,
+        "model": "v2",
+        "measure": "dishes",
+        "n": 74,
+        "mae": 2.45,
+        "bias": 0.23,
+        "coverage": 62,
+        "width": 4.64,
+        "relWidth": 71
+      },
+      {
+        "lead": 24,
+        "model": "hist_avg",
+        "measure": "orders",
+        "n": 17,
+        "mae": 10.71,
+        "bias": 0.35,
+        "coverage": 71,
+        "width": 22.41,
+        "relWidth": 78
+      },
+      {
+        "lead": 24,
+        "model": "hist_avg",
+        "measure": "dishes",
+        "n": 74,
+        "mae": 3.05,
+        "bias": 0.19,
+        "coverage": 55,
+        "width": 5.12,
+        "relWidth": 78
+      },
+      {
+        "lead": 24,
+        "model": "v1",
+        "measure": "orders",
+        "n": 17,
+        "mae": 4.94,
+        "bias": 2.24,
+        "coverage": 88,
+        "width": 18.59,
+        "relWidth": 65
+      },
+      {
+        "lead": 24,
+        "model": "v1",
+        "measure": "dishes",
+        "n": 74,
+        "mae": 2.23,
+        "bias": 0.64,
+        "coverage": 58,
+        "width": 4.39,
+        "relWidth": 67
+      },
+      {
+        "lead": 24,
+        "model": "v2",
+        "measure": "orders",
+        "n": 17,
+        "mae": 4.82,
+        "bias": 2.24,
+        "coverage": 100,
+        "width": 22.65,
+        "relWidth": 79
+      },
+      {
+        "lead": 24,
+        "model": "v2",
+        "measure": "dishes",
+        "n": 74,
+        "mae": 2.28,
+        "bias": 0.45,
+        "coverage": 65,
+        "width": 4.43,
+        "relWidth": 67
+      },
+      {
+        "lead": 3,
+        "model": "hist_avg",
+        "measure": "orders",
+        "n": 17,
+        "mae": 10.71,
+        "bias": 0.35,
+        "coverage": 71,
+        "width": 22.41,
+        "relWidth": 78
+      },
+      {
+        "lead": 3,
+        "model": "hist_avg",
+        "measure": "dishes",
+        "n": 74,
+        "mae": 3.05,
+        "bias": 0.19,
+        "coverage": 55,
+        "width": 5.12,
+        "relWidth": 78
+      },
+      {
+        "lead": 3,
+        "model": "v1",
+        "measure": "orders",
+        "n": 17,
+        "mae": 4.41,
+        "bias": 2.53,
+        "coverage": 82,
+        "width": 17.76,
+        "relWidth": 62
+      },
+      {
+        "lead": 3,
+        "model": "v1",
+        "measure": "dishes",
+        "n": 74,
+        "mae": 2.15,
+        "bias": 0.69,
+        "coverage": 57,
+        "width": 4.22,
+        "relWidth": 64
+      },
+      {
+        "lead": 3,
+        "model": "v2",
+        "measure": "orders",
+        "n": 17,
+        "mae": 4.41,
+        "bias": 2.41,
+        "coverage": 100,
+        "width": 21.47,
+        "relWidth": 75
+      },
+      {
+        "lead": 3,
+        "model": "v2",
+        "measure": "dishes",
+        "n": 74,
+        "mae": 2.18,
+        "bias": 0.39,
+        "coverage": 68,
+        "width": 4.2,
+        "relWidth": 64
+      },
+      {
+        "lead": 0,
+        "model": "hist_avg",
+        "measure": "orders",
+        "n": 17,
+        "mae": 10.71,
+        "bias": 0.35,
+        "coverage": 71,
+        "width": 22.41,
+        "relWidth": 78
+      },
+      {
+        "lead": 0,
+        "model": "hist_avg",
+        "measure": "dishes",
+        "n": 74,
+        "mae": 3.05,
+        "bias": 0.19,
+        "coverage": 55,
+        "width": 5.12,
+        "relWidth": 78
+      },
+      {
+        "lead": 0,
+        "model": "v1",
+        "measure": "orders",
+        "n": 17,
+        "mae": 4.47,
+        "bias": 2.12,
+        "coverage": 82,
+        "width": 17.24,
+        "relWidth": 60
+      },
+      {
+        "lead": 0,
+        "model": "v1",
+        "measure": "dishes",
+        "n": 74,
+        "mae": 2.12,
+        "bias": 0.58,
+        "coverage": 57,
+        "width": 4.11,
+        "relWidth": 63
+      },
+      {
+        "lead": 0,
+        "model": "v2",
+        "measure": "orders",
+        "n": 17,
+        "mae": 4.59,
+        "bias": 2,
+        "coverage": 94,
+        "width": 21.06,
+        "relWidth": 74
+      },
+      {
+        "lead": 0,
+        "model": "v2",
+        "measure": "dishes",
+        "n": 74,
+        "mae": 2.18,
+        "bias": 0.36,
+        "coverage": 68,
+        "width": 4.18,
+        "relWidth": 64
+      }
+    ],
+    "gustoWithoutEachRule": {
+      "kind": [
+        {
+          "lead": 24,
+          "model": "v2",
+          "measure": "orders",
+          "n": 49,
+          "mae": 8.94,
+          "bias": 1.96,
+          "coverage": 76,
+          "width": 27.73,
+          "relWidth": 137
+        },
+        {
+          "lead": 24,
+          "model": "v2",
+          "measure": "dishes",
+          "n": 1535,
+          "mae": 1.14,
+          "bias": -0.18,
+          "coverage": 72,
+          "width": 1.71,
+          "relWidth": 109
+        },
+        {
+          "lead": 3,
+          "model": "v2",
+          "measure": "orders",
+          "n": 49,
+          "mae": 8.27,
+          "bias": 0.1,
+          "coverage": 80,
+          "width": 26.02,
+          "relWidth": 128
+        },
+        {
+          "lead": 3,
+          "model": "v2",
+          "measure": "dishes",
+          "n": 1535,
+          "mae": 0.99,
+          "bias": 0,
+          "coverage": 78,
+          "width": 1.81,
+          "relWidth": 115
+        }
+      ],
+      "recency": [
+        {
+          "lead": 24,
+          "model": "v2",
+          "measure": "orders",
+          "n": 49,
+          "mae": 9.02,
+          "bias": 1.67,
+          "coverage": 73,
+          "width": 29.27,
+          "relWidth": 144
+        },
+        {
+          "lead": 24,
+          "model": "v2",
+          "measure": "dishes",
+          "n": 1542,
+          "mae": 1.18,
+          "bias": -0.18,
+          "coverage": 72,
+          "width": 1.76,
+          "relWidth": 112
+        },
+        {
+          "lead": 3,
+          "model": "v2",
+          "measure": "orders",
+          "n": 49,
+          "mae": 8,
+          "bias": -0.29,
+          "coverage": 78,
+          "width": 27.06,
+          "relWidth": 134
+        },
+        {
+          "lead": 3,
+          "model": "v2",
+          "measure": "dishes",
+          "n": 1542,
+          "mae": 0.98,
+          "bias": -0.05,
+          "coverage": 79,
+          "width": 1.86,
+          "relWidth": 119
+        }
+      ],
+      "soldOut": [
+        {
+          "lead": 24,
+          "model": "v2",
+          "measure": "orders",
+          "n": 49,
+          "mae": 8.88,
+          "bias": 1.37,
+          "coverage": 69,
+          "width": 26.94,
+          "relWidth": 133
+        },
+        {
+          "lead": 24,
+          "model": "v2",
+          "measure": "dishes",
+          "n": 1542,
+          "mae": 1.16,
+          "bias": -0.22,
+          "coverage": 71,
+          "width": 1.68,
+          "relWidth": 108
+        },
+        {
+          "lead": 3,
+          "model": "v2",
+          "measure": "orders",
+          "n": 49,
+          "mae": 7.94,
+          "bias": -0.47,
+          "coverage": 73,
+          "width": 24.55,
+          "relWidth": 121
+        },
+        {
+          "lead": 3,
+          "model": "v2",
+          "measure": "dishes",
+          "n": 1542,
+          "mae": 0.98,
+          "bias": -0.06,
+          "coverage": 78,
+          "width": 1.82,
+          "relWidth": 116
+        }
+      ],
+      "hours": [
+        {
+          "lead": 24,
+          "model": "v2",
+          "measure": "orders",
+          "n": 49,
+          "mae": 9.55,
+          "bias": 2.2,
+          "coverage": 82,
+          "width": 34.73,
+          "relWidth": 171
+        },
+        {
+          "lead": 24,
+          "model": "v2",
+          "measure": "dishes",
+          "n": 1542,
+          "mae": 1.21,
+          "bias": -0.11,
+          "coverage": 71,
+          "width": 1.83,
+          "relWidth": 117
+        },
+        {
+          "lead": 3,
+          "model": "v2",
+          "measure": "orders",
+          "n": 49,
+          "mae": 8.71,
+          "bias": 0.43,
+          "coverage": 76,
+          "width": 32.12,
+          "relWidth": 159
+        },
+        {
+          "lead": 3,
+          "model": "v2",
+          "measure": "dishes",
+          "n": 1542,
+          "mae": 1.04,
+          "bias": 0.04,
+          "coverage": 78,
+          "width": 1.94,
+          "relWidth": 124
+        }
+      ],
+      "unusual": [
+        {
+          "lead": 24,
+          "model": "v2",
+          "measure": "orders",
+          "n": 49,
+          "mae": 9.39,
+          "bias": -0.04,
+          "coverage": 80,
+          "width": 36.12,
+          "relWidth": 178
+        },
+        {
+          "lead": 24,
+          "model": "v2",
+          "measure": "dishes",
+          "n": 1518,
+          "mae": 1.21,
+          "bias": -0.36,
+          "coverage": 71,
+          "width": 1.75,
+          "relWidth": 110
+        },
+        {
+          "lead": 3,
+          "model": "v2",
+          "measure": "orders",
+          "n": 49,
+          "mae": 8.39,
+          "bias": -1.73,
+          "coverage": 80,
+          "width": 31.33,
+          "relWidth": 155
+        },
+        {
+          "lead": 3,
+          "model": "v2",
+          "measure": "dishes",
+          "n": 1518,
+          "mae": 0.99,
+          "bias": -0.18,
+          "coverage": 78,
+          "width": 1.85,
+          "relWidth": 117
+        }
+      ]
+    }
+  }
+}

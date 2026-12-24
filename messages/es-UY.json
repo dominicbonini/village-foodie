@@ -148,6 +148,10 @@
     },
     "edit": {
       "collectionTime": "Horario de retiro"
+    },
+    "nextMarket": {
+      "notePlaceholder": "Agregá una nota para este mercado",
+      "loadError": "No se pudo cargar. Intentalo más tarde."
     }
   },
   "phone": {

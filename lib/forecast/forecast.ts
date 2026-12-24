@@ -19,7 +19,7 @@
 // Weather and notes travel with each market (outlook.ts) but are NOT used here yet (Dominic, 30 Nov).
 
 export type Level = 'place' | 'weekday' | 'all'
-export type HistLine = { key: string; dish: string; qty: number; options: string[]; placedMs: number | null }
+export type HistLine = { key: string; dish: string; qty: number; options: string[]; placedMs: number | null; /** forecast-ui-1: the order it belongs to (model 2 counts orders). */ orderKey?: string }
 export type SoldOut = { atMs: number | null }
 export type HistMarket = {
   id: string; date: string; weekday: number; place: string | null; isPrivate: boolean

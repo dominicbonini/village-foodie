@@ -26,6 +26,8 @@ export type MarketRow = {
   confirmed_at?: string | null
   opened_at?: string | null
   closed_at?: string | null
+  /** forecast-ui-1: the regular pitch this date belongs to (repeat-events, 20261180). */
+  regular_pitch_id?: string | null
 }
 
 export type OrderTimes = { placed_at?: string | null; created_at?: string | null; source?: string | null; customer_email?: string | null }

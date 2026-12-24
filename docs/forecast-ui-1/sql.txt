@@ -1,0 +1,190 @@
+
+-- ════ scripts/forecast-ui-1-proofs.cjs --backtest — 2026-12-24T22:17:21.102Z ════
+
+-- [backtest]
+set statement_timeout = '10s';
+
+-- [backtest]
+set lock_timeout = '2s';
+
+-- [backtest]
+begin read only;
+
+-- [backtest]
+select t.id, t.preorder_open_rule, t.country,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["pizzeria-gusto"];
+
+-- [backtest-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at, regular_pitch_id from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["pizzeria-gusto","2000-01-01","2100-01-01"];
+
+-- [backtest-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b2;
+
+-- [backtest-read]
+select id, name, is_active, default_stock from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["pizzeria-gusto"];
+
+-- [backtest-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_rename"];
+
+-- [backtest-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_stock",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295;
+
+-- [backtest-read]
+select event_id, item_name, available, stock_count from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b2;
+
+-- [backtest-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","market_pause",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd2;
+
+-- [backtest]
+rollback;
+
+-- [explore]
+set statement_timeout = '10s';
+
+-- [explore]
+set lock_timeout = '2s';
+
+-- [explore]
+begin read only;
+
+-- [explore]
+select t.id, t.preorder_open_rule, t.country,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["pizzeria-gusto"];
+
+-- [explore-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at, regular_pitch_id from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["pizzeria-gusto","2000-01-01","2100-01-01"];
+
+-- [explore-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b2;
+
+-- [explore-read]
+select id, name, is_active, default_stock from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["pizzeria-gusto"];
+
+-- [explore-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_rename"];
+
+-- [explore-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_stock",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295;
+
+-- [explore-read]
+select event_id, item_name, available, stock_count from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b2;
+
+-- [explore-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","market_pause",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd2;
+
+-- [explore]
+rollback;
+
+-- [explore]
+set statement_timeout = '10s';
+
+-- [explore]
+set lock_timeout = '2s';
+
+-- [explore]
+begin read only;
+
+-- [explore]
+select t.id, t.preorder_open_rule, t.country,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["pizzeria-gusto"];
+
+-- [explore-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at, regular_pitch_id from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["pizzeria-gusto","2000-01-01","2100-01-01"];
+
+-- [explore-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b2;
+
+-- [explore-read]
+select id, name, is_active, default_stock from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["pizzeria-gusto"];
+
+-- [explore-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_rename"];
+
+-- [explore-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_stock",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295;
+
+-- [explore-read]
+select event_id, item_name, available, stock_count from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b2;
+
+-- [explore-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","market_pause",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd2;
+
+-- [explore]
+rollback;
+
+
+-- ════ scripts/forecast-ui-1-proofs.cjs --backtest — 2026-12-24T22:19:00.584Z ════
+
+-- [backtest]
+set statement_timeout = '10s';
+
+-- [backtest]
+set lock_timeout = '2s';
+
+-- [backtest]
+begin read only;
+
+-- [backtest]
+select t.id, t.preorder_open_rule, t.country,
+  case when nullif(t.timezone, '') is not null then t.timezone else (select cs.default_timezone from public.country_settings cs where cs.country_code = t.country) end as tz
+from public.trucks t where t.id = $1
+-- params ["pizzeria-gusto"];
+
+-- [backtest-read]
+select id, truck_id, event_date, start_time, end_time, status, venue_name, postcode, venue_id, truck_place_id, is_private, van_id, confirmed_at, opened_at, closed_at, regular_pitch_id from public.truck_events where truck_id = $1 and event_date >= $2 and event_date <= $3 order by event_date asc, id asc limit 1000 offset 0
+-- params ["pizzeria-gusto","2000-01-01","2100-01-01"];
+
+-- [backtest-read]
+select order_key, event_id, status, items, deals, line_notes, slot, notes, source, placed_at, created_at, customer_email from public.orders where truck_id = $1 and event_id = any($2) and status = any($3) order by order_key asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b2;
+
+-- [backtest-read]
+select id, name, is_active, default_stock from public.menu_items_db where truck_id = $1 order by id asc limit 1000 offset 0
+-- params ["pizzeria-gusto"];
+
+-- [backtest-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_rename"];
+
+-- [backtest-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","dish_stock",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295;
+
+-- [backtest-read]
+select event_id, item_name, available, stock_count from public.event_item_stock where truck_id = $1 and event_id = any($2) order by item_name asc limit 1000 offset 0
+-- params ["pizzeria-gusto",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd295e71","1eed0b2;
+
+-- [backtest-read]
+select kind, event_id, ref_id, ref_name, old_value, new_value, changed_at from public.forecast_change_log where truck_id = $1 and kind = $2 and event_id = any($3) order by changed_at asc limit 1000 offset 0
+-- params ["pizzeria-gusto","market_pause",["fc394ea2-46b6-4db6-854d-258fdc63d657","7c965399-6f3e-4807-bfa7-36873b778a27","90e55625-dcb9-4f28-be41-a9cb16dea9c1","6af4bf20-3c05-4a6b-a5e2-ca2590ccde52","f692fa4f-7207-456e-b134-a6a183adedf4","a6458823-1d5b-4aad-9939-8d4b9768b770","f81efbad-3824-4ace-b076-cb47fd2;
+
+-- [backtest]
+rollback;
+

@@ -41,5 +41,12 @@
     "addDeal": "+ Añadir combo",
     "repriceTitle": "No está en el menú",
     "repriceBody": "Estos productos son nuevos en este pedido y no están en el menú, así que no se pudo comprobar el precio. Todo lo que ya estaba en el pedido mantiene su precio original. Todavía no se ha guardado nada."
+  },
+  "nextMarket": {
+    "addNote": "+ Agregar una nota",
+    "notePlaceholder": "Agrega una nota para este mercado",
+    "noWeather": "El clima se agrega la tarde anterior.",
+    "weatherTitle": "Clima",
+    "loadError": "No se pudo cargar. Inténtalo más tarde."
   }
 }

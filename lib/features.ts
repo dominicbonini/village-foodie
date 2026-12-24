@@ -44,9 +44,9 @@ export const FEATURES = [
   'private_events',
   // paperwork-1 (4 November 2026): Manage › Paperwork. No plan_features row = ON for every plan; switchable per plan or per truck.
   'paperwork',
-  // forecast-3 (30 November 2026): the market outlook's forecast (Manage action get_market_outlook; no screen yet). No plan_features
-  // row = ON for every plan — the tier is decided when screens are built (Dominic, 29–30 Nov). Only the FORECAST follows it; the prep
-  // summary does not.
+  // forecast-3 (30 November 2026): the market outlook's forecast (Manage action get_market_outlook). forecast-ui-1 (24 December 2026):
+  // on Pro and Unlimited only — plan_features payg = false (20261184, run after the deploy; the trial keeps it, as for printing). Only the
+  // FORECAST follows it; the prep summary, the weather and the notes do not. Never a pricing-card bullet (lib/feature-table.ts).
   'forecasting',
   // delivery-1 (15 December 2026, 20261163): delivery orders. plan_features: OFF on Pay as you go; no row = ON elsewhere.
   'delivery',

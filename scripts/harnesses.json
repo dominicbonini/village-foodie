@@ -263,6 +263,7 @@
     "deploy-prep-1.cjs",
     "forecast-2.cjs",
     "forecast-3.cjs",
+    "forecast-ui-1.cjs",
     "footer-1.cjs",
     "brand-register.cjs",
     "emails-i18n-1.cjs",
@@ -309,7 +310,8 @@
         "compare-db-proofs.cjs",
         "forecast-1-proofs.cjs",
         "forecast-2-proofs.cjs",
-        "forecast-3-proofs.cjs"
+        "forecast-3-proofs.cjs",
+        "forecast-ui-1-proofs.cjs"
       ]
     },
     "operational_read_only": {
@@ -583,7 +585,7 @@
         "compare-ux-1-shots.cjs",
         "compare-ux-1-footer-shots.cjs",
         "jp-nav-1-shots.cjs",
-        "meta-sdk-1-live.cjs", "brand-logo-2-screens.cjs", "brand-logo-2-docs.cjs", "emails-i18n-1-screens.cjs", "partner-code-admin-1-screens.cjs", "delivery-1b-screens.cjs", "delivery-2-screens.cjs", "_deals-1-live.cjs", "deals-1-screens.cjs", "delivery-6-screens.cjs", "delivery-7-screens.cjs", "release-17-screens.cjs"
+        "meta-sdk-1-live.cjs", "brand-logo-2-screens.cjs", "brand-logo-2-docs.cjs", "emails-i18n-1-screens.cjs", "partner-code-admin-1-screens.cjs", "delivery-1b-screens.cjs", "delivery-2-screens.cjs", "_deals-1-live.cjs", "deals-1-screens.cjs", "delivery-6-screens.cjs", "delivery-7-screens.cjs", "release-17-screens.cjs", "forecast-ui-1-screens.cjs"
       ]
     },
     "names_payment_provider": {

@@ -1451,5 +1451,7 @@
  "errorsCustomer.delivery_address_not_found": "We have not found that address. Check it and try again.",
  "errorsCustomer.delivery_lookup_down_address": "Right now we cannot check addresses. Try again in a while.",
  "errorsKitchen.delivery_outside_address": "This address is outside your delivery area. Tick “Deliver anyway” to accept the order.",
- "errorsKitchen.delivery_address_not_found": "Address not found. Check it or tick “Deliver anyway” to accept the order."
+ "errorsKitchen.delivery_address_not_found": "Address not found. Check it or tick “Deliver anyway” to accept the order.",
+ "dashboard.nextMarket.notePlaceholder": "Add a note for this market",
+ "dashboard.nextMarket.loadError": "It could not be loaded. Try again later."
 }
