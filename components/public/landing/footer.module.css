@@ -44,11 +44,13 @@
   .root.root :global(.foot-badge) { display: block; line-height: 0; }
   .root.root :global(.foot-badge img) { height: var(--ft-badge-h); width: auto; max-width: 100%; object-fit: contain; }
   /* website-content-v3 (Dominic, 22 December 2026): FOUR columns as TWO BY TWO — Product and Resources on the first row, Company and Legal on
-     the second — each half the width less half the gap, text at the start (a grid's two columns line up). Still never narrower than its
+     the second — each half the width less half the gap, text centred in its half since page-tweaks-1 (was at the start). Still never narrower than its
      longest word (min-content, the no-word-splitting rule): a language whose longest word is wider than half the footer puts that column on
      a line of its own rather than pushing the page sideways. (Was three columns at start / centre / end.) */
+  /* page-tweaks-1 (24 December 2026, Dominic's approved mockup; docs/page-tweaks-1-report.md): each column's heading and links CENTRED within
+     its half (was at the start) — the same 2×2 grid, the same sizes and tap heights; `center` is the same in RTL. Laptop/tablet unchanged. */
   .root.root :global(.foot-group) { order: 3; flex: 1 1 calc(50% - .5rem); max-width: 100%; min-width: min-content; display: flex; flex-direction: column;
-    align-items: flex-start; text-align: start; margin-top: 2.25rem; gap: 0; }
+    align-items: center; text-align: center; margin-top: 2.25rem; gap: 0; }
   .root.root :global(.foot-group:nth-child(n+3)) { margin-top: 1.75rem; }
   .root.root :global(.foot-h) { font-family: var(--body); font-size: .9rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: #fff; margin-bottom: .35rem;
     max-width: 100%; overflow-wrap: break-word; hyphens: auto; line-break: strict; }

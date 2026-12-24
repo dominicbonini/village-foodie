@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.20
+HatchGrab Engineering Reference Manual · V17.21
 
 **HatchGrab**
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.20, 24 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.21, 24 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -1390,6 +1390,22 @@ which matches its own log-in button.
   reminder, quieten; by hand) and `scripts/_demo-email-rescan.cjs` (read-only rescan) excluded. Fixtures
   `scripts/fixtures/demo-menu-plain.txt`, `demo-menu-plain-nc.txt`.
 
+# Page tweaks 1 — phone footer, closing box, product facts (V17.21)
+
+**What (24 Dec 2026, docs/page-tweaks-1-report.md; Dominic's approved mockup): three layout changes, no wording, no other colours.**
+- **Phone footer (below 760px):** the same 2×2 grid of columns (Product + Resources, Company + Legal); each column's heading and links
+  are now CENTRED in their half (`components/public/landing/footer.module.css` `.foot-group`: `align-items: center; text-align: center`
+  — the same in RTL). Link boxes keep their sizes (29px tall each, as before). From 760px up nothing changes.
+- **The three solution pages' closing block** (`app/(public)/(site)/_solution/solution-page.tsx`): the pricing line, the "Upload a photo
+  of your menu…" line and the "Upload my menu →" button in one light box (`.solution-close`, `data-solution-close`; product-info.css):
+  white, 1px #E8E2DA border, 16px corners, 28px/32px padding (24px/20px below 760px, full width), 16px between the three, 56px above.
+  The pricing line keeps its size and colour; the upload line is semibold in the headings' navy (`--head`); the button at the start. The
+  links to the other pages stay after the box. **The guide is unchanged** — it ends with its own closing line and the button but no
+  pricing line, so the box's condition (the same pricing line + Upload my menu pair) does not apply.
+- **The product information page** (`app/(public)/(site)/product-information/page.tsx`): the Company and Website rows moved from under the
+  lede to the very bottom, after "Last updated", under a 1px #E1DCD4 divider, 15px, grey labels (`--ink-soft`) — `.product-facts`,
+  `data-product-facts`. The JSON-LD (Organization in `softwareGraph`) is byte-identical; only the visible position moved.
+
 # Database outage, 23 December 2026 (V17.17)
 
 - **What:** 4 minutes after the release-batch-2 deploy went live (21:34 GMT) and 2 minutes after migration `20261178` (21:35, whose
@@ -1667,6 +1683,15 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.21 — 24 December 2026 — **PAGE TWEAKS 1: PHONE FOOTER COLUMNS CENTRED; THE SOLUTION PAGES' CLOSING BOX; PRODUCT INFORMATION'S COMPANY/WEBSITE ROWS AT THE BOTTOM (ON `batch-2`, NOT DEPLOYED)**
+
+- **Source:** docs/page-tweaks-1-report.md (Dominic's approved mockup).
+- **Layout only:** new section **# Page tweaks 1 — phone footer, closing box, product facts (V17.21)**. No wording change; JSON-LD
+  byte-identical on the UK landing, the three solution pages, the guide and the product information page; the guide unchanged.
+- **Checks:** the UK pages at 390px and 1280px (one headless browser, closed after): /uk at 1280px and the guide at 1280px pixel-identical;
+  at 390px only the footer's columns differ. 15 harnesses that touch these files: no new failure, nothing re-pinned.
+- **No deploy, no push:** committed on `batch-2`, local `main` level with it.
 
 ## V17.20 — 24 December 2026 — **DB-LOAD-FIXES: THE SOURCE-SHAPE HARNESS PINS RE-PINNED (Q1 = A); THE FAQ-COUNTRIES READ CONFIRMED (Q2 = A)**
 

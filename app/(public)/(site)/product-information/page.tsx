@@ -221,10 +221,6 @@ export default async function ProductInformationPage(props: Props) {
         <div className="wrap product-info">
           <h1>{t('h1')}</h1>
           <p className="lede">{appDescriptionOf(s.locale)}</p>
-          <dl>
-            <dt>{t('company')}</dt><dd>{COMPANY.name}, {companyCountry}</dd>
-            <dt>{t('website')}</dt><dd><a href={`${HATCHGRAB_ORIGIN}/`}>{HATCHGRAB_ORIGIN}</a></dd>
-          </dl>
 
           <h2>{t('whoTitle')}</h2>
           <ul>
@@ -261,6 +257,14 @@ export default async function ProductInformationPage(props: Props) {
           <ul>{pages.map(p => <li key={p.href}><a href={p.href}>{p.text}</a></li>)}</ul>
 
           <p className="updated">{t('lastUpdated', { date })}</p>
+
+          {/* page-tweaks-1 (24 December 2026, Dominic's approved mockup; docs/page-tweaks-1-report.md): the Company and Website rows, moved from
+              under the lede to the very bottom, under a thin divider, quiet (product-info.css .product-facts). Same words; the JSON-LD
+              (the Organization in softwareGraph) is unchanged — only where the rows show moved. */}
+          <dl className="product-facts" data-product-facts="">
+            <dt>{t('company')}</dt><dd>{COMPANY.name}, {companyCountry}</dd>
+            <dt>{t('website')}</dt><dd><a href={`${HATCHGRAB_ORIGIN}/`}>{HATCHGRAB_ORIGIN}</a></dd>
+          </dl>
         </div>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(graph) }} />

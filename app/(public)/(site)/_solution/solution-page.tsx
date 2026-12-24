@@ -191,9 +191,14 @@ export function solutionPage(page: SolutionPage) {
                   : <ul>{sec.items.map(i => <li key={i}>{i}</li>)}</ul>}
               </div>
             ))}
-            {pricing && <p className="solution-pricing">{pricing}</p>}
-            <p className="solution-cta">{t(`${key}.cta`)}</p>
-            <p><DemoCta className="btn btn-primary">{translatorFor(s.locale, 'landingNav')('cta')}</DemoCta></p>
+            {/* page-tweaks-1 (24 December 2026, Dominic's approved mockup; docs/page-tweaks-1-report.md): the pricing line, the upload line and the
+                Upload my menu button together in one light box (product-info.css .solution-close) — the same three elements and words, in the
+                same order; the links to the other pages stay after it. */}
+            <div className="solution-close" data-solution-close="">
+              {pricing && <p className="solution-pricing">{pricing}</p>}
+              <p className="solution-cta">{t(`${key}.cta`)}</p>
+              <p><DemoCta className="btn btn-primary">{translatorFor(s.locale, 'landingNav')('cta')}</DemoCta></p>
+            </div>
             <ul className="solution-links">{others.map(l => <li key={l.href}><a href={l.href}>{l.text}</a></li>)}</ul>
           </div>
         </section>

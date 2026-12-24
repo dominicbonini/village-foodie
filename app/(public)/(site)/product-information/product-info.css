@@ -10,12 +10,28 @@
 .hg-landing .product-info dt { font-weight: 700; }
 .hg-landing .product-info a { color: var(--head); text-decoration: underline; text-underline-offset: 2px; }
 .hg-landing .product-info .updated { margin-top: 2.4rem; font-size: .85rem; color: var(--ink-soft); }
+/* page-tweaks-1 (24 December 2026, Dominic's approved mockup): the Company and Website rows at the very bottom, after everything else, under a
+   thin divider (1px #E1DCD4), quiet: 15px, grey labels (--ink-soft, the "Last updated" grey). The JSON-LD is untouched. */
+.hg-landing .product-info .product-facts { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #E1DCD4; font-size: 15px; }
+.hg-landing .product-info .product-facts dt, .hg-landing .product-info .product-facts dd { font-size: 15px; }
+.hg-landing .product-info .product-facts dt { color: var(--ink-soft); }
 /* seo-wording-2 (22 December 2026): the three search pages (app/(public)/(site)/_solution/solution-page.tsx) share this page's look,
    plus a numbered "How it works", the pricing line, the demo button and the links to the other two pages. */
 .hg-landing .product-info ol { list-style: decimal; padding-inline-start: 1.4rem; display: grid; gap: .35rem; }
 .hg-landing .product-info ol li { color: var(--ink); line-height: 1.55; }
 .hg-landing .solution-page .solution-pricing { margin-top: 2.2rem; color: var(--ink); }
 .hg-landing .solution-page .solution-cta { margin-top: .6rem; color: var(--ink); }
+/* page-tweaks-1 (24 December 2026, Dominic's approved mockup; docs/page-tweaks-1-report.md): the solution pages' closing block — the pricing
+   line, the upload line and the Upload my menu button in ONE LIGHT BOX: white, a 1px #E8E2DA border, 16px corners, 28px/32px padding, 16px
+   between the three, 56px above it. The pricing line keeps its size and colour; the upload line is semibold navy (the headings' navy,
+   --head); the button sits at the start (left; right in RTL). The guide's own closing line (.solution-cta outside a box) is unchanged. */
+.hg-landing .solution-page .solution-close { margin-top: 3.5rem; background: #fff; border: 1px solid #E8E2DA; border-radius: 16px; padding: 1.75rem 2rem;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.hg-landing .solution-page .solution-close .solution-pricing, .hg-landing .solution-page .solution-close .solution-cta { margin-top: 0; }
+.hg-landing .solution-page .solution-close .solution-cta { font-weight: 600; color: var(--head); }
+@media (max-width: 759.98px) {
+  .hg-landing .solution-page .solution-close { padding: 1.5rem 1.25rem; }   /* full width on a phone, a little less padding */
+}
 .hg-landing .solution-page .solution-links { list-style: none; padding: 0; margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .hg-landing .solution-page .solution-links li::first-letter { text-transform: uppercase; }
 /* website-content-v3 (22 December 2026): the guide's "Questions owners ask" — each question over its answer (not the product page's
