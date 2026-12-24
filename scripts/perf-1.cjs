@@ -111,18 +111,23 @@ const json = f => JSON.parse(read(f))
   {
     const mc = read('lib/marketing-cache.ts') + '\n' + read('lib/faq/public-cache.ts'), code = mc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
     // ⚠️ RE-PINNED (vercel-cost-1, 23 November 2026, docs/vercel-cost-1-report.md): no expiry (MARKETING_REVALIDATE false), keyed by deployment.
-    t('Next 16 data cache: unstable_cache with tags, NO expiry (MARKETING_REVALIDATE false — vercel-cost-1), keyed by this deployment, deduplicated per render by React cache', /cache\(unstable_cache\(read, \['perf-1', key, DEPLOYMENT_KEY\], \{ tags, revalidate: MARKETING_REVALIDATE \}\)\)/.test(code) && /^export const MARKETING_REVALIDATE = false$/m.test(read('lib/marketing-tags.ts')))
+    // ⚠️ RE-PINNED (db-load-fixes, 24 December 2026, docs/db-load-fixes-report.md — Dominic Q1 = A): the read is wrapped in coalesced() (fix #5: identical concurrent misses share one read), inside unstable_cache.
+    t('Next 16 data cache: unstable_cache with tags, NO expiry (MARKETING_REVALIDATE false — vercel-cost-1), keyed by this deployment, deduplicated per render by React cache', /cache\(unstable_cache\(coalesced\(key, read\), \['perf-1', key, DEPLOYMENT_KEY\], \{ tags, revalidate: MARKETING_REVALIDATE \}\)\)/.test(code) && /^export const MARKETING_REVALIDATE = false$/m.test(read('lib/marketing-tags.ts')))
     // ⚠️ RE-PINNED (db-load-fixes, 24 December 2026, docs/db-load-fixes-report.md — the 23 Dec outage): the pin was the old immediate expiry.
     // A write now marks the tag STALE ('max', stale-while-revalidate); { expire: 0 } only for an explicit now === true (refreshProfile).
     t('a write refreshes the tag stale-while-revalidate — revalidateTag(t, refreshProfile(now)): \'max\' by default, { expire: 0 } only for now === true (db-load-fixes)', /revalidateTag\(t, profile\)/.test(code) && /export const refreshProfile = \(now: boolean \| undefined\): 'max' \| \{ expire: 0 \} => \(now === true \? \{ expire: 0 \} : 'max'\)/.test(code))
     t('the country and plan readers never pull the FAQ code in: lib/marketing-cache.ts imports nothing from lib/faq', !/lib\/faq/.test(read('lib/marketing-cache.ts').replace(/\/\/.*$/gm, '')))
     t('keyed by country/locale only: the cache module reads no header, cookie, host, visitor, truck or order', !/next\/headers|cookies\(|headers\(|visitor|truck_id|order_key|from\('orders'\)|from\('trucks'\)/.test(code)
       && /marketingFaqPage = shared\('faq-page', ALL, async \(code: string, locale: string\)/.test(code))
+    // ⚠️ RE-PINNED (db-load-fixes, 24 December 2026, docs/db-load-fixes-report.md — Dominic Q1 = A): the FAQ rows are read per locale — the English (readFaqEnglish, throws on a failed read) and each
+    // translation locale strictly (readFaqTranslations(true, [locale])); scripts/db-load-fixes.cjs proves both throw on an unreadable table.
     t('strict reads throw: the comparison switches (except a missing column, which is every country off — a real answer), the FAQ rows (translations unreadable → throws)',
-      /throw new Error\(`comparison switches: \$\{error\.message\}`\)/.test(code) && /readPublished\(true\)/.test(code) && /if \(tr\.error && strict\) throw new Error/.test(read('lib/faq/public.ts')))
+      /throw new Error\(`comparison switches: \$\{error\.message\}`\)/.test(code) && /readFaqTranslations\(true, \[locale\]\)/.test(code) && /readFaqEnglish\(\)/.test(code) && /if \(tr\.error && strict\) throw new Error/.test(read('lib/faq/public.ts')) && /if \(s\.error\) throw new Error/.test(read('lib/faq/public.ts')))
     const pub = read('lib/faq/public.ts')
     const computeFaq = pub.slice(pub.indexOf('export async function computeFaqPage'), pub.indexOf('function resolveFaqPage')).replace(/\/\/.*$/gm, '')
-    t('the cached FAQ page reads EVERY input strictly (country list, rows, catalogue, switches) — never published()/world(), whose failures read as degraded answers', /mc\.marketingCountryList\(\), fc\.marketingFaqRows\(\), mc\.marketingPlanCatalog\(\), mc\.marketingComparisonEntries\(\)/.test(computeFaq) && !/published\(\)|world\(\)/.test(computeFaq))
+    // ⚠️ RE-PINNED (db-load-fixes, 24 December 2026, docs/db-load-fixes-report.md — Dominic Q1 = A): the rows come per locale through rowsFor (the strict shared pieces fc.marketingFaqEnglish /
+    // fc.marketingFaqLocale, each read once), the other inputs as before.
+    t('the cached FAQ page reads EVERY input strictly (country list, rows, catalogue, switches) — never published()/world(), whose failures read as degraded answers', /mc\.marketingCountryList\(\), mc\.marketingPlanCatalog\(\), mc\.marketingComparisonEntries\(\)/.test(computeFaq) && /english \?\?= fc\.marketingFaqEnglish\(\)/.test(computeFaq) && /p = fc\.marketingFaqLocale\(l\)/.test(computeFaq) && /await rowsFor\(locale\)/.test(computeFaq) && !/published\(|world\(\)/.test(computeFaq))
     // Each shared reader: the marketing branch first, and everything after it as it was.
     const readers = [
       ['lib/country-settings.ts', 'export async function listCountrySettingsCached', "if (isMarketingRender()) return (await import('@/lib/marketing-cache')).marketingCountryList()"],
@@ -188,8 +193,10 @@ const json = f => JSON.parse(read(f))
     const writers = execFileSync('git', ['grep', '-lE', "from\\('(country_settings|plans|plan_prices|plan_features|faq_sections|faq_items|faq_translations)'\\)[^;]*\\.(update|upsert|insert|delete)\\(", '--', 'app', 'lib', 'scripts/faq-translate'], { cwd: REPO, encoding: 'utf8' }).trim().split('\n').sort()
     t('the app\'s writers of those tables are exactly the ones wired (and the translator script); plans are written only by migrations', JSON.stringify(writers) === JSON.stringify(['app/api/admin/countries/comparison/route.ts', 'lib/admin/country-store.ts', 'lib/admin/faq-store.ts', 'scripts/faq-translate/main.ts']), writers)
     const mig = read('scripts/db-migrate.cjs')
+    // ⚠️ RE-PINNED (db-load-fixes, 24 December 2026, docs/db-load-fixes-report.md — Dominic Q1 = A): the call moved into refreshAfterApply (which also takes --no-revalidate); still inside a try, a
+    // failure still a WARNING line only.
     t('db-migrate.cjs: after a file APPLIED (not --probe, no failure) it calls the endpoint, inside a try — a failure is a WARNING line only',
-      /if \(!probe && !process\.exitCode\) \{\n\s+try \{ await require\('\.\/revalidate-pages\.cjs'\)\.revalidatePages\(undefined, \{ why: `migration \$\{rel\}`/.test(mig) && /catch \(e\) \{ console\.log\(`db-migrate: WARNING/.test(mig))
+      /if \(!probe && !process\.exitCode\) await refreshAfterApply\(rel, \{ noRevalidate \}\)/.test(mig) && /try \{ return await \(revalidate \|\| rp\.revalidatePages\)\(undefined, \{ why: `migration \$\{rel\}`, log \}\) \}/.test(mig) && /catch \(e\) \{ log\(`WARNING/.test(mig))
     const tr = read('scripts/faq-translate/main.ts')
     t('the translation run: after a run that wrote or removed (never a dry run, never fixtures) it calls the endpoint with marketing-faq', /if \(!dryRun && !fixtures && \(report\.done > 0 \|\| report\.removed > 0\)\) \{[\s\S]{0,400}await revalidatePages\(\['marketing-faq'\], \{ why: 'faq-translate', log \}\)/.test(tr))
     const RP = require('./revalidate-pages.cjs')

@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.19
+HatchGrab Engineering Reference Manual · V17.20
 
 **HatchGrab**
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.19, 24 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.20, 24 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -1116,6 +1116,8 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     render byte-identical FAQs before vs after. ⚠️ Next 16 bypasses an `unstable_cache` nested in another, so inside `faq-page` /
     `faq-countries` the pieces are always read — `computeFaqCountries` therefore reads each piece once itself (the English once, each
     locale once, four page locales at a time): ~1.95 MB in ~108 small reads when everything is cold, then cached.
+    **V17.20: Dominic confirmed (Q2 = A)** this reading of "the sitemap's faq-countries keeps its own light read": its own cached
+    result (`faq-countries`), built from the per-locale reads, each read once.
 151. **(V17.18) FAQ translator (GitHub workflow "FAQ translate", `.github/workflows/faq-translate.yml`, hourly at :25, fired
     irregularly by GitHub):** state checked read-only with `gh workflow list --all` (id 404642957): **active** at 23 Dec 22:19 GMT,
     **`disabled_manually`** at 24 Dec 01:54 GMT (Dominic disabled it; Claude changed nothing). Last run 23 Dec 17:59 GMT, success; none
@@ -1128,12 +1130,15 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     menu on a demo, and the app-resume refresh of Admin › Demos (item 143, admin-access-refresh); (2) the admin signup pre-fill from
     `/fr` with a Pacific/Noumea device zone — New Caledonia pre-filled (item 141); (3) resubmit https://www.hatchgrab.com/sitemap.xml in
     Google Search Console and Bing Webmaster Tools (item 145).
-153. **(V17.19) Eight harness checks now fail that pin the shape of code db-load-fixes moved** (not re-pinned — the brief allowed a
+153. ~~**(V17.19) Eight harness checks now fail that pin the shape of code db-load-fixes moved** (not re-pinned — the brief allowed a
     re-pin only for the old `expire: 0` pins, and perf-1's two such pins were re-pinned): perf-1 ×4 (the `shared()` line now wraps
     `coalesced(key, read)`; db-migrate's refresh moved into `refreshAfterApply`; `readPublished(true)` became the per-locale reads; the
     cached FAQ page's input list) and vercel-cost-1 ×4 (the same `shared()` line; revalidate-pages' CLI parses `--now`; db-migrate's
     refresh call; the "only its own files" list). Each behaviour is checked by `scripts/db-load-fixes.cjs` (59/59). Re-pin them if
-    Dominic agrees. Every other failure in the faq, cache, cwv, sitemap/SEO and landing harnesses was already failing at `df427ee8`.
+    Dominic agrees. Every other failure in the faq, cache, cwv, sitemap/SEO and landing harnesses was already failing at `df427ee8`.~~
+    **✅ DONE V17.20 (24 Dec, Dominic Q1 = A):** seven re-pinned to the new code (perf-1 ×4, vercel-cost-1 ×3, each marked "RE-PINNED
+    (db-load-fixes …)"); the eighth (vercel-cost-1 "only its own files") failed only while the work was uncommitted and passes as it
+    is. perf-1 46/5 and vercel-cost-1 27/3 — exactly the failures they already had at `df427ee8`, none new.
 154. **(V17.19) `scripts/warm-cache.cjs` has never run against production** (dry-run against a local copy of the sitemap only: 2,181
     public addresses, 0 refused). First real run: straight after the deploy of 149/150 (# 49, the release rule).
 
@@ -1662,6 +1667,16 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.20 — 24 December 2026 — **DB-LOAD-FIXES: THE SOURCE-SHAPE HARNESS PINS RE-PINNED (Q1 = A); THE FAQ-COUNTRIES READ CONFIRMED (Q2 = A)**
+
+- **Source:** docs/db-load-fixes-report.md (overwritten with this round).
+- **Harnesses:** perf-1 ×4 and vercel-cost-1 ×3 re-pinned to the db-load-fixes code (the `coalesced` wrapper in `shared()`,
+  db-migrate's `refreshAfterApply`, the per-locale strict FAQ reads, the cached FAQ page's inputs via `rowsFor`, revalidate-pages'
+  `--now` command line); vercel-cost-1's "only its own files" passes unchanged now the work is committed. Both harnesses fail only
+  what they failed at `df427ee8`. Open item 153 done.
+- **Open items:** 150 records Q2 = A.
+- **No deploy, no push:** committed on `batch-2`, local `main` level with it.
 
 ## V17.19 — 24 December 2026 — **DB-LOAD-FIXES BUILT (NOT DEPLOYED): STALE-WHILE-REVALIDATE REFRESH, THE FAQ READS ONE LOCALE, A GRADUAL WARM-UP SCRIPT, CONCURRENT MISSES COALESCED; THE RELEASE RULE**
 

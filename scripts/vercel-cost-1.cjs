@@ -40,8 +40,9 @@ for (const f of PAGES) {
 }
 const tags = read('lib/marketing-tags.ts'), mc = noComments(read('lib/marketing-cache.ts'))
 t('lib/marketing-tags.ts: MARKETING_REVALIDATE = false, and no seconds constant left', /^export const MARKETING_REVALIDATE = false$/m.test(tags) && !/MARKETING_REVALIDATE_SECONDS\s*=/.test(tags))
-t('lib/marketing-cache.ts: every shared read is unstable_cache(read, [\'perf-1\', key, DEPLOYMENT_KEY], { tags, revalidate: MARKETING_REVALIDATE })',
-  /cache\(unstable_cache\(read, \['perf-1', key, DEPLOYMENT_KEY\], \{ tags, revalidate: MARKETING_REVALIDATE \}\)\)/.test(mc) && (mc.match(/unstable_cache\(/g) || []).length === 1)
+// ⚠️ RE-PINNED (db-load-fixes, 24 December 2026, docs/db-load-fixes-report.md — Dominic Q1 = A): the read is wrapped in coalesced() (fix #5), inside the same unstable_cache call.
+t('lib/marketing-cache.ts: every shared read is unstable_cache(coalesced(key, read), [\'perf-1\', key, DEPLOYMENT_KEY], { tags, revalidate: MARKETING_REVALIDATE })',
+  /cache\(unstable_cache\(coalesced\(key, read\), \['perf-1', key, DEPLOYMENT_KEY\], \{ tags, revalidate: MARKETING_REVALIDATE \}\)\)/.test(mc) && (mc.match(/unstable_cache\(/g) || []).length === 1)
 t('DEPLOYMENT_KEY: Vercel\'s deployment id, else the commit, else "local" (an entry from older code is never read by newer code)',
   /export const DEPLOYMENT_KEY = process\.env\.VERCEL_DEPLOYMENT_ID \|\| process\.env\.VERCEL_GIT_COMMIT_SHA \|\| 'local'/.test(mc))
 t('lib/faq/public-cache.ts reads only through shared() (so it inherits both), with no revalidate of its own',
@@ -79,7 +80,8 @@ t('app/api/revalidate/route.ts keeps perf-1\'s rules (POST only, REVALIDATE_SECR
   && /secretMatches\(req\.headers\.get\('x-revalidate-secret'\), expected\)/.test(r) && /!tags\.every\(isRefreshTag\)/.test(r) && /status: 400/.test(r)) }
 {
   const rp = read('scripts/revalidate-pages.cjs')
-  t('scripts/revalidate-pages.cjs, run directly: every tag by default (or the tags named), exit 0 only on a 200', /if \(require\.main === module\) \{\n  const named = process\.argv\.slice\(2\)\n  revalidatePages\(named\.length \? named : TAGS/.test(rp) && /process\.exit\(ok \? 0 : 1\)/.test(rp))
+  // ⚠️ RE-PINNED (db-load-fixes, 24 December 2026, docs/db-load-fixes-report.md — Dominic Q1 = A): the command line also reads --now (never sent as a tag); every tag by default as before.
+  t('scripts/revalidate-pages.cjs, run directly: every tag by default (or the tags named), exit 0 only on a 200', /if \(require\.main === module\) \{\n  const argv = process\.argv\.slice\(2\)\n  const now = argv\.includes\('--now'\)\n  const named = argv\.filter\(a => !a\.startsWith\('--'\)\)\n  revalidatePages\(named\.length \? named : TAGS/.test(rp) && /process\.exit\(ok \? 0 : 1\)/.test(rp))
   t('…its tag list is the route\'s allow-list', /const TAGS = \['marketing-countries', 'marketing-plans', 'marketing-faq'\]/.test(rp) && /countries: 'marketing-countries',\n  plans: 'marketing-plans',\n  faq: 'marketing-faq',/.test(tags))
   t('…reads REVALIDATE_SECRET from process.env only — no .env file, no dotenv', /process\.env\.REVALIDATE_SECRET/.test(rp) && !/['"`/]\.env|dotenv|readFileSync/.test(noComments(rp)))
   t('…and its warning no longer promises "within 5 minutes"', !/within 5 minutes/.test(rp) && !/within 5 minutes/.test(read('scripts/competitor-check/main.ts')))
@@ -92,7 +94,8 @@ t('Admin\'s writes expire the tags in-process: Countries, its comparison status,
 t('the FAQ translator refreshes after a run that wrote; the competitor check after a verdict changed; db-migrate.cjs after every migration',
   /if \(!dryRun && !fixtures && \(report\.done > 0 \|\| report\.removed > 0\)\) \{[\s\S]{0,400}revalidatePages\(\['marketing-faq'\]/.test(read('scripts/faq-translate/main.ts'))
   && /revalidate: \(codes, liveChanged\) => revalidateCountries\(codes, liveChanged,/.test(read('scripts/competitor-check/main.ts'))   // ⚠️ RE-PINNED (compare-cache-1): the changed countries only
-  && /require\('\.\/revalidate-pages\.cjs'\)\.revalidatePages\(undefined, \{ why: `migration \$\{rel\}`/.test(read('scripts/db-migrate.cjs')))
+  // ⚠️ RE-PINNED (db-load-fixes, 24 December 2026, docs/db-load-fixes-report.md — Dominic Q1 = A): db-migrate's call moved into refreshAfterApply (rp = require('./revalidate-pages.cjs')).
+  && /const rp = require\('\.\/revalidate-pages\.cjs'\)/.test(read('scripts/db-migrate.cjs')) && /\(revalidate \|\| rp\.revalidatePages\)\(undefined, \{ why: `migration \$\{rel\}`/.test(read('scripts/db-migrate.cjs')) && /await refreshAfterApply\(rel, \{ noRevalidate \}\)/.test(read('scripts/db-migrate.cjs')))
 t('both workflows pass REVALIDATE_SECRET from the repository secrets',
   ['.github/workflows/faq-translate.yml', '.github/workflows/competitor-check.yml'].every(f => /REVALIDATE_SECRET: \$\{\{ secrets\.REVALIDATE_SECRET \}\}/.test(read(f))))
 t('no competitor table feeds a cached page: the landing reads only the comparison SWITCHES (country_settings, tag marketing-countries); the comparison pages themselves are per request',
