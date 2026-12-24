@@ -14,7 +14,7 @@
 // note that the question is hidden there until one exists.
 //
 // ── THE TRANSLATION INDICATORS (faq-2, 2 November 2026 — the approved mockup's dashed parts) ─────────────────────────────
-// The summary's "· 28 languages" and "all translations up to date" (or how many are translating / failed), and each question's
+// The summary's "· n languages" (faq-fixes-1: the languages the translator translates) and "all translations up to date" (or how many are translating / failed), and each question's
 // "✓ Translations 28/28 up to date" · "● Translating — within the hour (n/28)" · "✕ n failed" (the reasons on hover) ·
 // "○ Translates when published". Counted on the server against the CURRENT English (lib/admin/faq-actions.ts
 // translationSummaries); refreshed after every save. The translator is .github/workflows/faq-translate.yml (hourly).
@@ -31,7 +31,7 @@ import { feedbackText, openNotes, type FaqItemRow, type FaqSectionRow } from '@/
 import { publicPlans } from '@/lib/plans'
 import { isEnglish } from '@/lib/i18n/locales'
 import { ensureLanguage, subscribe } from '@/lib/i18n/registry'
-import { previewTextOf, TRANSLATED_BASES, type TranslationSummary } from '@/lib/faq/translation'
+import { previewTextOf, translatedBasesOf, translatorScopeOf, type TranslationSummary } from '@/lib/faq/translation'
 import { MARKETING_COUNTRY } from '@/lib/marketing-country'
 
 type Patch = Partial<Pick<FaqItemRow, 'questionEn' | 'answerEn' | 'answerSinglePlanEn' | 'showIn' | 'note' | 'noteDone'>>
@@ -51,10 +51,13 @@ const errorOf = (r: { data: Record<string, unknown> }, fallback: string) => (typ
 /** "Português", "Deutsch" — a language in its own words, for the Preview as menu. */
 const languageName = (locale: string) => { try { const n = new Intl.DisplayNames([locale], { type: 'language' }).of(locale.slice(0, 2)) ?? locale; return n.charAt(0).toLocaleUpperCase(locale) + n.slice(1) } catch { return locale } }
 
+/** faq-fixes-1: how many languages the translator translates — the switched-on countries' bases (the server's summaries use the same list). */
+const languagesOf = (world: FaqWorld) => translatedBasesOf(translatorScopeOf(world)).length
+
 /* ── one question's translation indicator ── */
-function TranslationChip({ status, summary }: { status: 'published' | 'draft'; summary: TranslationSummary | undefined }) {
+function TranslationChip({ status, summary, languages }: { status: 'published' | 'draft'; summary: TranslationSummary | undefined; languages: number }) {
   if (status !== 'published') return <span className="font-semibold text-amber-700">○ Translates when published</span>
-  const total = summary?.total ?? TRANSLATED_BASES.length, fresh = summary?.fresh ?? 0, failed = summary?.failed ?? []
+  const total = summary?.total ?? languages, fresh = summary?.fresh ?? 0, failed = summary?.failed ?? []
   if (failed.length) return <span className="cursor-help font-semibold text-red-700" title={failed.map(f => `${f.locale}: ${f.reason}`).join('\n')}>✕ {failed.length} failed</span>
   if (fresh >= total) return <span className="font-semibold text-green-700">✓ Translations {fresh}/{total} up to date</span>
   return <span className="font-semibold text-amber-700">● Translating — within the hour ({fresh}/{total})</span>
@@ -253,7 +256,7 @@ function QuestionCard({ item, world, previewCode, busy, summary, onPatch, onPubl
             {check.ok && (check.shownCount === 0
               ? <span className="font-semibold text-amber-700">Not shown in any switched-on country</span>
               : <span className="font-semibold text-green-700">✓ Reads correctly in all {check.shownCount} countries{check.shownCount < total ? ' where it shows' : ''}</span>)}
-            <TranslationChip status={item.status} summary={summary} />
+            <TranslationChip status={item.status} summary={summary} languages={languagesOf(world)} />
             {saved && <span className="text-xs text-slate-400" aria-live="polite">{saved}</span>}
             <span className="ml-auto flex items-center gap-3">
               {item.status === 'published'
@@ -381,12 +384,14 @@ export default function FaqTab() {
   if (loadError) return <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{loadError}</p>
   if (!world) return <p className="text-sm text-slate-500">Loading the FAQ…</p>
 
+  const languages = languagesOf(world)   // faq-fixes-1
   const sortedSections = [...sections].sort(byPosition)
   const itemsOf = (sid: string) => items.filter(i => i.sectionId === sid).sort(byPosition)
   const published = items.filter(i => i.status === 'published').length
   const pubItems = items.filter(i => i.status === 'published')
   const failedTr = pubItems.filter(i => (translations[i.id]?.failed.length ?? 0) > 0).length
-  const translating = pubItems.filter(i => !(translations[i.id]?.failed.length) && (translations[i.id]?.fresh ?? 0) < TRANSLATED_BASES.length).length
+  // faq-fixes-1: counted against the languages the translator translates (the server's summaries carry the same total).
+  const translating = pubItems.filter(i => !(translations[i.id]?.failed.length) && (translations[i.id]?.fresh ?? 0) < (translations[i.id]?.total ?? languages)).length
   const failing = [...checks.values()].filter(c => !c.ok).length
   const notes = openNotes(items)
   // The heading's example token is the highlighted plan's price — read from the data, never typed.
@@ -438,7 +443,7 @@ export default function FaqTab() {
 
       {/* ── the summary, counted from the data (faq-2: the languages, and the translations' state) ── */}
       <div className="flex flex-wrap gap-2">
-        <span className={chip}>🌍 <b>{world.countries.length}</b> countries · <b>{TRANSLATED_BASES.length}</b> languages</span>
+        <span className={chip}>🌍 <b>{world.countries.length}</b> countries · <b>{languages}</b> languages</span>
         {failedTr === 0 && translating === 0
           ? <span className={`${chip} font-semibold text-green-700`}>✓ {published} published{published ? ', all translations up to date' : ''}</span>
           : <span className={`${chip} font-semibold text-green-700`}>✓ {published} published

@@ -12,7 +12,7 @@
 import { checkItem } from '@/lib/faq/check'
 import { isShowIn, type FaqWorld } from '@/lib/faq/live-values'
 import type { FaqItemRow, FaqSectionRow } from '@/lib/faq/feedback'
-import { summarize, type FaqTranslationRow, type TranslationSummary } from '@/lib/faq/translation'
+import { summarize, translatorScopeOf, type FaqTranslationRow, type TranslationSummary } from '@/lib/faq/translation'
 import { itemSourceHash, sectionSourceHash } from '@/lib/faq/source-hash'
 
 export type { FaqItemRow, FaqSectionRow }
@@ -50,11 +50,11 @@ export type FaqState = { sections: FaqSectionRow[]; items: FaqItemRow[] }
 const state = async (store: FaqStore): Promise<ActionResult<FaqState>> => ({ ok: true, data: { sections: await store.sections(), items: await store.items() } })
 
 /** faq-2: each question's and section's translation summary, against its CURRENT English (the hash is computed here, on the
- *  server). */
-export function translationSummaries(sections: FaqSectionRow[], items: FaqItemRow[], rows: FaqTranslationRow[]): Record<string, TranslationSummary> {
+ *  server). faq-fixes-1: `scope` — the locales the translator translates (translatableLocales); absent → every base. */
+export function translationSummaries(sections: FaqSectionRow[], items: FaqItemRow[], rows: FaqTranslationRow[], scope?: ReadonlySet<string>): Record<string, TranslationSummary> {
   const out: Record<string, TranslationSummary> = {}
-  for (const i of items) out[i.id] = summarize(rows.filter(r => r.itemId === i.id), itemSourceHash(i))
-  for (const s of sections) out[s.id] = summarize(rows.filter(r => r.sectionId === s.id), sectionSourceHash(s))
+  for (const i of items) out[i.id] = summarize(rows.filter(r => r.itemId === i.id), itemSourceHash(i), scope)
+  for (const s of sections) out[s.id] = summarize(rows.filter(r => r.sectionId === s.id), sectionSourceHash(s), scope)
   return out
 }
 
@@ -62,7 +62,7 @@ export function translationSummaries(sections: FaqSectionRow[], items: FaqItemRo
  *  translations. */
 export async function listFaq(store: FaqStore): Promise<ActionResult<FaqState & { world: FaqWorld; translations: Record<string, TranslationSummary> }>> {
   const [sections, items, world, rows] = await Promise.all([store.sections(), store.items(), store.world(), store.translations?.() ?? Promise.resolve([])])
-  return { ok: true, data: { sections, items, world, translations: translationSummaries(sections, items, rows) } }
+  return { ok: true, data: { sections, items, world, translations: translationSummaries(sections, items, rows, translatorScopeOf(world)) } }
 }
 
 /** The check's refusal as one sentence: what fails, then that nothing was written. */

@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.21
+HatchGrab Engineering Reference Manual · V17.22
 
 **HatchGrab**
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.21, 24 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.22, 24 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -1141,6 +1141,16 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     is. perf-1 46/5 and vercel-cost-1 27/3 — exactly the failures they already had at `df427ee8`, none new.
 154. **(V17.19) `scripts/warm-cache.cjs` has never run against production** (dry-run against a local copy of the sitemap only: 2,181
     public addresses, 0 refused). First real run: straight after the deploy of 149/150 (# 49, the release rule).
+155. **(V17.22) The Hatches Up answer (…5012) is hidden on the Thailand, Laos and Sri Lanka pages** until the first translator run
+    after the deploy (item 151). Its th-TH, lo-LA and si-LK rows are stored `failed` (23 Dec 18:01 UTC run): in those languages the
+    pay-as-you-go plan's own name is literally "No monthly fee", so the faithful translation was refused as a typed plan name. The
+    check is fixed on `batch-2` (faq-fixes-1, `ORDINARY_WORDS`; # FAQ fixes 1). The next run re-asks just those three rows (failed rows
+    in used languages are retried) and they should pass. **After that run:** Admin › FAQ should read "✓ 39 published, all
+    translations up to date" (…5003 clears in the same run), and /th/faq, /la/faq and /lk/faq show the question.
+156. **(V17.22) Nine old harness checks now fail because they pin the behaviour faq-fixes-1 changed, not re-pinned (waiting on
+    Dominic):** `scripts/faq-1.cjs` ×4 (the exact `ORDINARY_WORDS` line ×2; the summary's "59 languages" and the indicators),
+    `scripts/faq-2.cjs` ×4 (the "n/59" indicators and the "59 languages" summary), `scripts/import-and-cs-fix.cjs` ×1 ("Czech is the
+    only language with an ordinary word"). Every other failure in faq-1/2/3/4 was there before (docs/faq-fixes-1-report.md §4).
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1682,7 +1692,42 @@ D7 (ii) — after "Reset dashboard link", the old token works 24 h for queued re
 actions, `refund`, the Manage-level token routes. 6. After two clean weeks, group 2: orders, payments, stock, settings, and the
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
+# FAQ fixes 1 — the plan-name check and Admin's translation counts (V17.22)
+
+**What (24 Dec 2026, docs/faq-fixes-1-report.md; diagnosis docs/faq-failed-check-report.md):** two FAQ fixes, Admin and translator
+only. The public pages are unchanged (`shownRow`, `lib/faq/public.ts` untouched).
+- **The plan-name check** (`lib/faq/translation.ts` `ORDINARY_WORDS`): Thai `ไม่มีค่ารายเดือน`, Lao `ບໍ່ມີຄ່າລາຍເດືອນ` and Sinhala `මාසික ගාස්තුවක් නැත`
+  added beside Czech "Pro". In those languages the pay-as-you-go plan is called "No monthly fee", so "has no monthly fee" (the Hatches
+  Up answer, …5012) is those exact words and was refused. The accepted cost is the same as for Czech: there, typing the pay-as-you-go
+  name itself passes this one check. Every other plan name (the Unlimited plan's own name, the English names) and every token rule
+  still fails.
+- **Admin › FAQ's counts** (`translationStatus` / `coveredBases` / `summarize` take an optional `scope`; `translatedBasesOf`,
+  `translatorScopeOf`; `lib/admin/faq-actions.ts` `listFaq` passes `translatorScopeOf(world)`; `components/admin/FaqTab.tsx` uses
+  each summary's `total` and `languagesOf(world)`): a question counts only against the bases the translator translates. Today that
+  is 54 of the 59. Failures count only in those locales, and a variant counts only if a switched-on country uses it. With no scope
+  (fixtures) every base counts, as before.
+- **Expected Admin line with 24 Dec data:** before "✓ 39 published · ● 24 translating · ✕ 15 with failed translations" (matches
+  live); after "✓ 39 published · ● 1 translating · ✕ 1 with failed translations" (…5003 translating 0/54; …5012 failed in th-TH,
+  si-LK, lo-LA, which stays until the next translator run re-asks them: Open items 155).
+- **The 16 old failed rows** in fil-PH, ta-LK and ur-PK (November, "not returned by the model") were left in the database untouched.
+  They simply stop counting.
+- **Checks:** `scripts/faq-fixes-1.cjs` (36: the three stored refused answers pass; without the new words they fail exactly as
+  stored; a typed Unlimited name, a typed "Pro" and a name in place of a token still fail; the counter cases; the wiring), and its
+  `today <file>` mode for the line above.
+
 # Changelog
+
+## V17.22 — 24 December 2026 — **FAQ FIXES 1: THE TH/LO/SI PLAN-NAME FALSE POSITIVE; ADMIN'S TRANSLATION COUNTS FOLLOW THE TRANSLATOR'S LANGUAGES (ON `batch-2`, NOT DEPLOYED)**
+
+- **Source:** docs/faq-fixes-1-report.md (diagnosis: docs/faq-failed-check-report.md, committed d324e411).
+- **New section** **# FAQ fixes 1 — the plan-name check and Admin's translation counts (V17.22)**. The FAQ § notes on the indicators
+  and on `ORDINARY_WORDS` are updated in place.
+- **The Hatches Up answer will be re-translated in th-TH, lo-LA and si-LK on the first translator run after the deploy** (the
+  workflow stays disabled until then: item 151). Until that run it stays hidden on the Thailand, Laos and Sri Lanka pages.
+- **No database write.** The translator was not run or enabled. Admin only: no public page changed.
+- **Open items:** new 155 (…5012 after the run) and 156 (nine old harness pins, not re-pinned, waiting on Dominic).
+- **No deploy, no push:** committed on `batch-2`, local `main` level with it.
+
 
 ## V17.21 — 24 December 2026 — **PAGE TWEAKS 1: PHONE FOOTER COLUMNS CENTRED; THE SOLUTION PAGES' CLOSING BOX; PRODUCT INFORMATION'S COMPANY/WEBSITE ROWS AT THE BOTTOM (ON `batch-2`, NOT DEPLOYED)**
 
@@ -41823,6 +41868,10 @@ before saving a published question):
   - per question: "✓ Translations 28/28 up to date" / "● Translating — within the hour" / "✕ n failed" /
     "○ Translates when published", counted as only the language bases every visitor locale would actually show
     (`coveredBases`).
+  - **V17.22 (faq-fixes-1):** counted only against the languages the translator translates: the bases switched-on countries use
+    (`translatorScopeOf(world)` = `translatableLocales` of the switched-on countries' locales, the translator's own function), so
+    "n/n" is 54/54 today, not 59. The five unused bases (fil-PH, hi-IN, ta-LK, ur-PK, vi-VN) are neither "translating" nor "failed";
+    their old rows stay in the table. The summary's "· n languages" uses the same count.
 
 **The public page** (faq-4; `app/[country]/faq/page.tsx` → `app/faq/page.tsx`):
 - **The frame and the list:** in `components/landing/MarketingFrame.tsx` (the /features frame, extracted unchanged), with
@@ -41873,7 +41922,8 @@ before saving a published question):
 - **Ordinary words (V16.11 — import-and-cs-fix, 4 Nov):**
   - A plan name, a digit or a currency symbol now fails only where the English did not have it outside its `{tokens}`,
     compared like with like.
-  - A language's own ordinary words spelt like a plan name never count: `ORDINARY_WORDS`, today only Czech `'Pro'` ("for").
+  - A language's own ordinary words spelt like a plan name never count: `ORDINARY_WORDS`, Czech `'Pro'` ("for") and (V17.22,
+    faq-fixes-1) the Thai, Lao and Sinhala pay-as-you-go names, which are literally "No monthly fee" in those languages.
   - ⚠️ The known cost: a Czech translation that typed the plan name "Pro" itself would pass this one check.
   - The cs-CZ row "Do I need an iPad, card reader or special equipment?" failed only for "Pro nejlepší zážitek…".
     OBSERVED 5 Nov: still `failed` from its last try at 03:35 UTC, before the push; the next hourly run clears it.

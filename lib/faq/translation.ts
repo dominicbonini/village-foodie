@@ -100,8 +100,11 @@ export interface Rules {
  * (case and whole word) but are ordinary words there, so a translation using them has not typed a plan name. By language subtag.
  * Czech "Pro" is "For" at the start of a sentence ("Pro nejlepší zážitek doporučujeme tablet" — FAQ 7's answer, refused on 4 Nov).
  * ⚠️ The cost is known and accepted: a Czech translation that typed the plan name "Pro" itself would pass this one check.
+ * faq-fixes-1 (24 December 2026, docs/faq-fixes-1-report.md): Thai, Lao and Sinhala call the pay-as-you-go plan literally "No monthly
+ * fee", so a faithful "has no monthly fee" (the Hatches Up answer, …5012, refused on 23 Dec) is those exact words. Same accepted cost:
+ * there, typing the pay-as-you-go name itself passes this one check; every other plan name (Unlimited, Pro, …) is still refused.
  */
-export const ORDINARY_WORDS: Readonly<Record<string, readonly string[]>> = { cs: ['Pro'] }
+export const ORDINARY_WORDS: Readonly<Record<string, readonly string[]>> = { cs: ['Pro'], th: ['ไม่มีค่ารายเดือน'], lo: ['ບໍ່ມີຄ່າລາຍເດືອນ'], si: ['මාසික ගාස්තුවක් නැත'] }
 export const ordinaryWordsOf = (locale: string): string[] => [...(ORDINARY_WORDS[locale.split('-')[0]] ?? [])]
 
 /** A locale's shortest sane length against the English. */
@@ -170,17 +173,29 @@ export function shownRow(locale: string, rowsOfSource: FaqTranslationRow[], hash
 export const VISITOR_LOCALES_OF: Readonly<Record<string, readonly string[]>> = Object.fromEntries(TRANSLATED_BASES.map(b =>
   [b, LOCALES.filter(l => !isEnglish(l) && overrideChain(l as AppLocale)[0] === b)]))
 
+/** faq-fixes-1 (24 December 2026, docs/faq-fixes-1-report.md): the bases the translator actually translates, in TRANSLATED_BASES
+ *  order. `scope` is translatableLocales(the switched-on countries' locales), the translator's own list; absent → every base. */
+export const translatedBasesOf = (scope?: ReadonlySet<string>): string[] => (scope ? TRANSLATED_BASES.filter(b => scope.has(b)) : [...TRANSLATED_BASES])
+/** faq-fixes-1: that scope from Admin's world (which holds only the SWITCHED-ON countries) — the locales the translator reads from the
+ *  same country_settings rows (scripts/faq-translate/main.ts), through the same translatableLocales. Server and Admin page alike. */
+export const translatorScopeOf = (world: { countries: readonly { settings: { locale: string } }[] }): Set<string> =>
+  translatableLocales(world.countries.map(c => c.settings.locale))
+
 /** Admin's indicator for one published question — 🔴 BY THE PUBLIC PAGES' OWN RULE (faq-4): a base counts as covered only when
  *  every visitor language it serves would SHOW the question (shownRow: the same function lib/faq/public.ts renders with), so
- *  "28/28" means every non-English page shows it, and the two can never disagree. Failures: any locale's, for the hover. */
-export function translationStatus(rowsOfSource: FaqTranslationRow[], hash: string): { fresh: number; total: number; failed: { locale: string; reason: string }[] } {
-  const failed = rowsOfSource.filter(r => r.status === 'failed' && r.sourceHash === hash).map(r => ({ locale: r.locale, reason: r.reason ?? 'failed' }))
-  return { fresh: coveredBases(rowsOfSource, hash).length, total: TRANSLATED_BASES.length, failed }
+ *  "n/n" means every non-English page shows it, and the two can never disagree. Failures: any locale's, for the hover.
+ *  faq-fixes-1: with `scope` (translatableLocales, as the translator runs), only the bases, visitor languages and failures the
+ *  translator works on count — a locale no switched-on country uses (fil-PH, hi-IN, ta-LK, ur-PK, vi-VN on 24 Dec) is neither
+ *  "translating" nor "failed"; its old rows stay in the table, uncounted. Admin only: the public rule (shownRow) is unchanged. */
+export function translationStatus(rowsOfSource: FaqTranslationRow[], hash: string, scope?: ReadonlySet<string>): { fresh: number; total: number; failed: { locale: string; reason: string }[] } {
+  const failed = rowsOfSource.filter(r => r.status === 'failed' && r.sourceHash === hash && (!scope || scope.has(r.locale))).map(r => ({ locale: r.locale, reason: r.reason ?? 'failed' }))
+  return { fresh: coveredBases(rowsOfSource, hash, scope).length, total: translatedBasesOf(scope).length, failed }
 }
 
-/** The bases whose every visitor language shows the question (translationStatus counts these) — shownRow, the public rule. */
-export function coveredBases(rowsOfSource: FaqTranslationRow[], hash: string): string[] {
-  return TRANSLATED_BASES.filter(b => VISITOR_LOCALES_OF[b].every(l => shownRow(l, rowsOfSource, hash) !== null))
+/** The bases whose every visitor language shows the question (translationStatus counts these) — shownRow, the public rule.
+ *  faq-fixes-1: with `scope`, only the bases and visitor languages in it. */
+export function coveredBases(rowsOfSource: FaqTranslationRow[], hash: string, scope?: ReadonlySet<string>): string[] {
+  return translatedBasesOf(scope).filter(b => VISITOR_LOCALES_OF[b].filter(l => !scope || scope.has(l)).every(l => shownRow(l, rowsOfSource, hash) !== null))
 }
 
 /** What Admin › FAQ receives per question or section (computed on the server, where the hash is): the indicator, and every
@@ -192,8 +207,8 @@ export interface TranslationSummary {
   present: string[]
 }
 
-export function summarize(rowsOfSource: FaqTranslationRow[], hash: string): TranslationSummary {
-  const st = translationStatus(rowsOfSource, hash)
+export function summarize(rowsOfSource: FaqTranslationRow[], hash: string, scope?: ReadonlySet<string>): TranslationSummary {
+  const st = translationStatus(rowsOfSource, hash, scope)
   const text: TranslationSummary['text'] = {}
   for (const r of rowsOfSource) if (isFresh(r, hash)) text[r.locale] = { question: r.question, answer: r.answer, answerSinglePlan: r.answerSinglePlan, title: r.title }
   return { ...st, text, present: rowsOfSource.map(r => r.locale) }
