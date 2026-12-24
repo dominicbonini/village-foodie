@@ -1,6 +1,28 @@
-# db-load-fixes — report (24 December 2026)
+# db-load-fixes — report (24 December 2026; updated after Q1 = A, Q2 = A)
 
-Fixes #1, #2, #4 and #5 from docs/db-outage-23dec-report.md §5 are built, checked locally and committed on `batch-2` as **`a07518c2`**. Local `main` is level with it. **Nothing is deployed or pushed** (`origin/main` is still `33f540c3`). The production database was only read: light, read-only queries.
+Fixes #1, #2, #4 and #5 from docs/db-outage-23dec-report.md §5 are built, checked locally and committed on `batch-2`: **`a07518c2`** (the code), `4ff1348b` (the first report) and **`d81b7adc`** (this round: the harness re-pins and manual V17.20). Local `main` is level with batch-2 at `d81b7adc`. **Nothing is deployed or pushed** (`origin/main` is still `33f540c3`). The production database was only read: light, read-only queries in the first round, and none in this round.
+
+## 0. This round (your answers Q1 = A, Q2 = A)
+
+- **Q1 = A: re-pinned.** Seven of the eight source-shape checks now pin the new code, each marked "⚠️ RE-PINNED (db-load-fixes …, Dominic Q1 = A)":
+  - **scripts/perf-1.cjs ×4:**
+    - the `shared()` line now pins `cache(unstable_cache(coalesced(key, read), …))`;
+    - "strict reads throw … the FAQ rows" now pins `readFaqTranslations(true, [locale])` + `readFaqEnglish()` + both `throw` lines;
+    - "the cached FAQ page reads EVERY input strictly" now pins the country list / catalogue / switches + `rowsFor` through `fc.marketingFaqEnglish` / `fc.marketingFaqLocale`, and still never `published(` / `world()`;
+    - "db-migrate … calls the endpoint, inside a try" now pins `await refreshAfterApply(rel, { noRevalidate })` + the `try { return await (revalidate || rp.revalidatePages)(…) }` + the `WARNING` catch.
+  - **scripts/vercel-cost-1.cjs ×3:**
+    - the same `shared()` line;
+    - revalidate-pages' command line (now reads `--now`; every tag by default as before);
+    - db-migrate's call via `refreshAfterApply`.
+  - **The eighth,** vercel-cost-1's "this work changed only its own files", needed no edit. It only failed because the work was still uncommitted, and it passes now.
+- **Results (one file at a time):**
+  - **perf-1 46 passed / 5 failed**, and **vercel-cost-1 27 / 3**. Those are exactly the failing lines each had at `df427ee8`: none new, none gone.
+  - db-load-fixes still 59 / 0.
+  - ESLint on the two harnesses is clean.
+  - No other file changed this round.
+- **Q2 = A:** recorded in manual item 150. faq-countries keeps its own cached result, built from the per-locale reads, each read once.
+- **Manual V17.20:** open item 153 done (struck, with the result), item 150 records Q2, plus a changelog entry.
+- **State:** nothing running. No dev server or browser was used this round. No SQL, no production request.
 
 ## 1. Summary
 
@@ -17,7 +39,7 @@ There is no wording or layout change.
 
 - **Commit base.** The brief says batch-2 is "level with local main 89d3d26e". When I started, both were actually at **`df427ee8`** (V17.18, the refman-outage-23dec manual commit, docs only, one commit after 89d3d26e). I built on df427ee8. This isn't a contradiction, so I didn't stop.
 - **Your "fr-NC → fr-FR → English" example.** There is no fr-NC locale. New Caledonia's `country_settings.locale` is `fr-FR` (SQL 3), so /nc/faq reads exactly what /fr/faq reads. Real regional chains look like fr-SN → fr-FR + fr-SN, de-CH → de-DE + de-CH, and en-CA → en-US + en-CA. On "English fallback", behaviour is unchanged: a non-English page hides a question that has no fresh translation rather than showing the English; an English-variant page (en-US …) shows its own fresh row, otherwise the English.
-- **"The sitemap's faq-countries keeps its own light read."** I took this to mean: faq-countries keeps its own cached result (the `faq-countries` entry, ~18 KB), built from the same small per-locale reads, each read once. It is not one small query. When everything is cold it is ~108 locale-sized reads (≈1.95 MB in total, four page locales at a time), cached afterwards and refreshed in the background. A single "light" read without the answer text can't reproduce the exact list: whether a translated answer resolves can drop a question and change `updatedAt`. If you meant something else, tell me.
+- **"The sitemap's faq-countries keeps its own light read."** (Confirmed by you, Q2 = A.) I took this to mean: faq-countries keeps its own cached result (the `faq-countries` entry, ~18 KB), built from the same small per-locale reads, each read once. It is not one small query. When everything is cold it is ~108 locale-sized reads (≈1.95 MB in total, four page locales at a time), cached afterwards and refreshed in the background. A single "light" read without the answer text can't reproduce the exact list: whether a translated answer resolves can drop a question and change `updatedAt`. If you meant something else, tell me.
 - **A finding that changes the picture (Next 16).** `unstable_cache` skips the cache when it is nested inside another `unstable_cache` (node_modules/next/dist/server/web/spec-extension/unstable-cache.js:150: "when we are nested inside of other unstable_cache's we should bypass cache"). So **before this fix, every cold FAQ page (an `faq-page` entry) read the whole translations table itself, whatever the 2 MB limit**. Locally, four cold FAQ pages made four whole-table reads (§4.2). It is also why the inner per-locale pieces can't deduplicate on their own: `computeFaqCountries` now reads the English once and each locale once itself.
 - **Final-chat format.** You asked for both "show every SQL statement in chat" and "only a two-line summary" in the final reply. I've put the SQL in fenced blocks after the two summary lines, as in earlier workstreams.
 
@@ -147,8 +169,8 @@ For any harness that failed, I ran the same file in a scratch worktree at `df427
 | Harness | After | At HEAD df427ee8 | New failures |
 |---|---|---|---|
 | db-load-fixes (new) | **59 / 0** | — | — |
-| perf-1 | 42 passed / 9 failed | 45 / 5 | **4** (source-shape pins, §5); the two `expire: 0` pins re-pinned and passing |
-| vercel-cost-1 | 23 / 7 | 27 / 3 | **4** (source-shape pins, §5) |
+| perf-1 | first round 42 / 9 → **after the Q1 re-pins 46 / 5** | 45 / 5 | **none** (the 5 are HEAD's own lines; 51 checks, one new) |
+| vercel-cost-1 | first round 23 / 7 → **after the Q1 re-pins 27 / 3** | 27 / 3 | **none** |
 | compare-cache-1 | 53 / 0 | — | none |
 | cwv-1 | 26 / 1 | 26 / 1 | none (same line) |
 | cwv-2 | crashes: `_lp-till-pack-2` patch | same crash | none |
@@ -173,7 +195,7 @@ Also: `npx tsc --noEmit -p .` exits 0. ESLint on the changed files reports 0 err
 - **Re-pinned (they pinned the old `expire: 0` behaviour), in scripts/perf-1.cjs:**
   - "a write EXPIRES the tag at once — revalidateTag(tag, { expire: 0 })" now checks `revalidateTag(t, profile)` + `refreshProfile`;
   - "each tag expired ONCE with { expire: 0 }" now checks each tag refreshed once with `'max'`, mode stale-while-revalidate, plus a new check that `"now": true` expires at once.
-- **Not re-pinned (they pin the text of code I moved; the brief allowed only expire-0 re-pins):**
+- **First round: not re-pinned (they pin the text of code I moved; that brief allowed only expire-0 re-pins). Re-pinned in this round after Q1 = A (§0); the eighth passes as it is:**
   - perf-1:
     - the `shared()` line, which now wraps `coalesced(key, read)`;
     - "db-migrate … calls the endpoint, inside a try", which moved into `refreshAfterApply`;
@@ -188,21 +210,25 @@ Also: `npx tsc --noEmit -p .` exits 0. ESLint on the changed files reports 0 err
 
 ## 6. Decisions for you
 
-```
-Q1. Re-pin the 8 source-shape checks in perf-1 and vercel-cost-1 to the new code (behaviour is already covered by db-load-fixes.cjs)? A = yes, re-pin them · B = leave them failing as a record
-Q2. Is "faq-countries keeps its own light read" right as built (its own cached result, built from per-locale reads each read once — ~1.95 MB in ~108 small reads when fully cold)? A = yes · B = you meant something else (say what)
-```
+Both answered:
+
+- **Q1 = A:** re-pin the 8 source-shape checks. Done (§0).
+- **Q2 = A:** faq-countries as built is right. Recorded in manual item 150.
+
+No open decisions from this workstream.
 
 Not built, as the brief asked: keeping data entries across deploys, and a compute size above Micro (your call, item 146).
 
 ## 7. State left behind
 
-- **Git:** `batch-2` = local `main` = **`a07518c2`**, **not pushed** (`origin/main` = `33f540c3`; a push of main deploys). The untracked docs/demo-origin-report.md and docs/gemini-claims-check-report.md were left untouched and uncommitted. This report follows in its own commit.
+- **Git:** `batch-2` = local `main` = **`d81b7adc`** (on top of `a07518c2` and `4ff1348b`), **not pushed** (`origin/main` = `33f540c3`; a push of main deploys). The untracked docs/demo-origin-report.md and docs/gemini-claims-check-report.md were left untouched and uncommitted. This updated report follows in its own commit.
 - **Nothing running.** My dev server (started 6 times in sequence, each stopped by id) is stopped. No browser was used. warm-cache was never run against production.
 - **Local data cache:** `.next/dev/cache/fetch-cache` now holds the entries the new code wrote. The old stale one was moved to scratch and deleted; it's a regenerable cache.
 - **Production:** only read. No migration, no revalidate, no write. The FAQ translate workflow is still `disabled_manually`; I didn't touch it.
 
 ## 8. SQL run (all read-only)
+
+**This round: none.** Below is everything from the first round.
 
 Postgres (Supabase MCP `execute_sql`):
 
@@ -258,4 +284,9 @@ select substring(toString(log_attributes['request.path']),10,22) as path, count(
 
 ## 9. Undo (only if Dominic asks)
 
-No database change was made, so there is nothing to undo there. To take the code back: `git revert a07518c2` on batch-2, then fast-forward main to it. Nothing has been pushed, so nothing is live.
+No database change was made, so there is nothing to undo there.
+
+- **To take back only this round's re-pins and manual V17.20:** `git revert d81b7adc`.
+- **To take back all of db-load-fixes:** `git revert d81b7adc 4ff1348b a07518c2` on batch-2.
+
+Then fast-forward main to batch-2. Nothing has been pushed, so nothing is live.
