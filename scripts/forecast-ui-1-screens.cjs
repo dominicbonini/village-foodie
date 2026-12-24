@@ -17,7 +17,7 @@
 //   planoff  — a plan without forecasting (payg; forecast null) → the same as staff, no upsell;
 //   live     — the market is open (service) → the panel is NOT rendered and get_market_outlook is never asked.
 // Checks at each width: the panel's words; nothing sticks out of the panel; nothing covers its key parts (elementFromPoint); no sideways
-// scroll; no page error. Writes docs/forecast-ui-1/screens-<scenario>-<width>.png (the full page) and screens-results.json.
+// scroll; no page error. Writes docs/forecast-ui-1/screens-<scenario>-<width>.png (the viewport) and …-panel.png (the whole panel) and screens-results.json.
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS harness, like every scripts/*.cjs */
 'use strict'
 require('./_disk-guard.cjs').guard(__filename)
@@ -241,7 +241,15 @@ async function run() {
           }
           t(`${id}: no page error`, errors.length === 0, errors.join(' / '))
           t(`${id}: no sideways scroll`, !(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)))
-          await page.screenshot({ path: path.join(OUT, `screens-${scName}-${width}.png`), fullPage: true })
+          await page.screenshot({ path: path.join(OUT, `screens-${scName}-${width}.png`) })   // the viewport, as the operator sees it
+          // the whole panel (the dashboard scrolls inside its own container, so a full-page shot is only the viewport)
+          if (sc.details) {   // the details, scrolled to their end inside the dashboard's scroller (a viewport shot: nothing hidden)
+            await page.evaluate(() => document.querySelector('[data-next-market-details]').scrollIntoView({ block: 'end' }))
+            await page.waitForTimeout(300)
+            await page.screenshot({ path: path.join(OUT, `screens-${scName}-${width}-end.png`) })
+            await page.evaluate(() => window.scrollTo(0, 0))
+          }
+          if (scName !== 'live') await page.locator('section[data-next-market]').screenshot({ path: path.join(OUT, `screens-${scName}-${width}-panel.png`) })
         } catch (e) { t(`${id}: loaded`, false, e.message) }
         await page.close(); await ctx.close()
       }

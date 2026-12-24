@@ -179,7 +179,7 @@ export function NextMarketPanel({ token, eventId, startAt, time, country, refres
         <div className="min-w-0">
           <p className="text-xs font-bold uppercase tracking-wide text-orange-600">{t('nextMarket.title')}</p>
           <h2 className="text-lg font-black text-slate-900 break-words">{ev.venue ?? '—'}</h2>
-          <p className="text-sm text-slate-600">{when}{weatherLine ? <span className="whitespace-nowrap"> · {weatherLine}</span> : null}</p>
+          <p className="text-sm text-slate-600"><span className="whitespace-nowrap">{when}</span>{weatherLine ? <span className="whitespace-nowrap"> · {weatherLine}</span> : null}</p>
           {market.holiday.name && <p className="text-xs text-slate-500 mt-0.5">{t('nextMarket.holiday', { name: market.holiday.name })}</p>}
         </div>
         {label && <span className={`text-xs font-bold border rounded-full px-2.5 py-1 whitespace-nowrap ${labelTone}`} data-next-market-label>{label}</span>}
