@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.18
+HatchGrab Engineering Reference Manual · V17.19
 
 **HatchGrab**
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.18, 23 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.19, 24 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -150,6 +150,10 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
 **🔴 BEFORE THE NEXT DEPLOY (V17.18) — items 149 and 150 MUST be built, tested and deployed first** (the 23 Dec outage, **# Database
 outage, 23 December 2026**). Until both are live: keep the **FAQ translate** workflow disabled (item 151 — **disabled manually**, as checked at 01:54 GMT on
 24 Dec; it was still active at 22:19 GMT on 23 Dec), don't run a cache-refreshing migration in the minutes after a deploy, and deploy at a quiet hour.
+**(V17.19, 24 December 2026) 149 and 150 are BUILT on `batch-2` — NOT DEPLOYED** (db-load-fixes, docs/db-load-fixes-report.md), with
+fixes #4 (the warm-up script) and #5 (coalescing). They still have to be deployed before anything else, by **the release rule in # 49**
+("🔴 RELEASE RULE — DEPLOY, WARM UP, THEN MIGRATE, THEN THE TRANSLATOR"): quiet hour → `node scripts/warm-cache.cjs` as soon as the
+deploy is Ready → post-deploy migrations only after the warm-up → re-enable FAQ translate about 15–20 minutes later.
 
 **✅ DEPLOYED (V17.17, release-batch-2):** `batch-2` fast-forwarded into `main` and pushed on **23 Dec 2026 at 21:30:57 GMT** —
 main = `33f540c3` (from `f9c711fa`, 51 commits; batch-2 not pushed). GitHub/Vercel production deployment `8804206115` **success at
@@ -1074,6 +1078,11 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     `faq_translations` for ONE locale per render instead of the whole table (2,679 rows, ~1.9 MB JSON, 87 locales); (c) pre-warm the
     country pages gradually after a deploy, or keep the shared cache across deploys for data-only entries; (d) consider a compute size
     above Micro (1 GB RAM, 60 connections). Until (a)/(b) are in, deploy at a quiet hour and run post-deploy migrations later.
+    **V17.19 (24 Dec, db-load-fixes — BUILT, NOT DEPLOYED, on `batch-2`):** report §5 fixes **#1** (no hard expiry: stale-while-revalidate,
+    `--now` / `"now": true` for an immediate refresh, db-migrate `--no-revalidate` — item 149), **#2** (the FAQ reads one locale — item
+    150), **#4** (`scripts/warm-cache.cjs`, the gradual warm-up — run by hand after a deploy, never yet against production) and **#5**
+    (identical concurrent misses share one read, `lib/marketing-cache.ts` `coalesced`). Not built: keeping data entries across deploys,
+    and the compute size above Micro (Dominic's call).
 147. **(V17.17; V17.18: see item 151 — the translator stays off until 149 and 150 are deployed, so the answer stays hidden in every non-English language until then) The card machine answer (…5003) is hidden on every non-English page** until the FAQ translator (GitHub workflow
     `faq-translate`, hourly at :25 — GitHub fires it irregularly) re-translates it: all 71 translations carry the old English's hash.
     That run also revalidates `marketing-faq` — the same kind of expiry that started the outage (item 146).
@@ -1087,22 +1096,46 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     Fix: stale-while-revalidate (`revalidateTag(tag)` with the default profile, or a short `expire`) so visitors keep the old page while
     one render refreshes it, and/or stagger the refresh (a `--no-revalidate` flag on db-migrate with a "revalidate later" line; the
     FAQ translator's revalidate the same). **Effort: S (about ½ hour + harness re-pin)** (docs/db-outage-23dec-report.md §5 #1).
+    **V17.19 — BUILT, NOT DEPLOYED (db-load-fixes):** `revalidateMarketing` and `/api/revalidate` now call `revalidateTag(tag, 'max')`
+    (stale-while-revalidate: visitors keep the old page while one render refreshes it) — for the admin writers, db-migrate, the FAQ
+    translator and the comparison tags alike. An immediate refresh (the old `{ expire: 0 }`) only when asked: `"now": true` in the
+    body, `node scripts/revalidate-pages.cjs --now <tags>` (off by default — for an admin price/FAQ fix that must show at once).
+    `/api/revalidate` answers `{"revalidated": […], "mode": "stale-while-revalidate" | "now"}`. `db-migrate.cjs … --no-revalidate`
+    prints `revalidate later: marketing-countries, marketing-plans, marketing-faq` and asks the site nothing.
 150. **(V17.18) 🔴 MUST BE DONE BEFORE THE NEXT DEPLOY — the FAQ reads only the page's own language, and caches it.** Today
     `lib/faq/public.ts` `readPublished` reads every row of `faq_translations` (2,679 rows, 87 locales, ~1.9 MB of JSON; ~2.07 MB as
     stored by Next — at Vercel's 2 MB data-cache item limit) for every FAQ render. Fix: read `.in('locale', [locale, its parent])`
     (about 30 KB) through a per-locale shared-cache entry (`marketingFaqRows(locale)`); the sitemap's `faq-countries` keeps its own
     light read. **Effort: S–M (1–2 hours + the faq harnesses)** (report §5 #2). Optional extras from the report: pre-warm the sitemap's
     URLs slowly after a deploy (S), coalesce concurrent misses (S), compute above Micro (settings; Dominic's call).
+    **V17.19 — BUILT, NOT DEPLOYED (db-load-fixes):** `readPublished(strict, locales)` reads only the locales the page can show
+    (`faqRowLocales` = `overrideChain`, exactly what `shownRow` looks at: en-GB → none; fr-FR → fr-FR; de-CH → de-DE + de-CH; there is
+    no fr-NC — New Caledonia's locale is fr-FR). The shared cache keeps the English once (`faq-english`, ~22 KB) and one entry per
+    translation locale (`faq-translations-of-locale`, ≤ ~46 KB) — the old every-locale `faq-rows` entry is gone. A cold FAQ page now
+    reads ~51 KB instead of ~1.89 MB (proved locally: /fr/faq cold = one `locale=in.(fr-FR)` read, 44 rows); /uk, /fr, /nc and /de
+    render byte-identical FAQs before vs after. ⚠️ Next 16 bypasses an `unstable_cache` nested in another, so inside `faq-page` /
+    `faq-countries` the pieces are always read — `computeFaqCountries` therefore reads each piece once itself (the English once, each
+    locale once, four page locales at a time): ~1.95 MB in ~108 small reads when everything is cold, then cached.
 151. **(V17.18) FAQ translator (GitHub workflow "FAQ translate", `.github/workflows/faq-translate.yml`, hourly at :25, fired
     irregularly by GitHub):** state checked read-only with `gh workflow list --all` (id 404642957): **active** at 23 Dec 22:19 GMT,
     **`disabled_manually`** at 24 Dec 01:54 GMT (Dominic disabled it; Claude changed nothing). Last run 23 Dec 17:59 GMT, success; none
     since the outage. **Re-enable it only after 149 and 150 are deployed** (GitHub → Actions → FAQ translate → Enable workflow, or the
     GitHub app) — it re-translates …5003 (71 rows) and then expires `marketing-faq`, the outage's mechanism. While it is off, the card
     machine answer stays hidden in every non-English language.
+    **V17.19:** 149 and 150 are built (not deployed). Re-enable it **about 15–20 minutes after the warm-up that follows their deploy**
+    (# 49, the release rule) — its refresh is stale-while-revalidate from then on.
 152. **(V17.18) Still to check by Dominic after the 23 Dec deploy:** (1) on the iPhone app as an admin, the Admin link in the account
     menu on a demo, and the app-resume refresh of Admin › Demos (item 143, admin-access-refresh); (2) the admin signup pre-fill from
     `/fr` with a Pacific/Noumea device zone — New Caledonia pre-filled (item 141); (3) resubmit https://www.hatchgrab.com/sitemap.xml in
     Google Search Console and Bing Webmaster Tools (item 145).
+153. **(V17.19) Eight harness checks now fail that pin the shape of code db-load-fixes moved** (not re-pinned — the brief allowed a
+    re-pin only for the old `expire: 0` pins, and perf-1's two such pins were re-pinned): perf-1 ×4 (the `shared()` line now wraps
+    `coalesced(key, read)`; db-migrate's refresh moved into `refreshAfterApply`; `readPublished(true)` became the per-locale reads; the
+    cached FAQ page's input list) and vercel-cost-1 ×4 (the same `shared()` line; revalidate-pages' CLI parses `--now`; db-migrate's
+    refresh call; the "only its own files" list). Each behaviour is checked by `scripts/db-load-fixes.cjs` (59/59). Re-pin them if
+    Dominic agrees. Every other failure in the faq, cache, cwv, sitemap/SEO and landing harnesses was already failing at `df427ee8`.
+154. **(V17.19) `scripts/warm-cache.cjs` has never run against production** (dry-run against a local copy of the sitemap only: 2,181
+    public addresses, 0 refused). First real run: straight after the deploy of 149/150 (# 49, the release rule).
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1371,6 +1404,10 @@ which matches its own log-in button.
   added pages (guides, solution pages, product information × every country) and 591 FAQ translation rows (22 Dec), which made the
   stampede larger. Its FAQ value is ~2.07 MB double-encoded — at Vercel's 2 MB data-cache item limit (unconfirmed whether it is stored).
 - **Fixes proposed, not built:** item 146.
+- **(V17.19) Built, not deployed:** fixes #1, #2, #4, #5 (items 146, 149, 150; docs/db-load-fixes-report.md). Found while proving #2:
+  Next 16's `unstable_cache` skips the cache when nested in another `unstable_cache` (unstable-cache.js: "when we are nested inside of
+  other unstable_cache's we should bypass cache"), so before the fix EVERY cold FAQ page (an `faq-page` entry) read the whole
+  translations table itself — locally, four cold FAQ pages = four reads of all 2,679 rows.
 
 # Admin access and refresh (V17.16)
 
@@ -1625,6 +1662,21 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.19 — 24 December 2026 — **DB-LOAD-FIXES BUILT (NOT DEPLOYED): STALE-WHILE-REVALIDATE REFRESH, THE FAQ READS ONE LOCALE, A GRADUAL WARM-UP SCRIPT, CONCURRENT MISSES COALESCED; THE RELEASE RULE**
+
+- **Source:** docs/db-load-fixes-report.md (the 23 Dec outage report's §5 fixes #1, #2, #4, #5).
+- **Code (on `batch-2`, not deployed):** `lib/marketing-cache.ts` (`coalesced`, `refreshProfile`, `revalidateMarketing(…, { now })`),
+  `app/api/revalidate/route.ts` (`"now"`, `mode`), `scripts/revalidate-pages.cjs` (`--now`), `scripts/db-migrate.cjs`
+  (`--no-revalidate`, `refreshAfterApply`), `lib/faq/public.ts` + `lib/faq/public-cache.ts` (per-locale reads and entries),
+  new `scripts/warm-cache.cjs` and the harness `scripts/db-load-fixes.cjs` (59/59; listed in scripts/harnesses.json; warm-cache.cjs
+  under `operational_read_only`). perf-1's two `expire: 0` pins re-pinned.
+- **Checks:** /uk, /fr, /nc, /de FAQ byte-identical before vs after (section, FAQPage JSON-LD, visible text, 211 hreflang links); a
+  cold FAQ page reads ~51 KB instead of ~1.89 MB; no wording or layout change.
+- **Open items:** 146, 149, 150, 151 updated (built, not deployed); new 153 (eight source-shape pins not re-pinned), 154 (warm-cache
+  never yet run against production).
+- **Operations:** **# 49** gains "🔴 RELEASE RULE — DEPLOY, WARM UP, THEN MIGRATE, THEN THE TRANSLATOR".
+- **No deploy, no push:** committed on `batch-2`, local `main` level with it.
 
 ## V17.18 — 23 December 2026 — **THE 23 DECEMBER OUTAGE RECORDED; TWO MUST-DO FIXES BEFORE THE NEXT DEPLOY (NO WHOLESALE CACHE EXPIRY AFTER A DEPLOY; THE FAQ READS ONE LANGUAGE); FAQ TRANSLATE TO STAY OFF UNTIL THEN; PHONE TROUBLESHOOTING NOTE (MANUAL ONLY)**
 
@@ -34896,6 +34948,21 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
 Until open items 149 and 150 are live: never run a cache-refreshing migration (db-migrate revalidates the marketing tags) in the minutes
 after a deploy; keep the FAQ translate workflow disabled; deploy at a quiet hour and watch Supabase's per-minute API requests for the
 first ten minutes. On 23 Dec the deploy + a migration refresh one minute later stalled the database for ~25 minutes.
+
+### 🔴 RELEASE RULE — DEPLOY, WARM UP, THEN MIGRATE, THEN THE TRANSLATOR (V17.19, 24 December 2026)
+
+From the deploy of items 149/150 on (db-load-fixes), every release goes in this order:
+1. **Deploy at a quiet hour** (Dominic deploys).
+2. **Straight after the deployment is Ready, warm the cache gradually:** `node scripts/warm-cache.cjs` — every public address in the
+   production sitemap, GET only, 5 a second, one at a time (`--rate`, `--concurrency 2` at most), no retries, and it stops by itself
+   after 10 errors (`--max-errors`). ~2,200 pages ≈ 7–8 minutes; a progress line every 25 pages. `--dry-run --limit 20` first shows
+   what it will fetch (it reads only the sitemap). It never requests /api, /trucks, /o/, order, checkout, dashboard, manage, admin,
+   login, auth, embed or demo addresses. If it stops on errors: look at Supabase (Reports › Database, Logs), wait, run it again.
+3. **Run post-deploy migrations only after the warm-up has finished** (`scripts/db-migrate.cjs`; its refresh is stale-while-revalidate
+   now; with `--no-revalidate` it prints "revalidate later: <tags>" — then `REVALIDATE_SECRET=… node scripts/revalidate-pages.cjs`).
+4. **About 15–20 minutes later, re-enable the FAQ translator** if it is disabled (GitHub → Actions → FAQ translate → Enable workflow).
+An immediate refresh (`revalidate-pages.cjs --now`, `"now": true`) is only for an admin price/FAQ fix that must show at once — never
+right after a deploy.
 
 ### 🔴 DEPLOY POSTURE AT V16.11 — PUSHED AND LIVE TO `bf71b9c3`; ONE LOCAL COMMIT (THE HK TAX YEAR, ALREADY RUN); MIGRATIONS 20261066–20261071 ALL RUN; WHAT THE TRUCK NOT YET IMPORTED (5 November 2026)
 

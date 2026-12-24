@@ -6,6 +6,8 @@
 //        read-only proof of the path: `select current_user, now()` inside a READ ONLY transaction, then rolled back
 //   npx -y -p pg@8.13.1 node scripts/db-migrate.cjs supabase/migrations/<file>.sql
 //        run that file as ONE transaction that stops on the first error (and rolls back), then verify read-only (the MCP)
+//   … <file>.sql --no-revalidate
+//        db-load-fixes: the same, but the site is NOT asked to refresh — prints "revalidate later: <tags>" (a migration right after a deploy)
 //
 // The `pg` driver comes from npx's cache (-p pg@8.13.1) and is NEVER added to the project's package.json or node_modules.
 // The connection string is SUPABASE_DB_URL, read from .env.local (git-ignored) by this script alone: it is never printed, never
@@ -21,6 +23,8 @@
 // sends ROLLBACK and exits non-zero. TLS: encrypted without certificate verification — what psql's sslmode=require does.
 // perf-1 (5 November 2026): after a file APPLIES, it asks the site to refresh the marketing pages' cached data
 // (scripts/revalidate-pages.cjs, REVALIDATE_SECRET from process.env). Missing or unreachable → a WARNING line; it never fails a run.
+// db-load-fixes (24 December 2026, docs/db-load-fixes-report.md): the refresh is stale-while-revalidate now; `--no-revalidate` skips it
+// and prints "revalidate later: <tags>" — for a migration run soon after a deploy (run scripts/revalidate-pages.cjs after the warm-up).
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS operational script, like every scripts/*.cjs */
 'use strict'
 const fs = require('fs')
@@ -75,8 +79,9 @@ async function main() {
   const args = process.argv.slice(2)
   const probe = args.includes('--probe')
   const approved = args.includes('--approved-by-dominic')
+  const noRevalidate = args.includes('--no-revalidate')
   const files = args.filter(a => !a.startsWith('--'))
-  if (probe === (files.length === 1) || files.length > 1) die('usage: --probe | <one supabase/migrations/*.sql file> [--approved-by-dominic]')
+  if (probe === (files.length === 1) || files.length > 1) die('usage: --probe | <one supabase/migrations/*.sql file> [--approved-by-dominic] [--no-revalidate]')
 
   let sql = null, rel = null
   if (!probe) {
@@ -118,13 +123,22 @@ async function main() {
   // perf-1 (5 November 2026, docs/perf-1-report.md): after a migration that APPLIED, ask the site to refresh the marketing pages'
   // cached data (every tag — a migration can touch countries, plans or the FAQ). Read from process.env only (REVALIDATE_SECRET,
   // REVALIDATE_BASE_URL); a missing secret or an unreachable site is one WARNING line — never a failure, never a changed exit code.
-  if (!probe && !process.exitCode) {
-    try { await require('./revalidate-pages.cjs').revalidatePages(undefined, { why: `migration ${rel}`, log: m => console.log(`db-migrate: ${m}`) }) }
-    catch (e) { console.log(`db-migrate: WARNING — the pages could not be told about ${rel}: ${e && e.message ? e.message : e}`) }
+  if (!probe && !process.exitCode) await refreshAfterApply(rel, { noRevalidate })
+}
+
+/** After a migration APPLIED: ask the site to refresh (stale-while-revalidate), or — `--no-revalidate` (db-load-fixes) — print the tags to
+ *  refresh later and ask nothing. Never throws. Exported so scripts/db-load-fixes.cjs can prove the flag without running a migration. */
+async function refreshAfterApply(rel, { noRevalidate = false, log = m => console.log(`db-migrate: ${m}`), revalidate } = {}) {
+  const rp = require('./revalidate-pages.cjs')
+  if (noRevalidate) {
+    log(`revalidate later: ${rp.TAGS.join(', ')} (--no-revalidate; after the warm-up run: REVALIDATE_SECRET=… node scripts/revalidate-pages.cjs)`)
+    return false
   }
+  try { return await (revalidate || rp.revalidatePages)(undefined, { why: `migration ${rel}`, log }) }
+  catch (e) { log(`WARNING — the pages could not be told about ${rel}: ${e && e.message ? e.message : e}`); return false }
 }
 
 // france-records-1 (24 November 2026): the connection helpers, for scripts/db-rollback-proofs.cjs (the one other operational script
 // that connects — every transaction it opens ends in ROLLBACK). Run as a command, this file behaves exactly as before.
-module.exports = { dbUrl, scrub, loadPg, withoutSslmode }
+module.exports = { dbUrl, scrub, loadPg, withoutSslmode, refreshAfterApply }
 if (require.main === module) main().catch(e => { console.error(`db-migrate: ${e && e.message ? e.message.replace(/postgres(ql)?:\/\/\S+/g, '[redacted]') : e}`); process.exit(1) })

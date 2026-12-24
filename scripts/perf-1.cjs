@@ -112,7 +112,9 @@ const json = f => JSON.parse(read(f))
     const mc = read('lib/marketing-cache.ts') + '\n' + read('lib/faq/public-cache.ts'), code = mc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
     // ⚠️ RE-PINNED (vercel-cost-1, 23 November 2026, docs/vercel-cost-1-report.md): no expiry (MARKETING_REVALIDATE false), keyed by deployment.
     t('Next 16 data cache: unstable_cache with tags, NO expiry (MARKETING_REVALIDATE false — vercel-cost-1), keyed by this deployment, deduplicated per render by React cache', /cache\(unstable_cache\(read, \['perf-1', key, DEPLOYMENT_KEY\], \{ tags, revalidate: MARKETING_REVALIDATE \}\)\)/.test(code) && /^export const MARKETING_REVALIDATE = false$/m.test(read('lib/marketing-tags.ts')))
-    t('a write EXPIRES the tag at once — revalidateTag(tag, { expire: 0 }), not the stale-then-refresh profile', /revalidateTag\(t, \{ expire: 0 \}\)/.test(code) && !/revalidateTag\([^)]*'max'/.test(code))
+    // ⚠️ RE-PINNED (db-load-fixes, 24 December 2026, docs/db-load-fixes-report.md — the 23 Dec outage): the pin was the old immediate expiry.
+    // A write now marks the tag STALE ('max', stale-while-revalidate); { expire: 0 } only for an explicit now === true (refreshProfile).
+    t('a write refreshes the tag stale-while-revalidate — revalidateTag(t, refreshProfile(now)): \'max\' by default, { expire: 0 } only for now === true (db-load-fixes)', /revalidateTag\(t, profile\)/.test(code) && /export const refreshProfile = \(now: boolean \| undefined\): 'max' \| \{ expire: 0 \} => \(now === true \? \{ expire: 0 \} : 'max'\)/.test(code))
     t('the country and plan readers never pull the FAQ code in: lib/marketing-cache.ts imports nothing from lib/faq', !/lib\/faq/.test(read('lib/marketing-cache.ts').replace(/\/\/.*$/gm, '')))
     t('keyed by country/locale only: the cache module reads no header, cookie, host, visitor, truck or order', !/next\/headers|cookies\(|headers\(|visitor|truck_id|order_key|from\('orders'\)|from\('trucks'\)/.test(code)
       && /marketingFaqPage = shared\('faq-page', ALL, async \(code: string, locale: string\)/.test(code))
@@ -162,7 +164,12 @@ const json = f => JSON.parse(read(f))
     const unknown = await post({ 'x-revalidate-secret': 'harness-secret-not-real' }, { tags: ['marketing-faq', 'orders'] }), empty = await post({ 'x-revalidate-secret': 'harness-secret-not-real' }, { tags: [] })
     t('no secret configured → 503; no header → 401; one character wrong → 401; an unknown tag → 400; none → 400 — and nothing expired', unset.status === 503 && none.status === 401 && wrong.status === 401 && unknown.status === 400 && empty.status === 400 && calls.length === 0, [unset.status, none.status, wrong.status, unknown.status, empty.status, calls.length])
     const ok = await post({ 'x-revalidate-secret': 'harness-secret-not-real' }, { tags: ['marketing-plans', 'marketing-plans', 'marketing-countries'] })
-    t('the right secret and allow-listed tags → 200, each tag expired ONCE with { expire: 0 }', ok.status === 200 && JSON.stringify(calls) === '[["marketing-plans",{"expire":0}],["marketing-countries",{"expire":0}]]', { ok, calls })
+    // ⚠️ RE-PINNED (db-load-fixes, 24 December 2026): the pin was the old immediate expiry ({ expire: 0 }). Now each tag is refreshed
+    // ONCE stale-while-revalidate ('max'), and only "now": true expires at once.
+    t('the right secret and allow-listed tags → 200, each tag refreshed ONCE stale-while-revalidate (\'max\') (db-load-fixes)', ok.status === 200 && ok.body.mode === 'stale-while-revalidate' && JSON.stringify(calls) === '[["marketing-plans","max"],["marketing-countries","max"]]', { ok, calls })
+    calls.length = 0
+    const okNow = await post({ 'x-revalidate-secret': 'harness-secret-not-real' }, { tags: ['marketing-plans'], now: true })
+    t('… and "now": true expires at once ({ expire: 0 }), as before (db-load-fixes)', okNow.status === 200 && okNow.body.mode === 'now' && JSON.stringify(calls) === '[["marketing-plans",{"expire":0}]]', { okNow, calls })
     delete process.env.REVALIDATE_SECRET
     const route = read('app/api/revalidate/route.ts')
     t('POST is the only method; the secret is read from process.env and a header, never the URL', !/export async function (GET|PUT|DELETE|PATCH)/.test(route) && /process\.env\.REVALIDATE_SECRET/.test(route) && /req\.headers\.get\('x-revalidate-secret'\)/.test(route) && !/searchParams/.test(route))

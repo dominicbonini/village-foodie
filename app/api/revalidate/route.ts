@@ -11,11 +11,15 @@
 //   • every tag must be on the allow-list (lib/marketing-tags.ts) — anything else → 400 and nothing done;
 //     compare-cache-1 (27 November 2026): the allow-list also takes one country's comparison page, `comparison-GB` (isComparisonTag);
 //   • the tags are EXPIRED at once (revalidateTag(tag, { expire: 0 })): the next request reads the database.
+//     db-load-fixes (24 December 2026, docs/db-load-fixes-report.md — the 23 Dec outage): NOT ANY MORE BY DEFAULT. The tags are marked
+//     STALE (`revalidateTag(tag, 'max')`, stale-while-revalidate): visitors keep the old page while one render refreshes it. Only a body
+//     with `"now": true` (scripts/revalidate-pages.cjs --now — an explicit admin price/FAQ fix) expires them at once, as before.
+//     The answer names the mode: {"revalidated": [...], "mode": "stale-while-revalidate" | "now"}.
 // It returns no data and reads nothing from the database.
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidateTag } from 'next/cache'
 import { isMarketingTag, isRefreshTag, MARKETING_TAG_LIST, MAX_REFRESH_TAGS } from '@/lib/marketing-tags'
-import { revalidateMarketing } from '@/lib/marketing-cache'
+import { revalidateMarketing, refreshProfile } from '@/lib/marketing-cache'
 import { secretMatches } from '@/lib/revalidate-secret'
 
 export const dynamic = 'force-dynamic'
@@ -24,17 +28,20 @@ export async function POST(req: NextRequest) {
   const expected = process.env.REVALIDATE_SECRET
   if (!expected) return NextResponse.json({ error: 'Revalidation is not configured.' }, { status: 503 })
   if (!secretMatches(req.headers.get('x-revalidate-secret'), expected)) return NextResponse.json({ error: 'Not allowed.' }, { status: 401 })
-  let tags: unknown
-  try { tags = (await req.json())?.tags } catch { tags = null }
+  let tags: unknown, now = false
+  try { const body = await req.json(); tags = body?.tags; now = body?.now === true } catch { tags = null }
   if (!Array.isArray(tags) || tags.length === 0 || tags.length > MAX_REFRESH_TAGS || !tags.every(isRefreshTag)) {
     return NextResponse.json({ error: `Give "tags": one or more of ${MARKETING_TAG_LIST.join(', ')}, or comparison-<COUNTRY CODE>.` }, { status: 400 })
   }
   const unique = [...new Set(tags)]
-  revalidateMarketing(unique.filter(isMarketingTag), 'api/revalidate')
-  // compare-cache-1: a country's comparison page and its twins — expired at once, like the marketing tags.
+  revalidateMarketing(unique.filter(isMarketingTag), 'api/revalidate', { now })
+  // compare-cache-1: a country's comparison page and its twins — refreshed the same way as the marketing tags (db-load-fixes:
+  // stale-while-revalidate unless "now").
+  const profile = refreshProfile(now)
   for (const t of unique.filter(x => !isMarketingTag(x))) {
-    try { revalidateTag(t, { expire: 0 }) } catch (e) { console.error(`[revalidate] could not expire ${t}:`, e instanceof Error ? e.message : e) }
+    try { revalidateTag(t, profile) } catch (e) { console.error(`[revalidate] could not refresh ${t}:`, e instanceof Error ? e.message : e) }
   }
-  console.log(`[revalidate] expired ${unique.join(', ')}`)
-  return NextResponse.json({ revalidated: unique })
+  const mode = now ? 'now' : 'stale-while-revalidate'
+  console.log(`[revalidate] ${mode}: ${unique.join(', ')}`)
+  return NextResponse.json({ revalidated: unique, mode })
 }

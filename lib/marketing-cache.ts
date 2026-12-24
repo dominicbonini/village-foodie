@@ -5,6 +5,10 @@
 // data cache (`unstable_cache`), so it is shared by every server instance and outlives a cold start:
 //   • TAGGED (lib/marketing-tags.ts) — an app write calls revalidateMarketing(), which EXPIRES the tag at once
 //     (`revalidateTag(tag, { expire: 0 })`): the very next request reads the database, never a stale copy;
+//     db-load-fixes (24 December 2026, docs/db-load-fixes-report.md; the 23 Dec outage, docs/db-outage-23dec-report.md): NO LONGER AT
+//     ONCE BY DEFAULT — revalidateMarketing marks the tag STALE (`revalidateTag(tag, 'max')`, stale-while-revalidate): visitors keep
+//     the old page while one render refreshes it in the background. `{ now: true }` keeps the old immediate expiry, for an explicit
+//     admin price/FAQ fix (scripts/revalidate-pages.cjs --now, /api/revalidate {"now": true}); nothing passes it by default;
 //   • a 5-minute expiry (MARKETING_REVALIDATE_SECONDS) for a change nothing announces (the Supabase dashboard);
 //     vercel-cost-1 (23 November 2026, docs/vercel-cost-1-report.md): NO expiry now (MARKETING_REVALIDATE = false) — a change nothing
 //     announces needs `node scripts/revalidate-pages.cjs`. And the key names THIS DEPLOYMENT (DEPLOYMENT_KEY): Vercel's data cache
@@ -12,7 +16,11 @@
 //   • KEYED BY COUNTRY/LOCALE ONLY — never a host, header, cookie, visitor, truck or order;
 //   • NEVER A FAILED READ: each read here THROWS on a database error (unstable_cache keeps nothing that throws); the reader that
 //     called it then answers exactly as it did before perf-1, uncached;
-//   • deduplicated within one render by React `cache` (the page, its metadata and its footer read the same data once).
+//   • deduplicated within one render by React `cache` (the page, its metadata and its footer read the same data once);
+//   • db-load-fixes (fix #5): IDENTICAL CONCURRENT MISSES SHARE ONE READ within one server instance — the database read inside the
+//     cache (never the unstable_cache call itself, which must still run per request so each page collects its tags) is one in-flight
+//     promise per key + arguments, dropped when it settles (success or failure). Nothing else changes: a failure still throws to every
+//     waiter and is never kept.
 import 'server-only'
 import { unstable_cache, revalidateTag } from 'next/cache'
 import { cache } from 'react'
@@ -27,15 +35,38 @@ const { countries, plans } = MARKETING_TAGS
  *  'local'. A new deployment starts with its own entries; the same deployment's build and functions share them. */
 export const DEPLOYMENT_KEY = process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_GIT_COMMIT_SHA || 'local'
 
-/** A read through the shared cache, under `key` (+ its arguments, which Next adds to the key), with `tags`. */
-export function shared<A extends unknown[], R>(key: string, tags: MarketingTag[], read: (...args: A) => Promise<R>): (...args: A) => Promise<R> {
-  return cache(unstable_cache(read, ['perf-1', key, DEPLOYMENT_KEY], { tags, revalidate: MARKETING_REVALIDATE }))
+/** db-load-fixes (fix #5): the reads in flight in THIS instance, by key + arguments. */
+const inFlight = new Map<string, Promise<unknown>>()
+
+/** db-load-fixes (fix #5): `read`, with identical concurrent calls sharing one promise (dropped once it settles). Exported for the
+ *  harness (scripts/db-load-fixes.cjs). */
+export function coalesced<A extends unknown[], R>(key: string, read: (...args: A) => Promise<R>): (...args: A) => Promise<R> {
+  return (...args: A): Promise<R> => {
+    const k = `${key}\u0000${JSON.stringify(args)}`
+    const running = inFlight.get(k) as Promise<R> | undefined
+    if (running) return running
+    const p: Promise<R> = read(...args).finally(() => { if (inFlight.get(k) === p) inFlight.delete(k) })
+    inFlight.set(k, p)
+    return p
+  }
 }
 
-/** Expire these tags NOW, so the next request reads the database (an app write; /api/revalidate). Never throws. */
-export function revalidateMarketing(tags: readonly MarketingTag[], why: string): void {
+/** A read through the shared cache, under `key` (+ its arguments, which Next adds to the key), with `tags`. */
+export function shared<A extends unknown[], R>(key: string, tags: MarketingTag[], read: (...args: A) => Promise<R>): (...args: A) => Promise<R> {
+  return cache(unstable_cache(coalesced(key, read), ['perf-1', key, DEPLOYMENT_KEY], { tags, revalidate: MARKETING_REVALIDATE }))
+}
+
+/** db-load-fixes (fix #1): how a refresh treats the cached pages and data — 'max' = stale-while-revalidate (the default), or an
+ *  immediate expiry only when asked for in so many words. */
+export const refreshProfile = (now: boolean | undefined): 'max' | { expire: 0 } => (now === true ? { expire: 0 } : 'max')
+
+/** Refresh these tags (an app write; /api/revalidate). Default: STALE-WHILE-REVALIDATE — the old page is served while one render
+ *  refreshes it. `{ now: true }`: expire at once, so the very next request reads the database (an explicit admin fix only). Never
+ *  throws. */
+export function revalidateMarketing(tags: readonly MarketingTag[], why: string, opts: { now?: boolean } = {}): void {
+  const profile = refreshProfile(opts.now)
   for (const t of tags) {
-    try { revalidateTag(t, { expire: 0 }) } catch (e) { console.error(`[marketing-cache] could not expire ${t} (${why}):`, e instanceof Error ? e.message : e) }
+    try { revalidateTag(t, profile) } catch (e) { console.error(`[marketing-cache] could not refresh ${t} (${why}):`, e instanceof Error ? e.message : e) }
   }
 }
 
