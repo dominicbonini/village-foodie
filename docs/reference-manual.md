@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.17
+HatchGrab Engineering Reference Manual · V17.18
 
 **HatchGrab**
 
@@ -142,10 +142,14 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.17, 23 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.18, 23 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
+
+**🔴 BEFORE THE NEXT DEPLOY (V17.18) — items 149 and 150 MUST be built, tested and deployed first** (the 23 Dec outage, **# Database
+outage, 23 December 2026**). Until both are live: keep the **FAQ translate** workflow disabled (item 151 — **disabled manually**, as checked at 01:54 GMT on
+24 Dec; it was still active at 22:19 GMT on 23 Dec), don't run a cache-refreshing migration in the minutes after a deploy, and deploy at a quiet hour.
 
 **✅ DEPLOYED (V17.17, release-batch-2):** `batch-2` fast-forwarded into `main` and pushed on **23 Dec 2026 at 21:30:57 GMT** —
 main = `33f540c3` (from `f9c711fa`, 51 commits; batch-2 not pushed). GitHub/Vercel production deployment `8804206115` **success at
@@ -1065,16 +1069,40 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     "← Dashboard" → menu → Admin.
 145. **(V17.17) Resubmit the sitemap** (https://www.hatchgrab.com/sitemap.xml, 2,181 URLs, now with /nc, the guides and the solution pages)
     in **Google Search Console** and **Bing Webmaster Tools** — Dominic, by hand.
-146. **(V17.17) 🔴 Stop the next deploy from stalling the database** (docs/db-outage-23dec-report.md §5, not built): (a) never run
+146. **(V17.17; V17.18: (a) and (b) are now the must-do items 149 and 150; (c) and (d) stay here as optional) 🔴 Stop the next deploy from stalling the database** (docs/db-outage-23dec-report.md §5, not built): (a) never run
     db-migrate's revalidate in the minutes after a deploy, and make it stale-while-revalidate rather than `expire: 0`; (b) read
     `faq_translations` for ONE locale per render instead of the whole table (2,679 rows, ~1.9 MB JSON, 87 locales); (c) pre-warm the
     country pages gradually after a deploy, or keep the shared cache across deploys for data-only entries; (d) consider a compute size
     above Micro (1 GB RAM, 60 connections). Until (a)/(b) are in, deploy at a quiet hour and run post-deploy migrations later.
-147. **(V17.17) The card machine answer (…5003) is hidden on every non-English page** until the FAQ translator (GitHub workflow
+147. **(V17.17; V17.18: see item 151 — the translator stays off until 149 and 150 are deployed, so the answer stays hidden in every non-English language until then) The card machine answer (…5003) is hidden on every non-English page** until the FAQ translator (GitHub workflow
     `faq-translate`, hourly at :25 — GitHub fires it irregularly) re-translates it: all 71 translations carry the old English's hash.
     That run also revalidates `marketing-faq` — the same kind of expiry that started the outage (item 146).
-148. **(V17.17) The 22:00 demo sweep failed** (522 while the database was down; logged 22:05:27, its alert email went to the team).
+148. **(V17.17; V17.18 result below) The 22:00 demo sweep failed** (522 while the database was down; logged 22:05:27, its alert email went to the team).
     Check that the 23:00 run on the new code is ok (`demo_cleanup_log`).
+    **V17.18:** the next runs were all **ok** — 23 Dec **23:00:31** (gap_mins 120, because the 22:00 run had failed), 24 Dec 00:00:31 and 01:00:31 (gap 60); each 0 expired, 0 orphans, 0 files deleted, **0 follow-ups sent**. The hourly sweep runs normally on the new code (checked read-only 24 Dec 01:54 GMT; no email triggered by Claude).
+149. **(V17.18) 🔴 MUST BE DONE BEFORE THE NEXT DEPLOY — no wholesale data-cache expiry straight after a deploy or a migration's
+    refresh.** Today `scripts/db-migrate.cjs` → `scripts/revalidate-pages.cjs` → `/api/revalidate` expires `marketing-countries`,
+    `marketing-plans`, `marketing-faq` with `revalidateTag(tag, { expire: 0 })` (`lib/marketing-cache.ts` `revalidateMarketing`), so
+    every marketing page's next request re-reads the database; right after a deploy every entry is already cold (DEPLOYMENT_KEY).
+    Fix: stale-while-revalidate (`revalidateTag(tag)` with the default profile, or a short `expire`) so visitors keep the old page while
+    one render refreshes it, and/or stagger the refresh (a `--no-revalidate` flag on db-migrate with a "revalidate later" line; the
+    FAQ translator's revalidate the same). **Effort: S (about ½ hour + harness re-pin)** (docs/db-outage-23dec-report.md §5 #1).
+150. **(V17.18) 🔴 MUST BE DONE BEFORE THE NEXT DEPLOY — the FAQ reads only the page's own language, and caches it.** Today
+    `lib/faq/public.ts` `readPublished` reads every row of `faq_translations` (2,679 rows, 87 locales, ~1.9 MB of JSON; ~2.07 MB as
+    stored by Next — at Vercel's 2 MB data-cache item limit) for every FAQ render. Fix: read `.in('locale', [locale, its parent])`
+    (about 30 KB) through a per-locale shared-cache entry (`marketingFaqRows(locale)`); the sitemap's `faq-countries` keeps its own
+    light read. **Effort: S–M (1–2 hours + the faq harnesses)** (report §5 #2). Optional extras from the report: pre-warm the sitemap's
+    URLs slowly after a deploy (S), coalesce concurrent misses (S), compute above Micro (settings; Dominic's call).
+151. **(V17.18) FAQ translator (GitHub workflow "FAQ translate", `.github/workflows/faq-translate.yml`, hourly at :25, fired
+    irregularly by GitHub):** state checked read-only with `gh workflow list --all` (id 404642957): **active** at 23 Dec 22:19 GMT,
+    **`disabled_manually`** at 24 Dec 01:54 GMT (Dominic disabled it; Claude changed nothing). Last run 23 Dec 17:59 GMT, success; none
+    since the outage. **Re-enable it only after 149 and 150 are deployed** (GitHub → Actions → FAQ translate → Enable workflow, or the
+    GitHub app) — it re-translates …5003 (71 rows) and then expires `marketing-faq`, the outage's mechanism. While it is off, the card
+    machine answer stays hidden in every non-English language.
+152. **(V17.18) Still to check by Dominic after the 23 Dec deploy:** (1) on the iPhone app as an admin, the Admin link in the account
+    menu on a demo, and the app-resume refresh of Admin › Demos (item 143, admin-access-refresh); (2) the admin signup pre-fill from
+    `/fr` with a Pacific/Noumea device zone — New Caledonia pre-filled (item 141); (3) resubmit https://www.hatchgrab.com/sitemap.xml in
+    Google Search Console and Bing Webmaster Tools (item 145).
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1331,6 +1359,11 @@ which matches its own log-in button.
   662 requests in one minute (21:37; 350 `country_settings`, ~55 full FAQ reads of five queries each). 5xx began, trivial reads hit
   statement timeouts from 21:38, Postgres wrote nothing from 21:44 to 21:59, and the REST edge returned 522 until Dominic restarted the
   project at 22:05. The site's pages hung meanwhile (static files served).
+- **(V17.18) As Dominic saw it:** the Supabase dashboard showed the project **Unhealthy**; Dominic restarted the project from the
+  dashboard (about 22:10 by his account; Postgres's own start time is **22:05:21 GMT**, `pg_postmaster_start_time()`), and it recovered
+  — pages loaded and the Data API answered from 22:06. Deploy Ready 21:34 GMT; database unresponsive from ~21:40.
+- **(V17.18) Cause in one line:** empty data caches after the deploy + migration 20261178's cache refresh forced every marketing page to
+  rebuild at once; the FAQ pages each read all 2,679 FAQ translations (~1.9 MB) on a 1 GB instance (docs/db-outage-23dec-report.md).
 - **Why (best reading — pg_stat_statements was reset by the restart):** every marketing read (`lib/marketing-cache.ts` `shared()`) is
   keyed by the deployment (DEPLOYMENT_KEY), so a deploy starts with every entry cold; the tag expiry a minute later made every page
   render read the database again, with no coalescing of concurrent misses; the FAQ read pulls the whole `faq_translations` table
@@ -1592,6 +1625,19 @@ actions, `refund`, the Manage-level token routes. 6. After two clean weeks, grou
 board read. 7. Retire the PIN. 8. "Reset dashboard link" in Manage › Settings (owner only; needs a mockup first).
 
 # Changelog
+
+## V17.18 — 23 December 2026 — **THE 23 DECEMBER OUTAGE RECORDED; TWO MUST-DO FIXES BEFORE THE NEXT DEPLOY (NO WHOLESALE CACHE EXPIRY AFTER A DEPLOY; THE FAQ READS ONE LANGUAGE); FAQ TRANSLATE TO STAY OFF UNTIL THEN; PHONE TROUBLESHOOTING NOTE (MANUAL ONLY)**
+
+- **Source:** docs/refman-outage-23dec-report.md; the diagnosis is docs/db-outage-23dec-report.md.
+- **Outage record:** deploy Ready 21:34 GMT; database unresponsive from ~21:40; the Supabase dashboard showed the project Unhealthy;
+  Dominic restarted it (about 22:10 by his account; Postgres started 22:05:21) and it recovered. Cause: empty data caches after the
+  deploy + migration 20261178's cache refresh rebuilt every marketing page at once; each FAQ page read all 2,679 FAQ translations
+  (~1.9 MB) on a 1 GB instance. Added to **# Database outage, 23 December 2026 (V17.17)**.
+- **Open items:** new 149 and 150 (🔴 before the next deploy, with effort), 151 (FAQ translate — active at 22:19 GMT on 23 Dec, **disabled
+  manually** by 01:54 GMT on 24 Dec; re-enable only after 149 + 150 are deployed), 152 (Dominic's post-deploy checks: 143, 141, 145); 146/147
+  pointed at them; 148 has the later sweep result.
+- **Operations:** **# 49** gains the standing notes "Troubleshooting from the phone" and "No wholesale cache expiry right after a deploy".
+- **No code, no deploy, no push:** committed on local `main` only (no ignoreCommand — a push deploys); `batch-2` level with it.
 
 ## V17.17 — 23 December 2026 — **BATCH-2 DEPLOYED AGAIN (RELEASE-BATCH-2): MAIN = `33f540c3`, PRODUCTION READY 21:34 GMT; MIGRATION 20261178 RUN; THE PRODUCTION DATABASE STALLED 21:37–22:05 GMT AND WAS RESTARTED**
 
@@ -34829,6 +34875,27 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
   can change after a router restart; the entry then needs the new address (saving `next.config.ts` restarts the dev server).
 
 # 49. Deploy posture (current at V16.11; earlier postures below, each dated)
+
+### 📱 STANDING NOTE — TROUBLESHOOTING FROM THE PHONE (V17.18, Dominic, 23 December 2026)
+
+*Written after the 23 Dec database outage (# Database outage, 23 December 2026), when the fix needed a laptop-free path.*
+
+- **Claude's connectors:** connect the **Supabase** and **Vercel** connectors to Claude, so an issue can be diagnosed from the phone
+  (Supabase: logs, health, read-only SQL; Vercel: deployments and logs). Diagnosis only — Claude never deploys, rolls back or changes
+  settings without being asked.
+- **Dominic's phone logins (kept signed in):**
+  - **Supabase dashboard** — Project Settings → General → **Restart project** (what fixed the 23 Dec outage); the health status and
+    Reports graphs.
+  - **Vercel** — Deployments → the previous production deployment → **Instant Rollback**.
+  - **GitHub app** — Actions → a workflow → **Disable / Enable workflow** (e.g. "FAQ translate", item 151).
+- **Suggested:** a free uptime monitor with phone alerts (e.g. a check of https://www.hatchgrab.com/uk every minute or few, plus one
+  dynamic URL that reads the database), so an outage is noticed without someone visiting the site.
+
+### 🔴 STANDING RULE — NO WHOLESALE CACHE EXPIRY RIGHT AFTER A DEPLOY (V17.18)
+
+Until open items 149 and 150 are live: never run a cache-refreshing migration (db-migrate revalidates the marketing tags) in the minutes
+after a deploy; keep the FAQ translate workflow disabled; deploy at a quiet hour and watch Supabase's per-minute API requests for the
+first ten minutes. On 23 Dec the deploy + a migration refresh one minute later stalled the database for ~25 minutes.
 
 ### 🔴 DEPLOY POSTURE AT V16.11 — PUSHED AND LIVE TO `bf71b9c3`; ONE LOCAL COMMIT (THE HK TAX YEAR, ALREADY RUN); MIGRATIONS 20261066–20261071 ALL RUN; WHAT THE TRUCK NOT YET IMPORTED (5 November 2026)
 
