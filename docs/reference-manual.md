@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.22
+HatchGrab Engineering Reference Manual · V17.23
 
 **HatchGrab**
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.22, 24 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.23, 24 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -1151,6 +1151,26 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     Dominic):** `scripts/faq-1.cjs` ×4 (the exact `ORDINARY_WORDS` line ×2; the summary's "59 languages" and the indicators),
     `scripts/faq-2.cjs` ×4 (the "n/59" indicators and the "59 languages" summary), `scripts/import-and-cs-fix.cjs` ×1 ("Czech is the
     only language with an ordinary word"). Every other failure in faq-1/2/3/4 was there before (docs/faq-fixes-1-report.md §4).
+157. **(V17.23) Run migration `20261184_forecast_ui_1_plans.sql` straight AFTER the deploy of forecast-ui-1** (not before: the live
+    code would otherwise switch forecasting off for pay-as-you-go while the old screens are up). It inserts `('payg', 'forecasting',
+    false)`; Pro, Unlimited and the trial keep it. `20261183` (snapshots table + view) is already run.
+158. **(V17.23) The pricing / features / FAQ / comparison pages say nothing about forecasting** (checked 24 Dec: no feature row, no
+    card bullet, 0 FAQ and 0 comparison mentions). Forecasting is hidden from the pricing cards (`ADDED_FEATURE_BULLETS`). Any wording
+    there, and any upsell, waits on Dominic.
+159. **(V17.23) A future "festival" market tag** (multi-day / one-off big events) — not built; today festivals are one-off markets and
+    the outlier rule may leave a huge one out of history.
+160. **(V17.23) A native speaker's look at the Next market words** (`dashboard.nextMarket`, 42 keys, 54 bases + es-MX/AR/UY/PY): the
+    number-sensitive rows (`dishOrdered`, `soldOutRow`) were written to read right for any n; fr-FR still uses "(s)".
+161. **(V17.23) GB holidays are the national (UK-wide) list only**: England-only days (Easter Monday, Summer bank holiday) are not marked.
+    Recorded only, not used in the arithmetic. Regional subdivisions are a later choice.
+162. **(V17.23) Recalibrate the ranges once `forecast_snapshots` has real markets** (`forecast_accuracy`): today's factors (orders
+    ×2.45/×1.1, dishes ×0.9/×1.3) were chosen on Pizzeria Gusto's history alone (in-sample).
+163. **(V17.23) The agreed Next market mockups were not found on disk**: the panel follows the brief's written spec. Compare the
+    screenshots in docs/forecast-ui-1/ with the mockups.
+164. **(V17.23) Decision for Dominic — the Next market panel repeats the market's venue, date and time** (the brief's "next market name,
+    date, time and weather" and "Based on your previous markets at {place}…"), which the event bar above it also shows. That breaks the
+    event-once rule (14 Dec: the event is shown in the bar and nowhere else). Built as the brief says; dropping the panel's venue/date/time
+    line is a one-line change. `scripts/event-once-1-screens.cjs` still passes only because its fixtures do not answer the outlook.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1715,7 +1735,48 @@ only. The public pages are unchanged (`shownRow`, `lib/faq/public.ts` untouched)
   stored; a typed Unlimited name, a typed "Pro" and a name in place of a token still fail; the counter cases; the wiring), and its
   `today <file>` mode for the line above.
 
+# Forecast UI 1 — forecast model 2, accuracy snapshots and the Next market panel (V17.23)
+
+**What (24 Dec 2026, docs/forecast-ui-1-report.md):** automatic improvements to the forecast and its first screen. Nothing changes in how
+trucks operate: no question, no setting, no form. The forecast counts only orders recorded in HatchGrab; the screen always says "orders".
+- **Model 2** (`lib/forecast/forecast2.ts`; `outlook.ts` `MODEL = 'v2'`; model 1 kept beside it, untouched apart from `orderKey`): the rules
+  are in § 92. Chosen by the back-test (`scripts/forecast-ui-1-proofs.cjs --backtest`, read-only, rolling, no future leakage, Pizzeria
+  Gusto's 49 markets): orders MAE at 24 h 10.92 (historical average) / 10.49 (model 1) / **8.96 (model 2)**, at 3 h 9.37 → 8.08, at the start
+  8.65 → 7.67; dish MAE at 24 h 1.26 / 1.21 / **1.17**, at 3 h 1.03 → 0.99; model 2's coverage 76 % (orders, 24 h) and 71–82 % (dishes). On
+  the made-up history model 2's dish MAE is slightly worse (2.28 vs 2.23); orders about equal. Ablation: hours and unusual-market rules help
+  most; kind, recency and the sold-out rule are about neutral on Gusto (no regular pitches; 8 logged sell-outs).
+- **Holidays** (`lib/forecast/holidays.ts`, `holidays-data.json` from the python `holidays` package 0.83, MIT, national days 2025–2028, 209
+  countries; regenerate with `scripts/forecast-holidays-gen.py`): recorded on the outlook and the snapshot, never used in the arithmetic.
+- **Accuracy:** `forecast_snapshots` + view `forecast_accuracy` (migration 20261183, RUN 24 Dec); `lib/forecast/snapshots.ts` takes the
+  forecast at each market's start (`takeSnapshots`, markets started within 6 h, not demo, not private) and fills the actual ≥ 30 min after
+  the end (`fillActuals`, within 7 days); cron `/api/cron/forecast-snapshots` every 15 min (vercel.json; starts with the deploy).
+- **Plans:** forecasting Pro / Unlimited (20261184: `('payg', 'forecasting', false)`, run AFTER the deploy — Open items 157); the trial keeps
+  it; hidden from the pricing cards (`ADDED_FEATURE_BULLETS`); the prep on every plan. No upsell.
+- **The screen** (`components/dashboard/NextMarketPanel.tsx`, mounted in the dashboard's Orders tab above the counts, `key={eventId}`): only
+  for an approved market whose start is ahead (the panel's own timer hides it at the start; never on a demo or in the walk-through). Owners
+  and managers with forecasting: venue, date, time, weather (+ holiday), "Expect {low}–{high} orders", the based-on line, the history label,
+  orders so far, expected sales by dish ("{n} ordered", range, "ran out last time"), Show details (markets compared, recent forecasts against
+  actuals, sell-out adjustments, markets left out and why, weather), the MET credit, notes from last time + "+ Add a note". Fewer than 3
+  comparable markets: "First market here" (none at this place), "No forecast yet", the sentence, "Ordered so far". Staff and plans without
+  forecasting: the prep, weather and notes only. During a live market nothing renders and the outlook is not asked.
+- **Words:** `dashboard.nextMarket` (42 keys) in en-GB, the 54 used bases, es-MX (+ voseo es-AR/UY/PY) and en-US ("spot"); back-translations
+  in docs/i18n/back; the five unused bases untouched.
+- **Checks:** `scripts/forecast-ui-1.cjs` (62), `scripts/forecast-ui-1-screens.cjs` (128: the panel, details, new pitch, staff, plan without
+  forecasting, live; 390 and 1280 px; one Chromium, fixtures only), event-once-1-screens (chromium, 390/1280) 397/0. 155 related harnesses
+  run one at a time and compared with HEAD: no new failure after the fixes; re-pinned for the agreed change only: forecast-2 ×1 (the
+  panel may use the notes), forecast-3 ×3 (model 2's outlook shape, the 20261184 row and hidden bullet, the panel may use the outlook).
+
 # Changelog
+
+## V17.23 — 24 December 2026 — **FORECAST UI 1: FORECAST MODEL 2, ACCURACY SNAPSHOTS, FORECASTING ON PRO/UNLIMITED, THE DASHBOARD'S NEXT MARKET PANEL (ON `batch-2`, NOT DEPLOYED)**
+
+- **Source:** docs/forecast-ui-1-report.md.
+- **New section** **# Forecast UI 1 — forecast model 2, accuracy snapshots and the Next market panel (V17.23)**; § 92 updated (model 2,
+  accuracy, the screen, plans).
+- **Database:** migration 20261183 (forecast_snapshots + forecast_accuracy) RUN 24 Dec; 20261184 (payg forecasting off) waits for the deploy.
+- **Open items:** new 157–164 (164 = a decision: the panel repeats the market the event bar shows).
+- **No deploy, no push:** committed on `batch-2`, local `main` level with it.
+
 
 ## V17.22 — 24 December 2026 — **FAQ FIXES 1: THE TH/LO/SI PLAN-NAME FALSE POSITIVE; ADMIN'S TRANSLATION COUNTS FOLLOW THE TRANSLATOR'S LANGUAGES (ON `batch-2`, NOT DEPLOYED)**
 
@@ -44315,6 +44376,25 @@ Reports: `docs/enquiries-backend-1-report.md`, `docs/inbox-1-report.md`, `docs/i
 - **Recording (live):** `forecast_change_log` (16 triggers) and `event_weather` (MET Norway via pg_cron / pg_net). Weekly checks: the
   read-only queries in forecast-1 §6 and forecast-2's report.
 - **Credit:** any screen showing weather says "Weather data from MET Norway (CC BY 4.0)".
+- **Model 2 (V17.23, forecast-ui-1; `lib/forecast/forecast2.ts`, `outlook.ts` `MODEL = 'v2'`):** the headline is **orders**
+  (dishes stay in units). Market kind is automatic (regular pitch = `regular_pitch_id` or the same place repeating; one-off; private =
+  never history). Comparison cascade: same kind + same place → same kind + weekday → same place → weekday → all; still the last 8
+  and at least 3. Recent markets weigh a little more (0.92 per step back, weighted quantiles; nothing dropped for age). The ahead pace
+  compares orders at the same lead time (confirmed, unchanged). Per-dish figures use item quantities per market (confirmed). The
+  at-market part is scaled by hours traded (clamped 0.5–2). Sold-outs: lost units = the dish's rate before it ran out × trading time
+  left, capped at ×2; only a true sell-out (stock reached zero / limit reached) raises demand — paused, temporarily unavailable
+  (back on before the end) and not offered never do; removed dishes are not forecast. Unusual markets are left out with a recorded
+  reason: closed ≥ 45 min and ≥ 25 % of its hours early; orders stopped (≥ 5 at-market orders, the last before 40 % of its hours);
+  outlier (pool ≥ 8, 8× off the median). History label: "Good history" = ≥ 5 at the same place; "Some history" = 3–4 at the same
+  place or ≥ 5 on the weekday; "Early estimate" otherwise. Ranges calibrated separately: orders ×2.45 (×1.1 under 5 markets), dishes
+  ×0.9 (×1.3), target about 75 %. Holidays are recorded (offline data, `lib/forecast/holidays.ts`), not used in the arithmetic.
+- **Accuracy (V17.23):** `forecast_snapshots` (migration 20261183) keeps each market's forecast as it stood at the start and, ≥ 30 min
+  after the end, the actual orders and per-dish units (cron `/api/cron/forecast-snapshots`, every 15 min). View `forecast_accuracy`:
+  MAE, bias, range coverage and width per truck and per market kind, orders and dishes. Demo and private markets are skipped.
+- **The screen (V17.23):** the dashboard's **Next market** panel (`components/dashboard/NextMarketPanel.tsx`) before the selected
+  market starts; during a live market the service screen is unchanged. See # Forecast UI 1.
+- **Plans (V17.23):** forecasting is Pro / Unlimited (`payg` row `false` in 20261184, run after the deploy); the trial keeps it; the prep
+  stays on every plan. Pricing cards do not list it (`ADDED_FEATURE_BULLETS` hidden).
 
 # 93. Menu import: up to three pages, duplicates left out (V16.53 — menu-import-pages-1, 15 December 2026)
 
