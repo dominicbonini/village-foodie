@@ -49,6 +49,7 @@ import { ChargesCard } from '@/components/manage/ChargesCard'
 import { formatRateMilli } from '@/lib/order-charge-lines'   // france-vat-1: the per-rate CSV headers
 import { BusinessDetailsCard } from '@/components/manage/BusinessDetailsCard'   // france-records-1
 import { DeliverySettingsCard } from '@/components/manage/DeliverySettingsCard'   // delivery-1
+import { GoogleReviewsCard } from '@/components/manage/GoogleReviewsCard'   // reviews-1
 import '@/lib/i18n/catalog/delivery'
 import { DailyTotalsCsv } from '@/components/manage/DailyTotalsCsv'   // france-records-1
 import { TakingPaymentPanel } from '@/components/manage/TakingPaymentPanel'
@@ -13291,6 +13292,8 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
           </Card>
         )
       })()}
+      {/* reviews-1 (25 December 2026): Ask for Google reviews — every plan; owners and managers (the Settings tab is theirs). */}
+      <GoogleReviewsCard truckName={truck.name ?? ''} api={api} showToast={showToast} />
       </section>
       {/* ══ SECTION: Delivery (delivery-1, 15 December 2026) — only where the truck's country offers delivery ══ */}
       {deliveryShown && (

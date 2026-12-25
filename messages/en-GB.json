@@ -4320,6 +4320,43 @@
         "franchiseNote": "Because you’ve chosen franchise en base, your receipts show “TVA non applicable” and no TVA is charged."
       },
       "saveFailed": "Couldn’t save — please try again."
+    },
+    "reviews": {
+      "title": "Ask for Google reviews",
+      "help": "When an order is marked collected or delivered, we email the customer a link to review you on Google.",
+      "loading": "Loading…",
+      "needLink": "Add your Google review link to switch this on.",
+      "linkTitle": "Your Google review link",
+      "linkPlaceholder": "Paste your Google review link",
+      "linkSave": "Save link",
+      "linkInvalid": "That isn’t a Google review link. Paste the link from your Google Business Profile, or use Find my business.",
+      "linkSaved": "Review link saved",
+      "open": "Open link",
+      "change": "Change",
+      "cancel": "Cancel",
+      "or": "or",
+      "find": "Find my business",
+      "findPlaceholder": "Your business name and town",
+      "findSearch": "Search",
+      "findSearching": "Searching…",
+      "findPick": "Tap your business to choose it.",
+      "findNone": "No businesses found. Try adding your town, or paste your link instead.",
+      "findFailed": "Couldn’t search Google just now. Try again, or paste your link instead.",
+      "findBusy": "Too many searches just now. Try again in a few minutes.",
+      "findClose": "Close search",
+      "confirmTitle": "Is this your business?",
+      "confirmYes": "Yes, use this business",
+      "confirmNo": "Back to results",
+      "timingTitle": "Send the email",
+      "timing": {
+        "1h": "1 hour",
+        "2h": "2 hours",
+        "4h": "4 hours",
+        "next_morning": "Next morning"
+      },
+      "timingHelp": "After the order is marked collected or delivered. Nothing is sent late at night: it waits until the morning.",
+      "limits": "Each customer is asked at most once every 60 days, never for cancelled or refunded orders, and can unsubscribe at any time.",
+      "saveFailed": "Couldn’t save. Please try again."
     }
   },
   "manageReports": {

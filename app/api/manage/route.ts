@@ -278,6 +278,9 @@ const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   'add_event_note', 'update_event_note', 'delete_event_note', 'list_event_notes',
   // forecast-3: the market outlook (prep, forecast, weather, notes; no screen yet) — refusals are existing `errorsManage` codes.
   'get_market_outlook',
+  // reviews-1: Settings › Ask for Google reviews — refusals are existing `errorsManage` codes (invalid_url, settings_save_failed,
+  // domain_too_many_checks for too many Find my business searches).
+  'get_review_settings', 'update_review_settings', 'find_google_business',
 ])
 
 // ── GET — fetch all management data ──────────────────────────
@@ -659,6 +662,8 @@ export async function POST(req: NextRequest) {
     'sg_places', 'sg_upsert_place', 'sg_merge_place',
     // demo-claim-2: closing the carried-over menu's review is an owner/manager decision.
     'set_menu_review',
+    // reviews-1: switching review emails on (mail to customers on the truck's behalf) and the paid Google search behind it.
+    'update_review_settings', 'find_google_business',
   ]
   if (staffBlockedActions.includes(action) && requestingUserRole === 'staff') {
     // languages-1: the plain body's sentence in the truck's language too (en-GB exactly as before; the body's shape unchanged).
@@ -694,6 +699,8 @@ export async function POST(req: NextRequest) {
   // describes a symptom; `via === 'demo'` names the branch that granted access.
   const demoBlockedActions = [
     'domain_preflight', 'domain_status', 'domain_check', 'domain_provision', 'domain_confirm', 'domain_send_instructions', 'domain_turn_off',
+    // reviews-1: a paid Google Places search, and settings that send mail to customers — never from a demo identity.
+    'update_review_settings', 'find_google_business',
   ]
   if (demoBlockedActions.includes(action) && access.via === 'demo') {
     return refuse('demo_not_available', 403)   // Language Phase 1d Part 2: a code, in the truck's language
@@ -4298,6 +4305,38 @@ export async function POST(req: NextRequest) {
     } catch (e) {
       return NextResponse.json({ error: e instanceof Error ? e.message : String(e) }, { status: 500 })
     }
+  }
+
+  /* ── reviews-1 (25 December 2026): SETTINGS › ASK FOR GOOGLE REVIEWS (lib/reviews/settings.ts; docs/reviews-1-report.md) ───────────────────
+   * Every plan (no feature gate). get_review_settings → { settings, findAvailable }. update_review_settings { enabled?, link?, place?, timing? }
+   * → { settings } — can't be switched on without a valid Google review link ('invalid_url'). find_google_business { query } → { state,
+   * results: [{ placeId, name, address }] } — one Google Places Text Search in the truck's country, 20 per 10 minutes per truck. */
+  if (action === 'get_review_settings') {
+    const { readReviewSettings, findAvailable } = await import('@/lib/reviews/settings')
+    try {
+      return NextResponse.json({ settings: await readReviewSettings(supabase, truck.id), findAvailable: findAvailable() })
+    } catch { return refuse('settings_save_failed', 500) }
+  }
+  if (action === 'update_review_settings') {
+    const { saveReviewSettings } = await import('@/lib/reviews/settings')
+    const r = await saveReviewSettings(supabase, truck.id, { enabled: body.enabled, link: body.link, place: body.place, timing: body.timing }, requestingUserId)
+    if (!r.ok) return refuse(r.code, r.code === 'invalid_url' ? 400 : 500)
+    return NextResponse.json({ ok: true, settings: r.settings })
+  }
+  if (action === 'find_google_business') {
+    const { findBusiness } = await import('@/lib/reviews/settings')
+    try {
+      const { reviewPlaceSearchRatelimit } = await import('@/lib/ratelimit')
+      const lim = await reviewPlaceSearchRatelimit.limit(`review-place:${truck.id}`)
+      if (!lim.success) {
+        console.warn(`[ratelimit] REFUSED limiter=review-place-search key=review-place:${truck.id} — returning 429`)
+        return refuse('domain_too_many_checks', 429)
+      }
+    } catch (err) {
+      console.error('[find_google_business] rate-limit check failed, allowing through:', err)
+    }
+    const r = await findBusiness(typeof body.query === 'string' ? body.query : '', (truck as { country?: string | null }).country ?? null)
+    return NextResponse.json(r.state === 'ok' ? r : { state: 'none', reason: r.reason, results: [] })
   }
 
   return refuse('unknown_action', 400)

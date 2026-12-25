@@ -341,3 +341,13 @@ export const deliveryCheckRatelimit = new Ratelimit({
   analytics: true,
   prefix: 'hg_rl_delivery_check',
 })
+
+// FIND MY BUSINESS — Manage › Settings › Ask for Google reviews (reviews-1, 25 December 2026). Each search is one paid Google Places
+// Text Search, so a truck gets 20 searches per 10 minutes — far more than finding itself needs. Fails OPEN, like the domain preflight:
+// an Upstash outage must not stop a truck setting up its review link.
+export const reviewPlaceSearchRatelimit = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(20, '10 m'),
+  analytics: true,
+  prefix: 'hg_rl_review_place_search',
+})
