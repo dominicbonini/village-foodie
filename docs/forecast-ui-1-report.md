@@ -1,11 +1,13 @@
-# forecast-ui-1 — report (24 December 2026)
+# forecast-ui-1 — report (24 December 2026; Q1 = B applied 25 December 2026)
 
 Branch `batch-2`. Commits:
 - `c2385518`: code, words, harnesses and migrations.
 - `23274589`: the time range stays on one line on a phone.
 - `5f602093`: reference manual V17.23.
+- `348ac840`: the first version of this report.
+- **`f2de4691` (25 Dec): Q1 = B.** The panel no longer repeats the market's venue, date and time; checks pinned; manual V17.24.
 
-Local `main` is level with `batch-2`. Nothing was pushed or deployed.
+Local `main` is level with `batch-2` (`f2de4691`, plus this report's commit). Nothing was pushed or deployed.
 
 ## 1 · Summary
 
@@ -26,7 +28,10 @@ Local `main` is level with `batch-2`. Nothing was pushed or deployed.
   - the prep only, for staff and for plans without forecasting.
 - During a live market nothing changes on the service screen.
 - The new words are in every used language.
-- **One decision is needed from you (Q1, §8):** the panel repeats the market's venue, date and time, which the event bar already shows. That conflicts with the 14 December event-once rule.
+- **Q1 is decided: B, applied on 25 December (§8).**
+  - The panel no longer shows the market's venue, date and time. The event bar above already shows them, so the event-once rule holds.
+  - It keeps the "Next market" label, the weather and everything else.
+  - Re-checked at 390 px and 1280 px.
 
 ## 2 · Garbled input or contradictions
 
@@ -34,7 +39,8 @@ Local `main` is level with `batch-2`. Nothing was pushed or deployed.
 - **One contradiction with an earlier rule of yours (not inside this brief):**
   - The brief asks for "next market name, date, time and weather" in the panel, and for "Based on your previous markets at {place}…".
   - event-once-1 (14 December) says the event shown in the event bar must never appear anywhere else on the same screen.
-  - I built it as this brief says, because it is the newer and more specific instruction. Changing it is a one-line edit. → **Q1 (§8).**
+  - I first built it as this brief said and asked you (Q1).
+  - **You chose B on 25 December**, and it is applied (§5, §8).
 - **The agreed mockups (laptop, phone, new-pitch) were not on disk.** I searched docs/ and Downloads. The panel follows the brief's written description. Please compare the screenshots in `docs/forecast-ui-1/` (§5) with the mockups.
 
 ## 3 · Part 1: the forecast method (model 2, `lib/forecast/forecast2.ts`)
@@ -148,7 +154,9 @@ Caveats:
 - During a live market it is not rendered and the outlook is not asked, so the service screen is unchanged.
 
 **Owners and managers with forecasting:**
-- the market, its date, time and weather, and a public holiday if there is one;
+- the header: "Next market" and the weather, plus a public holiday if there is one.
+  - **Q1 = B (25 Dec):** the market's venue, date and time are NOT in the panel. The event bar directly above shows them.
+  - The based-on line below still names the place ("…at Market Square…"), as you asked to keep everything else.
 - **"Expect 70–95 orders"**;
 - "Based on your previous markets at {place} and the orders received so far." (or the limited-history line);
 - the history label;
@@ -190,7 +198,7 @@ Caveats:
 
 **Screenshots** (`docs/forecast-ui-1/`, git-ignored like all docs images):
 - `screens-<state>-<390|1280>.png`: the viewport;
-- `…-panel.png`: the whole panel;
+- `…-panel.png`: the whole panel (all re-shot on 25 Dec after Q1 = B);
 - `screens-details-<w>-end.png`: the details, scrolled to the end.
 
 ## 6 · Part 3: checks
@@ -198,16 +206,21 @@ Caveats:
 **UI** (`scripts/forecast-ui-1-screens.cjs`):
 - Setup: the real dashboard on the dev server I started, with ONE headless Chromium closed after the run, at 390 and 1280 px.
 - Every API call was answered from fixtures (a made-up GB copy of the test truck). No database writes, and no real truck opened.
-- **128 passed, 0 failed.** States checked: the panel before a market, Show details, the new pitch, staff, a plan without forecasting, and live.
+- **154 passed, 0 failed** (25 Dec, after Q1 = B; it was 128/0 on 24 Dec). States checked: the panel before a market, Show details, the new pitch, staff, a plan without forecasting, and live.
   - At each width: nothing sticks out of the panel; nothing covers its parts (hit test); no sideways scroll; no page error; the exact words.
   - Live: no panel, and the outlook is never asked.
+  - **Q1 = B checks (new):**
+    - no venue heading, and neither the market's own date nor its time range anywhere in the panel;
+    - the header is "Next market" plus the weather;
+    - on the new-pitch and prep-only panels, the venue appears nowhere.
+- The harness now also resets the dashboard's inner scroller after the hit test, so the phone shots start at the top.
 - One fix came out of this: on a phone the time wrapped as "17:00–" / "21:00". It now stays on one line (23274589).
 - The round "N" in the phone shots is Next.js's dev-only badge, not part of the page.
 - The real test truck has no upcoming approved market (18 cancelled, 1 closed today). That is why I used fixtures rather than creating a market on it.
 
-**The service screen is unchanged:** `scripts/event-once-1-screens.cjs` (Chromium, 390 / 1280) passed 397/0.
+**The service screen is unchanged:** `scripts/event-once-1-screens.cjs` (Chromium, 390 / 1280) passed 397/0 on 24 Dec and again on 25 Dec after Q1 = B.
 
-**New harness** `scripts/forecast-ui-1.cjs`: **62 passed, 0 failed**. It covers:
+**New harness** `scripts/forecast-ui-1.cjs`: **63 passed, 0 failed**. That is 62 on 24 Dec, plus one Q1 = B pin: no venue heading, no date/time line, and the weather on its own line. It covers:
 - model 2's rules;
 - the sold-out cases;
 - unusual markets;
@@ -235,7 +248,7 @@ Caveats:
   - new files: clean;
   - the dashboard page: the same 80 errors and 30 warnings as HEAD. My first version added one (`Date.now()` during render). I fixed it by moving the start check into the panel.
 
-**Manual: V17.23.**
+**Manual: V17.23 (24 Dec), then V17.24 (25 Dec):** item 164 is marked done (Q1 = B), the panel's description in "Forecast UI 1" is corrected, and there is a changelog entry. V17.23 added:
 - New section "Forecast UI 1".
 - §92 updated.
 - Changelog entry.
@@ -425,9 +438,18 @@ delete from public.plan_features where plan_key = 'payg' and feature = 'forecast
 
 ## 8 · Decisions and open points
 
-**Q1 — the panel repeats the market the event bar shows.** The panel's header has the venue, date and time, and its line names the place ("…at Market Square…"). The event bar right above it shows the same market. Your event-once rule (14 December) says it must appear only in the bar.
-- **A (recommended):** keep it as built. The brief and the agreed mockups ask for it, and the panel reads on its own. I'd record an exception for the Next market panel in the event-once rule.
-- **B:** drop the venue/date/time line from the panel header (keep the weather) and keep the based-on line. That is a one-line change, and I re-run the screens afterwards.
+**Q1 — decided: B (your answer, 25 December 2026).**
+- **Changed in `components/dashboard/NextMarketPanel.tsx`:**
+  - the venue heading and the date/time line are gone;
+  - the weather now has its own line under "Next market";
+  - `formatTime` is no longer used.
+- Kept: the "Next market" label, the weather, a holiday, the history label or "First market here", and everything below.
+- The based-on line still reads "Based on your previous markets at {place}…".
+- Past markets' rows in Show details still list their own dates and venue. Those are other markets.
+- **Pins:**
+  - `scripts/forecast-ui-1.cjs`: source check.
+  - `scripts/forecast-ui-1-screens.cjs`: on screen, at 390 and 1280 px.
+- No database change.
 
 **Open items (manual 157–164):**
 - **157** Run 20261184 after the deploy. The snapshot cron starts with the deploy.
@@ -437,7 +459,7 @@ delete from public.plan_features where plan_key = 'payg' and feature = 'forecast
 - **161** GB holidays are UK-wide only (no England-only days).
 - **162** Recalibrate the ranges from `forecast_accuracy` once real markets have been recorded.
 - **163** The mockups were not on disk. Please compare the screenshots.
-- **164** Q1.
+- **164** Q1: **done** (B, 25 Dec).
 
 Also worth knowing:
 - Model 2 doesn't forecast option splits, which model 1 did (the prep still shows the options ordered).
@@ -446,8 +468,9 @@ Also worth knowing:
 
 ## 9 · Housekeeping
 
-- caffeinate (PID 46134) was stopped before this report was written.
-- The dev server I started was stopped. No headless browser was left running.
+- caffeinate (PID 46134) was stopped before the 24 December report was written. The 25 December follow-up did not ask for caffeinate.
+- The dev server I started was stopped, both times. On 25 Dec it ran for the screen checks only and was stopped after them.
+- Only one headless Chromium was used at a time, closed after each check. Nothing is left running.
 - The HEAD worktree used for the baseline was removed.
 - Translations were done by six background agents, one at a time, nine locales each.
 - Nothing was pushed or deployed.
